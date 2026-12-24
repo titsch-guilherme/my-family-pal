@@ -31,15 +31,19 @@ const watch = (store: WriteStore, rehearsal: boolean) => {
   const read = new Map<string, StoredRecord>();
   const keyOf = ({ kind, id }: { readonly kind: RecordKind; readonly id: string }) => `${kind}/${id}`;
   let committed: Commit | undefined;
+  /** What is read after the commit, by the follow-up commits, is no longer the record as the command found it. */
+  const keep = (record: StoredRecord) => {
+    if (!committed) read.set(keyOf(record), record);
+  };
   const watched: WriteStore = {
     async get<T>(familyId: string, kind: RecordKind, id: string) {
       const found = await store.get<T>(familyId, kind, id);
-      if (found) read.set(keyOf(found), found);
+      if (found) keep(found);
       return found;
     },
     async list<T>(familyId: string, kind: RecordKind, idPrefix?: string) {
       const found = await store.list<T>(familyId, kind, idPrefix);
-      for (const record of found) read.set(keyOf(record), record);
+      for (const record of found) keep(record);
       return found;
     },
     async commit(commit) {

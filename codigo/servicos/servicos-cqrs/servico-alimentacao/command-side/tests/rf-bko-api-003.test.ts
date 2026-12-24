@@ -118,4 +118,14 @@ describe('management of the weekly menu of a family', () => {
     expect(mealOf(h, WEDNESDAY, 'dinner')).toBeUndefined();
     expect(menuOf(h, WEEK)?.status).toBe('draft');
   });
+
+  it('says when the same recipe changes nothing, or comes in its current version', async () => {
+    const { h, ids, swap } = await withMenu();
+    const same = { ...swap, recipeId: ids['Frango ao curry']! };
+    expect((await h.preview('bia', 'AdminUpdateMenuMeal', same)).body.result.effect).toContain('No jantar de 09/12/2026, "Frango ao curry" fica como está.');
+    await h.ok(PEOPLE.marina, 'UpdateRecipe', { familyId: FAMILY, recipeId: same.recipeId, name: 'Frango ao curry suave' });
+    const { effect } = await h.confirm('bia', 'AdminUpdateMenuMeal', same);
+    expect(effect).toContain('"Frango ao curry suave" passa para a versão atual da receita.');
+    expect(h.trail.records.at(-1)?.changes).toContainEqual({ field: 'recipe', before: 'Frango ao curry', after: 'Frango ao curry suave' });
+  });
 });

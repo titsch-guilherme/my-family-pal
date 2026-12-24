@@ -1,6 +1,6 @@
 import awsLambdaFastify from '@fastify/aws-lambda';
 import { authorizerClaims } from '@mfp/admin-kit';
-import { awsAdminOptions, operatorEnvironment } from '@mfp/admin-kit/aws';
+import { DynamoReveals, awsAdminOptions, operatorEnvironment } from '@mfp/admin-kit/aws';
 import { LAMBDA_OPTIONS, ulid } from '@mfp/service-kit';
 import { resolveSecretVariables } from '@mfp/service-kit/secrets';
 import { createDocumentClient } from '../adapters/outbound/dynamodb/document-client.ts';
@@ -24,6 +24,7 @@ const app = buildAdminApp({
   store: new DynamoWriteStore(client, config.tableName),
   baseCatalog: config.brandedTableName ? new CatalogWithBrands(base, client, config.brandedTableName) : base,
   directory: new DynamoDirectory(client, config.readTableName),
+  reveals: new DynamoReveals(client, config.readTableName),
   idempotencyStore: new DynamoIdempotencyStore(client, config.tableName),
   admin: {
     ...awsAdminOptions(operatorEnvironment(variables)),

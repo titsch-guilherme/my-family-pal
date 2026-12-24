@@ -29,7 +29,7 @@ O responsável pediu os requisitos funcionais do módulo tomando o **Lifesum** c
 | Detalhe da refeição: total, faixa, situação, % por macro, nutrientes, "Adjust my meal" | Detalhe da refeição registrada | `RF-ALI-DIARIO-016` |
 | Itens escolhidos na busca (contador) | Adicionar vários alimentos de uma vez | `RF-ALI-DIARIO-017` |
 | Detalhe do alimento: quantidade, "How much?", refeição, anéis de % e informação nutricional | Medidas do alimento, distribuição das calorias por macro, nutrientes opcionais | `RF-ALI-ALIMENTO-010`, `-013`, `-014` |
-| "Verified by Lifesum" e favorito (coração) | Selo "Verificado" do catálogo base; favoritos e recentes por membro | `RF-ALI-ALIMENTO-015`, `RF-ALI-DIARIO-009` |
+| "Verified by Lifesum" e favorito (coração) | Selo "Verificado" do catálogo base; favoritos da família e recentes por membro | `RF-ALI-ALIMENTO-015`, `RF-ALI-DIARIO-009` |
 | Leitor de código de barras com lanterna e digitação | Leitor a partir do diário, além do catálogo | `RF-ALI-DIARIO-004`, `RF-ALI-ALIMENTO-002` |
 | "Create food" em etapas, porção padrão ou personalizada, g ou mL | Cadastro em três etapas com valores da porção do rótulo; alimento líquido em mL; categoria | `RF-ALI-ALIMENTO-011`, `-012`, `-016` |
 | Refeição salva com ingredientes, foto e "per serving" | Receita da família com ingredientes em medidas do alimento e valores por ingrediente; foto no backlog (`BL-ALI-RECEITA-01`) | `RF-ALI-RECEITA-008`, `-009` |

@@ -41,14 +41,14 @@ for (const [name, entry] of Object.entries(functions)) {
   }));
 }
 
-// The name index of the base food catalog goes next to the query API bundle (ADR-0074 item 5), built from the same
+// The name index of the base food catalog goes next to the bundles that search foods (ADR-0074 item 5), built from the same
 // load artifact the deploy applies to DynamoDB (MiniSearch, ADR-0075).
 const artifact = new URL('../../../../../ferramentas-de-carga/alimentos/artefato/alimentos-base.jsonl.gz', import.meta.url);
-const indexPath = `dist/query-api/${INDEX_FILE}`;
 const { json, count } = buildIndex(readArtifact(readFileSync(artifact)));
-writeFileSync(indexPath, json);
-console.log(`base catalog index: ${count} item(s) -> ${indexPath}`);
+const searching = ['query-api', 'admin-query'] satisfies Array<keyof typeof functions>;
+for (const name of searching) writeFileSync(`dist/${name}/${INDEX_FILE}`, json);
+console.log(`base catalog index: ${count} item(s)`);
 
 // The index of the branded products is in S3 (ADR-0074 item 2): only the manifest that points to it goes along.
 const brandedManifest = new URL('../../alimentos-de-marca/artefato/manifesto.json', new URL('./', artifact));
-if (existsSync(brandedManifest)) copyFileSync(brandedManifest, `dist/query-api/${BRANDED_MANIFEST}`);
+if (existsSync(brandedManifest)) for (const name of searching) copyFileSync(brandedManifest, `dist/${name}/${BRANDED_MANIFEST}`);

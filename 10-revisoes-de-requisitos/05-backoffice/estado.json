@@ -5147,6 +5147,48 @@
           "hash": "19cb035a1e1b78ed",
           "hash_anterior": "b60a15f7363970b0",
           "feedback": "correção mecânica (DEC-054: correção mecânica sem mudança de conteúdo aprovado); DIV-1207"
+        },
+        {
+          "rodada": "2026-12-24-r50",
+          "data": "2026-12-24",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: o merge junta duas versões aprovadas sem sobreposição",
+          "divergencias": [
+            "DIV-1344"
+          ],
+          "hash": "39437103125608fd",
+          "hash_anterior": "9a00f86fb17f1439",
+          "feedback": "correção mecânica (DEC-054: o merge junta duas versões aprovadas sem sobreposição); DIV-1344"
+        },
+        {
+          "rodada": "2026-12-24-r50",
+          "data": "2026-12-24",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: o merge junta duas versões aprovadas sem sobreposição",
+          "divergencias": [
+            "DIV-1344"
+          ],
+          "hash": "e7822b4ce04d9967",
+          "hash_anterior": "1b7579b2790f839c",
+          "feedback": "correção mecânica (DEC-054: o merge junta duas versões aprovadas sem sobreposição); DIV-1344"
+        },
+        {
+          "rodada": "2026-12-24-r50",
+          "data": "2026-12-24",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: o merge junta duas versões aprovadas sem sobreposição",
+          "divergencias": [
+            "DIV-1344"
+          ],
+          "hash": "f4b992bfadb3f997",
+          "hash_anterior": "19cb035a1e1b78ed",
+          "feedback": "correção mecânica (DEC-054: o merge junta duas versões aprovadas sem sobreposição); DIV-1344"
         }
       ],
       "decisao": "aprovado",
@@ -5154,7 +5196,7 @@
       "data": "2026-12-24",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "19cb035a1e1b78ed"
+      "hash": "f4b992bfadb3f997"
     },
     "CT:RF-BKO-MCPMEM-001": {
       "tipo": "CT",
