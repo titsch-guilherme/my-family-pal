@@ -80,6 +80,7 @@ export function createHttpMenuGateway(client: HttpClient): MenuGateway {
     approveMenu: async (familyId, menuId) => void (await send('ApproveWeeklyMenu', { familyId, menuId })),
     getSetupGuide: (familyId, call) => get<MenuGuide>('nutrition', 'GetMenuSetupGuide', { familyId }, call),
     dismissSetupGuide: async (familyId) => void (await send('DismissMenuSetupGuide', { familyId })),
+    dismissWarnings: async (familyId, menuId, warnings) => void (await send('DismissMenuWarnings', { familyId, menuId, warnings: [...warnings] })),
     duplicateMeal: async (familyId, menuId, from, to) => void (await send('DuplicateMeal', { familyId, menuId, from, to })),
     duplicateWeek: async (familyId, sourceWeekStart, targetWeekStart, replaceExisting) =>
       void (await send('DuplicateWeeklyMenu', { familyId, sourceWeekStart, targetWeekStart, replaceExisting })),
