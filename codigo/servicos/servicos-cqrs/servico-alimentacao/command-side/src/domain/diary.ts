@@ -86,7 +86,7 @@ export interface RecipeSnapshot {
   readonly food?: PlannedFood;
   /**
    * What one serving takes of each ingredient, for the shopping list (RN-ALI-COMPRAS-004). Only in the menu, and absent
-   * in the menus from before the list.
+   * in the menus from before the list. In a planned food, only when it is a composite one (RN-ALI-ALIMENTO-020).
    */
   readonly ingredientsPerServing?: ReadonlyArray<DishIngredient>;
 }
