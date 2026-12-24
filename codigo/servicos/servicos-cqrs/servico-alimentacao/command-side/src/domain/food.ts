@@ -106,14 +106,27 @@ export const cleanText = (value: string, max: number, code: string, label: strin
   return text;
 };
 
+/** Parts of a USDA name that say little about the food: the grade and how much fat was trimmed off. */
+const MINOR_PART = /^(trimmed to .*|all grades|(usda )?(choice|select|prime)|gordura aparada.*|todas as classes|classe .*)$/i;
+
+/** Parts that change the values: lean or with fat, with skin, powder or ready to eat, raw or cooked. */
+const TELLING_PART =
+  /separable lean|parte magra|carne e gordura|meat only|and skin|só a carne|carne e pele|powder|em pó|ready[- ]to|pront[ao] para|concentra|reconstitu|dilu|prepar|\bcook|\braw\b|\bcru[ao]?\b|cozid|assad/i;
+
 /**
  * The name of a base item within the limit of a family food (RN-ALI-ALIMENTO-005: 1 to 80 characters). USDA names go past
- * it ("Beef, chuck, … separable lean only, trimmed to 0" fat, all grades, cooked, braised"): the parts before the last
- * one go first, so the food and how it was prepared stay.
+ * it ("Beef, chuck, … separable lean only, trimmed to 0" fat, all grades, cooked, braised"). The grade and the trimmed fat
+ * go first, then the parts that do not change the values, from the end; the food and the last part always stay (DEC-1562).
  */
 export function copyName(name: string): string {
   const parts = name.trim().replace(/\s+/g, ' ').split(', ');
-  while (parts.length > 2 && parts.join(', ').length > NAME_MAX) parts.splice(-2, 1);
+  const tooLong = () => parts.length > 2 && parts.join(', ').length > NAME_MAX;
+  const drop = (last: number, goes: (part: string) => boolean) => {
+    for (let i = last; i > 0 && tooLong(); i--) if (goes(parts[i]!)) parts.splice(i, 1);
+  };
+  drop(parts.length - 1, (part) => MINOR_PART.test(part));
+  drop(parts.length - 2, (part) => !TELLING_PART.test(part));
+  drop(parts.length - 2, () => true);
   const text = parts.join(', ');
   if (text.length <= NAME_MAX) return text;
   // Cut at a word, and never inside parentheses left open.
@@ -205,9 +218,8 @@ export function calorieSplit(per: Pick<Macros, 'proteinG' | 'carbsG' | 'fatG'>):
   return { carbs: floors[0]!, protein: floors[1]!, fat: floors[2]! };
 }
 
-export interface NewFamilyFoodInput {
-  readonly foodId: string;
-  readonly familyId: string;
+/** A food as a person describes it, by 100 g (or mL) or by the label's serving. */
+export interface DescribedFood {
   readonly name: string;
   readonly brand?: string | undefined;
   readonly barcode?: string | undefined;
@@ -219,6 +231,11 @@ export interface NewFamilyFoodInput {
   readonly measures?: ReadonlyArray<MeasureInput> | undefined;
   readonly allergens?: ReadonlyArray<string> | undefined;
   readonly notForDiets?: ReadonlyArray<string> | undefined;
+}
+
+export interface NewFamilyFoodInput extends DescribedFood {
+  readonly foodId: string;
+  readonly familyId: string;
   readonly createdBy: string;
   readonly now: Date;
   readonly nextId: () => string;
@@ -226,6 +243,22 @@ export interface NewFamilyFoodInput {
 
 /** CMD-CreateFood (RF-ALI-ALIMENTO-005, -011, -012, -013, -016; RF-ALI-RESTRICAO-006). */
 export function newFamilyFood(input: NewFamilyFoodInput): FamilyFood {
+  const at = input.now.toISOString();
+  return {
+    foodId: input.foodId,
+    familyId: input.familyId,
+    ...foodValuesOf(input, input.nextId),
+    fromBaseFoodId: null,
+    verified: false,
+    createdBy: input.createdBy,
+    createdAt: at,
+    updatedAt: at,
+    version: 1,
+  };
+}
+
+/** The described food with the checks of the catalog, as the items keep it: per 100. */
+export function foodValuesOf(input: DescribedFood, nextId: () => string): FoodValues {
   const perServing = input.basis.kind === 'perServing';
   const serving = input.basis.servingAmount ?? 0;
   if (perServing && !(serving > 0)) fail('invalid-serving', 'The label serving must be greater than 0.');
@@ -238,11 +271,8 @@ export function newFamilyFood(input: NewFamilyFoodInput): FamilyFood {
     if (named >= 0) measureInputs[named] = { ...measureInputs[named]!, baseAmount: serving };
     else measureInputs.unshift({ kind: 'serving', baseAmount: serving });
   }
-  const measures = checkMeasures(measureInputs, input.nextId);
-  const at = input.now.toISOString();
+  const measures = checkMeasures(measureInputs, nextId);
   return {
-    foodId: input.foodId,
-    familyId: input.familyId,
     name: cleanText(input.name, NAME_MAX, 'invalid-food-name', 'The food name'),
     brand: input.brand === undefined ? null : cleanText(input.brand, BRAND_MAX, 'invalid-brand', 'The brand'),
     barcode: checkBarcode(input.barcode),
@@ -253,12 +283,6 @@ export function newFamilyFood(input: NewFamilyFoodInput): FamilyFood {
     measures,
     defaultMeasureId: (measures.find((m) => m.kind === 'serving') ?? measures[0])?.measureId ?? null,
     ...checkAllergens(input.allergens, input.notForDiets),
-    fromBaseFoodId: null,
-    verified: false,
-    createdBy: input.createdBy,
-    createdAt: at,
-    updatedAt: at,
-    version: 1,
   };
 }
 

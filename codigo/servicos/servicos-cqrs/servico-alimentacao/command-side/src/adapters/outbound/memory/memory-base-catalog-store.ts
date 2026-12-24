@@ -1,7 +1,9 @@
 import type { CloudEvent } from '@mfp/contracts';
 import type { BaseItem, HistoryEntry, StoredBaseItem } from '../../../domain/base-catalog.ts';
+import { nameKey } from '../../../domain/catalog-batch.ts';
 import type { BaseCatalogStore, BaseItemWrite } from '../../../ports/base-catalog-store.ts';
 import { ConcurrentUpdateError } from '../../../ports/write-store.ts';
+import type { MemoryCatalogBatchStore } from './memory-catalog-batch-store.ts';
 import { toCloudEvent } from '../outbox/cloud-event.ts';
 
 /** In-memory adapter: tests and local runs, with the version and barcode checks of the table. */
@@ -10,7 +12,11 @@ export class MemoryBaseCatalogStore implements BaseCatalogStore {
   readonly history: HistoryEntry[] = [];
   readonly outbox: CloudEvent[] = [];
 
-  constructor(items: ReadonlyArray<BaseItem>) {
+  /** Where the lines of the batches are settled with the item. */
+  readonly #batches: MemoryCatalogBatchStore | undefined;
+
+  constructor(items: ReadonlyArray<BaseItem>, batches?: MemoryCatalogBatchStore) {
+    this.#batches = batches;
     this.items = new Map(items.map((item) => [item.foodId, { item, version: 1 }]));
   }
 
@@ -22,9 +28,26 @@ export class MemoryBaseCatalogStore implements BaseCatalogStore {
     return [...this.items.values()].find(({ item }) => item.barcode === barcode)?.item.foodId;
   }
 
-  async write({ before, item, entry, event, meta }: BaseItemWrite): Promise<void> {
+  async findMany(foodIds: ReadonlyArray<string>): Promise<ReadonlyMap<string, StoredBaseItem>> {
+    return new Map(foodIds.flatMap((id) => (this.items.has(id) ? [[id, this.items.get(id)!] as const] : [])));
+  }
+
+  async ownersOf(barcodes: ReadonlyArray<string>): Promise<ReadonlyMap<string, string>> {
+    return new Map([...this.items.values()].flatMap(({ item }) => (item.barcode !== null && barcodes.includes(item.barcode) ? [[item.barcode, item.foodId] as const] : [])));
+  }
+
+  async names(): Promise<ReadonlyMap<string, string>> {
+    return new Map([...this.items.values()].map(({ item }) => [nameKey(item), item.foodId]));
+  }
+
+  async entries(keys: ReadonlyArray<Pick<HistoryEntry, 'foodId' | 'version'>>): Promise<ReadonlyMap<string, HistoryEntry>> {
+    return new Map(this.history.filter((entry) => keys.some(({ foodId, version }) => entry.foodId === foodId && entry.version === version)).map((entry) => [entry.foodId, entry]));
+  }
+
+  async write({ before, item, entry, event, meta, line }: BaseItemWrite): Promise<void> {
     const owner = item.barcode === null ? undefined : await this.ownerOf(item.barcode);
-    if (this.items.get(item.foodId)?.version !== before.version || (owner !== undefined && owner !== item.foodId)) throw new ConcurrentUpdateError();
+    if (this.items.get(item.foodId)?.version !== before?.version || (owner !== undefined && owner !== item.foodId)) throw new ConcurrentUpdateError();
+    if (line) this.#batches?.settle(line.batchId, { index: line.index, line: line.settled });
     this.items.set(item.foodId, { item, version: entry.version });
     this.history.push(entry);
     this.outbox.push(toCloudEvent(event, meta));
