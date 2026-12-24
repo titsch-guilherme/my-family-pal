@@ -83,7 +83,8 @@ const shownOf = ({ kind, title, subtitle, stats }: ViewCard): string =>
 const answerOf = (callId: string, outcome: ToolOutcome, view?: ViewCard): ToolAnswer => {
   if (outcome.state === 'ok') {
     const data = JSON.stringify(outcome.result) ?? 'null';
-    const content = data.length > MAX_RESULT_CHARS ? JSON.stringify({ truncated: true, data: data.slice(0, MAX_RESULT_CHARS) }) : `{"data":${data}${view ? `,${shownOf(view)}` : ''}}`;
+    const lookedUp = data.length > MAX_RESULT_CHARS ? `"truncated":true,"data":${JSON.stringify(data.slice(0, MAX_RESULT_CHARS))}` : `"data":${data}`;
+    const content = `{${lookedUp}${view ? `,${shownOf(view)}` : ''}}`;
     return { callId, failed: false, content };
   }
   if (outcome.state === 'done') return { callId, failed: false, content: '{"done":true,"message":"Made. The app shows a card with it."}' };
@@ -113,6 +114,9 @@ class ToolGate {
   readonly cards: MessagePart[] = [];
   /** Data looked up for the answer. */
   views: readonly ViewCard[] = [];
+  readonly #lookedUp = new Set<ToolOutcome | string>();
+  /** Answered before a change. A repeated call gets the same answer again (ADR-0063 §3), which has no card anymore. */
+  #outdated: ReadonlySet<ToolOutcome | string> = new Set();
 
   constructor(tools: readonly AssistantTool[], context: ToolContext, messageId: string, log: TurnLog, records: ActionRecorder) {
     this.#messageId = messageId;
@@ -176,14 +180,16 @@ class ToolGate {
 
   /** The cards that this round adds to the answer. What was looked up before a change is no longer how things are. */
   #show(outcomes: ReadonlyArray<ToolOutcome | string>): ReadonlyMap<ToolOutcome | string, ViewCard> {
-    if (outcomes.some((outcome) => typeof outcome !== 'string' && outcome.state === 'done')) {
+    for (const outcome of outcomes) this.#lookedUp.add(outcome);
+    if (outcomes.some((outcome) => typeof outcome !== 'string' && outcome.state === 'done' && !this.#outdated.has(outcome))) {
       this.views = [];
+      this.#outdated = new Set(this.#lookedUp);
       return new Map();
     }
     const found = new Map<ToolOutcome | string, ViewCard>();
     for (const outcome of outcomes) {
       const view = viewOf(outcome);
-      if (view) found.set(outcome, view);
+      if (view && !this.#outdated.has(outcome)) found.set(outcome, view);
     }
     const views = [...new Map([...this.views, ...found.values()].map((view) => [canonical(view), view])).values()];
     if (views.length > MAX_VIEWS) return new Map();

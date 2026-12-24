@@ -234,4 +234,25 @@ describe('cards of data, with the real services', () => {
     world.model.add(call(...diary(TODAY)), call('record_progress', { measureId: 'body-weight', value: 80 }), say('Registrei.'));
     expect(cardsOf((await world.send('pesei 80', guilherme)).events)).toMatchObject([{ type: 'result_card' }]);
   });
+
+  it('shows no card of a lookup repeated after a change, whose answer is the one from before', async () => {
+    const world = await makeWorld(new ScriptedModel());
+    const { guilhermeId } = world.family;
+    await weigh(world, guilhermeId, 84, '2026-12-01');
+    const lookup = call('get_progress_history', { memberId: guilhermeId, measureId: 'body-weight' });
+    world.model.add(lookup, call('record_progress', { measureId: 'body-weight', value: 80 }), lookup, say('Registrei.'));
+    const { events } = await world.send('pesei 80, como estou?', guilherme);
+    expect(cardsOf(events)).toMatchObject([{ type: 'result_card', meta: '80 kg · Hoje' }]);
+    expect(world.lastAnswers()[0]?.content).not.toContain('"card"');
+  });
+
+  it('tells the model about the card when the data is too long for it', async () => {
+    const world = await makeWorld(new ScriptedModel());
+    const { guilhermeId } = world.family;
+    // The history has no default period: about three months of daily entries go over the limit of a result.
+    const day = (index: number): string => new Date(Date.parse(`${TODAY}T00:00:00Z`) - index * 86_400_000).toISOString().slice(0, 10);
+    for (let index = 89; index >= 0; index -= 1) await weigh(world, guilhermeId, 80 + index / 10, day(index));
+    expect(await shown(world, 'get_progress_history', { memberId: guilhermeId, measureId: 'body-weight' })).toMatchObject({ stats: [{ value: '80 kg' }, { value: '−3 kg' }] });
+    expect(JSON.parse(world.lastAnswers()[0]?.content ?? '')).toMatchObject({ truncated: true, data: expect.any(String), card: { kind: 'measure_trend', stats: [{ value: '80 kg' }, {}] } });
+  });
 });
