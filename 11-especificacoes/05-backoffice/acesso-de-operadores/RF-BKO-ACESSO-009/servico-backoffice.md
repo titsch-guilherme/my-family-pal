@@ -1,6 +1,6 @@
 ---
 id: ESP-RF-BKO-ACESSO-009-servico-backoffice
-status: a atualizar   # a fazer | em implementação | implementada | a atualizar | obsoleta
+status: implementada   # a fazer | em implementação | implementada | a atualizar | obsoleta
 prontidao: pronta   # gerado
 responsavel: 
 rf: RF-BKO-ACESSO-009
@@ -108,3 +108,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 |---|---|---|
 | 2026-12-24 | criada | gerada a partir do RF aprovado |
 | 2026-12-24 | base alterada; status implementada → a atualizar | RF `RF-BKO-ACESSO-009` (8c090ce0→e5c65784) |
+| 2026-12-24 | status a atualizar → implementada |  |
