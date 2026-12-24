@@ -4,6 +4,7 @@ import { parseRuntimeConfig } from '@mfp/web-config';
 import { createWebRuntime } from '@mfp/web-runtime';
 import { WebRuntimeProvider } from '@mfp/web-runtime/react';
 import { act, cleanup, fireEvent, render, screen } from '@testing-library/react';
+import { useState, type ReactNode } from 'react';
 import { Link, MemoryRouter, Route, Routes } from 'react-router';
 import { afterEach, vi } from 'vitest';
 import { ActionsPage } from '../src/adapters/inbound/ui/ActionsPage.tsx';
@@ -107,14 +108,21 @@ const StartOfTheApp = () => (
   </>
 );
 
+/** The runtime of the app, with no service behind it. */
+export function Runtime({ children }: { readonly children: ReactNode }) {
+  const [runtime] = useState(() =>
+    createWebRuntime(parseRuntimeConfig({ environment: 'local', auth: { mode: 'dev' }, flags: {} }), {
+      app: 'web-app',
+      origin: 'http://localhost',
+      fetch: async () => Response.json({}),
+    }),
+  );
+  return <WebRuntimeProvider runtime={runtime}>{children}</WebRuntimeProvider>;
+}
+
 export async function open(gateway = new ScriptedGateway(), conversation?: Conversation, path = '/assistant', reducePhoto?: ReducePhoto, dictation?: Dictation) {
-  const runtime = createWebRuntime(parseRuntimeConfig({ environment: 'local', auth: { mode: 'dev' }, flags: {} }), {
-    app: 'web-app',
-    origin: 'http://localhost',
-    fetch: async () => Response.json({}),
-  });
   render(
-    <WebRuntimeProvider runtime={runtime}>
+    <Runtime>
       <MemoryRouter initialEntries={[path]}>
         <SnackbarProvider>
           <AssistantDependenciesProvider gateway={gateway} {...(conversation ? { conversation } : {})} {...(reducePhoto ? { reducePhoto } : {})} {...(dictation ? { dictation } : {})}>
@@ -127,7 +135,7 @@ export async function open(gateway = new ScriptedGateway(), conversation?: Conve
           </AssistantDependenciesProvider>
         </SnackbarProvider>
       </MemoryRouter>
-    </WebRuntimeProvider>,
+    </Runtime>,
   );
   await act(async () => {});
   return gateway;

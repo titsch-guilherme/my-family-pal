@@ -7,7 +7,7 @@ import { useDictation } from '../src/adapters/inbound/ui/use-dictation.tsx';
 import { browserDictation } from '../src/adapters/outbound/browser-dictation.ts';
 import { AssistantDependenciesProvider } from '../src/di/assistant-dependencies.tsx';
 import type { Dictation, DictationEnd, DictationListener, DictationSupport } from '../src/domain/dictation.ts';
-import { button, DONE, field, open, says, ScriptedGateway, send, STARTED, write } from './harness.tsx';
+import { button, DONE, field, open, Runtime, says, ScriptedGateway, send, STARTED, write } from './harness.tsx';
 
 class ScriptedMicrophone implements Dictation {
   readonly locales: string[] = [];
@@ -142,9 +142,11 @@ describe('the end of the speech', () => {
       return useDictation({ text, onText: setText, onSpoken, disabled: false }).button;
     };
     render(
-      <AssistantDependenciesProvider gateway={new ScriptedGateway()} dictation={microphone}>
-        <Field />
-      </AssistantDependenciesProvider>,
+      <Runtime>
+        <AssistantDependenciesProvider gateway={new ScriptedGateway()} dictation={microphone}>
+          <Field />
+        </AssistantDependenciesProvider>
+      </Runtime>,
     );
     await act(async () => {});
     await touch('Ditar');
