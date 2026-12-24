@@ -46,6 +46,17 @@ export interface HomeLaunched {
 const ON_OPEN = { retry: false, staleTime: 0, refetchOnMount: 'always' } as const;
 
 /**
+ * Waits between reads of a context that says "no family". Right after creating or joining one, a page that was reloaded
+ * no longer knows what it wrote, and the projection may still be behind: taken as read, the Home stayed blank (DIV-377).
+ */
+const NO_FAMILY_YET_MS = [1_000, 2_000, 4_000] as const;
+const pause = (ms: number, signal: AbortSignal) =>
+  new Promise<void>((resolve, reject) => {
+    const timer = setTimeout(resolve, ms);
+    signal.addEventListener('abort', () => (clearTimeout(timer), reject(signal.reason as Error)), { once: true });
+  });
+
+/**
  * The panel is for adults: the two summaries answer 403 to a dependent with an account (RN-INI-PAINEL-010), whose own
  * Home is the one of module 01 (DEC-313). Until that screen exists, the widgets that need a summary
  * stay out for them instead of showing an error that no retry fixes.
@@ -56,7 +67,18 @@ export function useHomeData(now: Date, launchedHere: HomeLaunched) {
   const gateway = useHomeGateway();
   const prefs = usePreferences();
 
-  const context = useQuery({ queryKey: [KEY, 'context'], ...ON_OPEN, queryFn: ({ signal }) => gateway.myContext({ signal }) });
+  const context = useQuery({
+    queryKey: [KEY, 'context'], ...ON_OPEN,
+    queryFn: async ({ signal }) => {
+      let read = await gateway.myContext({ signal });
+      for (const ms of NO_FAMILY_YET_MS) {
+        if (read.family) break;
+        await pause(ms, signal);
+        read = await gateway.myContext({ signal });
+      }
+      return read;
+    },
+  });
   const family = context.data?.family ?? null;
   const familyId = family?.familyId;
   const memberId = family?.memberId;

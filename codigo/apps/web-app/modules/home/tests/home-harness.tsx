@@ -22,7 +22,7 @@ function Where() {
 export const saved: unknown[] = [];
 const backend: PreferencesBackend = { load: async () => ({ dismissedNotices: [] }), save: async (u) => void saved.push(u) };
 
-export async function renderHome(options: { readonly state?: string; readonly gateway?: Partial<HomeGateway>; readonly navigation?: Partial<MainNavigationValue> } = {}) {
+export async function renderHome(options: { readonly state?: string; readonly gateway?: Partial<HomeGateway>; readonly navigation?: Partial<MainNavigationValue>; /** false: the test itself waits for what it opens. */ readonly settled?: boolean } = {}) {
   const gateway = { ...createFakeHomeGateway(0, options.state), ...options.gateway };
   const config = parseRuntimeConfig({ environment: 'local', auth: { mode: 'dev' }, flags: {} });
   const runtime = createWebRuntime(config, { app: 'web-app', origin: 'http://localhost', fetch: async () => Response.json({}) });
@@ -47,7 +47,7 @@ export async function renderHome(options: { readonly state?: string; readonly ga
       </HomeDependenciesProvider>
     </WebRuntimeProvider>,
   );
-  await screen.findByRole('heading', { level: 1, name: /Guilherme/ });
+  if (options.settled !== false) await screen.findByRole('heading', { level: 1, name: /Guilherme/ });
 }
 
 export const at = (hh: number, mm = 0) => vi.setSystemTime(new Date(2026, 11, 8, hh, mm));

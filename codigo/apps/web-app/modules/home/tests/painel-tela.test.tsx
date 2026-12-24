@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 // Mocked cases of the Home panel and of the guide per module (07-inicio, painel-da-familia and primeiros-passos): the
 // screen over the states of the approved prototype.
-import { DESTINATIONS, getMemberPreferences, resolveShortcuts, updateMemberPreferences } from '@mfp/web-navigation';
+import { DESTINATIONS, getMemberPreferences, resolveShortcuts, routes, updateMemberPreferences } from '@mfp/web-navigation';
 import { act, cleanup, fireEvent, screen, waitFor, within } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { createFakeHomeGateway } from '../src/adapters/outbound/fake-home-gateway.ts';
@@ -392,4 +392,28 @@ describe('RF-INI-PASSOS-004 Guia por módulo', () => {
     expect(getMemberPreferences().preferences.firstStepsDismissed?.value).toBe(true);
     await act(async () => {});
   });
+});
+
+describe('The Home while the context has no family (DIV-377)', () => {
+  const real = createFakeHomeGateway(0);
+  const without = async () => ({ ...(await real.myContext()), family: null });
+  const skeleton = () => screen.queryByLabelText('Carregando o Início');
+
+  it('[RF-INI-RESUMO-007] C05 família recém-criada que o serviço ainda não mostra: o espaço dos widgets fica na tela até a leitura trazer a família', async () => {
+    const reads = vi.fn(async () => (reads.mock.calls.length < 2 ? without() : real.myContext()));
+    await renderHome({ gateway: { myContext: reads }, settled: false });
+    await waitFor(() => expect(reads).toHaveBeenCalledTimes(1));
+    await act(async () => {});
+    expect(skeleton()).not.toBeNull();
+    expect(await screen.findByRole('region', { name: 'Diário da família' }, { timeout: 4_000 })).toBeTruthy();
+    expect(skeleton()).toBeNull();
+    expect(reads).toHaveBeenCalledTimes(2);
+  });
+
+  it('quem não tem família vai para "Criar sua família", como na tela Família, em vez de ficar com o Início em branco', async () => {
+    const reads = vi.fn(without);
+    await renderHome({ gateway: { myContext: reads }, settled: false });
+    await waitFor(() => expect(where()).toBe(routes.family.create()), { timeout: 9_000 });
+    expect(reads).toHaveBeenCalledTimes(4);
+  }, 12_000);
 });

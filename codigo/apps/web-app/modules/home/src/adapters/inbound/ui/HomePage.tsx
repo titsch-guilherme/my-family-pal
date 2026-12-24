@@ -28,7 +28,7 @@ import { useMainNavigation } from '@mfp/web-navigation/react';
 import type { UseQueryResult } from '@tanstack/react-query';
 import { Fragment, useCallback, useEffect, useMemo, useState, type MouseEvent, type ReactNode } from 'react';
 import { useOptionalSession } from '@mfp/web-auth/react';
-import { Link } from 'react-router';
+import { Link, Navigate } from 'react-router';
 import { localDate, weekStartOf } from '../../../domain/calendar.ts';
 import { firstName, greetingPeriod } from '../../../domain/greeting.ts';
 import type { Notice } from '../../../domain/notices.ts';
@@ -244,9 +244,13 @@ export function HomePage() {
   // A refresh that fails keeps the widgets it had, with the banner (CMP-003 of cr01): a widget shows its error only when
   // the first read failed (`isLoadingError`, not `isError`).
   const waitingForNetwork = isWaitingForNetwork(context);
-  const firstLoad = context.isPending && !waitingForNetwork;
+  const noFamily = context.data !== undefined && !context.data.family;
+  const firstLoad = (context.isPending || (noFamily && context.isFetching)) && !waitingForNetwork;
   const background = data.all.some((q) => q.isFetching && q.data !== undefined);
   const shortcuts = navigation?.shortcuts ?? [];
+
+  // Out of any family (left it, or removed): the same way out as the Family screen.
+  if (noFamily && !context.isFetching) return <Navigate to={routes.family.create()} replace />;
 
   return (
     <>
