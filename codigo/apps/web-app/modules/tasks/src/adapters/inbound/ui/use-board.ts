@@ -3,7 +3,7 @@
 import { useOnlineStatus, useSnackbar } from '@mfp/ui';
 import { isHttpError } from '@mfp/web-networking';
 import { keepPreviousData, useIsMutating, useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { useTasksDependencies } from '../../../di/tasks-dependencies.tsx';
 import { addDays, findOccurrence, isComplete, localDate, marked, markDate, unmarked, WEEK_DAYS, withOccurrence, type BoardContext, type BoardDay, type Occurrence } from '../../../domain/board.ts';
 import type { BoardFilter } from '../../../domain/filter.ts';
@@ -175,9 +175,19 @@ export function useBoardActions(context: BoardContext, date: string, today: stri
     }
   };
 
+  // A change waits for the one before it on the same task: the service could get "unmark" ahead of "mark" and leave it done.
+  const saving = useRef(new Map<string, Promise<unknown>>());
+  const saveInOrder = (change: Change): Promise<Occurrence | void> => {
+    const { occurrenceKey } = change.occurrence;
+    const before = saving.current.get(occurrenceKey);
+    const saved = before ? before.then(() => save(change), () => save(change)) : save(change);
+    saving.current.set(occurrenceKey, saved);
+    return saved;
+  };
+
   const { mutate } = useMutation({
     mutationKey: CHANGE,
-    mutationFn: save,
+    mutationFn: saveInOrder,
     onMutate: async (change) => {
       await client.cancelQueries({ queryKey: key });
       const next = onScreen(change);

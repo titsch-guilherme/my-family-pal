@@ -81,6 +81,26 @@ describe('RF-TAR-QUADRO-005 Marcar e desmarcar como feita', () => {
     expect(checked(guilherme, 'Café')).toBe(true);
   });
 
+  it('[RF-TAR-QUADRO-005] C02 unmarking before the mark is saved waits for it, so the service ends unmarked', async () => {
+    const saved: string[] = [];
+    let answer = () => {};
+    const { calls } = await renderTasks('/tasks', {
+      gateway: {
+        complete: () => new Promise<void>((resolve) => (answer = () => (saved.push('complete'), resolve()))),
+        reopen: async () => void saved.push('reopen'),
+      },
+    });
+    const guilherme = await group('Guilherme');
+    mark(guilherme, 'Treinar');
+    await waitFor(() => expect(checked(guilherme, 'Treinar')).toBe(true));
+    await waitFor(() => expect(calls.complete).toHaveBeenCalledOnce());
+    mark(guilherme, 'Treinar');
+    await waitFor(() => expect(checked(guilherme, 'Treinar')).toBe(false));
+    expect(calls.reopen).not.toHaveBeenCalled();
+    await act(async () => answer());
+    await waitFor(() => expect(saved).toEqual(['complete', 'reopen']));
+  });
+
   it('[RF-TAR-QUADRO-005] C06 a past day is corrected on that day, and today does not change', async () => {
     const { calls, state } = await renderTasks('/tasks?date=2026-12-07');
     expect(await screen.findByText('Esqueceu de marcar algo? Dá para corrigir os últimos 7 dias.')).toBeTruthy();

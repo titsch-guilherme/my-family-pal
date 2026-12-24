@@ -246,6 +246,8 @@ interface DayProps {
   readonly context: BoardContext;
   /** The whole day; `filter` says what of it shows. */
   readonly day: BoardDay;
+  /** The board is being read again: a task that is not in it yet can still come. */
+  readonly reading: boolean;
   /** The family has no task yet. */
   readonly starting: boolean;
   readonly filter: BoardFilter;
@@ -257,7 +259,7 @@ interface DayProps {
   readonly onOpenKey: (occurrenceKey: string | null) => void;
 }
 
-function Day({ context, day, starting, filter, filterChip, date, today, openKey, onOpenKey }: DayProps) {
+function Day({ context, day, reading, starting, filter, filterChip, date, today, openKey, onOpenKey }: DayProps) {
   const opened = openKey ? findOccurrence(day, openKey) : undefined;
   const snackbar = useSnackbar();
   const [whoDid, setWhoDid] = useState<Occurrence | null>(null);
@@ -267,7 +269,7 @@ function Day({ context, day, starting, filter, filterChip, date, today, openKey,
   const navigate = useNavigate();
   const { run, toggle, celebrating } = useBoardActions(context, date, today, setWhoDid);
   // A link (a reminder, the search) can point to a task that was deleted since then.
-  const missing = openKey !== null && !opened;
+  const missing = openKey !== null && !opened && !reading;
   useEffect(() => {
     if (!missing) return;
     snackbar({ text: t.tasks.gone });
@@ -384,7 +386,7 @@ export function BoardPage() {
       span === 'week' ? (
         <WeekBoard context={context.data} days={board.data.map((day) => filtered(day, filter))} today={today} filterChip={filterChip} />
       ) : (
-        <Day context={context.data} day={board.data[0]} starting={starting} filter={filter} filterChip={filterChip} date={date} today={today} openKey={params.get('task')} onOpenKey={(task) => change({ task }, true)} />
+        <Day context={context.data} day={board.data[0]} reading={board.isFetching} starting={starting} filter={filter} filterChip={filterChip} date={date} today={today} openKey={params.get('task')} onOpenKey={(task) => change({ task }, true)} />
       )
     ) : waiting ? (
       <EmptyState role="status" title={t.data.offlineAction} />
