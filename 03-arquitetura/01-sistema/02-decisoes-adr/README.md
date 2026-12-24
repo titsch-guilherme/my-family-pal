@@ -258,6 +258,6 @@ Criados pelo agente devops-qualidade; a seção "CI e testes" de cada componente
 
 ## Como adicionar
 
-1. Pegue o próximo número livre (hoje **ADR-0090**; o ADR-0083 foi recusado, DEC-933, e não se reaproveita; o ADR-0045 segue reservado, e os números ADR-0058 e ADR-0059 estão em uso ou reservados por outras frentes ainda não mescladas).
+1. Pegue o próximo número livre (hoje **ADR-0091**; o ADR-0083 foi recusado, DEC-933, e não se reaproveita; o ADR-0045 segue reservado, e os números ADR-0058 e ADR-0059 estão em uso ou reservados por outras frentes ainda não mescladas).
 2. Crie `NNNN-titulo-em-kebab.md` com o template e `status: proposto`.
 3. Inclua a linha neste índice e, se mudar a lista de decisões, em `03-arquitetura/README.md`.

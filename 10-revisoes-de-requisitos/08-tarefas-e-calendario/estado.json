@@ -1,6 +1,6 @@
 {
   "modulo": "08-tarefas-e-calendario",
-  "atualizado": "2026-12-24T01:58:08",
+  "atualizado": "2026-12-24T02:01:21",
   "itens": {
     "PQ:TAR-P-01": {
       "tipo": "PQ",
@@ -3045,7 +3045,7 @@
   "auditorias": [
     {
       "data": "2026-12-24",
-      "gerado_em": "2026-12-24T01:58:07",
+      "gerado_em": "2026-12-24T02:01:21",
       "total_rf": 51,
       "prontos": 0,
       "percentual": 0.0,
@@ -3053,7 +3053,7 @@
       "arquivo": "2026-12-24-auditoria.html",
       "aprovados": {
         "MOD": 1,
-        "PQ": 23,
+        "PQ": 24,
         "RF": 51,
         "CAP": 9,
         "ART": 1,

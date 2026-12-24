@@ -98,7 +98,7 @@ Eventos podem revelar consultas, escola e trabalho, e tarefas, estrelas e hábit
 
 | # | Pergunta | Sugestão registrada | Afeta |
 |---|---|---|---|
-| TAR-P-01 | A família vê um módulo só ou dois? O pedido junta tarefas e calendário | **Decidido em 2026-12-24 (r01): aceita a sugestão.** Um módulo, com dois destinos na navegação: **Tarefas** e **Calendário**, no fim da ordem atual, com "Mais" (`RF-APP-NAV-010`) quando não couberem | todo o módulo; `RF-APP-NAV-001`; PQ-1240 |
+| TAR-P-01 | A família vê um módulo só ou dois? O pedido junta tarefas e calendário | Um módulo, com dois destinos na navegação: **Tarefas** e **Calendário**, no fim da ordem atual. O item "Mais" (`RF-APP-NAV-010`) já resolve quando não couberem (decidido em 2026-12-24, TAR-P-01) | todo o módulo; `RF-APP-NAV-001`; PQ-1240 |
 | TAR-P-02 | Uma rotina pode ser de mais de uma parte do dia? | Sim. Cada parte tem a própria marcação ("Colocar ração" de manhã e à noite) (decidido em 2026-12-24, TAR-P-02) | `RF-TAR-ROTINA-001`, `RN-TAR-ROTINA-003`; PQ-1241 |
 | TAR-P-03 | Dá para corrigir a marcação de um dia passado? | Sim, dos últimos 7 dias, abrindo o dia. A rotina corrigida conta naquele dia e não mexe em hoje (decidido em 2026-12-24, TAR-P-03) | `RF-TAR-QUADRO-005`, `RN-TAR-QUADRO-011`; PQ-1242 |
 | TAR-P-04 | Em que fuso o dia vira para a família? Hoje a família não tem fuso guardado no app | **Decidido em 2026-12-24 (r01):** não há fuso da família. Instantes são guardados em UTC; a tarefa pertence a uma data, sem horário; "hoje" é definido pelo cliente, que busca os itens da data dele. Manhã, tarde e noite usam as janelas já definidas para o cardápio (`RN-INI-RESUMO-003`) | `RN-TAR-QUADRO-004`, `RN-TAR-CHORE-009`, `RN-TAR-QUADRO-002`, `RN-TAR-CALENDARIO-003`; ADR-0087; PQ-1243 |

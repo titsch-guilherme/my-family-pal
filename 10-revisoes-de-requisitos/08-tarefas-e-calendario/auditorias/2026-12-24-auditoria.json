@@ -3,7 +3,7 @@
   "titulo": "08-tarefas-e-calendario",
   "sigla": "TAR",
   "data": "2026-12-24",
-  "gerado_em": "2026-12-24T01:58:07",
+  "gerado_em": "2026-12-24T02:01:21",
   "total_rf": 51,
   "prontos": 0,
   "percentual": 0.0,
@@ -6936,12 +6936,11 @@
     },
     "PQ": {
       "total": 24,
-      "aprovado": 23,
-      "em_revisao": 1,
+      "aprovado": 24,
+      "em_revisao": 0,
       "rascunho": 0,
       "rejeitado": 0,
-      "rev_aprovado": 21,
-      "invalidado": 1
+      "rev_aprovado": 22
     },
     "RF": {
       "total": 51,
@@ -7008,15 +7007,6 @@
   "avisos": [],
   "revisao_adiada": false,
   "alterados_desde_decisao": [
-    {
-      "chave": "PQ:TAR-P-01",
-      "tipo": "PQ",
-      "id": "TAR-P-01",
-      "titulo": "A família vê um módulo só ou dois? O pedido junta tarefas e calendário",
-      "decisao": "aprovado",
-      "rodada": "2026-12-24-r01",
-      "invalida_aprovacao": true
-    },
     {
       "chave": "PQ:TAR-P-04",
       "tipo": "PQ",
