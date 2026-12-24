@@ -29,6 +29,11 @@ const cardText = (part: MessagePart, interrupted: boolean, asked: Asked | undefi
     }
     case 'result_card':
       return JSON.stringify({ done: part.title, ...(part.meta ? { what: part.meta } : {}), ...((part.undo as { state: string } | undefined)?.state === 'done' ? { undone: true } : {}) });
+    // With the ids: the answer to it is one of them.
+    case 'choice': {
+      const { options, selectedOptionId } = part;
+      return JSON.stringify({ askedWhich: options, ...(selectedOptionId ? { chosenId: selectedOptionId } : {}) });
+    }
     case 'notice':
       return part.messageKey === 'assistant.error.partial' ? JSON.stringify({ notDone: (part.params as { item: string }).item }) : undefined;
     default:

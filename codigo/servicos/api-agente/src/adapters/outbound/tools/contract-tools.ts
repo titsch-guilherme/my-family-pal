@@ -6,6 +6,7 @@ import { localDate } from '../../../domain/local-date.ts';
 import { notApplied } from '../../../domain/notices.ts';
 import type { ChatRole } from '../../../domain/suggestions.ts';
 import type { AssistantTool, CommandSender, ToolCatalog, ToolContext, ToolOutcome } from '../../../ports/tools.ts';
+import { askToChoose } from './ask-to-choose.ts';
 import { CATALOG_VERSION, TOOL_DEFINITIONS } from './catalog.generated.ts';
 import { CONFIRMATIONS, leaveFamily } from './confirmations.ts';
 import { MAX_VALUE, textOf } from './labels.ts';
@@ -166,16 +167,14 @@ const behaviorOf = (definition: ToolDefinition, services: ServiceClient): Pick<A
   return definition.confirmation && !mayBeDirect ? { change: 'confirmed', run: proposal(definition, services) } : { change: 'direct', ...direct(definition, services) };
 };
 
+const checked = (tool: Omit<AssistantTool, 'validate'>): AssistantTool => {
+  const validate = ajv.compile(tool.inputSchema);
+  return { ...tool, validate: (args) => (validate(args) ? [] : problemsOf(validate)) };
+};
+
 const toolOf = (definition: ToolDefinition, services: ServiceClient): AssistantTool => {
   const { name, description, inputSchema } = definition;
-  const validate = ajv.compile(inputSchema);
-  return {
-    name,
-    description,
-    inputSchema,
-    validate: (args) => (validate(args) ? [] : problemsOf(validate)),
-    ...behaviorOf(definition, services),
-  };
+  return checked({ name, description, inputSchema, ...behaviorOf(definition, services) });
 };
 
 export const createCommandSender = (services: ServiceClient): CommandSender => ({
@@ -191,7 +190,7 @@ export const createCommandSender = (services: ServiceClient): CommandSender => (
 });
 
 export const createToolCatalog = (services: ServiceClient, definitions: readonly ToolDefinition[] = TOOL_DEFINITIONS): ToolCatalog => {
-  const all = definitions.map((definition) => ({ adultsOnly: definition.adultsOnly, tool: toolOf(definition, services) }));
+  const all = [...definitions.map((definition) => ({ adultsOnly: definition.adultsOnly, tool: toolOf(definition, services) })), { adultsOnly: false, tool: checked(askToChoose(services)) }];
   const everyone = all.map(({ tool }) => tool);
   const dependents = all.filter(({ adultsOnly }) => !adultsOnly).map(({ tool }) => tool);
   return { version: CATALOG_VERSION, offeredTo: (role: ChatRole) => (role === 'dependent' ? dependents : everyone) };

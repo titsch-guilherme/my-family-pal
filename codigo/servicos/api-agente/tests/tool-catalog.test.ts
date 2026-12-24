@@ -24,6 +24,7 @@ describe('tools (ADR-0052 §3)', () => {
       'add_food_to_family_catalog',
       'approve_weekly_menu',
       'archive_workout_plan',
+      'ask_to_choose',
       'cancel_invite',
       'choose_workout_plan',
       'convert_dependent_to_adult',

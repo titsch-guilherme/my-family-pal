@@ -1,5 +1,6 @@
 import DeleteAllConversations from '@mfp/contracts/agent/commands/DeleteAllConversations.v1.json' with { type: 'json' };
 import DeleteConversation from '@mfp/contracts/agent/commands/DeleteConversation.v1.json' with { type: 'json' };
+import RateAssistantMessage from '@mfp/contracts/agent/commands/RateAssistantMessage.v1.json' with { type: 'json' };
 import ResolvePendingAction from '@mfp/contracts/agent/commands/ResolvePendingAction.v1.json' with { type: 'json' };
 import SendMessage from '@mfp/contracts/agent/commands/SendMessage.v1.json' with { type: 'json' };
 import StopResponse from '@mfp/contracts/agent/commands/StopResponse.v1.json' with { type: 'json' };
@@ -13,6 +14,7 @@ import type { Handlers } from '../../../application/handlers.ts';
 import type { Answer } from '../../../application/send-message.ts';
 import type { Alert } from '../../../ports/alert.ts';
 import type { Caller } from '../../../ports/caller.ts';
+import type { RatingLog } from '../../../ports/rating-log.ts';
 
 interface OperationBase {
   readonly name: string;
@@ -29,7 +31,7 @@ export type Operation =
   /** Command answered as `text/event-stream` (ADR-0056): refused before the first event like any other, or answered to the end. */
   | (OperationBase & { readonly kind: 'stream'; readonly open: (caller: Caller, input: never) => Promise<Answer> });
 
-type Run = (caller: Caller, input: never, alert: Alert) => Promise<unknown>;
+type Run = (caller: Caller, input: never, logs: { readonly alert: Alert; readonly rating: RatingLog }) => Promise<unknown>;
 
 interface CommandContract {
   readonly title: string;
@@ -38,15 +40,18 @@ interface CommandContract {
   readonly properties: object;
   readonly required?: readonly string[];
   readonly anyOf?: readonly object[];
+  readonly if?: object;
+  readonly else?: object;
 }
 
 /** Without the meta-schema and `x-*` keys, which are documentation and not validation. */
-const bodySchema = ({ type, additionalProperties, properties, required, anyOf }: CommandContract): JsonSchema => ({
+const bodySchema = ({ type, additionalProperties, properties, required, anyOf, if: condition, else: otherwise }: CommandContract): JsonSchema => ({
   type,
   additionalProperties,
   properties,
   ...(required ? { required } : {}),
   ...(anyOf ? { anyOf } : {}),
+  ...(condition && otherwise ? { if: condition, else: otherwise } : {}),
 });
 
 const query = (contract: { title: string; properties: { params: object } }, run: Run): Operation => ({
@@ -63,14 +68,15 @@ const command = (contract: CommandContract, run: Run): Operation => ({
   run,
 });
 
-export const operationsOf = ({ getAssistantStart, conversations, listMyActions, resolvePendingAction, sendMessage, undoAction }: Handlers): readonly Operation[] => [
+export const operationsOf = ({ getAssistantStart, conversations, listMyActions, rateMessage, resolvePendingAction, sendMessage, undoAction }: Handlers): readonly Operation[] => [
   query(GetAssistantStart, getAssistantStart),
   query(ListConversations, conversations.list),
   query(GetConversation, conversations.get),
   query(ListMyAssistantActions, listMyActions),
   { name: SendMessage.title, kind: 'stream', inputSchema: bodySchema(SendMessage), open: sendMessage },
-  command(ResolvePendingAction, resolvePendingAction),
+  command(ResolvePendingAction, (caller, input, { alert }) => resolvePendingAction(caller, input, alert)),
   command(UndoAssistantAction, undoAction),
+  command(RateAssistantMessage, (caller, input, { rating }) => rateMessage(caller, input, rating)),
   command(StopResponse, conversations.stop),
   command(DeleteConversation, conversations.delete),
   command(DeleteAllConversations, conversations.deleteAll),

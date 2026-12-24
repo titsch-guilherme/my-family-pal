@@ -1,5 +1,6 @@
 import type { Conversation, ConversationSummary, Message } from '../domain/conversation.ts';
 import type { PendingAction } from '../domain/pending-action.ts';
+import type { Rating, SharedConversation } from '../domain/rating.ts';
 
 export interface ConversationPage {
   readonly items: readonly ConversationSummary[];
@@ -29,6 +30,15 @@ export type TurnStart =
   | { readonly state: 'started' | 'busy' | 'missing' }
   /** This `clientMessageId` was already received: where its answer is. */
   | ({ readonly state: 'duplicate' } & SentRequest);
+
+export interface MessageRating {
+  readonly conversationId: string;
+  readonly messageId: string;
+  /** Absent: without a rating from now on. */
+  readonly rating?: Rating;
+  /** Absent: no copy of this conversation is kept for the message, not even one sent before. */
+  readonly shared?: SharedConversation;
+}
 
 export interface TurnHead {
   readonly updatedAt: string;
@@ -70,6 +80,8 @@ export interface ConversationRepository {
   finishAction(userId: string, action: PendingAction, answer: Message, updatedAt?: string): Promise<void>;
   /** The result card of this action shows that it was undone. Does nothing when the conversation is gone. */
   markUndone(userId: string, conversationId: string, actionId: string): Promise<void>;
+  /** Does nothing when the message is gone. The copy goes with the conversation and with the account. */
+  rate(userId: string, rating: MessageRating): Promise<void>;
   /** Does nothing when that answer is not being written. */
   requestStop(userId: string, conversationId: string, messageId: string): Promise<void>;
   /** Also `true` when the conversation was deleted. */

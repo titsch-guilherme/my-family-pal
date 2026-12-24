@@ -15,6 +15,7 @@ interface Update extends Names {
 interface Write {
   readonly Put?: Names & { readonly Item: Item; readonly ConditionExpression?: string };
   readonly Update?: Update;
+  readonly Delete?: Names & { readonly Key: Item; readonly ConditionExpression?: string };
 }
 
 /** `parts[1].#undo`: where it is inside an item. */
@@ -107,7 +108,7 @@ export class FakeTable {
 
   /** All or nothing, as in DynamoDB. */
   #write(writes: Write[], errorName: string): unknown {
-    const keyOf = ({ Put, Update }: Write): Item => (Put?.Item ?? Update?.Key) as Item;
+    const keyOf = ({ Put, Update, Delete }: Write): Item => (Put?.Item ?? Update?.Key ?? Delete?.Key) as Item;
     const current = (write: Write) => this.items.find((item) => item.PK === keyOf(write).PK && item.SK === keyOf(write).SK);
     if (this.conflicts > 0) {
       this.conflicts -= 1;
@@ -115,7 +116,7 @@ export class FakeTable {
       throw Object.assign(new Error('conflict'), { name, CancellationReasons: writes.map(() => ({ Code: 'TransactionConflict' })) });
     }
     const reasons = writes.map((write) => {
-      const { ConditionExpression, UpdateExpression = '', ...names } = (write.Put ?? write.Update) as Update;
+      const { ConditionExpression, UpdateExpression = '', ...names } = (write.Put ?? write.Update ?? write.Delete) as Update;
       const reserved = RESERVED.exec(`${ConditionExpression ?? ''} ${UpdateExpression}`);
       if (reserved) throw new Error(`ValidationException: Attribute name is a reserved keyword; reserved keyword: ${reserved[1]}`);
       return { Code: !ConditionExpression || holds(ConditionExpression, current(write) ?? {}, names) ? 'None' : 'ConditionalCheckFailed' };
@@ -124,8 +125,10 @@ export class FakeTable {
     for (const write of writes) {
       const before = current(write);
       const { PK, SK } = keyOf(write);
+      this.items = this.items.filter((item) => item !== before);
+      if (write.Delete) continue;
       const after = write.Put ? write.Put.Item : updated({ ...before, PK, SK }, write.Update as Update);
-      this.items = [...this.items.filter((item) => item !== before), after];
+      this.items = [...this.items, after];
     }
     return {};
   }

@@ -83,7 +83,10 @@ export const registerRoutes = (app: ServiceApp, { authenticator, operations }: R
     const key = operation.kind === 'query' ? undefined : requireKey(rawKey);
     const input = validated(request, operation, rawInput ?? {});
     if (operation.kind === 'stream') return eventStream(reply, await operation.open(caller, input));
-    const result = await operation.run(caller, input, (event, fields) => request.log.error({ event, ...fields }, event));
+    const result = await operation.run(caller, input, {
+      alert: (event, fields) => request.log.error({ event, ...fields }, event),
+      rating: (event, fields) => request.log.info({ event, ...fields }, event),
+    });
     return key === undefined ? result : commandResponse(key, { result });
   };
 

@@ -1,7 +1,8 @@
 import { ValidationError } from '@mfp/service-kit/errors';
 import type { Conversation, Message } from '../../../domain/conversation.ts';
 import type { PendingAction } from '../../../domain/pending-action.ts';
-import type { ConversationPage, ConversationRepository, NewTurn, SentRequest, TurnHead, TurnStart } from '../../../ports/conversation-repository.ts';
+import type { SharedConversation } from '../../../domain/rating.ts';
+import type { ConversationPage, ConversationRepository, MessageRating, NewTurn, SentRequest, TurnHead, TurnStart } from '../../../ports/conversation-repository.ts';
 
 /** Local runs and tests only (ADR-0067). The cursor is the position in the list. */
 export class MemoryConversationRepository implements ConversationRepository {
@@ -11,6 +12,9 @@ export class MemoryConversationRepository implements ConversationRepository {
   readonly #active = new Map<string, { messageId: string; until: string; stop: boolean }>();
 
   readonly #actions = new Map<string, PendingAction>();
+
+  /** What people sent to the team. */
+  readonly shared = new Map<string, SharedConversation>();
 
   put(userId: string, conversation: Conversation): void {
     const own = this.#byUser.get(userId) ?? new Map<string, Conversation>();
@@ -38,7 +42,7 @@ export class MemoryConversationRepository implements ConversationRepository {
 
   delete(userId: string, conversationId: string): Promise<void> {
     this.#byUser.get(userId)?.delete(conversationId);
-    for (const [key, action] of this.#actions) if (key.startsWith(`${userId} `) && action.conversationId === conversationId) this.#actions.delete(key);
+    for (const own of [this.#actions, this.shared]) for (const [key, item] of own) if (key.startsWith(`${userId} `) && item.conversationId === conversationId) own.delete(key);
     return Promise.resolve();
   }
 
@@ -109,6 +113,16 @@ export class MemoryConversationRepository implements ConversationRepository {
     const found = this.#byUser.get(userId)?.get(conversationId);
     const parts = (each: Message) => each.parts.map((part) => (part.type === 'result_card' && part.actionId === actionId ? { ...part, undo: { state: 'done' } } : part));
     if (found) this.put(userId, { ...found, messages: found.messages.map((each) => ({ ...each, parts: parts(each) })) });
+    return Promise.resolve();
+  }
+
+  rate(userId: string, { conversationId, messageId, rating, shared }: MessageRating): Promise<void> {
+    const found = this.#byUser.get(userId)?.get(conversationId);
+    if (!found) return Promise.resolve();
+    const rated = ({ rating: _before, ...message }: Message): Message => ({ ...message, ...(rating ? { rating } : {}) });
+    this.put(userId, { ...found, messages: found.messages.map((each) => (each.messageId === messageId ? rated(each) : each)) });
+    if (shared) this.shared.set(`${userId} ${messageId}`, shared);
+    else this.shared.delete(`${userId} ${messageId}`);
     return Promise.resolve();
   }
 

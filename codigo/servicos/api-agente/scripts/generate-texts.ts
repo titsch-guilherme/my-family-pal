@@ -121,6 +121,8 @@ const KEYS = [
   'restrictions.explain',
   'restrictions.noDiet',
   'restrictions.title',
+  'role.admin',
+  'role.member',
   'targets.editTitle',
   'targets.remove',
   'targets.removeBody',

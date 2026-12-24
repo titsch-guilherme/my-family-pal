@@ -4,6 +4,7 @@ import { createConversationHandlers } from '../application/conversations.ts';
 import { getAssistantStartHandler } from '../application/get-assistant-start.ts';
 import type { Handlers } from '../application/handlers.ts';
 import { listMyActionsHandler } from '../application/list-my-actions.ts';
+import { rateMessageHandler } from '../application/rate-message.ts';
 import { resolvePendingActionHandler } from '../application/resolve-pending-action.ts';
 import { sendMessageHandler, type Assistant } from '../application/send-message.ts';
 import { undoActionHandler } from '../application/undo-action.ts';
@@ -91,6 +92,7 @@ export const createContainer = async (config: Config, overrides: Overrides = {})
       getAssistantStart: getAssistantStartHandler({ members, availability }),
       conversations: createConversationHandlers({ conversations, clock }),
       listMyActions: listMyActionsHandler({ members, dependents: overrides.dependents ?? family, actions, clock }),
+      rateMessage: rateMessageHandler({ conversations, clock }),
       resolvePendingAction: resolvePendingActionHandler({ members, conversations, clock, actions, commands }),
       undoAction: undoActionHandler({ members, conversations, clock, actions, commands }),
       sendMessage: sendMessageHandler({

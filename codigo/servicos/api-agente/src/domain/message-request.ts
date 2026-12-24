@@ -1,13 +1,16 @@
+import type { Chosen } from './choice.ts';
 import type { SuggestionId } from './suggestions.ts';
 
 export type Locale = 'pt-BR' | 'en-US';
 
-/** Input of CMD-SendMessage this version answers; photo, choice and workout session come with their own capabilities. */
+/** Input of CMD-SendMessage this version answers; photo and workout session come with their own capabilities. */
 export interface MessageRequest {
   readonly conversationId?: string;
   readonly clientMessageId: string;
   readonly text?: string;
   readonly suggestionId?: string;
+  /** A touch on one of the buttons of a question. */
+  readonly choice?: Chosen;
   readonly locale: Locale;
   readonly inputMode?: 'text' | 'voice';
 }

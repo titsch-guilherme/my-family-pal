@@ -1,6 +1,7 @@
 import { setTimeout as sleep } from 'node:timers/promises';
 import { ConflictError, ForbiddenError, NotFoundError, ValidationError } from '@mfp/service-kit/errors';
 import { AnswerText } from '../domain/answer-text.ts';
+import { openOption } from '../domain/choice.ts';
 import { previewOf, retentionCutoff, titleOf, type Message, type MessagePart } from '../domain/conversation.ts';
 import { costOf, monthOf, type ModelPrices, type TurnLimits } from '../domain/limits.ts';
 import { CONFIRMATION_MS, PROPOSAL_MS, confirmationCard, currentCards, proposalCard, summaryOf, type PendingAction } from '../domain/pending-action.ts';
@@ -127,6 +128,14 @@ export const sendMessageHandler = (deps: SendMessageDeps) => {
     return args && { pendingActionId, args };
   };
 
+  /** What the touched button says is what was asked. */
+  const chosenText = async (userId: string, { conversationId, choice }: MessageRequest): Promise<string | undefined> => {
+    if (!choice || !conversationId) return undefined;
+    const option = openOption((await conversations.find(userId, conversationId, 1))?.messages ?? [], choice);
+    if (!option) throw new ConflictError('This question is no longer open.', 'choice-not-open');
+    return option.label;
+  };
+
   /** The action waiting for the touch, and its card as the last part of the answer. */
   const pendingFrom = ({ member, conversationId, message }: Started, { outcome }: TurnResult): { action: PendingAction; card: MessagePart } | undefined => {
     if (outcome.state !== 'complete') return undefined;
@@ -184,7 +193,9 @@ export const sendMessageHandler = (deps: SendMessageDeps) => {
           },
         );
         const pending = pendingFrom(started, result);
-        const cards = [...result.cards, ...(citesEmergency(text) ? [EMERGENCY_NOTICE] : []), ...(pending ? [pending.card] : [])];
+        const { choice } = result.outcome.state === 'complete' ? result.outcome : {};
+        const question: readonly MessagePart[] = choice ? [{ type: 'choice', choiceId: newId(clock.now().getTime()), options: choice }] : [];
+        const cards = [...result.cards, ...question, ...(citesEmergency(text) ? [EMERGENCY_NOTICE] : []), ...(pending ? [pending.card] : [])];
         const finished = messageFrom(message, result, cards);
         const cost = costOf(result.usage, assistant.prices);
         if (cost > 0) await usage.addFamilyCost(member.familyId, monthOf(startedAt), cost).catch(log.error);
@@ -228,8 +239,8 @@ export const sendMessageHandler = (deps: SendMessageDeps) => {
   };
 
   return async (caller: Caller, request: MessageRequest): Promise<Answer> => {
-    const text = requestText(request);
-    if (!text) throw new ValidationError('This version answers text and suggestions only.', [{ pointer: '/text', detail: 'required' }]);
+    const written = requestText(request);
+    if (!written && !(request.choice && request.conversationId)) throw new ValidationError('This version answers text, suggestions and choices only.', [{ pointer: '/text', detail: 'required' }]);
     // Read on every request: who left the family, or changed role, is treated as such right away (RN-IA-LIMITES-012).
     const member = await members.read(caller);
     if (!member) throw new ForbiddenError('The assistant needs a family.', 'not-a-family-member');
@@ -238,6 +249,7 @@ export const sendMessageHandler = (deps: SendMessageDeps) => {
     // Sent again: it takes nothing from the limits, and they do not hide an answer that already exists.
     const sent = await conversations.findSent(caller.userId, request.clientMessageId);
     if (sent) return resent(caller.userId, sent, now);
+    const text = written ?? (await chosenText(caller.userId, request)) ?? '';
     const userMessageId = newId(now.getTime());
     const messageId = newId(now.getTime() + 1);
     const current = await availability.read(caller.userId, member);
@@ -254,7 +266,7 @@ export const sendMessageHandler = (deps: SendMessageDeps) => {
       ...(request.conversationId ? {} : { title: titleOf(text) }),
       clientMessageId: request.clientMessageId,
       messages: [
-        { messageId: userMessageId, role: 'user', createdAt, state: 'complete', inputMode: request.inputMode ?? 'text', parts: [{ type: 'text', text }] },
+        { messageId: userMessageId, role: 'user', createdAt, state: 'complete', inputMode: request.inputMode ?? 'text', parts: [{ type: 'text', text }], ...(request.choice && !written ? { choice: request.choice } : {}) },
         message,
       ],
       now: createdAt,

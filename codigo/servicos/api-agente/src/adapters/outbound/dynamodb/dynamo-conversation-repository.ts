@@ -2,7 +2,7 @@ import { BatchWriteCommand, GetCommand, QueryCommand, TransactWriteCommand, Upda
 import { ValidationError } from '@mfp/service-kit/errors';
 import type { Conversation, ConversationSummary, Message } from '../../../domain/conversation.ts';
 import type { PendingAction } from '../../../domain/pending-action.ts';
-import type { ConversationPage, ConversationRepository, NewTurn, SentRequest, TurnHead, TurnStart } from '../../../ports/conversation-repository.ts';
+import type { ConversationPage, ConversationRepository, MessageRating, NewTurn, SentRequest, TurnHead, TurnStart } from '../../../ports/conversation-repository.ts';
 import type { DocumentClientLike } from './document-client.ts';
 
 /** Local index `PK` + `updatedAt`: strongly consistent, so a deleted conversation is gone from the next list. */
@@ -18,6 +18,7 @@ export const messagesKey = (userId: string, conversationId: string) => `USER#${u
 
 const messageKey = (messageId: string) => `MSG#${messageId}`;
 const sentKey = (clientMessageId: string) => `SENT#${clientMessageId}`;
+const sharedKey = (messageId: string) => `SHARED#${messageId}`;
 const actionKey = (pendingActionId: string) => `ACTION#${pendingActionId}`;
 
 /** An app only sends the same message again shortly after the first attempt. */
@@ -56,7 +57,7 @@ const summaryOf = ({ conversationId, title, updatedAt, preview }: ConversationSu
   ...(preview ? { preview } : {}),
 });
 
-const messageOf = ({ messageId, role, createdAt, state, inputMode, rating, parts, executingUntil, filtered }: Message): Message => ({
+const messageOf = ({ messageId, role, createdAt, state, inputMode, rating, parts, choice, executingUntil, filtered }: Message): Message => ({
   messageId,
   role,
   createdAt,
@@ -64,6 +65,7 @@ const messageOf = ({ messageId, role, createdAt, state, inputMode, rating, parts
   ...(inputMode ? { inputMode } : {}),
   ...(rating ? { rating } : {}),
   parts,
+  ...(choice ? { choice } : {}),
   ...(executingUntil ? { executingUntil } : {}),
   ...(filtered ? { filtered } : {}),
 });
@@ -110,6 +112,7 @@ const isConditionFailed = (error: unknown): boolean =>
  *   while an answer is being written it also has `activeMessageId`, `activeUntil` and, after "Parar", `stopMessageId`;
  * - message sent: `PK=USER#<userId>`, `SK=SENT#<clientMessageId>` (`ttl`), so that sending it again is not a new request;
  * - action waiting for a touch, or decided: `PK=USER#<userId>`, `SK=ACTION#<pendingActionId>` (`ttl`);
+ * - conversation the person sent to the team: `PK=USER#<userId>`, `SK=SHARED#<messageId>` (`ttl`), read only by the team;
  * - message: `PK=USER#<userId>#CONV#<conversationId>`, `SK=MSG#<messageId>` (ULID: time order).
  */
 export class DynamoConversationRepository implements ConversationRepository {
@@ -181,7 +184,7 @@ export class DynamoConversationRepository implements ConversationRepository {
   async erase(userId: string): Promise<void> {
     await this.deleteAll(userId);
     // What was sent, the decided actions and the counters of `DynamoUsageRepository`, all in the partition of the person.
-    for (const prefix of ['SENT#', 'ACTION#', 'USAGE#']) await this.#deleteKeys(await this.#keys(userKey(userId), prefix));
+    for (const prefix of ['SENT#', 'ACTION#', 'SHARED#', 'USAGE#']) await this.#deleteKeys(await this.#keys(userKey(userId), prefix));
   }
 
   async findSent(userId: string, clientMessageId: string): Promise<SentRequest | undefined> {
@@ -331,6 +334,24 @@ export class DynamoConversationRepository implements ConversationRepository {
     });
   }
 
+  async rate(userId: string, { conversationId, messageId, rating, shared }: MessageRating): Promise<void> {
+    const copyKey = { PK: userKey(userId), SK: sharedKey(messageId) };
+    await this.#writeIf([
+      {
+        Update: {
+          TableName: this.#tableName,
+          Key: { PK: messagesKey(userId, conversationId), SK: messageKey(messageId) },
+          UpdateExpression: rating ? 'SET rating = :rating' : 'REMOVE rating',
+          ConditionExpression: 'attribute_exists(PK)',
+          ...(rating ? { ExpressionAttributeValues: { ':rating': rating } } : {}),
+        },
+      },
+      shared
+        ? { Put: { TableName: this.#tableName, Item: { ...copyKey, ...shared, ttl: Math.floor(Date.parse(shared.expiresAt) / 1000) } } }
+        : { Delete: { TableName: this.#tableName, Key: copyKey } },
+    ]);
+  }
+
   /** All or nothing. `false` when a condition does not hold. */
   async #writeIf(items: NonNullable<TransactWriteCommandInput['TransactItems']>): Promise<boolean> {
     try {
@@ -378,13 +399,13 @@ export class DynamoConversationRepository implements ConversationRepository {
     return ((await this.#client.send(new GetCommand({ TableName: this.#tableName, Key, ConsistentRead: true }))) as { Item?: T }).Item;
   }
 
-  /** The messages, and the actions proposed in it: they carry names of people. Actions are few, for the `ttl` removes them. */
+  /** The messages, the actions proposed in it and what was sent of it to the team. These are few, for the `ttl` removes them. */
   async #heldKeys(userId: string, conversationId: string): Promise<Key[]> {
-    const [messages, actions] = await Promise.all([
+    const [messages, ...others] = await Promise.all([
       this.#keys(messagesKey(userId, conversationId), 'MSG#'),
-      this.#queryAll<Key & Pick<PendingAction, 'conversationId'>>(userKey(userId), 'ACTION#', 'PK, SK, conversationId'),
+      ...['ACTION#', 'SHARED#'].map((prefix) => this.#queryAll<Key & Pick<PendingAction, 'conversationId'>>(userKey(userId), prefix, 'PK, SK, conversationId')),
     ]);
-    return [...messages, ...actions.filter((action) => action.conversationId === conversationId)];
+    return [...messages, ...others.flat().filter((item) => item.conversationId === conversationId).map(({ PK, SK }) => ({ PK, SK }))];
   }
 
   #keys(PK: string, prefix: string): Promise<Key[]> {
