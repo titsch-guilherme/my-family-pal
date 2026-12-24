@@ -34,6 +34,7 @@ jobs:
           python3 -I 07-devops/ci-cd/_ferramentas/gerar_indices.py --verificar
           python3 -I 07-devops/ci-cd/_ferramentas/gerar_indices.py
           python3 -I 07-devops/ci-cd/_ferramentas/test_resolver_gerados.py
+          python3 -I 07-devops/ci-cd/_ferramentas/test_juntar_json.py
       - name: One file per decision, divergence and question, no repeated id (DEC-1360)
         if: always()
         run: |

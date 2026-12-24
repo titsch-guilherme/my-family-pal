@@ -47,7 +47,7 @@ interface Schema {
 
 interface Contract {
   readonly title: string;
-  readonly 'x-contract': { readonly authorization: string };
+  readonly 'x-contract': { readonly authorization: string; readonly status?: string };
   readonly 'x-assistant'?: { readonly exposed: boolean; readonly tool: string; readonly confirmation: string; readonly description: string };
   readonly properties: { readonly params: Schema };
 }
@@ -86,6 +86,10 @@ const toolsOf = (service: string, kind: 'query' | 'command', contract: Omit<Cont
   });
 };
 
+/** A contract still in review (`x-contract.status: "proposed"`) has no route yet: its tool would always fail. */
+const isReady = (contract: Pick<Contract, 'x-assistant' | 'x-contract'>): boolean =>
+  contract['x-assistant']?.exposed === true && contract['x-contract'].status !== 'proposed';
+
 const contractsIn = <T>(folder: string): T[] =>
   readdirSync(new URL(folder, CONTRACTS))
     .filter((file) => file.endsWith('.json'))
@@ -94,10 +98,10 @@ const contractsIn = <T>(folder: string): T[] =>
 export const generate = (): string => {
   const tools = SERVICES.flatMap((service) => [
     ...contractsIn<Contract>(`${service}/queries/`)
-      .filter((contract) => contract['x-assistant']?.exposed && !NOT_FOR_THE_MODEL.has(contract.title))
+      .filter((contract) => isReady(contract) && !NOT_FOR_THE_MODEL.has(contract.title))
       .flatMap((contract) => toolsOf(service, 'query', contract, contract.properties.params)),
     ...contractsIn<CommandContract>(`${service}/commands/`)
-      .filter((contract) => contract['x-assistant']?.exposed && COMMANDS.has(contract.title))
+      .filter((contract) => isReady(contract) && COMMANDS.has(contract.title))
       .flatMap((contract) => toolsOf(service, 'command', contract, contract)),
   ]).toSorted((a, b) => (a.name < b.name ? -1 : 1));
   const body = JSON.stringify(tools, null, 2);

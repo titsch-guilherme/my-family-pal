@@ -2866,11 +2866,11 @@
       "id": "CAP-SAU-TREINO",
       "titulo": "treinos",
       "decisao": "aprovado",
-      "rodada": "2026-12-19-r31",
-      "data": "2026-12-19",
+      "rodada": "2026-12-23-r34",
+      "data": "2026-12-23",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "c7b2734b027ac6c0",
+      "hash": "4e6fc09e38c259c7",
       "historico": [
         {
           "rodada": "2026-12-09-r02",
@@ -2911,6 +2911,14 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "c7b2734b027ac6c0"
+        },
+        {
+          "rodada": "2026-12-23-r34",
+          "data": "2026-12-23",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "4e6fc09e38c259c7"
         }
       ]
     },
@@ -3684,11 +3692,11 @@
       "id": "ART-TEXTOS",
       "titulo": "Catálogo de textos dos apps",
       "decisao": "aprovado",
-      "rodada": "2026-12-19-r28",
-      "data": "2026-12-19",
+      "rodada": "2026-12-23-r34",
+      "data": "2026-12-23",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "2d7e00fd05f62295",
+      "hash": "ff98298fa79d2d4c",
       "historico": [
         {
           "rodada": "2026-12-12-r09",
@@ -3799,6 +3807,57 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "2d7e00fd05f62295"
+        },
+        {
+          "rodada": "2026-12-23-r34",
+          "data": "2026-12-23",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "ab27610d2cc9cea0"
+        },
+        {
+          "rodada": "2026-12-23-r34",
+          "data": "2026-12-23",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: dois textos já aprovados ganharam o destino iOS no PR 384; nenhum texto mudou",
+          "divergencias": [
+            "DIV-340",
+            "DIV-341"
+          ],
+          "hash": "18eb75daa2468c15",
+          "hash_anterior": "ab27610d2cc9cea0",
+          "feedback": "correção mecânica (DEC-054: dois textos já aprovados ganharam o destino iOS no PR 384; nenhum texto mudou); DIV-340, DIV-341"
+        },
+        {
+          "rodada": "2026-12-23-r34",
+          "data": "2026-12-24",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: o merge junta textos já aprovados, os da r34 do 03 e os da main",
+          "divergencias": [
+            "DIV-1151"
+          ],
+          "hash": "a62b8d30ece93bf5",
+          "hash_anterior": "18eb75daa2468c15",
+          "feedback": "correção mecânica (DEC-054: o merge junta textos já aprovados, os da r34 do 03 e os da main); DIV-1151"
+        },
+        {
+          "rodada": "2026-12-23-r34",
+          "data": "2026-12-24",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: o merge junta textos já aprovados, os da r34 do 03 e os da main",
+          "divergencias": [
+            "DIV-1151"
+          ],
+          "hash": "ff98298fa79d2d4c",
+          "hash_anterior": "a62b8d30ece93bf5",
+          "feedback": "correção mecânica (DEC-054: o merge junta textos já aprovados, os da r34 do 03 e os da main); DIV-1151"
         }
       ]
     },
@@ -5291,14 +5350,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "bb2a4e6f4c329358"
+        },
+        {
+          "rodada": "2026-12-23-r34",
+          "data": "2026-12-23",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "10a5fb41ce32d0b3"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-19-r31",
-      "data": "2026-12-19",
+      "rodada": "2026-12-23-r34",
+      "data": "2026-12-23",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "bb2a4e6f4c329358"
+      "hash": "10a5fb41ce32d0b3"
     },
     "CT:RF-SAU-EXECUCAO-015": {
       "tipo": "CT",
@@ -5396,14 +5463,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "b9af9940f52f88e4"
+        },
+        {
+          "rodada": "2026-12-23-r34",
+          "data": "2026-12-23",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "3c8cb3c68255ea2d"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-19-r31",
-      "data": "2026-12-19",
+      "rodada": "2026-12-23-r34",
+      "data": "2026-12-23",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "b9af9940f52f88e4"
+      "hash": "3c8cb3c68255ea2d"
     },
     "COMP:Chip": {
       "tipo": "COMP",
@@ -5530,6 +5605,76 @@
       "revisor": "Guilherme",
       "feedback": "",
       "hash": "9aecb4b18744cab8"
+    },
+    "PQ:SAU-P-30": {
+      "tipo": "PQ",
+      "id": "SAU-P-30",
+      "titulo": "Onde ficam os padrões de série do membro? O texto aprovado na r31 dizia \"nas preferências (ADR-0070)\", mas elas são só da própria conta: ninguém lê as de outra pessoa, e o dependente sem conta não tem nenhuma (PQ-1150)",
+      "historico": [
+        {
+          "rodada": "2026-12-23-r34",
+          "data": "2026-12-23",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "72f587022a06e655"
+        },
+        {
+          "rodada": "2026-12-23-r34",
+          "data": "2026-12-23",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: a linha passou a registrar a decisão já aprovada na rodada (DEC-1150 e DEC-1151)",
+          "divergencias": [
+            "DIV-1150"
+          ],
+          "hash": "3503d516a9e2373a",
+          "hash_anterior": "72f587022a06e655",
+          "feedback": "correção mecânica (DEC-054: a linha passou a registrar a decisão já aprovada na rodada (DEC-1150 e DEC-1151)); DIV-1150"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-23-r34",
+      "data": "2026-12-23",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "3503d516a9e2373a"
+    },
+    "PQ:SAU-P-31": {
+      "tipo": "PQ",
+      "id": "SAU-P-31",
+      "titulo": "Onde o responsável muda os padrões do dependente? O texto aprovado dizia \"nas Preferências do Theo\", que não existem para quem não tem conta (PQ-1151)",
+      "historico": [
+        {
+          "rodada": "2026-12-23-r34",
+          "data": "2026-12-23",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "b58a04c0af70bc92"
+        },
+        {
+          "rodada": "2026-12-23-r34",
+          "data": "2026-12-23",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: a linha passou a registrar a decisão já aprovada na rodada (DEC-1150 e DEC-1151)",
+          "divergencias": [
+            "DIV-1150"
+          ],
+          "hash": "88d752d411a657ac",
+          "hash_anterior": "b58a04c0af70bc92",
+          "feedback": "correção mecânica (DEC-054: a linha passou a registrar a decisão já aprovada na rodada (DEC-1150 e DEC-1151)); DIV-1150"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-23-r34",
+      "data": "2026-12-23",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "88d752d411a657ac"
     }
   },
   "rodadas": [
@@ -5878,6 +6023,20 @@
         "em": "2026-12-19T22:57:22",
         "confirmado_por": "coordenador com a delegação do Guilherme (2026-12-20 02:07 UTC, 'Ok pode seguir assim'), decisão de 2026-12-20 03:54 UTC na revisão do PR 381, DEC-930"
       }
+    },
+    {
+      "rodada": "2026-12-23-r34",
+      "gerada_em": "2026-12-23T20:48:17",
+      "itens": 200,
+      "registrada_em": "2026-12-23T20:54:46",
+      "revisor": "Guilherme",
+      "aprovados": 6,
+      "rejeitados": 0,
+      "pendentes": 0,
+      "propagado": {
+        "em": "2026-12-23T20:54:46",
+        "confirmado_por": "Guilherme, na thread \"Definir os padrões de série do treino\", 2026-12-23 20:53 UTC (\"ambos aprovados\")"
+      }
     }
   ],
   "auditorias": [
@@ -6016,6 +6175,48 @@
         "RF": 56,
         "CAP": 5,
         "ART": 3,
+        "CT": 56,
+        "TELA": 7,
+        "FLUXO": 2,
+        "COMP": 26,
+        "ADR": 12
+      }
+    },
+    {
+      "data": "2026-12-23",
+      "gerado_em": "2026-12-23T21:04:52",
+      "total_rf": 56,
+      "prontos": 52,
+      "percentual": 92.9,
+      "bloqueios": 4,
+      "arquivo": "2026-12-23-auditoria.html",
+      "aprovados": {
+        "MOD": 1,
+        "PQ": 8,
+        "RF": 56,
+        "CAP": 5,
+        "ART": 4,
+        "CT": 56,
+        "TELA": 7,
+        "FLUXO": 2,
+        "COMP": 26,
+        "ADR": 12
+      }
+    },
+    {
+      "data": "2026-12-24",
+      "gerado_em": "2026-12-24T01:12:43",
+      "total_rf": 56,
+      "prontos": 52,
+      "percentual": 92.9,
+      "bloqueios": 4,
+      "arquivo": "2026-12-24-auditoria.html",
+      "aprovados": {
+        "MOD": 1,
+        "PQ": 8,
+        "RF": 56,
+        "CAP": 5,
+        "ART": 4,
         "CT": 56,
         "TELA": 7,
         "FLUXO": 2,
