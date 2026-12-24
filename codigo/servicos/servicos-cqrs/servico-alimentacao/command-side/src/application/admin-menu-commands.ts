@@ -23,8 +23,6 @@ const describeGeneration = ({ before, after }: Change<WeeklyMenu>): Described =>
   };
 };
 
-const sameMeal = (a: MenuMeal, b: MenuMeal) => a.date === b.date && a.meal === b.meal;
-
 /** What the app warns about before a swap. Whose restriction it is, and which, stays out: the trail keeps no health data. */
 const swapWarnings = ({ meal, recipe }: MenuMeal, readOf: ReadOf): string[] => {
   const chosen = readOf<Recipe>('recipe').find((r) => r.recipeId === recipe.recipeId);
@@ -34,12 +32,12 @@ const swapWarnings = ({ meal, recipe }: MenuMeal, readOf: ReadOf): string[] => {
   ];
 };
 
-/** `updateMeal` puts a new object in the one place it changes. */
-const describeMeal = ({ before, after }: Change<WeeklyMenu>, readOf: ReadOf): Described => {
-  const old = before?.meals.find((m) => !after?.meals.includes(m));
-  const current = after?.meals.find((m) => !before?.meals.includes(m));
-  const place = current ?? old;
-  if (!place || !after) throw new Error('A change of a meal always leaves or removes one.');
+/** The meal is found by its place in the week: the command may read the menu twice, so the objects do not tell what changed. */
+const describeMeal = ({ before, after }: Change<WeeklyMenu>, readOf: ReadOf, place: UpdateMenuMealBody): Described => {
+  if (!after) throw new Error('A change of a meal always leaves a menu.');
+  const inPlace = ({ date, meal }: MenuMeal) => date === place.date && meal === place.meal;
+  const old = before?.meals.find(inPlace);
+  const current = after.meals.find(inPlace);
   const swapped = old?.recipe.recipeId !== current?.recipe.recipeId;
   const where = `${MEAL_NAMES[place.meal]} de ${dayInWords(place.date)}`;
   const nameOf = (meal: MenuMeal | undefined) => (meal ? `"${meal.recipe.name}"` : 'nada');

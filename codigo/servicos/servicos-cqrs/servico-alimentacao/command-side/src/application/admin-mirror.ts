@@ -81,13 +81,13 @@ export const mirrorOf = <TDeps extends RunDeps, TBody extends { readonly familyI
   deps: TDeps,
   kind: RecordKind,
   commandOf: (deps: TDeps) => (envelope: CommandEnvelope, body: TBody) => Promise<CommandOutput>,
-  describe: (change: Change<TRecord>, readOf: ReadOf) => Described,
+  describe: (change: Change<TRecord>, readOf: ReadOf, body: TBody) => Described,
 ): TwoStepCommand<TBody> => {
   const run = async (body: TBody, session: Session, { ctx, idempotency }: CommandCall, rehearsal: boolean) => {
     const { watched, changeOf, readOf } = watch(deps.store, rehearsal);
     const envelope: CommandEnvelope = { actor: operatorActor(session), correlationId: ctx.correlationId, traceparent: ctx.traceparent, idempotency };
     const output = await commandOf({ ...deps, store: watched, actsAs: 'team' })(envelope, body);
-    return { output, described: describe(changeOf<TRecord>(kind), readOf) };
+    return { output, described: describe(changeOf<TRecord>(kind), readOf, body) };
   };
   return {
     async preview(body, session) {
