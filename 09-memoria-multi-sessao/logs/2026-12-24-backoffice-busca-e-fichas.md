@@ -12,6 +12,7 @@ status: ativo
 - **Revelar e dados do membro, nos serviços:** `AdminRevealSensitiveData` na identidade (dois passos, 30 minutos, evento `SensitiveDataRevealed`) e `AdminGetMemberData` na alimentação e na saúde, que guardam a cópia da revelação (DEC-1410, a revisar pelo responsável). As telas vêm nos PRs seguintes.
 - **Forma de entrar na ficha:** a revisão do PR 521 achou que a ficha dizia sempre "Google"; agora vem do login de cada conta (DEC-1411), no PR das telas.
 - **Telas da busca e das fichas:** no PR delas, com 18 capturas entre 95% e 99%. O protótipo da ficha da família perdeu o botão da ficha do usuário para dependente sem conta (DIV-1405), e a captura `bko-ficha-usuario-ficha` encerra um dos adiamentos da DEC-1467.
+- **Revelar, linha do tempo e dados do membro, nas telas:** no PR seguinte ao das fichas. Leva também duas pendências da revisão do PR 630: a busca aproveita o motivo já dado para a família, e o dependente com conta mostra os responsáveis (DIV-1406). A troca do vídeo de um exercício fica fora da linha do tempo, porque ainda não tem texto aprovado.
 - **Falta:** o PR do revelar, da linha do tempo e dos dados do membro, e as jornadas E2E.
 - Faixa desta frente: 1400 a 1419 para DEC, DIV e PQ; rodadas r20 a r29.
 

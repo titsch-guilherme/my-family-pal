@@ -1270,12 +1270,64 @@
         "web"
       ],
       "web": {
-        "rota": "families/fam_7Q2K?state=leitura",
+        "rota": "",
+        "fuso": "America/Sao_Paulo",
+        "passos": [
+          {
+            "sessao": {
+              "mfp.fake.operator-access": "read-only"
+            }
+          },
+          {
+            "ir": "families/users/usr_M4R1"
+          },
+          {
+            "preencher": {
+              "campo": "Motivo",
+              "valor": "Caso 4821"
+            }
+          },
+          {
+            "clicar": {
+              "texto": "Abrir ficha",
+              "ultimo": true,
+              "exato": true
+            }
+          },
+          {
+            "esperar": "Sessões ativas"
+          },
+          {
+            "clicar": {
+              "texto": "Família de Guilherme",
+              "ultimo": true,
+              "exato": true
+            }
+          },
+          {
+            "esperar": "Membros (5)"
+          },
+          {
+            "esperar": "Alimentos próprios"
+          },
+          {
+            "desfocar": true
+          },
+          {
+            "topo": "tudo"
+          }
+        ],
         "tamanhos": [
           "expanded",
           "large"
         ]
-      }
+      },
+      "prototipo_ocultar": [
+        ".mfp-nav-rail__item[href*=\"Lotes\"]",
+        ".bko-head > .bko-row",
+        ".bko-col:first-child > .bko-row",
+        ".bko-col:nth-child(2) > .mfp-card:nth-child(2)"
+      ]
     },
     {
       "id": "bko-ficha-familia-pausar-assistente",

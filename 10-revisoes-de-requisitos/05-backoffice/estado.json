@@ -5296,6 +5296,20 @@
           "hash": "695da820c3c4e551",
           "hash_anterior": "5cad7bdac8b96a39",
           "feedback": "correção mecânica (DEC-054: soma de conteúdos já aprovados (r21 e r22 com a main)); DIV-1402"
+        },
+        {
+          "rodada": "2026-12-24-r50",
+          "data": "2026-12-24",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: vale o RF-BKO-VISAO-003 aprovado",
+          "divergencias": [
+            "DIV-1406"
+          ],
+          "hash": "abfd23c9f3a5eb8e",
+          "hash_anterior": "695da820c3c4e551",
+          "feedback": "correção mecânica (DEC-054: vale o RF-BKO-VISAO-003 aprovado); DIV-1406"
         }
       ],
       "decisao": "aprovado",
@@ -5303,7 +5317,7 @@
       "data": "2026-12-24",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "695da820c3c4e551"
+      "hash": "abfd23c9f3a5eb8e"
     },
     "CT:RF-BKO-MCPMEM-001": {
       "tipo": "CT",

@@ -26194,6 +26194,17 @@
         "web:admin-users-families"
       ]
     },
+    "opsFamily.guardiansLine": {
+      "en-US": "{email} · guardians: {names}",
+      "pt-BR": "{email} · responsáveis: {names}",
+      "parametros": [
+        "email",
+        "names"
+      ],
+      "destinos": [
+        "web:admin-users-families"
+      ]
+    },
     "opsFamily.promote": {
       "en-US": "Make {name} an administrator",
       "pt-BR": "Tornar {name} administrador",

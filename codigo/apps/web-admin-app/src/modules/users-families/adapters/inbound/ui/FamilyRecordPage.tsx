@@ -20,11 +20,16 @@ function MemberRow(props: { readonly member: FamilyMember; readonly family: Fami
   const { member, family } = props;
   const invite = family.invites.find((i) => i.memberId === member.id);
   const inviteText = invite && (invite.expired ? t.opsFamily.inviteFrom : t.opsFamily.inviteSent)(shortDate(invite.createdAt));
-  const detail = member.account
-    ? member.account.email
-    : member.role === 'dependent'
-      ? t.opsFamily.dependentLine(names(family.members.filter((m) => member.guardians.includes(m.id))))
-      : inviteText;
+  const guardians = names(family.members.filter((m) => member.guardians.includes(m.id)));
+  const { account } = member;
+  const detail =
+    member.role === 'dependent'
+      ? account
+        ? t.opsFamily.guardiansLine(account.email ?? '—', guardians)
+        : t.opsFamily.dependentLine(guardians)
+      : account
+        ? account.email
+        : inviteText;
   const situation = member.pending ? (
     <Badge tone="warning">{invite?.expired ? t.ops.statusExpired : t.ops.statusPending}</Badge>
   ) : member.account ? (

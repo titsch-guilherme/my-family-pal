@@ -296,6 +296,18 @@ describe('Ficha do usuário', () => {
     expect(records.every((r) => (r.reason as { text: string }).text === 'caso 4821')).toBe(true);
   });
 
+  it('[RF-BKO-VISAO-002] C02 opens from the search whoever is in a family with a reason already given', async () => {
+    const { records } = await openRecord('/families/fam_7Q2K', { family: { members: FAMILY_RECORD.members.slice(0, 1) } });
+    await giveReason();
+    await screen.findByRole('heading', { level: 1, name: 'Família de Guilherme' });
+    expect(records).toHaveLength(1);
+    await userEvent.click(screen.getAllByRole('link', { name: 'Busca' })[0]!);
+    await search('Marina');
+    await userEvent.click(await screen.findByRole('link', { name: 'Marina' }));
+    expect(await screen.findByRole('heading', { level: 1, name: 'Marina' })).toBeTruthy();
+    expect(records.at(-1)?.reason).toEqual(records[0]?.reason);
+  });
+
   it('[RF-BKO-VISAO-002] C02 asks again after 30 minutes, also for the family that shares the reason', () => {
     let now = 0;
     const book = createReasonBook(() => now);
@@ -350,6 +362,13 @@ describe('Ficha da família', () => {
       Dependentes: '1 (Lia)',
     });
     await expectAccessible();
+  });
+
+  it('[RF-BKO-VISAO-003] C02 shows who is responsible also for a dependent with an account', async () => {
+    const leo = member('leo', 'Léo', { kind: 'dependent', role: 'dependent', guardians: ['gui', 'mar'] });
+    await openRecord('/families/fam_7Q2K', { family: { members: [...FAMILY_RECORD.members, leo] } });
+    await giveReason();
+    expect((await rows(/Membros/)).at(-1)?.[0]).toBe(`Léo${leo.email} · responsáveis: Guilherme, Marina`);
   });
 
   it('[RF-BKO-VISAO-003] C02 shows who is responsible for a dependent, and none of the data of the dependent', async () => {
