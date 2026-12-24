@@ -16,11 +16,11 @@ Registro das auditorias de prontidão e das rodadas de revisão holística do m�
 
 <!-- gerado:inicio -->
 
-_Seção gerada por `revisao_requisitos.py` em 2026-12-24T01:51:18. Não edite à mão._
+_Seção gerada por `revisao_requisitos.py` em 2026-12-24T02:34:12. Não edite à mão._
 
 ## Prontidão atual (2026-12-24)
 
-**81 de 86 RFs prontos para desenvolvimento (94.2%)**; 6 artefatos bloqueando.
+**83 de 86 RFs prontos para desenvolvimento (96.5%)**; 1 artefatos bloqueando.
 
 | Tipo | Total | Aprovados | Rejeitados na revisão |
 |---|---|---|---|
@@ -33,18 +33,13 @@ _Seção gerada por `revisao_requisitos.py` em 2026-12-24T01:51:18. Não edite �
 
 Principais bloqueios:
 
-- RF-ALI-ALIMENTO-018: linha na matriz de rastreabilidade — ausente (1 RF)
-- RF-ALI-CARDAPIO-013: linha na matriz de rastreabilidade — ausente (1 RF)
-- RF-ALI-MACRO-013: linha na matriz de rastreabilidade — ausente (1 RF)
-- RF-ALI-RECEITA-010: linha na matriz de rastreabilidade — ausente (1 RF)
-- RF-ALI-RECEITA-011: linha na matriz de rastreabilidade — ausente (1 RF)
-- Telas da capacidade catalogo-de-receitas (não desenhadas) — ausentes (1 RF)
+- Contratos CQRS no catálogo (`03-arquitetura/01-sistema/03-cqrs-e-eventos`) — pendente / lacuna (3 RF)
 
 ## Auditorias
 
 | Data | RFs prontos | % | Bloqueios | Relatório |
 |---|---|---|---|---|
-| 2026-12-24 | 81 / 86 | 94.2% | 6 | [2026-12-24-auditoria.html](auditorias/2026-12-24-auditoria.html) |
+| 2026-12-24 | 83 / 86 | 96.5% | 1 | [2026-12-24-auditoria.html](auditorias/2026-12-24-auditoria.html) |
 | 2026-12-22 | 73 / 79 | 92.4% | 7 | [2026-12-22-auditoria.html](auditorias/2026-12-22-auditoria.html) |
 | 2026-12-19 | 71 / 77 | 92.2% | 7 | [2026-12-19-auditoria.html](auditorias/2026-12-19-auditoria.html) |
 | 2026-12-18 | 71 / 71 | 100.0% | 0 | [2026-12-18-auditoria.html](auditorias/2026-12-18-auditoria.html) |

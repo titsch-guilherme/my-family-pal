@@ -3,7 +3,7 @@ id: ESP-RF-ALI-ALIMENTO-018
 status: gerado
 rf: RF-ALI-ALIMENTO-018
 deriva_de: [01-requisitos-funcionais/02-alimentacao/capacidades/catalogo-de-alimentos]
-afeta: []
+afeta: [servico-alimentacao, app-android, app-ios, web-app]
 atualizado: 2026-12-24
 ---
 
@@ -17,14 +17,18 @@ Requisito: [RF-ALI-ALIMENTO-018](../../../../01-requisitos-funcionais/02-aliment
 
 | Componente | Spec | Status | Prontidão |
 |---|---|---|---|
+| `servico-alimentacao` | [servico-alimentacao.md](servico-alimentacao.md) | a fazer | bloqueada |
+| `app-android` | [app-android.md](app-android.md) | a fazer | bloqueada |
+| `app-ios` | [app-ios.md](app-ios.md) | a fazer | bloqueada |
+| `web-app` | [web-app.md](web-app.md) | a fazer | bloqueada |
 
 ## Contratos (costura entre componentes)
 
-—
+pendente (cat. ali)
 
 ## Ordem e paralelismo
 
-Sem contrato: os componentes () são independentes entre si.
+Sem contrato: os componentes (`servico-alimentacao`, `app-android`, `app-ios`, `web-app`) são independentes entre si.
 
 ## Design
 

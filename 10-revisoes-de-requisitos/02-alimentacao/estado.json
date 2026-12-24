@@ -1,6 +1,6 @@
 {
   "modulo": "02-alimentacao",
-  "atualizado": "2026-12-24T01:51:17",
+  "atualizado": "2026-12-24T02:34:12",
   "itens": {
     "MOD:02-alimentacao": {
       "tipo": "MOD",
@@ -8674,11 +8674,11 @@
     },
     {
       "data": "2026-12-24",
-      "gerado_em": "2026-12-24T01:39:16",
+      "gerado_em": "2026-12-24T02:34:12",
       "total_rf": 86,
-      "prontos": 81,
-      "percentual": 94.2,
-      "bloqueios": 6,
+      "prontos": 83,
+      "percentual": 96.5,
+      "bloqueios": 1,
       "arquivo": "2026-12-24-auditoria.html",
       "aprovados": {
         "MOD": 1,

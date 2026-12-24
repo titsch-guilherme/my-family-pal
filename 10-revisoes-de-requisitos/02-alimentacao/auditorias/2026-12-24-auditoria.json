@@ -3,10 +3,10 @@
   "titulo": "02-alimentacao",
   "sigla": "ALI",
   "data": "2026-12-24",
-  "gerado_em": "2026-12-24T01:39:16",
+  "gerado_em": "2026-12-24T02:34:12",
   "total_rf": 86,
-  "prontos": 81,
-  "percentual": 94.2,
+  "prontos": 83,
+  "percentual": 96.5,
   "rfs": [
     {
       "id": "RF-ALI-CARDAPIO-001",
@@ -1485,36 +1485,36 @@
           "grupo": "Arquitetura",
           "chave": "matriz",
           "rotulo": "Linha na matriz de rastreabilidade",
-          "status": "falha",
-          "detalhe": "06-qualidade/rastreabilidade/README.md"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Arquitetura",
           "chave": "adr",
           "rotulo": "ADRs aprovados",
-          "status": "na",
-          "detalhe": ""
+          "status": "ok",
+          "detalhe": "ADR-0018, ADR-0050"
         },
         {
           "grupo": "Arquitetura",
           "chave": "contratos",
           "rotulo": "Contratos no catálogo",
-          "status": "na",
-          "detalhe": ""
+          "status": "ok",
+          "detalhe": "CMD-DismissMenuSetupGuide, EVT-MenuSetupGuideDismissed, QRY-GetMenuSetupGuide"
         },
         {
           "grupo": "Arquitetura",
           "chave": "schema",
           "rotulo": "Schema em codigo/contratos",
-          "status": "na",
+          "status": "ok",
           "detalhe": ""
         },
         {
           "grupo": "Arquitetura",
           "chave": "rnf",
           "rotulo": "RNF citados existem",
-          "status": "na",
-          "detalhe": ""
+          "status": "ok",
+          "detalhe": "RNF-CQRS-DESEMP-001"
         },
         {
           "grupo": "Design",
@@ -1552,9 +1552,9 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 1,
+      "falhas": 0,
       "avisos": 1,
-      "pronto": false
+      "pronto": true
     },
     {
       "id": "RF-ALI-CARDAPIO-014",
@@ -3936,22 +3936,22 @@
           "grupo": "Arquitetura",
           "chave": "matriz",
           "rotulo": "Linha na matriz de rastreabilidade",
-          "status": "falha",
-          "detalhe": "06-qualidade/rastreabilidade/README.md"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Arquitetura",
           "chave": "adr",
           "rotulo": "ADRs aprovados",
-          "status": "na",
-          "detalhe": ""
+          "status": "ok",
+          "detalhe": "ADR-0018, ADR-0046, ADR-0047"
         },
         {
           "grupo": "Arquitetura",
           "chave": "contratos",
           "rotulo": "Contratos no catálogo",
-          "status": "na",
-          "detalhe": ""
+          "status": "falha",
+          "detalhe": "pendente (cat. ali)"
         },
         {
           "grupo": "Arquitetura",
@@ -3964,8 +3964,8 @@
           "grupo": "Arquitetura",
           "chave": "rnf",
           "rotulo": "RNF citados existem",
-          "status": "na",
-          "detalhe": ""
+          "status": "ok",
+          "detalhe": "RNF-CQRS-DESEMP-001"
         },
         {
           "grupo": "Design",
@@ -5226,22 +5226,22 @@
           "grupo": "Arquitetura",
           "chave": "matriz",
           "rotulo": "Linha na matriz de rastreabilidade",
-          "status": "falha",
-          "detalhe": "06-qualidade/rastreabilidade/README.md"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Arquitetura",
           "chave": "adr",
           "rotulo": "ADRs aprovados",
-          "status": "na",
-          "detalhe": ""
+          "status": "ok",
+          "detalhe": "ADR-0018, ADR-0047"
         },
         {
           "grupo": "Arquitetura",
           "chave": "contratos",
           "rotulo": "Contratos no catálogo",
-          "status": "na",
-          "detalhe": ""
+          "status": "falha",
+          "detalhe": "pendente (cat. ali)"
         },
         {
           "grupo": "Arquitetura",
@@ -5254,8 +5254,8 @@
           "grupo": "Arquitetura",
           "chave": "rnf",
           "rotulo": "RNF citados existem",
-          "status": "na",
-          "detalhe": ""
+          "status": "ok",
+          "detalhe": "RNF-CQRS-DESEMP-001"
         },
         {
           "grupo": "Design",
@@ -5355,22 +5355,22 @@
           "grupo": "Arquitetura",
           "chave": "matriz",
           "rotulo": "Linha na matriz de rastreabilidade",
-          "status": "falha",
-          "detalhe": "06-qualidade/rastreabilidade/README.md"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Arquitetura",
           "chave": "adr",
           "rotulo": "ADRs aprovados",
-          "status": "na",
-          "detalhe": ""
+          "status": "ok",
+          "detalhe": "ADR-0047, ADR-0074"
         },
         {
           "grupo": "Arquitetura",
           "chave": "contratos",
           "rotulo": "Contratos no catálogo",
           "status": "na",
-          "detalhe": ""
+          "detalhe": "Sem contrato (fluxo só de cliente)."
         },
         {
           "grupo": "Arquitetura",
@@ -5383,15 +5383,15 @@
           "grupo": "Arquitetura",
           "chave": "rnf",
           "rotulo": "RNF citados existem",
-          "status": "na",
-          "detalhe": ""
+          "status": "ok",
+          "detalhe": "RNF-CQRS-DESEMP-001"
         },
         {
           "grupo": "Design",
           "chave": "tela",
           "rotulo": "Tela desenhada",
-          "status": "falha",
-          "detalhe": "Nenhuma tela em 05-design/telas/<etapa>/alimentacao/ cita o RF. Matriz: —"
+          "status": "na",
+          "detalhe": "Sem interface própria"
         },
         {
           "grupo": "Design",
@@ -5418,13 +5418,13 @@
           "grupo": "Design",
           "chave": "fluxo",
           "rotulo": "Fluxo aprovado",
-          "status": "aviso",
-          "detalhe": "Nenhum fluxo cita o RF."
+          "status": "na",
+          "detalhe": ""
         }
       ],
-      "falhas": 2,
-      "avisos": 1,
-      "pronto": false
+      "falhas": 0,
+      "avisos": 0,
+      "pronto": true
     },
     {
       "id": "RF-ALI-RECEITA-012",
@@ -10257,22 +10257,22 @@
           "grupo": "Arquitetura",
           "chave": "matriz",
           "rotulo": "Linha na matriz de rastreabilidade",
-          "status": "falha",
-          "detalhe": "06-qualidade/rastreabilidade/README.md"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Arquitetura",
           "chave": "adr",
           "rotulo": "ADRs aprovados",
-          "status": "na",
-          "detalhe": ""
+          "status": "ok",
+          "detalhe": "ADR-0018, ADR-0047"
         },
         {
           "grupo": "Arquitetura",
           "chave": "contratos",
           "rotulo": "Contratos no catálogo",
-          "status": "na",
-          "detalhe": ""
+          "status": "falha",
+          "detalhe": "pendente (cat. ali)"
         },
         {
           "grupo": "Arquitetura",
@@ -10285,8 +10285,8 @@
           "grupo": "Arquitetura",
           "chave": "rnf",
           "rotulo": "RNF citados existem",
-          "status": "na",
-          "detalhe": ""
+          "status": "ok",
+          "detalhe": "RNF-PRIV-002, RNF-PRIV-004"
         },
         {
           "grupo": "Design",
@@ -11105,71 +11105,18 @@
   ],
   "bloqueios": [
     {
-      "chave": "MATRIZ:RF-ALI-ALIMENTO-018",
-      "tipo": "MATRIZ",
-      "rotulo": "RF-ALI-ALIMENTO-018: linha na matriz de rastreabilidade",
-      "situacao": "ausente",
+      "chave": "CAT:ALI",
+      "tipo": "CONTRATO",
+      "rotulo": "Contratos CQRS no catálogo (`03-arquitetura/01-sistema/03-cqrs-e-eventos`)",
+      "situacao": "pendente / lacuna",
       "rfs": [
-        "RF-ALI-ALIMENTO-018"
-      ],
-      "ausente": true,
-      "detalhes": []
-    },
-    {
-      "chave": "MATRIZ:RF-ALI-CARDAPIO-013",
-      "tipo": "MATRIZ",
-      "rotulo": "RF-ALI-CARDAPIO-013: linha na matriz de rastreabilidade",
-      "situacao": "ausente",
-      "rfs": [
-        "RF-ALI-CARDAPIO-013"
-      ],
-      "ausente": true,
-      "detalhes": []
-    },
-    {
-      "chave": "MATRIZ:RF-ALI-MACRO-013",
-      "tipo": "MATRIZ",
-      "rotulo": "RF-ALI-MACRO-013: linha na matriz de rastreabilidade",
-      "situacao": "ausente",
-      "rfs": [
+        "RF-ALI-ALIMENTO-018",
+        "RF-ALI-RECEITA-010",
         "RF-ALI-MACRO-013"
       ],
       "ausente": true,
-      "detalhes": []
-    },
-    {
-      "chave": "MATRIZ:RF-ALI-RECEITA-010",
-      "tipo": "MATRIZ",
-      "rotulo": "RF-ALI-RECEITA-010: linha na matriz de rastreabilidade",
-      "situacao": "ausente",
-      "rfs": [
-        "RF-ALI-RECEITA-010"
-      ],
-      "ausente": true,
-      "detalhes": []
-    },
-    {
-      "chave": "MATRIZ:RF-ALI-RECEITA-011",
-      "tipo": "MATRIZ",
-      "rotulo": "RF-ALI-RECEITA-011: linha na matriz de rastreabilidade",
-      "situacao": "ausente",
-      "rfs": [
-        "RF-ALI-RECEITA-011"
-      ],
-      "ausente": true,
-      "detalhes": []
-    },
-    {
-      "chave": "TELA-AUSENTE:catalogo-de-receitas",
-      "tipo": "TELA",
-      "rotulo": "Telas da capacidade catalogo-de-receitas (não desenhadas)",
-      "situacao": "ausentes",
-      "rfs": [
-        "RF-ALI-RECEITA-011"
-      ],
-      "ausente": true,
       "detalhes": [
-        "RECEITA-011 Gerar o catálogo base de receitas e aplicá-lo no deploy"
+        "pendente (cat. ali)"
       ]
     }
   ],
@@ -11257,8 +11204,7 @@
     }
   },
   "falhas_por_check": {
-    "Linha na matriz de rastreabilidade": 5,
-    "Tela desenhada": 1
+    "Contratos no catálogo": 3
   },
   "pqs_abertas": [],
   "adiadas": [
