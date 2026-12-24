@@ -75,6 +75,8 @@ export interface ManagedService {
   readonly writeTable: dynamodb.ITableV2;
   readonly readTable: dynamodb.ITableV2;
   readonly pseudonym: PseudonymSecretAccess;
+  /** Whether the write table keeps a shared catalog (`CATALOG#`) that both sides read. */
+  readonly catalog?: boolean;
 }
 
 /**
@@ -82,39 +84,24 @@ export interface ManagedService {
  * routes. The commands are the families' own use cases (RN-BKO-API-003), so they write the records of a family, the outbox
  * and the idempotency keys, and nothing else of the write table.
  */
-export const managementFunctions = (scope: Stack, fn: ServiceFunctionFactory, management: ManagementAccess, { service, slug, writeTable, readTable, pseudonym }: ManagedService): void => {
+export const managementFunctions = (scope: Stack, fn: ServiceFunctionFactory, management: ManagementAccess, { service, slug, writeTable, readTable, pseudonym, catalog = false }: ManagedService): void => {
   const variables = { ...pseudonym.variables, ...managementVariables(scope, management) };
   const command = fn('AdminCommand', serviceDist(service, 'command-side', 'admin-command'), 'index.handler', { TABLE_NAME: writeTable.tableName, READ_TABLE_NAME: readTable.tableName, ...variables });
   const onPartitions = (actions: string[], table: dynamodb.ITableV2, partitions: string[]) =>
     command.addToRolePolicy(new iam.PolicyStatement({ actions, resources: [table.tableArn], conditions: { 'ForAllValues:StringLike': { 'dynamodb:LeadingKeys': partitions } } }));
   onPartitions(['dynamodb:GetItem', 'dynamodb:Query', 'dynamodb:PutItem', 'dynamodb:DeleteItem'], writeTable, ['FAMILY#*', 'IDEMP#*']);
-  // Shared catalogs: read only.
-  onPartitions(['dynamodb:GetItem'], writeTable, ['CATALOG#*']);
-  // The directory of the family.
+  if (catalog) onPartitions(['dynamodb:GetItem'], writeTable, ['CATALOG#*']);
+  // The directory of the family and the reveals of its members.
   onPartitions(['dynamodb:GetItem'], readTable, ['FAMILY#*']);
 
-  const query = fn('AdminQuery', serviceDist(service, 'query-side', 'admin-query'), 'index.handler', { TABLE_NAME: readTable.tableName, WRITE_TABLE_NAME: writeTable.tableName, ...variables });
+  const query = fn('AdminQuery', serviceDist(service, 'query-side', 'admin-query'), 'index.handler', { TABLE_NAME: readTable.tableName, ...(catalog ? { WRITE_TABLE_NAME: writeTable.tableName } : {}), ...variables });
   readTable.grantReadData(query);
   // The base items come from the shared catalog, as in the families' queries.
-  query.addToRolePolicy(new iam.PolicyStatement({ actions: ['dynamodb:GetItem', 'dynamodb:BatchGetItem'], resources: [writeTable.tableArn], conditions: { 'ForAllValues:StringLike': { 'dynamodb:LeadingKeys': ['CATALOG#*'] } } }));
+  if (catalog) query.addToRolePolicy(new iam.PolicyStatement({ actions: ['dynamodb:GetItem', 'dynamodb:BatchGetItem'], resources: [writeTable.tableArn], conditions: { 'ForAllValues:StringLike': { 'dynamodb:LeadingKeys': ['CATALOG#*'] } } }));
 
   for (const [side, handler] of [['command', command], ['query', query]] as const) {
     pseudonym.grantRead(handler);
     grantManagement(handler, side, management);
   }
   managementRoutes(management, slug, { command, query });
-};
-
-/** The management queries of a service that only read its projections: `dist/admin-query` of its query side, with the routes. */
-export const managementQuery = (
-  scope: Stack,
-  fn: ServiceFunctionFactory,
-  management: ManagementAccess,
-  { service, slug, readTable, pseudonym }: { readonly service: string; readonly slug: string; readonly readTable: dynamodb.ITableV2; readonly pseudonym: PseudonymSecretAccess },
-): void => {
-  const query = fn('AdminQuery', serviceDist(service, 'query-side', 'admin-query'), 'index.handler', { TABLE_NAME: readTable.tableName, ...pseudonym.variables, ...managementVariables(scope, management) });
-  readTable.grantReadData(query);
-  pseudonym.grantRead(query);
-  grantManagement(query, 'query', management);
-  managementRoutes(management, slug, { query });
 };

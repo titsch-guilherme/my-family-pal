@@ -1,6 +1,6 @@
-// What a member has in each module, for the operators (RF-BKO-VISAO-004, ADR-0061). In the health service it is one more function,
-// that only reads the projections; in nutrition the management functions answer it (nutrition-management.test.ts). Needs the service bundles, as the environment synth does.
-import { App, type Stack } from 'aws-cdk-lib';
+// The health data of a member for the operators (RF-BKO-VISAO-004, RF-BKO-API-009, ADR-0061): two functions in the health
+// service, with the least access to its tables. The ones of nutrition are in nutrition-management.test.ts. Needs the service bundles, as the environment synth does.
+import { App } from 'aws-cdk-lib';
 import { Template } from 'aws-cdk-lib/assertions';
 import { describe, expect, it } from 'vitest';
 import type { EnvConfig } from '../envs/_schema.ts';
@@ -12,8 +12,6 @@ import { FlagsStack } from '../lib/flags-stack.ts';
 import { IdentityStack } from '../lib/identity-stack.ts';
 import { MessagingStack } from '../lib/messaging-stack.ts';
 import { ObservabilityStack } from '../lib/observability-stack.ts';
-import { AlimentacaoDataStack } from '../lib/services/alimentacao-data-stack.ts';
-import { AlimentacaoStack } from '../lib/services/alimentacao-stack.ts';
 import { BackofficeDataStack } from '../lib/services/backoffice-data-stack.ts';
 import { BackofficeStack } from '../lib/services/backoffice-stack.ts';
 import { IdentidadeFamiliaDataStack } from '../lib/services/identidade-familia-data-stack.ts';
@@ -21,6 +19,12 @@ import { SaudeDataStack } from '../lib/services/saude-data-stack.ts';
 import { SaudeStack } from '../lib/services/saude-stack.ts';
 
 const config: EnvConfig = { ...dev, account: '111111111111' };
+
+interface Statement {
+  readonly Action: string | string[];
+  readonly Resource: unknown;
+  readonly Condition?: Record<string, Record<string, string[]>>;
+}
 
 const synth = (withBackoffice: boolean) => {
   if (!config.backoffice) throw new Error('dev has a backoffice.');
@@ -39,14 +43,10 @@ const synth = (withBackoffice: boolean) => {
     env, key, userPool: operators.userPool, webClient: operators.webClient, controlTable: tables.controlTable, auditTable: tables.auditTable, version: 'test',
   });
   const common = { env, key, bus, api, authorizer, version: 'test', alarms, management: withBackoffice ? backoffice.management : undefined };
-  const nutritionData = new AlimentacaoDataStack(app, 'nutrition-data', config, key, { env });
   const healthData = new SaudeDataStack(app, 'health-data', config, key, { env });
-  const services: Record<string, Stack> = {
-    health: new SaudeStack(app, 'health', config, { ...common, writeTable: healthData.writeTable, readTable: healthData.readTable }),
-    nutrition: new AlimentacaoStack(app, 'nutrition', config, { ...common, writeTable: nutritionData.writeTable, readTable: nutritionData.readTable }),
-  };
+  const health = new SaudeStack(app, 'health', config, { ...common, writeTable: healthData.writeTable, readTable: healthData.readTable });
   return {
-    of: (slug: string) => Template.fromStack(services[slug] as Stack),
+    health: Template.fromStack(health),
     management: Template.fromStack(backoffice),
     healthData: Template.fromStack(healthData),
   };
@@ -54,20 +54,29 @@ const synth = (withBackoffice: boolean) => {
 
 const adminFunctions = (template: Template) => Object.keys(template.findResources('AWS::Lambda::Function')).filter((id) => id.startsWith('Admin'));
 
-describe('management queries of the nutrition and health services', () => {
-  const { of, management, healthData } = synth(true);
+describe('management functions of the health service', () => {
+  const { health, management, healthData } = synth(true);
 
-  it.each(['health'])('reads the projections of %s behind the sign-in of the operators, and writes nothing there', (slug) => {
+  it('answers behind the sign-in of the operators, one function on each side', () => {
     const routes = Object.values(management.findResources('AWS::ApiGatewayV2::Route')).map((r) => r['Properties']);
-    expect(routes.filter((r) => r.RouteKey.includes(`/${slug}/`)).map((r) => [r.RouteKey, r.AuthorizationType])).toEqual([[`GET /api/${slug}/v1/queries/{name}`, 'JWT']]);
-    expect(adminFunctions(of(slug))).toHaveLength(1);
-    const onTables = Object.entries(of(slug).findResources('AWS::IAM::Policy'))
-      .filter(([id]) => id.startsWith('AdminQuery'))
-      .flatMap(([, policy]) => policy['Properties'].PolicyDocument.Statement as { Action: string | string[]; Resource: unknown }[])
-      .filter((s) => JSON.stringify(s.Resource).includes(`${slug}-data`));
-    expect(JSON.stringify(onTables)).toContain('ReadTable');
-    expect(JSON.stringify(onTables)).not.toContain('WriteTable');
-    expect(onTables.flatMap((s) => s.Action).filter((action) => /Put|Update|Delete|BatchWrite/.test(action))).toEqual([]);
+    expect(routes.filter((r) => r.RouteKey.includes('/health/')).map((r) => `${r.RouteKey} ${r.AuthorizationType}`).sort()).toEqual([
+      'GET /api/health/v1/queries/{name} JWT',
+      'POST /api/health/v1/commands/{name} JWT',
+    ]);
+    expect(adminFunctions(health)).toHaveLength(2);
+  });
+
+  it('writes the records of a family only, and the queries read the projections alone', () => {
+    const accessOf = (role: string, table: string) =>
+      Object.entries(health.findResources('AWS::IAM::Policy'))
+        .filter(([id]) => id.startsWith(role))
+        .flatMap(([, policy]) => policy['Properties'].PolicyDocument.Statement as Statement[])
+        .filter(({ Resource }) => JSON.stringify(Resource).includes(table))
+        .map(({ Action, Condition }) => ({ actions: [Action].flat(), keys: Condition?.['ForAllValues:StringLike']?.['dynamodb:LeadingKeys'] }));
+    expect(accessOf('AdminCommand', 'WriteTable')).toEqual([{ actions: ['dynamodb:GetItem', 'dynamodb:Query', 'dynamodb:PutItem', 'dynamodb:DeleteItem'], keys: ['FAMILY#*', 'IDEMP#*'] }]);
+    expect(accessOf('AdminCommand', 'ReadTable')).toEqual([{ actions: ['dynamodb:GetItem'], keys: ['FAMILY#*'] }]);
+    expect(accessOf('AdminQuery', 'WriteTable')).toEqual([]);
+    expect(accessOf('AdminQuery', 'ReadTable').flatMap(({ actions }) => actions).filter((action) => /Put|Update|Delete|BatchWrite/.test(action))).toEqual([]);
   });
 
   it('lets a reveal leave the projections of the health service by itself', () => {
@@ -76,7 +85,6 @@ describe('management queries of the nutrition and health services', () => {
   });
 
   it('has no function where the environment has no backoffice', () => {
-    const without = synth(false);
-    for (const slug of ['nutrition', 'health']) expect(adminFunctions(without.of(slug))).toEqual([]);
+    expect(adminFunctions(synth(false).health)).toEqual([]);
   });
 });
