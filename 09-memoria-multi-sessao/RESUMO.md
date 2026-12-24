@@ -222,7 +222,10 @@ O índice completo de DECs e ADRs está em [`08-governanca/decisoes-vigentes.md`
 | — | 2026-12-23 | Código do módulo 04: base do `api-agente`, início e histórico de conversas | [log](logs/2026-12-23-modulo-do-assistente.md) | ativo |
 | — | 2026-12-23 | Tela de treinos no web: protótipo `TreinosPlano` alinhado ao requisito (REV-011) e os itens TRE e EXR da r31 | [log](logs/2026-12-23-tela-de-treinos-no-web.md) | ativo |
 | — | 2026-12-23 | Sobras da base: logotipo de quatro blocos no 06 (r05) e ordem da navegação pelo assistente no 00 (r18), aprovadas em 2026-12-23; carga em prod registrada; E2E do ADR-0078 da família no web passou contra dev e achou a DIV-551 (PR 449) | [log](logs/2026-12-23-sobras-da-base.md) | ativo |
-| — | 2026-12-23 | Padrões de série do membro (TRE-13): rodadas r34 do 03 e r32 do 01 aprovadas, contratos propostos e specs prontas; falta o código | [log](logs/2026-12-23-padroes-de-serie-do-treino.md) | ativo |
+| — | 2026-12-23 | Padrões de série do membro (TRE-13): rodadas r34 do 03 e r32 do 01 aprovadas, código do serviço e do web feito; faltam Android, iOS e a jornada E2E | [log](logs/2026-12-23-padroes-de-serie-do-treino.md) | ativo |
 | — | 2026-12-23 | "No cardápio" de um alimento e Fechar dos avisos do cardápio (módulo 02) | [log](logs/2026-12-23-no-cardapio-da-alimentacao.md) | ativo |
 | — | 2026-12-24 | Módulo de onboarding: requisitos, ADR-0091 e protótipo animado (módulo 09) | [log](logs/2026-12-24-modulo-de-onboarding.md) | ativo |
-| — | 2026-12-24 | Busca e fichas do backoffice (módulo 05): consultas de gestão na identidade, último acesso e telas | [log](logs/2026-12-24-backoffice-busca-e-fichas.md) | ativo |
+| — | 2026-12-24 | Cartões de visualização do assistente, serviço e web (RF-IA-CONVERSA-016) | [log](logs/2026-12-24-cartoes-de-visualizacao.md) | ativo |
+| — | 2026-12-24 | Esqueleto de carregamento nas telas de alimentação: web pronto (PR 525); faltam Android e iPhone | [log](logs/2026-12-24-esqueleto-de-carregamento.md) | ativo |
+| — | 2026-12-24 | O assistente conduz o treino em andamento (`RF-IA-TREINO-001` a `-008`): serviço e painel no web | [log](logs/2026-12-24-assistente-modo-treino.md) | ativo |
+| — | 2026-12-24 | Convites, vínculo do dependente, idioma e unidades pelo assistente (`RF-IA-CONVERSA-010`): serviço; o web entra num PR à parte | [log](logs/2026-12-24-familia-pelo-assistente.md) | ativo |

@@ -1,8 +1,8 @@
 {
   "modulo": "05-backoffice",
-  "sha": "3dbf5d7f5",
-  "base": "b77bcd8d9ca2916d227777349a9094cc18701855",
-  "gerado_em": "2026-12-24T11:40:47",
+  "sha": "c4bf648f6",
+  "base": "2809eab33fafa9098559fdc10ea72b0342ba516c",
+  "gerado_em": "2026-12-24T16:55:09",
   "telas": {
     "Busca": {
       "hash": "9b8e191e457bf4fb",
@@ -140,16 +140,16 @@
       },
       "mudou": {
         "ficha": [
-          "medium",
           "compact",
-          "large",
-          "expanded"
+          "medium",
+          "expanded",
+          "large"
         ],
         "membro": [
-          "expanded",
           "compact",
-          "large",
-          "medium"
+          "expanded",
+          "medium",
+          "large"
         ],
         "revelar": [
           "compact",
@@ -177,26 +177,26 @@
         ],
         "bloqueada": [
           "compact",
-          "medium",
           "expanded",
+          "medium",
           "large"
         ],
         "promover": [
-          "compact",
           "medium",
+          "compact",
           "expanded",
           "large"
         ],
         "promovida": [
           "compact",
           "medium",
-          "expanded",
-          "large"
+          "large",
+          "expanded"
         ],
         "cancelarConvite": [
           "compact",
-          "medium",
           "expanded",
+          "medium",
           "large"
         ],
         "remover": [
@@ -243,15 +243,15 @@
         ],
         "retomarAssistente": [
           "compact",
-          "medium",
           "expanded",
+          "medium",
           "large"
         ],
         "pausaSuporte": [
           "compact",
           "medium",
-          "large",
-          "expanded"
+          "expanded",
+          "large"
         ]
       }
     },
@@ -308,25 +308,25 @@
         ],
         "confirmarDesbloqueio": [
           "compact",
-          "medium",
           "expanded",
+          "medium",
           "large"
         ],
         "encerrarSessoes": [
           "compact",
           "medium",
-          "large",
-          "expanded"
+          "expanded",
+          "large"
         ],
         "sessoesEncerradas": [
+          "compact",
           "medium",
           "expanded",
-          "compact",
           "large"
         ],
         "exportar": [
-          "medium",
           "compact",
+          "medium",
           "expanded",
           "large"
         ],
@@ -343,16 +343,16 @@
           "large"
         ],
         "liberarMcp": [
+          "compact",
           "medium",
           "expanded",
-          "compact",
           "large"
         ],
         "mcpLiberado": [
           "compact",
           "medium",
-          "large",
-          "expanded"
+          "expanded",
+          "large"
         ],
         "retirarMcp": [
           "compact",
@@ -368,8 +368,8 @@
         ],
         "mcpDependente": [
           "compact",
-          "medium",
           "expanded",
+          "medium",
           "large"
         ],
         "mcpSuporte": [
@@ -483,7 +483,7 @@
       "mudou": {}
     },
     "UsoDoAssistente": {
-      "hash": "6cc450ff4631238c",
+      "hash": "4892b37f44466918",
       "por_tamanho": {
         "compact": {
           "nav": "rail",
@@ -573,7 +573,7 @@
   "aceitos": [],
   "resumo": {
     "telas": 9,
-    "celulas": 360,
+    "celulas": 380,
     "telas_mudadas": 2,
     "bloqueios": 0,
     "conferir": 0,

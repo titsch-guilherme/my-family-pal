@@ -1,13 +1,13 @@
 ---
 id: ESP-RF-BKO-USOIA-005-web-admin-app
-status: a fazer   # a fazer | em implementação | implementada | a atualizar | obsoleta
+status: em implementação   # a fazer | em implementação | implementada | a atualizar | obsoleta
 prontidao: pronta   # gerado
 responsavel: 
 rf: RF-BKO-USOIA-005
 componente: web-admin-app
 deriva_de: [01-requisitos-funcionais/05-backoffice/capacidades/uso-do-assistente/historias-de-usuario, 10-revisoes-de-requisitos/05-backoffice]
 afeta: [web-admin-app]
-base: 5e78de84cffd8212
+base: a1c7135395d566c3
 atualizado: 2026-12-24
 ---
 
@@ -54,7 +54,7 @@ Implemente contra o **fake** do contrato (`adapters/outbound`) para não depende
 | Tela | Estados (`?state=`) | Tamanhos (`?size=`) | Protótipo | Etapa |
 |---|---|---|---|---|
 | [FichaFamilia](../../../../05-design/telas/3-aprovado/backoffice/FichaFamilia/README.md) | `ficha`, `motivo`, `semAdministrador`, `membro`, `revelar`, `revelado`, `dependente`, `bloquearFamilia`, `bloqueada`, `promover`, `promovida`, `cancelarConvite`, `remover`, `excecaoTeto`, `comExcecao`, `leitura`, `pausarAssistente`, `assistentePausado`, `pausaPessoa`, `retomarAssistente`, `pausaSuporte` | compact, medium, expanded, large | [FichaFamilia.dc.html](../../../../05-design/telas/3-aprovado/backoffice/FichaFamilia/FichaFamilia.dc.html) | 3-aprovado |
-| [UsoDoAssistente](../../../../05-design/telas/3-aprovado/backoffice/UsoDoAssistente/README.md) | `painel`, `config`, `impacto`, `familias`, `mcp`, `mcpHistorico`, `mcpVazio`, `pausas`, `alerta`, `confirmacoes`, `exigirConfirmacao`, `confirmacaoExigida`, `retirarExigencia` | compact, medium, expanded, large | [UsoDoAssistente.dc.html](../../../../05-design/telas/3-aprovado/backoffice/UsoDoAssistente/UsoDoAssistente.dc.html) | 3-aprovado |
+| [UsoDoAssistente](../../../../05-design/telas/3-aprovado/backoffice/UsoDoAssistente/README.md) | `painel`, `config`, `impacto`, `impactoSobe`, `impactoLimite`, `foraDaFaixa`, `salvo`, `configLeitura`, `familias`, `mcp`, `mcpHistorico`, `mcpVazio`, `pausas`, `alerta`, `confirmacoes`, `exigirConfirmacao`, `confirmacaoExigida`, `retirarExigencia` | compact, medium, expanded, large | [UsoDoAssistente.dc.html](../../../../05-design/telas/3-aprovado/backoffice/UsoDoAssistente/UsoDoAssistente.dc.html) | 3-aprovado |
 
 **Estrutura por tamanho** (medida no protótipo aprovado, no estado mais comum de cada tamanho; "Protótipo que vale" vem do `design_por_tamanho` do roteiro de captura. Abra o protótipo com `?size=` para ver o desenho):
 
@@ -63,11 +63,13 @@ Implemente contra o **fake** do contrato (`adapters/outbound`) para não depende
 | FichaFamilia | compact | NavigationRail | 1 | — | — | o próprio |
 | FichaFamilia | medium | NavigationRail | 1 | 2 colunas | — | o próprio |
 | FichaFamilia | expanded | NavigationRail | 1 | 2 colunas | — | o próprio |
-| FichaFamilia | large | rail expandido (gaveta) (1 estado(s) diferem) | 2 (lado a lado) | 2 colunas | — | o próprio |
+| FichaFamilia | large | rail expandido (gaveta) | 2 (lado a lado) | 2 colunas | — | o próprio |
 | UsoDoAssistente | compact | NavigationRail | 1 | — | — | o próprio |
 | UsoDoAssistente | medium | NavigationRail | 1 | 4 colunas | — | o próprio |
 | UsoDoAssistente | expanded | NavigationRail | 1 | 4 colunas | — | o próprio |
 | UsoDoAssistente | large | rail expandido (gaveta) | 1 | 4 colunas | — | o próprio |
+
+- FichaFamilia: a medição é anterior ao protótipo atual (rode `auditoria_dev.py consistencia <modulo>` e gere a spec de novo).
 
 **Componentes do design system** (implemente ou reutilize antes da tela; cada um tem a própria spec):
 
@@ -109,7 +111,7 @@ Implemente contra o **fake** do contrato (`adapters/outbound`) para não depende
 | FichaFamilia | `mfp-snackbar` | — | `Snackbar` | ✓ |
 | FichaFamilia | `mfp-top-bar` | — | `TopBar` | ✓ |
 | UsoDoAssistente | `mfp-badge` | `info`, `success`, `warning` | `Badge` | ✓ |
-| UsoDoAssistente | `mfp-banner` | `warning` | `Banner` | ✓ |
+| UsoDoAssistente | `mfp-banner` | `info`, `warning` | `Banner` | ✓ |
 | UsoDoAssistente | `mfp-button` | `outline`, `primary`, `sm`, `text` | `Button` | ✓ |
 | UsoDoAssistente | `mfp-card` | — | `Card` | ✓ |
 | UsoDoAssistente | `mfp-checkbox` | `card` | `Checkbox` | ✓ |
@@ -117,12 +119,13 @@ Implemente contra o **fake** do contrato (`adapters/outbound`) para não depende
 | UsoDoAssistente | `mfp-date-field` | — | `DateField` | ✓ |
 | UsoDoAssistente | `mfp-dialog` | — | `Dialog` | ✓ |
 | UsoDoAssistente | `mfp-empty-state` | — | `EmptyState` | ✓ |
-| UsoDoAssistente | `mfp-field` | `unit` | `Field` | ✓ |
+| UsoDoAssistente | `mfp-field` | `error`, `unit` | `Field` | ✓ |
 | UsoDoAssistente | `mfp-inline-confirm` | — | `InlineConfirm` | falta |
 | UsoDoAssistente | `mfp-nav-rail` | `expanded` | `NavigationRail` | ✓ |
 | UsoDoAssistente | `mfp-progress` | — | `ProgressBar` | ✓ |
 | UsoDoAssistente | `mfp-progress-label` | — | `ProgressLabel` | falta |
 | UsoDoAssistente | `mfp-segmented` | — | `Segmented` | falta |
+| UsoDoAssistente | `mfp-snackbar` | — | `Snackbar` | ✓ |
 | UsoDoAssistente | `mfp-stat` | — | `Stat` | falta |
 | UsoDoAssistente | `mfp-stat-group` | — | `StatGroup` | ✓ |
 | UsoDoAssistente | `mfp-tabs` | — | `Tabs` | falta |
@@ -148,6 +151,13 @@ Variante no código: prop `variant`/`size` (mesmos nomes das classes `mfp-<bloco
 - **DEC-1200** (2026-12-24): (Faixa DEC-1200 a DEC-1219 da implementação do backoffice.) **O painel do backoffice em dev fica em `admin.dev.my-family-pal.com`, num app próprio do Amplify Hosting, até o CloudFront ser liberado.** É a mesma ponte da landing e do `web-app`, com a API de gestão na mesma origem (`/api`), CSP que só fala com o pool d…
 - **DEC-1400** (2026-12-24): **O motivo de abrir uma ficha é pedido num diálogo antes dela, e o membro escolhido na tabela da família leva à ficha dele.** O diálogo tem o tipo (cinco opções da `RN-BKO-VISAO-002`) e o texto; nada da ficha é pedido ao serviço antes dele. Quem vem da ficha de uma pessoa encontra essa pessoa já escolhida na família…
 - **DEC-1410** (2026-12-24): **Cada módulo decide sozinho se o dado sensível está revelado.** Alimentação e saúde guardam uma cópia da revelação, por membro e operador, que expira junto com os 30 minutos; sem ela, a consulta nem lê o dado. A tela só consulta a saúde depois da revelação e tenta de novo por até 15 segundos enquanto a cópia chega.… _(vigente, a revisar pelo responsável)_
+- **DEC-1440** (2026-12-24): **A tela Uso do assistente mostra tudo o que os requisitos aprovados pedem.** (Faixa DEC-1440 a DEC-1459 da frente de uso do assistente.) (1) Salvar tem dois passos: "Salvar" traz a prévia (famílias que perdem ou recuperam o assistente e a estimativa do custo; para um limite, os pedidos que pararam nele em 7 dias) e… _(vigente (rodada 05 r40))_
+- **DEC-1441** (2026-12-24): **Dois casos do uso do assistente ficam para os próximos PRs da frente.** `RF-BKO-USOIA-005` C01 (consumo na ficha da família) entra com o cartão do assistente na `FichaFamilia`, depois da tela da frente de busca e fichas. `RF-BKO-USOIA-002` C04 (a família não vê valor em dinheiro) é provado com o serviço de gestão…
+- **DEC-1442** (2026-12-24): **A aderência da tela Uso do assistente é medida sem as partes do protótipo que ainda não foram construídas.** Lotes, Trilha e as abas "Acesso ao MCP", "Pausas e alertas" e "Confirmações" ficam em `prototipo_ocultar` no roteiro de captura do módulo 05. Sem isso, 11 das 18 capturas ficam entre 89,4% e 94,8%. Cada sel…
+- **DEC-1461** (2026-12-24): **O `mcp-backoffice` não guarda estado: a prévia e a confirmação são as da API de gestão.** A API já cria, guarda e gasta o `confirmationId` em todos os canais (DEC-181), então a tabela `mcp-confirmations` do ADR-0062 §1 não é criada. O servidor decide só a etapa: sem `confirmationId`, a chamada vai sempre como prév…
+- **DEC-1462** (2026-12-24): **O primeiro PR do servidor MCP do backoffice entra com dois casos adiados.** `RF-BKO-MCP-004` C03 (irreversível pede a passkey) espera a página de aprovação por ação (DEC-1460), que é desta mesma frente; `RF-BKO-MCP-005` C03 (revelar dado sensível) espera o command da API em duas etapas (DIV-1460), da thread de bus…
+- **DEC-1463** (2026-12-24): **O escopo do token do MCP do backoffice é `<endereço do MCP>/use`, e não `admin-api/mcp`.** Precisa os itens 2 e 3 do ADR-0062 (a API de gestão passa a aceitar esse mesmo token), pelo mesmo motivo da DEC-947: os clientes do Claude mandam o endereço do MCP como destino, e o Cognito só grava o destino no token quando…
+- **DEC-1489** (2026-12-24): **A medida da DEC-1204 vale também para as fichas do usuário e da família.** No roteiro de captura do módulo 05, `prototipo_ocultar` esconde das telas `FichaUsuario` e `FichaFamilia` só as partes do protótipo que nenhum PR entregou ainda: Lotes e Trilha no menu; os botões das ações no cabeçalho e nos membros, até o…
 
 **Sempre:** textos em recurso traduzível en-US e pt-BR ([internacionalização](../../../../05-design/design-system/internacionalizacao.md)), quatro tamanhos de tela com ActionDock na ação primária ([adaptatividade](../../../../05-design/design-system/adaptatividade.md)), temas claro e escuro, tokens de [plataformas.md](../../../../05-design/design-system/plataformas.md).
 
@@ -177,7 +187,7 @@ Fonte: [regras de negócio da capacidade](../../../../01-requisitos-funcionais/0
 - **Níveis:** unidade e componente (Vitest + Testing Library) em `tests/`. Onde roda: CI ci-web-admin-app ([estratégia de testes](../../../../06-qualidade/estrategia-de-testes/README.md)).
 - **Camadas:** a coluna Camada vem da tabela **Casos de teste** do RF, aprovada na revisão. Cada caso precisa de um teste nessa camada (no registro, a coluna `Nível` começa pelo nome da camada), e a auditoria de desenvolvimento confere.
 - **Verificar antes do PR:** `pnpm --filter @mfp/web-admin-app run "/^(typecheck|test|lint|build)$/"` (em `codigo/`) ([comandos de verificação](../../../../07-devops/README.md#comandos-de-verificação-o-mesmo-que-o-ci-roda)).
-- **Registro de validação:** `06-qualidade/validacoes/05-backoffice/uso-do-assistente/RF-BKO-USOIA-005.md` (ainda não criado). Se não existir, o primeiro PR de código do RF cria com todos os componentes: `python3 -I 06-qualidade/validacoes/_ferramentas/validacao.py novo RF-BKO-USOIA-005 --componentes admin`. Cada componente preenche as próprias linhas (`Componente` = `admin`), acrescenta a execução e, no fim, `revalidar` (`/validar-requisito`).
+- **Registro de validação:** [RF-BKO-USOIA-005.md](../../../../06-qualidade/validacoes/05-backoffice/uso-do-assistente/RF-BKO-USOIA-005.md). Se não existir, o primeiro PR de código do RF cria com todos os componentes: `python3 -I 06-qualidade/validacoes/_ferramentas/validacao.py novo RF-BKO-USOIA-005 --componentes admin`. Cada componente preenche as próprias linhas (`Componente` = `admin`), acrescenta a execução e, no fim, `revalidar` (`/validar-requisito`).
 - **Definition of Done:** [template de PR do componente](../../../../.github/PULL_REQUEST_TEMPLATE/web-admin-app.md); marque esta spec como `implementada` com `especificacao.py status`.
 
 ## 8. Base desta spec
@@ -191,9 +201,9 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Cenário | `Na ficha da família` | `560b785d67716054` |
 | Cenário | `Sem conteúdo de conversa` | `dfbe489e0c2b15e4` |
 | RN | `RN-BKO-USOIA-008` | `ce5d128e27436698` |
-| Contrato | `codigo/contratos/agent/admin/queries/AdminGetAssistantUsage.v1.json` | `4ab1ee6457951367` |
+| Contrato | `codigo/contratos/agent/admin/queries/AdminGetAssistantUsage.v1.json` | `9a4c39e3bbf2a85f` |
 | Tela | `backoffice/FichaFamilia` | `4e2757084e685e56` |
-| Tela | `backoffice/UsoDoAssistente` | `d5494f47e3f7b37d` |
+| Tela | `backoffice/UsoDoAssistente` | `278cf7be323029c7` |
 | Componente | `Avatar` | `6401c9f0d21fa338` |
 | Componente | `Badge` | `ee6d5a9ea892e214` |
 | Componente | `Banner` | `ccded58ba9b878c6` |
@@ -208,7 +218,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Componente | `Sheet` | `3bc0c698c67722db` |
 | Componente | `Snackbar` | `4043294fb5739ed8` |
 | Componente | `StatGroup` | `cc5cce7564c42049` |
-| Fluxo | `backoffice/03-calibrar-assistente` | `63e21bbde21b6b9d` |
+| Fluxo | `backoffice/03-calibrar-assistente` | `ae4d284c15d9bfd5` |
 <!-- gerado:fim -->
 
 ## Notas de implementação
@@ -224,4 +234,9 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-23 | criada | gerada a partir do RF aprovado |
 | 2026-12-23 | base alterada | Cenário `Famílias perto do teto` (bfa1b6b8→03b0ef80); Tela `backoffice/FichaFamilia` (ab77f525→73493217) |
 | 2026-12-24 | base alterada | Componente `Snackbar` (40edabe7→4043294f) |
-| 2026-12-24 | base alterada | Tela `backoffice/FichaFamilia` (73493217→4e275708) |
+| 2026-12-24 | status a fazer → em implementação |  |
+| 2026-12-24 | base alterada; status em implementação → a atualizar | Contrato `codigo/contratos/agent/admin/queries/AdminGetAssistantUsage.v1.json` (4ab1ee64→9a4c39e3); Fluxo `backoffice/03-calibrar-assistente` (63e21bbd→ae4d284c); Tela `backoffice/UsoDoAssistente` (d5494f47→f7a03c02) |
+| 2026-12-24 | base alterada | Tela `backoffice/UsoDoAssistente` (f7a03c02→278cf7be) |
+| 2026-12-24 | status a atualizar → em implementação |  |
+| 2026-12-24 | base alterada; status em implementação → a atualizar | Tela `backoffice/FichaFamilia` (73493217→4e275708) |
+| 2026-12-24 | status a atualizar → em implementação |  |

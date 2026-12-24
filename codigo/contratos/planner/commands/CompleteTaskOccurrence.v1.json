@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://my-family-pal.com/contracts/planner/commands/CompleteTaskOccurrence.v1.json",
   "title": "CompleteTaskOccurrence",
-  "description": "Marca uma ocorrência como feita. Vale a primeira marcação: a segunda recebe o estado atual, sem erro.",
+  "description": "Marca uma ocorrência como feita. Vale a primeira marcação: a segunda recebe o estado atual, sem erro. Exceção: na livre já feita, um adulto que manda outro `completedBy` troca quem fez, e as estrelas acompanham (RF-TAR-CHORE-005 C02).",
   "x-contract": {
     "id": "CMD-CompleteTaskOccurrence",
     "service": "planner",
@@ -53,7 +53,7 @@
       "type": "string",
       "minLength": 1,
       "maxLength": 64,
-      "description": "Por quem conta. Só adulto manda outro membro; sem o campo, vale o dono da ocorrência ou, na livre, quem marcou."
+      "description": "Por quem conta. Só adulto manda outro membro; sem o campo, vale o dono da ocorrência ou, na livre, quem marcou. Na livre já feita, um valor diferente troca quem fez."
     },
     "date": {
       "type": "string",

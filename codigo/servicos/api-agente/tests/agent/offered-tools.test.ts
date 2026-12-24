@@ -33,7 +33,7 @@ describe('the tools of each role (RN-IA-FERRAMENTAS-004)', () => {
     await chat.send('oi');
     const offered = chat.offered();
     expect(offered).toEqual(expect.arrayContaining(['record_progress', 'create_goal', 'log_planned_meal', 'list_family_members']));
-    for (const name of ['remove_member', 'rename_family', 'promote_member_to_admin', 'add_dependent_member', 'delete_progress_entry', 'approve_weekly_menu', 'create_food', 'delete_goal']) {
+    for (const name of ['remove_member', 'rename_family', 'promote_member_to_admin', 'add_dependent_member', 'delete_progress_entry', 'approve_weekly_menu', 'create_food', 'delete_goal', 'delete_custom_exercise']) {
       expect(offered, name).not.toContain(name);
     }
   });
