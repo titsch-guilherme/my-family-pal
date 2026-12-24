@@ -375,9 +375,11 @@ fun MfpEnergySummaryCompact(
     sub: String? = null,
     over: Boolean = false,
     macros: List<MfpEnergyMacro> = emptyList(),
+    /** 28 dp on the Home panel, among the widgets. */
+    corner: Dp = 16.dp,
 ) {
     val c = MfpTheme.colors
-    val shape = RoundedCornerShape(16.dp)
+    val shape = RoundedCornerShape(corner)
     BoxWithConstraints(
         modifier
             .fillMaxWidth()

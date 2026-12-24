@@ -35,12 +35,19 @@
     <string name="nutrition_afternoon_snack">Afternoon snack</string>
     <string name="nutrition_dinner">Dinner</string>
     <string name="nutrition_late_snack">Late-night snack</string>
+    <string name="nutrition_carbs">Carbs</string>
+    <string name="nutrition_protein">Protein</string>
+    <string name="nutrition_fat">Fat</string>
     <string name="nutrition_today">Today</string>
     <string name="nutrition_tomorrow">Tomorrow</string>
 
     <string name="nav_diary">Diary</string>
 
+    <string name="diary_day_summary">Day summary</string>
+
     <string name="menu_status_draft">Draft</string>
+
+    <string name="diary_macro_of">%1$s: %2$s of %3$s g</string>
 
     <string name="home_greeting_morning">Good morning, %1$s</string>
     <string name="home_greeting_afternoon">Good afternoon, %1$s</string>

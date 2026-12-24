@@ -35,12 +35,19 @@
     <string name="nutrition_afternoon_snack">Lanche da tarde</string>
     <string name="nutrition_dinner">Jantar</string>
     <string name="nutrition_late_snack">Lanche da noite</string>
+    <string name="nutrition_carbs">Carboidrato</string>
+    <string name="nutrition_protein">Proteína</string>
+    <string name="nutrition_fat">Gordura</string>
     <string name="nutrition_today">Hoje</string>
     <string name="nutrition_tomorrow">Amanhã</string>
 
     <string name="nav_diary">Diário</string>
 
+    <string name="diary_day_summary">Resumo do dia</string>
+
     <string name="menu_status_draft">Rascunho</string>
+
+    <string name="diary_macro_of">%1$s: %2$s de %3$s g</string>
 
     <string name="home_greeting_morning">Bom dia, %1$s</string>
     <string name="home_greeting_afternoon">Boa tarde, %1$s</string>

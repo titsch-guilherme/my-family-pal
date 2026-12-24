@@ -5321,6 +5321,7 @@
         "ios:recipes",
         "web:recipes",
         "android:menu",
+        "android:home",
         "ios:menu",
         "web:menu",
         "web:home"
@@ -5337,6 +5338,7 @@
         "ios:recipes",
         "web:recipes",
         "android:menu",
+        "android:home",
         "ios:menu",
         "web:menu",
         "web:home"
@@ -5353,6 +5355,7 @@
         "ios:recipes",
         "web:recipes",
         "android:menu",
+        "android:home",
         "ios:menu",
         "web:menu",
         "web:home"
@@ -6839,6 +6842,7 @@
       "pt-BR": "Resumo do dia",
       "destinos": [
         "android:foods",
+        "android:home",
         "ios:foods",
         "web:foods",
         "web:home"
@@ -9672,6 +9676,7 @@
       ],
       "destinos": [
         "android:foods",
+        "android:home",
         "ios:foods",
         "web:foods",
         "web:home"
