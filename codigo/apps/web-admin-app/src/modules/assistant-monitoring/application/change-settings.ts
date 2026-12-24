@@ -55,10 +55,11 @@ export function createChangeSettings(deps: { readonly settings: AssistantSetting
     waiting(confirmationId) {
       // Taken even when it is for another sign-in: a change the operator gave up on must never run later.
       const kept = pending.take();
-      return kept?.parts[0]?.confirmationId === confirmationId && kept.parts.every((part) => part.expiresAt.getTime() > now()) ? kept : null;
+      return kept?.parts[0]?.confirmationId === confirmationId ? kept : null;
     },
     async resume(change) {
-      const left = await execute(change);
+      const expired = change.parts.some((part) => part.expiresAt.getTime() <= now());
+      const left = expired ? change.parts : await execute(change);
       // Asking to sign in again here could go round in circles: tell the operator what did not change.
       if (left.length > 0) throw new SettingsRefusal(left.length < partsOf(change.edit).length ? 'saved-in-part' : 'not-done');
     },

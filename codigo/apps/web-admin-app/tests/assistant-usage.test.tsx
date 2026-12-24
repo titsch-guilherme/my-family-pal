@@ -368,6 +368,23 @@ describe('the sign-in a change asks for', () => {
     expect(back.calls.map((call) => call.name)).toEqual([REQUEST_LIMITS]);
   });
 
+  it.each([
+    [{ passkeyAsked: true }, 'Não deu certo. Nada mudou. Tente de novo.'],
+    [{ refuse: (name: string) => (name === REQUEST_LIMITS ? problem(403, 'reauth_required') : undefined) }, 'O teto mudou, mas os limites não. Tente de novo.'],
+  ])('[RF-BKO-USOIA-004] a sign-in longer than the confirmation makes nothing more, and says what was already saved (%#)', async (options, text) => {
+    const session = createDevSessionProvider();
+    const { returnTo } = await leave(session, options);
+    const now = vi.spyOn(Date, 'now').mockReturnValue(Date.now() + 301_000);
+    try {
+      const back = api();
+      await open(returnTo, back.answer, session);
+      expect(await screen.findByText(text)).toBeTruthy();
+      expect(back.calls).toEqual([]);
+    } finally {
+      now.mockRestore();
+    }
+  });
+
   it('[RF-BKO-USOIA-002] a change the operator gave up on never runs later', async () => {
     const session = createDevSessionProvider();
     const { returnTo } = await leave(session, { passkeyAsked: true });
