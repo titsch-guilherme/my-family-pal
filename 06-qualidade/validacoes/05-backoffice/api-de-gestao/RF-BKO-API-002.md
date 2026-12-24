@@ -43,6 +43,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C04 Revelado | id-fam, ali, sau |  |  |  |  |  |
 | C01 Ficha da família | id-fam | mockado | `codigo/servicos/servicos-cqrs/servico-identidade-familia/query-side/tests/rf-bko-api-002.test.ts` | Local (Vitest) | E1 | passou |
 | C02 Motivo obrigatório | id-fam | unitário | `codigo/servicos/servicos-cqrs/servico-identidade-familia/query-side/tests/rf-bko-api-002.test.ts` | Local (Vitest) | E1 | passou |
+| C02 Motivo obrigatório | id-fam | mockado | `codigo/servicos/servicos-cqrs/servico-identidade-familia/query-side/tests/rf-bko-api-002.test.ts` | Local (Vitest) | E1 | passou |
 | C03 Dado sensível escondido | id-fam | N/A | N/A — a identidade não guarda dado sensível de saúde; a meta é da alimentação (`ali`) | — | — | N/A |
 | C04 Revelado | id-fam | N/A | N/A — idem C03 | — | — | N/A |
 

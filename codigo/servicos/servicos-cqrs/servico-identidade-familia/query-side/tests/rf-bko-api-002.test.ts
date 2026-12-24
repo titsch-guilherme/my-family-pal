@@ -1,4 +1,8 @@
 // The management queries over HTTP, with the session, the reason and the trail of `@mfp/admin-kit`.
+import AdminGetFamily from '@mfp/contracts/family/admin/queries/AdminGetFamily.v1.json' with { type: 'json' };
+import AdminGetUser from '@mfp/contracts/family/admin/queries/AdminGetUser.v1.json' with { type: 'json' };
+import AdminSearchAccounts from '@mfp/contracts/family/admin/queries/AdminSearchAccounts.v1.json' with { type: 'json' };
+import { queryOperation } from '@mfp/admin-kit';
 import { DEV_CLAIMS_HEADER, LOCAL_WEB_CLIENT, MemoryAuditWriter, MemoryConfirmationStore, devClaims, headerClaims, localOperatorAccounts } from '@mfp/admin-kit/local';
 import { ulid } from '@mfp/service-kit';
 import { describe, expect, it } from 'vitest';
@@ -36,6 +40,18 @@ const setup = async () => {
   };
   return { ids, trail, logs, query };
 };
+
+describe('policy of the management queries', () => {
+  it('[RF-BKO-API-002] C02 asks the reason of each record, in the header and never in the URL', () => {
+    for (const [contract, id] of [[AdminGetFamily, 'familyId'], [AdminGetUser, 'userId']] as const) {
+      const operation = queryOperation(contract);
+      expect(operation.reasonRequired({ [id]: '1' })).toBe(true);
+      expect(Object.keys(operation.input.properties as object)).not.toContain('reason');
+      expect(Object.keys(operation.headerInput?.properties ?? {})).toEqual(['reason']);
+    }
+    expect(queryOperation(AdminSearchAccounts).reasonRequired({ term: 'marina' })).toBe(false);
+  });
+});
 
 describe('management queries', () => {
   it('[RF-BKO-VISAO-001] C05 records each search with the term, which never reaches the logs', async () => {

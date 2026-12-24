@@ -8,5 +8,6 @@ status: ativo
 - O último acesso e as sessões saem do gatilho de token do Cognito que já existia; a busca percorre a tabela de leitura (DEC-1401 a DEC-1403, a revisar pelo responsável).
 - Campo combinado para o bloqueio, que as ações vão gravar: `block { since, by, reasonCategory }`.
 - **Telas:** prontas em branch local, com os protótipos das fichas alinhados aos requisitos (DIV-1400, DEC-1400) e a r20 aprovada pelo responsável em 2026-12-24 11:42 UTC. Entram no PR seguinte.
+- 2026-12-24 12:55 UTC: `main` trazida com o `@mfp/admin-kit` (PR 523); o PR deste serviço fica pronto para revisão.
 - **Falta:** o PR das telas, revelar dado sensível, a linha do tempo, os dados do membro por módulo e as jornadas E2E.
 - Faixa desta frente: 1400 a 1419 para DEC, DIV e PQ; rodadas r20 a r29.
