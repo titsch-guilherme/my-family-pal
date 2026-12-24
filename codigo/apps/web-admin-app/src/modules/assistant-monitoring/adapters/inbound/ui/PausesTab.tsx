@@ -4,10 +4,9 @@ import { Link } from 'react-router';
 import { pausesByEnd, type Alert, type Pause, type Target } from '../../../domain/controls.ts';
 import { fullDate, moment, whole } from './format.ts';
 import { LoadFailed } from './LoadFailed.tsx';
+import { familyPath } from './paths.ts';
 import { alertName, t } from './texts.ts';
 import { useControls } from './use-assistant-usage.ts';
-
-export const familyPath = (familyId: string): string => `/families/${encodeURIComponent(familyId)}`;
 
 function Table({ caption, columns, children }: { readonly caption: string; readonly columns: readonly string[]; readonly children: ReactNode }) {
   return (

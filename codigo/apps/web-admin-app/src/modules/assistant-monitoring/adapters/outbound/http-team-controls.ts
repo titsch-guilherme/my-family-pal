@@ -12,7 +12,7 @@ const targetOf = ({ familyId, familyName, userId, userName }: Target): Target =>
 
 export function createHttpTeamControls(http: HttpClient): TeamControls {
   return {
-    async current({ signal } = {}) {
+    async current({ familyId, signal } = {}) {
       const pauses: Pause[] = [];
       const alerts: Alert[] = [];
       const thresholds: Partial<Record<AlertKind, number>> = {};
@@ -22,7 +22,7 @@ export function createHttpTeamControls(http: HttpClient): TeamControls {
         const page: AdminListAssistantControlsDto = await query<AdminListAssistantControlsDto>(http, {
           service: 'agent',
           name: 'AdminListAssistantControls',
-          ...(cursor ? { params: { cursor } } : {}),
+          params: { ...(familyId ? { familyId } : {}), ...(cursor ? { cursor } : {}) },
           ...(signal ? { signal } : {}),
         });
         pauses.push(...page.pauses.map((pause) => ({ ...targetOf(pause), until: pause.until, reason: pause.reasonText, by: pause.setBy, since: new Date(pause.setAt) })));

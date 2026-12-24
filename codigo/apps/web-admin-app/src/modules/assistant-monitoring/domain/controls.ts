@@ -43,5 +43,5 @@ export const pausesByEnd = (pauses: readonly Pause[]) => ({
 
 /** Port: the controls of the team over the assistant. */
 export interface TeamControls {
-  current(options?: { readonly signal?: AbortSignal }): Promise<Controls>;
+  current(options?: { readonly familyId?: string; readonly signal?: AbortSignal }): Promise<Controls>;
 }

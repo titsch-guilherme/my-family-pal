@@ -14852,7 +14852,8 @@
         "web:workouts",
         "android:goals",
         "ios:goals",
-        "web:goals"
+        "web:goals",
+        "web:admin-assistant"
       ],
       "nota": "Depois do rótulo de um campo opcional."
     },
@@ -21223,7 +21224,8 @@
       "pt-BR": "Escolher data",
       "destinos": [
         "web:goals",
-        "web:workouts"
+        "web:workouts",
+        "web:admin-assistant"
       ]
     },
     "datePicker.today": {
@@ -21231,7 +21233,8 @@
       "pt-BR": "Hoje",
       "destinos": [
         "web:goals",
-        "web:workouts"
+        "web:workouts",
+        "web:admin-assistant"
       ]
     },
     "datePicker.yesterday": {
@@ -21239,7 +21242,8 @@
       "pt-BR": "Ontem",
       "destinos": [
         "web:goals",
-        "web:workouts"
+        "web:workouts",
+        "web:admin-assistant"
       ]
     },
     "datePicker.inOneMonth": {
@@ -21247,7 +21251,8 @@
       "pt-BR": "Em 1 mês",
       "destinos": [
         "web:goals",
-        "web:workouts"
+        "web:workouts",
+        "web:admin-assistant"
       ]
     },
     "datePicker.inMonths": {
@@ -21258,7 +21263,8 @@
       ],
       "destinos": [
         "web:goals",
-        "web:workouts"
+        "web:workouts",
+        "web:admin-assistant"
       ]
     },
     "datePicker.use": {
@@ -21269,7 +21275,8 @@
       ],
       "destinos": [
         "web:goals",
-        "web:workouts"
+        "web:workouts",
+        "web:admin-assistant"
       ]
     },
     "datePicker.previousMonth": {
@@ -21277,7 +21284,8 @@
       "pt-BR": "Mês anterior",
       "destinos": [
         "web:goals",
-        "web:workouts"
+        "web:workouts",
+        "web:admin-assistant"
       ]
     },
     "datePicker.nextMonth": {
@@ -21285,7 +21293,8 @@
       "pt-BR": "Próximo mês",
       "destinos": [
         "web:goals",
-        "web:workouts"
+        "web:workouts",
+        "web:admin-assistant"
       ]
     },
     "datePicker.previousYear": {
@@ -21293,7 +21302,8 @@
       "pt-BR": "Ano anterior",
       "destinos": [
         "web:goals",
-        "web:workouts"
+        "web:workouts",
+        "web:admin-assistant"
       ]
     },
     "datePicker.nextYear": {
@@ -21301,7 +21311,8 @@
       "pt-BR": "Próximo ano",
       "destinos": [
         "web:goals",
-        "web:workouts"
+        "web:workouts",
+        "web:admin-assistant"
       ]
     },
     "datePicker.chooseMonth": {
@@ -21309,7 +21320,8 @@
       "pt-BR": "Escolher mês e ano",
       "destinos": [
         "web:goals",
-        "web:workouts"
+        "web:workouts",
+        "web:admin-assistant"
       ]
     },
     "datePicker.typeDate": {
@@ -21317,7 +21329,8 @@
       "pt-BR": "Digitar",
       "destinos": [
         "web:goals",
-        "web:workouts"
+        "web:workouts",
+        "web:admin-assistant"
       ]
     },
     "datePicker.calendar": {
@@ -21325,7 +21338,8 @@
       "pt-BR": "Calendário",
       "destinos": [
         "web:goals",
-        "web:workouts"
+        "web:workouts",
+        "web:admin-assistant"
       ]
     },
     "datePicker.mask": {
@@ -21333,7 +21347,8 @@
       "pt-BR": "dd/mm/aaaa",
       "destinos": [
         "web:goals",
-        "web:workouts"
+        "web:workouts",
+        "web:admin-assistant"
       ],
       "nota": "Máscara de digitação da data no idioma (DS-COMP-DATEPICKER, Digitar)."
     },
@@ -21342,7 +21357,8 @@
       "pt-BR": "Informe uma data válida.",
       "destinos": [
         "web:goals",
-        "web:workouts"
+        "web:workouts",
+        "web:admin-assistant"
       ]
     },
     "datePicker.noteNoFuture": {
@@ -21356,7 +21372,8 @@
       "en-US": "Only dates after today can be chosen.",
       "pt-BR": "Só datas depois de hoje podem ser escolhidas.",
       "destinos": [
-        "web:goals"
+        "web:goals",
+        "web:admin-assistant"
       ]
     },
     "datePicker.dayToday": {
@@ -21367,7 +21384,8 @@
       ],
       "destinos": [
         "web:goals",
-        "web:workouts"
+        "web:workouts",
+        "web:admin-assistant"
       ],
       "nota": "Rótulo acessível do dia atual na grade: day é a data por extenso."
     },
@@ -25484,14 +25502,14 @@
       "en-US": "Assistant this month",
       "pt-BR": "Assistente neste mês",
       "destinos": [
-        "web:admin-users-families"
+        "web:admin-assistant"
       ]
     },
     "opsFamily.usageBar": {
       "en-US": "Use of the monthly cap",
       "pt-BR": "Uso do teto do mês",
       "destinos": [
-        "web:admin-users-families"
+        "web:admin-assistant"
       ]
     },
     "opsFamily.usagePercent": {
@@ -25501,7 +25519,7 @@
         "percent"
       ],
       "destinos": [
-        "web:admin-users-families"
+        "web:admin-assistant"
       ]
     },
     "opsFamily.usageDefaultCap": {
@@ -25511,7 +25529,7 @@
         "value"
       ],
       "destinos": [
-        "web:admin-users-families"
+        "web:admin-assistant"
       ]
     },
     "opsFamily.usageException": {
@@ -25522,21 +25540,21 @@
         "date"
       ],
       "destinos": [
-        "web:admin-users-families"
+        "web:admin-assistant"
       ]
     },
     "opsFamily.resetsOn": {
       "en-US": "Resets on",
       "pt-BR": "Volta a zerar",
       "destinos": [
-        "web:admin-users-families"
+        "web:admin-assistant"
       ]
     },
     "opsFamily.limitedRequests": {
       "en-US": "Requests cut by a limit",
       "pt-BR": "Pedidos cortados por limite",
       "destinos": [
-        "web:admin-users-families"
+        "web:admin-assistant"
       ]
     },
     "opsFamily.limitedRequestsValue": {
@@ -25548,28 +25566,28 @@
         "time"
       ],
       "destinos": [
-        "web:admin-users-families"
+        "web:admin-assistant"
       ]
     },
     "opsFamily.capSet": {
       "en-US": "Set a cap exception",
       "pt-BR": "Definir exceção de teto",
       "destinos": [
-        "web:admin-users-families"
+        "web:admin-assistant"
       ]
     },
     "opsFamily.capChange": {
       "en-US": "Change exception",
       "pt-BR": "Alterar exceção",
       "destinos": [
-        "web:admin-users-families"
+        "web:admin-assistant"
       ]
     },
     "opsFamily.capTitle": {
       "en-US": "Assistant cap exception",
       "pt-BR": "Exceção de teto do assistente",
       "destinos": [
-        "web:admin-users-families"
+        "web:admin-assistant"
       ]
     },
     "opsFamily.capBody": {
@@ -25580,28 +25598,28 @@
         "value"
       ],
       "destinos": [
-        "web:admin-users-families"
+        "web:admin-assistant"
       ]
     },
     "opsFamily.capField": {
       "en-US": "Monthly cap",
       "pt-BR": "Teto mensal",
       "destinos": [
-        "web:admin-users-families"
+        "web:admin-assistant"
       ]
     },
     "opsFamily.capRange": {
       "en-US": "Between 0.50 and 20.00",
       "pt-BR": "Entre 0,50 e 20,00",
       "destinos": [
-        "web:admin-users-families"
+        "web:admin-assistant"
       ]
     },
     "opsFamily.capSave": {
       "en-US": "Save exception",
       "pt-BR": "Salvar exceção",
       "destinos": [
-        "web:admin-users-families"
+        "web:admin-assistant"
       ]
     },
     "opsFamily.capSaved": {
@@ -25612,56 +25630,56 @@
         "date"
       ],
       "destinos": [
-        "web:admin-users-families"
+        "web:admin-assistant"
       ]
     },
     "opsFamily.pause": {
       "en-US": "Pause",
       "pt-BR": "Pausar",
       "destinos": [
-        "web:admin-users-families"
+        "web:admin-assistant"
       ]
     },
     "opsFamily.resume": {
       "en-US": "Resume",
       "pt-BR": "Retomar",
       "destinos": [
-        "web:admin-users-families"
+        "web:admin-assistant"
       ]
     },
     "opsFamily.paused": {
       "en-US": "Paused",
       "pt-BR": "Pausado",
       "destinos": [
-        "web:admin-users-families"
+        "web:admin-assistant"
       ]
     },
     "opsFamily.pauseTitle": {
       "en-US": "Pause the assistant?",
       "pt-BR": "Pausar o assistente?",
       "destinos": [
-        "web:admin-users-families"
+        "web:admin-assistant"
       ]
     },
     "opsFamily.pauseBody": {
       "en-US": "Whoever is paused sees a notice in the app within 1 minute, without the reason. MCP access also stops. The rest of the app keeps working.",
       "pt-BR": "Quem for pausado vê um aviso no app em até 1 minuto, sem o motivo. O acesso ao MCP também para. O resto do app continua funcionando.",
       "destinos": [
-        "web:admin-users-families"
+        "web:admin-assistant"
       ]
     },
     "opsFamily.pauseWho": {
       "en-US": "Who loses the assistant",
       "pt-BR": "Quem fica sem o assistente",
       "destinos": [
-        "web:admin-users-families"
+        "web:admin-assistant"
       ]
     },
     "opsFamily.pauseFamily": {
       "en-US": "The whole family",
       "pt-BR": "Toda a família",
       "destinos": [
-        "web:admin-users-families"
+        "web:admin-assistant"
       ]
     },
     "opsFamily.pausePerson": {
@@ -25671,7 +25689,7 @@
         "name"
       ],
       "destinos": [
-        "web:admin-users-families"
+        "web:admin-assistant"
       ]
     },
     "opsFamily.familyPausedUntil": {
@@ -25681,14 +25699,14 @@
         "date"
       ],
       "destinos": [
-        "web:admin-users-families"
+        "web:admin-assistant"
       ]
     },
     "opsFamily.familyPaused": {
       "en-US": "Assistant paused, no end date",
       "pt-BR": "Assistente pausado, sem data final",
       "destinos": [
-        "web:admin-users-families"
+        "web:admin-assistant"
       ]
     },
     "opsFamily.personPausedUntil": {
@@ -25699,7 +25717,7 @@
         "date"
       ],
       "destinos": [
-        "web:admin-users-families"
+        "web:admin-assistant"
       ]
     },
     "opsFamily.personPaused": {
@@ -25709,7 +25727,7 @@
         "name"
       ],
       "destinos": [
-        "web:admin-users-families"
+        "web:admin-assistant"
       ]
     },
     "opsFamily.pausedReason": {
@@ -25721,14 +25739,14 @@
         "when"
       ],
       "destinos": [
-        "web:admin-users-families"
+        "web:admin-assistant"
       ]
     },
     "opsFamily.resumeTitle": {
       "en-US": "Resume the assistant?",
       "pt-BR": "Retomar o assistente?",
       "destinos": [
-        "web:admin-users-families"
+        "web:admin-assistant"
       ]
     },
     "opsFamily.resumeBodyFamilyUntil": {
@@ -25738,14 +25756,14 @@
         "date"
       ],
       "destinos": [
-        "web:admin-users-families"
+        "web:admin-assistant"
       ]
     },
     "opsFamily.resumeBodyFamily": {
       "en-US": "The assistant comes back right away for the whole family.",
       "pt-BR": "O assistente volta na hora para toda a família.",
       "destinos": [
-        "web:admin-users-families"
+        "web:admin-assistant"
       ]
     },
     "opsFamily.resumeBodyPerson": {
@@ -25755,7 +25773,71 @@
         "name"
       ],
       "destinos": [
-        "web:admin-users-families"
+        "web:admin-assistant"
+      ]
+    },
+    "opsFamily.usageExceptionOpen": {
+      "en-US": "cap USD {value} (exception with no end date)",
+      "pt-BR": "teto USD {value} (exceção sem data final)",
+      "parametros": [
+        "value"
+      ],
+      "destinos": [
+        "web:admin-assistant"
+      ]
+    },
+    "opsFamily.limitedRequestsAll": {
+      "en-US": "{total} (tools: {tools}, time: {time}, other: {other})",
+      "pt-BR": "{total} (ferramentas: {tools}, tempo: {time}, outros: {other})",
+      "parametros": [
+        "total",
+        "tools",
+        "time",
+        "other"
+      ],
+      "destinos": [
+        "web:admin-assistant"
+      ]
+    },
+    "opsFamily.capSavedOpen": {
+      "en-US": "Exception saved: USD {value}, no end date.",
+      "pt-BR": "Exceção salva: USD {value}, sem data final.",
+      "parametros": [
+        "value"
+      ],
+      "destinos": [
+        "web:admin-assistant"
+      ]
+    },
+    "opsFamily.capRemove": {
+      "en-US": "Remove exception",
+      "pt-BR": "Remover exceção",
+      "destinos": [
+        "web:admin-assistant"
+      ]
+    },
+    "opsFamily.capRemoveTitle": {
+      "en-US": "Remove the cap exception?",
+      "pt-BR": "Remover a exceção de teto?",
+      "destinos": [
+        "web:admin-assistant"
+      ]
+    },
+    "opsFamily.capRemoveBody": {
+      "en-US": "The family goes back right away to the default cap of USD {value} a month.",
+      "pt-BR": "A família volta na hora ao teto padrão, de USD {value} por mês.",
+      "parametros": [
+        "value"
+      ],
+      "destinos": [
+        "web:admin-assistant"
+      ]
+    },
+    "opsFamily.capRemoved": {
+      "en-US": "Exception removed. The default cap applies.",
+      "pt-BR": "Exceção removida. Vale o teto padrão.",
+      "destinos": [
+        "web:admin-assistant"
       ]
     },
     "opsFamily.timeline": {

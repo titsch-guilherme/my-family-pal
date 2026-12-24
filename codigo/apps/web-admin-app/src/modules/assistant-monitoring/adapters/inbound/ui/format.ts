@@ -31,6 +31,8 @@ const calendarDay = (value: string): Date => {
 export const fullDate = (value: string | Date): string =>
   (typeof value === 'string' ? calendarDay(value) : value).toLocaleDateString(language(), { day: '2-digit', month: '2-digit', year: 'numeric' });
 export const dayAndMonth = (value: string): string => calendarDay(value).toLocaleDateString(language(), { day: '2-digit', month: '2-digit' });
+/** The year only when it is not this one. */
+export const nearDay = (value: string): string => (calendarDay(value).getFullYear() === new Date().getFullYear() ? dayAndMonth(value) : fullDate(value));
 export const dateAndTime = (value: Date): string => `${fullDate(value)}, ${value.toLocaleTimeString(language(), { hour: '2-digit', minute: '2-digit' })}`;
 /** The hour matters only on the day itself. The catalog has no "hoje" for this module; Intl names it in the language. */
 export const moment = (value: Date): string => {

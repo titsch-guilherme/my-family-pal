@@ -1,7 +1,6 @@
-import { command, HttpError, query, type HttpClient } from '@mfp/web-networking';
+import { command, query, type HttpClient } from '@mfp/web-networking';
 import {
   LIMITS,
-  SettingsRefusal,
   type AssistantSettings,
   type CapEffect,
   type Channel,
@@ -11,8 +10,8 @@ import {
   type SettingChange,
   type SettingName,
   type SettingsEdit,
-  type SettingsRefusalReason,
 } from '../../domain/settings.ts';
+import { refusalOf } from './refusal.ts';
 
 interface LastChangeDto {
   readonly at: string;
@@ -55,9 +54,6 @@ interface PreviewDto {
 
 const COMMAND = { cap: 'AdminSetAssistantMonthlyCap', limits: 'AdminSetAssistantRequestLimits' } as const satisfies Record<EditPart, string>;
 
-/** `code` of the problems the screen explains. */
-const REFUSAL: Readonly<Record<string, SettingsRefusalReason>> = { role_not_allowed: 'role-not-allowed', reauth_required: 'sign-in-needed' };
-
 const numberOf = (value: number | string | null): number | null => (value === null || value === '' || Number.isNaN(Number(value)) ? null : Number(value));
 
 /** `null`: a setting this version of the dashboard does not know. */
@@ -84,12 +80,6 @@ const effectOf = (part: EditPart, counts: Readonly<Record<string, number>>): { r
         },
       }
     : { cuts: Object.fromEntries(LIMITS.filter((name) => counts[name] !== undefined).map((name) => [name, counts[name]])) };
-
-const refusalOf = (error: unknown, otherwise: SettingsRefusalReason): SettingsRefusal => {
-  if (!(error instanceof HttpError)) return new SettingsRefusal(otherwise, { cause: error });
-  const known = error.problem?.code ? REFUSAL[error.problem.code] : undefined;
-  return new SettingsRefusal(known ?? (error.isClientError ? 'not-done' : otherwise), { cause: error });
-};
 
 export function createHttpAssistantSettings(http: HttpClient): AssistantSettings {
   return {

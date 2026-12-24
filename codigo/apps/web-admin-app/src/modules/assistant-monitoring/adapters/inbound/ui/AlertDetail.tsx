@@ -4,14 +4,11 @@ import { useAssistantMonitoring } from '../../../di/assistant-monitoring-depende
 import type { Controls } from '../../../domain/controls.ts';
 import { moment, whole } from './format.ts';
 import { LoadFailed } from './LoadFailed.tsx';
-import { familyPath } from './PausesTab.tsx';
+import { familyPath, PAUSE_PARAM } from './paths.ts';
 import { alertName, t } from './texts.ts';
 import { useControls } from './use-assistant-usage.ts';
 
 const LIST = '/assistant-monitoring/pauses';
-
-/** The record of the family opens the pause dialog on this person. */
-export const PAUSE_PARAM = 'pause';
 
 function Counts({ counts, thresholds }: { readonly counts: Controls['alerts'][number]['counts']; readonly thresholds: Controls['thresholds'] }) {
   const facts = [

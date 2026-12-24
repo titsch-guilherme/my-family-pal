@@ -27,6 +27,11 @@
 .admin-usage__weekly { margin: calc(-1 * var(--mfp-space-2)) 0 0; }
 .admin-usage__alert-title { display: flex; align-items: center; justify-content: space-between; gap: var(--mfp-space-2); }
 .admin-usage__about { margin: var(--mfp-space-1) 0 0; }
+.admin-usage__month { margin-top: var(--mfp-space-3); }
+.admin-usage__pause { margin-top: var(--mfp-space-3); }
+.admin-usage__dialog { max-height: calc(100vh - 2 * var(--mfp-space-2)); overflow-y: auto; }
+.admin-usage__form { display: flex; flex-direction: column; gap: var(--mfp-space-4); }
+.admin-usage__targets { display: flex; flex-direction: column; gap: var(--mfp-space-2); }
 .admin-usage__preview { display: flex; flex-direction: column; gap: var(--mfp-space-2); }
 .admin-usage__preview:not(:empty) { margin-top: var(--mfp-space-4); }
 .admin-usage__preview + .mfp-banner { margin-top: var(--mfp-space-4); }

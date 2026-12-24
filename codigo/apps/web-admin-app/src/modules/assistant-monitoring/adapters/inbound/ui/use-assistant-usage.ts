@@ -3,7 +3,7 @@ import { useInfiniteQuery, useMutation, useQuery, useQueryClient } from '@tansta
 import { useAssistantMonitoring } from '../../../di/assistant-monitoring-dependencies.tsx';
 import type { PreparedChange, SettingsEdit } from '../../../domain/settings.ts';
 
-const KEY = 'assistant-monitoring';
+export const KEY = 'assistant-monitoring';
 
 /** Query parameter that brings back, after the sign-in, the confirmation that asked for it. */
 export const CONFIRMED_PARAM = 'confirmed';
