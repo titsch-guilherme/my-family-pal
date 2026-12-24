@@ -47,11 +47,9 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | Critério | Componente | Nível | Teste | Onde roda | Execução | Resultado |
 |---|---|---|---|---|---|---|
 | C01 Arrastar um item | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-compras-006.test.ts` | Local (Vitest) | E1 | passou |
-| C01 Arrastar um item | and | N/A | N/A — sem código ainda: o teste entra no PR da plataforma que implementar | — | — | — |
 | C01 Arrastar um item | ios | N/A | N/A — sem código ainda: o teste entra no PR da plataforma que implementar | — | — | — |
 | C01 Arrastar um item | web | mockado | `codigo/apps/web-app/modules/menu/tests/rf-ali-compras-006.test.tsx` | Local (Vitest) | E2 | passou |
 | C02 Mover sem arrastar | ali | N/A | N/A — a folha Mover é só da tela; o comando é o mesmo do C01 | — | — | — |
-| C02 Mover sem arrastar | and | N/A | N/A — sem código ainda: o teste entra no PR da plataforma que implementar | — | — | — |
 | C02 Mover sem arrastar | ios | N/A | N/A — sem código ainda: o teste entra no PR da plataforma que implementar | — | — | — |
 | C02 Mover sem arrastar | web | mockado | `codigo/apps/web-app/modules/menu/tests/rf-ali-compras-006.test.tsx` | Local (Vitest) | E2 | passou |
 

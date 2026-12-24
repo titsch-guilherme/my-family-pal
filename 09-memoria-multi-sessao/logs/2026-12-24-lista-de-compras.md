@@ -22,3 +22,13 @@ status: ativo
 - Portão (`gate --base origin/main --capacidades 02/lista-de-compras`): passou sem bloqueio. Aviso de tamanho: 2.190 linhas, das quais cerca de 740 são os JSON dos contratos; a justificativa está no PR 475.
 - Pergunta do Guilherme (02:32 UTC, 23/12 21:32 em Nova York): os itens sem linha na matriz foram corrigidos? Não estavam. As 5 linhas entraram e `auditar 02` passou de 81 para 83 de 86 RFs prontos. Faltam só os contratos no catálogo de `RF-ALI-ALIMENTO-018`, `RF-ALI-RECEITA-010` e `RF-ALI-MACRO-013`, a escrever quando cada um for implementado. Specs de `RF-ALI-CARDAPIO-013`: serviço e web `implementada`; Android e iOS `em implementação`, porque o código já está na main, mas o registro de validação ainda não traz as provas.
 - Próximo: Android e iOS no Mac, depois do web (DEC-055, DEC-792). Também faltam os comandos da lista no assistente (`api-agente`) e a jornada E2E do web depois do merge em dev (DEC-673).
+
+## Android (2026-12-24)
+
+- App Android no MacBook Air: ícone do carrinho no topo do Cardápio, "Ver lista" depois de aprovar e a tela da lista, em `:feature:menu` (a lista usa a mesma porta `MenuGateway`; um módulo de feature não pode depender de outro).
+- Cada mudança aparece na hora e vai ao serviço em fila, uma por vez. A lista guardada no aparelho abre sem conexão, só para leitura.
+- Design system: `MfpAccordion` controlado, caixa de marcar avulsa, `MfpIconButton(quiet)`, item de lista desabilitado e esqueleto em caixa.
+- Testes: 2.364 passaram (variantes debug e mock, `:core`), `verifyArchitecture` passou. As 54 capturas da lista ficaram entre 95,9% e 99,7% do protótipo.
+- As capturas do Cardápio foram refeitas por causa do ícone novo. As que já estavam abaixo de 95% antes deste PR continuam abaixo, na mesma nota.
+- Nas capturas de adicionar e editar a moldura mantém o foco (`comFoco`): sair do campo salva e o fecha.
+- Falta: jornada E2E do Android depois do merge em dev (DEC-673) e o iPhone, em PR próprio.
