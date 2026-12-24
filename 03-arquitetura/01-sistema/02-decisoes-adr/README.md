@@ -217,6 +217,7 @@ Criados pelo agente devops-qualidade; a seção "CI e testes" de cada componente
 | [ADR-0087](0087-recorrencia-e-ocorrencias-calculadas-na-leitura.md) | Repetição e ocorrências calculadas na leitura, sem processo noturno | proposto |
 | [ADR-0088](0088-agendas-externas-somente-leitura.md) | Agendas externas somente leitura: conta Google e link iCalendar | proposto |
 | [ADR-0089](0089-lembretes-e-notificacoes-como-recurso-comum.md) | Lembretes e notificações como recurso comum (`servico-notificacoes`) | proposto |
+| [ADR-0090](0090-estrelas-como-extrato-e-habitos-na-leitura.md) | Estrelas como extrato e hábitos calculados na leitura | proposto |
 
 ## Relações importantes entre ADRs
 
@@ -240,6 +241,7 @@ Criados pelo agente devops-qualidade; a seção "CI e testes" de cada componente
 | ADR-0086 (tarefas e calendário) | ADR-0018, ADR-0019, ADR-0020 e ADR-0033 (serviço CQRS novo pelo template), ADR-0042, ADR-0078; base de ADR-0087 a ADR-0089 |
 | ADR-0088 (agendas externas) | ADR-0015 (login separado da conexão), ADR-0041 (cifra com KMS), ADR-0084 (dados do Google fora do MCP de membros até TAR-P-12) |
 | ADR-0089 (lembretes) | ADR-0012 (Firebase), ADR-0019 (eventos), ADR-0070 (preferências), ADR-0087 (só a próxima ocorrência é agendada) |
+| ADR-0090 (estrelas e hábitos) | ADR-0086 (mesmo serviço e transação), ADR-0087 (ocorrências), ADR-0042, ADR-0089 (o fim do cronômetro é notificação local) |
 | ADR-0034 (monorepo JS/TS) | **Complementa** ADR-0016 (Node 26.14.0, workspace) e ADR-0030 (organização de `codigo/`); base de ADR-0032 e ADR-0033 |
 | Notas de implementação (iteração 06) | ADR-0023 (prévia do convite buscada no cliente por `QRY-GetInvitePreview`), ADR-0025 e ADR-0029 (gerador de tokens, fontes e ícones ainda não implementados), ADR-0026 (nomes dos módulos de design system), ADR-0031 (XcodeGen, `verifyArchitecture` em vez de Konsist, contornos do Hilt/`compileSdk`), ADR-0032 (`@mfp/web-runtime`, `./Module`, runtime MF do shell, checagem por Vitest), ADR-0033 (Ajv + JSON Schema, idempotência por usuário), ADR-0034 (`lint` = checagem de arquitetura) receberam notas datadas sem mudar a decisão principal |
 

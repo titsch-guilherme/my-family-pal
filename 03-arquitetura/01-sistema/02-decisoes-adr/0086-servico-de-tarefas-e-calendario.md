@@ -18,7 +18,7 @@ atualizado: 2026-12-24
 ## Decisão (proposta)
 
 1. **Um serviço novo, `servico-tarefas-e-calendario`** (slug `planner`, `/api/planner/v1/...`), gerado pelo template do ADR-0033, com tabela DynamoDB própria e chave KMS própria.
-2. **Três partes internas com fronteira de módulo:** `tasks`, `calendar` e `external-calendars`. A regra de repetição fica num pacote de domínio comum aos três (ADR-0087). A separação interna permite tirar as agendas de fora para outro serviço, se um dia o volume pedir.
+2. **Quatro partes internas com fronteira de módulo:** `tasks`, `rewards` (ADR-0090), `calendar` e `external-calendars`. A regra de repetição fica num pacote de domínio comum a elas (ADR-0087). A separação interna permite tirar as agendas de fora para outro serviço, se um dia o volume pedir.
 3. **Membros por eventos.** O serviço mantém uma projeção mínima de membros (id, papel, vínculo de conta, situação), a partir dos eventos do `servico-identidade-familia`. Nome e avatar continuam vindo do cliente, que já os tem.
 4. **Autorização no serviço.** Cada handler confere família, papel e, para o dependente com conta, se a tarefa é dele ou livre (`RN-TAR-QUADRO-012`, `-013`).
 5. **Camadas do calendário montadas no app.** Refeições e treinos vêm das queries que já existem nos módulos donos. O `planner` não guarda cópia (`RN-TAR-CALENDARIO-011`).

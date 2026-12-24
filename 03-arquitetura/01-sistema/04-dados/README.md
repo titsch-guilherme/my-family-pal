@@ -81,6 +81,8 @@ Papéis (`role`) e regras de autorização: [`03-arquitetura/01-sistema/05-segur
 | `TaskSeries` | Rotina ou tarefa doméstica: título, repetição, membros, revezamento ou livre |
 | `TaskOccurrenceRecord` | O que alguém fez numa ocorrência: feita, pulada, pega ou mudada. Sem ação, não há registro |
 | `TaskTemplate` | Modelo da caixa de tarefas |
+| `StarEntry` / `StarBalance` | Extrato de estrelas, só de acréscimo, e o saldo do membro, gravados na mesma transação (ADR-0090) |
+| `Reward` / `RewardRequest` | Recompensa da família e pedido do dependente |
 | `CalendarEvent` | Evento da família, com repetição e exceções |
 | `CalendarConnection` / `ExternalCalendar` / `ExternalEvent` | Conta ou link conectado (segredo cifrado), agenda escolhida e cópia mínima dos eventos |
 | Projeção `FamilyMembersView` | Cópia mínima de membros. Datas pelo dia do aparelho e instantes em UTC, sem fuso da família (`DEC-1244`) |

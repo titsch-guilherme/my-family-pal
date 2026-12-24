@@ -203,12 +203,17 @@ Toda ferramenta com alvo usa, por padrão, o próprio usuário; adultos leem e a
 | `list_task_templates` | Q | caixa-de-tarefas | adulto | nenhuma | RF-TAR-MODELO-002 | `QRY-ListTaskTemplates` |
 | `create_task_from_template` | C | caixa-de-tarefas | adulto | simples | RF-TAR-MODELO-002 | `CMD-CreateRoutine`, `CMD-CreateChore` |
 | `save_task_template` | C | caixa-de-tarefas | adulto | nenhuma | RF-TAR-MODELO-001 | `CMD-SaveTaskTemplate` |
+| `get_stars` | Q | estrelas-e-recompensas | qualquer membro (dependente: só as próprias) | nenhuma | RF-TAR-ESTRELA-003 | `QRY-GetStars` |
+| `list_rewards` | Q | estrelas-e-recompensas | qualquer membro (dependente: só as que valem para ele) | nenhuma | RF-TAR-ESTRELA-004 | `QRY-ListRewards` |
+| `redeem_reward` | C | estrelas-e-recompensas | qualquer membro (dependente: só para si, vira pedido) | simples | RF-TAR-ESTRELA-005 | `CMD-RedeemReward` |
+| `adjust_stars` | C | estrelas-e-recompensas | adulto | simples | RF-TAR-ESTRELA-006 | `CMD-AdjustStars` |
+| `get_habit_progress` | Q | habitos-e-cronometro | qualquer membro (dependente: só as próprias) | nenhuma | RF-TAR-HABITO-001, RF-TAR-HABITO-002 | `QRY-GetHabitProgress` |
 | `list_calendar_events` | Q | calendario-da-familia | qualquer membro (dependente: os próprios e os da família toda) | nenhuma | RF-TAR-CALENDARIO-001, RF-TAR-CALENDARIO-005, RF-TAR-CALENDARIO-007 | `QRY-ListCalendarEntries`, `QRY-GetEvent`, `QRY-SearchCalendar` |
 | `create_event` | C | calendario-da-familia | adulto | simples | RF-TAR-CALENDARIO-002, RF-TAR-LEMBRETE-003 | `CMD-CreateEvent` |
 | `update_event` | C | calendario-da-familia | adulto | simples | RF-TAR-CALENDARIO-003 | `CMD-UpdateEvent` |
 | `delete_event` | C | calendario-da-familia | adulto | simples | RF-TAR-CALENDARIO-003 | `CMD-DeleteEvent` |
 
-**Sem ferramenta:** conectar, escolher, reconectar e desconectar agendas (`CAP-TAR-AGENDA`), permissão e preferências de lembrete (`RF-TAR-LEMBRETE-001`, `-005`), filtros e camadas (escolhas do aparelho) e mudar ou excluir modelos (`RF-TAR-MODELO-003`).
+**Sem ferramenta:** conectar, escolher, reconectar e desconectar agendas (`CAP-TAR-AGENDA`), permissão e preferências de lembrete (`RF-TAR-LEMBRETE-001`, `-005`), filtros e camadas (escolhas do aparelho) mudar ou excluir modelos (`RF-TAR-MODELO-003`), cadastrar recompensas e decidir pedidos (`RF-TAR-ESTRELA-004`, `-005`) e o cronômetro (`RF-TAR-HABITO-004`).
 
 ## Catálogo — 00 Compartilhado e 07 Início
 

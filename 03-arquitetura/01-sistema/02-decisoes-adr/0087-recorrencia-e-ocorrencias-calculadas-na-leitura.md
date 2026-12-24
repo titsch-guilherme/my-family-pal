@@ -50,7 +50,7 @@ atualizado: 2026-12-24
 - (+) Uma rotina diária parada não gera escrita nenhuma.
 - (+) Mudar a regra de estado vale também para o passado, sem migração.
 - (−) A leitura faz mais conta. O limite de 7 dias no quadro e de 6 semanas no calendário a mantém curta (`RNF-DESEMP-010`).
-- (−) "Quantas não foram feitas no ano" pede calcular o período inteiro. Não há tela com isso nesta fase.
+- (−) O histórico de um hábito pede calcular até 12 meses. A leitura é por rotina (ADR-0090).
 - (−) Lembretes não podem esperar a leitura: precisam de agendamento próprio (ADR-0089).
 
 ## Relação com outros ADRs

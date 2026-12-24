@@ -3,8 +3,8 @@
   "titulo": "08-tarefas-e-calendario",
   "sigla": "TAR",
   "data": "2026-12-24",
-  "gerado_em": "2026-12-24T01:36:07",
-  "total_rf": 41,
+  "gerado_em": "2026-12-24T01:41:57",
+  "total_rf": 51,
   "prontos": 0,
   "percentual": 0.0,
   "rfs": [
@@ -2031,6 +2031,1296 @@
           "rotulo": "RNF citados existem",
           "status": "ok",
           "detalhe": "RNF-CQRS-SEG-001, RNF-PRIV-003"
+        },
+        {
+          "grupo": "Design",
+          "chave": "tela",
+          "rotulo": "Tela desenhada",
+          "status": "falha",
+          "detalhe": "Nenhuma tela em 05-design/telas/<etapa>/tarefas-e-calendario/ cita o RF. Matriz: a desenhar"
+        },
+        {
+          "grupo": "Design",
+          "chave": "tela_aprovada",
+          "rotulo": "Telas aprovadas",
+          "status": "na",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Design",
+          "chave": "tamanhos",
+          "rotulo": "Layouts por tamanho de tela",
+          "status": "na",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Design",
+          "chave": "componentes",
+          "rotulo": "Componentes aprovados",
+          "status": "na",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Design",
+          "chave": "fluxo",
+          "rotulo": "Fluxo aprovado",
+          "status": "aviso",
+          "detalhe": "Nenhum fluxo cita o RF."
+        }
+      ],
+      "falhas": 6,
+      "avisos": 1,
+      "pronto": false
+    },
+    {
+      "id": "RF-TAR-ESTRELA-001",
+      "titulo": "Dar estrelas a uma tarefa",
+      "capacidade": "estrelas-e-recompensas",
+      "checks": [
+        {
+          "grupo": "Requisito",
+          "chave": "historia",
+          "rotulo": "História com critérios de aceite",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "aprovado",
+          "rotulo": "Requisito aprovado",
+          "status": "falha",
+          "detalhe": "status `proposto`"
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "sugestoes",
+          "rotulo": "Sem sugestão a confirmar",
+          "status": "falha",
+          "detalhe": "TAR-P-20"
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "assistente",
+          "rotulo": "Uso via assistente",
+          "status": "aviso",
+          "detalhe": "O RF não é citado no uso-via-assistente da capacidade (pode ser só de interface)."
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "casos",
+          "rotulo": "Casos de teste com camada",
+          "status": "falha",
+          "detalhe": "a aprovar; cenários por camada: Unitário 4, Mockado 3, E2E 1"
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "regras",
+          "rotulo": "Regras de negócio",
+          "status": "ok",
+          "detalhe": "RN-TAR-ESTRELA-001, RN-TAR-ESTRELA-002"
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "artefatos",
+          "rotulo": "Artefatos anexos aprovados",
+          "status": "na",
+          "detalhe": "O RF não tem artefato anexo."
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "matriz",
+          "rotulo": "Linha na matriz de rastreabilidade",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "adr",
+          "rotulo": "ADRs aprovados",
+          "status": "falha",
+          "detalhe": "ADR-0086 (proposto), ADR-0090 (proposto)"
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "contratos",
+          "rotulo": "Contratos no catálogo",
+          "status": "ok",
+          "detalhe": "CMD-CreateChore, CMD-CreateRoutine, CMD-UpdateTask"
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "schema",
+          "rotulo": "Schema em codigo/contratos",
+          "status": "falha",
+          "detalhe": "Sem schema: CMD-CreateChore, CMD-CreateRoutine, CMD-UpdateTask"
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "rnf",
+          "rotulo": "RNF citados existem",
+          "status": "ok",
+          "detalhe": "RNF-USAB-013"
+        },
+        {
+          "grupo": "Design",
+          "chave": "tela",
+          "rotulo": "Tela desenhada",
+          "status": "falha",
+          "detalhe": "Nenhuma tela em 05-design/telas/<etapa>/tarefas-e-calendario/ cita o RF. Matriz: a desenhar"
+        },
+        {
+          "grupo": "Design",
+          "chave": "tela_aprovada",
+          "rotulo": "Telas aprovadas",
+          "status": "na",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Design",
+          "chave": "tamanhos",
+          "rotulo": "Layouts por tamanho de tela",
+          "status": "na",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Design",
+          "chave": "componentes",
+          "rotulo": "Componentes aprovados",
+          "status": "na",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Design",
+          "chave": "fluxo",
+          "rotulo": "Fluxo aprovado",
+          "status": "aviso",
+          "detalhe": "Nenhum fluxo cita o RF."
+        }
+      ],
+      "falhas": 6,
+      "avisos": 2,
+      "pronto": false
+    },
+    {
+      "id": "RF-TAR-ESTRELA-002",
+      "titulo": "Ganhar estrelas ao concluir",
+      "capacidade": "estrelas-e-recompensas",
+      "checks": [
+        {
+          "grupo": "Requisito",
+          "chave": "historia",
+          "rotulo": "História com critérios de aceite",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "aprovado",
+          "rotulo": "Requisito aprovado",
+          "status": "falha",
+          "detalhe": "status `proposto`"
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "sugestoes",
+          "rotulo": "Sem sugestão a confirmar",
+          "status": "falha",
+          "detalhe": "TAR-P-20"
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "assistente",
+          "rotulo": "Uso via assistente",
+          "status": "aviso",
+          "detalhe": "O RF não é citado no uso-via-assistente da capacidade (pode ser só de interface)."
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "casos",
+          "rotulo": "Casos de teste com camada",
+          "status": "falha",
+          "detalhe": "a aprovar; cenários por camada: Unitário 6, Mockado 3, E2E 1"
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "regras",
+          "rotulo": "Regras de negócio",
+          "status": "ok",
+          "detalhe": "RN-TAR-ESTRELA-003, RN-TAR-ESTRELA-004, RN-TAR-ESTRELA-005"
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "artefatos",
+          "rotulo": "Artefatos anexos aprovados",
+          "status": "na",
+          "detalhe": "O RF não tem artefato anexo."
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "matriz",
+          "rotulo": "Linha na matriz de rastreabilidade",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "adr",
+          "rotulo": "ADRs aprovados",
+          "status": "falha",
+          "detalhe": "ADR-0090 (proposto)"
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "contratos",
+          "rotulo": "Contratos no catálogo",
+          "status": "ok",
+          "detalhe": "CMD-CompleteTaskOccurrence, CMD-ReopenTaskOccurrence, EVT-StarsChanged"
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "schema",
+          "rotulo": "Schema em codigo/contratos",
+          "status": "falha",
+          "detalhe": "Sem schema: CMD-CompleteTaskOccurrence, CMD-ReopenTaskOccurrence, EVT-StarsChanged"
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "rnf",
+          "rotulo": "RNF citados existem",
+          "status": "ok",
+          "detalhe": "RNF-USAB-014"
+        },
+        {
+          "grupo": "Design",
+          "chave": "tela",
+          "rotulo": "Tela desenhada",
+          "status": "falha",
+          "detalhe": "Nenhuma tela em 05-design/telas/<etapa>/tarefas-e-calendario/ cita o RF. Matriz: a desenhar"
+        },
+        {
+          "grupo": "Design",
+          "chave": "tela_aprovada",
+          "rotulo": "Telas aprovadas",
+          "status": "na",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Design",
+          "chave": "tamanhos",
+          "rotulo": "Layouts por tamanho de tela",
+          "status": "na",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Design",
+          "chave": "componentes",
+          "rotulo": "Componentes aprovados",
+          "status": "na",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Design",
+          "chave": "fluxo",
+          "rotulo": "Fluxo aprovado",
+          "status": "aviso",
+          "detalhe": "Nenhum fluxo cita o RF."
+        }
+      ],
+      "falhas": 6,
+      "avisos": 2,
+      "pronto": false
+    },
+    {
+      "id": "RF-TAR-ESTRELA-003",
+      "titulo": "Ver as estrelas de um membro",
+      "capacidade": "estrelas-e-recompensas",
+      "checks": [
+        {
+          "grupo": "Requisito",
+          "chave": "historia",
+          "rotulo": "História com critérios de aceite",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "aprovado",
+          "rotulo": "Requisito aprovado",
+          "status": "falha",
+          "detalhe": "status `proposto`"
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "sugestoes",
+          "rotulo": "Sem sugestão a confirmar",
+          "status": "falha",
+          "detalhe": "TAR-P-21"
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "assistente",
+          "rotulo": "Uso via assistente",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "casos",
+          "rotulo": "Casos de teste com camada",
+          "status": "falha",
+          "detalhe": "a aprovar; cenários por camada: Unitário 3, Mockado 3, Screenshot 1, E2E 1"
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "regras",
+          "rotulo": "Regras de negócio",
+          "status": "ok",
+          "detalhe": "RN-TAR-ESTRELA-006, RN-TAR-ESTRELA-007"
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "artefatos",
+          "rotulo": "Artefatos anexos aprovados",
+          "status": "na",
+          "detalhe": "O RF não tem artefato anexo."
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "matriz",
+          "rotulo": "Linha na matriz de rastreabilidade",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "adr",
+          "rotulo": "ADRs aprovados",
+          "status": "falha",
+          "detalhe": "ADR-0090 (proposto)"
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "contratos",
+          "rotulo": "Contratos no catálogo",
+          "status": "ok",
+          "detalhe": "QRY-GetStars"
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "schema",
+          "rotulo": "Schema em codigo/contratos",
+          "status": "falha",
+          "detalhe": "Sem schema: QRY-GetStars"
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "rnf",
+          "rotulo": "RNF citados existem",
+          "status": "ok",
+          "detalhe": "RNF-CQRS-SEG-001, RNF-PRIV-003"
+        },
+        {
+          "grupo": "Design",
+          "chave": "tela",
+          "rotulo": "Tela desenhada",
+          "status": "falha",
+          "detalhe": "Nenhuma tela em 05-design/telas/<etapa>/tarefas-e-calendario/ cita o RF. Matriz: a desenhar"
+        },
+        {
+          "grupo": "Design",
+          "chave": "tela_aprovada",
+          "rotulo": "Telas aprovadas",
+          "status": "na",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Design",
+          "chave": "tamanhos",
+          "rotulo": "Layouts por tamanho de tela",
+          "status": "na",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Design",
+          "chave": "componentes",
+          "rotulo": "Componentes aprovados",
+          "status": "na",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Design",
+          "chave": "fluxo",
+          "rotulo": "Fluxo aprovado",
+          "status": "aviso",
+          "detalhe": "Nenhum fluxo cita o RF."
+        }
+      ],
+      "falhas": 6,
+      "avisos": 1,
+      "pronto": false
+    },
+    {
+      "id": "RF-TAR-ESTRELA-004",
+      "titulo": "Cadastrar recompensas",
+      "capacidade": "estrelas-e-recompensas",
+      "checks": [
+        {
+          "grupo": "Requisito",
+          "chave": "historia",
+          "rotulo": "História com critérios de aceite",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "aprovado",
+          "rotulo": "Requisito aprovado",
+          "status": "falha",
+          "detalhe": "status `proposto`"
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "sugestoes",
+          "rotulo": "Sem sugestão a confirmar",
+          "status": "falha",
+          "detalhe": "TAR-P-22"
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "assistente",
+          "rotulo": "Uso via assistente",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "casos",
+          "rotulo": "Casos de teste com camada",
+          "status": "falha",
+          "detalhe": "a aprovar; cenários por camada: Unitário 4, Mockado 3, Screenshot 1, E2E 3"
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "regras",
+          "rotulo": "Regras de negócio",
+          "status": "ok",
+          "detalhe": "RN-TAR-ESTRELA-008, RN-TAR-ESTRELA-009"
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "artefatos",
+          "rotulo": "Artefatos anexos aprovados",
+          "status": "na",
+          "detalhe": "O RF não tem artefato anexo."
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "matriz",
+          "rotulo": "Linha na matriz de rastreabilidade",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "adr",
+          "rotulo": "ADRs aprovados",
+          "status": "falha",
+          "detalhe": "ADR-0090 (proposto)"
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "contratos",
+          "rotulo": "Contratos no catálogo",
+          "status": "ok",
+          "detalhe": "CMD-DeleteReward, CMD-SaveReward, EVT-RewardDeleted, EVT-RewardSaved, QRY-ListRewards"
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "schema",
+          "rotulo": "Schema em codigo/contratos",
+          "status": "falha",
+          "detalhe": "Sem schema: CMD-DeleteReward, CMD-SaveReward, EVT-RewardDeleted, EVT-RewardSaved, QRY-ListRewards"
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "rnf",
+          "rotulo": "RNF citados existem",
+          "status": "ok",
+          "detalhe": "RNF-USAB-011, RNF-USAB-013"
+        },
+        {
+          "grupo": "Design",
+          "chave": "tela",
+          "rotulo": "Tela desenhada",
+          "status": "falha",
+          "detalhe": "Nenhuma tela em 05-design/telas/<etapa>/tarefas-e-calendario/ cita o RF. Matriz: a desenhar"
+        },
+        {
+          "grupo": "Design",
+          "chave": "tela_aprovada",
+          "rotulo": "Telas aprovadas",
+          "status": "na",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Design",
+          "chave": "tamanhos",
+          "rotulo": "Layouts por tamanho de tela",
+          "status": "na",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Design",
+          "chave": "componentes",
+          "rotulo": "Componentes aprovados",
+          "status": "na",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Design",
+          "chave": "fluxo",
+          "rotulo": "Fluxo aprovado",
+          "status": "aviso",
+          "detalhe": "Nenhum fluxo cita o RF."
+        }
+      ],
+      "falhas": 6,
+      "avisos": 1,
+      "pronto": false
+    },
+    {
+      "id": "RF-TAR-ESTRELA-005",
+      "titulo": "Resgatar uma recompensa",
+      "capacidade": "estrelas-e-recompensas",
+      "checks": [
+        {
+          "grupo": "Requisito",
+          "chave": "historia",
+          "rotulo": "História com critérios de aceite",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "aprovado",
+          "rotulo": "Requisito aprovado",
+          "status": "falha",
+          "detalhe": "status `proposto`"
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "sugestoes",
+          "rotulo": "Sem sugestão a confirmar",
+          "status": "falha",
+          "detalhe": "TAR-P-22"
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "assistente",
+          "rotulo": "Uso via assistente",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "casos",
+          "rotulo": "Casos de teste com camada",
+          "status": "falha",
+          "detalhe": "a aprovar; cenários por camada: Unitário 5, Mockado 4, E2E 2"
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "regras",
+          "rotulo": "Regras de negócio",
+          "status": "ok",
+          "detalhe": "RN-TAR-ESTRELA-010, RN-TAR-ESTRELA-011, RN-TAR-ESTRELA-012"
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "artefatos",
+          "rotulo": "Artefatos anexos aprovados",
+          "status": "na",
+          "detalhe": "O RF não tem artefato anexo."
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "matriz",
+          "rotulo": "Linha na matriz de rastreabilidade",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "adr",
+          "rotulo": "ADRs aprovados",
+          "status": "falha",
+          "detalhe": "ADR-0090 (proposto)"
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "contratos",
+          "rotulo": "Contratos no catálogo",
+          "status": "ok",
+          "detalhe": "CMD-DecideRewardRequest, CMD-RedeemReward, EVT-RewardRedeemed, EVT-RewardRequestDeclined, EVT-RewardRequested, EVT-StarsChanged"
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "schema",
+          "rotulo": "Schema em codigo/contratos",
+          "status": "falha",
+          "detalhe": "Sem schema: CMD-DecideRewardRequest, CMD-RedeemReward, EVT-RewardRedeemed, EVT-RewardRequestDeclined, EVT-RewardRequested, EVT-StarsChanged"
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "rnf",
+          "rotulo": "RNF citados existem",
+          "status": "ok",
+          "detalhe": "RNF-CQRS-DISP-001, RNF-CQRS-SEG-001"
+        },
+        {
+          "grupo": "Design",
+          "chave": "tela",
+          "rotulo": "Tela desenhada",
+          "status": "falha",
+          "detalhe": "Nenhuma tela em 05-design/telas/<etapa>/tarefas-e-calendario/ cita o RF. Matriz: a desenhar"
+        },
+        {
+          "grupo": "Design",
+          "chave": "tela_aprovada",
+          "rotulo": "Telas aprovadas",
+          "status": "na",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Design",
+          "chave": "tamanhos",
+          "rotulo": "Layouts por tamanho de tela",
+          "status": "na",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Design",
+          "chave": "componentes",
+          "rotulo": "Componentes aprovados",
+          "status": "na",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Design",
+          "chave": "fluxo",
+          "rotulo": "Fluxo aprovado",
+          "status": "aviso",
+          "detalhe": "Nenhum fluxo cita o RF."
+        }
+      ],
+      "falhas": 6,
+      "avisos": 1,
+      "pronto": false
+    },
+    {
+      "id": "RF-TAR-ESTRELA-006",
+      "titulo": "Ajustar estrelas à mão",
+      "capacidade": "estrelas-e-recompensas",
+      "checks": [
+        {
+          "grupo": "Requisito",
+          "chave": "historia",
+          "rotulo": "História com critérios de aceite",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "aprovado",
+          "rotulo": "Requisito aprovado",
+          "status": "falha",
+          "detalhe": "status `proposto`"
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "sugestoes",
+          "rotulo": "Sem sugestão a confirmar",
+          "status": "falha",
+          "detalhe": "TAR-P-22"
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "assistente",
+          "rotulo": "Uso via assistente",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "casos",
+          "rotulo": "Casos de teste com camada",
+          "status": "falha",
+          "detalhe": "a aprovar; cenários por camada: Unitário 3, Mockado 2, E2E 1"
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "regras",
+          "rotulo": "Regras de negócio",
+          "status": "ok",
+          "detalhe": "RN-TAR-ESTRELA-013"
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "artefatos",
+          "rotulo": "Artefatos anexos aprovados",
+          "status": "na",
+          "detalhe": "O RF não tem artefato anexo."
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "matriz",
+          "rotulo": "Linha na matriz de rastreabilidade",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "adr",
+          "rotulo": "ADRs aprovados",
+          "status": "falha",
+          "detalhe": "ADR-0090 (proposto)"
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "contratos",
+          "rotulo": "Contratos no catálogo",
+          "status": "ok",
+          "detalhe": "CMD-AdjustStars, EVT-StarsChanged"
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "schema",
+          "rotulo": "Schema em codigo/contratos",
+          "status": "falha",
+          "detalhe": "Sem schema: CMD-AdjustStars, EVT-StarsChanged"
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "rnf",
+          "rotulo": "RNF citados existem",
+          "status": "ok",
+          "detalhe": "RNF-PRIV-017"
+        },
+        {
+          "grupo": "Design",
+          "chave": "tela",
+          "rotulo": "Tela desenhada",
+          "status": "falha",
+          "detalhe": "Nenhuma tela em 05-design/telas/<etapa>/tarefas-e-calendario/ cita o RF. Matriz: a desenhar"
+        },
+        {
+          "grupo": "Design",
+          "chave": "tela_aprovada",
+          "rotulo": "Telas aprovadas",
+          "status": "na",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Design",
+          "chave": "tamanhos",
+          "rotulo": "Layouts por tamanho de tela",
+          "status": "na",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Design",
+          "chave": "componentes",
+          "rotulo": "Componentes aprovados",
+          "status": "na",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Design",
+          "chave": "fluxo",
+          "rotulo": "Fluxo aprovado",
+          "status": "aviso",
+          "detalhe": "Nenhum fluxo cita o RF."
+        }
+      ],
+      "falhas": 6,
+      "avisos": 1,
+      "pronto": false
+    },
+    {
+      "id": "RF-TAR-HABITO-001",
+      "titulo": "Ver o histórico de um hábito",
+      "capacidade": "habitos-e-cronometro",
+      "checks": [
+        {
+          "grupo": "Requisito",
+          "chave": "historia",
+          "rotulo": "História com critérios de aceite",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "aprovado",
+          "rotulo": "Requisito aprovado",
+          "status": "falha",
+          "detalhe": "status `proposto`"
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "sugestoes",
+          "rotulo": "Sem sugestão a confirmar",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "assistente",
+          "rotulo": "Uso via assistente",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "casos",
+          "rotulo": "Casos de teste com camada",
+          "status": "falha",
+          "detalhe": "a aprovar; cenários por camada: Unitário 3, Mockado 3, Screenshot 1, E2E 1"
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "regras",
+          "rotulo": "Regras de negócio",
+          "status": "ok",
+          "detalhe": "RN-TAR-HABITO-001, RN-TAR-HABITO-002, RN-TAR-HABITO-006"
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "artefatos",
+          "rotulo": "Artefatos anexos aprovados",
+          "status": "na",
+          "detalhe": "O RF não tem artefato anexo."
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "matriz",
+          "rotulo": "Linha na matriz de rastreabilidade",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "adr",
+          "rotulo": "ADRs aprovados",
+          "status": "falha",
+          "detalhe": "ADR-0087 (proposto), ADR-0090 (proposto)"
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "contratos",
+          "rotulo": "Contratos no catálogo",
+          "status": "ok",
+          "detalhe": "QRY-GetHabitProgress"
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "schema",
+          "rotulo": "Schema em codigo/contratos",
+          "status": "falha",
+          "detalhe": "Sem schema: QRY-GetHabitProgress"
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "rnf",
+          "rotulo": "RNF citados existem",
+          "status": "ok",
+          "detalhe": "RNF-DESEMP-010, RNF-USAB-008"
+        },
+        {
+          "grupo": "Design",
+          "chave": "tela",
+          "rotulo": "Tela desenhada",
+          "status": "falha",
+          "detalhe": "Nenhuma tela em 05-design/telas/<etapa>/tarefas-e-calendario/ cita o RF. Matriz: a desenhar"
+        },
+        {
+          "grupo": "Design",
+          "chave": "tela_aprovada",
+          "rotulo": "Telas aprovadas",
+          "status": "na",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Design",
+          "chave": "tamanhos",
+          "rotulo": "Layouts por tamanho de tela",
+          "status": "na",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Design",
+          "chave": "componentes",
+          "rotulo": "Componentes aprovados",
+          "status": "na",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Design",
+          "chave": "fluxo",
+          "rotulo": "Fluxo aprovado",
+          "status": "aviso",
+          "detalhe": "Nenhum fluxo cita o RF."
+        }
+      ],
+      "falhas": 5,
+      "avisos": 1,
+      "pronto": false
+    },
+    {
+      "id": "RF-TAR-HABITO-002",
+      "titulo": "Sequência e recorde",
+      "capacidade": "habitos-e-cronometro",
+      "checks": [
+        {
+          "grupo": "Requisito",
+          "chave": "historia",
+          "rotulo": "História com critérios de aceite",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "aprovado",
+          "rotulo": "Requisito aprovado",
+          "status": "falha",
+          "detalhe": "status `proposto`"
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "sugestoes",
+          "rotulo": "Sem sugestão a confirmar",
+          "status": "falha",
+          "detalhe": "TAR-P-23"
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "assistente",
+          "rotulo": "Uso via assistente",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "casos",
+          "rotulo": "Casos de teste com camada",
+          "status": "falha",
+          "detalhe": "a aprovar; cenários por camada: Unitário 5, Mockado 2"
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "regras",
+          "rotulo": "Regras de negócio",
+          "status": "ok",
+          "detalhe": "RN-TAR-HABITO-003, RN-TAR-HABITO-004, RN-TAR-HABITO-005"
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "artefatos",
+          "rotulo": "Artefatos anexos aprovados",
+          "status": "na",
+          "detalhe": "O RF não tem artefato anexo."
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "matriz",
+          "rotulo": "Linha na matriz de rastreabilidade",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "adr",
+          "rotulo": "ADRs aprovados",
+          "status": "falha",
+          "detalhe": "ADR-0087 (proposto), ADR-0090 (proposto)"
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "contratos",
+          "rotulo": "Contratos no catálogo",
+          "status": "ok",
+          "detalhe": "QRY-GetHabitProgress"
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "schema",
+          "rotulo": "Schema em codigo/contratos",
+          "status": "falha",
+          "detalhe": "Sem schema: QRY-GetHabitProgress"
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "rnf",
+          "rotulo": "RNF citados existem",
+          "status": "ok",
+          "detalhe": "RNF-I18N-011"
+        },
+        {
+          "grupo": "Design",
+          "chave": "tela",
+          "rotulo": "Tela desenhada",
+          "status": "falha",
+          "detalhe": "Nenhuma tela em 05-design/telas/<etapa>/tarefas-e-calendario/ cita o RF. Matriz: a desenhar"
+        },
+        {
+          "grupo": "Design",
+          "chave": "tela_aprovada",
+          "rotulo": "Telas aprovadas",
+          "status": "na",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Design",
+          "chave": "tamanhos",
+          "rotulo": "Layouts por tamanho de tela",
+          "status": "na",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Design",
+          "chave": "componentes",
+          "rotulo": "Componentes aprovados",
+          "status": "na",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Design",
+          "chave": "fluxo",
+          "rotulo": "Fluxo aprovado",
+          "status": "aviso",
+          "detalhe": "Nenhum fluxo cita o RF."
+        }
+      ],
+      "falhas": 6,
+      "avisos": 1,
+      "pronto": false
+    },
+    {
+      "id": "RF-TAR-HABITO-003",
+      "titulo": "Dar uma duração à tarefa",
+      "capacidade": "habitos-e-cronometro",
+      "checks": [
+        {
+          "grupo": "Requisito",
+          "chave": "historia",
+          "rotulo": "História com critérios de aceite",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "aprovado",
+          "rotulo": "Requisito aprovado",
+          "status": "falha",
+          "detalhe": "status `proposto`"
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "sugestoes",
+          "rotulo": "Sem sugestão a confirmar",
+          "status": "falha",
+          "detalhe": "TAR-P-24"
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "assistente",
+          "rotulo": "Uso via assistente",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "casos",
+          "rotulo": "Casos de teste com camada",
+          "status": "falha",
+          "detalhe": "a aprovar; cenários por camada: Unitário 3, Mockado 2"
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "regras",
+          "rotulo": "Regras de negócio",
+          "status": "ok",
+          "detalhe": "RN-TAR-HABITO-007"
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "artefatos",
+          "rotulo": "Artefatos anexos aprovados",
+          "status": "na",
+          "detalhe": "O RF não tem artefato anexo."
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "matriz",
+          "rotulo": "Linha na matriz de rastreabilidade",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "adr",
+          "rotulo": "ADRs aprovados",
+          "status": "falha",
+          "detalhe": "ADR-0086 (proposto)"
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "contratos",
+          "rotulo": "Contratos no catálogo",
+          "status": "ok",
+          "detalhe": "CMD-CreateChore, CMD-CreateRoutine, CMD-UpdateTask"
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "schema",
+          "rotulo": "Schema em codigo/contratos",
+          "status": "falha",
+          "detalhe": "Sem schema: CMD-CreateChore, CMD-CreateRoutine, CMD-UpdateTask"
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "rnf",
+          "rotulo": "RNF citados existem",
+          "status": "ok",
+          "detalhe": "RNF-USAB-013"
+        },
+        {
+          "grupo": "Design",
+          "chave": "tela",
+          "rotulo": "Tela desenhada",
+          "status": "falha",
+          "detalhe": "Nenhuma tela em 05-design/telas/<etapa>/tarefas-e-calendario/ cita o RF. Matriz: a desenhar"
+        },
+        {
+          "grupo": "Design",
+          "chave": "tela_aprovada",
+          "rotulo": "Telas aprovadas",
+          "status": "na",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Design",
+          "chave": "tamanhos",
+          "rotulo": "Layouts por tamanho de tela",
+          "status": "na",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Design",
+          "chave": "componentes",
+          "rotulo": "Componentes aprovados",
+          "status": "na",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Design",
+          "chave": "fluxo",
+          "rotulo": "Fluxo aprovado",
+          "status": "aviso",
+          "detalhe": "Nenhum fluxo cita o RF."
+        }
+      ],
+      "falhas": 6,
+      "avisos": 1,
+      "pronto": false
+    },
+    {
+      "id": "RF-TAR-HABITO-004",
+      "titulo": "Usar o cronômetro",
+      "capacidade": "habitos-e-cronometro",
+      "checks": [
+        {
+          "grupo": "Requisito",
+          "chave": "historia",
+          "rotulo": "História com critérios de aceite",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "aprovado",
+          "rotulo": "Requisito aprovado",
+          "status": "falha",
+          "detalhe": "status `proposto`"
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "sugestoes",
+          "rotulo": "Sem sugestão a confirmar",
+          "status": "falha",
+          "detalhe": "TAR-P-24"
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "assistente",
+          "rotulo": "Uso via assistente",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "casos",
+          "rotulo": "Casos de teste com camada",
+          "status": "falha",
+          "detalhe": "a aprovar; cenários por camada: Unitário 5, Mockado 6, Screenshot 1, E2E 1"
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "regras",
+          "rotulo": "Regras de negócio",
+          "status": "ok",
+          "detalhe": "RN-TAR-HABITO-008, RN-TAR-HABITO-009, RN-TAR-HABITO-010"
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "artefatos",
+          "rotulo": "Artefatos anexos aprovados",
+          "status": "na",
+          "detalhe": "O RF não tem artefato anexo."
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "matriz",
+          "rotulo": "Linha na matriz de rastreabilidade",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "adr",
+          "rotulo": "ADRs aprovados",
+          "status": "falha",
+          "detalhe": "ADR-0090 (proposto)"
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "contratos",
+          "rotulo": "Contratos no catálogo",
+          "status": "ok",
+          "detalhe": "CMD-CompleteTaskOccurrence"
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "schema",
+          "rotulo": "Schema em codigo/contratos",
+          "status": "falha",
+          "detalhe": "Sem schema: CMD-CompleteTaskOccurrence"
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "rnf",
+          "rotulo": "RNF citados existem",
+          "status": "ok",
+          "detalhe": "RNF-USAB-008, RNF-USAB-014"
         },
         {
           "grupo": "Design",
@@ -5321,6 +6611,16 @@
         "RF-TAR-CALENDARIO-005",
         "RF-TAR-CALENDARIO-006",
         "RF-TAR-CALENDARIO-007",
+        "RF-TAR-ESTRELA-001",
+        "RF-TAR-ESTRELA-002",
+        "RF-TAR-ESTRELA-003",
+        "RF-TAR-ESTRELA-004",
+        "RF-TAR-ESTRELA-005",
+        "RF-TAR-ESTRELA-006",
+        "RF-TAR-HABITO-001",
+        "RF-TAR-HABITO-002",
+        "RF-TAR-HABITO-003",
+        "RF-TAR-HABITO-004",
         "RF-TAR-LEMBRETE-001",
         "RF-TAR-LEMBRETE-002",
         "RF-TAR-LEMBRETE-003",
@@ -5381,10 +6681,26 @@
         "EVT-CalendarEventDeleted",
         "EVT-CalendarEventUpdated",
         "QRY-SearchCalendar",
+        "CMD-UpdateTask",
+        "CMD-CompleteTaskOccurrence",
+        "CMD-ReopenTaskOccurrence",
+        "EVT-StarsChanged",
+        "QRY-GetStars",
+        "CMD-DeleteReward",
+        "CMD-SaveReward",
+        "EVT-RewardDeleted",
+        "EVT-RewardSaved",
+        "QRY-ListRewards",
+        "CMD-DecideRewardRequest",
+        "CMD-RedeemReward",
+        "EVT-RewardRedeemed",
+        "EVT-RewardRequestDeclined",
+        "EVT-RewardRequested",
+        "CMD-AdjustStars",
+        "QRY-GetHabitProgress",
         "CMD-RegisterDevice",
         "CMD-UnregisterDevice",
         "EVT-DeviceRegistered",
-        "CMD-UpdateTask",
         "EVT-ReminderCancelled",
         "EVT-ReminderScheduled",
         "QRY-GetTask",
@@ -5392,8 +6708,6 @@
         "QRY-GetReminderPreferences",
         "QRY-GetTaskBoard",
         "QRY-SearchTasks",
-        "CMD-CompleteTaskOccurrence",
-        "CMD-ReopenTaskOccurrence",
         "EVT-TaskOccurrenceCompleted",
         "EVT-TaskOccurrenceReopened",
         "CMD-SkipTaskOccurrence",
@@ -5418,6 +6732,8 @@
         "RF-TAR-CALENDARIO-001",
         "RF-TAR-CALENDARIO-002",
         "RF-TAR-CALENDARIO-003",
+        "RF-TAR-HABITO-001",
+        "RF-TAR-HABITO-002",
         "RF-TAR-LEMBRETE-002",
         "RF-TAR-QUADRO-001",
         "RF-TAR-QUADRO-002",
@@ -5455,6 +6771,8 @@
         "RF-TAR-CALENDARIO-005",
         "RF-TAR-CALENDARIO-006",
         "RF-TAR-CALENDARIO-007",
+        "RF-TAR-ESTRELA-001",
+        "RF-TAR-HABITO-003",
         "RF-TAR-QUADRO-001",
         "RF-TAR-QUADRO-009",
         "RF-TAR-QUADRO-010",
@@ -5545,6 +6863,25 @@
         "QUADRO-009 O quadro do dependente com conta",
         "QUADRO-010 Comemorar ao concluir todas as tarefas"
       ]
+    },
+    {
+      "chave": "ADR:ADR-0090",
+      "tipo": "ADR",
+      "rotulo": "ADR-0090 — Estrelas como extrato e hábitos calculados na leitura",
+      "situacao": "proposto",
+      "rfs": [
+        "RF-TAR-ESTRELA-001",
+        "RF-TAR-ESTRELA-002",
+        "RF-TAR-ESTRELA-003",
+        "RF-TAR-ESTRELA-004",
+        "RF-TAR-ESTRELA-005",
+        "RF-TAR-ESTRELA-006",
+        "RF-TAR-HABITO-001",
+        "RF-TAR-HABITO-002",
+        "RF-TAR-HABITO-004"
+      ],
+      "ausente": false,
+      "detalhes": []
     },
     {
       "chave": "RFCAP:calendario-da-familia",
@@ -5721,6 +7058,29 @@
       ]
     },
     {
+      "chave": "RFCAP:estrelas-e-recompensas",
+      "tipo": "RF",
+      "rotulo": "Aprovação dos RFs da capacidade estrelas-e-recompensas",
+      "situacao": "não aprovados",
+      "rfs": [
+        "RF-TAR-ESTRELA-001",
+        "RF-TAR-ESTRELA-002",
+        "RF-TAR-ESTRELA-003",
+        "RF-TAR-ESTRELA-004",
+        "RF-TAR-ESTRELA-005",
+        "RF-TAR-ESTRELA-006"
+      ],
+      "ausente": false,
+      "detalhes": [
+        "ESTRELA-001 `proposto`",
+        "ESTRELA-002 `proposto`",
+        "ESTRELA-003 `proposto`",
+        "ESTRELA-004 `proposto`",
+        "ESTRELA-005 `proposto`",
+        "ESTRELA-006 `proposto`"
+      ]
+    },
+    {
       "chave": "CTCAP:agendas-externas",
       "tipo": "CT",
       "rotulo": "Aprovação dos casos de teste da capacidade agendas-externas",
@@ -5732,6 +7092,22 @@
         "RF-TAR-AGENDA-004",
         "RF-TAR-AGENDA-005",
         "RF-TAR-AGENDA-006"
+      ],
+      "ausente": false,
+      "detalhes": []
+    },
+    {
+      "chave": "CTCAP:estrelas-e-recompensas",
+      "tipo": "CT",
+      "rotulo": "Aprovação dos casos de teste da capacidade estrelas-e-recompensas",
+      "situacao": "não aprovados",
+      "rfs": [
+        "RF-TAR-ESTRELA-001",
+        "RF-TAR-ESTRELA-002",
+        "RF-TAR-ESTRELA-003",
+        "RF-TAR-ESTRELA-004",
+        "RF-TAR-ESTRELA-005",
+        "RF-TAR-ESTRELA-006"
       ],
       "ausente": false,
       "detalhes": []
@@ -5757,6 +7133,29 @@
         "AGENDA-004 Manter as agendas atualizadas",
         "AGENDA-005 Avisar e reconectar quando a conexão cai",
         "AGENDA-006 Desconectar uma agenda ou conta"
+      ]
+    },
+    {
+      "chave": "TELA-AUSENTE:estrelas-e-recompensas",
+      "tipo": "TELA",
+      "rotulo": "Telas da capacidade estrelas-e-recompensas (não desenhadas)",
+      "situacao": "ausentes",
+      "rfs": [
+        "RF-TAR-ESTRELA-001",
+        "RF-TAR-ESTRELA-002",
+        "RF-TAR-ESTRELA-003",
+        "RF-TAR-ESTRELA-004",
+        "RF-TAR-ESTRELA-005",
+        "RF-TAR-ESTRELA-006"
+      ],
+      "ausente": true,
+      "detalhes": [
+        "ESTRELA-001 Dar estrelas a uma tarefa",
+        "ESTRELA-002 Ganhar estrelas ao concluir",
+        "ESTRELA-003 Ver as estrelas de um membro",
+        "ESTRELA-004 Cadastrar recompensas",
+        "ESTRELA-005 Resgatar uma recompensa",
+        "ESTRELA-006 Ajustar estrelas à mão"
       ]
     },
     {
@@ -5830,6 +7229,71 @@
         "LEMBRETE-004 Abrir o item pelo lembrete",
         "LEMBRETE-005 Escolher quais lembretes receber"
       ]
+    },
+    {
+      "chave": "RFCAP:habitos-e-cronometro",
+      "tipo": "RF",
+      "rotulo": "Aprovação dos RFs da capacidade habitos-e-cronometro",
+      "situacao": "não aprovados",
+      "rfs": [
+        "RF-TAR-HABITO-001",
+        "RF-TAR-HABITO-002",
+        "RF-TAR-HABITO-003",
+        "RF-TAR-HABITO-004"
+      ],
+      "ausente": false,
+      "detalhes": [
+        "HABITO-001 `proposto`",
+        "HABITO-002 `proposto`",
+        "HABITO-003 `proposto`",
+        "HABITO-004 `proposto`"
+      ]
+    },
+    {
+      "chave": "CTCAP:habitos-e-cronometro",
+      "tipo": "CT",
+      "rotulo": "Aprovação dos casos de teste da capacidade habitos-e-cronometro",
+      "situacao": "não aprovados",
+      "rfs": [
+        "RF-TAR-HABITO-001",
+        "RF-TAR-HABITO-002",
+        "RF-TAR-HABITO-003",
+        "RF-TAR-HABITO-004"
+      ],
+      "ausente": false,
+      "detalhes": []
+    },
+    {
+      "chave": "TELA-AUSENTE:habitos-e-cronometro",
+      "tipo": "TELA",
+      "rotulo": "Telas da capacidade habitos-e-cronometro (não desenhadas)",
+      "situacao": "ausentes",
+      "rfs": [
+        "RF-TAR-HABITO-001",
+        "RF-TAR-HABITO-002",
+        "RF-TAR-HABITO-003",
+        "RF-TAR-HABITO-004"
+      ],
+      "ausente": true,
+      "detalhes": [
+        "HABITO-001 Ver o histórico de um hábito",
+        "HABITO-002 Sequência e recorde",
+        "HABITO-003 Dar uma duração à tarefa",
+        "HABITO-004 Usar o cronômetro"
+      ]
+    },
+    {
+      "chave": "PQ:TAR-P-22",
+      "tipo": "PQ",
+      "rotulo": "TAR-P-22 — Quem cria recompensas, quem resgata e quem corrige?",
+      "situacao": "a confirmar",
+      "rfs": [
+        "RF-TAR-ESTRELA-004",
+        "RF-TAR-ESTRELA-005",
+        "RF-TAR-ESTRELA-006"
+      ],
+      "ausente": false,
+      "detalhes": []
     },
     {
       "chave": "RFCAP:caixa-de-tarefas",
@@ -5962,6 +7426,30 @@
       "detalhes": []
     },
     {
+      "chave": "PQ:TAR-P-20",
+      "tipo": "PQ",
+      "rotulo": "TAR-P-20 — Como se ganham e se perdem estrelas?",
+      "situacao": "a confirmar",
+      "rfs": [
+        "RF-TAR-ESTRELA-001",
+        "RF-TAR-ESTRELA-002"
+      ],
+      "ausente": false,
+      "detalhes": []
+    },
+    {
+      "chave": "PQ:TAR-P-24",
+      "tipo": "PQ",
+      "rotulo": "TAR-P-24 — O cronômetro guarda o tempo ou marca a tarefa sozinho?",
+      "situacao": "a confirmar",
+      "rfs": [
+        "RF-TAR-HABITO-003",
+        "RF-TAR-HABITO-004"
+      ],
+      "ausente": false,
+      "detalhes": []
+    },
+    {
       "chave": "PQ:TAR-P-02",
       "tipo": "PQ",
       "rotulo": "TAR-P-02 — Uma rotina pode ser de mais de uma parte do dia?",
@@ -6048,6 +7536,28 @@
       "detalhes": []
     },
     {
+      "chave": "PQ:TAR-P-21",
+      "tipo": "PQ",
+      "rotulo": "TAR-P-21 — Os membros podem ser comparados pelas estrelas?",
+      "situacao": "a confirmar",
+      "rfs": [
+        "RF-TAR-ESTRELA-003"
+      ],
+      "ausente": false,
+      "detalhes": []
+    },
+    {
+      "chave": "PQ:TAR-P-23",
+      "tipo": "PQ",
+      "rotulo": "TAR-P-23 — Como contar a sequência de um hábito sem virar cobrança?",
+      "situacao": "a confirmar",
+      "rfs": [
+        "RF-TAR-HABITO-002"
+      ],
+      "ausente": false,
+      "detalhes": []
+    },
+    {
       "chave": "ADR:ADR-0071",
       "tipo": "ADR",
       "rotulo": "ADR-0071 — Login por e-mail e senha do produto, atrás de toggle, a partir do login de teste",
@@ -6081,14 +7591,6 @@
       "chave": "PQ:TAR-P-12",
       "tipo": "PQ",
       "rotulo": "TAR-P-12 — O assistente pode ler eventos das agendas conectadas?",
-      "situacao": "a confirmar",
-      "rfs": [],
-      "ausente": false
-    },
-    {
-      "chave": "PQ:TAR-P-16",
-      "tipo": "PQ",
-      "rotulo": "TAR-P-16 — Entram estrelas, recompensas, acompanhamento de hábito e cronômetro, vistos na referência?",
       "situacao": "a confirmar",
       "rfs": [],
       "ausente": false
@@ -6128,26 +7630,26 @@
       "rev_aprovado": 0
     },
     "PQ": {
-      "total": 19,
-      "aprovado": 1,
-      "em_revisao": 18,
+      "total": 24,
+      "aprovado": 2,
+      "em_revisao": 22,
       "rascunho": 0,
       "rejeitado": 0,
       "rev_aprovado": 0,
       "invalidado": 1
     },
     "RF": {
-      "total": 41,
+      "total": 51,
       "aprovado": 0,
-      "em_revisao": 41,
+      "em_revisao": 51,
       "rascunho": 0,
       "rejeitado": 0,
       "rev_aprovado": 0
     },
     "CAP": {
-      "total": 7,
+      "total": 9,
       "aprovado": 0,
-      "em_revisao": 7,
+      "em_revisao": 9,
       "rascunho": 0,
       "rejeitado": 0,
       "rev_aprovado": 0
@@ -6161,17 +7663,17 @@
       "rev_aprovado": 1
     },
     "CT": {
-      "total": 41,
+      "total": 51,
       "aprovado": 0,
-      "em_revisao": 41,
+      "em_revisao": 51,
       "rascunho": 0,
       "rejeitado": 0,
       "rev_aprovado": 0
     },
     "ADR": {
-      "total": 10,
+      "total": 11,
       "aprovado": 4,
-      "em_revisao": 6,
+      "em_revisao": 7,
       "rascunho": 0,
       "rejeitado": 0,
       "rev_aprovado": 6,
@@ -6179,12 +7681,12 @@
     }
   },
   "falhas_por_check": {
-    "Requisito aprovado": 41,
-    "Sem sugestão a confirmar": 12,
-    "Casos de teste com camada": 41,
-    "ADRs aprovados": 39,
-    "Schema em codigo/contratos": 41,
-    "Tela desenhada": 41
+    "Requisito aprovado": 51,
+    "Sem sugestão a confirmar": 21,
+    "Casos de teste com camada": 51,
+    "ADRs aprovados": 49,
+    "Schema em codigo/contratos": 51,
+    "Tela desenhada": 51
   },
   "pqs_abertas": [
     {
@@ -6253,11 +7755,6 @@
       "sugestao": "Sim, como camadas que a pessoa liga, desligadas no começo. Rotinas não entram"
     },
     {
-      "id": "TAR-P-16",
-      "titulo": "Entram estrelas, recompensas, acompanhamento de hábito e cronômetro, vistos na referência?",
-      "sugestao": "A sugestão \"nada disso\" foi rejeitada na r01. **Já entrou:** um evento e uma animação ao concluir todas as tarefas do dia (`RF-TAR-QUADRO-010`). Falta confirmar o resto; sugestão: só a comemoração nesta fase, porque estrelas e ranking contrariam a INI-P-14"
-    },
-    {
       "id": "TAR-P-17",
       "titulo": "Por quanto tempo guardar o histórico de tarefas e eventos?",
       "sugestao": "12 meses de marcações; tarefas e eventos ficam até serem excluídos"
@@ -6271,6 +7768,31 @@
       "id": "TAR-P-19",
       "titulo": "Uma tarefa ou evento que se repete com hora marcada muda de hora no horário de verão? Só com UTC, \"toda terça às 18h\" viraria 19h ou 17h",
       "sugestao": "Não muda. O horário fica em UTC, e a regra de repetição guarda também o fuso do aparelho de quem criou, usado só para calcular as próximas vezes"
+    },
+    {
+      "id": "TAR-P-20",
+      "titulo": "Como se ganham e se perdem estrelas?",
+      "sugestao": "Um adulto dá de 0 a 10 estrelas a uma tarefa, e o padrão é 0. Elas entram ao concluir e saem só ao desmarcar. Não fazer nunca tira estrelas, e elas não vencem"
+    },
+    {
+      "id": "TAR-P-21",
+      "titulo": "Os membros podem ser comparados pelas estrelas?",
+      "sugestao": "Não. Cada um vê o próprio saldo, e os adultos veem todos na ordem da família, sem ranking. A INI-P-14 continua valendo nessa parte e no Início"
+    },
+    {
+      "id": "TAR-P-22",
+      "titulo": "Quem cria recompensas, quem resgata e quem corrige?",
+      "sugestao": "Adultos criam, resgatam e ajustam o saldo com motivo. O dependente com conta pede, e um adulto aceita ou recusa, sem notificação no aparelho nesta fase"
+    },
+    {
+      "id": "TAR-P-23",
+      "titulo": "Como contar a sequência de um hábito sem virar cobrança?",
+      "sugestao": "Só para rotinas, contando os dias previstos feitos em seguida. Dia pulado não interrompe, e o app não avisa quando a sequência termina"
+    },
+    {
+      "id": "TAR-P-24",
+      "titulo": "O cronômetro guarda o tempo ou marca a tarefa sozinho?",
+      "sugestao": "Não. Ele fica só no aparelho, conta a partir de uma duração opcional (1 a 180 minutos) e, no fim, oferece marcar"
     }
   ],
   "adiadas": [
@@ -6342,6 +7864,7 @@
   "resolvidos": {
     "PQ:TAR-P-01": "decidida (registrada no módulo)",
     "PQ:TAR-P-04": "decidida (registrada no módulo)",
+    "PQ:TAR-P-16": "decidida (registrada no módulo)",
     "ART:catalogo-de-textos": "aprovado na rodada 2026-12-22-r11 de 07-inicio",
     "ADR:ADR-0015": "aprovado na rodada 2026-12-13-r24 de 01-identidade-e-familia",
     "ADR:ADR-0040": "aprovado na rodada 2026-12-10-r04 de 03-saude-e-exercicios",

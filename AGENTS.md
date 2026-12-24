@@ -94,7 +94,7 @@ myfamilypal/
 │   ├── 04-assistente-ia/          05-backoffice/
 │   ├── 06-landing-page/
 │   ├── 07-inicio/                 Início (primeira tela do app)
-│   └── 08-tarefas-e-calendario/   Tarefas, rotinas, calendário, agendas externas e lembretes
+│   └── 08-tarefas-e-calendario/   Tarefas, rotinas, estrelas, hábitos, calendário, agendas externas e lembretes
 ├── 02-requisitos-nao-funcionais/
 │   ├── _template-atributo/
 │   ├── 01-sistema/                um atributo de qualidade por pasta (compartilhado)

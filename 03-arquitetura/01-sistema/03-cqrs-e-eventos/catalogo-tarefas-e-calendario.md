@@ -1,7 +1,7 @@
 ---
 id: ARQ-CATALOGO-TAREFAS-CALENDARIO
 status: proposto
-deriva_de: [01-requisitos-funcionais/08-tarefas-e-calendario, ADR-0086, ADR-0087, ADR-0088, ADR-0089]
+deriva_de: [01-requisitos-funcionais/08-tarefas-e-calendario, ADR-0086, ADR-0087, ADR-0088, ADR-0089, ADR-0090]
 afeta: [servico-tarefas-e-calendario, servico-notificacoes, api-agente, web-app, app-android, app-ios]
 atualizado: 2026-12-24
 ---
@@ -28,18 +28,23 @@ Convenções (envelope, versionamento, idempotência): [`README.md`](README.md).
 
 | ID | Quem pode | Entrada principal | Eventos | Ferramenta do assistente | Confirmação | Requisitos |
 |---|---|---|---|---|---|---|
-| `CMD-CreateRoutine` | adulto da família | `title`, `icon`, `description?`, `memberIds`, `recurrence`, `dayParts`, `startDate`, `saveAsTemplate?` | `EVT-TaskCreated` | `create_routine` | simples | RF-TAR-ROTINA-001, RF-TAR-ROTINA-003, RF-TAR-MODELO-002 |
-| `CMD-CreateChore` | adulto da família | `title`, `icon`, `description?`, `assignment` (`members`, `rotation` ou `open`), `date?`, `time?`, `recurrence?` (`scheduled` ou `afterCompletion`), `reminder?`, `saveAsTemplate?` | `EVT-TaskCreated`, `EVT-ReminderScheduled` | `create_chore` | simples | RF-TAR-CHORE-001, RF-TAR-CHORE-004, RF-TAR-CHORE-005, RF-TAR-CHORE-006, RF-TAR-CHORE-007, RF-TAR-MODELO-002, RF-TAR-LEMBRETE-002 |
-| `CMD-UpdateTask` | adulto da família | `seriesId`, `occurrenceKey?`, `scope` (`this`, `thisAndFollowing`), `memberScope?`, `changes`, `expectedVersion` | `EVT-TaskUpdated`, `EVT-ReminderScheduled`, `EVT-ReminderCancelled` | `update_task` | condicional | RF-TAR-QUADRO-007, RF-TAR-LEMBRETE-002 |
+| `CMD-CreateRoutine` | adulto da família | `title`, `icon`, `description?`, `memberIds`, `recurrence`, `dayParts`, `startDate`, `stars?` (0 a 10), `durationMinutes?` (1 a 180), `saveAsTemplate?` | `EVT-TaskCreated` | `create_routine` | simples | RF-TAR-ROTINA-001, RF-TAR-ROTINA-003, RF-TAR-MODELO-002, RF-TAR-ESTRELA-001, RF-TAR-HABITO-003 |
+| `CMD-CreateChore` | adulto da família | `title`, `icon`, `description?`, `assignment` (`members`, `rotation` ou `open`), `date?`, `time?`, `recurrence?` (`scheduled` ou `afterCompletion`), `reminder?`, `stars?`, `durationMinutes?`, `saveAsTemplate?` | `EVT-TaskCreated`, `EVT-ReminderScheduled` | `create_chore` | simples | RF-TAR-CHORE-001, RF-TAR-CHORE-004, RF-TAR-CHORE-005, RF-TAR-CHORE-006, RF-TAR-CHORE-007, RF-TAR-MODELO-002, RF-TAR-ESTRELA-001, RF-TAR-HABITO-003, RF-TAR-LEMBRETE-002 |
+| `CMD-UpdateTask` | adulto da família | `seriesId`, `occurrenceKey?`, `scope` (`this`, `thisAndFollowing`), `memberScope?`, `changes`, `expectedVersion` | `EVT-TaskUpdated`, `EVT-ReminderScheduled`, `EVT-ReminderCancelled` | `update_task` | condicional | RF-TAR-QUADRO-007, RF-TAR-ESTRELA-001, RF-TAR-HABITO-003, RF-TAR-LEMBRETE-002 |
 | `CMD-DeleteTask` | adulto da família | `seriesId`, `occurrenceKey?`, `scope` (`this`, `thisAndFollowing`, `all`) | `EVT-TaskDeleted`, `EVT-ReminderCancelled` | `delete_task` | condicional | RF-TAR-QUADRO-008 |
-| `CMD-CompleteTaskOccurrence` | adulto; dependente com conta (as próprias e as livres) | `occurrenceKey`, `completedBy?`, `date`, `today` (até 7 dias atrás) | `EVT-TaskOccurrenceCompleted`, `EVT-TaskDayCompleted`, `EVT-ReminderCancelled` | `complete_task` | nenhuma | RF-TAR-QUADRO-005, RF-TAR-QUADRO-009, RF-TAR-QUADRO-010, RF-TAR-ROTINA-003, RF-TAR-CHORE-002, RF-TAR-CHORE-004, RF-TAR-CHORE-005, RF-TAR-CHORE-006 |
-| `CMD-ReopenTaskOccurrence` | adulto; dependente com conta (as próprias e as livres) | `occurrenceKey` | `EVT-TaskOccurrenceReopened` | `complete_task` | nenhuma | RF-TAR-QUADRO-005 |
+| `CMD-CompleteTaskOccurrence` | adulto; dependente com conta (as próprias e as livres) | `occurrenceKey`, `completedBy?`, `date`, `today` (até 7 dias atrás) | `EVT-TaskOccurrenceCompleted`, `EVT-TaskDayCompleted`, `EVT-StarsChanged`, `EVT-ReminderCancelled` | `complete_task` | nenhuma | RF-TAR-QUADRO-005, RF-TAR-QUADRO-009, RF-TAR-QUADRO-010, RF-TAR-ROTINA-003, RF-TAR-CHORE-002, RF-TAR-CHORE-004, RF-TAR-CHORE-005, RF-TAR-CHORE-006, RF-TAR-ESTRELA-002, RF-TAR-HABITO-004 |
+| `CMD-ReopenTaskOccurrence` | adulto; dependente com conta (as próprias e as livres) | `occurrenceKey` | `EVT-TaskOccurrenceReopened`, `EVT-StarsChanged` | `complete_task` | nenhuma | RF-TAR-QUADRO-005, RF-TAR-ESTRELA-002 |
 | `CMD-SkipTaskOccurrence` | adulto da família | `occurrenceKey` | `EVT-TaskOccurrenceSkipped`, `EVT-ReminderCancelled` | `skip_task` | nenhuma | RF-TAR-QUADRO-006 |
 | `CMD-UnskipTaskOccurrence` | adulto da família | `occurrenceKey` | `EVT-TaskOccurrenceUnskipped` | `skip_task` | nenhuma | RF-TAR-QUADRO-006 |
 | `CMD-ClaimTaskOccurrence` | adulto; dependente com conta | `occurrenceKey`, `release?` | `EVT-TaskOccurrenceClaimed` | `claim_task` | nenhuma | RF-TAR-CHORE-005 |
 | `CMD-SaveTaskTemplate` | adulto da família | `seriesId` ou `template`, `replaceTemplateId?` | `EVT-TaskTemplateSaved` | `save_task_template` | nenhuma | RF-TAR-MODELO-001 |
 | `CMD-UpdateTaskTemplate` | adulto da família | `templateId`, `changes` | `EVT-TaskTemplateSaved` | não exposto | nenhuma | RF-TAR-MODELO-003 |
 | `CMD-DeleteTaskTemplate` | adulto da família | `templateId` | `EVT-TaskTemplateDeleted` | não exposto | simples | RF-TAR-MODELO-003 |
+| `CMD-SaveReward` | adulto da família | `rewardId?`, `title`, `icon`, `description?`, `cost` (1 a 1.000), `memberIds?`, `expectedVersion?` | `EVT-RewardSaved` | não exposto | nenhuma | RF-TAR-ESTRELA-004 |
+| `CMD-DeleteReward` | adulto da família | `rewardId` | `EVT-RewardDeleted` | não exposto | simples | RF-TAR-ESTRELA-004 |
+| `CMD-RedeemReward` | adulto; dependente com conta (só para si, vira pedido) | `rewardId`, `memberId` | `EVT-RewardRequested` ou `EVT-RewardRedeemed`, `EVT-StarsChanged` | `redeem_reward` | simples | RF-TAR-ESTRELA-005 |
+| `CMD-DecideRewardRequest` | adulto da família | `requestId`, `decision` (`accept`, `decline`) | `EVT-RewardRedeemed`, `EVT-StarsChanged` ou `EVT-RewardRequestDeclined` | não exposto | nenhuma | RF-TAR-ESTRELA-005 |
+| `CMD-AdjustStars` | adulto da família | `memberId`, `amount` (−100 a 100, sem 0), `reason` | `EVT-StarsChanged` | `adjust_stars` | simples | RF-TAR-ESTRELA-006 |
 | `CMD-CreateEvent` | adulto da família | `title`, `start`, `end` (UTC) ou `date` (dia inteiro), `memberIds`, `location?`, `notes?`, `recurrence?`, `reminders?` | `EVT-CalendarEventCreated`, `EVT-ReminderScheduled` | `create_event` | simples | RF-TAR-CALENDARIO-002, RF-TAR-LEMBRETE-003 |
 | `CMD-UpdateEvent` | adulto da família | `eventId`, `occurrenceDate?`, `scope`, `changes`, `expectedVersion` | `EVT-CalendarEventUpdated`, `EVT-ReminderScheduled`, `EVT-ReminderCancelled` | `update_event` | simples | RF-TAR-CALENDARIO-003, RF-TAR-LEMBRETE-003 |
 | `CMD-DeleteEvent` | adulto da família | `eventId`, `occurrenceDate?`, `scope` | `EVT-CalendarEventDeleted`, `EVT-ReminderCancelled` | `delete_event` | simples | RF-TAR-CALENDARIO-003 |
@@ -59,6 +64,9 @@ Convenções (envelope, versionamento, idempotência): [`README.md`](README.md).
 | `QRY-GetTask` | qualquer membro (dependente com conta: as próprias e as livres) | `seriesId`, `occurrenceKey?` | `list_tasks` | RF-TAR-QUADRO-007, RF-TAR-LEMBRETE-004 |
 | `QRY-SearchTasks` | qualquer membro (dependente com conta: as próprias e as livres) | `text`, `nextToken?` | `list_tasks` | RF-TAR-QUADRO-004 |
 | `QRY-ListTaskTemplates` | adulto da família | — | `list_task_templates` | RF-TAR-MODELO-002 |
+| `QRY-GetStars` | qualquer membro (dependente com conta: só as próprias) | `memberId?`, `nextToken?` | `get_stars` | RF-TAR-ESTRELA-003 |
+| `QRY-ListRewards` | qualquer membro (dependente com conta: só as que valem para ele) | — ; adultos recebem também os pedidos abertos | `list_rewards` | RF-TAR-ESTRELA-004 |
+| `QRY-GetHabitProgress` | qualquer membro (dependente com conta: só as próprias) | `seriesId`, `memberId`, `month`, `today` | `get_habit_progress` | RF-TAR-HABITO-001, RF-TAR-HABITO-002 |
 | `QRY-ListCalendarEntries` | qualquer membro (dependente com conta: os próprios e os da família toda) | `from`, `to` (até 6 semanas) | `list_calendar_events` | RF-TAR-CALENDARIO-001, RF-TAR-CALENDARIO-004, RF-TAR-CALENDARIO-006, RF-TAR-CALENDARIO-007 |
 | `QRY-GetEvent` | qualquer membro (mesma regra) | `eventId`, `occurrenceDate?` | `list_calendar_events` | RF-TAR-CALENDARIO-001, RF-TAR-LEMBRETE-004 |
 | `QRY-SearchCalendar` | qualquer membro (mesma regra) | `text`, `nextToken?` | `list_calendar_events` | RF-TAR-CALENDARIO-005 |
@@ -81,6 +89,12 @@ O calendário também usa, direto no app, `QRY-GetWeeklyMenu` (alimentação) e 
 | `EVT-TaskDayCompleted` | `memberId`, `date`; uma vez por membro e data | RF-TAR-QUADRO-010 |
 | `EVT-TaskTemplateSaved` | `templateId` | RF-TAR-MODELO-001 |
 | `EVT-TaskTemplateDeleted` | `templateId` | RF-TAR-MODELO-003 |
+| `EVT-StarsChanged` | `memberId`, `amount`, `kind` (`earned`, `reversed`, `redeemed`, `adjusted`), sem o motivo | RF-TAR-ESTRELA-002, RF-TAR-ESTRELA-005, RF-TAR-ESTRELA-006 |
+| `EVT-RewardSaved` | `rewardId`, `cost` | RF-TAR-ESTRELA-004 |
+| `EVT-RewardDeleted` | `rewardId` | RF-TAR-ESTRELA-004 |
+| `EVT-RewardRequested` | `requestId`, `rewardId`, `memberId` | RF-TAR-ESTRELA-005 |
+| `EVT-RewardRedeemed` | `rewardId`, `memberId`, `cost` | RF-TAR-ESTRELA-005 |
+| `EVT-RewardRequestDeclined` | `requestId`, `memberId` | RF-TAR-ESTRELA-005 |
 | `EVT-CalendarEventCreated` | `eventId`, `memberIds` | RF-TAR-CALENDARIO-002 |
 | `EVT-CalendarEventUpdated` | `eventId`, `scope` | RF-TAR-CALENDARIO-003 |
 | `EVT-CalendarEventDeleted` | `eventId`, `scope` | RF-TAR-CALENDARIO-003 |
@@ -120,4 +134,4 @@ Consome `EVT-ReminderScheduled` e `EVT-ReminderCancelled`, de qualquer serviço 
 
 ## Perguntas em aberto
 
-TAR-P-12, TAR-P-13 e TAR-P-19 (ver o [módulo](../../../01-requisitos-funcionais/08-tarefas-e-calendario/README.md#perguntas-em-aberto)).
+TAR-P-12, TAR-P-13 e TAR-P-19 a TAR-P-24 (ver o [módulo](../../../01-requisitos-funcionais/08-tarefas-e-calendario/README.md#perguntas-em-aberto)).

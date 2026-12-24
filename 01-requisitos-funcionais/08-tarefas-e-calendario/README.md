@@ -18,8 +18,10 @@ O pedido do responsável (2026-12-24) usou como referência de comportamento um 
 
 | Entra | Não entra (nesta fase) |
 |---|---|
-| Quadro de tarefas por membro, em dia e semana, com progresso e comemoração ao concluir o dia | Estrelas, recompensas, pontos e ranking [sugestão TAR-P-16] |
-| Rotinas e tarefas domésticas, com repetição, revezamento e tarefas livres | Acompanhamento de hábito, sequência de dias, cronômetro [sugestão TAR-P-16] |
+| Quadro de tarefas por membro, em dia e semana, com progresso e comemoração ao concluir o dia | Ranking ou comparação entre membros [sugestão TAR-P-21] |
+| Rotinas e tarefas domésticas, com repetição, revezamento e tarefas livres | Guardar o tempo gasto em cada tarefa [sugestão TAR-P-24] |
+| Estrelas por tarefa, saldo e recompensas da família (`DEC-1247`) | Dinheiro, mesada ou compra dentro do app |
+| Histórico, sequência e recorde de cada rotina, e cronômetro (`DEC-1247`) | Medalhas e níveis |
 | Caixa de tarefas com modelos | Listas de compras, fotos, recados |
 | Eventos da família em agenda, semana e mês | Escrever na agenda de fora; conectar iCloud e Outlook por conta [sugestão TAR-P-10] |
 | Agenda do Google por conexão e outras por link, só leitura | Notificação no web e por e-mail [sugestão TAR-P-13] |
@@ -41,6 +43,8 @@ O pedido do responsável (2026-12-24) usou como referência de comportamento um 
 | [rotinas](capacidades/rotinas/README.md) | Hábitos por parte do dia, que não acumulam nem geram cobrança | `RF-TAR-ROTINA-001` a `-003` |
 | [tarefas-domesticas](capacidades/tarefas-domesticas/README.md) | O que precisa ser feito, com pendência até ser feito ou até o novo ciclo; livre, para vários ou em revezamento | `RF-TAR-CHORE-001` a `-007` |
 | [caixa-de-tarefas](capacidades/caixa-de-tarefas/README.md) | Modelos de tarefas para criar de novo em poucos toques | `RF-TAR-MODELO-001` a `-003` |
+| [estrelas-e-recompensas](capacidades/estrelas-e-recompensas/README.md) | Estrelas por tarefa, saldo por membro e recompensas criadas pela família | `RF-TAR-ESTRELA-001` a `-006` |
+| [habitos-e-cronometro](capacidades/habitos-e-cronometro/README.md) | Histórico, sequência e recorde de cada rotina; duração e cronômetro | `RF-TAR-HABITO-001` a `-004` |
 | [calendario-da-familia](capacidades/calendario-da-familia/README.md) | Eventos da família em agenda, semana e mês, com camadas de outros módulos | `RF-TAR-CALENDARIO-001` a `-007` |
 | [agendas-externas](capacidades/agendas-externas/README.md) | Google e links de agenda, só leitura, com escolha do que a família vê | `RF-TAR-AGENDA-001` a `-006` |
 | [lembretes](capacidades/lembretes/README.md) | Notificações de tarefas domésticas com hora e de eventos | `RF-TAR-LEMBRETE-001` a `-005` |
@@ -57,6 +61,9 @@ O pedido do responsável (2026-12-24) usou como referência de comportamento um 
 | Ciclo | Período entre uma data da repetição e a seguinte |
 | Pendente | Ocorrência de tarefa doméstica que passou do dia e continua aberta |
 | Caixa de tarefas | Modelos guardados pela família |
+| Estrela | Reconhecimento por uma tarefa feita; troca por recompensas da família |
+| Recompensa (`Reward`) | O que a família combina trocar por estrelas |
+| Sequência | Quantas vezes seguidas uma rotina prevista foi feita |
 | Agenda conectada | Agenda de fora que o app lê, por conta ou por link |
 | Camada | Itens de outro módulo mostrados no calendário |
 
@@ -78,13 +85,13 @@ O que muda entre os dois tipos:
 - `02-alimentacao` e `03-saude-e-exercicios`: camadas do calendário.
 - `04-assistente-ia`: ferramentas novas no [catálogo](../04-assistente-ia/capacidades/catalogo-de-ferramentas/README.md).
 - Janelas das partes do dia: `RN-INI-RESUMO-003`, as mesmas do cardápio.
-- `07-inicio`: um widget de tarefas de hoje, em rodada própria.
-- ADRs propostos: [ADR-0086](../../03-arquitetura/01-sistema/02-decisoes-adr/0086-servico-de-tarefas-e-calendario.md) (serviço), [ADR-0087](../../03-arquitetura/01-sistema/02-decisoes-adr/0087-recorrencia-e-ocorrencias-calculadas-na-leitura.md) (recorrência), [ADR-0088](../../03-arquitetura/01-sistema/02-decisoes-adr/0088-agendas-externas-somente-leitura.md) (agendas de fora), [ADR-0089](../../03-arquitetura/01-sistema/02-decisoes-adr/0089-lembretes-e-notificacoes-como-recurso-comum.md) (lembretes).
+- `07-inicio`: um widget de tarefas de hoje, em rodada própria. O Início continua sem pontos nem ranking (INI-P-14); as estrelas ficam só neste módulo.
+- ADRs propostos: [ADR-0086](../../03-arquitetura/01-sistema/02-decisoes-adr/0086-servico-de-tarefas-e-calendario.md) (serviço), [ADR-0087](../../03-arquitetura/01-sistema/02-decisoes-adr/0087-recorrencia-e-ocorrencias-calculadas-na-leitura.md) (recorrência), [ADR-0088](../../03-arquitetura/01-sistema/02-decisoes-adr/0088-agendas-externas-somente-leitura.md) (agendas de fora), [ADR-0089](../../03-arquitetura/01-sistema/02-decisoes-adr/0089-lembretes-e-notificacoes-como-recurso-comum.md) (lembretes), [ADR-0090](../../03-arquitetura/01-sistema/02-decisoes-adr/0090-estrelas-como-extrato-e-habitos-na-leitura.md) (estrelas e hábitos).
 - Design: nenhuma tela desenhada ainda.
 
 ## Dados sensíveis
 
-Eventos podem revelar consultas, escola e trabalho, e tarefas de dependentes são dados de crianças. Valem [`privacidade-e-conformidade`](../../02-requisitos-nao-funcionais/01-sistema/privacidade-e-conformidade/README.md), em especial `RNF-PRIV-003`, `RNF-PRIV-018` (agendas de fora) e `RNF-PRIV-019` (notificações). Títulos, notas e links nunca vão para logs, métricas ou eventos de domínio.
+Eventos podem revelar consultas, escola e trabalho, e tarefas, estrelas e hábitos de dependentes são dados de crianças. Valem [`privacidade-e-conformidade`](../../02-requisitos-nao-funcionais/01-sistema/privacidade-e-conformidade/README.md), em especial `RNF-PRIV-003`, `RNF-PRIV-018` (agendas de fora) e `RNF-PRIV-019` (notificações). Títulos, notas e links nunca vão para logs, métricas ou eventos de domínio.
 
 ## Perguntas em aberto
 
@@ -105,7 +112,12 @@ Eventos podem revelar consultas, escola e trabalho, e tarefas de dependentes sã
 | TAR-P-13 | Lembrete é um módulo ou um recurso comum? | Um recurso comum, com serviço próprio de notificações que os outros módulos podem usar depois (medicação, treino). Só celular e tablet nesta fase, sem web | `CAP-TAR-LEMBRETE`; VIS-PQ-16; ADR-0089; PQ-1252 |
 | TAR-P-14 | O título aparece na tela bloqueada? | Sim, só o título e a hora, com a opção "Esconder detalhes nos lembretes" | `RN-TAR-LEMBRETE-008`, `RNF-PRIV-019`; PQ-1253 |
 | TAR-P-15 | O calendário mostra refeições, treinos e tarefas domésticas? | Sim, como camadas que a pessoa liga, desligadas no começo. Rotinas não entram | `RF-TAR-CALENDARIO-006`, `RN-TAR-CALENDARIO-010`; PQ-1254 |
-| TAR-P-16 | Entram estrelas, recompensas, acompanhamento de hábito e cronômetro, vistos na referência? | A sugestão "nada disso" foi rejeitada na r01. **Já entrou:** um evento e uma animação ao concluir todas as tarefas do dia (`RF-TAR-QUADRO-010`). Falta confirmar o resto; sugestão: só a comemoração nesta fase, porque estrelas e ranking contrariam a INI-P-14 | escopo do módulo; PQ-1255 |
+| TAR-P-16 | Entram estrelas, recompensas, acompanhamento de hábito e cronômetro, vistos na referência? | **Decidido em 2026-12-24:** entram estrelas, recompensas, acompanhamento de hábito e cronômetro, além da comemoração (`DEC-1245`, `DEC-1247`). Como funcionam está em TAR-P-20 a TAR-P-24 | escopo do módulo; PQ-1255 |
 | TAR-P-17 | Por quanto tempo guardar o histórico de tarefas e eventos? | 12 meses de marcações; tarefas e eventos ficam até serem excluídos | `RN-TAR-QUADRO-005`; `RNF-PRIV-006`; PQ-1256 |
 | TAR-P-18 | O que acontece com as tarefas de quem sai da família? | As rotinas dele terminam; as tarefas domésticas só dele viram livres; ele sai dos revezamentos; os eventos ficam, sem ele. O histórico dele é apagado junto com os dados | `RN-TAR-CHORE-015`; `RF-IDF-MEMBRO-*`; PQ-1257 |
 | TAR-P-19 | Uma tarefa ou evento que se repete com hora marcada muda de hora no horário de verão? Só com UTC, "toda terça às 18h" viraria 19h ou 17h | Não muda. O horário fica em UTC, e a regra de repetição guarda também o fuso do aparelho de quem criou, usado só para calcular as próximas vezes | `RN-TAR-LEMBRETE-005`, `RN-TAR-CALENDARIO-005`; ADR-0087; PQ-1258 |
+| TAR-P-20 | Como se ganham e se perdem estrelas? | Um adulto dá de 0 a 10 estrelas a uma tarefa, e o padrão é 0. Elas entram ao concluir e saem só ao desmarcar. Não fazer nunca tira estrelas, e elas não vencem | `RN-TAR-ESTRELA-001` a `-006`; PQ-1259 |
+| TAR-P-21 | Os membros podem ser comparados pelas estrelas? | Não. Cada um vê o próprio saldo, e os adultos veem todos na ordem da família, sem ranking. A INI-P-14 continua valendo nessa parte e no Início | `RN-TAR-ESTRELA-007`; INI-P-14; PQ-1260 |
+| TAR-P-22 | Quem cria recompensas, quem resgata e quem corrige? | Adultos criam, resgatam e ajustam o saldo com motivo. O dependente com conta pede, e um adulto aceita ou recusa, sem notificação no aparelho nesta fase | `RN-TAR-ESTRELA-008` a `-013`; PQ-1261 |
+| TAR-P-23 | Como contar a sequência de um hábito sem virar cobrança? | Só para rotinas, contando os dias previstos feitos em seguida. Dia pulado não interrompe, e o app não avisa quando a sequência termina | `RN-TAR-HABITO-003` a `-005`; `DEC-1241`; PQ-1262 |
+| TAR-P-24 | O cronômetro guarda o tempo ou marca a tarefa sozinho? | Não. Ele fica só no aparelho, conta a partir de uma duração opcional (1 a 180 minutos) e, no fim, oferece marcar | `RN-TAR-HABITO-007` a `-010`; PQ-1263 |
