@@ -1613,14 +1613,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "d5e0ee97263b7a13"
+        },
+        {
+          "rodada": "2026-12-23-r21",
+          "data": "2026-12-24",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "7703d1e659d4c6e5"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-19-r19",
-      "data": "2026-12-19",
+      "rodada": "2026-12-23-r21",
+      "data": "2026-12-24",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "8520beb8cd021e88"
+      "hash": "7703d1e659d4c6e5"
     },
     "RF:RF-ALI-ALIMENTO-001": {
       "tipo": "RF",
@@ -7970,7 +7978,15 @@
       "rodada": "2026-12-23-r21",
       "gerada_em": "2026-12-23T13:23:51",
       "itens": 268,
-      "registrada_em": null
+      "registrada_em": "2026-12-24T11:53:17",
+      "revisor": "Guilherme",
+      "aprovados": 1,
+      "rejeitados": 0,
+      "pendentes": 0,
+      "propagado": {
+        "em": "2026-12-24T11:53:17",
+        "confirmado_por": "Guilherme, thread \"Colocar os nomes em português na main\", 2026-12-24 11:51 UTC (cartão: \"Aprovar\")"
+      }
     }
   ],
   "auditorias": [
