@@ -42,9 +42,7 @@ MECHANICAL = "10-revisoes-de-requisitos/*/correcoes-mecanicas.md"   # replaced b
 # Numbers used twice before the split. Old ids never change, so each file keeps its rows. Do not add to this list.
 REPEATED = {"DIV-011", "DIV-012", "DIV-013", "DIV-014", "DIV-015", "DIV-156", "DIV-157", "DIV-175"}
 
-MODULES = {"00": "00-compartilhado", "01": "01-identidade-e-familia", "02": "02-alimentacao", "03": "03-saude-e-exercicios",
-           "04": "04-assistente-ia", "05": "05-backoffice", "06": "06-landing-page", "07": "07-inicio",
-           "08": "08-tarefas-e-calendario"}
+MODULES = "01-requisitos-funcionais"
 SUBJECTS = {"IDF": "Identidade e família", "IA": "Assistente", "ALI": "Alimentação", "SAU": "Saúde e exercícios",
             "BKO": "Backoffice", "LND": "Landing page", "APP": "Requisitos genéricos do app", "INI": "Início",
             "TAR": "Tarefas e calendário"}
@@ -83,7 +81,7 @@ def ids(kind: str, root: Path = ROOT) -> set[str]:
 
 def _module(section: str) -> str:
     numbers = re.findall(r"\b0\d\b", section.split("—")[0])
-    name = " e ".join(MODULES[n] for n in numbers)
+    name = " e ".join(next((p.name for p in sorted((ROOT / MODULES).glob(f"{n}-*"))), n) for n in numbers)
     return f"{name} (histórico)" if section.startswith("Histórico") else name
 
 

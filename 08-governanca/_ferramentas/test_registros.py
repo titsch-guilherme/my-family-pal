@@ -6,6 +6,7 @@ import sys
 import tempfile
 import unittest
 from pathlib import Path
+from unittest import mock
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))  # -I leaves the script folder out of the path
 import registros as rg  # noqa: E402
@@ -34,6 +35,11 @@ class SplitTest(unittest.TestCase):
         self.assertEqual(rows, ["| DIV-001 | 03-saude-e-exercicios | texto | a\\|b | B | hoje | aberta | — | — |",
                                 "| DIV-H01 | 01-identidade-e-familia (histórico) | texto | A | B | — | decidida | DEC-1 | — |"])
         self.assertEqual(body, "# D\n\n## Módulo 03 — saúde\n\nNota.\n")
+
+    def test_module_without_a_folder_keeps_the_number(self):
+        with mock.patch.object(rg, "ROOT", Path("/nonexistent")):
+            _, files = rg.split("DIV", "## Módulo 09 — novo\n\n| ID | Tipo |\n|---|---|\n| DIV-900 | texto | A | B | hoje | aberta | — | — |\n")
+        self.assertIn("| DIV-900 | 09 | texto |", files[f"{rg.REGISTERS['DIV'].folder}/DIV-900.md"])
 
 
 class ProblemsTest(unittest.TestCase):
