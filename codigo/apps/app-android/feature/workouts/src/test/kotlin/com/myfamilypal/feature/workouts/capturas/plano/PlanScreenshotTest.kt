@@ -293,7 +293,7 @@ class PlanScreenshotTest(private val v: PlanVariant) {
             PlanCase(listOf("RF-SAU-TREINO-001", "RF-SAU-TREINO-003", "RF-SAU-EXECUCAO-001"), "treinos-plano-vazio", plan(), destination = true, prepare = ::emptyPlan),
             PlanCase(listOf("RF-SAU-TREINO-002", "RF-SAU-TREINO-004", "RF-SAU-TREINO-005"), "treinos-plano-acoes-treino", plan { openDay(2); openWorkoutActions() }, destination = true),
             PlanCase(listOf("RF-SAU-TREINO-007"), "treinos-plano-registrar-feito", plan { openDay(2); openWorkoutActions(); openLogDone(); setLogTime("08:14") }, destination = true, scenario = "C04 Registro rápido sem a execução"),
-            PlanCase(listOf("RF-SAU-TREINO-007"), "treinos-plano-registrado", plan { openDay(2); openWorkoutActions(); openLogDone(); logDone() }, destination = true, scenario = "C04 Registro rápido sem a execução"),
+            PlanCase(listOf("RF-SAU-TREINO-007"), "treinos-plano-registrado", plan { openDay(2); openWorkoutActions(); openLogDone(); logDone(); showDay(false) }, destination = true, scenario = "C04 Registro rápido sem a execução"),
             PlanCase(listOf("RF-SAU-TREINO-003", "RF-SAU-TREINO-004"), "treinos-plano-editar-treino", edit()),
             PlanCase(listOf("RF-SAU-TREINO-005"), "treinos-plano-excluir-treino", edit { askDelete() }),
             PlanCase(listOf("RF-SAU-TREINO-006"), "treinos-plano-plano-semanal", plan(MARINA) { focusDay(2) }, destination = true),

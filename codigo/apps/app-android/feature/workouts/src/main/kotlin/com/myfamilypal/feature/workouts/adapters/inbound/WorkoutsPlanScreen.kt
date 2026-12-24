@@ -951,24 +951,36 @@ private fun LogDoneSheet(o: PlanOverlay.LogDone, ui: PlanUi, vm: WorkoutsPlanVie
     val next = done?.let { Plans.nextPosition(plan!!.cycle, it) }
     val today = o.now.toLocalDate()
     PlanSheet(vm::close, stringResource(R.string.workouts_log_done_title), unsaved = o.changed, busy = o.saving) {
-        Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
+        Column(Modifier.padding(bottom = 8.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
             Text(
                 if (done != null && next != null) stringResource(R.string.workouts_log_done_body_cycle, workout.name, stringResource(R.string.workouts_day_n, done + 1), stringResource(R.string.workouts_day_n, next + 1))
                 else stringResource(R.string.workouts_log_done_body, workout.name),
                 style = bodySm(), color = c.textSecondary,
             )
-            Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+            val dateField: @Composable (Modifier) -> Unit = { m ->
                 MfpDateField(
-                    stringResource(R.string.workouts_log_done_date), o.date, vm::setLogDate, Modifier.weight(3f),
+                    stringResource(R.string.workouts_log_done_date), o.date, vm::setLogDate, m,
                     error = if (o.dateOk) null else stringResource(R.string.workouts_log_done_date_invalid),
                     dismissLabel = stringResource(R.string.common_cancel),
                     today = today, todayLabel = stringResource(R.string.date_picker_today), yesterdayLabel = stringResource(R.string.date_picker_yesterday),
                     min = QuickLogs.oldest(today), max = today,
                 )
+            }
+            val timeField: @Composable (Modifier) -> Unit = { m ->
                 MfpField(
-                    stringResource(R.string.workouts_log_done_time), o.time, vm::setLogTime, Modifier.weight(2f), maxLength = 5,
+                    stringResource(R.string.workouts_log_done_time), o.time, vm::setLogTime, m, maxLength = 5,
                     error = if (o.tried && !o.timeOk) stringResource(R.string.workouts_log_done_time_invalid) else null,
                 )
+            }
+            // tp-when: side by side 3:2; one above the other on a screen narrower than 380 dp.
+            if (LocalConfiguration.current.screenWidthDp < 380) {
+                dateField(Modifier)
+                timeField(Modifier)
+            } else {
+                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    dateField(Modifier.weight(3f))
+                    timeField(Modifier.weight(2f))
+                }
             }
             MfpField(
                 stringResource(R.string.summary_duration), o.minutes, vm::setLogMinutes, kind = MfpFieldKind.Integer, unit = stringResource(R.string.health_unit_minutes), maxLength = 3,
