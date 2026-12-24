@@ -186,4 +186,20 @@ class MemberPreferencesStoreTest {
         assertEquals(listOf("family"), service.kept.navigationOrder?.value)
         assertEquals(listOf("family"), phone.state.value.preferences.navigationOrder?.value)
     }
+
+    @Test fun `RF-INI-PAINEL-008 C07 no recorde vale o maior, não o mais recente (INI-P-21)`() {
+        val phone = MemberPreferences(homeBestStreak = Timed(12, "2026-12-01T10:00:00Z"))
+        assertEquals(12, phone.apply(PreferencesUpdate(homeBestStreak = Timed(3, "2026-12-08T10:00:00Z"))).homeBestStreak?.value)
+        assertEquals(15, phone.apply(PreferencesUpdate(homeBestStreak = Timed(15, "2026-11-01T10:00:00Z"))).homeBestStreak?.value)
+    }
+
+    @Test fun `RF-INI-PAINEL-008 C07 o recorde é enviado, e o menor de outro aparelho não o derruba`() = runTest {
+        val store = MemberPreferencesStore { at }
+        val backend = SharedBackend().apply { next.complete(MemberPreferences(homeBestStreak = Timed(5, at.toString()))) }
+        store.configure(backend)
+        store.update(homeBestStreak = 9)
+        assertEquals(listOf(9), backend.saved.map { it.homeBestStreak?.value })
+        store.refresh()
+        assertEquals(9, store.state.value.preferences.homeBestStreak?.value)
+    }
 }

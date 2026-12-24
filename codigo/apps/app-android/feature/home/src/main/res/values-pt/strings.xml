@@ -38,7 +38,6 @@
     <string name="nutrition_carbs">Carboidrato</string>
     <string name="nutrition_protein">Proteína</string>
     <string name="nutrition_fat">Gordura</string>
-    <string name="nutrition_today">Hoje</string>
     <string name="nutrition_tomorrow">Amanhã</string>
 
     <string name="nav_diary">Diário</string>
@@ -55,7 +54,6 @@
     <string name="home_loading">Carregando o Início</string>
     <string name="home_steps_title">Primeiros passos</string>
     <string name="home_step_add_members">Adicionar membros</string>
-    <string name="home_step_first_recipe">Cadastrar a primeira receita</string>
     <string name="home_step_first_workout">Cadastrar o primeiro treino</string>
     <string name="home_step_talk_to_assistant">Falar com o assistente</string>
     <string name="home_dismiss">Dispensar</string>
@@ -67,11 +65,8 @@
     <string name="home_notice_no_menu_action">Gerar cardápio</string>
     <string name="home_notice_failed_invite">O convite para %1$s não foi entregue</string>
     <string name="home_notice_failed_invite_action">Ver convite</string>
-    <string name="home_next_meal">Próxima refeição · %1$s</string>
     <string name="home_meal_load_error">Não foi possível carregar a refeição</string>
-    <string name="home_workout_load_error">Não foi possível carregar o treino</string>
     <string name="home_notices_load_error">Não foi possível carregar os avisos</string>
-    <string name="home_steps_load_error">Não foi possível carregar os primeiros passos</string>
     <string name="home_shortcuts_title">Atalhos</string>
     <string name="home_assistant_entry">Peça algo ao assistente…</string>
     <string name="home_widget_diary">Diário da família</string>
@@ -192,6 +187,4 @@
     <string name="menu_range_same_month">%1$s a %2$s de %3$s</string>
     <string name="menu_range_two_months">%1$s de %2$s a %3$s de %4$s</string>
     <string name="menu_guide_done_step">Feito. </string>
-
-    <string name="workouts_next_workout">Próximo treino · %1$s</string>
 </resources>

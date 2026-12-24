@@ -73,7 +73,7 @@ class PanelRulesTest {
     private val family = listOf(guilherme, marina, lia)
 
     /** [logged]: meals by days ago. */
-    private data class Food(val kcal: Int = 0, val target: Int? = null, val logged: Map<Int, List<MealSlot>> = emptyMap(), val planned: List<MealSlot>? = null)
+    private data class Food(val kcal: Number = 0, val target: Int? = null, val logged: Map<Int, List<MealSlot>> = emptyMap(), val planned: List<MealSlot>? = null)
 
     private fun nutrition(vararg members: Pair<String, Food>, span: Int = 8): HomeNutritionSummary {
         val none = MacroToday(0.0, null)
@@ -141,6 +141,12 @@ class PanelRulesTest {
         val above = diaryRings(listOf(guilherme), nutrition("guilherme" to Food(2250, 2100)), known()).single()
         assertEquals(1f, above.progress)
         assertEquals(2250.0, above.consumedKcal, 0.0)
+    }
+
+    @Test fun `RF-INI-PAINEL-002 C01 o anel fecha com os números inteiros da tela (DIV-378)`() {
+        fun ring(kcal: Number) = diaryRings(listOf(marina), nutrition("marina" to Food(kcal, 1800)), known()).single().progress
+        assertEquals(1f, ring(1799.6))
+        assertTrue(ring(1799.4) < 1f)
     }
 
     @Test fun `RF-INI-PAINEL-002 C02 membro sem meta`() {

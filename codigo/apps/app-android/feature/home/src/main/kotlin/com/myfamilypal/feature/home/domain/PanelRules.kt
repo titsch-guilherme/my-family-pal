@@ -3,6 +3,7 @@ package com.myfamilypal.feature.home.domain
 import java.time.LocalDate
 import java.time.LocalDateTime
 import kotlin.math.abs
+import kotlin.math.roundToInt
 
 // The widgets of the Home panel (RN-INI-PAINEL-003 to -010, -012 to -014), the same rules as the web-app's
 // (`modules/home/src/domain/panel.ts`), over the two summaries, the week's menu and the members. Texts, colours and
@@ -79,7 +80,8 @@ fun diaryRings(members: List<PanelMember>, nutrition: HomeNutritionSummary, heal
         val target = mine?.today?.targetKcal?.takeIf { it > 0 }
         val logged = day?.loggedMeals?.size ?: 0
         val mealsOfDay = day?.plannedMeals?.size?.takeIf { it > 0 } ?: RING_MEALS_WITHOUT_MENU
-        val share = if (target != null) consumed / target else logged.toDouble() / mealsOfDay
+        // From the whole numbers the screen shows: "1.800 de 1.800" is the target reached, not 99.9% of it (DIV-378).
+        val share = if (target != null) consumed.roundToInt() / maxOf(1, target.roundToInt()).toDouble() else logged.toDouble() / mealsOfDay
         DiaryRing(
             member = member,
             consumedKcal = consumed,
