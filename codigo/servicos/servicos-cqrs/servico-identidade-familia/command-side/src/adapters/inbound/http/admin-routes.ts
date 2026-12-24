@@ -12,7 +12,8 @@ import type { AdminApi, AuditSubject } from '@mfp/admin-kit';
 import type { AdminActions, FamilyBody, MemberBody, UserBody } from '../../../application/admin-actions.ts';
 import type { createRevealSensitiveData } from '../../../application/reveal-sensitive-data.ts';
 
-export interface AdminCommandHandlers extends AdminActions {
+export interface AdminCommandHandlers {
+  readonly actions: AdminActions;
   readonly revealSensitiveData: ReturnType<typeof createRevealSensitiveData>;
 }
 
@@ -21,7 +22,8 @@ const aboutFamily = ({ familyId }: FamilyBody): AuditSubject => ({ target: { typ
 const aboutMember = ({ familyId, memberId }: MemberBody): AuditSubject => ({ target: { type: 'member', id: memberId }, familyId });
 
 /** The management commands of the service (ADR-0061). The third argument is what the trail says each one was about. */
-export const registerAdminCommands = (admin: AdminApi, actions: AdminCommandHandlers): void => {
+export const registerAdminCommands = (admin: AdminApi, { actions, revealSensitiveData }: AdminCommandHandlers): void => {
+  admin.command(AdminRevealSensitiveData, revealSensitiveData, aboutMember);
   admin.command(AdminBlockUser, actions.blockUser, aboutUser);
   admin.command(AdminUnblockUser, actions.unblockUser, aboutUser);
   admin.command(AdminEndUserSessions, actions.endUserSessions, aboutUser);
@@ -31,5 +33,4 @@ export const registerAdminCommands = (admin: AdminApi, actions: AdminCommandHand
   admin.command(AdminPromoteMember, actions.promoteMember, aboutMember);
   admin.command(AdminDemoteMember, actions.demoteMember, aboutMember);
   admin.command(AdminRemoveMember, actions.removeMember, aboutMember);
-  admin.command(AdminRevealSensitiveData, actions.revealSensitiveData, aboutMember);
 };

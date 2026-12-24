@@ -30,8 +30,8 @@ export const makeAdmin = (h: Harness) => {
           signedOut.push(userId);
         },
       },
+      reveals: { save: async () => {} },
       accesses: { listAccesses: async (userId) => (accesses.get(userId) ?? []).map((lastUsedAt) => ({ lastUsedAt })) },
-      reveals: { save: async () => undefined },
       idempotencyStore: new InMemoryIdempotencyStore(),
       admin: {
         claims: headerClaims,

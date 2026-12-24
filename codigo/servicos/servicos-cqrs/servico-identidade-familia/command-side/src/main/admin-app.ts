@@ -36,7 +36,7 @@ export const buildAdminApp = ({ config, repo, sessions, accesses, reveals, idemp
   });
   const { clock, ids } = admin;
   registerAdminCommands(createAdminApi(app, { slug: SERVICE_SLUG, major: API_MAJOR, ...admin }), {
-    ...createAdminActions({ repo, sessions, accesses, clock, ids }),
+    actions: createAdminActions({ repo, sessions, accesses, clock, ids }),
     revealSensitiveData: createRevealSensitiveData({ families: repo, reveals, clock, ids }),
   });
   return app;

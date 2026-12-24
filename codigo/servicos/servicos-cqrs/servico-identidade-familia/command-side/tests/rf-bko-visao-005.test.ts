@@ -23,7 +23,7 @@ const setup = async () => {
     {
       config: { ...testConfig, logLevel: 'info' },
       repo: h.repo,
-      sessions: { endSessions: async () => undefined },
+      sessions: { endSessions: async () => {} },
       accesses: { listAccesses: async () => [] },
       reveals: { save: async (commit) => void saved.push(commit) },
       idempotencyStore: new InMemoryIdempotencyStore(),
