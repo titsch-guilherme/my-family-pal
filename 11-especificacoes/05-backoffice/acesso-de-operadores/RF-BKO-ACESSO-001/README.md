@@ -4,14 +4,14 @@ status: gerado
 rf: RF-BKO-ACESSO-001
 deriva_de: [01-requisitos-funcionais/05-backoffice/capacidades/acesso-de-operadores]
 afeta: [web-admin-app]
-atualizado: 2026-12-23
+atualizado: 2026-12-24
 ---
 
 # RF-BKO-ACESSO-001 — Entrar com passkey
 
 _Gerado por `11-especificacoes/_ferramentas/especificacao.py`; não edite à mão._
 
-Requisito: [RF-BKO-ACESSO-001](../../../../01-requisitos-funcionais/05-backoffice/capacidades/acesso-de-operadores/historias-de-usuario/README.md#rf-bko-acesso-001--entrar-com-passkey) · capacidade `acesso-de-operadores` · revisão: aprovado em 2026-12-13-r01 · registro de validação: `06-qualidade/validacoes/05-backoffice/acesso-de-operadores/RF-BKO-ACESSO-001.md`
+Requisito: [RF-BKO-ACESSO-001](../../../../01-requisitos-funcionais/05-backoffice/capacidades/acesso-de-operadores/historias-de-usuario/README.md#rf-bko-acesso-001--entrar-com-passkey) · capacidade `acesso-de-operadores` · revisão: aprovado em 2026-12-24-r11 · registro de validação: `06-qualidade/validacoes/05-backoffice/acesso-de-operadores/RF-BKO-ACESSO-001.md`
 
 ## Specs por componente
 
