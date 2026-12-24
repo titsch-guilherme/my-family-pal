@@ -1,7 +1,8 @@
 import { ConflictError, NotFoundError } from '@mfp/service-kit/errors';
 import { assertAdminRemains, inviteExpiresAt, type Operator, type OperatorRole } from '../domain/operator.ts';
-import type { AdminLock, OperatorDirectory } from '../ports/backoffice.ts';
+import type { AdminLock, OperatorDirectory, OperatorReader } from '../ports/backoffice.ts';
 import type { Session } from './session.ts';
+import { assertSameGroup, teamOf } from './team.ts';
 
 export interface CommandDeps {
   readonly operators: OperatorDirectory;
@@ -29,7 +30,9 @@ const ROLE_NAMES: Readonly<Record<OperatorRole, string>> = {
 const namesOf = (roles: ReadonlyArray<OperatorRole>): string => roles.map((role) => ROLE_NAMES[role]).join(', ');
 const targetOf = (operator: Operator): Effect['target'] => ({ type: 'operator', id: operator.operatorId, label: operator.name });
 
-const existing = async (operators: OperatorDirectory, operatorId: string): Promise<Operator> => {
+type Team = Pick<OperatorReader, 'find' | 'list'>;
+
+const existing = async (operators: Team, operatorId: string): Promise<Operator> => {
   const operator = await operators.find(operatorId);
   // Cognito also finds an account by its e-mail or, after a reset, by its new `sub`. Only the `operatorId` names an operator:
   // the rule of the last administrator compares it.
@@ -52,22 +55,23 @@ export interface InviteOperator {
 
 /** Inviting a deactivated operator again is how it comes back (states of the operator, DEC-1018). */
 export const inviteOperator = ({ operators }: CommandDeps): TwoStepCommand<InviteOperator> => {
-  const returning = async (email: string): Promise<Operator | undefined> => {
-    const operator = (await operators.list()).find((o) => o.email.toLowerCase() === email.toLowerCase());
+  const returning = async (email: string, session: Session): Promise<Operator | undefined> => {
+    assertSameGroup(email, session);
+    const operator = (await teamOf(operators, session).list()).find((o) => o.email.toLowerCase() === email.toLowerCase());
     if (operator && operator.status !== 'deactivated') throw alreadyOperator();
     return operator;
   };
   return {
-    async preview({ email, name, roles }) {
-      const operator = await returning(email);
+    async preview({ email, name, roles }, session) {
+      const operator = await returning(email, session);
       const invited = `${name} recebe por e-mail um convite válido por 72 horas, com o papel ${namesOf(roles)}.`;
       return operator
         ? { effect: `${invited} A conta desativada volta, com o mesmo histórico.`, target: { type: 'operator', id: operator.operatorId, label: name } }
         : { effect: invited, target: { type: 'operator', id: 'new', label: name } };
     },
-    async execute({ email, name, roles }) {
+    async execute({ email, name, roles }, session) {
       const invitation = { email: email.toLowerCase(), name, roles };
-      const deactivated = await returning(email);
+      const deactivated = await returning(email, session);
       const operator = await (deactivated ? operators.reactivate(deactivated, invitation) : operators.invite(invitation));
       return { operatorId: operator.operatorId, inviteExpiresAt: inviteExpiresAt(operator.invitedAt as Date).toISOString() };
     },
@@ -80,19 +84,20 @@ export interface ChangeOperatorRoles {
 }
 
 export const changeOperatorRoles = ({ operators, adminLock }: CommandDeps): TwoStepCommand<ChangeOperatorRoles> => {
-  const check = async ({ operatorId, roles }: ChangeOperatorRoles): Promise<Operator> => {
-    const operator = notDeactivated(await existing(operators, operatorId));
-    if (operator.roles.includes('platform-admin') && !roles.includes('platform-admin')) assertAdminRemains(await operators.list(), operatorId);
+  const check = async ({ operatorId, roles }: ChangeOperatorRoles, session: Session): Promise<Operator> => {
+    const team = teamOf(operators, session);
+    const operator = notDeactivated(await existing(team, operatorId));
+    if (operator.roles.includes('platform-admin') && !roles.includes('platform-admin')) assertAdminRemains(await team.list(), operatorId);
     return operator;
   };
   return {
-    async preview(body) {
-      const operator = await check(body);
+    async preview(body, session) {
+      const operator = await check(body, session);
       return { effect: `${operator.name} passa a ter o papel ${namesOf(body.roles)}. Vale na próxima chamada, em todos os canais.`, target: targetOf(operator) };
     },
-    execute: (body) =>
+    execute: (body, session) =>
       adminLock.run(async () => {
-        const operator = await check(body);
+        const operator = await check(body, session);
         await operators.setRoles(operator, body.roles);
         return { previous: operator.roles, current: body.roles };
       }),
@@ -104,7 +109,7 @@ export interface OperatorTarget {
 }
 
 /** An action that leaves the operator without access: refused for the last active administrator. */
-const leaving = async (operators: OperatorDirectory, operatorId: string): Promise<Operator> => {
+const leaving = async (operators: Team, operatorId: string): Promise<Operator> => {
   const operator = await existing(operators, operatorId);
   if (operator.status === 'active' && operator.roles.includes('platform-admin')) assertAdminRemains(await operators.list(), operatorId);
   return operator;
@@ -114,25 +119,25 @@ const leaving = async (operators: OperatorDirectory, operatorId: string): Promis
 const REVOKED_CLIENTS = { revokedClients: 0 };
 
 export const deactivateOperator = ({ operators, adminLock }: CommandDeps): TwoStepCommand<OperatorTarget> => ({
-  async preview({ operatorId }) {
-    const operator = await leaving(operators, operatorId);
+  async preview({ operatorId }, session) {
+    const operator = await leaving(teamOf(operators, session), operatorId);
     return { effect: `As sessões de ${operator.name} no painel, na API e no MCP terminam agora. O histórico na trilha continua.`, target: targetOf(operator) };
   },
-  execute: ({ operatorId }) =>
+  execute: ({ operatorId }, session) =>
     adminLock.run(async () => {
-      await operators.deactivate(await leaving(operators, operatorId));
+      await operators.deactivate(await leaving(teamOf(operators, session), operatorId));
       return REVOKED_CLIENTS;
     }),
 });
 
 export const resetOperatorFactors = ({ operators, adminLock }: CommandDeps): TwoStepCommand<OperatorTarget> => ({
-  async preview({ operatorId }) {
-    const operator = notDeactivated(await leaving(operators, operatorId));
+  async preview({ operatorId }, session) {
+    const operator = notDeactivated(await leaving(teamOf(operators, session), operatorId));
     return { effect: `${operator.name} perde a passkey e o autenticador atuais e recebe um convite novo, válido por 72 horas.`, target: targetOf(operator) };
   },
-  execute: ({ operatorId }) =>
+  execute: ({ operatorId }, session) =>
     adminLock.run(async () => {
-      const operator = await operators.resetFactors(notDeactivated(await leaving(operators, operatorId)));
+      const operator = await operators.resetFactors(notDeactivated(await leaving(teamOf(operators, session), operatorId)));
       return { inviteExpiresAt: inviteExpiresAt(operator.invitedAt as Date).toISOString() };
     }),
 });

@@ -28,7 +28,13 @@ Node 26.14.0, TypeScript 7.0.2 e **Fastify 5.12.8**, arquitetura hexagonal ([ADR
 | `QRY-ListConversations`, `QRY-GetConversation`, `CMD-DeleteConversation`, `CMD-DeleteAllConversations` | Prontos |
 | Demais contratos de `codigo/contratos/agent` | A fazer |
 
-Ações: `COMMANDS`, em `scripts/generate-tools.ts`, diz quais commands o assistente usa. Cada um tem o seu cartão em `adapters/outbound/tools`: `confirmations.ts` (o que muda, antes do toque) ou `results.ts` (o que mudou, quando o contrato não pede confirmação). Um command sem cartão impede o serviço de subir. Hoje há as ações da família, a exclusão de alimento, receita e treino, os registros de progresso (criar, corrigir e excluir) e, no diário, "comi o planejado", alterar e excluir; as outras entram com os RFs dos módulos delas.
+Ações: `COMMANDS`, em `scripts/generate-tools.ts`, diz quais commands o assistente usa. Cada um tem o seu cartão em `adapters/outbound/tools`: `confirmations.ts` (o que muda, antes do toque) ou `results.ts` (o que mudou, quando o contrato não pede confirmação). Um command sem cartão impede o serviço de subir. Hoje há:
+
+- **Família**: nome, papéis, convites, dependentes e perfis.
+- **Saúde**: progresso, avaliação corporal, objetivos, treinos, planos, exercícios próprios e o treino já feito. Criar ou editar um treino inteiro ainda não.
+- **Alimentação**: diário, metas, dieta e alergias, favoritos, cardápio da semana, alimentos da família e receitas. Registrar uma refeição livre, gerar o cardápio e criar uma receita ainda não: são propostas.
+
+Quem vê cada ferramenta sai da autorização do contrato: as só de administrador não vão para os outros adultos, e o dependente com conta recebe só as que o contrato abre para ele (`RN-IA-FERRAMENTAS-004`). É uma camada a mais: quem decide é o serviço dono.
 
 O que o cartão mostra vem sempre dos serviços, nunca do modelo. Para achar o registro que o modelo citou, a ferramenta pede dados que não vão no command (`LOOKUP_PARAMS`: de quem é, qual medida, qual dia). Sem `memberId`, a ação é da pessoa que conversa. O valor de saúde aparece só no cartão: o registro de ações guarda o `record` do cartão, sem ele (`RN-IA-LIMITES-015`).
 
