@@ -79,8 +79,8 @@ test('[RF-IDF-MEMBRO-005] 05 dependente com conta', async ({ page, env, accounts
     await refuseCookies(own);
     await openHome(own);
     await expect(own.getByRole('heading', { level: 1, name: 'Olá, Lia' })).toBeVisible(SETTLED);
-    await expect(card(own, 'Minhas metas')).toContainText('Você ainda não tem meta', SETTLED);
-    await expect(card(own, 'Minhas metas')).not.toContainText('77 g');
+    await expect(card(own, 'Minhas metas de hoje')).toContainText('Você ainda não tem meta', SETTLED);
+    await expect(card(own, 'Minhas metas de hoje')).not.toContainText('77 g');
     await expect(card(own, 'Cardápio de hoje')).toContainText('Sem cardápio esta semana', SETTLED);
     await expect(card(own, 'Meus objetivos e treinos').getByRole('link', { name: 'Criar objetivo' })).toBeVisible(SETTLED);
     await expect(card(own, 'Meus objetivos e treinos').getByRole('link', { name: 'Criar plano' })).toBeVisible();
@@ -88,12 +88,12 @@ test('[RF-IDF-MEMBRO-005] 05 dependente com conta', async ({ page, env, accounts
   });
 
   await test.step('Lia define a própria meta, e o Início mostra a meta com ela como autora (C02)', async () => {
-    await card(own, 'Minhas metas').getByRole('link', { name: 'Definir metas' }).click();
+    await card(own, 'Minhas metas de hoje').getByRole('link', { name: 'Definir metas' }).click();
     await main(own).getByRole('link', { name: 'Definir em gramas' }).click();
     await saveProtein(own, 50);
     await openHome(own);
-    await expect(card(own, 'Minhas metas')).toContainText('50 g', SETTLED);
-    await expect(card(own, 'Minhas metas')).toContainText(/Última alteração: .+ · Lia/);
+    await expect(card(own, 'Minhas metas de hoje')).toContainText('50 g', SETTLED);
+    await expect(card(own, 'Minhas metas de hoje')).toContainText(/Última alteração: .+ · Lia/);
   });
 
   await test.step('Lia registra o próprio almoço e cria um objetivo de peso, que aparece no Início dela (C02)', async () => {
@@ -135,12 +135,12 @@ test('[RF-IDF-MEMBRO-005] 05 dependente com conta', async ({ page, env, accounts
     await whose(page).getByRole('radio', { name: 'Lia' }).click();
     await summary(page).getByRole('link', { name: /meta/i }).click();
     await expect(main(page)).toContainText(/Última alteração: .+ · Lia/, SETTLED);
-    await main(page).getByRole('link', { name: /Definir em gramas|Editar|Ajustar/ }).first().click();
+    await page.getByRole('link', { name: 'Alterar a meta da Lia' }).click();
     await saveProtein(page, 60);
     await own.reload();
     await openHome(own);
-    await expect(card(own, 'Minhas metas')).toContainText('60 g', SETTLED);
-    await expect(card(own, 'Minhas metas')).toContainText(/Última alteração: .+ · Ana/);
+    await expect(card(own, 'Minhas metas de hoje')).toContainText('60 g', SETTLED);
+    await expect(card(own, 'Minhas metas de hoje')).toContainText(/Última alteração: .+ · Ana/);
   });
 
   await liaContext.close();
