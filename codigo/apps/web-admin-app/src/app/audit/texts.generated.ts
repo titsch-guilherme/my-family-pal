@@ -4,6 +4,10 @@
 export const PT_BR = {
   ops: {
     auditTrail: 'Trilha',
+    roleAdmin: 'Administrador da plataforma',
+    roleSupport: 'Suporte',
+    roleCurator: 'Curador de catálogo',
+    roleRead: 'Leitura',
     filters: 'Filtros',
     reason: 'Motivo',
     when: 'Quando',
@@ -73,6 +77,10 @@ export type Texts = typeof PT_BR;
 export const EN_US: Texts = {
   ops: {
     auditTrail: 'Audit trail',
+    roleAdmin: 'Platform administrator',
+    roleSupport: 'Support',
+    roleCurator: 'Catalog curator',
+    roleRead: 'Read only',
     filters: 'Filters',
     reason: 'Reason',
     when: 'When',

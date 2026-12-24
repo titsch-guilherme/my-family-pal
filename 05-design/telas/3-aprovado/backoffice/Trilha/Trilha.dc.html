@@ -41,15 +41,15 @@
         <div class="mfp-field" style="width:280px"><label class="mfp-field__label" for="t-al">Alvo</label><input class="mfp-field__input" id="t-al" value="{{alvo}}" placeholder="Família, usuário, item ou lote"></div>
         <div class="mfp-field" style="width:200px"><label class="mfp-field__label" for="t-pe">Período</label><select class="mfp-field__input" id="t-pe"><option>Últimos 7 dias</option><option>Hoje</option><option>Últimos 30 dias</option></select></div>
       </div>
-      <div class="bko-row" role="group" aria-label="Canal"><button type="button" class="mfp-chip" aria-pressed="true">Todos os canais</button><button type="button" class="mfp-chip" aria-pressed="false">web</button><button type="button" class="mfp-chip" aria-pressed="false">api</button><button type="button" class="mfp-chip" aria-pressed="false">mcp</button><button type="button" class="mfp-chip" aria-pressed="false">Só ações</button></div>
+      <div class="bko-row" role="group" aria-label="Canal"><button type="button" class="mfp-chip" aria-pressed="true">Todos os canais</button><button type="button" class="mfp-chip" aria-pressed="false">web</button><button type="button" class="mfp-chip" aria-pressed="false">API</button><button type="button" class="mfp-chip" aria-pressed="false">MCP</button><button type="button" class="mfp-chip" aria-pressed="false">Só ações</button></div>
       <div class="bko-grid">
         <div class="mfp-data-table__wrap"><table class="mfp-data-table mfp-data-table--compact">
           <caption>{{cap}}</caption>
           <thead><tr><th scope="col">Quando</th><th scope="col">Operador</th><th scope="col">Canal</th><th scope="col">O quê</th><th scope="col">Alvo</th><th scope="col">Motivo</th></tr></thead>
           <tbody><sc-for list="{{rows}}" as="r"><tr aria-selected="{{r.sel}}"><td>{{r.q}}</td><td>{{r.o}}</td><td><span class="mfp-badge">{{r.c}}</span></td><td><button type="button" class="mfp-button mfp-button--text mfp-button--sm" style="padding:0;text-align:start" onClick="{{r.pick}}">{{r.a}}</button></td><td>{{r.t}}</td><td>{{r.m}}</td></tr></sc-for></tbody>
         </table></div>
-        <section class="mfp-card"><h2 class="mfp-card__title">Remover Marina da família</h2>
-          <dl class="bko-facts" style="margin-top:8px"><dt>Quando</dt><dd>hoje, 11:14:03</dd><dt>Operador</dt><dd>Bia (Suporte), passkey confirmada</dd><dt>Canal</dt><dd>mcp · cliente Claude Code</dd><dt>Alvo</dt><dd>Família de Guilherme · usr_M4R1</dd><dt>Motivo</dt><dd>Pedido do administrador da família (caso 4830)</dd><dt>Antes</dt><dd>Membro</dd><dt>Depois</dt><dd>fora da família</dd><dt>Resultado</dt><dd>ok</dd><dt>Id</dt><dd>aud_01JF…9QX</dd></dl>
+        <section class="mfp-card"><h2 class="mfp-card__title">Removeu membro</h2>
+          <dl class="bko-facts" style="margin-top:8px"><dt>Quando</dt><dd>hoje, 11:14:03</dd><dt>Operador</dt><dd>Bia (Suporte), passkey confirmada</dd><dt>Canal</dt><dd>MCP · cliente Claude Code</dd><dt>Alvo</dt><dd>Família de Guilherme · fam_7Q2K</dd><dt>Motivo</dt><dd>Pedido do administrador da família (caso 4830)</dd><dt>Antes</dt><dd>member</dd><dt>Depois</dt><dd>—</dd><dt>Resultado</dt><dd>ok</dd><dt>Id</dt><dd>aud_01JF…9QX</dd></dl>
           <p class="mfp-text-caption mfp-text-secondary" style="margin-top:12px">A trilha não pode ser editada nem apagada por ninguém da equipe. Fica guardada por 2 anos.</p>
         </section>
       </div>
@@ -105,7 +105,7 @@ class Component extends DCLogic {
     const go = (id) => () => this.setState({ state: id });
     const papelEf = q.get('papel') || (s.proprias ? 'suporte' : 'admin');
     const all = [
-      ['hoje, 11:14', 'Bia', 'mcp', 'Removeu membro', 'Família de Guilherme', 'caso 4830', true, true],
+      ['hoje, 11:14', 'Bia', 'MCP', 'Removeu membro', 'Família de Guilherme', 'Pedido do administrador da família (caso 4830)', true, true],
       ['hoje, 11:02', 'Rafa', 'web', 'Bloqueou família', 'Família Souza', 'abuso', false, false],
       ['hoje, 10:42', 'Bia', 'web', 'Abriu a ficha', 'Família de Guilherme', 'caso 4821', true, false],
       ['hoje, 10:41', 'Bia', 'web', 'Revelou dados sensíveis', 'Marina', 'caso 4821', false, false],

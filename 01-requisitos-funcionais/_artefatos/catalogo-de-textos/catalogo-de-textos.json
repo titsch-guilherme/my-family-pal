@@ -23381,7 +23381,8 @@
       "pt-BR": "Administrador da plataforma",
       "destinos": [
         "web:admin-shell",
-        "web:admin-operators"
+        "web:admin-operators",
+        "web:admin-audit"
       ]
     },
     "ops.roleSupport": {
@@ -23389,7 +23390,8 @@
       "pt-BR": "Suporte",
       "destinos": [
         "web:admin-shell",
-        "web:admin-operators"
+        "web:admin-operators",
+        "web:admin-audit"
       ]
     },
     "ops.roleCurator": {
@@ -23397,7 +23399,8 @@
       "pt-BR": "Curador de catálogo",
       "destinos": [
         "web:admin-shell",
-        "web:admin-operators"
+        "web:admin-operators",
+        "web:admin-audit"
       ]
     },
     "ops.roleRead": {
@@ -23405,7 +23408,8 @@
       "pt-BR": "Leitura",
       "destinos": [
         "web:admin-shell",
-        "web:admin-operators"
+        "web:admin-operators",
+        "web:admin-audit"
       ]
     },
     "ops.narrowTitle": {
