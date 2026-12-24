@@ -69,7 +69,7 @@ class RfAliMacro013Test : FoodsScreenTest() {
         assertTrue(s.hasLabel("Quanto?", substring = true))
         assertEquals(20, daily().size)
         s.tap("Voltar")
-        s.exists("Buscar alimento")
+        assertTrue(s.hasLabel("Buscar alimento", substring = true))
         s.tap("Voltar")
         s.exists("Alimento 0")
     }
