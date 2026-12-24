@@ -61,6 +61,11 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C03 Movimento reduzido | tar | — | N/A — a preferência de movimento é do aparelho | — | — | — |
 | C04 Dia sem tarefas | tar | unitário | `codigo/servicos/servicos-cqrs/servico-tarefas-e-calendario/command-side/tests/rf-tar-quadro.test.ts` | Local (Vitest) | E1 | passou |
 | C05 Dia passado | tar | unitário | `codigo/servicos/servicos-cqrs/servico-tarefas-e-calendario/command-side/tests/rf-tar-quadro.test.ts` | Local (Vitest) | E1 | passou |
+| C01 Última tarefa do dia | web | mockado | `codigo/apps/web-app/modules/tasks/tests/rf-tar-quadro-010.test.tsx` | Local (Vitest) | E2 | passou |
+| C02 Uma vez por dia | web | unitário | `codigo/apps/web-app/modules/tasks/tests/rf-tar-quadro-010.test.tsx` | Local (Vitest) | E2 | passou |
+| C03 Movimento reduzido | web | mockado | `codigo/apps/web-app/modules/tasks/tests/rf-tar-quadro-010.test.tsx` | Local (Vitest) | E2 | passou |
+| C04 Dia sem tarefas | web | mockado | `codigo/apps/web-app/modules/tasks/tests/rf-tar-quadro-010.test.tsx` | Local (Vitest) | E2 | passou |
+| C05 Dia passado | web | unitário | `codigo/apps/web-app/modules/tasks/tests/rf-tar-quadro-010.test.tsx` | Local (Vitest) | E2 | passou |
 
 ## 2. Execuções
 
@@ -69,6 +74,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | Execução | Data | SHA | Onde | Resultado | Registro e evidência |
 |---|---|---|---|---|---|
 | E1 | 2026-12-24 | `2438fb8d4` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#542; anexos em `06-qualidade/auditorias-de-desenvolvimento/08-tarefas-e-calendario/_local/` |
+| E2 | 2026-12-24 | `36bc88f75` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#PRNUM; anexos em `06-qualidade/auditorias-de-desenvolvimento/08-tarefas-e-calendario/_local/` |
 
 ## 3. RNF verificados junto
 

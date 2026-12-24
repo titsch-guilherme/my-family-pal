@@ -59,6 +59,10 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C02 Dia passado | tar | unitário | `codigo/servicos/servicos-cqrs/servico-tarefas-e-calendario/query-side/tests/rf-tar-quadro.test.ts` | Local (Vitest) | E1 | passou |
 | C03 Voltar para hoje | tar | — | N/A — voltar para hoje é navegação da tela | — | — | — |
 | C04 Semana | tar | unitário | `codigo/servicos/servicos-cqrs/servico-tarefas-e-calendario/query-side/tests/rf-tar-quadro.test.ts` | Local (Vitest) | E1 | passou |
+| C01 Dia seguinte | web | mockado | `codigo/apps/web-app/modules/tasks/tests/rf-tar-quadro-002.test.tsx` | Local (Vitest) | E2 | passou |
+| C02 Dia passado | web | mockado | `codigo/apps/web-app/modules/tasks/tests/rf-tar-quadro-002.test.tsx` | Local (Vitest) | E2 | passou |
+| C03 Voltar para hoje | web | unitário | `codigo/apps/web-app/modules/tasks/tests/rf-tar-quadro-002.test.tsx` | Local (Vitest) | E2 | passou |
+| C04 Semana | web | mockado | `codigo/apps/web-app/modules/tasks/tests/rf-tar-quadro-002-week.test.tsx` | Local (Vitest) | E2 | passou |
 
 ## 2. Execuções
 
@@ -67,6 +71,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | Execução | Data | SHA | Onde | Resultado | Registro e evidência |
 |---|---|---|---|---|---|
 | E1 | 2026-12-24 | `2438fb8d4` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#542; anexos em `06-qualidade/auditorias-de-desenvolvimento/08-tarefas-e-calendario/_local/` |
+| E2 | 2026-12-24 | `36bc88f75` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#PRNUM; anexos em `06-qualidade/auditorias-de-desenvolvimento/08-tarefas-e-calendario/_local/` |
 
 ## 3. RNF verificados junto
 

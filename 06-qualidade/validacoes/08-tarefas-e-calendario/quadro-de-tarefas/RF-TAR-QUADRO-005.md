@@ -69,6 +69,12 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C04 Dois aparelhos ao mesmo tempo | tar | unitário | `codigo/servicos/servicos-cqrs/servico-tarefas-e-calendario/command-side/tests/rf-tar-quadro.test.ts` | Local (Vitest) | E1 | passou |
 | C05 Sem conexão | tar | — | N/A — sem conexão o pedido não chega ao serviço | — | — | — |
 | C06 Corrigir um dia passado | tar | unitário | `codigo/servicos/servicos-cqrs/servico-tarefas-e-calendario/command-side/tests/rf-tar-quadro.test.ts` | Local (Vitest) | E1 | passou |
+| C01 Marcar com um toque | web | mockado | `codigo/apps/web-app/modules/tasks/tests/rf-tar-quadro-005.test.tsx` | Local (Vitest) | E2 | passou |
+| C02 Desmarcar | web | mockado | `codigo/apps/web-app/modules/tasks/tests/rf-tar-quadro-005.test.tsx` | Local (Vitest) | E2 | passou |
+| C03 Marcar para outra pessoa | web | mockado | `codigo/apps/web-app/modules/tasks/tests/rf-tar-quadro-005.test.tsx` | Local (Vitest) | E2 | passou |
+| C04 Dois aparelhos ao mesmo tempo | web | mockado | `codigo/apps/web-app/modules/tasks/tests/rf-tar-quadro-005.test.tsx` | Local (Vitest) | E2 | passou |
+| C05 Sem conexão | web | unitário | `codigo/apps/web-app/modules/tasks/tests/rf-tar-quadro-005.test.tsx` | Local (Vitest) | E2 | passou |
+| C06 Corrigir um dia passado | web | mockado | `codigo/apps/web-app/modules/tasks/tests/rf-tar-quadro-005.test.tsx` | Local (Vitest) | E2 | passou |
 
 ## 2. Execuções
 
@@ -77,6 +83,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | Execução | Data | SHA | Onde | Resultado | Registro e evidência |
 |---|---|---|---|---|---|
 | E1 | 2026-12-24 | `2438fb8d4` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#542; anexos em `06-qualidade/auditorias-de-desenvolvimento/08-tarefas-e-calendario/_local/` |
+| E2 | 2026-12-24 | `36bc88f75` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#PRNUM; anexos em `06-qualidade/auditorias-de-desenvolvimento/08-tarefas-e-calendario/_local/` |
 
 ## 3. RNF verificados junto
 
