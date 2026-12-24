@@ -99,13 +99,13 @@ describe('a workout plan put together on request, with the real services', () =>
   it('[RF-IA-PLANOS-001] C07 Tudo ou nada', async () => {
     const world = await setup();
     const { card, conversationId } = await propose(world, CYCLE);
-    world.down.add('SetWorkoutPlan');
+    world.refusing.add('SetWorkoutPlan');
     expect(await world.touch(card.pendingActionId, 'confirm', guilherme)).toBe('failed');
     expect(docsOf(world, 'WORKOUT')).toEqual([]);
     expect(await partsOf(world, conversationId)).toMatchObject([{ type: 'proposal', state: 'pending' }, { messageKey: 'assistant.proposal.saveFailedPlan' }]);
     expect((await world.actionsOf(guilherme)).items.filter(({ undone }) => undone)).toHaveLength(2);
     // Another touch creates everything again: the first ones are gone.
-    world.down.clear();
+    world.refusing.clear();
     expect(await world.touch(card.pendingActionId, 'confirm', guilherme)).toBe('saved');
     expect(docsOf(world, 'WORKOUT')).toHaveLength(2);
     expect(activeOf(world, world.family.guilhermeId)?.cycle?.[0]?.workoutId).toBe(docsOf(world, 'WORKOUT').find(({ name }) => name === PUSH.name)?.id);
@@ -115,9 +115,9 @@ describe('a workout plan put together on request, with the real services', () =>
   it('what could not be taken back is said, and another touch does not save it twice', async () => {
     const world = await setup();
     const { card, conversationId } = await propose(world, CYCLE);
-    world.down.add('SetWorkoutPlan').add('DeleteWorkout');
+    world.refusing.add('SetWorkoutPlan').add('DeleteWorkout');
     expect(await world.touch(card.pendingActionId, 'confirm', guilherme)).toBe('failed');
-    world.down.clear();
+    world.refusing.clear();
     expect(await world.touch(card.pendingActionId, 'confirm', guilherme)).toBe('failed');
     expect(docsOf(world, 'WORKOUT')).toHaveLength(2);
     expect(await partsOf(world, conversationId)).toMatchObject([
@@ -126,6 +126,30 @@ describe('a workout plan put together on request, with the real services', () =>
       { type: 'result_card', title: 'Novo treino: B · Core' },
       { type: 'notice', messageKey: 'assistant.error.partial', params: { item: 'Criar plano de treino: Força' } },
     ]);
+  });
+
+  it('an answer that was lost undoes nothing, and another touch goes on without saving anything twice', async () => {
+    for (const command of ['SetWorkoutPlan', 'CreateWorkout']) {
+      const world = await setup();
+      const { guilhermeId } = world.family;
+      const { card, conversationId } = await propose(world, CYCLE);
+      world.lost.add(command);
+      expect(await world.touch(card.pendingActionId, 'confirm', guilherme)).toBe('failed');
+      const parts = await partsOf(world, conversationId);
+      expect(parts[0]).toMatchObject({ type: 'proposal', state: 'pending' });
+      if (command === 'SetWorkoutPlan') {
+        // The plan was saved after all: its workouts are still there.
+        expect(activeOf(world, guilhermeId)?.cycle?.filter(({ workoutId }) => workoutId)).toHaveLength(2);
+        expect(parts.slice(1)).toMatchObject([{ type: 'result_card' }, { type: 'result_card' }, { messageKey: 'assistant.error.partial', params: { item: 'Criar plano de treino: Força' } }]);
+      }
+      world.lost.clear();
+      expect(await world.touch(card.pendingActionId, 'confirm', guilherme)).toBe('saved');
+      expect(docsOf(world, 'WORKOUT')).toHaveLength(2);
+      expect(docsOf(world, 'PLAN')).toHaveLength(1);
+      expect(activeOf(world, guilhermeId)?.cycle?.filter(({ workoutId }) => workoutId)).toHaveLength(2);
+      expect(await partsOf(world, conversationId)).toMatchObject([{ type: 'proposal', state: 'saved' }]);
+      expect(await partsOf(world, conversationId)).toHaveLength(1);
+    }
   });
 
   it('[RF-IA-PLANOS-001] C08 Descartar', async () => {
@@ -154,6 +178,10 @@ describe('a workout plan put together on request, with the real services', () =>
     expect(card).toMatchObject({ items: [{ lines: [expect.stringContaining('4 × 10 · 40 kg, 42,5 kg, 42,5 kg, 42,5 kg · 90 s'), expect.not.stringContaining('kg')] }, {}] });
     expect(await world.touch(card.pendingActionId, 'confirm', guilherme)).toBe('saved');
     expect(docsOf(world, 'WORKOUT').find(({ name }) => name === PUSH.name)?.exercises[0]?.sets.map(({ loadKg }) => loadKg)).toEqual([40, 42.5, 42.5, 42.5]);
+    // A set without load keeps its place, and does not take the one of the next.
+    await session('01JEXAMPLESESSION000000003', '2026-12-02T12:00:00Z', [{ setIndex: 0, reps: 10 }, { setIndex: 1, reps: 10, loadKg: 40 }, { setIndex: 2, reps: 8, loadKg: 50 }]);
+    await world.touch((await propose(world, CYCLE)).card.pendingActionId, 'confirm', guilherme);
+    expect(docsOf(world, 'WORKOUT').filter(({ name }) => name === PUSH.name).at(-1)?.exercises[0]?.sets.map(({ loadKg }) => loadKg)).toEqual([undefined, 40, 50, 50]);
     const withLoad = { ...PUSH, exercises: [{ exerciseId: 'push-up', sets: [{ reps: 10, loadKg: 20 }] }] };
     expect(await refused(world, { ...CYCLE, workouts: [withLoad, CORE] })).toContain('additional properties');
   });

@@ -38,7 +38,7 @@ Quem vê cada ferramenta sai da autorização do contrato: as só de administrad
 
 O que o cartão mostra vem sempre dos serviços, nunca do modelo. Para achar o registro que o modelo citou, a ferramenta pede dados que não vão no command (`LOOKUP_PARAMS`: de quem é, qual medida, qual dia). Sem `memberId`, a ação é da pessoa que conversa. O valor de saúde aparece só no cartão: o registro de ações guarda o `record` do cartão, sem ele (`RN-IA-LIMITES-015`).
 
-**Propostas** (ADR-0054): as ferramentas `propose_*` (`PROPOSALS`, em `scripts/generate-tools.ts`) só montam o cartão, com tudo o que será salvo. O toque em salvar, por até 30 minutos, manda os commands do serviço dono. Se um falha, os anteriores são desfeitos e o cartão continua lá para outro toque. Se nem desfazer deu, o serviço escreve o log `proposal.not_undone`, que aciona um alarme.
+**Propostas** (ADR-0054): as ferramentas `propose_*` (`PROPOSALS`, em `scripts/generate-tools.ts`) só montam o cartão, com tudo o que será salvo. O toque em salvar, por até 30 minutos, manda os commands do serviço dono. Se um é recusado, os anteriores são desfeitos e o cartão continua lá para outro toque. Se um fica sem resposta, ele pode ter sido gravado: nada é desfeito, o cartão mostra o que ficou salvo e outro toque continua com as mesmas chaves, sem gravar duas vezes. Quando algo fica salvo sem o resto, o serviço escreve o log `proposal.not_undone`, que aciona um alarme.
 
 Uma lista de alterações conta como uma chamada no limite de 8 do ADR-0063: ela vira um cartão só, e sem isso o lote de até 20 da `RN-IA-LIMITES-013` nunca caberia num pedido.
 

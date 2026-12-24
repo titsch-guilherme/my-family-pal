@@ -66,8 +66,18 @@ export const createWorkout: DescribeDirect = async (args, context, read) => {
   };
 };
 
+/** The lines that are left once each of the others takes one of them: a repeated exercise counts each time. */
+const without = (lines: readonly string[], others: readonly string[]): string[] => {
+  const left = [...others];
+  return lines.filter((line) => {
+    const at = left.indexOf(line);
+    if (at >= 0) left.splice(at, 1);
+    return at < 0;
+  });
+};
+
 /** What comes in, what goes out and what changes: the command replaces the whole list, and nothing may be lost in silence. */
-const changesOf = (before: readonly string[], after: readonly string[]): string[] => [...before.filter((line) => !after.includes(line)).map((line) => `− ${line}`), ...after.filter((line) => !before.includes(line)).map((line) => `+ ${line}`)];
+const changesOf = (before: readonly string[], after: readonly string[]): string[] => [...without(before, after).map((line) => `− ${line}`), ...without(after, before).map((line) => `+ ${line}`)];
 
 export const updateWorkout: DescribeDirect = async (args, context, read) => {
   const { locale } = context;

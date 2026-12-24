@@ -220,6 +220,9 @@ describe('a workout told by the person, with the real services', () => {
     expect(await refused(world, 'update_workout', { workoutId, name: 'Peito', exercises: [PRESS, kept] })).toContain('Nothing changes');
     expect((await ask(world, 'update_workout', { workoutId, name: 'Força', exercises: [kept, PRESS] }, true)).meta).toBe('Peito → Força · Flexão de braços, Supino reto com barra');
     expect(docsOf(world, 'WORKOUT')[0]?.exercises?.map(({ exerciseId }) => exerciseId)).toEqual(['push-up', 'barbell-bench-press']);
+    // One of two equal ones that leaves is a change too.
+    expect((await ask(world, 'update_workout', { workoutId, name: 'Força', exercises: [kept, PRESS, kept] }, true)).meta).toMatch(/^\+ Flexão de braços[^+−]*$/);
+    expect((await ask(world, 'update_workout', { workoutId, name: 'Força', exercises: [kept, PRESS] }, true)).meta).toMatch(/^− Flexão de braços[^+−]*$/);
   });
 
   it('goes in a new plan, which says the one it replaces, and in one that changes', async () => {

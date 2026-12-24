@@ -23,8 +23,8 @@ interface AskedPlan {
 }
 
 interface Exercise extends LibraryExercise {
-  /** Of each set of the last session; empty when there is none, or it had no load. */
-  readonly loads: readonly number[];
+  /** Of the last session, by the position of the set; empty when there is none. */
+  readonly loads: ReadonlyMap<number, number | undefined>;
 }
 
 /** Limits of the contract for the lines of the card. */
@@ -35,17 +35,20 @@ const MAX_DETAIL = 200;
 const readExercise = async (read: Read, memberId: string, exerciseId: string): Promise<Exercise> => {
   const [{ name, logType }, { items }] = await Promise.all([
     read<LibraryExercise>('health', 'GetExercise', { exerciseId }),
-    read<{ items: ReadonlyArray<{ readonly sets: ReadonlyArray<{ readonly loadKg?: number }> }> }>('health', 'GetExerciseHistory', { memberId, exerciseId, limit: '1' }),
+    read<{ items: ReadonlyArray<{ readonly sets: ReadonlyArray<{ readonly setIndex: number; readonly loadKg?: number }> }> }>('health', 'GetExerciseHistory', { memberId, exerciseId, limit: '1' }),
   ]);
-  return { name, logType, loads: (items[0]?.sets ?? []).flatMap(({ loadKg }) => (loadKg ? [loadKg] : [])) };
+  return { name, logType, loads: new Map((items[0]?.sets ?? []).map(({ setIndex, loadKg }) => [setIndex, loadKg])) };
 };
 
-const setsOf = ({ sets }: AskedExercise, exercise: Exercise): AskedExercise['sets'] =>
-  sets.map(({ reps, durationSeconds }, index) => {
+const setsOf = ({ sets }: AskedExercise, exercise: Exercise): AskedExercise['sets'] => {
+  const last = Math.max(...exercise.loads.keys());
+  return sets.map(({ reps, durationSeconds }, index) => {
     if (isTimed(exercise)) return durationSeconds === undefined ? {} : { durationSeconds };
-    const loadKg = exercise.loads[index] ?? exercise.loads.at(-1);
+    // A set beyond the ones of that session goes on with the load of its last one.
+    const loadKg = exercise.loads.get(Math.min(index, last));
     return { ...(reps === undefined ? {} : { reps }), ...(loadKg ? { loadKg } : {}) };
   });
+};
 
 /** Which day each workout goes in, or why the plan does not hold together (RN-SAU-TREINO-010). */
 const placesOf = ({ model, workouts, days, cycle }: AskedPlan, locale: Locale): ReadonlyMap<string, readonly string[]> | Refusal => {
