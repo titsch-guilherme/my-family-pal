@@ -1,0 +1,24 @@
+import awsLambdaFastify from '@fastify/aws-lambda';
+import { authorizerClaims } from '@mfp/admin-kit';
+import { awsAdminOptions, operatorEnvironment } from '@mfp/admin-kit/aws';
+import { LAMBDA_OPTIONS } from '@mfp/service-kit';
+import { resolveSecretVariables } from '@mfp/service-kit/secrets';
+import { createDocumentClient } from '../adapters/outbound/dynamodb/document-client.ts';
+import { DynamoBaseCatalogStore } from '../adapters/outbound/dynamodb/dynamo-base-catalog-store.ts';
+import { DynamoIdempotencyStore } from '../adapters/outbound/dynamodb/dynamo-idempotency-store.ts';
+import { loadConfig } from './config.ts';
+import { buildManagementApp } from './management.ts';
+
+// Lambda entry point of the operators' commands (management HTTP API, payload v2). The app is created once per instance.
+const vars = await resolveSecretVariables(process.env);
+const config = loadConfig(vars);
+if (!config.tableName) throw new Error('TABLE_NAME is required.');
+const client = createDocumentClient();
+const app = buildManagementApp(config, {
+  ...awsAdminOptions(operatorEnvironment(vars)),
+  claims: authorizerClaims,
+  catalog: new DynamoBaseCatalogStore(client, config.tableName),
+  idempotencyStore: new DynamoIdempotencyStore(client, config.tableName),
+});
+
+export const handler = awsLambdaFastify(app, LAMBDA_OPTIONS);

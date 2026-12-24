@@ -2,7 +2,6 @@
 // least access to its tables. Needs the service bundles, as the environment synth does.
 import { App } from 'aws-cdk-lib';
 import { Template } from 'aws-cdk-lib/assertions';
-import * as lambda from 'aws-cdk-lib/aws-lambda';
 import { describe, expect, it } from 'vitest';
 import type { EnvConfig } from '../envs/_schema.ts';
 import { dev } from '../envs/dev.ts';
@@ -18,7 +17,6 @@ import { AlimentacaoStack } from '../lib/services/alimentacao-stack.ts';
 import { BackofficeDataStack } from '../lib/services/backoffice-data-stack.ts';
 import { BackofficeStack } from '../lib/services/backoffice-stack.ts';
 import { IdentidadeFamiliaDataStack } from '../lib/services/identidade-familia-data-stack.ts';
-import { managementRoutes } from '../lib/services/management-access.ts';
 
 const config: EnvConfig = { ...dev, account: '111111111111' };
 
@@ -40,13 +38,10 @@ const synth = (withBackoffice: boolean) => {
   const { userPool, clients } = new IdentityStack(app, 'identity', config, { env, key, readTable: family.readTable, writeTable: family.writeTable, flags });
   const { api, authorizer } = new ApiStack(app, 'api', config, { env, userPool, clients: Object.values(clients) });
   const operators = new BackofficeIdentityStack(app, 'operators', config, config.backoffice, { env });
-  const { controlTable, auditTable } = new BackofficeDataStack(app, 'tables', config, key, { env });
-  const backoffice = new BackofficeStack(app, 'management', config, config.backoffice, { env, key, userPool: operators.userPool, webClient: operators.webClient, mcpClients: operators.mcpClients, controlTable, auditTable, version: 'test' });
+  const { controlTable, auditTable, exportBucket } = new BackofficeDataStack(app, 'tables', config, key, { env });
+  const backoffice = new BackofficeStack(app, 'management', config, config.backoffice, { env, key, userPool: operators.userPool, webClient: operators.webClient, mcpClients: operators.mcpClients, controlTable, auditTable, exportBucket, version: 'test' });
   const { writeTable, readTable } = new AlimentacaoDataStack(app, 'nutrition-data', config, key, { env });
   const nutrition = new AlimentacaoStack(app, 'nutrition', config, { env, key, bus, api, authorizer, version: 'test', alarms, writeTable, readTable, management: withBackoffice ? backoffice.management : undefined });
-  // Another pair of functions on the same slug, as the base catalog has.
-  const other = new lambda.Function(nutrition, 'Other', { runtime: lambda.Runtime.NODEJS_24_X, handler: 'index.handler', code: lambda.Code.fromInline('exports.handler = () => {}') });
-  if (withBackoffice) managementRoutes(backoffice.management, 'nutrition', { command: other, query: other, operations: { commands: ['AdminUpdateBaseFood'], queries: ['AdminGetBaseFood'] } });
   return { nutrition: Template.fromStack(nutrition), management: Template.fromStack(backoffice) };
 };
 
@@ -65,6 +60,7 @@ describe('management functions of the nutrition service', () => {
     const routes = Object.values(management.findResources('AWS::ApiGatewayV2::Route')).map((r) => r['Properties']);
     expect(routes.filter((r) => r.RouteKey.includes('/nutrition/')).map((r) => `${r.RouteKey} ${r.AuthorizationType}`).sort()).toEqual([
       'GET /api/nutrition/v1/queries/AdminGetBaseFood JWT',
+      'GET /api/nutrition/v1/queries/AdminSearchBaseFoods JWT',
       'GET /api/nutrition/v1/queries/{name} JWT',
       'POST /api/nutrition/v1/commands/AdminUpdateBaseFood JWT',
       'POST /api/nutrition/v1/commands/{name} JWT',

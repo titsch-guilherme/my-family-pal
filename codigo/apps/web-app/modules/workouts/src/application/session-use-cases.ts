@@ -180,6 +180,10 @@ export function createSessionUseCases(session: SessionGateway, library: LibraryG
       }
     },
 
+    /** RF-SAU-EXECUCAO-017: the summary of a workout already saved, and taking its changes to the workout. */
+    savedSession: session.getSavedSession,
+    takeToWorkout: session.takeToWorkout,
+
     /** Name of a workout of the library (the conflict dialog of RF-SAU-EXECUCAO-001 C04); null when unknown. */
     async workoutName(workoutId: string): Promise<string | null> {
       try {

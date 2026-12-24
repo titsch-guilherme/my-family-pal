@@ -36,6 +36,7 @@ export class McpBackofficeStack extends Stack {
       'index.handler',
       {
         RESOURCE_URL: mcpUrl(backoffice),
+        DASHBOARD_URL: backoffice.origin,
         API_BASE_URL: api.apiEndpoint,
         USER_POOL_ID: userPool.userPoolId,
         MCP_CLIENT_IDS: Object.values(mcpClients).map((client) => client.userPoolClientId).join(','),

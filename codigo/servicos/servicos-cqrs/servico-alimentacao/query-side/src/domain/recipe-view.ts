@@ -24,6 +24,7 @@ export interface RecipeRecord {
     readonly values: Macros;
     readonly nutrients: Readonly<Record<string, number>>;
     readonly allergens?: ReadonlyArray<string>;
+    readonly flexible?: boolean;
   }>;
   readonly perServing: Macros;
   readonly nutrientsPerServing: Readonly<Record<string, number>>;
@@ -39,12 +40,9 @@ export interface RecipeRecord {
  * QRY-GetRecipe. Each ingredient shows the recipe's quantity and the values of that whole quantity (the screen
  * divides by the servings for "por porção", RN-ALI-RECEITA-010); `measureId` lets the edit form keep the measure.
  */
-export const recipeDetail = (r: RecipeRecord) => ({
-  recipeId: r.recipeId,
-  name: r.name,
-  servings: r.servings,
-  meals: [...r.meals],
-  ingredients: r.ingredients.map((i) => ({
+/** The ingredients of a recipe or of a composite food, as the app shows and edits them. */
+export const ingredientLines = (ingredients: RecipeRecord['ingredients']) =>
+  ingredients.map((i) => ({
     foodId: i.foodId,
     measureId: i.measureId,
     name: i.name,
@@ -54,7 +52,14 @@ export const recipeDetail = (r: RecipeRecord) => ({
     baseAmount: i.baseAmount,
     baseUnit: i.baseUnit,
     allergens: [...(i.allergens ?? [])],
-  })),
+  }));
+
+export const recipeDetail = (r: RecipeRecord) => ({
+  recipeId: r.recipeId,
+  name: r.name,
+  servings: r.servings,
+  meals: [...r.meals],
+  ingredients: ingredientLines(r.ingredients).map((line, n) => ({ ...line, flexible: r.ingredients[n]!.flexible ?? false })),
   perServing: r.perServing,
   nutrientsPerServing: r.nutrientsPerServing,
   partialNutrients: [...r.partialNutrients],

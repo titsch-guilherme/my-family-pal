@@ -104,6 +104,7 @@ if (config.backoffice) {
       mcpClients: operators.mcpClients,
       controlTable: backofficeData.controlTable,
       auditTable: backofficeData.auditTable,
+      exportBucket: backofficeData.exportBucket,
       version,
     }),
   );
@@ -158,6 +159,7 @@ stack('svc-saude', 'service', 'servico-saude', 'sensitive-health', (id) =>
     authorizer: api.authorizer,
     version,
     alarms: observability.alarms,
+    management: managementAccess,
   }),
 );
 

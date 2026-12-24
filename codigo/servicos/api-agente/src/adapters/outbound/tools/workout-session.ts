@@ -259,7 +259,7 @@ const logSet: Build = async (read, context, args, services) => {
   const found = await findWorkout(read, context, args);
   if (found.at === 'nowhere') return NO_WORKOUT;
   if (found.at === 'service' && hasChanged(found, context)) return STALE;
-  if (Number(args.loadKg ?? 0) > MAX_LOAD_KG) return { state: 'rejected', reason: 'The load is above the limit, and nothing was logged. The app already says it.', notices: [loadLimit(numberLabel(MAX_LOAD_KG, locale))] };
+  if (Number(args.loadKg ?? 0) > MAX_LOAD_KG) return { state: 'rejected', reason: 'The load is above the limit, and nothing was logged. The app already says it.', notices: [loadLimit(loadLabel(MAX_LOAD_KG, context))] };
   if (found.at === 'device') return logOnDevice(found.panel, args, context);
 
   const { session, panel, memberId } = found;
