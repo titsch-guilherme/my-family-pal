@@ -77,7 +77,7 @@ Prova que a passkey sozinha satisfaz o MFA obrigatório, com o autenticador de r
 
 A senha provisória vale 72 horas. Vencida, reenviar com `aws cognito-idp admin-create-user --user-pool-id <UserPoolId> --username <e-mail> --message-action RESEND --profile mfp-dev`; um deploy novo não a renova.
 
-O resultado, com data, vai para o ADR-0060. Se o passo 4 falhar, vale o plano B do §8, que é decisão do responsável.
+Em dev, passou em 2026-12-24 (`DEC-1015`). Repetir antes de prod e na troca para o domínio próprio, e registrar o resultado numa `DEC`. Se o passo 4 falhar, vale o plano B do ADR-0060 §8, que é decisão do responsável.
 
 ### 3.3 Ligar o modelo do assistente numa conta
 

@@ -4,7 +4,7 @@ status: gerado
 rf: RF-IA-CONVERSA-011
 deriva_de: [01-requisitos-funcionais/04-assistente-ia/capacidades/conversacao]
 afeta: [api-agente, app-android, app-ios, web-app]
-atualizado: 2026-12-23
+atualizado: 2026-12-24
 ---
 
 # RF-IA-CONVERSA-011 — Resposta em tempo real, com opção de parar

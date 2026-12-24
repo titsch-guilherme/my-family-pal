@@ -4,7 +4,7 @@ status: gerado
 rf: RF-IA-LIMITES-005
 deriva_de: [01-requisitos-funcionais/04-assistente-ia/capacidades/confirmacoes-e-limites]
 afeta: [api-agente, app-android, app-ios, web-app]
-atualizado: 2026-12-23
+atualizado: 2026-12-24
 ---
 
 # RF-IA-LIMITES-005 — Como a confirmação acontece
