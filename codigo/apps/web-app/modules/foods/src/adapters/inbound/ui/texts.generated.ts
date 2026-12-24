@@ -74,7 +74,7 @@ export const PT_BR = {
     menuMeals: 'Usar ao gerar o cardápio',
     menuMealsNone: 'Não usado',
     menuMealsTitle: 'Usar no cardápio',
-    menuMealsHint: (name: string) => `O cardápio pode sugerir o ${name} nas refeições marcadas, na medida padrão. Sem nenhuma marcada, ele só entra pelo diário.`,
+    menuMealsHint: (name: string) => `O cardápio pode sugerir ${name} nas refeições marcadas, na medida padrão. Sem nenhuma marcada, ele só entra pelo diário.`,
     menuMealsSaved: 'Refeições do cardápio salvas.',
     editFood: 'Editar alimento',
     dietBadgeVegan: 'Vegano',

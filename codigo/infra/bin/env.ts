@@ -12,6 +12,8 @@ import { RequiredTags } from '../aspects/required-tags.ts';
 import { launchedWebAppModules, validate, type EnvConfig } from '../envs/_schema.ts';
 import { ApiStack } from '../lib/api-stack.ts';
 import { BackofficeIdentityStack } from '../lib/backoffice-identity-stack.ts';
+import { BackofficeDataStack } from '../lib/services/backoffice-data-stack.ts';
+import { BackofficeStack } from '../lib/services/backoffice-stack.ts';
 import { DataStack } from '../lib/data-stack.ts';
 import { DnsStack } from '../lib/dns-stack.ts';
 import { EdgeStack } from '../lib/edge-stack.ts';
@@ -84,7 +86,19 @@ const identity = stack('identity', 'identity', 'platform', 'personal', (id) =>
 );
 if (config.backoffice) {
   const { backoffice } = config;
-  stack('backoffice-identity', 'identity', 'web-admin-app', 'personal', (id) => new BackofficeIdentityStack(app, id, config, backoffice, { env }));
+  const operators = stack('backoffice-identity', 'identity', 'web-admin-app', 'personal', (id) => new BackofficeIdentityStack(app, id, config, backoffice, { env }));
+  const backofficeData = stack('backoffice-data', 'data', 'servico-backoffice', 'personal', (id) => new BackofficeDataStack(app, id, config, data.key, { env }));
+  stack('backoffice-api', 'service', 'servico-backoffice', 'personal', (id) =>
+    new BackofficeStack(app, id, config, backoffice, {
+      env,
+      key: data.key,
+      userPool: operators.userPool,
+      webClient: operators.webClient,
+      controlTable: backofficeData.controlTable,
+      auditTable: backofficeData.auditTable,
+      version,
+    }),
+  );
 }
 const api = stack('api', 'api', 'platform', 'internal', (id) =>
   new ApiStack(app, id, config, { env, userPool: identity.userPool, clients: Object.values(identity.clients) }),
@@ -160,7 +174,7 @@ stack('svc-alimentacao', 'service', 'servico-alimentacao', 'personal', (id) =>
 
 // Assistant (module 04), where the environment has it.
 const agent = config.assistant
-  ? { throttle: config.assistant.throttle, data: stack('svc-agente-data', 'data', 'api-agente', 'sensitive-health', (id) => new AgenteDataStack(app, id, config, data.key, { env })) }
+  ? { settings: config.assistant, data: stack('svc-agente-data', 'data', 'api-agente', 'sensitive-health', (id) => new AgenteDataStack(app, id, config, data.key, { env })) }
   : undefined;
 const agentStack = agent
   ? stack('svc-agente', 'service', 'api-agente', 'sensitive-health', (id) =>
@@ -174,7 +188,7 @@ const agentStack = agent
         bus: messaging.bus,
         alarms: observability.alarms,
         version,
-        throttle: agent.throttle,
+        settings: agent.settings,
       }),
     )
   : undefined;

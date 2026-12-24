@@ -142,8 +142,8 @@ describe('one request of a conversation', () => {
     await repository.requestStop('g', 'b', 'm1-2');
     expect(await repository.stopRequested('g', 'b', 'm1-2')).toBe(true);
     table.conflicts = 2;
-    await repository.finishTurn('g', 'b', answer('m1-2', 'interrupted'), { updatedAt: at(1) });
-    expect((await repository.find('g', 'b'))?.messages.at(-1)).toMatchObject({ messageId: 'm1-2', state: 'interrupted' });
+    await repository.finishTurn('g', 'b', { ...answer('m1-2', 'interrupted'), filtered: true }, { updatedAt: at(1) });
+    expect((await repository.find('g', 'b'))?.messages.at(-1)).toMatchObject({ messageId: 'm1-2', state: 'interrupted', filtered: true });
   });
 
   it('a first request sent twice at once is being answered, and not missing', async () => {

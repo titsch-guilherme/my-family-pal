@@ -16,9 +16,11 @@ import {
   dishOfFood,
   duplicateMeal,
   newMenu,
+  seesWarning,
   snapshotOf,
   updateMeal,
   type Dish,
+  type DismissedMenuWarnings,
   type FoodMenuMeals,
   type MenuConstraint,
   type MenuMember,
@@ -32,7 +34,7 @@ import { listRecipes, type RecipeDeps } from './recipe-commands.ts';
 
 /** The base catalog gives the category of base foods used as ingredients. */
 export type MenuDeps = RecipeDeps;
-import { adultMember, run, type CommandEnvelope, type RunDeps } from './run.ts';
+import { adultMember, run, selfMember, type CommandEnvelope, type RunDeps } from './run.ts';
 
 export interface GenerateWeeklyMenuBody {
   readonly familyId: string;
@@ -55,6 +57,10 @@ export interface UpdateMenuMealBody {
 export interface MenuRef {
   readonly familyId: string;
   readonly menuId: string;
+}
+
+export interface DismissMenuWarningsBody extends MenuRef {
+  readonly warnings: ReadonlyArray<string>;
 }
 
 export interface DuplicateMealBody extends MenuRef {
@@ -230,6 +236,38 @@ export function menuCommands(deps: MenuDeps) {
           puts: [{ record: { familyId: body.familyId, kind: 'guide', id, version: 1, data: { memberId: member.memberId, guide: 'menu', dismissedAt: at.toISOString() } }, expectedVersion: 0 }],
           events: [event('MenuSetupGuideDismissed', { eventId: nextId(), kind: 'guide', aggregateId: id, familyId: body.familyId, now: at, data: { memberId: member.memberId } })],
           aggregateId: member.memberId,
+        };
+      }),
+
+    /**
+     * CMD-DismissMenuWarnings (RF-ALI-CARDAPIO-009 C05, RN-ALI-CARDAPIO-015): hides warnings of a menu only for the member
+     * who dismissed them. The record names the version of the menu, so any change to it brings back the ones that still
+     * apply. Codes the menu no longer has are ignored, and dismissing again changes nothing.
+     */
+    dismissMenuWarnings: (env: CommandEnvelope, body: DismissMenuWarningsBody): Promise<CommandOutput> =>
+      run(deps, env, async () => {
+        const member = await selfMember(deps, env.actor, body.familyId);
+        const { data: menu } = await findMenu(body);
+        const id = `${member.memberId}#${menu.weekStart}`;
+        const current = await deps.store.get<DismissedMenuWarnings>(body.familyId, 'menuwarnings', id);
+        const same = current?.data.menuId === menu.menuId && current.data.menuVersion === menu.version;
+        const before = same ? current.data.warnings : [];
+        const added = body.warnings.filter((w) => menu.warnings.includes(w) && seesWarning(member, w) && !before.includes(w));
+        if (added.length === 0) return { events: [], aggregateId: menu.menuId };
+        const at = now();
+        const data: DismissedMenuWarnings = {
+          memberId: member.memberId,
+          weekStart: menu.weekStart,
+          menuId: menu.menuId,
+          menuVersion: menu.version,
+          warnings: [...before, ...added],
+          dismissedAt: at.toISOString(),
+        };
+        const version = (current?.version ?? 0) + 1;
+        return {
+          puts: [{ record: { familyId: body.familyId, kind: 'menuwarnings', id, version, data }, expectedVersion: current?.version ?? 0 }],
+          events: [event('MenuWarningsDismissed', { eventId: nextId(), kind: 'menuwarnings', aggregateId: id, familyId: body.familyId, now: at, data: { memberId: member.memberId, weekStart: menu.weekStart } })],
+          aggregateId: menu.menuId,
         };
       }),
 

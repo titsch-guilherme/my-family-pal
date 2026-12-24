@@ -45,6 +45,10 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C02 Passkey sem verificação do usuário |  |  |  |  |  |  |
 | C03 Sem passkey no aparelho |  |  |  |  |  |  |
 | C04 Página de login de outro pool |  |  |  |  |  |  |
+| C01 Entrar com passkey | admin | mockado | `codigo/apps/web-admin-app/tests/operator-access.test.tsx` | Local (Vitest) | E1 | passou |
+| C02 Passkey sem verificação do usuário | admin | — | N/A — a recusa é do login gerenciado; prova na jornada E2E (DEC-1201) | — | — | — |
+| C03 Sem passkey no aparelho | admin | mockado | `codigo/apps/web-admin-app/tests/operator-access.test.tsx` | Local (Vitest) | E1 | passou |
+| C04 Página de login de outro pool | admin | mockado | `codigo/apps/web-admin-app/tests/operator-access.test.tsx` | Local (Vitest) | E1 | passou |
 
 ## 2. Execuções
 
@@ -52,6 +56,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 
 | Execução | Data | SHA | Onde | Resultado | Registro e evidência |
 |---|---|---|---|---|---|
+| E1 | 2026-12-24 | `b14a633af` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#481; anexos em `06-qualidade/auditorias-de-desenvolvimento/05-backoffice/_local/` |
 
 ## 3. RNF verificados junto
 
@@ -74,4 +79,4 @@ Cenários removidos da história. A linha sai da tabela 1 e fica aqui com a últ
 
 ## 6. Desvios e observações
 
-Nenhum critério está provado ainda. O pool dos operadores entra antes do login, só em `dev`: `codigo/infra/test/backoffice-identity.test.ts` confere a configuração (MFA obrigatório, passkey com verificação do usuário, sem provedor Google), e a prova no Cognito real segue o roteiro de [`07-devops/operacao`](../../../../07-devops/operacao/README.md) §3.2. Os critérios fecham com o login do `web-admin-app`.
+O painel prova o seu lado: abrir o login gerenciado do pool dos operadores, com o e-mail preenchido, e nunca oferecer o Google das famílias. A leitura da passkey, a recusa da que não verifica o usuário (C02) e o código do autenticador acontecem na página do Cognito: a configuração é conferida por `codigo/infra/test/backoffice-identity.test.ts`, a passkey com verificação já entrou no Cognito real ([`07-devops/operacao`](../../../../07-devops/operacao/README.md) §3.2), e C01 a C03 fecham com a jornada E2E, que espera o painel hospedado em dev.

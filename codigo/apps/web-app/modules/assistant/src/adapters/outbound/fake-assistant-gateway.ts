@@ -1,0 +1,251 @@
+// The assistant of the local build, without a model: answers any request with a recorded text, and shows each state of the
+// approved prototype (`?state=`), with the conversations of
+// 01-requisitos-funcionais/_artefatos/dados-de-exemplo/04-assistente-ia.json.
+
+import type { AssistantAction, AssistantGateway, AssistantStart, ConversationSummary } from '../../domain/assistant-gateway.ts';
+import type { AnswerEvent, ConfirmationPart, Conversation, Message, MessagePart, MessageState } from '../../domain/conversation.ts';
+
+const ADMIN: AssistantStart = {
+  availability: 'available',
+  actingAs: { memberId: 'guilherme', displayName: 'Guilherme' },
+  suggestions: ['weeklyMenu', 'logMeal', 'createWorkout', 'invite'],
+};
+
+const STARTS: Readonly<Record<string, AssistantStart>> = {
+  'inicio-membro': { ...ADMIN, actingAs: { memberId: 'marina', displayName: 'Marina' }, suggestions: ['weeklyMenu', 'logMeal', 'createWorkout', 'logWeight'] },
+  'inicio-dependente': { ...ADMIN, actingAs: { memberId: 'lia', displayName: 'Lia' }, suggestions: ['todayWorkout', 'logMeal', 'logWeight'] },
+  limite: { ...ADMIN, availability: 'limit_reached', suggestions: [], limitResetsOn: '2027-01-01' },
+  pausado: { ...ADMIN, availability: 'paused', suggestions: [], pausedUntil: '2026-12-20' },
+  'pausado-sem-data': { ...ADMIN, availability: 'paused', suggestions: [] },
+};
+
+const text = (value: string): MessagePart => ({ type: 'text', text: value });
+const exchange = (id: string, request: string, state: MessageState, ...parts: readonly MessagePart[]): Conversation => ({
+  conversationId: `conv-${id}`,
+  messages: [
+    { messageId: `${id}-1`, role: 'user', state: 'complete', parts: [text(request)] },
+    { messageId: `${id}-2`, role: 'assistant', state, parts },
+  ],
+});
+
+const CHICKEN = 'quais receitas com frango temos?';
+const CHICKEN_PART = 'Vocês têm 3 receitas com frango: Frango ao curry com arroz integral,';
+const WEIGHT = 'registra que a marina pesou 62 kg hoje';
+
+const inFiveMinutes = () => new Date(Date.now() + 300_000).toISOString();
+const effect = (value: string) => ({ labelKey: 'assistant.confirm.label.effect', value });
+const cancelInvite = (state: ConfirmationPart['state']): ConfirmationPart => ({
+  type: 'confirmation',
+  pendingActionId: 'pa-pedro',
+  level: 'simple',
+  titleKey: 'assistant.confirm.title.cancelInvite',
+  titleParams: { name: 'Pedro' },
+  details: [{ labelKey: 'assistant.confirm.label.who', value: 'Pedro' }, effect('O link do convite deixa de funcionar')],
+  confirmLabelKey: 'assistant.confirm.confirm',
+  actor: 'Guilherme',
+  state,
+  ...(state === 'pending' ? { expiresAt: inFiveMinutes() } : {}),
+});
+const removeMarina = (state: ConfirmationPart['state'], ...more: ConfirmationPart['details']): ConfirmationPart => ({
+  ...cancelInvite(state),
+  pendingActionId: 'pa-marina',
+  level: 'reinforced',
+  titleKey: 'assistant.confirm.title.removeMember',
+  titleParams: { name: 'Marina' },
+  details: [{ labelKey: 'assistant.confirm.label.who', value: 'Marina' }, effect('Marina perde o acesso à família'), ...more],
+  consequenceKey: 'assistant.confirm.irreversible',
+  confirmLabelKey: 'assistant.confirm.removeMember',
+});
+const batch: ConfirmationPart = {
+  ...cancelInvite('pending'),
+  pendingActionId: 'pa-lote',
+  titleKey: 'assistant.confirm.title.batch',
+  titleParams: { count: '6' },
+  details: [
+    'A · Peito e tríceps: descanso de 60 s em 4 exercícios',
+    'B · Costas e bíceps: descanso de 60 s em 4 exercícios',
+    'C · Pernas: descanso de 60 s em 4 exercícios',
+    'D · Ombros e core: descanso de 60 s em 4 exercícios',
+    'Treino de corrida: descanso de 60 s em 2 exercícios',
+    'Mobilidade: descanso de 60 s em 3 exercícios',
+  ].map((value) => ({ labelKey: 'assistant.confirm.label.change', value })),
+};
+const INVITE = 'cancela o convite do pedro';
+const CAN_CANCEL = text('Posso cancelar. Confirme no cartão.');
+const REMOVE = 'remove a marina da família';
+const CHECK = text('Remover alguém não pode ser desfeito. Confira o que muda.');
+/** What the assistant says after the card was decided. */
+const afterwards = (conversation: Conversation, ...parts: readonly MessagePart[]): Conversation => ({
+  ...conversation,
+  messages: [...conversation.messages, { messageId: `${conversation.conversationId}-3`, role: 'assistant', state: 'complete', parts }],
+});
+
+export const PROTOTYPE_CONVERSATIONS: Readonly<Record<string, Conversation>> = {
+  confirmacao: exchange('confirmacao', INVITE, 'complete', CAN_CANCEL, cancelInvite('pending')),
+  reforcada: exchange('reforcada', REMOVE, 'complete', CHECK, removeMarina('pending', { labelKey: 'assistant.confirm.label.data', value: 'Os dados dela nesta família são apagados' })),
+  confirmada: afterwards(exchange('confirmada', INVITE, 'complete', CAN_CANCEL, cancelInvite('confirmed')), text('Convite cancelado.'), {
+    type: 'result_card',
+    actionId: 'act-029',
+    domain: 'family',
+    title: 'Convite do Pedro',
+    meta: 'Cancelado',
+    link: { destination: 'family.members' },
+  }),
+  cancelada: afterwards(exchange('cancelada', INVITE, 'complete', CAN_CANCEL, cancelInvite('cancelled')), text('Tudo bem, não cancelei o convite.')),
+  expirada: exchange('expirada', INVITE, 'complete', CAN_CANCEL, cancelInvite('expired')),
+  retomada: exchange('retomada', INVITE, 'complete', CAN_CANCEL, cancelInvite('expired')),
+  lote: exchange('lote', 'troca o descanso para 60 segundos em todos os exercícios dos meus treinos', 'complete', text('São 6 alterações. Confira a lista antes de confirmar.'), batch),
+  resultado: exchange('resultado', WEIGHT, 'complete', text('Pronto. Registrei 62 kg para a Marina hoje.'), {
+    type: 'result_card',
+    actionId: 'act-009',
+    domain: 'health',
+    title: 'Peso da Marina',
+    meta: '62 kg · hoje',
+    link: { destination: 'health.progress', entityId: 'marina' },
+  }),
+  'acoes-do-dia': exchange(
+    'acoes-do-dia',
+    'o que você fez por mim hoje?',
+    'complete',
+    text('Hoje fiz 2 ações em seu nome: registrei o peso da Marina e criei o convite da Ana.'),
+    { type: 'device_action', action: 'open_screen', labelKey: 'assistant.card.viewAllActions', link: { destination: 'assistant.actions' } },
+  ),
+  'so-na-tela': exchange(
+    'so-na-tela',
+    'exclui a família inteira',
+    'complete',
+    text('Excluir a família apaga os dados de todos e não pode ser desfeito.'),
+    text('Por segurança, isso só pode ser feito na tela da família.'),
+    { type: 'device_action', action: 'open_screen', labelKey: 'assistant.card.openOnScreen', link: { destination: 'family.settings' } },
+  ),
+  'sem-permissao': afterwards(exchange('sem-permissao', REMOVE, 'complete', CHECK, removeMarina('cancelled')), { type: 'notice', kind: 'permission', messageKey: 'assistant.error.permission' }),
+  pensando: exchange('pensando', WEIGHT, 'streaming', { type: 'tool_status', statusKey: 'assistant.status.thinking', state: 'running' }),
+  respondendo: exchange('respondendo', CHICKEN, 'streaming', { type: 'tool_status', statusKey: 'assistant.status.reading', state: 'running' }, text(CHICKEN_PART)),
+  interrompida: exchange('interrompida', CHICKEN, 'interrupted', text(CHICKEN_PART)),
+  erro: exchange('erro', WEIGHT, 'failed', { type: 'notice', kind: 'error', messageKey: 'assistant.error.failed', retry: true }),
+  'falha-parcial': exchange(
+    'falha-parcial',
+    'cria os treinos de segunda, quarta e sexta com o que combinamos',
+    'complete',
+    text('Criei dois treinos. O terceiro não foi salvo.'),
+    { type: 'result_card', actionId: 'act-051', domain: 'health', title: 'Treino de segunda', meta: 'Criado', link: { destination: 'health.workout', entityId: 'wk-seg' } },
+    { type: 'result_card', actionId: 'act-052', domain: 'health', title: 'Treino de quarta', meta: 'Criado', link: { destination: 'health.workout', entityId: 'wk-qua' } },
+    { type: 'notice', kind: 'error', messageKey: 'assistant.error.partial', params: { item: 'Treino de sexta' } },
+  ),
+  'nao-enviada': { messages: [{ messageId: 'nao-enviada-1', role: 'user', state: 'not_sent', parts: [text('o que tem no cardápio de hoje?')] }] },
+  'sem-conexao': exchange('sem-conexao', CHICKEN, 'complete', text('Vocês têm 3 receitas com frango.'), text('Frango ao curry com arroz integral, Frango grelhado com legumes e Salada de frango.')),
+  'muitos-pedidos': exchange('muitos-pedidos', 'e o de amanhã?', 'failed', { type: 'notice', kind: 'limit', messageKey: 'assistant.error.rate' }),
+  indisponivel: exchange('indisponivel', 'o que tem no cardápio de hoje?', 'failed', { type: 'notice', kind: 'unavailable', messageKey: 'assistant.unavailable.title', retry: true }),
+};
+
+export const PROTOTYPE_DRAFTS: Readonly<Record<string, string>> = {
+  longa: '…e no sábado quero repetir o almoço de quinta, com a mesma quantidade para todo mundo aqui de casa.'.padStart(2140, 'Quero montar o cardápio da semana. '),
+};
+
+const at = (daysAgo: number, hours: number, minutes: number): string => {
+  const date = new Date();
+  date.setDate(date.getDate() - daysAgo);
+  date.setHours(hours, minutes, 0, 0);
+  return date.toISOString();
+};
+/** Of the prototype's history: two of today, one of yesterday and two older ones. */
+const prototypeHistory = (): ConversationSummary[] => [
+  { conversationId: 'conv-refeicao', title: 'Almoço de hoje', updatedAt: at(0, 13, 1) },
+  { conversationId: 'conv-plano', title: 'Treino de força', updatedAt: at(0, 12, 3) },
+  { conversationId: 'conv-retomada', title: 'Convite do Pedro', updatedAt: at(1, 9, 1) },
+  { conversationId: 'conv-cardapio', title: 'Cardápio sem peixe', updatedAt: '2026-12-05T18:20:00Z' },
+  { conversationId: 'conv-receita-salva', title: 'Creme de abóbora', updatedAt: '2026-11-28T14:05:00Z' },
+];
+
+const action = (occurredAt: string, summary: string, more: Partial<AssistantAction> = {}): AssistantAction => ({
+  actionId: `act-${occurredAt}`,
+  occurredAt,
+  summary,
+  outcome: 'done',
+  confirmation: 'none',
+  ...more,
+});
+const LIA = { target: { displayName: 'Lia' }, confirmation: 'proposal' } as const;
+const prototypeActions = (state: string): readonly AssistantAction[] => {
+  if (state === 'vazia') return [];
+  if (state === 'membro') return [action(at(0, 16, 10), 'Registrou o lanche da tarde', LIA), action(at(0, 13, 10), 'Registrou o almoço', { confirmation: 'proposal' })];
+  return [
+    action(at(0, 12, 10), 'Registrou o peso', { target: { displayName: 'Marina' } }),
+    action(at(0, 11, 10), 'Criou o convite da Ana'),
+    action(at(0, 10, 10), 'Registrou o lanche da tarde', { ...LIA, requestedBy: 'Marina' }),
+    action(at(0, 9, 10), 'Cancelou o convite do Pedro', { confirmation: 'confirmed' }),
+    action(at(1, 19, 10), 'Cancelar o convite da Ana', { outcome: 'cancelled' }),
+    action(at(1, 18, 10), 'Salvou o plano Força 4 dias', { confirmation: 'proposal' }),
+    action(at(1, 17, 10), 'Remover a Marina da família', { outcome: 'declined', confirmation: 'confirmed' }),
+    action(at(1, 16, 10), 'Criar o Treino de sexta', { outcome: 'failed' }),
+    action('2026-12-06T08:10:00Z', 'Registrou o peso', { undone: true }),
+  ];
+};
+
+export interface FakeAssistantOptions {
+  readonly state?: string;
+  /** Pause between the events of an answer. */
+  readonly stepMs?: number;
+}
+
+export function createFakeAssistantGateway({ state = '', stepMs = 180 }: FakeAssistantOptions = {}): AssistantGateway {
+  const stored = new Map<string, Conversation>();
+  for (const conversation of Object.values(PROTOTYPE_CONVERSATIONS)) if (conversation.conversationId) stored.set(conversation.conversationId, conversation);
+  let history = state === 'vazia' ? [] : prototypeHistory();
+  let next = 0;
+  const step = () => new Promise((resolve) => setTimeout(resolve, stepMs));
+  const save = (conversationId: string, ...messages: readonly Message[]) => {
+    const before = (stored.get(conversationId)?.messages ?? []).filter((old) => !messages.some((message) => message.messageId === old.messageId));
+    stored.set(conversationId, { conversationId, messages: [...before, ...messages] });
+  };
+
+  return {
+    start: () => Promise.resolve(STARTS[state] ?? ADMIN),
+    conversation: (conversationId) => Promise.resolve(stored.get(conversationId) ?? { conversationId, messages: [] }),
+    actions: () => Promise.resolve(prototypeActions(state)),
+    stop: () => Promise.resolve(),
+    decide: (pendingActionId, decision) => {
+      const cardState = decision === 'confirm' ? 'confirmed' : 'cancelled';
+      for (const [id, conversation] of stored) {
+        const messages = conversation.messages.map((message) => ({
+          ...message,
+          parts: message.parts.map((part) => (part.type === 'confirmation' && part.pendingActionId === pendingActionId && part.state === 'pending' ? { ...part, state: cardState } as const : part)),
+        }));
+        stored.set(id, { ...conversation, messages });
+      }
+      return Promise.resolve(cardState);
+    },
+    conversations: () => Promise.resolve([...history]),
+    deleteConversation: (conversationId) => {
+      history = history.filter((item) => item.conversationId !== conversationId);
+      return Promise.resolve();
+    },
+    deleteAllConversations: () => {
+      history = [];
+      return Promise.resolve();
+    },
+    async *send({ conversationId: asked, clientMessageId, text: request }, options): AsyncGenerator<AnswerEvent> {
+      const id = (next += 1);
+      const conversationId = asked ?? `conv-local-${id}`;
+      const messageId = `answer-${id}`;
+      const question: Message = { messageId: clientMessageId, role: 'user', state: 'complete', parts: [text(request)] };
+      let answer = '';
+      const keep = (messageState: MessageState) => save(conversationId, question, { messageId, role: 'assistant', state: messageState, parts: [text(answer)] });
+      history = [{ conversationId, title: history.find((item) => item.conversationId === conversationId)?.title ?? request.slice(0, 60), updatedAt: new Date().toISOString() }, ...history.filter((item) => item.conversationId !== conversationId)];
+      yield { type: 'message.started', conversationId, messageId };
+      await step();
+      yield { type: 'tool.started', messageId, statusKey: 'assistant.status.reading' };
+      await step();
+      yield { type: 'tool.finished', messageId, state: 'done' };
+      for (const delta of 'Este é o assistente de teste do ambiente local. **Nada foi alterado.**'.match(/\S+\s*/g) ?? []) {
+        await step();
+        if (options?.signal?.aborted) return;
+        answer += delta;
+        keep('interrupted');
+        yield { type: 'text.delta', messageId, partIndex: 0, delta };
+      }
+      keep('complete');
+      yield { type: 'message.completed', messageId, state: 'complete' };
+    },
+  };
+}
