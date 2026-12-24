@@ -134,6 +134,11 @@ enum T {
     static func exercisesDeleteBody(_ count: Int) -> String { pick("Ele sai de \(count) treinos. As sessões já registradas ficam.", "It will be removed from \(count) workouts. Logged sessions are kept.") }
     static func exercisesDeleteBodyOne(_ count: Int) -> String { pick("Ele sai de \(count) treino. As sessões já registradas ficam.", "It will be removed from \(count) workout. Logged sessions are kept.") }
     static var exercisesDeleteBodyUnused: String { pick("Ele não está em nenhum treino.", "It isn't in any workout.") }
+    static var exercisesLogTypeCountdown: String { pick("Tempo com contagem regressiva", "Time, counting down") }
+    static var exercisesLogTypeStopwatch: String { pick("Tempo com cronômetro", "Time, with a stopwatch") }
+    static var exercisesLogTypeDistance: String { pick("Distância e tempo (cronômetro)", "Distance and time (stopwatch)") }
+    static var exercisesLogTypeCountdownHint: String { pick("O tempo é a meta: conta para baixo e avisa no fim, como a prancha.", "The time is the goal: it counts down and alerts you at the end, like a plank.") }
+    static var exercisesLogTypeStopwatchHint: String { pick("O tempo é o resultado: conta para cima até você parar, como a corrida.", "The time is the result: it counts up until you stop, like a run.") }
     static var workoutsLibraryLabel: String { pick("Biblioteca de exercícios", "Exercise library") }
     static func workoutsGuardianBanner(_ name: String) -> String { pick("Treinos do \(name). Você é responsável por ele e pode montar, alterar e conduzir os treinos. As cargas copiadas de outro membro vêm em branco para você ajustar.", "\(name)'s workouts. You're their guardian, so you can build, change and run their workouts. Weights copied from another member come in blank for you to adjust.") }
     static var workoutsOngoingTitle: String { pick("Treino em andamento", "Workout in progress") }
@@ -367,6 +372,33 @@ enum T {
     static var sessionRestSoundHint: String { pick("Toca no volume de mídia, mesmo no silencioso; a vibração continua", "Plays at media volume, even on silent; vibration stays on") }
     static func sessionStepPartial(_ done: Int, _ total: Int) -> String { pick("\(done) de \(total) séries feitas", "\(done) of \(total) sets done") }
     static var sessionSummaryPage: String { pick("Última página: resumo do treino", "Last page: workout summary") }
+    static var sessionTimeColumn: String { pick("Tempo", "Time") }
+    static var sessionTimePerSideColumn: String { pick("Tempo por lado", "Time per side") }
+    static func sessionTimeOfSet(_ n: Int) -> String { pick("Tempo da série \(n)", "Time of set \(n)") }
+    static func sessionSeconds(_ seconds: Int) -> String { pick("\(seconds) s", "\(seconds) s") }
+    static func sessionLastTime(_ time: String) -> String { pick("última vez: \(time)", "last time: \(time)") }
+    static var sessionStartCountdown: String { pick("Iniciar contagem", "Start countdown") }
+    static var sessionStartStopwatch: String { pick("Iniciar cronômetro", "Start stopwatch") }
+    static var sessionGetReady: String { pick("Prepare-se", "Get ready") }
+    static var sessionStartNow: String { pick("Começar agora", "Start now") }
+    static var sessionSwitchSides: String { pick("Troque de lado", "Switch sides") }
+    static var sessionSwitchSidesNow: String { pick("Trocar de lado", "Switch now") }
+    static func sessionSecondSide(_ name: String, _ time: String) -> String { pick("\(name) · 2º lado · \(time)", "\(name) · 2nd side · \(time)") }
+    static var sessionStopAndLog: String { pick("Parar e registrar", "Stop and log") }
+    static var sessionFinishSet: String { pick("Concluir série", "Finish set") }
+    static var sessionSetPaused: String { pick("Série em pausa", "Set paused") }
+    static func sessionSetTarget(_ time: String) -> String { pick("Alvo: \(time)", "Target: \(time)") }
+    static func sessionSetTargetReached(_ time: String) -> String { pick("Alvo de \(time) alcançado", "\(time) target reached") }
+    static var sessionTimeLeft: String { pick("Faltam", "Left") }
+    static func sessionTimeOfTarget(_ time: String, _ target: String) -> String { pick("\(time) de \(target)", "\(time) of \(target)") }
+    static func sessionSetTimeUpNotification(_ n: Int, _ name: String) -> String { pick("Tempo! Série \(n) de \(name) registrada.", "Time! Set \(n) of \(name) logged.") }
+    static func sessionOtherTimerRunning(_ name: String) -> String { pick("\(name) está contando.", "\(name) is being timed.") }
+    static func sessionGoToExercise(_ name: String) -> String { pick("Ir para \(name)", "Go to \(name)") }
+    static var sessionTimeInvalid: String { pick("Use de 1 segundo a 6 horas.", "Enter 1 second to 6 hours.") }
+    static func sessionCountdownStartedA11y(_ time: String) -> String { pick("Contagem iniciada: \(time)", "Countdown started: \(time)") }
+    static var sessionStopwatchStartedA11y: String { pick("Cronômetro iniciado", "Stopwatch started") }
+    static func sessionHalfwayA11y(_ time: String) -> String { pick("Metade: faltam \(time)", "Halfway: \(time) left") }
+    static var sessionTenSecondsLeftA11y: String { pick("Faltam 10 segundos", "10 seconds left") }
     static var summaryPageLabel: String { pick("Resumo · última página", "Summary · last page") }
     static var summaryTitlePending: String { pick("Resumo do treino", "Workout summary") }
     static func summaryPendingBody(_ exercise: String) -> String { pick("Falta \(exercise). Volte para terminar ou salve assim.", "\(exercise) is left. Go back to finish or save as is.") }
