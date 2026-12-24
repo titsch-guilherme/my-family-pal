@@ -52,6 +52,18 @@ describe('management of the weekly menu of a family', () => {
     });
   });
 
+  it('[RF-BKO-API-003] C02 Trocar uma refeição: names the right meal when the menu was approved before the shopping list existed', async () => {
+    const { h, menuId, swap } = await withMenu();
+    await h.ok(PEOPLE.marina, 'ApproveWeeklyMenu', { familyId: FAMILY, menuId });
+    // Without a list, the command reads the week's menus again to start one.
+    const lists = [...h.store.records.keys()].filter((key) => key.startsWith(`${FAMILY}#shopping#`));
+    expect(lists).toHaveLength(1);
+    for (const key of lists) h.store.records.delete(key);
+    const { effect } = await h.confirm('bia', 'AdminUpdateMenuMeal', swap);
+    expect(effect).toContain(`No jantar de 09/12/2026, sai "Frango ao curry" e entra "${SOPA}".`);
+    expect(h.trail.records.at(-1)?.changes).toEqual([{ field: 'meal', after: `jantar de ${WEDNESDAY}` }, { field: 'recipe', before: 'Frango ao curry', after: SOPA }]);
+  });
+
   it('[RF-BKO-API-003] C02 Trocar uma refeição: the use case warns of an incompatible swap, without saying whose restriction', async () => {
     const { h, ids, swap } = await withMenu();
     await h.ok(PEOPLE.marina, 'SetDietaryRestrictions', { familyId: FAMILY, memberId: MEMBERS.marina, restrictions: ['lactose-intolerance'] });
