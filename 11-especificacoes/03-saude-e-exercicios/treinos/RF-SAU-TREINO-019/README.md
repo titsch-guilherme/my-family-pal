@@ -34,4 +34,4 @@ Requisito: [RF-SAU-TREINO-019](../../../../01-requisitos-funcionais/03-saude-e-e
 
 ## Design
 
-Sem tela.
+[Dependente](../../../../05-design/telas/3-aprovado/identidade-e-familia/Dependente/README.md), [Preferencias](../../../../05-design/telas/3-aprovado/identidade-e-familia/Preferencias/README.md) · componentes do design system: Avatar, Badge, Button, Card, Checkbox, Field, IconButton, ListItem, NavigationRail, SegmentedControl, Sheet, Snackbar, TopBar
