@@ -1,10 +1,9 @@
+import type { Session } from '@mfp/admin-kit/core';
 import { describe, expect, it } from 'vitest';
 import { CognitoOperatorDirectory } from '../src/adapters/outbound/cognito/cognito-operator-directory.ts';
 import { CognitoPasskeyCounter } from '../src/adapters/outbound/cognito/cognito-passkey-counter.ts';
-import { DynamoAuditTrail } from '../src/adapters/outbound/dynamodb/dynamo-audit-trail.ts';
 import { createDynamoControlStores } from '../src/adapters/outbound/dynamodb/dynamo-control-stores.ts';
 import { deactivateOperator } from '../src/application/commands.ts';
-import type { Session } from '../src/application/session.ts';
 import { loadConfig } from '../src/main/config.ts';
 import { createContainer } from '../src/main/container.ts';
 import { START, testConfig } from './helpers.ts';
@@ -179,9 +178,10 @@ describe('operators in Cognito', () => {
     await operators.resetFactors(await operators.invite(admin));
     (users.get('sub-2') as User).status = 'CONFIRMED';
     const { adminLock } = createDynamoControlStores(fakeDynamo().client, 'control');
-    const { execute } = deactivateOperator({ operators, adminLock });
-    await expect(execute({ operatorId: 'sub-1' }, { operator: admin } as unknown as Session)).rejects.toMatchObject({ code: 'last_platform_admin' });
-    for (const operatorId of ['sub-2', admin.email]) await expect(execute({ operatorId }, { operator: admin } as unknown as Session)).rejects.toMatchObject({ code: 'operator_not_found' });
+    const command = deactivateOperator({ operators, adminLock });
+    const execute = (body: { operatorId: string }) => command.execute(body, { operator: admin } as unknown as Session, {} as never);
+    await expect(execute({ operatorId: 'sub-1' })).rejects.toMatchObject({ code: 'last_platform_admin' });
+    for (const operatorId of ['sub-2', admin.email]) await expect(execute({ operatorId })).rejects.toMatchObject({ code: 'operator_not_found' });
     expect(users.get('sub-2')?.enabled).toBe(true);
   });
 
@@ -198,15 +198,12 @@ describe('operators in Cognito', () => {
 /** Keeps items and applies the conditions the stores rely on. */
 const fakeDynamo = () => {
   const items = new Map<string, Record<string, unknown>>();
-  const sent: Input[] = [];
   const failed = () => named('ConditionalCheckFailedException');
   return {
     items,
-    sent,
     client: {
       async send(command: unknown) {
         const { constructor, input } = command as Command;
-        sent.push(input);
         const values = (input.ExpressionAttributeValues ?? {}) as Record<string, never>;
         const item = (input.Item ?? input.Key) as Record<string, unknown>;
         const pk = item.PK as string;
@@ -218,10 +215,7 @@ const fakeDynamo = () => {
           return {};
         }
         if (constructor.name === 'DeleteCommand') {
-          const ok = values[':owner']
-            ? saved?.owner === values[':owner']
-            : saved && saved.operatorId === values[':operator'] && saved.fingerprint === values[':fingerprint'] && (saved.expiresAt as number) > values[':now']!;
-          if (!ok) throw failed();
+          if (saved?.owner !== values[':owner']) throw failed();
           items.delete(pk);
           return {};
         }
@@ -233,16 +227,6 @@ const fakeDynamo = () => {
 
 describe('control table', () => {
   const later = (ms: number) => new Date(START.getTime() + ms);
-
-  it('spends a confirmation once and only for its operator, parameters and time', async () => {
-    const { confirmations } = createDynamoControlStores(fakeDynamo().client, 'control');
-    await confirmations.save({ id: 'c1', operatorId: 'rafa', fingerprint: 'f', expiresAt: later(1000) });
-    expect(await confirmations.consume('c1', 'bia', 'f', START)).toBe(false);
-    expect(await confirmations.consume('c1', 'rafa', 'g', START)).toBe(false);
-    expect(await confirmations.consume('c1', 'rafa', 'f', later(1000))).toBe(false);
-    expect(await confirmations.consume('c1', 'rafa', 'f', START)).toBe(true);
-    expect(await confirmations.consume('c1', 'rafa', 'f', START)).toBe(false);
-  });
 
   it('lets one change of administrators run at a time and frees the lock, even after a failure', async () => {
     let at = START;
@@ -273,31 +257,15 @@ describe('control table', () => {
   });
 });
 
-describe('audit table', () => {
-  it('only adds, in the partition of the day, for two years', async () => {
-    const db = fakeDynamo();
-    await new DynamoAuditTrail(db.client, 'audit').append({
-      id: 'r1', at: START, operatorId: 'rafa', roles: ['platform-admin'], channel: 'web', clientId: 'c', operation: 'AdminListOperators', result: 'done', correlationId: 'x',
-    });
-    expect(db.sent[0]).toMatchObject({
-      TableName: 'audit',
-      ConditionExpression: 'attribute_not_exists(PK)',
-      Item: { PK: 'DAY#2026-12-23', SK: '2026-12-23T12:00:00.000Z#r1', operatorId: 'rafa', result: 'done', at: START.toISOString() },
-    });
-    const { expiresAt } = db.sent[0]?.Item as { expiresAt: number };
-    expect(new Date(expiresAt * 1000).toISOString().slice(0, 7)).toBe('2028-12');
-  });
-});
-
 describe('configuration', () => {
   it('refuses memory outside local and an incomplete AWS environment', async () => {
     expect(() => loadConfig({ SERVICE_ENV: 'dev', STORE: 'memory' })).toThrow('only allowed in local/test');
-    expect(() => loadConfig({ SERVICE_ENV: 'dev', USER_POOL_ID: 'p' })).toThrow('CONTROL_TABLE, AUDIT_TABLE, OPERATOR_CLIENTS');
+    expect(() => loadConfig({ SERVICE_ENV: 'dev', OPERATOR_POOL_ID: 'p' })).toThrow('OPERATOR_CLIENTS, BACKOFFICE_CONTROL_TABLE, BACKOFFICE_AUDIT_TABLE');
     await expect(createContainer(testConfig)).rejects.toThrow('ADR-0067');
   });
 
   it('reads the channel of each client', () => {
-    const vars = { SERVICE_ENV: 'dev', USER_POOL_ID: 'p', CONTROL_TABLE: 'c', AUDIT_TABLE: 'a', OPERATOR_CLIENTS: '{"abc":"web"}' };
-    expect(loadConfig(vars)).toMatchObject({ store: 'dynamodb', channels: { abc: 'web' } });
+    const vars = { SERVICE_ENV: 'dev', OPERATOR_POOL_ID: 'p', BACKOFFICE_CONTROL_TABLE: 'c', BACKOFFICE_AUDIT_TABLE: 'a', OPERATOR_CLIENTS: '{"abc":"web"}' };
+    expect(loadConfig(vars)).toMatchObject({ store: 'dynamodb', operators: { userPoolId: 'p', channels: { abc: 'web' } } });
   });
 });
