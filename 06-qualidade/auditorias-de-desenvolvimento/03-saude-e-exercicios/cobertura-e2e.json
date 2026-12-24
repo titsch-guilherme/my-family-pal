@@ -1173,7 +1173,8 @@
       "cenario": "C02",
       "titulo": "Registrar em libras",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "13-carga-em-libras"
     },
     {
       "rf": "RF-SAU-EXECUCAO-015",
