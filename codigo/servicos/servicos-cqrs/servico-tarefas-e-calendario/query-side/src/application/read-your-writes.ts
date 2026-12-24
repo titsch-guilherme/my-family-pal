@@ -3,7 +3,7 @@ import type { DocKind } from '@mfp/servico-tarefas-e-calendario-shared';
 import { ProjectionBehindError, ValidationError } from '@mfp/service-kit/errors';
 import type { ReadModelRepository } from '../ports/read-model.ts';
 
-const KINDS: Readonly<Record<string, DocKind>> = { task: 'TASK', mark: 'MARK' };
+const KINDS: Readonly<Record<string, DocKind>> = { task: 'TASK', mark: 'MARK', template: 'TEMPLATE' };
 
 /** At most this many pairs in one read, as in the contract. */
 export const MAX_VERSION_PAIRS = 50;

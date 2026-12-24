@@ -33,7 +33,7 @@ const synth = (withBackoffice: boolean): { service: Template; management: Templa
   const operators = new BackofficeIdentityStack(app, 'operators', config, config.backoffice, { env });
   const tables = new BackofficeDataStack(app, 'tables', config, key, { env });
   const backoffice = new BackofficeStack(app, 'management', config, config.backoffice, {
-    env, key, userPool: operators.userPool, webClient: operators.webClient, mcpClients: operators.mcpClients, controlTable: tables.controlTable, auditTable: tables.auditTable, version: 'test',
+    env, key, userPool: operators.userPool, webClient: operators.webClient, mcpClients: operators.mcpClients, controlTable: tables.controlTable, auditTable: tables.auditTable, exportBucket: tables.exportBucket, version: 'test',
   });
   const service = new IdentidadeFamiliaStack(app, 'svc', config, {
     env, key, writeTable, readTable, bus, api, authorizer, version: 'test', alarms, flags, userPool,

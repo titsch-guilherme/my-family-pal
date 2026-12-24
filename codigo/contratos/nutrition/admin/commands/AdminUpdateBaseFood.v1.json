@@ -69,15 +69,29 @@
           "description": "1 a 80 caracteres, sem espaços nas pontas."
         },
         "brand": {
-          "type": "string",
-          "minLength": 1,
-          "maxLength": 60,
-          "pattern": "^\\S(.*\\S)?$",
-          "description": "1 a 60 caracteres, sem espaços nas pontas."
+          "oneOf": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 60,
+              "pattern": "^\\S(.*\\S)?$",
+              "description": "1 a 60 caracteres, sem espaços nas pontas."
+            },
+            {
+              "type": "null"
+            }
+          ]
         },
         "barcode": {
-          "type": "string",
-          "pattern": "^[0-9]{8,14}$"
+          "oneOf": [
+            {
+              "type": "string",
+              "pattern": "^[0-9]{8,14}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
         },
         "state": {
           "type": "string",

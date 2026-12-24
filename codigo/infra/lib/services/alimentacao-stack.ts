@@ -17,8 +17,8 @@ import type { Construct } from 'constructs';
 import type { EnvConfig } from '../../envs/_schema.ts';
 import { serviceDist } from '../paths.ts';
 import { SERVICE } from './alimentacao-data-stack.ts';
-import { eventSource, outboxRelay, projectorQueue, pseudonymSecretAccess, serviceAlarms, serviceFunctions, serviceRoutes } from './cqrs-service.ts';
-import { managementFunctions, type ManagementAccess } from './management-access.ts';
+import { eventSource, outboxRelay, projectorQueue, pseudonymSecretAccess, serviceAlarms, serviceFunctions, serviceRoutes, type ServiceFunctionFactory } from './cqrs-service.ts';
+import { grantManagement, managementFunctions, managementRoutes, managementVariables, type ManagementAccess, type ManagementFunctions } from './management-access.ts';
 import type { AlarmTarget } from '../observability/alarms.ts';
 
 export interface AlimentacaoStackProps extends StackProps {
@@ -38,6 +38,11 @@ export interface AlimentacaoStackProps extends StackProps {
 }
 
 const SLUG = 'nutrition';
+/** Served by the operators' functions of the base catalog; the families' functions keep the rest of the slug. */
+const BASE_CATALOG_OPERATIONS: NonNullable<ManagementFunctions['operations']> = {
+  commands: ['AdminUpdateBaseFood'],
+  queries: ['AdminGetBaseFood', 'AdminSearchBaseFoods'],
+};
 const SOURCE = eventSource(SERVICE);
 /** Identity events: the projector keeps the family directory the service authorizes on (DEC-070 item 5). */
 const IDENTITY_SOURCE = eventSource('identidade-familia');
@@ -145,6 +150,37 @@ export class AlimentacaoStack extends Stack {
     serviceRoutes({ api: props.api, authorizer: props.authorizer, slug: SLUG, command, query });
     // The data of a family, for the operators (RF-BKO-API-004, ADR-0061).
     // The same queries answer what a member has in this module (RF-BKO-VISAO-004).
-    if (props.management) managementFunctions(this, fn, props.management, { service: SERVICE, slug: SLUG, writeTable: props.writeTable, readTable: props.readTable, pseudonym });
+    if (props.management) {
+      managementFunctions(this, fn, props.management, { service: SERVICE, slug: SLUG, writeTable: props.writeTable, readTable: props.readTable, pseudonym });
+      this.baseCatalogManagement(props.management, props.writeTable, fn, pseudonym);
+    }
+  }
+
+  /** The operators' functions (RF-BKO-CATBASE-*, ADR-0061): apart from the families' ones, with only the base catalog in reach. */
+  private baseCatalogManagement(
+    management: ManagementAccess,
+    writeTable: dynamodb.ITableV2,
+    fn: ServiceFunctionFactory,
+    pseudonym: ReturnType<typeof pseudonymSecretAccess>,
+  ): void {
+    const variables = { ...managementVariables(this, management), ...pseudonym.variables };
+    const command = fn('ManagementCommand', serviceDist(SERVICE, 'command-side', 'management'), 'index.handler', { TABLE_NAME: writeTable.tableName, ...variables });
+    const query = fn('ManagementQuery', serviceDist(SERVICE, 'query-side', 'management'), 'index.handler', { TABLE_NAME: writeTable.tableName, WRITE_TABLE_NAME: writeTable.tableName, ...variables }, 20);
+    for (const [side, handler] of [['command', command], ['query', query]] as const) {
+      grantManagement(handler, side, management);
+      pseudonym.grantRead(handler);
+    }
+    // Operators sign in to another pool: whatever goes wrong here, no family's partition is in reach.
+    const allow = (handler: lambda.Function, actions: string[], partitions: string[]) =>
+      handler.addToRolePolicy(
+        new iam.PolicyStatement({
+          actions: actions.map((action) => `dynamodb:${action}`),
+          resources: [writeTable.tableArn],
+          conditions: { 'ForAllValues:StringLike': { 'dynamodb:LeadingKeys': partitions } },
+        }),
+      );
+    allow(command, ['GetItem', 'PutItem', 'DeleteItem'], ['CATALOG#*', 'IDEMP#*']);
+    allow(query, ['GetItem', 'BatchGetItem', 'Query'], ['CATALOG#*']);
+    managementRoutes(management, SLUG, { command, query, operations: BASE_CATALOG_OPERATIONS });
   }
 }

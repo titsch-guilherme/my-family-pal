@@ -130,10 +130,11 @@ describe('RF-ALI-ALIMENTO-020 Usar um produto de marca do Open Food Facts', () =
       send: async (cmd: { input: { Key?: { PK: string; SK: string }; TableName?: string; RequestItems?: Record<string, { Keys: { PK: string; SK: string }[] }> } }) => {
         const { Key, TableName, RequestItems } = cmd.input;
         if (Key) return { Item: rows[`${TableName}|${Key.PK}|${Key.SK}`] };
-        return { Responses: Object.fromEntries(Object.entries(RequestItems!).map(([t, { Keys }]) => [t, Keys.flatMap((k) => rows[`${t}|${k.PK}|${k.SK}`] ?? [])])) };
+        if (!RequestItems) return { Items: [] }; // no change made by the backoffice
+        return { Responses: Object.fromEntries(Object.entries(RequestItems).map(([t, { Keys }]) => [t, Keys.flatMap((k) => rows[`${t}|${k.PK}|${k.SK}`] ?? [])])) };
       },
     };
-    const index = { search: () => ({ ids: ['usda-9', 'off-00078000000024'], total: 2 }) };
+    const index = { search: () => ({ ids: ['usda-9', 'off-00078000000024'], total: 2 }), update: () => undefined };
     const catalog = new DynamoBaseCatalog(client as never, write, index, { brandedTable: brands });
     expect((await catalog.byBarcode('0078000000017'))?.foodId).toBe('usda-9');
     // Only in Open Food Facts, with or without the zeros in front.

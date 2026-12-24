@@ -72,7 +72,8 @@ export const dev: EnvConfig = {
     repository: 'titsch-guilherme/my-family-pal',
     workflow: 'ci-app-android.yml',
     label: 'mfp-ci',
-    max: 2,
+    // Each machine lives for one job, so more of them empty the queue sooner at the same cost per job.
+    max: 6,
     // 8 vCPUs and at least 16 GB, cheapest spot first (2026-12-24).
     instanceTypes: ['m6a.2xlarge', 'c7i.2xlarge', 'm7a.2xlarge', 'c7a.2xlarge'],
     tokenSecretName: 'mfp/dev/ci-runners/github-token',
