@@ -69,8 +69,6 @@ Implemente contra o **fake** do contrato (`adapters/outbound`) para não depende
 | UsoDoAssistente | expanded | NavigationRail | 1 | 4 colunas | — | o próprio |
 | UsoDoAssistente | large | rail expandido (gaveta) | 1 | 4 colunas | — | o próprio |
 
-- UsoDoAssistente: a medição é anterior ao protótipo atual (rode `auditoria_dev.py consistencia <modulo>` e gere a spec de novo).
-
 **Componentes do design system** (implemente ou reutilize antes da tela; cada um tem a própria spec):
 
 | Componente | Spec na plataforma | Etapa do design |
@@ -149,6 +147,10 @@ Variante no código: prop `variant`/`size` (mesmos nomes das classes `mfp-<bloco
 - **DEC-1200** (2026-12-24): (Faixa DEC-1200 a DEC-1219 da implementação do backoffice.) **O painel do backoffice em dev fica em `admin.dev.my-family-pal.com`, num app próprio do Amplify Hosting, até o CloudFront ser liberado.** É a mesma ponte da landing e do `web-app`, com a API de gestão na mesma origem (`/api`), CSP que só fala com o pool d…
 - **DEC-1440** (2026-12-24): **A tela Uso do assistente mostra tudo o que os requisitos aprovados pedem.** (Faixa DEC-1440 a DEC-1459 da frente de uso do assistente.) (1) Salvar tem dois passos: "Salvar" traz a prévia (famílias que perdem ou recuperam o assistente e a estimativa do custo; para um limite, os pedidos que pararam nele em 7 dias) e… _(vigente (rodada 05 r40))_
 - **DEC-1441** (2026-12-24): **Dois casos do uso do assistente ficam para os próximos PRs da frente.** `RF-BKO-USOIA-005` C01 (consumo na ficha da família) entra com o cartão do assistente na `FichaFamilia`, depois da tela da frente de busca e fichas. `RF-BKO-USOIA-002` C04 (a família não vê valor em dinheiro) é provado com o serviço de gestão…
+- **DEC-1442** (2026-12-24): **A aderência da tela Uso do assistente é medida sem as partes do protótipo que ainda não foram construídas.** Lotes, Trilha e as abas "Acesso ao MCP", "Pausas e alertas" e "Confirmações" ficam em `prototipo_ocultar` no roteiro de captura do módulo 05. Sem isso, 11 das 18 capturas ficam entre 89,4% e 94,8%. Cada sel…
+- **DEC-1461** (2026-12-24): **O `mcp-backoffice` não guarda estado: a prévia e a confirmação são as da API de gestão.** A API já cria, guarda e gasta o `confirmationId` em todos os canais (DEC-181), então a tabela `mcp-confirmations` do ADR-0062 §1 não é criada. O servidor decide só a etapa: sem `confirmationId`, a chamada vai sempre como prév…
+- **DEC-1462** (2026-12-24): **O primeiro PR do servidor MCP do backoffice entra com dois casos adiados.** `RF-BKO-MCP-004` C03 (irreversível pede a passkey) espera a página de aprovação por ação (DEC-1460), que é desta mesma frente; `RF-BKO-MCP-005` C03 (revelar dado sensível) espera o command da API em duas etapas (DIV-1460), da thread de bus…
+- **DEC-1463** (2026-12-24): **O escopo do token do MCP do backoffice é `<endereço do MCP>/use`, e não `admin-api/mcp`.** Precisa os itens 2 e 3 do ADR-0062 (a API de gestão passa a aceitar esse mesmo token), pelo mesmo motivo da DEC-947: os clientes do Claude mandam o endereço do MCP como destino, e o Cognito só grava o destino no token quando…
 
 **Sempre:** textos em recurso traduzível en-US e pt-BR ([internacionalização](../../../../05-design/design-system/internacionalizacao.md)), quatro tamanhos de tela com ActionDock na ação primária ([adaptatividade](../../../../05-design/design-system/adaptatividade.md)), temas claro e escuro, tokens de [plataformas.md](../../../../05-design/design-system/plataformas.md).
 
