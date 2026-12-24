@@ -35,6 +35,7 @@ export interface TokenClaims {
 export interface Session {
   readonly operator: Operator;
   readonly clientId: string;
+  readonly connectionId: string;
   readonly channel: Channel;
   readonly signedInAt: Date;
   readonly expiresAt: Date;
@@ -65,7 +66,7 @@ export const openSession =
     if (operator?.status !== 'active') throw new InactiveOperatorError(operator, channel);
     const connection = { id: claims.connectionId, operatorId: operator.operatorId, clientId: claims.clientId, channel, connectedAt: claims.authTime, lastUsedAt: clock.now() };
     if (!(await connections.use(connection))) throw new UnauthorizedError();
-    return { operator, clientId: claims.clientId, channel, signedInAt: claims.authTime, expiresAt, recentUntil: new Date(claims.authTime.getTime() + (channel === 'mcp' ? 0 : RECENT_SIGN_IN_MS)) };
+    return { operator, clientId: claims.clientId, connectionId: claims.connectionId, channel, signedInAt: claims.authTime, expiresAt, recentUntil: new Date(claims.authTime.getTime() + (channel === 'mcp' ? 0 : RECENT_SIGN_IN_MS)) };
   };
 
 export const assertRole = (session: Session, allowed: ReadonlyArray<OperatorRole>): void => {

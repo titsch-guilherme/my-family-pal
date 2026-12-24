@@ -178,7 +178,8 @@
               "client": "Claude Code",
               "kind": "mcp",
               "connectedAt": "2026-12-13T08:00:00-03:00",
-              "lastUsedAt": "2026-12-13T11:14:00-03:00"
+              "lastUsedAt": "2026-12-13T11:14:00-03:00",
+              "current": false
             },
             {
               "connectionId": "con_2",
@@ -187,7 +188,8 @@
               "client": "Claude Code",
               "kind": "mcp",
               "connectedAt": "2026-12-13T08:00:00-03:00",
-              "lastUsedAt": "2026-12-13T11:14:00-03:00"
+              "lastUsedAt": "2026-12-13T11:14:00-03:00",
+              "current": false
             },
             {
               "connectionId": "con_3",
@@ -196,7 +198,8 @@
               "client": "Script de importação",
               "kind": "api",
               "connectedAt": "2026-12-13T08:00:00-03:00",
-              "lastUsedAt": "2026-12-13T11:14:00-03:00"
+              "lastUsedAt": "2026-12-13T11:14:00-03:00",
+              "current": false
             }
           ],
           "nextCursor": null,

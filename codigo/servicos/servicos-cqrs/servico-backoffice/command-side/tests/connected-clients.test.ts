@@ -28,8 +28,8 @@ describe('connected clients (RF-BKO-MCP-007)', () => {
     const now = new Date(START.getTime() + 10 * MINUTE).toISOString();
     const bia = { operatorId: 'bia', operatorName: 'Bia', device: null, connectedAt: START.toISOString(), lastUsedAt: now };
     expect(items).toEqual([
-      { ...bia, connectionId: 'bia-claude', client: 'Claude Code', kind: 'mcp' },
-      { ...bia, connectionId: 'bia-web', client: 'Painel', kind: 'frontend' },
+      { ...bia, connectionId: 'bia-claude', client: 'Claude Code', kind: 'mcp', current: false },
+      { ...bia, connectionId: 'bia-web', client: 'Painel', kind: 'frontend', current: true },
     ]);
     expect(registeredClients).toEqual([{ client: 'Claude Code', kind: 'mcp', redirect: 'http://localhost:8765/callback' }]);
     expect(nextCursor).toBeNull();

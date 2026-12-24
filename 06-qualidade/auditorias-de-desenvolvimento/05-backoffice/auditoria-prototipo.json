@@ -1,7 +1,7 @@
 {
   "modulo": "05-backoffice",
-  "sha": "739de6ba",
-  "gerado_em": "2026-12-24T11:35:21",
+  "sha": "9a95de68",
+  "gerado_em": "2026-12-24T11:55:12",
   "tamanhos": [
     "compact",
     "medium",
@@ -252,12 +252,34 @@
         "fora": 0
       },
       "bloqueios": 0
+    },
+    "MinhaConta": {
+      "prototipo": "05-design/telas/2-em-revisao/backoffice/MinhaConta/MinhaConta.dc.html",
+      "etapa": "2-em-revisao",
+      "hash": "bde086c0884701f5",
+      "estados": [
+        "lista",
+        "soEste",
+        "desconectar",
+        "desconectado",
+        "sairDeTodos"
+      ],
+      "renderizacoes": 20,
+      "achados": [],
+      "aceitos": [],
+      "textos_fora": [],
+      "textos": {
+        "catalogo": 41,
+        "dado": 3,
+        "fora": 0
+      },
+      "bloqueios": 0
     }
   },
   "resumo": {
-    "telas": 9,
-    "estados": 91,
-    "renderizacoes": 364,
+    "telas": 10,
+    "estados": 96,
+    "renderizacoes": 384,
     "bloqueios": 0,
     "aceitos": 0,
     "por_checagem": {
@@ -268,8 +290,8 @@
       "estado": 0
     },
     "textos": {
-      "catalogo": 856,
-      "dado": 63,
+      "catalogo": 897,
+      "dado": 66,
       "fora": 0
     }
   }

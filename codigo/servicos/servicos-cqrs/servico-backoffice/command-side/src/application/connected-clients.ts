@@ -67,6 +67,7 @@ export const listConnectedClients =
         device: null,
         connectedAt: connection.connectedAt.toISOString(),
         lastUsedAt: connection.lastUsedAt.toISOString(),
+        current: connection.id === session.connectionId,
       })),
       registeredClients: Object.values(deps.clients).map(({ name, redirect }) => ({ client: name, kind: 'mcp' as const, redirect })),
       nextCursor: last && matching.length > PAGE_SIZE ? Buffer.from(positionOf(last), 'utf8').toString('base64url') : null,
