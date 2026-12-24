@@ -30,7 +30,7 @@ Schemas executáveis (JSON Schema 2020-12): [`codigo/contratos/nutrition/`](../.
 
 | ID | Quem pode | Entrada principal | Eventos | Ferramenta do assistente | Confirmação | Requisitos |
 |---|---|---|---|---|---|---|
-| `CMD-GenerateWeeklyMenu` | adulto da família | `weekStart`, `replaceExisting`, `options` | `EVT-WeeklyMenuGenerated` | `generate_weekly_menu` | condicional | RF-ALI-CARDAPIO-002, RF-ALI-CARDAPIO-006, RF-ALI-CARDAPIO-009, RF-ALI-RESTRICAO-004, RF-ALI-ALIMENTO-019 |
+| `CMD-GenerateWeeklyMenu` | adulto da família | `weekStart`, `replaceExisting`, `options`, `locale` (opcional; o alimento do catálogo base entra com o nome no idioma do app, DEC-1565) | `EVT-WeeklyMenuGenerated` | `generate_weekly_menu` | condicional | RF-ALI-CARDAPIO-002, RF-ALI-CARDAPIO-006, RF-ALI-CARDAPIO-009, RF-ALI-RESTRICAO-004, RF-ALI-ALIMENTO-019 |
 | `CMD-UpdateMenuMeal` | adulto da família | `menuId`, `date`, `meal`, `recipeId`, `servings`, `leftoverOf` | `EVT-WeeklyMenuUpdated` | `update_menu_meal` | condicional | RF-ALI-CARDAPIO-004, RF-ALI-CARDAPIO-010 |
 | `CMD-DuplicateMeal` | adulto da família | `menuId`, `from`, `to` | `EVT-WeeklyMenuUpdated` | `duplicate_meal` | condicional | RF-ALI-CARDAPIO-010 |
 | `CMD-DuplicateWeeklyMenu` | adulto da família | `sourceWeekStart`, `targetWeekStart`, `replaceExisting` | `EVT-WeeklyMenuGenerated` | `duplicate_weekly_menu` | condicional | RF-ALI-CARDAPIO-012 |
@@ -81,7 +81,7 @@ Schemas executáveis (JSON Schema 2020-12): [`codigo/contratos/nutrition/`](../.
 | `QRY-GetMemberMacroTargets` | self; outro adulto da família; guardian (dependente); dependent com conta (a própria) | Meta do membro (gramas, calorias, % e origem), aviso de meta sugerida antiga e, se pedido, o histórico de versões. | `get_member_macro_targets` | RF-ALI-MACRO-003, RF-ALI-MACRO-007, RF-ALI-MACRO-008, RF-ALI-MACRO-012 |
 | `QRY-CalculateSuggestedMacroTargets` | self; outro adulto da família; nunca para dependente | Calcula a meta sugerida de um adulto (Mifflin-St Jeor × atividade, ajuste pelo ritmo, piso por sexo) e mostra a conta; não grava nada. | `calculate_suggested_macro_targets` | RF-ALI-MACRO-010, RF-ALI-MACRO-012 |
 | `QRY-GetFoodDiary` | self; outro adulto da família (sem delegação); guardian (dependente); dependent com conta (o próprio) | Diário do membro num dia: registros por refeição, totais, restante, macros, faixas por refeição com situação e nutrientes (parciais marcados). | `get_food_diary` | RF-ALI-DIARIO-001, RF-ALI-DIARIO-002, RF-ALI-DIARIO-011, RF-ALI-DIARIO-012, RF-ALI-DIARIO-013, RF-ALI-DIARIO-014, RF-ALI-DIARIO-016, RF-ALI-ALIMENTO-019 |
-| `QRY-ListRecentAndFavoriteItems` | self; outro adulto da família (sem delegação); guardian (dependente); dependent com conta (o próprio) | Recentes (até 20, últimos 30 dias, com a última quantidade) e favoritos do membro, para a busca do diário. | não exposto | RF-ALI-DIARIO-009, RF-ALI-DIARIO-017 |
+| `QRY-ListRecentAndFavoriteItems` | self; outro adulto da família (sem delegação); guardian (dependente); dependent com conta (o próprio) | Recentes do membro (até 20, últimos 30 dias, com a última quantidade) e favoritos da família, para a busca do diário. | não exposto | RF-ALI-DIARIO-009, RF-ALI-DIARIO-017 |
 | `QRY-GetDietaryRestrictions` | self; outro adulto da família; guardian (dependente); dependent com conta (as próprias) | Dieta e alergias do membro, com o que cada uma exclui. | `get_dietary_restrictions` | RF-ALI-RESTRICAO-001, RF-ALI-RESTRICAO-002, RF-ALI-RESTRICAO-003, RF-ALI-RESTRICAO-005 |
 | `QRY-GetShoppingList` | qualquer membro da família com conta, inclusive o dependente | Lista de compras da família: o que falta comprar, na ordem da família, e os comprados dos últimos 30 dias, do marcado por último ao mais antigo. | `get_shopping_list` | RF-ALI-COMPRAS-001, RF-ALI-COMPRAS-002, RF-ALI-COMPRAS-003, RF-ALI-COMPRAS-004, RF-ALI-COMPRAS-005, RF-ALI-COMPRAS-006, RF-ALI-COMPRAS-007 |
 
@@ -114,7 +114,7 @@ Schemas executáveis (JSON Schema 2020-12): [`codigo/contratos/nutrition/`](../.
 
 | Evento | Origem | Efeito |
 |---|---|---|
-| `EVT-MemberJoined`, `EVT-MemberRemoved`, `EVT-MemberLeft` | `servico-identidade-familia` | Projeção de membros (porções do cardápio, seletor do diário); saída apaga diário, metas, favoritos e restrições do membro |
+| `EVT-MemberJoined`, `EVT-MemberRemoved`, `EVT-MemberLeft` | `servico-identidade-familia` | Projeção de membros (porções do cardápio, seletor do diário); saída apaga diário, metas e restrições do membro; os favoritos são da família e ficam |
 | `EVT-FamilyDeleted`, `EVT-UserAccountDeleted` | `servico-identidade-familia` | Exclusão dos dados da família ou do membro |
 | `EVT-DependentConvertedToAdult` | `servico-identidade-familia` | O responsável perde o acesso ao diário, metas e restrições do membro |
 | `EVT-HealthProfileUpdated`, `EVT-ProgressRecorded`, `EVT-ProgressEntryUpdated`, `EVT-ProgressEntryDeleted`, `EVT-GoalCreated`, `EVT-GoalUpdated`, `EVT-GoalDeleted` | `servico-saude` | Cópia mínima por membro adulto (perfil, últimos pesos e objetivo de peso ativo) para a meta sugerida e o aviso de meta antiga (`RN-ALI-MACRO-014` a `-016`, DEC-744); apagada quando o membro sai ou a família é excluída |

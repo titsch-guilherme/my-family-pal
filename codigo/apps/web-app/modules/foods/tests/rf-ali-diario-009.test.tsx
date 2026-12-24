@@ -31,13 +31,14 @@ describe('RF-ALI-DIARIO-009 Favoritos e recentes', () => {
     expect(banana).toContain('1 média');
   });
 
-  it('[RF-ALI-DIARIO-009] C03 Favoritos são de cada membro', async () => {
+  it('[RF-ALI-DIARIO-009] C03 Favoritos são da família', async () => {
     await renderFoods('/diary/add?member=marina');
     // The lists load once for both tabs: wait for Recentes, then open Favoritos (no group title there, as in the prototype).
     await screen.findByText('Recentes', { selector: '.mfp-nutri-group' });
     fireEvent.click(screen.getByRole('tab', { name: 'Favoritos' }));
     await waitFor(() => expect(screen.getByRole('tab', { name: 'Favoritos' }).getAttribute('aria-selected')).toBe('true'));
     expect(screen.queryByText('Recentes', { selector: '.mfp-nutri-group' })).toBeNull();
-    expect(names()).not.toContain('Pão italiano');
+    // Guilherme marcou o pão italiano; ele aparece também no diário da Marina.
+    expect(names()).toContain('Pão italiano');
   });
 });
