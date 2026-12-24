@@ -1017,9 +1017,9 @@ a.mfp-card:active, button.mfp-card:active, .mfp-card--interactive:active { backg
 }
 .mfp-snackbar__action:hover { background: color-mix(in srgb, var(--mfp-text-inverse) 10%, transparent); }
 .mfp-snackbar__close { color: var(--mfp-text-inverse); }
-.mfp-snackbar-host { position: fixed; left: var(--mfp-space-4); right: var(--mfp-space-4); bottom: calc(var(--mfp-size-tabbar) + var(--mfp-space-6)); display: flex; justify-content: center; z-index: 40; pointer-events: none; }
+.mfp-snackbar-host { position: fixed; left: var(--mfp-space-4); right: var(--mfp-space-4); bottom: calc(var(--mfp-size-tabbar) + var(--mfp-space-8)); display: flex; justify-content: center; z-index: 40; pointer-events: none; }
 .mfp-snackbar-host > * { pointer-events: auto; }
-@media (min-width: 840px) { .mfp-snackbar-host { justify-content: flex-start; left: calc(var(--mfp-size-nav-rail) + var(--mfp-space-6)); bottom: var(--mfp-space-6); } }
+.mfp-snackbar-host--no-tabbar { bottom: var(--mfp-space-6); }
 
 /* ---------------------------------------------------------------- Assistente: ChatBubble, ConfirmCard, Composer */
 

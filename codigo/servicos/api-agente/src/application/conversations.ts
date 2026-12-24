@@ -35,7 +35,7 @@ export const createConversationHandlers = ({ conversations, clock }: Conversatio
     const found = await conversations.find(caller.userId, params.conversationId, MAX_MESSAGES);
     const now = clock.now();
     if (!found || !isRetained(found.updatedAt, now)) throw new NotFoundError('Conversation not found.', 'conversation-not-found');
-    return { conversationId: found.conversationId, title: found.title, messages: closeAbandoned(currentCards(found, now), now) };
+    return { conversationId: found.conversationId, title: found.title, messages: closeAbandoned(currentCards(found, now), now).map(({ filtered: _internal, ...message }) => message) };
   },
 
   /** CMD-StopResponse (RN-IA-CONVERSA-014): stopping an answer that already ended is fine. */

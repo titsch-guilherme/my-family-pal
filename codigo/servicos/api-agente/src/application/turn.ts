@@ -38,7 +38,7 @@ export interface TurnDeps {
 }
 
 export interface TurnResult {
-  readonly outcome: { readonly state: 'complete'; readonly drafts?: readonly ActionDraft[] } | { readonly state: 'interrupted' } | { readonly state: 'failed'; readonly notice: NoticePart };
+  readonly outcome: { readonly state: 'complete'; readonly drafts?: readonly ActionDraft[] } | { readonly state: 'interrupted' } | { readonly state: 'failed'; readonly notice: NoticePart; readonly filtered?: true };
   readonly parts: readonly MessagePart[];
   /** What was changed without confirmation. */
   readonly cards: readonly MessagePart[];
@@ -329,8 +329,9 @@ export const runTurn = async (deps: TurnDeps, input: TurnInput): Promise<TurnRes
       } else if (answer.stop === 'max_tokens') {
         throw cut('outputTokensPerCall');
       } else {
-        log.record('turn.failed', { reason: answer.stop === 'filtered' ? 'filtered' : 'no_answer' });
-        throw failed(NOTICES.failed);
+        const isFiltered = answer.stop === 'filtered';
+        log.record('turn.failed', { reason: isFiltered ? 'filtered' : 'no_answer' });
+        throw isFiltered ? new TurnEnd({ state: 'failed', notice: NOTICES.failed, filtered: true }) : failed(NOTICES.failed);
       }
     }
   };

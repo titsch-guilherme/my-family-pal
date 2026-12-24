@@ -47,10 +47,18 @@ export const dev: EnvConfig = {
   preview: { inPipeline: true, webApp: true },
   // Module 02 entered main without its G0 (DEC-330); shown in dev, even partial, so Recipes can be validated (DEC-336).
   // Prod keeps it hidden until each capability passes its own G0.
-  // The api-agente has no model in dev yet, so the Assistant would only say that it is unavailable. Remove the id once it
-  // answers.
+  // The model of the assistant has not answered in dev yet (07-devops/operacao §3.3), and until then the Assistant would only
+  // say that it is unavailable. Remove the id once it answers.
   webApp: { hiddenModules: ['assistant'] },
-  assistant: { throttle: { rate: 5, burst: 10 } },
+  assistant: {
+    throttle: { rate: 5, burst: 10 },
+    // The cheapest Claude of today. Its reasoning would come out of the 1,000 tokens of an answer.
+    model: {
+      id: 'us.anthropic.claude-haiku-5-5',
+      prices: { input: 0.11, output: 0.55, cacheRead: 0.011, cacheWrite: 0.1375 },
+      fields: { thinking: { type: 'disabled' } },
+    },
+  },
   data: { retainOnDelete: false, pointInTimeRecovery: false, deletionProtection: false },
   observability: {
     logRetentionDays: 14,
