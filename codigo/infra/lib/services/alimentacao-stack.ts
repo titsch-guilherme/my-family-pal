@@ -38,8 +38,8 @@ export interface AlimentacaoStackProps extends StackProps {
 const SLUG = 'nutrition';
 /** Served by the operators' functions of the base catalog; the families' functions keep the rest of the slug. */
 const BASE_CATALOG_OPERATIONS: NonNullable<ManagementFunctions['operations']> = {
-  commands: ['AdminUpdateBaseFood'],
-  queries: ['AdminGetBaseFood', 'AdminSearchBaseFoods'],
+  commands: ['AdminApplyCatalogBatch', 'AdminCreateCatalogBatchUpload', 'AdminSubmitCatalogBatch', 'AdminUndoCatalogBatch', 'AdminUpdateBaseFood'],
+  queries: ['AdminGetBaseFood', 'AdminGetCatalogBatch', 'AdminListCatalogBatches', 'AdminSearchBaseFoods'],
 };
 const SOURCE = eventSource(SERVICE);
 /** Identity events: the projector keeps the family directory the service authorizes on (DEC-070 item 5). */
