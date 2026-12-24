@@ -20,6 +20,8 @@ class AndroidLibraryConventionPlugin : Plugin<Project> {
             testOptions.unitTests.isReturnDefaultValues = true
         }
 
+        declareRepositoryTestInputs()
+
         dependencies {
             add("implementation", libs.lib("kotlinx-coroutines-core"))
             add("testImplementation", libs.lib("junit"))
