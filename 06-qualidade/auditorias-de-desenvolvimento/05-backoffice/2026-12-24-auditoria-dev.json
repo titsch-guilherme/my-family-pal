@@ -1,8 +1,8 @@
 {
   "modulo": "05-backoffice",
   "titulo": "05-backoffice",
-  "gerado_em": "2026-12-24T11:47:48",
-  "sha": "a7d74a89d",
+  "gerado_em": "2026-12-24T12:56:35",
+  "sha": "e095d549f",
   "rfs": [
     {
       "id": "RF-BKO-ACESSO-001",
@@ -8423,15 +8423,6 @@
               "onde": "Local (Vitest)",
               "execucao": "E1",
               "resultado": "passou"
-            },
-            {
-              "criterio": "C01 Ficha da família",
-              "componente": "id-fam",
-              "nivel": "mockado",
-              "teste": "`codigo/servicos/servicos-cqrs/servico-identidade-familia/query-side/tests/rf-bko-api-002.test.ts`",
-              "onde": "Local (Vitest)",
-              "execucao": "E1",
-              "resultado": "passou"
             }
           ],
           "sem_linha": [
@@ -8459,15 +8450,6 @@
               "criterio": "C02 Motivo obrigatório",
               "componente": "id-fam",
               "nivel": "unitário",
-              "teste": "`codigo/servicos/servicos-cqrs/servico-identidade-familia/query-side/tests/rf-bko-api-002.test.ts`",
-              "onde": "Local (Vitest)",
-              "execucao": "E1",
-              "resultado": "passou"
-            },
-            {
-              "criterio": "C02 Motivo obrigatório",
-              "componente": "id-fam",
-              "nivel": "mockado",
               "teste": "`codigo/servicos/servicos-cqrs/servico-identidade-familia/query-side/tests/rf-bko-api-002.test.ts`",
               "onde": "Local (Vitest)",
               "execucao": "E1",
@@ -8568,7 +8550,7 @@
           "chave": "criterios",
           "rotulo": "Critérios de aceite com teste passando (todas as plataformas)",
           "status": "aviso",
-          "detalhe": "6/22 linhas critério × componente; sem linha no registro: C01 × servico-alimentacao, C01 × servico-saude, C01 × Backoffice, C02 × servico-alimentacao, C02 × servico-saude, C02 × Backoffice… (`auditoria_dev.py ligar`)"
+          "detalhe": "4/20 linhas critério × componente; sem linha no registro: C01 × servico-alimentacao, C01 × servico-saude, C01 × Backoffice, C02 × servico-alimentacao, C02 × servico-saude, C02 × Backoffice… (`auditoria_dev.py ligar`)"
         },
         {
           "chave": "status_teste",
@@ -8604,7 +8586,7 @@
           "chave": "casos",
           "rotulo": "Cada caso de teste com teste na camada declarada (unitário, mockado, screenshot, E2E)",
           "status": "aviso",
-          "detalhe": "3/10 caso × componente com teste na camada; faltam: C01 Mockado × ali, C01 Mockado × sau, C02 Mockado × ali, C02 Mockado × sau, C03 Unitário × ali, C03 Mockado × ali, C04 Mockado × ali"
+          "detalhe": "2/10 caso × componente com teste na camada; faltam: C01 Mockado × ali, C01 Mockado × sau, C02 Mockado × id-fam, C02 Mockado × ali, C02 Mockado × sau, C03 Unitário × ali, C03 Mockado × ali, C04 Mockado × ali"
         }
       ],
       "sem_linha": [
@@ -8690,6 +8672,14 @@
         {
           "caso": "C02",
           "camada": "mockado",
+          "abrev": "id-fam",
+          "componente": "servico-identidade-familia",
+          "titulo": "Motivo obrigatório",
+          "motivo": ""
+        },
+        {
+          "caso": "C02",
+          "camada": "mockado",
           "abrev": "ali",
           "componente": "servico-alimentacao",
           "titulo": "Motivo obrigatório",
@@ -8762,7 +8752,7 @@
             "mockado": [
               [
                 "id-fam",
-                true
+                false
               ],
               [
                 "ali",
@@ -18648,7 +18638,7 @@
           "sha": "94ea1335a",
           "onde": "Local (Vitest)",
           "resultado": "passou",
-          "evidencia": "PR do serviço da busca e das fichas; anexos em `06-qualidade/auditorias-de-desenvolvimento/05-backoffice/_local/`; anexos em `06-qualidade/auditorias-de-desenvolvimento/05-backoffice/_local/`"
+          "evidencia": "PR do serviço da busca e das fichas; anexos em `06-qualidade/auditorias-de-desenvolvimento/05-backoffice/_local/`"
         },
         {
           "id": "E2",
@@ -19383,7 +19373,7 @@
           "sha": "94ea1335a",
           "onde": "Local (Vitest)",
           "resultado": "passou",
-          "evidencia": "PR do serviço da busca e das fichas; anexos em `06-qualidade/auditorias-de-desenvolvimento/05-backoffice/_local/`; anexos em `06-qualidade/auditorias-de-desenvolvimento/05-backoffice/_local/`"
+          "evidencia": "PR do serviço da busca e das fichas; anexos em `06-qualidade/auditorias-de-desenvolvimento/05-backoffice/_local/`"
         },
         {
           "id": "E2",
@@ -19862,7 +19852,7 @@
           "sha": "94ea1335a",
           "onde": "Local (Vitest)",
           "resultado": "passou",
-          "evidencia": "PR do serviço da busca e das fichas; anexos em `06-qualidade/auditorias-de-desenvolvimento/05-backoffice/_local/`; anexos em `06-qualidade/auditorias-de-desenvolvimento/05-backoffice/_local/`"
+          "evidencia": "PR do serviço da busca e das fichas; anexos em `06-qualidade/auditorias-de-desenvolvimento/05-backoffice/_local/`"
         },
         {
           "id": "E2",
@@ -23171,7 +23161,7 @@
       "id": "05/api-de-gestao",
       "completos": 0,
       "total": 9,
-      "faltam": 177
+      "faltam": 179
     },
     {
       "id": "05/gestao-de-catalogo-base",
@@ -23189,7 +23179,7 @@
       "id": "05/trilha-de-auditoria",
       "completos": 0,
       "total": 3,
-      "faltam": 79
+      "faltam": 80
     },
     {
       "id": "05/uso-do-assistente",
@@ -23201,7 +23191,7 @@
       "id": "05/visao-do-usuario-e-da-familia",
       "completos": 0,
       "total": 6,
-      "faltam": 204
+      "faltam": 205
     }
   ]
 }
