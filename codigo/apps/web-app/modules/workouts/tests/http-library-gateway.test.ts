@@ -47,6 +47,7 @@ const everyAnswer = {
   CreateCustomExercise: accepted('x-1'),
   UpdateCustomExercise: accepted('x-1'),
   DeleteCustomExercise: accepted('x-1'),
+  GetTrainingDefaults: { sets: 3, reps: 12, durationSeconds: 60, restSeconds: 90 },
   CreateWorkout: accepted('w-9'),
   UpdateWorkout: accepted('w-9'),
   DeleteWorkout: accepted('w-9'),
@@ -88,6 +89,7 @@ describe('HTTP library gateway follows the health contract', () => {
     const gateway = createHttpLibraryGateway(http, createHttpHousehold(http));
     await gateway.getWorkoutPlan('m-1');
     await gateway.listWorkouts('m-1');
+    await gateway.getTrainingDefaults('m-1');
     await gateway.deleteWorkout('w-9');
     expectTimeZoneOnHealthCalls(calls, deviceTimeZone());
   });

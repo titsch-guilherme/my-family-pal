@@ -3,7 +3,7 @@ id: CODIGO
 status: rascunho
 deriva_de: [ADR-0030, ADR-0031, ADR-0032, ADR-0033, ADR-0034, 03-arquitetura/01-sistema/09-modulos-e-camadas]
 afeta: [codigo]
-atualizado: 2026-12-07
+atualizado: 2026-12-24
 ---
 
 # codigo
@@ -53,7 +53,7 @@ codigo/
 |---|---|---|
 | JS/TS (web, serviços, contratos, pacotes) | `codigo/`, Node 26.14.0 + pnpm 12.26.0 | `pnpm install` · `pnpm -r typecheck` · `pnpm -r test` · `pnpm -r lint` (checagens de arquitetura) · `pnpm -r build` |
 | Um pacote | `codigo/` | `pnpm --filter <nome-do-pacote> <script>` (ex.: `pnpm --filter @mfp/web-app-shell dev`) |
-| Android | `codigo/apps/app-android` | `./gradlew assembleDevDebug testDevDebugUnitTest verifyArchitecture` |
+| Android | `codigo/apps/app-android` | `./gradlew testDebugUnitTest testDevDebugUnitTest testMockDebugUnitTest testProdDebugUnitTest :core:common:test :core:config:test :core:contracts:test verifyArchitecture :app:assembleDevDebug` |
 | iOS | `codigo/apps/app-ios` | `scripts/verify.sh` · `scripts/generate-project.sh` · `xcodebuild ... -scheme MyFamilyPal-Mock` (ou `-Dev`) |
 
 **CI e PRs:** os workflows (`ci-<componente>.yml`, `deploy-dev.yml`, `deploy-prod.yml`) e os templates de PR por aplicação ficam em [`.github/`](../.github/) na raiz do repositório ([ADR-0036](../03-arquitetura/01-sistema/02-decisoes-adr/0036-workflows-github-templates-de-pr-e-testes-locais.md)). A CI roda só o que não depende de Mac nem de emulador/simulador; testes de dispositivo rodam localmente e a evidência é o relatório da auditoria de desenvolvimento, gerado pelo portão G0 antes do PR (ADR-0044). **Ambiente local completo:** [`ambiente-local/`](ambiente-local/README.md).

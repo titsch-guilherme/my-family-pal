@@ -5,7 +5,7 @@
 import { describe, expect, it } from 'vitest';
 import { READ_SCOPES } from '../src/application/queries.ts';
 import type { DocKind } from '../src/domain/model.ts';
-import { FAMILY, PEOPLE, assessment, customExercise, entry, goal, healthProfile, makeHarness, plan, session, sessionExercise, sets, workout } from './helpers.ts';
+import { FAMILY, PEOPLE, assessment, customExercise, entry, goal, healthProfile, makeHarness, plan, session, sessionExercise, sets, trainingDefaults, workout } from './helpers.ts';
 
 const DONE = '2026-12-07T10:00:00.000Z';
 
@@ -79,6 +79,7 @@ describe('ADR-0078 minVersion e versions nas consultas da saúde (DEC-900)', () 
       assessment('A1', 'guilherme', '2026-12-07', ['E1']),
       goal('G1', 'guilherme'),
       healthProfile('guilherme'),
+      trainingDefaults('guilherme'),
     );
     const read: DocKind[] = [];
     const { get, list } = h.read;
@@ -100,9 +101,13 @@ describe('ADR-0078 minVersion e versions nas consultas da saúde (DEC-900)', () 
       getProgressHistory: { memberId: 'guilherme', measureId: 'body-weight' },
       listBodyAssessments: { memberId: 'guilherme' },
       getHealthProfile: { memberId: 'guilherme' },
+      getTrainingDefaults: { memberId: 'guilherme' },
       getHomeHealthSummary: { date: '2026-12-08', from: '2026-12-07' },
     };
-    for (const [name, scope] of Object.entries(READ_SCOPES) as Array<[keyof typeof READ_SCOPES, (typeof READ_SCOPES)[keyof typeof READ_SCOPES]]>) {
+    // One entry of `params` per query with a route (the type asks for it). The table may already have the line of a contract
+    // still proposed, which has no route yet; the tests of the contracts check that line.
+    for (const name of Object.keys(params) as Array<keyof typeof READ_SCOPES>) {
+      const scope = READ_SCOPES[name];
       read.length = 0;
       const query = name.charAt(0).toUpperCase() + name.slice(1);
       const reply = await h.get(PEOPLE.guilherme, query, params[name]);

@@ -1,13 +1,14 @@
 import { EmptyState, SheetTextsProvider, SnackbarProvider, ThemeProvider } from '@mfp/ui';
 import { MODULE_IDS, MODULE_MOUNTS, PUBLIC_MOUNTS, routes, toRouteTemplate } from '@mfp/web-navigation';
 import { useTelemetry } from '@mfp/web-telemetry/react';
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { BrowserRouter, Navigate, Route, Routes, useLocation } from 'react-router';
 import { AuthCallbackPage, RequireSession, SignInPage } from '../auth/auth-pages.tsx';
 import { AppLayout } from '../layout/AppLayout.tsx';
 import { RemoteRegistryProvider } from '../remotes/remote-context.tsx';
 import type { RemoteRegistry } from '../remotes/remote-registry.ts';
 import { RemoteRoutes } from '../remotes/RemoteRoutes.tsx';
+import { OnboardingHost } from '../onboarding/OnboardingHost.tsx';
 import { CustomizeNavigationPage } from '../navigation/CustomizeNavigationPage.tsx';
 import { MemberPreferencesSync } from '../navigation/preferences-sync.tsx';
 import { useAccountLanguage } from '../navigation/account-language.ts';
@@ -71,6 +72,7 @@ export function App(props: {
 }) {
   // The account's language (RF-IDF-MEMBRO-011): a change renders the routes again, so every text follows it at once.
   const language = useAccountLanguage(props.locale);
+  const [consentDecided, setConsentDecided] = useState(() => props.consentStore.read() !== null);
   return (
     <ThemeProvider>
       <SheetTextsProvider value={t.sheet}>
@@ -79,7 +81,8 @@ export function App(props: {
             <PageViewTracker />
             <MemberPreferencesSync />
             <AppRoutes key={language} />
-            <ConsentNotice store={props.consentStore} locale={language} />
+            <OnboardingHost canOpen={consentDecided} />
+            <ConsentNotice store={props.consentStore} locale={language} onDecided={() => setConsentDecided(true)} />
           </BrowserRouter>
         </RemoteRegistryProvider>
       </SheetTextsProvider>

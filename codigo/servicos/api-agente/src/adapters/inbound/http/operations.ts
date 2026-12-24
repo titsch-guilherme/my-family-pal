@@ -1,3 +1,4 @@
+import CreateAttachmentUpload from '@mfp/contracts/agent/commands/CreateAttachmentUpload.v1.json' with { type: 'json' };
 import DeleteAllConversations from '@mfp/contracts/agent/commands/DeleteAllConversations.v1.json' with { type: 'json' };
 import DeleteConversation from '@mfp/contracts/agent/commands/DeleteConversation.v1.json' with { type: 'json' };
 import ResolvePendingAction from '@mfp/contracts/agent/commands/ResolvePendingAction.v1.json' with { type: 'json' };
@@ -62,12 +63,13 @@ const command = (contract: CommandContract, run: Run): Operation => ({
   run,
 });
 
-export const operationsOf = ({ getAssistantStart, conversations, listMyActions, resolvePendingAction, sendMessage, undoAction }: Handlers): readonly Operation[] => [
+export const operationsOf = ({ createAttachmentUpload, getAssistantStart, conversations, listMyActions, resolvePendingAction, sendMessage, undoAction }: Handlers): readonly Operation[] => [
   query(GetAssistantStart, getAssistantStart),
   query(ListConversations, conversations.list),
   query(GetConversation, conversations.get),
   query(ListMyAssistantActions, listMyActions),
   { name: SendMessage.title, kind: 'stream', inputSchema: bodySchema(SendMessage), open: sendMessage },
+  command(CreateAttachmentUpload, createAttachmentUpload),
   command(ResolvePendingAction, resolvePendingAction),
   command(UndoAssistantAction, undoAction),
   command(StopResponse, conversations.stop),

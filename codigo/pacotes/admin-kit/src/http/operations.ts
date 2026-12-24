@@ -25,6 +25,7 @@ export interface AdminContract {
   readonly title: string;
   readonly properties: Readonly<Record<string, unknown>>;
   readonly required?: ReadonlyArray<string>;
+  readonly oneOf?: ReadonlyArray<JsonSchema>;
   readonly 'x-contract'?: { readonly id: string; readonly headerParams?: { readonly params: ReadonlyArray<string> } };
   readonly 'x-admin': { readonly roles: ReadonlyArray<string>; readonly reason: string; readonly confirmation: string; readonly recentPasskey: boolean };
 }
@@ -59,7 +60,10 @@ const subset = (schema: Pick<AdminContract, 'properties' | 'required'>, keep: (f
 });
 
 /** The missing confirmation has a code of its own too (`confirmation_required`): the `if`/`else` of the contract is left out. */
-export const commandOperation = (contract: AdminContract): Operation => ({ ...policyOf(contract), input: subset(contract, () => true) });
+export const commandOperation = (contract: AdminContract): Operation => ({
+  ...policyOf(contract),
+  input: { ...subset(contract, () => true), ...(contract.oneOf ? { oneOf: contract.oneOf } : {}) },
+});
 
 export const queryOperation = (contract: AdminContract): Operation => {
   const params = contract.properties.params as Pick<AdminContract, 'properties' | 'required'>;
