@@ -1,4 +1,4 @@
-export { MODULE_IDS, MODULE_MOUNTS, PUBLIC_MOUNTS, isModuleId, ownerOf, type ModuleId } from './modules.ts';
+export { MODULE_IDS, MODULE_MOUNTS, ON_DEMAND_MODULES, PUBLIC_MOUNTS, isModuleId, ownerOf, type ModuleId } from './modules.ts';
 export { routes, ROUTE_TEMPLATES, toRouteTemplate } from './routes.ts';
 export {
   DEFAULT_BASE_PATH,
@@ -51,6 +51,7 @@ export {
 } from './member-preferences.ts';
 export { IMPERIAL_UNITS, INTERNATIONAL_UNITS, UNIT_GROUPS, UNIT_OPTIONS, effectiveUnits, foodUnit, fromSi, shownFood, shownFromSi, storedFood, toSi, unitSystem, type FoodBase, type ShownUnit, type UnitGroup } from './units.ts';
 export { MAX_HOME_SHORTCUTS, resolveShortcuts, shortcutOptions, toggleShortcut, type ShortcutOption } from './shortcuts.ts';
+export { getWorkoutInProgress, publishWorkoutInProgress, subscribeWorkoutInProgress } from './workout-in-progress.ts';
 export { arrangeNavItems, MAX_PRIMARY_DESTINATIONS, type NavAccent, type NavIcon, type NavItem } from './nav-item.ts';
 export {
   DEFAULT_SITE_LOCALE,
