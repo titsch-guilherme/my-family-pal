@@ -1,0 +1,45 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://my-family-pal.com/contracts/planner/events/TaskOccurrenceClaimed.v1.json",
+  "title": "TaskOccurrenceClaimed",
+  "description": "Tarefa livre pega por um membro ou devolvida. Schema do campo `data` do envelope.",
+  "x-contract": {
+    "id": "EVT-TaskOccurrenceClaimed",
+    "service": "planner",
+    "type": "mfp.planner.TaskOccurrenceClaimed.v1",
+    "envelope": "CloudEvents 1.0 (03-arquitetura/01-sistema/03-cqrs-e-eventos, seção 4)",
+    "consumers": [
+      "projeções"
+    ],
+    "requirements": [
+      "RF-TAR-CHORE-005"
+    ]
+  },
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "occurrenceKey": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 200,
+      "description": "Chave opaca da ocorrência, como veio na leitura (ADR-0087)."
+    },
+    "memberId": {
+      "oneOf": [
+        {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Quem pegou; `null` na devolução."
+    }
+  },
+  "required": [
+    "occurrenceKey",
+    "memberId"
+  ]
+}
