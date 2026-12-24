@@ -1,6 +1,6 @@
 {
   "modulo": "03-saude-e-exercicios",
-  "atualizado": "2026-12-23T19:40:15",
+  "atualizado": "2026-12-23T21:34:27",
   "itens": {
     "MOD:03-saude-e-exercicios": {
       "tipo": "MOD",
@@ -966,7 +966,7 @@
       "data": "2026-12-19",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "287139c174acd9d6",
+      "hash": "9cfb3dd50d43c3d8",
       "rfs_hash": {
         "RF-APP-NAV-007": null,
         "RF-SAU-EXECUCAO-001": "61a8b4ba9670e32f",
@@ -1097,6 +1097,22 @@
           "hash": "287139c174acd9d6",
           "hash_anterior": "a5a528c3380a48e6",
           "feedback": "correção mecânica (DEC-054: as duas mudanças já foram aprovadas, na r28 (unidades) e na correção DIV-235 (DEC-646); o merge só as junta); DIV-345"
+        },
+        {
+          "rodada": "2026-12-19-r28",
+          "data": "2026-12-23",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-1020: o responsável aprovou os três pontos com o antes e depois em 2026-12-23",
+          "divergencias": [
+            "DIV-521",
+            "DIV-522",
+            "DIV-523"
+          ],
+          "hash": "9cfb3dd50d43c3d8",
+          "hash_anterior": "287139c174acd9d6",
+          "feedback": "correção mecânica (DEC-1020: o responsável aprovou os três pontos com o antes e depois em 2026-12-23); DIV-521, DIV-522, DIV-523"
         }
       ]
     },
@@ -1168,6 +1184,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "caf2074fbc05d718"
+        },
+        {
+          "rodada": "2026-12-19-r28",
+          "data": "2026-12-23",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-1020: o responsável aprovou os três pontos com o antes e depois em 2026-12-23",
+          "divergencias": [
+            "DIV-521",
+            "DIV-522",
+            "DIV-523"
+          ],
+          "hash": "e75713c9686d8384",
+          "hash_anterior": "caf2074fbc05d718",
+          "feedback": "correção mecânica (DEC-1020: o responsável aprovou os três pontos com o antes e depois em 2026-12-23); DIV-521, DIV-522, DIV-523"
         }
       ],
       "decisao": "aprovado",
@@ -1175,14 +1207,15 @@
       "data": "2026-12-19",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "caf2074fbc05d718",
+      "hash": "e75713c9686d8384",
       "rfs_hash": {
+        "RF-APP-NAV-007": null,
         "RF-SAU-EXECUCAO-007": "568d5bba3356e03d",
         "RF-SAU-EXECUCAO-008": "8bbd6bd8957ef621",
         "RF-SAU-EXECUCAO-009": "0633e34cc9a1627b",
         "RF-SAU-EXECUCAO-013": "923683aba82a0e10",
         "RF-SAU-EXERCICIO-006": "c636d0ac6a4bbaa6",
-        "RF-SAU-TREINO-007": "bb837bd550ee574a"
+        "RF-SAU-TREINO-007": "a79e504a042f9212"
       }
     },
     "TELA:saude-e-exercicios/TreinosPlano": {
