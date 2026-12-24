@@ -1,13 +1,13 @@
 ---
 id: ESP-RF-SAU-TREINO-019-web-app
-status: a fazer   # a fazer | em implementação | implementada | a atualizar | obsoleta
+status: a atualizar   # a fazer | em implementação | implementada | a atualizar | obsoleta
 prontidao: pronta   # gerado
-responsavel: 
+responsavel: Definir os padrões de série do treino
 rf: RF-SAU-TREINO-019
 componente: web-app
 deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios/capacidades/treinos/historias-de-usuario, 10-revisoes-de-requisitos/03-saude-e-exercicios]
 afeta: [web-app]
-base: d061258fd80af396
+base: ab1594b489b0a7bb
 atualizado: 2026-12-24
 ---
 
@@ -118,6 +118,14 @@ Tela de outro módulo (`01-identidade-e-familia`), onde ela é revisada e aprova
 
 Variante no código: prop `variant`/`size` (mesmos nomes das classes `mfp-<bloco>--<variante>`). Bloco que "falta" é implementado (ou estendido) no design system da plataforma antes da tela.
 
+**Capturas esperadas** (capturar-web.cjs (quatro tamanhos); arquivo `web-<id>-<tamanho>[-escuro].png`; roteiro em `06-qualidade/auditorias-de-desenvolvimento/03-saude-e-exercicios/roteiro-de-captura.json`, `06-qualidade/auditorias-de-desenvolvimento/01-identidade-e-familia/roteiro-de-captura.json`):
+
+| Captura | Tela e estado | Tamanhos | Observação |
+|---|---|---|---|
+| `dependente-padroes-treino` | Dependente `padroesTreino` | compact | — |
+| `preferencias-treinos` | Preferencias `treinos` | compact | — |
+| `preferencias-treinos-erro` | Preferencias `treinosErro` | compact | — |
+
 **Decisões do responsável que valem aqui** ([registro de decisões](../../../../08-governanca/atas-e-decisoes/decisoes-de-implementacao.md); leia a linha inteira antes de implementar):
 
 - **DEC-002** (2026-12-11): Família e perfis de membro em `expanded` e `large` (tablet e web) seguem o **FamiliaAdaptativa** (lista à esquerda, perfil à direita, gaveta da navegação no `large`), e a auditoria compara esses tamanhos com ele. As telas avulsas (PerfilAdulto, MembroPendente, Dependente) valem para `compact` e `medium`
@@ -167,6 +175,7 @@ Variante no código: prop `variant`/`size` (mesmos nomes das classes `mfp-<bloco
 - **DEC-1151** (2026-12-23): **O responsável muda os padrões do dependente no perfil dele**, no item "Padrões de treino", logo abaixo de "Treinos", com a mesma folha das Preferências. Não há tela Preferências para dependente sem conta
 - **DEC-1200** (2026-12-24): (Faixa DEC-1200 a DEC-1219 da implementação do backoffice.) **O painel do backoffice em dev fica em `admin.dev.my-family-pal.com`, num app próprio do Amplify Hosting, até o CloudFront ser liberado.** É a mesma ponte da landing e do `web-app`, com a API de gestão na mesma origem (`/api`), CSP que só fala com o pool d…
 - **DEC-1375** (2026-12-24): **O registro guarda só os módulos vistos, também quando a primeira apresentação é interrompida.** A `RN-ONB-REGISTRO-001` e a `RN-ONB-NOVIDADE-002` valem como aprovadas. O registro não distingue quem parou no meio de quem recebeu um módulo novo, então, ao reabrir, os módulos que faltaram aparecem com a etiqueta "Nov…
+- **DEC-1520** (2026-12-24): **Foto HEIC é convertida para JPEG no aparelho.** O modelo no Bedrock lê JPEG e PNG, e não HEIC (pergunta em aberto do ADR-0055). O app já redesenha toda foto para reduzi-la a 2.048 px e tirar os metadados, e grava o resultado em JPEG. O contrato continua listando `image/heic`, mas o serviço recusa o pedido de envio…
 
 **Sempre:** textos em recurso traduzível en-US e pt-BR ([internacionalização](../../../../05-design/design-system/internacionalizacao.md)), quatro tamanhos de tela com ActionDock na ação primária ([adaptatividade](../../../../05-design/design-system/adaptatividade.md)), temas claro e escuro, tokens de [plataformas.md](../../../../05-design/design-system/plataformas.md).
 
@@ -202,7 +211,7 @@ Fonte: [regras de negócio da capacidade](../../../../01-requisitos-funcionais/0
 - **Níveis:** unidade e componente (Vitest + Testing Library) em `tests/`. Onde roda: CI ci-web-app ([estratégia de testes](../../../../06-qualidade/estrategia-de-testes/README.md)).
 - **Camadas:** a coluna Camada vem da tabela **Casos de teste** do RF, aprovada na revisão. Cada caso precisa de um teste nessa camada (no registro, a coluna `Nível` começa pelo nome da camada), e a auditoria de desenvolvimento confere.
 - **Verificar antes do PR:** `pnpm --filter "./apps/web-app/**" run "/^(typecheck|test|lint)$/"` (em `codigo/`) ([comandos de verificação](../../../../07-devops/README.md#comandos-de-verificação-o-mesmo-que-o-ci-roda)).
-- **Registro de validação:** `06-qualidade/validacoes/03-saude-e-exercicios/treinos/RF-SAU-TREINO-019.md` (ainda não criado). Se não existir, o primeiro PR de código do RF cria com todos os componentes: `python3 -I 06-qualidade/validacoes/_ferramentas/validacao.py novo RF-SAU-TREINO-019 --componentes sau,and,ios,web`. Cada componente preenche as próprias linhas (`Componente` = `web`), acrescenta a execução e, no fim, `revalidar` (`/validar-requisito`).
+- **Registro de validação:** [RF-SAU-TREINO-019.md](../../../../06-qualidade/validacoes/03-saude-e-exercicios/treinos/RF-SAU-TREINO-019.md). Se não existir, o primeiro PR de código do RF cria com todos os componentes: `python3 -I 06-qualidade/validacoes/_ferramentas/validacao.py novo RF-SAU-TREINO-019 --componentes sau,and,ios,web`. Cada componente preenche as próprias linhas (`Componente` = `web`), acrescenta a execução e, no fim, `revalidar` (`/validar-requisito`).
 - **Definition of Done:** [template de PR do componente](../../../../.github/PULL_REQUEST_TEMPLATE/web-app.md); marque esta spec como `implementada` com `especificacao.py status`.
 
 ## 8. Base desta spec
@@ -221,9 +230,9 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Cenário | `Sem preferência` | `6625d2de679c292f` |
 | Cenário | `Valor fora do limite` | `a3fe600784e965cd` |
 | RN | `RN-SAU-TREINO-019` | `a402d4f1c2841499` |
-| Contrato | `codigo/contratos/health/commands/SetTrainingDefaults.v1.json` | `53a7d6e63407c6fd` |
-| Contrato | `codigo/contratos/health/events/TrainingDefaultsSet.v1.json` | `802810adbd1840e6` |
-| Contrato | `codigo/contratos/health/queries/GetTrainingDefaults.v1.json` | `ef2c3dba88da75ec` |
+| Contrato | `codigo/contratos/health/commands/SetTrainingDefaults.v1.json` | `7ae060c376b28275` |
+| Contrato | `codigo/contratos/health/events/TrainingDefaultsSet.v1.json` | `766d4d016b45b1ec` |
+| Contrato | `codigo/contratos/health/queries/GetTrainingDefaults.v1.json` | `4ed4834061c53e45` |
 | Tela | `identidade-e-familia/Dependente` | `5f5d500e766ab616` |
 | Tela | `identidade-e-familia/Preferencias` | `6c7f89bbcd96bd05` |
 | Componente | `Avatar` | `6401c9f0d21fa338` |
@@ -256,3 +265,5 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | 2026-12-23 | criada | gerada a partir do RF aprovado |
 | 2026-12-24 | base alterada | Componente `Avatar` (novo); Componente `Badge` (novo); Componente `Button` (novo); Componente `Card` (novo); Componente `Checkbox` (novo); Componente `Field` (novo); Componente `IconButton` (novo); Componente `ListItem` (novo); Componente `NavigationRail` (novo); Componente `SegmentedControl` (novo); Componente `Sheet` (novo); Componente `Snackbar` (novo); Componente `TopBar` (novo); Tela `identidade-e-familia/Dependente` (novo); Tela `identidade-e-familia/Preferencias` (novo) |
 | 2026-12-24 | base alterada | Cenário `Exercício com cronômetro (proposta, 2026-12-24)` (novo); RN `RN-SAU-TREINO-019` (267b4966→a402d4f1) |
+| 2026-12-24 | status a fazer → em implementação | Definir os padrões de série do treino |
+| 2026-12-24 | base alterada; status em implementação → a atualizar | Contrato `codigo/contratos/health/commands/SetTrainingDefaults.v1.json` (53a7d6e6→7ae060c3); Contrato `codigo/contratos/health/events/TrainingDefaultsSet.v1.json` (802810ad→766d4d01); Contrato `codigo/contratos/health/queries/GetTrainingDefaults.v1.json` (ef2c3dba→4ed48340) |

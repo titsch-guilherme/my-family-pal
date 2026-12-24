@@ -48,6 +48,7 @@ Documentos: [histórias](historias-de-usuario/README.md) · [regras](regras-de-n
 |---|---|---|---|---|---|---|---|---|
 | `get_current_user_context` | Q | conversacao | self | — | nenhuma | — | RF-IA-CONVERSA-003, RF-IA-CONVERSA-006 | `QRY-GetMyContext` (serviço de identidade) |
 | `list_my_assistant_actions` | Q | confirmacoes-e-limites | self; guardian (ações sobre os dependentes) (decidido em 2026-12-13, IA-P-11) | sim | nenhuma | abre a tela "Ações do assistente" | RF-IA-LIMITES-008, RF-IA-LIMITES-013 | `QRY-ListMyAssistantActions` (publicada pelo `api-agente`) |
+| `ask_to_choose` | Q | conversacao | self | — | nenhuma | — | RF-IA-CONVERSA-004 | nenhum: mostra de 2 a 4 botões com pessoas ou itens que o serviço já devolveu, e a escolha vira a próxima mensagem |
 
 As demais operações do `api-agente` (enviar mensagem, parar, confirmar, listar e apagar conversas) são do **app**, não do modelo: não são ferramentas. Estão no [catálogo do assistente](../../../../03-arquitetura/01-sistema/03-cqrs-e-eventos/catalogo-assistente.md).
 
@@ -58,7 +59,7 @@ Três capacidades do assistente produzem uma **proposta** que a pessoa revisa an
 | Ferramenta | Capacidade | O que produz | Ao salvar, usa | Requisitos |
 |---|---|---|---|---|
 | `propose_workout_plan` | planos-de-treino | Proposta de plano com treinos | `CMD-CreateWorkout` (um por treino) e `CMD-SetWorkoutPlan` | RF-IA-PLANOS-001 |
-| `propose_meal_log` | registro-alimentar | Proposta de refeição com itens do catálogo | `CMD-LogFood` (um por item) | RF-IA-REGISTRO-001 |
+| `propose_meal_log` | registro-alimentar | Proposta de refeição com itens do catálogo | `CMD-LogFood` (um só, com todos os itens) | RF-IA-REGISTRO-001 |
 | `propose_recipe` | receita-por-foto-ou-texto | Proposta de receita com ingredientes do catálogo | `CMD-CreateRecipe` | RF-IA-RECEITA-001 |
 
 ## Catálogo — 01 Identidade e família

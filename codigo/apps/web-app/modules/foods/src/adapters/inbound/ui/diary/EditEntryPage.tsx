@@ -60,7 +60,7 @@ export function EditEntryPage() {
   if (!context || !entry) {
     return (
       <Screen centered gap={4} topBar={topBar}>
-        <Loading />
+        <Loading shape="item" what={t.nav.diary} />
       </Screen>
     );
   }

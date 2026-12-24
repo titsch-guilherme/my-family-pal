@@ -441,6 +441,7 @@ Contratos: `servico-saude` ainda **não tem catálogo** (candidatos no `README.m
 | RF-SAU-EXECUCAO-010 | Sessão guiada de um dependente | and, ios, web, sau, agente | CMD-FinishWorkoutSession, CMD-StartWorkoutSession | RNF-PRIV-003, RNF-AGENTE-SEG-009 | ADR-0015, ADR-0017 | R1 ExecucaoTreino |
 | RF-SAU-EXECUCAO-011 | Pausar e retomar o treino | and, ios, web, sau | CMD-FinishWorkoutSession, CMD-UpdateWorkoutSessionDraft, QRY-GetActiveWorkoutSession | RNF-DISP-007 | ADR-0018, ADR-0038 | R1 ExecucaoTreino |
 | RF-SAU-EXECUCAO-012 | Indicação de aumentar, manter ou diminuir a carga | and, ios, web | QRY-GetExerciseHistory | RNF-CQRS-DESEMP-001 | ADR-0018 | R1 ExecucaoTreino |
+| RF-SAU-EXECUCAO-015 | Treino em andamento à vista nas telas principais | and, ios, web | QRY-GetActiveWorkoutSession | RNF-USAB-001 | ADR-0028 | R1 Objetivos `treinoEmAndamento`, `treinoDescanso`, `treinoPausado`, `treinoDoTheo` |
 | RF-SAU-EXECUCAO-016 | Marcar a série por tempo com cronômetro ou contagem regressiva | and, ios, web, sau, agente | CMD-LogWorkoutSet, CMD-UpdateWorkoutSessionDraft, QRY-GetExercise | RNF-USAB-010, RNF-DISP-007 | ADR-0038, ADR-0039 | R1 ExecucaoTreino |
 
 #### Progresso (`progresso`)
@@ -472,6 +473,7 @@ Módulo [`05-backoffice`](../../01-requisitos-funcionais/05-backoffice/README.md
 | RF-BKO-ACESSO-006 | Gerir operadores | admin, mcp, bko | `QRY-AdminListOperators`, `CMD-AdminInviteOperator`, `CMD-AdminChangeOperatorRoles`, `CMD-AdminDeactivateOperator` | RNF-SEG-004, RNF-ADMIN-SEG-001, RNF-ADMIN-SEG-005 | ADR-0015, ADR-0060 | 9 Operadores |
 | RF-BKO-ACESSO-007 | Papel limita o que aparece e o que executa | admin, mcp, bko | `QRY-AdminGetMyOperator`, `CMD-AdminChangeOperatorRoles` | RNF-SEG-004, RNF-ADMIN-SEG-001, RNF-ADMIN-SEG-005 | ADR-0015, ADR-0060 | 2 Busca, 9 Operadores |
 | RF-BKO-ACESSO-008 | Recuperar o acesso quando perde a passkey | admin, mcp, bko | `CMD-AdminResetOperatorFactors` | RNF-SEG-004, RNF-ADMIN-SEG-001, RNF-ADMIN-SEG-005 | ADR-0015, ADR-0060 | 1 Entrar |
+| RF-BKO-ACESSO-009 | Operador de teste, só em dev | admin, bko, infra | `CMD-CreateTestOperator`, `CMD-DeleteTestOperator` | RNF-SEG-019, RNF-MANUT-016 | ADR-0060, ADR-0066 | — (sem tela) |
 
 #### Visão do usuário e da família (`visao-do-usuario-e-da-familia`)
 

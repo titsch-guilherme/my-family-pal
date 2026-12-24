@@ -7,8 +7,8 @@ rf: RF-IA-FERRAMENTAS-004
 componente: api-agente
 deriva_de: [01-requisitos-funcionais/04-assistente-ia/capacidades/catalogo-de-ferramentas/historias-de-usuario, 10-revisoes-de-requisitos/04-assistente-ia]
 afeta: [api-agente]
-base: 084b9ccf044949ea
-atualizado: 2026-12-22
+base: 6b950c930eb196a6
+atualizado: 2026-12-24
 ---
 
 # RF-IA-FERRAMENTAS-004 · api-agente — Ferramentas visíveis conforme o papel do usuário
@@ -24,7 +24,7 @@ _Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numer
 
 | Verificação | Situação | Detalhe |
 |---|---|---|
-| RF aprovado na revisão (sem mudança depois) | ✅ | aprovado na rodada 2026-12-13-r02 (2026-12-13) |
+| RF aprovado na revisão (sem mudança depois) | ✅ | aprovado na rodada 2026-12-24-r14 (2026-12-24) |
 | Auditoria de prontidão do RF | ✅ | sem falhas |
 | Schemas dos contratos em `codigo/contratos` | ✅ | 1 publicados |
 
@@ -85,7 +85,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 |---|---|---|
 | RF | `RF-IA-FERRAMENTAS-004` | `72f7852e09eb07e7` |
 | Cenário | `Dependente com conta` | `b0d0adb6a9f2ff22` |
-| Cenário | `Membro não vê ferramentas de administrador` | `aafc428ac713758d` |
+| Cenário | `Membro não vê ferramentas de administrador` | `d085622bc601f96a` |
 | Cenário | `Mudança de papel durante a conversa` | `c1f0e526ec26d69e` |
 | RN | `RN-IA-FERRAMENTAS-004` | `f709521a3ca53840` |
 | Contrato | `codigo/contratos/family/queries/GetMyContext.v1.json` | `c674cea51bdbff49` |
@@ -106,3 +106,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-14 | base alterada | Contrato `codigo/contratos/family/queries/GetMyContext.v1.json` (d9f9324f→22df786f) |
 | 2026-12-14 | base alterada | Contrato `codigo/contratos/family/queries/GetMyContext.v1.json` (22df786f→90ef4685) |
 | 2026-12-22 | base alterada | Contrato `codigo/contratos/family/queries/GetMyContext.v1.json` (90ef4685→c674cea5) |
+| 2026-12-24 | base alterada | Cenário `Membro não vê ferramentas de administrador` (aafc428a→d085622b) |

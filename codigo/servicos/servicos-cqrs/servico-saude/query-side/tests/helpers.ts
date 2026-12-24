@@ -9,6 +9,7 @@ import type {
   FamilyDirectory,
   Goal,
   HealthProfile,
+  TrainingDefaults,
   Plan,
   PlanLog,
   PlanPeriod,
@@ -246,6 +247,18 @@ export const exerciseVideo = (exerciseId: string, video: ExerciseVideo['video'])
   updatedAt: '2026-12-08T10:00:00.000Z',
 });
 
+export const trainingDefaults = (memberId: string, extra: Partial<TrainingDefaults> = {}): TrainingDefaults => ({
+  ...base('TRAININGDEFAULTS', memberId, memberId),
+  memberId,
+  sets: 4,
+  reps: 10,
+  durationSeconds: 45,
+  restSeconds: 120,
+  updatedBy: memberId,
+  updatedAt: '2026-12-08T10:00:00.000Z',
+  ...extra,
+});
+
 /** Event that makes the projector re-read a document of the given kind. */
 const eventFor = (doc: AnyDoc): [string, Record<string, unknown>] => {
   switch (doc.kind) {
@@ -258,6 +271,7 @@ const eventFor = (doc: AnyDoc): [string, Record<string, unknown>] => {
     case 'ASSESSMENT': return ['BodyAssessmentRecorded', { assessmentId: doc.id, memberId: doc.memberId, entryIds: doc.entryIds }];
     case 'PLANLOG': return ['WorkoutPlanSet', { planId: 'none', memberId: doc.memberId, deactivatedPlanId: null }];
     case 'VIDEO': return ['ExerciseVideoSet', { exerciseId: doc.id }];
+    case 'TRAININGDEFAULTS': return ['TrainingDefaultsSet', { memberId: doc.memberId, updatedBy: doc.updatedBy }];
     case 'PROFILE': return ['HealthProfileUpdated', { memberId: doc.memberId, updatedBy: doc.updatedBy, updatedAt: doc.updatedAt }];
   }
 };

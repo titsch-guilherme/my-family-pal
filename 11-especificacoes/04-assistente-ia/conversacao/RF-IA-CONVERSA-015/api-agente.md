@@ -7,8 +7,8 @@ rf: RF-IA-CONVERSA-015
 componente: api-agente
 deriva_de: [01-requisitos-funcionais/04-assistente-ia/capacidades/conversacao/historias-de-usuario, 10-revisoes-de-requisitos/04-assistente-ia]
 afeta: [api-agente]
-base: c2bb66eb48160317
-atualizado: 2026-12-14
+base: 263a78fbf916c165
+atualizado: 2026-12-24
 ---
 
 # RF-IA-CONVERSA-015 · api-agente — Ditado por voz
@@ -24,7 +24,7 @@ _Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numer
 
 | Verificação | Situação | Detalhe |
 |---|---|---|
-| RF aprovado na revisão (sem mudança depois) | ✅ | aprovado na rodada 2026-12-13-r02 (2026-12-13) |
+| RF aprovado na revisão (sem mudança depois) | ✅ | aprovado na rodada 2026-12-24-r16 (2026-12-24) |
 | Auditoria de prontidão do RF | ✅ | sem falhas |
 | Schemas dos contratos em `codigo/contratos` | ✅ | 1 publicados |
 | Perguntas em aberto ligadas ao RF | ✅ | todas decididas: IA-P-08, IA-P-22 |
@@ -93,7 +93,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Cenário | `Ditar` | `2e229312a4dc5c2f` |
 | Cenário | `Envio ao fim da fala no modo treino` | `3e3eda6640e0b8f5` |
 | Cenário | `O servidor só recebe texto` | `29e3971225e909e6` |
-| Cenário | `Permissão negada` | `24f77feec73c2fc3` |
+| Cenário | `Permissão negada` | `bdf6e4ede89f805e` |
 | Cenário | `Resposta em texto` | `65e4f2f2edfe5ae0` |
 | Cenário | `Revisar antes de enviar` | `7d37973643edc485` |
 | RN | `RN-IA-CONVERSA-020` | `e35e626a4ea8f68c` |
@@ -112,3 +112,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 |---|---|---|
 | 2026-12-13 | criada | gerada a partir do RF aprovado |
 | 2026-12-14 | base alterada | Contrato `codigo/contratos/agent/commands/SendMessage.v1.json` (2a13c608→e8af92d6) |
+| 2026-12-24 | base alterada | Cenário `Permissão negada` (24f77fee→bdf6e4ed) |
