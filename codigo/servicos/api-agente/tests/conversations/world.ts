@@ -122,8 +122,8 @@ export const makeWorld = async (model: ScriptedModel) => {
     const last = model.requests.at(-1)?.messages.at(-1);
     return last?.role === 'tools' ? last.answers : [];
   };
-  /** Queries made for the model: not the one that says who is asking. */
-  const lookups = () => reached.filter(({ query }) => query !== 'GetMyContext');
+  /** Queries made for the model: not the ones that say who is asking, and in which units. */
+  const lookups = () => reached.filter(({ query }) => query !== 'GetMyContext' && query !== 'GetMyPreferences');
 
   const wait = (ms: number) => {
     now += ms;

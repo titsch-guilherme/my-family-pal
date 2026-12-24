@@ -1,6 +1,8 @@
 import { dayBefore } from '../../../domain/local-date.ts';
 import type { Locale } from '../../../domain/message-request.ts';
+import { shownFromSi, unitsOf, type UnitChoice } from '../../../domain/units.ts';
 import type { ToolContext } from '../../../ports/tools.ts';
+import type { MemberContext } from '../../../ports/member-context.ts';
 import { FOOD_KINDS, MEASURES, TEXTS, UNIVERSAL_PORTIONS } from './card-lines.generated.ts';
 
 export type TextKey = keyof typeof TEXTS;
@@ -38,10 +40,23 @@ export interface Measured {
 
 export const measureLabel = ({ measureId, performanceName }: Measured, locale: Locale): string => (measureId ? MEASURES[measureId]?.[locale] : undefined) ?? performanceName ?? measureId ?? '';
 
-/** In the unit of the catalog of measures: the one the services store. */
-export const amountLabel = (value: number, { measureId, unit }: Measured, locale: Locale): string => {
-  const symbol = (measureId ? MEASURES[measureId]?.unit : undefined) ?? unit ?? '';
+/** Whose card it is: the units are of the person of the chat, also for the data of someone else (RN-IDF-MEMBRO-018). */
+export type Reader = { readonly member: Pick<MemberContext, 'units'>; readonly locale: Locale };
+
+const unitShown = (symbol: string, units: UnitChoice): string => (symbol === 'kg' ? units.bodyWeight : symbol === 'cm' ? units.bodyMeasures : symbol);
+
+/** The services store the unit of the catalog of measures. A performance keeps the unit the person wrote. */
+export const amountLabel = (stored: number, { measureId, unit }: Measured, { member, locale }: Reader): string => {
+  const inCatalog = measureId ? MEASURES[measureId]?.unit : undefined;
+  const symbol = inCatalog === undefined ? (unit ?? '') : unitShown(inCatalog, unitsOf(member.units, locale));
+  const value = inCatalog !== undefined && (symbol === 'lb' || symbol === 'in') ? shownFromSi(stored, symbol) : stored;
   return `${numberLabel(value, locale)}${symbol === '%' ? '' : ' '}${symbol}`.trim();
+};
+
+/** The load of a workout, stored in kg. */
+export const loadLabel = (loadKg: number, { member, locale }: Reader): string => {
+  const unit = unitsOf(member.units, locale).trainingLoad;
+  return `${numberLabel(shownFromSi(loadKg, unit), locale)} ${unit}`;
 };
 
 export type Meal = 'breakfast' | 'lunch' | 'afternoon_snack' | 'dinner' | 'late_snack';

@@ -27,7 +27,6 @@ const KEYS = [
   'assistant.workout.confirm.discardEffect',
   'assistant.workout.confirm.finish',
   'assistant.workout.finish',
-  'assistant.workout.kg',
   'assistant.workout.repsUnit',
   'assistant.workout.setLogged',
   'badge.dependent',

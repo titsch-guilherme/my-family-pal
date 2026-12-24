@@ -144,14 +144,6 @@ export const TEXTS = {
       "Concluir treino"
     ]
   },
-  "assistant.workout.kg": {
-    "en-US": [
-      "kg"
-    ],
-    "pt-BR": [
-      "kg"
-    ]
-  },
   "assistant.workout.repsUnit": {
     "en-US": [
       "reps"
