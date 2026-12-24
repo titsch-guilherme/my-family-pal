@@ -2,9 +2,9 @@
 // (ADR-0056): result cards, notices and what it is doing now.
 
 import { Badge, Banner, Button, Chat, ChatBubble, ChatFeedback, ChatResult, ChatStatus, ChatText, Chip } from '@mfp/ui';
-import { routes } from '@mfp/web-navigation';
 import { useLayoutEffect, useRef, type ReactNode } from 'react';
 import { Link } from 'react-router';
+import { useAssistantDependencies } from '../../../di/assistant-dependencies.tsx';
 import { canBeRated, textOf, unsavedProposal, type Choice, type ChoicePart, type Conversation, type Decision, type Feedback, type Message, type NoticePart, type ResultCardPart, type SessionActionPart } from '../../../domain/conversation.ts';
 import type { WorkoutSummary } from '../../../domain/workout.ts';
 import { ConfirmationCard } from './ConfirmationCard.tsx';
@@ -12,7 +12,7 @@ import { Glyph } from './Glyph.tsx';
 import { cardText, count, noticeText, pathOf, statusText } from './labels.ts';
 import { ProposalView } from './ProposalView.tsx';
 import { t } from './texts.ts';
-import { useLoadUnit } from './use-coach.ts';
+import { sessionPath, useLoadUnit } from './use-coach.ts';
 
 const MICROPHONE = 'M12 3a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3zM5 11a7 7 0 0 0 14 0M12 18v3';
 const DOMAIN_ICON: Readonly<Record<ResultCardPart['domain'], string>> = {
@@ -209,6 +209,7 @@ function AssistantMessage({ message, conversation: { deciding, notUndone }, onCh
   readonly onAdjust: ConversationViewProps['onAdjust'];
   readonly onUndo: ConversationViewProps['onUndo'];
 }) {
+  const { coach } = useAssistantDependencies();
   const blocks: ReactNode[] = [];
   let inside: ReactNode[] = [];
   const close = (last = false) => {
@@ -293,7 +294,7 @@ function AssistantMessage({ message, conversation: { deciding, notUndone }, onCh
       case 'device_action': {
         // The workout in progress has one screen, whatever the workout it came from.
         const openWorkout = part.labelKey === 'assistant.workout.openFull';
-        const path = openWorkout ? routes.workouts.session() : part.link && pathOf(part.link);
+        const path = openWorkout ? sessionPath(coach.current().workout) : part.link && pathOf(part.link);
         if (!path) break;
         close();
         blocks.push(

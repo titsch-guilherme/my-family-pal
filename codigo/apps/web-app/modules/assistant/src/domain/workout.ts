@@ -163,12 +163,14 @@ function afterSet(workout: Workout, index: number, at: number): Workout {
 }
 
 /** The set on the panel is done, with the values on it. */
-export function logged(workout: Workout, { loadKg, ...reps }: SetValues, now: number): Workout {
+export function logged(workout: Workout, { loadKg, reps }: SetValues, now: number): Workout {
   const at = new Date(now).toISOString();
   const done = withExercise(workout, workout.current, (exercise) => {
     const index = pendingSet(exercise);
-    // Without a load on the panel, none is recorded.
-    return { ...exercise, sets: exercise.sets.map((set, i) => (i === index ? { ...set, ...reps, ...(loadKg ? { loadKg } : {}), completedAt: at } : set)) };
+    const { loadKg: _planned, ...planned } = exercise.sets[index] ?? {};
+    // Without a load on the panel none is recorded, not even the planned one.
+    const asDone = { ...planned, ...(reps === undefined ? {} : { reps }), ...(loadKg ? { loadKg } : {}), completedAt: at };
+    return { ...exercise, sets: exercise.sets.map((set, i) => (i === index ? asDone : set)) };
   });
   // Doing a set takes the workout out of its pause.
   return afterSet({ ...done, pausedSeconds: pausedSecondsAt(workout, now), pausedAt: null, lastActivityAt: at }, workout.current, now);

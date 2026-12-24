@@ -1,5 +1,5 @@
 import type { WorkoutDevice, WorkoutGateway } from '../domain/workout-gateway.ts';
-import { adjusted, contextOf, followed, goTo, hasSets, isFinished, logged, MAX_LOAD_KG, MAX_REPS, pendingSet, skipped, suggested, unskipped, withRest, type SessionContext, type SetValues, type Workout, type WorkoutSummary } from '../domain/workout.ts';
+import { adjusted, contextOf, followed, goTo, hasSets, isFinished, isOver, logged, MAX_LOAD_KG, MAX_REPS, pendingSet, skipped, suggested, unskipped, withRest, type SessionContext, type SetValues, type Workout, type WorkoutSummary } from '../domain/workout.ts';
 
 export interface CoachState {
   /** `undefined` until the first reading. */
@@ -55,6 +55,8 @@ export function createCoach(gateway: WorkoutGateway, device: Pick<WorkoutDevice,
   /** Changes go one after the other: each starts from the revision of the one before. */
   let queue: Promise<unknown> = Promise.resolve();
   let onTheirWay = 0;
+  /** The service has something of this session that the panel has not read. Nothing that sends the whole session may go. */
+  let behind = false;
   let reading = 0;
   const ended = new Set<string>();
   const listeners = new Set<() => void>();
@@ -78,7 +80,12 @@ export function createCoach(gateway: WorkoutGateway, device: Pick<WorkoutDevice,
     show(next);
     onTheirWay += 1;
     const sent = queue.then(async () => {
-      const taken = await send({ ...next, revision: saved?.revision ?? next.revision });
+      const revision = saved?.revision ?? next.revision;
+      const answer = await send({ ...next, revision });
+      // More than one step: a set done by talking or on another screen came first. The old revision stays, so that the
+      // service refuses a whole session without that set, until it is read below.
+      if (answer.revision > revision + 1) behind = true;
+      const taken = behind ? { ...answer, revision } : answer;
       saved = taken;
       gateway.remember(taken);
       // Only the revision: the person may already have gone on.
@@ -95,6 +102,7 @@ export function createCoach(gateway: WorkoutGateway, device: Pick<WorkoutDevice,
       return false;
     } finally {
       onTheirWay -= 1;
+      if (behind && onTheirWay === 0) void coach.refresh().catch(() => undefined);
     }
   };
   /** What only this device knows: no request. */
@@ -119,6 +127,7 @@ export function createCoach(gateway: WorkoutGateway, device: Pick<WorkoutDevice,
       return result;
     } catch {
       set({ ending: false });
+      if (behind) void coach.refresh().catch(() => undefined);
       return undefined;
     }
   };
@@ -144,6 +153,7 @@ export function createCoach(gateway: WorkoutGateway, device: Pick<WorkoutDevice,
         const workout = read && !ended.has(read.sessionId) ? followed(known, read, device.now()) : null;
         if (known && workout?.sessionId === known.sessionId && workout.revision < known.revision) continue;
         saved = workout;
+        behind = false;
         if (workout) gateway.remember(workout);
         const began = before === null && workout !== null;
         if (!workout) set({ open: false, left: false });
@@ -183,11 +193,8 @@ export function createCoach(gateway: WorkoutGateway, device: Pick<WorkoutDevice,
       const setIndex = pendingSet(exercise);
       return change(
         (now) => logged(now, values, device.now()),
-        async (next) => {
-          const taken = await gateway.logSet(next, index, setIndex);
-          // The command of a set does not carry the end of a pause.
-          return workout.pausedAt ? gateway.save(taken) : taken;
-        },
+        // The service takes the workout out of its pause by itself (RN-SAU-EXECUCAO-014).
+        (next) => gateway.logSet(next, index, setIndex),
       );
     },
     skip: () => change(skipped, (next) => gateway.save(next)),
@@ -202,6 +209,8 @@ export function createCoach(gateway: WorkoutGateway, device: Pick<WorkoutDevice,
     finish: () =>
       end((workout) => {
         if (!hasSets(workout)) throw new Error('nothing_done');
+        // The last set was not taken, or there is one the panel has not read: saving now would leave it out unasked.
+        if (behind || (!workout.stale && !isOver(workout))) throw new Error('not_over');
         // Left behind for hours: the workout ended with its last set, not now.
         return gateway.finish(workout, workout.stale ? workout.lastActivityAt : new Date(device.now()).toISOString());
       }),

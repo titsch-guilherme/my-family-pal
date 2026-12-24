@@ -1,8 +1,9 @@
 import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from 'react';
-import { effectiveUnits, getMemberPreferences, shownFromSi, subscribeMemberPreferences, toSi, uiLocale } from '@mfp/web-navigation';
+import { effectiveUnits, getMemberPreferences, routes, shownFromSi, subscribeMemberPreferences, toSi, uiLocale } from '@mfp/web-navigation';
 import type { Coach, CoachState } from '../../../application/coach.ts';
 import { useAssistantDependencies } from '../../../di/assistant-dependencies.tsx';
 import { isAnswering, type Conversation } from '../../../domain/conversation.ts';
+import type { Workout } from '../../../domain/workout.ts';
 
 const SAVING = 'assistant.status.saving';
 
@@ -36,6 +37,10 @@ export function useCoach(conversation: Conversation, online: boolean): { readonl
 
   return { coach, state };
 }
+
+/** The workout screen, on the session of whose workout it is. */
+export const sessionPath = (workout: Workout | null | undefined): string =>
+  workout?.target ? `${routes.workouts.session()}?member=${encodeURIComponent(workout.target.memberId)}` : routes.workouts.session();
 
 /** Renders again every second, while there is a clock to show. */
 export function useSeconds(running: boolean): void {

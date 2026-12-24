@@ -2,7 +2,6 @@
 // touched here goes to the workout, never to the assistant (RN-IA-TREINO-005).
 
 import { Button, Chip, Dialog, formatClock, RestTimer, StepProgress, useSnackbar, WorkoutCoach, WorkoutCoachCollapsed, WorkoutCoachStrip, type CoachValue, type Step } from '@mfp/ui';
-import { routes } from '@mfp/web-navigation';
 import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router';
 import type { Coach, CoachState } from '../../../application/coach.ts';
@@ -11,7 +10,7 @@ import { elapsedMs, hasLoad, hasReps, hasSets, isFinished, isOver, pendingSet, r
 import { Glyph } from './Glyph.tsx';
 import { count } from './labels.ts';
 import { t } from './texts.ts';
-import { useLoadUnit, useSeconds, type LoadUnit } from './use-coach.ts';
+import { sessionPath, useLoadUnit, useSeconds, type LoadUnit } from './use-coach.ts';
 
 const BOOK = 'M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3zM5 17a3 3 0 0 1 3-3h11';
 /** The last seconds of the rest that sound (RN-SAU-EXECUCAO-013). */
@@ -144,7 +143,7 @@ function OpenPanel({ coach, workout, values, ending, online, typing, onExpand, o
     warning: online ? undefined : t.assistant.workout.webOffline,
   };
   const openFull = (
-    <Link className="mfp-chip" to={workout.target ? `${routes.workouts.session()}?member=${encodeURIComponent(workout.target.memberId)}` : routes.workouts.session()}>
+    <Link className="mfp-chip" to={sessionPath(workout)}>
       {t.assistant.workout.openFull}
     </Link>
   );
