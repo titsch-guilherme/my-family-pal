@@ -68,6 +68,16 @@ describe('a workout plan put together on request, with the real services', () =>
     expect(await refused(world, { ...CYCLE, workouts: [PUSH, invented] })).toContain('not_found');
   });
 
+  it('shows the note of an exercise whole, or asks for a shorter one', async () => {
+    const world = await setup();
+    const noted = (note: string, sets: readonly object[] = reps(3, 10)) => ({ ...CYCLE, workouts: [PUSH, { ...CORE, exercises: [{ exerciseId: 'barbell-bench-press', sets, note }] }] });
+    const { card } = await propose(world, noted('Desça devagar'));
+    expect(card).toMatchObject({ items: [{}, { lines: [expect.stringMatching(/ · Desça devagar$/)] }] });
+    expect(await refused(world, noted('a'.repeat(61)))).toContain('must NOT have more than 60');
+    const long = Array.from({ length: 20 }, (_, index) => ({ reps: 100 + index }));
+    expect(await refused(world, noted('a'.repeat(60), long))).toMatch(/does not fit in the card/);
+  });
+
   it('[RF-IA-PLANOS-001] C04 Ajustar por conversa', async () => {
     const world = await setup();
     const first = await propose(world, CYCLE);
@@ -77,6 +87,21 @@ describe('a workout plan put together on request, with the real services', () =>
     expect((await world.read(first.conversationId, guilherme)).messages[1].parts[0]).toMatchObject({ state: 'superseded' });
     expect(second.card).toMatchObject({ items: [{ title: 'A · Empurrar' }] });
     expect(docsOf(world, 'WORKOUT')).toEqual([]);
+  });
+
+  it('[RF-IA-PLANOS-001] C09 Proposta expira: outro pedido, que não é ajuste dela', async () => {
+    const world = await setup();
+    const { card, conversationId } = await propose(world, CYCLE);
+    world.model.add(say('Três pessoas.'));
+    await world.send({ conversationId, text: 'quantos somos?' }, guilherme);
+    // While it was being answered, the model did not take it for one that ran out of time.
+    expect(JSON.stringify(world.model.requests.at(-1)?.messages)).toContain('superseded');
+    expect((await world.read(conversationId, guilherme)).messages[1].parts[0]).toMatchObject({ state: 'expired' });
+    expect(await world.touch(card.pendingActionId, 'confirm', guilherme)).not.toBe('saved');
+    expect(docsOf(world, 'WORKOUT')).toEqual([]);
+    // It can still be adjusted, and is then replaced.
+    await propose(world, { ...CYCLE, workouts: [PUSH], cycle: [PUSH.name] }, { text: 'tira o core do plano', conversationId });
+    expect((await world.read(conversationId, guilherme)).messages[1].parts[0]).toMatchObject({ state: 'superseded' });
   });
 
   it('[RF-IA-PLANOS-001] C06 Salvar', async () => {
@@ -150,6 +175,17 @@ describe('a workout plan put together on request, with the real services', () =>
       expect(await partsOf(world, conversationId)).toMatchObject([{ type: 'proposal', state: 'saved' }]);
       expect(await partsOf(world, conversationId)).toHaveLength(1);
     }
+  });
+
+  it('discarded after an answer that was lost, the record still says what was made', async () => {
+    const world = await setup();
+    const { card } = await propose(world, CYCLE);
+    world.lost.add('SetWorkoutPlan');
+    await world.touch(card.pendingActionId, 'confirm', guilherme);
+    expect(await world.touch(card.pendingActionId, 'reject', guilherme)).toBe('discarded');
+    expect(docsOf(world, 'WORKOUT')).toHaveLength(2);
+    const outcomes = (await world.actionsOf(guilherme)).items.map(({ summary, outcome }) => `${summary} (${outcome})`);
+    expect(outcomes).toEqual(expect.arrayContaining(['Novo treino: A · Empurrar (done)', 'Novo treino: B · Core (done)', 'Criar plano de treino: Força (failed)']));
   });
 
   it('[RF-IA-PLANOS-001] C08 Descartar', async () => {

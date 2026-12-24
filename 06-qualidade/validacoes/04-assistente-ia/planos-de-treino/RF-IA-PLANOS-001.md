@@ -92,7 +92,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C08 Descartar | agente | — | N/A — observado em uso por telemetria (ADR-0053) | — | — | — |
 | C08 Descartar | web | — | N/A — observado em uso por telemetria (ADR-0053) | — | — | — |
 | C09 Proposta expira | agente | unitário | `codigo/servicos/api-agente/tests/agent/rf-ia-propostas.test.ts` | Local (Vitest) | E1 | passou |
-| C09 Proposta expira | agente | mockado | `codigo/servicos/api-agente/tests/conversations/plan-proposal.test.ts` | Local (Vitest) | E1 | passou |
+| C09 Proposta expira | agente | mockado | `codigo/servicos/api-agente/tests/conversations/plan-proposal.test.ts` | Local (Vitest) | E2 | passou |
 | C09 Proposta expira | sau |  |  |  |  |  |
 | C09 Proposta expira | and |  |  |  |  |  |
 | C09 Proposta expira | ios |  |  |  |  |  |
@@ -115,6 +115,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | Execução | Data | SHA | Onde | Resultado | Registro e evidência |
 |---|---|---|---|---|---|
 | E1 | 2026-12-24 | `3e390c12` | Local Linux (nuvem): Vitest (api-agente: 396) | passou | PR titsch-guilherme/my-family-pal#524; anexos em `06-qualidade/auditorias-de-desenvolvimento/04-assistente-ia/_local/` |
+| E2 | 2026-12-24 | `fd2ba861` | Local Linux (nuvem): Vitest (api-agente: 398) | passou | PR titsch-guilherme/my-family-pal#524; o cartão expira quando o pedido seguinte não é ajuste dele (C09) |
 
 ## 3. RNF verificados junto
 
