@@ -124,6 +124,7 @@ public struct FakePanel: Sendable {
         let (h, m) = switch state {
         case "vazio", "guiaAlimentacao", "guiaSaude": (9, 0)
         case "sequenciaZerada": (12, 0)
+        case "nadaPendente": (12, 30)
         case "treinoEmAndamento": (18, 20)
         case "acimaDaMeta", "feito": (21, 30)
         default: (19, 30)

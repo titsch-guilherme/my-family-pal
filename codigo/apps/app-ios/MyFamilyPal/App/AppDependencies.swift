@@ -38,6 +38,7 @@ struct FeatureModules {
 /// What sign-out erases besides the cache. The session provider is made before the modules, so they arrive here later.
 @MainActor private final class SignOutCleanup {
     var workouts: WorkoutsModule?
+    var home: HomeModel?
 }
 
 /// Composition root: o único lugar que conhece todos os módulos e monta as dependências (injeção manual). Cada variante
@@ -61,25 +62,26 @@ final class AppDependencies {
     let goals: GoalsModule
     let assistant: AssistantModule
     /// The Home's state, kept while the app runs (the Home keeps its data between destinations).
-    @ObservationIgnored private(set) lazy var homeModel: HomeModel = home.makeModel(preferences: router.preferences, connectivity: connectivity)
+    let homeModel: HomeModel
     /// Modules the Home reads and shows here: those of the destinations this variant has (ADR-0051, DEC-330).
     var homeLaunched: HomeLaunched {
-        HomeLaunched(assistant: router.available.contains(.assistant), menu: router.available.contains(.nutrition),
-                     recipes: router.available.contains(.nutrition), workouts: router.available.contains(.health))
+        HomeLaunched(assistant: router.available.contains(.assistant), nutrition: router.available.contains(.nutrition),
+                     health: router.available.contains(.health))
     }
     @ObservationIgnored private let preferencesBackend: any PreferencesBackend
     @ObservationIgnored private let connectivity: any ConnectivityMonitor
+    @ObservationIgnored private let reconnect: ReconnectRegistration
     /// Link aberto ao iniciar (só a variante Mock, nos testes E2E): no simulador o link universal de convite abre no
     /// Safari, porque o domínio do ambiente não é verificado (ADR-0044).
     private let launchLink: URL?
 
     /// `available`: destinos que a variante mostra (Dev e Prod: só os que têm serviço implementado). `offline` abre sem
     /// conexão, como no modo avião (RF-APP-DADOS-003/-004; só a variante Mock, porque o simulador não corta a rede pelo
-    /// Maestro). `modules` recebe o cliente HTTP, a sessão e o ambiente de dados já montados.
+    /// Maestro). `modules` recebe o cliente HTTP, a sessão, o ambiente de dados da família e o cache do aparelho já montados.
     /// `preferences` gives where the member's preferences live (ADR-0070): the service in Dev and Prod, memory in Mock.
     init(config: AppConfig, session inner: any SessionProvider, available: [MFPNavigation.Tab], launchLink: URL? = nil, offline: Bool = false,
          preferences: (_ client: APIClient) -> any PreferencesBackend,
-         modules: (_ client: APIClient, _ session: any SessionProvider, _ data: FamilyDataEnvironment) -> FeatureModules) {
+         modules: (_ client: APIClient, _ session: any SessionProvider, _ data: FamilyDataEnvironment, _ cache: any CacheStore) -> FeatureModules) {
         // The order kept only on the device before ADR-0070 is left behind: the member's order now comes from the service.
         UserDefaults.standard.removeObject(forKey: AppRouter.legacyOrderKey)
         let router = AppRouter(preferences: MemberPreferencesStore(storage: UserDefaultsPendingStorage()), available: available)
@@ -87,6 +89,8 @@ final class AppDependencies {
         let cache: any CacheStore = (try? SwiftDataCacheStore.make()) ?? InMemoryCacheStore()
         let cleanup = SignOutCleanup()
         let session = AppSession(inner: inner) {
+            // First what is still reading, so nothing is kept again after the erase.
+            await cleanup.home?.sessionEnded()
             await cache.removeAll()
             await cleanup.workouts?.signedOut()
             await router.sessionEnded()
@@ -106,14 +110,17 @@ final class AppDependencies {
         self.connectivity = connectivity
         preferencesBackend = preferences(apiClient)
         // The connection is back: what waited is sent and the service is read again (ADR-0042).
-        connectivity.onReconnect { [weak router] in
+        // Kept while the app runs: dropped, the registration would be cancelled at once.
+        reconnect = connectivity.onReconnect { [weak router] in
             guard let store = router?.preferences else { return }
             Task { await store.retry(); await store.refresh() }
         }
-        let built = modules(apiClient, session, FamilyDataEnvironment(connectivity: connectivity, cache: cache))
+        let built = modules(apiClient, session, FamilyDataEnvironment(connectivity: connectivity, cache: cache), cache)
         account = built.account
         family = built.family
         home = built.home
+        homeModel = built.home.makeModel(preferences: router.preferences, connectivity: connectivity)
+        cleanup.home = homeModel
         foods = built.foods
         recipes = built.recipes
         menu = built.menu

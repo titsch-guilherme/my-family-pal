@@ -38,8 +38,10 @@ public final class WorkoutsModule: Sendable {
 
     /// Raiz de Saúde → Treinos; `sectionNav` é o seletor de seção do destino Saúde (o app o desenha) e `onDepthChange`
     /// avisa quando a tela sai da raiz (para esconder a TabBar no celular).
-    @MainActor public func makeRootView(sectionNav: AnyView = AnyView(EmptyView()), onDepthChange: @escaping (Bool) -> Void = { _ in }) -> some View {
-        WorkoutsRootView(useCases: useCases, flow: WorkoutsFlow(destination: .shared), sectionNav: sectionNav, onDepthChange: onDepthChange)
+    @MainActor public func makeRootView(sectionNav: AnyView = AnyView(EmptyView()), onDepthChange: @escaping (Bool) -> Void = { _ in },
+                                         resuming: Bool = false, onResumed: @escaping () -> Void = {}) -> some View {
+        WorkoutsRootView(useCases: useCases, flow: WorkoutsFlow(destination: .shared), sectionNav: sectionNav, onDepthChange: onDepthChange,
+                         resuming: resuming, onResumed: onResumed)
     }
 }
 

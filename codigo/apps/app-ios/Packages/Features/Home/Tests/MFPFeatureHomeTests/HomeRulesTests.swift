@@ -58,17 +58,6 @@ import Testing
         #expect(nextMeal([nil], now: at(12)) == nil)
     }
 
-    @Test("[RF-INI-RESUMO-004] C01 próximo treino hoje, amanhã ou na data")
-    func nextWorkoutDays() {
-        let plan = WorkoutPlanView(days: [PlanDay(weekday: 3, workoutId: "W-A", time: "18:00")],
-                                   next: .init(weekday: 3, workoutId: "W-A", workoutName: "Treino A"))
-        #expect(nextWorkout(plan, now: at(9))?.day == .tomorrow)
-        #expect(nextWorkout(plan, now: at(9))?.time == "18:00")
-        #expect(nextWorkout(plan, now: at(9, 0, tuesday.adding(days: 1)))?.day == .today)
-        #expect(nextWorkout(plan, now: at(9, 0, tuesday.adding(days: 2)))?.day == .onDate(LocalDate(2026, 12, 16)))
-        #expect(nextWorkout(nil, now: at(9)) == nil)
-    }
-
     @Test("[RF-INI-RESUMO-002] C01 ordem dos avisos e dispensa por item")
     func notices() {
         let invite = FailedInvite(inviteId: "I-ANA", invitedName: "Ana", targetMemberId: "M-ANA")
@@ -85,43 +74,8 @@ import Testing
         #expect(noticeStack(failedInvites: [], menu: nil, menuLaunched: false, weekStart: LocalDate(2026, 12, 7), dismissed: { _ in false }).isEmpty)
     }
 
-    @Test("[RF-INI-PASSOS-001] C01 família recém-criada vê os quatro passos em ordem")
-    func fourSteps() {
-        let facts = StepFacts(isAdmin: true, otherMembers: 0, recipes: 0, ownWorkouts: 0, ownConversations: 0, assistantLaunched: true)
-        #expect(firstSteps(facts, dismissed: false)?.map(\.step) == [.addMembers, .firstRecipe, .firstWorkout, .talkToAssistant])
-    }
-
-    @Test("[RF-INI-PASSOS-001] C03 quem não é administrador não vê adicionar membros")
-    func notAdmin() {
-        let facts = StepFacts(isAdmin: false, otherMembers: nil, recipes: 0, ownWorkouts: 0, ownConversations: 0, assistantLaunched: true)
-        #expect(firstSteps(facts, dismissed: false)?.map(\.step) == [.firstRecipe, .firstWorkout, .talkToAssistant])
-    }
-
-    @Test("[RF-INI-PASSOS-001] C04 sem assistente lançado o passo não aparece")
-    func noAssistant() {
-        let facts = StepFacts(isAdmin: true, otherMembers: 0, recipes: 0, ownWorkouts: 0, ownConversations: nil, assistantLaunched: false)
-        #expect(firstSteps(facts, dismissed: false)?.contains { $0.step == .talkToAssistant } == false)
-    }
-
-    @Test("[RF-INI-PASSOS-001] C05 tudo feito ou dispensado esconde a área")
-    func allDoneHides() {
-        let done = StepFacts(isAdmin: true, otherMembers: 2, recipes: 3, ownWorkouts: 1, ownConversations: 1, assistantLaunched: true)
-        #expect(firstSteps(done, dismissed: false) == nil)
-        let fresh = StepFacts(isAdmin: true, otherMembers: 0, recipes: 0, ownWorkouts: 0, ownConversations: 0, assistantLaunched: true)
-        #expect(firstSteps(fresh, dismissed: true) == nil)
-    }
-
-    @Test("[RF-INI-PASSOS-002] C01 o passo feito fica marcado como feito")
-    func stepDone() {
-        let facts = StepFacts(isAdmin: true, otherMembers: 0, recipes: 4, ownWorkouts: 0, ownConversations: 0, assistantLaunched: true)
-        #expect(firstSteps(facts, dismissed: false)?.first { $0.step == .firstRecipe }?.done == true)
-    }
-
-    @Test("[RF-INI-RESUMO-009] o dia da semana do serviço de saúde vira o dia ISO")
+    @Test("a semana começa na segunda-feira")
     func weekdays() {
-        #expect(HTTPHomeGateway.weekday("mon") == 1)
-        #expect(HTTPHomeGateway.weekday("wed") == 3)
-        #expect(HTTPHomeGateway.weekday("sun") == 7)
         #expect(LocalDate(2026, 12, 8).weekday == 2)
         #expect(weekStartOf(LocalDate(2026, 12, 13)) == LocalDate(2026, 12, 7))
     }

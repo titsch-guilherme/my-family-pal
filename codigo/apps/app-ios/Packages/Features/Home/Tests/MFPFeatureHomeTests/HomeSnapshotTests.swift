@@ -20,59 +20,53 @@ import UIKit
     /// 18:42 de 8 de dezembro no fuso do aparelho: a hora dos dados guardados no protótipo ("mostrando dados de 18:42").
     private static let savedAt = Calendar.current.date(from: DateComponents(year: 2026, month: 12, day: 8, hour: 18, minute: 42))!
 
-    private func capturar(_ id: String, estado: String? = nil, offline: Bool = false, dispensado: String? = nil,
-                          snackbar: String? = nil, carregando: Bool = false) async throws {
+    private func capturar(_ id: String, estado: String? = nil, offline: Bool = false, abaSaude: Bool = false, carregando: Bool = false) async throws {
         let preferences = MemberPreferencesStore()
-        if let dispensado { _ = preferences.update(dismissNotice: dispensado) }
+        if let recorde = FakeHomeGateway.bestStreak[estado ?? ""] { _ = preferences.update(homeBestStreak: recorde) }
         let connectivity = FixedConnectivity(online: true)
         let model = HomeModel(gateway: FakeHomeGateway(state: estado), preferences: preferences, connectivity: connectivity,
                               clock: { FakeHomeGateway.timeOf(estado) }, wallClock: { Self.savedAt })
         model.sessionName = "Guilherme Silva"
         if carregando { Task { await model.start(HomeLaunched()) } } else { await model.start(HomeLaunched()) }
         if offline { connectivity.set(false) }
-        let atalhos = HomeShortcuts.resolve(FakeHomeGateway.shortcuts[estado ?? ""], ordered: Tab.defaultOrder)
-        let center = MfpSnackbarCenter()
-        if let snackbar { center.show(MfpSnackbarMessage(snackbar)) }
-        let semBadge: Set<String> = ["familiaNova", "passoFeito", "acaoSemConexao", "nadaPendente"]
-        try await Captura.gravar(id, familiaBadge: !semBadge.contains(estado ?? "")) {
-            HomeView(model: model, navigator: SemNavegacao(), shortcuts: atalhos, launched: HomeLaunched(), snackbar: center)
+        try await Captura.gravar(id, familiaBadge: [nil, "semConexao"].contains(estado)) {
+            HomeView(model: model, navigator: SemNavegacao(), shortcuts: [], launched: HomeLaunched())
+                .environment(\.homeGuideModule, abaSaude ? .health : nil)
         }
     }
 
-    @Test("[RF-INI-RESUMO-001] [RF-INI-RESUMO-002] [RF-INI-RESUMO-003] [RF-INI-RESUMO-004] [RF-INI-RESUMO-005] [RF-INI-RESUMO-008] Início do protótipo")
-    func inicio() async throws { try await capturar("inicio") }
+    @Test("[RF-INI-PAINEL-001] a [RF-INI-PAINEL-012] o painel em andamento")
+    func andamento() async throws { try await capturar("painel-andamento") }
 
-    @Test("[RF-INI-RESUMO-002] C02 aviso dispensado: o próximo da pilha")
-    func avisoDispensado() async throws { try await capturar("inicio-aviso-dispensado", estado: "avisoDispensado") }
+    @Test("[RF-INI-PASSOS-004] C01 [RF-INI-PAINEL-009] C01 família nova: o guia e os widgets vazios")
+    func vazio() async throws { try await capturar("painel-vazio", estado: "vazio") }
 
-    @Test("[RF-INI-RESUMO-002] C03 nada pendente: sem avisos")
-    func nadaPendente() async throws { try await capturar("inicio-nada-pendente", estado: "nadaPendente") }
+    @Test("[RF-INI-PASSOS-004] C02 o guia na aba Alimentação")
+    func guiaAlimentacao() async throws { try await capturar("painel-guia-alimentacao", estado: "guiaAlimentacao") }
 
-    @Test("[RF-INI-PASSOS-001] C01 família recém-criada: os quatro passos")
-    func familiaNova() async throws { try await capturar("inicio-familia-nova", estado: "familiaNova") }
+    @Test("[RF-INI-PASSOS-004] C03 o guia na aba Saúde")
+    func guiaSaude() async throws { try await capturar("painel-guia-saude", estado: "guiaSaude", abaSaude: true) }
 
-    @Test("[RF-INI-PASSOS-002] C01 o passo feito sai da lista")
-    func passoFeito() async throws { try await capturar("inicio-passo-feito", estado: "passoFeito") }
+    @Test("[RF-INI-PAINEL-011] C02 acima da meta, sem vermelho")
+    func acimaDaMeta() async throws { try await capturar("painel-acima-da-meta", estado: "acimaDaMeta") }
 
-    @Test("[RF-INI-RESUMO-003] C04 às 23h é o lanche da noite")
-    func lancheDaNoite() async throws { try await capturar("inicio-lanche-da-noite", estado: "lancheDaNoite") }
+    @Test("[RF-INI-PAINEL-004] C02 treino em andamento")
+    func treinoEmAndamento() async throws { try await capturar("painel-treino-em-andamento", estado: "treinoEmAndamento") }
 
-    @Test("[RF-INI-ATALHO-001] C01 os atalhos escolhidos aparecem no Início")
-    func comAtalhos() async throws { try await capturar("inicio-com-atalhos", estado: "comAtalhos") }
+    @Test("[RF-INI-PAINEL-007] C01 C04 o dia completo, com a comemoração")
+    func feito() async throws { try await capturar("painel-feito", estado: "feito") }
 
-    @Test("[RF-INI-RESUMO-007] C01 o treino que falha mostra o erro no lugar dele")
-    func erroTreino() async throws { try await capturar("inicio-erro-treino", estado: "erroTreino") }
+    @Test("[RF-INI-PAINEL-008] C03 a sequência zerada e o recorde")
+    func sequenciaZerada() async throws { try await capturar("painel-sequencia-zerada", estado: "sequenciaZerada") }
 
-    @Test("[RF-INI-RESUMO-007] C02 sem conexão: o resumo guardado com a hora")
-    func semConexao() async throws { try await capturar("inicio-sem-conexao", estado: "semConexao", offline: true) }
+    @Test("[RF-INI-RESUMO-007] C01 Saúde fora do ar")
+    func erroSaude() async throws { try await capturar("painel-erro-saude", estado: "erroSaude") }
 
-    @Test("[RF-INI-RESUMO-007] C04 sem conexão a ação que muda dados da família explica")
-    func acaoSemConexao() async throws {
-        try await capturar("inicio-acao-sem-conexao", estado: "acaoSemConexao", offline: true, snackbar: T.dataOfflineAction)
-    }
+    @Test("[RF-INI-RESUMO-007] C02 C03 sem conexão: o guardado com a hora")
+    func semConexao() async throws { try await capturar("painel-sem-conexao", estado: "semConexao", offline: true) }
 
-    @Test("[RF-INI-RESUMO-008] carregando: os lugares dos cartões")
-    func carregando() async throws { try await capturar("inicio-carregando", estado: "carregando", carregando: true) }
+    @Test("[RF-INI-RESUMO-007] C05 a primeira abertura: o lugar dos widgets")
+    func carregando() async throws { try await capturar("painel-carregando", estado: "carregando", carregando: true) }
 }
 
 private struct SemNavegacao: Navigator { func go(to route: Route) {} }

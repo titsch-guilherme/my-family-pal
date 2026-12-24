@@ -1,44 +1,45 @@
 import Foundation
 
 // What the Home panel reads: the members and the two summaries of the day and of the period (GetHomeNutritionSummary and
-// GetHomeHealthSummary), the same as the web-app's (`modules/home/src/domain/summaries.ts`) and Android's.
+// GetHomeHealthSummary), the same as the web-app's (`modules/home/src/domain/summaries.ts`) and Android's. The names are the
+// contracts' own, so the answers decode straight into them, and what was read last is kept on the device the same way.
 
-public enum MemberKind: Sendable { case adult, dependent }
-public enum MemberStatus: Sendable { case pending, active, removed }
+public enum MemberKind: String, Codable, Sendable { case adult, dependent }
+public enum MemberStatus: String, Codable, Sendable { case pending, active, removed }
 
-public struct PanelMember: Equatable, Sendable {
+public struct PanelMember: Codable, Equatable, Sendable {
     public let memberId: String, displayName: String, kind: MemberKind, status: MemberStatus
     public init(memberId: String, displayName: String, kind: MemberKind, status: MemberStatus) {
         self.memberId = memberId; self.displayName = displayName; self.kind = kind; self.status = status
     }
 }
 
-public struct MacroToday: Equatable, Sendable {
+public struct MacroToday: Codable, Equatable, Sendable {
     public let consumedG: Double, targetG: Double?
     public init(consumedG: Double, targetG: Double?) { self.consumedG = consumedG; self.targetG = targetG }
 }
 
-public struct NutritionToday: Equatable, Sendable {
+public struct NutritionToday: Codable, Equatable, Sendable {
     public let consumedKcal: Double, targetKcal: Double?, carbs: MacroToday, protein: MacroToday, fat: MacroToday
     public init(consumedKcal: Double, targetKcal: Double?, carbs: MacroToday, protein: MacroToday, fat: MacroToday) {
         self.consumedKcal = consumedKcal; self.targetKcal = targetKcal; self.carbs = carbs; self.protein = protein; self.fat = fat
     }
 }
 
-public struct NutritionDay: Equatable, Sendable {
+public struct NutritionDay: Codable, Equatable, Sendable {
     public let date: LocalDate, plannedMeals: [MealSlot], loggedMeals: [MealSlot], mealsComplete: Bool
     public init(date: LocalDate, plannedMeals: [MealSlot], loggedMeals: [MealSlot], mealsComplete: Bool) {
         self.date = date; self.plannedMeals = plannedMeals; self.loggedMeals = loggedMeals; self.mealsComplete = mealsComplete
     }
 }
 
-public struct MemberNutrition: Equatable, Sendable {
+public struct MemberNutrition: Codable, Equatable, Sendable {
     public let memberId: String, today: NutritionToday, days: [NutritionDay]
     public init(memberId: String, today: NutritionToday, days: [NutritionDay]) { self.memberId = memberId; self.today = today; self.days = days }
     func on(_ date: LocalDate) -> NutritionDay? { days.first { $0.date == date } }
 }
 
-public struct NutritionSetup: Equatable, Sendable {
+public struct NutritionSetup: Codable, Equatable, Sendable {
     public var adultsWithTargets: Int, adults: Int, recipesReady: Int, recipesRequired: Int, everHadMenu: Bool, loggedAnyMeal: Bool
     public init(adultsWithTargets: Int, adults: Int, recipesReady: Int, recipesRequired: Int, everHadMenu: Bool, loggedAnyMeal: Bool) {
         self.adultsWithTargets = adultsWithTargets; self.adults = adults; self.recipesReady = recipesReady
@@ -46,7 +47,7 @@ public struct NutritionSetup: Equatable, Sendable {
     }
 }
 
-public struct HomeNutritionSummary: Equatable, Sendable {
+public struct HomeNutritionSummary: Codable, Equatable, Sendable {
     public let date: LocalDate, from: LocalDate, members: [MemberNutrition], setup: NutritionSetup
     public init(date: LocalDate, from: LocalDate, members: [MemberNutrition], setup: NutritionSetup) {
         self.date = date; self.from = from; self.members = members; self.setup = setup
@@ -54,28 +55,28 @@ public struct HomeNutritionSummary: Equatable, Sendable {
     func of(_ memberId: String) -> MemberNutrition? { members.first { $0.memberId == memberId } }
 }
 
-public enum WorkoutState: Sendable { case noPlan, rest, scheduled, inProgress, done }
+public enum WorkoutState: String, Codable, Sendable { case noPlan = "no_plan", rest, scheduled, inProgress = "in_progress", done }
 
-public struct HealthToday: Equatable, Sendable {
+public struct HealthToday: Codable, Equatable, Sendable {
     public let state: WorkoutState, workoutId: String?, workoutName: String?, time: String?, sessionId: String?
     public init(state: WorkoutState, workoutId: String?, workoutName: String?, time: String?, sessionId: String?) {
         self.state = state; self.workoutId = workoutId; self.workoutName = workoutName; self.time = time; self.sessionId = sessionId
     }
 }
 
-public struct HealthDay: Equatable, Sendable {
+public struct HealthDay: Codable, Equatable, Sendable {
     public let date: LocalDate, sessions: Int, workoutRequired: Bool, workoutComplete: Bool
     public init(date: LocalDate, sessions: Int, workoutRequired: Bool, workoutComplete: Bool) {
         self.date = date; self.sessions = sessions; self.workoutRequired = workoutRequired; self.workoutComplete = workoutComplete
     }
 }
 
-public struct TopGoal: Equatable, Sendable {
+public struct TopGoal: Codable, Equatable, Sendable {
     public let goalId: String, title: String, percentComplete: Int
     public init(goalId: String, title: String, percentComplete: Int) { self.goalId = goalId; self.title = title; self.percentComplete = percentComplete }
 }
 
-public struct MemberHealth: Equatable, Sendable {
+public struct MemberHealth: Codable, Equatable, Sendable {
     public let memberId: String, today: HealthToday, days: [HealthDay], topGoal: TopGoal?, activeGoals: Int
     public init(memberId: String, today: HealthToday, days: [HealthDay], topGoal: TopGoal?, activeGoals: Int) {
         self.memberId = memberId; self.today = today; self.days = days; self.topGoal = topGoal; self.activeGoals = activeGoals
@@ -83,14 +84,14 @@ public struct MemberHealth: Equatable, Sendable {
     func on(_ date: LocalDate) -> HealthDay? { days.first { $0.date == date } }
 }
 
-public struct HealthSetup: Equatable, Sendable {
+public struct HealthSetup: Codable, Equatable, Sendable {
     public var workouts: Int, hasPlan: Bool, everHadGoal: Bool, hasProgress: Bool
     public init(workouts: Int, hasPlan: Bool, everHadGoal: Bool, hasProgress: Bool) {
         self.workouts = workouts; self.hasPlan = hasPlan; self.everHadGoal = everHadGoal; self.hasProgress = hasProgress
     }
 }
 
-public struct HomeHealthSummary: Equatable, Sendable {
+public struct HomeHealthSummary: Codable, Equatable, Sendable {
     public let date: LocalDate, from: LocalDate, members: [MemberHealth], setup: HealthSetup
     public init(date: LocalDate, from: LocalDate, members: [MemberHealth], setup: HealthSetup) {
         self.date = date; self.from = from; self.members = members; self.setup = setup

@@ -2,6 +2,11 @@ import MFPDesignSystem
 import MFPNavigation
 import SwiftUI
 
+extension EnvironmentValues {
+    /// The tab the guide opens on, instead of the first with steps to do: only for the captures.
+    @Entry var homeGuideModule: GuideTabId?
+}
+
 /// Guide per module of a new family (RF-INI-PASSOS-004): the design system's SetupGuide, one tab per module with steps to do.
 struct GuideCard: View {
     let tabs: [GuideTab]
@@ -9,10 +14,11 @@ struct GuideCard: View {
     let navigate: (Route) -> Void
     let dismiss: () -> Void
     @State private var asked: GuideTabId?
+    @Environment(\.homeGuideModule) private var opening
 
     var body: some View {
         // The first tab with steps to do, until the person picks another; a tab that got done gives way to the first again.
-        if let at = tabs.firstIndex(where: { $0.id == asked }) ?? tabs.indices.first {
+        if let at = tabs.firstIndex(where: { $0.id == asked ?? opening }) ?? tabs.indices.first {
             MfpSetupGuide(overline: T.homeStepsTitle, title: Self.title(tabs[at].id), steps: tabs[at].steps.map(step),
                           progressText: { T.homeGuideProgress("\($0)", "\($1)") }, doneText: T.menuGuideDoneStep,
                           dismissTitle: T.homeDismiss, onDismiss: dismiss, displayTitle: true) {

@@ -153,14 +153,15 @@ struct RootView: View {
         case .home:
             NavigationStack {
                 // The Home draws its own TopBar (greeting, date, "Atualizar" and the avatar).
-                dependencies.home.makeRootView(model: dependencies.homeModel, navigator: router, shortcuts: router.homeShortcuts,
+                dependencies.home.makeRootView(model: dependencies.homeModel, navigator: HomeNavigator(dependencies), shortcuts: router.homeShortcuts,
                                                launched: dependencies.homeLaunched, reselections: router.reselections(of: .home))
                     .toolbar(.hidden, for: .navigationBar)
             }
         case .health where router.section(of: .health) == .workouts:
             // Treinos desenha a própria TopBar (sobretítulo "Saúde", biblioteca) com o seletor de seção abaixo dela.
             NavigationStack {
-                dependencies.workouts.makeRootView(sectionNav: AnyView(healthSections), onDepthChange: { router.workoutsDeep = $0 })
+                dependencies.workouts.makeRootView(sectionNav: AnyView(healthSections), onDepthChange: { router.workoutsDeep = $0 },
+                                                    resuming: router.workoutToResume != nil, onResumed: { router.workoutToResume = nil })
                     .toolbar(.hidden, for: .navigationBar)
             }
         case .health where [.goals, .measurements].contains(router.section(of: .health)):
@@ -300,3 +301,25 @@ struct RootView: View {
 }
 
 private struct InviteItem: Identifiable { let token: String; var id: String { token } }
+
+/// Where the Home leads: the router, after telling the section that opens whose data it shows and to start from its root.
+struct HomeNavigator: Navigator {
+    let router: AppRouter
+    let foods: FoodsChanges
+    let menu: MenuFlow
+
+    @MainActor init(_ dependencies: AppDependencies) {
+        router = dependencies.router; foods = dependencies.foods.changes; menu = dependencies.menu.flow
+    }
+
+    func go(to route: Route) {
+        switch route {
+        case .memberDiary(let id), .memberTargets(let id): foods.memberId = id; foods.date = nil
+        case .menuToday: menu.stack = []
+        default: break
+        }
+        router.go(to: route)
+    }
+
+    func allows(_ route: Route) -> Bool { router.allows(route) }
+}

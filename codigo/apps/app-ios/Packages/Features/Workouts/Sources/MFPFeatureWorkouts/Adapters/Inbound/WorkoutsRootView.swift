@@ -7,6 +7,9 @@ public struct WorkoutsRootView: View {
     let useCases: WorkoutsUseCases
     let sectionNav: AnyView
     let onDepthChange: (Bool) -> Void
+    /// The Home asked for the workout in progress; `onResumed` says it was opened.
+    let resuming: Bool
+    let onResumed: () -> Void
     /// Toque no destino atual (RF-APP-NAV-003 C03): numa tela interna, volta à raiz da seção.
     @Environment(\.mfpReselections) private var reselections
     @State private var flow: WorkoutsFlow
@@ -16,8 +19,10 @@ public struct WorkoutsRootView: View {
     @State private var exercise: ExerciseModel?
     @State private var summary: SummaryModel?
 
-    public init(useCases: WorkoutsUseCases, flow: WorkoutsFlow = WorkoutsFlow(), sectionNav: AnyView, onDepthChange: @escaping (Bool) -> Void = { _ in }) {
+    public init(useCases: WorkoutsUseCases, flow: WorkoutsFlow = WorkoutsFlow(), sectionNav: AnyView, onDepthChange: @escaping (Bool) -> Void = { _ in },
+                resuming: Bool = false, onResumed: @escaping () -> Void = {}) {
         self.useCases = useCases; self.sectionNav = sectionNav; self.onDepthChange = onDepthChange
+        self.resuming = resuming; self.onResumed = onResumed
         flow.freeWorkoutName = T.workoutsFreeWorkout
         flow.language = Fmt.language
         _flow = State(initialValue: flow)
@@ -30,6 +35,11 @@ public struct WorkoutsRootView: View {
             .onChange(of: flow.stack) { _, stack in onDepthChange(!stack.isEmpty); prepare() }
             .onChange(of: reselections) { _, _ in if !flow.stack.isEmpty { flow.reset() } }
             .onAppear { prepare(); onDepthChange(!flow.stack.isEmpty) }
+            .task(id: resuming) {
+                guard resuming else { return }
+                await training.resumeOwn()
+                onResumed()
+            }
     }
 
     /// Modelos das telas empilhadas, criados ao entrar.

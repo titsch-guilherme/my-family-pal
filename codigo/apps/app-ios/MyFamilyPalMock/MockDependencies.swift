@@ -36,11 +36,11 @@ extension AppDependencies {
                                available: MFPNavigation.Tab.defaultOrder,
                                launchLink: launchArgument("mfp.link").flatMap { URL(string: $0) },
                                offline: offline,
-                               preferences: { _ in DeviceMemberPreferences(session: sessionProvider, offline: offline) }) { _, session, data in
+                               preferences: { _ in DeviceMemberPreferences(session: sessionProvider, offline: offline) }) { _, session, data, cache in
             FeatureModules(
                 account: .fake(session: session, environment: environment, persona: persona),
                 family: .fake(session: session, environment: environment, persona: persona, data: data),
-                home: HomeModule(gateway: FakeHomeGateway(), clock: { FakeHomeGateway.timeOf(nil) }),
+                home: HomeModule(gateway: FakeHomeGateway(), store: DeviceHomeStore(cache: cache), clock: { FakeHomeGateway.timeOf(nil) }),
                 foods: .fake(gateway: FakeFoodsGateway(answersAfter: .seconds(launchArgument("mfp.slow").flatMap(Int.init) ?? 0))),
                 recipes: .fake(),
                 menu: .fake(),
