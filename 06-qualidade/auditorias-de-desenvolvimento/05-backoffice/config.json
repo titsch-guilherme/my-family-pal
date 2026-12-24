@@ -1,5 +1,5 @@
 {
- "descricao": "Suítes que provam o módulo 05 (backoffice). Mesmo formato do config.json do módulo 01. `web.base` é o Vite do web-admin-app no ambiente local (porta 3200). O painel não tem layout próprio para telas estreitas, por isso o roteiro só captura `expanded` e `large`. As suítes do servidor MCP e da api-agente entram com o código delas.",
+ "descricao": "Suítes que provam o módulo 05 (backoffice). Mesmo formato do config.json do módulo 01. `web.base` é o Vite do web-admin-app no ambiente local (porta 3200). O painel não tem layout próprio para telas estreitas, por isso o roteiro só captura `expanded` e `large`. A suíte do servidor MCP entra com o código dele.",
  "aderencia_minima": 0.95,
  "contrato": "backoffice",
  "web": {
@@ -62,6 +62,12 @@
    "nome": "saude-query-side",
    "pasta": "codigo/servicos/servicos-cqrs/servico-saude/query-side",
    "comando": "node_modules/.bin/vitest run --reporter=default --reporter=junit --outputFile.junit={saida}"
+  },
+  {
+   "componente": "api-agente",
+   "nome": "api-agente",
+   "pasta": "codigo/servicos/api-agente",
+   "comando": "node_modules/.bin/vitest run --reporter=default --reporter=junit --outputFile.junit={saida}"
   }
  ],
  "excecoes_aderencia": [],
@@ -87,22 +93,6 @@
    "decisao": "DEC-1441",
    "gatilho": "cartão do assistente na ficha da família",
    "motivo": "A ficha da família ainda não existe no painel."
-  },
-  {
-   "rf": "RF-BKO-USOIA-002",
-   "componentes": [
-    "web-admin-app"
-   ],
-   "casos": [
-    "C04"
-   ],
-   "verificacoes": [
-    "casos",
-    "criterios"
-   ],
-   "decisao": "DEC-1441",
-   "gatilho": "serviço de gestão do assistente no api-agente",
-   "motivo": "Sem o serviço, mudar o teto no painel ainda não chega ao app da família."
   }
  ],
  "nativos": [

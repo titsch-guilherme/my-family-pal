@@ -26,6 +26,7 @@ Node 26.14.0, TypeScript 7.0.2 e **Fastify 5.12.8**, arquitetura hexagonal ([ADR
 | `CMD-ResolvePendingAction` | Pronto para confirmações, de uma ação ou de uma lista. Propostas entram com os RFs delas |
 | `CMD-UndoAssistantAction` | Pronto para o registro de progresso e o "comi o planejado", por 10 minutos. O que desfaz fica no registro da ação, com só o id do que foi criado, e o serviço dono decide com a permissão do momento |
 | `QRY-ListConversations`, `QRY-GetConversation`, `CMD-DeleteConversation`, `CMD-DeleteAllConversations` | Prontos |
+| `admin/*`: `AdminGetAssistantUsage`, `AdminGetAssistantUsageSettings`, `AdminListAssistantSettingChanges`, `AdminSetAssistantMonthlyCap`, `AdminSetAssistantRequestLimits` | Prontos, na API de gestão do backoffice. Exceções por família, pausas, alertas e confirmações entram com os RFs deles |
 | Demais contratos de `codigo/contratos/agent` | A fazer |
 
 Ações: `COMMANDS`, em `scripts/generate-tools.ts`, diz quais commands o assistente usa. Cada um tem o seu cartão em `adapters/outbound/tools`: `confirmations.ts` (o que muda, antes do toque) ou `results.ts` (o que mudou, quando o contrato não pede confirmação). Um command sem cartão impede o serviço de subir. Hoje há as ações da família, a exclusão de alimento, receita e treino, os registros de progresso (criar, corrigir e excluir) e, no diário, "comi o planejado", alterar e excluir; as outras entram com os RFs dos módulos delas.
@@ -46,7 +47,7 @@ pnpm --filter @mfp/api-agente generate:texts       # depois de mudar no catálog
 pnpm --filter @mfp/api-agente dev                 # http://localhost:4000/agent/v1/..., noutro (a borda já aponta para a 8080)
 ```
 
-`main/lambda.ts` é a entrada da Lambda (`dist/lambda`), a que está na AWS, e `main/runtime.ts` a do container do AgentCore (`dist/container`). `main/account-erasure-lambda.ts` (`dist/account-erasure`) apaga o histórico de quem excluiu a conta. `main/server.ts` e `main/local.ts` são só da máquina local: o `build` falha se algo deles chegar ao pacote (ADR-0067).
+`main/lambda.ts` é a entrada da Lambda (`dist/lambda`), a que está na AWS, e `main/runtime.ts` a do container do AgentCore (`dist/container`). `main/account-erasure-lambda.ts` (`dist/account-erasure`) apaga o histórico de quem excluiu a conta. `main/admin-commands-lambda.ts` e `main/admin-queries-lambda.ts` (`dist/admin-commands`, `dist/admin-queries`) atendem os operadores do backoffice, com o login deles e o `@mfp/admin-kit`; não têm acesso às conversas. `main/server.ts` e `main/local.ts` são só da máquina local: o `build` falha se algo deles chegar ao pacote (ADR-0067).
 
 ## Configuração
 
@@ -62,6 +63,9 @@ pnpm --filter @mfp/api-agente dev                 # http://localhost:4000/agent/
 | `MODEL_PRICES` | US$ por milhão de tokens: entrada, saída, leitura e escrita de cache. Obrigatória com um modelo |
 | `MODEL_FIELDS` | JSON com opções próprias do modelo (quanto ele raciocina, por exemplo) |
 | `GUARDRAIL_ID`, `GUARDRAIL_VERSION` | Filtro de conteúdo: lê o pedido atual e a resposta, não o histórico. Obrigatório com um modelo fora do ambiente local |
-| `TURN_TOOL_CALLS`, `TURN_MODEL_CALLS`, `TURN_DURATION_MS`, `TURN_INPUT_TOKENS`, `TURN_OUTPUT_TOKENS` | Limites de um pedido (ADR-0063). Padrão: 8, 6, 60000, 40000, 1000 |
+| `TURN_OUTPUT_TOKENS` | Tamanho máximo de uma resposta do modelo. Padrão: 1000 |
 | `REQUESTS_PER_MINUTE`, `REQUESTS_PER_DAY` | Cota por pessoa (`RNF-AGENTE-CUSTOS-002`). Padrão: 10, 200 |
-| `FAMILY_MONTHLY_USD` | Teto mensal da família (`RNF-CUSTOS-006`). Padrão: 3 |
+
+O teto mensal da família (`RNF-CUSTOS-006`) e os limites de um pedido (ADR-0063) não são variáveis: a equipe os muda no backoffice, e o serviço os lê da tabela a cada pedido. Os padrões e as faixas estão em `src/domain/usage-settings.ts`; um valor fora da faixa vale como o padrão.
+
+As duas Lambdas de gestão recebem também as variáveis do `@mfp/admin-kit`, postas pelo CDK ([README do pacote](../../pacotes/admin-kit/README.md)).
