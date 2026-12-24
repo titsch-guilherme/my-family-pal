@@ -51,6 +51,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C01 Ajustar um limite | admin | mockado | `codigo/apps/web-admin-app/tests/assistant-usage.test.tsx` | Local (Vitest) | E1 | passou |
 | C01 Ajustar um limite | admin | screenshot (Chromium, captura `bko-uso-do-assistente-impacto-limite`) | `06-qualidade/auditorias-de-desenvolvimento/05-backoffice/roteiro-de-captura.json` | Local (Chromium) | E1 | passou |
 | C02 Faixa permitida | admin | mockado | `codigo/apps/web-admin-app/tests/assistant-usage.test.tsx` | Local (Vitest) | E1 | passou |
+| C02 Faixa permitida | admin | screenshot (Chromium, captura `bko-uso-do-assistente-fora-da-faixa`) | `06-qualidade/auditorias-de-desenvolvimento/05-backoffice/roteiro-de-captura.json` | Local (Chromium) | E1 | passou |
 | C03 Erro de permissão continua sem repetição | admin | mockado | `codigo/apps/web-admin-app/tests/assistant-usage.test.tsx` | Local (Vitest) | E1 | passou |
 | C03 Erro de permissão continua sem repetição | admin | screenshot (Chromium, captura `bko-uso-do-assistente-config`) | `06-qualidade/auditorias-de-desenvolvimento/05-backoffice/roteiro-de-captura.json` | Local (Chromium) | E1 | passou |
 

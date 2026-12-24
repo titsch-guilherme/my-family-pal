@@ -66,7 +66,45 @@
  ],
  "excecoes_aderencia": [],
  "telas_por_plataforma": [],
- "adiamentos": [],
+ "adiamentos": [
+  {
+   "rf": "RF-BKO-USOIA-005",
+   "telas": [
+    "FichaFamilia"
+   ],
+   "componentes": [
+    "web-admin-app"
+   ],
+   "casos": [
+    "C01"
+   ],
+   "verificacoes": [
+    "casos",
+    "criterios",
+    "visual",
+    "design"
+   ],
+   "decisao": "DEC-1441",
+   "gatilho": "cartão do assistente na ficha da família",
+   "motivo": "A ficha da família ainda não existe no painel."
+  },
+  {
+   "rf": "RF-BKO-USOIA-002",
+   "componentes": [
+    "web-admin-app"
+   ],
+   "casos": [
+    "C04"
+   ],
+   "verificacoes": [
+    "casos",
+    "criterios"
+   ],
+   "decisao": "DEC-1441",
+   "gatilho": "serviço de gestão do assistente no api-agente",
+   "motivo": "Sem o serviço, mudar o teto no painel ainda não chega ao app da família."
+  }
+ ],
  "nativos": [
   {
    "componente": "Janela de passkey do navegador (RF-BKO-ACESSO-001, -002, -004)",
@@ -483,13 +521,6 @@
     "C02"
    ],
    "motivo": "Comportamento sem desenho novo (o resultado reaproveita uma tela já capturada): provado por teste de interface e, onde a tabela pede, pela jornada E2E."
-  },
-  {
-   "rf": "RF-BKO-USOIA-004",
-   "criterios": [
-    "C02"
-   ],
-   "motivo": "Variação de um estado já capturado (mensagem de erro, botão ausente ou desligado, filtro aplicado), sem desenho próprio no protótipo: provada por teste de tela, com linha de nível screenshot."
   },
   {
    "rf": "RF-BKO-USOIA-006",

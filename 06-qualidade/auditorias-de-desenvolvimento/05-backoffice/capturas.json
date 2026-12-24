@@ -722,18 +722,20 @@
       "tela": "UsoDoAssistente",
       "estado": "foraDaFaixa",
       "rfs": [
-        "RF-BKO-USOIA-002"
+        "RF-BKO-USOIA-002",
+        "RF-BKO-USOIA-004"
       ],
       "criterios": [
-        "RF-BKO-USOIA-002:C03"
+        "RF-BKO-USOIA-002:C03",
+        "RF-BKO-USOIA-004:C02"
       ],
       "tamanho": "expanded",
       "tema": "claro",
-      "descricao": "Teto fora da faixa",
+      "descricao": "Teto e limite fora da faixa",
       "roteiro": "bko-uso-do-assistente-fora-da-faixa",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 16207)",
-      "sha": "d4caee5e3",
-      "capturado_em": "2026-12-24T11:27:15",
+      "sha": "339fc64c1",
+      "capturado_em": "2026-12-24T11:30:29",
       "origem": "playwright"
     },
     {
@@ -743,18 +745,20 @@
       "tela": "UsoDoAssistente",
       "estado": "foraDaFaixa",
       "rfs": [
-        "RF-BKO-USOIA-002"
+        "RF-BKO-USOIA-002",
+        "RF-BKO-USOIA-004"
       ],
       "criterios": [
-        "RF-BKO-USOIA-002:C03"
+        "RF-BKO-USOIA-002:C03",
+        "RF-BKO-USOIA-004:C02"
       ],
       "tamanho": "large",
       "tema": "claro",
-      "descricao": "Teto fora da faixa",
+      "descricao": "Teto e limite fora da faixa",
       "roteiro": "bko-uso-do-assistente-fora-da-faixa",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 16207)",
-      "sha": "d4caee5e3",
-      "capturado_em": "2026-12-24T11:27:19",
+      "sha": "339fc64c1",
+      "capturado_em": "2026-12-24T11:30:33",
       "origem": "playwright"
     },
     {

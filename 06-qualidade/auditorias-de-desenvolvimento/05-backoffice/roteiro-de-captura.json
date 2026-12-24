@@ -2187,12 +2187,14 @@
       "tela": "UsoDoAssistente",
       "estado": "foraDaFaixa",
       "rfs": [
-        "RF-BKO-USOIA-002"
+        "RF-BKO-USOIA-002",
+        "RF-BKO-USOIA-004"
       ],
       "criterios": [
-        "RF-BKO-USOIA-002:C03"
+        "RF-BKO-USOIA-002:C03",
+        "RF-BKO-USOIA-004:C02"
       ],
-      "descricao": "Teto fora da faixa",
+      "descricao": "Teto e limite fora da faixa",
       "plataformas": [
         "web"
       ],
@@ -2203,6 +2205,12 @@
             "preencher": {
               "campo": "Teto",
               "valor": "0,00"
+            }
+          },
+          {
+            "preencher": {
+              "campo": "Chamadas de ferramenta",
+              "valor": "50"
             }
           },
           {
