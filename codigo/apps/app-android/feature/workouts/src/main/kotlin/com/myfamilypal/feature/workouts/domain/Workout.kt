@@ -182,7 +182,7 @@ object Workouts {
     fun newExercise(id: String, exercise: Exercise, defaults: TrainingDefaults): WorkoutExercise =
         newExercise(id, exercise, defaults.setsOf(exercise), defaults.restSeconds)
 
-    /** One added during the session: three sets of 12 (or 60 s) and 90 s, whatever the defaults (RF-SAU-EXECUCAO-005 C03). */
+    /** One added during the session: three sets of 12 (or 60 s) and 90 s, whatever the defaults. */
     fun newSessionExercise(id: String, exercise: Exercise): WorkoutExercise =
         newExercise(id, exercise, List(3) { if (exercise.logType == LogType.Duration || exercise.logType == LogType.DistanceDuration) SetTarget(durationSeconds = 60) else SetTarget(reps = 12) }, DEFAULT_REST_SECONDS)
 

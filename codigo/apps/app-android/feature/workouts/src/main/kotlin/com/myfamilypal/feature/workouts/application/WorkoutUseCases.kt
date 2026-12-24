@@ -188,12 +188,10 @@ class WorkoutUseCases(
         return edit(workoutId) { list -> list.map { if (it.id == exerciseId) Workouts.swap(it, replacement) else it } }
     }
 
-    /**
-     * Adds the chosen library exercises at the end of the workout, with the defaults of its owner, whoever builds it
-     * (RF-SAU-TREINO-003, -019 C04). When the defaults cannot be read nothing enters with another value.
-     */
+    /** Adds the chosen library exercises at the end of the workout, with the defaults (RF-SAU-TREINO-003/-015). */
     suspend fun addExercises(workoutId: String, exerciseIds: List<String>): MfpResult<Workout> {
         val chosen = exerciseIds.map { exercises.get(it).orFail { failure -> return failure } }
+        // The owner's defaults, whoever builds the workout; without them nothing enters with another value (RF-SAU-TREINO-019 C04).
         val owner = workouts.get(workoutId).orFail { return it }.memberId
         val defaults = workouts.trainingDefaults(owner).orFail { return it }
         return edit(workoutId) { list -> list + chosen.map { Workouts.newExercise(ids.newId(), it, defaults) } }
