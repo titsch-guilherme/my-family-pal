@@ -140,9 +140,10 @@ struct TargetsEditView: View {
             }
             .disabled(form.map { $0.percentMode && $0.sum != 100 } ?? true)
         }
-        .onChange(of: model.current?.data.targets, initial: true) { _, t in
-            if form == nil, model.current != nil {
-                var f = TargetsForm(t)
+        // Watches the load, not the target: a member without one has nil before and after it (DIV-1303).
+        .onChange(of: model.current != nil, initial: true) {
+            if form == nil, let s = model.current {
+                var f = TargetsForm(s.data.targets)
                 if percentFirst { f.switchMode(toPercent: true) }
                 form = f
             }
