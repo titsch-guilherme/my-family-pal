@@ -245,13 +245,16 @@ export const canBeRated = ({ role, state, parts }: Message): boolean =>
 const PHOTO: AttachmentPart = { type: 'attachment', kind: 'image', state: 'sent' };
 export const hasPhoto = (message: Message): boolean => message.parts.some((part) => part.type === 'attachment');
 
+/** Failures after which something may have been done with no card, such as a workout that started. */
+const MAY_HAVE_CHANGED: ReadonlySet<string> = new Set(['attempts', 'unavailable']);
+
 /**
  * The same asked again after an attempt that did nothing: the service puts the new one in its place, and so does the screen.
- * After some attempts something may have been done with no card: then the service says so, with the id of its answer.
+ * When something may have been done, the service says whether it takes the place, with the id of its answer.
  */
 const withoutFailedAttempt = (messages: readonly Message[], text: string): readonly Message[] => {
   const [request, answer] = messages.slice(-2);
-  const failed = request?.role === 'user' && answer?.state === 'failed' && !answer.refuses && answer.parts.every((part) => part.type === 'text' || (part.type === 'notice' && part.kind !== 'attempts'));
+  const failed = request?.role === 'user' && answer?.state === 'failed' && !answer.refuses && answer.parts.every((part) => part.type === 'text' || (part.type === 'notice' && !MAY_HAVE_CHANGED.has(part.kind)));
   return failed && request.parts.every((part) => part.type === 'text') && textOf(request) === text ? messages.slice(0, -2) : messages;
 };
 
