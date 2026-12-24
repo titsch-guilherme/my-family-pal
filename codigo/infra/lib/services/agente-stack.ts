@@ -111,7 +111,7 @@ export class AgenteStack extends Stack {
         const target = fn(name, agentDist(side === 'command' ? 'admin-commands' : 'admin-queries'), 'index.handler', variables);
         target.addToRolePolicy(new iam.PolicyStatement({ actions: ['dynamodb:Query'], resources: [`${table.tableArn}/index/${BY_MONTH}`] }));
         target.addToRolePolicy(
-          new iam.PolicyStatement({ actions: ['dynamodb:GetItem', 'dynamodb:Query'], resources: [table.tableArn], conditions: reading(['SETTINGS*', 'USAGE#CUTS', 'IDEMPOTENCY#*']) }),
+          new iam.PolicyStatement({ actions: ['dynamodb:GetItem', 'dynamodb:Query'], resources: [table.tableArn], conditions: reading(['SETTINGS*', 'USAGE#CUTS', ...(side === 'command' ? ['IDEMPOTENCY#*'] : [])]) }),
         );
         if (side === 'command') target.addToRolePolicy(new iam.PolicyStatement({ actions: ['dynamodb:PutItem'], resources: [table.tableArn], conditions: reading(['SETTINGS*', 'IDEMPOTENCY#*']) }));
         grantManagement(target, side, management);

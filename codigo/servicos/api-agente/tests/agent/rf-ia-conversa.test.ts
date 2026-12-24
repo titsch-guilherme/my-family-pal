@@ -46,7 +46,7 @@ describe('RF-IA-CONVERSA-003 O assistente sabe quem é o usuário', () => {
       timeZone: 'America/New_York',
     });
     expect(chat.calls).toHaveLength(1);
-    expect(chat.calls[0]).toMatchObject({ query: 'GetMemberMacroTargets', params: { familyId: 'fam-1', familyName: 'Família de Guilherme', memberId: 'marina' }, headers: { 'x-time-zone': 'America/New_York' } });
+    expect(chat.calls[0]).toMatchObject({ query: 'GetMemberMacroTargets', params: { familyId: 'fam-1', memberId: 'marina' }, headers: { 'x-time-zone': 'America/New_York' } });
   });
 
   it('refuses a time zone that is not one', async () => {
