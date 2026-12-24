@@ -3,7 +3,7 @@ id: ESP-DS
 status: gerado
 deriva_de: [05-design/design-system/componentes]
 afeta: [app-android, app-ios, web-app]
-atualizado: 2026-12-23
+atualizado: 2026-12-24
 ---
 
 # Specs de implementação — design system
@@ -24,11 +24,11 @@ Legenda: `AF` a fazer, `EI` em implementação, `OK` implementada, `AT` a atuali
 | BannerStack | [AF](BannerStack/app-android.md) | [AF](BannerStack/app-ios.md) | [AF](BannerStack/web-app.md) |
 | Button | [EI](Button/app-android.md) | [EI](Button/app-ios.md) | [EI](Button/web-app.md) |
 | Card | [AT](Card/app-android.md) | [AT](Card/app-ios.md) | [AT](Card/web-app.md) |
-| ChatBubble | [AF](ChatBubble/app-android.md) | [AF](ChatBubble/app-ios.md) | [AF](ChatBubble/web-app.md) |
+| ChatBubble | [AF](ChatBubble/app-android.md) | [AF](ChatBubble/app-ios.md) | [OK](ChatBubble/web-app.md) |
 | Checkbox | [EI](Checkbox/app-android.md) | [EI](Checkbox/app-ios.md) | [EI](Checkbox/web-app.md) |
 | Chip | [AF](Chip/app-android.md) | [AF](Chip/app-ios.md) | [AF](Chip/web-app.md) |
-| Composer | [AF](Composer/app-android.md) | [AF](Composer/app-ios.md) | [AF](Composer/web-app.md) |
-| ConfirmCard | [AF](ConfirmCard/app-android.md) | [AF](ConfirmCard/app-ios.md) | [AF](ConfirmCard/web-app.md) |
+| Composer | [AF](Composer/app-android.md) | [AF](Composer/app-ios.md) | [OK](Composer/web-app.md) |
+| ConfirmCard | [AF](ConfirmCard/app-android.md) | [AF](ConfirmCard/app-ios.md) | [OK](ConfirmCard/web-app.md) |
 | ConsentBanner | [OB](ConsentBanner/app-android.md) | [OB](ConsentBanner/app-ios.md) | [AT](ConsentBanner/web-app.md) |
 | DataTable |  |  | [AF](DataTable/web-app.md) |
 | EmptyState | [EI](EmptyState/app-android.md) | [EI](EmptyState/app-ios.md) | [EI](EmptyState/web-app.md) |
@@ -59,7 +59,7 @@ Legenda: `AF` a fazer, `EI` em implementação, `OK` implementada, `AT` a atuali
 | SiteFooter | [OB](SiteFooter/app-android.md) | [OB](SiteFooter/app-ios.md) | [EI](SiteFooter/web-app.md) |
 | SiteHeader | [OB](SiteHeader/app-android.md) | [OB](SiteHeader/app-ios.md) | [EI](SiteHeader/web-app.md) |
 | Skeleton | [AF](Skeleton/app-android.md) | [AF](Skeleton/app-ios.md) | [OK](Skeleton/web-app.md) |
-| Snackbar | [EI](Snackbar/app-android.md) | [EI](Snackbar/app-ios.md) | [EI](Snackbar/web-app.md) |
+| Snackbar | [AT](Snackbar/app-android.md) | [AT](Snackbar/app-ios.md) | [AT](Snackbar/web-app.md) |
 | StatGroup | [AF](StatGroup/app-android.md) | [AF](StatGroup/app-ios.md) | [AF](StatGroup/web-app.md) |
 | StepProgress | [AF](StepProgress/app-android.md) | [AF](StepProgress/app-ios.md) | [AF](StepProgress/web-app.md) |
 | StoreBadge |  |  | [EI](StoreBadge/web-app.md) |

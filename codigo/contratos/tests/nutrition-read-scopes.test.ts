@@ -31,7 +31,7 @@ describe('ADR-0078 escopos de leitura das queries da alimentação (DEC-900)', (
   });
 
   it('[ADR-0078] só tipos de documento da alimentação, sem repetir', () => {
-    const KINDS = ['food', 'entry', 'targets', 'restrictions', 'favorite', 'recipe', 'menu', 'guide'];
+    const KINDS = ['food', 'entry', 'targets', 'restrictions', 'favorite', 'recipe', 'menu', 'guide', 'foodmeals'];
     for (const scope of Object.values(NUTRITION_READ_SCOPES)) {
       for (const kind of scope.kinds) expect(KINDS).toContain(kind);
       expect(new Set(scope.kinds).size).toBe(scope.kinds.length);

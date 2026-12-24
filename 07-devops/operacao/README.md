@@ -65,6 +65,20 @@ O segredo `mfp/<env>/observability/pseudonym-secret` (criado pela `mfp-<env>-dat
 
 Efeito esperado: `actor_hash` e `family_hash` de antes e de depois da troca não se ligam. Consultas que cruzam logs atravessando a data da troca precisam levar isso em conta.
 
+### 3.2 Provar o login dos operadores em dev (ADR-0060 §8)
+
+Prova que a passkey sozinha satisfaz o MFA obrigatório, com o autenticador de reserva. Precisa do pool `mfp-dev-backoffice` no ar e de `MFP_BACKOFFICE_ADMIN_EMAIL_DEV` no `.env` e no segredo `MFP_DOTENV`.
+
+1. Abrir `<ManagedLoginDomain>/login?client_id=<WebAdminAppClientId>&response_type=code&scope=openid+email+profile&redirect_uri=http://localhost:3200/auth/callback` (as duas saídas são da pilha `mfp-dev-backoffice-identity`) e entrar com a senha provisória que chegou por e-mail.
+2. Trocar a senha e cadastrar o autenticador, que o login gerenciado pede. O retorno a `localhost:3200` com `?code=` na barra de endereço é o login concluído, mesmo com a página em erro.
+3. Abrir `<ManagedLoginDomain>/passkeys/add?client_id=<WebAdminAppClientId>&redirect_uri=http://localhost:3200/auth/callback` e cadastrar a passkey.
+4. Numa janela anônima, repetir o endereço do passo 1 e entrar só com a passkey. **Passa** se voltar com `?code=` sem pedir o código do autenticador.
+5. Noutra janela anônima, entrar com a senha. **Passa** se pedir o código do autenticador e só então voltar.
+
+A senha provisória vale 72 horas. Vencida, reenviar com `aws cognito-idp admin-create-user --user-pool-id <UserPoolId> --username <e-mail> --message-action RESEND --profile mfp-dev`; um deploy novo não a renova.
+
+O resultado, com data, vai para o ADR-0060. Se o passo 4 falhar, vale o plano B do §8, que é decisão do responsável.
+
 ## 4. Backups e recuperação
 
 - DynamoDB: PITR nas tabelas de `prod` (35 dias); backups sob demanda antes de migrações.

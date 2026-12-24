@@ -2,7 +2,7 @@
 id: ESP-FILA-IOS-IA
 status: gerado
 afeta: [app-ios]
-atualizado: 2026-12-23
+atualizado: 2026-12-24
 ---
 
 # Fila de `app-ios` — 04-assistente-ia
@@ -35,7 +35,7 @@ Implemente antes das telas que os usam (podem ser feitos em paralelo entre si).
 | NavigationRail | [NavigationRail/app-ios.md](../../00-design-system/NavigationRail/app-ios.md) | a atualizar | pronta |
 | ProposalCard | [ProposalCard/app-ios.md](../../00-design-system/ProposalCard/app-ios.md) | a fazer | pronta |
 | RestTimer | [RestTimer/app-ios.md](../../00-design-system/RestTimer/app-ios.md) | a fazer | pronta |
-| Snackbar | [Snackbar/app-ios.md](../../00-design-system/Snackbar/app-ios.md) | em implementação | pronta |
+| Snackbar | [Snackbar/app-ios.md](../../00-design-system/Snackbar/app-ios.md) | a atualizar | pronta |
 | StatGroup | [StatGroup/app-ios.md](../../00-design-system/StatGroup/app-ios.md) | a fazer | pronta |
 | StepProgress | [StepProgress/app-ios.md](../../00-design-system/StepProgress/app-ios.md) | a fazer | pronta |
 | TabBar | [TabBar/app-ios.md](../../00-design-system/TabBar/app-ios.md) | em implementação | pronta |

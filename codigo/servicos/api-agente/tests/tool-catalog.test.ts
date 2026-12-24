@@ -1,6 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import catalog from '../../../../01-requisitos-funcionais/_artefatos/catalogo-de-textos/catalogo-de-textos.json' with { type: 'json' };
+import { OUTPUT as TEXTS_OUTPUT, generate as generateTexts } from '../scripts/generate-texts.ts';
 import { OUTPUT, generate } from '../scripts/generate-tools.ts';
 import { createToolCatalog } from '../src/adapters/outbound/tools/contract-tools.ts';
 import { ServiceClient } from '../src/adapters/outbound/tools/service-client.ts';
@@ -14,10 +15,24 @@ describe('tools (ADR-0052 §3)', () => {
     expect(readFileSync(OUTPUT, 'utf8')).toBe(generate());
   });
 
-  it('only look things up, and the invite link is not one of them (RN-IA-CONVERSA-011)', () => {
+  it('only look things up or have a card, and the invite link is not one of them (RN-IA-CONVERSA-011)', () => {
     const { offeredTo } = createToolCatalog(new ServiceClient('https://api.example.com'));
     const names = offeredTo('admin').map(({ name }) => name);
-    expect(names.every((name) => /^(get|list|search|lookup|calculate)_/.test(name))).toBe(true);
+    expect(names.filter((name) => !/^(get|list|search|lookup|calculate)_/.test(name))).toEqual([
+      'add_dependent_member',
+      'cancel_invite',
+      'convert_dependent_to_adult',
+      'delete_food',
+      'delete_recipe',
+      'delete_workout',
+      'leave_family',
+      'promote_member_to_admin',
+      'remove_member',
+      'rename_family',
+      'revoke_admin_role',
+      'unlink_dependent_account',
+      'update_member_name',
+    ]);
     expect(names).not.toContain('get_invite_share_link');
     expect(offeredTo('dependent').length).toBeLessThan(names.length);
     expect(offeredTo('member')).toHaveLength(names.length);
@@ -25,6 +40,10 @@ describe('tools (ADR-0052 §3)', () => {
 });
 
 describe('text catalog', () => {
+  it('is the one of the cards: run `pnpm generate:texts` when this fails', () => {
+    expect(readFileSync(TEXTS_OUTPUT, 'utf8')).toBe(generateTexts());
+  });
+
   it('a suggestion asks for exactly what its button says', () => {
     for (const [id, text] of Object.entries(SUGGESTION_TEXTS)) {
       expect(text).toEqual({ 'pt-BR': texts[`assistant.suggestion.${id}`]?.['pt-BR'], 'en-US': texts[`assistant.suggestion.${id}`]?.['en-US'] });

@@ -219,3 +219,4 @@ O índice completo de DECs e ADRs está em [`08-governanca/decisoes-vigentes.md`
 | — | 2026-12-23 | Código do módulo 04: base do `api-agente`, início e histórico de conversas | [log](logs/2026-12-23-modulo-do-assistente.md) | ativo |
 | — | 2026-12-23 | Tela de treinos no web: protótipo `TreinosPlano` alinhado ao requisito (REV-011) e os itens TRE e EXR da r31 | [log](logs/2026-12-23-tela-de-treinos-no-web.md) | ativo |
 | — | 2026-12-23 | Sobras da base: logotipo de quatro blocos no 06 (r05) e ordem da navegação pelo assistente no 00 (r18), aprovadas em 2026-12-23; carga em prod registrada; E2E do ADR-0078 da família no web passou contra dev e achou a DIV-551 (PR 449) | [log](logs/2026-12-23-sobras-da-base.md) | ativo |
+| — | 2026-12-23 | "No cardápio" de um alimento e Fechar dos avisos do cardápio (módulo 02) | [log](logs/2026-12-23-no-cardapio-da-alimentacao.md) | ativo |

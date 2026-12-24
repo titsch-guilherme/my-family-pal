@@ -37,6 +37,10 @@ const touched = (name: string, data: Data): Array<readonly [MirroredKind, string
       return memberId ? [['favorite', `${memberId}#`]] : [];
     case 'MenuSetupGuideDismissed':
       return memberId ? [['guide', `${memberId}#`]] : [];
+    case 'FoodMenuMealsSet': {
+      const foodId = str(data, 'foodId');
+      return foodId ? [['foodmeals', foodId]] : [];
+    }
     case 'RecipeCreated':
     case 'RecipeUpdated':
     case 'RecipeDeleted': {
@@ -87,6 +91,8 @@ export const createProjector = (source: WriteModelSource, views: ReadModel) => {
     const current = await source.getFamilyFood(event.familyid, foodId);
     if (!current) {
       await views.deleteFamilyFood(event.familyid, foodId);
+      // The meals marked on the food go with it, in the same transaction (RF-ALI-ALIMENTO-019).
+      await views.removeRecord(event.familyid, 'foodmeals', foodId, REMOVED_FOR_GOOD);
       return 'applied';
     }
     return views.putFamilyFoodIfNewer(current);
