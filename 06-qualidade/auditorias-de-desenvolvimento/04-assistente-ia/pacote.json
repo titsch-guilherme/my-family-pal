@@ -132,7 +132,7 @@
     "TEXTO:assistant.status.reading": "ebfe1126f1dabae1",
     "TEXTO:assistant.status.saving": "9881adad80972411",
     "TEXTO:assistant.status.thinking": "e19239022aa39543",
-    "TEXTO:assistant.stop": "1cc53676136f8757",
+    "TEXTO:assistant.stop": "f9f38eb43264485d",
     "TEXTO:assistant.suggestion.createWorkout": "becdf65d389715f6",
     "TEXTO:assistant.suggestion.invite": "035a4d001d66b35d",
     "TEXTO:assistant.suggestion.logMeal": "fc6ee3341c6d52d5",
@@ -157,7 +157,7 @@
     "TEXTO:assistant.view.openSummary": "d808e93f1f4542e5",
     "TEXTO:assistant.view.openWorkout": "bd94b6ff419ba23c",
     "TEXTO:assistant.view.pending": "93d5bb90fdcdeec3",
-    "TEXTO:assistant.view.record": "ef99c37a26fb9f6c",
+    "TEXTO:assistant.view.record": "83d1b41a062f2a4e",
     "TEXTO:assistant.view.startWorkout": "050ee0085fbec61f",
     "TEXTO:assistant.view.stat.carbs": "cb42d58668f2b48e",
     "TEXTO:assistant.view.stat.change": "976e44ecaad3f2ea",
@@ -1807,6 +1807,24 @@
       "sha": "3f9b6881a",
       "de": "187abe83043e8314",
       "para": "a898e296fdc42676"
+    },
+    {
+      "item": "TEXTO:assistant.stop",
+      "classe": "mecanica",
+      "ref": "DIV-1249",
+      "em": "2026-12-24T17:51:54",
+      "sha": "226194108",
+      "de": "1cc53676136f8757",
+      "para": "f9f38eb43264485d"
+    },
+    {
+      "item": "TEXTO:assistant.view.record",
+      "classe": "mecanica",
+      "ref": "DIV-1249",
+      "em": "2026-12-24T17:51:55",
+      "sha": "226194108",
+      "de": "ef99c37a26fb9f6c",
+      "para": "83d1b41a062f2a4e"
     },
     {
       "item": "TEXTO:assistant.view.people",
