@@ -3,7 +3,7 @@ id: REV-APP-CORRECOES-MECANICAS
 status: registro
 deriva_de: [08-governanca/backlog/divergencias.md, 08-governanca/atas-e-decisoes/decisoes-de-implementacao.md]
 afeta: [10-revisoes-de-requisitos/00-compartilhado/estado.json]
-atualizado: 2026-12-22
+atualizado: 2026-12-23
 ---
 
 # Correções mecânicas — 00-compartilhado
@@ -34,3 +34,4 @@ Itens aprovados que mudaram só para obedecer a algo já aprovado, sem escolha n
 | 2026-12-17 | Artefato ART-TEXTOS | DIV-157 | DEC-575, DEC-635 e DEC-632: textos da folha, Pular e Próximo já aprovados (r14 e r15) | Destino do iOS em quatro textos já aprovados e a chave keyboard.next (Próximo), de novo sobre a main com os PRs 264 e 265; nenhum texto existente mudou | `abeb51a9` → `d9d98416` |
 | 2026-12-19 | Tela compartilhado/NavegacaoPrincipal | DIV-335 | DEC-526 (2): o Diário é a primeira aba da Alimentação | NavegacaoPrincipal com o Diário primeiro (DEC-526) | `716e1995` → `80f0209a` |
 | 2026-12-22 | Artefato ART-DADOS-EXEMPLO | DIV-370 | DEC-315: painel do Início aprovado na r11 do 07 | Dados de exemplo do painel do Início (07-inicio.json) no artefato de todos os módulos; nenhum dado de outro módulo mudou | `94493612` → `aa1e453f` |
+| 2026-12-23 | Tela compartilhado/NavegacaoPrincipal | DIV-524 | DEC-054: o RF-SAU-EXECUCAO-014 (r29 do 03) e o protótipo Preferencias (r31 do 01), aprovados, já decidem | Linha Som do fim do descanso no estado perfilPreferencias; os outros estados não mudam | `80f0209a` → `8f563b47` |

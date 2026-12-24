@@ -11,7 +11,7 @@ aprovado_em: 2026-12-11
 
 # Navegação principal
 
-Protótipo: [`NavegacaoPrincipal.dc.html`](NavegacaoPrincipal.dc.html) (abrir por um servidor local, ver [como abrir](../../../README.md#como-abrir)).
+Protótipo: [`NavegacaoPrincipal.dc.html`](NavegacaoPrincipal.dc.html) (abrir por um servidor local, ver [como abrir](../../../README.md#como-abrir)). Corrigido em 2026-12-23 (DIV-524, mecânica): o estado `perfilPreferencias` mostra também "Som do fim do descanso", como a tela Preferencias aprovada na r31 do 01.
 
 Tela própria do módulo `00-compartilhado` (decisão do responsável em 2026-12-12, opção 1): mostra a navegação em todas as formas e a tela "Personalizar navegação", que não tinha protótipo. O conteúdo de cada destino é só exemplo; a tela de cada destino continua sendo a do módulo dono.
 
