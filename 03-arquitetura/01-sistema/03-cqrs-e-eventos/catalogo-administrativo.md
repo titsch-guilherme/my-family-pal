@@ -81,7 +81,7 @@ Schemas: [`codigo/contratos/family/admin/`](../../../codigo/contratos/family/adm
 
 | ID | Papéis | Entrada principal | Eventos | Confirmação | Ferramenta MCP | Requisitos |
 |---|---|---|---|---|---|---|
-| `CMD-AdminRevealSensitiveData` | Admin da plataforma, Suporte | `familyId`, `memberId` | `EVT-SensitiveDataRevealed` | nenhuma | `reveal_sensitive_data` | RF-BKO-VISAO-005, RF-BKO-MCP-005 |
+| `CMD-AdminRevealSensitiveData` | Admin da plataforma, Suporte | `familyId`, `memberId` | `EVT-SensitiveDataRevealed` | duas etapas | `reveal_sensitive_data` | RF-BKO-VISAO-005, RF-BKO-MCP-005 |
 | `CMD-AdminBlockUser` | Admin da plataforma, Suporte | `userId` | `EVT-UserBlocked` | duas etapas | `block_user` | RF-BKO-ACAO-001, RF-BKO-API-006 |
 | `CMD-AdminUnblockUser` | Admin da plataforma, Suporte | `userId` | `EVT-UserUnblocked` | duas etapas | `unblock_user` | RF-BKO-ACAO-001, RF-BKO-ACAO-009, RF-BKO-API-006 |
 | `CMD-AdminBlockFamily` | Admin da plataforma, Suporte | `familyId` | `EVT-FamilyBlocked` | duas etapas | `block_family` | RF-BKO-ACAO-002, RF-BKO-API-006 |
