@@ -147,9 +147,19 @@ describe('two steps, recent sign-in and reason (RF-BKO-ACESSO-004, DEC-181)', ()
     expect((await api.command('rafa', 'AdminDeactivateOperator', body, { signedInAgo: 3 * MINUTE })).statusCode).toBe(200);
   });
 
-  it('C03 does not ask for it in a reversible action', async () => {
+  it.each([
+    ['AdminInviteOperator', { email: 'dani@my-family-pal.com', name: 'Dani', roles: ['support'], reason: REASON }],
+    ['AdminChangeOperatorRoles', { operatorId: 'bia', roles: ['platform-admin'], reason: REASON }],
+  ])('asks for it when the action gives access to the backoffice: %s (RN-BKO-ACESSO-005)', async (command, params) => {
     const api = await makeApi();
-    expect((await api.confirm('rafa', 'AdminChangeOperatorRoles', { operatorId: 'bia', roles: ['read-only'], reason: REASON }, { signedInAgo: 40 * MINUTE })).statusCode).toBe(200);
+    const old = await api.confirm('rafa', command, params, { signedInAgo: 40 * MINUTE });
+    expect([old.statusCode, old.json().code]).toEqual([401, 'reauth_required']);
+    expect((await api.confirm('rafa', command, params, { signedInAgo: 3 * MINUTE })).statusCode).toBeLessThan(300);
+  });
+
+  it('C03 does not ask for it in the other actions', async () => {
+    const api = await makeApi();
+    expect((await api.confirm('bia', 'AdminSignOutEverywhere', {}, { signedInAgo: 40 * MINUTE })).statusCode).toBe(200);
   });
 
   it('changes nothing in the preview nor without the confirmation', async () => {

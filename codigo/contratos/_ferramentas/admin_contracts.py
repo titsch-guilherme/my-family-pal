@@ -325,15 +325,15 @@ op(kind="C", svc="agent", name="AdminRemoveToolConfirmationOverride", desc="Reti
    body=obj({"tool": s(80)}), events=[], rfs=["RF-BKO-USOIA-008"])
 
 # ------------------------------------------------------------- backoffice (operators, clients, audit)
-OPERATOR = obj({"operatorId": ID, "name": s(120), "email": s(254), "roles": role_list(1), "status": enum("invited", "active", "deactivated", "locked"), "factors": obj({"passkeys": INT0, "totp": BOOL}), "lastAccessAt": nullable(DT), "invitedAt": nullable(DT), "inviteExpiresAt": nullable(DT)},
+OPERATOR = obj({"operatorId": ID, "name": s(120), "email": s(254), "roles": role_list(1), "status": enum("invited", "active", "deactivated"), "factors": obj({"passkeys": INT0, "totp": BOOL}), "lastAccessAt": nullable(DT), "invitedAt": nullable(DT), "inviteExpiresAt": nullable(DT)},
                ["operatorId", "name", "email", "roles", "status", "factors", "lastAccessAt"])
 op(kind="Q", svc="backoffice", name="AdminGetMyOperator", desc="O operador do token: nome, papéis, métodos cadastrados e a validade da passkey recente; o frontend e o MCP montam a navegação e as ferramentas por ele.", roles=R_ALL, reason=False, cls="read", tool="get_my_operator",
    params=obj({}, []), result=obj({"operator": OPERATOR, "channel": d("channel"), "recentPasskeyUntil": nullable(DT), "sessionExpiresAt": DT}), rfs=["RF-BKO-ACESSO-003", "RF-BKO-ACESSO-007", "RF-BKO-MCP-003"])
 op(kind="Q", svc="backoffice", name="AdminListOperators", desc="Operadores do ambiente, com papéis, métodos e situação.", roles=R_A, reason=False, cls="read", tool="list_operators",
-   params=obj({"status": enum("invited", "active", "deactivated", "locked"), "cursor": d("cursor")}, []), result=obj({"items": arr(OPERATOR, 100), "nextCursor": nullable(d("cursor"))}), rfs=["RF-BKO-ACESSO-006"])
-op(kind="C", svc="backoffice", name="AdminInviteOperator", desc="Convida um operador (e-mail do domínio da equipe, papel inicial); o convite vale 72 horas.", roles=R_A, reason=True, cls="reversible", tool="invite_operator",
+   params=obj({"status": enum("invited", "active", "deactivated"), "cursor": d("cursor")}, []), result=obj({"items": arr(OPERATOR, 100), "nextCursor": nullable(d("cursor"))}), rfs=["RF-BKO-ACESSO-006"])
+op(kind="C", svc="backoffice", name="AdminInviteOperator", desc="Convida um operador (e-mail do domínio da equipe, papel inicial); o convite vale 72 horas.", roles=R_A, reason=True, cls="reversible", passkey=True, tool="invite_operator",
    body=obj({"email": {"type": "string", "maxLength": 254, "pattern": "^[^@\\s]+@my-family-pal\\.com$"}, "name": s(120), "roles": role_list(1)}), result=obj({"operatorId": ID, "inviteExpiresAt": DT}), events=[], rfs=["RF-BKO-ACESSO-006", "RF-BKO-ACESSO-002"])
-op(kind="C", svc="backoffice", name="AdminChangeOperatorRoles", desc="Troca os papéis de um operador; vale na próxima chamada em todos os canais. Sempre resta um administrador da plataforma ativo.", roles=R_A, reason=True, cls="reversible", tool="change_operator_roles",
+op(kind="C", svc="backoffice", name="AdminChangeOperatorRoles", desc="Troca os papéis de um operador; vale na próxima chamada em todos os canais. Sempre resta um administrador da plataforma ativo.", roles=R_A, reason=True, cls="reversible", passkey=True, tool="change_operator_roles",
    body=obj({"operatorId": ID, "roles": role_list(1)}), result=obj({"previous": role_list(), "current": role_list()}), events=[], rfs=["RF-BKO-ACESSO-006", "RF-BKO-ACESSO-007"])
 op(kind="C", svc="backoffice", name="AdminDeactivateOperator", desc="Desativa um operador: as sessões e os clientes dele são revogados agora; o histórico na trilha fica.", roles=R_A, reason=True, cls="irreversible", tool="deactivate_operator",
    body=obj({"operatorId": ID}), result=obj({"revokedClients": INT0}), events=[], rfs=["RF-BKO-ACESSO-006", "RF-BKO-ACESSO-004", "RF-BKO-MCP-007"])
@@ -427,6 +427,7 @@ def build(op):
         desc += " " + op["extra_desc"]
     cls = op["cls"]
     confirm, passkey, destructive, readonly = CLASSES[cls]
+    passkey = op.get("passkey", passkey)  # gives access to the backoffice (RN-BKO-ACESSO-005)
     confirm = CONFIRM_OVERRIDE.get(name, confirm)
     sensitive = bool(op.get("sensitive"))
     reason = op.get("reason", False)

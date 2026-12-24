@@ -234,8 +234,8 @@ Schemas: [`codigo/contratos/backoffice/admin/`](../../../codigo/contratos/backof
 
 | ID | Papéis | Entrada principal | Eventos | Confirmação | Ferramenta MCP | Requisitos |
 |---|---|---|---|---|---|---|
-| `CMD-AdminInviteOperator` | Admin da plataforma | `email`, `name`, `roles` | — | duas etapas | `invite_operator` | RF-BKO-ACESSO-006, RF-BKO-ACESSO-002 |
-| `CMD-AdminChangeOperatorRoles` | Admin da plataforma | `operatorId`, `roles` | — | duas etapas | `change_operator_roles` | RF-BKO-ACESSO-006, RF-BKO-ACESSO-007 |
+| `CMD-AdminInviteOperator` | Admin da plataforma | `email`, `name`, `roles` | — | duas etapas + passkey | `invite_operator` | RF-BKO-ACESSO-006, RF-BKO-ACESSO-002 |
+| `CMD-AdminChangeOperatorRoles` | Admin da plataforma | `operatorId`, `roles` | — | duas etapas + passkey | `change_operator_roles` | RF-BKO-ACESSO-006, RF-BKO-ACESSO-007 |
 | `CMD-AdminDeactivateOperator` | Admin da plataforma | `operatorId` | — | duas etapas + passkey | `deactivate_operator` | RF-BKO-ACESSO-006, RF-BKO-ACESSO-004, RF-BKO-MCP-007 |
 | `CMD-AdminResetOperatorFactors` | Admin da plataforma | `operatorId` | — | duas etapas + passkey | `reset_operator_factors` | RF-BKO-ACESSO-008, RF-BKO-ACESSO-004 |
 | `CMD-AdminSignOutEverywhere` | Admin da plataforma, Suporte, Curador, Leitura | — | — | duas etapas | `sign_out_everywhere` | RF-BKO-ACESSO-005 |

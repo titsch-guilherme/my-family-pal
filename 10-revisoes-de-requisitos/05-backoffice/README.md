@@ -3,7 +3,7 @@ id: REV-BKO
 status: ativo
 deriva_de: [01-requisitos-funcionais/05-backoffice, 10-revisoes-de-requisitos/README.md]
 afeta: [01-requisitos-funcionais/05-backoffice, 05-design, 03-arquitetura/01-sistema/02-decisoes-adr]
-atualizado: 2026-12-23
+atualizado: 2026-12-24
 ---
 
 # Revisões — 05-backoffice (`05-backoffice`)
@@ -16,9 +16,9 @@ Registro das auditorias de prontidão e das rodadas de revisão holística do m�
 
 <!-- gerado:inicio -->
 
-_Seção gerada por `revisao_requisitos.py` em 2026-12-23T20:58:14. Não edite à mão._
+_Seção gerada por `revisao_requisitos.py` em 2026-12-24T00:21:29. Não edite à mão._
 
-## Prontidão atual (2026-12-23)
+## Prontidão atual (2026-12-24)
 
 **62 de 62 RFs prontos para desenvolvimento (100.0%)**; 0 artefatos bloqueando.
 
@@ -47,6 +47,7 @@ Principais bloqueios:
 
 | Rodada | Gerada | Registrada | Revisor | Aprovados | Rejeitados | Pendentes |
 |---|---|---|---|---|---|---|
+| [2026-12-24-r10](revisoes/2026-12-24-r10/) | 2026-12-24 | — | — | — | — | — |
 | [2026-12-23-r09](revisoes/2026-12-23-r09/) | 2026-12-23 | 2026-12-23 | Guilherme | 7 | 0 | 0 |
 | [2026-12-23-r08](revisoes/2026-12-23-r08/) | 2026-12-23 | 2026-12-23 | Guilherme | 3 | 0 | 0 |
 | [2026-12-22-r07](revisoes/2026-12-22-r07/) | 2026-12-22 | 2026-12-22 | Guilherme | 8 | 0 | 0 |
