@@ -2216,7 +2216,7 @@
     "ios"
    ],
    "web": {
-    "rota": "assistant",
+    "rota": "assistant?state=treino-em-andamento",
     "tamanhos": [
      "compact",
      "medium",
@@ -2272,7 +2272,7 @@
     "ios"
    ],
    "web": {
-    "rota": "assistant",
+    "rota": "assistant?state=treino-inicio",
     "tamanhos": [
      "compact",
      "medium",
@@ -2304,7 +2304,7 @@
     "ios"
    ],
    "web": {
-    "rota": "assistant",
+    "rota": "assistant?state=treino-serie",
     "tamanhos": [
      "compact",
      "medium",
@@ -2332,7 +2332,7 @@
     "ios"
    ],
    "web": {
-    "rota": "assistant",
+    "rota": "assistant?state=treino-descanso",
     "tamanhos": [
      "compact",
      "medium",
@@ -2363,7 +2363,7 @@
     "ios"
    ],
    "web": {
-    "rota": "assistant",
+    "rota": "assistant?state=treino-serie-voz",
     "tamanhos": [
      "compact",
      "medium",
@@ -2401,7 +2401,7 @@
     "ios"
    ],
    "web": {
-    "rota": "assistant",
+    "rota": "assistant?state=treino-serie-desfeita",
     "tamanhos": [
      "compact",
      "medium",
@@ -2428,7 +2428,7 @@
     "ios"
    ],
    "web": {
-    "rota": "assistant",
+    "rota": "assistant?state=treino-desatualizado",
     "tamanhos": [
      "compact",
      "medium",
@@ -2455,7 +2455,7 @@
     "ios"
    ],
    "web": {
-    "rota": "assistant",
+    "rota": "assistant?state=treino-fora-do-limite",
     "tamanhos": [
      "compact",
      "medium",
@@ -2509,7 +2509,7 @@
     "ios"
    ],
    "web": {
-    "rota": "assistant",
+    "rota": "assistant?state=treino-dor",
     "tamanhos": [
      "compact",
      "medium",
@@ -2536,7 +2536,7 @@
     "ios"
    ],
    "web": {
-    "rota": "assistant",
+    "rota": "assistant?state=treino-quanto-falta",
     "tamanhos": [
      "compact",
      "medium",
@@ -2563,7 +2563,7 @@
     "ios"
    ],
    "web": {
-    "rota": "assistant",
+    "rota": "assistant?state=treino-troca",
     "tamanhos": [
      "compact",
      "medium",
@@ -2590,7 +2590,7 @@
     "ios"
    ],
    "web": {
-    "rota": "assistant",
+    "rota": "assistant?state=treino-recolhido",
     "tamanhos": [
      "compact",
      "medium",
@@ -2628,7 +2628,7 @@
     "ios"
    ],
    "web": {
-    "rota": "assistant",
+    "rota": "assistant?state=treino-ultima",
     "tamanhos": [
      "compact",
      "medium",
@@ -2655,7 +2655,7 @@
     "ios"
    ],
    "web": {
-    "rota": "assistant",
+    "rota": "assistant?state=treino-confirmar-fim",
     "tamanhos": [
      "compact",
      "medium",
@@ -2693,7 +2693,7 @@
     "ios"
    ],
    "web": {
-    "rota": "assistant",
+    "rota": "assistant?state=treino-descartar",
     "tamanhos": [
      "compact",
      "medium",
@@ -2786,7 +2786,7 @@
     "ios"
    ],
    "web": {
-    "rota": "assistant",
+    "rota": "assistant?state=treino-sem-conexao",
     "tamanhos": [
      "compact",
      "medium",
@@ -2824,7 +2824,7 @@
     "ios"
    ],
    "web": {
-    "rota": "assistant",
+    "rota": "assistant?state=treino-parado",
     "tamanhos": [
      "compact",
      "medium",
@@ -2851,7 +2851,7 @@
     "ios"
    ],
    "web": {
-    "rota": "assistant",
+    "rota": "assistant?state=treino-recolhido-saida",
     "tamanhos": [
      "compact",
      "medium",
@@ -2878,7 +2878,7 @@
     "ios"
    ],
    "web": {
-    "rota": "assistant",
+    "rota": "assistant?state=treino-dependente",
     "tamanhos": [
      "compact",
      "medium",
