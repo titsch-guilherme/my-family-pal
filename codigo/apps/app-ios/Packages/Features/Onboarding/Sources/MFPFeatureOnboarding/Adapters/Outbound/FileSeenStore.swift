@@ -6,7 +6,7 @@ public actor FileSeenStore: SeenStore {
     static let fileName = "onboarding-seen.json"
     private static let formatVersion = 1
 
-    let file: URL
+    nonisolated let file: URL
     /// What could not be written still counts until the app closes (RF-ONB-REGISTRO-001 C05).
     private var unsaved: Seen = [:]
 
