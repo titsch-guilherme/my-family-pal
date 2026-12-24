@@ -21,7 +21,7 @@ describe('RF-ALI-ALIMENTO-001 Buscar alimento por nome', () => {
     expect(labels).toEqual(['Da família (2)', 'Catálogo base']);
   });
 
-  it('[RF-ALI-ALIMENTO-001] C01 No Adicionar alimento, os favoritos do membro vêm primeiro em cada grupo (DEC-742)', async () => {
+  it('[RF-ALI-ALIMENTO-001] C04 No Adicionar alimento, os favoritos do membro vêm primeiro em cada grupo (DEC-742)', async () => {
     await renderFoods('/diary/add?meal=afternoon_snack');
     await screen.findByRole('tab', { name: 'Recentes' });
     type('Buscar alimento ou receita', 'iogurte');

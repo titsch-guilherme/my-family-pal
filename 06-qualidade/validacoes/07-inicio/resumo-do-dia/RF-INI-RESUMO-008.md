@@ -43,10 +43,10 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 
 | Critério | Componente | Nível | Teste | Onde roda | Execução | Resultado |
 |---|---|---|---|---|---|---|
-| C01 Celular | web | mockado | `codigo/apps/web-app/modules/home/tests/inicio-tela.test.tsx` | Local (Vitest) | E1 | passou |
+| C01 Celular | web | — | N/A — o painel substituiu a tela `Inicio` no web (INI-P-25, DEC-319) | — | — | — |
 | C01 Celular | and | mockado | `codigo/apps/app-android/feature/home/src/test/kotlin/com/myfamilypal/feature/home/HomeScreenTest.kt` | Local (JVM, Gradle) | E2 | passou |
 | C01 Celular | ios | unitário | `codigo/apps/app-ios/Packages/Features/Home/Tests/MFPFeatureHomeTests/HomeModelTests.swift` | Local (swift test, macOS) | E2 | passou |
-| C02 Tablet e computador | web | mockado | `codigo/apps/web-app/modules/home/tests/inicio-tela.test.tsx` | Local (Vitest) | E1 | passou |
+| C02 Tablet e computador | web | — | N/A — o painel substituiu a tela `Inicio` no web (INI-P-25, DEC-319) | — | — | — |
 
 ## 2. Execuções
 

@@ -207,6 +207,7 @@ private fun GoalsList(vm: GoalsViewModel, s: HealthSnapshot, member: HealthMembe
         else -> stringResource(R.string.goals_new)
     }
     HealthFrame(
+        wideBottom = 84.dp,
         title = stringResource(R.string.goals_title),
         snackbar = snackbar,
         overline = overline,

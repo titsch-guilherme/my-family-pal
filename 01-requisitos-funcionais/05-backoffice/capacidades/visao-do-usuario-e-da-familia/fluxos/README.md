@@ -18,7 +18,7 @@ atualizado: 2026-12-13
 2. Escolhe o resultado; o backoffice pede o motivo (categoria e texto ou número do caso).
 3. Vê a ficha do usuário com a família, as sessões e as ações de um clique.
 4. Abre a ficha da família (abas: Membros, Alimentação, Saúde, Convites, Linha do tempo), sem novo motivo.
-5. Se precisar de um dado de saúde ou de dependente, clica em "Revelar" e confirma o motivo.
+5. Se precisar de um dado de saúde ou de dependente, clica em "Revelar dados sensíveis" e confirma o motivo.
 6. Resolve com uma ação de um clique (`acoes-de-familia`) ou registra o que precisa ser alterado pela API ou pelo MCP.
 
 **Alternativos**

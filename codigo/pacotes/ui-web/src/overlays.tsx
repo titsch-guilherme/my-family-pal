@@ -29,9 +29,15 @@ const FOCUSABLE = 'a[href], button:not([disabled]), input:not([disabled]), selec
 /** Open overlays, the last one on top: only that one answers to Esc and Tab (a question over a Sheet). */
 const stack: HTMLElement[] = [];
 
-/** Modal behaviour shared by Sheet and Dialog: focus inside, Tab trapped, Esc closes, focus returns on close. */
-const useModal = (open: boolean, onClose: () => void, dismissible: boolean) => {
-  const ref = useRef<HTMLElement>(null);
+const follows = (node: Element, other: Element | null): boolean =>
+  other !== null && (node.compareDocumentPosition(other) & Node.DOCUMENT_POSITION_FOLLOWING) !== 0;
+
+/**
+ * Modal behaviour shared by Sheet, Dialog and full-screen overlays: focus inside, Tab trapped, Esc closes when
+ * `dismissible`, focus returns on close. Focus starts at `[data-autofocus]`, or at the first control.
+ */
+export const useModal = <T extends HTMLElement = HTMLElement>(open: boolean, onClose: () => void, dismissible: boolean) => {
+  const ref = useRef<T>(null);
   // Read when the key arrives: an action that starts being sent must not move the focus.
   const latest = useRef({ onClose, dismissible });
   latest.current = { onClose, dismissible };
@@ -51,10 +57,12 @@ const useModal = (open: boolean, onClose: () => void, dismissible: boolean) => {
         const items = [...node.querySelectorAll<HTMLElement>(FOCUSABLE)];
         if (items.length === 0) return;
         const [head, tail] = [items[0], items[items.length - 1]];
-        if (event.shiftKey && document.activeElement === head) {
+        const active = document.activeElement;
+        // Focus may be on a title (`tabindex="-1"`) before the first control or after the last one.
+        if (event.shiftKey && (active === head || follows(active ?? node, head ?? null))) {
           event.preventDefault();
           tail?.focus();
-        } else if (!event.shiftKey && document.activeElement === tail) {
+        } else if (!event.shiftKey && (active === tail || follows(tail ?? node, active))) {
           event.preventDefault();
           head?.focus();
         }
@@ -306,6 +314,8 @@ export interface SnackbarMessage {
   readonly action?: { readonly label: string; readonly onAction: () => void };
   /** Milliseconds; 0 keeps it until closed. Default 4000 (6000 with action). */
   readonly duration?: number;
+  /** Set when the message has its own height in the prototype, whatever screen it shows on (`data-message` on the host). */
+  readonly message?: 'navigation-order';
 }
 
 export interface SnackbarProps extends SnackbarMessage {
@@ -359,7 +369,7 @@ export function SnackbarProvider({ children, closeLabel }: { readonly children: 
   return (
     <SnackbarContext.Provider value={value}>
       {children}
-      <div className="mfp-snackbar-host">{current ? <Snackbar {...current} key={current.key} closable={current.tone === 'error'} onClose={() => setCurrent(null)} {...(closeLabel ? { closeLabel } : {})} /> : null}</div>
+      <div className="mfp-snackbar-host" data-message={current?.message}>{current ? <Snackbar {...current} key={current.key} closable={current.tone === 'error'} onClose={() => setCurrent(null)} {...(closeLabel ? { closeLabel } : {})} /> : null}</div>
     </SnackbarContext.Provider>
   );
 }

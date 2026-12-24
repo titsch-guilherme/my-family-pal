@@ -78,7 +78,7 @@ export function CustomizeNavigationPage() {
   const onSave = () => {
     if (draft.join() !== order.join()) save(draft);
     if (shortcutsChanged) saveShortcuts(picked);
-    snackbar({ text: t.navigation.saved });
+    snackbar({ text: t.navigation.saved, message: 'navigation-order' });
     void navigate(-1);
   };
 

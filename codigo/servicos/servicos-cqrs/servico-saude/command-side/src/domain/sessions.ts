@@ -42,14 +42,15 @@ export interface SessionExerciseInput {
 }
 
 /** The values of a set follow the exercise's log type (RN-SAU-EXECUCAO-003, RN-SAU-EXERCICIO-002). */
+const followsLogType = (info: Pick<ExerciseInfo, 'logType'>, set: SessionSet): boolean =>
+  info.logType === 'duration'
+    ? set.durationSeconds !== undefined
+    : info.logType === 'distance_duration'
+      ? set.durationSeconds !== undefined || set.distanceMeters !== undefined
+      : set.reps !== undefined;
+
 const checkSetValues = (info: Pick<ExerciseInfo, 'logType'>, set: SessionSet, pointer: string): void => {
-  const ok =
-    info.logType === 'duration'
-      ? set.durationSeconds !== undefined
-      : info.logType === 'distance_duration'
-        ? set.durationSeconds !== undefined || set.distanceMeters !== undefined
-        : set.reps !== undefined;
-  if (!ok) throw invalid('set-values-required', 'Informe os valores da série conforme o tipo de registro do exercício.', pointer);
+  if (!followsLogType(info, set)) throw invalid('set-values-required', 'Informe os valores da série conforme o tipo de registro do exercício.', pointer);
 };
 
 const noteOf = (note: string | undefined, pointer: string): string | undefined => {
@@ -80,11 +81,14 @@ export const sessionExercises = (
 ): SessionExercise[] => {
   const exercises = input.map((e, i): SessionExercise => {
     const before = previous.find((p) => p.exerciseId === e.exerciseId);
-    const info: ExerciseInfo =
+    const today: ExerciseInfo =
       findExercise(work, e.exerciseId) ??
       (before
         ? { exerciseId: e.exerciseId, origin: 'family', customName: before.exerciseName ?? e.exerciseName ?? null, logType: before.logType, equipment: before.equipment, primaryMuscles: before.primaryMuscles, secondaryMuscles: before.secondaryMuscles, status: 'active', createdBy: null }
         : requireExercise(work, e.exerciseId, `/exercises/${i}/exerciseId`));
+    // The exercise may have changed its log type since the session (a review of the catalog, or the family editing its own
+    // exercise): what was done with the old one stays valid, under the type the session kept (RN-SAU-TREINO-006).
+    const info = before && !e.sets.filter(isDone).every((set) => followsLogType(today, set)) ? { ...today, logType: before.logType } : today;
     const indexes = new Set<number>();
     const sets = e.sets.map((set, j) => {
       if (indexes.has(set.setIndex)) throw invalid('duplicate-set-index', 'Série repetida.', `/exercises/${i}/sets/${j}/setIndex`);
@@ -496,6 +500,62 @@ const workoutExercisesFrom = (session: Session, workout: Workout | undefined, to
   return normalizeSupersets(exercises.map((e) => (e.supersetGroup !== null && sizes.get(e.supersetGroup) === 1 ? { ...e, supersetGroup: null } : e)));
 };
 
+/** What the person takes from the session to the workout, all unchecked until they choose (RN-SAU-EXECUCAO-006). */
+interface TakeOptions {
+  readonly updateWorkout?: boolean;
+  readonly useTodayLoadsAsTargets?: boolean;
+  readonly saveAsNewWorkoutName?: string;
+}
+
+/** Takes the session to its workout, or creates one from a free session (RN-SAU-EXECUCAO-006, -018). */
+const takeToWorkout = (work: Work, actor: DirectoryMember, session: Session, workout: Workout | undefined, options: TakeOptions): { workoutUpdated: boolean; createdWorkoutId: string | null } => {
+  let workoutUpdated = false;
+  let createdWorkoutId: string | null = null;
+  if (workout && (options.updateWorkout || options.useTodayLoadsAsTargets)) {
+    const exercisesForWorkout = options.updateWorkout
+      ? workoutExercisesFrom(session, workout, options.useTodayLoadsAsTargets ?? false)
+      : workout.exercises.map((w) => {
+          const done = session.exercises.find((e) => e.exerciseId === w.exerciseId);
+          return {
+            ...w,
+            sets: w.sets.map((target, setIndex) => {
+              const load = done?.sets.find((s) => s.setIndex === setIndex && s.completedAt !== undefined)?.loadKg;
+              return load !== undefined ? { ...target, loadKg: load } : target;
+            }),
+          };
+        });
+    if (exercisesForWorkout.length > 0) {
+      work.put({ ...workout, exercises: exercisesForWorkout, updatedBy: actor.memberId, updatedAt: work.now });
+      work.emit('WorkoutUpdated', { workoutId: workout.id, memberId: workout.memberId, exerciseCount: exercisesForWorkout.length }, workout.memberId, workout.id);
+      workoutUpdated = true;
+    }
+  } else if (session.workoutId === null && options.saveAsNewWorkoutName) {
+    const name = options.saveAsNewWorkoutName.trim();
+    const exercisesForWorkout = workoutExercisesFrom(session, undefined, true);
+    if (exercisesForWorkout.length > 0) {
+      createdWorkoutId = work.ctx.newId();
+      work.put({
+        kind: 'WORKOUT',
+        id: createdWorkoutId,
+        familyId: work.familyId,
+        memberId: session.memberId,
+        version: 0,
+        name,
+        estimatedMinutes: null,
+        exercises: exercisesForWorkout,
+        createdBy: actor.memberId,
+        updatedBy: actor.memberId,
+        createdAt: work.now,
+        updatedAt: work.now,
+        copiedFrom: null,
+        copiedFromMemberId: null,
+      });
+      work.emit('WorkoutCreated', { workoutId: createdWorkoutId, memberId: session.memberId, name, exerciseCount: exercisesForWorkout.length, copiedFrom: null }, session.memberId, createdWorkoutId);
+    }
+  }
+  return { workoutUpdated, createdWorkoutId };
+};
+
 /**
  * CMD-FinishWorkoutSession (RF-SAU-EXECUCAO-006 to -010): saves the session sent by the device (mobile) or the draft
  * kept in the service (web-app). Without any set done it cannot be saved, only discarded. Repeating the same
@@ -568,51 +628,38 @@ export const finishSession = (work: Work, directory: FamilyDirectory, actor: Dir
     session.id,
   );
 
-  let workoutUpdated = false;
-  let createdWorkoutId: string | null = null;
-  if (workout && (input.updateWorkout || input.useTodayLoadsAsTargets)) {
-    const exercisesForWorkout = input.updateWorkout
-      ? workoutExercisesFrom(session, workout, input.useTodayLoadsAsTargets ?? false)
-      : workout.exercises.map((w) => {
-          const done = session.exercises.find((e) => e.exerciseId === w.exerciseId);
-          return {
-            ...w,
-            sets: w.sets.map((target, setIndex) => {
-              const load = done?.sets.find((s) => s.setIndex === setIndex && s.completedAt !== undefined)?.loadKg;
-              return load !== undefined ? { ...target, loadKg: load } : target;
-            }),
-          };
-        });
-    if (exercisesForWorkout.length > 0) {
-      work.put({ ...workout, exercises: exercisesForWorkout, updatedBy: actor.memberId, updatedAt: work.now });
-      work.emit('WorkoutUpdated', { workoutId: workout.id, memberId: workout.memberId, exerciseCount: exercisesForWorkout.length }, workout.memberId, workout.id);
-      workoutUpdated = true;
-    }
-  } else if (input.workoutId === null && input.saveAsNewWorkoutName) {
-    const name = input.saveAsNewWorkoutName.trim();
-    const exercisesForWorkout = workoutExercisesFrom(session, undefined, true);
-    if (exercisesForWorkout.length > 0) {
-      createdWorkoutId = work.ctx.newId();
-      work.put({
-        kind: 'WORKOUT',
-        id: createdWorkoutId,
-        familyId: work.familyId,
-        memberId: session.memberId,
-        version: 0,
-        name,
-        estimatedMinutes: null,
-        exercises: exercisesForWorkout,
-        createdBy: actor.memberId,
-        updatedBy: actor.memberId,
-        createdAt: work.now,
-        updatedAt: work.now,
-        copiedFrom: null,
-        copiedFromMemberId: null,
-      });
-      work.emit('WorkoutCreated', { workoutId: createdWorkoutId, memberId: session.memberId, name, exerciseCount: exercisesForWorkout.length, copiedFrom: null }, session.memberId, createdWorkoutId);
-    }
+  const taken = takeToWorkout(work, actor, session, workout, input);
+  if (taken.createdWorkoutId) work.put({ ...session, savedAsWorkoutId: taken.createdWorkoutId });
+  return sessionOutput(session, taken);
+};
+
+export interface UpdateFromSessionInput extends TakeOptions {
+  readonly sessionId: string;
+}
+
+/**
+ * CMD-UpdateWorkoutFromSession (RF-SAU-EXECUCAO-017): the options of the summary, chosen after the session was saved.
+ * A workout edited since then is refused, so that an older session never undoes a newer edit; repeating the command
+ * changes nothing (RN-SAU-EXECUCAO-018).
+ */
+export const updateWorkoutFromSession = (work: Work, directory: FamilyDirectory, actor: DirectoryMember, input: UpdateFromSessionInput) => {
+  const session = managedSession(work, directory, actor, input.sessionId);
+  if (session.status !== 'completed' || session.mode !== 'guided') throw new ConflictError('A sessão ainda não foi salva.', 'session-not-saved');
+  const name = input.saveAsNewWorkoutName?.trim();
+  if (session.workoutId === null ? !name : !input.updateWorkout && !input.useTodayLoadsAsTargets) {
+    throw invalid('no-option', 'Escolha o que levar para o treino.', '/updateWorkout');
   }
-  return sessionOutput(session, { workoutUpdated, createdWorkoutId });
+  const done = (createdWorkoutId: string | null) => ({ sessionId: session.id, workoutId: session.workoutId, createdWorkoutId });
+  if (session.savedAsWorkoutId) return done(session.savedAsWorkoutId);
+  let workout: Workout | undefined;
+  if (session.workoutId !== null) {
+    workout = work.get('WORKOUT', session.workoutId);
+    if (workout && session.takenToWorkoutAt === workout.updatedAt) return done(null);
+    if (!workout || workout.updatedAt > (session.finishedAt ?? session.performedAt)) throw new ConflictError('O treino mudou depois desta sessão.', 'workout-changed');
+  }
+  const { createdWorkoutId } = takeToWorkout(work, actor, session, workout, input);
+  work.put({ ...session, ...(createdWorkoutId ? { savedAsWorkoutId: createdWorkoutId } : { takenToWorkoutAt: work.now }) });
+  return done(createdWorkoutId);
 };
 
 /** CMD-DiscardWorkoutSession (RF-SAU-EXECUCAO-008, -009): nothing of the session stays; the plan does not move. */

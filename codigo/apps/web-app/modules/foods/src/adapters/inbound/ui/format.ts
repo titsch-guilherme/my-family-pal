@@ -1,9 +1,10 @@
 // Numbers, units and reference names of the food screens, in the UI language (`<html lang>`, RNF-I18N-001).
 
 import { uiLocale } from '@mfp/web-navigation';
-import type { FoodDetail, FoodSummary, Measure } from '../../../domain/food.ts';
+import type { FoodDetail, FoodSummary, Measure, MenuMealGroup } from '../../../domain/food.ts';
 import { ALLERGENS, CATEGORIES, DIETS, MEASURE_KINDS, NUTRIENTS, RESTRICTIONS } from '../../../domain/reference-names.generated.ts';
 import { foodSystem, foodUnitLabel, shownAmount } from './food-units.ts';
+import { t } from './texts.ts';
 
 const lang = () => uiLocale();
 
@@ -34,6 +35,9 @@ export const categoryOptions = () => CATEGORIES.map((c) => ({ value: c.id, label
 /** "unidade", "copo": the measure's own name, else the kind's name in lower case. */
 export const measureName = (m: Pick<Measure, 'kind' | 'name'>) => m.name ?? measureKindName(m.kind).toLocaleLowerCase(lang());
 
+/** "Café da manhã", "Almoço e jantar" or "Lanches": the groups of the meals a food can enter in the menu. */
+export const menuGroupName = (group: MenuMealGroup) => ({ breakfast: t.nutrition.breakfast, lunchAndDinner: t.recipes.lunchAndDinner, snacks: t.recipes.snacks })[group];
+
 export const unitOf = (food: Pick<FoodDetail, 'state'> | Pick<FoodSummary, 'baseUnit'>) =>
   ('state' in food ? food.state === 'liquid' : food.baseUnit === 'mL') ? 'mL' : 'g';
 
@@ -46,9 +50,9 @@ export const amount = (value: number, unit: string) =>
 /** The basis of the nutrient values, always 100 g or 100 mL: the nutrients keep the unit of the label. */
 export const basis = (unit: 'g' | 'mL') => `${num(100, 0)} ${unit}`;
 
-/** "3 nov" ("Nov 3") short date of `createdAt`, in the UI language, as the prototypes write it. */
+/** "3 nov" ("Nov 3") short date of an instant (`createdAt`, `changedAt`), in the UI language and the time zone of the device, as the prototypes write it. */
 export const shortDate = (iso: string) =>
-  new Intl.DateTimeFormat(lang(), { day: 'numeric', month: 'short', timeZone: 'UTC' })
+  new Intl.DateTimeFormat(lang(), { day: 'numeric', month: 'short' })
     .formatToParts(new Date(iso))
     .filter((p) => p.type === 'day' || p.type === 'month')
     .map((p) => p.value.replace('.', ''))

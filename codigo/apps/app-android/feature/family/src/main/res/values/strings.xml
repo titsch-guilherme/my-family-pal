@@ -211,6 +211,20 @@
     <string name="preferences_units_training_load">Training load</string>
     <string name="preferences_units_food">Food</string>
     <string name="preferences_units_fixed_note">Energy is always in kcal, and skinfolds in mm.</string>
+    <string name="preferences_training">Workout defaults</string>
+    <string name="preferences_training_meta">%1$s × %2$s · %1$s × %3$s s timed · %4$s rest</string>
+    <string name="preferences_training_body">They apply to exercises added to your workouts from now on. Exercises already in your workouts don\'t change.</string>
+    <string name="preferences_training_body_dependent">They apply to exercises added to %1$s\'s workouts from now on. Exercises already in the workouts don\'t change.</string>
+    <string name="preferences_training_sets">Sets</string>
+    <string name="preferences_training_reps">Reps</string>
+    <string name="preferences_training_seconds">Time per set</string>
+    <string name="preferences_training_rest">Rest between sets</string>
+    <string name="preferences_training_unit_seconds">s</string>
+    <string name="preferences_training_unit_minutes">min</string>
+    <string name="preferences_training_sets_invalid">Enter 1 to 20 sets.</string>
+    <string name="preferences_training_reps_invalid">Enter 1 to 200 reps.</string>
+    <string name="preferences_training_seconds_invalid">Enter 5 to 7,200 seconds.</string>
+    <string name="preferences_training_rest_invalid">Enter 0:00 to 10:00.</string>
 
     <string name="dependent_meta">Minor · managed by you</string>
     <string name="dependent_meta_other">Minor</string>

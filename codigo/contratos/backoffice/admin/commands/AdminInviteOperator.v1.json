@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://my-family-pal.com/contracts/backoffice/admin/commands/AdminInviteOperator.v1.json",
   "title": "AdminInviteOperator",
-  "description": "Convida um operador (e-mail do domínio da equipe, papel inicial); o convite vale 72 horas.",
+  "description": "Convida um operador (e-mail do domínio da equipe, papel inicial); o convite vale 72 horas. O e-mail de um operador desativado o reativa, com o mesmo `operatorId`.",
   "x-contract": {
     "id": "CMD-AdminInviteOperator",
     "service": "backoffice",
@@ -22,7 +22,7 @@
     ],
     "reason": "required",
     "confirmation": "two-step",
-    "recentPasskey": false,
+    "recentPasskey": true,
     "sensitive": false,
     "requiresActiveReveal": false,
     "audit": true

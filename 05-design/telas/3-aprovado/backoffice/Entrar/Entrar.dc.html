@@ -71,6 +71,38 @@
         </div>
       </sc-if>
 
+      <sc-if value="{{s.aprovarAcao}}">
+        <div class="mfp-card mfp-card--elevated">
+          <p class="mfp-card__overline">Pedido pelo Claude Code</p>
+          <h1 class="mfp-text-h2">Aprovar esta ação?</h1>
+          <dl class="bko-facts"><dt>O que vai acontecer</dt><dd>Remover Marina da Família de Guilherme: perde o acesso aos dados da família. A conta continua existindo. Não dá para desfazer por aqui.</dd><dt>Alvo</dt><dd>Marina</dd><dt>Motivo</dt><dd>Pedido do administrador da família (caso 4830)</dd></dl>
+          <div class="mfp-banner" style="margin-top:16px"><svg class="mfp-banner__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 11v5M12 8h.01"></path></svg><div class="mfp-banner__content"><p class="mfp-banner__body">Sua passkey libera só esta ação, uma única vez. Confira antes o alvo e o efeito.</p></div></div>
+          <p class="mfp-text-caption mfp-text-secondary" style="margin-top:12px">Este pedido vale até 11:19.</p>
+          <div class="bko-row" style="justify-content:flex-end;margin-top:16px"><button type="button" class="mfp-button mfp-button--text" onClick="{{toRefused}}">Recusar</button><button type="button" class="mfp-button mfp-button--primary" onClick="{{toApproved}}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="8" cy="15" r="4"></circle><path d="M10.8 12.2 20 3M17 6l3 3"></path></svg> Aprovar com passkey</button></div>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{s.acaoAprovada}}">
+        <div class="mfp-card mfp-card--elevated">
+          <h1 class="mfp-text-h2">Ação aprovada</h1>
+          <p class="mfp-text-body-sm mfp-text-secondary" style="margin-top:8px">Volte ao Claude Code e confirme para concluir. Até lá, nada muda.</p>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{s.acaoRecusada}}">
+        <div class="mfp-card mfp-card--elevated">
+          <h1 class="mfp-text-h2">Pedido recusado</h1>
+          <p class="mfp-text-body-sm mfp-text-secondary" style="margin-top:8px">Nada foi feito. Você pode fechar esta página.</p>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{s.pedidoInvalido}}">
+        <div class="mfp-card mfp-card--elevated">
+          <h1 class="mfp-text-h2">Este pedido não vale mais</h1>
+          <p class="mfp-text-body-sm mfp-text-secondary" style="margin-top:8px">Nada foi feito por aqui. Peça a ação de novo no cliente de IA para receber outro link.</p>
+        </div>
+      </sc-if>
+
       <sc-if value="{{s.sessaoExpirada}}">
         <div class="mfp-card mfp-card--elevated">
           <h1 class="mfp-text-h2">Sua sessão terminou por inatividade</h1>
@@ -82,16 +114,16 @@
       <sc-if value="{{s.semAcesso}}">
         <div class="mfp-card mfp-card--elevated">
           <h1 class="mfp-text-h2">Sem acesso ao backoffice</h1>
-          <p class="mfp-text-body-sm mfp-text-secondary" style="margin:8px 0 0">Esta conta não está ativa no backoffice. Fale com um administrador da plataforma.</p>
+          <p class="mfp-text-body-sm mfp-text-secondary" style="margin:8px 0 16px">Esta conta não está ativa no backoffice. Fale com um administrador da plataforma.</p>
+          <button type="button" class="mfp-button mfp-button--text mfp-button--block" onClick="{{toStart}}">Sair</button>
         </div>
       </sc-if>
 
       <sc-if value="{{s.recuperar}}">
         <div class="mfp-card mfp-card--elevated">
           <h1 class="mfp-text-h2">Recuperar o acesso</h1>
-          <p class="mfp-text-body-sm mfp-text-secondary" style="margin:8px 0 12px">Entre com o código do autenticador e cadastre uma passkey nova sozinho. Sem nenhum dos dois, só um administrador da plataforma pode redefinir o seu acesso, o que gera um convite novo. Não existe recuperação por e-mail nem por senha.</p>
-          <div class="bko-col"><button type="button" class="mfp-button mfp-button--primary mfp-button--block" onClick="{{toTotp}}">Tenho o autenticador</button><button type="button" class="mfp-button mfp-button--outline mfp-button--block">Pedir liberação a um administrador</button></div>
-          <p class="mfp-text-caption mfp-text-secondary" style="margin-top:12px">A troca entra na trilha.</p>
+          <p class="mfp-text-body-sm mfp-text-secondary" style="margin:8px 0 16px">Entre com o código do autenticador e cadastre uma passkey nova sozinho. Sem nenhum dos dois, só um administrador da plataforma pode redefinir o seu acesso, o que gera um convite novo. Não existe recuperação por e-mail nem por senha.</p>
+          <div class="bko-col"><button type="button" class="mfp-button mfp-button--primary mfp-button--block" onClick="{{toTotp}}">Tenho o autenticador</button><button type="button" class="mfp-button mfp-button--text mfp-button--block" onClick="{{toStart}}">Voltar para a passkey</button></div>
         </div>
       </sc-if>
     </section>
@@ -139,13 +171,13 @@ class Component extends DCLogic {
     const st = this.state || {};
     const B = window.mfpBko;
     const theme = st.theme || q.get('theme') || 'system';
-    const STATES = [["entrar", "Entrar com passkey"], ["primeiroAcesso", "Primeiro acesso: criar passkey"], ["codigoReserva", "Código do autenticador (reserva)"], ["recuperar", "Perdi minha passkey"], ["autorizarCliente", "Conectar cliente MCP (autorização)"], ["reautenticar", "Reautenticar antes de ação irreversível"], ["sessaoExpirada", "Sessão terminou"], ["semAcesso", "Conta sem acesso"]];
+    const STATES = [["entrar", "Entrar com passkey"], ["primeiroAcesso", "Primeiro acesso: criar passkey"], ["codigoReserva", "Código do autenticador (reserva)"], ["recuperar", "Perdi minha passkey"], ["autorizarCliente", "Conectar cliente MCP (autorização)"], ["aprovarAcao", "Aprovar ação pedida pelo MCP"], ["acaoAprovada", "Ação do MCP aprovada"], ["acaoRecusada", "Ação do MCP recusada"], ["pedidoInvalido", "Pedido do MCP vencido ou inválido"], ["reautenticar", "Reautenticar antes de ação irreversível"], ["sessaoExpirada", "Sessão terminou"], ["semAcesso", "Conta sem acesso"]];
     const state = st.state || q.get('state') || STATES[0][0];
     const s = {}; STATES.forEach(([id]) => { s[id] = id === state; });
     const papel = st.papel || q.get('papel') || 'admin';
     const set = (o) => this.setState(o);
     const go = (id) => () => this.setState({ state: id });
-    const v = { toFirst: go('primeiroAcesso'), toTotp: go('codigoReserva'), toRecover: go('recuperar'), toStart: go('entrar') };
+    const v = { toFirst: go('primeiroAcesso'), toTotp: go('codigoReserva'), toRecover: go('recuperar'), toStart: go('entrar'), toApproved: go('acaoAprovada'), toRefused: go('acaoRecusada') };
     return Object.assign({
       theme, themes: B.themes(this, theme), sizes: B.sizes(), nav: B.nav('busca', papel), op: B.op(papel),
       state, s, states: STATES.map(([id, label]) => ({ id, label })), onState: (e) => this.setState({ state: e.target.value }),

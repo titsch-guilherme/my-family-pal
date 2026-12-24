@@ -1,6 +1,6 @@
 ---
 id: ESP-RF-IA-TREINO-004-api-agente
-status: a fazer   # a fazer | em implementação | implementada | a atualizar | obsoleta
+status: em implementação   # a fazer | em implementação | implementada | a atualizar | obsoleta
 prontidao: pronta   # gerado
 responsavel: 
 rf: RF-IA-TREINO-004
@@ -8,7 +8,7 @@ componente: api-agente
 deriva_de: [01-requisitos-funcionais/04-assistente-ia/capacidades/acompanhamento-de-treino/historias-de-usuario, 10-revisoes-de-requisitos/04-assistente-ia]
 afeta: [api-agente]
 base: df61f1b341a970e9
-atualizado: 2026-12-13
+atualizado: 2026-12-24
 ---
 
 # RF-IA-TREINO-004 · api-agente — Descanso entre séries
@@ -98,3 +98,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | Data | Evento | Detalhe |
 |---|---|---|
 | 2026-12-13 | criada | gerada a partir do RF aprovado |
+| 2026-12-24 | status a fazer → em implementação |  |

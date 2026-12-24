@@ -1,0 +1,137 @@
+// What the ids that come from the service mean on this screen. An id this version does not know is never shown raw.
+
+import { routes } from '@mfp/web-navigation';
+import type { CardLink, NoticePart } from '../../../domain/conversation.ts';
+import { EN_US, type Texts } from './texts.generated.ts';
+import { t } from './texts.ts';
+
+const locale = () => document.documentElement.lang || 'en-US';
+
+/** "1º de janeiro" / "January 1". The date has no time: it is the same day everywhere. */
+export const longDay = (date: string): string => day(date, 'long');
+const day = (date: string, month: 'long' | '2-digit'): string =>
+  new Intl.DateTimeFormat(locale(), { day: month === 'long' ? 'numeric' : '2-digit', month, timeZone: 'UTC' })
+    .format(new Date(`${date.slice(0, 10)}T00:00:00Z`))
+    .replace(/^1 de /, '1º de ');
+/** "Hoje, 13:01", "Ontem, 09:01", "5 dez": in the time of the device. */
+export function moment(instant: string, now = new Date()): string {
+  const at = new Date(instant);
+  const midnight = (date: Date) => Date.UTC(date.getFullYear(), date.getMonth(), date.getDate());
+  const daysAgo = Math.round((midnight(now) - midnight(at)) / 86_400_000);
+  if (daysAgo > 1) return new Intl.DateTimeFormat(locale(), { day: 'numeric', month: 'short' }).format(at).replace(' de ', ' ').replace(/\.$/, '');
+  const day = new Intl.RelativeTimeFormat(locale(), { numeric: 'auto' }).format(-Math.max(daysAgo, 0), 'day');
+  const time = new Intl.DateTimeFormat(locale(), { hour: '2-digit', minute: '2-digit' }).format(at);
+  return `${day.charAt(0).toUpperCase()}${day.slice(1)}, ${time}`;
+}
+/** "20/12" / "12/20". */
+export const shortDay = (date: string): string => day(date, '2-digit');
+
+export const count = (value: number): string => new Intl.NumberFormat(locale()).format(value);
+
+export function suggestionText(id: string): string | undefined {
+  const texts: Readonly<Record<string, string>> = t.assistant.suggestion;
+  return Object.hasOwn(texts, id) ? texts[id] : undefined;
+}
+
+export function statusText(key: string): string {
+  switch (key) {
+    case 'assistant.status.reading':
+      return t.assistant.status.reading;
+    case 'assistant.status.saving':
+      return t.assistant.status.saving;
+    default:
+      return t.assistant.status.thinking;
+  }
+}
+
+/**
+ * Text of a card by its key in the catalog, or `undefined` when this version does not have it. The texts of the cards take one
+ * value at most: the name, the date or the period in the title.
+ */
+export function cardText(key: string, params: Readonly<Record<string, string>> = {}): string | undefined {
+  const [group = '', ...steps] = key.split('.');
+  let found: unknown = Object.hasOwn(EN_US, group) ? t[group as keyof Texts] : undefined;
+  for (const step of steps) {
+    if (typeof found !== 'object' || found === null || !Object.hasOwn(found, step)) return undefined;
+    found = (found as Readonly<Record<string, unknown>>)[step];
+  }
+  if (typeof found === 'string') return found;
+  return typeof found === 'function' ? (found as (value: string) => string)(Object.values(params)[0] ?? '') : undefined;
+}
+
+export interface NoticeText {
+  readonly title: string;
+  readonly body?: string;
+}
+
+export function noticeText({ messageKey, params }: NoticePart): NoticeText {
+  const date = params?.date;
+  switch (messageKey) {
+    case 'assistant.error.failed':
+      return { title: t.assistant.error.failed };
+    case 'assistant.error.partial':
+      return { title: t.assistant.error.partial(params?.item ?? '') };
+    case 'assistant.error.permission':
+      return { title: t.assistant.error.permission };
+    case 'assistant.error.rate':
+      return { title: t.assistant.error.rate };
+    case 'assistant.attachment.invalid':
+      return { title: t.assistant.attachment.invalid };
+    case 'assistant.photo.unreadable':
+      return { title: t.assistant.photo.unreadable };
+    case 'assistant.photo.health':
+      return { title: t.assistant.photo.health };
+    case 'assistant.attempts.title':
+      return { title: t.assistant.attempts.title, body: t.assistant.attempts.body };
+    case 'assistant.limit.title':
+      return { title: t.assistant.limit.title, ...(date ? { body: t.assistant.limit.body(longDay(date)) } : {}) };
+    case 'assistant.paused.title':
+      return { title: t.assistant.paused.title, body: date ? t.assistant.paused.bodyUntil(shortDay(date)) : t.assistant.paused.body };
+    case 'assistant.attempts.proposal':
+      return { title: t.assistant.attempts.proposal };
+    case 'assistant.menu.notApplied':
+      return { title: t.assistant.menu.notApplied(params?.detail ?? '') };
+    case 'assistant.proposal.logFailed':
+      return { title: t.assistant.proposal.logFailed };
+    case 'assistant.proposal.saveFailedPlan':
+      return { title: t.assistant.proposal.saveFailedPlan };
+    case 'assistant.safety.emergency':
+      return { title: t.assistant.safety.emergency };
+    default:
+      return { title: t.assistant.unavailable.title, body: t.assistant.unavailable.body };
+  }
+}
+
+/** Screen of a destination of the catalog, or `undefined` when the web-app has none: the card then has no "Abrir". */
+export function pathOf({ destination, entityId }: CardLink): string | undefined {
+  switch (destination) {
+    case 'family':
+    case 'family.members':
+    case 'family.settings':
+      return routes.family.root();
+    case 'assistant.actions':
+      return routes.assistant.actions();
+    case 'nutrition.menu':
+      return routes.menu.root();
+    case 'nutrition.diary':
+      return routes.diary.root(entityId);
+    case 'nutrition.targets':
+      return routes.diary.targets(entityId);
+    case 'nutrition.food':
+      return entityId ? routes.foods.food(entityId) : routes.foods.root();
+    case 'nutrition.recipe':
+      return entityId ? routes.recipes.recipe(entityId) : routes.recipes.root();
+    case 'health.workout':
+      return entityId ? routes.workouts.workout(entityId) : routes.workouts.root();
+    case 'health.plan':
+      return routes.workouts.root(entityId);
+    case 'health.exercise':
+      return entityId ? routes.workouts.exercise(entityId) : routes.workouts.exercises();
+    case 'health.goal':
+      return entityId ? routes.goals.goal(entityId) : routes.goals.root();
+    case 'health.progress':
+      return entityId ? `${routes.measurements.root()}?member=${encodeURIComponent(entityId)}` : routes.measurements.root();
+    default:
+      return undefined;
+  }
+}

@@ -1,6 +1,6 @@
 ---
 id: ESP-DS-Composer-web-app
-status: a fazer   # a fazer | em implementação | implementada | a atualizar | obsoleta
+status: implementada   # a fazer | em implementação | implementada | a atualizar | obsoleta
 prontidao: pronta   # gerado
 responsavel: 
 componente_ds: Composer
@@ -8,7 +8,7 @@ componente: web-app
 deriva_de: [05-design/design-system/componentes/3-aprovado/Composer]
 afeta: [web-app]
 base: dce005b747ba1786
-atualizado: 2026-12-08
+atualizado: 2026-12-23
 ---
 
 # Composer · web-app
@@ -61,7 +61,10 @@ _Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numer
 ## Notas de implementação
 
 <!-- manual:inicio -->
-Escreva aqui decisões locais, desvios, links de PR e o que o próximo implementador precisa saber. Esta seção não é reescrita.
+- `codigo/pacotes/ui-web/src/conversation.tsx`. Os botões de foto e de ditado entram por `leading` e `trailing`, quando esses requisitos forem feitos.
+- Os ícones seguem o protótipo aprovado da tela `Assistente` (seta para a direita; "Parar" preenchido), mais novo que o README do componente (seta para cima; "Parar" com contorno).
+- "Enviar" e "Parar" são o mesmo botão, para o foco não se perder na troca.
+- A variante `--entry` continua na tela Início (`HomePage.tsx`), com o `Link` do roteador.
 <!-- manual:fim -->
 
 ## Histórico
@@ -69,3 +72,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | Data | Evento | Detalhe |
 |---|---|---|
 | 2026-12-08 | criada | gerada a partir do componente do design system |
+| 2026-12-23 | status a fazer → implementada |  |

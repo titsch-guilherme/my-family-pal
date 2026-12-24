@@ -1,6 +1,5 @@
 {
   "modulo": "00-compartilhado",
-  "atualizado": "2026-12-22T22:05:37",
   "itens": {
     "MOD:00-compartilhado": {
       "tipo": "MOD",
@@ -99,14 +98,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "383f9d2759b0c2c5"
+        },
+        {
+          "rodada": "2026-12-23-r18",
+          "data": "2026-12-23",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "1f53c32ac28457af"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-19-r17",
-      "data": "2026-12-19",
+      "rodada": "2026-12-23-r18",
+      "data": "2026-12-23",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "383f9d2759b0c2c5"
+      "hash": "1f53c32ac28457af"
     },
     "RF:RF-APP-NAV-001": {
       "tipo": "RF",
@@ -2102,14 +2109,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "ca9efd9c3e81c159"
+        },
+        {
+          "rodada": "2026-12-23-r18",
+          "data": "2026-12-23",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "425306e903d3efee"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-16-r13",
-      "data": "2026-12-17",
+      "rodada": "2026-12-23-r18",
+      "data": "2026-12-23",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "ca9efd9c3e81c159"
+      "hash": "425306e903d3efee"
     },
     "ADR:ADR-0079": {
       "tipo": "ADR",
@@ -2464,6 +2479,20 @@
         "em": "2026-12-19T13:58:16",
         "confirmado_por": "Guilherme, chat do projeto, 2026-12-19 18:57 UTC: \"R17 do 00 aprovado\""
       }
+    },
+    {
+      "rodada": "2026-12-23-r18",
+      "gerada_em": "2026-12-23T18:17:29",
+      "itens": 93,
+      "registrada_em": "2026-12-23T18:24:00",
+      "revisor": "Guilherme",
+      "aprovados": 2,
+      "rejeitados": 0,
+      "pendentes": 0,
+      "propagado": {
+        "em": "2026-12-23T18:24:00",
+        "confirmado_por": "Guilherme, cartão \"Aprovar a r18 do 00 e a r05 do 06, com todos os itens?\" na thread \"Fechar as sobras da base e do design system\", 2026-12-23 18:23 UTC"
+      }
     }
   ],
   "auditorias": [
@@ -2561,6 +2590,26 @@
         "TELA": 3,
         "COMP": 20,
         "ADR": 8
+      }
+    },
+    {
+      "data": "2026-12-23",
+      "gerado_em": "2026-12-23T21:09:19",
+      "total_rf": 18,
+      "prontos": 18,
+      "percentual": 100.0,
+      "bloqueios": 0,
+      "arquivo": "2026-12-23-auditoria.html",
+      "aprovados": {
+        "MOD": 1,
+        "PQ": 10,
+        "RF": 18,
+        "CAP": 3,
+        "ART": 2,
+        "CT": 18,
+        "TELA": 3,
+        "COMP": 20,
+        "ADR": 11
       }
     }
   ]

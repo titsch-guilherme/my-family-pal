@@ -1,0 +1,363 @@
+{
+  "formato": "mfp-revisao/1",
+  "modulo": "09-onboarding",
+  "rodada": "2026-12-24-r01",
+  "gerado_em": "2026-12-24T04:04:10",
+  "exportado_em": "2026-12-24T04:12:20Z",
+  "revisor": "Guilherme",
+  "comentario_geral": "Aprovação da rodada inteira pelo responsável no chat do projeto (\"R17 aprovado, gere uma auditoria de requisitos e se passar pode implementar\", corrigido em seguida para \"R01, erro meu\"), 2026-12-24 04:12 UTC. Arquivo montado pela thread a partir de itens.json, não exportado da página.",
+  "itens": {
+    "MOD:09-onboarding": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "562aad3483cc27c6",
+      "tipo": "MOD",
+      "id": "MOD-ONB",
+      "titulo": "09-onboarding"
+    },
+    "PQ:ONB-P-01": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "8280c30d1f30764b",
+      "tipo": "PQ",
+      "id": "ONB-P-01",
+      "titulo": "Em que momento a apresentação aparece: antes de entrar na conta ou depois?"
+    },
+    "PQ:ONB-P-02": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "7e5c874827d832da",
+      "tipo": "PQ",
+      "id": "ONB-P-02",
+      "titulo": "Quem toca em \"Pular\" viu a apresentação?"
+    },
+    "PQ:ONB-P-03": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "90b29cd17749ff4b",
+      "tipo": "PQ",
+      "id": "ONB-P-03",
+      "titulo": "O registro é do aparelho ou da pessoa? Num tablet da família, quem entrar depois não vê"
+    },
+    "PQ:ONB-P-04": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "266888613cecf7b2",
+      "tipo": "PQ",
+      "id": "ONB-P-04",
+      "titulo": "O que vê quem já usa o app no dia em que a apresentação for lançada?"
+    },
+    "PQ:ONB-P-05": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "8422430371ca7f8e",
+      "tipo": "PQ",
+      "id": "ONB-P-05",
+      "titulo": "O que conta como alteração de um módulo?"
+    },
+    "PQ:ONB-P-06": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "2708527c616f7c1a",
+      "tipo": "PQ",
+      "id": "ONB-P-06",
+      "titulo": "E quem ficou várias versões sem atualizar?"
+    },
+    "PQ:ONB-P-07": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "f2248d579c62b438",
+      "tipo": "PQ",
+      "id": "ONB-P-07",
+      "titulo": "Módulo que ainda não foi liberado aparece?"
+    },
+    "PQ:ONB-P-08": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "25887c5d8d2700eb",
+      "tipo": "PQ",
+      "id": "ONB-P-08",
+      "titulo": "Trocar de celular e restaurar o backup conta como instalação nova?"
+    },
+    "PQ:ONB-P-09": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "49dbed2b0541d2b6",
+      "tipo": "PQ",
+      "id": "ONB-P-09",
+      "titulo": "Dá para ver a apresentação de novo quando quiser?"
+    },
+    "RF:RF-ONB-MODULOS-001": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "aab9ac270446fa41",
+      "tipo": "RF",
+      "id": "RF-ONB-MODULOS-001",
+      "titulo": "Ver a apresentação na primeira abertura"
+    },
+    "RF:RF-ONB-MODULOS-002": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "e8553a24afe1505f",
+      "tipo": "RF",
+      "id": "RF-ONB-MODULOS-002",
+      "titulo": "Avançar e voltar entre as páginas"
+    },
+    "RF:RF-ONB-MODULOS-003": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "adca3d81c64db18c",
+      "tipo": "RF",
+      "id": "RF-ONB-MODULOS-003",
+      "titulo": "Pular a apresentação"
+    },
+    "RF:RF-ONB-MODULOS-004": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "127700dd2f5e7b81",
+      "tipo": "RF",
+      "id": "RF-ONB-MODULOS-004",
+      "titulo": "Ver a animação de cada módulo"
+    },
+    "RF:RF-ONB-MODULOS-005": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "b7f5871c4be9b0e5",
+      "tipo": "RF",
+      "id": "RF-ONB-MODULOS-005",
+      "titulo": "Usar em qualquer tela e com leitor de tela"
+    },
+    "RF:RF-ONB-MODULOS-006": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "c45f63b631b3acd6",
+      "tipo": "RF",
+      "id": "RF-ONB-MODULOS-006",
+      "titulo": "Ver a apresentação de novo"
+    },
+    "RF:RF-ONB-MODULOS-007": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "6725b16817a51f44",
+      "tipo": "RF",
+      "id": "RF-ONB-MODULOS-007",
+      "titulo": "Não interromper o que a pessoa foi fazer"
+    },
+    "CAP:apresentacao-dos-modulos": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "9cc8835237e8a99b",
+      "tipo": "CAP",
+      "id": "CAP-ONB-MODULOS",
+      "titulo": "apresentacao-dos-modulos"
+    },
+    "RF:RF-ONB-NOVIDADE-001": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "590cc591cf229c2f",
+      "tipo": "RF",
+      "id": "RF-ONB-NOVIDADE-001",
+      "titulo": "Ver só o módulo que mudou"
+    },
+    "RF:RF-ONB-NOVIDADE-002": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "39a54fc28363a26b",
+      "tipo": "RF",
+      "id": "RF-ONB-NOVIDADE-002",
+      "titulo": "Conhecer um módulo novo"
+    },
+    "RF:RF-ONB-NOVIDADE-003": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "e730f0070944bf36",
+      "tipo": "RF",
+      "id": "RF-ONB-NOVIDADE-003",
+      "titulo": "Juntar as novidades de quem ficou versões sem atualizar"
+    },
+    "CAP:novidades": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "897e4495b6d066a9",
+      "tipo": "CAP",
+      "id": "CAP-ONB-NOVIDADE",
+      "titulo": "novidades"
+    },
+    "RF:RF-ONB-REGISTRO-001": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "51d37c6176c2cbef",
+      "tipo": "RF",
+      "id": "RF-ONB-REGISTRO-001",
+      "titulo": "Gravar no aparelho o que foi visto"
+    },
+    "RF:RF-ONB-REGISTRO-002": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "999588065d3bddf8",
+      "tipo": "RF",
+      "id": "RF-ONB-REGISTRO-002",
+      "titulo": "Ver de novo ao reinstalar ou entrar por outro canal"
+    },
+    "RF:RF-ONB-REGISTRO-003": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "bc733dd1041a6ab3",
+      "tipo": "RF",
+      "id": "RF-ONB-REGISTRO-003",
+      "titulo": "Continuar de onde parou"
+    },
+    "CAP:registro-no-aparelho": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "8e11a177042706b0",
+      "tipo": "CAP",
+      "id": "CAP-ONB-REGISTRO",
+      "titulo": "registro-no-aparelho"
+    },
+    "ART:apresentacoes": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "3c2bf3412dfd2036",
+      "tipo": "ART",
+      "id": "ART-APRESENTACOES",
+      "titulo": "Páginas da apresentação dos módulos"
+    },
+    "CT:RF-ONB-MODULOS-001": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "40d67f62a3e0f40a",
+      "tipo": "CT",
+      "id": "RF-ONB-MODULOS-001 · casos de teste",
+      "titulo": "Ver a apresentação na primeira abertura"
+    },
+    "CT:RF-ONB-MODULOS-002": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "307be6fc690a100b",
+      "tipo": "CT",
+      "id": "RF-ONB-MODULOS-002 · casos de teste",
+      "titulo": "Avançar e voltar entre as páginas"
+    },
+    "CT:RF-ONB-MODULOS-003": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "54fa34d17a4ebb74",
+      "tipo": "CT",
+      "id": "RF-ONB-MODULOS-003 · casos de teste",
+      "titulo": "Pular a apresentação"
+    },
+    "CT:RF-ONB-MODULOS-004": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "9f35c563e98846c3",
+      "tipo": "CT",
+      "id": "RF-ONB-MODULOS-004 · casos de teste",
+      "titulo": "Ver a animação de cada módulo"
+    },
+    "CT:RF-ONB-MODULOS-005": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "1b080a3cb33f6283",
+      "tipo": "CT",
+      "id": "RF-ONB-MODULOS-005 · casos de teste",
+      "titulo": "Usar em qualquer tela e com leitor de tela"
+    },
+    "CT:RF-ONB-MODULOS-006": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "eb5c262af1746c8b",
+      "tipo": "CT",
+      "id": "RF-ONB-MODULOS-006 · casos de teste",
+      "titulo": "Ver a apresentação de novo"
+    },
+    "CT:RF-ONB-MODULOS-007": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "2b584ab8955418e8",
+      "tipo": "CT",
+      "id": "RF-ONB-MODULOS-007 · casos de teste",
+      "titulo": "Não interromper o que a pessoa foi fazer"
+    },
+    "CT:RF-ONB-NOVIDADE-001": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "5b09b1786e09d3ac",
+      "tipo": "CT",
+      "id": "RF-ONB-NOVIDADE-001 · casos de teste",
+      "titulo": "Ver só o módulo que mudou"
+    },
+    "CT:RF-ONB-NOVIDADE-002": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "09040b6abc0f5dc1",
+      "tipo": "CT",
+      "id": "RF-ONB-NOVIDADE-002 · casos de teste",
+      "titulo": "Conhecer um módulo novo"
+    },
+    "CT:RF-ONB-NOVIDADE-003": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "2351923b75292986",
+      "tipo": "CT",
+      "id": "RF-ONB-NOVIDADE-003 · casos de teste",
+      "titulo": "Juntar as novidades de quem ficou versões sem atualizar"
+    },
+    "CT:RF-ONB-REGISTRO-001": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "348dca5ce84baa4f",
+      "tipo": "CT",
+      "id": "RF-ONB-REGISTRO-001 · casos de teste",
+      "titulo": "Gravar no aparelho o que foi visto"
+    },
+    "CT:RF-ONB-REGISTRO-002": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "f5ffc97903be4773",
+      "tipo": "CT",
+      "id": "RF-ONB-REGISTRO-002 · casos de teste",
+      "titulo": "Ver de novo ao reinstalar ou entrar por outro canal"
+    },
+    "CT:RF-ONB-REGISTRO-003": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "cce2d82cf833352c",
+      "tipo": "CT",
+      "id": "RF-ONB-REGISTRO-003 · casos de teste",
+      "titulo": "Continuar de onde parou"
+    },
+    "TELA:onboarding/ApresentacaoModulos": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "9ed617d682a0c6f2",
+      "tipo": "TELA",
+      "id": "onboarding/ApresentacaoModulos",
+      "titulo": "Apresentação dos módulos"
+    },
+    "FLUXO:onboarding/01-apresentacao-e-novidades": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "0c30644266ba7f03",
+      "tipo": "FLUXO",
+      "id": "onboarding/01-apresentacao-e-novidades",
+      "titulo": "Fluxo 01. Apresentação e novidades"
+    },
+    "COMP:ModuleScene": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "f871ffe24ff578ee",
+      "tipo": "COMP",
+      "id": "ModuleScene",
+      "titulo": "ModuleScene"
+    },
+    "ADR:ADR-0091": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "6c1173518da91f56",
+      "tipo": "ADR",
+      "id": "ADR-0091",
+      "titulo": "Apresentação empacotada no app, cenas nativas e registro no aparelho"
+    }
+  }
+}

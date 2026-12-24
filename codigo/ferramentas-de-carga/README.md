@@ -16,7 +16,15 @@ Geradores dos artefatos de carga dos catálogos base (ADR-0074). Cada pasta é u
 node codigo/ferramentas-de-carga/alimentos/gerar.ts --fontes <pasta dos zips> --versao 2026-12-14.1
 ```
 
-3. Confira o `relatorio.md` e rode os testes do `servico-alimentacao` (`rf-ali-alimento-017`). O mesmo artefato vai para `dev` no merge e para `prod` no deploy aprovado.
+3. Confira o `relatorio.md` e rode os testes do `servico-alimentacao` (`rf-ali-alimento-017`, `busca-relevancia`). O mesmo artefato vai para `dev` no merge e para `prod` no deploy aprovado.
+
+O nome em pt-BR de cada item vem de tradução automática do nome inteiro (ADR-0075, `DEC-346`, `DEC-1561`): o gerador usa o mesmo `exercicios/traduzir.swift` dos exercícios (Translation da Apple, no aparelho; macOS 26 ou mais novo com o pacote pt-BR), traduz só o que ainda não está em `alimentos/traducoes.pt-BR.json` e marca o item `translation: machine` até a revisão por amostra. A tradução automática trocava centenas de alimentos (vitela virava vinho); em 2026-12-24 o cache inteiro foi refeito por um glossário revisto termo a termo, separado pelas vírgulas do nome, com concordância de gênero e número, e as marcas ficaram em inglês. Os testes `busca-relevancia` guardam as buscas de referência. Um item novo ainda passa pela tradução automática: confira o nome antes de publicar. Para corrigir uma tradução, mude o cache e refaça o artefato sem baixar o USDA de novo:
+
+```bash
+node codigo/ferramentas-de-carga/alimentos/gerar.ts --do-artefato --versao AAAA-MM-DD.N
+```
+
+`--do-artefato` lê os itens do `artefato/alimentos-base.jsonl.gz` atual e os descartes do `relatorio.md` anterior.
 
 ## Exercícios
 
@@ -34,6 +42,7 @@ Para corrigir um texto ou uma classificação, mude o arquivo da revisão e rode
 | `revisao-nomes.pt-BR.json` | id do exercício | Nome e sinônimos de busca |
 | `revisao-passos.pt-BR.json` | texto do passo em inglês (`passos`) ou id (`excecoes`, quando um passo repetido na fonte está errado num exercício) | Passos |
 | `revisao-classificacao.json` | id do exercício | Músculos, equipamento e tipo de registro, com o valor anterior (`de`), o novo (`para`) e o motivo |
+| `modo-de-tempo.json` | listas `countdown` e `stopwatch` de ids | Como o app conta o tempo (`timerMode`). Todo exercício por tempo está em uma das listas, e só nelas |
 
 O exercício sai `translation: reviewed` quando o nome e todos os passos estão na revisão. O gerador para com erro se a revisão citar um id ou passo que não existe, ou se o valor `de` não for mais o do mapeamento. Para desfazer uma correção de classificação, troque o `para` (ou gere de novo com `--fonte`).
 

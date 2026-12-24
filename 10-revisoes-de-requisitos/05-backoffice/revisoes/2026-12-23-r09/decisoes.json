@@ -1,0 +1,67 @@
+{
+ "formato": "mfp-revisao/1",
+ "modulo": "05-backoffice",
+ "rodada": "2026-12-23-r09",
+ "gerado_em": "2026-12-23T19:06:58",
+ "exportado_em": "2026-12-23T20:28:55Z",
+ "revisor": "Guilherme",
+ "comentario_geral": "Aprovado no cartão da thread \"Implementar o módulo do backoffice\" em 2026-12-23 20:28 UTC, opção \"Aprovar a r09\".",
+ "itens": {
+  "RF:RF-BKO-ACAO-005": {
+   "decisao": "aprovado",
+   "feedback": "",
+   "hash": "9bed47f7dc9aa7b7",
+   "tipo": "RF",
+   "id": "RF-BKO-ACAO-005",
+   "titulo": "Promover adulto a administrador da família"
+  },
+  "RF:RF-BKO-USOIA-001": {
+   "decisao": "aprovado",
+   "feedback": "",
+   "hash": "2a5169db0b06053c",
+   "tipo": "RF",
+   "id": "RF-BKO-USOIA-001",
+   "titulo": "Ver os parâmetros de uso do assistente em vigor"
+  },
+  "RF:RF-BKO-USOIA-005": {
+   "decisao": "aprovado",
+   "feedback": "",
+   "hash": "d0824715ee675e5c",
+   "tipo": "RF",
+   "id": "RF-BKO-USOIA-005",
+   "titulo": "Ver o consumo do assistente por família"
+  },
+  "RF:RF-BKO-VISAO-004": {
+   "decisao": "aprovado",
+   "feedback": "",
+   "hash": "f206f471e2e0e2ef",
+   "tipo": "RF",
+   "id": "RF-BKO-VISAO-004",
+   "titulo": "Dados do membro em cada módulo"
+  },
+  "RF:RF-BKO-VISAO-005": {
+   "decisao": "aprovado",
+   "feedback": "",
+   "hash": "ca4eb173315697df",
+   "tipo": "RF",
+   "id": "RF-BKO-VISAO-005",
+   "titulo": "Revelar dado sensível com motivo"
+  },
+  "CAP:uso-do-assistente": {
+   "decisao": "aprovado",
+   "feedback": "",
+   "hash": "5311f7aae2e208ef",
+   "tipo": "CAP",
+   "id": "CAP-BKO-USOIA",
+   "titulo": "uso-do-assistente"
+  },
+  "CAP:visao-do-usuario-e-da-familia": {
+   "decisao": "aprovado",
+   "feedback": "",
+   "hash": "7083ea752c09f4a4",
+   "tipo": "CAP",
+   "id": "CAP-BKO-VISAO",
+   "titulo": "visao-do-usuario-e-da-familia"
+  }
+ }
+}

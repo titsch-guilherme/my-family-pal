@@ -1,0 +1,62 @@
+{
+  "$schema": "./apresentacoes.schema.json",
+  "id": "ART-APRESENTACOES",
+  "version": "2026-12-24",
+  "maxNewsPerPage": 3,
+  "pages": [
+    {
+      "id": "welcome",
+      "destination": null,
+      "revision": 1,
+      "scene": "welcome",
+      "titleKey": "onboarding.welcome.title",
+      "bodyKey": "onboarding.welcome.body",
+      "news": []
+    },
+    {
+      "id": "family",
+      "destination": "family",
+      "revision": 1,
+      "scene": "family",
+      "titleKey": "onboarding.family.title",
+      "bodyKey": "onboarding.family.body",
+      "news": []
+    },
+    {
+      "id": "nutrition",
+      "destination": "nutrition",
+      "revision": 1,
+      "scene": "nutrition",
+      "titleKey": "onboarding.nutrition.title",
+      "bodyKey": "onboarding.nutrition.body",
+      "news": []
+    },
+    {
+      "id": "health",
+      "destination": "health",
+      "revision": 1,
+      "scene": "health",
+      "titleKey": "onboarding.health.title",
+      "bodyKey": "onboarding.health.body",
+      "news": []
+    },
+    {
+      "id": "tasks-calendar",
+      "destination": "tasks",
+      "revision": 1,
+      "scene": "tasks-calendar",
+      "titleKey": "onboarding.tasksCalendar.title",
+      "bodyKey": "onboarding.tasksCalendar.body",
+      "news": []
+    },
+    {
+      "id": "assistant",
+      "destination": "assistant",
+      "revision": 1,
+      "scene": "assistant",
+      "titleKey": "onboarding.assistant.title",
+      "bodyKey": "onboarding.assistant.body",
+      "news": []
+    }
+  ]
+}

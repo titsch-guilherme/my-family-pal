@@ -10207,7 +10207,7 @@
       ],
       "secondaryMuscles": [],
       "equipment": "bodyweight",
-      "logType": "duration",
+      "logType": "reps",
       "steps": {
         "en-US": [
           "Lie on your back and lift your legs to tabletop or straight at an angle.",

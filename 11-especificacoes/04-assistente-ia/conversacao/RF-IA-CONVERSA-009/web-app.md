@@ -1,14 +1,14 @@
 ---
 id: ESP-RF-IA-CONVERSA-009-web-app
-status: a fazer   # a fazer | em implementação | implementada | a atualizar | obsoleta
+status: implementada   # a fazer | em implementação | implementada | a atualizar | obsoleta
 prontidao: pronta   # gerado
-responsavel: 
+responsavel: Claude, thread Implementar o módulo do assistente
 rf: RF-IA-CONVERSA-009
 componente: web-app
 deriva_de: [01-requisitos-funcionais/04-assistente-ia/capacidades/conversacao/historias-de-usuario, 10-revisoes-de-requisitos/04-assistente-ia]
 afeta: [web-app]
-base: 46ec86b02f65d7dc
-atualizado: 2026-12-23
+base: 6eccf6012bb7598a
+atualizado: 2026-12-24
 ---
 
 # RF-IA-CONVERSA-009 · web-app — Histórico de conversas
@@ -66,7 +66,7 @@ Implemente contra o **fake** do contrato (`adapters/outbound`) para não depende
 | Assistente | medium | NavigationRail | 1 | 3 colunas | — | o próprio |
 | Assistente | expanded | NavigationRail | 1 | 3 colunas | — | o próprio |
 | Assistente | large | rail expandido (gaveta) | 1 | 3 colunas | — | o próprio |
-| HistoricoConversas | compact | TabBar (inferior) | 1 | — | — | o próprio |
+| HistoricoConversas | compact | sem navegação | 1 | — | — | o próprio |
 | HistoricoConversas | medium | NavigationRail | 1 | — | — | o próprio |
 | HistoricoConversas | expanded | NavigationRail | 1 | — | — | o próprio |
 | HistoricoConversas | large | rail expandido (gaveta) | 1 | — | — | o próprio |
@@ -106,15 +106,15 @@ Implemente contra o **fake** do contrato (`adapters/outbound`) para não depende
 | Assistente | `mfp-badge` | `module-saude`, `success`, `warning` | `Badge` | ✓ |
 | Assistente | `mfp-banner` | `info`, `warning` | `Banner` | ✓ |
 | Assistente | `mfp-button` | `danger`, `lg`, `outline`, `primary`, `secondary`, `sm`, `text` | `Button` | ✓ |
-| Assistente | `mfp-chat` | — | `Chat` | falta |
-| Assistente | `mfp-chat-bubble` | `assistant`, `error`, `streaming`, `user` | `ChatBubble` | falta |
+| Assistente | `mfp-chat` | — | `Chat` | ✓ |
+| Assistente | `mfp-chat-bubble` | `assistant`, `error`, `streaming`, `user` | `ChatBubble` | ✓ |
 | Assistente | `mfp-chat-feedback` | — | `ChatFeedback` | falta |
-| Assistente | `mfp-chat-result` | — | `ChatResult` | falta |
-| Assistente | `mfp-chat-status` | — | `ChatStatus` | falta |
+| Assistente | `mfp-chat-result` | — | `ChatResult` | ✓ |
+| Assistente | `mfp-chat-status` | — | `ChatStatus` | ✓ |
 | Assistente | `mfp-checkbox` | — | `Checkbox` | ✓ |
 | Assistente | `mfp-chip` | `suggestion` | `Chip` | ✓ |
-| Assistente | `mfp-composer` | — | `Composer` | falta |
-| Assistente | `mfp-confirm-card` | `destructive`, `resolved` | `ConfirmCard` | falta |
+| Assistente | `mfp-composer` | — | `Composer` | ✓ |
+| Assistente | `mfp-confirm-card` | `destructive`, `resolved` | `ConfirmCard` | ✓ |
 | Assistente | `mfp-empty-state` | — | `EmptyState` | ✓ |
 | Assistente | `mfp-icon-button` | `filled`, `outline`, `tonal` | `IconButton` | ✓ |
 | Assistente | `mfp-list-item` | — | `ListItem` | ✓ |
@@ -161,6 +161,7 @@ Variante no código: prop `variant`/`size` (mesmos nomes das classes `mfp-<bloco
 - Assistente: `.sx-thumb--sm`: width 56px · height 44px · margin 0
 - Assistente: `.sx-attach`: gap 8px · padding-inline 8px
 - Assistente: `.sx-mic`: width 14px · height 14px
+- Assistente: `.mfp-composer__input[data-cheio]`: height 144px
 - HistoricoConversas: `.sx-card-actions`: gap 8px · margin-top 8px
 - HistoricoConversas: `.sx-card-actions--end`: margin-top 0
 - HistoricoConversas: `.sx-choices`: gap 8px · max-width 88%
@@ -237,6 +238,7 @@ Variante no código: prop `variant`/`size` (mesmos nomes das classes `mfp-<bloco
 - **DEC-944** (2026-12-22): **Onde o MCP para membros aparece.** Para o membro liberado, a entrada "Conectar outra IA" fica em Conversas, abaixo de "Ações do assistente". Para a equipe, liberar e retirar ficam num cartão da ficha do usuário, e a lista de liberados é uma aba em "Uso do assistente", que Suporte e Leitura também consultam
 - **DEC-945** (2026-12-22): **Aviso de assistente pausado.** A tela mostra a faixa "Assistente pausado" no topo, com a data da volta ou, sem data, o contato do suporte; o campo de mensagem fica desativado e o histórico continua aberto. O app lê `paused` e `pausedUntil` em `QRY-GetAssistantStart`
 - **DEC-1000** (2026-12-23): (Faixa DEC-1000 a DEC-1009 da implementação do assistente.) **O administrador vê no máximo 4 sugestões iniciais no assistente, como os outros papéis.** Vale a `RN-IA-CONVERSA-007`. O protótipo, que mostrava 5, perde "Registrar meu peso" para o administrador, como correção mecânica (`DEC-054`)
+- **DEC-1003** (2026-12-23): **Em Conversas, no celular, a barra de navegação some; do tablet em diante ela continua.** É uma tela interna do Assistente, com "Voltar", e segue a `RN-APP-NAV-006`. A mesma rodada aprovou, em Assistente, o campo que cresce com a mensagem até 144 px e a opção sem os botões de foto e de ditado, que é a do web-app po…
 
 **Sempre:** textos em recurso traduzível en-US e pt-BR ([internacionalização](../../../../05-design/design-system/internacionalizacao.md)), quatro tamanhos de tela com ActionDock na ação primária ([adaptatividade](../../../../05-design/design-system/adaptatividade.md)), temas claro e escuro, tokens de [plataformas.md](../../../../05-design/design-system/plataformas.md).
 
@@ -294,8 +296,8 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Contrato | `codigo/contratos/agent/commands/DeleteConversation.v1.json` | `61b4bff585f360e2` |
 | Contrato | `codigo/contratos/agent/queries/GetConversation.v1.json` | `6081e6d66b13e00f` |
 | Contrato | `codigo/contratos/agent/queries/ListConversations.v1.json` | `824af32d7973bf2e` |
-| Tela | `assistente-ia/Assistente` | `4291e92cf7b9ed79` |
-| Tela | `assistente-ia/HistoricoConversas` | `bc492838e9762d33` |
+| Tela | `assistente-ia/Assistente` | `cb461d7686b9d5fb` |
+| Tela | `assistente-ia/HistoricoConversas` | `05bfe4559bffbaff` |
 | Componente | `Avatar` | `6401c9f0d21fa338` |
 | Componente | `Badge` | `ee6d5a9ea892e214` |
 | Componente | `Banner` | `ccded58ba9b878c6` |
@@ -311,7 +313,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Componente | `NavigationRail` | `6018bfc482d1154d` |
 | Componente | `ProposalCard` | `13e998fd1685dcf7` |
 | Componente | `RestTimer` | `863e1849bde4e57a` |
-| Componente | `Snackbar` | `40edabe787a2d1cc` |
+| Componente | `Snackbar` | `4043294fb5739ed8` |
 | Componente | `StatGroup` | `cc5cce7564c42049` |
 | Componente | `StepProgress` | `31f512198ce7e7a4` |
 | Componente | `TabBar` | `09a5d97222cbf08e` |
@@ -340,3 +342,7 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-17 | base alterada | Componente `NavigationRail` (4feab192→6018bfc4); Componente `RestTimer` (14d6d037→863e1849); Componente `StepProgress` (84ba4408→31f51219) |
 | 2026-12-22 | base alterada | Componente `Chip` (e8dd6477→7b4bc821); Tela `assistente-ia/Assistente` (0bc9a1af→4eeb0ef7); Tela `assistente-ia/HistoricoConversas` (b9b50dc0→bc492838) |
 | 2026-12-23 | base alterada | Tela `assistente-ia/Assistente` (4eeb0ef7→4291e92c) |
+| 2026-12-24 | base alterada | Componente `Snackbar` (40edabe7→4043294f); Tela `assistente-ia/Assistente` (4291e92c→cb461d76); Tela `assistente-ia/HistoricoConversas` (bc492838→94474f16) |
+| 2026-12-24 | status a fazer → em implementação | Claude, thread Implementar o módulo do assistente |
+| 2026-12-24 | status em implementação → implementada |  |
+| 2026-12-24 | base alterada | Tela `assistente-ia/HistoricoConversas` (94474f16→05bfe455) |

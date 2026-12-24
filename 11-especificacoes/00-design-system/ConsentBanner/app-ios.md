@@ -7,8 +7,8 @@ componente_ds: ConsentBanner
 componente: app-ios
 deriva_de: [05-design/design-system/componentes/3-aprovado/ConsentBanner]
 afeta: [app-ios]
-base: 5a9aef25e51363c2
-atualizado: 2026-12-10
+base: 548e7aae4c799e67
+atualizado: 2026-12-23
 ---
 
 # ConsentBanner · app-ios
@@ -48,7 +48,7 @@ _Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numer
 
 | Tipo | Artefato | Hash |
 |---|---|---|
-| Componente | `ConsentBanner` | `96b2177a2d454a24` |
+| Componente | `ConsentBanner` | `c85a1a1f676141c0` |
 <!-- gerado:fim -->
 
 ## Notas de implementação
@@ -63,3 +63,4 @@ Não se aplica ao iOS: o README aprovado (Mapeamento) diz "Android / iOS: Não s
 |---|---|---|
 | 2026-12-08 | criada | gerada a partir do componente do design system |
 | 2026-12-10 | status a fazer → obsoleta |  |
+| 2026-12-23 | base alterada | Componente `ConsentBanner` (96b2177a→c85a1a1f) |

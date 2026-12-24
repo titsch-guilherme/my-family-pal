@@ -1,0 +1,51 @@
+{
+  "formato": "mfp-revisao/1",
+  "modulo": "08-tarefas-e-calendario",
+  "rodada": "2026-12-24-r01",
+  "gerado_em": "2026-12-24T01:09:22",
+  "exportado_em": "2026-12-24T01:30:31.753Z",
+  "revisor": "",
+  "comentario_geral": "",
+  "itens": {
+    "PQ:TAR-P-01": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "c5283b014d1335b1",
+      "tipo": "PQ",
+      "id": "TAR-P-01",
+      "titulo": "A família vê um módulo só ou dois? O pedido junta tarefas e calendário"
+    },
+    "PQ:TAR-P-04": {
+      "decisao": "rejeitado",
+      "feedback": "Armazene sempre as informações em UTC, os eventos não tem horário, trate essa informação ao carregar os eventos do dia, o \"hoje\" é definido pelo cliente, que busca os eventos de \"2026-12-23\"\nJá há uma deficinão de Manha tarde e noite pelo cardapio, vamos usar a mesma",
+      "hash": "68cd4b619ecda592",
+      "tipo": "PQ",
+      "id": "TAR-P-04",
+      "titulo": "Em que fuso o dia vira para a família? Hoje a família não tem fuso guardado no app"
+    },
+    "PQ:TAR-P-16": {
+      "decisao": "rejeitado",
+      "feedback": "Sim adicionar eventos e uma animação ao concluir todas as tarefas",
+      "hash": "fc84e78b07ee5a54",
+      "tipo": "PQ",
+      "id": "TAR-P-16",
+      "titulo": "Entram estrelas, recompensas, acompanhamento de hábito e cronômetro, vistos na referência?"
+    },
+    "ADR:ADR-0088": {
+      "decisao": "aprovado",
+      "feedback": "Adicione a referencia de  integração com o iCloud quando o login com ID da apple for revisto na adr que tratou disso",
+      "hash": "1e6c7515a1ac2e7b",
+      "tipo": "ADR",
+      "id": "ADR-0088",
+      "titulo": "Agendas externas somente leitura, por conta Google e por link"
+    },
+    "ADR:ADR-0089": {
+      "decisao": "aprovado",
+      "feedback": "A minha conta apple ainda nao está resolvida, adicione a parte de notificação na pendencia existente da conta apple",
+      "hash": "c6df9b33962f4470",
+      "tipo": "ADR",
+      "id": "ADR-0089",
+      "titulo": "Lembretes e notificações como recurso comum"
+    }
+  }
+}

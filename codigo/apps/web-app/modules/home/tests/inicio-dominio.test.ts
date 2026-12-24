@@ -1,9 +1,7 @@
 // Unit cases of module 07 (07-inicio) in the web-app: rules of the Home that do not depend on the screen.
 import { describe, expect, it } from 'vitest';
-import { firstSteps } from '../src/domain/first-steps.ts';
 import { firstName, greetingPeriod, msUntilNextGreeting } from '../src/domain/greeting.ts';
 import { currentWindow, nextMeal, type WeekMenu } from '../src/domain/meals.ts';
-import { nextWorkout } from '../src/domain/next-workout.ts';
 import { noticeStack } from '../src/domain/notices.ts';
 import { weekStartOf } from '../src/domain/calendar.ts';
 
@@ -115,49 +113,5 @@ describe('RF-INI-RESUMO-002 Pilha de avisos que pedem ação', () => {
   });
   it('[RF-INI-RESUMO-002] C06 Nada pendente', () => {
     expect(noticeStack({ failedInvites: [], menu: { menuId: 'M1', status: 'approved' }, weekStart: '2026-12-07' }, new Set())).toEqual([]);
-  });
-});
-
-describe('RF-INI-RESUMO-004 Próximo treino de quem está usando', () => {
-  const days = (['mon', 'tue', 'wed', 'thu', 'fri', 'sat', 'sun'] as const).map((weekday) => ({
-    weekday,
-    workoutId: weekday === 'wed' ? 'W1' : null,
-    time: weekday === 'wed' ? '18:00' : null,
-  }));
-  it('[RF-INI-RESUMO-004] C01 Próximo treino amanhã às 18:00', () => {
-    const plan = { active: { model: 'weekly' as const, days }, next: { weekday: 'wed', workoutId: 'W1', workoutName: 'Treino A — Peito e tríceps' } };
-    expect(nextWorkout(plan, at(9))).toEqual({ workoutId: 'W1', name: 'Treino A — Peito e tríceps', day: { kind: 'tomorrow' }, time: '18:00' });
-  });
-  it('[RF-INI-RESUMO-004] C02 Sem plano de treino: sem cartão', () => {
-    expect(nextWorkout({ active: null, next: null }, at(9))).toBeNull();
-    expect(nextWorkout(null, at(9))).toBeNull();
-  });
-});
-
-describe('RF-INI-PASSOS-001 e -002 Primeiros passos', () => {
-  const fresh = { isAdmin: true, otherMembers: 0, recipes: 0, ownWorkouts: 0, ownConversations: 0, assistantLaunched: true };
-  it('[RF-INI-PASSOS-001] C01 Família recém-criada: quatro passos, na ordem', () => {
-    expect(firstSteps(fresh, false)?.map((s) => s.id)).toEqual(['add-members', 'first-recipe', 'first-workout', 'talk-to-assistant']);
-  });
-  it('[RF-INI-PASSOS-001] C03 Membro que entra numa família já organizada não vê os primeiros passos', () => {
-    expect(firstSteps({ isAdmin: false, otherMembers: 2, recipes: 5, ownWorkouts: 1, ownConversations: 1, assistantLaunched: true }, false)).toBeNull();
-    // Without admin rights "Adicionar membros" is not a step (RN-INI-PASSOS-001).
-    expect(firstSteps({ ...fresh, isAdmin: false }, false)?.map((s) => s.id)).toEqual(['first-recipe', 'first-workout', 'talk-to-assistant']);
-  });
-  it('[RF-INI-PASSOS-002] C01 Passo concluído e C02 treino cadastrado', () => {
-    const steps = firstSteps({ ...fresh, recipes: 1, ownWorkouts: 2 }, false)!;
-    expect(steps.filter((s) => s.done).map((s) => s.id)).toEqual(['first-recipe', 'first-workout']);
-  });
-  it('[RF-INI-PASSOS-002] C03 Todos os passos concluídos: a área some', () => {
-    expect(firstSteps({ isAdmin: true, otherMembers: 1, recipes: 1, ownWorkouts: 1, ownConversations: 1, assistantLaunched: true }, false)).toBeNull();
-  });
-  it('[RF-INI-RESUMO-006] C01 sem o Assistente lançado, o passo do assistente não aparece', () => {
-    expect(firstSteps({ ...fresh, assistantLaunched: false }, false)?.map((s) => s.id)).toEqual(['add-members', 'first-recipe', 'first-workout']);
-    // INI-P-10: while QRY-ListConversations is not served, the step is not done.
-    const { ownConversations: _unknown, ...noConversations } = fresh;
-    expect(firstSteps(noConversations, false)?.at(-1)).toEqual({ id: 'talk-to-assistant', done: false });
-  });
-  it('[RF-INI-PASSOS-003] C01 Dispensar esconde a área', () => {
-    expect(firstSteps(fresh, true)).toBeNull();
   });
 });

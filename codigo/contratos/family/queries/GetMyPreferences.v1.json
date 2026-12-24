@@ -13,6 +13,7 @@
       "RF-INI-RESUMO-002",
       "RF-INI-ATALHO-002",
       "RF-INI-ATALHO-003",
+      "RF-INI-PAINEL-008",
       "RF-APP-NAV-010",
       "RF-IDF-MEMBRO-011",
       "RF-IDF-MEMBRO-012"
@@ -224,6 +225,28 @@
               "type": "string",
               "format": "date-time",
               "description": "Momento da mudança no aparelho (ISO 8601 UTC). Vale a mais recente, por campo (ADR-0042, ADR-0070)."
+            }
+          },
+          "required": [
+            "value",
+            "updatedAt"
+          ]
+        },
+        "homeBestStreak": {
+          "type": "object",
+          "additionalProperties": false,
+          "description": "Recorde da sequência do Início, em dias (RF-INI-PAINEL-008, RN-INI-PAINEL-009). Vale o maior valor, não o mais recente: um valor igual ou menor que o guardado não muda nada (INI-P-21).",
+          "properties": {
+            "value": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 36500,
+              "description": "Maior número de dias completos seguidos."
+            },
+            "updatedAt": {
+              "type": "string",
+              "format": "date-time",
+              "description": "Momento em que o aparelho viu o recorde (ISO 8601 UTC). Não decide qual valor fica."
             }
           },
           "required": [

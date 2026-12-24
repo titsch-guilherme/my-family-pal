@@ -40,6 +40,19 @@ export interface EnvConfig {
      */
     readonly loginPages: 'classic' | 'managed';
   };
+  /** Operators' pool of the backoffice (ADR-0060). Absent = the environment has no backoffice yet. */
+  readonly backoffice?: {
+    /** Address of the dashboard. */
+    readonly origin: string;
+    /** Cognito managed-login prefix; also the relying party of the passkeys. */
+    readonly cognitoPrefix: string;
+    readonly callbacks: readonly string[];
+    readonly logouts: readonly string[];
+    /** App clients of the MCP server (ADR-0062 §2): only these may authorize, each with its callbacks. `name` is what the operator reads. */
+    readonly mcpClients: Readonly<Record<string, { readonly name: string; readonly callbacks: readonly string[] }>>;
+    /** First platform administrator (personal data: from `MFP_BACKOFFICE_ADMIN_EMAIL_<ENV>`, never committed). Empty = none. */
+    readonly firstAdminEmail: string;
+  };
   readonly api: { readonly corsOrigins: readonly string[] };
   /** Transactional e-mail of the waitlist (ADR-0037 §2): SES domain identity with Easy DKIM and the sender. */
   readonly mail: {
@@ -62,6 +75,35 @@ export interface EnvConfig {
    * section (RN-APP-NAV-002), and its files are not published. Remove an id once its service is up in the environment.
    */
   readonly webApp?: { readonly hiddenModules: readonly WebAppModule[] };
+  /**
+   * The assistant (api-agente). Left out, the environment has none of its resources. Without a model it answers that it is
+   * unavailable.
+   */
+  readonly assistant?: {
+    /** Requests per second of the whole environment, before the quota per person of the service. */
+    readonly throttle: { readonly rate: number; readonly burst: number };
+    /** Needs its regions allowed in the organization (DEC-1004) and one first call in the account (07-devops/operacao). */
+    readonly model?: {
+      /** Inference profile that stays in the United States (DEC-1001). */
+      readonly id: `us.${string}`;
+      /** US dollars per million tokens, for the monthly limit of a family. */
+      readonly prices: { readonly input: number; readonly output: number; readonly cacheRead: number; readonly cacheWrite: number };
+      /** Options that only this model knows, such as how much it reasons. */
+      readonly fields?: Readonly<Record<string, unknown>>;
+    };
+  };
+  /** Disposable GitHub Actions runners in EC2 (DEC-1652). Only in dev: jobs run the code of pull requests. */
+  readonly ciRunners?: {
+    readonly repository: string;
+    /** Only this workflow is looked at, so a job of another one never waits for a machine. */
+    readonly workflow: string;
+    readonly label: string;
+    readonly max: number;
+    /** In order of preference, x86_64. */
+    readonly instanceTypes: readonly string[];
+    /** Secret created by hand with a fine-grained token of the repository (07-devops/operacao §3.4). */
+    readonly tokenSecretName: string;
+  };
   /**
    * Apex zone of `mfp-shared` where prod writes its records (ADR-0003: prod lives on the apex) through the role
    * `mfp-dns-prod-writer`. The account id comes from `MFP_AWS_ACCOUNT_SHARED`.
@@ -92,7 +134,7 @@ export interface EnvConfig {
 }
 
 /** Remotes of the web-app, the same ids as MODULE_IDS of @mfp/web-navigation. */
-export const WEB_APP_MODULES = ['account', 'family', 'home', 'foods', 'recipes', 'menu', 'workouts', 'goals', 'assistant'] as const;
+export const WEB_APP_MODULES = ['account', 'family', 'home', 'foods', 'recipes', 'menu', 'workouts', 'goals', 'assistant', 'onboarding'] as const;
 export type WebAppModule = (typeof WEB_APP_MODULES)[number];
 
 /** Modules of the web-app this environment publishes and lists in `config.json`. */
@@ -114,6 +156,7 @@ export const validate = (config: EnvConfig): EnvConfig => {
   // An alarm topic nobody subscribes to would let every critical alarm of prod go unseen (TRV-018).
   if (config.name === 'prod' && !config.observability.alarmEmail) throw new Error('prod needs the alarm e-mail: set MFP_ALARM_EMAIL_PROD.');
   if (config.name === 'prod' && config.auth.testAccounts) throw new Error('prod never has E2E test accounts nor password sign-in (ADR-0066).');
+  if (config.name === 'prod' && config.ciRunners) throw new Error('CI runners stay out of prod (DEC-1652).');
   if (!config.auth.googleClientId) {
     throw new Error(`Google OAuth client of ${config.name} missing: set MFP_GOOGLE_CLIENT_ID_${config.name.toUpperCase()} or envs/${config.name}.ts.`);
   }

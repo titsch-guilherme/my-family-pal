@@ -294,3 +294,43 @@ describe('ADR-0070 preferências do membro no web-app', () => {
     });
   });
 });
+
+describe('RF-INI-PAINEL-008 recorde da sequência nas preferências', () => {
+  const streak = (value: number, minute: number) => ({ homeBestStreak: { value, updatedAt: at(minute).toISOString() } });
+
+  it('[RF-INI-PAINEL-008] C07 O recorde é o maior entre os aparelhos, não o mais recente', () => {
+    const none: MemberPreferences = { dismissedNotices: [] };
+    expect(applyUpdate({ ...none, ...streak(12, 1) }, streak(9, 5)).homeBestStreak?.value).toBe(12);
+    expect(applyUpdate({ ...none, ...streak(9, 5) }, streak(12, 1)).homeBestStreak?.value).toBe(12);
+  });
+
+  it('[RF-INI-PAINEL-008] C07 um recorde igual ou menor não é enviado; o maior vai e fica depois da leitura do serviço', async () => {
+    const f = fakeBackend({ dismissedNotices: [], ...streak(12, 0) });
+    configureMemberPreferences(f.backend, { now: () => at(3) });
+    await tick();
+    updateMemberPreferences({ homeBestStreak: 9 });
+    updateMemberPreferences({ homeBestStreak: 12 });
+    await tick();
+    expect(f.saved).toEqual([]);
+    updateMemberPreferences({ homeBestStreak: 13 });
+    await tick();
+    expect(f.saved).toEqual([streak(13, 3)]);
+    // The service's read still shows 12: the 13 it accepted stays.
+    await refreshMemberPreferences();
+    expect(getMemberPreferences().preferences.homeBestStreak?.value).toBe(13);
+  });
+
+  it('[RF-INI-PAINEL-008] C07 dois recordes esperando a conexão viram um só, o maior', async () => {
+    const f = fakeBackend();
+    f.setOnline(false);
+    configureMemberPreferences(f.backend, { now: () => at(4) });
+    await tick();
+    updateMemberPreferences({ homeBestStreak: 5 });
+    await tick();
+    updateMemberPreferences({ homeBestStreak: 6 });
+    await tick();
+    f.setOnline(true);
+    await retryMemberPreferences();
+    expect(f.saved).toEqual([streak(6, 4)]);
+  });
+});

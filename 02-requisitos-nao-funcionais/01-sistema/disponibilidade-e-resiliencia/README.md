@@ -3,7 +3,7 @@ id: RNF-DISP
 status: aprovado
 deriva_de: [00-visao, 02-requisitos-nao-funcionais/README]
 afeta: [app-android, app-ios, web-app, web-admin-app, landing-page, api-agente, servicos-cqrs]
-atualizado: 2026-12-07
+atualizado: 2026-12-24
 aprovado_em: 2026-12-07   # revisão do responsável (iteração 07)
 ---
 # disponibilidade-e-resiliencia
@@ -25,6 +25,8 @@ Quanto tempo o sistema está acessível e como se comporta diante de falhas (de 
 | RNF-DISP-007 | Os apps toleram offline/rede ruim em leitura básica | Comportamento | Dados recentes em cache legíveis offline; escritas enfileiradas ou erro claro | Teste com rede simulada | app-android, app-ios | proposto |
 | RNF-DISP-008 | Deploy sem indisponibilidade | Janela de indisponibilidade | 0 min (blue/green ou versões de função) e rollback em <= 10 min | Exercício de rollback no CI/CD | todos | proposto |
 | RNF-DISP-009 | Página de status/degradação clara ao usuário | Comportamento | Mensagem amigável em erro 5xx/manutenção em todos os clientes | Teste manual | apps, web | proposto |
+| RNF-DISP-010 | Lembretes saem na hora, uma vez só | Lembretes aceitos pelo FCM em até 60 s do instante marcado; duplicados; enviados depois de cancelados | >= 99% em até 60 s por mês; 0 duplicado por aparelho; 0 enviado com cancelamento feito há mais de 60 s | Métrica própria; teste sintético em dev | servicos-cqrs | aprovado |
+| RNF-DISP-011 | Agendas de fora atualizadas e isoladas | Atraso entre a mudança publicada e o calendário da família; efeito da queda de um provedor | Google: <= 5 min p95; link: <= 2 h p95; provedor fora do ar não afeta tarefas nem eventos próprios | Teste com agenda de prova; teste com provedor simulado fora do ar | servicos-cqrs | aprovado |
 
 ## Cenários de qualidade
 

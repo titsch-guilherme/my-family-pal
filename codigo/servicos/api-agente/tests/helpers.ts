@@ -1,5 +1,6 @@
 import type { Conversation, Message } from '../src/domain/conversation.ts';
 import { MemoryConversationRepository } from '../src/adapters/outbound/memory/memory-conversation-repository.ts';
+import { MemoryActionLog } from '../src/adapters/outbound/memory/memory-action-log.ts';
 import { buildApp } from '../src/main/app.ts';
 import { loadConfig } from '../src/main/config.ts';
 import type { Overrides } from '../src/main/container.ts';
@@ -15,14 +16,16 @@ export const GUILHERME: MemberContext = { familyId: 'fam-1', memberId: 'guilherm
 
 export const makeApp = async (overrides: Overrides = {}, logStream?: { write(message: string): void }) => {
   const conversations = new MemoryConversationRepository();
+  const actions = new MemoryActionLog();
   const config = loadConfig({ SERVICE_ENV: 'test', LOG_LEVEL: logStream ? 'debug' : 'silent', PSEUDONYM_SECRET: 'test-secret' });
   const container = await createLocalContainer(config, {
     conversations,
+    actions,
     members: { read: () => Promise.resolve(GUILHERME) },
     clock: { now: () => NOW },
     ...overrides,
   });
-  return { app: buildApp(container, logStream ? { logStream } : {}), conversations };
+  return { app: buildApp(container, logStream ? { logStream } : {}), conversations, actions };
 };
 
 export const message = (messageId: string, parts: Message['parts'], role: Message['role'] = 'assistant'): Message => ({

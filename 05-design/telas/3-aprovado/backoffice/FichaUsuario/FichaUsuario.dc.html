@@ -194,7 +194,7 @@ class Component extends DCLogic {
     const st = this.state || {};
     const B = window.mfpBko;
     const theme = st.theme || q.get('theme') || 'system';
-    const STATES = [["ficha", "Ficha"], ["confirmarBloqueio", "Bloquear: confirmação com motivo"], ["bloqueado", "Bloqueada (Desfazer por 10 s)"], ["confirmarDesbloqueio", "Desbloquear: confirmação com motivo"], ["encerrarSessoes", "Encerrar sessões: confirmação"], ["sessoesEncerradas", "Sessões encerradas"], ["exportar", "Exportar dados: confirmação"], ["excluir", "Excluir conta: confirmação com passkey"], ["linhaDoTempo", "Linha do tempo"], ["mcpNaoLiberado", "Guilherme: MCP não liberado"], ["liberarMcp", "Liberar MCP: confirmação com passkey"], ["mcpLiberado", "MCP liberado"], ["retirarMcp", "Retirar MCP: confirmação com motivo"], ["mcpRetirado", "MCP retirado"], ["mcpDependente", "Lia (dependente com conta vinculada): só adultos"], ["mcpSuporte", "Suporte: vê o acesso, sem botões"]];
+    const STATES = [["ficha", "Ficha"], ["confirmarBloqueio", "Bloquear: confirmação com motivo"], ["bloqueado", "Bloqueado (Desfazer por 10 s)"], ["confirmarDesbloqueio", "Desbloquear: confirmação com motivo"], ["encerrarSessoes", "Encerrar sessões: confirmação"], ["sessoesEncerradas", "Sessões encerradas"], ["exportar", "Exportar dados: confirmação"], ["excluir", "Excluir conta: confirmação com passkey"], ["linhaDoTempo", "Linha do tempo"], ["mcpNaoLiberado", "Guilherme: MCP não liberado"], ["liberarMcp", "Liberar MCP: confirmação com passkey"], ["mcpLiberado", "MCP liberado"], ["retirarMcp", "Retirar MCP: confirmação com motivo"], ["mcpRetirado", "MCP retirado"], ["mcpDependente", "Lia (dependente com conta vinculada): só adultos"], ["mcpSuporte", "Suporte: vê o acesso, sem botões"]];
     const state = st.state || q.get('state') || STATES[0][0];
     const s = {}; STATES.forEach(([id]) => { s[id] = id === state; });
     const papel = state === 'mcpSuporte' ? 'suporte' : (st.papel || q.get('papel') || 'admin');
@@ -206,9 +206,9 @@ class Component extends DCLogic {
     done.confirmarBloqueio = go('bloqueado'); done.confirmarDesbloqueio = go('ficha'); done.encerrarSessoes = go('sessoesEncerradas'); done.exportar = go('ficha'); done.excluir = () => {}; done.liberarMcp = go('mcpLiberado'); done.retirarMcp = go('mcpRetirado');
     const bloqueadoAny = s.bloqueado || s.confirmarDesbloqueio;
     const PESSOAS = {
-      marina: { nome: 'Marina', ini: 'M', tone: 2, email: 'marina@exemplo.com', id: 'usr_M4R1', criada: '03/12/2026', papel: 'Membro', entrou: '03/12/2026, por convite de Guilherme', ativa: 'Ativa', bloq: 'Bloqueada' },
+      marina: { nome: 'Marina', ini: 'M', tone: 2, email: 'marina@exemplo.com', id: 'usr_M4R1', criada: '03/12/2026', papel: 'Membro', entrou: '03/12/2026, por convite de Guilherme', ativa: 'Ativo', bloq: 'Bloqueado' },
       guilherme: { nome: 'Guilherme', ini: 'G', tone: 1, email: 'guilherme@exemplo.com', id: 'usr_GU1L', criada: '02/12/2026', papel: 'Administrador', entrou: '02/12/2026, criou a família', ativa: 'Ativo', bloq: 'Bloqueado' },
-      lia: { nome: 'Lia', ini: 'L', tone: 3, email: 'lia@exemplo.com', id: 'usr_L1A0', criada: '04/12/2026', papel: 'Dependente', entrou: '02/12/2026, cadastrada por Guilherme', ativa: 'Ativa', bloq: 'Bloqueada' }
+      lia: { nome: 'Lia', ini: 'L', tone: 3, email: 'lia@exemplo.com', id: 'usr_L1A0', criada: '04/12/2026', papel: 'Dependente', entrou: '02/12/2026, cadastro feito por Guilherme', ativa: 'Ativo', bloq: 'Bloqueado' }
     };
     const quem = s.mcpDependente ? 'lia' : (/mcp/i.test(state) ? 'guilherme' : 'marina');
     const p = Object.assign({}, PESSOAS[quem], { avatar: 'mfp-avatar mfp-avatar--lg mfp-avatar--tone-' + PESSOAS[quem].tone });
@@ -221,7 +221,7 @@ class Component extends DCLogic {
     const v = { p, mcp, cancelMcp: go(s.retirarMcp ? 'mcpLiberado' : 'mcpNaoLiberado'), open, ask, done, cancel: go('ficha'), bloqueadoAny, ativo: !bloqueadoAny,
       badge: bloqueadoAny ? 'mfp-badge mfp-badge--danger' : 'mfp-badge mfp-badge--success', sit: bloqueadoAny ? p.bloq : p.ativa,
       sessoes: s.sessoesEncerradas || bloqueadoAny ? '0' : '2 (Android, web)',
-      snack: s.bloqueado ? 'Marina foi bloqueada.' : (s.sessoesEncerradas ? 'As sessões de Marina foram encerradas.' : (s.mcpLiberado ? 'MCP liberado para Guilherme.' : (s.mcpRetirado ? 'MCP retirado de Guilherme.' : ''))), undo: s.bloqueado,
+      snack: s.bloqueado ? 'A conta de Marina foi bloqueada.' : (s.sessoesEncerradas ? 'As sessões de Marina foram encerradas.' : (s.mcpLiberado ? 'MCP liberado para Guilherme.' : (s.mcpRetirado ? 'MCP retirado de Guilherme.' : ''))), undo: s.bloqueado,
       unblock: go('ficha'), showFicha: !s.linhaDoTempo, tabFicha: String(!s.linhaDoTempo), tabTempo: String(!!s.linhaDoTempo), toFicha: go('ficha'), toTempo: go('linhaDoTempo') };
     return Object.assign({
       theme, themes: B.themes(this, theme), sizes: B.sizes(), nav: B.nav('busca', papel), op: B.op(papel),

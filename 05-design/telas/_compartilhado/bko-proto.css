@@ -32,3 +32,7 @@
   .bko-grid { grid-template-columns: minmax(0, 1fr); }
   .bko-snack { left: calc(var(--mfp-size-nav-rail) + 16px); }
 }
+/* Tela estreita (sem layout próprio): a confirmação curta fica presa embaixo, para não sair da tela. */
+@media (max-width: 999px) {
+  .bko .mfp-inline-confirm__panel { position: fixed; inset: auto 16px 16px; width: auto; z-index: 35; }
+}

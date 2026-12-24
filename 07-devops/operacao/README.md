@@ -3,7 +3,7 @@ id: DEVOPS-OPERACAO
 status: aprovado
 deriva_de: [03-arquitetura/01-sistema/07-infraestrutura, 03-arquitetura/01-sistema/08-observabilidade-e-feature-toggles, 02-requisitos-nao-funcionais/01-sistema/disponibilidade-e-resiliencia, 02-requisitos-nao-funcionais/01-sistema/custos, 08-governanca/atas-e-decisoes/2026-12-07-revisao-do-responsavel.md]
 afeta: [api-agente, servicos-cqrs, landing-page, web-app, web-admin-app, app-android, app-ios, codigo/infra]
-atualizado: 2026-12-14
+atualizado: 2026-12-24
 aprovado_em: 2026-12-07   # revisão do responsável (iteração 07)
 ---
 
@@ -16,7 +16,7 @@ Esqueleto de como o sistema é operado em produção. O **detalhamento de observ
 - Alertas e SLOs sugeridos: [`alertas-e-slos.md`](../../03-arquitetura/01-sistema/08-observabilidade-e-feature-toggles/alertas-e-slos.md).
 - Canal de alerta: SNS → e-mail/chat (definir destinatários).
 - Painéis: 3 dashboards por ambiente ([ADR-0011](../../03-arquitetura/01-sistema/02-decisoes-adr/0011-metricas-alertas-e-dashboards.md)).
-- Custo: AWS Budgets por conta de workload (`dev` US$ 20/mês, `prod` US$ 50/mês — PQ-068), criados na conta pagadora `mfp-management`, com alertas em 50%, 80% e 100% do real e 100% do previsto (RNF-CUSTOS-003/009); Cost Anomaly Detection (RNF-CUSTOS-004); dashboard de custos (1.1).
+- Custo: AWS Budgets por conta de workload (`dev` US$ 40/mês, `prod` US$ 50/mês — PQ-068), criados na conta pagadora `mfp-management`, com alertas em 50%, 80% e 100% do real e 100% do previsto (RNF-CUSTOS-003/009); Cost Anomaly Detection (RNF-CUSTOS-004); dashboard de custos (1.1).
 
 ### 1.1 Dashboard de custos
 
@@ -50,7 +50,7 @@ Um "app de infra" separado não é criado agora (motivos no mesmo documento, §4
 | Alarme de orçamento/anomalia de custo | Gasto inesperado (consultar o dashboard de custos, 1.1; LLM acima do teto por família aciona a degradação de RNF-CUSTOS-006) |
 | Incluir/remover testador do `dev` | Mudança na allowlist de e-mails (parâmetro SSM `/mfp/dev/auth/allowed-emails`; PQ-073) |
 | Reprocessar mensagens de DLQ | Falha de consumidor de eventos |
-| Reenviar eventos do arquivo do barramento a um assinante novo (`pnpm --filter @mfp/infra replay-to-subscriber`, DEC-190) | Serviço que passou a ouvir eventos de outro depois que eles aconteceram (ex.: `servico-saude` sem a família, `not-a-family-member`) |
+| Reenviar eventos do arquivo do barramento a um assinante novo (`pnpm --filter @mfp/infra replay-to-subscriber`, DEC-190) | Serviço que passou a ouvir eventos de outro depois que eles aconteceram (ex.: `servico-saude` sem a família, `not-a-family-member`); passo a passo em 3.5 |
 | Recriar o pipe do outbox (`mfp-<env>-<serviço>-outbox`): os pipes começam em `LATEST`, então um registro gravado no Stream entre a remoção do pipe antigo e a criação do novo nunca chega ao barramento, e por isso também não está no arquivo dele (TRV-007). Antes de uma mudança que substitui o pipe, anote a hora; depois, ache na tabela `-write` os itens `Event` do outbox gravados nessa janela e publique cada CloudEvent no barramento do ambiente (mesmo `source` e `detail-type` que o pipe usa). Os consumidores são idempotentes por estado. `TRIM_HORIZON` não foi adotado porque um pipe novo reenviaria 24 h de eventos | Mudança que substitui o pipe, ou pipe recriado após falha |
 | Renovação/erro de certificado ou DNS | Falha na borda |
 
@@ -65,6 +65,56 @@ O segredo `mfp/<env>/observability/pseudonym-secret` (criado pela `mfp-<env>-dat
 
 Efeito esperado: `actor_hash` e `family_hash` de antes e de depois da troca não se ligam. Consultas que cruzam logs atravessando a data da troca precisam levar isso em conta.
 
+### 3.2 Provar o login dos operadores em dev (ADR-0060 §8)
+
+Prova que a passkey sozinha satisfaz o MFA obrigatório, com o autenticador de reserva. Precisa do pool `mfp-dev-backoffice` no ar e de `MFP_BACKOFFICE_ADMIN_EMAIL_DEV` no `.env` e no segredo `MFP_DOTENV`.
+
+1. Abrir `<ManagedLoginDomain>/login?client_id=<WebAdminAppClientId>&response_type=code&scope=openid+email+profile&redirect_uri=http://localhost:3200/auth/callback` (as duas saídas são da pilha `mfp-dev-backoffice-identity`) e entrar com a senha provisória que chegou por e-mail.
+2. Trocar a senha e cadastrar o autenticador, que o login gerenciado pede. O retorno a `localhost:3200` com `?code=` na barra de endereço é o login concluído, mesmo com a página em erro.
+3. Abrir `<ManagedLoginDomain>/passkeys/add?client_id=<WebAdminAppClientId>&redirect_uri=http://localhost:3200/auth/callback` e cadastrar a passkey.
+4. Numa janela anônima, repetir o endereço do passo 1 e entrar só com a passkey. **Passa** se voltar com `?code=` sem pedir o código do autenticador.
+5. Noutra janela anônima, entrar com a senha. **Passa** se pedir o código do autenticador e só então voltar.
+
+A senha provisória vale 72 horas. Vencida, reenviar com `aws cognito-idp admin-create-user --user-pool-id <UserPoolId> --username <e-mail> --message-action RESEND --profile mfp-dev`; um deploy novo não a renova.
+
+Em dev, passou em 2026-12-24 (`DEC-1015`). Repetir antes de prod e na troca para o domínio próprio, e registrar o resultado numa `DEC`. Se o passo 4 falhar, vale o plano B do ADR-0060 §8, que é decisão do responsável.
+
+### 3.3 Ligar o modelo do assistente numa conta
+
+Uma vez por conta e por modelo, antes de tirar o assistente da lista de módulos escondidos (em dev ele saiu antes, `DEC-1651`). Quem faz aceita os termos de uso do modelo em nome da conta, então é ato do responsável, com um perfil que possa assinar no AWS Marketplace (`mfp-dev` em dev). A função do assistente não tem essa permissão.
+
+1. Conferir que a exceção do modelo na `region-allowlist` está aplicada (DEC-1004, app `org` pelo `deploy-platform.yml`).
+2. Conferir o acesso, com o id de `assistant.model` em `envs/<ambiente>.ts` sem o `us.`: `aws bedrock get-foundation-model-availability --model-id anthropic.claude-haiku-5-5 --region us-east-1 --profile mfp-dev`.
+3. Se `agreementAvailability.status` não for `AVAILABLE`, fazer a primeira chamada, que inicia a assinatura: `aws bedrock-runtime converse --model-id us.anthropic.claude-haiku-5-5 --messages '[{"role":"user","content":[{"text":"oi"}]}]' --region us-east-1 --profile mfp-dev`. A assinatura pode levar até 15 minutos; enquanto isso, a resposta é `AccessDeniedException`.
+4. **Passa** quando o passo 3 devolver um texto. Depois, mandar uma mensagem ao assistente em dev e ver o painel `mfp-dev-assistente` no CloudWatch.
+
+### 3.4 Ligar, trocar o token ou desligar os runners próprios
+
+O que são e por que existem: [`ci-cd` §5.2](../ci-cd/README.md#52-runners-próprios-na-conta-de-dev-dec-1652).
+
+1. **Token:** o responsável cria no GitHub um *fine-grained token* só do repositório `my-family-pal`, com **Administration: Read and write** (registra a máquina) e **Actions: Read** (lê a fila), e o guarda no segredo `mfp/dev/ci-runners/github-token` do Secrets Manager, na conta `mfp-dev`. O token não passa por chat, PR nem log. Ele vence: a troca é um valor novo no mesmo segredo, sem deploy.
+2. **PRs de fork:** em Settings → Actions → General, pedir aprovação para todo colaborador externo (`all_external_contributors`).
+3. **Ligar:** `gh variable set MFP_ANDROID_RUNNER --body mfp-ci`. Vale para os jobs que ainda não começaram a esperar um runner.
+4. **Passa** quando um `verify` do `ci-app-android` mostrar um runner `mfp-dev-ci-runner-*` e a máquina sumir do EC2 depois dele.
+5. **Desligar:** `gh variable delete MFP_ANDROID_RUNNER`. Um job que já esperava o rótulo `mfp-ci` precisa ser cancelado e rodado de novo.
+
+Job parado com a variável ligada: ver o log `/aws/lambda/mfp-dev-ci-runner-launcher`. `401` é token vencido. O que acontece dentro da máquina aparece na saída do console da instância, no EC2.
+
+### 3.5 Primeiro deploy do serviço de tarefas e calendário numa conta
+
+O `servico-tarefas-e-calendario` autoriza pela própria cópia da família, alimentada só pelos eventos `mfp.family.*` que ouvir depois do primeiro deploy. Quem já tinha família recebe 403 `not-a-family-member` até o reenvio.
+
+1. Espere o deploy do ambiente terminar: a regra `mfp-<env>-tarefas-e-calendario-projector-family` precisa existir.
+2. Em `codigo/infra`, com o perfil do ambiente, confira com `--dry-run` e depois reenvie:
+
+   ```
+   node scripts/replay-to-subscriber.ts --profile mfp-dev --env dev --rule mfp-dev-tarefas-e-calendario-projector-family
+   ```
+
+3. Confira que `GetTaskBoard` responde 200 para um membro de uma família antiga. Repetir o reenvio é seguro: o projetor ignora evento mais velho do que o que já tem.
+
+**Prazo em `prod`:** o arquivo do barramento guarda 30 dias. Os eventos de 2026-12-13 começam a sair por volta de 2027-01-12, então o primeiro deploy deste serviço em `prod` precisa acontecer antes. Depois disso, seria preciso uma carga própria a partir do serviço de identidade.
+
 ## 4. Backups e recuperação
 
 - DynamoDB: PITR nas tabelas de `prod` (35 dias); backups sob demanda antes de migrações.
@@ -77,7 +127,7 @@ Efeito esperado: `actor_hash` e `family_hash` de antes e de depois da troca não
 | Rotina | Frequência |
 |---|---|
 | Revisar alarmes disparados e o dashboard de custos (por conta, componente e LLM por família) | Semanal |
-| Revisão de custos contra o orçamento (`dev` US$ 20, `prod` US$ 50) e da lista de custos fixos aceitos (RNF-CUSTOS-010) | Mensal |
+| Revisão de custos contra o orçamento (`dev` US$ 40, `prod` US$ 50) e da lista de custos fixos aceitos (RNF-CUSTOS-010) | Mensal |
 | Revisar drift e achados do GuardDuty/Security Hub | Semanal |
 | Revisar feature flags vencidas | Mensal |
 | Atualizar dependências e CDK | Mensal |

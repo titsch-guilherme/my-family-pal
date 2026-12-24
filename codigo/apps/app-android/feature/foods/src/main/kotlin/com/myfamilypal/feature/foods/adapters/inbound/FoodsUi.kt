@@ -128,7 +128,7 @@ internal fun FoodsFrame(
         },
         bottomBar = { dock?.invoke() },
         floatingActionButton = { fab?.invoke() },
-        snackbarHost = { MfpSnackbarHost(snackbar) },
+        snackbarHost = { MfpSnackbarHost(snackbar, wideBottom = 84.dp) },
     ) { padding ->
         BoxWithConstraints(Modifier.fillMaxSize().padding(padding)) {
             val margin = if (mfpCompactWindow()) 16.dp else 24.dp
@@ -218,13 +218,14 @@ internal fun noticeText(context: android.content.Context, notice: FoodsNotice): 
     FoodsNotice.Deleted -> context.getString(R.string.foods_deleted)
     FoodsNotice.MeasureAdded -> context.getString(R.string.foods_measure_added)
     FoodsNotice.AllergensSaved -> context.getString(R.string.foods_allergens_saved)
+    FoodsNotice.MenuMealsSaved -> context.getString(R.string.foods_menu_meals_saved)
     FoodsNotice.ItemRemoved -> context.getString(R.string.diary_item_removed)
     FoodsNotice.EntryRestored -> context.getString(R.string.diary_entry_restored)
     is FoodsNotice.PlannedLogged -> context.getString(
         R.string.diary_planned_logged,
         DiaryFormat.mealName(context.resources, notice.meal),
         notice.recipeName,
-        DiaryFormat.plannedPortion(context.resources, notice.portion),
+        DiaryFormat.plannedPortion(context.resources, notice.portion, notice.serving),
     )
     FoodsNotice.TargetsSaved -> context.getString(R.string.targets_saved)
     FoodsNotice.TargetsRemoved -> context.getString(R.string.targets_removed)
@@ -233,6 +234,7 @@ internal fun noticeText(context: android.content.Context, notice: FoodsNotice): 
         if (notice.name != null) context.getString(R.string.add_food_logged_one, notice.name, meal) else context.getString(R.string.add_food_logged_count, notice.count.toString(), meal)
     }
     is FoodsNotice.Copied -> context.getString(R.string.diary_copied_count, notice.count.toString(), FoodsFormat.lower(DiaryFormat.mealName(context.resources, notice.meal)))
+    FoodsNotice.Offline -> context.getString(R.string.data_offline_action)
 }
 
 /** Text of a refused command (problem+json `code`); anything unknown is a generic failure, as the web's `error-text.ts`. */
@@ -262,8 +264,10 @@ internal fun PickerField(label: String, value: String, options: List<Pair<String
         MfpField(label = label, value = shown, onValueChange = {}, readOnly = true, trailing = {
             androidx.compose.material3.Icon(MfpIcons.ChevronRight, contentDescription = null, tint = MfpTheme.colors.textSecondary)
         })
-        // Covers the field so a tap opens the options (the field itself is read-only).
-        Box(Modifier.matchParentSize().clickable(interactionSource = null, indication = null, role = Role.DropdownList) { if (onOpen != null) onOpen() else open = true })
+        // Covers the field so a tap opens the options (the field itself is read-only); it hides the field from the
+        // screen reader, so it says the name and the value itself.
+        Box(Modifier.matchParentSize().clickable(interactionSource = null, indication = null, role = Role.DropdownList) { if (onOpen != null) onOpen() else open = true }
+            .semantics { contentDescription = if (shown.isEmpty()) label else "$label: $shown" })
     }
     if (open) {
         MfpSheet(onDismiss = { open = false }, title = label, closeLabel = stringResource(R.string.common_close)) {

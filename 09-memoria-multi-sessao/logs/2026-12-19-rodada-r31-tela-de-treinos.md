@@ -1,5 +1,6 @@
 ---
 status: ativo
+resumo: "Rodada r31 do 03 (tela de treinos)"
 ---
 # 2026-12-19: Rodada r31 do 03 (tela de treinos, primeira rodada de feedbacks)
 

@@ -6,7 +6,7 @@ modulos: [todos]
 requisitos: [RF-IDF-*]
 rnf: [RNF-I18N-001, RNF-I18N-002]
 deriva_de: [10-revisoes-de-requisitos/03-saude-e-exercicios/revisoes/2026-12-09-r01/decisoes.json]
-afeta: [app-android, app-ios, web-app]
+afeta: [app-android, app-ios, web-app, web-admin-app]
 atualizado: 2026-12-19
 aprovado_em: 2026-12-19   # revisão holística (02-alimentacao)
 ---
@@ -15,7 +15,7 @@ aprovado_em: 2026-12-19   # revisão holística (02-alimentacao)
 
 Uma fonte para todos os textos visíveis ao usuário nos apps frontend (Android, iOS e web-app) e para as suas traduções: **en-US** (idioma primário) e **pt-BR**. Os recursos de cada plataforma são gerados a partir de [`catalogo-de-textos.json`](catalogo-de-textos.json) e não se editam à mão. Pedido na revisão r01 do módulo 03 (`SAU-P-17`): "padronizar todas as strings usadas nas apps frontend derivando desse catálogo único, também centralizando a tradução".
 
-Hoje o catálogo cobre o que já está implementado: identidade e família (módulo 01), o shell e a navegação de cada app e as telas esqueleto dos módulos ainda não implementados. A landing page e o web-admin-app ainda têm os textos no próprio código (próximos passos, abaixo).
+Hoje o catálogo cobre o que já está implementado: identidade e família (módulo 01), o shell e a navegação de cada app e as telas esqueleto dos módulos ainda não implementados. A landing page ainda tem os textos no próprio código (próximos passos, abaixo).
 
 ## Formato
 
@@ -87,6 +87,6 @@ Ficaram como estão, para decisão:
 ## Próximos passos
 
 - Landing page (`codigo/apps/landing-page`): migrar os textos de `src/modules/*/domain` para o catálogo (destinos `web:landing-*`).
-- web-admin-app: hoje só em pt-BR.
+- web-admin-app: os textos estão aqui nos dois idiomas (grupos `ops*`, destinos `web:admin-*`); o painel ainda mostra só pt-BR. A tela esqueleto antiga sai do código quando a primeira capacidade entrar.
 - Rodar `verificar` na CI e no hook de pre-commit quando os workflows de verificação forem criados (ADR-0036).
 - Módulo 03 (treinos): os textos das telas aprovadas entram no catálogo quando forem implementados; o catálogo de exercícios (ART-EXERCICIOS) guarda os nomes dos exercícios.

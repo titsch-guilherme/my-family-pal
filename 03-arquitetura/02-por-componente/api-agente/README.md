@@ -1,9 +1,9 @@
 ---
 id: ARQ-COMP-API-AGENTE
 status: proposto
-deriva_de: [AGENTS.md, 01-requisitos-funcionais/04-assistente-ia, 02-requisitos-nao-funcionais/02-por-componente/api-agente/seguranca-do-agente, 03-arquitetura/01-sistema/09-modulos-e-camadas, ADR-0007, ADR-0016, ADR-0017, ADR-0024, ADR-0033, ADR-0072]
+deriva_de: [AGENTS.md, 01-requisitos-funcionais/04-assistente-ia, 02-requisitos-nao-funcionais/02-por-componente/api-agente/seguranca-do-agente, 03-arquitetura/01-sistema/09-modulos-e-camadas, ADR-0007, ADR-0016, ADR-0017, ADR-0024, ADR-0033, ADR-0072, DEC-1001]
 afeta: [api-agente]
-atualizado: 2026-12-23
+atualizado: 2026-12-24
 ---
 
 # Arquitetura — `api-agente`
@@ -14,9 +14,9 @@ Assistente AI Native: conversa com o usuário e opera as funcionalidades **exclu
 |---|---|
 | Endereço | `my-family-pal.com/agent/*` (dev: `dev.`) |
 | Compute | Alvo **Amazon Bedrock AgentCore Runtime** (sessão isolada por conversa); plano B **Lambda com response streaming** atrás de API Gateway REST — sujeito a PoC ([ADR-0007](../../01-sistema/02-decisoes-adr/0007-compute-api-agente.md); análise em `03-arquitetura/01-sistema/07-infraestrutura/analise-compute-microsservicos.md`) |
-| Empacotamento | Servidor HTTP **Fastify** em container com o contrato do AgentCore (`POST /invocations`, `GET /ping`, porta **8080**), executável em Lambda via Lambda Web Adapter (ADR-0007) — não usa `@fastify/aws-lambda`, para manter o mesmo servidor e o streaming |
+| Empacotamento | Servidor HTTP **Fastify** em container com o contrato do AgentCore (`POST /invocations`, `GET /ping`, porta **8080**), ou pacote Lambda do mesmo app, com `@fastify/aws-lambda` em modo de stream (`main/lambda.ts`, ADR-0007) |
 | Linguagem e framework | TypeScript 7.0.2 em Node 26.14.0 e **Fastify 5.12.8**, arquitetura hexagonal ([ADR-0033](../../01-sistema/02-decisoes-adr/0033-microsservicos-fastify-hexagonal.md), seção "api-agente"; ADR-0016). Camadas: [`09-modulos-e-camadas`](../../01-sistema/09-modulos-e-camadas/README.md) |
-| LLM | Proposta: Amazon Bedrock (Converse/ConverseStream com uso de ferramentas) + Guardrails ([ADR-0024](../../01-sistema/02-decisoes-adr/0024-provedor-llm-amazon-bedrock.md), `proposto`, **decisão adiada** em 2026-12-07: retomar ao iniciar a implementação do `api-agente`). Inferência na região primária `us-east-1` por enquanto, sem inferência entre regiões (PQ-053, ADR-0002). Metas de custo aceitas: US$ 1/família/mês, teto US$ 3 (PQ-038, `RNF-CUSTOS-006`) |
+| LLM | Amazon Bedrock (ConverseStream com uso de ferramentas) + Guardrails ([ADR-0024](../../01-sistema/02-decisoes-adr/0024-provedor-llm-amazon-bedrock.md)). O modelo é configuração, sempre num perfil de inferência dos Estados Unidos (`us.`, `DEC-1001`); a versão é escolhida com a infraestrutura. Metas de custo aceitas: US$ 1/família/mês, teto US$ 3 (PQ-038, `RNF-CUSTOS-006`) |
 | Dados próprios | DynamoDB `mfp-<env>-agente`: conversas, `PendingAction`, auditoria, cotas (CMK; TTL) |
 | Código | `codigo/servicos/api-agente` |
 
@@ -38,7 +38,7 @@ Estrutura por responsabilidade (as pastas abaixo se distribuem nas camadas da ta
 codigo/servicos/api-agente/src/
 ├── http/          servidor (/invocations, /ping); roteia ações lógicas; streaming
 ├── auth/          validação do JWT do Cognito (JWKS, iss, token_use, client_id, exp, escopo mfp-agent/chat)
-├── context/       contexto da requisição: uid, família ativa, papel (claims) + QRY-GetMyContext
+├── context/       contexto da requisição: uid, família ativa, papel (claims) + QRY-GetMyContext, unidades da conta (QRY-GetMyPreferences)
 ├── tools/         registro de ferramentas gerado de codigo/contratos (x-assistant.*)
 ├── policy/        filtro de ferramentas por escopo/papel, regras de confirmação (nível efetivo = máximo entre contrato e `agent-controls`), pausa por pessoa/família, marcação de conteúdo de terceiros
 ├── executor/      execução determinística: valida schema, fixa contexto, chama /api com o token do usuário
@@ -82,10 +82,34 @@ No AgentCore Runtime todas chegam em `/invocations` (reescrita de path no CloudF
 
 Formato do corpo de `/invocations` (proposto com o código): `{ "action": "<Nome do contrato>", "input": { ... }, "idempotencyKey": "..." }`. `input` é o corpo do command ou os parâmetros da query, com o mesmo schema; `idempotencyKey` só vale quando o cabeçalho `Idempotency-Key` não chega ao runtime. A resposta é a mesma da rota `/agent/v1/...`.
 
+## Um pedido, do envio à resposta
+
+1. O serviço lê família e papel da pessoa, confere o limite do mês e a cota e grava o pedido e a resposta vazia numa transação só. Ela falha se já houver outra resposta em andamento na conversa (`409 request-in-progress`).
+2. O laço (`application/turn.ts`) chama o modelo, confere cada ferramenta pedida contra o contrato e o papel, chama os serviços e devolve o resultado ao modelo, até a resposta ou um limite do ADR-0063.
+3. A resposta é gravada quando termina. Se a conexão cair, o serviço continua até o fim, e o app lê a conversa de novo. Uma resposta com mais de 3 minutos sem terminar aparece como interrompida.
+4. "Parar" grava a marca na conversa, porque o toque pode chegar a outra instância; quem escreve a resposta a procura a cada meio segundo.
+5. Limite do mês, excesso de pedidos, pausa e modelo fora do ar respondem `200` com um único evento `message.failed` e o aviso do catálogo; nada é gravado.
+
+As ferramentas são geradas dos contratos por `pnpm generate:tools` (`catalog.generated.ts`); um teste falha se o arquivo estiver atrasado. `familyId` e idioma são preenchidos pelo serviço, e o modelo não os vê. `GetInviteShareLink` fica fora: o link chega à pessoa por um botão, com as ações.
+
+Modelo, limites e cotas são configuração: [variáveis do serviço](../../../codigo/servicos/api-agente/README.md#configuração).
+
+**Registro das ações** (`RN-IA-LIMITES-010`): toda alteração é gravada antes de sair e outra vez com o resultado. Sem a primeira gravação ela não sai. Se a segunda falhar, o registro fica sem resultado: ninguém sabe se foi feita, e a tela não a mostra. Também ficam registrados o cancelamento no cartão, a alteração recusada antes do cartão (sem resumo, e por isso fora da tela) e a leitura de dado que pertence a outro membro, pelo `memberId` do pedido ou do resultado, sem o valor lido. Consultas da família inteira (membros, cardápio da semana) não entram. O resumo é o mesmo texto do cartão ("Cancelar o convite de Pedro"), na língua do pedido.
+
+**Aviso de emergência** (`RN-IA-LIMITES-017`): vem de uma lista de expressões em português e inglês (`domain/emergency.ts`), nunca do modelo, e aparece mesmo quando o pedido é recusado ou falha.
+
+**Conversa longa** (`RNF-AGENTE-CUSTOS-002`): as últimas 20 mensagens vão inteiras para o modelo. Das 60 anteriores vai um resumo de até 2.500 caracteres, montado pelo serviço sem chamar o modelo: o que a pessoa pediu, cortado em 160 caracteres, e o que foi feito, pelo título dos cartões. O que o filtro de conteúdo recusou fica fora, e se não couber tudo saem os pedidos mais antigos.
+
+**Falta de permissão** (`RF-IA-CONVERSA-007`): quando os dados do cartão já mostram que o serviço recusaria a ação (remover outro adulto sem ser administrador, mudar o nome de outro adulto), a pessoa é avisada na hora, sem cartão. Quem decide continua sendo o serviço.
+
+**Modo treino** (`RF-IA-TREINO-*`, ADR-0065): com o `sessionContext`, o prompt ganha as instruções do treino e as ações valem para a sessão que está na tela. Sessão no serviço: o agente chama os commands de saúde. Sessão no aparelho: ele devolve um `session_action`, e quem grava é o app.
+
+As ações disponíveis estão na [situação do serviço](../../../codigo/servicos/api-agente/README.md#situação).
+
 ## Autenticação e autorização
 
 - JWT validado **em código** em toda chamada, além do autorizador de entrada do runtime (defesa em profundidade), com `aws-jwt-verify`. Falha ao buscar as chaves responde `503`, e não `401`, para não desconectar a pessoa.
-- O escopo `mfp-agent/chat` (ADR-0015) ainda não é emitido pelo pool: a cobrança liga por configuração (`REQUIRED_SCOPE`), junto com a infraestrutura do agente. Até lá valem emissor, tipo do token, cliente e validade.
+- O escopo `mfp-agent/chat` (ADR-0015) é posto no token pelo gatilho de geração de token do Cognito, e não pedido pelos apps: o login por senha não pede escopos, e as sessões abertas o recebem na próxima renovação. A API e o serviço (`REQUIRED_SCOPE`) o cobram.
 - Ver e apagar o histórico pede sessão, mas não família: quem saiu da família ou está com o assistente pausado continua podendo apagar as próprias conversas (`RN-IA-CONVERSA-010`, `RN-IA-CONVERSA-023`).
 - Para os serviços, o agente **repassa o access token do usuário** (ADR-0017); não tem credencial própria para `/api` nem permissão IAM em tabelas de domínio. Permissões IAM do agente: Bedrock (modelos/guardrail permitidos), tabela própria, KMS da própria chave, logs/traces.
 - Obtenção do token de saída centralizada em `getDownstreamToken(context)` para permitir a evolução para token derivado (opção B).
@@ -93,8 +117,9 @@ Formato do corpo de `/invocations` (proposto com o código): `{ "action": "<Nome
 ## Comunicação com os serviços
 
 - Chama somente `https://<api do ambiente>/api/<servico>/v1/...` (lista de hosts permitidos); sem ferramenta HTTP genérica.
-- Cabeçalhos: `Authorization` (token do usuário), `Idempotency-Key` (uma por ação confirmada/executada), `X-Correlation-Id`, `X-Conversation-Id`, `traceparent`. O serviço grava `actor.via=agent` e o `conversationId` a partir de `X-Conversation-Id` (`RNF-AGENTE-SEG-016`, ADR-0072 §1).
+- Cabeçalhos: `Authorization` (token do usuário), `Idempotency-Key` (uma por ação confirmada/executada), `X-Correlation-Id`, `X-Conversation-Id`, `X-Time-Zone` (o fuso do aparelho, repassado), `traceparent`. O serviço grava `actor.via=agent` e o `conversationId` a partir de `X-Conversation-Id` (`RNF-AGENTE-SEG-016`, ADR-0072 §1).
 - Resultados das queries entram no contexto do modelo delimitados como dados; campos sensíveis só quando a tarefa exige.
+- **Idioma fixado pelo executor (DEC-347):** as ferramentas cujo contrato tem `locale` (`search_foods`, `get_food`, `log_food`, `log_planned_meal`, `create_recipe`, `update_recipe`, `add_food_to_family_catalog`) recebem o `locale` da conversa (`CMD-SendMessage`), fixado pelo executor como o `familyId`; o modelo não o escolhe. Assim a busca acha "ovo" pelo nome pt-BR e o que o assistente registra guarda o nome no idioma de quem conversa, como nos apps (ADR-0075 opção D).
 
 ## Estado e cache
 
@@ -102,8 +127,18 @@ Sem cache de dados de domínio (sempre consulta os serviços). Estado: históric
 
 | Item da tabela `mfp-<env>-agente` | Chave | Observação |
 |---|---|---|
-| Conversa | `PK=USER#<userId>`, `SK=CONV#<conversationId>` | Índice **local** `byUpdatedAt` (`PK` + `updatedAt`), com leitura consistente: a conversa apagada some da lista na hora. Índice local só se cria junto com a tabela |
+| Conversa | `PK=USER#<userId>`, `SK=CONV#<conversationId>` | Enquanto uma resposta é escrita, guarda também qual é, até quando segura a conversa e o toque em "Parar". Índice **local** `byUpdatedAt` (`PK` + `updatedAt`), com leitura consistente: a conversa apagada some da lista na hora. Índice local só se cria junto com a tabela |
 | Mensagem | `PK=USER#<userId>#CONV#<conversationId>`, `SK=MSG#<messageId>` | O dono faz parte da chave. Apagar remove as mensagens antes da conversa, para uma nova tentativa terminar o que parou no meio |
+| Pedido enviado | `PK=USER#<userId>`, `SK=SENT#<clientMessageId>` | `ttl` de 24 h. O mesmo pedido enviado de novo recebe a resposta que já existe |
+| Ação à espera do toque | `PK=USER#<userId>`, `SK=ACTION#<pendingActionId>` | `ttl` de 24 h depois do prazo do cartão |
+| Registro de ação | `PK=USER#<userId>#ACTIONS`, `SK=<actionId>`; com membro-alvo, também em `PK=FAMILY#<familyId>#MEMBER#<memberId>#ACTIONS` | `ttl` de 365 dias; a tela mostra 90. A segunda chave é a do responsável pelo dependente. Apagar conversas não o alcança |
+| Leitura de dado de outro membro | As mesmas chaves, com `#LOOKUPS` | `ttl` de 365 dias. Nenhuma tela lista. A cópia imutável na conta de segurança (`RNF-OBS-007`) entra com a infraestrutura |
+| Uso por pessoa | `PK=USER#<userId>`, `SK=USAGE#<minuto ou dia em UTC>` | `ttl` de 2 dias. Contador de pedidos |
+| Custo por família | `PK=FAMILY#<familyId>`, `SK=USAGE#<AAAA-MM>` | `ttl` de 400 dias. Em milionésimos de dólar, no mês em UTC |
+
+A conversa que a pessoa envia à equipe ao avaliar fica em outra tabela, `mfp-<env>-agente-shared` (`PK=USER#<userId>`, `SK=SHARED#<messageId>`, `ttl` de 30 dias), para que quem a leia não alcance as outras conversas (ADR-0053, item 5). Ela também sai com a conversa e com a conta. Nenhuma função lê o conteúdo: a permissão delas só busca as chaves e o `conversationId`, para achar o que apagar, e não deixa a gravação nem a exclusão devolverem o item.
+
+Quando a conta é excluída (`EVT-UserAccountDeleted`), a reação `account-erasure` (fila com DLQ e Lambda própria) apaga tudo o que está em `USER#<userId>` e as mensagens das conversas (`RN-IDF-AUTH-010`, `RN-IA-CONVERSA-010`). O registro de ações é auditoria: fica até o `ttl` dele (`RN-IA-LIMITES-010`). O custo por família não identifica a pessoa.
 
 Retenção de 90 dias: a leitura já esconde o que venceu; o TTL apaga depois.
 
@@ -127,5 +162,5 @@ Convenção em [ADR-0036](../../01-sistema/02-decisoes-adr/0036-workflows-github
 ## Perguntas em aberto
 
 1. Proposta em 2026-12-13 (PQ-046, ADR-0052): laço próprio sobre Converse, em TypeScript, sem exceção ao ADR-0016. Aguarda a decisão do responsável na revisão do módulo 04.
-2. Adiada com o ADR-0024: provedor e modelo(s) iniciais. O orçamento por família já está aceito (PQ-038: meta US$ 1, teto US$ 3/família/mês) e entra no dashboard de custos (`03-arquitetura/01-sistema/08-observabilidade-e-feature-toggles`).
+2. Modelo inicial: escolhido com a infraestrutura em `dev`, o mais barato que atende (ADR-0024). O orçamento por família já está aceito (PQ-038: meta US$ 1, teto US$ 3/família/mês) e entra no dashboard de custos (`03-arquitetura/01-sistema/08-observabilidade-e-feature-toggles`).
 3. Conversas: a retenção padrão de 90 dias já está proposta em `RNF-PRIV-007` (`02-requisitos-nao-funcionais/01-sistema/privacidade-e-conformidade`) e no modelo de dados (`03-arquitetura/01-sistema/04-dados`, seção 5), aguardando validação; segue em aberto só se o usuário pode desativar o histórico.

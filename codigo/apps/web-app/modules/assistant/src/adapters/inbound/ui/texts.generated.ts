@@ -3,11 +3,32 @@
 
 export const PT_BR = {
   common: {
+    back: 'Voltar',
     loading: 'Carregando…',
     loadError: 'Não foi possível carregar',
+    delete: 'Excluir',
   },
   nav: {
     assistant: 'Assistente',
+  },
+  family: {
+    rename: 'Renomear a família',
+    addDependent: 'Adicionar dependente',
+  },
+  adult: {
+    editName: 'Editar nome',
+    leave: 'Sair da família',
+    promoteTitle: (name: string) => `Tornar ${name} administrador?`,
+    demoteTitle: (name: string) => `Remover o papel de administrador de ${name}?`,
+    demoteSelfTitle: 'Deixar de ser administrador?',
+    leaveTitle: (family: string) => `Sair da ${family}?`,
+  },
+  dependent: {
+    unlinkTitle: (name: string) => `Desvincular a conta de ${name}?`,
+    convertTitle: (name: string) => `Converter ${name} em perfil adulto?`,
+    convertConfirm: 'Converter em adulto',
+    removeTitle: (name: string) => `Remover ${name} e excluir o perfil?`,
+    removeConfirm: 'Remover e excluir',
   },
   assistant: {
     skeletonBody: 'Assistente da família (chat e confirmações). (esqueleto)',
@@ -29,6 +50,10 @@ export const PT_BR = {
     },
     interrupted: 'Resposta interrompida',
     notSent: 'Não enviada',
+    said: {
+      you: 'Você disse',
+      assistant: 'Assistente disse',
+    },
     suggestion: {
       invite: 'Convidar alguém',
       todayWorkout: 'Ver meu treino de hoje',
@@ -271,6 +296,8 @@ export const PT_BR = {
         day: 'Nada registrado hoje.',
       },
       notSynced: 'Não sincronizado',
+      people: (count: number) => `${count} pessoas`,
+      peopleOne: '1 pessoa',
       howTo: 'Como fazer',
       record: 'Recorde',
       pending: 'Não registrado',
@@ -323,10 +350,84 @@ export const PT_BR = {
       allDone: 'Todas as séries feitas',
       expand: 'Mostrar o painel do treino',
       bodyweight: 'Peso do corpo',
-      limit: (max: string) => `A carga vai até ${max} kg. Nada foi registrado.`,
+      limit: (max: string) => `A carga vai até ${max}. Nada foi registrado.`,
       undone: 'Desfeita',
     },
     inputShort: 'Mensagem',
+  },
+  nutrition: {
+    deleteNamed: (name: string) => `Excluir “${name}”?`,
+    markFavorite: 'Marcar como favorito',
+    unmarkFavorite: 'Tirar dos favoritos',
+  },
+  foods: {
+    createFood: 'Cadastrar alimento',
+    addToFamily: 'Adicionar ao catálogo da família',
+    allergensAndDiets: 'Alérgenos e dietas',
+    addMeasure: 'Adicionar medida',
+    editFood: 'Editar alimento',
+  },
+  diary: {
+    atePlanned: 'Comi o planejado',
+    editEntry: 'Alterar registro',
+    copyMealFromOtherDay: 'Copiar refeição de outro dia',
+  },
+  restrictions: {
+    title: 'Dieta e alergias',
+  },
+  targets: {
+    remove: 'Remover a meta',
+    editTitle: 'Alterar meta',
+    removeTitle: 'Remover a sua meta?',
+  },
+  recipes: {
+    logToDiary: 'Registrar no diário',
+    editTitle: 'Editar receita',
+  },
+  menu: {
+    generate: 'Gerar cardápio',
+    repeatWeek: 'Repetir uma semana',
+    approve: 'Aprovar',
+    approveTitle: (range: string) => `Aprovar o cardápio de ${range}?`,
+    adjustMeal: 'Ajustar refeição',
+    repeatOtherDays: 'Repetir em outros dias',
+    replaceWeekTitle: (range: string) => `Substituir o cardápio de ${range}?`,
+    replace: 'Substituir',
+  },
+  exercises: {
+    createTitle: 'Novo exercício da família',
+    editTitle: 'Editar exercício',
+    deleteTitle: (name: string) => `Excluir “${name}”?`,
+  },
+  workouts: {
+    newWorkout: 'Novo treino',
+    editTitle: 'Editar treino',
+    activeWorkoutPlan: 'Plano de treino ativo',
+    copyTitle: (plan: string) => `Copiar “${plan}” para…`,
+    copy: 'Copiar',
+    deleteTitle: (name: string) => `Excluir “${name}”?`,
+    createWorkoutPlan: 'Criar plano de treino',
+    removeFromPlan: 'Tirar do plano',
+    removeFromPlanTitle: (name: string) => `Tirar “${name}” do plano?`,
+    logDoneTitle: 'Registrar treino feito',
+    archive: 'Arquivar',
+    archiveTitle: (name: string) => `Arquivar “${name}”?`,
+    useThisPlan: 'Usar este plano de treino',
+  },
+  goals: {
+    create: 'Criar objetivo',
+    editTitle: 'Editar objetivo',
+    archive: 'Arquivar',
+    reactivate: 'Reativar',
+    completeGoal: 'Concluir objetivo',
+    deleteTitle: (name: string) => `Excluir “${name}”?`,
+  },
+  progress: {
+    recordAnyMeasure: 'Registrar medida',
+    deleteTitle: (date: string) => `Excluir o registro de ${date}?`,
+  },
+  assessment: {
+    confirmTitle: (date: string) => `Salvar a avaliação de ${date}?`,
   },
 };
 
@@ -334,11 +435,32 @@ export type Texts = typeof PT_BR;
 
 export const EN_US: Texts = {
   common: {
+    back: 'Back',
     loading: 'Loading…',
     loadError: "Couldn't load",
+    delete: 'Delete',
   },
   nav: {
     assistant: 'Assistant',
+  },
+  family: {
+    rename: 'Rename the family',
+    addDependent: 'Add dependent',
+  },
+  adult: {
+    editName: 'Edit name',
+    leave: 'Leave family',
+    promoteTitle: (name: string) => `Make ${name} an admin?`,
+    demoteTitle: (name: string) => `Remove ${name}'s admin role?`,
+    demoteSelfTitle: 'Stop being an admin?',
+    leaveTitle: (family: string) => `Leave ${family}?`,
+  },
+  dependent: {
+    unlinkTitle: (name: string) => `Unlink ${name}'s account?`,
+    convertTitle: (name: string) => `Convert ${name} to an adult profile?`,
+    convertConfirm: 'Convert to adult',
+    removeTitle: (name: string) => `Remove ${name} and delete the profile?`,
+    removeConfirm: 'Remove and delete',
   },
   assistant: {
     skeletonBody: "The family's assistant (chat and confirmations). (skeleton)",
@@ -360,6 +482,10 @@ export const EN_US: Texts = {
     },
     interrupted: 'Response stopped',
     notSent: 'Not sent',
+    said: {
+      you: 'You said',
+      assistant: 'Assistant said',
+    },
     suggestion: {
       invite: 'Invite someone',
       todayWorkout: "See today's workout",
@@ -602,6 +728,8 @@ export const EN_US: Texts = {
         day: 'Nothing logged today.',
       },
       notSynced: 'Not synced',
+      people: (count: number) => `${count} people`,
+      peopleOne: '1 person',
       howTo: 'How to do it',
       record: 'Record',
       pending: 'Not logged',
@@ -654,9 +782,83 @@ export const EN_US: Texts = {
       allDone: 'All sets done',
       expand: 'Show the workout panel',
       bodyweight: 'Bodyweight',
-      limit: (max: string) => `Weight goes up to ${max} kg. Nothing was logged.`,
+      limit: (max: string) => `Weight goes up to ${max}. Nothing was logged.`,
       undone: 'Undone',
     },
     inputShort: 'Message',
+  },
+  nutrition: {
+    deleteNamed: (name: string) => `Delete “${name}”?`,
+    markFavorite: 'Mark as favorite',
+    unmarkFavorite: 'Remove from favorites',
+  },
+  foods: {
+    createFood: 'Create food',
+    addToFamily: 'Add to the family catalog',
+    allergensAndDiets: 'Allergens and diets',
+    addMeasure: 'Add measure',
+    editFood: 'Edit food',
+  },
+  diary: {
+    atePlanned: 'I ate what was planned',
+    editEntry: 'Edit entry',
+    copyMealFromOtherDay: 'Copy a meal from another day',
+  },
+  restrictions: {
+    title: 'Diet and allergies',
+  },
+  targets: {
+    remove: 'Remove the target',
+    editTitle: 'Change target',
+    removeTitle: 'Remove your target?',
+  },
+  recipes: {
+    logToDiary: 'Log to diary',
+    editTitle: 'Edit recipe',
+  },
+  menu: {
+    generate: 'Generate menu',
+    repeatWeek: 'Repeat a week',
+    approve: 'Approve',
+    approveTitle: (range: string) => `Approve the menu for ${range}?`,
+    adjustMeal: 'Adjust meal',
+    repeatOtherDays: 'Repeat on other days',
+    replaceWeekTitle: (range: string) => `Replace the menu of ${range}?`,
+    replace: 'Replace',
+  },
+  exercises: {
+    createTitle: 'New family exercise',
+    editTitle: 'Edit exercise',
+    deleteTitle: (name: string) => `Delete “${name}”?`,
+  },
+  workouts: {
+    newWorkout: 'New workout',
+    editTitle: 'Edit workout',
+    activeWorkoutPlan: 'Active workout plan',
+    copyTitle: (plan: string) => `Copy “${plan}” to…`,
+    copy: 'Copy',
+    deleteTitle: (name: string) => `Delete “${name}”?`,
+    createWorkoutPlan: 'Create workout plan',
+    removeFromPlan: 'Take out of the plan',
+    removeFromPlanTitle: (name: string) => `Take “${name}” out of the plan?`,
+    logDoneTitle: 'Log a finished workout',
+    archive: 'Archive',
+    archiveTitle: (name: string) => `Archive “${name}”?`,
+    useThisPlan: 'Use this workout plan',
+  },
+  goals: {
+    create: 'Create goal',
+    editTitle: 'Edit goal',
+    archive: 'Archive',
+    reactivate: 'Reactivate',
+    completeGoal: 'Complete goal',
+    deleteTitle: (name: string) => `Delete “${name}”?`,
+  },
+  progress: {
+    recordAnyMeasure: 'Log measurement',
+    deleteTitle: (date: string) => `Delete the entry from ${date}?`,
+  },
+  assessment: {
+    confirmTitle: (date: string) => `Save the assessment from ${date}?`,
   },
 };

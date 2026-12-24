@@ -51,10 +51,23 @@ export interface MealSummary {
 /** Meal of the approved menu on a future day, with the member's portion (not an entry). */
 export interface PlannedMeal {
   readonly meal: Meal;
+  /** With `itemKind: food`, a food the family marked for the meal, and its id (RF-ALI-ALIMENTO-019, DEC-1185). */
+  readonly itemKind?: 'recipe' | 'food';
   readonly recipeId: string;
   readonly recipeName: string;
+  /** Servings of the member; one of a food is its `serving`. */
   readonly portion: number;
   readonly kcal: number;
+  readonly serving?: FoodServing;
+}
+
+/** What one serving of a food of the menu is: its default measure ("1 xícara", "100 g"). */
+export interface FoodServing {
+  readonly quantity: number;
+  readonly measureId: string;
+  readonly measureName: string;
+  readonly baseAmount: number;
+  readonly baseUnit: 'g' | 'mL';
 }
 
 export interface FoodDiary {

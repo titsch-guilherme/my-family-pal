@@ -2,12 +2,13 @@
 // module's cache now and once more shortly after, because projections are eventually consistent).
 
 import { useSnackbar } from '@mfp/ui';
-import { isHttpError } from '@mfp/web-networking';
+import { isHttpError, retryThrottled } from '@mfp/web-networking';
 import { useQuery, useQueryClient, type Query, type QueryClient, type QueryKey } from '@tanstack/react-query';
 import { useCallback, useEffect, useState } from 'react';
 import { InvalidNameError } from '../../../application/family-use-cases.ts';
 import { useFamilyUseCases } from '../../../di/family-dependencies.tsx';
 import type { InviteLink, MemberItem, MemberProfile, MyContext, PendingInvite } from '../../../domain/family.ts';
+import type { TrainingDefaults } from '../../../domain/training-defaults.ts';
 import { t } from './texts.ts';
 
 /** An action tried without connection: nothing was sent and nothing is queued (RN-APP-DADOS-005). */
@@ -24,6 +25,7 @@ export const familyKeys = {
   members: (familyId: string) => ['family', familyId, 'members'] as const,
   invites: (familyId: string) => ['family', familyId, 'invites'] as const,
   profile: (familyId: string, memberId: string) => ['family', familyId, 'profile', memberId] as const,
+  training: (familyId: string, memberId: string) => ['family', familyId, 'training', memberId] as const,
   preview: (token: string) => ['family', 'invite-preview', token] as const,
 };
 
@@ -67,7 +69,7 @@ export function useMyContext(enabled = true) {
       setTimeout(() => void client.invalidateQueries({ queryKey: familyKeys.context }), EXPECTED_FAMILY_RETRY_MS);
       return client.getQueryData<MyContext>(familyKeys.context) ?? fresh;
     },
-    retry: false,
+    retry: retryThrottled,
     enabled,
     staleTime: FRESH,
   });
@@ -184,6 +186,23 @@ export function useMemberProfile(familyId: string | undefined, memberId: string)
   }, [client, familyId, data, dataUpdatedAt]);
   return result;
 }
+
+/** The training defaults of a member (RF-SAU-TREINO-019), read while a screen shows them. */
+export function useTrainingDefaults(familyId: string | undefined, memberId: string | undefined, enabled = true) {
+  const { queries } = useFamilyUseCases();
+  return useQuery({
+    queryKey: familyKeys.training(familyId ?? '', memberId ?? ''),
+    queryFn: ({ signal }) => queries.trainingDefaults(familyId as string, memberId as string, { signal }),
+    enabled: enabled && !!familyId && !!memberId,
+    staleTime: heldFresh,
+  });
+}
+
+/** What CMD-SetTrainingDefaults just saved, shown at once and kept while the projection is behind (RN-APP-DADOS-008). */
+export const writeTrainingDefaults = (client: QueryClient, familyId: string, memberId: string, defaults: TrainingDefaults): void => {
+  client.setQueryData<TrainingDefaults>(familyKeys.training(familyId, memberId), defaults);
+  holdFresh(client, familyKeys.training(familyId, memberId));
+};
 
 /**
  * The family read models refetch whenever a screen opens (the cached data shows meanwhile, RN-APP-DADOS-002): another
@@ -339,6 +358,11 @@ export interface ActionOptions<A extends unknown[], R = unknown> {
    * it at once, and the settle reads keep it until the read model has it (RN-APP-DADOS-008, RF-APP-DADOS-006).
    */
   readonly saved?: (client: QueryClient, result: R, ...args: A) => void;
+  /**
+   * The command ends the account, so nothing is read again: the reads would be refused, and waiting for them kept the
+   * person signed in, on the screens of an account that no longer exists (DIV-553).
+   */
+  readonly endsAccount?: boolean;
 }
 
 export function useAction<A extends unknown[], R>(
@@ -349,6 +373,7 @@ export function useAction<A extends unknown[], R>(
 ): Action<A, R> {
   const optimistic = options?.optimistic;
   const saved = options?.saved;
+  const endsAccount = options?.endsAccount ?? false;
   const { versionedCommands } = useFamilyUseCases();
   const client = useQueryClient();
   const snackbar = useSnackbar();
@@ -370,7 +395,7 @@ export function useAction<A extends unknown[], R>(
         onSuccess?.(result, client);
         if (optimistic) optimistic(client, ...args);
         if (saved) saved(client, result, ...args);
-        await settle(client, before, optimistic || saved ? shownBy(client) : null, versionedCommands() > versionedBefore);
+        if (!endsAccount) await settle(client, before, optimistic || saved ? shownBy(client) : null, versionedCommands() > versionedBefore);
         return { ok: true, value: result };
       } catch (caught) {
         setError(caught);
@@ -380,7 +405,7 @@ export function useAction<A extends unknown[], R>(
         setBusy(false);
       }
     },
-    [perform, onSuccess, optimistic, saved, client, snackbar, versionedCommands],
+    [perform, onSuccess, optimistic, saved, endsAccount, client, snackbar, versionedCommands],
   );
   return { run, busy, error, reset: () => setError(null) };
 }
