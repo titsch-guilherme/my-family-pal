@@ -56,28 +56,44 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | Critério | Componente | Nível | Teste | Onde roda | Execução | Resultado |
 |---|---|---|---|---|---|---|
 | C01 Sequência em andamento | and, ios, web |  |  |  |  |  |
+| C01 Sequência em andamento | web | unitário (Vitest) | `codigo/apps/web-app/modules/home/tests/painel-dominio.test.ts` | Local (Vitest) | E4 | passou |
+| C01 Sequência em andamento | web | mockado (Testing Library, gateway simulado) | `codigo/apps/web-app/modules/home/tests/painel-tela.test.tsx` | Local (Vitest) | E4 | passou |
 | C01 Sequência em andamento | sau | unitário (Vitest, HTTP em memória) | `codigo/servicos/servicos-cqrs/servico-saude/query-side/tests/rf-ini-painel.test.ts` | Local (Vitest) | E1 | passou |
 | C01 Sequência em andamento | ali | unitário (Vitest, HTTP em memória) | `codigo/servicos/servicos-cqrs/servico-alimentacao/query-side/tests/rf-ini-painel.test.ts` | Local (Vitest) | E2 | passou |
 | C02 Sequência cresce no dia feito | and, ios, web |  |  |  |  |  |
+| C02 Sequência cresce no dia feito | web | unitário (Vitest) | `codigo/apps/web-app/modules/home/tests/painel-dominio.test.ts` | Local (Vitest) | E4 | passou |
+| C02 Sequência cresce no dia feito | web | unitário (Vitest) | `codigo/apps/web-app/modules/home/tests/textos-do-painel.test.ts` | Local (Vitest) | E4 | passou |
+| C02 Sequência cresce no dia feito | web | mockado (Testing Library, gateway simulado) | `codigo/apps/web-app/modules/home/tests/painel-tela.test.tsx` | Local (Vitest) | E4 | passou |
 | C02 Sequência cresce no dia feito | sau | — | N/A — a parte do serviço é a leitura; a regra é calculada no app | — | — | — |
 | C02 Sequência cresce no dia feito | ali | — | N/A — acontece no app | — | — | — |
 | C03 Dia perdido zera a sequência | and, ios, web |  |  |  |  |  |
+| C03 Dia perdido zera a sequência | web | unitário (Vitest) | `codigo/apps/web-app/modules/home/tests/painel-dominio.test.ts` | Local (Vitest) | E4 | passou |
+| C03 Dia perdido zera a sequência | web | unitário (Vitest) | `codigo/apps/web-app/modules/home/tests/textos-do-painel.test.ts` | Local (Vitest) | E4 | passou |
+| C03 Dia perdido zera a sequência | web | mockado (Testing Library, gateway simulado) | `codigo/apps/web-app/modules/home/tests/painel-tela.test.tsx` | Local (Vitest) | E4 | passou |
 | C03 Dia perdido zera a sequência | sau | — | N/A — a parte do serviço é a leitura; a regra é calculada no app | — | — | — |
 | C03 Dia perdido zera a sequência | ali | — | N/A — acontece no app | — | — | — |
 | C04 A semana da família | and, ios, web |  |  |  |  |  |
+| C04 A semana da família | web | unitário (Vitest) | `codigo/apps/web-app/modules/home/tests/painel-dominio.test.ts` | Local (Vitest) | E4 | passou |
+| C04 A semana da família | web | mockado (Testing Library, gateway simulado) | `codigo/apps/web-app/modules/home/tests/painel-tela.test.tsx` | Local (Vitest) | E4 | passou |
 | C04 A semana da família | sau | — | N/A — a parte do serviço é a leitura; a regra é calculada no app | — | — | — |
 | C04 A semana da família | ali | — | N/A — acontece no app | — | — | — |
 | C05 Registro atrasado refaz a sequência | and, ios, web |  |  |  |  |  |
+| C05 Registro atrasado refaz a sequência | web | unitário (Vitest) | `codigo/apps/web-app/modules/home/tests/painel-dominio.test.ts` | Local (Vitest) | E4 | passou |
 | C05 Registro atrasado refaz a sequência | sau | unitário (Vitest, HTTP em memória) | `codigo/servicos/servicos-cqrs/servico-saude/query-side/tests/rf-ini-painel.test.ts` | Local (Vitest) | E1 | passou |
 | C05 Registro atrasado refaz a sequência | ali | unitário (Vitest, HTTP em memória) | `codigo/servicos/servicos-cqrs/servico-alimentacao/query-side/tests/rf-ini-painel.test.ts` | Local (Vitest) | E2 | passou |
 | C06 Mudar o plano não muda os dias passados | and, ios, web |  |  |  |  |  |
+| C06 Mudar o plano não muda os dias passados | web | unitário (Vitest) | `codigo/apps/web-app/modules/home/tests/painel-dominio.test.ts` | Local (Vitest) | E4 | passou |
 | C06 Mudar o plano não muda os dias passados | sau | unitário (Vitest, HTTP em memória) | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/plan-log.test.ts` | Local (Vitest) | E1 | passou |
 | C06 Mudar o plano não muda os dias passados | ali | unitário (Vitest, HTTP em memória) | `codigo/servicos/servicos-cqrs/servico-alimentacao/query-side/tests/rf-ini-painel.test.ts` | Local (Vitest) | E2 | passou |
 | C07 O recorde é o maior entre os aparelhos | and, ios, web |  |  |  |  |  |
+| C07 O recorde é o maior entre os aparelhos | web | unitário (Vitest) | `codigo/apps/web-app/modules/home/tests/painel-dominio.test.ts` | Local (Vitest) | E4 | passou |
+| C07 O recorde é o maior entre os aparelhos | web | mockado (Testing Library, gateway simulado) | `codigo/apps/web-app/modules/home/tests/painel-tela.test.tsx` | Local (Vitest) | E4 | passou |
 | C07 O recorde é o maior entre os aparelhos | sau | — | N/A — o recorde fica nas preferências da conta, no `servico-identidade-familia` | — | — | — |
 | C07 O recorde é o maior entre os aparelhos | ali | — | N/A — o recorde fica no `servico-identidade-familia` | — | — | — |
 | C07 O recorde é o maior entre os aparelhos | id-fam | unitário (Vitest, HTTP em memória) | `codigo/servicos/servicos-cqrs/servico-identidade-familia/command-side/tests/rf-ini-painel-008.test.ts` | Local (Vitest) | E3 | passou |
 | C08 Falha não quebra a sequência | and, ios, web |  |  |  |  |  |
+| C08 Falha não quebra a sequência | web | unitário (Vitest) | `codigo/apps/web-app/modules/home/tests/painel-dominio.test.ts` | Local (Vitest) | E4 | passou |
+| C08 Falha não quebra a sequência | web | mockado (Testing Library, gateway simulado) | `codigo/apps/web-app/modules/home/tests/painel-tela.test.tsx` | Local (Vitest) | E4 | passou |
 | C08 Falha não quebra a sequência | sau | — | N/A — falha de leitura; o estado é do app | — | — | — |
 | C08 Falha não quebra a sequência | ali | — | N/A — acontece no app | — | — | — |
 
@@ -90,6 +106,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E1 | 2026-12-23 | `2048e1d19` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#431; `servico-saude`: command-side 244 e query-side 115 testes |
 | E2 | 2026-12-23 | `0fdeec02c` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#442; `servico-alimentacao`: query-side 175 testes |
 | E3 | 2026-12-23 | `ad0e90ba5` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#457; `servico-identidade-familia`: command-side 184 e query-side 103 testes |
+| E4 | 2026-12-23 | `04e9ebdfb` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#468; anexos em `06-qualidade/auditorias-de-desenvolvimento/07-inicio/_local/` |
 
 ## 3. RNF verificados junto
 
@@ -113,3 +130,5 @@ Cenários removidos da história. A linha sai da tabela 1 e fica aqui com a últ
 ## 6. Desvios e observações
 
 Só as partes do `servico-saude` (`GetHomeHealthSummary`), do `servico-alimentacao` (`GetHomeNutritionSummary`) e do `servico-identidade-familia` (o recorde, nas preferências da conta). O painel no Android, no iPhone e no web ainda não foi construído, e as linhas dele ficam sem prova.
+
+No web, só as regras têm teste unitário, com a leitura das consultas; a tela do painel vem no PR seguinte, e as linhas dela (mockado, captura e E2E) ficam sem prova.
