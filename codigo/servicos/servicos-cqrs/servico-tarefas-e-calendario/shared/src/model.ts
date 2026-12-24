@@ -1,0 +1,135 @@
+import type { Weekday } from './dates.ts';
+
+// Documents of the tasks part of servico-tarefas-e-calendario (ADR-0086, ADR-0087). What is stored is the series and what
+// somebody did with an occurrence; the days in between are calculated on every read.
+
+export type TaskType = 'routine' | 'chore';
+export type DayPart = 'morning' | 'afternoon' | 'evening';
+export const DAY_PARTS: ReadonlyArray<DayPart> = ['morning', 'afternoon', 'evening'];
+
+interface ScheduledBase {
+  readonly mode: 'scheduled';
+  readonly interval: number;
+  readonly until?: string;
+  /** Only in a repetition with a time (TAR-P-19). */
+  readonly timeZone?: string;
+}
+
+export type ScheduledRecurrence =
+  | (ScheduledBase & { readonly frequency: 'daily' | 'yearly' })
+  | (ScheduledBase & { readonly frequency: 'weekly'; readonly weekdays: ReadonlyArray<Weekday> })
+  | (ScheduledBase & { readonly frequency: 'monthly'; readonly monthDay: number });
+
+export interface Delay {
+  readonly unit: 'day' | 'week' | 'month' | 'year';
+  readonly interval: number;
+}
+
+/** The next one exists only when this one is done or skipped (RN-TAR-CHORE-011); `null` creates it right away. */
+export interface AfterCompletion {
+  readonly mode: 'afterCompletion';
+  readonly delay: Delay | null;
+}
+
+export type Recurrence = ScheduledRecurrence | AfterCompletion;
+
+export type Assignment =
+  | { readonly kind: 'members'; readonly memberIds: ReadonlyArray<string> }
+  | { readonly kind: 'rotation'; readonly memberIds: ReadonlyArray<string> }
+  | { readonly kind: 'open' };
+
+/** The open occurrence of an after-completion chain: its position and date. */
+export interface ChainLink {
+  readonly n: number;
+  readonly date: string;
+}
+
+interface Doc {
+  readonly id: string;
+  readonly familyId: string;
+  /** Optimistic concurrency; also what the client waits for on its next read (ADR-0078). */
+  readonly version: number;
+}
+
+export interface TaskSeries extends Doc {
+  readonly kind: 'TASK';
+  readonly type: TaskType;
+  readonly title: string;
+  readonly icon: string | null;
+  readonly description: string | null;
+  readonly assignment: Assignment;
+  /** Start of a routine or of a repetition, or the only date of a chore; `null` in a chore without a date. */
+  readonly date: string | null;
+  /** UTC instant of the first occurrence. */
+  readonly time: string | null;
+  readonly dayParts: ReadonlyArray<DayPart>;
+  readonly recurrence: Recurrence | null;
+  /** The series was cut by "this and the next ones": no occurrence on or after this date. */
+  readonly endsBefore: string | null;
+  /** After completion only: the open occurrence of each slot (member, `open` or `rotation`). */
+  readonly chain: Readonly<Record<string, ChainLink>> | null;
+  readonly reminder: boolean;
+  readonly stars: number;
+  readonly durationMinutes: number | null;
+  /** A chore that does not repeat and has nothing left to do: out of the list the board reads every time. */
+  readonly finished: boolean;
+  readonly createdBy: string;
+  readonly createdAt: string;
+  readonly updatedBy: string;
+  readonly updatedAt: string;
+}
+
+export interface Completion {
+  /** Member the occurrence counts for. */
+  readonly countsFor: string;
+  readonly markedBy: string;
+  readonly completedAt: string;
+  /** Date the mark counts on (RN-TAR-QUADRO-011). */
+  readonly date: string;
+}
+
+/** What somebody did with one occurrence. The id is the occurrence key, so two marks of the same one always meet. */
+export interface TaskMark extends Doc {
+  readonly kind: 'MARK';
+  readonly seriesId: string;
+  readonly completion: Completion | null;
+  readonly skip: { readonly by: string; readonly on: string } | null;
+  /** Who took an open chore, only this time (RN-TAR-CHORE-013). */
+  readonly claimedBy: string | null;
+  /** Chain link this mark moved forward, to undo it. */
+  readonly previousLink: ChainLink | null;
+  readonly updatedBy: string;
+  readonly updatedAt: string;
+}
+
+/** The member finished everything of the day: the event goes out once (RN-TAR-QUADRO-018). Id: `<date>~<memberId>`. */
+export interface DayCompleted extends Doc {
+  readonly kind: 'DAYDONE';
+  readonly completedAt: string;
+}
+
+export interface DocMap {
+  readonly TASK: TaskSeries;
+  readonly MARK: TaskMark;
+  readonly DAYDONE: DayCompleted;
+}
+export type DocKind = keyof DocMap;
+export type AnyDoc = DocMap[DocKind];
+
+/** A member as this service knows it, from the identity events (ADR-0086, item 3). */
+export interface DirectoryMember {
+  readonly memberId: string;
+  readonly kind: 'adult' | 'dependent';
+  readonly role: 'admin' | 'member' | null;
+  readonly userId: string | null;
+  readonly status: 'active' | 'removed';
+  /** Date the member left the family: from then on the rotation goes on without them (RN-TAR-CHORE-015). */
+  readonly removedOn?: string;
+  readonly updatedAt: string;
+}
+
+/** Members in the order they joined, which is the order of the family. */
+export interface FamilyDirectory {
+  readonly familyId: string;
+  readonly members: ReadonlyArray<DirectoryMember>;
+}
