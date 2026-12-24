@@ -4,7 +4,7 @@ import { createConversationHandlers } from '../application/conversations.ts';
 import { createAttachmentUploadHandler } from '../application/create-attachment-upload.ts';
 import { getAssistantStartHandler } from '../application/get-assistant-start.ts';
 import type { Handlers } from '../application/handlers.ts';
-import { listMyActionsHandler } from '../application/list-my-actions.ts';
+import { listMyActionsHandler, type ListMyActions } from '../application/list-my-actions.ts';
 import { rateMessageHandler } from '../application/rate-message.ts';
 import { resolvePendingActionHandler } from '../application/resolve-pending-action.ts';
 import { sendMessageHandler, type Assistant } from '../application/send-message.ts';
@@ -71,10 +71,10 @@ const dynamoStores = async (config: Config): Promise<Stores> => {
   return { conversations: new DynamoConversationRepository(client, config.tableName, config.sharedTableName), usage: new DynamoUsageRepository(client, config.tableName), actions: new DynamoActionLog(client, config.tableName), settings: new DynamoUsageSettingsReader(client, config.tableName) };
 };
 
-const bedrockAssistant = async ({ model }: Config, services: ServiceClient): Promise<Assistant | undefined> => {
+const bedrockAssistant = async ({ model }: Config, services: ServiceClient, listMyActions: ListMyActions): Promise<Assistant | undefined> => {
   if (!model) return undefined;
   const { BedrockLanguageModel, createBedrockClient } = await import('../adapters/outbound/llm/bedrock-language-model.ts');
-  return { model: new BedrockLanguageModel(createBedrockClient(), model), prices: model.prices, tools: createToolCatalog(services) };
+  return { model: new BedrockLanguageModel(createBedrockClient(), model), prices: model.prices, tools: createToolCatalog(services, listMyActions) };
 };
 
 const s3Photos = async ({ photoBucket }: Config): Promise<PhotoStore | undefined> => {
@@ -91,12 +91,13 @@ export const createContainer = async (config: Config, overrides: Overrides = {})
       ? { conversations: overrides.conversations, usage: overrides.usage, actions: overrides.actions, settings: overrides.settings }
       : { ...(await dynamoStores(config)), ...overrides };
   const services = overrides.services ?? new ServiceClient(config.apiBaseUrl, fetch, async () => (await settings.read()).requestLimits.transientRetries);
-  const assistant = overrides.assistant ?? (await bedrockAssistant(config, services));
   const photos = overrides.photos ?? (await s3Photos(config));
   const clock = overrides.clock ?? systemClock;
   const commands = createCommandSender(services, clock);
   const family = new HttpMemberContextReader(services);
   const members = overrides.members ?? family;
+  const listMyActions = listMyActionsHandler({ members, dependents: overrides.dependents ?? family, actions, clock });
+  const assistant = overrides.assistant ?? (await bedrockAssistant(config, services, listMyActions));
   const availability =
     overrides.availability ?? createAvailabilityReader({ usage, clock, settings, hasModel: assistant !== undefined });
   return {
@@ -106,7 +107,7 @@ export const createContainer = async (config: Config, overrides: Overrides = {})
       getAssistantStart: getAssistantStartHandler({ members, availability, hasPhotos: photos !== undefined }),
       createAttachmentUpload: createAttachmentUploadHandler({ members, clock, newId: ulid, photos }),
       conversations: createConversationHandlers({ conversations, clock }),
-      listMyActions: listMyActionsHandler({ members, dependents: overrides.dependents ?? family, actions, clock }),
+      listMyActions,
       rateMessage: rateMessageHandler({ conversations, clock }),
       resolvePendingAction: resolvePendingActionHandler({ members, conversations, clock, actions, commands }),
       undoAction: undoActionHandler({ members, conversations, clock, actions, commands }),

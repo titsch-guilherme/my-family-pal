@@ -2,6 +2,7 @@ import { randomUUID } from 'node:crypto';
 import { Ajv2020, type ValidateFunction } from 'ajv/dist/2020.js';
 import addFormats from 'ajv-formats';
 import type { ServiceSlug } from '@mfp/contracts';
+import type { ListMyActions } from '../../../application/list-my-actions.ts';
 import { localDate } from '../../../domain/local-date.ts';
 import { notApplied } from '../../../domain/notices.ts';
 import { maySendPhotos } from '../../../domain/photo.ts';
@@ -13,6 +14,7 @@ import { CATALOG_VERSION, TOOL_DEFINITIONS } from './catalog.generated.ts';
 import { CONFIRMATIONS, leaveFamily } from './confirmations.ts';
 import { DEVICE_QUERIES, shareInviteButton } from './device-actions.ts';
 import { fitted, textOf } from './labels.ts';
+import { listMyAssistantActions } from './list-my-actions.ts';
 import { pickPhoto } from './pick-photo.ts';
 import { PROPOSALS } from './proposals.ts';
 import { isRefusal, outcomeOf, reading } from './reads.ts';
@@ -135,7 +137,7 @@ const direct = (definition: ToolDefinition, services: ServiceClient): Pick<Assis
           const undo = command.undo?.(made.result);
           const { meta, shown } = command.completed?.(made.result) ?? {};
           const card = resultCard(service, meta ? { ...command, result: { ...command.result, meta } } : command, made);
-          return { state: 'done', card, ...(undo ? { undo } : {}), ...(shown ? { shown } : {}), ...(outcome.notices ? { notices: outcome.notices } : {}) };
+          return { state: 'done', card, ...(command.data === undefined ? {} : { data: command.data }), ...(undo ? { undo } : {}), ...(shown ? { shown } : {}), ...(outcome.notices ? { notices: outcome.notices } : {}) };
         },
       };
     },
@@ -207,10 +209,11 @@ export const createCommandSender = (services: ServiceClient, clock: Clock): Comm
   },
 });
 
-export const createToolCatalog = (services: ServiceClient, definitions: readonly ToolDefinition[] = TOOL_DEFINITIONS): ToolCatalog => {
+export const createToolCatalog = (services: ServiceClient, listMyActions: ListMyActions, definitions: readonly ToolDefinition[] = TOOL_DEFINITIONS): ToolCatalog => {
   const all = definitions.map((definition) => ({ definition, tool: toolOf(definition, services) }));
-  const choice = checked(askToChoose(services));
-  const toolsFor = (can: (definition: ToolDefinition) => boolean) => [...all.filter(({ definition }) => can(definition)).map(({ tool }) => tool), choice];
+  /** Without a published contract of a service: for every role. */
+  const own = [checked(askToChoose(services)), checked(listMyAssistantActions(listMyActions))];
+  const toolsFor = (can: (definition: ToolDefinition) => boolean) => [...all.filter(({ definition }) => can(definition)).map(({ tool }) => tool), ...own];
   const byRole: Readonly<Record<ChatRole, readonly AssistantTool[]>> = {
     admin: toolsFor(() => true),
     member: toolsFor(({ adminsOnly }) => !adminsOnly),
