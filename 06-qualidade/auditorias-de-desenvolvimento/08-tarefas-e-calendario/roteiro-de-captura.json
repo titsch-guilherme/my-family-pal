@@ -2929,6 +2929,18 @@
         "rota": "tasks?state=membro",
         "tamanhos": [
           "compact"
+        ],
+        "passos": [
+          {
+            "esperar": "Guilherme (você)"
+          },
+          {
+            "clicar": {
+              "texto": "Marina",
+              "papel": "button",
+              "exato": true
+            }
+          }
         ]
       },
       "como_chegar": "Só o grupo de um membro"
@@ -2953,6 +2965,24 @@
         "rota": "tasks?state=parteEscondida",
         "tamanhos": [
           "compact"
+        ],
+        "passos": [
+          {
+            "esperar": "Guilherme (você)"
+          },
+          {
+            "clicar": {
+              "texto": "Marina",
+              "papel": "button",
+              "exato": true
+            }
+          },
+          {
+            "clicar": {
+              "texto": "Manhã",
+              "papel": "button"
+            }
+          }
         ]
       },
       "como_chegar": "Manhã escondida no grupo da Marina"
@@ -3004,6 +3034,17 @@
         "rota": "tasks?state=marcada",
         "tamanhos": [
           "compact"
+        ],
+        "passos": [
+          {
+            "esperar": "Guilherme (você)"
+          },
+          {
+            "marcar": "Marcar Treinar"
+          },
+          {
+            "topo": true
+          }
         ]
       },
       "como_chegar": "Marcar com um toque: “Treinar”"
@@ -3028,6 +3069,14 @@
         "rota": "tasks?state=livreFeita",
         "tamanhos": [
           "compact"
+        ],
+        "passos": [
+          {
+            "esperar": "Guilherme (você)"
+          },
+          {
+            "marcar": "Marcar Regar as plantas"
+          }
         ]
       },
       "como_chegar": "Livre marcada: conta para quem fez, e dá para trocar"
@@ -3052,6 +3101,20 @@
         "rota": "tasks?state=quemFez",
         "tamanhos": [
           "compact"
+        ],
+        "passos": [
+          {
+            "esperar": "Guilherme (você)"
+          },
+          {
+            "marcar": "Marcar Regar as plantas"
+          },
+          {
+            "clicar": {
+              "texto": "Trocar",
+              "exato": true
+            }
+          }
         ]
       },
       "como_chegar": "Trocar quem fez a tarefa livre"
@@ -3076,6 +3139,27 @@
         "rota": "tasks?state=pega",
         "tamanhos": [
           "compact"
+        ],
+        "passos": [
+          {
+            "esperar": "Guilherme (você)"
+          },
+          {
+            "clicar": {
+              "texto": "Regar as plantas",
+              "papel": "button",
+              "exato": true
+            }
+          },
+          {
+            "clicar": "Pegar para mim"
+          },
+          {
+            "pausa": 600
+          },
+          {
+            "topo": true
+          }
         ]
       },
       "como_chegar": "“Pegar para mim”: a livre passa para o grupo"
@@ -3100,6 +3184,27 @@
         "rota": "tasks?state=jaPega",
         "tamanhos": [
           "compact"
+        ],
+        "passos": [
+          {
+            "esperar": "Guilherme (você)"
+          },
+          {
+            "clicar": {
+              "texto": "Regar as plantas",
+              "papel": "button",
+              "exato": true
+            }
+          },
+          {
+            "clicar": "Pegar para mim"
+          },
+          {
+            "pausa": 600
+          },
+          {
+            "topo": true
+          }
         ]
       },
       "como_chegar": "Alguém pegou antes"
@@ -3124,6 +3229,20 @@
         "rota": "tasks?state=comemoracao",
         "tamanhos": [
           "compact"
+        ],
+        "passos": [
+          {
+            "esperar": "Guilherme (você)"
+          },
+          {
+            "marcar": "Marcar Fio dental"
+          },
+          {
+            "pausa": 2500
+          },
+          {
+            "topo": true
+          }
         ]
       },
       "como_chegar": "Tudo feito hoje: comemoração"
@@ -3148,7 +3267,22 @@
         "rota": "tasks?state=semMovimento",
         "tamanhos": [
           "compact"
-        ]
+        ],
+        "passos": [
+          {
+            "esperar": "Guilherme (você)"
+          },
+          {
+            "marcar": "Marcar Fio dental"
+          },
+          {
+            "pausa": 600
+          },
+          {
+            "topo": true
+          }
+        ],
+        "movimento_reduzido": true
       },
       "como_chegar": "Tudo feito hoje, com movimento reduzido"
     },
@@ -3170,7 +3304,7 @@
         "ios"
       ],
       "web": {
-        "rota": "tasks?state=amanha",
+        "rota": "tasks?date=2026-12-09",
         "tamanhos": [
           "compact"
         ]
@@ -3197,7 +3331,7 @@
         "ios"
       ],
       "web": {
-        "rota": "tasks?state=ontem",
+        "rota": "tasks?date=2026-12-07",
         "tamanhos": [
           "compact"
         ]
@@ -3245,7 +3379,7 @@
         "ios"
       ],
       "web": {
-        "rota": "tasks?state=semana",
+        "rota": "tasks?view=week",
         "tamanhos": [
           "compact",
           "medium",
@@ -3275,6 +3409,29 @@
         "rota": "tasks?state=filtro",
         "tamanhos": [
           "compact"
+        ],
+        "passos": [
+          {
+            "esperar": "Guilherme (você)"
+          },
+          {
+            "clicar": {
+              "texto": "Filtrar",
+              "exato": true
+            }
+          },
+          {
+            "clicar": {
+              "texto": "Concluídas",
+              "papel": "checkbox"
+            }
+          },
+          {
+            "clicar": {
+              "texto": "Puladas",
+              "papel": "checkbox"
+            }
+          }
         ]
       },
       "como_chegar": "Filtro"
@@ -3300,6 +3457,32 @@
         "rota": "tasks?state=filtrado",
         "tamanhos": [
           "compact"
+        ],
+        "passos": [
+          {
+            "esperar": "Guilherme (você)"
+          },
+          {
+            "clicar": {
+              "texto": "Filtrar",
+              "exato": true
+            }
+          },
+          {
+            "clicar": {
+              "texto": "Concluídas",
+              "papel": "checkbox"
+            }
+          },
+          {
+            "clicar": {
+              "texto": "Puladas",
+              "papel": "checkbox"
+            }
+          },
+          {
+            "clicar": "Mostrar tarefas"
+          }
         ]
       },
       "como_chegar": "Filtro ligado, com indicação"
@@ -3321,9 +3504,23 @@
         "ios"
       ],
       "web": {
-        "rota": "tasks?state=busca",
+        "rota": "tasks/search",
         "tamanhos": [
           "compact"
+        ],
+        "passos": [
+          {
+            "preencher": {
+              "campo": "Buscar",
+              "valor": "lavar"
+            }
+          },
+          {
+            "pausa": 700
+          },
+          {
+            "desfocar": true
+          }
         ]
       },
       "como_chegar": "Busca"
@@ -3345,9 +3542,23 @@
         "ios"
       ],
       "web": {
-        "rota": "tasks?state=buscaVazia",
+        "rota": "tasks/search",
         "tamanhos": [
           "compact"
+        ],
+        "passos": [
+          {
+            "preencher": {
+              "campo": "Buscar",
+              "valor": "Lavar o carro"
+            }
+          },
+          {
+            "pausa": 700
+          },
+          {
+            "desfocar": true
+          }
         ]
       },
       "como_chegar": "Busca sem resultado"
@@ -3371,10 +3582,25 @@
         "ios"
       ],
       "web": {
-        "rota": "tasks?state=acoes",
+        "rota": "tasks",
         "tamanhos": [
           "compact",
           "large"
+        ],
+        "passos": [
+          {
+            "esperar": "Guilherme (você)"
+          },
+          {
+            "clicar": {
+              "texto": "Levar o lixo",
+              "papel": "button",
+              "exato": true
+            }
+          },
+          {
+            "topo": true
+          }
         ]
       },
       "como_chegar": "Opções de uma tarefa que se repete"
@@ -3397,6 +3623,21 @@
         "rota": "tasks?state=acoesRotina",
         "tamanhos": [
           "compact"
+        ],
+        "passos": [
+          {
+            "esperar": "Guilherme (você)"
+          },
+          {
+            "clicar": {
+              "texto": "Treinar",
+              "papel": "button",
+              "exato": true
+            }
+          },
+          {
+            "topo": true
+          }
         ]
       },
       "como_chegar": "Opções de uma rotina, com histórico"
@@ -3421,6 +3662,21 @@
         "rota": "tasks?state=acoesUnica",
         "tamanhos": [
           "compact"
+        ],
+        "passos": [
+          {
+            "esperar": "Guilherme (você)"
+          },
+          {
+            "clicar": {
+              "texto": "Levar o carro à revisão",
+              "papel": "button",
+              "exato": true
+            }
+          },
+          {
+            "topo": true
+          }
         ]
       },
       "como_chegar": "Opções de uma tarefa que não se repete: sem “Pular”"
@@ -3445,6 +3701,21 @@
         "rota": "tasks?state=acoesLivre",
         "tamanhos": [
           "compact"
+        ],
+        "passos": [
+          {
+            "esperar": "Guilherme (você)"
+          },
+          {
+            "clicar": {
+              "texto": "Regar as plantas",
+              "papel": "button",
+              "exato": true
+            }
+          },
+          {
+            "topo": true
+          }
         ]
       },
       "como_chegar": "Opções de uma tarefa livre"
@@ -3469,6 +3740,34 @@
         "rota": "tasks?state=acoesPega",
         "tamanhos": [
           "compact"
+        ],
+        "passos": [
+          {
+            "esperar": "Guilherme (você)"
+          },
+          {
+            "clicar": {
+              "texto": "Regar as plantas",
+              "papel": "button",
+              "exato": true
+            }
+          },
+          {
+            "clicar": "Pegar para mim"
+          },
+          {
+            "pausa": 8000
+          },
+          {
+            "clicar": {
+              "texto": "Regar as plantas",
+              "papel": "button",
+              "exato": true
+            }
+          },
+          {
+            "topo": true
+          }
         ]
       },
       "como_chegar": "Opções da livre que você pegou: “Devolver” no lugar de “Pegar para mim”"
@@ -3493,6 +3792,34 @@
         "rota": "tasks?state=acoesPulada",
         "tamanhos": [
           "compact"
+        ],
+        "passos": [
+          {
+            "esperar": "Guilherme (você)"
+          },
+          {
+            "clicar": {
+              "texto": "Levar o lixo",
+              "papel": "button",
+              "exato": true
+            }
+          },
+          {
+            "clicar": "Pular desta vez"
+          },
+          {
+            "pausa": 8000
+          },
+          {
+            "clicar": {
+              "texto": "Levar o lixo",
+              "papel": "button",
+              "exato": true
+            }
+          },
+          {
+            "topo": true
+          }
         ]
       },
       "como_chegar": "Opções de uma pulada: “Desfazer pulo” no lugar de “Pular desta vez”"
@@ -3518,6 +3845,21 @@
         "rota": "tasks?state=acoesDia",
         "tamanhos": [
           "compact"
+        ],
+        "passos": [
+          {
+            "esperar": "Guilherme (você)"
+          },
+          {
+            "clicar": {
+              "texto": "Café",
+              "papel": "button",
+              "exato": true
+            }
+          },
+          {
+            "topo": true
+          }
         ]
       },
       "como_chegar": "Opções de uma tarefa feita: por quem conta e quem marcou"
@@ -3542,6 +3884,27 @@
         "rota": "tasks?state=pulada",
         "tamanhos": [
           "compact"
+        ],
+        "passos": [
+          {
+            "esperar": "Guilherme (você)"
+          },
+          {
+            "clicar": {
+              "texto": "Levar o lixo",
+              "papel": "button",
+              "exato": true
+            }
+          },
+          {
+            "clicar": "Pular desta vez"
+          },
+          {
+            "pausa": 600
+          },
+          {
+            "topo": true
+          }
         ]
       },
       "como_chegar": "Pulada desta vez, com desfazer"
@@ -3563,9 +3926,30 @@
         "ios"
       ],
       "web": {
-        "rota": "tasks?state=excluir",
+        "rota": "tasks",
         "tamanhos": [
           "compact"
+        ],
+        "passos": [
+          {
+            "esperar": "Guilherme (você)"
+          },
+          {
+            "clicar": {
+              "texto": "Levar o lixo",
+              "papel": "button",
+              "exato": true
+            }
+          },
+          {
+            "clicar": {
+              "texto": "Excluir",
+              "exato": true
+            }
+          },
+          {
+            "topo": true
+          }
         ]
       },
       "como_chegar": "Excluir: alcance"
@@ -3590,6 +3974,30 @@
         "rota": "tasks?state=excluirTudo",
         "tamanhos": [
           "compact"
+        ],
+        "passos": [
+          {
+            "esperar": "Guilherme (você)"
+          },
+          {
+            "clicar": {
+              "texto": "Levar o lixo",
+              "papel": "button",
+              "exato": true
+            }
+          },
+          {
+            "clicar": {
+              "texto": "Excluir",
+              "exato": true
+            }
+          },
+          {
+            "clicar": "Excluir tudo"
+          },
+          {
+            "topo": true
+          }
         ]
       },
       "como_chegar": "Excluir tudo: diz o que será perdido"
@@ -3614,6 +4022,33 @@
         "rota": "tasks?state=excluida",
         "tamanhos": [
           "compact"
+        ],
+        "passos": [
+          {
+            "esperar": "Guilherme (você)"
+          },
+          {
+            "clicar": {
+              "texto": "Levar o lixo",
+              "papel": "button",
+              "exato": true
+            }
+          },
+          {
+            "clicar": {
+              "texto": "Excluir",
+              "exato": true
+            }
+          },
+          {
+            "clicar": "Esta e as próximas"
+          },
+          {
+            "pausa": 900
+          },
+          {
+            "topo": true
+          }
         ]
       },
       "como_chegar": "Excluída a partir de hoje"
@@ -3636,6 +4071,17 @@
         "rota": "tasks?state=adicionar",
         "tamanhos": [
           "compact"
+        ],
+        "passos": [
+          {
+            "esperar": "Guilherme (você)"
+          },
+          {
+            "clicar": {
+              "texto": "Adicionar tarefa",
+              "exato": true
+            }
+          }
         ]
       },
       "como_chegar": "Adicionar: rotina, tarefa doméstica ou da caixa"
@@ -3658,6 +4104,17 @@
         "rota": "tasks?state=menu",
         "tamanhos": [
           "compact"
+        ],
+        "passos": [
+          {
+            "esperar": "Guilherme (você)"
+          },
+          {
+            "clicar": {
+              "texto": "Mais opções",
+              "exato": true
+            }
+          }
         ]
       },
       "como_chegar": "Mais opções: estrelas, recompensas, caixa e lembretes"
@@ -3701,7 +4158,7 @@
         "ios"
       ],
       "web": {
-        "rota": "tasks?state=naoExiste",
+        "rota": "tasks?task=s-antiga:2026-12-08:guilherme",
         "tamanhos": [
           "compact"
         ]
@@ -3726,6 +4183,14 @@
         "rota": "tasks?state=semConexao",
         "tamanhos": [
           "compact"
+        ],
+        "passos": [
+          {
+            "esperar": "Guilherme (você)"
+          },
+          {
+            "offline": true
+          }
         ]
       },
       "como_chegar": "Sem conexão: último quadro carregado"
@@ -3750,6 +4215,20 @@
         "rota": "tasks?state=marcarSemConexao",
         "tamanhos": [
           "compact"
+        ],
+        "passos": [
+          {
+            "esperar": "Guilherme (você)"
+          },
+          {
+            "offline": true
+          },
+          {
+            "tocar": "Marcar Treinar"
+          },
+          {
+            "topo": true
+          }
         ]
       },
       "como_chegar": "Marcar sem conexão: nada muda"
@@ -3820,9 +4299,21 @@
         "ios"
       ],
       "web": {
-        "rota": "tasks?state=dependenteAcoes",
+        "rota": "tasks?state=dependente",
         "tamanhos": [
           "compact"
+        ],
+        "passos": [
+          {
+            "esperar": "Theo (você)"
+          },
+          {
+            "clicar": {
+              "texto": "Regar as plantas",
+              "papel": "button",
+              "exato": true
+            }
+          }
         ]
       },
       "como_chegar": "Opções do Theo: sem criar, editar, pular nem excluir"
