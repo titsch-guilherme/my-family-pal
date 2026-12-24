@@ -2,7 +2,7 @@
 // RN-INI-PAINEL-011), the member's preferences (ADR-0070) and the device clock (RN-INI-RESUMO-001, -003).
 
 import { getMemberPreferences, subscribeMemberPreferences } from '@mfp/web-navigation';
-import { useQuery, type UseQueryResult } from '@tanstack/react-query';
+import { useQuery, useQueryClient, type UseQueryResult } from '@tanstack/react-query';
 import { useEffect, useMemo, useState, useSyncExternalStore } from 'react';
 import { addDays, weekStartOf } from '../../../domain/calendar.ts';
 import { msUntilNextGreeting } from '../../../domain/greeting.ts';
@@ -48,7 +48,8 @@ const ON_OPEN = { retry: false, staleTime: 0, refetchOnMount: 'always' } as cons
 /**
  * Waits between reads of a context that has no family. The Home opens right after the family is created, when the context
  * may still say "no family" for a moment (the projection catching up with CMD-CreateFamily): without reading it again,
- * the Home would stay empty until a reload (DIV-1373, as DIV-186).
+ * the Home would stay empty until a reload (DIV-1373, as DIV-186). Each opening of the Home starts from the first wait,
+ * and a read that fails counts too, so a service that is down is not called every 400 ms.
  */
 const NO_FAMILY_WAITS_MS: readonly number[] = [400, 800, 1_600, 3_200];
 const NO_FAMILY_LAST_WAIT_MS = 30_000;
@@ -64,10 +65,14 @@ export function useHomeData(now: Date, launchedHere: HomeLaunched) {
   const gateway = useHomeGateway();
   const prefs = usePreferences();
 
+  const contextKey = [KEY, 'context'];
+  const client = useQueryClient();
+  const readsOf = (state?: { readonly dataUpdateCount: number; readonly errorUpdateCount: number }) => (state ? state.dataUpdateCount + state.errorUpdateCount : 0);
+  const [readsBefore] = useState(() => readsOf(client.getQueryState(contextKey)));
   const context = useQuery({
-    queryKey: [KEY, 'context'], ...ON_OPEN,
+    queryKey: contextKey, ...ON_OPEN,
     queryFn: ({ signal }) => gateway.myContext({ signal }),
-    refetchInterval: ({ state }) => (state.data && !state.data.family ? (NO_FAMILY_WAITS_MS[state.dataUpdateCount - 1] ?? NO_FAMILY_LAST_WAIT_MS) : false),
+    refetchInterval: ({ state }) => (state.data && !state.data.family ? (NO_FAMILY_WAITS_MS[readsOf(state) - readsBefore - 1] ?? NO_FAMILY_LAST_WAIT_MS) : false),
   });
   const family = context.data?.family ?? null;
   const familyId = family?.familyId;
