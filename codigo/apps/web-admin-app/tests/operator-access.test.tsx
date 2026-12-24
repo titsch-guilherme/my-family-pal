@@ -72,6 +72,15 @@ describe('sign-in', () => {
     expect(url.searchParams.has('code_challenge')).toBe(true);
   });
 
+  it('[RF-BKO-ACESSO-002] C02 Desistir no meio: who gives up can only create the passkey or sign out, and starts again there', async () => {
+    const noPasskey = () => operator(['support'], { factors: { passkeys: 0, totp: true } });
+    const { session } = await open('/', noPasskey);
+    await userEvent.click(await screen.findByRole('button', { name: 'Sair' }));
+    expect(await screen.findByRole('heading', { name: 'Entrar' })).toBeDefined();
+    await act(() => session.signIn());
+    expect(await screen.findByRole('heading', { name: 'Crie sua passkey' })).toBeDefined();
+  });
+
   it('[RF-BKO-ACESSO-001] C03 Sem passkey no aparelho: the authenticator code opens the same managed login', async () => {
     const { session, page } = operatorsPool();
     await open('/', () => operator(['support']), session);
