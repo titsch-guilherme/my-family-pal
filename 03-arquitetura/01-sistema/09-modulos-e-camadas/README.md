@@ -3,7 +3,7 @@ id: ARQ-MODULOS
 status: proposto
 deriva_de: [98-prompt/2026-12-07-003-apps-arch.md, ADR-0031, ADR-0032, ADR-0033, ADR-0034, ADR-0030, 01-requisitos-funcionais, 03-arquitetura/01-sistema/03-cqrs-e-eventos]
 afeta: [app-android, app-ios, web-app, web-admin-app, landing-page, servicos-cqrs, api-agente, codigo]
-atualizado: 2026-12-23
+atualizado: 2026-12-24
 ---
 
 # Módulos e camadas
@@ -47,6 +47,8 @@ Back-end: o equivalente técnico é o `@mfp/service-kit` (`codigo/pacotes/servic
 | `menu` | Cardápio semanal | `:feature:menu` | `MFPFeatureMenu` | `modules/menu` (`@mfp/web-app-menu`) |
 | `workouts` | Exercícios / treinos | `:feature:workouts` | `MFPFeatureWorkouts` | `modules/workouts` (`@mfp/web-app-workouts`) |
 | `goals` | Objetivos e progresso | `:feature:goals` | `MFPFeatureGoals` | `modules/goals` (`@mfp/web-app-goals`) |
+| `tasks` | Tarefas: quadro, rotinas, tarefas domésticas, caixa, hábitos, cronômetro, estrelas e recompensas | `:feature:tasks` (a fazer) | `MFPFeatureTasks` (a fazer) | `modules/tasks` (`@mfp/web-app-tasks`) (a fazer) |
+| `calendar` | Calendário da família, agendas conectadas e lembretes | `:feature:calendar` (a fazer) | `MFPFeatureCalendar` (a fazer) | `modules/calendar` (`@mfp/web-app-calendar`) (a fazer) |
 | `assistant` | Assistente (chat, confirmações) | `:feature:assistant` | `MFPFeatureAssistant` | `modules/assistant` (`@mfp/web-app-assistant`) |
 
 Composição: `:app` (Android), target do app (iOS) e shell `@mfp/web-app-shell` (`codigo/apps/web-app/shell`). Só eles conhecem todos os módulos.
@@ -129,6 +131,8 @@ Por que testes Vitest e não ESLint/dependency-cruiser nos projetos JS/TS: o Typ
 | `menu` | [`cardapio-semanal`](../../../01-requisitos-funcionais/02-alimentacao/capacidades/cardapio-semanal/README.md) (`RF-ALI-CARDAPIO-*`) | `servico-alimentacao` | `/api/nutrition` | A publicar |
 | `workouts` | [`treinos`](../../../01-requisitos-funcionais/03-saude-e-exercicios/capacidades/treinos/README.md) (`RF-SAU-TREINO-*`) | `servico-saude` | `/api/health` | A publicar |
 | `goals` | [`objetivos`](../../../01-requisitos-funcionais/03-saude-e-exercicios/capacidades/objetivos/README.md) (`RF-SAU-OBJETIVO-*`), [`progresso`](../../../01-requisitos-funcionais/03-saude-e-exercicios/capacidades/progresso/README.md) (`RF-SAU-PROGRESSO-*`) | `servico-saude` | `/api/health` | A publicar |
+| `tasks` | [`quadro-de-tarefas`](../../../01-requisitos-funcionais/08-tarefas-e-calendario/capacidades/quadro-de-tarefas/README.md) (`RF-TAR-QUADRO-*`), [`rotinas`](../../../01-requisitos-funcionais/08-tarefas-e-calendario/capacidades/rotinas/README.md) (`RF-TAR-ROTINA-*`), [`tarefas-domesticas`](../../../01-requisitos-funcionais/08-tarefas-e-calendario/capacidades/tarefas-domesticas/README.md) (`RF-TAR-CHORE-*`), [`caixa-de-tarefas`](../../../01-requisitos-funcionais/08-tarefas-e-calendario/capacidades/caixa-de-tarefas/README.md) (`RF-TAR-MODELO-*`), [`habitos-e-cronometro`](../../../01-requisitos-funcionais/08-tarefas-e-calendario/capacidades/habitos-e-cronometro/README.md) (`RF-TAR-HABITO-*`), [`estrelas-e-recompensas`](../../../01-requisitos-funcionais/08-tarefas-e-calendario/capacidades/estrelas-e-recompensas/README.md) (`RF-TAR-ESTRELA-*`) | `servico-tarefas-e-calendario` | `/api/planner` | `CMD-CreateChore`, `CMD-CompleteTaskOccurrence`, `QRY-GetTaskBoard` |
+| `calendar` | [`calendario-da-familia`](../../../01-requisitos-funcionais/08-tarefas-e-calendario/capacidades/calendario-da-familia/README.md) (`RF-TAR-CALENDARIO-*`), [`agendas-externas`](../../../01-requisitos-funcionais/08-tarefas-e-calendario/capacidades/agendas-externas/README.md) (`RF-TAR-AGENDA-*`), [`lembretes`](../../../01-requisitos-funcionais/08-tarefas-e-calendario/capacidades/lembretes/README.md) (`RF-TAR-LEMBRETE-*`) | `servico-tarefas-e-calendario`; `servico-notificacoes` nos lembretes | `/api/planner`, `/api/notifications` | `CMD-CreateEvent`, `QRY-ListCalendarEntries`, `QRY-GetReminderPreferences` |
 | `assistant` | [`conversacao`](../../../01-requisitos-funcionais/04-assistente-ia/capacidades/conversacao/README.md), [`confirmacoes-e-limites`](../../../01-requisitos-funcionais/04-assistente-ia/capacidades/confirmacoes-e-limites/README.md), [`catalogo-de-ferramentas`](../../../01-requisitos-funcionais/04-assistente-ia/capacidades/catalogo-de-ferramentas/README.md) (`RF-IA-*`) | `api-agente` | `/agent` | Contrato do agente (`02-por-componente/api-agente`); `QRY-ListMyAssistantActions` em `/api/family` |
 | `operator-access` (admin) | [`acesso-de-operadores`](../../../01-requisitos-funcionais/05-backoffice/capacidades/acesso-de-operadores/README.md) (`RF-BKO-ACESSO-*`) | Cognito do backoffice (ADR-0060) e API de gestão | `admin.my-family-pal.com/api` | A publicar (API de gestão, ADR-0061) |
 | `users-families` (admin) | [`visao-do-usuario-e-da-familia`](../../../01-requisitos-funcionais/05-backoffice/capacidades/visao-do-usuario-e-da-familia/README.md) (`RF-BKO-VISAO-*`), [`acoes-de-familia`](../../../01-requisitos-funcionais/05-backoffice/capacidades/acoes-de-familia/README.md) (`RF-BKO-ACAO-*`), [`api-de-gestao`](../../../01-requisitos-funcionais/05-backoffice/capacidades/api-de-gestao/README.md) (`RF-BKO-API-*`) | `servico-identidade-familia`, `servico-alimentacao`, `servico-saude` (espelho administrativo) | `admin.my-family-pal.com/api` | A publicar (API de gestão, ADR-0061) |

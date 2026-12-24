@@ -35,8 +35,8 @@ _Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numer
 
 ## 2. Onde implementar
 
-- **Módulo:** `:feature:tarefas-domesticas` em `codigo/apps/app-android/feature/tarefas-domesticas/` (a criar pela receita de 09-modulos-e-camadas §6).
-- **Camadas:** `src/main/kotlin/com/myfamilypal/feature/tarefas-domesticas/{domain,application,adapters/outbound,adapters/inbound,di}`. `domain` com entidades e portas; `application` com um caso de uso por intenção; `adapters/outbound` com o cliente HTTP do contrato e um fake; `adapters/inbound` com estado de tela (UDF) e a tela; `di` com a composição.
+- **Módulo:** `:feature:tasks` em `codigo/apps/app-android/feature/tasks/` (a criar pela receita de 09-modulos-e-camadas §6).
+- **Camadas:** `src/main/kotlin/com/myfamilypal/feature/tasks/{domain,application,adapters/outbound,adapters/inbound,di}`. `domain` com entidades e portas; `application` com um caso de uso por intenção; `adapters/outbound` com o cliente HTTP do contrato e um fake; `adapters/inbound` com estado de tela (UDF) e a tela; `di` com a composição.
 - **Regras de arquitetura:** [09-modulos-e-camadas §3.3](../../../../03-arquitetura/01-sistema/09-modulos-e-camadas/README.md#33-regras-obrigatórias-e-verificáveis) (R1 a R7). Navegação para outro domínio só por `core:navigation`.
 - **Arquitetura do componente:** [03-arquitetura/02-por-componente/app-android](../../../../03-arquitetura/02-por-componente/app-android/README.md) · ficha [04-componentes/app-android](../../../../04-componentes/app-android/README.md).
 
@@ -270,10 +270,10 @@ Fonte: [regras de negócio da capacidade](../../../../01-requisitos-funcionais/0
 
 | Critério | Sugestão | Camada (casos de teste do RF) | Teste esperado |
 |---|---|---|---|
-| C01 Passou do dia | cobre | Mockado, E2E | `codigo/apps/app-android/feature/tarefas-domesticas/src/test/kotlin/com/myfamilypal/feature/tarefas-domesticas/RfTarChore002Test.kt` |
-| C02 Fazer depois | provável N/A | Mockado, E2E | `codigo/apps/app-android/feature/tarefas-domesticas/src/test/kotlin/com/myfamilypal/feature/tarefas-domesticas/RfTarChore002Test.kt` |
-| C03 Aparência de pendência | provável N/A | Mockado, Screenshot | `codigo/apps/app-android/feature/tarefas-domesticas/src/test/kotlin/com/myfamilypal/feature/tarefas-domesticas/RfTarChore002Test.kt` |
-| C04 Sem insistência | provável N/A | — (sem caso neste componente: `N/A — motivo` no registro) | `codigo/apps/app-android/feature/tarefas-domesticas/src/test/kotlin/com/myfamilypal/feature/tarefas-domesticas/RfTarChore002Test.kt` |
+| C01 Passou do dia | cobre | Mockado, E2E | `codigo/apps/app-android/feature/tasks/src/test/kotlin/com/myfamilypal/feature/tasks/RfTarChore002Test.kt` |
+| C02 Fazer depois | provável N/A | Mockado, E2E | `codigo/apps/app-android/feature/tasks/src/test/kotlin/com/myfamilypal/feature/tasks/RfTarChore002Test.kt` |
+| C03 Aparência de pendência | provável N/A | Mockado, Screenshot | `codigo/apps/app-android/feature/tasks/src/test/kotlin/com/myfamilypal/feature/tasks/RfTarChore002Test.kt` |
+| C04 Sem insistência | provável N/A | — (sem caso neste componente: `N/A — motivo` no registro) | `codigo/apps/app-android/feature/tasks/src/test/kotlin/com/myfamilypal/feature/tasks/RfTarChore002Test.kt` |
 
 "Sugestão" é um palpite pelo texto do cenário: confirme. O que este componente não cobrir vira `N/A — motivo` na linha dele no registro. Cada teste se chama `[RF-TAR-CHORE-002] <título do cenário>`, para `grep -r RF-TAR-CHORE-002 codigo/` achar todos.
 

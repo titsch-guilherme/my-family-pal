@@ -34,8 +34,8 @@ _Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numer
 
 ## 2. Onde implementar
 
-- **Módulo:** `MFPFeatureHabitos-e-cronometro` em `codigo/apps/app-ios/Packages/Features/Habitos-e-cronometro/` (a criar pela receita de 09-modulos-e-camadas §6).
-- **Camadas:** `Sources/MFPFeatureHabitos-e-cronometro/{Domain,Application,Adapters/Outbound,Adapters/Inbound,DI}`. `domain` com entidades e portas; `application` com um caso de uso por intenção; `adapters/outbound` com o cliente HTTP do contrato e um fake; `adapters/inbound` com estado de tela (UDF) e a tela; `di` com a composição.
+- **Módulo:** `MFPFeatureTasks` em `codigo/apps/app-ios/Packages/Features/Tasks/` (a criar pela receita de 09-modulos-e-camadas §6).
+- **Camadas:** `Sources/MFPFeatureTasks/{Domain,Application,Adapters/Outbound,Adapters/Inbound,DI}`. `domain` com entidades e portas; `application` com um caso de uso por intenção; `adapters/outbound` com o cliente HTTP do contrato e um fake; `adapters/inbound` com estado de tela (UDF) e a tela; `di` com a composição.
 - **Regras de arquitetura:** [09-modulos-e-camadas §3.3](../../../../03-arquitetura/01-sistema/09-modulos-e-camadas/README.md#33-regras-obrigatórias-e-verificáveis) (R1 a R7). Navegação para outro domínio só por `core:navigation`.
 - **Arquitetura do componente:** [03-arquitetura/02-por-componente/app-ios](../../../../03-arquitetura/02-por-componente/app-ios/README.md) · ficha [04-componentes/app-ios](../../../../04-componentes/app-ios/README.md).
 
@@ -243,12 +243,12 @@ Fonte: [regras de negócio da capacidade](../../../../01-requisitos-funcionais/0
 
 | Critério | Sugestão | Camada (casos de teste do RF) | Teste esperado |
 |---|---|---|---|
-| C01 Contagem até o fim | provável N/A | Unitário, Mockado, E2E | `codigo/apps/app-ios/Packages/Features/Habitos-e-cronometro/Tests/MFPFeatureHabitos-e-cronometroTests/RfTarHabito004Tests.swift` |
-| C02 Pausar e retomar | provável N/A | Unitário, Mockado | `codigo/apps/app-ios/Packages/Features/Habitos-e-cronometro/Tests/MFPFeatureHabitos-e-cronometroTests/RfTarHabito004Tests.swift` |
-| C03 App em segundo plano | provável N/A | Unitário, Mockado | `codigo/apps/app-ios/Packages/Features/Habitos-e-cronometro/Tests/MFPFeatureHabitos-e-cronometroTests/RfTarHabito004Tests.swift` |
-| C04 Terminar antes | provável N/A | Unitário, Mockado | `codigo/apps/app-ios/Packages/Features/Habitos-e-cronometro/Tests/MFPFeatureHabitos-e-cronometroTests/RfTarHabito004Tests.swift` |
-| C05 Fim sem marcar | cobre | Unitário, Mockado | `codigo/apps/app-ios/Packages/Features/Habitos-e-cronometro/Tests/MFPFeatureHabitos-e-cronometroTests/RfTarHabito004Tests.swift` |
-| C06 Movimento reduzido e leitor de tela | cobre | Mockado, Screenshot | `codigo/apps/app-ios/Packages/Features/Habitos-e-cronometro/Tests/MFPFeatureHabitos-e-cronometroTests/RfTarHabito004Tests.swift` |
+| C01 Contagem até o fim | provável N/A | Unitário, Mockado, E2E | `codigo/apps/app-ios/Packages/Features/Tasks/Tests/MFPFeatureTasksTests/RfTarHabito004Tests.swift` |
+| C02 Pausar e retomar | provável N/A | Unitário, Mockado | `codigo/apps/app-ios/Packages/Features/Tasks/Tests/MFPFeatureTasksTests/RfTarHabito004Tests.swift` |
+| C03 App em segundo plano | provável N/A | Unitário, Mockado | `codigo/apps/app-ios/Packages/Features/Tasks/Tests/MFPFeatureTasksTests/RfTarHabito004Tests.swift` |
+| C04 Terminar antes | provável N/A | Unitário, Mockado | `codigo/apps/app-ios/Packages/Features/Tasks/Tests/MFPFeatureTasksTests/RfTarHabito004Tests.swift` |
+| C05 Fim sem marcar | cobre | Unitário, Mockado | `codigo/apps/app-ios/Packages/Features/Tasks/Tests/MFPFeatureTasksTests/RfTarHabito004Tests.swift` |
+| C06 Movimento reduzido e leitor de tela | cobre | Mockado, Screenshot | `codigo/apps/app-ios/Packages/Features/Tasks/Tests/MFPFeatureTasksTests/RfTarHabito004Tests.swift` |
 
 "Sugestão" é um palpite pelo texto do cenário: confirme. O que este componente não cobrir vira `N/A — motivo` na linha dele no registro. Cada teste se chama `[RF-TAR-HABITO-004] <título do cenário>`, para `grep -r RF-TAR-HABITO-004 codigo/` achar todos.
 

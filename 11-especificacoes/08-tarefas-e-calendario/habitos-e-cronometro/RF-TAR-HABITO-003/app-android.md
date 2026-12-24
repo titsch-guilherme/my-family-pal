@@ -34,8 +34,8 @@ _Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numer
 
 ## 2. Onde implementar
 
-- **Módulo:** `:feature:habitos-e-cronometro` em `codigo/apps/app-android/feature/habitos-e-cronometro/` (a criar pela receita de 09-modulos-e-camadas §6).
-- **Camadas:** `src/main/kotlin/com/myfamilypal/feature/habitos-e-cronometro/{domain,application,adapters/outbound,adapters/inbound,di}`. `domain` com entidades e portas; `application` com um caso de uso por intenção; `adapters/outbound` com o cliente HTTP do contrato e um fake; `adapters/inbound` com estado de tela (UDF) e a tela; `di` com a composição.
+- **Módulo:** `:feature:tasks` em `codigo/apps/app-android/feature/tasks/` (a criar pela receita de 09-modulos-e-camadas §6).
+- **Camadas:** `src/main/kotlin/com/myfamilypal/feature/tasks/{domain,application,adapters/outbound,adapters/inbound,di}`. `domain` com entidades e portas; `application` com um caso de uso por intenção; `adapters/outbound` com o cliente HTTP do contrato e um fake; `adapters/inbound` com estado de tela (UDF) e a tela; `di` com a composição.
 - **Regras de arquitetura:** [09-modulos-e-camadas §3.3](../../../../03-arquitetura/01-sistema/09-modulos-e-camadas/README.md#33-regras-obrigatórias-e-verificáveis) (R1 a R7). Navegação para outro domínio só por `core:navigation`.
 - **Arquitetura do componente:** [03-arquitetura/02-por-componente/app-android](../../../../03-arquitetura/02-por-componente/app-android/README.md) · ficha [04-componentes/app-android](../../../../04-componentes/app-android/README.md).
 
@@ -382,9 +382,9 @@ Fonte: [regras de negócio da capacidade](../../../../01-requisitos-funcionais/0
 
 | Critério | Sugestão | Camada (casos de teste do RF) | Teste esperado |
 |---|---|---|---|
-| C01 Com duração | cobre | Mockado | `codigo/apps/app-android/feature/habitos-e-cronometro/src/test/kotlin/com/myfamilypal/feature/habitos-e-cronometro/RfTarHabito003Test.kt` |
-| C02 Sem duração | cobre | Mockado | `codigo/apps/app-android/feature/habitos-e-cronometro/src/test/kotlin/com/myfamilypal/feature/habitos-e-cronometro/RfTarHabito003Test.kt` |
-| C03 Fora do limite | provável N/A | — (sem caso neste componente: `N/A — motivo` no registro) | `codigo/apps/app-android/feature/habitos-e-cronometro/src/test/kotlin/com/myfamilypal/feature/habitos-e-cronometro/RfTarHabito003Test.kt` |
+| C01 Com duração | cobre | Mockado | `codigo/apps/app-android/feature/tasks/src/test/kotlin/com/myfamilypal/feature/tasks/RfTarHabito003Test.kt` |
+| C02 Sem duração | cobre | Mockado | `codigo/apps/app-android/feature/tasks/src/test/kotlin/com/myfamilypal/feature/tasks/RfTarHabito003Test.kt` |
+| C03 Fora do limite | provável N/A | — (sem caso neste componente: `N/A — motivo` no registro) | `codigo/apps/app-android/feature/tasks/src/test/kotlin/com/myfamilypal/feature/tasks/RfTarHabito003Test.kt` |
 
 "Sugestão" é um palpite pelo texto do cenário: confirme. O que este componente não cobrir vira `N/A — motivo` na linha dele no registro. Cada teste se chama `[RF-TAR-HABITO-003] <título do cenário>`, para `grep -r RF-TAR-HABITO-003 codigo/` achar todos.
 

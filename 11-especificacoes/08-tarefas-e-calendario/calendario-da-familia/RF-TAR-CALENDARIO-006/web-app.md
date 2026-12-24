@@ -35,7 +35,7 @@ _Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numer
 
 ## 2. Onde implementar
 
-- **Módulo:** `@mfp/web-app-calendario-da-familia` (remote) em `codigo/apps/web-app/modules/calendario-da-familia/` (a criar pela receita de 09-modulos-e-camadas §6).
+- **Módulo:** `@mfp/web-app-calendar` (remote) em `codigo/apps/web-app/modules/calendar/` (já existe na fundação).
 - **Camadas:** `src/{domain,application,adapters/outbound,adapters/inbound,di}`. `domain` com entidades e portas; `application` com um caso de uso por intenção; `adapters/outbound` com o cliente HTTP do contrato e um fake; `adapters/inbound` com estado de tela (UDF) e a tela; `di` com a composição.
 - **Regras de arquitetura:** [09-modulos-e-camadas §3.3](../../../../03-arquitetura/01-sistema/09-modulos-e-camadas/README.md#33-regras-obrigatórias-e-verificáveis) (R1 a R7). Navegação para outro domínio só por `core:navigation`.
 - **Arquitetura do componente:** [03-arquitetura/02-por-componente/web-app](../../../../03-arquitetura/02-por-componente/web-app/README.md) · ficha [04-componentes/web-app](../../../../04-componentes/web-app/README.md).
@@ -297,10 +297,10 @@ Fonte: [regras de negócio da capacidade](../../../../01-requisitos-funcionais/0
 
 | Critério | Sugestão | Camada (casos de teste do RF) | Teste esperado |
 |---|---|---|---|
-| C01 Camadas desligadas no começo | cobre | Screenshot, E2E | `codigo/apps/web-app/modules/calendario-da-familia/tests/rf-tar-calendario-006.test.tsx` |
-| C02 Ligar tarefas domésticas | cobre | Mockado, E2E | `codigo/apps/web-app/modules/calendario-da-familia/tests/rf-tar-calendario-006.test.tsx` |
-| C03 Só o que a pessoa já pode ver | cobre | Mockado | `codigo/apps/web-app/modules/calendario-da-familia/tests/rf-tar-calendario-006.test.tsx` |
-| C04 Um módulo falhou | cobre | Unitário, Mockado | `codigo/apps/web-app/modules/calendario-da-familia/tests/rf-tar-calendario-006.test.tsx` |
+| C01 Camadas desligadas no começo | cobre | Screenshot, E2E | `codigo/apps/web-app/modules/calendar/tests/rf-tar-calendario-006.test.tsx` |
+| C02 Ligar tarefas domésticas | cobre | Mockado, E2E | `codigo/apps/web-app/modules/calendar/tests/rf-tar-calendario-006.test.tsx` |
+| C03 Só o que a pessoa já pode ver | cobre | Mockado | `codigo/apps/web-app/modules/calendar/tests/rf-tar-calendario-006.test.tsx` |
+| C04 Um módulo falhou | cobre | Unitário, Mockado | `codigo/apps/web-app/modules/calendar/tests/rf-tar-calendario-006.test.tsx` |
 
 "Sugestão" é um palpite pelo texto do cenário: confirme. O que este componente não cobrir vira `N/A — motivo` na linha dele no registro. Cada teste se chama `[RF-TAR-CALENDARIO-006] <título do cenário>`, para `grep -r RF-TAR-CALENDARIO-006 codigo/` achar todos.
 

@@ -34,8 +34,8 @@ _Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numer
 
 ## 2. Onde implementar
 
-- **Módulo:** `:feature:estrelas-e-recompensas` em `codigo/apps/app-android/feature/estrelas-e-recompensas/` (a criar pela receita de 09-modulos-e-camadas §6).
-- **Camadas:** `src/main/kotlin/com/myfamilypal/feature/estrelas-e-recompensas/{domain,application,adapters/outbound,adapters/inbound,di}`. `domain` com entidades e portas; `application` com um caso de uso por intenção; `adapters/outbound` com o cliente HTTP do contrato e um fake; `adapters/inbound` com estado de tela (UDF) e a tela; `di` com a composição.
+- **Módulo:** `:feature:tasks` em `codigo/apps/app-android/feature/tasks/` (a criar pela receita de 09-modulos-e-camadas §6).
+- **Camadas:** `src/main/kotlin/com/myfamilypal/feature/tasks/{domain,application,adapters/outbound,adapters/inbound,di}`. `domain` com entidades e portas; `application` com um caso de uso por intenção; `adapters/outbound` com o cliente HTTP do contrato e um fake; `adapters/inbound` com estado de tela (UDF) e a tela; `di` com a composição.
 - **Regras de arquitetura:** [09-modulos-e-camadas §3.3](../../../../03-arquitetura/01-sistema/09-modulos-e-camadas/README.md#33-regras-obrigatórias-e-verificáveis) (R1 a R7). Navegação para outro domínio só por `core:navigation`.
 - **Arquitetura do componente:** [03-arquitetura/02-por-componente/app-android](../../../../03-arquitetura/02-por-componente/app-android/README.md) · ficha [04-componentes/app-android](../../../../04-componentes/app-android/README.md).
 
@@ -258,12 +258,12 @@ Fonte: [regras de negócio da capacidade](../../../../01-requisitos-funcionais/0
 
 | Critério | Sugestão | Camada (casos de teste do RF) | Teste esperado |
 |---|---|---|---|
-| C01 Tarefa feita | provável N/A | Mockado, E2E | `codigo/apps/app-android/feature/estrelas-e-recompensas/src/test/kotlin/com/myfamilypal/feature/estrelas-e-recompensas/RfTarEstrela002Test.kt` |
-| C02 Desmarcar | provável N/A | Mockado | `codigo/apps/app-android/feature/estrelas-e-recompensas/src/test/kotlin/com/myfamilypal/feature/estrelas-e-recompensas/RfTarEstrela002Test.kt` |
-| C03 Marcar duas vezes | cobre | — (sem caso neste componente: `N/A — motivo` no registro) | `codigo/apps/app-android/feature/estrelas-e-recompensas/src/test/kotlin/com/myfamilypal/feature/estrelas-e-recompensas/RfTarEstrela002Test.kt` |
-| C04 Tarefa livre | provável N/A | Mockado | `codigo/apps/app-android/feature/estrelas-e-recompensas/src/test/kotlin/com/myfamilypal/feature/estrelas-e-recompensas/RfTarEstrela002Test.kt` |
-| C05 Pulada ou não feita | provável N/A | — (sem caso neste componente: `N/A — motivo` no registro) | `codigo/apps/app-android/feature/estrelas-e-recompensas/src/test/kotlin/com/myfamilypal/feature/estrelas-e-recompensas/RfTarEstrela002Test.kt` |
-| C06 Desmarcar depois de gastar | provável N/A | — (sem caso neste componente: `N/A — motivo` no registro) | `codigo/apps/app-android/feature/estrelas-e-recompensas/src/test/kotlin/com/myfamilypal/feature/estrelas-e-recompensas/RfTarEstrela002Test.kt` |
+| C01 Tarefa feita | provável N/A | Mockado, E2E | `codigo/apps/app-android/feature/tasks/src/test/kotlin/com/myfamilypal/feature/tasks/RfTarEstrela002Test.kt` |
+| C02 Desmarcar | provável N/A | Mockado | `codigo/apps/app-android/feature/tasks/src/test/kotlin/com/myfamilypal/feature/tasks/RfTarEstrela002Test.kt` |
+| C03 Marcar duas vezes | cobre | — (sem caso neste componente: `N/A — motivo` no registro) | `codigo/apps/app-android/feature/tasks/src/test/kotlin/com/myfamilypal/feature/tasks/RfTarEstrela002Test.kt` |
+| C04 Tarefa livre | provável N/A | Mockado | `codigo/apps/app-android/feature/tasks/src/test/kotlin/com/myfamilypal/feature/tasks/RfTarEstrela002Test.kt` |
+| C05 Pulada ou não feita | provável N/A | — (sem caso neste componente: `N/A — motivo` no registro) | `codigo/apps/app-android/feature/tasks/src/test/kotlin/com/myfamilypal/feature/tasks/RfTarEstrela002Test.kt` |
+| C06 Desmarcar depois de gastar | provável N/A | — (sem caso neste componente: `N/A — motivo` no registro) | `codigo/apps/app-android/feature/tasks/src/test/kotlin/com/myfamilypal/feature/tasks/RfTarEstrela002Test.kt` |
 
 "Sugestão" é um palpite pelo texto do cenário: confirme. O que este componente não cobrir vira `N/A — motivo` na linha dele no registro. Cada teste se chama `[RF-TAR-ESTRELA-002] <título do cenário>`, para `grep -r RF-TAR-ESTRELA-002 codigo/` achar todos.
 

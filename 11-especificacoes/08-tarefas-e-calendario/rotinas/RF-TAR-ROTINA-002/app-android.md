@@ -34,8 +34,8 @@ _Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numer
 
 ## 2. Onde implementar
 
-- **Módulo:** `:feature:rotinas` em `codigo/apps/app-android/feature/rotinas/` (a criar pela receita de 09-modulos-e-camadas §6).
-- **Camadas:** `src/main/kotlin/com/myfamilypal/feature/rotinas/{domain,application,adapters/outbound,adapters/inbound,di}`. `domain` com entidades e portas; `application` com um caso de uso por intenção; `adapters/outbound` com o cliente HTTP do contrato e um fake; `adapters/inbound` com estado de tela (UDF) e a tela; `di` com a composição.
+- **Módulo:** `:feature:tasks` em `codigo/apps/app-android/feature/tasks/` (a criar pela receita de 09-modulos-e-camadas §6).
+- **Camadas:** `src/main/kotlin/com/myfamilypal/feature/tasks/{domain,application,adapters/outbound,adapters/inbound,di}`. `domain` com entidades e portas; `application` com um caso de uso por intenção; `adapters/outbound` com o cliente HTTP do contrato e um fake; `adapters/inbound` com estado de tela (UDF) e a tela; `di` com a composição.
 - **Regras de arquitetura:** [09-modulos-e-camadas §3.3](../../../../03-arquitetura/01-sistema/09-modulos-e-camadas/README.md#33-regras-obrigatórias-e-verificáveis) (R1 a R7). Navegação para outro domínio só por `core:navigation`.
 - **Arquitetura do componente:** [03-arquitetura/02-por-componente/app-android](../../../../03-arquitetura/02-por-componente/app-android/README.md) · ficha [04-componentes/app-android](../../../../04-componentes/app-android/README.md).
 
@@ -269,11 +269,11 @@ Fonte: [regras de negócio da capacidade](../../../../01-requisitos-funcionais/0
 
 | Critério | Sugestão | Camada (casos de teste do RF) | Teste esperado |
 |---|---|---|---|
-| C01 No dia seguinte ela volta limpa | provável N/A | Mockado, E2E | `codigo/apps/app-android/feature/rotinas/src/test/kotlin/com/myfamilypal/feature/rotinas/RfTarRotina002Test.kt` |
-| C02 Vários dias sem marcar | cobre | Mockado | `codigo/apps/app-android/feature/rotinas/src/test/kotlin/com/myfamilypal/feature/rotinas/RfTarRotina002Test.kt` |
-| C03 Não entra nas pendências | provável N/A | Mockado | `codigo/apps/app-android/feature/rotinas/src/test/kotlin/com/myfamilypal/feature/rotinas/RfTarRotina002Test.kt` |
-| C04 Sem aviso | cobre | — (sem caso neste componente: `N/A — motivo` no registro) | `codigo/apps/app-android/feature/rotinas/src/test/kotlin/com/myfamilypal/feature/rotinas/RfTarRotina002Test.kt` |
-| C05 Parte do dia que já passou | cobre | Mockado | `codigo/apps/app-android/feature/rotinas/src/test/kotlin/com/myfamilypal/feature/rotinas/RfTarRotina002Test.kt` |
+| C01 No dia seguinte ela volta limpa | provável N/A | Mockado, E2E | `codigo/apps/app-android/feature/tasks/src/test/kotlin/com/myfamilypal/feature/tasks/RfTarRotina002Test.kt` |
+| C02 Vários dias sem marcar | cobre | Mockado | `codigo/apps/app-android/feature/tasks/src/test/kotlin/com/myfamilypal/feature/tasks/RfTarRotina002Test.kt` |
+| C03 Não entra nas pendências | provável N/A | Mockado | `codigo/apps/app-android/feature/tasks/src/test/kotlin/com/myfamilypal/feature/tasks/RfTarRotina002Test.kt` |
+| C04 Sem aviso | cobre | — (sem caso neste componente: `N/A — motivo` no registro) | `codigo/apps/app-android/feature/tasks/src/test/kotlin/com/myfamilypal/feature/tasks/RfTarRotina002Test.kt` |
+| C05 Parte do dia que já passou | cobre | Mockado | `codigo/apps/app-android/feature/tasks/src/test/kotlin/com/myfamilypal/feature/tasks/RfTarRotina002Test.kt` |
 
 "Sugestão" é um palpite pelo texto do cenário: confirme. O que este componente não cobrir vira `N/A — motivo` na linha dele no registro. Cada teste se chama `[RF-TAR-ROTINA-002] <título do cenário>`, para `grep -r RF-TAR-ROTINA-002 codigo/` achar todos.
 
