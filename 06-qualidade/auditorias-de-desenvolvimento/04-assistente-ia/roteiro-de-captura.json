@@ -1750,12 +1750,23 @@
     "ios"
    ],
    "web": {
-    "rota": "assistant",
+    "rota": "assistant?state=cartao-dia",
     "tamanhos": [
      "compact",
      "medium",
      "expanded",
      "large"
+    ],
+    "passos": [
+     {
+      "esperar": "Abrir diário"
+     },
+     {
+      "topo": true
+     },
+     {
+      "pausa": 200
+     }
     ]
    },
    "como_chegar": "Aba Assistente, com a conversa gravada `cartao-dia` dos dados de exemplo (04-assistente-ia.json): Cartão: resumo do dia"
@@ -1777,12 +1788,23 @@
     "ios"
    ],
    "web": {
-    "rota": "assistant",
+    "rota": "assistant?state=cartao-dia-vazio",
     "tamanhos": [
      "compact",
      "medium",
      "expanded",
      "large"
+    ],
+    "passos": [
+     {
+      "esperar": "Nada registrado hoje."
+     },
+     {
+      "topo": true
+     },
+     {
+      "pausa": 200
+     }
     ]
    },
    "como_chegar": "Aba Assistente, com a conversa gravada `cartao-dia-vazio` dos dados de exemplo (04-assistente-ia.json): Cartão: dia sem registros"
@@ -1804,12 +1826,23 @@
     "ios"
    ],
    "web": {
-    "rota": "assistant",
+    "rota": "assistant?state=cartao-dia-dependente",
     "tamanhos": [
      "compact",
      "medium",
      "expanded",
      "large"
+    ],
+    "passos": [
+     {
+      "esperar": "Abrir diário"
+     },
+     {
+      "topo": true
+     },
+     {
+      "pausa": 200
+     }
     ]
    },
    "como_chegar": "Aba Assistente, com a conversa gravada `cartao-dia-dependente` dos dados de exemplo (04-assistente-ia.json): Cartão: dia da Lia"
@@ -1831,12 +1864,23 @@
     "ios"
    ],
    "web": {
-    "rota": "assistant",
+    "rota": "assistant?state=cartao-cardapio",
     "tamanhos": [
      "compact",
      "medium",
      "expanded",
      "large"
+    ],
+    "passos": [
+     {
+      "esperar": "Abrir cardápio"
+     },
+     {
+      "topo": true
+     },
+     {
+      "pausa": 200
+     }
     ]
    },
    "como_chegar": "Aba Assistente, com a conversa gravada `cartao-cardapio` dos dados de exemplo (04-assistente-ia.json): Cartão: cardápio da semana"
@@ -1858,12 +1902,23 @@
     "ios"
    ],
    "web": {
-    "rota": "assistant",
+    "rota": "assistant?state=cartao-medida",
     "tamanhos": [
      "compact",
      "medium",
      "expanded",
      "large"
+    ],
+    "passos": [
+     {
+      "esperar": "Abrir medidas"
+     },
+     {
+      "topo": true
+     },
+     {
+      "pausa": 200
+     }
     ]
    },
    "como_chegar": "Aba Assistente, com a conversa gravada `cartao-medida` dos dados de exemplo (04-assistente-ia.json): Cartão: evolução do peso"
@@ -1887,12 +1942,23 @@
     "ios"
    ],
    "web": {
-    "rota": "assistant",
+    "rota": "assistant?state=treino-hoje",
     "tamanhos": [
      "compact",
      "medium",
      "expanded",
      "large"
+    ],
+    "passos": [
+     {
+      "esperar": "Começar treino"
+     },
+     {
+      "topo": true
+     },
+     {
+      "pausa": 200
+     }
     ]
    },
    "como_chegar": "Aba Assistente, com a conversa gravada `treino-hoje` dos dados de exemplo (04-assistente-ia.json) e o retrato de sessão de treino correspondente (`sessoes_de_treino`): Cartão: treino de hoje, com Começar treino"
