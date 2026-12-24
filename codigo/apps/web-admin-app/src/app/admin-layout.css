@@ -1,0 +1,24 @@
+/* Shell of the dashboard (frame of the backoffice prototypes, telas/_compartilhado/bko-proto.css). */
+.admin-shell { display: grid; grid-template-columns: var(--mfp-size-nav-drawer) minmax(0, 1fr); min-height: 100vh; background: var(--mfp-bg-app); }
+.admin-shell > .mfp-nav-rail { position: sticky; top: 0; height: 100vh; }
+.admin-shell__brand { display: flex; flex-direction: column; gap: 6px; font: 600 18px/1.2 var(--mfp-font-display); }
+.admin-shell__operator { align-items: center; gap: 10px; justify-content: flex-start; padding: 0 var(--mfp-space-2); font: 400 13px/1.35 var(--mfp-font-sans); color: var(--mfp-text-secondary); }
+.admin-shell__operator b { color: var(--mfp-text-primary); font-weight: 500; }
+.admin-shell__operator-text { flex: 1; min-width: 0; }
+.admin-shell__main { min-width: 0; padding: var(--mfp-space-6) var(--mfp-layout-margin-large) var(--mfp-space-16); display: flex; flex-direction: column; gap: var(--mfp-space-5); }
+.admin-shell__narrow { display: none; margin-bottom: var(--mfp-space-2); }
+.admin-head { display: flex; align-items: flex-end; justify-content: space-between; gap: var(--mfp-space-4); flex-wrap: wrap; }
+.admin-head h1 { margin: 0; }
+.admin-shell .mfp-snackbar-host { left: calc(var(--mfp-size-nav-drawer) + var(--mfp-space-6)); bottom: var(--mfp-space-6); justify-content: flex-start; }
+@media (max-width: 1199px) {
+  .admin-shell { grid-template-columns: var(--mfp-size-nav-rail) minmax(0, 1fr); }
+  .admin-shell .mfp-nav-rail--expanded { width: var(--mfp-size-nav-rail); padding-inline: 0; }
+  .admin-shell .mfp-nav-rail--expanded .mfp-nav-rail__item { flex-direction: column; justify-content: center; gap: var(--mfp-space-1); padding: 0; font-size: 12px; border-radius: 0; text-align: center; }
+  .admin-shell__brand, .admin-shell__operator-text { display: none; }
+  .admin-shell__operator { flex-direction: column; justify-content: center; }
+  .admin-shell__main { padding-inline: var(--mfp-layout-margin-expanded); }
+  .admin-shell .mfp-snackbar-host { left: calc(var(--mfp-size-nav-rail) + var(--mfp-space-4)); }
+}
+@media (max-width: 999px) {
+  .admin-shell__narrow { display: flex; }
+}
