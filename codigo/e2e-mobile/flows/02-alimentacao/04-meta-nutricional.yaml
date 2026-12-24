@@ -100,7 +100,7 @@ onFlowComplete:
     timeout: 20000
 - assertVisible: "2.470"
 - assertVisible: ".*Carboidrato 300 g, Proteína 160 g, Gordura 70 g"
-- assertVisible: "Última alteração: .* · você"
+- assertVisible: "Última alteração: .*·.você"
 - assertVisible: "A meta é um ponto de partida e não substitui.*"
 
 # Calorias e %: soma diferente de 100% não salva; 2.000 kcal em 50/20/30 vira 250, 100 e 67 g.
@@ -220,7 +220,7 @@ onFlowComplete:
     timeout: 15000
 - assertVisible: "2.000 kcal · 50/20/30"
 - assertVisible: "2.470 kcal · 49/26/25"
-- assertVisible: ".* · você"
+- assertVisible: ".*·.você"
 - runFlow: ../../subflows/voltar.yaml
 - extendedWaitUntil:
     visible: "Meta diária"
@@ -239,31 +239,14 @@ onFlowComplete:
 - extendedWaitUntil:
     visible: "Descrição.*"
     timeout: 15000
-- tapOn:
-    text: "Descrição.*"
-    index: 1
-- inputText: "Café da padaria"
-- runFlow: ../../subflows/fechar-teclado.yaml
 - runFlow:
-    file: ../../subflows/preencher-numero.yaml
+    file: ../../subflows/preencher-calorias-rapidas.yaml
     env:
-      CAMPO: "Calorias, kcal"
-      VALOR: "420"
-- runFlow:
-    file: ../../subflows/preencher-numero.yaml
-    env:
-      CAMPO: "Carboidrato, g"
-      VALOR: "50"
-- runFlow:
-    file: ../../subflows/preencher-numero.yaml
-    env:
-      CAMPO: "Proteína, g"
-      VALOR: "25"
-- runFlow:
-    file: ../../subflows/preencher-numero.yaml
-    env:
-      CAMPO: "Gordura, g"
-      VALOR: "12"
+      DESCRICAO: "Café da padaria"
+      KCAL: "420"
+      CARBOIDRATO: "50"
+      PROTEINA: "25"
+      GORDURA: "12"
 - tapOn: "Registrar"
 - extendedWaitUntil:
     visible: "Café da padaria registrado n.*"
@@ -344,16 +327,11 @@ onFlowComplete:
 - extendedWaitUntil:
     visible: "Descrição.*"
     timeout: 15000
-- tapOn:
-    text: "Descrição.*"
-    index: 1
-- inputText: "Pizza"
-- runFlow: ../../subflows/fechar-teclado.yaml
 - runFlow:
-    file: ../../subflows/preencher-numero.yaml
+    file: ../../subflows/preencher-calorias-rapidas.yaml
     env:
-      CAMPO: "Calorias, kcal"
-      VALOR: "1530"
+      DESCRICAO: "Pizza"
+      KCAL: "1530"
 - tapOn: "Registrar"
 - extendedWaitUntil:
     visible: "Pizza registrado n.*"
