@@ -31,6 +31,7 @@ import { AlimentacaoDataStack } from '../lib/services/alimentacao-data-stack.ts'
 import { AlimentacaoStack } from '../lib/services/alimentacao-stack.ts';
 import { IdentidadeFamiliaDataStack } from '../lib/services/identidade-familia-data-stack.ts';
 import { IdentidadeFamiliaStack } from '../lib/services/identidade-familia-stack.ts';
+import type { ManagementAccess } from '../lib/services/management-access.ts';
 import { SaudeDataStack } from '../lib/services/saude-data-stack.ts';
 import { SaudeStack } from '../lib/services/saude-stack.ts';
 import { ListaDeEsperaDataStack } from '../lib/services/lista-de-espera-data-stack.ts';
@@ -85,6 +86,7 @@ const flags = stack('flags', 'service', 'platform', 'internal', (id) => new Flag
 const identity = stack('identity', 'identity', 'platform', 'personal', (id) =>
   new IdentityStack(app, id, config, { env, key: data.key, readTable: svcData.readTable, writeTable: svcData.writeTable, flags }),
 );
+let managementAccess: ManagementAccess | undefined;
 if (config.backoffice) {
   const { backoffice } = config;
   const operators = stack('backoffice-identity', 'identity', 'web-admin-app', 'personal', (id) => new BackofficeIdentityStack(app, id, config, backoffice, { env }));
@@ -103,6 +105,7 @@ if (config.backoffice) {
   const web = stack('backoffice-web', 'edge', 'web-admin-app', 'public', (id) =>
     new BackofficeWebStack(app, id, config, backoffice, { env, domain: new URL(backoffice.origin).hostname, version }),
   );
+  managementAccess = management.management;
   // Order only, no export: it reads both ids from SSM at deploy.
   new ssm.StringParameter(management, 'ApiIdParameter', { parameterName: backofficeApiParameter(config.name), stringValue: management.api.apiId });
   new ssm.StringParameter(operators, 'WebClientIdParameter', { parameterName: backofficeClientParameter(config.name), stringValue: operators.webClient.userPoolClientId });
@@ -178,6 +181,7 @@ stack('svc-alimentacao', 'service', 'servico-alimentacao', 'personal', (id) =>
     api: api.api,
     authorizer: api.authorizer,
     version,
+    management: managementAccess,
   }),
 );
 

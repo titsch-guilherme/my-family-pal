@@ -15,6 +15,7 @@ import type { EnvConfig } from '../../envs/_schema.ts';
 import { serviceDist } from '../paths.ts';
 import { SERVICE } from './alimentacao-data-stack.ts';
 import { eventSource, outboxRelay, projectorQueue, pseudonymSecretAccess, serviceAlarms, serviceFunctions, serviceRoutes } from './cqrs-service.ts';
+import { managementFunctions, type ManagementAccess } from './management-access.ts';
 import type { AlarmTarget } from '../observability/alarms.ts';
 
 export interface AlimentacaoStackProps extends StackProps {
@@ -27,6 +28,8 @@ export interface AlimentacaoStackProps extends StackProps {
   readonly version: string;
   /** Alarm topic of the environment (`mfp-<env>-observability`). */
   readonly alarms: AlarmTarget;
+  /** Management API of the operators; an environment without the backoffice has none. */
+  readonly management?: ManagementAccess | undefined;
 }
 
 const SLUG = 'nutrition';
@@ -107,5 +110,7 @@ export class AlimentacaoStack extends Stack {
 
     // Routes (ADR-0018 paths), all behind the JWT authorizer.
     serviceRoutes({ api: props.api, authorizer: props.authorizer, slug: SLUG, command, query });
+    // The data of a family, for the operators (RF-BKO-API-003 to -005, ADR-0061).
+    if (props.management) managementFunctions(this, fn, props.management, { service: SERVICE, slug: SLUG, writeTable: props.writeTable, readTable: props.readTable, pseudonym });
   }
 }
