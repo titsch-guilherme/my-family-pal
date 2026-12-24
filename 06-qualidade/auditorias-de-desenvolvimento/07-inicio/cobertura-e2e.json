@@ -784,9 +784,8 @@
       "cenario": "C01",
       "titulo": "Um guia por módulo na família nova",
       "plataforma": "web",
-      "situacao": "nao-coberto",
-      "motivo": "modulo-escondido",
-      "nota": "O assistente não foi lançado no web de dev."
+      "situacao": "coberto",
+      "jornada": "01-inicio-do-adulto"
     },
     {
       "rf": "RF-INI-PASSOS-004",
@@ -1095,9 +1094,8 @@
       "cenario": "C01",
       "titulo": "Abrir o assistente pelo Início",
       "plataforma": "web",
-      "situacao": "nao-coberto",
-      "motivo": "modulo-escondido",
-      "nota": "O assistente não foi lançado no web de dev."
+      "situacao": "coberto",
+      "jornada": "01-inicio-do-adulto"
     },
     {
       "rf": "RF-INI-RESUMO-006",
