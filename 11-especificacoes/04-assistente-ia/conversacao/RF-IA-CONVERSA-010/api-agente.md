@@ -7,7 +7,7 @@ rf: RF-IA-CONVERSA-010
 componente: api-agente
 deriva_de: [01-requisitos-funcionais/04-assistente-ia/capacidades/conversacao/historias-de-usuario, 10-revisoes-de-requisitos/04-assistente-ia]
 afeta: [api-agente]
-base: b196a5fc61dce83d
+base: f03bfd979cb06b7d
 atualizado: 2026-12-24
 ---
 
@@ -91,7 +91,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Cenário | `Nada sai do dispositivo sem toque` | `a9c6422dcd0e42fc` |
 | Cenário | `No web-app sem câmera` | `ca71ff3e2c5d55b3` |
 | RN | `RN-IA-CONVERSA-011` | `102f5fb59b07876d` |
-| Contrato | `codigo/contratos/agent/queries/GetConversation.v1.json` | `6081e6d66b13e00f` |
+| Contrato | `codigo/contratos/agent/queries/GetConversation.v1.json` | `7a7d205e10a6f4ef` |
 <!-- gerado:fim -->
 
 ## Notas de implementação
@@ -110,3 +110,5 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-13 | base alterada | RF `RF-IA-CONVERSA-010` (3fa96133→70f7e650) |
 | 2026-12-14 | base alterada | Contrato `codigo/contratos/agent/queries/GetConversation.v1.json` (70963a04→6081e6d6) |
 | 2026-12-24 | status a fazer → em implementação |  |
+| 2026-12-24 | base alterada; status em implementação → a atualizar | Contrato `codigo/contratos/agent/queries/GetConversation.v1.json` (6081e6d6→7a7d205e) |
+| 2026-12-24 | status a atualizar → em implementação |  |
