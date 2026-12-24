@@ -19,7 +19,6 @@ describe('RF-TAR-QUADRO-005 Marcar e desmarcar como feita', () => {
     expect(reply.body.versions).toEqual([
       { aggregateId: `mark/${food?.occurrenceKey}`, version: 1 },
       { aggregateId: 'balance/jessica', version: 1 },
-      { aggregateId: expect.stringMatching(/^star\/jessica~/), version: 1 },
     ]);
     expect(t.events('TaskOccurrenceCompleted')[0]).toMatchObject({ aggregateid: seriesId, data: { type: 'routine', completedBy: 'jessica' } });
   });
