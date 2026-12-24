@@ -140,6 +140,8 @@ A conversa que a pessoa envia à equipe ao avaliar fica em outra tabela, `mfp-<e
 
 Quando a conta é excluída (`EVT-UserAccountDeleted`), a reação `account-erasure` (fila com DLQ e Lambda própria) apaga tudo o que está em `USER#<userId>` e as mensagens das conversas (`RN-IDF-AUTH-010`, `RN-IA-CONVERSA-010`). O registro de ações é auditoria: fica até o `ttl` dele (`RN-IA-LIMITES-010`). O custo por família não identifica a pessoa.
 
+Quando o titular pede uma cópia dos dados (`EVT-UserDataExportRequested`, `RF-BKO-ACAO-007`), a reação `data-export` grava no bucket das exportações as conversas e o registro de ações da pessoa.
+
 Retenção de 90 dias: a leitura já esconde o que venceu; o TTL apaga depois.
 
 ## Observabilidade

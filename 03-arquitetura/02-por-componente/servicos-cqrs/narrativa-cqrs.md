@@ -126,6 +126,7 @@ O envelope é um CloudEvent 1.0 com estes campos:
 | `alimentacao-projector` | `mfp.nutrition.`, `mfp.family.`, `mfp.health.` | projetor da alimentação |
 | `saude-projector` | `mfp.health.` | projetor da saúde |
 | `saude-projector-family` | `mfp.family.` | projetor da saúde, na mesma fila |
+| `alimentacao-data-export`, `saude-data-export`, `tarefas-e-calendario-data-export` | `mfp.family.UserDataExportRequested.` | DataExport de cada serviço (só em ambiente com backoffice) |
 | `lista-de-espera-mailer` | `mfp.waitlist.WaitlistSignupRequested.` | Mailer |
 
 **[17] Regra → SQS.** O evento inteiro vai para a fila do consumidor. A fila isola: um consumidor lento ou quebrado não atrasa os outros. **Este é o elo menos protegido da cadeia**, porque a regra não tem DLQ. Se a entrega falhar, vale o padrão do EventBridge, até 24 h e 185 tentativas, e depois o evento é [descartado](https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-rule-retry-policy.html). O alarme `events-failed` avisa e o archive permite repetir.
@@ -150,9 +151,10 @@ A marca impede que um evento atrasado ressuscite o item.
 
 Código: [`projector.ts da identidade`](../../../codigo/servicos/servicos-cqrs/servico-identidade-familia/query-side/src/application/projector.ts), [`projector.ts da alimentação`](../../../codigo/servicos/servicos-cqrs/servico-alimentacao/query-side/src/application/projector.ts), [`projector-handler.ts da saúde`](../../../codigo/servicos/servicos-cqrs/servico-saude/query-side/src/adapters/inbound/sqs/projector-handler.ts).
 
-**[22] Regra → reações.** Dois consumidores não projetam nada, só causam um efeito. Cada um tem fila e DLQ próprias.
+**[22] Regra → reações.** Três consumidores não projetam nada, só causam um efeito. Cada um tem fila e DLQ próprias.
 
 - **AccountErasure** apaga o usuário no Cognito quando a conta é excluída. Não toca em tabela.
+- **DataExport** lê das tabelas do serviço os dados da pessoa e grava a parte dele no bucket das exportações, a pedido do titular (`RF-BKO-ACAO-007`, `DEC-1490`). O `api-agente` tem a mesma reação.
 - **Mailer** lê a inscrição e envia o e-mail de confirmação da lista de espera pelo SES ([ADR-0037](../../../03-arquitetura/01-sistema/02-decisoes-adr/0037-lista-de-espera-da-landing.md)).
 
 ### O que atravessa de um serviço para outro
