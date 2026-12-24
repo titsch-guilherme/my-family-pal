@@ -1,8 +1,8 @@
 {
   "modulo": "03-saude-e-exercicios",
-  "sha": "7b18ad13",
-  "base": "33db54be085fedfa7aff26b283b410644d6cde66",
-  "gerado_em": "2026-12-23T18:53:07",
+  "sha": "da03318d4",
+  "base": "7fa8c5bdfd83b064520524c6649214a347204097",
+  "gerado_em": "2026-12-23T20:45:07",
   "telas": {
     "AvaliacaoCorporal": {
       "hash": "4d0d00242650475b",
@@ -39,7 +39,7 @@
       "mudou": {}
     },
     "BibliotecaExercicios": {
-      "hash": "d45cbf7affcd186f",
+      "hash": "d4cddfd9d8214427",
       "por_tamanho": {
         "compact": {
           "nav": "sem",
@@ -107,7 +107,7 @@
       "mudou": {}
     },
     "Objetivos": {
-      "hash": "de2b06046e7f60ff",
+      "hash": "e4afdde17756968e",
       "por_tamanho": {
         "compact": {
           "nav": "barra",
@@ -138,7 +138,32 @@
           "estados_diferentes": 0
         }
       },
-      "mudou": {}
+      "mudou": {
+        "treinoEmAndamento": [
+          "compact",
+          "medium",
+          "expanded",
+          "large"
+        ],
+        "treinoDescanso": [
+          "compact",
+          "medium",
+          "expanded",
+          "large"
+        ],
+        "treinoPausado": [
+          "compact",
+          "medium",
+          "expanded",
+          "large"
+        ],
+        "treinoDoTheo": [
+          "compact",
+          "medium",
+          "expanded",
+          "large"
+        ]
+      }
     },
     "Progresso": {
       "hash": "35fa431d143251b0",
@@ -209,7 +234,7 @@
       "mudou": {}
     },
     "TreinosPlano": {
-      "hash": "914bf6b18051d07a",
+      "hash": "17e3ff6063a73260",
       "por_tamanho": {
         "compact": {
           "nav": "barra",
@@ -230,64 +255,43 @@
           "paineis": 2,
           "grade": 1,
           "dock": "fim",
-          "estados_diferentes": 11
+          "estados_diferentes": 12
         },
         "large": {
           "nav": "gaveta",
           "paineis": 2,
           "grade": 1,
           "dock": "fim",
-          "estados_diferentes": 11
+          "estados_diferentes": 12
         }
       },
-      "mudou": {
-        "registrarFeito": [
-          "compact",
-          "medium",
-          "expanded",
-          "large"
-        ],
-        "registrado": [
-          "compact",
-          "medium",
-          "expanded",
-          "large"
-        ]
-      }
+      "mudou": {}
     }
   },
   "escopo": {
-    "TreinosPlano": {
+    "Objetivos": {
       "rfs": [
-        "RF-SAU-TREINO-001",
-        "RF-SAU-TREINO-002",
-        "RF-SAU-TREINO-003",
-        "RF-SAU-TREINO-004",
-        "RF-SAU-TREINO-005",
-        "RF-SAU-TREINO-006",
-        "RF-SAU-TREINO-007",
-        "RF-SAU-TREINO-008",
-        "RF-SAU-TREINO-010",
-        "RF-SAU-TREINO-011",
-        "RF-SAU-TREINO-012",
-        "RF-SAU-TREINO-013",
-        "RF-SAU-TREINO-014",
-        "RF-SAU-TREINO-015",
-        "RF-SAU-TREINO-016",
-        "RF-SAU-TREINO-017",
-        "RF-SAU-TREINO-018",
-        "RF-SAU-EXECUCAO-001",
-        "RF-SAU-EXECUCAO-013"
+        "RF-SAU-EXECUCAO-015",
+        "RF-SAU-OBJETIVO-001",
+        "RF-SAU-OBJETIVO-002",
+        "RF-SAU-OBJETIVO-004",
+        "RF-SAU-OBJETIVO-005",
+        "RF-SAU-OBJETIVO-006",
+        "RF-SAU-OBJETIVO-007",
+        "RF-SAU-PROGRESSO-009"
       ],
       "capacidades": [
-        "treinos",
-        "execucao-de-treino"
+        "execucao-de-treino",
+        "objetivos",
+        "progresso"
       ],
       "telas_sem_mudanca": [
+        "AvaliacaoCorporal",
         "BibliotecaExercicios",
         "ExecucaoTreino",
-        "Objetivos",
-        "ResumoTreino"
+        "Progresso",
+        "ResumoTreino",
+        "TreinosPlano"
       ]
     }
   },
@@ -295,7 +299,7 @@
   "aceitos": [],
   "resumo": {
     "telas": 7,
-    "celulas": 480,
+    "celulas": 484,
     "telas_mudadas": 1,
     "bloqueios": 0,
     "conferir": 0,

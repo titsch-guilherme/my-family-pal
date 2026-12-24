@@ -4,6 +4,7 @@ import addFormats from 'ajv-formats';
 import type { ServiceSlug } from '@mfp/contracts';
 import { localDate } from '../../../domain/local-date.ts';
 import { notApplied } from '../../../domain/notices.ts';
+import { maySendPhotos } from '../../../domain/photo.ts';
 import type { ChatRole } from '../../../domain/suggestions.ts';
 import type { Clock } from '../../../ports/conversation-repository.ts';
 import type { AssistantTool, CommandSender, ToolCatalog, ToolContext, ToolOutcome } from '../../../ports/tools.ts';
@@ -11,10 +12,12 @@ import { CATALOG_VERSION, TOOL_DEFINITIONS } from './catalog.generated.ts';
 import { CONFIRMATIONS, leaveFamily } from './confirmations.ts';
 import { DEVICE_QUERIES, shareInviteButton } from './device-actions.ts';
 import { fitted, textOf } from './labels.ts';
+import { pickPhoto } from './pick-photo.ts';
 import { PROPOSALS } from './proposals.ts';
 import { isRefusal, outcomeOf, reading } from './reads.ts';
 import { RESULTS, resultCard, unmetIn } from './results.ts';
 import type { ServiceClient } from './service-client.ts';
+import { viewOf } from './view-cards.ts';
 import { WORKOUT_COMMANDS, WORKOUT_TOOLS } from './workout-session.ts';
 
 /** One query or command exposed to the assistant (`x-assistant`), as written by `scripts/generate-tools.ts`. */
@@ -74,9 +77,15 @@ const query =
   (definition: ToolDefinition, services: ServiceClient): AssistantTool['run'] =>
   async (context, args) => {
     const params = { ...targeted(definition, context, args), ...paramsFor(definition, context) };
-    const ask = async () => outcomeOf(await services.ask(context.caller, definition.service, definition.operation, { params, conversationId: context.conversationId }));
-    const onDevice = DEVICE_QUERIES[definition.operation];
-    return onDevice ? onDevice(context, args, ask) : ask();
+    const { caller, conversationId, locale } = context;
+    const { service, operation } = definition;
+    const ask = async () => outcomeOf(await services.ask(caller, service, operation, { params, conversationId, locale }));
+    const onDevice = DEVICE_QUERIES[operation];
+    if (onDevice) return await onDevice(context, args, ask);
+    const outcome = await ask();
+    if (outcome.state !== 'ok') return outcome;
+    const view = await viewOf(services, context, { operation, params, result: outcome.result });
+    return { ...outcome, ...(view ? { shown: [view] } : {}) };
   };
 
 /** Never sends the command: describes it, for the person to decide with a touch (RN-IA-LIMITES-005). */
@@ -168,16 +177,14 @@ const behaviorOf = (definition: ToolDefinition, services: ServiceClient): Pick<A
   return definition.confirmation && !mayBeDirect ? { change: 'confirmed', run: proposal(definition, services) } : { change: 'direct', ...direct(definition, services) };
 };
 
+const checked = (tool: Omit<AssistantTool, 'validate'>): AssistantTool => {
+  const validate = ajv.compile(tool.inputSchema);
+  return { ...tool, validate: (args) => (validate(args) ? [] : problemsOf(validate)) };
+};
+
 const toolOf = (definition: ToolDefinition, services: ServiceClient): AssistantTool => {
   const { name, description, inputSchema } = definition;
-  const validate = ajv.compile(inputSchema);
-  return {
-    name,
-    description,
-    inputSchema,
-    validate: (args) => (validate(args) ? [] : problemsOf(validate)),
-    ...behaviorOf(definition, services),
-  };
+  return checked({ name, description, inputSchema, ...behaviorOf(definition, services) });
 };
 
 /** Commands that create a link to share. */
@@ -207,5 +214,6 @@ export const createToolCatalog = (services: ServiceClient, definitions: readonly
     member: toolsFor(({ adminsOnly }) => !adminsOnly),
     dependent: toolsFor(({ adultsOnly }) => !adultsOnly),
   };
-  return { version: CATALOG_VERSION, offeredTo: (role: ChatRole) => byRole[role] };
+  const photo = checked(pickPhoto);
+  return { version: CATALOG_VERSION, offeredTo: (role: ChatRole, hasPhotos = false) => (hasPhotos && maySendPhotos(role) ? [...byRole[role], photo] : byRole[role]) };
 };

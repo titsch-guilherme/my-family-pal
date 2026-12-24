@@ -45,7 +45,11 @@ jobs:
     name: verify
     needs: [changes]
     if: needs.changes.outputs.android == 'true'
-    runs-on: ubuntu-latest
+    # Our own runners (07-devops/ci-cd section 5.2) while the repository variable has their label; without it, GitHub's.
+    # Pull requests of forks always run on GitHub's.
+    runs-on: >-
+      ${{ (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository)
+      && vars.MFP_ANDROID_RUNNER || 'ubuntu-latest' }}
     timeout-minutes: 40
     defaults:
       run:
