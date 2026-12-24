@@ -48,14 +48,14 @@ export const MARKERS: ReadonlyArray<{ readonly id: string; readonly pattern: Reg
  * Firebase's `Logger$FakeLogger`, Google Utilities' `com.gul.KeychainStorage.InMemoryCache`). `FakeQuant` is a TensorFlow
  * Lite quantization op named inside ML Kit's barcode library (`lib/<abi>/libbarhopper_v3.so`, scanner of module 02). */
 export const ALLOWED: Readonly<Record<'text' | 'binary', ReadonlySet<string>>> = {
-  // JS bundles (web, Lambdas): the web-auth token store and thread-stream's stand-ins.
-  text: new Set(['InMemorySessionStore', 'FakeWeakRef', 'FakeFinalizationRegistry']),
+  // JS bundles (web, Lambdas): the web-auth token store, thread-stream's stand-ins and the MCP SDK's default event bus.
+  text: new Set(['InMemorySessionStore', 'FakeWeakRef', 'FakeFinalizationRegistry', 'InMemoryServerEventBus']),
   // Native binaries: the iOS cache fallback. The iOS `InMemorySessionStore` was a fake and is not allowed here.
   binary: new Set(['InMemoryCacheStore', 'FakeQuant']),
 };
 
 /** Modules that exist only for the local build and the tests (ADR-0067 §a), as a source map or a metafile names them. */
-export const LOCAL_ONLY_SOURCE = /(\.local\.tsx?$|\/adapters\/outbound\/memory\/|\/src\/main\/(local|server)\.ts$|sample-family|\/seed\/|service-kit\/src\/local\/|\/fakes?\/|(^|\/)fake[^/]*\.tsx?$)/i;
+export const LOCAL_ONLY_SOURCE = /(\.local\.tsx?$|\/adapters\/outbound\/memory\/|\/src\/main\/(local|server)\.ts$|sample-family|\/seed\/|(service|admin)-kit\/src\/local\/|\/fakes?\/|(^|\/)fake[^/]*\.tsx?$)/i;
 
 /** Lambda environment values that only a local run may use. */
 export const LOCAL_MODE_ENV: Readonly<Record<string, RegExp>> = {

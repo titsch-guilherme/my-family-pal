@@ -81,22 +81,24 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C03 Só exercícios da biblioteca | web | — | N/A — observado em uso por telemetria (ADR-0053) | — | — | — |
 | C04 Ajustar por conversa | agente | — | N/A — observado em uso por telemetria (ADR-0053) | — | — | — |
 | C04 Ajustar por conversa | web | — | N/A — observado em uso por telemetria (ADR-0053) | — | — | — |
+| C05 Ajustar pelo botão | agente | — | N/A — a tabela de casos prova este cenário nas telas | — | — | — |
 | C05 Ajustar pelo botão | and |  |  |  |  |  |
 | C05 Ajustar pelo botão | ios |  |  |  |  |  |
-| C05 Ajustar pelo botão | web | mockado (Testing Library + jsdom) | `codigo/apps/web-app/modules/assistant/tests/propostas.test.tsx` | Local (Vitest) | E1 | passou |
-| C05 Ajustar pelo botão | web | screenshot (Chromium) | `06-qualidade/auditorias-de-desenvolvimento/04-assistente-ia/roteiro-de-captura.json` | Local (Chromium) | E1 | passou |
+| C05 Ajustar pelo botão | web | mockado (Testing Library + jsdom) | `codigo/apps/web-app/modules/assistant/tests/propostas.test.tsx` | Local (Vitest) | E3 | passou |
+| C05 Ajustar pelo botão | web | screenshot (Chromium) | `06-qualidade/auditorias-de-desenvolvimento/04-assistente-ia/roteiro-de-captura.json` | Local (Chromium) | E3 | passou |
 | C06 Salvar | agente | — | N/A — observado em uso por telemetria (ADR-0053) | — | — | — |
 | C06 Salvar | web | — | N/A — observado em uso por telemetria (ADR-0053) | — | — | — |
 | C07 Tudo ou nada | agente | — | N/A — observado em uso por telemetria (ADR-0053) | — | — | — |
 | C07 Tudo ou nada | web | — | N/A — observado em uso por telemetria (ADR-0053) | — | — | — |
 | C08 Descartar | agente | — | N/A — observado em uso por telemetria (ADR-0053) | — | — | — |
 | C08 Descartar | web | — | N/A — observado em uso por telemetria (ADR-0053) | — | — | — |
-| C09 Proposta expira | agente |  |  |  |  |  |
+| C09 Proposta expira | agente | unitário | `codigo/servicos/api-agente/tests/agent/rf-ia-propostas.test.ts` | Local (Vitest) | E1 | passou |
+| C09 Proposta expira | agente | mockado | `codigo/servicos/api-agente/tests/conversations/plan-proposal.test.ts` | Local (Vitest) | E2 | passou |
 | C09 Proposta expira | sau |  |  |  |  |  |
 | C09 Proposta expira | and |  |  |  |  |  |
 | C09 Proposta expira | ios |  |  |  |  |  |
-| C09 Proposta expira | web | mockado (Testing Library + jsdom) | `codigo/apps/web-app/modules/assistant/tests/propostas.test.tsx` | Local (Vitest) | E1 | passou |
-| C09 Proposta expira | web | screenshot (Chromium) | `06-qualidade/auditorias-de-desenvolvimento/04-assistente-ia/roteiro-de-captura.json` | Local (Chromium) | E1 | passou |
+| C09 Proposta expira | web | mockado (Testing Library + jsdom) | `codigo/apps/web-app/modules/assistant/tests/propostas.test.tsx` | Local (Vitest) | E3 | passou |
+| C09 Proposta expira | web | screenshot (Chromium) | `06-qualidade/auditorias-de-desenvolvimento/04-assistente-ia/roteiro-de-captura.json` | Local (Chromium) | E3 | passou |
 | C10 Cargas | agente | — | N/A — observado em uso por telemetria (ADR-0053) | — | — | — |
 | C10 Cargas | web | — | N/A — observado em uso por telemetria (ADR-0053) | — | — | — |
 | C11 Dor ou lesão | agente | — | N/A — observado em uso por telemetria (ADR-0053) | — | — | — |
@@ -114,7 +116,9 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 
 | Execução | Data | SHA | Onde | Resultado | Registro e evidência |
 |---|---|---|---|---|---|
-| E1 | 2026-12-24 | `ae3d6624` | Local Linux (nuvem): Vitest (web-app: assistant 100, ui-web 120) e capturas no Chromium | passou | PR titsch-guilherme/my-family-pal#515; anexos em `06-qualidade/auditorias-de-desenvolvimento/04-assistente-ia/_local/` |
+| E1 | 2026-12-24 | `3e390c12` | Local Linux (nuvem): Vitest (api-agente: 396) | passou | PR titsch-guilherme/my-family-pal#524; anexos em `06-qualidade/auditorias-de-desenvolvimento/04-assistente-ia/_local/` |
+| E2 | 2026-12-24 | `fd2ba861` | Local Linux (nuvem): Vitest (api-agente: 398) | passou | PR titsch-guilherme/my-family-pal#524; o cartão expira quando o pedido seguinte não é ajuste dele (C09) |
+| E3 | 2026-12-24 | `ae3d6624` | Local Linux (nuvem): Vitest (web-app: assistant 100, ui-web 120) e capturas no Chromium | passou | PR titsch-guilherme/my-family-pal#515; anexos em `06-qualidade/auditorias-de-desenvolvimento/04-assistente-ia/_local/` |
 
 ## 3. RNF verificados junto
 

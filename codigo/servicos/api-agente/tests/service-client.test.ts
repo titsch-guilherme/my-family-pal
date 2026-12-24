@@ -3,7 +3,7 @@ import { HttpMemberContextReader } from '../src/adapters/outbound/tools/http-mem
 import { ServiceClient } from '../src/adapters/outbound/tools/service-client.ts';
 import type { Caller } from '../src/ports/caller.ts';
 
-const caller: Caller = { userId: 'user-1', downstreamToken: () => 'the-token', timeZone: 'America/Sao_Paulo', correlationId: 'corr-1', traceparent: 'tp' };
+const caller: Caller = { userId: 'user-1', downstreamToken: () => 'the-token', timeZone: 'America/Sao_Paulo', platform: 'web' as const, correlationId: 'corr-1', traceparent: 'tp' };
 
 /** Answers in order; `undefined` is a network failure. */
 const services = (...answers: Array<[number, unknown?] | undefined>) => {
@@ -47,6 +47,12 @@ describe('calls to the services (ADR-0017)', () => {
     const down = services([500], [503], [200, context(family)]);
     await expect(down.members.read(caller)).rejects.toMatchObject({ status: 503, code: 'service-unavailable' });
     expect(down.calls).toHaveLength(2);
+  });
+
+  it('a conflict of the repetition says nothing about the first one, which may have been made', async () => {
+    const sent = (...statuses: number[]) => new ServiceClient('https://api.example.com', () => Promise.resolve(new Response(null, { status: statuses.shift() as number }))).send(caller, 'health', 'CreateWorkout', { body: {}, idempotencyKey: 'key', conversationId: 'c' });
+    expect(await sent(504, 409)).toEqual({ state: 'failed' });
+    expect(await sent(409)).toEqual({ state: 'refused', status: 409 });
   });
 
   it('treats a cut body like any temporary error', async () => {

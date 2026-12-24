@@ -1,0 +1,27 @@
+{
+ "formato": "mfp-revisao/1",
+ "modulo": "04-assistente-ia",
+ "rodada": "2026-12-24-r14",
+ "gerado_em": "2026-12-24T11:33:32",
+ "exportado_em": "2026-12-24T11:35:17Z",
+ "revisor": "Guilherme",
+ "comentario_geral": "Aprovado num cartão da thread \"Implementar o módulo do assistente\" em 2026-12-24 11:35 UTC (\"Aprovar os 2 itens\").",
+ "itens": {
+  "RF:RF-IA-FERRAMENTAS-004": {
+   "decisao": "aprovado",
+   "feedback": "",
+   "hash": "b4d627ddc0f8a8da",
+   "tipo": "RF",
+   "id": "RF-IA-FERRAMENTAS-004",
+   "titulo": "Ferramentas visíveis conforme o papel do usuário"
+  },
+  "CAP:catalogo-de-ferramentas": {
+   "decisao": "aprovado",
+   "feedback": "",
+   "hash": "532ab08e30e3ca2e",
+   "tipo": "CAP",
+   "id": "CAP-IA-FERRAMENTAS",
+   "titulo": "catalogo-de-ferramentas"
+  }
+ }
+}
