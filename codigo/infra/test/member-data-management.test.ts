@@ -34,7 +34,7 @@ const synth = (withBackoffice: boolean) => {
   const { userPool, clients } = new IdentityStack(app, 'identity', config, { env, key, readTable: family.readTable, writeTable: family.writeTable, flags });
   const { api, authorizer } = new ApiStack(app, 'api', config, { env, userPool, clients: Object.values(clients) });
   const operators = new BackofficeIdentityStack(app, 'operators', config, config.backoffice, { env });
-  const tables = new BackofficeDataStack(app, 'tables', config, key, { env });
+  const tables = new BackofficeDataStack(app, 'tables', config, key, { env, alarms });
   const backoffice = new BackofficeStack(app, 'management', config, config.backoffice, {
     env, key, userPool: operators.userPool, webClient: operators.webClient, mcpClients: operators.mcpClients, controlTable: tables.controlTable, auditTable: tables.auditTable, exportBucket: tables.exportBucket, version: 'test',
   });
