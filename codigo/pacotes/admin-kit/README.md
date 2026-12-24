@@ -1,0 +1,51 @@
+---
+id: CODIGO-PACOTES-ADMIN-KIT
+status: proposto
+deriva_de: [ADR-0060, ADR-0061, ADR-0069, ADR-0033]
+afeta: [servicos-cqrs, api-agente, servico-backoffice]
+atualizado: 2026-12-24
+---
+
+# @mfp/admin-kit
+
+O que toda operação de gestão (`Admin<Nome>`, [ADR-0061](../../../03-arquitetura/01-sistema/02-decisoes-adr/0061-api-de-gestao-contrato-unico-espelho-administrativo-e-lotes.md)) tem em comum, para cada serviço escrever só o caso de uso. Usa o [`@mfp/service-kit`](../service-kit/README.md) e lê a política do contrato: papéis, motivo, confirmação e login recente vêm de `x-admin`, e os parâmetros de cabeçalho, de `x-contract.headerParams`.
+
+| Import | Para quem | Conteúdo |
+|---|---|---|
+| `@mfp/admin-kit/core` | `domain`, `application`, `ports` | operador, sessão, `AdminCommand`, `TwoStepCommand`, registro da trilha; sem Fastify nem AWS |
+| `@mfp/admin-kit` | `adapters/inbound`, `main` | `createAdminApi`, `authorizerClaims` |
+| `@mfp/admin-kit/aws` | `main/container.ts` | `operatorEnvironment`, `awsAdminOptions` e os adaptadores do pool e das duas tabelas |
+| `@mfp/admin-kit/local` | `main/local.ts` e testes | operadores do protótipo, trilha e confirmações em memória; o build da Lambda falha se isto chegar a um bundle |
+
+## Ligar um serviço
+
+```ts
+const app = createServiceApp({ /* ... */ authentication: 'own' });
+const admin = createAdminApi(app, { slug: 'family', major: 1, claims: authorizerClaims, clock, ids, ...awsAdminOptions(operatorEnvironment(process.env)) });
+
+admin.query(AdminSearchAccounts, (query, session) => search(query), ({ term }) => ({ term }));
+admin.command(AdminBlockFamily, blockFamily(deps), ({ familyId }) => ({ target: { type: 'family', id: familyId }, familyId }));
+```
+
+- **App próprio.** A operação de gestão fica num app e numa função separados dos das famílias: o login é outro.
+- **`createAdminApi` antes das rotas:** ela instala a sessão do operador.
+- **Terceiro argumento:** sobre quem a operação age, para a trilha. É chamado antes e de novo com o resultado, quando só ele tem o nome ou o id.
+- **`execute` devolve `CommandOutput`** (`{ result }`) e recebe `{ ctx, idempotency }`, para o serviço que grava estado e outbox na mesma transação.
+- **`changes`** diz à trilha o que mudou. Nunca o valor de um dado de saúde.
+- **IaC:** `managementVariables`, `grantManagement` e `managementRoutes`, em [`management-access.ts`](../../infra/lib/services/management-access.ts), com `BackofficeStack.management`.
+
+## O que o pacote faz em cada chamada
+
+1. Lê o operador no pool, confere o canal, as 8 horas de sessão e o papel. Papel mudado vale na próxima chamada.
+2. Recusa com `sensitive_param_in_url` o termo ou o motivo na URL. Aceita-os em `X-Mfp-Admin-Params`: JSON em UTF-8, base64url, com as regras do contrato (`DEC-437`).
+3. Sem o motivo que o contrato pede, responde `reason_required`.
+4. No command de duas etapas, `dryRun` devolve o efeito e um `confirmationId` de uso único, válido por 5 minutos.
+5. Grava a trilha: `requested` antes de um command agir, e o resultado depois. Sem trilha, nada muda e nenhum dado sai.
+
+O termo buscado e o motivo só vão para a trilha, nunca para o log.
+
+**`batch-preview`** (lotes do catálogo) não é tratado aqui: a prévia é o próprio lote, e quem a confere é o serviço.
+
+## Testes (`pnpm test`)
+
+`queries.test.ts` e `commands.test.ts` usam contratos reais por HTTP; `aws.test.ts`, as tabelas e as variáveis. A leitura do pool é provada nos testes do `servico-backoffice`.

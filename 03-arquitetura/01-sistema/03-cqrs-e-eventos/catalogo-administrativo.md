@@ -253,6 +253,15 @@ Schemas: [`codigo/contratos/backoffice/admin/`](../../../codigo/contratos/backof
 
 <!-- admin-contracts:end -->
 
+## Operadores de teste, só em dev
+
+Fora da API administrativa: sem login, com a chave de teste do E2E em `x-mfp-test-key`, e só onde `testAccounts` está ligado na infraestrutura (nunca em `prod`; `DEC-1205`). Schemas: [`codigo/contratos/backoffice/commands/`](../../../codigo/contratos/backoffice/commands/). Sem evento e sem ferramenta MCP.
+
+| ID | Entrada principal | Requisitos |
+|---|---|---|
+| `CMD-CreateTestOperator` | `password` (provisória), `name`, `roles`; o e-mail é gerado pelo servidor | RF-BKO-ACESSO-009 |
+| `CMD-DeleteTestOperator` | `email`, só de operador de teste | RF-BKO-ACESSO-009 |
+
 ## Pontos decididos
 
 Guilherme confirmou os pontos 1, 2, 3 e 5 como propostos e mudou o 4 (2026-12-13, DEC-181).

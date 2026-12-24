@@ -3,7 +3,7 @@ id: CODIGO-PACOTES
 status: rascunho
 deriva_de: [codigo/README, ADR-0030, ADR-0032, ADR-0033, ADR-0034, 03-arquitetura/01-sistema/09-modulos-e-camadas]
 afeta: [web-app, web-admin-app, landing-page, servicos-cqrs, api-agente]
-atualizado: 2026-12-08
+atualizado: 2026-12-24
 ---
 
 # pacotes
@@ -21,6 +21,7 @@ Bibliotecas compartilhadas por mais de um componente, todas pacotes do workspace
 | [`web-runtime/`](web-runtime/README.md) | `@mfp/web-runtime` | Composição (sessão, clientes HTTP, telemetria, `QueryClient`) e providers React; `startWebApp` | ADR-0032 (acrescentado na fundação) | web-app, web-admin-app |
 | [`ui-web/`](ui-web/README.md) | `@mfp/ui` | `ThemeProvider`, classes de largura de janela, componentes `Mfp*`; `styles.css` importa `tokens.css` e `mfp-components.css` de `05-design` | ADR-0025, ADR-0026, ADR-0028 | web-app, web-admin-app, landing-page |
 | [`service-kit/`](service-kit/README.md) | `@mfp/service-kit` | Factory Fastify, correlação, autenticação por claims, idempotência, erros RFC 9457, logger pino | ADR-0033 | servicos-cqrs (e partes genéricas no api-agente) |
+| [`admin-kit/`](admin-kit/README.md) | `@mfp/admin-kit` | Operações de gestão dos serviços: sessão do operador, papéis, motivo, confirmação em duas etapas e registro na trilha | ADR-0061, ADR-0069, DEC-1207 | servico-backoffice e os serviços com operações `Admin*` |
 | [`design-tokens/`](design-tokens/README.md) | (`@mfp/design-tokens`, a criar) | Reservado para o build Style Dictionary que lerá `05-design/design-system/tokens/tokens.json`; **ainda sem código** | [ADR-0025](../../03-arquitetura/01-sistema/02-decisoes-adr/0025-tokens-como-fonte-unica-e-geracao-com-style-dictionary.md) | todos os apps (quando existir) |
 
 `@mfp/contracts` fica em [`../contratos`](../contratos/README.md). Os módulos de design system nativos ficam dentro de cada app: `apps/app-android/core/designsystem` (`:core:designsystem`) e o target `MFPDesignSystem` de `apps/app-ios/Packages/Core`.

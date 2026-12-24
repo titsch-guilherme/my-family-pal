@@ -35,7 +35,7 @@ jobs:
         run: |
           if [ "${{ github.event_name }}" != "pull_request" ]; then echo "agent=true" >> "$GITHUB_OUTPUT"; exit 0; fi
           changed=$(git diff --name-only "$BASE" HEAD)
-          if echo "$changed" | grep -qE '^(codigo/servicos/api-agente/|codigo/servicos/servicos-cqrs/|codigo/pacotes/service-kit/|codigo/contratos/|01-requisitos-funcionais/_artefatos/catalogo-de-textos/|codigo/(package\.json|pnpm-workspace\.yaml|pnpm-lock\.yaml|tsconfig\.base\.json|\.nvmrc)$|\.github/workflows/ci-api-agente\.yml$|\.github/actions/node-setup/)'; then
+          if echo "$changed" | grep -qE '^(codigo/servicos/api-agente/|codigo/servicos/servicos-cqrs/|codigo/pacotes/(admin|service)-kit/|codigo/contratos/|01-requisitos-funcionais/_artefatos/catalogo-de-textos/|codigo/(package\.json|pnpm-workspace\.yaml|pnpm-lock\.yaml|tsconfig\.base\.json|\.nvmrc)$|\.github/workflows/ci-api-agente\.yml$|\.github/actions/node-setup/)'; then
             echo "agent=true" >> "$GITHUB_OUTPUT"
           else
             echo "agent=false" >> "$GITHUB_OUTPUT"

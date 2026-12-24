@@ -1,0 +1,25 @@
+import type { CommandOutput, IdempotencyContext, RequestContext } from '@mfp/service-kit';
+import type { AuditChange, AuditTarget } from './ports.ts';
+import type { Session } from './session.ts';
+
+/** What the operator reads before confirming (first step of the two-step commands). */
+export interface Effect {
+  readonly effect: string;
+  readonly target: AuditTarget;
+}
+
+export interface CommandCall {
+  readonly ctx: RequestContext;
+  /** For the services whose store is `transactional`: the record goes with the state and the outbox. */
+  readonly idempotency: IdempotencyContext;
+}
+
+/** A management command. The contract says whether it takes two steps: then `preview` is required, and checks the same rules. */
+export interface AdminCommand<TBody, TResult = unknown> {
+  preview?(body: TBody, session: Session): Promise<Effect>;
+  execute(body: TBody, session: Session, call: CommandCall): Promise<CommandOutput<TResult>>;
+  /** What the trail keeps of the change made. */
+  changes?(result: TResult): ReadonlyArray<AuditChange>;
+}
+
+export type TwoStepCommand<TBody, TResult = unknown> = AdminCommand<TBody, TResult> & Required<Pick<AdminCommand<TBody, TResult>, 'preview'>>;

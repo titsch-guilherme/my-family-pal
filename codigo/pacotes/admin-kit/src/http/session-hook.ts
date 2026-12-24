@@ -1,9 +1,9 @@
-import { buildActor, commandRoutePath, queryRoutePath, type ServiceApp } from '@mfp/service-kit';
+import { buildActor, type ServiceApp } from '@mfp/service-kit';
 import { DomainError, UnauthorizedError } from '@mfp/service-kit/errors';
 import type { FastifyRequest } from 'fastify';
-import { assertRole, type Session, type TokenClaims } from '../../../application/session.ts';
-import { API_MAJOR, SERVICE_SLUG } from '../../../service-info.ts';
+import { InactiveOperatorError, assertRole, type Session, type TokenClaims } from '../session.ts';
 import type { Auditor } from './auditor.ts';
+import { assertNoneInUrl } from './header-params.ts';
 import type { Operation } from './operations.ts';
 
 declare module 'fastify' {
@@ -31,8 +31,8 @@ const tokenClaims = (claims: Readonly<Record<string, unknown>> | undefined): Tok
 };
 
 export interface SessionHookOptions {
-  readonly side: 'command' | 'query';
-  readonly operations: ReadonlyArray<Operation>;
+  /** By the path of the route, filled as the routes are registered. */
+  readonly operations: ReadonlyMap<string, Operation>;
   readonly claims: ClaimsSource;
   readonly open: (claims: TokenClaims) => Promise<Session>;
   readonly auditor: Auditor;
@@ -42,13 +42,10 @@ export interface SessionHookOptions {
  * Identity and role of every operation, before the body is even parsed. A refusal goes to the audit trail too
  * (RN-BKO-AUDIT-001).
  */
-export const installOperatorSession = (app: ServiceApp, { side, operations, claims, open, auditor }: SessionHookOptions): void => {
-  const pathOf = side === 'command' ? commandRoutePath : queryRoutePath;
-  const byPath = new Map(operations.map((operation) => [pathOf({ slug: SERVICE_SLUG, major: API_MAJOR, name: operation.name }), operation]));
-
+export const installOperatorSession = (app: ServiceApp, { operations, claims, open, auditor }: SessionHookOptions): void => {
   app.decorateRequest('operatorSession', undefined);
   app.addHook('onRequest', async (request) => {
-    const operation = byPath.get(request.routeOptions.url ?? '');
+    const operation = operations.get(request.routeOptions.url ?? '');
     if (!operation) return;
     request.operation = operation.name;
     const token = tokenClaims(claims(request));
@@ -58,8 +55,12 @@ export const installOperatorSession = (app: ServiceApp, { side, operations, clai
       request.actor = buildActor(session.operator.operatorId, {}, undefined, 'admin');
       request.log = request.log.child({ actor_hash: app.mfp.pseudonymize(session.operator.operatorId), channel: session.channel });
       assertRole(session, operation.roles);
+      assertNoneInUrl(request, operation);
     } catch (error) {
-      if (error instanceof DomainError) await auditor.refused(request, operation, error.code, { token });
+      if (error instanceof DomainError) {
+        const known = error instanceof InactiveOperatorError ? { operator: error.operator, channel: error.channel } : {};
+        await auditor.record(request, operation, 'refused', { token, ...known }, error.code);
+      }
       throw error;
     }
   });
