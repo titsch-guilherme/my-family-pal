@@ -6,6 +6,7 @@ data: 2026-12-08
 executado_por: Claude (Opus 5.5), com dois agentes em paralelo (requisitos e código; design)
 pedido: "faça o merge back da main (módulo 01 aprovado) e incorpore as decisões da r01 do 06-landing-page nos requisitos e no design"
 atualizado: 2026-12-08
+resumo: "Revisão r01 da landing incorporada: URLs e código em inglês (HARD), lista de espera antes do lançamento, `support@`, merge da main"
 ---
 
 # Iteração 18: revisão r01 da landing incorporada

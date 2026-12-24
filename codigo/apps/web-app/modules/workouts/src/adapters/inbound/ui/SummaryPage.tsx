@@ -2,31 +2,40 @@
 // changes to the workout (RF-SAU-EXECUCAO-008), saved without network (RF-SAU-EXECUCAO-009 C02) and who recorded a
 // dependent's session (RF-SAU-EXECUCAO-010).
 //
+// With `?session=<id>` it is the summary of a workout already saved (SavedSummaryPage, RF-SAU-EXECUCAO-017).
+//
 // Route `/workouts/session/summary` (?member=<memberId>; ?state=resumo|porFazer|corrigir|incompleto|descartar|salvo|
 // semRede|semRecorde with fake adapters). It is the last page of the session (DEC-560): the same segments of the
 // exercises, and swiping right goes back to the workout.
 
-import { ActionDock, Banner, BannerIcon, Button, Card, Checkbox, Dialog, Field, MuscleLegend, MuscleMap, Screen, StatGroup, StepProgress, TopBar, iconButtonClass, useSnackbar } from '@mfp/ui';
-import { routes, uiLocale } from '@mfp/web-navigation';
+import { ActionDock, Banner, BannerIcon, Button, Card, Checkbox, Dialog, Field, Screen, StepProgress, TopBar, iconButtonClass, useSnackbar } from '@mfp/ui';
+import { routes } from '@mfp/web-navigation';
 import { useQueryClient } from '@tanstack/react-query';
-import { useEffect, useState, type FormEvent } from 'react';
-import { Link, Navigate, useNavigate } from 'react-router';
+import { useEffect, useState } from 'react';
+import { Link, Navigate, useNavigate, useSearchParams } from 'react-router';
 import { useProtoState, useSessionUseCases } from '../../../di/workouts-dependencies.tsx';
-import { muscleName } from '../../../domain/exercises.ts';
-import { doneSets, hasChanges, isDone, missingExercises, perDumbbell, recordSets, roundHalf, sessionChanges, setOneRm, setValues, summarize, totalSetCount, weighted, type ActiveSession, type SessionExercise, type SessionSet } from '../../../domain/session.ts';
-import type { Household, Member, Muscle } from '../../../domain/workouts.ts';
+import { hasChanges, missingExercises, sessionChanges, summarize, totalSetCount, type ActiveSession, type SessionSet } from '../../../domain/session.ts';
+import type { Household, Member } from '../../../domain/workouts.ts';
 import { ICON, Icon } from './session-icons.tsx';
-import { loadUnitLabel, storedLoad, useLoadUnit } from './load-unit.ts';
-import { formatKg, formatLoad, formatNumber, formatRest, formatWeekdayDate, listAnd, parseNumber } from './session-format.ts';
+import { useLoadUnit } from './load-unit.ts';
+import { formatWeekdayDate, listAnd } from './session-format.ts';
 import { LoadError, Loading, withMember } from './SessionPages.tsx';
+import { SavedSummaryPage } from './SavedSummaryPage.tsx';
 import { keys, settle, shownBy } from './library-common.tsx';
 import { useSessionChanges, useSessionData } from './session-state.ts';
 import { sessionSteps, useSwipe } from './session-steps.ts';
+import { EXERCISES_SHOWN, ExerciseSets, MusclesCard, SummaryStats, changeLinesOf, praise } from './summary-parts.tsx';
 import { t } from './texts.ts';
 
-const EXERCISES_SHOWN = 4;
-
 export function SummaryPage() {
+  const [params] = useSearchParams();
+  const proto = useProtoState();
+  // The workout the assistant saved (RF-SAU-EXECUCAO-017); without `session`, the one in progress.
+  const saved = params.get('session') ?? (proto?.startsWith('jaSalvo') ? `s-${proto}` : null);
+  return saved ? <SavedSummaryPage key={saved} sessionId={saved} /> : <FinishSummaryPage />;
+}
+
+function FinishSummaryPage() {
   // Loads in the unit of whoever uses the app; re-renders when it changes (RN-SAU-EXECUCAO-016).
   useLoadUnit();
   const { state, setSession, retry } = useSessionData();
@@ -36,8 +45,6 @@ export function SummaryPage() {
   if (!session) return <Navigate to={withMember(routes.workouts.root(), household, member)} replace />;
   return <Summary household={household} member={member} session={session} setSession={setSession} />;
 }
-
-const muscleList = (muscles: ReadonlyArray<Muscle>) => listAnd(muscles.map((m) => muscleName(m, uiLocale()).toLocaleLowerCase(uiLocale())));
 
 function Summary({ household, member, session, setSession }: { readonly household: Household; readonly member: Member; readonly session: ActiveSession; readonly setSession: (s: ActiveSession | null) => void }) {
   const uc = useSessionUseCases();
@@ -74,13 +81,7 @@ function Summary({ household, member, session, setSession }: { readonly househol
   const swipe = useSwipe(() => offline || navigate(back, { replace: true }), () => undefined);
   const pending = missing.length > 0;
   const none = summary.setCount === 0;
-  const changes = sessionChanges(session);
-  // What "Atualizar o treino" would take: each swap, each new rest and the supersets, one per line.
-  const changeLines = [
-    ...changes.swaps.map((x) => t.summary.updateWorkoutHelp(x.from, x.to, session.workoutName ?? '')),
-    ...changes.rests.map((x) => t.health.joinDot(x.name, t.session.restChip(formatRest(x.seconds)))),
-    ...changes.supersets.map((names) => t.health.joinDot(t.workouts.superset, listAnd(names))),
-  ];
+  const changeLines = changeLinesOf(sessionChanges(session), session.workoutName);
   const [loadsDiffer, setLoadsDiffer] = useState(false);
   useEffect(() => {
     const controller = new AbortController();
@@ -94,7 +95,6 @@ function Summary({ household, member, session, setSession }: { readonly househol
    * treino" waits until every correction got there.
    */
   const correct = (exercise: number, set: number, values: SessionSet) => run((s) => uc.corrected(s, exercise, set, values), (s) => uc.saveSet(s, exercise, set));
-  const recordsText = summary.recordCount === 1 ? t.summary.countRecordsOne(1) : t.summary.countRecords(summary.recordCount);
   const viewerName = household.members.find((m) => m.memberId === household.viewerMemberId)?.displayName ?? member.displayName;
 
   // The list keeps what it last read: without this it showed "Treino em andamento", with "Continuar", for the
@@ -241,32 +241,12 @@ function Summary({ household, member, session, setSession }: { readonly househol
         <h1 className="mfp-rs-title" id="rs-title">
           {none ? t.summary.emptyTitle : pending ? t.summary.titlePending : t.summary.title}
         </h1>
-        <p className="mfp-rs-sub">{none ? t.summary.emptyBody : pending ? (missing.length === 1 ? t.summary.pendingBody(missing[0]!) : t.summary.incompleteBody(listAnd(missing))) : summary.recordCount > 0 ? t.summary.subtitle(viewerName, recordsText) : t.summary.subtitleNoRecords(viewerName)}</p>
+        <p className="mfp-rs-sub">{none ? t.summary.emptyBody : pending ? (missing.length === 1 ? t.summary.pendingBody(missing[0]!) : t.summary.incompleteBody(listAnd(missing))) : praise(viewerName, summary)}</p>
         {pending && !none ? <p className="mfp-rs-left">{t.session.stepPartial(summary.setCount, total)}</p> : null}
       </div>
-      <StatGroup
-        className="mfp-rs-stats"
-        stats={[
-          { label: t.summary.duration, value: t.health.durationMinutes(summary.durationMinutes) },
-          { label: t.summary.volume, value: formatKg(summary.volumeKg) },
-          { label: t.summary.sets, value: formatNumber(summary.setCount) },
-          { label: t.summary.records, value: formatNumber(summary.recordCount), accent: summary.recordCount > 0 },
-        ]}
-      />
+      <SummaryStats summary={summary} />
       <div className="mfp-rs-grid">
-        <Card>
-          <h2 className="mfp-card__title">{t.summary.musclesWorked}</h2>
-          <MuscleMap
-            style={{ marginTop: 12 }}
-            primary={summary.musclesPrimary}
-            secondary={summary.musclesSecondary}
-            frontCaption={t.health.mapFront}
-            backCaption={t.health.mapBack}
-            frontLabel={t.health.joinDot(t.health.mapFront, t.exercises.primaryList(muscleList(summary.musclesPrimary)))}
-            backLabel={t.health.joinDot(t.health.mapBack, t.exercises.secondaryList(muscleList(summary.musclesSecondary)))}
-          />
-          <MuscleLegend primary={t.health.musclePrimary} secondary={t.health.muscleSecondary} />
-        </Card>
+        <MusclesCard summary={summary} />
         {none ? null : (
         <div className="mfp-rs-list">
           <h2 className="mfp-text-title">{worked.length === 1 ? t.workouts.countExercisesOne(1) : t.workouts.countExercises(worked.length)}</h2>
@@ -311,116 +291,5 @@ function Summary({ household, member, session, setSession }: { readonly househol
       </Card>
       )}
     </Screen>
-  );
-}
-
-/**
- * One exercise of the summary: its sets (load × reps), the "Recorde" mark and the estimated 1RM per set. Tapping a set
- * opens its fields under the table (RF-SAU-EXECUCAO-007 C06). `typed`: the prototype's corrigir state.
- */
-function ExerciseSets({ exercise, onCorrect, typed }: { readonly exercise: SessionExercise; readonly onCorrect?: (set: number, values: SessionSet) => void; readonly typed?: { readonly set: number; readonly load: string } }) {
-  const [editing, setEditing] = useState<number | null>(typed?.set ?? null);
-  const records = recordSets(exercise);
-  const count = doneSets(exercise);
-  const head = count === 1 ? t.health.countSetsOne(1) : t.health.countSets(count);
-  return (
-    <section className="mfp-rs-ex">
-      <h3>
-        {exercise.exerciseName} <span>{perDumbbell(exercise) ? t.health.joinDot(head, t.health.perDumbbell) : head}</span>
-      </h3>
-      {exercise.swappedFrom ? <p className="mfp-rs-swapped">{t.summary.swappedToday(exercise.swappedFrom.exerciseName)}</p> : null}
-      <table className="mfp-rs-sets">
-        <thead>
-          <tr>
-            <th scope="col">{t.health.colSet}</th>
-            <th scope="col">{t.summary.colWeightReps}</th>
-            <th scope="col">{t.summary.col1rm}</th>
-          </tr>
-        </thead>
-        <tbody>
-          {exercise.sets.map((set, i) =>
-            isDone(set) ? (
-              <tr key={i}>
-                <td>{i + 1}</td>
-                <td>
-                  {onCorrect ? (
-                    <button type="button" aria-label={`${t.summary.editSet(i + 1)}: ${valueText(exercise, set)}`} aria-expanded={editing === i} onClick={() => setEditing(editing === i ? null : i)}>
-                      {valueText(exercise, set)}
-                      {records.has(i) ? (
-                        <span className="mfp-set-row__record">
-                          <Icon d="M12 3.5l2.6 5.3 5.8.8-4.2 4.1 1 5.8L12 16.8l-5.2 2.7 1-5.8-4.2-4.1 5.8-.8z" />
-                          {t.health.recordBadge}
-                        </span>
-                      ) : null}
-                    </button>
-                  ) : (
-                    <>
-                      {valueText(exercise, set)}
-                      {records.has(i) ? (
-                        <span className="mfp-set-row__record">
-                          <Icon d="M12 3.5l2.6 5.3 5.8.8-4.2 4.1 1 5.8L12 16.8l-5.2 2.7 1-5.8-4.2-4.1 5.8-.8z" />
-                          {t.health.recordBadge}
-                        </span>
-                      ) : null}
-                    </>
-                  )}
-                </td>
-                <td>{oneRmCell(exercise, set.reps, setOneRm(set))}</td>
-              </tr>
-            ) : null,
-          )}
-        </tbody>
-      </table>
-      {onCorrect && editing !== null && exercise.sets[editing] ? (
-        <EditSet
-          key={editing}
-          exercise={exercise}
-          index={editing}
-          {...(typed ? { load: typed.load } : {})}
-          onDone={(values) => {
-            setEditing(null);
-            if (values) onCorrect(editing, values);
-          }}
-        />
-      ) : null}
-    </section>
-  );
-}
-
-/** "19,5 kg", "— (mais de 12)" above 12 reps, "—" without load (RN-SAU-EXERCICIO-006). */
-function oneRmCell(ex: SessionExercise, reps: number | undefined, oneRm: number | null): string {
-  if (!weighted(ex)) return '—';
-  if (reps !== undefined && reps > 12) return t.summary.oneRmOverReps(formatNumber(12));
-  return oneRm === null ? '—' : formatKg(roundHalf(oneRm));
-}
-
-/** "14 kg × 12", "12 repetições" or the seconds of a timed set. */
-const valueText = (ex: SessionExercise, set: SessionSet): string =>
-  weighted(ex) && set.loadKg !== undefined ? t.health.setWeightReps(formatKg(set.loadKg), formatNumber(set.reps ?? 0)) : set.reps === 1 ? t.health.countRepsOne(1) : t.health.countReps(set.reps ?? 0);
-
-/** The fields that correct a set; "Pronto" (or the keyboard's send key) takes them when they are filled. */
-function EditSet({ exercise, index, load: typedLoad, onDone }: { readonly exercise: SessionExercise; readonly index: number; readonly load?: string; readonly onDone: (values: SessionSet | null) => void }) {
-  const set = exercise.sets[index]!;
-  const timed = set.reps === undefined && set.durationSeconds !== undefined;
-  const count = timed ? set.durationSeconds : set.reps;
-  const [load, setLoad] = useState(typedLoad ?? (set.loadKg === undefined ? '' : formatLoad(set.loadKg)));
-  const [reps, setReps] = useState(count === undefined ? '' : formatNumber(count));
-  const kg = weighted(exercise) ? parseNumber(load) : null;
-  const n = parseNumber(reps);
-  const filled = n !== null && n > 0 && (!weighted(exercise) || kg !== null || set.loadKg === undefined);
-  const submit = (e: FormEvent) => {
-    e.preventDefault();
-    if (!filled) return;
-    const total = Math.round(n);
-    onDone(setValues({ ...(timed ? { durationSeconds: total } : { reps: total }), ...(kg !== null ? { loadKg: storedLoad(kg) } : {}) }));
-  };
-  return (
-    <form className="mfp-rs-edit" aria-label={t.summary.editSet(index + 1)} onSubmit={submit}>
-      {weighted(exercise) ? <Field label={t.summary.setWeight(index + 1, loadUnitLabel())} inputMode="decimal" enterKeyHint="done" value={load} onChange={(e) => setLoad(e.target.value)} /> : null}
-      <Field label={t.health.colReps} inputMode="numeric" enterKeyHint="done" value={reps} onChange={(e) => setReps(e.target.value)} />
-      <Button type="submit" disabled={!filled}>
-        {t.summary.editDone}
-      </Button>
-    </form>
   );
 }

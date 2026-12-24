@@ -8,6 +8,8 @@ import type { DependentsReader, MemberContextReader } from '../ports/member-cont
 const DEFAULT_PAGE_SIZE = 20;
 const CURSOR_FORMAT = /^[\w-]+$/;
 
+export type ListMyActions = ReturnType<typeof listMyActionsHandler>;
+
 export interface ListMyActionsDeps {
   readonly members: MemberContextReader;
   readonly dependents: DependentsReader;
@@ -16,7 +18,7 @@ export interface ListMyActionsDeps {
 }
 
 const viewOf = (userId: string, memberId: string | undefined, record: ActionRecord) => {
-  const { actionId, occurredAt, tool, summary, outcome, confirmation, targetMemberId, targetName } = record;
+  const { actionId, occurredAt, tool, summary, outcome, confirmation, targetMemberId, targetName, undoneAt } = record;
   return {
     actionId,
     occurredAt,
@@ -24,6 +26,7 @@ const viewOf = (userId: string, memberId: string | undefined, record: ActionReco
     summary,
     outcome,
     confirmation,
+    ...(undoneAt ? { undone: true } : {}),
     ...(targetMemberId && targetName && targetMemberId !== memberId ? { target: { memberId: targetMemberId, displayName: targetName } } : {}),
     ...(record.userId === userId ? {} : { requestedBy: record.requestedBy }),
   };

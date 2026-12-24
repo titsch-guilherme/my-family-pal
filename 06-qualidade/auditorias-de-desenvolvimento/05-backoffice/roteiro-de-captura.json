@@ -1,5 +1,5 @@
 {
-  "descricao": "O que capturar do backoffice (web-admin-app). As rotas usam os dados de exemplo do build local (`?state=` escolhe o caso) e só existem nele (ADR-0067). Só `expanded` e `large`: o painel não tem layout próprio para telas estreitas. O módulo ainda não tem código; a rota é conferida na implementação de cada capacidade.",
+  "descricao": "O que capturar do backoffice (web-admin-app). As rotas usam os dados de exemplo do build local (`?state=` escolhe o caso) e só existem nele (ADR-0067). Só `expanded` e `large`: o painel não tem layout próprio para telas estreitas. O módulo ainda não tem código; a rota é conferida na implementação de cada capacidade. Nas capturas de Operadores, `prototipo_ocultar` tira do protótipo o que ainda não foi construído (Lotes, Trilha e a aba Clientes MCP e API): tirar cada seletor quando a área dele for entregue. O código do autenticador não tem captura: a página é do login gerenciado do Cognito (DEC-1201).",
   "capturas": [
     {
       "id": "bko-busca-resultados",
@@ -72,6 +72,7 @@
       "tela": "Busca",
       "estado": "leitura",
       "rfs": [
+        "RF-BKO-VISAO-001",
         "RF-BKO-ACESSO-007"
       ],
       "criterios": [
@@ -144,13 +145,35 @@
       "rfs": [
         "RF-BKO-CATBASE-005"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-BKO-CATBASE-005:C03"
+      ],
       "descricao": "Correção salva (Desfazer)",
       "plataformas": [
         "web"
       ],
       "web": {
         "rota": "catalog?state=salvo",
+        "tamanhos": [
+          "expanded",
+          "large"
+        ]
+      }
+    },
+    {
+      "id": "bko-catalogo-desativar",
+      "tela": "Catalogo",
+      "estado": "desativar",
+      "rfs": [
+        "RF-BKO-CATBASE-005"
+      ],
+      "criterios": [],
+      "descricao": "Desativar: confirmação",
+      "plataformas": [
+        "web"
+      ],
+      "web": {
+        "rota": "catalog?state=desativar",
         "tamanhos": [
           "expanded",
           "large"
@@ -175,6 +198,26 @@
       ],
       "web": {
         "rota": "catalog?state=sugestoes",
+        "tamanhos": [
+          "expanded",
+          "large"
+        ]
+      }
+    },
+    {
+      "id": "bko-catalogo-recusar",
+      "tela": "Catalogo",
+      "estado": "recusar",
+      "rfs": [
+        "RF-BKO-CATBASE-006"
+      ],
+      "criterios": [],
+      "descricao": "Recusar sugestão: confirmação",
+      "plataformas": [
+        "web"
+      ],
+      "web": {
+        "rota": "catalog?state=recusar",
         "tamanhos": [
           "expanded",
           "large"
@@ -266,28 +309,6 @@
       }
     },
     {
-      "id": "bko-entrar-codigo-reserva",
-      "tela": "Entrar",
-      "estado": "codigoReserva",
-      "rfs": [
-        "RF-BKO-ACESSO-008"
-      ],
-      "criterios": [
-        "RF-BKO-ACESSO-008:C01"
-      ],
-      "descricao": "Código do autenticador (reserva)",
-      "plataformas": [
-        "web"
-      ],
-      "web": {
-        "rota": "sign-in?state=codigoReserva",
-        "tamanhos": [
-          "expanded",
-          "large"
-        ]
-      }
-    },
-    {
       "id": "bko-entrar-recuperar",
       "tela": "Entrar",
       "estado": "recuperar",
@@ -303,10 +324,23 @@
         "web"
       ],
       "web": {
-        "rota": "sign-in?state=recuperar",
+        "rota": "",
         "tamanhos": [
           "expanded",
           "large"
+        ],
+        "passos": [
+          {
+            "sessao": {
+              "mfp.dev-session.signed-out": "1"
+            }
+          },
+          {
+            "ir": "auth/sign-in"
+          },
+          {
+            "clicar": "Perdi minha passkey"
+          }
         ]
       }
     },
@@ -328,6 +362,108 @@
       ],
       "web": {
         "rota": "sign-in?state=autorizarCliente",
+        "tamanhos": [
+          "expanded",
+          "large"
+        ]
+      }
+    },
+    {
+      "id": "bko-entrar-aprovar-acao",
+      "tela": "Entrar",
+      "estado": "aprovarAcao",
+      "rfs": [
+        "RF-BKO-MCP-004"
+      ],
+      "criterios": [
+        "RF-BKO-MCP-004:C03"
+      ],
+      "descricao": "Aprovar ação pedida pelo MCP",
+      "plataformas": [
+        "web"
+      ],
+      "web": {
+        "rota": "approve/req_4830",
+        "cookies": "manter",
+        "tamanhos": [
+          "expanded",
+          "large"
+        ]
+      }
+    },
+    {
+      "id": "bko-entrar-acao-aprovada",
+      "tela": "Entrar",
+      "estado": "acaoAprovada",
+      "rfs": [
+        "RF-BKO-MCP-004"
+      ],
+      "criterios": [
+        "RF-BKO-MCP-004:C03"
+      ],
+      "descricao": "Ação do MCP aprovada",
+      "plataformas": [
+        "web"
+      ],
+      "web": {
+        "rota": "approve/req_4830",
+        "cookies": "manter",
+        "tamanhos": [
+          "expanded",
+          "large"
+        ],
+        "passos": [
+          {
+            "clicar": "Aprovar com passkey"
+          }
+        ]
+      }
+    },
+    {
+      "id": "bko-entrar-acao-recusada",
+      "tela": "Entrar",
+      "estado": "acaoRecusada",
+      "rfs": [
+        "RF-BKO-MCP-004"
+      ],
+      "criterios": [
+        "RF-BKO-MCP-004:C05"
+      ],
+      "descricao": "Ação do MCP recusada",
+      "plataformas": [
+        "web"
+      ],
+      "web": {
+        "rota": "approve/req_4830",
+        "cookies": "manter",
+        "tamanhos": [
+          "expanded",
+          "large"
+        ],
+        "passos": [
+          {
+            "clicar": "Recusar"
+          }
+        ]
+      }
+    },
+    {
+      "id": "bko-entrar-pedido-invalido",
+      "tela": "Entrar",
+      "estado": "pedidoInvalido",
+      "rfs": [
+        "RF-BKO-MCP-004"
+      ],
+      "criterios": [
+        "RF-BKO-MCP-004:C05"
+      ],
+      "descricao": "Pedido do MCP vencido ou inválido",
+      "plataformas": [
+        "web"
+      ],
+      "web": {
+        "rota": "approve/req_0000",
+        "cookies": "manter",
         "tamanhos": [
           "expanded",
           "large"
@@ -1241,8 +1377,6 @@
         "RF-BKO-CATBASE-004"
       ],
       "criterios": [
-        "RF-BKO-CATBASE-002:C04",
-        "RF-BKO-CATBASE-002:C05",
         "RF-BKO-CATBASE-004:C01",
         "RF-BKO-CATBASE-004:C02"
       ],
@@ -1273,6 +1407,29 @@
       ],
       "web": {
         "rota": "catalog/batches?state=validando",
+        "tamanhos": [
+          "expanded",
+          "large"
+        ]
+      }
+    },
+    {
+      "id": "bko-lotes-recusado",
+      "tela": "Lotes",
+      "estado": "recusado",
+      "rfs": [
+        "RF-BKO-CATBASE-002"
+      ],
+      "criterios": [
+        "RF-BKO-CATBASE-002:C04",
+        "RF-BKO-CATBASE-002:C05"
+      ],
+      "descricao": "Arquivo recusado",
+      "plataformas": [
+        "web"
+      ],
+      "web": {
+        "rota": "catalog/batches?state=recusado",
         "tamanhos": [
           "expanded",
           "large"
@@ -1396,31 +1553,38 @@
       "tela": "Operadores",
       "estado": "lista",
       "rfs": [
-        "RF-BKO-ACESSO-006",
-        "RF-BKO-ACESSO-007"
+        "RF-BKO-ACESSO-006"
       ],
-      "criterios": [
-        "RF-BKO-ACESSO-006:C01"
-      ],
+      "criterios": [],
       "descricao": "Operadores",
       "plataformas": [
         "web"
       ],
       "web": {
-        "rota": "operators?state=lista",
+        "rota": "operators",
+        "fuso": "Pacific/Auckland",
+        "passos": [
+          {
+            "esperar": "O que cada papel pode fazer"
+          }
+        ],
         "tamanhos": [
           "expanded",
           "large"
         ]
-      }
+      },
+      "prototipo_ocultar": [
+        ".mfp-nav-rail__item[href*=\"Lotes\"]",
+        ".mfp-nav-rail__item[href*=\"Trilha\"]",
+        ".mfp-tabs__tab:nth-child(2)"
+      ]
     },
     {
       "id": "bko-operadores-convidar",
       "tela": "Operadores",
       "estado": "convidar",
       "rfs": [
-        "RF-BKO-ACESSO-006",
-        "RF-BKO-ACESSO-007"
+        "RF-BKO-ACESSO-006"
       ],
       "criterios": [],
       "descricao": "Convidar operador",
@@ -1428,12 +1592,105 @@
         "web"
       ],
       "web": {
-        "rota": "operators?state=convidar",
+        "rota": "operators",
+        "fuso": "Pacific/Auckland",
+        "passos": [
+          {
+            "clicar": "Convidar operador"
+          },
+          {
+            "preencher": {
+              "campo": "Nome",
+              "valor": "Dani"
+            }
+          },
+          {
+            "preencher": {
+              "campo": "E-mail de trabalho",
+              "valor": "dani@my-family-pal.com"
+            }
+          },
+          {
+            "preencher": {
+              "campo": "Motivo",
+              "valor": "Entrou no time"
+            }
+          },
+          {
+            "desfocar": true
+          }
+        ],
         "tamanhos": [
           "expanded",
           "large"
         ]
-      }
+      },
+      "prototipo_ocultar": [
+        ".mfp-nav-rail__item[href*=\"Lotes\"]",
+        ".mfp-nav-rail__item[href*=\"Trilha\"]",
+        ".mfp-tabs__tab:nth-child(2)"
+      ]
+    },
+    {
+      "id": "bko-operadores-convidado",
+      "tela": "Operadores",
+      "estado": "convidado",
+      "rfs": [
+        "RF-BKO-ACESSO-006"
+      ],
+      "criterios": [
+        "RF-BKO-ACESSO-006:C01"
+      ],
+      "descricao": "Convite enviado",
+      "plataformas": [
+        "web"
+      ],
+      "web": {
+        "rota": "operators",
+        "fuso": "Pacific/Auckland",
+        "passos": [
+          {
+            "clicar": "Convidar operador"
+          },
+          {
+            "preencher": {
+              "campo": "Nome",
+              "valor": "Dani"
+            }
+          },
+          {
+            "preencher": {
+              "campo": "E-mail de trabalho",
+              "valor": "dani@my-family-pal.com"
+            }
+          },
+          {
+            "preencher": {
+              "campo": "Motivo",
+              "valor": "Entrou no time"
+            }
+          },
+          {
+            "clicar": {
+              "texto": "Enviar convite",
+              "ultimo": true,
+              "exato": true
+            }
+          },
+          {
+            "esperar": "Convite enviado para"
+          }
+        ],
+        "tamanhos": [
+          "expanded",
+          "large"
+        ]
+      },
+      "prototipo_ocultar": [
+        ".mfp-nav-rail__item[href*=\"Lotes\"]",
+        ".mfp-nav-rail__item[href*=\"Trilha\"]",
+        ".mfp-tabs__tab:nth-child(2)"
+      ]
     },
     {
       "id": "bko-operadores-mudar-papel",
@@ -1450,12 +1707,35 @@
         "web"
       ],
       "web": {
-        "rota": "operators?state=mudarPapel",
+        "rota": "operators",
+        "fuso": "Pacific/Auckland",
+        "passos": [
+          {
+            "clicar": "Mudar papel: Bia"
+          },
+          {
+            "marcar": "Curador de catálogo"
+          },
+          {
+            "preencher": {
+              "campo": "Motivo",
+              "valor": "Passa a ajudar o time de conteúdo"
+            }
+          },
+          {
+            "desfocar": true
+          }
+        ],
         "tamanhos": [
           "expanded",
           "large"
         ]
-      }
+      },
+      "prototipo_ocultar": [
+        ".mfp-nav-rail__item[href*=\"Lotes\"]",
+        ".mfp-nav-rail__item[href*=\"Trilha\"]",
+        ".mfp-tabs__tab:nth-child(2)"
+      ]
     },
     {
       "id": "bko-operadores-papel-mudado",
@@ -1470,12 +1750,42 @@
         "web"
       ],
       "web": {
-        "rota": "operators?state=papelMudado",
+        "rota": "operators",
+        "fuso": "Pacific/Auckland",
+        "passos": [
+          {
+            "clicar": "Mudar papel: Bia"
+          },
+          {
+            "marcar": "Curador de catálogo"
+          },
+          {
+            "preencher": {
+              "campo": "Motivo",
+              "valor": "Passa a ajudar o time de conteúdo"
+            }
+          },
+          {
+            "clicar": {
+              "texto": "Confirmar",
+              "ultimo": true,
+              "exato": true
+            }
+          },
+          {
+            "esperar": "Papéis de Bia"
+          }
+        ],
         "tamanhos": [
           "expanded",
           "large"
         ]
-      }
+      },
+      "prototipo_ocultar": [
+        ".mfp-nav-rail__item[href*=\"Lotes\"]",
+        ".mfp-nav-rail__item[href*=\"Trilha\"]",
+        ".mfp-tabs__tab:nth-child(2)"
+      ]
     },
     {
       "id": "bko-operadores-desativar",
@@ -1492,12 +1802,35 @@
         "web"
       ],
       "web": {
-        "rota": "operators?state=desativar",
+        "rota": "operators",
+        "fuso": "Pacific/Auckland",
+        "passos": [
+          {
+            "clicar": "Desativar: Bia"
+          },
+          {
+            "preencher": {
+              "campo": "Motivo",
+              "valor": "Saiu da empresa"
+            }
+          },
+          {
+            "desfocar": true
+          },
+          {
+            "topo": "tudo"
+          }
+        ],
         "tamanhos": [
           "expanded",
           "large"
         ]
-      }
+      },
+      "prototipo_ocultar": [
+        ".mfp-nav-rail__item[href*=\"Lotes\"]",
+        ".mfp-nav-rail__item[href*=\"Trilha\"]",
+        ".mfp-tabs__tab:nth-child(2)"
+      ]
     },
     {
       "id": "bko-operadores-desativado",
@@ -1512,12 +1845,170 @@
         "web"
       ],
       "web": {
-        "rota": "operators?state=desativado",
+        "rota": "operators",
+        "fuso": "Pacific/Auckland",
+        "passos": [
+          {
+            "clicar": "Desativar: Bia"
+          },
+          {
+            "preencher": {
+              "campo": "Motivo",
+              "valor": "Saiu da empresa"
+            }
+          },
+          {
+            "clicar": {
+              "texto": "Desativar",
+              "ultimo": true,
+              "exato": true
+            }
+          },
+          {
+            "topo": "tudo"
+          },
+          {
+            "esperar": "foi desativado"
+          }
+        ],
         "tamanhos": [
           "expanded",
           "large"
         ]
-      }
+      },
+      "prototipo_ocultar": [
+        ".mfp-nav-rail__item[href*=\"Lotes\"]",
+        ".mfp-nav-rail__item[href*=\"Trilha\"]",
+        ".mfp-tabs__tab:nth-child(2)"
+      ]
+    },
+    {
+      "id": "bko-operadores-redefinir",
+      "tela": "Operadores",
+      "estado": "redefinir",
+      "rfs": [
+        "RF-BKO-ACESSO-008"
+      ],
+      "criterios": [
+        "RF-BKO-ACESSO-008:C02"
+      ],
+      "descricao": "Redefinir métodos: confirmação",
+      "plataformas": [
+        "web"
+      ],
+      "web": {
+        "rota": "operators",
+        "fuso": "Pacific/Auckland",
+        "passos": [
+          {
+            "clicar": "Redefinir métodos: Bia"
+          },
+          {
+            "preencher": {
+              "campo": "Motivo",
+              "valor": "Perdeu o celular e o computador"
+            }
+          },
+          {
+            "desfocar": true
+          }
+        ],
+        "tamanhos": [
+          "expanded",
+          "large"
+        ]
+      },
+      "prototipo_ocultar": [
+        ".mfp-nav-rail__item[href*=\"Lotes\"]",
+        ".mfp-nav-rail__item[href*=\"Trilha\"]",
+        ".mfp-tabs__tab:nth-child(2)"
+      ]
+    },
+    {
+      "id": "bko-operadores-redefinido",
+      "tela": "Operadores",
+      "estado": "redefinido",
+      "rfs": [
+        "RF-BKO-ACESSO-008"
+      ],
+      "criterios": [],
+      "descricao": "Métodos redefinidos",
+      "plataformas": [
+        "web"
+      ],
+      "web": {
+        "rota": "operators",
+        "fuso": "Pacific/Auckland",
+        "passos": [
+          {
+            "clicar": "Redefinir métodos: Bia"
+          },
+          {
+            "preencher": {
+              "campo": "Motivo",
+              "valor": "Perdeu o celular e o computador"
+            }
+          },
+          {
+            "clicar": {
+              "texto": "Redefinir",
+              "ultimo": true,
+              "exato": true
+            }
+          },
+          {
+            "esperar": "foram redefinidos"
+          }
+        ],
+        "tamanhos": [
+          "expanded",
+          "large"
+        ]
+      },
+      "prototipo_ocultar": [
+        ".mfp-nav-rail__item[href*=\"Lotes\"]",
+        ".mfp-nav-rail__item[href*=\"Trilha\"]",
+        ".mfp-tabs__tab:nth-child(2)"
+      ]
+    },
+    {
+      "id": "bko-operadores-sem-permissao",
+      "tela": "Operadores",
+      "estado": "semPermissao",
+      "rfs": [
+        "RF-BKO-ACESSO-006",
+        "RF-BKO-ACESSO-007"
+      ],
+      "criterios": [
+        "RF-BKO-ACESSO-006:C05",
+        "RF-BKO-ACESSO-007:C01",
+        "RF-BKO-ACESSO-007:C02"
+      ],
+      "descricao": "Suporte abre o endereço de Operadores",
+      "plataformas": [
+        "web"
+      ],
+      "web": {
+        "rota": "",
+        "passos": [
+          {
+            "sessao": {
+              "mfp.fake.operator-access": "support"
+            }
+          },
+          {
+            "ir": "operators"
+          }
+        ],
+        "tamanhos": [
+          "expanded",
+          "large"
+        ]
+      },
+      "prototipo_ocultar": [
+        ".mfp-nav-rail__item[href*=\"Lotes\"]",
+        ".mfp-nav-rail__item[href*=\"Trilha\"]"
+      ]
     },
     {
       "id": "bko-operadores-clientes",
@@ -1627,12 +2118,24 @@
         "web"
       ],
       "web": {
-        "rota": "assistant-monitoring?state=painel",
+        "rota": "assistant-monitoring",
+        "passos": [
+          {
+            "esperar": "Famílias mais perto do teto"
+          }
+        ],
         "tamanhos": [
           "expanded",
           "large"
         ]
-      }
+      },
+      "prototipo_ocultar": [
+        ".mfp-nav-rail__item[href*=\"Lotes\"]",
+        ".mfp-nav-rail__item[href*=\"Trilha\"]",
+        ".mfp-tabs__tab:nth-child(4)",
+        ".mfp-tabs__tab:nth-child(5)",
+        ".mfp-tabs__tab:nth-child(6)"
+      ]
     },
     {
       "id": "bko-uso-do-assistente-config",
@@ -1646,23 +2149,32 @@
       ],
       "criterios": [
         "RF-BKO-USOIA-001:C01",
-        "RF-BKO-USOIA-002:C01",
-        "RF-BKO-USOIA-004:C01",
         "RF-BKO-USOIA-004:C03",
-        "RF-BKO-USOIA-006:C01",
-        "RF-BKO-USOIA-006:C02"
+        "RF-BKO-USOIA-006:C01"
       ],
       "descricao": "Teto e limites",
       "plataformas": [
         "web"
       ],
       "web": {
-        "rota": "assistant-monitoring/limits?state=config",
+        "rota": "assistant-monitoring/limits",
+        "passos": [
+          {
+            "esperar": "Histórico"
+          }
+        ],
         "tamanhos": [
           "expanded",
           "large"
         ]
-      }
+      },
+      "prototipo_ocultar": [
+        ".mfp-nav-rail__item[href*=\"Lotes\"]",
+        ".mfp-nav-rail__item[href*=\"Trilha\"]",
+        ".mfp-tabs__tab:nth-child(4)",
+        ".mfp-tabs__tab:nth-child(5)",
+        ".mfp-tabs__tab:nth-child(6)"
+      ]
     },
     {
       "id": "bko-uso-do-assistente-impacto",
@@ -1679,19 +2191,346 @@
         "web"
       ],
       "web": {
-        "rota": "assistant-monitoring/limits?state=impacto",
+        "rota": "assistant-monitoring/limits",
+        "passos": [
+          {
+            "preencher": {
+              "campo": "Teto",
+              "valor": "2,00"
+            }
+          },
+          {
+            "preencher": {
+              "campo": "Motivo",
+              "valor": "Custo do mês acima do orçamento"
+            }
+          },
+          {
+            "clicar": {
+              "texto": "Salvar",
+              "exato": true
+            }
+          },
+          {
+            "esperar": "ficam sem o assistente agora"
+          },
+          {
+            "desfocar": true
+          },
+          {
+            "topo": true
+          }
+        ],
         "tamanhos": [
           "expanded",
           "large"
         ]
-      }
+      },
+      "prototipo_ocultar": [
+        ".mfp-nav-rail__item[href*=\"Lotes\"]",
+        ".mfp-nav-rail__item[href*=\"Trilha\"]",
+        ".mfp-tabs__tab:nth-child(4)",
+        ".mfp-tabs__tab:nth-child(5)",
+        ".mfp-tabs__tab:nth-child(6)"
+      ]
+    },
+    {
+      "id": "bko-uso-do-assistente-impacto-sobe",
+      "tela": "UsoDoAssistente",
+      "estado": "impactoSobe",
+      "rfs": [
+        "RF-BKO-USOIA-002"
+      ],
+      "criterios": [
+        "RF-BKO-USOIA-002:C01"
+      ],
+      "descricao": "Teto mais alto: famílias que voltam",
+      "plataformas": [
+        "web"
+      ],
+      "web": {
+        "rota": "assistant-monitoring/limits",
+        "passos": [
+          {
+            "preencher": {
+              "campo": "Teto",
+              "valor": "4,00"
+            }
+          },
+          {
+            "preencher": {
+              "campo": "Motivo",
+              "valor": "calibração após 30 dias"
+            }
+          },
+          {
+            "clicar": {
+              "texto": "Salvar",
+              "exato": true
+            }
+          },
+          {
+            "esperar": "voltam a ter o assistente agora"
+          },
+          {
+            "desfocar": true
+          },
+          {
+            "topo": true
+          }
+        ],
+        "tamanhos": [
+          "expanded",
+          "large"
+        ]
+      },
+      "prototipo_ocultar": [
+        ".mfp-nav-rail__item[href*=\"Lotes\"]",
+        ".mfp-nav-rail__item[href*=\"Trilha\"]",
+        ".mfp-tabs__tab:nth-child(4)",
+        ".mfp-tabs__tab:nth-child(5)",
+        ".mfp-tabs__tab:nth-child(6)"
+      ]
+    },
+    {
+      "id": "bko-uso-do-assistente-impacto-limite",
+      "tela": "UsoDoAssistente",
+      "estado": "impactoLimite",
+      "rfs": [
+        "RF-BKO-USOIA-004"
+      ],
+      "criterios": [
+        "RF-BKO-USOIA-004:C01"
+      ],
+      "descricao": "Limite do pedido: cortes em 7 dias",
+      "plataformas": [
+        "web"
+      ],
+      "web": {
+        "rota": "assistant-monitoring/limits",
+        "passos": [
+          {
+            "preencher": {
+              "campo": "Chamadas de ferramenta",
+              "valor": "10"
+            }
+          },
+          {
+            "preencher": {
+              "campo": "Motivo",
+              "valor": "calibração após 30 dias"
+            }
+          },
+          {
+            "clicar": {
+              "texto": "Salvar",
+              "exato": true
+            }
+          },
+          {
+            "esperar": "nos últimos 7 dias"
+          },
+          {
+            "desfocar": true
+          },
+          {
+            "topo": true
+          }
+        ],
+        "tamanhos": [
+          "expanded",
+          "large"
+        ]
+      },
+      "prototipo_ocultar": [
+        ".mfp-nav-rail__item[href*=\"Lotes\"]",
+        ".mfp-nav-rail__item[href*=\"Trilha\"]",
+        ".mfp-tabs__tab:nth-child(4)",
+        ".mfp-tabs__tab:nth-child(5)",
+        ".mfp-tabs__tab:nth-child(6)"
+      ]
+    },
+    {
+      "id": "bko-uso-do-assistente-fora-da-faixa",
+      "tela": "UsoDoAssistente",
+      "estado": "foraDaFaixa",
+      "rfs": [
+        "RF-BKO-USOIA-002",
+        "RF-BKO-USOIA-004"
+      ],
+      "criterios": [
+        "RF-BKO-USOIA-002:C03",
+        "RF-BKO-USOIA-004:C02"
+      ],
+      "descricao": "Teto e limite fora da faixa",
+      "plataformas": [
+        "web"
+      ],
+      "web": {
+        "rota": "assistant-monitoring/limits",
+        "passos": [
+          {
+            "preencher": {
+              "campo": "Teto",
+              "valor": "0,00"
+            }
+          },
+          {
+            "preencher": {
+              "campo": "Chamadas de ferramenta",
+              "valor": "50"
+            }
+          },
+          {
+            "preencher": {
+              "campo": "Motivo",
+              "valor": "calibração após 30 dias"
+            }
+          },
+          {
+            "clicar": {
+              "texto": "Salvar",
+              "exato": true
+            }
+          },
+          {
+            "esperar": "O teto precisa ficar entre"
+          },
+          {
+            "desfocar": true
+          },
+          {
+            "topo": true
+          }
+        ],
+        "tamanhos": [
+          "expanded",
+          "large"
+        ]
+      },
+      "prototipo_ocultar": [
+        ".mfp-nav-rail__item[href*=\"Lotes\"]",
+        ".mfp-nav-rail__item[href*=\"Trilha\"]",
+        ".mfp-tabs__tab:nth-child(4)",
+        ".mfp-tabs__tab:nth-child(5)",
+        ".mfp-tabs__tab:nth-child(6)"
+      ]
+    },
+    {
+      "id": "bko-uso-do-assistente-salvo",
+      "tela": "UsoDoAssistente",
+      "estado": "salvo",
+      "rfs": [
+        "RF-BKO-USOIA-002",
+        "RF-BKO-USOIA-006"
+      ],
+      "criterios": [],
+      "descricao": "Mudança salva",
+      "plataformas": [
+        "web"
+      ],
+      "web": {
+        "rota": "assistant-monitoring/limits",
+        "passos": [
+          {
+            "preencher": {
+              "campo": "Teto",
+              "valor": "2,00"
+            }
+          },
+          {
+            "preencher": {
+              "campo": "Motivo",
+              "valor": "Custo do mês acima do orçamento"
+            }
+          },
+          {
+            "clicar": {
+              "texto": "Salvar",
+              "exato": true
+            }
+          },
+          {
+            "esperar": "ficam sem o assistente agora"
+          },
+          {
+            "clicar": {
+              "texto": "Confirmar",
+              "exato": true
+            }
+          },
+          {
+            "esperar": "Mudança salva"
+          },
+          {
+            "desfocar": true
+          },
+          {
+            "topo": true
+          }
+        ],
+        "tamanhos": [
+          "expanded",
+          "large"
+        ]
+      },
+      "prototipo_ocultar": [
+        ".mfp-nav-rail__item[href*=\"Lotes\"]",
+        ".mfp-nav-rail__item[href*=\"Trilha\"]",
+        ".mfp-tabs__tab:nth-child(4)",
+        ".mfp-tabs__tab:nth-child(5)",
+        ".mfp-tabs__tab:nth-child(6)"
+      ]
+    },
+    {
+      "id": "bko-uso-do-assistente-config-leitura",
+      "tela": "UsoDoAssistente",
+      "estado": "configLeitura",
+      "rfs": [
+        "RF-BKO-USOIA-001"
+      ],
+      "criterios": [
+        "RF-BKO-USOIA-001:C02"
+      ],
+      "descricao": "Teto e limites para Suporte e Leitura",
+      "plataformas": [
+        "web"
+      ],
+      "web": {
+        "rota": "",
+        "passos": [
+          {
+            "sessao": {
+              "mfp.fake.operator-access": "support"
+            }
+          },
+          {
+            "ir": "assistant-monitoring/limits"
+          },
+          {
+            "esperar": "Histórico"
+          }
+        ],
+        "tamanhos": [
+          "expanded",
+          "large"
+        ]
+      },
+      "prototipo_ocultar": [
+        ".mfp-nav-rail__item[href*=\"Lotes\"]",
+        ".mfp-nav-rail__item[href*=\"Trilha\"]",
+        ".mfp-tabs__tab:nth-child(4)",
+        ".mfp-tabs__tab:nth-child(5)",
+        ".mfp-tabs__tab:nth-child(6)"
+      ]
     },
     {
       "id": "bko-uso-do-assistente-familias",
       "tela": "UsoDoAssistente",
       "estado": "familias",
       "rfs": [
-        "RF-BKO-USOIA-002"
+        "RF-BKO-USOIA-001",
+        "RF-BKO-USOIA-003"
       ],
       "criterios": [],
       "descricao": "Exceções por família",
@@ -1699,12 +2538,24 @@
         "web"
       ],
       "web": {
-        "rota": "assistant-monitoring/exceptions?state=familias",
+        "rota": "assistant-monitoring/exceptions",
+        "passos": [
+          {
+            "esperar": "Exceções de teto ativas"
+          }
+        ],
         "tamanhos": [
           "expanded",
           "large"
         ]
-      }
+      },
+      "prototipo_ocultar": [
+        ".mfp-nav-rail__item[href*=\"Lotes\"]",
+        ".mfp-nav-rail__item[href*=\"Trilha\"]",
+        ".mfp-tabs__tab:nth-child(4)",
+        ".mfp-tabs__tab:nth-child(5)",
+        ".mfp-tabs__tab:nth-child(6)"
+      ]
     },
     {
       "id": "bko-uso-do-assistente-mcp",

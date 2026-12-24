@@ -10,7 +10,7 @@ import { join } from 'node:path';
 import { afterAll, describe, expect, it } from 'vitest';
 import { WILDCARD_RESOURCE_ACTIONS } from '../lib/nag.ts';
 
-type Statement = { Effect: string; Action: string | string[]; Resource: unknown };
+type Statement = { Effect: string; Action: string | string[]; Resource: unknown; Condition?: unknown };
 type Resource = { Type: string; Properties?: Record<string, unknown> };
 type StackTemplate = { name: string; resources: Record<string, Resource> };
 
@@ -74,7 +74,12 @@ const PUBLIC_ROUTES = {
     'POST /api/waitlist/v1/unsubscribe',
   ],
   dev: [
+    // The MCP server checks the token itself: its 401 says where to sign in (ADR-0062).
+    'ANY /mcp',
+    'GET /.well-known/oauth-protected-resource/mcp',
     'POST /api/auth/v1/session',
+    'POST /api/backoffice/v1/commands/CreateTestOperator',
+    'POST /api/backoffice/v1/commands/DeleteTestOperator',
     'POST /api/family/v1/commands/CreateTestAccount',
     'POST /api/family/v1/commands/DeleteTestAccount',
   ],
@@ -82,7 +87,8 @@ const PUBLIC_ROUTES = {
 
 /** Functions allowed to write the write table of their service (policy id prefix in the service stack). */
 // BaseCatalogLoad: the base food catalog load applied at deploy, partition CATALOG#base only (ADR-0074 item 3).
-const WRITE_TABLE_WRITERS = ['Command', 'TestAccountPurge', 'InviteExpiry', 'Notifications', 'BaseCatalogLoad'];
+// AdminCommand: the commands of the backoffice, one function per service that has them (ADR-0061).
+const WRITE_TABLE_WRITERS = ['Command', 'AdminCommand', 'TestAccountPurge', 'InviteExpiry', 'Notifications', 'BaseCatalogLoad'];
 const WRITE_ACTIONS = ['dynamodb:PutItem', 'dynamodb:UpdateItem', 'dynamodb:DeleteItem', 'dynamodb:BatchWriteItem'];
 
 describe.each(['dev', 'prod'] as const)('environment app %s', (env) => {
@@ -97,6 +103,7 @@ describe.each(['dev', 'prod'] as const)('environment app %s', (env) => {
       'svc-identidade-familia',
       'svc-lista-de-espera',
       'svc-saude',
+      'svc-tarefas-e-calendario',
     ]);
   });
 
@@ -144,12 +151,55 @@ describe.each(['dev', 'prod'] as const)('environment app %s', (env) => {
   it.runIf(env === 'dev')('svc-agente: reaches its own table and nothing of the other services', () => {
     const stack = services.find((s) => s.name === 'mfp-dev-svc-agente')!;
     const tables = statements(stack).filter((s) => actions(s).some((action) => action.startsWith('dynamodb:')));
-    // The answers, and the erasure of a deleted account.
-    expect(tables).toHaveLength(2);
+    expect(tables.length).toBeGreaterThan(0);
     for (const table of tables) {
       expect(actions(table)).not.toContain('dynamodb:Scan');
       expect(new Set(JSON.stringify(table.Resource).match(/mfp-dev-[a-z-]+/g))).toEqual(new Set(['mfp-dev-svc-agente-data']));
     }
+  });
+
+  it.runIf(env === 'dev')('svc-agente: no function reads what a person sent to the team (ADR-0053 §5)', () => {
+    const stack = services.find((s) => s.name === 'mfp-dev-svc-agente')!;
+    const onCopies = statements(stack).filter((s) => JSON.stringify(s.Resource).includes('SharedTable') && actions(s).some((action) => action.startsWith('dynamodb:')));
+    const reads = onCopies.filter((s) => !actions(s).every((action) => ['dynamodb:PutItem', 'dynamodb:DeleteItem', 'dynamodb:BatchWriteItem'].includes(action)));
+    // The answers and the erasure of a deleted account look for the copies to delete.
+    expect(reads).toHaveLength(2);
+    for (const read of reads) {
+      expect(actions(read)).toEqual(['dynamodb:Query']);
+      expect(read.Condition).toEqual({
+        'ForAllValues:StringEquals': { 'dynamodb:Attributes': ['PK', 'SK', 'conversationId'] },
+        StringEquals: { 'dynamodb:Select': 'SPECIFIC_ATTRIBUTES' },
+      });
+    }
+    // A write of a single item can return the one it replaces or deletes.
+    const writesOfOne = onCopies.filter((s) => actions(s).some((action) => ['dynamodb:PutItem', 'dynamodb:DeleteItem'].includes(action)));
+    expect(writesOfOne).toHaveLength(1);
+    expect(writesOfOne[0]!.Condition).toEqual({ StringEqualsIfExists: { 'dynamodb:ReturnValues': 'NONE' } });
+  });
+
+  it.runIf(env === 'dev')('svc-agente: a photo is private, short-lived and only of the chat (ADR-0055)', () => {
+    const data = services.concat(stacks).find((s) => s.name === 'mfp-dev-svc-agente-data')!;
+    const [[, photos], ...others] = ofType(data, 'AWS::S3::Bucket') as [[string, Resource]];
+    expect(others).toEqual([]);
+    expect(photos.Properties).toMatchObject({
+      LifecycleConfiguration: { Rules: [{ ExpirationInDays: 1, Status: 'Enabled' }] },
+      PublicAccessBlockConfiguration: { BlockPublicAcls: true, BlockPublicPolicy: true, IgnorePublicAcls: true, RestrictPublicBuckets: true },
+      BucketEncryption: { ServerSideEncryptionConfiguration: [{ ServerSideEncryptionByDefault: { SSEAlgorithm: 'aws:kms' } }] },
+      CorsConfiguration: { CorsRules: [{ AllowedMethods: ['PUT'], AllowedHeaders: ['content-type'] }] },
+    });
+    expect(photos.Properties).not.toHaveProperty('VersioningConfiguration');
+    expect(JSON.stringify(photos.Properties?.['CorsConfiguration'])).not.toContain('"*"');
+
+    const stack = services.find((s) => s.name === 'mfp-dev-svc-agente')!;
+    const reach = statements(stack).filter((s) => actions(s).some((action) => action.startsWith('s3:')));
+    expect(reach.map((s) => [s.id.startsWith('ChatServiceRole'), actions(s)])).toEqual([
+      [true, ['s3:PutObject', 's3:GetObject', 's3:DeleteObject']],
+      [true, ['s3:ListBucket']],
+    ]);
+    expect(JSON.stringify(reach[0]?.Resource)).toContain('/photos/*');
+    // The other wildcards of the function are the ones of the tracing and of the environment key.
+    const wild = statements(stack).filter((s) => s.id.startsWith('ChatServiceRole') && JSON.stringify(s.Resource).includes('*'));
+    expect(new Set(wild.flatMap(actions))).toEqual(new Set(['s3:PutObject', 's3:GetObject', 's3:DeleteObject', 'xray:PutTraceSegments', 'xray:PutTelemetryRecords']));
   });
 
   it.runIf(env === 'dev')('svc-agente: calls one model, through its US profile, always with the content filter', () => {
@@ -164,10 +214,18 @@ describe.each(['dev', 'prod'] as const)('environment app %s', (env) => {
     const chat = ofType(stack, 'AWS::Lambda::Function').map(([, r]) => r.Properties as Record<string, any>).find((p) => p['FunctionName'] === 'mfp-dev-agente-chat')!;
     expect(chat['Environment'].Variables).toMatchObject({ MODEL_ID: expect.stringMatching(/^us\./), GUARDRAIL_ID: expect.anything(), GUARDRAIL_VERSION: expect.anything() });
     const [[, guardrail]] = ofType(stack, 'AWS::Bedrock::Guardrail') as [[string, Resource]];
-    const policy = guardrail.Properties?.['ContentPolicyConfig'] as { FiltersConfig: { Type: string }[]; ContentFiltersTierConfig: unknown };
+    const policy = guardrail.Properties?.['ContentPolicyConfig'] as { FiltersConfig: { Type: string; InputModalities?: string[] }[]; ContentFiltersTierConfig: unknown };
     expect(policy.FiltersConfig.map(({ Type }) => Type)).toContain('PROMPT_ATTACK');
+    expect(policy.FiltersConfig.filter(({ InputModalities }) => InputModalities?.includes('IMAGE')).map(({ Type }) => Type)).toEqual(['HATE', 'INSULTS', 'SEXUAL', 'VIOLENCE']);
     // The only tier that reads Portuguese.
     expect(policy.ContentFiltersTierConfig).toEqual({ TierName: 'STANDARD' });
+  });
+
+  it.runIf(env === 'dev')('svc-agente: a proposal saved only in part reaches the alarms (ADR-0054 §5)', () => {
+    const stack = services.find((s) => s.name === 'mfp-dev-svc-agente')!;
+    const [, filter] = ofType(stack, 'AWS::Logs::MetricFilter')[0]!;
+    expect(filter.Properties).toMatchObject({ FilterPattern: '{ $.event = "proposal.not_undone" }', MetricTransformations: [{ MetricName: 'ProposalNotUndone', MetricValue: '1' }] });
+    expect(ofType(stack, 'AWS::CloudWatch::Alarm').map(([, r]) => r.Properties)).toContainEqual(expect.objectContaining({ MetricName: 'ProposalNotUndone', Threshold: 0, AlarmActions: [expect.anything()] }));
   });
 
   it.runIf(env === 'dev')('svc-agente: a deleted account, and no other event, reaches the erasure of the history', () => {
@@ -180,10 +238,10 @@ describe.each(['dev', 'prod'] as const)('environment app %s', (env) => {
   it.runIf(env === 'dev')('the web origin lets the web-app call the API of the assistant', () => {
     const preview = stacks.find((s) => s.name === 'mfp-dev-preview')!;
     const [[, amplify]] = ofType(preview, 'AWS::Amplify::App') as [[string, Resource]];
-    expect(JSON.stringify(amplify.Properties?.['CustomHeaders'])).toMatch(/connect-src[^;]*dataplane[^;]*mfpdevagentapiid/i);
+    expect(JSON.stringify(amplify.Properties?.['CustomHeaders'])).toMatch(/connect-src[^;]*dataplane[^;]*mfpdevagentapiid[^;]*mfp-dev-agente-photos-444444444444\.s3\.us-east-1/i);
   });
 
-  it.each(['svc-alimentacao', 'svc-identidade-familia', 'svc-lista-de-espera', 'svc-saude'])(
+  it.each(['svc-alimentacao', 'svc-identidade-familia', 'svc-lista-de-espera', 'svc-saude', 'svc-tarefas-e-calendario'])(
     '%s: only the functions that own the writes can write the write table',
     (service) => {
       const stack = services.find((s) => s.name === `mfp-${env}-${service}`)!;
@@ -196,7 +254,7 @@ describe.each(['dev', 'prod'] as const)('environment app %s', (env) => {
     },
   );
 
-  it.each(['svc-alimentacao', 'svc-identidade-familia', 'svc-lista-de-espera', 'svc-saude'])(
+  it.each(['svc-alimentacao', 'svc-identidade-familia', 'svc-lista-de-espera', 'svc-saude', 'svc-tarefas-e-calendario'])(
     '%s: every queue is a DLQ or has one, every queue requires TLS and the outbox Pipe has a DLQ',
     (service) => {
       const stack = services.find((s) => s.name === `mfp-${env}-${service}`)!;

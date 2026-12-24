@@ -1,6 +1,7 @@
 // Operators of the backoffice over HTTP, with the pool in memory (RF-BKO-ACESSO-003, -004, -005, -006, -007, -008).
 import AdminGetMyOperator from '@mfp/contracts/backoffice/admin/queries/AdminGetMyOperator.v1.json' with { type: 'json' };
 import AdminListOperators from '@mfp/contracts/backoffice/admin/queries/AdminListOperators.v1.json' with { type: 'json' };
+import { LOCAL_MCP_CLIENT } from '@mfp/admin-kit/local';
 import { describe, expect, it } from 'vitest';
 import { MINUTE, REASON, START, makeApi } from './helpers.ts';
 
@@ -43,6 +44,7 @@ describe('managing operators (RF-BKO-ACESSO-006)', () => {
     expect((await api.query('bia', 'AdminListOperators')).statusCode).toBe(403);
     const answer = await api.confirm('rafa', 'AdminChangeOperatorRoles', { operatorId: 'bia', roles: ['support', 'platform-admin'], reason: REASON });
     expect(answer.json().result).toEqual({ previous: ['support'], current: ['support', 'platform-admin'] });
+    expect(api.trail.records.at(-1)).toMatchObject({ result: 'done', recentPasskey: true, changes: [{ field: 'roles', before: ['support'], after: ['support', 'platform-admin'] }] });
     expect((await api.query('bia', 'AdminListOperators')).statusCode).toBe(200);
   });
 
@@ -124,6 +126,15 @@ describe('session', () => {
       sessionExpiresAt: new Date(START.getTime() + 8 * HOUR - 2 * MINUTE).toISOString(),
     });
     expect(Object.keys(answer).sort()).toEqual([...AdminGetMyOperator.properties.result.required].sort());
+  });
+
+  it('tells an AI client the passkeys the dashboard counted, and no recent sign-in', async () => {
+    const api = await makeApi();
+    const claims = { client_id: LOCAL_MCP_CLIENT };
+    const mine = async (options = {}) => (await api.query('bia', 'AdminGetMyOperator', options)).json();
+    expect(await mine({ claims })).toMatchObject({ channel: 'mcp', recentPasskeyUntil: null, operator: { factors: { passkeys: 0 } } });
+    expect((await mine()).operator.factors.passkeys).toBe(1);
+    expect((await mine({ claims })).operator.factors.passkeys).toBe(1);
   });
 
   it('RF-BKO-ACESSO-005 C02 asks for a new sign-in after 8 hours', async () => {

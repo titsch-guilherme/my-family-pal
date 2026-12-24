@@ -18,6 +18,9 @@ export const PT_BR = {
     nutrition: 'Alimentação',
     diary: 'Diário',
   },
+  shell: {
+    loadingModule: (module: string) => `Carregando ${module}…`,
+  },
   foods: {
     skeletonBody: 'Catálogo de alimentos e macros por membro. (esqueleto)',
     empty: 'Nenhum alimento cadastrado',
@@ -76,6 +79,17 @@ export const PT_BR = {
     menuMealsTitle: 'Usar no cardápio',
     menuMealsHint: (name: string) => `O cardápio pode sugerir ${name} nas refeições marcadas, na medida padrão. Sem nenhuma marcada, ele só entra pelo diário.`,
     menuMealsSaved: 'Refeições do cardápio salvas.',
+    byIngredients: 'Pelos ingredientes',
+    compositeServingHelp: (amount: string) => `A porção é a soma dos ingredientes: ${amount}.`,
+    compositeServing: (serving: string, amount: string) => `${serving} (${amount})`,
+    macrosLine: (carbs: string, protein: string, fat: string) => `Carboidrato ${carbs} g · Proteína ${protein} g · Gordura ${fat} g`,
+    removeIngredient: (name: string) => `Tirar ${name}`,
+    duplicateIngredient: 'Este alimento já está nos ingredientes.',
+    errorServingNameRequired: 'Informe o nome da porção.',
+    errorServingTooLarge: 'Os ingredientes podem somar no máximo 5 kg.',
+    errorCompositeCycle: 'Um alimento não pode ser feito dele mesmo.',
+    errorCompositeFood: 'Os valores e os alérgenos deste alimento vêm dos ingredientes dele.',
+    errorInComposites: (names: string) => `Este alimento é ingrediente de ${names}. Tire-o de lá antes de excluir.`,
     editFood: 'Editar alimento',
     dietBadgeVegan: 'Vegano',
     dietBadgeVegetarian: 'Vegetariano',
@@ -103,6 +117,9 @@ export const PT_BR = {
   },
   navigation: {
     nutritionSections: 'Seções de alimentação',
+  },
+  data: {
+    offlineAction: 'Sem conexão. Tente quando estiver online',
   },
   nutrition: {
     breakfast: 'Café da manhã',
@@ -385,6 +402,13 @@ export const PT_BR = {
   recipes: {
     lunchAndDinner: 'Almoço e jantar',
     snacks: 'Lanches',
+    ingredients: 'Ingredientes',
+    addIngredient: 'Adicionar ingrediente',
+    ingredient: 'Ingrediente',
+    ingredientValues: (amount: string, kcal: string, carbs: string, protein: string, fat: string) => `${amount} = ${kcal} kcal · C ${carbs} g · P ${protein} g · G ${fat} g`,
+    foodLine: (source: string, amount: string, kcal: string) => `${source} · ${amount} · ${kcal} kcal`,
+    familyCatalog: 'Da família',
+    chooseIngredient: 'Escolha o ingrediente',
   },
   health: {
     unitKg: 'kg',
@@ -419,6 +443,9 @@ export const EN_US: Texts = {
     foods: 'Foods',
     nutrition: 'Nutrition',
     diary: 'Diary',
+  },
+  shell: {
+    loadingModule: (module: string) => `Loading ${module}…`,
   },
   foods: {
     skeletonBody: 'Food catalog and macros per member. (skeleton)',
@@ -478,6 +505,17 @@ export const EN_US: Texts = {
     menuMealsTitle: 'Use on the menu',
     menuMealsHint: (name: string) => `The menu can suggest ${name} in the marked meals, in the default measure. With none marked, it only goes in through the diary.`,
     menuMealsSaved: 'Menu meals saved.',
+    byIngredients: 'By ingredients',
+    compositeServingHelp: (amount: string) => `The serving is the sum of the ingredients: ${amount}.`,
+    compositeServing: (serving: string, amount: string) => `${serving} (${amount})`,
+    macrosLine: (carbs: string, protein: string, fat: string) => `Carbs ${carbs} g · Protein ${protein} g · Fat ${fat} g`,
+    removeIngredient: (name: string) => `Remove ${name}`,
+    duplicateIngredient: 'This food is already one of the ingredients.',
+    errorServingNameRequired: 'Enter the serving name.',
+    errorServingTooLarge: 'The ingredients can add up to at most 5 kg.',
+    errorCompositeCycle: 'A food cannot be made of itself.',
+    errorCompositeFood: 'The values and allergens of this food come from its ingredients.',
+    errorInComposites: (names: string) => `This food is an ingredient of ${names}. Take it out before deleting.`,
     editFood: 'Edit food',
     dietBadgeVegan: 'Vegan',
     dietBadgeVegetarian: 'Vegetarian',
@@ -505,6 +543,9 @@ export const EN_US: Texts = {
   },
   navigation: {
     nutritionSections: 'Food sections',
+  },
+  data: {
+    offlineAction: "Offline. Try again when you're online",
   },
   nutrition: {
     breakfast: 'Breakfast',
@@ -787,6 +828,13 @@ export const EN_US: Texts = {
   recipes: {
     lunchAndDinner: 'Lunch and dinner',
     snacks: 'Snacks',
+    ingredients: 'Ingredients',
+    addIngredient: 'Add ingredient',
+    ingredient: 'Ingredient',
+    ingredientValues: (amount: string, kcal: string, carbs: string, protein: string, fat: string) => `${amount} = ${kcal} kcal · C ${carbs} g · P ${protein} g · F ${fat} g`,
+    foodLine: (source: string, amount: string, kcal: string) => `${source} · ${amount} · ${kcal} kcal`,
+    familyCatalog: 'Family',
+    chooseIngredient: 'Choose the ingredient',
   },
   health: {
     unitKg: 'kg',

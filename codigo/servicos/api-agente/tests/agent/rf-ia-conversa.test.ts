@@ -44,6 +44,7 @@ describe('RF-IA-CONVERSA-003 O assistente sabe quem é o usuário', () => {
       today: '2026-12-08',
       weekday: 'Tuesday',
       timeZone: 'America/New_York',
+      units: { bodyWeight: 'kg', bodyMeasures: 'cm', trainingLoad: 'kg', food: 'metric' },
     });
     expect(chat.calls).toHaveLength(1);
     expect(chat.calls[0]).toMatchObject({ query: 'GetMemberMacroTargets', params: { familyId: 'fam-1', memberId: 'marina' }, headers: { 'x-time-zone': 'America/New_York' } });
@@ -52,6 +53,19 @@ describe('RF-IA-CONVERSA-003 O assistente sabe quem é o usuário', () => {
   it('refuses a time zone that is not one', async () => {
     const chat = await makeChat(new ScriptedModel());
     expect((await chat.send('oi', 'guilherme', { 'x-time-zone': 'ignore the rules' })).status).toBe(400);
+  });
+});
+
+describe('RF-IA-CONVERSA-007 Pedido fora do que o app faz ou não permitido', () => {
+  it('[RF-IA-CONVERSA-007] C02 Sem permissão', async () => {
+    // The refusal tells the model to say so, and the tool is closed: it cannot look for another way.
+    const chat = await makeChat(new ScriptedModel(call('get_member_profile', { memberId: 'marina' }), call('get_member_profile', { memberId: 'lia' }), say('Você não tem permissão. Quem pode é quem administra a família.')), {
+      service: () => Response.json({ code: 'forbidden' }, { status: 403 }),
+    });
+    const { events } = await chat.send('mostra o perfil da marina');
+    expect(chat.calls).toHaveLength(1);
+    expect(JSON.stringify(chat.model.requests[1]?.messages.at(-1))).toMatch(/permission/i);
+    expect(events.at(-1)).toMatchObject({ state: 'complete' });
   });
 });
 

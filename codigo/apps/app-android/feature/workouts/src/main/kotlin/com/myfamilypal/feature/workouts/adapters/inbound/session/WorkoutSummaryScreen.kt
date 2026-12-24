@@ -100,7 +100,7 @@ fun WorkoutSummaryScreen(vm: WorkoutSummaryViewModel, snackbar: SnackbarHostStat
                 SummaryEffect.NotSaved -> snackbar.showSnackbar(res.getString(R.string.workouts_error))
                 // Saved without network: the "Não sincronizada" banner on the summary says it (ResumoTreino · semRede).
                 is SummaryEffect.Saved -> if (e.outcome.synced) {
-                    val next = e.outcome.nextDay?.let { d -> e.outcome.nextWorkout?.let { res.getString(R.string.workouts_day_with_name, d, it) } ?: res.getString(R.string.workouts_day_n, d) }
+                    val next = e.outcome.nextDay?.let { d -> e.outcome.nextWorkout?.let { res.getString(R.string.workouts_day_with_name, d.toString(), it) } ?: res.getString(R.string.workouts_day_n, d.toString()) }
                     snackbar.showSnackbar(next?.let { res.getString(R.string.summary_saved, it) } ?: res.getString(R.string.summary_saved_plain))
                     if (leaveAfterSave) navigator.back()
                 }

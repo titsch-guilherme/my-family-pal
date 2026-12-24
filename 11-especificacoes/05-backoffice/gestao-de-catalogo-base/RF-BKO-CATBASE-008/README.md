@@ -4,7 +4,7 @@ status: gerado
 rf: RF-BKO-CATBASE-008
 deriva_de: [01-requisitos-funcionais/05-backoffice/capacidades/gestao-de-catalogo-base]
 afeta: [servico-alimentacao, web-admin-app]
-atualizado: 2026-12-23
+atualizado: 2026-12-24
 ---
 
 # RF-BKO-CATBASE-008 — Histórico do item e dos lotes
@@ -32,4 +32,4 @@ Requisito: [RF-BKO-CATBASE-008](../../../../01-requisitos-funcionais/05-backoffi
 
 ## Design
 
-[Catalogo](../../../../05-design/telas/3-aprovado/backoffice/Catalogo/README.md), [Lotes](../../../../05-design/telas/3-aprovado/backoffice/Lotes/README.md) · fluxos: [02-lote-do-catalogo](../../../../05-design/fluxos/3-aprovado/backoffice/02-lote-do-catalogo/README.md) · componentes do design system: Avatar, Badge, Banner, Button, Card, Chip, DataTable, Field, InlineConfirm, NavigationRail, ProgressBar, SegmentedControl, Snackbar, StatGroup
+[Catalogo](../../../../05-design/telas/3-aprovado/backoffice/Catalogo/README.md), [Lotes](../../../../05-design/telas/3-aprovado/backoffice/Lotes/README.md) · fluxos: [02-lote-do-catalogo](../../../../05-design/fluxos/3-aprovado/backoffice/02-lote-do-catalogo/README.md) · componentes do design system: Avatar, Badge, Banner, Button, Card, Checkbox, Chip, DataTable, Field, InlineConfirm, NavigationRail, ProgressBar, SegmentedControl, Sheet, Snackbar, StatGroup

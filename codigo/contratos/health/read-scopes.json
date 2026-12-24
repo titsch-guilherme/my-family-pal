@@ -67,7 +67,8 @@
     "GetWorkoutSessionSummary": {
       "kinds": [
         "session",
-        "exercise"
+        "exercise",
+        "workout"
       ],
       "item": {
         "kind": "session",
@@ -109,6 +110,15 @@
       ],
       "item": {
         "kind": "profile",
+        "param": "memberId"
+      }
+    },
+    "GetTrainingDefaults": {
+      "kinds": [
+        "trainingdefaults"
+      ],
+      "item": {
+        "kind": "trainingdefaults",
         "param": "memberId"
       }
     },
