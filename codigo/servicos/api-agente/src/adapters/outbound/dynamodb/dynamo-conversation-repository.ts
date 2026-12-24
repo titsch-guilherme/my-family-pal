@@ -476,7 +476,8 @@ export class DynamoConversationRepository implements ConversationRepository {
           KeyConditionExpression: 'PK = :pk AND begins_with(SK, :prefix)',
           ExpressionAttributeValues: { ':pk': PK, ':prefix': prefix },
           ConsistentRead: true,
-          ...(projection ? { ProjectionExpression: projection } : {}),
+          // `Select` by name: without it, the permission to read the copies sent to the team does not match (agente-stack.ts).
+          ...(projection ? { ProjectionExpression: projection, Select: 'SPECIFIC_ATTRIBUTES' as const } : {}),
           ...(start ? { ExclusiveStartKey: start } : {}),
         }),
       )) as Page<T>;
