@@ -42,7 +42,7 @@ A partir de `codigo/apps/app-android`, com JDK 17+ e Android SDK (`ANDROID_HOME`
 ./gradlew verifyArchitecture                   # regras de módulos e camadas (também em `check`)
 ```
 
-Verificação de PR (a mesma da `ci-app-android`): `./gradlew testDebugUnitTest testDevDebugUnitTest testMockDebugUnitTest testProdDebugUnitTest :core:common:test :core:config:test :core:contracts:test verifyArchitecture :app:assembleDevDebug` (mais `assembleMockDebug` quando a mudança toca a variante mock). `testDevDebugUnitTest` sozinho só roda os testes do `:app`. Variantes mock, dev e prod: [ADR-0051](../../03-arquitetura/01-sistema/02-decisoes-adr/0051-variantes-mock-dev-prod-dos-apps-nativos.md). Passo a passo (SDK, flavors, deep link, troubleshooting) no [runbook](docs/runbook/README.md).
+Verificação de PR (a mesma da `ci-app-android`): `./gradlew testDebugUnitTest testDevDebugUnitTest testMockDebugUnitTest testProdDebugUnitTest :core:common:test :core:config:test :core:contracts:test lintDebug :app:lintDevDebug verifyArchitecture :app:assembleDevDebug` (mais `assembleMockDebug` quando a mudança toca a variante mock). `testDevDebugUnitTest` sozinho só roda os testes do `:app`. Erro do Lint falha; os que já existiam estão no `lint-baseline.xml` de cada módulo, que só diminui. Ao corrigir um deles, tire a entrada do arquivo. Variantes mock, dev e prod: [ADR-0051](../../03-arquitetura/01-sistema/02-decisoes-adr/0051-variantes-mock-dev-prod-dos-apps-nativos.md). Passo a passo (SDK, flavors, deep link, troubleshooting) no [runbook](docs/runbook/README.md).
 
 ## Qualidade, CI e ambiente local
 

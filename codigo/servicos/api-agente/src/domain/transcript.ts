@@ -29,6 +29,15 @@ const cardText = (part: MessagePart, interrupted: boolean, asked: Asked | undefi
     }
     case 'result_card':
       return JSON.stringify({ done: part.title, ...(part.meta ? { what: part.meta } : {}), ...((part.undo as { state: string } | undefined)?.state === 'done' ? { undone: true } : {}) });
+    // With the ids: the answer to it is one of them.
+    case 'choice': {
+      const { options, selectedOptionId } = part;
+      return JSON.stringify({ askedWhich: options, ...(selectedOptionId ? { chosenId: selectedOptionId } : {}) });
+    }
+    case 'view_card': {
+      const { kind, title, target } = part;
+      return JSON.stringify({ shown: kind, title, ...(target ? { of: (target as { displayName: string }).displayName } : {}) });
+    }
     case 'session_action':
       return JSON.stringify({ workout: part.action, ...(part.meta ? { what: part.meta } : {}), state: part.state });
     case 'device_action':
