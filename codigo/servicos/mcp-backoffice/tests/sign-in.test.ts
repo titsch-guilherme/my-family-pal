@@ -2,10 +2,11 @@ import { generateKeyPairSync, sign } from 'node:crypto';
 import { FetchError } from 'aws-jwt-verify/error';
 import { describe, expect, it } from 'vitest';
 import { CognitoOperatorAuthenticator, createOperatorTokenVerifier } from '../src/adapters/outbound/auth/cognito-operator-authenticator.ts';
-import { MCP_SCOPE, buildApp } from '../src/main/app.ts';
+import { buildApp, mcpScope } from '../src/main/app.ts';
 import { loadConfig } from '../src/main/config.ts';
 import { config, fetchInto, testApp } from './helpers.ts';
 
+const MCP_SCOPE = mcpScope('http://localhost:4020/mcp');
 const POOL = 'us-east-1_abcDEF123';
 const { privateKey, publicKey } = generateKeyPairSync('rsa', { modulusLength: 2048 });
 const other = generateKeyPairSync('rsa', { modulusLength: 2048 });
@@ -49,7 +50,7 @@ describe('sign-in of a client', () => {
     expect(await response.json()).toMatchObject({
       resource: config.resourceUrl,
       authorization_servers: ['https://cognito-idp.us-east-1.amazonaws.com/us-east-1_local'],
-      scopes_supported: ['admin-api/mcp'],
+      scopes_supported: ['http://localhost:4020/mcp/use'],
     });
   });
 
@@ -62,7 +63,7 @@ describe('sign-in of a client', () => {
   it('[RF-BKO-MCP-001] C02 answers 401 with the address of the metadata', async () => {
     const response = await post();
     expect(response.status).toBe(401);
-    expect(response.headers.get('www-authenticate')).toBe('Bearer resource_metadata="http://localhost:4020/.well-known/oauth-protected-resource/mcp", scope="admin-api/mcp"');
+    expect(response.headers.get('www-authenticate')).toBe('Bearer resource_metadata="http://localhost:4020/.well-known/oauth-protected-resource/mcp", scope="http://localhost:4020/mcp/use"');
   });
 
   it('[RF-BKO-MCP-001] C03 refuses a client that is not registered', async () => {
