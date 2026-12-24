@@ -31,7 +31,7 @@ Gerada pelo `validacao.py` (não edite à mão): o hash de cada artefato que est
 | Contrato | `codigo/contratos/nutrition/queries/GetMemberMacroTargets.v1.json` | `05ea85b3ae71f519` | E1 |
 | Contrato | `codigo/contratos/nutrition/commands/SetDailyFood.v1.json` | `733470abd7f8741e` | E1 |
 | Contrato | `codigo/contratos/nutrition/commands/UpdateMenuMeal.v1.json` | `ea8f890840e3caf9` | E1 |
-| Tela | `alimentacao/MetaNutricional` | `f803fac3208f455d` | E1 |
+| Tela | `alimentacao/MetaNutricional` | `8159be00175bf881` | E2 |
 | Componente | `ActionDock` | `d67f7589857e9fd0` | E1 |
 | Componente | `Avatar` | `6401c9f0d21fa338` | E1 |
 | Componente | `Banner` | `ccded58ba9b878c6` | E1 |
@@ -56,14 +56,14 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 |---|---|---|---|---|---|---|
 | C01 Marcar um alimento do dia a dia | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-macro-013.test.ts` | Local (Vitest) | E1 | passou |
 | C01 Marcar um alimento do dia a dia | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/query-side/tests/rf-ali-macro-013.test.ts` | Local (Vitest) | E1 | passou |
-| C01 Marcar um alimento do dia a dia | web | unidade | `codigo/apps/web-app/modules/foods/tests/rf-ali-macro-013.test.tsx` | Local (Vitest) | E1 | passou |
+| C01 Marcar um alimento do dia a dia | web | unidade | `codigo/apps/web-app/modules/foods/tests/rf-ali-macro-013.test.tsx` | Local (Vitest) | E2 | passou |
 | C02 O cardápio desconta da meta | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-macro-013.test.ts` | Local (Vitest) | E1 | passou |
 | C02 O cardápio desconta da meta | web | N/A | N/A — quem calcula as porções e a cobertura é o serviço; o web só mostra o que ele devolve | — | — | — |
 | C03 Membro sem meta | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-macro-013.test.ts` | Local (Vitest) | E1 | passou |
-| C03 Membro sem meta | web | unidade | `codigo/apps/web-app/modules/foods/tests/rf-ali-macro-013.test.tsx` | Local (Vitest) | E1 | passou |
+| C03 Membro sem meta | web | unidade | `codigo/apps/web-app/modules/foods/tests/rf-ali-macro-013.test.tsx` | Local (Vitest) | E2 | passou |
 | C04 Tirar um alimento | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-macro-013.test.ts` | Local (Vitest) | E1 | passou |
 | C04 Tirar um alimento | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/query-side/tests/rf-ali-macro-013.test.ts` | Local (Vitest) | E1 | passou |
-| C04 Tirar um alimento | web | unidade | `codigo/apps/web-app/modules/foods/tests/rf-ali-macro-013.test.tsx` | Local (Vitest) | E1 | passou |
+| C04 Tirar um alimento | web | unidade | `codigo/apps/web-app/modules/foods/tests/rf-ali-macro-013.test.tsx` | Local (Vitest) | E2 | passou |
 
 ## 2. Execuções
 
@@ -72,6 +72,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | Execução | Data | SHA | Onde | Resultado | Registro e evidência |
 |---|---|---|---|---|---|
 | E1 | 2026-12-24 | `40dc14450` | Local (Vitest) | passou | branch claude/project-thread-2eoqjc (PR dos alimentos do dia a dia, serviço e web); anexos em `06-qualidade/auditorias-de-desenvolvimento/02-alimentacao/_local/` |
+| E2 | 2026-12-24 | `da1ada50c` | Local (Vitest) | passou | branch `claude/project-thread-2eoqjc` (PR dos alimentos do dia a dia): protótipo da r23; módulo `foods` do web-app; linha nas metas de outro adulto e na sugerida antiga (DEC-1674); capturas do web refeitas |
 
 ## 3. RNF verificados junto
 
@@ -85,6 +86,7 @@ Uma linha por rodada, escrita pelo `validacao.py revalidar` (`V1` = validação 
 | Rodada | Data | Artefatos alterados | Critérios reexecutados | Sem impacto (motivo) | Execução |
 |---|---|---|---|---|---|
 | V1 | 2026-12-24 | validação inicial | C01, C02, C03, C04 | — | E1 |
+| V2 | 2026-12-24 | só web: Tela `alimentacao/MetaNutricional` f803fac3→8159be00 | C01, C02, C03, C04 | — | E2 |
 
 ## 5. Critérios retirados
 
