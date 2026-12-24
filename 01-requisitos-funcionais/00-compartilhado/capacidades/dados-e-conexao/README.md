@@ -77,6 +77,8 @@ Auditoria de 2026-12-16 (`FB-DAD-01`), lendo o código das três plataformas. "P
 
 Formulários de criação (novo alimento, nova receita, criar família) abrem sem dados e não têm esqueleto; os de **edição** usam o mesmo formato do detalhe.
 
+Novo alimento e nova receita só abrem depois que o app sabe quem é o membro e se ele pode editar. Quando essa resposta demora mais de 300 ms, aparece o título da tela com o esqueleto do detalhe, igual ao da edição, nas três plataformas. No web, isso só acontece ao abrir a tela direto pelo endereço, porque a família carregada fica guardada; no Android e no iPhone, a consulta é feita a cada abertura do formulário.
+
 ## Relações
 
 - Arquitetura: [ADR-0042](../../../../03-arquitetura/01-sistema/02-decisoes-adr/0042-offline-first-para-leitura-online-first-para-acoes.md); ADR-0038 (armazenamento local, PR 14).
