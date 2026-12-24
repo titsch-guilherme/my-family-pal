@@ -7,8 +7,8 @@ rf: RF-ALI-RESTRICAO-005
 componente: servico-alimentacao
 deriva_de: [01-requisitos-funcionais/02-alimentacao/capacidades/preferencias-e-restricoes/historias-de-usuario, 10-revisoes-de-requisitos/02-alimentacao]
 afeta: [servico-alimentacao]
-base: eec12e659fe25e73
-atualizado: 2026-12-12
+base: 1d9468c84d3db347
+atualizado: 2026-12-24
 ---
 
 # RF-ALI-RESTRICAO-005 · servico-alimentacao — Avisos de restrição no alimento, na receita e no diário
@@ -86,7 +86,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Cenário | `Receita` | `5e7e63b011515a90` |
 | RN | `RN-ALI-RESTRICAO-003` | `e32d3dc0a386967a` |
 | RN | `RN-ALI-RESTRICAO-006` | `d853da11709ec804` |
-| Contrato | `codigo/contratos/nutrition/queries/GetDietaryRestrictions.v1.json` | `7f323bbd548ddbb0` |
+| Contrato | `codigo/contratos/nutrition/queries/GetDietaryRestrictions.v1.json` | `38ee4e6a564e0a3f` |
 <!-- gerado:fim -->
 
 ## Notas de implementação
@@ -100,3 +100,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | Data | Evento | Detalhe |
 |---|---|---|
 | 2026-12-12 | criada | gerada a partir do RF aprovado |
+| 2026-12-24 | base alterada | Contrato `codigo/contratos/nutrition/queries/GetDietaryRestrictions.v1.json` (7f323bbd→38ee4e6a) |

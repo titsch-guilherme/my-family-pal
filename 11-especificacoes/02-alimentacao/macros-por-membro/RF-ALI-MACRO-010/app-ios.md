@@ -7,8 +7,8 @@ rf: RF-ALI-MACRO-010
 componente: app-ios
 deriva_de: [01-requisitos-funcionais/02-alimentacao/capacidades/macros-por-membro/historias-de-usuario, 10-revisoes-de-requisitos/02-alimentacao]
 afeta: [app-ios]
-base: cbda86ec573720e3
-atualizado: 2026-12-22
+base: b45ef29e200459c9
+atualizado: 2026-12-24
 ---
 
 # RF-ALI-MACRO-010 · app-ios — Calcular uma meta sugerida a partir do objetivo de peso
@@ -219,7 +219,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | RN | `RN-ALI-MACRO-013` | `3dfe502e8c5d33f6` |
 | RN | `RN-ALI-MACRO-014` | `d9b3e0316d33c42f` |
 | RN | `RN-ALI-MACRO-015` | `7513b4dad4c9515c` |
-| Contrato | `codigo/contratos/nutrition/queries/CalculateSuggestedMacroTargets.v1.json` | `125018780c392c14` |
+| Contrato | `codigo/contratos/nutrition/queries/CalculateSuggestedMacroTargets.v1.json` | `53bd35bccae831fd` |
 | Tela | `alimentacao/MetaNutricional` | `f803fac3208f455d` |
 | Componente | `ActionDock` | `d67f7589857e9fd0` |
 | Componente | `Avatar` | `6401c9f0d21fa338` |
@@ -260,3 +260,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-18 | base alterada | Tela `alimentacao/MetaNutricional` (1011dd1d→38dbbf3a) |
 | 2026-12-18 | base alterada | Contrato `codigo/contratos/nutrition/queries/CalculateSuggestedMacroTargets.v1.json` (13d445b3→12501878) |
 | 2026-12-22 | base alterada | Componente `Chip` (e8dd6477→7b4bc821); Tela `alimentacao/MetaNutricional` (38dbbf3a→f803fac3) |
+| 2026-12-24 | base alterada | Contrato `codigo/contratos/nutrition/queries/CalculateSuggestedMacroTargets.v1.json` (12501878→53bd35bc) |

@@ -1,14 +1,14 @@
 ---
 id: ESP-RF-ALI-ALIMENTO-019-app-android
 status: a fazer   # a fazer | em implementação | implementada | a atualizar | obsoleta
-prontidao: bloqueada   # gerado
+prontidao: pronta   # gerado
 responsavel: 
 rf: RF-ALI-ALIMENTO-019
 componente: app-android
 deriva_de: [01-requisitos-funcionais/02-alimentacao/capacidades/catalogo-de-alimentos/historias-de-usuario, 10-revisoes-de-requisitos/02-alimentacao]
 afeta: [app-android]
-base: 35589cf852f0ec39
-atualizado: 2026-12-23
+base: 66566fd2c090011a
+atualizado: 2026-12-24
 ---
 
 # RF-ALI-ALIMENTO-019 · app-android — Refeições em que o alimento entra no cardápio
@@ -25,12 +25,12 @@ _Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numer
 | Verificação | Situação | Detalhe |
 |---|---|---|
 | RF aprovado na revisão (sem mudança depois) | ✅ | aprovado na rodada 2026-12-19-r19 (2026-12-19) |
-| Auditoria de prontidão do RF | ⛔ | ADRs aprovados: ADR-0078 (alterado depois da aprovação); Contratos no catálogo: EVT-FoodMenuMealsSet |
+| Auditoria de prontidão do RF | ✅ | sem falhas |
 | Telas em `3-aprovado` | ✅ | Alimentos |
 | Componentes do design system em `3-aprovado` | ✅ | 20 componentes |
 | Schemas dos contratos em `codigo/contratos` | ✅ | 5 publicados |
 
-**Bloqueada:** resolva os itens ⛔ antes de começar.
+**Pronta.**
 
 ## 2. Onde implementar
 
@@ -55,7 +55,7 @@ Implemente contra o **fake** do contrato (`adapters/outbound`) para não depende
 
 | Tela | Estados (`?state=`) | Tamanhos (`?size=`) | Protótipo | Etapa |
 |---|---|---|---|---|
-| [Alimentos](../../../../05-design/telas/3-aprovado/alimentacao/Alimentos/README.md) | `lista`, `vazioFamilia`, `detalheBase`, `adicionado`, `detalheFamilia`, `detalheSemAlergenos`, `acoes`, `criar`, `criarErro`, `criarPorcao`, `criarComposto`, `medidas`, `alergenos`, `refeicoes`, `excluir` | compact, medium, expanded, large | [Alimentos.dc.html](../../../../05-design/telas/3-aprovado/alimentacao/Alimentos/Alimentos.dc.html) | 3-aprovado |
+| [Alimentos](../../../../05-design/telas/3-aprovado/alimentacao/Alimentos/README.md) | `lista`, `vazioFamilia`, `detalheBase`, `adicionado`, `detalheFamilia`, `detalheSemAlergenos`, `detalheDependente`, `acoes`, `criar`, `criarErro`, `criarPorcao`, `criarComposto`, `medidas`, `alergenos`, `refeicoes`, `excluir` | compact, medium, expanded, large | [Alimentos.dc.html](../../../../05-design/telas/3-aprovado/alimentacao/Alimentos/Alimentos.dc.html) | 3-aprovado |
 
 **Estrutura por tamanho** (medida no protótipo aprovado, no estado mais comum de cada tamanho; "Protótipo que vale" vem do `design_por_tamanho` do roteiro de captura. Abra o protótipo com `?size=` para ver o desenho):
 
@@ -148,6 +148,14 @@ Variante no código: parâmetro `variant`/`size` do composable (enum na ficha do
 - Alimentos: `.sx-row`: gap 12px
 - Alimentos: `.sx-fab-space`: height 72px
 
+**Capturas esperadas** (Roborazzi (compact, sem barras) e Maestro (aparelho de referência); arquivo `and-<id>-<tamanho>[-escuro].png`; roteiro em `06-qualidade/auditorias-de-desenvolvimento/02-alimentacao/roteiro-de-captura.json`):
+
+| Captura | Tela e estado | Tamanhos | Observação |
+|---|---|---|---|
+| `alimentos-detalhe-base` | Alimentos `detalheBase` | compact | — |
+| `alimentos-detalhe-familia` | Alimentos `detalheFamilia` | compact | — |
+| `alimentos-refeicoes` | Alimentos `refeicoes` | compact | — |
+
 **Decisões do responsável que valem aqui** ([registro de decisões](../../../../08-governanca/atas-e-decisoes/decisoes-de-implementacao.md); leia a linha inteira antes de implementar):
 
 - **DEC-014** (2026-12-11): As margens de 36/32 pt das telas de entrada contam a partir da área segura (abaixo da barra de status); no Maestro, compara-se só a área do app, sem as barras
@@ -217,7 +225,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Contrato | `codigo/contratos/nutrition/queries/GetFood.v1.json` | `17c9e4ecbf5f336a` |
 | Contrato | `codigo/contratos/nutrition/queries/GetFoodDiary.v1.json` | `f958d6b7b83b8491` |
 | Contrato | `codigo/contratos/nutrition/queries/GetWeeklyMenu.v1.json` | `8648b815779e1713` |
-| Tela | `alimentacao/Alimentos` | `10d638328d76f057` |
+| Tela | `alimentacao/Alimentos` | `41d26bc3186e6a83` |
 | Componente | `ActionDock` | `d67f7589857e9fd0` |
 | Componente | `Badge` | `ee6d5a9ea892e214` |
 | Componente | `Banner` | `ccded58ba9b878c6` |
@@ -235,7 +243,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Componente | `NutritionFacts` | `6f65d6a0fe9b0872` |
 | Componente | `SegmentedControl` | `7abe6fd2d73d2460` |
 | Componente | `Sheet` | `3bc0c698c67722db` |
-| Componente | `Snackbar` | `40edabe787a2d1cc` |
+| Componente | `Snackbar` | `4043294fb5739ed8` |
 | Componente | `TabBar` | `09a5d97222cbf08e` |
 | Componente | `TopBar` | `b587f4f3dccd38b7` |
 <!-- gerado:fim -->
@@ -251,3 +259,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | Data | Evento | Detalhe |
 |---|---|---|
 | 2026-12-23 | criada | gerada a partir do RF aprovado |
+| 2026-12-24 | base alterada | Componente `Snackbar` (40edabe7→4043294f); Tela `alimentacao/Alimentos` (10d63832→41d26bc3) |

@@ -1,14 +1,14 @@
 ---
 id: ESP-RF-ALI-RESTRICAO-003-servico-alimentacao
-status: em implementação   # a fazer | em implementação | implementada | a atualizar | obsoleta
+status: a atualizar   # a fazer | em implementação | implementada | a atualizar | obsoleta
 prontidao: pronta   # gerado
 responsavel: thread Implementar módulo de alimentação
 rf: RF-ALI-RESTRICAO-003
 componente: servico-alimentacao
 deriva_de: [01-requisitos-funcionais/02-alimentacao/capacidades/preferencias-e-restricoes/historias-de-usuario, 10-revisoes-de-requisitos/02-alimentacao]
 afeta: [servico-alimentacao]
-base: 7f5b23693fa4ef8e
-atualizado: 2026-12-13
+base: 91fb42fe8fbf1176
+atualizado: 2026-12-24
 ---
 
 # RF-ALI-RESTRICAO-003 · servico-alimentacao — Restrições de um dependente
@@ -84,7 +84,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Cenário | `Responsável define` | `6b8c5223de41fcde` |
 | RN | `RN-ALI-RESTRICAO-007` | `4d0ad4cb3200d9d3` |
 | Contrato | `codigo/contratos/nutrition/commands/SetDietaryRestrictions.v1.json` | `f75b9fceb963dc73` |
-| Contrato | `codigo/contratos/nutrition/queries/GetDietaryRestrictions.v1.json` | `7f323bbd548ddbb0` |
+| Contrato | `codigo/contratos/nutrition/queries/GetDietaryRestrictions.v1.json` | `38ee4e6a564e0a3f` |
 <!-- gerado:fim -->
 
 ## Notas de implementação
@@ -99,3 +99,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 |---|---|---|
 | 2026-12-12 | criada | gerada a partir do RF aprovado |
 | 2026-12-13 | status a fazer → em implementação | thread Implementar módulo de alimentação |
+| 2026-12-24 | base alterada; status em implementação → a atualizar | Contrato `codigo/contratos/nutrition/queries/GetDietaryRestrictions.v1.json` (7f323bbd→38ee4e6a) |

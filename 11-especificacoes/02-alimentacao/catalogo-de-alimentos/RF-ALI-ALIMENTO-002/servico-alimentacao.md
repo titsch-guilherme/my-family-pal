@@ -7,8 +7,8 @@ rf: RF-ALI-ALIMENTO-002
 componente: servico-alimentacao
 deriva_de: [01-requisitos-funcionais/02-alimentacao/capacidades/catalogo-de-alimentos/historias-de-usuario, 10-revisoes-de-requisitos/02-alimentacao]
 afeta: [servico-alimentacao]
-base: 9600acf93c53cb45
-atualizado: 2026-12-12
+base: 91534a4076c0f8a8
+atualizado: 2026-12-24
 ---
 
 # RF-ALI-ALIMENTO-002 · servico-alimentacao — Buscar alimento por código de barras
@@ -90,7 +90,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | RN | `RN-ALI-ALIMENTO-006` | `a1cfa03a409bf44f` |
 | RN | `RN-ALI-ALIMENTO-008` | `947745bb1e41f6d5` |
 | RN | `RN-ALI-ALIMENTO-012` | `e28eee5fdee080a2` |
-| Contrato | `codigo/contratos/nutrition/queries/LookupFoodByBarcode.v1.json` | `92e08ab374cf4bc5` |
+| Contrato | `codigo/contratos/nutrition/queries/LookupFoodByBarcode.v1.json` | `986eab8274f2b607` |
 <!-- gerado:fim -->
 
 ## Notas de implementação
@@ -104,3 +104,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | Data | Evento | Detalhe |
 |---|---|---|
 | 2026-12-12 | criada | gerada a partir do RF aprovado |
+| 2026-12-24 | base alterada | Contrato `codigo/contratos/nutrition/queries/LookupFoodByBarcode.v1.json` (92e08ab3→986eab82) |

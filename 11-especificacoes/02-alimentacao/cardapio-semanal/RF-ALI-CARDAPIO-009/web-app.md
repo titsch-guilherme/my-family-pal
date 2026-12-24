@@ -7,8 +7,8 @@ rf: RF-ALI-CARDAPIO-009
 componente: web-app
 deriva_de: [01-requisitos-funcionais/02-alimentacao/capacidades/cardapio-semanal/historias-de-usuario, 10-revisoes-de-requisitos/02-alimentacao]
 afeta: [web-app]
-base: 123243bd63c275db
-atualizado: 2026-12-22
+base: 440645a4d4e58ee1
+atualizado: 2026-12-24
 ---
 
 # RF-ALI-CARDAPIO-009 · web-app — Avisos quando não é possível atender as metas
@@ -259,8 +259,8 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | RN | `RN-ALI-CARDAPIO-006` | `fc5c4e68ab7c5f37` |
 | RN | `RN-ALI-CARDAPIO-007` | `1151cfc2273bfcf4` |
 | RN | `RN-ALI-CARDAPIO-015` | `89907886666a49be` |
-| Contrato | `codigo/contratos/nutrition/commands/GenerateWeeklyMenu.v1.json` | `3b1200bd9756da4f` |
-| Tela | `alimentacao/Cardapio` | `0fe378b85601443f` |
+| Contrato | `codigo/contratos/nutrition/commands/GenerateWeeklyMenu.v1.json` | `ef9f23e8cffd8809` |
+| Tela | `alimentacao/Cardapio` | `0b7b890f0188861a` |
 | Componente | `ActionDock` | `d67f7589857e9fd0` |
 | Componente | `Avatar` | `6401c9f0d21fa338` |
 | Componente | `Badge` | `ee6d5a9ea892e214` |
@@ -280,7 +280,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Componente | `SegmentedControl` | `7abe6fd2d73d2460` |
 | Componente | `SetupGuide` | `90d8ae17502a4a3c` |
 | Componente | `Sheet` | `3bc0c698c67722db` |
-| Componente | `Snackbar` | `40edabe787a2d1cc` |
+| Componente | `Snackbar` | `4043294fb5739ed8` |
 | Componente | `TabBar` | `09a5d97222cbf08e` |
 | Componente | `TopBar` | `b587f4f3dccd38b7` |
 | Fluxo | `alimentacao/02-planejar-a-semana` | `16f825fa588a75da` |
@@ -307,3 +307,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-17 | base alterada | Componente `NavigationRail` (4feab192→6018bfc4) |
 | 2026-12-18 | base alterada | Componente `Card` (b0220584→45548f54); Tela `alimentacao/Cardapio` (7fbc12ef→4754c5a3) |
 | 2026-12-22 | base alterada | Cenário `Dispensar um aviso` (novo); Cenário `O aviso dispensado volta quando o cardápio muda` (novo); Cenário `Vários avisos viram um` (novo); Componente `BannerStack` (novo); Componente `Chip` (e8dd6477→7b4bc821); Componente `SetupGuide` (novo); RF `RF-ALI-CARDAPIO-009` (1cccc628→93019fbe); RN `RN-ALI-CARDAPIO-006` (d6389a60→fc5c4e68); RN `RN-ALI-CARDAPIO-015` (novo); Tela `alimentacao/Cardapio` (4754c5a3→0fe378b8) |
+| 2026-12-24 | base alterada | Componente `Snackbar` (40edabe7→4043294f); Contrato `codigo/contratos/nutrition/commands/GenerateWeeklyMenu.v1.json` (3b1200bd→ef9f23e8); Tela `alimentacao/Cardapio` (0fe378b8→0b7b890f) |

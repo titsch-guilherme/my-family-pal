@@ -1,14 +1,14 @@
 ---
 id: ESP-RF-ALI-MACRO-012-servico-alimentacao
-status: em implementação   # a fazer | em implementação | implementada | a atualizar | obsoleta
+status: a atualizar   # a fazer | em implementação | implementada | a atualizar | obsoleta
 prontidao: pronta   # gerado
 responsavel: 
 rf: RF-ALI-MACRO-012
 componente: servico-alimentacao
 deriva_de: [01-requisitos-funcionais/02-alimentacao/capacidades/macros-por-membro/historias-de-usuario, 10-revisoes-de-requisitos/02-alimentacao]
 afeta: [servico-alimentacao]
-base: b75fea1a114a9b83
-atualizado: 2026-12-18
+base: 59ba97f59c75c46b
+atualizado: 2026-12-24
 ---
 
 # RF-ALI-MACRO-012 · servico-alimentacao — Avisar quando a meta sugerida ficou antiga
@@ -83,8 +83,8 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Cenário | `Meta manual` | `3f5943efddb1c520` |
 | Cenário | `Peso mudou` | `07babf2e82366254` |
 | RN | `RN-ALI-MACRO-016` | `c5b2b1ccdf221676` |
-| Contrato | `codigo/contratos/nutrition/queries/CalculateSuggestedMacroTargets.v1.json` | `125018780c392c14` |
-| Contrato | `codigo/contratos/nutrition/queries/GetMemberMacroTargets.v1.json` | `784dd1e83e4caf81` |
+| Contrato | `codigo/contratos/nutrition/queries/CalculateSuggestedMacroTargets.v1.json` | `53bd35bccae831fd` |
+| Contrato | `codigo/contratos/nutrition/queries/GetMemberMacroTargets.v1.json` | `886bd57087536f40` |
 <!-- gerado:fim -->
 
 ## Notas de implementação
@@ -103,3 +103,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-18 | status a atualizar → em implementação |  |
 | 2026-12-18 | base alterada; status em implementação → a atualizar | Contrato `codigo/contratos/nutrition/queries/GetMemberMacroTargets.v1.json` (3b992fee→784dd1e8) |
 | 2026-12-18 | status a atualizar → em implementação |  |
+| 2026-12-24 | base alterada; status em implementação → a atualizar | Contrato `codigo/contratos/nutrition/queries/CalculateSuggestedMacroTargets.v1.json` (12501878→53bd35bc); Contrato `codigo/contratos/nutrition/queries/GetMemberMacroTargets.v1.json` (784dd1e8→886bd570) |

@@ -3,10 +3,10 @@
   "titulo": "02-alimentacao",
   "sigla": "ALI",
   "data": "2026-12-24",
-  "gerado_em": "2026-12-24T01:23:11",
+  "gerado_em": "2026-12-24T01:29:06",
   "total_rf": 86,
-  "prontos": 74,
-  "percentual": 86.0,
+  "prontos": 81,
+  "percentual": 94.2,
   "rfs": [
     {
       "id": "RF-ALI-CARDAPIO-001",
@@ -7820,14 +7820,14 @@
           "grupo": "Arquitetura",
           "chave": "contratos",
           "rotulo": "Contratos no catálogo",
-          "status": "falha",
-          "detalhe": "pendente (QRY-GetShoppingList)"
+          "status": "ok",
+          "detalhe": "CMD-PrepareShoppingList, QRY-GetShoppingList"
         },
         {
           "grupo": "Arquitetura",
           "chave": "schema",
           "rotulo": "Schema em codigo/contratos",
-          "status": "na",
+          "status": "ok",
           "detalhe": ""
         },
         {
@@ -7848,8 +7848,8 @@
           "grupo": "Design",
           "chave": "tela_aprovada",
           "rotulo": "Telas aprovadas",
-          "status": "falha",
-          "detalhe": "ListaDeCompras (alterada depois da aprovação)"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Design",
@@ -7873,9 +7873,9 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 2,
+      "falhas": 0,
       "avisos": 1,
-      "pronto": false
+      "pronto": true
     },
     {
       "id": "RF-ALI-COMPRAS-002",
@@ -7949,14 +7949,14 @@
           "grupo": "Arquitetura",
           "chave": "contratos",
           "rotulo": "Contratos no catálogo",
-          "status": "falha",
-          "detalhe": "EVT-WeeklyMenuApproved; pendente (EVT-ShoppingListUpdated)"
+          "status": "ok",
+          "detalhe": "CMD-ApproveWeeklyMenu, CMD-PrepareShoppingList, EVT-WeeklyMenuApproved, QRY-GetShoppingList"
         },
         {
           "grupo": "Arquitetura",
           "chave": "schema",
           "rotulo": "Schema em codigo/contratos",
-          "status": "na",
+          "status": "ok",
           "detalhe": ""
         },
         {
@@ -7977,8 +7977,8 @@
           "grupo": "Design",
           "chave": "tela_aprovada",
           "rotulo": "Telas aprovadas",
-          "status": "falha",
-          "detalhe": "ListaDeCompras (alterada depois da aprovação)"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Design",
@@ -8002,9 +8002,9 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 2,
+      "falhas": 0,
       "avisos": 1,
-      "pronto": false
+      "pronto": true
     },
     {
       "id": "RF-ALI-COMPRAS-003",
@@ -8078,14 +8078,14 @@
           "grupo": "Arquitetura",
           "chave": "contratos",
           "rotulo": "Contratos no catálogo",
-          "status": "falha",
-          "detalhe": "EVT-WeeklyMenuUpdated; pendente (EVT-ShoppingListUpdated)"
+          "status": "ok",
+          "detalhe": "CMD-ApproveWeeklyMenu, CMD-DuplicateMeal, CMD-UpdateMenuMeal, EVT-WeeklyMenuUpdated, QRY-GetShoppingList"
         },
         {
           "grupo": "Arquitetura",
           "chave": "schema",
           "rotulo": "Schema em codigo/contratos",
-          "status": "na",
+          "status": "ok",
           "detalhe": ""
         },
         {
@@ -8106,8 +8106,8 @@
           "grupo": "Design",
           "chave": "tela_aprovada",
           "rotulo": "Telas aprovadas",
-          "status": "falha",
-          "detalhe": "ListaDeCompras (alterada depois da aprovação)"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Design",
@@ -8131,9 +8131,9 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 2,
+      "falhas": 0,
       "avisos": 2,
-      "pronto": false
+      "pronto": true
     },
     {
       "id": "RF-ALI-COMPRAS-004",
@@ -8207,14 +8207,14 @@
           "grupo": "Arquitetura",
           "chave": "contratos",
           "rotulo": "Contratos no catálogo",
-          "status": "falha",
-          "detalhe": "pendente (CMD-AddShoppingItems, CMD-UpdateShoppingItem, CMD-RemoveShoppingItem)"
+          "status": "ok",
+          "detalhe": "CMD-AddShoppingItems, CMD-RemoveShoppingItem, CMD-RestoreShoppingItems, CMD-UpdateShoppingItem, EVT-ShoppingListUpdated"
         },
         {
           "grupo": "Arquitetura",
           "chave": "schema",
           "rotulo": "Schema em codigo/contratos",
-          "status": "na",
+          "status": "ok",
           "detalhe": ""
         },
         {
@@ -8235,8 +8235,8 @@
           "grupo": "Design",
           "chave": "tela_aprovada",
           "rotulo": "Telas aprovadas",
-          "status": "falha",
-          "detalhe": "ListaDeCompras (alterada depois da aprovação)"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Design",
@@ -8260,9 +8260,9 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 2,
+      "falhas": 0,
       "avisos": 1,
-      "pronto": false
+      "pronto": true
     },
     {
       "id": "RF-ALI-COMPRAS-005",
@@ -8336,14 +8336,14 @@
           "grupo": "Arquitetura",
           "chave": "contratos",
           "rotulo": "Contratos no catálogo",
-          "status": "falha",
-          "detalhe": "pendente (CMD-SetShoppingItemsChecked)"
+          "status": "ok",
+          "detalhe": "CMD-SetShoppingItemsChecked, EVT-ShoppingListUpdated"
         },
         {
           "grupo": "Arquitetura",
           "chave": "schema",
           "rotulo": "Schema em codigo/contratos",
-          "status": "na",
+          "status": "ok",
           "detalhe": ""
         },
         {
@@ -8364,8 +8364,8 @@
           "grupo": "Design",
           "chave": "tela_aprovada",
           "rotulo": "Telas aprovadas",
-          "status": "falha",
-          "detalhe": "ListaDeCompras (alterada depois da aprovação)"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Design",
@@ -8389,9 +8389,9 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 2,
+      "falhas": 0,
       "avisos": 1,
-      "pronto": false
+      "pronto": true
     },
     {
       "id": "RF-ALI-COMPRAS-006",
@@ -8465,14 +8465,14 @@
           "grupo": "Arquitetura",
           "chave": "contratos",
           "rotulo": "Contratos no catálogo",
-          "status": "falha",
-          "detalhe": "pendente (CMD-UpdateShoppingItem)"
+          "status": "ok",
+          "detalhe": "CMD-UpdateShoppingItem, EVT-ShoppingListUpdated"
         },
         {
           "grupo": "Arquitetura",
           "chave": "schema",
           "rotulo": "Schema em codigo/contratos",
-          "status": "na",
+          "status": "ok",
           "detalhe": ""
         },
         {
@@ -8493,8 +8493,8 @@
           "grupo": "Design",
           "chave": "tela_aprovada",
           "rotulo": "Telas aprovadas",
-          "status": "falha",
-          "detalhe": "ListaDeCompras (alterada depois da aprovação)"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Design",
@@ -8518,9 +8518,9 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 2,
+      "falhas": 0,
       "avisos": 1,
-      "pronto": false
+      "pronto": true
     },
     {
       "id": "RF-ALI-COMPRAS-007",
@@ -8594,14 +8594,14 @@
           "grupo": "Arquitetura",
           "chave": "contratos",
           "rotulo": "Contratos no catálogo",
-          "status": "falha",
-          "detalhe": "pendente (CMD-ClearCheckedShoppingItems)"
+          "status": "ok",
+          "detalhe": "CMD-ClearCheckedShoppingItems, CMD-RestoreShoppingItems, EVT-ShoppingListUpdated"
         },
         {
           "grupo": "Arquitetura",
           "chave": "schema",
           "rotulo": "Schema em codigo/contratos",
-          "status": "na",
+          "status": "ok",
           "detalhe": ""
         },
         {
@@ -8622,8 +8622,8 @@
           "grupo": "Design",
           "chave": "tela_aprovada",
           "rotulo": "Telas aprovadas",
-          "status": "falha",
-          "detalhe": "ListaDeCompras (alterada depois da aprovação)"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Design",
@@ -8647,9 +8647,9 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 2,
+      "falhas": 0,
       "avisos": 1,
-      "pronto": false
+      "pronto": true
     },
     {
       "id": "RF-ALI-MACRO-001",
@@ -11105,47 +11105,6 @@
   ],
   "bloqueios": [
     {
-      "chave": "CAT:ALI",
-      "tipo": "CONTRATO",
-      "rotulo": "Contratos CQRS no catálogo (`03-arquitetura/01-sistema/03-cqrs-e-eventos`)",
-      "situacao": "pendente / lacuna",
-      "rfs": [
-        "RF-ALI-COMPRAS-001",
-        "RF-ALI-COMPRAS-002",
-        "RF-ALI-COMPRAS-003",
-        "RF-ALI-COMPRAS-004",
-        "RF-ALI-COMPRAS-005",
-        "RF-ALI-COMPRAS-006",
-        "RF-ALI-COMPRAS-007"
-      ],
-      "ausente": true,
-      "detalhes": [
-        "pendente (QRY-GetShoppingList)",
-        "pendente (EVT-ShoppingListUpdated)",
-        "pendente (CMD-AddShoppingItems, CMD-UpdateShoppingItem, CMD-RemoveShoppingItem)",
-        "pendente (CMD-SetShoppingItemsChecked)",
-        "pendente (CMD-UpdateShoppingItem)",
-        "pendente (CMD-ClearCheckedShoppingItems)"
-      ]
-    },
-    {
-      "chave": "TELA:alimentacao/ListaDeCompras",
-      "tipo": "TELA",
-      "rotulo": "Tela ListaDeCompras",
-      "situacao": "alterada depois da aprovação",
-      "rfs": [
-        "RF-ALI-COMPRAS-001",
-        "RF-ALI-COMPRAS-002",
-        "RF-ALI-COMPRAS-003",
-        "RF-ALI-COMPRAS-004",
-        "RF-ALI-COMPRAS-005",
-        "RF-ALI-COMPRAS-006",
-        "RF-ALI-COMPRAS-007"
-      ],
-      "ausente": false,
-      "detalhes": []
-    },
-    {
       "chave": "MATRIZ:RF-ALI-ALIMENTO-018",
       "tipo": "MATRIZ",
       "rotulo": "RF-ALI-ALIMENTO-018: linha na matriz de rastreabilidade",
@@ -11225,12 +11184,12 @@
     },
     "PQ": {
       "total": 47,
-      "aprovado": 40,
-      "em_revisao": 7,
+      "aprovado": 46,
+      "em_revisao": 1,
       "rascunho": 0,
       "rejeitado": 0,
-      "rev_aprovado": 30,
-      "invalidado": 7
+      "rev_aprovado": 36,
+      "invalidado": 1
     },
     "RF": {
       "total": 86,
@@ -11250,11 +11209,12 @@
     },
     "ART": {
       "total": 7,
-      "aprovado": 7,
-      "em_revisao": 0,
+      "aprovado": 6,
+      "em_revisao": 1,
       "rascunho": 0,
       "rejeitado": 0,
-      "rev_aprovado": 7
+      "rev_aprovado": 6,
+      "invalidado": 1
     },
     "CT": {
       "total": 86,
@@ -11266,12 +11226,11 @@
     },
     "TELA": {
       "total": 8,
-      "aprovado": 7,
-      "em_revisao": 1,
+      "aprovado": 8,
+      "em_revisao": 0,
       "rascunho": 0,
       "rejeitado": 0,
-      "rev_aprovado": 7,
-      "invalidado": 1
+      "rev_aprovado": 8
     },
     "FLUXO": {
       "total": 3,
@@ -11300,9 +11259,7 @@
   },
   "falhas_por_check": {
     "Linha na matriz de rastreabilidade": 5,
-    "Tela desenhada": 1,
-    "Contratos no catálogo": 7,
-    "Telas aprovadas": 7
+    "Tela desenhada": 1
   },
   "pqs_abertas": [],
   "adiadas": [
@@ -11377,66 +11334,12 @@
       "invalida_aprovacao": false
     },
     {
-      "chave": "PQ:ALI-P-42",
-      "tipo": "PQ",
-      "id": "ALI-P-42",
-      "titulo": "Os ingredientes entram na lista **sozinhos ao aprovar** o cardápio, ou só quando alguém toca em \"Adicionar à lista\"?",
+      "chave": "ART:catalogo-de-textos",
+      "tipo": "ART",
+      "id": "ART-TEXTOS",
+      "titulo": "Catálogo de textos dos apps",
       "decisao": "aprovado",
-      "rodada": "2026-12-24-r22",
-      "invalida_aprovacao": true
-    },
-    {
-      "chave": "PQ:ALI-P-43",
-      "tipo": "PQ",
-      "id": "ALI-P-43",
-      "titulo": "O **dependente com conta** pode mexer na lista (adicionar, marcar, remover, limpar)?",
-      "decisao": "aprovado",
-      "rodada": "2026-12-24-r22",
-      "invalida_aprovacao": true
-    },
-    {
-      "chave": "PQ:ALI-P-44",
-      "tipo": "PQ",
-      "id": "ALI-P-44",
-      "titulo": "Na primeira versão, dá para **marcar itens sem conexão**?",
-      "decisao": "aprovado",
-      "rodada": "2026-12-24-r22",
-      "invalida_aprovacao": true
-    },
-    {
-      "chave": "PQ:ALI-P-45",
-      "tipo": "PQ",
-      "id": "ALI-P-45",
-      "titulo": "Os **alimentos do dia a dia** de cada membro (`RN-ALI-MACRO-017`) também entram na lista?",
-      "decisao": "aprovado",
-      "rodada": "2026-12-24-r22",
-      "invalida_aprovacao": true
-    },
-    {
-      "chave": "PQ:ALI-P-46",
-      "tipo": "PQ",
-      "id": "ALI-P-46",
-      "titulo": "Os **comprados** somem sozinhos depois de um tempo?",
-      "decisao": "aprovado",
-      "rodada": "2026-12-24-r22",
-      "invalida_aprovacao": true
-    },
-    {
-      "chave": "PQ:ALI-P-47",
-      "tipo": "PQ",
-      "id": "ALI-P-47",
-      "titulo": "Por onde se **abre** a lista?",
-      "decisao": "aprovado",
-      "rodada": "2026-12-24-r22",
-      "invalida_aprovacao": true
-    },
-    {
-      "chave": "TELA:alimentacao/ListaDeCompras",
-      "tipo": "TELA",
-      "id": "alimentacao/ListaDeCompras",
-      "titulo": "Lista de compras",
-      "decisao": "aprovado",
-      "rodada": "2026-12-24-r22",
+      "rodada": "2026-12-22-r11",
       "invalida_aprovacao": true
     }
   ],
@@ -11618,7 +11521,6 @@
     "ART:catalogo-de-nutrientes": "aprovado na rodada 2026-12-12-r02",
     "ART:catalogo-de-objetivos-nutricionais": "aprovado na rodada 2026-12-12-r02",
     "ART:catalogo-de-restricoes-alimentares": "aprovado na rodada 2026-12-12-r02",
-    "ART:catalogo-de-textos": "aprovado na rodada 2026-12-22-r11 de 07-inicio",
     "CT:RF-ALI-CARDAPIO-001": "aprovado na rodada 2026-12-14-r12",
     "CT:RF-ALI-CARDAPIO-002": "aprovado na rodada 2026-12-14-r12",
     "CT:RF-ALI-CARDAPIO-003": "aprovado na rodada 2026-12-14-r12",
@@ -11709,6 +11611,7 @@
     "TELA:alimentacao/Alimentos": "aprovado na rodada 2026-12-19-r19",
     "TELA:alimentacao/Cardapio": "aprovado na rodada 2026-12-24-r22",
     "TELA:alimentacao/Diario": "aprovado na rodada 2026-12-19-r18",
+    "TELA:alimentacao/ListaDeCompras": "aprovado na rodada 2026-12-24-r22",
     "TELA:alimentacao/MetaNutricional": "aprovado na rodada 2026-12-19-r19",
     "TELA:alimentacao/Receitas": "aprovado na rodada 2026-12-22-r20",
     "TELA:alimentacao/Restricoes": "aprovado na rodada 2026-12-19-r18",

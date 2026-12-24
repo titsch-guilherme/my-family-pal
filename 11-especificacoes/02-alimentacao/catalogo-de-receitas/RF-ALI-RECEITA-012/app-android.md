@@ -7,8 +7,8 @@ rf: RF-ALI-RECEITA-012
 componente: app-android
 deriva_de: [01-requisitos-funcionais/02-alimentacao/capacidades/catalogo-de-receitas/historias-de-usuario, 10-revisoes-de-requisitos/02-alimentacao]
 afeta: [app-android]
-base: 738a2e4578db9200
-atualizado: 2026-12-22
+base: 9447d60f82009a3b
+atualizado: 2026-12-24
 ---
 
 # RF-ALI-RECEITA-012 · app-android — Marcar um ingrediente como flexível
@@ -218,7 +218,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | RN | `RN-ALI-RECEITA-014` | `816f619703486d0f` |
 | Contrato | `codigo/contratos/nutrition/commands/CreateRecipe.v1.json` | `14214927ee611ab4` |
 | Contrato | `codigo/contratos/nutrition/commands/UpdateRecipe.v1.json` | `95ef1fbc9d1dfc1a` |
-| Contrato | `codigo/contratos/nutrition/queries/GetRecipe.v1.json` | `978db00129584017` |
+| Contrato | `codigo/contratos/nutrition/queries/GetRecipe.v1.json` | `3128604c4d1afdf1` |
 | Tela | `alimentacao/Receitas` | `8a15d005f4e57c3e` |
 | Componente | `ActionDock` | `d67f7589857e9fd0` |
 | Componente | `Badge` | `ee6d5a9ea892e214` |
@@ -237,7 +237,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Componente | `NavigationRail` | `6018bfc482d1154d` |
 | Componente | `NutritionFacts` | `6f65d6a0fe9b0872` |
 | Componente | `Sheet` | `3bc0c698c67722db` |
-| Componente | `Snackbar` | `40edabe787a2d1cc` |
+| Componente | `Snackbar` | `4043294fb5739ed8` |
 | Componente | `TabBar` | `09a5d97222cbf08e` |
 | Componente | `TopBar` | `b587f4f3dccd38b7` |
 <!-- gerado:fim -->
@@ -253,3 +253,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | Data | Evento | Detalhe |
 |---|---|---|
 | 2026-12-22 | criada | gerada a partir do RF aprovado |
+| 2026-12-24 | base alterada | Componente `Snackbar` (40edabe7→4043294f); Contrato `codigo/contratos/nutrition/queries/GetRecipe.v1.json` (978db001→3128604c) |

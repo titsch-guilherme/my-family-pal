@@ -1,8 +1,8 @@
 {
   "modulo": "02-alimentacao",
-  "sha": "2e36adfb",
-  "base": "2e36adfb5737439d6a88caed2e421f0c7aa56def",
-  "gerado_em": "2026-12-24T01:01:25",
+  "sha": "24377bfa",
+  "base": "92c3ed8754fcf9fde4022c45c5042e4658dc2d2f",
+  "gerado_em": "2026-12-24T01:32:17",
   "telas": {
     "AdicionarAlimento": {
       "hash": "4ce5f7249a118321",
@@ -73,7 +73,7 @@
       "mudou": {}
     },
     "Cardapio": {
-      "hash": "9fb0c6f68e2711ee",
+      "hash": "98c94f9c2aca4eaf",
       "por_tamanho": {
         "compact": {
           "nav": "barra",
@@ -106,14 +106,14 @@
       },
       "mudou": {
         "semana": [
-          "compact",
           "medium",
-          "expanded",
-          "large"
+          "compact",
+          "large",
+          "expanded"
         ],
         "semanaFlexivel": [
-          "compact",
           "medium",
+          "compact",
           "expanded",
           "large"
         ],
@@ -131,15 +131,15 @@
         ],
         "gerar": [
           "compact",
-          "expanded",
           "medium",
+          "expanded",
           "large"
         ],
         "gerando": [
           "compact",
           "medium",
-          "large",
-          "expanded"
+          "expanded",
+          "large"
         ],
         "rascunho": [
           "compact",
@@ -150,8 +150,8 @@
         "avisos": [
           "compact",
           "medium",
-          "large",
-          "expanded"
+          "expanded",
+          "large"
         ],
         "aprovar": [
           "compact",
@@ -161,8 +161,8 @@
         ],
         "aprovado": [
           "compact",
-          "medium",
           "expanded",
+          "medium",
           "large"
         ],
         "duplicarSemana": [
@@ -172,8 +172,8 @@
           "large"
         ],
         "semanaPassada": [
-          "compact",
           "medium",
+          "compact",
           "expanded",
           "large"
         ]
@@ -214,7 +214,7 @@
       "mudou": {}
     },
     "ListaDeCompras": {
-      "hash": "e354a5a1f31d084a",
+      "hash": "b64404393f5430c0",
       "por_tamanho": {
         "compact": {
           "nav": "sem",

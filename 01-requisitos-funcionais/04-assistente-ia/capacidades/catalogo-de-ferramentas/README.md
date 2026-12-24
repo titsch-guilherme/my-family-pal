@@ -100,6 +100,12 @@ O módulo 02 foi aprovado sem depender do assistente (revisão r02, 2026-12-12):
 <!-- gerado:ferramentas:nutrition -->
 | Ferramenta | Tipo | Capacidade | Quem pode usar | Alvo | Confirmação | Disp. | Requisitos | Contrato |
 |---|---|---|---|---|---|---|---|---|
+| `get_shopping_list` | Q | — | qualquer membro da família com conta, inclusive o dependente (RN-ALI-COMPRAS-013) | — | nenhuma | — | RF-ALI-COMPRAS-001, RF-ALI-COMPRAS-002, RF-ALI-COMPRAS-003, RF-ALI-COMPRAS-004, RF-ALI-COMPRAS-005, RF-ALI-COMPRAS-006, RF-ALI-COMPRAS-007 | `QRY-GetShoppingList` |
+| `add_shopping_items` | C | — | qualquer membro da família com conta, inclusive o dependente (RN-ALI-COMPRAS-013) | — | nenhuma | — | RF-ALI-COMPRAS-004 | `CMD-AddShoppingItems` |
+| `clear_checked_shopping_items` | C | — | qualquer membro da família com conta, inclusive o dependente (RN-ALI-COMPRAS-013) | — | simples | — | RF-ALI-COMPRAS-007 | `CMD-ClearCheckedShoppingItems` |
+| `remove_shopping_item` | C | — | qualquer membro da família com conta, inclusive o dependente (RN-ALI-COMPRAS-013) | — | simples | — | RF-ALI-COMPRAS-004 | `CMD-RemoveShoppingItem` |
+| `set_shopping_items_checked` | C | — | qualquer membro da família com conta, inclusive o dependente (RN-ALI-COMPRAS-013) | — | nenhuma | — | RF-ALI-COMPRAS-005 | `CMD-SetShoppingItemsChecked` |
+| `update_shopping_item` | C | — | qualquer membro da família com conta, inclusive o dependente (RN-ALI-COMPRAS-013) | — | nenhuma | — | RF-ALI-COMPRAS-004, RF-ALI-COMPRAS-006 | `CMD-UpdateShoppingItem` |
 | `get_weekly_menu` | Q | cardapio-semanal | qualquer membro da família (metas de outros adultos visíveis a adultos; dependente com conta vê a própria cobertura) | — | nenhuma | — | RF-ALI-CARDAPIO-001, RF-ALI-CARDAPIO-003, RF-ALI-CARDAPIO-008, RF-ALI-CARDAPIO-011, RF-ALI-MACRO-007, RF-ALI-ALIMENTO-019 | `QRY-GetWeeklyMenu` |
 | `approve_weekly_menu` | C | cardapio-semanal | adulto da família | — | simples | — | RF-ALI-CARDAPIO-005 | `CMD-ApproveWeeklyMenu` |
 | `duplicate_meal` | C | cardapio-semanal | adulto da família | — | condicional | — | RF-ALI-CARDAPIO-010 | `CMD-DuplicateMeal` |

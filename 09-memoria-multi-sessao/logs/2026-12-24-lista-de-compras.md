@@ -7,6 +7,14 @@ status: ativo
 - Capacidade nova `lista-de-compras`: `RF-ALI-COMPRAS-001` a `-007`, `RN-ALI-COMPRAS-001` a `-016`. Nenhum RF ou regra aprovado foi editado: o efeito da aprovação do cardápio está descrito só na capacidade nova.
 - Protótipos: tela nova `ListaDeCompras` (em revisão) e, no `Cardapio` aprovado, o ícone no topo e "Ver lista" depois de aprovar.
 - Perguntas com sugestão: ALI-P-42 a ALI-P-47 (PQ-1220 a PQ-1225). Faixa desta frente: 1220 a 1239 para DEC, DIV e PQ.
-- Rodada r22 do 02 aberta, aguardando o Guilherme.
+- Rodada r22 do 02 aberta e aprovada pelo Guilherme (seção abaixo).
 - Fica para depois da aprovação: contratos (consulta, comandos e evento da lista), ferramentas no catálogo do 04, textos no catálogo (7 textos novos), dados de exemplo, estados novos no fluxo 02 e specs. O PR fica em rascunho até a aprovação: sem as specs e com a tela `Cardapio` reaberta, a checagem de specs do ci-docs falha.
 - Pode pedir ADR: marcar sem conexão (`BL-ALI-COMPRAS-01`), se o Guilherme quiser já na primeira versão.
+
+## Aprovação e auditoria (2026-12-24)
+
+- Guilherme, 01:19 UTC (23/12, 20:19 em Nova York): "aprovado, gere um audit dos requisitos e se passar pode implementar". Lido como a aprovação dos 27 itens da r22, com as seis sugestões aceitas (DEC-1220).
+- Entraram com a auditoria: 7 comandos, 1 consulta e 1 evento em `codigo/contratos/nutrition/`, o grupo `shopping` do catálogo (25 textos), a resposta de exemplo de `GetShoppingList`, os itens do roteiro e 28 specs (DIV-1221).
+- Resultado de `auditar 02`: 81 de 86 RFs prontos, **os 7 da lista de compras entre eles**. Os 5 que faltam (`RF-ALI-ALIMENTO-018`, `RF-ALI-RECEITA-010` e `-011`, `RF-ALI-MACRO-013`, `RF-ALI-CARDAPIO-013`) já faltavam: linha na matriz.
+- Resultado de `pronto 02-alimentacao`: não pronto, com 51 bloqueios, **nenhum da lista de compras**. São de outras capacidades (DIVs abertas, ingrediente flexível, `RF-ALI-ALIMENTO-019`). Como o portão cobra os RFs tocados (ADR-0077, ADR-0081), a implementação da lista segue.
+- Próximo: serviço (comandos, consulta, projeção), depois web, cada um num PR a partir da `main`; Android e iOS no Mac, depois do web (DEC-055, DEC-792).

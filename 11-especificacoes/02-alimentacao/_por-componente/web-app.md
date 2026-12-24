@@ -2,7 +2,7 @@
 id: ESP-FILA-WEB-ALI
 status: gerado
 afeta: [web-app]
-atualizado: 2026-12-23
+atualizado: 2026-12-24
 ---
 
 # Fila de `web-app` — 02-alimentacao
@@ -17,6 +17,7 @@ Implemente antes das telas que os usam (podem ser feitos em paralelo entre si).
 
 | Componente | Spec | Status | Prontidão |
 |---|---|---|---|
+| Accordion | [Accordion/web-app.md](../../00-design-system/Accordion/web-app.md) | a atualizar | pronta |
 | ActionDock | [ActionDock/web-app.md](../../00-design-system/ActionDock/web-app.md) | implementada | pronta |
 | Avatar | [Avatar/web-app.md](../../00-design-system/Avatar/web-app.md) | em implementação | pronta |
 | Badge | [Badge/web-app.md](../../00-design-system/Badge/web-app.md) | em implementação | pronta |
@@ -44,7 +45,8 @@ Implemente antes das telas que os usam (podem ser feitos em paralelo entre si).
 | SegmentedControl | [SegmentedControl/web-app.md](../../00-design-system/SegmentedControl/web-app.md) | a fazer | pronta |
 | SetupGuide | [SetupGuide/web-app.md](../../00-design-system/SetupGuide/web-app.md) | a fazer | pronta |
 | Sheet | [Sheet/web-app.md](../../00-design-system/Sheet/web-app.md) | a atualizar | pronta |
-| Snackbar | [Snackbar/web-app.md](../../00-design-system/Snackbar/web-app.md) | em implementação | pronta |
+| Skeleton | [Skeleton/web-app.md](../../00-design-system/Skeleton/web-app.md) | implementada | pronta |
+| Snackbar | [Snackbar/web-app.md](../../00-design-system/Snackbar/web-app.md) | a atualizar | pronta |
 | TabBar | [TabBar/web-app.md](../../00-design-system/TabBar/web-app.md) | em implementação | pronta |
 | TopBar | [TopBar/web-app.md](../../00-design-system/TopBar/web-app.md) | em implementação | pronta |
 
@@ -67,7 +69,7 @@ Implemente antes das telas que os usam (podem ser feitos em paralelo entre si).
 | 13 | RF-ALI-ALIMENTO-014 | Distribuição das calorias por macro | [spec](../catalogo-de-alimentos/RF-ALI-ALIMENTO-014/web-app.md) | a atualizar | pronta | thread Implementar módulo de alimentação |
 | 14 | RF-ALI-ALIMENTO-015 | Selo de alimento verificado | [spec](../catalogo-de-alimentos/RF-ALI-ALIMENTO-015/web-app.md) | a atualizar | pronta | thread Implementar módulo de alimentação |
 | 15 | RF-ALI-ALIMENTO-016 | Cadastrar alimento com os valores de uma porção do rótulo | [spec](../catalogo-de-alimentos/RF-ALI-ALIMENTO-016/web-app.md) | a atualizar | pronta | thread Implementar módulo de alimentação |
-| 16 | RF-ALI-ALIMENTO-019 | Refeições em que o alimento entra no cardápio | [spec](../catalogo-de-alimentos/RF-ALI-ALIMENTO-019/web-app.md) | a fazer | bloqueada |  |
+| 16 | RF-ALI-ALIMENTO-019 | Refeições em que o alimento entra no cardápio | [spec](../catalogo-de-alimentos/RF-ALI-ALIMENTO-019/web-app.md) | a fazer | pronta |  |
 | 17 | RF-ALI-RECEITA-001 | Listar e buscar receitas da família | [spec](../catalogo-de-receitas/RF-ALI-RECEITA-001/web-app.md) | a atualizar | pronta | thread Implementar módulo de alimentação |
 | 18 | RF-ALI-RECEITA-002 | Ver receita | [spec](../catalogo-de-receitas/RF-ALI-RECEITA-002/web-app.md) | a atualizar | pronta | thread Implementar módulo de alimentação |
 | 19 | RF-ALI-RECEITA-003 | Criar receita | [spec](../catalogo-de-receitas/RF-ALI-RECEITA-003/web-app.md) | a atualizar | pronta | thread Implementar módulo de alimentação |
@@ -121,3 +123,10 @@ Implemente antes das telas que os usam (podem ser feitos em paralelo entre si).
 | 67 | RF-ALI-CARDAPIO-012 | Replicar (duplicar) um cardápio semanal anterior | [spec](../cardapio-semanal/RF-ALI-CARDAPIO-012/web-app.md) | a atualizar | pronta | Thread Implementar módulo de alimentação |
 | 68 | RF-ALI-CARDAPIO-011 | Consultar o cardápio de hoje | [spec](../cardapio-semanal/RF-ALI-CARDAPIO-011/web-app.md) | a atualizar | pronta | Thread Implementar módulo de alimentação |
 | 69 | RF-ALI-CARDAPIO-014 | Ajustar os ingredientes flexíveis à meta de cada membro | [spec](../cardapio-semanal/RF-ALI-CARDAPIO-014/web-app.md) | a fazer | pronta |  |
+| 70 | RF-ALI-COMPRAS-001 | Ver a lista de compras da família | [spec](../lista-de-compras/RF-ALI-COMPRAS-001/web-app.md) | a fazer | pronta |  |
+| 71 | RF-ALI-COMPRAS-002 | Receber na lista os ingredientes do cardápio aprovado | [spec](../lista-de-compras/RF-ALI-COMPRAS-002/web-app.md) | a fazer | pronta |  |
+| 72 | RF-ALI-COMPRAS-003 | Manter a lista em dia quando o cardápio muda | [spec](../lista-de-compras/RF-ALI-COMPRAS-003/web-app.md) | a fazer | pronta |  |
+| 73 | RF-ALI-COMPRAS-004 | Adicionar, editar e remover um item | [spec](../lista-de-compras/RF-ALI-COMPRAS-004/web-app.md) | a fazer | pronta |  |
+| 74 | RF-ALI-COMPRAS-005 | Marcar como comprado e desmarcar | [spec](../lista-de-compras/RF-ALI-COMPRAS-005/web-app.md) | a fazer | pronta |  |
+| 75 | RF-ALI-COMPRAS-006 | Mudar a ordem dos itens | [spec](../lista-de-compras/RF-ALI-COMPRAS-006/web-app.md) | a fazer | pronta |  |
+| 76 | RF-ALI-COMPRAS-007 | Limpar os comprados | [spec](../lista-de-compras/RF-ALI-COMPRAS-007/web-app.md) | a fazer | pronta |  |

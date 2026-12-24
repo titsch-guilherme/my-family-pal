@@ -7,8 +7,8 @@ rf: RF-ALI-RECEITA-005
 componente: web-app
 deriva_de: [01-requisitos-funcionais/02-alimentacao/capacidades/catalogo-de-receitas/historias-de-usuario, 10-revisoes-de-requisitos/02-alimentacao]
 afeta: [web-app]
-base: 741cfd1189227b6c
-atualizado: 2026-12-22
+base: e7041f1542871b03
+atualizado: 2026-12-24
 ---
 
 # RF-ALI-RECEITA-005 · web-app — Excluir receita
@@ -266,7 +266,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Componente | `NavigationRail` | `6018bfc482d1154d` |
 | Componente | `NutritionFacts` | `6f65d6a0fe9b0872` |
 | Componente | `Sheet` | `3bc0c698c67722db` |
-| Componente | `Snackbar` | `40edabe787a2d1cc` |
+| Componente | `Snackbar` | `4043294fb5739ed8` |
 | Componente | `TabBar` | `09a5d97222cbf08e` |
 | Componente | `TopBar` | `b587f4f3dccd38b7` |
 | Fluxo | `alimentacao/02-planejar-a-semana` | `16f825fa588a75da` |
@@ -291,3 +291,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-17 | base alterada | Componente `NavigationRail` (4feab192→6018bfc4) |
 | 2026-12-18 | base alterada | Componente `Card` (b0220584→45548f54) |
 | 2026-12-22 | base alterada | Componente `Chip` (e8dd6477→7b4bc821); Tela `alimentacao/Receitas` (4d024142→8a15d005) |
+| 2026-12-24 | base alterada | Componente `Snackbar` (40edabe7→4043294f) |

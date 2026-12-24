@@ -7,8 +7,8 @@ rf: RF-ALI-DIARIO-004
 componente: servico-alimentacao
 deriva_de: [01-requisitos-funcionais/02-alimentacao/capacidades/diario-alimentar/historias-de-usuario, 10-revisoes-de-requisitos/02-alimentacao]
 afeta: [servico-alimentacao]
-base: 530d9bd28fbd2c28
-atualizado: 2026-12-12
+base: 6d6fbe4895fd68b7
+atualizado: 2026-12-24
 ---
 
 # RF-ALI-DIARIO-004 · servico-alimentacao — Registrar pelo leitor de código de barras
@@ -90,7 +90,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Cenário | `Produto não encontrado` | `8d18023ffb02a813` |
 | RN | `RN-ALI-DIARIO-006` | `ba91b933545abcdf` |
 | Contrato | `codigo/contratos/nutrition/commands/LogFood.v1.json` | `f8bab0cf0a46df0a` |
-| Contrato | `codigo/contratos/nutrition/queries/LookupFoodByBarcode.v1.json` | `92e08ab374cf4bc5` |
+| Contrato | `codigo/contratos/nutrition/queries/LookupFoodByBarcode.v1.json` | `986eab8274f2b607` |
 <!-- gerado:fim -->
 
 ## Notas de implementação
@@ -105,3 +105,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 |---|---|---|
 | 2026-12-12 | criada | gerada a partir do RF aprovado |
 | 2026-12-12 | base alterada | Cenário `Produto encontrado` (86337675→e829c6a7); Cenário `Produto não encontrado` (14d01750→8d18023f) |
+| 2026-12-24 | base alterada | Contrato `codigo/contratos/nutrition/queries/LookupFoodByBarcode.v1.json` (92e08ab3→986eab82) |

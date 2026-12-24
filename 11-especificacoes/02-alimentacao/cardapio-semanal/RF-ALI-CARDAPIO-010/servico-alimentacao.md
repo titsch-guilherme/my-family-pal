@@ -1,14 +1,14 @@
 ---
 id: ESP-RF-ALI-CARDAPIO-010-servico-alimentacao
-status: em implementação   # a fazer | em implementação | implementada | a atualizar | obsoleta
+status: a atualizar   # a fazer | em implementação | implementada | a atualizar | obsoleta
 prontidao: pronta   # gerado
 responsavel: Thread Implementar módulo de alimentação
 rf: RF-ALI-CARDAPIO-010
 componente: servico-alimentacao
 deriva_de: [01-requisitos-funcionais/02-alimentacao/capacidades/cardapio-semanal/historias-de-usuario, 10-revisoes-de-requisitos/02-alimentacao]
 afeta: [servico-alimentacao]
-base: f0750fe9e3a500c9
-atualizado: 2026-12-13
+base: 3d8f0671ab6aaab5
+atualizado: 2026-12-24
 ---
 
 # RF-ALI-CARDAPIO-010 · servico-alimentacao — Replicar (duplicar) uma refeição de outro dia ou refeição
@@ -85,7 +85,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Cenário | `Replicar uma refeição` | `30898fb64013acee` |
 | RN | `RN-ALI-CARDAPIO-012` | `3c18efe37d632a69` |
 | Contrato | `codigo/contratos/nutrition/commands/DuplicateMeal.v1.json` | `2d15cb2914617cb5` |
-| Contrato | `codigo/contratos/nutrition/commands/UpdateMenuMeal.v1.json` | `2f932aa7056e35ef` |
+| Contrato | `codigo/contratos/nutrition/commands/UpdateMenuMeal.v1.json` | `ea8f890840e3caf9` |
 | Contrato | `codigo/contratos/nutrition/events/WeeklyMenuUpdated.v1.json` | `f5bce5987cfa1fcc` |
 <!-- gerado:fim -->
 
@@ -102,3 +102,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-12 | criada | gerada a partir do RF aprovado |
 | 2026-12-12 | base alterada | Cenário `Replicar uma refeição` (6c5c54bf→30898fb6) |
 | 2026-12-13 | status a fazer → em implementação | Thread Implementar módulo de alimentação |
+| 2026-12-24 | base alterada; status em implementação → a atualizar | Contrato `codigo/contratos/nutrition/commands/UpdateMenuMeal.v1.json` (2f932aa7→ea8f8908) |

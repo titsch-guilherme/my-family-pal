@@ -7,8 +7,8 @@ rf: RF-ALI-DIARIO-011
 componente: app-ios
 deriva_de: [01-requisitos-funcionais/02-alimentacao/capacidades/diario-alimentar/historias-de-usuario, 10-revisoes-de-requisitos/02-alimentacao]
 afeta: [app-ios]
-base: c526a22431fef3d7
-atualizado: 2026-12-22
+base: 9696053fbd061bae
+atualizado: 2026-12-24
 ---
 
 # RF-ALI-DIARIO-011 · app-ios — Diário de outro membro (adulto e dependente)
@@ -214,7 +214,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Cenário | `Outro adulto da família` | `02b73c647b720968` |
 | Cenário | `Responsável registra para o dependente` | `6fd1c89ed709c5bc` |
 | RN | `RN-ALI-DIARIO-008` | `69dc342ec75898be` |
-| Contrato | `codigo/contratos/nutrition/queries/GetFoodDiary.v1.json` | `29cc985dfc960051` |
+| Contrato | `codigo/contratos/nutrition/queries/GetFoodDiary.v1.json` | `f958d6b7b83b8491` |
 | Tela | `alimentacao/Diario` | `430e9b6386d6096d` |
 | Componente | `ActionDock` | `d67f7589857e9fd0` |
 | Componente | `Avatar` | `6401c9f0d21fa338` |
@@ -234,7 +234,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Componente | `ProgressBar` | `0eee6fe36a1ffd6d` |
 | Componente | `SegmentedControl` | `7abe6fd2d73d2460` |
 | Componente | `Sheet` | `3bc0c698c67722db` |
-| Componente | `Snackbar` | `40edabe787a2d1cc` |
+| Componente | `Snackbar` | `4043294fb5739ed8` |
 | Componente | `TabBar` | `09a5d97222cbf08e` |
 | Componente | `TopBar` | `b587f4f3dccd38b7` |
 | Fluxo | `alimentacao/01-registrar-no-diario` | `c4a3e8c30653c7fc` |
@@ -264,3 +264,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-18 | base alterada | Tela `alimentacao/Diario` (9ec41da8→09765486) |
 | 2026-12-18 | base alterada | Tela `alimentacao/Diario` (09765486→4f03bd4a) |
 | 2026-12-22 | base alterada | Componente `Chip` (e8dd6477→7b4bc821); Contrato `codigo/contratos/nutrition/queries/GetFoodDiary.v1.json` (e0624327→29cc985d); Fluxo `alimentacao/01-registrar-no-diario` (13ded205→c4a3e8c3); Tela `alimentacao/Diario` (4f03bd4a→430e9b63) |
+| 2026-12-24 | base alterada | Componente `Snackbar` (40edabe7→4043294f); Contrato `codigo/contratos/nutrition/queries/GetFoodDiary.v1.json` (29cc985d→f958d6b7) |

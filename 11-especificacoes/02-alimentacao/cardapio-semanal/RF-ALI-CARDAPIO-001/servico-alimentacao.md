@@ -7,8 +7,8 @@ rf: RF-ALI-CARDAPIO-001
 componente: servico-alimentacao
 deriva_de: [01-requisitos-funcionais/02-alimentacao/capacidades/cardapio-semanal/historias-de-usuario, 10-revisoes-de-requisitos/02-alimentacao]
 afeta: [servico-alimentacao]
-base: 20b5bcad1a115559
-atualizado: 2026-12-22
+base: 3dc0c081e385a377
+atualizado: 2026-12-24
 ---
 
 # RF-ALI-CARDAPIO-001 · servico-alimentacao — Ver o cardápio da semana
@@ -87,7 +87,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | RN | `RN-ALI-CARDAPIO-001` | `bf09c5d544d2c0e2` |
 | RN | `RN-ALI-CARDAPIO-003` | `5c931e970310a599` |
 | RN | `RN-ALI-CARDAPIO-004` | `620dd7cd6ce6f044` |
-| Contrato | `codigo/contratos/nutrition/queries/GetWeeklyMenu.v1.json` | `f039e7e49cbbd721` |
+| Contrato | `codigo/contratos/nutrition/queries/GetWeeklyMenu.v1.json` | `8648b815779e1713` |
 <!-- gerado:fim -->
 
 ## Notas de implementação
@@ -105,3 +105,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-13 | status a fazer → em implementação | Thread Implementar módulo de alimentação |
 | 2026-12-13 | base alterada; status em implementação → a atualizar | Contrato `codigo/contratos/nutrition/queries/GetWeeklyMenu.v1.json` (9668c9a1→f039e7e4) |
 | 2026-12-22 | base alterada | Cenário `Ver um dia` (89974fca→26ddaf8a); RF `RF-ALI-CARDAPIO-001` (1d511ec5→9c966615) |
+| 2026-12-24 | base alterada | Contrato `codigo/contratos/nutrition/queries/GetWeeklyMenu.v1.json` (f039e7e4→8648b815) |

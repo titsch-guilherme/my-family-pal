@@ -4,7 +4,7 @@ status: gerado
 rf: RF-ALI-MACRO-013
 deriva_de: [01-requisitos-funcionais/02-alimentacao/capacidades/macros-por-membro]
 afeta: []
-atualizado: 2026-12-22
+atualizado: 2026-12-24
 ---
 
 # RF-ALI-MACRO-013 — Alimentos do dia a dia, descontados da meta no cardápio

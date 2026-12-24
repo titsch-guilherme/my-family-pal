@@ -7,8 +7,8 @@ rf: RF-ALI-DIARIO-002
 componente: web-app
 deriva_de: [01-requisitos-funcionais/02-alimentacao/capacidades/diario-alimentar/historias-de-usuario, 10-revisoes-de-requisitos/02-alimentacao]
 afeta: [web-app]
-base: 94ab8a8a04ac9a05
-atualizado: 2026-12-22
+base: f27eedcf7864ab71
+atualizado: 2026-12-24
 ---
 
 # RF-ALI-DIARIO-002 · web-app — Navegar entre dias (passado e planejado no futuro)
@@ -250,7 +250,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Cenário | `Escolher a data no calendário` | `d9f07c5c649c6622` |
 | Cenário | `Planejado não conta como consumido` | `ed47ef33242abfd0` |
 | RN | `RN-ALI-DIARIO-005` | `0cba670afed05480` |
-| Contrato | `codigo/contratos/nutrition/queries/GetFoodDiary.v1.json` | `29cc985dfc960051` |
+| Contrato | `codigo/contratos/nutrition/queries/GetFoodDiary.v1.json` | `f958d6b7b83b8491` |
 | Tela | `alimentacao/Diario` | `430e9b6386d6096d` |
 | Componente | `ActionDock` | `d67f7589857e9fd0` |
 | Componente | `Avatar` | `6401c9f0d21fa338` |
@@ -270,7 +270,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Componente | `ProgressBar` | `0eee6fe36a1ffd6d` |
 | Componente | `SegmentedControl` | `7abe6fd2d73d2460` |
 | Componente | `Sheet` | `3bc0c698c67722db` |
-| Componente | `Snackbar` | `40edabe787a2d1cc` |
+| Componente | `Snackbar` | `4043294fb5739ed8` |
 | Componente | `TabBar` | `09a5d97222cbf08e` |
 | Componente | `TopBar` | `b587f4f3dccd38b7` |
 | Fluxo | `alimentacao/01-registrar-no-diario` | `c4a3e8c30653c7fc` |
@@ -300,3 +300,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-18 | base alterada | Tela `alimentacao/Diario` (9ec41da8→09765486) |
 | 2026-12-18 | base alterada | Tela `alimentacao/Diario` (09765486→4f03bd4a) |
 | 2026-12-22 | base alterada | Cenário `Deslizar para mudar o dia (decidido em 2026-12-16, DEC-526)` (novo); Componente `Chip` (e8dd6477→7b4bc821); Contrato `codigo/contratos/nutrition/queries/GetFoodDiary.v1.json` (e0624327→29cc985d); Fluxo `alimentacao/01-registrar-no-diario` (13ded205→c4a3e8c3); RF `RF-ALI-DIARIO-002` (e89cdd1c→b2a248f8); Tela `alimentacao/Diario` (4f03bd4a→430e9b63) |
+| 2026-12-24 | base alterada | Componente `Snackbar` (40edabe7→4043294f); Contrato `codigo/contratos/nutrition/queries/GetFoodDiary.v1.json` (29cc985d→f958d6b7) |

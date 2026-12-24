@@ -1,0 +1,72 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://my-family-pal.com/contracts/nutrition/commands/AddShoppingItems.v1.json",
+  "title": "AddShoppingItems",
+  "description": "Adiciona um ou vários itens escritos ao fim da lista de compras da família.",
+  "x-contract": {
+    "id": "CMD-AddShoppingItems",
+    "service": "nutrition",
+    "route": "POST /api/nutrition/v1/commands/AddShoppingItems",
+    "authorization": "qualquer membro da família com conta, inclusive o dependente (RN-ALI-COMPRAS-013)",
+    "events": [
+      "EVT-ShoppingListUpdated"
+    ],
+    "requirements": [
+      "RF-ALI-COMPRAS-004"
+    ]
+  },
+  "x-assistant": {
+    "exposed": true,
+    "tool": "add_shopping_items",
+    "confirmation": "none",
+    "description": "Adiciona um ou vários itens escritos ao fim da lista de compras da família."
+  },
+  "x-result": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "itemIds": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "description": "Item da lista (ULID)."
+        },
+        "minItems": 0,
+        "maxItems": 1000,
+        "description": "Itens criados, na ordem dos textos."
+      }
+    },
+    "required": [
+      "itemIds"
+    ]
+  },
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "familyId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "description": "Identificador opaco (ULID)."
+    },
+    "texts": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 120,
+        "pattern": "^\\S(.*\\S)?$",
+        "description": "1 a 120 caracteres, sem espaços nas pontas."
+      },
+      "minItems": 1,
+      "maxItems": 20,
+      "description": "Um item por texto, na ordem."
+    }
+  },
+  "required": [
+    "familyId",
+    "texts"
+  ]
+}

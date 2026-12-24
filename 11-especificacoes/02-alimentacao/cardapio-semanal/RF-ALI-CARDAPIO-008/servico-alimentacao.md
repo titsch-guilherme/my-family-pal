@@ -7,8 +7,8 @@ rf: RF-ALI-CARDAPIO-008
 componente: servico-alimentacao
 deriva_de: [01-requisitos-funcionais/02-alimentacao/capacidades/cardapio-semanal/historias-de-usuario, 10-revisoes-de-requisitos/02-alimentacao]
 afeta: [servico-alimentacao]
-base: f4dc004a92061124
-atualizado: 2026-12-22
+base: ab49e3ad92dfdd6f
+atualizado: 2026-12-24
 ---
 
 # RF-ALI-CARDAPIO-008 · servico-alimentacao — Navegar entre semanas e consultar semanas passadas
@@ -85,7 +85,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Cenário | `Navegação` | `8182497657fee71e` |
 | Cenário | `Semana passada` | `c7958c7fdcc86512` |
 | RN | `RN-ALI-CARDAPIO-011` | `fb092ed6f969ccf0` |
-| Contrato | `codigo/contratos/nutrition/queries/GetWeeklyMenu.v1.json` | `f039e7e49cbbd721` |
+| Contrato | `codigo/contratos/nutrition/queries/GetWeeklyMenu.v1.json` | `8648b815779e1713` |
 <!-- gerado:fim -->
 
 ## Notas de implementação
@@ -103,3 +103,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-13 | status a fazer → em implementação | Thread Implementar módulo de alimentação |
 | 2026-12-13 | base alterada; status em implementação → a atualizar | Contrato `codigo/contratos/nutrition/queries/GetWeeklyMenu.v1.json` (9668c9a1→f039e7e4) |
 | 2026-12-22 | base alterada | Cenário `Deslizar para mudar a semana (decidido em 2026-12-16, DEC-526)` (novo); RF `RF-ALI-CARDAPIO-008` (4e5fc717→8b55b6bd) |
+| 2026-12-24 | base alterada | Contrato `codigo/contratos/nutrition/queries/GetWeeklyMenu.v1.json` (f039e7e4→8648b815) |

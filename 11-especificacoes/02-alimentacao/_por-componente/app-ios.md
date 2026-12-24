@@ -2,7 +2,7 @@
 id: ESP-FILA-IOS-ALI
 status: gerado
 afeta: [app-ios]
-atualizado: 2026-12-23
+atualizado: 2026-12-24
 ---
 
 # Fila de `app-ios` — 02-alimentacao
@@ -17,6 +17,7 @@ Implemente antes das telas que os usam (podem ser feitos em paralelo entre si).
 
 | Componente | Spec | Status | Prontidão |
 |---|---|---|---|
+| Accordion | [Accordion/app-ios.md](../../00-design-system/Accordion/app-ios.md) | em implementação | pronta |
 | ActionDock | [ActionDock/app-ios.md](../../00-design-system/ActionDock/app-ios.md) | a atualizar | pronta |
 | Avatar | [Avatar/app-ios.md](../../00-design-system/Avatar/app-ios.md) | em implementação | pronta |
 | Badge | [Badge/app-ios.md](../../00-design-system/Badge/app-ios.md) | em implementação | pronta |
@@ -44,7 +45,8 @@ Implemente antes das telas que os usam (podem ser feitos em paralelo entre si).
 | SegmentedControl | [SegmentedControl/app-ios.md](../../00-design-system/SegmentedControl/app-ios.md) | a fazer | pronta |
 | SetupGuide | [SetupGuide/app-ios.md](../../00-design-system/SetupGuide/app-ios.md) | a fazer | pronta |
 | Sheet | [Sheet/app-ios.md](../../00-design-system/Sheet/app-ios.md) | a atualizar | pronta |
-| Snackbar | [Snackbar/app-ios.md](../../00-design-system/Snackbar/app-ios.md) | em implementação | pronta |
+| Skeleton | [Skeleton/app-ios.md](../../00-design-system/Skeleton/app-ios.md) | a fazer | pronta |
+| Snackbar | [Snackbar/app-ios.md](../../00-design-system/Snackbar/app-ios.md) | a atualizar | pronta |
 | TabBar | [TabBar/app-ios.md](../../00-design-system/TabBar/app-ios.md) | em implementação | pronta |
 | TopBar | [TopBar/app-ios.md](../../00-design-system/TopBar/app-ios.md) | em implementação | pronta |
 
@@ -67,7 +69,7 @@ Implemente antes das telas que os usam (podem ser feitos em paralelo entre si).
 | 13 | RF-ALI-ALIMENTO-014 | Distribuição das calorias por macro | [spec](../catalogo-de-alimentos/RF-ALI-ALIMENTO-014/app-ios.md) | a atualizar | pronta | Thread Implementar módulo de alimentação |
 | 14 | RF-ALI-ALIMENTO-015 | Selo de alimento verificado | [spec](../catalogo-de-alimentos/RF-ALI-ALIMENTO-015/app-ios.md) | a atualizar | pronta | Thread Implementar módulo de alimentação |
 | 15 | RF-ALI-ALIMENTO-016 | Cadastrar alimento com os valores de uma porção do rótulo | [spec](../catalogo-de-alimentos/RF-ALI-ALIMENTO-016/app-ios.md) | a atualizar | pronta | Thread Implementar módulo de alimentação |
-| 16 | RF-ALI-ALIMENTO-019 | Refeições em que o alimento entra no cardápio | [spec](../catalogo-de-alimentos/RF-ALI-ALIMENTO-019/app-ios.md) | a fazer | bloqueada |  |
+| 16 | RF-ALI-ALIMENTO-019 | Refeições em que o alimento entra no cardápio | [spec](../catalogo-de-alimentos/RF-ALI-ALIMENTO-019/app-ios.md) | a fazer | pronta |  |
 | 17 | RF-ALI-RECEITA-001 | Listar e buscar receitas da família | [spec](../catalogo-de-receitas/RF-ALI-RECEITA-001/app-ios.md) | a atualizar | pronta | Thread Implementar módulo de alimentação |
 | 18 | RF-ALI-RECEITA-002 | Ver receita | [spec](../catalogo-de-receitas/RF-ALI-RECEITA-002/app-ios.md) | a atualizar | pronta | Thread Implementar módulo de alimentação |
 | 19 | RF-ALI-RECEITA-003 | Criar receita | [spec](../catalogo-de-receitas/RF-ALI-RECEITA-003/app-ios.md) | a atualizar | pronta | Thread Implementar módulo de alimentação |
@@ -121,3 +123,10 @@ Implemente antes das telas que os usam (podem ser feitos em paralelo entre si).
 | 67 | RF-ALI-CARDAPIO-012 | Replicar (duplicar) um cardápio semanal anterior | [spec](../cardapio-semanal/RF-ALI-CARDAPIO-012/app-ios.md) | a atualizar | pronta | Thread Implementar módulo de alimentação |
 | 68 | RF-ALI-CARDAPIO-011 | Consultar o cardápio de hoje | [spec](../cardapio-semanal/RF-ALI-CARDAPIO-011/app-ios.md) | a atualizar | pronta | Thread Implementar módulo de alimentação |
 | 69 | RF-ALI-CARDAPIO-014 | Ajustar os ingredientes flexíveis à meta de cada membro | [spec](../cardapio-semanal/RF-ALI-CARDAPIO-014/app-ios.md) | a fazer | pronta |  |
+| 70 | RF-ALI-COMPRAS-001 | Ver a lista de compras da família | [spec](../lista-de-compras/RF-ALI-COMPRAS-001/app-ios.md) | a fazer | pronta |  |
+| 71 | RF-ALI-COMPRAS-002 | Receber na lista os ingredientes do cardápio aprovado | [spec](../lista-de-compras/RF-ALI-COMPRAS-002/app-ios.md) | a fazer | pronta |  |
+| 72 | RF-ALI-COMPRAS-003 | Manter a lista em dia quando o cardápio muda | [spec](../lista-de-compras/RF-ALI-COMPRAS-003/app-ios.md) | a fazer | pronta |  |
+| 73 | RF-ALI-COMPRAS-004 | Adicionar, editar e remover um item | [spec](../lista-de-compras/RF-ALI-COMPRAS-004/app-ios.md) | a fazer | pronta |  |
+| 74 | RF-ALI-COMPRAS-005 | Marcar como comprado e desmarcar | [spec](../lista-de-compras/RF-ALI-COMPRAS-005/app-ios.md) | a fazer | pronta |  |
+| 75 | RF-ALI-COMPRAS-006 | Mudar a ordem dos itens | [spec](../lista-de-compras/RF-ALI-COMPRAS-006/app-ios.md) | a fazer | pronta |  |
+| 76 | RF-ALI-COMPRAS-007 | Limpar os comprados | [spec](../lista-de-compras/RF-ALI-COMPRAS-007/app-ios.md) | a fazer | pronta |  |

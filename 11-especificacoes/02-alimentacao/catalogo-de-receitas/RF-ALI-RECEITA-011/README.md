@@ -4,7 +4,7 @@ status: gerado
 rf: RF-ALI-RECEITA-011
 deriva_de: [01-requisitos-funcionais/02-alimentacao/capacidades/catalogo-de-receitas]
 afeta: []
-atualizado: 2026-12-22
+atualizado: 2026-12-24
 ---
 
 # RF-ALI-RECEITA-011 — Gerar o catálogo base de receitas e aplicá-lo no deploy

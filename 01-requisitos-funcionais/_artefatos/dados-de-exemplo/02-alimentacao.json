@@ -6023,6 +6023,161 @@
      ]
     }
    }
+  ],
+  "GetShoppingList": [
+   {
+    "caso": "lista",
+    "telas": [
+     "ListaDeCompras: lista, adicionar, editar, removido, comprados, limpo, arrastar, mover, semConexao"
+    ],
+    "params": {
+     "familyId": "familia-guilherme"
+    },
+    "result": {
+     "ready": true,
+     "toBuy": [
+      {
+       "itemId": "compra-parmesao",
+       "kind": "written",
+       "text": "Parmesão"
+      },
+      {
+       "itemId": "compra-papel",
+       "kind": "written",
+       "text": "Papel-toalha"
+      },
+      {
+       "itemId": "compra-cebola",
+       "kind": "menu",
+       "food": {
+        "foodId": "alimento-cebola",
+        "name": "Cebola"
+       },
+       "amount": {
+        "value": 262.5,
+        "unit": "g",
+        "measure": {
+         "quantity": 1.75,
+         "measureId": "medida-grande",
+         "measureName": "large"
+        }
+       }
+      },
+      {
+       "itemId": "compra-arroz",
+       "kind": "menu",
+       "food": {
+        "foodId": "alimento-arroz-branco-cru",
+        "name": "Arroz branco cru"
+       },
+       "amount": {
+        "value": 323.75,
+        "unit": "g"
+       }
+      },
+      {
+       "itemId": "compra-creme",
+       "kind": "menu",
+       "food": {
+        "foodId": "alimento-creme-de-leite",
+        "name": "Creme de leite"
+       },
+       "amount": {
+        "value": 350,
+        "unit": "g"
+       }
+      },
+      {
+       "itemId": "compra-frango",
+       "kind": "menu",
+       "food": {
+        "foodId": "alimento-peito-de-frango",
+        "name": "Peito de frango"
+       },
+       "amount": {
+        "value": 875,
+        "unit": "g"
+       }
+      },
+      {
+       "itemId": "compra-azeite",
+       "kind": "menu",
+       "food": {
+        "foodId": "alimento-azeite",
+        "name": "Azeite"
+       },
+       "amount": {
+        "value": 23.33,
+        "unit": "g"
+       }
+      },
+      {
+       "itemId": "compra-curry",
+       "kind": "menu",
+       "food": {
+        "foodId": "alimento-curry-em-po",
+        "name": "Curry em pó"
+       },
+       "amount": {
+        "value": 14,
+        "unit": "g"
+       }
+      },
+      {
+       "itemId": "compra-coco",
+       "kind": "menu",
+       "food": {
+        "foodId": "alimento-leite-de-coco",
+        "name": "Leite de coco"
+       },
+       "amount": {
+        "value": 350,
+        "unit": "mL"
+       }
+      }
+     ],
+     "checked": [
+      {
+       "itemId": "compra-ovos",
+       "kind": "written",
+       "text": "Ovos",
+       "checkedAt": "2026-12-12T15:00:00.000Z"
+      },
+      {
+       "itemId": "compra-limao",
+       "kind": "written",
+       "text": "Limão",
+       "checkedAt": "2026-12-12T14:00:00.000Z"
+      },
+      {
+       "itemId": "compra-baunilha",
+       "kind": "written",
+       "text": "Extrato de baunilha",
+       "checkedAt": "2026-12-12T13:00:00.000Z"
+      },
+      {
+       "itemId": "compra-tortilha",
+       "kind": "written",
+       "text": "Tortilha",
+       "checkedAt": "2026-12-12T12:00:00.000Z"
+      }
+     ]
+    }
+   },
+   {
+    "caso": "vazia",
+    "telas": [
+     "ListaDeCompras: vazia"
+    ],
+    "params": {
+     "familyId": "familia-guilherme"
+    },
+    "result": {
+     "ready": true,
+     "toBuy": [],
+     "checked": []
+    }
+   }
   ]
  },
  "nomes_dos_cenarios": {
@@ -6044,7 +6199,12 @@
    "Café na padaria",
    "Manteiga",
    "Sopa de legumes com frango",
-   "Chegar a 68 kg"
+   "Chegar a 68 kg",
+   "Frango ao curry com arroz",
+   "Arroz com frango grelhado",
+   "Sobrecoxa 1 kg",
+   "Leite 2 L",
+   "Maçã"
   ]
  }
 }

@@ -1429,14 +1429,16 @@
    "rfs": [
     "RF-ALI-CARDAPIO-001",
     "RF-ALI-CARDAPIO-003",
-    "RF-ALI-CARDAPIO-008"
+    "RF-ALI-CARDAPIO-008",
+    "RF-ALI-COMPRAS-001"
    ],
    "criterios": [
     "RF-ALI-CARDAPIO-001:C01",
     "RF-ALI-CARDAPIO-003:C01",
     "RF-ALI-CARDAPIO-003:C02",
     "RF-ALI-CARDAPIO-003:C03",
-    "RF-ALI-CARDAPIO-008:C01"
+    "RF-ALI-CARDAPIO-008:C01",
+    "RF-ALI-COMPRAS-001:C01"
    ],
    "descricao": "Semana aprovada com a cobertura das metas",
    "plataformas": [
@@ -1762,10 +1764,12 @@
    "tela": "Cardapio",
    "estado": "aprovado",
    "rfs": [
-    "RF-ALI-CARDAPIO-005"
+    "RF-ALI-CARDAPIO-005",
+    "RF-ALI-COMPRAS-002"
    ],
    "criterios": [
-    "C01"
+    "RF-ALI-CARDAPIO-005:C01",
+    "RF-ALI-COMPRAS-002:C01"
    ],
    "descricao": "Cardápio aprovado",
    "plataformas": [
@@ -1970,6 +1974,301 @@
     ]
    },
    "como_chegar": "Cardapio, estado `hoje` do protótipo: Cardápio de hoje e amanhã"
+  },
+  {
+   "id": "compras-lista",
+   "tela": "ListaDeCompras",
+   "estado": "lista",
+   "rfs": [
+    "RF-ALI-COMPRAS-001",
+    "RF-ALI-COMPRAS-002",
+    "RF-ALI-COMPRAS-003",
+    "RF-ALI-COMPRAS-005"
+   ],
+   "criterios": [
+    "RF-ALI-COMPRAS-002:C01"
+   ],
+   "descricao": "O que falta comprar",
+   "plataformas": [
+    "web",
+    "and",
+    "ios"
+   ],
+   "web": {
+    "rota": "menu/shopping",
+    "tamanhos": [
+     "compact",
+     "medium",
+     "expanded",
+     "large"
+    ]
+   },
+   "como_chegar": "ListaDeCompras, estado `lista` do protótipo: O que falta comprar"
+  },
+  {
+   "id": "compras-adicionar",
+   "tela": "ListaDeCompras",
+   "estado": "adicionar",
+   "rfs": [
+    "RF-ALI-COMPRAS-004"
+   ],
+   "criterios": [
+    "RF-ALI-COMPRAS-004:C01"
+   ],
+   "descricao": "Escrever um item",
+   "plataformas": [
+    "web",
+    "and",
+    "ios"
+   ],
+   "web": {
+    "rota": "menu/shopping",
+    "passos": [
+     {
+      "clicar": "Adicionar item"
+     }
+    ],
+    "tamanhos": [
+     "compact",
+     "medium",
+     "expanded",
+     "large"
+    ]
+   },
+   "como_chegar": "ListaDeCompras, estado `adicionar` do protótipo: Escrever um item"
+  },
+  {
+   "id": "compras-editar",
+   "tela": "ListaDeCompras",
+   "estado": "editar",
+   "rfs": [
+    "RF-ALI-COMPRAS-004"
+   ],
+   "criterios": [
+    "RF-ALI-COMPRAS-004:C03"
+   ],
+   "descricao": "Editar ou remover um item",
+   "plataformas": [
+    "web",
+    "and",
+    "ios"
+   ],
+   "web": {
+    "rota": "menu/shopping",
+    "passos": [
+     {
+      "clicar": {
+       "texto": "Parmesão",
+       "exato": true
+      }
+     }
+    ],
+    "tamanhos": [
+     "compact",
+     "medium",
+     "expanded",
+     "large"
+    ]
+   },
+   "como_chegar": "ListaDeCompras, estado `editar` do protótipo: Editar ou remover um item"
+  },
+  {
+   "id": "compras-removido",
+   "tela": "ListaDeCompras",
+   "estado": "removido",
+   "rfs": [
+    "RF-ALI-COMPRAS-004"
+   ],
+   "criterios": [
+    "RF-ALI-COMPRAS-004:C05"
+   ],
+   "descricao": "Item removido, com Desfazer",
+   "plataformas": [
+    "web",
+    "and",
+    "ios"
+   ],
+   "web": {
+    "rota": "menu/shopping",
+    "passos": [
+     {
+      "clicar": {
+       "texto": "Parmesão",
+       "exato": true
+      }
+     },
+     {
+      "clicar": "Remover"
+     },
+     {
+      "esperar": "Parmesão removido."
+     }
+    ],
+    "tamanhos": [
+     "compact",
+     "medium",
+     "expanded",
+     "large"
+    ]
+   },
+   "como_chegar": "ListaDeCompras, estado `removido` do protótipo: Item removido, com Desfazer"
+  },
+  {
+   "id": "compras-comprados",
+   "tela": "ListaDeCompras",
+   "estado": "comprados",
+   "rfs": [
+    "RF-ALI-COMPRAS-005",
+    "RF-ALI-COMPRAS-007"
+   ],
+   "criterios": [
+    "RF-ALI-COMPRAS-005:C02"
+   ],
+   "descricao": "Comprados abertos",
+   "plataformas": [
+    "web",
+    "and",
+    "ios"
+   ],
+   "web": {
+    "rota": "menu/shopping",
+    "passos": [
+     {
+      "clicar": "4 comprados"
+     }
+    ],
+    "tamanhos": [
+     "compact",
+     "medium",
+     "expanded",
+     "large"
+    ]
+   },
+   "como_chegar": "ListaDeCompras, estado `comprados` do protótipo: Comprados abertos"
+  },
+  {
+   "id": "compras-limpo",
+   "tela": "ListaDeCompras",
+   "estado": "limpo",
+   "rfs": [
+    "RF-ALI-COMPRAS-007"
+   ],
+   "criterios": [
+    "RF-ALI-COMPRAS-007:C01"
+   ],
+   "descricao": "Comprados apagados, com Desfazer",
+   "plataformas": [
+    "web",
+    "and",
+    "ios"
+   ],
+   "web": {
+    "rota": "menu/shopping",
+    "passos": [
+     {
+      "clicar": "4 comprados"
+     },
+     {
+      "clicar": "Limpar comprados"
+     },
+     {
+      "esperar": "4 comprados apagados."
+     }
+    ],
+    "tamanhos": [
+     "compact",
+     "medium",
+     "expanded",
+     "large"
+    ]
+   },
+   "como_chegar": "ListaDeCompras, estado `limpo` do protótipo: Comprados apagados, com Desfazer"
+  },
+  {
+   "id": "compras-mover",
+   "tela": "ListaDeCompras",
+   "estado": "mover",
+   "rfs": [
+    "RF-ALI-COMPRAS-006"
+   ],
+   "criterios": [
+    "RF-ALI-COMPRAS-006:C02"
+   ],
+   "descricao": "Mover sem arrastar",
+   "plataformas": [
+    "web",
+    "and",
+    "ios"
+   ],
+   "web": {
+    "rota": "menu/shopping",
+    "passos": [
+     {
+      "clicar": "Mover Cebola"
+     }
+    ],
+    "tamanhos": [
+     "compact",
+     "medium",
+     "expanded",
+     "large"
+    ]
+   },
+   "como_chegar": "ListaDeCompras, estado `mover` do protótipo: Mover sem arrastar"
+  },
+  {
+   "id": "compras-vazia",
+   "tela": "ListaDeCompras",
+   "estado": "vazia",
+   "rfs": [
+    "RF-ALI-COMPRAS-001"
+   ],
+   "criterios": [
+    "RF-ALI-COMPRAS-001:C03"
+   ],
+   "descricao": "Nada para comprar",
+   "plataformas": [
+    "web",
+    "and",
+    "ios"
+   ],
+   "web": {
+    "rota": "menu/shopping?persona=vazio",
+    "tamanhos": [
+     "compact",
+     "medium",
+     "expanded",
+     "large"
+    ]
+   },
+   "como_chegar": "ListaDeCompras, estado `vazia` do protótipo: Nada para comprar"
+  },
+  {
+   "id": "compras-sem-conexao",
+   "tela": "ListaDeCompras",
+   "estado": "semConexao",
+   "rfs": [
+    "RF-ALI-COMPRAS-001"
+   ],
+   "criterios": [
+    "RF-ALI-COMPRAS-001:C05"
+   ],
+   "descricao": "Sem conexão, só leitura",
+   "plataformas": [
+    "web",
+    "and",
+    "ios"
+   ],
+   "web": {
+    "rota": "menu/shopping?persona=semConexao",
+    "tamanhos": [
+     "compact",
+     "medium",
+     "expanded",
+     "large"
+    ]
+   },
+   "como_chegar": "ListaDeCompras, estado `semConexao` do protótipo: Sem conexão, só leitura"
   },
   {
    "id": "diario-hoje",

@@ -344,13 +344,13 @@ Contratos: [`catalogo-alimentacao.md`](../../03-arquitetura/01-sistema/03-cqrs-e
 
 | RF | Título | Componentes | Contratos | RNF | ADR | Tela | Teste |
 |---|---|---|---|---|---|---|---|
-| RF-ALI-COMPRAS-001 | Ver a lista de compras da família | and, ios, web, ali | pendente (QRY-GetShoppingList) | RNF-CQRS-DESEMP-001, RNF-DISP-007 | ADR-0020, ADR-0042 | R1 ListaDeCompras, Cardapio | — |
-| RF-ALI-COMPRAS-002 | Receber na lista os ingredientes do cardápio aprovado | and, ios, web, ali | EVT-WeeklyMenuApproved; pendente (EVT-ShoppingListUpdated) | RNF-CQRS-CONS-002 | ADR-0018, ADR-0050 | R1 ListaDeCompras, Cardapio | — |
-| RF-ALI-COMPRAS-003 | Manter a lista em dia quando o cardápio muda | and, ios, web, ali | EVT-WeeklyMenuUpdated; pendente (EVT-ShoppingListUpdated) | RNF-CQRS-CONS-002 | ADR-0018, ADR-0050 | R1 ListaDeCompras | — |
-| RF-ALI-COMPRAS-004 | Adicionar, editar e remover um item | and, ios, web, ali | pendente (CMD-AddShoppingItems, CMD-UpdateShoppingItem, CMD-RemoveShoppingItem) | RNF-CQRS-DESEMP-002, RNF-PRIV-002 | ADR-0018 | R1 ListaDeCompras | — |
-| RF-ALI-COMPRAS-005 | Marcar como comprado e desmarcar | and, ios, web, ali | pendente (CMD-SetShoppingItemsChecked) | RNF-CQRS-DESEMP-002 | ADR-0018 | R1 ListaDeCompras | — |
-| RF-ALI-COMPRAS-006 | Mudar a ordem dos itens | and, ios, web, ali | pendente (CMD-UpdateShoppingItem) | RNF-CQRS-DESEMP-002, RNF-USAB-011 | ADR-0018 | R1 ListaDeCompras | — |
-| RF-ALI-COMPRAS-007 | Limpar os comprados | and, ios, web, ali | pendente (CMD-ClearCheckedShoppingItems) | RNF-CQRS-DESEMP-002 | ADR-0018 | R1 ListaDeCompras | — |
+| RF-ALI-COMPRAS-001 | Ver a lista de compras da família | and, ios, web, ali | QRY-GetShoppingList, CMD-PrepareShoppingList | RNF-CQRS-DESEMP-001, RNF-DISP-007 | ADR-0020, ADR-0042 | R1 ListaDeCompras, Cardapio | — |
+| RF-ALI-COMPRAS-002 | Receber na lista os ingredientes do cardápio aprovado | and, ios, web, ali | CMD-ApproveWeeklyMenu, CMD-PrepareShoppingList, QRY-GetShoppingList, EVT-WeeklyMenuApproved | RNF-CQRS-CONS-002 | ADR-0018, ADR-0050 | R1 ListaDeCompras, Cardapio | — |
+| RF-ALI-COMPRAS-003 | Manter a lista em dia quando o cardápio muda | and, ios, web, ali | CMD-UpdateMenuMeal, CMD-DuplicateMeal, CMD-ApproveWeeklyMenu, QRY-GetShoppingList, EVT-WeeklyMenuUpdated | RNF-CQRS-CONS-002 | ADR-0018, ADR-0050 | R1 ListaDeCompras | — |
+| RF-ALI-COMPRAS-004 | Adicionar, editar e remover um item | and, ios, web, ali | CMD-AddShoppingItems, CMD-UpdateShoppingItem, CMD-RemoveShoppingItem, CMD-RestoreShoppingItems, EVT-ShoppingListUpdated | RNF-CQRS-DESEMP-002, RNF-PRIV-002 | ADR-0018 | R1 ListaDeCompras | — |
+| RF-ALI-COMPRAS-005 | Marcar como comprado e desmarcar | and, ios, web, ali | CMD-SetShoppingItemsChecked, EVT-ShoppingListUpdated | RNF-CQRS-DESEMP-002 | ADR-0018 | R1 ListaDeCompras | — |
+| RF-ALI-COMPRAS-006 | Mudar a ordem dos itens | and, ios, web, ali | CMD-UpdateShoppingItem, EVT-ShoppingListUpdated | RNF-CQRS-DESEMP-002, RNF-USAB-011 | ADR-0018 | R1 ListaDeCompras | — |
+| RF-ALI-COMPRAS-007 | Limpar os comprados | and, ios, web, ali | CMD-ClearCheckedShoppingItems, CMD-RestoreShoppingItems, EVT-ShoppingListUpdated | RNF-CQRS-DESEMP-002 | ADR-0018 | R1 ListaDeCompras | — |
 
 #### Diário alimentar (`diario-alimentar`)
 

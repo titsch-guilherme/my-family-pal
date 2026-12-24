@@ -7,8 +7,8 @@ rf: RF-ALI-DIARIO-002
 componente: servico-alimentacao
 deriva_de: [01-requisitos-funcionais/02-alimentacao/capacidades/diario-alimentar/historias-de-usuario, 10-revisoes-de-requisitos/02-alimentacao]
 afeta: [servico-alimentacao]
-base: 1e1add4b1b2fca07
-atualizado: 2026-12-22
+base: 2f7cd61e888afed0
+atualizado: 2026-12-24
 ---
 
 # RF-ALI-DIARIO-002 · servico-alimentacao — Navegar entre dias (passado e planejado no futuro)
@@ -91,7 +91,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Cenário | `Escolher a data no calendário` | `d9f07c5c649c6622` |
 | Cenário | `Planejado não conta como consumido` | `ed47ef33242abfd0` |
 | RN | `RN-ALI-DIARIO-005` | `0cba670afed05480` |
-| Contrato | `codigo/contratos/nutrition/queries/GetFoodDiary.v1.json` | `29cc985dfc960051` |
+| Contrato | `codigo/contratos/nutrition/queries/GetFoodDiary.v1.json` | `f958d6b7b83b8491` |
 <!-- gerado:fim -->
 
 ## Notas de implementação
@@ -111,3 +111,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-13 | base alterada | Contrato `codigo/contratos/nutrition/queries/GetFoodDiary.v1.json` (422c24fb→bc16b9b0) |
 | 2026-12-13 | base alterada | Contrato `codigo/contratos/nutrition/queries/GetFoodDiary.v1.json` (bc16b9b0→e0624327) |
 | 2026-12-22 | base alterada | Cenário `Deslizar para mudar o dia (decidido em 2026-12-16, DEC-526)` (novo); Contrato `codigo/contratos/nutrition/queries/GetFoodDiary.v1.json` (e0624327→29cc985d); RF `RF-ALI-DIARIO-002` (e89cdd1c→b2a248f8) |
+| 2026-12-24 | base alterada | Contrato `codigo/contratos/nutrition/queries/GetFoodDiary.v1.json` (29cc985d→f958d6b7) |

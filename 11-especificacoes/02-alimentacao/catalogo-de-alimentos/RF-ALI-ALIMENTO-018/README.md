@@ -4,7 +4,7 @@ status: gerado
 rf: RF-ALI-ALIMENTO-018
 deriva_de: [01-requisitos-funcionais/02-alimentacao/capacidades/catalogo-de-alimentos]
 afeta: []
-atualizado: 2026-12-22
+atualizado: 2026-12-24
 ---
 
 # RF-ALI-ALIMENTO-018 — Cadastrar alimento composto

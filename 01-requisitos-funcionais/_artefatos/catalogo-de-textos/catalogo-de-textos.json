@@ -335,6 +335,16 @@
         "alimentacao/Cardapio"
       ]
     },
+    "shopping": {
+      "descricao": "Lista de compras da família: itens a comprar, comprados, adicionar, editar, mover e limpar.",
+      "capacidades": [
+        "CAP-ALI-COMPRAS"
+      ],
+      "telas": [
+        "alimentacao/ListaDeCompras",
+        "alimentacao/Cardapio"
+      ]
+    },
     "workouts": {
       "descricao": "Treinos: lista, plano (por estrutura ou por dia da semana), detalhe do dia, editor de séries, troca, superset e cópia.",
       "capacidades": [
@@ -14500,6 +14510,246 @@
         "web:menu"
       ],
       "nota": "Cardápio semanal (módulo 02), implementação do web-app (DEC-104)."
+    },
+    "shopping.title": {
+      "en-US": "Shopping list",
+      "pt-BR": "Lista de compras",
+      "destinos": [
+        "android:menu",
+        "ios:menu",
+        "web:menu"
+      ]
+    },
+    "shopping.viewList": {
+      "en-US": "View list",
+      "pt-BR": "Ver lista",
+      "destinos": [
+        "android:menu",
+        "ios:menu",
+        "web:menu"
+      ]
+    },
+    "shopping.viewMenu": {
+      "en-US": "View menu",
+      "pt-BR": "Ver cardápio",
+      "destinos": [
+        "android:menu",
+        "ios:menu",
+        "web:menu"
+      ]
+    },
+    "shopping.toBuy": {
+      "en-US": "To buy",
+      "pt-BR": "A comprar",
+      "destinos": [
+        "android:menu",
+        "ios:menu",
+        "web:menu"
+      ]
+    },
+    "shopping.checked": {
+      "en-US": "Bought",
+      "pt-BR": "Comprados",
+      "destinos": [
+        "android:menu",
+        "ios:menu",
+        "web:menu"
+      ]
+    },
+    "shopping.checkedOne": {
+      "en-US": "1 bought",
+      "pt-BR": "1 comprado",
+      "destinos": [
+        "android:menu",
+        "ios:menu",
+        "web:menu"
+      ]
+    },
+    "shopping.checkedMany": {
+      "en-US": "{count} bought",
+      "pt-BR": "{count} comprados",
+      "parametros": [
+        "count"
+      ],
+      "destinos": [
+        "android:menu",
+        "ios:menu",
+        "web:menu"
+      ]
+    },
+    "shopping.add": {
+      "en-US": "Add item",
+      "pt-BR": "Adicionar item",
+      "destinos": [
+        "android:menu",
+        "ios:menu",
+        "web:menu"
+      ]
+    },
+    "shopping.newItem": {
+      "en-US": "New item",
+      "pt-BR": "Novo item",
+      "destinos": [
+        "android:menu",
+        "ios:menu",
+        "web:menu"
+      ]
+    },
+    "shopping.newItemPlaceholder": {
+      "en-US": "Write an item",
+      "pt-BR": "Escreva um item",
+      "destinos": [
+        "android:menu",
+        "ios:menu",
+        "web:menu"
+      ]
+    },
+    "shopping.item": {
+      "en-US": "Item",
+      "pt-BR": "Item",
+      "destinos": [
+        "android:menu",
+        "ios:menu",
+        "web:menu"
+      ]
+    },
+    "shopping.remove": {
+      "en-US": "Remove",
+      "pt-BR": "Remover",
+      "destinos": [
+        "android:menu",
+        "ios:menu",
+        "web:menu"
+      ]
+    },
+    "shopping.removed": {
+      "en-US": "{name} removed.",
+      "pt-BR": "{name} removido.",
+      "parametros": [
+        "name"
+      ],
+      "destinos": [
+        "android:menu",
+        "ios:menu",
+        "web:menu"
+      ]
+    },
+    "shopping.clear": {
+      "en-US": "Clear bought",
+      "pt-BR": "Limpar comprados",
+      "destinos": [
+        "android:menu",
+        "ios:menu",
+        "web:menu"
+      ]
+    },
+    "shopping.clearedOne": {
+      "en-US": "1 bought item deleted.",
+      "pt-BR": "1 comprado apagado.",
+      "destinos": [
+        "android:menu",
+        "ios:menu",
+        "web:menu"
+      ]
+    },
+    "shopping.clearedMany": {
+      "en-US": "{count} bought items deleted.",
+      "pt-BR": "{count} comprados apagados.",
+      "parametros": [
+        "count"
+      ],
+      "destinos": [
+        "android:menu",
+        "ios:menu",
+        "web:menu"
+      ]
+    },
+    "shopping.move": {
+      "en-US": "Move {name}",
+      "pt-BR": "Mover {name}",
+      "parametros": [
+        "name"
+      ],
+      "destinos": [
+        "android:menu",
+        "ios:menu",
+        "web:menu"
+      ]
+    },
+    "shopping.moveUp": {
+      "en-US": "Move up",
+      "pt-BR": "Mover para cima",
+      "destinos": [
+        "android:menu",
+        "ios:menu",
+        "web:menu"
+      ]
+    },
+    "shopping.moveDown": {
+      "en-US": "Move down",
+      "pt-BR": "Mover para baixo",
+      "destinos": [
+        "android:menu",
+        "ios:menu",
+        "web:menu"
+      ]
+    },
+    "shopping.emptyTitle": {
+      "en-US": "Nothing to buy",
+      "pt-BR": "Nada para comprar",
+      "destinos": [
+        "android:menu",
+        "ios:menu",
+        "web:menu"
+      ]
+    },
+    "shopping.emptyBody": {
+      "en-US": "Approve the week's menu and the ingredients show up here, or write an item.",
+      "pt-BR": "Aprove o cardápio da semana e os ingredientes aparecem aqui, ou escreva um item.",
+      "destinos": [
+        "android:menu",
+        "ios:menu",
+        "web:menu"
+      ]
+    },
+    "shopping.full": {
+      "en-US": "The list has reached 300 items. Check or remove one to add another.",
+      "pt-BR": "A lista chegou a 300 itens. Marque ou remova algum para adicionar outro.",
+      "destinos": [
+        "android:menu",
+        "ios:menu",
+        "web:menu"
+      ]
+    },
+    "shopping.offline": {
+      "en-US": "Offline, showing data from {time}. Connect to change the list.",
+      "pt-BR": "Sem conexão, mostrando dados de {time}. Conecte-se para mudar a lista.",
+      "parametros": [
+        "time"
+      ],
+      "destinos": [
+        "android:menu",
+        "ios:menu",
+        "web:menu"
+      ]
+    },
+    "shopping.loading": {
+      "en-US": "Loading",
+      "pt-BR": "Carregando",
+      "destinos": [
+        "android:menu",
+        "ios:menu",
+        "web:menu"
+      ]
+    },
+    "shopping.gone": {
+      "en-US": "This item is no longer on the list.",
+      "pt-BR": "Este item já saiu da lista.",
+      "destinos": [
+        "android:menu",
+        "ios:menu",
+        "web:menu"
+      ]
     },
     "recipes.inMenuEditNote": {
       "en-US": "This recipe is on the menu for {range}. That menu keeps the values from when it was added; generate it again to use the new version.",

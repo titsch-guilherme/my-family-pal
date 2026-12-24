@@ -1,28 +1,41 @@
 {
   "modulo": "02-alimentacao",
-  "sha": "2cf150e1",
-  "data": "2026-12-12T23:26:38",
-  "pronto": true,
-  "bloqueios": 0,
+  "sha": "24377bfa",
+  "data": "2026-12-24T01:35:42",
+  "pronto": false,
+  "bloqueios": 51,
   "secoes": [
     {
       "chave": "requisitos",
       "titulo": "Requisitos aprovados e sem mudança depois",
-      "bloqueios": [],
+      "bloqueios": [
+        "5 RF(s) não prontos: RF-ALI-ALIMENTO-018, RF-ALI-RECEITA-010, RF-ALI-RECEITA-011, RF-ALI-MACRO-013, RF-ALI-CARDAPIO-013",
+        "4 tela(s) ou fluxo(s) aprovados antes de uma mudança do RF (/sincronizar-prototipo), ex.: alimentacao/02-planejar-a-semana × RF-ALI-CARDAPIO-001; alimentacao/02-planejar-a-semana × RF-ALI-CARDAPIO-004; alimentacao/02-planejar-a-semana × RF-ALI-CARDAPIO-008"
+      ],
       "avisos": [],
-      "resumo": "71 de 71 RFs prontos"
+      "resumo": "81 de 86 RFs prontos"
     },
     {
       "chave": "prototipo",
       "titulo": "Protótipos: auditoria do gabarito (controles nativos, tamanho zero, vazamento, classes, estados)",
       "bloqueios": [],
       "avisos": [],
-      "resumo": "324 renderizações em 7 telas"
+      "resumo": "448 renderizações em 8 telas"
+    },
+    {
+      "chave": "consistencia",
+      "titulo": "Protótipos: consistência entre tamanhos, estados e telas da capacidade",
+      "bloqueios": [],
+      "avisos": [],
+      "resumo": "448 células em 8 telas"
     },
     {
       "chave": "textos",
       "titulo": "Catálogo de textos completo",
-      "bloqueios": [],
+      "bloqueios": [
+        "2 texto(s) visíveis nos protótipos fora do catálogo de textos (lista em auditoria-prototipo.json, `textos_fora`)",
+        "3 texto(s) de cenário fora do catálogo, ex.: RF-ALI-ALIMENTO-018: \"Açúcar\" não está no catálogo de textos (pt-BR)"
+      ],
       "avisos": [
         "RF-ALI-ALIMENTO-001: \"Nada encontrado para “xyzw”\" não aparece em nenhum protótipo do módulo (telas do RF: AdicionarAlimento, Alimentos)",
         "RF-ALI-ALIMENTO-002: \"Produto encontrado · código 7891234567895\" não aparece em nenhum protótipo do módulo (telas do RF: AdicionarAlimento)",
@@ -36,22 +49,30 @@
     {
       "chave": "matriz",
       "titulo": "Matriz cenário → estado → item do roteiro",
-      "bloqueios": [],
+      "bloqueios": [
+        "25 de 248 cenários sem estado declarado no roteiro (`criterios`) nem em `cenarios_sem_estado`, ex.: RF-ALI-ALIMENTO-019 C03 \"O cardápio usa o alimento nas refeições marcadas\"; RF-ALI-ALIMENTO-019 C04 \"Alimento sem refeição marcada\"; RF-ALI-ALIMENTO-019 C05 \"Alimento com restrição de um membro\"",
+        "10 estado(s) de protótipo sem item no roteiro nem em `estados_sem_captura`, ex.: Alimentos `criarComposto`, Cardapio `semanaFlexivel`, Cardapio `refeicaoFlexivel`, Cardapio `trocarReceita`, Cardapio `hojeFlexivel`, MetaNutricional `diaADia`",
+        "RF-ALI-RECEITA-012: sem item no roteiro para a tela Receitas em Android (acrescente o item, ou decida `telas_por_plataforma` / `adiamentos`)",
+        "RF-ALI-RECEITA-012: sem item no roteiro para a tela Receitas em iOS (acrescente o item, ou decida `telas_por_plataforma` / `adiamentos`)",
+        "RF-ALI-RECEITA-012: sem item no roteiro para a tela Receitas em Web (acrescente o item, ou decida `telas_por_plataforma` / `adiamentos`)",
+        "RF-ALI-CARDAPIO-014: sem item no roteiro para a tela Cardapio em Android (acrescente o item, ou decida `telas_por_plataforma` / `adiamentos`)",
+        "RF-ALI-CARDAPIO-014: sem item no roteiro para a tela Cardapio em iOS (acrescente o item, ou decida `telas_por_plataforma` / `adiamentos`)",
+        "RF-ALI-CARDAPIO-014: sem item no roteiro para a tela Cardapio em Web (acrescente o item, ou decida `telas_por_plataforma` / `adiamentos`)"
+      ],
       "avisos": [
         "RF-ALI-MACRO-002: cita regras ou requisitos de IDF (telas: MetaNutricional); se a tela só fecha com esse módulo, registre um adiamento",
-        "RF-ALI-MACRO-010: cita regras ou requisitos de SAU (telas: MetaNutricional); se a tela só fecha com esse módulo, registre um adiamento",
         "RF-ALI-RESTRICAO-003: cita regras ou requisitos de IDF (telas: Restricoes); se a tela só fecha com esse módulo, registre um adiamento",
         "RF-ALI-DIARIO-011: cita regras ou requisitos de IDF (telas: Diario); se a tela só fecha com esse módulo, registre um adiamento",
         "RF-ALI-DIARIO-015: cita regras ou requisitos de INI, SAU (telas: Diario); se a tela só fecha com esse módulo, registre um adiamento"
       ],
-      "resumo": "186 de 186 cenários ligados a um estado"
+      "resumo": "223 de 248 cenários ligados a um estado"
     },
     {
       "chave": "dados",
       "titulo": "Dados de exemplo do módulo, válidos contra o contrato",
       "bloqueios": [],
       "avisos": [],
-      "resumo": "11 de 11 consultas com resposta de exemplo"
+      "resumo": "12 de 12 consultas com resposta de exemplo"
     },
     {
       "chave": "specs",
@@ -70,7 +91,47 @@
     {
       "chave": "divergencias",
       "titulo": "Nenhuma divergência aberta",
-      "bloqueios": [],
+      "bloqueios": [
+        "divergência DIV-084 (aberta): `RF-SAU-TREINO-008` C02 (\"membro adulto sem papel de administrador\") e `RF-SAU-PROGRESSO-0",
+        "divergência DIV-187 (aberta): `RF-ALI-ALIMENTO-004` C02: já adicionado, a ação não é oferecida e o app mostra \"Já está n",
+        "divergência DIV-188 (aberta): `RF-ALI-ALIMENTO-004` C01 e C03: o usuário altera a porção padrão antes de adicionar, e po",
+        "divergência DIV-189 (aberta): `RF-ALI-ALIMENTO-016` C02: cadastro em etapas (nome e categoria, depois a porção, por fim ",
+        "divergência DIV-190 (aberta): `RF-ALI-ALIMENTO-016` C03: na porção personalizada, nome em branco deixa \"Próximo\" desativ",
+        "divergência DIV-191 (aberta): `RF-ALI-ALIMENTO-007` C02: alimento em uso numa receita, o app recusa e lista as receitas",
+        "divergência DIV-303 (aberta): Protótipos `Alimentos` (`lista`) e `AdicionarAlimento` no web mostram \"Ler código de barra",
+        "divergência DIV-306 (aberta): Tabela de casos de `RF-ALI-ALIMENTO-003` C02, `-005` C02, `-011` C02 e `-014` C02: camada ",
+        "divergência DIV-193 (aberta): `RF-ALI-RECEITA-001` C03: catálogo vazio mostra \"Nenhuma receita ainda\" e o botão \"Nova re",
+        "divergência DIV-194 (aberta): `RF-ALI-RECEITA-003` C02: salvar sem ingrediente é recusado com pedido de ao menos um",
+        "divergência DIV-195 (aberta): `RF-ALI-RECEITA-003` C03: sem refeição marcada, o app pede \"Marque ao menos uma refeição\"",
+        "divergência DIV-196 (aberta): `RF-ALI-RECEITA-008` C01: \"0,5 colher de sopa (7,5 mL)\", com os macros em mL",
+        "divergência DIV-198 (aberta): `RF-ALI-RECEITA-009` C01: por ingrediente, quantidade por porção, kcal e gramas de carboid",
+        "divergência DIV-302 (decidida): `RN-ALI-RESTRICAO-006`: o detalhe do alimento avisa o conflito com as restrições do membro",
+        "divergência DIV-303 (aberta): Protótipos `Alimentos` (`lista`) e `AdicionarAlimento` no web mostram \"Ler código de barra",
+        "divergência DIV-304 (decidida): Protótipo `Alimentos` (`lista`): alimentos da família numa ordem própria (Pão de queijo, I",
+        "divergência DIV-305 (decidida): Protótipo `AdicionarAlimento` `detalhe`: \"Informação nutricional\" com os valores da porção",
+        "divergência DIV-306 (aberta): Tabela de casos de `RF-ALI-ALIMENTO-003` C02, `-005` C02, `-011` C02 e `-014` C02: camada ",
+        "divergência DIV-307 (decidida): Protótipo Diario, estado `nutrientes` (`RF-ALI-DIARIO-012`): um só item sem dado (Salada d",
+        "divergência DIV-310 (aberta): `RF-ALI-DIARIO-003` C06 e a tabela de textos das regras do diário: \"Contém amendoim, que e",
+        "divergência DIV-311 (aberta): `GetFood` do arroz informa fibras (1,6 g por 100 g); o favorito do Guilherme é `alimento-g",
+        "divergência DIV-200 (aberta): `RF-ALI-MACRO-009` C02: com 50/25/30 o anel mostra 105% e o app diz \"Ajuste para somar 100",
+        "divergência DIV-201 (aberta): `RF-ALI-MACRO-003` C02: sem meta, \"Você ainda não tem meta\" e a explicação de que o cardáp",
+        "divergência DIV-202 (aberta): `RF-ALI-MACRO-009` C01: a tela mostra, em cada macro, os gramas, o % e as kcal",
+        "divergência DIV-203 (aberta): `RF-ALI-RESTRICAO-006` C01: ao cadastrar \"Pão da padaria\" a pessoa marca \"Trigo\" e \"Ovo\"",
+        "divergência DIV-218 (aberta): `RF-SAU-EXERCICIO-001` C05 (o descanso padrão de cada exercício adicionado) e, em geral, a",
+        "divergência DIV-220 (aberta): `RF-SAU-EXERCICIO-006` C02 (\"Quando o usuário abre os recordes do exercício, vê maior carg",
+        "divergência DIV-221 (aberta): `RF-SAU-EXERCICIO-005` C01 (histórico com cada sessão) e `RN-SAU-TREINO-006` (a sessão gua",
+        "divergência DIV-224 (aberta): Catálogo de textos de Treinos (resumo do plano, \"Ciclo de N dias\")",
+        "divergência DIV-230 (aberta): `RF-SAU-EXECUCAO-004` C10 (\"ao salvar, 'Atualizar o treino com essas mudanças' inclui o no",
+        "divergência DIV-237 (aberta): `RF-SAU-PROGRESSO-007` C01 (\"três registros são criados na data de hoje, ligados à avaliaç",
+        "divergência DIV-240 (aberta): `RF-SAU-PROGRESSO-007` (fluxo de \"Nova avaliação\" a partir de Medidas)",
+        "divergência DIV-241 (aberta): `RF-SAU-PROGRESSO-005` C01 (\"o registro é salvo no histórico de peso do membro\" e o app su",
+        "divergência DIV-242 (aberta): `RF-SAU-OBJETIVO-002` C04 (\"o app recusa e explica que o alvo precisa ser diferente\")",
+        "divergência DIV-243 (aberta): `RF-SAU-OBJETIVO-003` C01 (o app mostra o \"% concluído\" do objetivo)",
+        "divergência DIV-245 (aberta): `RF-SAU-OBJETIVO-006` C01 (\"o objetivo e o registro de partida somem\") e os casos que leem",
+        "divergência DIV-252 (aberta): `RF-SAU-PROGRESSO-007` C04 (\"o app indica a coxa como obrigatória no protocolo e oferece s",
+        "divergência DIV-253 (aberta): `RF-SAU-PROGRESSO-008` C02 e C03 (o app pergunta e mostra a data de nascimento)",
+        "divergência DIV-254 (aberta): `RF-SAU-PROGRESSO-008` C04 (\"dado uma avaliação de dobras do dependente Theo, as dobras sã"
+      ],
       "avisos": [],
       "resumo": ""
     }

@@ -3,7 +3,7 @@ id: ARQ-CATALOGO-ALIMENTACAO
 status: proposto
 deriva_de: [01-requisitos-funcionais/02-alimentacao, 01-requisitos-funcionais/04-assistente-ia/capacidades/catalogo-de-ferramentas, 01-requisitos-funcionais/_artefatos/catalogo-de-medidas-de-porcao, 01-requisitos-funcionais/_artefatos/catalogo-de-nutrientes, 01-requisitos-funcionais/_artefatos/catalogo-de-restricoes-alimentares, 01-requisitos-funcionais/_artefatos/catalogo-de-objetivos-nutricionais, 05-design/telas/alimentacao.md, 03-arquitetura/01-sistema/03-cqrs-e-eventos, ADR-0046, ADR-0047, ADR-0048, ADR-0049]
 afeta: [servico-alimentacao, api-agente, web-app, app-android, app-ios]
-atualizado: 2026-12-23
+atualizado: 2026-12-24
 ---
 
 # Catálogo — `servico-alimentacao`
@@ -24,6 +24,7 @@ Schemas executáveis (JSON Schema 2020-12): [`codigo/contratos/nutrition/`](../.
 - **Privacidade:** eventos não levam valores nutricionais, nomes de alimentos, metas, dietas nem alergias, só referências (`RNF-PRIV-004`, `RNF-PRIV-008`). Dados do serviço são excluídos ao consumir `EVT-MemberRemoved`, `EVT-MemberLeft`, `EVT-FamilyDeleted` e `EVT-UserAccountDeleted`; `EVT-MemberJoined` alimenta a projeção de membros usada nas porções.
 - **Peso, altura, sexo e nascimento:** `QRY-CalculateSuggestedMacroTargets` lê a cópia mínima que o projetor guarda dos eventos do `servico-saude` (DEC-744); sem esses dados, devolve `missingProfile` e não calcula.
 - **Confirmação condicional:** `CMD-GenerateWeeklyMenu` e `CMD-DuplicateWeeklyMenu` (simples só quando substituem um cardápio), `CMD-UpdateMenuMeal` e `CMD-DuplicateMeal` (simples só em cardápio aprovado).
+- **Lista de compras:** `CMD-ApproveWeeklyMenu`, `CMD-UpdateMenuMeal` e `CMD-DuplicateMeal` recalculam a lista na mesma transação do cardápio (`RN-ALI-COMPRAS-003`, `-007`), sem evento próprio: o projetor relê a lista ao receber o evento do cardápio. A lista é um registro só por família; `CMD-PrepareShoppingList` a cria no primeiro uso.
 
 ## Commands
 
@@ -54,6 +55,13 @@ Schemas executáveis (JSON Schema 2020-12): [`codigo/contratos/nutrition/`](../.
 | `CMD-CopyDiaryMeal` | self; outro adulto da família (sem delegação); guardian (dependente); dependent com conta (o próprio) | `memberId`, `fromDate`, `fromMeal`, `toDate`, `toMeal` | `EVT-DiaryEntriesLogged` | `copy_diary_meal` | nenhuma | RF-ALI-DIARIO-010 |
 | `CMD-SetFavoriteItem` | self; guardian (dependente); dependent com conta (o próprio) | `memberId`, `itemKind`, `itemId`, `favorite` | `EVT-FavoriteItemSet` | `set_favorite_item` | nenhuma | RF-ALI-DIARIO-009 |
 | `CMD-SetDietaryRestrictions` | self; outro adulto da família (sem delegação); guardian (dependente); dependent com conta (as próprias) | `memberId`, `diet`, `restrictions` | `EVT-DietaryRestrictionsSet` | `set_dietary_restrictions` | simples | RF-ALI-RESTRICAO-001, RF-ALI-RESTRICAO-002, RF-ALI-RESTRICAO-003 |
+| `CMD-PrepareShoppingList` | qualquer membro da família com conta, inclusive o dependente | — | `EVT-ShoppingListUpdated` | não exposto | nenhuma | RF-ALI-COMPRAS-001, RF-ALI-COMPRAS-002 |
+| `CMD-AddShoppingItems` | qualquer membro da família com conta, inclusive o dependente | `texts` | `EVT-ShoppingListUpdated` | `add_shopping_items` | nenhuma | RF-ALI-COMPRAS-004 |
+| `CMD-UpdateShoppingItem` | qualquer membro da família com conta, inclusive o dependente | `itemId`, `text`, `beforeItemId` | `EVT-ShoppingListUpdated` | `update_shopping_item` | nenhuma | RF-ALI-COMPRAS-004, RF-ALI-COMPRAS-006 |
+| `CMD-SetShoppingItemsChecked` | qualquer membro da família com conta, inclusive o dependente | `itemIds`, `checked` | `EVT-ShoppingListUpdated` | `set_shopping_items_checked` | nenhuma | RF-ALI-COMPRAS-005 |
+| `CMD-RemoveShoppingItem` | qualquer membro da família com conta, inclusive o dependente | `itemId` | `EVT-ShoppingListUpdated` | `remove_shopping_item` | simples | RF-ALI-COMPRAS-004 |
+| `CMD-ClearCheckedShoppingItems` | qualquer membro da família com conta, inclusive o dependente | — | `EVT-ShoppingListUpdated` | `clear_checked_shopping_items` | simples | RF-ALI-COMPRAS-007 |
+| `CMD-RestoreShoppingItems` | qualquer membro da família com conta, inclusive o dependente | `itemIds` | `EVT-ShoppingListUpdated` | não exposto | nenhuma | RF-ALI-COMPRAS-004, RF-ALI-COMPRAS-007 |
 
 ## Queries
 
@@ -72,6 +80,7 @@ Schemas executáveis (JSON Schema 2020-12): [`codigo/contratos/nutrition/`](../.
 | `QRY-GetFoodDiary` | self; outro adulto da família (sem delegação); guardian (dependente); dependent com conta (o próprio) | Diário do membro num dia: registros por refeição, totais, restante, macros, faixas por refeição com situação e nutrientes (parciais marcados). | `get_food_diary` | RF-ALI-DIARIO-001, RF-ALI-DIARIO-002, RF-ALI-DIARIO-011, RF-ALI-DIARIO-012, RF-ALI-DIARIO-013, RF-ALI-DIARIO-014, RF-ALI-DIARIO-016, RF-ALI-ALIMENTO-019 |
 | `QRY-ListRecentAndFavoriteItems` | self; outro adulto da família (sem delegação); guardian (dependente); dependent com conta (o próprio) | Recentes (até 20, últimos 30 dias, com a última quantidade) e favoritos do membro, para a busca do diário. | não exposto | RF-ALI-DIARIO-009, RF-ALI-DIARIO-017 |
 | `QRY-GetDietaryRestrictions` | self; outro adulto da família; guardian (dependente); dependent com conta (as próprias) | Dieta e alergias do membro, com o que cada uma exclui. | `get_dietary_restrictions` | RF-ALI-RESTRICAO-001, RF-ALI-RESTRICAO-002, RF-ALI-RESTRICAO-003, RF-ALI-RESTRICAO-005 |
+| `QRY-GetShoppingList` | qualquer membro da família com conta, inclusive o dependente | Lista de compras da família: o que falta comprar, na ordem da família, e os comprados dos últimos 30 dias, do marcado por último ao mais antigo. | `get_shopping_list` | RF-ALI-COMPRAS-001, RF-ALI-COMPRAS-002, RF-ALI-COMPRAS-003, RF-ALI-COMPRAS-004, RF-ALI-COMPRAS-005, RF-ALI-COMPRAS-006, RF-ALI-COMPRAS-007 |
 
 ## Eventos
 
@@ -104,6 +113,7 @@ Schemas executáveis (JSON Schema 2020-12): [`codigo/contratos/nutrition/`](../.
 | `EVT-FamilyDeleted`, `EVT-UserAccountDeleted` | `servico-identidade-familia` | Exclusão dos dados da família ou do membro |
 | `EVT-DependentConvertedToAdult` | `servico-identidade-familia` | O responsável perde o acesso ao diário, metas e restrições do membro |
 | `EVT-HealthProfileUpdated`, `EVT-ProgressRecorded`, `EVT-ProgressEntryUpdated`, `EVT-ProgressEntryDeleted`, `EVT-GoalCreated`, `EVT-GoalUpdated`, `EVT-GoalDeleted` | `servico-saude` | Cópia mínima por membro adulto (perfil, últimos pesos e objetivo de peso ativo) para a meta sugerida e o aviso de meta antiga (`RN-ALI-MACRO-014` a `-016`, DEC-744); apagada quando o membro sai ou a família é excluída |
+| `EVT-ShoppingListUpdated` | Lista de compras alterada por uma pessoa (sem o texto dos itens). | `change` | projeções |
 
 ## Requisitos sem contrato próprio
 

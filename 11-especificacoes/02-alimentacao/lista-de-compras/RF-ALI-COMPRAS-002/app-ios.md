@@ -1,0 +1,313 @@
+---
+id: ESP-RF-ALI-COMPRAS-002-app-ios
+status: a fazer   # a fazer | em implementação | implementada | a atualizar | obsoleta
+prontidao: pronta   # gerado
+responsavel: 
+rf: RF-ALI-COMPRAS-002
+componente: app-ios
+deriva_de: [01-requisitos-funcionais/02-alimentacao/capacidades/lista-de-compras/historias-de-usuario, 10-revisoes-de-requisitos/02-alimentacao]
+afeta: [app-ios]
+base: e9af004e73bced60
+atualizado: 2026-12-24
+---
+
+# RF-ALI-COMPRAS-002 · app-ios — Receber na lista os ingredientes do cardápio aprovado
+
+<!-- gerado:inicio -->
+_Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numeradas são reescritas a cada geração; escreva só em "Notas de implementação"._
+
+**Requisito:** [RF-ALI-COMPRAS-002](../../../../01-requisitos-funcionais/02-alimentacao/capacidades/lista-de-compras/historias-de-usuario/README.md#rf-ali-compras-002--receber-na-lista-os-ingredientes-do-cardápio-aprovado) · capacidade `lista-de-compras` · visão do RF: [README](README.md) · fila: [_por-componente/app-ios.md](../../_por-componente/app-ios.md)
+
+> Como membro adulto, quero que os ingredientes do cardápio entrem na lista quando eu o aprovo, para não montar a lista de cabeça nem somar receita por receita.
+
+## 1. Pronta para implementar?
+
+| Verificação | Situação | Detalhe |
+|---|---|---|
+| RF aprovado na revisão (sem mudança depois) | ✅ | aprovado na rodada 2026-12-24-r22 (2026-12-24) |
+| Auditoria de prontidão do RF | ✅ | sem falhas |
+| Telas em `3-aprovado` | ✅ | Cardapio, ListaDeCompras |
+| Componentes do design system em `3-aprovado` | ✅ | 24 componentes |
+| Schemas dos contratos em `codigo/contratos` | ✅ | 3 publicados |
+| Perguntas em aberto ligadas ao RF | ✅ | todas decididas: ALI-P-42, ALI-P-45 |
+
+**Pronta.**
+
+## 2. Onde implementar
+
+- **Módulo:** `MFPFeatureLista-de-compras` em `codigo/apps/app-ios/Packages/Features/Lista-de-compras/` (a criar pela receita de 09-modulos-e-camadas §6).
+- **Camadas:** `Sources/MFPFeatureLista-de-compras/{Domain,Application,Adapters/Outbound,Adapters/Inbound,DI}`. `domain` com entidades e portas; `application` com um caso de uso por intenção; `adapters/outbound` com o cliente HTTP do contrato e um fake; `adapters/inbound` com estado de tela (UDF) e a tela; `di` com a composição.
+- **Regras de arquitetura:** [09-modulos-e-camadas §3.3](../../../../03-arquitetura/01-sistema/09-modulos-e-camadas/README.md#33-regras-obrigatórias-e-verificáveis) (R1 a R7). Navegação para outro domínio só por `core:navigation`.
+- **Arquitetura do componente:** [03-arquitetura/02-por-componente/app-ios](../../../../03-arquitetura/02-por-componente/app-ios/README.md) · ficha [04-componentes/app-ios](../../../../04-componentes/app-ios/README.md).
+
+## 3. Contratos
+
+| Contrato | Papel neste componente | Schema | Catálogo |
+|---|---|---|---|
+| `CMD-ApproveWeeklyMenu` | envia (`POST`, com `Idempotency-Key` por tentativa) | [ApproveWeeklyMenu.v1.json](../../../../codigo/contratos/nutrition/commands/ApproveWeeklyMenu.v1.json) | [catálogo](../../../../03-arquitetura/01-sistema/03-cqrs-e-eventos/catalogo-alimentacao.md) |
+| `CMD-PrepareShoppingList` | envia (`POST`, com `Idempotency-Key` por tentativa) | [PrepareShoppingList.v1.json](../../../../codigo/contratos/nutrition/commands/PrepareShoppingList.v1.json) | [catálogo](../../../../03-arquitetura/01-sistema/03-cqrs-e-eventos/catalogo-alimentacao.md) |
+| `QRY-GetShoppingList` | consulta (`GET`); respeita a consistência eventual | [GetShoppingList.v1.json](../../../../codigo/contratos/nutrition/queries/GetShoppingList.v1.json) | [catálogo](../../../../03-arquitetura/01-sistema/03-cqrs-e-eventos/catalogo-alimentacao.md) |
+
+Implemente contra o **fake** do contrato (`adapters/outbound`) para não depender do serviço; a integração real entra no teste E2E do RF depois que o serviço estiver em `implementada`. Tipos e paths vêm de `MFPContracts`.
+
+## 4. Interface: telas, design system e fluxos
+
+| Tela | Estados (`?state=`) | Tamanhos (`?size=`) | Protótipo | Etapa |
+|---|---|---|---|---|
+| [Cardapio](../../../../05-design/telas/3-aprovado/alimentacao/Cardapio/README.md) | `semana`, `semanaFlexivel`, `guia`, `vazio`, `gerar`, `gerando`, `rascunho`, `avisos`, `aprovar`, `aprovado`, `refeicao`, `refeicaoFlexivel`, `trocarReceita`, `duplicarRefeicao`, `duplicarSemana`, `semanaPassada`, `hoje`, `hojeFlexivel` | compact, medium, expanded, large | [Cardapio.dc.html](../../../../05-design/telas/3-aprovado/alimentacao/Cardapio/Cardapio.dc.html) | 3-aprovado |
+| [ListaDeCompras](../../../../05-design/telas/3-aprovado/alimentacao/ListaDeCompras/README.md) | `lista`, `adicionar`, `editar`, `removido`, `comprados`, `limpo`, `arrastar`, `mover`, `vazia`, `carregando`, `semConexao` | compact, medium, expanded, large | [ListaDeCompras.dc.html](../../../../05-design/telas/3-aprovado/alimentacao/ListaDeCompras/ListaDeCompras.dc.html) | 3-aprovado |
+
+**Estrutura por tamanho** (medida no protótipo aprovado, no estado mais comum de cada tamanho; "Protótipo que vale" vem do `design_por_tamanho` do roteiro de captura. Abra o protótipo com `?size=` para ver o desenho):
+
+| Tela | Tamanho | Navegação | Painéis | Grade de cartões | ActionDock | Protótipo que vale |
+|---|---|---|---|---|---|---|
+| Cardapio | compact | TabBar (inferior) (6 estado(s) diferem) | 1 | — | botão de largura total | o próprio |
+| Cardapio | medium | NavigationRail | 1 | 3 colunas | botão alinhado ao fim | o próprio |
+| Cardapio | expanded | NavigationRail (7 estado(s) diferem) | 1 | 3 colunas | botão alinhado ao fim | o próprio |
+| Cardapio | large | rail expandido (gaveta) (7 estado(s) diferem) | 1 | 3 colunas | botão alinhado ao fim | o próprio |
+| ListaDeCompras | compact | sem navegação | 1 | — | — | o próprio |
+| ListaDeCompras | medium | NavigationRail | 1 | — | — | o próprio |
+| ListaDeCompras | expanded | NavigationRail | 1 | — | — | o próprio |
+| ListaDeCompras | large | rail expandido (gaveta) | 1 | — | — | o próprio |
+
+**Componentes do design system** (implemente ou reutilize antes da tela; cada um tem a própria spec):
+
+| Componente | Spec na plataforma | Etapa do design |
+|---|---|---|
+| Accordion | [Accordion/app-ios.md](../../../00-design-system/Accordion/app-ios.md) | 3-aprovado |
+| ActionDock | [ActionDock/app-ios.md](../../../00-design-system/ActionDock/app-ios.md) | 3-aprovado |
+| Avatar | [Avatar/app-ios.md](../../../00-design-system/Avatar/app-ios.md) | 3-aprovado |
+| Badge | [Badge/app-ios.md](../../../00-design-system/Badge/app-ios.md) | 3-aprovado |
+| Banner | [Banner/app-ios.md](../../../00-design-system/Banner/app-ios.md) | 3-aprovado |
+| BannerStack | [BannerStack/app-ios.md](../../../00-design-system/BannerStack/app-ios.md) | 3-aprovado |
+| Button | [Button/app-ios.md](../../../00-design-system/Button/app-ios.md) | 3-aprovado |
+| Card | [Card/app-ios.md](../../../00-design-system/Card/app-ios.md) | 3-aprovado |
+| Checkbox | [Checkbox/app-ios.md](../../../00-design-system/Checkbox/app-ios.md) | 3-aprovado |
+| Chip | [Chip/app-ios.md](../../../00-design-system/Chip/app-ios.md) | 3-aprovado |
+| EmptyState | [EmptyState/app-ios.md](../../../00-design-system/EmptyState/app-ios.md) | 3-aprovado |
+| Field | [Field/app-ios.md](../../../00-design-system/Field/app-ios.md) | 3-aprovado |
+| IconButton | [IconButton/app-ios.md](../../../00-design-system/IconButton/app-ios.md) | 3-aprovado |
+| ListItem | [ListItem/app-ios.md](../../../00-design-system/ListItem/app-ios.md) | 3-aprovado |
+| MealCard | [MealCard/app-ios.md](../../../00-design-system/MealCard/app-ios.md) | 3-aprovado |
+| NavigationRail | [NavigationRail/app-ios.md](../../../00-design-system/NavigationRail/app-ios.md) | 3-aprovado |
+| ProgressBar | [ProgressBar/app-ios.md](../../../00-design-system/ProgressBar/app-ios.md) | 3-aprovado |
+| SegmentedControl | [SegmentedControl/app-ios.md](../../../00-design-system/SegmentedControl/app-ios.md) | 3-aprovado |
+| SetupGuide | [SetupGuide/app-ios.md](../../../00-design-system/SetupGuide/app-ios.md) | 3-aprovado |
+| Sheet | [Sheet/app-ios.md](../../../00-design-system/Sheet/app-ios.md) | 3-aprovado |
+| Skeleton | [Skeleton/app-ios.md](../../../00-design-system/Skeleton/app-ios.md) | 3-aprovado |
+| Snackbar | [Snackbar/app-ios.md](../../../00-design-system/Snackbar/app-ios.md) | 3-aprovado |
+| TabBar | [TabBar/app-ios.md](../../../00-design-system/TabBar/app-ios.md) | 3-aprovado |
+| TopBar | [TopBar/app-ios.md](../../../00-design-system/TopBar/app-ios.md) | 3-aprovado |
+
+**Mapa da tela para SwiftUI** (gerado do protótipo aprovado; medidas dos componentes na spec de cada um em `00-design-system`; pt = px do protótipo):
+
+| Tela | Bloco do protótipo | Variantes usadas | No código | Existe |
+|---|---|---|---|---|
+| Cardapio | `mfp-action-dock` | — | `MfpActionDock` | ✓ |
+| Cardapio | `mfp-avatar` | `sm`, `tone-1`, `tone-2`, `tone-4` | `MfpAvatar` | ✓ |
+| Cardapio | `mfp-banner` | `info`, `warning` | `MfpBanner` | ✓ |
+| Cardapio | `mfp-banner-stack` | `collapsed`, `expanded` | `MfpBannerStack` | falta |
+| Cardapio | `mfp-button` | `lg`, `outline`, `primary`, `secondary`, `sm`, `text` | `MfpButton` | ✓ |
+| Cardapio | `mfp-card` | — | `MfpCard` | ✓ |
+| Cardapio | `mfp-checkbox` | — | `MfpCheckbox` | ✓ |
+| Cardapio | `mfp-chip` | — | `MfpChip` | ✓ |
+| Cardapio | `mfp-dialog` | — | `MfpDialog (fullScreenCover transparente, DEC-001)` | ✓ |
+| Cardapio | `mfp-empty-state` | — | `MfpEmptyState` | ✓ |
+| Cardapio | `mfp-fab` | `floating` | `MfpFab` | ✓ |
+| Cardapio | `mfp-field` | — | `MfpField` | ✓ |
+| Cardapio | `mfp-icon-button` | `outline` | `MfpIconButton` | ✓ |
+| Cardapio | `mfp-list-item` | `interactive` | `MfpListItem` | ✓ |
+| Cardapio | `mfp-macro-bar` | — | `MfpMacroBar` | ✓ |
+| Cardapio | `mfp-meal-card` | — | `MfpMealCard` | ✓ |
+| Cardapio | `mfp-nav-rail` | `expanded` | `MfpNavRail` | ✓ |
+| Cardapio | `mfp-progress` | `indeterminate` | `MfpProgressBar` | ✓ |
+| Cardapio | `mfp-progress-label` | — | `MfpProgressLabel` | falta |
+| Cardapio | `mfp-segmented` | — | `MfpSegmented` | falta |
+| Cardapio | `mfp-setup-guide` | — | `MfpSetupGuide` | ✓ |
+| Cardapio | `mfp-sheet` | `contained` | `MfpSheet` | falta |
+| Cardapio | `mfp-snackbar` | — | `MfpSnackbar` | falta |
+| Cardapio | `mfp-tab-bar` | — | `MfpTabBar (DEC-001)` | ✓ |
+| Cardapio | `mfp-top-bar` | `large` | `MfpTopBar (DEC-001: do design system, não a barra do sistema)` | ✓ |
+| ListaDeCompras | `mfp-accordion` | — | `MfpAccordion` | ✓ |
+| ListaDeCompras | `mfp-avatar` | `sm` | `MfpAvatar` | ✓ |
+| ListaDeCompras | `mfp-banner` | `warning` | `MfpBanner` | ✓ |
+| ListaDeCompras | `mfp-button` | `outline`, `primary`, `text` | `MfpButton` | ✓ |
+| ListaDeCompras | `mfp-checkbox` | — | `MfpCheckbox` | ✓ |
+| ListaDeCompras | `mfp-empty-state` | — | `MfpEmptyState` | ✓ |
+| ListaDeCompras | `mfp-field` | — | `MfpField` | ✓ |
+| ListaDeCompras | `mfp-icon-button` | `outline` | `MfpIconButton` | ✓ |
+| ListaDeCompras | `mfp-list-item` | `interactive` | `MfpListItem` | ✓ |
+| ListaDeCompras | `mfp-nav-rail` | `expanded` | `MfpNavRail` | ✓ |
+| ListaDeCompras | `mfp-sheet` | `contained` | `MfpSheet` | falta |
+| ListaDeCompras | `mfp-skeleton` | — | `MfpSkeleton` | ✓ |
+| ListaDeCompras | `mfp-snackbar` | — | `MfpSnackbar` | falta |
+| ListaDeCompras | `mfp-tab-bar` | — | `MfpTabBar (DEC-001)` | ✓ |
+| ListaDeCompras | `mfp-top-bar` | `large` | `MfpTopBar (DEC-001: do design system, não a barra do sistema)` | ✓ |
+
+Variante no código: parâmetro do inicializador (enum `Variant`/`Size` na ficha do componente). Bloco que "falta" é implementado (ou estendido) no design system da plataforma antes da tela.
+
+**Medidas próprias das telas** (o `<style>` do protótipo, além do design system):
+
+- Cardapio: `.sx-members`: gap 8px · padding 2px 0 4px
+- Cardapio: `.sx-section`: width 100%
+- Cardapio: `.sx-stack`: gap 12px · min-width 0
+- Cardapio: `.sx-split`: gap 16px
+- Cardapio: `.sx-grid`: gap 12px
+- Cardapio: `.sx-day`: gap 8px
+- Cardapio: `.sx-day__label`: margin 0 · font 700 16px/1.3 "DM Sans"
+- Cardapio: `.sx-day__label small`: font 400 13px/1.3 "DM Sans"
+- Cardapio: `.sx-group`: margin 6px 0 0 · font 700 12px/1.3 "DM Sans"
+- Cardapio: `.sx-dock`: gap 10px · width 100%
+- Cardapio: `.sx-dock .mfp-button--primary` (min-width: 600px): min-width 280px
+- Cardapio: `.sx-fields`: gap 16px
+- Cardapio: `.sx-panel`: gap 12px · padding 16px · border 1px solid var(--mfp-border-default) · border-radius 16px
+- Cardapio: `.sx-panel h2, .sx-panel h3`: margin 0 · font 700 16px/1.3 "DM Sans"
+- Cardapio: `.sx-note`: margin 0 · font 400 13px/1.4 "DM Sans"
+- Cardapio: `.sx-big`: margin 0 · font 600 34px/1.1 "Fraunces", Georgia, "Times New Roman", serif
+- Cardapio: `.sx-big small`: font 500 14px/1 "DM Sans"
+- Cardapio: `.sx-chips`: gap 8px
+- Cardapio: `.sx-photo`: border-radius 16px
+- Cardapio: `.sx-photo svg`: width 40px · height 40px
+- Cardapio: `.sx-fieldset`: margin 0 · padding 0 · border 0 · gap 8px
+- Cardapio: `.sx-fieldset > legend`: padding 0 · margin-bottom 4px
+- Cardapio: `.sx-qty`: gap 12px
+- Cardapio: `.sx-row`: gap 12px
+- Cardapio: `.sx-flex`: gap 12px
+- Cardapio: `.sx-own`: margin-top 8px
+- Cardapio: `.sx-flex .mfp-field__input`: width 100%
+- Cardapio: `.sx-fab-space`: height 72px
+- ListaDeCompras: `.sx-list`: margin 0 · padding 0
+- ListaDeCompras: `.sx-row-item`: min-height 52px · border-radius 12px
+- ListaDeCompras: `.sx-grip-space`: width 44px
+- ListaDeCompras: `.sx-check`: width 36px
+- ListaDeCompras: `.sx-text`: min-width 0 · gap 12px · min-height 44px · padding 11px 0 11px 6px · border 0 · font 400 16px/1.4 "DM Sans"
+- ListaDeCompras: `.sx-name`: min-width 0
+- ListaDeCompras: `.sx-qty`: font-size 15px
+- ListaDeCompras: `.sx-input`: min-width 0
+- ListaDeCompras: `.sx-add`: gap 12px · width 100% · min-height 52px · padding 0 0 0 38px · border 0 · font 500 16px/1.4 "DM Sans"
+- ListaDeCompras: `.sx-add svg`: width 22px · height 22px
+- ListaDeCompras: `.sx-done`: margin-top 12px
+- ListaDeCompras: `.sx-skel__row`: gap 14px · min-height 52px · padding-left 38px
+- ListaDeCompras: `.sx-skel__box`: width 24px · height 24px · border-radius 7px
+
+**Capturas esperadas** (swift-snapshot-testing (scripts/snapshots.sh) e Maestro (simulador de referência); arquivo `ios-<id>-<tamanho>[-escuro].png`; roteiro em `06-qualidade/auditorias-de-desenvolvimento/02-alimentacao/roteiro-de-captura.json`):
+
+| Captura | Tela e estado | Tamanhos | Observação |
+|---|---|---|---|
+| `cardapio-aprovado` | Cardapio `aprovado` | compact | — |
+| `compras-lista` | ListaDeCompras `lista` | compact | — |
+
+**Decisões do responsável que valem aqui** ([registro de decisões](../../../../08-governanca/atas-e-decisoes/decisoes-de-implementacao.md); leia a linha inteira antes de implementar):
+
+- **DEC-001** (2026-12-11): No iOS, o app segue o protótipo e não os componentes do sistema: TopBar, TabBar e Dialog são do design system (o Dialog é apresentado como `fullScreenCover` com fundo transparente, não como `alert`)
+- **DEC-014** (2026-12-11): As margens de 36/32 pt das telas de entrada contam a partir da área segura (abaixo da barra de status); no Maestro, compara-se só a área do app, sem as barras
+- **DEC-061** (2026-12-13): Com o responsável ausente, a thread segue a decisão que parecer correta e só documenta; ele pode desfazer depois. Aplicado no módulo 02: os ajustes de frase da r07 contam como aprovados; a tela Cardapio ganha a cobertura por macro que o RF pede (DIV-082); MetaNutricional e Diario ganham "Ajustar" e "Planejado"; o PR…
+- **DEC-120** (2026-12-13): (DEC-096 a DEC-119 são de outras threads.) Fuso horário no `servico-saude` (B3 e B4 do code review do PR 68): toda chamada a `/api/health` leva o cabeçalho `X-Time-Zone` com o fuso IANA do aparelho; sem ele vale `America/Sao_Paulo`, fuso inválido dá 400 `invalid-time-zone`. O serviço calcula hoje, o dia da semana e…
+- **DEC-121** (2026-12-13): Demais pontos do code review do PR 68 e perfil de saúde da r13: (1) o perfil de saúde (`RN-SAU-PROGRESSO-011`) mora no `servico-saude`, com a query `GetHealthProfile` e o command `UpdateHealthProfile`; `RecordBodyAssessment` troca `ageYears` por `birthDate` em `estimateInputs` e grava sexo e data no perfil (contrato…
+- **DEC-236** (2026-12-13): A sessão que nasce do login por senha é renovada pela API do Cognito (`REFRESH_TOKEN_AUTH`), não por `/oauth2/token`, nos três clientes. O cliente guarda de onde veio a sessão junto dos tokens _(vigente até a revisão do ADR-0066 (escolha delegada; o responsável pode desfazer))_
+- **DEC-333** (2026-12-14): **"Hoje" do diário e do cardápio é o dia do aparelho de quem chama (módulo 02, cardápio semanal).** Pedido do Guilherme na correção por capacidade: o `servico-alimentacao` deixa de decidir "data futura" (RN-ALI-DIARIO-005) e "semana passada" (RN-ALI-CARDAPIO-011) em UTC com um dia de folga. Como no `servico-saude` (…
+- **DEC-415** (2026-12-14): **Texto do aviso quando a atualização falha com dados na tela.** O APP-P-10 decidiu que o aviso aparece quando "a última atualização falhou ou está sem conexão", sem texto para a falha. Com conexão, uma atualização que falha (servidor fora, 5xx, rede sem internet) mantém os dados e mostra "Não foi possível atualizar…
+- **DEC-471** (2026-12-14): **iOS: família recém-criada que a leitura ainda não tem não devolve a "Criar sua família"; e a marca da conta nova é da sessão que aceitou os termos.** (1) Jornada 01 no iOS contra dev: `CreateFamily` aceito às 18:24:04,383 UTC e projetado às 18:24:05,58 a 05,61 (1,25 s); a aba Família, aberta nesse intervalo, leu o…
+- **DEC-569** (2026-12-17): **Três respostas do responsável sobre testes e divergências da execução de treino.** (1) Três casos deixam de pedir captura e seguem com o teste mockado, porque não têm desenho próprio: registrar pela tecla de envio (RF-SAU-EXECUCAO-002 C04), fim do descanso em segundo plano (RF-SAU-EXECUCAO-004 C03) e movimento red…
+- **DEC-1220** (2026-12-23): (Faixa DEC-1220 a DEC-1239 da lista de compras.) **Lista de compras automática, simples como uma nota de lista.** Os ingredientes entram sozinhos quando o cardápio da semana é aprovado. Todo membro com conta, inclusive o dependente, edita a lista. Marcar exige conexão, como no resto do app. Os alimentos do dia a dia…
+
+**Sempre:** textos em recurso traduzível en-US e pt-BR ([internacionalização](../../../../05-design/design-system/internacionalizacao.md)), quatro tamanhos de tela com ActionDock na ação primária ([adaptatividade](../../../../05-design/design-system/adaptatividade.md)), temas claro e escuro, tokens de [plataformas.md](../../../../05-design/design-system/plataformas.md).
+
+## 5. Regras de negócio
+
+| Regra | Texto |
+|---|---|
+| `RN-ALI-COMPRAS-002` | **Dois tipos de item, com a mesma aparência.** O **item do cardápio** é um alimento com a quantidade ao lado, calculada pelo app. O **item escrito** é um texto livre de 1 a 120 caracteres; se a pessoa quer uma quantidade, escreve no texto ("Leite 2 L"). Confirmar no teclado ou sair do campo salva. O app não tenta ligar um item escrito a um alimento, então "Frango" escrito e "Peito de frango" do cardápio são duas linhas. |
+| `RN-ALI-COMPRAS-003` | **Quando os ingredientes entram:** ao **aprovar** o cardápio de uma semana, sem outro toque (decidido em 2026-12-23, ALI-P-42). Rascunho não mexe na lista. Contam os dias **a partir do dia da primeira aprovação** daquela semana: aprovar na quarta não traz a segunda e a terça. No primeiro uso, a lista já abre com o que falta dos cardápios aprovados da semana atual e das próximas. |
+| `RN-ALI-COMPRAS-004` | **Quanto entra:** para cada ingrediente de cada refeição, a quantidade por porção da receita × as porções de cada membro (`RN-ALI-CARDAPIO-004`), com os ingredientes flexíveis na quantidade ajustada (`RN-ALI-CARDAPIO-017`, `-018`). O alimento que está direto no cardápio (`RN-ALI-ALIMENTO-021`) e o alimento composto (`RN-ALI-ALIMENTO-020`) entram também; o composto entra pelos ingredientes dele. Os alimentos do dia a dia (`RN-ALI-MACRO-017`) não entram (decidido em 2026-12-23, ALI-P-45). |
+| `RN-ALI-COMPRAS-005` | **Um alimento, uma linha:** o mesmo alimento em várias refeições, ou em duas semanas aprovadas, vira uma linha com a soma. |
+| `RN-ALI-COMPRAS-006` | **Quantidade fácil de comprar:** em g ou mL, na unidade configurada no app (`RN-ALI-ALIMENTO-011`), arredondada **para cima** ao múltiplo de 5; a partir de 1.000, em kg ou L com até duas casas, também para cima. Se todas as receitas usam o alimento na **mesma medida própria** dele (unidade, grande, caixinha, fatia), mostra essa medida, arredondada para cima ao inteiro. Xícara e colher são medidas de cozinha: aparecem em g ou mL. O arredondamento é só na exibição. |
+
+Fonte: [regras de negócio da capacidade](../../../../01-requisitos-funcionais/02-alimentacao/capacidades/lista-de-compras/regras-de-negocio/README.md).
+
+## 6. Qualidade exigida
+
+- **RNF:** [RNF-CQRS-CONS-002](../../../../02-requisitos-nao-funcionais/02-por-componente/servicos-cqrs/README.md) (mais os transversais da matriz: RNF-SEG-008, RNF-OBS-001, RNF-OBS-003, RNF-USAB-001, RNF-USAB-003, RNF-COMPAT-004).
+- **ADRs:** [ADR-0018](../../../../03-arquitetura/01-sistema/02-decisoes-adr/0018-contratos-cqrs-sobre-http-e-envelope-de-eventos.md) (aprovado), [ADR-0050](../../../../03-arquitetura/01-sistema/02-decisoes-adr/0050-geracao-do-cardapio-por-otimizacao-no-servico.md) (aprovado).
+
+## 7. Critérios de aceite → testes
+
+| Critério | Sugestão | Camada (casos de teste do RF) | Teste esperado |
+|---|---|---|---|
+| C01 Aprovar o cardápio preenche a lista | cobre | Screenshot, E2E | `codigo/apps/app-ios/Packages/Features/Lista-de-compras/Tests/MFPFeatureLista-de-comprasTests/RfAliCompras002Tests.swift` |
+| C02 Rascunho não mexe na lista | cobre | E2E | `codigo/apps/app-ios/Packages/Features/Lista-de-compras/Tests/MFPFeatureLista-de-comprasTests/RfAliCompras002Tests.swift` |
+| C03 O mesmo alimento em duas receitas | cobre | E2E | `codigo/apps/app-ios/Packages/Features/Lista-de-compras/Tests/MFPFeatureLista-de-comprasTests/RfAliCompras002Tests.swift` |
+| C04 Aprovar no meio da semana | cobre | — (sem caso neste componente: `N/A — motivo` no registro) | `codigo/apps/app-ios/Packages/Features/Lista-de-compras/Tests/MFPFeatureLista-de-comprasTests/RfAliCompras002Tests.swift` |
+| C05 Ingrediente flexível ajustado | cobre | — (sem caso neste componente: `N/A — motivo` no registro) | `codigo/apps/app-ios/Packages/Features/Lista-de-compras/Tests/MFPFeatureLista-de-comprasTests/RfAliCompras002Tests.swift` |
+| C06 Unidade configurada no app | cobre | Mockado, E2E | `codigo/apps/app-ios/Packages/Features/Lista-de-compras/Tests/MFPFeatureLista-de-comprasTests/RfAliCompras002Tests.swift` |
+
+"Sugestão" é um palpite pelo texto do cenário: confirme. O que este componente não cobrir vira `N/A — motivo` na linha dele no registro. Cada teste se chama `[RF-ALI-COMPRAS-002] <título do cenário>`, para `grep -r RF-ALI-COMPRAS-002 codigo/` achar todos.
+
+- **Níveis:** unidade (Swift Testing) em `Tests/`; UI no simulador (local, MCP do Xcode, evidência no PR). Onde roda: Local simulador iOS ([estratégia de testes](../../../../06-qualidade/estrategia-de-testes/README.md)).
+- **Camadas:** a coluna Camada vem da tabela **Casos de teste** do RF, aprovada na revisão. Cada caso precisa de um teste nessa camada (no registro, a coluna `Nível` começa pelo nome da camada), e a auditoria de desenvolvimento confere.
+- **Verificar antes do PR:** `scripts/verify.sh` e testes no simulador (em `codigo/apps/app-ios`, Mac) ([comandos de verificação](../../../../07-devops/README.md#comandos-de-verificação-o-mesmo-que-o-ci-roda)).
+- **Registro de validação:** `06-qualidade/validacoes/02-alimentacao/lista-de-compras/RF-ALI-COMPRAS-002.md` (ainda não criado). Se não existir, o primeiro PR de código do RF cria com todos os componentes: `python3 -I 06-qualidade/validacoes/_ferramentas/validacao.py novo RF-ALI-COMPRAS-002 --componentes ali,and,ios,web`. Cada componente preenche as próprias linhas (`Componente` = `ios`), acrescenta a execução e, no fim, `revalidar` e `indice 02-alimentacao --matriz` (`/validar-requisito`).
+- **Definition of Done:** [template de PR do componente](../../../../.github/PULL_REQUEST_TEMPLATE/app-ios.md); marque esta spec como `implementada` com `especificacao.py status`.
+
+## 8. Base desta spec
+
+Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validações). Se mudar, a spec fica desatualizada.
+
+| Tipo | Artefato | Hash |
+|---|---|---|
+| RF | `RF-ALI-COMPRAS-002` | `cbf719a50987af13` |
+| Cenário | `Aprovar no meio da semana` | `ac79a8f51e27151a` |
+| Cenário | `Aprovar o cardápio preenche a lista` | `2c773ba1f2f2139d` |
+| Cenário | `Ingrediente flexível ajustado` | `2253919a6ad33536` |
+| Cenário | `O mesmo alimento em duas receitas` | `5335286ae7897f5f` |
+| Cenário | `Rascunho não mexe na lista` | `6c3cb85e0847f74f` |
+| Cenário | `Unidade configurada no app` | `cb97859f9d23405e` |
+| RN | `RN-ALI-COMPRAS-002` | `a6960a7de0e4ac08` |
+| RN | `RN-ALI-COMPRAS-003` | `af042c941d552439` |
+| RN | `RN-ALI-COMPRAS-004` | `c06aa2b396c0fac1` |
+| RN | `RN-ALI-COMPRAS-005` | `d25ede89926fad18` |
+| RN | `RN-ALI-COMPRAS-006` | `656b26995f3adb53` |
+| Contrato | `codigo/contratos/nutrition/commands/ApproveWeeklyMenu.v1.json` | `5dd29ca38f080cbc` |
+| Contrato | `codigo/contratos/nutrition/commands/PrepareShoppingList.v1.json` | `736ee1280774420a` |
+| Contrato | `codigo/contratos/nutrition/events/WeeklyMenuApproved.v1.json` | `7d87be2ae0a1240e` |
+| Contrato | `codigo/contratos/nutrition/queries/GetShoppingList.v1.json` | `319a093f23fa5c47` |
+| Tela | `alimentacao/Cardapio` | `0b7b890f0188861a` |
+| Tela | `alimentacao/ListaDeCompras` | `4c24bbb93344952c` |
+| Componente | `Accordion` | `ceea928c8d42482f` |
+| Componente | `ActionDock` | `d67f7589857e9fd0` |
+| Componente | `Avatar` | `6401c9f0d21fa338` |
+| Componente | `Badge` | `ee6d5a9ea892e214` |
+| Componente | `Banner` | `ccded58ba9b878c6` |
+| Componente | `BannerStack` | `9d22d682b2284825` |
+| Componente | `Button` | `14619664fcc3d575` |
+| Componente | `Card` | `45548f5420e11dbb` |
+| Componente | `Checkbox` | `ea5728feccf3b51b` |
+| Componente | `Chip` | `7b4bc821aeb40fc0` |
+| Componente | `EmptyState` | `e81b481a75b072a7` |
+| Componente | `Field` | `d52ff7b13a7cc200` |
+| Componente | `IconButton` | `9f61e15a74322502` |
+| Componente | `ListItem` | `e28783b7588ad6d2` |
+| Componente | `MealCard` | `9641d3c1801d0c47` |
+| Componente | `NavigationRail` | `6018bfc482d1154d` |
+| Componente | `ProgressBar` | `0eee6fe36a1ffd6d` |
+| Componente | `SegmentedControl` | `7abe6fd2d73d2460` |
+| Componente | `SetupGuide` | `90d8ae17502a4a3c` |
+| Componente | `Sheet` | `3bc0c698c67722db` |
+| Componente | `Skeleton` | `8c231d77db883013` |
+| Componente | `Snackbar` | `4043294fb5739ed8` |
+| Componente | `TabBar` | `09a5d97222cbf08e` |
+| Componente | `TopBar` | `b587f4f3dccd38b7` |
+<!-- gerado:fim -->
+
+## Notas de implementação
+
+<!-- manual:inicio -->
+Escreva aqui decisões locais, desvios, links de PR e o que o próximo implementador precisa saber. Esta seção não é reescrita.
+<!-- manual:fim -->
+
+## Histórico
+
+| Data | Evento | Detalhe |
+|---|---|---|
+| 2026-12-24 | criada | gerada a partir do RF aprovado |
+| 2026-12-24 | base alterada | Tela `alimentacao/ListaDeCompras` (97830bac→4c24bbb9) |

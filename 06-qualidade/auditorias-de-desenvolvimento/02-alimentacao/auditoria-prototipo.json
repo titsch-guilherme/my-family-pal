@@ -1,7 +1,7 @@
 {
   "modulo": "02-alimentacao",
-  "sha": "6396d20f",
-  "gerado_em": "2026-12-24T01:02:31",
+  "sha": "24377bfa",
+  "gerado_em": "2026-12-24T01:32:52",
   "tamanhos": [
     "compact",
     "medium",
@@ -84,7 +84,7 @@
     "Cardapio": {
       "prototipo": "05-design/telas/3-aprovado/alimentacao/Cardapio/Cardapio.dc.html",
       "etapa": "3-aprovado",
-      "hash": "9fb0c6f68e2711ee",
+      "hash": "98c94f9c2aca4eaf",
       "estados": [
         "semana",
         "semanaFlexivel",
@@ -150,6 +150,34 @@
       "textos": {
         "catalogo": 228,
         "dado": 14,
+        "fora": 0
+      },
+      "bloqueios": 0
+    },
+    "ListaDeCompras": {
+      "prototipo": "05-design/telas/3-aprovado/alimentacao/ListaDeCompras/ListaDeCompras.dc.html",
+      "etapa": "3-aprovado",
+      "hash": "b64404393f5430c0",
+      "estados": [
+        "lista",
+        "adicionar",
+        "editar",
+        "removido",
+        "comprados",
+        "limpo",
+        "arrastar",
+        "mover",
+        "vazia",
+        "carregando",
+        "semConexao"
+      ],
+      "renderizacoes": 44,
+      "achados": [],
+      "aceitos": [],
+      "textos_fora": [],
+      "textos": {
+        "catalogo": 50,
+        "dado": 7,
         "fora": 0
       },
       "bloqueios": 0
@@ -238,63 +266,6 @@
         "fora": 0
       },
       "bloqueios": 0
-    },
-    "ListaDeCompras": {
-      "prototipo": "05-design/telas/3-aprovado/alimentacao/ListaDeCompras/ListaDeCompras.dc.html",
-      "etapa": "2-em-revisao",
-      "hash": "e354a5a1f31d084a",
-      "estados": [
-        "lista",
-        "adicionar",
-        "editar",
-        "removido",
-        "comprados",
-        "limpo",
-        "arrastar",
-        "mover",
-        "vazia",
-        "carregando",
-        "semConexao"
-      ],
-      "renderizacoes": 44,
-      "achados": [],
-      "aceitos": [],
-      "textos_fora": [
-        {
-          "texto": "Parmesão",
-          "estado": "lista"
-        },
-        {
-          "texto": "Papel-toalha",
-          "estado": "lista"
-        },
-        {
-          "texto": "Limão",
-          "estado": "lista"
-        },
-        {
-          "texto": "Tortilha",
-          "estado": "lista"
-        },
-        {
-          "texto": "Comprados",
-          "estado": "lista"
-        },
-        {
-          "texto": "Mover",
-          "estado": "mover"
-        },
-        {
-          "texto": "Carregando",
-          "estado": "carregando"
-        }
-      ],
-      "textos": {
-        "catalogo": 48,
-        "dado": 3,
-        "fora": 7
-      },
-      "bloqueios": 0
     }
   },
   "resumo": {
@@ -311,9 +282,9 @@
       "estado": 0
     },
     "textos": {
-      "catalogo": 1025,
-      "dado": 74,
-      "fora": 9
+      "catalogo": 1027,
+      "dado": 78,
+      "fora": 2
     }
   }
 }

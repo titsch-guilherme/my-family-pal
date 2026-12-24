@@ -3,7 +3,7 @@ id: CODIGO-CONTRATOS-NUTRITION
 status: proposto
 deriva_de: [03-arquitetura/01-sistema/03-cqrs-e-eventos/catalogo-alimentacao.md, ADR-0018, ADR-0046, ADR-0047, ADR-0078]
 afeta: [servico-alimentacao, api-agente, app-android, app-ios, web-app]
-atualizado: 2026-12-23
+atualizado: 2026-12-24
 ---
 
 # contratos/nutrition
@@ -15,7 +15,7 @@ JSON Schema (draft 2020-12) dos commands, queries e eventos do `servico-alimenta
 - **Ler a própria escrita** (ADR-0078, DEC-900): `read-scopes.json` diz os tipos de documento que cada query lê; toda query aceita `versions` e a de um item aceita `minVersion`.
 - **Eventos** (`events/<Nome>.v1.json`): campo `data` do envelope CloudEvents 1.0 (`type` = `mfp.nutrition.<Nome>.v1`), **sem** valores nutricionais, nomes de alimentos, metas nem restrições (dado de saúde, `RNF-PRIV-004`).
 - Unidades: valores por 100 g (sólido) ou 100 mL (líquido); quantidades na medida escolhida, convertidas pelo serviço (ADR-0047).
-- Validação: os 56 schemas passam no `check_schema` do draft 2020-12 (jsonschema, Python); compilar no Ajv 2020 do `@mfp/service-kit` quando o serviço for criado.
+- Validação: os 65 schemas passam no `check_schema` do draft 2020-12 (jsonschema, Python); compilar no Ajv 2020 do `@mfp/service-kit` quando o serviço for criado.
 
 | Contrato | O que faz | Ferramenta do assistente | Requisitos |
 |---|---|---|---|
@@ -44,6 +44,13 @@ JSON Schema (draft 2020-12) dos commands, queries e eventos do `servico-alimenta
 | [`CMD-CopyDiaryMeal`](commands/CopyDiaryMeal.v1.json) | Copia os registros de uma refeição de outro dia para uma refeição do dia aberto, somando aos existentes. | copy_diary_meal | RF-ALI-DIARIO-010 |
 | [`CMD-SetFavoriteItem`](commands/SetFavoriteItem.v1.json) | Marca ou desmarca um alimento ou receita como favorito do membro. | set_favorite_item | RF-ALI-DIARIO-009 |
 | [`CMD-SetDietaryRestrictions`](commands/SetDietaryRestrictions.v1.json) | Define a dieta e as alergias e intolerâncias do membro (substitui o conjunto). | set_dietary_restrictions | RF-ALI-RESTRICAO-001, RF-ALI-RESTRICAO-002, RF-ALI-RESTRICAO-003 |
+| [`CMD-PrepareShoppingList`](commands/PrepareShoppingList.v1.json) | Cria a lista de compras da família no primeiro uso, com o que falta dos cardápios já aprovados da semana atual e das próximas. Com a lista já criada, não muda nada. | não exposto | RF-ALI-COMPRAS-001, RF-ALI-COMPRAS-002 |
+| [`CMD-AddShoppingItems`](commands/AddShoppingItems.v1.json) | Adiciona um ou vários itens escritos ao fim da lista de compras da família. | add_shopping_items | RF-ALI-COMPRAS-004 |
+| [`CMD-UpdateShoppingItem`](commands/UpdateShoppingItem.v1.json) | Edita o texto ou muda o lugar de um item a comprar. Um item do cardápio com o texto editado vira item escrito, e o alimento não volta nessa semana. | update_shopping_item | RF-ALI-COMPRAS-004, RF-ALI-COMPRAS-006 |
+| [`CMD-SetShoppingItemsChecked`](commands/SetShoppingItemsChecked.v1.json) | Marca como comprados, ou devolve à lista, um ou vários itens. | set_shopping_items_checked | RF-ALI-COMPRAS-005 |
+| [`CMD-RemoveShoppingItem`](commands/RemoveShoppingItem.v1.json) | Remove um item da lista de compras; o alimento do cardápio removido não volta nessa semana. | remove_shopping_item | RF-ALI-COMPRAS-004 |
+| [`CMD-ClearCheckedShoppingItems`](commands/ClearCheckedShoppingItems.v1.json) | Apaga todos os comprados da lista; o que já foi comprado para a semana não é pedido de novo. | clear_checked_shopping_items | RF-ALI-COMPRAS-007 |
+| [`CMD-RestoreShoppingItems`](commands/RestoreShoppingItems.v1.json) | Desfaz a remoção de um item ou a limpeza dos comprados: cada item volta para onde estava. Vale por 24 horas. | não exposto | RF-ALI-COMPRAS-004, RF-ALI-COMPRAS-007 |
 | [`QRY-GetWeeklyMenu`](queries/GetWeeklyMenu.v1.json) | Cardápio da semana (ou de um dia) com estado, refeições, porções por membro e cobertura das metas. | get_weekly_menu | RF-ALI-CARDAPIO-001, RF-ALI-CARDAPIO-003, RF-ALI-CARDAPIO-008, RF-ALI-CARDAPIO-011, RF-ALI-MACRO-007, RF-ALI-ALIMENTO-019 |
 | [`QRY-GetMenuSetupGuide`](queries/GetMenuSetupGuide.v1.json) | Guia de primeiro uso do cardápio: se aparece para o membro e o progresso de cada passo, lido dos dados da família. | não exposto | RF-ALI-CARDAPIO-013 |
 | [`QRY-GetHomeNutritionSummary`](queries/GetHomeNutritionSummary.v1.json) | Alimentação do Início: consumo de hoje, refeições do cardápio e registradas por dia do período, de cada membro que o usuário pode ver, e os passos do guia. Aprovada na rodada r11 do módulo 07 (INI-P-20). | não exposto | RF-INI-PAINEL-002, RF-INI-PAINEL-007, RF-INI-PAINEL-008, RF-INI-PAINEL-010, RF-INI-PAINEL-011, RF-INI-PAINEL-012, RF-INI-PASSOS-004 |
@@ -57,6 +64,7 @@ JSON Schema (draft 2020-12) dos commands, queries e eventos do `servico-alimenta
 | [`QRY-GetFoodDiary`](queries/GetFoodDiary.v1.json) | Diário do membro num dia: registros por refeição, totais, restante, macros, faixas por refeição com situação e nutrientes (parciais marcados). | get_food_diary | RF-ALI-DIARIO-001, RF-ALI-DIARIO-002, RF-ALI-DIARIO-011, RF-ALI-DIARIO-012, RF-ALI-DIARIO-013, RF-ALI-DIARIO-014, RF-ALI-DIARIO-016, RF-ALI-ALIMENTO-019 |
 | [`QRY-ListRecentAndFavoriteItems`](queries/ListRecentAndFavoriteItems.v1.json) | Recentes (até 20, últimos 30 dias, com a última quantidade) e favoritos do membro, para a busca do diário. | não exposto | RF-ALI-DIARIO-009, RF-ALI-DIARIO-017 |
 | [`QRY-GetDietaryRestrictions`](queries/GetDietaryRestrictions.v1.json) | Dieta e alergias do membro, com o que cada uma exclui. | get_dietary_restrictions | RF-ALI-RESTRICAO-001, RF-ALI-RESTRICAO-002, RF-ALI-RESTRICAO-003, RF-ALI-RESTRICAO-005 |
+| [`QRY-GetShoppingList`](queries/GetShoppingList.v1.json) | Lista de compras da família: o que falta comprar, na ordem da família, e os comprados dos últimos 30 dias, do marcado por último ao mais antigo. | get_shopping_list | RF-ALI-COMPRAS-001, RF-ALI-COMPRAS-002, RF-ALI-COMPRAS-003, RF-ALI-COMPRAS-004, RF-ALI-COMPRAS-005, RF-ALI-COMPRAS-006, RF-ALI-COMPRAS-007 |
 | [`EVT-WeeklyMenuGenerated`](events/WeeklyMenuGenerated.v1.json) | Cardápio gerado ou replicado (Rascunho). | não exposto | RF-ALI-CARDAPIO-002, RF-ALI-CARDAPIO-006, RF-ALI-CARDAPIO-012 |
 | [`EVT-WeeklyMenuUpdated`](events/WeeklyMenuUpdated.v1.json) | Refeição do cardápio trocada, ajustada ou replicada. | não exposto | RF-ALI-CARDAPIO-004, RF-ALI-CARDAPIO-010 |
 | [`EVT-WeeklyMenuApproved`](events/WeeklyMenuApproved.v1.json) | Cardápio aprovado. | não exposto | RF-ALI-CARDAPIO-005 |
@@ -75,3 +83,4 @@ JSON Schema (draft 2020-12) dos commands, queries e eventos do `servico-alimenta
 | [`EVT-DiaryEntryDeleted`](events/DiaryEntryDeleted.v1.json) | Registro do diário removido. | não exposto | RF-ALI-DIARIO-008 |
 | [`EVT-FavoriteItemSet`](events/FavoriteItemSet.v1.json) | Favorito marcado ou desmarcado. | não exposto | RF-ALI-DIARIO-009 |
 | [`EVT-DietaryRestrictionsSet`](events/DietaryRestrictionsSet.v1.json) | Dieta ou alergias do membro alteradas (sem a lista: o cardápio relê a projeção). | não exposto | RF-ALI-RESTRICAO-001, RF-ALI-RESTRICAO-002 |
+| [`EVT-ShoppingListUpdated`](events/ShoppingListUpdated.v1.json) | Lista de compras da família alterada por uma pessoa (sem o texto dos itens). | não exposto | RF-ALI-COMPRAS-001, RF-ALI-COMPRAS-003, RF-ALI-COMPRAS-004, RF-ALI-COMPRAS-005, RF-ALI-COMPRAS-006, RF-ALI-COMPRAS-007 |

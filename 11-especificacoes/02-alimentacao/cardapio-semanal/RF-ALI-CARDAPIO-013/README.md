@@ -4,7 +4,7 @@ status: gerado
 rf: RF-ALI-CARDAPIO-013
 deriva_de: [01-requisitos-funcionais/02-alimentacao/capacidades/cardapio-semanal]
 afeta: []
-atualizado: 2026-12-22
+atualizado: 2026-12-24
 ---
 
 # RF-ALI-CARDAPIO-013 — Guia de primeiro uso do cardápio

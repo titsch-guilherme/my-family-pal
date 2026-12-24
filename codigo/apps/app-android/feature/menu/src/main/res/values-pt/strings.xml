@@ -190,4 +190,30 @@
     <string name="menu_week_line">%1$s · %2$s</string>
     <string name="menu_serving_chip">%1$s, %2$s %3$s</string>
     <string name="menu_week_of">Semana de %1$s</string>
+
+    <string name="shopping_title">Lista de compras</string>
+    <string name="shopping_view_list">Ver lista</string>
+    <string name="shopping_view_menu">Ver cardápio</string>
+    <string name="shopping_to_buy">A comprar</string>
+    <string name="shopping_checked">Comprados</string>
+    <string name="shopping_checked_one">1 comprado</string>
+    <string name="shopping_checked_many">%1$s comprados</string>
+    <string name="shopping_add">Adicionar item</string>
+    <string name="shopping_new_item">Novo item</string>
+    <string name="shopping_new_item_placeholder">Escreva um item</string>
+    <string name="shopping_item">Item</string>
+    <string name="shopping_remove">Remover</string>
+    <string name="shopping_removed">%1$s removido.</string>
+    <string name="shopping_clear">Limpar comprados</string>
+    <string name="shopping_cleared_one">1 comprado apagado.</string>
+    <string name="shopping_cleared_many">%1$s comprados apagados.</string>
+    <string name="shopping_move">Mover %1$s</string>
+    <string name="shopping_move_up">Mover para cima</string>
+    <string name="shopping_move_down">Mover para baixo</string>
+    <string name="shopping_empty_title">Nada para comprar</string>
+    <string name="shopping_empty_body">Aprove o cardápio da semana e os ingredientes aparecem aqui, ou escreva um item.</string>
+    <string name="shopping_full">A lista chegou a 300 itens. Marque ou remova algum para adicionar outro.</string>
+    <string name="shopping_offline">Sem conexão, mostrando dados de %1$s. Conecte-se para mudar a lista.</string>
+    <string name="shopping_loading">Carregando</string>
+    <string name="shopping_gone">Este item já saiu da lista.</string>
 </resources>

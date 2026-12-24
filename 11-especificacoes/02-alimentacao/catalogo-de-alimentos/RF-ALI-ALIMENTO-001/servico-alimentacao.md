@@ -7,8 +7,8 @@ rf: RF-ALI-ALIMENTO-001
 componente: servico-alimentacao
 deriva_de: [01-requisitos-funcionais/02-alimentacao/capacidades/catalogo-de-alimentos/historias-de-usuario, 10-revisoes-de-requisitos/02-alimentacao]
 afeta: [servico-alimentacao]
-base: a2def6412c2291d0
-atualizado: 2026-12-22
+base: 6453cf98cda2d838
+atualizado: 2026-12-24
 ---
 
 # RF-ALI-ALIMENTO-001 · servico-alimentacao — Buscar alimento por nome
@@ -91,7 +91,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | RN | `RN-ALI-ALIMENTO-001` | `7eb8e5bff4fed9cd` |
 | RN | `RN-ALI-ALIMENTO-007` | `98c21af4c7189b33` |
 | RN | `RN-ALI-ALIMENTO-012` | `e28eee5fdee080a2` |
-| Contrato | `codigo/contratos/nutrition/queries/SearchFoods.v1.json` | `4e5891209fac20b1` |
+| Contrato | `codigo/contratos/nutrition/queries/SearchFoods.v1.json` | `7c04ec88e312360b` |
 <!-- gerado:fim -->
 
 ## Notas de implementação
@@ -110,3 +110,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-13 | base alterada; status em implementação → a atualizar | Contrato `codigo/contratos/nutrition/queries/SearchFoods.v1.json` (b917e689→4e589120) |
 | 2026-12-13 | status a atualizar → em implementação | thread Implementar módulo de alimentação |
 | 2026-12-22 | base alterada; status em implementação → a atualizar | Cenário `Favoritos primeiro no Adicionar alimento (decidido em 2026-12-18, DEC-742)` (novo); RF `RF-ALI-ALIMENTO-001` (9922dc28→a3b393f6) |
+| 2026-12-24 | base alterada | Contrato `codigo/contratos/nutrition/queries/SearchFoods.v1.json` (4e589120→7c04ec88) |
