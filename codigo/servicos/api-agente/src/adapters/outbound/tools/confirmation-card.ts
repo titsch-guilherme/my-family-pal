@@ -19,8 +19,8 @@ export interface Card {
   readonly target?: ConfirmationSummary['target'];
   /** What the title alone does not say, for the line of a list. */
   readonly note?: string;
-  /** Line for the record of actions, when the title can have a health value (RN-IA-LIMITES-015). */
-  readonly record?: string;
+  /** The same for the record of actions: no health value (RN-IA-LIMITES-015), and the day in full, as it is read for 90 days. */
+  readonly recorded?: { readonly params?: Params; readonly note?: string };
   /** Only of a command whose level depends on what it changes. */
   readonly level?: ConfirmationSummary['level'];
 }
@@ -36,7 +36,11 @@ export interface Described {
 /** What the card says about an action, read from the services: the model only chose the ids. */
 export type Describe = (services: ServiceClient, context: ToolContext, args: Args) => Promise<Described | Refusal>;
 
-const cardOf = ({ title, params, details, confirm, irreversible, target, note, record, level }: Card, locale: Locale): Described => ({
+/** The titles are questions in the dialogs of the screens. */
+const lineOf = (title: TextKey, params: Params | undefined, note: string | undefined, locale: Locale): string =>
+  [textOf(title, locale, params).replace(/\?$/, ''), ...(note ? [note] : [])].join(': ').slice(0, MAX_VALUE);
+
+const cardOf = ({ title, params, details, confirm, irreversible, target, note, recorded, level }: Card, locale: Locale): Described => ({
   summary: {
     titleKey: title,
     ...(params ? { titleParams: params } : {}),
@@ -48,9 +52,8 @@ const cardOf = ({ title, params, details, confirm, irreversible, target, note, r
     confirmLabelKey: confirm ?? 'assistant.confirm.confirm',
     ...(target ? { target } : {}),
   },
-  // The titles are questions in the dialogs of the screens.
-  line: [textOf(title, locale, params).replace(/\?$/, ''), ...(note ? [note] : [])].join(': ').slice(0, MAX_VALUE),
-  ...(record ? { record } : {}),
+  line: lineOf(title, params, note, locale),
+  ...(recorded ? { record: lineOf(title, recorded.params ?? params, recorded.note ?? note, locale) } : {}),
   ...(level ? { level } : {}),
 });
 

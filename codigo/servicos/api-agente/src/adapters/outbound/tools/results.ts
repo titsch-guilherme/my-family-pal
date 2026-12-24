@@ -2,9 +2,9 @@ import type { ServiceSlug } from '@mfp/contracts';
 import type { MessagePart } from '../../../domain/conversation.ts';
 import type { ActionStep, PendingCommand } from '../../../domain/pending-action.ts';
 import type { ToolContext } from '../../../ports/tools.ts';
-import { diaryOf, findDiaryEntry, findProgressEntry, recordedMeasure } from './entries.ts';
+import { diaryOf, findDiaryEntry, findProgressEntry, portionAfter, recordedMeasure } from './entries.ts';
 import { createGoal, updateGoal } from './goals.ts';
-import { amountLabel, dateLabel, joined, mealLabel, measureLabel, numberLabel, textOf, type Meal, type Measured, type TextKey } from './labels.ts';
+import { amountLabel, dateLabel, dayLabel, joined, mealLabel, measureLabel, numberLabel, portionLabel, textOf, type Meal, type Measured, type TextKey } from './labels.ts';
 import { invalid, isRefusal, targetOf, type Read, type Refusal } from './reads.ts';
 
 /** What the person sees of a command that needs no confirmation, written by the system (RN-IA-CONVERSA-006). */
@@ -12,7 +12,7 @@ export interface DirectCommand {
   /** For a list that has to be confirmed. */
   readonly title: TextKey;
   readonly value: string;
-  /** Line for the record of actions, when `value` has a health value (RN-IA-LIMITES-015). */
+  /** Line for the record of actions, when `value` has a health value (RN-IA-LIMITES-015) or a day as of today. */
   readonly record?: string;
   readonly target?: ActionStep['target'];
   /** Card shown after it is made. */
@@ -72,13 +72,15 @@ const logPlannedMeal: DescribeDirect = async (args, context, read) => {
   const planned = plannedMeals.find(({ meal }) => meal === args.meal);
   if (!planned) return invalid('The menu has nothing planned for this meal of that day.');
   const servings = Number(args.servings ?? planned.portion);
-  const portion = servings === 1 ? textOf('diary.oneServing', locale) : textOf('diary.servingsCount', locale, { count: numberLabel(servings, locale) });
-  const when = joined(mealLabel(planned.meal, locale), dateLabel(String(args.date), context));
+  const date = String(args.date);
+  const meal = mealLabel(planned.meal, locale);
+  const when = joined(meal, dateLabel(date, context));
   return {
     title: 'diary.atePlanned',
     value: joined(planned.recipeName, when),
+    record: `${textOf('diary.atePlanned', locale)}: ${joined(planned.recipeName, meal, dayLabel(date, context))}`,
     ...whose,
-    result: { title: planned.recipeName, meta: joined(when, portion, `${numberLabel(Math.round((planned.kcal * servings) / planned.portion), locale)} kcal`), link: { destination: 'nutrition.diary', entityId: memberId } },
+    result: { title: planned.recipeName, meta: joined(when, portionLabel(servings, 'serving', locale), `${numberLabel(Math.round((planned.kcal * servings) / planned.portion), locale)} kcal`), link: { destination: 'nutrition.diary', entityId: memberId } },
     undo: (made) => ({ service: 'nutrition', name: 'DeleteDiaryEntry', body: { familyId: member.familyId, entryId: (made as { entryIds: [string] }).entryIds[0] } }),
   };
 };
@@ -88,9 +90,14 @@ const updateDiaryEntry: DescribeDirect = async (args, context, read) => {
   const [whose, entry] = await Promise.all([targetOf(read, context, memberId), findDiaryEntry(read, args)]);
   if (isRefusal(whose)) return whose;
   if (isRefusal(entry)) return entry;
-  const meta = joined(mealLabel((args.meal as Meal | undefined) ?? entry.meal, context.locale), dateLabel(String(args.entryDate), context));
+  const change = await portionAfter(read, entry, args, context);
+  if (isRefusal(change)) return change;
+  const date = String(args.entryDate);
+  const meal = mealLabel((args.meal as Meal | undefined) ?? entry.meal, context.locale);
+  const meta = joined(change.portion, meal, dateLabel(date, context));
   const result = { title: entry.name, meta, link: { destination: 'nutrition.diary', entityId: memberId } };
-  return { title: 'diary.editEntry', value: lineOf(result), ...whose, result };
+  const record = `${textOf('diary.editEntry', context.locale)}: ${joined(entry.name, meal, dayLabel(date, context))}`;
+  return { title: 'diary.editEntry', value: lineOf(result), record, ...whose, result };
 };
 
 /** By command. One without its entry cannot be offered: the catalog refuses to load. */

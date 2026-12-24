@@ -164,7 +164,13 @@ describe('entries of progress, with the real services', () => {
     expect(await weightsOf(world, marinaId)).toHaveLength(1);
     expect(await world.touch(card.pendingActionId, 'confirm', guilherme)).toBe('confirmed');
     expect(await weightsOf(world, marinaId)).toEqual([]);
-    expect((await world.actionsOf(guilherme)).items.map(({ summary }) => summary)).toEqual(['Excluir o registro de Ontem: Pescoço · Marina', 'Alterar registro: Pescoço']);
+    expect((await world.actionsOf(guilherme)).items.map(({ summary }) => summary)).toEqual(['Excluir o registro de 7 de dezembro: Pescoço · Marina', 'Alterar registro: Pescoço']);
+
+    // The day alone finds it too, when the model does not say the measure.
+    const again = await world.onScreen<{ entryId: string }>(PEOPLE.marina, 'health', 'RecordProgress', { memberId: marinaId, measureId: 'circumference-neck', value: 31, date: '2026-12-07' });
+    world.wait(1000);
+    world.model.add(call('update_progress_entry', { entryId: again.entryId, memberId: marinaId, entryDate: '2026-12-07', value: 30 }), say('Corrigi.'));
+    expect(cardOf((await world.send('era 30', guilherme)).events)).toMatchObject({ title: 'Pescoço', meta: '30 cm · Ontem' });
 
     world.model.add(call('delete_progress_entry', where), say('Não achei.'));
     await world.send('apaga de novo', guilherme);
@@ -203,9 +209,10 @@ describe('entries of the diary, with the real services', () => {
     world.model.add(call('log_planned_meal', { memberId: liaId, date: TODAY, meal: 'breakfast', servings: 0.5 }), say('Registrei.'));
     const { events } = await world.send('a lia comeu metade do café planejado', guilherme);
     const card = cardOf(events);
-    expect(card).toMatchObject({ domain: 'nutrition', title: 'Omelete', meta: 'Café da manhã · Hoje · 0,5 porções · 200 kcal', target: { displayName: 'Lia' }, link: { destination: 'nutrition.diary', entityId: liaId } });
+    expect(card).toMatchObject({ domain: 'nutrition', title: 'Omelete', meta: 'Café da manhã · Hoje · 0,5 porção · 200 kcal', target: { displayName: 'Lia' }, link: { destination: 'nutrition.diary', entityId: liaId } });
     for (const event of events) expect(streamErrors(event)).toEqual([]);
     expect((await diaryOf(world)).map(({ data }) => [data.memberId, data.name])).toEqual([[liaId, 'Omelete']]);
+    expect((await world.actionsOf(guilherme)).items[0]).toMatchObject({ summary: 'Comi o planejado: Omelete · Café da manhã · 8 de dezembro' });
     expect(await world.undo(card.actionId, guilherme)).toBe('ok');
     expect(await diaryOf(world)).toEqual([]);
   });
@@ -231,5 +238,42 @@ describe('entries of the diary, with the real services', () => {
     expect(await diaryOf(world)).toHaveLength(1);
     expect(await world.touch(card.pendingActionId, 'confirm', guilherme)).toBe('confirmed');
     expect(await diaryOf(world)).toEqual([]);
+    const summaries = (await world.actionsOf(guilherme)).items.map(({ summary }) => summary);
+    expect(summaries.toSorted()).toEqual(['Alterar registro: Pastel · Lanche da tarde · 8 de dezembro', 'Excluir “Pastel”: Lanche da tarde · 8 de dezembro']);
+  });
+
+  it('a new amount or measure is on the card, alone and in a list', async () => {
+    const world = await makeWorld(new ScriptedModel());
+    const { guilhermeId } = world.family;
+    const { foodId } = await world.onScreen<{ foodId: string }>(PEOPLE.guilherme, 'nutrition', 'CreateFood', {
+      name: 'Pão',
+      state: 'solid',
+      basis: { kind: 'per100' },
+      values: { kcal: 250, proteinG: 8, carbsG: 48, fatG: 3 },
+      measures: [{ kind: 'slice', baseAmount: 50 }, { kind: 'custom', name: 'bisnaga', baseAmount: 90 }],
+    });
+    const { measures } = (await world.nutritionCommands.store.list<{ measures: ReadonlyArray<{ measureId: string; kind: string }> }>(world.family.familyId, 'food'))[0]?.data ?? { measures: [] };
+    const idOf = (kind: string) => measures.find((each) => each.kind === kind)?.measureId;
+    const { entryIds } = await world.onScreen<{ entryIds: string[] }>(PEOPLE.guilherme, 'nutrition', 'LogFood', { memberId: guilhermeId, date: TODAY, meal: 'lunch', items: [{ kind: 'food', foodId, measureId: 'gram', quantity: 100 }] });
+    const where = { entryId: entryIds[0], entryDate: TODAY };
+    for (const [change, portion] of [
+      [{ quantity: 200 }, '200 g'],
+      [{ quantity: 2, measureId: idOf('slice') }, '2 fatias'],
+      [{ quantity: 1.5 }, '1,5 fatia'],
+      [{ quantity: 1, measureId: idOf('custom') }, '1 bisnaga'],
+    ] as const) {
+      world.wait(1000);
+      world.model.add(call('update_diary_entry', { ...where, ...change }), say('Mudei.'));
+      const { events } = await world.send('muda o pão', guilherme);
+      expect(cardOf(events)).toMatchObject({ title: 'Pão', meta: `${portion} · Almoço · Hoje` });
+    }
+    world.model.add(call('update_diary_entry', { ...where, measureId: 'unknown' }), say('Não existe.'));
+    await world.send('em baldes', guilherme);
+    expect(world.lastAnswers()[0]?.content).toContain('does not have this measure');
+
+    world.wait(1000);
+    world.model.add({ calls: [10, 20, 30, 40, 50, 60].map((quantity) => ['update_diary_entry', { ...where, quantity, measureId: 'gram' }] as const) });
+    const card = cardOf((await world.send('muda tudo', guilherme)).events);
+    expect((card.details as Array<{ value: string }>)[1]?.value).toBe('Alterar registro: Pão · 20 g · Almoço · Hoje');
   });
 });

@@ -2,7 +2,7 @@ import type { ToolContext } from '../../../ports/tools.ts';
 import { card, cardOfSomeone, type Args, type Card, type Describe } from './confirmation-card.ts';
 import { findDiaryEntry, findProgressEntry } from './entries.ts';
 import { deleteGoal, recordBodyAssessment } from './goals.ts';
-import { amountLabel, dateLabel, joined, mealLabel, measureLabel, numberLabel, type TextKey } from './labels.ts';
+import { amountLabel, dateLabel, dayLabel, joined, mealLabel, measureLabel, numberLabel, type TextKey } from './labels.ts';
 import { NOT_FOUND, findMember, invalid, isRefusal, targetOf, type Member, type Refusal } from './reads.ts';
 
 /** A card about one member of the family, who has to be in it now. */
@@ -116,7 +116,7 @@ const deleteProgressEntry = card(async (read, args, context) => {
   if (isRefusal(entry)) return entry;
   if (entry.isGoalInitial) return invalid('It is the starting value of a goal: it can be corrected, and only goes away with the goal.');
   const { note, ...shown } = cardOfSomeone(whose, ['data', measureLabel(entry, locale)], ['effect', { text: 'progress.deleteBody', params: { value: amountLabel(entry.value, entry, locale) } }]);
-  return { title: 'progress.deleteTitle', params: { date: dateLabel(entry.date, context) }, ...shown, note: joined(measureLabel(entry, locale), note) };
+  return { title: 'progress.deleteTitle', params: { date: dateLabel(entry.date, context) }, recorded: { params: { date: dayLabel(entry.date, context) } }, ...shown, note: joined(measureLabel(entry, locale), note) };
 });
 
 const deleteDiaryEntry = card(async (read, args, context) => {
@@ -124,9 +124,11 @@ const deleteDiaryEntry = card(async (read, args, context) => {
   const [whose, entry] = await Promise.all([targetOf(read, context, String(args.memberId)), findDiaryEntry(read, args)]);
   if (isRefusal(whose)) return whose;
   if (isRefusal(entry)) return entry;
-  const when = joined(mealLabel(entry.meal, locale), dateLabel(String(args.entryDate), context));
+  const date = String(args.entryDate);
+  const meal = mealLabel(entry.meal, locale);
+  const when = joined(meal, dateLabel(date, context));
   const { note, ...shown } = cardOfSomeone(whose, ['data', joined(when, `${numberLabel(entry.values.kcal, locale)} kcal`)]);
-  return { title: 'nutrition.deleteNamed', params: { name: entry.name }, ...shown, note: joined(when, note) };
+  return { title: 'nutrition.deleteNamed', params: { name: entry.name }, ...shown, note: joined(when, note), recorded: { note: joined(meal, dayLabel(date, context), note) } };
 });
 
 /** By command. One that needs confirmation cannot be offered without its entry: the catalog refuses to load. */

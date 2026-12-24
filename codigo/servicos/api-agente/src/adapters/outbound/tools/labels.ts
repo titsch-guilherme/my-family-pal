@@ -1,7 +1,7 @@
 import { dayBefore } from '../../../domain/local-date.ts';
 import type { Locale } from '../../../domain/message-request.ts';
 import type { ToolContext } from '../../../ports/tools.ts';
-import { MEASURES, TEXTS } from './card-lines.generated.ts';
+import { FOOD_KINDS, MEASURES, TEXTS, UNIVERSAL_PORTIONS } from './card-lines.generated.ts';
 
 export type TextKey = keyof typeof TEXTS;
 export type Params = Readonly<Record<string, string>>;
@@ -23,6 +23,7 @@ export const numberLabel = (value: number, locale: Locale): string => new Intl.N
 export const dayLabel = (date: string, { locale, today }: Pick<ToolContext, 'locale' | 'today'>): string =>
   new Intl.DateTimeFormat(locale, { day: 'numeric', month: 'long', timeZone: 'UTC', ...(date.slice(0, 4) === today.slice(0, 4) ? {} : { year: 'numeric' }) }).format(new Date(`${date}T00:00:00Z`));
 
+/** For the cards of the conversation. The record of actions is read for 90 days: there, `dayLabel`. */
 export const dateLabel = (date: string, context: Pick<ToolContext, 'locale' | 'today'>): string => {
   if (date === context.today) return textOf('goals.dateToday', context.locale);
   if (date === dayBefore(context.today)) return textOf('goals.dateYesterday', context.locale);
@@ -54,3 +55,29 @@ const MEALS: Readonly<Record<Meal, TextKey>> = {
 };
 
 export const mealLabel = (meal: Meal, locale: Locale): string => textOf(MEALS[meal], locale);
+
+const PLAIN_UNITS: Readonly<Record<string, string>> = { gram: 'g', milliliter: 'mL' };
+
+/** Of the one-word names of the catalog; the others stay as they are. */
+const plural = (name: string, locale: Locale): string => {
+  if (name.includes(' ') || name.endsWith('s')) return name;
+  if (locale === 'en-US') return `${name}s`;
+  if (name.endsWith('ão')) return name.replace(/ão$/, 'ões');
+  if (/[rz]$/.test(name)) return `${name}es`;
+  return name.endsWith('l') ? name.replace(/l$/, 'is') : `${name}s`;
+};
+
+/** "2 fatias", "200 g": the name of a measure is one of the catalog, or what the family wrote for its food. */
+export const portionLabel = (quantity: number, measureName: string, locale: Locale): string => {
+  const many = new Intl.PluralRules(locale).select(quantity) !== 'one';
+  const nameOf = (): string => {
+    if (measureName === 'serving') return textOf(many ? 'nutrition.servings' : 'nutrition.serving', locale);
+    const kind = FOOD_KINDS[measureName]?.[locale].toLocaleLowerCase(locale);
+    if (kind) return many ? plural(kind, locale) : kind;
+    return PLAIN_UNITS[measureName] ?? UNIVERSAL_PORTIONS[measureName]?.[locale].toLocaleLowerCase(locale) ?? measureName;
+  };
+  return `${numberLabel(quantity, locale)} ${nameOf()}`;
+};
+
+/** A measure that every food has: its id is its name in the diary. */
+export const isUniversalPortion = (measureId: string): boolean => measureId in UNIVERSAL_PORTIONS;

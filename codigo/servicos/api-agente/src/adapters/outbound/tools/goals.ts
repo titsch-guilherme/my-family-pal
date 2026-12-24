@@ -74,15 +74,18 @@ export const deleteGoal = card(async (read, { goalId }, context) => {
   if (isRefusal(whose)) return whose;
   const measure = measureLabel(goal, locale);
   const onlyInitial = goal.entryCount <= 1;
-  const params = { count: String(goal.entryCount), measure: goal.measureId ? `${measure.charAt(0).toLocaleLowerCase(locale)}${measure.slice(1)}` : measure };
+  const texts = { count: String(goal.entryCount), measure: goal.measureId ? `${measure.charAt(0).toLocaleLowerCase(locale)}${measure.slice(1)}` : measure };
+  const effect = onlyInitial ? textOf('goals.deleteSimpleBody', locale) : textOf('goals.deleteBody', locale, texts);
+  const { note: who = '', ...shown } = cardOfSomeone(whose, ['data', measure], ['effect', effect]);
   return {
     level: onlyInitial ? 'simple' : 'reinforced',
     title: 'goals.deleteTitle',
     params: { name: nameOf(goal, context) },
-    ...cardOfSomeone(whose, ['data', measure], ['effect', onlyInitial ? { text: 'goals.deleteSimpleBody' } : { text: 'goals.deleteBody', params }]),
+    ...shown,
+    note: joined(who, effect),
     confirm: 'common.delete',
     irreversible: true,
-    record: textOf('goals.deleteTitle', locale, { name: measure }).replace(/\?$/, ''),
+    recorded: { params: { name: measure }, note: who },
   };
 });
 
