@@ -5,6 +5,8 @@ import { ingredientLines, type RecipeRecord } from './recipe-view.ts';
 
 export type FoodState = 'solid' | 'liquid';
 export type Source = 'base' | 'family';
+/** Language of the names of base items (ADR-0075 option D), as in GetExercise. */
+export type Locale = 'pt-BR' | 'en-US';
 
 export interface Macros {
   readonly kcal: number;
@@ -38,7 +40,13 @@ export interface FoodValues {
 
 export interface BaseFoodView extends FoodValues {
   readonly active: boolean;
+  /** The pt-BR name of a base item (machine translation, `translation: machine`); `name` is the en-US one. */
+  readonly names?: { readonly 'pt-BR'?: string } | undefined;
 }
+
+/** The name of a food in the app language: a base item's pt-BR name when it has one; a family food has only its own. */
+export const nameIn = (food: FoodValues & { readonly names?: BaseFoodView['names'] }, locale: Locale | undefined): string =>
+  (locale === 'pt-BR' ? food.names?.['pt-BR'] : undefined) ?? food.name;
 
 /** What a composite food is made of (RN-ALI-ALIMENTO-020); its default measure is the serving. */
 export interface Composition {

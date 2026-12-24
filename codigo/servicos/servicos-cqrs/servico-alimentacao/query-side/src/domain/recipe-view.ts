@@ -32,6 +32,8 @@ export interface RecipeRecord {
   readonly allergens: ReadonlyArray<string>;
   readonly notForDiets: ReadonlyArray<string>;
   readonly createdBy: string;
+  /** Only in a copy of an app recipe: which one it came from (RN-ALI-RECEITA-012). */
+  readonly fromBaseRecipeId?: string;
 }
 
 /**

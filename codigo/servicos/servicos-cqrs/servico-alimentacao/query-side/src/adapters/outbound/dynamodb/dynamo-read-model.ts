@@ -1,10 +1,12 @@
 import { BatchGetCommand, DeleteCommand, GetCommand, PutCommand, QueryCommand } from '@aws-sdk/lib-dynamodb';
+import type { BaseRecipeView } from '../../../domain/base-recipe-view.ts';
 import type { BaseFoodView, FamilyFoodView } from '../../../domain/food-view.ts';
 import type { FamilyDirectory } from '../../../domain/members.ts';
 import {
   DirectoryConflictError,
   REMOVED_FOR_GOOD,
   type BaseCatalogSource,
+  type BaseRecipeSource,
   type BaseSearch,
   type DocProgress,
   type MirroredKind,
@@ -267,13 +269,13 @@ export class DynamoBaseCatalog implements BaseCatalogSource {
 
   async search(q: BaseSearch) {
     const { ids, total } = this.#index.search(q);
-    const items = await this.#many(ids);
+    const items = await this.getMany(ids);
     // An item the backoffice deactivated after the index was built drops out of the page (RN-ALI-ALIMENTO-001).
     return { items: ids.flatMap((id) => { const i = items.get(id); return i && i.active ? [i] : []; }), total };
   }
 
   async get(foodId: string) {
-    return (await this.#many([foodId])).get(foodId);
+    return (await this.getMany([foodId])).get(foodId);
   }
 
   async byBarcode(barcode: string) {
@@ -283,7 +285,7 @@ export class DynamoBaseCatalog implements BaseCatalogSource {
     return item?.active ? item : undefined;
   }
 
-  async #many(ids: ReadonlyArray<string>): Promise<Map<string, BaseFoodView>> {
+  async getMany(ids: ReadonlyArray<string>): Promise<Map<string, BaseFoodView>> {
     const now = Date.now();
     const found = new Map<string, BaseFoodView>();
     const missing: string[] = [];
@@ -306,5 +308,28 @@ export class DynamoBaseCatalog implements BaseCatalogSource {
       for (const id of missing.slice(i, i + 100)) if (!got.has(id)) this.#cache.set(id, { at: now, item: undefined });
     }
     return found;
+  }
+}
+
+/** The recipes of the app, in the partition of the write table the deploy load writes (ADR-0074 item 8), cached for a few minutes. */
+export class DynamoBaseRecipes implements BaseRecipeSource {
+  readonly #client: DocumentClientLike;
+  readonly #table: string;
+  readonly #ttlMs: number;
+  #cache: { readonly at: number; readonly items: ReadonlyArray<BaseRecipeView> } | undefined;
+
+  constructor(client: DocumentClientLike, writeTableName: string, ttlMs = 5 * 60_000) {
+    this.#client = client;
+    this.#table = writeTableName;
+    this.#ttlMs = ttlMs;
+  }
+
+  async list() {
+    const now = Date.now();
+    if (!this.#cache || now - this.#cache.at >= this.#ttlMs) {
+      const items = await queryAll<{ data: BaseRecipeView }>(this.#client, this.#table, 'CATALOG#recipes-base', 'RECIPE#', false);
+      this.#cache = { at: now, items: items.map((i) => i.data) };
+    }
+    return this.#cache.items;
   }
 }
