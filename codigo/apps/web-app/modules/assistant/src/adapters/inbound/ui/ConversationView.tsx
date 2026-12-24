@@ -102,6 +102,7 @@ function Feedback({ message, failed, onRate }: { readonly message: Message; read
           { id: 'other', label: other },
         ]}
         disabled={!onRate}
+        failed={failed}
         onRate={(rating) => onRate?.(rating ? { rating } : {})}
         onDetail={({ reason, share }) => onRate?.({ rating: 'not_helped', shareConversation: share, ...(reason ? { reason } : {}) })}
       />
@@ -190,7 +191,8 @@ function AssistantMessage({ message, conversation: { deciding, notUndone }, onCh
   const unsaved = unsavedProposal(message);
   /** What was not saved is saved again as it is on the card. An answer that failed is asked again. */
   const retryOf = (notice: NoticePart) => {
-    if (unsaved && notice.kind === 'error' && notice.messageKey !== 'assistant.error.permission') return onDecide && (() => onDecide(unsaved.pendingActionId, 'confirm'));
+    // Only a touch saves: when it is the answer that failed, nobody touched the card yet.
+    if (unsaved && message.state !== 'failed' && notice.kind === 'error' && notice.messageKey !== 'assistant.error.permission') return onDecide && (() => onDecide(unsaved.pendingActionId, 'confirm'));
     return notice.retry && message.state === 'failed' ? onRetry : undefined;
   };
   message.parts.forEach((part, index) => {

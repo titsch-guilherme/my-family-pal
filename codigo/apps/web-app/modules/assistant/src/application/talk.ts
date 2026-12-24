@@ -1,5 +1,5 @@
 import { ConversationGoneError, type AssistantGateway, type AssistantRequest } from '../domain/assistant-gateway.ts';
-import { answerInProgress, asked, cut, cutId, decided, EMPTY_CONVERSATION, forgotten, gone, isAnswering, isBusy, notSent, rated, readAgain, received, undoing, undone, type Conversation, type Decision, type Feedback, type Resolution, type UndoResult } from '../domain/conversation.ts';
+import { answerInProgress, asked, cut, cutId, decided, EMPTY_CONVERSATION, forgotten, gone, isAnswering, isBusy, notSent, rated, readAgain, received, undoing, undone, type Conversation, type Decision, type Feedback, type Rating, type Resolution, type UndoResult } from '../domain/conversation.ts';
 
 export type AskRequest = Omit<AssistantRequest, 'conversationId'>;
 
@@ -33,6 +33,8 @@ export function createTalk(gateway: AssistantGateway, initial: Conversation = EM
   let stopping: AbortController | undefined;
   /** One at a time, in the order of the touches: the last one is what counts. */
   let rating: Promise<void> = Promise.resolve();
+  /** By answer: the ratings still on their way, and the last one the service took. */
+  const unrated = new Map<string, { onTheWay: number; taken: Rating | undefined }>();
   const listeners = new Set<() => void>();
   const set = (next: Conversation) => {
     conversation = next;
@@ -118,12 +120,25 @@ export function createTalk(gateway: AssistantGateway, initial: Conversation = EM
     rate(messageId, feedback) {
       const { conversationId } = conversation;
       if (!conversationId) return Promise.resolve();
-      const before = conversation.messages.find((message) => message.messageId === messageId)?.rating;
+      const waiting = unrated.get(messageId) ?? { onTheWay: 0, taken: conversation.messages.find((message) => message.messageId === messageId)?.rating };
+      waiting.onTheWay += 1;
+      unrated.set(messageId, waiting);
       set(rated(conversation, messageId, feedback.rating));
       rating = rating
         .then(() => gateway.rate(conversationId, messageId, feedback))
-        .catch(() => {
-          if (conversation.conversationId === conversationId) set({ ...rated(conversation, messageId, before), notRated: messageId });
+        .then(
+          () => {
+            waiting.taken = feedback.rating;
+            return true;
+          },
+          () => false,
+        )
+        .then((arrived) => {
+          waiting.onTheWay -= 1;
+          // A newer touch is on its way: it is the one that counts.
+          if (waiting.onTheWay > 0) return;
+          unrated.delete(messageId);
+          if (!arrived && conversation.conversationId === conversationId) set({ ...rated(conversation, messageId, waiting.taken), notRated: messageId });
         });
       return rating;
     },

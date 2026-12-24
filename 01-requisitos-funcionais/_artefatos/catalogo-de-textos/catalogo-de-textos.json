@@ -8145,6 +8145,7 @@
         "android:recipes",
         "ios:recipes",
         "web:recipes",
+        "android:foods",
         "web:foods"
       ]
     },
@@ -8155,6 +8156,7 @@
         "android:recipes",
         "ios:recipes",
         "web:recipes",
+        "android:foods",
         "web:foods"
       ]
     },
@@ -9120,6 +9122,7 @@
       "en-US": "Use when generating the menu",
       "pt-BR": "Usar ao gerar o cardápio",
       "destinos": [
+        "android:foods",
         "web:foods"
       ],
       "nota": "Refeições do alimento no cardápio (RF-ALI-ALIMENTO-019, RN-ALI-ALIMENTO-021; protótipo Alimentos, estados detalheBase, detalheFamilia e refeicoes). Android e iPhone entram no PR de cada plataforma."
@@ -9128,6 +9131,7 @@
       "en-US": "Not used",
       "pt-BR": "Não usado",
       "destinos": [
+        "android:foods",
         "web:foods"
       ],
       "nota": "Refeições do alimento no cardápio (RF-ALI-ALIMENTO-019, RN-ALI-ALIMENTO-021; protótipo Alimentos, estados detalheBase, detalheFamilia e refeicoes). Android e iPhone entram no PR de cada plataforma."
@@ -9136,6 +9140,7 @@
       "en-US": "Use on the menu",
       "pt-BR": "Usar no cardápio",
       "destinos": [
+        "android:foods",
         "web:foods"
       ],
       "nota": "Refeições do alimento no cardápio (RF-ALI-ALIMENTO-019, RN-ALI-ALIMENTO-021; protótipo Alimentos, estados detalheBase, detalheFamilia e refeicoes). Android e iPhone entram no PR de cada plataforma."
@@ -9147,6 +9152,7 @@
         "name"
       ],
       "destinos": [
+        "android:foods",
         "web:foods"
       ],
       "nota": "Refeições do alimento no cardápio (RF-ALI-ALIMENTO-019, RN-ALI-ALIMENTO-021; protótipo Alimentos, estados detalheBase, detalheFamilia e refeicoes). Android e iPhone entram no PR de cada plataforma."
@@ -9155,6 +9161,7 @@
       "en-US": "Menu meals saved.",
       "pt-BR": "Refeições do cardápio salvas.",
       "destinos": [
+        "android:foods",
         "web:foods"
       ],
       "nota": "Refeições do alimento no cardápio (RF-ALI-ALIMENTO-019, RN-ALI-ALIMENTO-021; protótipo Alimentos, estados detalheBase, detalheFamilia e refeicoes). Android e iPhone entram no PR de cada plataforma."
@@ -14695,6 +14702,7 @@
         "kcal"
       ],
       "destinos": [
+        "android:menu",
         "web:menu"
       ],
       "nota": "Alimento no cardápio: uma porção é a medida padrão dele (\"1 xícara por porção · 90 kcal\"; RF-ALI-ALIMENTO-019 C03). Android e iPhone entram no PR de cada plataforma."
