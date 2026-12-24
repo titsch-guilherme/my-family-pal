@@ -83,7 +83,7 @@ describe('parity with the management API', () => {
     const [name, cases] = ['AdminListOperators', samples.AdminListOperators ?? []] as const;
     expect(cases.length).toBeGreaterThan(0);
     for (const sample of cases) {
-      const client = await connect(testApp({ api: fakeApi({ [name]: () => ({ body: sample.result }) }).client }), { roles: ['platform-admin'] });
+      const client = await connect(testApp({ api: fakeApi({ [name]: () => ({ body: sample.result }) }).client }), { operator: 'rafa' });
       // The client checks the answer against the schema of the tool.
       await client.listTools();
       expect((await call(client, 'list_operators', sample.params)).structuredContent).toMatchObject({ kind: 'result', data: sample.result });

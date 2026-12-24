@@ -193,6 +193,12 @@ export const PT_BR = {
     guideActionBuild: 'Montar',
     guideActionTalk: 'Conversar',
   },
+  tasks: {
+    title: 'Tarefas',
+  },
+  calendar: {
+    title: 'Calendário',
+  },
 };
 
 export type Texts = typeof PT_BR;
@@ -388,5 +394,11 @@ export const EN_US: Texts = {
     guideActionCreate: 'Create',
     guideActionBuild: 'Build',
     guideActionTalk: 'Chat',
+  },
+  tasks: {
+    title: 'Tasks',
+  },
+  calendar: {
+    title: 'Calendar',
   },
 };

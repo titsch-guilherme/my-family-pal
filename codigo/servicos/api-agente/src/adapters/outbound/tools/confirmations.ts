@@ -8,6 +8,7 @@ import { approveWeeklyMenu, confirmDuplicateMeal, confirmDuplicateWeeklyMenu, co
 import { confirmGenerateWeeklyMenu } from './menu-generation.ts';
 import { deleteMemberMacroTargets, setDietaryRestrictions } from './member-nutrition.ts';
 import { NOT_ALLOWED, NOT_FOUND, findMember, invalid, isRefusal, targetOf, type Member, type Refusal } from './reads.ts';
+import { clearCheckedShoppingItems, removeShoppingItem } from './shopping.ts';
 import { archiveWorkoutPlan, chooseWorkoutPlan, copyWorkout, deleteCustomExercise, deleteWorkoutPlan, removeWorkoutFromPlan } from './workouts.ts';
 
 /** A card about one member of the family, who has to be in it now. */
@@ -147,6 +148,7 @@ export const CONFIRMATIONS: Readonly<Record<string, Describe>> = {
   ArchiveWorkoutPlan: archiveWorkoutPlan,
   ChangeMemberRole: changeRole,
   ChooseWorkoutPlan: chooseWorkoutPlan,
+  ClearCheckedShoppingItems: clearCheckedShoppingItems,
   ConvertDependentToAdult: convertToAdult,
   CopyWorkout: copyWorkout,
   DeleteCustomExercise: deleteCustomExercise,
@@ -164,6 +166,7 @@ export const CONFIRMATIONS: Readonly<Record<string, Describe>> = {
   LeaveFamily: leaveFamily,
   RecordBodyAssessment: recordBodyAssessment,
   RemoveMember: removeMember,
+  RemoveShoppingItem: removeShoppingItem,
   RemoveWorkoutFromPlan: removeWorkoutFromPlan,
   RenameFamily: renameFamily,
   RevokeInvite: cancelInvite,

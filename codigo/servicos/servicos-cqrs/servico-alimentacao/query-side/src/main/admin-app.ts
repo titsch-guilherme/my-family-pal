@@ -1,6 +1,7 @@
 import { createAdminApi, type AdminApiOptions } from '@mfp/admin-kit';
 import { createServiceApp, type ServiceApp } from '@mfp/service-kit';
 import { registerAdminQueries } from '../adapters/inbound/http/admin-routes.ts';
+import { createAdminMenuQueries } from '../application/admin-menu-queries.ts';
 import { createAdminRecipeQueries } from '../application/admin-recipe-queries.ts';
 import { createMemberDataQuery } from '../application/member-data.ts';
 import type { ReadModel } from '../ports/read-model.ts';
@@ -28,6 +29,7 @@ export const buildAdminApp = ({ config, views, admin }: AdminContainer, extras: 
   });
   registerAdminQueries(createAdminApi(app, { slug: SERVICE_SLUG, major: API_MAJOR, ...admin }), {
     ...createAdminRecipeQueries(views, admin.clock),
+    ...createAdminMenuQueries(views),
     memberData: createMemberDataQuery(views, admin.clock),
   });
   return app;
