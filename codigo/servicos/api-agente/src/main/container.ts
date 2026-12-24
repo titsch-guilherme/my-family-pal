@@ -53,7 +53,7 @@ const cognitoAuthenticator = async (config: Config): Promise<Authenticator> => {
 };
 
 const dynamoStores = async (config: Config): Promise<Stores> => {
-  if (config.store !== 'dynamodb' || !config.tableName) {
+  if (config.store !== 'dynamodb' || !config.tableName || !config.sharedTableName) {
     throw new Error(`STORE=${config.store}: the in-memory adapters live in main/local.ts (ADR-0067).`);
   }
   const { createDocumentClient } = await import('../adapters/outbound/dynamodb/document-client.ts');
@@ -61,7 +61,7 @@ const dynamoStores = async (config: Config): Promise<Stores> => {
   const { DynamoConversationRepository } = await import('../adapters/outbound/dynamodb/dynamo-conversation-repository.ts');
   const { DynamoUsageRepository } = await import('../adapters/outbound/dynamodb/dynamo-usage-repository.ts');
   const client = createDocumentClient();
-  return { conversations: new DynamoConversationRepository(client, config.tableName), usage: new DynamoUsageRepository(client, config.tableName), actions: new DynamoActionLog(client, config.tableName) };
+  return { conversations: new DynamoConversationRepository(client, config.tableName, config.sharedTableName), usage: new DynamoUsageRepository(client, config.tableName), actions: new DynamoActionLog(client, config.tableName) };
 };
 
 const bedrockAssistant = async ({ model }: Config, services: ServiceClient): Promise<Assistant | undefined> => {

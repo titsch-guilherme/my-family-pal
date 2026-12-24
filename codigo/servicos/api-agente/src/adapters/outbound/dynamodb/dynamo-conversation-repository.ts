@@ -32,6 +32,12 @@ interface Key {
   readonly SK: string;
 }
 
+interface Held extends Key {
+  readonly conversationId: string;
+}
+
+const HELD = 'PK, SK, conversationId';
+
 interface Page<T> {
   readonly Items?: T[];
   readonly LastEvaluatedKey?: Record<string, unknown>;
@@ -112,16 +118,20 @@ const isConditionFailed = (error: unknown): boolean =>
  *   while an answer is being written it also has `activeMessageId`, `activeUntil` and, after "Parar", `stopMessageId`;
  * - message sent: `PK=USER#<userId>`, `SK=SENT#<clientMessageId>` (`ttl`), so that sending it again is not a new request;
  * - action waiting for a touch, or decided: `PK=USER#<userId>`, `SK=ACTION#<pendingActionId>` (`ttl`);
- * - conversation the person sent to the team: `PK=USER#<userId>`, `SK=SHARED#<messageId>` (`ttl`), read only by the team;
  * - message: `PK=USER#<userId>#CONV#<conversationId>`, `SK=MSG#<messageId>` (ULID: time order).
+ *
+ * Table `mfp-<env>-agente-shared`, apart so that whoever reads it reaches no other conversation (ADR-0053 §5): what the
+ * person sent to the team, `PK=USER#<userId>`, `SK=SHARED#<messageId>` (`ttl`).
  */
 export class DynamoConversationRepository implements ConversationRepository {
   readonly #client: DocumentClientLike;
   readonly #tableName: string;
+  readonly #sharedTableName: string;
 
-  constructor(client: DocumentClientLike, tableName: string) {
+  constructor(client: DocumentClientLike, tableName: string, sharedTableName: string) {
     this.#client = client;
     this.#tableName = tableName;
+    this.#sharedTableName = sharedTableName;
   }
 
   async list(userId: string, options: { updatedAfter: string; limit: number; cursor?: string }): Promise<ConversationPage> {
@@ -171,9 +181,9 @@ export class DynamoConversationRepository implements ConversationRepository {
    * once more, for an answer that was written in between; without the conversation, none is written anymore.
    */
   async delete(userId: string, conversationId: string): Promise<void> {
-    await this.#deleteKeys(await this.#heldKeys(userId, conversationId));
+    await this.#deleteHeld(userId, conversationId);
     await this.#deleteKeys([{ PK: userKey(userId), SK: conversationKey(conversationId) }]);
-    await this.#deleteKeys(await this.#heldKeys(userId, conversationId));
+    await this.#deleteHeld(userId, conversationId);
   }
 
   async deleteAll(userId: string): Promise<void> {
@@ -184,7 +194,8 @@ export class DynamoConversationRepository implements ConversationRepository {
   async erase(userId: string): Promise<void> {
     await this.deleteAll(userId);
     // What was sent, the decided actions and the counters of `DynamoUsageRepository`, all in the partition of the person.
-    for (const prefix of ['SENT#', 'ACTION#', 'SHARED#', 'USAGE#']) await this.#deleteKeys(await this.#keys(userKey(userId), prefix));
+    for (const prefix of ['SENT#', 'ACTION#', 'USAGE#']) await this.#deleteKeys(await this.#keys(userKey(userId), prefix));
+    await this.#deleteKeys(await this.#sharedKeys(userId), this.#sharedTableName);
   }
 
   async findSent(userId: string, clientMessageId: string): Promise<SentRequest | undefined> {
@@ -284,7 +295,7 @@ export class DynamoConversationRepository implements ConversationRepository {
         },
       },
       { Put: { TableName: this.#tableName, Item: this.#actionItem(userId, action) } },
-      { Put: { TableName: this.#tableName, Item: this.#messageItem(userId, action.conversationId, answer) } },
+      { Update: this.#cardUpdate(userId, action.conversationId, answer) },
     ]);
   }
 
@@ -299,8 +310,7 @@ export class DynamoConversationRepository implements ConversationRepository {
           ExpressionAttributeValues: { ':confirmed': 'confirmed' },
         },
       },
-      // A conversation deleted meanwhile must not get its message back.
-      { Put: { TableName: this.#tableName, Item: this.#messageItem(userId, action.conversationId, answer), ConditionExpression: 'attribute_exists(PK)' } },
+      { Update: this.#cardUpdate(userId, action.conversationId, answer) },
     ];
     if (action.state === 'pending' && updatedAt) {
       const waitAgain = {
@@ -347,8 +357,8 @@ export class DynamoConversationRepository implements ConversationRepository {
         },
       },
       shared
-        ? { Put: { TableName: this.#tableName, Item: { ...copyKey, ...shared, ttl: Math.floor(Date.parse(shared.expiresAt) / 1000) } } }
-        : { Delete: { TableName: this.#tableName, Key: copyKey } },
+        ? { Put: { TableName: this.#sharedTableName, Item: { ...copyKey, ...shared, ttl: Math.floor(Date.parse(shared.expiresAt) / 1000) } } }
+        : { Delete: { TableName: this.#sharedTableName, Key: copyKey } },
     ]);
   }
 
@@ -391,6 +401,17 @@ export class DynamoConversationRepository implements ConversationRepository {
     return { PK: userKey(userId), SK: actionKey(action.pendingActionId), ...action, ttl };
   }
 
+  /** Only what an action changes in its message: the person may rate it meanwhile. A deleted conversation does not get it back. */
+  #cardUpdate(userId: string, conversationId: string, { messageId, parts, executingUntil }: Message) {
+    return {
+      TableName: this.#tableName,
+      Key: { PK: messagesKey(userId, conversationId), SK: messageKey(messageId) },
+      UpdateExpression: `SET parts = :parts${executingUntil ? ', executingUntil = :until' : ' REMOVE executingUntil'}`,
+      ConditionExpression: 'attribute_exists(PK)',
+      ExpressionAttributeValues: { ':parts': parts, ...(executingUntil ? { ':until': executingUntil } : {}) },
+    };
+  }
+
   #messageItem(userId: string, conversationId: string, message: Message) {
     return { PK: messagesKey(userId, conversationId), SK: messageKey(message.messageId), ...messageOf(message) };
   }
@@ -400,12 +421,19 @@ export class DynamoConversationRepository implements ConversationRepository {
   }
 
   /** The messages, the actions proposed in it and what was sent of it to the team. These are few, for the `ttl` removes them. */
-  async #heldKeys(userId: string, conversationId: string): Promise<Key[]> {
-    const [messages, ...others] = await Promise.all([
+  async #deleteHeld(userId: string, conversationId: string): Promise<void> {
+    const [messages, actions, shared] = await Promise.all([
       this.#keys(messagesKey(userId, conversationId), 'MSG#'),
-      ...['ACTION#', 'SHARED#'].map((prefix) => this.#queryAll<Key & Pick<PendingAction, 'conversationId'>>(userKey(userId), prefix, 'PK, SK, conversationId')),
+      this.#queryAll<Held>(userKey(userId), 'ACTION#', HELD),
+      this.#sharedKeys(userId),
     ]);
-    return [...messages, ...others.flat().filter((item) => item.conversationId === conversationId).map(({ PK, SK }) => ({ PK, SK }))];
+    const ofIt = (items: readonly Held[]) => items.filter((item) => item.conversationId === conversationId);
+    await this.#deleteKeys([...messages, ...ofIt(actions)]);
+    await this.#deleteKeys(ofIt(shared), this.#sharedTableName);
+  }
+
+  #sharedKeys(userId: string): Promise<Held[]> {
+    return this.#queryAll<Held>(userKey(userId), 'SHARED#', HELD, this.#sharedTableName);
   }
 
   #keys(PK: string, prefix: string): Promise<Key[]> {
@@ -434,13 +462,13 @@ export class DynamoConversationRepository implements ConversationRepository {
     return items.reverse();
   }
 
-  async #queryAll<T>(PK: string, prefix: string, projection?: string): Promise<T[]> {
+  async #queryAll<T>(PK: string, prefix: string, projection?: string, tableName = this.#tableName): Promise<T[]> {
     const items: T[] = [];
     let start: Record<string, unknown> | undefined;
     do {
       const page = (await this.#client.send(
         new QueryCommand({
-          TableName: this.#tableName,
+          TableName: tableName,
           KeyConditionExpression: 'PK = :pk AND begins_with(SK, :prefix)',
           ExpressionAttributeValues: { ':pk': PK, ':prefix': prefix },
           ConsistentRead: true,
@@ -454,16 +482,16 @@ export class DynamoConversationRepository implements ConversationRepository {
     return items;
   }
 
-  async #deleteKeys(keys: readonly Key[]): Promise<void> {
+  async #deleteKeys(keys: readonly Key[], tableName = this.#tableName): Promise<void> {
     for (let i = 0; i < keys.length; i += BATCH) {
       let requests: unknown[] = keys.slice(i, i + BATCH).map(({ PK, SK }) => ({ DeleteRequest: { Key: { PK, SK } } }));
       for (let attempt = 1; requests.length > 0; attempt += 1) {
         if (attempt > MAX_BATCH_ATTEMPTS) throw new Error('DynamoDB kept refusing part of the delete batch.');
         if (attempt > 1) await new Promise((resolve) => setTimeout(resolve, 25 * 2 ** attempt));
-        const out = (await this.#client.send(new BatchWriteCommand({ RequestItems: { [this.#tableName]: requests as never } }))) as {
+        const out = (await this.#client.send(new BatchWriteCommand({ RequestItems: { [tableName]: requests as never } }))) as {
           UnprocessedItems?: Record<string, unknown[]>;
         };
-        requests = out.UnprocessedItems?.[this.#tableName] ?? [];
+        requests = out.UnprocessedItems?.[tableName] ?? [];
       }
     }
   }

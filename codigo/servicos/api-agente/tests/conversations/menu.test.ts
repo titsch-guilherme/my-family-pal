@@ -132,7 +132,7 @@ describe('a menu made from what was asked, with the real services', () => {
     const { world, soup } = await setup();
     const options = { constraints: [{ type: 'pin_recipe', recipeId: soup, weekday: 'friday', meal: 'dinner' }, { type: 'max_prep_minutes', minutes: 30, weekdays: ['monday', 'tuesday'] }] };
     const card = await ask(world, 'generate_weekly_menu', { weekStart: NEXT_WEEK, options }, true);
-    expect(card).toMatchObject({ title: 'Cardápio da semana', link: { destination: 'nutrition.menu' } });
+    expect(card).toMatchObject({ title: 'Cardápio da semana', link: { destination: 'nutrition.menu', entityId: NEXT_WEEK } });
     expect(card.meta).toBe('14 a 20 de dezembro · Rascunho · Jantar, sexta-feira: Sopa · ≤ 30 min (seg., ter.)');
     const menu = await menuOf(world, NEXT_WEEK);
     expect(menu?.status).toBe('draft');

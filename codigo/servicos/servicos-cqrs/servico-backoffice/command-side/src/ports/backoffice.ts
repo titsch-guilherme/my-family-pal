@@ -37,6 +37,25 @@ export interface OperatorDirectory extends OperatorReader {
   signOutEverywhere(operator: Operator): Promise<void>;
 }
 
+export interface NewTestOperator extends Invitation {
+  /** Temporary, for the first sign-in. Never stored nor logged. */
+  readonly password: string;
+}
+
+export interface TestOperatorEntry {
+  readonly operatorId: string;
+  readonly email: string;
+  readonly createdAt: Date;
+}
+
+/** Only creates, lists and deletes operators of the reserved prefix (RN-BKO-ACESSO-010). */
+export interface TestOperatorDirectory {
+  createTest(operator: NewTestOperator): Promise<TestOperatorEntry>;
+  listTest(): Promise<ReadonlyArray<TestOperatorEntry>>;
+  /** `false` when there is no such test operator. */
+  deleteTest(email: string): Promise<boolean>;
+}
+
 /** Passkeys of the holder of an access token: Cognito only tells them to the operator, not to an administrator. */
 export interface PasskeyCounter {
   count(accessToken: string): Promise<number>;

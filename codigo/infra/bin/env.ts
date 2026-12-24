@@ -191,6 +191,7 @@ const agentStack = agent
         env,
         key: data.key,
         table: agent.data.table,
+        sharedTable: agent.data.sharedTable,
         userPool: identity.userPool,
         clients: Object.values(identity.clients),
         apiBaseUrl: api.api.apiEndpoint,

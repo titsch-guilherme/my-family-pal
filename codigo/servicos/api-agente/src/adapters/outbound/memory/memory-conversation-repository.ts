@@ -95,7 +95,7 @@ export class MemoryConversationRepository implements ConversationRepository {
     if (current?.pendingActionId !== action.pendingActionId) return Promise.resolve(false);
     const { pendingActionId: _decided, ...head } = current;
     this.#actions.set(`${userId} ${action.pendingActionId}`, action);
-    this.#write(userId, head, answer);
+    this.#writeCard(userId, head, answer);
     return Promise.resolve(true);
   }
 
@@ -105,7 +105,7 @@ export class MemoryConversationRepository implements ConversationRepository {
     this.#actions.set(key, action);
     const current = this.#byUser.get(userId)?.get(action.conversationId);
     const waitsAgain = action.state === 'pending' && current?.updatedAt === updatedAt;
-    if (current) this.#write(userId, { ...current, ...(waitsAgain ? { pendingActionId: action.pendingActionId } : {}) }, answer);
+    if (current) this.#writeCard(userId, { ...current, ...(waitsAgain ? { pendingActionId: action.pendingActionId } : {}) }, answer);
     return Promise.resolve();
   }
 
@@ -124,6 +124,14 @@ export class MemoryConversationRepository implements ConversationRepository {
     if (shared) this.shared.set(`${userId} ${messageId}`, shared);
     else this.shared.delete(`${userId} ${messageId}`);
     return Promise.resolve();
+  }
+
+  /** Only what an action changes in its message: the person may rate it meanwhile. */
+  #writeCard(userId: string, conversation: Conversation, { messageId, parts, executingUntil }: Message): void {
+    const kept = conversation.messages.find((each) => each.messageId === messageId);
+    if (!kept) return;
+    const { executingUntil: _before, ...message } = kept;
+    this.#write(userId, conversation, { ...message, parts, ...(executingUntil ? { executingUntil } : {}) });
   }
 
   #write(userId: string, conversation: Conversation, answer: Message): void {

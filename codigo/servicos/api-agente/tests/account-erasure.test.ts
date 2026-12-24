@@ -26,7 +26,7 @@ const sqs = (...events: object[]) => ({ Records: events.map((detail, i) => ({ me
 
 const setup = () => {
   const table = new FakeTable([...own('g'), audit, ...own('m')]);
-  return { table, handler: createAccountErasureHandler(createAccountErasure(new DynamoConversationRepository(table, 'agente')), worker) };
+  return { table, handler: createAccountErasureHandler(createAccountErasure(new DynamoConversationRepository(table, 'agente', 'agente-shared')), worker) };
 };
 
 describe('a deleted account takes its history of the assistant along (RN-IDF-AUTH-010, RN-IA-CONVERSA-010)', () => {
