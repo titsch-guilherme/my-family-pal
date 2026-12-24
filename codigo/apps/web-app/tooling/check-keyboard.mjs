@@ -157,8 +157,9 @@ for (const [width, height, keyboard] of [[360, 640, 300], [320, 568, 260], [375,
 }
 {
   // On the web the larger font is the browser's zoom (RNF-USAB-005): 200% on a 640 px window leaves 320 px for the page.
+  // With more than five destinations, "Mais" (a button) is the fifth item of the bar.
   const page = await open('family', { width: 640 / 2, height: 1136 / 2, scale: 2 });
-  const labels = await page.locator('.mfp-tab-bar a').evaluateAll((links) =>
+  const labels = await page.locator('.mfp-tab-bar a, .mfp-tab-bar button').evaluateAll((links) =>
     links.map((a) => {
       const walker = document.createTreeWalker(a, NodeFilter.SHOW_TEXT);
       let node = walker.nextNode();

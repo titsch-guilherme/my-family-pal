@@ -3834,9 +3834,9 @@
       "tema": "claro",
       "descricao": "Atalhos escolhidos: Receitas e Medidas (o protótipo do painel não desenha este estado)",
       "roteiro": "painel-com-atalhos",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 4167)",
-      "sha": "96171cf5",
-      "capturado_em": "2026-12-24T00:20:40",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 15474)",
+      "sha": "1edfd43959",
+      "capturado_em": "2026-12-24T21:39:13",
       "origem": "playwright"
     },
     {
@@ -3855,9 +3855,9 @@
       "tema": "claro",
       "descricao": "Atalhos escolhidos: Receitas e Medidas (o protótipo do painel não desenha este estado)",
       "roteiro": "painel-com-atalhos",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 4167)",
-      "sha": "96171cf5",
-      "capturado_em": "2026-12-24T00:20:43",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 15474)",
+      "sha": "1edfd43959",
+      "capturado_em": "2026-12-24T21:39:16",
       "origem": "playwright"
     },
     {
