@@ -12,7 +12,7 @@ atualizado: 2026-12-24
 O texto completo de cada DEC está no [registro](atas-e-decisoes/decisoes-de-implementacao.md); as que deixaram de valer, no [arquivo](atas-e-decisoes/arquivo/decisoes-arquivadas.md).
 Decisões adiadas (ainda sem decisão) ficam em [`09-memoria-multi-sessao/decisoes-adiadas.md`](../09-memoria-multi-sessao/decisoes-adiadas.md) e perguntas em [`backlog/perguntas-em-aberto.md`](backlog/perguntas-em-aberto.md).
 
-## Decisões de implementação perenes (274)
+## Decisões de implementação perenes (275)
 
 | ID | Decisão | Onde vale |
 |---|---|---|
@@ -283,6 +283,7 @@ Decisões adiadas (ainda sem decisão) ficam em [`09-memoria-multi-sessao/deciso
 | DEC-1000 | O administrador vê no máximo 4 sugestões iniciais no assistente, como os outros papéis. Vale a `RN-IA-CONVERSA-007`. O protótipo, que mostrava 5, perde "Registrar meu peso" para o… | `RN-IA-CONVERSA-007`; tela `Assistente` e dados de exemplo do 04; `api-agente`; DIV-500 |
 | DEC-1001 | O modelo do assistente só roda dentro dos Estados Unidos: Virgínia, Ohio e Oregon. | PQ-053; ADR-0002, ADR-0024; `RNF-PRIV-009`; `api-agente` (`MODEL_ID`) |
 | DEC-1003 | Em Conversas, no celular, a barra de navegação some; do tablet em diante ela continua. | `RN-APP-NAV-006`; `Assistente`, `ConexaoMcp`, `HistoricoConversas` e dados de exemplo do 04; `consistencia.aceitos` na… |
+| DEC-1004 | As chamadas ao modelo do assistente podem ser atendidas em Ohio e Oregon em todas as contas da AWS, produção incluída. | DEC-1001; ADR-0001, ADR-0002; `region-allowlist` em `codigo/infra/lib/org/policies.ts` |
 | DEC-1010 | Na auditoria de desenvolvimento, o `web-admin-app` é a plataforma `web`. Os casos `admin` da coluna E2E contam como `web`, como os `land`. RF que só tem interface no backoffice… | `auditoria_dev.py`, `cobertura_e2e.py` |
 | DEC-1011 | Cenário do backoffice cita o rótulo da tela aprovada. | histórias de `acoes-de-familia`, `visao-do-usuario-e-da-familia` e `uso-do-assistente`; DIV-515 |
 | DEC-1013 | As funções próprias do backoffice ficam no `servico-backoffice`, um pacote com duas Lambdas. | `codigo/servicos/servicos-cqrs/servico-backoffice`; ADR-0069 item 2; DIV-516 |
