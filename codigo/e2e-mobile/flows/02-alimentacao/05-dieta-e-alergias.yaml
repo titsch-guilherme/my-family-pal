@@ -3,10 +3,11 @@ name: "[RF-ALI-RESTRICAO-001][RF-ALI-RESTRICAO-002][RF-ALI-RESTRICAO-005][RF-ALI
 tags:
   - 02-alimentacao
   - and
+  - ios
 onFlowComplete:
   - runScript: ../../scripts/limpeza.js
 ---
-# Jornada 05 — Dieta e alergias de um membro (módulo 02, Android). Caixa preta contra dev (ADR-0066): uma conta de teste
+# Jornada 05 — Dieta e alergias de um membro (módulo 02, Android e iPhone). Caixa preta contra dev (ADR-0066): uma conta de teste
 # vazia cria a família, escolhe e troca a dieta, marca uma alergia e uma intolerância, e vê o aviso no alimento do catálogo
 # base, na cópia da família e na receita. Nada é simulado. Porte da jornada web 02/05.
 # 
@@ -107,6 +108,9 @@ onFlowComplete:
 - scrollUntilVisible:
     element: "Intolerância à lactose"
     direction: DOWN
+# No iPhone ela conta como visível atrás do botão Salvar: rola até o fim.
+- scroll
+- waitForAnimationToEnd
 - tapOn: "Intolerância à lactose"
 - tapOn: "Intolerância à lactose"
 - tapOn:
@@ -178,9 +182,10 @@ onFlowComplete:
 - extendedWaitUntil:
     visible: "Cadastrar alimento"
     timeout: 15000
-- tapOn:
-    text: "Nome"
-    index: 1
+- runFlow:
+    file: ../../subflows/tocar-campo.yaml
+    env:
+      CAMPO: "Nome"
 - inputText: "Pão da padaria"
 - runFlow: ../../subflows/fechar-teclado.yaml
 - runFlow:
@@ -234,15 +239,17 @@ onFlowComplete:
 - extendedWaitUntil:
     visible: "Nova receita"
     timeout: 15000
-- tapOn:
-    text: "Nome"
-    index: 1
+- runFlow:
+    file: ../../subflows/tocar-campo.yaml
+    env:
+      CAMPO: "Nome"
 - inputText: "Vitamina de iogurte"
 - runFlow: ../../subflows/fechar-teclado.yaml
 - tapOn: "Lanches"
-- tapOn:
-    text: "Rende \\(porções\\)"
-    index: 1
+- runFlow:
+    file: ../../subflows/tocar-campo.yaml
+    env:
+      CAMPO: "Rende \\(porções\\)"
 - inputText: "2"
 - runFlow: ../../subflows/fechar-teclado.yaml
 - runFlow:
@@ -251,6 +258,7 @@ onFlowComplete:
       BUSCA: "yogurt"
       ALIMENTO: "Yogurt, plain, nonfat"
       GRAMAS: "200"
+- waitForAnimationToEnd
 - tapOn: "Salvar receita"
 - extendedWaitUntil:
     visible: "Vitamina de iogurte"

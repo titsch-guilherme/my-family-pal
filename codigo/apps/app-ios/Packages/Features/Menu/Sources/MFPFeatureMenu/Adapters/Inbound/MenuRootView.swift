@@ -43,7 +43,7 @@ public struct MenuRootView: View {
         case nil:
             MenuWeekView(model: week, sectionNav: sectionNav, snackbar: snackbar, onAdjust: { flow.push(.meal($0.date, $0.meal)) }, onLink: onLink)
         case .meal:
-            if let m = models.meal { MenuMealView(model: m, snackbar: snackbar, onBack: { flow.pop() }) }
+            if let m = models.meal { MenuMealView(model: m, snackbar: snackbar, onBack: { flow.pop() }).id(ObjectIdentifier(m)) } // DIV-1304
         case .today:
             if let t = models.today { MenuTodayView(model: t, onBack: { flow.pop() }, onOpenWeek: { flow.stack = [] }, onAdjust: { flow.push(.meal($0.date, $0.meal)) }) }
         }

@@ -61,6 +61,7 @@ public struct RecipesRootView: View {
         case .create, .edit:
             if let m = models.form {
                 RecipeFormView(model: m, snackbar: snackbar, onBack: { flow.pop() }, onCreated: { flow.replace(.detail($0)) }, onCreateFood: onCreateFood)
+                    .id(ObjectIdentifier(m)) // a new model is a new screen, which loads it (DIV-1304)
             }
         }
     }

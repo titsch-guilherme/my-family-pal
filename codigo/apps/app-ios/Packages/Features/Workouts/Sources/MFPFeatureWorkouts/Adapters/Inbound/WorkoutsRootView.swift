@@ -63,14 +63,16 @@ public struct WorkoutsRootView: View {
                         flow.pop()
                     }
                 }
+                .id(ObjectIdentifier(library)) // a new model is a new screen, which loads it (DIV-1304)
             }
         case .exercise:
             if let exercise {
                 ExerciseView(model: exercise, history: false, addLabel: addLabel, onBack: { flow.pop() },
                              onHistory: { flow.push(.history(exercise.exerciseId)) }, onAdd: { addFromDetail(exercise.exerciseId) })
+                    .id(ObjectIdentifier(exercise))
             }
         case .history:
-            if let exercise { ExerciseView(model: exercise, history: true, onBack: { flow.pop() }) }
+            if let exercise { ExerciseView(model: exercise, history: true, onBack: { flow.pop() }).id(ObjectIdentifier(exercise)) }
         case .session:
             SessionView(model: session, onExit: { flow.reset() }, onLibrary: { flow.push(.library($0)) },
                         onHistory: { flow.push(.history($0)) }, onDiscarded: { flow.reset() },

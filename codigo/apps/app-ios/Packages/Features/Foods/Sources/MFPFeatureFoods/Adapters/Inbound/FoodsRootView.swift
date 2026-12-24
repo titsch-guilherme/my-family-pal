@@ -82,16 +82,18 @@ struct FoodsCatalogScreen: View {
     let flow: FoodsFlow
     var onCreateDone: ((String?) -> Void)?
 
+    // The screen belongs to its model: `prepare` may change the model after the screen is already there, and only a new
+    // screen loads again (DIV-1304).
     var body: some View {
         switch screen {
         case .detail:
-            if let m = models.detail { FoodDetailView(model: m, snackbar: snackbar, onBack: { flow.pop() }, onNavigate: { flow.push($0) }) }
+            if let m = models.detail { FoodDetailView(model: m, snackbar: snackbar, onBack: { flow.pop() }, onNavigate: { flow.push($0) }).id(ObjectIdentifier(m)) }
         case .create, .edit:
-            if let m = models.form { FoodFormView(model: m, onBack: { if let onCreateDone, flow.stack == [.create(barcode: nil)] { onCreateDone(m.savedId) } else { flow.pop() } }) }
+            if let m = models.form { FoodFormView(model: m, onBack: { if let onCreateDone, flow.stack == [.create(barcode: nil)] { onCreateDone(m.savedId) } else { flow.pop() } }).id(ObjectIdentifier(m)) }
         case .measures:
-            if let m = models.family { FoodMeasuresView(model: m, snackbar: snackbar, onBack: { flow.pop() }) }
+            if let m = models.family { FoodMeasuresView(model: m, snackbar: snackbar, onBack: { flow.pop() }).id(ObjectIdentifier(m)) }
         case .allergens:
-            if let m = models.family { FoodAllergensView(model: m, onBack: { flow.pop() }) }
+            if let m = models.family { FoodAllergensView(model: m, onBack: { flow.pop() }).id(ObjectIdentifier(m)) }
         default:
             EmptyView()
         }
