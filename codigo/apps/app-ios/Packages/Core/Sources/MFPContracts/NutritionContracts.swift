@@ -170,6 +170,21 @@ public struct TargetsDTO: Codable, Equatable, Sendable {
     public init(kcal: Double?, proteinG: Double?, carbsG: Double?, fatG: Double?, mode: String, percent: PercentDTO?, origin: String?) {
         self.kcal = kcal; self.proteinG = proteinG; self.carbsG = carbsG; self.fatG = fatG; self.mode = mode; self.percent = percent; self.origin = origin
     }
+
+    private enum CodingKeys: String, CodingKey { case kcal, proteinG, carbsG, fatG, mode, percent, origin }
+
+    /// SetMemberMacroTargets requires `proteinG`, `carbsG` and `fatG`, null when blank: the synthesized encoder left a blank
+    /// macro out and the service answered 400 (the meta in grams with one macro empty, as found on Android in PR 486).
+    public func encode(to encoder: any Encoder) throws {
+        var c = encoder.container(keyedBy: CodingKeys.self)
+        try c.encodeIfPresent(kcal, forKey: .kcal)
+        try c.encode(proteinG, forKey: .proteinG)
+        try c.encode(carbsG, forKey: .carbsG)
+        try c.encode(fatG, forKey: .fatG)
+        try c.encodeIfPresent(mode, forKey: .mode)
+        try c.encodeIfPresent(percent, forKey: .percent)
+        try c.encodeIfPresent(origin, forKey: .origin)
+    }
 }
 
 public struct KcalRangeDTO: Codable, Equatable, Sendable { public let minKcal: Double, maxKcal: Double }
