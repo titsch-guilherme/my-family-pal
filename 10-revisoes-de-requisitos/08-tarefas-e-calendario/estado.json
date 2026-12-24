@@ -1,6 +1,6 @@
 {
   "modulo": "08-tarefas-e-calendario",
-  "atualizado": "2026-12-24T01:41:57",
+  "atualizado": "2026-12-24T01:42:24",
   "itens": {
     "PQ:TAR-P-01": {
       "tipo": "PQ",
@@ -123,6 +123,12 @@
       "rodada": "2026-12-24-r02",
       "gerada_em": "2026-12-24T01:37:08",
       "itens": 120,
+      "registrada_em": null
+    },
+    {
+      "rodada": "2026-12-24-r03",
+      "gerada_em": "2026-12-24T01:42:23",
+      "itens": 148,
       "registrada_em": null
     }
   ],
