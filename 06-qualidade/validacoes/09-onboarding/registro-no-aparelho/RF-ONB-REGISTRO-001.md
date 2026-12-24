@@ -42,11 +42,11 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 
 | Critério | Componente | Nível | Teste | Onde roda | Execução | Resultado |
 |---|---|---|---|---|---|---|
-| C01 Ver até o fim | web |  |  |  |  |  |
-| C02 Sair da conta | web |  |  |  |  |  |
-| C03 Outra pessoa no mesmo aparelho | web |  |  |  |  |  |
-| C04 O registro não sai do aparelho | web |  |  |  |  |  |
-| C05 Não foi possível gravar | web |  |  |  |  |  |
+| C01 Ver até o fim | web | unitário (Vitest) | `codigo/pacotes/web-onboarding/tests/seen-store.test.ts` | Local (Vitest) | E1 | passou |
+| C02 Sair da conta | web | unitário (Vitest) | `codigo/pacotes/web-onboarding/tests/seen-store.test.ts` | Local (Vitest) | E1 | passou |
+| C03 Outra pessoa no mesmo aparelho | web | unitário (Vitest) | `codigo/pacotes/web-onboarding/tests/seen-store.test.ts` | Local (Vitest) | E1 | passou |
+| C04 O registro não sai do aparelho | web | unitário (Vitest) | `codigo/pacotes/web-onboarding/tests/seen-store.test.ts` | Local (Vitest) | E1 | passou |
+| C05 Não foi possível gravar | web | mockado (Testing Library) | `codigo/apps/web-app/modules/onboarding/tests/apresentacao.test.tsx` | Local (Vitest) | E1 | passou |
 
 ## 2. Execuções
 
@@ -54,6 +54,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 
 | Execução | Data | SHA | Onde | Resultado | Registro e evidência |
 |---|---|---|---|---|---|
+| E1 | 2026-12-24 | `9b4fbd26c` | Local (Vitest, Chromium) | passou | PR titsch-guilherme/my-family-pal#500; relatório do `gate` do PR |
 
 ## 3. RNF verificados junto
 

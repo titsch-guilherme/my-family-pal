@@ -36,8 +36,9 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 
 | Critério | Componente | Nível | Teste | Onde roda | Execução | Resultado |
 |---|---|---|---|---|---|---|
-| C01 Duas novidades no mesmo módulo | web |  |  |  |  |  |
-| C02 Muitas novidades | web |  |  |  |  |  |
+| C01 Duas novidades no mesmo módulo | web | unitário (Vitest) | `codigo/pacotes/web-onboarding/tests/tour.test.ts` | Local (Vitest) | E1 | passou |
+| C01 Duas novidades no mesmo módulo | web | screenshot (Chromium, captura `apresentacao-acumuladas` do roteiro) | `06-qualidade/auditorias-de-desenvolvimento/09-onboarding/roteiro-de-captura.json` | Local (Chromium) | E1 | passou |
+| C02 Muitas novidades | web | unitário (Vitest) | `codigo/pacotes/web-onboarding/tests/tour.test.ts` | Local (Vitest) | E1 | passou |
 
 ## 2. Execuções
 
@@ -45,6 +46,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 
 | Execução | Data | SHA | Onde | Resultado | Registro e evidência |
 |---|---|---|---|---|---|
+| E1 | 2026-12-24 | `9b4fbd26c` | Local (Vitest, Chromium) | passou | PR titsch-guilherme/my-family-pal#500; relatório do `gate` do PR |
 
 ## 3. RNF verificados junto
 

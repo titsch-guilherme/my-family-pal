@@ -38,10 +38,10 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 
 | Critério | Componente | Nível | Teste | Onde roda | Execução | Resultado |
 |---|---|---|---|---|---|---|
-| C01 Leitor de tela | web |  |  |  |  |  |
-| C02 Letra grande | web |  |  |  |  |  |
-| C03 Tela larga | web |  |  |  |  |  |
-| C04 Teclado no navegador | web |  |  |  |  |  |
+| C01 Leitor de tela | web | mockado (Testing Library) | `codigo/apps/web-app/modules/onboarding/tests/apresentacao.test.tsx` | Local (Vitest) | E1 | passou |
+| C02 Letra grande | web | — | N/A — o caso é só dos apps, como na tabela de casos do RF | — | — | — |
+| C03 Tela larga | web | screenshot (Chromium, captura `apresentacao-boas-vindas` do roteiro) | `06-qualidade/auditorias-de-desenvolvimento/09-onboarding/roteiro-de-captura.json` | Local (Chromium) | E1 | passou |
+| C04 Teclado no navegador | web | mockado (Testing Library) | `codigo/apps/web-app/modules/onboarding/tests/apresentacao.test.tsx` | Local (Vitest) | E1 | passou |
 
 ## 2. Execuções
 
@@ -49,6 +49,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 
 | Execução | Data | SHA | Onde | Resultado | Registro e evidência |
 |---|---|---|---|---|---|
+| E1 | 2026-12-24 | `9b4fbd26c` | Local (Vitest, Chromium) | passou | PR titsch-guilherme/my-family-pal#500; relatório do `gate` do PR |
 
 ## 3. RNF verificados junto
 

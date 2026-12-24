@@ -1,0 +1,71 @@
+---
+id: VAL-RF-ONB-MODULOS-006
+status: rascunho
+deriva_de: [01-requisitos-funcionais/09-onboarding/capacidades/apresentacao-dos-modulos/historias-de-usuario]
+afeta: [web-app]
+rf: RF-ONB-MODULOS-006
+status_teste: em andamento   # não iniciado | em andamento | automatizado | verificado em dev | verificado em prod | regrediu
+atualizado: 2026-12-24
+---
+
+# Validação — RF-ONB-MODULOS-006 Ver a apresentação de novo
+
+Requisito: [RF-ONB-MODULOS-006](../../../../01-requisitos-funcionais/09-onboarding/capacidades/apresentacao-dos-modulos/historias-de-usuario/README.md#rf-onb-modulos-006--ver-a-apresentação-de-novo-decidido-em-2026-12-24-onb-p-09) · capacidade `apresentacao-dos-modulos` · matriz: [RF-ONB-MODULOS-006](../../../rastreabilidade/README.md).
+Formato e regras: [`06-qualidade/validacoes`](../../README.md).
+
+## 0. Base validada
+
+Gerada pelo `validacao.py` (não edite à mão): o hash de cada artefato que esta validação cobre e a execução que o validou. `—` = ainda não validado. Se um artefato muda, o registro fica **a revalidar** (ver [Revisitar após mudança](../../README.md#revisitar-a-validação-quando-algo-muda)).
+
+| Tipo | Artefato | Hash | Validado por |
+|---|---|---|---|
+| RF | `RF-ONB-MODULOS-006` | `d33eee8db6039b58` | — |
+| Cenário | `Rever pelo Sobre o app` | `ee5dedc806a5c961` | — |
+| Cenário | `Rever marca como visto` | `becc9ec0afe00789` | — |
+| RN | `RN-ONB-MODULOS-009` | `0963a5bc6b426df7` | — |
+| Tela | `onboarding/ApresentacaoModulos` | `9ed617d682a0c6f2` | — |
+| Componente | `Badge` | `ee6d5a9ea892e214` | — |
+| Componente | `Button` | `14619664fcc3d575` | — |
+| Componente | `IconButton` | `9f61e15a74322502` | — |
+| Componente | `ModuleScene` | `f871ffe24ff578ee` | — |
+| Componente | `ProgressBar` | `0eee6fe36a1ffd6d` | — |
+
+## 1. Critérios de aceite → testes
+
+Um critério por cenário Gherkin da história, com o título exato. `Teste` = caminho em `codigo/` (o teste cita o `RF-ONB-MODULOS-006` no nome ou na anotação) ou `N/A — motivo`. `Execução` e `Resultado` = a execução mais recente que cobre o critério.
+
+| Critério | Componente | Nível | Teste | Onde roda | Execução | Resultado |
+|---|---|---|---|---|---|---|
+| C01 Rever pelo Sobre o app | web | — | N/A — adiado para a rodada do módulo 01, dono da tela Sobre o app (DEC-1373) | — | — | — |
+| C02 Rever marca como visto | web | unitário (Vitest) | `codigo/pacotes/web-onboarding/tests/tour.test.ts` | Local (Vitest) | E1 | passou |
+
+## 2. Execuções
+
+`Onde`: `CI <workflow>`, `Local <dispositivo/perfil>`, `dev` ou `prod`. `Registro e evidência`: link do run da CI ou do PR com os anexos (ADR-0036 §7). Execuções antigas ficam; a nova entra embaixo.
+
+| Execução | Data | SHA | Onde | Resultado | Registro e evidência |
+|---|---|---|---|---|---|
+| E1 | 2026-12-24 | `9b4fbd26c` | Local (Vitest, Chromium) | passou | PR titsch-guilherme/my-family-pal#500; relatório do `gate` do PR |
+
+## 3. RNF verificados junto
+
+| RNF | Como foi verificado | Execução | Resultado |
+|---|---|---|---|
+
+## 4. Revalidações
+
+Uma linha por rodada, escrita pelo `validacao.py revalidar` (`V1` = validação inicial).
+
+| Rodada | Data | Artefatos alterados | Critérios reexecutados | Sem impacto (motivo) | Execução |
+|---|---|---|---|---|---|
+
+## 5. Critérios retirados
+
+Cenários removidos da história. A linha sai da tabela 1 e fica aqui com a última prova.
+
+| Critério retirado | Retirado em | Rodada | Última execução | Resultado |
+|---|---|---|---|---|
+
+## 6. Desvios e observações
+
+Nenhum.

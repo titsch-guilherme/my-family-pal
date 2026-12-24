@@ -41,11 +41,12 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 
 | Critério | Componente | Nível | Teste | Onde roda | Execução | Resultado |
 |---|---|---|---|---|---|---|
-| C01 Primeira abertura depois de criar a família | web |  |  |  |  |  |
-| C02 Quem entra por convite | web |  |  |  |  |  |
-| C03 Antes de entrar na conta | web |  |  |  |  |  |
-| C04 Só módulos disponíveis | web |  |  |  |  |  |
-| C05 Sem conexão | web |  |  |  |  |  |
+| C01 Primeira abertura depois de criar a família | web | unitário (Vitest) | `codigo/pacotes/web-onboarding/tests/tour.test.ts` | Local (Vitest) | E1 | passou |
+| C01 Primeira abertura depois de criar a família | web | screenshot (Chromium, captura `apresentacao-boas-vindas` do roteiro) | `06-qualidade/auditorias-de-desenvolvimento/09-onboarding/roteiro-de-captura.json` | Local (Chromium) | E1 | passou |
+| C02 Quem entra por convite | web | mockado (Testing Library) | `codigo/apps/web-app/shell/tests/apresentacao-dos-modulos.test.tsx` | Local (Vitest) | E1 | passou |
+| C03 Antes de entrar na conta | web | mockado (Testing Library) | `codigo/apps/web-app/shell/tests/apresentacao-dos-modulos.test.tsx` | Local (Vitest) | E1 | passou |
+| C04 Só módulos disponíveis | web | unitário (Vitest) | `codigo/pacotes/web-onboarding/tests/tour.test.ts` | Local (Vitest) | E1 | passou |
+| C05 Sem conexão | web | mockado (Testing Library) | `codigo/apps/web-app/modules/onboarding/tests/apresentacao.test.tsx` | Local (Vitest) | E1 | passou |
 
 ## 2. Execuções
 
@@ -53,6 +54,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 
 | Execução | Data | SHA | Onde | Resultado | Registro e evidência |
 |---|---|---|---|---|---|
+| E1 | 2026-12-24 | `9b4fbd26c` | Local (Vitest, Chromium) | passou | PR titsch-guilherme/my-family-pal#500; relatório do `gate` do PR |
 
 ## 3. RNF verificados junto
 
