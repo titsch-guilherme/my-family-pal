@@ -41,10 +41,8 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 
 | Critério | Componente | Nível | Teste | Onde roda | Execução | Resultado |
 |---|---|---|---|---|---|---|
-| C01 Bloquear pela API | id-fam |  |  |  |  |  |
-| C02 Irreversível pela API | id-fam |  |  |  |  |  |
-| C01 Bloquear pela API | id-fam | mockado | `codigo/servicos/servicos-cqrs/servico-identidade-familia/command-side/tests/rf-bko-acao-006.test.ts` | Local (Vitest) | E1 | passou |
-| C02 Irreversível pela API | id-fam | mockado | `codigo/servicos/servicos-cqrs/servico-identidade-familia/command-side/tests/rf-bko-acao-006.test.ts` | Local (Vitest) | E1 | passou |
+| C01 Bloquear pela API | id-fam | mockado | `codigo/servicos/servicos-cqrs/servico-identidade-familia/command-side/tests/rf-bko-api-006.test.ts` | Local (Vitest) | E1 | passou |
+| C02 Irreversível pela API | id-fam | mockado | `codigo/servicos/servicos-cqrs/servico-identidade-familia/command-side/tests/rf-bko-api-006.test.ts` | Local (Vitest) | E1 | passou |
 
 ## 2. Execuções
 
