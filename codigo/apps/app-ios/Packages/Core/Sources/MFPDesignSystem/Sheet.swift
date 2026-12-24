@@ -139,7 +139,10 @@ private struct MfpSheetPresenter<Item, Sheet: View>: ViewModifier {
 
     /// Built in its own body, so the sheet follows the model it reads.
     private func inside(_ item: Item) -> some View {
-        MfpSheetInside { sheet(item) }.environment(\.mfpSheetControl, control).environment(\.mfpSheetTexts, texts)
+        MfpSheetInside { sheet(item) }
+            // The sheet covers the navigation, so what stays above it does not come to the sheet's own dock.
+            .environment(\.mfpAboveNavigation, nil)
+            .environment(\.mfpSheetControl, control).environment(\.mfpSheetTexts, texts)
     }
 
     #if os(iOS)
