@@ -35,6 +35,8 @@ export interface Message {
   readonly executingUntil?: string;
   /** The content filter refused this answer or its request: the model must not read either again. Never sent to the apps. */
   readonly filtered?: true;
+  /** This answer failed after changing something: asking again does not take its place. Never sent to the apps. */
+  readonly changed?: true;
 }
 
 export interface ConversationSummary {
@@ -88,7 +90,7 @@ export const previewOf = (message: Message): string | undefined => {
  */
 export const attemptToReplace = (messages: readonly Message[], text: string): { readonly request: Message; readonly answer: Message } | undefined => {
   const [request, answer] = messages.slice(-2);
-  if (request?.role !== 'user' || answer?.state !== 'failed' || !answer.parts.every(({ type }) => type === 'text' || type === 'notice')) return undefined;
+  if (request?.role !== 'user' || answer?.state !== 'failed' || answer.changed || !answer.parts.every(({ type }) => type === 'text' || type === 'notice')) return undefined;
   const [asked, ...others] = request.parts;
   return asked?.type === 'text' && asked.text === text && others.length === 0 ? { request, answer } : undefined;
 };

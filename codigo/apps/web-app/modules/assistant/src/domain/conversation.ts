@@ -119,10 +119,13 @@ export function decided({ deciding, ...conversation }: Conversation, resolution:
   return resolution && deciding ? withCards(next, resolution === 'failed' ? 'confirmed' : resolution, deciding) : next;
 }
 
-/** The same asked again after an attempt that did nothing: the service puts the new one in its place, and so does the screen. */
+/**
+ * The same asked again after an attempt that did nothing: the service puts the new one in its place, and so does the screen.
+ * After some attempts something may have been done with no card: then the service says so, with the id of its answer.
+ */
 const withoutFailedAttempt = (messages: readonly Message[], text: string): readonly Message[] => {
   const [request, answer] = messages.slice(-2);
-  const failed = request?.role === 'user' && answer?.state === 'failed' && !answer.refuses && answer.parts.every((part) => part.type === 'text' || part.type === 'notice');
+  const failed = request?.role === 'user' && answer?.state === 'failed' && !answer.refuses && answer.parts.every((part) => part.type === 'text' || (part.type === 'notice' && part.kind !== 'attempts'));
   return failed && request.parts.every((part) => part.type === 'text') && textOf(request) === text ? messages.slice(0, -2) : messages;
 };
 
@@ -181,7 +184,10 @@ export function received(conversation: Conversation, event: AnswerEvent): Conver
   switch (event.type) {
     case 'message.started': {
       // The same request sent twice gets the same answer from the start: it takes the place of what was there.
-      const messages = conversation.messages.filter((message) => message.messageId !== event.messageId);
+      const replaced = conversation.messages.find((message) => message.messageId === event.messageId);
+      const before = replaced && requestOf(conversation, replaced);
+      const isAskedAgain = before !== undefined && before !== conversation.messages.findLast((message) => message.role === 'user');
+      const messages = conversation.messages.filter((message) => message !== replaced && !(isAskedAgain && message === before));
       const answer: Message = { messageId: event.messageId, role: 'assistant', state: 'streaming', parts: [] };
       return { ...conversation, conversationId: event.conversationId, messages: [...messages, answer] };
     }

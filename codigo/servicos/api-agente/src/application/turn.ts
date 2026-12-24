@@ -48,6 +48,8 @@ export interface TurnResult {
   readonly parts: readonly MessagePart[];
   /** What was changed without confirmation, and what the system shows with the answer. */
   readonly cards: readonly MessagePart[];
+  /** Something was changed, with a card or without one. */
+  readonly changed: boolean;
   readonly usage: TokenUsage;
   readonly modelCalls: number;
   readonly toolCalls: number;
@@ -120,6 +122,8 @@ class ToolGate {
   readonly #proposed = new Set<string>();
   /** Changes asked for so far, with or without confirmation (RN-IA-LIMITES-013). */
   #changes = 0;
+  /** Something was already made: starting a workout leaves no card. */
+  changed = false;
   /** What was changed, and why something was not, in order, with the buttons to go on from there. */
   readonly cards: MessagePart[] = [];
 
@@ -195,6 +199,7 @@ class ToolGate {
     const entry = entryOf({ tool: tool.name, line, ...(record ? { record } : {}), ...(target ? { target } : {}) });
     if (!(await this.#record(actionId, entry))) return { state: 'failed' };
     const outcome = await make(`agent-${actionId}`);
+    if (outcome.state === 'done') this.changed = true;
     const undo = outcome.state === 'done' && outcome.undo ? { command: outcome.undo, until: new Date(this.#records.now().getTime() + UNDO_MS).toISOString() } : undefined;
     // Already made, or refused: without the outcome on record, it stays there as one that went out.
     const recorded = await this.#record(actionId, { ...entry, outcome: recordedOutcome(outcome.state), ...(undo ? { undo } : {}) });
@@ -372,8 +377,8 @@ export const runTurn = async (deps: TurnDeps, input: TurnInput): Promise<TurnRes
 
   /** The notice of failure says that nothing was changed: not true after a change. */
   const truthful = (outcome: TurnResult['outcome']): TurnResult['outcome'] =>
-    outcome.state === 'failed' && outcome.notice === NOTICES.failed && gate.cards.some(({ type }) => type !== 'notice' && type !== 'device_action') ? { ...outcome, notice: NOTICES.attempts } : outcome;
-  const finish = (outcome: TurnResult['outcome']): TurnResult => ({ outcome: truthful(outcome), parts: text.parts(), cards: gate.cards, usage, modelCalls, toolCalls });
+    outcome.state === 'failed' && outcome.notice === NOTICES.failed && gate.changed ? { ...outcome, notice: NOTICES.attempts } : outcome;
+  const finish = (outcome: TurnResult['outcome']): TurnResult => ({ outcome: truthful(outcome), parts: text.parts(), cards: gate.cards, changed: gate.changed, usage, modelCalls, toolCalls });
   try {
     return finish(await converse());
   } catch (error) {

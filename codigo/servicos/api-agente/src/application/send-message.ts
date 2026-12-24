@@ -98,11 +98,12 @@ const replay =
 const toModel = (messages: readonly Message[], asked: Asked | undefined, photo: Photo | undefined): ModelMessage[] =>
   transcriptOf(messages, asked).map(({ role, text }, index, { length }) => (role === 'user' ? { role, text, ...(photo && index === length - 1 ? { photo } : {}) } : { role, blocks: [{ type: 'text', text }] }));
 
-const messageFrom = (base: Message, { outcome, parts }: TurnResult, cards: readonly MessagePart[]): Message => ({
+const messageFrom = (base: Message, { outcome, parts, changed }: TurnResult, cards: readonly MessagePart[]): Message => ({
   ...base,
   state: outcome.state,
   parts: outcome.state === 'failed' ? [...parts, ...cards, outcome.notice] : [...parts, ...cards],
   ...(outcome.state === 'failed' && outcome.filtered ? { filtered: true } : {}),
+  ...(outcome.state === 'failed' && changed ? { changed: true } : {}),
 });
 
 /** CMD-SendMessage (RF-IA-CONVERSA-002, -011, -012; RF-IA-LIMITES-015). */

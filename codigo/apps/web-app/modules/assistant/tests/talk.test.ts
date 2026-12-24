@@ -38,6 +38,14 @@ describe('conversation', () => {
     expect(ids(asked(partly, 'q2', 'oi'))).toEqual(['q1', 'a1', 'q2']);
   });
 
+  it('after some attempts, waits for the service to say whether the new one takes the place', () => {
+    const attempts: NoticePart = { type: 'notice', kind: 'attempts', messageKey: 'assistant.attempts.title', retry: true };
+    const again = asked(apply(question, STARTED, { type: 'message.failed', messageId: 'a1', notice: attempts }), 'q2', 'oi');
+    const ids = (conversation: Conversation) => conversation.messages.map((message) => message.messageId);
+    expect(ids(apply(again, STARTED))).toEqual(['q2', 'a1']);
+    expect(ids(apply(again, { ...STARTED, messageId: 'a2' }))).toEqual(['q1', 'a1', 'q2', 'a2']);
+  });
+
   it('shows a refusal that comes without a start, and replaces it when the request is sent again', () => {
     const refused = apply(question, { type: 'message.failed', messageId: 'x', notice: RATE });
     expect(refused.messages[1]).toMatchObject({ state: 'failed', parts: [RATE], refuses: 'q1' });
