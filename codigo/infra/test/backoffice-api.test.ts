@@ -92,12 +92,20 @@ describe('management API of the backoffice', () => {
     const routes = Object.values(mcp.findResources('AWS::ApiGatewayV2::Route')).map((r) => [r['Properties'].RouteKey, r['Properties'].AuthorizationType ?? 'NONE']);
     expect(routes.sort()).toEqual([['ANY /mcp', 'NONE'], ['GET /.well-known/oauth-protected-resource/mcp', 'NONE']]);
     mcp.hasResourceProperties('AWS::Lambda::Function', {
-      Environment: { Variables: Match.objectLike({ RESOURCE_URL: 'https://admin.dev.my-family-pal.com/mcp', API_BASE_URL: Match.anyValue(), USER_POOL_ID: Match.anyValue(), MCP_CLIENT_IDS: Match.anyValue() }) },
+      Environment: { Variables: Match.objectLike({ RESOURCE_URL: 'https://admin.dev.my-family-pal.com/mcp', DASHBOARD_URL: 'https://admin.dev.my-family-pal.com', API_BASE_URL: Match.anyValue(), USER_POOL_ID: Match.anyValue(), MCP_CLIENT_IDS: Match.anyValue() }) },
     });
     const actions = Object.values(mcp.findResources('AWS::IAM::Policy'))
       .flatMap((policy) => policy['Properties'].PolicyDocument.Statement as { Action: string | string[] }[])
       .flatMap((s) => s.Action);
     expect(actions.filter((action) => !/^(xray|secretsmanager|kms):/.test(action))).toEqual([]);
+  });
+
+  it('RF-BKO-MCP-004 C03 lets only the commands approve an action, and tells the operator which client asked', () => {
+    expect(tableActions('Command', 'ControlTable')).toContain('dynamodb:UpdateItem');
+    expect(tableActions('Query', 'ControlTable')).toEqual(['dynamodb:GetItem', 'dynamodb:PutItem']);
+    const [fn] = Object.values(api.findResources('AWS::Lambda::Function'));
+    const names = JSON.stringify(fn!['Properties'].Environment.Variables.MCP_CLIENT_NAMES);
+    expect([...names.matchAll(/:\\*"(Claude[^"\\]*)\\*"/g)].map(([, name]) => name).sort()).toEqual(['Claude', 'Claude Code']);
   });
 
   it('lets only the commands change the pool', () => {
@@ -125,7 +133,7 @@ describe('management API of the backoffice', () => {
         .sort();
     const read = ['cognito-idp:AdminGetUser', 'cognito-idp:AdminListGroupsForUser'];
     expect(actions('AdminQuery')).toEqual([...read, 'dynamodb:PutItem']);
-    expect(actions('AdminCommand')).toEqual([...read, 'dynamodb:DeleteItem', 'dynamodb:PutItem', 'dynamodb:PutItem']);
+    expect(actions('AdminCommand')).toEqual([...read, 'dynamodb:DeleteItem', 'dynamodb:GetItem', 'dynamodb:PutItem', 'dynamodb:PutItem']);
     service.hasResourceProperties('AWS::Lambda::Function', {
       Environment: { Variables: Match.objectLike({ OPERATOR_POOL_ID: Match.anyValue(), OPERATOR_CLIENTS: Match.anyValue(), BACKOFFICE_CONTROL_TABLE: Match.anyValue(), BACKOFFICE_AUDIT_TABLE: Match.anyValue() }) },
     });
