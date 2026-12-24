@@ -1,0 +1,16 @@
+{
+  "_leia": "Ajustes de mapeamento do gerador de specs (especificacao.py). Edite à mão e rode `gerar` de novo. Módulos de cliente: 03-arquitetura/01-sistema/09-modulos-e-camadas §2 e §5. O módulo 08 tem dois destinos na navegação (DEC-1243), e o catálogo de textos, o config.json da auditoria e as rotas do roteiro de captura já usam `tasks` e `calendar`. Os lembretes ficam em `calendar`, onde está a tela deles (`calendar/reminders`).",
+  "modulo_por_capacidade": {
+    "quadro-de-tarefas": "tasks",
+    "rotinas": "tasks",
+    "tarefas-domesticas": "tasks",
+    "caixa-de-tarefas": "tasks",
+    "habitos-e-cronometro": "tasks",
+    "estrelas-e-recompensas": "tasks",
+    "calendario-da-familia": "calendar",
+    "agendas-externas": "calendar",
+    "lembretes": "calendar"
+  },
+  "modulo_por_rf": {},
+  "prerequisitos": {}
+}

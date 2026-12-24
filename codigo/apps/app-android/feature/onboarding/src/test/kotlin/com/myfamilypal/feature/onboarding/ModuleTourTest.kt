@@ -1,6 +1,8 @@
 package com.myfamilypal.feature.onboarding
 
 import android.provider.Settings
+import androidx.activity.ComponentActivity
+import androidx.compose.foundation.text.BasicText
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
@@ -18,18 +20,16 @@ import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performTouchInput
 import androidx.compose.ui.test.swipe
-import androidx.activity.ComponentActivity
-import androidx.compose.foundation.text.BasicText
+import androidx.compose.ui.unit.dp
 import com.myfamilypal.core.designsystem.components.MfpScene
 import com.myfamilypal.core.designsystem.theme.MfpTheme
 import com.myfamilypal.core.navigation.AvailableDestinations
-import androidx.compose.ui.unit.dp
 import com.myfamilypal.feature.onboarding.adapters.inbound.ModuleTour
-import com.myfamilypal.feature.onboarding.adapters.inbound.TourLayout
 import com.myfamilypal.feature.onboarding.adapters.inbound.OnboardingOverlay
 import com.myfamilypal.feature.onboarding.adapters.inbound.OnboardingViewModel
 import com.myfamilypal.feature.onboarding.adapters.inbound.PageText
 import com.myfamilypal.feature.onboarding.adapters.inbound.PageView
+import com.myfamilypal.feature.onboarding.adapters.inbound.TourLayout
 import com.myfamilypal.feature.onboarding.adapters.outbound.DataStoreSeenStore
 import com.myfamilypal.feature.onboarding.adapters.outbound.PACKAGED_TOUR
 import com.myfamilypal.feature.onboarding.domain.OpeningSituation
