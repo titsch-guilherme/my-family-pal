@@ -370,6 +370,9 @@
   }
  ],
  "estados_sem_captura": [],
+ "prototipo_opcoes": {
+  "web": {"Assistente": {"campo": "texto"}}
+ },
  "excecoes_aderencia": [],
  "telas_por_plataforma": [],
  "rfs_sem_observacao": [
@@ -377,5 +380,44 @@
    "rf": "RF-IA-LIMITES-008",
    "motivo": "Auditoria das ações é gravação do serviço, não comportamento do modelo. Provada por teste do api-agente (cada command executado, recusado ou com erro deixa registro)."
   }
- ]
+ ],
+ "consistencia": {
+  "aceitos": [
+   {
+    "tela": "HistoricoConversas",
+    "checagem": "texto",
+    "contem": "\"Alimentação\" saiu de compact",
+    "motivo": "Tela interna: no celular a barra de navegação some e a tela mostra \"Voltar\"; de medium em diante o rail continua (RN-APP-NAV-006).",
+    "decisao": "DEC-1003"
+   },
+   {
+    "tela": "HistoricoConversas",
+    "checagem": "texto",
+    "contem": "\"Assistente\" saiu de compact",
+    "motivo": "Tela interna: no celular a barra de navegação some e a tela mostra \"Voltar\"; de medium em diante o rail continua (RN-APP-NAV-006).",
+    "decisao": "DEC-1003"
+   },
+   {
+    "tela": "HistoricoConversas",
+    "checagem": "texto",
+    "contem": "\"Família\" saiu de compact",
+    "motivo": "Tela interna: no celular a barra de navegação some e a tela mostra \"Voltar\"; de medium em diante o rail continua (RN-APP-NAV-006).",
+    "decisao": "DEC-1003"
+   },
+   {
+    "tela": "HistoricoConversas",
+    "checagem": "texto",
+    "contem": "\"Início\" saiu de compact",
+    "motivo": "Tela interna: no celular a barra de navegação some e a tela mostra \"Voltar\"; de medium em diante o rail continua (RN-APP-NAV-006).",
+    "decisao": "DEC-1003"
+   },
+   {
+    "tela": "HistoricoConversas",
+    "checagem": "texto",
+    "contem": "\"Saúde\" saiu de compact",
+    "motivo": "Tela interna: no celular a barra de navegação some e a tela mostra \"Voltar\"; de medium em diante o rail continua (RN-APP-NAV-006).",
+    "decisao": "DEC-1003"
+   }
+  ]
+ }
 }
