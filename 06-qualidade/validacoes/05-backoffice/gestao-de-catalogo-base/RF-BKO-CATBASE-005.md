@@ -62,6 +62,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | Execução | Data | SHA | Onde | Resultado | Registro e evidência |
 |---|---|---|---|---|---|
 | E1 | 2026-12-24 | `af84cad00` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#PENDENTE; anexos em `06-qualidade/auditorias-de-desenvolvimento/05-backoffice/_local/` |
+| E2 | 2026-12-24 | `447b22c76` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#PENDENTE; anexos em `06-qualidade/auditorias-de-desenvolvimento/05-backoffice/_local/` |
 
 ## 3. RNF verificados junto
 
@@ -84,4 +85,4 @@ Cenários removidos da história. A linha sai da tabela 1 e fica aqui com a últ
 
 ## 6. Desvios e observações
 
-O serviço prova a correção e o selo com os adaptadores em memória e a transação com o cliente do DynamoDB simulado (linhas `ali`). O C02 é provado pela tela e pela jornada E2E: o serviço não toca nos alimentos das famílias, e a política de acesso da função só alcança as partições do catálogo base. O recálculo das receitas (RN-BKO-CATBASE-004) e as telas vêm nos próximos PRs.
+O serviço prova a correção e o selo com os adaptadores em memória e a transação com o cliente do DynamoDB simulado (linhas `ali`). O C02 é provado pela tela e pela jornada E2E: o serviço não toca nos alimentos das famílias, e a política de acesso da função só alcança as partições do catálogo base. O recálculo das receitas (RN-BKO-CATBASE-004) é provado em `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rn-bko-catbase-004.test.ts` (E2). As telas vêm nos próximos PRs.
