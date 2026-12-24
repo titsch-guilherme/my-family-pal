@@ -3423,8 +3423,8 @@
       "descricao": "Sem conexão, tocar em \"Gerar cardápio\": aviso de ação indisponível (o protótipo do painel não desenha este estado)",
       "roteiro": "painel-acao-sem-conexao",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4600: servidor desta worktree (pid 37120)",
-      "sha": "61a15bdfd",
-      "capturado_em": "2026-12-23T21:04:03",
+      "sha": "277857780",
+      "capturado_em": "2026-12-23T21:20:39",
       "origem": "playwright"
     },
     {
@@ -3443,9 +3443,9 @@
       "tema": "claro",
       "descricao": "21:30: \"Acima +150 kcal\", sem vermelho",
       "roteiro": "painel-acima-da-meta",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 4167)",
-      "sha": "96171cf5",
-      "capturado_em": "2026-12-24T00:19:24",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4600: servidor desta worktree (pid 37120)",
+      "sha": "277857780",
+      "capturado_em": "2026-12-23T21:19:33",
       "origem": "playwright"
     },
     {
@@ -3505,8 +3505,8 @@
       "descricao": "19:30: dia em andamento, convite no topo da pilha",
       "roteiro": "painel-andamento",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4600: servidor desta worktree (pid 37120)",
-      "sha": "61a15bdfd",
-      "capturado_em": "2026-12-23T21:02:57",
+      "sha": "277857780",
+      "capturado_em": "2026-12-23T21:19:22",
       "origem": "playwright"
     },
     {
@@ -3566,8 +3566,8 @@
       "descricao": "19:30: dia em andamento, convite no topo da pilha",
       "roteiro": "painel-andamento",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4600: servidor desta worktree (pid 37120)",
-      "sha": "61a15bdfd",
-      "capturado_em": "2026-12-23T21:03:03",
+      "sha": "277857780",
+      "capturado_em": "2026-12-23T21:19:28",
       "origem": "playwright"
     },
     {
@@ -3627,8 +3627,8 @@
       "descricao": "19:30: dia em andamento, convite no topo da pilha",
       "roteiro": "painel-andamento",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4600: servidor desta worktree (pid 37120)",
-      "sha": "61a15bdfd",
-      "capturado_em": "2026-12-23T21:03:06",
+      "sha": "277857780",
+      "capturado_em": "2026-12-23T21:19:30",
       "origem": "playwright"
     },
     {
@@ -3688,8 +3688,8 @@
       "descricao": "19:30: dia em andamento, convite no topo da pilha",
       "roteiro": "painel-andamento",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4600: servidor desta worktree (pid 37120)",
-      "sha": "61a15bdfd",
-      "capturado_em": "2026-12-23T21:03:00",
+      "sha": "277857780",
+      "capturado_em": "2026-12-23T21:19:25",
       "origem": "playwright"
     },
     {
@@ -3709,8 +3709,8 @@
       "descricao": "Depois de dispensar o convite: o aviso do cardápio sobe (o protótipo do painel não desenha este estado)",
       "roteiro": "painel-aviso-dispensado",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4600: servidor desta worktree (pid 37120)",
-      "sha": "61a15bdfd",
-      "capturado_em": "2026-12-23T21:03:30",
+      "sha": "277857780",
+      "capturado_em": "2026-12-23T21:20:10",
       "origem": "playwright"
     },
     {
@@ -3730,8 +3730,8 @@
       "descricao": "O aviso do rascunho foi dispensado e não volta na abertura seguinte (o protótipo do painel não desenha este estado)",
       "roteiro": "painel-aviso-nao-volta",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4600: servidor desta worktree (pid 37120)",
-      "sha": "61a15bdfd",
-      "capturado_em": "2026-12-23T21:03:40",
+      "sha": "277857780",
+      "capturado_em": "2026-12-23T21:20:19",
       "origem": "playwright"
     },
     {
@@ -3751,8 +3751,8 @@
       "descricao": "Primeira abertura: espaços reservados",
       "roteiro": "painel-carregando",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4600: servidor desta worktree (pid 37120)",
-      "sha": "61a15bdfd",
-      "capturado_em": "2026-12-23T21:03:22",
+      "sha": "277857780",
+      "capturado_em": "2026-12-23T21:20:03",
       "origem": "playwright"
     },
     {
@@ -3772,8 +3772,8 @@
       "descricao": "Primeira abertura: espaços reservados",
       "roteiro": "painel-carregando",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4600: servidor desta worktree (pid 37120)",
-      "sha": "61a15bdfd",
-      "capturado_em": "2026-12-23T21:03:25",
+      "sha": "277857780",
+      "capturado_em": "2026-12-23T21:20:06",
       "origem": "playwright"
     },
     {
@@ -3836,8 +3836,8 @@
       "descricao": "O convite foi reenviado: só o rascunho do cardápio pede ação (o protótipo do painel não desenha este estado)",
       "roteiro": "painel-convite-resolvido",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4600: servidor desta worktree (pid 37120)",
-      "sha": "61a15bdfd",
-      "capturado_em": "2026-12-23T21:03:34",
+      "sha": "277857780",
+      "capturado_em": "2026-12-23T21:20:13",
       "origem": "playwright"
     },
     {
@@ -3857,8 +3857,8 @@
       "descricao": "23:00: ainda é noite (o protótipo do painel não desenha este estado)",
       "roteiro": "painel-de-madrugada",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4600: servidor desta worktree (pid 37120)",
-      "sha": "61a15bdfd",
-      "capturado_em": "2026-12-23T21:03:58",
+      "sha": "277857780",
+      "capturado_em": "2026-12-23T21:20:35",
       "origem": "playwright"
     },
     {
@@ -3878,8 +3878,8 @@
       "descricao": "9:00 em Lisboa, 4:00 em Nova York: \"Bom dia\" (o protótipo do painel não desenha este estado)",
       "roteiro": "painel-em-lisboa",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4600: servidor desta worktree (pid 37120)",
-      "sha": "61a15bdfd",
-      "capturado_em": "2026-12-23T21:03:44",
+      "sha": "277857780",
+      "capturado_em": "2026-12-23T21:20:22",
       "origem": "playwright"
     },
     {
@@ -3903,8 +3903,8 @@
       "descricao": "Saúde fora do ar: erro nos widgets de saúde, no Dia completo e na Sequência",
       "roteiro": "painel-erro-saude",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4600: servidor desta worktree (pid 37120)",
-      "sha": "61a15bdfd",
-      "capturado_em": "2026-12-23T21:03:12",
+      "sha": "277857780",
+      "capturado_em": "2026-12-23T21:19:53",
       "origem": "playwright"
     },
     {
@@ -3928,8 +3928,8 @@
       "descricao": "Saúde fora do ar: erro nos widgets de saúde, no Dia completo e na Sequência",
       "roteiro": "painel-erro-saude",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4600: servidor desta worktree (pid 37120)",
-      "sha": "61a15bdfd",
-      "capturado_em": "2026-12-23T21:03:14",
+      "sha": "277857780",
+      "capturado_em": "2026-12-23T21:19:56",
       "origem": "playwright"
     },
     {
@@ -3953,9 +3953,9 @@
       "tema": "claro",
       "descricao": "21:30: dia completo de todos, com a comemoração",
       "roteiro": "painel-feito",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 4167)",
-      "sha": "96171cf5",
-      "capturado_em": "2026-12-24T00:19:30",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4600: servidor desta worktree (pid 37120)",
+      "sha": "277857780",
+      "capturado_em": "2026-12-23T21:19:38",
       "origem": "playwright"
     },
     {
@@ -3979,9 +3979,9 @@
       "tema": "claro",
       "descricao": "21:30: dia completo de todos, com a comemoração",
       "roteiro": "painel-feito",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 4167)",
-      "sha": "96171cf5",
-      "capturado_em": "2026-12-24T00:19:36",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4600: servidor desta worktree (pid 37120)",
+      "sha": "277857780",
+      "capturado_em": "2026-12-23T21:19:44",
       "origem": "playwright"
     },
     {
@@ -4005,9 +4005,9 @@
       "tema": "claro",
       "descricao": "21:30: dia completo de todos, com a comemoração",
       "roteiro": "painel-feito",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 4167)",
-      "sha": "96171cf5",
-      "capturado_em": "2026-12-24T00:19:40",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4600: servidor desta worktree (pid 37120)",
+      "sha": "277857780",
+      "capturado_em": "2026-12-23T21:19:48",
       "origem": "playwright"
     },
     {
@@ -4031,9 +4031,9 @@
       "tema": "claro",
       "descricao": "21:30: dia completo de todos, com a comemoração",
       "roteiro": "painel-feito",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 4167)",
-      "sha": "96171cf5",
-      "capturado_em": "2026-12-24T00:19:33",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4600: servidor desta worktree (pid 37120)",
+      "sha": "277857780",
+      "capturado_em": "2026-12-23T21:19:41",
       "origem": "playwright"
     },
     {
@@ -4140,8 +4140,8 @@
       "descricao": "12:30: sem avisos e sem guia, com o cardápio aprovado (o protótipo do painel não desenha este estado)",
       "roteiro": "painel-nada-pendente",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4600: servidor desta worktree (pid 37120)",
-      "sha": "61a15bdfd",
-      "capturado_em": "2026-12-23T21:03:56",
+      "sha": "277857780",
+      "capturado_em": "2026-12-23T21:20:32",
       "origem": "playwright"
     },
     {
@@ -4162,8 +4162,8 @@
       "descricao": "\"Sem conexão, mostrando dados de 18:42\"",
       "roteiro": "painel-sem-conexao",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4600: servidor desta worktree (pid 37120)",
-      "sha": "61a15bdfd",
-      "capturado_em": "2026-12-23T21:03:18",
+      "sha": "277857780",
+      "capturado_em": "2026-12-23T21:20:01",
       "origem": "playwright"
     },
     {
@@ -4185,8 +4185,8 @@
       "descricao": "\"0 dias\" e \"Recorde: 12 dias\"",
       "roteiro": "painel-sequencia-zerada",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4600: servidor desta worktree (pid 37120)",
-      "sha": "61a15bdfd",
-      "capturado_em": "2026-12-23T21:03:09",
+      "sha": "277857780",
+      "capturado_em": "2026-12-23T21:19:51",
       "origem": "playwright"
     },
     {
@@ -4205,9 +4205,9 @@
       "tema": "claro",
       "descricao": "18:20: \"Em andamento\" e \"Voltar ao treino\"",
       "roteiro": "painel-treino-em-andamento",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 4167)",
-      "sha": "96171cf5",
-      "capturado_em": "2026-12-24T00:19:27",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4600: servidor desta worktree (pid 37120)",
+      "sha": "277857780",
+      "capturado_em": "2026-12-23T21:19:36",
       "origem": "playwright"
     },
     {
@@ -4243,8 +4243,8 @@
       "descricao": "9:00: família nova, guia na aba Família, widgets vazios e sem o resumo do dia",
       "roteiro": "painel-vazio",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4600: servidor desta worktree (pid 37120)",
-      "sha": "61a15bdfd",
-      "capturado_em": "2026-12-23T21:02:46",
+      "sha": "277857780",
+      "capturado_em": "2026-12-23T21:19:11",
       "origem": "playwright"
     },
     {
@@ -4280,8 +4280,8 @@
       "descricao": "9:00: família nova, guia na aba Família, widgets vazios e sem o resumo do dia",
       "roteiro": "painel-vazio",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4600: servidor desta worktree (pid 37120)",
-      "sha": "61a15bdfd",
-      "capturado_em": "2026-12-23T21:02:52",
+      "sha": "277857780",
+      "capturado_em": "2026-12-23T21:19:16",
       "origem": "playwright"
     },
     {
@@ -4317,8 +4317,8 @@
       "descricao": "9:00: família nova, guia na aba Família, widgets vazios e sem o resumo do dia",
       "roteiro": "painel-vazio",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4600: servidor desta worktree (pid 37120)",
-      "sha": "61a15bdfd",
-      "capturado_em": "2026-12-23T21:02:54",
+      "sha": "277857780",
+      "capturado_em": "2026-12-23T21:19:19",
       "origem": "playwright"
     },
     {
@@ -4354,8 +4354,8 @@
       "descricao": "9:00: família nova, guia na aba Família, widgets vazios e sem o resumo do dia",
       "roteiro": "painel-vazio",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4600: servidor desta worktree (pid 37120)",
-      "sha": "61a15bdfd",
-      "capturado_em": "2026-12-23T21:02:48",
+      "sha": "277857780",
+      "capturado_em": "2026-12-23T21:19:13",
       "origem": "playwright"
     },
     {
@@ -4375,8 +4375,8 @@
       "descricao": "Aberto às 11:59, passa das 12:00 e a saudação vira \"Boa tarde\" (o protótipo do painel não desenha este estado)",
       "roteiro": "painel-virada-da-saudacao",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4600: servidor desta worktree (pid 37120)",
-      "sha": "61a15bdfd",
-      "capturado_em": "2026-12-23T21:03:52",
+      "sha": "277857780",
+      "capturado_em": "2026-12-23T21:20:29",
       "origem": "playwright"
     },
     {
@@ -4422,5 +4422,5 @@
       "origem": "playwright"
     }
   ],
-  "atualizado": "2026-12-23T21:04:03"
+  "atualizado": "2026-12-23T21:20:39"
 }
