@@ -153,7 +153,8 @@ export const createAdminActions = (deps: AdminActionDeps) => {
       apply: (draft, { inviteId }) => rules.revokeInvite(draft, inviteId),
       target: invited,
       effect: (name) => `O link do convite de ${name} deixa de valer.`,
-      outcome: changed('invite', 'pending', 'revoked'),
+      // The trail points to the family, so the record says which of its invites.
+      outcome: async ({ inviteId }) => ({ result: {}, changes: [{ field: 'invite', before: 'pending', after: 'revoked' }, { field: 'inviteId', before: null, after: inviteId }] }),
     }),
     promoteMember: roleChange('admin', 'member', (name) => `${name} passa a administrar a família.`),
     demoteMember: roleChange('member', 'admin', (name) => `${name} volta a ser membro da família.`),
