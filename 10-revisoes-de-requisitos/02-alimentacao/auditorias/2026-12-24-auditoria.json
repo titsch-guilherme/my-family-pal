@@ -3,10 +3,10 @@
   "titulo": "02-alimentacao",
   "sigla": "ALI",
   "data": "2026-12-24",
-  "gerado_em": "2026-12-24T17:01:32",
+  "gerado_em": "2026-12-24T18:33:52",
   "total_rf": 86,
-  "prontos": 84,
-  "percentual": 97.7,
+  "prontos": 85,
+  "percentual": 98.8,
   "rfs": [
     {
       "id": "RF-ALI-CARDAPIO-001",
@@ -10271,14 +10271,14 @@
           "grupo": "Arquitetura",
           "chave": "contratos",
           "rotulo": "Contratos no catálogo",
-          "status": "falha",
-          "detalhe": "pendente (cat. ali)"
+          "status": "ok",
+          "detalhe": "CMD-ApproveWeeklyMenu, CMD-GenerateWeeklyMenu, CMD-SetDailyFood, CMD-UpdateMenuMeal, EVT-DailyFoodSet, QRY-GetMemberMacroTargets"
         },
         {
           "grupo": "Arquitetura",
           "chave": "schema",
           "rotulo": "Schema em codigo/contratos",
-          "status": "na",
+          "status": "ok",
           "detalhe": ""
         },
         {
@@ -10324,9 +10324,9 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 1,
+      "falhas": 0,
       "avisos": 1,
-      "pronto": false
+      "pronto": true
     },
     {
       "id": "RF-ALI-RESTRICAO-001",
@@ -11110,8 +11110,7 @@
       "rotulo": "Contratos CQRS no catálogo (`03-arquitetura/01-sistema/03-cqrs-e-eventos`)",
       "situacao": "pendente / lacuna",
       "rfs": [
-        "RF-ALI-RECEITA-010",
-        "RF-ALI-MACRO-013"
+        "RF-ALI-RECEITA-010"
       ],
       "ausente": true,
       "detalhes": [
@@ -11204,7 +11203,7 @@
     }
   },
   "falhas_por_check": {
-    "Contratos no catálogo": 2
+    "Contratos no catálogo": 1
   },
   "pqs_abertas": [],
   "adiadas": [
@@ -11553,11 +11552,11 @@
     "CT:RF-ALI-RESTRICAO-005": "aprovado na rodada 2026-12-14-r12",
     "CT:RF-ALI-RESTRICAO-006": "aprovado na rodada 2026-12-14-r12",
     "TELA:alimentacao/AdicionarAlimento": "aprovado na rodada 2026-12-19-r18",
-    "TELA:alimentacao/Alimentos": "aprovado na rodada 2026-12-19-r19",
+    "TELA:alimentacao/Alimentos": "aprovado na rodada 2026-12-24-r23",
     "TELA:alimentacao/Cardapio": "aprovado na rodada 2026-12-24-r22",
     "TELA:alimentacao/Diario": "aprovado na rodada 2026-12-19-r18",
     "TELA:alimentacao/ListaDeCompras": "aprovado na rodada 2026-12-24-r22",
-    "TELA:alimentacao/MetaNutricional": "aprovado na rodada 2026-12-19-r19",
+    "TELA:alimentacao/MetaNutricional": "aprovado na rodada 2026-12-24-r23",
     "TELA:alimentacao/Receitas": "aprovado na rodada 2026-12-22-r20",
     "TELA:alimentacao/Restricoes": "aprovado na rodada 2026-12-19-r18",
     "FLUXO:alimentacao/01-registrar-no-diario": "aprovado na rodada 2026-12-12-r02",

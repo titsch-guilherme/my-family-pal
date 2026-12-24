@@ -3848,14 +3848,22 @@
           "hash": "91b890bb4722a9e5",
           "hash_anterior": "41d26bc3186e6a83",
           "feedback": "correção mecânica (DEC-1187: a frase de ajuda do No cardápio perde o artigo antes do nome do alimento); DIV-1185"
+        },
+        {
+          "rodada": "2026-12-24-r23",
+          "data": "2026-12-24",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "cab9c0f0cf3031b3"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-19-r19",
-      "data": "2026-12-19",
+      "rodada": "2026-12-24-r23",
+      "data": "2026-12-24",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "91b890bb4722a9e5",
+      "hash": "cab9c0f0cf3031b3",
       "rfs_hash": {
         "RF-ALI-ALIMENTO-001": "be8fcdba8fcaab2c",
         "RF-ALI-ALIMENTO-003": "aa2bf3132d41fe94",
@@ -4355,14 +4363,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "f803fac3208f455d"
+        },
+        {
+          "rodada": "2026-12-24-r23",
+          "data": "2026-12-24",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "8159be00175bf881"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-19-r19",
-      "data": "2026-12-19",
+      "rodada": "2026-12-24-r23",
+      "data": "2026-12-24",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "f803fac3208f455d",
+      "hash": "8159be00175bf881",
       "rfs_hash": {
         "RF-ALI-MACRO-001": "2f2537589afbeda6",
         "RF-ALI-MACRO-002": "7c7637a3e2d37e8d",
@@ -4957,14 +4973,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "cc70c6d9153ec7c1"
+        },
+        {
+          "rodada": "2026-12-24-r23",
+          "data": "2026-12-24",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "2a6fc8e86b1c570a"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-19-r19",
-      "data": "2026-12-19",
+      "rodada": "2026-12-24-r23",
+      "data": "2026-12-24",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "cc70c6d9153ec7c1"
+      "hash": "2a6fc8e86b1c570a"
     },
     "CT:RF-ALI-CARDAPIO-001": {
       "tipo": "CT",
@@ -8607,6 +8631,16 @@
         "em": "2026-12-24T01:20:03",
         "confirmado_por": "Guilherme, thread \"Escrever requisitos da lista de compras automática\", 2026-12-24 01:19 UTC (\"aprovado, gere um audit dos requisitos e se passar pode implementar\")"
       }
+    },
+    {
+      "rodada": "2026-12-24-r23",
+      "gerada_em": "2026-12-24T18:28:42",
+      "itens": 293,
+      "registrada_em": "2026-12-24T18:33:38",
+      "revisor": "Guilherme",
+      "aprovados": 3,
+      "rejeitados": 0,
+      "pendentes": 0
     }
   ],
   "auditorias": [
@@ -8716,10 +8750,10 @@
     },
     {
       "data": "2026-12-24",
-      "gerado_em": "2026-12-24T17:01:32",
+      "gerado_em": "2026-12-24T18:33:52",
       "total_rf": 86,
-      "prontos": 84,
-      "percentual": 97.7,
+      "prontos": 85,
+      "percentual": 98.8,
       "bloqueios": 1,
       "arquivo": "2026-12-24-auditoria.html",
       "aprovados": {
