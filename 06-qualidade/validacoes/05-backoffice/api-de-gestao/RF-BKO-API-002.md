@@ -46,6 +46,15 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C02 Motivo obrigatório | id-fam | mockado | `codigo/servicos/servicos-cqrs/servico-identidade-familia/query-side/tests/rf-bko-api-002.test.ts` | Local (Vitest) | E1 | passou |
 | C03 Dado sensível escondido | id-fam | N/A | N/A — a identidade não guarda dado sensível de saúde; a meta é da alimentação (`ali`) | — | — | N/A |
 | C04 Revelado | id-fam | N/A | N/A — idem C03 | — | — | N/A |
+| C01 Ficha da família | ali | mockado | `codigo/servicos/servicos-cqrs/servico-alimentacao/query-side/tests/rf-bko-visao-004.test.ts` | Local (Vitest) | E2 | passou |
+| C01 Ficha da família | sau | mockado | `codigo/servicos/servicos-cqrs/servico-saude/query-side/tests/rf-bko-visao-004.test.ts` | Local (Vitest) | E2 | passou |
+| C02 Motivo obrigatório | ali | mockado | `codigo/servicos/servicos-cqrs/servico-alimentacao/query-side/tests/rf-bko-visao-004.test.ts` | Local (Vitest) | E2 | passou |
+| C02 Motivo obrigatório | sau | mockado | `codigo/servicos/servicos-cqrs/servico-saude/query-side/tests/rf-bko-visao-004.test.ts` | Local (Vitest) | E2 | passou |
+| C03 Dado sensível escondido | ali | unitário | `codigo/servicos/servicos-cqrs/servico-alimentacao/query-side/tests/rf-bko-visao-005.test.ts` | Local (Vitest) | E2 | passou |
+| C03 Dado sensível escondido | ali | mockado | `codigo/servicos/servicos-cqrs/servico-alimentacao/query-side/tests/rf-bko-visao-004.test.ts` | Local (Vitest) | E2 | passou |
+| C03 Dado sensível escondido | sau | N/A | N/A — a meta é da alimentação (`ali`); a saúde é o RF-BKO-VISAO-004 | — | — | N/A |
+| C04 Revelado | ali | mockado | `codigo/servicos/servicos-cqrs/servico-alimentacao/query-side/tests/rf-bko-visao-004.test.ts` | Local (Vitest) | E2 | passou |
+| C04 Revelado | sau | N/A | N/A — a meta é da alimentação (`ali`); a saúde é o RF-BKO-VISAO-004 | — | — | N/A |
 
 ## 2. Execuções
 
@@ -54,6 +63,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | Execução | Data | SHA | Onde | Resultado | Registro e evidência |
 |---|---|---|---|---|---|
 | E1 | 2026-12-24 | `a7d74a89d` | Local (Vitest) | passou | PR do serviço da busca e das fichas; anexos em `06-qualidade/auditorias-de-desenvolvimento/05-backoffice/_local/` |
+| E2 | 2026-12-24 | `54147aae4` | Local (Vitest) | passou | PR do serviço do revelar e dos dados do membro; anexos em `06-qualidade/auditorias-de-desenvolvimento/05-backoffice/_local/` |
 
 ## 3. RNF verificados junto
 

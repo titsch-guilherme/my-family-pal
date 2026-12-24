@@ -3,7 +3,7 @@ id: ARQ-COMP-API-AGENTE
 status: proposto
 deriva_de: [AGENTS.md, 01-requisitos-funcionais/04-assistente-ia, 02-requisitos-nao-funcionais/02-por-componente/api-agente/seguranca-do-agente, 03-arquitetura/01-sistema/09-modulos-e-camadas, ADR-0007, ADR-0016, ADR-0017, ADR-0024, ADR-0033, ADR-0072, DEC-1001]
 afeta: [api-agente]
-atualizado: 2026-12-23
+atualizado: 2026-12-24
 ---
 
 # Arquitetura — `api-agente`
@@ -98,9 +98,13 @@ Modelo, limites e cotas são configuração: [variáveis do serviço](../../../c
 
 **Aviso de emergência** (`RN-IA-LIMITES-017`): vem de uma lista de expressões em português e inglês (`domain/emergency.ts`), nunca do modelo, e aparece mesmo quando o pedido é recusado ou falha.
 
+**Conversa longa** (`RNF-AGENTE-CUSTOS-002`): as últimas 20 mensagens vão inteiras para o modelo. Das 60 anteriores vai um resumo de até 2.500 caracteres, montado pelo serviço sem chamar o modelo: o que a pessoa pediu, cortado em 160 caracteres, e o que foi feito, pelo título dos cartões. O que o filtro de conteúdo recusou fica fora, e se não couber tudo saem os pedidos mais antigos.
+
+**Falta de permissão** (`RF-IA-CONVERSA-007`): quando os dados do cartão já mostram que o serviço recusaria a ação (remover outro adulto sem ser administrador, mudar o nome de outro adulto), a pessoa é avisada na hora, sem cartão. Quem decide continua sendo o serviço.
+
 **Modo treino** (`RF-IA-TREINO-*`, ADR-0065): com o `sessionContext`, o prompt ganha as instruções do treino e as ações valem para a sessão que está na tela. Sessão no serviço: o agente chama os commands de saúde. Sessão no aparelho: ele devolve um `session_action`, e quem grava é o app.
 
-As ações disponíveis estão na [situação do serviço](../../../codigo/servicos/api-agente/README.md#situação). Ainda não entram: cartões de consulta e o resumo do que passa das 20 últimas mensagens.
+As ações disponíveis estão na [situação do serviço](../../../codigo/servicos/api-agente/README.md#situação).
 
 ## Autenticação e autorização
 
@@ -115,6 +119,7 @@ As ações disponíveis estão na [situação do serviço](../../../codigo/servi
 - Chama somente `https://<api do ambiente>/api/<servico>/v1/...` (lista de hosts permitidos); sem ferramenta HTTP genérica.
 - Cabeçalhos: `Authorization` (token do usuário), `Idempotency-Key` (uma por ação confirmada/executada), `X-Correlation-Id`, `X-Conversation-Id`, `X-Time-Zone` (o fuso do aparelho, repassado), `traceparent`. O serviço grava `actor.via=agent` e o `conversationId` a partir de `X-Conversation-Id` (`RNF-AGENTE-SEG-016`, ADR-0072 §1).
 - Resultados das queries entram no contexto do modelo delimitados como dados; campos sensíveis só quando a tarefa exige.
+- **Idioma fixado pelo executor (DEC-347):** as ferramentas cujo contrato tem `locale` (`search_foods`, `get_food`, `log_food`, `log_planned_meal`, `create_recipe`, `update_recipe`, `add_food_to_family_catalog`) recebem o `locale` da conversa (`CMD-SendMessage`), fixado pelo executor como o `familyId`; o modelo não o escolhe. Assim a busca acha "ovo" pelo nome pt-BR e o que o assistente registra guarda o nome no idioma de quem conversa, como nos apps (ADR-0075 opção D).
 
 ## Estado e cache
 

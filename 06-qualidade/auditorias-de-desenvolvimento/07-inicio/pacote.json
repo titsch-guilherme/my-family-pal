@@ -205,6 +205,15 @@
       "para": "3ba3dbcd3d0f40d6"
     },
     {
+      "item": "TEXTO:data.offlineAction",
+      "classe": "mecanica",
+      "ref": "DIV-337",
+      "em": "2026-12-23T13:23:34",
+      "sha": "115243a37",
+      "de": "58e97456459ca9bb",
+      "para": "506dd4ead2723881"
+    },
+    {
       "item": "ROTEIRO",
       "classe": "mecanica",
       "ref": "DIV-375",
@@ -356,6 +365,123 @@
       "sha": "14578863a",
       "de": "25680a7f520001d9",
       "para": "64188c25d7bb935a"
+    },
+    {
+      "item": "TEXTO:common.loadError",
+      "classe": "mecanica",
+      "ref": "DIV-1242",
+      "em": "2026-12-24T13:46:49",
+      "sha": "3de11e003",
+      "de": "4234c89779254a0d",
+      "para": "f13bfc3045725d23"
+    },
+    {
+      "item": "TEXTO:common.loading",
+      "classe": "mecanica",
+      "ref": "DIV-1242",
+      "em": "2026-12-24T13:46:52",
+      "sha": "3de11e003",
+      "de": "6f9e9f57fbee5ad3",
+      "para": "87cdea50552fc986"
+    },
+    {
+      "item": "TEXTO:common.retry",
+      "classe": "mecanica",
+      "ref": "DIV-1242",
+      "em": "2026-12-24T13:46:54",
+      "sha": "3de11e003",
+      "de": "3fce05e8f10c4ce2",
+      "para": "d025101e9a5c78a6"
+    },
+    {
+      "item": "TEXTO:nutrition.tomorrow",
+      "classe": "mecanica",
+      "ref": "DIV-1242",
+      "em": "2026-12-24T13:46:57",
+      "sha": "3de11e003",
+      "de": "9c84bcc18c9ce314",
+      "para": "1c24387b6122c330"
+    },
+    {
+      "item": "TEXTO:data.offlinePull",
+      "classe": "mecanica",
+      "ref": "DIV-1242",
+      "em": "2026-12-24T13:46:59",
+      "sha": "3de11e003",
+      "de": "87c3ac812f6ef9ae",
+      "para": "967f23782ffcd6e0"
+    },
+    {
+      "item": "TEXTO:data.offlineShowing",
+      "classe": "mecanica",
+      "ref": "DIV-1242",
+      "em": "2026-12-24T13:47:01",
+      "sha": "3de11e003",
+      "de": "bc95dbe90441234c",
+      "para": "d64734e6d7664f66"
+    },
+    {
+      "item": "TEXTO:data.refresh",
+      "classe": "mecanica",
+      "ref": "DIV-1242",
+      "em": "2026-12-24T13:47:03",
+      "sha": "3de11e003",
+      "de": "40efa38bde1bdaea",
+      "para": "51fb2b548349ec5c"
+    },
+    {
+      "item": "TEXTO:data.refreshFailedShowing",
+      "classe": "mecanica",
+      "ref": "DIV-1242",
+      "em": "2026-12-24T13:47:05",
+      "sha": "3de11e003",
+      "de": "b125322105b5b4a3",
+      "para": "b326d33ec11481bb"
+    },
+    {
+      "item": "TEXTO:data.refreshed",
+      "classe": "mecanica",
+      "ref": "DIV-1242",
+      "em": "2026-12-24T13:47:07",
+      "sha": "3de11e003",
+      "de": "af59f82eb00cbb66",
+      "para": "33f53b091cd82129"
+    },
+    {
+      "item": "TEXTO:data.refreshing",
+      "classe": "mecanica",
+      "ref": "DIV-1242",
+      "em": "2026-12-24T13:47:09",
+      "sha": "3de11e003",
+      "de": "1ac4b743a3b6ca3c",
+      "para": "68c615932ccf239c"
+    },
+    {
+      "item": "TEXTO:data.offlineAction",
+      "classe": "mecanica",
+      "ref": "DIV-337",
+      "em": "2026-12-24T13:47:11",
+      "sha": "3de11e003",
+      "de": "506dd4ead2723881",
+      "para": "efa8fa0e60555cf4"
+    },
+    {
+      "item": "TEXTO:menu.rangeSameMonth",
+      "classe": "mecanica",
+      "ref": "DIV-1242",
+      "em": "2026-12-24T13:54:47",
+      "sha": "2e8708eb1",
+      "de": "ec2d1630fa7ed1fb",
+      "para": "fffa7fca7c61f39a"
+    },
+    {
+      "item": "TEXTO:menu.rangeTwoMonths",
+      "classe": "mecanica",
+      "ref": "DIV-1242",
+      "em": "2026-12-24T13:54:49",
+      "sha": "2e8708eb1",
+      "de": "421658d376705def",
+      "para": "59ddef7af8727499"
     },
     {
       "item": "TEXTO:calendar.title",
