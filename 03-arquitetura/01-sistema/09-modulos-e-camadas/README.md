@@ -31,7 +31,7 @@ Compartilhados dentro de cada plataforma; **não conhecem nenhum domínio**.
 | Testing | `:core:testing` | `MFPTesting` | (Vitest + utilitários locais) | Fakes das portas `core`, regras de teste de coroutines/concorrência |
 | Runtime (composição) | — (`:app`) | — (target do app) | `@mfp/web-runtime` | Só web: cria sessão, clientes HTTP (`api`, `agent`), telemetria e `QueryClient` a partir do `config.json` e monta os providers React na ordem certa (`startWebApp`). Usado pelo shell, pelos remotes standalone e pelo `web-admin-app`; a `landing-page` não usa (sem sessão) |
 
-Back-end: o equivalente técnico é o `@mfp/service-kit` (`codigo/pacotes/service-kit`): factory do app Fastify, contexto de correlação e de autenticação, idempotência, erros RFC 9457 e logger (ADR-0033). Os serviços também usam `@mfp/contracts`.
+Back-end: o equivalente técnico é o `@mfp/service-kit` (`codigo/pacotes/service-kit`): factory do app Fastify, contexto de correlação e de autenticação, idempotência, erros RFC 9457 e logger (ADR-0033). Os serviços também usam `@mfp/contracts`. As operações de gestão (`Admin*`, ADR-0061) usam ainda o [`@mfp/admin-kit`](../../../codigo/pacotes/admin-kit/README.md).
 
 ## 2. Módulos de domínio (`feature`)
 
@@ -222,7 +222,7 @@ Versões exatas em uso na fundação (2026-12-07; política de atualização em 
 | Node | 26.14.0 no CI; produção `nodejs26.x` (patch gerenciado pela AWS) ou imagem de container com 26.14.0 (ADR-0033 §8) | `codigo/.nvmrc`, IaC |
 | Fastify | 5.12.8 | `package.json` + lockfile |
 | `@fastify/aws-lambda` | 6.4.2 | idem |
-| AWS SDK v3 (`client-dynamodb`, `lib-dynamodb`; `client-bedrock-runtime` só no `api-agente`) | 3.1185.0 | idem |
+| AWS SDK v3 (`client-dynamodb`, `lib-dynamodb`; `client-bedrock-runtime`, `client-s3` e `s3-request-presigner` só no `api-agente`) | 3.1185.0 | idem |
 | esbuild (bundle por função) | 0.28.2 | idem |
 | `aws-jwt-verify` (só `api-agente`: validação do token do Cognito) | 5.2.1 | idem |
 | `ajv` / `ajv-formats` (só `api-agente`: argumentos das ferramentas contra os contratos) | 8.20.0 / 3.0.1 | idem |

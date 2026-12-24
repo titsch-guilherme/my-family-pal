@@ -9,6 +9,7 @@ import { rankSwaps } from '@mfp/contracts/health/exercise-swap.ts';
 import { catalogExercises, personalRecords, searchLibrary, sessionOneRepMax, sessionVolume, type Locale } from '../../domain/exercises.ts';
 import { MAX_CYCLE_DAYS } from '../../domain/new-workout.ts';
 import { blankLoads, estimateMinutes, nextInCycle, nextInWeek, weekdayOf } from '../../domain/plan.ts';
+import { APP_TRAINING_DEFAULTS, type TrainingDefaults } from '../../domain/training-defaults.ts';
 import type { DoneSet, Exercise, ExerciseHistoryItem, ExerciseSummary, Plan, PlanSummary, PlansView, PlanView, Workout, WorkoutExercise, WorkoutSummary } from '../../domain/workouts.ts';
 import { GUILHERME, MARINA, NOW, THEO } from './fake-household.ts';
 
@@ -44,6 +45,8 @@ export interface FakeLibraryState {
   workouts: Map<string, Workout>;
   plans: StoredPlan[];
   sessions: DoneSession[];
+  /** By member; who has none gets the app's own (RF-SAU-TREINO-019 C03). */
+  trainingDefaults: Map<string, TrainingDefaults>;
   /** Next command fails (error states). */
   failNext: boolean;
   seq: number;
@@ -217,7 +220,7 @@ function seedSessions(state: FakeLibraryState): void {
 const documentLocale = (): Locale => (globalThis.document?.documentElement.lang === 'en-US' ? 'en-US' : 'pt-BR');
 
 export function createFakeLibraryState(variant: string | null = null, locale: Locale = documentLocale()): FakeLibraryState {
-  const state: FakeLibraryState = { variant, locale, family: [], lastUsed: new Map(), workouts: new Map(), plans: [], sessions: [], failNext: false, seq: 1 };
+  const state: FakeLibraryState = { variant, locale, family: [], lastUsed: new Map(), workouts: new Map(), plans: [], sessions: [], trainingDefaults: new Map(), failNext: false, seq: 1 };
   state.family.push(
     family('fx-remada-invertida', 'Remada invertida na mesa', ['back'], 'bodyweight', 'reps'),
   );
@@ -500,6 +503,10 @@ export function createFakeLibraryGateway(state: FakeLibraryState, latencyMs = 0)
       const w = state.workouts.get(workoutId);
       if (!w) throw Object.assign(new Error('not_found'), { status: 404 });
       return w;
+    },
+    async getTrainingDefaults(memberId) {
+      await wait();
+      return state.trainingDefaults.get(memberId) ?? APP_TRAINING_DEFAULTS;
     },
     async createWorkout(memberId, input, placement) {
       await wait();

@@ -56,6 +56,15 @@ describe('test operators (RF-BKO-ACESSO-009)', () => {
     expect((await api.confirm(operatorId, 'AdminDeactivateOperator', { operatorId, reason: REASON })).json().code).toBe('last_platform_admin');
   });
 
+  it('C03 Grupos separados: the whole prefix is reserved, also what the pattern does not take (RN-BKO-ACESSO-010)', async () => {
+    const api = await makeApi();
+    const { operatorId } = await create(api);
+    for (const as of ['rafa', operatorId]) {
+      const answer = await api.confirm(as, 'AdminInviteOperator', { email: 'E2E-a.b@my-family-pal.com', name: 'X', roles: ['support'], reason: REASON });
+      expect([answer.statusCode, answer.json().code]).toEqual([400, 'validation-failed']);
+    }
+  });
+
   it('C04 Apagar no fim: the account and its access end; repeating is harmless; a real e-mail is refused', async () => {
     const api = await makeApi();
     const { operatorId, email } = await create(api);
@@ -75,8 +84,19 @@ describe('test operators (RF-BKO-ACESSO-009)', () => {
     expect(await api.operator('bia')).toBeDefined();
   });
 
+  it('C05 Teto e limpeza: who a test administrator invites counts too', async () => {
+    const api = await makeApi();
+    const { operatorId } = await create(api);
+    for (let i = 1; i < 20; i += 1) await create(api);
+    const invite = () => api.confirm(operatorId, 'AdminInviteOperator', { email: 'e2e-dani@my-family-pal.com', name: 'Dani', roles: ['support'], reason: REASON });
+    const refused = await invite();
+    expect([refused.statusCode, refused.json().code]).toEqual([429, 'test-operator-limit']);
+    await api.test('DeleteTestOperator', { email: (await api.operators.listTest()).at(-1)?.email });
+    expect((await invite()).statusCode).toBe(200);
+  });
+
   it('C06 Não existe em prod: the configuration is refused, and without it there is no route', async () => {
-    const vars = { USER_POOL_ID: 'p', CONTROL_TABLE: 'c', AUDIT_TABLE: 'a', OPERATOR_CLIENTS: '{}', TEST_OPERATORS: 'enabled', TEST_OPERATOR_KEY: 'k'.repeat(48) };
+    const vars = { OPERATOR_POOL_ID: 'p', BACKOFFICE_CONTROL_TABLE: 'c', BACKOFFICE_AUDIT_TABLE: 'a', OPERATOR_CLIENTS: '{}', TEST_OPERATORS: 'enabled', TEST_OPERATOR_KEY: 'k'.repeat(48) };
     expect(() => loadConfig({ ...vars, SERVICE_ENV: 'prod' })).toThrow('refused in prod');
     expect(loadConfig({ ...vars, SERVICE_ENV: 'dev' }).testOperatorKey).toHaveLength(48);
     expect(() => loadConfig({ ...vars, SERVICE_ENV: 'dev', TEST_OPERATOR_KEY: 'short' })).toThrow('at least 32');
