@@ -3485,9 +3485,9 @@
       "tema": "claro",
       "descricao": "21:30: \"Acima +150 kcal\", sem vermelho",
       "roteiro": "painel-acima-da-meta",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4600: servidor desta worktree (pid 21319)",
-      "sha": "3cb94a50d",
-      "capturado_em": "2026-12-24T09:05:50",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4600: servidor desta worktree (pid 18479)",
+      "sha": "88430332d",
+      "capturado_em": "2026-12-24T11:58:21",
       "origem": "playwright"
     },
     {
@@ -3995,9 +3995,9 @@
       "tema": "claro",
       "descricao": "21:30: dia completo de todos, com a comemoração",
       "roteiro": "painel-feito",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4600: servidor desta worktree (pid 21319)",
-      "sha": "3cb94a50d",
-      "capturado_em": "2026-12-24T09:05:57",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4600: servidor desta worktree (pid 18479)",
+      "sha": "88430332d",
+      "capturado_em": "2026-12-24T11:58:27",
       "origem": "playwright"
     },
     {
@@ -4021,9 +4021,9 @@
       "tema": "claro",
       "descricao": "21:30: dia completo de todos, com a comemoração",
       "roteiro": "painel-feito",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4600: servidor desta worktree (pid 21319)",
-      "sha": "3cb94a50d",
-      "capturado_em": "2026-12-24T09:06:04",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4600: servidor desta worktree (pid 18479)",
+      "sha": "88430332d",
+      "capturado_em": "2026-12-24T11:58:32",
       "origem": "playwright"
     },
     {
@@ -4047,9 +4047,9 @@
       "tema": "claro",
       "descricao": "21:30: dia completo de todos, com a comemoração",
       "roteiro": "painel-feito",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4600: servidor desta worktree (pid 21319)",
-      "sha": "3cb94a50d",
-      "capturado_em": "2026-12-24T09:06:07",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4600: servidor desta worktree (pid 18479)",
+      "sha": "88430332d",
+      "capturado_em": "2026-12-24T11:58:34",
       "origem": "playwright"
     },
     {
@@ -4073,9 +4073,9 @@
       "tema": "claro",
       "descricao": "21:30: dia completo de todos, com a comemoração",
       "roteiro": "painel-feito",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4600: servidor desta worktree (pid 21319)",
-      "sha": "3cb94a50d",
-      "capturado_em": "2026-12-24T09:06:00",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4600: servidor desta worktree (pid 18479)",
+      "sha": "88430332d",
+      "capturado_em": "2026-12-24T11:58:29",
       "origem": "playwright"
     },
     {
@@ -4247,9 +4247,9 @@
       "tema": "claro",
       "descricao": "18:20: \"Em andamento\" e \"Voltar ao treino\"",
       "roteiro": "painel-treino-em-andamento",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4600: servidor desta worktree (pid 21319)",
-      "sha": "3cb94a50d",
-      "capturado_em": "2026-12-24T09:05:54",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4600: servidor desta worktree (pid 18479)",
+      "sha": "88430332d",
+      "capturado_em": "2026-12-24T11:58:24",
       "origem": "playwright"
     },
     {

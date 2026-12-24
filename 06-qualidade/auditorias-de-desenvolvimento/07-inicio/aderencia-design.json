@@ -3197,8 +3197,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "3cb94a50d",
-      "comparado_em": "2026-12-24T14:07:07"
+      "sha": "88430332d",
+      "comparado_em": "2026-12-24T16:58:36"
     },
     {
       "arquivo": "web-painel-andamento-compact.png",
@@ -3404,8 +3404,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "3cb94a50d",
-      "comparado_em": "2026-12-24T14:07:19"
+      "sha": "88430332d",
+      "comparado_em": "2026-12-24T16:58:37"
     },
     {
       "arquivo": "web-painel-feito-expanded.png",
@@ -3427,8 +3427,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "3cb94a50d",
-      "comparado_em": "2026-12-24T14:07:20"
+      "sha": "88430332d",
+      "comparado_em": "2026-12-24T16:58:39"
     },
     {
       "arquivo": "web-painel-feito-large.png",
@@ -3450,8 +3450,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "3cb94a50d",
-      "comparado_em": "2026-12-24T14:07:22"
+      "sha": "88430332d",
+      "comparado_em": "2026-12-24T16:58:40"
     },
     {
       "arquivo": "web-painel-feito-medium.png",
@@ -3473,8 +3473,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "3cb94a50d",
-      "comparado_em": "2026-12-24T14:07:23"
+      "sha": "88430332d",
+      "comparado_em": "2026-12-24T16:58:41"
     },
     {
       "arquivo": "web-painel-guia-alimentacao-compact.png",
@@ -3579,17 +3579,17 @@
       "prototipo": "05-design/telas/3-aprovado/inicio/InicioPainel/InicioPainel.dc.html",
       "prototipo_img": "proto-InicioPainel-treinoEmAndamento-compact-light-web.png",
       "diff_img": "diff-web-painel-treino-em-andamento-compact.png",
-      "ssim": 0.9955,
-      "layout": 1,
-      "cor": 0.9988,
-      "conteudo": 0.73,
-      "aderencia": 0.9975,
+      "ssim": 0.9037,
+      "layout": 0.9999,
+      "cor": 0.9863,
+      "conteudo": 0.7594,
+      "aderencia": 0.9491,
       "deslocamento": 0,
       "regioes": [],
       "limiar": 0.95,
-      "status": "ok",
-      "sha": "3cb94a50d",
-      "comparado_em": "2026-12-24T14:07:27"
+      "status": "abaixo",
+      "sha": "88430332d",
+      "comparado_em": "2026-12-24T16:58:42"
     },
     {
       "arquivo": "web-painel-vazio-compact.png",
