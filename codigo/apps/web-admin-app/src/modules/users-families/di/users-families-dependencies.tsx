@@ -4,14 +4,12 @@ import { createContext, useContext, useMemo, type ReactNode } from 'react';
 import { createHttpAccountDirectory } from '../adapters/outbound/http-account-directory.ts';
 import { createHttpRecordDirectory } from '../adapters/outbound/http-record-directory.ts';
 import type { AccountDirectory } from '../domain/account-search.ts';
-import { createReasonBook, type ReasonBook } from '../domain/reason.ts';
 import type { RecordDirectory } from '../domain/records.ts';
 import { useLocalAdapters } from './local-adapters.local.ts';
 
 export interface UsersFamiliesDependencies {
   readonly accounts: AccountDirectory;
   readonly records: RecordDirectory;
-  readonly reasons: ReasonBook;
 }
 
 const Context = createContext<UsersFamiliesDependencies | null>(null);
@@ -23,7 +21,6 @@ export function UsersFamiliesDependenciesProvider(props: { readonly children?: R
     () => ({
       accounts: local ? local.accounts() : createHttpAccountDirectory(http),
       records: local ? local.records() : createHttpRecordDirectory(http),
-      reasons: createReasonBook(() => Date.now()),
     }),
     [local, http],
   );
