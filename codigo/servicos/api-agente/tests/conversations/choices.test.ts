@@ -31,7 +31,7 @@ describe('questions with buttons', () => {
     const choice = { choiceId: question.choiceId, optionId: liaId };
     expect(textOf((await world.send({ conversationId, choice }, guilherme)).events)).toBe('Lia não tem treinos.');
     // The model goes on with the member of the button.
-    const before = world.model.requests.at(-1)?.messages.find(({ role }) => role === 'assistant') as { blocks: Array<{ text: string }> };
+    const before = world.model.requests.at(-1)?.messages.find(({ role }) => role === 'assistant') as unknown as { blocks: Array<{ text: string }> };
     expect(before.blocks[0]?.text).toContain(`"chosenId":"${liaId}"`);
     expect(world.model.requests.at(-1)?.messages.at(-1)).toEqual({ role: 'user', text: 'Lia · Dependente' });
 
