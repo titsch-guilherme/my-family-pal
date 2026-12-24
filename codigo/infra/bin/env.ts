@@ -193,6 +193,7 @@ stack('svc-alimentacao', 'service', 'servico-alimentacao', 'personal', (id) =>
     api: api.api,
     authorizer: api.authorizer,
     version,
+    management: managementAccess,
   }),
 );
 

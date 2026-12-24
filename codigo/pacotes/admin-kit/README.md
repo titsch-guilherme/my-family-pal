@@ -32,7 +32,8 @@ admin.command(AdminBlockFamily, blockFamily(deps), ({ familyId }) => ({ target: 
 - **Terceiro argumento:** sobre quem a operação age, para a trilha. É chamado antes e de novo com o resultado, quando só ele tem o nome ou o id.
 - **`execute` devolve `{ result, changes }`** e recebe `{ ctx, idempotency }`, para o serviço que grava estado e outbox na mesma transação.
 - **`changes`** diz só à trilha o que mudou, campo a campo; não vai na resposta. Nunca o valor de um dado de saúde.
-- **IaC:** `managementVariables`, `grantManagement` e `managementRoutes`, em [`management-access.ts`](../../infra/lib/services/management-access.ts), com `BackofficeStack.management`.
+- **Espelho de um command da família** (RN-BKO-API-003): ver `application/admin-mirror.ts` do `servico-alimentacao`, com a prévia que roda o caso de uso sem gravar.
+- **IaC:** `managementFunctions` cria as duas funções de um serviço que espelha a família; `managementVariables`, `grantManagement` e `managementRoutes` são as peças, em [`management-access.ts`](../../infra/lib/services/management-access.ts), com `BackofficeStack.management`.
 
 ## O que o pacote faz em cada chamada
 
