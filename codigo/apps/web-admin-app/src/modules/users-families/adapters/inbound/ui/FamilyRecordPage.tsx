@@ -56,7 +56,7 @@ function Record({ family, reason }: { readonly family: FamilyRecord; readonly re
   // Coming from the record of a member, that member is already chosen.
   const from = (useLocation().state as CameFromMember | null)?.fromUserId;
   const [picked, pick] = useState<string | null>(null);
-  const selected = members.find((m) => (picked ? m.id === picked : m.account?.userId === from)) ?? members[0];
+  const selected = members.find((m) => (picked ? m.id === picked : m.account && m.account.userId === from)) ?? members[0];
   const active = members.filter((m) => !m.pending);
   const dependents = active.filter((m) => m.role === 'dependent');
   const counted = (count: number, detail: string): string => (count ? `${count} (${detail})` : '0');

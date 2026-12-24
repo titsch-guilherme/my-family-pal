@@ -1,7 +1,6 @@
 import { Badge, Button, Card } from '@mfp/ui';
 import { useState } from 'react';
 import { Link } from 'react-router';
-import { useUsersFamiliesDependencies } from '../../../di/users-families-dependencies.tsx';
 import { useUsersFamiliesHost } from '../../../di/users-families-host.tsx';
 import type { FamilyMember } from '../../../domain/records.ts';
 import type { Reason } from '../../../domain/reason.ts';
@@ -14,8 +13,7 @@ import { useReveal } from './use-reveal.ts';
 
 /** The chosen member: what they have in each module (RF-BKO-VISAO-004), and the reveal of their sensitive data (-005). */
 export function MemberCard({ familyId, member, reason }: { readonly familyId: string; readonly member: FamilyMember; readonly reason: Reason }) {
-  const { readOnly } = useUsersFamiliesHost();
-  const { reasons } = useUsersFamiliesDependencies();
+  const { readOnly, reasons } = useUsersFamiliesHost();
   const { until, reveal, busy, failed, reset, hide } = useReveal({ familyId, memberId: member.id });
   const [asking, setAsking] = useState(false);
   const dependent = member.role === 'dependent';

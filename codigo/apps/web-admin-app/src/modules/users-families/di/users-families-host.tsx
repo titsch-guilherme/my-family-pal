@@ -1,6 +1,7 @@
 // What the app tells the module: a module knows neither the app nor the other modules (R1), so the app fills this in.
-import { createContext, useContext, type ReactNode } from 'react';
-import type { ReasonKind } from '../domain/reason.ts';
+import { createContext, useContext, useState, type ReactNode } from 'react';
+import { createReasonBook, type ReasonBook, type ReasonKind } from '../domain/reason.ts';
+import { createRevealBook, type RevealBook } from '../domain/reveal.ts';
 
 /** The family whose record is open, for a card another module puts there. */
 export interface OpenFamily {
@@ -18,14 +19,23 @@ export interface UsersFamiliesHost {
   readonly assistantCard?: ((family: OpenFamily) => ReactNode) | undefined;
 }
 
-const Context = createContext<UsersFamiliesHost | null>(null);
+interface HostContext extends UsersFamiliesHost {
+  /** Here, above every area: a reason lasts 30 minutes also when the operator visits another one (RN-BKO-VISAO-002). */
+  readonly reasons: ReasonBook;
+  /** The same for what was revealed (RN-BKO-VISAO-005). */
+  readonly reveals: RevealBook;
+}
+
+const Context = createContext<HostContext | null>(null);
 
 export function UsersFamiliesHostProvider(props: UsersFamiliesHost & { readonly children?: ReactNode }) {
   const { children, ...host } = props;
-  return <Context.Provider value={host}>{children}</Context.Provider>;
+  const [reasons] = useState(() => createReasonBook(() => Date.now()));
+  const [reveals] = useState(() => createRevealBook(() => Date.now()));
+  return <Context.Provider value={{ ...host, reasons, reveals }}>{children}</Context.Provider>;
 }
 
-export function useUsersFamiliesHost(): UsersFamiliesHost {
+export function useUsersFamiliesHost(): HostContext {
   const value = useContext(Context);
   if (!value) throw new Error('UsersFamiliesHostProvider missing');
   return value;

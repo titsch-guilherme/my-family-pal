@@ -1,6 +1,7 @@
 import { useQuery, type UseQueryResult } from '@tanstack/react-query';
 import { useEffect, useState } from 'react';
 import { useUsersFamiliesDependencies } from '../../../di/users-families-dependencies.tsx';
+import { useUsersFamiliesHost } from '../../../di/users-families-host.tsx';
 import type { Reason } from '../../../domain/reason.ts';
 import type { FamilyRecord, UserRecord } from '../../../domain/records.ts';
 
@@ -13,7 +14,7 @@ export interface OpenedRecord<T> {
 
 /** `relatedOf`: the ids of the same family the reason also opens. */
 function useRecord<T>(kind: string, id: string, read: (reason: Reason, signal: AbortSignal) => Promise<T | null>, relatedOf: (record: T) => readonly string[]): OpenedRecord<T> {
-  const { reasons } = useUsersFamiliesDependencies();
+  const { reasons } = useUsersFamiliesHost();
   const [, redraw] = useState(0);
   const reason = reasons.current(id);
   const result = useQuery({

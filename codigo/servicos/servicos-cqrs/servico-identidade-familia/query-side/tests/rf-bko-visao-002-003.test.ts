@@ -161,20 +161,22 @@ describe('last access', () => {
   });
 
   it('is stored next to the account and deleted before it', async () => {
+    const access = { userId: 'U1', clientId: 'c1', lastUsedAt: '2026-01-01T00:00:00.000Z', loginProviders: ['google', 'password'] as const };
     const sent: Array<{ name: string; input: Record<string, unknown> }> = [];
     const model = new DynamoReadModel(
       {
         send: async (command) => {
           sent.push({ name: (command as object).constructor.name, input: (command as { input: Record<string, unknown> }).input });
-          return { Items: [{ PK: 'USER#U1', SK: 'ACCESS#c1', userId: 'U1', clientId: 'c1', lastUsedAt: '2026-01-01T00:00:00.000Z' }] };
+          return { Items: [{ PK: 'USER#U1', SK: 'ACCESS#c1', ...access }] };
         },
       },
       'table',
     );
-    await model.recordAccess({ userId: 'U1', clientId: 'c1', lastUsedAt: '2026-01-01T00:00:00.000Z' });
+    await model.recordAccess(access);
     expect(sent[0]?.input.Item).toMatchObject({ PK: 'USER#U1', SK: 'ACCESS#c1' });
+    expect(await model.listAccesses('U1')).toEqual([access]);
     await model.deleteUser('U1');
-    expect(sent.slice(2).map((s) => s.input.Key)).toEqual([
+    expect(sent.slice(3).map((s) => s.input.Key)).toEqual([
       { PK: 'USER#U1', SK: 'ACCESS#c1' },
       { PK: 'USER#U1', SK: 'VIEW' },
     ]);

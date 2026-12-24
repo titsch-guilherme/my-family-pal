@@ -8,18 +8,15 @@ import { createHttpSensitiveData } from '../adapters/outbound/http-sensitive-dat
 import { createHttpTimeline } from '../adapters/outbound/http-timeline.ts';
 import type { AccountDirectory } from '../domain/account-search.ts';
 import type { MemberData } from '../domain/member-data.ts';
-import { createReasonBook, type ReasonBook } from '../domain/reason.ts';
 import type { RecordDirectory } from '../domain/records.ts';
-import { createRevealBook, type RevealBook, type SensitiveData } from '../domain/reveal.ts';
+import type { SensitiveData } from '../domain/reveal.ts';
 import type { Timeline } from '../domain/timeline.ts';
 import { useLocalAdapters } from './local-adapters.local.ts';
 
 export interface UsersFamiliesDependencies {
   readonly accounts: AccountDirectory;
   readonly records: RecordDirectory;
-  readonly reasons: ReasonBook;
   readonly sensitiveData: SensitiveData;
-  readonly reveals: RevealBook;
   readonly timeline: Timeline;
   readonly memberData: MemberData;
 }
@@ -33,9 +30,7 @@ export function UsersFamiliesDependenciesProvider(props: { readonly children?: R
     () => ({
       accounts: local ? local.accounts() : createHttpAccountDirectory(http),
       records: local ? local.records() : createHttpRecordDirectory(http),
-      reasons: createReasonBook(() => Date.now()),
       sensitiveData: local ? local.sensitiveData() : createHttpSensitiveData(http),
-      reveals: createRevealBook(() => Date.now()),
       timeline: local ? local.timeline() : createHttpTimeline(http),
       memberData: local ? local.memberData() : createHttpMemberData(http),
     }),

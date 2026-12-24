@@ -106,6 +106,15 @@ describe('Busca', () => {
     expect(decodeURIComponent(requests.join(' '))).not.toMatch(/Jo|vila/);
   });
 
+  it('[RF-BKO-VISAO-001] C05 asks the service again when the operator repeats a search', async () => {
+    const { searches } = await openSearch(() => page(searches.length > 1 ? [{ ...GUILHERME, status: 'blocked' }] : [GUILHERME]));
+    await search('Guilherme');
+    expect((await rows())[0]?.[4]).toBe('Ativo');
+    await userEvent.type(screen.getByRole('searchbox'), '{Enter}');
+    expect(await screen.findByText('Bloqueado')).toBeTruthy();
+    expect(searches).toHaveLength(2);
+  });
+
   it('tells the operator who only reads what the role allows', async () => {
     await openSearch(() => page([]), ['read-only']);
     expect(screen.getByText(/Seu papel é Leitura/)).toBeTruthy();
@@ -208,6 +217,7 @@ async function openRecord(path: string, over: { readonly user?: object; readonly
       const answer = over.data?.(service, decode(new Headers(init?.headers).get('x-mfp-admin-params')).reason) ?? memberData(service);
       return answer instanceof Response ? answer : Response.json(answer);
     }
+    if (name === 'AdminSearchAccounts') return Response.json(page([{ ...GUILHERME, id: USER.userId, name: USER.name, email: USER.email }]));
     if (name !== 'AdminGetUser' && name !== 'AdminGetFamily') return operator(over.roles ?? ['support']);
     const id = url.searchParams.get(name === 'AdminGetUser' ? 'userId' : 'familyId');
     records.push({ name, id, reason: decode(new Headers(init?.headers).get('x-mfp-admin-params')).reason });
@@ -270,6 +280,20 @@ describe('Ficha do usuário', () => {
     await screen.findByRole('heading', { level: 1, name: 'Família de Guilherme' });
     expect(records.map((r) => r.name)).toEqual(['AdminGetUser', 'AdminGetFamily']);
     expect(records[1]?.reason).toEqual({ category: 'support', text: 'caso 4821' });
+  });
+
+  it('[RF-BKO-VISAO-002] C02 keeps the reason while the operator visits another area', async () => {
+    const { records } = await openRecord('/families/users/usr_M4R1', { roles: ['platform-admin'] });
+    await giveReason();
+    await screen.findByRole('heading', { level: 1, name: 'Marina' });
+    await userEvent.click(screen.getByRole('link', { name: 'Uso do assistente' }));
+    await waitFor(() => expect(screen.queryByRole('heading', { level: 1, name: 'Marina' })).toBeNull());
+    await userEvent.click(screen.getByRole('link', { name: 'Busca' }));
+    await search('Marina');
+    await userEvent.click(await screen.findByRole('link', { name: 'Marina' }));
+    expect(await screen.findByRole('heading', { level: 1, name: 'Marina' })).toBeTruthy();
+    expect(screen.queryByRole('dialog')).toBeNull();
+    expect(records.every((r) => (r.reason as { text: string }).text === 'caso 4821')).toBe(true);
   });
 
   it('[RF-BKO-VISAO-002] C02 asks again after 30 minutes, also for the family that shares the reason', () => {
@@ -338,6 +362,12 @@ describe('Ficha da família', () => {
     expect(screen.getByRole('heading', { name: 'Dados de Lia' })).toBeTruthy();
     expect(screen.getByText('Dado de dependente')).toBeTruthy();
     expect(screen.queryByRole('link', { name: 'Abrir a ficha do usuário' })).toBeNull();
+  });
+
+  it('chooses the first member of the list when the operator does not come from the record of a person (DEC-1400)', async () => {
+    await openRecord('/families/fam_7Q2K');
+    await giveReason();
+    expect(await screen.findByRole('heading', { name: 'Dados de Guilherme' })).toBeTruthy();
   });
 
   it('opens the record of the chosen member, and comes back with that member chosen', async () => {
@@ -482,6 +512,19 @@ describe('Revelar dados sensíveis', () => {
     expect(commands[1]?.key).toBe('conf-1');
     await userEvent.click(screen.getByRole('button', { name: 'Esconder agora' }));
     expect(button()).toBeTruthy();
+  });
+
+  it('[RF-BKO-VISAO-005] C01 keeps the data revealed while the operator visits another area', async () => {
+    await openMember('Marina', granted(Date.now() + 30 * 60_000), ['platform-admin']);
+    await reveal();
+    await screen.findByText(/^Visível até/);
+    await userEvent.click(screen.getByRole('link', { name: 'Uso do assistente' }));
+    await waitFor(() => expect(screen.queryByText(/^Visível até/)).toBeNull());
+    await userEvent.click(screen.getByRole('link', { name: 'Busca' }));
+    await search('Marina');
+    await userEvent.click(await screen.findByRole('link', { name: 'Marina' }));
+    await userEvent.click((await screen.findAllByRole('link', { name: 'Família de Guilherme' }))[0]!);
+    expect(await screen.findByText(/^Visível até/)).toBeTruthy();
   });
 
   it('[RF-BKO-VISAO-005] C01 shows the data as soon as each service knows of the reveal', async () => {
