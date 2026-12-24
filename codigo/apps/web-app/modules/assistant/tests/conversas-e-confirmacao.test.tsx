@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 // Mocked cases of the history (RF-IA-CONVERSA-009) and of the confirmation cards (RF-IA-LIMITES-005, -010, -011).
 import { act, fireEvent, screen, waitFor, within } from '@testing-library/react';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import type { AssistantAction } from '../src/domain/assistant-gateway.ts';
 import type { ConfirmationPart, Conversation, MessagePart } from '../src/domain/conversation.ts';
 import { button, DONE, field, open, says, ScriptedGateway, send, STARTED } from './harness.tsx';
@@ -161,6 +161,15 @@ describe('RF-IA-CONVERSA-005 Resultado da ação com cartão e atalho', () => {
     expect(screen.getByRole('link', { name: 'Abrir' })).toBeTruthy();
   });
 
+  it('takes the button away by itself when the time ends on the screen', async () => {
+    vi.useFakeTimers({ shouldAdvanceTime: true });
+    await open(new ScriptedGateway(), withCard(weight({ undo: { state: 'available', until: new Date(Date.now() + 60_000).toISOString() } })));
+    expect(button('Desfazer')).toBeTruthy();
+    await act(async () => void vi.advanceTimersByTime(61_000));
+    expect(screen.queryByRole('button', { name: 'Desfazer' })).toBeNull();
+    expect(screen.getByRole('link', { name: 'Abrir' })).toBeTruthy();
+  });
+
   it('reads the conversation again when no answer comes back', async () => {
     const gateway = new ScriptedGateway();
     gateway.undo = () => Promise.reject(new Error('offline'));
@@ -229,6 +238,13 @@ describe('RF-IA-LIMITES-005 Como a confirmação acontece', () => {
     await open(gateway, withCard(card()));
     await click('Confirmar');
     expect(await screen.findByText('Confirmada')).toBeTruthy();
+  });
+  it('names the cards of the shopping list, and opens it', async () => {
+    const clear = card({ titleKey: 'shopping.clear', titleParams: {}, details: [{ labelKey: 'assistant.confirm.label.data', value: '2 comprados: Leite, Ovos' }] });
+    await open(new ScriptedGateway(), withCard(clear, { type: 'result_card', actionId: 'x', domain: 'nutrition', title: 'Lista de compras', meta: 'Pão', link: { destination: 'nutrition.shopping' } }));
+    expect(screen.getByRole('heading', { name: 'Limpar comprados' })).toBeTruthy();
+    expect(button('Confirmar').disabled).toBe(false);
+    expect(screen.getByRole('link', { name: 'Abrir' }).getAttribute('href')).toBe('/menu/shopping');
   });
   it('does not confirm what this version cannot name', async () => {
     await open(new ScriptedGateway(), withCard(card({ titleKey: 'something.new' })));

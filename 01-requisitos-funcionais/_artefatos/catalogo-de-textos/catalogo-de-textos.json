@@ -15149,7 +15149,8 @@
       "en-US": "Clear bought",
       "pt-BR": "Limpar comprados",
       "destinos": [
-        "web:menu"
+        "web:menu",
+        "web:assistant"
       ]
     },
     "shopping.clearedOne": {

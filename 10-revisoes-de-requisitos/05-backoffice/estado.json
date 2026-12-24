@@ -4681,6 +4681,62 @@
           "hash": "d6171d269a68a464",
           "hash_anterior": "13878ae6fc7522c4",
           "feedback": "correção mecânica (DEC-054: soma de conteúdos já aprovados (r50 do 05 com os textos da main e textos do alimento composto, r23 do 02)); DIV-1670"
+        },
+        {
+          "rodada": "2026-12-24-r50",
+          "data": "2026-12-24",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: vale o RF aprovado",
+          "divergencias": [
+            "DIV-505"
+          ],
+          "hash": "225c7f762fc10718",
+          "hash_anterior": "ed6fb1056cd7735c",
+          "feedback": "correção mecânica (DEC-054: vale o RF aprovado); DIV-505"
+        },
+        {
+          "rodada": "2026-12-24-r50",
+          "data": "2026-12-24",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: vale o RF aprovado",
+          "divergencias": [
+            "DIV-505"
+          ],
+          "hash": "7891a712a7958bec",
+          "hash_anterior": "8c47db89eab8c56d",
+          "feedback": "correção mecânica (DEC-054: vale o RF aprovado); DIV-505"
+        },
+        {
+          "rodada": "2026-12-24-r50",
+          "data": "2026-12-24",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: soma de conteúdos já aprovados",
+          "divergencias": [
+            "DIV-505"
+          ],
+          "hash": "75dbf76518011962",
+          "hash_anterior": "13878ae6fc7522c4",
+          "feedback": "correção mecânica (DEC-054: soma de conteúdos já aprovados); DIV-505"
+        },
+        {
+          "rodada": "2026-12-24-r50",
+          "data": "2026-12-24",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: soma de conteúdos já aprovados",
+          "divergencias": [
+            "DIV-505"
+          ],
+          "hash": "782c84741f163c40",
+          "hash_anterior": "d6171d269a68a464",
+          "feedback": "correção mecânica (DEC-054: soma de conteúdos já aprovados); DIV-505"
         }
       ],
       "decisao": "aprovado",
@@ -4688,7 +4744,7 @@
       "data": "2026-12-24",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "d6171d269a68a464"
+      "hash": "782c84741f163c40"
     },
     "CT:RF-BKO-MCPMEM-001": {
       "tipo": "CT",
