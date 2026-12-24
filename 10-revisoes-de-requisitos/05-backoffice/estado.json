@@ -1865,14 +1865,28 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "67589f0a61ca931f"
+        },
+        {
+          "rodada": "2026-12-24-r51",
+          "data": "2026-12-24",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: soma de conteúdos já aprovados",
+          "divergencias": [
+            "DIV-1464"
+          ],
+          "hash": "41084cec38757979",
+          "hash_anterior": "67589f0a61ca931f",
+          "feedback": "correção mecânica (DEC-054: soma de conteúdos já aprovados); DIV-1464"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-24-r50",
+      "rodada": "2026-12-24-r51",
       "data": "2026-12-24",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "e6f552f56ada1cb7"
+      "hash": "41084cec38757979"
     },
     "ADR:ADR-0060": {
       "tipo": "ADR",
@@ -3997,14 +4011,28 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "0877e37b47c6409e"
+        },
+        {
+          "rodada": "2026-12-24-r51",
+          "data": "2026-12-24",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: soma de conteúdos já aprovados",
+          "divergencias": [
+            "DIV-1464"
+          ],
+          "hash": "fd91d4c9c3639b1b",
+          "hash_anterior": "0877e37b47c6409e",
+          "feedback": "correção mecânica (DEC-054: soma de conteúdos já aprovados); DIV-1464"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-24-r50",
+      "rodada": "2026-12-24-r51",
       "data": "2026-12-24",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "5d01784c9dc2cdd6"
+      "hash": "fd91d4c9c3639b1b"
     },
     "CT:RF-BKO-MCPMEM-001": {
       "tipo": "CT",
