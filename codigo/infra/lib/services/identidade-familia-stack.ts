@@ -220,7 +220,17 @@ export class IdentidadeFamiliaStack extends Stack {
       props.readTable.grantReadData(adminQuery);
       pseudonym.grantRead(adminQuery);
       grantManagement(adminQuery, 'query', props.management);
-      managementRoutes(props.management, SLUG, { query: adminQuery });
+
+      // Commands of the operators: the reveal of sensitive data (RF-BKO-VISAO-005), written with its event in one transaction.
+      const adminCommand = fn('AdminCommand', serviceDist(SERVICE, 'command-side', 'admin-command'), 'index.handler', {
+        TABLE_NAME: props.writeTable.tableName,
+        ...pseudonym.variables,
+        ...managementVariables(this, props.management),
+      });
+      props.writeTable.grant(adminCommand, 'dynamodb:GetItem', 'dynamodb:Query', 'dynamodb:PutItem');
+      pseudonym.grantRead(adminCommand);
+      grantManagement(adminCommand, 'command', props.management);
+      managementRoutes(props.management, SLUG, { command: adminCommand, query: adminQuery });
     }
 
     // Token handler of the web-app (PQ-062, DEC-300): refresh token in an HttpOnly cookie under `/api/auth`, so a
