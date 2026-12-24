@@ -26,16 +26,11 @@ START = re.compile(r"^<{7}( |$)")
 END = re.compile(r"^>{7}( |$)")
 
 # Generated files and the tool that owns them. Never resolve these as text:
-# take the base version and regenerate.
+# take the base version and regenerate. The indexes are not here: they are not versioned (DEC-1360, gerar_indices.py).
 GENERATED = [
     ("10-revisoes-de-requisitos/*/estado.json",
      "take the base version, then re-run `revisao_requisitos.py registrar <modulo> <decisoes.json>` for each round the branch registered (no --propagar)"),
-    ("10-revisoes-de-requisitos/*/README.md", "python3 -I 10-revisoes-de-requisitos/_ferramentas/revisao_requisitos.py auditar <modulo>"),
     ("10-revisoes-de-requisitos/*/auditorias/*", "python3 -I 10-revisoes-de-requisitos/_ferramentas/revisao_requisitos.py auditar <modulo>"),
-    ("11-especificacoes/*/README.md", "python3 -I 11-especificacoes/_ferramentas/especificacao.py gerar <modulo>"),
-    ("11-especificacoes/*/_por-componente/*", "python3 -I 11-especificacoes/_ferramentas/especificacao.py gerar <modulo>"),
-    ("06-qualidade/validacoes/*/README.md", "python3 -I 06-qualidade/validacoes/_ferramentas/validacao.py indice <modulo> --matriz"),
-    ("06-qualidade/rastreabilidade/README.md", "python3 -I 06-qualidade/validacoes/_ferramentas/validacao.py indice <modulo> --matriz"),
     ("06-qualidade/auditorias-de-desenvolvimento/*/aderencia-design.json", "node 06-qualidade/auditorias-de-desenvolvimento/_ferramentas/comparar-design.cjs <modulo>"),
     ("06-qualidade/auditorias-de-desenvolvimento/*/capturas.json", "python3 -I 06-qualidade/auditorias-de-desenvolvimento/_ferramentas/auditoria_dev.py importar-capturas <modulo>"),
     ("06-qualidade/auditorias-de-desenvolvimento/*/*.html", "python3 -I 06-qualidade/auditorias-de-desenvolvimento/_ferramentas/auditoria_dev.py auditar <modulo>"),

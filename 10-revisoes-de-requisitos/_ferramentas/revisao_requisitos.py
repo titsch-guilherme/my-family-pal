@@ -911,7 +911,7 @@ def carregar_estado(mod: str) -> dict:
     t = ler(caminho_estado(mod))
     if t:
         return json.loads(t)
-    return {"modulo": mod, "atualizado": None, "itens": {}, "rodadas": [], "auditorias": []}
+    return {"modulo": mod, "itens": {}, "rodadas": [], "auditorias": []}
 
 
 def _ordem_decisao(reg: dict) -> tuple:
@@ -940,7 +940,7 @@ def carregar_estado_global(mod: str) -> dict:
 
 
 def salvar_estado(mod: str, est: dict) -> None:
-    est["atualizado"] = agora()
+    est.pop("atualizado", None)   # a branch from before DEC-1360 may still carry the date
     escrever(caminho_estado(mod), json.dumps(est, ensure_ascii=False, indent=2) + "\n")
 
 
@@ -2358,17 +2358,15 @@ def pagina_consolidada(inv: dict, aud: dict, est: dict, nav_html: list[str], con
 
 def atualizar_readme_modulo(mod: str, inv: dict, est: dict, aud: dict | None = None) -> None:
     p = f"{PASTA_REV}/{mod}/README.md"
-    atual = ler(p)
     cab = (f"---\nid: REV-{inv['sigla']}\nstatus: ativo\nderiva_de: [{PASTA_RF}/{mod}, {PASTA_REV}/README.md]\n"
-           f"afeta: [{PASTA_RF}/{mod}, 05-design, {ADR_DIR}]\natualizado: {hoje()}\n---\n\n"
+           f"afeta: [{PASTA_RF}/{mod}, 05-design, {ADR_DIR}]\n---\n\n"
            f"# Revisões — {inv['titulo']} (`{mod}`)\n\n"
            f"Registro das auditorias de prontidão e das rodadas de revisão holística do módulo "
            f"[`{PASTA_RF}/{mod}`](../../{PASTA_RF}/{mod}/README.md). Processo e comandos: [`../README.md`](../README.md).\n\n"
            f"- `estado.json`: última decisão de cada item (RF, pergunta, ADR, componente, tela, fluxo), com o histórico e o hash do conteúdo revisado.\n"
            f"- `auditorias/`: um HTML e um JSON por data (o JSON alimenta a evolução).\n"
            f"- `revisoes/AAAA-MM-DD-rNN/`: `revisao.html` gerado para a rodada, `decisoes.json` exportado da página e `resumo.md`.\n\n")
-    ini, fim = "<!-- gerado:inicio -->", "<!-- gerado:fim -->"
-    linhas = [ini, "", f"_Seção gerada por `revisao_requisitos.py` em {agora()}. Não edite à mão._", ""]
+    linhas = ["_Gerado por `revisao_requisitos.py indice`, fora do git (DEC-1360). Não edite à mão._", ""]
     if aud:
         linhas += [f"## Prontidão atual ({aud['data']})", "",
                    f"**{aud['prontos']} de {aud['total_rf']} RFs prontos para desenvolvimento ({aud['percentual']}%)**; "
@@ -2393,14 +2391,7 @@ def atualizar_readme_modulo(mod: str, inv: dict, est: dict, aud: dict | None = N
             linhas.append(f"| [{r['rodada']}](revisoes/{r['rodada']}/) | {r.get('gerada_em', '')[:10]} | {(r.get('registrada_em') or '—')[:10]} | {r.get('revisor') or '—'} | "
                           f"{r.get('aprovados', '—')} | {r.get('rejeitados', '—')} | {r.get('pendentes', '—')} |")
         linhas.append("")
-    linhas.append(fim)
-    bloco = "\n".join(linhas)
-    if ini in atual and fim in atual:
-        novo = atual[: atual.index(ini)] + bloco + atual[atual.index(fim) + len(fim):]
-        novo = re.sub(r"^atualizado: .*$", f"atualizado: {hoje()}", novo, count=1, flags=re.M)
-    else:
-        novo = cab + bloco + "\n"
-    escrever(p, novo)
+    escrever(p, cab + "\n".join(linhas))
 
 
 # ---------------------------------------------------------------- comandos
@@ -2921,6 +2912,15 @@ def cmd_recarimbar(a) -> None:
     atualizar_readme_modulo(mod, inv, est2, aud2)
 
 
+def cmd_indice(a) -> None:
+    """Gera o README de cada módulo (prontidão, auditorias e rodadas), que fica fora do git (DEC-1360)."""
+    mods = [m for m in listar_dirs(PASTA_REV) if existe(caminho_estado(m))] if a.modulo == "todos" else [a.modulo]
+    for m in mods:
+        mod, inv, est, aud = preparar(m)
+        atualizar_readme_modulo(mod, inv, est, aud)
+        print(f"{PASTA_REV}/{mod}/README.md")
+
+
 def cmd_consolidar(a) -> None:
     mod, inv, est, aud = preparar(a.modulo)
     saida = a.saida or f"{PASTA_REV}/{mod}/consolidado/revisao-consolidada.html"
@@ -2986,6 +2986,9 @@ def main() -> None:
     s.add_argument("modulo")
     s.add_argument("--saida", default="", help="arquivo HTML (padrão: 10-revisoes-de-requisitos/<modulo>/consolidado/revisao-consolidada.html)")
     s.set_defaults(f=cmd_consolidar)
+    s = sub.add_parser("indice", help="gera o README de cada módulo (fora do git)")
+    s.add_argument("modulo", nargs="?", default="todos")
+    s.set_defaults(f=cmd_indice)
     s = sub.add_parser("coletar", help="imprime o inventário e a auditoria em JSON")
     s.add_argument("modulo")
     s.set_defaults(f=cmd_coletar)
