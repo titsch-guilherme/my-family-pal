@@ -6,6 +6,7 @@ import com.myfamilypal.feature.menu.domain.MenuGateway
 import com.myfamilypal.feature.menu.domain.ShoppingChange
 import com.myfamilypal.feature.menu.domain.ShoppingItem
 import com.myfamilypal.feature.menu.domain.ShoppingList
+import kotlinx.coroutines.CompletableDeferred
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
@@ -66,6 +67,71 @@ class RfAliCompras004Test : MenuScreenTest() {
         s.submit("Item")
         assertEquals("Parmesão 200 g", s.toBuy()[0])
         assertEquals(listOf<Pair<String, ShoppingChange>>("parmesao" to ShoppingChange.Text("Parmesão 200 g")), sent.changed)
+    }
+
+    /** The service holds the answer of the first item added until [answer] is complete; a failure refuses it. */
+    private fun slowToAdd(answer: CompletableDeferred<MfpError?>) = MenuWorld { real ->
+        val recorded = Recorded(real).also { sent = it }
+        object : MenuGateway by recorded {
+            override suspend fun addShoppingItems(familyId: String, texts: List<String>) =
+                answer.await()?.let { MfpResult.Failure(it) } ?: recorded.addShoppingItems(familyId, texts)
+        }
+    }
+
+    private fun MenuScreens.addAndOpen(name: String) {
+        shopping()
+        click("Adicionar item")
+        type("Novo item", name)
+        submit("Novo item")
+        click(name)
+        assertTrue(hasLabel("Item"))
+    }
+
+    @Test
+    fun `(RF-ALI-COMPRAS-004) C03 Editar um item recém-adicionado, antes de o serviço responder - o campo abre e guarda o que foi escrito`() {
+        val answer = CompletableDeferred<MfpError?>()
+        val s = screens(slowToAdd(answer))
+        s.addAndOpen("Leite")
+        s.type("Item", "Leite integral")
+        answer.complete(null)
+        s.idle()
+        assertEquals("Leite", s.world.state.shopping.toBuy.last().name)
+        assertTrue(s.hasLabel("Item"))
+        s.exists("Leite integral")
+        s.submit("Item")
+        val saved = s.world.state.shopping.toBuy.last()
+        assertEquals("Leite integral", saved.name)
+        assertEquals("Leite integral", s.toBuy().last())
+        assertEquals(listOf<Pair<String, ShoppingChange>>(saved.itemId to ShoppingChange.Text("Leite integral")), sent.changed)
+    }
+
+    @Test
+    fun `(RF-ALI-COMPRAS-004) C03 Salvar a edição antes de o serviço responder - o texto novo vai com o id do serviço`() {
+        val answer = CompletableDeferred<MfpError?>()
+        val s = screens(slowToAdd(answer))
+        s.addAndOpen("Leite")
+        s.type("Item", "Leite integral")
+        s.submit("Item")
+        assertEquals("Leite integral", s.toBuy().last())
+        answer.complete(null)
+        s.idle()
+        val saved = s.world.state.shopping.toBuy.last()
+        assertEquals("Leite integral", saved.name)
+        assertEquals(listOf<Pair<String, ShoppingChange>>(saved.itemId to ShoppingChange.Text("Leite integral")), sent.changed)
+    }
+
+    @Test
+    fun `(RF-ALI-COMPRAS-004) C03 O item novo recusado enquanto é editado some, e só a recusa dele é explicada`() {
+        val answer = CompletableDeferred<MfpError?>()
+        val s = screens(slowToAdd(answer))
+        s.addAndOpen("Leite")
+        s.type("Item", "Leite integral")
+        answer.complete(MfpError.Validation(code = "shopping-list-full"))
+        s.idle()
+        assertFalse(s.hasLabel("Item"))
+        assertFalse(s.toBuy().any { it.startsWith("Leite integral") })
+        s.exists("A lista chegou a 300 itens.", substring = true)
+        assertEquals(emptyList(), sent.changed)
     }
 
     @Test

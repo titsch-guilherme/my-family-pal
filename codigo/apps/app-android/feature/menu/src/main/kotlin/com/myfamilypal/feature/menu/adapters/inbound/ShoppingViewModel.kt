@@ -124,9 +124,15 @@ class ShoppingViewModel @Inject constructor(private val useCases: ShoppingUseCas
 
     /**
      * Shows the change and sends it after the ones before it. It is not cancelled when the screen closes: what the person
-     * saw checked is checked.
+     * saw checked is checked. A change to an item ([itemId]) that was added here and refused has nothing to change: it is
+     * dropped, as the refusal already said why the item left.
      */
-    private fun <T> change(apply: (ShoppingList) -> ShoppingList, send: suspend (familyId: String) -> MfpResult<T>, onDone: (T) -> Unit = {}) {
+    private fun <T> change(
+        apply: (ShoppingList) -> ShoppingList,
+        send: suspend (familyId: String) -> MfpResult<T>,
+        itemId: String? = null,
+        onDone: (T) -> Unit = {},
+    ) {
         val current = answered ?: return
         reading?.cancel()
         pending += apply
@@ -134,6 +140,11 @@ class ShoppingViewModel @Inject constructor(private val useCases: ShoppingUseCas
         viewModelScope.launch(start = CoroutineStart.UNDISPATCHED) {
             withContext(NonCancellable) {
                 queue.withLock {
+                    if (itemId != null && idOf(itemId).startsWith(LOCAL_ID)) {
+                        pending.remove(apply)
+                        show(answered ?: current)
+                        return@withLock
+                    }
                     val answer = send(current.familyId)
                     pending.remove(apply)
                     val before = answered ?: current
@@ -151,8 +162,8 @@ class ShoppingViewModel @Inject constructor(private val useCases: ShoppingUseCas
     /** The id of the service for an item added here, or [itemId] itself. */
     fun idOf(itemId: String): String = ids[itemId] ?: itemId
 
-    /** Added here and not answered yet: its text cannot be edited until the service has it. */
-    fun isLocal(itemId: String) = itemId.startsWith(LOCAL_ID)
+    /** What names a row on screen: the same before and after the service's id arrives, so an item opened right after it was added stays open. */
+    fun keyOf(itemId: String): String = ids.entries.firstOrNull { it.value == itemId }?.key ?: itemId
 
     /** False, with the reason on screen, when no other item fits (RN-ALI-COMPRAS-016). */
     fun canAdd(): Boolean {
@@ -167,18 +178,18 @@ class ShoppingViewModel @Inject constructor(private val useCases: ShoppingUseCas
         change({ it.withAdded(listOf(ShoppingItem.Written(itemId, text))) }, { useCases.add(it, text) }) { created -> created.firstOrNull()?.let { ids[itemId] = it } }
     }
 
-    fun edit(itemId: String, text: String) = change({ it.withText(itemId, text) }, { useCases.change(it, idOf(itemId), ShoppingChange.Text(text)) })
+    fun edit(itemId: String, text: String) = change({ it.withText(itemId, text) }, { useCases.change(it, idOf(itemId), ShoppingChange.Text(text)) }, itemId)
 
     fun check(itemId: String, checked: Boolean) {
         val at = useCases.now()
-        change({ it.withChecked(itemId, checked, at) }, { useCases.check(it, idOf(itemId), checked) })
+        change({ it.withChecked(itemId, checked, at) }, { useCases.check(it, idOf(itemId), checked) }, itemId)
     }
 
     fun move(itemId: String, beforeItemId: String?) =
-        change({ it.withMoved(itemId, beforeItemId) }, { useCases.change(it, idOf(itemId), ShoppingChange.Place(beforeItemId?.let(::idOf))) })
+        change({ it.withMoved(itemId, beforeItemId) }, { useCases.change(it, idOf(itemId), ShoppingChange.Place(beforeItemId?.let(::idOf))) }, itemId)
 
     fun remove(item: ShoppingItem) =
-        change({ it.without(item.itemId) }, { useCases.remove(it, idOf(item.itemId)) }) { _notices.trySend(ShoppingNotice.Removed(item.name, listOf(idOf(item.itemId)))) }
+        change({ it.without(item.itemId) }, { useCases.remove(it, idOf(item.itemId)) }, item.itemId) { _notices.trySend(ShoppingNotice.Removed(item.name, listOf(idOf(item.itemId)))) }
 
     fun clear() = change({ it.copy(checked = emptyList()) }, { useCases.clear(it) }) { cleared -> if (cleared.isNotEmpty()) _notices.trySend(ShoppingNotice.Cleared(cleared)) }
 

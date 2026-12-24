@@ -144,7 +144,9 @@ private fun ShoppingContent(s: ShoppingViewModel.State, online: Boolean, vm: Sho
     var moving by rememberSaveable { mutableStateOf<String?>(null) }
     var showChecked by rememberSaveable { mutableStateOf(false) }
     val list = s.list
-    val drag = rememberListDrag(list.toBuy.map { it.itemId }, vm::move)
+    // The rows are known by their key, which does not change when the service's id arrives.
+    fun itemId(key: String) = list.toBuy.firstOrNull { vm.keyOf(it.itemId) == key }?.itemId
+    val drag = rememberListDrag(list.toBuy.map { vm.keyOf(it.itemId) }) { key, before -> itemId(key)?.let { vm.move(it, before?.let(::itemId)) } }
 
     if (!online) MfpBanner(stringResource(R.string.shopping_offline, dataTime(LocalContext.current, s.savedAt)), tone = MfpTone.Warning, icon = MenuIcons.Warning)
     if (list.isEmpty && !(adding && online)) {
@@ -167,21 +169,22 @@ private fun ShoppingContent(s: ShoppingViewModel.State, online: Boolean, vm: Sho
         val toBuyLabel = stringResource(R.string.shopping_to_buy)
         Column(Modifier.fillMaxWidth().semantics { contentDescription = toBuyLabel }) {
             list.toBuy.forEach { item ->
-                key(item.itemId) {
+                val row = vm.keyOf(item.itemId)
+                key(row) {
                     ItemRow(
                         item,
                         enabled = online,
                         onCheck = { focus.clearFocus(); vm.check(item.itemId, it) },
-                        modifier = Modifier.dragRow(drag, item.itemId),
-                        lifted = drag.isLifted(item.itemId),
-                        grip = if (online) ({ GripButton(item, Modifier.dragGrip(drag, item.itemId)) { focus.clearFocus(); moving = item.itemId } }) else null,
-                        onEdit = { if (!vm.isLocal(item.itemId)) editing = item.itemId },
-                        field = if (editing == item.itemId && online) ({
+                        modifier = Modifier.dragRow(drag, row),
+                        lifted = drag.isLifted(row),
+                        grip = if (online) ({ GripButton(item, Modifier.dragGrip(drag, row)) { focus.clearFocus(); moving = row } }) else null,
+                        onEdit = { editing = row },
+                        field = if (editing == row && online) ({
                             ItemField(
                                 label = stringResource(R.string.shopping_item),
                                 initial = item.name,
                                 onSave = { text, _ ->
-                                    if (editing == item.itemId) editing = null
+                                    if (editing == row) editing = null
                                     if (text.isNotEmpty() && text != item.name) vm.edit(item.itemId, text)
                                 },
                                 onRemove = { editing = null; vm.remove(item) },
@@ -213,9 +216,8 @@ private fun ShoppingContent(s: ShoppingViewModel.State, online: Boolean, vm: Sho
         }
     }
 
-    moving?.let { id ->
-        // An item added here may have got the service's id while its move actions were open.
-        val at = list.toBuy.indexOfFirst { it.itemId == id || it.itemId == vm.idOf(id) }
+    moving?.let { row ->
+        val at = list.toBuy.indexOfFirst { vm.keyOf(it.itemId) == row }
         if (at < 0) moving = null else MoveSheet(list, at, onClose = { moving = null }) { before -> moving = null; vm.move(list.toBuy[at].itemId, before) }
     }
 }
