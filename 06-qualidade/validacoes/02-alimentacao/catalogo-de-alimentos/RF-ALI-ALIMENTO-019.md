@@ -82,7 +82,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 |---|---|---|---|---|---|
 | E1 | 2026-12-23 | `833e08b9` | Local (Vitest) | passou | branch `claude/project-thread-l8lig3` (PR do serviço e do contrato); command-side e query-side do `servico-alimentacao` |
 | E2 | 2026-12-23 | `7fdb5751` | Local (Vitest) | passou | branch `claude/project-thread-l8lig3` (PR do web); módulos `foods` e `menu` do web-app |
-| E3 | 2026-12-23 | `d7f3a107` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#465, depois de trazer a main; módulos `foods` e `menu` do web-app e capturas do web refeitas |
+| E3 | 2026-12-23 | `ee503107` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#465, depois de trazer a main; módulos `foods` e `menu` do web-app e capturas do web refeitas |
 
 ## 3. RNF verificados junto
 
