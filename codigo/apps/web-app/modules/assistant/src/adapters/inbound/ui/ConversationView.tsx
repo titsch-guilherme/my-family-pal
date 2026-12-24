@@ -13,6 +13,7 @@ import { cardText, count, noticeText, pathOf, statusText } from './labels.ts';
 import { ProposalView } from './ProposalView.tsx';
 import { t } from './texts.ts';
 import { useLoadUnit } from './use-coach.ts';
+import { ViewCardView } from './ViewCardView.tsx';
 
 const MICROPHONE = 'M12 3a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3zM5 11a7 7 0 0 0 14 0M12 18v3';
 const DOMAIN_ICON: Readonly<Record<ResultCardPart['domain'], string>> = {
@@ -256,6 +257,10 @@ function AssistantMessage({ message, conversation: { deciding, notUndone }, onCh
       case 'notice':
         close();
         blocks.push(<Notice key={`notice-${index}`} part={part} onRetry={retryOf(part)} />);
+        break;
+      case 'view_card':
+        close();
+        blocks.push(<ViewCardView key={`view-${index}`} part={part} />);
         break;
       case 'proposal': {
         close();

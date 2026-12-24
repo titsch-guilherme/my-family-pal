@@ -38,6 +38,7 @@ import '@mfp/ui/styles.css';
 | `ChatFeedback({ rating, labels, reasons, disabled?, onRate, onDetail })` | `mfp-chat-feedback`; "Ajudou" e "Não ajudou", com o painel de motivos e a opção, desmarcada, de enviar a conversa |
 | `ProposalCard({ header, title, subtitle?, target?, items, total?, notice?, noticeEmphasis?, resolved?, actions })` | `mfp-proposal-card`; mostra tudo o que será salvo, com os textos da proposta, nunca do modelo |
 | `WorkoutCoach({ variant, label, workout, progress, target?, leaveLabel, onLeave, steps?, exercise?, status?, values?, timer?, warning?, primary?, secondary?, more? })`, `WorkoutCoachCollapsed`, `WorkoutCoachStrip` | `mfp-workout-coach`; o treino em andamento dentro do assistente: painel, uma linha com o teclado aberto e a faixa de quem está fora do modo. Segurar "+" ou "−" repete |
+| `ViewCard({ kind, header, title, subtitle?, badge?, target?, empty?, energy?, macros?, stats?, rows?, tags?, steps?, trend?, actions? })` | `mfp-view-card`; dados de uma consulta, com os números do serviço, nunca do modelo |
 | `ModuleScene({ scene, still? })` | `mfp-module-scene`; cena decorativa de um módulo (`welcome`, `family`, `nutrition`, `health`, `tasks-calendar`, `assistant`) |
 | `useModal(open, onClose, dismissible)` | foco preso, Esc e volta do foco para uma tela cheia por cima do app; devolve a `ref` do contêiner |
 | `Composer({ value, onChange, onSend, responding?, onStop?, labels, context?, overLimit?, … })` | `mfp-composer`; Enter envia, Shift+Enter quebra linha; "Enviar" vira "Parar" durante a resposta |
