@@ -7,7 +7,7 @@ rf: RF-ALI-MACRO-003
 componente: app-ios
 deriva_de: [01-requisitos-funcionais/02-alimentacao/capacidades/macros-por-membro/historias-de-usuario, 10-revisoes-de-requisitos/02-alimentacao]
 afeta: [app-ios]
-base: 23667dac0dfb187f
+base: e61f2bdd7536c6e4
 atualizado: 2026-12-24
 ---
 
@@ -204,7 +204,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Cenário | `Ver a própria meta` | `1845babafed89aaa` |
 | RN | `RN-ALI-MACRO-003` | `99e072aa8f789c9b` |
 | RN | `RN-ALI-MACRO-005` | `78df2c0c0643e034` |
-| Contrato | `codigo/contratos/nutrition/queries/GetMemberMacroTargets.v1.json` | `05ea85b3ae71f519` |
+| Contrato | `codigo/contratos/nutrition/queries/GetMemberMacroTargets.v1.json` | `77fecef80bfbe2ce` |
 | Tela | `alimentacao/MetaNutricional` | `8159be00175bf881` |
 | Componente | `ActionDock` | `d67f7589857e9fd0` |
 | Componente | `Avatar` | `6401c9f0d21fa338` |
@@ -250,3 +250,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-24 | base alterada | Contrato `codigo/contratos/nutrition/queries/GetMemberMacroTargets.v1.json` (784dd1e8→886bd570) |
 | 2026-12-24 | base alterada | Contrato `codigo/contratos/nutrition/queries/GetMemberMacroTargets.v1.json` (886bd570→05ea85b3) |
 | 2026-12-24 | base alterada | Tela `alimentacao/MetaNutricional` (f803fac3→8159be00) |
+| 2026-12-24 | base alterada | Contrato `codigo/contratos/nutrition/queries/GetMemberMacroTargets.v1.json` (05ea85b3→77fecef8) |

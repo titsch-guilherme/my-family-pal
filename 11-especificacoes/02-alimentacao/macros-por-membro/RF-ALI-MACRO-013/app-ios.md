@@ -7,7 +7,7 @@ rf: RF-ALI-MACRO-013
 componente: app-ios
 deriva_de: [01-requisitos-funcionais/02-alimentacao/capacidades/macros-por-membro/historias-de-usuario, 10-revisoes-de-requisitos/02-alimentacao]
 afeta: [app-ios]
-base: b27ce7f643afe6a5
+base: b918d058486f94d6
 atualizado: 2026-12-24
 ---
 
@@ -210,7 +210,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Contrato | `codigo/contratos/nutrition/commands/SetDailyFood.v1.json` | `733470abd7f8741e` |
 | Contrato | `codigo/contratos/nutrition/commands/UpdateMenuMeal.v1.json` | `ea8f890840e3caf9` |
 | Contrato | `codigo/contratos/nutrition/events/DailyFoodSet.v1.json` | `9bd5580a0b257c24` |
-| Contrato | `codigo/contratos/nutrition/queries/GetMemberMacroTargets.v1.json` | `05ea85b3ae71f519` |
+| Contrato | `codigo/contratos/nutrition/queries/GetMemberMacroTargets.v1.json` | `77fecef80bfbe2ce` |
 | Tela | `alimentacao/MetaNutricional` | `8159be00175bf881` |
 | Componente | `ActionDock` | `d67f7589857e9fd0` |
 | Componente | `Avatar` | `6401c9f0d21fa338` |
@@ -242,3 +242,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-24 | criada | gerada a partir do RF aprovado |
 | 2026-12-24 | base alterada | Contrato `codigo/contratos/nutrition/commands/ApproveWeeklyMenu.v1.json` (novo); Contrato `codigo/contratos/nutrition/commands/GenerateWeeklyMenu.v1.json` (novo); Contrato `codigo/contratos/nutrition/commands/SetDailyFood.v1.json` (novo); Contrato `codigo/contratos/nutrition/commands/UpdateMenuMeal.v1.json` (novo); Contrato `codigo/contratos/nutrition/events/DailyFoodSet.v1.json` (novo); Contrato `codigo/contratos/nutrition/queries/GetMemberMacroTargets.v1.json` (novo) |
 | 2026-12-24 | base alterada | Tela `alimentacao/MetaNutricional` (f803fac3→8159be00) |
+| 2026-12-24 | base alterada | Contrato `codigo/contratos/nutrition/queries/GetMemberMacroTargets.v1.json` (05ea85b3→77fecef8) |

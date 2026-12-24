@@ -70,6 +70,14 @@
         "includeHistory": {
           "type": "boolean"
         },
+        "locale": {
+          "type": "string",
+          "enum": [
+            "pt-BR",
+            "en-US"
+          ],
+          "description": "Idioma do nome dos alimentos do dia a dia que vêm do catálogo base (DEC-347): pt-BR traz o nome traduzido; en-US ou ausente, o nome do USDA. Os alimentos da família têm um nome só."
+        },
         "minVersion": {
           "type": "integer",
           "minimum": 1,

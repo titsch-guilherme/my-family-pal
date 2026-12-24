@@ -1,13 +1,13 @@
 ---
 id: ESP-RF-ALI-ALIMENTO-018-servico-alimentacao
-status: implementada   # a fazer | em implementação | implementada | a atualizar | obsoleta
+status: a atualizar   # a fazer | em implementação | implementada | a atualizar | obsoleta
 prontidao: pronta   # gerado
 responsavel: Fazer os itens da alimentação da lista
 rf: RF-ALI-ALIMENTO-018
 componente: servico-alimentacao
 deriva_de: [01-requisitos-funcionais/02-alimentacao/capacidades/catalogo-de-alimentos/historias-de-usuario, 10-revisoes-de-requisitos/02-alimentacao]
 afeta: [servico-alimentacao]
-base: fb46bbb2a70868c7
+base: dd2a92caf392c17d
 atualizado: 2026-12-24
 ---
 
@@ -87,9 +87,9 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Cenário | `Ingrediente editado` | `63c752f39d9ba3b9` |
 | Cenário | `Sem ingredientes` | `6925697bb003083c` |
 | Cenário | `Valores pelos ingredientes` | `ac0ddd29534622ff` |
-| Contrato | `codigo/contratos/nutrition/commands/CreateCompositeFood.v1.json` | `aedf88d3bc9c637f` |
-| Contrato | `codigo/contratos/nutrition/commands/UpdateCompositeFood.v1.json` | `e9ad28847644f947` |
-| Contrato | `codigo/contratos/nutrition/queries/GetFood.v1.json` | `2a65da7501bfdfc5` |
+| Contrato | `codigo/contratos/nutrition/commands/CreateCompositeFood.v1.json` | `cd133b7c911542c1` |
+| Contrato | `codigo/contratos/nutrition/commands/UpdateCompositeFood.v1.json` | `28d1b8e2909c87c3` |
+| Contrato | `codigo/contratos/nutrition/queries/GetFood.v1.json` | `73d0541bfa63d56f` |
 <!-- gerado:fim -->
 
 ## Notas de implementação
@@ -107,3 +107,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-24 | status a fazer → em implementação | Fazer os itens da alimentação da lista |
 | 2026-12-24 | base alterada; status em implementação → a atualizar | Contrato `codigo/contratos/nutrition/queries/GetFood.v1.json` (03cf7f9e→2a65da75) |
 | 2026-12-24 | status a atualizar → implementada |  |
+| 2026-12-24 | base alterada; status implementada → a atualizar | Contrato `codigo/contratos/nutrition/commands/CreateCompositeFood.v1.json` (aedf88d3→cd133b7c); Contrato `codigo/contratos/nutrition/commands/UpdateCompositeFood.v1.json` (e9ad2884→28d1b8e2); Contrato `codigo/contratos/nutrition/queries/GetFood.v1.json` (2a65da75→73d0541b) |

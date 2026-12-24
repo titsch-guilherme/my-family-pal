@@ -1,13 +1,13 @@
 ---
 id: ESP-RF-ALI-MACRO-013-servico-alimentacao
-status: implementada   # a fazer | em implementação | implementada | a atualizar | obsoleta
+status: a atualizar   # a fazer | em implementação | implementada | a atualizar | obsoleta
 prontidao: pronta   # gerado
 responsavel: 
 rf: RF-ALI-MACRO-013
 componente: servico-alimentacao
 deriva_de: [01-requisitos-funcionais/02-alimentacao/capacidades/macros-por-membro/historias-de-usuario, 10-revisoes-de-requisitos/02-alimentacao]
 afeta: [servico-alimentacao]
-base: 4eb862229e77a24c
+base: 2aa537788e3bc728
 atualizado: 2026-12-24
 ---
 
@@ -96,7 +96,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Contrato | `codigo/contratos/nutrition/commands/SetDailyFood.v1.json` | `733470abd7f8741e` |
 | Contrato | `codigo/contratos/nutrition/commands/UpdateMenuMeal.v1.json` | `ea8f890840e3caf9` |
 | Contrato | `codigo/contratos/nutrition/events/DailyFoodSet.v1.json` | `9bd5580a0b257c24` |
-| Contrato | `codigo/contratos/nutrition/queries/GetMemberMacroTargets.v1.json` | `05ea85b3ae71f519` |
+| Contrato | `codigo/contratos/nutrition/queries/GetMemberMacroTargets.v1.json` | `77fecef80bfbe2ce` |
 <!-- gerado:fim -->
 
 ## Notas de implementação
@@ -113,3 +113,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-24 | status a fazer → implementada |  |
 | 2026-12-24 | base alterada; status implementada → a atualizar | Contrato `codigo/contratos/nutrition/commands/ApproveWeeklyMenu.v1.json` (novo); Contrato `codigo/contratos/nutrition/commands/GenerateWeeklyMenu.v1.json` (novo); Contrato `codigo/contratos/nutrition/commands/SetDailyFood.v1.json` (novo); Contrato `codigo/contratos/nutrition/commands/UpdateMenuMeal.v1.json` (novo); Contrato `codigo/contratos/nutrition/events/DailyFoodSet.v1.json` (novo); Contrato `codigo/contratos/nutrition/queries/GetMemberMacroTargets.v1.json` (novo) |
 | 2026-12-24 | status a atualizar → implementada |  |
+| 2026-12-24 | base alterada; status implementada → a atualizar | Contrato `codigo/contratos/nutrition/queries/GetMemberMacroTargets.v1.json` (05ea85b3→77fecef8) |

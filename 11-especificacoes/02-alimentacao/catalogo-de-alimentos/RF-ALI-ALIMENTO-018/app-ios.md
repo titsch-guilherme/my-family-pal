@@ -7,7 +7,7 @@ rf: RF-ALI-ALIMENTO-018
 componente: app-ios
 deriva_de: [01-requisitos-funcionais/02-alimentacao/capacidades/catalogo-de-alimentos/historias-de-usuario, 10-revisoes-de-requisitos/02-alimentacao]
 afeta: [app-ios]
-base: f5bb520d3f4624f5
+base: 7b5feaf2fe7395a1
 atualizado: 2026-12-24
 ---
 
@@ -216,9 +216,9 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Cenário | `Ingrediente editado` | `63c752f39d9ba3b9` |
 | Cenário | `Sem ingredientes` | `6925697bb003083c` |
 | Cenário | `Valores pelos ingredientes` | `ac0ddd29534622ff` |
-| Contrato | `codigo/contratos/nutrition/commands/CreateCompositeFood.v1.json` | `aedf88d3bc9c637f` |
-| Contrato | `codigo/contratos/nutrition/commands/UpdateCompositeFood.v1.json` | `e9ad28847644f947` |
-| Contrato | `codigo/contratos/nutrition/queries/GetFood.v1.json` | `2a65da7501bfdfc5` |
+| Contrato | `codigo/contratos/nutrition/commands/CreateCompositeFood.v1.json` | `cd133b7c911542c1` |
+| Contrato | `codigo/contratos/nutrition/commands/UpdateCompositeFood.v1.json` | `28d1b8e2909c87c3` |
+| Contrato | `codigo/contratos/nutrition/queries/GetFood.v1.json` | `73d0541bfa63d56f` |
 | Tela | `alimentacao/Alimentos` | `cab9c0f0cf3031b3` |
 | Componente | `ActionDock` | `d67f7589857e9fd0` |
 | Componente | `Badge` | `ee6d5a9ea892e214` |
@@ -257,3 +257,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-24 | base alterada | Contrato `codigo/contratos/nutrition/commands/CreateCompositeFood.v1.json` (novo); Contrato `codigo/contratos/nutrition/commands/UpdateCompositeFood.v1.json` (novo); Contrato `codigo/contratos/nutrition/queries/GetFood.v1.json` (novo) |
 | 2026-12-24 | base alterada | Contrato `codigo/contratos/nutrition/queries/GetFood.v1.json` (03cf7f9e→2a65da75) |
 | 2026-12-24 | base alterada | Tela `alimentacao/Alimentos` (91b890bb→cab9c0f0) |
+| 2026-12-24 | base alterada | Contrato `codigo/contratos/nutrition/commands/CreateCompositeFood.v1.json` (aedf88d3→cd133b7c); Contrato `codigo/contratos/nutrition/commands/UpdateCompositeFood.v1.json` (e9ad2884→28d1b8e2); Contrato `codigo/contratos/nutrition/queries/GetFood.v1.json` (2a65da75→73d0541b) |

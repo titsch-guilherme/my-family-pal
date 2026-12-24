@@ -50,7 +50,7 @@ describe('locale nos comandos que gravam o nome do alimento (DEC-347)', () => {
   it('[RF-ALI-MACRO-013] a meta com os alimentos do dia a dia leva o idioma da interface', async () => {
     document.documentElement.lang = 'pt-BR';
     const { sent, gateway } = capture();
-    await gateway.getMemberMacroTargets('F1', 'M1').catch(() => undefined);
+    await gateway.getMemberMacroTargets('F1', 'M1', false).catch(() => undefined);
     expect(JSON.stringify(sent.find((r) => r.path.includes('GetMemberMacroTargets')))).toContain('pt-BR');
   });
 });
