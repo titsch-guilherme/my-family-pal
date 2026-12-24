@@ -1,6 +1,6 @@
 ---
 id: ESP-RF-BKO-MCP-002-mcp-backoffice
-status: a atualizar   # a fazer | em implementação | implementada | a atualizar | obsoleta
+status: em implementação   # a fazer | em implementação | implementada | a atualizar | obsoleta
 prontidao: pronta   # gerado
 responsavel: 
 rf: RF-BKO-MCP-002
@@ -102,3 +102,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-24 | criada | gerada a partir do RF aprovado |
 | 2026-12-24 | status a fazer → em implementação |  |
 | 2026-12-24 | base alterada; status em implementação → a atualizar | RN `RN-BKO-MCP-002` (5f7fd473→b6a958c3) |
+| 2026-12-24 | status a atualizar → em implementação |  |

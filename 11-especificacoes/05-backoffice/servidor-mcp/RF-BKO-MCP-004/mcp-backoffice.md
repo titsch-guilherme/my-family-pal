@@ -1,6 +1,6 @@
 ---
 id: ESP-RF-BKO-MCP-004-mcp-backoffice
-status: a atualizar   # a fazer | em implementação | implementada | a atualizar | obsoleta
+status: em implementação   # a fazer | em implementação | implementada | a atualizar | obsoleta
 prontidao: pronta   # gerado
 responsavel: 
 rf: RF-BKO-MCP-004
@@ -106,3 +106,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-24 | criada | gerada a partir do RF aprovado |
 | 2026-12-24 | status a fazer → em implementação |  |
 | 2026-12-24 | base alterada; status em implementação → a atualizar | Cenário `Aprovação recusada, vencida ou de outra pessoa` (novo); Cenário `Irreversível pede a pessoa` (5c727285→c3d9ad60); RN `RN-BKO-MCP-004` (53f1cdc8→2107245e) |
+| 2026-12-24 | status a atualizar → em implementação |  |
