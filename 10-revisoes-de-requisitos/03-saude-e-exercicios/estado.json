@@ -4170,11 +4170,11 @@
           "classe": "mecanica",
           "regra": "DEC-054: só destinos em textos já aprovados",
           "divergencias": [
-            "DIV-1535"
+            "DIV-1536"
           ],
           "hash": "275dcee7cde72823",
           "hash_anterior": "9b87f8be3ccb802d",
-          "feedback": "correção mecânica (DEC-054: só destinos em textos já aprovados); DIV-1535"
+          "feedback": "correção mecânica (DEC-054: só destinos em textos já aprovados); DIV-1536"
         },
         {
           "rodada": "2026-12-24-r35",

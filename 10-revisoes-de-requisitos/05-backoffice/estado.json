@@ -4027,12 +4027,12 @@
           "classe": "mecanica",
           "regra": "DEC-054: soma de conteúdos já aprovados",
           "divergencias": [
-            "DIV-1535",
+            "DIV-1536",
             "DIV-1185"
           ],
           "hash": "67a9b2050ad73be7",
           "hash_anterior": "ec6f8a0cb61075f7",
-          "feedback": "correção mecânica (DEC-054: soma de conteúdos já aprovados); DIV-1535, DIV-1185"
+          "feedback": "correção mecânica (DEC-054: soma de conteúdos já aprovados); DIV-1536, DIV-1185"
         },
         {
           "rodada": "2026-12-24-r40",

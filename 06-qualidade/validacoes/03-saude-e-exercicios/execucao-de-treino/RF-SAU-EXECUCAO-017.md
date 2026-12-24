@@ -111,4 +111,4 @@ Cenários removidos da história. A linha sai da tabela 1 e fica aqui com a últ
 
 ## 6. Desvios e observações
 
-Android e iOS ainda não têm o resumo do treino já salvo (`DIV-1535`): os critérios deles entram com o PR de cada app.
+Android e iOS ainda não têm o resumo do treino já salvo (`DIV-1536`): os critérios deles entram com o PR de cada app.
