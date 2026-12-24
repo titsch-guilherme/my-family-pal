@@ -10,7 +10,7 @@ import { join } from 'node:path';
 import { afterAll, describe, expect, it } from 'vitest';
 import { WILDCARD_RESOURCE_ACTIONS } from '../lib/nag.ts';
 
-type Statement = { Effect: string; Action: string | string[]; Resource: unknown };
+type Statement = { Effect: string; Action: string | string[]; Resource: unknown; Condition?: unknown };
 type Resource = { Type: string; Properties?: Record<string, unknown> };
 type StackTemplate = { name: string; resources: Record<string, Resource> };
 

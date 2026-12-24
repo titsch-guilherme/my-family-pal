@@ -14,6 +14,7 @@ import com.myfamilypal.feature.foods.domain.FoodSummary
 import com.myfamilypal.feature.foods.domain.FoodsContext
 import com.myfamilypal.feature.foods.domain.FoodsGateway
 import com.myfamilypal.feature.foods.domain.Macros
+import com.myfamilypal.feature.foods.domain.Meal
 import com.myfamilypal.feature.foods.domain.Measure
 import com.myfamilypal.feature.foods.domain.NewMeasure
 import java.text.Normalizer
@@ -63,6 +64,8 @@ class FakeFoodsState(persona: FakePersona = FakePersona.Adult) {
     /** Family recipes that use a food, by food id: a food in use cannot be deleted (RF-ALI-ALIMENTO-007 C02). */
     var recipesUsing: Map<String, List<String>> = mapOf("alimento-pao-de-queijo-da-vo" to listOf("Café colonial de domingo"))
     var nextId = 1
+    /** Meals of the generated menu marked by the family, by food id, base items included (RF-ALI-ALIMENTO-019). */
+    var menuMeals: Map<String, List<Meal>> = mapOf("alimento-pao-de-queijo-da-vo" to listOf(Meal.Breakfast, Meal.AfternoonSnack, Meal.LateSnack))
     /** Diary, targets, restrictions and the approved menu of the example family. */
     val diary = FakeDiaryState()
 
@@ -156,9 +159,10 @@ class FakeFoodsGateway(val state: FakeFoodsState = FakeFoodsState()) : FoodsGate
     }
 
     override suspend fun getFood(familyId: String, foodId: String): MfpResult<FoodDetail> {
-        familyFood(foodId)?.let { return MfpResult.Success(it.detail(FoodSource.Family)) }
+        val marked = state.menuMeals[foodId].orEmpty()
+        familyFood(foodId)?.let { return MfpResult.Success(it.detail(FoodSource.Family).copy(menuMeals = marked)) }
         val b = (state.base + state.extra).firstOrNull { it.foodId == foodId } ?: return fail("food-not-found")
-        return MfpResult.Success(b.detail(FoodSource.Base))
+        return MfpResult.Success(b.detail(FoodSource.Base).copy(menuMeals = marked))
     }
 
     override suspend fun lookupFoodByBarcode(familyId: String, barcode: String): MfpResult<BarcodeLookup> {
@@ -233,4 +237,14 @@ class FakeFoodsGateway(val state: FakeFoodsState = FakeFoodsState()) : FoodsGate
 
     override suspend fun setFoodAllergens(familyId: String, foodId: String, allergens: List<String>, notForDiets: List<String>): MfpResult<Unit> =
         edit(foodId) { it.copy(allergens = allergens, notForDiets = notForDiets) }
+
+    /** As the service: a base item already copied to the family answers 409 `already-in-family`. */
+    override suspend fun setFoodMenuMeals(familyId: String, foodId: String, meals: List<Meal>): MfpResult<Unit> {
+        if (familyFood(foodId) == null) {
+            if ((state.base + state.extra).none { it.foodId == foodId }) return fail("food-not-found")
+            if (state.family.any { it.fromBaseFoodId == foodId }) return fail("already-in-family")
+        }
+        state.menuMeals = state.menuMeals + (foodId to Meal.entries.filter { it in meals })
+        return MfpResult.Success(Unit)
+    }
 }
