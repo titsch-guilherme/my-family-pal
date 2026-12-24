@@ -3,7 +3,7 @@ id: GOV-DECISOES-VIGENTES
 status: ativo
 deriva_de: [08-governanca/atas-e-decisoes/decisoes-de-implementacao.md, 03-arquitetura/01-sistema/02-decisoes-adr]
 afeta: [AGENTS.md, .claude/skills]
-atualizado: 2026-12-23
+atualizado: 2026-12-24
 ---
 
 # Decisões vigentes
@@ -12,7 +12,7 @@ atualizado: 2026-12-23
 O texto completo de cada DEC está no [registro](atas-e-decisoes/decisoes-de-implementacao.md); as que deixaram de valer, no [arquivo](atas-e-decisoes/arquivo/decisoes-arquivadas.md).
 Decisões adiadas (ainda sem decisão) ficam em [`09-memoria-multi-sessao/decisoes-adiadas.md`](../09-memoria-multi-sessao/decisoes-adiadas.md) e perguntas em [`backlog/perguntas-em-aberto.md`](backlog/perguntas-em-aberto.md).
 
-## Decisões de implementação perenes (270)
+## Decisões de implementação perenes (271)
 
 | ID | Decisão | Onde vale |
 |---|---|---|
@@ -281,6 +281,7 @@ Decisões adiadas (ainda sem decisão) ficam em [`09-memoria-multi-sessao/deciso
 | DEC-960 | E2E do MCP e do assistente sem o app: como executar. | Rodada r12 do 04; ADR-0085; IA-P-35; RF-IA-MCP-009; `RNF-MCPMEM-QUAL-001`, `RNF-AGENTE-QUAL-007`, `RNF-AGENTE-QUAL-008` |
 | DEC-1000 | O administrador vê no máximo 4 sugestões iniciais no assistente, como os outros papéis. Vale a `RN-IA-CONVERSA-007`. O protótipo, que mostrava 5, perde "Registrar meu peso" para o… | `RN-IA-CONVERSA-007`; tela `Assistente` e dados de exemplo do 04; `api-agente`; DIV-500 |
 | DEC-1001 | O modelo do assistente só roda dentro dos Estados Unidos: Virgínia, Ohio e Oregon. | PQ-053; ADR-0002, ADR-0024; `RNF-PRIV-009`; `api-agente` (`MODEL_ID`) |
+| DEC-1004 | As chamadas ao modelo do assistente podem ser atendidas em Ohio e Oregon em todas as contas da AWS, produção incluída. | DEC-1001; ADR-0001, ADR-0002; `region-allowlist` em `codigo/infra/lib/org/policies.ts` |
 | DEC-1010 | Na auditoria de desenvolvimento, o `web-admin-app` é a plataforma `web`. Os casos `admin` da coluna E2E contam como `web`, como os `land`. RF que só tem interface no backoffice… | `auditoria_dev.py`, `cobertura_e2e.py` |
 | DEC-1011 | Cenário do backoffice cita o rótulo da tela aprovada. | histórias de `acoes-de-familia`, `visao-do-usuario-e-da-familia` e `uso-do-assistente`; DIV-515 |
 | DEC-1040 | O aviso de cookies da landing não cobre a chamada principal. No computador (janela a partir de 840 px), vai para o canto inferior direito, sobre a ilustração. No celular e em… | DIV-176; RF-LND-COOKIES-001 C02; `ConsentBanner`; telas da landing com o estado `consentimento`; fluxo… |

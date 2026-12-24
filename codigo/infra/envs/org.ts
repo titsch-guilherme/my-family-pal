@@ -112,6 +112,7 @@ export const org: OrgConfig = {
     // Moves to `nonprod` and then `all` only with the owner's explicit approval (SCPs can lock access).
     stage: 'all',
     allowedRegions: ['us-east-1'],
+    modelRegions: ['us-east-1', 'us-east-2', 'us-west-2'],
     attachments: {
       'deny-leave-organization': ['root'],
       'protect-audit-trail': ['root'],
