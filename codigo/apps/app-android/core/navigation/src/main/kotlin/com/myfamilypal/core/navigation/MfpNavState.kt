@@ -83,6 +83,11 @@ class MfpNavState(start: MfpRoute) {
             stack.removeAll { MfpDestination.sectionOf(it) == section }
             stack.add(route)
         } else if (stack.lastOrNull() != route) {
+            // Going on with the workout in progress: the execution or the summary left open below shows the same session,
+            // and two of them at once would each write its own version of it (RF-SAU-EXECUCAO-015).
+            if (route is MfpRoute.WorkoutSession && route.workoutId == null && !route.free) {
+                stack.removeAll { it is MfpRoute.WorkoutSession || it is MfpRoute.WorkoutSummary }
+            }
             stack.remove(route)
             stack.add(route)
         }

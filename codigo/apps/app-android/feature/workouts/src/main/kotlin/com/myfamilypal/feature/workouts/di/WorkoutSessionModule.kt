@@ -2,9 +2,11 @@ package com.myfamilypal.feature.workouts.di
 
 import android.content.Context
 import com.myfamilypal.core.common.RandomUuidGenerator
+import com.myfamilypal.core.navigation.AboveNavigation
 import com.myfamilypal.core.navigation.MfpRoute
 import com.myfamilypal.core.navigation.NavEntryInstaller
 import com.myfamilypal.core.storage.LocalCache
+import com.myfamilypal.feature.workouts.adapters.inbound.session.WorkoutAboveNavigation
 import com.myfamilypal.feature.workouts.adapters.inbound.session.WorkoutSessionRoute
 import com.myfamilypal.feature.workouts.adapters.inbound.session.WorkoutSummaryRoute
 import com.myfamilypal.feature.workouts.adapters.outbound.session.AndroidRestAlerts
@@ -64,4 +66,9 @@ object WorkoutSessionModule {
         scope.entry<MfpRoute.WorkoutSession> { WorkoutSessionRoute(it) }
         scope.entry<MfpRoute.WorkoutSummary> { WorkoutSummaryRoute(it) }
     }
+
+    /** The workout in progress above the navigation of the main screens (RF-SAU-EXECUCAO-015). */
+    @Provides
+    @IntoSet
+    fun provideAboveNavigation(): AboveNavigation = WorkoutAboveNavigation()
 }

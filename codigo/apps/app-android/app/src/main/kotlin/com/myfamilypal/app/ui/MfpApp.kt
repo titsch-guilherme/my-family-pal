@@ -2,10 +2,17 @@ package com.myfamilypal.app.ui
 
 import androidx.compose.ui.platform.LocalDensity
 import com.myfamilypal.core.designsystem.components.MfpDocks
+import com.myfamilypal.core.designsystem.components.LocalMfpAboveNavigation
 import com.myfamilypal.core.designsystem.components.LocalMfpDocks
+import com.myfamilypal.core.designsystem.components.mfpCompactWindow
 import com.myfamilypal.core.designsystem.components.LocalMfpSheetTexts
 import com.myfamilypal.core.designsystem.components.MfpSheetTexts
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.consumeWindowInsets
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.navigationBars
+import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.displayCutout
@@ -31,7 +38,9 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
+import androidx.lifecycle.ViewModelStoreOwner
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.lifecycle.viewmodel.compose.LocalViewModelStoreOwner
 import androidx.lifecycle.viewmodel.navigation3.rememberViewModelStoreNavEntryDecorator
 import androidx.navigation3.runtime.NavKey
 import androidx.navigation3.runtime.entryProvider
@@ -43,6 +52,7 @@ import com.myfamilypal.core.designsystem.components.MfpNavSection
 import com.myfamilypal.core.designsystem.components.MfpNavGlyphs
 import com.myfamilypal.core.designsystem.components.MfpNavigationSuite
 import com.myfamilypal.core.designsystem.components.mfpStrokeIcon
+import com.myfamilypal.core.navigation.AboveNavigation
 import com.myfamilypal.core.navigation.AvailableDestinations
 import com.myfamilypal.core.navigation.DestinationSections
 import com.myfamilypal.core.navigation.LocalAvailableDestinations
@@ -82,6 +92,8 @@ fun MfpApp(
     memberPreferences: com.myfamilypal.core.navigation.MemberPreferencesStore? = null,
     /** Destinos da variante (ADR-0051): em dev e prod só os implementados. */
     available: AvailableDestinations = AvailableDestinations.All,
+    /** What the modules keep above the navigation on the main screens (RF-SAU-EXECUCAO-015). */
+    aboveNavigation: Set<AboveNavigation> = emptySet(),
     onExit: () -> Unit = {},
 ) {
     // Introdução, "AccountStart" ou a tela do convite (MfpLaunch; RF-IDF-AUTH-001/-005/-006, RF-IDF-CONVITE-009).
@@ -173,6 +185,15 @@ fun MfpApp(
         }
     }
 
+    // Only on the main screens, with the keyboard closed, in every size of window (RF-SAU-EXECUCAO-015 C01 and C02).
+    val showsTabBar = nav.showsTabBar(imeVisible = WindowInsets.isImeVisible)
+    val above = if (showsTabBar) aboveNavigation.firstOrNull { it.shows(top) } else null
+    // The dock of a screen may draw it, inside the screen's own ViewModel store: it keeps the one of the activity.
+    val owner = LocalViewModelStoreOwner.current
+    val aboveContent: (@Composable () -> Unit)? = remember(above, owner) {
+        if (above == null) null else aboveSlot(above, owner)
+    }
+
     // RN-APP-NAV-006: fluxos de entrada sem navegação; barra só nas telas raiz e escondida com o teclado aberto.
     MfpNavigationSuite(
         destinations = barItems,
@@ -181,7 +202,7 @@ fun MfpApp(
             if (destination.key == MoreKey) moreOpen = true else nav.select(destination.key as MfpDestination)
         },
         visible = !nav.inEntryFlow,
-        showTabBar = nav.showsTabBar(imeVisible = WindowInsets.isImeVisible),
+        showTabBar = showsTabBar,
         drawerDestinations = drawerItems,
         drawerSelected = current,
         // RF-APP-NAV-007: in the drawer, the destination's sections are rows under it (Treinos · Objetivos · Medidas).
@@ -193,6 +214,7 @@ fun MfpApp(
             LocalMfpNavigator provides navigator,
             LocalMfpSheetTexts provides MfpSheetTexts(stringResource(R.string.sheet_discard_title), stringResource(R.string.sheet_keep_editing), stringResource(R.string.sheet_discard)),
             LocalMfpDocks provides docks,
+            LocalMfpAboveNavigation provides aboveContent,
             LocalDestinationSections provides sections,
             LocalDestinationReselections provides nav.reselectionsOf(current),
             LocalNavigationOrderStore provides navigationOrderStore,
@@ -200,18 +222,24 @@ fun MfpApp(
             com.myfamilypal.core.navigation.LocalHomeShortcuts provides homeShortcuts,
         ) {
             // Edge-to-edge: o conteúdo respeita a status bar e o recorte de câmera.
-            Box(Modifier.windowInsetsPadding(WindowInsets.statusBars.union(WindowInsets.displayCutout))) {
-                NavDisplay(
-                    backStack = nav.backStack,
-                    onBack = { if (!nav.back()) onExit() },
-                    entryDecorators = listOf(
-                        rememberSaveableStateHolderNavEntryDecorator(),
-                        rememberViewModelStoreNavEntryDecorator(),
-                    ),
-                    entryProvider = provider,
-                )
-                val dock = with(LocalDensity.current) { docks.height.toDp() }
-                MfpSnackbarHost(snackbars, Modifier.align(Alignment.BottomCenter).padding(bottom = if (dock > 0.dp) dock + 12.dp else 16.dp))
+            val drawsAbove = aboveContent != null && !docks.carriesAboveNavigation
+            // Beside the rail or the drawer nothing below takes the system bar: the card does, instead of the content.
+            val ownsBottom = drawsAbove && !mfpCompactWindow()
+            Column(Modifier.windowInsetsPadding(WindowInsets.statusBars.union(WindowInsets.displayCutout))) {
+                Box(Modifier.weight(1f).fillMaxWidth().then(if (ownsBottom) Modifier.consumeWindowInsets(WindowInsets.navigationBars) else Modifier)) {
+                    NavDisplay(
+                        backStack = nav.backStack,
+                        onBack = { if (!nav.back()) onExit() },
+                        entryDecorators = listOf(
+                            rememberSaveableStateHolderNavEntryDecorator(),
+                            rememberViewModelStoreNavEntryDecorator(),
+                        ),
+                        entryProvider = provider,
+                    )
+                    val dock = with(LocalDensity.current) { docks.height.toDp() }
+                    MfpSnackbarHost(snackbars, Modifier.align(Alignment.BottomCenter).padding(bottom = if (dock > 0.dp) dock + 12.dp else 16.dp))
+                }
+                if (drawsAbove) Box(if (ownsBottom) Modifier.navigationBarsPadding() else Modifier) { aboveContent?.invoke() }
             }
         }
     }
@@ -231,4 +259,8 @@ fun MfpApp(
             onDismiss = { moreOpen = false },
         )
     }
+}
+
+private fun aboveSlot(above: AboveNavigation, owner: ViewModelStoreOwner?): @Composable () -> Unit = {
+    if (owner == null) above.Content() else CompositionLocalProvider(LocalViewModelStoreOwner provides owner) { above.Content() }
 }

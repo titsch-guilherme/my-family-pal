@@ -414,4 +414,11 @@
     <string name="summary_set_weight">Série %1$s · kg</string>
     <string name="summary_edit_done">Pronto</string>
     <string name="summary_edit_set">Corrigir a série %1$s</string>
+
+    <string name="workouts_session_bar_label">Treino em andamento: %1$s, %2$s, %3$s. Continuar</string>
+    <string name="workouts_session_bar_paused_label">Treino pausado: %1$s, %2$s, %3$s. Continuar</string>
+    <string name="workouts_session_bar_paused">Pausado</string>
+    <string name="workouts_session_bar_rest_spoken">descanso de %1$s segundos</string>
+    <string name="workouts_session_bar_minute">1 minuto</string>
+    <string name="workouts_session_bar_minutes">%1$s minutos</string>
 </resources>

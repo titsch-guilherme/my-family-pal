@@ -35,6 +35,9 @@ class MainActivity : ComponentActivity() {
     /** Work of the feature modules that follows the session (destination badges, CMP-007 of cr01). */
     @Inject lateinit var sessionObservers: Set<@JvmSuppressWildcards com.myfamilypal.core.navigation.SessionObserver>
 
+    /** What the feature modules keep above the main navigation (the workout in progress, RF-SAU-EXECUCAO-015). */
+    @Inject lateinit var aboveNavigation: Set<@JvmSuppressWildcards com.myfamilypal.core.navigation.AboveNavigation>
+
     @Inject lateinit var navigationOrderStore: NavigationOrderStore
 
     @Inject lateinit var memberPreferences: com.myfamilypal.core.navigation.MemberPreferencesStore
@@ -89,6 +92,7 @@ class MainActivity : ComponentActivity() {
                     navigationOrderStore = navigationOrderStore,
                     memberPreferences = memberPreferences,
                     available = availableDestinations,
+                    aboveNavigation = aboveNavigation,
                     // Voltar no Início fecha o app (RN-APP-NAV-011).
                     onExit = { finish() },
                 )

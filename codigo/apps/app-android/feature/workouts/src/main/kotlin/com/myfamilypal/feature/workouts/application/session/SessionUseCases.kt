@@ -38,6 +38,10 @@ import java.time.ZoneId
 import java.time.temporal.ChronoUnit
 import java.util.concurrent.ConcurrentHashMap
 import kotlinx.coroutines.NonCancellable
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.withContext
 
 /** Starting a session: it began, or the member already has one open (RN-SAU-EXECUCAO-001: one at a time). */
@@ -75,6 +79,11 @@ class SessionUseCases(
     /** Sessions saved or discarded here: nothing puts them back. */
     private val ended: MutableSet<String> = ConcurrentHashMap.newKeySet()
 
+    private val _changes = MutableStateFlow(0)
+
+    /** Moves on every time a session on the device starts, changes or ends: whoever shows it reads it again. */
+    val changes: StateFlow<Int> = _changes.asStateFlow()
+
     private fun now() = clock.instant()
     private fun today() = LocalDate.now(clock)
 
@@ -101,6 +110,7 @@ class SessionUseCases(
             member = viewer.member(memberId)?.let { SessionMember(it.name, it.tone, it.dependent) },
         )
         drafts.put(session)
+        _changes.update { it + 1 }
         return MfpResult.Success(StartResult.Started(session))
     }
 
@@ -172,6 +182,7 @@ class SessionUseCases(
         // A tick or a notification action that arrives after the session was saved or discarded does not reopen it.
         if (session.id in ended) return next
         drafts.put(next)
+        _changes.update { it + 1 }
         when {
             next.paused != session.paused -> alerts.paused(next)
             next.rest != null && next.rest != session.rest -> alerts.restStarted(next, next.rest)
@@ -335,6 +346,7 @@ class SessionUseCases(
     private suspend fun close(sessionId: String) {
         ended += sessionId
         drafts.remove(sessionId)
+        _changes.update { it + 1 }
         histories.keys.removeAll { it.first == sessionId }
         alerts.sessionEnded()
     }

@@ -5,6 +5,7 @@ import android.net.ConnectivityManager
 import android.net.NetworkCapabilities
 import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.SemanticsMatcher
+import androidx.compose.ui.test.getUnclippedBoundsInRoot
 import androidx.compose.ui.test.hasAnyAncestor
 import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.hasTestTag
@@ -15,15 +16,18 @@ import androidx.compose.ui.test.junit4.AndroidComposeTestRule
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onFirst
+import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performTextInput
 import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.rules.ActivityScenarioRule
 import com.myfamilypal.app.MainActivity
 import com.myfamilypal.app.di.MockLaunch
+import com.myfamilypal.core.designsystem.components.MFP_SESSION_BAR_TAG
 import com.myfamilypal.core.designsystem.components.MfpNavTags
 import com.myfamilypal.core.testing.SimulatedKeyboard
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
 import org.junit.rules.ExternalResource
@@ -189,6 +193,53 @@ class NavigationSectionsMockedTest {
         app.runOnUiThread { SimulatedKeyboard.hide() }
         app.waitUntil(WAIT) { app.onAllNodes(hasTestTag(MfpNavTags.TAB_BAR)).fetchSemanticsNodes().isNotEmpty() }
         see("arroz")
+    }
+
+    /** The next workout of the plan started, and the execution left open. */
+    private fun startWorkout() {
+        health()
+        app.waitUntil(WAIT) { app.onAllNodes(hasText("Iniciar treino", substring = true)).fetchSemanticsNodes().isNotEmpty() }
+        app.onAllNodes(hasText("Iniciar treino", substring = true)).onFirst().performClick()
+        app.waitUntil(WAIT) { app.onAllNodes(hasTestTag(MfpNavTags.TAB_BAR)).fetchSemanticsNodes().isEmpty() || app.onAllNodes(hasTestTag(MfpNavTags.RAIL)).fetchSemanticsNodes().isNotEmpty() }
+    }
+
+    private val card = hasTestTag(MFP_SESSION_BAR_TAG)
+
+    private fun cards() = app.onAllNodes(card).fetchSemanticsNodes().size
+
+    @Test
+    fun `(RF-SAU-EXECUCAO-015) C01 e C02 O cartao nas telas principais`() {
+        startWorkout()
+        app.waitForIdle()
+        assertEquals("not on the execution", 0, cards())
+        back()
+        onSection("Treinos")
+        assertEquals("not in Treinos", 0, cards())
+        // A main screen with a dock (Família), then one without (Início): once only, above the bar.
+        tap("Família")
+        see(card)
+        assertEquals(1, cards())
+        app.onAllNodes(inBar("Início")).onFirst().performClick()
+        see(card)
+        app.waitForIdle()
+        assertEquals(1, cards())
+        val bar = app.onNodeWithTag(MfpNavTags.TAB_BAR).getUnclippedBoundsInRoot()
+        assertTrue(app.onNode(card).getUnclippedBoundsInRoot().bottom <= bar.top)
+        app.onNode(card).performClick()
+        app.waitUntil(WAIT) { app.onAllNodes(hasTestTag(MfpNavTags.TAB_BAR)).fetchSemanticsNodes().isEmpty() }
+        assertEquals("the card opens the execution", 0, cards())
+    }
+
+    @Test
+    @Config(qualifiers = "pt-rBR-w1000dp-h800dp-land-notnight-xhdpi")
+    fun `(RF-SAU-EXECUCAO-015) C05 Tela larga`() {
+        startWorkout()
+        app.waitForIdle()
+        assertEquals("not on the execution", 0, cards())
+        app.onAllNodes(hasText("Início") and hasAnyAncestor(hasTestTag(MfpNavTags.RAIL))).onFirst().performClick()
+        see(card)
+        val rail = app.onNodeWithTag(MfpNavTags.RAIL).getUnclippedBoundsInRoot()
+        assertTrue(app.onNode(card).getUnclippedBoundsInRoot().left >= rail.right)
     }
 
     private companion object {

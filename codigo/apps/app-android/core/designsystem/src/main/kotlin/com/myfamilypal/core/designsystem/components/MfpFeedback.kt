@@ -654,7 +654,8 @@ fun MfpSheet(
             }
         },
     ) {
-        CompositionLocalProvider(LocalMfpTypedFields provides typed) {
+        // The sheet covers the navigation, so what stays above it does not come to the sheet's own dock.
+        CompositionLocalProvider(LocalMfpTypedFields provides typed, LocalMfpAboveNavigation provides null) {
             Column(Modifier.heightIn(max = tallest).fillMaxWidth().then(watch).padding(top = 16.dp, bottom = 24.dp)) {
                 if (title != null) {
                     Row(Modifier.padding(start = 20.dp, end = 20.dp, bottom = 16.dp), verticalAlignment = Alignment.CenterVertically) {
