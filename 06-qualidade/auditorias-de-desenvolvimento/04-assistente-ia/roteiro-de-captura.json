@@ -1469,7 +1469,7 @@
     "ios"
    ],
    "web": {
-    "rota": "assistant",
+    "rota": "assistant?state=receita-foto",
     "tamanhos": [
      "compact",
      "medium",
@@ -1498,7 +1498,7 @@
     "ios"
    ],
    "web": {
-    "rota": "assistant",
+    "rota": "assistant?state=receita",
     "tamanhos": [
      "compact",
      "medium",
@@ -1525,7 +1525,7 @@
     "ios"
    ],
    "web": {
-    "rota": "assistant",
+    "rota": "assistant?state=receita-pronta",
     "tamanhos": [
      "compact",
      "medium",
@@ -1552,7 +1552,7 @@
     "ios"
    ],
    "web": {
-    "rota": "assistant",
+    "rota": "assistant?state=receita-salva",
     "tamanhos": [
      "compact",
      "medium",
@@ -1579,7 +1579,7 @@
     "ios"
    ],
    "web": {
-    "rota": "assistant",
+    "rota": "assistant?state=foto-ilegivel",
     "tamanhos": [
      "compact",
      "medium",
@@ -1606,7 +1606,7 @@
     "ios"
    ],
    "web": {
-    "rota": "assistant",
+    "rota": "assistant?state=foto-recusada",
     "tamanhos": [
      "compact",
      "medium",
@@ -1915,7 +1915,7 @@
     "ios"
    ],
    "web": {
-    "rota": "assistant",
+    "rota": "assistant?state=foto-anexada",
     "tamanhos": [
      "compact",
      "medium",
@@ -1944,7 +1944,7 @@
     "ios"
    ],
    "web": {
-    "rota": "assistant",
+    "rota": "assistant?state=foto-prato",
     "tamanhos": [
      "compact",
      "medium",
@@ -1998,7 +1998,7 @@
     "ios"
    ],
    "web": {
-    "rota": "assistant",
+    "rota": "assistant?state=foto-equipamento",
     "tamanhos": [
      "compact",
      "medium",
@@ -2025,7 +2025,7 @@
     "ios"
    ],
    "web": {
-    "rota": "assistant",
+    "rota": "assistant?state=foto-saude",
     "tamanhos": [
      "compact",
      "medium",
