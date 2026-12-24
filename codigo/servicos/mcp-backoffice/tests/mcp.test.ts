@@ -1,11 +1,12 @@
 import { describe, expect, it } from 'vitest';
-import { accepted, call, config, connect, fakeApi, fetchInto, preview, problem, REASON, samples, testApp, textOf, toolNamed, tools, type ApiHandler, type Mode } from './helpers.ts';
+import type { OperatorRole } from '../src/domain/contract.ts';
+import { accepted, call, config, connect, fakeApi, fetchInto, operatorWith, preview, problem, REASON, samples, testApp, textOf, toolNamed, tools, type ApiHandler, type Mode } from './helpers.ts';
 
 const TARGET = { userId: 'marina', reason: REASON };
 
 describe.each<Mode>(['legacy', 'modern'])('tools with the official client (%s protocol)', (mode) => {
   it('[RF-BKO-MCP-003] C01 lists the tools of the role', async () => {
-    const client = await connect(testApp(), { operator: 'caio', roles: ['catalog-curator'], mode });
+    const client = await connect(testApp(), { operator: 'caio', mode });
     const names = (await client.listTools()).tools.map(({ name }) => name);
     expect(names).toEqual(expect.arrayContaining(['submit_catalog_batch', 'update_base_food', 'get_my_operator']));
     for (const other of ['block_user', 'remove_member', 'get_family', 'invite_operator']) expect(names).not.toContain(other);
@@ -22,17 +23,19 @@ describe.each<Mode>(['legacy', 'modern'])('tools with the official client (%s pr
 describe('roles', () => {
   it('[RF-BKO-MCP-003] C02 sends a tool of another role to the API, which refuses it', async () => {
     const api = fakeApi({ AdminBlockUser: () => problem(403, 'role_not_allowed', 'Seu papel não permite.') });
-    const result = await call(await connect(testApp({ api: api.client }), { roles: ['catalog-curator'] }), 'block_user', TARGET);
+    const result = await call(await connect(testApp({ api: api.client }), { operator: 'caio' }), 'block_user', TARGET);
     expect(result.isError).toBe(true);
     expect(textOf(result)).toMatchObject({ code: 'role_not_allowed', nextStep: 'ask-operator' });
     expect(api.received.map(({ body }) => body?.dryRun)).toEqual([true]);
   });
 
-  it('[RF-BKO-MCP-003] C03 follows the roles of the token in use', async () => {
-    const app = testApp();
-    const names = async (roles: Parameters<typeof connect>[1]) => (await (await connect(app, roles)).listTools()).tools.map(({ name }) => name);
-    expect(await names({ roles: ['support', 'catalog-curator'] })).toContain('submit_catalog_batch');
-    expect(await names({ roles: ['support'] })).not.toContain('submit_catalog_batch');
+  it('[RF-BKO-MCP-003] C03 follows the roles the operator has now, with the same token', async () => {
+    let roles: OperatorRole[] = ['support', 'catalog-curator'];
+    const app = testApp({ api: fakeApi({ AdminGetMyOperator: () => operatorWith(roles) }).client });
+    const names = async () => (await (await connect(app)).listTools()).tools.map(({ name }) => name);
+    expect(await names()).toContain('submit_catalog_batch');
+    roles = ['support'];
+    expect(await names()).not.toContain('submit_catalog_batch');
   });
 });
 
@@ -56,7 +59,7 @@ describe('two steps', () => {
     await call(await connect(testApp({ api: api.client })), 'block_user', TARGET);
     const [request] = api.received;
     expect(request?.url.pathname).toBe('/api/family/v1/commands/AdminBlockUser');
-    expect(request?.headers.get('authorization')).toBe('Bearer bia:support');
+    expect(request?.headers.get('authorization')).toBe('Bearer bia');
     expect(request?.headers.get('x-correlation-id')).toBeTruthy();
   });
 
@@ -81,7 +84,7 @@ describe('two steps', () => {
     expect(twoStep.length).toBeGreaterThan(40);
     const api = fakeApi();
     let now = 0;
-    const client = await connect(testApp({ api: api.client, now: () => (now += 1_000) }), { roles: ['platform-admin'] });
+    const client = await connect(testApp({ api: api.client, now: () => (now += 1_000) }), { operator: 'rafa' });
     for (const tool of twoStep) for (const dryRun of [undefined, false]) await call(client, tool.name, { reason: REASON, dryRun });
     expect(api.received).toHaveLength(twoStep.length * 2);
     expect(api.received.every(({ body }) => body?.dryRun === true)).toBe(true);
@@ -150,7 +153,7 @@ describe('reason and hidden data', () => {
 });
 
 describe('batches and long answers', () => {
-  const curator = { operator: 'caio', roles: ['catalog-curator'] as const };
+  const curator = { operator: 'caio' };
 
   it('[RF-BKO-MCP-006] C01 takes 5,000 lines and returns the batch to follow', async () => {
     const api = fakeApi({ AdminSubmitCatalogBatch: () => accepted({ batchId: 'b1', state: 'validating' }), AdminGetCatalogBatch: () => ({ body: { batch: { state: 'validating' }, lines: [], nextCursor: null } }) });
@@ -242,14 +245,15 @@ describe('transport', () => {
   const post = (app: ReturnType<typeof testApp>, message: unknown, headers: Record<string, string> = {}) =>
     fetchInto(app)(config.resourceUrl, {
       method: 'POST',
-      headers: { authorization: 'Bearer bia:support', 'content-type': 'application/json', accept: 'application/json, text/event-stream', ...headers },
+      headers: { authorization: 'Bearer bia', 'content-type': 'application/json', accept: 'application/json, text/event-stream', ...headers },
       body: typeof message === 'string' ? message : JSON.stringify(message),
     });
+  const LIST = { jsonrpc: '2.0', id: 1, method: 'tools/list' };
   const CALL = { jsonrpc: '2.0', id: 1, method: 'tools/call', params: { name: 'get_my_operator', arguments: {} } };
 
-  it('asks the client to sign in again when the API no longer takes the token', async () => {
+  it.each([['call', CALL], ['list', LIST]])('asks the client to sign in again when the API no longer takes the token (%s)', async (_name, message) => {
     const app = testApp({ api: fakeApi({ AdminGetMyOperator: () => problem(401, 'unauthenticated') }).client });
-    const response = await post(app, CALL);
+    const response = await post(app, message);
     expect(response.status).toBe(401);
     expect(response.headers.get('www-authenticate')).toContain('error="invalid_token"');
   });
@@ -259,9 +263,17 @@ describe('transport', () => {
     expect(textOf(await call(await connect(app), 'get_my_operator'))).toMatchObject({ code: 'operator_inactive', nextStep: 'ask-operator' });
   });
 
+  it.each([
+    ['the operator was deactivated', () => problem(403, 'operator_inactive', 'Acesso desativado.'), 'Acesso desativado.'],
+    ['the API is down', () => problem(500, 'internal-error'), 'A API de gestão não respondeu.'],
+  ])('tells why there is no list when %s, instead of an empty one', async (_name, handler, message) => {
+    const client = await connect(testApp({ api: fakeApi({ AdminGetMyOperator: handler }).client }));
+    await expect(client.listTools()).rejects.toThrow(message);
+  });
+
   it('keeps no stream open', async () => {
     const app = testApp();
-    expect((await fetchInto(app)(config.resourceUrl, { headers: { authorization: 'Bearer bia:support', accept: 'text/event-stream' } })).status).toBe(405);
+    expect((await fetchInto(app)(config.resourceUrl, { headers: { authorization: 'Bearer bia', accept: 'text/event-stream' } })).status).toBe(405);
     const listen = connect(app, { mode: 'modern' }).then((client) => client.listen({ toolsListChanged: true }));
     await expect(listen).rejects.toThrow();
   });
@@ -282,7 +294,7 @@ describe('transport', () => {
     const log = lines.join('');
     expect(log).toContain('"operation":"search_accounts","outcome":"done"');
     expect(log).toContain('ToolCall');
-    for (const secret of ['marina', 'texto-do-motivo', 'Bearer', 'bia:support', '"bia"']) expect(log).not.toContain(secret);
+    for (const secret of ['marina', 'texto-do-motivo', 'Bearer', '"bia"']) expect(log).not.toContain(secret);
   });
 
   it('has the annotations of the contract', async () => {
