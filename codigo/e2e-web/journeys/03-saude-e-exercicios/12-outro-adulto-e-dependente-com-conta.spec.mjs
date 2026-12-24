@@ -44,12 +44,16 @@ const signInTo = async (page, env, account, path) => {
   await signInWithPassword(page, account);
 };
 
-/** Picks one exercise of the library into the workout being built and saves it with the name. */
+/** Makes a workout from "Novo treino": the name first, then one exercise of the library, and saves it. */
 const buildWorkout = async (page, name, exercise) => {
+  await main(page).getByRole('button', { name: 'Novo treino' }).click();
+  const sheet = page.getByRole('dialog', { name: 'Novo treino' });
+  await sheet.getByRole('textbox', { name: 'Nome do treino' }).fill(name);
+  await sheet.getByRole('button', { name: 'Escolher exercícios' }).click();
   await search(page).fill(exercise);
   await tick(page.getByRole('checkbox', { name: `Escolher ${exercise}`, exact: true }));
   await page.getByRole('button', { name: /^Adicionar 1/ }).click();
-  await page.getByRole('textbox', { name: 'Nome do treino' }).fill(name);
+  await expect(page.getByRole('textbox', { name: 'Nome do treino' })).toHaveValue(name);
   await page.getByRole('button', { name: 'Salvar' }).click();
 };
 
@@ -104,7 +108,6 @@ test('[RF-SAU-TREINO-001][RF-SAU-OBJETIVO-001][RF-SAU-TREINO-008][RF-SAU-TREINO-
 
   await test.step('Bruno, adulto sem papel de administrador, monta o próprio treino e o objetivo de peso', async () => {
     await nav(bruno).getByRole('link', { name: 'Saúde', exact: true }).click();
-    await bruno.getByRole('link', { name: 'Novo treino' }).click();
     await buildWorkout(bruno, 'Treino do Bruno', 'Supino reto com barra');
     await expect(workouts(bruno).filter({ hasText: 'Treino do Bruno' })).toBeVisible(SETTLED);
     await sections(bruno).getByRole('link', { name: 'Medidas' }).click();
@@ -115,6 +118,8 @@ test('[RF-SAU-TREINO-001][RF-SAU-OBJETIVO-001][RF-SAU-TREINO-008][RF-SAU-TREINO-
     await expect(bruno.getByText('Registro salvo.', { exact: true })).toBeVisible();
     await main(bruno).getByRole('link', { name: /^Peso/ }).click();
     await main(bruno).getByRole('link', { name: 'Criar objetivo de peso' }).click();
+    // The start value comes with the history; before it, the form has nothing to create.
+    await expect(bruno.getByRole('textbox', { name: 'Valor de partida' })).toHaveValue('90,0');
     await bruno.getByRole('textbox', { name: 'Alvo' }).fill('85');
     await expect(bruno.getByRole('textbox', { name: 'Nome do objetivo' })).toHaveValue('Chegar a 85 kg');
     await main(bruno).getByRole('button', { name: 'Criar objetivo' }).click();
@@ -129,7 +134,6 @@ test('[RF-SAU-TREINO-001][RF-SAU-OBJETIVO-001][RF-SAU-TREINO-008][RF-SAU-TREINO-
     await nav(own).getByRole('link', { name: 'Saúde', exact: true }).click();
     await expect(title(own, 'Treinos')).toBeVisible();
     await expect(whoseWorkouts(own)).toHaveCount(0);
-    await own.getByRole('link', { name: 'Novo treino' }).click();
     await buildWorkout(own, 'Treino que o Theo montou', 'Flexão de braços');
     await expect(workouts(own).filter({ hasText: 'Treino que o Theo montou' })).toBeVisible(SETTLED);
   });
@@ -149,12 +153,6 @@ test('[RF-SAU-TREINO-001][RF-SAU-OBJETIVO-001][RF-SAU-TREINO-008][RF-SAU-TREINO-
     await sections(bruno).getByRole('link', { name: 'Treinos' }).click();
     await whoseWorkouts(bruno).getByRole('link', { name: 'Theo' }).click();
     await expect(workouts(bruno).filter({ hasText: 'Treino que o Theo montou' })).toBeVisible(SETTLED);
-    // With a workout saved, "Novo treino" is only reached from the plan (DIV-222).
-    await bruno.getByRole('button', { name: 'Criar plano' }).click();
-    await dialog(bruno).getByRole('textbox', { name: 'Nome' }).fill('Plano do Theo');
-    await dialog(bruno).getByRole('button', { name: 'Salvar' }).click();
-    await bruno.getByRole('button', { name: 'Adicionar treino' }).click();
-    await dialog(bruno).getByRole('link', { name: 'Novo treino' }).click();
     await buildWorkout(bruno, 'Treino do Theo', 'Agachamento livre');
     await expect(bruno.getByRole('link', { name: /^Treino do Theo/ }).first()).toBeVisible(SETTLED);
     await whoseWorkouts(bruno).getByRole('link', { name: 'Você' }).click();
@@ -177,7 +175,7 @@ test('[RF-SAU-TREINO-001][RF-SAU-OBJETIVO-001][RF-SAU-TREINO-008][RF-SAU-TREINO-
 
   await test.step('Bruno muda os padrões de treino: o próximo exercício entra com eles, e o que já estava não muda (TREINO-019 C01)', async () => {
     await nav(bruno).getByRole('link', { name: 'Família', exact: true }).click();
-    await members(bruno).filter({ hasText: `${ADULT} (você)` }).click();
+    await members(bruno).filter({ hasText: '(você)' }).click();
     await bruno.getByRole('link', { name: /^Preferências/ }).click();
     const row = main(bruno).getByRole('button', { name: /^Padrões de treino/ });
     await expect(row).toContainText('3 × 12 · 3 × 60 s por tempo · descanso 1:30');
