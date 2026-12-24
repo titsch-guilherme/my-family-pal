@@ -1,6 +1,6 @@
 ---
 id: CAP-ONB-REGISTRO
-status: proposto
+status: aprovado
 deriva_de: [01-requisitos-funcionais/09-onboarding]
 afeta: [app-android, app-ios, web-app]
 atualizado: 2026-12-24
@@ -20,9 +20,9 @@ O app, em nome de quem o usa naquele aparelho.
 
 | ID | Título | Origem | Status |
 |---|---|---|---|
-| RF-ONB-REGISTRO-001 | Gravar no aparelho o que foi visto | pedido de 2026-12-24 (`DEC-1371`) | proposto |
-| RF-ONB-REGISTRO-002 | Ver de novo ao reinstalar ou entrar por outro canal | pedido de 2026-12-24 (`DEC-1371`) | proposto |
-| RF-ONB-REGISTRO-003 | Continuar de onde parou | consequência de `DEC-1372` ("que ele não viu") | proposto |
+| RF-ONB-REGISTRO-001 | Gravar no aparelho o que foi visto | pedido de 2026-12-24 (`DEC-1371`) | aprovado |
+| RF-ONB-REGISTRO-002 | Ver de novo ao reinstalar ou entrar por outro canal | pedido de 2026-12-24 (`DEC-1371`) | aprovado |
+| RF-ONB-REGISTRO-003 | Continuar de onde parou | consequência de `DEC-1372` ("que ele não viu") | aprovado |
 
 ## Documentos
 
@@ -34,7 +34,7 @@ O app, em nome de quem o usa naquele aparelho.
 ## Relações
 
 - Conteúdo: artefato [apresentacoes](../../../_artefatos/apresentacoes/README.md).
-- Design: [ApresentacaoModulos](../../../../05-design/telas/2-em-revisao/onboarding/ApresentacaoModulos/README.md).
+- Design: [ApresentacaoModulos](../../../../05-design/telas/3-aprovado/onboarding/ApresentacaoModulos/README.md).
 - RNF: `RNF-PRIV-004`, `RNF-USAB-015`.
 - Arquitetura: ADR-0091. Sem contrato: nada passa pelos serviços.
 - Validação: `06-qualidade/validacoes/09-onboarding/registro-no-aparelho/`.

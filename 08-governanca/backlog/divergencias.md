@@ -331,6 +331,12 @@ Achadas em 2026-12-18 pela jornada E2E do Início do adulto contra o web-app de 
 | DIV-209 | app x requisito | `RF-INI-PASSOS-001` C01 e `RF-INI-RESUMO-005` C01: os primeiros passos incluem "Falar com o assistente", e o Início tem "Peça algo ao assistente…" que abre o destino Assistente | Web-app em dev: três primeiros passos (sem o do assistente), nenhum atalho do assistente no Início e nenhum destino Assistente na navegação | 2026-12-18, jornada E2E 07/01 | aceita | O destino Assistente está escondido no web de `dev` e de `prod` (`hiddenModules`, `codigo/infra/envs/`), e sem ele o passo e o atalho não aparecem: é o comportamento decidido (INI-P-10, `RN-INI-RESUMO-006`). A jornada E2E prova estes casos quando o Assistente for ligado no web | — |
 | DIV-210 | app x requisito | `RF-INI-PASSOS-002` C01 e C02: depois de cadastrar a primeira receita ou o primeiro treino, ao voltar ao Início o passo não aparece mais | Web-app em dev: ao voltar ao Início pela navegação, o passo continua lá por mais de 30 s; só some depois de sair e voltar de novo, ou ao recarregar a página | 2026-12-18, jornada E2E 07/01 | corrigida | `DEC-315`, cumprida: ao voltar ao Início as consultas são refeitas e esperam a versão gravada (ADR-0078, PR 413). A jornada web 07/01 passou no app publicado em dev em 2026-12-23, depois do deploy do PR 413 | — |
 
+## Módulo 09 — onboarding
+
+| ID | Tipo | Ponta A | Ponta B | Achada em | Estado | Decisão | Correção |
+|---|---|---|---|---|---|---|---|
+| DIV-1370 | catálogo de textos x requisito aprovado | Regras do módulo 09, artefato `apresentacoes` e tela ApresentacaoModulos, aprovados na r01 | O catálogo não tinha o grupo `onboarding` | 2026-12-24, pacote de desenvolvimento do módulo 09 | corrigida | sem decisão (mecânico: textos aprovados na DEC-1373); os quatro textos em en-US que a rodada não tinha estão na DEC-1374 | 30 textos novos e três destinos no catálogo; nenhum texto de outro módulo mudou; `recarimbar` do ART-TEXTOS no módulo 09 |
+
 ## Histórico: módulo 01
 
 As três divergências da rodada final do módulo 01 foram achadas antes deste registro existir. Ficam aqui para referência, já decididas.

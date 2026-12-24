@@ -1,6 +1,6 @@
 ---
 id: HU-ONB-MODULOS
-status: proposto
+status: aprovado
 deriva_de: [01-requisitos-funcionais/09-onboarding/capacidades/apresentacao-dos-modulos]
 afeta: [app-android, app-ios, web-app]
 atualizado: 2026-12-24
@@ -12,7 +12,7 @@ atualizado: 2026-12-24
 
 **Como** pessoa que acabou de instalar o app, **quero** conhecer cada módulo num fluxo curto e animado, **para** saber o que o app faz antes de começar.
 
-- Origem: pedido de 2026-12-24 (`DEC-1370`); momento: [sugestão ONB-P-01].
+- Origem: pedido de 2026-12-24 (`DEC-1370`); momento: (decidido em 2026-12-24, ONB-P-01).
 - Regras: `RN-ONB-MODULOS-001`, `-003`, `-004`.
 - Fluxo: `FL-ONB-MODULOS-01`.
 - Componentes: app-android, app-ios, web-app.
@@ -110,7 +110,7 @@ Cenário: Nada avança sozinho
 
 **Como** pessoa que já conhece o app, **quero** pular a apresentação a qualquer momento, **para** ir direto ao que vim fazer.
 
-- Origem: `VIS-JOR-01` ("pedir mais do que o necessário afasta"); efeito: [sugestão ONB-P-02].
+- Origem: `VIS-JOR-01` ("pedir mais do que o necessário afasta"); efeito: (decidido em 2026-12-24, ONB-P-02).
 - Regras: `RN-ONB-MODULOS-006`, `RN-ONB-REGISTRO-002`.
 - Fluxo: `FL-ONB-MODULOS-01`.
 - Componentes: app-android, app-ios, web-app.
@@ -225,11 +225,11 @@ Cenário: Teclado no navegador
 | C03 Tela larga | — | — | and, ios, web | — |
 | C04 Teclado no navegador | — | web | — | web |
 
-### RF-ONB-MODULOS-006 — Ver a apresentação de novo [sugestão ONB-P-09]
+### RF-ONB-MODULOS-006 — Ver a apresentação de novo (decidido em 2026-12-24, ONB-P-09)
 
 **Como** membro, **quero** abrir a apresentação quando quiser, **para** relembrar ou mostrar o app a alguém.
 
-- Origem: [sugestão ONB-P-09].
+- Origem: (decidido em 2026-12-24, ONB-P-09).
 - Regras: `RN-ONB-MODULOS-009`.
 - Fluxo: `FL-ONB-MODULOS-02`.
 - Componentes: app-android, app-ios, web-app.

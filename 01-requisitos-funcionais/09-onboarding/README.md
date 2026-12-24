@@ -1,6 +1,6 @@
 ---
 id: MOD-ONB
-status: proposto
+status: aprovado
 deriva_de: [98-prompt/2026-12-24-002-modulo-de-onboarding.md, DEC-1370, DEC-1371, DEC-1372, 00-visao/proposta-de-valor, 00-visao/personas-e-jornadas]
 afeta: [app-android, app-ios, web-app]
 atualizado: 2026-12-24
@@ -23,7 +23,7 @@ A apresentação **conta** o que o app faz. Quem **leva a fazer** é o guia por 
 | Registro no aparelho do que foi visto | Guardar no servidor quem viu ou sincronizar entre aparelhos (`DEC-1371`) |
 | Pular a qualquer momento e continuar de onde parou | Dicas sobre botões dentro das telas dos módulos |
 | Android, iPhone e web | Backoffice e landing page |
-| Ver de novo pelo Sobre o app [sugestão ONB-P-09] | Pedir dados, permissões ou criar algo durante a apresentação |
+| Ver de novo pelo Sobre o app (decidido em 2026-12-24, ONB-P-09) | Pedir dados, permissões ou criar algo durante a apresentação |
 
 ## Atores
 
@@ -74,7 +74,7 @@ O que a pessoa vê em cada situação:
 - `07-inicio`: o guia por módulo (`RF-INI-PASSOS-004`) vem depois da apresentação.
 - `03-saude-e-exercicios`: com treino em andamento, a apresentação espera (`RN-ONB-MODULOS-002`).
 - ADR proposto: [ADR-0091](../../03-arquitetura/01-sistema/02-decisoes-adr/0091-apresentacao-empacotada-e-registro-no-aparelho.md) (conteúdo dentro do app, cenas nativas e registro no aparelho).
-- Design: tela [ApresentacaoModulos](../../05-design/telas/2-em-revisao/onboarding/ApresentacaoModulos/README.md), componente [ModuleScene](../../05-design/design-system/componentes/2-em-revisao/ModuleScene/README.md) e fluxo [01-apresentacao-e-novidades](../../05-design/fluxos/2-em-revisao/onboarding/01-apresentacao-e-novidades/README.md).
+- Design: tela [ApresentacaoModulos](../../05-design/telas/3-aprovado/onboarding/ApresentacaoModulos/README.md), componente [ModuleScene](../../05-design/design-system/componentes/3-aprovado/ModuleScene/README.md) e fluxo [01-apresentacao-e-novidades](../../05-design/fluxos/3-aprovado/onboarding/01-apresentacao-e-novidades/README.md).
 
 ## Dados sensíveis
 
@@ -84,12 +84,12 @@ Nenhum. O registro tem só o nome técnico do módulo e um número. Não guarda 
 
 | # | Pergunta | Sugestão registrada | Afeta |
 |---|---|---|---|
-| ONB-P-01 | Em que momento a apresentação aparece: antes de entrar na conta ou depois? | Depois de entrar e de ter uma família, por cima do Início. A tela de introdução aprovada continua com um único botão, quem chega por convite não encontra nada no meio do caminho, e o app já sabe quais módulos estão disponíveis | `RF-ONB-MODULOS-001`, `RN-ONB-MODULOS-001`; PQ-1370 |
-| ONB-P-02 | Quem toca em "Pular" viu a apresentação? | Sim. Tudo o que estava por ver fica gravado como visto, e só uma novidade futura aparece | `RF-ONB-MODULOS-003`, `RN-ONB-REGISTRO-002`; PQ-1371 |
-| ONB-P-03 | O registro é do aparelho ou da pessoa? Num tablet da família, quem entrar depois não vê | Do aparelho, como no pedido. Quem quiser rever abre pelo "Sobre o app" | `RF-ONB-REGISTRO-001`, `RN-ONB-REGISTRO-001`; PQ-1372 |
-| ONB-P-04 | O que vê quem já usa o app no dia em que a apresentação for lançada? | A apresentação inteira, uma vez. O aparelho ainda não tem registro, então nada foi visto | `RF-ONB-NOVIDADE-001`, `RN-ONB-NOVIDADE-003`; PQ-1373 |
-| ONB-P-05 | O que conta como alteração de um módulo? | Só uma funcionalidade nova que a pessoa consegue usar, marcada por quem a entrega. Correção, ajuste visual e troca de texto não reabrem a apresentação | `RF-ONB-NOVIDADE-001`, `RN-ONB-NOVIDADE-001`; PQ-1374 |
-| ONB-P-06 | E quem ficou várias versões sem atualizar? | Uma página por módulo, com as novidades que não viu, no máximo as três mais recentes | `RF-ONB-NOVIDADE-003`, `RN-ONB-NOVIDADE-004`; PQ-1375 |
-| ONB-P-07 | Módulo que ainda não foi liberado aparece? | Não. A página dele aparece quando ele for liberado naquele aparelho, como módulo novo. Hoje isso vale para Tarefas e calendário | `RF-ONB-NOVIDADE-002`, `RN-ONB-MODULOS-003`; PQ-1376 |
-| ONB-P-08 | Trocar de celular e restaurar o backup conta como instalação nova? | Sim. O registro fica fora do backup, e a pessoa vê de novo no aparelho novo | `RF-ONB-REGISTRO-002`, `RN-ONB-REGISTRO-004`; ADR-0091; PQ-1377 |
-| ONB-P-09 | Dá para ver a apresentação de novo quando quiser? | Sim, por um item "Conhecer o app" na tela Sobre o app. Essa tela é do módulo 01 e já está aprovada, então o item entra nela numa rodada própria | `RF-ONB-MODULOS-006`, `RN-ONB-MODULOS-009`; PQ-1378 |
+| ONB-P-01 | Em que momento a apresentação aparece: antes de entrar na conta ou depois? | Depois de entrar e de ter uma família, por cima do Início. A tela de introdução aprovada continua com um único botão, quem chega por convite não encontra nada no meio do caminho, e o app já sabe quais módulos estão disponíveis (decidido em 2026-12-24, ONB-P-01) | `RF-ONB-MODULOS-001`, `RN-ONB-MODULOS-001`; PQ-1370 |
+| ONB-P-02 | Quem toca em "Pular" viu a apresentação? | Sim. Tudo o que estava por ver fica gravado como visto, e só uma novidade futura aparece (decidido em 2026-12-24, ONB-P-02) | `RF-ONB-MODULOS-003`, `RN-ONB-REGISTRO-002`; PQ-1371 |
+| ONB-P-03 | O registro é do aparelho ou da pessoa? Num tablet da família, quem entrar depois não vê | Do aparelho, como no pedido. Quem quiser rever abre pelo "Sobre o app" (decidido em 2026-12-24, ONB-P-03) | `RF-ONB-REGISTRO-001`, `RN-ONB-REGISTRO-001`; PQ-1372 |
+| ONB-P-04 | O que vê quem já usa o app no dia em que a apresentação for lançada? | A apresentação inteira, uma vez. O aparelho ainda não tem registro, então nada foi visto (decidido em 2026-12-24, ONB-P-04) | `RF-ONB-NOVIDADE-001`, `RN-ONB-NOVIDADE-003`; PQ-1373 |
+| ONB-P-05 | O que conta como alteração de um módulo? | Só uma funcionalidade nova que a pessoa consegue usar, marcada por quem a entrega. Correção, ajuste visual e troca de texto não reabrem a apresentação (decidido em 2026-12-24, ONB-P-05) | `RF-ONB-NOVIDADE-001`, `RN-ONB-NOVIDADE-001`; PQ-1374 |
+| ONB-P-06 | E quem ficou várias versões sem atualizar? | Uma página por módulo, com as novidades que não viu, no máximo as três mais recentes (decidido em 2026-12-24, ONB-P-06) | `RF-ONB-NOVIDADE-003`, `RN-ONB-NOVIDADE-004`; PQ-1375 |
+| ONB-P-07 | Módulo que ainda não foi liberado aparece? | Não. A página dele aparece quando ele for liberado naquele aparelho, como módulo novo. Hoje isso vale para Tarefas e calendário (decidido em 2026-12-24, ONB-P-07) | `RF-ONB-NOVIDADE-002`, `RN-ONB-MODULOS-003`; PQ-1376 |
+| ONB-P-08 | Trocar de celular e restaurar o backup conta como instalação nova? | Sim. O registro fica fora do backup, e a pessoa vê de novo no aparelho novo (decidido em 2026-12-24, ONB-P-08) | `RF-ONB-REGISTRO-002`, `RN-ONB-REGISTRO-004`; ADR-0091; PQ-1377 |
+| ONB-P-09 | Dá para ver a apresentação de novo quando quiser? | Sim, por um item "Conhecer o app" na tela Sobre o app. Essa tela é do módulo 01 e já está aprovada, então o item entra nela numa rodada própria (decidido em 2026-12-24, ONB-P-09) | `RF-ONB-MODULOS-006`, `RN-ONB-MODULOS-009`; PQ-1378 |

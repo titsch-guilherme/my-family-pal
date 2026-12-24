@@ -104,7 +104,7 @@ A etapa de cada componente é a pasta do link (`2-em-revisao/…`, `3-aprovado/�
 
 | Componente | Classes principais | Origem | Situação |
 |---|---|---|---|
-| [ModuleScene](2-em-revisao/ModuleScene/README.md) | `mfp-module-scene` + `--still`; `__n`, `__a`, `__b`, `__c`, `__d1` a `__d4` | `RF-ONB-MODULOS-004` | em revisão |
+| [ModuleScene](3-aprovado/ModuleScene/README.md) | `mfp-module-scene` + `--still`; `__n`, `__a`, `__b`, `__c`, `__d1` a `__d4` | `RF-ONB-MODULOS-004` | aprovado (r01 do módulo 09) |
 
 ### Backoffice
 

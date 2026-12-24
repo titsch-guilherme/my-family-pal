@@ -1,12 +1,13 @@
 ---
 id: ART-APRESENTACOES
-status: proposto
+status: aprovado
 titulo: Páginas da apresentação dos módulos
 modulos: [09-onboarding]
 requisitos: [RF-ONB-*]
 deriva_de: [01-requisitos-funcionais/09-onboarding, DEC-1370, DEC-1372]
 afeta: [app-android, app-ios, web-app]
 atualizado: 2026-12-24
+aprovado_em: 2026-12-24   # revisão holística (09-onboarding)
 ---
 
 # Páginas da apresentação dos módulos

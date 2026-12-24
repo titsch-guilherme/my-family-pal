@@ -55,7 +55,7 @@ O `ci-docs` roda `navigation_map.py verificar` e falha quando uma tela da lista 
 | [03. Estrelas e recompensas](3-aprovado/tarefas-e-calendario/03-estrelas-e-recompensas/README.md) | Tarefas e calendário |
 | [04. O calendário da família](3-aprovado/tarefas-e-calendario/04-o-calendario/README.md) | Tarefas e calendário |
 | [05. Conectar agendas e receber lembretes](3-aprovado/tarefas-e-calendario/05-agendas-e-lembretes/README.md) | Tarefas e calendário |
-| [01. Apresentação e novidades](2-em-revisao/onboarding/01-apresentacao-e-novidades/README.md) | Onboarding |
+| [01. Apresentação e novidades](3-aprovado/onboarding/01-apresentacao-e-novidades/README.md) | Onboarding |
 | Objetivos e progresso (sem fluxo ainda; só o esboço do [protótipo inicial](../_arquivo/0-prototipo-inicial/README.md)) | Saúde |
 | Assistente (sem fluxo ainda; telas em [`../telas/assistente-ia.md`](../telas/assistente-ia.md)) | Assistente |
 

@@ -1,6 +1,6 @@
 ---
 id: HU-ONB-NOVIDADE
-status: proposto
+status: aprovado
 deriva_de: [01-requisitos-funcionais/09-onboarding/capacidades/novidades]
 afeta: [app-android, app-ios, web-app]
 atualizado: 2026-12-24
@@ -62,7 +62,7 @@ Cenário: Quem já usava o app antes da apresentação existir
 
 **Como** membro, **quero** conhecer um módulo quando ele chega ao meu app, **para** saber que ele existe e para que serve.
 
-- Origem: pedido de 2026-12-24 (`DEC-1372`); liberação posterior: [sugestão ONB-P-07].
+- Origem: pedido de 2026-12-24 (`DEC-1372`); liberação posterior: (decidido em 2026-12-24, ONB-P-07).
 - Regras: `RN-ONB-NOVIDADE-002`, `RN-ONB-MODULOS-003`.
 - Fluxo: `FL-ONB-NOVIDADE-01`.
 - Componentes: app-android, app-ios, web-app.
@@ -98,7 +98,7 @@ Cenário: Módulo novo já na segunda revisão
 
 **Como** membro que demorou a atualizar, **quero** ver as novidades de cada módulo juntas, **para** não passar por muitas páginas.
 
-- Origem: [sugestão ONB-P-06].
+- Origem: (decidido em 2026-12-24, ONB-P-06).
 - Regras: `RN-ONB-NOVIDADE-004`.
 - Fluxo: `FL-ONB-NOVIDADE-01`.
 - Componentes: app-android, app-ios, web-app.

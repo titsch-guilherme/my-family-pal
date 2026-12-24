@@ -1,6 +1,6 @@
 ---
 id: FL-ONB-MODULOS
-status: proposto
+status: aprovado
 deriva_de: [01-requisitos-funcionais/09-onboarding/capacidades/apresentacao-dos-modulos]
 afeta: [app-android, app-ios, web-app]
 atualizado: 2026-12-24

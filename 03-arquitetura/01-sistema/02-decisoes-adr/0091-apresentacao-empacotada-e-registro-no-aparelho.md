@@ -1,9 +1,10 @@
 ---
 id: ADR-0091
-status: proposto
+status: aprovado
 deriva_de: [DEC-1370, DEC-1371, DEC-1372, 01-requisitos-funcionais/09-onboarding, ADR-0038, ADR-0080]
 afeta: [app-android, app-ios, web-app]
 atualizado: 2026-12-24
+aprovado_em: 2026-12-24   # revisão holística (09-onboarding)
 ---
 
 # ADR-0091 — Apresentação empacotada no app, cenas nativas e registro no aparelho

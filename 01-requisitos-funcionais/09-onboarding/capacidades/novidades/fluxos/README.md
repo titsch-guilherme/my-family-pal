@@ -1,6 +1,6 @@
 ---
 id: FL-ONB-NOVIDADE
-status: proposto
+status: aprovado
 deriva_de: [01-requisitos-funcionais/09-onboarding/capacidades/novidades]
 afeta: [app-android, app-ios, web-app]
 atualizado: 2026-12-24

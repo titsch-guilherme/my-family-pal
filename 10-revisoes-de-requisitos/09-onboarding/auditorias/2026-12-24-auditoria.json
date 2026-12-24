@@ -3,10 +3,10 @@
   "titulo": "09-onboarding",
   "sigla": "ONB",
   "data": "2026-12-24",
-  "gerado_em": "2026-12-24T04:04:10",
+  "gerado_em": "2026-12-24T04:20:40",
   "total_rf": 13,
-  "prontos": 0,
-  "percentual": 0.0,
+  "prontos": 13,
+  "percentual": 100.0,
   "rfs": [
     {
       "id": "RF-ONB-MODULOS-001",
@@ -24,15 +24,15 @@
           "grupo": "Requisito",
           "chave": "aprovado",
           "rotulo": "Requisito aprovado",
-          "status": "falha",
-          "detalhe": "status `proposto`"
+          "status": "ok",
+          "detalhe": "status `aprovado`"
         },
         {
           "grupo": "Requisito",
           "chave": "sugestoes",
           "rotulo": "Sem sugestão a confirmar",
-          "status": "falha",
-          "detalhe": "ONB-P-01"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Requisito",
@@ -45,8 +45,8 @@
           "grupo": "Requisito",
           "chave": "casos",
           "rotulo": "Casos de teste com camada",
-          "status": "falha",
-          "detalhe": "a aprovar; cenários por camada: Unitário 2, Mockado 3, Screenshot 1, E2E 3"
+          "status": "ok",
+          "detalhe": "aprovados na rodada 2026-12-24-r01; cenários por camada: Unitário 2, Mockado 3, Screenshot 1, E2E 3"
         },
         {
           "grupo": "Requisito",
@@ -73,8 +73,8 @@
           "grupo": "Arquitetura",
           "chave": "adr",
           "rotulo": "ADRs aprovados",
-          "status": "falha",
-          "detalhe": "ADR-0091 (proposto)"
+          "status": "ok",
+          "detalhe": "ADR-0091"
         },
         {
           "grupo": "Arquitetura",
@@ -108,8 +108,8 @@
           "grupo": "Design",
           "chave": "tela_aprovada",
           "rotulo": "Telas aprovadas",
-          "status": "falha",
-          "detalhe": "ApresentacaoModulos (em revisão)"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Design",
@@ -122,8 +122,8 @@
           "grupo": "Design",
           "chave": "componentes",
           "rotulo": "Componentes aprovados",
-          "status": "falha",
-          "detalhe": "ModuleScene (em revisão)"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Design",
@@ -133,9 +133,9 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 6,
+      "falhas": 0,
       "avisos": 1,
-      "pronto": false
+      "pronto": true
     },
     {
       "id": "RF-ONB-MODULOS-002",
@@ -153,8 +153,8 @@
           "grupo": "Requisito",
           "chave": "aprovado",
           "rotulo": "Requisito aprovado",
-          "status": "falha",
-          "detalhe": "status `proposto`"
+          "status": "ok",
+          "detalhe": "status `aprovado`"
         },
         {
           "grupo": "Requisito",
@@ -174,8 +174,8 @@
           "grupo": "Requisito",
           "chave": "casos",
           "rotulo": "Casos de teste com camada",
-          "status": "falha",
-          "detalhe": "a aprovar; cenários por camada: Mockado 5, Screenshot 3, E2E 3"
+          "status": "ok",
+          "detalhe": "aprovados na rodada 2026-12-24-r01; cenários por camada: Mockado 5, Screenshot 3, E2E 3"
         },
         {
           "grupo": "Requisito",
@@ -202,8 +202,8 @@
           "grupo": "Arquitetura",
           "chave": "adr",
           "rotulo": "ADRs aprovados",
-          "status": "falha",
-          "detalhe": "ADR-0091 (proposto)"
+          "status": "ok",
+          "detalhe": "ADR-0091"
         },
         {
           "grupo": "Arquitetura",
@@ -237,8 +237,8 @@
           "grupo": "Design",
           "chave": "tela_aprovada",
           "rotulo": "Telas aprovadas",
-          "status": "falha",
-          "detalhe": "ApresentacaoModulos (em revisão)"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Design",
@@ -251,8 +251,8 @@
           "grupo": "Design",
           "chave": "componentes",
           "rotulo": "Componentes aprovados",
-          "status": "falha",
-          "detalhe": "ModuleScene (em revisão)"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Design",
@@ -262,9 +262,9 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 5,
+      "falhas": 0,
       "avisos": 1,
-      "pronto": false
+      "pronto": true
     },
     {
       "id": "RF-ONB-MODULOS-003",
@@ -282,15 +282,15 @@
           "grupo": "Requisito",
           "chave": "aprovado",
           "rotulo": "Requisito aprovado",
-          "status": "falha",
-          "detalhe": "status `proposto`"
+          "status": "ok",
+          "detalhe": "status `aprovado`"
         },
         {
           "grupo": "Requisito",
           "chave": "sugestoes",
           "rotulo": "Sem sugestão a confirmar",
-          "status": "falha",
-          "detalhe": "ONB-P-02"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Requisito",
@@ -303,8 +303,8 @@
           "grupo": "Requisito",
           "chave": "casos",
           "rotulo": "Casos de teste com camada",
-          "status": "falha",
-          "detalhe": "a aprovar; cenários por camada: Unitário 1, Mockado 1, Screenshot 2, E2E 2"
+          "status": "ok",
+          "detalhe": "aprovados na rodada 2026-12-24-r01; cenários por camada: Unitário 1, Mockado 1, Screenshot 2, E2E 2"
         },
         {
           "grupo": "Requisito",
@@ -331,8 +331,8 @@
           "grupo": "Arquitetura",
           "chave": "adr",
           "rotulo": "ADRs aprovados",
-          "status": "falha",
-          "detalhe": "ADR-0091 (proposto)"
+          "status": "ok",
+          "detalhe": "ADR-0091"
         },
         {
           "grupo": "Arquitetura",
@@ -366,8 +366,8 @@
           "grupo": "Design",
           "chave": "tela_aprovada",
           "rotulo": "Telas aprovadas",
-          "status": "falha",
-          "detalhe": "ApresentacaoModulos (em revisão)"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Design",
@@ -380,8 +380,8 @@
           "grupo": "Design",
           "chave": "componentes",
           "rotulo": "Componentes aprovados",
-          "status": "falha",
-          "detalhe": "ModuleScene (em revisão)"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Design",
@@ -391,9 +391,9 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 6,
+      "falhas": 0,
       "avisos": 1,
-      "pronto": false
+      "pronto": true
     },
     {
       "id": "RF-ONB-MODULOS-004",
@@ -411,8 +411,8 @@
           "grupo": "Requisito",
           "chave": "aprovado",
           "rotulo": "Requisito aprovado",
-          "status": "falha",
-          "detalhe": "status `proposto`"
+          "status": "ok",
+          "detalhe": "status `aprovado`"
         },
         {
           "grupo": "Requisito",
@@ -432,8 +432,8 @@
           "grupo": "Requisito",
           "chave": "casos",
           "rotulo": "Casos de teste com camada",
-          "status": "falha",
-          "detalhe": "a aprovar; cenários por camada: Mockado 3, Screenshot 3"
+          "status": "ok",
+          "detalhe": "aprovados na rodada 2026-12-24-r01; cenários por camada: Mockado 3, Screenshot 3"
         },
         {
           "grupo": "Requisito",
@@ -460,8 +460,8 @@
           "grupo": "Arquitetura",
           "chave": "adr",
           "rotulo": "ADRs aprovados",
-          "status": "falha",
-          "detalhe": "ADR-0091 (proposto)"
+          "status": "ok",
+          "detalhe": "ADR-0091"
         },
         {
           "grupo": "Arquitetura",
@@ -495,8 +495,8 @@
           "grupo": "Design",
           "chave": "tela_aprovada",
           "rotulo": "Telas aprovadas",
-          "status": "falha",
-          "detalhe": "ApresentacaoModulos (em revisão)"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Design",
@@ -509,8 +509,8 @@
           "grupo": "Design",
           "chave": "componentes",
           "rotulo": "Componentes aprovados",
-          "status": "falha",
-          "detalhe": "ModuleScene (em revisão)"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Design",
@@ -520,9 +520,9 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 5,
+      "falhas": 0,
       "avisos": 1,
-      "pronto": false
+      "pronto": true
     },
     {
       "id": "RF-ONB-MODULOS-005",
@@ -540,8 +540,8 @@
           "grupo": "Requisito",
           "chave": "aprovado",
           "rotulo": "Requisito aprovado",
-          "status": "falha",
-          "detalhe": "status `proposto`"
+          "status": "ok",
+          "detalhe": "status `aprovado`"
         },
         {
           "grupo": "Requisito",
@@ -561,8 +561,8 @@
           "grupo": "Requisito",
           "chave": "casos",
           "rotulo": "Casos de teste com camada",
-          "status": "falha",
-          "detalhe": "a aprovar; cenários por camada: Mockado 2, Screenshot 2, E2E 1"
+          "status": "ok",
+          "detalhe": "aprovados na rodada 2026-12-24-r01; cenários por camada: Mockado 2, Screenshot 2, E2E 1"
         },
         {
           "grupo": "Requisito",
@@ -589,8 +589,8 @@
           "grupo": "Arquitetura",
           "chave": "adr",
           "rotulo": "ADRs aprovados",
-          "status": "falha",
-          "detalhe": "ADR-0091 (proposto)"
+          "status": "ok",
+          "detalhe": "ADR-0091"
         },
         {
           "grupo": "Arquitetura",
@@ -624,8 +624,8 @@
           "grupo": "Design",
           "chave": "tela_aprovada",
           "rotulo": "Telas aprovadas",
-          "status": "falha",
-          "detalhe": "ApresentacaoModulos (em revisão)"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Design",
@@ -638,8 +638,8 @@
           "grupo": "Design",
           "chave": "componentes",
           "rotulo": "Componentes aprovados",
-          "status": "falha",
-          "detalhe": "ModuleScene (em revisão)"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Design",
@@ -649,9 +649,9 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 5,
+      "falhas": 0,
       "avisos": 1,
-      "pronto": false
+      "pronto": true
     },
     {
       "id": "RF-ONB-MODULOS-006",
@@ -669,15 +669,15 @@
           "grupo": "Requisito",
           "chave": "aprovado",
           "rotulo": "Requisito aprovado",
-          "status": "falha",
-          "detalhe": "status `proposto`"
+          "status": "ok",
+          "detalhe": "status `aprovado`"
         },
         {
           "grupo": "Requisito",
           "chave": "sugestoes",
           "rotulo": "Sem sugestão a confirmar",
-          "status": "falha",
-          "detalhe": "ONB-P-09"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Requisito",
@@ -690,8 +690,8 @@
           "grupo": "Requisito",
           "chave": "casos",
           "rotulo": "Casos de teste com camada",
-          "status": "falha",
-          "detalhe": "a aprovar; cenários por camada: Unitário 1, Mockado 1, E2E 1"
+          "status": "ok",
+          "detalhe": "aprovados na rodada 2026-12-24-r01; cenários por camada: Unitário 1, Mockado 1, E2E 1"
         },
         {
           "grupo": "Requisito",
@@ -718,8 +718,8 @@
           "grupo": "Arquitetura",
           "chave": "adr",
           "rotulo": "ADRs aprovados",
-          "status": "falha",
-          "detalhe": "ADR-0091 (proposto)"
+          "status": "ok",
+          "detalhe": "ADR-0091"
         },
         {
           "grupo": "Arquitetura",
@@ -753,8 +753,8 @@
           "grupo": "Design",
           "chave": "tela_aprovada",
           "rotulo": "Telas aprovadas",
-          "status": "falha",
-          "detalhe": "ApresentacaoModulos (em revisão)"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Design",
@@ -767,8 +767,8 @@
           "grupo": "Design",
           "chave": "componentes",
           "rotulo": "Componentes aprovados",
-          "status": "falha",
-          "detalhe": "ModuleScene (em revisão)"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Design",
@@ -778,9 +778,9 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 6,
+      "falhas": 0,
       "avisos": 1,
-      "pronto": false
+      "pronto": true
     },
     {
       "id": "RF-ONB-MODULOS-007",
@@ -798,8 +798,8 @@
           "grupo": "Requisito",
           "chave": "aprovado",
           "rotulo": "Requisito aprovado",
-          "status": "falha",
-          "detalhe": "status `proposto`"
+          "status": "ok",
+          "detalhe": "status `aprovado`"
         },
         {
           "grupo": "Requisito",
@@ -819,8 +819,8 @@
           "grupo": "Requisito",
           "chave": "casos",
           "rotulo": "Casos de teste com camada",
-          "status": "falha",
-          "detalhe": "a aprovar; cenários por camada: Unitário 1, Mockado 2"
+          "status": "ok",
+          "detalhe": "aprovados na rodada 2026-12-24-r01; cenários por camada: Unitário 1, Mockado 2"
         },
         {
           "grupo": "Requisito",
@@ -847,8 +847,8 @@
           "grupo": "Arquitetura",
           "chave": "adr",
           "rotulo": "ADRs aprovados",
-          "status": "falha",
-          "detalhe": "ADR-0091 (proposto)"
+          "status": "ok",
+          "detalhe": "ADR-0091"
         },
         {
           "grupo": "Arquitetura",
@@ -882,8 +882,8 @@
           "grupo": "Design",
           "chave": "tela_aprovada",
           "rotulo": "Telas aprovadas",
-          "status": "falha",
-          "detalhe": "ApresentacaoModulos (em revisão)"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Design",
@@ -896,8 +896,8 @@
           "grupo": "Design",
           "chave": "componentes",
           "rotulo": "Componentes aprovados",
-          "status": "falha",
-          "detalhe": "ModuleScene (em revisão)"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Design",
@@ -907,9 +907,9 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 5,
+      "falhas": 0,
       "avisos": 1,
-      "pronto": false
+      "pronto": true
     },
     {
       "id": "RF-ONB-NOVIDADE-001",
@@ -927,8 +927,8 @@
           "grupo": "Requisito",
           "chave": "aprovado",
           "rotulo": "Requisito aprovado",
-          "status": "falha",
-          "detalhe": "status `proposto`"
+          "status": "ok",
+          "detalhe": "status `aprovado`"
         },
         {
           "grupo": "Requisito",
@@ -948,8 +948,8 @@
           "grupo": "Requisito",
           "chave": "casos",
           "rotulo": "Casos de teste com camada",
-          "status": "falha",
-          "detalhe": "a aprovar; cenários por camada: Unitário 5, Mockado 1, Screenshot 2, E2E 1"
+          "status": "ok",
+          "detalhe": "aprovados na rodada 2026-12-24-r01; cenários por camada: Unitário 5, Mockado 1, Screenshot 2, E2E 1"
         },
         {
           "grupo": "Requisito",
@@ -976,8 +976,8 @@
           "grupo": "Arquitetura",
           "chave": "adr",
           "rotulo": "ADRs aprovados",
-          "status": "falha",
-          "detalhe": "ADR-0091 (proposto)"
+          "status": "ok",
+          "detalhe": "ADR-0091"
         },
         {
           "grupo": "Arquitetura",
@@ -1011,8 +1011,8 @@
           "grupo": "Design",
           "chave": "tela_aprovada",
           "rotulo": "Telas aprovadas",
-          "status": "falha",
-          "detalhe": "ApresentacaoModulos (em revisão)"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Design",
@@ -1025,8 +1025,8 @@
           "grupo": "Design",
           "chave": "componentes",
           "rotulo": "Componentes aprovados",
-          "status": "falha",
-          "detalhe": "ModuleScene (em revisão)"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Design",
@@ -1036,9 +1036,9 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 5,
+      "falhas": 0,
       "avisos": 1,
-      "pronto": false
+      "pronto": true
     },
     {
       "id": "RF-ONB-NOVIDADE-002",
@@ -1056,15 +1056,15 @@
           "grupo": "Requisito",
           "chave": "aprovado",
           "rotulo": "Requisito aprovado",
-          "status": "falha",
-          "detalhe": "status `proposto`"
+          "status": "ok",
+          "detalhe": "status `aprovado`"
         },
         {
           "grupo": "Requisito",
           "chave": "sugestoes",
           "rotulo": "Sem sugestão a confirmar",
-          "status": "falha",
-          "detalhe": "ONB-P-07"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Requisito",
@@ -1077,8 +1077,8 @@
           "grupo": "Requisito",
           "chave": "casos",
           "rotulo": "Casos de teste com camada",
-          "status": "falha",
-          "detalhe": "a aprovar; cenários por camada: Unitário 3, Mockado 1, Screenshot 1"
+          "status": "ok",
+          "detalhe": "aprovados na rodada 2026-12-24-r01; cenários por camada: Unitário 3, Mockado 1, Screenshot 1"
         },
         {
           "grupo": "Requisito",
@@ -1105,8 +1105,8 @@
           "grupo": "Arquitetura",
           "chave": "adr",
           "rotulo": "ADRs aprovados",
-          "status": "falha",
-          "detalhe": "ADR-0091 (proposto)"
+          "status": "ok",
+          "detalhe": "ADR-0091"
         },
         {
           "grupo": "Arquitetura",
@@ -1140,8 +1140,8 @@
           "grupo": "Design",
           "chave": "tela_aprovada",
           "rotulo": "Telas aprovadas",
-          "status": "falha",
-          "detalhe": "ApresentacaoModulos (em revisão)"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Design",
@@ -1154,8 +1154,8 @@
           "grupo": "Design",
           "chave": "componentes",
           "rotulo": "Componentes aprovados",
-          "status": "falha",
-          "detalhe": "ModuleScene (em revisão)"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Design",
@@ -1165,9 +1165,9 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 6,
+      "falhas": 0,
       "avisos": 1,
-      "pronto": false
+      "pronto": true
     },
     {
       "id": "RF-ONB-NOVIDADE-003",
@@ -1185,15 +1185,15 @@
           "grupo": "Requisito",
           "chave": "aprovado",
           "rotulo": "Requisito aprovado",
-          "status": "falha",
-          "detalhe": "status `proposto`"
+          "status": "ok",
+          "detalhe": "status `aprovado`"
         },
         {
           "grupo": "Requisito",
           "chave": "sugestoes",
           "rotulo": "Sem sugestão a confirmar",
-          "status": "falha",
-          "detalhe": "ONB-P-06"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Requisito",
@@ -1206,8 +1206,8 @@
           "grupo": "Requisito",
           "chave": "casos",
           "rotulo": "Casos de teste com camada",
-          "status": "falha",
-          "detalhe": "a aprovar; cenários por camada: Unitário 2, Screenshot 1"
+          "status": "ok",
+          "detalhe": "aprovados na rodada 2026-12-24-r01; cenários por camada: Unitário 2, Screenshot 1"
         },
         {
           "grupo": "Requisito",
@@ -1234,8 +1234,8 @@
           "grupo": "Arquitetura",
           "chave": "adr",
           "rotulo": "ADRs aprovados",
-          "status": "falha",
-          "detalhe": "ADR-0091 (proposto)"
+          "status": "ok",
+          "detalhe": "ADR-0091"
         },
         {
           "grupo": "Arquitetura",
@@ -1269,8 +1269,8 @@
           "grupo": "Design",
           "chave": "tela_aprovada",
           "rotulo": "Telas aprovadas",
-          "status": "falha",
-          "detalhe": "ApresentacaoModulos (em revisão)"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Design",
@@ -1283,8 +1283,8 @@
           "grupo": "Design",
           "chave": "componentes",
           "rotulo": "Componentes aprovados",
-          "status": "falha",
-          "detalhe": "ModuleScene (em revisão)"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Design",
@@ -1294,9 +1294,9 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 6,
+      "falhas": 0,
       "avisos": 1,
-      "pronto": false
+      "pronto": true
     },
     {
       "id": "RF-ONB-REGISTRO-001",
@@ -1314,8 +1314,8 @@
           "grupo": "Requisito",
           "chave": "aprovado",
           "rotulo": "Requisito aprovado",
-          "status": "falha",
-          "detalhe": "status `proposto`"
+          "status": "ok",
+          "detalhe": "status `aprovado`"
         },
         {
           "grupo": "Requisito",
@@ -1335,8 +1335,8 @@
           "grupo": "Requisito",
           "chave": "casos",
           "rotulo": "Casos de teste com camada",
-          "status": "falha",
-          "detalhe": "a aprovar; cenários por camada: Unitário 4, Mockado 1, E2E 3"
+          "status": "ok",
+          "detalhe": "aprovados na rodada 2026-12-24-r01; cenários por camada: Unitário 4, Mockado 1, E2E 3"
         },
         {
           "grupo": "Requisito",
@@ -1363,8 +1363,8 @@
           "grupo": "Arquitetura",
           "chave": "adr",
           "rotulo": "ADRs aprovados",
-          "status": "falha",
-          "detalhe": "ADR-0091 (proposto)"
+          "status": "ok",
+          "detalhe": "ADR-0091"
         },
         {
           "grupo": "Arquitetura",
@@ -1398,8 +1398,8 @@
           "grupo": "Design",
           "chave": "tela_aprovada",
           "rotulo": "Telas aprovadas",
-          "status": "falha",
-          "detalhe": "ApresentacaoModulos (em revisão)"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Design",
@@ -1412,8 +1412,8 @@
           "grupo": "Design",
           "chave": "componentes",
           "rotulo": "Componentes aprovados",
-          "status": "falha",
-          "detalhe": "ModuleScene (em revisão)"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Design",
@@ -1423,9 +1423,9 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 5,
+      "falhas": 0,
       "avisos": 1,
-      "pronto": false
+      "pronto": true
     },
     {
       "id": "RF-ONB-REGISTRO-002",
@@ -1443,8 +1443,8 @@
           "grupo": "Requisito",
           "chave": "aprovado",
           "rotulo": "Requisito aprovado",
-          "status": "falha",
-          "detalhe": "status `proposto`"
+          "status": "ok",
+          "detalhe": "status `aprovado`"
         },
         {
           "grupo": "Requisito",
@@ -1464,8 +1464,8 @@
           "grupo": "Requisito",
           "chave": "casos",
           "rotulo": "Casos de teste com camada",
-          "status": "falha",
-          "detalhe": "a aprovar; cenários por camada: Unitário 2, Mockado 2, E2E 3"
+          "status": "ok",
+          "detalhe": "aprovados na rodada 2026-12-24-r01; cenários por camada: Unitário 2, Mockado 2, E2E 3"
         },
         {
           "grupo": "Requisito",
@@ -1492,8 +1492,8 @@
           "grupo": "Arquitetura",
           "chave": "adr",
           "rotulo": "ADRs aprovados",
-          "status": "falha",
-          "detalhe": "ADR-0091 (proposto)"
+          "status": "ok",
+          "detalhe": "ADR-0091"
         },
         {
           "grupo": "Arquitetura",
@@ -1527,8 +1527,8 @@
           "grupo": "Design",
           "chave": "tela_aprovada",
           "rotulo": "Telas aprovadas",
-          "status": "falha",
-          "detalhe": "ApresentacaoModulos (em revisão)"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Design",
@@ -1541,8 +1541,8 @@
           "grupo": "Design",
           "chave": "componentes",
           "rotulo": "Componentes aprovados",
-          "status": "falha",
-          "detalhe": "ModuleScene (em revisão)"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Design",
@@ -1552,9 +1552,9 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 5,
+      "falhas": 0,
       "avisos": 1,
-      "pronto": false
+      "pronto": true
     },
     {
       "id": "RF-ONB-REGISTRO-003",
@@ -1572,8 +1572,8 @@
           "grupo": "Requisito",
           "chave": "aprovado",
           "rotulo": "Requisito aprovado",
-          "status": "falha",
-          "detalhe": "status `proposto`"
+          "status": "ok",
+          "detalhe": "status `aprovado`"
         },
         {
           "grupo": "Requisito",
@@ -1593,8 +1593,8 @@
           "grupo": "Requisito",
           "chave": "casos",
           "rotulo": "Casos de teste com camada",
-          "status": "falha",
-          "detalhe": "a aprovar; cenários por camada: Unitário 2, Mockado 2, E2E 1"
+          "status": "ok",
+          "detalhe": "aprovados na rodada 2026-12-24-r01; cenários por camada: Unitário 2, Mockado 2, E2E 1"
         },
         {
           "grupo": "Requisito",
@@ -1621,8 +1621,8 @@
           "grupo": "Arquitetura",
           "chave": "adr",
           "rotulo": "ADRs aprovados",
-          "status": "falha",
-          "detalhe": "ADR-0091 (proposto)"
+          "status": "ok",
+          "detalhe": "ADR-0091"
         },
         {
           "grupo": "Arquitetura",
@@ -1656,8 +1656,8 @@
           "grupo": "Design",
           "chave": "tela_aprovada",
           "rotulo": "Telas aprovadas",
-          "status": "falha",
-          "detalhe": "ApresentacaoModulos (em revisão)"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Design",
@@ -1670,8 +1670,8 @@
           "grupo": "Design",
           "chave": "componentes",
           "rotulo": "Componentes aprovados",
-          "status": "falha",
-          "detalhe": "ModuleScene (em revisão)"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Design",
@@ -1681,429 +1681,153 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 5,
+      "falhas": 0,
       "avisos": 1,
-      "pronto": false
+      "pronto": true
     }
   ],
-  "bloqueios": [
-    {
-      "chave": "ADR:ADR-0091",
-      "tipo": "ADR",
-      "rotulo": "ADR-0091 — Apresentação empacotada no app, cenas nativas e registro no aparelho",
-      "situacao": "proposto",
-      "rfs": [
-        "RF-ONB-MODULOS-001",
-        "RF-ONB-MODULOS-002",
-        "RF-ONB-MODULOS-003",
-        "RF-ONB-MODULOS-004",
-        "RF-ONB-MODULOS-005",
-        "RF-ONB-MODULOS-006",
-        "RF-ONB-MODULOS-007",
-        "RF-ONB-NOVIDADE-001",
-        "RF-ONB-NOVIDADE-002",
-        "RF-ONB-NOVIDADE-003",
-        "RF-ONB-REGISTRO-001",
-        "RF-ONB-REGISTRO-002",
-        "RF-ONB-REGISTRO-003"
-      ],
-      "ausente": false,
-      "detalhes": []
-    },
-    {
-      "chave": "COMP:ModuleScene",
-      "tipo": "COMP",
-      "rotulo": "Componente ModuleScene",
-      "situacao": "em revisão",
-      "rfs": [
-        "RF-ONB-MODULOS-001",
-        "RF-ONB-MODULOS-002",
-        "RF-ONB-MODULOS-003",
-        "RF-ONB-MODULOS-004",
-        "RF-ONB-MODULOS-005",
-        "RF-ONB-MODULOS-006",
-        "RF-ONB-MODULOS-007",
-        "RF-ONB-NOVIDADE-001",
-        "RF-ONB-NOVIDADE-002",
-        "RF-ONB-NOVIDADE-003",
-        "RF-ONB-REGISTRO-001",
-        "RF-ONB-REGISTRO-002",
-        "RF-ONB-REGISTRO-003"
-      ],
-      "ausente": false,
-      "detalhes": []
-    },
-    {
-      "chave": "TELA:onboarding/ApresentacaoModulos",
-      "tipo": "TELA",
-      "rotulo": "Tela ApresentacaoModulos",
-      "situacao": "em revisão",
-      "rfs": [
-        "RF-ONB-MODULOS-001",
-        "RF-ONB-MODULOS-002",
-        "RF-ONB-MODULOS-003",
-        "RF-ONB-MODULOS-004",
-        "RF-ONB-MODULOS-005",
-        "RF-ONB-MODULOS-006",
-        "RF-ONB-MODULOS-007",
-        "RF-ONB-NOVIDADE-001",
-        "RF-ONB-NOVIDADE-002",
-        "RF-ONB-NOVIDADE-003",
-        "RF-ONB-REGISTRO-001",
-        "RF-ONB-REGISTRO-002",
-        "RF-ONB-REGISTRO-003"
-      ],
-      "ausente": false,
-      "detalhes": []
-    },
-    {
-      "chave": "RFCAP:apresentacao-dos-modulos",
-      "tipo": "RF",
-      "rotulo": "Aprovação dos RFs da capacidade apresentacao-dos-modulos",
-      "situacao": "não aprovados",
-      "rfs": [
-        "RF-ONB-MODULOS-001",
-        "RF-ONB-MODULOS-002",
-        "RF-ONB-MODULOS-003",
-        "RF-ONB-MODULOS-004",
-        "RF-ONB-MODULOS-005",
-        "RF-ONB-MODULOS-006",
-        "RF-ONB-MODULOS-007"
-      ],
-      "ausente": false,
-      "detalhes": [
-        "MODULOS-001 `proposto`",
-        "MODULOS-002 `proposto`",
-        "MODULOS-003 `proposto`",
-        "MODULOS-004 `proposto`",
-        "MODULOS-005 `proposto`",
-        "MODULOS-006 `proposto`",
-        "MODULOS-007 `proposto`"
-      ]
-    },
-    {
-      "chave": "CTCAP:apresentacao-dos-modulos",
-      "tipo": "CT",
-      "rotulo": "Aprovação dos casos de teste da capacidade apresentacao-dos-modulos",
-      "situacao": "não aprovados",
-      "rfs": [
-        "RF-ONB-MODULOS-001",
-        "RF-ONB-MODULOS-002",
-        "RF-ONB-MODULOS-003",
-        "RF-ONB-MODULOS-004",
-        "RF-ONB-MODULOS-005",
-        "RF-ONB-MODULOS-006",
-        "RF-ONB-MODULOS-007"
-      ],
-      "ausente": false,
-      "detalhes": []
-    },
-    {
-      "chave": "RFCAP:novidades",
-      "tipo": "RF",
-      "rotulo": "Aprovação dos RFs da capacidade novidades",
-      "situacao": "não aprovados",
-      "rfs": [
-        "RF-ONB-NOVIDADE-001",
-        "RF-ONB-NOVIDADE-002",
-        "RF-ONB-NOVIDADE-003"
-      ],
-      "ausente": false,
-      "detalhes": [
-        "NOVIDADE-001 `proposto`",
-        "NOVIDADE-002 `proposto`",
-        "NOVIDADE-003 `proposto`"
-      ]
-    },
-    {
-      "chave": "RFCAP:registro-no-aparelho",
-      "tipo": "RF",
-      "rotulo": "Aprovação dos RFs da capacidade registro-no-aparelho",
-      "situacao": "não aprovados",
-      "rfs": [
-        "RF-ONB-REGISTRO-001",
-        "RF-ONB-REGISTRO-002",
-        "RF-ONB-REGISTRO-003"
-      ],
-      "ausente": false,
-      "detalhes": [
-        "REGISTRO-001 `proposto`",
-        "REGISTRO-002 `proposto`",
-        "REGISTRO-003 `proposto`"
-      ]
-    },
-    {
-      "chave": "CTCAP:novidades",
-      "tipo": "CT",
-      "rotulo": "Aprovação dos casos de teste da capacidade novidades",
-      "situacao": "não aprovados",
-      "rfs": [
-        "RF-ONB-NOVIDADE-001",
-        "RF-ONB-NOVIDADE-002",
-        "RF-ONB-NOVIDADE-003"
-      ],
-      "ausente": false,
-      "detalhes": []
-    },
-    {
-      "chave": "CTCAP:registro-no-aparelho",
-      "tipo": "CT",
-      "rotulo": "Aprovação dos casos de teste da capacidade registro-no-aparelho",
-      "situacao": "não aprovados",
-      "rfs": [
-        "RF-ONB-REGISTRO-001",
-        "RF-ONB-REGISTRO-002",
-        "RF-ONB-REGISTRO-003"
-      ],
-      "ausente": false,
-      "detalhes": []
-    },
-    {
-      "chave": "PQ:ONB-P-01",
-      "tipo": "PQ",
-      "rotulo": "ONB-P-01 — Em que momento a apresentação aparece: antes de entrar na conta ou depois?",
-      "situacao": "a confirmar",
-      "rfs": [
-        "RF-ONB-MODULOS-001"
-      ],
-      "ausente": false,
-      "detalhes": []
-    },
-    {
-      "chave": "PQ:ONB-P-02",
-      "tipo": "PQ",
-      "rotulo": "ONB-P-02 — Quem toca em \"Pular\" viu a apresentação?",
-      "situacao": "a confirmar",
-      "rfs": [
-        "RF-ONB-MODULOS-003"
-      ],
-      "ausente": false,
-      "detalhes": []
-    },
-    {
-      "chave": "PQ:ONB-P-03",
-      "tipo": "PQ",
-      "rotulo": "ONB-P-03 — O registro é do aparelho ou da pessoa? Num tablet da família, quem entrar depois não vê",
-      "situacao": "a confirmar",
-      "rfs": [
-        "RF-ONB-REGISTRO-001"
-      ],
-      "ausente": false
-    },
-    {
-      "chave": "PQ:ONB-P-04",
-      "tipo": "PQ",
-      "rotulo": "ONB-P-04 — O que vê quem já usa o app no dia em que a apresentação for lançada?",
-      "situacao": "a confirmar",
-      "rfs": [
-        "RF-ONB-NOVIDADE-001"
-      ],
-      "ausente": false
-    },
-    {
-      "chave": "PQ:ONB-P-05",
-      "tipo": "PQ",
-      "rotulo": "ONB-P-05 — O que conta como alteração de um módulo?",
-      "situacao": "a confirmar",
-      "rfs": [
-        "RF-ONB-NOVIDADE-001"
-      ],
-      "ausente": false
-    },
-    {
-      "chave": "PQ:ONB-P-06",
-      "tipo": "PQ",
-      "rotulo": "ONB-P-06 — E quem ficou várias versões sem atualizar?",
-      "situacao": "a confirmar",
-      "rfs": [
-        "RF-ONB-NOVIDADE-003"
-      ],
-      "ausente": false,
-      "detalhes": []
-    },
-    {
-      "chave": "PQ:ONB-P-07",
-      "tipo": "PQ",
-      "rotulo": "ONB-P-07 — Módulo que ainda não foi liberado aparece?",
-      "situacao": "a confirmar",
-      "rfs": [
-        "RF-ONB-NOVIDADE-002"
-      ],
-      "ausente": false,
-      "detalhes": []
-    },
-    {
-      "chave": "PQ:ONB-P-08",
-      "tipo": "PQ",
-      "rotulo": "ONB-P-08 — Trocar de celular e restaurar o backup conta como instalação nova?",
-      "situacao": "a confirmar",
-      "rfs": [
-        "RF-ONB-REGISTRO-002"
-      ],
-      "ausente": false
-    },
-    {
-      "chave": "PQ:ONB-P-09",
-      "tipo": "PQ",
-      "rotulo": "ONB-P-09 — Dá para ver a apresentação de novo quando quiser?",
-      "situacao": "a confirmar",
-      "rfs": [
-        "RF-ONB-MODULOS-006"
-      ],
-      "ausente": false,
-      "detalhes": []
-    }
-  ],
+  "bloqueios": [],
   "por_tipo": {
     "MOD": {
       "total": 1,
-      "aprovado": 0,
-      "em_revisao": 1,
-      "rascunho": 0,
-      "rejeitado": 0,
-      "rev_aprovado": 0
-    },
-    "PQ": {
-      "total": 9,
-      "aprovado": 0,
-      "em_revisao": 9,
-      "rascunho": 0,
-      "rejeitado": 0,
-      "rev_aprovado": 0
-    },
-    "RF": {
-      "total": 13,
-      "aprovado": 0,
-      "em_revisao": 13,
-      "rascunho": 0,
-      "rejeitado": 0,
-      "rev_aprovado": 0
-    },
-    "CAP": {
-      "total": 3,
-      "aprovado": 0,
-      "em_revisao": 3,
-      "rascunho": 0,
-      "rejeitado": 0,
-      "rev_aprovado": 0
-    },
-    "ART": {
-      "total": 2,
       "aprovado": 1,
-      "em_revisao": 1,
+      "em_revisao": 0,
       "rascunho": 0,
       "rejeitado": 0,
       "rev_aprovado": 1
     },
-    "CT": {
+    "PQ": {
+      "total": 9,
+      "aprovado": 9,
+      "em_revisao": 0,
+      "rascunho": 0,
+      "rejeitado": 0,
+      "rev_aprovado": 9
+    },
+    "RF": {
       "total": 13,
-      "aprovado": 0,
-      "em_revisao": 13,
+      "aprovado": 13,
+      "em_revisao": 0,
       "rascunho": 0,
       "rejeitado": 0,
-      "rev_aprovado": 0
+      "rev_aprovado": 13
     },
-    "TELA": {
-      "total": 1,
-      "aprovado": 0,
-      "em_revisao": 1,
-      "rascunho": 0,
-      "rejeitado": 0,
-      "rev_aprovado": 0
-    },
-    "FLUXO": {
-      "total": 1,
-      "aprovado": 0,
-      "em_revisao": 1,
-      "rascunho": 0,
-      "rejeitado": 0,
-      "rev_aprovado": 0
-    },
-    "COMP": {
-      "total": 5,
-      "aprovado": 4,
-      "em_revisao": 1,
-      "rascunho": 0,
-      "rejeitado": 0,
-      "rev_aprovado": 4
-    },
-    "ADR": {
-      "total": 4,
+    "CAP": {
+      "total": 3,
       "aprovado": 3,
-      "em_revisao": 1,
+      "em_revisao": 0,
       "rascunho": 0,
       "rejeitado": 0,
       "rev_aprovado": 3
+    },
+    "ART": {
+      "total": 2,
+      "aprovado": 2,
+      "em_revisao": 0,
+      "rascunho": 0,
+      "rejeitado": 0,
+      "rev_aprovado": 2
+    },
+    "CT": {
+      "total": 13,
+      "aprovado": 13,
+      "em_revisao": 0,
+      "rascunho": 0,
+      "rejeitado": 0,
+      "rev_aprovado": 13
+    },
+    "TELA": {
+      "total": 1,
+      "aprovado": 1,
+      "em_revisao": 0,
+      "rascunho": 0,
+      "rejeitado": 0,
+      "rev_aprovado": 1
+    },
+    "FLUXO": {
+      "total": 1,
+      "aprovado": 1,
+      "em_revisao": 0,
+      "rascunho": 0,
+      "rejeitado": 0,
+      "rev_aprovado": 1
+    },
+    "COMP": {
+      "total": 5,
+      "aprovado": 5,
+      "em_revisao": 0,
+      "rascunho": 0,
+      "rejeitado": 0,
+      "rev_aprovado": 5
+    },
+    "ADR": {
+      "total": 4,
+      "aprovado": 4,
+      "em_revisao": 0,
+      "rascunho": 0,
+      "rejeitado": 0,
+      "rev_aprovado": 4
     }
   },
-  "falhas_por_check": {
-    "Requisito aprovado": 13,
-    "Sem sugestão a confirmar": 5,
-    "Casos de teste com camada": 13,
-    "ADRs aprovados": 13,
-    "Telas aprovadas": 13,
-    "Componentes aprovados": 13
-  },
-  "pqs_abertas": [
-    {
-      "id": "ONB-P-01",
-      "titulo": "Em que momento a apresentação aparece: antes de entrar na conta ou depois?",
-      "sugestao": "Depois de entrar e de ter uma família, por cima do Início. A tela de introdução aprovada continua com um único botão, quem chega por convite não encontra nada no meio do caminho, e o app já sabe quais módulos estão disponíveis"
-    },
-    {
-      "id": "ONB-P-02",
-      "titulo": "Quem toca em \"Pular\" viu a apresentação?",
-      "sugestao": "Sim. Tudo o que estava por ver fica gravado como visto, e só uma novidade futura aparece"
-    },
-    {
-      "id": "ONB-P-03",
-      "titulo": "O registro é do aparelho ou da pessoa? Num tablet da família, quem entrar depois não vê",
-      "sugestao": "Do aparelho, como no pedido. Quem quiser rever abre pelo \"Sobre o app\""
-    },
-    {
-      "id": "ONB-P-04",
-      "titulo": "O que vê quem já usa o app no dia em que a apresentação for lançada?",
-      "sugestao": "A apresentação inteira, uma vez. O aparelho ainda não tem registro, então nada foi visto"
-    },
-    {
-      "id": "ONB-P-05",
-      "titulo": "O que conta como alteração de um módulo?",
-      "sugestao": "Só uma funcionalidade nova que a pessoa consegue usar, marcada por quem a entrega. Correção, ajuste visual e troca de texto não reabrem a apresentação"
-    },
-    {
-      "id": "ONB-P-06",
-      "titulo": "E quem ficou várias versões sem atualizar?",
-      "sugestao": "Uma página por módulo, com as novidades que não viu, no máximo as três mais recentes"
-    },
-    {
-      "id": "ONB-P-07",
-      "titulo": "Módulo que ainda não foi liberado aparece?",
-      "sugestao": "Não. A página dele aparece quando ele for liberado naquele aparelho, como módulo novo. Hoje isso vale para Tarefas e calendário"
-    },
-    {
-      "id": "ONB-P-08",
-      "titulo": "Trocar de celular e restaurar o backup conta como instalação nova?",
-      "sugestao": "Sim. O registro fica fora do backup, e a pessoa vê de novo no aparelho novo"
-    },
-    {
-      "id": "ONB-P-09",
-      "titulo": "Dá para ver a apresentação de novo quando quiser?",
-      "sugestao": "Sim, por um item \"Conhecer o app\" na tela Sobre o app. Essa tela é do módulo 01 e já está aprovada, então o item entra nela numa rodada própria"
-    }
-  ],
+  "falhas_por_check": {},
+  "pqs_abertas": [],
   "adiadas": [],
   "avisos": [],
   "revisao_adiada": false,
   "alterados_desde_decisao": [],
   "telas_a_atualizar": [],
   "resolvidos": {
+    "MOD:09-onboarding": "aprovado na rodada 2026-12-24-r01",
+    "PQ:ONB-P-01": "decidida (registrada no módulo)",
+    "PQ:ONB-P-02": "decidida (registrada no módulo)",
+    "PQ:ONB-P-03": "decidida (registrada no módulo)",
+    "PQ:ONB-P-04": "decidida (registrada no módulo)",
+    "PQ:ONB-P-05": "decidida (registrada no módulo)",
+    "PQ:ONB-P-06": "decidida (registrada no módulo)",
+    "PQ:ONB-P-07": "decidida (registrada no módulo)",
+    "PQ:ONB-P-08": "decidida (registrada no módulo)",
+    "PQ:ONB-P-09": "decidida (registrada no módulo)",
+    "RF:RF-ONB-MODULOS-001": "aprovado na rodada 2026-12-24-r01",
+    "RF:RF-ONB-MODULOS-002": "aprovado na rodada 2026-12-24-r01",
+    "RF:RF-ONB-MODULOS-003": "aprovado na rodada 2026-12-24-r01",
+    "RF:RF-ONB-MODULOS-004": "aprovado na rodada 2026-12-24-r01",
+    "RF:RF-ONB-MODULOS-005": "aprovado na rodada 2026-12-24-r01",
+    "RF:RF-ONB-MODULOS-006": "aprovado na rodada 2026-12-24-r01",
+    "RF:RF-ONB-MODULOS-007": "aprovado na rodada 2026-12-24-r01",
+    "CAP:apresentacao-dos-modulos": "aprovado na rodada 2026-12-24-r01",
+    "RF:RF-ONB-NOVIDADE-001": "aprovado na rodada 2026-12-24-r01",
+    "RF:RF-ONB-NOVIDADE-002": "aprovado na rodada 2026-12-24-r01",
+    "RF:RF-ONB-NOVIDADE-003": "aprovado na rodada 2026-12-24-r01",
+    "CAP:novidades": "aprovado na rodada 2026-12-24-r01",
+    "RF:RF-ONB-REGISTRO-001": "aprovado na rodada 2026-12-24-r01",
+    "RF:RF-ONB-REGISTRO-002": "aprovado na rodada 2026-12-24-r01",
+    "RF:RF-ONB-REGISTRO-003": "aprovado na rodada 2026-12-24-r01",
+    "CAP:registro-no-aparelho": "aprovado na rodada 2026-12-24-r01",
+    "ART:apresentacoes": "aprovado na rodada 2026-12-24-r01",
     "ART:catalogo-de-textos": "aprovado na rodada 2026-12-22-r11 de 07-inicio",
+    "CT:RF-ONB-MODULOS-001": "aprovado na rodada 2026-12-24-r01",
+    "CT:RF-ONB-MODULOS-002": "aprovado na rodada 2026-12-24-r01",
+    "CT:RF-ONB-MODULOS-003": "aprovado na rodada 2026-12-24-r01",
+    "CT:RF-ONB-MODULOS-004": "aprovado na rodada 2026-12-24-r01",
+    "CT:RF-ONB-MODULOS-005": "aprovado na rodada 2026-12-24-r01",
+    "CT:RF-ONB-MODULOS-006": "aprovado na rodada 2026-12-24-r01",
+    "CT:RF-ONB-MODULOS-007": "aprovado na rodada 2026-12-24-r01",
+    "CT:RF-ONB-NOVIDADE-001": "aprovado na rodada 2026-12-24-r01",
+    "CT:RF-ONB-NOVIDADE-002": "aprovado na rodada 2026-12-24-r01",
+    "CT:RF-ONB-NOVIDADE-003": "aprovado na rodada 2026-12-24-r01",
+    "CT:RF-ONB-REGISTRO-001": "aprovado na rodada 2026-12-24-r01",
+    "CT:RF-ONB-REGISTRO-002": "aprovado na rodada 2026-12-24-r01",
+    "CT:RF-ONB-REGISTRO-003": "aprovado na rodada 2026-12-24-r01",
+    "TELA:onboarding/ApresentacaoModulos": "aprovado na rodada 2026-12-24-r01",
+    "FLUXO:onboarding/01-apresentacao-e-novidades": "aprovado na rodada 2026-12-24-r01",
     "COMP:Badge": "aprovado na rodada 2026-12-08-r02 de 06-landing-page",
     "COMP:Button": "aprovado na rodada 2026-12-08-r02 de 06-landing-page",
     "COMP:IconButton": "aprovado na rodada 2026-12-08-r02 de 06-landing-page",
+    "COMP:ModuleScene": "aprovado na rodada 2026-12-24-r01",
     "COMP:ProgressBar": "aprovado na rodada 2026-12-08-r02 de 06-landing-page",
     "ADR:ADR-0032": "aprovado na rodada 2026-12-08-r02 de 06-landing-page",
     "ADR:ADR-0038": "aprovado na rodada 2026-12-09-r02 de 03-saude-e-exercicios",
-    "ADR:ADR-0080": "aprovado na rodada 2026-12-16-r14 de 00-compartilhado"
+    "ADR:ADR-0080": "aprovado na rodada 2026-12-16-r14 de 00-compartilhado",
+    "ADR:ADR-0091": "aprovado na rodada 2026-12-24-r01"
   }
 }

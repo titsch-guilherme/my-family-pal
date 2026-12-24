@@ -1,6 +1,6 @@
 ---
 id: UA-ONB-REGISTRO
-status: proposto
+status: aprovado
 deriva_de: [01-requisitos-funcionais/09-onboarding/capacidades/registro-no-aparelho, 01-requisitos-funcionais/04-assistente-ia]
 afeta: [api-agente]
 atualizado: 2026-12-24

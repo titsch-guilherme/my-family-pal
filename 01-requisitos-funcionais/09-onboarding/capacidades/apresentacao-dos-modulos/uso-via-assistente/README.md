@@ -1,6 +1,6 @@
 ---
 id: UA-ONB-MODULOS
-status: proposto
+status: aprovado
 deriva_de: [01-requisitos-funcionais/09-onboarding/capacidades/apresentacao-dos-modulos, 01-requisitos-funcionais/04-assistente-ia]
 afeta: [api-agente]
 atualizado: 2026-12-24

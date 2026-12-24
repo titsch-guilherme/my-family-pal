@@ -636,16 +636,14 @@ Requisitos aprovados em 2026-12-24 (rodada r03; 51 RFs, ADR-0086 a ADR-0090). A 
 
 ### EP-29 — Módulo 09: onboarding
 
-Requisitos, ADR-0091 e protótipo propostos em 2026-12-24, à espera da primeira rodada.
+Requisitos, ADR-0091 e protótipo aprovados em 2026-12-24 (r01, DEC-1373). O código começa pelo web.
 
 | Item | Origem | Bloqueado por |
 |---|---|---|
-| Aprovar requisitos, ADR e protótipo | `09-onboarding` | rodada r01 |
-| Textos no catálogo, em pt-BR e en-US | artefato `apresentacoes` | aprovação |
-| Função que decide o que mostrar e registro no aparelho, com a mesma tabela de casos nas três plataformas | `CAP-ONB-REGISTRO`, `CAP-ONB-NOVIDADE` | aprovação |
-| Componente ModuleScene e fluxo: web, Android e iPhone | `CAP-ONB-MODULOS` | aprovação |
+| Função que decide o que mostrar e registro no aparelho, com a mesma tabela de casos nas três plataformas | `CAP-ONB-REGISTRO`, `CAP-ONB-NOVIDADE` | — |
+| Componente ModuleScene e fluxo: web, Android e iPhone | `CAP-ONB-MODULOS` | web primeiro (DEC-055) |
 | Jornadas do Maestro e do Playwright tocam em "Pular" ao chegar ao Início | ADR-0091, item 7 | entra no mesmo PR de cada plataforma |
-| Item "Conhecer o app" na tela Sobre o app | `RF-ONB-MODULOS-006`; `RF-IDF-SOBRE-002` | ONB-P-09 e rodada do módulo 01 |
+| Item "Conhecer o app" na tela Sobre o app | `RF-ONB-MODULOS-006`; `RF-IDF-SOBRE-002` | rodada do módulo 01 |
 
 ## Perguntas em aberto
 
