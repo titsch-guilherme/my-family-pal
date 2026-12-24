@@ -22,7 +22,9 @@ const setup = async () => {
   const app = buildAdminApp(
     {
       config: { ...testConfig, logLevel: 'info' },
-      families: h.repo,
+      repo: h.repo,
+      sessions: { endSessions: async () => {} },
+      accesses: { listAccesses: async () => [] },
       reveals: { save: async (commit) => void saved.push(commit) },
       idempotencyStore: new InMemoryIdempotencyStore(),
       admin: { claims: headerClaims, operators: localOperatorAccounts, channels: { [LOCAL_WEB_CLIENT]: 'web' }, confirmations: new MemoryConfirmationStore(), trail, clock, ids: { next: () => `01ADMIN${++seq}` } },

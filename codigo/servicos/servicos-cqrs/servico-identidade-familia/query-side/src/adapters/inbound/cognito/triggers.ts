@@ -94,6 +94,14 @@ export class PasswordSignInDisabledError extends Error {
   }
 }
 
+/** An operator blocked the account or its family: no sign-in and no refresh (RN-BKO-ACAO-003). */
+export class AccountBlockedError extends Error {
+  constructor() {
+    super('The account is blocked.');
+    this.name = 'AccountBlockedError';
+  }
+}
+
 export class ReservedEmailError extends Error {
   constructor() {
     super('This e-mail domain is reserved.');
@@ -281,6 +289,7 @@ export const createPreTokenHandler =
   }
   const user = await views.getUser(userId);
   const family = user?.familyId ? await views.getFamily(user.familyId) : undefined;
+  if (user?.block || family?.block) throw new AccountBlockedError();
   const { memberships, guardianOf } = familyClaims(user, family);
   const clientId = event.callerContext?.clientId;
   // Only of a registered account: nothing would erase the record of one that does not exist.

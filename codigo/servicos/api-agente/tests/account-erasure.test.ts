@@ -2,6 +2,7 @@ import { createWorker } from '@mfp/service-kit';
 import { describe, expect, it } from 'vitest';
 import { createAccountErasureHandler } from '../src/adapters/inbound/sqs/account-erasure-handler.ts';
 import { DynamoConversationRepository } from '../src/adapters/outbound/dynamodb/dynamo-conversation-repository.ts';
+import { DynamoUsageRepository } from '../src/adapters/outbound/dynamodb/dynamo-usage-repository.ts';
 import { createAccountErasure } from '../src/application/erase-account.ts';
 import { FakeTable, type Item } from './fake-table.ts';
 
@@ -26,7 +27,7 @@ const sqs = (...events: object[]) => ({ Records: events.map((detail, i) => ({ me
 
 const setup = () => {
   const table = new FakeTable([...own('g'), audit, ...own('m')]);
-  return { table, handler: createAccountErasureHandler(createAccountErasure(new DynamoConversationRepository(table, 'agente', 'agente-shared')), worker) };
+  return { table, handler: createAccountErasureHandler(createAccountErasure(new DynamoConversationRepository(table, 'agente', 'agente-shared'), new DynamoUsageRepository(table, 'agente')), worker) };
 };
 
 describe('a deleted account takes its history of the assistant along (RN-IDF-AUTH-010, RN-IA-CONVERSA-010)', () => {
@@ -46,5 +47,13 @@ describe('a deleted account takes its history of the assistant along (RN-IDF-AUT
     table.failMessagesDelete = false;
     expect(await handler(sqs(events[1]!))).toEqual({ batchItemFailures: [] });
     expect(table.items).toEqual([audit, ...own('m')]);
+  });
+
+  it('a deleted family keeps its costs for the totals of the team, without its name', async () => {
+    const { table, handler } = setup();
+    const use = (family: string, month: string) => ({ PK: `FAMILY#${family}`, SK: `USAGE#${month}`, usageMonth: month, microUsd: 5 });
+    table.items = [{ ...use('f', '2026-11'), familyName: 'Souza' }, { ...use('f', '2026-12'), familyName: 'Souza' }, { ...use('other', '2026-12'), familyName: 'Lima' }];
+    expect(await handler(sqs(event('mfp.family.FamilyDeleted.v1', { familyId: 'f' })))).toEqual({ batchItemFailures: [] });
+    expect(new Set(table.items)).toEqual(new Set([use('f', '2026-11'), use('f', '2026-12'), { ...use('other', '2026-12'), familyName: 'Lima' }]));
   });
 });
