@@ -1,9 +1,9 @@
 // @vitest-environment jsdom
-// Conversation with the assistant (components in 3-aprovado/ChatBubble, ChatFeedback, ConfirmCard, ProposalCard and Composer).
+// Conversation with the assistant (components in 3-aprovado/ChatBubble, ConfirmCard, ProposalCard and Composer; ChatFeedback of telas/assistente-ia/Assistente).
 import { cleanup, createEvent, fireEvent, render, screen, within } from '@testing-library/react';
 import { useState } from 'react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { Button, Chat, ChatBubble, ChatResult, ChatStatus, Composer, ConfirmCard, ProposalCard, type ComposerProps } from '../src/index.ts';
+import { Button, Chat, ChatBubble, ChatFeedback, ChatResult, ChatStatus, Composer, ConfirmCard, ProposalCard, type ComposerProps } from '../src/index.ts';
 
 afterEach(cleanup);
 

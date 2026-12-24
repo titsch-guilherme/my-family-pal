@@ -343,7 +343,8 @@
      "medium",
      "expanded",
      "large"
-    ]
+    ],
+    "passos": [{"esperar": "Convite cancelado."}, {"topo": true}, {"pausa": 200}]
    },
    "como_chegar": "Aba Assistente, com a conversa gravada `confirmada` dos dados de exemplo (04-assistente-ia.json): Confirmada, com resultado"
   },
