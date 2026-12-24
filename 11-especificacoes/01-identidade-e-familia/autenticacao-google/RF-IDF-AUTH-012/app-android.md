@@ -7,7 +7,7 @@ rf: RF-IDF-AUTH-012
 componente: app-android
 deriva_de: [01-requisitos-funcionais/01-identidade-e-familia/capacidades/autenticacao-google/historias-de-usuario, 10-revisoes-de-requisitos/01-identidade-e-familia]
 afeta: [app-android]
-base: a7586764057cc8fd
+base: a9aa2fa3744410bb
 atualizado: 2026-12-24
 ---
 
@@ -105,7 +105,7 @@ Variante no código: parâmetro `variant`/`size` do composable (enum na ficha do
 
 | Regra | Texto |
 |---|---|
-| `RN-IDF-AUTH-013` | **Quando a tela de conta bloqueada aparece:** quando qualquer serviço recusa um pedido por conta bloqueada (`403` com o código `account-blocked`) ou quando o login ou a renovação da sessão é recusado por esse motivo. Vale em qualquer tela, inclusive no aceite de convite e no assistente. Nenhuma outra recusa leva a ela. No login, o bloqueio só é dito depois que a pessoa prova quem é: com senha errada, vale a mensagem de sempre (`RN-IDF-SENHA-*`). Se o dispositivo só fica sabendo que a sessão terminou, vale `RF-IDF-AUTH-006`, e a tela aparece quando a pessoa tenta entrar. Sem conexão, o app ainda não sabe do bloqueio e segue `RF-APP-DADOS-003` até a primeira resposta de um serviço. |
+| `RN-IDF-AUTH-013` | **Quando a tela de conta bloqueada aparece:** quando qualquer serviço recusa um pedido por conta bloqueada (`403` com o código `account-blocked`) ou quando o login ou a renovação da sessão é recusado por esse motivo. Vale em qualquer tela, inclusive no aceite de convite e no assistente. Nenhuma outra recusa leva a ela. No login, o bloqueio só é dito depois que a pessoa prova quem é: com senha errada, vale a mensagem de sempre (`RN-IDF-SENHA-*`). Se o dispositivo só fica sabendo que a sessão terminou, vale `RF-IDF-AUTH-006`, e a tela aparece quando a pessoa tenta entrar. Sem conexão, o app ainda não sabe do bloqueio e segue as regras de [dados e conexão](../../../../00-compartilhado/capacidades/dados-e-conexao/README.md) até a primeira resposta de um serviço. |
 | `RN-IDF-AUTH-014` | **O que a tela diz:** é uma só para conta e família bloqueadas, para adulto e para dependente com conta. Diz que a conta está bloqueada, que os dados continuam guardados e que o suporte atende em `support@my-family-pal.com`, inclusive para pedir uma cópia dos dados ou a exclusão da conta, que a pessoa bloqueada não consegue fazer pelo app. Não mostra o motivo do bloqueio nem se ele é da família: isso fica com o suporte `[sugestão IDF-P-33]`. |
 | `RN-IDF-AUTH-015` | **O que acontece no dispositivo:** ao saber do bloqueio, o app encerra a sessão e apaga os dados da família guardados ali, como em "Sair da conta" (`RN-IDF-AUTH-007`), inclusive o que ainda não tinha sido enviado `[sugestão IDF-P-34]`. No servidor nada é apagado. Depois do desbloqueio, a pessoa entra de novo. |
 
@@ -150,7 +150,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Cenário | `Família bloqueada` | `fdbbe43fc4b92c16` |
 | Cenário | `Outras recusas não mostram esta tela` | `38e1af2582093d55` |
 | Cenário | `Voltar para o login` | `79c2100dfc292248` |
-| RN | `RN-IDF-AUTH-013` | `3a6cb97f244e2e76` |
+| RN | `RN-IDF-AUTH-013` | `43280ec51b8c9ba9` |
 | RN | `RN-IDF-AUTH-014` | `acdfd8049b3d3ac3` |
 | RN | `RN-IDF-AUTH-015` | `c96cb75998196539` |
 | Tela | `identidade-e-familia/ContaBloqueada` | `2bb710531e59f58b` |
@@ -171,3 +171,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | Data | Evento | Detalhe |
 |---|---|---|
 | 2026-12-24 | criada | gerada a partir do RF aprovado |
+| 2026-12-24 | base alterada | RN `RN-IDF-AUTH-013` (3a6cb97f→43280ec5) |

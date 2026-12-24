@@ -1,7 +1,7 @@
 {
   "modulo": "01-identidade-e-familia",
   "rodada": "2026-12-24-r33",
-  "gerado_em": "2026-12-24T16:34:38",
+  "gerado_em": "2026-12-24T16:38:30",
   "itens": {
     "MOD:01-identidade-e-familia": {
       "tipo": "MOD",
@@ -463,7 +463,7 @@
       "tipo": "CAP",
       "id": "CAP-IDF-AUTH",
       "titulo": "autenticacao-google",
-      "hash": "ac357396aaed3858",
+      "hash": "51481e50791820ec",
       "status_doc": "aprovado",
       "resolvido": ""
     },
