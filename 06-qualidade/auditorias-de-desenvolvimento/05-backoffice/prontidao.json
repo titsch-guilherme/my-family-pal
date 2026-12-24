@@ -1,32 +1,39 @@
 {
   "modulo": "05-backoffice",
-  "sha": "3660a8a0",
-  "data": "2026-12-24T11:47:20",
+  "sha": "91cc230f",
+  "data": "2026-12-24T15:41:07",
   "pronto": false,
-  "bloqueios": 3,
+  "bloqueios": 4,
   "secoes": [
     {
       "chave": "requisitos",
       "titulo": "Requisitos aprovados e sem mudança depois",
-      "bloqueios": [
-        "1 item(ns) aprovados e alterados depois (nova rodada, ou `recarimbar` se a correção foi mecânica): ART-TEXTOS"
-      ],
+      "bloqueios": [],
       "avisos": [],
       "resumo": "63 de 63 RFs prontos"
     },
     {
       "chave": "prototipo",
       "titulo": "Protótipos: auditoria do gabarito (controles nativos, tamanho zero, vazamento, classes, estados)",
-      "bloqueios": [],
+      "bloqueios": [
+        "a auditoria do protótipo é anterior ao protótipo atual de: Entrar (rode de novo)"
+      ],
       "avisos": [],
-      "resumo": "364 renderizações em 9 telas"
+      "resumo": "368 renderizações em 9 telas"
     },
     {
       "chave": "consistencia",
       "titulo": "Protótipos: consistência entre tamanhos, estados e telas da capacidade",
-      "bloqueios": [],
-      "avisos": [],
-      "resumo": "364 células em 9 telas"
+      "bloqueios": [
+        "a consistência dos protótipos é anterior ao protótipo atual de: Entrar (rode de novo)"
+      ],
+      "avisos": [
+        "UsoDoAssistente [parcial] `mfp-button` \"Salvar\": saiu em UsoDoAssistente: impacto@compact, impacto@expanded, impacto@large, impacto@medium; continua como era em UsoDoAssistente: config@compact, config@expanded, config@large, config@medium, foraDaFaixa@compact, foraDaFaixa@expanded (+6)",
+        "UsoDoAssistente [parcial] `mfp-button` \"Descartar\": largura/posição/fonte (2, 14, 15) → (2, 13, 15) (vigésimos da tela, px) em UsoDoAssistente: impacto@expanded; continua como era em UsoDoAssistente: config@expanded, foraDaFaixa@expanded, salvo@expanded",
+        "UsoDoAssistente [parcial] `mfp-button` \"Descartar\": largura/posição/fonte (3, 13, 15) → (3, 12, 15) (vigésimos da tela, px) em UsoDoAssistente: impacto@medium; continua como era em UsoDoAssistente: config@medium, foraDaFaixa@medium, salvo@medium",
+        "UsoDoAssistente [parcial] `mfp-button` \"Descartar\": largura/posição/fonte (5, 7, 15) → (5, 12, 15) (vigésimos da tela, px) em UsoDoAssistente: impacto@compact; continua como era em UsoDoAssistente: config@compact, foraDaFaixa@compact, salvo@compact"
+      ],
+      "resumo": "368 células em 9 telas"
     },
     {
       "chave": "textos",
