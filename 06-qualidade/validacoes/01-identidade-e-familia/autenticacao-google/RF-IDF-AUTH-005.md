@@ -17,26 +17,26 @@ Formato e regras: [`06-qualidade/validacoes`](../../README.md).
 
 Gerada pelo `validacao.py` (não edite à mão): o hash de cada artefato que esta validação cobre e a execução que o validou. `—` = ainda não validado. Se um artefato muda, o registro fica **a revalidar** (ver [Revisitar após mudança](../../README.md#revisitar-a-validação-quando-algo-muda)).
 
-| Tipo | Artefato | Hash | Validado por | Falta revalidar |
-|---|---|---|---|---|
-| RF | `RF-IDF-AUTH-005` | `7dcfe50ea49e63a3` | E2 | — |
-| Cenário | `Usuário que já participa de uma família` | `7ccf244bb30d2455` | E2 | — |
-| Cenário | `Login iniciado pelo aceite de convite` | `e78ab71d51e160a2` | E2 | — |
-| Cenário | `Usuário sem família e sem convite` | `ad657db514481f59` | E2 | — |
-| RN | `RN-IDF-AUTH-004` | `08cea709e135a000` | E2 | — |
-| RN | `RN-IDF-AUTH-005` | `fcdacab553983b0f` | E2 | — |
-| Contrato | `codigo/contratos/family/queries/GetMyContext.v1.json` | `c674cea51bdbff49` | E9 | — |
-| Tela | `identidade-e-familia/CriarFamilia` | `1cebb4dac0faaf0d` | E2 | — |
-| Tela | `identidade-e-familia/Login` | `c782f7686ef2edcc` | E10 | and, ios |
-| Tela | `identidade-e-familia/LoginComSenha` | `e28487b56b3a69eb` | E5 | — |
-| Componente | `Avatar` | `6401c9f0d21fa338` | E2 | — |
-| Componente | `Banner` | `ccded58ba9b878c6` | E2 | — |
-| Componente | `Button` | `14619664fcc3d575` | E2 | — |
-| Componente | `Field` | `d52ff7b13a7cc200` | E2 | — |
-| Componente | `IconButton` | `9f61e15a74322502` | E2 | — |
-| Componente | `ProgressBar` | `0eee6fe36a1ffd6d` | E2 | — |
-| Componente | `Sheet` | `3bc0c698c67722db` | E9 | — |
-| Fluxo | `identidade-e-familia/01-entrada` | `478aeb6db7a07c68` | E2 | — |
+| Tipo | Artefato | Hash | Validado por |
+|---|---|---|---|
+| RF | `RF-IDF-AUTH-005` | `7dcfe50ea49e63a3` | E2 |
+| Cenário | `Usuário que já participa de uma família` | `7ccf244bb30d2455` | E2 |
+| Cenário | `Login iniciado pelo aceite de convite` | `e78ab71d51e160a2` | E2 |
+| Cenário | `Usuário sem família e sem convite` | `ad657db514481f59` | E2 |
+| RN | `RN-IDF-AUTH-004` | `08cea709e135a000` | E2 |
+| RN | `RN-IDF-AUTH-005` | `fcdacab553983b0f` | E2 |
+| Contrato | `codigo/contratos/family/queries/GetMyContext.v1.json` | `c674cea51bdbff49` | E9 |
+| Tela | `identidade-e-familia/CriarFamilia` | `1cebb4dac0faaf0d` | E2 |
+| Tela | `identidade-e-familia/Login` | `c782f7686ef2edcc` | E9 |
+| Tela | `identidade-e-familia/LoginComSenha` | `e28487b56b3a69eb` | E5 |
+| Componente | `Avatar` | `6401c9f0d21fa338` | E2 |
+| Componente | `Banner` | `ccded58ba9b878c6` | E2 |
+| Componente | `Button` | `14619664fcc3d575` | E2 |
+| Componente | `Field` | `d52ff7b13a7cc200` | E2 |
+| Componente | `IconButton` | `9f61e15a74322502` | E2 |
+| Componente | `ProgressBar` | `0eee6fe36a1ffd6d` | E2 |
+| Componente | `Sheet` | `3bc0c698c67722db` | E9 |
+| Fluxo | `identidade-e-familia/01-entrada` | `478aeb6db7a07c68` | E2 |
 
 ## 1. Critérios de aceite → testes
 
@@ -95,6 +95,7 @@ Uma linha por rodada, escrita pelo `validacao.py revalidar` (`V1` = validação 
 | V6 | 2026-12-23 | só id-fam, web: Contrato `codigo/contratos/family/queries/GetMyContext.v1.json` 90ef4685→c674cea5; Componente `Sheet` falta em and, ios | C01, C02, C03 | — | E8 |
 | V7 | 2026-12-24 | só and, ios: Contrato `codigo/contratos/family/queries/GetMyContext.v1.json` falta em and, ios; Componente `Sheet` falta em and, ios | C01, C02, C03 | — | E9 |
 | V8 | 2026-12-24 | só web: Tela `identidade-e-familia/Login` 56718548→c782f768 | C01, C02, C03 | — | E10 |
+| V9 | 2026-12-24 | só and, ios: Tela `identidade-e-familia/Login` falta em and, ios | — | C01: só saiu da Login o estado bloqueada (r33, DIV-1660), que nenhum app desenhava, e os estados que este critério usa não mudaram; C02: só saiu da Login o estado bloqueada (r33, DIV-1660), que nenhum app desenhava, e os estados que este critério usa não mudaram; C03: só saiu da Login o estado bloqueada (r33, DIV-1660), que nenhum app desenhava, e os estados que este critério usa não mudaram | E9 |
 
 ## 5. Critérios retirados
 
