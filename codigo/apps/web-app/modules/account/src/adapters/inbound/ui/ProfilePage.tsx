@@ -1,7 +1,7 @@
 // `/account/profile`: with a family, the profile is the member profile of the family module; without one,
 // this screen keeps "Sair da conta" (RF-IDF-AUTH-008) and "Excluir conta" (RF-IDF-AUTH-010) reachable.
 // Layout: PerfilAdulto, state `semFamilia` (05-design/telas/3-aprovado/identidade-e-familia/PerfilAdulto).
-import { Avatar, Banner, Button, Card, DangerZone, Dialog, ListItemContent, ProgressBar, Screen, TopBar, avatarToneFor, iconButtonClass, listItemClass } from '@mfp/ui';
+import { Avatar, Banner, Button, Card, DangerZone, Dialog, EmptyState, ListItemContent, ProgressBar, Screen, TopBar, avatarToneFor, iconButtonClass, listItemClass } from '@mfp/ui';
 import { useSession, useSessionProvider } from '@mfp/web-auth/react';
 import { routes } from '@mfp/web-navigation';
 import { isHttpError, retryThrottled } from '@mfp/web-networking';
@@ -46,23 +46,55 @@ export function ProfilePage() {
     }
   };
 
+  const topBar = (
+    <TopBar
+      title={t.profile.title}
+      navigation={
+        // Without a family, back leads to "Criar sua família" (semFamilia prototype).
+        <Link to={routes.family.create()} className={iconButtonClass('outline')} aria-label={t.profile.back}>
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+            <path d="M15 6l-6 6 6 6" />
+          </svg>
+        </Link>
+      }
+    />
+  );
+  const signOutDialog = (
+    <Dialog
+      open={step === 'sign-out'}
+      title={t.profile.signOutTitle}
+      body={t.profile.signOutBody}
+      onClose={() => setStep(null)}
+      actions={
+        <>
+          <Button variant="text" onClick={() => setStep(null)}>
+            {t.profile.cancel}
+          </Button>
+          <Button onClick={() => void session.signOut()}>{t.profile.signOut}</Button>
+        </>
+      }
+    />
+  );
+
+  // The account was never read: who the person is and whether they have a family are unknown, so the screen says so
+  // instead of a nameless profile with "no family yet". Signing out needs no read and stays.
+  if (context.isLoadingError) {
+    return (
+      <Screen centered gap={4} topBar={topBar}>
+        <EmptyState role="alert" tone="danger" title={t.start.error} actions={<Button onClick={() => void context.refetch()}>{t.start.retry}</Button>} />
+        <Button variant="outline" block onClick={() => setStep('sign-out')}>
+          {t.profile.signOut}
+        </Button>
+        {signOutDialog}
+      </Screen>
+    );
+  }
+
   return (
     <Screen
       centered
       gap={4}
-      topBar={
-        <TopBar
-          title={t.profile.title}
-          navigation={
-            // Without a family, back leads to "Criar sua família" (semFamilia prototype).
-            <Link to={routes.family.create()} className={iconButtonClass('outline')} aria-label={t.profile.back}>
-              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                <path d="M15 6l-6 6 6 6" />
-              </svg>
-            </Link>
-          }
-        />
-      }
+      topBar={topBar}
     >
       <Card>
         <div className="mfp-card__header">
@@ -106,20 +138,7 @@ export function ProfilePage() {
         title={t.adult.dangerZone}
         actions={[{ key: 'delete', label: t.profile.deleteAccount, note: t.adult.deleteNote, onClick: () => setStep('delete') }]}
       />
-      <Dialog
-        open={step === 'sign-out'}
-        title={t.profile.signOutTitle}
-        body={t.profile.signOutBody}
-        onClose={() => setStep(null)}
-        actions={
-          <>
-            <Button variant="text" onClick={() => setStep(null)}>
-              {t.profile.cancel}
-            </Button>
-            <Button onClick={() => void session.signOut()}>{t.profile.signOut}</Button>
-          </>
-        }
-      />
+      {signOutDialog}
       <Dialog
         open={step === 'delete'}
         title={t.profile.deleteTitle}
