@@ -233,3 +233,18 @@ export {
   type MealLogProps,
   type NutritionFactsRow,
 } from './nutrition.tsx';
+export {
+  WidgetArt,
+  WidgetCelebration,
+  WidgetCheck,
+  widgetClass,
+  WidgetGrid,
+  WidgetHead,
+  WidgetMemberRing,
+  widgetProgress,
+  widgetRowClass,
+  type WidgetFormat,
+  type WidgetHeadProps,
+  type WidgetLook,
+  type WidgetMemberRingProps,
+} from './widget.tsx';
