@@ -42,6 +42,19 @@ describe('questions with buttons', () => {
     expect(await world.send({ conversationId, choice }, guilherme)).toMatchObject({ status: 409, problem: { code: 'choice-not-open' } });
   });
 
+  it('asked again after a failure, the touch still answers its question', async () => {
+    const world = await makeWorld(new ScriptedModel(asks(YOGURTS), { stop: 'invalid' }, say('Anotado.')));
+    const { events } = await world.send('comi um iogurte', guilherme);
+    const conversationId = conversationOf(events);
+    const { choiceId } = cardOf(events) as unknown as { choiceId: string };
+    expect((await world.send({ conversationId, choice: { choiceId, optionId: 'food-2' } }, guilherme)).events.at(-1)).toMatchObject({ type: 'message.failed' });
+    // "Tentar de novo" sends what the button said, and takes the place of the attempt that failed.
+    expect(textOf((await world.send({ conversationId, text: 'Iogurte grego' }, guilherme)).events)).toBe('Anotado.');
+    const { messages } = await world.read(conversationId, guilherme);
+    expect(messages).toHaveLength(4);
+    expect(messages[1].parts[1]).toMatchObject({ type: 'choice', selectedOptionId: 'food-2' });
+  });
+
   it('refuses a button that is not of the question, or of no conversation', async () => {
     const world = await makeWorld(new ScriptedModel(asks(YOGURTS)));
     const { events } = await world.send('comi um iogurte', guilherme);

@@ -6,6 +6,7 @@ export interface DocVersion {
   readonly version: number;
 }
 
-/** What the client waits for on its next read: `task/<seriesId>` and `mark/<occurrenceKey>`. The day marker is not read. */
+/** What the client waits for on its next read: `task/<seriesId>`, `mark/<occurrenceKey>` and
+ * `template/<templateId>`. The day marker is not read. */
 export const versionsOf = (change: Change): DocVersion[] =>
   change.puts.flatMap(({ doc }) => (doc.kind === 'DAYDONE' ? [] : [{ aggregateId: `${doc.kind.toLowerCase()}/${doc.id}`, version: doc.version }]));

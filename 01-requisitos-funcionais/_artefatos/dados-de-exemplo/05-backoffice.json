@@ -541,6 +541,29 @@
           "nextCursor": null
         }
       }
+    ],
+    "AdminGetActionRequest": [
+      {
+        "caso": "remover membro",
+        "params": {
+          "requestId": "req_4830"
+        },
+        "result": {
+          "requestId": "req_4830",
+          "client": "Claude Code",
+          "operation": "AdminRemoveMember",
+          "target": {
+            "label": "Marina"
+          },
+          "effect": "Remover Marina da Família de Guilherme: perde o acesso aos dados da família. A conta continua existindo. Não dá para desfazer por aqui.",
+          "reason": {
+            "category": "support",
+            "text": "Pedido do administrador da família (caso 4830)"
+          },
+          "approved": false,
+          "expiresAt": "2026-12-13T11:19:00-03:00"
+        }
+      }
     ]
   },
   "respostas_de_outros_servicos": {
@@ -759,6 +782,7 @@
             "createdAt": "2026-12-02T18:00:00-03:00",
             "status": "active",
             "block": null,
+            "hasActiveAdmin": true,
             "members": [
               {
                 "memberId": "mbr_gui",
@@ -766,6 +790,7 @@
                 "kind": "adult",
                 "role": "admin",
                 "status": "active",
+                "accountStatus": "active",
                 "userId": "usr_GU1L",
                 "email": "guilherme@exemplo.com",
                 "guardians": [],
@@ -777,6 +802,7 @@
                 "kind": "adult",
                 "role": "member",
                 "status": "active",
+                "accountStatus": "active",
                 "userId": "usr_M4R1",
                 "email": "marina@exemplo.com",
                 "guardians": [],
@@ -788,6 +814,7 @@
                 "kind": "adult",
                 "role": "member",
                 "status": "pending",
+                "accountStatus": null,
                 "userId": null,
                 "email": null,
                 "guardians": [],
@@ -799,6 +826,7 @@
                 "kind": "adult",
                 "role": "member",
                 "status": "pending",
+                "accountStatus": null,
                 "userId": null,
                 "email": null,
                 "guardians": [],
@@ -810,6 +838,7 @@
                 "kind": "dependent",
                 "role": "dependent",
                 "status": "active",
+                "accountStatus": null,
                 "userId": null,
                 "email": null,
                 "guardians": [
@@ -860,6 +889,7 @@
               "by": "Rafa",
               "reasonCategory": "abuse"
             },
+            "hasActiveAdmin": true,
             "members": [
               {
                 "memberId": "mbr_gui",
@@ -867,6 +897,7 @@
                 "kind": "adult",
                 "role": "admin",
                 "status": "active",
+                "accountStatus": "active",
                 "userId": "usr_GU1L",
                 "email": "guilherme@exemplo.com",
                 "guardians": [],
@@ -878,6 +909,7 @@
                 "kind": "adult",
                 "role": "member",
                 "status": "active",
+                "accountStatus": "active",
                 "userId": "usr_M4R1",
                 "email": "marina@exemplo.com",
                 "guardians": [],
@@ -889,6 +921,7 @@
                 "kind": "adult",
                 "role": "member",
                 "status": "pending",
+                "accountStatus": null,
                 "userId": null,
                 "email": null,
                 "guardians": [],
@@ -900,6 +933,7 @@
                 "kind": "adult",
                 "role": "member",
                 "status": "pending",
+                "accountStatus": null,
                 "userId": null,
                 "email": null,
                 "guardians": [],
@@ -911,6 +945,7 @@
                 "kind": "dependent",
                 "role": "dependent",
                 "status": "active",
+                "accountStatus": null,
                 "userId": null,
                 "email": null,
                 "guardians": [
@@ -957,6 +992,7 @@
             "createdAt": "2026-12-02T18:00:00-03:00",
             "status": "active",
             "block": null,
+            "hasActiveAdmin": true,
             "members": [
               {
                 "memberId": "mbr_gui",
@@ -964,6 +1000,7 @@
                 "kind": "adult",
                 "role": "admin",
                 "status": "active",
+                "accountStatus": "active",
                 "userId": "usr_GU1L",
                 "email": "guilherme@exemplo.com",
                 "guardians": [],
@@ -975,6 +1012,7 @@
                 "kind": "adult",
                 "role": "admin",
                 "status": "active",
+                "accountStatus": "active",
                 "userId": "usr_M4R1",
                 "email": "marina@exemplo.com",
                 "guardians": [],
@@ -986,6 +1024,7 @@
                 "kind": "adult",
                 "role": "member",
                 "status": "pending",
+                "accountStatus": null,
                 "userId": null,
                 "email": null,
                 "guardians": [],
@@ -997,6 +1036,7 @@
                 "kind": "adult",
                 "role": "member",
                 "status": "pending",
+                "accountStatus": null,
                 "userId": null,
                 "email": null,
                 "guardians": [],
@@ -1008,6 +1048,7 @@
                 "kind": "dependent",
                 "role": "dependent",
                 "status": "active",
+                "accountStatus": null,
                 "userId": null,
                 "email": null,
                 "guardians": [

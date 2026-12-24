@@ -253,7 +253,7 @@
     <string name="assistant_workout_all_done">All sets done</string>
     <string name="assistant_workout_expand">Show the workout panel</string>
     <string name="assistant_workout_bodyweight">Bodyweight</string>
-    <string name="assistant_workout_limit">Weight goes up to %1$s kg. Nothing was logged.</string>
+    <string name="assistant_workout_limit">Weight goes up to %1$s. Nothing was logged.</string>
     <string name="assistant_workout_undone">Undone</string>
     <string name="assistant_voice_dictated">Dictated</string>
     <string name="assistant_view_pending">Not logged</string>

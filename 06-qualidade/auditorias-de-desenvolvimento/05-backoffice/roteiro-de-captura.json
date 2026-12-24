@@ -453,6 +453,108 @@
       }
     },
     {
+      "id": "bko-entrar-aprovar-acao",
+      "tela": "Entrar",
+      "estado": "aprovarAcao",
+      "rfs": [
+        "RF-BKO-MCP-004"
+      ],
+      "criterios": [
+        "RF-BKO-MCP-004:C03"
+      ],
+      "descricao": "Aprovar ação pedida pelo MCP",
+      "plataformas": [
+        "web"
+      ],
+      "web": {
+        "rota": "approve/req_4830",
+        "cookies": "manter",
+        "tamanhos": [
+          "expanded",
+          "large"
+        ]
+      }
+    },
+    {
+      "id": "bko-entrar-acao-aprovada",
+      "tela": "Entrar",
+      "estado": "acaoAprovada",
+      "rfs": [
+        "RF-BKO-MCP-004"
+      ],
+      "criterios": [
+        "RF-BKO-MCP-004:C03"
+      ],
+      "descricao": "Ação do MCP aprovada",
+      "plataformas": [
+        "web"
+      ],
+      "web": {
+        "rota": "approve/req_4830",
+        "cookies": "manter",
+        "tamanhos": [
+          "expanded",
+          "large"
+        ],
+        "passos": [
+          {
+            "clicar": "Aprovar com passkey"
+          }
+        ]
+      }
+    },
+    {
+      "id": "bko-entrar-acao-recusada",
+      "tela": "Entrar",
+      "estado": "acaoRecusada",
+      "rfs": [
+        "RF-BKO-MCP-004"
+      ],
+      "criterios": [
+        "RF-BKO-MCP-004:C05"
+      ],
+      "descricao": "Ação do MCP recusada",
+      "plataformas": [
+        "web"
+      ],
+      "web": {
+        "rota": "approve/req_4830",
+        "cookies": "manter",
+        "tamanhos": [
+          "expanded",
+          "large"
+        ],
+        "passos": [
+          {
+            "clicar": "Recusar"
+          }
+        ]
+      }
+    },
+    {
+      "id": "bko-entrar-pedido-invalido",
+      "tela": "Entrar",
+      "estado": "pedidoInvalido",
+      "rfs": [
+        "RF-BKO-MCP-004"
+      ],
+      "criterios": [
+        "RF-BKO-MCP-004:C05"
+      ],
+      "descricao": "Pedido do MCP vencido ou inválido",
+      "plataformas": [
+        "web"
+      ],
+      "web": {
+        "rota": "approve/req_0000",
+        "cookies": "manter",
+        "tamanhos": [
+          "expanded",
+          "large"
+        ]
+      }
+    },
+    {
       "id": "bko-entrar-reautenticar",
       "tela": "Entrar",
       "estado": "reautenticar",
