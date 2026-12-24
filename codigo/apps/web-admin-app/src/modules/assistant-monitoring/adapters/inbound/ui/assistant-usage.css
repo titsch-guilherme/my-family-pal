@@ -24,6 +24,9 @@
 .admin-usage__reason { display: flex; align-items: flex-start; gap: var(--mfp-space-2); margin-top: var(--mfp-space-4); }
 .admin-usage__reason > :first-child { width: 200px; flex: none; }
 .admin-usage__reason > :last-child { flex: 1; min-width: 0; }
+.admin-usage__weekly { margin: calc(-1 * var(--mfp-space-2)) 0 0; }
+.admin-usage__alert-title { display: flex; align-items: center; justify-content: space-between; gap: var(--mfp-space-2); }
+.admin-usage__about { margin: var(--mfp-space-1) 0 0; }
 .admin-usage__preview { display: flex; flex-direction: column; gap: var(--mfp-space-2); }
 .admin-usage__preview:not(:empty) { margin-top: var(--mfp-space-4); }
 .admin-usage__preview + .mfp-banner { margin-top: var(--mfp-space-4); }

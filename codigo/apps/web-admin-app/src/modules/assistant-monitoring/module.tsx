@@ -1,9 +1,11 @@
 import type { FeatureModule } from '@mfp/web-navigation/react';
 import { useOutletContext } from 'react-router';
+import { AlertDetail } from './adapters/inbound/ui/AlertDetail.tsx';
 import { AssistantUsagePage } from './adapters/inbound/ui/AssistantUsagePage.tsx';
 import { ExceptionsTab } from './adapters/inbound/ui/ExceptionsTab.tsx';
 import { LimitsTab } from './adapters/inbound/ui/LimitsTab.tsx';
 import { MonthTab } from './adapters/inbound/ui/MonthTab.tsx';
+import { PausesTab } from './adapters/inbound/ui/PausesTab.tsx';
 import { AssistantMonitoringDependenciesProvider } from './di/assistant-monitoring-dependencies.tsx';
 
 export const ASSISTANT_MONITORING_ID = 'assistant-monitoring';
@@ -23,7 +25,7 @@ function Layout() {
   );
 }
 
-/** The tabs of the MCP, the pauses and the confirmations come with their own requirements. */
+/** The tabs of the MCP and of the confirmations come with their own requirements. */
 export const assistantMonitoringModule: FeatureModule<typeof ASSISTANT_MONITORING_ID> = {
   id: ASSISTANT_MONITORING_ID,
   title: 'Uso do assistente',
@@ -35,6 +37,8 @@ export const assistantMonitoringModule: FeatureModule<typeof ASSISTANT_MONITORIN
         { index: true, element: <MonthTab /> },
         { path: 'limits', element: <LimitsTab /> },
         { path: 'exceptions', element: <ExceptionsTab /> },
+        { path: 'pauses', element: <PausesTab /> },
+        { path: 'pauses/alerts/:alertId', element: <AlertDetail /> },
       ],
     },
   ],

@@ -2,9 +2,11 @@
 import { useHttpClient } from '@mfp/web-networking/react';
 import { createContext, useContext, useMemo, type ReactNode } from 'react';
 import { createHttpAssistantSettings } from '../adapters/outbound/http-assistant-settings.ts';
+import { createHttpTeamControls } from '../adapters/outbound/http-team-controls.ts';
 import { createHttpUsageReport } from '../adapters/outbound/http-usage-report.ts';
 import { createTabPendingChangeStore } from '../adapters/outbound/tab-pending-change-store.ts';
 import { createChangeSettings, type ChangeSettings } from '../application/change-settings.ts';
+import type { TeamControls } from '../domain/controls.ts';
 import type { AssistantSettings } from '../domain/settings.ts';
 import type { UsageReport } from '../domain/usage.ts';
 import { useLocalAdapters } from './local-adapters.local.ts';
@@ -12,6 +14,7 @@ import { useLocalAdapters } from './local-adapters.local.ts';
 export interface AssistantMonitoringDependencies {
   readonly usage: UsageReport;
   readonly settings: AssistantSettings;
+  readonly controls: TeamControls;
   readonly changeSettings: ChangeSettings;
   /** Suporte and Leitura only consult (RF-BKO-USOIA-001 C02); the API refuses their changes anyway. */
   readonly canChange: boolean;
@@ -28,6 +31,7 @@ export function AssistantMonitoringDependenciesProvider(props: { readonly canCha
     return {
       usage: local ? local.usage() : createHttpUsageReport(http),
       settings,
+      controls: local ? local.controls() : createHttpTeamControls(http),
       changeSettings: createChangeSettings({ settings, pending: createTabPendingChangeStore(), now: () => Date.now() }),
     };
   }, [local, http]);

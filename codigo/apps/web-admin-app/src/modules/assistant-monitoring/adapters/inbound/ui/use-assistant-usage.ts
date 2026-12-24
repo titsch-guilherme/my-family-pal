@@ -25,6 +25,11 @@ export function useSettings() {
   return useQuery({ queryKey: [KEY, 'settings'], queryFn: ({ signal }) => settings.current({ signal }) });
 }
 
+export function useControls() {
+  const { controls } = useAssistantMonitoring();
+  return useQuery({ queryKey: [KEY, 'controls'], queryFn: ({ signal }) => controls.current({ signal }) });
+}
+
 export function useSettingChanges() {
   const { settings } = useAssistantMonitoring();
   return useInfiniteQuery({
