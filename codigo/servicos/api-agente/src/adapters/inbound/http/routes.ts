@@ -5,6 +5,7 @@ import type { Authenticator } from '../../../ports/authenticator.ts';
 import type { Caller } from '../../../ports/caller.ts';
 import { eventStream } from './event-stream.ts';
 import type { Operation } from './operations.ts';
+import { platformOf } from './platform.ts';
 import { timeZoneOf } from './time-zone.ts';
 
 const IDEMPOTENCY_KEY_FORMAT = /^[A-Za-z0-9._:-]{8,128}$/;
@@ -69,6 +70,7 @@ export const registerRoutes = (app: ServiceApp, { authenticator, operations }: R
     callers.set(request, {
       userId: user.userId,
       timeZone: timeZoneOf(request.headers['x-time-zone']),
+      platform: platformOf(request.headers['x-client-platform']),
       downstreamToken: () => user.accessToken,
       correlationId: request.ctx.correlationId,
       traceparent: request.ctx.traceparent,
