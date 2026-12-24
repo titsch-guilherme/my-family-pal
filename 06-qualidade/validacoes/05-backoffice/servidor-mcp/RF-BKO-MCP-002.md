@@ -33,9 +33,9 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 
 | Critério | Componente | Nível | Teste | Onde roda | Execução | Resultado |
 |---|---|---|---|---|---|---|
-| C01 Paridade | mcp |  |  |  |  |  |
-| C02 Operação nova sem ferramenta | mcp |  |  |  |  |  |
-| C03 Mesma regra, mesmo resultado | mcp |  |  |  |  |  |
+| C01 Paridade | mcp | unitário | `codigo/servicos/mcp-backoffice/tests/parity.test.ts` | Local (Vitest) | E1 | passou |
+| C02 Operação nova sem ferramenta | mcp | unitário | `codigo/servicos/mcp-backoffice/tests/parity.test.ts` | Local (Vitest) | E1 | passou |
+| C03 Mesma regra, mesmo resultado | mcp | mockado | `codigo/servicos/mcp-backoffice/tests/mcp.test.ts` | Local (Vitest) | E1 | passou |
 
 ## 2. Execuções
 
@@ -43,6 +43,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 
 | Execução | Data | SHA | Onde | Resultado | Registro e evidência |
 |---|---|---|---|---|---|
+| E1 | 2026-12-24 | `01b4b239a` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#0; anexos em `06-qualidade/auditorias-de-desenvolvimento/05-backoffice/_local/` |
 
 ## 3. RNF verificados junto
 
@@ -65,4 +66,4 @@ Cenários removidos da história. A linha sai da tabela 1 e fica aqui com a últ
 
 ## 6. Desvios e observações
 
-Nenhum.
+A paridade compara a pasta dos contratos com as ferramentas. O C03 confere a rota e o token da chamada; a trilha com o canal `mcp` é da API de gestão.

@@ -34,10 +34,11 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 
 | Critério | Componente | Nível | Teste | Onde roda | Execução | Resultado |
 |---|---|---|---|---|---|---|
-| C01 Prévia e confirmação | mcp |  |  |  |  |  |
-| C02 Confirmação vencida ou trocada | mcp |  |  |  |  |  |
+| C01 Prévia e confirmação | mcp | mockado | `codigo/servicos/mcp-backoffice/tests/mcp.test.ts` | Local (Vitest) | E1 | passou |
+| C02 Confirmação vencida ou trocada | mcp | unitário | `codigo/servicos/mcp-backoffice/tests/domain.test.ts` | Local (Vitest) | E1 | passou |
+| C02 Confirmação vencida ou trocada | mcp | mockado | `codigo/servicos/mcp-backoffice/tests/mcp.test.ts` | Local (Vitest) | E1 | passou |
 | C03 Irreversível pede a pessoa | mcp |  |  |  |  |  |
-| C04 Leitura não pede confirmação | mcp |  |  |  |  |  |
+| C04 Leitura não pede confirmação | mcp | mockado | `codigo/servicos/mcp-backoffice/tests/mcp.test.ts` | Local (Vitest) | E1 | passou |
 
 ## 2. Execuções
 
@@ -45,6 +46,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 
 | Execução | Data | SHA | Onde | Resultado | Registro e evidência |
 |---|---|---|---|---|---|
+| E1 | 2026-12-24 | `01b4b239a` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#0; anexos em `06-qualidade/auditorias-de-desenvolvimento/05-backoffice/_local/` |
 
 ## 3. RNF verificados junto
 
@@ -67,4 +69,4 @@ Cenários removidos da história. A linha sai da tabela 1 e fica aqui com a últ
 
 ## 6. Desvios e observações
 
-Nenhum.
+O C03 fica adiado até existir a página que aprova uma ação com a passkey (DEC-1460). Até lá, o servidor mostra a prévia dessas ações e recusa a execução com `reauth_required`, sem link.

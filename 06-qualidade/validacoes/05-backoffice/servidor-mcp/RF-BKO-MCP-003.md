@@ -32,9 +32,10 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 
 | Critério | Componente | Nível | Teste | Onde roda | Execução | Resultado |
 |---|---|---|---|---|---|---|
-| C01 Lista por papel | mcp |  |  |  |  |  |
-| C02 Chamada fora do papel | mcp |  |  |  |  |  |
-| C03 Papel muda | mcp |  |  |  |  |  |
+| C01 Lista por papel | mcp | mockado | `codigo/servicos/mcp-backoffice/tests/mcp.test.ts` | Local (Vitest) | E1 | passou |
+| C02 Chamada fora do papel | mcp | mockado | `codigo/servicos/mcp-backoffice/tests/mcp.test.ts` | Local (Vitest) | E1 | passou |
+| C03 Papel muda | mcp | unitário | `codigo/servicos/mcp-backoffice/tests/domain.test.ts` | Local (Vitest) | E1 | passou |
+| C03 Papel muda | mcp | mockado | `codigo/servicos/mcp-backoffice/tests/mcp.test.ts` | Local (Vitest) | E1 | passou |
 
 ## 2. Execuções
 
@@ -42,6 +43,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 
 | Execução | Data | SHA | Onde | Resultado | Registro e evidência |
 |---|---|---|---|---|---|
+| E1 | 2026-12-24 | `01b4b239a` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#0; anexos em `06-qualidade/auditorias-de-desenvolvimento/05-backoffice/_local/` |
 
 ## 3. RNF verificados junto
 
@@ -64,4 +66,4 @@ Cenários removidos da história. A linha sai da tabela 1 e fica aqui com a últ
 
 ## 6. Desvios e observações
 
-Nenhum.
+O servidor filtra pelos papéis do token. A recusa imediata quando o papel muda é da API de gestão.
