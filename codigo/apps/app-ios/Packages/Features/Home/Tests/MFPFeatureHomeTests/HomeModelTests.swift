@@ -266,6 +266,37 @@ import Testing
         #expect(m.panel?.order.allSatisfy { m.panel?.answer($0) == .failed } == true)
     }
 
+    @Test("[RF-APP-DADOS-003] atualizar com uma fonte fora do ar avisa, e some quando a leitura seguinte dá certo")
+    func refreshFails() async {
+        let service = Service()
+        let m = make(service)
+        await m.start(HomeLaunched())
+        await service.set(down: ["health"])
+        await m.refresh()
+        #expect(m.refreshFailed)
+        #expect(m.refreshedCount == 1)
+        #expect(failed(m).isEmpty)
+        await service.set(down: [])
+        await m.start(HomeLaunched())
+        #expect(!m.refreshFailed)
+        await service.set(down: ["context"])
+        await m.refresh()
+        #expect(m.refreshFailed)
+        #expect(m.refreshedCount == 2)
+    }
+
+    @Test("a família recém-criada que o serviço ainda não mostra aparece sozinha (DIV-1373)")
+    func familyArrives() async {
+        let service = Service(context: HomeContext(displayName: "Guilherme", familyId: nil, memberId: nil, isAdmin: false))
+        let m = make(service)
+        await m.start(HomeLaunched())
+        let waiting = Task { await m.waitForFamily([.milliseconds(1), .milliseconds(1)], then: .milliseconds(5)) }
+        await eventually("não perguntou de novo") { await service.reads.count > 4 }
+        await service.set(context: nil)
+        await waiting.value
+        #expect(m.panel?.answer(.diary) == .ready)
+    }
+
     @Test("a virada do dia relê; o minuto que passa só muda o relógio")
     func newDay() async {
         let service = Service(), clock = Clock(LocalDateTime(date: LocalDate(2026, 12, 8), hour: 23, minute: 58))

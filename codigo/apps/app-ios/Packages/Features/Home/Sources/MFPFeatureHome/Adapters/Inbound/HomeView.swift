@@ -34,8 +34,8 @@ struct HomeView: View {
             let side: CGFloat = expanded ? max(24, (geo.size.width - 720) / 2) : window < 600 ? 16 : 24
             VStack(spacing: 0) {
                 topBar(wide: window >= 600).padding(.horizontal, expanded ? side - MfpSpace.s6 : 0)
-                if !model.isOnline, let savedAt = model.savedAt {
-                    MfpBanner(T.dataOfflineShowing(Self.time(savedAt)), tone: .warning, glyph: MfpGlyph.wifiOff)
+                if let stale {
+                    MfpBanner(stale, tone: .warning, glyph: MfpGlyph.wifiOff)
                         .padding(.horizontal, side).padding(.vertical, MfpSpace.s2)
                         .accessibilityIdentifier("mfp-offline-banner")
                 }
@@ -61,8 +61,11 @@ struct HomeView: View {
         }
         .background(MfpColor.bgApp)
         .accessibilityAction(named: Text(T.dataRefresh)) { Task { await pullToRefresh() } }
-        .onChange(of: model.refreshedCount) { _, _ in AccessibilityNotification.Announcement(T.dataRefreshed).post() }
-        .task(id: launched) { await model.start(launched) }
+        .onChange(of: model.refreshedCount) { _, _ in AccessibilityNotification.Announcement(model.refreshFailed ? T.dataRefreshFailedShowing(Self.time(model.savedAt)) : T.dataRefreshed).post() }
+        .task(id: launched) {
+            await model.start(launched)
+            await model.waitForFamily()
+        }
         // The record and the celebration wait for the member's preferences.
         .onChange(of: model.preferences.loaded) { _, _ in Task { await model.settle() } }
         .task {
@@ -97,6 +100,13 @@ struct HomeView: View {
                     .accessibilityLabel(T.profileTitle)
             }
         })
+    }
+
+    /// What is on screen is not from now: no connection, or the refresh the member asked for failed.
+    private var stale: String? {
+        guard let savedAt = model.savedAt else { return nil }
+        if !model.isOnline { return T.dataOfflineShowing(Self.time(savedAt)) }
+        return model.refreshFailed ? T.dataRefreshFailedShowing(Self.time(savedAt)) : nil
     }
 
     private var actions: HomeActions {

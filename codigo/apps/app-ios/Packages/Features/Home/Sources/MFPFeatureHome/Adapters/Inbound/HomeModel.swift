@@ -29,7 +29,9 @@ public final class HomeModel {
     public private(set) var refreshing = false
     /// When the shown data was read, for "Sem conexão, mostrando dados de 14:32".
     public private(set) var savedAt: Date?
-    /// Grows each time a refresh the member asked for ends ("Atualizado" for VoiceOver).
+    /// The refresh the member asked for failed in some source, with what was read before still on screen (CMP-003 of cr01).
+    public private(set) var refreshFailed = false
+    /// Grows each time a refresh the member asked for ends ("Atualizado", or that it could not, for VoiceOver).
     public private(set) var refreshedCount = 0
     /// The session's name: the greeting while GetMyContext loads (prototype "carregando").
     public var sessionName: String?
@@ -46,6 +48,7 @@ public final class HomeModel {
     @ObservationIgnored private var started = false
     /// The latest read; an older one still travelling is ignored when it answers.
     @ObservationIgnored private var reading = 0
+    @ObservationIgnored private var allAnswered = true
     @ObservationIgnored private var reconnect: ReconnectRegistration?
 
     public init(gateway: any HomeGateway, preferences: MemberPreferencesStore, store: any HomeStore = InMemoryHomeStore(),
@@ -139,6 +142,17 @@ public final class HomeModel {
         await load()
     }
 
+    /// The Home opens right after the family is created, when the service may still say "no family" for a moment: while it
+    /// does, it is asked again, so the Home does not stay empty (DIV-1373). The screen's task ends the waits on leaving.
+    public func waitForFamily(_ waits: [Duration] = [.milliseconds(400), .milliseconds(800), .milliseconds(1_600), .milliseconds(3_200)],
+                              then last: Duration = .seconds(30)) async {
+        var waits = waits[...]
+        while context.value?.familyId == nil, context.isReady {
+            do { try await Task.sleep(for: waits.popFirst() ?? last) } catch { return }
+            await load()
+        }
+    }
+
     /// Pull to refresh or "Atualizar". Offline the screen says it cannot (RF-APP-DADOS-003 C03), so this is not called.
     public func refresh() async {
         guard started else { return }
@@ -175,6 +189,7 @@ public final class HomeModel {
         reading += 1
         started = false
         refreshing = false
+        refreshFailed = false
         context = .loading
         savedAt = nil
         sessionName = nil
@@ -198,18 +213,26 @@ public final class HomeModel {
     private func readAll(user: Bool) async {
         reading += 1
         let run = reading
+        allAnswered = true
         // What was never read shows its place again; what was read stays while the new answer travels (RF-APP-DADOS-003).
         if context.isReady { refreshing = true } else { context = .loading }
         defer { if run == reading { refreshing = false } }
         guard let ctx = try? await gateway.myContext() else {
-            if run == reading, !context.isReady { context = .failed }
+            guard run == reading else { return }
+            if !context.isReady { context = .failed }
+            allAnswered = false
+            ended(user: user)
             return
         }
         guard run == reading else { return }
         if let shown = context.value, shown.familyId != ctx.familyId || shown.memberId != ctx.memberId { forget() }
         askAgain()
         context = .ready(ctx)
-        guard let familyId = ctx.familyId, let memberId = ctx.memberId else { savedAt = wallClock(); return }
+        guard let familyId = ctx.familyId, let memberId = ctx.memberId else {
+            savedAt = wallClock()
+            ended(user: user)
+            return
+        }
 
         let gateway = self.gateway, shown = summaries, period = SummaryPeriod(today: now.date), weeks = menuWeeks(now)
         // Each widget shows as soon as its own reads answer.
@@ -224,8 +247,13 @@ public final class HomeModel {
         await readEarlierDays(run, familyId: familyId, memberId: memberId, period: period, withHealth: shown.health)
         guard run == reading else { return }
         await keep(ctx)
-        if user { refreshedCount += 1 }
+        ended(user: user)
         await settle()
+    }
+
+    private func ended(user: Bool) {
+        if allAnswered { refreshFailed = false } else if user { refreshFailed = context.isReady }
+        if user { refreshedCount += 1 }
     }
 
     /// One read, shown as soon as it answers. A failed refresh keeps what was shown (RF-APP-DADOS-003); a first read that
@@ -233,12 +261,13 @@ public final class HomeModel {
     private func read<T: Sendable>(_ path: ReferenceWritableKeyPath<HomeModel, Load<T>>, _ run: Int, _ ask: @Sendable () async throws -> T) async {
         let answer = try? await ask()
         guard run == reading else { return }
-        if let answer {
-            self[keyPath: path] = .ready(answer)
-            savedAt = wallClock()
-        } else if !self[keyPath: path].isReady {
-            self[keyPath: path] = .failed
+        guard let answer else {
+            allAnswered = false
+            if !self[keyPath: path].isReady { self[keyPath: path] = .failed }
+            return
         }
+        self[keyPath: path] = .ready(answer)
+        savedAt = wallClock()
     }
 
     private nonisolated static func menus(_ gateway: any HomeGateway, _ familyId: String, _ weeks: [LocalDate]) async throws -> [WeekMenu?] {
