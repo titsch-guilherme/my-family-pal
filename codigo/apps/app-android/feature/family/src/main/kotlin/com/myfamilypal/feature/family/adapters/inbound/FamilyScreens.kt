@@ -70,6 +70,7 @@ import com.myfamilypal.core.designsystem.components.MfpProgressBar
 import com.myfamilypal.core.designsystem.components.MfpSkeletonList
 import com.myfamilypal.core.designsystem.components.MfpTone
 import com.myfamilypal.core.designsystem.components.avatarToneFor
+import com.myfamilypal.core.designsystem.components.mfpCompactWindow
 import com.myfamilypal.core.designsystem.theme.MfpTheme
 import com.myfamilypal.core.navigation.DestinationBadge
 import com.myfamilypal.core.navigation.LocalMfpNavigator
@@ -159,8 +160,10 @@ fun FamilyRoute(viewModel: FamilyViewModel = hiltViewModel()) {
         overline = ready?.family?.name,
         large = true,
         back = false,
-        // Familia.dc.html (aposCompartilhar) puts the snackbar at bottom: 156px (DEC-751).
+        // Familia.dc.html (aposCompartilhar) puts the snackbar at bottom: 156px (DEC-751). On the phone the dock and the
+        // tab bar already leave it at 148.
         wideBottom = 156.dp,
+        snackbarBottom = if (mfpCompactWindow() && ready?.viewer?.isGuardian == true) 8.dp else 0.dp,
         snackbar = snackbar,
         actions = if (ready?.viewer?.isAdmin == true) ({
             OfflineGuard(online, viewModel::requireOnline) { enabled ->
