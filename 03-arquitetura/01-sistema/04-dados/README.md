@@ -74,7 +74,7 @@ Papéis (`role`) e regras de autorização: [`03-arquitetura/01-sistema/05-segur
 | `Goal` | Objetivo (ex.: peso, medida) de um membro |
 | `ProgressEntry` | Registro de progresso (peso, medidas) — **dado de saúde** |
 
-### Tarefas e calendário (`servico-tarefas-e-calendario`) — nível alto, proposto (ADR-0086 a ADR-0088)
+### Tarefas e calendário (`servico-tarefas-e-calendario`) — nível alto (ADR-0086 a ADR-0088 e ADR-0090)
 
 | Entidade | Descrição |
 |---|---|
@@ -87,7 +87,7 @@ Papéis (`role`) e regras de autorização: [`03-arquitetura/01-sistema/05-segur
 | `CalendarConnection` / `ExternalCalendar` / `ExternalEvent` | Conta ou link conectado (segredo cifrado), agenda escolhida e cópia mínima dos eventos |
 | Projeção `FamilyMembersView` | Cópia mínima de membros. Datas pelo dia do aparelho e instantes em UTC, sem fuso da família (`DEC-1244`) |
 
-### Notificações (`servico-notificacoes`) — nível alto, proposto (ADR-0089)
+### Notificações (`servico-notificacoes`) — nível alto (ADR-0089)
 
 | Entidade | Descrição |
 |---|---|

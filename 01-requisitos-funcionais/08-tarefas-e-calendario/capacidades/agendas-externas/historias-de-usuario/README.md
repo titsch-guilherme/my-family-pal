@@ -8,11 +8,11 @@ atualizado: 2026-12-24
 
 # historias-de-usuario
 
-### RF-TAR-AGENDA-001 — Conectar uma conta do Google [sugestão TAR-P-10]
+### RF-TAR-AGENDA-001 — Conectar uma conta do Google (decidido em 2026-12-24, TAR-P-10)
 
 **Como** membro adulto, **quero** trazer minhas agendas do Google, **para** não digitar tudo de novo no app.
 
-- Origem: pedido de 2026-12-24 (referência: sincronizar agenda); [sugestão TAR-P-10].
+- Origem: pedido de 2026-12-24 (referência: sincronizar agenda); (decidido em 2026-12-24, TAR-P-10).
 - Regras: `RN-TAR-AGENDA-001`, `RN-TAR-AGENDA-002`, `RN-TAR-AGENDA-003`.
 - Fluxo: `FL-TAR-AGENDA-01`.
 - Componentes: app-android, app-ios, web-app, servico-tarefas-e-calendario.
@@ -48,11 +48,11 @@ Cenário: Só leitura
 | C03 Autorização recusada | tar | and, ios, web | — | — |
 | C04 Só leitura | tar | — | — | — |
 
-### RF-TAR-AGENDA-002 — Assinar uma agenda por link [sugestão TAR-P-10]
+### RF-TAR-AGENDA-002 — Assinar uma agenda por link (decidido em 2026-12-24, TAR-P-10)
 
 **Como** membro adulto, **quero** colar o link de uma agenda publicada, **para** acompanhar iCloud, Outlook, escola, time ou feriados.
 
-- Origem: pedido de 2026-12-24 (referência: URL de agenda, iCloud, Outlook, feriados); [sugestão TAR-P-10].
+- Origem: pedido de 2026-12-24 (referência: URL de agenda, iCloud, Outlook, feriados); (decidido em 2026-12-24, TAR-P-10).
 - Regras: `RN-TAR-AGENDA-001`, `RN-TAR-AGENDA-004`, `RN-TAR-AGENDA-005`.
 - Fluxo: `FL-TAR-AGENDA-02`.
 - Componentes: app-android, app-ios, web-app, servico-tarefas-e-calendario.
@@ -91,11 +91,11 @@ Cenário: Aviso sobre o link
 | C04 Ajuda para achar o link | — | and, ios, web | — | and, ios, web |
 | C05 Aviso sobre o link | tar | and, ios, web | — | — |
 
-### RF-TAR-AGENDA-003 — Escolher agendas, donos e o que mostrar [sugestão TAR-P-11]
+### RF-TAR-AGENDA-003 — Escolher agendas, donos e o que mostrar (decidido em 2026-12-24, TAR-P-11)
 
 **Como** membro adulto, **quero** escolher quais agendas entram e o que a família vê de cada uma, **para** não expor o meu trabalho nem encher o calendário.
 
-- Origem: pedido de 2026-12-24 (referência: agendas sincronizadas); [sugestão TAR-P-11].
+- Origem: pedido de 2026-12-24 (referência: agendas sincronizadas); (decidido em 2026-12-24, TAR-P-11).
 - Regras: `RN-TAR-AGENDA-006`, `RN-TAR-AGENDA-007`, `RN-TAR-AGENDA-008`.
 - Fluxo: `FL-TAR-AGENDA-01`.
 - Componentes: app-android, app-ios, web-app, servico-tarefas-e-calendario.

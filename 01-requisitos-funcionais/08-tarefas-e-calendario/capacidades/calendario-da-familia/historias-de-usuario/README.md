@@ -195,11 +195,11 @@ Cenário: Nada encontrado
 | C01 Achar | tar | and, ios, web | — | and, ios, web |
 | C02 Nada encontrado | tar | — | and, ios, web | and, ios, web |
 
-### RF-TAR-CALENDARIO-006 — Ver no calendário o que vem de outros módulos [sugestão TAR-P-15]
+### RF-TAR-CALENDARIO-006 — Ver no calendário o que vem de outros módulos (decidido em 2026-12-24, TAR-P-15)
 
 **Como** membro da família, **quero** ver as tarefas domésticas, as refeições e os treinos junto dos eventos, **para** planejar o dia num lugar só.
 
-- Origem: `VIS-FASE-3`; [sugestão TAR-P-15].
+- Origem: `VIS-FASE-3`; (decidido em 2026-12-24, TAR-P-15).
 - Regras: `RN-TAR-CALENDARIO-010`, `RN-TAR-CALENDARIO-011`.
 - Componentes: app-android, app-ios, web-app, servico-tarefas-e-calendario.
 
@@ -237,11 +237,11 @@ Cenário: Um módulo falhou
 | C03 Só o que a pessoa já pode ver | tar | and, ios, web | — | — |
 | C04 Um módulo falhou | and, ios, web | and, ios, web | — | — |
 
-### RF-TAR-CALENDARIO-007 — O calendário do dependente com conta [sugestão TAR-P-09]
+### RF-TAR-CALENDARIO-007 — O calendário do dependente com conta (decidido em 2026-12-24, TAR-P-09)
 
 **Como** dependente com conta vinculada, **quero** ver os meus compromissos e os da família, **para** saber o que tenho no dia.
 
-- Origem: `RN-IDF-MEMBRO-007`; [sugestão TAR-P-09].
+- Origem: `RN-IDF-MEMBRO-007`; (decidido em 2026-12-24, TAR-P-09).
 - Regras: `RN-TAR-CALENDARIO-012`.
 - Componentes: app-android, app-ios, web-app, servico-tarefas-e-calendario.
 

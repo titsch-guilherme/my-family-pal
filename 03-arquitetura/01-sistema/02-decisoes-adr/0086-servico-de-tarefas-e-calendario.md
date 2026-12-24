@@ -1,9 +1,10 @@
 ---
 id: ADR-0086
-status: proposto
+status: aprovado
 deriva_de: [98-prompt/2026-12-24-001-tarefas-e-calendario.md, DEC-1240, 01-requisitos-funcionais/08-tarefas-e-calendario, ADR-0018, ADR-0019, ADR-0020, ADR-0033]
 afeta: [servico-tarefas-e-calendario, servico-identidade-familia, api-agente, app-android, app-ios, web-app, codigo/contratos, codigo/infra]
 atualizado: 2026-12-24
+aprovado_em: 2026-12-24   # revisão holística (08-tarefas-e-calendario)
 ---
 
 # ADR-0086 — Serviço único para tarefas e calendário

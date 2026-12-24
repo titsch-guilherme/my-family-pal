@@ -353,11 +353,11 @@ Cenário: Cancelar
 | C02 Excluir tudo | tar | and, ios, web | — | and, ios, web |
 | C03 Cancelar | tar | and, ios, web | — | — |
 
-### RF-TAR-QUADRO-009 — O quadro do dependente com conta [sugestão TAR-P-09]
+### RF-TAR-QUADRO-009 — O quadro do dependente com conta (decidido em 2026-12-24, TAR-P-09)
 
 **Como** dependente com conta vinculada, **quero** ver e marcar as minhas tarefas, **para** cuidar do que é meu sem depender de um adulto.
 
-- Origem: `RN-IDF-MEMBRO-007`; [sugestão TAR-P-09].
+- Origem: `RN-IDF-MEMBRO-007`; (decidido em 2026-12-24, TAR-P-09).
 - Regras: `RN-TAR-QUADRO-012`, `RN-TAR-QUADRO-013`.
 - Componentes: app-android, app-ios, web-app, servico-tarefas-e-calendario.
 

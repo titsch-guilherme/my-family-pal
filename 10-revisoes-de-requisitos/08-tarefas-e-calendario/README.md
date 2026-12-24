@@ -16,42 +16,42 @@ Registro das auditorias de prontidão e das rodadas de revisão holística do m�
 
 <!-- gerado:inicio -->
 
-_Seção gerada por `revisao_requisitos.py` em 2026-12-24T01:50:16. Não edite à mão._
+_Seção gerada por `revisao_requisitos.py` em 2026-12-24T01:57:35. Não edite à mão._
 
 ## Prontidão atual (2026-12-24)
 
-**0 de 51 RFs prontos para desenvolvimento (0.0%)**; 54 artefatos bloqueando.
+**0 de 51 RFs prontos para desenvolvimento (0.0%)**; 10 artefatos bloqueando.
 
 | Tipo | Total | Aprovados | Rejeitados na revisão |
 |---|---|---|---|
-| Requisito | 51 | 0 | 0 |
-| Pergunta em aberto | 24 | 2 | 0 |
-| ADR | 11 | 6 | 0 |
+| Requisito | 51 | 51 | 0 |
+| Pergunta em aberto | 24 | 23 | 0 |
+| ADR | 11 | 11 | 0 |
 
 Principais bloqueios:
 
 - Schemas JSON dos contratos em `codigo/contratos/<servico>/` — ausentes (51 RF)
-- ADR-0087 — Repetição e ocorrências calculadas na leitura — proposto (24 RF)
-- ADR-0086 — Serviço único para tarefas e calendário — proposto (15 RF)
-- Aprovação dos RFs da capacidade quadro-de-tarefas — não aprovados (10 RF)
-- Aprovação dos casos de teste da capacidade quadro-de-tarefas — não aprovados (10 RF)
 - Telas da capacidade quadro-de-tarefas (não desenhadas) — ausentes (10 RF)
-- ADR-0090 — Estrelas como extrato e hábitos calculados na leitura — proposto (9 RF)
-- Aprovação dos RFs da capacidade calendario-da-familia — não aprovados (7 RF)
-- Aprovação dos RFs da capacidade tarefas-domesticas — não aprovados (7 RF)
-- Aprovação dos casos de teste da capacidade calendario-da-familia — não aprovados (7 RF)
+- Telas da capacidade calendario-da-familia (não desenhadas) — ausentes (7 RF)
+- Telas da capacidade tarefas-domesticas (não desenhadas) — ausentes (7 RF)
+- Telas da capacidade agendas-externas (não desenhadas) — ausentes (6 RF)
+- Telas da capacidade estrelas-e-recompensas (não desenhadas) — ausentes (6 RF)
+- Telas da capacidade lembretes (não desenhadas) — ausentes (5 RF)
+- Telas da capacidade habitos-e-cronometro (não desenhadas) — ausentes (4 RF)
+- Telas da capacidade caixa-de-tarefas (não desenhadas) — ausentes (3 RF)
+- Telas da capacidade rotinas (não desenhadas) — ausentes (3 RF)
 
 ## Auditorias
 
 | Data | RFs prontos | % | Bloqueios | Relatório |
 |---|---|---|---|---|
-| 2026-12-24 | 0 / 51 | 0.0% | 54 | [2026-12-24-auditoria.html](auditorias/2026-12-24-auditoria.html) |
+| 2026-12-24 | 0 / 51 | 0.0% | 10 | [2026-12-24-auditoria.html](auditorias/2026-12-24-auditoria.html) |
 
 ## Rodadas de revisão
 
 | Rodada | Gerada | Registrada | Revisor | Aprovados | Rejeitados | Pendentes |
 |---|---|---|---|---|---|---|
-| [2026-12-24-r03](revisoes/2026-12-24-r03/) | 2026-12-24 | — | — | — | — | — |
+| [2026-12-24-r03](revisoes/2026-12-24-r03/) | 2026-12-24 | 2026-12-24 | Guilherme | 138 | 0 | 0 |
 | [2026-12-24-r02](revisoes/2026-12-24-r02/) | 2026-12-24 | — | — | — | — | — |
 | [2026-12-24-r01](revisoes/2026-12-24-r01/) | 2026-12-24 | 2026-12-24 | — | 3 | 2 | 106 |
 

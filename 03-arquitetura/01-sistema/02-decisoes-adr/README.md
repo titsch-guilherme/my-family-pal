@@ -213,11 +213,11 @@ Criados pelo agente devops-qualidade; a seção "CI e testes" de cada componente
 | [ADR-0082](0082-idioma-e-unidades-nas-preferencias-do-membro.md) | Idioma e unidades nas preferências do membro (campos `language` e `units`), idioma por plataforma e conversão só nos apps. Complementa o ADR-0070 | proposto |
 | [ADR-0084](0084-servidor-mcp-para-membros.md) | Servidor MCP para membros: componente próprio, acesso liberado membro a membro e token derivado. Complementa o ADR-0062 | aprovado |
 | [ADR-0085](0085-e2e-do-mcp-e-do-assistente-sem-o-app.md) | E2E do MCP para membros e do assistente, isolados do app: três suítes, como e quando executar. Complementa o ADR-0066 e ajusta o ADR-0053 | aprovado |
-| [ADR-0086](0086-servico-de-tarefas-e-calendario.md) | Serviço único para tarefas e calendário (`servico-tarefas-e-calendario`) | proposto |
-| [ADR-0087](0087-recorrencia-e-ocorrencias-calculadas-na-leitura.md) | Repetição e ocorrências calculadas na leitura, sem processo noturno | proposto |
+| [ADR-0086](0086-servico-de-tarefas-e-calendario.md) | Serviço único para tarefas e calendário (`servico-tarefas-e-calendario`) | aprovado |
+| [ADR-0087](0087-recorrencia-e-ocorrencias-calculadas-na-leitura.md) | Repetição e ocorrências calculadas na leitura, sem processo noturno | aprovado |
 | [ADR-0088](0088-agendas-externas-somente-leitura.md) | Agendas externas somente leitura: conta Google e link iCalendar | aprovado |
 | [ADR-0089](0089-lembretes-e-notificacoes-como-recurso-comum.md) | Lembretes e notificações como recurso comum (`servico-notificacoes`) | aprovado |
-| [ADR-0090](0090-estrelas-como-extrato-e-habitos-na-leitura.md) | Estrelas como extrato e hábitos calculados na leitura | proposto |
+| [ADR-0090](0090-estrelas-como-extrato-e-habitos-na-leitura.md) | Estrelas como extrato e hábitos calculados na leitura | aprovado |
 
 ## Relações importantes entre ADRs
 

@@ -1,6 +1,7 @@
 ---
 id: CAP-TAR-CHORE
-status: proposto
+status: aprovado
+aprovado_em: 2026-12-24   # revisão holística (r03)
 deriva_de: [01-requisitos-funcionais/08-tarefas-e-calendario]
 afeta: [app-android, app-ios, web-app, servico-tarefas-e-calendario, api-agente]
 atualizado: 2026-12-24
@@ -20,13 +21,13 @@ Adultos criam. Todo membro pode ter tarefas; o dependente com conta marca as del
 
 | ID | Título | Origem | Status |
 |---|---|---|---|
-| RF-TAR-CHORE-001 | Criar uma tarefa doméstica | pedido de 2026-12-24 (referência: formulário de tarefa) | proposto |
-| RF-TAR-CHORE-002 | Tarefa doméstica fica pendente até ser feita | pedido de 2026-12-24 (`DEC-1242`); [sugestão TAR-P-07] | proposto |
-| RF-TAR-CHORE-003 | O novo ciclo encerra a pendência anterior | pedido de 2026-12-24 (`DEC-1242`) | proposto |
-| RF-TAR-CHORE-004 | Repetir a partir da conclusão | pedido de 2026-12-24 (referência: repetir pela data em que foi feita) | proposto |
-| RF-TAR-CHORE-005 | Deixar livre para quem puder fazer | pedido de 2026-12-24 (referência: tarefas para qualquer um) | proposto |
-| RF-TAR-CHORE-006 | Dar a tarefa a mais de um membro | pedido de 2026-12-24 (referência: Atribuir); [sugestão TAR-P-05] | proposto |
-| RF-TAR-CHORE-007 | Revezar entre membros | `VIS-FASE-3`, `VIS-PRI-07`; [sugestão TAR-P-06] | proposto |
+| RF-TAR-CHORE-001 | Criar uma tarefa doméstica | pedido de 2026-12-24 (referência: formulário de tarefa) | aprovado |
+| RF-TAR-CHORE-002 | Tarefa doméstica fica pendente até ser feita | pedido de 2026-12-24 (`DEC-1242`); (decidido em 2026-12-24, TAR-P-07) | aprovado |
+| RF-TAR-CHORE-003 | O novo ciclo encerra a pendência anterior | pedido de 2026-12-24 (`DEC-1242`) | aprovado |
+| RF-TAR-CHORE-004 | Repetir a partir da conclusão | pedido de 2026-12-24 (referência: repetir pela data em que foi feita) | aprovado |
+| RF-TAR-CHORE-005 | Deixar livre para quem puder fazer | pedido de 2026-12-24 (referência: tarefas para qualquer um) | aprovado |
+| RF-TAR-CHORE-006 | Dar a tarefa a mais de um membro | pedido de 2026-12-24 (referência: Atribuir); (decidido em 2026-12-24, TAR-P-05) | aprovado |
+| RF-TAR-CHORE-007 | Revezar entre membros | `VIS-FASE-3`, `VIS-PRI-07`; (decidido em 2026-12-24, TAR-P-06) | aprovado |
 
 ## Documentos
 

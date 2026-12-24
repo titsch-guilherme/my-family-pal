@@ -1,9 +1,10 @@
 ---
 id: ADR-0090
-status: proposto
+status: aprovado
 deriva_de: [DEC-1247, DEC-1241, 01-requisitos-funcionais/08-tarefas-e-calendario, ADR-0086, ADR-0087]
 afeta: [servico-tarefas-e-calendario, app-android, app-ios, web-app, codigo/contratos]
 atualizado: 2026-12-24
+aprovado_em: 2026-12-24   # revisão holística (08-tarefas-e-calendario)
 ---
 
 # ADR-0090 — Estrelas como extrato e hábitos calculados na leitura

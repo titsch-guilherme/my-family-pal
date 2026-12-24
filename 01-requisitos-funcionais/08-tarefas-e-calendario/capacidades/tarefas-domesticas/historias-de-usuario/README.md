@@ -57,11 +57,11 @@ Cenário: Repetição exige data
 | C05 Campos obrigatórios | tar | — | and, ios, web | and, ios, web |
 | C06 Repetição exige data | and, ios, web | and, ios, web | — | — |
 
-### RF-TAR-CHORE-002 — Tarefa doméstica fica pendente até ser feita [sugestão TAR-P-07]
+### RF-TAR-CHORE-002 — Tarefa doméstica fica pendente até ser feita (decidido em 2026-12-24, TAR-P-07)
 
 **Como** membro da família, **quero** que a tarefa não feita continue no quadro, **para** ela não ser esquecida.
 
-- Origem: pedido de 2026-12-24 (`DEC-1242`); [sugestão TAR-P-07].
+- Origem: pedido de 2026-12-24 (`DEC-1242`); (decidido em 2026-12-24, TAR-P-07).
 - Regras: `RN-TAR-CHORE-005`, `RN-TAR-CHORE-006`, `RN-TAR-CHORE-007`.
 - Fluxo: `FL-TAR-CHORE-02`.
 - Componentes: app-android, app-ios, web-app, servico-tarefas-e-calendario.
@@ -223,11 +223,11 @@ Cenário: Alguém pegou antes
 | C03 Pegar para mim | tar | and, ios, web | — | and, ios, web |
 | C04 Alguém pegou antes | tar | and, ios, web | — | — |
 
-### RF-TAR-CHORE-006 — Dar a tarefa a mais de um membro [sugestão TAR-P-05]
+### RF-TAR-CHORE-006 — Dar a tarefa a mais de um membro (decidido em 2026-12-24, TAR-P-05)
 
 **Como** membro adulto, **quero** dar a mesma tarefa a várias pessoas, **para** cada uma fazer a sua parte.
 
-- Origem: pedido de 2026-12-24 (referência: Atribuir); [sugestão TAR-P-05].
+- Origem: pedido de 2026-12-24 (referência: Atribuir); (decidido em 2026-12-24, TAR-P-05).
 - Regras: `RN-TAR-CHORE-014`.
 - Fluxo: `FL-TAR-CHORE-01`.
 - Componentes: app-android, app-ios, web-app, servico-tarefas-e-calendario.
@@ -252,11 +252,11 @@ Cenário: Pendência individual
 | C01 Uma para cada | tar | and, ios, web | — | and, ios, web |
 | C02 Pendência individual | tar | and, ios, web | — | — |
 
-### RF-TAR-CHORE-007 — Revezar entre membros [sugestão TAR-P-06]
+### RF-TAR-CHORE-007 — Revezar entre membros (decidido em 2026-12-24, TAR-P-06)
 
 **Como** membro adulto, **quero** revezar uma tarefa entre pessoas, **para** o trabalho da casa não cair sempre na mesma.
 
-- Origem: `VIS-FASE-3`, `VIS-PRI-07`; [sugestão TAR-P-06].
+- Origem: `VIS-FASE-3`, `VIS-PRI-07`; (decidido em 2026-12-24, TAR-P-06).
 - Regras: `RN-TAR-CHORE-015`.
 - Fluxo: `FL-TAR-CHORE-01`.
 - Componentes: app-android, app-ios, web-app, servico-tarefas-e-calendario.

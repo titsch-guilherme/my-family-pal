@@ -1,6 +1,7 @@
 ---
 id: CAP-TAR-LEMBRETE
-status: proposto
+status: aprovado
+aprovado_em: 2026-12-24   # revisão holística (r03)
 deriva_de: [01-requisitos-funcionais/08-tarefas-e-calendario]
 afeta: [app-android, app-ios, web-app, servico-tarefas-e-calendario, servico-notificacoes, api-agente]
 atualizado: 2026-12-24
@@ -20,11 +21,11 @@ Membro com conta, no app Android ou iOS.
 
 | ID | Título | Origem | Status |
 |---|---|---|---|
-| RF-TAR-LEMBRETE-001 | Ligar os lembretes no aparelho | pedido de 2026-12-24 (referência: ligar lembretes); [sugestão TAR-P-13] | proposto |
-| RF-TAR-LEMBRETE-002 | Lembrar de uma tarefa doméstica com hora | pedido de 2026-12-24 (referência: hora e lembretes) | proposto |
-| RF-TAR-LEMBRETE-003 | Lembrar de um evento | `VIS-FASE-3` | proposto |
-| RF-TAR-LEMBRETE-004 | Abrir o item pelo lembrete | derivado de `RF-TAR-LEMBRETE-002`; [sugestão TAR-P-14] | proposto |
-| RF-TAR-LEMBRETE-005 | Escolher quais lembretes receber | derivado; [sugestão TAR-P-14] | proposto |
+| RF-TAR-LEMBRETE-001 | Ligar os lembretes no aparelho | pedido de 2026-12-24 (referência: ligar lembretes); (decidido em 2026-12-24, TAR-P-13) | aprovado |
+| RF-TAR-LEMBRETE-002 | Lembrar de uma tarefa doméstica com hora | pedido de 2026-12-24 (referência: hora e lembretes) | aprovado |
+| RF-TAR-LEMBRETE-003 | Lembrar de um evento | `VIS-FASE-3` | aprovado |
+| RF-TAR-LEMBRETE-004 | Abrir o item pelo lembrete | derivado de `RF-TAR-LEMBRETE-002`; (decidido em 2026-12-24, TAR-P-14) | aprovado |
+| RF-TAR-LEMBRETE-005 | Escolher quais lembretes receber | derivado; (decidido em 2026-12-24, TAR-P-14) | aprovado |
 
 ## Documentos
 

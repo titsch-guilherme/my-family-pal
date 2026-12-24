@@ -8,11 +8,11 @@ atualizado: 2026-12-24
 
 # historias-de-usuario
 
-### RF-TAR-ESTRELA-001 — Dar estrelas a uma tarefa [sugestão TAR-P-20]
+### RF-TAR-ESTRELA-001 — Dar estrelas a uma tarefa (decidido em 2026-12-24, TAR-P-20)
 
 **Como** membro adulto, **quero** dizer quantas estrelas uma tarefa vale, **para** reconhecer o esforço de quem faz.
 
-- Origem: pedido de 2026-12-24 (`DEC-1247`); [sugestão TAR-P-20].
+- Origem: pedido de 2026-12-24 (`DEC-1247`); (decidido em 2026-12-24, TAR-P-20).
 - Regras: `RN-TAR-ESTRELA-001`, `RN-TAR-ESTRELA-002`.
 - Fluxo: `FL-TAR-ESTRELA-01`.
 - Componentes: app-android, app-ios, web-app, servico-tarefas-e-calendario.
@@ -47,11 +47,11 @@ Cenário: Mudar o valor depois
 | C03 Valor fora do limite | tar | — | — | — |
 | C04 Mudar o valor depois | tar | and, ios, web | — | — |
 
-### RF-TAR-ESTRELA-002 — Ganhar estrelas ao concluir [sugestão TAR-P-20]
+### RF-TAR-ESTRELA-002 — Ganhar estrelas ao concluir (decidido em 2026-12-24, TAR-P-20)
 
 **Como** membro da família, **quero** ganhar as estrelas quando faço a tarefa, **para** ver o resultado na hora.
 
-- Origem: pedido de 2026-12-24 (`DEC-1247`); [sugestão TAR-P-20].
+- Origem: pedido de 2026-12-24 (`DEC-1247`); (decidido em 2026-12-24, TAR-P-20).
 - Regras: `RN-TAR-ESTRELA-003`, `RN-TAR-ESTRELA-004`, `RN-TAR-ESTRELA-005`.
 - Fluxo: `FL-TAR-ESTRELA-01`.
 - Componentes: app-android, app-ios, web-app, servico-tarefas-e-calendario.
@@ -99,11 +99,11 @@ Cenário: Desmarcar depois de gastar
 | C05 Pulada ou não feita | tar | — | — | — |
 | C06 Desmarcar depois de gastar | tar | — | — | — |
 
-### RF-TAR-ESTRELA-003 — Ver as estrelas de um membro [sugestão TAR-P-21]
+### RF-TAR-ESTRELA-003 — Ver as estrelas de um membro (decidido em 2026-12-24, TAR-P-21)
 
 **Como** membro da família, **quero** ver o saldo e de onde ele veio, **para** entender quanto falta para uma recompensa.
 
-- Origem: pedido de 2026-12-24 (`DEC-1247`); [sugestão TAR-P-21].
+- Origem: pedido de 2026-12-24 (`DEC-1247`); (decidido em 2026-12-24, TAR-P-21).
 - Regras: `RN-TAR-ESTRELA-006`, `RN-TAR-ESTRELA-007`.
 - Fluxo: `FL-TAR-ESTRELA-02`.
 - Componentes: app-android, app-ios, web-app, servico-tarefas-e-calendario.
@@ -140,11 +140,11 @@ Cenário: Sem comparação
 | C03 Pedido direto ao serviço | tar | — | — | — |
 | C04 Sem comparação | — | and, ios, web | and, ios, web | — |
 
-### RF-TAR-ESTRELA-004 — Cadastrar recompensas [sugestão TAR-P-22]
+### RF-TAR-ESTRELA-004 — Cadastrar recompensas (decidido em 2026-12-24, TAR-P-22)
 
 **Como** membro adulto, **quero** criar as recompensas da casa e quanto cada uma custa, **para** combinar com a família o que as estrelas valem.
 
-- Origem: pedido de 2026-12-24 (`DEC-1247`); [sugestão TAR-P-22].
+- Origem: pedido de 2026-12-24 (`DEC-1247`); (decidido em 2026-12-24, TAR-P-22).
 - Regras: `RN-TAR-ESTRELA-008`, `RN-TAR-ESTRELA-009`.
 - Fluxo: `FL-TAR-ESTRELA-03`.
 - Componentes: app-android, app-ios, web-app, servico-tarefas-e-calendario.
@@ -180,11 +180,11 @@ Cenário: Excluir
 | C03 Mudar o custo | tar | and, ios, web | — | — |
 | C04 Excluir | tar | and, ios, web | — | and, ios, web |
 
-### RF-TAR-ESTRELA-005 — Resgatar uma recompensa [sugestão TAR-P-22]
+### RF-TAR-ESTRELA-005 — Resgatar uma recompensa (decidido em 2026-12-24, TAR-P-22)
 
 **Como** membro da família, **quero** trocar minhas estrelas por uma recompensa, **para** aproveitar o que conquistei.
 
-- Origem: pedido de 2026-12-24 (`DEC-1247`); [sugestão TAR-P-22].
+- Origem: pedido de 2026-12-24 (`DEC-1247`); (decidido em 2026-12-24, TAR-P-22).
 - Regras: `RN-TAR-ESTRELA-010`, `RN-TAR-ESTRELA-011`, `RN-TAR-ESTRELA-012`.
 - Fluxo: `FL-TAR-ESTRELA-04`.
 - Componentes: app-android, app-ios, web-app, servico-tarefas-e-calendario.
@@ -227,11 +227,11 @@ Cenário: Dois resgates ao mesmo tempo
 | C04 Saldo insuficiente | tar | and, ios, web | — | — |
 | C05 Dois resgates ao mesmo tempo | tar | — | — | — |
 
-### RF-TAR-ESTRELA-006 — Ajustar estrelas à mão [sugestão TAR-P-22]
+### RF-TAR-ESTRELA-006 — Ajustar estrelas à mão (decidido em 2026-12-24, TAR-P-22)
 
 **Como** membro adulto, **quero** dar ou corrigir estrelas fora das tarefas, **para** reconhecer algo que não estava no quadro ou consertar um engano.
 
-- Origem: pedido de 2026-12-24 (`DEC-1247`); [sugestão TAR-P-22].
+- Origem: pedido de 2026-12-24 (`DEC-1247`); (decidido em 2026-12-24, TAR-P-22).
 - Regras: `RN-TAR-ESTRELA-013`.
 - Fluxo: `FL-TAR-ESTRELA-02`.
 - Componentes: app-android, app-ios, web-app, servico-tarefas-e-calendario.

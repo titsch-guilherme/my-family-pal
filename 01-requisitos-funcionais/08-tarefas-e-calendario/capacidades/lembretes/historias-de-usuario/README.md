@@ -8,11 +8,11 @@ atualizado: 2026-12-24
 
 # historias-de-usuario
 
-### RF-TAR-LEMBRETE-001 — Ligar os lembretes no aparelho [sugestão TAR-P-13]
+### RF-TAR-LEMBRETE-001 — Ligar os lembretes no aparelho (decidido em 2026-12-24, TAR-P-13)
 
 **Como** membro com conta, **quero** ligar os lembretes quando eu precisar deles, **para** não ser interrompido por uma permissão sem contexto.
 
-- Origem: pedido de 2026-12-24 (referência: ligar lembretes); [sugestão TAR-P-13].
+- Origem: pedido de 2026-12-24 (referência: ligar lembretes); (decidido em 2026-12-24, TAR-P-13).
 - Regras: `RN-TAR-LEMBRETE-001`, `RN-TAR-LEMBRETE-002`.
 - Fluxo: `FL-TAR-LEMBRETE-01`.
 - Componentes: app-android, app-ios, servico-notificacoes.
@@ -129,11 +129,11 @@ Cenário: Agenda conectada
 | C03 Evento cancelado | tar, notif | and, ios, web | — | — |
 | C04 Agenda conectada | tar, notif | — | — | — |
 
-### RF-TAR-LEMBRETE-004 — Abrir o item pelo lembrete [sugestão TAR-P-14]
+### RF-TAR-LEMBRETE-004 — Abrir o item pelo lembrete (decidido em 2026-12-24, TAR-P-14)
 
 **Como** membro com conta, **quero** tocar no lembrete e cair no item, **para** resolver na hora.
 
-- Origem: derivado de `RF-TAR-LEMBRETE-002`; [sugestão TAR-P-14].
+- Origem: derivado de `RF-TAR-LEMBRETE-002`; (decidido em 2026-12-24, TAR-P-14).
 - Regras: `RN-TAR-LEMBRETE-008`, `RN-TAR-LEMBRETE-009`.
 - Fluxo: `FL-TAR-LEMBRETE-02`.
 - Componentes: app-android, app-ios, servico-notificacoes.
@@ -165,11 +165,11 @@ Cenário: Esconder detalhes
 | C02 Item que não existe mais | — | and, ios | — | — |
 | C03 Esconder detalhes | notif | and, ios | — | — |
 
-### RF-TAR-LEMBRETE-005 — Escolher quais lembretes receber [sugestão TAR-P-14]
+### RF-TAR-LEMBRETE-005 — Escolher quais lembretes receber (decidido em 2026-12-24, TAR-P-14)
 
 **Como** membro com conta, **quero** escolher os meus lembretes, **para** receber só os que me servem.
 
-- Origem: derivado; [sugestão TAR-P-14].
+- Origem: derivado; (decidido em 2026-12-24, TAR-P-14).
 - Regras: `RN-TAR-LEMBRETE-010`.
 - Componentes: app-android, app-ios, web-app, servico-notificacoes.
 

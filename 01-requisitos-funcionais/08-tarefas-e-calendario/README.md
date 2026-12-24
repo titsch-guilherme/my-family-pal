@@ -1,6 +1,7 @@
 ---
 id: MOD-TAR
-status: proposto
+status: aprovado
+aprovado_em: 2026-12-24   # revisão holística (r03)
 deriva_de: [98-prompt/2026-12-24-001-tarefas-e-calendario.md, DEC-1240, DEC-1241, DEC-1242, 00-visao/proposta-de-valor, 00-visao/roadmap, 00-visao/personas-e-jornadas]
 afeta: [app-android, app-ios, web-app, servico-tarefas-e-calendario, servico-notificacoes, api-agente]
 atualizado: 2026-12-24
@@ -18,13 +19,13 @@ O pedido do responsável (2026-12-24) usou como referência de comportamento um 
 
 | Entra | Não entra (nesta fase) |
 |---|---|
-| Quadro de tarefas por membro, em dia e semana, com progresso e comemoração ao concluir o dia | Ranking ou comparação entre membros [sugestão TAR-P-21] |
-| Rotinas e tarefas domésticas, com repetição, revezamento e tarefas livres | Guardar o tempo gasto em cada tarefa [sugestão TAR-P-24] |
+| Quadro de tarefas por membro, em dia e semana, com progresso e comemoração ao concluir o dia | Ranking ou comparação entre membros (decidido em 2026-12-24, TAR-P-21) |
+| Rotinas e tarefas domésticas, com repetição, revezamento e tarefas livres | Guardar o tempo gasto em cada tarefa (decidido em 2026-12-24, TAR-P-24) |
 | Estrelas por tarefa, saldo e recompensas da família (`DEC-1247`) | Dinheiro, mesada ou compra dentro do app |
 | Histórico, sequência e recorde de cada rotina, e cronômetro (`DEC-1247`) | Medalhas e níveis |
 | Caixa de tarefas com modelos | Listas de compras, fotos, recados |
-| Eventos da família em agenda, semana e mês | Escrever na agenda de fora; conectar iCloud e Outlook por conta [sugestão TAR-P-10] |
-| Agenda do Google por conexão e outras por link, só leitura | Notificação no web e por e-mail [sugestão TAR-P-13] |
+| Eventos da família em agenda, semana e mês | Escrever na agenda de fora; conectar iCloud e Outlook por conta (decidido em 2026-12-24, TAR-P-10) |
+| Agenda do Google por conexão e outras por link, só leitura | Notificação no web e por e-mail (decidido em 2026-12-24, TAR-P-13) |
 | Lembretes no celular e no tablet | Widget de tarefas no Início e na tela inicial do sistema (rodada do módulo 07) |
 
 ## Atores
@@ -98,26 +99,26 @@ Eventos podem revelar consultas, escola e trabalho, e tarefas, estrelas e hábit
 | # | Pergunta | Sugestão registrada | Afeta |
 |---|---|---|---|
 | TAR-P-01 | A família vê um módulo só ou dois? O pedido junta tarefas e calendário | **Decidido em 2026-12-24 (r01): aceita a sugestão.** Um módulo, com dois destinos na navegação: **Tarefas** e **Calendário**, no fim da ordem atual, com "Mais" (`RF-APP-NAV-010`) quando não couberem | todo o módulo; `RF-APP-NAV-001`; PQ-1240 |
-| TAR-P-02 | Uma rotina pode ser de mais de uma parte do dia? | Sim. Cada parte tem a própria marcação ("Colocar ração" de manhã e à noite) | `RF-TAR-ROTINA-001`, `RN-TAR-ROTINA-003`; PQ-1241 |
-| TAR-P-03 | Dá para corrigir a marcação de um dia passado? | Sim, dos últimos 7 dias, abrindo o dia. A rotina corrigida conta naquele dia e não mexe em hoje | `RF-TAR-QUADRO-005`, `RN-TAR-QUADRO-011`; PQ-1242 |
+| TAR-P-02 | Uma rotina pode ser de mais de uma parte do dia? | Sim. Cada parte tem a própria marcação ("Colocar ração" de manhã e à noite) (decidido em 2026-12-24, TAR-P-02) | `RF-TAR-ROTINA-001`, `RN-TAR-ROTINA-003`; PQ-1241 |
+| TAR-P-03 | Dá para corrigir a marcação de um dia passado? | Sim, dos últimos 7 dias, abrindo o dia. A rotina corrigida conta naquele dia e não mexe em hoje (decidido em 2026-12-24, TAR-P-03) | `RF-TAR-QUADRO-005`, `RN-TAR-QUADRO-011`; PQ-1242 |
 | TAR-P-04 | Em que fuso o dia vira para a família? Hoje a família não tem fuso guardado no app | **Decidido em 2026-12-24 (r01):** não há fuso da família. Instantes são guardados em UTC; a tarefa pertence a uma data, sem horário; "hoje" é definido pelo cliente, que busca os itens da data dele. Manhã, tarde e noite usam as janelas já definidas para o cardápio (`RN-INI-RESUMO-003`) | `RN-TAR-QUADRO-004`, `RN-TAR-CHORE-009`, `RN-TAR-QUADRO-002`, `RN-TAR-CALENDARIO-003`; ADR-0087; PQ-1243 |
-| TAR-P-05 | Uma tarefa doméstica dada a vários membros é uma só ou uma para cada? | Uma para cada. Para "qualquer um faz", existe a tarefa livre | `RF-TAR-CHORE-006`, `RN-TAR-CHORE-014`; PQ-1244 |
-| TAR-P-06 | O revezamento entre membros entra já na primeira versão? | Sim. Já estava previsto no roadmap e sustenta "quem organiza não carrega tudo sozinho". A vez passa mesmo sem fazer | `RF-TAR-CHORE-007`, `RN-TAR-CHORE-015`; PQ-1245 |
-| TAR-P-07 | Como a pendência aparece sem virar cobrança? | No topo do grupo, com "Desde seg., 21 de dez.", em tom neutro, contando no progresso de hoje e sem aviso repetido | `RF-TAR-CHORE-002`, `RN-TAR-CHORE-006`, `RN-TAR-CHORE-007`, `RN-TAR-QUADRO-003`; PQ-1246 |
-| TAR-P-08 | Dá para fazer uma tarefa antes da data? | Sim, só a próxima. Ela não reaparece no dia previsto | `RN-TAR-CHORE-010`; PQ-1247 |
-| TAR-P-09 | O que o dependente com conta pode fazer? | Ver o próprio grupo, as livres e os eventos dele e da família toda; marcar as próprias e as livres. Não cria, edita, pula nem exclui | `RF-TAR-QUADRO-009`, `RF-TAR-CALENDARIO-007`, `RN-TAR-MODELO-004`; PQ-1248 |
-| TAR-P-10 | Quais agendas de fora entram, e em que sentido? | Google por conexão e as demais (iCloud, Outlook, escola, time, feriados) por link, **só leitura**. Escrever de volta e conectar iCloud ou Outlook por conta ficam para depois | `CAP-TAR-AGENDA`; VIS-PQ-05; ADR-0088; PQ-1249 |
-| TAR-P-11 | O que a família vê de uma agenda conectada? | Quem conectou escolhe agenda por agenda: "Tudo" ou "Só ocupado". Tudo começa desligado, e só quem conectou muda | `RF-TAR-AGENDA-003`, `RN-TAR-AGENDA-006` a `-008`; PQ-1250 |
-| TAR-P-12 | O assistente pode ler eventos das agendas conectadas? | Sim, para responder a quem pergunta, com o detalhe escolhido. No acesso por MCP eles ficam de fora até conferir as regras de uso de dados do Google com terceiros | `uso-via-assistente` de `CAP-TAR-CALENDARIO`; `RNF-PRIV-018`; PQ-1251 |
-| TAR-P-13 | Lembrete é um módulo ou um recurso comum? | Um recurso comum, com serviço próprio de notificações que os outros módulos podem usar depois (medicação, treino). Só celular e tablet nesta fase, sem web | `CAP-TAR-LEMBRETE`; VIS-PQ-16; ADR-0089; PQ-1252 |
-| TAR-P-14 | O título aparece na tela bloqueada? | Sim, só o título e a hora, com a opção "Esconder detalhes nos lembretes" | `RN-TAR-LEMBRETE-008`, `RNF-PRIV-019`; PQ-1253 |
-| TAR-P-15 | O calendário mostra refeições, treinos e tarefas domésticas? | Sim, como camadas que a pessoa liga, desligadas no começo. Rotinas não entram | `RF-TAR-CALENDARIO-006`, `RN-TAR-CALENDARIO-010`; PQ-1254 |
+| TAR-P-05 | Uma tarefa doméstica dada a vários membros é uma só ou uma para cada? | Uma para cada. Para "qualquer um faz", existe a tarefa livre (decidido em 2026-12-24, TAR-P-05) | `RF-TAR-CHORE-006`, `RN-TAR-CHORE-014`; PQ-1244 |
+| TAR-P-06 | O revezamento entre membros entra já na primeira versão? | Sim. Já estava previsto no roadmap e sustenta "quem organiza não carrega tudo sozinho". A vez passa mesmo sem fazer (decidido em 2026-12-24, TAR-P-06) | `RF-TAR-CHORE-007`, `RN-TAR-CHORE-015`; PQ-1245 |
+| TAR-P-07 | Como a pendência aparece sem virar cobrança? | No topo do grupo, com "Desde seg., 21 de dez.", em tom neutro, contando no progresso de hoje e sem aviso repetido (decidido em 2026-12-24, TAR-P-07) | `RF-TAR-CHORE-002`, `RN-TAR-CHORE-006`, `RN-TAR-CHORE-007`, `RN-TAR-QUADRO-003`; PQ-1246 |
+| TAR-P-08 | Dá para fazer uma tarefa antes da data? | Sim, só a próxima. Ela não reaparece no dia previsto (decidido em 2026-12-24, TAR-P-08) | `RN-TAR-CHORE-010`; PQ-1247 |
+| TAR-P-09 | O que o dependente com conta pode fazer? | Ver o próprio grupo, as livres e os eventos dele e da família toda; marcar as próprias e as livres. Não cria, edita, pula nem exclui (decidido em 2026-12-24, TAR-P-09) | `RF-TAR-QUADRO-009`, `RF-TAR-CALENDARIO-007`, `RN-TAR-MODELO-004`; PQ-1248 |
+| TAR-P-10 | Quais agendas de fora entram, e em que sentido? | Google por conexão e as demais (iCloud, Outlook, escola, time, feriados) por link, **só leitura**. Escrever de volta e conectar iCloud ou Outlook por conta ficam para depois (decidido em 2026-12-24, TAR-P-10) | `CAP-TAR-AGENDA`; VIS-PQ-05; ADR-0088; PQ-1249 |
+| TAR-P-11 | O que a família vê de uma agenda conectada? | Quem conectou escolhe agenda por agenda: "Tudo" ou "Só ocupado". Tudo começa desligado, e só quem conectou muda (decidido em 2026-12-24, TAR-P-11) | `RF-TAR-AGENDA-003`, `RN-TAR-AGENDA-006` a `-008`; PQ-1250 |
+| TAR-P-12 | O assistente pode ler eventos das agendas conectadas? | Sim, para responder a quem pergunta, com o detalhe escolhido. No acesso por MCP eles ficam de fora até conferir as regras de uso de dados do Google com terceiros (decidido em 2026-12-24, TAR-P-12) | `uso-via-assistente` de `CAP-TAR-CALENDARIO`; `RNF-PRIV-018`; PQ-1251 |
+| TAR-P-13 | Lembrete é um módulo ou um recurso comum? | Um recurso comum, com serviço próprio de notificações que os outros módulos podem usar depois (medicação, treino). Só celular e tablet nesta fase, sem web (decidido em 2026-12-24, TAR-P-13) | `CAP-TAR-LEMBRETE`; VIS-PQ-16; ADR-0089; PQ-1252 |
+| TAR-P-14 | O título aparece na tela bloqueada? | Sim, só o título e a hora, com a opção "Esconder detalhes nos lembretes" (decidido em 2026-12-24, TAR-P-14) | `RN-TAR-LEMBRETE-008`, `RNF-PRIV-019`; PQ-1253 |
+| TAR-P-15 | O calendário mostra refeições, treinos e tarefas domésticas? | Sim, como camadas que a pessoa liga, desligadas no começo. Rotinas não entram (decidido em 2026-12-24, TAR-P-15) | `RF-TAR-CALENDARIO-006`, `RN-TAR-CALENDARIO-010`; PQ-1254 |
 | TAR-P-16 | Entram estrelas, recompensas, acompanhamento de hábito e cronômetro, vistos na referência? | **Decidido em 2026-12-24:** entram estrelas, recompensas, acompanhamento de hábito e cronômetro, além da comemoração (`DEC-1245`, `DEC-1247`). Como funcionam está em TAR-P-20 a TAR-P-24 | escopo do módulo; PQ-1255 |
-| TAR-P-17 | Por quanto tempo guardar o histórico de tarefas e eventos? | 12 meses de marcações; tarefas e eventos ficam até serem excluídos | `RN-TAR-QUADRO-005`; `RNF-PRIV-006`; PQ-1256 |
-| TAR-P-18 | O que acontece com as tarefas de quem sai da família? | As rotinas dele terminam; as tarefas domésticas só dele viram livres; ele sai dos revezamentos; os eventos ficam, sem ele. O histórico dele é apagado junto com os dados | `RN-TAR-CHORE-015`; `RF-IDF-MEMBRO-*`; PQ-1257 |
-| TAR-P-19 | Uma tarefa ou evento que se repete com hora marcada muda de hora no horário de verão? Só com UTC, "toda terça às 18h" viraria 19h ou 17h | Não muda. O horário fica em UTC, e a regra de repetição guarda também o fuso do aparelho de quem criou, usado só para calcular as próximas vezes | `RN-TAR-LEMBRETE-005`, `RN-TAR-CALENDARIO-005`; ADR-0087; PQ-1258 |
-| TAR-P-20 | Como se ganham e se perdem estrelas? | Um adulto dá de 0 a 10 estrelas a uma tarefa, e o padrão é 0. Elas entram ao concluir e saem só ao desmarcar. Não fazer nunca tira estrelas, e elas não vencem | `RN-TAR-ESTRELA-001` a `-006`; PQ-1259 |
-| TAR-P-21 | Os membros podem ser comparados pelas estrelas? | Não. Cada um vê o próprio saldo, e os adultos veem todos na ordem da família, sem ranking. A INI-P-14 continua valendo nessa parte e no Início | `RN-TAR-ESTRELA-007`; INI-P-14; PQ-1260 |
-| TAR-P-22 | Quem cria recompensas, quem resgata e quem corrige? | Adultos criam, resgatam e ajustam o saldo com motivo. O dependente com conta pede, e um adulto aceita ou recusa, sem notificação no aparelho nesta fase | `RN-TAR-ESTRELA-008` a `-013`; PQ-1261 |
-| TAR-P-23 | Como contar a sequência de um hábito sem virar cobrança? | Só para rotinas, contando os dias previstos feitos em seguida. Dia pulado não interrompe, e o app não avisa quando a sequência termina | `RN-TAR-HABITO-003` a `-005`; `DEC-1241`; PQ-1262 |
-| TAR-P-24 | O cronômetro guarda o tempo ou marca a tarefa sozinho? | Não. Ele fica só no aparelho, conta a partir de uma duração opcional (1 a 180 minutos) e, no fim, oferece marcar | `RN-TAR-HABITO-007` a `-010`; PQ-1263 |
+| TAR-P-17 | Por quanto tempo guardar o histórico de tarefas e eventos? | 12 meses de marcações; tarefas e eventos ficam até serem excluídos (decidido em 2026-12-24, TAR-P-17) | `RN-TAR-QUADRO-005`; `RNF-PRIV-006`; PQ-1256 |
+| TAR-P-18 | O que acontece com as tarefas de quem sai da família? | As rotinas dele terminam; as tarefas domésticas só dele viram livres; ele sai dos revezamentos; os eventos ficam, sem ele. O histórico dele é apagado junto com os dados (decidido em 2026-12-24, TAR-P-18) | `RN-TAR-CHORE-015`; `RF-IDF-MEMBRO-*`; PQ-1257 |
+| TAR-P-19 | Uma tarefa ou evento que se repete com hora marcada muda de hora no horário de verão? Só com UTC, "toda terça às 18h" viraria 19h ou 17h | Não muda. O horário fica em UTC, e a regra de repetição guarda também o fuso do aparelho de quem criou, usado só para calcular as próximas vezes (decidido em 2026-12-24, TAR-P-19) | `RN-TAR-LEMBRETE-005`, `RN-TAR-CALENDARIO-005`; ADR-0087; PQ-1258 |
+| TAR-P-20 | Como se ganham e se perdem estrelas? | Um adulto dá de 0 a 10 estrelas a uma tarefa, e o padrão é 0. Elas entram ao concluir e saem só ao desmarcar. Não fazer nunca tira estrelas, e elas não vencem (decidido em 2026-12-24, TAR-P-20) | `RN-TAR-ESTRELA-001` a `-006`; PQ-1259 |
+| TAR-P-21 | Os membros podem ser comparados pelas estrelas? | Não. Cada um vê o próprio saldo, e os adultos veem todos na ordem da família, sem ranking. A INI-P-14 continua valendo nessa parte e no Início (decidido em 2026-12-24, TAR-P-21) | `RN-TAR-ESTRELA-007`; INI-P-14; PQ-1260 |
+| TAR-P-22 | Quem cria recompensas, quem resgata e quem corrige? | Adultos criam, resgatam e ajustam o saldo com motivo. O dependente com conta pede, e um adulto aceita ou recusa, sem notificação no aparelho nesta fase (decidido em 2026-12-24, TAR-P-22) | `RN-TAR-ESTRELA-008` a `-013`; PQ-1261 |
+| TAR-P-23 | Como contar a sequência de um hábito sem virar cobrança? | Só para rotinas, contando os dias previstos feitos em seguida. Dia pulado não interrompe, e o app não avisa quando a sequência termina (decidido em 2026-12-24, TAR-P-23) | `RN-TAR-HABITO-003` a `-005`; `DEC-1241`; PQ-1262 |
+| TAR-P-24 | O cronômetro guarda o tempo ou marca a tarefa sozinho? | Não. Ele fica só no aparelho, conta a partir de uma duração opcional (1 a 180 minutos) e, no fim, oferece marcar (decidido em 2026-12-24, TAR-P-24) | `RN-TAR-HABITO-007` a `-010`; PQ-1263 |

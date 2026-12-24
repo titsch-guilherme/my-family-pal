@@ -47,11 +47,11 @@ Cenário: Dependente com conta
 | C03 Dias não previstos | tar | and, ios, web | — | — |
 | C04 Dependente com conta | tar | — | — | — |
 
-### RF-TAR-HABITO-002 — Sequência e recorde [sugestão TAR-P-23]
+### RF-TAR-HABITO-002 — Sequência e recorde (decidido em 2026-12-24, TAR-P-23)
 
 **Como** membro da família, **quero** ver quantas vezes seguidas fiz a rotina, **para** ter vontade de continuar.
 
-- Origem: pedido de 2026-12-24 (`DEC-1247`); [sugestão TAR-P-23].
+- Origem: pedido de 2026-12-24 (`DEC-1247`); (decidido em 2026-12-24, TAR-P-23).
 - Regras: `RN-TAR-HABITO-003`, `RN-TAR-HABITO-004`, `RN-TAR-HABITO-005`.
 - Fluxo: `FL-TAR-HABITO-01`.
 - Componentes: app-android, app-ios, web-app, servico-tarefas-e-calendario.
@@ -91,11 +91,11 @@ Cenário: Dia pulado
 | C04 Sem cobrança | tar | and, ios, web | — | — |
 | C05 Dia pulado | tar | — | — | — |
 
-### RF-TAR-HABITO-003 — Dar uma duração à tarefa [sugestão TAR-P-24]
+### RF-TAR-HABITO-003 — Dar uma duração à tarefa (decidido em 2026-12-24, TAR-P-24)
 
 **Como** membro adulto, **quero** dizer quanto tempo a tarefa leva, **para** o cronômetro já vir pronto.
 
-- Origem: pedido de 2026-12-24 (`DEC-1247`); [sugestão TAR-P-24].
+- Origem: pedido de 2026-12-24 (`DEC-1247`); (decidido em 2026-12-24, TAR-P-24).
 - Regras: `RN-TAR-HABITO-007`.
 - Fluxo: `FL-TAR-HABITO-02`.
 - Componentes: app-android, app-ios, web-app, servico-tarefas-e-calendario.
@@ -124,11 +124,11 @@ Cenário: Fora do limite
 | C02 Sem duração | tar | and, ios, web | — | — |
 | C03 Fora do limite | tar | — | — | — |
 
-### RF-TAR-HABITO-004 — Usar o cronômetro [sugestão TAR-P-24]
+### RF-TAR-HABITO-004 — Usar o cronômetro (decidido em 2026-12-24, TAR-P-24)
 
 **Como** membro da família, **quero** contar o tempo de uma tarefa, **para** fazer pelo tempo combinado.
 
-- Origem: pedido de 2026-12-24 (`DEC-1247`); [sugestão TAR-P-24].
+- Origem: pedido de 2026-12-24 (`DEC-1247`); (decidido em 2026-12-24, TAR-P-24).
 - Regras: `RN-TAR-HABITO-008`, `RN-TAR-HABITO-009`, `RN-TAR-HABITO-010`.
 - Fluxo: `FL-TAR-HABITO-02`.
 - Componentes: app-android, app-ios, web-app.

@@ -80,7 +80,7 @@ Em todas as fases: o assistente ganha as ferramentas do módulo entregue (princ�
 | Escopo (a especificar) | Calendário da família com eventos; tarefas pontuais com responsável e prazo; lembretes; tarefas domésticas recorrentes com rodízio; o que foi planejado nas fases 1 e 2 (refeições, treinos) aparece no calendário. |
 | Critério de sucesso (proposta) | Famílias deixam de usar outra ferramenta para a agenda e os afazeres da casa; as tarefas domésticas são distribuídas entre mais de um membro. |
 | Decisão pendente | Fontes externas (agendas de fora) entram ou não (`VIS-PQ-05`, proposta em TAR-P-10); lembrete é módulo próprio ou recurso comum (`VIS-PQ-16`, proposta em TAR-P-13). |
-| Módulos em `01` | [`08-tarefas-e-calendario`](../../01-requisitos-funcionais/08-tarefas-e-calendario/README.md) (requisitos propostos em 2026-12-24) |
+| Módulos em `01` | [`08-tarefas-e-calendario`](../../01-requisitos-funcionais/08-tarefas-e-calendario/README.md) (requisitos aprovados em 2026-12-24) |
 
 ### VIS-FASE-4 — Medicação *(ordem: hipótese)*
 

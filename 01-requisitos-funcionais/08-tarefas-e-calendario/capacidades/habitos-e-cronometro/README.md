@@ -1,6 +1,7 @@
 ---
 id: CAP-TAR-HABITO
-status: proposto
+status: aprovado
+aprovado_em: 2026-12-24   # revisão holística (r03)
 deriva_de: [01-requisitos-funcionais/08-tarefas-e-calendario]
 afeta: [app-android, app-ios, web-app, servico-tarefas-e-calendario, api-agente]
 atualizado: 2026-12-24
@@ -20,10 +21,10 @@ Todo membro da família. Adultos veem os hábitos de todos; o dependente com con
 
 | ID | Título | Origem | Status |
 |---|---|---|---|
-| RF-TAR-HABITO-001 | Ver o histórico de um hábito | pedido de 2026-12-24 (`DEC-1247`) | proposto |
-| RF-TAR-HABITO-002 | Sequência e recorde | pedido de 2026-12-24 (`DEC-1247`); [sugestão TAR-P-23] | proposto |
-| RF-TAR-HABITO-003 | Dar uma duração à tarefa | pedido de 2026-12-24 (`DEC-1247`); [sugestão TAR-P-24] | proposto |
-| RF-TAR-HABITO-004 | Usar o cronômetro | pedido de 2026-12-24 (`DEC-1247`); [sugestão TAR-P-24] | proposto |
+| RF-TAR-HABITO-001 | Ver o histórico de um hábito | pedido de 2026-12-24 (`DEC-1247`) | aprovado |
+| RF-TAR-HABITO-002 | Sequência e recorde | pedido de 2026-12-24 (`DEC-1247`); (decidido em 2026-12-24, TAR-P-23) | aprovado |
+| RF-TAR-HABITO-003 | Dar uma duração à tarefa | pedido de 2026-12-24 (`DEC-1247`); (decidido em 2026-12-24, TAR-P-24) | aprovado |
+| RF-TAR-HABITO-004 | Usar o cronômetro | pedido de 2026-12-24 (`DEC-1247`); (decidido em 2026-12-24, TAR-P-24) | aprovado |
 
 ## Documentos
 

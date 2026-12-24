@@ -12,7 +12,7 @@ atualizado: 2026-12-24
 O texto completo de cada DEC está no [registro](atas-e-decisoes/decisoes-de-implementacao.md); as que deixaram de valer, no [arquivo](atas-e-decisoes/arquivo/decisoes-arquivadas.md).
 Decisões adiadas (ainda sem decisão) ficam em [`09-memoria-multi-sessao/decisoes-adiadas.md`](../09-memoria-multi-sessao/decisoes-adiadas.md) e perguntas em [`backlog/perguntas-em-aberto.md`](backlog/perguntas-em-aberto.md).
 
-## Decisões de implementação perenes (284)
+## Decisões de implementação perenes (285)
 
 | ID | Decisão | Onde vale |
 |---|---|---|
@@ -300,6 +300,7 @@ Decisões adiadas (ainda sem decisão) ficam em [`09-memoria-multi-sessao/deciso
 | DEC-1245 | Concluir todas as tarefas do dia gera um evento e uma animação de comemoração | `RF-TAR-QUADRO-010`, `RN-TAR-QUADRO-018` |
 | DEC-1246 | O que depende da conta Apple espera por ela. | ADR-0071, ADR-0088, ADR-0089; `BL-IDF-AUTH-04`; EP-27 |
 | DEC-1247 | O módulo 08 inclui estrelas, recompensas, acompanhamento de hábito e cronômetro | `01-requisitos-funcionais/08-tarefas-e-calendario`; INI-P-14; ADR-0090 |
+| DEC-1248 | Rodada r03 do módulo 08 aprovada inteira: | `01-requisitos-funcionais/08-tarefas-e-calendario`; ADR-0071; ADR-0078; ADR-0086 a ADR-0090 |
 
 ## Decisões de implementação temporárias abertas (67)
 
@@ -461,8 +462,8 @@ ADRs são perenes: deixam de valer só pelo status (substituído ou rejeitado), 
 | [ADR-0082 — Idioma e unidades nas preferências do membro](../03-arquitetura/01-sistema/02-decisoes-adr/0082-idioma-e-unidades-nas-preferencias-do-membro.md) | aprovado |
 | [ADR-0084 — Servidor MCP para membros: componente próprio, acesso liberado membro a membro e token derivado](../03-arquitetura/01-sistema/02-decisoes-adr/0084-servidor-mcp-para-membros.md) | aprovado |
 | [ADR-0085 — E2E do MCP para membros e do assistente, isolados do app](../03-arquitetura/01-sistema/02-decisoes-adr/0085-e2e-do-mcp-e-do-assistente-sem-o-app.md) | aprovado |
-| [ADR-0086 — Serviço único para tarefas e calendário](../03-arquitetura/01-sistema/02-decisoes-adr/0086-servico-de-tarefas-e-calendario.md) | proposto |
-| [ADR-0087 — Repetição e ocorrências calculadas na leitura](../03-arquitetura/01-sistema/02-decisoes-adr/0087-recorrencia-e-ocorrencias-calculadas-na-leitura.md) | proposto |
+| [ADR-0086 — Serviço único para tarefas e calendário](../03-arquitetura/01-sistema/02-decisoes-adr/0086-servico-de-tarefas-e-calendario.md) | aprovado |
+| [ADR-0087 — Repetição e ocorrências calculadas na leitura](../03-arquitetura/01-sistema/02-decisoes-adr/0087-recorrencia-e-ocorrencias-calculadas-na-leitura.md) | aprovado |
 | [ADR-0088 — Agendas externas somente leitura, por conta Google e por link](../03-arquitetura/01-sistema/02-decisoes-adr/0088-agendas-externas-somente-leitura.md) | aprovado |
 | [ADR-0089 — Lembretes e notificações como recurso comum](../03-arquitetura/01-sistema/02-decisoes-adr/0089-lembretes-e-notificacoes-como-recurso-comum.md) | aprovado |
-| [ADR-0090 — Estrelas como extrato e hábitos calculados na leitura](../03-arquitetura/01-sistema/02-decisoes-adr/0090-estrelas-como-extrato-e-habitos-na-leitura.md) | proposto |
+| [ADR-0090 — Estrelas como extrato e hábitos calculados na leitura](../03-arquitetura/01-sistema/02-decisoes-adr/0090-estrelas-como-extrato-e-habitos-na-leitura.md) | aprovado |

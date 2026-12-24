@@ -1,6 +1,7 @@
 ---
 id: CAP-TAR-ESTRELA
-status: proposto
+status: aprovado
+aprovado_em: 2026-12-24   # revisão holística (r03)
 deriva_de: [01-requisitos-funcionais/08-tarefas-e-calendario]
 afeta: [app-android, app-ios, web-app, servico-tarefas-e-calendario, api-agente]
 atualizado: 2026-12-24
@@ -20,12 +21,12 @@ Adultos definem estrelas e recompensas, resgatam e ajustam. O dependente com con
 
 | ID | Título | Origem | Status |
 |---|---|---|---|
-| RF-TAR-ESTRELA-001 | Dar estrelas a uma tarefa | pedido de 2026-12-24 (`DEC-1247`); [sugestão TAR-P-20] | proposto |
-| RF-TAR-ESTRELA-002 | Ganhar estrelas ao concluir | pedido de 2026-12-24 (`DEC-1247`); [sugestão TAR-P-20] | proposto |
-| RF-TAR-ESTRELA-003 | Ver as estrelas de um membro | pedido de 2026-12-24 (`DEC-1247`); [sugestão TAR-P-21] | proposto |
-| RF-TAR-ESTRELA-004 | Cadastrar recompensas | pedido de 2026-12-24 (`DEC-1247`); [sugestão TAR-P-22] | proposto |
-| RF-TAR-ESTRELA-005 | Resgatar uma recompensa | pedido de 2026-12-24 (`DEC-1247`); [sugestão TAR-P-22] | proposto |
-| RF-TAR-ESTRELA-006 | Ajustar estrelas à mão | pedido de 2026-12-24 (`DEC-1247`); [sugestão TAR-P-22] | proposto |
+| RF-TAR-ESTRELA-001 | Dar estrelas a uma tarefa | pedido de 2026-12-24 (`DEC-1247`); (decidido em 2026-12-24, TAR-P-20) | aprovado |
+| RF-TAR-ESTRELA-002 | Ganhar estrelas ao concluir | pedido de 2026-12-24 (`DEC-1247`); (decidido em 2026-12-24, TAR-P-20) | aprovado |
+| RF-TAR-ESTRELA-003 | Ver as estrelas de um membro | pedido de 2026-12-24 (`DEC-1247`); (decidido em 2026-12-24, TAR-P-21) | aprovado |
+| RF-TAR-ESTRELA-004 | Cadastrar recompensas | pedido de 2026-12-24 (`DEC-1247`); (decidido em 2026-12-24, TAR-P-22) | aprovado |
+| RF-TAR-ESTRELA-005 | Resgatar uma recompensa | pedido de 2026-12-24 (`DEC-1247`); (decidido em 2026-12-24, TAR-P-22) | aprovado |
+| RF-TAR-ESTRELA-006 | Ajustar estrelas à mão | pedido de 2026-12-24 (`DEC-1247`); (decidido em 2026-12-24, TAR-P-22) | aprovado |
 
 ## Documentos
 

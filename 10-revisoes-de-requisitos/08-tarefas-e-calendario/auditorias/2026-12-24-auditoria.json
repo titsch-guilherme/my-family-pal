@@ -3,7 +3,7 @@
   "titulo": "08-tarefas-e-calendario",
   "sigla": "TAR",
   "data": "2026-12-24",
-  "gerado_em": "2026-12-24T01:50:16",
+  "gerado_em": "2026-12-24T01:57:35",
   "total_rf": 51,
   "prontos": 0,
   "percentual": 0.0,
@@ -24,15 +24,15 @@
           "grupo": "Requisito",
           "chave": "aprovado",
           "rotulo": "Requisito aprovado",
-          "status": "falha",
-          "detalhe": "status `proposto`"
+          "status": "ok",
+          "detalhe": "status `aprovado`"
         },
         {
           "grupo": "Requisito",
           "chave": "sugestoes",
           "rotulo": "Sem sugestão a confirmar",
-          "status": "falha",
-          "detalhe": "TAR-P-10"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Requisito",
@@ -45,8 +45,8 @@
           "grupo": "Requisito",
           "chave": "casos",
           "rotulo": "Casos de teste com camada",
-          "status": "falha",
-          "detalhe": "a aprovar; cenários por camada: Unitário 4, Mockado 3, Screenshot 1"
+          "status": "ok",
+          "detalhe": "aprovados na rodada 2026-12-24-r03; cenários por camada: Unitário 4, Mockado 3, Screenshot 1"
         },
         {
           "grupo": "Requisito",
@@ -133,7 +133,7 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 5,
+      "falhas": 2,
       "avisos": 1,
       "pronto": false
     },
@@ -153,15 +153,15 @@
           "grupo": "Requisito",
           "chave": "aprovado",
           "rotulo": "Requisito aprovado",
-          "status": "falha",
-          "detalhe": "status `proposto`"
+          "status": "ok",
+          "detalhe": "status `aprovado`"
         },
         {
           "grupo": "Requisito",
           "chave": "sugestoes",
           "rotulo": "Sem sugestão a confirmar",
-          "status": "falha",
-          "detalhe": "TAR-P-10"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Requisito",
@@ -174,8 +174,8 @@
           "grupo": "Requisito",
           "chave": "casos",
           "rotulo": "Casos de teste com camada",
-          "status": "falha",
-          "detalhe": "a aprovar; cenários por camada: Unitário 4, Mockado 4, E2E 3"
+          "status": "ok",
+          "detalhe": "aprovados na rodada 2026-12-24-r03; cenários por camada: Unitário 4, Mockado 4, E2E 3"
         },
         {
           "grupo": "Requisito",
@@ -202,8 +202,8 @@
           "grupo": "Arquitetura",
           "chave": "adr",
           "rotulo": "ADRs aprovados",
-          "status": "falha",
-          "detalhe": "ADR-0071 (alterado depois da aprovação)"
+          "status": "ok",
+          "detalhe": "ADR-0088, ADR-0071"
         },
         {
           "grupo": "Arquitetura",
@@ -262,7 +262,7 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 6,
+      "falhas": 2,
       "avisos": 1,
       "pronto": false
     },
@@ -282,15 +282,15 @@
           "grupo": "Requisito",
           "chave": "aprovado",
           "rotulo": "Requisito aprovado",
-          "status": "falha",
-          "detalhe": "status `proposto`"
+          "status": "ok",
+          "detalhe": "status `aprovado`"
         },
         {
           "grupo": "Requisito",
           "chave": "sugestoes",
           "rotulo": "Sem sugestão a confirmar",
-          "status": "falha",
-          "detalhe": "TAR-P-11"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Requisito",
@@ -303,8 +303,8 @@
           "grupo": "Requisito",
           "chave": "casos",
           "rotulo": "Casos de teste com camada",
-          "status": "falha",
-          "detalhe": "a aprovar; cenários por camada: Unitário 4, Mockado 4, Screenshot 1"
+          "status": "ok",
+          "detalhe": "aprovados na rodada 2026-12-24-r03; cenários por camada: Unitário 4, Mockado 4, Screenshot 1"
         },
         {
           "grupo": "Requisito",
@@ -391,7 +391,7 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 5,
+      "falhas": 2,
       "avisos": 1,
       "pronto": false
     },
@@ -411,8 +411,8 @@
           "grupo": "Requisito",
           "chave": "aprovado",
           "rotulo": "Requisito aprovado",
-          "status": "falha",
-          "detalhe": "status `proposto`"
+          "status": "ok",
+          "detalhe": "status `aprovado`"
         },
         {
           "grupo": "Requisito",
@@ -432,8 +432,8 @@
           "grupo": "Requisito",
           "chave": "casos",
           "rotulo": "Casos de teste com camada",
-          "status": "falha",
-          "detalhe": "a aprovar; cenários por camada: Unitário 4, Mockado 1"
+          "status": "ok",
+          "detalhe": "aprovados na rodada 2026-12-24-r03; cenários por camada: Unitário 4, Mockado 1"
         },
         {
           "grupo": "Requisito",
@@ -520,7 +520,7 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 4,
+      "falhas": 2,
       "avisos": 1,
       "pronto": false
     },
@@ -540,8 +540,8 @@
           "grupo": "Requisito",
           "chave": "aprovado",
           "rotulo": "Requisito aprovado",
-          "status": "falha",
-          "detalhe": "status `proposto`"
+          "status": "ok",
+          "detalhe": "status `aprovado`"
         },
         {
           "grupo": "Requisito",
@@ -561,8 +561,8 @@
           "grupo": "Requisito",
           "chave": "casos",
           "rotulo": "Casos de teste com camada",
-          "status": "falha",
-          "detalhe": "a aprovar; cenários por camada: Unitário 3, Mockado 3, Screenshot 1"
+          "status": "ok",
+          "detalhe": "aprovados na rodada 2026-12-24-r03; cenários por camada: Unitário 3, Mockado 3, Screenshot 1"
         },
         {
           "grupo": "Requisito",
@@ -649,7 +649,7 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 4,
+      "falhas": 2,
       "avisos": 1,
       "pronto": false
     },
@@ -669,8 +669,8 @@
           "grupo": "Requisito",
           "chave": "aprovado",
           "rotulo": "Requisito aprovado",
-          "status": "falha",
-          "detalhe": "status `proposto`"
+          "status": "ok",
+          "detalhe": "status `aprovado`"
         },
         {
           "grupo": "Requisito",
@@ -690,8 +690,8 @@
           "grupo": "Requisito",
           "chave": "casos",
           "rotulo": "Casos de teste com camada",
-          "status": "falha",
-          "detalhe": "a aprovar; cenários por camada: Unitário 3, Mockado 3, Screenshot 1, E2E 1"
+          "status": "ok",
+          "detalhe": "aprovados na rodada 2026-12-24-r03; cenários por camada: Unitário 3, Mockado 3, Screenshot 1, E2E 1"
         },
         {
           "grupo": "Requisito",
@@ -778,7 +778,7 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 4,
+      "falhas": 2,
       "avisos": 1,
       "pronto": false
     },
@@ -798,8 +798,8 @@
           "grupo": "Requisito",
           "chave": "aprovado",
           "rotulo": "Requisito aprovado",
-          "status": "falha",
-          "detalhe": "status `proposto`"
+          "status": "ok",
+          "detalhe": "status `aprovado`"
         },
         {
           "grupo": "Requisito",
@@ -819,8 +819,8 @@
           "grupo": "Requisito",
           "chave": "casos",
           "rotulo": "Casos de teste com camada",
-          "status": "falha",
-          "detalhe": "a aprovar; cenários por camada: Unitário 2, Mockado 2, E2E 1"
+          "status": "ok",
+          "detalhe": "aprovados na rodada 2026-12-24-r03; cenários por camada: Unitário 2, Mockado 2, E2E 1"
         },
         {
           "grupo": "Requisito",
@@ -847,8 +847,8 @@
           "grupo": "Arquitetura",
           "chave": "adr",
           "rotulo": "ADRs aprovados",
-          "status": "falha",
-          "detalhe": "ADR-0086 (proposto)"
+          "status": "ok",
+          "detalhe": "ADR-0086"
         },
         {
           "grupo": "Arquitetura",
@@ -907,7 +907,7 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 5,
+      "falhas": 2,
       "avisos": 1,
       "pronto": false
     },
@@ -927,8 +927,8 @@
           "grupo": "Requisito",
           "chave": "aprovado",
           "rotulo": "Requisito aprovado",
-          "status": "falha",
-          "detalhe": "status `proposto`"
+          "status": "ok",
+          "detalhe": "status `aprovado`"
         },
         {
           "grupo": "Requisito",
@@ -948,8 +948,8 @@
           "grupo": "Requisito",
           "chave": "casos",
           "rotulo": "Casos de teste com camada",
-          "status": "falha",
-          "detalhe": "a aprovar; cenários por camada: Unitário 1, Mockado 1, Screenshot 2, E2E 2"
+          "status": "ok",
+          "detalhe": "aprovados na rodada 2026-12-24-r03; cenários por camada: Unitário 1, Mockado 1, Screenshot 2, E2E 2"
         },
         {
           "grupo": "Requisito",
@@ -976,8 +976,8 @@
           "grupo": "Arquitetura",
           "chave": "adr",
           "rotulo": "ADRs aprovados",
-          "status": "falha",
-          "detalhe": "ADR-0086 (proposto)"
+          "status": "ok",
+          "detalhe": "ADR-0086"
         },
         {
           "grupo": "Arquitetura",
@@ -1036,7 +1036,7 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 5,
+      "falhas": 2,
       "avisos": 1,
       "pronto": false
     },
@@ -1056,8 +1056,8 @@
           "grupo": "Requisito",
           "chave": "aprovado",
           "rotulo": "Requisito aprovado",
-          "status": "falha",
-          "detalhe": "status `proposto`"
+          "status": "ok",
+          "detalhe": "status `aprovado`"
         },
         {
           "grupo": "Requisito",
@@ -1077,8 +1077,8 @@
           "grupo": "Requisito",
           "chave": "casos",
           "rotulo": "Casos de teste com camada",
-          "status": "falha",
-          "detalhe": "a aprovar; cenários por camada: Unitário 2, Mockado 2, E2E 2"
+          "status": "ok",
+          "detalhe": "aprovados na rodada 2026-12-24-r03; cenários por camada: Unitário 2, Mockado 2, E2E 2"
         },
         {
           "grupo": "Requisito",
@@ -1105,8 +1105,8 @@
           "grupo": "Arquitetura",
           "chave": "adr",
           "rotulo": "ADRs aprovados",
-          "status": "falha",
-          "detalhe": "ADR-0086 (proposto)"
+          "status": "ok",
+          "detalhe": "ADR-0086"
         },
         {
           "grupo": "Arquitetura",
@@ -1165,7 +1165,7 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 5,
+      "falhas": 2,
       "avisos": 1,
       "pronto": false
     },
@@ -1185,8 +1185,8 @@
           "grupo": "Requisito",
           "chave": "aprovado",
           "rotulo": "Requisito aprovado",
-          "status": "falha",
-          "detalhe": "status `proposto`"
+          "status": "ok",
+          "detalhe": "status `aprovado`"
         },
         {
           "grupo": "Requisito",
@@ -1206,8 +1206,8 @@
           "grupo": "Requisito",
           "chave": "casos",
           "rotulo": "Casos de teste com camada",
-          "status": "falha",
-          "detalhe": "a aprovar; cenários por camada: Unitário 6, Mockado 4, Screenshot 2, E2E 3"
+          "status": "ok",
+          "detalhe": "aprovados na rodada 2026-12-24-r03; cenários por camada: Unitário 6, Mockado 4, Screenshot 2, E2E 3"
         },
         {
           "grupo": "Requisito",
@@ -1234,8 +1234,8 @@
           "grupo": "Arquitetura",
           "chave": "adr",
           "rotulo": "ADRs aprovados",
-          "status": "falha",
-          "detalhe": "ADR-0086 (proposto), ADR-0087 (proposto)"
+          "status": "ok",
+          "detalhe": "ADR-0086, ADR-0087, ADR-0042"
         },
         {
           "grupo": "Arquitetura",
@@ -1294,7 +1294,7 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 5,
+      "falhas": 2,
       "avisos": 1,
       "pronto": false
     },
@@ -1314,8 +1314,8 @@
           "grupo": "Requisito",
           "chave": "aprovado",
           "rotulo": "Requisito aprovado",
-          "status": "falha",
-          "detalhe": "status `proposto`"
+          "status": "ok",
+          "detalhe": "status `aprovado`"
         },
         {
           "grupo": "Requisito",
@@ -1335,8 +1335,8 @@
           "grupo": "Requisito",
           "chave": "casos",
           "rotulo": "Casos de teste com camada",
-          "status": "falha",
-          "detalhe": "a aprovar; cenários por camada: Unitário 5, Mockado 4, Screenshot 1, E2E 4"
+          "status": "ok",
+          "detalhe": "aprovados na rodada 2026-12-24-r03; cenários por camada: Unitário 5, Mockado 4, Screenshot 1, E2E 4"
         },
         {
           "grupo": "Requisito",
@@ -1363,8 +1363,8 @@
           "grupo": "Arquitetura",
           "chave": "adr",
           "rotulo": "ADRs aprovados",
-          "status": "falha",
-          "detalhe": "ADR-0086 (proposto), ADR-0087 (proposto)"
+          "status": "ok",
+          "detalhe": "ADR-0086, ADR-0087"
         },
         {
           "grupo": "Arquitetura",
@@ -1423,7 +1423,7 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 5,
+      "falhas": 2,
       "avisos": 1,
       "pronto": false
     },
@@ -1443,8 +1443,8 @@
           "grupo": "Requisito",
           "chave": "aprovado",
           "rotulo": "Requisito aprovado",
-          "status": "falha",
-          "detalhe": "status `proposto`"
+          "status": "ok",
+          "detalhe": "status `aprovado`"
         },
         {
           "grupo": "Requisito",
@@ -1464,8 +1464,8 @@
           "grupo": "Requisito",
           "chave": "casos",
           "rotulo": "Casos de teste com camada",
-          "status": "falha",
-          "detalhe": "a aprovar; cenários por camada: Unitário 3, Mockado 3, E2E 2"
+          "status": "ok",
+          "detalhe": "aprovados na rodada 2026-12-24-r03; cenários por camada: Unitário 3, Mockado 3, E2E 2"
         },
         {
           "grupo": "Requisito",
@@ -1492,8 +1492,8 @@
           "grupo": "Arquitetura",
           "chave": "adr",
           "rotulo": "ADRs aprovados",
-          "status": "falha",
-          "detalhe": "ADR-0087 (proposto)"
+          "status": "ok",
+          "detalhe": "ADR-0087"
         },
         {
           "grupo": "Arquitetura",
@@ -1552,7 +1552,7 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 5,
+      "falhas": 2,
       "avisos": 1,
       "pronto": false
     },
@@ -1572,8 +1572,8 @@
           "grupo": "Requisito",
           "chave": "aprovado",
           "rotulo": "Requisito aprovado",
-          "status": "falha",
-          "detalhe": "status `proposto`"
+          "status": "ok",
+          "detalhe": "status `aprovado`"
         },
         {
           "grupo": "Requisito",
@@ -1593,8 +1593,8 @@
           "grupo": "Requisito",
           "chave": "casos",
           "rotulo": "Casos de teste com camada",
-          "status": "falha",
-          "detalhe": "a aprovar; cenários por camada: Unitário 2, Mockado 2, E2E 1"
+          "status": "ok",
+          "detalhe": "aprovados na rodada 2026-12-24-r03; cenários por camada: Unitário 2, Mockado 2, E2E 1"
         },
         {
           "grupo": "Requisito",
@@ -1681,7 +1681,7 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 4,
+      "falhas": 2,
       "avisos": 1,
       "pronto": false
     },
@@ -1701,8 +1701,8 @@
           "grupo": "Requisito",
           "chave": "aprovado",
           "rotulo": "Requisito aprovado",
-          "status": "falha",
-          "detalhe": "status `proposto`"
+          "status": "ok",
+          "detalhe": "status `aprovado`"
         },
         {
           "grupo": "Requisito",
@@ -1722,8 +1722,8 @@
           "grupo": "Requisito",
           "chave": "casos",
           "rotulo": "Casos de teste com camada",
-          "status": "falha",
-          "detalhe": "a aprovar; cenários por camada: Unitário 2, Mockado 1, Screenshot 1, E2E 2"
+          "status": "ok",
+          "detalhe": "aprovados na rodada 2026-12-24-r03; cenários por camada: Unitário 2, Mockado 1, Screenshot 1, E2E 2"
         },
         {
           "grupo": "Requisito",
@@ -1750,8 +1750,8 @@
           "grupo": "Arquitetura",
           "chave": "adr",
           "rotulo": "ADRs aprovados",
-          "status": "falha",
-          "detalhe": "ADR-0086 (proposto)"
+          "status": "ok",
+          "detalhe": "ADR-0086"
         },
         {
           "grupo": "Arquitetura",
@@ -1810,7 +1810,7 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 5,
+      "falhas": 2,
       "avisos": 1,
       "pronto": false
     },
@@ -1830,15 +1830,15 @@
           "grupo": "Requisito",
           "chave": "aprovado",
           "rotulo": "Requisito aprovado",
-          "status": "falha",
-          "detalhe": "status `proposto`"
+          "status": "ok",
+          "detalhe": "status `aprovado`"
         },
         {
           "grupo": "Requisito",
           "chave": "sugestoes",
           "rotulo": "Sem sugestão a confirmar",
-          "status": "falha",
-          "detalhe": "TAR-P-15"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Requisito",
@@ -1851,8 +1851,8 @@
           "grupo": "Requisito",
           "chave": "casos",
           "rotulo": "Casos de teste com camada",
-          "status": "falha",
-          "detalhe": "a aprovar; cenários por camada: Unitário 4, Mockado 3, Screenshot 1, E2E 2"
+          "status": "ok",
+          "detalhe": "aprovados na rodada 2026-12-24-r03; cenários por camada: Unitário 4, Mockado 3, Screenshot 1, E2E 2"
         },
         {
           "grupo": "Requisito",
@@ -1879,8 +1879,8 @@
           "grupo": "Arquitetura",
           "chave": "adr",
           "rotulo": "ADRs aprovados",
-          "status": "falha",
-          "detalhe": "ADR-0086 (proposto)"
+          "status": "ok",
+          "detalhe": "ADR-0086, ADR-0042"
         },
         {
           "grupo": "Arquitetura",
@@ -1939,7 +1939,7 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 6,
+      "falhas": 2,
       "avisos": 2,
       "pronto": false
     },
@@ -1959,15 +1959,15 @@
           "grupo": "Requisito",
           "chave": "aprovado",
           "rotulo": "Requisito aprovado",
-          "status": "falha",
-          "detalhe": "status `proposto`"
+          "status": "ok",
+          "detalhe": "status `aprovado`"
         },
         {
           "grupo": "Requisito",
           "chave": "sugestoes",
           "rotulo": "Sem sugestão a confirmar",
-          "status": "falha",
-          "detalhe": "TAR-P-09"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Requisito",
@@ -1980,8 +1980,8 @@
           "grupo": "Requisito",
           "chave": "casos",
           "rotulo": "Casos de teste com camada",
-          "status": "falha",
-          "detalhe": "a aprovar; cenários por camada: Unitário 2, Mockado 2, E2E 2"
+          "status": "ok",
+          "detalhe": "aprovados na rodada 2026-12-24-r03; cenários por camada: Unitário 2, Mockado 2, E2E 2"
         },
         {
           "grupo": "Requisito",
@@ -2008,8 +2008,8 @@
           "grupo": "Arquitetura",
           "chave": "adr",
           "rotulo": "ADRs aprovados",
-          "status": "falha",
-          "detalhe": "ADR-0086 (proposto)"
+          "status": "ok",
+          "detalhe": "ADR-0015, ADR-0086"
         },
         {
           "grupo": "Arquitetura",
@@ -2068,7 +2068,7 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 6,
+      "falhas": 2,
       "avisos": 1,
       "pronto": false
     },
@@ -2088,15 +2088,15 @@
           "grupo": "Requisito",
           "chave": "aprovado",
           "rotulo": "Requisito aprovado",
-          "status": "falha",
-          "detalhe": "status `proposto`"
+          "status": "ok",
+          "detalhe": "status `aprovado`"
         },
         {
           "grupo": "Requisito",
           "chave": "sugestoes",
           "rotulo": "Sem sugestão a confirmar",
-          "status": "falha",
-          "detalhe": "TAR-P-20"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Requisito",
@@ -2109,8 +2109,8 @@
           "grupo": "Requisito",
           "chave": "casos",
           "rotulo": "Casos de teste com camada",
-          "status": "falha",
-          "detalhe": "a aprovar; cenários por camada: Unitário 4, Mockado 3, E2E 1"
+          "status": "ok",
+          "detalhe": "aprovados na rodada 2026-12-24-r03; cenários por camada: Unitário 4, Mockado 3, E2E 1"
         },
         {
           "grupo": "Requisito",
@@ -2137,8 +2137,8 @@
           "grupo": "Arquitetura",
           "chave": "adr",
           "rotulo": "ADRs aprovados",
-          "status": "falha",
-          "detalhe": "ADR-0086 (proposto), ADR-0090 (proposto)"
+          "status": "ok",
+          "detalhe": "ADR-0086, ADR-0090"
         },
         {
           "grupo": "Arquitetura",
@@ -2197,7 +2197,7 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 6,
+      "falhas": 2,
       "avisos": 2,
       "pronto": false
     },
@@ -2217,15 +2217,15 @@
           "grupo": "Requisito",
           "chave": "aprovado",
           "rotulo": "Requisito aprovado",
-          "status": "falha",
-          "detalhe": "status `proposto`"
+          "status": "ok",
+          "detalhe": "status `aprovado`"
         },
         {
           "grupo": "Requisito",
           "chave": "sugestoes",
           "rotulo": "Sem sugestão a confirmar",
-          "status": "falha",
-          "detalhe": "TAR-P-20"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Requisito",
@@ -2238,8 +2238,8 @@
           "grupo": "Requisito",
           "chave": "casos",
           "rotulo": "Casos de teste com camada",
-          "status": "falha",
-          "detalhe": "a aprovar; cenários por camada: Unitário 6, Mockado 3, E2E 1"
+          "status": "ok",
+          "detalhe": "aprovados na rodada 2026-12-24-r03; cenários por camada: Unitário 6, Mockado 3, E2E 1"
         },
         {
           "grupo": "Requisito",
@@ -2266,8 +2266,8 @@
           "grupo": "Arquitetura",
           "chave": "adr",
           "rotulo": "ADRs aprovados",
-          "status": "falha",
-          "detalhe": "ADR-0090 (proposto)"
+          "status": "ok",
+          "detalhe": "ADR-0090"
         },
         {
           "grupo": "Arquitetura",
@@ -2326,7 +2326,7 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 6,
+      "falhas": 2,
       "avisos": 2,
       "pronto": false
     },
@@ -2346,15 +2346,15 @@
           "grupo": "Requisito",
           "chave": "aprovado",
           "rotulo": "Requisito aprovado",
-          "status": "falha",
-          "detalhe": "status `proposto`"
+          "status": "ok",
+          "detalhe": "status `aprovado`"
         },
         {
           "grupo": "Requisito",
           "chave": "sugestoes",
           "rotulo": "Sem sugestão a confirmar",
-          "status": "falha",
-          "detalhe": "TAR-P-21"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Requisito",
@@ -2367,8 +2367,8 @@
           "grupo": "Requisito",
           "chave": "casos",
           "rotulo": "Casos de teste com camada",
-          "status": "falha",
-          "detalhe": "a aprovar; cenários por camada: Unitário 3, Mockado 3, Screenshot 1, E2E 1"
+          "status": "ok",
+          "detalhe": "aprovados na rodada 2026-12-24-r03; cenários por camada: Unitário 3, Mockado 3, Screenshot 1, E2E 1"
         },
         {
           "grupo": "Requisito",
@@ -2395,8 +2395,8 @@
           "grupo": "Arquitetura",
           "chave": "adr",
           "rotulo": "ADRs aprovados",
-          "status": "falha",
-          "detalhe": "ADR-0090 (proposto)"
+          "status": "ok",
+          "detalhe": "ADR-0090"
         },
         {
           "grupo": "Arquitetura",
@@ -2455,7 +2455,7 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 6,
+      "falhas": 2,
       "avisos": 1,
       "pronto": false
     },
@@ -2475,15 +2475,15 @@
           "grupo": "Requisito",
           "chave": "aprovado",
           "rotulo": "Requisito aprovado",
-          "status": "falha",
-          "detalhe": "status `proposto`"
+          "status": "ok",
+          "detalhe": "status `aprovado`"
         },
         {
           "grupo": "Requisito",
           "chave": "sugestoes",
           "rotulo": "Sem sugestão a confirmar",
-          "status": "falha",
-          "detalhe": "TAR-P-22"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Requisito",
@@ -2496,8 +2496,8 @@
           "grupo": "Requisito",
           "chave": "casos",
           "rotulo": "Casos de teste com camada",
-          "status": "falha",
-          "detalhe": "a aprovar; cenários por camada: Unitário 4, Mockado 3, Screenshot 1, E2E 3"
+          "status": "ok",
+          "detalhe": "aprovados na rodada 2026-12-24-r03; cenários por camada: Unitário 4, Mockado 3, Screenshot 1, E2E 3"
         },
         {
           "grupo": "Requisito",
@@ -2524,8 +2524,8 @@
           "grupo": "Arquitetura",
           "chave": "adr",
           "rotulo": "ADRs aprovados",
-          "status": "falha",
-          "detalhe": "ADR-0090 (proposto)"
+          "status": "ok",
+          "detalhe": "ADR-0090"
         },
         {
           "grupo": "Arquitetura",
@@ -2584,7 +2584,7 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 6,
+      "falhas": 2,
       "avisos": 1,
       "pronto": false
     },
@@ -2604,15 +2604,15 @@
           "grupo": "Requisito",
           "chave": "aprovado",
           "rotulo": "Requisito aprovado",
-          "status": "falha",
-          "detalhe": "status `proposto`"
+          "status": "ok",
+          "detalhe": "status `aprovado`"
         },
         {
           "grupo": "Requisito",
           "chave": "sugestoes",
           "rotulo": "Sem sugestão a confirmar",
-          "status": "falha",
-          "detalhe": "TAR-P-22"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Requisito",
@@ -2625,8 +2625,8 @@
           "grupo": "Requisito",
           "chave": "casos",
           "rotulo": "Casos de teste com camada",
-          "status": "falha",
-          "detalhe": "a aprovar; cenários por camada: Unitário 5, Mockado 4, E2E 2"
+          "status": "ok",
+          "detalhe": "aprovados na rodada 2026-12-24-r03; cenários por camada: Unitário 5, Mockado 4, E2E 2"
         },
         {
           "grupo": "Requisito",
@@ -2653,8 +2653,8 @@
           "grupo": "Arquitetura",
           "chave": "adr",
           "rotulo": "ADRs aprovados",
-          "status": "falha",
-          "detalhe": "ADR-0090 (proposto)"
+          "status": "ok",
+          "detalhe": "ADR-0090"
         },
         {
           "grupo": "Arquitetura",
@@ -2713,7 +2713,7 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 6,
+      "falhas": 2,
       "avisos": 1,
       "pronto": false
     },
@@ -2733,15 +2733,15 @@
           "grupo": "Requisito",
           "chave": "aprovado",
           "rotulo": "Requisito aprovado",
-          "status": "falha",
-          "detalhe": "status `proposto`"
+          "status": "ok",
+          "detalhe": "status `aprovado`"
         },
         {
           "grupo": "Requisito",
           "chave": "sugestoes",
           "rotulo": "Sem sugestão a confirmar",
-          "status": "falha",
-          "detalhe": "TAR-P-22"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Requisito",
@@ -2754,8 +2754,8 @@
           "grupo": "Requisito",
           "chave": "casos",
           "rotulo": "Casos de teste com camada",
-          "status": "falha",
-          "detalhe": "a aprovar; cenários por camada: Unitário 3, Mockado 2, E2E 1"
+          "status": "ok",
+          "detalhe": "aprovados na rodada 2026-12-24-r03; cenários por camada: Unitário 3, Mockado 2, E2E 1"
         },
         {
           "grupo": "Requisito",
@@ -2782,8 +2782,8 @@
           "grupo": "Arquitetura",
           "chave": "adr",
           "rotulo": "ADRs aprovados",
-          "status": "falha",
-          "detalhe": "ADR-0090 (proposto)"
+          "status": "ok",
+          "detalhe": "ADR-0090"
         },
         {
           "grupo": "Arquitetura",
@@ -2842,7 +2842,7 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 6,
+      "falhas": 2,
       "avisos": 1,
       "pronto": false
     },
@@ -2862,8 +2862,8 @@
           "grupo": "Requisito",
           "chave": "aprovado",
           "rotulo": "Requisito aprovado",
-          "status": "falha",
-          "detalhe": "status `proposto`"
+          "status": "ok",
+          "detalhe": "status `aprovado`"
         },
         {
           "grupo": "Requisito",
@@ -2883,8 +2883,8 @@
           "grupo": "Requisito",
           "chave": "casos",
           "rotulo": "Casos de teste com camada",
-          "status": "falha",
-          "detalhe": "a aprovar; cenários por camada: Unitário 3, Mockado 3, Screenshot 1, E2E 1"
+          "status": "ok",
+          "detalhe": "aprovados na rodada 2026-12-24-r03; cenários por camada: Unitário 3, Mockado 3, Screenshot 1, E2E 1"
         },
         {
           "grupo": "Requisito",
@@ -2911,8 +2911,8 @@
           "grupo": "Arquitetura",
           "chave": "adr",
           "rotulo": "ADRs aprovados",
-          "status": "falha",
-          "detalhe": "ADR-0087 (proposto), ADR-0090 (proposto)"
+          "status": "ok",
+          "detalhe": "ADR-0087, ADR-0090"
         },
         {
           "grupo": "Arquitetura",
@@ -2971,7 +2971,7 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 5,
+      "falhas": 2,
       "avisos": 1,
       "pronto": false
     },
@@ -2991,15 +2991,15 @@
           "grupo": "Requisito",
           "chave": "aprovado",
           "rotulo": "Requisito aprovado",
-          "status": "falha",
-          "detalhe": "status `proposto`"
+          "status": "ok",
+          "detalhe": "status `aprovado`"
         },
         {
           "grupo": "Requisito",
           "chave": "sugestoes",
           "rotulo": "Sem sugestão a confirmar",
-          "status": "falha",
-          "detalhe": "TAR-P-23"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Requisito",
@@ -3012,8 +3012,8 @@
           "grupo": "Requisito",
           "chave": "casos",
           "rotulo": "Casos de teste com camada",
-          "status": "falha",
-          "detalhe": "a aprovar; cenários por camada: Unitário 5, Mockado 2"
+          "status": "ok",
+          "detalhe": "aprovados na rodada 2026-12-24-r03; cenários por camada: Unitário 5, Mockado 2"
         },
         {
           "grupo": "Requisito",
@@ -3040,8 +3040,8 @@
           "grupo": "Arquitetura",
           "chave": "adr",
           "rotulo": "ADRs aprovados",
-          "status": "falha",
-          "detalhe": "ADR-0087 (proposto), ADR-0090 (proposto)"
+          "status": "ok",
+          "detalhe": "ADR-0087, ADR-0090"
         },
         {
           "grupo": "Arquitetura",
@@ -3100,7 +3100,7 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 6,
+      "falhas": 2,
       "avisos": 1,
       "pronto": false
     },
@@ -3120,15 +3120,15 @@
           "grupo": "Requisito",
           "chave": "aprovado",
           "rotulo": "Requisito aprovado",
-          "status": "falha",
-          "detalhe": "status `proposto`"
+          "status": "ok",
+          "detalhe": "status `aprovado`"
         },
         {
           "grupo": "Requisito",
           "chave": "sugestoes",
           "rotulo": "Sem sugestão a confirmar",
-          "status": "falha",
-          "detalhe": "TAR-P-24"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Requisito",
@@ -3141,8 +3141,8 @@
           "grupo": "Requisito",
           "chave": "casos",
           "rotulo": "Casos de teste com camada",
-          "status": "falha",
-          "detalhe": "a aprovar; cenários por camada: Unitário 3, Mockado 2"
+          "status": "ok",
+          "detalhe": "aprovados na rodada 2026-12-24-r03; cenários por camada: Unitário 3, Mockado 2"
         },
         {
           "grupo": "Requisito",
@@ -3169,8 +3169,8 @@
           "grupo": "Arquitetura",
           "chave": "adr",
           "rotulo": "ADRs aprovados",
-          "status": "falha",
-          "detalhe": "ADR-0086 (proposto)"
+          "status": "ok",
+          "detalhe": "ADR-0086"
         },
         {
           "grupo": "Arquitetura",
@@ -3229,7 +3229,7 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 6,
+      "falhas": 2,
       "avisos": 1,
       "pronto": false
     },
@@ -3249,15 +3249,15 @@
           "grupo": "Requisito",
           "chave": "aprovado",
           "rotulo": "Requisito aprovado",
-          "status": "falha",
-          "detalhe": "status `proposto`"
+          "status": "ok",
+          "detalhe": "status `aprovado`"
         },
         {
           "grupo": "Requisito",
           "chave": "sugestoes",
           "rotulo": "Sem sugestão a confirmar",
-          "status": "falha",
-          "detalhe": "TAR-P-24"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Requisito",
@@ -3270,8 +3270,8 @@
           "grupo": "Requisito",
           "chave": "casos",
           "rotulo": "Casos de teste com camada",
-          "status": "falha",
-          "detalhe": "a aprovar; cenários por camada: Unitário 5, Mockado 6, Screenshot 1, E2E 1"
+          "status": "ok",
+          "detalhe": "aprovados na rodada 2026-12-24-r03; cenários por camada: Unitário 5, Mockado 6, Screenshot 1, E2E 1"
         },
         {
           "grupo": "Requisito",
@@ -3298,8 +3298,8 @@
           "grupo": "Arquitetura",
           "chave": "adr",
           "rotulo": "ADRs aprovados",
-          "status": "falha",
-          "detalhe": "ADR-0090 (proposto)"
+          "status": "ok",
+          "detalhe": "ADR-0090"
         },
         {
           "grupo": "Arquitetura",
@@ -3358,7 +3358,7 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 6,
+      "falhas": 2,
       "avisos": 1,
       "pronto": false
     },
@@ -3378,15 +3378,15 @@
           "grupo": "Requisito",
           "chave": "aprovado",
           "rotulo": "Requisito aprovado",
-          "status": "falha",
-          "detalhe": "status `proposto`"
+          "status": "ok",
+          "detalhe": "status `aprovado`"
         },
         {
           "grupo": "Requisito",
           "chave": "sugestoes",
           "rotulo": "Sem sugestão a confirmar",
-          "status": "falha",
-          "detalhe": "TAR-P-13"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Requisito",
@@ -3399,8 +3399,8 @@
           "grupo": "Requisito",
           "chave": "casos",
           "rotulo": "Casos de teste com camada",
-          "status": "falha",
-          "detalhe": "a aprovar; cenários por camada: Unitário 1, Mockado 3, Screenshot 1"
+          "status": "ok",
+          "detalhe": "aprovados na rodada 2026-12-24-r03; cenários por camada: Unitário 1, Mockado 3, Screenshot 1"
         },
         {
           "grupo": "Requisito",
@@ -3487,7 +3487,7 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 5,
+      "falhas": 2,
       "avisos": 1,
       "pronto": false
     },
@@ -3507,8 +3507,8 @@
           "grupo": "Requisito",
           "chave": "aprovado",
           "rotulo": "Requisito aprovado",
-          "status": "falha",
-          "detalhe": "status `proposto`"
+          "status": "ok",
+          "detalhe": "status `aprovado`"
         },
         {
           "grupo": "Requisito",
@@ -3528,8 +3528,8 @@
           "grupo": "Requisito",
           "chave": "casos",
           "rotulo": "Casos de teste com camada",
-          "status": "falha",
-          "detalhe": "a aprovar; cenários por camada: Unitário 4, Mockado 2"
+          "status": "ok",
+          "detalhe": "aprovados na rodada 2026-12-24-r03; cenários por camada: Unitário 4, Mockado 2"
         },
         {
           "grupo": "Requisito",
@@ -3556,8 +3556,8 @@
           "grupo": "Arquitetura",
           "chave": "adr",
           "rotulo": "ADRs aprovados",
-          "status": "falha",
-          "detalhe": "ADR-0087 (proposto)"
+          "status": "ok",
+          "detalhe": "ADR-0089, ADR-0087"
         },
         {
           "grupo": "Arquitetura",
@@ -3616,7 +3616,7 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 5,
+      "falhas": 2,
       "avisos": 1,
       "pronto": false
     },
@@ -3636,8 +3636,8 @@
           "grupo": "Requisito",
           "chave": "aprovado",
           "rotulo": "Requisito aprovado",
-          "status": "falha",
-          "detalhe": "status `proposto`"
+          "status": "ok",
+          "detalhe": "status `aprovado`"
         },
         {
           "grupo": "Requisito",
@@ -3657,8 +3657,8 @@
           "grupo": "Requisito",
           "chave": "casos",
           "rotulo": "Casos de teste com camada",
-          "status": "falha",
-          "detalhe": "a aprovar; cenários por camada: Unitário 4, Mockado 2"
+          "status": "ok",
+          "detalhe": "aprovados na rodada 2026-12-24-r03; cenários por camada: Unitário 4, Mockado 2"
         },
         {
           "grupo": "Requisito",
@@ -3745,7 +3745,7 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 4,
+      "falhas": 2,
       "avisos": 1,
       "pronto": false
     },
@@ -3765,15 +3765,15 @@
           "grupo": "Requisito",
           "chave": "aprovado",
           "rotulo": "Requisito aprovado",
-          "status": "falha",
-          "detalhe": "status `proposto`"
+          "status": "ok",
+          "detalhe": "status `aprovado`"
         },
         {
           "grupo": "Requisito",
           "chave": "sugestoes",
           "rotulo": "Sem sugestão a confirmar",
-          "status": "falha",
-          "detalhe": "TAR-P-14"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Requisito",
@@ -3786,8 +3786,8 @@
           "grupo": "Requisito",
           "chave": "casos",
           "rotulo": "Casos de teste com camada",
-          "status": "falha",
-          "detalhe": "a aprovar; cenários por camada: Unitário 1, Mockado 3"
+          "status": "ok",
+          "detalhe": "aprovados na rodada 2026-12-24-r03; cenários por camada: Unitário 1, Mockado 3"
         },
         {
           "grupo": "Requisito",
@@ -3874,7 +3874,7 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 5,
+      "falhas": 2,
       "avisos": 2,
       "pronto": false
     },
@@ -3894,15 +3894,15 @@
           "grupo": "Requisito",
           "chave": "aprovado",
           "rotulo": "Requisito aprovado",
-          "status": "falha",
-          "detalhe": "status `proposto`"
+          "status": "ok",
+          "detalhe": "status `aprovado`"
         },
         {
           "grupo": "Requisito",
           "chave": "sugestoes",
           "rotulo": "Sem sugestão a confirmar",
-          "status": "falha",
-          "detalhe": "TAR-P-14"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Requisito",
@@ -3915,8 +3915,8 @@
           "grupo": "Requisito",
           "chave": "casos",
           "rotulo": "Casos de teste com camada",
-          "status": "falha",
-          "detalhe": "a aprovar; cenários por camada: Unitário 2, Mockado 2, Screenshot 1"
+          "status": "ok",
+          "detalhe": "aprovados na rodada 2026-12-24-r03; cenários por camada: Unitário 2, Mockado 2, Screenshot 1"
         },
         {
           "grupo": "Requisito",
@@ -4003,7 +4003,7 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 5,
+      "falhas": 2,
       "avisos": 1,
       "pronto": false
     },
@@ -4023,8 +4023,8 @@
           "grupo": "Requisito",
           "chave": "aprovado",
           "rotulo": "Requisito aprovado",
-          "status": "falha",
-          "detalhe": "status `proposto`"
+          "status": "ok",
+          "detalhe": "status `aprovado`"
         },
         {
           "grupo": "Requisito",
@@ -4044,8 +4044,8 @@
           "grupo": "Requisito",
           "chave": "casos",
           "rotulo": "Casos de teste com camada",
-          "status": "falha",
-          "detalhe": "a aprovar; cenários por camada: Unitário 5, Mockado 4, Screenshot 3, E2E 5"
+          "status": "ok",
+          "detalhe": "aprovados na rodada 2026-12-24-r03; cenários por camada: Unitário 5, Mockado 4, Screenshot 3, E2E 5"
         },
         {
           "grupo": "Requisito",
@@ -4072,8 +4072,8 @@
           "grupo": "Arquitetura",
           "chave": "adr",
           "rotulo": "ADRs aprovados",
-          "status": "falha",
-          "detalhe": "ADR-0086 (proposto), ADR-0087 (proposto)"
+          "status": "ok",
+          "detalhe": "ADR-0086, ADR-0087, ADR-0042"
         },
         {
           "grupo": "Arquitetura",
@@ -4132,7 +4132,7 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 5,
+      "falhas": 2,
       "avisos": 1,
       "pronto": false
     },
@@ -4152,8 +4152,8 @@
           "grupo": "Requisito",
           "chave": "aprovado",
           "rotulo": "Requisito aprovado",
-          "status": "falha",
-          "detalhe": "status `proposto`"
+          "status": "ok",
+          "detalhe": "status `aprovado`"
         },
         {
           "grupo": "Requisito",
@@ -4173,8 +4173,8 @@
           "grupo": "Requisito",
           "chave": "casos",
           "rotulo": "Casos de teste com camada",
-          "status": "falha",
-          "detalhe": "a aprovar; cenários por camada: Unitário 3, Mockado 3, Screenshot 2, E2E 3"
+          "status": "ok",
+          "detalhe": "aprovados na rodada 2026-12-24-r03; cenários por camada: Unitário 3, Mockado 3, Screenshot 2, E2E 3"
         },
         {
           "grupo": "Requisito",
@@ -4201,8 +4201,8 @@
           "grupo": "Arquitetura",
           "chave": "adr",
           "rotulo": "ADRs aprovados",
-          "status": "falha",
-          "detalhe": "ADR-0087 (proposto)"
+          "status": "ok",
+          "detalhe": "ADR-0087, ADR-0042"
         },
         {
           "grupo": "Arquitetura",
@@ -4261,7 +4261,7 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 5,
+      "falhas": 2,
       "avisos": 1,
       "pronto": false
     },
@@ -4281,8 +4281,8 @@
           "grupo": "Requisito",
           "chave": "aprovado",
           "rotulo": "Requisito aprovado",
-          "status": "falha",
-          "detalhe": "status `proposto`"
+          "status": "ok",
+          "detalhe": "status `aprovado`"
         },
         {
           "grupo": "Requisito",
@@ -4302,8 +4302,8 @@
           "grupo": "Requisito",
           "chave": "casos",
           "rotulo": "Casos de teste com camada",
-          "status": "falha",
-          "detalhe": "a aprovar; cenários por camada: Unitário 3, Mockado 1, Screenshot 1, E2E 2"
+          "status": "ok",
+          "detalhe": "aprovados na rodada 2026-12-24-r03; cenários por camada: Unitário 3, Mockado 1, Screenshot 1, E2E 2"
         },
         {
           "grupo": "Requisito",
@@ -4390,7 +4390,7 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 4,
+      "falhas": 2,
       "avisos": 1,
       "pronto": false
     },
@@ -4410,8 +4410,8 @@
           "grupo": "Requisito",
           "chave": "aprovado",
           "rotulo": "Requisito aprovado",
-          "status": "falha",
-          "detalhe": "status `proposto`"
+          "status": "ok",
+          "detalhe": "status `aprovado`"
         },
         {
           "grupo": "Requisito",
@@ -4431,8 +4431,8 @@
           "grupo": "Requisito",
           "chave": "casos",
           "rotulo": "Casos de teste com camada",
-          "status": "falha",
-          "detalhe": "a aprovar; cenários por camada: Unitário 2, Mockado 1, Screenshot 1, E2E 2"
+          "status": "ok",
+          "detalhe": "aprovados na rodada 2026-12-24-r03; cenários por camada: Unitário 2, Mockado 1, Screenshot 1, E2E 2"
         },
         {
           "grupo": "Requisito",
@@ -4459,8 +4459,8 @@
           "grupo": "Arquitetura",
           "chave": "adr",
           "rotulo": "ADRs aprovados",
-          "status": "falha",
-          "detalhe": "ADR-0087 (proposto)"
+          "status": "ok",
+          "detalhe": "ADR-0087"
         },
         {
           "grupo": "Arquitetura",
@@ -4519,7 +4519,7 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 5,
+      "falhas": 2,
       "avisos": 1,
       "pronto": false
     },
@@ -4539,8 +4539,8 @@
           "grupo": "Requisito",
           "chave": "aprovado",
           "rotulo": "Requisito aprovado",
-          "status": "falha",
-          "detalhe": "status `proposto`"
+          "status": "ok",
+          "detalhe": "status `aprovado`"
         },
         {
           "grupo": "Requisito",
@@ -4560,8 +4560,8 @@
           "grupo": "Requisito",
           "chave": "casos",
           "rotulo": "Casos de teste com camada",
-          "status": "falha",
-          "detalhe": "a aprovar; cenários por camada: Unitário 6, Mockado 6, Screenshot 1, E2E 3"
+          "status": "ok",
+          "detalhe": "aprovados na rodada 2026-12-24-r03; cenários por camada: Unitário 6, Mockado 6, Screenshot 1, E2E 3"
         },
         {
           "grupo": "Requisito",
@@ -4588,8 +4588,8 @@
           "grupo": "Arquitetura",
           "chave": "adr",
           "rotulo": "ADRs aprovados",
-          "status": "falha",
-          "detalhe": "ADR-0087 (proposto), ADR-0078 (alterado depois da aprovação)"
+          "status": "ok",
+          "detalhe": "ADR-0087, ADR-0078, ADR-0042"
         },
         {
           "grupo": "Arquitetura",
@@ -4648,7 +4648,7 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 5,
+      "falhas": 2,
       "avisos": 1,
       "pronto": false
     },
@@ -4668,8 +4668,8 @@
           "grupo": "Requisito",
           "chave": "aprovado",
           "rotulo": "Requisito aprovado",
-          "status": "falha",
-          "detalhe": "status `proposto`"
+          "status": "ok",
+          "detalhe": "status `aprovado`"
         },
         {
           "grupo": "Requisito",
@@ -4689,8 +4689,8 @@
           "grupo": "Requisito",
           "chave": "casos",
           "rotulo": "Casos de teste com camada",
-          "status": "falha",
-          "detalhe": "a aprovar; cenários por camada: Unitário 3, Mockado 3, E2E 2"
+          "status": "ok",
+          "detalhe": "aprovados na rodada 2026-12-24-r03; cenários por camada: Unitário 3, Mockado 3, E2E 2"
         },
         {
           "grupo": "Requisito",
@@ -4717,8 +4717,8 @@
           "grupo": "Arquitetura",
           "chave": "adr",
           "rotulo": "ADRs aprovados",
-          "status": "falha",
-          "detalhe": "ADR-0087 (proposto)"
+          "status": "ok",
+          "detalhe": "ADR-0087"
         },
         {
           "grupo": "Arquitetura",
@@ -4777,7 +4777,7 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 5,
+      "falhas": 2,
       "avisos": 1,
       "pronto": false
     },
@@ -4797,8 +4797,8 @@
           "grupo": "Requisito",
           "chave": "aprovado",
           "rotulo": "Requisito aprovado",
-          "status": "falha",
-          "detalhe": "status `proposto`"
+          "status": "ok",
+          "detalhe": "status `aprovado`"
         },
         {
           "grupo": "Requisito",
@@ -4818,8 +4818,8 @@
           "grupo": "Requisito",
           "chave": "casos",
           "rotulo": "Casos de teste com camada",
-          "status": "falha",
-          "detalhe": "a aprovar; cenários por camada: Unitário 4, Mockado 4, E2E 2"
+          "status": "ok",
+          "detalhe": "aprovados na rodada 2026-12-24-r03; cenários por camada: Unitário 4, Mockado 4, E2E 2"
         },
         {
           "grupo": "Requisito",
@@ -4846,8 +4846,8 @@
           "grupo": "Arquitetura",
           "chave": "adr",
           "rotulo": "ADRs aprovados",
-          "status": "falha",
-          "detalhe": "ADR-0087 (proposto)"
+          "status": "ok",
+          "detalhe": "ADR-0087"
         },
         {
           "grupo": "Arquitetura",
@@ -4906,7 +4906,7 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 5,
+      "falhas": 2,
       "avisos": 1,
       "pronto": false
     },
@@ -4926,8 +4926,8 @@
           "grupo": "Requisito",
           "chave": "aprovado",
           "rotulo": "Requisito aprovado",
-          "status": "falha",
-          "detalhe": "status `proposto`"
+          "status": "ok",
+          "detalhe": "status `aprovado`"
         },
         {
           "grupo": "Requisito",
@@ -4947,8 +4947,8 @@
           "grupo": "Requisito",
           "chave": "casos",
           "rotulo": "Casos de teste com camada",
-          "status": "falha",
-          "detalhe": "a aprovar; cenários por camada: Unitário 3, Mockado 2, Screenshot 1, E2E 2"
+          "status": "ok",
+          "detalhe": "aprovados na rodada 2026-12-24-r03; cenários por camada: Unitário 3, Mockado 2, Screenshot 1, E2E 2"
         },
         {
           "grupo": "Requisito",
@@ -4975,8 +4975,8 @@
           "grupo": "Arquitetura",
           "chave": "adr",
           "rotulo": "ADRs aprovados",
-          "status": "falha",
-          "detalhe": "ADR-0087 (proposto)"
+          "status": "ok",
+          "detalhe": "ADR-0087"
         },
         {
           "grupo": "Arquitetura",
@@ -5035,7 +5035,7 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 5,
+      "falhas": 2,
       "avisos": 1,
       "pronto": false
     },
@@ -5055,15 +5055,15 @@
           "grupo": "Requisito",
           "chave": "aprovado",
           "rotulo": "Requisito aprovado",
-          "status": "falha",
-          "detalhe": "status `proposto`"
+          "status": "ok",
+          "detalhe": "status `aprovado`"
         },
         {
           "grupo": "Requisito",
           "chave": "sugestoes",
           "rotulo": "Sem sugestão a confirmar",
-          "status": "falha",
-          "detalhe": "TAR-P-09"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Requisito",
@@ -5076,8 +5076,8 @@
           "grupo": "Requisito",
           "chave": "casos",
           "rotulo": "Casos de teste com camada",
-          "status": "falha",
-          "detalhe": "a aprovar; cenários por camada: Unitário 4, Mockado 3, E2E 3"
+          "status": "ok",
+          "detalhe": "aprovados na rodada 2026-12-24-r03; cenários por camada: Unitário 4, Mockado 3, E2E 3"
         },
         {
           "grupo": "Requisito",
@@ -5104,8 +5104,8 @@
           "grupo": "Arquitetura",
           "chave": "adr",
           "rotulo": "ADRs aprovados",
-          "status": "falha",
-          "detalhe": "ADR-0086 (proposto)"
+          "status": "ok",
+          "detalhe": "ADR-0015, ADR-0086"
         },
         {
           "grupo": "Arquitetura",
@@ -5164,7 +5164,7 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 6,
+      "falhas": 2,
       "avisos": 1,
       "pronto": false
     },
@@ -5184,8 +5184,8 @@
           "grupo": "Requisito",
           "chave": "aprovado",
           "rotulo": "Requisito aprovado",
-          "status": "falha",
-          "detalhe": "status `proposto`"
+          "status": "ok",
+          "detalhe": "status `aprovado`"
         },
         {
           "grupo": "Requisito",
@@ -5205,8 +5205,8 @@
           "grupo": "Requisito",
           "chave": "casos",
           "rotulo": "Casos de teste com camada",
-          "status": "falha",
-          "detalhe": "a aprovar; cenários por camada: Unitário 4, Mockado 4, Screenshot 2, E2E 1"
+          "status": "ok",
+          "detalhe": "aprovados na rodada 2026-12-24-r03; cenários por camada: Unitário 4, Mockado 4, Screenshot 2, E2E 1"
         },
         {
           "grupo": "Requisito",
@@ -5233,8 +5233,8 @@
           "grupo": "Arquitetura",
           "chave": "adr",
           "rotulo": "ADRs aprovados",
-          "status": "falha",
-          "detalhe": "ADR-0086 (proposto), ADR-0087 (proposto)"
+          "status": "ok",
+          "detalhe": "ADR-0086, ADR-0087"
         },
         {
           "grupo": "Arquitetura",
@@ -5293,7 +5293,7 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 5,
+      "falhas": 2,
       "avisos": 2,
       "pronto": false
     },
@@ -5313,8 +5313,8 @@
           "grupo": "Requisito",
           "chave": "aprovado",
           "rotulo": "Requisito aprovado",
-          "status": "falha",
-          "detalhe": "status `proposto`"
+          "status": "ok",
+          "detalhe": "status `aprovado`"
         },
         {
           "grupo": "Requisito",
@@ -5334,8 +5334,8 @@
           "grupo": "Requisito",
           "chave": "casos",
           "rotulo": "Casos de teste com camada",
-          "status": "falha",
-          "detalhe": "a aprovar; cenários por camada: Unitário 5, Mockado 4, Screenshot 1, E2E 3"
+          "status": "ok",
+          "detalhe": "aprovados na rodada 2026-12-24-r03; cenários por camada: Unitário 5, Mockado 4, Screenshot 1, E2E 3"
         },
         {
           "grupo": "Requisito",
@@ -5362,8 +5362,8 @@
           "grupo": "Arquitetura",
           "chave": "adr",
           "rotulo": "ADRs aprovados",
-          "status": "falha",
-          "detalhe": "ADR-0086 (proposto), ADR-0087 (proposto)"
+          "status": "ok",
+          "detalhe": "ADR-0086, ADR-0087"
         },
         {
           "grupo": "Arquitetura",
@@ -5422,7 +5422,7 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 5,
+      "falhas": 2,
       "avisos": 1,
       "pronto": false
     },
@@ -5442,8 +5442,8 @@
           "grupo": "Requisito",
           "chave": "aprovado",
           "rotulo": "Requisito aprovado",
-          "status": "falha",
-          "detalhe": "status `proposto`"
+          "status": "ok",
+          "detalhe": "status `aprovado`"
         },
         {
           "grupo": "Requisito",
@@ -5463,8 +5463,8 @@
           "grupo": "Requisito",
           "chave": "casos",
           "rotulo": "Casos de teste com camada",
-          "status": "falha",
-          "detalhe": "a aprovar; cenários por camada: Unitário 5, Mockado 4, E2E 1"
+          "status": "ok",
+          "detalhe": "aprovados na rodada 2026-12-24-r03; cenários por camada: Unitário 5, Mockado 4, E2E 1"
         },
         {
           "grupo": "Requisito",
@@ -5491,8 +5491,8 @@
           "grupo": "Arquitetura",
           "chave": "adr",
           "rotulo": "ADRs aprovados",
-          "status": "falha",
-          "detalhe": "ADR-0087 (proposto)"
+          "status": "ok",
+          "detalhe": "ADR-0087"
         },
         {
           "grupo": "Arquitetura",
@@ -5551,7 +5551,7 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 5,
+      "falhas": 2,
       "avisos": 1,
       "pronto": false
     },
@@ -5571,8 +5571,8 @@
           "grupo": "Requisito",
           "chave": "aprovado",
           "rotulo": "Requisito aprovado",
-          "status": "falha",
-          "detalhe": "status `proposto`"
+          "status": "ok",
+          "detalhe": "status `aprovado`"
         },
         {
           "grupo": "Requisito",
@@ -5592,8 +5592,8 @@
           "grupo": "Requisito",
           "chave": "casos",
           "rotulo": "Casos de teste com camada",
-          "status": "falha",
-          "detalhe": "a aprovar; cenários por camada: Unitário 2, Mockado 2, E2E 1"
+          "status": "ok",
+          "detalhe": "aprovados na rodada 2026-12-24-r03; cenários por camada: Unitário 2, Mockado 2, E2E 1"
         },
         {
           "grupo": "Requisito",
@@ -5620,8 +5620,8 @@
           "grupo": "Arquitetura",
           "chave": "adr",
           "rotulo": "ADRs aprovados",
-          "status": "falha",
-          "detalhe": "ADR-0087 (proposto)"
+          "status": "ok",
+          "detalhe": "ADR-0087"
         },
         {
           "grupo": "Arquitetura",
@@ -5680,7 +5680,7 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 5,
+      "falhas": 2,
       "avisos": 1,
       "pronto": false
     },
@@ -5700,8 +5700,8 @@
           "grupo": "Requisito",
           "chave": "aprovado",
           "rotulo": "Requisito aprovado",
-          "status": "falha",
-          "detalhe": "status `proposto`"
+          "status": "ok",
+          "detalhe": "status `aprovado`"
         },
         {
           "grupo": "Requisito",
@@ -5721,8 +5721,8 @@
           "grupo": "Requisito",
           "chave": "casos",
           "rotulo": "Casos de teste com camada",
-          "status": "falha",
-          "detalhe": "a aprovar; cenários por camada: Unitário 6, Mockado 5, Screenshot 1, E2E 5"
+          "status": "ok",
+          "detalhe": "aprovados na rodada 2026-12-24-r03; cenários por camada: Unitário 6, Mockado 5, Screenshot 1, E2E 5"
         },
         {
           "grupo": "Requisito",
@@ -5749,8 +5749,8 @@
           "grupo": "Arquitetura",
           "chave": "adr",
           "rotulo": "ADRs aprovados",
-          "status": "falha",
-          "detalhe": "ADR-0086 (proposto), ADR-0087 (proposto)"
+          "status": "ok",
+          "detalhe": "ADR-0086, ADR-0087"
         },
         {
           "grupo": "Arquitetura",
@@ -5809,7 +5809,7 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 5,
+      "falhas": 2,
       "avisos": 1,
       "pronto": false
     },
@@ -5829,15 +5829,15 @@
           "grupo": "Requisito",
           "chave": "aprovado",
           "rotulo": "Requisito aprovado",
-          "status": "falha",
-          "detalhe": "status `proposto`"
+          "status": "ok",
+          "detalhe": "status `aprovado`"
         },
         {
           "grupo": "Requisito",
           "chave": "sugestoes",
           "rotulo": "Sem sugestão a confirmar",
-          "status": "falha",
-          "detalhe": "TAR-P-07"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Requisito",
@@ -5850,8 +5850,8 @@
           "grupo": "Requisito",
           "chave": "casos",
           "rotulo": "Casos de teste com camada",
-          "status": "falha",
-          "detalhe": "a aprovar; cenários por camada: Unitário 3, Mockado 3, Screenshot 1, E2E 2"
+          "status": "ok",
+          "detalhe": "aprovados na rodada 2026-12-24-r03; cenários por camada: Unitário 3, Mockado 3, Screenshot 1, E2E 2"
         },
         {
           "grupo": "Requisito",
@@ -5878,8 +5878,8 @@
           "grupo": "Arquitetura",
           "chave": "adr",
           "rotulo": "ADRs aprovados",
-          "status": "falha",
-          "detalhe": "ADR-0087 (proposto)"
+          "status": "ok",
+          "detalhe": "ADR-0087"
         },
         {
           "grupo": "Arquitetura",
@@ -5938,7 +5938,7 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 6,
+      "falhas": 2,
       "avisos": 1,
       "pronto": false
     },
@@ -5958,8 +5958,8 @@
           "grupo": "Requisito",
           "chave": "aprovado",
           "rotulo": "Requisito aprovado",
-          "status": "falha",
-          "detalhe": "status `proposto`"
+          "status": "ok",
+          "detalhe": "status `aprovado`"
         },
         {
           "grupo": "Requisito",
@@ -5979,8 +5979,8 @@
           "grupo": "Requisito",
           "chave": "casos",
           "rotulo": "Casos de teste com camada",
-          "status": "falha",
-          "detalhe": "a aprovar; cenários por camada: Unitário 4, Mockado 3, E2E 1"
+          "status": "ok",
+          "detalhe": "aprovados na rodada 2026-12-24-r03; cenários por camada: Unitário 4, Mockado 3, E2E 1"
         },
         {
           "grupo": "Requisito",
@@ -6007,8 +6007,8 @@
           "grupo": "Arquitetura",
           "chave": "adr",
           "rotulo": "ADRs aprovados",
-          "status": "falha",
-          "detalhe": "ADR-0087 (proposto)"
+          "status": "ok",
+          "detalhe": "ADR-0087"
         },
         {
           "grupo": "Arquitetura",
@@ -6067,7 +6067,7 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 5,
+      "falhas": 2,
       "avisos": 1,
       "pronto": false
     },
@@ -6087,8 +6087,8 @@
           "grupo": "Requisito",
           "chave": "aprovado",
           "rotulo": "Requisito aprovado",
-          "status": "falha",
-          "detalhe": "status `proposto`"
+          "status": "ok",
+          "detalhe": "status `aprovado`"
         },
         {
           "grupo": "Requisito",
@@ -6108,8 +6108,8 @@
           "grupo": "Requisito",
           "chave": "casos",
           "rotulo": "Casos de teste com camada",
-          "status": "falha",
-          "detalhe": "a aprovar; cenários por camada: Unitário 4, Mockado 4, E2E 1"
+          "status": "ok",
+          "detalhe": "aprovados na rodada 2026-12-24-r03; cenários por camada: Unitário 4, Mockado 4, E2E 1"
         },
         {
           "grupo": "Requisito",
@@ -6136,8 +6136,8 @@
           "grupo": "Arquitetura",
           "chave": "adr",
           "rotulo": "ADRs aprovados",
-          "status": "falha",
-          "detalhe": "ADR-0087 (proposto)"
+          "status": "ok",
+          "detalhe": "ADR-0087"
         },
         {
           "grupo": "Arquitetura",
@@ -6196,7 +6196,7 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 5,
+      "falhas": 2,
       "avisos": 1,
       "pronto": false
     },
@@ -6216,8 +6216,8 @@
           "grupo": "Requisito",
           "chave": "aprovado",
           "rotulo": "Requisito aprovado",
-          "status": "falha",
-          "detalhe": "status `proposto`"
+          "status": "ok",
+          "detalhe": "status `aprovado`"
         },
         {
           "grupo": "Requisito",
@@ -6237,8 +6237,8 @@
           "grupo": "Requisito",
           "chave": "casos",
           "rotulo": "Casos de teste com camada",
-          "status": "falha",
-          "detalhe": "a aprovar; cenários por camada: Unitário 4, Mockado 4, E2E 3"
+          "status": "ok",
+          "detalhe": "aprovados na rodada 2026-12-24-r03; cenários por camada: Unitário 4, Mockado 4, E2E 3"
         },
         {
           "grupo": "Requisito",
@@ -6265,8 +6265,8 @@
           "grupo": "Arquitetura",
           "chave": "adr",
           "rotulo": "ADRs aprovados",
-          "status": "falha",
-          "detalhe": "ADR-0087 (proposto)"
+          "status": "ok",
+          "detalhe": "ADR-0087"
         },
         {
           "grupo": "Arquitetura",
@@ -6325,7 +6325,7 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 5,
+      "falhas": 2,
       "avisos": 1,
       "pronto": false
     },
@@ -6345,15 +6345,15 @@
           "grupo": "Requisito",
           "chave": "aprovado",
           "rotulo": "Requisito aprovado",
-          "status": "falha",
-          "detalhe": "status `proposto`"
+          "status": "ok",
+          "detalhe": "status `aprovado`"
         },
         {
           "grupo": "Requisito",
           "chave": "sugestoes",
           "rotulo": "Sem sugestão a confirmar",
-          "status": "falha",
-          "detalhe": "TAR-P-05"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Requisito",
@@ -6366,8 +6366,8 @@
           "grupo": "Requisito",
           "chave": "casos",
           "rotulo": "Casos de teste com camada",
-          "status": "falha",
-          "detalhe": "a aprovar; cenários por camada: Unitário 2, Mockado 2, E2E 1"
+          "status": "ok",
+          "detalhe": "aprovados na rodada 2026-12-24-r03; cenários por camada: Unitário 2, Mockado 2, E2E 1"
         },
         {
           "grupo": "Requisito",
@@ -6394,8 +6394,8 @@
           "grupo": "Arquitetura",
           "chave": "adr",
           "rotulo": "ADRs aprovados",
-          "status": "falha",
-          "detalhe": "ADR-0087 (proposto)"
+          "status": "ok",
+          "detalhe": "ADR-0087"
         },
         {
           "grupo": "Arquitetura",
@@ -6454,7 +6454,7 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 6,
+      "falhas": 2,
       "avisos": 1,
       "pronto": false
     },
@@ -6474,15 +6474,15 @@
           "grupo": "Requisito",
           "chave": "aprovado",
           "rotulo": "Requisito aprovado",
-          "status": "falha",
-          "detalhe": "status `proposto`"
+          "status": "ok",
+          "detalhe": "status `aprovado`"
         },
         {
           "grupo": "Requisito",
           "chave": "sugestoes",
           "rotulo": "Sem sugestão a confirmar",
-          "status": "falha",
-          "detalhe": "TAR-P-06"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Requisito",
@@ -6495,8 +6495,8 @@
           "grupo": "Requisito",
           "chave": "casos",
           "rotulo": "Casos de teste com camada",
-          "status": "falha",
-          "detalhe": "a aprovar; cenários por camada: Unitário 3, Mockado 3, E2E 1"
+          "status": "ok",
+          "detalhe": "aprovados na rodada 2026-12-24-r03; cenários por camada: Unitário 3, Mockado 3, E2E 1"
         },
         {
           "grupo": "Requisito",
@@ -6523,8 +6523,8 @@
           "grupo": "Arquitetura",
           "chave": "adr",
           "rotulo": "ADRs aprovados",
-          "status": "falha",
-          "detalhe": "ADR-0087 (proposto)"
+          "status": "ok",
+          "detalhe": "ADR-0087"
         },
         {
           "grupo": "Arquitetura",
@@ -6583,7 +6583,7 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 6,
+      "falhas": 2,
       "avisos": 1,
       "pronto": false
     }
@@ -6724,116 +6724,6 @@
       ]
     },
     {
-      "chave": "ADR:ADR-0087",
-      "tipo": "ADR",
-      "rotulo": "ADR-0087 — Repetição e ocorrências calculadas na leitura",
-      "situacao": "proposto",
-      "rfs": [
-        "RF-TAR-CALENDARIO-001",
-        "RF-TAR-CALENDARIO-002",
-        "RF-TAR-CALENDARIO-003",
-        "RF-TAR-HABITO-001",
-        "RF-TAR-HABITO-002",
-        "RF-TAR-LEMBRETE-002",
-        "RF-TAR-QUADRO-001",
-        "RF-TAR-QUADRO-002",
-        "RF-TAR-QUADRO-004",
-        "RF-TAR-QUADRO-005",
-        "RF-TAR-QUADRO-006",
-        "RF-TAR-QUADRO-007",
-        "RF-TAR-QUADRO-008",
-        "RF-TAR-QUADRO-010",
-        "RF-TAR-ROTINA-001",
-        "RF-TAR-ROTINA-002",
-        "RF-TAR-ROTINA-003",
-        "RF-TAR-CHORE-001",
-        "RF-TAR-CHORE-002",
-        "RF-TAR-CHORE-003",
-        "RF-TAR-CHORE-004",
-        "RF-TAR-CHORE-005",
-        "RF-TAR-CHORE-006",
-        "RF-TAR-CHORE-007"
-      ],
-      "ausente": false,
-      "detalhes": []
-    },
-    {
-      "chave": "ADR:ADR-0086",
-      "tipo": "ADR",
-      "rotulo": "ADR-0086 — Serviço único para tarefas e calendário",
-      "situacao": "proposto",
-      "rfs": [
-        "RF-TAR-MODELO-001",
-        "RF-TAR-MODELO-002",
-        "RF-TAR-MODELO-003",
-        "RF-TAR-CALENDARIO-001",
-        "RF-TAR-CALENDARIO-002",
-        "RF-TAR-CALENDARIO-005",
-        "RF-TAR-CALENDARIO-006",
-        "RF-TAR-CALENDARIO-007",
-        "RF-TAR-ESTRELA-001",
-        "RF-TAR-HABITO-003",
-        "RF-TAR-QUADRO-001",
-        "RF-TAR-QUADRO-009",
-        "RF-TAR-QUADRO-010",
-        "RF-TAR-ROTINA-001",
-        "RF-TAR-CHORE-001"
-      ],
-      "ausente": false,
-      "detalhes": []
-    },
-    {
-      "chave": "RFCAP:quadro-de-tarefas",
-      "tipo": "RF",
-      "rotulo": "Aprovação dos RFs da capacidade quadro-de-tarefas",
-      "situacao": "não aprovados",
-      "rfs": [
-        "RF-TAR-QUADRO-001",
-        "RF-TAR-QUADRO-002",
-        "RF-TAR-QUADRO-003",
-        "RF-TAR-QUADRO-004",
-        "RF-TAR-QUADRO-005",
-        "RF-TAR-QUADRO-006",
-        "RF-TAR-QUADRO-007",
-        "RF-TAR-QUADRO-008",
-        "RF-TAR-QUADRO-009",
-        "RF-TAR-QUADRO-010"
-      ],
-      "ausente": false,
-      "detalhes": [
-        "QUADRO-001 `proposto`",
-        "QUADRO-002 `proposto`",
-        "QUADRO-003 `proposto`",
-        "QUADRO-004 `proposto`",
-        "QUADRO-005 `proposto`",
-        "QUADRO-006 `proposto`",
-        "QUADRO-007 `proposto`",
-        "QUADRO-008 `proposto`",
-        "QUADRO-009 `proposto`",
-        "QUADRO-010 `proposto`"
-      ]
-    },
-    {
-      "chave": "CTCAP:quadro-de-tarefas",
-      "tipo": "CT",
-      "rotulo": "Aprovação dos casos de teste da capacidade quadro-de-tarefas",
-      "situacao": "não aprovados",
-      "rfs": [
-        "RF-TAR-QUADRO-001",
-        "RF-TAR-QUADRO-002",
-        "RF-TAR-QUADRO-003",
-        "RF-TAR-QUADRO-004",
-        "RF-TAR-QUADRO-005",
-        "RF-TAR-QUADRO-006",
-        "RF-TAR-QUADRO-007",
-        "RF-TAR-QUADRO-008",
-        "RF-TAR-QUADRO-009",
-        "RF-TAR-QUADRO-010"
-      ],
-      "ausente": false,
-      "detalhes": []
-    },
-    {
       "chave": "TELA-AUSENTE:quadro-de-tarefas",
       "tipo": "TELA",
       "rotulo": "Telas da capacidade quadro-de-tarefas (não desenhadas)",
@@ -6863,109 +6753,6 @@
         "QUADRO-009 O quadro do dependente com conta",
         "QUADRO-010 Comemorar ao concluir todas as tarefas"
       ]
-    },
-    {
-      "chave": "ADR:ADR-0090",
-      "tipo": "ADR",
-      "rotulo": "ADR-0090 — Estrelas como extrato e hábitos calculados na leitura",
-      "situacao": "proposto",
-      "rfs": [
-        "RF-TAR-ESTRELA-001",
-        "RF-TAR-ESTRELA-002",
-        "RF-TAR-ESTRELA-003",
-        "RF-TAR-ESTRELA-004",
-        "RF-TAR-ESTRELA-005",
-        "RF-TAR-ESTRELA-006",
-        "RF-TAR-HABITO-001",
-        "RF-TAR-HABITO-002",
-        "RF-TAR-HABITO-004"
-      ],
-      "ausente": false,
-      "detalhes": []
-    },
-    {
-      "chave": "RFCAP:calendario-da-familia",
-      "tipo": "RF",
-      "rotulo": "Aprovação dos RFs da capacidade calendario-da-familia",
-      "situacao": "não aprovados",
-      "rfs": [
-        "RF-TAR-CALENDARIO-001",
-        "RF-TAR-CALENDARIO-002",
-        "RF-TAR-CALENDARIO-003",
-        "RF-TAR-CALENDARIO-004",
-        "RF-TAR-CALENDARIO-005",
-        "RF-TAR-CALENDARIO-006",
-        "RF-TAR-CALENDARIO-007"
-      ],
-      "ausente": false,
-      "detalhes": [
-        "CALENDARIO-001 `proposto`",
-        "CALENDARIO-002 `proposto`",
-        "CALENDARIO-003 `proposto`",
-        "CALENDARIO-004 `proposto`",
-        "CALENDARIO-005 `proposto`",
-        "CALENDARIO-006 `proposto`",
-        "CALENDARIO-007 `proposto`"
-      ]
-    },
-    {
-      "chave": "RFCAP:tarefas-domesticas",
-      "tipo": "RF",
-      "rotulo": "Aprovação dos RFs da capacidade tarefas-domesticas",
-      "situacao": "não aprovados",
-      "rfs": [
-        "RF-TAR-CHORE-001",
-        "RF-TAR-CHORE-002",
-        "RF-TAR-CHORE-003",
-        "RF-TAR-CHORE-004",
-        "RF-TAR-CHORE-005",
-        "RF-TAR-CHORE-006",
-        "RF-TAR-CHORE-007"
-      ],
-      "ausente": false,
-      "detalhes": [
-        "CHORE-001 `proposto`",
-        "CHORE-002 `proposto`",
-        "CHORE-003 `proposto`",
-        "CHORE-004 `proposto`",
-        "CHORE-005 `proposto`",
-        "CHORE-006 `proposto`",
-        "CHORE-007 `proposto`"
-      ]
-    },
-    {
-      "chave": "CTCAP:calendario-da-familia",
-      "tipo": "CT",
-      "rotulo": "Aprovação dos casos de teste da capacidade calendario-da-familia",
-      "situacao": "não aprovados",
-      "rfs": [
-        "RF-TAR-CALENDARIO-001",
-        "RF-TAR-CALENDARIO-002",
-        "RF-TAR-CALENDARIO-003",
-        "RF-TAR-CALENDARIO-004",
-        "RF-TAR-CALENDARIO-005",
-        "RF-TAR-CALENDARIO-006",
-        "RF-TAR-CALENDARIO-007"
-      ],
-      "ausente": false,
-      "detalhes": []
-    },
-    {
-      "chave": "CTCAP:tarefas-domesticas",
-      "tipo": "CT",
-      "rotulo": "Aprovação dos casos de teste da capacidade tarefas-domesticas",
-      "situacao": "não aprovados",
-      "rfs": [
-        "RF-TAR-CHORE-001",
-        "RF-TAR-CHORE-002",
-        "RF-TAR-CHORE-003",
-        "RF-TAR-CHORE-004",
-        "RF-TAR-CHORE-005",
-        "RF-TAR-CHORE-006",
-        "RF-TAR-CHORE-007"
-      ],
-      "ausente": false,
-      "detalhes": []
     },
     {
       "chave": "TELA-AUSENTE:calendario-da-familia",
@@ -7018,84 +6805,6 @@
       ]
     },
     {
-      "chave": "RFCAP:agendas-externas",
-      "tipo": "RF",
-      "rotulo": "Aprovação dos RFs da capacidade agendas-externas",
-      "situacao": "não aprovados",
-      "rfs": [
-        "RF-TAR-AGENDA-001",
-        "RF-TAR-AGENDA-002",
-        "RF-TAR-AGENDA-003",
-        "RF-TAR-AGENDA-004",
-        "RF-TAR-AGENDA-005",
-        "RF-TAR-AGENDA-006"
-      ],
-      "ausente": false,
-      "detalhes": [
-        "AGENDA-001 `proposto`",
-        "AGENDA-002 `proposto`",
-        "AGENDA-003 `proposto`",
-        "AGENDA-004 `proposto`",
-        "AGENDA-005 `proposto`",
-        "AGENDA-006 `proposto`"
-      ]
-    },
-    {
-      "chave": "RFCAP:estrelas-e-recompensas",
-      "tipo": "RF",
-      "rotulo": "Aprovação dos RFs da capacidade estrelas-e-recompensas",
-      "situacao": "não aprovados",
-      "rfs": [
-        "RF-TAR-ESTRELA-001",
-        "RF-TAR-ESTRELA-002",
-        "RF-TAR-ESTRELA-003",
-        "RF-TAR-ESTRELA-004",
-        "RF-TAR-ESTRELA-005",
-        "RF-TAR-ESTRELA-006"
-      ],
-      "ausente": false,
-      "detalhes": [
-        "ESTRELA-001 `proposto`",
-        "ESTRELA-002 `proposto`",
-        "ESTRELA-003 `proposto`",
-        "ESTRELA-004 `proposto`",
-        "ESTRELA-005 `proposto`",
-        "ESTRELA-006 `proposto`"
-      ]
-    },
-    {
-      "chave": "CTCAP:agendas-externas",
-      "tipo": "CT",
-      "rotulo": "Aprovação dos casos de teste da capacidade agendas-externas",
-      "situacao": "não aprovados",
-      "rfs": [
-        "RF-TAR-AGENDA-001",
-        "RF-TAR-AGENDA-002",
-        "RF-TAR-AGENDA-003",
-        "RF-TAR-AGENDA-004",
-        "RF-TAR-AGENDA-005",
-        "RF-TAR-AGENDA-006"
-      ],
-      "ausente": false,
-      "detalhes": []
-    },
-    {
-      "chave": "CTCAP:estrelas-e-recompensas",
-      "tipo": "CT",
-      "rotulo": "Aprovação dos casos de teste da capacidade estrelas-e-recompensas",
-      "situacao": "não aprovados",
-      "rfs": [
-        "RF-TAR-ESTRELA-001",
-        "RF-TAR-ESTRELA-002",
-        "RF-TAR-ESTRELA-003",
-        "RF-TAR-ESTRELA-004",
-        "RF-TAR-ESTRELA-005",
-        "RF-TAR-ESTRELA-006"
-      ],
-      "ausente": false,
-      "detalhes": []
-    },
-    {
       "chave": "TELA-AUSENTE:agendas-externas",
       "tipo": "TELA",
       "rotulo": "Telas da capacidade agendas-externas (não desenhadas)",
@@ -7142,42 +6851,6 @@
       ]
     },
     {
-      "chave": "RFCAP:lembretes",
-      "tipo": "RF",
-      "rotulo": "Aprovação dos RFs da capacidade lembretes",
-      "situacao": "não aprovados",
-      "rfs": [
-        "RF-TAR-LEMBRETE-001",
-        "RF-TAR-LEMBRETE-002",
-        "RF-TAR-LEMBRETE-003",
-        "RF-TAR-LEMBRETE-004",
-        "RF-TAR-LEMBRETE-005"
-      ],
-      "ausente": false,
-      "detalhes": [
-        "LEMBRETE-001 `proposto`",
-        "LEMBRETE-002 `proposto`",
-        "LEMBRETE-003 `proposto`",
-        "LEMBRETE-004 `proposto`",
-        "LEMBRETE-005 `proposto`"
-      ]
-    },
-    {
-      "chave": "CTCAP:lembretes",
-      "tipo": "CT",
-      "rotulo": "Aprovação dos casos de teste da capacidade lembretes",
-      "situacao": "não aprovados",
-      "rfs": [
-        "RF-TAR-LEMBRETE-001",
-        "RF-TAR-LEMBRETE-002",
-        "RF-TAR-LEMBRETE-003",
-        "RF-TAR-LEMBRETE-004",
-        "RF-TAR-LEMBRETE-005"
-      ],
-      "ausente": false,
-      "detalhes": []
-    },
-    {
       "chave": "TELA-AUSENTE:lembretes",
       "tipo": "TELA",
       "rotulo": "Telas da capacidade lembretes (não desenhadas)",
@@ -7199,39 +6872,6 @@
       ]
     },
     {
-      "chave": "RFCAP:habitos-e-cronometro",
-      "tipo": "RF",
-      "rotulo": "Aprovação dos RFs da capacidade habitos-e-cronometro",
-      "situacao": "não aprovados",
-      "rfs": [
-        "RF-TAR-HABITO-001",
-        "RF-TAR-HABITO-002",
-        "RF-TAR-HABITO-003",
-        "RF-TAR-HABITO-004"
-      ],
-      "ausente": false,
-      "detalhes": [
-        "HABITO-001 `proposto`",
-        "HABITO-002 `proposto`",
-        "HABITO-003 `proposto`",
-        "HABITO-004 `proposto`"
-      ]
-    },
-    {
-      "chave": "CTCAP:habitos-e-cronometro",
-      "tipo": "CT",
-      "rotulo": "Aprovação dos casos de teste da capacidade habitos-e-cronometro",
-      "situacao": "não aprovados",
-      "rfs": [
-        "RF-TAR-HABITO-001",
-        "RF-TAR-HABITO-002",
-        "RF-TAR-HABITO-003",
-        "RF-TAR-HABITO-004"
-      ],
-      "ausente": false,
-      "detalhes": []
-    },
-    {
       "chave": "TELA-AUSENTE:habitos-e-cronometro",
       "tipo": "TELA",
       "rotulo": "Telas da capacidade habitos-e-cronometro (não desenhadas)",
@@ -7249,79 +6889,6 @@
         "HABITO-003 Dar uma duração à tarefa",
         "HABITO-004 Usar o cronômetro"
       ]
-    },
-    {
-      "chave": "PQ:TAR-P-22",
-      "tipo": "PQ",
-      "rotulo": "TAR-P-22 — Quem cria recompensas, quem resgata e quem corrige?",
-      "situacao": "a confirmar",
-      "rfs": [
-        "RF-TAR-ESTRELA-004",
-        "RF-TAR-ESTRELA-005",
-        "RF-TAR-ESTRELA-006"
-      ],
-      "ausente": false,
-      "detalhes": []
-    },
-    {
-      "chave": "RFCAP:caixa-de-tarefas",
-      "tipo": "RF",
-      "rotulo": "Aprovação dos RFs da capacidade caixa-de-tarefas",
-      "situacao": "não aprovados",
-      "rfs": [
-        "RF-TAR-MODELO-001",
-        "RF-TAR-MODELO-002",
-        "RF-TAR-MODELO-003"
-      ],
-      "ausente": false,
-      "detalhes": [
-        "MODELO-001 `proposto`",
-        "MODELO-002 `proposto`",
-        "MODELO-003 `proposto`"
-      ]
-    },
-    {
-      "chave": "RFCAP:rotinas",
-      "tipo": "RF",
-      "rotulo": "Aprovação dos RFs da capacidade rotinas",
-      "situacao": "não aprovados",
-      "rfs": [
-        "RF-TAR-ROTINA-001",
-        "RF-TAR-ROTINA-002",
-        "RF-TAR-ROTINA-003"
-      ],
-      "ausente": false,
-      "detalhes": [
-        "ROTINA-001 `proposto`",
-        "ROTINA-002 `proposto`",
-        "ROTINA-003 `proposto`"
-      ]
-    },
-    {
-      "chave": "CTCAP:caixa-de-tarefas",
-      "tipo": "CT",
-      "rotulo": "Aprovação dos casos de teste da capacidade caixa-de-tarefas",
-      "situacao": "não aprovados",
-      "rfs": [
-        "RF-TAR-MODELO-001",
-        "RF-TAR-MODELO-002",
-        "RF-TAR-MODELO-003"
-      ],
-      "ausente": false,
-      "detalhes": []
-    },
-    {
-      "chave": "CTCAP:rotinas",
-      "tipo": "CT",
-      "rotulo": "Aprovação dos casos de teste da capacidade rotinas",
-      "situacao": "não aprovados",
-      "rfs": [
-        "RF-TAR-ROTINA-001",
-        "RF-TAR-ROTINA-002",
-        "RF-TAR-ROTINA-003"
-      ],
-      "ausente": false,
-      "detalhes": []
     },
     {
       "chave": "TELA-AUSENTE:caixa-de-tarefas",
@@ -7356,271 +6923,41 @@
         "ROTINA-002 Rotina não feita passa em branco",
         "ROTINA-003 A mesma rotina para vários membros"
       ]
-    },
-    {
-      "chave": "PQ:TAR-P-09",
-      "tipo": "PQ",
-      "rotulo": "TAR-P-09 — O que o dependente com conta pode fazer?",
-      "situacao": "a confirmar",
-      "rfs": [
-        "RF-TAR-CALENDARIO-007",
-        "RF-TAR-QUADRO-009"
-      ],
-      "ausente": false,
-      "detalhes": []
-    },
-    {
-      "chave": "PQ:TAR-P-10",
-      "tipo": "PQ",
-      "rotulo": "TAR-P-10 — Quais agendas de fora entram, e em que sentido?",
-      "situacao": "a confirmar",
-      "rfs": [
-        "RF-TAR-AGENDA-001",
-        "RF-TAR-AGENDA-002"
-      ],
-      "ausente": false,
-      "detalhes": []
-    },
-    {
-      "chave": "PQ:TAR-P-14",
-      "tipo": "PQ",
-      "rotulo": "TAR-P-14 — O título aparece na tela bloqueada?",
-      "situacao": "a confirmar",
-      "rfs": [
-        "RF-TAR-LEMBRETE-004",
-        "RF-TAR-LEMBRETE-005"
-      ],
-      "ausente": false,
-      "detalhes": []
-    },
-    {
-      "chave": "PQ:TAR-P-20",
-      "tipo": "PQ",
-      "rotulo": "TAR-P-20 — Como se ganham e se perdem estrelas?",
-      "situacao": "a confirmar",
-      "rfs": [
-        "RF-TAR-ESTRELA-001",
-        "RF-TAR-ESTRELA-002"
-      ],
-      "ausente": false,
-      "detalhes": []
-    },
-    {
-      "chave": "PQ:TAR-P-24",
-      "tipo": "PQ",
-      "rotulo": "TAR-P-24 — O cronômetro guarda o tempo ou marca a tarefa sozinho?",
-      "situacao": "a confirmar",
-      "rfs": [
-        "RF-TAR-HABITO-003",
-        "RF-TAR-HABITO-004"
-      ],
-      "ausente": false,
-      "detalhes": []
-    },
-    {
-      "chave": "PQ:TAR-P-02",
-      "tipo": "PQ",
-      "rotulo": "TAR-P-02 — Uma rotina pode ser de mais de uma parte do dia?",
-      "situacao": "a confirmar",
-      "rfs": [
-        "RF-TAR-ROTINA-001"
-      ],
-      "ausente": false
-    },
-    {
-      "chave": "PQ:TAR-P-03",
-      "tipo": "PQ",
-      "rotulo": "TAR-P-03 — Dá para corrigir a marcação de um dia passado?",
-      "situacao": "a confirmar",
-      "rfs": [
-        "RF-TAR-QUADRO-005"
-      ],
-      "ausente": false
-    },
-    {
-      "chave": "PQ:TAR-P-05",
-      "tipo": "PQ",
-      "rotulo": "TAR-P-05 — Uma tarefa doméstica dada a vários membros é uma só ou uma para cada?",
-      "situacao": "a confirmar",
-      "rfs": [
-        "RF-TAR-CHORE-006"
-      ],
-      "ausente": false,
-      "detalhes": []
-    },
-    {
-      "chave": "PQ:TAR-P-06",
-      "tipo": "PQ",
-      "rotulo": "TAR-P-06 — O revezamento entre membros entra já na primeira versão?",
-      "situacao": "a confirmar",
-      "rfs": [
-        "RF-TAR-CHORE-007"
-      ],
-      "ausente": false,
-      "detalhes": []
-    },
-    {
-      "chave": "PQ:TAR-P-07",
-      "tipo": "PQ",
-      "rotulo": "TAR-P-07 — Como a pendência aparece sem virar cobrança?",
-      "situacao": "a confirmar",
-      "rfs": [
-        "RF-TAR-CHORE-002"
-      ],
-      "ausente": false,
-      "detalhes": []
-    },
-    {
-      "chave": "PQ:TAR-P-11",
-      "tipo": "PQ",
-      "rotulo": "TAR-P-11 — O que a família vê de uma agenda conectada?",
-      "situacao": "a confirmar",
-      "rfs": [
-        "RF-TAR-AGENDA-003"
-      ],
-      "ausente": false,
-      "detalhes": []
-    },
-    {
-      "chave": "PQ:TAR-P-13",
-      "tipo": "PQ",
-      "rotulo": "TAR-P-13 — Lembrete é um módulo ou um recurso comum?",
-      "situacao": "a confirmar",
-      "rfs": [
-        "RF-TAR-LEMBRETE-001"
-      ],
-      "ausente": false,
-      "detalhes": []
-    },
-    {
-      "chave": "PQ:TAR-P-15",
-      "tipo": "PQ",
-      "rotulo": "TAR-P-15 — O calendário mostra refeições, treinos e tarefas domésticas?",
-      "situacao": "a confirmar",
-      "rfs": [
-        "RF-TAR-CALENDARIO-006"
-      ],
-      "ausente": false,
-      "detalhes": []
-    },
-    {
-      "chave": "PQ:TAR-P-21",
-      "tipo": "PQ",
-      "rotulo": "TAR-P-21 — Os membros podem ser comparados pelas estrelas?",
-      "situacao": "a confirmar",
-      "rfs": [
-        "RF-TAR-ESTRELA-003"
-      ],
-      "ausente": false,
-      "detalhes": []
-    },
-    {
-      "chave": "PQ:TAR-P-23",
-      "tipo": "PQ",
-      "rotulo": "TAR-P-23 — Como contar a sequência de um hábito sem virar cobrança?",
-      "situacao": "a confirmar",
-      "rfs": [
-        "RF-TAR-HABITO-002"
-      ],
-      "ausente": false,
-      "detalhes": []
-    },
-    {
-      "chave": "ADR:ADR-0071",
-      "tipo": "ADR",
-      "rotulo": "ADR-0071 — Login por e-mail e senha do produto, atrás de toggle, a partir do login de teste",
-      "situacao": "alterado depois da aprovação",
-      "rfs": [
-        "RF-TAR-AGENDA-002"
-      ],
-      "ausente": false,
-      "detalhes": []
-    },
-    {
-      "chave": "ADR:ADR-0078",
-      "tipo": "ADR",
-      "rotulo": "ADR-0078 — Ler a própria escrita pela versão do agregado, começando pela família",
-      "situacao": "alterado depois da aprovação",
-      "rfs": [
-        "RF-TAR-QUADRO-005"
-      ],
-      "ausente": false,
-      "detalhes": []
-    },
-    {
-      "chave": "PQ:TAR-P-08",
-      "tipo": "PQ",
-      "rotulo": "TAR-P-08 — Dá para fazer uma tarefa antes da data?",
-      "situacao": "a confirmar",
-      "rfs": [],
-      "ausente": false
-    },
-    {
-      "chave": "PQ:TAR-P-12",
-      "tipo": "PQ",
-      "rotulo": "TAR-P-12 — O assistente pode ler eventos das agendas conectadas?",
-      "situacao": "a confirmar",
-      "rfs": [],
-      "ausente": false
-    },
-    {
-      "chave": "PQ:TAR-P-17",
-      "tipo": "PQ",
-      "rotulo": "TAR-P-17 — Por quanto tempo guardar o histórico de tarefas e eventos?",
-      "situacao": "a confirmar",
-      "rfs": [],
-      "ausente": false
-    },
-    {
-      "chave": "PQ:TAR-P-18",
-      "tipo": "PQ",
-      "rotulo": "TAR-P-18 — O que acontece com as tarefas de quem sai da família?",
-      "situacao": "a confirmar",
-      "rfs": [],
-      "ausente": false
-    },
-    {
-      "chave": "PQ:TAR-P-19",
-      "tipo": "PQ",
-      "rotulo": "TAR-P-19 — Uma tarefa ou evento que se repete com hora marcada muda de hora no horário de verão? Só c",
-      "situacao": "a confirmar",
-      "rfs": [],
-      "ausente": false
     }
   ],
   "por_tipo": {
     "MOD": {
       "total": 1,
-      "aprovado": 0,
-      "em_revisao": 1,
+      "aprovado": 1,
+      "em_revisao": 0,
       "rascunho": 0,
       "rejeitado": 0,
-      "rev_aprovado": 0
+      "rev_aprovado": 1
     },
     "PQ": {
       "total": 24,
-      "aprovado": 2,
-      "em_revisao": 22,
+      "aprovado": 23,
+      "em_revisao": 1,
       "rascunho": 0,
       "rejeitado": 0,
-      "rev_aprovado": 0,
+      "rev_aprovado": 21,
       "invalidado": 1
     },
     "RF": {
       "total": 51,
-      "aprovado": 0,
-      "em_revisao": 51,
+      "aprovado": 51,
+      "em_revisao": 0,
       "rascunho": 0,
       "rejeitado": 0,
-      "rev_aprovado": 0
+      "rev_aprovado": 51
     },
     "CAP": {
       "total": 9,
-      "aprovado": 0,
-      "em_revisao": 9,
+      "aprovado": 9,
+      "em_revisao": 0,
       "rascunho": 0,
       "rejeitado": 0,
-      "rev_aprovado": 0
+      "rev_aprovado": 9
     },
     "ART": {
       "total": 1,
@@ -7632,137 +6969,26 @@
     },
     "CT": {
       "total": 51,
-      "aprovado": 0,
-      "em_revisao": 51,
+      "aprovado": 51,
+      "em_revisao": 0,
       "rascunho": 0,
       "rejeitado": 0,
-      "rev_aprovado": 0
+      "rev_aprovado": 51
     },
     "ADR": {
       "total": 11,
-      "aprovado": 6,
-      "em_revisao": 5,
+      "aprovado": 11,
+      "em_revisao": 0,
       "rascunho": 0,
       "rejeitado": 0,
-      "rev_aprovado": 6,
-      "invalidado": 2
+      "rev_aprovado": 11
     }
   },
   "falhas_por_check": {
-    "Requisito aprovado": 51,
-    "Sem sugestão a confirmar": 21,
-    "Casos de teste com camada": 51,
     "Schema em codigo/contratos": 51,
-    "Tela desenhada": 51,
-    "ADRs aprovados": 40
+    "Tela desenhada": 51
   },
-  "pqs_abertas": [
-    {
-      "id": "TAR-P-02",
-      "titulo": "Uma rotina pode ser de mais de uma parte do dia?",
-      "sugestao": "Sim. Cada parte tem a própria marcação (\"Colocar ração\" de manhã e à noite)"
-    },
-    {
-      "id": "TAR-P-03",
-      "titulo": "Dá para corrigir a marcação de um dia passado?",
-      "sugestao": "Sim, dos últimos 7 dias, abrindo o dia. A rotina corrigida conta naquele dia e não mexe em hoje"
-    },
-    {
-      "id": "TAR-P-05",
-      "titulo": "Uma tarefa doméstica dada a vários membros é uma só ou uma para cada?",
-      "sugestao": "Uma para cada. Para \"qualquer um faz\", existe a tarefa livre"
-    },
-    {
-      "id": "TAR-P-06",
-      "titulo": "O revezamento entre membros entra já na primeira versão?",
-      "sugestao": "Sim. Já estava previsto no roadmap e sustenta \"quem organiza não carrega tudo sozinho\". A vez passa mesmo sem fazer"
-    },
-    {
-      "id": "TAR-P-07",
-      "titulo": "Como a pendência aparece sem virar cobrança?",
-      "sugestao": "No topo do grupo, com \"Desde seg., 21 de dez.\", em tom neutro, contando no progresso de hoje e sem aviso repetido"
-    },
-    {
-      "id": "TAR-P-08",
-      "titulo": "Dá para fazer uma tarefa antes da data?",
-      "sugestao": "Sim, só a próxima. Ela não reaparece no dia previsto"
-    },
-    {
-      "id": "TAR-P-09",
-      "titulo": "O que o dependente com conta pode fazer?",
-      "sugestao": "Ver o próprio grupo, as livres e os eventos dele e da família toda; marcar as próprias e as livres. Não cria, edita, pula nem exclui"
-    },
-    {
-      "id": "TAR-P-10",
-      "titulo": "Quais agendas de fora entram, e em que sentido?",
-      "sugestao": "Google por conexão e as demais (iCloud, Outlook, escola, time, feriados) por link, **só leitura**. Escrever de volta e conectar iCloud ou Outlook por conta ficam para depois"
-    },
-    {
-      "id": "TAR-P-11",
-      "titulo": "O que a família vê de uma agenda conectada?",
-      "sugestao": "Quem conectou escolhe agenda por agenda: \"Tudo\" ou \"Só ocupado\". Tudo começa desligado, e só quem conectou muda"
-    },
-    {
-      "id": "TAR-P-12",
-      "titulo": "O assistente pode ler eventos das agendas conectadas?",
-      "sugestao": "Sim, para responder a quem pergunta, com o detalhe escolhido. No acesso por MCP eles ficam de fora até conferir as regras de uso de dados do Google com terceiros"
-    },
-    {
-      "id": "TAR-P-13",
-      "titulo": "Lembrete é um módulo ou um recurso comum?",
-      "sugestao": "Um recurso comum, com serviço próprio de notificações que os outros módulos podem usar depois (medicação, treino). Só celular e tablet nesta fase, sem web"
-    },
-    {
-      "id": "TAR-P-14",
-      "titulo": "O título aparece na tela bloqueada?",
-      "sugestao": "Sim, só o título e a hora, com a opção \"Esconder detalhes nos lembretes\""
-    },
-    {
-      "id": "TAR-P-15",
-      "titulo": "O calendário mostra refeições, treinos e tarefas domésticas?",
-      "sugestao": "Sim, como camadas que a pessoa liga, desligadas no começo. Rotinas não entram"
-    },
-    {
-      "id": "TAR-P-17",
-      "titulo": "Por quanto tempo guardar o histórico de tarefas e eventos?",
-      "sugestao": "12 meses de marcações; tarefas e eventos ficam até serem excluídos"
-    },
-    {
-      "id": "TAR-P-18",
-      "titulo": "O que acontece com as tarefas de quem sai da família?",
-      "sugestao": "As rotinas dele terminam; as tarefas domésticas só dele viram livres; ele sai dos revezamentos; os eventos ficam, sem ele. O histórico dele é apagado junto com os dados"
-    },
-    {
-      "id": "TAR-P-19",
-      "titulo": "Uma tarefa ou evento que se repete com hora marcada muda de hora no horário de verão? Só com UTC, \"toda terça às 18h\" viraria 19h ou 17h",
-      "sugestao": "Não muda. O horário fica em UTC, e a regra de repetição guarda também o fuso do aparelho de quem criou, usado só para calcular as próximas vezes"
-    },
-    {
-      "id": "TAR-P-20",
-      "titulo": "Como se ganham e se perdem estrelas?",
-      "sugestao": "Um adulto dá de 0 a 10 estrelas a uma tarefa, e o padrão é 0. Elas entram ao concluir e saem só ao desmarcar. Não fazer nunca tira estrelas, e elas não vencem"
-    },
-    {
-      "id": "TAR-P-21",
-      "titulo": "Os membros podem ser comparados pelas estrelas?",
-      "sugestao": "Não. Cada um vê o próprio saldo, e os adultos veem todos na ordem da família, sem ranking. A INI-P-14 continua valendo nessa parte e no Início"
-    },
-    {
-      "id": "TAR-P-22",
-      "titulo": "Quem cria recompensas, quem resgata e quem corrige?",
-      "sugestao": "Adultos criam, resgatam e ajustam o saldo com motivo. O dependente com conta pede, e um adulto aceita ou recusa, sem notificação no aparelho nesta fase"
-    },
-    {
-      "id": "TAR-P-23",
-      "titulo": "Como contar a sequência de um hábito sem virar cobrança?",
-      "sugestao": "Só para rotinas, contando os dias previstos feitos em seguida. Dia pulado não interrompe, e o app não avisa quando a sequência termina"
-    },
-    {
-      "id": "TAR-P-24",
-      "titulo": "O cronômetro guarda o tempo ou marca a tarefa sozinho?",
-      "sugestao": "Não. Ele fica só no aparelho, conta a partir de uma duração opcional (1 a 180 minutos) e, no fim, oferece marcar"
-    }
-  ],
+  "pqs_abertas": [],
   "adiadas": [
     {
       "id": "ADI-008",
@@ -7808,37 +7034,157 @@
       "decisao": "rejeitado",
       "rodada": "2026-12-24-r01",
       "invalida_aprovacao": false
-    },
-    {
-      "chave": "ADR:ADR-0071",
-      "tipo": "ADR",
-      "id": "ADR-0071",
-      "titulo": "Login por e-mail e senha do produto, atrás de toggle, a partir do login de teste",
-      "decisao": "aprovado",
-      "rodada": "2026-12-13-r24",
-      "invalida_aprovacao": true
-    },
-    {
-      "chave": "ADR:ADR-0078",
-      "tipo": "ADR",
-      "id": "ADR-0078",
-      "titulo": "Ler a própria escrita pela versão do agregado, começando pela família",
-      "decisao": "aprovado",
-      "rodada": "2026-12-16-r13",
-      "invalida_aprovacao": true
     }
   ],
   "telas_a_atualizar": [],
   "resolvidos": {
+    "MOD:08-tarefas-e-calendario": "aprovado na rodada 2026-12-24-r03",
     "PQ:TAR-P-01": "decidida (registrada no módulo)",
+    "PQ:TAR-P-02": "decidida (registrada no módulo)",
+    "PQ:TAR-P-03": "decidida (registrada no módulo)",
     "PQ:TAR-P-04": "decidida (registrada no módulo)",
+    "PQ:TAR-P-05": "decidida (registrada no módulo)",
+    "PQ:TAR-P-06": "decidida (registrada no módulo)",
+    "PQ:TAR-P-07": "decidida (registrada no módulo)",
+    "PQ:TAR-P-08": "decidida (registrada no módulo)",
+    "PQ:TAR-P-09": "decidida (registrada no módulo)",
+    "PQ:TAR-P-10": "decidida (registrada no módulo)",
+    "PQ:TAR-P-11": "decidida (registrada no módulo)",
+    "PQ:TAR-P-12": "decidida (registrada no módulo)",
+    "PQ:TAR-P-13": "decidida (registrada no módulo)",
+    "PQ:TAR-P-14": "decidida (registrada no módulo)",
+    "PQ:TAR-P-15": "decidida (registrada no módulo)",
     "PQ:TAR-P-16": "decidida (registrada no módulo)",
+    "PQ:TAR-P-17": "decidida (registrada no módulo)",
+    "PQ:TAR-P-18": "decidida (registrada no módulo)",
+    "PQ:TAR-P-19": "decidida (registrada no módulo)",
+    "PQ:TAR-P-20": "decidida (registrada no módulo)",
+    "PQ:TAR-P-21": "decidida (registrada no módulo)",
+    "PQ:TAR-P-22": "decidida (registrada no módulo)",
+    "PQ:TAR-P-23": "decidida (registrada no módulo)",
+    "PQ:TAR-P-24": "decidida (registrada no módulo)",
+    "RF:RF-TAR-AGENDA-001": "aprovado na rodada 2026-12-24-r03",
+    "RF:RF-TAR-AGENDA-002": "aprovado na rodada 2026-12-24-r03",
+    "RF:RF-TAR-AGENDA-003": "aprovado na rodada 2026-12-24-r03",
+    "RF:RF-TAR-AGENDA-004": "aprovado na rodada 2026-12-24-r03",
+    "RF:RF-TAR-AGENDA-005": "aprovado na rodada 2026-12-24-r03",
+    "RF:RF-TAR-AGENDA-006": "aprovado na rodada 2026-12-24-r03",
+    "CAP:agendas-externas": "aprovado na rodada 2026-12-24-r03",
+    "RF:RF-TAR-MODELO-001": "aprovado na rodada 2026-12-24-r03",
+    "RF:RF-TAR-MODELO-002": "aprovado na rodada 2026-12-24-r03",
+    "RF:RF-TAR-MODELO-003": "aprovado na rodada 2026-12-24-r03",
+    "CAP:caixa-de-tarefas": "aprovado na rodada 2026-12-24-r03",
+    "RF:RF-TAR-CALENDARIO-001": "aprovado na rodada 2026-12-24-r03",
+    "RF:RF-TAR-CALENDARIO-002": "aprovado na rodada 2026-12-24-r03",
+    "RF:RF-TAR-CALENDARIO-003": "aprovado na rodada 2026-12-24-r03",
+    "RF:RF-TAR-CALENDARIO-004": "aprovado na rodada 2026-12-24-r03",
+    "RF:RF-TAR-CALENDARIO-005": "aprovado na rodada 2026-12-24-r03",
+    "RF:RF-TAR-CALENDARIO-006": "aprovado na rodada 2026-12-24-r03",
+    "RF:RF-TAR-CALENDARIO-007": "aprovado na rodada 2026-12-24-r03",
+    "CAP:calendario-da-familia": "aprovado na rodada 2026-12-24-r03",
+    "RF:RF-TAR-ESTRELA-001": "aprovado na rodada 2026-12-24-r03",
+    "RF:RF-TAR-ESTRELA-002": "aprovado na rodada 2026-12-24-r03",
+    "RF:RF-TAR-ESTRELA-003": "aprovado na rodada 2026-12-24-r03",
+    "RF:RF-TAR-ESTRELA-004": "aprovado na rodada 2026-12-24-r03",
+    "RF:RF-TAR-ESTRELA-005": "aprovado na rodada 2026-12-24-r03",
+    "RF:RF-TAR-ESTRELA-006": "aprovado na rodada 2026-12-24-r03",
+    "CAP:estrelas-e-recompensas": "aprovado na rodada 2026-12-24-r03",
+    "RF:RF-TAR-HABITO-001": "aprovado na rodada 2026-12-24-r03",
+    "RF:RF-TAR-HABITO-002": "aprovado na rodada 2026-12-24-r03",
+    "RF:RF-TAR-HABITO-003": "aprovado na rodada 2026-12-24-r03",
+    "RF:RF-TAR-HABITO-004": "aprovado na rodada 2026-12-24-r03",
+    "CAP:habitos-e-cronometro": "aprovado na rodada 2026-12-24-r03",
+    "RF:RF-TAR-LEMBRETE-001": "aprovado na rodada 2026-12-24-r03",
+    "RF:RF-TAR-LEMBRETE-002": "aprovado na rodada 2026-12-24-r03",
+    "RF:RF-TAR-LEMBRETE-003": "aprovado na rodada 2026-12-24-r03",
+    "RF:RF-TAR-LEMBRETE-004": "aprovado na rodada 2026-12-24-r03",
+    "RF:RF-TAR-LEMBRETE-005": "aprovado na rodada 2026-12-24-r03",
+    "CAP:lembretes": "aprovado na rodada 2026-12-24-r03",
+    "RF:RF-TAR-QUADRO-001": "aprovado na rodada 2026-12-24-r03",
+    "RF:RF-TAR-QUADRO-002": "aprovado na rodada 2026-12-24-r03",
+    "RF:RF-TAR-QUADRO-003": "aprovado na rodada 2026-12-24-r03",
+    "RF:RF-TAR-QUADRO-004": "aprovado na rodada 2026-12-24-r03",
+    "RF:RF-TAR-QUADRO-005": "aprovado na rodada 2026-12-24-r03",
+    "RF:RF-TAR-QUADRO-006": "aprovado na rodada 2026-12-24-r03",
+    "RF:RF-TAR-QUADRO-007": "aprovado na rodada 2026-12-24-r03",
+    "RF:RF-TAR-QUADRO-008": "aprovado na rodada 2026-12-24-r03",
+    "RF:RF-TAR-QUADRO-009": "aprovado na rodada 2026-12-24-r03",
+    "RF:RF-TAR-QUADRO-010": "aprovado na rodada 2026-12-24-r03",
+    "CAP:quadro-de-tarefas": "aprovado na rodada 2026-12-24-r03",
+    "RF:RF-TAR-ROTINA-001": "aprovado na rodada 2026-12-24-r03",
+    "RF:RF-TAR-ROTINA-002": "aprovado na rodada 2026-12-24-r03",
+    "RF:RF-TAR-ROTINA-003": "aprovado na rodada 2026-12-24-r03",
+    "CAP:rotinas": "aprovado na rodada 2026-12-24-r03",
+    "RF:RF-TAR-CHORE-001": "aprovado na rodada 2026-12-24-r03",
+    "RF:RF-TAR-CHORE-002": "aprovado na rodada 2026-12-24-r03",
+    "RF:RF-TAR-CHORE-003": "aprovado na rodada 2026-12-24-r03",
+    "RF:RF-TAR-CHORE-004": "aprovado na rodada 2026-12-24-r03",
+    "RF:RF-TAR-CHORE-005": "aprovado na rodada 2026-12-24-r03",
+    "RF:RF-TAR-CHORE-006": "aprovado na rodada 2026-12-24-r03",
+    "RF:RF-TAR-CHORE-007": "aprovado na rodada 2026-12-24-r03",
+    "CAP:tarefas-domesticas": "aprovado na rodada 2026-12-24-r03",
     "ART:catalogo-de-textos": "aprovado na rodada 2026-12-22-r11 de 07-inicio",
+    "CT:RF-TAR-AGENDA-001": "aprovado na rodada 2026-12-24-r03",
+    "CT:RF-TAR-AGENDA-002": "aprovado na rodada 2026-12-24-r03",
+    "CT:RF-TAR-AGENDA-003": "aprovado na rodada 2026-12-24-r03",
+    "CT:RF-TAR-AGENDA-004": "aprovado na rodada 2026-12-24-r03",
+    "CT:RF-TAR-AGENDA-005": "aprovado na rodada 2026-12-24-r03",
+    "CT:RF-TAR-AGENDA-006": "aprovado na rodada 2026-12-24-r03",
+    "CT:RF-TAR-MODELO-001": "aprovado na rodada 2026-12-24-r03",
+    "CT:RF-TAR-MODELO-002": "aprovado na rodada 2026-12-24-r03",
+    "CT:RF-TAR-MODELO-003": "aprovado na rodada 2026-12-24-r03",
+    "CT:RF-TAR-CALENDARIO-001": "aprovado na rodada 2026-12-24-r03",
+    "CT:RF-TAR-CALENDARIO-002": "aprovado na rodada 2026-12-24-r03",
+    "CT:RF-TAR-CALENDARIO-003": "aprovado na rodada 2026-12-24-r03",
+    "CT:RF-TAR-CALENDARIO-004": "aprovado na rodada 2026-12-24-r03",
+    "CT:RF-TAR-CALENDARIO-005": "aprovado na rodada 2026-12-24-r03",
+    "CT:RF-TAR-CALENDARIO-006": "aprovado na rodada 2026-12-24-r03",
+    "CT:RF-TAR-CALENDARIO-007": "aprovado na rodada 2026-12-24-r03",
+    "CT:RF-TAR-ESTRELA-001": "aprovado na rodada 2026-12-24-r03",
+    "CT:RF-TAR-ESTRELA-002": "aprovado na rodada 2026-12-24-r03",
+    "CT:RF-TAR-ESTRELA-003": "aprovado na rodada 2026-12-24-r03",
+    "CT:RF-TAR-ESTRELA-004": "aprovado na rodada 2026-12-24-r03",
+    "CT:RF-TAR-ESTRELA-005": "aprovado na rodada 2026-12-24-r03",
+    "CT:RF-TAR-ESTRELA-006": "aprovado na rodada 2026-12-24-r03",
+    "CT:RF-TAR-HABITO-001": "aprovado na rodada 2026-12-24-r03",
+    "CT:RF-TAR-HABITO-002": "aprovado na rodada 2026-12-24-r03",
+    "CT:RF-TAR-HABITO-003": "aprovado na rodada 2026-12-24-r03",
+    "CT:RF-TAR-HABITO-004": "aprovado na rodada 2026-12-24-r03",
+    "CT:RF-TAR-LEMBRETE-001": "aprovado na rodada 2026-12-24-r03",
+    "CT:RF-TAR-LEMBRETE-002": "aprovado na rodada 2026-12-24-r03",
+    "CT:RF-TAR-LEMBRETE-003": "aprovado na rodada 2026-12-24-r03",
+    "CT:RF-TAR-LEMBRETE-004": "aprovado na rodada 2026-12-24-r03",
+    "CT:RF-TAR-LEMBRETE-005": "aprovado na rodada 2026-12-24-r03",
+    "CT:RF-TAR-QUADRO-001": "aprovado na rodada 2026-12-24-r03",
+    "CT:RF-TAR-QUADRO-002": "aprovado na rodada 2026-12-24-r03",
+    "CT:RF-TAR-QUADRO-003": "aprovado na rodada 2026-12-24-r03",
+    "CT:RF-TAR-QUADRO-004": "aprovado na rodada 2026-12-24-r03",
+    "CT:RF-TAR-QUADRO-005": "aprovado na rodada 2026-12-24-r03",
+    "CT:RF-TAR-QUADRO-006": "aprovado na rodada 2026-12-24-r03",
+    "CT:RF-TAR-QUADRO-007": "aprovado na rodada 2026-12-24-r03",
+    "CT:RF-TAR-QUADRO-008": "aprovado na rodada 2026-12-24-r03",
+    "CT:RF-TAR-QUADRO-009": "aprovado na rodada 2026-12-24-r03",
+    "CT:RF-TAR-QUADRO-010": "aprovado na rodada 2026-12-24-r03",
+    "CT:RF-TAR-ROTINA-001": "aprovado na rodada 2026-12-24-r03",
+    "CT:RF-TAR-ROTINA-002": "aprovado na rodada 2026-12-24-r03",
+    "CT:RF-TAR-ROTINA-003": "aprovado na rodada 2026-12-24-r03",
+    "CT:RF-TAR-CHORE-001": "aprovado na rodada 2026-12-24-r03",
+    "CT:RF-TAR-CHORE-002": "aprovado na rodada 2026-12-24-r03",
+    "CT:RF-TAR-CHORE-003": "aprovado na rodada 2026-12-24-r03",
+    "CT:RF-TAR-CHORE-004": "aprovado na rodada 2026-12-24-r03",
+    "CT:RF-TAR-CHORE-005": "aprovado na rodada 2026-12-24-r03",
+    "CT:RF-TAR-CHORE-006": "aprovado na rodada 2026-12-24-r03",
+    "CT:RF-TAR-CHORE-007": "aprovado na rodada 2026-12-24-r03",
     "ADR:ADR-0015": "aprovado na rodada 2026-12-13-r24 de 01-identidade-e-familia",
     "ADR:ADR-0040": "aprovado na rodada 2026-12-10-r04 de 03-saude-e-exercicios",
     "ADR:ADR-0042": "aprovado na rodada 2026-12-11-r04 de 00-compartilhado",
     "ADR:ADR-0070": "aprovado na rodada 2026-12-13-r07 de 07-inicio",
+    "ADR:ADR-0071": "aprovado na rodada 2026-12-24-r03",
+    "ADR:ADR-0078": "aprovado na rodada 2026-12-24-r03",
+    "ADR:ADR-0086": "aprovado na rodada 2026-12-24-r03",
+    "ADR:ADR-0087": "aprovado na rodada 2026-12-24-r03",
     "ADR:ADR-0088": "aprovado na rodada 2026-12-24-r01",
-    "ADR:ADR-0089": "aprovado na rodada 2026-12-24-r01"
+    "ADR:ADR-0089": "aprovado na rodada 2026-12-24-r01",
+    "ADR:ADR-0090": "aprovado na rodada 2026-12-24-r03"
   }
 }

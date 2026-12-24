@@ -1,6 +1,7 @@
 ---
 id: CAP-TAR-AGENDA
-status: proposto
+status: aprovado
+aprovado_em: 2026-12-24   # revisão holística (r03)
 deriva_de: [01-requisitos-funcionais/08-tarefas-e-calendario]
 afeta: [app-android, app-ios, web-app, servico-tarefas-e-calendario, api-agente]
 atualizado: 2026-12-24
@@ -20,12 +21,12 @@ Membro adulto conecta e escolhe. Os demais veem o resultado no calendário.
 
 | ID | Título | Origem | Status |
 |---|---|---|---|
-| RF-TAR-AGENDA-001 | Conectar uma conta do Google | pedido de 2026-12-24 (referência: sincronizar agenda); [sugestão TAR-P-10] | proposto |
-| RF-TAR-AGENDA-002 | Assinar uma agenda por link | pedido de 2026-12-24 (referência: URL de agenda, iCloud, Outlook, feriados); [sugestão TAR-P-10] | proposto |
-| RF-TAR-AGENDA-003 | Escolher agendas, donos e o que mostrar | pedido de 2026-12-24 (referência: agendas sincronizadas); [sugestão TAR-P-11] | proposto |
-| RF-TAR-AGENDA-004 | Manter as agendas atualizadas | derivado de `RF-TAR-AGENDA-001` e `-002` | proposto |
-| RF-TAR-AGENDA-005 | Avisar e reconectar quando a conexão cai | derivado de `RF-TAR-AGENDA-001` | proposto |
-| RF-TAR-AGENDA-006 | Desconectar uma agenda ou conta | `RNF-PRIV-006` | proposto |
+| RF-TAR-AGENDA-001 | Conectar uma conta do Google | pedido de 2026-12-24 (referência: sincronizar agenda); (decidido em 2026-12-24, TAR-P-10) | aprovado |
+| RF-TAR-AGENDA-002 | Assinar uma agenda por link | pedido de 2026-12-24 (referência: URL de agenda, iCloud, Outlook, feriados); (decidido em 2026-12-24, TAR-P-10) | aprovado |
+| RF-TAR-AGENDA-003 | Escolher agendas, donos e o que mostrar | pedido de 2026-12-24 (referência: agendas sincronizadas); (decidido em 2026-12-24, TAR-P-11) | aprovado |
+| RF-TAR-AGENDA-004 | Manter as agendas atualizadas | derivado de `RF-TAR-AGENDA-001` e `-002` | aprovado |
+| RF-TAR-AGENDA-005 | Avisar e reconectar quando a conexão cai | derivado de `RF-TAR-AGENDA-001` | aprovado |
+| RF-TAR-AGENDA-006 | Desconectar uma agenda ou conta | `RNF-PRIV-006` | aprovado |
 
 ## Documentos
 

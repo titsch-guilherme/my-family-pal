@@ -621,12 +621,12 @@ Origem: [ADR-0057](../../03-arquitetura/01-sistema/02-decisoes-adr/0057-distribu
 
 ### EP-28 — Módulo 08: tarefas e calendário
 
-Requisitos propostos em 2026-12-24 (51 RFs, ADR-0086 a ADR-0090). Nada começa antes da aprovação dos requisitos e do design das telas.
+Requisitos aprovados em 2026-12-24 (rodada r03; 51 RFs, ADR-0086 a ADR-0090). A implementação espera o design das telas.
 
 | Item | Origem | Bloqueado por |
 |---|---|---|
-| Protótipos das telas de Tarefas, Calendário, Agendas conectadas e Lembretes | `08-tarefas-e-calendario` | aprovação dos requisitos |
-| Schemas em `codigo/contratos/planner` e `codigo/contratos/notifications` | `catalogo-tarefas-e-calendario.md` | aprovação dos requisitos |
+| Protótipos das telas de Tarefas, Calendário, Agendas conectadas e Lembretes | `08-tarefas-e-calendario` | livre para começar |
+| Schemas em `codigo/contratos/planner` e `codigo/contratos/notifications` | `catalogo-tarefas-e-calendario.md` | livre para começar |
 | Quadro, rotinas, tarefas domésticas e caixa de tarefas (primeira entrega) | `CAP-TAR-QUADRO`, `-ROTINA`, `-CHORE`, `-MODELO` | ADR-0086; ADR-0087 |
 | Estrelas e recompensas; hábitos e cronômetro | `CAP-TAR-ESTRELA`, `CAP-TAR-HABITO`; ADR-0090 | primeira entrega |
 | Calendário da família | `CAP-TAR-CALENDARIO` | primeira entrega |

@@ -10,7 +10,8 @@ status: ativo
 - **r01 (5 decisões):** aprovados TAR-P-01, ADR-0088 e ADR-0089; rejeitadas as sugestões TAR-P-04 e TAR-P-16. Viraram DEC-1243 a DEC-1246: sem fuso da família (UTC, "hoje" do cliente, janelas do cardápio), comemoração ao concluir o dia (`RF-TAR-QUADRO-010`), iCloud e notificações no iPhone presos à conta Apple. O ADR-0071 ganhou a referência ao iCloud e precisa ser reaprovado.
 - **DEC-1247:** estrelas, recompensas, hábitos e cronômetro entram (`CAP-TAR-ESTRELA`, `CAP-TAR-HABITO`, ADR-0090, TAR-P-20 a -24 = PQ-1259 a -1263). A r02 foi substituída pela r03 sem decisões registradas. Faixa extra da thread: 1260 a 1279.
 - **Propagação da r01 (2026-12-24 01:49 UTC, ok do Guilherme):** ADR-0088 e ADR-0089 em `aprovado`; TAR-P-01 já registrada como decidida.
+- **r03 aprovada inteira (DEC-1248, 2026-12-24 01:56 UTC):** RFs, capacidades, módulo e ADR-0086, 0087 e 0090 em `aprovado`; TAR-P-01 a -24 decididas.
 - As ferramentas de auditoria, specs e validação passaram a conhecer as abreviações `tar` (`servico-tarefas-e-calendario`) e `notif` (`servico-notificacoes`).
 - As capturas de referência não entraram no repositório: mostram contas e agendas reais.
-- **Falta:** aprovação da r03; protótipos; schemas; destinos na navegação (00) e widget no Início (07).
+- **Falta:** protótipos; schemas; destinos na navegação (00) e widget no Início (07).
 - Faixa desta thread: 1240 a 1259 para DEC, DIV e PQ.

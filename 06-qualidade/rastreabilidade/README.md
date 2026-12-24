@@ -695,7 +695,7 @@ Proposta da rodada r09 do 07 (INI-01 e INI-02). O painel lê duas consultas agre
 
 ### 1.8 Tarefas e calendário (`RF-TAR-*`)
 
-Requisitos propostos em 2026-12-24, sem telas desenhadas. Contratos em [`catalogo-tarefas-e-calendario.md`](../../03-arquitetura/01-sistema/03-cqrs-e-eventos/catalogo-tarefas-e-calendario.md) (proposto, sem schemas).
+Requisitos aprovados em 2026-12-24, sem telas desenhadas. Contratos em [`catalogo-tarefas-e-calendario.md`](../../03-arquitetura/01-sistema/03-cqrs-e-eventos/catalogo-tarefas-e-calendario.md) (proposto, sem schemas).
 
 #### Quadro de tarefas (`quadro-de-tarefas`)
 

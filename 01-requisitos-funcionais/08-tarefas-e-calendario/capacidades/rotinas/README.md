@@ -1,6 +1,7 @@
 ---
 id: CAP-TAR-ROTINA
-status: proposto
+status: aprovado
+aprovado_em: 2026-12-24   # revisão holística (r03)
 deriva_de: [01-requisitos-funcionais/08-tarefas-e-calendario]
 afeta: [app-android, app-ios, web-app, servico-tarefas-e-calendario, api-agente]
 atualizado: 2026-12-24
@@ -20,9 +21,9 @@ Adultos criam. Todo membro da família tem as próprias rotinas; o dependente co
 
 | ID | Título | Origem | Status |
 |---|---|---|---|
-| RF-TAR-ROTINA-001 | Criar uma rotina | pedido de 2026-12-24 (referência: formulário de rotina) | proposto |
-| RF-TAR-ROTINA-002 | Rotina não feita passa em branco | pedido de 2026-12-24 (`DEC-1241`) | proposto |
-| RF-TAR-ROTINA-003 | A mesma rotina para vários membros | pedido de 2026-12-24 (referência: Atribuir) | proposto |
+| RF-TAR-ROTINA-001 | Criar uma rotina | pedido de 2026-12-24 (referência: formulário de rotina) | aprovado |
+| RF-TAR-ROTINA-002 | Rotina não feita passa em branco | pedido de 2026-12-24 (`DEC-1241`) | aprovado |
+| RF-TAR-ROTINA-003 | A mesma rotina para vários membros | pedido de 2026-12-24 (referência: Atribuir) | aprovado |
 
 ## Documentos
 

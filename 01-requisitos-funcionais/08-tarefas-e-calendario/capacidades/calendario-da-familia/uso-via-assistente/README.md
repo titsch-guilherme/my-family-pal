@@ -26,7 +26,7 @@ atualizado: 2026-12-24
 
 ## Permissões e limites
 
-- Eventos de agendas conectadas entram só nas consultas, com o detalhe escolhido por quem conectou: "Só ocupado" aparece como ocupado. No acesso por MCP eles ficam de fora até a validação com o Google [sugestão TAR-P-12].
+- Eventos de agendas conectadas entram só nas consultas, com o detalhe escolhido por quem conectou: "Só ocupado" aparece como ocupado. No acesso por MCP eles ficam de fora até a validação com o Google (decidido em 2026-12-24, TAR-P-12).
 - Quem não tem permissão não recebe a ferramenta; o serviço confere de novo a cada chamada (`RN-IA-LIMITES-004`).
 
 ## O que não é feito pelo assistente

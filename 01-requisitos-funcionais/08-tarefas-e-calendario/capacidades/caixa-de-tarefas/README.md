@@ -1,6 +1,7 @@
 ---
 id: CAP-TAR-MODELO
-status: proposto
+status: aprovado
+aprovado_em: 2026-12-24   # revisão holística (r03)
 deriva_de: [01-requisitos-funcionais/08-tarefas-e-calendario]
 afeta: [app-android, app-ios, web-app, servico-tarefas-e-calendario, api-agente]
 atualizado: 2026-12-24
@@ -20,9 +21,9 @@ Membro adulto.
 
 | ID | Título | Origem | Status |
 |---|---|---|---|
-| RF-TAR-MODELO-001 | Guardar uma tarefa na caixa de tarefas | pedido de 2026-12-24 (referência: guardar na caixa de tarefas) | proposto |
-| RF-TAR-MODELO-002 | Criar uma tarefa a partir da caixa | pedido de 2026-12-24 (referência: caixa de tarefas) | proposto |
-| RF-TAR-MODELO-003 | Mudar e excluir modelos | derivado de `RF-TAR-MODELO-001` | proposto |
+| RF-TAR-MODELO-001 | Guardar uma tarefa na caixa de tarefas | pedido de 2026-12-24 (referência: guardar na caixa de tarefas) | aprovado |
+| RF-TAR-MODELO-002 | Criar uma tarefa a partir da caixa | pedido de 2026-12-24 (referência: caixa de tarefas) | aprovado |
+| RF-TAR-MODELO-003 | Mudar e excluir modelos | derivado de `RF-TAR-MODELO-001` | aprovado |
 
 ## Documentos
 

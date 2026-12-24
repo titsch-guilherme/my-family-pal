@@ -1,9 +1,10 @@
 ---
 id: ADR-0087
-status: proposto
+status: aprovado
 deriva_de: [98-prompt/2026-12-24-001-tarefas-e-calendario.md, DEC-1241, DEC-1242, DEC-1244, 01-requisitos-funcionais/08-tarefas-e-calendario, ADR-0086]
 afeta: [servico-tarefas-e-calendario, app-android, app-ios, web-app, codigo/contratos]
 atualizado: 2026-12-24
+aprovado_em: 2026-12-24   # revisão holística (08-tarefas-e-calendario)
 ---
 
 # ADR-0087 — Repetição e ocorrências calculadas na leitura
@@ -31,7 +32,7 @@ atualizado: 2026-12-24
    - a tarefa é ligada a uma **data** (`YYYY-MM-DD`), sem hora nem fuso; marcações guardam o instante em UTC e a data a que valem;
    - o cliente envia a data pedida e a data de hoje dele. O serviço aceita "hoje" com até um dia de diferença da data UTC, o que cobre todos os fusos e barra relógio errado;
    - hora de tarefa, horário de evento e lembrete são instantes em **UTC**, convertidos pelo cliente. Dia inteiro é só data;
-   - numa repetição **com hora**, a regra guarda também o fuso do aparelho de quem criou, só para calcular as próximas vezes, senão a hora local andaria no horário de verão [sugestão TAR-P-19];
+   - numa repetição **com hora**, a regra guarda também o fuso do aparelho de quem criou, só para calcular as próximas vezes, senão a hora local andaria no horário de verão (decidido em 2026-12-24, TAR-P-19);
    - dois aparelhos em fusos diferentes podem ver dias diferentes ao mesmo tempo. É o esperado.
 9. **Só o serviço calcula.** Os apps mostram as ocorrências prontas. Assim não há quatro implementações da regra.
 10. **Provas:** a função tem testes por exemplos e por propriedades (nunca duas abertas por membro; rotina nunca pendente; a mesma entrada dá a mesma saída), com clientes em fusos e datas diferentes e com a mudança do horário de verão nas repetições com hora.
