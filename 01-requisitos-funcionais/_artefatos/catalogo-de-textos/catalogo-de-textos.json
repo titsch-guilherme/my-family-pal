@@ -945,7 +945,8 @@
         "ios:menu",
         "android:workouts",
         "web:tasks",
-        "web:calendar"
+        "web:calendar",
+        "ios:workouts"
       ]
     },
     "common.loading": {

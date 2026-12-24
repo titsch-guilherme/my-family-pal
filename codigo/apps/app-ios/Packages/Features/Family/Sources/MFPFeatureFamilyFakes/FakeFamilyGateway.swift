@@ -48,6 +48,12 @@ public actor FakeFamilyGateway: FamilyGateway {
     public var families: [String: Family]
     public var currentUserId: String
     public var recentSignIn = true
+    /// By member; who has none gets the app's own (RF-SAU-TREINO-019 C03).
+    public private(set) var trainingDefaults: [String: TrainingDefaults] = [:]
+    /// Reading or saving the training defaults fails, and only that (tests).
+    public var trainingDown = false
+    public func setTrainingDown(_ value: Bool) { trainingDown = value }
+    public func seedTrainingDefaults(_ memberId: String, _ defaults: TrainingDefaults) { trainingDefaults[memberId] = defaults }
     private let now: @Sendable () -> Date
     private var sequence = 0
 
@@ -387,5 +393,25 @@ public actor FakeFamilyGateway: FamilyGateway {
             if sole { dissolve(f) } else { remove(m, from: f) }
         }
         users[user.userId] = nil
+    }
+
+    public func getTrainingDefaults(_ familyId: String, memberId: String) async throws -> TrainingDefaults {
+        if trainingDown || networkDown { throw FamilyError(.network) }
+        let f = try family(familyId)
+        let me = try viewer(in: f)
+        _ = try memberOf(f, memberId)
+        if me.kind == .dependent && me.memberId != memberId { throw FamilyError(.forbidden, "not-allowed") }
+        return trainingDefaults[memberId] ?? TrainingDefaults(sets: 3, reps: 12, durationSeconds: 60, restSeconds: 90)
+    }
+
+    /// RN-SAU-TREINO-019: one's own, or a dependent's by a guardian; the dependent only reads.
+    public func setTrainingDefaults(_ familyId: String, memberId: String, _ defaults: TrainingDefaults) async throws {
+        if trainingDown || networkDown { throw FamilyError(.network) }
+        let f = try family(familyId)
+        let me = try viewer(in: f)
+        let target = try memberOf(f, memberId)
+        if me.kind == .dependent { throw FamilyError(.forbidden, "dependent-not-allowed") }
+        if me.memberId != memberId && target.kind != .dependent { throw FamilyError(.forbidden, "own-training-defaults-only") }
+        trainingDefaults[memberId] = defaults
     }
 }
