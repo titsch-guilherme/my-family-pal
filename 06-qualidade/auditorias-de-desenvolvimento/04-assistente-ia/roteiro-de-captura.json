@@ -1906,10 +1906,12 @@
    "tela": "Assistente",
    "estado": "foto-anexada",
    "rfs": [
-    "RF-IA-CONVERSA-014"
+    "RF-IA-CONVERSA-014",
+    "RF-IA-RECEITA-001"
    ],
    "criterios": [
-    "RF-IA-CONVERSA-014:C01"
+    "RF-IA-CONVERSA-014:C01",
+    "RF-IA-RECEITA-001:C09"
    ],
    "descricao": "Foto anexada, antes de enviar",
    "plataformas": [
@@ -1957,6 +1959,34 @@
     "passos": [{"esperar": "Ajustar"}, {"topo": true}, {"pausa": 200}]
    },
    "como_chegar": "Aba Assistente, com a conversa gravada `foto-prato` dos dados de exemplo (04-assistente-ia.json): Foto do prato vira proposta de registro"
+  },
+  {
+   "id": "assistente-foto-historico",
+   "tela": "Assistente",
+   "estado": "foto-ilegivel",
+   "rfs": [
+    "RF-IA-CONVERSA-014"
+   ],
+   "criterios": [
+    "RF-IA-CONVERSA-014:C10"
+   ],
+   "descricao": "Conversa com foto reaberta em outro aparelho: só a marca",
+   "plataformas": [
+    "web",
+    "and",
+    "ios"
+   ],
+   "web": {
+    "rota": "assistant?state=foto-historico",
+    "tamanhos": [
+     "compact",
+     "medium",
+     "expanded",
+     "large"
+    ]
+   },
+   "so_evidencia": ["web", "and", "ios"],
+   "como_chegar": "Aba Assistente, com a conversa `foto-ilegivel` aberta sem a foto no aparelho: a marca \"Foto enviada\" fica no lugar da miniatura"
   },
   {
    "id": "assistente-foto-embalagem",

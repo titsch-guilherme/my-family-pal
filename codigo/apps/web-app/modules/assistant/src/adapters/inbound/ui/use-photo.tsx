@@ -104,7 +104,7 @@ export function usePhoto({ onChange }: { readonly onChange: () => void }): Photo
       <>
         {input(camera, true)}
         {input(gallery, false)}
-        <Sheet open={choosing} title={t.assistant.photo.attach} onClose={() => setChoosing(false)} closeLabel={t.common.close}>
+        <Sheet open={choosing} title={t.assistant.photo.attach} onClose={() => setChoosing(false)} closeLabel={t.assistant.confirm.cancel}>
           <ul className="mfp-list">
             <li>
               <ListItem as="button" leading={<ListItemIcon><Glyph d={CAMERA} /></ListItemIcon>} title={t.assistant.photo.take} onClick={() => open(camera)} />

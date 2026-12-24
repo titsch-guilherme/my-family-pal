@@ -3811,7 +3811,7 @@
       "data": "2026-12-24",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "6e648cec959364a0",
+      "hash": "1c8a08bd802ad9ed",
       "historico": [
         {
           "rodada": "2026-12-12-r09",
@@ -4023,20 +4023,6 @@
           "hash": "1c8a08bd802ad9ed",
           "hash_anterior": "7d48879203f5a0bc",
           "feedback": "correção mecânica (DEC-054: vale o RF aprovado; só o destino dos textos mudou); DIV-504"
-        },
-        {
-          "rodada": "2026-12-24-r35",
-          "data": "2026-12-24",
-          "revisor": "Guilherme",
-          "decisao": "aprovado",
-          "classe": "mecanica",
-          "regra": "DEC-054: vale o RF aprovado; só o destino do texto mudou",
-          "divergencias": [
-            "DIV-1521"
-          ],
-          "hash": "6e648cec959364a0",
-          "hash_anterior": "1c8a08bd802ad9ed",
-          "feedback": "correção mecânica (DEC-054: vale o RF aprovado; só o destino do texto mudou); DIV-1521"
         }
       ]
     },
