@@ -3,7 +3,7 @@ id: ARQ-CATALOGO-ADMINISTRATIVO
 status: proposto
 deriva_de: [01-requisitos-funcionais/05-backoffice, 03-arquitetura/01-sistema/02-decisoes-adr/0060-identidade-dos-operadores-sso-passkey-e-mfa.md, 03-arquitetura/01-sistema/02-decisoes-adr/0061-api-de-gestao-contrato-unico-espelho-administrativo-e-lotes.md, 03-arquitetura/01-sistema/02-decisoes-adr/0062-servidor-mcp-do-backoffice.md]
 afeta: [web-admin-app, mcp-backoffice, servico-identidade-familia, servico-alimentacao, servico-saude, api-agente, codigo/contratos]
-atualizado: 2026-12-14
+atualizado: 2026-12-23
 ---
 
 # Catálogo administrativo (API de gestão do backoffice)
@@ -44,6 +44,7 @@ Schemas executáveis (JSON Schema 2020-12): `codigo/contratos/<serviço>/admin/{
 | 400 | `sensitive_param_in_url` | `term` ou `reason` na query string em vez do cabeçalho `X-Mfp-Admin-Params` |
 | 400 | `confirmation_required` | Command de duas etapas executado sem `confirmationId`, em qualquer canal |
 | 401 | `reauth_required` | Ação com passkey sem passkey nos últimos 5 minutos |
+| 403 | `operator_inactive` | Sessão válida de quem não é operador ativo (convite pendente ou conta desativada) |
 | 403 | `role_forbidden` | Papel do operador não permite a operação |
 | 403 | `sensitive_not_revealed` | Alteração de dado sensível sem revelação ativa |
 | 409 | `confirmation_mismatch` | `confirmationId` vencido, já usado ou de outros parâmetros |
@@ -212,9 +213,9 @@ Schemas: [`codigo/contratos/agent/admin/`](../../../codigo/contratos/agent/admin
 | `CMD-AdminRemoveFamilyAssistantCapException` | Admin da plataforma | `familyId` | — | duas etapas | `remove_family_assistant_cap_exception` | RF-BKO-USOIA-003 |
 | `CMD-AdminSetAssistantRequestLimits` | Admin da plataforma | `limits` | — | duas etapas + passkey | `set_assistant_request_limits` | RF-BKO-USOIA-004 |
 | `CMD-AdminSuspendAssistant` | Admin da plataforma | `scope`, `familyId`, `userId`, `until` | — | duas etapas + passkey | `suspend_assistant` | RF-BKO-USOIA-007 |
-| `CMD-AdminResumeAssistant` | Admin da plataforma | `scope`, `familyId`, `userId` | — | duas etapas | `resume_assistant` | RF-BKO-USOIA-007 |
+| `CMD-AdminResumeAssistant` | Admin da plataforma | `scope`, `familyId`, `userId` | — | duas etapas + passkey | `resume_assistant` | RF-BKO-USOIA-007 |
 | `CMD-AdminSetToolConfirmationOverride` | Admin da plataforma | `tool`, `level`, `until` | — | duas etapas + passkey | `set_tool_confirmation_override` | RF-BKO-USOIA-008 |
-| `CMD-AdminRemoveToolConfirmationOverride` | Admin da plataforma | `tool` | — | duas etapas | `remove_tool_confirmation_override` | RF-BKO-USOIA-008 |
+| `CMD-AdminRemoveToolConfirmationOverride` | Admin da plataforma | `tool` | — | duas etapas + passkey | `remove_tool_confirmation_override` | RF-BKO-USOIA-008 |
 
 #### Queries
 

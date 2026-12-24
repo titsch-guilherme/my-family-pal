@@ -2,7 +2,7 @@
 id: ESP-FILA-WEB-IA
 status: gerado
 afeta: [web-app]
-atualizado: 2026-12-23
+atualizado: 2026-12-24
 ---
 
 # Fila de `web-app` — 04-assistente-ia
@@ -23,11 +23,11 @@ Implemente antes das telas que os usam (podem ser feitos em paralelo entre si).
 | Banner | [Banner/web-app.md](../../00-design-system/Banner/web-app.md) | em implementação | pronta |
 | Button | [Button/web-app.md](../../00-design-system/Button/web-app.md) | em implementação | pronta |
 | Card | [Card/web-app.md](../../00-design-system/Card/web-app.md) | a atualizar | pronta |
-| ChatBubble | [ChatBubble/web-app.md](../../00-design-system/ChatBubble/web-app.md) | a fazer | pronta |
+| ChatBubble | [ChatBubble/web-app.md](../../00-design-system/ChatBubble/web-app.md) | implementada | pronta |
 | Checkbox | [Checkbox/web-app.md](../../00-design-system/Checkbox/web-app.md) | em implementação | pronta |
 | Chip | [Chip/web-app.md](../../00-design-system/Chip/web-app.md) | a fazer | pronta |
-| Composer | [Composer/web-app.md](../../00-design-system/Composer/web-app.md) | a fazer | pronta |
-| ConfirmCard | [ConfirmCard/web-app.md](../../00-design-system/ConfirmCard/web-app.md) | a fazer | pronta |
+| Composer | [Composer/web-app.md](../../00-design-system/Composer/web-app.md) | implementada | pronta |
+| ConfirmCard | [ConfirmCard/web-app.md](../../00-design-system/ConfirmCard/web-app.md) | implementada | pronta |
 | EmptyState | [EmptyState/web-app.md](../../00-design-system/EmptyState/web-app.md) | em implementação | pronta |
 | Field | [Field/web-app.md](../../00-design-system/Field/web-app.md) | em implementação | pronta |
 | IconButton | [IconButton/web-app.md](../../00-design-system/IconButton/web-app.md) | em implementação | pronta |
@@ -35,7 +35,7 @@ Implemente antes das telas que os usam (podem ser feitos em paralelo entre si).
 | NavigationRail | [NavigationRail/web-app.md](../../00-design-system/NavigationRail/web-app.md) | a atualizar | pronta |
 | ProposalCard | [ProposalCard/web-app.md](../../00-design-system/ProposalCard/web-app.md) | a fazer | pronta |
 | RestTimer | [RestTimer/web-app.md](../../00-design-system/RestTimer/web-app.md) | a fazer | pronta |
-| Snackbar | [Snackbar/web-app.md](../../00-design-system/Snackbar/web-app.md) | em implementação | pronta |
+| Snackbar | [Snackbar/web-app.md](../../00-design-system/Snackbar/web-app.md) | a atualizar | pronta |
 | StatGroup | [StatGroup/web-app.md](../../00-design-system/StatGroup/web-app.md) | a fazer | pronta |
 | StepProgress | [StepProgress/web-app.md](../../00-design-system/StepProgress/web-app.md) | a fazer | pronta |
 | TabBar | [TabBar/web-app.md](../../00-design-system/TabBar/web-app.md) | em implementação | pronta |

@@ -1,0 +1,185 @@
+---
+id: ESP-RF-BKO-VISAO-006-web-admin-app
+status: a fazer   # a fazer | em implementação | implementada | a atualizar | obsoleta
+prontidao: pronta   # gerado
+responsavel: 
+rf: RF-BKO-VISAO-006
+componente: web-admin-app
+deriva_de: [01-requisitos-funcionais/05-backoffice/capacidades/visao-do-usuario-e-da-familia/historias-de-usuario, 10-revisoes-de-requisitos/05-backoffice]
+afeta: [web-admin-app]
+base: 0c92ebbac6af97b6
+atualizado: 2026-12-23
+---
+
+# RF-BKO-VISAO-006 · web-admin-app — Linha do tempo da conta e da família
+
+<!-- gerado:inicio -->
+_Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numeradas são reescritas a cada geração; escreva só em "Notas de implementação"._
+
+**Requisito:** [RF-BKO-VISAO-006](../../../../01-requisitos-funcionais/05-backoffice/capacidades/visao-do-usuario-e-da-familia/historias-de-usuario/README.md#rf-bko-visao-006--linha-do-tempo-da-conta-e-da-família) · capacidade `visao-do-usuario-e-da-familia` · visão do RF: [README](README.md) · fila: [_por-componente/web-admin-app.md](../../_por-componente/web-admin-app.md)
+
+> Como operadora de suporte, quero ver o que aconteceu recentemente na família, para reconstruir o problema sem adivinhar.
+
+## 1. Pronta para implementar?
+
+| Verificação | Situação | Detalhe |
+|---|---|---|
+| RF aprovado na revisão (sem mudança depois) | ✅ | aprovado na rodada 2026-12-13-r01 (2026-12-13) |
+| Auditoria de prontidão do RF | ✅ | sem falhas |
+| Telas em `3-aprovado` | ✅ | FichaUsuario |
+| Componentes do design system em `3-aprovado` | ✅ | 11 componentes |
+| Fluxos em `3-aprovado` | ✅ | 01-atender-suporte |
+| Schemas dos contratos em `codigo/contratos` | ✅ | 1 publicados |
+
+**Pronta.**
+
+## 2. Onde implementar
+
+- **Módulo:** módulo `visao-do-usuario-e-da-familia` em `codigo/apps/web-admin-app/src/modules/visao-do-usuario-e-da-familia/` (a criar pela receita de 09-modulos-e-camadas §6).
+- **Camadas:** `{domain,application,adapters/outbound,adapters/inbound,di}`. `domain` com entidades e portas; `application` com um caso de uso por intenção; `adapters/outbound` com o cliente HTTP do contrato e um fake; `adapters/inbound` com estado de tela (UDF) e a tela; `di` com a composição.
+- **Regras de arquitetura:** [09-modulos-e-camadas §3.3](../../../../03-arquitetura/01-sistema/09-modulos-e-camadas/README.md#33-regras-obrigatórias-e-verificáveis) (R1 a R7). Navegação para outro domínio só por `core:navigation`.
+- **Arquitetura do componente:** [03-arquitetura/02-por-componente/web-admin-app](../../../../03-arquitetura/02-por-componente/web-admin-app/README.md) · ficha [04-componentes/web-admin-app](../../../../04-componentes/web-admin-app/README.md).
+
+## 3. Contratos
+
+| Contrato | Papel neste componente | Schema | Catálogo |
+|---|---|---|---|
+| `QRY-AdminGetFamilyTimeline` | consulta (`GET`); respeita a consistência eventual | [AdminGetFamilyTimeline.v1.json](../../../../codigo/contratos/family/admin/queries/AdminGetFamilyTimeline.v1.json) | [catálogo](../../../../03-arquitetura/01-sistema/03-cqrs-e-eventos/catalogo-administrativo.md) |
+
+Implemente contra o **fake** do contrato (`adapters/outbound`) para não depender do serviço; a integração real entra no teste E2E do RF depois que o serviço estiver em `implementada`. Tipos e paths vêm de `@mfp/contracts`.
+
+## 4. Interface: telas, design system e fluxos
+
+| Tela | Estados (`?state=`) | Tamanhos (`?size=`) | Protótipo | Etapa |
+|---|---|---|---|---|
+| [FichaUsuario](../../../../05-design/telas/3-aprovado/backoffice/FichaUsuario/README.md) | `ficha`, `confirmarBloqueio`, `bloqueado`, `confirmarDesbloqueio`, `encerrarSessoes`, `sessoesEncerradas`, `exportar`, `excluir`, `linhaDoTempo`, `mcpNaoLiberado`, `liberarMcp`, `mcpLiberado`, `retirarMcp`, `mcpRetirado`, `mcpDependente`, `mcpSuporte` | compact, medium, expanded, large | [FichaUsuario.dc.html](../../../../05-design/telas/3-aprovado/backoffice/FichaUsuario/FichaUsuario.dc.html) | 3-aprovado |
+
+**Estrutura por tamanho** (medida no protótipo aprovado, no estado mais comum de cada tamanho; "Protótipo que vale" vem do `design_por_tamanho` do roteiro de captura. Abra o protótipo com `?size=` para ver o desenho):
+
+| Tela | Tamanho | Navegação | Painéis | Grade de cartões | ActionDock | Protótipo que vale |
+|---|---|---|---|---|---|---|
+| FichaUsuario | compact | NavigationRail | 1 | — | — | o próprio |
+| FichaUsuario | medium | NavigationRail | 1 | 2 colunas | — | o próprio |
+| FichaUsuario | expanded | NavigationRail | 1 | 2 colunas | — | o próprio |
+| FichaUsuario | large | rail expandido (gaveta) (3 estado(s) diferem) | 2 (lado a lado) | 2 colunas | — | o próprio |
+
+**Componentes do design system** (implemente ou reutilize antes da tela; cada um tem a própria spec):
+
+| Componente | Spec na plataforma | Etapa do design |
+|---|---|---|
+| Avatar | [Avatar/web-app.md](../../../00-design-system/Avatar/web-app.md) | 3-aprovado |
+| Badge | [Badge/web-app.md](../../../00-design-system/Badge/web-app.md) | 3-aprovado |
+| Banner | [Banner/web-app.md](../../../00-design-system/Banner/web-app.md) | 3-aprovado |
+| Button | [Button/web-app.md](../../../00-design-system/Button/web-app.md) | 3-aprovado |
+| Card | [Card/web-app.md](../../../00-design-system/Card/web-app.md) | 3-aprovado |
+| DataTable | [DataTable/web-app.md](../../../00-design-system/DataTable/web-app.md) | 3-aprovado |
+| Field | [Field/web-app.md](../../../00-design-system/Field/web-app.md) | 3-aprovado |
+| InlineConfirm | [InlineConfirm/web-app.md](../../../00-design-system/InlineConfirm/web-app.md) | 3-aprovado |
+| NavigationRail | [NavigationRail/web-app.md](../../../00-design-system/NavigationRail/web-app.md) | 3-aprovado |
+| SegmentedControl | [SegmentedControl/web-app.md](../../../00-design-system/SegmentedControl/web-app.md) | 3-aprovado |
+| Snackbar | [Snackbar/web-app.md](../../../00-design-system/Snackbar/web-app.md) | 3-aprovado |
+
+**Mapa da tela para React (@mfp/ui, backoffice)** (gerado do protótipo aprovado; medidas dos componentes na spec de cada um em `00-design-system`; px; as classes mfp-* de @mfp/ui já trazem as medidas):
+
+| Tela | Bloco do protótipo | Variantes usadas | No código | Existe |
+|---|---|---|---|---|
+| FichaUsuario | `mfp-avatar` | `lg`, `tone-` | `Avatar` | ✓ |
+| FichaUsuario | `mfp-badge` | `danger`, `success`, `warning` | `Badge` | ✓ |
+| FichaUsuario | `mfp-banner` | `danger`, `warning` | `Banner` | ✓ |
+| FichaUsuario | `mfp-button` | `danger`, `outline`, `primary`, `sm`, `text` | `Button` | ✓ |
+| FichaUsuario | `mfp-card` | — | `Card` | ✓ |
+| FichaUsuario | `mfp-data-table` | `compact` | `DataTable` | falta |
+| FichaUsuario | `mfp-field` | — | `Field` | ✓ |
+| FichaUsuario | `mfp-inline-confirm` | `danger`, `end` | `InlineConfirm` | falta |
+| FichaUsuario | `mfp-nav-rail` | `expanded` | `NavigationRail` | ✓ |
+| FichaUsuario | `mfp-segmented` | — | `Segmented` | falta |
+| FichaUsuario | `mfp-snackbar` | — | `Snackbar` | ✓ |
+| FichaUsuario | `mfp-tabs` | — | `Tabs` | falta |
+| FichaUsuario | `mfp-top-bar` | — | `TopBar` | ✓ |
+
+Variante no código: prop `variant`/`size` (mesmos nomes das classes `mfp-<bloco>--<variante>`). Bloco que "falta" é implementado (ou estendido) no design system da plataforma antes da tela.
+
+**Fluxos:** [01-atender-suporte](../../../../05-design/fluxos/3-aprovado/backoffice/01-atender-suporte/README.md).
+
+**Decisões do responsável que valem aqui** ([registro de decisões](../../../../08-governanca/atas-e-decisoes/decisoes-de-implementacao.md); leia a linha inteira antes de implementar):
+
+- **DEC-182** (2026-12-14): Os pontos 1 a 3 do catálogo administrativo do backoffice (um arquivo com uma seção por serviço; funções próprias para operadores, clientes conectados e trilha em `/api/backoffice/v1`; espelho gerado do contrato público) ficam aprovados como decisão de arquitetura. Como o ADR-0061 está aprovado e não se edita, eles v…
+- **DEC-243** (2026-12-13): No web, o que é só local mora num arquivo `*.local.ts(x)` com um gêmeo `*.release.ts(x)` (que exporta `undefined` ou o vazio). O build de produção troca um pelo outro (`NormalModuleReplacementPlugin` no webpack do web-app; plugin `releaseTwins` em `codigo/apps/scripts/vite-release.ts` na landing e no backoffice), e… _(vigente (aprovada pelo responsável em 2026-12-13 com o ADR-0067: "Aprovado" no chat do projeto, rodada 2026-12-13-revisao-adr-0067))_
+- **DEC-245** (2026-12-13): Módulos web sem serviço recebem em dev e prod um adaptador vazio ou indisponível, nunca o simulado: no web-app, `home`, `foods`, `recipes`, `menu` e `assistant` listam vazio; no backoffice, catálogo e monitoramento do assistente mostram o estado de erro, e o diretório de usuários e famílias fica sem dados até o serv… _(vigente (aprovada pelo responsável em 2026-12-13, cartão de decisão no chat do projeto: "Vazios em dev"))_
+- **DEC-437** (2026-12-14): **Contratos administrativos do 05: dado pessoal fora da URL, promover só promove, motivo condicional e papéis sem repetição (code review cr01, BKO-007, -009, -011, -012).** (1) BKO-007: o `term` das buscas e o `reason` das queries vão no cabeçalho `X-Mfp-Admin-Params` (JSON em base64url, mesmas regras de `params`),… _(vigente; rodada 05 r04 aprovada pelo Guilherme em 2026-12-14 13:39 UTC ("Pode aprovar de 1 a 4"))_
+- **DEC-500** (2026-12-14): (Faixa DEC-500 a DEC-509 para os controles de plataforma do assistente.) **As ideias do post da Netflix sobre isolar, observar e controlar agentes entram nos requisitos e na arquitetura do assistente como proposta.** Pedido do responsável na thread: "vamos ajustar as ADRs RF e RNF com essas sugestões". Entram: (1) o… _(vigente (ADR-0072, RF-IA-CONVERSA-018 e RF-BKO-USOIA-007 e -008 aprovados em 2026-12-14 nas rodadas 04 r07 e 05 r05; os RNF novos seguem `proposto`))_
+- **DEC-940** (2026-12-22): **Haverá um serviço de MCP também para membros, com acesso liberado membro a membro pelo operador, no backoffice.** (Faixa DEC-940 a DEC-949 do MCP para membros.) O acesso nasce desligado para todos, e o administrador da família não consegue ligar. Muda a decisão de ter MCP só para o backoffice
+- **DEC-944** (2026-12-22): **Onde o MCP para membros aparece.** Para o membro liberado, a entrada "Conectar outra IA" fica em Conversas, abaixo de "Ações do assistente". Para a equipe, liberar e retirar ficam num cartão da ficha do usuário, e a lista de liberados é uma aba em "Uso do assistente", que Suporte e Leitura também consultam
+
+**Sempre:** textos em recurso traduzível en-US e pt-BR ([internacionalização](../../../../05-design/design-system/internacionalizacao.md)), quatro tamanhos de tela com ActionDock na ação primária ([adaptatividade](../../../../05-design/design-system/adaptatividade.md)), temas claro e escuro, tokens de [plataformas.md](../../../../05-design/design-system/plataformas.md).
+
+## 5. Regras de negócio
+
+| Regra | Texto |
+|---|---|
+| `RN-BKO-VISAO-006` | **Linha do tempo:** eventos de domínio da família e da conta (dos três serviços) e ações de operadores, do mais recente para o mais antigo, com filtros por tipo (conta e acesso, família, alimentação, saúde, equipe). Mostra o fato e quem fez, nunca o valor de um dado sensível. Guarda os últimos 12 meses. |
+
+Fonte: [regras de negócio da capacidade](../../../../01-requisitos-funcionais/05-backoffice/capacidades/visao-do-usuario-e-da-familia/regras-de-negocio/README.md).
+
+## 6. Qualidade exigida
+
+- **RNF:** [RNF-PRIV-013](../../../../02-requisitos-nao-funcionais/01-sistema/privacidade-e-conformidade/README.md), [RNF-ADMIN-PRIV-001](../../../../02-requisitos-nao-funcionais/02-por-componente/web-admin-app/README.md), [RNF-ADMIN-API-001](../../../../02-requisitos-nao-funcionais/02-por-componente/web-admin-app/README.md) (mais os transversais da matriz: RNF-SEG-008, RNF-OBS-001, RNF-OBS-003, RNF-USAB-001, RNF-USAB-003, RNF-COMPAT-004).
+- **ADRs:** [ADR-0061](../../../../03-arquitetura/01-sistema/02-decisoes-adr/0061-api-de-gestao-contrato-unico-espelho-administrativo-e-lotes.md) (aprovado).
+
+## 7. Critérios de aceite → testes
+
+| Critério | Sugestão | Camada (casos de teste do RF) | Teste esperado |
+|---|---|---|---|
+| C01 Eventos da família | cobre | Mockado, Screenshot, E2E | `codigo/apps/web-admin-app/tests/rf-bko-visao-006.test.tsx` |
+| C02 Ações da equipe | provável N/A | Mockado, E2E | `codigo/apps/web-admin-app/tests/rf-bko-visao-006.test.tsx` |
+| C03 Filtro | cobre | Mockado, Screenshot, E2E | `codigo/apps/web-admin-app/tests/rf-bko-visao-006.test.tsx` |
+| C04 Sem conteúdo sensível | cobre | Mockado, Screenshot, E2E | `codigo/apps/web-admin-app/tests/rf-bko-visao-006.test.tsx` |
+
+"Sugestão" é um palpite pelo texto do cenário: confirme. O que este componente não cobrir vira `N/A — motivo` na linha dele no registro. Cada teste se chama `[RF-BKO-VISAO-006] <título do cenário>`, para `grep -r RF-BKO-VISAO-006 codigo/` achar todos.
+
+- **Níveis:** unidade e componente (Vitest + Testing Library) em `tests/`. Onde roda: CI ci-web-admin-app ([estratégia de testes](../../../../06-qualidade/estrategia-de-testes/README.md)).
+- **Camadas:** a coluna Camada vem da tabela **Casos de teste** do RF, aprovada na revisão. Cada caso precisa de um teste nessa camada (no registro, a coluna `Nível` começa pelo nome da camada), e a auditoria de desenvolvimento confere.
+- **Verificar antes do PR:** `pnpm --filter @mfp/web-admin-app run "/^(typecheck|test|lint|build)$/"` (em `codigo/`) ([comandos de verificação](../../../../07-devops/README.md#comandos-de-verificação-o-mesmo-que-o-ci-roda)).
+- **Registro de validação:** `06-qualidade/validacoes/05-backoffice/visao-do-usuario-e-da-familia/RF-BKO-VISAO-006.md` (ainda não criado). Se não existir, o primeiro PR de código do RF cria com todos os componentes: `python3 -I 06-qualidade/validacoes/_ferramentas/validacao.py novo RF-BKO-VISAO-006 --componentes id-fam,ali,sau,admin`. Cada componente preenche as próprias linhas (`Componente` = `admin`), acrescenta a execução e, no fim, `revalidar` e `indice 05-backoffice --matriz` (`/validar-requisito`).
+- **Definition of Done:** [template de PR do componente](../../../../.github/PULL_REQUEST_TEMPLATE/web-admin-app.md); marque esta spec como `implementada` com `especificacao.py status`.
+
+## 8. Base desta spec
+
+Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validações). Se mudar, a spec fica desatualizada.
+
+| Tipo | Artefato | Hash |
+|---|---|---|
+| RF | `RF-BKO-VISAO-006` | `28c1f127053e7ead` |
+| Cenário | `Ações da equipe` | `15a3eb8972138797` |
+| Cenário | `Eventos da família` | `8feb76e08e77a908` |
+| Cenário | `Filtro` | `472e49dc195f8397` |
+| Cenário | `Sem conteúdo sensível` | `5bb4f8c7ee6571e4` |
+| RN | `RN-BKO-VISAO-006` | `c40daf7a78f7f754` |
+| Contrato | `codigo/contratos/family/admin/queries/AdminGetFamilyTimeline.v1.json` | `a709b42f73053521` |
+| Tela | `backoffice/FichaUsuario` | `3391510ecc24e5e6` |
+| Componente | `Avatar` | `6401c9f0d21fa338` |
+| Componente | `Badge` | `ee6d5a9ea892e214` |
+| Componente | `Banner` | `ccded58ba9b878c6` |
+| Componente | `Button` | `14619664fcc3d575` |
+| Componente | `Card` | `45548f5420e11dbb` |
+| Componente | `DataTable` | `37cd167958beaa19` |
+| Componente | `Field` | `d52ff7b13a7cc200` |
+| Componente | `InlineConfirm` | `77a0f4211b0b008b` |
+| Componente | `NavigationRail` | `6018bfc482d1154d` |
+| Componente | `SegmentedControl` | `7abe6fd2d73d2460` |
+| Componente | `Snackbar` | `40edabe787a2d1cc` |
+| Fluxo | `backoffice/01-atender-suporte` | `03634ee6ec36aab4` |
+<!-- gerado:fim -->
+
+## Notas de implementação
+
+<!-- manual:inicio -->
+Escreva aqui decisões locais, desvios, links de PR e o que o próximo implementador precisa saber. Esta seção não é reescrita.
+<!-- manual:fim -->
+
+## Histórico
+
+| Data | Evento | Detalhe |
+|---|---|---|
+| 2026-12-23 | criada | gerada a partir do RF aprovado |
+| 2026-12-23 | base alterada | Tela `backoffice/FichaUsuario` (34996b39→3391510e) |

@@ -2,7 +2,7 @@
 id: ESP-FILA-IOS-SAU
 status: gerado
 afeta: [app-ios]
-atualizado: 2026-12-23
+atualizado: 2026-12-24
 ---
 
 # Fila de `app-ios` — 03-saude-e-exercicios
@@ -38,7 +38,7 @@ Implemente antes das telas que os usam (podem ser feitos em paralelo entre si).
 | SessionBar | [SessionBar/app-ios.md](../../00-design-system/SessionBar/app-ios.md) | a fazer | pronta |
 | SetRow | [SetRow/app-ios.md](../../00-design-system/SetRow/app-ios.md) | a fazer | pronta |
 | Sheet | [Sheet/app-ios.md](../../00-design-system/Sheet/app-ios.md) | a atualizar | pronta |
-| Snackbar | [Snackbar/app-ios.md](../../00-design-system/Snackbar/app-ios.md) | em implementação | pronta |
+| Snackbar | [Snackbar/app-ios.md](../../00-design-system/Snackbar/app-ios.md) | a atualizar | pronta |
 | StatGroup | [StatGroup/app-ios.md](../../00-design-system/StatGroup/app-ios.md) | a fazer | pronta |
 | StepProgress | [StepProgress/app-ios.md](../../00-design-system/StepProgress/app-ios.md) | a fazer | pronta |
 | TabBar | [TabBar/app-ios.md](../../00-design-system/TabBar/app-ios.md) | em implementação | pronta |

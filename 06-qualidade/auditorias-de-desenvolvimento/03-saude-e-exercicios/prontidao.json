@@ -1,19 +1,20 @@
 {
   "modulo": "03-saude-e-exercicios",
-  "sha": "9bf505042",
-  "data": "2026-12-23T21:00:07",
+  "sha": "64086d8cf",
+  "data": "2026-12-23T21:23:03",
   "pronto": false,
-  "bloqueios": 15,
+  "bloqueios": 16,
   "secoes": [
     {
       "chave": "requisitos",
       "titulo": "Requisitos aprovados e sem mudança depois",
       "bloqueios": [
-        "4 RF(s) não prontos: RF-SAU-EXERCICIO-007, RF-SAU-EXECUCAO-013, RF-SAU-EXECUCAO-015, RF-SAU-PROGRESSO-009",
-        "5 tela(s) ou fluxo(s) aprovados antes de uma mudança do RF (/sincronizar-prototipo), ex.: saude-e-exercicios/ResumoTreino × RF-SAU-TREINO-007; saude-e-exercicios/01-montar-plano × RF-SAU-EXERCICIO-001; saude-e-exercicios/01-montar-plano × RF-SAU-EXERCICIO-003"
+        "5 RF(s) não prontos: RF-SAU-EXERCICIO-007, RF-SAU-TREINO-019, RF-SAU-EXECUCAO-013, RF-SAU-EXECUCAO-015, RF-SAU-PROGRESSO-009",
+        "5 tela(s) ou fluxo(s) aprovados antes de uma mudança do RF (/sincronizar-prototipo), ex.: saude-e-exercicios/ResumoTreino × RF-SAU-TREINO-007; saude-e-exercicios/01-montar-plano × RF-SAU-EXERCICIO-001; saude-e-exercicios/01-montar-plano × RF-SAU-EXERCICIO-003",
+        "1 item(ns) aprovados e alterados depois (nova rodada, ou `recarimbar` se a correção foi mecânica): CAP-SAU-TREINO"
       ],
       "avisos": [],
-      "resumo": "52 de 56 RFs prontos"
+      "resumo": "51 de 56 RFs prontos"
     },
     {
       "chave": "prototipo",
@@ -65,6 +66,7 @@
       "avisos": [
         "RF-SAU-TREINO-008: cita regras ou requisitos de IDF (telas: TreinosPlano); se a tela só fecha com esse módulo, registre um adiamento",
         "RF-SAU-EXECUCAO-010: cita regras ou requisitos de IDF (telas: ExecucaoTreino); se a tela só fecha com esse módulo, registre um adiamento",
+        "RF-SAU-EXECUCAO-013: cita regras ou requisitos de IDF (telas: BibliotecaExercicios, ExecucaoTreino, ResumoTreino, TreinosPlano); se a tela só fecha com esse módulo, registre um adiamento",
         "RF-SAU-OBJETIVO-007: cita regras ou requisitos de IDF (telas: Objetivos, Progresso); se a tela só fecha com esse módulo, registre um adiamento",
         "RF-SAU-PROGRESSO-006: cita regras ou requisitos de IDF (telas: Progresso); se a tela só fecha com esse módulo, registre um adiamento",
         "RF-SAU-PROGRESSO-009: cita regras ou requisitos de IDF (telas: AvaliacaoCorporal, Objetivos, Progresso); se a tela só fecha com esse módulo, registre um adiamento"

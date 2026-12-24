@@ -68,6 +68,45 @@ describe('RF-IDF-FAMILIA-001 Criar a primeira família', () => {
     expect(await screen.findByText('Conta')).toBeTruthy();
   });
 
+  // E2E journey 01 against dev (DIV-1182): signing out and in again opened the form without the person's name, with the
+  // field empty and the button off.
+  it.each([
+    ['o serviço falha', () => new HttpError({ kind: 'http', status: 500, correlationId: 'test' })],
+    ['a conexão cai', () => new HttpError({ kind: 'network', correlationId: 'test' })],
+  ])('[RF-IDF-FAMILIA-001] se a leitura da conta falha (%s), mostra o aviso com "Tentar de novo" em vez do formulário vazio', async (_, failure) => {
+    const state = createFakeState(() => NOW);
+    const real = createFakeFamilyGateway(state);
+    let down = true;
+    await renderFamily('/family/create', {
+      as: 'u-casey',
+      state,
+      gateway: { getMyContext: async () => (down ? Promise.reject(failure()) : real.getMyContext()) },
+    });
+    expect((await screen.findByRole('alert')).textContent).toContain('Não foi possível concluir. Verifique a conexão e tente de novo.');
+    expect(screen.queryByLabelText('Nome da família')).toBeNull();
+    down = false;
+    fireEvent.click(await button('Tentar de novo'));
+    await waitFor(() => expect((screen.getByLabelText('Nome da família') as HTMLInputElement).value).toBe('Família de Casey'));
+    expect(((await button('Criar família')) as HTMLButtonElement).disabled).toBe(false);
+  });
+
+  it('[RF-IDF-FAMILIA-001] se uma nova leitura falha com o formulário aberto, o que foi digitado continua na tela', async () => {
+    const state = createFakeState(() => NOW);
+    const real = createFakeFamilyGateway(state);
+    let down = false;
+    const { queryClient } = await renderFamily('/family/create', {
+      as: 'u-casey',
+      state,
+      gateway: { getMyContext: async () => (down ? Promise.reject(new HttpError({ kind: 'network', correlationId: 'test' })) : real.getMyContext()) },
+    });
+    await waitFor(() => expect((screen.getByLabelText('Nome da família') as HTMLInputElement).value).toBe('Família de Casey'));
+    fireEvent.change(screen.getByLabelText('Nome da família'), { target: { value: 'Casa da Casey' } });
+    down = true;
+    await queryClient.refetchQueries({ queryKey: ['family', 'context'] });
+    await waitFor(() => expect(queryClient.getQueryState(['family', 'context'])?.status).toBe('error'));
+    expect((screen.getByLabelText('Nome da família') as HTMLInputElement).value).toBe('Casa da Casey');
+  });
+
   it('[RF-IDF-FAMILIA-001] nome vazio desabilita "Criar família"', async () => {
     await renderFamily('/family/create', { as: 'u-casey' });
     fireEvent.change(await screen.findByLabelText('Nome da família'), { target: { value: '   ' } });

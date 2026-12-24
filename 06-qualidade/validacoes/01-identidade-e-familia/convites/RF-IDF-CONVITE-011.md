@@ -65,6 +65,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E7 | 2026-12-16 | `98d21922d` | Local macOS: Vitest (web-app, landing-page), Gradle JVM e Roborazzi (Android), swift test e snapshots (iOS) | passou | PR do convite relido (branch `claude/project-thread-n2oaao`, DEC-473); web-app family 155, landing-page 176, Android 1756, iOS Family 168 e snapshots 115; nenhum falhou. Jornada 03 do Maestro no emulador Android contra dev com este código: passou (2026-12-16). No iOS o app de dev não recebe o link do convite (PQ-182): sem E2E do aceite no app |
 | E8 | 2026-12-17 | `f9d5452ae` | Local macOS: Vitest, swift test e JVM (Gradle) | passou | PR titsch-guilherme/my-family-pal#256; suítes inteiras de and, ios, land, web, depois da mudança do Sheet e do ActionDock |
 | E9 | 2026-12-23 | `228b1136b` | Nuvem (Linux), Vitest | passou (web, land) | branch `claude/project-thread-u1c1oo`; DIV-183 e PQ-191: web-app family 184, landing-page 177; capturas do convite refeitas. Android e iOS não reexecutados (DIV-540) |
+| E10 | 2026-12-23 | `2ade6a272` | dev, Playwright (Chromium), jornada `06-landing-page/01-visitar-a-landing` | passou (land, web) | branch `claude/project-thread-u1c1oo`; C01: link curto e inexistente mostra o convite indisponível em `/invite/` e em `/app/invite/`, sem consultar o convite (DIV-183) |
 
 ## 3. RNF verificados junto
 

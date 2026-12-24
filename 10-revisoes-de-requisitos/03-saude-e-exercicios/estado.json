@@ -1,6 +1,6 @@
 {
   "modulo": "03-saude-e-exercicios",
-  "atualizado": "2026-12-23T21:04:52",
+  "atualizado": "2026-12-24T01:12:43",
   "itens": {
     "MOD:03-saude-e-exercicios": {
       "tipo": "MOD",
@@ -3697,7 +3697,7 @@
       "data": "2026-12-23",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "18eb75daa2468c15",
+      "hash": "a62b8d30ece93bf5",
       "historico": [
         {
           "rodada": "2026-12-12-r09",
@@ -3831,6 +3831,20 @@
           "hash": "18eb75daa2468c15",
           "hash_anterior": "ab27610d2cc9cea0",
           "feedback": "correção mecânica (DEC-054: dois textos já aprovados ganharam o destino iOS no PR 384; nenhum texto mudou); DIV-340, DIV-341"
+        },
+        {
+          "rodada": "2026-12-23-r34",
+          "data": "2026-12-24",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: o merge junta textos já aprovados, os da r34 do 03 e os da main",
+          "divergencias": [
+            "DIV-1151"
+          ],
+          "hash": "a62b8d30ece93bf5",
+          "hash_anterior": "18eb75daa2468c15",
+          "feedback": "correção mecânica (DEC-054: o merge junta textos já aprovados, os da r34 do 03 e os da main); DIV-1151"
         }
       ]
     },
@@ -6163,6 +6177,27 @@
       "percentual": 92.9,
       "bloqueios": 4,
       "arquivo": "2026-12-23-auditoria.html",
+      "aprovados": {
+        "MOD": 1,
+        "PQ": 8,
+        "RF": 56,
+        "CAP": 5,
+        "ART": 4,
+        "CT": 56,
+        "TELA": 7,
+        "FLUXO": 2,
+        "COMP": 26,
+        "ADR": 12
+      }
+    },
+    {
+      "data": "2026-12-24",
+      "gerado_em": "2026-12-24T01:12:43",
+      "total_rf": 56,
+      "prontos": 52,
+      "percentual": 92.9,
+      "bloqueios": 4,
+      "arquivo": "2026-12-24-auditoria.html",
       "aprovados": {
         "MOD": 1,
         "PQ": 8,

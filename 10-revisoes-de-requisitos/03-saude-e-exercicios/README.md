@@ -3,7 +3,7 @@ id: REV-SAU
 status: ativo
 deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios, 10-revisoes-de-requisitos/README.md]
 afeta: [01-requisitos-funcionais/03-saude-e-exercicios, 05-design, 03-arquitetura/01-sistema/02-decisoes-adr]
-atualizado: 2026-12-23
+atualizado: 2026-12-24
 ---
 
 # Revisões — 03-saude-e-exercicios (`03-saude-e-exercicios`)
@@ -16,9 +16,9 @@ Registro das auditorias de prontidão e das rodadas de revisão holística do m�
 
 <!-- gerado:inicio -->
 
-_Seção gerada por `revisao_requisitos.py` em 2026-12-23T21:04:52. Não edite à mão._
+_Seção gerada por `revisao_requisitos.py` em 2026-12-24T01:12:43. Não edite à mão._
 
-## Prontidão atual (2026-12-23)
+## Prontidão atual (2026-12-24)
 
 **52 de 56 RFs prontos para desenvolvimento (92.9%)**; 4 artefatos bloqueando.
 
@@ -42,6 +42,7 @@ Principais bloqueios:
 
 | Data | RFs prontos | % | Bloqueios | Relatório |
 |---|---|---|---|---|
+| 2026-12-24 | 52 / 56 | 92.9% | 4 | [2026-12-24-auditoria.html](auditorias/2026-12-24-auditoria.html) |
 | 2026-12-23 | 52 / 56 | 92.9% | 4 | [2026-12-23-auditoria.html](auditorias/2026-12-23-auditoria.html) |
 | 2026-12-20 | 51 / 56 | 91.1% | 7 | [2026-12-20-auditoria.html](auditorias/2026-12-20-auditoria.html) |
 | 2026-12-19 | 11 / 56 | 19.6% | 13 | [2026-12-19-auditoria.html](auditorias/2026-12-19-auditoria.html) |

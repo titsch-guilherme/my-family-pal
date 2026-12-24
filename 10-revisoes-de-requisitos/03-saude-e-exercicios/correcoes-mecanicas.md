@@ -3,7 +3,7 @@ id: REV-SAU-CORRECOES-MECANICAS
 status: registro
 deriva_de: [08-governanca/backlog/divergencias.md, 08-governanca/atas-e-decisoes/decisoes-de-implementacao.md]
 afeta: [10-revisoes-de-requisitos/03-saude-e-exercicios/estado.json]
-atualizado: 2026-12-23
+atualizado: 2026-12-24
 ---
 
 # Correções mecânicas — 03-saude-e-exercicios
@@ -36,3 +36,4 @@ Itens aprovados que mudaram só para obedecer a algo já aprovado, sem escolha n
 | 2026-12-23 | Pergunta em aberto SAU-P-30 | DIV-1150 | DEC-054: a linha passou a registrar a decisão já aprovada na rodada (DEC-1150 e DEC-1151) | sugestão trocada pela decisão da r34 | `72f58702` → `3503d516` |
 | 2026-12-23 | Pergunta em aberto SAU-P-31 | DIV-1150 | DEC-054: a linha passou a registrar a decisão já aprovada na rodada (DEC-1150 e DEC-1151) | sugestão trocada pela decisão da r34 | `b58a04c0` → `88d752d4` |
 | 2026-12-23 | Artefato ART-TEXTOS | DIV-340, DIV-341 | DEC-054: dois textos já aprovados ganharam o destino iOS no PR 384; nenhum texto mudou | merge da main (PR 384): destino ios:workouts em session.suggestKeepNewLoadWhy e session.setRemoved | `ab27610d` → `18eb75da` |
+| 2026-12-24 | Artefato ART-TEXTOS | DIV-1151 | DEC-054: o merge junta textos já aprovados, os da r34 do 03 e os da main | merge da main no PR 443: os 14 textos dos padrões de série somados aos da main; nenhum texto novo | `18eb75da` → `a62b8d30` |

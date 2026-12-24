@@ -55,6 +55,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E1 | 2026-12-08 | `e2b9264` | Local macOS, Node 26, `pnpm --filter @mfp/landing-page test` (+ `@mfp/web-consent`) | passou (landing-page) | branch `claude/project-thread-c521po`; ainda sem CI nem PR |
 | E2 | 2026-12-23 | `228b1136b` | Nuvem (Linux), Vitest | passou (landing-page, infra) | branch `claude/project-thread-u1c1oo`; DIV-175: landing-page 177 testes e `codigo/infra/test/web-origins.test.ts` (regra `404-200` do Amplify); a resposta 404 em dev ainda não foi conferida |
 | E3 | 2026-12-23 | `a5688859f` | Nuvem (Linux), Vitest e Playwright (Chromium) | passou (landing-page) | branch `claude/project-thread-u1c1oo`; o protótipo só mudou a posição do aviso de cookies (DEC-1040); capturas refeitas, 100% do protótipo |
+| E4 | 2026-12-23 | `2ade6a272` | dev, Playwright (Chromium), jornada `06-landing-page/01-visitar-a-landing` | passou (landing-page) | branch `claude/project-thread-u1c1oo`; C01 a C03: código 404 no próprio endereço, em pt-BR (DIV-175) |
 
 ## 3. RNF verificados junto
 
@@ -80,4 +81,4 @@ Cenários removidos da história. A linha sai da tabela 1 e fica aqui com a últ
 
 ## 6. Desvios e observações
 
-Telas de C01 e C02 capturadas em 2026-12-23 (`137019ebd`), em `compact` e `large`: `/pt-br/pagina-que-nao-existe/` em pt-BR e `/page-that-does-not-exist` em en-US, 100% iguais ao protótipo `Landing404` (`pagina-nao-encontrada` e `pagina-nao-encontrada-en-us` do roteiro). O código 404 da resposta depende da hospedagem e falta conferir em dev (DIV-175).
+Telas de C01 e C02 capturadas em 2026-12-23 (`137019ebd`), em `compact` e `large`: `/pt-br/pagina-que-nao-existe/` em pt-BR e `/page-that-does-not-exist` em en-US, 100% iguais ao protótipo `Landing404` (`pagina-nao-encontrada` e `pagina-nao-encontrada-en-us` do roteiro). O código 404 da resposta depende da hospedagem e foi conferido em dev (E4, DIV-175).

@@ -1,0 +1,62 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://my-family-pal.com/contracts/nutrition/commands/SetFoodMenuMeals.v1.json",
+  "title": "SetFoodMenuMeals",
+  "description": "Marca em quais refeições o cardápio gerado pode usar um alimento, da família ou do catálogo base; o do catálogo base continua sem cópia na família.",
+  "x-contract": {
+    "id": "CMD-SetFoodMenuMeals",
+    "service": "nutrition",
+    "route": "POST /api/nutrition/v1/commands/SetFoodMenuMeals",
+    "authorization": "adulto da família",
+    "events": [
+      "EVT-FoodMenuMealsSet"
+    ],
+    "requirements": [
+      "RF-ALI-ALIMENTO-019"
+    ]
+  },
+  "x-assistant": {
+    "exposed": false,
+    "tool": null,
+    "confirmation": "none",
+    "description": "Marca em quais refeições o cardápio gerado pode usar um alimento, da família ou do catálogo base; o do catálogo base continua sem cópia na família."
+  },
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "familyId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "description": "Identificador opaco (ULID)."
+    },
+    "foodId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "description": "Alimento: id do catálogo base ou ULID de um alimento da família."
+    },
+    "meals": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": [
+          "breakfast",
+          "lunch",
+          "afternoon_snack",
+          "dinner",
+          "late_snack"
+        ]
+      },
+      "uniqueItems": true,
+      "minItems": 0,
+      "maxItems": 5,
+      "description": "Refeições marcadas, no lugar das anteriores; lista vazia tira o alimento do cardápio gerado (RN-ALI-ALIMENTO-021). As opções da tela juntam `lunch` e `dinner` (Almoço e jantar) e `afternoon_snack` e `late_snack` (Lanches)."
+    }
+  },
+  "required": [
+    "familyId",
+    "foodId",
+    "meals"
+  ]
+}
