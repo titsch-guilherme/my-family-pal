@@ -3,10 +3,11 @@ name: "[RF-ALI-DIARIO-005][RF-ALI-DIARIO-006][RF-ALI-DIARIO-011][RF-ALI-DIARIO-0
 tags:
   - 02-alimentacao
   - and
+  - ios
 onFlowComplete:
   - runScript: ../../scripts/limpeza.js
 ---
-# Jornada 07 — Receita e cardápio no diário, detalhe da refeição e diário de um dependente (módulo 02, Android). Caixa
+# Jornada 07 — Receita e cardápio no diário, detalhe da refeição e diário de um dependente (módulo 02, Android e iPhone). Caixa
 # preta contra dev (ADR-0066): uma conta de teste vazia cria a família com uma dependente, cadastra três receitas, registra
 # uma receita no diário, define a própria meta, aprova o cardápio da semana, registra o planejado, abre o detalhe da
 # refeição e registra para a dependente. Nada é simulado. Porte da jornada web 02/07.
