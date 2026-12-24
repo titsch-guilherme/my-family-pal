@@ -13,8 +13,11 @@ import type { OperatorAuthenticator } from '../ports/operator-authenticator.ts';
 import type { Config } from './config.ts';
 
 const SERVICE_NAME = 'mcp-backoffice';
-/** Scope of the operators' pool that a token for this server carries. */
-export const MCP_SCOPE = 'admin-api/mcp';
+/**
+ * Scope of the operators' pool that a token for this server carries. Cognito writes the audience in the token only when the
+ * scope belongs to the resource the client asked for, so the resource server is named by the address (DEC-1463).
+ */
+export const mcpScope = (resourceUrl: string): string => `${resourceUrl}/use`;
 const CALLS_PER_SECOND = 20;
 /** A catalog batch may come in the call itself; a Lambda does not take more than 6 MB. */
 const BODY_LIMIT = 5 * 1024 * 1024;
@@ -43,6 +46,7 @@ export const buildApp = (config: Config, parts: AppParts = {}): ServiceApp => {
     ...(parts.logStream ? { logStream: parts.logStream } : {}),
   });
   const { userPoolId, clientIds, resourceUrl } = config;
+  const scope = mcpScope(resourceUrl);
   const mcp = createBackofficeMcp({
     version: config.version,
     tools: toolsFrom(CONTRACTS as readonly AdminContract[], operations ? (id) => operations.includes(id) : undefined),
@@ -51,8 +55,8 @@ export const buildApp = (config: Config, parts: AppParts = {}): ServiceApp => {
     onerror: (error) => app.log.warn({ operation: 'mcp', error_type: error.name }, 'mcp request refused'),
   });
   registerMcpRoutes(app, {
-    resource: { url: resourceUrl, issuer: `https://cognito-idp.${userPoolId.split('_')[0]}.amazonaws.com/${userPoolId}`, scope: MCP_SCOPE },
-    authenticator: parts.authenticator ?? new CognitoOperatorAuthenticator({ userPoolId, clientIds, resource: resourceUrl, scope: MCP_SCOPE }),
+    resource: { url: resourceUrl, issuer: `https://cognito-idp.${userPoolId.split('_')[0]}.amazonaws.com/${userPoolId}`, scope },
+    authenticator: parts.authenticator ?? new CognitoOperatorAuthenticator({ userPoolId, clientIds, resource: resourceUrl, scope }),
     mcp,
   });
   return app;

@@ -29,7 +29,7 @@ sequenceDiagram
   C->>M: chamada sem token
   M-->>C: 401 + resource_metadata
   C->>A: Authorization Code + PKCE (passkey)
-  A-->>C: token do operador (aud: admin-api, escopo mcp)
+  A-->>C: token do operador (aud: endereço do MCP, escopo use)
   C->>M: tools/call block_user (token)
   M->>G: CMD-AdminBlockUser dryRun (mesmo token)
   G-->>M: prévia
