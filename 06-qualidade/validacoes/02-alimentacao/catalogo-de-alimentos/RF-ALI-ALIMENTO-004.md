@@ -5,7 +5,7 @@ deriva_de: [01-requisitos-funcionais/02-alimentacao/capacidades/catalogo-de-alim
 afeta: []
 rf: RF-ALI-ALIMENTO-004
 status_teste: em andamento   # não iniciado | em andamento | automatizado | verificado em dev | verificado em prod | regrediu
-atualizado: 2026-12-13
+atualizado: 2026-12-24
 ---
 
 # Validação — RF-ALI-ALIMENTO-004 Adicionar alimento do catálogo base ao catálogo da família
@@ -55,15 +55,15 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 
 | Critério | Componente | Nível | Teste | Onde roda | Execução | Resultado |
 |---|---|---|---|---|---|---|
-| C01 Adicionar | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-alimento-004.test.ts` | Local (Vitest) | E1 | passou |
+| C01 Adicionar | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-alimento-004.test.ts` | Local (Vitest) | E3 | passou |
 | C01 Adicionar | and | unidade | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/RfAliAlimento004Test.kt` | Local (JVM, Gradle) | E2 | passou |
 | C01 Adicionar | ios | unidade | `codigo/apps/app-ios/Packages/Features/Foods/Tests/MFPFeatureFoodsTests/RfAliAlimento004Tests.swift` | Local (swift test, macOS) | E2 | passou |
 | C01 Adicionar | web | unidade | `codigo/apps/web-app/modules/foods/tests/rf-ali-alimento-004.test.tsx` | Local (Vitest) | E1 | passou |
-| C02 Já adicionado | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-alimento-004.test.ts` | Local (Vitest) | E1 | passou |
+| C02 Já adicionado | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-alimento-004.test.ts` | Local (Vitest) | E3 | passou |
 | C02 Já adicionado | and | unidade | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/RfAliAlimento004Test.kt` | Local (JVM, Gradle) | E2 | passou |
 | C02 Já adicionado | ios | unidade | `codigo/apps/app-ios/Packages/Features/Foods/Tests/MFPFeatureFoodsTests/RfAliAlimento004Tests.swift` | Local (swift test, macOS) | E2 | passou |
 | C02 Já adicionado | web | unidade | `codigo/apps/web-app/modules/foods/tests/rf-ali-alimento-004.test.tsx` | Local (Vitest) | E1 | passou |
-| C03 Porção inválida | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-alimento-004.test.ts` | Local (Vitest) | E1 | passou |
+| C03 Porção inválida | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-alimento-004.test.ts` | Local (Vitest) | E3 | passou |
 | C03 Porção inválida | and | unidade | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/RfAliAlimento004Test.kt` | Local (JVM, Gradle) | E2 | passou |
 | C03 Porção inválida | ios | unidade | `codigo/apps/app-ios/Packages/Features/Foods/Tests/MFPFeatureFoodsTests/RfAliAlimento004Tests.swift` | Local (swift test, macOS) | E2 | passou |
 | C03 Porção inválida | web | — | N/A — no web a porção padrão é escolhida entre as medidas do alimento, sem valor digitado; a recusa de porção zero ou negativa é do serviço, provada no `ali` | — | E1 | passou |
@@ -76,6 +76,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 |---|---|---|---|---|---|
 | E1 | 2026-12-13 | `eba8eb4e` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#67; anexos em `06-qualidade/auditorias-de-desenvolvimento/02-alimentacao/_local/` |
 | E2 | 2026-12-13 | `f9f47d5f` | Local (JVM, Gradle) | passou | PR titsch-guilherme/my-family-pal#67; anexos em `06-qualidade/auditorias-de-desenvolvimento/02-alimentacao/_local/` |
+| E3 | 2026-12-24 | `e7d1a53c` | Local (Vitest) | passou | corte do nome da cópia que preserva a parte que diz qual é o alimento (DEC-1562 revista); command-side do `servico-alimentacao`, 311 testes, na nuvem |
 
 ## 3. RNF verificados junto
 
