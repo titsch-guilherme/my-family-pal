@@ -229,7 +229,7 @@
     "TEXTO:common.loading": "6f9e9f57fbee5ad3",
     "TEXTO:nav.assistant": "47853929214006cd",
     "DADOS": "d7d4f58a351f4897",
-    "ROTEIRO": "c69e61f9f25f8cd7",
+    "ROTEIRO": "ba65d1a32d07a089",
     "TEXTO:assistant.mcp.accept": "4522dc515f3948e6",
     "TEXTO:assistant.mcp.acceptedOn": "5cfaf9449d819def",
     "TEXTO:assistant.mcp.address": "d4b05b7306057bb6",
@@ -1499,6 +1499,15 @@
       "sha": "d7540dd22",
       "de": "bbd15c8eec9fa02f",
       "para": "c69e61f9f25f8cd7"
+    },
+    {
+      "item": "ROTEIRO",
+      "classe": "mecanica",
+      "ref": "DIV-1522",
+      "em": "2026-12-24T11:44:30",
+      "sha": "f3ab3fc61",
+      "de": "c69e61f9f25f8cd7",
+      "para": "ba65d1a32d07a089"
     }
   ]
 }

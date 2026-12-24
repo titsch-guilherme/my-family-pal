@@ -199,8 +199,8 @@ export const PROTOTYPE_CONVERSATIONS: Readonly<Record<string, Conversation>> = {
   'receita-salva': withPhoto('receita-salva', THIS_RECIPE, text('Li a receita e todos os ingredientes estão no catálogo.'), soupReady({ state: 'saved', link: { destination: 'nutrition.recipe', entityId: 'rec-creme' } })),
   'foto-ilegivel': withPhoto('foto-ilegivel', THIS_RECIPE, text('Não consegui ler uma receita nessa foto. Tente outra foto ou cole o texto.')),
   'foto-prato': withPhoto('foto-prato', 'registra meu almoço', text('Reconheci três alimentos. Confira as quantidades antes de registrar.'), lunchOfThePhoto()),
-  // On a phone, a button that opens the code reader comes after it. The web has no reader (ADR-0048).
-  'foto-embalagem': withPhoto('foto-embalagem', 'que alimento é esse?', text('Parece ser Iogurte natural integral. Para confirmar, leia o código de barras.')),
+  // On a phone, the code is read to confirm. The web has no reader (ADR-0048), so it suggests the name.
+  'foto-embalagem': withPhoto('foto-embalagem', 'que alimento é esse?', text('Parece ser Iogurte natural integral. Para confirmar, busque o alimento pelo nome.')),
   'foto-equipamento': withPhoto('foto-equipamento', 'que exercício eu faço aqui?', text('Parece uma polia alta. Você pode fazer puxada na polia, tríceps corda e pullover na polia.')),
   'foto-saude': withPhoto('foto-saude', 'o que é essa mancha?', { type: 'notice', kind: 'safety', messageKey: 'assistant.photo.health' }),
   planejado: exchange('planejado', 'jantei o que estava no cardápio', 'complete', text('Registrei o jantar planejado de hoje.'), {

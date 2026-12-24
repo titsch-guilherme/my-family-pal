@@ -1504,7 +1504,8 @@
      "medium",
      "expanded",
      "large"
-    ]
+    ],
+    "passos": [{"esperar": "Ajustar"}, {"topo": true}, {"pausa": 200}]
    },
    "como_chegar": "Aba Assistente, com a conversa gravada `receita` dos dados de exemplo (04-assistente-ia.json): Proposta de receita com ingredientes a resolver"
   },
@@ -1531,7 +1532,8 @@
      "medium",
      "expanded",
      "large"
-    ]
+    ],
+    "passos": [{"esperar": "Ajustar"}, {"topo": true}, {"pausa": 200}]
    },
    "como_chegar": "Aba Assistente, com a conversa gravada `receita-pronta` dos dados de exemplo (04-assistente-ia.json): Proposta de receita pronta para salvar"
   },
@@ -1558,7 +1560,8 @@
      "medium",
      "expanded",
      "large"
-    ]
+    ],
+    "passos": [{"esperar": "Receita salva"}, {"topo": true}, {"pausa": 200}]
    },
    "como_chegar": "Aba Assistente, com a conversa gravada `receita-salva` dos dados de exemplo (04-assistente-ia.json): Receita salva"
   },
@@ -1950,7 +1953,8 @@
      "medium",
      "expanded",
      "large"
-    ]
+    ],
+    "passos": [{"esperar": "Ajustar"}, {"topo": true}, {"pausa": 200}]
    },
    "como_chegar": "Aba Assistente, com a conversa gravada `foto-prato` dos dados de exemplo (04-assistente-ia.json): Foto do prato vira proposta de registro"
   },
@@ -1979,6 +1983,7 @@
      "large"
     ]
    },
+   "so_evidencia": ["web"],
    "como_chegar": "Aba Assistente, com a conversa gravada `foto-embalagem` dos dados de exemplo (04-assistente-ia.json): Foto de embalagem"
   },
   {
