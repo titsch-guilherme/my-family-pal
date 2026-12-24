@@ -787,14 +787,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "cb461d7686b9d5fb"
+        },
+        {
+          "rodada": "2026-12-24-r15",
+          "data": "2026-12-24",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "55ad9041f5fe4f82"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-23-r13",
-      "data": "2026-12-23",
+      "rodada": "2026-12-24-r15",
+      "data": "2026-12-24",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "cb461d7686b9d5fb",
+      "hash": "55ad9041f5fe4f82",
       "rfs_hash": {
         "RF-IA-CARDAPIO-001": "dc8096d789c74493",
         "RF-IA-CONVERSA-001": "6f2c6c0816c55935",
@@ -4839,7 +4847,15 @@
       "rodada": "2026-12-24-r15",
       "gerada_em": "2026-12-24T12:16:49",
       "itens": 224,
-      "registrada_em": null
+      "registrada_em": "2026-12-24T12:36:30",
+      "revisor": "Guilherme",
+      "aprovados": 1,
+      "rejeitados": 0,
+      "pendentes": 0,
+      "propagado": {
+        "em": "2026-12-24T12:36:30",
+        "confirmado_por": "Guilherme, thread Conduzir o treino pelo assistente, 2026-12-24 12:36 UTC"
+      }
     }
   ],
   "auditorias": [
