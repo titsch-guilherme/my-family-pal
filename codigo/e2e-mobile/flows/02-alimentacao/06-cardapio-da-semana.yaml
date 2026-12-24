@@ -259,6 +259,8 @@ onFlowComplete:
 - scrollUntilVisible:
     element: "Prot\\. \\d+% · Carb\\. \\d+%"
     direction: DOWN
+
+# Cada dia tem as quatro refeições, com receita da categoria certa.
 - runFlow:
     file: ../../subflows/conferir-dia-do-cardapio.yaml
     env:
@@ -319,6 +321,7 @@ onFlowComplete:
       text: "(Seg|Ter|Qua|Qui|Sex|Sáb|Dom) \\d+"
       index: ${output.hoje}
     direction: DOWN
+    centerElement: true
 - tapOn:
     text: "(Seg|Ter|Qua|Qui|Sex|Sáb|Dom) \\d+"
     index: ${output.hoje}
@@ -383,7 +386,7 @@ onFlowComplete:
     visible: "Refeição salva\\."
     timeout: 20000
 - scrollUntilVisible:
-    element: "Cobertura das metas hoje"
+    element: "Semana anterior"
     direction: UP
 - scrollUntilVisible:
     element: "Prot\\. \\d+% · Carb\\. \\d+%"
@@ -411,12 +414,13 @@ onFlowComplete:
     env:
       CAMPO: "Você"
       VALOR: "1,5"
+      ESQUERDA: "sim"
 - tapOn: "Salvar"
 - extendedWaitUntil:
     visible: "Refeição salva\\."
     timeout: 20000
 - scrollUntilVisible:
-    element: "Cobertura das metas hoje"
+    element: "Semana anterior"
     direction: UP
 - scrollUntilVisible:
     element: "Prot\\. \\d+% · Carb\\. \\d+%"
@@ -507,9 +511,9 @@ onFlowComplete:
     visible: "Repetir qual semana\\?"
     timeout: 15000
 - extendedWaitUntil:
-    visible: ".*rascunho · 28 refeições"
+    visible: ".*rascunho.· 28 refeições"
     timeout: 15000
-- tapOn: ".*rascunho · 28 refeições"
+- tapOn: ".*rascunho.· 28 refeições"
 - extendedWaitUntil:
     visible: "\\d+ (a \\d+ )?de .* · rascunho"
     timeout: 30000
@@ -535,9 +539,9 @@ onFlowComplete:
     visible: "Repetir qual semana\\?"
     timeout: 15000
 - extendedWaitUntil:
-    visible: ".*rascunho · 28 refeições"
+    visible: ".*rascunho.· 28 refeições"
     timeout: 15000
-- tapOn: ".*rascunho · 28 refeições"
+- tapOn: ".*rascunho.· 28 refeições"
 - extendedWaitUntil:
     visible: "Substituir o cardápio de .*\\?"
     timeout: 15000

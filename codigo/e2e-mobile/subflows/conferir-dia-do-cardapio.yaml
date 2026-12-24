@@ -11,6 +11,7 @@ name: "conferir as refeições de um dia do cardápio"
       text: "(Seg|Ter|Qua|Qui|Sex|Sáb|Dom) \\d+"
       index: ${DIA}
     direction: DOWN
+    centerElement: true # o dia pode ficar atrás da barra de navegação
 - tapOn:
     text: "(Seg|Ter|Qua|Qui|Sex|Sáb|Dom) \\d+"
     index: ${DIA}

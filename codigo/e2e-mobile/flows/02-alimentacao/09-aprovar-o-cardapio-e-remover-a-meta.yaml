@@ -151,6 +151,7 @@ onFlowComplete:
     env:
       CAMPO: "Você"
       VALOR: "1,5"
+      ESQUERDA: "sim"
 - tapOn: "Salvar"
 - extendedWaitUntil:
     visible: "Refeição salva\\."

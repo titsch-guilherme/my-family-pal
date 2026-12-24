@@ -28,6 +28,7 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.flow.drop
 import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.flow.update
@@ -109,10 +110,13 @@ abstract class MenuBaseViewModel(protected val useCases: MenuUseCases, protected
 
     protected fun reloadOnChanges(reload: () -> Unit) {
         viewModelScope.launch {
-            changes.version.drop(1).collect {
+            // The view lags behind the command, now and then by more than a second (DIV-1310).
+            changes.version.drop(1).collectLatest {
                 reload()
-                delay(1_000)
-                reload()
+                REREAD_DELAYS_MS.forEach {
+                    delay(it)
+                    reload()
+                }
             }
         }
     }

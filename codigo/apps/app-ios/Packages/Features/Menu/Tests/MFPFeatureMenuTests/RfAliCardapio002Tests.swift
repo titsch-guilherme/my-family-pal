@@ -26,7 +26,7 @@ import Testing
     func rfAliCardapio002C01Late() async throws {
         let w = MenuWorld()
         let m = await w.week(nextWeek)
-        m.rereadDelays = [.milliseconds(50)]
+        m.rereadDelays = [.seconds(3)]
         await m.generate(replaceExisting: false, includeLateSnack: false)
         // The service as in the cloud: the read right after generating still says the week is empty.
         let made = try #require(await w.menu(nextWeek))

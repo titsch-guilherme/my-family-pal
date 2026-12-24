@@ -152,8 +152,7 @@ public final class MenuWeekModel: MenuCommandModel {
         guard changes.version != seenVersion else { return }
         seenVersion = changes.version
         await reloadWeek()
-        try? await Task.sleep(for: .seconds(1))
-        await reloadWeek()
+        rereadSoon() // the view may lag more than a second behind the meal just saved (DIV-1310)
     }
 
     public func retry() async { await loadAll() }
