@@ -54,6 +54,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C02 Cinco destinos ou menos | and | unitário | `codigo/apps/app-android/core/navigation/src/test/kotlin/com/myfamilypal/core/navigation/HomeShortcutsTest.kt` | Local (JVM, Gradle) | E1 | passou |
 | C02 Cinco destinos ou menos | ios | mockado | `codigo/apps/app-ios/Packages/Core/Tests/MFPNavigationTests/HomeShortcutsTests.swift` | Local (swift test, macOS) | E2 | passou |
 | C03 Restaurar padrão | web | mockado | `codigo/apps/web-app/shell/tests/navegacao-principal.test.tsx` | Local (Vitest) | E3 | passou |
+| C03 Restaurar padrão | web | E2E caixa preta (Playwright, contra dev) | `codigo/e2e-web/journeys/07-inicio/03-atalhos-do-inicio.spec.mjs` | dev | E5 | passou |
 | C03 Restaurar padrão | and | mockado | `codigo/apps/app-android/app/src/test/kotlin/com/myfamilypal/app/ui/HomeShortcutsCustomizeTest.kt` | Local (JVM, Gradle) | E1 | passou |
 
 ## 2. Execuções
@@ -66,6 +67,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E2 | 2026-12-14 | `56646e923` | Local (swift test, macOS) | passou | PR titsch-guilherme/my-family-pal#213; anexos em `06-qualidade/auditorias-de-desenvolvimento/07-inicio/_local/` |
 | E3 | 2026-12-14 | `448c6ca8` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#213; anexos em `06-qualidade/auditorias-de-desenvolvimento/07-inicio/_local/` |
 | E4 | 2026-12-24 | `61a15bdfd` | dev | passou | PR titsch-guilherme/my-family-pal#484; jornada web 07/01 no app publicado (`457d83783`, com o deploy de `12901306e` em curso) |
+| E5 | 2026-12-24 | `818b073d1` | dev | passou | PR titsch-guilherme/my-family-pal#NNN; jornada web 07/03 no app publicado (`a7b552f07`), três passadas |
 
 ## 3. RNF verificados junto
 

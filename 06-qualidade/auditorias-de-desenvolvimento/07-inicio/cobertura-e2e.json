@@ -36,7 +36,8 @@
       "cenario": "C01",
       "titulo": "Atalho abre o destino",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "03-atalhos-do-inicio"
     },
     {
       "rf": "RF-INI-ATALHO-001",
@@ -57,7 +58,8 @@
       "cenario": "C02",
       "titulo": "Atalho para uma seção",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "03-atalhos-do-inicio"
     },
     {
       "rf": "RF-INI-ATALHO-001",
@@ -100,7 +102,8 @@
       "cenario": "C01",
       "titulo": "Escolher atalhos",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "03-atalhos-do-inicio"
     },
     {
       "rf": "RF-INI-ATALHO-002",
@@ -121,7 +124,8 @@
       "cenario": "C02",
       "titulo": "Limite de atalhos (decidido em 2026-12-10, INI-P-09)",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "03-atalhos-do-inicio"
     },
     {
       "rf": "RF-INI-ATALHO-002",
@@ -142,7 +146,8 @@
       "cenario": "C03",
       "titulo": "Atalhos valem em todos os aparelhos do membro",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "03-atalhos-do-inicio"
     },
     {
       "rf": "RF-INI-ATALHO-003",
@@ -185,7 +190,8 @@
       "cenario": "C03",
       "titulo": "Restaurar padrão",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "03-atalhos-do-inicio"
     },
     {
       "rf": "RF-INI-PAINEL-001",
