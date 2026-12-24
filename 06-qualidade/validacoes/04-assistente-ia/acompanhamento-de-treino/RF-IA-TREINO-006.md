@@ -55,13 +55,26 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 
 | Critério | Componente | Nível | Teste | Onde roda | Execução | Resultado |
 |---|---|---|---|---|---|---|
-| C01 Quanto falta | sau, agente | unitário | `codigo/servicos/api-agente/tests/conversations/workout.test.ts` | Local (Vitest) | E1 | passou |
-| C01 Quanto falta | and, ios, web | — | N/A — comportamento do modelo, observado em uso (ADR-0053) | — | — | — |
-| C02 Ir para outro exercício | sau, agente | — | N/A — a história só pede teste nos apps | — | — | — |
-| C02 Ir para outro exercício | and, ios, web |  |  |  |  |  |
-| C03 Pular exercício | sau, agente | — | N/A — a história só pede teste nos apps | — | — | — |
-| C03 Pular exercício | and, ios, web |  |  |  |  |  |
-| C04 Trocar ou acrescentar exercício | sau, agente, and, ios, web | — | N/A — comportamento do modelo, observado em uso (ADR-0053) | — | — | — |
+| C01 Quanto falta | sau | unitário | `codigo/servicos/api-agente/tests/conversations/workout.test.ts` | Local (Vitest) | E1 | passou |
+| C01 Quanto falta | agente | unitário | `codigo/servicos/api-agente/tests/conversations/workout.test.ts` | Local (Vitest) | E1 | passou |
+| C01 Quanto falta | and | — | N/A — comportamento do modelo, observado em uso (ADR-0053) | — | — | — |
+| C01 Quanto falta | ios | — | N/A — comportamento do modelo, observado em uso (ADR-0053) | — | — | — |
+| C01 Quanto falta | web | — | N/A — comportamento do modelo, observado em uso (ADR-0053) | — | — | — |
+| C02 Ir para outro exercício | sau | — | N/A — a história só pede teste nos apps | — | — | — |
+| C02 Ir para outro exercício | agente | — | N/A — a história só pede teste nos apps | — | — | — |
+| C02 Ir para outro exercício | and |  |  |  |  |  |
+| C02 Ir para outro exercício | ios |  |  |  |  |  |
+| C02 Ir para outro exercício | web |  |  |  |  |  |
+| C03 Pular exercício | sau | — | N/A — a história só pede teste nos apps | — | — | — |
+| C03 Pular exercício | agente | — | N/A — a história só pede teste nos apps | — | — | — |
+| C03 Pular exercício | and |  |  |  |  |  |
+| C03 Pular exercício | ios |  |  |  |  |  |
+| C03 Pular exercício | web |  |  |  |  |  |
+| C04 Trocar ou acrescentar exercício | sau | — | N/A — comportamento do modelo, observado em uso (ADR-0053) | — | — | — |
+| C04 Trocar ou acrescentar exercício | agente | — | N/A — comportamento do modelo, observado em uso (ADR-0053) | — | — | — |
+| C04 Trocar ou acrescentar exercício | and | — | N/A — comportamento do modelo, observado em uso (ADR-0053) | — | — | — |
+| C04 Trocar ou acrescentar exercício | ios | — | N/A — comportamento do modelo, observado em uso (ADR-0053) | — | — | — |
+| C04 Trocar ou acrescentar exercício | web | — | N/A — comportamento do modelo, observado em uso (ADR-0053) | — | — | — |
 
 ## 2. Execuções
 
@@ -92,4 +105,4 @@ Cenários removidos da história. A linha sai da tabela 1 e fica aqui com a últ
 
 ## 6. Desvios e observações
 
-Nenhum.
+O teste do `api-agente` roda com o `servico-saude` real em memória: a mesma execução cobre os dois.

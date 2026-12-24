@@ -62,20 +62,51 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 
 | Critério | Componente | Nível | Teste | Onde roda | Execução | Resultado |
 |---|---|---|---|---|---|---|
-| C01 Um toque | sau, agente | unitário | `codigo/servicos/api-agente/tests/conversations/workout.test.ts` | Local (Vitest) | E1 | passou |
-| C01 Um toque | and, ios, web |  |  |  |  |  |
-| C02 Ajustar antes de registrar | sau, agente | unitário | `codigo/servicos/api-agente/tests/conversations/workout.test.ts` | Local (Vitest) | E1 | passou |
-| C02 Ajustar antes de registrar | and, ios, web |  |  |  |  |  |
-| C03 Por fala ou texto | sau, agente, and, ios, web | — | N/A — comportamento do modelo, observado em uso (ADR-0053) | — | — | — |
-| C04 Valor que falta | sau, agente, and, ios, web | — | N/A — comportamento do modelo, observado em uso (ADR-0053) | — | — | — |
-| C05 Sem sessão em andamento | sau, agente, and, ios, web | — | N/A — comportamento do modelo, observado em uso (ADR-0053) | — | — | — |
-| C06 Fora dos limites | sau, agente, and, ios, web | — | N/A — comportamento do modelo, observado em uso (ADR-0053) | — | — | — |
-| C07 Desfazer | sau, agente | unitário | `codigo/servicos/api-agente/tests/conversations/workout.test.ts` | Local (Vitest) | E1 | passou |
-| C07 Desfazer | and, ios, web |  |  |  |  |  |
-| C08 O toque não chama o modelo | sau, agente | unitário | `codigo/servicos/api-agente/tests/conversations/workout.test.ts` | Local (Vitest) | E1 | passou |
-| C08 O toque não chama o modelo | and, ios, web |  |  |  |  |  |
-| C09 O treino mudou enquanto o assistente respondia | sau, agente | unitário | `codigo/servicos/api-agente/tests/conversations/workout.test.ts` | Local (Vitest) | E1 | passou |
-| C09 O treino mudou enquanto o assistente respondia | and, ios, web |  |  |  |  |  |
+| C01 Um toque | sau | unitário | `codigo/servicos/api-agente/tests/conversations/workout.test.ts` | Local (Vitest) | E1 | passou |
+| C01 Um toque | agente | unitário | `codigo/servicos/api-agente/tests/conversations/workout.test.ts` | Local (Vitest) | E1 | passou |
+| C01 Um toque | and |  |  |  |  |  |
+| C01 Um toque | ios |  |  |  |  |  |
+| C01 Um toque | web |  |  |  |  |  |
+| C02 Ajustar antes de registrar | sau | unitário | `codigo/servicos/api-agente/tests/conversations/workout.test.ts` | Local (Vitest) | E1 | passou |
+| C02 Ajustar antes de registrar | agente | unitário | `codigo/servicos/api-agente/tests/conversations/workout.test.ts` | Local (Vitest) | E1 | passou |
+| C02 Ajustar antes de registrar | and |  |  |  |  |  |
+| C02 Ajustar antes de registrar | ios |  |  |  |  |  |
+| C02 Ajustar antes de registrar | web |  |  |  |  |  |
+| C03 Por fala ou texto | sau | — | N/A — comportamento do modelo, observado em uso (ADR-0053) | — | — | — |
+| C03 Por fala ou texto | agente | — | N/A — comportamento do modelo, observado em uso (ADR-0053) | — | — | — |
+| C03 Por fala ou texto | and | — | N/A — comportamento do modelo, observado em uso (ADR-0053) | — | — | — |
+| C03 Por fala ou texto | ios | — | N/A — comportamento do modelo, observado em uso (ADR-0053) | — | — | — |
+| C03 Por fala ou texto | web | — | N/A — comportamento do modelo, observado em uso (ADR-0053) | — | — | — |
+| C04 Valor que falta | sau | — | N/A — comportamento do modelo, observado em uso (ADR-0053) | — | — | — |
+| C04 Valor que falta | agente | — | N/A — comportamento do modelo, observado em uso (ADR-0053) | — | — | — |
+| C04 Valor que falta | and | — | N/A — comportamento do modelo, observado em uso (ADR-0053) | — | — | — |
+| C04 Valor que falta | ios | — | N/A — comportamento do modelo, observado em uso (ADR-0053) | — | — | — |
+| C04 Valor que falta | web | — | N/A — comportamento do modelo, observado em uso (ADR-0053) | — | — | — |
+| C05 Sem sessão em andamento | sau | — | N/A — comportamento do modelo, observado em uso (ADR-0053) | — | — | — |
+| C05 Sem sessão em andamento | agente | — | N/A — comportamento do modelo, observado em uso (ADR-0053) | — | — | — |
+| C05 Sem sessão em andamento | and | — | N/A — comportamento do modelo, observado em uso (ADR-0053) | — | — | — |
+| C05 Sem sessão em andamento | ios | — | N/A — comportamento do modelo, observado em uso (ADR-0053) | — | — | — |
+| C05 Sem sessão em andamento | web | — | N/A — comportamento do modelo, observado em uso (ADR-0053) | — | — | — |
+| C06 Fora dos limites | sau | — | N/A — comportamento do modelo, observado em uso (ADR-0053) | — | — | — |
+| C06 Fora dos limites | agente | — | N/A — comportamento do modelo, observado em uso (ADR-0053) | — | — | — |
+| C06 Fora dos limites | and | — | N/A — comportamento do modelo, observado em uso (ADR-0053) | — | — | — |
+| C06 Fora dos limites | ios | — | N/A — comportamento do modelo, observado em uso (ADR-0053) | — | — | — |
+| C06 Fora dos limites | web | — | N/A — comportamento do modelo, observado em uso (ADR-0053) | — | — | — |
+| C07 Desfazer | sau | unitário | `codigo/servicos/api-agente/tests/conversations/workout.test.ts` | Local (Vitest) | E1 | passou |
+| C07 Desfazer | agente | unitário | `codigo/servicos/api-agente/tests/conversations/workout.test.ts` | Local (Vitest) | E1 | passou |
+| C07 Desfazer | and |  |  |  |  |  |
+| C07 Desfazer | ios |  |  |  |  |  |
+| C07 Desfazer | web |  |  |  |  |  |
+| C08 O toque não chama o modelo | sau | unitário | `codigo/servicos/api-agente/tests/conversations/workout.test.ts` | Local (Vitest) | E1 | passou |
+| C08 O toque não chama o modelo | agente | unitário | `codigo/servicos/api-agente/tests/conversations/workout.test.ts` | Local (Vitest) | E1 | passou |
+| C08 O toque não chama o modelo | and |  |  |  |  |  |
+| C08 O toque não chama o modelo | ios |  |  |  |  |  |
+| C08 O toque não chama o modelo | web |  |  |  |  |  |
+| C09 O treino mudou enquanto o assistente respondia | sau | unitário | `codigo/servicos/api-agente/tests/conversations/workout.test.ts` | Local (Vitest) | E1 | passou |
+| C09 O treino mudou enquanto o assistente respondia | agente | unitário | `codigo/servicos/api-agente/tests/conversations/workout.test.ts` | Local (Vitest) | E1 | passou |
+| C09 O treino mudou enquanto o assistente respondia | and |  |  |  |  |  |
+| C09 O treino mudou enquanto o assistente respondia | ios |  |  |  |  |  |
+| C09 O treino mudou enquanto o assistente respondia | web |  |  |  |  |  |
 
 ## 2. Execuções
 
@@ -106,4 +137,4 @@ Cenários removidos da história. A linha sai da tabela 1 e fica aqui com a últ
 
 ## 6. Desvios e observações
 
-Nenhum.
+O teste do `api-agente` roda com o `servico-saude` real em memória: a mesma execução cobre os dois.

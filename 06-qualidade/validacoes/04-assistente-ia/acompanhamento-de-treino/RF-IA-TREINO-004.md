@@ -53,13 +53,26 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 
 | Critério | Componente | Nível | Teste | Onde roda | Execução | Resultado |
 |---|---|---|---|---|---|---|
-| C01 Começa sozinho | sau, agente | unitário | `codigo/servicos/api-agente/tests/conversations/workout.test.ts` | Local (Vitest) | E1 | passou |
-| C01 Começa sozinho | and, ios, web |  |  |  |  |  |
-| C02 Ajustar e pular | sau, agente | — | N/A — a história só pede teste nos apps | — | — | — |
-| C02 Ajustar e pular | and, ios, web |  |  |  |  |  |
-| C03 Fim do descanso | sau, agente | unitário | `codigo/servicos/api-agente/tests/conversations/workout.test.ts` | Local (Vitest) | E1 | passou |
-| C03 Fim do descanso | and, ios, web |  |  |  |  |  |
-| C04 Descanso só pelo painel | sau, agente, and, ios, web | — | N/A — comportamento do modelo, observado em uso (ADR-0053) | — | — | — |
+| C01 Começa sozinho | sau | unitário | `codigo/servicos/api-agente/tests/conversations/workout.test.ts` | Local (Vitest) | E1 | passou |
+| C01 Começa sozinho | agente | unitário | `codigo/servicos/api-agente/tests/conversations/workout.test.ts` | Local (Vitest) | E1 | passou |
+| C01 Começa sozinho | and |  |  |  |  |  |
+| C01 Começa sozinho | ios |  |  |  |  |  |
+| C01 Começa sozinho | web |  |  |  |  |  |
+| C02 Ajustar e pular | sau | — | N/A — a história só pede teste nos apps | — | — | — |
+| C02 Ajustar e pular | agente | — | N/A — a história só pede teste nos apps | — | — | — |
+| C02 Ajustar e pular | and |  |  |  |  |  |
+| C02 Ajustar e pular | ios |  |  |  |  |  |
+| C02 Ajustar e pular | web |  |  |  |  |  |
+| C03 Fim do descanso | sau | unitário | `codigo/servicos/api-agente/tests/conversations/workout.test.ts` | Local (Vitest) | E1 | passou |
+| C03 Fim do descanso | agente | unitário | `codigo/servicos/api-agente/tests/conversations/workout.test.ts` | Local (Vitest) | E1 | passou |
+| C03 Fim do descanso | and |  |  |  |  |  |
+| C03 Fim do descanso | ios |  |  |  |  |  |
+| C03 Fim do descanso | web |  |  |  |  |  |
+| C04 Descanso só pelo painel | sau | — | N/A — comportamento do modelo, observado em uso (ADR-0053) | — | — | — |
+| C04 Descanso só pelo painel | agente | — | N/A — comportamento do modelo, observado em uso (ADR-0053) | — | — | — |
+| C04 Descanso só pelo painel | and | — | N/A — comportamento do modelo, observado em uso (ADR-0053) | — | — | — |
+| C04 Descanso só pelo painel | ios | — | N/A — comportamento do modelo, observado em uso (ADR-0053) | — | — | — |
+| C04 Descanso só pelo painel | web | — | N/A — comportamento do modelo, observado em uso (ADR-0053) | — | — | — |
 
 ## 2. Execuções
 
@@ -90,4 +103,4 @@ Cenários removidos da história. A linha sai da tabela 1 e fica aqui com a últ
 
 ## 6. Desvios e observações
 
-Nenhum.
+O teste do `api-agente` roda com o `servico-saude` real em memória: a mesma execução cobre os dois.

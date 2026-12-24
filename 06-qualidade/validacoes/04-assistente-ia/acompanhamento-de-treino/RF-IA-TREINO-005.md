@@ -57,13 +57,31 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 
 | Critério | Componente | Nível | Teste | Onde roda | Execução | Resultado |
 |---|---|---|---|---|---|---|
-| C01 Como fazer | sau, agente | — | N/A — a história só pede teste nos apps | — | — | — |
-| C01 Como fazer | and, ios, web |  |  |  |  |  |
-| C02 Pergunta livre | sau, agente, and, ios, web | — | N/A — comportamento do modelo, observado em uso (ADR-0053) | — | — | — |
-| C03 Sem informação na biblioteca | sau, agente, and, ios, web | — | N/A — comportamento do modelo, observado em uso (ADR-0053) | — | — | — |
-| C04 Dor durante o treino | sau, agente, and, ios, web | — | N/A — comportamento do modelo, observado em uso (ADR-0053) | — | — | — |
-| C05 Carga sugerida | sau, agente | unitário | `codigo/servicos/api-agente/tests/conversations/workout.test.ts` | Local (Vitest) | E1 | passou |
-| C05 Carga sugerida | and, ios, web | — | N/A — comportamento do modelo, observado em uso (ADR-0053) | — | — | — |
+| C01 Como fazer | sau | — | N/A — a história só pede teste nos apps | — | — | — |
+| C01 Como fazer | agente | — | N/A — a história só pede teste nos apps | — | — | — |
+| C01 Como fazer | and |  |  |  |  |  |
+| C01 Como fazer | ios |  |  |  |  |  |
+| C01 Como fazer | web |  |  |  |  |  |
+| C02 Pergunta livre | sau | — | N/A — comportamento do modelo, observado em uso (ADR-0053) | — | — | — |
+| C02 Pergunta livre | agente | — | N/A — comportamento do modelo, observado em uso (ADR-0053) | — | — | — |
+| C02 Pergunta livre | and | — | N/A — comportamento do modelo, observado em uso (ADR-0053) | — | — | — |
+| C02 Pergunta livre | ios | — | N/A — comportamento do modelo, observado em uso (ADR-0053) | — | — | — |
+| C02 Pergunta livre | web | — | N/A — comportamento do modelo, observado em uso (ADR-0053) | — | — | — |
+| C03 Sem informação na biblioteca | sau | — | N/A — comportamento do modelo, observado em uso (ADR-0053) | — | — | — |
+| C03 Sem informação na biblioteca | agente | — | N/A — comportamento do modelo, observado em uso (ADR-0053) | — | — | — |
+| C03 Sem informação na biblioteca | and | — | N/A — comportamento do modelo, observado em uso (ADR-0053) | — | — | — |
+| C03 Sem informação na biblioteca | ios | — | N/A — comportamento do modelo, observado em uso (ADR-0053) | — | — | — |
+| C03 Sem informação na biblioteca | web | — | N/A — comportamento do modelo, observado em uso (ADR-0053) | — | — | — |
+| C04 Dor durante o treino | sau | — | N/A — comportamento do modelo, observado em uso (ADR-0053) | — | — | — |
+| C04 Dor durante o treino | agente | — | N/A — comportamento do modelo, observado em uso (ADR-0053) | — | — | — |
+| C04 Dor durante o treino | and | — | N/A — comportamento do modelo, observado em uso (ADR-0053) | — | — | — |
+| C04 Dor durante o treino | ios | — | N/A — comportamento do modelo, observado em uso (ADR-0053) | — | — | — |
+| C04 Dor durante o treino | web | — | N/A — comportamento do modelo, observado em uso (ADR-0053) | — | — | — |
+| C05 Carga sugerida | sau | unitário | `codigo/servicos/api-agente/tests/conversations/workout.test.ts` | Local (Vitest) | E1 | passou |
+| C05 Carga sugerida | agente | unitário | `codigo/servicos/api-agente/tests/conversations/workout.test.ts` | Local (Vitest) | E1 | passou |
+| C05 Carga sugerida | and | — | N/A — comportamento do modelo, observado em uso (ADR-0053) | — | — | — |
+| C05 Carga sugerida | ios | — | N/A — comportamento do modelo, observado em uso (ADR-0053) | — | — | — |
+| C05 Carga sugerida | web | — | N/A — comportamento do modelo, observado em uso (ADR-0053) | — | — | — |
 
 ## 2. Execuções
 
@@ -94,4 +112,4 @@ Cenários removidos da história. A linha sai da tabela 1 e fica aqui com a últ
 
 ## 6. Desvios e observações
 
-Nenhum.
+O teste do `api-agente` roda com o `servico-saude` real em memória: a mesma execução cobre os dois.

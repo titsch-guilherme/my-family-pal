@@ -59,16 +59,36 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 
 | Critério | Componente | Nível | Teste | Onde roda | Execução | Resultado |
 |---|---|---|---|---|---|---|
-| C01 Começar por pedido | sau, agente | unitário | `codigo/servicos/api-agente/tests/conversations/workout.test.ts` | Local (Vitest) | E1 | passou |
-| C01 Começar por pedido | and, ios, web | — | N/A — comportamento do modelo, observado em uso (ADR-0053) | — | — | — |
-| C02 Treino de hoje com botão | sau, agente | — | N/A — a história só pede teste nos apps | — | — | — |
-| C02 Treino de hoje com botão | and, ios, web |  |  |  |  |  |
-| C03 Sessão já em andamento | sau, agente | — | N/A — a história só pede teste nos apps | — | — | — |
-| C03 Sessão já em andamento | and, ios, web |  |  |  |  |  |
-| C04 Sem plano ativo | sau, agente, and, ios, web | — | N/A — comportamento do modelo, observado em uso (ADR-0053) | — | — | — |
-| C05 Sair do modo | sau, agente | — | N/A — a história só pede teste nos apps | — | — | — |
-| C05 Sair do modo | and, ios, web |  |  |  |  |  |
-| C06 Só a pedido | sau, agente, and, ios, web | — | N/A — comportamento do modelo, observado em uso (ADR-0053) | — | — | — |
+| C01 Começar por pedido | sau | unitário | `codigo/servicos/api-agente/tests/conversations/workout.test.ts` | Local (Vitest) | E1 | passou |
+| C01 Começar por pedido | agente | unitário | `codigo/servicos/api-agente/tests/conversations/workout.test.ts` | Local (Vitest) | E1 | passou |
+| C01 Começar por pedido | and | — | N/A — comportamento do modelo, observado em uso (ADR-0053) | — | — | — |
+| C01 Começar por pedido | ios | — | N/A — comportamento do modelo, observado em uso (ADR-0053) | — | — | — |
+| C01 Começar por pedido | web | — | N/A — comportamento do modelo, observado em uso (ADR-0053) | — | — | — |
+| C02 Treino de hoje com botão | sau | — | N/A — a história só pede teste nos apps | — | — | — |
+| C02 Treino de hoje com botão | agente | — | N/A — a história só pede teste nos apps | — | — | — |
+| C02 Treino de hoje com botão | and |  |  |  |  |  |
+| C02 Treino de hoje com botão | ios |  |  |  |  |  |
+| C02 Treino de hoje com botão | web |  |  |  |  |  |
+| C03 Sessão já em andamento | sau | — | N/A — a história só pede teste nos apps | — | — | — |
+| C03 Sessão já em andamento | agente | — | N/A — a história só pede teste nos apps | — | — | — |
+| C03 Sessão já em andamento | and |  |  |  |  |  |
+| C03 Sessão já em andamento | ios |  |  |  |  |  |
+| C03 Sessão já em andamento | web |  |  |  |  |  |
+| C04 Sem plano ativo | sau | — | N/A — comportamento do modelo, observado em uso (ADR-0053) | — | — | — |
+| C04 Sem plano ativo | agente | — | N/A — comportamento do modelo, observado em uso (ADR-0053) | — | — | — |
+| C04 Sem plano ativo | and | — | N/A — comportamento do modelo, observado em uso (ADR-0053) | — | — | — |
+| C04 Sem plano ativo | ios | — | N/A — comportamento do modelo, observado em uso (ADR-0053) | — | — | — |
+| C04 Sem plano ativo | web | — | N/A — comportamento do modelo, observado em uso (ADR-0053) | — | — | — |
+| C05 Sair do modo | sau | — | N/A — a história só pede teste nos apps | — | — | — |
+| C05 Sair do modo | agente | — | N/A — a história só pede teste nos apps | — | — | — |
+| C05 Sair do modo | and |  |  |  |  |  |
+| C05 Sair do modo | ios |  |  |  |  |  |
+| C05 Sair do modo | web |  |  |  |  |  |
+| C06 Só a pedido | sau | — | N/A — comportamento do modelo, observado em uso (ADR-0053) | — | — | — |
+| C06 Só a pedido | agente | — | N/A — comportamento do modelo, observado em uso (ADR-0053) | — | — | — |
+| C06 Só a pedido | and | — | N/A — comportamento do modelo, observado em uso (ADR-0053) | — | — | — |
+| C06 Só a pedido | ios | — | N/A — comportamento do modelo, observado em uso (ADR-0053) | — | — | — |
+| C06 Só a pedido | web | — | N/A — comportamento do modelo, observado em uso (ADR-0053) | — | — | — |
 
 ## 2. Execuções
 
@@ -99,4 +119,4 @@ Cenários removidos da história. A linha sai da tabela 1 e fica aqui com a últ
 
 ## 6. Desvios e observações
 
-Nenhum.
+O teste do `api-agente` roda com o `servico-saude` real em memória: a mesma execução cobre os dois.

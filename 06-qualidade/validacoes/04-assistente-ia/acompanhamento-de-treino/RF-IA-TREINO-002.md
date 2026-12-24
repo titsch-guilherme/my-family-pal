@@ -58,20 +58,41 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 
 | Critério | Componente | Nível | Teste | Onde roda | Execução | Resultado |
 |---|---|---|---|---|---|---|
-| C01 O que o painel mostra | sau, agente | — | N/A — a história só pede teste nos apps | — | — | — |
-| C01 O que o painel mostra | and, ios, web |  |  |  |  |  |
-| C02 Sempre à vista | sau, agente | — | N/A — a história só pede teste nos apps | — | — | — |
-| C02 Sempre à vista | and, ios, web |  |  |  |  |  |
-| C03 Alvos grandes | sau, agente | — | N/A — a história só pede teste nos apps | — | — | — |
-| C03 Alvos grandes | and, ios, web |  |  |  |  |  |
-| C04 Tela acesa | sau, agente | — | N/A — a história só pede teste nos apps | — | — | — |
-| C04 Tela acesa | and, ios, web |  |  |  |  |  |
-| C05 Painel recolhido com o teclado | sau, agente | — | N/A — a história só pede teste nos apps | — | — | — |
-| C05 Painel recolhido com o teclado | and, ios, web |  |  |  |  |  |
-| C06 Mesma sessão da tela de execução | sau, agente | unitário | `codigo/servicos/api-agente/tests/conversations/workout.test.ts` | Local (Vitest) | E1 | passou |
-| C06 Mesma sessão da tela de execução | and, ios, web |  |  |  |  |  |
-| C07 Treino de dependente | sau, agente | — | N/A — a história só pede teste nos apps | — | — | — |
-| C07 Treino de dependente | and, ios, web |  |  |  |  |  |
+| C01 O que o painel mostra | sau | — | N/A — a história só pede teste nos apps | — | — | — |
+| C01 O que o painel mostra | agente | — | N/A — a história só pede teste nos apps | — | — | — |
+| C01 O que o painel mostra | and |  |  |  |  |  |
+| C01 O que o painel mostra | ios |  |  |  |  |  |
+| C01 O que o painel mostra | web |  |  |  |  |  |
+| C02 Sempre à vista | sau | — | N/A — a história só pede teste nos apps | — | — | — |
+| C02 Sempre à vista | agente | — | N/A — a história só pede teste nos apps | — | — | — |
+| C02 Sempre à vista | and |  |  |  |  |  |
+| C02 Sempre à vista | ios |  |  |  |  |  |
+| C02 Sempre à vista | web |  |  |  |  |  |
+| C03 Alvos grandes | sau | — | N/A — a história só pede teste nos apps | — | — | — |
+| C03 Alvos grandes | agente | — | N/A — a história só pede teste nos apps | — | — | — |
+| C03 Alvos grandes | and |  |  |  |  |  |
+| C03 Alvos grandes | ios |  |  |  |  |  |
+| C03 Alvos grandes | web |  |  |  |  |  |
+| C04 Tela acesa | sau | — | N/A — a história só pede teste nos apps | — | — | — |
+| C04 Tela acesa | agente | — | N/A — a história só pede teste nos apps | — | — | — |
+| C04 Tela acesa | and |  |  |  |  |  |
+| C04 Tela acesa | ios |  |  |  |  |  |
+| C04 Tela acesa | web |  |  |  |  |  |
+| C05 Painel recolhido com o teclado | sau | — | N/A — a história só pede teste nos apps | — | — | — |
+| C05 Painel recolhido com o teclado | agente | — | N/A — a história só pede teste nos apps | — | — | — |
+| C05 Painel recolhido com o teclado | and |  |  |  |  |  |
+| C05 Painel recolhido com o teclado | ios |  |  |  |  |  |
+| C05 Painel recolhido com o teclado | web |  |  |  |  |  |
+| C06 Mesma sessão da tela de execução | sau | unitário | `codigo/servicos/api-agente/tests/conversations/workout.test.ts` | Local (Vitest) | E1 | passou |
+| C06 Mesma sessão da tela de execução | agente | unitário | `codigo/servicos/api-agente/tests/conversations/workout.test.ts` | Local (Vitest) | E1 | passou |
+| C06 Mesma sessão da tela de execução | and |  |  |  |  |  |
+| C06 Mesma sessão da tela de execução | ios |  |  |  |  |  |
+| C06 Mesma sessão da tela de execução | web |  |  |  |  |  |
+| C07 Treino de dependente | sau | — | N/A — a história só pede teste nos apps | — | — | — |
+| C07 Treino de dependente | agente | — | N/A — a história só pede teste nos apps | — | — | — |
+| C07 Treino de dependente | and |  |  |  |  |  |
+| C07 Treino de dependente | ios |  |  |  |  |  |
+| C07 Treino de dependente | web |  |  |  |  |  |
 
 ## 2. Execuções
 
@@ -102,4 +123,4 @@ Cenários removidos da história. A linha sai da tabela 1 e fica aqui com a últ
 
 ## 6. Desvios e observações
 
-Nenhum.
+O teste do `api-agente` roda com o `servico-saude` real em memória: a mesma execução cobre os dois.

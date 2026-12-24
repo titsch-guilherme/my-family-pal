@@ -54,14 +54,26 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 
 | Critério | Componente | Nível | Teste | Onde roda | Execução | Resultado |
 |---|---|---|---|---|---|---|
-| C01 Sem conexão | sau, agente | unitário | `codigo/servicos/api-agente/tests/conversations/workout.test.ts` | Local (Vitest) | E1 | passou |
-| C01 Sem conexão | and, ios, web |  |  |  |  |  |
-| C02 Reabrir o app | sau, agente | — | N/A — a história só pede teste nos apps | — | — | — |
-| C02 Reabrir o app | and, ios, web |  |  |  |  |  |
-| C03 Seis horas sem atividade | sau, agente | unitário | `codigo/servicos/api-agente/tests/conversations/workout.test.ts` | Local (Vitest) | E1 | passou |
-| C03 Seis horas sem atividade | and, ios, web |  |  |  |  |  |
-| C04 No web-app | sau, agente | unitário | `codigo/servicos/api-agente/tests/conversations/workout.test.ts` | Local (Vitest) | E1 | passou |
-| C04 No web-app | and, ios, web |  |  |  |  |  |
+| C01 Sem conexão | sau | unitário | `codigo/servicos/api-agente/tests/conversations/workout.test.ts` | Local (Vitest) | E1 | passou |
+| C01 Sem conexão | agente | unitário | `codigo/servicos/api-agente/tests/conversations/workout.test.ts` | Local (Vitest) | E1 | passou |
+| C01 Sem conexão | and |  |  |  |  |  |
+| C01 Sem conexão | ios |  |  |  |  |  |
+| C01 Sem conexão | web |  |  |  |  |  |
+| C02 Reabrir o app | sau | — | N/A — a história só pede teste nos apps | — | — | — |
+| C02 Reabrir o app | agente | — | N/A — a história só pede teste nos apps | — | — | — |
+| C02 Reabrir o app | and |  |  |  |  |  |
+| C02 Reabrir o app | ios |  |  |  |  |  |
+| C02 Reabrir o app | web |  |  |  |  |  |
+| C03 Seis horas sem atividade | sau | unitário | `codigo/servicos/api-agente/tests/conversations/workout.test.ts` | Local (Vitest) | E1 | passou |
+| C03 Seis horas sem atividade | agente | unitário | `codigo/servicos/api-agente/tests/conversations/workout.test.ts` | Local (Vitest) | E1 | passou |
+| C03 Seis horas sem atividade | and |  |  |  |  |  |
+| C03 Seis horas sem atividade | ios |  |  |  |  |  |
+| C03 Seis horas sem atividade | web |  |  |  |  |  |
+| C04 No web-app | sau | unitário | `codigo/servicos/api-agente/tests/conversations/workout.test.ts` | Local (Vitest) | E1 | passou |
+| C04 No web-app | agente | unitário | `codigo/servicos/api-agente/tests/conversations/workout.test.ts` | Local (Vitest) | E1 | passou |
+| C04 No web-app | and |  |  |  |  |  |
+| C04 No web-app | ios |  |  |  |  |  |
+| C04 No web-app | web |  |  |  |  |  |
 
 ## 2. Execuções
 
@@ -92,4 +104,4 @@ Cenários removidos da história. A linha sai da tabela 1 e fica aqui com a últ
 
 ## 6. Desvios e observações
 
-Nenhum.
+O teste do `api-agente` roda com o `servico-saude` real em memória: a mesma execução cobre os dois.

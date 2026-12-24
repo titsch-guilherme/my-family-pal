@@ -59,16 +59,36 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 
 | Critério | Componente | Nível | Teste | Onde roda | Execução | Resultado |
 |---|---|---|---|---|---|---|
-| C01 Todas as séries feitas | sau, agente | unitário | `codigo/servicos/api-agente/tests/conversations/workout.test.ts` | Local (Vitest) | E1 | passou |
-| C01 Todas as séries feitas | and, ios, web |  |  |  |  |  |
-| C02 Concluir pelo painel | sau, agente | unitário | `codigo/servicos/api-agente/tests/conversations/workout.test.ts` | Local (Vitest) | E1 | passou |
-| C02 Concluir pelo painel | and, ios, web |  |  |  |  |  |
-| C03 Concluir com séries por fazer | sau, agente, and, ios, web | — | N/A — comportamento do modelo, observado em uso (ADR-0053) | — | — | — |
-| C04 Descartar | sau, agente, and, ios, web | — | N/A — comportamento do modelo, observado em uso (ADR-0053) | — | — | — |
-| C05 Sem conexão ao concluir | sau, agente | — | N/A — a história só pede teste nos apps | — | — | — |
-| C05 Sem conexão ao concluir | and, ios, web |  |  |  |  |  |
-| C06 Opções de atualizar o treino | sau, agente | — | N/A — a história só pede teste nos apps | — | — | — |
-| C06 Opções de atualizar o treino | and, ios, web |  |  |  |  |  |
+| C01 Todas as séries feitas | sau | unitário | `codigo/servicos/api-agente/tests/conversations/workout.test.ts` | Local (Vitest) | E1 | passou |
+| C01 Todas as séries feitas | agente | unitário | `codigo/servicos/api-agente/tests/conversations/workout.test.ts` | Local (Vitest) | E1 | passou |
+| C01 Todas as séries feitas | and |  |  |  |  |  |
+| C01 Todas as séries feitas | ios |  |  |  |  |  |
+| C01 Todas as séries feitas | web |  |  |  |  |  |
+| C02 Concluir pelo painel | sau | unitário | `codigo/servicos/api-agente/tests/conversations/workout.test.ts` | Local (Vitest) | E1 | passou |
+| C02 Concluir pelo painel | agente | unitário | `codigo/servicos/api-agente/tests/conversations/workout.test.ts` | Local (Vitest) | E1 | passou |
+| C02 Concluir pelo painel | and |  |  |  |  |  |
+| C02 Concluir pelo painel | ios |  |  |  |  |  |
+| C02 Concluir pelo painel | web |  |  |  |  |  |
+| C03 Concluir com séries por fazer | sau | — | N/A — comportamento do modelo, observado em uso (ADR-0053) | — | — | — |
+| C03 Concluir com séries por fazer | agente | — | N/A — comportamento do modelo, observado em uso (ADR-0053) | — | — | — |
+| C03 Concluir com séries por fazer | and | — | N/A — comportamento do modelo, observado em uso (ADR-0053) | — | — | — |
+| C03 Concluir com séries por fazer | ios | — | N/A — comportamento do modelo, observado em uso (ADR-0053) | — | — | — |
+| C03 Concluir com séries por fazer | web | — | N/A — comportamento do modelo, observado em uso (ADR-0053) | — | — | — |
+| C04 Descartar | sau | — | N/A — comportamento do modelo, observado em uso (ADR-0053) | — | — | — |
+| C04 Descartar | agente | — | N/A — comportamento do modelo, observado em uso (ADR-0053) | — | — | — |
+| C04 Descartar | and | — | N/A — comportamento do modelo, observado em uso (ADR-0053) | — | — | — |
+| C04 Descartar | ios | — | N/A — comportamento do modelo, observado em uso (ADR-0053) | — | — | — |
+| C04 Descartar | web | — | N/A — comportamento do modelo, observado em uso (ADR-0053) | — | — | — |
+| C05 Sem conexão ao concluir | sau | — | N/A — a história só pede teste nos apps | — | — | — |
+| C05 Sem conexão ao concluir | agente | — | N/A — a história só pede teste nos apps | — | — | — |
+| C05 Sem conexão ao concluir | and |  |  |  |  |  |
+| C05 Sem conexão ao concluir | ios |  |  |  |  |  |
+| C05 Sem conexão ao concluir | web |  |  |  |  |  |
+| C06 Opções de atualizar o treino | sau | — | N/A — a história só pede teste nos apps | — | — | — |
+| C06 Opções de atualizar o treino | agente | — | N/A — a história só pede teste nos apps | — | — | — |
+| C06 Opções de atualizar o treino | and |  |  |  |  |  |
+| C06 Opções de atualizar o treino | ios |  |  |  |  |  |
+| C06 Opções de atualizar o treino | web |  |  |  |  |  |
 
 ## 2. Execuções
 
@@ -99,4 +119,4 @@ Cenários removidos da história. A linha sai da tabela 1 e fica aqui com a últ
 
 ## 6. Desvios e observações
 
-Nenhum.
+O teste do `api-agente` roda com o `servico-saude` real em memória: a mesma execução cobre os dois.
