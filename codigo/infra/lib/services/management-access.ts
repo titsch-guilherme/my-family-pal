@@ -45,6 +45,14 @@ export const grantManagement = (fn: lambda.Function, side: 'command' | 'query', 
   key.grantEncryptDecrypt(fn);
 };
 
+/** Index of the trail by family or account (`DynamoAuditReader` of the kit). */
+export const AUDIT_ABOUT_INDEX = 'about';
+
+/** For a timeline: what was done to one family or account. The trail itself is read by servico-backoffice only. */
+export const grantTrailAbout = (fn: lambda.Function, { auditTable }: ManagementResources): void => {
+  fn.addToRolePolicy(new iam.PolicyStatement({ actions: ['dynamodb:Query'], resources: [`${auditTable.tableArn}/index/${AUDIT_ABOUT_INDEX}`] }));
+};
+
 /** `/api/<slug>/v1/{commands,queries}/{name}` of the management API, for the functions a service has for its operators. */
 export const managementRoutes = ({ api, authorizer }: ManagementAccess, slug: string, { command, query }: { readonly command?: lambda.IFunction; readonly query?: lambda.IFunction }): void => {
   if (command) {

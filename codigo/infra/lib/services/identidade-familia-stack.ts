@@ -16,17 +16,19 @@ import type * as kms from 'aws-cdk-lib/aws-kms';
 import type { Construct } from 'constructs';
 import type { EnvConfig } from '../../envs/_schema.ts';
 import type { FlagsAccess } from '../flags-stack.ts';
-import type { AlarmTarget } from '../observability/alarms.ts';
+import { dlqAlarm, type AlarmTarget } from '../observability/alarms.ts';
 import { serviceDist } from '../paths.ts';
 import { accountErasure, eventSource, outboxRelay, projectorQueue, pseudonymSecretAccess, serviceAlarms, serviceFunctions, serviceRoutes, subscribe } from './cqrs-service.ts';
 import { signUpSigningKeySecretName } from '../identity-stack.ts';
 import { SERVICE } from './identidade-familia-data-stack.ts';
-import { grantManagement, managementRoutes, managementVariables, type ManagementAccess } from './management-access.ts';
+import { grantManagement, grantTrailAbout, managementRoutes, managementVariables, type ManagementAccess } from './management-access.ts';
 
 export interface IdentidadeFamiliaStackProps extends StackProps {
   readonly key: kms.IKey;
   readonly writeTable: dynamodb.ITableV2;
   readonly readTable: dynamodb.ITableV2;
+  /** Timeline of the families and accounts, where the environment has a backoffice. */
+  readonly timelineTable?: dynamodb.ITableV2 | undefined;
   readonly bus: events.IEventBus;
   readonly api: apigw.HttpApi;
   readonly authorizer: HttpJwtAuthorizer;
@@ -52,6 +54,8 @@ export const testAccountKeySecretName = (env: string): string => `mfp/${env}/ide
 /** Route slug and event type prefix of the service (`/api/family/...`, `mfp.family.*`). */
 export const SLUG = 'family';
 const SOURCE = eventSource(SERVICE);
+/** Services whose events the timeline shows, with the slug of their event types. */
+const TIMELINE_SOURCES = { [SERVICE]: SLUG, alimentacao: 'nutrition', saude: 'health' };
 
 export class IdentidadeFamiliaStack extends Stack {
   constructor(scope: Construct, id: string, config: EnvConfig, props: IdentidadeFamiliaStackProps) {
@@ -209,15 +213,31 @@ export class IdentidadeFamiliaStack extends Stack {
     // Public as well: the flags marked for clients carry no personal data (ADR-0013, ADR-0066).
     props.api.addRoutes({ path: `/api/${SLUG}/v1/queries/GetFeatureFlags`, methods: [apigw.HttpMethod.GET], integration: queries });
 
-    if (props.management) {
-      // Search and records of the backoffice (RF-BKO-VISAO, ADR-0061): only reads the projections, and writes the trail.
+    if (props.management && props.timelineTable) {
+      // Timeline (RF-BKO-VISAO-006): the events of the three services -> SQS (+ DLQ) -> a table of its own, that only
+      // this function and the sign-in trigger write.
+      const timeline = fn('Timeline', serviceDist(SERVICE, 'query-side', 'timeline'), 'index.handler', { TIMELINE_TABLE: props.timelineTable.tableName, ...pseudonym.variables }, 30);
+      props.timelineTable.grant(timeline, 'dynamodb:PutItem', 'dynamodb:Query', 'dynamodb:BatchWriteItem');
+      props.key.grantEncryptDecrypt(timeline);
+      pseudonym.grantRead(timeline);
+      const { queue: timelineQueue, dlq: timelineDlq } = projectorQueue(this, prefix, timeline, 'Timeline');
+      for (const [service, slug] of Object.entries(TIMELINE_SOURCES)) {
+        subscribe(this, `Timeline-${slug}`, { ruleName: `${prefix}-timeline-${slug}`, bus: props.bus, source: eventSource(service), slug, queue: timelineQueue });
+      }
+      dlqAlarm(this, props.alarms, 'TimelineDlqAlarm', timelineDlq, `${SERVICE}-timeline`);
+
+      // Search and records of the backoffice (RF-BKO-VISAO, ADR-0061): only reads the projections, the
+      // timeline and what the trail says about one family or account, and writes the trail.
       const adminQuery = fn('AdminQuery', serviceDist(SERVICE, 'query-side', 'admin-query'), 'index.handler', {
         TABLE_NAME: props.readTable.tableName,
+        TIMELINE_TABLE: props.timelineTable.tableName,
         APP_CLIENTS: this.toJsonString(Object.fromEntries(Object.entries(props.devices).map(([device, client]) => [client.userPoolClientId, device]))),
         ...pseudonym.variables,
         ...managementVariables(this, props.management),
       });
       props.readTable.grantReadData(adminQuery);
+      props.timelineTable.grant(adminQuery, 'dynamodb:Query');
+      grantTrailAbout(adminQuery, props.management);
       pseudonym.grantRead(adminQuery);
       grantManagement(adminQuery, 'query', props.management);
 
