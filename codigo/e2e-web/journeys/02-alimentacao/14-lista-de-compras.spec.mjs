@@ -18,9 +18,9 @@
 // target each of the two members has one portion. The portions are whole tens of grams, so nothing is rounded.
 import { expect, openSignIn, signInWithPassword, test, tick, watchCommands } from '../../support/journey.mjs';
 
-const CHICKEN = 'Chicken, broiler or fryers, breast, skinless, boneless, meat only, cooked, grilled';
-const RICE = 'Rice, white, long-grain, regular, enriched, cooked';
-const BANANA = 'Bananas, raw';
+const CHICKEN = 'Frango, peito, sem pele, sem osso, só a carne, grelhado';
+const RICE = 'Arroz, branco, grão longo, comum, enriquecido, cozido';
+const BANANA = 'Bananas, cruas';
 /** Grams of chicken in one portion of each recipe. */
 const CHICKEN_IN = { 'Frango grelhado': 150, 'Frango com arroz': 100 };
 const PEOPLE = 2;
@@ -163,10 +163,10 @@ test('[RF-ALI-COMPRAS-001][RF-ALI-COMPRAS-002][RF-ALI-COMPRAS-003][RF-ALI-COMPRA
     await lia.getByRole('button', { name: 'Vincular conta' }).click();
     await expect(lia).not.toHaveURL(/\/invite\//);
     await page.goto(`${env.appUrl}recipes`);
-    const chicken = (amount) => ({ query: 'chicken breast', food: CHICKEN, amount });
+    const chicken = (amount) => ({ query: 'peito de frango grelhado', food: CHICKEN, amount });
     await newRecipe(page, { name: 'Banana amassada', category: 'Café da manhã', ingredients: [{ query: 'banana', food: BANANA, amount: 240 }] });
     await newRecipe(page, { name: 'Frango grelhado', category: 'Almoço e jantar', ingredients: [chicken(300)] });
-    await newRecipe(page, { name: 'Frango com arroz', category: 'Almoço e jantar', ingredients: [chicken(200), { query: 'rice white cooked', food: RICE, amount: 160 }] });
+    await newRecipe(page, { name: 'Frango com arroz', category: 'Almoço e jantar', ingredients: [chicken(200), { query: 'arroz branco cozido', food: RICE, amount: 160 }] });
   });
 
   await test.step('pelo ícone do Cardápio, a lista vazia explica de onde vêm os itens (COMPRAS-001 C01 e C03)', async () => {
