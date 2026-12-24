@@ -163,15 +163,68 @@ import Testing
         if case .failed = m.workout {} else { Issue.record("the workout card should show its error") }
     }
 
+    /// Another person answers from the second read on; a read held by `gate` answers when the test opens it.
+    private actor Accounts {
+        private var reads = 0
+        private var held: CheckedContinuation<Void, Never>?
+        private var arrived: CheckedContinuation<Void, Never>?
+        private let hold: Int?
+        init(hold: Int? = nil) { self.hold = hold }
+        func read() async -> Int {
+            reads += 1
+            let n = reads
+            if n == hold {
+                await withCheckedContinuation { held = $0; arrived?.resume(); arrived = nil }
+            }
+            return n
+        }
+        func waitForHeld() async { if held == nil { await withCheckedContinuation { arrived = $0 } } }
+        func open() { held?.resume(); held = nil }
+    }
+
+    private struct TwoAccounts: HomeGateway {
+        let inner = FakeHomeGateway()
+        let accounts: Accounts
+        func myContext() async throws -> HomeContext {
+            if await accounts.read() == 1 { return try await inner.myContext() }
+            return HomeContext(displayName: "Ana", familyId: "F-OUTRA", memberId: "M-ANA", isAdmin: false)
+        }
+        func weekMenu(familyId: String, weekStart: LocalDate) async throws -> WeekMenu? {
+            familyId == "F-SILVA" ? try await inner.weekMenu(familyId: familyId, weekStart: weekStart) : nil
+        }
+        func failedInvites(familyId: String) async throws -> [FailedInvite] { try await inner.failedInvites(familyId: familyId) }
+        func workoutPlan(familyId: String, memberId: String) async throws -> WorkoutPlanView? { nil }
+        func otherMembers(familyId: String, memberId: String) async throws -> Int { 0 }
+        func recipes(familyId: String) async throws -> Int { 0 }
+        func ownWorkouts(familyId: String, memberId: String) async throws -> Int { 0 }
+        func ownConversations() async throws -> Int? { nil }
+    }
+
     @Test("Signing out empties the Home, and the next person reads their own (DIV-1381)")
     func signedOutForgets() async {
-        let late = Late()
-        let m = await lateHome(late) { $0 == 1 ? nil : HomeContext(displayName: "Ana", familyId: "F-OUTRA", memberId: "M-ANA", isAdmin: false) }
+        let m = await model(gateway: TwoAccounts(accounts: Accounts()))
         #expect(m.context.value?.displayName == "Guilherme")
+        #expect(m.meal.value??.meal.recipeName == "Salada de grão-de-bico")
         m.sessionName = "Guilherme Silva"
         m.signedOut()
-        #expect(m.context.value == nil && m.sessionName == nil && !m.answered)
+        #expect(m.context.value == nil && m.sessionName == nil && m.savedAt == nil)
         if case .loading = m.meal {} else { Issue.record("the meal of who left should be gone") }
+        if case .loading = m.notices {} else { Issue.record("the notices of who left should be gone") }
+        await m.start(HomeLaunched())
+        #expect(m.context.value?.displayName == "Ana")
+        #expect(m.meal.value.map { $0 == nil } == true)
+    }
+
+    @Test("A read that was on its way when the person signed out is dropped (DIV-1381)")
+    func readInFlightIsDropped() async {
+        let accounts = Accounts(hold: 1)
+        let m = HomeModel(gateway: TwoAccounts(accounts: accounts), preferences: MemberPreferencesStore(), clock: { FakeHomeGateway.timeOf(nil) })
+        let reading = Task { await m.start(HomeLaunched()) }
+        await accounts.waitForHeld()
+        m.signedOut()
+        await accounts.open()
+        await reading.value
+        #expect(m.context.value == nil)
         await m.start(HomeLaunched())
         #expect(m.context.value?.displayName == "Ana")
     }
