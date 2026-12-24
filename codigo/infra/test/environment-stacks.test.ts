@@ -150,8 +150,8 @@ describe.each(['dev', 'prod'] as const)('environment app %s', (env) => {
   it.runIf(env === 'dev')('svc-agente: reaches its own table and nothing of the other services', () => {
     const stack = services.find((s) => s.name === 'mfp-dev-svc-agente')!;
     const tables = statements(stack).filter((s) => actions(s).some((action) => action.startsWith('dynamodb:')));
-    // The answers, and the erasure of a deleted account.
-    expect(tables).toHaveLength(2);
+    // The answers, what people send to the team, and the erasure of a deleted account.
+    expect(tables).toHaveLength(3);
     for (const table of tables) {
       expect(actions(table)).not.toContain('dynamodb:Scan');
       expect(new Set(JSON.stringify(table.Resource).match(/mfp-dev-[a-z-]+/g))).toEqual(new Set(['mfp-dev-svc-agente-data']));

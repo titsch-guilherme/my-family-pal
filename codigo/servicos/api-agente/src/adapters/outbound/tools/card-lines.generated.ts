@@ -1160,6 +1160,22 @@ export const TEXTS = {
       "Dieta e alergias"
     ]
   },
+  "role.admin": {
+    "en-US": [
+      "Admin"
+    ],
+    "pt-BR": [
+      "Administrador"
+    ]
+  },
+  "role.member": {
+    "en-US": [
+      "Member"
+    ],
+    "pt-BR": [
+      "Membro"
+    ]
+  },
   "session.seconds": {
     "en-US": [
       "{seconds} s"
