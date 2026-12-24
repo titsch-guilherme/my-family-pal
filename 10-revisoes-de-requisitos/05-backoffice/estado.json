@@ -4296,6 +4296,12 @@
         "em": "2026-12-24T11:44:11",
         "confirmado_por": "Guilherme, chat do projeto (\"R20 aprovado\"), 2026-12-24 11:42 UTC"
       }
+    },
+    {
+      "rodada": "2026-12-24-r21",
+      "gerada_em": "2026-12-24T12:08:56",
+      "itens": 194,
+      "registrada_em": null
     }
   ],
   "auditorias": [
