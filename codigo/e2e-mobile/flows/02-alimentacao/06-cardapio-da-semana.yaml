@@ -87,7 +87,7 @@ onFlowComplete:
       NOME: "Banana amassada"
       CATEGORIA: "Café da manhã"
       BUSCA: "banana"
-      ALIMENTO: "Bananas, raw"
+      ALIMENTO: "Bananas, cruas"
       GRAMAS: "240"
 - runFlow:
     file: ../../subflows/nova-receita.yaml
@@ -95,8 +95,8 @@ onFlowComplete:
       BOTAO: "Adicionar"
       NOME: "Frango grelhado"
       CATEGORIA: "Almoço e jantar"
-      BUSCA: "chicken breast"
-      ALIMENTO: "Chicken, broiler or fryers, breast, skinless, boneless, meat only, cooked, grilled"
+      BUSCA: "peito de frango grelhado"
+      ALIMENTO: "Frango, peito, sem pele, sem osso, só a carne, grelhado"
       GRAMAS: "300"
 - runFlow:
     file: ../../subflows/nova-receita.yaml
@@ -104,8 +104,8 @@ onFlowComplete:
       BOTAO: "Adicionar"
       NOME: "Arroz branco"
       CATEGORIA: "Almoço e jantar"
-      BUSCA: "rice white cooked"
-      ALIMENTO: "Rice, white, long-grain, regular, enriched, cooked"
+      BUSCA: "arroz branco cozido"
+      ALIMENTO: "Arroz, branco, grão longo, comum, enriquecido, cozido"
       GRAMAS: "300"
 - runFlow:
     file: ../../subflows/nova-receita.yaml
@@ -113,8 +113,8 @@ onFlowComplete:
       BOTAO: "Adicionar"
       NOME: "Iogurte com aveia"
       CATEGORIA: "Lanches"
-      BUSCA: "yogurt"
-      ALIMENTO: "Yogurt, plain, nonfat"
+      BUSCA: "iogurte natural desnatado"
+      ALIMENTO: "Iogurte, natural, desnatado"
       GRAMAS: "300"
 - runFlow:
     file: ../../subflows/nova-receita.yaml
@@ -122,8 +122,8 @@ onFlowComplete:
       BOTAO: "Adicionar"
       NOME: "Pasta de amendoim"
       CATEGORIA: "Lanches"
-      BUSCA: "peanut butter"
-      ALIMENTO: "Peanut butter, smooth style, with salt.*"
+      BUSCA: "pasta de amendoim"
+      ALIMENTO: "Pasta de amendoim, lisa, com sal.*"
       GRAMAS: "64"
 - scrollUntilVisible:
     element: "Pasta de amendoim"

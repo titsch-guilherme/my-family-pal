@@ -82,7 +82,7 @@ onFlowComplete:
       NOME: "Banana amassada"
       CATEGORIA: "Café da manhã"
       BUSCA: "banana"
-      ALIMENTO: "Bananas, raw"
+      ALIMENTO: "Bananas, cruas"
       GRAMAS: "240"
 - runFlow:
     file: ../../subflows/nova-receita.yaml
@@ -90,8 +90,8 @@ onFlowComplete:
       BOTAO: "Adicionar"
       NOME: "Frango grelhado"
       CATEGORIA: "Almoço e jantar"
-      BUSCA: "chicken breast"
-      ALIMENTO: "Chicken, broiler or fryers, breast, skinless, boneless, meat only, cooked, grilled"
+      BUSCA: "peito de frango grelhado"
+      ALIMENTO: "Frango, peito, sem pele, sem osso, só a carne, grelhado"
       GRAMAS: "300"
 - runFlow:
     file: ../../subflows/nova-receita.yaml
@@ -99,8 +99,8 @@ onFlowComplete:
       BOTAO: "Adicionar"
       NOME: "Iogurte com aveia"
       CATEGORIA: "Lanches"
-      BUSCA: "yogurt"
-      ALIMENTO: "Yogurt, plain, nonfat"
+      BUSCA: "iogurte natural desnatado"
+      ALIMENTO: "Iogurte, natural, desnatado"
       GRAMAS: "300"
 - extendedWaitUntil:
     visible: "Iogurte com aveia"
@@ -201,9 +201,9 @@ onFlowComplete:
     visible: "Editar receita"
     timeout: 15000
 - scrollUntilVisible:
-    element: "Chicken, broiler or fryers, breast, skinless, boneless, meat only, cooked, grilled"
+    element: "Frango, peito, sem pele, sem osso, só a carne, grelhado"
     direction: DOWN
-- tapOn: "Chicken, broiler or fryers, breast, skinless, boneless, meat only, cooked, grilled"
+- tapOn: "Frango, peito, sem pele, sem osso, só a carne, grelhado"
 - extendedWaitUntil:
     visible: "Medida: gramas.*"
     timeout: 15000

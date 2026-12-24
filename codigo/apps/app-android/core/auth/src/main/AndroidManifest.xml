@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" xmlns:tools="http://schemas.android.com/tools">
     <application>
         <!-- Volta do managed login do Cognito (Authorization Code + PKCE, ADR-0015). O esquema vem do flavor
              (`authRedirectScheme`, o applicationId): com.myfamilypal.app.dev:/oauth2redirect. -->
@@ -7,7 +7,8 @@
             android:name="com.myfamilypal.core.auth.AuthRedirectActivity"
             android:exported="true"
             android:theme="@android:style/Theme.Translucent.NoTitleBar">
-            <intent-filter>
+            <!-- AppLinkUrlError: an app scheme (RFC 8252), not a web link; it has no host. -->
+            <intent-filter tools:ignore="AppLinkUrlError">
                 <action android:name="android.intent.action.VIEW" />
                 <category android:name="android.intent.category.DEFAULT" />
                 <category android:name="android.intent.category.BROWSABLE" />

@@ -161,7 +161,7 @@ onFlowComplete:
     file: ../../subflows/registrar-no-diario.yaml
     env:
       BUSCA: "banana"
-      ALIMENTO: "Bananas, raw"
+      ALIMENTO: "Bananas, cruas"
       GRAMAS: "100"
 
 # Escolher a data no calendário e voltar com Hoje (DIARIO-002 C02).
@@ -195,13 +195,13 @@ onFlowComplete:
 - tapOn: "Buscar alimento ou receita"
 - inputText: "banana"
 - extendedWaitUntil:
-    visible: "Bananas, raw"
+    visible: "Bananas, cruas"
     timeout: 20000
 - runFlow: ../../subflows/fechar-teclado.yaml
 - scrollUntilVisible:
-    element: "Bananas, raw"
+    element: "Bananas, cruas"
     direction: DOWN
-- tapOn: "Bananas, raw"
+- tapOn: "Bananas, cruas"
 - extendedWaitUntil:
     visible: "Quanto\\?"
     timeout: 15000
@@ -246,7 +246,7 @@ onFlowComplete:
 - assertVisible: "71"
 - tapOn: "Registrar"
 - extendedWaitUntil:
-    visible: "Bananas, raw registrado no café da manhã."
+    visible: "Bananas, cruas registrado no café da manhã."
     timeout: 20000
 
 # Trocar a refeição antes de registrar: o item entra no lanche da tarde (DIARIO-003 C03).
@@ -265,8 +265,8 @@ onFlowComplete:
 - runFlow:
     file: ../../subflows/registrar-no-diario.yaml
     env:
-      BUSCA: "yogurt"
-      ALIMENTO: "Yogurt, plain, nonfat"
+      BUSCA: "iogurte natural desnatado"
+      ALIMENTO: "Iogurte, natural, desnatado"
       GRAMAS: "100"
 - scrollUntilVisible:
     element: "Consumido 121 kcal hoje"
@@ -276,24 +276,24 @@ onFlowComplete:
     env:
       REFEICAO: "Lanche da tarde"
 - assertVisible:
-    text: "Yogurt, plain, nonfat.*"
+    text: "Iogurte, natural, desnatado.*"
     below: "Lanche da tarde"
 - runFlow:
     file: ../../subflows/conferir-linha.yaml
     env:
-      LINHA: "Yogurt, plain, nonfat"
+      LINHA: "Iogurte, natural, desnatado"
       VALOR: "50 kcal"
 - runFlow:
     file: ../../subflows/ir-para-refeicao-do-diario.yaml
     env:
       REFEICAO: "Café da manhã"
 - assertVisible:
-    text: "Bananas, raw.*"
+    text: "Bananas, cruas.*"
     below: "Café da manhã"
 - runFlow:
     file: ../../subflows/conferir-linha.yaml
     env:
-      LINHA: "Bananas, raw"
+      LINHA: "Bananas, cruas"
       VALOR: "71 kcal"
 
 # O botão Adicionar lista as refeições, uma marcada pelo horário, e Exercício; Almoço abre a busca do almoço
@@ -417,7 +417,7 @@ onFlowComplete:
     file: ../../subflows/ir-para-refeicao-do-diario.yaml
     env:
       REFEICAO: "Café da manhã"
-- tapOn: "Bananas, raw.*"
+- tapOn: "Bananas, cruas.*"
 - tapOn: "Alterar quantidade, medida ou refeição"
 - extendedWaitUntil:
     visible: "Quantidade"
@@ -445,12 +445,12 @@ onFlowComplete:
     env:
       REFEICAO: "Jantar"
 - assertVisible:
-    text: "Bananas, raw.*"
+    text: "Bananas, cruas.*"
     below: "Jantar"
 - runFlow:
     file: ../../subflows/conferir-linha.yaml
     env:
-      LINHA: "Bananas, raw"
+      LINHA: "Bananas, cruas"
       VALOR: "89 kcal"
 
 # Remover sem confirmação, com Desfazer (DIARIO-008 C03).
@@ -458,20 +458,20 @@ onFlowComplete:
     file: ../../subflows/ir-para-refeicao-do-diario.yaml
     env:
       REFEICAO: "Lanche da tarde"
-- tapOn: "Yogurt, plain, nonfat.*"
+- tapOn: "Iogurte, natural, desnatado.*"
 - tapOn: "Remover"
 - extendedWaitUntil:
     visible: "Item removido."
     timeout: 15000
-- assertNotVisible: "Yogurt, plain, nonfat.*"
+- assertNotVisible: "Iogurte, natural, desnatado.*"
 - tapOn: "Desfazer"
 - extendedWaitUntil:
-    visible: "Yogurt, plain, nonfat.*"
+    visible: "Iogurte, natural, desnatado.*"
     timeout: 20000
-- tapOn: "Yogurt, plain, nonfat.*"
+- tapOn: "Iogurte, natural, desnatado.*"
 - tapOn: "Remover"
 - extendedWaitUntil:
-    notVisible: "Yogurt, plain, nonfat.*"
+    notVisible: "Iogurte, natural, desnatado.*"
     timeout: 15000
 
 # O favorito vai para a aba Favoritos; Recentes traz a última quantidade (DIARIO-009 C01 e C02).
@@ -479,7 +479,7 @@ onFlowComplete:
     file: ../../subflows/ir-para-refeicao-do-diario.yaml
     env:
       REFEICAO: "Jantar"
-- tapOn: "Bananas, raw.*"
+- tapOn: "Bananas, cruas.*"
 - tapOn: "Marcar como favorito"
 - extendedWaitUntil:
     notVisible: "Marcar como favorito"
@@ -489,20 +489,20 @@ onFlowComplete:
     env:
       REFEICAO: "Café da manhã"
 - extendedWaitUntil:
-    visible: "Bananas, raw"
+    visible: "Bananas, cruas"
     timeout: 15000
 - assertVisible: "100 g · 89 kcal"
 - tapOn: "Favoritos"
 - extendedWaitUntil:
-    visible: "Bananas, raw"
+    visible: "Bananas, cruas"
     timeout: 15000
 
 # Copiar o café da manhã de ontem soma aos itens de hoje (DIARIO-010 C01 e C02).
 - runFlow:
     file: ../../subflows/registrar-no-diario.yaml
     env:
-      BUSCA: "yogurt"
-      ALIMENTO: "Yogurt, plain, nonfat"
+      BUSCA: "iogurte natural desnatado"
+      ALIMENTO: "Iogurte, natural, desnatado"
       GRAMAS: "100"
 - runFlow:
     file: ../../subflows/ir-para-refeicao-do-diario.yaml
@@ -511,7 +511,7 @@ onFlowComplete:
 # O registro novo entra na lista e empurra os botões: o toque espera por ele.
 - extendedWaitUntil:
     visible:
-      text: "Yogurt, plain, nonfat.*"
+      text: "Iogurte, natural, desnatado.*"
       below: "Café da manhã"
     timeout: 15000
 - waitForAnimationToEnd
@@ -530,10 +530,10 @@ onFlowComplete:
     env:
       REFEICAO: "Café da manhã"
 - assertVisible:
-    text: "Bananas, raw.*"
+    text: "Bananas, cruas.*"
     below: "Café da manhã"
 - assertVisible:
-    text: "Yogurt, plain, nonfat.*"
+    text: "Iogurte, natural, desnatado.*"
     below: "Café da manhã"
 - runFlow:
     file: ../../subflows/conferir-linha.yaml

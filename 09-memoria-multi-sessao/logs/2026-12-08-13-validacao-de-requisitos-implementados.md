@@ -6,6 +6,7 @@ data: 2026-12-08
 executado_por: Claude (Opus 5.5)
 pedido: 98-prompt/2026-12-08-006-validacao-de-requisitos-implementados.md
 atualizado: 2026-12-08
+resumo: "Validação de requisitos implementados: registro por RF (critério → teste → execução → evidência) com base validada por hash e regras de revalidação quando requisito ou design mudam, em `06-qualidade/validacoes`, script e skill `validar-requisito`"
 ---
 
 # Iteração 13 — Validação de requisitos implementados (`06-qualidade/validacoes`)

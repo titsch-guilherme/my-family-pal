@@ -24,8 +24,8 @@ const nameOf = (goal: Goal, { locale }: ToolContext): string => {
   return [generated, `${goal.performanceName}: ${generated}`].includes(goal.title) ? measureLabel(goal, locale) : goal.title;
 };
 
-const rangeOf = (goal: Pick<Goal, 'initialValue' | 'targetValue'> & Measured, { locale }: ToolContext): string =>
-  `${amountLabel(goal.initialValue, goal, locale)} → ${amountLabel(goal.targetValue, goal, locale)}`;
+const rangeOf = (goal: Pick<Goal, 'initialValue' | 'targetValue'> & Measured, context: ToolContext): string =>
+  `${amountLabel(goal.initialValue, goal, context)} → ${amountLabel(goal.targetValue, goal, context)}`;
 
 const dueOf = (deadline: unknown, context: ToolContext): string =>
   deadline ? textOf('goals.due', context.locale, { date: dayLabel(String(deadline), context) }) : textOf('goals.noDeadline', context.locale);
@@ -116,7 +116,7 @@ export const recordBodyAssessment = card(async (read, args, context) => {
   const whose = await targetOf(read, context, String(args.memberId));
   if (isRefusal(whose)) return whose;
   const measures = args.measures as ReadonlyArray<{ readonly measureId: string; readonly value: number }>;
-  const values = measures.map((each) => `${measureLabel(each, locale)} ${amountLabel(each.value, each, locale)}`);
+  const values = measures.map((each) => `${measureLabel(each, locale)} ${amountLabel(each.value, each, context)}`);
   return {
     title: 'assessment.confirmTitle',
     params: { date: dayLabel(String(args.date), context) },

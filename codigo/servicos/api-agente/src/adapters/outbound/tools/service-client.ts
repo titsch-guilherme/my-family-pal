@@ -1,5 +1,6 @@
 import { Headers, type ServiceSlug } from '@mfp/contracts';
 import { DomainError, ForbiddenError, UnauthorizedError, commandRoutePath, queryRoutePath } from '@mfp/service-kit';
+import type { Locale } from '../../../domain/message-request.ts';
 import type { Caller } from '../../../ports/caller.ts';
 
 export type Fetch = (url: string, init: RequestInit) => Promise<Response>;
@@ -24,6 +25,8 @@ export interface CommandOptions {
 export interface QueryOptions {
   readonly params?: Readonly<Record<string, unknown>>;
   readonly conversationId?: string;
+  /** Language of the names of the catalogs, for the services that answer with them. */
+  readonly locale?: Locale;
 }
 
 /** `failed`: no usable answer, already counting the automatic repetition. */
@@ -45,10 +48,10 @@ export class ServiceClient {
     this.#fetch = fetchImpl;
   }
 
-  ask(caller: Caller, slug: ServiceSlug, name: string, { params = {}, conversationId }: QueryOptions = {}): Promise<ServiceOutcome> {
+  ask(caller: Caller, slug: ServiceSlug, name: string, { params = {}, conversationId, locale }: QueryOptions = {}): Promise<ServiceOutcome> {
     const url = new URL(queryRoutePath({ slug, major: 1, name }), this.#baseUrl);
     for (const [param, value] of Object.entries(params)) url.searchParams.set(param, String(value));
-    return this.#call(url.href, { method: 'GET', headers: this.#headers(caller, conversationId) }, TIMEOUT_MS);
+    return this.#call(url.href, { method: 'GET', headers: { ...this.#headers(caller, conversationId), ...(locale ? { 'accept-language': locale } : {}) } }, TIMEOUT_MS);
   }
 
   /** The automatic repetition carries the same key, so the command never executes twice (ADR-0063 §4). */

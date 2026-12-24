@@ -4,7 +4,7 @@ status: gerado
 rf: RF-INI-PAINEL-012
 deriva_de: [01-requisitos-funcionais/07-inicio/capacidades/painel-da-familia]
 afeta: [app-android, app-ios, web-app]
-atualizado: 2026-12-22
+atualizado: 2026-12-24
 ---
 
 # RF-INI-PAINEL-012 — Widget Cardápio da semana

@@ -142,12 +142,12 @@ onFlowComplete:
     visible: "Buscar alimento"
     timeout: 15000
 - tapOn: "Buscar alimento"
-- inputText: "yogurt"
+- inputText: "iogurte natural desnatado"
 - extendedWaitUntil:
-    visible: "Yogurt, plain, nonfat"
+    visible: "Iogurte, natural, desnatado"
     timeout: 20000
 - runFlow: ../../subflows/fechar-teclado.yaml
-- tapOn: "Yogurt, plain, nonfat"
+- tapOn: "Iogurte, natural, desnatado"
 - extendedWaitUntil:
     visible: "Informação nutricional.*"
     timeout: 15000
@@ -160,7 +160,7 @@ onFlowComplete:
     visible: "Da família \\(1\\)"
     timeout: 20000
 - tapOn:
-    text: "Yogurt, plain, nonfat"
+    text: "Iogurte, natural, desnatado"
     index: 0
 - extendedWaitUntil:
     visible: "Informação nutricional.*"
@@ -255,8 +255,8 @@ onFlowComplete:
 - runFlow:
     file: ../../subflows/adicionar-ingrediente.yaml
     env:
-      BUSCA: "yogurt"
-      ALIMENTO: "Yogurt, plain, nonfat"
+      BUSCA: "iogurte natural desnatado"
+      ALIMENTO: "Iogurte, natural, desnatado"
       GRAMAS: "200"
 - waitForAnimationToEnd
 - tapOn: "Salvar receita"
@@ -264,5 +264,5 @@ onFlowComplete:
     visible: "Vitamina de iogurte"
     timeout: 30000
 - extendedWaitUntil:
-    visible: "Contém leite \\(yogurt, plain, nonfat\\): atenção à intolerância à lactose de Marina Teste.*"
+    visible: "Contém leite \\(iogurte, natural, desnatado\\): atenção à intolerância à lactose de Marina Teste.*"
     timeout: 20000

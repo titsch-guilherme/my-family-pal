@@ -123,7 +123,7 @@ describe('monitoring stack', () => {
     template.resourceCountIs('AWS::CloudWatch::Alarm', 2);
     // Every CQRS service on the dashboards, not only identity (TRV-018).
     const dashboards = JSON.stringify(template.findResources('AWS::CloudWatch::Dashboard'));
-    for (const service of ['servico-identidade-familia', 'servico-saude', 'servico-alimentacao', 'servico-lista-de-espera']) expect(dashboards).toContain(`MyFamilyPal/${service}`);
+    for (const service of ['servico-identidade-familia', 'servico-saude', 'servico-alimentacao', 'servico-tarefas-e-calendario', 'servico-lista-de-espera']) expect(dashboards).toContain(`MyFamilyPal/${service}`);
     template.hasResourceProperties('AWS::CloudWatch::Dashboard', { DashboardName: 'mfp-dev-visao-geral' });
     template.hasResourceProperties('AWS::CloudWatch::Dashboard', { DashboardName: 'mfp-dev-mensageria-e-dados' });
   });
