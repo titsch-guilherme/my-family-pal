@@ -16,6 +16,7 @@ onFlowComplete:
 #
 # Cobre (requisito · caso), como registra a matriz de cobertura do módulo:
 #   RF-SAU-TREINO-003 · C01 Treino válido
+#   RF-SAU-TREINO-007 · C04 Registro rápido sem a execução
 #
 # RF-SAU-EXERCICIO-001 C05 fica de fora: o cenário parte de "Adicionar exercício" de um treino que já existe e pede
 # que os escolhidos entrem no fim dele com 3 séries e o descanso padrão; esta jornada cria o treino pelo Novo treino e
@@ -67,3 +68,23 @@ onFlowComplete:
     timeout: 30000
 - assertNotVisible: "Nenhum treino ainda"
 - takeScreenshot: ${PLAT}-e2e-03-03-treino-listado
+
+# Registro rápido: pelas ações do treino, com a data, a hora e a duração sugeridas, sem passar pela execução.
+- tapOn: ".*2 exercícios.*"
+- extendedWaitUntil:
+    visible: "Ações do treino"
+    timeout: 20000
+- tapOn: "Ações do treino"
+- extendedWaitUntil:
+    visible: ".*Registrar como feito.*"
+    timeout: 10000
+- tapOn: ".*Registrar como feito.*"
+- extendedWaitUntil:
+    visible: "Registrar treino feito"
+    timeout: 10000
+- takeScreenshot: ${PLAT}-e2e-03-03-registrar-feito
+- tapOn: "Registrar"
+- extendedWaitUntil:
+    visible: ".* registrado hoje.*"
+    timeout: 30000
+- assertNotVisible: "Registrar treino feito"
