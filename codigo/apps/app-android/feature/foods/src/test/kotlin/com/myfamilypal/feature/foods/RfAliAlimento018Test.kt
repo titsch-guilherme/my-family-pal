@@ -1,5 +1,8 @@
 package com.myfamilypal.feature.foods
 
+import androidx.compose.ui.semantics.SemanticsProperties
+import androidx.compose.ui.test.SemanticsMatcher
+import androidx.compose.ui.test.hasText
 import com.myfamilypal.core.common.MfpResult
 import com.myfamilypal.feature.foods.adapters.inbound.FoodsNotice
 import com.myfamilypal.feature.foods.domain.CompositeFoodInput
@@ -59,6 +62,8 @@ class RfAliAlimento018Test : FoodsScreenTest() {
         s.exists("73")
         s.exists("Carboidrato 13 g · Proteína 2 g · Gordura 2 g")
         s.exists("A porção é a soma dos ingredientes: 210 g.")
+        // A screen reader hears the sum itself when it changes, not only a label.
+        compose.onNode(hasText("73") and hasText("Carboidrato 13 g", substring = true) and SemanticsMatcher.keyIsDefined(SemanticsProperties.LiveRegion)).assertExists()
         listOf("150 mL · 3 kcal", "50 mL · 31 kcal", "10 g · 39 kcal").forEach { s.exists(it) }
         s.click("Salvar")
         val food = assertNotNull(latteFood())

@@ -13,7 +13,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.LiveRegionMode
-import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
@@ -66,8 +65,8 @@ internal fun CompositeFields(form: FoodForm, editing: Boolean, servingNameError:
         maxLength = 40,
     )
     if (form.ingredients.isNotEmpty()) {
-        val label = stringResource(R.string.nutrition_calories)
-        Panel(Modifier.semantics { contentDescription = label; liveRegion = LiveRegionMode.Polite }) {
+        // Read as one text when an ingredient changes the sum: serving, calories and macros.
+        Panel(Modifier.semantics(mergeDescendants = true) { liveRegion = LiveRegionMode.Polite }) {
             Note(stringResource(R.string.foods_composite_serving, form.servingName.trim().ifEmpty { stringResource(R.string.nutrition_serving) }, amount))
             Row(verticalAlignment = Alignment.Bottom, horizontalArrangement = Arrangement.spacedBy(4.dp)) {
                 // sx-big: Fraunces 600 34/1.1, the unit in DM Sans 500 14.
