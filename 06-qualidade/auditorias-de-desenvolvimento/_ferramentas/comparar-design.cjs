@@ -310,6 +310,12 @@ async function compararNoNavegador({ protoUrl, implUrl, largura, busca, corte, m
         // do protótipo (proto-dock) não fazem parte dela.
         const wp = nav ? w - nav.implementacao + nav.prototipo : w;
         await page.setViewportSize({ width: wp, height: h });
+        // Com `landing-size.js` (telas do backoffice), a janela folgada abriu a página dentro da moldura de tamanho: na
+        // largura exata ela reabre sem a moldura.
+        if (await page.evaluate(() => Boolean(window.mfpLandingSize))) {
+          await page.goto(url.pathToFileURL(proto).href + '?' + q.toString(), { waitUntil: 'load' });
+          await page.waitForTimeout(600);
+        }
         await page.addStyleTag({ content: '.proto-dock { display: none !important; }' });
         await page.waitForTimeout(400);
         await page.screenshot({ path: protoPng });
@@ -347,7 +353,7 @@ async function compararNoNavegador({ protoUrl, implUrl, largura, busca, corte, m
   await browser.close();
   const comparacoes = [...resultado.values()].filter((c) => man.some((m) => m.arquivo === c.arquivo))
     .sort((a, b) => a.arquivo.localeCompare(b.arquivo));
-  fs.writeFileSync(jsonP, JSON.stringify({ modulo: mod, limiar, metodo: 'imagens com desfoque leve; só regiões com conteúdo (fundo liso igual nas duas é ignorado); nota = 0,5 × estrutura (SSIM da luminância, alinhamento vertical) + 0,3 × layout (cobertura das áreas com conteúdo) + 0,2 × cor (histogramas RGB); divergência localizada = bloco ≥ 2% da tela com componente a mais, faltando ou fundo de outro tom', atualizado: new Date().toISOString().slice(0, 19), comparacoes }, null, 2) + '\n');
+  fs.writeFileSync(jsonP, JSON.stringify({ modulo: mod, limiar, metodo: 'imagens com desfoque leve; só regiões com conteúdo (fundo liso igual nas duas é ignorado); nota = 0,5 × estrutura (SSIM da luminância, alinhamento vertical) + 0,3 × layout (cobertura das áreas com conteúdo) + 0,2 × cor (histogramas RGB); divergência localizada = bloco ≥ 2% da tela com componente a mais, faltando ou fundo de outro tom', comparacoes }, null, 2) + '\n');
   const abaixo = comparacoes.filter((c) => c.aderencia < limiar || (c.regioes || []).length).length;
   console.log(`\n${n} comparação(ões) nesta rodada; ${comparacoes.length - abaixo}/${comparacoes.length} aprovadas (≥ ${(limiar * 100).toFixed(0)}% e sem divergência localizada). Resultado em ${path.relative(raiz, jsonP)}`);
 })().catch((e) => { console.error(e); process.exit(1); });

@@ -74,6 +74,12 @@
             <span class="mfp-list-item__content"><span class="mfp-list-item__title">Treinos</span></span>
             <span class="mfp-list-item__trailing"><svg class="mfp-list-item__chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></span>
           </a></li>
+          <!-- Padrões de série do dependente (RF-SAU-TREINO-019 C05): quem muda é o responsável, com ou sem conta vinculada -->
+          <li><button type="button" class="mfp-list-item mfp-list-item--compact" onClick="{{openTraining}}">
+            <span class="mfp-list-item__leading"><span class="mfp-list-item__icon mfp-list-item__icon--saude" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"></path><circle cx="16" cy="7" r="2"></circle><circle cx="8" cy="17" r="2"></circle></svg></span></span>
+            <span class="mfp-list-item__content"><span class="mfp-list-item__title">Padrões de treino</span></span>
+            <span class="mfp-list-item__trailing"><svg class="mfp-list-item__chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></span>
+          </button></li>
         </ul>
       </section>
 
@@ -106,6 +112,27 @@
       </div>
     </sc-if>
 
+    <sc-if value="{{hasTraining}}">
+      <!-- Folha "Padrões de treino" (RF-SAU-TREINO-019; RN-SAU-TREINO-019). Os quatro valores são salvos juntos -->
+      <div class="proto-overlay">
+        <div class="mfp-scrim mfp-scrim--contained" onClick="{{closeTraining}}"></div>
+        <section class="mfp-sheet mfp-sheet--contained" aria-labelledby="tr-t">
+          <span class="mfp-sheet__handle" aria-hidden="true"></span>
+          <div class="mfp-sheet__header"><h2 class="mfp-sheet__title" id="tr-t">Padrões de treino</h2><button type="button" class="mfp-icon-button" aria-label="Fechar" onClick="{{closeTraining}}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"></path></svg></button></div>
+          <p class="mfp-sheet__body">{{trainingBody}}</p>
+          <div class="mfp-field-row" style="grid-template-columns:1fr 1fr">
+            <sc-for list="{{trainingFields}}" as="f">
+              <div class="{{f.cls}}">
+                <label class="mfp-field__label" for="{{f.id}}">{{f.label}}</label>
+                <div class="mfp-field__control"><input class="mfp-field__input" id="{{f.id}}" type="text" inputmode="numeric" value="{{f.value}}" aria-invalid="{{f.invalid}}" aria-describedby="{{f.errId}}" onChange="{{f.onChange}}"><sc-if value="{{f.unit}}"><span class="mfp-field__unit">{{f.unit}}</span></sc-if></div>
+                <sc-if value="{{f.error}}"><p class="mfp-field__error" id="{{f.errId}}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 7.5v5M12 16v.5"></path></svg>{{f.error}}</p></sc-if>
+              </div>
+            </sc-for>
+          </div>
+          <button type="button" class="mfp-button mfp-button--primary mfp-button--block" onClick="{{saveTraining}}">Salvar</button>
+        </section>
+      </div>
+    </sc-if>
     <sc-if value="{{hasDialog}}">
       <div class="proto-overlay">
         <div class="mfp-scrim mfp-scrim--contained"></div>
@@ -185,12 +212,13 @@ class Component extends DCLogic {
       ['confirmarDesvincular', 'Confirmar: desvincular conta'],
       ['confirmarConverter', 'Confirmar: converter em perfil adulto'],
       ['confirmarRemover', 'Confirmar: remover Lia da família'],
-      ['editarNome', 'Editar nome']
+      ['editarNome', 'Editar nome'],
+      ['padroesTreino', 'Folha: padrões de treino (RF-SAU-TREINO-019)']
     ];
     const themes = [['system', 'Sistema'], ['light', 'Claro'], ['dark', 'Escuro']].map(([id, label]) => ({
       id, label, pressed: String(id === theme), pick: () => this.setState({ theme: id })
     }));
-    const baseFor = { criado: 'semConta', semConta: 'semConta', vinculoPendente: 'vinculoPendente', vinculada: 'vinculada', confirmarCancelarVinculo: 'vinculoPendente', confirmarDesvincular: 'vinculada', confirmarConverter: 'vinculada', confirmarRemover: 'semConta', editarNome: 'semConta' };
+    const baseFor = { criado: 'semConta', semConta: 'semConta', vinculoPendente: 'vinculoPendente', vinculada: 'vinculada', confirmarCancelarVinculo: 'vinculoPendente', confirmarDesvincular: 'vinculada', confirmarConverter: 'vinculada', confirmarRemover: 'semConta', editarNome: 'semConta', padroesTreino: 'semConta' };
     const link = st.link || baseFor[state] || 'semConta';
     const name = st.name || 'Lia';
     const go = (s) => () => this.setState({ state: s, link, rename: undefined });
@@ -210,6 +238,19 @@ class Component extends DCLogic {
       confirmarRemover: { danger: true, title: 'Remover ' + name + ' e excluir o perfil?', items: ['Metas, objetivos, progresso e treinos de ' + name + ' serão apagados.', 'Se houver conta Google vinculada, ela perde o acesso.', 'Não dá para desfazer.'], confirm: 'Remover e excluir', cls: 'mfp-button--danger', href: '../Familia/Familia.dc.html' },
       editarNome: { title: 'Editar nome', field: true, confirm: 'Salvar', cls: 'mfp-button--primary' }
     };
+    // Padrões de série do membro (RF-SAU-TREINO-019): limites da RN-SAU-TREINO-019
+    const secs = (v) => { const m = /^(\d{1,2}):([0-5]\d)$/.exec(v.trim()); return m ? Number(m[1]) * 60 + Number(m[2]) : NaN; };
+    const int = (v) => (/^\d+$/.test(v.trim()) ? Number(v) : NaN);
+    const TF = [
+      ['sets', 'Séries', '', int, 1, 20, 'Use de 1 a 20 séries.'],
+      ['reps', 'Repetições', '', int, 1, 200, 'Use de 1 a 200 repetições.'],
+      ['hold', 'Tempo por série', 's', int, 5, 7200, 'Use de 5 a 7.200 segundos.'],
+      ['rest', 'Descanso entre séries', 'min', secs, 0, 600, 'Use de 0:00 a 10:00.']
+    ];
+    const training = st.training || { sets: '3', reps: '12', hold: '60', rest: '1:30' };
+    const draft = st.draft || training;
+    const checked = !!st.checked;
+    const trainingOk = TF.every(([id, , , parse, min, max]) => { const n = parse(draft[id]); return n >= min && n <= max; });
     const d = D[state];
     const renameValue = st.rename !== undefined ? st.rename : name;
     const renameEmpty = renameValue.trim().length === 0;
@@ -217,13 +258,24 @@ class Component extends DCLogic {
     return {
       theme, themes, size, sizes, tabs, state,
       states: defs.map(([id, label]) => ({ id, label })),
-      onState: (e) => this.setState({ state: e.target.value, link: undefined, rename: undefined }),
+      onState: (e) => this.setState({ state: e.target.value, link: undefined, rename: undefined, draft: undefined, checked: false }),
       tbc: '',
       name, init: name[0],
       linkBadge: L.badge, linkBadgeClass: L.badgeCls, linkBody: L.body, linkActions: L.actions, showConvertHelp: L.convertHelp,
       isCreated: state === 'criado',
       askRename: go('editarNome'),
       askRemove: go('confirmarRemover'),
+      openTraining: go('padroesTreino'),
+      hasTraining: state === 'padroesTreino',
+      trainingBody: 'Valem para os exercícios que entrarem nos treinos de ' + name + ' daqui em diante. Os que já estão nos treinos não mudam.',
+      trainingFields: TF.map(([id, label, unit, parse, min, max, msg]) => {
+        const n = parse(draft[id]); const bad = checked && !(n >= min && n <= max);
+        return { id: 'tr-' + id, errId: 'tr-' + id + '-e', label, unit, value: draft[id], invalid: String(bad), error: bad ? msg : '',
+          cls: 'mfp-field' + (unit ? ' mfp-field--unit' : '') + (bad ? ' mfp-field--error' : ''),
+          onChange: (e) => this.setState({ draft: { ...draft, [id]: e.target.value } }) };
+      }),
+      closeTraining: () => this.setState({ state: link, link, draft: undefined, checked: false }),
+      saveTraining: () => this.setState(trainingOk ? { state: link, link, training: draft, draft: undefined, checked: false } : { draft, checked: true }),
       hasDialog: !!d,
       dialogDanger: !!(d && d.danger),
       dialogTitle: d ? d.title : '',

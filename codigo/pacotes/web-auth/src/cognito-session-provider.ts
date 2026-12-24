@@ -241,6 +241,7 @@ export function createCognitoSessionProvider(options: CognitoSessionProviderOpti
           codeChallenge: pkce.challenge,
           ...(options.identityProvider ? { identityProvider: options.identityProvider } : {}),
           ...(signInOptions?.reauthenticate ? { prompt: 'login' as const } : {}),
+          ...(signInOptions?.loginHint ? { loginHint: signInOptions.loginHint } : {}),
         }),
       );
     },
