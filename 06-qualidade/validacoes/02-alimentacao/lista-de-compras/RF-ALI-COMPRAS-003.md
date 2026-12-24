@@ -59,27 +59,27 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C01 Tirar uma refeição do cardápio | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-compras-003.test.ts` | Local (Vitest) | E1 | passou |
 | C01 Tirar uma refeição do cardápio | and | N/A | N/A — sem código ainda: o teste entra no PR da plataforma que implementar | — | — | — |
 | C01 Tirar uma refeição do cardápio | ios | N/A | N/A — sem código ainda: o teste entra no PR da plataforma que implementar | — | — | — |
-| C01 Tirar uma refeição do cardápio | web | N/A | N/A — sem código ainda: o teste entra no PR da plataforma que implementar | — | — | — |
+| C01 Tirar uma refeição do cardápio | web | N/A | N/A — regra do serviço, provada em `ali`; no web entra na jornada E2E depois do merge em dev (DEC-673) | — | — | — |
 | C02 Precisa de mais depois de comprado | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-compras-003.test.ts` | Local (Vitest) | E1 | passou |
 | C02 Precisa de mais depois de comprado | and | N/A | N/A — sem código ainda: o teste entra no PR da plataforma que implementar | — | — | — |
 | C02 Precisa de mais depois de comprado | ios | N/A | N/A — sem código ainda: o teste entra no PR da plataforma que implementar | — | — | — |
-| C02 Precisa de mais depois de comprado | web | N/A | N/A — sem código ainda: o teste entra no PR da plataforma que implementar | — | — | — |
+| C02 Precisa de mais depois de comprado | web | N/A | N/A — regra do serviço, provada em `ali`; no web entra na jornada E2E depois do merge em dev (DEC-673) | — | — | — |
 | C03 Precisa de menos depois de comprado | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-compras-003.test.ts` | Local (Vitest) | E1 | passou |
 | C03 Precisa de menos depois de comprado | and | N/A | N/A — sem código ainda: o teste entra no PR da plataforma que implementar | — | — | — |
 | C03 Precisa de menos depois de comprado | ios | N/A | N/A — sem código ainda: o teste entra no PR da plataforma que implementar | — | — | — |
-| C03 Precisa de menos depois de comprado | web | N/A | N/A — sem código ainda: o teste entra no PR da plataforma que implementar | — | — | — |
+| C03 Precisa de menos depois de comprado | web | N/A | N/A — regra do serviço, provada em `ali`; no web entra na jornada E2E depois do merge em dev (DEC-673) | — | — | — |
 | C04 Item removido não volta na mesma semana | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-compras-003.test.ts` | Local (Vitest) | E1 | passou |
 | C04 Item removido não volta na mesma semana | and | N/A | N/A — sem código ainda: o teste entra no PR da plataforma que implementar | — | — | — |
 | C04 Item removido não volta na mesma semana | ios | N/A | N/A — sem código ainda: o teste entra no PR da plataforma que implementar | — | — | — |
-| C04 Item removido não volta na mesma semana | web | N/A | N/A — sem código ainda: o teste entra no PR da plataforma que implementar | — | — | — |
+| C04 Item removido não volta na mesma semana | web | N/A | N/A — regra do serviço, provada em `ali`; no web entra na jornada E2E depois do merge em dev (DEC-673) | — | — | — |
 | C05 Gerar o cardápio de novo | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-compras-003.test.ts` | Local (Vitest) | E1 | passou |
 | C05 Gerar o cardápio de novo | and | N/A | N/A — sem código ainda: o teste entra no PR da plataforma que implementar | — | — | — |
 | C05 Gerar o cardápio de novo | ios | N/A | N/A — sem código ainda: o teste entra no PR da plataforma que implementar | — | — | — |
-| C05 Gerar o cardápio de novo | web | N/A | N/A — sem código ainda: o teste entra no PR da plataforma que implementar | — | — | — |
+| C05 Gerar o cardápio de novo | web | N/A | N/A — regra do serviço, provada em `ali`; no web entra na jornada E2E depois do merge em dev (DEC-673) | — | — | — |
 | C06 A semana termina | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-compras-003.test.ts` | Local (Vitest) | E1 | passou |
 | C06 A semana termina | and | N/A | N/A — sem código ainda: o teste entra no PR da plataforma que implementar | — | — | — |
 | C06 A semana termina | ios | N/A | N/A — sem código ainda: o teste entra no PR da plataforma que implementar | — | — | — |
-| C06 A semana termina | web | N/A | N/A — sem código ainda: o teste entra no PR da plataforma que implementar | — | — | — |
+| C06 A semana termina | web | N/A | N/A — regra do serviço, provada em `ali`; no web entra na jornada E2E depois do merge em dev (DEC-673) | — | — | — |
 
 ## 2. Execuções
 

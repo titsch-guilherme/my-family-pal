@@ -1,6 +1,6 @@
 ---
 id: ESP-RF-ALI-COMPRAS-006-servico-alimentacao
-status: implementada   # a fazer | em implementação | implementada | a atualizar | obsoleta
+status: em implementação   # a fazer | em implementação | implementada | a atualizar | obsoleta
 prontidao: pronta   # gerado
 responsavel: 
 rf: RF-ALI-COMPRAS-006
@@ -99,3 +99,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 |---|---|---|
 | 2026-12-24 | criada | gerada a partir do RF aprovado |
 | 2026-12-24 | status a fazer → implementada |  |
+| 2026-12-24 | status implementada → em implementação |  |

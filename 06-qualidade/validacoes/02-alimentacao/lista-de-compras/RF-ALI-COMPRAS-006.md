@@ -49,11 +49,11 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C01 Arrastar um item | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-compras-006.test.ts` | Local (Vitest) | E1 | passou |
 | C01 Arrastar um item | and | N/A | N/A — sem código ainda: o teste entra no PR da plataforma que implementar | — | — | — |
 | C01 Arrastar um item | ios | N/A | N/A — sem código ainda: o teste entra no PR da plataforma que implementar | — | — | — |
-| C01 Arrastar um item | web | N/A | N/A — sem código ainda: o teste entra no PR da plataforma que implementar | — | — | — |
+| C01 Arrastar um item | web | mockado | `codigo/apps/web-app/modules/menu/tests/rf-ali-compras-006.test.tsx` | Local (Vitest) | E2 | passou |
 | C02 Mover sem arrastar | ali | N/A | N/A — a folha Mover é só da tela; o comando é o mesmo do C01 | — | — | — |
 | C02 Mover sem arrastar | and | N/A | N/A — sem código ainda: o teste entra no PR da plataforma que implementar | — | — | — |
 | C02 Mover sem arrastar | ios | N/A | N/A — sem código ainda: o teste entra no PR da plataforma que implementar | — | — | — |
-| C02 Mover sem arrastar | web | N/A | N/A — sem código ainda: o teste entra no PR da plataforma que implementar | — | — | — |
+| C02 Mover sem arrastar | web | mockado | `codigo/apps/web-app/modules/menu/tests/rf-ali-compras-006.test.tsx` | Local (Vitest) | E2 | passou |
 
 ## 2. Execuções
 
@@ -62,6 +62,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | Execução | Data | SHA | Onde | Resultado | Registro e evidência |
 |---|---|---|---|---|---|
 | E1 | 2026-12-24 | `0289b969` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#475; `command-side` 214 de 214 e `query-side` 190 de 190 |
+| E2 | 2026-12-24 | `0793f8e7` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#475; módulo `menu` do web-app 84 de 84 |
 
 ## 3. RNF verificados junto
 

@@ -52,19 +52,19 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C01 Marcar um item | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-compras-005.test.ts` | Local (Vitest) | E1 | passou |
 | C01 Marcar um item | and | N/A | N/A — sem código ainda: o teste entra no PR da plataforma que implementar | — | — | — |
 | C01 Marcar um item | ios | N/A | N/A — sem código ainda: o teste entra no PR da plataforma que implementar | — | — | — |
-| C01 Marcar um item | web | N/A | N/A — sem código ainda: o teste entra no PR da plataforma que implementar | — | — | — |
+| C01 Marcar um item | web | mockado | `codigo/apps/web-app/modules/menu/tests/rf-ali-compras-005.test.tsx` | Local (Vitest) | E2 | passou |
 | C02 Ver os comprados | ali | N/A | N/A — abrir os comprados é só da tela | — | — | — |
 | C02 Ver os comprados | and | N/A | N/A — sem código ainda: o teste entra no PR da plataforma que implementar | — | — | — |
 | C02 Ver os comprados | ios | N/A | N/A — sem código ainda: o teste entra no PR da plataforma que implementar | — | — | — |
-| C02 Ver os comprados | web | N/A | N/A — sem código ainda: o teste entra no PR da plataforma que implementar | — | — | — |
+| C02 Ver os comprados | web | mockado | `codigo/apps/web-app/modules/menu/tests/rf-ali-compras-005.test.tsx` | Local (Vitest) | E2 | passou |
 | C03 Desmarcar | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-compras-005.test.ts` | Local (Vitest) | E1 | passou |
 | C03 Desmarcar | and | N/A | N/A — sem código ainda: o teste entra no PR da plataforma que implementar | — | — | — |
 | C03 Desmarcar | ios | N/A | N/A — sem código ainda: o teste entra no PR da plataforma que implementar | — | — | — |
-| C03 Desmarcar | web | N/A | N/A — sem código ainda: o teste entra no PR da plataforma que implementar | — | — | — |
+| C03 Desmarcar | web | mockado | `codigo/apps/web-app/modules/menu/tests/rf-ali-compras-005.test.tsx` | Local (Vitest) | E2 | passou |
 | C04 Duas pessoas marcando ao mesmo tempo | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-compras-005.test.ts` | Local (Vitest) | E1 | passou |
 | C04 Duas pessoas marcando ao mesmo tempo | and | N/A | N/A — sem código ainda: o teste entra no PR da plataforma que implementar | — | — | — |
 | C04 Duas pessoas marcando ao mesmo tempo | ios | N/A | N/A — sem código ainda: o teste entra no PR da plataforma que implementar | — | — | — |
-| C04 Duas pessoas marcando ao mesmo tempo | web | N/A | N/A — sem código ainda: o teste entra no PR da plataforma que implementar | — | — | — |
+| C04 Duas pessoas marcando ao mesmo tempo | web | N/A | N/A — regra do serviço, provada em `ali`; no web entra na jornada E2E depois do merge em dev (DEC-673) | — | — | — |
 
 ## 2. Execuções
 
@@ -73,6 +73,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | Execução | Data | SHA | Onde | Resultado | Registro e evidência |
 |---|---|---|---|---|---|
 | E1 | 2026-12-24 | `0289b969` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#475; `command-side` 214 de 214 e `query-side` 190 de 190 |
+| E2 | 2026-12-24 | `0793f8e7` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#475; módulo `menu` do web-app 84 de 84 |
 
 ## 3. RNF verificados junto
 

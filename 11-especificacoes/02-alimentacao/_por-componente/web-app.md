@@ -123,10 +123,10 @@ Implemente antes das telas que os usam (podem ser feitos em paralelo entre si).
 | 67 | RF-ALI-CARDAPIO-012 | Replicar (duplicar) um cardápio semanal anterior | [spec](../cardapio-semanal/RF-ALI-CARDAPIO-012/web-app.md) | a atualizar | pronta | Thread Implementar módulo de alimentação |
 | 68 | RF-ALI-CARDAPIO-011 | Consultar o cardápio de hoje | [spec](../cardapio-semanal/RF-ALI-CARDAPIO-011/web-app.md) | a atualizar | pronta | Thread Implementar módulo de alimentação |
 | 69 | RF-ALI-CARDAPIO-014 | Ajustar os ingredientes flexíveis à meta de cada membro | [spec](../cardapio-semanal/RF-ALI-CARDAPIO-014/web-app.md) | a fazer | pronta |  |
-| 70 | RF-ALI-COMPRAS-001 | Ver a lista de compras da família | [spec](../lista-de-compras/RF-ALI-COMPRAS-001/web-app.md) | a fazer | pronta |  |
-| 71 | RF-ALI-COMPRAS-002 | Receber na lista os ingredientes do cardápio aprovado | [spec](../lista-de-compras/RF-ALI-COMPRAS-002/web-app.md) | a fazer | pronta |  |
-| 72 | RF-ALI-COMPRAS-003 | Manter a lista em dia quando o cardápio muda | [spec](../lista-de-compras/RF-ALI-COMPRAS-003/web-app.md) | a fazer | pronta |  |
-| 73 | RF-ALI-COMPRAS-004 | Adicionar, editar e remover um item | [spec](../lista-de-compras/RF-ALI-COMPRAS-004/web-app.md) | a fazer | pronta |  |
-| 74 | RF-ALI-COMPRAS-005 | Marcar como comprado e desmarcar | [spec](../lista-de-compras/RF-ALI-COMPRAS-005/web-app.md) | a fazer | pronta |  |
-| 75 | RF-ALI-COMPRAS-006 | Mudar a ordem dos itens | [spec](../lista-de-compras/RF-ALI-COMPRAS-006/web-app.md) | a fazer | pronta |  |
-| 76 | RF-ALI-COMPRAS-007 | Limpar os comprados | [spec](../lista-de-compras/RF-ALI-COMPRAS-007/web-app.md) | a fazer | pronta |  |
+| 70 | RF-ALI-COMPRAS-001 | Ver a lista de compras da família | [spec](../lista-de-compras/RF-ALI-COMPRAS-001/web-app.md) | em implementação | pronta |  |
+| 71 | RF-ALI-COMPRAS-002 | Receber na lista os ingredientes do cardápio aprovado | [spec](../lista-de-compras/RF-ALI-COMPRAS-002/web-app.md) | em implementação | pronta |  |
+| 72 | RF-ALI-COMPRAS-003 | Manter a lista em dia quando o cardápio muda | [spec](../lista-de-compras/RF-ALI-COMPRAS-003/web-app.md) | em implementação | pronta |  |
+| 73 | RF-ALI-COMPRAS-004 | Adicionar, editar e remover um item | [spec](../lista-de-compras/RF-ALI-COMPRAS-004/web-app.md) | em implementação | pronta |  |
+| 74 | RF-ALI-COMPRAS-005 | Marcar como comprado e desmarcar | [spec](../lista-de-compras/RF-ALI-COMPRAS-005/web-app.md) | em implementação | pronta |  |
+| 75 | RF-ALI-COMPRAS-006 | Mudar a ordem dos itens | [spec](../lista-de-compras/RF-ALI-COMPRAS-006/web-app.md) | em implementação | pronta |  |
+| 76 | RF-ALI-COMPRAS-007 | Limpar os comprados | [spec](../lista-de-compras/RF-ALI-COMPRAS-007/web-app.md) | em implementação | pronta |  |

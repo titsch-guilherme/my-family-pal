@@ -1,6 +1,6 @@
 {
   "modulo": "07-inicio",
-  "atualizado": "2026-12-24T01:06:23",
+  "atualizado": "2026-12-24T01:51:17",
   "itens": {
     "MOD:07-inicio": {
       "tipo": "MOD",
@@ -972,6 +972,20 @@
           "hash": "9be5f238fc9064d7",
           "hash_anterior": "0d890cc4b6c79b60",
           "feedback": "correção mecânica (DEC-003: valem a regra (RN-ALI-CARDAPIO-015) e a tela aprovadas); DIV-1186"
+        },
+        {
+          "rodada": "2026-12-22-r11",
+          "data": "2026-12-24",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-1220: textos e título que a r22 já aprovou",
+          "divergencias": [
+            "DIV-1221"
+          ],
+          "hash": "231e5032c2f1fdaa",
+          "hash_anterior": "9be5f238fc9064d7",
+          "feedback": "correção mecânica (DEC-1220: textos e título que a r22 já aprovou); DIV-1221"
         }
       ],
       "decisao": "aprovado",
@@ -979,7 +993,7 @@
       "data": "2026-12-23",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "9be5f238fc9064d7"
+      "hash": "231e5032c2f1fdaa"
     },
     "CT:RF-INI-ATALHO-001": {
       "tipo": "CT",

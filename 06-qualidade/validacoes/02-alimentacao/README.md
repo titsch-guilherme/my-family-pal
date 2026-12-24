@@ -96,13 +96,13 @@ Registros: 80 de 86 RFs; a revalidar: 0.
 
 | RF | Título | Status de teste | Critérios cobertos | Última execução | Registro |
 |---|---|---|---|---|---|
-| RF-ALI-COMPRAS-001 | Ver a lista de compras da família | em andamento | 24/24 | E1 2026-12-24 `0289b96` Local (Vitest): passou | [RF-ALI-COMPRAS-001.md](lista-de-compras/RF-ALI-COMPRAS-001.md) |
-| RF-ALI-COMPRAS-002 | Receber na lista os ingredientes do cardápio aprovado | em andamento | 24/24 | E1 2026-12-24 `0289b96` Local (Vitest): passou | [RF-ALI-COMPRAS-002.md](lista-de-compras/RF-ALI-COMPRAS-002.md) |
+| RF-ALI-COMPRAS-001 | Ver a lista de compras da família | em andamento | 24/24 | E2 2026-12-24 `0793f8e` Local (Vitest): passou | [RF-ALI-COMPRAS-001.md](lista-de-compras/RF-ALI-COMPRAS-001.md) |
+| RF-ALI-COMPRAS-002 | Receber na lista os ingredientes do cardápio aprovado | em andamento | 24/24 | E2 2026-12-24 `0793f8e` Local (Vitest): passou | [RF-ALI-COMPRAS-002.md](lista-de-compras/RF-ALI-COMPRAS-002.md) |
 | RF-ALI-COMPRAS-003 | Manter a lista em dia quando o cardápio muda | em andamento | 24/24 | E1 2026-12-24 `0289b96` Local (Vitest): passou | [RF-ALI-COMPRAS-003.md](lista-de-compras/RF-ALI-COMPRAS-003.md) |
-| RF-ALI-COMPRAS-004 | Adicionar, editar e remover um item | em andamento | 24/24 | E1 2026-12-24 `0289b96` Local (Vitest): passou | [RF-ALI-COMPRAS-004.md](lista-de-compras/RF-ALI-COMPRAS-004.md) |
-| RF-ALI-COMPRAS-005 | Marcar como comprado e desmarcar | em andamento | 16/16 | E1 2026-12-24 `0289b96` Local (Vitest): passou | [RF-ALI-COMPRAS-005.md](lista-de-compras/RF-ALI-COMPRAS-005.md) |
-| RF-ALI-COMPRAS-006 | Mudar a ordem dos itens | em andamento | 8/8 | E1 2026-12-24 `0289b96` Local (Vitest): passou | [RF-ALI-COMPRAS-006.md](lista-de-compras/RF-ALI-COMPRAS-006.md) |
-| RF-ALI-COMPRAS-007 | Limpar os comprados | em andamento | 12/12 | E1 2026-12-24 `0289b96` Local (Vitest): passou | [RF-ALI-COMPRAS-007.md](lista-de-compras/RF-ALI-COMPRAS-007.md) |
+| RF-ALI-COMPRAS-004 | Adicionar, editar e remover um item | em andamento | 24/24 | E2 2026-12-24 `0793f8e` Local (Vitest): passou | [RF-ALI-COMPRAS-004.md](lista-de-compras/RF-ALI-COMPRAS-004.md) |
+| RF-ALI-COMPRAS-005 | Marcar como comprado e desmarcar | em andamento | 16/16 | E2 2026-12-24 `0793f8e` Local (Vitest): passou | [RF-ALI-COMPRAS-005.md](lista-de-compras/RF-ALI-COMPRAS-005.md) |
+| RF-ALI-COMPRAS-006 | Mudar a ordem dos itens | em andamento | 8/8 | E2 2026-12-24 `0793f8e` Local (Vitest): passou | [RF-ALI-COMPRAS-006.md](lista-de-compras/RF-ALI-COMPRAS-006.md) |
+| RF-ALI-COMPRAS-007 | Limpar os comprados | em andamento | 12/12 | E2 2026-12-24 `0793f8e` Local (Vitest): passou | [RF-ALI-COMPRAS-007.md](lista-de-compras/RF-ALI-COMPRAS-007.md) |
 
 ### `macros-por-membro`
 

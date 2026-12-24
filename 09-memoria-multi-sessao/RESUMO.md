@@ -219,4 +219,4 @@ O índice completo de DECs e ADRs está em [`08-governanca/decisoes-vigentes.md`
 | — | 2026-12-23 | Código do módulo 04: base do `api-agente`, início e histórico de conversas | [log](logs/2026-12-23-modulo-do-assistente.md) | ativo |
 | — | 2026-12-23 | Tela de treinos no web: protótipo `TreinosPlano` alinhado ao requisito (REV-011) e os itens TRE e EXR da r31 | [log](logs/2026-12-23-tela-de-treinos-no-web.md) | ativo |
 | — | 2026-12-23 | "No cardápio" de um alimento e Fechar dos avisos do cardápio (módulo 02) | [log](logs/2026-12-23-no-cardapio-da-alimentacao.md) | ativo |
-| — | 2026-12-24 | Lista de compras automática (módulo 02): capacidade `lista-de-compras`, 7 RFs e protótipo aprovados na r22 (DEC-1220); auditoria dos 7 RFs passou; serviço implementado (DEC-1221), web em seguida | [log](logs/2026-12-24-lista-de-compras.md) | ativo |
+| — | 2026-12-24 | Lista de compras automática (módulo 02): capacidade `lista-de-compras`, 7 RFs e protótipo aprovados na r22 (DEC-1220); auditoria dos 7 RFs passou; serviço e web implementados no PR 475 (DEC-1221); Android e iOS depois | [log](logs/2026-12-24-lista-de-compras.md) | ativo |

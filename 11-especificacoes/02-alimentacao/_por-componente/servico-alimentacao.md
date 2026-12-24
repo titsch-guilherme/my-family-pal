@@ -93,10 +93,10 @@ Tudo o que `servico-alimentacao` precisa implementar neste módulo, na ordem sug
 | 72 | RF-ALI-CARDAPIO-012 | Replicar (duplicar) um cardápio semanal anterior | [spec](../cardapio-semanal/RF-ALI-CARDAPIO-012/servico-alimentacao.md) | em implementação | pronta | Thread Implementar módulo de alimentação |
 | 73 | RF-ALI-CARDAPIO-011 | Consultar o cardápio de hoje | [spec](../cardapio-semanal/RF-ALI-CARDAPIO-011/servico-alimentacao.md) | a atualizar | pronta | Thread Implementar módulo de alimentação |
 | 74 | RF-ALI-CARDAPIO-014 | Ajustar os ingredientes flexíveis à meta de cada membro | [spec](../cardapio-semanal/RF-ALI-CARDAPIO-014/servico-alimentacao.md) | a fazer | pronta |  |
-| 75 | RF-ALI-COMPRAS-001 | Ver a lista de compras da família | [spec](../lista-de-compras/RF-ALI-COMPRAS-001/servico-alimentacao.md) | implementada | pronta |  |
-| 76 | RF-ALI-COMPRAS-002 | Receber na lista os ingredientes do cardápio aprovado | [spec](../lista-de-compras/RF-ALI-COMPRAS-002/servico-alimentacao.md) | implementada | pronta |  |
-| 77 | RF-ALI-COMPRAS-003 | Manter a lista em dia quando o cardápio muda | [spec](../lista-de-compras/RF-ALI-COMPRAS-003/servico-alimentacao.md) | implementada | pronta |  |
-| 78 | RF-ALI-COMPRAS-004 | Adicionar, editar e remover um item | [spec](../lista-de-compras/RF-ALI-COMPRAS-004/servico-alimentacao.md) | implementada | pronta |  |
-| 79 | RF-ALI-COMPRAS-005 | Marcar como comprado e desmarcar | [spec](../lista-de-compras/RF-ALI-COMPRAS-005/servico-alimentacao.md) | implementada | pronta |  |
-| 80 | RF-ALI-COMPRAS-006 | Mudar a ordem dos itens | [spec](../lista-de-compras/RF-ALI-COMPRAS-006/servico-alimentacao.md) | implementada | pronta |  |
-| 81 | RF-ALI-COMPRAS-007 | Limpar os comprados | [spec](../lista-de-compras/RF-ALI-COMPRAS-007/servico-alimentacao.md) | implementada | pronta |  |
+| 75 | RF-ALI-COMPRAS-001 | Ver a lista de compras da família | [spec](../lista-de-compras/RF-ALI-COMPRAS-001/servico-alimentacao.md) | em implementação | pronta |  |
+| 76 | RF-ALI-COMPRAS-002 | Receber na lista os ingredientes do cardápio aprovado | [spec](../lista-de-compras/RF-ALI-COMPRAS-002/servico-alimentacao.md) | em implementação | pronta |  |
+| 77 | RF-ALI-COMPRAS-003 | Manter a lista em dia quando o cardápio muda | [spec](../lista-de-compras/RF-ALI-COMPRAS-003/servico-alimentacao.md) | em implementação | pronta |  |
+| 78 | RF-ALI-COMPRAS-004 | Adicionar, editar e remover um item | [spec](../lista-de-compras/RF-ALI-COMPRAS-004/servico-alimentacao.md) | em implementação | pronta |  |
+| 79 | RF-ALI-COMPRAS-005 | Marcar como comprado e desmarcar | [spec](../lista-de-compras/RF-ALI-COMPRAS-005/servico-alimentacao.md) | em implementação | pronta |  |
+| 80 | RF-ALI-COMPRAS-006 | Mudar a ordem dos itens | [spec](../lista-de-compras/RF-ALI-COMPRAS-006/servico-alimentacao.md) | em implementação | pronta |  |
+| 81 | RF-ALI-COMPRAS-007 | Limpar os comprados | [spec](../lista-de-compras/RF-ALI-COMPRAS-007/servico-alimentacao.md) | em implementação | pronta |  |
