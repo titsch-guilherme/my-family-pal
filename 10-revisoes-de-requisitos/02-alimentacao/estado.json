@@ -1,6 +1,5 @@
 {
   "modulo": "02-alimentacao",
-  "atualizado": "2026-12-24T02:34:12",
   "itens": {
     "MOD:02-alimentacao": {
       "tipo": "MOD",
@@ -3835,6 +3834,20 @@
           "hash": "41d26bc3186e6a83",
           "hash_anterior": "10d638328d76f057",
           "feedback": "correção mecânica (DEC-003: valem os RFs aprovados (ALIMENTO-019 e ALIMENTO-003 C02)); DIV-1185, DIV-1187"
+        },
+        {
+          "rodada": "2026-12-19-r19",
+          "data": "2026-12-24",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-1187: a frase de ajuda do No cardápio perde o artigo antes do nome do alimento",
+          "divergencias": [
+            "DIV-1185"
+          ],
+          "hash": "91b890bb4722a9e5",
+          "hash_anterior": "41d26bc3186e6a83",
+          "feedback": "correção mecânica (DEC-1187: a frase de ajuda do No cardápio perde o artigo antes do nome do alimento); DIV-1185"
         }
       ],
       "decisao": "aprovado",
@@ -3842,7 +3855,7 @@
       "data": "2026-12-19",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "41d26bc3186e6a83",
+      "hash": "91b890bb4722a9e5",
       "rfs_hash": {
         "RF-ALI-ALIMENTO-001": "be8fcdba8fcaab2c",
         "RF-ALI-ALIMENTO-003": "aa2bf3132d41fe94",
@@ -3992,12 +4005,40 @@
           "hash": "0fe378b85601443f"
         },
         {
+          "rodada": "2026-12-22-r20",
+          "data": "2026-12-24",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-1186 e RN-ALI-CARDAPIO-015, confirmadas por Guilherme em 2026-12-24",
+          "divergencias": [
+            "DIV-1186"
+          ],
+          "hash": "70161682f61f1976",
+          "hash_anterior": "0fe378b85601443f",
+          "feedback": "correção mecânica (DEC-1186 e RN-ALI-CARDAPIO-015, confirmadas por Guilherme em 2026-12-24); DIV-1186"
+        },
+        {
           "rodada": "2026-12-24-r22",
           "data": "2026-12-24",
           "revisor": "Guilherme",
           "decisao": "aprovado",
           "feedback": "",
           "hash": "0b7b890f0188861a"
+        },
+        {
+          "rodada": "2026-12-24-r22",
+          "data": "2026-12-24",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: o merge junta mudanças já aprovadas, as da r22 do 02 e as da main",
+          "divergencias": [
+            "DIV-1220"
+          ],
+          "hash": "c3860d37b297df52",
+          "hash_anterior": "0b7b890f0188861a",
+          "feedback": "correção mecânica (DEC-054: o merge junta mudanças já aprovadas, as da r22 do 02 e as da main); DIV-1220"
         }
       ],
       "decisao": "aprovado",
@@ -4005,7 +4046,7 @@
       "data": "2026-12-24",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "0b7b890f0188861a",
+      "hash": "c3860d37b297df52",
       "rfs_hash": {
         "RF-ALI-CARDAPIO-001": "71cb1c0d8f6a01b3",
         "RF-ALI-CARDAPIO-002": "d174b440ba1c9baa",
@@ -4013,6 +4054,7 @@
         "RF-ALI-CARDAPIO-004": "17ebd93d3e31866d",
         "RF-ALI-CARDAPIO-005": "c41ad4d8ef08dcc8",
         "RF-ALI-CARDAPIO-006": "9e54b9eba1012a77",
+        "RF-ALI-CARDAPIO-007": null,
         "RF-ALI-CARDAPIO-008": "6ce543b584665817",
         "RF-ALI-CARDAPIO-009": "94d28aee1b5b0f59",
         "RF-ALI-CARDAPIO-010": "526086b2feba473b",

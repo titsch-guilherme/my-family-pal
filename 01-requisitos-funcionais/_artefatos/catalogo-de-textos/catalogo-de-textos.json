@@ -22,6 +22,10 @@
       "plataforma": "android",
       "res": "codigo/apps/app-android/feature/home/src/main/res"
     },
+    "android:onboarding": {
+      "plataforma": "android",
+      "res": "codigo/apps/app-android/feature/onboarding/src/main/res"
+    },
     "android:menu": {
       "plataforma": "android",
       "res": "codigo/apps/app-android/feature/menu/src/main/res"
@@ -62,6 +66,11 @@
     "ios:home": {
       "plataforma": "ios",
       "arquivo": "codigo/apps/app-ios/Packages/Features/Home/Sources/MFPFeatureHome/Adapters/Inbound/Strings.swift",
+      "enum": "T"
+    },
+    "ios:onboarding": {
+      "plataforma": "ios",
+      "arquivo": "codigo/apps/app-ios/Packages/Features/Onboarding/Sources/MFPFeatureOnboarding/Adapters/Inbound/Strings.swift",
       "enum": "T"
     },
     "ios:menu": {
@@ -111,6 +120,10 @@
     "web:home": {
       "plataforma": "web",
       "arquivo": "codigo/apps/web-app/modules/home/src/adapters/inbound/ui/texts.generated.ts"
+    },
+    "web:onboarding": {
+      "plataforma": "web",
+      "arquivo": "codigo/apps/web-app/modules/onboarding/src/adapters/inbound/ui/texts.generated.ts"
     },
     "web:menu": {
       "plataforma": "web",
@@ -288,7 +301,7 @@
       ]
     },
     "preferences": {
-      "descricao": "Tela Preferências da própria conta: idioma do app, unidades de medida e a entrada de Personalizar navegação (RF-IDF-MEMBRO-011 e -012, r27; IDF-P-25 e IDF-P-28).",
+      "descricao": "Tela Preferências da própria conta: idioma do app, unidades de medida e a entrada de Personalizar navegação e os padrões de treino (RF-IDF-MEMBRO-011 e -012, r27; IDF-P-25 e IDF-P-28; RF-SAU-TREINO-019).",
       "capacidades": [
         "CAP-IDF-MEMBRO"
       ]
@@ -606,6 +619,16 @@
       "telas": [
         "backoffice/Operadores"
       ]
+    },
+    "onboarding": {
+      "descricao": "Apresentação animada dos módulos na primeira instalação e novidades depois de uma atualização.",
+      "capacidades": [
+        "CAP-ONB-MODULOS",
+        "CAP-ONB-NOVIDADE"
+      ],
+      "telas": [
+        "onboarding/ApresentacaoModulos"
+      ]
     }
   },
   "textos": {
@@ -732,6 +755,7 @@
         "android:goals",
         "ios:goals",
         "web:goals",
+        "web:assistant",
         "ios:foods",
         "ios:menu"
       ],
@@ -1749,7 +1773,8 @@
       "destinos": [
         "android:family",
         "ios:family",
-        "web:family"
+        "web:family",
+        "web:assistant"
       ]
     },
     "family.renameTitle": {
@@ -2773,7 +2798,8 @@
       "destinos": [
         "android:family",
         "ios:family",
-        "web:family"
+        "web:family",
+        "web:assistant"
       ]
     },
     "adult.editNameHelp": {
@@ -2827,7 +2853,8 @@
       "destinos": [
         "android:family",
         "ios:family",
-        "web:family"
+        "web:family",
+        "web:assistant"
       ]
     },
     "adult.deleteAccount": {
@@ -2848,7 +2875,8 @@
       "destinos": [
         "android:family",
         "ios:family",
-        "web:family"
+        "web:family",
+        "web:assistant"
       ]
     },
     "adult.promoteBody": {
@@ -2872,7 +2900,8 @@
       "destinos": [
         "android:family",
         "ios:family",
-        "web:family"
+        "web:family",
+        "web:assistant"
       ]
     },
     "adult.demoteBody": {
@@ -2902,7 +2931,8 @@
       "destinos": [
         "android:family",
         "ios:family",
-        "web:family"
+        "web:family",
+        "web:assistant"
       ]
     },
     "adult.demoteSelfBody": {
@@ -2964,7 +2994,8 @@
       "destinos": [
         "android:family",
         "ios:family",
-        "web:family"
+        "web:family",
+        "web:assistant"
       ]
     },
     "adult.leaveItems": {
@@ -3570,6 +3601,155 @@
         "web:family"
       ]
     },
+    "preferences.training": {
+      "en-US": "Workout defaults",
+      "pt-BR": "Padrões de treino",
+      "destinos": [
+        "android:family",
+        "ios:family",
+        "web:family"
+      ],
+      "nota": "RF-SAU-TREINO-019 (r34, folha Padrões de treino)."
+    },
+    "preferences.trainingMeta": {
+      "en-US": "{sets} × {reps} · {sets} × {seconds} s timed · {rest} rest",
+      "pt-BR": "{sets} × {reps} · {sets} × {seconds} s por tempo · descanso {rest}",
+      "parametros": [
+        "sets:number",
+        "reps:number",
+        "seconds:number",
+        "rest"
+      ],
+      "destinos": [
+        "android:family",
+        "ios:family",
+        "web:family"
+      ],
+      "nota": "RF-SAU-TREINO-019 (r34). rest em m:ss."
+    },
+    "preferences.trainingBody": {
+      "en-US": "They apply to exercises added to your workouts from now on. Exercises already in your workouts don't change.",
+      "pt-BR": "Valem para os exercícios que entrarem nos seus treinos daqui em diante. Os que já estão nos treinos não mudam.",
+      "destinos": [
+        "android:family",
+        "ios:family",
+        "web:family"
+      ],
+      "nota": "RF-SAU-TREINO-019 (r34, folha Padrões de treino)."
+    },
+    "preferences.trainingBodyDependent": {
+      "en-US": "They apply to exercises added to {name}'s workouts from now on. Exercises already in the workouts don't change.",
+      "pt-BR": "Valem para os exercícios que entrarem nos treinos de {name} daqui em diante. Os que já estão nos treinos não mudam.",
+      "parametros": [
+        "name"
+      ],
+      "destinos": [
+        "android:family",
+        "ios:family",
+        "web:family"
+      ],
+      "nota": "RF-SAU-TREINO-019 (r34, folha Padrões de treino)."
+    },
+    "preferences.trainingSets": {
+      "en-US": "Sets",
+      "pt-BR": "Séries",
+      "destinos": [
+        "android:family",
+        "ios:family",
+        "web:family"
+      ],
+      "nota": "RF-SAU-TREINO-019 (r34, folha Padrões de treino)."
+    },
+    "preferences.trainingReps": {
+      "en-US": "Reps",
+      "pt-BR": "Repetições",
+      "destinos": [
+        "android:family",
+        "ios:family",
+        "web:family"
+      ],
+      "nota": "RF-SAU-TREINO-019 (r34, folha Padrões de treino)."
+    },
+    "preferences.trainingSeconds": {
+      "en-US": "Time per set",
+      "pt-BR": "Tempo por série",
+      "destinos": [
+        "android:family",
+        "ios:family",
+        "web:family"
+      ],
+      "nota": "RF-SAU-TREINO-019 (r34, folha Padrões de treino)."
+    },
+    "preferences.trainingRest": {
+      "en-US": "Rest between sets",
+      "pt-BR": "Descanso entre séries",
+      "destinos": [
+        "android:family",
+        "ios:family",
+        "web:family"
+      ],
+      "nota": "RF-SAU-TREINO-019 (r34, folha Padrões de treino)."
+    },
+    "preferences.trainingUnitSeconds": {
+      "en-US": "s",
+      "pt-BR": "s",
+      "destinos": [
+        "android:family",
+        "ios:family",
+        "web:family"
+      ],
+      "nota": "RF-SAU-TREINO-019 (r34, folha Padrões de treino)."
+    },
+    "preferences.trainingUnitMinutes": {
+      "en-US": "min",
+      "pt-BR": "min",
+      "destinos": [
+        "android:family",
+        "ios:family",
+        "web:family"
+      ],
+      "nota": "RF-SAU-TREINO-019 (r34, folha Padrões de treino)."
+    },
+    "preferences.trainingSetsInvalid": {
+      "en-US": "Enter 1 to 20 sets.",
+      "pt-BR": "Use de 1 a 20 séries.",
+      "destinos": [
+        "android:family",
+        "ios:family",
+        "web:family"
+      ],
+      "nota": "RF-SAU-TREINO-019 (r34, folha Padrões de treino)."
+    },
+    "preferences.trainingRepsInvalid": {
+      "en-US": "Enter 1 to 200 reps.",
+      "pt-BR": "Use de 1 a 200 repetições.",
+      "destinos": [
+        "android:family",
+        "ios:family",
+        "web:family"
+      ],
+      "nota": "RF-SAU-TREINO-019 (r34, folha Padrões de treino)."
+    },
+    "preferences.trainingSecondsInvalid": {
+      "en-US": "Enter 5 to 7,200 seconds.",
+      "pt-BR": "Use de 5 a 7.200 segundos.",
+      "destinos": [
+        "android:family",
+        "ios:family",
+        "web:family"
+      ],
+      "nota": "RF-SAU-TREINO-019 (r34, folha Padrões de treino)."
+    },
+    "preferences.trainingRestInvalid": {
+      "en-US": "Enter 0:00 to 10:00.",
+      "pt-BR": "Use de 0:00 a 10:00.",
+      "destinos": [
+        "android:family",
+        "ios:family",
+        "web:family"
+      ],
+      "nota": "RF-SAU-TREINO-019 (r34, folha Padrões de treino)."
+    },
     "dependent.meta": {
       "en-US": "Minor · managed by you",
       "pt-BR": "Menor de idade · gerenciado por você",
@@ -3814,7 +3994,8 @@
       "destinos": [
         "android:family",
         "ios:family",
-        "web:family"
+        "web:family",
+        "web:assistant"
       ]
     },
     "dependent.unlinkBody": {
@@ -3838,7 +4019,8 @@
       "destinos": [
         "android:family",
         "ios:family",
-        "web:family"
+        "web:family",
+        "web:assistant"
       ]
     },
     "dependent.convertItems": {
@@ -3867,7 +4049,8 @@
       "destinos": [
         "android:family",
         "ios:family",
-        "web:family"
+        "web:family",
+        "web:assistant"
       ]
     },
     "dependent.removeTitle": {
@@ -3879,7 +4062,8 @@
       "destinos": [
         "android:family",
         "ios:family",
-        "web:family"
+        "web:family",
+        "web:assistant"
       ]
     },
     "dependent.removeItems": {
@@ -3908,7 +4092,8 @@
       "destinos": [
         "android:family",
         "ios:family",
-        "web:family"
+        "web:family",
+        "web:assistant"
       ]
     },
     "dependent.removed": {
@@ -5475,7 +5660,8 @@
         "web:recipes",
         "android:menu",
         "ios:menu",
-        "web:menu"
+        "web:menu",
+        "web:assistant"
       ]
     },
     "nutrition.undo": {
@@ -8946,7 +9132,7 @@
     },
     "foods.menuMealsHint": {
       "en-US": "The menu can suggest {name} in the marked meals, in the default measure. With none marked, it only goes in through the diary.",
-      "pt-BR": "O cardápio pode sugerir o {name} nas refeições marcadas, na medida padrão. Sem nenhuma marcada, ele só entra pelo diário.",
+      "pt-BR": "O cardápio pode sugerir {name} nas refeições marcadas, na medida padrão. Sem nenhuma marcada, ele só entra pelo diário.",
       "parametros": [
         "name"
       ],
@@ -10006,6 +10192,22 @@
       "destinos": [
         "android:assistant",
         "ios:assistant",
+        "web:assistant"
+      ]
+    },
+    "assistant.said.you": {
+      "en-US": "You said",
+      "pt-BR": "Você disse",
+      "nota": "Só para leitor de tela: quem disse a mensagem (ChatBubble, Acessibilidade).",
+      "destinos": [
+        "web:assistant"
+      ]
+    },
+    "assistant.said.assistant": {
+      "en-US": "Assistant said",
+      "pt-BR": "Assistente disse",
+      "nota": "Só para leitor de tela: quem disse a mensagem (ChatBubble, Acessibilidade).",
+      "destinos": [
         "web:assistant"
       ]
     },
@@ -14885,7 +15087,8 @@
       "destinos": [
         "android:family",
         "ios:family",
-        "web:family"
+        "web:family",
+        "web:assistant"
       ]
     },
     "family.metaMemberGuardian": {
@@ -16173,6 +16376,56 @@
       ],
       "nota": "RF-SAU-EXERCICIO-003, C02."
     },
+    "exercises.logTypeCountdown": {
+      "en-US": "Time, counting down",
+      "pt-BR": "Tempo com contagem regressiva",
+      "destinos": [
+        "android:workouts",
+        "ios:workouts",
+        "web:workouts"
+      ],
+      "nota": "RF-SAU-EXECUCAO-016 (r35). RN-SAU-EXERCICIO-010."
+    },
+    "exercises.logTypeStopwatch": {
+      "en-US": "Time, with a stopwatch",
+      "pt-BR": "Tempo com cronômetro",
+      "destinos": [
+        "android:workouts",
+        "ios:workouts",
+        "web:workouts"
+      ],
+      "nota": "RF-SAU-EXECUCAO-016 (r35). RN-SAU-EXERCICIO-010."
+    },
+    "exercises.logTypeDistance": {
+      "en-US": "Distance and time (stopwatch)",
+      "pt-BR": "Distância e tempo (cronômetro)",
+      "destinos": [
+        "android:workouts",
+        "ios:workouts",
+        "web:workouts"
+      ],
+      "nota": "RF-SAU-EXECUCAO-016 (r35). RN-SAU-EXERCICIO-010."
+    },
+    "exercises.logTypeCountdownHint": {
+      "en-US": "The time is the goal: it counts down and alerts you at the end, like a plank.",
+      "pt-BR": "O tempo é a meta: conta para baixo e avisa no fim, como a prancha.",
+      "destinos": [
+        "android:workouts",
+        "ios:workouts",
+        "web:workouts"
+      ],
+      "nota": "RF-SAU-EXECUCAO-016 (r35). RN-SAU-EXERCICIO-010."
+    },
+    "exercises.logTypeStopwatchHint": {
+      "en-US": "The time is the result: it counts up until you stop, like a run.",
+      "pt-BR": "O tempo é o resultado: conta para cima até você parar, como a corrida.",
+      "destinos": [
+        "android:workouts",
+        "ios:workouts",
+        "web:workouts"
+      ],
+      "nota": "RF-SAU-EXECUCAO-016 (r35). RN-SAU-EXERCICIO-010."
+    },
     "workouts.libraryLabel": {
       "en-US": "Exercise library",
       "pt-BR": "Biblioteca de exercícios",
@@ -17428,7 +17681,8 @@
       "destinos": [
         "android:workouts",
         "ios:workouts",
-        "web:workouts"
+        "web:workouts",
+        "web:assistant"
       ],
       "nota": "Título da confirmação simples de excluir treino (RF-SAU-TREINO-005); o corpo é workouts.deleteWorkoutBody."
     },
@@ -22700,6 +22954,315 @@
         "web:workouts"
       ]
     },
+    "session.timeColumn": {
+      "en-US": "Time",
+      "pt-BR": "Tempo",
+      "destinos": [
+        "android:workouts",
+        "ios:workouts",
+        "web:workouts"
+      ],
+      "nota": "RF-SAU-EXECUCAO-016 (r35). Coluna da série por tempo."
+    },
+    "session.timePerSideColumn": {
+      "en-US": "Time per side",
+      "pt-BR": "Tempo por lado",
+      "destinos": [
+        "android:workouts",
+        "ios:workouts",
+        "web:workouts"
+      ],
+      "nota": "RF-SAU-EXECUCAO-016 (r35)."
+    },
+    "session.timeOfSet": {
+      "en-US": "Time of set {n}",
+      "pt-BR": "Tempo da série {n}",
+      "parametros": [
+        "n:number"
+      ],
+      "destinos": [
+        "android:workouts",
+        "ios:workouts",
+        "web:workouts"
+      ],
+      "nota": "RF-SAU-EXECUCAO-016 (r35). Rótulo acessível do campo."
+    },
+    "session.seconds": {
+      "en-US": "{seconds} s",
+      "pt-BR": "{seconds} s",
+      "parametros": [
+        "seconds:number"
+      ],
+      "destinos": [
+        "android:workouts",
+        "ios:workouts",
+        "web:workouts"
+      ],
+      "nota": "RF-SAU-EXECUCAO-016 (r35). Tempo abaixo de 1 min; a partir daí m:ss e h:mm:ss."
+    },
+    "session.lastTime": {
+      "en-US": "last time: {time}",
+      "pt-BR": "última vez: {time}",
+      "parametros": [
+        "time"
+      ],
+      "destinos": [
+        "android:workouts",
+        "ios:workouts",
+        "web:workouts"
+      ],
+      "nota": "RF-SAU-EXECUCAO-016 (r35). Na linha abaixo do nome do exercício."
+    },
+    "session.startCountdown": {
+      "en-US": "Start countdown",
+      "pt-BR": "Iniciar contagem",
+      "destinos": [
+        "android:workouts",
+        "ios:workouts",
+        "web:workouts"
+      ],
+      "nota": "RF-SAU-EXECUCAO-016 (r35)."
+    },
+    "session.startStopwatch": {
+      "en-US": "Start stopwatch",
+      "pt-BR": "Iniciar cronômetro",
+      "destinos": [
+        "android:workouts",
+        "ios:workouts",
+        "web:workouts"
+      ],
+      "nota": "RF-SAU-EXECUCAO-016 (r35)."
+    },
+    "session.getReady": {
+      "en-US": "Get ready",
+      "pt-BR": "Prepare-se",
+      "destinos": [
+        "android:workouts",
+        "ios:workouts",
+        "web:workouts"
+      ],
+      "nota": "RF-SAU-EXECUCAO-016 (r35)."
+    },
+    "session.startNow": {
+      "en-US": "Start now",
+      "pt-BR": "Começar agora",
+      "destinos": [
+        "android:workouts",
+        "ios:workouts",
+        "web:workouts"
+      ],
+      "nota": "RF-SAU-EXECUCAO-016 (r35)."
+    },
+    "session.switchSides": {
+      "en-US": "Switch sides",
+      "pt-BR": "Troque de lado",
+      "destinos": [
+        "android:workouts",
+        "ios:workouts",
+        "web:workouts"
+      ],
+      "nota": "RF-SAU-EXECUCAO-016 (r35)."
+    },
+    "session.switchSidesNow": {
+      "en-US": "Switch now",
+      "pt-BR": "Trocar de lado",
+      "destinos": [
+        "android:workouts",
+        "ios:workouts",
+        "web:workouts"
+      ],
+      "nota": "RF-SAU-EXECUCAO-016 (r35). Botão principal durante o primeiro lado."
+    },
+    "session.secondSide": {
+      "en-US": "{name} · 2nd side · {time}",
+      "pt-BR": "{name} · 2º lado · {time}",
+      "parametros": [
+        "name",
+        "time"
+      ],
+      "destinos": [
+        "android:workouts",
+        "ios:workouts",
+        "web:workouts"
+      ],
+      "nota": "RF-SAU-EXECUCAO-016 (r35)."
+    },
+    "session.stopAndLog": {
+      "en-US": "Stop and log",
+      "pt-BR": "Parar e registrar",
+      "destinos": [
+        "android:workouts",
+        "ios:workouts",
+        "web:workouts"
+      ],
+      "nota": "RF-SAU-EXECUCAO-016 (r35)."
+    },
+    "session.finishSet": {
+      "en-US": "Finish set",
+      "pt-BR": "Concluir série",
+      "destinos": [
+        "android:workouts",
+        "ios:workouts",
+        "web:workouts"
+      ],
+      "nota": "RF-SAU-EXECUCAO-016 (r35)."
+    },
+    "session.setPaused": {
+      "en-US": "Set paused",
+      "pt-BR": "Série em pausa",
+      "destinos": [
+        "android:workouts",
+        "ios:workouts",
+        "web:workouts"
+      ],
+      "nota": "RF-SAU-EXECUCAO-016 (r35)."
+    },
+    "session.setTarget": {
+      "en-US": "Target: {time}",
+      "pt-BR": "Alvo: {time}",
+      "parametros": [
+        "time"
+      ],
+      "destinos": [
+        "android:workouts",
+        "ios:workouts",
+        "web:workouts"
+      ],
+      "nota": "RF-SAU-EXECUCAO-016 (r35)."
+    },
+    "session.setTargetReached": {
+      "en-US": "{time} target reached",
+      "pt-BR": "Alvo de {time} alcançado",
+      "parametros": [
+        "time"
+      ],
+      "destinos": [
+        "android:workouts",
+        "ios:workouts",
+        "web:workouts"
+      ],
+      "nota": "RF-SAU-EXECUCAO-016 (r35)."
+    },
+    "session.timeLeft": {
+      "en-US": "Left",
+      "pt-BR": "Faltam",
+      "destinos": [
+        "android:workouts",
+        "ios:workouts",
+        "web:workouts"
+      ],
+      "nota": "RF-SAU-EXECUCAO-016 (r35). Live Activity (só iOS, ADR-0039)."
+    },
+    "session.timeOfTarget": {
+      "en-US": "{time} of {target}",
+      "pt-BR": "{time} de {target}",
+      "parametros": [
+        "time",
+        "target"
+      ],
+      "destinos": [
+        "android:workouts",
+        "ios:workouts",
+        "web:workouts"
+      ],
+      "nota": "RF-SAU-EXECUCAO-016 (r35). Notificação fixa do Android."
+    },
+    "session.setTimeUpNotification": {
+      "en-US": "Time! Set {n} of {name} logged.",
+      "pt-BR": "Tempo! Série {n} de {name} registrada.",
+      "parametros": [
+        "n:number",
+        "name"
+      ],
+      "destinos": [
+        "android:workouts",
+        "ios:workouts",
+        "web:workouts"
+      ],
+      "nota": "RF-SAU-EXECUCAO-016 (r35). Notificação no fim da contagem, fora do app (só mobile, ADR-0039)."
+    },
+    "session.otherTimerRunning": {
+      "en-US": "{name} is being timed.",
+      "pt-BR": "{name} está contando.",
+      "parametros": [
+        "name"
+      ],
+      "destinos": [
+        "android:workouts",
+        "ios:workouts",
+        "web:workouts"
+      ],
+      "nota": "RF-SAU-EXECUCAO-016 (r35)."
+    },
+    "session.goToExercise": {
+      "en-US": "Go to {name}",
+      "pt-BR": "Ir para {name}",
+      "parametros": [
+        "name"
+      ],
+      "destinos": [
+        "android:workouts",
+        "ios:workouts",
+        "web:workouts"
+      ],
+      "nota": "RF-SAU-EXECUCAO-016 (r35)."
+    },
+    "session.timeInvalid": {
+      "en-US": "Enter 1 second to 6 hours.",
+      "pt-BR": "Use de 1 segundo a 6 horas.",
+      "destinos": [
+        "android:workouts",
+        "ios:workouts",
+        "web:workouts"
+      ],
+      "nota": "RF-SAU-EXECUCAO-016 (r35)."
+    },
+    "session.countdownStartedA11y": {
+      "en-US": "Countdown started: {time}",
+      "pt-BR": "Contagem iniciada: {time}",
+      "parametros": [
+        "time"
+      ],
+      "destinos": [
+        "android:workouts",
+        "ios:workouts",
+        "web:workouts"
+      ],
+      "nota": "RF-SAU-EXECUCAO-016 (r35). Leitor de tela."
+    },
+    "session.stopwatchStartedA11y": {
+      "en-US": "Stopwatch started",
+      "pt-BR": "Cronômetro iniciado",
+      "destinos": [
+        "android:workouts",
+        "ios:workouts",
+        "web:workouts"
+      ],
+      "nota": "RF-SAU-EXECUCAO-016 (r35). Leitor de tela."
+    },
+    "session.halfwayA11y": {
+      "en-US": "Halfway: {time} left",
+      "pt-BR": "Metade: faltam {time}",
+      "parametros": [
+        "time"
+      ],
+      "destinos": [
+        "android:workouts",
+        "ios:workouts",
+        "web:workouts"
+      ],
+      "nota": "RF-SAU-EXECUCAO-016 (r35). Leitor de tela."
+    },
+    "session.tenSecondsLeftA11y": {
+      "en-US": "10 seconds left",
+      "pt-BR": "Faltam 10 segundos",
+      "destinos": [
+        "android:workouts",
+        "ios:workouts",
+        "web:workouts"
+      ],
+      "nota": "RF-SAU-EXECUCAO-016 (r35). Leitor de tela."
+    },
     "summary.pageLabel": {
       "en-US": "Summary · last page",
       "pt-BR": "Resumo · última página",
@@ -27524,6 +28087,305 @@
       "pt-BR": "Cada cliente age sempre como o operador que fez o login, com o papel dele. Não existe chave de serviço com acesso próprio.",
       "destinos": [
         "web:admin-operators"
+      ]
+    },
+    "onboarding.dialogLabel": {
+      "en-US": "Get to know the app",
+      "pt-BR": "Conheça o app",
+      "destinos": [
+        "android:onboarding",
+        "ios:onboarding",
+        "web:onboarding"
+      ],
+      "nota": "Nome acessível da apresentação, lido pelo leitor de tela ao abrir."
+    },
+    "onboarding.continue": {
+      "en-US": "Continue",
+      "pt-BR": "Continuar",
+      "destinos": [
+        "android:onboarding",
+        "ios:onboarding",
+        "web:onboarding"
+      ]
+    },
+    "onboarding.start": {
+      "en-US": "Get started",
+      "pt-BR": "Começar",
+      "destinos": [
+        "android:onboarding",
+        "ios:onboarding",
+        "web:onboarding"
+      ],
+      "nota": "Ação da última página da primeira apresentação."
+    },
+    "onboarding.skip": {
+      "en-US": "Skip",
+      "pt-BR": "Pular",
+      "destinos": [
+        "android:onboarding",
+        "ios:onboarding",
+        "web:onboarding"
+      ]
+    },
+    "onboarding.back": {
+      "en-US": "Back",
+      "pt-BR": "Voltar",
+      "destinos": [
+        "android:onboarding",
+        "ios:onboarding",
+        "web:onboarding"
+      ],
+      "nota": "Nome acessível do botão de voltar uma página."
+    },
+    "onboarding.gotIt": {
+      "en-US": "Got it",
+      "pt-BR": "Entendi",
+      "destinos": [
+        "android:onboarding",
+        "ios:onboarding",
+        "web:onboarding"
+      ],
+      "nota": "Ação da última página quando só há novidades."
+    },
+    "onboarding.progress": {
+      "en-US": "{position} of {total}",
+      "pt-BR": "{position} de {total}",
+      "parametros": [
+        "position:number",
+        "total:number"
+      ],
+      "destinos": [
+        "android:onboarding",
+        "ios:onboarding",
+        "web:onboarding"
+      ]
+    },
+    "onboarding.progressLabel": {
+      "en-US": "Tour progress",
+      "pt-BR": "Progresso da apresentação",
+      "destinos": [
+        "android:onboarding",
+        "ios:onboarding",
+        "web:onboarding"
+      ],
+      "nota": "Nome acessível da barra de progresso."
+    },
+    "onboarding.progressValue": {
+      "en-US": "Page {position} of {total}",
+      "pt-BR": "Página {position} de {total}",
+      "parametros": [
+        "position:number",
+        "total:number"
+      ],
+      "destinos": [
+        "android:onboarding",
+        "ios:onboarding",
+        "web:onboarding"
+      ],
+      "nota": "Lido pelo leitor de tela."
+    },
+    "onboarding.newsIn": {
+      "en-US": "New in {module}",
+      "pt-BR": "Novidade em {module}",
+      "parametros": [
+        "module"
+      ],
+      "destinos": [
+        "android:onboarding",
+        "ios:onboarding",
+        "web:onboarding"
+      ],
+      "nota": "module é o nome do módulo (onboarding.*.name). Uma novidade na página."
+    },
+    "onboarding.manyNewsIn": {
+      "en-US": "New in {module}",
+      "pt-BR": "Novidades em {module}",
+      "parametros": [
+        "module"
+      ],
+      "destinos": [
+        "android:onboarding",
+        "ios:onboarding",
+        "web:onboarding"
+      ],
+      "nota": "module é o nome do módulo (onboarding.*.name). Duas ou três novidades na página."
+    },
+    "onboarding.newsTitle": {
+      "en-US": "What changed here",
+      "pt-BR": "O que mudou por aqui",
+      "destinos": [
+        "android:onboarding",
+        "ios:onboarding",
+        "web:onboarding"
+      ],
+      "nota": "Título da página com duas ou três novidades do mesmo módulo."
+    },
+    "onboarding.newBadge": {
+      "en-US": "New",
+      "pt-BR": "Novo",
+      "destinos": [
+        "android:onboarding",
+        "ios:onboarding",
+        "web:onboarding"
+      ],
+      "nota": "Etiqueta de um módulo que chegou depois da primeira apresentação."
+    },
+    "onboarding.welcome.title": {
+      "en-US": "Your whole home in one place",
+      "pt-BR": "A casa inteira num lugar só",
+      "destinos": [
+        "android:onboarding",
+        "ios:onboarding",
+        "web:onboarding"
+      ]
+    },
+    "onboarding.welcome.body": {
+      "en-US": "Take a minute to see what the app does for your family.",
+      "pt-BR": "Conheça em um minuto o que o app faz pela sua família.",
+      "destinos": [
+        "android:onboarding",
+        "ios:onboarding",
+        "web:onboarding"
+      ]
+    },
+    "onboarding.family.name": {
+      "en-US": "Family",
+      "pt-BR": "Família",
+      "destinos": [
+        "android:onboarding",
+        "ios:onboarding",
+        "web:onboarding"
+      ],
+      "nota": "Nome do módulo, igual ao da navegação."
+    },
+    "onboarding.family.title": {
+      "en-US": "Everyone has a place",
+      "pt-BR": "Cada um tem o seu lugar",
+      "destinos": [
+        "android:onboarding",
+        "ios:onboarding",
+        "web:onboarding"
+      ]
+    },
+    "onboarding.family.body": {
+      "en-US": "Adults sign in with their own account. Kids have a profile that the adults look after.",
+      "pt-BR": "Adultos entram com a própria conta. As crianças têm um perfil cuidado pelos adultos.",
+      "destinos": [
+        "android:onboarding",
+        "ios:onboarding",
+        "web:onboarding"
+      ]
+    },
+    "onboarding.nutrition.name": {
+      "en-US": "Food",
+      "pt-BR": "Alimentação",
+      "destinos": [
+        "android:onboarding",
+        "ios:onboarding",
+        "web:onboarding"
+      ],
+      "nota": "Nome do módulo, igual ao da navegação."
+    },
+    "onboarding.nutrition.title": {
+      "en-US": "Dinner is already sorted",
+      "pt-BR": "O jantar já está resolvido",
+      "destinos": [
+        "android:onboarding",
+        "ios:onboarding",
+        "web:onboarding"
+      ]
+    },
+    "onboarding.nutrition.body": {
+      "en-US": "Plan the week's menu with your own recipes and log what each person ate.",
+      "pt-BR": "Monte o cardápio da semana com as receitas da casa e registre o que cada um comeu.",
+      "destinos": [
+        "android:onboarding",
+        "ios:onboarding",
+        "web:onboarding"
+      ]
+    },
+    "onboarding.health.name": {
+      "en-US": "Health",
+      "pt-BR": "Saúde",
+      "destinos": [
+        "android:onboarding",
+        "ios:onboarding",
+        "web:onboarding"
+      ],
+      "nota": "Nome do módulo, igual ao da navegação."
+    },
+    "onboarding.health.title": {
+      "en-US": "Train without losing count",
+      "pt-BR": "Treine sem perder a conta",
+      "destinos": [
+        "android:onboarding",
+        "ios:onboarding",
+        "web:onboarding"
+      ]
+    },
+    "onboarding.health.body": {
+      "en-US": "Follow your workout set by set and watch your goals move forward.",
+      "pt-BR": "Siga o treino série por série e veja seus objetivos avançarem.",
+      "destinos": [
+        "android:onboarding",
+        "ios:onboarding",
+        "web:onboarding"
+      ]
+    },
+    "onboarding.tasksCalendar.name": {
+      "en-US": "Tasks and calendar",
+      "pt-BR": "Tarefas e calendário",
+      "destinos": [
+        "android:onboarding",
+        "ios:onboarding",
+        "web:onboarding"
+      ],
+      "nota": "Nome do módulo, igual ao da navegação."
+    },
+    "onboarding.tasksCalendar.title": {
+      "en-US": "The week, where everyone can see it",
+      "pt-BR": "A semana à vista de todos",
+      "destinos": [
+        "android:onboarding",
+        "ios:onboarding",
+        "web:onboarding"
+      ]
+    },
+    "onboarding.tasksCalendar.body": {
+      "en-US": "Routines, chores and events live together, so nobody has to remember it all alone.",
+      "pt-BR": "Rotinas, tarefas da casa e compromissos ficam juntos, e ninguém precisa lembrar de tudo sozinho.",
+      "destinos": [
+        "android:onboarding",
+        "ios:onboarding",
+        "web:onboarding"
+      ]
+    },
+    "onboarding.assistant.name": {
+      "en-US": "Assistant",
+      "pt-BR": "Assistente",
+      "destinos": [
+        "android:onboarding",
+        "ios:onboarding",
+        "web:onboarding"
+      ],
+      "nota": "Nome do módulo, igual ao da navegação."
+    },
+    "onboarding.assistant.title": {
+      "en-US": "Just ask",
+      "pt-BR": "É só pedir",
+      "destinos": [
+        "android:onboarding",
+        "ios:onboarding",
+        "web:onboarding"
+      ]
+    },
+    "onboarding.assistant.body": {
+      "en-US": "Say what you need in your own words. The assistant does it, and checks with you before important changes.",
+      "pt-BR": "Escreva o que precisa, do seu jeito. O assistente faz e confirma antes das mudanças importantes.",
+      "destinos": [
+        "android:onboarding",
+        "ios:onboarding",
+        "web:onboarding"
       ]
     }
   }

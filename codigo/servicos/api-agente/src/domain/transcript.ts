@@ -28,17 +28,22 @@ const cardText = (part: MessagePart, interrupted: boolean): string | undefined =
 const textOf = (message: Message): string =>
   message.parts
     .flatMap((part) => {
-      if (part.type === 'text') return [String(part.text)];
+      if (part.type === 'text') return message.filtered ? [] : [String(part.text)];
       const card = cardText(part, message.state === 'interrupted');
       return card ? [`[card ${card}]`] : [];
     })
     .join('\n')
     .trim();
 
-/** Only text and what became of the cards, starting with the person and with the roles taking turns: an answer that failed leaves two in a row. */
+/**
+ * Only text and what became of the cards, starting with the person and with the roles taking turns: an answer that failed leaves two in a row.
+ * What the content filter refused stays out: only the request of now goes through it, so it would get in with the next one.
+ */
 export const transcriptOf = (messages: readonly Message[]): TranscriptEntry[] => {
   const entries: TranscriptEntry[] = [];
   for (const message of messages.slice(-HISTORY_FOR_MODEL)) {
+    // Requests in a row went through the filter as one.
+    if (message.filtered && entries.at(-1)?.role === 'user') entries.pop();
     const text = textOf(message);
     const last = entries.at(-1);
     if (!text || (!last && message.role === 'assistant')) continue;

@@ -174,6 +174,7 @@ Toda ferramenta com alvo usa, por padrão, o próprio usuário; adultos leem e a
 | `record_body_assessment` | C | progresso | self; outro adulto da família; guardian (dependente); dependent com conta (o próprio) | sim | simples | — | RF-SAU-PROGRESSO-007, RF-SAU-PROGRESSO-008 | `CMD-RecordBodyAssessment` |
 | `record_progress` | C | progresso | self; outro adulto da família; guardian (dependente); dependent com conta (o próprio) | sim | nenhuma | — | RF-SAU-PROGRESSO-001, RF-SAU-PROGRESSO-005, RF-SAU-PROGRESSO-006 | `CMD-RecordProgress` |
 | `update_progress_entry` | C | progresso | self; outro adulto da família; guardian (dependente). Dependente com conta não edita | — | nenhuma | — | RF-SAU-PROGRESSO-003 | `CMD-UpdateProgressEntry` |
+| `get_training_defaults` | Q | treinos | self; outro adulto da família (RN-SAU-TREINO-002, sem delegação); guardian (dependente); dependent com conta (o próprio) | sim | nenhuma | — | RF-SAU-TREINO-019 | `QRY-GetTrainingDefaults` |
 | `get_workout` | Q | treinos | self; outro adulto da família (RN-SAU-TREINO-002, sem delegação); guardian (dependente); dependent com conta (o próprio) | — | nenhuma | — | RF-SAU-TREINO-002, RF-SAU-TREINO-011, RF-SAU-TREINO-015 | `QRY-GetWorkout` |
 | `get_workout_plan` | Q | treinos | self; outro adulto da família (RN-SAU-TREINO-002, sem delegação); guardian (dependente); dependent com conta (o próprio) | sim | nenhuma | — | RF-SAU-TREINO-006, RF-SAU-TREINO-010 | `QRY-GetWorkoutPlan` |
 | `list_workout_plans` | Q | treinos | self; outro adulto da família (RN-SAU-TREINO-002, sem delegação); guardian (dependente); dependent com conta (o próprio) | sim | nenhuma | — | RF-SAU-TREINO-018 | `QRY-ListWorkoutPlans` |
@@ -186,11 +187,41 @@ Toda ferramenta com alvo usa, por padrão, o próprio usuário; adultos leem e a
 | `delete_workout_plan` | C | treinos | self; outro adulto da família (RN-SAU-TREINO-002, sem delegação); guardian (dependente); dependent com conta (o próprio) | — | simples | — | RF-SAU-TREINO-018 | `CMD-DeleteWorkoutPlan` |
 | `log_workout_session` | C | treinos | self; outro adulto da família (RN-SAU-TREINO-002, sem delegação); guardian (dependente); dependent com conta (o próprio) | sim | nenhuma | — | RF-SAU-TREINO-007 | `CMD-LogWorkoutSession` |
 | `remove_workout_from_plan` | C | treinos | self; outro adulto da família (RN-SAU-TREINO-002, sem delegação); guardian (dependente); dependent com conta (o próprio) | — | simples | — | RF-SAU-TREINO-017 | `CMD-RemoveWorkoutFromPlan` |
+| `set_training_defaults` | C | treinos | self; guardian (dependente, com ou sem conta). Outro adulto e o dependente com conta só leem (RN-SAU-TREINO-019) | sim | nenhuma | — | RF-SAU-TREINO-019 | `CMD-SetTrainingDefaults` |
 | `set_workout_plan` | C | treinos | self; outro adulto da família (RN-SAU-TREINO-002, sem delegação); guardian (dependente); dependent com conta (o próprio) | sim | nenhuma | — | RF-SAU-TREINO-006, RF-SAU-TREINO-010 | `CMD-SetWorkoutPlan` |
 | `update_workout` | C | treinos | self; outro adulto da família (RN-SAU-TREINO-002, sem delegação); guardian (dependente); dependent com conta (o próprio) | — | nenhuma | — | RF-SAU-TREINO-004, RF-SAU-TREINO-008, RF-SAU-TREINO-011, RF-SAU-TREINO-012, RF-SAU-TREINO-013, RF-SAU-TREINO-014, RF-SAU-TREINO-015, RF-SAU-EXECUCAO-008 | `CMD-UpdateWorkout` |
 <!-- /gerado:ferramentas:health -->
 
 **Sem ferramenta:** corrigir e excluir sessões salvas e excluir avaliação corporal (pela tela de histórico, que mostra o que será perdido); rascunho da sessão guiada e resumo da sessão (só da tela de execução); excluir objetivos em massa (`RN-IA-LIMITES-006`); importar dados de balanças ou relógios (decidido em 2026-12-09, SAU-P-13); sugerir alvos como recomendação de saúde (`RF-IA-LIMITES-014`). Sugerir ou montar planos de treino é capacidade própria do assistente (`RF-IA-PLANOS-001`, decidido em 2026-12-09, SAU-P-14).
+
+## Catálogo — 08 Tarefas e calendário
+
+**Proposto em 2026-12-24**, escrito à mão até existirem os schemas em `codigo/contratos/planner`; depois passa a ser gerado como os outros. O módulo 08 foi aprovado em 2026-12-24; nada daqui entra no assistente antes de existirem os schemas.
+
+| Ferramenta | Tipo | Capacidade | Quem pode usar | Confirmação | Requisitos | Contrato |
+|---|---|---|---|---|---|---|
+| `list_tasks` | Q | quadro-de-tarefas | qualquer membro (dependente: só as próprias e as livres) | nenhuma | RF-TAR-QUADRO-001, RF-TAR-QUADRO-002, RF-TAR-QUADRO-004, RF-TAR-QUADRO-009, RF-TAR-ROTINA-002, RF-TAR-CHORE-002, RF-TAR-CHORE-003 | `QRY-GetTaskBoard`, `QRY-GetTask`, `QRY-SearchTasks` |
+| `complete_task` | C | quadro-de-tarefas | adulto; dependente com conta (as próprias e as livres) | nenhuma | RF-TAR-QUADRO-005, RF-TAR-QUADRO-009 | `CMD-CompleteTaskOccurrence`, `CMD-ReopenTaskOccurrence` |
+| `skip_task` | C | quadro-de-tarefas | adulto | nenhuma | RF-TAR-QUADRO-006 | `CMD-SkipTaskOccurrence`, `CMD-UnskipTaskOccurrence` |
+| `update_task` | C | quadro-de-tarefas | adulto | simples quando muda "esta e as próximas"; senão, nenhuma | RF-TAR-QUADRO-007 | `CMD-UpdateTask` |
+| `delete_task` | C | quadro-de-tarefas | adulto | simples; reforçada em "excluir tudo" | RF-TAR-QUADRO-008 | `CMD-DeleteTask` |
+| `create_routine` | C | rotinas | adulto | simples | RF-TAR-ROTINA-001, RF-TAR-ROTINA-003 | `CMD-CreateRoutine` |
+| `create_chore` | C | tarefas-domesticas | adulto | simples | RF-TAR-CHORE-001, RF-TAR-CHORE-004, RF-TAR-CHORE-005, RF-TAR-CHORE-006, RF-TAR-CHORE-007, RF-TAR-LEMBRETE-002 | `CMD-CreateChore` |
+| `claim_task` | C | tarefas-domesticas | adulto; dependente com conta | nenhuma | RF-TAR-CHORE-005 | `CMD-ClaimTaskOccurrence` |
+| `list_task_templates` | Q | caixa-de-tarefas | adulto | nenhuma | RF-TAR-MODELO-002 | `QRY-ListTaskTemplates` |
+| `create_task_from_template` | C | caixa-de-tarefas | adulto | simples | RF-TAR-MODELO-002 | `CMD-CreateRoutine`, `CMD-CreateChore` |
+| `save_task_template` | C | caixa-de-tarefas | adulto | nenhuma | RF-TAR-MODELO-001 | `CMD-SaveTaskTemplate` |
+| `get_stars` | Q | estrelas-e-recompensas | qualquer membro (dependente: só as próprias) | nenhuma | RF-TAR-ESTRELA-003 | `QRY-GetStars` |
+| `list_rewards` | Q | estrelas-e-recompensas | qualquer membro (dependente: só as que valem para ele) | nenhuma | RF-TAR-ESTRELA-004 | `QRY-ListRewards` |
+| `redeem_reward` | C | estrelas-e-recompensas | qualquer membro (dependente: só para si, vira pedido) | simples | RF-TAR-ESTRELA-005 | `CMD-RedeemReward` |
+| `adjust_stars` | C | estrelas-e-recompensas | adulto | simples | RF-TAR-ESTRELA-006 | `CMD-AdjustStars` |
+| `get_habit_progress` | Q | habitos-e-cronometro | qualquer membro (dependente: só as próprias) | nenhuma | RF-TAR-HABITO-001, RF-TAR-HABITO-002 | `QRY-GetHabitProgress` |
+| `list_calendar_events` | Q | calendario-da-familia | qualquer membro (dependente: os próprios e os da família toda) | nenhuma | RF-TAR-CALENDARIO-001, RF-TAR-CALENDARIO-005, RF-TAR-CALENDARIO-007 | `QRY-ListCalendarEntries`, `QRY-GetEvent`, `QRY-SearchCalendar` |
+| `create_event` | C | calendario-da-familia | adulto | simples | RF-TAR-CALENDARIO-002, RF-TAR-LEMBRETE-003 | `CMD-CreateEvent` |
+| `update_event` | C | calendario-da-familia | adulto | simples | RF-TAR-CALENDARIO-003 | `CMD-UpdateEvent` |
+| `delete_event` | C | calendario-da-familia | adulto | simples | RF-TAR-CALENDARIO-003 | `CMD-DeleteEvent` |
+
+**Sem ferramenta:** conectar, escolher, reconectar e desconectar agendas (`CAP-TAR-AGENDA`), permissão e preferências de lembrete (`RF-TAR-LEMBRETE-001`, `-005`), filtros e camadas (escolhas do aparelho) mudar ou excluir modelos (`RF-TAR-MODELO-003`), cadastrar recompensas e decidir pedidos (`RF-TAR-ESTRELA-004`, `-005`) e o cronômetro (`RF-TAR-HABITO-004`).
 
 ## Catálogo — 00 Compartilhado e 07 Início
 

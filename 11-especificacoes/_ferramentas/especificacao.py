@@ -64,11 +64,14 @@ SIGLA_STATUS = {"a fazer": "AF", "em implementação": "EI", "implementada": "OK
 
 ABREV = {"and": "app-android", "ios": "app-ios", "web": "web-app", "admin": "web-admin-app",
          "land": "landing-page", "agente": "api-agente", "mcp-mem": "mcp-membros", "id-fam": "servico-identidade-familia",
-         "ali": "servico-alimentacao", "sau": "servico-saude"}
+         "ali": "servico-alimentacao", "sau": "servico-saude", "bko": "servico-backoffice",
+         "tar": "servico-tarefas-e-calendario", "notif": "servico-notificacoes"}
 SIGLA = {v: k for k, v in ABREV.items()}
 UI = {"app-android", "app-ios", "web-app", "web-admin-app", "landing-page"}
-SERVICOS = {"servico-identidade-familia", "servico-alimentacao", "servico-saude"}
-ORDEM_COMP = ["servico-identidade-familia", "servico-alimentacao", "servico-saude", "api-agente", "mcp-membros",
+SERVICOS = {"servico-identidade-familia", "servico-alimentacao", "servico-saude", "servico-backoffice",
+            "servico-tarefas-e-calendario", "servico-notificacoes"}
+ORDEM_COMP = ["servico-identidade-familia", "servico-alimentacao", "servico-saude", "servico-backoffice",
+              "servico-tarefas-e-calendario", "servico-notificacoes", "api-agente", "mcp-membros",
               "app-android", "app-ios", "web-app", "landing-page", "web-admin-app"]
 # Componentes que só recebem specs dos RFs do próprio módulo (decisão do responsável em 2026-12-08)
 MODULO_DEDICADO = {"api-agente": "04-assistente-ia", "mcp-membros": "04-assistente-ia"}
@@ -76,7 +79,8 @@ CHAMA_CONTRATOS = ("api-agente", "mcp-membros")  # chamam os contratos dos servi
 PLATAFORMAS_DS_ALVO = ["app-android", "app-ios", "web-app"]
 USAM_UI_DO_WEB = ("landing-page", "web-admin-app")  # usam o mesmo @mfp/ui do web-app: a spec do componente é a do web-app
 
-SVC_PASTA = {"servico-identidade-familia": "family", "servico-alimentacao": "nutrition", "servico-saude": "health"}
+SVC_PASTA = {"servico-identidade-familia": "family", "servico-alimentacao": "nutrition", "servico-saude": "health", "servico-backoffice": "backoffice",
+             "servico-tarefas-e-calendario": "planner", "servico-notificacoes": "notifications"}
 
 # Onde mora cada componente no código e como se testa (ADR-0030 a 0036, 09-modulos-e-camadas)
 PLAT = {
@@ -354,6 +358,26 @@ def base_da_spec(rid: str, comp: str, base_rf: dict, tools: list[dict]) -> dict:
     return base
 
 
+def base_das_telas(telas: list[dict]) -> dict:
+    """Base das telas de outro módulo, que `validacao.base_atual` não cobre: se o protótipo delas mudar, a spec envelhece."""
+    base = {}
+    for t in telas:
+        if t.get("modulo"):
+            base[("Tela", t["id"])] = t["hash"]
+            dono = val.inventario(t["modulo"])["itens"]
+            base.update({("Componente", c): dono[f"COMP:{c}"]["hash"] for c in t.get("componentes", []) if f"COMP:{c}" in dono})
+    return base
+
+
+def telas_de_outros_modulos(inv: dict, rid: str) -> list[dict]:
+    """Telas aprovadas de outro módulo que citam o RF (DEC-314), completas como no inventário do dono, com `modulo` = pasta dele."""
+    out = []
+    for e in inv.get("telas_externas", {}).get(rid, []):
+        dono = rr.resolver_modulo(e["modulo"])
+        out.append({**val.inventario(dono)["itens"][f"TELA:{e['id']}"], "modulo": dono})
+    return out
+
+
 def contexto(mod: str) -> dict:
     inv = val.inventario(mod)
     est = rr.carregar_estado_global(mod)   # ADRs, componentes e artefatos aprovados na revisão de outro módulo também valem
@@ -371,6 +395,11 @@ def contexto(mod: str) -> dict:
         linha = (inv.get("matriz") or {}).get(rid) or {}
         tools = [f for f in tools_cap[cap] if rid in f["rfs"]]
         telas = [it for it in itens.values() if it.get("tipo") == "TELA" and rid in it.get("rfs", [])]
+        # RF desenhado só em telas de outro módulo: elas são as telas da spec. Se o módulo já tem tela para o RF, as de
+        # fora entram só como referência.
+        externas = telas_de_outros_modulos(inv, rid)
+        outras_telas = externas if telas else []
+        telas = telas or externas
         fluxos = [it for it in itens.values() if it.get("tipo") == "FLUXO" and rid in it.get("rfs", [])]
         ds = sorted({c for t in telas for c in t.get("componentes", [])})
         for c in ds:
@@ -380,11 +409,11 @@ def contexto(mod: str) -> dict:
         pqs = [it for it in itens.values() if it.get("tipo") == "PQ" and rid in it.get("rfs", [])]
         sit = rr.situacao_revisao(rf, est, f"RF:{rid}")
         ctx["rfs"].append({
-            "id": rid, "rf": rf, "cap": cap, "linha": linha, "tools": tools, "telas": telas, "fluxos": fluxos,
+            "id": rid, "rf": rf, "cap": cap, "linha": linha, "tools": tools, "telas": telas, "outras_telas": outras_telas, "fluxos": fluxos,
             "ds": ds, "pqs": pqs, "sit": sit, "aud": pronto.get(rid, {}),
             "comps": componentes_do_rf(linha, mod), "contratos": contratos_do_rf(linha),
             "rnfs": rnfs_do_rf(linha), "adrs": adrs_do_rf(linha, telas),
-            "base_rf": val.base_atual(rid), "modulo_cliente": modulo_cliente(cfg, rid, cap),
+            "base_rf": {**val.base_atual(rid), **base_das_telas(telas)}, "modulo_cliente": modulo_cliente(cfg, rid, cap),
         })
     return ctx
 
@@ -620,6 +649,7 @@ def secao_contratos(comp: str, r: dict, saida: str, ctx: dict) -> str:
 
 
 DECISOES_MD = "08-governanca/atas-e-decisoes/decisoes-de-implementacao.md"
+DECISOES_DIR = "08-governanca/atas-e-decisoes/decisoes"
 # Como o registro de decisões nomeia cada plataforma na coluna "Onde vale".
 PLATAFORMA_NA_DECISAO = {"app-android": r"\bAndroid\b", "app-ios": r"\biOS\b", "web-app": r"\b[Ww]eb\b",
                          "landing-page": r"\b[Ll]anding\b|\b[Ww]eb\b", "web-admin-app": r"\b[Bb]ackoffice\b|\bweb-admin\b"}
@@ -628,11 +658,8 @@ _TELAS_CONHECIDAS: set[str] = set()
 
 def decisoes_vigentes() -> list[dict]:
     """Linhas `DEC-NNN` vigentes do registro de decisões de implementação (AGENTS.md, seção 7, regra 16)."""
-    p = os.path.join(R, DECISOES_MD)
-    if not os.path.exists(p):
-        return []
     out = []
-    for linha in ler(DECISOES_MD).splitlines():
+    for linha in "\n".join(rr.registros(DECISOES_DIR).values()).splitlines():
         cels = [c.strip() for c in linha.strip().strip("|").split("|")]
         if len(cels) < 6 or not re.match(r"^DEC-\d{3,}$", cels[0]):
             continue
@@ -689,11 +716,18 @@ def secao_ui(comp: str, r: dict, saida: str, ctx: dict) -> str:
         for t in r["telas"]:
             proto = link(t["prototipo"], saida, os.path.basename(t["prototipo"])) if t.get("prototipo") else "—"
             out.append(f"| {link(t['fontes'][0], saida, t['nome'])} | {', '.join(f'`{e}`' for e in t['estados']) or '—'} | {', '.join(t['tamanhos']) or '—'} | {proto} | {t['etapa']} |")
+        donos = sorted({t["modulo"] for t in r["telas"] if t.get("modulo")})
+        if donos:
+            out.append(f"\nTela de outro módulo ({', '.join(f'`{d}`' for d in donos)}), onde ela é revisada e aprovada: o que este RF desenha entra "
+                       "no código da tela que já existe lá, e não numa tela nova.")
         pt = secao_por_tamanho(r)
         if pt:
             out.append(pt)
     else:
         out.append("Nenhuma tela desenhada liga este RF (interface do sistema ou comportamento sem tela).")
+    if r["outras_telas"]:
+        out.append("\n**Telas de outros módulos que citam este RF** (aprovadas no módulo dono): "
+                   + ", ".join(f"{link(t['fontes'][0], saida, t['nome'])} (`{t['modulo']}`)" for t in r["outras_telas"]) + ".")
     if r["ds"]:
         plat = comp if comp in PLATAFORMAS_DS_ALVO else ("web-app" if comp in USAM_UI_DO_WEB else comp)
         out.append("\n**Componentes do design system** (implemente ou reutilize antes da tela; cada um tem a própria spec):\n")
@@ -782,10 +816,11 @@ def secao_mapa_da_tela(comp: str, r: dict, saida: str, ctx: dict) -> str:
     if locais:
         out.append("\n**Medidas próprias das telas** (o `<style>` do protótipo, além do design system):\n")
         out += locais
-    caps = mapa.capturas(ctx["mod"], r["id"], comp)
+    donos = sorted({t["modulo"] for t in r["telas"] if t.get("modulo")})   # a captura da tela fica no roteiro do dono
+    caps = [c for m in [ctx["mod"], *donos] for c in mapa.capturas(m, r["id"], comp)]
     if caps:
         cp = st["capturas"]
-        out.append(f"\n**Capturas esperadas** ({cp['ferramentas']}; arquivo `{cp['arquivo']}`; roteiro em `06-qualidade/auditorias-de-desenvolvimento/{ctx['mod']}/roteiro-de-captura.json`):\n")
+        out.append(f"\n**Capturas esperadas** ({cp['ferramentas']}; arquivo `{cp['arquivo']}`; roteiro em {', '.join(f'`06-qualidade/auditorias-de-desenvolvimento/{m}/roteiro-de-captura.json`' for m in [ctx['mod'], *donos])}):\n")
         out.append("| Captura | Tela e estado | Tamanhos | Observação |\n|---|---|---|---|")
         for c in caps:
             obs = []
@@ -879,7 +914,7 @@ def secao_criterios(comp: str, r: dict, saida: str, mod: str) -> str:
     txt += f"- **Registro de validação:** {link(reg, saida, os.path.basename(reg)) if existe else '`' + reg + '` (ainda não criado)'}. "
     txt += (f"Se não existir, o primeiro PR de código do RF cria com todos os componentes: "
             f"`python3 -I {val.PASTA_VAL}/_ferramentas/validacao.py novo {r['id']} --componentes {siglas}`. "
-            f"Cada componente preenche as próprias linhas (`Componente` = `{SIGLA.get(comp, comp)}`), acrescenta a execução e, no fim, `revalidar` e `indice {mod} --matriz` (`/validar-requisito`).\n")
+            f"Cada componente preenche as próprias linhas (`Componente` = `{SIGLA.get(comp, comp)}`), acrescenta a execução e, no fim, `revalidar` (`/validar-requisito`).\n")
     txt += f"- **Definition of Done:** {link(p['pr'], saida, 'template de PR do componente')}; marque esta spec como `implementada` com `especificacao.py status`."
     return txt
 
@@ -1044,7 +1079,7 @@ def gerar_fila(ctx: dict, comp: str) -> tuple[str, str]:
     mod = ctx["mod"]
     p = caminho_fila(mod, comp)
     saida = os.path.dirname(p)
-    out = [f"---\nid: ESP-FILA-{SIGLA.get(comp, comp).upper()}-{ctx['inv']['sigla']}\nstatus: gerado\nafeta: [{comp}]\natualizado: {hoje()}\n---\n",
+    out = [f"---\nid: ESP-FILA-{SIGLA.get(comp, comp).upper()}-{ctx['inv']['sigla']}\nstatus: gerado\nafeta: [{comp}]\n---\n",
            f"# Fila de `{comp}` — {mod}\n",
            f"_Gerado por `{PASTA}/_ferramentas/especificacao.py`; não edite à mão._\n",
            f"Tudo o que `{comp}` precisa implementar neste módulo, na ordem sugerida. Pegue a primeira spec `a fazer` e `pronta`, "
@@ -1102,7 +1137,7 @@ def gerar_indice_modulo(ctx: dict) -> tuple[str, str]:
     filas = " · ".join(f"[`{c}`](_por-componente/{c}.md)" for c in comps)
     resumo = ", ".join(f"{v} {k}" for k, v in sorted(por_status.items()))
     txt = (f"---\nid: ESP-{ctx['inv']['sigla']}\nstatus: gerado\nderiva_de: [{rr.PASTA_RF}/{mod}, 10-revisoes-de-requisitos/{mod}]\n"
-           f"afeta: [{', '.join(comps)}]\natualizado: {hoje()}\n---\n\n"
+           f"afeta: [{', '.join(comps)}]\n---\n\n"
            f"# Specs de implementação — {mod}\n\n"
            f"_Gerado por `{PASTA}/_ferramentas/especificacao.py gerar {mod}`; não edite à mão. Ajustes de mapeamento em [`config.json`](config.json)._\n\n"
            f"**{tot['spec']} specs** em {len(ctx['rfs'])} RFs, **{tot['pronta']} prontas** para implementar ({resumo}).\n\n"
@@ -1126,7 +1161,7 @@ def gerar_indice_ds(entradas: list[tuple[str, str]]) -> tuple[str, str]:
             else:
                 cels.append("")
         linhas.append(f"| {c} | " + " | ".join(cels) + " |")
-    txt = (f"---\nid: ESP-DS\nstatus: gerado\nderiva_de: [05-design/design-system/componentes]\nafeta: [{', '.join(PLATAFORMAS_DS_ALVO)}]\natualizado: {hoje()}\n---\n\n"
+    txt = (f"---\nid: ESP-DS\nstatus: gerado\nderiva_de: [05-design/design-system/componentes]\nafeta: [{', '.join(PLATAFORMAS_DS_ALVO)}]\n---\n\n"
            f"# Specs de implementação — design system\n\n_Gerado por `{PASTA}/_ferramentas/especificacao.py`; não edite à mão._\n\n"
            f"Uma spec por componente do design system usado pelas telas dos módulos gerados, por plataforma: `:core:designsystem` (Android), "
            f"`MFPDesignSystem` (iOS) e `@mfp/ui` (web-app, landing-page e web-admin-app). São pré-requisito das specs de tela e podem ser feitas em paralelo entre si.\n\n"
@@ -1158,6 +1193,22 @@ def todas_ds(ctxs: list[dict]) -> dict:
     return uso
 
 
+def gravar_indices_modulo(ctx: dict) -> int:
+    """Filas por componente e índice do módulo, fora do git (DEC-1360)."""
+    paginas = [gerar_fila(ctx, c) for c in ORDEM_COMP if any(c in r["comps"] for r in ctx["rfs"])]
+    paginas.append(gerar_indice_modulo(ctx))
+    return sum(escrever(p, txt) for p, txt in paginas)
+
+
+def cmd_indices(a) -> None:
+    """Só os índices e as filas, lidos das specs que já existem: nenhuma spec é reescrita."""
+    ctxs = [contexto(m) for m in modulos_gerados()]
+    gravados = sum(gravar_indices_modulo(ctx) for ctx in ctxs)
+    entradas = [(c, plat) for c, u in sorted(todas_ds(ctxs).items()) for plat in sorted(u["plats"])]
+    gravados += escrever(*gerar_indice_ds(entradas))
+    print(f"{len(ctxs)} módulo(s) e o design system: {gravados} índice(s) gravado(s).")
+
+
 def cmd_gerar(a) -> None:
     mod = rr.resolver_modulo(a.modulo)
     ctx = contexto(mod)
@@ -1180,12 +1231,7 @@ def cmd_gerar(a) -> None:
     for r in ctx["rfs"]:
         p, txt = gerar_readme_rf(ctx, r)
         gravados += escrever(p, txt)
-    for comp in ORDEM_COMP:
-        if any(comp in r["comps"] for r in ctx["rfs"]):
-            p, txt = gerar_fila(ctx, comp)
-            gravados += escrever(p, txt)
-    p, txt = gerar_indice_modulo(ctx)
-    gravados += escrever(p, txt)
+    gravados += gravar_indices_modulo(ctx)
     p, txt = gerar_indice_ds(entradas)
     gravados += escrever(p, txt)
     print(f"{mod}: {sum(len(r['comps']) for r in ctx['rfs'])} specs de RF, {len(entradas)} specs de design system; {gravados} arquivo(s) gravado(s).")
@@ -1264,6 +1310,8 @@ def main() -> None:
     s.add_argument("modulo")
     s.add_argument("--rf", default="", help="só as specs deste RF (índices e filas são sempre regerados)")
     s.set_defaults(f=cmd_gerar)
+    s = sub.add_parser("indices", help="só os índices e as filas de todos os módulos (fora do git), sem mexer nas specs")
+    s.set_defaults(f=cmd_indices)
     s = sub.add_parser("verificar", help="confere specs faltando, status, prontidão e base")
     s.add_argument("modulo", nargs="?", default="todos")
     s.add_argument("--estrito", action="store_true", help="spec desatualizada também é erro")

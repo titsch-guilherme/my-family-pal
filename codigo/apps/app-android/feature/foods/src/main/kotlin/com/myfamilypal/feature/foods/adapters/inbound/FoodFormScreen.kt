@@ -41,8 +41,8 @@ private val FORM_NUTRIENTS = listOf("fiber", "sugars", "sodium")
  * and `criarPorcao`.
  */
 @Composable
-fun FoodFormRoute(foodId: String?, viewModel: FoodFormViewModel = hiltViewModel(), barcode: String? = null) {
-    LaunchedEffect(foodId) { viewModel.load(foodId, barcode) }
+fun FoodFormRoute(foodId: String?, viewModel: FoodFormViewModel = hiltViewModel(), barcode: String? = null, forRecipe: Boolean = false) {
+    LaunchedEffect(foodId) { viewModel.load(foodId, barcode, forRecipe) }
     val state by viewModel.state.collectAsStateWithLifecycle()
     val busy by viewModel.busy.collectAsStateWithLifecycle()
     val error by viewModel.error.collectAsStateWithLifecycle()

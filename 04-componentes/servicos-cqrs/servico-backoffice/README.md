@@ -27,12 +27,12 @@ Funções próprias do backoffice ([ADR-0069](../../../03-arquitetura/01-sistema
 3. Papéis, motivo, confirmação e passkey recente de cada operação vêm do contrato (`x-admin`), não do código.
 4. Todo command tem duas etapas: `dryRun` devolve o efeito e um `confirmationId` de uso único, válido por 5 minutos.
 5. A trilha recebe um registro `requested` antes de o command agir e outro com o resultado. Sem trilha, nada muda e nenhum dado sai.
-6. Redefinir os métodos recria a conta no Cognito, porque um administrador não consegue apagar a passkey de outra pessoa. O `operatorId` continua o mesmo (`custom:operator_id`).
+6. Redefinir os métodos recria a conta no Cognito, porque um administrador não consegue apagar a passkey de outra pessoa. O `operatorId` continua o mesmo (`custom:operator_id`). Convidar de novo um operador desativado usa o mesmo caminho (DEC-1018).
 
 ## Limites conhecidos
 
 - **Passkeys e último acesso:** o Cognito não os informa a um administrador. São anotados quando o próprio operador abre uma sessão (`AdminGetMyOperator`).
-- **Situação `locked`:** o Cognito não informa o bloqueio por falhas, então ela nunca aparece (DIV-518).
+- **Bloqueio por senha errada:** é o do próprio Cognito, que não o informa pela API. A lista de operadores não o mostra (DEC-1017).
 - **Método do login:** o token não diz se foi passkey. "Passkey recente" confere só a hora do login (`auth_time`), que sempre tem dois fatores.
 - **Redefinição interrompida:** se a conta for apagada e a recriação falhar, o operador some da lista. A saída é convidar de novo; a trilha guarda o pedido.
 - **Limite por operador** (20 por segundo e 10.000 por dia): falta. Hoje só há o limite do estágio.
