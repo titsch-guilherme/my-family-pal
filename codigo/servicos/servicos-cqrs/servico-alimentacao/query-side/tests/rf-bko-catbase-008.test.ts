@@ -86,6 +86,16 @@ describe('as buscas seguem o que o backoffice muda', () => {
     expect(all.items.map((i) => i.name)).toEqual(all.items.map((i) => i.name).sort((a, b) => a.localeCompare(b, 'pt-BR')));
   });
 
+  it('das famílias: em pt-BR, o item corrigido segue achado pela tradução, e o renomeado pelo nome novo', async () => {
+    const { change, families } = start();
+    change(YOGURT.foodId, { name: 'Yogurt, plain', names: { 'pt-BR': 'Coalhada, natural' } }, '2026-12-24T11:00:00.000Z');
+    change(JUICE.foodId, { name: 'Néctar de laranja', names: undefined }, '2026-12-24T11:00:01.000Z');
+    const catalog = families();
+    const inPortuguese = async (needle: string) => (await catalog.search({ ...search(needle), locale: 'pt-BR' })).items.map((i) => i.foodId);
+    expect(await inPortuguese('coalhada')).toEqual([YOGURT.foodId]);
+    expect(await inPortuguese('nectar')).toEqual([JUICE.foodId]);
+  });
+
   it('das famílias: o reativado volta, e uma leitura que falhou é refeita na busca seguinte', async () => {
     const { change, families, fail } = start();
     change(JUICE.foodId, { active: false }, '2026-12-24T11:00:00.000Z');

@@ -34,6 +34,9 @@ export interface BaseItem extends FoodValues {
   readonly foodId: string;
   readonly active: boolean;
   readonly verified: boolean;
+  /** The pt-BR name the load translated from `name` (ADR-0075 option D); `translation` says how. */
+  readonly names?: { readonly 'pt-BR'?: string } | undefined;
+  readonly translation?: string | undefined;
   /** Dataset of the load (`usda-foundation`), or the origin given by an operator. */
   readonly source?: string | undefined;
 }
@@ -157,7 +160,7 @@ const kindOf = (changes: ReadonlyArray<FieldChange>, after: BaseItem): BaseChang
 export function reviseItem(item: BaseItem, changes: BaseItemChanges, labelChecked: boolean, nextId: () => string, keepsNutrients = false): ItemRevision | undefined {
   const measures = changes.measures ? checkMeasures(changes.measures, nextId) : item.measures;
   const keepsDefault = measures.some((m) => m.measureId === item.defaultMeasureId);
-  const edited: BaseItem = {
+  const edited: { -readonly [Field in keyof BaseItem]: BaseItem[Field] } = {
     ...item,
     ...valuesPer100(item, changes, keepsNutrients),
     name: changes.name === undefined ? item.name : cleanText(changes.name, NAME_MAX, 'invalid-food-name', 'The food name'),
@@ -170,6 +173,11 @@ export function reviseItem(item: BaseItem, changes: BaseItemChanges, labelChecke
     ...checkAllergens(changes.allergens ?? item.allergens, changes.notForDiets ?? item.notForDiets),
     active: changes.status === undefined ? item.active : changes.status === 'active',
   };
+  // A translation of the old name would hide the new one from the families in pt-BR (DEC-1426).
+  if (edited.name !== item.name) {
+    delete edited.names;
+    delete edited.translation;
+  }
   const losesSeal = differences(item, edited).some(isNutritional);
   return revisionTo(item, { ...edited, verified: labelChecked || (item.verified && !losesSeal) });
 }

@@ -74,8 +74,9 @@ describe('RN-BKO-CATBASE-004: receitas que usam um item corrigido', () => {
   });
 
   it('se a pessoa edita a receita no mesmo momento, lê de novo', async () => {
-    const { add, run, store, recipe } = setUp({ name: 'Iogurte integral' });
+    const { add, run, store, recipe } = setUp({ per100: { ...yogurt.per100, proteinG: yogurt.per100.proteinG + 2 }, name: 'Iogurte integral' });
     add(FAMILY, 'r1', yogurt);
+    const before = recipe('r1').data.perServing.proteinG;
     const commit = store.commit.bind(store);
     let refused = false;
     store.commit = async (change) => {
@@ -84,7 +85,9 @@ describe('RN-BKO-CATBASE-004: receitas que usam um item corrigido', () => {
       throw new ConcurrentUpdateError();
     };
     expect(await run(new Set([yogurt.foodId]), meta)).toBe(1);
-    expect(recipe('r1').data.ingredients[0]?.name).toBe('Iogurte integral');
+    expect(recipe('r1').data.perServing.proteinG).toBeGreaterThan(before);
+    // DEC-347: the ingredient keeps the name it was recorded with, in the language of the person who recorded it.
+    expect(recipe('r1').data.ingredients[0]?.name).toBe(yogurt.name);
   });
 
   it('uma entrega da fila é uma leitura só, e uma falha devolve as mensagens', async () => {

@@ -11,7 +11,8 @@ import { AssistantPage } from '../src/adapters/inbound/ui/AssistantPage.tsx';
 import { ConversationsPage } from '../src/adapters/inbound/ui/ConversationsPage.tsx';
 import { AssistantDependenciesProvider } from '../src/di/assistant-dependencies.tsx';
 import type { AssistantAction, AssistantGateway, AssistantRequest, AssistantStart, ConversationSummary } from '../src/domain/assistant-gateway.ts';
-import type { AnswerEvent, Conversation, Decision, NoticePart, Resolution } from '../src/domain/conversation.ts';
+import type { AnswerEvent, Conversation, Decision, Feedback, NoticePart, Resolution, UndoResult } from '../src/domain/conversation.ts';
+import type { ReducePhoto } from '../src/domain/photo.ts';
 
 document.documentElement.lang = 'pt-BR';
 
@@ -19,6 +20,7 @@ export const START: AssistantStart = {
   availability: 'available',
   actingAs: { memberId: 'guilherme', displayName: 'Guilherme' },
   suggestions: ['weeklyMenu', 'logMeal', 'createWorkout', 'invite'],
+  photoInput: false,
 };
 
 /** A service that says what the test tells it to, when the test tells it to. */
@@ -58,11 +60,28 @@ export class ScriptedGateway implements AssistantGateway {
     this.decisions.push([pendingActionId, decision]);
     return this.resolution;
   };
+  readonly undone: string[] = [];
+  undoResult: Promise<UndoResult> = Promise.resolve('done');
+  undo = (actionId: string) => {
+    this.undone.push(actionId);
+    return this.undoResult;
+  };
+  readonly ratings: [string, Feedback][] = [];
+  rateResult: () => Promise<void> = () => Promise.resolve();
+  rate = (_conversationId: string, messageId: string, feedback: Feedback) => {
+    this.ratings.push([messageId, feedback]);
+    return this.rateResult();
+  };
   stop = (_conversationId: string, messageId: string) => {
     this.stopped.push(messageId);
     return Promise.resolve();
   };
-  async *send(request: AssistantRequest): AsyncGenerator<AnswerEvent> {
+  /** Holds the photos on their way up until the test lets them go. */
+  uploads: Promise<void> | undefined;
+  async *send(request: AssistantRequest, { signal, onUploaded }: { readonly signal?: AbortSignal; readonly onUploaded?: () => void } = {}): AsyncGenerator<AnswerEvent> {
+    if (request.photo) await this.uploads;
+    signal?.throwIfAborted();
+    onUploaded?.();
     this.requests.push(request);
     for (;;) {
       const next = this.#queue.shift();
@@ -87,7 +106,7 @@ const StartOfTheApp = () => (
   </>
 );
 
-export async function open(gateway = new ScriptedGateway(), conversation?: Conversation, path = '/assistant') {
+export async function open(gateway = new ScriptedGateway(), conversation?: Conversation, path = '/assistant', reducePhoto?: ReducePhoto) {
   const runtime = createWebRuntime(parseRuntimeConfig({ environment: 'local', auth: { mode: 'dev' }, flags: {} }), {
     app: 'web-app',
     origin: 'http://localhost',
@@ -97,7 +116,7 @@ export async function open(gateway = new ScriptedGateway(), conversation?: Conve
     <WebRuntimeProvider runtime={runtime}>
       <MemoryRouter initialEntries={[path]}>
         <SnackbarProvider>
-          <AssistantDependenciesProvider gateway={gateway} {...(conversation ? { conversation } : {})}>
+          <AssistantDependenciesProvider gateway={gateway} {...(conversation ? { conversation } : {})} {...(reducePhoto ? { reducePhoto } : {})}>
             <Routes>
               <Route path="/assistant" element={<AssistantPage />} />
               <Route path="/assistant/conversations" element={<ConversationsPage />} />
