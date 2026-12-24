@@ -241,7 +241,8 @@ describe('novidades e registro', () => {
     open();
     expect(title()).toBe('Treine sem perder a conta');
     expect(screen.getByText('1 de 3')).toBeTruthy();
-    expect(screen.queryByText('Novo')).toBeNull();
+    // The record has only what was seen: what was left out comes back like a module that arrived later (DEC-1375).
+    expect(screen.getByText('Novo')).toBeTruthy();
   });
 
   it('[RF-ONB-REGISTRO-001] C05 sem poder gravar, fecha normalmente e sem mensagem', () => {
@@ -268,7 +269,7 @@ describe('novidades e registro', () => {
   it('takes its pages out of the history also after a reload half way', () => {
     // What the browser keeps of a tour reloaded on its third page: the entries, with the id of the page load before.
     const entry = (depth: number) => ({ pathname: '/home', state: { tour: { id: 'before', index: depth, depth } } });
-    store.record({ family: 1, nutrition: 0, health: 0, 'tasks-calendar': 0, assistant: 0 });
+    store.record({ family: 1 });
     open(EVERYTHING, ['/family', '/home', entry(1), entry(2)]);
     tap('Continuar');
     tap('Pular');

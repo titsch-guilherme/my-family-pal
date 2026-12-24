@@ -17,7 +17,7 @@ export function HomeOverlay({ launched, onClose, store = browserSeenStore }: Hom
   return (
     <ModuleTour
       pages={pages.map(pageView)}
-      onLeave={(from, to) => store.record(seenAfterLeaving(pages, pages.slice(from, to)))}
+      onLeave={(from, to) => store.record(seenAfterLeaving(pages.slice(from, to)))}
       onClose={onClose}
     />
   );

@@ -41,26 +41,26 @@ describe('what is still to be seen, same table on the three platforms (ADR-0091 
 describe('what is recorded', () => {
   it('[RF-ONB-REGISTRO-001] C01 ver até o fim grava todos, e nada mais aparece', () => {
     const shown = pages(TOUR, {});
-    const seen = shown.reduce<Seen>((record, page) => mergeSeen(record, seenAfterLeaving(shown, [page])), {});
+    const seen = shown.reduce<Seen>((record, page) => mergeSeen(record, seenAfterLeaving([page])), {});
     expect(seen).toEqual({ family: 1, nutrition: 1, health: 1, 'tasks-calendar': 1, assistant: 1 });
     expect(pages(TOUR, seen)).toEqual([]);
   });
 
   it('[RF-ONB-REGISTRO-003] C01 fechar no meio grava os que passaram e continua no primeiro que faltou', () => {
     const shown = pages(TOUR, {});
-    const seen = seenAfterLeaving(shown, shown.slice(0, 3));
-    expect(seen).toEqual({ family: 1, nutrition: 1, health: 0, 'tasks-calendar': 0, assistant: 0 });
-    expect(pages(TOUR, seen).map(label)).toEqual(['health', 'tasks-calendar', 'assistant']);
+    const seen = seenAfterLeaving(shown.slice(0, 3));
+    expect(seen).toEqual({ family: 1, nutrition: 1 });
+    expect(pages(TOUR, seen).map(label)).toEqual(['new:health', 'new:tasks-calendar', 'new:assistant']);
   });
 
   it('[RF-ONB-REGISTRO-003] C02 sair das boas-vindas não grava nada', () => {
     const shown = pages(TOUR, {});
-    expect(seenAfterLeaving(shown, shown.slice(0, 1))).toEqual({});
+    expect(seenAfterLeaving(shown.slice(0, 1))).toEqual({});
   });
 
   it('[RF-ONB-MODULOS-003] C02 pular na segunda página marca todos, e a apresentação não volta', () => {
     const shown = pages(TOUR, {});
-    const seen = seenAfterLeaving(shown, shown.slice(1));
+    const seen = seenAfterLeaving(shown.slice(1));
     expect(pages(TOUR, seen)).toEqual([]);
   });
 
@@ -68,7 +68,7 @@ describe('what is recorded', () => {
     const tour = tourAt({ health: 6 });
     const before: Seen = { family: 1, nutrition: 1, health: 1, 'tasks-calendar': 1, assistant: 1 };
     const shown = pages(tour, before);
-    const seen = mergeSeen(before, seenAfterLeaving(shown, shown));
+    const seen = mergeSeen(before, seenAfterLeaving(shown));
     expect(seen['health']).toBe(6);
     expect(pages(tour, seen)).toEqual([]);
   });
@@ -78,13 +78,13 @@ describe('what is recorded', () => {
     const before: Seen = { family: 1, nutrition: 1, health: 1, 'tasks-calendar': 1, assistant: 1 };
     const shown = allPages(tour, EVERYTHING);
     expect(shown.map(label)).toEqual(['welcome', 'family', 'nutrition', 'health', 'tasks-calendar', 'assistant']);
-    expect(pages(tour, mergeSeen(before, seenAfterLeaving(shown, shown)))).toEqual([]);
+    expect(pages(tour, mergeSeen(before, seenAfterLeaving(shown)))).toEqual([]);
   });
 
   it('leaving a new module half way keeps it new, and a revision never goes down (RN-ONB-REGISTRO-007)', () => {
     const seen: Seen = { family: 1, nutrition: 1, health: 1 };
     const shown = pages(TOUR, seen);
-    expect(seenAfterLeaving(shown, shown.slice(0, 1))).toEqual({ 'tasks-calendar': 1 });
+    expect(seenAfterLeaving(shown.slice(0, 1))).toEqual({ 'tasks-calendar': 1 });
     expect(mergeSeen({ nutrition: 3, garden: 2 }, { nutrition: 1 })).toEqual({ nutrition: 3, garden: 2 });
   });
 });

@@ -63,6 +63,6 @@ describe('record of this browser (ADR-0091 item 3)', () => {
     for (const raw of ['{', 'null', '[]', '{"version":2,"seen":{"family":1}}', '{"version":1,"seen":null}']) {
       expect(createSeenStore(() => memory(raw).storage).read()).toEqual({});
     }
-    expect(createSeenStore(() => memory('{"version":1,"seen":{"family":1,"health":"2","menu":-1}}').storage).read()).toEqual({ family: 1 });
+    expect(createSeenStore(() => memory('{"version":1,"seen":{"family":1,"health":"2","menu":-1,"assistant":0}}').storage).read()).toEqual({ family: 1 });
   });
 });

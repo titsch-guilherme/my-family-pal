@@ -19,7 +19,7 @@ function parse(raw: string | null): Seen {
   try {
     const value = JSON.parse(raw) as { version?: unknown; seen?: unknown } | null;
     if (value?.version !== FORMAT_VERSION || typeof value.seen !== 'object' || value.seen === null) return {};
-    return Object.fromEntries(Object.entries(value.seen).filter(([, revision]) => Number.isInteger(revision) && revision >= 0));
+    return Object.fromEntries(Object.entries(value.seen).filter(([, revision]) => Number.isInteger(revision) && revision > 0));
   } catch {
     return {};
   }
