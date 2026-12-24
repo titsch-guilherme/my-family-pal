@@ -59,7 +59,8 @@ export interface OperatorActivity {
 
 export interface ActivityStore {
   get(operatorId: string): Promise<OperatorActivity | undefined>;
-  put(operatorId: string, activity: OperatorActivity): Promise<void>;
+  /** Without `passkeys`, what was counted before stays. */
+  note(operatorId: string, activity: { readonly lastAccessAt: Date; readonly passkeys?: number }): Promise<void>;
 }
 
 /** Serializes the commands that could, together, remove the last platform administrator. */

@@ -217,6 +217,11 @@ const fakeDynamo = () => {
           items.set(pk, item);
           return {};
         }
+        if (constructor.name === 'UpdateCommand') {
+          const changes = String(input.UpdateExpression).replace('SET ', '').split(', ').map((change) => change.split(' = ') as [string, string]);
+          items.set(pk, { ...item, ...saved, ...Object.fromEntries(changes.map(([name, value]) => [name, values[value]])) });
+          return {};
+        }
         if (constructor.name === 'DeleteCommand') {
           if (saved?.owner !== values[':owner']) throw failed();
           items.delete(pk);
@@ -249,8 +254,11 @@ describe('control table', () => {
   it('keeps the activity and forgets an idempotency record after its time', async () => {
     let at = START;
     const { activity, idempotency } = createDynamoControlStores(fakeDynamo().client, 'control', () => at);
-    await activity.put('bia', { lastAccessAt: START, passkeys: 2 });
-    expect(await activity.get('bia')).toEqual({ lastAccessAt: START, passkeys: 2 });
+    await activity.note('bia', { lastAccessAt: START });
+    expect(await activity.get('bia')).toEqual({ lastAccessAt: START, passkeys: 0 });
+    await activity.note('bia', { lastAccessAt: START, passkeys: 2 });
+    await activity.note('bia', { lastAccessAt: later(1000) });
+    expect(await activity.get('bia')).toEqual({ lastAccessAt: later(1000), passkeys: 2 });
     expect(await activity.get('caio')).toBeUndefined();
     const record = { scope: 'bia', key: 'k', operation: 'X', fingerprint: 'f', status: 200, body: {}, createdAt: START.toISOString(), expiresAt: START.getTime() / 1000 + 60 };
     await idempotency.save(record);

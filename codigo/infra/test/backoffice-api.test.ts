@@ -102,7 +102,7 @@ describe('management API of the backoffice', () => {
 
   it('RF-BKO-MCP-004 C03 lets only the commands approve an action, and tells the operator which client asked', () => {
     expect(tableActions('Command', 'ControlTable')).toContain('dynamodb:UpdateItem');
-    expect(tableActions('Query', 'ControlTable')).toEqual(['dynamodb:GetItem', 'dynamodb:PutItem']);
+    expect(tableActions('Query', 'ControlTable')).toEqual(['dynamodb:GetItem', 'dynamodb:UpdateItem']);
     const [fn] = Object.values(api.findResources('AWS::Lambda::Function'));
     const names = JSON.stringify(fn!['Properties'].Environment.Variables.MCP_CLIENT_NAMES);
     expect([...names.matchAll(/:\\*"(Claude[^"\\]*)\\*"/g)].map(([, name]) => name).sort()).toEqual(['Claude', 'Claude Code']);

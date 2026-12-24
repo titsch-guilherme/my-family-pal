@@ -52,9 +52,12 @@ describe('operator without a passkey', () => {
     expect(textOf(await call(client, 'get_family', args))).toMatchObject({ code: 'reauth_required', message: expect.stringContaining('crie a passkey') });
     expect(api.received.map(({ operation }) => operation)).toEqual(['AdminGetMyOperator']);
 
+    // The list gives the reason too: empty, it would look like an operator with no role.
+    await expect(client.listTools()).rejects.toThrow('crie a passkey');
+
     passkeys = 1;
     for (let turn = 0; turn < 2; turn += 1) expect((await call(client, 'get_family', args)).isError).toBeFalsy();
-    expect(api.received.map(({ operation }) => operation)).toEqual(['AdminGetMyOperator', 'AdminGetMyOperator', 'AdminGetFamily', 'AdminGetFamily']);
+    expect(api.received.map(({ operation }) => operation)).toEqual([...Array(3).fill('AdminGetMyOperator'), 'AdminGetFamily', 'AdminGetFamily']);
   });
 
   it('does not run the tool when the API cannot tell', async () => {
