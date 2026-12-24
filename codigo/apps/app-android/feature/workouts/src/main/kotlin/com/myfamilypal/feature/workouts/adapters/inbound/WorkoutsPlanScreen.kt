@@ -527,7 +527,7 @@ private fun DayDetail(ui: PlanUi, vm: WorkoutsPlanViewModel) {
             val n = day.exercises.size
             val count = if (n == 1) stringResource(R.string.workouts_count_exercises_one, n) else stringResource(R.string.workouts_count_exercises, n)
             Text(
-                stringResource(R.string.workouts_day_detail_meta, duration(Workouts.estimatedMinutes(day)), count, clock(day.exercises.firstOrNull()?.restSeconds ?: Workouts.DEFAULT_REST_SECONDS)),
+                stringResource(R.string.workouts_day_detail_meta, duration(Workouts.estimatedMinutes(day)), count, clock(Workouts.usualRest(day.exercises))),
                 style = bodySm(), color = c.textSecondary, modifier = Modifier.padding(top = 2.dp),
             )
         }
