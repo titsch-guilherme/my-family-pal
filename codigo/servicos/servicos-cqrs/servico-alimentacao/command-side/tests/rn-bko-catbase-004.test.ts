@@ -113,6 +113,17 @@ describe('RN-BKO-CATBASE-004: receitas que usam um item corrigido', () => {
     expect(recipe('r1').data.ingredients[0]?.name).toBe(yogurt.name);
   });
 
+  it('uma receita com um ingrediente que não existe mais não impede as outras, e a falha aparece no fim', async () => {
+    const { add, run, store, recipe } = setUp({ per100: { ...yogurt.per100, proteinG: yogurt.per100.proteinG + 2 } });
+    add(FAMILY, 'r1', yogurt);
+    add(OTHER_FAMILY, 'r2', yogurt);
+    const { data } = recipe('r1');
+    store.records.set(`${FAMILY}#recipe#r1`, { familyId: FAMILY, kind: 'recipe', id: 'r1', version: 1, data: { ...data, ingredients: [...data.ingredients, { ...data.ingredients[0]!, foodId: 'gone' }] } });
+    await expect(run(new Set([yogurt.foodId]), meta)).rejects.toMatchObject({ code: 'food-not-found' });
+    expect(recipe('r1').version).toBe(1);
+    expect(recipe('r2').version).toBe(2);
+  });
+
   it('uma entrega da fila é uma leitura só, e uma falha devolve as mensagens', async () => {
     const calls: string[][] = [];
     const worker = createWorker({ service: 'test', side: 'command', env: 'test', stream: { write() {} } });
