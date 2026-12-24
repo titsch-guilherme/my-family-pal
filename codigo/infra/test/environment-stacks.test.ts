@@ -144,15 +144,19 @@ describe.each(['dev', 'prod'] as const)('environment app %s', (env) => {
       expect(method).toMatchObject({
         AuthorizationType: 'COGNITO_USER_POOLS',
         AuthorizationScopes: ['mfp-agent/chat'],
-        Integration: { ResponseTransferMode: 'STREAM', TimeoutInMillis: 90_000 },
+        Integration: { ResponseTransferMode: 'STREAM', TimeoutInMillis: 150_000 },
       });
       expect(JSON.stringify(method.Integration['Uri'])).toContain('response-streaming-invocations');
     }
+    // The team may let a request take up to 120 s (RN-BKO-USOIA-007): cut before, its end and its cost are never stored.
+    const chat = ofType(stack, 'AWS::Lambda::Function').find(([id]) => id.startsWith('Chat'))!;
+    expect(chat[1].Properties?.['Timeout']).toBe(150);
   });
 
   it.runIf(env === 'dev')('svc-agente: reaches its own table and nothing of the other services', () => {
     const stack = services.find((s) => s.name === 'mfp-dev-svc-agente')!;
-    const tables = statements(stack).filter((s) => actions(s).some((action) => action.startsWith('dynamodb:')));
+    // The operators' side has a case of its own.
+    const tables = statements(stack).filter((s) => actions(s).some((action) => action.startsWith('dynamodb:')) && !s.id.startsWith('Admin'));
     expect(tables.length).toBeGreaterThan(0);
     for (const table of tables) {
       expect(actions(table)).not.toContain('dynamodb:Scan');
@@ -230,11 +234,26 @@ describe.each(['dev', 'prod'] as const)('environment app %s', (env) => {
     expect(ofType(stack, 'AWS::CloudWatch::Alarm').map(([, r]) => r.Properties)).toContainEqual(expect.objectContaining({ MetricName: 'ProposalNotUndone', Threshold: 0, AlarmActions: [expect.anything()] }));
   });
 
-  it.runIf(env === 'dev')('svc-agente: a deleted account, and no other event, reaches the erasure of the history', () => {
+  it.runIf(env === 'dev')('svc-agente: a deleted account or family, and no other event, reaches the erasure of the history', () => {
     const stack = services.find((s) => s.name === 'mfp-dev-svc-agente')!;
     const [[, rule], ...others] = ofType(stack, 'AWS::Events::Rule') as [[string, Resource]];
     expect(others).toEqual([]);
-    expect(rule.Properties?.['EventPattern']).toEqual({ source: ['mfp/servico-identidade-familia'], 'detail-type': [{ prefix: 'mfp.family.UserAccountDeleted.' }] });
+    expect(rule.Properties?.['EventPattern']).toEqual({ source: ['mfp/servico-identidade-familia'], 'detail-type': [{ prefix: 'mfp.family.UserAccountDeleted.' }, { prefix: 'mfp.family.FamilyDeleted.' }] });
+  });
+
+  it.runIf(env === 'dev')('svc-agente: the operators reach the counts and the settings, never a conversation, and the chat cannot change the settings', () => {
+    const stack = services.find((s) => s.name === 'mfp-dev-svc-agente')!;
+    const keys = (statement: Statement): string => JSON.stringify(statement.Condition ?? 'every key');
+    const onTable = statements(stack).filter((s) => JSON.stringify(s.Resource).includes('mfp-dev-svc-agente-data'));
+    const operators = onTable.filter(({ id }) => id.startsWith('Admin'));
+    for (const statement of operators) {
+      if (JSON.stringify(statement.Resource).includes('/index/')) expect(JSON.stringify(statement.Resource)).toContain('/index/byMonth');
+      else expect(keys(statement)).toMatch(/^\{"ForAllValues:StringLike":\{"dynamodb:LeadingKeys":\["SETTINGS\*"(,"USAGE#CUTS")?(,"IDEMPOTENCY#\*")?\]\}\}$/);
+    }
+    const writers = operators.filter((s) => actions(s).some((a) => a !== 'dynamodb:GetItem' && a !== 'dynamodb:Query'));
+    expect(writers.map(({ id }) => id)).toEqual([expect.stringMatching(/^AdminCommand/)]);
+    const denied = onTable.filter((s) => s.Effect === 'Deny');
+    expect(denied.map((s) => [s.id.startsWith('Chat'), keys(s)])).toEqual([[true, '{"ForAnyValue:StringLike":{"dynamodb:LeadingKeys":["SETTINGS*"]}}']]);
   });
 
   it.runIf(env === 'dev')('the web origin lets the web-app call the API of the assistant', () => {

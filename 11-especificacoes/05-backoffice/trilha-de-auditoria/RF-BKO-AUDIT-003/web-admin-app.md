@@ -7,8 +7,8 @@ rf: RF-BKO-AUDIT-003
 componente: web-admin-app
 deriva_de: [01-requisitos-funcionais/05-backoffice/capacidades/trilha-de-auditoria/historias-de-usuario, 10-revisoes-de-requisitos/05-backoffice]
 afeta: [web-admin-app]
-base: 3925e523a4f16e5c
-atualizado: 2026-12-23
+base: 4d55b65732e18ded
+atualizado: 2026-12-24
 ---
 
 # RF-BKO-AUDIT-003 · web-admin-app — Trilha imutável e com retenção definida
@@ -52,7 +52,7 @@ Implemente contra o **fake** do contrato (`adapters/outbound`) para não depende
 
 | Tela | Estados (`?state=`) | Tamanhos (`?size=`) | Protótipo | Etapa |
 |---|---|---|---|---|
-| [Trilha](../../../../05-design/telas/3-aprovado/backoffice/Trilha/README.md) | `lista`, `filtrada`, `exportar` | compact, medium, expanded, large | [Trilha.dc.html](../../../../05-design/telas/3-aprovado/backoffice/Trilha/Trilha.dc.html) | 3-aprovado |
+| [Trilha](../../../../05-design/telas/3-aprovado/backoffice/Trilha/README.md) | `lista`, `filtrada`, `exportar`, `proprias` | compact, medium, expanded, large | [Trilha.dc.html](../../../../05-design/telas/3-aprovado/backoffice/Trilha/Trilha.dc.html) | 3-aprovado |
 
 **Estrutura por tamanho** (medida no protótipo aprovado, no estado mais comum de cada tamanho; "Protótipo que vale" vem do `design_por_tamanho` do roteiro de captura. Abra o protótipo com `?size=` para ver o desenho):
 
@@ -109,6 +109,7 @@ Variante no código: prop `variant`/`size` (mesmos nomes das classes `mfp-<bloco
 - **DEC-1018** (2026-12-24): **Convidar de novo o e-mail de um operador desativado o reativa.** A tabela de estados aprovada prevê a volta por "novo convite", e não havia operação para isso. O `AdminInviteOperator` serve aos dois casos, sem contrato novo: a conta volta com o mesmo `operatorId` e histórico, com o nome e o papel do convite, e cad…
 - **DEC-1200** (2026-12-24): (Faixa DEC-1200 a DEC-1219 da implementação do backoffice.) **O painel do backoffice em dev fica em `admin.dev.my-family-pal.com`, num app próprio do Amplify Hosting, até o CloudFront ser liberado.** É a mesma ponte da landing e do `web-app`, com a API de gestão na mesma origem (`/api`), CSP que só fala com o pool d…
 - **DEC-1204** (2026-12-24): **A aderência da tela Operadores é medida sem as partes do protótipo que ainda não foram construídas.** Lotes, Trilha e a aba "Clientes MCP e API" ficam em `prototipo_ocultar` no roteiro de captura do módulo 05. Sem isso, 6 das 20 capturas ficam entre 94,3% e 94,7%, sem divergência localizada. Cada seletor sai quand…
+- **DEC-1206** (2026-12-24): **A trilha mostra o que o contrato devolve, em linguagem simples.** Cada operação tem um texto no catálogo (`opsAudit.op…`); sem texto, aparece o nome dela. O pedido e o desfecho de um comando contam como um evento, e um pedido sem desfecho aparece como "não concluída". O alvo se escolhe entre os que já apareceram o…
 - **DEC-1410** (2026-12-24): **Cada módulo decide sozinho se o dado sensível está revelado.** Alimentação e saúde guardam uma cópia da revelação, por membro e operador, que expira junto com os 30 minutos; sem ela, a consulta nem lê o dado. A tela só consulta a saúde depois da revelação e tenta de novo por até 15 segundos enquanto a cópia chega.… _(vigente, a revisar pelo responsável)_
 - **DEC-1426** (2026-12-24): **Um nome novo no catálogo base tira a tradução automática do nome antigo.** O operador corrige o nome principal do item; os apps em pt-BR mostram a tradução feita pela carga, que descreve o nome que deixou de valer. Sem tirá-la, a correção não chegaria a essas famílias. O item renomeado passa a ter um nome só, o qu…
 - **DEC-1442** (2026-12-24): **A aderência da tela Uso do assistente é medida sem as partes do protótipo que ainda não foram construídas.** Lotes, Trilha e as abas "Acesso ao MCP", "Pausas e alertas" e "Confirmações" ficam em `prototipo_ocultar` no roteiro de captura do módulo 05. Sem isso, 11 das 18 capturas ficam entre 89,4% e 94,8%. Cada sel…
@@ -158,9 +159,9 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Cenário | `Retenção` | `0efa9acb8c7f3ba7` |
 | Cenário | `Sem alteração` | `5c8f63b53b0ebce5` |
 | RN | `RN-BKO-AUDIT-004` | `2bab2dbec2667691` |
-| Contrato | `codigo/contratos/backoffice/admin/commands/AdminExportAuditLog.v1.json` | `2a72b1b6ae234280` |
-| Contrato | `codigo/contratos/backoffice/admin/queries/AdminSearchAuditLog.v1.json` | `40ec360770ef958c` |
-| Tela | `backoffice/Trilha` | `2627b8d9ac1f6748` |
+| Contrato | `codigo/contratos/backoffice/admin/commands/AdminExportAuditLog.v1.json` | `8efabb3c1ed7585d` |
+| Contrato | `codigo/contratos/backoffice/admin/queries/AdminSearchAuditLog.v1.json` | `70962c862bb78e81` |
+| Tela | `backoffice/Trilha` | `126142d777f65deb` |
 | Componente | `Avatar` | `6401c9f0d21fa338` |
 | Componente | `Badge` | `ee6d5a9ea892e214` |
 | Componente | `Button` | `14619664fcc3d575` |
@@ -183,3 +184,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | Data | Evento | Detalhe |
 |---|---|---|
 | 2026-12-23 | criada | gerada a partir do RF aprovado |
+| 2026-12-24 | base alterada | Contrato `codigo/contratos/backoffice/admin/commands/AdminExportAuditLog.v1.json` (2a72b1b6→8efabb3c); Contrato `codigo/contratos/backoffice/admin/queries/AdminSearchAuditLog.v1.json` (40ec3607→70962c86); Tela `backoffice/Trilha` (2627b8d9→126142d7) |

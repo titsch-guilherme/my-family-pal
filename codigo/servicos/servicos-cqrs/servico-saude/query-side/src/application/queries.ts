@@ -108,7 +108,8 @@ const takeable = (session: Session, workout: Workout | undefined, nameOf: NameOf
   if (session.mode !== 'guided') return {};
   if (session.workoutId === null) return session.savedAsWorkoutId ? {} : { canSaveAsWorkout: true };
   if (session.takenToWorkoutAt) return {};
-  if (!workout || workout.updatedAt > (session.finishedAt ?? session.performedAt)) return {};
+  // As instants: the app may send the end of the session with an offset.
+  if (!workout || Date.parse(workout.updatedAt) > Date.parse(session.finishedAt ?? session.performedAt)) return {};
   const changes = workoutChanges(session, workout, nameOf);
   return changes ? { workoutChanges: changes } : {};
 };
@@ -196,7 +197,7 @@ const handlersOf = (deps: QueryDeps) => {
     getExercise: async ({ actor, locale }: Caller, q: { familyId: string; exerciseId: string; locale?: Locale }) => {
       await membership(deps, actor, q.familyId);
       const lang = q.locale ?? locale;
-      const custom = await read.get(q.familyId, 'EXERCISE', q.exerciseId);
+      const [custom, saved] = await Promise.all([read.get(q.familyId, 'EXERCISE', q.exerciseId), read.get(q.familyId, 'VIDEO', q.exerciseId)]);
       const e = fromBase(q.exerciseId, lang) ?? (custom ? fromCustom(custom) : undefined);
       if (!e) throw new NotFoundError('Exercício não encontrado.', 'exercise-not-found');
       return {
@@ -211,6 +212,7 @@ const handlersOf = (deps: QueryDeps) => {
         illustration: e.illustration,
         status: e.status,
         createdBy: e.createdBy,
+        video: saved?.video ?? null,
       };
     },
 

@@ -1,13 +1,13 @@
 ---
 id: ESP-RF-BKO-API-003-servico-alimentacao
-status: implementada   # a fazer | em implementação | implementada | a atualizar | obsoleta
+status: a atualizar   # a fazer | em implementação | implementada | a atualizar | obsoleta
 prontidao: pronta   # gerado
 responsavel: Implementar a API de gestão por módulo no backoffice
 rf: RF-BKO-API-003
 componente: servico-alimentacao
 deriva_de: [01-requisitos-funcionais/05-backoffice/capacidades/api-de-gestao/historias-de-usuario, 10-revisoes-de-requisitos/05-backoffice]
 afeta: [servico-alimentacao]
-base: 223f5d8bd8392589
+base: 9734cc43914b2d83
 atualizado: 2026-12-24
 ---
 
@@ -92,7 +92,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | RN | `RN-BKO-API-002` | `933161c47de7b3c4` |
 | RN | `RN-BKO-API-003` | `190af76fb9438660` |
 | RN | `RN-BKO-API-004` | `5ac71c2723639dca` |
-| Contrato | `codigo/contratos/nutrition/admin/commands/AdminGenerateWeeklyMenu.v1.json` | `f3ef6a4571a16e1e` |
+| Contrato | `codigo/contratos/nutrition/admin/commands/AdminGenerateWeeklyMenu.v1.json` | `fd0f63d36552496c` |
 | Contrato | `codigo/contratos/nutrition/admin/commands/AdminUpdateMenuMeal.v1.json` | `ea794166a4468b60` |
 | Contrato | `codigo/contratos/nutrition/admin/queries/AdminGetWeeklyMenu.v1.json` | `604bb16f539dfd2f` |
 <!-- gerado:fim -->
@@ -111,3 +111,4 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | 2026-12-24 | base alterada | Contrato `codigo/contratos/nutrition/admin/commands/AdminUpdateMenuMeal.v1.json` (77d6b23d→ea794166); Contrato `codigo/contratos/nutrition/admin/queries/AdminGetWeeklyMenu.v1.json` (71983af8→1b48096b) |
 | 2026-12-24 | base alterada | Contrato `codigo/contratos/nutrition/admin/queries/AdminGetWeeklyMenu.v1.json` (1b48096b→604bb16f) |
 | 2026-12-24 | status a fazer → implementada | Implementar a API de gestão por módulo no backoffice |
+| 2026-12-24 | base alterada; status implementada → a atualizar | Contrato `codigo/contratos/nutrition/admin/commands/AdminGenerateWeeklyMenu.v1.json` (f3ef6a45→fd0f63d3) |
