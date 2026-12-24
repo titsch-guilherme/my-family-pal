@@ -441,6 +441,7 @@ Contratos: `servico-saude` ainda **não tem catálogo** (candidatos no `README.m
 | RF-SAU-EXERCICIO-004 | Editar e excluir exercício personalizado | and, ios, web, sau, agente | CMD-DeleteCustomExercise, CMD-UpdateCustomExercise, EVT-CustomExerciseDeleted, EVT-CustomExerciseUpdated | RNF-AGENTE-SEG-007 | ADR-0017 | R1 BibliotecaExercicios |
 | RF-SAU-EXERCICIO-005 | Ver o histórico do exercício de um membro | and, ios, web, sau, agente | QRY-GetExerciseHistory | RNF-CQRS-DESEMP-001, RNF-USAB-008 | ADR-0020 | R1 BibliotecaExercicios |
 | RF-SAU-EXERCICIO-006 | Recordes pessoais por exercício | and, ios, web, sau, agente | CMD-DeleteWorkoutSession, CMD-UpdateWorkoutSession, QRY-ListPersonalRecords | RNF-CQRS-CONS-001 | ADR-0020 | R1 ResumoTreino |
+| RF-SAU-EXERCICIO-007 | Vídeo de execução do exercício | and, ios, web, sau, agente | CMD-SetExerciseVideo, EVT-ExerciseVideoSet, QRY-GetExercise | RNF-CQRS-SEG-001, RNF-PRIV-004 | ADR-0018 | R1 BibliotecaExercicios `detalhe`, `detalheVideo`, `adicionarVideo`, `videoInvalido` |
 
 #### Execução de treino (`execucao-de-treino`)
 
@@ -571,7 +572,7 @@ Módulo [`05-backoffice`](../../01-requisitos-funcionais/05-backoffice/README.md
 | RF-BKO-USOIA-007 | Pausar e retomar o assistente de uma pessoa ou de uma família | admin, mcp, agente | `QRY-AdminListAssistantControls`, `CMD-AdminSuspendAssistant`, `CMD-AdminResumeAssistant` | RNF-AGENTE-SEG-017, RNF-AGENTE-SEG-018, RNF-ADMIN-SEG-005 | ADR-0072, ADR-0061 | 4 FichaFamilia, 7 UsoDoAssistente |
 | RF-BKO-USOIA-008 | Exigir confirmação a mais numa ferramenta do assistente | admin, mcp, agente | `QRY-AdminListAssistantControls`, `CMD-AdminSetToolConfirmationOverride`, `CMD-AdminRemoveToolConfirmationOverride` | RNF-AGENTE-SEG-019, RNF-AGENTE-QUAL-005, RNF-ADMIN-SEG-005 | ADR-0072, ADR-0061 | 7 UsoDoAssistente |
 | RF-BKO-AUDIT-001 | Registrar leituras e ações de todos os canais | admin, mcp, id-fam, ali, sau | todas as operações do catálogo administrativo (ex.: `QRY-AdminGetFamily`, `CMD-AdminBlockUser`); `QRY-AdminSearchAuditLog` | RNF-OBS-007, RNF-PRIV-013 | ADR-0010, ADR-0014, ADR-0061 | 8 Trilha |
-| RF-BKO-AUDIT-002 | Consultar a trilha | admin, mcp, id-fam, ali, sau | `QRY-AdminSearchAuditLog`, `CMD-AdminExportAuditLog` | RNF-OBS-007, RNF-PRIV-013 | ADR-0010, ADR-0014, ADR-0061 | 8 Trilha |
+| RF-BKO-AUDIT-002 | Consultar a trilha | admin, bko | `QRY-AdminSearchAuditLog`, `CMD-AdminExportAuditLog` | RNF-OBS-007, RNF-PRIV-013 | ADR-0010, ADR-0014, ADR-0061 | 8 Trilha |
 | RF-BKO-AUDIT-003 | Trilha imutável e com retenção definida | admin, mcp, id-fam, ali, sau | `QRY-AdminSearchAuditLog`, `CMD-AdminExportAuditLog` | RNF-OBS-007, RNF-PRIV-013 | ADR-0010, ADR-0014, ADR-0061 | 8 Trilha |
 
 #### Acesso ao MCP de membros (`acesso-mcp-de-membros`)

@@ -74,6 +74,8 @@ export interface UserView {
   readonly removedFromFamilyName?: string | undefined;
   /** The account owner's preferences (ADR-0070), as the command side stores them; only `GetMyPreferences` reads them. */
   readonly preferences?: PreferencesView | undefined;
+  /** An operator ended every session open until then (RF-BKO-ACAO-003). */
+  readonly sessionsEndedAt?: string | undefined;
   readonly version: number;
 }
 

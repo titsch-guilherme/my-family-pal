@@ -41,10 +41,14 @@ Os eventos são magros (ids e enums, sem nomes). Para cada evento `mfp.family.*`
 
 - A autorização usa a projeção (o membro ativo do usuário na família pedida); as claims são só dicas. Pendentes só para administradores; o dependente vê só o próprio perfil; o e-mail aparece para o dono da conta e para o responsável pelo dependente vinculado.
 - `GetMyContext` responde `404 account-not-registered` antes do primeiro aceite dos termos; o cliente escolhe o destino do login (`RF-IDF-AUTH-005`) a partir dele.
-- Ler a própria escrita (ADR-0078): todas as consultas com login aceitam `minVersion`, a versão que o command devolveu em `versions` (a da conta em `GetMyContext` e `GetMyPreferences`, a da família nas demais). Enquanto a projeção estiver atrás, ou ainda sem o documento, respondem `409 projection-behind` com `Retry-After: 1`, antes de conferir quem pode ver; assim o `404` continua significando "não existe" e quem acabou de entrar na família não recebe `403`.
+- Ler a própria escrita (ADR-0078): todas as consultas com login aceitam `minVersion`, a versão que o command devolveu em `versions` (a da conta em `GetMyContext` e `GetMyPreferences`, a da família nas demais). Enquanto a projeção estiver atrás, ou ainda sem o documento, respondem `409 projection-behind` com `Retry-After: 1`, antes de conferir quem pode ver; assim o `404` continua significando "não existe" e quem acabou de entrar na família não recebe `403`. `GetMyContext` com `minVersion` também responde `409` quando a conta já aponta para uma família cujo documento ainda não a lista como membro ativo: conta e família são projetadas em separado, e `family: null` mandaria quem acabou de aceitar o convite para "Criar sua família".
 - `GetInvitePreview` não exige login e responde **igual** para token expirado, usado, cancelado ou inexistente (`RN-IDF-CONVITE-015`); `cache-control: no-store`. O limite de taxa é do WAF.
 - `ListFamilyMembers`: o próprio usuário primeiro, cursor opaco ligado à família.
 - `GetInviteShareLink` decifra o token guardado pelo lado command (ADR-0041): `TOKEN_CIPHER=local` (AES-GCM, só local/test) ou `kms` com `INVITE_TOKEN_KMS_KEY_ID` (AWS; o papel do query side precisa de `kms:Decrypt` na chave).
+
+## Bloqueio (`RN-BKO-ACAO-003`)
+
+Conta bloqueada, ou de família bloqueada, tem as consultas recusadas com `403 account-blocked`, e o gatilho de token do Cognito recusa o login e a renovação (`AccountBlockedError`). A prévia dos convites sai da projeção enquanto a família está bloqueada e volta no desbloqueio.
 
 ## Consultas do backoffice
 
