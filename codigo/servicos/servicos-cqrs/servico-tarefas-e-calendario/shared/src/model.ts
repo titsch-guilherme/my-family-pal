@@ -44,6 +44,24 @@ export interface ChainLink {
   readonly date: string;
 }
 
+/** A change to one occurrence only (RN-TAR-QUADRO-015, -016). A field that is absent follows the series. */
+export interface OneTimeChange {
+  /** Deleted, only this time. */
+  readonly deleted?: true;
+  /** The series alone does not give this occurrence: somebody was added to the day, or it stayed here after a cut. */
+  readonly added?: true;
+  /** Does it instead of the owner in the key. */
+  readonly memberId?: string | null;
+  readonly date?: string;
+  readonly time?: string | null;
+  readonly title?: string;
+  readonly icon?: string | null;
+  readonly description?: string | null;
+  readonly reminder?: boolean;
+  readonly stars?: number;
+  readonly durationMinutes?: number | null;
+}
+
 interface Doc {
   readonly id: string;
   readonly familyId: string;
@@ -66,6 +84,10 @@ export interface TaskSeries extends Doc {
   readonly recurrence: Recurrence | null;
   /** The series was cut by "this and the next ones": no occurrence on or after this date. */
   readonly endsBefore: string | null;
+  /** Members who left the series by an edit "for one member only": no occurrence for them on or after the date. */
+  readonly memberEnds: Readonly<Record<string, string>>;
+  /** Changes to one occurrence only, by its key without the series id (`slotOf`). */
+  readonly exceptions: Readonly<Record<string, OneTimeChange>>;
   /** After completion only: the open occurrence of each slot (member, `open` or `rotation`). */
   readonly chain: Readonly<Record<string, ChainLink>> | null;
   readonly reminder: boolean;
@@ -73,6 +95,8 @@ export interface TaskSeries extends Doc {
   readonly durationMinutes: number | null;
   /** A chore that does not repeat and has nothing left to do: out of the list the board reads every time. */
   readonly finished: boolean;
+  /** Deleted with its history: only the id and the version stay, so that a late copy does not bring it back. */
+  readonly deleted: boolean;
   readonly createdBy: string;
   readonly createdAt: string;
   readonly updatedBy: string;

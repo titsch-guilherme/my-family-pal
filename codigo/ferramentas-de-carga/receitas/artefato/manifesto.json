@@ -2,7 +2,7 @@
   "catalogo": "catalogo-base-de-receitas",
   "servico": "servico-alimentacao",
   "particao": "CATALOG#recipes-base",
-  "versao": "2026-12-24.1",
+  "versao": "2026-12-24.2",
   "fontes": [
     {
       "id": "planilha-do-responsavel",
@@ -11,7 +11,7 @@
     },
     {
       "id": "alimentos-base",
-      "versao": "2026-12-14.1"
+      "versao": "2026-12-24.3"
     }
   ],
   "arquivos": [
