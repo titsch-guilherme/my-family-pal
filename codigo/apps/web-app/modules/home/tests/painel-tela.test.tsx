@@ -273,16 +273,9 @@ describe('RF-INI-PAINEL-010 Quem aparece', () => {
 
 describe('RF-INI-PAINEL-010 A dependent with an account', () => {
   it('[RF-INI-PAINEL-010] the panel is for adults: a dependent sees no widget of the summaries, no error, and they are not asked', async () => {
-    const adult = createFakeHomeGateway(0);
     const refused = vi.fn(async () => Promise.reject(new Error('403 adult-required')));
-    await renderHome({
-      gateway: {
-        myContext: async () => ({ userId: 'U-LIA', displayName: 'Guilherme', family: { ...(await adult.myContext()).family!, kind: 'dependent' as const, role: null } }),
-        nutritionSummary: refused,
-        healthSummary: refused,
-      },
-    });
-    expect(await screen.findByRole('link', { name: /^Cardápio de hoje/ })).toBeTruthy();
+    await renderHome({ state: 'dependente', title: /^Início$/, gateway: { nutritionSummary: refused, healthSummary: refused } });
+    expect(await screen.findByRole('region', { name: 'Cardápio de hoje' })).toBeTruthy();
     expect(screen.queryByRole('alert')).toBeNull();
     expect(screen.queryByText('Diário da família')).toBeNull();
     expect(screen.queryByText('Treino de hoje')).toBeNull();

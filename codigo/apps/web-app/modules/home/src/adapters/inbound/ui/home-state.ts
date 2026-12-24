@@ -47,10 +47,9 @@ const ON_OPEN = { retry: false, staleTime: 0, refetchOnMount: 'always' } as cons
 
 /**
  * The panel is for adults: the two summaries answer 403 to a dependent with an account (RN-INI-PAINEL-010), whose own
- * Home is the one of module 01 (DEC-313). Until that screen exists, the widgets that need a summary
- * stay out for them instead of showing an error that no retry fixes.
+ * Home is the one of module 01 (RF-IDF-MEMBRO-005, DEC-313) and reads only the menu and what is their own.
  */
-const forDependent = (launched: HomeLaunched): HomeLaunched => ({ ...launched, diary: false, workouts: false, goals: false });
+const forDependent = (launched: HomeLaunched): HomeLaunched => ({ ...launched, assistant: false, diary: false, workouts: false, goals: false });
 
 export function useHomeData(now: Date, launchedHere: HomeLaunched) {
   const gateway = useHomeGateway();
@@ -90,6 +89,23 @@ export function useHomeData(now: Date, launchedHere: HomeLaunched) {
     queryKey: [KEY, 'failed-invites', familyId], ...ON_OPEN,
     enabled: !!familyId && isAdmin,
     queryFn: ({ signal }) => gateway.failedInvites(familyId!, { signal }),
+  });
+
+  const own = !!familyId && !!memberId && dependent;
+  const ownTargets = useQuery({
+    queryKey: [KEY, 'own-targets', familyId, memberId], ...ON_OPEN,
+    enabled: own && launchedHere.diary,
+    queryFn: ({ signal }) => gateway.ownTargets(familyId!, memberId!, { signal }),
+  });
+  const ownGoals = useQuery({
+    queryKey: [KEY, 'own-goals', familyId, memberId], ...ON_OPEN,
+    enabled: own && launchedHere.goals,
+    queryFn: ({ signal }) => gateway.ownGoals(familyId!, memberId!, { signal }),
+  });
+  const ownPlan = useQuery({
+    queryKey: [KEY, 'own-plan', familyId, memberId], ...ON_OPEN,
+    enabled: own && launchedHere.workouts,
+    queryFn: ({ signal }) => gateway.ownPlan(familyId!, memberId!, { signal }),
   });
 
   const guideDismissed = prefs.preferences.firstStepsDismissed?.value === true;
@@ -155,9 +171,10 @@ export function useHomeData(now: Date, launchedHere: HomeLaunched) {
           false,
         );
 
-  const queries = { context, members, menus, nutrition, health, invites, conversations, earlier } as const;
+  const queries = { context, members, menus, nutrition, health, invites, conversations, earlier, ownTargets, ownGoals, ownPlan } as const;
   return {
     queries,
+    dependent,
     launched,
     all: Object.values(queries) as readonly UseQueryResult<unknown>[],
     familyId,

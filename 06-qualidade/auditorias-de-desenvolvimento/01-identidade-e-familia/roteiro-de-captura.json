@@ -1478,6 +1478,91 @@
       "criterios": [
         "RF-IDF-MEMBRO-008:C04"
       ]
+    },
+    {
+      "id": "inicio-dependente",
+      "tela": "InicioDependente",
+      "estado": "inicio",
+      "rfs": [
+        "RF-IDF-MEMBRO-005"
+      ],
+      "descricao": "Início da dependente com conta vinculada: metas, cardápio de hoje, objetivos e treinos",
+      "plataformas": [
+        "web"
+      ],
+      "web": {
+        "rota": "home?state=dependente",
+        "tamanhos": [
+          "compact",
+          "medium",
+          "expanded",
+          "large"
+        ]
+      },
+      "como_chegar": "Entrar com a conta vinculada de um dependente e abrir o Início",
+      "criterios": [
+        "RF-IDF-MEMBRO-005:C01"
+      ]
+    },
+    {
+      "id": "inicio-dependente-vazio",
+      "tela": "InicioDependente",
+      "estado": "vazio",
+      "rfs": [
+        "RF-IDF-MEMBRO-005"
+      ],
+      "descricao": "Sem metas, cardápio, objetivo nem plano: cada cartão diz o que falta",
+      "plataformas": [
+        "web"
+      ],
+      "web": {
+        "rota": "home?state=dependenteVazio",
+        "tamanhos": [
+          "compact",
+          "expanded"
+        ]
+      },
+      "como_chegar": "Entrar com a conta vinculada de um dependente e abrir o Início"
+    },
+    {
+      "id": "inicio-dependente-carregando",
+      "tela": "InicioDependente",
+      "estado": "carregando",
+      "rfs": [
+        "RF-IDF-MEMBRO-005"
+      ],
+      "descricao": "Primeira abertura: os três cartões guardam o lugar",
+      "plataformas": [
+        "web"
+      ],
+      "web": {
+        "rota": "home?state=dependenteCarregando",
+        "tamanhos": [
+          "compact",
+          "expanded"
+        ]
+      },
+      "como_chegar": "Entrar com a conta vinculada de um dependente e abrir o Início"
+    },
+    {
+      "id": "inicio-dependente-erro",
+      "tela": "InicioDependente",
+      "estado": "erro",
+      "rfs": [
+        "RF-IDF-MEMBRO-005"
+      ],
+      "descricao": "Saúde fora do ar: só o cartão de objetivos e treinos falha",
+      "plataformas": [
+        "web"
+      ],
+      "web": {
+        "rota": "home?state=dependenteErro",
+        "tamanhos": [
+          "compact",
+          "expanded"
+        ]
+      },
+      "como_chegar": "Entrar com a conta vinculada de um dependente e abrir o Início"
     }
   ]
 }

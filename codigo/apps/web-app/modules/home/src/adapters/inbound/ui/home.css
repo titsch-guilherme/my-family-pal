@@ -19,6 +19,17 @@
 .ini-skeleton--energy { grid-column: 1 / -1; height: 72px; }
 .ini-skeleton--rect { grid-column: span 2; height: 168px; }
 .ini-skeleton--square { aspect-ratio: 1 / 1; }
+/* The dependent's own Home (prototype InicioDependente): one column, two from expanded up. */
+.ini-own-grid { display: grid; gap: var(--mfp-space-4); grid-template-columns: minmax(0, 1fr); }
+.ini-macros { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin: 12px 0 0; }
+.ini-macro { display: flex; flex-direction: column-reverse; justify-content: flex-end; border: 1px solid var(--mfp-border-default); border-radius: var(--mfp-radius-md); padding: 10px; }
+.ini-macro dd { margin: 0; font: 600 18px/1.2 var(--mfp-font-sans); color: var(--mfp-text-primary); }
+.ini-macro dt { font: 400 12px/1.3 var(--mfp-font-sans); color: var(--mfp-text-secondary); }
+.ini-own-note { margin: 8px 0 0; }
+.ini-own-last { margin: 10px 0 0; }
+.ini-own-list { margin-top: 8px; }
+.ini-own-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+@media (min-width: 840px) { .ini-own-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 /* "Atualizar" in the top bar from 600 px, as the prototype renders it (proto-only-wide); below, pull to refresh. */
 /* From expanded up the Home is a centered 720 px column, bar and body together (prototype Inicio, proto-center). */
 @media (min-width: 840px) {
