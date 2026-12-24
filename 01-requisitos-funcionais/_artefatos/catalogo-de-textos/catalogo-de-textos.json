@@ -5292,7 +5292,7 @@
     "data.offlineAction": {
       "en-US": "Offline. Try again when you're online",
       "pt-BR": "Sem conexão. Tente quando estiver online",
-      "nota": "Ação que muda dados da família tocada sem conexão (RN-APP-DADOS-005).",
+      "nota": "Ação que muda dados da família tocada sem conexão (RN-APP-DADOS-005); no diário, ação que muda o registro tocada sem conexão (RN-ALI-DIARIO-019).",
       "destinos": [
         "android:family",
         "ios:family",
@@ -5300,6 +5300,9 @@
         "android:home",
         "ios:home",
         "web:home",
+        "android:foods",
+        "ios:foods",
+        "web:foods",
         "web:tasks",
         "web:calendar"
       ]
@@ -15909,6 +15912,7 @@
       "en-US": "Filters",
       "pt-BR": "Filtros",
       "destinos": [
+        "android:workouts",
         "web:workouts"
       ],
       "nota": "Botão que abre os filtros da biblioteca e título do painel (RF-SAU-EXERCICIO-001 C07)."
@@ -15920,6 +15924,7 @@
         "count:number"
       ],
       "destinos": [
+        "android:workouts",
         "web:workouts"
       ],
       "nota": "Rótulo acessível do botão Filtros com um filtro escolhido."
@@ -15931,6 +15936,7 @@
         "count:number"
       ],
       "destinos": [
+        "android:workouts",
         "web:workouts"
       ],
       "nota": "Rótulo acessível do botão Filtros com dois filtros ou mais."
@@ -15939,6 +15945,7 @@
       "en-US": "Active filters",
       "pt-BR": "Filtros ativos",
       "destinos": [
+        "android:workouts",
         "web:workouts"
       ],
       "nota": "Rótulo acessível do grupo de filtros escolhidos, abaixo da busca."
@@ -15950,6 +15957,7 @@
         "filter"
       ],
       "destinos": [
+        "android:workouts",
         "web:workouts"
       ],
       "nota": "Rótulo acessível do chip removível."
@@ -15958,6 +15966,7 @@
       "en-US": "Muscle group",
       "pt-BR": "Grupo muscular",
       "destinos": [
+        "android:workouts",
         "web:workouts"
       ],
       "nota": "Título do grupo no painel de filtros."
@@ -15969,6 +15978,7 @@
         "count:number"
       ],
       "destinos": [
+        "android:workouts",
         "web:workouts"
       ],
       "nota": "Botão que fecha o painel de filtros, com um resultado."
@@ -15980,6 +15990,7 @@
         "count:number"
       ],
       "destinos": [
+        "android:workouts",
         "web:workouts"
       ],
       "nota": "Botão que fecha o painel de filtros (zero, dois ou mais)."
@@ -15988,6 +15999,7 @@
       "en-US": "Clear",
       "pt-BR": "Limpar",
       "destinos": [
+        "android:workouts",
         "web:workouts"
       ],
       "nota": "Tira todos os filtros."
@@ -15996,6 +16008,7 @@
       "en-US": "Can't find it? Create a family exercise.",
       "pt-BR": "Não achou? Crie um exercício da família.",
       "destinos": [
+        "android:workouts",
         "web:workouts"
       ],
       "nota": "Dica do atalho de criação na busca (RF-SAU-EXERCICIO-003 C04)."

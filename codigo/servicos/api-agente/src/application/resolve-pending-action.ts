@@ -1,7 +1,7 @@
 import { ConflictError, ForbiddenError } from '@mfp/service-kit/errors';
 import type { Conversation, Message, MessagePart } from '../domain/conversation.ts';
 import { NOTICES, notSaved, type NoticePart } from '../domain/notices.ts';
-import { executingUntil, filled, isExpired, withCard, type ActionStep, type PendingAction, type PendingCommand, type ProposalContent, type ProposalLink, type SavedLink } from '../domain/pending-action.ts';
+import { currentCards, executingUntil, filled, isExpired, withCard, type ActionStep, type PendingAction, type PendingCommand, type ProposalContent, type ProposalLink, type SavedLink } from '../domain/pending-action.ts';
 import { actionIdOf, entryOf, type ActionEntry } from '../domain/action-record.ts';
 import type { ActionLog } from '../ports/action-log.ts';
 import type { Alert } from '../ports/alert.ts';
@@ -158,11 +158,18 @@ export const resolvePendingActionHandler = ({ members, conversations, commands, 
     return { state: 'failed' };
   };
 
+  const isShownExpired = async (userId: string, { conversationId, pendingActionId }: PendingAction): Promise<boolean> => {
+    const found = await conversations.find(userId, conversationId);
+    const parts = found ? currentCards(found, clock.now()).flatMap((message) => message.parts) : [];
+    return parts.some((part) => part.pendingActionId === pendingActionId && part.state === 'expired');
+  };
+
   /** The touch came after another one: the answer is what already happened. */
   const alreadyDecided = async (caller: Caller, action: PendingAction, decision: 'confirm' | 'reject', alert: Alert): Promise<Resolution> => {
     switch (action.state) {
-      // Replaced by another request.
+      // Another request came after it: the touch is told what the conversation shows.
       case 'pending':
+        return { state: action.proposal && (await isShownExpired(caller.userId, action)) ? 'expired' : decidedAs(action, false) };
       case 'cancelled':
         return { state: decidedAs(action, false) };
       case 'done':
