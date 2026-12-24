@@ -1619,10 +1619,12 @@
    "tela": "Cardapio",
    "estado": "rascunho",
    "rfs": [
-    "RF-ALI-CARDAPIO-005"
+    "RF-ALI-CARDAPIO-005",
+    "RF-ALI-CARDAPIO-009"
    ],
    "criterios": [
-    "C01"
+    "RF-ALI-CARDAPIO-005:C01",
+    "RF-ALI-CARDAPIO-009:C04"
    ],
    "descricao": "Rascunho para aprovar",
    "plataformas": [
@@ -1668,9 +1670,10 @@
    ],
    "criterios": [
     "RF-ALI-CARDAPIO-009:C01",
-    "RF-ALI-RESTRICAO-004:C03"
+    "RF-ALI-RESTRICAO-004:C03",
+    "RF-ALI-CARDAPIO-009:C04"
    ],
-   "descricao": "Metas não atendidas",
+   "descricao": "Avisos do cardápio, com a pilha aberta",
    "plataformas": [
     "web",
     "and",
@@ -1693,6 +1696,9 @@
      },
      {
       "pausa": 4500
+     },
+     {
+      "clicar": "Mais 2 avisos"
      }
     ],
     "tamanhos": [

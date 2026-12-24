@@ -89,6 +89,7 @@ const messageFrom = (base: Message, { outcome, parts }: TurnResult, cards: reado
   ...base,
   state: outcome.state,
   parts: outcome.state === 'failed' ? [...parts, ...cards, outcome.notice] : [...parts, ...cards],
+  ...(outcome.state === 'failed' && outcome.filtered ? { filtered: true } : {}),
 });
 
 /** CMD-SendMessage (RF-IA-CONVERSA-002, -011, -012; RF-IA-LIMITES-015). */

@@ -16,6 +16,7 @@ describe('RF-ALI-RESTRICAO-004 Restrições no cardápio', () => {
 
   it('[RF-ALI-RESTRICAO-004] C03 Poucas receitas compatíveis: avisa e lista as restrições que mais limitaram', async () => {
     await renderMenu(`/menu?week=${NEXT_WEEK}`, { state: await stateWithDraft() });
+    await click('Mais 2 avisos');
     const banner = (await screen.findByText(/^Mais limitaram: /)).closest('section')!;
     expect(within(banner).getByText('Poucas receitas compatíveis com as restrições da família')).toBeTruthy();
     expect(banner.textContent).toMatch(/vegetariana/);

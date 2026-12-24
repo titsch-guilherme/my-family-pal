@@ -56,6 +56,15 @@ export interface MenuRecord {
   readonly coverage: ReadonlyArray<{ readonly memberId: string; readonly date: string; readonly percent: Readonly<Record<string, number>> }>;
   readonly warnings: ReadonlyArray<string>;
   readonly approvedAt: string | null;
+  /** Grows with every change to the menu. */
+  readonly version: number;
+}
+
+/** Warnings a member dismissed, of one version of the week's menu (RN-ALI-CARDAPIO-015). */
+export interface DismissedWarningsRecord {
+  readonly menuId: string;
+  readonly menuVersion: number;
+  readonly warnings: ReadonlyArray<string>;
 }
 
 const round1 = (n: number) => Math.round(n * 10) / 10;
@@ -100,6 +109,9 @@ export function createMenuQueries(views: ReadModel) {
       if (q.weekStart && weekStart !== q.weekStart) throw new DomainError('invalid-week', 'The week starts on a Monday (AAAA-MM-DD).');
       const menu = await views.getRecord<MenuRecord>(q.familyId, 'menu', weekStart);
       if (!menu) return { menu: null };
+      const dismissal = await views.getRecord<DismissedWarningsRecord>(q.familyId, 'menuwarnings', `${me.memberId}#${weekStart}`);
+      // Of another version of the menu, the dismissal no longer counts: the warnings that still apply are back (C06).
+      const dismissed = dismissal?.menuId === menu.menuId && dismissal.menuVersion === menu.version ? dismissal.warnings : [];
       const seesAll = me.kind === 'adult';
       return {
         menu: {
@@ -119,7 +131,7 @@ export function createMenuQueries(views: ReadModel) {
             perServing: { kcal: round1(m.recipe.perServing.kcal), proteinG: round1(m.recipe.perServing.proteinG), carbsG: round1(m.recipe.perServing.carbsG), fatG: round1(m.recipe.perServing.fatG) },
           })),
           coverage: menu.coverage.filter((c) => seesAll || c.memberId === me.memberId),
-          warnings: menu.warnings.filter((w) => seesAll || !w.startsWith('coverage:') || w.startsWith(`coverage:${me.memberId}:`)),
+          warnings: menu.warnings.filter((w) => !dismissed.includes(w)).filter((w) => seesAll || !w.startsWith('coverage:') || w.startsWith(`coverage:${me.memberId}:`)),
         },
       };
     },
