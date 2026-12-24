@@ -105,9 +105,7 @@
             "name": {
               "type": "string",
               "minLength": 1,
-              "maxLength": 80,
-              "pattern": "^\\S(.*\\S)?$",
-              "description": "1 a 80 caracteres, sem espaços nas pontas."
+              "maxLength": 200
             },
             "brand": {
               "type": "string",

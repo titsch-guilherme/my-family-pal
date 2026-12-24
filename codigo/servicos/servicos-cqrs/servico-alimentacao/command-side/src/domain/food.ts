@@ -78,7 +78,7 @@ const fail = (code: string, message: string): never => {
   throw new DomainError(code, message);
 };
 
-const cleanText = (value: string, max: number, code: string, label: string): string => {
+export const cleanText = (value: string, max: number, code: string, label: string): string => {
   const text = value.trim().replace(/\s+/g, ' ');
   if (text.length === 0 || text.length > max) fail(code, `${label} must have 1 to ${max} characters.`);
   return text;
