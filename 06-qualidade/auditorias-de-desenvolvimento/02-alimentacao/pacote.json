@@ -274,7 +274,7 @@
     "TEXTO:recipes.instructions": "40ed6e78de9bcfcc",
     "TEXTO:recipes.instructionsPlaceholder": "352b7f1cc44c687f",
     "TEXTO:recipes.logToDiary": "8ef4804fec14fe63",
-    "TEXTO:recipes.lunchAndDinner": "595ffaafed75b97e",
+    "TEXTO:recipes.lunchAndDinner": "e0b1b1b9a492856d",
     "TEXTO:recipes.markFavorite": "11f933c07973ad9a",
     "TEXTO:recipes.mealsHint": "f1d20afa03da65ac",
     "TEXTO:recipes.mealsQuestion": "aea4d85162acdc6a",
@@ -287,7 +287,7 @@
     "TEXTO:recipes.searchPlaceholder": "b0e5f840545530b1",
     "TEXTO:recipes.servingsCount": "00dcd175e6c3ad1a",
     "TEXTO:recipes.skeletonBody": "16aca3133fc9e9f6",
-    "TEXTO:recipes.snacks": "d0b79dab1b475f07",
+    "TEXTO:recipes.snacks": "44b45cb43e7f2590",
     "TEXTO:recipes.yieldField": "bc9eb56fa64a6a4f",
     "TEXTO:recipes.yieldsShort": "45ee42d22d7bde1f",
     "TEXTO:restrictions.allergies": "e8b313a688cdab62",
@@ -575,12 +575,12 @@
     "TEXTO:nutrition.unitOz": "060f8d0702e0186e",
     "TEXTO:health.unitKg": "6da4caeeba2d29bb",
     "TEXTO:health.unitLb": "1e0342ffd354f59b",
-    "TEXTO:foods.menuMeals": "800d61dcf71bf423",
-    "TEXTO:foods.menuMealsHint": "e30f8748bd3dfabe",
-    "TEXTO:foods.menuMealsNone": "d96e8648ef4ba6cb",
-    "TEXTO:foods.menuMealsSaved": "b904abbeb667dfaf",
-    "TEXTO:foods.menuMealsTitle": "2c661a0296f4a409",
-    "TEXTO:menu.foodPerServing": "f834aad9d7babe0b"
+    "TEXTO:foods.menuMeals": "5da4deaa8e4f1fa4",
+    "TEXTO:foods.menuMealsHint": "a7ce137728a00337",
+    "TEXTO:foods.menuMealsNone": "b2dd9ae547ed9570",
+    "TEXTO:foods.menuMealsSaved": "9ba349d5a97a5580",
+    "TEXTO:foods.menuMealsTitle": "2c3f9276737aace3",
+    "TEXTO:menu.foodPerServing": "c6112cb36c3a3b47"
   },
   "mudancas": [
     {
@@ -4047,6 +4047,78 @@
       "sha": "ce8efa99e",
       "de": "55f40c0c6d8ebca0",
       "para": "d0b79dab1b475f07"
+    },
+    {
+      "item": "TEXTO:foods.menuMeals",
+      "classe": "mecanica",
+      "ref": "DIV-1185",
+      "em": "2026-12-23T20:51:25",
+      "sha": "d52c303e8",
+      "de": "800d61dcf71bf423",
+      "para": "5da4deaa8e4f1fa4"
+    },
+    {
+      "item": "TEXTO:foods.menuMealsHint",
+      "classe": "mecanica",
+      "ref": "DIV-1185",
+      "em": "2026-12-23T20:51:28",
+      "sha": "d52c303e8",
+      "de": "e30f8748bd3dfabe",
+      "para": "a7ce137728a00337"
+    },
+    {
+      "item": "TEXTO:foods.menuMealsNone",
+      "classe": "mecanica",
+      "ref": "DIV-1185",
+      "em": "2026-12-23T20:51:30",
+      "sha": "d52c303e8",
+      "de": "d96e8648ef4ba6cb",
+      "para": "b2dd9ae547ed9570"
+    },
+    {
+      "item": "TEXTO:foods.menuMealsSaved",
+      "classe": "mecanica",
+      "ref": "DIV-1185",
+      "em": "2026-12-23T20:51:34",
+      "sha": "d52c303e8",
+      "de": "b904abbeb667dfaf",
+      "para": "9ba349d5a97a5580"
+    },
+    {
+      "item": "TEXTO:foods.menuMealsTitle",
+      "classe": "mecanica",
+      "ref": "DIV-1185",
+      "em": "2026-12-23T20:51:36",
+      "sha": "d52c303e8",
+      "de": "2c661a0296f4a409",
+      "para": "2c3f9276737aace3"
+    },
+    {
+      "item": "TEXTO:menu.foodPerServing",
+      "classe": "mecanica",
+      "ref": "DIV-1185",
+      "em": "2026-12-23T20:51:38",
+      "sha": "d52c303e8",
+      "de": "f834aad9d7babe0b",
+      "para": "c6112cb36c3a3b47"
+    },
+    {
+      "item": "TEXTO:recipes.lunchAndDinner",
+      "classe": "mecanica",
+      "ref": "DIV-1185",
+      "em": "2026-12-23T20:51:39",
+      "sha": "d52c303e8",
+      "de": "595ffaafed75b97e",
+      "para": "e0b1b1b9a492856d"
+    },
+    {
+      "item": "TEXTO:recipes.snacks",
+      "classe": "mecanica",
+      "ref": "DIV-1185",
+      "em": "2026-12-23T20:51:41",
+      "sha": "d52c303e8",
+      "de": "d0b79dab1b475f07",
+      "para": "44b45cb43e7f2590"
     }
   ]
 }
