@@ -1,0 +1,11 @@
+---
+status: ativo
+---
+# 2026-12-24: Servidor MCP do backoffice (05)
+
+- Pedido: a frente do servidor MCP, `RF-BKO-MCP-001` a `-008` ([prompt](../../98-prompt/2026-12-24-003-servidor-mcp-do-backoffice.md)).
+- **Escrito:** `codigo/servicos/mcp-backoffice`, com 87 ferramentas geradas dos contratos administrativos, login do operador, papéis, prévia e confirmação, erros e limite; CI `ci-mcp-backoffice`; o componente `mcp-backoffice` nas ferramentas de specs, validação e auditoria.
+- **Decidido pelo responsável:** DEC-1460, a passkey libera só aquela ação. **A revisar por ele:** DEC-1461, servidor sem tabela própria.
+- **Abertas:** DIV-1460 (revelação em duas etapas, com a thread das fichas) e DIV-1461 (listas acima de 100 itens).
+- **Falta:** publicar em `dev`; a página de aprovação com a passkey e a cobrança dela na API para o canal `mcp`; os clientes conectados (`RF-BKO-MCP-007`), depois da trilha de auditoria; e, na publicação, conferir se a descoberta do Cognito anuncia PKCE (`code_challenge_methods_supported`), que os clientes MCP exigem.
+- Faixa desta thread: 1460 a 1479 para DEC, DIV e PQ. Rodadas r50 a r59.

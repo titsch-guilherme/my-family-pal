@@ -1,0 +1,75 @@
+# mcp-backoffice checks (ADR-0036, ADR-0062, 07-devops/ci-cd §3.3). Linux runner, no secret: typecheck, unit, parity with the
+# administrative contracts and architecture tests, the official MCP client over a simulated management API, and the Lambda
+# bundle (which refuses local-only code, ADR-0067). A change to any contract or service runs it: the tools come from them.
+name: ci-mcp-backoffice
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_call:
+
+permissions:
+  contents: read
+
+concurrency:
+  # github.workflow is the caller's name under workflow_call, so a run started by deploy-dev never cancels this one.
+  group: ${{ github.workflow }}-ci-mcp-backoffice-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  changes:
+    name: changes
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      mcp: ${{ steps.filter.outputs.mcp }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+      - id: filter
+        name: Paths
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+        run: |
+          if [ "${{ github.event_name }}" != "pull_request" ]; then echo "mcp=true" >> "$GITHUB_OUTPUT"; exit 0; fi
+          changed=$(git diff --name-only "$BASE" HEAD)
+          if echo "$changed" | grep -qE '^(codigo/servicos/mcp-backoffice/|codigo/servicos/servicos-cqrs/|codigo/pacotes/service-kit/|codigo/contratos/|01-requisitos-funcionais/_artefatos/dados-de-exemplo/|codigo/(package\.json|pnpm-workspace\.yaml|pnpm-lock\.yaml|tsconfig\.base\.json|\.nvmrc)$|\.github/workflows/ci-mcp-backoffice\.yml$|\.github/actions/node-setup/)'; then
+            echo "mcp=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "mcp=false" >> "$GITHUB_OUTPUT"
+          fi
+
+  verify:
+    name: verify
+    needs: [changes]
+    if: needs.changes.outputs.mcp == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: ./.github/actions/node-setup
+      - name: Typecheck
+        working-directory: codigo/servicos/mcp-backoffice
+        run: pnpm run typecheck
+      - name: Tests
+        if: always()
+        working-directory: codigo/servicos/mcp-backoffice
+        run: pnpm run test
+      - name: Bundle
+        if: always()
+        working-directory: codigo/servicos/mcp-backoffice
+        run: pnpm run build
+
+  resultado:
+    name: resultado
+    if: always()
+    needs: [changes, verify]
+    runs-on: ubuntu-latest
+    steps:
+      - name: Report
+        run: |
+          echo "changes: ${{ needs.changes.result }}, verify: ${{ needs.verify.result }}"
+          test "${{ needs.changes.result }}" = "success"
+          case "${{ needs.verify.result }}" in success|skipped) ;; *) exit 1 ;; esac
