@@ -20,9 +20,8 @@ const makeCommands = () => {
       expect(ctx.correlationId).toBeTruthy();
       expect(idempotency).toBeDefined();
       done.push(`${name} ${familyId} by ${session.operator.operatorId}`);
-      return { result: { blocked: true } };
+      return { result: { blocked: true }, changes: [{ field: 'blocked', before: false, after: true }] };
     },
-    changes: ({ blocked }) => [{ field: 'blocked', before: !blocked, after: blocked }],
   });
   const reveal: AdminCommand<Family> = { execute: async ({ familyId }) => { done.push(`reveal ${familyId}`); return { result: {} }; } };
   const subject = ({ familyId }: Family) => ({ target: { type: 'family' as const, id: familyId }, familyId });
@@ -46,7 +45,8 @@ describe('a command with two steps', () => {
     expect(preview).toMatchObject({ effect: 'A família perde o acesso.', target: { label: 'Família Souza' }, recentPasskeyRequired: false });
     expect([api.done, api.trail.records]).toEqual([[], []]);
     const confirmed = { ...body, confirmationId: preview.confirmationId };
-    expect((await api.command('bia', 'AdminBlockFamily', confirmed)).json().result).toEqual({ blocked: true });
+    const answer = (await api.command('bia', 'AdminBlockFamily', confirmed)).json();
+    expect([answer.result, 'changes' in answer]).toEqual([{ blocked: true }, false]);
     expect((await api.command('bia', 'AdminBlockFamily', confirmed)).json().code).toBe('confirmation_mismatch');
     expect(api.done).toEqual(['block fam-1 by bia']);
     const common = { operation: 'AdminBlockFamily', target: { type: 'family', id: 'fam-1' }, familyId: 'fam-1', reason: REASON };
