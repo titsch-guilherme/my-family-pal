@@ -253,7 +253,8 @@ internal fun CaloriePanel(food: FoodDetail, measure: Measure?) {
     val unit = FoodsFormat.unit(food.liquid)
     val base = measure?.baseAmount ?: 100.0
     val values = FoodRules.scale(food.per100, base)
-    val line = if (measure != null) {
+    // "100 g" is a choice of the detail, not a measure of the food: it has no id and is said only once.
+    val line = if (measure != null && measure.measureId.isNotEmpty()) {
         stringResource(R.string.foods_measure_with_amount, stringResource(R.string.foods_measure_line, "1", FoodsFormat.measureName(measure)), FoodsFormat.amount(base, unit))
     } else {
         FoodsFormat.amount(100.0, unit)

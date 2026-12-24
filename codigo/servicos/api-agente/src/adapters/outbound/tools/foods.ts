@@ -49,9 +49,14 @@ const nutrientsOf = (nutrients: Nutrients | undefined, locale: Locale): string =
 const measureOf = ({ kind, name, baseAmount }: Measure, state: State, locale: Locale): string =>
   textOf('foods.measureEquals', locale, { measure: name ?? FOOD_KINDS[kind]?.[locale] ?? kind, amount: amountOf(baseAmount, state, locale) });
 
+const fittingDiets = (notFor: readonly string[] = []): string[] => Object.keys(FOOD_TRAITS.diets).filter((id) => !notFor.includes(id));
+
+const dietsLine = (notFor: readonly string[] | undefined, locale: Locale): string =>
+  `${textOf('foods.fitsDiets', locale)}: ${fittingDiets(notFor).map((id) => traitOf('diets', id, locale)).join(', ') || '–'}`;
+
 /** What the person has to check: the values, in the basis they were given, and what it contains. */
 export const createFood: DescribeDirect = (args, { locale }) => {
-  const food = args as unknown as Pick<Food, 'name' | 'brand' | 'state' | 'allergens'> & {
+  const food = args as unknown as Pick<Food, 'name' | 'brand' | 'state' | 'allergens' | 'notForDiets'> & {
     readonly basis: { readonly kind: string; readonly servingAmount?: number };
     readonly values: Values;
     readonly nutrients?: Nutrients;
@@ -62,7 +67,7 @@ export const createFood: DescribeDirect = (args, { locale }) => {
   const per = textOf('nutrition.valuesPer', locale, { amount: amountOf(isServing ? Number(food.basis.servingAmount) : 100, food.state, locale) });
   const contains = food.allergens?.length ? food.allergens.map((id) => textOf('nutrition.contains', locale, { allergen: traitOf('allergens', id, locale) })) : [textOf('nutrition.allergensMissing', locale)];
   const measures = food.measures?.map((measure) => measureOf(measure, food.state, locale)) ?? [];
-  const meta = joined(food.brand ?? undefined, `${per}: ${valuesOf(food.values, locale)}`, ...contains, nutrientsOf(food.nutrients, locale), ...measures);
+  const meta = joined(food.brand ?? undefined, `${per}: ${valuesOf(food.values, locale)}`, ...contains, food.notForDiets?.length ? dietsLine(food.notForDiets, locale) : undefined, nutrientsOf(food.nutrients, locale), ...measures);
   return { title: 'foods.createFood', value: joined(food.name, meta), result: { title: food.name, meta, link: { destination: 'nutrition.food' } }, createdId: (made) => (made as { foodId: string }).foodId };
 };
 
@@ -118,12 +123,10 @@ export const setFoodAllergens: DescribeDirect = async (args, { locale }, read) =
   const next = args.allergens as readonly string[];
   const nameOf = (id: string): string => traitOf('allergens', id, locale);
   const excluded = args.notForDiets as readonly string[] | undefined;
-  const fits = (notFor: readonly string[] = []): string[] => Object.keys(FOOD_TRAITS.diets).filter((id) => !notFor.includes(id));
-  const diets = fits(excluded).map((id) => traitOf('diets', id, locale));
   return changed('foods.allergensAndDiets', food, [
     ...next.filter((id) => !food.allergens.includes(id)).map((id) => `+ ${nameOf(id)}`),
     ...food.allergens.filter((id) => !next.includes(id)).map((id) => `− ${nameOf(id)}`),
-    ...(excluded && fits(excluded).join() !== fits(food.notForDiets).join() ? [`${textOf('foods.fitsDiets', locale)}: ${diets.join(', ') || '–'}`] : []),
+    ...(excluded && fittingDiets(excluded).join() !== fittingDiets(food.notForDiets).join() ? [dietsLine(excluded, locale)] : []),
   ]);
 };
 

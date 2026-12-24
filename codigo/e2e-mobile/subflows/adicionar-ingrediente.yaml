@@ -1,0 +1,36 @@
+appId: ${APP_ID}
+name: "adicionar um ingrediente à receita em edição"
+---
+# Do formulário da receita: abre a busca, escolhe o alimento, informa a quantidade em gramas e volta ao formulário.
+# env: BUSCA (o texto digitado), ALIMENTO (o nome na lista, em regex) e GRAMAS.
+- scrollUntilVisible:
+    element: "Adicionar ingrediente"
+    direction: DOWN
+- tapOn: "Adicionar ingrediente"
+- extendedWaitUntil:
+    visible: "Escolha o ingrediente"
+    timeout: 15000
+- tapOn: "Buscar alimento"
+- inputText: ${BUSCA}
+- extendedWaitUntil:
+    visible: ${ALIMENTO}
+    timeout: 20000
+- runFlow: fechar-teclado.yaml
+- scrollUntilVisible:
+    element: ${ALIMENTO}
+    direction: DOWN
+- tapOn: ${ALIMENTO}
+- extendedWaitUntil:
+    visible: "Quanto\\?"
+    timeout: 15000
+- runFlow:
+    file: escolher-gramas.yaml
+- tapOn:
+    text: "Quanto\\?"
+    index: 1
+- inputText: ${GRAMAS}
+- runFlow: fechar-teclado.yaml
+- tapOn: "Adicionar"
+- extendedWaitUntil:
+    visible: "Nova receita|Editar receita"
+    timeout: 15000

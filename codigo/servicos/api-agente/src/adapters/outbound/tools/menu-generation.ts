@@ -50,7 +50,7 @@ const askedOf = async (read: Read, args: Args, context: ToolContext) => {
   return { range: rangeOf(weekStart, context), replaced, requests, extras: includeLateSnack ? [`+ ${mealLabel('late_snack', locale)}`] : [] };
 };
 
-/** The service chooses the recipes and the portions (ADR-0050): the assistant only passes on what was asked (RF-IA-CARDAPIO-001). */
+/** The service chooses the recipes and the portions (ADR-0050): the assistant only passes on what was asked. */
 export const generateWeeklyMenu: DescribeDirect = async (args, context, read) => {
   const { locale } = context;
   const asked = await askedOf(read, args, context);

@@ -191,10 +191,10 @@
 
         <sc-if value="{{isCreate}}">
           <div class="proto-form-col" style="display:flex;flex-direction:column;gap:var(--mfp-space-4)">
-            <div class="mfp-field"><label class="mfp-field__label" for="nm">Nome</label><input class="mfp-field__input" id="nm" value="Subida no caixote com mochila"></div>
+            <div class="mfp-field"><label class="mfp-field__label" for="nm">Nome</label><input class="mfp-field__input" id="nm" value="{{createName}}"></div>
             <div><p class="mfp-field__label" style="margin:0 0 8px">Músculo principal</p><div class="bl-chips"><span class="mfp-chip" aria-pressed="true">Glúteos</span><span class="mfp-chip" aria-pressed="true">Quadríceps</span><span class="mfp-chip" aria-pressed="false">Posteriores de coxa</span><span class="mfp-chip" aria-pressed="false">Panturrilhas</span><span class="mfp-chip" aria-pressed="false">Mais…</span></div></div>
             <div class="mfp-field"><label class="mfp-field__label" for="eq">Equipamento</label><select class="mfp-field__input" id="eq"><option>Outro</option><option>Halteres em par</option><option>Halter único</option><option>Barra</option><option>Máquina</option><option>Peso corporal</option></select></div>
-            <div class="mfp-field"><label class="mfp-field__label" for="lt">Como registrar</label><select class="mfp-field__input" id="lt"><option>Carga e repetições</option><option>Só repetições</option><option>Duração</option><option>Distância e duração</option></select></div>
+            <div class="mfp-field"><label class="mfp-field__label" for="lt">Como registrar</label><sc-if value="{{createReps}}"><select class="mfp-field__input" id="lt"><option>Carga e repetições</option><option>Só repetições</option><option>Tempo com contagem regressiva</option><option>Tempo com cronômetro</option><option>Distância e tempo (cronômetro)</option></select></sc-if><sc-if value="{{createTimed}}"><select class="mfp-field__input" id="lt" aria-describedby="lt-h"><option>Tempo com contagem regressiva</option><option>Tempo com cronômetro</option><option>Distância e tempo (cronômetro)</option><option>Carga e repetições</option><option>Só repetições</option></select><p class="mfp-field__help" id="lt-h">O tempo é a meta: conta para baixo e avisa no fim, como a prancha.</p></sc-if></div>
             <p class="mfp-text-body-sm mfp-text-secondary" style="margin:0">Fica disponível para todos da família, com o selo “Da família”.</p>
           </div>
         </sc-if>
@@ -285,6 +285,7 @@ class Component extends DCLogic {
       ['trocar', 'Trocar: mesmos músculos primeiro, escolha única (RF-SAU-TREINO-014)'],
       ['vazio', 'Busca sem resultado'],
       ['criar', 'Criar exercício da família (RF-SAU-EXERCICIO-003)'],
+      ['criarTempo', 'Criar exercício por tempo (RF-SAU-EXERCICIO-003 C05)'],
       ['detalhe', 'Detalhe do exercício; base pode ser duplicado como exercício da família (RF-SAU-EXERCICIO-002, -004)'],
       ['historico', 'Histórico, 1RM estimado e recordes (RF-SAU-EXERCICIO-005, -006)'],
       ['historicoMembro', 'Histórico de outro membro: Marina (RF-SAU-EXERCICIO-005 C03)'],
@@ -331,8 +332,8 @@ class Component extends DCLogic {
     const P = 'mm-part mm-part--primary', S = 'mm-part mm-part--secondary', N = 'mm-part';
     const mm = { shoulders: N, chest: P, biceps: N, forearms: N, abs: N, quads: N, calves: N };
     const mb = { shoulders: N, back: P, triceps: S, forearms: N, lowerBack: N, glutes: N, hamstrings: N, calves: N };
-    const titles = { lista: 'Exercícios', ingles: 'Exercises', filtro: 'Exercícios', trocar: 'Trocar exercício', vazio: 'Exercícios', criar: 'Novo exercício da família', detalhe: 'Pullover com halter', historico: 'Pullover com halter', historicoMembro: 'Agachamento livre', filtros: 'Exercícios', detalheVideo: 'Pullover com halter', adicionarVideo: 'Pullover com halter', videoInvalido: 'Pullover com halter' };
-    const docks = { lista: ['Adicionar 2 ao Dia 3', go(plan, 'dia')], ingles: ['Add 2 to Day 3', go(plan, 'dia')], filtro: ['Adicionar 2 ao Dia 3', go(plan, 'dia')], trocar: ['Trocar', go(plan, 'dia')], criar: ['Salvar e adicionar', self('lista')], detalhe: ['Adicionar ao treino', go(plan, 'dia')], detalheVideo: ['Adicionar ao treino', go(plan, 'dia')] };
+    const titles = { lista: 'Exercícios', ingles: 'Exercises', filtro: 'Exercícios', trocar: 'Trocar exercício', vazio: 'Exercícios', criar: 'Novo exercício da família', criarTempo: 'Novo exercício da família', detalhe: 'Pullover com halter', historico: 'Pullover com halter', historicoMembro: 'Agachamento livre', filtros: 'Exercícios', detalheVideo: 'Pullover com halter', adicionarVideo: 'Pullover com halter', videoInvalido: 'Pullover com halter' };
+    const docks = { lista: ['Adicionar 2 ao Dia 3', go(plan, 'dia')], ingles: ['Add 2 to Day 3', go(plan, 'dia')], filtro: ['Adicionar 2 ao Dia 3', go(plan, 'dia')], trocar: ['Trocar', go(plan, 'dia')], criar: ['Salvar e adicionar', self('lista')], criarTempo: ['Salvar e adicionar', self('lista')], detalhe: ['Adicionar ao treino', go(plan, 'dia')], detalheVideo: ['Adicionar ao treino', go(plan, 'dia')] };
     const d = docks[state] || ['', ''];
     // Gaveta (large): seções de Saúde abaixo do destino atual (RF-APP-NAV-007, RN-APP-NAV-008).
     const railSecs = [['Treinos', '../TreinosPlano/TreinosPlano.dc.html', 'visaoGeral'], ['Objetivos', '../Objetivos/Objetivos.dc.html', 'lista'], ['Medidas', '../Progresso/Progresso.dc.html', 'medidas']]
@@ -351,10 +352,10 @@ class Component extends DCLogic {
       query: state === 'vazio' ? 'subida no caixote com mochila' : (state === 'lista' ? 'remada' : (en ? 'row' : '')),
       rowsSearch: state === 'lista', rowsEnglish: en, rowsFilter: state === 'filtro', rowsSwap: state === 'trocar',
       isList: list, isSwap: state === 'trocar', isRecent: picking, hasResults: list && state !== 'vazio', isEmpty: state === 'vazio',
-      isDetail: state === 'detalhe' || state === 'detalheVideo' || video, isHistory: state === 'historico', isMemberHistory: state === 'historicoMembro', isCreate: state === 'criar',
+      isDetail: state === 'detalhe' || state === 'detalheVideo' || video, isHistory: state === 'historico', isMemberHistory: state === 'historicoMembro', isCreate: state === 'criar' || state === 'criarTempo', createTimed: state === 'criarTempo', createReps: state !== 'criarTempo', createName: state === 'criarTempo' ? 'Cadeirinha na parede' : 'Subida no caixote com mochila',
       dockLabel: d[0], dockHref: d[1],
       showTabs: false,
-      backHref: state === 'historico' || state === 'historicoMembro' ? self('detalhe') : (state === 'detalhe' || state === 'detalheVideo' || video || state === 'criar' ? self('lista') : go(plan, 'dia')),
+      backHref: state === 'historico' || state === 'historicoMembro' ? self('detalhe') : (state === 'detalhe' || state === 'detalheVideo' || video || state === 'criar' || state === 'criarTempo' ? self('lista') : go(plan, 'dia')),
       detailHref: self('detalhe'), historyHref: self('historico'), createHref: self('criar')
     };
 

@@ -4,7 +4,7 @@ status: gerado
 rf: RF-SAU-EXECUCAO-007
 deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios/capacidades/execucao-de-treino]
 afeta: [servico-saude, app-android, app-ios, web-app]
-atualizado: 2026-12-23
+atualizado: 2026-12-24
 ---
 
 # RF-SAU-EXECUCAO-007 — Resumo do treino concluído
@@ -34,4 +34,4 @@ Requisito: [RF-SAU-EXECUCAO-007](../../../../01-requisitos-funcionais/03-saude-e
 
 ## Design
 
-[ExecucaoTreino](../../../../05-design/telas/3-aprovado/saude-e-exercicios/ExecucaoTreino/README.md), [ResumoTreino](../../../../05-design/telas/3-aprovado/saude-e-exercicios/ResumoTreino/README.md) · fluxos: [02-fazer-treino-guiado](../../../../05-design/fluxos/3-aprovado/saude-e-exercicios/02-fazer-treino-guiado/README.md) · componentes do design system: ActionDock, Banner, Button, Card, Checkbox, Chip, EmptyState, Field, IconButton, ListItem, MuscleMap, NavigationRail, RestTimer, SetRow, Sheet, Snackbar, StatGroup, StepProgress, TopBar
+[ExecucaoTreino](../../../../05-design/telas/3-aprovado/saude-e-exercicios/ExecucaoTreino/README.md), [ResumoTreino](../../../../05-design/telas/3-aprovado/saude-e-exercicios/ResumoTreino/README.md) · fluxos: [02-fazer-treino-guiado](../../../../05-design/fluxos/3-aprovado/saude-e-exercicios/02-fazer-treino-guiado/README.md) · componentes do design system: ActionDock, Banner, Button, Card, Checkbox, Chip, EmptyState, Field, IconButton, ListItem, MuscleMap, NavigationRail, RestTimer, SetRow, SetTimer, Sheet, Snackbar, StatGroup, StepProgress, TopBar

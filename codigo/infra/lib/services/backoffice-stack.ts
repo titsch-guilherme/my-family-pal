@@ -36,6 +36,8 @@ const CHANGE_POOL = [
 ];
 
 export class BackofficeStack extends Stack {
+  readonly api: apigw.HttpApi;
+
   constructor(scope: Construct, id: string, config: EnvConfig, backoffice: NonNullable<EnvConfig['backoffice']>, props: BackofficeStackProps) {
     super(scope, id, props);
     const prefix = `mfp-${config.name}-backoffice`;
@@ -49,6 +51,7 @@ export class BackofficeStack extends Stack {
         exposeHeaders: ['x-correlation-id', 'traceparent', 'retry-after'],
       },
     });
+    this.api = api;
     const accessLogs = new logs.LogGroup(this, 'AccessLogs', {
       logGroupName: `/mfp/${config.name}/backoffice-api/access`,
       retention: config.observability.logRetentionDays,

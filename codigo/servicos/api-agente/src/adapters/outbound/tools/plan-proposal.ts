@@ -1,6 +1,6 @@
 import type { Locale } from '../../../domain/message-request.ts';
 import type { PendingCommand } from '../../../domain/pending-action.ts';
-import { joined, textOf } from './labels.ts';
+import { fitted, joined, textOf } from './labels.ts';
 import type { DescribeProposal, Proposed } from './proposals.ts';
 import { isTimed, lineOf, problemOf, type AskedExercise, type LibraryExercise } from './exercise-targets.ts';
 import { findMember, invalid, isRefusal, type Read, type Refusal } from './reads.ts';
@@ -97,7 +97,7 @@ export const proposeWorkoutPlan: DescribeProposal = async (args, context, read):
   const isForDependent = whose?.kind === 'dependent' || (!whose && member.role === 'dependent');
   const { plan, fills } = planCommandOf(asked);
   const savedAs = (exercise: AskedExercise) => ({ ...exercise, sets: setsOf(exercise, known.get(exercise.exerciseId) as Exercise) });
-  const linesOf = ({ exercises }: AskedWorkout) => exercises.map((exercise) => lineOf(savedAs(exercise), known.get(exercise.exerciseId) as Exercise, locale).slice(0, MAX_LINE));
+  const linesOf = ({ exercises }: AskedWorkout) => exercises.map((exercise) => fitted(lineOf(savedAs(exercise), known.get(exercise.exerciseId) as Exercise, locale), MAX_LINE));
   return {
     content: {
       kind: 'workout_plan',

@@ -298,3 +298,6 @@ export interface DocKey {
 }
 
 export const DEFAULT_REST_SECONDS = 90;
+/** Target of a set nobody filled in, by repetitions or by time (RN-SAU-TREINO-015, DEC-645). */
+export const DEFAULT_REPS = 12;
+export const DEFAULT_DURATION_SECONDS = 60;

@@ -6,7 +6,7 @@ import type { Args, TO_CONFIRM } from './confirmation-card.ts';
 import { diaryOf, findDiaryEntry, findProgressEntry, portionAfter, recordedMeasure } from './entries.ts';
 import { addFoodMeasure, addFoodToFamily, createFood, setFoodAllergens, updateFood, updateRecipe } from './foods.ts';
 import { createGoal, updateGoal } from './goals.ts';
-import { MAX_VALUE, amountLabel, dateLabel, dayLabel, joined, mealLabel, measureLabel, numberLabel, portionLabel, textOf, type Meal, type Measured, type TextKey } from './labels.ts';
+import { amountLabel, dateLabel, dayLabel, fitted, joined, mealLabel, measureLabel, numberLabel, portionLabel, textOf, type Meal, type Measured, type TextKey } from './labels.ts';
 import { duplicateMeal, duplicateWeeklyMenu, updateMenuMeal } from './menu.ts';
 import { generateWeeklyMenu } from './menu-generation.ts';
 import { createWorkout, setWorkoutPlan, updateWorkout } from './workout-changes.ts';
@@ -172,7 +172,7 @@ export const resultCard = (domain: ServiceSlug, command: DirectCommand, { result
     domain,
     ...result,
     title: result.title.slice(0, MAX_TITLE),
-    ...(meta ? { meta: meta.slice(0, MAX_VALUE) } : {}),
+    ...(meta ? { meta: fitted(meta) } : {}),
     ...(createdId ? { link: { ...result.link, entityId: createdId(made, aggregateId) } } : {}),
     ...(target && domain !== 'family' ? { target } : {}),
   };

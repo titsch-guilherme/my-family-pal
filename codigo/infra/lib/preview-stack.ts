@@ -3,17 +3,17 @@
 // (landing at `/`, web-app shell at `/app/`, remotes at `/app/remotes/<id>/`) and proxies `/api/*` to the HTTP API.
 // Both environments deploy it in the pipeline with the landing and the web-app: dev on its own zone, prod on the apex,
 // whose records go in the apex zone of mfp-shared (AmplifyApexDomain). Remove it once the edge is up.
-import { CfnOutput, CustomResource, Duration, Fn, RemovalPolicy, Stack, type StackProps } from 'aws-cdk-lib';
+import { CfnOutput, CustomResource, Duration, Fn, Stack, type StackProps } from 'aws-cdk-lib';
 import * as amplify from 'aws-cdk-lib/aws-amplify';
 import * as iam from 'aws-cdk-lib/aws-iam';
 import * as lambda from 'aws-cdk-lib/aws-lambda';
 import * as logs from 'aws-cdk-lib/aws-logs';
-import * as s3 from 'aws-cdk-lib/aws-s3';
 import * as s3deploy from 'aws-cdk-lib/aws-s3-deployment';
 import * as ssm from 'aws-cdk-lib/aws-ssm';
 import * as cr from 'aws-cdk-lib/custom-resources';
 import type { Construct } from 'constructs';
 import type { EnvConfig } from '../envs/_schema.ts';
+import { publishSite, siteBucket } from './amplify-site.ts';
 import type { ApexZoneRef } from './apex-zone.ts';
 import { infraFunction, webDist } from './paths.ts';
 import { retainInProd } from './removal.ts';
@@ -54,7 +54,7 @@ export class PreviewStack extends Stack {
       description: `My Family Pal ${config.name}: stopgap web origin until CloudFront is available`,
       platform: 'WEB',
       // Same headers as the edge, CSP included (TRV-015); outside prod, X-Robots-Tag noindex (LND-014).
-      customHeaders: amplifyCustomHeaders(config, props.agentOrigin?.(this)),
+      customHeaders: amplifyCustomHeaders(config, { agentOrigin: props.agentOrigin?.(this) }),
       // First match wins: API proxy, invite fallback, web-app SPA routes (when served), then the landing 404 page.
       customRules: [
         { source: '/api/<*>', target: `https://${apiDomain}/api/<*>`, status: '200' },
@@ -84,33 +84,7 @@ export class PreviewStack extends Stack {
       new CfnOutput(this, 'DomainStatus', { value: domain.attrDomainStatus });
     }
 
-    const bucket = new s3.Bucket(this, 'Site', {
-      blockPublicAccess: s3.BlockPublicAccess.BLOCK_ALL,
-      encryption: s3.BucketEncryption.S3_MANAGED,
-      enforceSSL: true,
-      removalPolicy: RemovalPolicy.DESTROY,
-      autoDeleteObjects: true,
-    });
-    const branchArn = Fn.join('', [app.attrArn, `/branches/${BRANCH}`]);
-    // The two statements Amplify checks before a deployment from S3 (list the prefix, read its objects). Amplify's
-    // check refuses an `aws:SourceArn` condition (tested 2026-12-13 with the branch and app ARNs), so they are scoped
-    // to this account's Amplify only; the bucket holds nothing but the public site files.
-    const fromBranch = { 'aws:SourceAccount': this.account };
-    bucket.addToResourcePolicy(new iam.PolicyStatement({
-      sid: 'AllowAmplifyToListPrefix',
-      principals: [new iam.ServicePrincipal('amplify.amazonaws.com')],
-      actions: ['s3:ListBucket'],
-      resources: [bucket.bucketArn],
-      conditions: { StringEquals: { ...fromBranch, 's3:prefix': 'site/' } },
-    }));
-    bucket.addToResourcePolicy(new iam.PolicyStatement({
-      sid: 'AllowAmplifyToReadPrefix',
-      principals: [new iam.ServicePrincipal('amplify.amazonaws.com')],
-      actions: ['s3:GetObject'],
-      resources: [bucket.arnForObjects('site/*')],
-      conditions: { StringEquals: fromBranch },
-    }));
-
+    const bucket = siteBucket(this);
     const deployments: s3deploy.BucketDeployment[] = [];
     const site = (name: string, dir: string, prefix: string, runtimeConfig?: object) => {
       // Outside prod the landing's robots.txt (Allow, prod sitemap) is replaced by one that disallows everything (LND-014).
@@ -143,28 +117,7 @@ export class PreviewStack extends Stack {
       }));
     }
 
-    const start = {
-      service: 'Amplify',
-      action: 'startDeployment',
-      parameters: { appId: app.attrAppId, branchName: BRANCH, sourceUrl: `s3://${bucket.bucketName}/site/`, sourceUrlType: 'BUCKET_PREFIX' },
-      physicalResourceId: cr.PhysicalResourceId.of(`${BRANCH}-${props.version}`),
-    };
-    const publish = new cr.AwsCustomResource(this, 'Publish', {
-      onCreate: start,
-      onUpdate: start,
-      installLatestAwsSdk: false,
-      policy: cr.AwsCustomResourcePolicy.fromStatements([
-        new iam.PolicyStatement({ actions: ['amplify:StartDeployment'], resources: [Fn.join('', [branchArn, '/*']), branchArn] }),
-        // The caller must be able to read the bucket policy and the files: Amplify checks both before deploying.
-        new iam.PolicyStatement({
-          actions: ['s3:GetObject', 's3:ListBucket', 's3:GetBucketPolicy', 's3:GetBucketLocation'],
-          resources: [bucket.bucketArn, bucket.arnForObjects('*')],
-        }),
-      ]),
-    });
-    publish.node.addDependency(branch, ...deployments);
-    if (bucket.policy) publish.node.addDependency(bucket.policy);
-
+    const publish = publishSite(this, { app, branch, bucket, deployments, version: props.version });
     if (props.apexDomain) this.apexDomain(config, app, props.apexDomain, publish);
 
     new CfnOutput(this, 'Url', { value: this.origin });

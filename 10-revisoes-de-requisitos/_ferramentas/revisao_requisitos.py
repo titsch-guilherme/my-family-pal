@@ -99,6 +99,12 @@ def ler(p: str) -> str:
         return ""
 
 
+def registros(pasta: str) -> dict[str, str]:
+    """Registros de uma pasta com um arquivo por ID (DEC, DIV; DEC-1360), na ordem dos números: ID → texto."""
+    nomes = [n[:-3] for n in (os.listdir(os.path.join(R, pasta)) if os.path.isdir(os.path.join(R, pasta)) else []) if n.endswith(".md")]
+    return {n: ler(f"{pasta}/{n}.md") for n in sorted(nomes, key=lambda n: (len(n), n))}
+
+
 def existe(p: str) -> bool:
     return os.path.exists(os.path.join(R, p))
 
@@ -911,7 +917,7 @@ def carregar_estado(mod: str) -> dict:
     t = ler(caminho_estado(mod))
     if t:
         return json.loads(t)
-    return {"modulo": mod, "atualizado": None, "itens": {}, "rodadas": [], "auditorias": []}
+    return {"modulo": mod, "itens": {}, "rodadas": [], "auditorias": []}
 
 
 def _ordem_decisao(reg: dict) -> tuple:
@@ -940,7 +946,7 @@ def carregar_estado_global(mod: str) -> dict:
 
 
 def salvar_estado(mod: str, est: dict) -> None:
-    est["atualizado"] = agora()
+    est.pop("atualizado", None)   # a branch from before DEC-1360 may still carry the date
     escrever(caminho_estado(mod), json.dumps(est, ensure_ascii=False, indent=2) + "\n")
 
 
@@ -2358,17 +2364,15 @@ def pagina_consolidada(inv: dict, aud: dict, est: dict, nav_html: list[str], con
 
 def atualizar_readme_modulo(mod: str, inv: dict, est: dict, aud: dict | None = None) -> None:
     p = f"{PASTA_REV}/{mod}/README.md"
-    atual = ler(p)
     cab = (f"---\nid: REV-{inv['sigla']}\nstatus: ativo\nderiva_de: [{PASTA_RF}/{mod}, {PASTA_REV}/README.md]\n"
-           f"afeta: [{PASTA_RF}/{mod}, 05-design, {ADR_DIR}]\natualizado: {hoje()}\n---\n\n"
+           f"afeta: [{PASTA_RF}/{mod}, 05-design, {ADR_DIR}]\n---\n\n"
            f"# Revisões — {inv['titulo']} (`{mod}`)\n\n"
            f"Registro das auditorias de prontidão e das rodadas de revisão holística do módulo "
            f"[`{PASTA_RF}/{mod}`](../../{PASTA_RF}/{mod}/README.md). Processo e comandos: [`../README.md`](../README.md).\n\n"
            f"- `estado.json`: última decisão de cada item (RF, pergunta, ADR, componente, tela, fluxo), com o histórico e o hash do conteúdo revisado.\n"
            f"- `auditorias/`: um HTML e um JSON por data (o JSON alimenta a evolução).\n"
            f"- `revisoes/AAAA-MM-DD-rNN/`: `revisao.html` gerado para a rodada, `decisoes.json` exportado da página e `resumo.md`.\n\n")
-    ini, fim = "<!-- gerado:inicio -->", "<!-- gerado:fim -->"
-    linhas = [ini, "", f"_Seção gerada por `revisao_requisitos.py` em {agora()}. Não edite à mão._", ""]
+    linhas = ["_Gerado por `revisao_requisitos.py indice`, fora do git (DEC-1360). Não edite à mão._", ""]
     if aud:
         linhas += [f"## Prontidão atual ({aud['data']})", "",
                    f"**{aud['prontos']} de {aud['total_rf']} RFs prontos para desenvolvimento ({aud['percentual']}%)**; "
@@ -2393,14 +2397,7 @@ def atualizar_readme_modulo(mod: str, inv: dict, est: dict, aud: dict | None = N
             linhas.append(f"| [{r['rodada']}](revisoes/{r['rodada']}/) | {r.get('gerada_em', '')[:10]} | {(r.get('registrada_em') or '—')[:10]} | {r.get('revisor') or '—'} | "
                           f"{r.get('aprovados', '—')} | {r.get('rejeitados', '—')} | {r.get('pendentes', '—')} |")
         linhas.append("")
-    linhas.append(fim)
-    bloco = "\n".join(linhas)
-    if ini in atual and fim in atual:
-        novo = atual[: atual.index(ini)] + bloco + atual[atual.index(fim) + len(fim):]
-        novo = re.sub(r"^atualizado: .*$", f"atualizado: {hoje()}", novo, count=1, flags=re.M)
-    else:
-        novo = cab + bloco + "\n"
-    escrever(p, novo)
+    escrever(p, cab + "\n".join(linhas))
 
 
 # ---------------------------------------------------------------- comandos
@@ -2841,15 +2838,15 @@ def cmd_rebasear(a) -> None:
 
 
 MECANICA_TIPOS = ("TELA", "FLUXO", "ART", "COMP")   # RF, capacidade e ADR nunca; pergunta só para registrar na linha a decisão já aprovada
-DECISOES_MD = "08-governanca/atas-e-decisoes/decisoes-de-implementacao.md"
-DIVERGENCIAS_MD = "08-governanca/backlog/divergencias.md"
+DECISOES_DIR = "08-governanca/atas-e-decisoes/decisoes"
+DIVERGENCIAS_DIR = "08-governanca/backlog/divergencias"
 
 
 def cmd_recarimbar(a) -> None:
     """Correção mecânica (DEC-053; AGENTS.md, seção 7, regra 21): o item aprovado foi alterado só para obedecer a algo
     já aprovado (RF, componente, catálogo, dados de exemplo), sem escolha nova. A aprovação continua valendo para o
     conteúdo novo, sem rodada: o histórico ganha uma entrada `aprovado` de classe `mecanica`, com a regra e as
-    divergências citadas, e a mudança entra em `correcoes-mecanicas.md`, que o responsável lê depois e pode desfazer.
+    divergências citadas, e a mudança entra em `correcoes-mecanicas/`, um arquivo por correção (DEC-1360), que o responsável lê depois e pode desfazer.
     """
     mod, inv, est, aud = preparar(a.modulo)
     alterados = {x["chave"]: x for x in aud["alterados_desde_decisao"] if x.get("invalida_aprovacao")}
@@ -2857,15 +2854,15 @@ def cmd_recarimbar(a) -> None:
     pedidos = [k.strip() for k in a.itens.split(",") if k.strip()]
     divs = [d.strip() for d in a.divergencias.split(",") if d.strip()]
     erros = []
-    decs = set(re.findall(r"^\|\s*(DEC-\d{3,})\s*\|", ler(DECISOES_MD), re.M))
+    decs = set(registros(DECISOES_DIR))
     citadas = set(re.findall(r"DEC-\d{3,}", a.regra))
     if not citadas:
         erros.append("--regra precisa citar a decisão que já decide o caso (ex.: 'DEC-003: vale o RF aprovado')")
-    erros += [f"{d} não está em {DECISOES_MD}" for d in sorted(citadas - decs)]
-    registradas = set(re.findall(r"^\|\s*(DIV-[A-Z0-9]+)\s*\|", ler(DIVERGENCIAS_MD), re.M))
+    erros += [f"{d} não está em {DECISOES_DIR}" for d in sorted(citadas - decs)]
+    registradas = set(registros(DIVERGENCIAS_DIR))
     if not divs:
-        erros.append("--divergencias é obrigatório: cadastre a divergência em " + DIVERGENCIAS_MD + " antes de corrigir")
-    erros += [f"{d} não está em {DIVERGENCIAS_MD}" for d in divs if d not in registradas]
+        erros.append("--divergencias é obrigatório: cadastre a divergência em " + DIVERGENCIAS_DIR + " antes de corrigir")
+    erros += [f"{d} não está em {DIVERGENCIAS_DIR}" for d in divs if d not in registradas]
     for k in pedidos:
         if k not in inv["itens"]:
             erros.append(f"{k}: não existe no módulo {mod}")
@@ -2906,19 +2903,21 @@ def cmd_recarimbar(a) -> None:
         return
     for m, e in ests.items():
         salvar_estado(m, e)
-    arq = f"{PASTA_REV}/{mod}/correcoes-mecanicas.md"
-    txt = ler(arq) or (
-        f"---\nid: REV-{inv['sigla']}-CORRECOES-MECANICAS\nstatus: registro\nderiva_de: [{DIVERGENCIAS_MD}, {DECISOES_MD}]\n"
-        f"afeta: [{PASTA_REV}/{mod}/estado.json]\natualizado: {hoje()}\n---\n\n# Correções mecânicas — {inv['titulo']}\n\n"
-        "Itens aprovados que mudaram só para obedecer a algo já aprovado, sem escolha nova (`AGENTS.md`, seção 7, regra 21). "
-        "A aprovação continuou valendo, sem rodada. O responsável lê esta lista depois e pode desfazer qualquer linha: "
-        "basta dizer qual, e o item volta para uma rodada (`revisao_requisitos.py reabrir`).\n\n"
-        "| Data | Item | Divergência | Regra que já decidia | O que mudou | Hash |\n|---|---|---|---|---|---|\n")
-    txt = re.sub(r"^atualizado: .*$", f"atualizado: {hoje()}", txt, count=1, flags=re.M)
-    escrever(arq, txt.rstrip("\n") + "\n" + "\n".join(linhas) + "\n")
+    corpo = "| Data | Item | Divergência | Regra que já decidia | O que mudou | Hash |\n|---|---|---|---|---|---|\n" + "\n".join(linhas) + "\n"
+    arq = f"{PASTA_REV}/{mod}/correcoes-mecanicas/{hoje()}-{hashlib.sha256(corpo.encode()).hexdigest()[:8]}.md"
+    escrever(arq, corpo)
     print(f"Registrado em {arq}. Inclua essas linhas no resumo ao responsável.")
     _, _, est2, aud2 = preparar(mod)
     atualizar_readme_modulo(mod, inv, est2, aud2)
+
+
+def cmd_indice(a) -> None:
+    """Gera o README de cada módulo (prontidão, auditorias e rodadas), que fica fora do git (DEC-1360)."""
+    mods = [m for m in listar_dirs(PASTA_REV) if existe(caminho_estado(m))] if a.modulo == "todos" else [a.modulo]
+    for m in mods:
+        mod, inv, est, aud = preparar(m)
+        atualizar_readme_modulo(mod, inv, est, aud)
+        print(f"{PASTA_REV}/{mod}/README.md")
 
 
 def cmd_consolidar(a) -> None:
@@ -2979,13 +2978,16 @@ def main() -> None:
     s.add_argument("--itens", required=True, help="chaves dos itens, ex.: TELA:Diario,ART:ART-TEXTOS")
     s.add_argument("--regra", required=True, help="a decisão que já decide o caso, ex.: 'DEC-003: vale o RF aprovado'")
     s.add_argument("--divergencias", required=True, help="DIV-NNN cadastradas, separadas por vírgula")
-    s.add_argument("--resumo", default="", help="o que mudou, em uma linha (vai para correcoes-mecanicas.md)")
+    s.add_argument("--resumo", default="", help="o que mudou, em uma linha (vai para correcoes-mecanicas/)")
     s.add_argument("--aplicar", action="store_true")
     s.set_defaults(f=cmd_recarimbar)
     s = sub.add_parser("consolidar", help="gera o relatório consolidado (só leitura) com todos os itens e o histórico de decisões")
     s.add_argument("modulo")
     s.add_argument("--saida", default="", help="arquivo HTML (padrão: 10-revisoes-de-requisitos/<modulo>/consolidado/revisao-consolidada.html)")
     s.set_defaults(f=cmd_consolidar)
+    s = sub.add_parser("indice", help="gera o README de cada módulo (fora do git)")
+    s.add_argument("modulo", nargs="?", default="todos")
+    s.set_defaults(f=cmd_indice)
     s = sub.add_parser("coletar", help="imprime o inventário e a auditoria em JSON")
     s.add_argument("modulo")
     s.set_defaults(f=cmd_coletar)

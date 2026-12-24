@@ -50,9 +50,9 @@ export const amount = (value: number, unit: string) =>
 /** The basis of the nutrient values, always 100 g or 100 mL: the nutrients keep the unit of the label. */
 export const basis = (unit: 'g' | 'mL') => `${num(100, 0)} ${unit}`;
 
-/** "3 nov" ("Nov 3") short date of `createdAt`, in the UI language, as the prototypes write it. */
+/** "3 nov" ("Nov 3") short date of an instant (`createdAt`, `changedAt`), in the UI language and the time zone of the device, as the prototypes write it. */
 export const shortDate = (iso: string) =>
-  new Intl.DateTimeFormat(lang(), { day: 'numeric', month: 'short', timeZone: 'UTC' })
+  new Intl.DateTimeFormat(lang(), { day: 'numeric', month: 'short' })
     .formatToParts(new Date(iso))
     .filter((p) => p.type === 'day' || p.type === 'month')
     .map((p) => p.value.replace('.', ''))

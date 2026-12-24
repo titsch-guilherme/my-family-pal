@@ -168,6 +168,7 @@ Toda ferramenta com alvo usa, por padrão, o próprio usuário; adultos leem e a
 | `record_body_assessment` | C | progresso | self; outro adulto da família; guardian (dependente); dependent com conta (o próprio) | sim | simples | — | RF-SAU-PROGRESSO-007, RF-SAU-PROGRESSO-008 | `CMD-RecordBodyAssessment` |
 | `record_progress` | C | progresso | self; outro adulto da família; guardian (dependente); dependent com conta (o próprio) | sim | nenhuma | — | RF-SAU-PROGRESSO-001, RF-SAU-PROGRESSO-005, RF-SAU-PROGRESSO-006 | `CMD-RecordProgress` |
 | `update_progress_entry` | C | progresso | self; outro adulto da família; guardian (dependente). Dependente com conta não edita | — | nenhuma | — | RF-SAU-PROGRESSO-003 | `CMD-UpdateProgressEntry` |
+| `get_training_defaults` | Q | treinos | self; outro adulto da família (RN-SAU-TREINO-002, sem delegação); guardian (dependente); dependent com conta (o próprio) | sim | nenhuma | — | RF-SAU-TREINO-019 | `QRY-GetTrainingDefaults` |
 | `get_workout` | Q | treinos | self; outro adulto da família (RN-SAU-TREINO-002, sem delegação); guardian (dependente); dependent com conta (o próprio) | — | nenhuma | — | RF-SAU-TREINO-002, RF-SAU-TREINO-011, RF-SAU-TREINO-015 | `QRY-GetWorkout` |
 | `get_workout_plan` | Q | treinos | self; outro adulto da família (RN-SAU-TREINO-002, sem delegação); guardian (dependente); dependent com conta (o próprio) | sim | nenhuma | — | RF-SAU-TREINO-006, RF-SAU-TREINO-010 | `QRY-GetWorkoutPlan` |
 | `list_workout_plans` | Q | treinos | self; outro adulto da família (RN-SAU-TREINO-002, sem delegação); guardian (dependente); dependent com conta (o próprio) | sim | nenhuma | — | RF-SAU-TREINO-018 | `QRY-ListWorkoutPlans` |
@@ -180,6 +181,7 @@ Toda ferramenta com alvo usa, por padrão, o próprio usuário; adultos leem e a
 | `delete_workout_plan` | C | treinos | self; outro adulto da família (RN-SAU-TREINO-002, sem delegação); guardian (dependente); dependent com conta (o próprio) | — | simples | — | RF-SAU-TREINO-018 | `CMD-DeleteWorkoutPlan` |
 | `log_workout_session` | C | treinos | self; outro adulto da família (RN-SAU-TREINO-002, sem delegação); guardian (dependente); dependent com conta (o próprio) | sim | nenhuma | — | RF-SAU-TREINO-007 | `CMD-LogWorkoutSession` |
 | `remove_workout_from_plan` | C | treinos | self; outro adulto da família (RN-SAU-TREINO-002, sem delegação); guardian (dependente); dependent com conta (o próprio) | — | simples | — | RF-SAU-TREINO-017 | `CMD-RemoveWorkoutFromPlan` |
+| `set_training_defaults` | C | treinos | self; guardian (dependente, com ou sem conta). Outro adulto e o dependente com conta só leem (RN-SAU-TREINO-019) | sim | nenhuma | — | RF-SAU-TREINO-019 | `CMD-SetTrainingDefaults` |
 | `set_workout_plan` | C | treinos | self; outro adulto da família (RN-SAU-TREINO-002, sem delegação); guardian (dependente); dependent com conta (o próprio) | sim | nenhuma | — | RF-SAU-TREINO-006, RF-SAU-TREINO-010 | `CMD-SetWorkoutPlan` |
 | `update_workout` | C | treinos | self; outro adulto da família (RN-SAU-TREINO-002, sem delegação); guardian (dependente); dependent com conta (o próprio) | — | nenhuma | — | RF-SAU-TREINO-004, RF-SAU-TREINO-008, RF-SAU-TREINO-011, RF-SAU-TREINO-012, RF-SAU-TREINO-013, RF-SAU-TREINO-014, RF-SAU-TREINO-015, RF-SAU-EXECUCAO-008 | `CMD-UpdateWorkout` |
 <!-- /gerado:ferramentas:health -->
@@ -188,7 +190,7 @@ Toda ferramenta com alvo usa, por padrão, o próprio usuário; adultos leem e a
 
 ## Catálogo — 08 Tarefas e calendário
 
-**Proposto em 2026-12-24**, escrito à mão até existirem os schemas em `codigo/contratos/planner`; depois passa a ser gerado como os outros. Nada daqui entra no assistente antes da aprovação do módulo 08.
+**Proposto em 2026-12-24**, com os schemas em [`codigo/contratos/planner`](../../../../codigo/contratos/planner/README.md). A tabela segue escrita à mão porque uma ferramenta daqui pode cobrir mais de um contrato (`complete_task` marca e desmarca), e o gerador ainda liga cada ferramenta a um só. Nada daqui entra no assistente antes do serviço.
 
 | Ferramenta | Tipo | Capacidade | Quem pode usar | Confirmação | Requisitos | Contrato |
 |---|---|---|---|---|---|---|

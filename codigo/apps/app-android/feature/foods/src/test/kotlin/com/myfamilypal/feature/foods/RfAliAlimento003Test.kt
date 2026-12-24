@@ -2,8 +2,10 @@ package com.myfamilypal.feature.foods
 
 import androidx.compose.ui.test.assertCountEquals
 
+import com.myfamilypal.feature.foods.adapters.inbound.FoodsFormat
 import com.myfamilypal.feature.foods.fake.FakePersona
 import kotlin.test.Test
+import kotlin.test.assertEquals
 
 class RfAliAlimento003Test : FoodsScreenTest() {
     @Test
@@ -20,6 +22,13 @@ class RfAliAlimento003Test : FoodsScreenTest() {
     }
 
     @Test
+    fun `(RF-ALI-ALIMENTO-003) C01 Detalhes - os 100 g de um item do catálogo base aparecem uma vez só (DIV-1161)`() {
+        s.detail("alimento-arroz-branco-cozido")
+        s.click("100 g")
+        s.absent("1 100 g", substring = true)
+    }
+
+    @Test
     fun `(RF-ALI-ALIMENTO-003) C02 Dependente com conta vinculada`() {
         val screens = FoodsScreens(compose, FoodsWorld(FakePersona.Dependent))
         screens.detail("alimento-pao-de-queijo-da-vo")
@@ -28,5 +37,10 @@ class RfAliAlimento003Test : FoodsScreenTest() {
         compose.onAllNodes(androidx.compose.ui.test.hasContentDescription("Mais ações")).assertCountEquals(0)
         screens.detail("alimento-arroz-branco-cozido")
         screens.absent("Adicionar ao catálogo da família")
+    }
+
+    @Test
+    fun `(RF-ALI-ALIMENTO-003) C01 Detalhes - o meio arredonda para cima, como na web (DIV-1166)`() {
+        assertEquals(listOf("103", "0,7"), listOf(FoodsFormat.num(102.5, 0), FoodsFormat.num(0.65)))
     }
 }

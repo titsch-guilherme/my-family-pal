@@ -170,6 +170,13 @@ describe.each(['dev', 'prod'] as const)('environment app %s', (env) => {
     expect(policy.ContentFiltersTierConfig).toEqual({ TierName: 'STANDARD' });
   });
 
+  it.runIf(env === 'dev')('svc-agente: a proposal saved only in part reaches the alarms (ADR-0054 §5)', () => {
+    const stack = services.find((s) => s.name === 'mfp-dev-svc-agente')!;
+    const [, filter] = ofType(stack, 'AWS::Logs::MetricFilter')[0]!;
+    expect(filter.Properties).toMatchObject({ FilterPattern: '{ $.event = "proposal.not_undone" }', MetricTransformations: [{ MetricName: 'ProposalNotUndone', MetricValue: '1' }] });
+    expect(ofType(stack, 'AWS::CloudWatch::Alarm').map(([, r]) => r.Properties)).toContainEqual(expect.objectContaining({ MetricName: 'ProposalNotUndone', Threshold: 0, AlarmActions: [expect.anything()] }));
+  });
+
   it.runIf(env === 'dev')('svc-agente: a deleted account, and no other event, reaches the erasure of the history', () => {
     const stack = services.find((s) => s.name === 'mfp-dev-svc-agente')!;
     const [[, rule], ...others] = ofType(stack, 'AWS::Events::Rule') as [[string, Resource]];

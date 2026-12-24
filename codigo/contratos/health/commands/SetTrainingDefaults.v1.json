@@ -1,0 +1,73 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://my-family-pal.com/contracts/health/commands/SetTrainingDefaults.v1.json",
+  "title": "SetTrainingDefaults",
+  "description": "Define os padrões de série do membro (RN-SAU-TREINO-019): séries, repetições, duração por série e descanso com que um exercício novo entra num treino dele. Os quatro valores são salvos juntos e não mudam os exercícios que já estão nos treinos.",
+  "x-contract": {
+    "id": "CMD-SetTrainingDefaults",
+    "status": "proposed",
+    "service": "health",
+    "route": "POST /api/health/v1/commands/SetTrainingDefaults",
+    "authorization": "self; guardian (dependente, com ou sem conta). Outro adulto e o dependente com conta só leem (RN-SAU-TREINO-019)",
+    "events": [
+      "EVT-TrainingDefaultsSet"
+    ],
+    "requirements": [
+      "RF-SAU-TREINO-019"
+    ]
+  },
+  "x-assistant": {
+    "exposed": true,
+    "tool": "set_training_defaults",
+    "confirmation": "none",
+    "description": "Muda os padrões de séries, repetições, tempo e descanso do membro-alvo. Envia os quatro valores: leia antes com get_training_defaults e repita os que não mudam."
+  },
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "familyId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "description": "Identificador opaco (ULID)."
+    },
+    "memberId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "description": "Membro-alvo (ULID)."
+    },
+    "sets": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 20,
+      "description": "Séries de um exercício novo."
+    },
+    "reps": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 200,
+      "description": "Repetições por série."
+    },
+    "durationSeconds": {
+      "type": "integer",
+      "minimum": 5,
+      "maximum": 7200,
+      "description": "Duração por série nos exercícios por tempo, em segundos."
+    },
+    "restSeconds": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 600,
+      "description": "Descanso entre séries, em segundos."
+    }
+  },
+  "required": [
+    "familyId",
+    "memberId",
+    "sets",
+    "reps",
+    "durationSeconds",
+    "restSeconds"
+  ]
+}

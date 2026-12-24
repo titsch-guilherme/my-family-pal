@@ -46,7 +46,7 @@ describe('management API of the backoffice', () => {
     const routes = Object.values(api.findResources('AWS::ApiGatewayV2::Route')).map((r) => r['Properties']);
     expect(routes.map((r) => r.RouteKey).sort()).toEqual(['GET /api/backoffice/v1/queries/{name}', 'POST /api/backoffice/v1/commands/{name}']);
     expect(routes.every((r) => r.AuthorizationType === 'JWT')).toBe(true);
-    api.hasResourceProperties('AWS::ApiGatewayV2::Api', { Name: 'mfp-dev-backoffice-api', CorsConfiguration: Match.objectLike({ AllowOrigins: ['http://localhost:3200'] }) });
+    api.hasResourceProperties('AWS::ApiGatewayV2::Api', { Name: 'mfp-dev-backoffice-api', CorsConfiguration: Match.objectLike({ AllowOrigins: ['https://admin.dev.my-family-pal.com', 'http://localhost:3200'] }) });
   });
 
   it('lets only the commands change the pool', () => {

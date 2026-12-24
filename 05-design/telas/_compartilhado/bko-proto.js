@@ -17,7 +17,7 @@
   // Papéis (BKO-P-18, decidido em 2026-12-13): o que cada um vê na navegação
   var VE = {
     admin: ['busca', 'catalogo', 'lotes', 'uso', 'trilha', 'operadores'],
-    suporte: ['busca', 'uso', 'trilha'],
+    suporte: ['busca', 'catalogo', 'uso', 'trilha'],
     curador: ['catalogo', 'lotes', 'trilha'],
     leitura: ['busca', 'catalogo', 'uso', 'trilha']
   };

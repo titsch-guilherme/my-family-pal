@@ -59,6 +59,7 @@ describe('foods of the family, with the real services', () => {
       link: { destination: 'nutrition.food', entityId: (await foodOf(world, 'Iogurte'))?.foodId },
     });
     expect((await ask(world, 'create_food', BREAD)).meta).toContain('Alérgenos não informados');
+    expect((await ask(world, 'create_food', { ...BREAD, notForDiets: ['vegan'] })).meta).toContain('Serve para as dietas: Vegetariana, Pescetariana');
     expect(await refused(world, 'create_food', { ...label, basis: { kind: 'perServing' } })).toContain('serving of the label');
     expect(await refused(world, 'create_food', { ...label, allergens: ['leite'] })).toContain('allowed values');
   });

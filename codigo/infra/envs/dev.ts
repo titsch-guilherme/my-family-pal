@@ -4,6 +4,8 @@ const origin = 'https://dev.my-family-pal.com';
 // Stopgap origin on Amplify Hosting (`mfp-dev-preview`) while CloudFront is blocked; drop it with that stack.
 const preview = 'https://main.d3gddjzca9fp6i.amplifyapp.com';
 
+const backoffice = 'https://admin.dev.my-family-pal.com';
+
 export const dev: EnvConfig = {
   name: 'dev',
   account: process.env.MFP_AWS_ACCOUNT_DEV ?? process.env.CDK_DEFAULT_ACCOUNT ?? '',
@@ -32,12 +34,12 @@ export const dev: EnvConfig = {
       ios: ['com.myfamilypal.app.dev:/signout'],
     },
   },
-  // Dev only until the acceptance test of ADR-0060 §8 (passkey as MFA, authenticator as backup) passes. The web-admin-app has
-  // no address in dev yet: only the local one.
+  // Dev only until the backoffice is released to prod.
   backoffice: {
+    origin: backoffice,
     cognitoPrefix: 'mfp-dev-backoffice',
-    callbacks: ['http://localhost:3200/auth/callback'],
-    logouts: ['http://localhost:3200/'],
+    callbacks: [`${backoffice}/auth/callback`, 'http://localhost:3200/auth/callback'],
+    logouts: [`${backoffice}/`, 'http://localhost:3200/'],
     firstAdminEmail: process.env.MFP_BACKOFFICE_ADMIN_EMAIL_DEV ?? '',
   },
   api: { corsOrigins: [origin, preview, 'http://localhost:4000'] },
