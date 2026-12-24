@@ -17,10 +17,28 @@ struct FamilyListView: View {
     }
 
     /// "Adicionar membro" for the admin; "Adicionar dependente" for the member (Familia `membro`, DIV-015).
-    private var addLabel: some View {
+    private func addLabel(_ viewer: Viewer) -> some View {
         HStack(spacing: MfpSpace.s2) {
             StrokeGlyph(MfpGlyph.add, lineWidth: 2.2).frame(width: 20, height: 20).accessibilityHidden(true)
-            Text(model.state.value?.viewer.isAdmin == false ? T.familyAddDependent : T.familyAdd)
+            Text(viewer.isAdmin ? T.familyAdd : T.familyAddDependent)
+        }
+    }
+
+    @ViewBuilder private func addDock(_ viewer: Viewer) -> some View {
+        if viewer.isGuardian {
+            MfpActionDock {
+                if model.isOnline {
+                    NavigationLink(value: Route.familyAdd) { addLabel(viewer) }
+                        .buttonStyle(.mfp(.primary, large: true))
+                } else {
+                    // RF-APP-DADOS-004 C01: unavailable offline; tapping explains.
+                    Button { model.requireOnline() } label: { addLabel(viewer) }
+                        .buttonStyle(.mfp(.primary, large: true))
+                        .mfpUnavailable(true)
+                        .accessibilityAddTraits(.isButton)
+                        .accessibilityValue(T.dataOfflineAction)
+                }
+            }
         }
     }
 
@@ -29,12 +47,12 @@ struct FamilyListView: View {
             switch model.state {
             case .loading:
                 // RF-IDF-SOBRE-001 C04: "Sobre o app" stays available while the family loads or fails.
-                VStack(spacing: MfpSpace.s4) {
+                MfpScreen(maxWidth: 560, spacing: MfpSpace.s3) {
                     // First load with nothing stored: the skeleton of the list after 300 ms (RN-APP-DADOS-007).
                     MfpFirstLoad { MfpSkeletonList(label: T.familyLoading) }
-                        .padding(.horizontal, MfpSpace.s4)
-                        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
-                    aboutLink.padding(.horizontal, MfpSpace.s4).padding(.bottom, MfpSpace.s4)
+                    aboutLink.padding(.top, MfpSpace.s3)
+                } dock: {
+                    if let header = model.header { addDock(header.viewer) }
                 }
             case .failed(let error):
                 VStack(spacing: MfpSpace.s4) {
@@ -67,21 +85,7 @@ struct FamilyListView: View {
                     }
                     aboutLink.padding(.top, MfpSpace.s3)
                 } dock: {
-                    if data.viewer.isGuardian {
-                        MfpActionDock {
-                            if model.isOnline {
-                                NavigationLink(value: Route.familyAdd) { addLabel }
-                                    .buttonStyle(.mfp(.primary, large: true))
-                            } else {
-                                // RF-APP-DADOS-004 C01: unavailable offline; tapping explains.
-                                Button { model.requireOnline() } label: { addLabel }
-                                    .buttonStyle(.mfp(.primary, large: true))
-                                    .mfpUnavailable(true)
-                                    .accessibilityAddTraits(.isButton)
-                                    .accessibilityValue(T.dataOfflineAction)
-                            }
-                        }
-                    }
+                    addDock(data.viewer)
                 }
                 .refreshable { await model.userRefresh() }
                 .nameDialog(T.familyRenameTitle, isPresented: $renaming, initial: data.family.name, help: T.familyRenameHelp) { name in
@@ -93,8 +97,8 @@ struct FamilyListView: View {
         // Below the TopBar, as in the prototype.
         .dataStatus(model, hasData: model.state.value != nil)
         // Large TopBar of the root screen: the family name as overline and "Renomear" (pencil) for admins.
-        .mfpTopBar(T.familyTitle, overline: model.state.value?.family.name, large: true, back: false) {
-            if model.state.value?.viewer.isAdmin == true {
+        .mfpTopBar(T.familyTitle, overline: model.header?.family.name, large: true, back: false) {
+            if model.header?.viewer.isAdmin == true {
                 MfpIconButton(T.familyRename, glyph: MfpGlyph.edit) { if model.requireOnline() { renaming = true } }
                     .mfpUnavailable(!model.isOnline)
             }
