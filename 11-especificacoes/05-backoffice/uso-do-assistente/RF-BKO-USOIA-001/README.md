@@ -17,7 +17,7 @@ Requisito: [RF-BKO-USOIA-001](../../../../01-requisitos-funcionais/05-backoffice
 
 | Componente | Spec | Status | Prontidão |
 |---|---|---|---|
-| `web-admin-app` | [web-admin-app.md](web-admin-app.md) | em implementação | pronta |
+| `web-admin-app` | [web-admin-app.md](web-admin-app.md) | a atualizar | pronta |
 
 ## Contratos (costura entre componentes)
 

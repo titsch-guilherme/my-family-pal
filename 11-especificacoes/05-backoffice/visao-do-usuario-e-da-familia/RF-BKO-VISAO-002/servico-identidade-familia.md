@@ -7,7 +7,7 @@ rf: RF-BKO-VISAO-002
 componente: servico-identidade-familia
 deriva_de: [01-requisitos-funcionais/05-backoffice/capacidades/visao-do-usuario-e-da-familia/historias-de-usuario, 10-revisoes-de-requisitos/05-backoffice]
 afeta: [servico-identidade-familia]
-base: 9a8757b31d5a8a38
+base: cf8fa09325752c08
 atualizado: 2026-12-24
 ---
 
@@ -85,7 +85,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Cenário | `Papel sem acesso` | `a4e7e57f972371a8` |
 | RN | `RN-BKO-VISAO-002` | `c961b19fc4887b60` |
 | RN | `RN-BKO-VISAO-003` | `daf4271f44dde39e` |
-| Contrato | `codigo/contratos/family/admin/queries/AdminGetUser.v1.json` | `a5cd850342220e5f` |
+| Contrato | `codigo/contratos/family/admin/queries/AdminGetUser.v1.json` | `da78677dcc2e77ba` |
 <!-- gerado:fim -->
 
 ## Notas de implementação
@@ -101,4 +101,6 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-23 | criada | gerada a partir do RF aprovado |
 | 2026-12-24 | status a fazer → em implementação | Implementar busca e fichas do backoffice |
 | 2026-12-24 | base alterada; status em implementação → a atualizar | Contrato `codigo/contratos/family/admin/queries/AdminGetUser.v1.json` (23a22c71→a5cd8503) |
+| 2026-12-24 | status a atualizar → em implementação | Implementar busca e fichas do backoffice |
+| 2026-12-24 | base alterada; status em implementação → a atualizar | Contrato `codigo/contratos/family/admin/queries/AdminGetUser.v1.json` (a5cd8503→da78677d) |
 | 2026-12-24 | status a atualizar → em implementação | Implementar busca e fichas do backoffice |
