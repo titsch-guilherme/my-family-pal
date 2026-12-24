@@ -1,6 +1,6 @@
 ---
 id: ESP-RF-BKO-VISAO-005-servico-alimentacao
-status: a atualizar   # a fazer | em implementação | implementada | a atualizar | obsoleta
+status: em implementação   # a fazer | em implementação | implementada | a atualizar | obsoleta
 prontidao: pronta   # gerado
 responsavel: Implementar busca e fichas do backoffice
 rf: RF-BKO-VISAO-005
@@ -102,3 +102,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-23 | base alterada | Cenário `Papel Leitura` (e9fd9284→ccc8f77e); Cenário `Revelar` (3b067c8c→18f7c1fd) |
 | 2026-12-24 | status a fazer → em implementação | Implementar busca e fichas do backoffice |
 | 2026-12-24 | base alterada; status em implementação → a atualizar | Contrato `codigo/contratos/family/admin/commands/AdminRevealSensitiveData.v1.json` (33ad5b57→b37f1366) |
+| 2026-12-24 | status a atualizar → em implementação | Implementar busca e fichas do backoffice |
