@@ -32,6 +32,8 @@ struct RootView: View {
                 shell
             }
         }
+        // The snackbar centers itself in the whole window, not in the pane beside the rail (DEC-751).
+        .mfpWindowSpace()
         .task { await dependencies.launch() }
         // Units of the account, else of the app language, for the screens of every feature (RN-IDF-MEMBRO-018).
         .onChange(of: router.preferences.preferences.units?.value ?? nil, initial: true) { _, units in

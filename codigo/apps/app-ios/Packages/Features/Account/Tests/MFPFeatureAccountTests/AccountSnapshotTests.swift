@@ -72,7 +72,7 @@ enum Captura {
                 let raiz = NavigationStack { tela() }
                     .tint(MfpColor.actionPrimaryBg)
                     .environment(\.locale, Locale(identifier: "pt_BR"))
-                let vc = UIHostingController(rootView: raiz)
+                let vc = UIHostingController(rootView: raiz.mfpWindowSpace())
                 let config = ViewImageConfig(safeArea: tamanho.safeArea, size: tamanho.tela, traits: traits)
                 let imagem = await withCheckedContinuation { (c: CheckedContinuation<UIImage, Never>) in
                     Snapshotting<UIViewController, UIImage>.image(on: config, traits: traits).snapshot(vc).run { c.resume(returning: $0) }

@@ -725,7 +725,7 @@ enum Captura {
                     .tint(MfpColor.actionPrimaryBg)
                     .environment(\.locale, Locale(identifier: "pt_BR"))
                     .environment(\.mfpDialogHost, host)
-                let vc = UIHostingController(rootView: raiz)
+                let vc = UIHostingController(rootView: raiz.mfpWindowSpace())
                 let config = ViewImageConfig(safeArea: tamanho.safeArea, size: tamanho.tela, traits: traits)
                 // A primeira renderização de cada teste pega a tela no meio da entrada (snackbar, folha): renderiza uma
                 // vez para aquecer e grava a segunda.

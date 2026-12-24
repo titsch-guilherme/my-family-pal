@@ -84,6 +84,8 @@ struct FoodsPage<Content: View, Dock: View>: View {
             }
         }
         .background(MfpColor.bgApp)
+        // The food prototypes keep the snackbar 84 above the window's bottom edge, also beside the rail (DEC-751).
+        .environment(\.mfpSnackbarBottom, 84)
     }
 }
 
