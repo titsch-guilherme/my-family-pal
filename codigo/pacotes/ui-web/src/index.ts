@@ -259,3 +259,4 @@ export {
   type WidgetLook,
   type WidgetMemberRingProps,
 } from './widget.tsx';
+export { TaskItem, type TaskItemProps, type TaskItemState } from './planner.tsx';
