@@ -7,8 +7,11 @@
 //   RF-SAU-TREINO-010   · C02 Exemplos de estrutura; C03 ciclo de <tamanho> dias (the outline, with 5 and 10 days; the
 //                         8 days of "A B C folga A B C folga" are in journey 10)
 //   RF-SAU-EXECUCAO-001 · C02 Iniciar outro treino
-//   RF-SAU-TREINO-007   · C02 Sessão com ajustes; C04 Registro rápido sem a execução; C05 Registro rápido de um dia
+//   RF-SAU-TREINO-007   · C01 Registrar sessão; C02 Sessão com ajustes; C04 Registro rápido sem a execução; C05 Registro rápido de um dia
 //                         anterior
+//   RF-SAU-TREINO-003   · C06 Entra no plano por padrão; C08 Treino livre
+//   RF-SAU-TREINO-017   · C01 Tirar do plano por estrutura
+//   RF-SAU-TREINO-018   · C01 Tela de planos de treino; C02 Arquivar o plano ativo; C03 Escolher um plano guardado próprio
 import { expect, openSignIn, signInWithPassword, test, tick } from '../../support/journey.mjs';
 
 const nav = (page) => page.getByRole('navigation', { name: 'Navegação principal' });
@@ -19,8 +22,11 @@ const workouts = (page) => page.getByRole('list', { name: 'Treinos' }).getByRole
 const days = (page) => page.getByRole('list', { name: 'Dias do plano de treino' }).getByRole('listitem');
 const dayExercises = (page) => page.getByRole('list', { name: 'Exercícios do dia' }).getByRole('listitem');
 const plan = (page) => page.getByRole('region', { name: 'Plano de treino ativo' });
+/** Treinos livres: the workouts out of the active plan. */
+const free = (page) => page.getByRole('list', { name: 'Treinos livres' }).getByRole('link');
 const title = (page, name) => page.getByRole('heading', { name, level: 1 });
 const SETTLED = { timeout: 20_000 };
+const CYCLE = ['Treino A', 'Treino B', 'Treino C', 'Folga', 'Treino A', 'Treino B', 'Treino C', 'Folga'];
 const WORKOUTS = [['Treino A', 'Agachamento livre'], ['Treino B', 'Supino reto com barra'], ['Treino C', 'Remada curvada com barra'], ['Treino D', 'Pullover com halter'], ['Treino E', 'Levantamento terra']];
 
 /** The name of each position of the cycle, in order: the workout, or "Folga". */
@@ -58,8 +64,27 @@ const openLog = async (page, index, workout) => {
   return page.getByRole('dialog', { name: 'Registrar treino feito' });
 };
 
-test('[RF-SAU-TREINO-010][RF-SAU-EXECUCAO-001][RF-SAU-TREINO-007] 11 ciclos e sessão fora de ordem', async ({ page, env, accounts }) => {
-  test.setTimeout(480_000);
+/** Takes the workout at a position of the cycle out of the plan. */
+const takeOut = async (page, index, workout) => {
+  await days(page).nth(index).getByRole('link').click();
+  await expect(page.getByRole('region', { name: 'Detalhe do dia' }).getByRole('heading', { name: workout })).toBeVisible();
+  await page.getByRole('button', { name: 'Ações do treino' }).click();
+  await dialog(page).getByRole('button', { name: /^Tirar do plano/ }).click();
+  const ask = page.getByRole('dialog', { name: `Tirar “${workout}” do plano?` }).or(page.getByRole('alertdialog', { name: `Tirar “${workout}” do plano?` }));
+  await ask.getByRole('button', { name: 'Tirar do plano' }).click();
+  await expect(page.getByText(`${workout} saiu do plano e está em Treinos livres.`)).toBeVisible();
+  await nav(page).getByRole('link', { name: 'Saúde', exact: true }).click();
+};
+
+/** Opens "Planos de treino" from the actions of the active plan. */
+const openPlans = async (page) => {
+  await page.getByRole('button', { name: 'Ações do plano de treino' }).click();
+  await dialog(page).getByRole('link', { name: /^Planos de treino/ }).click();
+  await expect(title(page, 'Planos de treino')).toBeVisible();
+};
+
+test('[RF-SAU-TREINO-010][RF-SAU-EXECUCAO-001][RF-SAU-TREINO-007][RF-SAU-TREINO-003][RF-SAU-TREINO-017][RF-SAU-TREINO-018] 11 ciclos e sessão fora de ordem', async ({ page, env, accounts }) => {
+  test.setTimeout(600_000);
   page.setDefaultTimeout(30_000);
   const account = await accounts.create('Duda Teste');
 
@@ -146,6 +171,8 @@ test('[RF-SAU-TREINO-010][RF-SAU-EXECUCAO-001][RF-SAU-TREINO-007] 11 ciclos e se
   await test.step('"Registrar como feito" no Dia 4: sem execução, o dia conta como feito hoje e o próximo pula a folga (TREINO-007 C04)', async () => {
     await nav(page).getByRole('link', { name: 'Saúde', exact: true }).click();
     await expect(plan(page)).toContainText('próximo: Dia 4, Treino D', SETTLED);
+    // The session of the Treino C counts on its day (TREINO-007 C01).
+    await expect(days(page).nth(2)).toContainText('hoje', SETTLED);
     const log = await openLog(page, 3, 'Treino D');
     await expect(log.getByText('Treino D · sem as séries. O Dia 4 conta como feito, e o próximo passa a ser o Dia 6.')).toBeVisible();
     await expect(log.getByRole('button', { name: /^Data/ })).toContainText('Hoje');
@@ -171,5 +198,58 @@ test('[RF-SAU-TREINO-010][RF-SAU-EXECUCAO-001][RF-SAU-TREINO-007] 11 ciclos e se
     await nav(page).getByRole('link', { name: 'Saúde', exact: true }).click();
     await expect(plan(page)).toContainText('próximo: Dia 7, Treino B', SETTLED);
     await expect(days(page).nth(5)).toContainText('ontem', SETTLED);
+  });
+
+  await test.step('um treino novo marcado "Treino livre" fica fora do plano, em Treinos livres (TREINO-003 C08)', async () => {
+    await page.getByRole('button', { name: 'Adicionar treino' }).click();
+    await tick(dialog(page).getByRole('checkbox', { name: /^Treino livre/ }));
+    await dialog(page).getByRole('button', { name: 'Escolher exercícios' }).click();
+    await buildWorkout(page, 'Treino F', 'Prancha');
+    await expect(page.getByRole('region', { name: 'Detalhe do dia' }).getByRole('heading', { name: 'Treino F' })).toBeVisible(SETTLED);
+    await expect(days(page)).toHaveCount(10, SETTLED);
+    await openPlans(page);
+    await expect(free(page).filter({ hasText: 'Treino F' })).toBeVisible(SETTLED);
+  });
+
+  await test.step('tirar o Treino D do plano: o ciclo encolhe, os dias seguintes mudam de número e ele fica em Treinos livres (TREINO-017 C01, TREINO-018 C01)', async () => {
+    await nav(page).getByRole('link', { name: 'Treinos', exact: true }).click();
+    await takeOut(page, 3, 'Treino D');
+    await expect(plan(page)).toContainText('Ciclo de 9 dias · 7 treinos, 2 folgas', SETTLED);
+    expect(await cycle(page)).toEqual(['Treino A', 'Treino B', 'Treino C', 'Folga', 'Treino A', 'Treino B', 'Treino C', 'Treino D', 'Folga']);
+    await takeOut(page, 7, 'Treino D');
+    await expect(plan(page)).toContainText('Ciclo de 8 dias · 6 treinos, 2 folgas · próximo: Dia 6, Treino B', SETTLED);
+    expect(await cycle(page)).toEqual(CYCLE);
+    await openPlans(page);
+    const active = page.getByRole('region', { name: 'Plano de treino ativo' });
+    await expect(active).toContainText('Cinco treinos');
+    await expect(active).toContainText('Ciclo de 8 dias · 6 treinos, 2 folgas');
+    // With what was done of it.
+    await expect(free(page).filter({ hasText: 'Treino D' })).toContainText('hoje', SETTLED);
+  });
+
+  await test.step('arquivar o plano ativo: ele vai para os guardados e os treinos ficam livres (TREINO-018 C02)', async () => {
+    await page.getByRole('region', { name: 'Plano de treino ativo' }).getByRole('button', { name: 'Arquivar' }).click();
+    await page.getByRole('dialog', { name: 'Arquivar “Cinco treinos”?' }).getByRole('button', { name: 'Arquivar' }).click();
+    await expect(page.getByText('Cinco treinos foi guardado. Os treinos dele estão em Treinos livres.')).toBeVisible();
+    await expect(page.getByText('Sem plano de treino', { exact: true })).toBeVisible(SETTLED);
+    await expect(page.getByRole('button', { name: 'Criar plano de treino' })).toBeVisible();
+    for (const name of ['Treino A', 'Treino B', 'Treino C', 'Treino D', 'Treino F']) await expect(free(page).filter({ hasText: name })).toBeVisible();
+  });
+
+  await test.step('com outro plano ativo, voltar ao guardado: os mesmos dias, e o outro vai para os guardados (TREINO-018 C03)', async () => {
+    await page.getByRole('button', { name: 'Criar plano de treino' }).click();
+    await dialog(page).getByRole('textbox', { name: 'Nome' }).fill('Outro plano');
+    await dialog(page).getByRole('button', { name: 'Salvar' }).click();
+    await expect(plan(page)).toContainText('Outro plano', SETTLED);
+    await openPlans(page);
+    const saved = page.getByRole('list', { name: 'Planos guardados da família' }).getByRole('button');
+    await expect(saved.filter({ hasText: 'Cinco treinos' })).toContainText('Você · Por estrutura · Ciclo de 8 dias · 6 treinos, 2 folgas');
+    await saved.filter({ hasText: 'Cinco treinos' }).click();
+    await dialog(page).getByRole('button', { name: 'Usar este plano de treino' }).click();
+    await expect(plan(page)).toContainText('Cinco treinos', SETTLED);
+    await expect.poll(() => cycle(page), SETTLED).toEqual(CYCLE);
+    await openPlans(page);
+    await expect(saved.filter({ hasText: 'Outro plano' })).toBeVisible(SETTLED);
+    await expect(saved.filter({ hasText: 'Cinco treinos' })).toHaveCount(0);
   });
 });

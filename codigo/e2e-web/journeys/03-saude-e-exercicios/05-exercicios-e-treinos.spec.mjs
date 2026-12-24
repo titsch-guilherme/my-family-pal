@@ -4,13 +4,14 @@
 //
 // Covers (requirement · case), as the coverage matrix of the module records:
 //   RF-SAU-EXERCICIO-001 · C01 Buscar por nome; C02 Filtrar por grupo muscular e equipamento; C03 Busca no idioma do
-//                          app; C04 Nada encontrado; C05 Escolher vários para o treino
+//                          app; C04 Nada encontrado; C05 Escolher vários para o treino; C07 Filtros recolhidos
 //   RF-SAU-EXERCICIO-002 · C01 Detalhe de um exercício base
-//   RF-SAU-EXERCICIO-003 · C01 Criar; C02 Campos mínimos; C03 Sem grupo muscular
+//   RF-SAU-EXERCICIO-003 · C01 Criar; C02 Campos mínimos; C03 Sem grupo muscular; C04 Atalho na busca
 //   RF-SAU-EXERCICIO-004 · C02 Excluir em uso; C03 Exercício base não é editável
 //   RF-SAU-TREINO-001 · C01 Lista; C02 Sem treinos
 //   RF-SAU-TREINO-002 · C01 Detalhe
-//   RF-SAU-TREINO-003 · C01 Treino válido; C02 Exercício por duração; C03 Treino sem exercícios
+//   RF-SAU-TREINO-003 · C01 Treino válido; C02 Exercício por duração; C03 Treino sem exercícios; C05 Nome antes
+//                          dos exercícios
 //   RF-SAU-TREINO-004 · C01 Atualizar carga
 //   RF-SAU-TREINO-005 · C01 Exclusão
 //   RF-SAU-TREINO-008 · C01 Responsável
@@ -19,9 +20,10 @@
 //   RF-SAU-TREINO-013 · C01 Criar superset; C02 Desfazer superset
 //   RF-SAU-TREINO-014 · C01 Sugestões de troca; C02 Troca mantém as séries
 //   RF-SAU-TREINO-015 · C01 Descanso padrão; C02 Duração estimada
+//   RF-SAU-TREINO-010 · C09 Criar plano de treino
 //   RF-SAU-TREINO-016 · C02 Copiar para um dependente; C03 Cópia independente
-// The journey also builds a plan by structure with the workout and a rest day; the cases of the plan
-// (RF-SAU-TREINO-006 and -010) are not claimed: they are written for arrangements this journey does not build yet.
+// The journey also builds a plan by structure with the workout and a rest day; the other cases of the plan
+// (RF-SAU-TREINO-006 and -010) are not claimed here: journeys 10 and 11 cover them.
 import { expect, openSignIn, signInWithPassword, skipModuleTour, test, tick } from '../../support/journey.mjs';
 
 const nav = (page) => page.getByRole('navigation', { name: 'Navegação principal' });
@@ -39,7 +41,7 @@ const dayOrder = (page) =>
     .evaluateAll((buttons) => buttons.map((b) => b.getAttribute('aria-label').replace('Ações de ', '')));
 const OWN = 'Subida no caixote';
 
-test('[RF-SAU-EXERCICIO-001][RF-SAU-EXERCICIO-002][RF-SAU-EXERCICIO-003][RF-SAU-EXERCICIO-004][RF-SAU-TREINO-001][RF-SAU-TREINO-002][RF-SAU-TREINO-003][RF-SAU-TREINO-004][RF-SAU-TREINO-005][RF-SAU-TREINO-008][RF-SAU-TREINO-011][RF-SAU-TREINO-012][RF-SAU-TREINO-013][RF-SAU-TREINO-014][RF-SAU-TREINO-015][RF-SAU-TREINO-016] 05 exercícios e treinos', async ({ page, browser, accounts, env }) => {
+test('[RF-SAU-EXERCICIO-001][RF-SAU-EXERCICIO-002][RF-SAU-EXERCICIO-003][RF-SAU-EXERCICIO-004][RF-SAU-TREINO-001][RF-SAU-TREINO-002][RF-SAU-TREINO-003][RF-SAU-TREINO-004][RF-SAU-TREINO-005][RF-SAU-TREINO-008][RF-SAU-TREINO-010][RF-SAU-TREINO-011][RF-SAU-TREINO-012][RF-SAU-TREINO-013][RF-SAU-TREINO-014][RF-SAU-TREINO-015][RF-SAU-TREINO-016] 05 exercícios e treinos', async ({ page, browser, accounts, env }) => {
   test.setTimeout(420_000);
   page.setDefaultTimeout(30_000);
   const admin = await accounts.create('Ana Teste');
@@ -308,7 +310,12 @@ test('[RF-SAU-EXERCICIO-001][RF-SAU-EXERCICIO-002][RF-SAU-EXERCICIO-003][RF-SAU-
 
   await test.step('plano por estrutura com o treino e uma folga: o treino é o próximo', async () => {
     await page.getByRole('button', { name: 'Criar plano de treino' }).click();
+    // Each model has a line that explains it, and the line follows the choice (TREINO-010 C09).
     await expect(dialog(page).getByRole('radio', { name: /Por estrutura/ })).toBeChecked();
+    await expect(dialog(page).getByText('Treinos e folgas numa sequência que você segue no seu ritmo, sem dia fixo.')).toBeVisible();
+    await dialog(page).getByText('Por dia da semana', { exact: true }).click();
+    await expect(dialog(page).getByText('Cada treino num dia fixo da semana, com horário se quiser.')).toBeVisible();
+    await dialog(page).getByText('Por estrutura', { exact: true }).click();
     await dialog(page).getByRole('textbox', { name: 'Nome' }).fill('Plano de teste');
     await dialog(page).getByRole('button', { name: 'Salvar' }).click();
     const plan = page.getByRole('region', { name: 'Plano de treino ativo' });

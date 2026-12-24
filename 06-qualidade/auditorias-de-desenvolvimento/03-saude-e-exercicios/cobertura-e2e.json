@@ -1330,7 +1330,8 @@
       "cenario": "C07",
       "titulo": "Filtros recolhidos (pedido de 2026-12-15, EXR-01)",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "05-exercicios-e-treinos"
     },
     {
       "rf": "RF-SAU-EXERCICIO-002",
@@ -1463,7 +1464,8 @@
       "cenario": "C04",
       "titulo": "Atalho na busca (pedido de 2026-12-15, EXR-02)",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "05-exercicios-e-treinos"
     },
     {
       "rf": "RF-SAU-EXERCICIO-004",
@@ -3103,7 +3105,8 @@
       "cenario": "C05",
       "titulo": "Nome antes dos exercícios (pedido de 2026-12-15, TRE-07)",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "05-exercicios-e-treinos"
     },
     {
       "rf": "RF-SAU-TREINO-003",
@@ -3124,7 +3127,8 @@
       "cenario": "C06",
       "titulo": "Entra no plano por padrão (decidido em 2026-12-15, TRE-06)",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "11-ciclos-e-sessao-fora-de-ordem"
     },
     {
       "rf": "RF-SAU-TREINO-003",
@@ -3145,7 +3149,8 @@
       "cenario": "C08",
       "titulo": "Treino livre",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "11-ciclos-e-sessao-fora-de-ordem"
     },
     {
       "rf": "RF-SAU-TREINO-004",
@@ -3276,7 +3281,8 @@
       "cenario": "C01",
       "titulo": "Registrar sessão",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "11-ciclos-e-sessao-fora-de-ordem"
     },
     {
       "rf": "RF-SAU-TREINO-007",
@@ -3340,7 +3346,8 @@
       "cenario": "C04",
       "titulo": "Registro rápido sem a execução (pedido de 2026-12-15, TRE-02)",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "11-ciclos-e-sessao-fora-de-ordem"
     },
     {
       "rf": "RF-SAU-TREINO-007",
@@ -3361,7 +3368,8 @@
       "cenario": "C05",
       "titulo": "Registro rápido de um dia anterior",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "11-ciclos-e-sessao-fora-de-ordem"
     },
     {
       "rf": "RF-SAU-TREINO-008",
@@ -3579,7 +3587,8 @@
       "cenario": "C09",
       "titulo": "Criar plano de treino (pedido de 2026-12-15, TRE-08 e TRE-09)",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "05-exercicios-e-treinos"
     },
     {
       "rf": "RF-SAU-TREINO-011",
@@ -3977,7 +3986,8 @@
       "cenario": "C01",
       "titulo": "Tirar do plano por estrutura",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "11-ciclos-e-sessao-fora-de-ordem"
     },
     {
       "rf": "RF-SAU-TREINO-018",
@@ -3998,7 +4008,8 @@
       "cenario": "C01",
       "titulo": "Tela de planos de treino",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "11-ciclos-e-sessao-fora-de-ordem"
     },
     {
       "rf": "RF-SAU-TREINO-018",
@@ -4019,7 +4030,8 @@
       "cenario": "C02",
       "titulo": "Arquivar o plano ativo",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "11-ciclos-e-sessao-fora-de-ordem"
     },
     {
       "rf": "RF-SAU-TREINO-018",
@@ -4040,7 +4052,8 @@
       "cenario": "C03",
       "titulo": "Escolher um plano guardado próprio",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "11-ciclos-e-sessao-fora-de-ordem"
     },
     {
       "rf": "RF-SAU-TREINO-018",
