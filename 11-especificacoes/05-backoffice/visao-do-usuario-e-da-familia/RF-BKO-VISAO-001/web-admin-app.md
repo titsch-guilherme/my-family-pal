@@ -56,12 +56,7 @@ Implemente contra o **fake** do contrato (`adapters/outbound`) para não depende
 
 **Estrutura por tamanho** (medida no protótipo aprovado, no estado mais comum de cada tamanho; "Protótipo que vale" vem do `design_por_tamanho` do roteiro de captura. Abra o protótipo com `?size=` para ver o desenho):
 
-| Tela | Tamanho | Navegação | Painéis | Grade de cartões | ActionDock | Protótipo que vale |
-|---|---|---|---|---|---|---|
-| Busca | compact | NavigationRail | 1 | — | — | o próprio |
-| Busca | medium | NavigationRail | 1 | — | — | o próprio |
-| Busca | expanded | NavigationRail | 1 | — | — | o próprio |
-| Busca | large | rail expandido (gaveta) | 1 | — | — | o próprio |
+- Busca: sem medição por tamanho (rode `auditoria_dev.py consistencia <modulo>`).
 
 **Componentes do design system** (implemente ou reutilize antes da tela; cada um tem a própria spec):
 

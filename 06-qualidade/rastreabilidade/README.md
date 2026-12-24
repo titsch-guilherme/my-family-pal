@@ -551,7 +551,7 @@ Módulo [`05-backoffice`](../../01-requisitos-funcionais/05-backoffice/README.md
 | RF-BKO-USOIA-007 | Pausar e retomar o assistente de uma pessoa ou de uma família | admin, mcp, agente | `QRY-AdminListAssistantControls`, `CMD-AdminSuspendAssistant`, `CMD-AdminResumeAssistant` | RNF-AGENTE-SEG-017, RNF-AGENTE-SEG-018, RNF-ADMIN-SEG-005 | ADR-0072, ADR-0061 | 4 FichaFamilia, 7 UsoDoAssistente |
 | RF-BKO-USOIA-008 | Exigir confirmação a mais numa ferramenta do assistente | admin, mcp, agente | `QRY-AdminListAssistantControls`, `CMD-AdminSetToolConfirmationOverride`, `CMD-AdminRemoveToolConfirmationOverride` | RNF-AGENTE-SEG-019, RNF-AGENTE-QUAL-005, RNF-ADMIN-SEG-005 | ADR-0072, ADR-0061 | 7 UsoDoAssistente |
 | RF-BKO-AUDIT-001 | Registrar leituras e ações de todos os canais | admin, mcp, id-fam, ali, sau | todas as operações do catálogo administrativo (ex.: `QRY-AdminGetFamily`, `CMD-AdminBlockUser`); `QRY-AdminSearchAuditLog` | RNF-OBS-007, RNF-PRIV-013 | ADR-0010, ADR-0014, ADR-0061 | 8 Trilha |
-| RF-BKO-AUDIT-002 | Consultar a trilha | admin, mcp, id-fam, ali, sau | `QRY-AdminSearchAuditLog`, `CMD-AdminExportAuditLog` | RNF-OBS-007, RNF-PRIV-013 | ADR-0010, ADR-0014, ADR-0061 | 8 Trilha |
+| RF-BKO-AUDIT-002 | Consultar a trilha | admin, bko | `QRY-AdminSearchAuditLog`, `CMD-AdminExportAuditLog` | RNF-OBS-007, RNF-PRIV-013 | ADR-0010, ADR-0014, ADR-0061 | 8 Trilha |
 | RF-BKO-AUDIT-003 | Trilha imutável e com retenção definida | admin, mcp, id-fam, ali, sau | `QRY-AdminSearchAuditLog`, `CMD-AdminExportAuditLog` | RNF-OBS-007, RNF-PRIV-013 | ADR-0010, ADR-0014, ADR-0061 | 8 Trilha |
 
 #### Acesso ao MCP de membros (`acesso-mcp-de-membros`)

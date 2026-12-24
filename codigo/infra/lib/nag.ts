@@ -120,6 +120,9 @@ const byStack: Record<string, Ack[]> = {
       reason: 'The MCP server checks the token itself: its 401 has to say where to sign in, which the authorizer cannot (ADR-0062); the metadata is public. The list is asserted in test/environment-stacks.test.ts.',
     },
   ],
+  'backoffice-data': [
+    { id: 'AwsSolutions-S1', reason: 'The bucket only holds, for a day, files the commands made: each export is already in the audit trail (RN-BKO-AUDIT-001).' },
+  ],
   'backoffice-web': AMPLIFY_SITE.filter(({ id }) => !id.startsWith('AwsSolutions-SF')),
 };
 
@@ -132,6 +135,14 @@ const byConstruct: Record<string, Record<string, Ack[]>> = {
         reason:
           'The pre sign-up trigger cannot name the user pool it belongs to (circular dependency), so its Cognito ' +
           'actions use userpool/* in the account.',
+      },
+    ],
+  },
+  'backoffice-api': {
+    Command: [
+      {
+        id: 'AwsSolutions-IAM5',
+        reason: 'Puts and reads the exported files, whose names are random, under audit/* of their bucket; the actions are asserted in test/backoffice-api.test.ts.',
       },
     ],
   },

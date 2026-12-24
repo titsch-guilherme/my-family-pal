@@ -34,6 +34,12 @@
    "comando": "node_modules/.bin/vitest run --reporter=default --reporter=junit --outputFile.junit={saida}"
   },
   {
+   "componente": "servico-backoffice",
+   "nome": "admin-kit",
+   "pasta": "codigo/pacotes/admin-kit",
+   "comando": "node_modules/.bin/vitest run --reporter=default --reporter=junit --outputFile.junit={saida}"
+  },
+  {
    "componente": "servico-identidade-familia",
    "nome": "identidade-familia-command-side",
    "pasta": "codigo/servicos/servicos-cqrs/servico-identidade-familia/command-side",
