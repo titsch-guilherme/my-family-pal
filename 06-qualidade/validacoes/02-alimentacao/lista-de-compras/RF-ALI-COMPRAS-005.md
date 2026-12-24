@@ -19,29 +19,29 @@ Gerada pelo `validacao.py` (não edite à mão): o hash de cada artefato que est
 
 | Tipo | Artefato | Hash | Validado por |
 |---|---|---|---|
-| RF | `RF-ALI-COMPRAS-005` | `470d8952992a92a8` | — |
-| Cenário | `Marcar um item` | `61d5d1fb2eb3ac8d` | — |
-| Cenário | `Ver os comprados` | `166bf3e67556fed9` | — |
-| Cenário | `Desmarcar` | `7631fc11030ac026` | — |
-| Cenário | `Duas pessoas marcando ao mesmo tempo` | `e1688c1b55095ebf` | — |
-| RN | `RN-ALI-COMPRAS-010` | `8d9abbb067560e74` | — |
-| RN | `RN-ALI-COMPRAS-014` | `b8f61a504fa7d917` | — |
-| Contrato | `codigo/contratos/nutrition/commands/SetShoppingItemsChecked.v1.json` | `e2d2904802e9e2bf` | — |
-| Contrato | `codigo/contratos/nutrition/events/ShoppingListUpdated.v1.json` | `f18338984d67ae87` | — |
-| Tela | `alimentacao/ListaDeCompras` | `4c24bbb93344952c` | — |
-| Componente | `Accordion` | `ceea928c8d42482f` | — |
-| Componente | `Banner` | `ccded58ba9b878c6` | — |
-| Componente | `Button` | `14619664fcc3d575` | — |
-| Componente | `Checkbox` | `ea5728feccf3b51b` | — |
-| Componente | `EmptyState` | `e81b481a75b072a7` | — |
-| Componente | `Field` | `d52ff7b13a7cc200` | — |
-| Componente | `IconButton` | `9f61e15a74322502` | — |
-| Componente | `ListItem` | `e28783b7588ad6d2` | — |
-| Componente | `NavigationRail` | `6018bfc482d1154d` | — |
-| Componente | `Sheet` | `3bc0c698c67722db` | — |
-| Componente | `Skeleton` | `8c231d77db883013` | — |
-| Componente | `Snackbar` | `4043294fb5739ed8` | — |
-| Componente | `TopBar` | `b587f4f3dccd38b7` | — |
+| RF | `RF-ALI-COMPRAS-005` | `470d8952992a92a8` | E1 |
+| Cenário | `Marcar um item` | `61d5d1fb2eb3ac8d` | E1 |
+| Cenário | `Ver os comprados` | `166bf3e67556fed9` | E1 |
+| Cenário | `Desmarcar` | `7631fc11030ac026` | E1 |
+| Cenário | `Duas pessoas marcando ao mesmo tempo` | `e1688c1b55095ebf` | E1 |
+| RN | `RN-ALI-COMPRAS-010` | `8d9abbb067560e74` | E1 |
+| RN | `RN-ALI-COMPRAS-014` | `b8f61a504fa7d917` | E1 |
+| Contrato | `codigo/contratos/nutrition/commands/SetShoppingItemsChecked.v1.json` | `e2d2904802e9e2bf` | E1 |
+| Contrato | `codigo/contratos/nutrition/events/ShoppingListUpdated.v1.json` | `f18338984d67ae87` | E1 |
+| Tela | `alimentacao/ListaDeCompras` | `4c24bbb93344952c` | E1 |
+| Componente | `Accordion` | `ceea928c8d42482f` | E1 |
+| Componente | `Banner` | `ccded58ba9b878c6` | E1 |
+| Componente | `Button` | `14619664fcc3d575` | E1 |
+| Componente | `Checkbox` | `ea5728feccf3b51b` | E1 |
+| Componente | `EmptyState` | `e81b481a75b072a7` | E1 |
+| Componente | `Field` | `d52ff7b13a7cc200` | E1 |
+| Componente | `IconButton` | `9f61e15a74322502` | E1 |
+| Componente | `ListItem` | `e28783b7588ad6d2` | E1 |
+| Componente | `NavigationRail` | `6018bfc482d1154d` | E1 |
+| Componente | `Sheet` | `3bc0c698c67722db` | E1 |
+| Componente | `Skeleton` | `8c231d77db883013` | E1 |
+| Componente | `Snackbar` | `4043294fb5739ed8` | E1 |
+| Componente | `TopBar` | `b587f4f3dccd38b7` | E1 |
 
 ## 1. Critérios de aceite → testes
 
@@ -49,10 +49,22 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 
 | Critério | Componente | Nível | Teste | Onde roda | Execução | Resultado |
 |---|---|---|---|---|---|---|
-| C01 Marcar um item |  |  |  |  |  |  |
-| C02 Ver os comprados |  |  |  |  |  |  |
-| C03 Desmarcar |  |  |  |  |  |  |
-| C04 Duas pessoas marcando ao mesmo tempo |  |  |  |  |  |  |
+| C01 Marcar um item | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-compras-005.test.ts` | Local (Vitest) | E1 | passou |
+| C01 Marcar um item | and | N/A | N/A — sem código ainda: o teste entra no PR da plataforma que implementar | — | — | — |
+| C01 Marcar um item | ios | N/A | N/A — sem código ainda: o teste entra no PR da plataforma que implementar | — | — | — |
+| C01 Marcar um item | web | N/A | N/A — sem código ainda: o teste entra no PR da plataforma que implementar | — | — | — |
+| C02 Ver os comprados | ali | N/A | N/A — abrir os comprados é só da tela | — | — | — |
+| C02 Ver os comprados | and | N/A | N/A — sem código ainda: o teste entra no PR da plataforma que implementar | — | — | — |
+| C02 Ver os comprados | ios | N/A | N/A — sem código ainda: o teste entra no PR da plataforma que implementar | — | — | — |
+| C02 Ver os comprados | web | N/A | N/A — sem código ainda: o teste entra no PR da plataforma que implementar | — | — | — |
+| C03 Desmarcar | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-compras-005.test.ts` | Local (Vitest) | E1 | passou |
+| C03 Desmarcar | and | N/A | N/A — sem código ainda: o teste entra no PR da plataforma que implementar | — | — | — |
+| C03 Desmarcar | ios | N/A | N/A — sem código ainda: o teste entra no PR da plataforma que implementar | — | — | — |
+| C03 Desmarcar | web | N/A | N/A — sem código ainda: o teste entra no PR da plataforma que implementar | — | — | — |
+| C04 Duas pessoas marcando ao mesmo tempo | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-compras-005.test.ts` | Local (Vitest) | E1 | passou |
+| C04 Duas pessoas marcando ao mesmo tempo | and | N/A | N/A — sem código ainda: o teste entra no PR da plataforma que implementar | — | — | — |
+| C04 Duas pessoas marcando ao mesmo tempo | ios | N/A | N/A — sem código ainda: o teste entra no PR da plataforma que implementar | — | — | — |
+| C04 Duas pessoas marcando ao mesmo tempo | web | N/A | N/A — sem código ainda: o teste entra no PR da plataforma que implementar | — | — | — |
 
 ## 2. Execuções
 
@@ -60,6 +72,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 
 | Execução | Data | SHA | Onde | Resultado | Registro e evidência |
 |---|---|---|---|---|---|
+| E1 | 2026-12-24 | `0289b969` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#475; `command-side` 214 de 214 e `query-side` 190 de 190 |
 
 ## 3. RNF verificados junto
 
@@ -72,6 +85,7 @@ Uma linha por rodada, escrita pelo `validacao.py revalidar` (`V1` = validação 
 
 | Rodada | Data | Artefatos alterados | Critérios reexecutados | Sem impacto (motivo) | Execução |
 |---|---|---|---|---|---|
+| V1 | 2026-12-24 | validação inicial | C01, C02, C03, C04 | — | E1 |
 
 ## 5. Critérios retirados
 

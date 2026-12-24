@@ -19,36 +19,36 @@ Gerada pelo `validacao.py` (não edite à mão): o hash de cada artefato que est
 
 | Tipo | Artefato | Hash | Validado por |
 |---|---|---|---|
-| RF | `RF-ALI-COMPRAS-003` | `9bac69d8db526706` | — |
-| Cenário | `Tirar uma refeição do cardápio` | `47c8b73467dbe8dd` | — |
-| Cenário | `Precisa de mais depois de comprado` | `ff619d44d6371c77` | — |
-| Cenário | `Precisa de menos depois de comprado` | `9d12967a25903b80` | — |
-| Cenário | `Item removido não volta na mesma semana` | `ba95b536f0e31816` | — |
-| Cenário | `Gerar o cardápio de novo` | `ef72e01046c7a856` | — |
-| Cenário | `A semana termina` | `30531d1ccbf385a4` | — |
-| RN | `RN-ALI-COMPRAS-005` | `d25ede89926fad18` | — |
-| RN | `RN-ALI-COMPRAS-007` | `11adec3b86e41ed3` | — |
-| RN | `RN-ALI-COMPRAS-008` | `713d2d97052de5fd` | — |
-| RN | `RN-ALI-COMPRAS-009` | `898969f399e6786a` | — |
-| Contrato | `codigo/contratos/nutrition/commands/ApproveWeeklyMenu.v1.json` | `5dd29ca38f080cbc` | — |
-| Contrato | `codigo/contratos/nutrition/commands/DuplicateMeal.v1.json` | `2d15cb2914617cb5` | — |
-| Contrato | `codigo/contratos/nutrition/queries/GetShoppingList.v1.json` | `319a093f23fa5c47` | — |
-| Contrato | `codigo/contratos/nutrition/commands/UpdateMenuMeal.v1.json` | `ea8f890840e3caf9` | — |
-| Contrato | `codigo/contratos/nutrition/events/WeeklyMenuUpdated.v1.json` | `f5bce5987cfa1fcc` | — |
-| Tela | `alimentacao/ListaDeCompras` | `4c24bbb93344952c` | — |
-| Componente | `Accordion` | `ceea928c8d42482f` | — |
-| Componente | `Banner` | `ccded58ba9b878c6` | — |
-| Componente | `Button` | `14619664fcc3d575` | — |
-| Componente | `Checkbox` | `ea5728feccf3b51b` | — |
-| Componente | `EmptyState` | `e81b481a75b072a7` | — |
-| Componente | `Field` | `d52ff7b13a7cc200` | — |
-| Componente | `IconButton` | `9f61e15a74322502` | — |
-| Componente | `ListItem` | `e28783b7588ad6d2` | — |
-| Componente | `NavigationRail` | `6018bfc482d1154d` | — |
-| Componente | `Sheet` | `3bc0c698c67722db` | — |
-| Componente | `Skeleton` | `8c231d77db883013` | — |
-| Componente | `Snackbar` | `4043294fb5739ed8` | — |
-| Componente | `TopBar` | `b587f4f3dccd38b7` | — |
+| RF | `RF-ALI-COMPRAS-003` | `9bac69d8db526706` | E1 |
+| Cenário | `Tirar uma refeição do cardápio` | `47c8b73467dbe8dd` | E1 |
+| Cenário | `Precisa de mais depois de comprado` | `ff619d44d6371c77` | E1 |
+| Cenário | `Precisa de menos depois de comprado` | `9d12967a25903b80` | E1 |
+| Cenário | `Item removido não volta na mesma semana` | `ba95b536f0e31816` | E1 |
+| Cenário | `Gerar o cardápio de novo` | `ef72e01046c7a856` | E1 |
+| Cenário | `A semana termina` | `30531d1ccbf385a4` | E1 |
+| RN | `RN-ALI-COMPRAS-005` | `d25ede89926fad18` | E1 |
+| RN | `RN-ALI-COMPRAS-007` | `11adec3b86e41ed3` | E1 |
+| RN | `RN-ALI-COMPRAS-008` | `713d2d97052de5fd` | E1 |
+| RN | `RN-ALI-COMPRAS-009` | `898969f399e6786a` | E1 |
+| Contrato | `codigo/contratos/nutrition/commands/ApproveWeeklyMenu.v1.json` | `5dd29ca38f080cbc` | E1 |
+| Contrato | `codigo/contratos/nutrition/commands/DuplicateMeal.v1.json` | `2d15cb2914617cb5` | E1 |
+| Contrato | `codigo/contratos/nutrition/queries/GetShoppingList.v1.json` | `319a093f23fa5c47` | E1 |
+| Contrato | `codigo/contratos/nutrition/commands/UpdateMenuMeal.v1.json` | `ea8f890840e3caf9` | E1 |
+| Contrato | `codigo/contratos/nutrition/events/WeeklyMenuUpdated.v1.json` | `f5bce5987cfa1fcc` | E1 |
+| Tela | `alimentacao/ListaDeCompras` | `4c24bbb93344952c` | E1 |
+| Componente | `Accordion` | `ceea928c8d42482f` | E1 |
+| Componente | `Banner` | `ccded58ba9b878c6` | E1 |
+| Componente | `Button` | `14619664fcc3d575` | E1 |
+| Componente | `Checkbox` | `ea5728feccf3b51b` | E1 |
+| Componente | `EmptyState` | `e81b481a75b072a7` | E1 |
+| Componente | `Field` | `d52ff7b13a7cc200` | E1 |
+| Componente | `IconButton` | `9f61e15a74322502` | E1 |
+| Componente | `ListItem` | `e28783b7588ad6d2` | E1 |
+| Componente | `NavigationRail` | `6018bfc482d1154d` | E1 |
+| Componente | `Sheet` | `3bc0c698c67722db` | E1 |
+| Componente | `Skeleton` | `8c231d77db883013` | E1 |
+| Componente | `Snackbar` | `4043294fb5739ed8` | E1 |
+| Componente | `TopBar` | `b587f4f3dccd38b7` | E1 |
 
 ## 1. Critérios de aceite → testes
 
@@ -56,12 +56,30 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 
 | Critério | Componente | Nível | Teste | Onde roda | Execução | Resultado |
 |---|---|---|---|---|---|---|
-| C01 Tirar uma refeição do cardápio |  |  |  |  |  |  |
-| C02 Precisa de mais depois de comprado |  |  |  |  |  |  |
-| C03 Precisa de menos depois de comprado |  |  |  |  |  |  |
-| C04 Item removido não volta na mesma semana |  |  |  |  |  |  |
-| C05 Gerar o cardápio de novo |  |  |  |  |  |  |
-| C06 A semana termina |  |  |  |  |  |  |
+| C01 Tirar uma refeição do cardápio | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-compras-003.test.ts` | Local (Vitest) | E1 | passou |
+| C01 Tirar uma refeição do cardápio | and | N/A | N/A — sem código ainda: o teste entra no PR da plataforma que implementar | — | — | — |
+| C01 Tirar uma refeição do cardápio | ios | N/A | N/A — sem código ainda: o teste entra no PR da plataforma que implementar | — | — | — |
+| C01 Tirar uma refeição do cardápio | web | N/A | N/A — sem código ainda: o teste entra no PR da plataforma que implementar | — | — | — |
+| C02 Precisa de mais depois de comprado | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-compras-003.test.ts` | Local (Vitest) | E1 | passou |
+| C02 Precisa de mais depois de comprado | and | N/A | N/A — sem código ainda: o teste entra no PR da plataforma que implementar | — | — | — |
+| C02 Precisa de mais depois de comprado | ios | N/A | N/A — sem código ainda: o teste entra no PR da plataforma que implementar | — | — | — |
+| C02 Precisa de mais depois de comprado | web | N/A | N/A — sem código ainda: o teste entra no PR da plataforma que implementar | — | — | — |
+| C03 Precisa de menos depois de comprado | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-compras-003.test.ts` | Local (Vitest) | E1 | passou |
+| C03 Precisa de menos depois de comprado | and | N/A | N/A — sem código ainda: o teste entra no PR da plataforma que implementar | — | — | — |
+| C03 Precisa de menos depois de comprado | ios | N/A | N/A — sem código ainda: o teste entra no PR da plataforma que implementar | — | — | — |
+| C03 Precisa de menos depois de comprado | web | N/A | N/A — sem código ainda: o teste entra no PR da plataforma que implementar | — | — | — |
+| C04 Item removido não volta na mesma semana | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-compras-003.test.ts` | Local (Vitest) | E1 | passou |
+| C04 Item removido não volta na mesma semana | and | N/A | N/A — sem código ainda: o teste entra no PR da plataforma que implementar | — | — | — |
+| C04 Item removido não volta na mesma semana | ios | N/A | N/A — sem código ainda: o teste entra no PR da plataforma que implementar | — | — | — |
+| C04 Item removido não volta na mesma semana | web | N/A | N/A — sem código ainda: o teste entra no PR da plataforma que implementar | — | — | — |
+| C05 Gerar o cardápio de novo | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-compras-003.test.ts` | Local (Vitest) | E1 | passou |
+| C05 Gerar o cardápio de novo | and | N/A | N/A — sem código ainda: o teste entra no PR da plataforma que implementar | — | — | — |
+| C05 Gerar o cardápio de novo | ios | N/A | N/A — sem código ainda: o teste entra no PR da plataforma que implementar | — | — | — |
+| C05 Gerar o cardápio de novo | web | N/A | N/A — sem código ainda: o teste entra no PR da plataforma que implementar | — | — | — |
+| C06 A semana termina | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-compras-003.test.ts` | Local (Vitest) | E1 | passou |
+| C06 A semana termina | and | N/A | N/A — sem código ainda: o teste entra no PR da plataforma que implementar | — | — | — |
+| C06 A semana termina | ios | N/A | N/A — sem código ainda: o teste entra no PR da plataforma que implementar | — | — | — |
+| C06 A semana termina | web | N/A | N/A — sem código ainda: o teste entra no PR da plataforma que implementar | — | — | — |
 
 ## 2. Execuções
 
@@ -69,6 +87,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 
 | Execução | Data | SHA | Onde | Resultado | Registro e evidência |
 |---|---|---|---|---|---|
+| E1 | 2026-12-24 | `0289b969` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#475; `command-side` 214 de 214 e `query-side` 190 de 190 |
 
 ## 3. RNF verificados junto
 
@@ -81,6 +100,7 @@ Uma linha por rodada, escrita pelo `validacao.py revalidar` (`V1` = validação 
 
 | Rodada | Data | Artefatos alterados | Critérios reexecutados | Sem impacto (motivo) | Execução |
 |---|---|---|---|---|---|
+| V1 | 2026-12-24 | validação inicial | C01, C02, C03, C04, C05, C06 | — | E1 |
 
 ## 5. Critérios retirados
 

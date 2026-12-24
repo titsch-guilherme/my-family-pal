@@ -19,35 +19,35 @@ Gerada pelo `validacao.py` (não edite à mão): o hash de cada artefato que est
 
 | Tipo | Artefato | Hash | Validado por |
 |---|---|---|---|
-| RF | `RF-ALI-COMPRAS-004` | `93db14d65ddff93a` | — |
-| Cenário | `Adicionar vários itens seguidos` | `c72ab68e1e38435b` | — |
-| Cenário | `Texto vazio` | `8d1fc86de49956a5` | — |
-| Cenário | `Editar um item escrito` | `83b913c8d22c288a` | — |
-| Cenário | `Editar um item do cardápio` | `2ff5221805720d2c` | — |
-| Cenário | `Remover e desfazer` | `ae7b148ee3cacb15` | — |
-| Cenário | `Lista no limite` | `1d599612450a5579` | — |
-| RN | `RN-ALI-COMPRAS-002` | `a6960a7de0e4ac08` | — |
-| RN | `RN-ALI-COMPRAS-008` | `713d2d97052de5fd` | — |
-| RN | `RN-ALI-COMPRAS-016` | `0b455d403e4492d2` | — |
-| Contrato | `codigo/contratos/nutrition/commands/AddShoppingItems.v1.json` | `94032edf0395443f` | — |
-| Contrato | `codigo/contratos/nutrition/commands/RemoveShoppingItem.v1.json` | `2f5ae4beaaa7058d` | — |
-| Contrato | `codigo/contratos/nutrition/commands/RestoreShoppingItems.v1.json` | `b682459e0f1d862a` | — |
-| Contrato | `codigo/contratos/nutrition/events/ShoppingListUpdated.v1.json` | `f18338984d67ae87` | — |
-| Contrato | `codigo/contratos/nutrition/commands/UpdateShoppingItem.v1.json` | `37648dba0636948a` | — |
-| Tela | `alimentacao/ListaDeCompras` | `4c24bbb93344952c` | — |
-| Componente | `Accordion` | `ceea928c8d42482f` | — |
-| Componente | `Banner` | `ccded58ba9b878c6` | — |
-| Componente | `Button` | `14619664fcc3d575` | — |
-| Componente | `Checkbox` | `ea5728feccf3b51b` | — |
-| Componente | `EmptyState` | `e81b481a75b072a7` | — |
-| Componente | `Field` | `d52ff7b13a7cc200` | — |
-| Componente | `IconButton` | `9f61e15a74322502` | — |
-| Componente | `ListItem` | `e28783b7588ad6d2` | — |
-| Componente | `NavigationRail` | `6018bfc482d1154d` | — |
-| Componente | `Sheet` | `3bc0c698c67722db` | — |
-| Componente | `Skeleton` | `8c231d77db883013` | — |
-| Componente | `Snackbar` | `4043294fb5739ed8` | — |
-| Componente | `TopBar` | `b587f4f3dccd38b7` | — |
+| RF | `RF-ALI-COMPRAS-004` | `93db14d65ddff93a` | E1 |
+| Cenário | `Adicionar vários itens seguidos` | `c72ab68e1e38435b` | E1 |
+| Cenário | `Texto vazio` | `8d1fc86de49956a5` | E1 |
+| Cenário | `Editar um item escrito` | `83b913c8d22c288a` | E1 |
+| Cenário | `Editar um item do cardápio` | `2ff5221805720d2c` | E1 |
+| Cenário | `Remover e desfazer` | `ae7b148ee3cacb15` | E1 |
+| Cenário | `Lista no limite` | `1d599612450a5579` | E1 |
+| RN | `RN-ALI-COMPRAS-002` | `a6960a7de0e4ac08` | E1 |
+| RN | `RN-ALI-COMPRAS-008` | `713d2d97052de5fd` | E1 |
+| RN | `RN-ALI-COMPRAS-016` | `0b455d403e4492d2` | E1 |
+| Contrato | `codigo/contratos/nutrition/commands/AddShoppingItems.v1.json` | `94032edf0395443f` | E1 |
+| Contrato | `codigo/contratos/nutrition/commands/RemoveShoppingItem.v1.json` | `2f5ae4beaaa7058d` | E1 |
+| Contrato | `codigo/contratos/nutrition/commands/RestoreShoppingItems.v1.json` | `b682459e0f1d862a` | E1 |
+| Contrato | `codigo/contratos/nutrition/events/ShoppingListUpdated.v1.json` | `f18338984d67ae87` | E1 |
+| Contrato | `codigo/contratos/nutrition/commands/UpdateShoppingItem.v1.json` | `37648dba0636948a` | E1 |
+| Tela | `alimentacao/ListaDeCompras` | `4c24bbb93344952c` | E1 |
+| Componente | `Accordion` | `ceea928c8d42482f` | E1 |
+| Componente | `Banner` | `ccded58ba9b878c6` | E1 |
+| Componente | `Button` | `14619664fcc3d575` | E1 |
+| Componente | `Checkbox` | `ea5728feccf3b51b` | E1 |
+| Componente | `EmptyState` | `e81b481a75b072a7` | E1 |
+| Componente | `Field` | `d52ff7b13a7cc200` | E1 |
+| Componente | `IconButton` | `9f61e15a74322502` | E1 |
+| Componente | `ListItem` | `e28783b7588ad6d2` | E1 |
+| Componente | `NavigationRail` | `6018bfc482d1154d` | E1 |
+| Componente | `Sheet` | `3bc0c698c67722db` | E1 |
+| Componente | `Skeleton` | `8c231d77db883013` | E1 |
+| Componente | `Snackbar` | `4043294fb5739ed8` | E1 |
+| Componente | `TopBar` | `b587f4f3dccd38b7` | E1 |
 
 ## 1. Critérios de aceite → testes
 
@@ -55,12 +55,30 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 
 | Critério | Componente | Nível | Teste | Onde roda | Execução | Resultado |
 |---|---|---|---|---|---|---|
-| C01 Adicionar vários itens seguidos |  |  |  |  |  |  |
-| C02 Texto vazio |  |  |  |  |  |  |
-| C03 Editar um item escrito |  |  |  |  |  |  |
-| C04 Editar um item do cardápio |  |  |  |  |  |  |
-| C05 Remover e desfazer |  |  |  |  |  |  |
-| C06 Lista no limite |  |  |  |  |  |  |
+| C01 Adicionar vários itens seguidos | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-compras-004.test.ts` | Local (Vitest) | E1 | passou |
+| C01 Adicionar vários itens seguidos | and | N/A | N/A — sem código ainda: o teste entra no PR da plataforma que implementar | — | — | — |
+| C01 Adicionar vários itens seguidos | ios | N/A | N/A — sem código ainda: o teste entra no PR da plataforma que implementar | — | — | — |
+| C01 Adicionar vários itens seguidos | web | N/A | N/A — sem código ainda: o teste entra no PR da plataforma que implementar | — | — | — |
+| C02 Texto vazio | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-compras-004.test.ts` | Local (Vitest) | E1 | passou |
+| C02 Texto vazio | and | N/A | N/A — sem código ainda: o teste entra no PR da plataforma que implementar | — | — | — |
+| C02 Texto vazio | ios | N/A | N/A — sem código ainda: o teste entra no PR da plataforma que implementar | — | — | — |
+| C02 Texto vazio | web | N/A | N/A — sem código ainda: o teste entra no PR da plataforma que implementar | — | — | — |
+| C03 Editar um item escrito | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-compras-004.test.ts` | Local (Vitest) | E1 | passou |
+| C03 Editar um item escrito | and | N/A | N/A — sem código ainda: o teste entra no PR da plataforma que implementar | — | — | — |
+| C03 Editar um item escrito | ios | N/A | N/A — sem código ainda: o teste entra no PR da plataforma que implementar | — | — | — |
+| C03 Editar um item escrito | web | N/A | N/A — sem código ainda: o teste entra no PR da plataforma que implementar | — | — | — |
+| C04 Editar um item do cardápio | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-compras-004.test.ts` | Local (Vitest) | E1 | passou |
+| C04 Editar um item do cardápio | and | N/A | N/A — sem código ainda: o teste entra no PR da plataforma que implementar | — | — | — |
+| C04 Editar um item do cardápio | ios | N/A | N/A — sem código ainda: o teste entra no PR da plataforma que implementar | — | — | — |
+| C04 Editar um item do cardápio | web | N/A | N/A — sem código ainda: o teste entra no PR da plataforma que implementar | — | — | — |
+| C05 Remover e desfazer | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-compras-004.test.ts` | Local (Vitest) | E1 | passou |
+| C05 Remover e desfazer | and | N/A | N/A — sem código ainda: o teste entra no PR da plataforma que implementar | — | — | — |
+| C05 Remover e desfazer | ios | N/A | N/A — sem código ainda: o teste entra no PR da plataforma que implementar | — | — | — |
+| C05 Remover e desfazer | web | N/A | N/A — sem código ainda: o teste entra no PR da plataforma que implementar | — | — | — |
+| C06 Lista no limite | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-compras-004.test.ts` | Local (Vitest) | E1 | passou |
+| C06 Lista no limite | and | N/A | N/A — sem código ainda: o teste entra no PR da plataforma que implementar | — | — | — |
+| C06 Lista no limite | ios | N/A | N/A — sem código ainda: o teste entra no PR da plataforma que implementar | — | — | — |
+| C06 Lista no limite | web | N/A | N/A — sem código ainda: o teste entra no PR da plataforma que implementar | — | — | — |
 
 ## 2. Execuções
 
@@ -68,6 +86,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 
 | Execução | Data | SHA | Onde | Resultado | Registro e evidência |
 |---|---|---|---|---|---|
+| E1 | 2026-12-24 | `0289b969` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#475; `command-side` 214 de 214 e `query-side` 190 de 190 |
 
 ## 3. RNF verificados junto
 
@@ -80,6 +99,7 @@ Uma linha por rodada, escrita pelo `validacao.py revalidar` (`V1` = validação 
 
 | Rodada | Data | Artefatos alterados | Critérios reexecutados | Sem impacto (motivo) | Execução |
 |---|---|---|---|---|---|
+| V1 | 2026-12-24 | validação inicial | C01, C02, C03, C04, C05, C06 | — | E1 |
 
 ## 5. Critérios retirados
 

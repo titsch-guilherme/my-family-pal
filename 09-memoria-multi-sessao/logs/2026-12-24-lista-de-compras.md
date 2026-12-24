@@ -13,8 +13,9 @@ status: ativo
 
 ## Aprovação e auditoria (2026-12-24)
 
-- Guilherme, 01:19 UTC (23/12, 20:19 em Nova York): "aprovado, gere um audit dos requisitos e se passar pode implementar". Lido como a aprovação dos 27 itens da r22, com as seis sugestões aceitas (DEC-1220).
+- Guilherme, 01:19 UTC (23/12, 20:19 em Nova York): "aprovado, gere um audit dos requisitos e se passar pode implementar". Lido como a aprovação dos 25 itens da r22, com as seis sugestões aceitas (DEC-1220).
 - Entraram com a auditoria: 7 comandos, 1 consulta e 1 evento em `codigo/contratos/nutrition/`, o grupo `shopping` do catálogo (25 textos), a resposta de exemplo de `GetShoppingList`, os itens do roteiro e 28 specs (DIV-1221).
 - Resultado de `auditar 02`: 81 de 86 RFs prontos, **os 7 da lista de compras entre eles**. Os 5 que faltam (`RF-ALI-ALIMENTO-018`, `RF-ALI-RECEITA-010` e `-011`, `RF-ALI-MACRO-013`, `RF-ALI-CARDAPIO-013`) já faltavam: linha na matriz.
 - Resultado de `pronto 02-alimentacao`: não pronto, com 51 bloqueios, **nenhum da lista de compras**. São de outras capacidades (DIVs abertas, ingrediente flexível, `RF-ALI-ALIMENTO-019`). Como o portão cobra os RFs tocados (ADR-0077, ADR-0081), a implementação da lista segue.
-- Próximo: serviço (comandos, consulta, projeção), depois web, cada um num PR a partir da `main`; Android e iOS no Mac, depois do web (DEC-055, DEC-792).
+- Serviço implementado no mesmo PR 475 (DEC-1221): o contrato de `GetShoppingList` nos escopos de leitura só compila com a rota do serviço. Testes: `command-side` 214 de 214, `query-side` 190 de 190.
+- Próximo: web, num PR a partir da `main`; Android e iOS no Mac, depois do web (DEC-055, DEC-792). Também faltam os comandos da lista no assistente (`api-agente`) e a jornada E2E do web depois do merge em dev (DEC-673).

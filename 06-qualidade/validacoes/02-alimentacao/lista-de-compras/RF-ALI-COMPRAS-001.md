@@ -19,44 +19,44 @@ Gerada pelo `validacao.py` (não edite à mão): o hash de cada artefato que est
 
 | Tipo | Artefato | Hash | Validado por |
 |---|---|---|---|
-| RF | `RF-ALI-COMPRAS-001` | `99e114fc82da8eb8` | — |
-| Cenário | `Abrir a lista pelo Cardápio` | `9573dfa253a0c852` | — |
-| Cenário | `A mesma lista para todos` | `4cdd345208c5ff53` | — |
-| Cenário | `Lista vazia` | `f0348ee174ddb9ef` | — |
-| Cenário | `Dependente com conta usa a lista` | `ec8a67465ebf2570` | — |
-| Cenário | `Sem conexão` | `ade1f9f124011193` | — |
-| Cenário | `Quem não é da família` | `f1743b6fdaaaadb5` | — |
-| RN | `RN-ALI-COMPRAS-001` | `6fdbdf6d9697391e` | — |
-| RN | `RN-ALI-COMPRAS-014` | `b8f61a504fa7d917` | — |
-| RN | `RN-ALI-COMPRAS-015` | `a7f91a7ab6944cc6` | — |
-| Contrato | `codigo/contratos/nutrition/queries/GetShoppingList.v1.json` | `319a093f23fa5c47` | — |
-| Contrato | `codigo/contratos/nutrition/commands/PrepareShoppingList.v1.json` | `736ee1280774420a` | — |
-| Tela | `alimentacao/Cardapio` | `0b7b890f0188861a` | — |
-| Tela | `alimentacao/ListaDeCompras` | `4c24bbb93344952c` | — |
-| Componente | `Accordion` | `ceea928c8d42482f` | — |
-| Componente | `ActionDock` | `d67f7589857e9fd0` | — |
-| Componente | `Avatar` | `6401c9f0d21fa338` | — |
-| Componente | `Badge` | `ee6d5a9ea892e214` | — |
-| Componente | `Banner` | `ccded58ba9b878c6` | — |
-| Componente | `BannerStack` | `9d22d682b2284825` | — |
-| Componente | `Button` | `14619664fcc3d575` | — |
-| Componente | `Card` | `45548f5420e11dbb` | — |
-| Componente | `Checkbox` | `ea5728feccf3b51b` | — |
-| Componente | `Chip` | `7b4bc821aeb40fc0` | — |
-| Componente | `EmptyState` | `e81b481a75b072a7` | — |
-| Componente | `Field` | `d52ff7b13a7cc200` | — |
-| Componente | `IconButton` | `9f61e15a74322502` | — |
-| Componente | `ListItem` | `e28783b7588ad6d2` | — |
-| Componente | `MealCard` | `9641d3c1801d0c47` | — |
-| Componente | `NavigationRail` | `6018bfc482d1154d` | — |
-| Componente | `ProgressBar` | `0eee6fe36a1ffd6d` | — |
-| Componente | `SegmentedControl` | `7abe6fd2d73d2460` | — |
-| Componente | `SetupGuide` | `90d8ae17502a4a3c` | — |
-| Componente | `Sheet` | `3bc0c698c67722db` | — |
-| Componente | `Skeleton` | `8c231d77db883013` | — |
-| Componente | `Snackbar` | `4043294fb5739ed8` | — |
-| Componente | `TabBar` | `09a5d97222cbf08e` | — |
-| Componente | `TopBar` | `b587f4f3dccd38b7` | — |
+| RF | `RF-ALI-COMPRAS-001` | `99e114fc82da8eb8` | E1 |
+| Cenário | `Abrir a lista pelo Cardápio` | `9573dfa253a0c852` | E1 |
+| Cenário | `A mesma lista para todos` | `4cdd345208c5ff53` | E1 |
+| Cenário | `Lista vazia` | `f0348ee174ddb9ef` | E1 |
+| Cenário | `Dependente com conta usa a lista` | `ec8a67465ebf2570` | E1 |
+| Cenário | `Sem conexão` | `ade1f9f124011193` | E1 |
+| Cenário | `Quem não é da família` | `f1743b6fdaaaadb5` | E1 |
+| RN | `RN-ALI-COMPRAS-001` | `6fdbdf6d9697391e` | E1 |
+| RN | `RN-ALI-COMPRAS-014` | `b8f61a504fa7d917` | E1 |
+| RN | `RN-ALI-COMPRAS-015` | `a7f91a7ab6944cc6` | E1 |
+| Contrato | `codigo/contratos/nutrition/queries/GetShoppingList.v1.json` | `319a093f23fa5c47` | E1 |
+| Contrato | `codigo/contratos/nutrition/commands/PrepareShoppingList.v1.json` | `736ee1280774420a` | E1 |
+| Tela | `alimentacao/Cardapio` | `0b7b890f0188861a` | E1 |
+| Tela | `alimentacao/ListaDeCompras` | `4c24bbb93344952c` | E1 |
+| Componente | `Accordion` | `ceea928c8d42482f` | E1 |
+| Componente | `ActionDock` | `d67f7589857e9fd0` | E1 |
+| Componente | `Avatar` | `6401c9f0d21fa338` | E1 |
+| Componente | `Badge` | `ee6d5a9ea892e214` | E1 |
+| Componente | `Banner` | `ccded58ba9b878c6` | E1 |
+| Componente | `BannerStack` | `9d22d682b2284825` | E1 |
+| Componente | `Button` | `14619664fcc3d575` | E1 |
+| Componente | `Card` | `45548f5420e11dbb` | E1 |
+| Componente | `Checkbox` | `ea5728feccf3b51b` | E1 |
+| Componente | `Chip` | `7b4bc821aeb40fc0` | E1 |
+| Componente | `EmptyState` | `e81b481a75b072a7` | E1 |
+| Componente | `Field` | `d52ff7b13a7cc200` | E1 |
+| Componente | `IconButton` | `9f61e15a74322502` | E1 |
+| Componente | `ListItem` | `e28783b7588ad6d2` | E1 |
+| Componente | `MealCard` | `9641d3c1801d0c47` | E1 |
+| Componente | `NavigationRail` | `6018bfc482d1154d` | E1 |
+| Componente | `ProgressBar` | `0eee6fe36a1ffd6d` | E1 |
+| Componente | `SegmentedControl` | `7abe6fd2d73d2460` | E1 |
+| Componente | `SetupGuide` | `90d8ae17502a4a3c` | E1 |
+| Componente | `Sheet` | `3bc0c698c67722db` | E1 |
+| Componente | `Skeleton` | `8c231d77db883013` | E1 |
+| Componente | `Snackbar` | `4043294fb5739ed8` | E1 |
+| Componente | `TabBar` | `09a5d97222cbf08e` | E1 |
+| Componente | `TopBar` | `b587f4f3dccd38b7` | E1 |
 
 ## 1. Critérios de aceite → testes
 
@@ -64,12 +64,30 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 
 | Critério | Componente | Nível | Teste | Onde roda | Execução | Resultado |
 |---|---|---|---|---|---|---|
-| C01 Abrir a lista pelo Cardápio |  |  |  |  |  |  |
-| C02 A mesma lista para todos |  |  |  |  |  |  |
-| C03 Lista vazia |  |  |  |  |  |  |
-| C04 Dependente com conta usa a lista |  |  |  |  |  |  |
-| C05 Sem conexão |  |  |  |  |  |  |
-| C06 Quem não é da família |  |  |  |  |  |  |
+| C01 Abrir a lista pelo Cardápio | ali | N/A | N/A — a entrada pelo Cardápio é só da tela | — | — | — |
+| C01 Abrir a lista pelo Cardápio | and | N/A | N/A — sem código ainda: o teste entra no PR da plataforma que implementar | — | — | — |
+| C01 Abrir a lista pelo Cardápio | ios | N/A | N/A — sem código ainda: o teste entra no PR da plataforma que implementar | — | — | — |
+| C01 Abrir a lista pelo Cardápio | web | N/A | N/A — sem código ainda: o teste entra no PR da plataforma que implementar | — | — | — |
+| C02 A mesma lista para todos | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-compras-001.test.ts` | Local (Vitest) | E1 | passou |
+| C02 A mesma lista para todos | and | N/A | N/A — sem código ainda: o teste entra no PR da plataforma que implementar | — | — | — |
+| C02 A mesma lista para todos | ios | N/A | N/A — sem código ainda: o teste entra no PR da plataforma que implementar | — | — | — |
+| C02 A mesma lista para todos | web | N/A | N/A — sem código ainda: o teste entra no PR da plataforma que implementar | — | — | — |
+| C03 Lista vazia | ali | N/A | N/A — o estado vazio é só da tela | — | — | — |
+| C03 Lista vazia | and | N/A | N/A — sem código ainda: o teste entra no PR da plataforma que implementar | — | — | — |
+| C03 Lista vazia | ios | N/A | N/A — sem código ainda: o teste entra no PR da plataforma que implementar | — | — | — |
+| C03 Lista vazia | web | N/A | N/A — sem código ainda: o teste entra no PR da plataforma que implementar | — | — | — |
+| C04 Dependente com conta usa a lista | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-compras-001.test.ts` | Local (Vitest) | E1 | passou |
+| C04 Dependente com conta usa a lista | and | N/A | N/A — sem código ainda: o teste entra no PR da plataforma que implementar | — | — | — |
+| C04 Dependente com conta usa a lista | ios | N/A | N/A — sem código ainda: o teste entra no PR da plataforma que implementar | — | — | — |
+| C04 Dependente com conta usa a lista | web | N/A | N/A — sem código ainda: o teste entra no PR da plataforma que implementar | — | — | — |
+| C05 Sem conexão | ali | N/A | N/A — sem conexão é só do cliente | — | — | — |
+| C05 Sem conexão | and | N/A | N/A — sem código ainda: o teste entra no PR da plataforma que implementar | — | — | — |
+| C05 Sem conexão | ios | N/A | N/A — sem código ainda: o teste entra no PR da plataforma que implementar | — | — | — |
+| C05 Sem conexão | web | N/A | N/A — sem código ainda: o teste entra no PR da plataforma que implementar | — | — | — |
+| C06 Quem não é da família | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-compras-001.test.ts` | Local (Vitest) | E1 | passou |
+| C06 Quem não é da família | and | N/A | N/A — sem código ainda: o teste entra no PR da plataforma que implementar | — | — | — |
+| C06 Quem não é da família | ios | N/A | N/A — sem código ainda: o teste entra no PR da plataforma que implementar | — | — | — |
+| C06 Quem não é da família | web | N/A | N/A — sem código ainda: o teste entra no PR da plataforma que implementar | — | — | — |
 
 ## 2. Execuções
 
@@ -77,6 +95,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 
 | Execução | Data | SHA | Onde | Resultado | Registro e evidência |
 |---|---|---|---|---|---|
+| E1 | 2026-12-24 | `0289b969` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#475; `command-side` 214 de 214 e `query-side` 190 de 190 |
 
 ## 3. RNF verificados junto
 
@@ -89,6 +108,7 @@ Uma linha por rodada, escrita pelo `validacao.py revalidar` (`V1` = validação 
 
 | Rodada | Data | Artefatos alterados | Critérios reexecutados | Sem impacto (motivo) | Execução |
 |---|---|---|---|---|---|
+| V1 | 2026-12-24 | validação inicial | C01, C02, C03, C04, C05, C06 | — | E1 |
 
 ## 5. Critérios retirados
 

@@ -19,28 +19,28 @@ Gerada pelo `validacao.py` (não edite à mão): o hash de cada artefato que est
 
 | Tipo | Artefato | Hash | Validado por |
 |---|---|---|---|
-| RF | `RF-ALI-COMPRAS-007` | `1b38d4858dbce628` | — |
-| Cenário | `Limpar e desfazer` | `04f479f8319dcf08` | — |
-| Cenário | `Limpar não pede tudo de novo` | `b60f26dc6ca4c99c` | — |
-| Cenário | `Comprado antigo some sozinho` | `6d21bc94e141639a` | — |
-| RN | `RN-ALI-COMPRAS-012` | `a8beecd10ef19f99` | — |
-| Contrato | `codigo/contratos/nutrition/commands/ClearCheckedShoppingItems.v1.json` | `4e4cd70514d8de1c` | — |
-| Contrato | `codigo/contratos/nutrition/commands/RestoreShoppingItems.v1.json` | `b682459e0f1d862a` | — |
-| Contrato | `codigo/contratos/nutrition/events/ShoppingListUpdated.v1.json` | `f18338984d67ae87` | — |
-| Tela | `alimentacao/ListaDeCompras` | `4c24bbb93344952c` | — |
-| Componente | `Accordion` | `ceea928c8d42482f` | — |
-| Componente | `Banner` | `ccded58ba9b878c6` | — |
-| Componente | `Button` | `14619664fcc3d575` | — |
-| Componente | `Checkbox` | `ea5728feccf3b51b` | — |
-| Componente | `EmptyState` | `e81b481a75b072a7` | — |
-| Componente | `Field` | `d52ff7b13a7cc200` | — |
-| Componente | `IconButton` | `9f61e15a74322502` | — |
-| Componente | `ListItem` | `e28783b7588ad6d2` | — |
-| Componente | `NavigationRail` | `6018bfc482d1154d` | — |
-| Componente | `Sheet` | `3bc0c698c67722db` | — |
-| Componente | `Skeleton` | `8c231d77db883013` | — |
-| Componente | `Snackbar` | `4043294fb5739ed8` | — |
-| Componente | `TopBar` | `b587f4f3dccd38b7` | — |
+| RF | `RF-ALI-COMPRAS-007` | `1b38d4858dbce628` | E1 |
+| Cenário | `Limpar e desfazer` | `04f479f8319dcf08` | E1 |
+| Cenário | `Limpar não pede tudo de novo` | `b60f26dc6ca4c99c` | E1 |
+| Cenário | `Comprado antigo some sozinho` | `6d21bc94e141639a` | E1 |
+| RN | `RN-ALI-COMPRAS-012` | `a8beecd10ef19f99` | E1 |
+| Contrato | `codigo/contratos/nutrition/commands/ClearCheckedShoppingItems.v1.json` | `4e4cd70514d8de1c` | E1 |
+| Contrato | `codigo/contratos/nutrition/commands/RestoreShoppingItems.v1.json` | `b682459e0f1d862a` | E1 |
+| Contrato | `codigo/contratos/nutrition/events/ShoppingListUpdated.v1.json` | `f18338984d67ae87` | E1 |
+| Tela | `alimentacao/ListaDeCompras` | `4c24bbb93344952c` | E1 |
+| Componente | `Accordion` | `ceea928c8d42482f` | E1 |
+| Componente | `Banner` | `ccded58ba9b878c6` | E1 |
+| Componente | `Button` | `14619664fcc3d575` | E1 |
+| Componente | `Checkbox` | `ea5728feccf3b51b` | E1 |
+| Componente | `EmptyState` | `e81b481a75b072a7` | E1 |
+| Componente | `Field` | `d52ff7b13a7cc200` | E1 |
+| Componente | `IconButton` | `9f61e15a74322502` | E1 |
+| Componente | `ListItem` | `e28783b7588ad6d2` | E1 |
+| Componente | `NavigationRail` | `6018bfc482d1154d` | E1 |
+| Componente | `Sheet` | `3bc0c698c67722db` | E1 |
+| Componente | `Skeleton` | `8c231d77db883013` | E1 |
+| Componente | `Snackbar` | `4043294fb5739ed8` | E1 |
+| Componente | `TopBar` | `b587f4f3dccd38b7` | E1 |
 
 ## 1. Critérios de aceite → testes
 
@@ -48,9 +48,18 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 
 | Critério | Componente | Nível | Teste | Onde roda | Execução | Resultado |
 |---|---|---|---|---|---|---|
-| C01 Limpar e desfazer |  |  |  |  |  |  |
-| C02 Limpar não pede tudo de novo |  |  |  |  |  |  |
-| C03 Comprado antigo some sozinho |  |  |  |  |  |  |
+| C01 Limpar e desfazer | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-compras-007.test.ts` | Local (Vitest) | E1 | passou |
+| C01 Limpar e desfazer | and | N/A | N/A — sem código ainda: o teste entra no PR da plataforma que implementar | — | — | — |
+| C01 Limpar e desfazer | ios | N/A | N/A — sem código ainda: o teste entra no PR da plataforma que implementar | — | — | — |
+| C01 Limpar e desfazer | web | N/A | N/A — sem código ainda: o teste entra no PR da plataforma que implementar | — | — | — |
+| C02 Limpar não pede tudo de novo | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-compras-007.test.ts` | Local (Vitest) | E1 | passou |
+| C02 Limpar não pede tudo de novo | and | N/A | N/A — sem código ainda: o teste entra no PR da plataforma que implementar | — | — | — |
+| C02 Limpar não pede tudo de novo | ios | N/A | N/A — sem código ainda: o teste entra no PR da plataforma que implementar | — | — | — |
+| C02 Limpar não pede tudo de novo | web | N/A | N/A — sem código ainda: o teste entra no PR da plataforma que implementar | — | — | — |
+| C03 Comprado antigo some sozinho | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-compras-007.test.ts` | Local (Vitest) | E1 | passou |
+| C03 Comprado antigo some sozinho | and | N/A | N/A — sem código ainda: o teste entra no PR da plataforma que implementar | — | — | — |
+| C03 Comprado antigo some sozinho | ios | N/A | N/A — sem código ainda: o teste entra no PR da plataforma que implementar | — | — | — |
+| C03 Comprado antigo some sozinho | web | N/A | N/A — sem código ainda: o teste entra no PR da plataforma que implementar | — | — | — |
 
 ## 2. Execuções
 
@@ -58,6 +67,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 
 | Execução | Data | SHA | Onde | Resultado | Registro e evidência |
 |---|---|---|---|---|---|
+| E1 | 2026-12-24 | `0289b969` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#475; `command-side` 214 de 214 e `query-side` 190 de 190 |
 
 ## 3. RNF verificados junto
 
@@ -70,6 +80,7 @@ Uma linha por rodada, escrita pelo `validacao.py revalidar` (`V1` = validação 
 
 | Rodada | Data | Artefatos alterados | Critérios reexecutados | Sem impacto (motivo) | Execução |
 |---|---|---|---|---|---|
+| V1 | 2026-12-24 | validação inicial | C01, C02, C03 | — | E1 |
 
 ## 5. Critérios retirados
 

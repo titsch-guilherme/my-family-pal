@@ -106,6 +106,7 @@ Schemas executáveis (JSON Schema 2020-12): [`codigo/contratos/nutrition/`](../.
 | `EVT-DiaryEntryDeleted` | Registro do diário removido. | `memberId`, `date`, `entryId` | projeções |
 | `EVT-FavoriteItemSet` | Favorito marcado ou desmarcado. | `memberId`, `itemKind`, `itemId`, `favorite` | projeções |
 | `EVT-DietaryRestrictionsSet` | Dieta ou alergias do membro alteradas (sem a lista: o cardápio relê a projeção). | `memberId` | geração do cardápio, projeções |
+| `EVT-ShoppingListUpdated` | Lista de compras alterada por uma pessoa (sem o texto dos itens). | `change` | projeções |
 
 ## Eventos consumidos
 
@@ -115,7 +116,6 @@ Schemas executáveis (JSON Schema 2020-12): [`codigo/contratos/nutrition/`](../.
 | `EVT-FamilyDeleted`, `EVT-UserAccountDeleted` | `servico-identidade-familia` | Exclusão dos dados da família ou do membro |
 | `EVT-DependentConvertedToAdult` | `servico-identidade-familia` | O responsável perde o acesso ao diário, metas e restrições do membro |
 | `EVT-HealthProfileUpdated`, `EVT-ProgressRecorded`, `EVT-ProgressEntryUpdated`, `EVT-ProgressEntryDeleted`, `EVT-GoalCreated`, `EVT-GoalUpdated`, `EVT-GoalDeleted` | `servico-saude` | Cópia mínima por membro adulto (perfil, últimos pesos e objetivo de peso ativo) para a meta sugerida e o aviso de meta antiga (`RN-ALI-MACRO-014` a `-016`, DEC-744); apagada quando o membro sai ou a família é excluída |
-| `EVT-ShoppingListUpdated` | Lista de compras alterada por uma pessoa (sem o texto dos itens). | `change` | projeções |
 
 ## Requisitos sem contrato próprio
 
