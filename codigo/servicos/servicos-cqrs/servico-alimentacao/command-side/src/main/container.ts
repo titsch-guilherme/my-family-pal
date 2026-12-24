@@ -6,9 +6,10 @@ import { menuCommands } from '../application/menu-commands.ts';
 import { recipeCommands } from '../application/recipe-commands.ts';
 import { shoppingCommands } from '../application/shopping-commands.ts';
 import type { BaseFood } from '../domain/food.ts';
+import type { BaseRecipe } from '../domain/recipe.ts';
 import type { CommandHandlers } from '../adapters/inbound/http/routes.ts';
 import type { MemberDirectory } from '../ports/directory.ts';
-import type { BaseCatalog, Clock, IdGenerator, WriteStore } from '../ports/write-store.ts';
+import type { BaseCatalog, BaseRecipes, Clock, IdGenerator, WriteStore } from '../ports/write-store.ts';
 import type { Config } from './config.ts';
 
 export interface Container {
@@ -23,6 +24,7 @@ export interface Overrides {
   readonly localIdentity?: LocalIdentity;
   readonly store?: WriteStore;
   readonly baseCatalog?: BaseCatalog<BaseFood>;
+  readonly baseRecipes?: BaseRecipes<BaseRecipe>;
   readonly idempotencyStore?: IdempotencyStore;
   readonly directory?: MemberDirectory;
   readonly clock?: Clock;
@@ -40,21 +42,23 @@ const AWS = 'the AWS composition only builds DynamoDB adapters; the in-memory on
  * never imported from here, so they stay out of the Lambda bundle (ADR-0067).
  */
 export const createContainer = async (config: Config, overrides: Overrides = {}): Promise<Container> => {
-  let { store, baseCatalog, idempotencyStore, directory } = overrides;
-  if (!store || !baseCatalog || !idempotencyStore || !directory) {
+  let { store, baseCatalog, baseRecipes, idempotencyStore, directory } = overrides;
+  if (!store || !baseCatalog || !baseRecipes || !idempotencyStore || !directory) {
     if (config.store !== 'dynamodb') throw new Error(`STORE=${config.store}: ${AWS}`);
     const tableName = config.tableName as string;
     const { createDocumentClient } = await import('../adapters/outbound/dynamodb/document-client.ts');
     const { DynamoWriteStore, DynamoBaseCatalog } = await import('../adapters/outbound/dynamodb/dynamo-write-store.ts');
+    const { DynamoBaseRecipes } = await import('../adapters/outbound/dynamodb/dynamo-base-recipes.ts');
     const { DynamoIdempotencyStore } = await import('../adapters/outbound/dynamodb/dynamo-idempotency-store.ts');
     const { DynamoDirectory } = await import('../adapters/outbound/dynamodb/dynamo-directory.ts');
     const client = createDocumentClient();
     store ??= new DynamoWriteStore(client, tableName);
     baseCatalog ??= new DynamoBaseCatalog<BaseFood>(client, tableName);
+    baseRecipes ??= new DynamoBaseRecipes<BaseRecipe>(client, tableName);
     idempotencyStore ??= new DynamoIdempotencyStore(client, tableName);
     directory ??= new DynamoDirectory(client, config.readTableName as string);
   }
-  const deps = { store, baseCatalog, directory, clock: overrides.clock ?? systemClock, ids: overrides.ids ?? ulidGenerator };
+  const deps = { store, baseCatalog, baseRecipes, directory, clock: overrides.clock ?? systemClock, ids: overrides.ids ?? ulidGenerator };
   return {
     config,
     ...(overrides.localIdentity ? { localIdentity: overrides.localIdentity } : {}),

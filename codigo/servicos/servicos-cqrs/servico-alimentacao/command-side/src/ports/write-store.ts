@@ -64,6 +64,11 @@ export interface BaseCatalog<T> {
   get(foodId: string): Promise<T | undefined>;
 }
 
+/** The recipes of the app (base recipe catalog, RN-ALI-RECEITA-011), read only like the foods. */
+export interface BaseRecipes<T> {
+  get(recipeId: string): Promise<T | undefined>;
+}
+
 /** A record changed between read and commit; the use case reads again and retries. */
 export class ConcurrentUpdateError extends Error {
   constructor() {

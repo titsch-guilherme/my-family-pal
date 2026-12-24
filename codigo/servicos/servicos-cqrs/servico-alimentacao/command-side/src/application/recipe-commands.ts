@@ -1,17 +1,28 @@
 // Commands of the family recipes (capability catalogo-de-receitas; contracts CMD-CreateRecipe, -UpdateRecipe,
-// -DeleteRecipe). Only adults create, edit and delete (RN-ALI-RECEITA-001); menus keep their copies (RN-ALI-RECEITA-006).
+// -DeleteRecipe, -AddRecipeToFamily). Only adults create, edit and delete (RN-ALI-RECEITA-001); menus keep their copies (RN-ALI-RECEITA-006).
 
 import type { CommandOutput } from '@mfp/service-kit';
-import { NotFoundError } from '@mfp/service-kit/errors';
+import { ConflictError, NotFoundError } from '@mfp/service-kit/errors';
 import { event } from '../domain/events.ts';
-import type { BaseFood, FamilyFood } from '../domain/food.ts';
-import { newRecipe, updateRecipe, type IngredientFood, type IngredientInput, type Recipe, type RecipeChanges, type RecipeFields } from '../domain/recipe.ts';
-import type { BaseCatalog, Put, StoredRecord, WriteStore } from '../ports/write-store.ts';
+import { named, type BaseFood, type FamilyFood, type Locale } from '../domain/food.ts';
+import { newRecipe, updateRecipe, type BaseRecipe, type IngredientFood, type IngredientInput, type Recipe, type RecipeChanges, type RecipeFields } from '../domain/recipe.ts';
+import type { BaseCatalog, BaseRecipes, Put, StoredRecord, WriteStore } from '../ports/write-store.ts';
 import type { DomainEvent } from '../domain/events.ts';
 import { adultMember, run, type CommandEnvelope, type RunDeps } from './run.ts';
 
 export interface RecipeDeps extends RunDeps {
   readonly baseCatalog: BaseCatalog<BaseFood>;
+}
+
+export interface RecipeCommandDeps extends RecipeDeps {
+  readonly baseRecipes: BaseRecipes<BaseRecipe>;
+}
+
+export interface AddRecipeToFamilyBody {
+  readonly familyId: string;
+  readonly baseRecipeId: string;
+  /** Language of the copy's names (DEC-347). */
+  readonly locale?: Locale;
 }
 
 export interface CreateRecipeBody extends RecipeFields {
@@ -87,7 +98,7 @@ const loadRecipe = async (deps: RecipeDeps, ref: RecipeRef): Promise<StoredRecor
   return found;
 };
 
-export function recipeCommands(deps: RecipeDeps) {
+export function recipeCommands(deps: RecipeCommandDeps) {
   const nextId = () => deps.ids.next();
   const now = () => deps.clock.now();
   return {
@@ -99,6 +110,39 @@ export function recipeCommands(deps: RecipeDeps) {
         const recipe = newRecipe({ recipeId: nextId(), familyId: body.familyId, fields: body, foods, createdBy: member.memberId, now: now() });
         return {
           puts: [putRecipe(recipe, 0), await recipeSetGuard(deps.store, body.familyId)],
+          events: [recipeEvent('RecipeCreated', { eventId: nextId(), familyId: body.familyId, recipeId: recipe.recipeId, now: now() })],
+          aggregateId: recipe.recipeId,
+          result: { recipeId: recipe.recipeId },
+        };
+      }),
+
+    /**
+     * CMD-AddRecipeToFamily (RF-ALI-RECEITA-010, RN-ALI-RECEITA-012): the copy is a family recipe like any other, and
+     * keeps which app recipe it came from. One copy at a time: deleting it lets the family add the recipe again.
+     */
+    addRecipeToFamily: (env: CommandEnvelope, body: AddRecipeToFamilyBody): Promise<CommandOutput> =>
+      run(deps, env, async () => {
+        const member = await adultMember(deps, env.actor, body.familyId);
+        const base = await deps.baseRecipes.get(body.baseRecipeId);
+        if (!base?.active) throw new NotFoundError('App recipe not found.', 'base-recipe-not-found');
+        // The guard is read before the list, so of two members adding it at once only one commits.
+        const guard = await recipeSetGuard(deps.store, body.familyId);
+        const recipes = await listRecipes(deps.store, body.familyId);
+        if (recipes.some((r) => r.data.fromBaseRecipeId === base.recipeId)) throw new ConflictError('This app recipe is already in the family.', 'already-in-family');
+        const stored = await loadFoods(deps, body.familyId, base.ingredients, new Set(base.ingredients.map((i) => i.foodId)));
+        const foods = new Map([...stored].map(([id, food]) => [id, named(food, body.locale)]));
+        const name = (body.locale === 'pt-BR' ? base.names?.['pt-BR'] : undefined) ?? base.name;
+        const recipe = newRecipe({
+          recipeId: nextId(),
+          familyId: body.familyId,
+          fields: { name, servings: base.servings, meals: base.meals, ingredients: base.ingredients },
+          foods,
+          fromBaseRecipeId: base.recipeId,
+          createdBy: member.memberId,
+          now: now(),
+        });
+        return {
+          puts: [putRecipe(recipe, 0), guard],
           events: [recipeEvent('RecipeCreated', { eventId: nextId(), familyId: body.familyId, recipeId: recipe.recipeId, now: now() })],
           aggregateId: recipe.recipeId,
           result: { recipeId: recipe.recipeId },
