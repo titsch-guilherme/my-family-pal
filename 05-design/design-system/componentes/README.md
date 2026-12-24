@@ -92,6 +92,14 @@ A etapa de cada componente é a pasta do link (`2-em-revisao/…`, `3-aprovado/�
 | [MacroSplit](3-aprovado/MacroSplit/README.md) | seção "Alimentação" do CSS | detalhe do alimento e da refeição | — |
 | [ScannerFrame](3-aprovado/ScannerFrame/README.md) | seção "Alimentação" do CSS | leitor de código de barras | — |
 
+### Tarefas e calendário
+
+| Componente | Classes principais | Origem | Situação |
+|---|---|---|---|
+| [TaskItem](3-aprovado/TaskItem/README.md) | `mfp-task-item` + `--tone-1..4`, `--done`, `--skipped`; `__check`, `__circle`, `__icon`, `__text`, `__title`, `__meta`, `__stars`, `__trailing` | quadro de tarefas (módulo 08) | aprovado (r04 do módulo 08) |
+| [EventItem](3-aprovado/EventItem/README.md) | `mfp-event-item` + `--tone-1..4`, `--all-day`, `--past`, `--busy`, `--layer`, `--stacked`, `--chip`; `__time`, `__content`, `__title`, `__meta`, `__who` | calendário da família (módulo 08) | aprovado (r04 do módulo 08) |
+| [MonthGrid](3-aprovado/MonthGrid/README.md) | `mfp-month-grid` + `--habit`; `__weekdays`, `__week`, `__day` (`--outside`, `--done`, `--skipped`, `--off`), `__number`, `__dots`, `__dot`, `__events`, `__more` | calendário e histórico de hábito (módulo 08) | aprovado (r04 do módulo 08) |
+
 ### Onboarding
 
 | Componente | Classes principais | Origem | Situação |
