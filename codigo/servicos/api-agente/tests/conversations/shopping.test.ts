@@ -135,10 +135,10 @@ describe('the shopping list, with the real services', () => {
 
 describe('an amount to buy', () => {
   it('is always rounded up, as on the screen', () => {
-    expect(buyingLabel({ value: 321.4, unit: 'g' }, 'pt-BR')).toBe('325 g');
-    expect(buyingLabel({ value: 996, unit: 'mL' }, 'pt-BR')).toBe('1 L');
-    expect(buyingLabel({ value: 1391, unit: 'g' }, 'pt-BR')).toBe('1,4 kg');
-    expect(buyingLabel({ value: 60, unit: 'g', measure: { quantity: 1.2, measureName: 'slice' } }, 'pt-BR')).toBe('2 fatias');
-    expect(buyingLabel({ value: 2000, unit: 'mL' }, 'en-US')).toBe('2 L');
+    expect(buyingLabel({ value: 321.4, unit: 'g' }, { member: {}, locale: 'pt-BR' })).toBe('325 g');
+    expect(buyingLabel({ value: 996, unit: 'mL' }, { member: {}, locale: 'pt-BR' })).toBe('1 L');
+    expect(buyingLabel({ value: 1391, unit: 'g' }, { member: {}, locale: 'pt-BR' })).toBe('1,4 kg');
+    expect(buyingLabel({ value: 60, unit: 'g', measure: { quantity: 1.2, measureName: 'slice' } }, { member: {}, locale: 'pt-BR' })).toBe('2 fatias');
+    expect(buyingLabel({ value: 2000, unit: 'mL' }, { member: {}, locale: 'en-US' })).toBe('2 L');
   });
 });

@@ -1,8 +1,7 @@
 import { randomUUID } from 'node:crypto';
-import type { Locale } from '../../../domain/message-request.ts';
 import type { ToolContext, ToolOutcome } from '../../../ports/tools.ts';
 import { card } from './confirmation-card.ts';
-import { joined, numberLabel, portionLabel, textOf } from './labels.ts';
+import { joined, numberLabel, portionLabel, textOf, type Reader } from './labels.ts';
 import { invalid, isRefusal, outcomeOf, type Read, type Refusal } from './reads.ts';
 import type { DescribeDirect, DirectCommand } from './results.ts';
 import type { ServiceClient } from './service-client.ts';
@@ -34,21 +33,23 @@ const MAX_CHECKED = 50;
 const upTo = (value: number, step: number): number => Math.round(Math.ceil(value / step - 1e-6) * step * 100) / 100;
 
 /** Easy to buy, and always enough, as on the screen: "2 fatias", "325 g", "1,4 kg". */
-export const buyingLabel = ({ value, unit, measure }: Amount, locale: Locale): string => {
-  if (measure) return portionLabel(upTo(measure.quantity, 1), measure.measureName, locale);
+export const buyingLabel = ({ value, unit, measure }: Amount, reader: Reader): string => {
+  const { locale } = reader;
+  if (measure) return portionLabel(upTo(measure.quantity, 1), measure.measureName, reader);
   const rounded = upTo(value, 5);
   return rounded < 1000 ? `${numberLabel(rounded, locale)} ${unit}` : `${numberLabel(upTo(value / 1000, 0.01), locale)} ${unit === 'mL' ? 'L' : 'kg'}`;
 };
 
 const nameOf = (item: Item): string => (item.kind === 'written' ? item.text : item.food.name);
 
-const forModel = ({ toBuy, checked }: ShoppingList, locale: Locale) => {
-  const line = (item: Item) => ({ itemId: item.itemId, item: item.kind === 'written' ? item.text : `${item.food.name}, ${buyingLabel(item.amount, locale)}` });
+const forModel = ({ toBuy, checked }: ShoppingList, reader: Reader) => {
+  const line = (item: Item) => ({ itemId: item.itemId, item: item.kind === 'written' ? item.text : `${item.food.name}, ${buyingLabel(item.amount, reader)}` });
   return { toBuy: toBuy.map(line), checked: checked.slice(0, MAX_CHECKED).map(line), ...(checked.length > MAX_CHECKED ? { olderChecked: checked.length - MAX_CHECKED } : {}) };
 };
 
 /** On the first use, the system makes the list from the approved menus, as opening the screen does. */
-export const shoppingAnswer = async (services: ServiceClient, { caller, member, conversationId, locale }: ToolContext, ask: () => Promise<ToolOutcome>): Promise<ToolOutcome> => {
+export const shoppingAnswer = async (services: ServiceClient, context: ToolContext, ask: () => Promise<ToolOutcome>): Promise<ToolOutcome> => {
+  const { caller, member, conversationId } = context;
   let outcome = await ask();
   if (outcome.state === 'ok' && !(outcome.result as ShoppingList).ready) {
     const prepared = outcomeOf(await services.send(caller, 'nutrition', 'PrepareShoppingList', { body: { familyId: member.familyId }, conversationId, idempotencyKey: randomUUID() }));
@@ -62,7 +63,7 @@ export const shoppingAnswer = async (services: ServiceClient, { caller, member, 
   if (outcome.state !== 'ok') return outcome;
   const list = outcome.result as ShoppingList;
   // Still not there: an empty list here would be a wrong answer.
-  return list.ready ? { state: 'ok', result: forModel(list, locale) } : { state: 'failed' };
+  return list.ready ? { state: 'ok', result: forModel(list, context) } : { state: 'failed' };
 };
 
 const listOf = (read: Read): Promise<ShoppingList> => read<ShoppingList>('nutrition', 'GetShoppingList');
