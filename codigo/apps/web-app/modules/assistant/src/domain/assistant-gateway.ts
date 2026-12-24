@@ -45,10 +45,16 @@ export class NotInFamilyError extends Error {
   override readonly name = 'NotInFamilyError';
 }
 
+/** The person deleted the conversation, here or on another device, or its 90 days are over (RF-IA-CONVERSA-009). */
+export class ConversationGoneError extends Error {
+  override readonly name = 'ConversationGoneError';
+}
+
 /** Outbound port of the assistant: the api-agente service. */
 export interface AssistantGateway {
   /** Fails with `NotInFamilyError` for who is in no family. */
   start(options?: { readonly signal?: AbortSignal }): Promise<AssistantStart>;
+  /** Fails with `ConversationGoneError` when the service no longer keeps it. */
   conversation(conversationId: string, options?: { readonly signal?: AbortSignal }): Promise<Conversation>;
   /** Every conversation of the person, newest first (RF-IA-CONVERSA-009). */
   conversations(options?: { readonly signal?: AbortSignal }): Promise<readonly ConversationSummary[]>;
@@ -56,7 +62,7 @@ export interface AssistantGateway {
   actions(options?: { readonly signal?: AbortSignal }): Promise<readonly AssistantAction[]>;
   deleteConversation(conversationId: string): Promise<void>;
   deleteAllConversations(): Promise<void>;
-  /** The answer as it arrives. Fails when the request is not accepted or the connection falls. */
+  /** The answer as it arrives. Fails when the request is not accepted or the connection falls, with `ConversationGoneError` as above. */
   send(request: AssistantRequest, options?: { readonly signal?: AbortSignal }): AsyncIterable<AnswerEvent>;
   /** The touch on a confirmation card. Safe to repeat: the service carries out an action only once. */
   decide(pendingActionId: string, decision: Decision): Promise<Resolution>;

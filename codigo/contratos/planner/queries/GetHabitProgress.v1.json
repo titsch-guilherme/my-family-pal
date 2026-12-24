@@ -1,0 +1,156 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://my-family-pal.com/contracts/planner/queries/GetHabitProgress.v1.json",
+  "title": "GetHabitProgress",
+  "description": "Um mês de uma rotina de um membro: dias previstos e feitos, sequência e recorde. Calculado na leitura.",
+  "x-contract": {
+    "id": "QRY-GetHabitProgress",
+    "service": "planner",
+    "route": "GET /api/planner/v1/queries/GetHabitProgress",
+    "authorization": "qualquer membro da família; dependent com conta (só as próprias)",
+    "requirements": [
+      "RF-TAR-HABITO-001",
+      "RF-TAR-HABITO-002"
+    ]
+  },
+  "x-assistant": {
+    "exposed": true,
+    "tool": "get_habit_progress",
+    "confirmation": "none",
+    "description": "Um mês de uma rotina de um membro: dias previstos e feitos, sequência e recorde. Calculado na leitura."
+  },
+  "type": "object",
+  "properties": {
+    "params": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "familyId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "description": "Identificador opaco (ULID)."
+        },
+        "seriesId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "description": "Série da tarefa (ULID)."
+        },
+        "memberId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "description": "Membro da família (ULID)."
+        },
+        "month": {
+          "type": "string",
+          "pattern": "^[0-9]{4}-(0[1-9]|1[0-2])$",
+          "description": "Mês (AAAA-MM), até 12 meses atrás."
+        },
+        "today": {
+          "type": "string",
+          "format": "date",
+          "description": "Data de hoje no aparelho (AAAA-MM-DD). O serviço aceita até um dia de diferença da data em UTC (ADR-0087)."
+        },
+        "versions": {
+          "type": "string",
+          "maxLength": 4000,
+          "pattern": "^[a-z]+/[^/:,]+:[1-9][0-9]{0,9}(,[a-z]+/[^/:,]+:[1-9][0-9]{0,9}){0,49}$",
+          "description": "Pares `<tipo>/<id>:<versão>` separados por vírgula, como vieram em `versions` de commands aceitos (ADR-0078). A query espera só os tipos de documento que lê; enquanto algum estiver atrás na projeção, responde 409 `projection-behind` com `Retry-After`."
+        }
+      },
+      "required": [
+        "familyId",
+        "seriesId",
+        "memberId",
+        "month",
+        "today"
+      ],
+      "description": "Parâmetros da query string."
+    },
+    "result": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60,
+          "pattern": "^\\S(.*\\S)?$",
+          "description": "1 a 60 caracteres, sem espaços nas pontas."
+        },
+        "icon": {
+          "oneOf": [
+            {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9-]*$",
+              "maxLength": 40
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Id do ícone do conjunto do app (ex.: `trash`). Sem ele, vale o ícone padrão. Decorativo: o leitor de tela lê só o título."
+        },
+        "days": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "date": {
+                "type": "string",
+                "format": "date",
+                "description": "Data (AAAA-MM-DD), sem hora nem fuso (DEC-1244)."
+              },
+              "state": {
+                "type": "string",
+                "enum": [
+                  "done",
+                  "partial",
+                  "skipped",
+                  "blank",
+                  "planned"
+                ],
+                "description": "Feito, feito em parte das partes do dia, pulado, em branco ou ainda por vir."
+              }
+            },
+            "required": [
+              "date",
+              "state"
+            ]
+          },
+          "minItems": 0,
+          "maxItems": 31,
+          "description": "Só os dias previstos."
+        },
+        "doneDays": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 31
+        },
+        "streak": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 366,
+          "description": "Sequência atual (RN-TAR-HABITO-003, -004)."
+        },
+        "record": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 366,
+          "description": "Maior sequência dos últimos 12 meses."
+        }
+      },
+      "required": [
+        "title",
+        "icon",
+        "days",
+        "doneDays",
+        "streak",
+        "record"
+      ]
+    }
+  }
+}
