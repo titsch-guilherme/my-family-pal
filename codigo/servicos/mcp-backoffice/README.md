@@ -15,7 +15,7 @@ Pacote `@mfp/mcp-backoffice`: Fastify num Lambda, com o SDK oficial do MCP (`@mo
 | Pasta | O que tem |
 |---|---|
 | `src/domain` | A ferramenta derivada do contrato, a resposta, os erros e o limite de chamadas |
-| `src/application` | A chamada de uma ferramenta: escolhe a etapa e chama a API de gestão |
+| `src/application` | A lista pelos papéis do operador e a chamada de uma ferramenta: escolhe a etapa e chama a API de gestão |
 | `src/adapters/inbound/http` | Rota `/mcp`, metadados do recurso protegido e o servidor MCP |
 | `src/adapters/outbound` | Validação do token do operador e cliente HTTP da API de gestão |
 | `src/generated` | Lista dos contratos administrativos. Não editar: `pnpm generate:tools` |
@@ -33,7 +33,7 @@ Fora do ambiente local, a ferramenta só aparece quando algum serviço implement
 pnpm --filter @mfp/mcp-backoffice run "/^(typecheck|test|build)$/"
 ```
 
-Para usar com a API de gestão local, suba as duas e aponte `API_BASE_URL` para ela. O token local é `<operador>:<papel>,<papel>`, como `rafa:platform-admin`, e a API precisa de `OPERATOR_CLIENTS='{"local-mcp":"mcp"}'`.
+Para usar com a API de gestão local, suba as duas e aponte `API_BASE_URL` para ela. O token local é o operador, como `rafa`, e os papéis são os que a API tem para ele. A API precisa de `OPERATOR_CLIENTS='{"local-mcp":"mcp"}'`.
 
 ## Variáveis
 
