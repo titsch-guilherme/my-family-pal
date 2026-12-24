@@ -41,6 +41,7 @@ Para usar com a API de gestão local, suba as duas e aponte `API_BASE_URL` para 
 |---|---|
 | `RESOURCE_URL` | Endereço público do servidor, que é também a audiência do token |
 | `API_BASE_URL` | Origem da API de gestão, a única que recebe o token do operador |
+| `DASHBOARD_URL` | Origem do painel, para o link da página que aprova uma ação com a passkey |
 | `USER_POOL_ID` | Pool dos operadores |
 | `MCP_CLIENT_IDS` | Clientes MCP cadastrados, separados por vírgula |
 | `PSEUDONYM_SECRET` (ou `PSEUDONYM_SECRET_ID`) | Segredo do `actor_hash` dos logs |
