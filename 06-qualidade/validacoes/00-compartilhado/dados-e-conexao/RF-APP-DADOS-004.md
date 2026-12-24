@@ -17,27 +17,27 @@ Formato e regras: [`06-qualidade/validacoes`](../../README.md).
 
 Gerada pelo `validacao.py` (não edite à mão): o hash de cada artefato que esta validação cobre e a execução que o validou. `—` = ainda não validado. Se um artefato muda, o registro fica **a revalidar** (ver [Revisitar após mudança](../../README.md#revisitar-a-validação-quando-algo-muda)).
 
-| Tipo | Artefato | Hash | Validado por |
-|---|---|---|---|
-| RF | `RF-APP-DADOS-004` | `f7962b822b81002c` | E1 |
-| Cenário | `Ação que muda dados da família` | `182c3038167c0cf0` | E1 |
-| Cenário | `Nada é enfileirado` | `ee6fc46d00806c7f` | E1 |
-| Cenário | `A ação volta com a conexão` | `591f863ff9c04c1c` | E1 |
-| RN | `RN-APP-DADOS-005` | `e11f3ee9744d5521` | E1 |
-| Tela | `compartilhado/DadosEConexao` | `b1fbc59349abd50b` | E8 |
-| Componente | `ActionDock` | `d67f7589857e9fd0` | E4 |
-| Componente | `Avatar` | `6401c9f0d21fa338` | E1 |
-| Componente | `Badge` | `ee6d5a9ea892e214` | E1 |
-| Componente | `Banner` | `ccded58ba9b878c6` | E1 |
-| Componente | `Button` | `14619664fcc3d575` | E1 |
-| Componente | `IconButton` | `9f61e15a74322502` | E1 |
-| Componente | `ListItem` | `e28783b7588ad6d2` | E1 |
-| Componente | `NavigationRail` | `6018bfc482d1154d` | E8 |
-| Componente | `ProgressBar` | `0eee6fe36a1ffd6d` | E1 |
-| Componente | `Skeleton` | `8c231d77db883013` | E4 |
-| Componente | `Snackbar` | `4043294fb5739ed8` | E8 |
-| Componente | `TabBar` | `09a5d97222cbf08e` | E1 |
-| Componente | `TopBar` | `b587f4f3dccd38b7` | E1 |
+| Tipo | Artefato | Hash | Validado por | Falta revalidar |
+|---|---|---|---|---|
+| RF | `RF-APP-DADOS-004` | `f7962b822b81002c` | E1 | — |
+| Cenário | `Ação que muda dados da família` | `182c3038167c0cf0` | E1 | — |
+| Cenário | `Nada é enfileirado` | `ee6fc46d00806c7f` | E1 | — |
+| Cenário | `A ação volta com a conexão` | `591f863ff9c04c1c` | E1 | — |
+| RN | `RN-APP-DADOS-005` | `e11f3ee9744d5521` | E1 | — |
+| Tela | `compartilhado/DadosEConexao` | `b1fbc59349abd50b` | E7 | and |
+| Componente | `ActionDock` | `d67f7589857e9fd0` | E4 | — |
+| Componente | `Avatar` | `6401c9f0d21fa338` | E1 | — |
+| Componente | `Badge` | `ee6d5a9ea892e214` | E1 | — |
+| Componente | `Banner` | `ccded58ba9b878c6` | E1 | — |
+| Componente | `Button` | `14619664fcc3d575` | E1 | — |
+| Componente | `IconButton` | `9f61e15a74322502` | E1 | — |
+| Componente | `ListItem` | `e28783b7588ad6d2` | E1 | — |
+| Componente | `NavigationRail` | `6018bfc482d1154d` | E7 | and |
+| Componente | `ProgressBar` | `0eee6fe36a1ffd6d` | E1 | — |
+| Componente | `Skeleton` | `8c231d77db883013` | E4 | — |
+| Componente | `Snackbar` | `4043294fb5739ed8` | E8 | and |
+| Componente | `TabBar` | `09a5d97222cbf08e` | E1 | — |
+| Componente | `TopBar` | `b587f4f3dccd38b7` | E1 | — |
 
 ## 1. Critérios de aceite → testes
 
@@ -45,19 +45,19 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 
 | Critério | Componente | Nível | Teste | Onde roda | Execução | Resultado |
 |---|---|---|---|---|---|---|
-| C01 Ação que muda dados da família | and | unidade | `codigo/apps/app-android/feature/family/src/test/kotlin/com/myfamilypal/feature/family/DataAndConnectionTest.kt` | Local (JVM, Gradle) | E8 | passou |
-| C01 Ação que muda dados da família | and | mockado (app mock inteiro na JVM: Robolectric + Compose, adaptadores em memória) | `codigo/apps/app-android/app/src/testMock/kotlin/com/myfamilypal/app/ui/MainFlowMockedTest.kt` | Local (JVM, Gradle) | E8 | passou |
+| C01 Ação que muda dados da família | and | unidade | `codigo/apps/app-android/feature/family/src/test/kotlin/com/myfamilypal/feature/family/DataAndConnectionTest.kt` | Local (JVM, Gradle) | E4 | passou |
+| C01 Ação que muda dados da família | and | mockado (app mock inteiro na JVM: Robolectric + Compose, adaptadores em memória) | `codigo/apps/app-android/app/src/testMock/kotlin/com/myfamilypal/app/ui/MainFlowMockedTest.kt` | Local (JVM, Gradle) | E4 | passou |
 | C01 Ação que muda dados da família | ios | mockado (modelo da tela + gateway em memória e conexão simulada) | `codigo/apps/app-ios/Packages/Features/Family/Tests/MFPFeatureFamilyTests/DataAndConnectionTests.swift` | Local (swift test, macOS) | E7 | passou |
 | C01 Ação que muda dados da família | ios | mockado (app Mock, tela hospedada) | `codigo/apps/app-ios/MyFamilyPalMockTests/NavigationSnapshotTests.swift` | Local (Xcode, simulador de iPhone) | E7 | passou |
 | C01 Ação que muda dados da família | web | mockado (React com adaptadores simulados) | `codigo/apps/web-app/modules/family/tests/rf-app-dados.test.tsx` | Local (Vitest) | E8 | passou |
-| C02 Nada é enfileirado | and | unidade | `codigo/apps/app-android/feature/family/src/test/kotlin/com/myfamilypal/feature/family/DataAndConnectionTest.kt` | Local (JVM, Gradle) | E8 | passou |
-| C02 Nada é enfileirado | and | mockado (app mock inteiro na JVM: Robolectric + Compose, adaptadores em memória) | `codigo/apps/app-android/app/src/testMock/kotlin/com/myfamilypal/app/ui/MainFlowMockedTest.kt` | Local (JVM, Gradle) | E8 | passou |
+| C02 Nada é enfileirado | and | unidade | `codigo/apps/app-android/feature/family/src/test/kotlin/com/myfamilypal/feature/family/DataAndConnectionTest.kt` | Local (JVM, Gradle) | E4 | passou |
+| C02 Nada é enfileirado | and | mockado (app mock inteiro na JVM: Robolectric + Compose, adaptadores em memória) | `codigo/apps/app-android/app/src/testMock/kotlin/com/myfamilypal/app/ui/MainFlowMockedTest.kt` | Local (JVM, Gradle) | E4 | passou |
 | C02 Nada é enfileirado | ios | unidade | `codigo/apps/app-ios/Packages/Features/Family/Tests/MFPFeatureFamilyTests/DataAndConnectionTests.swift` | Local (swift test, macOS) | E7 | passou |
 | C02 Nada é enfileirado | ios | mockado (modelo da tela + gateway em memória e conexão simulada) | `codigo/apps/app-ios/Packages/Features/Family/Tests/MFPFeatureFamilyTests/DataAndConnectionTests.swift` | Local (swift test, macOS) | E7 | passou |
 | C02 Nada é enfileirado | web | unidade | `codigo/apps/web-app/modules/family/tests/rf-app-dados.test.tsx` | Local (Vitest) | E8 | passou |
 | C02 Nada é enfileirado | web | mockado (React com adaptadores simulados) | `codigo/apps/web-app/modules/family/tests/rf-app-dados.test.tsx` | Local (Vitest) | E8 | passou |
-| C03 A ação volta com a conexão | and | unidade | `codigo/apps/app-android/feature/family/src/test/kotlin/com/myfamilypal/feature/family/DataAndConnectionTest.kt` | Local (JVM, Gradle) | E8 | passou |
-| C03 A ação volta com a conexão | and | mockado (app mock inteiro na JVM: Robolectric + Compose, adaptadores em memória) | `codigo/apps/app-android/app/src/testMock/kotlin/com/myfamilypal/app/ui/MainFlowMockedTest.kt` | Local (JVM, Gradle) | E8 | passou |
+| C03 A ação volta com a conexão | and | unidade | `codigo/apps/app-android/feature/family/src/test/kotlin/com/myfamilypal/feature/family/DataAndConnectionTest.kt` | Local (JVM, Gradle) | E4 | passou |
+| C03 A ação volta com a conexão | and | mockado (app mock inteiro na JVM: Robolectric + Compose, adaptadores em memória) | `codigo/apps/app-android/app/src/testMock/kotlin/com/myfamilypal/app/ui/MainFlowMockedTest.kt` | Local (JVM, Gradle) | E4 | passou |
 | C03 A ação volta com a conexão | ios | mockado (modelo da tela + gateway em memória e conexão simulada) | `codigo/apps/app-ios/Packages/Features/Family/Tests/MFPFeatureFamilyTests/DataAndConnectionTests.swift` | Local (swift test, macOS) | E7 | passou |
 | C03 A ação volta com a conexão | web | mockado (React com adaptadores simulados) | `codigo/apps/web-app/modules/family/tests/rf-app-dados.test.tsx` | Local (Vitest) | E8 | passou |
 
@@ -74,7 +74,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E5 | 2026-12-17 | `1833398ad` | Local macOS: Vitest e Chromium | passou | PR titsch-guilherme/my-family-pal#256; web: shell 80, família 158, metas 104, alimentos 129, treinos 164, receitas 31, ui-web 84 e navegação 44 testes; `check-keyboard.mjs` com 16 conferências; 28 capturas comparadas, todas acima de 95% |
 | E6 | 2026-12-18 | `268ec3a2f` | Local macOS: Xcode, simulador de iPhone e swift test | passou | PR titsch-guilherme/my-family-pal#266; iPhone: interface (teclado esconde a barra, membro e seção mantidos em Saúde), tela hospedada (gaveta, ação indisponível, entrada, Mais) e swift test; capturas 115 de 115 |
 | E7 | 2026-12-24 | `5284a3059` | Local macOS: swift test e Xcode, simulador de iPhone | passou | PR titsch-guilherme/my-family-pal#544; iPhone: família 233 testes, rodados em `43176b263`, cujo código do app é idêntico; tela hospedada `dados-acao-indisponivel` e `dados-sem-conexao`, com as capturas acima de 95% |
-| E8 | 2026-12-24 | `36b8c0c96` | Local (Linux, contêiner da nuvem): Gradle JVM e Vitest | passou | PR titsch-guilherme/my-family-pal#544; só as suítes que citam os critérios: Android `DataAndConnectionTest` 18 e `MainFlowMockedTest` 11 testes, no código do PR 528; web `rf-app-dados.test.tsx` 24 testes, em `9081aea53` |
+| E8 | 2026-12-24 | `9081aea53` | Local (Linux, contêiner da nuvem): Vitest | passou | PR titsch-guilherme/my-family-pal#544; só a suíte que cita os critérios: web `rf-app-dados.test.tsx` 24 testes |
 
 ## 3. RNF verificados junto
 
@@ -94,7 +94,7 @@ Uma linha por rodada, escrita pelo `validacao.py revalidar` (`V1` = validação 
 | V5 | 2026-12-17 | só web: Tela `compartilhado/DadosEConexao` 6ebdc280→b1fbc593; Componente `NavigationRail` 4feab192→6018bfc4 | C01, C02, C03 | — | E5 |
 | V6 | 2026-12-17 | só ios: Tela `compartilhado/DadosEConexao` falta em and, ios; Componente `NavigationRail` falta em and, ios | C01, C02, C03 | — | E6 |
 | V7 | 2026-12-24 | só ios: Tela `compartilhado/DadosEConexao` falta em and; Componente `NavigationRail` falta em and; Componente `Snackbar` 40edabe7→4043294f | C01, C02, C03 | — | E7 |
-| V8 | 2026-12-24 | só and, web: Tela `compartilhado/DadosEConexao` falta em and; Componente `NavigationRail` falta em and; Componente `Snackbar` falta em and, web | C01, C02, C03 | — | E8 |
+| V8 | 2026-12-24 | só web: Componente `Snackbar` falta em and, web | C01, C02, C03 | — | E8 |
 
 ## 5. Critérios retirados
 
