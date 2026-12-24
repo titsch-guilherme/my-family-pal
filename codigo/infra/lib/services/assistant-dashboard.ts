@@ -25,7 +25,7 @@ export const assistantDashboard = (scope: Construct, name: string, logGroup: ILo
           'filter event = "turn.completed"',
           'stats count(*) as pedidos, sum(input_tokens) as entrada, sum(output_tokens) as saida, sum(cache_read_tokens) as cache_lido, sum(cache_write_tokens) as cache_gravado, pct(duration_ms, 50) as p50_ms, pct(duration_ms, 95) as p95_ms by bin(1d)',
         ),
-        events('Falhas, recusas e limites', 'filter event in ["turn.failed", "turn.refused", "turn.limited", "tool.blocked"]', 'stats count(*) as total by event, coalesce(reason, limit) as motivo', 'sort total desc'),
+        events('Falhas, recusas e limites', 'filter event in ["turn.failed", "turn.refused", "turn.limited", "tool.blocked"]', 'stats count(*) as total by event, coalesce(reason, `limit`) as motivo', 'sort total desc'),
       ],
       [
         events('Ferramentas', 'filter event = "tool.finished"', 'stats count(*) as chamadas, pct(duration_ms, 95) as p95_ms by tool, outcome', 'sort chamadas desc'),
