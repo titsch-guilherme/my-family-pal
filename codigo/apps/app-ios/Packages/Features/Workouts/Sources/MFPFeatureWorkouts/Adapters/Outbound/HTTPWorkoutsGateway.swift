@@ -384,10 +384,10 @@ public actor HTTPWorkoutsGateway: WorkoutsGateway {
 
     public func logSession(_ log: QuickLog) async throws {
         let fid = try await familyId()
-        // The session id is the idempotency key: a second try does not log the workout twice.
+        // The service knows the session by its id and answers a repeated one with the saved session. The id is not the
+        // idempotency key: sent again with another duration after a lost answer, the key would be refused (409) for good.
         try await command(HealthWorkoutsContracts.logWorkoutSessionPath,
                           LogWorkoutSessionRequest(familyId: fid, memberId: log.memberId, sessionId: log.sessionId, workoutId: log.workoutId,
-                                                   performedAt: Self.iso(log.performedAt), durationMinutes: log.durationMinutes),
-                          idempotencyKey: log.sessionId)
+                                                   performedAt: Self.iso(log.performedAt), durationMinutes: log.durationMinutes))
     }
 }

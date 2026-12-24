@@ -113,6 +113,18 @@ import Testing
                             "LogWorkoutSession"])
     }
 
+    @Test("[RF-SAU-TREINO-007] C04 the quick log sent again does not reuse the session id as the idempotency key")
+    func quickLogKeys() async throws {
+        let (gw, t) = gateway(Self.routes())
+        for minutes in [62, 40] {
+            try await gw.logSession(QuickLog(sessionId: "s-quick", memberId: World.g, workoutId: "w-1", performedAt: at(12, 8, 8, 14), durationMinutes: minutes))
+        }
+        let keys = t.requests.filter { $0.url!.lastPathComponent == "LogWorkoutSession" }
+            .compactMap { $0.value(forHTTPHeaderField: "Idempotency-Key") }
+        // The same key with another duration would be refused (409) for good, although the workout was already logged.
+        #expect(keys.count == 2 && Set(keys).count == 2 && !keys.contains("s-quick"))
+    }
+
     @Test("B3 B4 every health call of the workouts gateway carries X-Time-Zone; family calls don't")
     func timeZoneHeader() async throws {
         let (gw, t) = gateway(Self.routes(), timeZone: "Asia/Tokyo")
