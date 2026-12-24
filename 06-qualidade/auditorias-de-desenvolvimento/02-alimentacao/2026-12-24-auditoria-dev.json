@@ -1,8 +1,8 @@
 {
   "modulo": "02-alimentacao",
   "titulo": "02-alimentacao",
-  "gerado_em": "2026-12-24T19:11:30",
-  "sha": "93b0cbf5b",
+  "gerado_em": "2026-12-24T19:13:55",
+  "sha": "0044eb1c3",
   "rfs": [
     {
       "id": "RF-ALI-ALIMENTO-001",
@@ -10779,7 +10779,7 @@
         {
           "componente": "servico-alimentacao",
           "caminho": "11-especificacoes/02-alimentacao/catalogo-de-alimentos/RF-ALI-ALIMENTO-018/servico-alimentacao.md",
-          "status": "a atualizar",
+          "status": "implementada",
           "prontidao": "pronta"
         },
         {
@@ -10797,7 +10797,7 @@
         {
           "componente": "web-app",
           "caminho": "11-especificacoes/02-alimentacao/catalogo-de-alimentos/RF-ALI-ALIMENTO-018/web-app.md",
-          "status": "a atualizar",
+          "status": "implementada",
           "prontidao": "pronta"
         }
       ],
@@ -11282,7 +11282,7 @@
           "chave": "specs",
           "rotulo": "Specs implementadas em todos os componentes",
           "status": "falha",
-          "detalhe": "servico-alimentacao: a atualizar; Android: a fazer; iOS: a fazer; Web: a atualizar"
+          "detalhe": "Android: a fazer; iOS: a fazer"
         },
         {
           "chave": "registro",
