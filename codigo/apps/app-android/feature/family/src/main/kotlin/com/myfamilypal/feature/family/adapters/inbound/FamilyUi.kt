@@ -28,6 +28,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
@@ -105,6 +106,7 @@ internal fun ShowLeftNotice(snackbar: SnackbarHostState) {
 internal fun CollectEffects(effects: Flow<FamilyEffect>, snackbar: SnackbarHostState, onShareUnknown: () -> Unit = {}, messageArg: () -> String = { "" }) {
     val navigator = LocalMfpNavigator.current
     val context = LocalContext.current
+    val resources by rememberUpdatedState(LocalResources.current)
     // Read when the message is sent: the name typed in the form is not known when the screen opens.
     val arg by rememberUpdatedState(messageArg)
     val chooser = stringResource(R.string.share_chooser)
@@ -114,7 +116,7 @@ internal fun CollectEffects(effects: Flow<FamilyEffect>, snackbar: SnackbarHostS
                 is FamilyEffect.Navigate -> if (effect.replace) navigator.replace(effect.route) else navigator.navigate(effect.route)
                 FamilyEffect.Back -> navigator.back()
                 is FamilyEffect.Snackbar -> {
-                    val text = context.getString(messageText(effect.message), arg())
+                    val text = resources.getString(messageText(effect.message), arg())
                     // Showing waits for the notice to go away, and would hold the way back for as long.
                     if (effect.message.leavesScreen) LeftNotice.leave(text) else snackbar.showSnackbar(text)
                 }
