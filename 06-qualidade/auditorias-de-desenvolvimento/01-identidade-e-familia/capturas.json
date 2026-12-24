@@ -10128,9 +10128,9 @@
       "tema": "claro",
       "descricao": "Primeira abertura: os três cartões guardam o lugar",
       "roteiro": "inicio-dependente-carregando",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4600: servidor desta worktree (pid 89645)",
-      "sha": "f8f3a4cbe",
-      "capturado_em": "2026-12-23T21:54:07",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4600: servidor desta worktree (pid 42068)",
+      "sha": "a89e48e29",
+      "capturado_em": "2026-12-24T15:42:09",
       "origem": "playwright"
     },
     {
@@ -10147,9 +10147,9 @@
       "tema": "claro",
       "descricao": "Primeira abertura: os três cartões guardam o lugar",
       "roteiro": "inicio-dependente-carregando",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4600: servidor desta worktree (pid 89645)",
-      "sha": "f8f3a4cbe",
-      "capturado_em": "2026-12-23T21:54:10",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4600: servidor desta worktree (pid 42068)",
+      "sha": "a89e48e29",
+      "capturado_em": "2026-12-24T15:42:11",
       "origem": "playwright"
     },
     {
@@ -10168,9 +10168,9 @@
       "tema": "claro",
       "descricao": "Início da dependente com conta vinculada: metas, cardápio de hoje, objetivos e treinos",
       "roteiro": "inicio-dependente",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4600: servidor desta worktree (pid 89645)",
-      "sha": "f8f3a4cbe",
-      "capturado_em": "2026-12-23T21:53:51",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4600: servidor desta worktree (pid 42068)",
+      "sha": "a89e48e29",
+      "capturado_em": "2026-12-24T15:41:53",
       "origem": "playwright"
     },
     {
@@ -10187,9 +10187,9 @@
       "tema": "claro",
       "descricao": "Saúde fora do ar: só o cartão de objetivos e treinos falha",
       "roteiro": "inicio-dependente-erro",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4600: servidor desta worktree (pid 89645)",
-      "sha": "f8f3a4cbe",
-      "capturado_em": "2026-12-23T21:54:13",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4600: servidor desta worktree (pid 42068)",
+      "sha": "a89e48e29",
+      "capturado_em": "2026-12-24T15:42:14",
       "origem": "playwright"
     },
     {
@@ -10206,9 +10206,9 @@
       "tema": "claro",
       "descricao": "Saúde fora do ar: só o cartão de objetivos e treinos falha",
       "roteiro": "inicio-dependente-erro",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4600: servidor desta worktree (pid 89645)",
-      "sha": "f8f3a4cbe",
-      "capturado_em": "2026-12-23T21:54:15",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4600: servidor desta worktree (pid 42068)",
+      "sha": "a89e48e29",
+      "capturado_em": "2026-12-24T15:42:16",
       "origem": "playwright"
     },
     {
@@ -10227,9 +10227,9 @@
       "tema": "claro",
       "descricao": "Início da dependente com conta vinculada: metas, cardápio de hoje, objetivos e treinos",
       "roteiro": "inicio-dependente",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4600: servidor desta worktree (pid 89645)",
-      "sha": "f8f3a4cbe",
-      "capturado_em": "2026-12-23T21:53:57",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4600: servidor desta worktree (pid 42068)",
+      "sha": "a89e48e29",
+      "capturado_em": "2026-12-24T15:41:58",
       "origem": "playwright"
     },
     {
@@ -10248,9 +10248,9 @@
       "tema": "claro",
       "descricao": "Início da dependente com conta vinculada: metas, cardápio de hoje, objetivos e treinos",
       "roteiro": "inicio-dependente",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4600: servidor desta worktree (pid 89645)",
-      "sha": "f8f3a4cbe",
-      "capturado_em": "2026-12-23T21:53:59",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4600: servidor desta worktree (pid 42068)",
+      "sha": "a89e48e29",
+      "capturado_em": "2026-12-24T15:42:00",
       "origem": "playwright"
     },
     {
@@ -10269,9 +10269,9 @@
       "tema": "claro",
       "descricao": "Início da dependente com conta vinculada: metas, cardápio de hoje, objetivos e treinos",
       "roteiro": "inicio-dependente",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4600: servidor desta worktree (pid 89645)",
-      "sha": "f8f3a4cbe",
-      "capturado_em": "2026-12-23T21:53:54",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4600: servidor desta worktree (pid 42068)",
+      "sha": "a89e48e29",
+      "capturado_em": "2026-12-24T15:41:55",
       "origem": "playwright"
     },
     {
@@ -10288,9 +10288,9 @@
       "tema": "claro",
       "descricao": "Sem metas, cardápio, objetivo nem plano: cada cartão diz o que falta",
       "roteiro": "inicio-dependente-vazio",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4600: servidor desta worktree (pid 89645)",
-      "sha": "f8f3a4cbe",
-      "capturado_em": "2026-12-23T21:54:01",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4600: servidor desta worktree (pid 42068)",
+      "sha": "a89e48e29",
+      "capturado_em": "2026-12-24T15:42:03",
       "origem": "playwright"
     },
     {
@@ -10307,9 +10307,9 @@
       "tema": "claro",
       "descricao": "Sem metas, cardápio, objetivo nem plano: cada cartão diz o que falta",
       "roteiro": "inicio-dependente-vazio",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4600: servidor desta worktree (pid 89645)",
-      "sha": "f8f3a4cbe",
-      "capturado_em": "2026-12-23T21:54:04",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4600: servidor desta worktree (pid 42068)",
+      "sha": "a89e48e29",
+      "capturado_em": "2026-12-24T15:42:06",
       "origem": "playwright"
     },
     {
@@ -11155,9 +11155,9 @@
       "tema": "claro",
       "descricao": "Preferências do adulto: idioma, unidades e personalizar navegação",
       "roteiro": "preferencias",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 32174)",
-      "sha": "f37f5d456",
-      "capturado_em": "2026-12-24T10:55:09",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4600: servidor desta worktree (pid 42068)",
+      "sha": "a89e48e29",
+      "capturado_em": "2026-12-24T15:41:47",
       "origem": "playwright"
     },
     {
@@ -11223,9 +11223,9 @@
       "tema": "claro",
       "descricao": "Preferências do adulto: idioma, unidades e personalizar navegação",
       "roteiro": "preferencias",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 32174)",
-      "sha": "f37f5d456",
-      "capturado_em": "2026-12-24T10:55:12",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4600: servidor desta worktree (pid 42068)",
+      "sha": "a89e48e29",
+      "capturado_em": "2026-12-24T15:41:50",
       "origem": "playwright"
     },
     {
