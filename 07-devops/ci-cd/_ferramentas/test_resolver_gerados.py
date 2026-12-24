@@ -59,14 +59,14 @@ class MergeTest(unittest.TestCase):
         self.git("add", "-A")
         self.git("commit", "-q", "-m", "x")
 
-    def merge(self, base, branch, main):
+    def merge(self, base, branch, main, conflict=True):
         self.commit(base)
         self.git("checkout", "-q", "-b", "branch")
         self.commit(branch)
         self.git("checkout", "-q", "main")
         self.commit(main)
         self.git("checkout", "-q", "branch")
-        self.assertNotEqual(self.git("merge", "--no-edit", "main", ok=False).returncode, 0)
+        self.assertEqual(self.git("merge", "--no-edit", "main", ok=False).returncode != 0, conflict)
         with contextlib.redirect_stdout(io.StringIO()):
             return rg.resolve(self.root)
 
@@ -98,6 +98,70 @@ class MergeTest(unittest.TestCase):
             {rg.MATRIX: matrix([old], test=False)})
         self.assertEqual(left, [])
         self.assertEqual((self.root / rg.MATRIX).read_text(encoding="utf-8"), matrix([old, new], test=False))
+
+    # ---- one file per record
+
+    DEC = rg.registros.REGISTERS["DEC"]
+
+    def old(self, *rows):
+        return "# Registro\n\nRegras.\n\n" + rg.registros.render("DEC", list(rows)) + "\n## Sem decisão\n\nNada.\n"
+
+    def dec(self, number, text, state="vigente"):
+        return f"| DEC-{number} | 2026-12-24 | {text} | web | Thread | {state} | perene |"
+
+    def new(self, *rows):
+        return {self.DEC.master: "# Registro\n\nRegras.\n\n## Sem decisão\n\nNada.\n",
+                **{f"{self.DEC.folder}/{r[2:9]}.md": rg.registros.render("DEC", [r]) for r in rows}}
+
+    def files(self):
+        return {p.stem: p.read_text(encoding="utf-8") for p in (self.root / self.DEC.folder).glob("*.md")}
+
+    def test_rows_of_the_branch_go_to_their_own_files(self):
+        a, b, a2, c, d = (self.dec(*x) for x in ((901, "A"), (902, "B"), (901, "A", "substituída por DEC-903"), (903, "C"), (904, "D")))
+        left = self.merge({self.DEC.master: self.old(a, b)}, {self.DEC.master: self.old(a2, c)}, self.new(a, b, d))
+        self.assertEqual(left, [])
+        self.assertEqual(self.files(), {i: rg.registros.render("DEC", [r]) for i, r in (("DEC-901", a2), ("DEC-903", c), ("DEC-904", d))})
+        self.assertEqual(rg.registros.problems(self.root), [])
+        self.git("commit", "-q", "--no-edit")
+
+    def test_id_taken_by_the_base_stays_as_a_conflict(self):
+        a = self.dec(901, "A")
+        left = self.merge({self.DEC.master: self.old(a)}, {self.DEC.master: self.old(a, self.dec(902, "Da branch"))},
+                          self.new(a, self.dec(902, "Da main")))
+        self.assertEqual(left, [f"{self.DEC.folder}/DEC-902.md"])
+        self.assertIn("<<<<<<<", self.files()["DEC-902"])
+        self.assertTrue(rg.registros.problems(self.root))
+
+    def test_second_run_keeps_what_the_thread_resolved(self):
+        a = self.dec(901, "A")
+        self.merge({self.DEC.master: self.old(a)}, {self.DEC.master: self.old(a, self.dec(902, "Da branch"))},
+                   self.new(a, self.dec(902, "Da main")))
+        chosen = rg.registros.render("DEC", [self.dec(902, "Da main")])
+        (self.root / self.DEC.folder / "DEC-902.md").write_text(chosen, encoding="utf-8")
+        self.git("add", "-A")
+        with contextlib.redirect_stdout(io.StringIO()):
+            self.assertEqual(rg.resolve(self.root), [])
+        self.assertEqual(self.files()["DEC-902"], chosen)
+
+    def test_mechanical_corrections_of_the_branch_become_a_file(self):
+        folder = "10-revisoes-de-requisitos/02-x/correcoes-mecanicas"
+        head = "# Correções\n\n| Data | Item |\n|---|---|\n| 2026-12-01 | A |\n"
+        left = self.merge({f"{folder}.md": head}, {f"{folder}.md": head + "| 2026-12-24 | B |\n"},
+                          {f"{folder}.md": None, f"{folder}/README.md": head.replace("| Data", "Uma por arquivo.\n\n| Data")},
+                          conflict=False)   # git follows the rename and commits the row in the README
+        self.assertEqual(left, [])
+        self.assertFalse((self.root / f"{folder}.md").exists())
+        self.assertNotIn("| B |", (self.root / folder / "README.md").read_text(encoding="utf-8"))
+        rows = [p.read_text(encoding="utf-8") for p in (self.root / folder).glob("2026-12-24-*.md")]
+        self.assertEqual([r.splitlines()[-1] for r in rows], ["| 2026-12-24 | B |"])
+
+    def test_first_mechanical_corrections_of_a_module(self):
+        folder, a = "10-revisoes-de-requisitos/08-x/correcoes-mecanicas", self.dec(901, "A")
+        left = self.merge({self.DEC.master: self.old(a)}, {f"{folder}.md": "# C\n\n| Data | Item |\n|---|---|\n| 2026-12-24 | B |\n"},
+                          self.new(a), conflict=False)
+        self.assertEqual(left, [])
+        self.assertEqual(rg.registros.problems(self.root), [])
+        self.assertEqual(len(list((self.root / folder).glob("2026-12-24-*.md"))), 1)
 
 
 if __name__ == "__main__":

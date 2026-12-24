@@ -100,6 +100,12 @@ A etapa de cada componente é a pasta do link (`2-em-revisao/…`, `3-aprovado/�
 | [EventItem](3-aprovado/EventItem/README.md) | `mfp-event-item` + `--tone-1..4`, `--all-day`, `--past`, `--busy`, `--layer`, `--stacked`, `--chip`; `__time`, `__content`, `__title`, `__meta`, `__who` | calendário da família (módulo 08) | aprovado (r04 do módulo 08) |
 | [MonthGrid](3-aprovado/MonthGrid/README.md) | `mfp-month-grid` + `--habit`; `__weekdays`, `__week`, `__day` (`--outside`, `--done`, `--skipped`, `--off`), `__number`, `__dots`, `__dot`, `__events`, `__more` | calendário e histórico de hábito (módulo 08) | aprovado (r04 do módulo 08) |
 
+### Onboarding
+
+| Componente | Classes principais | Origem | Situação |
+|---|---|---|---|
+| [ModuleScene](3-aprovado/ModuleScene/README.md) | `mfp-module-scene` + `--still`; `__n`, `__a`, `__b`, `__c`, `__d1` a `__d4` | `RF-ONB-MODULOS-004` | aprovado (r01 do módulo 09) |
+
 ### Backoffice
 
 | Componente | Classes principais | Origem | Situação |

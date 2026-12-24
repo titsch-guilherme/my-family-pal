@@ -20,7 +20,7 @@ SCREENS = DESIGN / "telas/3-aprovado"
 FLOWS = DESIGN / "fluxos/3-aprovado"
 PAGE = DESIGN / "fluxos/mapa-geral.html"
 IDF, ALI, SAU, LND, APP = "identidade-e-familia", "alimentacao", "saude-e-exercicios", "landing-page", "compartilhado"
-IA, BKO, TAR = "assistente-ia", "backoffice", "tarefas-e-calendario"
+IA, BKO, TAR, ONB = "assistente-ia", "backoffice", "tarefas-e-calendario", "onboarding"
 
 NODE_W, NODE_H, COL_W, ROW_H, PAD = 176, 54, 306, 80, 16
 
@@ -267,6 +267,16 @@ DIAGRAMS = [
     ], [
         ("chat", "history", "histórico"), ("history", "actions", "ações"), ("history", "mcp", "conectar"), ("history", "chat", "abrir"), ("chat", "app", "cartão"),
     ]),
+    ("Onboarding", "01. Apresentação e novidades", "Abre por cima do Início, uma vez por abertura do app.", [
+        X("home", 0, 1, "Início", "há módulo por ver"),
+        S("tour", 1, 0, "Apresentação dos módulos", "primeira vez, um por página", f"{ONB}/ApresentacaoModulos"),
+        S("resume", 1, 1, "Continuar", "fechou no meio", f"{ONB}/ApresentacaoModulos"),
+        S("news", 1, 2, "Novidades", "só o módulo que mudou", f"{ONB}/ApresentacaoModulos"),
+        X("back", 2, 1, "Início", "gravado no aparelho"),
+    ], [
+        ("home", "tour", "sem registro"), ("home", "resume", "faltou ver"), ("home", "news", "atualizou"),
+        ("tour", "back", "começar ou pular"), ("resume", "back", ""), ("news", "back", "entendi"),
+    ]),
     ("Backoffice", "Visão geral", "Painel web de operação, separado do app da família. A navegação lateral mostra os destinos que o papel permite.", [
         S("signin", 0, 3, "Entrar", "passkey", f"{BKO}/Entrar"),
         S("search", 1, 0, "Busca", "usuários e famílias", f"{BKO}/Busca"),
@@ -451,7 +461,8 @@ def main():
         out = Path(sys.argv[sys.argv.index("--previews") + 1])
         for folder, group in (("FlowOverview", "Geral"), ("FlowIdentity", "Identidade"), ("FlowFood", "Alimentação"),
                               ("FlowHealth", "Saúde"), ("FlowAssistant", "Assistente"), ("FlowLanding", "Landing"),
-                              ("FlowTasks", "Tarefas e calendário"), ("FlowBackoffice", "Backoffice")):
+                              ("FlowTasks", "Tarefas e calendário"), ("FlowOnboarding", "Onboarding"),
+                              ("FlowBackoffice", "Backoffice")):
             target = out / folder
             target.mkdir(parents=True, exist_ok=True)
             (target / "preview.html").write_text(

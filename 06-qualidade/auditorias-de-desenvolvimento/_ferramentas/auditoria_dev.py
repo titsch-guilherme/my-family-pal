@@ -120,7 +120,7 @@ ROTULO_COMP = {"servico-identidade-familia": "Serviço", "web-app": "Web", "app-
                "landing-page": "Landing", "web-admin-app": "Backoffice", "api-agente": "Assistente"}
 OK, AVISO, FALHA, NA = "ok", "aviso", "falha", "na"
 ADIADO = "adiado"                    # verificação adiada por decisão do responsável (`adiamentos` na config.json)
-DECISOES_MD = "08-governanca/atas-e-decisoes/decisoes-de-implementacao.md"
+DECISOES_DIR = "08-governanca/atas-e-decisoes/decisoes"
 DECISOES_ARQUIVADAS_MD = "08-governanca/atas-e-decisoes/arquivo/decisoes-arquivadas.md"
 CATALOGO_JSON = "01-requisitos-funcionais/_artefatos/catalogo-de-textos/catalogo-de-textos.json"
 DADOS_EXEMPLO_JSON = "01-requisitos-funcionais/_artefatos/dados-de-exemplo/dados-de-exemplo.json"
@@ -622,11 +622,7 @@ def cmd_capturas(a) -> None:
 
 def decisoes_registradas() -> set[str]:
     """IDs `DEC-NNN` do registro de decisões de implementação (AGENTS.md, seção 7, regra 16)."""
-    try:
-        with open(os.path.join(R, DECISOES_MD), encoding="utf-8") as f:
-            return set(re.findall(r"^\|\s*(DEC-\d{3,})\s*\|", f.read(), re.M))
-    except FileNotFoundError:
-        return set()
+    return {os.path.basename(p)[:-3] for p in glob.glob(os.path.join(R, DECISOES_DIR, "DEC-*.md"))}
 
 
 def falta_da_decisao(dec: str) -> str:
@@ -639,7 +635,7 @@ def falta_da_decisao(dec: str) -> str:
                     return f"{dec} foi arquivada em {cels[7]} ({cels[8]}) e não vale mais: peça decisão nova ao responsável ou tire a entrada"
     except FileNotFoundError:
         pass
-    return f"{dec} não está em {DECISOES_MD}"
+    return f"{dec} não está em {DECISOES_DIR}"
 
 
 def regras_de_cobranca(mod: str) -> dict:
@@ -2692,7 +2688,7 @@ def cmd_consistencia(a) -> None:
 
 # ------------------------------------------------------------------ pronto: o pacote de implementação fechado (DEC-053)
 
-DIVERGENCIAS_MD = "08-governanca/backlog/divergencias.md"
+DIVERGENCIAS_DIR = "08-governanca/backlog/divergencias"
 DADOS_EXEMPLO_DIR = "01-requisitos-funcionais/_artefatos/dados-de-exemplo"
 CONTRATOS_DIR = "codigo/contratos"
 COMPARACOES_NATIVO = ("mascara", "so_evidencia", "igual")
@@ -2909,19 +2905,14 @@ def dados_do_modulo(mod: str, ctx: dict) -> dict:
 
 
 def divergencias_abertas(mod: str) -> list[str]:
-    """Linhas `aberta` ou `decidida` (ainda sem correção) da seção do módulo no registro de divergências."""
-    txt = rr.ler(DIVERGENCIAS_MD)
-    num = mod.split("-", 1)[0]
-    abertas, na_secao = [], False
-    for l in txt.splitlines():
-        if l.startswith("## "):
-            na_secao = bool(re.match(rf"## Módulo {num}\b", l))
-            continue
-        if na_secao and l.startswith("| DIV-"):
-            cols = [c.strip() for c in l.strip().strip("|").split("|")]
+    """Divergências `aberta` ou `decidida` (ainda sem correção) com o módulo na coluna "Módulo"."""
+    abertas = []
+    for l in "\n".join(rr.registros(DIVERGENCIAS_DIR).values()).splitlines():
+        cols = [c.strip() for c in re.split(r"(?<!\\)\|", l)[1:-1]]
+        if l.startswith("| DIV-") and cols[1] == mod:
             estado = next((c for c in cols if c in ("aberta", "decidida", "corrigida", "fechada", "aceita")), "")
             if estado in ("aberta", "decidida"):
-                abertas.append(f"{cols[0]} ({estado}): {cols[2][:90]}")
+                abertas.append(f"{cols[0]} ({estado}): {cols[3][:90]}")
     return abertas
 
 
@@ -3138,7 +3129,7 @@ def cmd_pacote(a) -> None:
         if a.classe not in ("mecanica", "decisao") or not re.fullmatch(r"(DIV|DEC)-[A-Z0-9]+", a.ref or ""):
             sys.exit("--registrar pede --classe mecanica|decisao e --ref DIV-NNN (mecânica) ou DEC-NNN (decisão).")
         if a.classe == "decisao" and a.ref not in decisoes_registradas():
-            sys.exit(f"{a.ref} não está em {DECISOES_MD}: mudança de classe `decisao` só entra depois da decisão do responsável.")
+            sys.exit(f"{a.ref} não está em {DECISOES_DIR}: mudança de classe `decisao` só entra depois da decisão do responsável.")
         alvo = [k for k in m["sem_classe"] if k == a.registrar or (a.registrar.endswith("*") and k.startswith(a.registrar[:-1]))]
         if not alvo:
             sys.exit(f"{a.registrar} não mudou desde o carimbo. Mudaram: {', '.join(m['sem_classe']) or 'nada'}")

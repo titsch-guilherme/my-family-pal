@@ -649,6 +649,7 @@ def secao_contratos(comp: str, r: dict, saida: str, ctx: dict) -> str:
 
 
 DECISOES_MD = "08-governanca/atas-e-decisoes/decisoes-de-implementacao.md"
+DECISOES_DIR = "08-governanca/atas-e-decisoes/decisoes"
 # Como o registro de decisões nomeia cada plataforma na coluna "Onde vale".
 PLATAFORMA_NA_DECISAO = {"app-android": r"\bAndroid\b", "app-ios": r"\biOS\b", "web-app": r"\b[Ww]eb\b",
                          "landing-page": r"\b[Ll]anding\b|\b[Ww]eb\b", "web-admin-app": r"\b[Bb]ackoffice\b|\bweb-admin\b"}
@@ -657,11 +658,8 @@ _TELAS_CONHECIDAS: set[str] = set()
 
 def decisoes_vigentes() -> list[dict]:
     """Linhas `DEC-NNN` vigentes do registro de decisões de implementação (AGENTS.md, seção 7, regra 16)."""
-    p = os.path.join(R, DECISOES_MD)
-    if not os.path.exists(p):
-        return []
     out = []
-    for linha in ler(DECISOES_MD).splitlines():
+    for linha in "\n".join(rr.registros(DECISOES_DIR).values()).splitlines():
         cels = [c.strip() for c in linha.strip().strip("|").split("|")]
         if len(cels) < 6 or not re.match(r"^DEC-\d{3,}$", cels[0]):
             continue
