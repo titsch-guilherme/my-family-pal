@@ -54,7 +54,10 @@ describe('management of the data of a member', () => {
     expect(status).toBe(200);
     expect(h.stored('targets', MEMBERS.marina)).toMatchObject({ targets: { proteinG: 137, origin: 'manual' }, changedBy: 'mfp-team' });
     expect(effect).toContain('mudam: proteínas; carboidratos; gorduras; modo de edição.');
-    expect(`${effect}${JSON.stringify(h.trail.records)}${h.logs.join('')}`).not.toMatch(/137|211|\b59\b/);
+    // By field, not by number: an id or a time of the logs may hold the same digits.
+    expect(effect).not.toMatch(/\d/);
+    expect(h.trail.records.at(-1)?.changes).toEqual(['targets.proteinG', 'targets.carbsG', 'targets.fatG', 'targets.mode'].map((field) => ({ field })));
+    expect(`${JSON.stringify(h.trail.records)}${h.logs.join('')}`).not.toMatch(/(proteinG|carbsG|fatG)\\*":/);
     expect((await h.preview('bia', 'AdminSetMemberMacroTargets', targetsOf(MEMBERS.marina))).body.result.effect).toBe('Na meta diária do membro: os valores ficam como estão.');
     expect(await h.preview('bia', 'AdminSetMemberMacroTargets', targetsOf(MEMBERS.marina, { mode: 'grams', proteinG: null, carbsG: null, fatG: null }))).toMatchObject({ status: 422, body: { code: 'macro-required' } });
   });
