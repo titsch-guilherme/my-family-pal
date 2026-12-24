@@ -37,6 +37,8 @@ fi
 echo "OK"
 
 for pkg in Packages/Core Packages/Features/*; do
+  # The text generator writes Strings.swift as soon as a module is approved, before its package exists.
+  if [ ! -f "$pkg/Package.swift" ]; then echo "== $pkg: skipped, no Package.swift yet =="; continue; fi
   echo "== $pkg: build =="
   swift build --package-path "$pkg" 2>&1 | tail -3
   echo "== $pkg: test =="
