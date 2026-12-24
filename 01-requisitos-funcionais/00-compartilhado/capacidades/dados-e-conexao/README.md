@@ -61,12 +61,12 @@ Auditoria de 2026-12-16 (`FB-DAD-01`), lendo o código das três plataformas. "P
 | 01 | Perfil do membro, conta e perfil próprio | Barra ou indicador nas três | Cabeçalho com avatar, depois linhas |
 | 01 | Aceitar convite | Barra ou indicador nas três | Avatar, título e bloco |
 | 01 | Sobre o app e licenças | Barra ou indicador nas três | Linhas sem avatar |
-| 02 | Alimentos (lista) | Pronto no iPhone; barra no web e no Android | Campo de busca real e linhas |
-| 02 | Detalhe do alimento, entrada do diário | Pronto no iPhone; barra no web e no Android | Título, bloco de nutrientes e linhas |
-| 02 | Diário | Pronto no iPhone; barra no web e no Android | Bloco do resumo do dia e quatro grupos de linhas |
-| 02 | Receitas (lista) | Pronto no iPhone; barra no web e no Android | Linhas com imagem |
-| 02 | Receita (detalhe) | Pronto no iPhone; barra no web e no Android | Bloco, título e linhas de ingredientes |
-| 02 | Cardápio (semana, hoje, refeição) | Pronto no iPhone; barra no web e no Android | Título do dia e cartões de refeição |
+| 02 | Alimentos (lista) | Pronto no web e no iPhone; barra no Android | Campo de busca real e linhas |
+| 02 | Detalhe do alimento, entrada do diário | Pronto no web e no iPhone; barra no Android | Título, bloco de nutrientes e linhas |
+| 02 | Diário | Pronto no web e no iPhone; barra no Android | Bloco do resumo do dia e quatro grupos de linhas |
+| 02 | Receitas (lista) | Pronto no web e no iPhone; barra no Android | Linhas com imagem |
+| 02 | Receita (detalhe) | Pronto no web e no iPhone; barra no Android | Bloco, título e linhas de ingredientes |
+| 02 | Cardápio (semana, hoje, refeição) | Pronto no web e no iPhone; barra no Android | Título do dia e cartões de refeição |
 | 03 | Objetivos | Pronto nas três | Linhas |
 | 03 | Progresso | Pronto no web; moldura vazia no Android | Bloco do gráfico e linhas |
 | 03 | Treinos (plano) e biblioteca de exercícios | Plano pronto nas três; biblioteca pronta no web e no Android | Linhas com ícone |

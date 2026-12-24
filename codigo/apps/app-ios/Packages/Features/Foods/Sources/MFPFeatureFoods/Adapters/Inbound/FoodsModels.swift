@@ -215,7 +215,7 @@ public final class FoodsListModel {
         }
         let same = FoodsUseCases.searchText(text) == FoodsUseCases.searchText(s.text)
         s.text = text
-        if same { state = .ready(s) } else { searchTask?.cancel(); searchTask = Task { await search(s, debounced: true) } }
+        if same { state = .ready(s) } else { searchTask?.cancel(); searchTask = Task { _ = await search(s, debounced: true) } }
     }
 
     public func setCategory(_ category: String) async {

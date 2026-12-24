@@ -1,15 +1,13 @@
-import type { Operator } from '../src/domain/operator.ts';
+import type { Operator } from '@mfp/admin-kit/core';
+import { DEV_CLAIMS_HEADER, LOCAL_WEB_CLIENT } from '@mfp/admin-kit/local';
 import { buildApp } from '../src/main/app.ts';
 import type { Config } from '../src/main/config.ts';
-import { DEV_CLAIMS_HEADER, LOCAL_WEB_CLIENT, createLocalAdapters, createLocalContainer } from '../src/main/local.ts';
+import { createLocalAdapters, createLocalContainer } from '../src/main/local.ts';
 
 export const testConfig: Config = {
   env: 'test',
   store: 'memory',
-  userPoolId: undefined,
-  controlTable: undefined,
-  auditTable: undefined,
-  channels: {},
+  operators: undefined,
   port: 0,
   version: 'test',
   logLevel: 'info',

@@ -2,6 +2,7 @@
 // ADR-0074 items 3 and 4): the same version twice does nothing; a new version writes only new or changed items, marks
 // as inactive what left the artifact (never deleting) and never overwrites an operator's correction (`backoffice`).
 import { createHash } from 'node:crypto';
+import { stable } from '../domain/stable-json.ts';
 import type { BaseCatalogLoadStore } from '../ports/base-catalog-load.ts';
 
 export interface ArtifactItem extends Readonly<Record<string, unknown>> {
@@ -19,14 +20,7 @@ export interface LoadReport {
   readonly conflicts: string[];
 }
 
-/** Stable JSON (sorted keys): the same item always hashes the same. */
-export function stable(value: unknown): string {
-  if (Array.isArray(value)) return `[${value.map(stable).join(',')}]`;
-  if (value && typeof value === 'object') {
-    return `{${Object.keys(value).sort().map((k) => `${JSON.stringify(k)}:${stable((value as Record<string, unknown>)[k])}`).join(',')}}`;
-  }
-  return JSON.stringify(value);
-}
+export { stable };
 
 export const itemHash = (item: unknown): string => createHash('sha256').update(stable(item)).digest('hex');
 

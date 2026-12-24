@@ -1,6 +1,6 @@
-import { inviteExpiresAt, type Operator, type OperatorStatus } from '../domain/operator.ts';
-import type { ActivityStore, Clock, OperatorActivity, OperatorReader, PasskeyCounter } from '../ports/backoffice.ts';
-import type { Session } from './session.ts';
+import type { Clock, Operator, OperatorStatus, Session } from '@mfp/admin-kit/core';
+import { inviteExpiresAt } from '../domain/operator.ts';
+import type { ActivityStore, OperatorActivity, OperatorReader, PasskeyCounter } from '../ports/backoffice.ts';
 import { teamOf } from './team.ts';
 
 export interface QueryDeps {
@@ -31,8 +31,11 @@ export const getMyOperator =
   ({ passkeys, activity, clock }: QueryDeps) =>
   async (session: Session, accessToken: string) => {
     const now = clock.now();
-    const current = { lastAccessAt: now, passkeys: await passkeys.count(accessToken) };
-    await activity.put(session.operator.operatorId, current);
+    const { operatorId } = session.operator;
+    // Only the token of the web may ask Cognito for the passkeys: the one of an AI client has no access to the account.
+    const counted = session.channel === 'web' ? await passkeys.count(accessToken) : (await activity.get(operatorId))?.passkeys;
+    const current = { lastAccessAt: now, passkeys: counted ?? 0 };
+    await activity.put(operatorId, current);
     return {
       operator: view(session.operator, current),
       channel: session.channel,

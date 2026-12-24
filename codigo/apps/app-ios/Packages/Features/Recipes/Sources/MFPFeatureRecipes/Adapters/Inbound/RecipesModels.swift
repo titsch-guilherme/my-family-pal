@@ -216,7 +216,7 @@ public final class RecipesListModel {
         }
         update { $0.text = text }
         searchTask?.cancel()
-        searchTask = Task { await search(debounced: true) }
+        searchTask = Task { _ = await search(debounced: true) }
     }
 
     /// Whether the answer arrived and is on screen.

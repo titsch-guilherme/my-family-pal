@@ -306,6 +306,15 @@
     {
       "item": "TEXTO:shell.loadingModule",
       "classe": "mecanica",
+      "ref": "DIV-1600",
+      "em": "2026-12-24T12:11:42",
+      "sha": "93f60180d",
+      "de": "54b9922dcbb00295",
+      "para": "4e91a129f666f92c"
+    },
+    {
+      "item": "TEXTO:shell.loadingModule",
+      "classe": "mecanica",
       "ref": "DIV-1602",
       "em": "2026-12-24T13:02:20",
       "sha": "82f77d2ea",

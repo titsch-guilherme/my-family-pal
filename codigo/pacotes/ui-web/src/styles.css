@@ -24,6 +24,10 @@ body,
 @media (min-width: 600px) {
   .mfp-shell:has(> .mfp-nav-rail--expanded) { grid-template-columns: var(--mfp-size-nav-drawer) minmax(0, 1fr); }
 }
+/* SessionBar: the reference sheet widens it by the prototype container; in the app the window is the frame. Without an
+   ActionDock it closes the content area, below the screen. */
+.mfp-shell > .mfp-screen > .mfp-pane { flex: 1; }
+@media (min-width: 600px) { .mfp-session-bar { width: min(100% - 2 * var(--mfp-space-4), 640px); margin-inline: auto; } }
 .mfp-pane { display: flex; flex-direction: column; height: 100%; min-height: 0; min-width: 0; }
 .mfp-pane > .mfp-top-bar, .mfp-pane > .mfp-action-dock { flex: none; }
 /* Tabs scroll sideways (overflow-x), so in the scrolling column of the body they would shrink to the border line: keep
@@ -207,6 +211,30 @@ body,
 .mfp-nutri-day { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
 .mfp-nutri-day__label { margin: 0; padding: 0; border: 0; background: none; color: inherit; cursor: pointer; font: 700 16px/1.3 var(--mfp-font-sans); text-align: center; }
 .mfp-nutri-day__label small { display: block; font: 400 13px/1.3 var(--mfp-font-sans); color: var(--mfp-text-secondary); }
+/* Shopping list (prototype ListaDeCompras, classes `sx-*`): one line per item, the box next to the grip. */
+body:has(.mfp-shopping-page) .mfp-snackbar-host { bottom: var(--mfp-space-6); }
+.mfp-shopping { list-style: none; margin: 0; padding: 0; }
+.mfp-shopping__item { display: flex; align-items: center; min-height: 52px; border-radius: var(--mfp-radius-md); }
+.mfp-shopping__item[data-lifted] { position: relative; z-index: 1; background: var(--mfp-bg-surface); box-shadow: var(--mfp-shadow-md, 0 6px 18px rgb(0 0 0 / .16)); outline: 1px solid var(--mfp-border-default); }
+.mfp-shopping__item[data-lifted] .mfp-shopping__grip { color: var(--mfp-action-primary-bg); }
+.mfp-shopping__grip { flex: none; width: var(--mfp-size-touch-min); margin-left: -12px; color: var(--mfp-text-secondary); touch-action: none; }
+.mfp-shopping__check { flex: none; justify-content: center; width: 36px; }
+.mfp-shopping__text { flex: 1; min-width: 0; display: flex; align-items: baseline; gap: 12px; min-height: var(--mfp-size-touch-min); box-sizing: border-box; padding: 11px 0 11px 6px; border: 0; background: none; color: var(--mfp-text-primary); font: 400 16px/1.4 var(--mfp-font-sans); text-align: left; }
+button.mfp-shopping__text { cursor: pointer; }
+button.mfp-shopping__text:disabled { cursor: not-allowed; }
+.mfp-shopping__name { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.mfp-shopping__amount { flex: none; color: var(--mfp-text-secondary); font-size: 15px; font-variant-numeric: tabular-nums; }
+.mfp-shopping__field { flex: 1; min-width: 0; display: flex; align-items: center; margin-left: 6px; }
+.mfp-shopping__field > .mfp-field__input { flex: 1; min-width: 0; }
+/* The focus ring stays inside the 52 px row, off the box and the lines above and below. */
+.mfp-shopping__field > .mfp-field__input:focus-visible { outline-offset: -2px; }
+.mfp-shopping__add { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 52px; padding: 0 0 0 38px; border: 0; background: none; color: var(--mfp-text-link, var(--mfp-text-primary)); font: 500 16px/1.4 var(--mfp-font-sans); text-align: left; cursor: pointer; }
+.mfp-shopping-done { margin-top: var(--mfp-space-3); }
+.mfp-shopping-done .mfp-shopping__text { color: var(--mfp-text-secondary); }
+.mfp-shopping-done .mfp-shopping__name { text-decoration: line-through; }
+.mfp-shopping-skeleton { display: flex; flex-direction: column; gap: 0; }
+.mfp-shopping-skeleton__row { display: flex; align-items: center; gap: 14px; min-height: 52px; padding-left: 38px; }
+.mfp-shopping-skeleton__box { flex: none; width: 24px; height: 24px; border-radius: 7px; }
 /* Prototype Cardapio: the warning of an unmet target or few recipes has its text right under the title. */
 .mfp-menu-warning .mfp-banner__body { margin-top: 0; }
 .mfp-nutri-members { display: flex; flex: none; gap: 8px; overflow-x: auto; padding: 2px 0 4px; }
@@ -269,6 +297,18 @@ body,
 .mfp-skeleton__card { display: flex; flex-direction: column; gap: var(--mfp-space-2); }
 .mfp-skeleton__shape--bubble { height: 56px; width: 70%; border-radius: var(--mfp-radius-lg); }
 .mfp-skeleton__shape--end { align-self: flex-end; }
+/* The food screens, in their own columns and heights: the grid of cards, the summary beside the list (`mfp-nutri-split`),
+   the card rows, the meal cards and the nutrition panel. */
+.mfp-skeleton--grid { display: grid; grid-template-columns: minmax(0, 1fr); }
+.mfp-skeleton--split { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--mfp-space-4); }
+.mfp-skeleton--cards .mfp-skeleton__row { min-height: 76px; }
+.mfp-skeleton__card--meal { min-height: 128px; }
+.mfp-skeleton__shape--summary { height: 272px; }
+.mfp-skeleton__shape--meal { height: 160px; }
+.mfp-skeleton__shape--panel, .mfp-skeleton--panel .mfp-skeleton__shape--block { height: 180px; }
+@media (min-width: 600px) { .mfp-skeleton--grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 840px) { .mfp-skeleton--split { grid-template-columns: minmax(300px, 2fr) minmax(0, 3fr); align-items: start; } }
+@media (min-width: 1200px) { .mfp-skeleton--grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 
 /* Conversation (prototype Assistente): what the reference sheet leaves to the screen around the approved classes. */
 .mfp-chat-bubble__list { margin: 0; padding-inline-start: 20px; display: flex; flex-direction: column; gap: 4px; }
@@ -287,6 +327,8 @@ body,
 .mfp-confirm-card__changes { margin: 0; padding-inline-start: 20px; display: flex; flex-direction: column; gap: 4px; font: 400 14px/1.45 var(--mfp-font-sans); }
 .mfp-confirm-card__consequence { margin: 0; font: 500 14px/1.45 var(--mfp-font-sans); color: var(--mfp-danger-fg); }
 .mfp-composer__limit { margin: 0; padding-inline: var(--mfp-space-2); font: 500 12px/1.3 var(--mfp-font-sans); color: var(--mfp-danger-fg); font-variant-numeric: tabular-nums; }
+/* The bar already draws the focus ring of the field. */
+.mfp-composer__bar .mfp-composer__input:focus-visible { outline: none; }
 .mfp-composer__input:placeholder-shown { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 /* "Ordem da navegação salva" keeps the height of NavegacaoPrincipal (`nav-snack`) on whatever screen the person goes back to, so it wins over the screen's own height. */
 .mfp-snackbar-host[data-message='navigation-order'] { bottom: 156px !important; }

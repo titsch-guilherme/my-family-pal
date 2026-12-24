@@ -137,6 +137,12 @@ export const PT_BR = {
     keepEditing: 'Continuar editando',
     discard: 'Descartar',
   },
+  tasks: {
+    title: 'Tarefas',
+  },
+  calendar: {
+    title: 'Calendário',
+  },
 };
 
 export type Texts = typeof PT_BR;
@@ -276,5 +282,11 @@ export const EN_US: Texts = {
     discardTitle: 'Discard what you changed?',
     keepEditing: 'Keep editing',
     discard: 'Discard',
+  },
+  tasks: {
+    title: 'Tasks',
+  },
+  calendar: {
+    title: 'Calendar',
   },
 };
