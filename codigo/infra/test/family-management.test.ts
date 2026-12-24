@@ -82,7 +82,7 @@ describe('management operations of the identity service', () => {
   it('[RF-BKO-ACAO-001] the actions write the state, only count the sessions and sign out of the pool of the families', () => {
     const [fn] = adminFunctions(template, 'AdminCommand');
     expect(Object.keys(fn.Environment.Variables)).toEqual(expect.arrayContaining(['TABLE_NAME', 'READ_TABLE_NAME', 'USER_POOL_ID', 'APP_CLIENTS', 'BACKOFFICE_CONTROL_TABLE']));
-    expect(actionsOn(template, 'AdminCommand', 'WriteTable').sort()).toEqual(['dynamodb:DeleteItem', 'dynamodb:GetItem', 'dynamodb:PutItem', 'dynamodb:Query']);
+    expect(actionsOn(template, 'AdminCommand', 'WriteTable').sort()).toEqual(['dynamodb:BatchWriteItem', 'dynamodb:DeleteItem', 'dynamodb:GetItem', 'dynamodb:PutItem', 'dynamodb:Query']);
     expect(actionsOn(template, 'AdminCommand', 'ReadTable')).toEqual(['dynamodb:Query']);
     expect(actionsOn(template, 'AdminCommand', 'identity').filter((a) => a.startsWith('cognito-idp:')).sort()).toEqual(['cognito-idp:AdminUserGlobalSignOut', 'cognito-idp:ListUsers']);
   });
