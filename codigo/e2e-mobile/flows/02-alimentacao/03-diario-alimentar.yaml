@@ -301,9 +301,7 @@ onFlowComplete:
 - scrollUntilVisible:
     element: "Próximo dia"
     direction: UP
-- tapOn:
-    text: "Adicionar"
-    index: -1
+- runFlow: ../../subflows/tocar-no-adicionar-flutuante.yaml
 - extendedWaitUntil:
     visible: "Adicionar em"
     timeout: 15000
@@ -332,11 +330,33 @@ onFlowComplete:
       CAMPO: "Descrição.*"
 - inputText: "Café na padaria"
 - runFlow: ../../subflows/fechar-teclado.yaml
+# No iPhone, Enter passa para as calorias com o teclado aberto, e a proteína fica atrás do botão Registrar: "Próximo",
+# em cima do teclado, leva até ela.
+- runFlow:
+    when:
+      platform: iOS
+    commands:
+      - waitForAnimationToEnd
+      - repeat:
+          times: 2
+          commands:
+            - tapOn: "Próximo"
+            - waitForAnimationToEnd
+      - inputText: "8"
+      - runFlow: ../../subflows/fechar-teclado-da-folha.yaml
+- runFlow:
+    when:
+      platform: Android
+    file: ../../subflows/preencher-numero.yaml
+    env:
+      CAMPO: "Proteína, g"
+      VALOR: "8"
 - runFlow:
     file: ../../subflows/preencher-numero.yaml
     env:
       CAMPO: "Calorias, kcal"
       VALOR: "0"
+      LARGO: "sim"
 - tapOn: "Registrar"
 - extendedWaitUntil:
     visible: "Informe de 1 a 5.000 kcal."
@@ -346,6 +366,7 @@ onFlowComplete:
     env:
       CAMPO: "Calorias, kcal"
       VALOR: "5001"
+      LARGO: "sim"
 - tapOn: "Registrar"
 - extendedWaitUntil:
     visible: "Informe de 1 a 5.000 kcal."
@@ -355,11 +376,7 @@ onFlowComplete:
     env:
       CAMPO: "Calorias, kcal"
       VALOR: "250"
-- runFlow:
-    file: ../../subflows/preencher-numero.yaml
-    env:
-      CAMPO: "Proteína, g"
-      VALOR: "8"
+      LARGO: "sim"
 - tapOn: "Registrar"
 - extendedWaitUntil:
     visible: "Café na padaria registrado no almoço."

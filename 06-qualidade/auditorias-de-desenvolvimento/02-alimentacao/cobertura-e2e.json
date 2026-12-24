@@ -2901,7 +2901,8 @@
       "cenario": "C01",
       "titulo": "Registrar porções de uma receita",
       "plataforma": "and",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "07-receita-no-diario-e-dependente"
     },
     {
       "rf": "RF-ALI-DIARIO-005",
@@ -2923,7 +2924,8 @@
       "cenario": "C02",
       "titulo": "Receita na lista de busca, com adição rápida",
       "plataforma": "and",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "07-receita-no-diario-e-dependente"
     },
     {
       "rf": "RF-ALI-DIARIO-005",
@@ -2945,7 +2947,8 @@
       "cenario": "C03",
       "titulo": "A receita muda depois",
       "plataforma": "and",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "07-receita-no-diario-e-dependente"
     },
     {
       "rf": "RF-ALI-DIARIO-005",
@@ -2967,7 +2970,8 @@
       "cenario": "C01",
       "titulo": "Comi o planejado",
       "plataforma": "and",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "07-receita-no-diario-e-dependente"
     },
     {
       "rf": "RF-ALI-DIARIO-006",
@@ -2989,7 +2993,8 @@
       "cenario": "C02",
       "titulo": "Comi diferente",
       "plataforma": "and",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "07-receita-no-diario-e-dependente"
     },
     {
       "rf": "RF-ALI-DIARIO-006",
@@ -3011,7 +3016,8 @@
       "cenario": "C03",
       "titulo": "Sem cardápio para a refeição",
       "plataforma": "and",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "07-receita-no-diario-e-dependente"
     },
     {
       "rf": "RF-ALI-DIARIO-006",
@@ -3033,7 +3039,8 @@
       "cenario": "C04",
       "titulo": "Membro sem meta",
       "plataforma": "and",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "07-receita-no-diario-e-dependente"
     },
     {
       "rf": "RF-ALI-DIARIO-006",
@@ -3327,7 +3334,8 @@
       "cenario": "C01",
       "titulo": "Responsável registra para o dependente",
       "plataforma": "and",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "07-receita-no-diario-e-dependente"
     },
     {
       "rf": "RF-ALI-DIARIO-011",
@@ -3702,7 +3710,8 @@
       "cenario": "C01",
       "titulo": "Refeição abaixo da faixa",
       "plataforma": "and",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "07-receita-no-diario-e-dependente"
     },
     {
       "rf": "RF-ALI-DIARIO-016",
@@ -3724,7 +3733,8 @@
       "cenario": "C02",
       "titulo": "Ajustar a refeição",
       "plataforma": "and",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "07-receita-no-diario-e-dependente"
     },
     {
       "rf": "RF-ALI-DIARIO-016",
@@ -3746,7 +3756,8 @@
       "cenario": "C03",
       "titulo": "Sem meta de calorias",
       "plataforma": "and",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "07-receita-no-diario-e-dependente"
     },
     {
       "rf": "RF-ALI-DIARIO-016",
@@ -3879,7 +3890,8 @@
       "cenario": "C01",
       "titulo": "Responsável define a meta",
       "plataforma": "and",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "07-receita-no-diario-e-dependente"
     },
     {
       "rf": "RF-ALI-MACRO-002",

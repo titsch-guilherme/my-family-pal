@@ -529,9 +529,20 @@ private func nutrientRows(_ sums: [NutrientSum], _ totals: Macros) -> [MfpNutrit
     return rows
 }
 
+/// The notes under the starred values: how many items lack the data, per nutrient (RN-ALI-DIARIO-013, DIV-199, DIV-1302).
+/// One note when all starred nutrients lack it in the same number of items; otherwise one per count, with its nutrients.
+func partialNotes(_ sums: [NutrientSum]) -> [String] {
+    let counts = Set(sums.map(\.missing).filter { $0 > 0 }).sorted()
+    if counts.count == 1 { return [counts[0] == 1 ? T.diaryPartialItems("1") : T.diaryPartialItemsMany(String(counts[0]))] }
+    return counts.map { n in
+        let names = Fmt.joinNames(sums.filter { $0.missing == n }.map { Fmt.lower(Fmt.nutrientName($0.id)) })
+        return n == 1 ? T.diaryPartialItemOf(names) : T.diaryPartialItemsOf(String(n), names)
+    }
+}
+
 private func partialNote(_ sums: [NutrientSum]) -> String? {
-    let missing = sums.map(\.missing).max() ?? 0
-    return missing > 0 ? T.diaryPartialItems(String(missing)) : nil
+    let notes = partialNotes(sums)
+    return notes.isEmpty ? nil : notes.joined(separator: "\n")
 }
 
 /// A detail page over the day of the diary: shows `content` once the day is there.

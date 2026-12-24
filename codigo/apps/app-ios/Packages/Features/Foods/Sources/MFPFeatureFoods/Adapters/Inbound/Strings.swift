@@ -183,6 +183,9 @@ enum T {
     static var diaryItems: String { pick("Itens", "Items") }
     static var diaryMealNutrients: String { pick("Nutrientes da refeição", "Meal nutrients") }
     static func diaryPartialItems(_ count: String) -> String { pick("* Parcial: \(count) item sem este dado", "* Partial: \(count) item without this data") }
+    static func diaryPartialItemsMany(_ count: String) -> String { pick("* Parcial: \(count) itens sem este dado", "* Partial: \(count) items without this data") }
+    static func diaryPartialItemOf(_ nutrients: String) -> String { pick("* Parcial: 1 item sem \(nutrients)", "* Partial: 1 item without \(nutrients)") }
+    static func diaryPartialItemsOf(_ count: String, _ nutrients: String) -> String { pick("* Parcial: \(count) itens sem \(nutrients)", "* Partial: \(count) items without \(nutrients)") }
     static func diaryPartialItemsFamilyFood(_ count: String, _ name: String) -> String { pick("* Parcial: \(count) item sem este dado (\(name), cadastrada pela família só com calorias e macros).", "* Partial: \(count) item without this data (\(name), created by the family with calories and macros only).") }
     static var diaryAddToMeal: String { pick("Adicionar à refeição", "Add to meal") }
     static var diaryCopyToOtherDay: String { pick("Copiar para outro dia", "Copy to another day") }

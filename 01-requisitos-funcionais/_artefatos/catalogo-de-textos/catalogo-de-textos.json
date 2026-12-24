@@ -6942,6 +6942,8 @@
         "count"
       ],
       "destinos": [
+        "android:foods",
+        "ios:foods",
         "web:foods"
       ]
     },
@@ -6952,6 +6954,8 @@
         "nutrients"
       ],
       "destinos": [
+        "android:foods",
+        "ios:foods",
         "web:foods"
       ]
     },
@@ -6963,6 +6967,8 @@
         "nutrients"
       ],
       "destinos": [
+        "android:foods",
+        "ios:foods",
         "web:foods"
       ]
     },

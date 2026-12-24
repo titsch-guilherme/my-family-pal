@@ -429,7 +429,7 @@ onFlowComplete:
     timeout: 15000
 - runFlow: ../../subflows/voltar.yaml
 - extendedWaitUntil:
-    visible: "Lanche da tarde"
+    visible: "Mais ações"
     timeout: 15000
 
 # Diário da Lia: comi o planejado usa 1 porção, porque ela não tem meta; o item fica no diário dela, com quem
@@ -520,7 +520,7 @@ onFlowComplete:
     direction: DOWN
 - runFlow: ../../subflows/voltar.yaml
 - extendedWaitUntil:
-    visible: "Lanche da tarde"
+    visible: "Mais ações"
     timeout: 15000
 - scrollUntilVisible:
     element: "Próximo dia"

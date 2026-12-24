@@ -1,9 +1,11 @@
 package com.myfamilypal.feature.foods
 
 import com.myfamilypal.core.navigation.MfpRoute
+import com.myfamilypal.feature.foods.adapters.inbound.NutrientSum
+import com.myfamilypal.feature.foods.adapters.inbound.partialNotes
 import kotlin.test.Test
 import kotlin.test.assertEquals
-import kotlin.test.assertTrue
+import org.robolectric.RuntimeEnvironment
 
 class RfAliDiario012Test : FoodsScreenTest() {
     @Test
@@ -23,6 +25,15 @@ class RfAliDiario012Test : FoodsScreenTest() {
     fun `(RF-ALI-DIARIO-012) C02 Nutriente com dado parcial`() {
         s.nutrients()
         s.exists("* Parcial:", substring = true)
-        s.exists("item sem este dado", substring = true)
+    }
+
+    @Test
+    fun `(RF-ALI-DIARIO-012) C02 A nota conta os itens de cada nutriente, no singular ou no plural (DIV-1302)`() {
+        fun notes(vararg sums: Pair<String, Int>) =
+            partialNotes(RuntimeEnvironment.getApplication().resources, sums.map { (id, missing) -> NutrientSum(id, 0.0, missing) })
+        assertEquals(listOf("* Parcial: 1 item sem este dado"), notes("sodium" to 1, "fiber" to 0))
+        assertEquals(listOf("* Parcial: 2 itens sem este dado"), notes("sodium" to 2, "fiber" to 2))
+        assertEquals(listOf("* Parcial: 1 item sem sódio", "* Parcial: 2 itens sem fibras e açúcares"), notes("sodium" to 1, "fiber" to 2, "sugars" to 2))
+        assertEquals(emptyList(), notes("sodium" to 0))
     }
 }
