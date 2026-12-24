@@ -91,6 +91,8 @@ export class BackofficeStack extends Stack {
       NODE_OPTIONS: '--enable-source-maps',
       ...managementVariables(this, this.management),
       EXPORT_BUCKET: props.exportBucket.bucketName,
+      // What the operator reads in the page that approves an action of an MCP client (RF-BKO-MCP-004).
+      MCP_CLIENT_NAMES: this.toJsonString(Object.fromEntries(Object.entries(mcpClients).map(([id, client]) => [client.userPoolClientId, backoffice.mcpClients[id]?.name]))),
       ...pseudonym.variables,
     });
     // E2E test operators (DEC-1205): never in prod (`validate` refuses the configuration; this is the second lock). Same
@@ -107,6 +109,8 @@ export class BackofficeStack extends Stack {
     grantManagement(query, 'query', this.management);
     onPool(command, ['cognito-idp:ListUsers', ...CHANGE_POOL]);
     onPool(query, ['cognito-idp:ListUsers']);
+    // The approval of one action of an MCP client (DEC-1460).
+    controlTable.grant(command, 'dynamodb:UpdateItem');
     // Last access of each operator, noted by a query, and the idempotency of the commands.
     for (const target of [command, query]) {
       pseudonym.grantRead(target);

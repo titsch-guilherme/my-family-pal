@@ -50,7 +50,12 @@ export const buildApp = (config: Config, parts: AppParts = {}): ServiceApp => {
   const mcp = createBackofficeMcp({
     version: config.version,
     tools: toolsFrom(CONTRACTS as readonly AdminContract[], operations ? (id) => operations.includes(id) : undefined),
-    callTool: createCallTool(parts.api ?? new ManagementApiClient(config.apiBaseUrl), new CallBudget(CALLS_PER_SECOND), parts.now),
+    callTool: createCallTool({
+      api: parts.api ?? new ManagementApiClient(config.apiBaseUrl),
+      budget: new CallBudget(CALLS_PER_SECOND),
+      approvalUrl: (confirmationId) => new URL(`/approve/${encodeURIComponent(confirmationId)}`, config.dashboardUrl).href,
+      now: parts.now,
+    }),
     // The message may carry what the client sent.
     onerror: (error) => app.log.warn({ operation: 'mcp', error_type: error.name }, 'mcp request refused'),
   });

@@ -1,7 +1,7 @@
 {
   "modulo": "05-backoffice",
-  "sha": "4db93f70fb",
-  "data": "2026-12-24T20:20:50",
+  "sha": "09b8ac1604",
+  "data": "2026-12-24T20:27:28",
   "pronto": false,
   "bloqueios": 15,
   "secoes": [
@@ -17,21 +17,18 @@
       "titulo": "Protótipos: auditoria do gabarito (controles nativos, tamanho zero, vazamento, classes, estados)",
       "bloqueios": [],
       "avisos": [],
-      "resumo": "384 renderizações em 9 telas"
+      "resumo": "400 renderizações em 9 telas"
     },
     {
       "chave": "consistencia",
       "titulo": "Protótipos: consistência entre tamanhos, estados e telas da capacidade",
       "bloqueios": [],
       "avisos": [
-        "Catalogo [parcial] `mfp-badge` \"Ativo\": 2× → 3×, ou com outra forma em Catalogo: salvo@compact, salvo@expanded, salvo@large, salvo@medium; continua como era em Catalogo: desativar@compact, desativar@expanded, desativar@large, desativar@medium, editar@compact, editar@expanded (+10)",
-        "Catalogo [parcial] `mfp-badge` \"Verificado\": saiu em Catalogo: salvo@compact, salvo@expanded, salvo@large, salvo@medium; continua como era em Catalogo: desativar@compact, desativar@expanded, desativar@large, desativar@medium, editar@compact, editar@expanded (+10)",
         "Trilha [parcial] `mfp-badge` \"web\": 3× → 1×, ou com outra forma em Trilha: filtrada@compact, filtrada@expanded, filtrada@large, filtrada@medium; continua como era em Trilha: proprias@compact, proprias@expanded, proprias@large, proprias@medium",
         "Trilha [parcial] `mfp-button` \"Revelou dados sensíveis\": saiu em Trilha: filtrada@compact, filtrada@expanded, filtrada@large, filtrada@medium; continua como era em Trilha: exportar@compact, exportar@expanded, exportar@large, exportar@medium, lista@compact, lista@expanded (+6)",
-        "Catalogo [parcial] `mfp-button` \"Enviar lote\": largura/posição/fonte (4, 16, 15) → (4, 8, 15) (vigésimos da tela, px) em Catalogo: editar@medium, lista@medium, salvo@medium; continua como era em Catalogo: recusar@medium, sugestoes@medium",
         "Trilha [parcial] `mfp-button` \"Removeu membro\": largura/posição/fonte (2, 8, 14) → (1, 8, 14) (vigésimos da tela, px) em Trilha: filtrada@large; continua como era em Trilha: exportar@large, lista@large, proprias@large"
       ],
-      "resumo": "384 células em 9 telas"
+      "resumo": "400 células em 9 telas"
     },
     {
       "chave": "textos",
@@ -59,7 +56,7 @@
         "RF-BKO-CATBASE-005: cita regras ou requisitos de ALI (telas: Catalogo); se a tela só fecha com esse módulo, registre um adiamento",
         "RF-BKO-CATBASE-006: cita regras ou requisitos de ALI (telas: Catalogo); se a tela só fecha com esse módulo, registre um adiamento"
       ],
-      "resumo": "166 de 166 cenários ligados a um estado"
+      "resumo": "171 de 171 cenários ligados a um estado"
     },
     {
       "chave": "dados",
@@ -81,7 +78,7 @@
         "AdminGetFamily[promovida].result.members[0]: falta o campo obrigatório `accountStatus`"
       ],
       "avisos": [],
-      "resumo": "20 de 20 consultas com resposta de exemplo"
+      "resumo": "21 de 21 consultas com resposta de exemplo"
     },
     {
       "chave": "specs",
