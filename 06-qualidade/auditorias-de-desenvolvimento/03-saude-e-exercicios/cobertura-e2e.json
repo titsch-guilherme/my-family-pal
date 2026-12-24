@@ -1387,6 +1387,90 @@
       "situacao": "a-cobrir"
     },
     {
+      "rf": "RF-SAU-EXECUCAO-017",
+      "cenario": "C01",
+      "titulo": "Abrir o resumo do treino salvo",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-SAU-EXECUCAO-017",
+      "cenario": "C01",
+      "titulo": "Abrir o resumo do treino salvo",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-SAU-EXECUCAO-017",
+      "cenario": "C01",
+      "titulo": "Abrir o resumo do treino salvo",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-SAU-EXECUCAO-017",
+      "cenario": "C02",
+      "titulo": "Levar as mudanças para o treino",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-SAU-EXECUCAO-017",
+      "cenario": "C02",
+      "titulo": "Levar as mudanças para o treino",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-SAU-EXECUCAO-017",
+      "cenario": "C02",
+      "titulo": "Levar as mudanças para o treino",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-SAU-EXECUCAO-017",
+      "cenario": "C03",
+      "titulo": "Usar as cargas de hoje",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-SAU-EXECUCAO-017",
+      "cenario": "C03",
+      "titulo": "Usar as cargas de hoje",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-SAU-EXECUCAO-017",
+      "cenario": "C03",
+      "titulo": "Usar as cargas de hoje",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-SAU-EXECUCAO-017",
+      "cenario": "C08",
+      "titulo": "Resumo de um dependente",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-SAU-EXECUCAO-017",
+      "cenario": "C08",
+      "titulo": "Resumo de um dependente",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-SAU-EXECUCAO-017",
+      "cenario": "C08",
+      "titulo": "Resumo de um dependente",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
       "rf": "RF-SAU-EXERCICIO-001",
       "cenario": "C01",
       "titulo": "Buscar por nome",
