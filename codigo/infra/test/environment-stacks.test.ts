@@ -144,9 +144,19 @@ describe.each(['dev', 'prod'] as const)('environment app %s', (env) => {
   it.runIf(env === 'dev')('svc-agente: reaches its own table and nothing of the other services', () => {
     const stack = services.find((s) => s.name === 'mfp-dev-svc-agente')!;
     const tables = statements(stack).filter((s) => actions(s).some((action) => action.startsWith('dynamodb:')));
-    expect(tables).toHaveLength(1);
-    expect(actions(tables[0]!)).not.toContain('dynamodb:Scan');
-    expect(JSON.stringify(tables[0]!.Resource).match(/mfp-dev-[a-z-]+/g)).toEqual(['mfp-dev-svc-agente-data', 'mfp-dev-svc-agente-data']);
+    // The answers, and the erasure of a deleted account.
+    expect(tables).toHaveLength(2);
+    for (const table of tables) {
+      expect(actions(table)).not.toContain('dynamodb:Scan');
+      expect(new Set(JSON.stringify(table.Resource).match(/mfp-dev-[a-z-]+/g))).toEqual(new Set(['mfp-dev-svc-agente-data']));
+    }
+  });
+
+  it.runIf(env === 'dev')('svc-agente: a deleted account, and no other event, reaches the erasure of the history', () => {
+    const stack = services.find((s) => s.name === 'mfp-dev-svc-agente')!;
+    const [[, rule], ...others] = ofType(stack, 'AWS::Events::Rule') as [[string, Resource]];
+    expect(others).toEqual([]);
+    expect(rule.Properties?.['EventPattern']).toEqual({ source: ['mfp/servico-identidade-familia'], 'detail-type': [{ prefix: 'mfp.family.UserAccountDeleted.' }] });
   });
 
   it.runIf(env === 'dev')('the web origin lets the web-app call the API of the assistant', () => {
