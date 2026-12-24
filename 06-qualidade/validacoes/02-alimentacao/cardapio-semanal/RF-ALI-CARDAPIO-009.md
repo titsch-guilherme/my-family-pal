@@ -88,7 +88,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 |---|---|---|---|---|---|
 | E1 | 2026-12-13 | `5ce50c16` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#67; anexos em `06-qualidade/auditorias-de-desenvolvimento/02-alimentacao/_local/` |
 | E2 | 2026-12-13 | `f9f47d5f` | Local (JVM, Gradle) | passou | PR titsch-guilherme/my-family-pal#67; anexos em `06-qualidade/auditorias-de-desenvolvimento/02-alimentacao/_local/` |
-| E3 | 2026-12-24 | `b866b231` | Local (Vitest) | passou | branch `claude/project-thread-l8lig3` (PR do Fechar dos avisos); `servico-alimentacao` e módulo `menu` do web-app |
+| E3 | 2026-12-24 | `6eb03454` | Local (Vitest) | passou | branch `claude/project-thread-l8lig3` (PR do Fechar dos avisos); `servico-alimentacao` e módulo `menu` do web-app |
 
 ## 3. RNF verificados junto
 
