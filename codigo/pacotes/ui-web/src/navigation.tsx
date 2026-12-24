@@ -3,7 +3,7 @@
 // router through `renderLink`, so the package does not depend on react-router.
 
 import type React from 'react';
-import { Fragment, type HTMLAttributes, type ReactNode } from 'react';
+import { createContext, Fragment, useCallback, useContext, useId, useLayoutEffect, useMemo, useRef, useState, type HTMLAttributes, type ReactNode } from 'react';
 import { useKeyboardOpen } from './keyboard.ts';
 
 const cx = (...parts: ReadonlyArray<string | false | null | undefined>) => parts.filter(Boolean).join(' ');
@@ -206,11 +206,88 @@ export interface ActionDockProps extends HTMLAttributes<HTMLDivElement> {
  */
 export function ActionDock({ withTabBar, overlay, className, children, ...rest }: ActionDockProps) {
   useKeyboardOpen();
+  const id = useId();
+  const dock = useRef<HTMLDivElement>(null);
+  const above = useContext(AboveNavigationContext);
+  const claim = above?.claim;
+  useLayoutEffect(() => (claim && !dock.current?.closest('[role="dialog"], [role="alertdialog"]') ? claim(id) : undefined), [claim, id]);
   return (
-    <div className={cx('mfp-action-dock', withTabBar && 'mfp-action-dock--with-tabbar', overlay && 'mfp-action-dock--overlay', className)} {...rest}>
-      {children}
-    </div>
+    <>
+      {above?.owner === id ? above.content : null}
+      <div ref={dock} className={cx('mfp-action-dock', withTabBar && 'mfp-action-dock--with-tabbar', overlay && 'mfp-action-dock--overlay', className)} {...rest}>
+        {children}
+      </div>
+    </>
   );
+}
+
+interface AboveNavigation {
+  readonly content: ReactNode;
+  /** The ActionDock that draws the content above itself; null when the screen has none. */
+  readonly owner: string | null;
+  readonly claim: (dock: string) => () => void;
+}
+const AboveNavigationContext = createContext<AboveNavigation | null>(null);
+
+/**
+ * What the app keeps right above the main navigation, whatever screen is open (the SessionBar). With an ActionDock on
+ * the screen it goes above it; otherwise it closes the content area, after `children`.
+ */
+export function AboveNavigationProvider({ content, children }: { readonly content: ReactNode; readonly children?: ReactNode }) {
+  const [docks, setDocks] = useState<ReadonlyArray<string>>([]);
+  const claim = useCallback((dock: string) => {
+    setDocks((d) => [...d, dock]);
+    return () => setDocks((d) => d.filter((x) => x !== dock));
+  }, []);
+  const owner = docks[0] ?? null;
+  const value = useMemo(() => ({ content, owner, claim }), [content, owner, claim]);
+  return (
+    <AboveNavigationContext.Provider value={value}>
+      {children}
+      {owner ? null : content}
+    </AboveNavigationContext.Provider>
+  );
+}
+
+export interface SessionBarProps {
+  /** Workout name ("Theo · Corpo todo A" for the session of another member). */
+  readonly title: string;
+  /** Time of workout, "Descanso 0:45" or "Pausado". */
+  readonly time: string;
+  readonly meta: string;
+  /** "Continuar": only drawn, the whole card is the link. */
+  readonly action: string;
+  /** What the screen reader says for the card, with the time in minutes. */
+  readonly label: string;
+  readonly variant?: 'running' | 'rest' | 'paused';
+  /** The caller's router draws the link. */
+  readonly renderLink: (props: { readonly className: string; readonly 'aria-label': string; readonly children: ReactNode }) => ReactNode;
+}
+
+/** The workout in progress, above the main navigation (05-design/design-system/componentes/3-aprovado/SessionBar). */
+export function SessionBar({ title, time, meta, action, label, variant = 'running', renderLink }: SessionBarProps) {
+  return renderLink({
+    className: cx('mfp-session-bar', variant !== 'running' && `mfp-session-bar--${variant}`),
+    'aria-label': label,
+    children: (
+      <>
+        <span className="mfp-session-bar__icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+            <path d={variant === 'paused' ? 'M9 6v12M15 6v12' : 'M6.5 8v8M17.5 8v8M3.5 10v4M20.5 10v4M6.5 12h11'} />
+          </svg>
+        </span>
+        <span className="mfp-session-bar__text">
+          <span className="mfp-session-bar__title">{title}</span>
+          <span className="mfp-session-bar__meta">
+            <span className="mfp-session-bar__time">{time}</span> · {meta}
+          </span>
+        </span>
+        <span className="mfp-button mfp-button--primary mfp-button--sm mfp-session-bar__action" aria-hidden="true">
+          {action}
+        </span>
+      </>
+    ),
+  });
 }
 
 export interface ScreenProps extends Omit<HTMLAttributes<HTMLElement>, 'title'> {

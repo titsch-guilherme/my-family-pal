@@ -1,6 +1,6 @@
 ---
 id: ESP-DS-SessionBar-web-app
-status: a fazer   # a fazer | em implementação | implementada | a atualizar | obsoleta
+status: implementada   # a fazer | em implementação | implementada | a atualizar | obsoleta
 prontidao: pronta   # gerado
 responsavel: 
 componente_ds: SessionBar
@@ -8,7 +8,7 @@ componente: web-app
 deriva_de: [05-design/design-system/componentes/3-aprovado/SessionBar]
 afeta: [web-app]
 base: d3f4c87398d38043
-atualizado: 2026-12-19
+atualizado: 2026-12-23
 ---
 
 # SessionBar · web-app
@@ -67,3 +67,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | Data | Evento | Detalhe |
 |---|---|---|
 | 2026-12-19 | criada | gerada a partir do componente do design system |
+| 2026-12-23 | status a fazer → implementada |  |

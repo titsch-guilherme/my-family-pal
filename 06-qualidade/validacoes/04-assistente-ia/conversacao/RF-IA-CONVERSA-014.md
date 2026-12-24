@@ -73,7 +73,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C04 Sem estimar calorias pela imagem | agente | — | N/A — observado em uso por telemetria (ADR-0053) | — | — | — |
 | C04 Sem estimar calorias pela imagem | ali, and, ios | — | N/A — observado em uso por telemetria (ADR-0053) | — | — | — |
 | C04 Sem estimar calorias pela imagem | web | — | N/A — observado em uso por telemetria (ADR-0053) | — | — | — |
-| C05 Foto de embalagem | agente | unitário | `codigo/servicos/api-agente/tests/agent/rf-ia-conversa-photo.test.ts` | Local (Vitest) | E1 | passou |
+| C05 Foto de embalagem | agente | unitário | `codigo/servicos/api-agente/tests/agent/rf-ia-conversa-photo.test.ts` | Local (Vitest) | E2 | passou |
 | C05 Foto de embalagem | ali, and, ios, web |  |  |  |  |  |
 | C06 Foto que não é de comida, receita ou embalagem | agente | — | N/A — observado em uso por telemetria (ADR-0053) | — | — | — |
 | C06 Foto que não é de comida, receita ou embalagem | ali, and, ios | — | N/A — observado em uso por telemetria (ADR-0053) | — | — | — |
@@ -97,6 +97,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | Execução | Data | SHA | Onde | Resultado | Registro e evidência |
 |---|---|---|---|---|---|
 | E1 | 2026-12-24 | `2092adc6` | Local Linux (nuvem): Vitest (api-agente 331, infra 168) | passou | PR titsch-guilherme/my-family-pal#510; anexos em `06-qualidade/auditorias-de-desenvolvimento/04-assistente-ia/_local/` |
+| E2 | 2026-12-24 | `cac314cb` | Local Linux (nuvem): Vitest (api-agente 392) | passou | PR titsch-guilherme/my-family-pal#539; anexos em `06-qualidade/auditorias-de-desenvolvimento/04-assistente-ia/_local/` |
 
 ## 3. RNF verificados junto
 
@@ -120,4 +121,4 @@ Cenários removidos da história. A linha sai da tabela 1 e fica aqui com a últ
 ## 6. Desvios e observações
 
 - O serviço está pronto; a parte das telas entra com os PRs do web e dos apps nativos. O teste com o modelo real espera a liberação da conta na AWS.
-- C05: o teste do serviço prova só a busca do alimento pelo nome lido. O botão "Ler código de barras" (`RN-IA-CONVERSA-019` c, ação `open_barcode_scanner` do contrato) ainda não é enviado pelo serviço (revisão do PR 510).
+- C05: o teste do serviço prova a busca do alimento pelo nome lido e, no Android e no iPhone, o botão que abre o leitor (`RN-IA-CONVERSA-019` c). Se o modelo de fato chama as duas ferramentas para uma embalagem, só o uso com o modelo real mostra.
