@@ -103,14 +103,27 @@ const cleanText = (value: string, max: number, code: string, label: string): str
   return text;
 };
 
+/** Parts of a USDA name that say little about the food: the grade and how much fat was trimmed off. */
+const MINOR_PART = /^(trimmed to .*|all grades|(usda )?(choice|select|prime)|gordura aparada.*|todas as classes|classe .*)$/i;
+
+/** Parts that change the values: lean or with fat, with skin, powder or ready to eat, raw or cooked. */
+const TELLING_PART =
+  /separable lean|parte magra|carne e gordura|meat only|and skin|só a carne|carne e pele|powder|em pó|ready[- ]to|pront[ao] para|concentra|reconstitu|dilu|prepar|\bcook|\braw\b|\bcru[ao]?\b|cozid|assad/i;
+
 /**
  * The name of a base item within the limit of a family food (RN-ALI-ALIMENTO-005: 1 to 80 characters). USDA names go past
- * it ("Beef, chuck, … separable lean only, trimmed to 0" fat, all grades, cooked, braised"): the parts before the last
- * one go first, so the food and how it was prepared stay.
+ * it ("Beef, chuck, … separable lean only, trimmed to 0" fat, all grades, cooked, braised"). The grade and the trimmed fat
+ * go first, then the parts that do not change the values, from the end; the food and the last part always stay (DEC-1562).
  */
 export function copyName(name: string): string {
   const parts = name.trim().replace(/\s+/g, ' ').split(', ');
-  while (parts.length > 2 && parts.join(', ').length > NAME_MAX) parts.splice(-2, 1);
+  const tooLong = () => parts.length > 2 && parts.join(', ').length > NAME_MAX;
+  const drop = (last: number, goes: (part: string) => boolean) => {
+    for (let i = last; i > 0 && tooLong(); i--) if (goes(parts[i]!)) parts.splice(i, 1);
+  };
+  drop(parts.length - 1, (part) => MINOR_PART.test(part));
+  drop(parts.length - 2, (part) => !TELLING_PART.test(part));
+  drop(parts.length - 2, () => true);
   const text = parts.join(', ');
   if (text.length <= NAME_MAX) return text;
   // Cut at a word, and never inside parentheses left open.
