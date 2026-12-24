@@ -6,11 +6,11 @@
     "TELA:DadosEConexao": "025b2951c1eb445e",
     "TELA:NavegacaoPrincipal": "ac513d4c61af2479",
     "TELA:TecladoEFolhas": "5d77bc65d6cc0df2",
-    "TEXTO:common.back": "732229cf95500718",
-    "TEXTO:common.cancel": "7caab2e9843c91ec",
-    "TEXTO:common.close": "cbaa13b245368cbc",
-    "TEXTO:common.retry": "3fce05e8f10c4ce2",
-    "TEXTO:common.save": "e090a89e44fcd88c",
+    "TEXTO:common.back": "9e6fd4d0027fdbd6",
+    "TEXTO:common.cancel": "79493de11dd68b32",
+    "TEXTO:common.close": "8a9606ddd30d406b",
+    "TEXTO:common.retry": "d025101e9a5c78a6",
+    "TEXTO:common.save": "36f35733c7be3fb9",
     "TEXTO:intro.continue": "78305fe020893059",
     "TEXTO:intro.expired": "577620d0ca590d7e",
     "TEXTO:intro.failed": "f9809b8f08c8039e",
@@ -129,7 +129,9 @@
     "TEXTO:shell.signInFailedTitle": "27c3f2efcd998858",
     "DADOS": "fd09a2f14cc0e8fd",
     "ROTEIRO": "3a87019568a17d07",
-    "TEXTO:keyboard.next": "e65281752feb677d"
+    "TEXTO:keyboard.next": "e65281752feb677d",
+    "TEXTO:tasks.title": "420346181c0abc8d",
+    "TEXTO:calendar.title": "c446af2d885015ff"
   },
   "mudancas": [
     {
@@ -329,6 +331,69 @@
       "sha": "0f3b93cab",
       "de": "594410d15a44acd5",
       "para": "071e0c60b326f382"
+    },
+    {
+      "item": "TEXTO:common.back",
+      "classe": "mecanica",
+      "ref": "DIV-1603",
+      "em": "2026-12-24T17:49:06",
+      "sha": "1a15c7a09",
+      "de": "732229cf95500718",
+      "para": "9e6fd4d0027fdbd6"
+    },
+    {
+      "item": "TEXTO:common.cancel",
+      "classe": "mecanica",
+      "ref": "DIV-1603",
+      "em": "2026-12-24T17:49:10",
+      "sha": "1a15c7a09",
+      "de": "7caab2e9843c91ec",
+      "para": "79493de11dd68b32"
+    },
+    {
+      "item": "TEXTO:common.close",
+      "classe": "mecanica",
+      "ref": "DIV-1603",
+      "em": "2026-12-24T17:49:14",
+      "sha": "1a15c7a09",
+      "de": "cbaa13b245368cbc",
+      "para": "8a9606ddd30d406b"
+    },
+    {
+      "item": "TEXTO:common.retry",
+      "classe": "mecanica",
+      "ref": "DIV-1603",
+      "em": "2026-12-24T17:49:18",
+      "sha": "1a15c7a09",
+      "de": "3fce05e8f10c4ce2",
+      "para": "d025101e9a5c78a6"
+    },
+    {
+      "item": "TEXTO:common.save",
+      "classe": "mecanica",
+      "ref": "DIV-1603",
+      "em": "2026-12-24T17:49:21",
+      "sha": "1a15c7a09",
+      "de": "e090a89e44fcd88c",
+      "para": "36f35733c7be3fb9"
+    },
+    {
+      "item": "TEXTO:tasks.title",
+      "classe": "decisao",
+      "ref": "DEC-1254",
+      "em": "2026-12-24T17:49:25",
+      "sha": "1a15c7a09",
+      "de": "",
+      "para": "420346181c0abc8d"
+    },
+    {
+      "item": "TEXTO:calendar.title",
+      "classe": "decisao",
+      "ref": "DEC-1254",
+      "em": "2026-12-24T17:49:29",
+      "sha": "1a15c7a09",
+      "de": "",
+      "para": "c446af2d885015ff"
     }
   ]
 }
