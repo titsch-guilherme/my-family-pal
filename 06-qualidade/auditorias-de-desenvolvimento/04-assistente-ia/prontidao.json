@@ -1,9 +1,9 @@
 {
   "modulo": "04-assistente-ia",
-  "sha": "64086d8cf",
-  "data": "2026-12-23T21:23:04",
-  "pronto": false,
-  "bloqueios": 1,
+  "sha": "0690696fc",
+  "data": "2026-12-24T11:36:46",
+  "pronto": true,
+  "bloqueios": 0,
   "secoes": [
     {
       "chave": "requisitos",
@@ -15,9 +15,7 @@
     {
       "chave": "prototipo",
       "titulo": "Protótipos: auditoria do gabarito (controles nativos, tamanho zero, vazamento, classes, estados)",
-      "bloqueios": [
-        "a auditoria do protótipo é anterior ao protótipo atual de: Assistente (rode de novo)"
-      ],
+      "bloqueios": [],
       "avisos": [],
       "resumo": "468 renderizações em 4 telas"
     },
@@ -26,7 +24,8 @@
       "titulo": "Protótipos: consistência entre tamanhos, estados e telas da capacidade",
       "bloqueios": [],
       "avisos": [
-        "Assistente [parcial] `mfp-chip` \"Registrar meu peso\": saiu em Assistente: inicio@compact, inicio@expanded, inicio@large, inicio@medium, treino-em-andamento@compact, treino-em-andamento@expanded (+2); continua como era em Assistente: inicio-dependente@compact, inicio-dependente@expanded, inicio-dependente@large, inicio-dependente@medium, inicio-membro@compact, inicio-membro@expanded (+2)"
+        "HistoricoConversas [parcial] `mfp-tab-bar` \"Navegação principal\": saiu em HistoricoConversas: apagada@compact, apagar-tudo@compact, apagar@compact, comMcp@compact, lista@compact, vazia@compact (+1); continua como era em Assistente: acoes-do-dia@compact, ajustar@compact, avaliada@compact, cancelada@compact, cardapio-avisos@compact, cardapio-recusado@compact (+72)",
+        "HistoricoConversas [tamanho] mudou só em compact (7 estado(s): lista, apagar, apagada, apagar-tudo, vazia, comMcp…); medium, expanded, large iguais à base"
       ],
       "resumo": "468 células em 4 telas"
     },
