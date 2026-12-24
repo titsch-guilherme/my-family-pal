@@ -43,10 +43,13 @@ export {
 export {
   Banner,
   BannerIcon,
+  BannerStack,
   Checkbox,
   Field,
   SelectField,
   type BannerProps,
+  type BannerStackItem,
+  type BannerStackProps,
   type BannerTone,
   type CheckboxProps,
   type FieldProps,
@@ -132,6 +135,7 @@ export {
   SheetTextsProvider,
   Snackbar,
   SnackbarProvider,
+  useModal,
   useSnackbar,
   type DialogProps,
   type SheetProps,
@@ -139,6 +143,7 @@ export {
   type SnackbarMessage,
   type SnackbarProps,
 } from './overlays.tsx';
+export { ModuleScene, type ModuleSceneName, type ModuleSceneProps } from './module-scene.tsx';
 export { BrandArt, BrandLogo, BrandSymbol, EntryScreen, type EntryScreenProps } from './brand.tsx';
 export {
   Chip,
@@ -230,3 +235,18 @@ export {
   type MealLogProps,
   type NutritionFactsRow,
 } from './nutrition.tsx';
+export {
+  WidgetArt,
+  WidgetCelebration,
+  WidgetCheck,
+  widgetClass,
+  WidgetGrid,
+  WidgetHead,
+  WidgetMemberRing,
+  widgetProgress,
+  widgetRowClass,
+  type WidgetFormat,
+  type WidgetHeadProps,
+  type WidgetLook,
+  type WidgetMemberRingProps,
+} from './widget.tsx';

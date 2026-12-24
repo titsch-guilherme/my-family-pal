@@ -1,5 +1,5 @@
 {
-  "descricao": "O que capturar do backoffice (web-admin-app). As rotas usam os dados de exemplo do build local (`?state=` escolhe o caso) e só existem nele (ADR-0067). Só `expanded` e `large`: o painel não tem layout próprio para telas estreitas. O módulo ainda não tem código; a rota é conferida na implementação de cada capacidade.",
+  "descricao": "O que capturar do backoffice (web-admin-app). As rotas usam os dados de exemplo do build local (`?state=` escolhe o caso) e só existem nele (ADR-0067). Só `expanded` e `large`: o painel não tem layout próprio para telas estreitas. O módulo ainda não tem código; a rota é conferida na implementação de cada capacidade. Nas capturas de Operadores, `prototipo_ocultar` tira do protótipo o que ainda não foi construído (Lotes, Trilha e a aba Clientes MCP e API): tirar cada seletor quando a área dele for entregue. O código do autenticador não tem captura: a página é do login gerenciado do Cognito (DEC-1201).",
   "capturas": [
     {
       "id": "bko-busca-resultados",
@@ -72,11 +72,9 @@
       "tela": "Busca",
       "estado": "leitura",
       "rfs": [
-        "RF-BKO-ACESSO-007"
+        "RF-BKO-VISAO-001"
       ],
-      "criterios": [
-        "RF-BKO-ACESSO-007:C01"
-      ],
+      "criterios": [],
       "descricao": "Papel Leitura",
       "plataformas": [
         "web"
@@ -217,7 +215,26 @@
         "web"
       ],
       "web": {
-        "rota": "sign-in?state=entrar",
+        "rota": "",
+        "passos": [
+          {
+            "sessao": {
+              "mfp.dev-session.signed-out": "1"
+            }
+          },
+          {
+            "ir": "auth/sign-in"
+          },
+          {
+            "preencher": {
+              "campo": "E-mail de trabalho",
+              "valor": "rafa@my-family-pal.com"
+            }
+          },
+          {
+            "desfocar": true
+          }
+        ],
         "tamanhos": [
           "expanded",
           "large"
@@ -247,28 +264,6 @@
       }
     },
     {
-      "id": "bko-entrar-codigo-reserva",
-      "tela": "Entrar",
-      "estado": "codigoReserva",
-      "rfs": [
-        "RF-BKO-ACESSO-008"
-      ],
-      "criterios": [
-        "RF-BKO-ACESSO-008:C01"
-      ],
-      "descricao": "Código do autenticador (reserva)",
-      "plataformas": [
-        "web"
-      ],
-      "web": {
-        "rota": "sign-in?state=codigoReserva",
-        "tamanhos": [
-          "expanded",
-          "large"
-        ]
-      }
-    },
-    {
       "id": "bko-entrar-recuperar",
       "tela": "Entrar",
       "estado": "recuperar",
@@ -284,10 +279,23 @@
         "web"
       ],
       "web": {
-        "rota": "sign-in?state=recuperar",
+        "rota": "",
         "tamanhos": [
           "expanded",
           "large"
+        ],
+        "passos": [
+          {
+            "sessao": {
+              "mfp.dev-session.signed-out": "1"
+            }
+          },
+          {
+            "ir": "auth/sign-in"
+          },
+          {
+            "clicar": "Perdi minha passkey"
+          }
         ]
       }
     },
@@ -355,7 +363,18 @@
         "web"
       ],
       "web": {
-        "rota": "sign-in?state=sessaoExpirada",
+        "rota": "",
+        "passos": [
+          {
+            "sessao": {
+              "mfp.dev-session.signed-out": "1",
+              "mfp.admin.session-notice": "idle"
+            }
+          },
+          {
+            "ir": "auth/sign-in"
+          }
+        ],
         "tamanhos": [
           "expanded",
           "large"
@@ -375,7 +394,17 @@
         "web"
       ],
       "web": {
-        "rota": "sign-in?state=semAcesso",
+        "rota": "",
+        "passos": [
+          {
+            "sessao": {
+              "mfp.fake.operator-access": "inactive"
+            }
+          },
+          {
+            "ir": "/"
+          }
+        ],
         "tamanhos": [
           "expanded",
           "large"
@@ -1356,31 +1385,38 @@
       "tela": "Operadores",
       "estado": "lista",
       "rfs": [
-        "RF-BKO-ACESSO-006",
-        "RF-BKO-ACESSO-007"
+        "RF-BKO-ACESSO-006"
       ],
-      "criterios": [
-        "RF-BKO-ACESSO-006:C01"
-      ],
+      "criterios": [],
       "descricao": "Operadores",
       "plataformas": [
         "web"
       ],
       "web": {
-        "rota": "operators?state=lista",
+        "rota": "operators",
+        "fuso": "Pacific/Auckland",
+        "passos": [
+          {
+            "esperar": "O que cada papel pode fazer"
+          }
+        ],
         "tamanhos": [
           "expanded",
           "large"
         ]
-      }
+      },
+      "prototipo_ocultar": [
+        ".mfp-nav-rail__item[href*=\"Lotes\"]",
+        ".mfp-nav-rail__item[href*=\"Trilha\"]",
+        ".mfp-tabs__tab:nth-child(2)"
+      ]
     },
     {
       "id": "bko-operadores-convidar",
       "tela": "Operadores",
       "estado": "convidar",
       "rfs": [
-        "RF-BKO-ACESSO-006",
-        "RF-BKO-ACESSO-007"
+        "RF-BKO-ACESSO-006"
       ],
       "criterios": [],
       "descricao": "Convidar operador",
@@ -1388,12 +1424,105 @@
         "web"
       ],
       "web": {
-        "rota": "operators?state=convidar",
+        "rota": "operators",
+        "fuso": "Pacific/Auckland",
+        "passos": [
+          {
+            "clicar": "Convidar operador"
+          },
+          {
+            "preencher": {
+              "campo": "Nome",
+              "valor": "Dani"
+            }
+          },
+          {
+            "preencher": {
+              "campo": "E-mail de trabalho",
+              "valor": "dani@my-family-pal.com"
+            }
+          },
+          {
+            "preencher": {
+              "campo": "Motivo",
+              "valor": "Entrou no time"
+            }
+          },
+          {
+            "desfocar": true
+          }
+        ],
         "tamanhos": [
           "expanded",
           "large"
         ]
-      }
+      },
+      "prototipo_ocultar": [
+        ".mfp-nav-rail__item[href*=\"Lotes\"]",
+        ".mfp-nav-rail__item[href*=\"Trilha\"]",
+        ".mfp-tabs__tab:nth-child(2)"
+      ]
+    },
+    {
+      "id": "bko-operadores-convidado",
+      "tela": "Operadores",
+      "estado": "convidado",
+      "rfs": [
+        "RF-BKO-ACESSO-006"
+      ],
+      "criterios": [
+        "RF-BKO-ACESSO-006:C01"
+      ],
+      "descricao": "Convite enviado",
+      "plataformas": [
+        "web"
+      ],
+      "web": {
+        "rota": "operators",
+        "fuso": "Pacific/Auckland",
+        "passos": [
+          {
+            "clicar": "Convidar operador"
+          },
+          {
+            "preencher": {
+              "campo": "Nome",
+              "valor": "Dani"
+            }
+          },
+          {
+            "preencher": {
+              "campo": "E-mail de trabalho",
+              "valor": "dani@my-family-pal.com"
+            }
+          },
+          {
+            "preencher": {
+              "campo": "Motivo",
+              "valor": "Entrou no time"
+            }
+          },
+          {
+            "clicar": {
+              "texto": "Enviar convite",
+              "ultimo": true,
+              "exato": true
+            }
+          },
+          {
+            "esperar": "Convite enviado para"
+          }
+        ],
+        "tamanhos": [
+          "expanded",
+          "large"
+        ]
+      },
+      "prototipo_ocultar": [
+        ".mfp-nav-rail__item[href*=\"Lotes\"]",
+        ".mfp-nav-rail__item[href*=\"Trilha\"]",
+        ".mfp-tabs__tab:nth-child(2)"
+      ]
     },
     {
       "id": "bko-operadores-mudar-papel",
@@ -1410,12 +1539,35 @@
         "web"
       ],
       "web": {
-        "rota": "operators?state=mudarPapel",
+        "rota": "operators",
+        "fuso": "Pacific/Auckland",
+        "passos": [
+          {
+            "clicar": "Mudar papel: Bia"
+          },
+          {
+            "marcar": "Curador de catálogo"
+          },
+          {
+            "preencher": {
+              "campo": "Motivo",
+              "valor": "Passa a ajudar o time de conteúdo"
+            }
+          },
+          {
+            "desfocar": true
+          }
+        ],
         "tamanhos": [
           "expanded",
           "large"
         ]
-      }
+      },
+      "prototipo_ocultar": [
+        ".mfp-nav-rail__item[href*=\"Lotes\"]",
+        ".mfp-nav-rail__item[href*=\"Trilha\"]",
+        ".mfp-tabs__tab:nth-child(2)"
+      ]
     },
     {
       "id": "bko-operadores-papel-mudado",
@@ -1430,12 +1582,42 @@
         "web"
       ],
       "web": {
-        "rota": "operators?state=papelMudado",
+        "rota": "operators",
+        "fuso": "Pacific/Auckland",
+        "passos": [
+          {
+            "clicar": "Mudar papel: Bia"
+          },
+          {
+            "marcar": "Curador de catálogo"
+          },
+          {
+            "preencher": {
+              "campo": "Motivo",
+              "valor": "Passa a ajudar o time de conteúdo"
+            }
+          },
+          {
+            "clicar": {
+              "texto": "Confirmar",
+              "ultimo": true,
+              "exato": true
+            }
+          },
+          {
+            "esperar": "Papéis de Bia"
+          }
+        ],
         "tamanhos": [
           "expanded",
           "large"
         ]
-      }
+      },
+      "prototipo_ocultar": [
+        ".mfp-nav-rail__item[href*=\"Lotes\"]",
+        ".mfp-nav-rail__item[href*=\"Trilha\"]",
+        ".mfp-tabs__tab:nth-child(2)"
+      ]
     },
     {
       "id": "bko-operadores-desativar",
@@ -1452,12 +1634,35 @@
         "web"
       ],
       "web": {
-        "rota": "operators?state=desativar",
+        "rota": "operators",
+        "fuso": "Pacific/Auckland",
+        "passos": [
+          {
+            "clicar": "Desativar: Bia"
+          },
+          {
+            "preencher": {
+              "campo": "Motivo",
+              "valor": "Saiu da empresa"
+            }
+          },
+          {
+            "desfocar": true
+          },
+          {
+            "topo": "tudo"
+          }
+        ],
         "tamanhos": [
           "expanded",
           "large"
         ]
-      }
+      },
+      "prototipo_ocultar": [
+        ".mfp-nav-rail__item[href*=\"Lotes\"]",
+        ".mfp-nav-rail__item[href*=\"Trilha\"]",
+        ".mfp-tabs__tab:nth-child(2)"
+      ]
     },
     {
       "id": "bko-operadores-desativado",
@@ -1472,12 +1677,170 @@
         "web"
       ],
       "web": {
-        "rota": "operators?state=desativado",
+        "rota": "operators",
+        "fuso": "Pacific/Auckland",
+        "passos": [
+          {
+            "clicar": "Desativar: Bia"
+          },
+          {
+            "preencher": {
+              "campo": "Motivo",
+              "valor": "Saiu da empresa"
+            }
+          },
+          {
+            "clicar": {
+              "texto": "Desativar",
+              "ultimo": true,
+              "exato": true
+            }
+          },
+          {
+            "topo": "tudo"
+          },
+          {
+            "esperar": "foi desativado"
+          }
+        ],
         "tamanhos": [
           "expanded",
           "large"
         ]
-      }
+      },
+      "prototipo_ocultar": [
+        ".mfp-nav-rail__item[href*=\"Lotes\"]",
+        ".mfp-nav-rail__item[href*=\"Trilha\"]",
+        ".mfp-tabs__tab:nth-child(2)"
+      ]
+    },
+    {
+      "id": "bko-operadores-redefinir",
+      "tela": "Operadores",
+      "estado": "redefinir",
+      "rfs": [
+        "RF-BKO-ACESSO-008"
+      ],
+      "criterios": [
+        "RF-BKO-ACESSO-008:C02"
+      ],
+      "descricao": "Redefinir métodos: confirmação",
+      "plataformas": [
+        "web"
+      ],
+      "web": {
+        "rota": "operators",
+        "fuso": "Pacific/Auckland",
+        "passos": [
+          {
+            "clicar": "Redefinir métodos: Bia"
+          },
+          {
+            "preencher": {
+              "campo": "Motivo",
+              "valor": "Perdeu o celular e o computador"
+            }
+          },
+          {
+            "desfocar": true
+          }
+        ],
+        "tamanhos": [
+          "expanded",
+          "large"
+        ]
+      },
+      "prototipo_ocultar": [
+        ".mfp-nav-rail__item[href*=\"Lotes\"]",
+        ".mfp-nav-rail__item[href*=\"Trilha\"]",
+        ".mfp-tabs__tab:nth-child(2)"
+      ]
+    },
+    {
+      "id": "bko-operadores-redefinido",
+      "tela": "Operadores",
+      "estado": "redefinido",
+      "rfs": [
+        "RF-BKO-ACESSO-008"
+      ],
+      "criterios": [],
+      "descricao": "Métodos redefinidos",
+      "plataformas": [
+        "web"
+      ],
+      "web": {
+        "rota": "operators",
+        "fuso": "Pacific/Auckland",
+        "passos": [
+          {
+            "clicar": "Redefinir métodos: Bia"
+          },
+          {
+            "preencher": {
+              "campo": "Motivo",
+              "valor": "Perdeu o celular e o computador"
+            }
+          },
+          {
+            "clicar": {
+              "texto": "Redefinir",
+              "ultimo": true,
+              "exato": true
+            }
+          },
+          {
+            "esperar": "foram redefinidos"
+          }
+        ],
+        "tamanhos": [
+          "expanded",
+          "large"
+        ]
+      },
+      "prototipo_ocultar": [
+        ".mfp-nav-rail__item[href*=\"Lotes\"]",
+        ".mfp-nav-rail__item[href*=\"Trilha\"]",
+        ".mfp-tabs__tab:nth-child(2)"
+      ]
+    },
+    {
+      "id": "bko-operadores-sem-permissao",
+      "tela": "Operadores",
+      "estado": "semPermissao",
+      "rfs": [
+        "RF-BKO-ACESSO-006",
+        "RF-BKO-ACESSO-007"
+      ],
+      "criterios": [
+        "RF-BKO-ACESSO-006:C05",
+        "RF-BKO-ACESSO-007:C01",
+        "RF-BKO-ACESSO-007:C02"
+      ],
+      "descricao": "Suporte abre o endereço de Operadores",
+      "plataformas": [
+        "web"
+      ],
+      "web": {
+        "rota": "",
+        "passos": [
+          {
+            "sessao": {
+              "mfp.fake.operator-access": "support"
+            }
+          },
+          {
+            "ir": "operators"
+          }
+        ],
+        "tamanhos": [
+          "expanded",
+          "large"
+        ]
+      },
+      "prototipo_ocultar": [
+        ".mfp-nav-rail__item[href*=\"Lotes\"]",
+        ".mfp-nav-rail__item[href*=\"Trilha\"]"
+      ]
     },
     {
       "id": "bko-operadores-clientes",

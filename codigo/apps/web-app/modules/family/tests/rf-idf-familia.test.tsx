@@ -90,6 +90,20 @@ describe('RF-IDF-FAMILIA-001 Criar a primeira família', () => {
     expect(((await button('Criar família')) as HTMLButtonElement).disabled).toBe(false);
   });
 
+  it('[RF-IDF-FAMILIA-001] leitura da conta recusada por excesso de pedidos (429): tenta de novo sozinha e abre o formulário preenchido', async () => {
+    const state = createFakeState(() => NOW);
+    const real = createFakeFamilyGateway(state);
+    let refused = 1;
+    await renderFamily('/family/create', {
+      as: 'u-casey',
+      state,
+      gateway: { getMyContext: async () => (refused-- > 0 ? Promise.reject(new HttpError({ kind: 'http', status: 429, correlationId: 'test' })) : real.getMyContext()) },
+    });
+    const field = (await screen.findByLabelText('Nome da família', undefined, { timeout: 3000 })) as HTMLInputElement;
+    await waitFor(() => expect(field.value).toBe('Família de Casey'));
+    expect(screen.queryByRole('alert')).toBeNull();
+  });
+
   it('[RF-IDF-FAMILIA-001] se uma nova leitura falha com o formulário aberto, o que foi digitado continua na tela', async () => {
     const state = createFakeState(() => NOW);
     const real = createFakeFamilyGateway(state);

@@ -5,7 +5,7 @@ deriva_de: [01-requisitos-funcionais/04-assistente-ia/capacidades/conversacao/hi
 afeta: [api-agente, app-android, app-ios, web-app]
 rf: RF-IA-CONVERSA-012
 status_teste: em andamento   # não iniciado | em andamento | automatizado | verificado em dev | verificado em prod | regrediu
-atualizado: 2026-12-23
+atualizado: 2026-12-24
 ---
 
 # Validação — RF-IA-CONVERSA-012 Limite de uso atingido e assistente indisponível
@@ -59,16 +59,26 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 |---|---|---|---|---|---|---|
 | C01 Limite do mês atingido | agente | unitário | `codigo/servicos/api-agente/tests/agent/rf-ia-conversa.test.ts` | Local (Vitest) | E1 | passou |
 | C01 Limite do mês atingido | agente | mockado | `codigo/servicos/api-agente/tests/conversations/lookups.test.ts` | Local (Vitest) | E1 | passou |
-| C01 Limite do mês atingido | and, ios, web |  |  |  |  |  |
+| C01 Limite do mês atingido | and, ios |  |  |  |  |  |
+| C01 Limite do mês atingido | web | mockado (Testing Library + jsdom) | `codigo/apps/web-app/modules/assistant/tests/assistente-tela.test.tsx` | Local (Vitest) | E2 | passou |
+| C01 Limite do mês atingido | web | screenshot (Chromium) | `06-qualidade/auditorias-de-desenvolvimento/04-assistente-ia/roteiro-de-captura.json` | Local (Chromium) | E2 | passou |
 | C02 Limite atingido no meio de uma conversa | agente | unitário | `codigo/servicos/api-agente/tests/agent/rf-ia-conversa.test.ts` | Local (Vitest) | E1 | passou |
 | C02 Limite atingido no meio de uma conversa | agente | mockado | `codigo/servicos/api-agente/tests/conversations/lookups.test.ts` | Local (Vitest) | E1 | passou |
-| C02 Limite atingido no meio de uma conversa | and, ios, web |  |  |  |  |  |
+| C02 Limite atingido no meio de uma conversa | and, ios |  |  |  |  |  |
+| C02 Limite atingido no meio de uma conversa | web | mockado (Testing Library + jsdom) | `codigo/apps/web-app/modules/assistant/tests/assistente-tela.test.tsx` | Local (Vitest) | E2 | passou |
+| C02 Limite atingido no meio de uma conversa | web | screenshot (Chromium) | `06-qualidade/auditorias-de-desenvolvimento/04-assistente-ia/roteiro-de-captura.json` | Local (Chromium) | E2 | passou |
 | C03 Muitos pedidos em pouco tempo | agente | — | N/A — a tabela de casos prova este cenário nas telas | — | — | — |
-| C03 Muitos pedidos em pouco tempo | and, ios, web |  |  |  |  |  |
+| C03 Muitos pedidos em pouco tempo | and, ios |  |  |  |  |  |
+| C03 Muitos pedidos em pouco tempo | web | mockado (Testing Library + jsdom) | `codigo/apps/web-app/modules/assistant/tests/assistente-tela.test.tsx` | Local (Vitest) | E2 | passou |
+| C03 Muitos pedidos em pouco tempo | web | screenshot (Chromium) | `06-qualidade/auditorias-de-desenvolvimento/04-assistente-ia/roteiro-de-captura.json` | Local (Chromium) | E2 | passou |
 | C04 Assistente indisponível | agente | unitário | `codigo/servicos/api-agente/tests/agent/rf-ia-conversa.test.ts` | Local (Vitest) | E1 | passou |
-| C04 Assistente indisponível | and, ios, web |  |  |  |  |  |
+| C04 Assistente indisponível | and, ios |  |  |  |  |  |
+| C04 Assistente indisponível | web | mockado (Testing Library + jsdom) | `codigo/apps/web-app/modules/assistant/tests/assistente-tela.test.tsx` | Local (Vitest) | E2 | passou |
+| C04 Assistente indisponível | web | screenshot (Chromium) | `06-qualidade/auditorias-de-desenvolvimento/04-assistente-ia/roteiro-de-captura.json` | Local (Chromium) | E2 | passou |
 | C05 Mensagem longa demais | agente | — | N/A — a tabela de casos prova este cenário nas telas | — | — | — |
-| C05 Mensagem longa demais | and, ios, web |  |  |  |  |  |
+| C05 Mensagem longa demais | and, ios |  |  |  |  |  |
+| C05 Mensagem longa demais | web | mockado (Testing Library + jsdom) | `codigo/apps/web-app/modules/assistant/tests/assistente-tela.test.tsx` | Local (Vitest) | E2 | passou |
+| C05 Mensagem longa demais | web | screenshot (Chromium) | `06-qualidade/auditorias-de-desenvolvimento/04-assistente-ia/roteiro-de-captura.json` | Local (Chromium) | E2 | passou |
 
 ## 2. Execuções
 
@@ -77,6 +87,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | Execução | Data | SHA | Onde | Resultado | Registro e evidência |
 |---|---|---|---|---|---|
 | E1 | 2026-12-23 | `77b7a0dc` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#428; anexos em `06-qualidade/auditorias-de-desenvolvimento/04-assistente-ia/_local/` |
+| E2 | 2026-12-24 | `88ec04b5` | Local Linux (nuvem): Vitest (web-app: assistant 65) e capturas no Chromium | passou | branch `claude/assistente-telas`; PR titsch-guilherme/my-family-pal#478; anexos em `06-qualidade/auditorias-de-desenvolvimento/04-assistente-ia/_local/` |
 
 ## 3. RNF verificados junto
 

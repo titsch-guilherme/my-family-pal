@@ -46,6 +46,11 @@ export class MemoryConversationRepository implements ConversationRepository {
     for (const conversationId of [...(this.#byUser.get(userId)?.keys() ?? [])]) await this.delete(userId, conversationId);
   }
 
+  async erase(userId: string): Promise<void> {
+    await this.deleteAll(userId);
+    for (const own of [this.#sent, this.#actions]) for (const key of own.keys()) if (key.startsWith(`${userId} `)) own.delete(key);
+  }
+
   findSent(userId: string, clientMessageId: string): Promise<SentRequest | undefined> {
     return Promise.resolve(this.#sent.get(`${userId} ${clientMessageId}`));
   }
@@ -96,6 +101,13 @@ export class MemoryConversationRepository implements ConversationRepository {
     this.#actions.set(key, action);
     const current = this.#byUser.get(userId)?.get(action.conversationId);
     if (current) this.#write(userId, current, answer);
+    return Promise.resolve();
+  }
+
+  markUndone(userId: string, conversationId: string, actionId: string): Promise<void> {
+    const found = this.#byUser.get(userId)?.get(conversationId);
+    const parts = (each: Message) => each.parts.map((part) => (part.type === 'result_card' && part.actionId === actionId ? { ...part, undo: { state: 'done' } } : part));
+    if (found) this.put(userId, { ...found, messages: found.messages.map((each) => ({ ...each, parts: parts(each) })) });
     return Promise.resolve();
   }
 

@@ -7,8 +7,8 @@ rf: RF-BKO-API-001
 componente: servico-saude
 deriva_de: [01-requisitos-funcionais/05-backoffice/capacidades/api-de-gestao/historias-de-usuario, 10-revisoes-de-requisitos/05-backoffice]
 afeta: [servico-saude]
-base: 4f0367a56089141d
-atualizado: 2026-12-23
+base: fce3886e5b21a034
+atualizado: 2026-12-24
 ---
 
 # RF-BKO-API-001 · servico-saude — Acessar a API com o login do operador
@@ -73,7 +73,7 @@ Fonte: [regras de negócio da capacidade](../../../../01-requisitos-funcionais/0
 - **Níveis:** unidade (domínio e handlers) e integração (Fastify `inject`, adaptadores) em `tests/` de cada lado; contrato (payload validado pelo JSON Schema). Onde roda: CI ci-servicos-cqrs ([estratégia de testes](../../../../06-qualidade/estrategia-de-testes/README.md)).
 - **Camadas:** a coluna Camada vem da tabela **Casos de teste** do RF, aprovada na revisão. Cada caso precisa de um teste nessa camada (no registro, a coluna `Nível` começa pelo nome da camada), e a auditoria de desenvolvimento confere.
 - **Verificar antes do PR:** `pnpm typecheck && pnpm test && pnpm build` em `command-side` e `query-side` ([comandos de verificação](../../../../07-devops/README.md#comandos-de-verificação-o-mesmo-que-o-ci-roda)).
-- **Registro de validação:** `06-qualidade/validacoes/05-backoffice/api-de-gestao/RF-BKO-API-001.md` (ainda não criado). Se não existir, o primeiro PR de código do RF cria com todos os componentes: `python3 -I 06-qualidade/validacoes/_ferramentas/validacao.py novo RF-BKO-API-001 --componentes id-fam,ali,sau,admin`. Cada componente preenche as próprias linhas (`Componente` = `sau`), acrescenta a execução e, no fim, `revalidar` e `indice 05-backoffice --matriz` (`/validar-requisito`).
+- **Registro de validação:** `06-qualidade/validacoes/05-backoffice/api-de-gestao/RF-BKO-API-001.md` (ainda não criado). Se não existir, o primeiro PR de código do RF cria com todos os componentes: `python3 -I 06-qualidade/validacoes/_ferramentas/validacao.py novo RF-BKO-API-001 --componentes id-fam,ali,sau,admin`. Cada componente preenche as próprias linhas (`Componente` = `sau`), acrescenta a execução e, no fim, `revalidar` (`/validar-requisito`).
 - **Definition of Done:** [template de PR do componente](../../../../.github/PULL_REQUEST_TEMPLATE/servicos-cqrs.md); marque esta spec como `implementada` com `especificacao.py status`.
 
 ## 7. Base desta spec
@@ -88,7 +88,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Cenário | `Token das famílias` | `dda07cd22543a302` |
 | Cenário | `Token do operador` | `ac0cf062cdf36f67` |
 | RN | `RN-BKO-API-001` | `2ebfee9abe263da5` |
-| Contrato | `codigo/contratos/backoffice/admin/queries/AdminGetMyOperator.v1.json` | `29da6ca2036059e6` |
+| Contrato | `codigo/contratos/backoffice/admin/queries/AdminGetMyOperator.v1.json` | `f4570cad435f61e3` |
 | Contrato | `codigo/contratos/family/admin/commands/AdminBlockUser.v1.json` | `38f7f1ff500aaa9f` |
 | Contrato | `codigo/contratos/family/admin/queries/AdminGetFamily.v1.json` | `57b3849641f9b124` |
 <!-- gerado:fim -->
@@ -104,3 +104,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | Data | Evento | Detalhe |
 |---|---|---|
 | 2026-12-23 | criada | gerada a partir do RF aprovado |
+| 2026-12-24 | base alterada | Contrato `codigo/contratos/backoffice/admin/queries/AdminGetMyOperator.v1.json` (29da6ca2→f4570cad) |

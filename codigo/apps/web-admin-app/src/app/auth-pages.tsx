@@ -1,10 +1,14 @@
 // Backoffice authentication: SEPARATE User Pool from the customer app (ADR-0015), no open sign-up.
 // Session and PKCE come from @mfp/web-auth (Cognito or dev adapter, chosen by config.json).
 
-import { Button, EmptyState } from '@mfp/ui';
+import { Button, EmptyState, Field } from '@mfp/ui';
 import { useSession, useSessionProvider } from '@mfp/web-auth/react';
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { Navigate, useLocation, useNavigate, useSearchParams } from 'react-router';
+import { useActivityLog } from '../modules/operator-access/index.ts';
+import { AccessScreen } from './AccessScreen.tsx';
+import { sessionNotice } from './session-notice.ts';
+import { t } from './texts.ts';
 
 export const SIGN_IN_PATH = '/auth/sign-in';
 export const CALLBACK_PATH = '/auth/callback';
@@ -25,47 +29,94 @@ export function safeReturnTo(value: string | null | undefined): string {
 export function RequireSession(props: { readonly children?: ReactNode }) {
   const { status } = useSession();
   const location = useLocation();
-  if (status === 'unknown') return <p role="status">Verificando sua sessão…</p>;
+  if (status === 'unknown') return <p role="status">{t.ops.checkingSession}</p>;
   if (status === 'anonymous') return <Navigate to={signInPath(`${location.pathname}${location.search}`)} replace />;
   return props.children;
 }
 
+const PasskeyIcon = () => (
+  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
+    <circle cx="8" cy="15" r="4" />
+    <path d="M10.8 12.2 20 3M17 6l3 3" />
+  </svg>
+);
+
+/**
+ * The methods themselves (passkey, authenticator code) and their errors live in the managed login of the operators'
+ * pool (ADR-0060): every way in opens it, with the e-mail already filled in.
+ */
 export function SignInPage() {
   const session = useSessionProvider();
+  const activity = useActivityLog();
   const { status } = useSession();
   const [params] = useSearchParams();
   const returnTo = safeReturnTo(params.get('returnTo'));
+  const [email, setEmail] = useState('');
   const [busy, setBusy] = useState(false);
+  const [step, setStep] = useState<'signIn' | 'expired' | 'recover'>(() => (sessionNotice.isIdle() ? 'expired' : 'signIn'));
 
   if (status === 'authenticated') return <Navigate to={returnTo} replace />;
+
+  const open = () => {
+    setBusy(true);
+    sessionNotice.clear();
+    activity.write(Date.now());
+    const loginHint = email.trim();
+    session.signIn({ returnTo, ...(loginHint ? { loginHint } : {}) }).finally(() => setBusy(false));
+  };
+
+  if (step === 'expired') {
+    return (
+      <AccessScreen title={t.opsLogin.expiredTitle} body={t.opsLogin.expiredBody}>
+        <Button block busy={busy} icon={<PasskeyIcon />} onClick={open}>
+          {t.opsLogin.signInAgain}
+        </Button>
+      </AccessScreen>
+    );
+  }
+  if (step === 'recover') {
+    return (
+      <AccessScreen title={t.opsLogin.recoverTitle} body={t.opsLogin.recoverBody}>
+        <div className="admin-access__actions">
+          <Button block busy={busy} onClick={open}>
+            {t.opsLogin.haveAuthenticator}
+          </Button>
+          <Button variant="text" block onClick={() => setStep('signIn')}>
+            {t.opsLogin.backToPasskey}
+          </Button>
+        </div>
+      </AccessScreen>
+    );
+  }
   return (
-    <main className="mfp-app mfp-screen">
-      <div className="mfp-screen__body mfp-screen__body--form">
-        <EmptyState
-          title="Backoffice My Family Pal"
-          body="Acesso restrito a operadores. Use sua identidade do backoffice (MFA obrigatório)."
-          actions={
-            <Button
-              size="lg"
-              block
-              busy={busy}
-              onClick={() => {
-                setBusy(true);
-                session.signIn({ returnTo }).finally(() => setBusy(false));
-              }}
-            >
-              Entrar
-            </Button>
-          }
-        />
-      </div>
-    </main>
+    <AccessScreen title={t.opsLogin.signIn} body={t.opsLogin.lead}>
+      <form
+        onSubmit={(event) => {
+          event.preventDefault();
+          open();
+        }}
+      >
+        <Field label={t.opsLogin.workEmail} type="email" autoComplete="username" value={email} onChange={(event) => setEmail(event.target.value)} />
+        <div className="admin-access__actions admin-access__actions--form">
+          <Button type="submit" size="lg" block busy={busy} icon={<PasskeyIcon />}>
+            {t.opsLogin.withPasskey}
+          </Button>
+          <Button variant="text" block onClick={open}>
+            {t.opsLogin.useAuthenticator}
+          </Button>
+          <Button variant="text" block onClick={() => setStep('recover')}>
+            {t.opsLogin.lostPasskey}
+          </Button>
+        </div>
+      </form>
+    </AccessScreen>
   );
 }
 
 /** `/auth/callback?code&state`: completes PKCE and goes back to where the operator was. */
 export function AuthCallbackPage() {
   const session = useSessionProvider();
+  const activity = useActivityLog();
   const navigate = useNavigate();
   const [failed, setFailed] = useState(false);
   const started = useRef(false);
@@ -76,17 +127,21 @@ export function AuthCallbackPage() {
     started.current = true;
     session
       .handleRedirectCallback(globalThis.location.href)
-      .then(({ returnTo }) => navigate(safeReturnTo(returnTo), { replace: true }))
+      .then(({ returnTo }) => {
+        // An old record of use would end the session that has just started.
+        activity.write(Date.now());
+        navigate(safeReturnTo(returnTo), { replace: true });
+      })
       .catch(() => setFailed(true));
-  }, [session, navigate]);
+  }, [session, activity, navigate]);
 
-  if (!failed) return <p role="status">Concluindo login…</p>;
+  if (!failed) return <p role="status">{t.ops.finishingSignIn}</p>;
   return (
     <EmptyState
       role="alert"
       tone="danger"
-      title="Não foi possível concluir o login"
-      actions={<Button onClick={() => navigate(signInPath(), { replace: true })}>Tentar de novo</Button>}
+      title={t.ops.signInFailed}
+      actions={<Button onClick={() => navigate(signInPath(), { replace: true })}>{t.ops.retry}</Button>}
     />
   );
 }

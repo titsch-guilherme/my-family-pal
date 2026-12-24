@@ -5,6 +5,7 @@ import { previewOf, retentionCutoff, titleOf, type Message, type MessagePart } f
 import { costOf, monthOf, type ModelPrices, type TurnLimits } from '../domain/limits.ts';
 import { CONFIRMATION_MS, confirmationCard, currentCards, summaryOf, type PendingAction } from '../domain/pending-action.ts';
 import { EMERGENCY_NOTICE, citesEmergency } from '../domain/emergency.ts';
+import { localDate } from '../domain/local-date.ts';
 import { requestText, type MessageRequest } from '../domain/message-request.ts';
 import { NOTICES, refusalNotice, type NoticePart } from '../domain/notices.ts';
 import type { Emit } from '../domain/stream-event.ts';
@@ -89,6 +90,7 @@ const messageFrom = (base: Message, { outcome, parts }: TurnResult, cards: reado
   ...base,
   state: outcome.state,
   parts: outcome.state === 'failed' ? [...parts, ...cards, outcome.notice] : [...parts, ...cards],
+  ...(outcome.state === 'failed' && outcome.filtered ? { filtered: true } : {}),
 });
 
 /** CMD-SendMessage (RF-IA-CONVERSA-002, -011, -012; RF-IA-LIMITES-015). */
@@ -155,14 +157,14 @@ export const sendMessageHandler = (deps: SendMessageDeps) => {
         const found = await conversations.find(userId, conversationId, HISTORY_FOR_MODEL + 1);
         const history = (found ? currentCards(found, startedAt) : []).filter((each) => each.messageId !== messageId);
         result = await runTurn(
-          { model: assistant.model, limits, emit, log, records: { newId: () => newId(clock.now().getTime()), write: recorderFor(deps)({ caller, member, conversationId }) } },
+          { model: assistant.model, limits, emit, log, records: { newId: () => newId(clock.now().getTime()), now: () => clock.now(), write: recorderFor(deps)({ caller, member, conversationId }) } },
           {
             messageId,
             instructions: INSTRUCTIONS,
             context: contextFor({ member, locale: request.locale, timeZone: caller.timeZone, now: startedAt }),
             history: toModel(history),
             tools: assistant.tools.offeredTo(member.role),
-            toolContext: { caller, member, locale: request.locale, conversationId },
+            toolContext: { caller, member, locale: request.locale, conversationId, today: localDate(startedAt, caller.timeZone) },
             stopped: watcher.stopped,
           },
         );

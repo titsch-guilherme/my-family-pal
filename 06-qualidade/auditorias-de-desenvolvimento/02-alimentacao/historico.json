@@ -44,14 +44,14 @@
     "relatorio": "2026-12-19-auditoria-dev.html"
   },
   {
-    "data": "2026-12-20",
-    "sha": "3428d39e8",
+    "data": "2026-12-23",
+    "sha": "37a50ddb2",
     "completos": 0,
     "adiados": 0,
-    "total": 77,
+    "total": 79,
     "cenarios_ok": 190,
-    "cenarios": 237,
-    "capturas": 1615,
-    "relatorio": "2026-12-20-auditoria-dev.html"
+    "cenarios": 254,
+    "capturas": 1719,
+    "relatorio": "2026-12-23-auditoria-dev.html"
   }
 ]

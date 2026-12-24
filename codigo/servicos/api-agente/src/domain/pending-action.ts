@@ -34,6 +34,8 @@ export interface ActionStep {
   readonly command: PendingCommand;
   /** The change in one line, in the language of the person. */
   readonly line: string;
+  /** The same for the record of actions, when `line` has a value that must not be there (RN-IA-LIMITES-015). */
+  readonly record?: string;
   readonly level: ConfirmationSummary['level'];
   /** Who it is about, when it is about someone. */
   readonly target?: ConfirmationSummary['target'];
@@ -91,12 +93,21 @@ export const executingUntil = ({ confirmedAt = '', steps }: PendingAction): stri
 
 export const isExpired = (expiresAt: unknown, now: Date): boolean => typeof expiresAt !== 'string' || Date.parse(expiresAt) <= now.getTime();
 
+/** How long a simple record can be undone (RN-IA-CONVERSA-006). */
+export const UNDO_MS = 10 * 60_000;
+
+const currentUndo = (part: MessagePart, now: Date): MessagePart => {
+  const undo = part.undo as { readonly state: string; readonly until?: string } | undefined;
+  return undo?.state === 'available' && isExpired(undo.until, now) ? { ...part, undo: { state: 'expired' } } : part;
+};
+
 /**
  * The cards as they are now. A pending one is stored once and never rewritten when time passes or another request
  * arrives: only the one the conversation still waits for, and in time, can be touched (RN-IA-LIMITES-007).
  */
 export const currentCards = ({ messages, pendingActionId }: Pick<Conversation, 'messages' | 'pendingActionId'>, now: Date): Message[] => {
   const current = (part: MessagePart): MessagePart => {
+    if (part.type === 'result_card') return currentUndo(part, now);
     if ((part.type !== 'confirmation' && part.type !== 'proposal') || part.state !== 'pending') return part;
     if (isExpired(part.expiresAt, now)) return { ...part, state: 'expired' };
     return part.pendingActionId === pendingActionId ? part : { ...part, state: 'superseded' };

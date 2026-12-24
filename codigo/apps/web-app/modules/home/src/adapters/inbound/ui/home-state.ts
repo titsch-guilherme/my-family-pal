@@ -1,15 +1,16 @@
-// State of the Home screen: one TanStack query per card, so each card loads and fails on its own (RN-INI-RESUMO-007),
-// the member's preferences (ADR-0070) and the device clock (RN-INI-RESUMO-001, -003).
+// State of the Home screen: one TanStack query per source, so each widget loads and fails on its own (RN-INI-RESUMO-007,
+// RN-INI-PAINEL-011), the member's preferences (ADR-0070) and the device clock (RN-INI-RESUMO-001, -003).
 
 import { getMemberPreferences, subscribeMemberPreferences } from '@mfp/web-navigation';
-import { useQuery } from '@tanstack/react-query';
+import { useQuery, type UseQueryResult } from '@tanstack/react-query';
 import { useEffect, useMemo, useState, useSyncExternalStore } from 'react';
 import { addDays, weekStartOf } from '../../../domain/calendar.ts';
-import { firstSteps } from '../../../domain/first-steps.ts';
 import { msUntilNextGreeting } from '../../../domain/greeting.ts';
-import { currentWindow, nextMeal } from '../../../domain/meals.ts';
-import { nextWorkout } from '../../../domain/next-workout.ts';
+import { currentWindow } from '../../../domain/meals.ts';
 import { noticeStack } from '../../../domain/notices.ts';
+import { earlierRun, panelMembers, streakOf } from '../../../domain/panel.ts';
+import { setupGuide } from '../../../domain/setup-guide.ts';
+import { periodBefore, summaryPeriod } from '../../../domain/summaries.ts';
 import { useHomeClock, useHomeGateway } from '../../../di/home-dependencies.tsx';
 
 /** Device clock, re-read at each minute boundary (meal windows change by the minute, the greeting at its limits). */
@@ -31,19 +32,27 @@ const KEY = 'home';
 /** What the Home may show here: a module hidden in the environment (DEC-330) is neither read nor shown. */
 export interface HomeLaunched {
   readonly assistant: boolean;
+  readonly diary: boolean;
   readonly menu: boolean;
   readonly recipes: boolean;
   readonly workouts: boolean;
+  readonly goals: boolean;
 }
 
-// A card that fails shows its error in its own place at once, with "Tentar de novo" (RF-INI-RESUMO-007 C01): no silent
+// A widget that fails shows its error in its own place at once, with "Tentar de novo" (RF-INI-RESUMO-007 C01): no silent
 // retries that would keep the placeholder for seconds.
 // Read again every time the person comes back to the Home, with what is known on screen meanwhile: the 30 s the app keeps
-// a read as fresh left a first step already done on the list (RF-INI-PASSOS-002 C01 and C02, DIV-210).
+// a read as fresh left what was just done out of the panel (DIV-210).
 const ON_OPEN = { retry: false, staleTime: 0, refetchOnMount: 'always' } as const;
 
-export function useHomeData(now: Date, launched: HomeLaunched) {
-  const assistantLaunched = launched.assistant;
+/**
+ * The panel is for adults: the two summaries answer 403 to a dependent with an account (RN-INI-PAINEL-010), whose own
+ * Home is the one of module 01 (DEC-313). Until that screen exists, the widgets that need a summary
+ * stay out for them instead of showing an error that no retry fixes.
+ */
+const forDependent = (launched: HomeLaunched): HomeLaunched => ({ ...launched, diary: false, workouts: false, goals: false });
+
+export function useHomeData(now: Date, launchedHere: HomeLaunched) {
   const gateway = useHomeGateway();
   const prefs = usePreferences();
 
@@ -52,75 +61,126 @@ export function useHomeData(now: Date, launched: HomeLaunched) {
   const familyId = family?.familyId;
   const memberId = family?.memberId;
   const isAdmin = family?.role === 'admin';
+  const dependent = family?.kind === 'dependent';
+  const launched = useMemo(() => (dependent ? forDependent(launchedHere) : launchedHere), [dependent, launchedHere]);
 
   // The menu weeks that cover the current window and the next day (a Sunday night reaches Monday's week).
   const windowDate = new Date(`${currentWindow(now).date}T12:00:00`);
   const thisWeek = weekStartOf(now);
-  const weeks = [...new Set([weekStartOf(windowDate), weekStartOf(addDays(windowDate, 1)), thisWeek])];
+  const weeks = [...new Set([weekStartOf(windowDate), weekStartOf(addDays(now, 1)), thisWeek])];
+  const period = summaryPeriod(now);
 
+  const members = useQuery({ queryKey: [KEY, 'members', familyId], ...ON_OPEN, enabled: !!familyId, queryFn: ({ signal }) => gateway.members(familyId!, { signal }) });
   const menus = useQuery({
     queryKey: [KEY, 'menus', familyId, weeks.join()], ...ON_OPEN,
     enabled: !!familyId && launched.menu,
-    queryFn: ({ signal }) => Promise.all(weeks.map(async (w) => [w, await gateway.weekMenu(familyId!, w, { signal })] as const)),
+    queryFn: ({ signal }) => Promise.all(weeks.map((w) => gateway.weekMenu(familyId!, w, { signal }))),
+  });
+  const nutrition = useQuery({
+    queryKey: [KEY, 'nutrition', familyId, period.date], ...ON_OPEN,
+    enabled: !!familyId && launched.diary,
+    queryFn: ({ signal }) => gateway.nutritionSummary(familyId!, period, { signal }),
+  });
+  const health = useQuery({
+    queryKey: [KEY, 'health', familyId, period.date], ...ON_OPEN,
+    enabled: !!familyId && (launched.workouts || launched.goals),
+    queryFn: ({ signal }) => gateway.healthSummary(familyId!, period, { signal }),
   });
   const invites = useQuery({
     queryKey: [KEY, 'failed-invites', familyId], ...ON_OPEN,
     enabled: !!familyId && isAdmin,
     queryFn: ({ signal }) => gateway.failedInvites(familyId!, { signal }),
   });
-  const plan = useQuery({
-    queryKey: [KEY, 'workout-plan', familyId, memberId], ...ON_OPEN,
-    enabled: !!familyId && !!memberId && launched.workouts,
-    queryFn: ({ signal }) => gateway.workoutPlan(familyId!, memberId!, { signal }),
+
+  const guideDismissed = prefs.preferences.firstStepsDismissed?.value === true;
+  const conversations = useQuery({
+    queryKey: [KEY, 'conversations', memberId], ...ON_OPEN,
+    enabled: !!familyId && launched.assistant && !guideDismissed,
+    queryFn: async ({ signal }) => (await gateway.ownConversations({ signal })) ?? null,
   });
-  const stepsDismissed = prefs.preferences.firstStepsDismissed?.value === true;
-  const steps = useQuery({
-    queryKey: [KEY, 'first-steps', familyId, memberId, isAdmin, launched.recipes, launched.workouts], ...ON_OPEN,
-    enabled: !!familyId && !!memberId && !stepsDismissed,
+
+  // Without Health here, the day counts only the diary (RN-INI-PAINEL-008).
+  const dayHealth = launched.workouts ? health.data : undefined;
+  const dayKnown = !!memberId && !!nutrition.data && (!launched.workouts || !!health.data);
+  const near = useMemo(() => (dayKnown ? streakOf(memberId!, nutrition.data!, dayHealth) : undefined), [dayKnown, memberId, nutrition.data, dayHealth]);
+  // A streak that fills the period goes on in the ones before it: read back until the day that broke it.
+  const earlier = useQuery({
+    queryKey: [KEY, 'earlier-streak', familyId, memberId, period.from, launched.workouts], ...ON_OPEN,
+    enabled: near?.openEnded === true,
     queryFn: async ({ signal }) => {
-      const [otherMembers, recipes, ownWorkouts, ownConversations] = await Promise.all([
-        isAdmin ? gateway.otherMembers(familyId!, memberId!, { signal }) : Promise.resolve(undefined),
-        launched.recipes ? gateway.recipes(familyId!, { signal }) : Promise.resolve(undefined),
-        launched.workouts ? gateway.ownWorkouts(familyId!, memberId!, { signal }) : Promise.resolve(undefined),
-        gateway.ownConversations({ signal }),
-      ]);
-      return { otherMembers, recipes, ownWorkouts, ownConversations };
+      let days = 0;
+      for (let before = periodBefore(period); ; before = periodBefore(before)) {
+        const [food, training] = await Promise.all([gateway.nutritionSummary(familyId!, before, { signal }), launched.workouts ? gateway.healthSummary(familyId!, before, { signal }) : undefined]);
+        const run = earlierRun(memberId!, food, training);
+        days += run.days;
+        if (!run.openEnded) return days;
+      }
     },
   });
+  const streak = useMemo(() => (!near ? undefined : !near.openEnded ? near : earlier.data === undefined ? undefined : { ...near, days: near.days + earlier.data }), [near, earlier.data]);
 
   const dismissed = useMemo(() => new Set(prefs.preferences.dismissedNotices.map((n) => n.key)), [prefs]);
-  const menuOfWeek = menus.data?.find(([w]) => w === thisWeek)?.[1];
+  const menuOfWeek = menus.data?.find((m) => m?.weekStart === thisWeek) ?? null;
+  // While the guide asks for the family's first menu, the notice would ask for the same thing right under it: it waits for
+  // the first menu or for the guide to be dismissed (approved prototype, DIV-374).
+  const guideMayAskMenu = launched.menu && launched.recipes && launched.diary && !guideDismissed && menus.data !== undefined && !menuOfWeek;
+  const guideAsksMenu = guideMayAskMenu && nutrition.data?.setup.everHadMenu === false;
+  const waiting = (launched.menu && menus.data === undefined) || (isAdmin && invites.data === undefined) || (guideMayAskMenu && nutrition.data === undefined && !nutrition.isLoadingError);
   const notices = useMemo(
     () =>
-      (launched.menu && menus.data === undefined) || (isAdmin && invites.data === undefined)
+      waiting
         ? undefined
-        : noticeStack(
-            { ...(isAdmin && invites.data ? { failedInvites: invites.data } : {}), ...(launched.menu ? { menu: menuOfWeek ?? null } : {}), weekStart: thisWeek },
-            dismissed,
-          ),
-    [launched.menu, menus.data, invites.data, isAdmin, menuOfWeek, thisWeek, dismissed],
+        : noticeStack({ ...(isAdmin && invites.data ? { failedInvites: invites.data } : {}), ...(launched.menu && !guideAsksMenu ? { menu: menuOfWeek } : {}), weekStart: thisWeek }, dismissed),
+    [waiting, guideAsksMenu, launched.menu, invites.data, isAdmin, menuOfWeek, thisWeek, dismissed],
   );
-  // `null`: no card (nothing next, or the module is not launched here); `undefined`: still loading.
-  const meal = !launched.menu ? null : menus.data ? nextMeal(menus.data.map(([, m]) => m), now) : undefined;
-  const workout = !launched.workouts ? null : plan.data ? nextWorkout(plan.data, now) : undefined;
-  const stepList = stepsDismissed
-    ? null
-    : steps.data
-      ? firstSteps({ isAdmin, assistantLaunched, recipesLaunched: launched.recipes, workoutsLaunched: launched.workouts, ...withoutUndefined(steps.data) }, false)
-      : undefined;
 
+  const shown = useMemo(() => (members.data && memberId ? panelMembers(members.data, memberId) : undefined), [members.data, memberId]);
+  /** Place of each active member in the Family screen: the avatar's tone, the same in the diary and the workouts. */
+  const places = useMemo(() => new Map((members.data ?? []).filter((m) => m.status === 'active').map((m, i) => [m.memberId, i])), [members.data]);
+
+  // The guide waits for every source, so its tabs do not come in one by one; one that failed only takes its own tab out.
+  const settled = [members, nutrition, health, conversations].every((q) => q.fetchStatus === 'idle' || q.data !== undefined);
+  const guide =
+    !memberId || guideDismissed || !settled
+      ? null
+      : setupGuide(
+          {
+            isAdmin,
+            otherMembers: members.data?.filter((m) => m.memberId !== memberId && m.status !== 'removed').length,
+            ownConversations: conversations.data ?? undefined,
+            assistantLaunched: launched.assistant,
+            nutrition: launched.menu && launched.recipes ? nutrition.data?.setup : undefined,
+            health: launched.workouts && launched.goals ? health.data?.setup : undefined,
+          },
+          false,
+        );
+
+  const trainingNow =
+    !familyId
+      ? null
+      : health.data
+        ? health.data.members.some((m) => m.memberId === memberId && m.today.state === 'in_progress')
+        : !launched.workouts || health.isLoadingError || health.fetchStatus === 'paused'
+          ? false
+          : null;
+
+  const queries = { context, members, menus, nutrition, health, invites, conversations, earlier } as const;
   return {
-    context,
-    queries: { menus, invites, plan, steps },
+    queries,
+    launched,
+    all: Object.values(queries) as readonly UseQueryResult<unknown>[],
     familyId,
-    isAdmin,
+    me: memberId,
+    members: shown,
+    places,
     notices,
-    meal,
-    workout,
-    steps: stepList,
+    guide,
+    dayHealth,
+    /** The person's own workout in progress; `null` without a family, or while the health summary is on its way. */
+    trainingNow,
+    streak,
+    bestStreak: prefs.preferences.homeBestStreak?.value,
   } as const;
 }
 
-function withoutUndefined<T extends object>(o: T): { [K in keyof T]?: Exclude<T[K], undefined> } {
-  return Object.fromEntries(Object.entries(o).filter(([, v]) => v !== undefined)) as { [K in keyof T]?: Exclude<T[K], undefined> };
-}
+export type HomeData = ReturnType<typeof useHomeData>;

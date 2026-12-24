@@ -20,15 +20,21 @@ const COMMANDS = new Set([
   'AddDependent',
   'ChangeMemberRole',
   'ConvertDependentToAdult',
+  'DeleteDiaryEntry',
   'DeleteFood',
+  'DeleteProgressEntry',
   'DeleteRecipe',
   'DeleteWorkout',
   'LeaveFamily',
+  'LogPlannedMeal',
+  'RecordProgress',
   'RemoveMember',
   'RenameFamily',
   'RevokeInvite',
   'UnlinkAccountFromMember',
+  'UpdateDiaryEntry',
   'UpdateMemberProfile',
+  'UpdateProgressEntry',
 ]);
 
 /** Contracts that name two tools for one command, and what each of them decides. */
@@ -36,6 +42,27 @@ const FIXED_PARAMS: Readonly<Record<string, Readonly<Record<string, string>>>> =
   promote_member_to_admin: { role: 'admin' },
   revoke_admin_role: { role: 'member' },
 };
+
+const ENTRY_DATE = { type: 'string', format: 'date', description: 'Date the entry has now, as the lookup returned it.' };
+const MEMBER = { type: 'string', minLength: 1, maxLength: 64, description: 'Whose entry it is.' };
+const PROGRESS_LOOKUP = {
+  memberId: MEMBER,
+  measureId: { type: 'string', minLength: 1, maxLength: 64, description: 'Measure of the entry. Required, unless it is a performance.' },
+  performanceName: { type: 'string', minLength: 1, maxLength: 60, description: 'Name of the performance, for an entry without measureId.' },
+  entryDate: ENTRY_DATE,
+};
+const DIARY_LOOKUP = { memberId: MEMBER, entryDate: ENTRY_DATE };
+
+/** Commands that only take the id of an entry: how the tool finds it, for the card to say what it is. They are not sent. */
+const LOOKUP_PARAMS: Readonly<Record<string, Readonly<Record<string, object>>>> = {
+  DeleteDiaryEntry: DIARY_LOOKUP,
+  DeleteProgressEntry: PROGRESS_LOOKUP,
+  UpdateDiaryEntry: DIARY_LOOKUP,
+  UpdateProgressEntry: PROGRESS_LOOKUP,
+};
+
+/** `replacement`: what was eaten instead goes in the diary as any other food, chosen by the person on a card (ADR-0054). */
+const HIDDEN_PARAMS = new Set(['replacement']);
 
 /** The context comes from the system, never from the model (ADR-0052 §2); `versions` is a detail of the clients. */
 const SYSTEM_PARAMS = new Set(['familyId', 'locale', 'versions', 'minVersion']);
@@ -47,7 +74,7 @@ interface Schema {
 
 interface Contract {
   readonly title: string;
-  readonly 'x-contract': { readonly authorization: string };
+  readonly 'x-contract': { readonly authorization: string; readonly status?: string };
   readonly 'x-assistant'?: { readonly exposed: boolean; readonly tool: string; readonly confirmation: string; readonly description: string };
   readonly properties: { readonly params: Schema };
 }
@@ -64,8 +91,14 @@ const toolsOf = (service: string, kind: 'query' | 'command', contract: Omit<Cont
   const names = Object.keys(params.properties);
   return tool.split(' | ').map((toolName) => {
     const fixedParams = FIXED_PARAMS[toolName];
-    const properties = Object.fromEntries(Object.entries(params.properties).filter(([name]) => !SYSTEM_PARAMS.has(name) && !(fixedParams && name in fixedParams)));
-    if (kind === 'query' && properties.memberId) properties.memberId = { ...properties.memberId, description: 'Target member. Leave out for the person of the chat.' };
+    const lookup = LOOKUP_PARAMS[contract.title] ?? {};
+    const properties: Record<string, object> = {
+      ...Object.fromEntries(Object.entries(params.properties).filter(([name]) => !SYSTEM_PARAMS.has(name) && !HIDDEN_PARAMS.has(name) && !(fixedParams && name in fixedParams))),
+      ...lookup,
+    };
+    // Who a command of the family is about is never a guess; everywhere else, it is the person of the chat (RN-IA-FERRAMENTAS-005).
+    const defaultsToSelf = 'memberId' in properties && (kind === 'query' || service !== 'family');
+    if (defaultsToSelf) properties.memberId = { ...properties.memberId, description: 'Target member. Leave out for the person of the chat.' };
     return {
       name: toolName,
       service,
@@ -76,15 +109,21 @@ const toolsOf = (service: string, kind: 'query' | 'command', contract: Omit<Cont
       adultsOnly: adultsOnly(contract['x-contract'].authorization),
       systemParams: names.filter((name) => name === 'familyId' || name === 'locale'),
       ...(fixedParams ? { fixedParams } : {}),
+      ...(defaultsToSelf ? { defaultsToSelf } : {}),
+      ...(contract.title in LOOKUP_PARAMS ? { lookupParams: Object.keys(lookup) } : {}),
       inputSchema: {
         type: 'object',
         additionalProperties: false,
         properties,
-        required: (params.required ?? []).filter((name) => name in properties && (kind === 'command' || name !== 'memberId')),
+        required: [...(params.required ?? []), ...('entryDate' in lookup ? ['entryDate'] : [])].filter((name) => name in properties && !(defaultsToSelf && name === 'memberId')),
       },
     };
   });
 };
+
+/** A contract still in review (`x-contract.status: "proposed"`) has no route yet: its tool would always fail. */
+const isReady = (contract: Pick<Contract, 'x-assistant' | 'x-contract'>): boolean =>
+  contract['x-assistant']?.exposed === true && contract['x-contract'].status !== 'proposed';
 
 const contractsIn = <T>(folder: string): T[] =>
   readdirSync(new URL(folder, CONTRACTS))
@@ -94,10 +133,10 @@ const contractsIn = <T>(folder: string): T[] =>
 export const generate = (): string => {
   const tools = SERVICES.flatMap((service) => [
     ...contractsIn<Contract>(`${service}/queries/`)
-      .filter((contract) => contract['x-assistant']?.exposed && !NOT_FOR_THE_MODEL.has(contract.title))
+      .filter((contract) => isReady(contract) && !NOT_FOR_THE_MODEL.has(contract.title))
       .flatMap((contract) => toolsOf(service, 'query', contract, contract.properties.params)),
     ...contractsIn<CommandContract>(`${service}/commands/`)
-      .filter((contract) => contract['x-assistant']?.exposed && COMMANDS.has(contract.title))
+      .filter((contract) => isReady(contract) && COMMANDS.has(contract.title))
       .flatMap((contract) => toolsOf(service, 'command', contract, contract)),
   ]).toSorted((a, b) => (a.name < b.name ? -1 : 1));
   const body = JSON.stringify(tools, null, 2);

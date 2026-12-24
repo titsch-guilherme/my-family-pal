@@ -20,7 +20,7 @@
     "ios"
    ],
    "web": {
-    "rota": "assistant",
+    "rota": "assistant?state=inicio",
     "tamanhos": [
      "compact",
      "medium",
@@ -47,7 +47,7 @@
     "ios"
    ],
    "web": {
-    "rota": "assistant",
+    "rota": "assistant?state=inicio-membro",
     "tamanhos": [
      "compact",
      "medium",
@@ -74,7 +74,7 @@
     "ios"
    ],
    "web": {
-    "rota": "assistant",
+    "rota": "assistant?state=inicio-dependente",
     "tamanhos": [
      "compact",
      "medium",
@@ -89,10 +89,12 @@
    "tela": "Assistente",
    "estado": "pensando",
    "rfs": [
-    "RF-IA-CONVERSA-011"
+    "RF-IA-CONVERSA-011",
+    "RF-IA-CONVERSA-006"
    ],
    "criterios": [
-    "RF-IA-CONVERSA-011:C01"
+    "RF-IA-CONVERSA-011:C01",
+    "RF-IA-CONVERSA-006:C04"
    ],
    "descricao": "Pedido enviado: pensando",
    "plataformas": [
@@ -101,7 +103,7 @@
     "ios"
    ],
    "web": {
-    "rota": "assistant",
+    "rota": "assistant?state=pensando",
     "tamanhos": [
      "compact",
      "medium",
@@ -119,6 +121,7 @@
     "RF-IA-CONVERSA-011"
    ],
    "criterios": [
+    "RF-IA-CONVERSA-011:C07",
     "RF-IA-CONVERSA-011:C02",
     "RF-IA-CONVERSA-011:C03",
     "RF-IA-CONVERSA-011:C04"
@@ -130,7 +133,7 @@
     "ios"
    ],
    "web": {
-    "rota": "assistant",
+    "rota": "assistant?state=respondendo",
     "tamanhos": [
      "compact",
      "medium",
@@ -160,7 +163,7 @@
     "ios"
    ],
    "web": {
-    "rota": "assistant",
+    "rota": "assistant?state=interrompida",
     "tamanhos": [
      "compact",
      "medium",
@@ -191,7 +194,7 @@
     "ios"
    ],
    "web": {
-    "rota": "assistant",
+    "rota": "assistant?state=resultado",
     "tamanhos": [
      "compact",
      "medium",
@@ -280,7 +283,7 @@
     "ios"
    ],
    "web": {
-    "rota": "assistant",
+    "rota": "assistant?state=confirmacao",
     "tamanhos": [
      "compact",
      "medium",
@@ -307,7 +310,7 @@
     "ios"
    ],
    "web": {
-    "rota": "assistant",
+    "rota": "assistant?state=reforcada",
     "tamanhos": [
      "compact",
      "medium",
@@ -334,7 +337,7 @@
     "ios"
    ],
    "web": {
-    "rota": "assistant",
+    "rota": "assistant?state=confirmada",
     "tamanhos": [
      "compact",
      "medium",
@@ -361,7 +364,7 @@
     "ios"
    ],
    "web": {
-    "rota": "assistant",
+    "rota": "assistant?state=cancelada",
     "tamanhos": [
      "compact",
      "medium",
@@ -388,7 +391,7 @@
     "ios"
    ],
    "web": {
-    "rota": "assistant",
+    "rota": "assistant?state=expirada",
     "tamanhos": [
      "compact",
      "medium",
@@ -415,12 +418,23 @@
     "ios"
    ],
    "web": {
-    "rota": "assistant",
+    "rota": "assistant?state=lote",
     "tamanhos": [
      "compact",
      "medium",
      "expanded",
      "large"
+    ],
+    "passos": [
+     {
+      "esperar": "Fazer 6 alterações"
+     },
+     {
+      "topo": true
+     },
+     {
+      "pausa": 200
+     }
     ]
    },
    "como_chegar": "Aba Assistente, com a conversa gravada `lote` dos dados de exemplo (04-assistente-ia.json): Pedido em lote"
@@ -442,7 +456,7 @@
     "ios"
    ],
    "web": {
-    "rota": "assistant",
+    "rota": "assistant?state=so-na-tela",
     "tamanhos": [
      "compact",
      "medium",
@@ -469,7 +483,7 @@
     "ios"
    ],
    "web": {
-    "rota": "assistant",
+    "rota": "assistant?state=sem-permissao",
     "tamanhos": [
      "compact",
      "medium",
@@ -550,7 +564,7 @@
     "ios"
    ],
    "web": {
-    "rota": "assistant",
+    "rota": "assistant?state=erro",
     "tamanhos": [
      "compact",
      "medium",
@@ -579,7 +593,7 @@
     "ios"
    ],
    "web": {
-    "rota": "assistant",
+    "rota": "assistant?state=falha-parcial",
     "tamanhos": [
      "compact",
      "medium",
@@ -606,12 +620,23 @@
     "ios"
    ],
    "web": {
-    "rota": "assistant",
+    "rota": "assistant?state=nao-enviada",
     "tamanhos": [
      "compact",
      "medium",
      "expanded",
      "large"
+    ],
+    "passos": [
+     {
+      "esperar": "Em nome de Guilherme"
+     },
+     {
+      "offline": true
+     },
+     {
+      "pausa": 300
+     }
     ]
    },
    "como_chegar": "Aba Assistente, com a conversa gravada `nao-enviada` dos dados de exemplo (04-assistente-ia.json): Mensagem não enviada"
@@ -633,12 +658,23 @@
     "ios"
    ],
    "web": {
-    "rota": "assistant",
+    "rota": "assistant?state=sem-conexao",
     "tamanhos": [
      "compact",
      "medium",
      "expanded",
      "large"
+    ],
+    "passos": [
+     {
+      "esperar": "Em nome de Guilherme"
+     },
+     {
+      "offline": true
+     },
+     {
+      "pausa": 300
+     }
     ]
    },
    "como_chegar": "Aba Assistente, com a conversa gravada `sem-conexao` dos dados de exemplo (04-assistente-ia.json): Sem conexão"
@@ -651,7 +687,8 @@
     "RF-IA-CONVERSA-012"
    ],
    "criterios": [
-    "RF-IA-CONVERSA-012:C01"
+    "RF-IA-CONVERSA-012:C01",
+    "RF-IA-CONVERSA-012:C02"
    ],
    "descricao": "Limite do mês atingido",
    "plataformas": [
@@ -660,7 +697,7 @@
     "ios"
    ],
    "web": {
-    "rota": "assistant",
+    "rota": "assistant?state=limite",
     "tamanhos": [
      "compact",
      "medium",
@@ -687,7 +724,7 @@
     "ios"
    ],
    "web": {
-    "rota": "assistant",
+    "rota": "assistant?state=pausado",
     "tamanhos": [
      "compact",
      "medium",
@@ -714,7 +751,7 @@
     "ios"
    ],
    "web": {
-    "rota": "assistant",
+    "rota": "assistant?state=pausado-sem-data",
     "tamanhos": [
      "compact",
      "medium",
@@ -741,7 +778,7 @@
     "ios"
    ],
    "web": {
-    "rota": "assistant",
+    "rota": "assistant?state=muitos-pedidos",
     "tamanhos": [
      "compact",
      "medium",
@@ -768,7 +805,7 @@
     "ios"
    ],
    "web": {
-    "rota": "assistant",
+    "rota": "assistant?state=indisponivel",
     "tamanhos": [
      "compact",
      "medium",
@@ -795,7 +832,7 @@
     "ios"
    ],
    "web": {
-    "rota": "assistant",
+    "rota": "assistant?state=longa",
     "tamanhos": [
      "compact",
      "medium",
@@ -822,7 +859,7 @@
     "ios"
    ],
    "web": {
-    "rota": "assistant",
+    "rota": "assistant?state=saude",
     "tamanhos": [
      "compact",
      "medium",
@@ -849,7 +886,7 @@
     "ios"
    ],
    "web": {
-    "rota": "assistant",
+    "rota": "assistant?state=acoes-do-dia",
     "tamanhos": [
      "compact",
      "medium",
@@ -1531,12 +1568,20 @@
     "ios"
    ],
    "web": {
-    "rota": "assistant",
+    "rota": "assistant/conversations",
     "tamanhos": [
      "compact",
      "medium",
      "expanded",
      "large"
+    ],
+    "passos": [
+     {
+      "clicar": "Convite do Pedro"
+     },
+     {
+      "esperar": "Esta confirmação expirou"
+     }
     ]
    },
    "como_chegar": "Aba Assistente, com a conversa gravada `retomada` dos dados de exemplo (04-assistente-ia.json): Conversa retomada do histórico"
@@ -2651,6 +2696,7 @@
    ],
    "criterios": [
     "RF-IA-CONVERSA-009:C01",
+    "RF-IA-CONVERSA-009:C02",
     "RF-IA-CONVERSA-009:C04",
     "RF-IA-CONVERSA-009:C07"
    ],
@@ -2694,6 +2740,14 @@
      "medium",
      "expanded",
      "large"
+    ],
+    "passos": [
+     {
+      "clicar": "Apagar conversa"
+     },
+     {
+      "pausa": 300
+     }
     ]
    },
    "como_chegar": "Assistente → Conversas, estado \"apagar\" do protótipo: Apagar uma conversa"
@@ -2721,6 +2775,20 @@
      "medium",
      "expanded",
      "large"
+    ],
+    "passos": [
+     {
+      "clicar": "Apagar conversa"
+     },
+     {
+      "clicar": {
+       "texto": "Apagar",
+       "exato": true
+      }
+     },
+     {
+      "pausa": 300
+     }
     ]
    },
    "como_chegar": "Assistente → Conversas, estado \"apagada\" do protótipo: Conversa apagada"
@@ -2748,6 +2816,14 @@
      "medium",
      "expanded",
      "large"
+    ],
+    "passos": [
+     {
+      "clicar": "Apagar todas as conversas"
+     },
+     {
+      "pausa": 300
+     }
     ]
    },
    "como_chegar": "Assistente → Conversas, estado \"apagar-tudo\" do protótipo: Apagar todas as conversas"
@@ -2769,7 +2845,7 @@
     "ios"
    ],
    "web": {
-    "rota": "assistant/conversations",
+    "rota": "assistant/conversations?state=vazia",
     "tamanhos": [
      "compact",
      "medium",
@@ -2827,7 +2903,7 @@
     "ios"
    ],
    "web": {
-    "rota": "assistant/actions",
+    "rota": "assistant/actions?state=membro",
     "tamanhos": [
      "compact",
      "medium",
@@ -2854,7 +2930,7 @@
     "ios"
    ],
    "web": {
-    "rota": "assistant/actions",
+    "rota": "assistant/actions?state=vazia",
     "tamanhos": [
      "compact",
      "medium",

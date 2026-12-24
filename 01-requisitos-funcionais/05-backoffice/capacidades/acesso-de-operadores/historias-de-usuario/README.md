@@ -3,7 +3,7 @@ id: HU-BKO-ACESSO
 status: rascunho
 deriva_de: [01-requisitos-funcionais/05-backoffice/capacidades/acesso-de-operadores]
 afeta: [web-admin-app, mcp-backoffice]
-atualizado: 2026-12-13
+atualizado: 2026-12-24
 ---
 
 # historias-de-usuario — acesso-de-operadores
@@ -25,11 +25,12 @@ Cenário: Entrar com passkey
 
 Cenário: Passkey sem verificação do usuário
   Quando o aparelho oferece uma passkey que não verifica o usuário (sem biometria ou PIN)
-  Então o login é recusado com a mensagem "Use uma passkey com biometria ou PIN"
+  Então o login gerenciado não aceita essa passkey e "Bia" continua fora do backoffice
+  E pode entrar com o método de reserva
 
 Cenário: Sem passkey no aparelho
   Dado que "Bia" está num computador sem a passkey dela
-  Quando escolhe "Usar outro método"
+  Quando escolhe "Usar código do aplicativo autenticador"
   Então entra com o método de reserva (código do aplicativo autenticador), como segundo fator
 
 Cenário: Página de login de outro pool
@@ -41,7 +42,7 @@ Cenário: Página de login de outro pool
 | Caso de teste | Unitário | Mockado | Screenshot | E2E |
 |---|---|---|---|---|
 | C01 Entrar com passkey | — | admin | — | admin |
-| C02 Passkey sem verificação do usuário | mcp | admin | — | admin |
+| C02 Passkey sem verificação do usuário | mcp | — | — | admin |
 | C03 Sem passkey no aparelho | — | admin | — | admin |
 | C04 Página de login de outro pool | — | admin | — | — |
 
@@ -186,7 +187,7 @@ Cenário: Convidar operador
 
 Cenário: Mudar papel
   Quando "Rafa" acrescenta o papel "Curador de catálogo" a "Bia"
-  Então o novo papel vale no próximo token de "Bia" (no máximo em 1 hora)
+  Então o novo papel vale na próxima requisição de "Bia", em todos os canais
 
 Cenário: Desativar operador
   Quando "Rafa" desativa "Bia" com um motivo
@@ -239,7 +240,7 @@ Cenário: MCP lista só as ferramentas do papel
 |---|---|---|---|---|
 | C01 Frontend esconde o que o papel não permite | — | admin | admin | admin |
 | C02 API recusa mesmo sem a tela | mcp | admin | admin | admin |
-| C03 MCP lista só as ferramentas do papel | — | admin | admin | admin |
+| C03 MCP lista só as ferramentas do papel | mcp | — | — | admin |
 
 ### RF-BKO-ACESSO-008 — Recuperar o acesso quando perde a passkey
 

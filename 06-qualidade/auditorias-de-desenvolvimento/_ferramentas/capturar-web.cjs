@@ -96,7 +96,9 @@ async function localizar(page, alvo) {
   const exato = typeof alvo === 'object' && alvo.exato;
   const ultimo = typeof alvo === 'object' && alvo.ultimo;   // ex.: o botão de confirmar no diálogo, com o mesmo nome da ação
   const indice = typeof alvo === 'object' && Number.isInteger(alvo.indice) ? alvo.indice : null;   // ex.: o 3º "Copiar de outro dia", o da 3ª refeição
-  for (const papel of ['button', 'link', 'tab', 'menuitem', 'checkbox', 'switch', 'radio']) {
+  // `papel` escolhe entre dois controles com o mesmo nome (ex.: a aba "Saúde" do guia e o destino "Saúde").
+  const papeis = typeof alvo === 'object' && alvo.papel ? [alvo.papel] : ['button', 'link', 'tab', 'menuitem', 'checkbox', 'switch', 'radio'];
+  for (const papel of papeis) {
     const l = page.getByRole(papel, { name: nome, exact: !!exato });
     if (await l.count()) return indice !== null ? l.nth(indice) : ultimo ? l.last() : l.first();
   }
@@ -127,7 +129,8 @@ async function passo(page, p, base) {
   if (p.tecla) return page.keyboard.press(p.tecla);
   if (p.pausa) return page.waitForTimeout(p.pausa);
   // `{"topo": true}`: volta ao topo a página e cada área rolada (um clique pode ter rolado a tela para alcançar o alvo).
-  if (p.topo) return page.evaluate(() => { window.scrollTo(0, 0); document.querySelectorAll('*').forEach((e) => { if (e.scrollTop > 0) e.scrollTop = 0; }); });
+  // `{"topo": "tudo"}` desfaz também a rolagem horizontal (ex.: a tabela que rolou para o clique na última coluna).
+  if (p.topo) return page.evaluate((tudo) => { window.scrollTo(0, 0); document.querySelectorAll('*').forEach((e) => { if (e.scrollTop > 0) e.scrollTop = 0; if (tudo && e.scrollLeft > 0) e.scrollLeft = 0; }); }, p.topo === 'tudo');
   // `desfocar`: tira o foco do campo preenchido, como no protótipo, que desenha o campo em repouso.
   if (p.desfocar) return page.evaluate(() => document.activeElement instanceof HTMLElement && document.activeElement.blur());
   // `{"offline": true}` corta a rede da página (estados sem conexão, RF-APP-DADOS-003); `false` religa.
@@ -144,6 +147,8 @@ async function passo(page, p, base) {
   if (p.capturar) return undefined; // marca de onde sai a imagem; tratada no laço principal
   throw new Error('passo desconhecido: ' + JSON.stringify(p));
 }
+
+const modulosDaApresentacao = () => JSON.parse(fs.readFileSync(path.join(raiz, '01-requisitos-funcionais/_artefatos/apresentacoes/apresentacoes.json'), 'utf8')).pages.map((p) => p.id);
 
 async function fecharCookies(page, modo = 'recusar') {
   if (modo === 'manter') return;
@@ -189,11 +194,20 @@ async function fecharCookies(page, modo = 'recusar') {
         viewport: { width: w, height: h }, locale: web.idioma || 'pt-BR', colorScheme: o.tema === 'escuro' ? 'dark' : 'light',
         // `movimento_reduzido: true` no item: o sistema pede menos movimento, e o brilho do esqueleto fica parado.
         reducedMotion: web.movimento_reduzido ? 'reduce' : 'no-preference',
+        // `fuso: "Europe/Lisbon"` no item: o aparelho está em outro fuso (RF-INI-RESUMO-001 C05).
+        ...(web.fuso ? { timezoneId: web.fuso } : {}),
         permissions: ['clipboard-read', 'clipboard-write'],
         ...(web.userAgent ? { userAgent: web.userAgent, isMobile: tam === 'compact', hasTouch: tam === 'compact' } : {}),
         ...(c.video ? { recordVideo: { dir: tmpVideo, size: { width: w, height: h } } } : {}),
       });
       const page = await ctx.newPage();
+      // Navegador novo: a apresentação dos módulos (09-onboarding) cobriria o Início das capturas dos outros módulos. Só
+      // o item que a mostra (rota com `onboarding=`) abre sem o registro de "já visto".
+      if (!/[?&]onboarding=/.test(web.rota || '')) {
+        await page.addInitScript((ids) => {
+          localStorage.setItem('mfp.onboarding.seen', JSON.stringify({ version: 1, seen: Object.fromEntries(ids.map((id) => [id, 9999])) }));
+        }, modulosDaApresentacao());
+      }
       if (web.flags) {
         // Flags of this capture only (e.g. a store listing): merged into the runtime config the page reads.
         await page.route('**/config.json', async (route) => {
@@ -212,6 +226,11 @@ async function fecharCookies(page, modo = 'recusar') {
         const fotografar = async () => {
           await page.mouse.move(0, 0);
           await page.waitForTimeout(c.video ? 1200 : 400);
+          // Transições e animações com fim (ex.: as formas da ModuleScene) terminam antes da imagem; as contínuas não têm fim.
+          await page.evaluate(() => Promise.race([
+            Promise.all(document.getAnimations().filter((x) => Number.isFinite(x.effect?.getComputedTiming().endTime)).map((x) => x.finished.catch(() => {}))),
+            new Promise((r) => setTimeout(r, 3000)),
+          ]));
           // Página inteira: volta ao topo (um passo pode ter rolado até o rodapé; o cabeçalho fixo sairia no meio da imagem).
           if (inteira) { await page.evaluate(() => window.scrollTo(0, 0)); await page.waitForTimeout(300); }
           await page.screenshot({ path: png, fullPage: inteira });

@@ -4,7 +4,7 @@ status: gerado
 rf: RF-IA-FERRAMENTAS-002
 deriva_de: [01-requisitos-funcionais/04-assistente-ia/capacidades/catalogo-de-ferramentas]
 afeta: [api-agente]
-atualizado: 2026-12-23
+atualizado: 2026-12-24
 ---
 
 # RF-IA-FERRAMENTAS-002 — Ficha obrigatória de cada ferramenta

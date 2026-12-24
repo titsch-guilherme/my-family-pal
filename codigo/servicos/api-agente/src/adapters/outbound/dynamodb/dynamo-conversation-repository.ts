@@ -1,4 +1,4 @@
-import { BatchWriteCommand, GetCommand, QueryCommand, TransactWriteCommand, UpdateCommand, type TransactWriteCommandInput } from '@aws-sdk/lib-dynamodb';
+import { BatchWriteCommand, GetCommand, QueryCommand, TransactWriteCommand, UpdateCommand, type TransactWriteCommandInput, type UpdateCommandInput } from '@aws-sdk/lib-dynamodb';
 import { ValidationError } from '@mfp/service-kit/errors';
 import type { Conversation, ConversationSummary, Message } from '../../../domain/conversation.ts';
 import type { PendingAction } from '../../../domain/pending-action.ts';
@@ -56,7 +56,7 @@ const summaryOf = ({ conversationId, title, updatedAt, preview }: ConversationSu
   ...(preview ? { preview } : {}),
 });
 
-const messageOf = ({ messageId, role, createdAt, state, inputMode, rating, parts, executingUntil }: Message): Message => ({
+const messageOf = ({ messageId, role, createdAt, state, inputMode, rating, parts, executingUntil, filtered }: Message): Message => ({
   messageId,
   role,
   createdAt,
@@ -65,6 +65,7 @@ const messageOf = ({ messageId, role, createdAt, state, inputMode, rating, parts
   ...(rating ? { rating } : {}),
   parts,
   ...(executingUntil ? { executingUntil } : {}),
+  ...(filtered ? { filtered } : {}),
 });
 
 interface Cancelled {
@@ -174,6 +175,13 @@ export class DynamoConversationRepository implements ConversationRepository {
 
   async deleteAll(userId: string): Promise<void> {
     for (const { SK } of await this.#keys(userKey(userId), 'CONV#')) await this.delete(userId, SK.slice('CONV#'.length));
+  }
+
+  /** The records of `DynamoActionLog` stay: they are the audit, with a retention of their own (RN-IA-LIMITES-010). */
+  async erase(userId: string): Promise<void> {
+    await this.deleteAll(userId);
+    // What was sent, the decided actions and the counters of `DynamoUsageRepository`, all in the partition of the person.
+    for (const prefix of ['SENT#', 'ACTION#', 'USAGE#']) await this.#deleteKeys(await this.#keys(userKey(userId), prefix));
   }
 
   async findSent(userId: string, clientMessageId: string): Promise<SentRequest | undefined> {
@@ -293,6 +301,22 @@ export class DynamoConversationRepository implements ConversationRepository {
     ]);
   }
 
+  /** Only that card: the rest of the message may be changing with the outcome of another action. */
+  async markUndone(userId: string, conversationId: string, actionId: string): Promise<void> {
+    const messages = await this.#queryAll<Message>(messagesKey(userId, conversationId), 'MSG#');
+    const isCard = (part: Message['parts'][number]): boolean => part.type === 'result_card' && part.actionId === actionId;
+    const message = messages.find(({ parts }) => parts.some(isCard));
+    if (!message) return;
+    const card = `parts[${message.parts.findIndex(isCard)}]`;
+    await this.#updateIf({
+      Key: { PK: messagesKey(userId, conversationId), SK: messageKey(message.messageId) },
+      UpdateExpression: `SET ${card}.#undo = :undo`,
+      ConditionExpression: `${card}.actionId = :action`,
+      ExpressionAttributeNames: { '#undo': 'undo' },
+      ExpressionAttributeValues: { ':undo': { state: 'done' }, ':action': actionId },
+    });
+  }
+
   /** All or nothing. `false` when a condition does not hold. */
   async #writeIf(items: NonNullable<TransactWriteCommandInput['TransactItems']>): Promise<boolean> {
     try {
@@ -305,18 +329,18 @@ export class DynamoConversationRepository implements ConversationRepository {
   }
 
   async requestStop(userId: string, conversationId: string, messageId: string): Promise<void> {
+    await this.#updateIf({
+      Key: { PK: userKey(userId), SK: conversationKey(conversationId) },
+      UpdateExpression: 'SET stopMessageId = :id',
+      ConditionExpression: 'activeMessageId = :id',
+      ExpressionAttributeValues: { ':id': messageId },
+    });
+  }
+
+  /** Does nothing when the condition does not hold. */
+  async #updateIf(update: Omit<UpdateCommandInput, 'TableName'>): Promise<void> {
     try {
-      await repeatingConflicts(() =>
-        this.#client.send(
-          new UpdateCommand({
-            TableName: this.#tableName,
-            Key: { PK: userKey(userId), SK: conversationKey(conversationId) },
-            UpdateExpression: 'SET stopMessageId = :id',
-            ConditionExpression: 'activeMessageId = :id',
-            ExpressionAttributeValues: { ':id': messageId },
-          }),
-        ),
-      );
+      await repeatingConflicts(() => this.#client.send(new UpdateCommand({ TableName: this.#tableName, ...update } as UpdateCommandInput)));
     } catch (error) {
       if (!isConditionFailed(error)) throw error;
     }

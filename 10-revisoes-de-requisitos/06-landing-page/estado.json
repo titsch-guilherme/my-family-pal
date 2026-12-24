@@ -1,6 +1,5 @@
 {
   "modulo": "06-landing-page",
-  "atualizado": "2026-12-23T18:47:04",
   "itens": {
     "MOD:06-landing-page": {
       "tipo": "MOD",
@@ -30,14 +29,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "ae2b2d7ba7f93a99"
+        },
+        {
+          "rodada": "2026-12-23-r05",
+          "data": "2026-12-23",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "0e530455d0ebab3c"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-08-r02",
-      "data": "2026-12-09",
-      "revisor": "Guilherme Titschkoski",
+      "rodada": "2026-12-23-r05",
+      "data": "2026-12-23",
+      "revisor": "Guilherme",
       "feedback": "",
-      "hash": "ae2b2d7ba7f93a99"
+      "hash": "0e530455d0ebab3c"
     },
     "CAP:consentimento-de-cookies": {
       "tipo": "CAP",
@@ -978,14 +985,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "26e1517dc0ea2f58"
+        },
+        {
+          "rodada": "2026-12-23-r05",
+          "data": "2026-12-23",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "d26b5f5fbe330f7b"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-08-r02",
-      "data": "2026-12-09",
-      "revisor": "Guilherme Titschkoski",
+      "rodada": "2026-12-23-r05",
+      "data": "2026-12-23",
+      "revisor": "Guilherme",
       "feedback": "",
-      "hash": "26e1517dc0ea2f58"
+      "hash": "d26b5f5fbe330f7b"
     },
     "RF:RF-LND-INICIO-001": {
       "tipo": "RF",
@@ -2467,14 +2482,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "6976f144790a762e"
+        },
+        {
+          "rodada": "2026-12-23-r05",
+          "data": "2026-12-23",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "e8eacbdeb448f6ba"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-08-r02",
-      "data": "2026-12-09",
-      "revisor": "Guilherme Titschkoski",
+      "rodada": "2026-12-23-r05",
+      "data": "2026-12-23",
+      "revisor": "Guilherme",
       "feedback": "",
-      "hash": "6976f144790a762e"
+      "hash": "e8eacbdeb448f6ba"
     },
     "COMP:Accordion": {
       "tipo": "COMP",
@@ -3272,6 +3295,20 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "ccf01a8228cd67b2"
+        },
+        {
+          "rodada": "2026-12-08-r02",
+          "data": "2026-12-23",
+          "revisor": "Guilherme Titschkoski",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: a ADR-0080, aprovada, já decide que o logotipo oficial é o de quatro blocos",
+          "divergencias": [
+            "DIV-550"
+          ],
+          "hash": "d11136a3baf23c21",
+          "hash_anterior": "ccf01a8228cd67b2",
+          "feedback": "correção mecânica (DEC-054: a ADR-0080, aprovada, já decide que o logotipo oficial é o de quatro blocos); DIV-550"
         }
       ],
       "decisao": "aprovado",
@@ -3279,7 +3316,13 @@
       "data": "2026-12-09",
       "revisor": "Guilherme Titschkoski",
       "feedback": "",
-      "hash": "ccf01a8228cd67b2"
+      "hash": "d11136a3baf23c21",
+      "rfs_hash": {
+        "RF-LND-ESPERA-003": "b207008c9ad2cac9",
+        "RF-LND-ESPERA-004": "efeb3c328863c10c",
+        "RF-LND-ESPERA-005": "5efc91a4f929625a",
+        "RF-LND-ESPERA-006": "40d9c96b597ee753"
+      }
     },
     "TELA:landing-page/Landing404": {
       "tipo": "TELA",
@@ -4932,6 +4975,27 @@
         "FLUXO": 3,
         "COMP": 21,
         "ADR": 12
+      }
+    },
+    {
+      "data": "2026-12-23",
+      "gerado_em": "2026-12-23T21:09:18",
+      "total_rf": 42,
+      "prontos": 42,
+      "percentual": 100.0,
+      "bloqueios": 0,
+      "arquivo": "2026-12-23-auditoria.html",
+      "aprovados": {
+        "MOD": 1,
+        "PQ": 13,
+        "RF": 42,
+        "CAP": 7,
+        "ART": 1,
+        "CT": 42,
+        "TELA": 7,
+        "FLUXO": 3,
+        "COMP": 21,
+        "ADR": 14
       }
     }
   ]

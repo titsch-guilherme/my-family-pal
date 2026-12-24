@@ -1,0 +1,232 @@
+// The conversation as the person sees it: messages in typed parts (ADR-0056), and what each event of an answer changes in it.
+// Pure rules; no React, HTTP or browser (R2).
+
+export interface TextPart {
+  readonly type: 'text';
+  readonly text: string;
+}
+export interface ToolStatusPart {
+  readonly type: 'tool_status';
+  readonly statusKey: string;
+  readonly state: 'running' | 'done' | 'failed';
+}
+export interface CardLink {
+  readonly destination: string;
+  readonly entityId?: string;
+}
+export interface ResultCardPart {
+  readonly type: 'result_card';
+  readonly actionId: string;
+  readonly domain: 'family' | 'nutrition' | 'health';
+  readonly title: string;
+  readonly meta?: string;
+  readonly link?: CardLink;
+}
+export interface NoticePart {
+  readonly type: 'notice';
+  readonly kind: 'error' | 'limit' | 'unavailable' | 'interrupted' | 'permission' | 'safety' | 'expired' | 'attempts' | 'stale';
+  readonly messageKey: string;
+  readonly params?: Readonly<Record<string, string>>;
+  readonly retry?: boolean;
+}
+/** A change waiting for the person's touch (RF-IA-LIMITES-005). Everything it says comes from the service. */
+export interface ConfirmationPart {
+  readonly type: 'confirmation';
+  readonly pendingActionId: string;
+  readonly level: 'simple' | 'reinforced';
+  readonly titleKey: string;
+  readonly titleParams?: Readonly<Record<string, string>>;
+  readonly details: ReadonlyArray<{ readonly labelKey: string; readonly value: string }>;
+  readonly consequenceKey?: string;
+  readonly confirmLabelKey: string;
+  readonly actor: string;
+  readonly state: 'pending' | 'confirmed' | 'cancelled' | 'expired' | 'superseded';
+  readonly expiresAt?: string;
+}
+/** Takes the person to the screen of something the assistant never does itself (RF-IA-LIMITES-004). */
+export interface OpenScreenPart {
+  readonly type: 'device_action';
+  readonly action: 'open_screen';
+  readonly labelKey: string;
+  readonly link?: CardLink;
+}
+/** A part this version of the app does not draw yet: kept in its place, never shown. */
+export interface UnknownPart {
+  readonly type: 'unknown';
+}
+export type MessagePart = TextPart | ToolStatusPart | ResultCardPart | NoticePart | ConfirmationPart | OpenScreenPart | UnknownPart;
+
+export type MessageState = 'complete' | 'streaming' | 'interrupted' | 'failed' | 'not_sent';
+
+export interface Message {
+  readonly messageId: string;
+  readonly role: 'user' | 'assistant';
+  readonly state: MessageState;
+  readonly parts: readonly MessagePart[];
+  /** The request this notice refused. The service keeps neither of them, so sending again replaces both. */
+  readonly refuses?: string;
+}
+
+export type AnswerEvent =
+  | { readonly type: 'message.started'; readonly conversationId: string; readonly messageId: string }
+  | { readonly type: 'text.delta'; readonly messageId: string; readonly partIndex: number; readonly delta: string }
+  | { readonly type: 'tool.started'; readonly messageId: string; readonly statusKey: string }
+  | { readonly type: 'tool.finished'; readonly messageId: string; readonly state: 'done' | 'failed' }
+  | { readonly type: 'part.added'; readonly messageId: string; readonly partIndex: number; readonly part: MessagePart }
+  | { readonly type: 'message.completed'; readonly messageId: string; readonly state: 'complete' | 'interrupted' }
+  | { readonly type: 'message.failed'; readonly messageId: string; readonly notice: NoticePart };
+
+export interface Conversation {
+  readonly conversationId?: string;
+  readonly messages: readonly Message[];
+  /** What the assistant is doing until the next text or card: the key of a text of the catalog. */
+  readonly activity?: string;
+  /** Card whose touch is on its way to the service. */
+  readonly deciding?: string;
+  /** What is on the screen may not be what was done (a cut, or "Parar"): the service has to be read again. */
+  readonly outdated?: boolean;
+}
+
+export const EMPTY_CONVERSATION: Conversation = { messages: [] };
+export const THINKING = 'assistant.status.thinking';
+/** Most characters of one request (RN-IA-CONVERSA-016). */
+export const MAX_MESSAGE_LENGTH = 2000;
+
+const withoutActivity = ({ activity: _, ...rest }: Conversation): Conversation => rest;
+const change = (conversation: Conversation, messageId: string, update: (message: Message) => Message): Conversation => ({
+  ...conversation,
+  messages: conversation.messages.map((message) => (message.messageId === messageId ? update(message) : message)),
+});
+
+/** Closes the pending cards: the one with the id, or all of them. */
+const withCards = (conversation: Conversation, state: ConfirmationPart['state'], pendingActionId?: string): Conversation => ({
+  ...conversation,
+  messages: conversation.messages.map((message) => ({
+    ...message,
+    parts: message.parts.map((part) =>
+      part.type === 'confirmation' && part.state === 'pending' && (pendingActionId ?? part.pendingActionId) === part.pendingActionId ? { ...part, state } : part,
+    ),
+  })),
+});
+
+export type Decision = 'confirm' | 'reject';
+/** What the service made of a touch. `undefined`: no answer came back, and only reading again tells. */
+export type Resolution = 'confirmed' | 'cancelled' | 'expired' | 'failed' | undefined;
+
+export function decided({ deciding, ...conversation }: Conversation, resolution: Resolution): Conversation {
+  const next = { ...conversation, outdated: true };
+  // One that failed was confirmed: what went wrong comes in the messages.
+  return resolution && deciding ? withCards(next, resolution === 'failed' ? 'confirmed' : resolution, deciding) : next;
+}
+
+/** The request shows right away, before the service answers. Sending again puts it at the end instead of repeating it. */
+export function asked(conversation: Conversation, clientMessageId: string, text: string): Conversation {
+  const message: Message = { messageId: clientMessageId, role: 'user', state: 'complete', parts: [{ type: 'text', text }] };
+  // Another request takes the place of a change still to be confirmed.
+  const others = withCards(conversation, 'superseded').messages.filter((other) => other.messageId !== clientMessageId && other.refuses !== clientMessageId);
+  return { ...conversation, messages: [...others, message], activity: THINKING };
+}
+
+/** The service never got the request: nothing was done (RN-IA-CONVERSA-017). */
+export const notSent = (conversation: Conversation, clientMessageId: string): Conversation =>
+  withoutActivity(change(conversation, clientMessageId, (message) => ({ ...message, state: 'not_sent' })));
+
+/** The service no longer keeps the conversation: only what was never sent stays, to be sent again in a new one. */
+export const gone = (conversation: Conversation): Conversation => ({ messages: conversation.messages.filter((message) => message.state === 'not_sent') });
+
+/** Id of the mark left by an answer cut before it began. */
+export const cutId = (clientMessageId: string): string => `${clientMessageId}:cut`;
+
+/** The answer stopped before its end: what arrived stays, marked as interrupted, even when nothing had arrived. */
+export function cut(conversation: Conversation): Conversation {
+  const last = conversation.messages.at(-1);
+  const messages = conversation.messages.map((message): Message => (message.state === 'streaming' ? { ...message, state: 'interrupted' } : message));
+  if (last?.role === 'user') messages.push({ messageId: cutId(last.messageId), role: 'assistant', state: 'interrupted', parts: [] });
+  return withoutActivity({ ...conversation, messages, outdated: true });
+}
+
+/**
+ * What the service keeps, plus what only this screen knows: requests that were not sent or were refused. While the service
+ * is still writing the answer that was cut here, nothing changes on the screen.
+ */
+export function readAgain(conversation: Conversation, stored: Conversation): Conversation {
+  if (stored.messages.some((message) => message.state === 'streaming')) return conversation;
+  const refused = new Set(conversation.messages.map((message) => message.refuses));
+  const onlyHere = conversation.messages.filter((message) => message.state === 'not_sent' || message.refuses !== undefined || refused.has(message.messageId));
+  return { ...stored, messages: [...stored.messages, ...onlyHere] };
+}
+
+/** Parts may be skipped by index (a card between two texts): the gap is held by an unknown part until its own arrives. */
+function put(parts: readonly MessagePart[], index: number, part: MessagePart): MessagePart[] {
+  const next = [...parts];
+  while (next.length < index) next.push({ type: 'unknown' });
+  next[index] = part;
+  return next;
+}
+
+/** What a refusal answers: the last request. */
+const refusing = ({ messages }: Conversation): Pick<Message, 'refuses'> => {
+  const request = messages.findLast((message) => message.role === 'user');
+  return request ? { refuses: request.messageId } : {};
+};
+
+export function received(conversation: Conversation, event: AnswerEvent): Conversation {
+  switch (event.type) {
+    case 'message.started': {
+      // The same request sent twice gets the same answer from the start: it takes the place of what was there.
+      const messages = conversation.messages.filter((message) => message.messageId !== event.messageId);
+      const answer: Message = { messageId: event.messageId, role: 'assistant', state: 'streaming', parts: [] };
+      return { ...conversation, conversationId: event.conversationId, messages: [...messages, answer] };
+    }
+    case 'text.delta':
+      return withoutActivity(
+        change(conversation, event.messageId, (message) => {
+          const current = message.parts[event.partIndex];
+          const text = (current?.type === 'text' ? current.text : '') + event.delta;
+          return { ...message, parts: put(message.parts, event.partIndex, { type: 'text', text }) };
+        }),
+      );
+    case 'tool.started':
+      return { ...conversation, activity: event.statusKey };
+    case 'tool.finished':
+      return { ...conversation, activity: THINKING };
+    case 'part.added': {
+      const { messageId, partIndex, part } = event;
+      if (conversation.messages.some((message) => message.messageId === messageId)) {
+        return change(conversation, messageId, (message) => ({ ...message, parts: put(message.parts, partIndex, part) }));
+      }
+      // Before a refusal, which has no start: the emergency notice comes even when nothing is answered (RN-IA-LIMITES-017).
+      return { ...conversation, messages: [...conversation.messages, { messageId, role: 'assistant', state: 'streaming', parts: put([], partIndex, part), ...refusing(conversation) }] };
+    }
+    case 'message.completed':
+      return withoutActivity(change(conversation, event.messageId, (message) => ({ ...message, state: event.state })));
+    case 'message.failed': {
+      const { messageId, notice } = event;
+      if (conversation.messages.some((message) => message.messageId === messageId)) {
+        return withoutActivity(change(conversation, messageId, (message) => ({ ...message, state: 'failed', parts: [...message.parts, notice] })));
+      }
+      // Refused before it began (limit, pause, too many requests): the notice is the whole answer.
+      const refusal: Message = { messageId, role: 'assistant', state: 'failed', parts: [notice], ...refusing(conversation) };
+      return withoutActivity({ ...conversation, messages: [...conversation.messages, refusal] });
+    }
+    default:
+      // An event of a newer service.
+      return conversation;
+  }
+}
+
+export const isAnswering = (conversation: Conversation): boolean =>
+  conversation.activity !== undefined || conversation.messages.some((message) => message.state === 'streaming');
+
+/** The answer that "Parar" stops, once the service has said which one it is. */
+export const answerInProgress = (conversation: Conversation): Message | undefined =>
+  conversation.messages.find((message) => message.role === 'assistant' && message.state === 'streaming');
+
+/** The request answered by this message, to ask again. */
+export function requestOf(conversation: Conversation, answer: Message): Message | undefined {
+  const index = conversation.messages.findIndex((message) => message.messageId === answer.messageId);
+  return conversation.messages.slice(0, Math.max(index, 0)).findLast((message) => message.role === 'user');
+}
+
+export const textOf = (message: Message): string =>
+  message.parts.flatMap((part) => (part.type === 'text' ? [part.text] : [])).join('\n');

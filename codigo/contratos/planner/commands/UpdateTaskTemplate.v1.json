@@ -1,0 +1,327 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://my-family-pal.com/contracts/planner/commands/UpdateTaskTemplate.v1.json",
+  "title": "UpdateTaskTemplate",
+  "description": "Muda um modelo da caixa de tarefas. As tarefas criadas dele não mudam.",
+  "x-contract": {
+    "id": "CMD-UpdateTaskTemplate",
+    "service": "planner",
+    "route": "POST /api/planner/v1/commands/UpdateTaskTemplate",
+    "authorization": "adulto da família",
+    "events": [
+      "EVT-TaskTemplateSaved"
+    ],
+    "aggregateId": "templateId",
+    "requirements": [
+      "RF-TAR-MODELO-003"
+    ]
+  },
+  "x-assistant": {
+    "exposed": false,
+    "tool": null,
+    "confirmation": "none",
+    "description": "Muda um modelo da caixa de tarefas. As tarefas criadas dele não mudam."
+  },
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "familyId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "description": "Identificador opaco (ULID)."
+    },
+    "templateId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "description": "Identificador opaco (ULID)."
+    },
+    "changes": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "type": "string",
+          "enum": [
+            "routine",
+            "chore"
+          ],
+          "description": "Rotina ou tarefa doméstica."
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60,
+          "pattern": "^\\S(.*\\S)?$",
+          "description": "1 a 60 caracteres, sem espaços nas pontas."
+        },
+        "icon": {
+          "oneOf": [
+            {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9-]*$",
+              "maxLength": 40
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Id do ícone do conjunto do app (ex.: `trash`). Sem ele, vale o ícone padrão. Decorativo: o leitor de tela lê só o título."
+        },
+        "description": {
+          "oneOf": [
+            {
+              "type": "string",
+              "maxLength": 500
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Até 500 caracteres."
+        },
+        "recurrence": {
+          "oneOf": [
+            {
+              "oneOf": [
+                {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "mode": {
+                      "const": "scheduled"
+                    },
+                    "frequency": {
+                      "const": "daily"
+                    },
+                    "interval": {
+                      "type": "integer",
+                      "minimum": 1,
+                      "maximum": 30,
+                      "description": "A cada N; de 1 a 30."
+                    },
+                    "until": {
+                      "type": "string",
+                      "format": "date",
+                      "description": "Última data em que pode se repetir. Sem ela, não termina."
+                    }
+                  },
+                  "required": [
+                    "mode",
+                    "frequency",
+                    "interval"
+                  ]
+                },
+                {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "mode": {
+                      "const": "scheduled"
+                    },
+                    "frequency": {
+                      "const": "weekly"
+                    },
+                    "interval": {
+                      "type": "integer",
+                      "minimum": 1,
+                      "maximum": 12,
+                      "description": "A cada N; de 1 a 12."
+                    },
+                    "weekdays": {
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "enum": [
+                          "MO",
+                          "TU",
+                          "WE",
+                          "TH",
+                          "FR",
+                          "SA",
+                          "SU"
+                        ]
+                      },
+                      "minItems": 1,
+                      "maxItems": 7,
+                      "uniqueItems": true,
+                      "description": "Dias da semana."
+                    },
+                    "until": {
+                      "type": "string",
+                      "format": "date",
+                      "description": "Última data em que pode se repetir. Sem ela, não termina."
+                    }
+                  },
+                  "required": [
+                    "mode",
+                    "frequency",
+                    "interval",
+                    "weekdays"
+                  ]
+                },
+                {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "mode": {
+                      "const": "scheduled"
+                    },
+                    "frequency": {
+                      "const": "monthly"
+                    },
+                    "interval": {
+                      "type": "integer",
+                      "minimum": 1,
+                      "maximum": 12,
+                      "description": "A cada N; de 1 a 12."
+                    },
+                    "monthDay": {
+                      "type": "integer",
+                      "minimum": 1,
+                      "maximum": 31,
+                      "description": "Dia do mês; mês sem esse dia usa o último."
+                    },
+                    "until": {
+                      "type": "string",
+                      "format": "date",
+                      "description": "Última data em que pode se repetir. Sem ela, não termina."
+                    }
+                  },
+                  "required": [
+                    "mode",
+                    "frequency",
+                    "interval",
+                    "monthDay"
+                  ]
+                },
+                {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "mode": {
+                      "const": "scheduled"
+                    },
+                    "frequency": {
+                      "const": "yearly"
+                    },
+                    "interval": {
+                      "type": "integer",
+                      "minimum": 1,
+                      "maximum": 5,
+                      "description": "A cada N; de 1 a 5."
+                    },
+                    "until": {
+                      "type": "string",
+                      "format": "date",
+                      "description": "Última data em que pode se repetir. Sem ela, não termina."
+                    }
+                  },
+                  "required": [
+                    "mode",
+                    "frequency",
+                    "interval"
+                  ]
+                },
+                {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "mode": {
+                      "const": "afterCompletion"
+                    },
+                    "delay": {
+                      "oneOf": [
+                        {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "properties": {
+                            "unit": {
+                              "type": "string",
+                              "enum": [
+                                "day",
+                                "week",
+                                "month",
+                                "year"
+                              ]
+                            },
+                            "interval": {
+                              "type": "integer",
+                              "minimum": 1,
+                              "maximum": 30,
+                              "description": "Quantos dias, semanas, meses ou anos."
+                            }
+                          },
+                          "required": [
+                            "unit",
+                            "interval"
+                          ]
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ],
+                      "description": "Tempo contado do dia em que foi feita ou pulada; `null` cria a próxima logo em seguida."
+                    }
+                  },
+                  "required": [
+                    "mode",
+                    "delay"
+                  ],
+                  "description": "Repete a partir da conclusão (RN-TAR-CHORE-011)."
+                }
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Repetição guardada no modelo, sem fuso. Rotina aceita só diária e semanal."
+        },
+        "dayParts": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "morning",
+              "afternoon",
+              "evening"
+            ],
+            "description": "Parte do dia, pelas janelas do cardápio (RN-TAR-QUADRO-002)."
+          },
+          "minItems": 0,
+          "maxItems": 3,
+          "uniqueItems": true,
+          "description": "Partes do dia, na rotina."
+        },
+        "localTime": {
+          "oneOf": [
+            {
+              "type": "string",
+              "pattern": "^([01][0-9]|2[0-3]):[0-5][0-9]$"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Hora sugerida (HH:MM), na tarefa doméstica. Não é um instante: o app a junta à data que a pessoa escolher."
+        }
+      },
+      "minProperties": 1,
+      "description": "Só o que mudou; `null` limpa."
+    },
+    "expectedVersion": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 2147483647,
+      "description": "Versão do documento lida pelo cliente; diferente da atual responde 409."
+    }
+  },
+  "required": [
+    "familyId",
+    "templateId",
+    "changes",
+    "expectedVersion"
+  ]
+}

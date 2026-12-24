@@ -49,6 +49,8 @@ export interface ConversationRepository {
   /** Removes the conversation and its messages; does nothing when it does not exist. */
   delete(userId: string, conversationId: string): Promise<void>;
   deleteAll(userId: string): Promise<void>;
+  /** The account was deleted: everything kept under the person goes, not only the history (RN-IA-CONVERSA-010). Safe to repeat. */
+  erase(userId: string): Promise<void>;
   /** Where the answer to this `clientMessageId` is, when it was already received. */
   findSent(userId: string, clientMessageId: string): Promise<SentRequest | undefined>;
   /** All or nothing: takes the conversation (one request at a time, RN-IA-CONVERSA-013) and writes both messages. */
@@ -63,6 +65,8 @@ export interface ConversationRepository {
   decideAction(userId: string, action: PendingAction, answer: Message): Promise<boolean>;
   /** Outcome of a confirmed action. Does nothing when it already has one. */
   finishAction(userId: string, action: PendingAction, answer: Message): Promise<void>;
+  /** The result card of this action shows that it was undone. Does nothing when the conversation is gone. */
+  markUndone(userId: string, conversationId: string, actionId: string): Promise<void>;
   /** Does nothing when that answer is not being written. */
   requestStop(userId: string, conversationId: string, messageId: string): Promise<void>;
   /** Also `true` when the conversation was deleted. */

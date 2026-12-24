@@ -16,7 +16,7 @@ const request: ModelRequest = {
 };
 const metadata = { metadata: { usage: { inputTokens: 5, outputTokens: 6, totalTokens: 11, cacheReadInputTokens: 7, cacheWriteInputTokens: 8 }, metrics: { latencyMs: 1 } } };
 
-const run = async (events: object[] | Error, config: Partial<BedrockConfig> = {}) => {
+const run = async (events: object[] | Error, config: Partial<BedrockConfig> = {}, asked: ModelRequest = request) => {
   let input: ConverseStreamCommandInput | undefined;
   const model = new BedrockLanguageModel(
     {
@@ -30,7 +30,7 @@ const run = async (events: object[] | Error, config: Partial<BedrockConfig> = {}
     { modelId: 'us.model', guardrail: undefined, fields: undefined, ...config },
   );
   const received: ModelEvent[] = [];
-  for await (const event of model.stream(request, new AbortController().signal)) received.push(event);
+  for await (const event of model.stream(asked, new AbortController().signal)) received.push(event);
   return { input, received };
 };
 
@@ -42,7 +42,7 @@ describe('BedrockLanguageModel', () => {
       system: [{ text: 'rules' }, { cachePoint: { type: 'default' } }, { text: 'who' }],
       toolConfig: { tools: [{ toolSpec: { name: 'get_family', description: 'd', inputSchema: { json: { type: 'object' } } } }, { cachePoint: { type: 'default' } }] },
       messages: [
-        { role: 'user', content: [{ text: 'oi' }] },
+        { role: 'user', content: [{ guardContent: { text: { text: 'oi' } } }] },
         { role: 'assistant', content: [{ reasoningContent: { reasoningText: { text: '', signature: 's' } } }, { toolUse: { toolUseId: 'c1', name: 'get_family', input: {} } }] },
         { role: 'user', content: [{ toolResult: { toolUseId: 'c1', status: 'error', content: [{ text: '{}' }] } }] },
       ],
@@ -50,6 +50,17 @@ describe('BedrockLanguageModel', () => {
       guardrailConfig: { guardrailIdentifier: 'g', guardrailVersion: '2', streamProcessingMode: 'sync' },
       additionalModelRequestFields: { thinking: { type: 'disabled' } },
     });
+  });
+
+  it('filters only the request of now, not the ones before it', async () => {
+    const messages: ModelRequest['messages'] = [
+      { role: 'user', text: 'antes' },
+      { role: 'assistant', blocks: [{ type: 'text', text: 'sim' }] },
+      { role: 'user', text: 'agora' },
+    ];
+    const contents = async (guardrail: BedrockConfig['guardrail']) => (await run([metadata], { guardrail }, { ...request, messages })).input?.messages?.map(({ content }) => content);
+    expect(await contents({ id: 'g', version: '2' })).toEqual([[{ text: 'antes' }], [{ text: 'sim' }], [{ guardContent: { text: { text: 'agora' } } }]]);
+    expect(await contents(undefined)).toEqual([[{ text: 'antes' }], [{ text: 'sim' }], [{ text: 'agora' }]]);
   });
 
   it('puts text, reasoning and calls together from the pieces', async () => {

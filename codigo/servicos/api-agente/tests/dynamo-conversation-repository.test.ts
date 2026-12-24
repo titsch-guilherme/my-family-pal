@@ -142,8 +142,8 @@ describe('one request of a conversation', () => {
     await repository.requestStop('g', 'b', 'm1-2');
     expect(await repository.stopRequested('g', 'b', 'm1-2')).toBe(true);
     table.conflicts = 2;
-    await repository.finishTurn('g', 'b', answer('m1-2', 'interrupted'), { updatedAt: at(1) });
-    expect((await repository.find('g', 'b'))?.messages.at(-1)).toMatchObject({ messageId: 'm1-2', state: 'interrupted' });
+    await repository.finishTurn('g', 'b', { ...answer('m1-2', 'interrupted'), filtered: true }, { updatedAt: at(1) });
+    expect((await repository.find('g', 'b'))?.messages.at(-1)).toMatchObject({ messageId: 'm1-2', state: 'interrupted', filtered: true });
   });
 
   it('a first request sent twice at once is being answered, and not missing', async () => {
@@ -195,6 +195,19 @@ describe('one request of a conversation', () => {
     expect(table.items.filter((item) => item.PK === 'USER#g#CONV#b')).toEqual([]);
     // Nor do the actions of it, which carry names of people. Those of other conversations stay.
     expect(await repository.findAction('g', 'p2')).toBeUndefined();
+  });
+
+  it('marks as undone only the card of that action', async () => {
+    const { table, repository } = setup();
+    const card = (actionId: string) => ({ type: 'result_card', domain: 'health', title: actionId, actionId, undo: { state: 'available' } }) as const;
+    await repository.startTurn('g', turn('b', 1, 0));
+    await repository.finishTurn('g', 'b', { ...answer('m1-2', 'complete'), parts: [{ type: 'text', text: 'Pronto.' }, card('a1'), card('a2')] }, { updatedAt: at(1) });
+    await repository.markUndone('g', 'b', 'a2');
+    expect((await repository.find('g', 'b'))?.messages.at(-1)?.parts).toEqual([{ type: 'text', text: 'Pronto.' }, card('a1'), { ...card('a2'), undo: { state: 'done' } }]);
+    const before = structuredClone(table.items);
+    await repository.markUndone('g', 'b', 'unknown');
+    await repository.markUndone('m', 'b', 'a1');
+    expect(table.items).toEqual(before);
   });
 
   it('deletes the actions of the conversation and keeps those of the others', async () => {

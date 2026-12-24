@@ -1,11 +1,17 @@
 // The real services, in memory (ADR-0085 §3): the family is created by commands of the identity service, and every
 // query of the agent is answered by the published code of the service that owns the data.
+import { MEMBERS, makeHarness as makeNutritionCommands } from '../../../servicos-cqrs/servico-alimentacao/command-side/tests/helpers.ts';
 import { exampleDirectory, makeHarness as makeNutrition } from '../../../servicos-cqrs/servico-alimentacao/query-side/tests/helpers.ts';
 import { recipe, seedRecipes } from '../../../servicos-cqrs/servico-alimentacao/query-side/tests/recipe-helpers.ts';
 import { PEOPLE, makeHarness as makeIdentity } from '../../../servicos-cqrs/servico-identidade-familia/query-side/tests/helpers.ts';
+import { makeHarness as makeHealthCommands } from '../../../servicos-cqrs/servico-saude/command-side/tests/helpers.ts';
+import { makeHarness as makeHealth } from '../../../servicos-cqrs/servico-saude/query-side/tests/helpers.ts';
 import { createToolCatalog } from '../../src/adapters/outbound/tools/contract-tools.ts';
 import { HttpMemberContextReader } from '../../src/adapters/outbound/tools/http-member-context-reader.ts';
 import { ServiceClient } from '../../src/adapters/outbound/tools/service-client.ts';
+import type { FamilyFoodView } from '../../../servicos-cqrs/servico-alimentacao/query-side/src/domain/food-view.ts';
+import type { MirroredRecord } from '../../../servicos-cqrs/servico-alimentacao/query-side/src/ports/read-model.ts';
+import type { AnyDoc } from '../../../servicos-cqrs/servico-saude/query-side/src/domain/model.ts';
 import { PRICES, makeChat } from '../chat.ts';
 import { NOW } from '../helpers.ts';
 import type { ScriptedModel } from '../scripted-model.ts';
@@ -27,24 +33,50 @@ export const makeWorld = async (model: ScriptedModel) => {
   await identity.sync();
 
   const nutrition = await makeNutrition();
-  const names = { guilherme: family.guilhermeId, marina: family.marinaId, lia: family.liaId } as Record<string, string>;
-  const { members } = exampleDirectory();
-  await nutrition.views.putDirectory(
-    {
-      familyId: family.familyId,
-      members: members.flatMap((member) => {
-        const memberId = names[member.memberId.replace('M-', '').toLowerCase()];
-        return memberId ? [{ ...member, memberId }] : [];
-      }),
-    },
-    undefined,
-  );
+  const names: Readonly<Record<string, string>> = { [MEMBERS.guilherme]: family.guilhermeId, [MEMBERS.marina]: family.marinaId, [MEMBERS.lia]: family.liaId };
+  const directory = {
+    familyId: family.familyId,
+    members: exampleDirectory().members.flatMap((member) => {
+      const memberId = names[member.memberId];
+      return memberId ? [{ ...member, memberId }] : [];
+    }),
+  };
+  await nutrition.views.putDirectory(directory, undefined);
+  const nutritionCommands = await makeNutritionCommands();
+  nutritionCommands.directory.families.set(family.familyId, directory);
+  const health = await makeHealth();
+  await health.read.putDirectory(directory, undefined);
+  const healthCommands = await makeHealthCommands();
+  healthCommands.directory.families.set(family.familyId, directory);
+
+  /** What the streams and the projectors do: every command is in the next query. */
+  const delivered = { nutrition: 0, health: 0 };
+  const sync = async () => {
+    await identity.sync();
+    nutrition.source.records.clear();
+    for (const [key, { data, ...record }] of nutritionCommands.store.records) {
+      if (record.kind === 'food') nutrition.source.foods.set(`${record.familyId}#${record.id}`, { ...(data as FamilyFoodView), version: record.version });
+      else nutrition.source.records.set(key, { ...record, data } as MirroredRecord);
+    }
+    for (const event of nutritionCommands.store.outbox.slice(delivered.nutrition)) await nutrition.container.project(event);
+    delivered.nutrition = nutritionCommands.store.outbox.length;
+    health.source.docs.clear();
+    for (const [key, doc] of healthCommands.repo.docs) health.source.docs.set(key, doc as AnyDoc);
+    for (const event of healthCommands.repo.outbox.slice(delivered.health)) await health.container.project(event);
+    delivered.health = healthCommands.repo.outbox.length;
+  };
   await seedRecipes(nutrition.views, recipe({ familyId: family.familyId }));
 
   /** Every request that reached a service, in order. */
   const reached: Reached[] = [];
   /** Queries and commands that are out of the air. */
   const down = new Set<string>();
+
+  const serviceOf = (pathname: string, isCommand: boolean) => {
+    if (pathname.startsWith('/api/health/')) return isCommand ? healthCommands : health;
+    if (pathname.startsWith('/api/nutrition/')) return isCommand ? nutritionCommands : nutrition;
+    return isCommand ? identity.commands : identity;
+  };
 
   // What the edge does with the token: says to the service who is asking.
   const services = new ServiceClient('https://api.example.com', async (href, init) => {
@@ -56,16 +88,26 @@ export const makeWorld = async (model: ScriptedModel) => {
       return new Response(null, { status: 503 });
     }
     const isCommand = init.method === 'POST';
-    const { app } = !pathname.startsWith('/api/family/') ? nutrition : isCommand ? identity.commands : identity;
+    const { app } = serviceOf(pathname, isCommand);
     const response = await app.inject({
       url: `${pathname}${search}`,
       ...(isCommand ? { method: 'POST' as const, payload: String(init.body) } : {}),
       headers: { ...headers, 'x-dev-actor': JSON.stringify({ userId: authorization.replace('Bearer token-of-', ''), memberships: {} }) },
     });
     reached.push({ query, status: response.statusCode });
-    if (isCommand) await identity.sync();
+    if (isCommand) await sync();
     return new Response(response.body, { status: response.statusCode });
   });
+
+  /** What someone does on the screens. */
+  const onScreen = async <T>(person: { readonly userId: string }, slug: string, name: string, body: object): Promise<T> => {
+    const caller = { userId: person.userId, downstreamToken: () => `token-of-${person.userId}`, timeZone: 'America/Sao_Paulo', correlationId: 'screen', traceparent: '' };
+    onScreenKey += 1;
+    const answer = await services.send(caller, slug as 'health', name, { body: { familyId: family.familyId, ...body }, conversationId: 'none', idempotencyKey: `on-screen-${String(onScreenKey).padStart(8, '0')}` });
+    if (answer.state !== 'ok') throw new Error(`${name}: ${JSON.stringify(answer)}`);
+    return (answer.body as { result: T }).result;
+  };
+  let onScreenKey = 0;
 
   let now = NOW.getTime();
   const chat = await makeChat(model, {
@@ -87,5 +129,5 @@ export const makeWorld = async (model: ScriptedModel) => {
     now += ms;
   };
 
-  return { ...chat, wait, identity, family, other, reached, down, lookups, lastAnswers };
+  return { ...chat, wait, identity, family, other, reached, down, lookups, lastAnswers, onScreen, healthCommands, nutritionCommands };
 };

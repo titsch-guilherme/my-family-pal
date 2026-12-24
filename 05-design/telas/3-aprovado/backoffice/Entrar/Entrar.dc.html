@@ -82,16 +82,16 @@
       <sc-if value="{{s.semAcesso}}">
         <div class="mfp-card mfp-card--elevated">
           <h1 class="mfp-text-h2">Sem acesso ao backoffice</h1>
-          <p class="mfp-text-body-sm mfp-text-secondary" style="margin:8px 0 0">Esta conta não está ativa no backoffice. Fale com um administrador da plataforma.</p>
+          <p class="mfp-text-body-sm mfp-text-secondary" style="margin:8px 0 16px">Esta conta não está ativa no backoffice. Fale com um administrador da plataforma.</p>
+          <button type="button" class="mfp-button mfp-button--text mfp-button--block" onClick="{{toStart}}">Sair</button>
         </div>
       </sc-if>
 
       <sc-if value="{{s.recuperar}}">
         <div class="mfp-card mfp-card--elevated">
           <h1 class="mfp-text-h2">Recuperar o acesso</h1>
-          <p class="mfp-text-body-sm mfp-text-secondary" style="margin:8px 0 12px">Entre com o código do autenticador e cadastre uma passkey nova sozinho. Sem nenhum dos dois, só um administrador da plataforma pode redefinir o seu acesso, o que gera um convite novo. Não existe recuperação por e-mail nem por senha.</p>
-          <div class="bko-col"><button type="button" class="mfp-button mfp-button--primary mfp-button--block" onClick="{{toTotp}}">Tenho o autenticador</button><button type="button" class="mfp-button mfp-button--outline mfp-button--block">Pedir liberação a um administrador</button></div>
-          <p class="mfp-text-caption mfp-text-secondary" style="margin-top:12px">A troca entra na trilha.</p>
+          <p class="mfp-text-body-sm mfp-text-secondary" style="margin:8px 0 16px">Entre com o código do autenticador e cadastre uma passkey nova sozinho. Sem nenhum dos dois, só um administrador da plataforma pode redefinir o seu acesso, o que gera um convite novo. Não existe recuperação por e-mail nem por senha.</p>
+          <div class="bko-col"><button type="button" class="mfp-button mfp-button--primary mfp-button--block" onClick="{{toTotp}}">Tenho o autenticador</button><button type="button" class="mfp-button mfp-button--text mfp-button--block" onClick="{{toStart}}">Voltar para a passkey</button></div>
         </div>
       </sc-if>
     </section>
