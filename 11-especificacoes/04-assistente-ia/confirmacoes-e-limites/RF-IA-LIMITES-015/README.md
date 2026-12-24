@@ -11,13 +11,13 @@ atualizado: 2026-12-24
 
 _Gerado por `11-especificacoes/_ferramentas/especificacao.py`; não edite à mão._
 
-Requisito: [RF-IA-LIMITES-015](../../../../01-requisitos-funcionais/04-assistente-ia/capacidades/confirmacoes-e-limites/historias-de-usuario/README.md#rf-ia-limites-015--limite-de-tentativas-por-pedido) · capacidade `confirmacoes-e-limites` · revisão: aprovado em 2026-12-24-r17 · registro de validação: `06-qualidade/validacoes/04-assistente-ia/confirmacoes-e-limites/RF-IA-LIMITES-015.md`
+Requisito: [RF-IA-LIMITES-015](../../../../01-requisitos-funcionais/04-assistente-ia/capacidades/confirmacoes-e-limites/historias-de-usuario/README.md#rf-ia-limites-015--limite-de-tentativas-por-pedido) · capacidade `confirmacoes-e-limites` · revisão: aprovado em 2026-12-13-r02 · registro de validação: `06-qualidade/validacoes/04-assistente-ia/confirmacoes-e-limites/RF-IA-LIMITES-015.md`
 
 ## Specs por componente
 
 | Componente | Spec | Status | Prontidão |
 |---|---|---|---|
-| `api-agente` | [api-agente.md](api-agente.md) | a atualizar | pronta |
+| `api-agente` | [api-agente.md](api-agente.md) | em implementação | pronta |
 | `app-android` | [app-android.md](app-android.md) | a fazer | pronta |
 | `app-ios` | [app-ios.md](app-ios.md) | a fazer | pronta |
 | `web-app` | [web-app.md](web-app.md) | a fazer | pronta |
