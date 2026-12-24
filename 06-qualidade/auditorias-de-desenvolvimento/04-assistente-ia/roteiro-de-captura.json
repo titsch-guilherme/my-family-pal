@@ -2691,6 +2691,17 @@
      "medium",
      "expanded",
      "large"
+    ],
+    "passos": [
+     {
+      "esperar": "Registrar série"
+     },
+     {
+      "topo": true
+     },
+     {
+      "pausa": 200
+     }
     ]
    },
    "como_chegar": "Aba Assistente, com a conversa gravada `treino-troca` dos dados de exemplo (04-assistente-ia.json) e o retrato de sessão de treino correspondente (`sessoes_de_treino`): Modo treino: troca de exercício na tela do treino"
@@ -3032,6 +3043,17 @@
      "medium",
      "expanded",
      "large"
+    ],
+    "passos": [
+     {
+      "esperar": "Registrar série"
+     },
+     {
+      "topo": true
+     },
+     {
+      "pausa": 200
+     }
     ]
    },
    "como_chegar": "Aba Assistente, com a conversa gravada `treino-dependente` dos dados de exemplo (04-assistente-ia.json) e o retrato de sessão de treino correspondente (`sessoes_de_treino`): Modo treino: treino da Lia"
