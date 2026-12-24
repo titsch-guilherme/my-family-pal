@@ -305,6 +305,7 @@ Decisões adiadas (ainda sem decisão) ficam em [`09-memoria-multi-sessao/deciso
 | DEC-1246 | O que depende da conta Apple espera por ela. | ADR-0071, ADR-0088, ADR-0089; `BL-IDF-AUTH-04`; EP-27 |
 | DEC-1247 | O módulo 08 inclui estrelas, recompensas, acompanhamento de hábito e cronômetro | `01-requisitos-funcionais/08-tarefas-e-calendario`; INI-P-14; ADR-0090 |
 | DEC-1248 | Rodada r03 do módulo 08 aprovada inteira: | `01-requisitos-funcionais/08-tarefas-e-calendario`; ADR-0071; ADR-0078; ADR-0086 a ADR-0090 |
+| DEC-1249 | O módulo 08 ganha todos os protótipos de uma vez. | `05-design/telas/2-em-revisao/tarefas-e-calendario`; `05-design/fluxos/2-em-revisao/tarefas-e-calendario`;… |
 
 ## Decisões de implementação temporárias abertas (67)
 

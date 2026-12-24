@@ -13,5 +13,6 @@ status: ativo
 - **r03 aprovada inteira (DEC-1248, 2026-12-24 01:56 UTC):** RFs, capacidades, módulo e ADR-0086, 0087 e 0090 em `aprovado`; TAR-P-01 a -24 decididas.
 - As ferramentas de auditoria, specs e validação passaram a conhecer as abreviações `tar` (`servico-tarefas-e-calendario`) e `notif` (`servico-notificacoes`).
 - As capturas de referência não entraram no repositório: mostram contas e agendas reais.
-- **Falta:** protótipos; schemas; destinos na navegação (00) e widget no Início (07).
+- **Protótipos (DEC-1249):** 11 telas com 174 estados, 3 componentes e 5 fluxos em `2-em-revisao`, gerados por `05-design/_ferramentas/gerar_prototipos_tarefas.py`. A auditoria do protótipo passou sem bloqueio nos quatro tamanhos; os textos ainda não estão no catálogo. Índice em [`telas/tarefas-e-calendario.md`](../../05-design/telas/tarefas-e-calendario.md). Rodada r04 para o responsável.
+- **Falta:** aprovação dos protótipos; textos no catálogo; schemas; destinos na navegação (00) e widget no Início (07).
 - Faixa desta thread: 1240 a 1259 para DEC, DIV e PQ.

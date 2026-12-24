@@ -16,30 +16,33 @@ Registro das auditorias de prontidão e das rodadas de revisão holística do m�
 
 <!-- gerado:inicio -->
 
-_Seção gerada por `revisao_requisitos.py` em 2026-12-24T02:01:21. Não edite à mão._
+_Seção gerada por `revisao_requisitos.py` em 2026-12-24T02:20:49. Não edite à mão._
 
 ## Prontidão atual (2026-12-24)
 
-**0 de 51 RFs prontos para desenvolvimento (0.0%)**; 10 artefatos bloqueando.
+**0 de 51 RFs prontos para desenvolvimento (0.0%)**; 15 artefatos bloqueando.
 
 | Tipo | Total | Aprovados | Rejeitados na revisão |
 |---|---|---|---|
 | Requisito | 51 | 51 | 0 |
 | Pergunta em aberto | 24 | 24 | 0 |
 | ADR | 11 | 11 | 0 |
+| Componente | 25 | 22 | 0 |
+| Tela | 11 | 0 | 0 |
+| Fluxo | 5 | 0 | 0 |
 
 Principais bloqueios:
 
 - Schemas JSON dos contratos em `codigo/contratos/<servico>/` — ausentes (51 RF)
-- Telas da capacidade quadro-de-tarefas (não desenhadas) — ausentes (10 RF)
-- Telas da capacidade calendario-da-familia (não desenhadas) — ausentes (7 RF)
-- Telas da capacidade tarefas-domesticas (não desenhadas) — ausentes (7 RF)
-- Telas da capacidade agendas-externas (não desenhadas) — ausentes (6 RF)
-- Telas da capacidade estrelas-e-recompensas (não desenhadas) — ausentes (6 RF)
-- Telas da capacidade lembretes (não desenhadas) — ausentes (5 RF)
-- Telas da capacidade habitos-e-cronometro (não desenhadas) — ausentes (4 RF)
-- Telas da capacidade caixa-de-tarefas (não desenhadas) — ausentes (3 RF)
-- Telas da capacidade rotinas (não desenhadas) — ausentes (3 RF)
+- Componente TaskItem — em revisão (18 RF)
+- Tela QuadroTarefas — em revisão (16 RF)
+- Componente MonthGrid — em revisão (12 RF)
+- Tela FormularioTarefa — em revisão (12 RF)
+- Componente EventItem — em revisão (10 RF)
+- Tela Calendario — em revisão (10 RF)
+- Tela AgendasConectadas — em revisão (6 RF)
+- Tela Lembretes — em revisão (5 RF)
+- Tela CaixaTarefas — em revisão (3 RF)
 
 ## Auditorias
 
@@ -51,6 +54,7 @@ Principais bloqueios:
 
 | Rodada | Gerada | Registrada | Revisor | Aprovados | Rejeitados | Pendentes |
 |---|---|---|---|---|---|---|
+| [2026-12-24-r04](revisoes/2026-12-24-r04/) | 2026-12-24 | — | — | — | — | — |
 | [2026-12-24-r03](revisoes/2026-12-24-r03/) | 2026-12-24 | 2026-12-24 | Guilherme | 138 | 0 | 0 |
 | [2026-12-24-r02](revisoes/2026-12-24-r02/) | 2026-12-24 | — | — | — | — | — |
 | [2026-12-24-r01](revisoes/2026-12-24-r01/) | 2026-12-24 | 2026-12-24 | — | 3 | 2 | 106 |

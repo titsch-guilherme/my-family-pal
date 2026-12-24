@@ -695,103 +695,103 @@ Proposta da rodada r09 do 07 (INI-01 e INI-02). O painel lê duas consultas agre
 
 ### 1.8 Tarefas e calendário (`RF-TAR-*`)
 
-Requisitos aprovados em 2026-12-24, sem telas desenhadas. Contratos em [`catalogo-tarefas-e-calendario.md`](../../03-arquitetura/01-sistema/03-cqrs-e-eventos/catalogo-tarefas-e-calendario.md) (proposto, sem schemas).
+Requisitos aprovados em 2026-12-24; telas em revisão ([índice](../../05-design/telas/tarefas-e-calendario.md)). Contratos em [`catalogo-tarefas-e-calendario.md`](../../03-arquitetura/01-sistema/03-cqrs-e-eventos/catalogo-tarefas-e-calendario.md) (proposto, sem schemas).
 
 #### Quadro de tarefas (`quadro-de-tarefas`)
 
 | RF | Título | Componentes | Contratos | RNF | ADR | Tela | Teste |
 |---|---|---|---|---|---|---|---|
-| RF-TAR-QUADRO-001 | Ver o dia de cada membro | apps, tar | QRY-GetTaskBoard | RNF-DESEMP-010, RNF-USAB-008 | ADR-0086, ADR-0087, ADR-0042 | a desenhar | NI |
-| RF-TAR-QUADRO-002 | Navegar entre dias e ver a semana | apps, tar | QRY-GetTaskBoard | RNF-DESEMP-010, RNF-I18N-003 | ADR-0087, ADR-0042 | a desenhar | NI |
-| RF-TAR-QUADRO-003 | Filtrar o quadro | apps | QRY-GetTaskBoard | RNF-USAB-011 | ADR-0042 | a desenhar | NI |
-| RF-TAR-QUADRO-004 | Buscar uma tarefa | apps, tar | QRY-SearchTasks | RNF-DESEMP-001 | ADR-0087 | a desenhar | NI |
-| RF-TAR-QUADRO-005 | Marcar e desmarcar como feita | apps, tar | CMD-CompleteTaskOccurrence, CMD-ReopenTaskOccurrence, EVT-TaskOccurrenceCompleted, EVT-TaskOccurrenceReopened | RNF-USAB-014, RNF-CQRS-CONS-002, RNF-CQRS-DISP-001 | ADR-0087, ADR-0078, ADR-0042 | a desenhar | NI |
-| RF-TAR-QUADRO-006 | Pular uma vez | apps, tar | CMD-SkipTaskOccurrence, CMD-UnskipTaskOccurrence, EVT-TaskOccurrenceSkipped, EVT-TaskOccurrenceUnskipped | RNF-USAB-011 | ADR-0087 | a desenhar | NI |
-| RF-TAR-QUADRO-007 | Editar uma tarefa | apps, tar | CMD-UpdateTask, QRY-GetTask, EVT-TaskUpdated | RNF-CQRS-DISP-001 | ADR-0087 | a desenhar | NI |
-| RF-TAR-QUADRO-008 | Excluir uma tarefa | apps, tar | CMD-DeleteTask, EVT-TaskDeleted | RNF-USAB-011 | ADR-0087 | a desenhar | NI |
-| RF-TAR-QUADRO-009 | O quadro do dependente com conta | apps, tar | QRY-GetTaskBoard, CMD-CompleteTaskOccurrence | RNF-PRIV-003, RNF-CQRS-SEG-001 | ADR-0015, ADR-0086 | a desenhar | NI |
-| RF-TAR-QUADRO-010 | Comemorar ao concluir todas as tarefas | apps, tar | CMD-CompleteTaskOccurrence, EVT-TaskDayCompleted | RNF-USAB-014 | ADR-0086, ADR-0087 | a desenhar | NI |
+| RF-TAR-QUADRO-001 | Ver o dia de cada membro | apps, tar | QRY-GetTaskBoard | RNF-DESEMP-010, RNF-USAB-008 | ADR-0086, ADR-0087, ADR-0042 | QuadroTarefas `hoje`, `membro`, `parteEscondida`, `vazio` (em revisão) | NI |
+| RF-TAR-QUADRO-002 | Navegar entre dias e ver a semana | apps, tar | QRY-GetTaskBoard | RNF-DESEMP-010, RNF-I18N-003 | ADR-0087, ADR-0042 | QuadroTarefas `amanha`, `ontem`, `semana` (em revisão) | NI |
+| RF-TAR-QUADRO-003 | Filtrar o quadro | apps | QRY-GetTaskBoard | RNF-USAB-011 | ADR-0042 | QuadroTarefas `filtro`, `filtrado` (em revisão) | NI |
+| RF-TAR-QUADRO-004 | Buscar uma tarefa | apps, tar | QRY-SearchTasks | RNF-DESEMP-001 | ADR-0087 | QuadroTarefas `busca`, `buscaVazia` (em revisão) | NI |
+| RF-TAR-QUADRO-005 | Marcar e desmarcar como feita | apps, tar | CMD-CompleteTaskOccurrence, CMD-ReopenTaskOccurrence, EVT-TaskOccurrenceCompleted, EVT-TaskOccurrenceReopened | RNF-USAB-014, RNF-CQRS-CONS-002, RNF-CQRS-DISP-001 | ADR-0087, ADR-0078, ADR-0042 | QuadroTarefas `marcada`, `acoesDia`, `marcarSemConexao` (em revisão) | NI |
+| RF-TAR-QUADRO-006 | Pular uma vez | apps, tar | CMD-SkipTaskOccurrence, CMD-UnskipTaskOccurrence, EVT-TaskOccurrenceSkipped, EVT-TaskOccurrenceUnskipped | RNF-USAB-011 | ADR-0087 | QuadroTarefas `acoes`, `acoesUnica`, `pulada` (em revisão) | NI |
+| RF-TAR-QUADRO-007 | Editar uma tarefa | apps, tar | CMD-UpdateTask, QRY-GetTask, EVT-TaskUpdated | RNF-CQRS-DISP-001 | ADR-0087 | QuadroTarefas `acoes`; FormularioTarefa `editar`, `alcance`, `alcanceMembros`, `excluidaPorOutro` (em revisão) | NI |
+| RF-TAR-QUADRO-008 | Excluir uma tarefa | apps, tar | CMD-DeleteTask, EVT-TaskDeleted | RNF-USAB-011 | ADR-0087 | QuadroTarefas `acoes`, `excluir`, `excluirTudo`, `excluida` (em revisão) | NI |
+| RF-TAR-QUADRO-009 | O quadro do dependente com conta | apps, tar | QRY-GetTaskBoard, CMD-CompleteTaskOccurrence | RNF-PRIV-003, RNF-CQRS-SEG-001 | ADR-0015, ADR-0086 | QuadroTarefas `dependente`, `dependenteAcoes` (em revisão) | NI |
+| RF-TAR-QUADRO-010 | Comemorar ao concluir todas as tarefas | apps, tar | CMD-CompleteTaskOccurrence, EVT-TaskDayCompleted | RNF-USAB-014 | ADR-0086, ADR-0087 | QuadroTarefas `comemoracao`, `semMovimento` (em revisão) | NI |
 
 #### Rotinas (`rotinas`)
 
 | RF | Título | Componentes | Contratos | RNF | ADR | Tela | Teste |
 |---|---|---|---|---|---|---|---|
-| RF-TAR-ROTINA-001 | Criar uma rotina | apps, tar | CMD-CreateRoutine, EVT-TaskCreated | RNF-USAB-013, RNF-CQRS-DISP-001 | ADR-0086, ADR-0087 | a desenhar | NI |
-| RF-TAR-ROTINA-002 | Rotina não feita passa em branco | apps, tar | QRY-GetTaskBoard | RNF-I18N-011 | ADR-0087 | a desenhar | NI |
-| RF-TAR-ROTINA-003 | A mesma rotina para vários membros | apps, tar | CMD-CreateRoutine, CMD-CompleteTaskOccurrence | RNF-USAB-010 | ADR-0087 | a desenhar | NI |
+| RF-TAR-ROTINA-001 | Criar uma rotina | apps, tar | CMD-CreateRoutine, EVT-TaskCreated | RNF-USAB-013, RNF-CQRS-DISP-001 | ADR-0086, ADR-0087 | FormularioTarefa `rotina`, `rotinaPreenchida`, `rotinaErros` (em revisão) | NI |
+| RF-TAR-ROTINA-002 | Rotina não feita passa em branco | apps, tar | QRY-GetTaskBoard | RNF-I18N-011 | ADR-0087 | QuadroTarefas `ontem` (em revisão) | NI |
+| RF-TAR-ROTINA-003 | A mesma rotina para vários membros | apps, tar | CMD-CreateRoutine, CMD-CompleteTaskOccurrence | RNF-USAB-010 | ADR-0087 | FormularioTarefa `rotinaPreenchida` (em revisão) | NI |
 
 #### Tarefas domesticas (`tarefas-domesticas`)
 
 | RF | Título | Componentes | Contratos | RNF | ADR | Tela | Teste |
 |---|---|---|---|---|---|---|---|
-| RF-TAR-CHORE-001 | Criar uma tarefa doméstica | apps, tar | CMD-CreateChore, EVT-TaskCreated | RNF-USAB-013, RNF-CQRS-DISP-001 | ADR-0086, ADR-0087 | a desenhar | NI |
-| RF-TAR-CHORE-002 | Tarefa doméstica fica pendente até ser feita | apps, tar | QRY-GetTaskBoard, CMD-CompleteTaskOccurrence | RNF-I18N-011, RNF-USAB-008 | ADR-0087 | a desenhar | NI |
-| RF-TAR-CHORE-003 | O novo ciclo encerra a pendência anterior | apps, tar | QRY-GetTaskBoard | RNF-I18N-011 | ADR-0087 | a desenhar | NI |
-| RF-TAR-CHORE-004 | Repetir a partir da conclusão | apps, tar | CMD-CreateChore, CMD-CompleteTaskOccurrence | RNF-I18N-011 | ADR-0087 | a desenhar | NI |
-| RF-TAR-CHORE-005 | Deixar livre para quem puder fazer | apps, tar | CMD-CreateChore, CMD-CompleteTaskOccurrence, CMD-ClaimTaskOccurrence, EVT-TaskOccurrenceClaimed | RNF-CQRS-CONS-002 | ADR-0087 | a desenhar | NI |
-| RF-TAR-CHORE-006 | Dar a tarefa a mais de um membro | apps, tar | CMD-CreateChore, CMD-CompleteTaskOccurrence | RNF-USAB-010 | ADR-0087 | a desenhar | NI |
-| RF-TAR-CHORE-007 | Revezar entre membros | apps, tar | CMD-CreateChore, QRY-GetTaskBoard | RNF-USAB-010 | ADR-0087 | a desenhar | NI |
+| RF-TAR-CHORE-001 | Criar uma tarefa doméstica | apps, tar | CMD-CreateChore, EVT-TaskCreated | RNF-USAB-013, RNF-CQRS-DISP-001 | ADR-0086, ADR-0087 | FormularioTarefa `domestica`, `semData`, `repetirData`, `domesticaErros` (em revisão) | NI |
+| RF-TAR-CHORE-002 | Tarefa doméstica fica pendente até ser feita | apps, tar | QRY-GetTaskBoard, CMD-CompleteTaskOccurrence | RNF-I18N-011, RNF-USAB-008 | ADR-0087 | QuadroTarefas `hoje` (em revisão) | NI |
+| RF-TAR-CHORE-003 | O novo ciclo encerra a pendência anterior | apps, tar | QRY-GetTaskBoard | RNF-I18N-011 | ADR-0087 | QuadroTarefas `novoCiclo` (em revisão) | NI |
+| RF-TAR-CHORE-004 | Repetir a partir da conclusão | apps, tar | CMD-CreateChore, CMD-CompleteTaskOccurrence | RNF-I18N-011 | ADR-0087 | FormularioTarefa `repetirConclusao` (em revisão) | NI |
+| RF-TAR-CHORE-005 | Deixar livre para quem puder fazer | apps, tar | CMD-CreateChore, CMD-CompleteTaskOccurrence, CMD-ClaimTaskOccurrence, EVT-TaskOccurrenceClaimed | RNF-CQRS-CONS-002 | ADR-0087 | QuadroTarefas `livreFeita`, `quemFez`, `pega`, `jaPega`, `acoesLivre`; FormularioTarefa `livre` (em revisão) | NI |
+| RF-TAR-CHORE-006 | Dar a tarefa a mais de um membro | apps, tar | CMD-CreateChore, CMD-CompleteTaskOccurrence | RNF-USAB-010 | ADR-0087 | FormularioTarefa `cadaUm` (em revisão) | NI |
+| RF-TAR-CHORE-007 | Revezar entre membros | apps, tar | CMD-CreateChore, QRY-GetTaskBoard | RNF-USAB-010 | ADR-0087 | FormularioTarefa `revezar` (em revisão) | NI |
 
 #### Caixa de tarefas (`caixa-de-tarefas`)
 
 | RF | Título | Componentes | Contratos | RNF | ADR | Tela | Teste |
 |---|---|---|---|---|---|---|---|
-| RF-TAR-MODELO-001 | Guardar uma tarefa na caixa de tarefas | apps, tar | CMD-SaveTaskTemplate, EVT-TaskTemplateSaved | RNF-CQRS-DISP-001 | ADR-0086 | a desenhar | NI |
-| RF-TAR-MODELO-002 | Criar uma tarefa a partir da caixa | apps, tar | QRY-ListTaskTemplates, CMD-CreateRoutine, CMD-CreateChore | RNF-USAB-010 | ADR-0086 | a desenhar | NI |
-| RF-TAR-MODELO-003 | Mudar e excluir modelos | apps, tar | CMD-UpdateTaskTemplate, CMD-DeleteTaskTemplate, EVT-TaskTemplateDeleted | RNF-USAB-011 | ADR-0086 | a desenhar | NI |
+| RF-TAR-MODELO-001 | Guardar uma tarefa na caixa de tarefas | apps, tar | CMD-SaveTaskTemplate, EVT-TaskTemplateSaved | RNF-CQRS-DISP-001 | ADR-0086 | FormularioTarefa `modeloRepetido`; CaixaTarefas `guardada` (em revisão) | NI |
+| RF-TAR-MODELO-002 | Criar uma tarefa a partir da caixa | apps, tar | QRY-ListTaskTemplates, CMD-CreateRoutine, CMD-CreateChore | RNF-USAB-010 | ADR-0086 | FormularioTarefa `doModelo`; CaixaTarefas `lista`, `vazia` (em revisão) | NI |
+| RF-TAR-MODELO-003 | Mudar e excluir modelos | apps, tar | CMD-UpdateTaskTemplate, CMD-DeleteTaskTemplate, EVT-TaskTemplateDeleted | RNF-USAB-011 | ADR-0086 | CaixaTarefas `acoes`, `editar`, `excluir` (em revisão) | NI |
 
 #### Estrelas e recompensas (`estrelas-e-recompensas`)
 
 | RF | Título | Componentes | Contratos | RNF | ADR | Tela | Teste |
 |---|---|---|---|---|---|---|---|
-| RF-TAR-ESTRELA-001 | Dar estrelas a uma tarefa | apps, tar | CMD-CreateRoutine, CMD-CreateChore, CMD-UpdateTask | RNF-USAB-013 | ADR-0086, ADR-0090 | a desenhar | NI |
-| RF-TAR-ESTRELA-002 | Ganhar estrelas ao concluir | apps, tar | CMD-CompleteTaskOccurrence, CMD-ReopenTaskOccurrence, EVT-StarsChanged | RNF-USAB-014 | ADR-0090 | a desenhar | NI |
-| RF-TAR-ESTRELA-003 | Ver as estrelas de um membro | apps, tar | QRY-GetStars | RNF-PRIV-003, RNF-CQRS-SEG-001 | ADR-0090 | a desenhar | NI |
-| RF-TAR-ESTRELA-004 | Cadastrar recompensas | apps, tar | CMD-SaveReward, CMD-DeleteReward, QRY-ListRewards, EVT-RewardSaved, EVT-RewardDeleted | RNF-USAB-013, RNF-USAB-011 | ADR-0090 | a desenhar | NI |
-| RF-TAR-ESTRELA-005 | Resgatar uma recompensa | apps, tar | CMD-RedeemReward, CMD-DecideRewardRequest, EVT-RewardRequested, EVT-RewardRedeemed, EVT-RewardRequestDeclined, EVT-StarsChanged | RNF-CQRS-DISP-001, RNF-CQRS-SEG-001 | ADR-0090 | a desenhar | NI |
-| RF-TAR-ESTRELA-006 | Ajustar estrelas à mão | apps, tar | CMD-AdjustStars, EVT-StarsChanged | RNF-PRIV-017 | ADR-0090 | a desenhar | NI |
+| RF-TAR-ESTRELA-001 | Dar estrelas a uma tarefa | apps, tar | CMD-CreateRoutine, CMD-CreateChore, CMD-UpdateTask | RNF-USAB-013 | ADR-0086, ADR-0090 | FormularioTarefa `mais` (em revisão) | NI |
+| RF-TAR-ESTRELA-002 | Ganhar estrelas ao concluir | apps, tar | CMD-CompleteTaskOccurrence, CMD-ReopenTaskOccurrence, EVT-StarsChanged | RNF-USAB-014 | ADR-0090 | Estrelas `negativo` (em revisão) | NI |
+| RF-TAR-ESTRELA-003 | Ver as estrelas de um membro | apps, tar | QRY-GetStars | RNF-PRIV-003, RNF-CQRS-SEG-001 | ADR-0090 | Estrelas `saldo`, `dependente` (em revisão) | NI |
+| RF-TAR-ESTRELA-004 | Cadastrar recompensas | apps, tar | CMD-SaveReward, CMD-DeleteReward, QRY-ListRewards, EVT-RewardSaved, EVT-RewardDeleted | RNF-USAB-013, RNF-USAB-011 | ADR-0090 | Recompensas `lista`, `nova`, `novaErros`, `excluir` (em revisão) | NI |
+| RF-TAR-ESTRELA-005 | Resgatar uma recompensa | apps, tar | CMD-RedeemReward, CMD-DecideRewardRequest, EVT-RewardRequested, EVT-RewardRedeemed, EVT-RewardRequestDeclined, EVT-StarsChanged | RNF-CQRS-DISP-001, RNF-CQRS-SEG-001 | ADR-0090 | Recompensas `lista`, `resgatar`, `saldoMudou`, `pedidos`, `dependente` (em revisão) | NI |
+| RF-TAR-ESTRELA-006 | Ajustar estrelas à mão | apps, tar | CMD-AdjustStars, EVT-StarsChanged | RNF-PRIV-017 | ADR-0090 | Estrelas `ajustar`, `ajustado` (em revisão) | NI |
 
 #### Habitos e cronometro (`habitos-e-cronometro`)
 
 | RF | Título | Componentes | Contratos | RNF | ADR | Tela | Teste |
 |---|---|---|---|---|---|---|---|
-| RF-TAR-HABITO-001 | Ver o histórico de um hábito | apps, tar | QRY-GetHabitProgress | RNF-DESEMP-010, RNF-USAB-008 | ADR-0087, ADR-0090 | a desenhar | NI |
-| RF-TAR-HABITO-002 | Sequência e recorde | apps, tar | QRY-GetHabitProgress | RNF-I18N-011 | ADR-0087, ADR-0090 | a desenhar | NI |
-| RF-TAR-HABITO-003 | Dar uma duração à tarefa | apps, tar | CMD-CreateRoutine, CMD-CreateChore, CMD-UpdateTask | RNF-USAB-013 | ADR-0086 | a desenhar | NI |
-| RF-TAR-HABITO-004 | Usar o cronômetro | apps | CMD-CompleteTaskOccurrence | RNF-USAB-008, RNF-USAB-014 | ADR-0090 | a desenhar | NI |
+| RF-TAR-HABITO-001 | Ver o histórico de um hábito | apps, tar | QRY-GetHabitProgress | RNF-DESEMP-010, RNF-USAB-008 | ADR-0087, ADR-0090 | QuadroTarefas `acoesRotina`; Habito `mes`, `naoPrevistos` (em revisão) | NI |
+| RF-TAR-HABITO-002 | Sequência e recorde | apps, tar | QRY-GetHabitProgress | RNF-I18N-011 | ADR-0087, ADR-0090 | Habito `mes`, `hojePorFazer`, `recomeco` (em revisão) | NI |
+| RF-TAR-HABITO-003 | Dar uma duração à tarefa | apps, tar | CMD-CreateRoutine, CMD-CreateChore, CMD-UpdateTask | RNF-USAB-013 | ADR-0086 | FormularioTarefa `mais`; Cronometro `semDuracao` (em revisão) | NI |
+| RF-TAR-HABITO-004 | Usar o cronômetro | apps | CMD-CompleteTaskOccurrence | RNF-USAB-008, RNF-USAB-014 | ADR-0090 | Cronometro `pronto`, `contando`, `pausado`, `fim`, `semMovimento` (em revisão) | NI |
 
 #### Calendario da familia (`calendario-da-familia`)
 
 | RF | Título | Componentes | Contratos | RNF | ADR | Tela | Teste |
 |---|---|---|---|---|---|---|---|
-| RF-TAR-CALENDARIO-001 | Ver o calendário da família | apps, tar | QRY-ListCalendarEntries, QRY-GetEvent | RNF-DESEMP-011, RNF-I18N-003, RNF-USAB-008 | ADR-0086, ADR-0087, ADR-0042 | a desenhar | NI |
-| RF-TAR-CALENDARIO-002 | Criar um evento | apps, tar | CMD-CreateEvent, EVT-CalendarEventCreated | RNF-CQRS-DISP-001, RNF-USAB-013 | ADR-0086, ADR-0087 | a desenhar | NI |
-| RF-TAR-CALENDARIO-003 | Editar e excluir um evento | apps, tar | CMD-UpdateEvent, CMD-DeleteEvent, EVT-CalendarEventUpdated, EVT-CalendarEventDeleted | RNF-USAB-011 | ADR-0087 | a desenhar | NI |
-| RF-TAR-CALENDARIO-004 | Filtrar o calendário | apps | QRY-ListCalendarEntries | RNF-USAB-011 | ADR-0042 | a desenhar | NI |
-| RF-TAR-CALENDARIO-005 | Buscar no calendário | apps, tar | QRY-SearchCalendar | RNF-DESEMP-001 | ADR-0086 | a desenhar | NI |
-| RF-TAR-CALENDARIO-006 | Ver no calendário o que vem de outros módulos | apps, tar | QRY-ListCalendarEntries, QRY-GetWeeklyMenu, QRY-GetWorkoutPlan | RNF-PRIV-017, RNF-DESEMP-011 | ADR-0086, ADR-0042 | a desenhar | NI |
-| RF-TAR-CALENDARIO-007 | O calendário do dependente com conta | apps, tar | QRY-ListCalendarEntries | RNF-PRIV-003, RNF-CQRS-SEG-001 | ADR-0015, ADR-0086 | a desenhar | NI |
+| RF-TAR-CALENDARIO-001 | Ver o calendário da família | apps, tar | QRY-ListCalendarEntries, QRY-GetEvent | RNF-DESEMP-011, RNF-I18N-003, RNF-USAB-008 | ADR-0086, ADR-0087, ADR-0042 | Calendario `mes`, `mesDia`, `semana`, `agenda` (em revisão) | NI |
+| RF-TAR-CALENDARIO-002 | Criar um evento | apps, tar | CMD-CreateEvent, EVT-CalendarEventCreated | RNF-CQRS-DISP-001, RNF-USAB-013 | ADR-0086, ADR-0087 | FormularioEvento `novo`, `preenchido`, `diaInteiro`, `repetir`, `fimAntes`, `conflito` (em revisão) | NI |
+| RF-TAR-CALENDARIO-003 | Editar e excluir um evento | apps, tar | CMD-UpdateEvent, CMD-DeleteEvent, EVT-CalendarEventUpdated, EVT-CalendarEventDeleted | RNF-USAB-011 | ADR-0087 | Calendario `detalheConectada`, `excluir`; FormularioEvento `editar`, `alcance` (em revisão) | NI |
+| RF-TAR-CALENDARIO-004 | Filtrar o calendário | apps | QRY-ListCalendarEntries | RNF-USAB-011 | ADR-0042 | Calendario `filtro`, `filtrado` (em revisão) | NI |
+| RF-TAR-CALENDARIO-005 | Buscar no calendário | apps, tar | QRY-SearchCalendar | RNF-DESEMP-001 | ADR-0086 | Calendario `busca`, `buscaVazia` (em revisão) | NI |
+| RF-TAR-CALENDARIO-006 | Ver no calendário o que vem de outros módulos | apps, tar | QRY-ListCalendarEntries, QRY-GetWeeklyMenu, QRY-GetWorkoutPlan | RNF-PRIV-017, RNF-DESEMP-011 | ADR-0086, ADR-0042 | Calendario `filtro`, `camadas`, `camadaFalhou` (em revisão) | NI |
+| RF-TAR-CALENDARIO-007 | O calendário do dependente com conta | apps, tar | QRY-ListCalendarEntries | RNF-PRIV-003, RNF-CQRS-SEG-001 | ADR-0015, ADR-0086 | Calendario `dependente`, `dependenteEvento` (em revisão) | NI |
 
 #### Agendas externas (`agendas-externas`)
 
 | RF | Título | Componentes | Contratos | RNF | ADR | Tela | Teste |
 |---|---|---|---|---|---|---|---|
-| RF-TAR-AGENDA-001 | Conectar uma conta do Google | apps, tar | CMD-StartCalendarConnection, CMD-FinishCalendarConnection, EVT-CalendarAccountConnected | RNF-SEG-016, RNF-PRIV-018 | ADR-0088 | a desenhar | NI |
-| RF-TAR-AGENDA-002 | Assinar uma agenda por link | apps, tar | CMD-SubscribeCalendarLink, EVT-ExternalCalendarAdded | RNF-SEG-017, RNF-PRIV-018 | ADR-0088, ADR-0071 | a desenhar | NI |
-| RF-TAR-AGENDA-003 | Escolher agendas, donos e o que mostrar | apps, tar | CMD-UpdateExternalCalendar, QRY-ListCalendarConnections, EVT-ExternalCalendarUpdated | RNF-PRIV-018 | ADR-0088 | a desenhar | NI |
-| RF-TAR-AGENDA-004 | Manter as agendas atualizadas | apps, tar | CMD-RefreshExternalCalendar, QRY-ListCalendarConnections, EVT-ExternalCalendarSynced | RNF-DISP-011, RNF-DISP-005 | ADR-0088 | a desenhar | NI |
-| RF-TAR-AGENDA-005 | Avisar e reconectar quando a conexão cai | apps, tar | QRY-ListCalendarConnections, CMD-StartCalendarConnection, CMD-FinishCalendarConnection, EVT-CalendarConnectionBroken | RNF-DISP-011 | ADR-0088 | a desenhar | NI |
-| RF-TAR-AGENDA-006 | Desconectar uma agenda ou conta | apps, tar | CMD-DisconnectCalendarAccount, CMD-RemoveExternalCalendar, EVT-CalendarAccountDisconnected, EVT-ExternalCalendarRemoved | RNF-PRIV-018, RNF-PRIV-006 | ADR-0088 | a desenhar | NI |
+| RF-TAR-AGENDA-001 | Conectar uma conta do Google | apps, tar | CMD-StartCalendarConnection, CMD-FinishCalendarConnection, EVT-CalendarAccountConnected | RNF-SEG-016, RNF-PRIV-018 | ADR-0088 | AgendasConectadas `google`, `googleCancelado`, `escolher` (em revisão) | NI |
+| RF-TAR-AGENDA-002 | Assinar uma agenda por link | apps, tar | CMD-SubscribeCalendarLink, EVT-ExternalCalendarAdded | RNF-SEG-017, RNF-PRIV-018 | ADR-0088, ADR-0071 | AgendasConectadas `link`, `linkIcloud`, `linkOutlook`, `linkInvalido`, `linkRecusado` (em revisão) | NI |
+| RF-TAR-AGENDA-003 | Escolher agendas, donos e o que mostrar | apps, tar | CMD-UpdateExternalCalendar, QRY-ListCalendarConnections, EVT-ExternalCalendarUpdated | RNF-PRIV-018 | ADR-0088 | Calendario `ocupado`; AgendasConectadas `lista`, `agenda`, `outroAdulto` (em revisão) | NI |
+| RF-TAR-AGENDA-004 | Manter as agendas atualizadas | apps, tar | CMD-RefreshExternalCalendar, QRY-ListCalendarConnections, EVT-ExternalCalendarSynced | RNF-DISP-011, RNF-DISP-005 | ADR-0088 | Calendario `atualizado`; AgendasConectadas `lista` (em revisão) | NI |
+| RF-TAR-AGENDA-005 | Avisar e reconectar quando a conexão cai | apps, tar | QRY-ListCalendarConnections, CMD-StartCalendarConnection, CMD-FinishCalendarConnection, EVT-CalendarConnectionBroken | RNF-DISP-011 | ADR-0088 | Calendario `conexaoComProblema`; AgendasConectadas `problema`, `linkParado` (em revisão) | NI |
+| RF-TAR-AGENDA-006 | Desconectar uma agenda ou conta | apps, tar | CMD-DisconnectCalendarAccount, CMD-RemoveExternalCalendar, EVT-CalendarAccountDisconnected, EVT-ExternalCalendarRemoved | RNF-PRIV-018, RNF-PRIV-006 | ADR-0088 | AgendasConectadas `desconectar`, `tirarLink` (em revisão) | NI |
 
 #### Lembretes (`lembretes`)
 
 | RF | Título | Componentes | Contratos | RNF | ADR | Tela | Teste |
 |---|---|---|---|---|---|---|---|
-| RF-TAR-LEMBRETE-001 | Ligar os lembretes no aparelho | and, ios, notif | CMD-RegisterDevice, CMD-UnregisterDevice, EVT-DeviceRegistered | RNF-PRIV-019, RNF-ANDROID-COMPAT-001 | ADR-0089 | a desenhar | NI |
-| RF-TAR-LEMBRETE-002 | Lembrar de uma tarefa doméstica com hora | apps, tar, notif | CMD-CreateChore, CMD-UpdateTask, EVT-ReminderScheduled, EVT-ReminderCancelled | RNF-DISP-010, RNF-I18N-011 | ADR-0089, ADR-0087 | a desenhar | NI |
-| RF-TAR-LEMBRETE-003 | Lembrar de um evento | apps, tar, notif | CMD-CreateEvent, CMD-UpdateEvent, EVT-ReminderScheduled, EVT-ReminderCancelled | RNF-DISP-010, RNF-I18N-011 | ADR-0089, ADR-0088 | a desenhar | NI |
-| RF-TAR-LEMBRETE-004 | Abrir o item pelo lembrete | and, ios, notif | QRY-GetTask, QRY-GetEvent | RNF-PRIV-019 | ADR-0089, ADR-0040 | a desenhar | NI |
-| RF-TAR-LEMBRETE-005 | Escolher quais lembretes receber | apps, notif | QRY-GetReminderPreferences, CMD-UpdateReminderPreferences | RNF-USAB-011 | ADR-0089, ADR-0070 | a desenhar | NI |
+| RF-TAR-LEMBRETE-001 | Ligar os lembretes no aparelho | and, ios, notif | CMD-RegisterDevice, CMD-UnregisterDevice, EVT-DeviceRegistered | RNF-PRIV-019, RNF-ANDROID-COMPAT-001 | ADR-0089 | Lembretes `oferta`, `negado` (em revisão) | NI |
+| RF-TAR-LEMBRETE-002 | Lembrar de uma tarefa doméstica com hora | apps, tar, notif | CMD-CreateChore, CMD-UpdateTask, EVT-ReminderScheduled, EVT-ReminderCancelled | RNF-DISP-010, RNF-I18N-011 | ADR-0089, ADR-0087 | Lembretes `notificacaoTarefa` (em revisão) | NI |
+| RF-TAR-LEMBRETE-003 | Lembrar de um evento | apps, tar, notif | CMD-CreateEvent, CMD-UpdateEvent, EVT-ReminderScheduled, EVT-ReminderCancelled | RNF-DISP-010, RNF-I18N-011 | ADR-0089, ADR-0088 | FormularioEvento `lembretes`; Lembretes `notificacaoEvento` (em revisão) | NI |
+| RF-TAR-LEMBRETE-004 | Abrir o item pelo lembrete | and, ios, notif | QRY-GetTask, QRY-GetEvent | RNF-PRIV-019 | ADR-0089, ADR-0040 | QuadroTarefas `naoExiste`; Calendario `naoExiste`; Lembretes `esconder`, `notificacaoEscondida` (em revisão) | NI |
+| RF-TAR-LEMBRETE-005 | Escolher quais lembretes receber | apps, notif | QRY-GetReminderPreferences, CMD-UpdateReminderPreferences | RNF-USAB-011 | ADR-0089, ADR-0070 | Lembretes `preferencias`, `semTarefas` (em revisão) | NI |
 
 ## 2. RNF de sistema → forma de verificação → ferramenta/pipeline
 
