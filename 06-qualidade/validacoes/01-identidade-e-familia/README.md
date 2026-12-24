@@ -3,7 +3,7 @@ id: VAL-MOD-IDF
 status: rascunho
 deriva_de: [01-requisitos-funcionais/01-identidade-e-familia, 06-qualidade/validacoes/README.md]
 afeta: [06-qualidade/rastreabilidade/README.md]
-atualizado: 2026-12-24
+atualizado: 2026-12-23
 ---
 
 # Validações — 01-identidade-e-familia
@@ -50,7 +50,7 @@ Registros: 56 de 65 RFs; a revalidar: 45.
 | RF-IDF-MEMBRO-002 | Perfil do dependente | automatizado ⚠ revalidar (4 artefato(s)) | 4/4 | E5 2026-12-17 `6d8a8cc` Local macOS: Vitest: passou | [RF-IDF-MEMBRO-002.md](cadastro-de-membros/RF-IDF-MEMBRO-002.md) |
 | RF-IDF-MEMBRO-003 | Autonomia total do responsável sobre os dados do dependente | automatizado ⚠ revalidar (3 artefato(s)) | 4/4 | E5 2026-12-17 `f9d5452` Local macOS: Vitest, swift test e JVM (Gradle): passou | [RF-IDF-MEMBRO-003.md](cadastro-de-membros/RF-IDF-MEMBRO-003.md) |
 | RF-IDF-MEMBRO-004 | Conta Google opcional do dependente | automatizado ⚠ revalidar (4 artefato(s)) | 11/11 | E6 2026-12-17 `2d8cd11` Local macOS: swift test e capturas no simulador (iOS): passou | [RF-IDF-MEMBRO-004.md](cadastro-de-membros/RF-IDF-MEMBRO-004.md) |
-| RF-IDF-MEMBRO-005 | Uso do app pelo dependente com conta vinculada | automatizado ⚠ revalidar (4 artefato(s)) | 13/13 | E7 2026-12-17 `2d8cd11` Local macOS: swift test e capturas no simulador (iOS): passou | [RF-IDF-MEMBRO-005.md](cadastro-de-membros/RF-IDF-MEMBRO-005.md) |
+| RF-IDF-MEMBRO-005 | Uso do app pelo dependente com conta vinculada | automatizado ⚠ revalidar (5 artefato(s)) | 17/17 | E8 2026-12-23 `3348046` Local macOS: Vitest e capturas (web-app): passou | [RF-IDF-MEMBRO-005.md](cadastro-de-membros/RF-IDF-MEMBRO-005.md) |
 | RF-IDF-MEMBRO-006 | Desvincular conta Google do dependente | automatizado ⚠ revalidar (3 artefato(s)) | 5/5 | E9 2026-12-17 `1b6c0ce` Local macOS: swift test (iOS): passou | [RF-IDF-MEMBRO-006.md](cadastro-de-membros/RF-IDF-MEMBRO-006.md) |
 | RF-IDF-MEMBRO-007 | Converter perfil de dependente em adulto | automatizado ⚠ revalidar (3 artefato(s)) | 13/13 | E7 2026-12-17 `1b6c0ce` Local macOS: swift test (iOS): passou | [RF-IDF-MEMBRO-007.md](cadastro-de-membros/RF-IDF-MEMBRO-007.md) |
 | RF-IDF-MEMBRO-008 | Perfil de membro adulto | em andamento ⚠ revalidar (1 artefato(s)) | 20/20 | E10 2026-12-19 `f7bfd8f` Local macOS: swift test, xcodebuild no simulador iPhone 18 Pro Max e Maestro: passou | [RF-IDF-MEMBRO-008.md](cadastro-de-membros/RF-IDF-MEMBRO-008.md) |
@@ -105,7 +105,7 @@ Registros: 56 de 65 RFs; a revalidar: 45.
 
 | RF | Título | Status de teste | Critérios cobertos | Última execução | Registro |
 |---|---|---|---|---|---|
-| RF-IDF-SOBRE-001 | Link "Sobre o app" na tela Família | automatizado ⚠ revalidar (5 artefato(s)) | 17/17 | E9 2026-12-18 `0e533c2` Local macOS: Vitest e Chromium (capturar-web.cjs): passou | [RF-IDF-SOBRE-001.md](sobre-o-app/RF-IDF-SOBRE-001.md) |
+| RF-IDF-SOBRE-001 | Link "Sobre o app" na tela Família | automatizado ⚠ revalidar (6 artefato(s)) | 17/17 | E9 2026-12-18 `0e533c2` Local macOS: Vitest e Chromium (capturar-web.cjs): passou | [RF-IDF-SOBRE-001.md](sobre-o-app/RF-IDF-SOBRE-001.md) |
 | RF-IDF-SOBRE-002 | Tela Sobre o app | automatizado ⚠ revalidar (3 artefato(s)) | 17/17 | E5 2026-12-17 `6d8a8cc` Local macOS: Vitest: passou | [RF-IDF-SOBRE-002.md](sobre-o-app/RF-IDF-SOBRE-002.md) |
 | RF-IDF-SOBRE-003 | Termos de Uso e Política de Privacidade a partir do app | automatizado ⚠ revalidar (3 artefato(s)) | 31/31 | E5 2026-12-17 `6d8a8cc` Local macOS: Vitest: passou | [RF-IDF-SOBRE-003.md](sobre-o-app/RF-IDF-SOBRE-003.md) |
 | RF-IDF-SOBRE-004 | Licenças de código aberto | automatizado ⚠ revalidar (3 artefato(s)) | 19/19 | E5 2026-12-17 `6d8a8cc` Local macOS: Vitest: passou | [RF-IDF-SOBRE-004.md](sobre-o-app/RF-IDF-SOBRE-004.md) |

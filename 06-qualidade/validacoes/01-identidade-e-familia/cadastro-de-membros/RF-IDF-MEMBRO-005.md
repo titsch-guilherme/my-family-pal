@@ -2,10 +2,10 @@
 id: VAL-RF-IDF-MEMBRO-005
 status: rascunho
 deriva_de: [01-requisitos-funcionais/01-identidade-e-familia/capacidades/cadastro-de-membros/historias-de-usuario]
-afeta: [servico-identidade-familia, app-android, app-ios]
+afeta: [servico-identidade-familia, app-android, app-ios, web-app]
 rf: RF-IDF-MEMBRO-005
 status_teste: automatizado   # não iniciado | em andamento | automatizado | verificado em dev | verificado em prod | regrediu
-atualizado: 2026-12-17
+atualizado: 2026-12-23
 ---
 
 # Validação — RF-IDF-MEMBRO-005 Uso do app pelo dependente com conta vinculada
@@ -19,26 +19,23 @@ Gerada pelo `validacao.py` (não edite à mão): o hash de cada artefato que est
 
 | Tipo | Artefato | Hash | Validado por | Falta revalidar |
 |---|---|---|---|---|
-| RF | `RF-IDF-MEMBRO-005` | `c2564eafd1b2f343` | E2 | — |
+| RF | `RF-IDF-MEMBRO-005` | `c2564eafd1b2f343` | E2 | and, ios |
 | Cenário | `O que o dependente vê` | `3aca25b1f4f1767b` | E2 | — |
 | Cenário | `O que o dependente faz` | `a426222dbf597999` | E2 | — |
 | Cenário | `Responsável e dependente alteram o mesmo dado` | `028937ec5ef57bef` | E2 | — |
 | Cenário | `Dependente não altera dados de outros membros` | `e953039f52717918` | E2 | — |
 | RN | `RN-IDF-MEMBRO-006` | `50658fc60dde69a1` | E2 | — |
 | RN | `RN-IDF-MEMBRO-007` | `41f18b351d826e3b` | E2 | — |
-| Tela | `identidade-e-familia/InicioDependente` | `775ed4c2e0026749` | E4 | — |
-| Componente | `ActionDock` | `d67f7589857e9fd0` | E5 | — |
+| Tela | `identidade-e-familia/InicioDependente` | `fcd3d32468175919` | E8 | and, ios |
 | Componente | `Avatar` | `6401c9f0d21fa338` | E2 | — |
 | Componente | `Badge` | `ee6d5a9ea892e214` | E2 | — |
-| Componente | `Banner` | `ccded58ba9b878c6` | E2 | — |
 | Componente | `Button` | `14619664fcc3d575` | E2 | — |
-| Componente | `Card` | `b02205848c0fef54` | E2 | — |
+| Componente | `Card` | `45548f5420e11dbb` | E8 | and, ios |
 | Componente | `EmptyState` | `e81b481a75b072a7` | E2 | — |
-| Componente | `Field` | `d52ff7b13a7cc200` | E2 | — |
 | Componente | `IconButton` | `9f61e15a74322502` | E2 | — |
 | Componente | `ListItem` | `e28783b7588ad6d2` | E2 | — |
 | Componente | `NavigationRail` | `6018bfc482d1154d` | E7 | and |
-| Componente | `Snackbar` | `40edabe787a2d1cc` | E2 | — |
+| Componente | `Skeleton` | `8c231d77db883013` | E8 | and, ios |
 | Componente | `TabBar` | `09a5d97222cbf08e` | E2 | — |
 | Componente | `TopBar` | `b587f4f3dccd38b7` | E2 | — |
 
@@ -52,15 +49,19 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C01 O que o dependente vê | and | unidade (ViewModel, Robolectric Compose ou JVM) | `codigo/apps/app-android/feature/family/src/test/kotlin/com/myfamilypal/feature/family/FamilyRulesScenariosTest.kt` | Local (JVM, Gradle) | E5 | passou |
 | C01 O que o dependente vê | ios | unidade (modelo + gateway em memória) | `codigo/apps/app-ios/Packages/Features/Family/Tests/MFPFeatureFamilyTests/FamilyScenarioTests.swift` | Local (swift test, macOS) | E7 | passou |
 | C01 O que o dependente vê | ios | mockado (tela com ViewInspector) | `codigo/apps/app-ios/Packages/Features/Family/Tests/MFPFeatureFamilyTests/FamilyCaseFlowTests.swift` | Local (swift test, macOS) | E7 | passou |
+| C01 O que o dependente vê | web | mockado (tela com gateway falso) | `codigo/apps/web-app/modules/home/tests/inicio-do-dependente.test.tsx` | Local (Vitest) | E8 | passou |
 | C02 O que o dependente faz | id-fam | unidade (handlers + DynamoDB em memória) | `codigo/servicos/servicos-cqrs/servico-identidade-familia/command-side/tests/rf-idf-membro-005.test.ts` | Local (Vitest) | E5 | passou |
 | C02 O que o dependente faz | and | unidade (ViewModel, Robolectric Compose ou JVM) | `codigo/apps/app-android/feature/family/src/test/kotlin/com/myfamilypal/feature/family/FamilyRulesScenariosTest.kt` | Local (JVM, Gradle) | E5 | passou |
 | C02 O que o dependente faz | ios | unidade (modelo + gateway em memória) | `codigo/apps/app-ios/Packages/Features/Family/Tests/MFPFeatureFamilyTests/FamilyScenarioTests.swift` | Local (swift test, macOS) | E7 | passou |
+| C02 O que o dependente faz | web | mockado (tela com gateway falso) | `codigo/apps/web-app/modules/home/tests/inicio-do-dependente.test.tsx` | Local (Vitest) | E8 | passou |
 | C03 Responsável e dependente alteram o mesmo dado | id-fam | unidade (handlers + DynamoDB em memória) | `codigo/servicos/servicos-cqrs/servico-identidade-familia/command-side/tests/rf-idf-membro-005.test.ts` | Local (Vitest) | E5 | passou |
 | C03 Responsável e dependente alteram o mesmo dado | and | unidade (ViewModel, Robolectric Compose ou JVM) | `codigo/apps/app-android/feature/family/src/test/kotlin/com/myfamilypal/feature/family/FamilyRulesScenariosTest.kt` | Local (JVM, Gradle) | E5 | passou |
 | C03 Responsável e dependente alteram o mesmo dado | ios | unidade (modelo + gateway em memória) | `codigo/apps/app-ios/Packages/Features/Family/Tests/MFPFeatureFamilyTests/FamilyScenarioTests.swift` | Local (swift test, macOS) | E7 | passou |
+| C03 Responsável e dependente alteram o mesmo dado | web | — | N/A — só E2E no web, como na tabela de casos de teste; a jornada roda depois do deploy em dev (DEC-663) | — | — | — |
 | C04 Dependente não altera dados de outros membros | id-fam | unidade (handlers + DynamoDB em memória) | `codigo/servicos/servicos-cqrs/servico-identidade-familia/command-side/tests/rf-idf-membro-005.test.ts` | Local (Vitest) | E5 | passou |
 | C04 Dependente não altera dados de outros membros | and | unidade (ViewModel, Robolectric Compose ou JVM) | `codigo/apps/app-android/feature/family/src/test/kotlin/com/myfamilypal/feature/family/FamilyRulesScenariosTest.kt` | Local (JVM, Gradle) | E5 | passou |
 | C04 Dependente não altera dados de outros membros | ios | unidade (modelo + gateway em memória) | `codigo/apps/app-ios/Packages/Features/Family/Tests/MFPFeatureFamilyTests/FamilyScenarioTests.swift` | Local (swift test, macOS) | E7 | passou |
+| C04 Dependente não altera dados de outros membros | web | mockado (tela com gateway falso) | `codigo/apps/web-app/modules/home/tests/inicio-do-dependente.test.tsx` | Local (Vitest) | E8 | passou |
 
 ## 2. Execuções
 
@@ -75,6 +76,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E5 | 2026-12-17 | `f9d5452ae` | Local macOS: Vitest, swift test e JVM (Gradle) | passou | PR titsch-guilherme/my-family-pal#256; suítes inteiras de and, id-fam, ios, depois da mudança do Sheet e do ActionDock |
 | E6 | 2026-12-17 | `1b6c0ce78` | Local macOS: swift test (iOS) | passou | PR titsch-guilherme/my-family-pal#281; iOS família 213. Cada caso somado aqui foi visto falhar com a regra quebrada no app |
 | E7 | 2026-12-17 | `2d8cd1182` | Local macOS: swift test e capturas no simulador (iOS) | passou | PR titsch-guilherme/my-family-pal#281; iOS: família 213, conta 30 e 115 capturas (código de `edd68f184`, igual) |
+| E8 | 2026-12-23 | `3348046bc` | Local macOS: Vitest e capturas (web-app) | passou | PR da branch `claude/project-thread-nsuuc3`; web-app: home 160, family 189, shell 135, account 22, web-auth 20, ui-web 114 e teclado 16; 10 capturas da InicioDependente, de 97,2% a 99,6% de aderência |
 
 ## 3. RNF verificados junto
 
@@ -92,6 +94,7 @@ Uma linha por rodada, escrita pelo `validacao.py revalidar` (`V1` = validação 
 | V3 | 2026-12-13 | Tela `identidade-e-familia/InicioDependente` cc8e848b→775ed4c2 | C01, C02, C03, C04 | — | E4 |
 | V4 | 2026-12-16 | Componente `ActionDock` 8b6041c4→d67f7589 | C01, C02, C03, C04 | — | E5 |
 | V5 | 2026-12-17 | só ios: Componente `NavigationRail` 4feab192→6018bfc4 | C01, C02, C03, C04 | — | E7 |
+| V6 | 2026-12-23 | só web: Tela `identidade-e-familia/InicioDependente` 775ed4c2→fcd3d324; Componente `Card` b0220584→45548f54; Componente `NavigationRail` falta em and; Componente `Skeleton` novo; Componente `ActionDock` retirado; Componente `Banner` retirado; Componente `Field` retirado; Componente `Snackbar` retirado | C01, C02, C04 | C03: só E2E no web, jornada depois do deploy | E8 |
 
 ## 5. Critérios retirados
 
@@ -103,3 +106,4 @@ Cenários removidos da história. A linha sai da tabela 1 e fica aqui com a últ
 ## 6. Desvios e observações
 
 - **C01 no iOS (2026-12-17):** o teste da família prova só a tela Família (vê os nomes, abre só o próprio perfil). O cardápio, as metas, os treinos e o progresso têm prova nos testes dos módulos deles: `RF-ALI-DIARIO-011` C03, `RF-ALI-MACRO-002` C03, `RF-SAU-PROGRESSO-006` C02 e C03 e `RF-SAU-TREINO-003` C04.
+- **Web (2026-12-24, r31, DEC-1340):** o Início da dependente entrou no web. Android e iPhone ainda não têm a tela (DEC-020) e ficam a revalidar com o protótipo da r31.
