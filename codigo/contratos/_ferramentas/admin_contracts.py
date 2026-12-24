@@ -70,6 +70,11 @@ DEFS = {
 }
 DEFS["baseFood"]["properties"]["origin"] = DEFS["baseOrigin"]
 DEFS["baseFoodChanges"]["minProperties"] = 1
+# Names of the loaded sources go past the 80 characters of a family food; an operator's correction keeps the 80.
+DEFS["baseFood"]["properties"]["name"] = {"type": "string", "minLength": 1, "maxLength": 200}
+# `null` takes the brand or the barcode off the item.
+for _field in ("brand", "barcode"):
+    DEFS["baseFoodChanges"]["properties"][_field] = {"oneOf": [_FOOD_FIELDS[_field], {"type": "null"}]}
 DEFS["batchLine"] = _o({"op": {"type": "string", "enum": ["create", "update", "deactivate", "reactivate", "verify"]},
                         "baseFoodId": _ID, "barcode": DEFS["barcode"], "origin": DEFS["baseOrigin"], "fields": DEFS["baseFoodChanges"]}, ["op"])
 DEFS["capException"] = _o({"familyId": _ID, "familyName": {"type": "string", "maxLength": 120}, "monthlyCapUsd": DEFS["usd"],
@@ -235,21 +240,26 @@ for kind, n, rfs in [("Q", "ListWorkouts", []), ("Q", "GetWorkout", []), ("Q", "
        cls="read" if kind == "Q" else ("destructive" if n.startswith("Delete") else "write"), tool="admin_" + __import__("re").sub(r"(?<!^)([A-Z])", r"_\1", n).lower(), rfs=["RF-BKO-API-009"])
 
 # ------------------------------------------------------------- nutrition base catalog
-BASEFOOD_SUM = obj({"baseFoodId": ID, "name": s(120), "brand": nullable(s(80)), "barcode": nullable(d("barcode")), "category": s(40), "origin": d("baseOrigin"), "status": enum("active", "inactive"), "verified": BOOL, "energyKcalPer100": {"type": "number", "minimum": 0}, "state": enum("solid", "liquid"), "version": {"type": "integer", "minimum": 1}, "usedByFamilies": INT0}, ["baseFoodId", "name", "category", "origin", "status", "verified", "state", "version"])
+BASEFOOD_SUM = obj({"baseFoodId": ID, "name": s(200), "brand": nullable(s(80)), "barcode": nullable(d("barcode")), "category": s(40), "origin": d("baseOrigin"), "status": enum("active", "inactive"), "verified": BOOL, "energyKcalPer100": {"type": "number", "minimum": 0}, "state": enum("solid", "liquid"), "version": {"type": "integer", "minimum": 1}}, ["baseFoodId", "name", "category", "origin", "status", "verified", "state", "version"])
 op(kind="Q", svc="nutrition", name="AdminSearchBaseFoods", desc="Busca no catálogo base por nome, marca, código de barras ou id, com filtros de estado, selo e origem.", roles=R_ALL, reason=False, cls="read", tool="search_base_catalog",
    params=obj({"term": s(120, 2), "status": enum("active", "inactive", "any"), "verified": BOOL, "origin": d("baseOrigin"), "category": s(40), "cursor": d("cursor"), "limit": {"type": "integer", "minimum": 1, "maximum": 100}}, []),
    result=obj({"items": arr(BASEFOOD_SUM, 100), "total": INT0, "nextCursor": nullable(d("cursor"))}), rfs=["RF-BKO-CATBASE-001"])
-op(kind="Q", svc="nutrition", name="AdminGetBaseFood", desc="Item do catálogo base com todos os campos e o histórico de versões (operador, canal, lote, campos antes e depois, motivo).", roles=R_ALL, reason=False, cls="read", tool="get_base_food",
+op(kind="C", svc="nutrition", name="AdminExportBaseFoods", desc="Exporta o resultado da busca do catálogo base em CSV, no formato do arquivo de lote; o link vale poucos minutos.", roles=R_ALL, reason=False, cls="read", tool="export_base_catalog",
+   body=obj({"term": s(120, 2), "status": enum("active", "inactive", "any"), "verified": BOOL, "origin": d("baseOrigin"), "category": s(40)}, []),
+   result=obj({"items": INT0, "download": d("download")}), events=[], rfs=["RF-BKO-CATBASE-001"])
+op(kind="Q", svc="nutrition", name="AdminGetBaseFood", desc="Item do catálogo base com todos os campos e o histórico de versões (operador, canal, lote, campos antes e depois, motivo); a carga do repositório aparece com o canal `system`.", roles=R_ALL, reason=False, cls="read", tool="get_base_food",
    params=obj({"baseFoodId": ID}),
-   result=obj({"item": d("baseFood"), "history": arr(obj({"version": {"type": "integer", "minimum": 1}, "at": DT, "by": s(120), "channel": d("channel"), "batchId": nullable(ID), "reason": nullable(s(200)), "changes": arr(d("fieldChange"), 50)}, ["version", "at", "by", "channel", "batchId", "changes"]), 200)}),
+   result=obj({"item": d("baseFood"), "history": arr(obj({"version": {"type": "integer", "minimum": 1}, "at": DT, "by": s(120), "channel": enum("web", "api", "mcp", "system"), "batchId": nullable(ID), "reason": nullable(s(200)), "changes": arr(d("fieldChange"), 50)}, ["version", "at", "by", "channel", "batchId", "changes"]), 200)}),
    rfs=["RF-BKO-CATBASE-001", "RF-BKO-CATBASE-008"])
 op(kind="C", svc="nutrition", name="AdminUpdateBaseFood", desc="Corrige um item do catálogo base, ou o desativa e reativa; gera nova versão. Mudar valor nutricional tira o selo, salvo `labelChecked`.", roles=R_CA, reason=True, cls="reversible", tool="update_base_food",
    body=obj({"baseFoodId": ID, "expectedVersion": {"type": "integer", "minimum": 1}, "changes": d("baseFoodChanges"), "labelChecked": BOOL}, ["baseFoodId", "expectedVersion", "changes"]),
    result=obj({"version": {"type": "integer", "minimum": 2}, "verified": BOOL}), events=["EVT-BaseFoodChanged"], rfs=["RF-BKO-CATBASE-005", "RF-BKO-CATBASE-004", "RF-BKO-CATBASE-008"])
 BATCH_STATE = enum("uploading", "validating", "preview-ready", "preview-expired", "applying", "applied", "failed", "discarded")
-BATCH = obj({"batchId": ID, "kind": enum("change", "undo", "suggestions"), "fileName": nullable(s(200)), "submittedBy": s(120), "submittedAt": DT, "channel": d("channel"), "state": BATCH_STATE,
-             "progress": obj({"done": INT0, "total": INT0}), "counts": obj({"lines": INT0, "valid": INT0, "invalid": INT0, "applied": INT0, "skipped": INT0, "familiesAffected": INT0}, ["lines", "valid", "invalid"]),
-             "previewExpiresAt": nullable(DT), "undoUntil": nullable(DT), "undoOf": nullable(ID), "report": nullable(d("download"))},
+BATCH_OP = enum("create", "update", "deactivate", "reactivate", "verify")
+BATCH = obj({"batchId": ID, "kind": enum("change", "undo", "suggestions"), "operations": dict(arr(BATCH_OP, 5), uniqueItems=True), "reason": nullable(s(200)), "fileName": nullable(s(200)), "submittedBy": s(120), "submittedAt": DT, "channel": d("channel"), "state": BATCH_STATE,
+             "progress": obj({"done": INT0, "total": INT0}), "counts": obj({"lines": INT0, "valid": INT0, "invalid": INT0, "created": INT0, "updated": INT0, "unchanged": INT0, "applied": INT0, "skipped": INT0}, ["lines", "valid", "invalid"]),
+             "failure": nullable(obj({"code": enum("too-many-lines", "file-too-large", "missing-column", "unknown-column", "unreadable-file", "internal"), "field": nullable(s(60))})),
+             "previewExpiresAt": nullable(DT), "undoUntil": nullable(DT), "undoOf": nullable(ID), "undoneBy": nullable(ID), "report": nullable(d("download"))},
             ["batchId", "kind", "submittedBy", "submittedAt", "channel", "state", "progress", "counts"])
 op(kind="C", svc="nutrition", name="AdminCreateCatalogBatchUpload", desc="Pede um endereço de envio para um arquivo de lote grande (CSV UTF-8 do modelo oficial ou JSON Lines).", roles=R_CA, reason=False, cls="no-undo", tool="create_catalog_batch_upload",
    body=obj({"fileName": s(200), "contentType": enum("text/csv", "application/x-ndjson"), "sizeBytes": {"type": "integer", "minimum": 1, "maximum": 20971520}}),
@@ -261,7 +271,7 @@ op(kind="Q", svc="nutrition", name="AdminListCatalogBatches", desc="Lotes dos ú
    params=obj({"state": BATCH_STATE, "cursor": d("cursor")}, []), result=obj({"items": arr(BATCH, 100), "nextCursor": nullable(d("cursor"))}), rfs=["RF-BKO-CATBASE-003", "RF-BKO-CATBASE-008"])
 op(kind="Q", svc="nutrition", name="AdminGetCatalogBatch", desc="Estado, andamento, contagens e as linhas da prévia ou do resultado (antes e depois, erros), com filtro; o relatório completo é um arquivo para baixar.", roles=R_CAL, reason=False, cls="read", tool="get_catalog_batch",
    params=obj({"batchId": ID, "lines": enum("none", "all", "invalid", "changed"), "cursor": d("cursor")}, ["batchId"]),
-   result=obj({"batch": BATCH, "lines": arr(obj({"line": {"type": "integer", "minimum": 1}, "baseFoodId": nullable(ID), "barcode": nullable(d("barcode")), "name": nullable(s(120)), "result": enum("valid", "invalid", "applied", "skipped", "rejected"), "errors": arr(obj({"code": s(60), "field": nullable(s(60))}), 20), "changes": arr(d("fieldChange"), 50)}, ["line", "result", "errors", "changes"]), 100), "nextCursor": nullable(d("cursor"))}),
+   result=obj({"batch": BATCH, "lines": arr(obj({"line": {"type": "integer", "minimum": 1}, "baseFoodId": nullable(ID), "barcode": nullable(d("barcode")), "name": nullable(s(200)), "op": nullable(BATCH_OP), "result": enum("valid", "unchanged", "invalid", "applied", "skipped", "rejected"), "errors": arr(obj({"code": s(60), "field": nullable(s(60))}), 20), "changes": arr(d("fieldChange"), 50)}, ["line", "result", "errors", "changes"]), 100), "nextCursor": nullable(d("cursor"))}),
    rfs=["RF-BKO-CATBASE-002", "RF-BKO-CATBASE-003", "RF-BKO-CATBASE-008", "RF-BKO-MCP-006"])
 op(kind="C", svc="nutrition", name="AdminApplyCatalogBatch", desc="Aplica as linhas válidas de uma prévia dentro do prazo; item alterado depois da prévia é rejeitado. Aplicar de novo não repete nada.", roles=R_CA, reason=True, cls="no-undo", tool="apply_catalog_batch",
    body=obj({"batchId": ID}), result=obj({"batchId": ID, "state": enum("applying")}), events=["EVT-BaseFoodChanged", "EVT-CatalogBatchApplied"], rfs=["RF-BKO-CATBASE-003", "RF-BKO-CATBASE-004"])
@@ -269,7 +279,7 @@ op(kind="C", svc="nutrition", name="AdminUndoCatalogBatch", desc="Gera o lote in
    body=obj({"batchId": ID}), result=obj({"undoBatchId": ID, "state": enum("validating")}), events=[], rfs=["RF-BKO-CATBASE-007"])
 op(kind="Q", svc="nutrition", name="AdminListFoodSuggestions", desc="Fila de produtos cadastrados pelas famílias sem correspondência no código, sem identificar família ou usuário, da mais antiga.", roles=R_CA, reason=False, cls="read", tool="list_food_suggestions",
    params=obj({"cursor": d("cursor")}, []),
-   result=obj({"items": arr(obj({"suggestionId": ID, "barcode": nullable(d("barcode")), "name": s(120), "brand": nullable(s(80)), "energyKcalPer100": {"type": "number", "minimum": 0}, "state": enum("solid", "liquid"), "familiesCount": {"type": "integer", "minimum": 1}, "firstSeenAt": DT, "possibleDuplicateOf": nullable(ID)}, ["suggestionId", "name", "state", "familiesCount", "firstSeenAt", "possibleDuplicateOf"]), 100), "nextCursor": nullable(d("cursor"))}),
+   result=obj({"items": arr(obj({"suggestionId": ID, "barcode": nullable(d("barcode")), "name": s(120), "brand": nullable(s(80)), "energyKcalPer100": {"type": "number", "minimum": 0}, "proteinGPer100": {"type": "number", "minimum": 0}, "carbsGPer100": {"type": "number", "minimum": 0}, "fatGPer100": {"type": "number", "minimum": 0}, "state": enum("solid", "liquid"), "familiesCount": {"type": "integer", "minimum": 1}, "firstSeenAt": DT, "possibleDuplicateOf": nullable(ID)}, ["suggestionId", "name", "state", "familiesCount", "firstSeenAt", "possibleDuplicateOf"]), 100), "nextCursor": nullable(d("cursor"))}),
    rfs=["RF-BKO-CATBASE-006"])
 op(kind="C", svc="nutrition", name="AdminReviewFoodSuggestions", desc="Aprova (cria item `sugestao-revisada`), rejeita (com motivo) ou junta com um item existente uma ou várias sugestões; várias de uma vez viram um lote.", roles=R_CA, reason=True, cls="no-undo", tool="review_food_suggestions",
    body=obj({"decisions": arr(obj({"suggestionId": ID, "decision": enum("approve", "reject", "duplicate"), "duplicateOf": ID, "edits": d("baseFoodChanges")}, ["suggestionId", "decision"]), 1000, 1)}),
@@ -348,6 +358,11 @@ op(kind="C", svc="backoffice", name="AdminResetOperatorFactors", desc="Redefine 
    body=obj({"operatorId": ID}), result=obj({"inviteExpiresAt": DT}), events=[], rfs=["RF-BKO-ACESSO-008", "RF-BKO-ACESSO-004"])
 op(kind="C", svc="backoffice", name="AdminSignOutEverywhere", desc="Sai de todos os aparelhos e clientes do próprio operador (revoga os tokens de renovação).", roles=R_ALL, reason=False, cls="no-undo", tool="sign_out_everywhere",
    body=obj({}, []), result=obj({"revokedClients": INT0}), events=[], rfs=["RF-BKO-ACESSO-005"])
+# The page the link of the MCP opens. Dashboard only: an AI client may not approve its own request (RN-BKO-MCP-004, DEC-1460).
+op(kind="Q", svc="backoffice", name="AdminGetActionRequest", desc="A ação que um cliente MCP pediu e que espera a passkey do próprio operador: cliente, operação, alvo, efeito e motivo. Pedido vencido, já usado ou de outro operador responde como inexistente.", roles=R_ALL, reason=False, cls="read", web_only=True,
+   params=obj({"requestId": s(128)}), result=obj({"requestId": s(128), "client": s(80), "operation": s(80), "target": obj({"label": s(120)}), "effect": s(500), "reason": nullable(d("reason")), "approved": BOOL, "expiresAt": DT}), rfs=["RF-BKO-MCP-004", "RF-BKO-ACESSO-004"])
+op(kind="C", svc="backoffice", name="AdminApproveActionRequest", desc="Aprova com a passkey uma ação pedida por um cliente MCP. Vale só para aquele pedido, uma vez, até ele vencer; quem executa é o cliente, ao confirmar de novo.", roles=R_ALL, reason=False, cls="config", web_only=True,
+   body=obj({"requestId": s(128)}), result=obj({"client": s(80), "expiresAt": DT}), events=[], rfs=["RF-BKO-MCP-004", "RF-BKO-ACESSO-004"])
 CLIENT = obj({"connectionId": ID, "operatorId": ID, "operatorName": s(120), "client": s(80), "kind": enum("frontend", "api", "mcp"), "device": nullable(s(120)), "connectedAt": DT, "lastUsedAt": nullable(DT)}, ["connectionId", "operatorId", "operatorName", "client", "kind", "connectedAt", "lastUsedAt"])
 op(kind="Q", svc="backoffice", name="AdminListConnectedClients", desc="Conexões de clientes (frontend, scripts, clientes MCP): do próprio operador; de todos, para o administrador da plataforma.", roles=R_ALL, reason=False, cls="read", tool="list_connected_clients",
    params=obj({"operatorId": ID, "cursor": d("cursor")}, []), result=obj({"items": arr(CLIENT, 100), "registeredClients": arr(obj({"client": s(80), "kind": enum("api", "mcp"), "redirect": nullable(s(200))}), 20), "nextCursor": nullable(d("cursor"))}),
@@ -375,7 +390,7 @@ CLASSES = {
     "config": ("two-step", True, False, False),
 }
 CONFIRM_OVERRIDE = {
-    "AdminRevealSensitiveData": "none",
+    "AdminApproveActionRequest": "none",  # the page already shows the effect, and it is itself the confirmation
     "AdminCreateCatalogBatchUpload": "none",
     "AdminSubmitCatalogBatch": "batch-preview",
     "AdminUndoCatalogBatch": "batch-preview",
@@ -454,7 +469,8 @@ def build(op):
     base["x-admin"] = {"roles": op["roles"], "reason": "required" if reason is True else ("optional" if reason else "none"),
                        "confirmation": confirm, "recentPasskey": passkey, "sensitive": sensitive,
                        "requiresActiveReveal": sensitive and kind == "C", "audit": True}
-    base["x-mcp"] = {"tool": op["tool"], "annotations": {"readOnlyHint": readonly, "destructiveHint": destructive}}
+    # `tool: null`: the dashboard only (RN-BKO-MCP-002).
+    base["x-mcp"] = {"tool": None if op.get("web_only") else op["tool"], "annotations": {"readOnlyHint": readonly, "destructiveHint": destructive}}
     base["x-assistant"] = {"exposed": False, "tool": None, "confirmation": "none",
                            "description": "Não exposto ao assistente da família: operação do backoffice (ADR-0061, ADR-0062)."}
     base["type"] = "object"
@@ -575,6 +591,10 @@ def _inputs(schema, kind):
     return ", ".join(f"`{k}`" for k in props if k not in ("dryRun", "confirmationId", "reason")) or "—"
 
 
+def _tool(o):
+    return f"`{o['tool']}`" if o.get("tool") else "— (só o painel)"
+
+
 def tables():
     out = []
     for svc in SVC_TITLE:
@@ -608,10 +628,10 @@ def tables():
                 if kind == "C":
                     conf = CONF_PT[xa["confirmation"]] + (" + passkey" if xa["recentPasskey"] else "") + ("; exige revelação" if xa["requiresActiveReveal"] else "")
                     ev = ", ".join(f"`{e}`" for e in sc["x-contract"]["events"]) or "—"
-                    out.append(f"| `{cid(o)}`{mirror} | {roles} | {_inputs(sc, 'C')} | {ev} | {conf} | `{o['tool']}` | {rfs} |")
+                    out.append(f"| `{cid(o)}`{mirror} | {roles} | {_inputs(sc, 'C')} | {ev} | {conf} | {_tool(o)} | {rfs} |")
                 else:
                     mot = {"required": "sim", "optional": "opcional", "none": "não"}[xa["reason"]]
-                    out.append(f"| `{cid(o)}`{mirror} | {roles} | {_inputs(sc, 'Q')} | {mot} | {'sim' if xa['sensitive'] else 'não'} | `{o['tool']}` | {rfs} |")
+                    out.append(f"| `{cid(o)}`{mirror} | {roles} | {_inputs(sc, 'Q')} | {mot} | {'sim' if xa['sensitive'] else 'não'} | {_tool(o)} | {rfs} |")
             out.append("")
     return "\n".join(out)
 

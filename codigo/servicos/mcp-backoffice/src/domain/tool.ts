@@ -9,8 +9,6 @@ export interface Operation {
   readonly headerParams: readonly string[];
   readonly confirmation: Confirmation;
   readonly reasonRequired: boolean;
-  /** Irreversible or sensitive: it needs the operator's passkey, for that action alone (DEC-1460). */
-  readonly needsPasskey: boolean;
 }
 
 export interface Tool {
@@ -45,7 +43,6 @@ const operationOf = (contract: AdminContract): Operation => {
     headerParams: contract['x-contract'].headerParams?.params ?? [],
     confirmation: contract['x-admin'].confirmation,
     reasonRequired: contract['x-admin'].reason === 'required',
-    needsPasskey: contract['x-admin'].recentPasskey,
   };
 };
 
@@ -69,7 +66,7 @@ const describe = (contract: AdminContract, input: ObjectSchema): string => {
         ]
       : []),
     ...(confirmation === 'batch-preview' ? ['Mostre ao operador a prévia do lote (`get_catalog_batch`) antes de aplicar.'] : []),
-    ...(recentPasskey ? ['Só é executada com a passkey do operador para esta ação.'] : []),
+    ...(recentPasskey ? ['Só é executada depois que o operador aprova esta ação com a passkey, numa página do painel. A confirmação devolve o link: mostre-o ao operador e, com o ok dele, confirme de novo com o mesmo `confirmationId`.'] : []),
     ...('cursor' in input.properties ? ['Devolve uma página; para a próxima, passe em `cursor` o `nextCursor` recebido.'] : []),
   ].join(' ');
 };
@@ -94,8 +91,8 @@ const merge = (tool: Tool, other: Tool): Tool => {
   };
 };
 
-const toolOf = (contract: AdminContract): Tool => {
-  const [, name, selector, value = ''] = TOOL_NAME.exec(contract['x-mcp'].tool) ?? [];
+const toolOf = (contract: AdminContract, toolName: string): Tool => {
+  const [, name, selector, value = ''] = TOOL_NAME.exec(toolName) ?? [];
   if (!name) throw new Error(`${contract.title}: invalid tool name.`);
   const operation = operationOf(contract);
   const input = inputOf(contract, operation.method);
@@ -113,12 +110,13 @@ const toolOf = (contract: AdminContract): Tool => {
   };
 };
 
-/** One tool per operation, with the name, the input and the answer of its contract (RN-BKO-MCP-002). */
+/** One tool per operation that is not of the dashboard only, with the name, the input and the answer of its contract (RN-BKO-MCP-002). */
 export const toolsFrom = (contracts: readonly AdminContract[], isAvailable: (operationId: string) => boolean = () => true): Tool[] => {
   const tools = new Map<string, Tool>();
   for (const contract of contracts) {
-    if (!isAvailable(`${contract['x-contract'].service}/${contract.title}`)) continue;
-    const tool = toolOf(contract);
+    const { tool: toolName } = contract['x-mcp'];
+    if (toolName === null || !isAvailable(`${contract['x-contract'].service}/${contract.title}`)) continue;
+    const tool = toolOf(contract, toolName);
     const known = tools.get(tool.name);
     tools.set(tool.name, known ? merge(known, tool) : tool);
   }

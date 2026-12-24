@@ -95,7 +95,8 @@
       ],
       "descricao": "Filtros abertos: grupos musculares e equipamentos",
       "plataformas": [
-        "web"
+        "web",
+        "and"
       ],
       "web": {
         "rota": "workouts/exercises?state=filtros",
@@ -205,6 +206,74 @@
         ]
       },
       "como_chegar": "Saúde → BibliotecaExercicios, estado \"detalhe\" do protótipo: Detalhe do exercício; base pode ser duplicado como exercício da família"
+    },
+    {
+      "id": "biblioteca-exercicios-detalhe-video",
+      "tela": "BibliotecaExercicios",
+      "estado": "detalheVideo",
+      "rfs": [
+        "RF-SAU-EXERCICIO-007"
+      ],
+      "criterios": [
+        "RF-SAU-EXERCICIO-007:C01",
+        "RF-SAU-EXERCICIO-007:C04",
+        "RF-SAU-EXERCICIO-007:C05"
+      ],
+      "descricao": "Detalhe do exercício com o vídeo da família",
+      "plataformas": [
+        "web"
+      ],
+      "web": {
+        "rota": "workouts/exercises/dumbbell-pullover?state=detalheVideo",
+        "tamanhos": [
+          "compact"
+        ]
+      },
+      "como_chegar": "Saúde → BibliotecaExercicios, estado \"detalheVideo\" do protótipo: Detalhe do exercício com o vídeo da família"
+    },
+    {
+      "id": "biblioteca-exercicios-adicionar-video",
+      "tela": "BibliotecaExercicios",
+      "estado": "adicionarVideo",
+      "rfs": [
+        "RF-SAU-EXERCICIO-007"
+      ],
+      "criterios": [
+        "RF-SAU-EXERCICIO-007:C01"
+      ],
+      "descricao": "Adicionar o vídeo de execução",
+      "plataformas": [
+        "web"
+      ],
+      "web": {
+        "rota": "workouts/exercises/dumbbell-pullover?state=adicionarVideo",
+        "tamanhos": [
+          "compact"
+        ]
+      },
+      "como_chegar": "Saúde → BibliotecaExercicios, estado \"adicionarVideo\" do protótipo: Adicionar o vídeo de execução"
+    },
+    {
+      "id": "biblioteca-exercicios-video-invalido",
+      "tela": "BibliotecaExercicios",
+      "estado": "videoInvalido",
+      "rfs": [
+        "RF-SAU-EXERCICIO-007"
+      ],
+      "criterios": [
+        "RF-SAU-EXERCICIO-007:C03"
+      ],
+      "descricao": "Link que não é do YouTube",
+      "plataformas": [
+        "web"
+      ],
+      "web": {
+        "rota": "workouts/exercises/dumbbell-pullover?state=videoInvalido",
+        "tamanhos": [
+          "compact"
+        ]
+      },
+      "como_chegar": "Saúde → BibliotecaExercicios, estado \"videoInvalido\" do protótipo: Link que não é do YouTube"
     },
     {
       "id": "biblioteca-exercicios-historico",
@@ -1796,6 +1865,106 @@
         ]
       },
       "como_chegar": "Saúde → ResumoTreino, estado \"corrigir\" do protótipo: Corrigir uma série no resumo"
+    },
+    {
+      "id": "resumo-treino-ja-salvo",
+      "tela": "ResumoTreino",
+      "estado": "jaSalvo",
+      "rfs": [
+        "RF-SAU-EXECUCAO-017"
+      ],
+      "criterios": [
+        "RF-SAU-EXECUCAO-017:C01",
+        "RF-SAU-EXECUCAO-017:C04"
+      ],
+      "descricao": "Treino já salvo, aberto pelo assistente (RF-SAU-EXECUCAO-017)",
+      "plataformas": [
+        "web",
+        "and",
+        "ios"
+      ],
+      "web": {
+        "rota": "workouts/session/summary?state=jaSalvo",
+        "tamanhos": [
+          "compact",
+          "medium",
+          "expanded",
+          "large"
+        ]
+      },
+      "como_chegar": "Saúde → ResumoTreino, estado \"jaSalvo\" do protótipo: Treino já salvo, aberto pelo assistente (RF-SAU-EXECUCAO-017)"
+    },
+    {
+      "id": "resumo-treino-ja-salvo-marcado",
+      "tela": "ResumoTreino",
+      "estado": "jaSalvoMarcado",
+      "rfs": [
+        "RF-SAU-EXECUCAO-017"
+      ],
+      "criterios": [
+        "RF-SAU-EXECUCAO-017:C02"
+      ],
+      "descricao": "Treino já salvo: levar as mudanças para o treino (RF-SAU-EXECUCAO-017)",
+      "plataformas": [
+        "web",
+        "and",
+        "ios"
+      ],
+      "web": {
+        "rota": "workouts/session/summary?state=jaSalvoMarcado",
+        "tamanhos": [
+          "compact"
+        ]
+      },
+      "como_chegar": "Saúde → ResumoTreino, estado \"jaSalvoMarcado\" do protótipo: Treino já salvo: levar as mudanças para o treino (RF-SAU-EXECUCAO-017)"
+    },
+    {
+      "id": "resumo-treino-ja-salvo-atualizado",
+      "tela": "ResumoTreino",
+      "estado": "jaSalvoAtualizado",
+      "rfs": [
+        "RF-SAU-EXECUCAO-017"
+      ],
+      "criterios": [
+        "RF-SAU-EXECUCAO-017:C02"
+      ],
+      "descricao": "Treino já salvo: treino atualizado (RF-SAU-EXECUCAO-017)",
+      "plataformas": [
+        "web",
+        "and",
+        "ios"
+      ],
+      "web": {
+        "rota": "workouts/session/summary?state=jaSalvoAtualizado",
+        "tamanhos": [
+          "compact"
+        ]
+      },
+      "como_chegar": "Saúde → ResumoTreino, estado \"jaSalvoAtualizado\" do protótipo: Treino já salvo: treino atualizado (RF-SAU-EXECUCAO-017)"
+    },
+    {
+      "id": "resumo-treino-ja-salvo-livre",
+      "tela": "ResumoTreino",
+      "estado": "jaSalvoLivre",
+      "rfs": [
+        "RF-SAU-EXECUCAO-017"
+      ],
+      "criterios": [
+        "RF-SAU-EXECUCAO-017:C07"
+      ],
+      "descricao": "Treino livre já salvo: salvar como treino novo (RF-SAU-EXECUCAO-017)",
+      "plataformas": [
+        "web",
+        "and",
+        "ios"
+      ],
+      "web": {
+        "rota": "workouts/session/summary?state=jaSalvoLivre",
+        "tamanhos": [
+          "compact"
+        ]
+      },
+      "como_chegar": "Saúde → ResumoTreino, estado \"jaSalvoLivre\" do protótipo: Treino livre já salvo: salvar como treino novo (RF-SAU-EXECUCAO-017)"
     },
     {
       "id": "objetivos-lista",

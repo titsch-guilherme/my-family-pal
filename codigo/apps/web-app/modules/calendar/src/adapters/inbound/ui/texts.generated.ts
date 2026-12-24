@@ -8,6 +8,7 @@ export const PT_BR = {
     close: 'Fechar',
     back: 'Voltar',
     retry: 'Tentar de novo',
+    name: 'Nome',
     network: 'Não foi possível concluir. Verifique a conexão e tente de novo.',
     loading: 'Carregando…',
     youSuffix: '(você)',
@@ -22,6 +23,9 @@ export const PT_BR = {
     moreActions: 'Mais ações',
     gotIt: 'Entendi',
   },
+  nav: {
+    workoutsSection: 'Treinos',
+  },
   data: {
     refresh: 'Atualizar',
     refreshing: 'Atualizando',
@@ -32,6 +36,11 @@ export const PT_BR = {
     offlineAction: 'Sem conexão. Tente quando estiver online',
   },
   nutrition: {
+    breakfast: 'Café da manhã',
+    lunch: 'Almoço',
+    afternoonSnack: 'Lanche da tarde',
+    dinner: 'Jantar',
+    lateSnack: 'Lanche da noite',
     you: 'Você',
     tomorrow: 'Amanhã',
   },
@@ -43,6 +52,14 @@ export const PT_BR = {
   },
   menu: {
     day: 'Dia',
+    rangeSameMonth: (start: string, end: string, month: string) => `${start} a ${end} de ${month}`,
+    rangeTwoMonths: (start: string, startMonth: string, end: string, endMonth: string) => `${start} de ${startMonth} a ${end} de ${endMonth}`,
+  },
+  session: {
+    yesterdayAt: (time: string) => `ontem às ${time}`,
+  },
+  goals: {
+    unit: 'Unidade',
   },
   datePicker: {
     choose: 'Escolher data',
@@ -63,6 +80,9 @@ export const PT_BR = {
     noteNoFuture: 'Datas futuras não podem ser escolhidas.',
     noteFutureOnly: 'Só datas depois de hoje podem ser escolhidas.',
     dayToday: (day: string) => `${day}, hoje`,
+  },
+  ops: {
+    when: 'Quando',
   },
   planner: {
     wholeFamily: 'Família toda',
@@ -120,6 +140,10 @@ export const PT_BR = {
     onlyThisToday: 'Só este, de hoje',
     participants: 'Participantes',
   },
+  taskForm: {
+    weekdayRequired: 'Escolha pelo menos um dia da semana.',
+    charCount: (count: number, max: number) => `${count} de ${max}`,
+  },
   calendar: {
     title: 'Calendário',
     mode: 'Modo',
@@ -158,9 +182,11 @@ export const PT_BR = {
     chores: 'Tarefas domésticas',
     choresHint: 'As que têm data',
     meals: 'Refeições',
-    mealsHint: 'Do plano de cada um',
+    mealsHint: 'Do cardápio',
+    workoutsHint: 'Do plano de cada um',
     show: 'Mostrar calendário',
     mealsFailed: 'As refeições não carregaram. Os eventos estão completos.',
+    workoutsFailed: 'Os treinos não carregaram. Os eventos estão completos.',
     choresFailed: 'As tarefas não carregaram. Os eventos estão completos.',
     search: 'Buscar evento',
     searchHint: 'Título, local ou notas',
@@ -189,7 +215,9 @@ export const PT_BR = {
     who: 'Quem participa',
     whoHint: 'Sem ninguém escolhido, o evento é da família toda.',
     reminder: 'Lembrete',
+    noReminder: 'Sem lembrete',
     place: 'Local',
+    startTimeRequired: 'Escolha a hora de início.',
     titleExample: 'Ex.: Consulta do dentista',
     placeExample: 'Ex.: Escola',
     atStart: 'Na hora',
@@ -287,6 +315,17 @@ export const PT_BR = {
     googleOf: (name: string) => `Google de ${name}`,
     linkOf: (name: string) => `Link de ${name}`,
     limit: 'A família já tem 20 agendas ligadas. Desligue uma para ligar outra.',
+    todayAt: (time: string) => `às ${time}`,
+    dayAt: (day: string, time: string) => `${day} às ${time}`,
+    loading: 'Carregando as agendas conectadas',
+    connecting: 'Conectando a conta',
+    nameRequired: 'Dê um nome para a agenda.',
+    linkTooLarge: 'Esta agenda é grande demais para o app.',
+    linkUnreachable: 'Este link não respondeu. Confira o endereço e tente de novo.',
+    accountLimit: 'A família já tem 5 contas conectadas. Desconecte uma para conectar outra.',
+    wrongAccount: 'Esta é outra conta do Google. Escolha a mesma conta para reconectar.',
+    expired: 'A autorização venceu. Comece a conexão de novo.',
+    gone: 'Esta agenda não está mais conectada.',
   },
   reminders: {
     title: 'Lembretes',
@@ -321,6 +360,7 @@ export const EN_US: Texts = {
     close: 'Close',
     back: 'Back',
     retry: 'Try again',
+    name: 'Name',
     network: "Couldn't finish. Check your connection and try again.",
     loading: 'Loading…',
     youSuffix: '(you)',
@@ -335,6 +375,9 @@ export const EN_US: Texts = {
     moreActions: 'More actions',
     gotIt: 'Got it',
   },
+  nav: {
+    workoutsSection: 'Workouts',
+  },
   data: {
     refresh: 'Refresh',
     refreshing: 'Refreshing',
@@ -345,6 +388,11 @@ export const EN_US: Texts = {
     offlineAction: "Offline. Try again when you're online",
   },
   nutrition: {
+    breakfast: 'Breakfast',
+    lunch: 'Lunch',
+    afternoonSnack: 'Afternoon snack',
+    dinner: 'Dinner',
+    lateSnack: 'Late-night snack',
     you: 'You',
     tomorrow: 'Tomorrow',
   },
@@ -356,6 +404,14 @@ export const EN_US: Texts = {
   },
   menu: {
     day: 'Day',
+    rangeSameMonth: (start: string, end: string, month: string) => `${month} ${start} to ${end}`,
+    rangeTwoMonths: (start: string, startMonth: string, end: string, endMonth: string) => `${startMonth} ${start} to ${endMonth} ${end}`,
+  },
+  session: {
+    yesterdayAt: (time: string) => `yesterday at ${time}`,
+  },
+  goals: {
+    unit: 'Unit',
   },
   datePicker: {
     choose: 'Choose date',
@@ -376,6 +432,9 @@ export const EN_US: Texts = {
     noteNoFuture: "Future dates can't be chosen.",
     noteFutureOnly: 'Only dates after today can be chosen.',
     dayToday: (day: string) => `${day}, today`,
+  },
+  ops: {
+    when: 'When',
   },
   planner: {
     wholeFamily: 'Whole family',
@@ -433,6 +492,10 @@ export const EN_US: Texts = {
     onlyThisToday: 'Only this one, today',
     participants: 'Participants',
   },
+  taskForm: {
+    weekdayRequired: 'Choose at least one weekday.',
+    charCount: (count: number, max: number) => `${count} of ${max}`,
+  },
   calendar: {
     title: 'Calendar',
     mode: 'View',
@@ -471,9 +534,11 @@ export const EN_US: Texts = {
     chores: 'Chores',
     choresHint: 'The ones with a date',
     meals: 'Meals',
-    mealsHint: "From each person's plan",
+    mealsHint: 'From the menu',
+    workoutsHint: "From each person's plan",
     show: 'Show calendar',
     mealsFailed: "Meals didn't load. The events are complete.",
+    workoutsFailed: "Workouts didn't load. The events are complete.",
     choresFailed: "Chores didn't load. The events are complete.",
     search: 'Search events',
     searchHint: 'Title, place or notes',
@@ -502,7 +567,9 @@ export const EN_US: Texts = {
     who: 'Who takes part',
     whoHint: 'With no one chosen, the event is for the whole family.',
     reminder: 'Reminder',
+    noReminder: 'No reminder',
     place: 'Place',
+    startTimeRequired: 'Choose the start time.',
     titleExample: 'E.g. Dentist appointment',
     placeExample: 'E.g. School',
     atStart: 'At the start',
@@ -600,6 +667,17 @@ export const EN_US: Texts = {
     googleOf: (name: string) => `${name}'s Google`,
     linkOf: (name: string) => `${name}'s link`,
     limit: 'The family already has 20 calendars on. Turn one off to turn on another.',
+    todayAt: (time: string) => `at ${time}`,
+    dayAt: (day: string, time: string) => `${day} at ${time}`,
+    loading: 'Loading the connected calendars',
+    connecting: 'Connecting the account',
+    nameRequired: 'Enter a name for the calendar.',
+    linkTooLarge: 'This calendar is too large for the app.',
+    linkUnreachable: "This link didn't respond. Check the address and try again.",
+    accountLimit: 'The family already has 5 connected accounts. Disconnect one to connect another.',
+    wrongAccount: 'This is a different Google account. Choose the same account to reconnect.',
+    expired: 'The authorization expired. Start the connection again.',
+    gone: "This calendar isn't connected anymore.",
   },
   reminders: {
     title: 'Reminders',

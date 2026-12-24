@@ -23,7 +23,7 @@ interface WeeklyMenu {
   readonly menu: {
     readonly weekStart: string;
     readonly status: 'draft' | 'approved';
-    readonly meals: ReadonlyArray<{ readonly date: string; readonly meal: Meal; readonly recipeName?: string }>;
+    readonly meals: ReadonlyArray<{ readonly date: string; readonly meal: Meal; readonly recipeName?: string; readonly servings: ReadonlyArray<{ readonly memberId: string }> }>;
   } | null;
 }
 
@@ -91,11 +91,16 @@ export const weekMenu: BuildView<WeeklyMenu> = ({ result: { menu }, params }, { 
     title: `${capitalized(formattedDay(date, locale, { weekday: 'short' }).replace('.', ''), locale)} ${Number(date.slice(8))}`,
     detail: clipped(joined(...new Set(meals.map(({ recipeName }) => recipeName))), MAX_DETAIL),
   }));
+  const people = new Set(named.flatMap(({ servings }) => servings.map(({ memberId }) => memberId))).size;
   const card: ViewCard = {
     type: 'view_card',
     kind: 'week_menu',
     title: rangeOf(menu.weekStart, locale),
-    subtitle: joined(new Intl.ListFormat(locale, { type: 'conjunction' }).format(planned), menu.status === 'draft' ? textOf('menu.statusDraft', locale) : undefined),
+    subtitle: joined(
+      new Intl.ListFormat(locale, { type: 'conjunction' }).format(planned),
+      people > 0 ? textOf(people === 1 ? 'assistant.view.peopleOne' : 'assistant.view.people', locale, { count: String(people) }) : undefined,
+      menu.status === 'draft' ? textOf('menu.statusDraft', locale) : undefined,
+    ),
     rows,
     link: { destination: 'nutrition.menu' },
   };

@@ -30,6 +30,7 @@ import {
   sessionVolume,
   type PersonalRecord,
 } from '../domain/views.ts';
+import { workoutChanges, type NameOf, type WorkoutChanges } from '../domain/workout-changes.ts';
 import type { Clock, ReadModelRepository, WriteModelSource } from '../ports/read-model.ts';
 import { decodePageToken, encodePageToken } from './page-token.ts';
 import { assertCaughtUp, type ReadScope } from './read-your-writes.ts';
@@ -98,6 +99,20 @@ const sessionExerciseView = (e: SessionExercise) => ({
   ...(e.note ? { note: e.note } : {}),
   ...(e.skipped ? { skipped: true } : {}),
 });
+
+/**
+ * What the summary of a saved session can still take to the workout (RN-SAU-EXECUCAO-018). Nothing when the workout
+ * changed after the session, so that an older session never undoes a newer edit, nor when it was already taken.
+ */
+const takeable = (session: Session, workout: Workout | undefined, nameOf: NameOf): { workoutChanges?: WorkoutChanges; canSaveAsWorkout?: true } => {
+  if (session.mode !== 'guided') return {};
+  if (session.workoutId === null) return session.savedAsWorkoutId ? {} : { canSaveAsWorkout: true };
+  if (session.takenToWorkoutAt) return {};
+  // As instants: the app may send the end of the session with an offset.
+  if (!workout || Date.parse(workout.updatedAt) > Date.parse(session.finishedAt ?? session.performedAt)) return {};
+  const changes = workoutChanges(session, workout, nameOf);
+  return changes ? { workoutChanges: changes } : {};
+};
 
 const recordView = (r: PersonalRecord, locale: Locale, customs: ReadonlyArray<CustomExercise>, sessions: ReadonlyArray<Session>) => {
   const snapshot = sessions.find((s) => s.id === r.sessionId)?.exercises.find((e) => e.exerciseId === r.exerciseId)?.exerciseName;
@@ -182,7 +197,7 @@ const handlersOf = (deps: QueryDeps) => {
     getExercise: async ({ actor, locale }: Caller, q: { familyId: string; exerciseId: string; locale?: Locale }) => {
       await membership(deps, actor, q.familyId);
       const lang = q.locale ?? locale;
-      const custom = await read.get(q.familyId, 'EXERCISE', q.exerciseId);
+      const [custom, saved] = await Promise.all([read.get(q.familyId, 'EXERCISE', q.exerciseId), read.get(q.familyId, 'VIDEO', q.exerciseId)]);
       const e = fromBase(q.exerciseId, lang) ?? (custom ? fromCustom(custom) : undefined);
       if (!e) throw new NotFoundError('Exercício não encontrado.', 'exercise-not-found');
       return {
@@ -197,6 +212,7 @@ const handlersOf = (deps: QueryDeps) => {
         illustration: e.illustration,
         status: e.status,
         createdBy: e.createdBy,
+        video: saved?.video ?? null,
       };
     },
 
@@ -463,6 +479,7 @@ const handlersOf = (deps: QueryDeps) => {
       await reader(deps, actor, q.familyId, session.memberId);
       const sessions = await completed(q.familyId, session.memberId);
       const customs = await read.list(q.familyId, 'EXERCISE', null);
+      const workout = session.workoutId === null ? undefined : await read.get(q.familyId, 'WORKOUT', session.workoutId);
       const worked = session.exercises.filter((e) => e.sets.some((s) => s.completedAt !== undefined));
       const primary = [...new Set(worked.flatMap((e) => e.primaryMuscles))];
       const secondary = [...new Set(worked.flatMap((e) => e.secondaryMuscles))].filter((m) => !primary.includes(m));
@@ -479,6 +496,7 @@ const handlersOf = (deps: QueryDeps) => {
         records: recordEvents(sessions).filter((r) => r.sessionId === session.id).map((r) => recordView(r, locale, customs, sessions)),
         exercises: session.exercises.map(sessionExerciseView),
         ...(session.note ? { note: session.note } : {}),
+        ...takeable(session, workout, (id, snapshot) => exerciseName(id, locale, customs, snapshot)),
       };
     },
 

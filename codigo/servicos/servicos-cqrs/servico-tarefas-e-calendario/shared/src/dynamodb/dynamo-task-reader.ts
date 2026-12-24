@@ -1,6 +1,6 @@
 import { BatchGetCommand, GetCommand, QueryCommand } from '@aws-sdk/lib-dynamodb';
 import { dayRange, familyPk, mainSk } from '../layout.ts';
-import type { AnyDoc, DocKind, DocMap, FamilyDirectory, TaskMark, TaskSeries } from '../model.ts';
+import type { AnyDoc, DocKind, DocMap, FamilyDirectory, TaskMark, TaskSeries, TaskTemplate } from '../model.ts';
 import type { TaskReader } from '../window.ts';
 import type { DocumentClientLike } from './document-client.ts';
 
@@ -57,6 +57,10 @@ export class DynamoTaskReader implements TaskReader {
 
   marks(familyId: string, keys: ReadonlyArray<string>): Promise<TaskMark[]> {
     return this.#batch<TaskMark>(familyId, keys.map((key) => mainSk('MARK', key)));
+  }
+
+  async templates(familyId: string): Promise<TaskTemplate[]> {
+    return (await this.#query<TaskTemplate>(familyId, 'begins_with(SK, :from)', { ':from': 'TEMPLATE#' })).filter((t) => !t.deleted);
   }
 
   async #query<D>(familyId: string, condition: string, values: Item): Promise<D[]> {
