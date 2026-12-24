@@ -92,22 +92,22 @@ const lineOf = (row: Row, number: Read): Record<string, unknown> => {
 
 const readCsv = (text: string): ParsedFile => {
   const { rows, delimiter } = parseCsv(text);
-  const [header, ...records] = rows;
+  const [header, ...records] = rows.map((cells, i) => ({ line: i + 1, cells })).filter(({ cells }) => cells.some((cell) => cell !== ''));
   if (!header || records.length === 0) return refused('unreadable-file');
-  const columns = header.map((cell) => cell.trim());
+  const columns = header.cells.map((cell) => cell.trim());
   const unknown = columns.find((column, i) => !MODEL_COLUMNS.includes(column) || columns.indexOf(column) !== i);
   if (unknown !== undefined) return refused('unknown-column', unknown.slice(0, 60) || null);
   const opColumn = columns.indexOf('op');
-  const creates = records.some((record) => record[opColumn]?.trim() === 'create');
+  const creates = records.some(({ cells }) => cells[opColumn]?.trim() === 'create');
   const needed = ['op', ...(columns.includes('baseFoodId') ? [] : ['barcode']), ...(creates ? NEEDED_TO_CREATE : [])];
   const missing = needed.find((column) => !columns.includes(column));
   if (missing !== undefined) return refused('missing-column', missing);
   if (records.length > MAX_LINES) return refused('too-many-lines');
   const number = numberReader(delimiter === ';');
   return {
-    lines: records.map((record, i) => {
+    lines: records.map(({ line, cells: record }) => {
       const cells = record.map((cell, column) => [columns[column] ?? '', plainText(cell)] as const);
-      return { line: i + 2, content: lineOf(new Map(cells.filter(([column, cell]) => column !== '' && cell !== '')), number) };
+      return { line, content: lineOf(new Map(cells.filter(([column, cell]) => column !== '' && cell !== '')), number) };
     }),
   };
 };
