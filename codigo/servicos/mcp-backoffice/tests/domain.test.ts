@@ -8,11 +8,15 @@ import { toolNamed } from './helpers.ts';
 
 const operationOf = (name: string): Operation => toolNamed(name).operations[''] as Operation;
 const refusal = (status: number, code?: string, detail?: string, retryAfterSeconds?: number) =>
-  failureOf({ status, body: { code, detail }, retryAfterSeconds }, operationOf('block_user'), true);
+  failureOf({ status, body: { code, detail }, retryAfterSeconds }, operationOf('block_user'), 'https://panel.test/approve/c1');
 
 const operator = { id: 'bia', clientId: 'c', roles: ['support'] as const, accessToken: 't' };
 const callWith = (body: unknown, name: string, args: Record<string, unknown>) =>
-  createCallTool({ send: () => Promise.resolve({ status: 200, body, retryAfterSeconds: undefined }) }, new CallBudget(20))({
+  createCallTool({
+    api: { send: () => Promise.resolve({ status: 200, body, retryAfterSeconds: undefined }) },
+    budget: new CallBudget(20),
+    approvalUrl: (id) => id,
+  })({
     tool: toolNamed(name),
     args,
     operator,
@@ -30,7 +34,7 @@ describe('rules of the tools', () => {
 
   it('[RF-BKO-MCP-004] C02 calls every bad confirmation `confirmation_invalid`, and only in a tool of two steps', () => {
     for (const code of ['confirmation_mismatch', 'confirmation_required', 'idempotency-key-reuse']) expect(refusal(409, code)).toMatchObject({ code: 'confirmation_invalid', nextStep: 'fix' });
-    const upload = failureOf({ status: 409, body: { code: 'idempotency-key-reuse' }, retryAfterSeconds: undefined }, operationOf('create_catalog_batch_upload'), false);
+    const upload = failureOf({ status: 409, body: { code: 'idempotency-key-reuse' }, retryAfterSeconds: undefined }, operationOf('create_catalog_batch_upload'));
     expect(upload).toMatchObject({ code: 'idempotency-key-reuse' });
   });
 
@@ -42,7 +46,7 @@ describe('rules of the tools', () => {
     expect(refusal(422, 'last-admin', 'Promova outro adulto')).toMatchObject({ code: 'last-admin', message: 'Promova outro adulto', nextStep: 'ask-operator' });
     expect(refusal(400, 'validation-failed')).toMatchObject({ nextStep: 'fix' });
     expect(refusal(409, 'projection-behind', 'x', 1)).toMatchObject({ nextStep: 'wait', details: { retryAfterSeconds: 1 } });
-    expect(refusal(401, 'reauth_required')).toMatchObject({ code: 'reauth_required', nextStep: 'sign-in' });
+    expect(refusal(401, 'reauth_required')).toMatchObject({ code: 'reauth_required', nextStep: 'ask-operator', details: { approvalUrl: 'https://panel.test/approve/c1' } });
     expect(refusal(401, 'unauthenticated')).toBeInstanceOf(SignInRequired);
     expect(refusal(400)).toBeInstanceOf(ToolFailure);
   });

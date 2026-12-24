@@ -11,6 +11,7 @@ import agent_AdminGetAssistantUsage_v1 from '@mfp/contracts/agent/admin/queries/
 import agent_AdminGetAssistantUsageSettings_v1 from '@mfp/contracts/agent/admin/queries/AdminGetAssistantUsageSettings.v1.json' with { type: 'json' };
 import agent_AdminListAssistantControls_v1 from '@mfp/contracts/agent/admin/queries/AdminListAssistantControls.v1.json' with { type: 'json' };
 import agent_AdminListAssistantSettingChanges_v1 from '@mfp/contracts/agent/admin/queries/AdminListAssistantSettingChanges.v1.json' with { type: 'json' };
+import backoffice_AdminApproveActionRequest_v1 from '@mfp/contracts/backoffice/admin/commands/AdminApproveActionRequest.v1.json' with { type: 'json' };
 import backoffice_AdminChangeOperatorRoles_v1 from '@mfp/contracts/backoffice/admin/commands/AdminChangeOperatorRoles.v1.json' with { type: 'json' };
 import backoffice_AdminDeactivateOperator_v1 from '@mfp/contracts/backoffice/admin/commands/AdminDeactivateOperator.v1.json' with { type: 'json' };
 import backoffice_AdminExportAuditLog_v1 from '@mfp/contracts/backoffice/admin/commands/AdminExportAuditLog.v1.json' with { type: 'json' };
@@ -18,6 +19,7 @@ import backoffice_AdminInviteOperator_v1 from '@mfp/contracts/backoffice/admin/c
 import backoffice_AdminResetOperatorFactors_v1 from '@mfp/contracts/backoffice/admin/commands/AdminResetOperatorFactors.v1.json' with { type: 'json' };
 import backoffice_AdminRevokeConnectedClient_v1 from '@mfp/contracts/backoffice/admin/commands/AdminRevokeConnectedClient.v1.json' with { type: 'json' };
 import backoffice_AdminSignOutEverywhere_v1 from '@mfp/contracts/backoffice/admin/commands/AdminSignOutEverywhere.v1.json' with { type: 'json' };
+import backoffice_AdminGetActionRequest_v1 from '@mfp/contracts/backoffice/admin/queries/AdminGetActionRequest.v1.json' with { type: 'json' };
 import backoffice_AdminGetMyOperator_v1 from '@mfp/contracts/backoffice/admin/queries/AdminGetMyOperator.v1.json' with { type: 'json' };
 import backoffice_AdminListConnectedClients_v1 from '@mfp/contracts/backoffice/admin/queries/AdminListConnectedClients.v1.json' with { type: 'json' };
 import backoffice_AdminListOperators_v1 from '@mfp/contracts/backoffice/admin/queries/AdminListOperators.v1.json' with { type: 'json' };
@@ -101,6 +103,7 @@ export const CONTRACTS: readonly unknown[] = [
   agent_AdminGetAssistantUsageSettings_v1,
   agent_AdminListAssistantControls_v1,
   agent_AdminListAssistantSettingChanges_v1,
+  backoffice_AdminApproveActionRequest_v1,
   backoffice_AdminChangeOperatorRoles_v1,
   backoffice_AdminDeactivateOperator_v1,
   backoffice_AdminExportAuditLog_v1,
@@ -108,6 +111,7 @@ export const CONTRACTS: readonly unknown[] = [
   backoffice_AdminResetOperatorFactors_v1,
   backoffice_AdminRevokeConnectedClient_v1,
   backoffice_AdminSignOutEverywhere_v1,
+  backoffice_AdminGetActionRequest_v1,
   backoffice_AdminGetMyOperator_v1,
   backoffice_AdminListConnectedClients_v1,
   backoffice_AdminListOperators_v1,

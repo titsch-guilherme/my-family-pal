@@ -7,3 +7,9 @@
 .admin-access__actions { display: flex; flex-direction: column; gap: var(--mfp-space-4); }
 .admin-access__actions--form { margin-top: var(--mfp-space-4); }
 .admin-access .mfp-button__icon { display: grid; place-items: center; }
+.admin-access__facts { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 6px var(--mfp-space-4); margin: var(--mfp-space-3) 0 0; font: 400 14px/1.45 var(--mfp-font-sans); }
+.admin-access__facts dt { color: var(--mfp-text-secondary); }
+.admin-access__facts dd { margin: 0; overflow-wrap: anywhere; }
+.admin-access__note { margin-top: var(--mfp-space-4); }
+.admin-access__until { margin: var(--mfp-space-3) 0 0; }
+.admin-access__choice { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: var(--mfp-space-2); margin-top: var(--mfp-space-4); }

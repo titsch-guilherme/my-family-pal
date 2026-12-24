@@ -341,7 +341,7 @@
         "web"
       ],
       "web": {
-        "rota": "sign-in?state=aprovarAcao",
+        "rota": "approve/req_4830",
         "tamanhos": [
           "expanded",
           "large"
@@ -363,10 +363,15 @@
         "web"
       ],
       "web": {
-        "rota": "sign-in?state=acaoAprovada",
+        "rota": "approve/req_4830",
         "tamanhos": [
           "expanded",
           "large"
+        ],
+        "passos": [
+          {
+            "clicar": "Aprovar com passkey"
+          }
         ]
       }
     },
@@ -385,10 +390,15 @@
         "web"
       ],
       "web": {
-        "rota": "sign-in?state=acaoRecusada",
+        "rota": "approve/req_4830",
         "tamanhos": [
           "expanded",
           "large"
+        ],
+        "passos": [
+          {
+            "clicar": "Recusar"
+          }
         ]
       }
     },
@@ -407,7 +417,7 @@
         "web"
       ],
       "web": {
-        "rota": "sign-in?state=pedidoInvalido",
+        "rota": "approve/req_0000",
         "tamanhos": [
           "expanded",
           "large"

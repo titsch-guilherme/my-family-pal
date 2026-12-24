@@ -42,8 +42,8 @@ export const dev: EnvConfig = {
     logouts: [`${backoffice}/`, 'http://localhost:3200/'],
     mcpClients: {
       // The port is fixed: `claude mcp add --callback-port 8765` (runbook of the component).
-      'claude-code': ['http://localhost:8765/callback'],
-      'claude-ai': ['https://claude.ai/api/mcp/auth_callback'],
+      'claude-code': { name: 'Claude Code', callbacks: ['http://localhost:8765/callback'] },
+      'claude-ai': { name: 'Claude', callbacks: ['https://claude.ai/api/mcp/auth_callback'] },
     },
     firstAdminEmail: process.env.MFP_BACKOFFICE_ADMIN_EMAIL_DEV ?? '',
   },
