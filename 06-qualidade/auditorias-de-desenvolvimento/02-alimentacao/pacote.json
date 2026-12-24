@@ -5,7 +5,7 @@
   "itens": {
     "TELA:AdicionarAlimento": "4ce5f7249a118321",
     "TELA:Alimentos": "70ae8866c55df257",
-    "TELA:Cardapio": "8facc8686c78b1fd",
+    "TELA:Cardapio": "0a71c8c467140b54",
     "TELA:Diario": "04b9e991ec94c159",
     "TELA:MetaNutricional": "439d4fec58239aa7",
     "TELA:Receitas": "41cb05fc534336ca",
@@ -355,7 +355,7 @@
     "TEXTO:targets.whoSees": "7852dc10e9c31ce3",
     "TEXTO:targets.whoSeesBody": "37e036ccdfcb84ee",
     "DADOS": "c33cbe47f1fcfb11",
-    "ROTEIRO": "70019f6ff779a242",
+    "ROTEIRO": "55cf84e12e6484a0",
     "TEXTO:common.back": "dd8e123c1abbe8e1",
     "TEXTO:common.cancel": "7caab2e9843c91ec",
     "TEXTO:common.close": "cbaa13b245368cbc",
@@ -4114,6 +4114,33 @@
       "sha": "4a41a27ba",
       "de": "e30f8748bd3dfabe",
       "para": "82118875911b9cc5"
+    },
+    {
+      "item": "TELA:Cardapio",
+      "classe": "decisao",
+      "ref": "DEC-1186",
+      "em": "2026-12-24T01:42:12",
+      "sha": "40f392db9",
+      "de": "8facc8686c78b1fd",
+      "para": "0a71c8c467140b54"
+    },
+    {
+      "item": "ROTEIRO",
+      "classe": "decisao",
+      "ref": "DEC-1186",
+      "em": "2026-12-24T01:42:13",
+      "sha": "40f392db9",
+      "de": "70019f6ff779a242",
+      "para": "c3dba1f03c7aaab6"
+    },
+    {
+      "item": "ROTEIRO",
+      "classe": "decisao",
+      "ref": "DEC-1186",
+      "em": "2026-12-24T01:43:33",
+      "sha": "40f392db9",
+      "de": "c3dba1f03c7aaab6",
+      "para": "55cf84e12e6484a0"
     }
   ]
 }

@@ -32019,6 +32019,94 @@
       "origem": "playwright"
     },
     {
+      "arquivo": "web-cardapio-dois-avisos-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Cardapio",
+      "estado": "doisAvisos",
+      "rfs": [
+        "RF-ALI-CARDAPIO-009"
+      ],
+      "criterios": [
+        "RF-ALI-CARDAPIO-009:C04",
+        "RF-ALI-CARDAPIO-009:C05"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Pilha com dois avisos, depois de fechar um: \"Mais 1 aviso\"",
+      "roteiro": "cardapio-dois-avisos",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 4453)",
+      "sha": "40f392db9",
+      "capturado_em": "2026-12-24T01:42:44",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-cardapio-dois-avisos-expanded.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Cardapio",
+      "estado": "doisAvisos",
+      "rfs": [
+        "RF-ALI-CARDAPIO-009"
+      ],
+      "criterios": [
+        "RF-ALI-CARDAPIO-009:C04",
+        "RF-ALI-CARDAPIO-009:C05"
+      ],
+      "tamanho": "expanded",
+      "tema": "claro",
+      "descricao": "Pilha com dois avisos, depois de fechar um: \"Mais 1 aviso\"",
+      "roteiro": "cardapio-dois-avisos",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 4453)",
+      "sha": "40f392db9",
+      "capturado_em": "2026-12-24T01:43:11",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-cardapio-dois-avisos-large.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Cardapio",
+      "estado": "doisAvisos",
+      "rfs": [
+        "RF-ALI-CARDAPIO-009"
+      ],
+      "criterios": [
+        "RF-ALI-CARDAPIO-009:C04",
+        "RF-ALI-CARDAPIO-009:C05"
+      ],
+      "tamanho": "large",
+      "tema": "claro",
+      "descricao": "Pilha com dois avisos, depois de fechar um: \"Mais 1 aviso\"",
+      "roteiro": "cardapio-dois-avisos",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 4453)",
+      "sha": "40f392db9",
+      "capturado_em": "2026-12-24T01:43:25",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-cardapio-dois-avisos-medium.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Cardapio",
+      "estado": "doisAvisos",
+      "rfs": [
+        "RF-ALI-CARDAPIO-009"
+      ],
+      "criterios": [
+        "RF-ALI-CARDAPIO-009:C04",
+        "RF-ALI-CARDAPIO-009:C05"
+      ],
+      "tamanho": "medium",
+      "tema": "claro",
+      "descricao": "Pilha com dois avisos, depois de fechar um: \"Mais 1 aviso\"",
+      "roteiro": "cardapio-dois-avisos",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 4453)",
+      "sha": "40f392db9",
+      "capturado_em": "2026-12-24T01:42:58",
+      "origem": "playwright"
+    },
+    {
       "arquivo": "web-cardapio-duplicar-refeicao-compact.png",
       "tipo": "imagem",
       "plataforma": "web",
@@ -39167,5 +39255,5 @@
       "origem": "playwright"
     }
   ],
-  "atualizado": "2026-12-24T01:38:10"
+  "atualizado": "2026-12-24T01:43:25"
 }
