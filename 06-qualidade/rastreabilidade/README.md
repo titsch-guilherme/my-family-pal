@@ -411,6 +411,7 @@ Contratos: `servico-saude` ainda **não tem catálogo** (candidatos no `README.m
 | RF-SAU-TREINO-016 | Copiar treino ou plano para outro membro da família | and, ios, web, sau, agente | CMD-CopyWorkout, EVT-WorkoutCopied, EVT-WorkoutCreated | RNF-PRIV-003, RNF-AGENTE-SEG-009 | ADR-0017 | R1 TreinosPlano |
 | RF-SAU-TREINO-017 | Tirar um treino do plano de treino | and, ios, web, sau, agente | CMD-RemoveWorkoutFromPlan, EVT-WorkoutPlanSet | RNF-CQRS-SEG-001 | ADR-0018 | R1 TreinosPlano `tirarDoPlano` |
 | RF-SAU-TREINO-018 | Planos de treino da família: arquivar, escolher e excluir | and, ios, web, sau, agente | QRY-ListWorkoutPlans, CMD-ArchiveWorkoutPlan, CMD-ChooseWorkoutPlan, CMD-DeleteWorkoutPlan, EVT-WorkoutPlanArchived, EVT-WorkoutPlanDeleted, EVT-WorkoutCopied | RNF-CQRS-SEG-001, RNF-PRIV-003 | ADR-0018 | R1 TreinosPlano `planos`, `arquivarPlano`, `semPlano`, `escolherPlano`, `escolherPlanoOutro`, `excluirPlano` |
+| RF-SAU-TREINO-019 | Padrões de série do membro | and, ios, web, sau, agente | CMD-SetTrainingDefaults, QRY-GetTrainingDefaults, EVT-TrainingDefaultsSet | RNF-CQRS-SEG-001, RNF-PRIV-003 | — | R1 Preferencias `treinos`, `treinosErro`; Dependente `padroesTreino` |
 
 #### Exercícios (`exercicios`)
 
@@ -439,6 +440,7 @@ Contratos: `servico-saude` ainda **não tem catálogo** (candidatos no `README.m
 | RF-SAU-EXECUCAO-010 | Sessão guiada de um dependente | and, ios, web, sau, agente | CMD-FinishWorkoutSession, CMD-StartWorkoutSession | RNF-PRIV-003, RNF-AGENTE-SEG-009 | ADR-0015, ADR-0017 | R1 ExecucaoTreino |
 | RF-SAU-EXECUCAO-011 | Pausar e retomar o treino | and, ios, web, sau | CMD-FinishWorkoutSession, CMD-UpdateWorkoutSessionDraft, QRY-GetActiveWorkoutSession | RNF-DISP-007 | ADR-0018, ADR-0038 | R1 ExecucaoTreino |
 | RF-SAU-EXECUCAO-012 | Indicação de aumentar, manter ou diminuir a carga | and, ios, web | QRY-GetExerciseHistory | RNF-CQRS-DESEMP-001 | ADR-0018 | R1 ExecucaoTreino |
+| RF-SAU-EXECUCAO-016 | Marcar a série por tempo com cronômetro ou contagem regressiva | and, ios, web, sau, agente | CMD-LogWorkoutSet, CMD-UpdateWorkoutSessionDraft, QRY-GetExercise | RNF-USAB-010, RNF-DISP-007 | ADR-0038, ADR-0039 | R1 ExecucaoTreino |
 
 #### Progresso (`progresso`)
 

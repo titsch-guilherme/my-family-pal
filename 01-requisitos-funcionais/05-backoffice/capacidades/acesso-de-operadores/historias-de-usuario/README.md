@@ -275,7 +275,7 @@ Cenário: Sem autoatendimento
 
 **Como** teste automatizado, **quero** criar um operador antes de abrir o painel e apagá-lo no fim, **para** provar o login e a gestão da equipe no ambiente real, sem usar a conta de ninguém.
 
-- Origem: decisão do responsável (2026-12-24, `DEC-1204`), no modelo de `RF-IDF-TESTE-001` e `-004`. Regras: `RN-BKO-ACESSO-010`, `-011`.
+- Origem: decisão do responsável (2026-12-24, `DEC-1205`), no modelo de `RF-IDF-TESTE-001` e `-004`. Regras: `RN-BKO-ACESSO-010`, `-011`.
 - Tela: nenhuma (só API).
 
 ```gherkin

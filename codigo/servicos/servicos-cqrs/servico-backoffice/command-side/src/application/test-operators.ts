@@ -1,4 +1,4 @@
-// Test operators of the E2E journeys (RF-BKO-ACESSO-009, DEC-1204). Only wired where the infrastructure turns them on.
+// Test operators of the E2E journeys (RF-BKO-ACESSO-009, DEC-1205). Only wired where the infrastructure turns them on.
 import { DomainError, ValidationError } from '@mfp/service-kit/errors';
 import { TEST_OPERATOR_PREFIX, isTestOperator, type OperatorRole } from '../domain/operator.ts';
 import type { Clock, IdGenerator, TestOperatorDirectory } from '../ports/backoffice.ts';

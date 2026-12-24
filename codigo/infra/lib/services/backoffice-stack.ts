@@ -90,7 +90,7 @@ export class BackofficeStack extends Stack {
       OPERATOR_CLIENTS: this.toJsonString({ [props.webClient.userPoolClientId]: 'web' }),
       ...pseudonym.variables,
     });
-    // E2E test operators (DEC-1204): never in prod (`validate` refuses the configuration; this is the second lock). Same
+    // E2E test operators (DEC-1205): never in prod (`validate` refuses the configuration; this is the second lock). Same
     // key as the test accounts of the app, by name: the function reads the value at the cold start.
     const testOperators = config.auth.testAccounts && config.name !== 'prod';
     const testKeyName = testAccountKeySecretName(config.name);

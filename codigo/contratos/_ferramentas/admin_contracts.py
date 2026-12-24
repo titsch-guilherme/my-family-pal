@@ -623,7 +623,7 @@ MATRIX_OVERRIDE = {
     "RF-BKO-MCP-002": ALL_EX,
     "RF-BKO-MCP-004": "todos os commands com confirmação em duas etapas (ex.: `CMD-AdminBlockUser`, `CMD-AdminRemoveMember`)",
     "RF-BKO-MCP-008": ALL_EX,
-    # Not operations of the management API: public contracts of the service, behind the test key (DEC-1204).
+    # Not operations of the management API: public contracts of the service, behind the test key (DEC-1205).
     "RF-BKO-ACESSO-009": "`CMD-CreateTestOperator`, `CMD-DeleteTestOperator`",
     "RF-BKO-AUDIT-001": ALL_EX + "; `QRY-AdminSearchAuditLog`",
     "RF-BKO-AUDIT-003": "`QRY-AdminSearchAuditLog`, `CMD-AdminExportAuditLog`",
