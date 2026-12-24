@@ -5,10 +5,10 @@
   "itens": {
     "TELA:AvaliacaoCorporal": "4d0d00242650475b",
     "TELA:BibliotecaExercicios": "58de67c3d1be6f39",
-    "TELA:ExecucaoTreino": "a1e13e34431c4b73",
+    "TELA:ExecucaoTreino": "594fdb50193ddbe4",
     "TELA:Objetivos": "e4afdde17756968e",
     "TELA:Progresso": "35fa431d143251b0",
-    "TELA:ResumoTreino": "d601fcf1ad1d79ac",
+    "TELA:ResumoTreino": "d51c2d68b8474ca1",
     "TELA:TreinosPlano": "17e3ff6063a73260",
     "TEXTO:assessment.beforeCalc": "355ea6bb2368b418",
     "TEXTO:assessment.birthDate": "a7f195dd92244e1f",
@@ -73,7 +73,7 @@
     "TEXTO:common.loading": "87cdea50552fc986",
     "TEXTO:common.mainAction": "1a786801f1110792",
     "TEXTO:common.moreActions": "7a9cf56dc09b0eb4",
-    "TEXTO:common.name": "f8bf4d6fda52696c",
+    "TEXTO:common.name": "eb23c6b48867fa6a",
     "TEXTO:common.nameInvalid": "9b3b96825d457ab2",
     "TEXTO:common.notNow": "045759acae76469c",
     "TEXTO:common.optional": "5758c7f9889f0c1b",
@@ -247,7 +247,7 @@
     "TEXTO:goals.typeMeasurementHelp": "40bd49a2ad676e11",
     "TEXTO:goals.typePerformance": "88c88c6337507619",
     "TEXTO:goals.typePerformanceHelp": "c0367a86bc963b77",
-    "TEXTO:goals.unit": "76f89c68d7ca8d5f",
+    "TEXTO:goals.unit": "90fbc7bb1fc7b40e",
     "TEXTO:goals.viewAllMeasures": "9421306cdf573dce",
     "TEXTO:health.addSet": "421d9b59ef2a21be",
     "TEXTO:health.colReps": "1c02de70018ff946",
@@ -292,7 +292,7 @@
     "TEXTO:nav.health": "4bf8073fd36df152",
     "TEXTO:nav.measurements": "b9f24a53515f3c94",
     "TEXTO:nav.workouts": "9872ffc9979cd87e",
-    "TEXTO:nav.workoutsSection": "dc5a73ddc86ea3e4",
+    "TEXTO:nav.workoutsSection": "7f2a62053a79a10c",
     "TEXTO:navigation.healthSections": "fde658e2fadaea90",
     "TEXTO:progress.assessmentBody": "46b5525de7555c15",
     "TEXTO:progress.assessmentBodyFirst": "8e1ea28148b9fa91",
@@ -418,7 +418,7 @@
     "TEXTO:session.restSoundOff": "dc77ce0eff217cf3",
     "TEXTO:session.restSoundOn": "6ce33690537c6c21",
     "TEXTO:session.restTimer": "08c73a5cd62299e6",
-    "TEXTO:session.resume": "9fe602b742ef6081",
+    "TEXTO:session.resume": "bd543ed12fae1333",
     "TEXTO:session.resumeBody": "148b30b394c1180c",
     "TEXTO:session.resumeTitle": "ce03a3a3d8aa9fa8",
     "TEXTO:session.resumeWorkout": "e0b68f5f9553392d",
@@ -454,7 +454,7 @@
     "TEXTO:session.useSuggestion": "b8470de7f2769194",
     "TEXTO:session.viewFullHistory": "1c7f112e14615b0e",
     "TEXTO:session.viewHistory": "b9e0a0a845439876",
-    "TEXTO:session.yesterdayAt": "8bde2d4ad52e1a4d",
+    "TEXTO:session.yesterdayAt": "27bdab9561ddc79e",
     "TEXTO:summary.backToWorkout": "089287950778c0d6",
     "TEXTO:summary.beforeSave": "fea2e7638ff6a8c0",
     "TEXTO:summary.col1rm": "c3c88b89ea4fa3e0",
@@ -2329,6 +2329,24 @@
       "sha": "ca2268df4",
       "de": "",
       "para": "b5e27828969c7838"
+    },
+    {
+      "item": "TELA:ExecucaoTreino",
+      "classe": "decisao",
+      "ref": "DEC-1020",
+      "em": "2026-12-23T21:37:28",
+      "sha": "149da3e80",
+      "de": "1f3f9a955f99efe2",
+      "para": "92b6a50ed36a8d09"
+    },
+    {
+      "item": "TELA:ResumoTreino",
+      "classe": "decisao",
+      "ref": "DEC-1020",
+      "em": "2026-12-23T21:37:35",
+      "sha": "149da3e80",
+      "de": "5777270d5e74a682",
+      "para": "671a3264c88fb814"
     },
     {
       "item": "ROTEIRO",
@@ -5472,6 +5490,51 @@
       "para": "42970bba1d37ab64"
     },
     {
+      "item": "TEXTO:common.name",
+      "classe": "mecanica",
+      "ref": "DIV-1249",
+      "em": "2026-12-24T17:51:43",
+      "sha": "226194108",
+      "de": "f8bf4d6fda52696c",
+      "para": "eb23c6b48867fa6a"
+    },
+    {
+      "item": "TEXTO:goals.unit",
+      "classe": "mecanica",
+      "ref": "DIV-1249",
+      "em": "2026-12-24T17:51:46",
+      "sha": "226194108",
+      "de": "76f89c68d7ca8d5f",
+      "para": "90fbc7bb1fc7b40e"
+    },
+    {
+      "item": "TEXTO:nav.workoutsSection",
+      "classe": "mecanica",
+      "ref": "DIV-1249",
+      "em": "2026-12-24T17:51:48",
+      "sha": "226194108",
+      "de": "dc5a73ddc86ea3e4",
+      "para": "7f2a62053a79a10c"
+    },
+    {
+      "item": "TEXTO:session.resume",
+      "classe": "mecanica",
+      "ref": "DIV-1249",
+      "em": "2026-12-24T17:51:50",
+      "sha": "226194108",
+      "de": "9fe602b742ef6081",
+      "para": "bd543ed12fae1333"
+    },
+    {
+      "item": "TEXTO:session.yesterdayAt",
+      "classe": "mecanica",
+      "ref": "DIV-1249",
+      "em": "2026-12-24T17:51:52",
+      "sha": "226194108",
+      "de": "8bde2d4ad52e1a4d",
+      "para": "27bdab9561ddc79e"
+    },
+    {
       "item": "ROTEIRO",
       "classe": "mecanica",
       "ref": "DIV-1580",
@@ -5481,6 +5544,15 @@
       "para": "9dd24cf950434eb7"
     },
     {
+      "item": "TELA:ExecucaoTreino",
+      "classe": "decisao",
+      "ref": "DEC-1020",
+      "em": "2026-12-24T19:57:02",
+      "sha": "d1324f1fb",
+      "de": "a1e13e34431c4b73",
+      "para": "594fdb50193ddbe4"
+    },
+    {
       "item": "ROTEIRO",
       "classe": "mecanica",
       "ref": "DIV-537",
@@ -5488,6 +5560,15 @@
       "sha": "06d79cb101",
       "de": "9dd24cf950434eb7",
       "para": "bca6c436f9d9cbfa"
+    },
+    {
+      "item": "TELA:ResumoTreino",
+      "classe": "decisao",
+      "ref": "DEC-1020",
+      "em": "2026-12-24T20:40:59",
+      "sha": "daaafe80b",
+      "de": "d601fcf1ad1d79ac",
+      "para": "d51c2d68b8474ca1"
     }
   ]
 }

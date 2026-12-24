@@ -1,14 +1,14 @@
 ---
 id: ESP-RF-IA-CONVERSA-008-api-agente
-status: a atualizar   # a fazer | em implementação | implementada | a atualizar | obsoleta
+status: em implementação   # a fazer | em implementação | implementada | a atualizar | obsoleta
 prontidao: pronta   # gerado
 responsavel: Implementar o módulo do assistente
 rf: RF-IA-CONVERSA-008
 componente: api-agente
 deriva_de: [01-requisitos-funcionais/04-assistente-ia/capacidades/conversacao/historias-de-usuario, 10-revisoes-de-requisitos/04-assistente-ia]
 afeta: [api-agente]
-base: 546718683dc55a75
-atualizado: 2026-12-24
+base: 8a7811f99adc9c56
+atualizado: 2026-12-23
 ---
 
 # RF-IA-CONVERSA-008 · api-agente — Falha ao executar
@@ -53,7 +53,7 @@ Nenhuma ferramenta do assistente cita este RF.
 
 | Regra | Texto |
 |---|---|
-| `RN-IA-CONVERSA-009` | O assistente só afirma sucesso quando a ferramenta confirma sucesso. Em falha, o sistema mostra a mensagem de erro do catálogo e o que foi e o que não foi concluído; "Tentar de novo" repete só o que falhou. Se a tentativa não fez nada, a nova toma o lugar dela na conversa; se fez algo, a anterior fica com os cartões, e o novo pedido entra embaixo. A repetição automática de uma chamada usa a mesma chave de idempotência; uma tentativa nova usa outra. |
+| `RN-IA-CONVERSA-009` | O assistente só afirma sucesso quando a ferramenta confirma sucesso. Em falha, o sistema mostra a mensagem de erro do catálogo e o que foi e o que não foi concluído; "Tentar de novo" repete só o que falhou, com a mesma chave de idempotência. |
 
 Fonte: [regras de negócio da capacidade](../../../../01-requisitos-funcionais/04-assistente-ia/capacidades/conversacao/regras-de-negocio/README.md).
 
@@ -75,7 +75,7 @@ Fonte: [regras de negócio da capacidade](../../../../01-requisitos-funcionais/0
 - **Níveis:** unidade da ferramenta (permissão, confirmação, mapeamento para o contrato) e avaliação do assistente (conjunto em `06-qualidade/avaliacao-do-assistente`). Onde roda: CI ci-api-agente · dev (avaliação) ([estratégia de testes](../../../../06-qualidade/estrategia-de-testes/README.md)).
 - **Camadas:** a coluna Camada vem da tabela **Casos de teste** do RF, aprovada na revisão. Cada caso precisa de um teste nessa camada (no registro, a coluna `Nível` começa pelo nome da camada), e a auditoria de desenvolvimento confere.
 - **Verificar antes do PR:** `pnpm --filter <pacote da api-agente> run "/^(typecheck|test|lint)$/"` (a criar com o código) ([comandos de verificação](../../../../07-devops/README.md#comandos-de-verificação-o-mesmo-que-o-ci-roda)).
-- **Registro de validação:** [RF-IA-CONVERSA-008.md](../../../../06-qualidade/validacoes/04-assistente-ia/conversacao/RF-IA-CONVERSA-008.md). Se não existir, o primeiro PR de código do RF cria com todos os componentes: `python3 -I 06-qualidade/validacoes/_ferramentas/validacao.py novo RF-IA-CONVERSA-008 --componentes agente,and,ios,web`. Cada componente preenche as próprias linhas (`Componente` = `agente`), acrescenta a execução e, no fim, `revalidar` (`/validar-requisito`).
+- **Registro de validação:** [RF-IA-CONVERSA-008.md](../../../../06-qualidade/validacoes/04-assistente-ia/conversacao/RF-IA-CONVERSA-008.md). Se não existir, o primeiro PR de código do RF cria com todos os componentes: `python3 -I 06-qualidade/validacoes/_ferramentas/validacao.py novo RF-IA-CONVERSA-008 --componentes agente,and,ios,web`. Cada componente preenche as próprias linhas (`Componente` = `agente`), acrescenta a execução e, no fim, `revalidar` e `indice 04-assistente-ia --matriz` (`/validar-requisito`).
 - **Definition of Done:** [template de PR do componente](../../../../.github/PULL_REQUEST_TEMPLATE/api-agente.md); marque esta spec como `implementada` com `especificacao.py status`.
 
 ## 8. Base desta spec
@@ -88,7 +88,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Cenário | `Erro do serviço` | `3d38af123f14ffce` |
 | Cenário | `O assistente não afirma o que não aconteceu` | `e9e488ccb82f01d1` |
 | Cenário | `Pedido com várias ações e falha parcial` | `dbee64b0ea7be87d` |
-| RN | `RN-IA-CONVERSA-009` | `e2b8b1339163c0b7` |
+| RN | `RN-IA-CONVERSA-009` | `f4541b50702a6770` |
 | Contrato | `codigo/contratos/agent/commands/SendMessage.v1.json` | `e8af92d60ec628d3` |
 | Contrato | `codigo/contratos/agent/queries/GetConversation.v1.json` | `6081e6d66b13e00f` |
 <!-- gerado:fim -->
@@ -108,4 +108,3 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-13 | base alterada | Contrato `codigo/contratos/agent/commands/SendMessage.v1.json` (93f190a9→2a13c608); Contrato `codigo/contratos/agent/queries/GetConversation.v1.json` (6b54d36f→70963a04); RF `RF-IA-CONVERSA-008` (c08e697f→ea3e6f2c) |
 | 2026-12-14 | base alterada | Contrato `codigo/contratos/agent/commands/SendMessage.v1.json` (2a13c608→e8af92d6); Contrato `codigo/contratos/agent/queries/GetConversation.v1.json` (70963a04→6081e6d6) |
 | 2026-12-23 | status a fazer → em implementação | Implementar o módulo do assistente |
-| 2026-12-24 | base alterada; status em implementação → a atualizar | RN `RN-IA-CONVERSA-009` (f4541b50→e2b8b133) |

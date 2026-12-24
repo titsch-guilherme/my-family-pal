@@ -144,6 +144,22 @@ export const TEXTS = {
       "Convidar alguém"
     ]
   },
+  "assistant.view.people": {
+    "en-US": [
+      "{count} people"
+    ],
+    "pt-BR": [
+      "{count} pessoas"
+    ]
+  },
+  "assistant.view.peopleOne": {
+    "en-US": [
+      "1 person"
+    ],
+    "pt-BR": [
+      "1 pessoa"
+    ]
+  },
   "assistant.workout.confirm.discard": {
     "en-US": [
       "Discard this workout?"
