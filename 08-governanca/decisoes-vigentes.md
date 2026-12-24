@@ -12,7 +12,7 @@ atualizado: 2026-12-24
 O texto completo de cada DEC está no [registro](atas-e-decisoes/decisoes-de-implementacao.md); as que deixaram de valer, no [arquivo](atas-e-decisoes/arquivo/decisoes-arquivadas.md).
 Decisões adiadas (ainda sem decisão) ficam em [`09-memoria-multi-sessao/decisoes-adiadas.md`](../09-memoria-multi-sessao/decisoes-adiadas.md) e perguntas em [`backlog/perguntas-em-aberto.md`](backlog/perguntas-em-aberto.md).
 
-## Decisões de implementação perenes (277)
+## Decisões de implementação perenes (278)
 
 | ID | Decisão | Onde vale |
 |---|---|---|
@@ -283,6 +283,7 @@ Decisões adiadas (ainda sem decisão) ficam em [`09-memoria-multi-sessao/deciso
 | DEC-1000 | O administrador vê no máximo 4 sugestões iniciais no assistente, como os outros papéis. Vale a `RN-IA-CONVERSA-007`. O protótipo, que mostrava 5, perde "Registrar meu peso" para o… | `RN-IA-CONVERSA-007`; tela `Assistente` e dados de exemplo do 04; `api-agente`; DIV-500 |
 | DEC-1001 | O modelo do assistente só roda dentro dos Estados Unidos: Virgínia, Ohio e Oregon. | PQ-053; ADR-0002, ADR-0024; `RNF-PRIV-009`; `api-agente` (`MODEL_ID`) |
 | DEC-1003 | Em Conversas, no celular, a barra de navegação some; do tablet em diante ela continua. | `RN-APP-NAV-006`; `Assistente`, `ConexaoMcp`, `HistoricoConversas` e dados de exemplo do 04; `consistencia.aceitos` na… |
+| DEC-1004 | As chamadas ao modelo do assistente podem ser atendidas em Ohio e Oregon em todas as contas da AWS, produção incluída. | DEC-1001; ADR-0001, ADR-0002; `region-allowlist` em `codigo/infra/lib/org/policies.ts` |
 | DEC-1010 | Na auditoria de desenvolvimento, o `web-admin-app` é a plataforma `web`. Os casos `admin` da coluna E2E contam como `web`, como os `land`. RF que só tem interface no backoffice… | `auditoria_dev.py`, `cobertura_e2e.py` |
 | DEC-1011 | Cenário do backoffice cita o rótulo da tela aprovada. | histórias de `acoes-de-familia`, `visao-do-usuario-e-da-familia` e `uso-do-assistente`; DIV-515 |
 | DEC-1013 | As funções próprias do backoffice ficam no `servico-backoffice`, um pacote com duas Lambdas. | `codigo/servicos/servicos-cqrs/servico-backoffice`; ADR-0069 item 2; DIV-516 |
@@ -294,7 +295,7 @@ Decisões adiadas (ainda sem decisão) ficam em [`09-memoria-multi-sessao/deciso
 | DEC-1241 | Rotina não acumula e não tem cobrança. | `RN-TAR-ROTINA-004`, `-005`; `RF-TAR-ROTINA-002`; ADR-0087 |
 | DEC-1242 | Tarefa doméstica (chore) fica pendente até ser terminada ou até um novo ciclo começar | `RN-TAR-CHORE-005`, `-008`, `-009`; `RF-TAR-CHORE-002`, `-003`; ADR-0087 |
 
-## Decisões de implementação temporárias abertas (68)
+## Decisões de implementação temporárias abertas (67)
 
 Saem para o arquivo quando o gatilho é atingido (`decisoes.py arquivar`).
 
@@ -360,7 +361,6 @@ Saem para o arquivo quando o gatilho é atingido (`decisoes.py arquivar`).
 | DEC-746 | o PR do Diário primeiro no web entrar na main | Guia do cardápio no web: exceção do portão para o Cardápio vazio no web largo. |
 | DEC-747 | o código da r19 no web entrar na main | Detalhe de alimento do catálogo base no web largo: exceção renovada para o protótipo da r19. |
 | DEC-748 | a meta sugerida no Android e no iPhone | Meta sugerida adiada só nos apps. |
-| DEC-750 | a suíte E2E do 02 passar contra dev depois do deploy do PR 421 | PR 421 (DIV-186 no web): exceção do portão só para a suíte E2E do 02. |
 | DEC-812 | o PR da biblioteca da r31 | Adiamento do C07 do RF-SAU-EXERCICIO-001 (filtros recolhidos) no iPhone e no web até o PR da biblioteca da r31. |
 | DEC-931 | as jornadas 12 do 03 e 01 do 00 passarem contra dev depois do deploy do PR 392 | O PR 392 entra com o portão bloqueado só pela suíte E2E do 03 no web. |
 | DEC-932 | a jornada 12 do 03 passar contra dev depois do deploy do PR 396 | O PR 396 entra com o portão bloqueado só pela jornada 12 do 03 no web. |
