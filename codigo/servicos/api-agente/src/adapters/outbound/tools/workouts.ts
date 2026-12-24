@@ -34,7 +34,7 @@ interface Plan {
   readonly positions: ReadonlyArray<{ readonly weekday?: string; readonly workoutId: string | null; readonly workoutName?: string }>;
 }
 
-const countOf = (count: number, one: TextKey, many: TextKey, locale: Locale): string => textOf(count === 1 ? one : many, locale, { count: String(count) });
+export const countOf = (count: number, one: TextKey, many: TextKey, locale: Locale): string => textOf(count === 1 ? one : many, locale, { count: String(count) });
 
 const workoutsOf = (count: number, locale: Locale): string => countOf(count, 'workouts.countWorkoutsOne', 'workouts.countWorkouts', locale);
 
@@ -75,8 +75,7 @@ const workoutIdsOf = async (read: Read, memberId: string, nextToken?: string): P
 };
 
 /** It leaves the workouts of everyone. One that has nothing else is solved first, which the service would only say after the touch. */
-export const deleteCustomExercise = card(async (read, { exerciseId }, { member }) => {
-  if (member.role === 'dependent') return { state: 'refused', status: 403 };
+export const deleteCustomExercise = card(async (read, { exerciseId }) => {
   const exercise = await familyExercise(read, exerciseId);
   if (isRefusal(exercise)) return exercise;
   const { items } = await read<{ items: readonly Member[] }>('family', 'ListFamilyMembers');
@@ -89,19 +88,19 @@ export const deleteCustomExercise = card(async (read, { exerciseId }, { member }
   return { title: 'exercises.deleteTitle', params: { name: exercise.name }, details: [['effect', { text: effect, params: { count: String(using.length) } }]], confirm: 'common.delete', irreversible: true };
 });
 
-const plansOf = (read: Read, memberId: unknown) => read<{ readonly active: Plan | null; readonly saved: readonly Plan[] }>('health', 'ListWorkoutPlans', { memberId: String(memberId) });
+export const plansOf = (read: Read, memberId: unknown) => read<{ readonly active: Plan | null; readonly saved: readonly Plan[] }>('health', 'ListWorkoutPlans', { memberId: String(memberId) });
 
 const NO_PLAN = invalid('It is not the active workout plan of this person.');
 
-const summaryOf = ({ model, days, workouts, rests }: Plan, locale: Locale): string =>
+export const summaryOf = ({ model, days, workouts, rests }: Pick<Plan, 'model' | 'days' | 'workouts' | 'rests'>, locale: Locale): string =>
   model === 'weekly'
     ? joined(textOf('workouts.planByWeekday', locale), workoutsOf(workouts, locale))
     : textOf('workouts.cycleSummary', locale, { days: String(days), workouts: workoutsOf(workouts, locale), rests: countOf(rests, 'workouts.countRestsOne', 'workouts.countRests', locale) });
 
-const WEEKDAYS = ['mon', 'tue', 'wed', 'thu', 'fri', 'sat', 'sun'];
+export const WEEKDAYS = ['mon', 'tue', 'wed', 'thu', 'fri', 'sat', 'sun'];
 
 /** 2024-01-01 was a Monday. */
-const weekdayLabel = (weekday: unknown, locale: Locale): string =>
+export const weekdayLabel = (weekday: unknown, locale: Locale): string =>
   new Intl.DateTimeFormat(locale, { weekday: 'long', timeZone: 'UTC' }).format(new Date(Date.UTC(2024, 0, 1 + WEEKDAYS.indexOf(String(weekday)))));
 
 export const removeWorkoutFromPlan = card(async (read, { planId, memberId, position, weekday }, context) => {

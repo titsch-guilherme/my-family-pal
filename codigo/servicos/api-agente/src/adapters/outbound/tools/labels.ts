@@ -11,6 +11,14 @@ export type Params = Readonly<Record<string, string>>;
 /** Limit of the contract for the value of a line. */
 export const MAX_VALUE = 200;
 
+/** What does not fit ends in an ellipsis, between two items when it can: nobody should think that the line is all there is. */
+export const fitted = (text: string, max = MAX_VALUE): string => {
+  if (text.length <= max) return text;
+  const kept = text.slice(0, max - 2);
+  const end = Math.max(kept.lastIndexOf(' · '), kept.lastIndexOf(', '));
+  return `${kept.slice(0, end > max / 2 ? end : kept.length).trimEnd()}…`;
+};
+
 export const textOf = (key: TextKey, locale: Locale, params: Params = {}, item = 0): string => {
   const lines: readonly string[] = TEXTS[key][locale];
   return (lines[item] ?? '').replace(/\{(\w+)\}/g, (whole, name: string) => params[name] ?? whole).slice(0, MAX_VALUE);
