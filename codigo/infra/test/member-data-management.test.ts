@@ -1,5 +1,6 @@
-// What a member has in each module, for the operators (RF-BKO-VISAO-004, ADR-0061). In the health service it is one more function,
-// that only reads the projections; in nutrition the management functions answer it (nutrition-management.test.ts). Needs the service bundles, as the environment synth does.
+// What a member has in each module, for the operators (RF-BKO-VISAO-004, ADR-0061): one more function in the nutrition and in
+// the health service, that only reads the projections. Needs the service bundles, as the environment synth does.
+// The queries of the nutrition service also read the shared catalog, so nutrition-management.test.ts covers their access.
 import { App, type Stack } from 'aws-cdk-lib';
 import { Template } from 'aws-cdk-lib/assertions';
 import { describe, expect, it } from 'vitest';
