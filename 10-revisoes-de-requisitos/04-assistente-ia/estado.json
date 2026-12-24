@@ -278,6 +278,20 @@
           "hash": "db936a4ecb43c0e9",
           "hash_anterior": "5945e523a1126c7f",
           "feedback": "correção mecânica (DEC-054: correção mecânica; o módulo 09 foi aprovado na r01 (DEC-1373)); DIV-1371"
+        },
+        {
+          "rodada": "2026-12-23-r13",
+          "data": "2026-12-24",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-1220: textos e exemplo da lista de compras que a r22 já aprovou",
+          "divergencias": [
+            "DIV-1221"
+          ],
+          "hash": "c0afb21a8c1e5354",
+          "hash_anterior": "db936a4ecb43c0e9",
+          "feedback": "correção mecânica (DEC-1220: textos e exemplo da lista de compras que a r22 já aprovou); DIV-1221"
         }
       ],
       "decisao": "aprovado",
@@ -285,7 +299,7 @@
       "data": "2026-12-23",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "db936a4ecb43c0e9"
+      "hash": "c0afb21a8c1e5354"
     },
     "PQ:IA-P-07": {
       "tipo": "PQ",

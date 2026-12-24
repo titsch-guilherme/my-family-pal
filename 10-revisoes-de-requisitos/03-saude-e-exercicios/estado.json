@@ -3811,7 +3811,7 @@
       "data": "2026-12-24",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "a066e4f393581d70",
+      "hash": "609e8770195292d4",
       "historico": [
         {
           "rodada": "2026-12-12-r09",
@@ -4051,6 +4051,20 @@
           "hash": "bf7f46feceacfe6c",
           "hash_anterior": "7d48879203f5a0bc",
           "feedback": "correção mecânica (DEC-054: o merge junta textos já aprovados, os da r22 do 02 e os da main); DIV-1220"
+        },
+        {
+          "rodada": "2026-12-24-r35",
+          "data": "2026-12-24",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-1220: textos e exemplo da lista de compras que a r22 já aprovou",
+          "divergencias": [
+            "DIV-1221"
+          ],
+          "hash": "609e8770195292d4",
+          "hash_anterior": "a066e4f393581d70",
+          "feedback": "correção mecânica (DEC-1220: textos e exemplo da lista de compras que a r22 já aprovou); DIV-1221"
         }
       ]
     },
