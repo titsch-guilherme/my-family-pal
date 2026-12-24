@@ -592,10 +592,6 @@ extension EnvironmentValues {
 /// drawn over only while a message shows, and never the snackbar itself, so the offset it applies cannot feed back into
 /// what it measures. Nothing is measured at the app's root: that moved the fields away from the keyboard with large text
 /// and the phone turned (RF-APP-TELA-001 C05).
-private struct MfpSnackbarHost: Equatable {
-    var frame: CGRect = .zero
-    var safeBottom: CGFloat = 0
-}
 
 /// The placement math of the snackbar (DEC-751), apart from the views so it can be tested.
 enum MfpSnackbarPlacement {
@@ -618,14 +614,12 @@ private struct MfpSnackbarSlot: View {
     let message: MfpSnackbarMessage
     let center: MfpSnackbarCenter
     let docks: CGFloat
-    @State private var host = MfpSnackbarHost()
-    @State private var window: CGRect?
+    @State private var safeBottom: CGFloat = 0
+    @State private var place: MfpSnackbarPlace?
     var body: some View {
         Color.clear
-            .background { MfpWindowProbe { if window != $0 { window = $0 } } }
-            .onGeometryChange(for: MfpSnackbarHost.self) {
-                MfpSnackbarHost(frame: $0.frame(in: .global), safeBottom: $0.safeAreaInsets.bottom)
-            } action: { host = $0 }
+            .background { MfpWindowProbe { if place != $0 { place = $0 } } }
+            .onGeometryChange(for: CGFloat.self) { $0.safeAreaInsets.bottom } action: { safeBottom = $0 }
             .overlay(alignment: .bottom) {
                 MfpSnackbarView(message: message, center: center)
                     .padding(.bottom, docks)
@@ -633,30 +627,37 @@ private struct MfpSnackbarSlot: View {
             }
     }
     private var offset: CGSize {
-        guard let frame = window, host.frame != .zero else { return .zero }
-        return MfpSnackbarPlacement.offset(window: frame, host: host.frame, safeBottom: host.safeBottom, docks: docks, bottom: bottom)
+        guard let place else { return .zero }
+        return MfpSnackbarPlacement.offset(window: place.window, host: place.host, safeBottom: safeBottom, docks: docks, bottom: bottom)
     }
 }
 
-/// The bounds of the window the snackbar is in, which SwiftUI's global space is drawn against (DEC-751).
+/// The window the snackbar is in and the screen under it, in the window's space (DEC-751).
+struct MfpSnackbarPlace: Equatable { var window: CGRect; var host: CGRect }
+
+/// Reads `MfpSnackbarPlace` from UIKit, only while a snackbar shows.
 #if canImport(UIKit)
 private struct MfpWindowProbe: UIViewRepresentable {
-    let report: (CGRect) -> Void
+    let report: (MfpSnackbarPlace) -> Void
     func makeUIView(context: Context) -> Probe { let v = Probe(); v.isUserInteractionEnabled = false; v.report = report; return v }
     func updateUIView(_ view: Probe, context: Context) { view.report = report }
     final class Probe: UIView {
-        var report: ((CGRect) -> Void)?
+        var report: ((MfpSnackbarPlace) -> Void)?
         override func didMoveToWindow() { super.didMoveToWindow(); send() }
         override func layoutSubviews() { super.layoutSubviews(); send() }
         private func send() {
-            guard let bounds = window?.bounds else { return }
-            DispatchQueue.main.async { [report] in report?(bounds) }
+            // The window and this view, both in the window's own space, so they agree in any window, wherever it sits.
+            guard let window else { return }
+            let place = MfpSnackbarPlace(window: window.bounds, host: convert(bounds, to: window))
+            // Straight away, outside SwiftUI's update: the snackbar takes its place in the same pass (`place` only changes
+            // when the window or the screen does, so this cannot loop).
+            report?(place)
         }
     }
 }
 #else
 private struct MfpWindowProbe: View {
-    let report: (CGRect) -> Void
+    let report: (MfpSnackbarPlace) -> Void
     var body: some View { Color.clear }
 }
 #endif
@@ -696,3 +697,5 @@ extension View {
     }
     .background(MfpColor.bgApp)
 }
+
+
