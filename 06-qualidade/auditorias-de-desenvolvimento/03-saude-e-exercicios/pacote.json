@@ -613,7 +613,7 @@
     "TEXTO:workouts.workoutName": "ae1685ae452b973d",
     "TEXTO:workouts.workoutsAndRests": "d2c34271dfaa4062",
     "DADOS": "21671eafd0ce329e",
-    "ROTEIRO": "1f5c203990c6d785",
+    "ROTEIRO": "792e6727b0fd34ce",
     "TEXTO:session.skipRestShort": "c0bb4174c3c72202",
     "TEXTO:session.suggestKeepNewLoadWhy": "0e46e9a0ad3c11ec",
     "TEXTO:common.network": "05543d64392096a2",
@@ -4546,6 +4546,15 @@
       "sha": "b4d8d3d7e",
       "de": "660b999b001381ab",
       "para": "f242364e2c1098e8"
+    },
+    {
+      "item": "ROTEIRO",
+      "classe": "mecanica",
+      "ref": "DIV-1242",
+      "em": "2026-12-24T16:35:39",
+      "sha": "2eed81d2f",
+      "de": "1f5c203990c6d785",
+      "para": "792e6727b0fd34ce"
     }
   ]
 }
