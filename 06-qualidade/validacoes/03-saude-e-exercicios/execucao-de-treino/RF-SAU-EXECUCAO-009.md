@@ -30,8 +30,8 @@ Gerada pelo `validacao.py` (não edite à mão): o hash de cada artefato que est
 | Contrato | `codigo/contratos/health/queries/GetActiveWorkoutSession.v1.json` | `6f96ab9e4556e274` | E21 |
 | Contrato | `codigo/contratos/health/queries/GetExerciseHistory.v1.json` | `adb9ccccee6e38f6` | E21 |
 | Contrato | `codigo/contratos/health/commands/UpdateWorkoutSessionDraft.v1.json` | `fb45a0891d6180ac` | E21 |
-| Tela | `saude-e-exercicios/ExecucaoTreino` | `ab4aadcddc9dd541` | E22 |
-| Tela | `saude-e-exercicios/ResumoTreino` | `17ff394d07a8379a` | E20 |
+| Tela | `saude-e-exercicios/ExecucaoTreino` | `ba7ab227d7143ba1` | E21 |
+| Tela | `saude-e-exercicios/ResumoTreino` | `3cdc9d509be9fcc2` | E21 |
 | Componente | `ActionDock` | `d67f7589857e9fd0` | E21 |
 | Componente | `Banner` | `ccded58ba9b878c6` | E2 |
 | Componente | `Button` | `14619664fcc3d575` | E2 |
@@ -141,6 +141,9 @@ Uma linha por rodada, escrita pelo `validacao.py revalidar` (`V1` = validação 
 | V13 | 2026-12-24 | só web: Tela `saude-e-exercicios/ResumoTreino` caf2074f→17ff394d | C01, C02, C03 | — | E23 |
 | V14 | 2026-12-24 | só ios: Tela `saude-e-exercicios/ResumoTreino` falta em and, ios | — | C01: a tela só ganhou os estados do treino já salvo (RF-SAU-EXECUCAO-017), e os que este cenário usa não mudaram; C02: a tela só ganhou os estados do treino já salvo (RF-SAU-EXECUCAO-017), e os que este cenário usa não mudaram; C03: a tela só ganhou os estados do treino já salvo (RF-SAU-EXECUCAO-017), e os que este cenário usa não mudaram | E21 |
 | V15 | 2026-12-24 | só and: Tela `saude-e-exercicios/ResumoTreino` falta em and | — | C01: a tela só ganhou os estados do treino já salvo (RF-SAU-EXECUCAO-017), e os que este cenário usa não mudaram; C02: a tela só ganhou os estados do treino já salvo (RF-SAU-EXECUCAO-017), e os que este cenário usa não mudaram; C03: a tela só ganhou os estados do treino já salvo (RF-SAU-EXECUCAO-017), e os que este cenário usa não mudaram | E20 |
+| V16 | 2026-12-24 | só web: Tela `saude-e-exercicios/ExecucaoTreino` ab4aadcd→ba7ab227; Tela `saude-e-exercicios/ResumoTreino` 17ff394d→3cdc9d50 | — | C01: a tela só mudou em estados corrigidos para o que os apps já fazem (DEC-1020), sem mudança de código; C02: a tela só mudou em estados corrigidos para o que os apps já fazem (DEC-1020), sem mudança de código; C03: a tela só mudou em estados corrigidos para o que os apps já fazem (DEC-1020), sem mudança de código | E23 |
+| V17 | 2026-12-24 | só and: Tela `saude-e-exercicios/ExecucaoTreino` falta em and, ios; Tela `saude-e-exercicios/ResumoTreino` falta em and, ios | — | C01: a tela só mudou em estados corrigidos para o que os apps já fazem (DEC-1020), sem mudança de código; C02: a tela só mudou em estados corrigidos para o que os apps já fazem (DEC-1020), sem mudança de código; C03: a tela só mudou em estados corrigidos para o que os apps já fazem (DEC-1020), sem mudança de código | E20 |
+| V18 | 2026-12-24 | só ios: Tela `saude-e-exercicios/ExecucaoTreino` falta em ios; Tela `saude-e-exercicios/ResumoTreino` falta em ios | — | C01: a tela só mudou em estados corrigidos para o que os apps já fazem (DEC-1020), sem mudança de código; C02: a tela só mudou em estados corrigidos para o que os apps já fazem (DEC-1020), sem mudança de código; C03: a tela só mudou em estados corrigidos para o que os apps já fazem (DEC-1020), sem mudança de código | E21 |
 
 ## 5. Critérios retirados
 
