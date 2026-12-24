@@ -4261,6 +4261,62 @@
           "revisor": "Guilherme",
           "decisao": "aprovado",
           "classe": "mecanica",
+          "regra": "DEC-054: vale o protótipo aprovado do cartão do cardápio, que mostra \"4 pessoas\"",
+          "divergencias": [
+            "DIV-1542"
+          ],
+          "hash": "185b1076237bb3f6",
+          "hash_anterior": "1343c89c9bf038f9",
+          "feedback": "correção mecânica (DEC-054: vale o protótipo aprovado do cartão do cardápio, que mostra \"4 pessoas\"); DIV-1542"
+        },
+        {
+          "rodada": "2026-12-24-r40",
+          "data": "2026-12-24",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: vale o protótipo aprovado do cartão do cardápio, que mostra \"4 pessoas\"",
+          "divergencias": [
+            "DIV-1542"
+          ],
+          "hash": "185b1076237bb3f6",
+          "hash_anterior": "6cb3ed8ffaab8be1",
+          "feedback": "correção mecânica (DEC-054: vale o protótipo aprovado do cartão do cardápio, que mostra \"4 pessoas\"); DIV-1542"
+        },
+        {
+          "rodada": "2026-12-24-r40",
+          "data": "2026-12-24",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: vale o protótipo aprovado do cartão do cardápio, que mostra \"4 pessoas\"",
+          "divergencias": [
+            "DIV-1542"
+          ],
+          "hash": "1cd1c3baa99a5143",
+          "hash_anterior": "185b1076237bb3f6",
+          "feedback": "correção mecânica (DEC-054: vale o protótipo aprovado do cartão do cardápio, que mostra \"4 pessoas\"); DIV-1542"
+        },
+        {
+          "rodada": "2026-12-24-r40",
+          "data": "2026-12-24",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: vale o protótipo aprovado do cartão do cardápio, que mostra \"4 pessoas\"",
+          "divergencias": [
+            "DIV-1542"
+          ],
+          "hash": "751d7439cf26e064",
+          "hash_anterior": "0f1dee4feb9dce0e",
+          "feedback": "correção mecânica (DEC-054: vale o protótipo aprovado do cartão do cardápio, que mostra \"4 pessoas\"); DIV-1542"
+        },
+        {
+          "rodada": "2026-12-24-r40",
+          "data": "2026-12-24",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
           "regra": "DEC-054: soma de conteúdos já aprovados",
           "divergencias": [
             "DIV-1532"
@@ -4296,6 +4352,20 @@
           "hash": "0825407a38f091da",
           "hash_anterior": "0f1dee4feb9dce0e",
           "feedback": "correção mecânica (DEC-054: soma de conteúdos já aprovados); DIV-1532"
+        },
+        {
+          "rodada": "2026-12-24-r40",
+          "data": "2026-12-24",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: soma de conteúdos já aprovados",
+          "divergencias": [
+            "DIV-1532"
+          ],
+          "hash": "d8e0e309e5976eec",
+          "hash_anterior": "751d7439cf26e064",
+          "feedback": "correção mecânica (DEC-054: soma de conteúdos já aprovados); DIV-1532"
         }
       ],
       "decisao": "aprovado",
@@ -4303,7 +4373,7 @@
       "data": "2026-12-24",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "0825407a38f091da"
+      "hash": "d8e0e309e5976eec"
     },
     "CT:RF-BKO-MCPMEM-001": {
       "tipo": "CT",

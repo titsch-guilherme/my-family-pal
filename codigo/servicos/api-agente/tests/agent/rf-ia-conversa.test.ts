@@ -56,6 +56,19 @@ describe('RF-IA-CONVERSA-003 O assistente sabe quem é o usuário', () => {
   });
 });
 
+describe('RF-IA-CONVERSA-007 Pedido fora do que o app faz ou não permitido', () => {
+  it('[RF-IA-CONVERSA-007] C02 Sem permissão', async () => {
+    // The refusal tells the model to say so, and the tool is closed: it cannot look for another way.
+    const chat = await makeChat(new ScriptedModel(call('get_member_profile', { memberId: 'marina' }), call('get_member_profile', { memberId: 'lia' }), say('Você não tem permissão. Quem pode é quem administra a família.')), {
+      service: () => Response.json({ code: 'forbidden' }, { status: 403 }),
+    });
+    const { events } = await chat.send('mostra o perfil da marina');
+    expect(chat.calls).toHaveLength(1);
+    expect(JSON.stringify(chat.model.requests[1]?.messages.at(-1))).toMatch(/permission/i);
+    expect(events.at(-1)).toMatchObject({ state: 'complete' });
+  });
+});
+
 describe('RF-IA-CONVERSA-008 Falha ao executar', () => {
   it('[RF-IA-CONVERSA-008] C01 Erro do serviço', async () => {
     const chat = await makeChat(new ScriptedModel(call('list_family_members')), { service: () => Response.json({ detail: 'stack trace' }, { status: 500 }) });
