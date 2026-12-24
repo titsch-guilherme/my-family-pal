@@ -66,9 +66,6 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C02 Primeira vez no aparelho | ios | mockado (SwiftUI + ViewInspector + gateway em memória) | `codigo/apps/app-ios/Packages/Features/Recipes/Tests/MFPFeatureRecipesTests/RfAppDados001Tests.swift` | Local (swift test, macOS) | E14 | passou |
 | C02 Primeira vez no aparelho | web | mockado (React + gateway em memória) | `codigo/apps/web-app/modules/family/tests/rf-app-dados.test.tsx` | Local (Vitest) | E10 | passou |
 | C02 Primeira vez no aparelho | web | screenshot (Chromium) | `06-qualidade/auditorias-de-desenvolvimento/00-compartilhado/roteiro-de-captura.json` | Local (Chromium) | E10 | passou |
-| C02 Primeira vez no aparelho | web | mockado (React + gateway em memória) | `codigo/apps/web-app/modules/foods/tests/rf-app-dados-001.test.tsx` | Local (Vitest) | E10 | passou |
-| C02 Primeira vez no aparelho | web | mockado (React + gateway em memória) | `codigo/apps/web-app/modules/menu/tests/rf-app-dados-001.test.tsx` | Local (Vitest) | E10 | passou |
-| C02 Primeira vez no aparelho | web | mockado (React + gateway em memória) | `codigo/apps/web-app/modules/recipes/tests/rf-app-dados-001.test.tsx` | Local (Vitest) | E10 | passou |
 | C03 Primeira vez com movimento reduzido | and | mockado (Compose + gateway em memória) | `codigo/apps/app-android/feature/family/src/test/kotlin/com/myfamilypal/feature/family/DataAndConnectionTest.kt` | Local (JVM, Gradle) | E15 | passou |
 | C03 Primeira vez com movimento reduzido | ios | mockado (SwiftUI + ViewInspector + gateway em memória) | `codigo/apps/app-ios/Packages/Features/Family/Tests/MFPFeatureFamilyTests/RfAppDadosSkeletonAnd006Tests.swift` | Local (swift test, macOS) | E14 | passou |
 | C03 Primeira vez com movimento reduzido | ios | unidade | `codigo/apps/app-ios/Packages/Core/Tests/MFPDesignSystemTests/SkeletonTests.swift` | Local (swift test, macOS) | E14 | passou |
@@ -81,9 +78,6 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C04 Carga rápida não pisca | ios | unidade | `codigo/apps/app-ios/Packages/Core/Tests/MFPDesignSystemTests/SkeletonTests.swift` | Local (swift test, macOS) | E14 | passou |
 | C04 Carga rápida não pisca | web | unitário (Vitest) | `codigo/pacotes/ui-web/tests/skeleton.test.tsx` | Local (Vitest) | E10 | passou |
 | C04 Carga rápida não pisca | web | unitário (tela, Vitest) | `codigo/apps/web-app/modules/family/tests/rf-app-dados.test.tsx` | Local (Vitest) | E10 | passou |
-| C04 Carga rápida não pisca | web | unitário (tela, Vitest) | `codigo/apps/web-app/modules/foods/tests/rf-app-dados-001.test.tsx` | Local (Vitest) | E10 | passou |
-| C04 Carga rápida não pisca | web | unitário (tela, Vitest) | `codigo/apps/web-app/modules/menu/tests/rf-app-dados-001.test.tsx` | Local (Vitest) | E10 | passou |
-| C04 Carga rápida não pisca | web | unitário (tela, Vitest) | `codigo/apps/web-app/modules/recipes/tests/rf-app-dados-001.test.tsx` | Local (Vitest) | E10 | passou |
 | C05 Navegador | and | unidade | `codigo/apps/app-android/feature/family/src/test/kotlin/com/myfamilypal/feature/family/DataAndConnectionTest.kt` | Local (JVM, Gradle) | E15 | passou |
 | C05 Navegador | ios | unidade | `codigo/apps/app-ios/Packages/Features/Family/Tests/MFPFeatureFamilyTests/DataAndConnectionTests.swift` | Local (swift test, macOS) | E14 | passou |
 | C05 Navegador | web | unitário (Vitest) | `codigo/apps/web-app/modules/family/tests/rf-app-dados.test.tsx` | Local (Vitest) | E10 | passou |
