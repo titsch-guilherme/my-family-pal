@@ -1,6 +1,6 @@
 ---
 id: ESP-RF-SAU-EXECUCAO-015-app-android
-status: a fazer   # a fazer | em implementação | implementada | a atualizar | obsoleta
+status: implementada   # a fazer | em implementação | implementada | a atualizar | obsoleta
 prontidao: pronta   # gerado
 responsavel: 
 rf: RF-SAU-EXECUCAO-015
@@ -107,7 +107,7 @@ Implemente contra o **fake** do contrato (`adapters/outbound`) para não depende
 | Objetivos | `mfp-progress` | `saude` | `MfpProgressBar` | ✓ |
 | Objetivos | `mfp-progress-label` | — | `MfpProgressLabel` | falta |
 | Objetivos | `mfp-segmented` | — | `MfpSegmented` | ✓ |
-| Objetivos | `mfp-session-bar` | `paused`, `rest` | `MfpSessionBar` | falta |
+| Objetivos | `mfp-session-bar` | `paused`, `rest` | `MfpSessionBar` | ✓ |
 | Objetivos | `mfp-sheet` | `contained` | `MfpSheet` | ✓ |
 | Objetivos | `mfp-snackbar` | — | `MfpSnackbar` | ✓ |
 | Objetivos | `mfp-tab-bar` | — | `MfpTabBar` | ✓ |
@@ -138,6 +138,13 @@ Variante no código: parâmetro `variant`/`size` do composable (enum na ficha do
 - Objetivos: `.sx-result`: padding 20px · border-radius 20px
 - Objetivos: `.sx-result p`: margin 0
 - Objetivos: `.sx-result__value`: font 600 40px/1.1 "Fraunces", Georgia, "Times New Roman", serif
+
+**Capturas esperadas** (Roborazzi (compact, sem barras) e Maestro (aparelho de referência); arquivo `and-<id>-<tamanho>[-escuro].png`; roteiro em `06-qualidade/auditorias-de-desenvolvimento/03-saude-e-exercicios/roteiro-de-captura.json`):
+
+| Captura | Tela e estado | Tamanhos | Observação |
+|---|---|---|---|
+| `objetivos-treino-em-andamento` | Objetivos `treinoEmAndamento` | compact | — |
+| `objetivos-treino-descanso` | Objetivos `treinoDescanso` | compact | — |
 
 **Decisões do responsável que valem aqui** ([registro de decisões](../../../../08-governanca/atas-e-decisoes/decisoes-de-implementacao.md); leia a linha inteira antes de implementar):
 
@@ -250,3 +257,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 |---|---|---|
 | 2026-12-23 | criada | gerada a partir do RF aprovado |
 | 2026-12-24 | base alterada | Componente `Snackbar` (40edabe7→4043294f) |
+| 2026-12-24 | status a fazer → implementada |  |
