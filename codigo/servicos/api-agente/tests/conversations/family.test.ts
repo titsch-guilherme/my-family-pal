@@ -49,7 +49,8 @@ describe('invites by the conversation, with the real services', () => {
   it('who is not an administrator invites nobody', async () => {
     const world = await makeWorld(new ScriptedModel(call('create_invite', { invitedName: 'Ana' }), say('Só administradores convidam.')));
     const { events } = await world.send('convida a ana', marina);
-    expect(world.lastAnswers()[0]?.content).toContain('denied');
+    // The tool is not even offered to them (RN-IA-FERRAMENTAS-004); the family service refuses it too.
+    expect(world.lastAnswers()[0]?.content).toContain('does not exist');
     expect(partsOf(events)).toEqual([]);
     expect(await invitesOf(world)).toEqual([]);
   });

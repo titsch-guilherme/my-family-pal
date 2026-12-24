@@ -75,6 +75,8 @@ const PUBLIC_ROUTES = {
   ],
   dev: [
     'POST /api/auth/v1/session',
+    'POST /api/backoffice/v1/commands/CreateTestOperator',
+    'POST /api/backoffice/v1/commands/DeleteTestOperator',
     'POST /api/family/v1/commands/CreateTestAccount',
     'POST /api/family/v1/commands/DeleteTestAccount',
   ],
