@@ -41,6 +41,15 @@ describe('management of the foods of a family', () => {
     });
   });
 
+  it('keeps in the trail what changed in a food of more recipes than one transaction holds', async () => {
+    const { h, foodId, fix } = await withFoodInRecipe();
+    for (let i = 0; i < 45; i += 1) await h.ok(PEOPLE.marina, 'CreateRecipe', { familyId: FAMILY, name: `Torrada ${i}`, servings: 1, meals: ['breakfast'], ingredients: [{ foodId, measureId: 'gram', quantity: 100 }] });
+    const { status, effect } = await h.confirm('bia', 'AdminUpdateFood', fix);
+    expect(status).toBe(200);
+    expect(effect).toContain('Receitas recalculadas: 46.');
+    expect(h.trail.records.at(-1)?.changes).toEqual([{ field: 'food', before: BOLO.name, after: BOLO.name }, { field: 'per100.kcal', before: 259, after: 300 }, { field: 'recipesRecomputed', after: 46 }]);
+  });
+
   it('says that only the kind of a named measure changed', async () => {
     const h = await makeAdminHarness();
     const { foodId } = await h.ok<{ foodId: string }>(PEOPLE.marina, 'CreateFood', { ...BOLO, measures: [{ kind: 'slice', name: 'Pedaço', baseAmount: 25 }] });
