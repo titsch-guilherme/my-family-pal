@@ -64,7 +64,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | Execução | Data | SHA | Onde | Resultado | Registro e evidência |
 |---|---|---|---|---|---|
 | E1 | 2026-12-24 | `d4ffe4c1d` | Local (Vitest) | passou | PR dos alimentos, das metas e das restrições na API de gestão; resultados em `06-qualidade/auditorias-de-desenvolvimento/05-backoffice/_local/` |
-| E2 | 2026-12-24 | `ab5e26e27` | Local (Vitest) | passou | Contratos de busca e detalhe de alimento mudados na main, sem mudança no código destas operações; resultados em `06-qualidade/auditorias-de-desenvolvimento/05-backoffice/_local/` |
+| E2 | 2026-12-24 | `ab5e26e27` | Local (Vitest) | passou | PR dos alimentos, das metas e das restrições na API de gestão. Contratos de busca e detalhe de alimento mudados na main, sem mudança no código destas operações; resultados em `06-qualidade/auditorias-de-desenvolvimento/05-backoffice/_local/` |
 
 ## 3. RNF verificados junto
 
