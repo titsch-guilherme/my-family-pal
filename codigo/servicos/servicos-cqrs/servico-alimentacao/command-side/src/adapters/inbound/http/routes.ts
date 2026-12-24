@@ -9,6 +9,8 @@ import UpdateDiaryEntry from '@mfp/contracts/nutrition/commands/UpdateDiaryEntry
 import AddFoodMeasure from '@mfp/contracts/nutrition/commands/AddFoodMeasure.v1.json' with { type: 'json' };
 import AddFoodToFamilyCatalog from '@mfp/contracts/nutrition/commands/AddFoodToFamilyCatalog.v1.json' with { type: 'json' };
 import CreateFood from '@mfp/contracts/nutrition/commands/CreateFood.v1.json' with { type: 'json' };
+import CreateCompositeFood from '@mfp/contracts/nutrition/commands/CreateCompositeFood.v1.json' with { type: 'json' };
+import UpdateCompositeFood from '@mfp/contracts/nutrition/commands/UpdateCompositeFood.v1.json' with { type: 'json' };
 import DeleteFood from '@mfp/contracts/nutrition/commands/DeleteFood.v1.json' with { type: 'json' };
 import SetFoodAllergens from '@mfp/contracts/nutrition/commands/SetFoodAllergens.v1.json' with { type: 'json' };
 import ApproveWeeklyMenu from '@mfp/contracts/nutrition/commands/ApproveWeeklyMenu.v1.json' with { type: 'json' };
@@ -24,27 +26,45 @@ import CreateRecipe from '@mfp/contracts/nutrition/commands/CreateRecipe.v1.json
 import DeleteRecipe from '@mfp/contracts/nutrition/commands/DeleteRecipe.v1.json' with { type: 'json' };
 import UpdateRecipe from '@mfp/contracts/nutrition/commands/UpdateRecipe.v1.json' with { type: 'json' };
 import UpdateFood from '@mfp/contracts/nutrition/commands/UpdateFood.v1.json' with { type: 'json' };
+import PrepareShoppingList from '@mfp/contracts/nutrition/commands/PrepareShoppingList.v1.json' with { type: 'json' };
+import AddShoppingItems from '@mfp/contracts/nutrition/commands/AddShoppingItems.v1.json' with { type: 'json' };
+import UpdateShoppingItem from '@mfp/contracts/nutrition/commands/UpdateShoppingItem.v1.json' with { type: 'json' };
+import SetShoppingItemsChecked from '@mfp/contracts/nutrition/commands/SetShoppingItemsChecked.v1.json' with { type: 'json' };
+import RemoveShoppingItem from '@mfp/contracts/nutrition/commands/RemoveShoppingItem.v1.json' with { type: 'json' };
+import ClearCheckedShoppingItems from '@mfp/contracts/nutrition/commands/ClearCheckedShoppingItems.v1.json' with { type: 'json' };
+import RestoreShoppingItems from '@mfp/contracts/nutrition/commands/RestoreShoppingItems.v1.json' with { type: 'json' };
 import { registerCommand, type CommandContext, type CommandOutput, type ServiceApp } from '@mfp/service-kit';
 import type {
   AddFoodMeasureBody,
   AddFoodToFamilyCatalogBody,
+  CreateCompositeFoodBody,
   CreateFoodBody,
   FoodCommands,
   FoodRef,
   SetFoodAllergensBody,
   SetFoodMenuMealsBody,
+  UpdateCompositeFoodBody,
   UpdateFoodBody,
 } from '../../../application/food-commands.ts';
 import type { CopyDiaryMealBody, DiaryCommands, EntryRef, LogFoodBody, LogPlannedMealBody, SetFavoriteItemBody, UpdateDiaryEntryBody } from '../../../application/diary-commands.ts';
 import type { MemberCommands, MemberRef, SetDietaryRestrictionsBody, SetMemberMacroTargetsBody } from '../../../application/member-commands.ts';
 import type { CreateRecipeBody, RecipeCommands, RecipeRef, UpdateRecipeBody } from '../../../application/recipe-commands.ts';
 import type { DismissMenuWarningsBody, DuplicateMealBody, DuplicateWeeklyMenuBody, GenerateWeeklyMenuBody, MenuCommands, MenuRef, UpdateMenuMealBody } from '../../../application/menu-commands.ts';
+import type {
+  AddShoppingItemsBody,
+  RemoveShoppingItemBody,
+  RestoreShoppingItemsBody,
+  SetShoppingItemsCheckedBody,
+  ShoppingCommands,
+  ShoppingListRef,
+  UpdateShoppingItemBody,
+} from '../../../application/shopping-commands.ts';
 import type { CommandEnvelope } from '../../../application/run.ts';
 import { timeZoneOf } from '../../../domain/local-date.ts';
 import { API_MAJOR, SERVICE_SLUG } from '../../../service-info.ts';
 import { routeSchema } from './contract-schema.ts';
 
-export type CommandHandlers = FoodCommands & DiaryCommands & MemberCommands & RecipeCommands & MenuCommands;
+export type CommandHandlers = FoodCommands & DiaryCommands & MemberCommands & RecipeCommands & MenuCommands & ShoppingCommands;
 
 const envelope = ({ actor, ctx, idempotency, request }: CommandContext<unknown>): CommandEnvelope => ({
   actor,
@@ -69,6 +89,8 @@ export const registerCommandRoutes = (app: ServiceApp, handlers: CommandHandlers
   command<CreateFoodBody>('CreateFood', CreateFood, handlers.createFood);
   command<AddFoodToFamilyCatalogBody>('AddFoodToFamilyCatalog', AddFoodToFamilyCatalog, handlers.addFoodToFamilyCatalog);
   command<UpdateFoodBody>('UpdateFood', UpdateFood, handlers.updateFood);
+  command<CreateCompositeFoodBody>('CreateCompositeFood', CreateCompositeFood, handlers.createCompositeFood);
+  command<UpdateCompositeFoodBody>('UpdateCompositeFood', UpdateCompositeFood, handlers.updateCompositeFood);
   command<FoodRef>('DeleteFood', DeleteFood, handlers.deleteFood);
   command<AddFoodMeasureBody>('AddFoodMeasure', AddFoodMeasure, handlers.addFoodMeasure);
   command<SetFoodAllergensBody>('SetFoodAllergens', SetFoodAllergens, handlers.setFoodAllergens);
@@ -92,4 +114,11 @@ export const registerCommandRoutes = (app: ServiceApp, handlers: CommandHandlers
   command<DuplicateMealBody>('DuplicateMeal', DuplicateMeal, handlers.duplicateMeal);
   command<DuplicateWeeklyMenuBody>('DuplicateWeeklyMenu', DuplicateWeeklyMenu, handlers.duplicateWeeklyMenu);
   command<SetDietaryRestrictionsBody>('SetDietaryRestrictions', SetDietaryRestrictions, handlers.setDietaryRestrictions);
+  command<ShoppingListRef>('PrepareShoppingList', PrepareShoppingList, handlers.prepareShoppingList);
+  command<AddShoppingItemsBody>('AddShoppingItems', AddShoppingItems, handlers.addShoppingItems);
+  command<UpdateShoppingItemBody>('UpdateShoppingItem', UpdateShoppingItem, handlers.updateShoppingItem);
+  command<SetShoppingItemsCheckedBody>('SetShoppingItemsChecked', SetShoppingItemsChecked, handlers.setShoppingItemsChecked);
+  command<RemoveShoppingItemBody>('RemoveShoppingItem', RemoveShoppingItem, handlers.removeShoppingItem);
+  command<ShoppingListRef>('ClearCheckedShoppingItems', ClearCheckedShoppingItems, handlers.clearCheckedShoppingItems);
+  command<RestoreShoppingItemsBody>('RestoreShoppingItems', RestoreShoppingItems, handlers.restoreShoppingItems);
 };

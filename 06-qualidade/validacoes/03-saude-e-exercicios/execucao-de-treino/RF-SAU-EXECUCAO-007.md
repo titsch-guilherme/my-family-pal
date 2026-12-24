@@ -29,11 +29,11 @@ Gerada pelo `validacao.py` (não edite à mão): o hash de cada artefato que est
 | RN | `RN-SAU-EXECUCAO-007` | `0e2a457d6dae9b1e` | E2 | — |
 | RN | `RN-SAU-EXECUCAO-008` | `03684589299e1f45` | E17 | — |
 | Contrato | `codigo/contratos/health/commands/FinishWorkoutSession.v1.json` | `66b64dc0544dc057` | E17 | — |
-| Contrato | `codigo/contratos/health/queries/GetWorkoutSessionSummary.v1.json` | `bcb39113b82d7c08` | E18 | — |
+| Contrato | `codigo/contratos/health/queries/GetWorkoutSessionSummary.v1.json` | `14b4cd5d5abdfa45` | E21 | ios |
 | Contrato | `codigo/contratos/health/queries/ListPersonalRecords.v1.json` | `d93e8e249e338abd` | E18 | — |
 | Contrato | `codigo/contratos/health/events/WorkoutSessionCompleted.v1.json` | `c84a0edbc907edb6` | E2 | — |
-| Tela | `saude-e-exercicios/ExecucaoTreino` | `ab4aadcddc9dd541` | E23 | and, ios |
-| Tela | `saude-e-exercicios/ResumoTreino` | `caf2074fbc05d718` | E18 | — |
+| Tela | `saude-e-exercicios/ExecucaoTreino` | `ab4aadcddc9dd541` | E21 | ios |
+| Tela | `saude-e-exercicios/ResumoTreino` | `17ff394d07a8379a` | E21 | ios |
 | Componente | `ActionDock` | `d67f7589857e9fd0` | E14 | — |
 | Componente | `Banner` | `ccded58ba9b878c6` | E2 | — |
 | Componente | `Button` | `14619664fcc3d575` | E2 | — |
@@ -48,9 +48,9 @@ Gerada pelo `validacao.py` (não edite à mão): o hash de cada artefato que est
 | Componente | `NavigationRail` | `6018bfc482d1154d` | E14 | — |
 | Componente | `RestTimer` | `863e1849bde4e57a` | E14 | — |
 | Componente | `SetRow` | `7ca14cadeb36cf5c` | E14 | — |
-| Componente | `SetTimer` | `d827be00628b4d1f` | E23 | and, ios |
+| Componente | `SetTimer` | `d827be00628b4d1f` | E21 | ios |
 | Componente | `Sheet` | `3bc0c698c67722db` | E14 | — |
-| Componente | `Snackbar` | `4043294fb5739ed8` | E23 | and, ios |
+| Componente | `Snackbar` | `4043294fb5739ed8` | E21 | ios |
 | Componente | `StatGroup` | `cc5cce7564c42049` | E2 | — |
 | Componente | `StepProgress` | `31f512198ce7e7a4` | E14 | — |
 | Componente | `TopBar` | `b587f4f3dccd38b7` | E2 | — |
@@ -62,13 +62,13 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 
 | Critério | Componente | Nível | Teste | Onde roda | Execução | Resultado |
 |---|---|---|---|---|---|---|
-| C01 Resumo | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-execucao.test.ts` | Local (Vitest) | E23 | passou |
+| C01 Resumo | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-execucao.test.ts` | Local (Vitest) | E20 | passou |
 | C01 Resumo | and | unidade | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/capturas/sessao/SessionScreenshotTest.kt` | Local (JVM, Gradle) | E21 | passou |
-| C02 Recordes em destaque | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-execucao.test.ts` | Local (Vitest) | E23 | passou |
+| C02 Recordes em destaque | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-execucao.test.ts` | Local (Vitest) | E20 | passou |
 | C02 Recordes em destaque | and | unidade | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/RfSauExecucao007Test.kt` | Local (JVM, Gradle) | E21 | passou |
-| C03 Séries não feitas | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-execucao.test.ts` | Local (Vitest) | E23 | passou |
+| C03 Séries não feitas | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-execucao.test.ts` | Local (Vitest) | E20 | passou |
 | C03 Séries não feitas | and | unidade | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/RfSauExecucao007Test.kt` | Local (JVM, Gradle) | E21 | passou |
-| C04 Volume com halteres | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-execucao.test.ts` | Local (Vitest) | E23 | passou |
+| C04 Volume com halteres | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-execucao.test.ts` | Local (Vitest) | E20 | passou |
 | C04 Volume com halteres | and | unidade | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/RfSauExecucao007Test.kt` | Local (JVM, Gradle) | E21 | passou |
 | C01 Resumo | ios | unidade | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/WorkoutsSnapshotTests.swift` | Local | E19 | passou |
 | C01 Resumo | ios | mockado (SessionModel + repositórios em memória) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExecucao007Tests.swift` | Local (swift test, macOS) | E19 | passou |
@@ -80,14 +80,14 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C04 Volume com halteres | ios | mockado (SessionModel + repositórios em memória) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExecucao007Tests.swift` | Local (swift test, macOS) | E19 | passou |
 | C05 Ir ao resumo e voltar | sau | — | N/A — acontece no aparelho; a tabela de casos de teste não pede o serviço | — | — | — |
 | C06 Corrigir uma série no resumo | sau | — | N/A — acontece no aparelho; a tabela de casos de teste não pede o serviço | — | — | — |
-| C01 Resumo | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-007.test.tsx` | Local (Vitest) | E23 | passou |
-| C02 Recordes em destaque | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-007.test.tsx` | Local (Vitest) | E23 | passou |
-| C03 Séries não feitas | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-007.test.tsx` | Local (Vitest) | E23 | passou |
-| C04 Volume com halteres | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-007.test.tsx` | Local (Vitest) | E23 | passou |
-| C05 Ir ao resumo e voltar | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-007.test.tsx` | Local (Vitest) | E23 | passou |
+| C01 Resumo | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-007.test.tsx` | Local (Vitest) | E20 | passou |
+| C02 Recordes em destaque | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-007.test.tsx` | Local (Vitest) | E20 | passou |
+| C03 Séries não feitas | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-007.test.tsx` | Local (Vitest) | E20 | passou |
+| C04 Volume com halteres | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-007.test.tsx` | Local (Vitest) | E20 | passou |
+| C05 Ir ao resumo e voltar | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-007.test.tsx` | Local (Vitest) | E20 | passou |
 | C05 Ir ao resumo e voltar | ios | mockado (SessionModel + repositórios em memória) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExecucao007Tests.swift` | Local (swift test, macOS) | E19 | passou |
-| C06 Corrigir uma série no resumo | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-007.test.tsx` | Local (Vitest) | E23 | passou |
-| C06 Corrigir uma série no resumo | web | unitário (domínio, sem tela) | `codigo/apps/web-app/modules/workouts/tests/session-rules.test.ts` | Local (Vitest) | E23 | passou |
+| C06 Corrigir uma série no resumo | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-007.test.tsx` | Local (Vitest) | E20 | passou |
+| C06 Corrigir uma série no resumo | web | unitário (domínio, sem tela) | `codigo/apps/web-app/modules/workouts/tests/session-rules.test.ts` | Local (Vitest) | E20 | passou |
 | C06 Corrigir uma série no resumo | ios |  |  |  |  |  |
 | C01 Resumo | and | screenshot (Roborazzi, comparado ao protótipo) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/capturas/sessao/SessionScreenshotTest.kt` | Local (JVM, Gradle) | E21 | passou |
 | C01 Resumo | and | unitário (JUnit) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/RfSauExecucao007Test.kt` | Local (JVM, Gradle) | E21 | passou |
@@ -124,10 +124,11 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E17 | 2026-12-20 | `4878eda03` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#384 |
 | E18 | 2026-12-23 | `8e6e2b2d5` | Local (JVM, Gradle) | passou | PR titsch-guilherme/my-family-pal#384 |
 | E19 | 2026-12-23 | `51b781613` | Local (swift test, macOS) | passou | PR titsch-guilherme/my-family-pal#384 |
-| E20 | 2026-12-23 | `1cd9593a3` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#444 |
-| E21 | 2026-12-23 | `1cd9593a3` | Local (JVM, Gradle) | passou | PR titsch-guilherme/my-family-pal#444 |
-| E22 | 2026-12-23 | `2e832ef29` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#444 |
-| E23 | 2026-12-24 | `d9be9d7a9` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#444 |
+| E20 | 2026-12-24 | `aba48879f` | Local (Vitest) | passou | [PR 558](https://github.com/titsch-guilherme/my-family-pal/pull/558); command-side 268, query-side 131, workouts 330 |
+| E21 | 2026-12-24 | `29996f5fc` | Local (JVM, Gradle) | passou | [PR 558](https://github.com/titsch-guilherme/my-family-pal/pull/558); suíte unit-jvm 784, na nuvem; o PR não muda código do Android |
+| E22 | 2026-12-23 | `1cd9593a3` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#444 |
+| E23 | 2026-12-23 | `1cd9593a3` | Local (JVM, Gradle) | passou | PR titsch-guilherme/my-family-pal#444 |
+| E24 | 2026-12-23 | `2e832ef29` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#444 |
 
 ## 3. RNF verificados junto
 
@@ -150,7 +151,8 @@ Uma linha por rodada, escrita pelo `validacao.py revalidar` (`V1` = validação 
 | V8 | 2026-12-20 | só sau: Cenário `Resumo` falta em sau; Cenário `Séries não feitas` falta em sau; Cenário `Ir ao resumo e voltar` falta em sau; Cenário `Corrigir uma série no resumo` falta em sau; RN `RN-SAU-EXECUCAO-008` falta em sau; Contrato `codigo/contratos/health/commands/FinishWorkoutSession.v1.json` falta em sau; Contrato `codigo/contratos/health/queries/GetWorkoutSessionSummary.v1.json` falta em and, ios, sau; Contrato `codigo/contratos/health/queries/ListPersonalRecords.v1.json` falta em and, ios, sau; Tela `saude-e-exercicios/ExecucaoTreino` falta em and, ios; Tela `saude-e-exercicios/ResumoTreino` falta em and, ios; Componente `Card` falta em and; Componente `Chip` falta em and, ios | C01, C02, C03, C04 | C05: N/A no serviço, acontece no aparelho; C06: N/A no serviço, acontece no aparelho | E17 |
 | V9 | 2026-12-20 | só ios: Contrato `codigo/contratos/health/queries/GetWorkoutSessionSummary.v1.json` falta em and, ios; Contrato `codigo/contratos/health/queries/ListPersonalRecords.v1.json` falta em and, ios; Tela `saude-e-exercicios/ExecucaoTreino` falta em and, ios; Tela `saude-e-exercicios/ResumoTreino` falta em and, ios; Componente `Card` falta em and; Componente `Chip` falta em and, ios | C01, C02, C03, C04, C05 | C06: corrigir série no resumo do iPhone adiado para o PR do resumo (DEC-655) | E15 |
 | V10 | 2026-12-23 | só and: Contrato `codigo/contratos/health/queries/GetWorkoutSessionSummary.v1.json` falta em and; Contrato `codigo/contratos/health/queries/ListPersonalRecords.v1.json` falta em and; Tela `saude-e-exercicios/ExecucaoTreino` falta em and; Tela `saude-e-exercicios/ResumoTreino` falta em and; Componente `Card` falta em and; Componente `Chip` falta em and | C01, C02, C03, C04, C05, C06 | — | E18 |
-| V11 | 2026-12-24 | só sau, web: Tela `saude-e-exercicios/ExecucaoTreino` 287139c1→ab4aadcd; Componente `SetTimer` novo; Componente `Snackbar` 40edabe7→4043294f | C01, C02, C03, C04, C05, C06 | — | E23 |
+| V11 | 2026-12-24 | só sau, web: Contrato `codigo/contratos/health/queries/GetWorkoutSessionSummary.v1.json` bcb39113→14b4cd5d; Tela `saude-e-exercicios/ExecucaoTreino` 287139c1→ab4aadcd; Tela `saude-e-exercicios/ResumoTreino` caf2074f→17ff394d; Componente `SetTimer` novo; Componente `Snackbar` 40edabe7→4043294f | C01, C02, C03, C04, C05, C06 | — | E20 |
+| V12 | 2026-12-24 | só and: Contrato `codigo/contratos/health/queries/GetWorkoutSessionSummary.v1.json` falta em and, ios; Tela `saude-e-exercicios/ExecucaoTreino` falta em and, ios; Tela `saude-e-exercicios/ResumoTreino` falta em and, ios; Componente `SetTimer` falta em and, ios; Componente `Snackbar` falta em and, ios | C01, C02, C03, C04, C05, C06 | — | E21 |
 
 ## 5. Critérios retirados
 

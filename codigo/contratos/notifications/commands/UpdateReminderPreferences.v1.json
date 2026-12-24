@@ -1,0 +1,64 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://my-family-pal.com/contracts/notifications/commands/UpdateReminderPreferences.v1.json",
+  "title": "UpdateReminderPreferences",
+  "description": "Muda as escolhas de lembrete da pessoa, que valem em todos os aparelhos dela.",
+  "x-contract": {
+    "id": "CMD-UpdateReminderPreferences",
+    "service": "notifications",
+    "route": "POST /api/notifications/v1/commands/UpdateReminderPreferences",
+    "authorization": "self",
+    "events": [],
+    "requirements": [
+      "RF-TAR-LEMBRETE-005"
+    ]
+  },
+  "x-assistant": {
+    "exposed": false,
+    "tool": null,
+    "confirmation": "none",
+    "description": "Muda as escolhas de lembrete da pessoa, que valem em todos os aparelhos dela."
+  },
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "familyId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "description": "Identificador opaco (ULID)."
+    },
+    "chores": {
+      "type": "boolean",
+      "description": "Lembretes de tarefas domésticas."
+    },
+    "events": {
+      "type": "boolean",
+      "description": "Lembretes de eventos."
+    },
+    "hideDetails": {
+      "type": "boolean",
+      "description": "Mostra só \"Você tem um lembrete\" (RN-TAR-LEMBRETE-008)."
+    }
+  },
+  "required": [
+    "familyId"
+  ],
+  "anyOf": [
+    {
+      "required": [
+        "chores"
+      ]
+    },
+    {
+      "required": [
+        "events"
+      ]
+    },
+    {
+      "required": [
+        "hideDetails"
+      ]
+    }
+  ]
+}

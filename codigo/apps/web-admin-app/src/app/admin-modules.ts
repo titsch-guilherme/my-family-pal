@@ -9,19 +9,33 @@ import {
 } from '../modules/assistant-monitoring/index.ts';
 import { CATALOG_ID, CATALOG_MOUNT, catalogModule, catalogNavEntry } from '../modules/catalog/index.ts';
 import {
+  hasAnyRole,
+  OPERATOR_ACCESS_ID,
+  operatorAccessModule,
+  OPERATORS_MOUNT,
+  operatorsNavEntry,
+  type Operator,
+  type OperatorRole,
+} from '../modules/operator-access/index.ts';
+import {
   USERS_FAMILIES_ID,
   USERS_FAMILIES_MOUNT,
   usersFamiliesModule,
   usersFamiliesNavEntry,
 } from '../modules/users-families/index.ts';
 
-export type AdminModuleId = typeof USERS_FAMILIES_ID | typeof CATALOG_ID | typeof ASSISTANT_MONITORING_ID;
+export type AdminModuleId = typeof USERS_FAMILIES_ID | typeof CATALOG_ID | typeof ASSISTANT_MONITORING_ID | typeof OPERATOR_ACCESS_ID;
 
 export interface AdminNavEntry {
   readonly id: string;
-  readonly label: string;
   readonly to: string;
   readonly order: number;
+  /** Menu label: key of the group `ops` of the catalog. */
+  readonly label: 'search' | 'catalog' | 'assistantUsage' | 'operators';
+  /** Path of the 24×24 menu icon. */
+  readonly icon: string;
+  /** Roles that see the area (BKO-P-18; matrix in the README of the module 05). */
+  readonly roles: readonly OperatorRole[];
 }
 
 export interface AdminModuleRegistration {
@@ -36,12 +50,35 @@ const register = (id: AdminModuleId, mount: string, value: FeatureModule<AdminMo
 });
 
 export const ADMIN_MODULES: readonly AdminModuleRegistration[] = [
-  register(USERS_FAMILIES_ID, USERS_FAMILIES_MOUNT, usersFamiliesModule, usersFamiliesNavEntry),
-  register(CATALOG_ID, CATALOG_MOUNT, catalogModule, catalogNavEntry),
-  register(ASSISTANT_MONITORING_ID, ASSISTANT_MONITORING_MOUNT, assistantMonitoringModule, assistantMonitoringNavEntry),
+  register(USERS_FAMILIES_ID, USERS_FAMILIES_MOUNT, usersFamiliesModule, {
+    ...usersFamiliesNavEntry,
+    label: 'search',
+    icon: 'M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM21 21l-5-5',
+    roles: ['platform-admin', 'support', 'read-only'],
+  }),
+  register(CATALOG_ID, CATALOG_MOUNT, catalogModule, {
+    ...catalogNavEntry,
+    label: 'catalog',
+    icon: 'M4 5h16M4 12h16M4 19h10',
+    roles: ['platform-admin', 'support', 'catalog-curator', 'read-only'],
+  }),
+  register(ASSISTANT_MONITORING_ID, ASSISTANT_MONITORING_MOUNT, assistantMonitoringModule, {
+    ...assistantMonitoringNavEntry,
+    label: 'assistantUsage',
+    icon: 'M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z',
+    roles: ['platform-admin', 'support', 'read-only'],
+  }),
+  register(OPERATOR_ACCESS_ID, OPERATORS_MOUNT, operatorAccessModule, {
+    ...operatorsNavEntry,
+    label: 'operators',
+    icon: 'M12 3l7 3v5c0 4.5-3 8.3-7 10-4-1.7-7-5.5-7-10V6z',
+    roles: ['platform-admin'],
+  }),
 ];
 
-export const ADMIN_HOME_PATH = usersFamiliesNavEntry.to;
-
-export const adminNavEntries = (modules: readonly AdminModuleRegistration[] = ADMIN_MODULES): AdminNavEntry[] =>
-  modules.map((m) => m.nav).sort((a, b) => a.order - b.order);
+/** The areas the roles of the operator open, in menu order. */
+export const adminNavEntries = (modules: readonly AdminModuleRegistration[], operator: Pick<Operator, 'roles'>): AdminNavEntry[] =>
+  modules
+    .map((m) => m.nav)
+    .filter((entry) => hasAnyRole(operator, entry.roles))
+    .sort((a, b) => a.order - b.order);

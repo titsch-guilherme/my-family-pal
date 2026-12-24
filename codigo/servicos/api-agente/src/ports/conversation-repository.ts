@@ -1,5 +1,6 @@
 import type { Conversation, ConversationSummary, Message } from '../domain/conversation.ts';
 import type { PendingAction } from '../domain/pending-action.ts';
+import type { Rating, SharedConversation } from '../domain/rating.ts';
 
 export interface ConversationPage {
   readonly items: readonly ConversationSummary[];
@@ -12,6 +13,7 @@ export interface NewTurn {
   /** Present only when the request starts a conversation. */
   readonly title?: string;
   readonly clientMessageId: string;
+  /** With the ids of a failed attempt, they take its place. */
   readonly messages: readonly [request: Message, answer: Message];
   readonly now: string;
   /** A conversation last updated before this is out of the history and takes no more requests. */
@@ -29,6 +31,15 @@ export type TurnStart =
   | { readonly state: 'started' | 'busy' | 'missing' }
   /** This `clientMessageId` was already received: where its answer is. */
   | ({ readonly state: 'duplicate' } & SentRequest);
+
+export interface MessageRating {
+  readonly conversationId: string;
+  readonly messageId: string;
+  /** Absent: without a rating from now on. */
+  readonly rating?: Rating;
+  /** Absent: no copy of this conversation is kept for the message, not even one sent before. */
+  readonly shared?: SharedConversation;
+}
 
 export interface TurnHead {
   readonly updatedAt: string;
@@ -63,8 +74,15 @@ export interface ConversationRepository {
    * conversation no longer waits for this action: decided before, replaced by another request, or deleted.
    */
   decideAction(userId: string, action: PendingAction, answer: Message): Promise<boolean>;
-  /** Outcome of a confirmed action. Does nothing when it already has one. */
-  finishAction(userId: string, action: PendingAction, answer: Message): Promise<void>;
+  /**
+   * Outcome of a confirmed action. Does nothing when it already has one. An action that is `pending` again waits for another
+   * touch, unless the conversation went on after `updatedAt`, which is what the person had on the screen.
+   */
+  finishAction(userId: string, action: PendingAction, answer: Message, updatedAt?: string): Promise<void>;
+  /** The result card of this action shows that it was undone. Does nothing when the conversation is gone. */
+  markUndone(userId: string, conversationId: string, actionId: string): Promise<void>;
+  /** Does nothing when the message is gone. The copy goes with the conversation and with the account. */
+  rate(userId: string, rating: MessageRating): Promise<void>;
   /** Does nothing when that answer is not being written. */
   requestStop(userId: string, conversationId: string, messageId: string): Promise<void>;
   /** Also `true` when the conversation was deleted. */

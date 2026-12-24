@@ -747,3 +747,62 @@ Cenário: Leitor de tela
 | C11 Fora do app | — | and, ios | and, ios | — |
 | C12 App fechado durante a contagem | and, ios, web | and, ios, web | — | and, ios, web |
 | C13 Leitor de tela | — | and, ios, web | — | — |
+
+### RF-SAU-EXECUCAO-017 — Atualizar o treino pelo resumo de um treino já salvo
+
+**Como** membro, **quero** abrir o resumo do treino que concluí pelo assistente e levar as mudanças do dia para o treino, **para** não perder o que ajustei só porque o treino já foi salvo.
+
+- Origem: derivado (`RF-IA-TREINO-007` C06: "Abrir resumo" traz as opções de atualizar o treino); decidido em 2026-12-24 (PQ-1532). Regras: `RN-SAU-EXECUCAO-018`, `-006`, `-011`. Tela: `ResumoTreino`.
+
+```gherkin
+Cenário: Abrir o resumo do treino salvo
+  Dado que o usuário concluiu o "Puxar 1" pelo assistente
+  Quando toca em "Abrir resumo"
+  Então vê a duração, o volume, as séries, os recordes, o mapa muscular e os exercícios do treino salvo
+  E não vê "Salvar treino" nem "Descartar", e as séries não podem ser corrigidas ali
+
+Cenário: Levar as mudanças para o treino
+  Dado que na sessão salva o usuário trocou um exercício
+  Quando marca "Atualizar o treino com essas mudanças" e toca em "Atualizar treino"
+  Então o treino passa a ter o exercício trocado
+  E o app mostra "Treino atualizado." e as opções somem do resumo
+
+Cenário: Usar as cargas de hoje
+  Quando marca "Usar as cargas de hoje como alvo" e toca em "Atualizar treino"
+  Então as cargas alvo do treino passam a ser as da sessão salva
+
+Cenário: Nenhuma opção marcada
+  Então as duas opções aparecem desmarcadas e "Atualizar treino" fica desligado
+
+Cenário: Nada a levar
+  Dado que a sessão foi igual ao treino
+  Então o resumo não mostra as opções nem "Atualizar treino"
+
+Cenário: O treino mudou depois
+  Dado que alguém editou o "Puxar 1" depois da sessão
+  Então o resumo não mostra as opções
+  E, se a edição chegar com o resumo já aberto, "Atualizar treino" não muda nada e o app mostra "O treino mudou depois desta sessão. Nada foi atualizado."
+
+Cenário: Treino livre
+  Dado que a sessão salva era um treino livre
+  Quando o usuário marca "Salvar como treino novo", confere o nome e toca em "Salvar treino novo"
+  Então o treino novo entra na lista uma vez só, mesmo que o pedido se repita
+
+Cenário: Resumo de um dependente
+  Dado que o responsável concluiu o treino da Lia pelo assistente
+  Quando toca em "Abrir resumo"
+  Então vê o resumo da Lia, e as opções mudam o treino da Lia
+```
+
+**Casos de teste**
+
+| Caso de teste | Unitário | Mockado | Screenshot | E2E |
+|---|---|---|---|---|
+| C01 Abrir o resumo do treino salvo | — | and, ios, web | and, ios, web | and, ios, web |
+| C02 Levar as mudanças para o treino | sau | and, ios, web | and, ios, web | and, ios, web |
+| C03 Usar as cargas de hoje | sau | and, ios, web | — | and, ios, web |
+| C04 Nenhuma opção marcada | — | and, ios, web | and, ios, web | — |
+| C05 Nada a levar | sau | and, ios, web | — | — |
+| C06 O treino mudou depois | sau | and, ios, web | — | — |
+| C07 Treino livre | sau | and, ios, web | and, ios, web | — |
+| C08 Resumo de um dependente | sau | and, ios, web | — | and, ios, web |

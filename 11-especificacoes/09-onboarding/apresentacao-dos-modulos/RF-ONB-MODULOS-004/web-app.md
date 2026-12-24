@@ -1,13 +1,13 @@
 ---
 id: ESP-RF-ONB-MODULOS-004-web-app
-status: a fazer   # a fazer | em implementação | implementada | a atualizar | obsoleta
+status: em implementação   # a fazer | em implementação | implementada | a atualizar | obsoleta
 prontidao: pronta   # gerado
-responsavel: 
+responsavel: thread do onboarding
 rf: RF-ONB-MODULOS-004
 componente: web-app
 deriva_de: [01-requisitos-funcionais/09-onboarding/capacidades/apresentacao-dos-modulos/historias-de-usuario, 10-revisoes-de-requisitos/09-onboarding]
 afeta: [web-app]
-base: c4584c5a6d93a80f
+base: 7ad531781f4f749d
 atualizado: 2026-12-24
 ---
 
@@ -46,7 +46,7 @@ Sem contrato próprio. Matriz: —.
 
 | Tela | Estados (`?state=`) | Tamanhos (`?size=`) | Protótipo | Etapa |
 |---|---|---|---|---|
-| [ApresentacaoModulos](../../../../05-design/telas/3-aprovado/onboarding/ApresentacaoModulos/README.md) | `boasVindas`, `familia`, `alimentacao`, `saude`, `tarefas`, `assistente`, `continuar`, `novidade`, `novidades`, `acumuladas`, `moduloNovo`, `movimentoReduzido`, `letraGrande` | compact, medium, expanded, large | [ApresentacaoModulos.dc.html](../../../../05-design/telas/3-aprovado/onboarding/ApresentacaoModulos/ApresentacaoModulos.dc.html) | 3-aprovado |
+| [ApresentacaoModulos](../../../../05-design/telas/3-aprovado/onboarding/ApresentacaoModulos/README.md) | `boasVindas`, `familia`, `alimentacao`, `saude`, `tarefas`, `assistente`, `continuar`, `novidade`, `novidades`, `acumuladas`, `moduloNovo`, `movimentoReduzido`, `letraGrande`, `celularPequeno` | compact, medium, expanded, large | [ApresentacaoModulos.dc.html](../../../../05-design/telas/3-aprovado/onboarding/ApresentacaoModulos/ApresentacaoModulos.dc.html) | 3-aprovado |
 
 **Estrutura por tamanho** (medida no protótipo aprovado, no estado mais comum de cada tamanho; "Protótipo que vale" vem do `design_por_tamanho` do roteiro de captura. Abra o protótipo com `?size=` para ver o desenho):
 
@@ -74,7 +74,7 @@ Sem contrato próprio. Matriz: —.
 | ApresentacaoModulos | `mfp-badge` | `success` | `Badge` | ✓ |
 | ApresentacaoModulos | `mfp-button` | `block`, `lg`, `primary`, `text` | `Button` | ✓ |
 | ApresentacaoModulos | `mfp-icon-button` | — | `IconButton` | ✓ |
-| ApresentacaoModulos | `mfp-module-scene` | `still` | `ModuleScene` | falta |
+| ApresentacaoModulos | `mfp-module-scene` | `still` | `ModuleScene` | ✓ |
 | ApresentacaoModulos | `mfp-progress` | — | `ProgressBar` | ✓ |
 | ApresentacaoModulos | `mfp-progress-label` | — | `ProgressLabel` | falta |
 
@@ -84,8 +84,8 @@ Variante no código: prop `variant`/`size` (mesmos nomes das classes `mfp-<bloco
 
 - ApresentacaoModulos: `.onb`: min-height 0
 - ApresentacaoModulos: `.onb__bar`: min-height 64px · padding 12px 12px 4px
-- ApresentacaoModulos: `.onb__main`: min-height 0 · gap 28px · padding 8px 24px 16px
-- ApresentacaoModulos: `.onb__art`: height 340px · padding 24px · border-radius 28px
+- ApresentacaoModulos: `.onb__main`: min-height 0 · gap 20px · padding 8px 24px 16px
+- ApresentacaoModulos: `.onb__art`: min-height 96px · padding 16px · border-radius 28px
 - ApresentacaoModulos: `.onb__art svg`: width 100% · height 100% · min-height 0 · max-width 420px
 - ApresentacaoModulos: `.onb__text`: gap 12px
 - ApresentacaoModulos: `.onb__kicker`: gap 8px · min-height 22px · font 700 14px/1.3 "DM Sans" · margin 0
@@ -95,9 +95,9 @@ Variante no código: prop `variant`/`size` (mesmos nomes das classes `mfp-<bloco
 - ApresentacaoModulos: `.onb--large-text .mfp-text-display`: font-size 60px
 - ApresentacaoModulos: `.onb--large-text .mfp-text-body`: font-size 30px
 - ApresentacaoModulos: `.onb--large-text .onb__kicker`: font-size 26px
-- ApresentacaoModulos: `.onb--large-text .onb__art`: height 200px
 - ApresentacaoModulos: `.onb__main, .onb__foot` (min-width: 600px): width 100% · max-width 560px · margin-inline auto
-- ApresentacaoModulos: `.onb__art` (min-width: 600px): height 380px
+- ApresentacaoModulos: `.onb__main` (min-width: 600px): gap 28px
+- ApresentacaoModulos: `.onb__art` (min-width: 600px): padding 24px
 - ApresentacaoModulos: `.onb__art` (min-width: 840px): height auto · margin 24px 0 24px 24px
 - ApresentacaoModulos: `.onb__art svg` (min-width: 840px): max-width 520px
 - ApresentacaoModulos: `.onb__text` (min-width: 840px): max-height 100% · padding 16px 48px · max-width 520px
@@ -157,8 +157,11 @@ Variante no código: prop `variant`/`size` (mesmos nomes das classes `mfp-<bloco
 - **DEC-901** (2026-12-20): **ADR-0078 nos apps: a saúde começa pelo fim do treino, a alimentação pelo diário.** Na saúde, web, Android e iPhone trocam primeiro a janela de 30 s do fim do treino (sessão salva ou descartada, treino em andamento, treino e plano atualizados) pela leitura até a versão; as outras telas da saúde passam depois, uma d…
 - **DEC-931** (2026-12-20): **O PR 392 entra com o portão bloqueado só pela suíte E2E do 03 no web.** A jornada 12 do 03, e também a 01 do 00, falham contra dev com "Não foi possível carregar os membros" logo depois de aceitar um convite. A correção desse defeito está no próprio PR, no gateway da família, e o E2E roda contra o que está publica…
 - **DEC-932** (2026-12-20): **O PR 396 entra com o portão bloqueado só pela jornada 12 do 03 no web.** O PR corrige o que a jornada acusa depois do aceite do convite (a tela relê o contexto da conta antes de ir ao Início), e o E2E roda contra o que está publicado, então a jornada só passa depois do merge e do deploy-dev. A exceção vale só para…
+- **DEC-1200** (2026-12-24): (Faixa DEC-1200 a DEC-1219 da implementação do backoffice.) **O painel do backoffice em dev fica em `admin.dev.my-family-pal.com`, num app próprio do Amplify Hosting, até o CloudFront ser liberado.** É a mesma ponte da landing e do `web-app`, com a API de gestão na mesma origem (`/api`), CSP que só fala com o pool d…
 - **DEC-1373** (2026-12-24): **Rodada r01 do módulo 09 aprovada inteira:** 13 RFs com os casos de teste, 3 capacidades, o artefato `apresentacoes`, ADR-0091, as sugestões ONB-P-01 a ONB-P-09, a tela ApresentacaoModulos, o componente ModuleScene e o fluxo 01. Com a auditoria de requisitos passando, a implementação pode começar
 - **DEC-1374** (2026-12-24): **Textos do onboarding que a rodada não tinha em en-US:** "Get to know the app" (Conheça o app), "Tour progress" (Progresso da apresentação), "What changed here" (O que mudou por aqui) e "New in {module}" também quando há várias novidades. O nome do módulo é o da navegação, então Alimentação é "Food" em en-US
+- **DEC-1375** (2026-12-24): **O registro guarda só os módulos vistos, também quando a primeira apresentação é interrompida.** A `RN-ONB-REGISTRO-001` e a `RN-ONB-NOVIDADE-002` valem como aprovadas. O registro não distingue quem parou no meio de quem recebeu um módulo novo, então, ao reabrir, os módulos que faltaram aparecem com a etiqueta "Nov…
+- **DEC-1376** (2026-12-24): **No celular, a cena da apresentação ocupa menos espaço, para o texto inteiro aparecer sem rolar.** Pedido do responsável. Regra: 40% da área entre a barra do topo e o rodapé, até 240; se o texto não couber, a cena encolhe até 96, e só depois disso a área rola. A partir de 600 de largura, a altura de 380 continua e…
 
 **Sempre:** textos em recurso traduzível en-US e pt-BR ([internacionalização](../../../../05-design/design-system/internacionalizacao.md)), quatro tamanhos de tela com ActionDock na ação primária ([adaptatividade](../../../../05-design/design-system/adaptatividade.md)), temas claro e escuro, tokens de [plataformas.md](../../../../05-design/design-system/plataformas.md).
 
@@ -189,7 +192,7 @@ Fonte: [regras de negócio da capacidade](../../../../01-requisitos-funcionais/0
 - **Níveis:** unidade e componente (Vitest + Testing Library) em `tests/`. Onde roda: CI ci-web-app ([estratégia de testes](../../../../06-qualidade/estrategia-de-testes/README.md)).
 - **Camadas:** a coluna Camada vem da tabela **Casos de teste** do RF, aprovada na revisão. Cada caso precisa de um teste nessa camada (no registro, a coluna `Nível` começa pelo nome da camada), e a auditoria de desenvolvimento confere.
 - **Verificar antes do PR:** `pnpm --filter "./apps/web-app/**" run "/^(typecheck|test|lint)$/"` (em `codigo/`) ([comandos de verificação](../../../../07-devops/README.md#comandos-de-verificação-o-mesmo-que-o-ci-roda)).
-- **Registro de validação:** `06-qualidade/validacoes/09-onboarding/apresentacao-dos-modulos/RF-ONB-MODULOS-004.md` (ainda não criado). Se não existir, o primeiro PR de código do RF cria com todos os componentes: `python3 -I 06-qualidade/validacoes/_ferramentas/validacao.py novo RF-ONB-MODULOS-004 --componentes and,ios,web`. Cada componente preenche as próprias linhas (`Componente` = `web`), acrescenta a execução e, no fim, `revalidar` (`/validar-requisito`).
+- **Registro de validação:** [RF-ONB-MODULOS-004.md](../../../../06-qualidade/validacoes/09-onboarding/apresentacao-dos-modulos/RF-ONB-MODULOS-004.md). Se não existir, o primeiro PR de código do RF cria com todos os componentes: `python3 -I 06-qualidade/validacoes/_ferramentas/validacao.py novo RF-ONB-MODULOS-004 --componentes and,ios,web`. Cada componente preenche as próprias linhas (`Componente` = `web`), acrescenta a execução e, no fim, `revalidar` (`/validar-requisito`).
 - **Definition of Done:** [template de PR do componente](../../../../.github/PULL_REQUEST_TEMPLATE/web-app.md); marque esta spec como `implementada` com `especificacao.py status`.
 
 ## 8. Base desta spec
@@ -204,7 +207,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Cenário | `Trocar de página no meio da animação` | `ce6aab1088c3e112` |
 | Cenário | `Uma cena por módulo` | `d447eef02b63b168` |
 | RN | `RN-ONB-MODULOS-007` | `6616c910f5e2c09f` |
-| Tela | `onboarding/ApresentacaoModulos` | `9ed617d682a0c6f2` |
+| Tela | `onboarding/ApresentacaoModulos` | `cdb5e776290c6575` |
 | Componente | `Badge` | `ee6d5a9ea892e214` |
 | Componente | `Button` | `14619664fcc3d575` |
 | Componente | `IconButton` | `9f61e15a74322502` |
@@ -223,3 +226,6 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | Data | Evento | Detalhe |
 |---|---|---|
 | 2026-12-24 | criada | gerada a partir do RF aprovado |
+| 2026-12-24 | status a fazer → em implementação | thread do onboarding |
+| 2026-12-24 | base alterada; status em implementação → a atualizar | Tela `onboarding/ApresentacaoModulos` (9ed617d6→cdb5e776) |
+| 2026-12-24 | status a atualizar → em implementação |  |

@@ -3,7 +3,7 @@ id: RN-IA-CONVERSA
 status: rascunho
 deriva_de: [01-requisitos-funcionais/04-assistente-ia/capacidades/conversacao]
 afeta: [api-agente, app-android, app-ios, web-app]
-atualizado: 2026-12-14
+atualizado: 2026-12-24
 ---
 
 # regras-de-negocio — conversacao
@@ -20,7 +20,7 @@ atualizado: 2026-12-14
 | RN-IA-CONVERSA-006 | Toda ação que cria ou altera algo termina com cartão de resultado (título, estado, atalho "Abrir" para a tela). O cartão é montado pelo sistema a partir do resultado da ferramenta, não do texto do modelo. Registros simples sem confirmação (peso, medida, item do diário) trazem "Desfazer" por 10 minutos, que chama o command de exclusão correspondente com a permissão do usuário. | protótipo inicial; `05-design/conversa-com-assistente` | RF-IA-CONVERSA-005 |
 | RN-IA-CONVERSA-007 | As sugestões iniciais são escolhidas pelo sistema entre uma lista fixa, conforme o papel do usuário (`RN-IDF-MEMBRO-012`): só entram ações que ele pode executar. No máximo 4 por vez. | derivado | RF-IA-CONVERSA-006 |
 | RN-IA-CONVERSA-008 | Sem ferramenta para o pedido ou sem permissão: o assistente informa, não simula a ação e não procura caminhos alternativos para obter o mesmo efeito. Assunto sem relação com o app recebe resposta breve e uma sugestão do que ele faz. | derivado | RF-IA-CONVERSA-007 |
-| RN-IA-CONVERSA-009 | O assistente só afirma sucesso quando a ferramenta confirma sucesso. Em falha, o sistema mostra a mensagem de erro do catálogo e o que foi e o que não foi concluído; "Tentar de novo" repete só o que falhou, com a mesma chave de idempotência. | derivado | RF-IA-CONVERSA-008 |
+| RN-IA-CONVERSA-009 | O assistente só afirma sucesso quando a ferramenta confirma sucesso. Em falha, o sistema mostra a mensagem de erro do catálogo e o que foi e o que não foi concluído; "Tentar de novo" repete só o que falhou. Se a tentativa não fez nada, a nova toma o lugar dela na conversa; se fez algo, a anterior fica com os cartões, e o novo pedido entra embaixo. A repetição automática de uma chamada usa a mesma chave de idempotência; uma tentativa nova usa outra. | derivado | RF-IA-CONVERSA-008 |
 | RN-IA-CONVERSA-010 | O histórico de conversa é privado de cada usuário; nenhum outro membro o vê. O usuário pode apagar uma conversa ou todas a qualquer momento; retenção de 90 dias sem mensagens novas (`RNF-PRIV-007`). Excluir a conta apaga o histórico (`RN-IDF-AUTH-010`). Apagar a conversa não desfaz ações nem apaga o registro de auditoria (`RN-IA-LIMITES-010`). | (decidido em 2026-12-07, PQ-039) | RF-IA-CONVERSA-009 |
 | RN-IA-CONVERSA-011 | Ações que dependem do dispositivo (compartilhar pela folha nativa, ler código de barras, escolher ou tirar foto) são entregues como botão no cartão; o recurso só é acionado pelo toque do usuário. O assistente nunca envia mensagens, e-mails ou SMS. Onde o recurso não existe (web-app sem câmera), o botão não é oferecido. | pedido (iteração 3); (decidido em 2026-12-13, IA-P-08) | RF-IA-CONVERSA-010 |
 | RN-IA-CONVERSA-012 | O título da conversa é o começo do primeiro pedido (até 60 caracteres), definido pelo sistema. Ao reabrir uma conversa, confirmações e propostas pendentes aparecem como encerradas: nada antigo pode ser confirmado. | derivado | RF-IA-CONVERSA-009 |
