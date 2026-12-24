@@ -12284,6 +12284,25 @@
         "web:assistant"
       ]
     },
+    "assistant.view.people": {
+      "en-US": "{count} people",
+      "pt-BR": "{count} pessoas",
+      "parametros": [
+        "count:number"
+      ],
+      "destinos": [
+        "web:assistant"
+      ],
+      "nota": "Subtítulo do cartão do cardápio da semana, montado pelo api-agente no idioma do pedido; os clientes só mostram."
+    },
+    "assistant.view.peopleOne": {
+      "en-US": "1 person",
+      "pt-BR": "1 pessoa",
+      "destinos": [
+        "web:assistant"
+      ],
+      "nota": "Singular de assistant.view.people."
+    },
     "assistant.view.howTo": {
       "en-US": "How to do it",
       "pt-BR": "Como fazer",
@@ -12735,8 +12754,8 @@
       ]
     },
     "assistant.workout.limit": {
-      "en-US": "Weight goes up to {max} kg. Nothing was logged.",
-      "pt-BR": "A carga vai até {max} kg. Nada foi registrado.",
+      "en-US": "Weight goes up to {max}. Nothing was logged.",
+      "pt-BR": "A carga vai até {max}. Nada foi registrado.",
       "destinos": [
         "android:assistant",
         "ios:assistant",
@@ -19649,6 +19668,41 @@
       ],
       "nota": "next: workouts.dayWithName."
     },
+    "summary.bringToWorkout": {
+      "en-US": "Take to the workout",
+      "pt-BR": "Levar para o treino",
+      "destinos": [
+        "web:workouts"
+      ]
+    },
+    "summary.updateAction": {
+      "en-US": "Update workout",
+      "pt-BR": "Atualizar treino",
+      "destinos": [
+        "web:workouts"
+      ]
+    },
+    "summary.saveNewAction": {
+      "en-US": "Save new workout",
+      "pt-BR": "Salvar treino novo",
+      "destinos": [
+        "web:workouts"
+      ]
+    },
+    "summary.workoutUpdated": {
+      "en-US": "Workout updated.",
+      "pt-BR": "Treino atualizado.",
+      "destinos": [
+        "web:workouts"
+      ]
+    },
+    "summary.workoutChanged": {
+      "en-US": "The workout changed after this session. Nothing was updated.",
+      "pt-BR": "O treino mudou depois desta sessão. Nada foi atualizado.",
+      "destinos": [
+        "web:workouts"
+      ]
+    },
     "summary.savedPlain": {
       "en-US": "Workout saved.",
       "pt-BR": "Treino salvo.",
@@ -24591,6 +24645,7 @@
       "en-US": "That did not work. Nothing changed. Try again.",
       "pt-BR": "Não deu certo. Nada mudou. Tente de novo.",
       "destinos": [
+        "web:admin-shell",
         "web:admin-users-families",
         "web:admin-catalog",
         "web:admin-assistant",
@@ -24914,6 +24969,113 @@
     "opsLogin.usePasskey": {
       "en-US": "Use passkey",
       "pt-BR": "Usar passkey",
+      "destinos": [
+        "web:admin-shell"
+      ]
+    },
+    "opsLogin.approveOverline": {
+      "en-US": "Requested by {client}",
+      "pt-BR": "Pedido pelo {client}",
+      "parametros": [
+        "client"
+      ],
+      "destinos": [
+        "web:admin-shell"
+      ]
+    },
+    "opsLogin.approveTitle": {
+      "en-US": "Approve this action?",
+      "pt-BR": "Aprovar esta ação?",
+      "destinos": [
+        "web:admin-shell"
+      ]
+    },
+    "opsLogin.approveTarget": {
+      "en-US": "Target",
+      "pt-BR": "Alvo",
+      "destinos": [
+        "web:admin-shell"
+      ]
+    },
+    "opsLogin.approveEffect": {
+      "en-US": "What will happen",
+      "pt-BR": "O que vai acontecer",
+      "destinos": [
+        "web:admin-shell"
+      ]
+    },
+    "opsLogin.approveReason": {
+      "en-US": "Reason",
+      "pt-BR": "Motivo",
+      "destinos": [
+        "web:admin-shell"
+      ]
+    },
+    "opsLogin.approveNote": {
+      "en-US": "Your passkey allows only this action, once. Check the target and the effect first.",
+      "pt-BR": "Sua passkey libera só esta ação, uma única vez. Confira antes o alvo e o efeito.",
+      "destinos": [
+        "web:admin-shell"
+      ]
+    },
+    "opsLogin.approveUntil": {
+      "en-US": "This request is good until {time}.",
+      "pt-BR": "Este pedido vale até {time}.",
+      "parametros": [
+        "time"
+      ],
+      "destinos": [
+        "web:admin-shell"
+      ]
+    },
+    "opsLogin.approve": {
+      "en-US": "Approve with passkey",
+      "pt-BR": "Aprovar com passkey",
+      "destinos": [
+        "web:admin-shell"
+      ]
+    },
+    "opsLogin.approvedTitle": {
+      "en-US": "Action approved",
+      "pt-BR": "Ação aprovada",
+      "destinos": [
+        "web:admin-shell"
+      ]
+    },
+    "opsLogin.approvedBody": {
+      "en-US": "Go back to {client} and confirm to finish. Until then, nothing changes.",
+      "pt-BR": "Volte ao {client} e confirme para concluir. Até lá, nada muda.",
+      "parametros": [
+        "client"
+      ],
+      "destinos": [
+        "web:admin-shell"
+      ]
+    },
+    "opsLogin.approvalRefusedTitle": {
+      "en-US": "Request refused",
+      "pt-BR": "Pedido recusado",
+      "destinos": [
+        "web:admin-shell"
+      ]
+    },
+    "opsLogin.approvalRefusedBody": {
+      "en-US": "Nothing was done. You can close this page.",
+      "pt-BR": "Nada foi feito. Você pode fechar esta página.",
+      "destinos": [
+        "web:admin-shell"
+      ]
+    },
+    "opsLogin.approvalGoneTitle": {
+      "en-US": "This request is no longer valid",
+      "pt-BR": "Este pedido não vale mais",
+      "destinos": [
+        "web:admin-shell"
+      ]
+    },
+    "opsLogin.approvalGoneBody": {
+      "en-US": "Nothing was done here. Ask for the action again in the AI client to get another link.",
+      "pt-BR": "Nada foi feito por aqui. Peça a ação de novo no cliente de IA para receber outro link.",
       "destinos": [
         "web:admin-shell"
       ]

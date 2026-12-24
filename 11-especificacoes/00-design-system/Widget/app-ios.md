@@ -7,7 +7,7 @@ componente_ds: Widget
 componente: app-ios
 deriva_de: [05-design/design-system/componentes/3-aprovado/Widget]
 afeta: [app-ios]
-base: 96d09a392d0cf22a
+base: 4a164ff3fa7353b8
 atualizado: 2026-12-24
 ---
 
@@ -64,7 +64,7 @@ _Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numer
 
 | Tipo | Artefato | Hash |
 |---|---|---|
-| Componente | `Widget` | `37e87a4e34bfb7b9` |
+| Componente | `Widget` | `0a61678c72b64566` |
 <!-- gerado:fim -->
 
 ## Notas de implementação
@@ -79,3 +79,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 |---|---|---|
 | 2026-12-22 | criada | gerada a partir do componente do design system |
 | 2026-12-24 | base alterada | Componente `Widget` (322dbe14→37e87a4e) |
+| 2026-12-24 | base alterada | Componente `Widget` (37e87a4e→0a61678c) |

@@ -23,7 +23,7 @@ export type ToolOutcome =
   | { readonly state: 'ok'; readonly result: unknown; readonly card?: MessagePart; readonly shown?: readonly MessagePart[]; readonly notices?: readonly NoticePart[] }
   /**
    * Changed without confirmation. Whoever records the action gives a result card its `actionId`, and its "Desfazer" when
-   * there is an `undo`. Without a card, `data` is what the model tells the person.
+   * there is an `undo`. `data` is what the model tells the person: all of it without a card, or what the card does not say.
    */
   | { readonly state: 'done'; readonly card?: MessagePart; readonly undo?: PendingCommand; readonly data?: unknown; readonly shown?: readonly MessagePart[]; readonly notices?: readonly NoticePart[] }
   /** Nothing was changed: the action waits for the touch of the person. */

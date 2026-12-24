@@ -1,0 +1,71 @@
+// CMD-AdminGenerateWeeklyMenu and -UpdateMenuMeal (RF-BKO-API-003): the family's menu commands, for the operators.
+
+import { DomainError, NotFoundError } from '@mfp/service-kit/errors';
+import { restrictionWarnings } from '../domain/diary.ts';
+import type { MemberRestrictions } from '../domain/member-data.ts';
+import type { MenuMeal, WeeklyMenu } from '../domain/menu.ts';
+import type { Recipe } from '../domain/recipe.ts';
+import { mirrorOf, type Change, type Described, type ReadOf } from './admin-mirror.ts';
+import { MEAL_NAMES, dayInWords } from './admin-texts.ts';
+import { menuCommands, type GenerateWeeklyMenuBody, type MenuDeps, type UpdateMenuMealBody } from './menu-commands.ts';
+
+const STATUS_NAMES: Readonly<Record<WeeklyMenu['status'], string>> = { draft: 'rascunho', approved: 'aprovado' };
+
+const describeGeneration = ({ before, after }: Change<WeeklyMenu>): Described => {
+  if (!after) throw new Error('A generation always leaves a menu.');
+  const week = dayInWords(after.weekStart);
+  return {
+    effect: `${before ? `O cardápio da semana de ${week}, que está ${before.status === 'approved' ? 'aprovado' : 'em rascunho'}, é substituído por` : `A semana de ${week} ganha`} um rascunho com ${after.meals.length} refeições. A família continua decidindo se aprova.`,
+    changes: [
+      { field: 'week', after: after.weekStart },
+      { field: 'status', ...(before ? { before: STATUS_NAMES[before.status] } : {}), after: STATUS_NAMES[after.status] },
+    ],
+  };
+};
+
+/** What the app warns about before a swap. Whose restriction it is, and which, stays out: the trail keeps no health data. */
+const swapWarnings = ({ meal, recipe }: MenuMeal, readOf: ReadOf): string[] => {
+  const chosen = readOf<Recipe>('recipe').find((r) => r.recipeId === recipe.recipeId);
+  return [
+    ...(chosen && !chosen.meals.includes(meal) ? [`A receita não é indicada para ${MEAL_NAMES[meal]}.`] : []),
+    ...(readOf<MemberRestrictions>('restrictions').some((r) => restrictionWarnings(recipe, r).length > 0) ? ['A receita não combina com a restrição alimentar de alguém da família.'] : []),
+  ];
+};
+
+/** The meal is found by its place in the week: the command may read the menu twice, so the objects do not tell what changed. */
+const describeMeal = ({ before, after }: Change<WeeklyMenu>, readOf: ReadOf, place: UpdateMenuMealBody): Described => {
+  if (!after) throw new Error('A change of a meal always leaves a menu.');
+  const inPlace = ({ date, meal }: MenuMeal) => date === place.date && meal === place.meal;
+  const old = before?.meals.find(inPlace);
+  const current = after.meals.find(inPlace);
+  const swapped = old?.recipe.recipeId !== current?.recipe.recipeId;
+  const where = `${MEAL_NAMES[place.meal]} de ${dayInWords(place.date)}`;
+  const nameOf = (meal: MenuMeal | undefined) => (meal ? `"${meal.recipe.name}"` : 'nada');
+  return {
+    effect: [
+      swapped ? `No ${where}, sai ${nameOf(old)} e entra ${nameOf(current)}.` : `No ${where}, mudam as porções de ${nameOf(current)}.`,
+      ...(swapped && current ? swapWarnings(current, readOf) : []),
+      after.status === 'approved' ? 'O cardápio continua aprovado, e a alteração fica registrada nele.' : 'O cardápio continua em rascunho.',
+    ].join(' '),
+    changes: [
+      { field: 'meal', after: `${MEAL_NAMES[place.meal]} de ${place.date}` },
+      // The servings follow the target of each member, so the trail only says that they changed.
+      swapped
+        ? { field: 'recipe', ...(old ? { before: old.recipe.name } : {}), ...(current ? { after: current.recipe.name } : {}) }
+        : { field: 'servings' },
+    ],
+  };
+};
+
+/** Scenario "Regra do domínio recusa": here the recipe is a value of the request, not what the operator looks for. */
+const refuseUnknownRecipe = (error: unknown): never => {
+  if (error instanceof NotFoundError && error.code === 'recipe-not-found') throw new DomainError(error.code, error.message, 422);
+  throw error;
+};
+
+export const adminMenuCommands = (deps: MenuDeps) => ({
+  generateWeeklyMenu: mirrorOf<MenuDeps, GenerateWeeklyMenuBody, WeeklyMenu>(deps, 'menu', (d) => menuCommands(d).generateWeeklyMenu, describeGeneration),
+  updateMenuMeal: mirrorOf<MenuDeps, UpdateMenuMealBody, WeeklyMenu>(deps, 'menu', (d) => (envelope, body) => menuCommands(d).updateMenuMeal(envelope, body).catch(refuseUnknownRecipe), describeMeal),
+});
+
+export type AdminMenuCommands = ReturnType<typeof adminMenuCommands>;
