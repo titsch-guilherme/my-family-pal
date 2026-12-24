@@ -31647,8 +31647,8 @@
       ]
     },
     "stars.adjust": {
-      "en-US": "Adjust stars",
-      "pt-BR": "Ajustar estrelas",
+      "en-US": "Adjust",
+      "pt-BR": "Ajustar",
       "destinos": [
         "web:tasks"
       ]
@@ -31685,8 +31685,8 @@
       ]
     },
     "stars.amount": {
-      "en-US": "How many",
-      "pt-BR": "Quantas",
+      "en-US": "Amount",
+      "pt-BR": "Quantidade",
       "destinos": [
         "web:tasks"
       ]
