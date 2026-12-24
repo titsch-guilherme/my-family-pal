@@ -11,8 +11,10 @@
 //   RF-IDF-MEMBRO-002  · C01 Conteúdo do perfil
 //   RF-IDF-MEMBRO-008  · C02 Usuário abre o próprio perfil
 //   RF-IDF-MEMBRO-009  · C01 Adulto edita o próprio nome
+// After each change the screen the person came from shows it at once and keeps it while the projection catches up, and
+// the reads wait for the version the command wrote (ADR-0078, RN-APP-DADOS-008).
 // Also walks, outside the matrix of the web: RF-IDF-MEMBRO-004 (profile without an account) and the dependent's name.
-import { expect, openSignIn, signInWithPassword, test } from '../../support/journey.mjs';
+import { expect, openSignIn, signInWithPassword, stays, test, watchVersions } from '../../support/journey.mjs';
 
 const NAME = 'Lia Teste';
 const NEW_NAME = 'Lia Souza';
@@ -23,6 +25,7 @@ const familyTab = (page) => page.getByRole('navigation', { name: 'Navegação pr
 const members = (page) => page.getByRole('link', { name: /Conta Google ·|Menor de idade|Convite/ });
 
 test('[RF-IDF-FAMILIA-002][RF-IDF-FAMILIA-003][RF-IDF-FAMILIA-006][RF-IDF-FAMILIA-007][RF-IDF-MEMBRO-001][RF-IDF-MEMBRO-002][RF-IDF-MEMBRO-004][RF-IDF-MEMBRO-008][RF-IDF-MEMBRO-009] 02 administrar a família', async ({ page, env, accounts, browser }) => {
+  const versions = watchVersions(page, 'family');
   const account = await test.step('pré-voo: conta de teste vazia; entra, aceita os termos e cria a família', async () => {
     const created = await accounts.create(NAME);
     await openSignIn(page, env);
@@ -53,6 +56,9 @@ test('[RF-IDF-FAMILIA-002][RF-IDF-FAMILIA-003][RF-IDF-FAMILIA-006][RF-IDF-FAMILI
     await expect(dialog(page)).toBeHidden();
     await expect(page.getByText(FAMILY).first()).toBeVisible();
     await expect(page.getByText('Família de Lia')).toHaveCount(0);
+    await stays(page, (timeout) => expect(page.getByText('Família de Lia')).toHaveCount(0, { timeout }));
+    await versions.caughtUp('RenameFamily');
+    await expect(page.getByText(FAMILY).first()).toBeVisible();
   });
 
   await test.step('adicionar membro: marcar "É dependente" mostra o aviso de dados e troca o convite por "Adicionar à família"', async () => {
@@ -79,6 +85,10 @@ test('[RF-IDF-FAMILIA-002][RF-IDF-FAMILIA-003][RF-IDF-FAMILIA-006][RF-IDF-FAMILI
     await expect(row).toContainText('Bia');
     await expect(row).toContainText('Menor de idade · gerenciado por você');
     await expect(row).toContainText('Dependente');
+    // The list she came from keeps Bia while the projection catches up.
+    await stays(page, (timeout) => expect(members(page)).toHaveCount(2, { timeout }));
+    await versions.caughtUp('AddDependent');
+    await expect(members(page).nth(1)).toContainText('Bia');
   });
 
   await test.step('perfil do dependente: "Você controla tudo", atalhos, conta opcional sem vínculo e as ações', async () => {
@@ -101,6 +111,9 @@ test('[RF-IDF-FAMILIA-002][RF-IDF-FAMILIA-003][RF-IDF-FAMILIA-006][RF-IDF-FAMILI
     await dialog(page).getByRole('textbox', { name: 'Nome' }).fill('Bia Maria');
     await dialog(page).getByRole('button', { name: 'Salvar' }).click();
     await expect(page.getByRole('heading', { name: 'Bia Maria', level: 2 })).toBeVisible();
+    await expect(members(page).nth(1)).toContainText('Bia Maria');
+    await stays(page, (timeout) => expect(members(page).nth(1)).toContainText('Bia Maria', { timeout }));
+    await versions.caughtUp('UpdateMemberProfile');
     await expect(members(page).nth(1)).toContainText('Bia Maria');
   });
 
@@ -157,6 +170,9 @@ test('[RF-IDF-FAMILIA-002][RF-IDF-FAMILIA-003][RF-IDF-FAMILIA-006][RF-IDF-FAMILI
     await expect(page.getByText('Perfil de Bia Maria removido.')).toBeVisible();
     await expect(members(page)).toHaveCount(1);
     await expect(page.getByText('Bia Maria')).toHaveCount(0);
+    await stays(page, (timeout) => expect(members(page)).toHaveCount(1, { timeout }));
+    await versions.caughtUp('RemoveMember');
+    await expect(members(page)).toHaveCount(1);
   });
   // Cleanup: the `accounts` fixture deletes the test account by the API, pass or fail (RF-IDF-TESTE-004).
 });

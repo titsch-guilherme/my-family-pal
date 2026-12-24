@@ -3,7 +3,7 @@ id: HU-IA-FERRAMENTAS
 status: rascunho
 deriva_de: [01-requisitos-funcionais/04-assistente-ia/capacidades/catalogo-de-ferramentas]
 afeta: [api-agente, servico-identidade-familia, servico-alimentacao, servico-saude]
-atualizado: 2026-12-13
+atualizado: 2026-12-24
 ---
 
 # historias-de-usuario — catalogo-de-ferramentas
@@ -64,6 +64,7 @@ Cenário: Ficha vem do contrato
 Cenário: Sem atalho de dados
   Dado uma ferramenta do catálogo
   Então ela corresponde a um command ou query publicado do serviço dono da capacidade
+  Ou só mostra um cartão ou botões na conversa, sem ler nem gravar dados (propostas, perguntas com botões e "Escolher foto")
   E não existe ferramenta que leia ou grave dados por outro caminho
 
 Cenário: Ferramenta de proposta não grava
@@ -89,7 +90,8 @@ Cenário: Ferramenta de proposta não grava
 ```gherkin
 Cenário: Membro não vê ferramentas de administrador
   Dado que o usuário do chat tem papel Membro
-  Então as ferramentas create_invite, cancel_invite, remove_member, promote_member_to_admin e add_dependent_member não são oferecidas ao modelo na conversa
+  Então as ferramentas que o contrato reserva ao administrador (create_invite, rename_family, promote_member_to_admin e revoke_admin_role) não são oferecidas ao modelo na conversa
+  E as que todo adulto pode usar com um dependente (add_dependent_member, remove_member e cancel_invite) são oferecidas, e o serviço decide pelo membro-alvo (RN-IDF-MEMBRO-003)
 
 Cenário: Dependente com conta
   Dado que o usuário do chat é dependente com conta vinculada

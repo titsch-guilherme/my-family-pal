@@ -3,10 +3,10 @@
   "titulo": "08-tarefas-e-calendario",
   "sigla": "TAR",
   "data": "2026-12-24",
-  "gerado_em": "2026-12-24T02:01:21",
+  "gerado_em": "2026-12-24T11:23:52",
   "total_rf": 51,
-  "prontos": 0,
-  "percentual": 0.0,
+  "prontos": 51,
+  "percentual": 100.0,
   "rfs": [
     {
       "id": "RF-TAR-AGENDA-001",
@@ -87,42 +87,42 @@
           "grupo": "Arquitetura",
           "chave": "schema",
           "rotulo": "Schema em codigo/contratos",
-          "status": "falha",
-          "detalhe": "Sem schema: CMD-FinishCalendarConnection, CMD-StartCalendarConnection, EVT-CalendarAccountConnected"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Arquitetura",
           "chave": "rnf",
           "rotulo": "RNF citados existem",
           "status": "ok",
-          "detalhe": "RNF-PRIV-018, RNF-SEG-016"
+          "detalhe": "RNF-PRIV-018, RNF-SEG-021"
         },
         {
           "grupo": "Design",
           "chave": "tela",
           "rotulo": "Tela desenhada",
-          "status": "falha",
-          "detalhe": "Nenhuma tela em 05-design/telas/<etapa>/tarefas-e-calendario/ cita o RF. Matriz: a desenhar"
+          "status": "ok",
+          "detalhe": "AgendasConectadas"
         },
         {
           "grupo": "Design",
           "chave": "tela_aprovada",
           "rotulo": "Telas aprovadas",
-          "status": "na",
+          "status": "ok",
           "detalhe": ""
         },
         {
           "grupo": "Design",
           "chave": "tamanhos",
           "rotulo": "Layouts por tamanho de tela",
-          "status": "na",
-          "detalhe": ""
+          "status": "ok",
+          "detalhe": "celular, foldable, tablet e web declarados em todas as telas"
         },
         {
           "grupo": "Design",
           "chave": "componentes",
           "rotulo": "Componentes aprovados",
-          "status": "na",
+          "status": "ok",
           "detalhe": ""
         },
         {
@@ -133,9 +133,9 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 2,
+      "falhas": 0,
       "avisos": 1,
-      "pronto": false
+      "pronto": true
     },
     {
       "id": "RF-TAR-AGENDA-002",
@@ -216,42 +216,42 @@
           "grupo": "Arquitetura",
           "chave": "schema",
           "rotulo": "Schema em codigo/contratos",
-          "status": "falha",
-          "detalhe": "Sem schema: CMD-SubscribeCalendarLink, EVT-ExternalCalendarAdded"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Arquitetura",
           "chave": "rnf",
           "rotulo": "RNF citados existem",
           "status": "ok",
-          "detalhe": "RNF-PRIV-018, RNF-SEG-017"
+          "detalhe": "RNF-PRIV-018, RNF-SEG-022"
         },
         {
           "grupo": "Design",
           "chave": "tela",
           "rotulo": "Tela desenhada",
-          "status": "falha",
-          "detalhe": "Nenhuma tela em 05-design/telas/<etapa>/tarefas-e-calendario/ cita o RF. Matriz: a desenhar"
+          "status": "ok",
+          "detalhe": "AgendasConectadas"
         },
         {
           "grupo": "Design",
           "chave": "tela_aprovada",
           "rotulo": "Telas aprovadas",
-          "status": "na",
+          "status": "ok",
           "detalhe": ""
         },
         {
           "grupo": "Design",
           "chave": "tamanhos",
           "rotulo": "Layouts por tamanho de tela",
-          "status": "na",
-          "detalhe": ""
+          "status": "ok",
+          "detalhe": "celular, foldable, tablet e web declarados em todas as telas"
         },
         {
           "grupo": "Design",
           "chave": "componentes",
           "rotulo": "Componentes aprovados",
-          "status": "na",
+          "status": "ok",
           "detalhe": ""
         },
         {
@@ -262,9 +262,9 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 2,
+      "falhas": 0,
       "avisos": 1,
-      "pronto": false
+      "pronto": true
     },
     {
       "id": "RF-TAR-AGENDA-003",
@@ -345,8 +345,8 @@
           "grupo": "Arquitetura",
           "chave": "schema",
           "rotulo": "Schema em codigo/contratos",
-          "status": "falha",
-          "detalhe": "Sem schema: CMD-UpdateExternalCalendar, EVT-ExternalCalendarUpdated, QRY-ListCalendarConnections"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Arquitetura",
@@ -359,28 +359,28 @@
           "grupo": "Design",
           "chave": "tela",
           "rotulo": "Tela desenhada",
-          "status": "falha",
-          "detalhe": "Nenhuma tela em 05-design/telas/<etapa>/tarefas-e-calendario/ cita o RF. Matriz: a desenhar"
+          "status": "ok",
+          "detalhe": "AgendasConectadas, Calendario"
         },
         {
           "grupo": "Design",
           "chave": "tela_aprovada",
           "rotulo": "Telas aprovadas",
-          "status": "na",
+          "status": "ok",
           "detalhe": ""
         },
         {
           "grupo": "Design",
           "chave": "tamanhos",
           "rotulo": "Layouts por tamanho de tela",
-          "status": "na",
-          "detalhe": ""
+          "status": "ok",
+          "detalhe": "celular, foldable, tablet e web declarados em todas as telas"
         },
         {
           "grupo": "Design",
           "chave": "componentes",
           "rotulo": "Componentes aprovados",
-          "status": "na",
+          "status": "ok",
           "detalhe": ""
         },
         {
@@ -391,9 +391,9 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 2,
+      "falhas": 0,
       "avisos": 1,
-      "pronto": false
+      "pronto": true
     },
     {
       "id": "RF-TAR-AGENDA-004",
@@ -474,8 +474,8 @@
           "grupo": "Arquitetura",
           "chave": "schema",
           "rotulo": "Schema em codigo/contratos",
-          "status": "falha",
-          "detalhe": "Sem schema: CMD-RefreshExternalCalendar, EVT-ExternalCalendarSynced, QRY-ListCalendarConnections"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Arquitetura",
@@ -488,28 +488,28 @@
           "grupo": "Design",
           "chave": "tela",
           "rotulo": "Tela desenhada",
-          "status": "falha",
-          "detalhe": "Nenhuma tela em 05-design/telas/<etapa>/tarefas-e-calendario/ cita o RF. Matriz: a desenhar"
+          "status": "ok",
+          "detalhe": "AgendasConectadas, Calendario"
         },
         {
           "grupo": "Design",
           "chave": "tela_aprovada",
           "rotulo": "Telas aprovadas",
-          "status": "na",
+          "status": "ok",
           "detalhe": ""
         },
         {
           "grupo": "Design",
           "chave": "tamanhos",
           "rotulo": "Layouts por tamanho de tela",
-          "status": "na",
-          "detalhe": ""
+          "status": "ok",
+          "detalhe": "celular, foldable, tablet e web declarados em todas as telas"
         },
         {
           "grupo": "Design",
           "chave": "componentes",
           "rotulo": "Componentes aprovados",
-          "status": "na",
+          "status": "ok",
           "detalhe": ""
         },
         {
@@ -520,9 +520,9 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 2,
+      "falhas": 0,
       "avisos": 1,
-      "pronto": false
+      "pronto": true
     },
     {
       "id": "RF-TAR-AGENDA-005",
@@ -597,14 +597,14 @@
           "chave": "contratos",
           "rotulo": "Contratos no catálogo",
           "status": "ok",
-          "detalhe": "CMD-FinishCalendarConnection, CMD-StartCalendarConnection, EVT-CalendarConnectionBroken, QRY-ListCalendarConnections"
+          "detalhe": "CMD-FinishCalendarConnection, CMD-StartCalendarConnection, CMD-SubscribeCalendarLink, EVT-CalendarConnectionBroken, QRY-ListCalendarConnections"
         },
         {
           "grupo": "Arquitetura",
           "chave": "schema",
           "rotulo": "Schema em codigo/contratos",
-          "status": "falha",
-          "detalhe": "Sem schema: CMD-FinishCalendarConnection, CMD-StartCalendarConnection, EVT-CalendarConnectionBroken, QRY-ListCalendarConnections"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Arquitetura",
@@ -617,28 +617,28 @@
           "grupo": "Design",
           "chave": "tela",
           "rotulo": "Tela desenhada",
-          "status": "falha",
-          "detalhe": "Nenhuma tela em 05-design/telas/<etapa>/tarefas-e-calendario/ cita o RF. Matriz: a desenhar"
+          "status": "ok",
+          "detalhe": "AgendasConectadas, Calendario"
         },
         {
           "grupo": "Design",
           "chave": "tela_aprovada",
           "rotulo": "Telas aprovadas",
-          "status": "na",
+          "status": "ok",
           "detalhe": ""
         },
         {
           "grupo": "Design",
           "chave": "tamanhos",
           "rotulo": "Layouts por tamanho de tela",
-          "status": "na",
-          "detalhe": ""
+          "status": "ok",
+          "detalhe": "celular, foldable, tablet e web declarados em todas as telas"
         },
         {
           "grupo": "Design",
           "chave": "componentes",
           "rotulo": "Componentes aprovados",
-          "status": "na",
+          "status": "ok",
           "detalhe": ""
         },
         {
@@ -649,9 +649,9 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 2,
+      "falhas": 0,
       "avisos": 1,
-      "pronto": false
+      "pronto": true
     },
     {
       "id": "RF-TAR-AGENDA-006",
@@ -732,8 +732,8 @@
           "grupo": "Arquitetura",
           "chave": "schema",
           "rotulo": "Schema em codigo/contratos",
-          "status": "falha",
-          "detalhe": "Sem schema: CMD-DisconnectCalendarAccount, CMD-RemoveExternalCalendar, EVT-CalendarAccountDisconnected, EVT-ExternalCalendarRemoved"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Arquitetura",
@@ -746,28 +746,28 @@
           "grupo": "Design",
           "chave": "tela",
           "rotulo": "Tela desenhada",
-          "status": "falha",
-          "detalhe": "Nenhuma tela em 05-design/telas/<etapa>/tarefas-e-calendario/ cita o RF. Matriz: a desenhar"
+          "status": "ok",
+          "detalhe": "AgendasConectadas"
         },
         {
           "grupo": "Design",
           "chave": "tela_aprovada",
           "rotulo": "Telas aprovadas",
-          "status": "na",
+          "status": "ok",
           "detalhe": ""
         },
         {
           "grupo": "Design",
           "chave": "tamanhos",
           "rotulo": "Layouts por tamanho de tela",
-          "status": "na",
-          "detalhe": ""
+          "status": "ok",
+          "detalhe": "celular, foldable, tablet e web declarados em todas as telas"
         },
         {
           "grupo": "Design",
           "chave": "componentes",
           "rotulo": "Componentes aprovados",
-          "status": "na",
+          "status": "ok",
           "detalhe": ""
         },
         {
@@ -778,9 +778,9 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 2,
+      "falhas": 0,
       "avisos": 1,
-      "pronto": false
+      "pronto": true
     },
     {
       "id": "RF-TAR-MODELO-001",
@@ -861,8 +861,8 @@
           "grupo": "Arquitetura",
           "chave": "schema",
           "rotulo": "Schema em codigo/contratos",
-          "status": "falha",
-          "detalhe": "Sem schema: CMD-SaveTaskTemplate, EVT-TaskTemplateSaved"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Arquitetura",
@@ -875,28 +875,28 @@
           "grupo": "Design",
           "chave": "tela",
           "rotulo": "Tela desenhada",
-          "status": "falha",
-          "detalhe": "Nenhuma tela em 05-design/telas/<etapa>/tarefas-e-calendario/ cita o RF. Matriz: a desenhar"
+          "status": "ok",
+          "detalhe": "CaixaTarefas, FormularioTarefa"
         },
         {
           "grupo": "Design",
           "chave": "tela_aprovada",
           "rotulo": "Telas aprovadas",
-          "status": "na",
+          "status": "ok",
           "detalhe": ""
         },
         {
           "grupo": "Design",
           "chave": "tamanhos",
           "rotulo": "Layouts por tamanho de tela",
-          "status": "na",
-          "detalhe": ""
+          "status": "ok",
+          "detalhe": "celular, foldable, tablet e web declarados em todas as telas"
         },
         {
           "grupo": "Design",
           "chave": "componentes",
           "rotulo": "Componentes aprovados",
-          "status": "na",
+          "status": "ok",
           "detalhe": ""
         },
         {
@@ -907,9 +907,9 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 2,
+      "falhas": 0,
       "avisos": 1,
-      "pronto": false
+      "pronto": true
     },
     {
       "id": "RF-TAR-MODELO-002",
@@ -990,8 +990,8 @@
           "grupo": "Arquitetura",
           "chave": "schema",
           "rotulo": "Schema em codigo/contratos",
-          "status": "falha",
-          "detalhe": "Sem schema: CMD-CreateChore, CMD-CreateRoutine, QRY-ListTaskTemplates"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Arquitetura",
@@ -1004,28 +1004,28 @@
           "grupo": "Design",
           "chave": "tela",
           "rotulo": "Tela desenhada",
-          "status": "falha",
-          "detalhe": "Nenhuma tela em 05-design/telas/<etapa>/tarefas-e-calendario/ cita o RF. Matriz: a desenhar"
+          "status": "ok",
+          "detalhe": "CaixaTarefas, FormularioTarefa"
         },
         {
           "grupo": "Design",
           "chave": "tela_aprovada",
           "rotulo": "Telas aprovadas",
-          "status": "na",
+          "status": "ok",
           "detalhe": ""
         },
         {
           "grupo": "Design",
           "chave": "tamanhos",
           "rotulo": "Layouts por tamanho de tela",
-          "status": "na",
-          "detalhe": ""
+          "status": "ok",
+          "detalhe": "celular, foldable, tablet e web declarados em todas as telas"
         },
         {
           "grupo": "Design",
           "chave": "componentes",
           "rotulo": "Componentes aprovados",
-          "status": "na",
+          "status": "ok",
           "detalhe": ""
         },
         {
@@ -1036,9 +1036,9 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 2,
+      "falhas": 0,
       "avisos": 1,
-      "pronto": false
+      "pronto": true
     },
     {
       "id": "RF-TAR-MODELO-003",
@@ -1119,8 +1119,8 @@
           "grupo": "Arquitetura",
           "chave": "schema",
           "rotulo": "Schema em codigo/contratos",
-          "status": "falha",
-          "detalhe": "Sem schema: CMD-DeleteTaskTemplate, CMD-UpdateTaskTemplate, EVT-TaskTemplateDeleted"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Arquitetura",
@@ -1133,28 +1133,28 @@
           "grupo": "Design",
           "chave": "tela",
           "rotulo": "Tela desenhada",
-          "status": "falha",
-          "detalhe": "Nenhuma tela em 05-design/telas/<etapa>/tarefas-e-calendario/ cita o RF. Matriz: a desenhar"
+          "status": "ok",
+          "detalhe": "CaixaTarefas"
         },
         {
           "grupo": "Design",
           "chave": "tela_aprovada",
           "rotulo": "Telas aprovadas",
-          "status": "na",
+          "status": "ok",
           "detalhe": ""
         },
         {
           "grupo": "Design",
           "chave": "tamanhos",
           "rotulo": "Layouts por tamanho de tela",
-          "status": "na",
-          "detalhe": ""
+          "status": "ok",
+          "detalhe": "celular, foldable, tablet e web declarados em todas as telas"
         },
         {
           "grupo": "Design",
           "chave": "componentes",
           "rotulo": "Componentes aprovados",
-          "status": "na",
+          "status": "ok",
           "detalhe": ""
         },
         {
@@ -1165,9 +1165,9 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 2,
+      "falhas": 0,
       "avisos": 1,
-      "pronto": false
+      "pronto": true
     },
     {
       "id": "RF-TAR-CALENDARIO-001",
@@ -1248,8 +1248,8 @@
           "grupo": "Arquitetura",
           "chave": "schema",
           "rotulo": "Schema em codigo/contratos",
-          "status": "falha",
-          "detalhe": "Sem schema: QRY-GetEvent, QRY-ListCalendarEntries"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Arquitetura",
@@ -1262,28 +1262,28 @@
           "grupo": "Design",
           "chave": "tela",
           "rotulo": "Tela desenhada",
-          "status": "falha",
-          "detalhe": "Nenhuma tela em 05-design/telas/<etapa>/tarefas-e-calendario/ cita o RF. Matriz: a desenhar"
+          "status": "ok",
+          "detalhe": "Calendario"
         },
         {
           "grupo": "Design",
           "chave": "tela_aprovada",
           "rotulo": "Telas aprovadas",
-          "status": "na",
+          "status": "ok",
           "detalhe": ""
         },
         {
           "grupo": "Design",
           "chave": "tamanhos",
           "rotulo": "Layouts por tamanho de tela",
-          "status": "na",
-          "detalhe": ""
+          "status": "ok",
+          "detalhe": "celular, foldable, tablet e web declarados em todas as telas"
         },
         {
           "grupo": "Design",
           "chave": "componentes",
           "rotulo": "Componentes aprovados",
-          "status": "na",
+          "status": "ok",
           "detalhe": ""
         },
         {
@@ -1294,9 +1294,9 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 2,
+      "falhas": 0,
       "avisos": 1,
-      "pronto": false
+      "pronto": true
     },
     {
       "id": "RF-TAR-CALENDARIO-002",
@@ -1377,8 +1377,8 @@
           "grupo": "Arquitetura",
           "chave": "schema",
           "rotulo": "Schema em codigo/contratos",
-          "status": "falha",
-          "detalhe": "Sem schema: CMD-CreateEvent, EVT-CalendarEventCreated"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Arquitetura",
@@ -1391,28 +1391,28 @@
           "grupo": "Design",
           "chave": "tela",
           "rotulo": "Tela desenhada",
-          "status": "falha",
-          "detalhe": "Nenhuma tela em 05-design/telas/<etapa>/tarefas-e-calendario/ cita o RF. Matriz: a desenhar"
+          "status": "ok",
+          "detalhe": "FormularioEvento"
         },
         {
           "grupo": "Design",
           "chave": "tela_aprovada",
           "rotulo": "Telas aprovadas",
-          "status": "na",
+          "status": "ok",
           "detalhe": ""
         },
         {
           "grupo": "Design",
           "chave": "tamanhos",
           "rotulo": "Layouts por tamanho de tela",
-          "status": "na",
-          "detalhe": ""
+          "status": "ok",
+          "detalhe": "celular, foldable, tablet e web declarados em todas as telas"
         },
         {
           "grupo": "Design",
           "chave": "componentes",
           "rotulo": "Componentes aprovados",
-          "status": "na",
+          "status": "ok",
           "detalhe": ""
         },
         {
@@ -1423,9 +1423,9 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 2,
+      "falhas": 0,
       "avisos": 1,
-      "pronto": false
+      "pronto": true
     },
     {
       "id": "RF-TAR-CALENDARIO-003",
@@ -1506,8 +1506,8 @@
           "grupo": "Arquitetura",
           "chave": "schema",
           "rotulo": "Schema em codigo/contratos",
-          "status": "falha",
-          "detalhe": "Sem schema: CMD-DeleteEvent, CMD-UpdateEvent, EVT-CalendarEventDeleted, EVT-CalendarEventUpdated"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Arquitetura",
@@ -1520,28 +1520,28 @@
           "grupo": "Design",
           "chave": "tela",
           "rotulo": "Tela desenhada",
-          "status": "falha",
-          "detalhe": "Nenhuma tela em 05-design/telas/<etapa>/tarefas-e-calendario/ cita o RF. Matriz: a desenhar"
+          "status": "ok",
+          "detalhe": "Calendario, FormularioEvento"
         },
         {
           "grupo": "Design",
           "chave": "tela_aprovada",
           "rotulo": "Telas aprovadas",
-          "status": "na",
+          "status": "ok",
           "detalhe": ""
         },
         {
           "grupo": "Design",
           "chave": "tamanhos",
           "rotulo": "Layouts por tamanho de tela",
-          "status": "na",
-          "detalhe": ""
+          "status": "ok",
+          "detalhe": "celular, foldable, tablet e web declarados em todas as telas"
         },
         {
           "grupo": "Design",
           "chave": "componentes",
           "rotulo": "Componentes aprovados",
-          "status": "na",
+          "status": "ok",
           "detalhe": ""
         },
         {
@@ -1552,9 +1552,9 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 2,
+      "falhas": 0,
       "avisos": 1,
-      "pronto": false
+      "pronto": true
     },
     {
       "id": "RF-TAR-CALENDARIO-004",
@@ -1635,8 +1635,8 @@
           "grupo": "Arquitetura",
           "chave": "schema",
           "rotulo": "Schema em codigo/contratos",
-          "status": "falha",
-          "detalhe": "Sem schema: QRY-ListCalendarEntries"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Arquitetura",
@@ -1649,28 +1649,28 @@
           "grupo": "Design",
           "chave": "tela",
           "rotulo": "Tela desenhada",
-          "status": "falha",
-          "detalhe": "Nenhuma tela em 05-design/telas/<etapa>/tarefas-e-calendario/ cita o RF. Matriz: a desenhar"
+          "status": "ok",
+          "detalhe": "Calendario"
         },
         {
           "grupo": "Design",
           "chave": "tela_aprovada",
           "rotulo": "Telas aprovadas",
-          "status": "na",
+          "status": "ok",
           "detalhe": ""
         },
         {
           "grupo": "Design",
           "chave": "tamanhos",
           "rotulo": "Layouts por tamanho de tela",
-          "status": "na",
-          "detalhe": ""
+          "status": "ok",
+          "detalhe": "celular, foldable, tablet e web declarados em todas as telas"
         },
         {
           "grupo": "Design",
           "chave": "componentes",
           "rotulo": "Componentes aprovados",
-          "status": "na",
+          "status": "ok",
           "detalhe": ""
         },
         {
@@ -1681,9 +1681,9 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 2,
+      "falhas": 0,
       "avisos": 1,
-      "pronto": false
+      "pronto": true
     },
     {
       "id": "RF-TAR-CALENDARIO-005",
@@ -1764,8 +1764,8 @@
           "grupo": "Arquitetura",
           "chave": "schema",
           "rotulo": "Schema em codigo/contratos",
-          "status": "falha",
-          "detalhe": "Sem schema: QRY-SearchCalendar"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Arquitetura",
@@ -1778,28 +1778,28 @@
           "grupo": "Design",
           "chave": "tela",
           "rotulo": "Tela desenhada",
-          "status": "falha",
-          "detalhe": "Nenhuma tela em 05-design/telas/<etapa>/tarefas-e-calendario/ cita o RF. Matriz: a desenhar"
+          "status": "ok",
+          "detalhe": "Calendario"
         },
         {
           "grupo": "Design",
           "chave": "tela_aprovada",
           "rotulo": "Telas aprovadas",
-          "status": "na",
+          "status": "ok",
           "detalhe": ""
         },
         {
           "grupo": "Design",
           "chave": "tamanhos",
           "rotulo": "Layouts por tamanho de tela",
-          "status": "na",
-          "detalhe": ""
+          "status": "ok",
+          "detalhe": "celular, foldable, tablet e web declarados em todas as telas"
         },
         {
           "grupo": "Design",
           "chave": "componentes",
           "rotulo": "Componentes aprovados",
-          "status": "na",
+          "status": "ok",
           "detalhe": ""
         },
         {
@@ -1810,9 +1810,9 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 2,
+      "falhas": 0,
       "avisos": 1,
-      "pronto": false
+      "pronto": true
     },
     {
       "id": "RF-TAR-CALENDARIO-006",
@@ -1893,8 +1893,8 @@
           "grupo": "Arquitetura",
           "chave": "schema",
           "rotulo": "Schema em codigo/contratos",
-          "status": "falha",
-          "detalhe": "Sem schema: QRY-ListCalendarEntries"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Arquitetura",
@@ -1907,28 +1907,28 @@
           "grupo": "Design",
           "chave": "tela",
           "rotulo": "Tela desenhada",
-          "status": "falha",
-          "detalhe": "Nenhuma tela em 05-design/telas/<etapa>/tarefas-e-calendario/ cita o RF. Matriz: a desenhar"
+          "status": "ok",
+          "detalhe": "Calendario"
         },
         {
           "grupo": "Design",
           "chave": "tela_aprovada",
           "rotulo": "Telas aprovadas",
-          "status": "na",
+          "status": "ok",
           "detalhe": ""
         },
         {
           "grupo": "Design",
           "chave": "tamanhos",
           "rotulo": "Layouts por tamanho de tela",
-          "status": "na",
-          "detalhe": ""
+          "status": "ok",
+          "detalhe": "celular, foldable, tablet e web declarados em todas as telas"
         },
         {
           "grupo": "Design",
           "chave": "componentes",
           "rotulo": "Componentes aprovados",
-          "status": "na",
+          "status": "ok",
           "detalhe": ""
         },
         {
@@ -1939,9 +1939,9 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 2,
+      "falhas": 0,
       "avisos": 2,
-      "pronto": false
+      "pronto": true
     },
     {
       "id": "RF-TAR-CALENDARIO-007",
@@ -2022,8 +2022,8 @@
           "grupo": "Arquitetura",
           "chave": "schema",
           "rotulo": "Schema em codigo/contratos",
-          "status": "falha",
-          "detalhe": "Sem schema: QRY-ListCalendarEntries"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Arquitetura",
@@ -2036,28 +2036,28 @@
           "grupo": "Design",
           "chave": "tela",
           "rotulo": "Tela desenhada",
-          "status": "falha",
-          "detalhe": "Nenhuma tela em 05-design/telas/<etapa>/tarefas-e-calendario/ cita o RF. Matriz: a desenhar"
+          "status": "ok",
+          "detalhe": "Calendario"
         },
         {
           "grupo": "Design",
           "chave": "tela_aprovada",
           "rotulo": "Telas aprovadas",
-          "status": "na",
+          "status": "ok",
           "detalhe": ""
         },
         {
           "grupo": "Design",
           "chave": "tamanhos",
           "rotulo": "Layouts por tamanho de tela",
-          "status": "na",
-          "detalhe": ""
+          "status": "ok",
+          "detalhe": "celular, foldable, tablet e web declarados em todas as telas"
         },
         {
           "grupo": "Design",
           "chave": "componentes",
           "rotulo": "Componentes aprovados",
-          "status": "na",
+          "status": "ok",
           "detalhe": ""
         },
         {
@@ -2068,9 +2068,9 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 2,
+      "falhas": 0,
       "avisos": 1,
-      "pronto": false
+      "pronto": true
     },
     {
       "id": "RF-TAR-ESTRELA-001",
@@ -2151,8 +2151,8 @@
           "grupo": "Arquitetura",
           "chave": "schema",
           "rotulo": "Schema em codigo/contratos",
-          "status": "falha",
-          "detalhe": "Sem schema: CMD-CreateChore, CMD-CreateRoutine, CMD-UpdateTask"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Arquitetura",
@@ -2165,28 +2165,28 @@
           "grupo": "Design",
           "chave": "tela",
           "rotulo": "Tela desenhada",
-          "status": "falha",
-          "detalhe": "Nenhuma tela em 05-design/telas/<etapa>/tarefas-e-calendario/ cita o RF. Matriz: a desenhar"
+          "status": "ok",
+          "detalhe": "FormularioTarefa"
         },
         {
           "grupo": "Design",
           "chave": "tela_aprovada",
           "rotulo": "Telas aprovadas",
-          "status": "na",
+          "status": "ok",
           "detalhe": ""
         },
         {
           "grupo": "Design",
           "chave": "tamanhos",
           "rotulo": "Layouts por tamanho de tela",
-          "status": "na",
-          "detalhe": ""
+          "status": "ok",
+          "detalhe": "celular, foldable, tablet e web declarados em todas as telas"
         },
         {
           "grupo": "Design",
           "chave": "componentes",
           "rotulo": "Componentes aprovados",
-          "status": "na",
+          "status": "ok",
           "detalhe": ""
         },
         {
@@ -2197,9 +2197,9 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 2,
+      "falhas": 0,
       "avisos": 2,
-      "pronto": false
+      "pronto": true
     },
     {
       "id": "RF-TAR-ESTRELA-002",
@@ -2280,8 +2280,8 @@
           "grupo": "Arquitetura",
           "chave": "schema",
           "rotulo": "Schema em codigo/contratos",
-          "status": "falha",
-          "detalhe": "Sem schema: CMD-CompleteTaskOccurrence, CMD-ReopenTaskOccurrence, EVT-StarsChanged"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Arquitetura",
@@ -2294,28 +2294,28 @@
           "grupo": "Design",
           "chave": "tela",
           "rotulo": "Tela desenhada",
-          "status": "falha",
-          "detalhe": "Nenhuma tela em 05-design/telas/<etapa>/tarefas-e-calendario/ cita o RF. Matriz: a desenhar"
+          "status": "ok",
+          "detalhe": "Estrelas"
         },
         {
           "grupo": "Design",
           "chave": "tela_aprovada",
           "rotulo": "Telas aprovadas",
-          "status": "na",
+          "status": "ok",
           "detalhe": ""
         },
         {
           "grupo": "Design",
           "chave": "tamanhos",
           "rotulo": "Layouts por tamanho de tela",
-          "status": "na",
-          "detalhe": ""
+          "status": "ok",
+          "detalhe": "celular, foldable, tablet e web declarados em todas as telas"
         },
         {
           "grupo": "Design",
           "chave": "componentes",
           "rotulo": "Componentes aprovados",
-          "status": "na",
+          "status": "ok",
           "detalhe": ""
         },
         {
@@ -2326,9 +2326,9 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 2,
+      "falhas": 0,
       "avisos": 2,
-      "pronto": false
+      "pronto": true
     },
     {
       "id": "RF-TAR-ESTRELA-003",
@@ -2409,8 +2409,8 @@
           "grupo": "Arquitetura",
           "chave": "schema",
           "rotulo": "Schema em codigo/contratos",
-          "status": "falha",
-          "detalhe": "Sem schema: QRY-GetStars"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Arquitetura",
@@ -2423,28 +2423,28 @@
           "grupo": "Design",
           "chave": "tela",
           "rotulo": "Tela desenhada",
-          "status": "falha",
-          "detalhe": "Nenhuma tela em 05-design/telas/<etapa>/tarefas-e-calendario/ cita o RF. Matriz: a desenhar"
+          "status": "ok",
+          "detalhe": "Estrelas"
         },
         {
           "grupo": "Design",
           "chave": "tela_aprovada",
           "rotulo": "Telas aprovadas",
-          "status": "na",
+          "status": "ok",
           "detalhe": ""
         },
         {
           "grupo": "Design",
           "chave": "tamanhos",
           "rotulo": "Layouts por tamanho de tela",
-          "status": "na",
-          "detalhe": ""
+          "status": "ok",
+          "detalhe": "celular, foldable, tablet e web declarados em todas as telas"
         },
         {
           "grupo": "Design",
           "chave": "componentes",
           "rotulo": "Componentes aprovados",
-          "status": "na",
+          "status": "ok",
           "detalhe": ""
         },
         {
@@ -2455,9 +2455,9 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 2,
+      "falhas": 0,
       "avisos": 1,
-      "pronto": false
+      "pronto": true
     },
     {
       "id": "RF-TAR-ESTRELA-004",
@@ -2538,8 +2538,8 @@
           "grupo": "Arquitetura",
           "chave": "schema",
           "rotulo": "Schema em codigo/contratos",
-          "status": "falha",
-          "detalhe": "Sem schema: CMD-DeleteReward, CMD-SaveReward, EVT-RewardDeleted, EVT-RewardSaved, QRY-ListRewards"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Arquitetura",
@@ -2552,28 +2552,28 @@
           "grupo": "Design",
           "chave": "tela",
           "rotulo": "Tela desenhada",
-          "status": "falha",
-          "detalhe": "Nenhuma tela em 05-design/telas/<etapa>/tarefas-e-calendario/ cita o RF. Matriz: a desenhar"
+          "status": "ok",
+          "detalhe": "Recompensas"
         },
         {
           "grupo": "Design",
           "chave": "tela_aprovada",
           "rotulo": "Telas aprovadas",
-          "status": "na",
+          "status": "ok",
           "detalhe": ""
         },
         {
           "grupo": "Design",
           "chave": "tamanhos",
           "rotulo": "Layouts por tamanho de tela",
-          "status": "na",
-          "detalhe": ""
+          "status": "ok",
+          "detalhe": "celular, foldable, tablet e web declarados em todas as telas"
         },
         {
           "grupo": "Design",
           "chave": "componentes",
           "rotulo": "Componentes aprovados",
-          "status": "na",
+          "status": "ok",
           "detalhe": ""
         },
         {
@@ -2584,9 +2584,9 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 2,
+      "falhas": 0,
       "avisos": 1,
-      "pronto": false
+      "pronto": true
     },
     {
       "id": "RF-TAR-ESTRELA-005",
@@ -2661,14 +2661,14 @@
           "chave": "contratos",
           "rotulo": "Contratos no catálogo",
           "status": "ok",
-          "detalhe": "CMD-DecideRewardRequest, CMD-RedeemReward, EVT-RewardRedeemed, EVT-RewardRequestDeclined, EVT-RewardRequested, EVT-StarsChanged"
+          "detalhe": "CMD-DecideRewardRequest, CMD-RedeemReward, EVT-RewardRedeemed, EVT-RewardRequestDeclined, EVT-RewardRequested, EVT-StarsChanged, QRY-ListRewards"
         },
         {
           "grupo": "Arquitetura",
           "chave": "schema",
           "rotulo": "Schema em codigo/contratos",
-          "status": "falha",
-          "detalhe": "Sem schema: CMD-DecideRewardRequest, CMD-RedeemReward, EVT-RewardRedeemed, EVT-RewardRequestDeclined, EVT-RewardRequested, EVT-StarsChanged"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Arquitetura",
@@ -2681,28 +2681,28 @@
           "grupo": "Design",
           "chave": "tela",
           "rotulo": "Tela desenhada",
-          "status": "falha",
-          "detalhe": "Nenhuma tela em 05-design/telas/<etapa>/tarefas-e-calendario/ cita o RF. Matriz: a desenhar"
+          "status": "ok",
+          "detalhe": "Recompensas"
         },
         {
           "grupo": "Design",
           "chave": "tela_aprovada",
           "rotulo": "Telas aprovadas",
-          "status": "na",
+          "status": "ok",
           "detalhe": ""
         },
         {
           "grupo": "Design",
           "chave": "tamanhos",
           "rotulo": "Layouts por tamanho de tela",
-          "status": "na",
-          "detalhe": ""
+          "status": "ok",
+          "detalhe": "celular, foldable, tablet e web declarados em todas as telas"
         },
         {
           "grupo": "Design",
           "chave": "componentes",
           "rotulo": "Componentes aprovados",
-          "status": "na",
+          "status": "ok",
           "detalhe": ""
         },
         {
@@ -2713,9 +2713,9 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 2,
+      "falhas": 0,
       "avisos": 1,
-      "pronto": false
+      "pronto": true
     },
     {
       "id": "RF-TAR-ESTRELA-006",
@@ -2796,8 +2796,8 @@
           "grupo": "Arquitetura",
           "chave": "schema",
           "rotulo": "Schema em codigo/contratos",
-          "status": "falha",
-          "detalhe": "Sem schema: CMD-AdjustStars, EVT-StarsChanged"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Arquitetura",
@@ -2810,28 +2810,28 @@
           "grupo": "Design",
           "chave": "tela",
           "rotulo": "Tela desenhada",
-          "status": "falha",
-          "detalhe": "Nenhuma tela em 05-design/telas/<etapa>/tarefas-e-calendario/ cita o RF. Matriz: a desenhar"
+          "status": "ok",
+          "detalhe": "Estrelas"
         },
         {
           "grupo": "Design",
           "chave": "tela_aprovada",
           "rotulo": "Telas aprovadas",
-          "status": "na",
+          "status": "ok",
           "detalhe": ""
         },
         {
           "grupo": "Design",
           "chave": "tamanhos",
           "rotulo": "Layouts por tamanho de tela",
-          "status": "na",
-          "detalhe": ""
+          "status": "ok",
+          "detalhe": "celular, foldable, tablet e web declarados em todas as telas"
         },
         {
           "grupo": "Design",
           "chave": "componentes",
           "rotulo": "Componentes aprovados",
-          "status": "na",
+          "status": "ok",
           "detalhe": ""
         },
         {
@@ -2842,9 +2842,9 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 2,
+      "falhas": 0,
       "avisos": 1,
-      "pronto": false
+      "pronto": true
     },
     {
       "id": "RF-TAR-HABITO-001",
@@ -2925,8 +2925,8 @@
           "grupo": "Arquitetura",
           "chave": "schema",
           "rotulo": "Schema em codigo/contratos",
-          "status": "falha",
-          "detalhe": "Sem schema: QRY-GetHabitProgress"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Arquitetura",
@@ -2939,28 +2939,28 @@
           "grupo": "Design",
           "chave": "tela",
           "rotulo": "Tela desenhada",
-          "status": "falha",
-          "detalhe": "Nenhuma tela em 05-design/telas/<etapa>/tarefas-e-calendario/ cita o RF. Matriz: a desenhar"
+          "status": "ok",
+          "detalhe": "Habito, QuadroTarefas"
         },
         {
           "grupo": "Design",
           "chave": "tela_aprovada",
           "rotulo": "Telas aprovadas",
-          "status": "na",
+          "status": "ok",
           "detalhe": ""
         },
         {
           "grupo": "Design",
           "chave": "tamanhos",
           "rotulo": "Layouts por tamanho de tela",
-          "status": "na",
-          "detalhe": ""
+          "status": "ok",
+          "detalhe": "celular, foldable, tablet e web declarados em todas as telas"
         },
         {
           "grupo": "Design",
           "chave": "componentes",
           "rotulo": "Componentes aprovados",
-          "status": "na",
+          "status": "ok",
           "detalhe": ""
         },
         {
@@ -2971,9 +2971,9 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 2,
+      "falhas": 0,
       "avisos": 1,
-      "pronto": false
+      "pronto": true
     },
     {
       "id": "RF-TAR-HABITO-002",
@@ -3054,8 +3054,8 @@
           "grupo": "Arquitetura",
           "chave": "schema",
           "rotulo": "Schema em codigo/contratos",
-          "status": "falha",
-          "detalhe": "Sem schema: QRY-GetHabitProgress"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Arquitetura",
@@ -3068,28 +3068,28 @@
           "grupo": "Design",
           "chave": "tela",
           "rotulo": "Tela desenhada",
-          "status": "falha",
-          "detalhe": "Nenhuma tela em 05-design/telas/<etapa>/tarefas-e-calendario/ cita o RF. Matriz: a desenhar"
+          "status": "ok",
+          "detalhe": "Habito"
         },
         {
           "grupo": "Design",
           "chave": "tela_aprovada",
           "rotulo": "Telas aprovadas",
-          "status": "na",
+          "status": "ok",
           "detalhe": ""
         },
         {
           "grupo": "Design",
           "chave": "tamanhos",
           "rotulo": "Layouts por tamanho de tela",
-          "status": "na",
-          "detalhe": ""
+          "status": "ok",
+          "detalhe": "celular, foldable, tablet e web declarados em todas as telas"
         },
         {
           "grupo": "Design",
           "chave": "componentes",
           "rotulo": "Componentes aprovados",
-          "status": "na",
+          "status": "ok",
           "detalhe": ""
         },
         {
@@ -3100,9 +3100,9 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 2,
+      "falhas": 0,
       "avisos": 1,
-      "pronto": false
+      "pronto": true
     },
     {
       "id": "RF-TAR-HABITO-003",
@@ -3183,8 +3183,8 @@
           "grupo": "Arquitetura",
           "chave": "schema",
           "rotulo": "Schema em codigo/contratos",
-          "status": "falha",
-          "detalhe": "Sem schema: CMD-CreateChore, CMD-CreateRoutine, CMD-UpdateTask"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Arquitetura",
@@ -3197,28 +3197,28 @@
           "grupo": "Design",
           "chave": "tela",
           "rotulo": "Tela desenhada",
-          "status": "falha",
-          "detalhe": "Nenhuma tela em 05-design/telas/<etapa>/tarefas-e-calendario/ cita o RF. Matriz: a desenhar"
+          "status": "ok",
+          "detalhe": "Cronometro, FormularioTarefa"
         },
         {
           "grupo": "Design",
           "chave": "tela_aprovada",
           "rotulo": "Telas aprovadas",
-          "status": "na",
+          "status": "ok",
           "detalhe": ""
         },
         {
           "grupo": "Design",
           "chave": "tamanhos",
           "rotulo": "Layouts por tamanho de tela",
-          "status": "na",
-          "detalhe": ""
+          "status": "ok",
+          "detalhe": "celular, foldable, tablet e web declarados em todas as telas"
         },
         {
           "grupo": "Design",
           "chave": "componentes",
           "rotulo": "Componentes aprovados",
-          "status": "na",
+          "status": "ok",
           "detalhe": ""
         },
         {
@@ -3229,9 +3229,9 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 2,
+      "falhas": 0,
       "avisos": 1,
-      "pronto": false
+      "pronto": true
     },
     {
       "id": "RF-TAR-HABITO-004",
@@ -3312,8 +3312,8 @@
           "grupo": "Arquitetura",
           "chave": "schema",
           "rotulo": "Schema em codigo/contratos",
-          "status": "falha",
-          "detalhe": "Sem schema: CMD-CompleteTaskOccurrence"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Arquitetura",
@@ -3326,28 +3326,28 @@
           "grupo": "Design",
           "chave": "tela",
           "rotulo": "Tela desenhada",
-          "status": "falha",
-          "detalhe": "Nenhuma tela em 05-design/telas/<etapa>/tarefas-e-calendario/ cita o RF. Matriz: a desenhar"
+          "status": "ok",
+          "detalhe": "Cronometro"
         },
         {
           "grupo": "Design",
           "chave": "tela_aprovada",
           "rotulo": "Telas aprovadas",
-          "status": "na",
+          "status": "ok",
           "detalhe": ""
         },
         {
           "grupo": "Design",
           "chave": "tamanhos",
           "rotulo": "Layouts por tamanho de tela",
-          "status": "na",
-          "detalhe": ""
+          "status": "ok",
+          "detalhe": "celular, foldable, tablet e web declarados em todas as telas"
         },
         {
           "grupo": "Design",
           "chave": "componentes",
           "rotulo": "Componentes aprovados",
-          "status": "na",
+          "status": "ok",
           "detalhe": ""
         },
         {
@@ -3358,9 +3358,9 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 2,
+      "falhas": 0,
       "avisos": 1,
-      "pronto": false
+      "pronto": true
     },
     {
       "id": "RF-TAR-LEMBRETE-001",
@@ -3441,8 +3441,8 @@
           "grupo": "Arquitetura",
           "chave": "schema",
           "rotulo": "Schema em codigo/contratos",
-          "status": "falha",
-          "detalhe": "Sem schema: CMD-RegisterDevice, CMD-UnregisterDevice, EVT-DeviceRegistered"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Arquitetura",
@@ -3455,28 +3455,28 @@
           "grupo": "Design",
           "chave": "tela",
           "rotulo": "Tela desenhada",
-          "status": "falha",
-          "detalhe": "Nenhuma tela em 05-design/telas/<etapa>/tarefas-e-calendario/ cita o RF. Matriz: a desenhar"
+          "status": "ok",
+          "detalhe": "Lembretes"
         },
         {
           "grupo": "Design",
           "chave": "tela_aprovada",
           "rotulo": "Telas aprovadas",
-          "status": "na",
+          "status": "ok",
           "detalhe": ""
         },
         {
           "grupo": "Design",
           "chave": "tamanhos",
           "rotulo": "Layouts por tamanho de tela",
-          "status": "na",
-          "detalhe": ""
+          "status": "ok",
+          "detalhe": "celular, foldable, tablet e web declarados em todas as telas"
         },
         {
           "grupo": "Design",
           "chave": "componentes",
           "rotulo": "Componentes aprovados",
-          "status": "na",
+          "status": "ok",
           "detalhe": ""
         },
         {
@@ -3487,9 +3487,9 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 2,
+      "falhas": 0,
       "avisos": 1,
-      "pronto": false
+      "pronto": true
     },
     {
       "id": "RF-TAR-LEMBRETE-002",
@@ -3570,8 +3570,8 @@
           "grupo": "Arquitetura",
           "chave": "schema",
           "rotulo": "Schema em codigo/contratos",
-          "status": "falha",
-          "detalhe": "Sem schema: CMD-CreateChore, CMD-UpdateTask, EVT-ReminderCancelled, EVT-ReminderScheduled"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Arquitetura",
@@ -3584,28 +3584,28 @@
           "grupo": "Design",
           "chave": "tela",
           "rotulo": "Tela desenhada",
-          "status": "falha",
-          "detalhe": "Nenhuma tela em 05-design/telas/<etapa>/tarefas-e-calendario/ cita o RF. Matriz: a desenhar"
+          "status": "ok",
+          "detalhe": "Lembretes"
         },
         {
           "grupo": "Design",
           "chave": "tela_aprovada",
           "rotulo": "Telas aprovadas",
-          "status": "na",
+          "status": "ok",
           "detalhe": ""
         },
         {
           "grupo": "Design",
           "chave": "tamanhos",
           "rotulo": "Layouts por tamanho de tela",
-          "status": "na",
-          "detalhe": ""
+          "status": "ok",
+          "detalhe": "celular, foldable, tablet e web declarados em todas as telas"
         },
         {
           "grupo": "Design",
           "chave": "componentes",
           "rotulo": "Componentes aprovados",
-          "status": "na",
+          "status": "ok",
           "detalhe": ""
         },
         {
@@ -3616,9 +3616,9 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 2,
+      "falhas": 0,
       "avisos": 1,
-      "pronto": false
+      "pronto": true
     },
     {
       "id": "RF-TAR-LEMBRETE-003",
@@ -3699,8 +3699,8 @@
           "grupo": "Arquitetura",
           "chave": "schema",
           "rotulo": "Schema em codigo/contratos",
-          "status": "falha",
-          "detalhe": "Sem schema: CMD-CreateEvent, CMD-UpdateEvent, EVT-ReminderCancelled, EVT-ReminderScheduled"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Arquitetura",
@@ -3713,28 +3713,28 @@
           "grupo": "Design",
           "chave": "tela",
           "rotulo": "Tela desenhada",
-          "status": "falha",
-          "detalhe": "Nenhuma tela em 05-design/telas/<etapa>/tarefas-e-calendario/ cita o RF. Matriz: a desenhar"
+          "status": "ok",
+          "detalhe": "FormularioEvento, Lembretes"
         },
         {
           "grupo": "Design",
           "chave": "tela_aprovada",
           "rotulo": "Telas aprovadas",
-          "status": "na",
+          "status": "ok",
           "detalhe": ""
         },
         {
           "grupo": "Design",
           "chave": "tamanhos",
           "rotulo": "Layouts por tamanho de tela",
-          "status": "na",
-          "detalhe": ""
+          "status": "ok",
+          "detalhe": "celular, foldable, tablet e web declarados em todas as telas"
         },
         {
           "grupo": "Design",
           "chave": "componentes",
           "rotulo": "Componentes aprovados",
-          "status": "na",
+          "status": "ok",
           "detalhe": ""
         },
         {
@@ -3745,9 +3745,9 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 2,
+      "falhas": 0,
       "avisos": 1,
-      "pronto": false
+      "pronto": true
     },
     {
       "id": "RF-TAR-LEMBRETE-004",
@@ -3828,8 +3828,8 @@
           "grupo": "Arquitetura",
           "chave": "schema",
           "rotulo": "Schema em codigo/contratos",
-          "status": "falha",
-          "detalhe": "Sem schema: QRY-GetEvent, QRY-GetTask"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Arquitetura",
@@ -3842,28 +3842,28 @@
           "grupo": "Design",
           "chave": "tela",
           "rotulo": "Tela desenhada",
-          "status": "falha",
-          "detalhe": "Nenhuma tela em 05-design/telas/<etapa>/tarefas-e-calendario/ cita o RF. Matriz: a desenhar"
+          "status": "ok",
+          "detalhe": "Calendario, Lembretes, QuadroTarefas"
         },
         {
           "grupo": "Design",
           "chave": "tela_aprovada",
           "rotulo": "Telas aprovadas",
-          "status": "na",
+          "status": "ok",
           "detalhe": ""
         },
         {
           "grupo": "Design",
           "chave": "tamanhos",
           "rotulo": "Layouts por tamanho de tela",
-          "status": "na",
-          "detalhe": ""
+          "status": "ok",
+          "detalhe": "celular, foldable, tablet e web declarados em todas as telas"
         },
         {
           "grupo": "Design",
           "chave": "componentes",
           "rotulo": "Componentes aprovados",
-          "status": "na",
+          "status": "ok",
           "detalhe": ""
         },
         {
@@ -3874,9 +3874,9 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 2,
+      "falhas": 0,
       "avisos": 2,
-      "pronto": false
+      "pronto": true
     },
     {
       "id": "RF-TAR-LEMBRETE-005",
@@ -3957,8 +3957,8 @@
           "grupo": "Arquitetura",
           "chave": "schema",
           "rotulo": "Schema em codigo/contratos",
-          "status": "falha",
-          "detalhe": "Sem schema: CMD-UpdateReminderPreferences, QRY-GetReminderPreferences"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Arquitetura",
@@ -3971,28 +3971,28 @@
           "grupo": "Design",
           "chave": "tela",
           "rotulo": "Tela desenhada",
-          "status": "falha",
-          "detalhe": "Nenhuma tela em 05-design/telas/<etapa>/tarefas-e-calendario/ cita o RF. Matriz: a desenhar"
+          "status": "ok",
+          "detalhe": "Lembretes"
         },
         {
           "grupo": "Design",
           "chave": "tela_aprovada",
           "rotulo": "Telas aprovadas",
-          "status": "na",
+          "status": "ok",
           "detalhe": ""
         },
         {
           "grupo": "Design",
           "chave": "tamanhos",
           "rotulo": "Layouts por tamanho de tela",
-          "status": "na",
-          "detalhe": ""
+          "status": "ok",
+          "detalhe": "celular, foldable, tablet e web declarados em todas as telas"
         },
         {
           "grupo": "Design",
           "chave": "componentes",
           "rotulo": "Componentes aprovados",
-          "status": "na",
+          "status": "ok",
           "detalhe": ""
         },
         {
@@ -4003,9 +4003,9 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 2,
+      "falhas": 0,
       "avisos": 1,
-      "pronto": false
+      "pronto": true
     },
     {
       "id": "RF-TAR-QUADRO-001",
@@ -4086,8 +4086,8 @@
           "grupo": "Arquitetura",
           "chave": "schema",
           "rotulo": "Schema em codigo/contratos",
-          "status": "falha",
-          "detalhe": "Sem schema: QRY-GetTaskBoard"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Arquitetura",
@@ -4100,28 +4100,28 @@
           "grupo": "Design",
           "chave": "tela",
           "rotulo": "Tela desenhada",
-          "status": "falha",
-          "detalhe": "Nenhuma tela em 05-design/telas/<etapa>/tarefas-e-calendario/ cita o RF. Matriz: a desenhar"
+          "status": "ok",
+          "detalhe": "QuadroTarefas"
         },
         {
           "grupo": "Design",
           "chave": "tela_aprovada",
           "rotulo": "Telas aprovadas",
-          "status": "na",
+          "status": "ok",
           "detalhe": ""
         },
         {
           "grupo": "Design",
           "chave": "tamanhos",
           "rotulo": "Layouts por tamanho de tela",
-          "status": "na",
-          "detalhe": ""
+          "status": "ok",
+          "detalhe": "celular, foldable, tablet e web declarados em todas as telas"
         },
         {
           "grupo": "Design",
           "chave": "componentes",
           "rotulo": "Componentes aprovados",
-          "status": "na",
+          "status": "ok",
           "detalhe": ""
         },
         {
@@ -4132,9 +4132,9 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 2,
+      "falhas": 0,
       "avisos": 1,
-      "pronto": false
+      "pronto": true
     },
     {
       "id": "RF-TAR-QUADRO-002",
@@ -4215,8 +4215,8 @@
           "grupo": "Arquitetura",
           "chave": "schema",
           "rotulo": "Schema em codigo/contratos",
-          "status": "falha",
-          "detalhe": "Sem schema: QRY-GetTaskBoard"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Arquitetura",
@@ -4229,28 +4229,28 @@
           "grupo": "Design",
           "chave": "tela",
           "rotulo": "Tela desenhada",
-          "status": "falha",
-          "detalhe": "Nenhuma tela em 05-design/telas/<etapa>/tarefas-e-calendario/ cita o RF. Matriz: a desenhar"
+          "status": "ok",
+          "detalhe": "QuadroTarefas"
         },
         {
           "grupo": "Design",
           "chave": "tela_aprovada",
           "rotulo": "Telas aprovadas",
-          "status": "na",
+          "status": "ok",
           "detalhe": ""
         },
         {
           "grupo": "Design",
           "chave": "tamanhos",
           "rotulo": "Layouts por tamanho de tela",
-          "status": "na",
-          "detalhe": ""
+          "status": "ok",
+          "detalhe": "celular, foldable, tablet e web declarados em todas as telas"
         },
         {
           "grupo": "Design",
           "chave": "componentes",
           "rotulo": "Componentes aprovados",
-          "status": "na",
+          "status": "ok",
           "detalhe": ""
         },
         {
@@ -4261,9 +4261,9 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 2,
+      "falhas": 0,
       "avisos": 1,
-      "pronto": false
+      "pronto": true
     },
     {
       "id": "RF-TAR-QUADRO-003",
@@ -4344,8 +4344,8 @@
           "grupo": "Arquitetura",
           "chave": "schema",
           "rotulo": "Schema em codigo/contratos",
-          "status": "falha",
-          "detalhe": "Sem schema: QRY-GetTaskBoard"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Arquitetura",
@@ -4358,28 +4358,28 @@
           "grupo": "Design",
           "chave": "tela",
           "rotulo": "Tela desenhada",
-          "status": "falha",
-          "detalhe": "Nenhuma tela em 05-design/telas/<etapa>/tarefas-e-calendario/ cita o RF. Matriz: a desenhar"
+          "status": "ok",
+          "detalhe": "QuadroTarefas"
         },
         {
           "grupo": "Design",
           "chave": "tela_aprovada",
           "rotulo": "Telas aprovadas",
-          "status": "na",
+          "status": "ok",
           "detalhe": ""
         },
         {
           "grupo": "Design",
           "chave": "tamanhos",
           "rotulo": "Layouts por tamanho de tela",
-          "status": "na",
-          "detalhe": ""
+          "status": "ok",
+          "detalhe": "celular, foldable, tablet e web declarados em todas as telas"
         },
         {
           "grupo": "Design",
           "chave": "componentes",
           "rotulo": "Componentes aprovados",
-          "status": "na",
+          "status": "ok",
           "detalhe": ""
         },
         {
@@ -4390,9 +4390,9 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 2,
+      "falhas": 0,
       "avisos": 1,
-      "pronto": false
+      "pronto": true
     },
     {
       "id": "RF-TAR-QUADRO-004",
@@ -4473,8 +4473,8 @@
           "grupo": "Arquitetura",
           "chave": "schema",
           "rotulo": "Schema em codigo/contratos",
-          "status": "falha",
-          "detalhe": "Sem schema: QRY-SearchTasks"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Arquitetura",
@@ -4487,28 +4487,28 @@
           "grupo": "Design",
           "chave": "tela",
           "rotulo": "Tela desenhada",
-          "status": "falha",
-          "detalhe": "Nenhuma tela em 05-design/telas/<etapa>/tarefas-e-calendario/ cita o RF. Matriz: a desenhar"
+          "status": "ok",
+          "detalhe": "QuadroTarefas"
         },
         {
           "grupo": "Design",
           "chave": "tela_aprovada",
           "rotulo": "Telas aprovadas",
-          "status": "na",
+          "status": "ok",
           "detalhe": ""
         },
         {
           "grupo": "Design",
           "chave": "tamanhos",
           "rotulo": "Layouts por tamanho de tela",
-          "status": "na",
-          "detalhe": ""
+          "status": "ok",
+          "detalhe": "celular, foldable, tablet e web declarados em todas as telas"
         },
         {
           "grupo": "Design",
           "chave": "componentes",
           "rotulo": "Componentes aprovados",
-          "status": "na",
+          "status": "ok",
           "detalhe": ""
         },
         {
@@ -4519,9 +4519,9 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 2,
+      "falhas": 0,
       "avisos": 1,
-      "pronto": false
+      "pronto": true
     },
     {
       "id": "RF-TAR-QUADRO-005",
@@ -4602,8 +4602,8 @@
           "grupo": "Arquitetura",
           "chave": "schema",
           "rotulo": "Schema em codigo/contratos",
-          "status": "falha",
-          "detalhe": "Sem schema: CMD-CompleteTaskOccurrence, CMD-ReopenTaskOccurrence, EVT-TaskOccurrenceCompleted, EVT-TaskOccurrenceReopened"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Arquitetura",
@@ -4616,28 +4616,28 @@
           "grupo": "Design",
           "chave": "tela",
           "rotulo": "Tela desenhada",
-          "status": "falha",
-          "detalhe": "Nenhuma tela em 05-design/telas/<etapa>/tarefas-e-calendario/ cita o RF. Matriz: a desenhar"
+          "status": "ok",
+          "detalhe": "QuadroTarefas"
         },
         {
           "grupo": "Design",
           "chave": "tela_aprovada",
           "rotulo": "Telas aprovadas",
-          "status": "na",
+          "status": "ok",
           "detalhe": ""
         },
         {
           "grupo": "Design",
           "chave": "tamanhos",
           "rotulo": "Layouts por tamanho de tela",
-          "status": "na",
-          "detalhe": ""
+          "status": "ok",
+          "detalhe": "celular, foldable, tablet e web declarados em todas as telas"
         },
         {
           "grupo": "Design",
           "chave": "componentes",
           "rotulo": "Componentes aprovados",
-          "status": "na",
+          "status": "ok",
           "detalhe": ""
         },
         {
@@ -4648,9 +4648,9 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 2,
+      "falhas": 0,
       "avisos": 1,
-      "pronto": false
+      "pronto": true
     },
     {
       "id": "RF-TAR-QUADRO-006",
@@ -4731,8 +4731,8 @@
           "grupo": "Arquitetura",
           "chave": "schema",
           "rotulo": "Schema em codigo/contratos",
-          "status": "falha",
-          "detalhe": "Sem schema: CMD-SkipTaskOccurrence, CMD-UnskipTaskOccurrence, EVT-TaskOccurrenceSkipped, EVT-TaskOccurrenceUnskipped"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Arquitetura",
@@ -4745,28 +4745,28 @@
           "grupo": "Design",
           "chave": "tela",
           "rotulo": "Tela desenhada",
-          "status": "falha",
-          "detalhe": "Nenhuma tela em 05-design/telas/<etapa>/tarefas-e-calendario/ cita o RF. Matriz: a desenhar"
+          "status": "ok",
+          "detalhe": "QuadroTarefas"
         },
         {
           "grupo": "Design",
           "chave": "tela_aprovada",
           "rotulo": "Telas aprovadas",
-          "status": "na",
+          "status": "ok",
           "detalhe": ""
         },
         {
           "grupo": "Design",
           "chave": "tamanhos",
           "rotulo": "Layouts por tamanho de tela",
-          "status": "na",
-          "detalhe": ""
+          "status": "ok",
+          "detalhe": "celular, foldable, tablet e web declarados em todas as telas"
         },
         {
           "grupo": "Design",
           "chave": "componentes",
           "rotulo": "Componentes aprovados",
-          "status": "na",
+          "status": "ok",
           "detalhe": ""
         },
         {
@@ -4777,9 +4777,9 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 2,
+      "falhas": 0,
       "avisos": 1,
-      "pronto": false
+      "pronto": true
     },
     {
       "id": "RF-TAR-QUADRO-007",
@@ -4860,8 +4860,8 @@
           "grupo": "Arquitetura",
           "chave": "schema",
           "rotulo": "Schema em codigo/contratos",
-          "status": "falha",
-          "detalhe": "Sem schema: CMD-UpdateTask, EVT-TaskUpdated, QRY-GetTask"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Arquitetura",
@@ -4874,28 +4874,28 @@
           "grupo": "Design",
           "chave": "tela",
           "rotulo": "Tela desenhada",
-          "status": "falha",
-          "detalhe": "Nenhuma tela em 05-design/telas/<etapa>/tarefas-e-calendario/ cita o RF. Matriz: a desenhar"
+          "status": "ok",
+          "detalhe": "FormularioTarefa, QuadroTarefas"
         },
         {
           "grupo": "Design",
           "chave": "tela_aprovada",
           "rotulo": "Telas aprovadas",
-          "status": "na",
+          "status": "ok",
           "detalhe": ""
         },
         {
           "grupo": "Design",
           "chave": "tamanhos",
           "rotulo": "Layouts por tamanho de tela",
-          "status": "na",
-          "detalhe": ""
+          "status": "ok",
+          "detalhe": "celular, foldable, tablet e web declarados em todas as telas"
         },
         {
           "grupo": "Design",
           "chave": "componentes",
           "rotulo": "Componentes aprovados",
-          "status": "na",
+          "status": "ok",
           "detalhe": ""
         },
         {
@@ -4906,9 +4906,9 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 2,
+      "falhas": 0,
       "avisos": 1,
-      "pronto": false
+      "pronto": true
     },
     {
       "id": "RF-TAR-QUADRO-008",
@@ -4989,8 +4989,8 @@
           "grupo": "Arquitetura",
           "chave": "schema",
           "rotulo": "Schema em codigo/contratos",
-          "status": "falha",
-          "detalhe": "Sem schema: CMD-DeleteTask, EVT-TaskDeleted"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Arquitetura",
@@ -5003,28 +5003,28 @@
           "grupo": "Design",
           "chave": "tela",
           "rotulo": "Tela desenhada",
-          "status": "falha",
-          "detalhe": "Nenhuma tela em 05-design/telas/<etapa>/tarefas-e-calendario/ cita o RF. Matriz: a desenhar"
+          "status": "ok",
+          "detalhe": "QuadroTarefas"
         },
         {
           "grupo": "Design",
           "chave": "tela_aprovada",
           "rotulo": "Telas aprovadas",
-          "status": "na",
+          "status": "ok",
           "detalhe": ""
         },
         {
           "grupo": "Design",
           "chave": "tamanhos",
           "rotulo": "Layouts por tamanho de tela",
-          "status": "na",
-          "detalhe": ""
+          "status": "ok",
+          "detalhe": "celular, foldable, tablet e web declarados em todas as telas"
         },
         {
           "grupo": "Design",
           "chave": "componentes",
           "rotulo": "Componentes aprovados",
-          "status": "na",
+          "status": "ok",
           "detalhe": ""
         },
         {
@@ -5035,9 +5035,9 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 2,
+      "falhas": 0,
       "avisos": 1,
-      "pronto": false
+      "pronto": true
     },
     {
       "id": "RF-TAR-QUADRO-009",
@@ -5118,8 +5118,8 @@
           "grupo": "Arquitetura",
           "chave": "schema",
           "rotulo": "Schema em codigo/contratos",
-          "status": "falha",
-          "detalhe": "Sem schema: CMD-CompleteTaskOccurrence, QRY-GetTaskBoard"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Arquitetura",
@@ -5132,28 +5132,28 @@
           "grupo": "Design",
           "chave": "tela",
           "rotulo": "Tela desenhada",
-          "status": "falha",
-          "detalhe": "Nenhuma tela em 05-design/telas/<etapa>/tarefas-e-calendario/ cita o RF. Matriz: a desenhar"
+          "status": "ok",
+          "detalhe": "QuadroTarefas"
         },
         {
           "grupo": "Design",
           "chave": "tela_aprovada",
           "rotulo": "Telas aprovadas",
-          "status": "na",
+          "status": "ok",
           "detalhe": ""
         },
         {
           "grupo": "Design",
           "chave": "tamanhos",
           "rotulo": "Layouts por tamanho de tela",
-          "status": "na",
-          "detalhe": ""
+          "status": "ok",
+          "detalhe": "celular, foldable, tablet e web declarados em todas as telas"
         },
         {
           "grupo": "Design",
           "chave": "componentes",
           "rotulo": "Componentes aprovados",
-          "status": "na",
+          "status": "ok",
           "detalhe": ""
         },
         {
@@ -5164,9 +5164,9 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 2,
+      "falhas": 0,
       "avisos": 1,
-      "pronto": false
+      "pronto": true
     },
     {
       "id": "RF-TAR-QUADRO-010",
@@ -5247,8 +5247,8 @@
           "grupo": "Arquitetura",
           "chave": "schema",
           "rotulo": "Schema em codigo/contratos",
-          "status": "falha",
-          "detalhe": "Sem schema: CMD-CompleteTaskOccurrence, EVT-TaskDayCompleted"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Arquitetura",
@@ -5261,28 +5261,28 @@
           "grupo": "Design",
           "chave": "tela",
           "rotulo": "Tela desenhada",
-          "status": "falha",
-          "detalhe": "Nenhuma tela em 05-design/telas/<etapa>/tarefas-e-calendario/ cita o RF. Matriz: a desenhar"
+          "status": "ok",
+          "detalhe": "QuadroTarefas"
         },
         {
           "grupo": "Design",
           "chave": "tela_aprovada",
           "rotulo": "Telas aprovadas",
-          "status": "na",
+          "status": "ok",
           "detalhe": ""
         },
         {
           "grupo": "Design",
           "chave": "tamanhos",
           "rotulo": "Layouts por tamanho de tela",
-          "status": "na",
-          "detalhe": ""
+          "status": "ok",
+          "detalhe": "celular, foldable, tablet e web declarados em todas as telas"
         },
         {
           "grupo": "Design",
           "chave": "componentes",
           "rotulo": "Componentes aprovados",
-          "status": "na",
+          "status": "ok",
           "detalhe": ""
         },
         {
@@ -5293,9 +5293,9 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 2,
+      "falhas": 0,
       "avisos": 2,
-      "pronto": false
+      "pronto": true
     },
     {
       "id": "RF-TAR-ROTINA-001",
@@ -5376,8 +5376,8 @@
           "grupo": "Arquitetura",
           "chave": "schema",
           "rotulo": "Schema em codigo/contratos",
-          "status": "falha",
-          "detalhe": "Sem schema: CMD-CreateRoutine, EVT-TaskCreated"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Arquitetura",
@@ -5390,28 +5390,28 @@
           "grupo": "Design",
           "chave": "tela",
           "rotulo": "Tela desenhada",
-          "status": "falha",
-          "detalhe": "Nenhuma tela em 05-design/telas/<etapa>/tarefas-e-calendario/ cita o RF. Matriz: a desenhar"
+          "status": "ok",
+          "detalhe": "FormularioTarefa"
         },
         {
           "grupo": "Design",
           "chave": "tela_aprovada",
           "rotulo": "Telas aprovadas",
-          "status": "na",
+          "status": "ok",
           "detalhe": ""
         },
         {
           "grupo": "Design",
           "chave": "tamanhos",
           "rotulo": "Layouts por tamanho de tela",
-          "status": "na",
-          "detalhe": ""
+          "status": "ok",
+          "detalhe": "celular, foldable, tablet e web declarados em todas as telas"
         },
         {
           "grupo": "Design",
           "chave": "componentes",
           "rotulo": "Componentes aprovados",
-          "status": "na",
+          "status": "ok",
           "detalhe": ""
         },
         {
@@ -5422,9 +5422,9 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 2,
+      "falhas": 0,
       "avisos": 1,
-      "pronto": false
+      "pronto": true
     },
     {
       "id": "RF-TAR-ROTINA-002",
@@ -5505,8 +5505,8 @@
           "grupo": "Arquitetura",
           "chave": "schema",
           "rotulo": "Schema em codigo/contratos",
-          "status": "falha",
-          "detalhe": "Sem schema: QRY-GetTaskBoard"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Arquitetura",
@@ -5519,28 +5519,28 @@
           "grupo": "Design",
           "chave": "tela",
           "rotulo": "Tela desenhada",
-          "status": "falha",
-          "detalhe": "Nenhuma tela em 05-design/telas/<etapa>/tarefas-e-calendario/ cita o RF. Matriz: a desenhar"
+          "status": "ok",
+          "detalhe": "QuadroTarefas"
         },
         {
           "grupo": "Design",
           "chave": "tela_aprovada",
           "rotulo": "Telas aprovadas",
-          "status": "na",
+          "status": "ok",
           "detalhe": ""
         },
         {
           "grupo": "Design",
           "chave": "tamanhos",
           "rotulo": "Layouts por tamanho de tela",
-          "status": "na",
-          "detalhe": ""
+          "status": "ok",
+          "detalhe": "celular, foldable, tablet e web declarados em todas as telas"
         },
         {
           "grupo": "Design",
           "chave": "componentes",
           "rotulo": "Componentes aprovados",
-          "status": "na",
+          "status": "ok",
           "detalhe": ""
         },
         {
@@ -5551,9 +5551,9 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 2,
+      "falhas": 0,
       "avisos": 1,
-      "pronto": false
+      "pronto": true
     },
     {
       "id": "RF-TAR-ROTINA-003",
@@ -5634,8 +5634,8 @@
           "grupo": "Arquitetura",
           "chave": "schema",
           "rotulo": "Schema em codigo/contratos",
-          "status": "falha",
-          "detalhe": "Sem schema: CMD-CompleteTaskOccurrence, CMD-CreateRoutine"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Arquitetura",
@@ -5648,28 +5648,28 @@
           "grupo": "Design",
           "chave": "tela",
           "rotulo": "Tela desenhada",
-          "status": "falha",
-          "detalhe": "Nenhuma tela em 05-design/telas/<etapa>/tarefas-e-calendario/ cita o RF. Matriz: a desenhar"
+          "status": "ok",
+          "detalhe": "FormularioTarefa"
         },
         {
           "grupo": "Design",
           "chave": "tela_aprovada",
           "rotulo": "Telas aprovadas",
-          "status": "na",
+          "status": "ok",
           "detalhe": ""
         },
         {
           "grupo": "Design",
           "chave": "tamanhos",
           "rotulo": "Layouts por tamanho de tela",
-          "status": "na",
-          "detalhe": ""
+          "status": "ok",
+          "detalhe": "celular, foldable, tablet e web declarados em todas as telas"
         },
         {
           "grupo": "Design",
           "chave": "componentes",
           "rotulo": "Componentes aprovados",
-          "status": "na",
+          "status": "ok",
           "detalhe": ""
         },
         {
@@ -5680,9 +5680,9 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 2,
+      "falhas": 0,
       "avisos": 1,
-      "pronto": false
+      "pronto": true
     },
     {
       "id": "RF-TAR-CHORE-001",
@@ -5763,8 +5763,8 @@
           "grupo": "Arquitetura",
           "chave": "schema",
           "rotulo": "Schema em codigo/contratos",
-          "status": "falha",
-          "detalhe": "Sem schema: CMD-CreateChore, EVT-TaskCreated"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Arquitetura",
@@ -5777,28 +5777,28 @@
           "grupo": "Design",
           "chave": "tela",
           "rotulo": "Tela desenhada",
-          "status": "falha",
-          "detalhe": "Nenhuma tela em 05-design/telas/<etapa>/tarefas-e-calendario/ cita o RF. Matriz: a desenhar"
+          "status": "ok",
+          "detalhe": "FormularioTarefa"
         },
         {
           "grupo": "Design",
           "chave": "tela_aprovada",
           "rotulo": "Telas aprovadas",
-          "status": "na",
+          "status": "ok",
           "detalhe": ""
         },
         {
           "grupo": "Design",
           "chave": "tamanhos",
           "rotulo": "Layouts por tamanho de tela",
-          "status": "na",
-          "detalhe": ""
+          "status": "ok",
+          "detalhe": "celular, foldable, tablet e web declarados em todas as telas"
         },
         {
           "grupo": "Design",
           "chave": "componentes",
           "rotulo": "Componentes aprovados",
-          "status": "na",
+          "status": "ok",
           "detalhe": ""
         },
         {
@@ -5809,9 +5809,9 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 2,
+      "falhas": 0,
       "avisos": 1,
-      "pronto": false
+      "pronto": true
     },
     {
       "id": "RF-TAR-CHORE-002",
@@ -5892,8 +5892,8 @@
           "grupo": "Arquitetura",
           "chave": "schema",
           "rotulo": "Schema em codigo/contratos",
-          "status": "falha",
-          "detalhe": "Sem schema: CMD-CompleteTaskOccurrence, QRY-GetTaskBoard"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Arquitetura",
@@ -5906,28 +5906,28 @@
           "grupo": "Design",
           "chave": "tela",
           "rotulo": "Tela desenhada",
-          "status": "falha",
-          "detalhe": "Nenhuma tela em 05-design/telas/<etapa>/tarefas-e-calendario/ cita o RF. Matriz: a desenhar"
+          "status": "ok",
+          "detalhe": "QuadroTarefas"
         },
         {
           "grupo": "Design",
           "chave": "tela_aprovada",
           "rotulo": "Telas aprovadas",
-          "status": "na",
+          "status": "ok",
           "detalhe": ""
         },
         {
           "grupo": "Design",
           "chave": "tamanhos",
           "rotulo": "Layouts por tamanho de tela",
-          "status": "na",
-          "detalhe": ""
+          "status": "ok",
+          "detalhe": "celular, foldable, tablet e web declarados em todas as telas"
         },
         {
           "grupo": "Design",
           "chave": "componentes",
           "rotulo": "Componentes aprovados",
-          "status": "na",
+          "status": "ok",
           "detalhe": ""
         },
         {
@@ -5938,9 +5938,9 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 2,
+      "falhas": 0,
       "avisos": 1,
-      "pronto": false
+      "pronto": true
     },
     {
       "id": "RF-TAR-CHORE-003",
@@ -6021,8 +6021,8 @@
           "grupo": "Arquitetura",
           "chave": "schema",
           "rotulo": "Schema em codigo/contratos",
-          "status": "falha",
-          "detalhe": "Sem schema: QRY-GetTaskBoard"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Arquitetura",
@@ -6035,28 +6035,28 @@
           "grupo": "Design",
           "chave": "tela",
           "rotulo": "Tela desenhada",
-          "status": "falha",
-          "detalhe": "Nenhuma tela em 05-design/telas/<etapa>/tarefas-e-calendario/ cita o RF. Matriz: a desenhar"
+          "status": "ok",
+          "detalhe": "QuadroTarefas"
         },
         {
           "grupo": "Design",
           "chave": "tela_aprovada",
           "rotulo": "Telas aprovadas",
-          "status": "na",
+          "status": "ok",
           "detalhe": ""
         },
         {
           "grupo": "Design",
           "chave": "tamanhos",
           "rotulo": "Layouts por tamanho de tela",
-          "status": "na",
-          "detalhe": ""
+          "status": "ok",
+          "detalhe": "celular, foldable, tablet e web declarados em todas as telas"
         },
         {
           "grupo": "Design",
           "chave": "componentes",
           "rotulo": "Componentes aprovados",
-          "status": "na",
+          "status": "ok",
           "detalhe": ""
         },
         {
@@ -6067,9 +6067,9 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 2,
+      "falhas": 0,
       "avisos": 1,
-      "pronto": false
+      "pronto": true
     },
     {
       "id": "RF-TAR-CHORE-004",
@@ -6150,8 +6150,8 @@
           "grupo": "Arquitetura",
           "chave": "schema",
           "rotulo": "Schema em codigo/contratos",
-          "status": "falha",
-          "detalhe": "Sem schema: CMD-CompleteTaskOccurrence, CMD-CreateChore"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Arquitetura",
@@ -6164,28 +6164,28 @@
           "grupo": "Design",
           "chave": "tela",
           "rotulo": "Tela desenhada",
-          "status": "falha",
-          "detalhe": "Nenhuma tela em 05-design/telas/<etapa>/tarefas-e-calendario/ cita o RF. Matriz: a desenhar"
+          "status": "ok",
+          "detalhe": "FormularioTarefa"
         },
         {
           "grupo": "Design",
           "chave": "tela_aprovada",
           "rotulo": "Telas aprovadas",
-          "status": "na",
+          "status": "ok",
           "detalhe": ""
         },
         {
           "grupo": "Design",
           "chave": "tamanhos",
           "rotulo": "Layouts por tamanho de tela",
-          "status": "na",
-          "detalhe": ""
+          "status": "ok",
+          "detalhe": "celular, foldable, tablet e web declarados em todas as telas"
         },
         {
           "grupo": "Design",
           "chave": "componentes",
           "rotulo": "Componentes aprovados",
-          "status": "na",
+          "status": "ok",
           "detalhe": ""
         },
         {
@@ -6196,9 +6196,9 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 2,
+      "falhas": 0,
       "avisos": 1,
-      "pronto": false
+      "pronto": true
     },
     {
       "id": "RF-TAR-CHORE-005",
@@ -6279,8 +6279,8 @@
           "grupo": "Arquitetura",
           "chave": "schema",
           "rotulo": "Schema em codigo/contratos",
-          "status": "falha",
-          "detalhe": "Sem schema: CMD-ClaimTaskOccurrence, CMD-CompleteTaskOccurrence, CMD-CreateChore, EVT-TaskOccurrenceClaimed"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Arquitetura",
@@ -6293,28 +6293,28 @@
           "grupo": "Design",
           "chave": "tela",
           "rotulo": "Tela desenhada",
-          "status": "falha",
-          "detalhe": "Nenhuma tela em 05-design/telas/<etapa>/tarefas-e-calendario/ cita o RF. Matriz: a desenhar"
+          "status": "ok",
+          "detalhe": "FormularioTarefa, QuadroTarefas"
         },
         {
           "grupo": "Design",
           "chave": "tela_aprovada",
           "rotulo": "Telas aprovadas",
-          "status": "na",
+          "status": "ok",
           "detalhe": ""
         },
         {
           "grupo": "Design",
           "chave": "tamanhos",
           "rotulo": "Layouts por tamanho de tela",
-          "status": "na",
-          "detalhe": ""
+          "status": "ok",
+          "detalhe": "celular, foldable, tablet e web declarados em todas as telas"
         },
         {
           "grupo": "Design",
           "chave": "componentes",
           "rotulo": "Componentes aprovados",
-          "status": "na",
+          "status": "ok",
           "detalhe": ""
         },
         {
@@ -6325,9 +6325,9 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 2,
+      "falhas": 0,
       "avisos": 1,
-      "pronto": false
+      "pronto": true
     },
     {
       "id": "RF-TAR-CHORE-006",
@@ -6408,8 +6408,8 @@
           "grupo": "Arquitetura",
           "chave": "schema",
           "rotulo": "Schema em codigo/contratos",
-          "status": "falha",
-          "detalhe": "Sem schema: CMD-CompleteTaskOccurrence, CMD-CreateChore"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Arquitetura",
@@ -6422,28 +6422,28 @@
           "grupo": "Design",
           "chave": "tela",
           "rotulo": "Tela desenhada",
-          "status": "falha",
-          "detalhe": "Nenhuma tela em 05-design/telas/<etapa>/tarefas-e-calendario/ cita o RF. Matriz: a desenhar"
+          "status": "ok",
+          "detalhe": "FormularioTarefa"
         },
         {
           "grupo": "Design",
           "chave": "tela_aprovada",
           "rotulo": "Telas aprovadas",
-          "status": "na",
+          "status": "ok",
           "detalhe": ""
         },
         {
           "grupo": "Design",
           "chave": "tamanhos",
           "rotulo": "Layouts por tamanho de tela",
-          "status": "na",
-          "detalhe": ""
+          "status": "ok",
+          "detalhe": "celular, foldable, tablet e web declarados em todas as telas"
         },
         {
           "grupo": "Design",
           "chave": "componentes",
           "rotulo": "Componentes aprovados",
-          "status": "na",
+          "status": "ok",
           "detalhe": ""
         },
         {
@@ -6454,9 +6454,9 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 2,
+      "falhas": 0,
       "avisos": 1,
-      "pronto": false
+      "pronto": true
     },
     {
       "id": "RF-TAR-CHORE-007",
@@ -6537,8 +6537,8 @@
           "grupo": "Arquitetura",
           "chave": "schema",
           "rotulo": "Schema em codigo/contratos",
-          "status": "falha",
-          "detalhe": "Sem schema: CMD-CreateChore, QRY-GetTaskBoard"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Arquitetura",
@@ -6551,28 +6551,28 @@
           "grupo": "Design",
           "chave": "tela",
           "rotulo": "Tela desenhada",
-          "status": "falha",
-          "detalhe": "Nenhuma tela em 05-design/telas/<etapa>/tarefas-e-calendario/ cita o RF. Matriz: a desenhar"
+          "status": "ok",
+          "detalhe": "FormularioTarefa"
         },
         {
           "grupo": "Design",
           "chave": "tela_aprovada",
           "rotulo": "Telas aprovadas",
-          "status": "na",
+          "status": "ok",
           "detalhe": ""
         },
         {
           "grupo": "Design",
           "chave": "tamanhos",
           "rotulo": "Layouts por tamanho de tela",
-          "status": "na",
-          "detalhe": ""
+          "status": "ok",
+          "detalhe": "celular, foldable, tablet e web declarados em todas as telas"
         },
         {
           "grupo": "Design",
           "chave": "componentes",
           "rotulo": "Componentes aprovados",
-          "status": "na",
+          "status": "ok",
           "detalhe": ""
         },
         {
@@ -6583,348 +6583,12 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 2,
+      "falhas": 0,
       "avisos": 1,
-      "pronto": false
+      "pronto": true
     }
   ],
-  "bloqueios": [
-    {
-      "chave": "SCHEMA",
-      "tipo": "SCHEMA",
-      "rotulo": "Schemas JSON dos contratos em `codigo/contratos/<servico>/`",
-      "situacao": "ausentes",
-      "rfs": [
-        "RF-TAR-AGENDA-001",
-        "RF-TAR-AGENDA-002",
-        "RF-TAR-AGENDA-003",
-        "RF-TAR-AGENDA-004",
-        "RF-TAR-AGENDA-005",
-        "RF-TAR-AGENDA-006",
-        "RF-TAR-MODELO-001",
-        "RF-TAR-MODELO-002",
-        "RF-TAR-MODELO-003",
-        "RF-TAR-CALENDARIO-001",
-        "RF-TAR-CALENDARIO-002",
-        "RF-TAR-CALENDARIO-003",
-        "RF-TAR-CALENDARIO-004",
-        "RF-TAR-CALENDARIO-005",
-        "RF-TAR-CALENDARIO-006",
-        "RF-TAR-CALENDARIO-007",
-        "RF-TAR-ESTRELA-001",
-        "RF-TAR-ESTRELA-002",
-        "RF-TAR-ESTRELA-003",
-        "RF-TAR-ESTRELA-004",
-        "RF-TAR-ESTRELA-005",
-        "RF-TAR-ESTRELA-006",
-        "RF-TAR-HABITO-001",
-        "RF-TAR-HABITO-002",
-        "RF-TAR-HABITO-003",
-        "RF-TAR-HABITO-004",
-        "RF-TAR-LEMBRETE-001",
-        "RF-TAR-LEMBRETE-002",
-        "RF-TAR-LEMBRETE-003",
-        "RF-TAR-LEMBRETE-004",
-        "RF-TAR-LEMBRETE-005",
-        "RF-TAR-QUADRO-001",
-        "RF-TAR-QUADRO-002",
-        "RF-TAR-QUADRO-003",
-        "RF-TAR-QUADRO-004",
-        "RF-TAR-QUADRO-005",
-        "RF-TAR-QUADRO-006",
-        "RF-TAR-QUADRO-007",
-        "RF-TAR-QUADRO-008",
-        "RF-TAR-QUADRO-009",
-        "RF-TAR-QUADRO-010",
-        "RF-TAR-ROTINA-001",
-        "RF-TAR-ROTINA-002",
-        "RF-TAR-ROTINA-003",
-        "RF-TAR-CHORE-001",
-        "RF-TAR-CHORE-002",
-        "RF-TAR-CHORE-003",
-        "RF-TAR-CHORE-004",
-        "RF-TAR-CHORE-005",
-        "RF-TAR-CHORE-006",
-        "RF-TAR-CHORE-007"
-      ],
-      "ausente": true,
-      "detalhes": [
-        "CMD-FinishCalendarConnection",
-        "CMD-StartCalendarConnection",
-        "EVT-CalendarAccountConnected",
-        "CMD-SubscribeCalendarLink",
-        "EVT-ExternalCalendarAdded",
-        "CMD-UpdateExternalCalendar",
-        "EVT-ExternalCalendarUpdated",
-        "QRY-ListCalendarConnections",
-        "CMD-RefreshExternalCalendar",
-        "EVT-ExternalCalendarSynced",
-        "EVT-CalendarConnectionBroken",
-        "CMD-DisconnectCalendarAccount",
-        "CMD-RemoveExternalCalendar",
-        "EVT-CalendarAccountDisconnected",
-        "EVT-ExternalCalendarRemoved",
-        "CMD-SaveTaskTemplate",
-        "EVT-TaskTemplateSaved",
-        "CMD-CreateChore",
-        "CMD-CreateRoutine",
-        "QRY-ListTaskTemplates",
-        "CMD-DeleteTaskTemplate",
-        "CMD-UpdateTaskTemplate",
-        "EVT-TaskTemplateDeleted",
-        "QRY-GetEvent",
-        "QRY-ListCalendarEntries",
-        "CMD-CreateEvent",
-        "EVT-CalendarEventCreated",
-        "CMD-DeleteEvent",
-        "CMD-UpdateEvent",
-        "EVT-CalendarEventDeleted",
-        "EVT-CalendarEventUpdated",
-        "QRY-SearchCalendar",
-        "CMD-UpdateTask",
-        "CMD-CompleteTaskOccurrence",
-        "CMD-ReopenTaskOccurrence",
-        "EVT-StarsChanged",
-        "QRY-GetStars",
-        "CMD-DeleteReward",
-        "CMD-SaveReward",
-        "EVT-RewardDeleted",
-        "EVT-RewardSaved",
-        "QRY-ListRewards",
-        "CMD-DecideRewardRequest",
-        "CMD-RedeemReward",
-        "EVT-RewardRedeemed",
-        "EVT-RewardRequestDeclined",
-        "EVT-RewardRequested",
-        "CMD-AdjustStars",
-        "QRY-GetHabitProgress",
-        "CMD-RegisterDevice",
-        "CMD-UnregisterDevice",
-        "EVT-DeviceRegistered",
-        "EVT-ReminderCancelled",
-        "EVT-ReminderScheduled",
-        "QRY-GetTask",
-        "CMD-UpdateReminderPreferences",
-        "QRY-GetReminderPreferences",
-        "QRY-GetTaskBoard",
-        "QRY-SearchTasks",
-        "EVT-TaskOccurrenceCompleted",
-        "EVT-TaskOccurrenceReopened",
-        "CMD-SkipTaskOccurrence",
-        "CMD-UnskipTaskOccurrence",
-        "EVT-TaskOccurrenceSkipped",
-        "EVT-TaskOccurrenceUnskipped",
-        "EVT-TaskUpdated",
-        "CMD-DeleteTask",
-        "EVT-TaskDeleted",
-        "EVT-TaskDayCompleted",
-        "EVT-TaskCreated",
-        "CMD-ClaimTaskOccurrence",
-        "EVT-TaskOccurrenceClaimed"
-      ]
-    },
-    {
-      "chave": "TELA-AUSENTE:quadro-de-tarefas",
-      "tipo": "TELA",
-      "rotulo": "Telas da capacidade quadro-de-tarefas (não desenhadas)",
-      "situacao": "ausentes",
-      "rfs": [
-        "RF-TAR-QUADRO-001",
-        "RF-TAR-QUADRO-002",
-        "RF-TAR-QUADRO-003",
-        "RF-TAR-QUADRO-004",
-        "RF-TAR-QUADRO-005",
-        "RF-TAR-QUADRO-006",
-        "RF-TAR-QUADRO-007",
-        "RF-TAR-QUADRO-008",
-        "RF-TAR-QUADRO-009",
-        "RF-TAR-QUADRO-010"
-      ],
-      "ausente": true,
-      "detalhes": [
-        "QUADRO-001 Ver o dia de cada membro",
-        "QUADRO-002 Navegar entre dias e ver a semana",
-        "QUADRO-003 Filtrar o quadro",
-        "QUADRO-004 Buscar uma tarefa",
-        "QUADRO-005 Marcar e desmarcar como feita",
-        "QUADRO-006 Pular uma vez",
-        "QUADRO-007 Editar uma tarefa",
-        "QUADRO-008 Excluir uma tarefa",
-        "QUADRO-009 O quadro do dependente com conta",
-        "QUADRO-010 Comemorar ao concluir todas as tarefas"
-      ]
-    },
-    {
-      "chave": "TELA-AUSENTE:calendario-da-familia",
-      "tipo": "TELA",
-      "rotulo": "Telas da capacidade calendario-da-familia (não desenhadas)",
-      "situacao": "ausentes",
-      "rfs": [
-        "RF-TAR-CALENDARIO-001",
-        "RF-TAR-CALENDARIO-002",
-        "RF-TAR-CALENDARIO-003",
-        "RF-TAR-CALENDARIO-004",
-        "RF-TAR-CALENDARIO-005",
-        "RF-TAR-CALENDARIO-006",
-        "RF-TAR-CALENDARIO-007"
-      ],
-      "ausente": true,
-      "detalhes": [
-        "CALENDARIO-001 Ver o calendário da família",
-        "CALENDARIO-002 Criar um evento",
-        "CALENDARIO-003 Editar e excluir um evento",
-        "CALENDARIO-004 Filtrar o calendário",
-        "CALENDARIO-005 Buscar no calendário",
-        "CALENDARIO-006 Ver no calendário o que vem de outros módulos",
-        "CALENDARIO-007 O calendário do dependente com conta"
-      ]
-    },
-    {
-      "chave": "TELA-AUSENTE:tarefas-domesticas",
-      "tipo": "TELA",
-      "rotulo": "Telas da capacidade tarefas-domesticas (não desenhadas)",
-      "situacao": "ausentes",
-      "rfs": [
-        "RF-TAR-CHORE-001",
-        "RF-TAR-CHORE-002",
-        "RF-TAR-CHORE-003",
-        "RF-TAR-CHORE-004",
-        "RF-TAR-CHORE-005",
-        "RF-TAR-CHORE-006",
-        "RF-TAR-CHORE-007"
-      ],
-      "ausente": true,
-      "detalhes": [
-        "CHORE-001 Criar uma tarefa doméstica",
-        "CHORE-002 Tarefa doméstica fica pendente até ser feita",
-        "CHORE-003 O novo ciclo encerra a pendência anterior",
-        "CHORE-004 Repetir a partir da conclusão",
-        "CHORE-005 Deixar livre para quem puder fazer",
-        "CHORE-006 Dar a tarefa a mais de um membro",
-        "CHORE-007 Revezar entre membros"
-      ]
-    },
-    {
-      "chave": "TELA-AUSENTE:agendas-externas",
-      "tipo": "TELA",
-      "rotulo": "Telas da capacidade agendas-externas (não desenhadas)",
-      "situacao": "ausentes",
-      "rfs": [
-        "RF-TAR-AGENDA-001",
-        "RF-TAR-AGENDA-002",
-        "RF-TAR-AGENDA-003",
-        "RF-TAR-AGENDA-004",
-        "RF-TAR-AGENDA-005",
-        "RF-TAR-AGENDA-006"
-      ],
-      "ausente": true,
-      "detalhes": [
-        "AGENDA-001 Conectar uma conta do Google",
-        "AGENDA-002 Assinar uma agenda por link",
-        "AGENDA-003 Escolher agendas, donos e o que mostrar",
-        "AGENDA-004 Manter as agendas atualizadas",
-        "AGENDA-005 Avisar e reconectar quando a conexão cai",
-        "AGENDA-006 Desconectar uma agenda ou conta"
-      ]
-    },
-    {
-      "chave": "TELA-AUSENTE:estrelas-e-recompensas",
-      "tipo": "TELA",
-      "rotulo": "Telas da capacidade estrelas-e-recompensas (não desenhadas)",
-      "situacao": "ausentes",
-      "rfs": [
-        "RF-TAR-ESTRELA-001",
-        "RF-TAR-ESTRELA-002",
-        "RF-TAR-ESTRELA-003",
-        "RF-TAR-ESTRELA-004",
-        "RF-TAR-ESTRELA-005",
-        "RF-TAR-ESTRELA-006"
-      ],
-      "ausente": true,
-      "detalhes": [
-        "ESTRELA-001 Dar estrelas a uma tarefa",
-        "ESTRELA-002 Ganhar estrelas ao concluir",
-        "ESTRELA-003 Ver as estrelas de um membro",
-        "ESTRELA-004 Cadastrar recompensas",
-        "ESTRELA-005 Resgatar uma recompensa",
-        "ESTRELA-006 Ajustar estrelas à mão"
-      ]
-    },
-    {
-      "chave": "TELA-AUSENTE:lembretes",
-      "tipo": "TELA",
-      "rotulo": "Telas da capacidade lembretes (não desenhadas)",
-      "situacao": "ausentes",
-      "rfs": [
-        "RF-TAR-LEMBRETE-001",
-        "RF-TAR-LEMBRETE-002",
-        "RF-TAR-LEMBRETE-003",
-        "RF-TAR-LEMBRETE-004",
-        "RF-TAR-LEMBRETE-005"
-      ],
-      "ausente": true,
-      "detalhes": [
-        "LEMBRETE-001 Ligar os lembretes no aparelho",
-        "LEMBRETE-002 Lembrar de uma tarefa doméstica com hora",
-        "LEMBRETE-003 Lembrar de um evento",
-        "LEMBRETE-004 Abrir o item pelo lembrete",
-        "LEMBRETE-005 Escolher quais lembretes receber"
-      ]
-    },
-    {
-      "chave": "TELA-AUSENTE:habitos-e-cronometro",
-      "tipo": "TELA",
-      "rotulo": "Telas da capacidade habitos-e-cronometro (não desenhadas)",
-      "situacao": "ausentes",
-      "rfs": [
-        "RF-TAR-HABITO-001",
-        "RF-TAR-HABITO-002",
-        "RF-TAR-HABITO-003",
-        "RF-TAR-HABITO-004"
-      ],
-      "ausente": true,
-      "detalhes": [
-        "HABITO-001 Ver o histórico de um hábito",
-        "HABITO-002 Sequência e recorde",
-        "HABITO-003 Dar uma duração à tarefa",
-        "HABITO-004 Usar o cronômetro"
-      ]
-    },
-    {
-      "chave": "TELA-AUSENTE:caixa-de-tarefas",
-      "tipo": "TELA",
-      "rotulo": "Telas da capacidade caixa-de-tarefas (não desenhadas)",
-      "situacao": "ausentes",
-      "rfs": [
-        "RF-TAR-MODELO-001",
-        "RF-TAR-MODELO-002",
-        "RF-TAR-MODELO-003"
-      ],
-      "ausente": true,
-      "detalhes": [
-        "MODELO-001 Guardar uma tarefa na caixa de tarefas",
-        "MODELO-002 Criar uma tarefa a partir da caixa",
-        "MODELO-003 Mudar e excluir modelos"
-      ]
-    },
-    {
-      "chave": "TELA-AUSENTE:rotinas",
-      "tipo": "TELA",
-      "rotulo": "Telas da capacidade rotinas (não desenhadas)",
-      "situacao": "ausentes",
-      "rfs": [
-        "RF-TAR-ROTINA-001",
-        "RF-TAR-ROTINA-002",
-        "RF-TAR-ROTINA-003"
-      ],
-      "ausente": true,
-      "detalhes": [
-        "ROTINA-001 Criar uma rotina",
-        "ROTINA-002 Rotina não feita passa em branco",
-        "ROTINA-003 A mesma rotina para vários membros"
-      ]
-    }
-  ],
+  "bloqueios": [],
   "por_tipo": {
     "MOD": {
       "total": 1,
@@ -6974,6 +6638,30 @@
       "rejeitado": 0,
       "rev_aprovado": 51
     },
+    "TELA": {
+      "total": 11,
+      "aprovado": 11,
+      "em_revisao": 0,
+      "rascunho": 0,
+      "rejeitado": 0,
+      "rev_aprovado": 11
+    },
+    "FLUXO": {
+      "total": 5,
+      "aprovado": 5,
+      "em_revisao": 0,
+      "rascunho": 0,
+      "rejeitado": 0,
+      "rev_aprovado": 5
+    },
+    "COMP": {
+      "total": 25,
+      "aprovado": 25,
+      "em_revisao": 0,
+      "rascunho": 0,
+      "rejeitado": 0,
+      "rev_aprovado": 24
+    },
     "ADR": {
       "total": 11,
       "aprovado": 11,
@@ -6983,10 +6671,7 @@
       "rev_aprovado": 11
     }
   },
-  "falhas_por_check": {
-    "Schema em codigo/contratos": 51,
-    "Tela desenhada": 51
-  },
+  "falhas_por_check": {},
   "pqs_abertas": [],
   "adiadas": [
     {
@@ -7059,7 +6744,7 @@
     "RF:RF-TAR-AGENDA-004": "aprovado na rodada 2026-12-24-r03",
     "RF:RF-TAR-AGENDA-005": "aprovado na rodada 2026-12-24-r03",
     "RF:RF-TAR-AGENDA-006": "aprovado na rodada 2026-12-24-r03",
-    "CAP:agendas-externas": "aprovado na rodada 2026-12-24-r03",
+    "CAP:agendas-externas": "aprovado na rodada 2026-12-24-r06",
     "RF:RF-TAR-MODELO-001": "aprovado na rodada 2026-12-24-r03",
     "RF:RF-TAR-MODELO-002": "aprovado na rodada 2026-12-24-r03",
     "RF:RF-TAR-MODELO-003": "aprovado na rodada 2026-12-24-r03",
@@ -7102,7 +6787,7 @@
     "RF:RF-TAR-QUADRO-010": "aprovado na rodada 2026-12-24-r03",
     "CAP:quadro-de-tarefas": "aprovado na rodada 2026-12-24-r03",
     "RF:RF-TAR-ROTINA-001": "aprovado na rodada 2026-12-24-r03",
-    "RF:RF-TAR-ROTINA-002": "aprovado na rodada 2026-12-24-r03",
+    "RF:RF-TAR-ROTINA-002": "aprovado na rodada 2026-12-24-r07",
     "RF:RF-TAR-ROTINA-003": "aprovado na rodada 2026-12-24-r03",
     "CAP:rotinas": "aprovado na rodada 2026-12-24-r03",
     "RF:RF-TAR-CHORE-001": "aprovado na rodada 2026-12-24-r03",
@@ -7113,7 +6798,7 @@
     "RF:RF-TAR-CHORE-006": "aprovado na rodada 2026-12-24-r03",
     "RF:RF-TAR-CHORE-007": "aprovado na rodada 2026-12-24-r03",
     "CAP:tarefas-domesticas": "aprovado na rodada 2026-12-24-r03",
-    "ART:catalogo-de-textos": "aprovado na rodada 2026-12-22-r11 de 07-inicio",
+    "ART:catalogo-de-textos": "aprovado na rodada 2026-12-24-r35 de 03-saude-e-exercicios",
     "CT:RF-TAR-AGENDA-001": "aprovado na rodada 2026-12-24-r03",
     "CT:RF-TAR-AGENDA-002": "aprovado na rodada 2026-12-24-r03",
     "CT:RF-TAR-AGENDA-003": "aprovado na rodada 2026-12-24-r03",
@@ -7165,6 +6850,47 @@
     "CT:RF-TAR-CHORE-005": "aprovado na rodada 2026-12-24-r03",
     "CT:RF-TAR-CHORE-006": "aprovado na rodada 2026-12-24-r03",
     "CT:RF-TAR-CHORE-007": "aprovado na rodada 2026-12-24-r03",
+    "TELA:tarefas-e-calendario/AgendasConectadas": "aprovado na rodada 2026-12-24-r05",
+    "TELA:tarefas-e-calendario/CaixaTarefas": "aprovado na rodada 2026-12-24-r04",
+    "TELA:tarefas-e-calendario/Calendario": "aprovado na rodada 2026-12-24-r04",
+    "TELA:tarefas-e-calendario/Cronometro": "aprovado na rodada 2026-12-24-r04",
+    "TELA:tarefas-e-calendario/Estrelas": "aprovado na rodada 2026-12-24-r04",
+    "TELA:tarefas-e-calendario/FormularioEvento": "aprovado na rodada 2026-12-24-r04",
+    "TELA:tarefas-e-calendario/FormularioTarefa": "aprovado na rodada 2026-12-24-r05",
+    "TELA:tarefas-e-calendario/Habito": "aprovado na rodada 2026-12-24-r04",
+    "TELA:tarefas-e-calendario/Lembretes": "aprovado na rodada 2026-12-24-r04",
+    "TELA:tarefas-e-calendario/QuadroTarefas": "aprovado na rodada 2026-12-24-r05",
+    "TELA:tarefas-e-calendario/Recompensas": "aprovado na rodada 2026-12-24-r04",
+    "FLUXO:tarefas-e-calendario/01-o-dia-da-familia": "aprovado na rodada 2026-12-24-r04",
+    "FLUXO:tarefas-e-calendario/02-criar-e-mudar-uma-tarefa": "aprovado na rodada 2026-12-24-r04",
+    "FLUXO:tarefas-e-calendario/03-estrelas-e-recompensas": "aprovado na rodada 2026-12-24-r04",
+    "FLUXO:tarefas-e-calendario/04-o-calendario": "aprovado na rodada 2026-12-24-r04",
+    "FLUXO:tarefas-e-calendario/05-agendas-e-lembretes": "aprovado na rodada 2026-12-24-r04",
+    "COMP:ActionDock": "aprovado na rodada 2026-12-16-r13 de 00-compartilhado",
+    "COMP:Avatar": "aprovado na rodada 2026-12-08-r02 de 06-landing-page",
+    "COMP:Badge": "aprovado na rodada 2026-12-08-r02 de 06-landing-page",
+    "COMP:Banner": "aprovado na rodada 2026-12-08-r02 de 06-landing-page",
+    "COMP:Button": "aprovado na rodada 2026-12-08-r02 de 06-landing-page",
+    "COMP:Checkbox": "aprovado na rodada 2026-12-08-r02 de 06-landing-page",
+    "COMP:Chip": "aprovado na rodada 2026-12-19-r31 de 03-saude-e-exercicios",
+    "COMP:DatePicker": "aprovado (em 3-aprovado/)",
+    "COMP:EmptyState": "aprovado na rodada 2026-12-08-r02 de 01-identidade-e-familia",
+    "COMP:EventItem": "aprovado na rodada 2026-12-24-r04",
+    "COMP:Field": "aprovado na rodada 2026-12-09-r02 de 03-saude-e-exercicios",
+    "COMP:IconButton": "aprovado na rodada 2026-12-08-r02 de 06-landing-page",
+    "COMP:ListItem": "aprovado na rodada 2026-12-08-r02 de 06-landing-page",
+    "COMP:MonthGrid": "aprovado na rodada 2026-12-24-r04",
+    "COMP:NavigationRail": "aprovado na rodada 2026-12-17-r15 de 00-compartilhado",
+    "COMP:ProgressBar": "aprovado na rodada 2026-12-08-r02 de 06-landing-page",
+    "COMP:SegmentedControl": "aprovado na rodada 2026-12-09-r02 de 03-saude-e-exercicios",
+    "COMP:Sheet": "aprovado na rodada 2026-12-16-r13 de 00-compartilhado",
+    "COMP:Skeleton": "aprovado na rodada 2026-12-16-r13 de 00-compartilhado",
+    "COMP:Snackbar": "aprovado na rodada 2026-12-08-r02 de 01-identidade-e-familia",
+    "COMP:StatGroup": "aprovado na rodada 2026-12-09-r02 de 03-saude-e-exercicios",
+    "COMP:TabBar": "aprovado na rodada 2026-12-08-r02 de 01-identidade-e-familia",
+    "COMP:TaskItem": "aprovado na rodada 2026-12-24-r04",
+    "COMP:TopBar": "aprovado na rodada 2026-12-08-r02 de 01-identidade-e-familia",
+    "COMP:Widget": "aprovado na rodada 2026-12-20-r10 de 07-inicio",
     "ADR:ADR-0015": "aprovado na rodada 2026-12-13-r24 de 01-identidade-e-familia",
     "ADR:ADR-0040": "aprovado na rodada 2026-12-10-r04 de 03-saude-e-exercicios",
     "ADR:ADR-0042": "aprovado na rodada 2026-12-11-r04 de 00-compartilhado",
@@ -7173,7 +6899,7 @@
     "ADR:ADR-0078": "aprovado na rodada 2026-12-24-r03",
     "ADR:ADR-0086": "aprovado na rodada 2026-12-24-r03",
     "ADR:ADR-0087": "aprovado na rodada 2026-12-24-r03",
-    "ADR:ADR-0088": "aprovado na rodada 2026-12-24-r01",
+    "ADR:ADR-0088": "aprovado na rodada 2026-12-24-r06",
     "ADR:ADR-0089": "aprovado na rodada 2026-12-24-r01",
     "ADR:ADR-0090": "aprovado na rodada 2026-12-24-r03"
   }

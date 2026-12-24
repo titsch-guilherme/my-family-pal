@@ -1,0 +1,35 @@
+{
+  "formato": "mfp-revisao/1",
+  "modulo": "05-backoffice",
+  "rodada": "2026-12-24-r13",
+  "gerado_em": "2026-12-24T02:57:23",
+  "exportado_em": "2026-12-24T02:57:54Z",
+  "revisor": "Guilherme",
+  "comentario_geral": "Aprovado no cartão da r13, na thread \"Implementar o módulo do backoffice\", em 2026-12-24 02:57 UTC (\"Aprovar a r13\").",
+  "itens": {
+    "CT:RF-BKO-ACESSO-007": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "a3f333da051462c4",
+      "tipo": "CT",
+      "id": "RF-BKO-ACESSO-007 · casos de teste",
+      "titulo": "Papel limita o que aparece e o que executa"
+    },
+    "TELA:backoffice/Entrar": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "b5ab2be270f00eb6",
+      "tipo": "TELA",
+      "id": "backoffice/Entrar",
+      "titulo": "1. Entrar no backoffice"
+    },
+    "TELA:backoffice/Operadores": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "6bb4d88ee2f47abd",
+      "tipo": "TELA",
+      "id": "backoffice/Operadores",
+      "titulo": "9. Operadores e clientes"
+    }
+  }
+}

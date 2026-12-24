@@ -1,13 +1,13 @@
 import { ListWebAuthnCredentialsCommand, type ListWebAuthnCredentialsCommandOutput } from '@aws-sdk/client-cognito-identity-provider';
+import type { AwsClientLike } from '@mfp/admin-kit/aws';
 import { UnauthorizedError } from '@mfp/service-kit/errors';
 import type { PasskeyCounter } from '../../../ports/backoffice.ts';
-import type { CognitoClientLike } from './cognito-client.ts';
 
 /** Needs the scope `aws.cognito.signin.user.admin` in the operator's token. */
 export class CognitoPasskeyCounter implements PasskeyCounter {
-  readonly #client: CognitoClientLike;
+  readonly #client: AwsClientLike;
 
-  constructor(client: CognitoClientLike) {
+  constructor(client: AwsClientLike) {
     this.#client = client;
   }
 

@@ -3,7 +3,7 @@
 import { retryLateMember } from '@mfp/web-networking';
 import { useMutation, useQuery, useQueryClient, type QueryClient } from '@tanstack/react-query';
 import { useGoalsUseCases } from '../../../di/goals-dependencies.tsx';
-import type { HistoryQuery } from '../../../domain/health-gateway.ts';
+import type { GoalChanges, HistoryQuery } from '../../../domain/health-gateway.ts';
 import type { Goal, GoalStatus } from '../../../domain/health.ts';
 
 const ROOT = 'health-goals';
@@ -163,6 +163,27 @@ export function useCommand<A extends unknown[], R = void>(run: (...args: A) => P
         }
       })();
     },
+  });
+}
+
+/** Changes a goal; one the read model may still lack is kept with the change, so an archived one leaves the active list. */
+export function useUpdateGoal() {
+  const uc = useGoalsUseCases();
+  const client = useQueryClient();
+  return useCommand(async (goalId: string, changes: GoalChanges) => {
+    await uc.updateGoal(goalId, changes);
+    const kept = savedOf(client).get(goalId);
+    if (kept) savedOf(client).set(goalId, { ...kept, goal: { ...kept.goal, ...changes } });
+  });
+}
+
+/** Deletes a goal, which also stops being kept: created a moment before, it would come back to the lists. */
+export function useDeleteGoal() {
+  const uc = useGoalsUseCases();
+  const client = useQueryClient();
+  return useCommand(async (goalId: string) => {
+    await uc.deleteGoal(goalId);
+    savedOf(client).delete(goalId);
   });
 }
 

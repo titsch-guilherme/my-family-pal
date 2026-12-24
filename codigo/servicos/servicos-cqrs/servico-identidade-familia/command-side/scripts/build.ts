@@ -1,5 +1,5 @@
 // Lambda packaging: one ESM bundle per function, Node 26, arm64 (ADR-0006/0033).
-// Usage: `pnpm build` -> dist/lambda, dist/test-account-purge, dist/account-erasure and dist/unconfirmed-purge (index.mjs + sourcemaps). Zipping and publishing belong to IaC/CI.
+// Usage: `pnpm build` -> dist/lambda, dist/admin-command, dist/test-account-purge, dist/account-erasure and dist/unconfirmed-purge (index.mjs + sourcemaps). Zipping and publishing belong to IaC/CI.
 import { build } from 'esbuild';
 import { assertNoLocalCode } from '../../../scripts/lambda-guard.ts';
 
@@ -8,6 +8,8 @@ import { assertNoLocalCode } from '../../../scripts/lambda-guard.ts';
 // accounts that never confirmed their e-mail (RN-IDF-SENHA-005), every environment.
 const functions = {
   lambda: 'src/main/lambda.ts',
+  // Management commands of the operators, on the API of the backoffice (ADR-0061).
+  'admin-command': 'src/main/admin-lambda.ts',
   'test-account-purge': 'src/main/test-account-purge-lambda.ts',
   // Deletes the sign-in of an erased account from the user pool (EVT-UserAccountDeleted, cr01 IDF-001).
   'account-erasure': 'src/main/account-erasure-lambda.ts',

@@ -8,6 +8,7 @@ pedido: 98-prompt/2026-12-07-003-apps-arch.md
 deriva_de: [98-prompt/2026-12-07-003-apps-arch.md, 03-arquitetura/01-sistema/02-decisoes-adr/0031-apps-mobile-multi-modulares.md, 03-arquitetura/01-sistema/02-decisoes-adr/0034-monorepo-js-pnpm-node-26.md]
 afeta: [codigo, 03-arquitetura, 08-governanca, 09-memoria-multi-sessao]
 atualizado: 2026-12-07
+resumo: "Arquitetura modular dos apps, frontends, microsserviços e fundação de código"
 ---
 
 # Iteração 06 — Arquitetura modular dos apps e fundação de código

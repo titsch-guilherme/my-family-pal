@@ -18,17 +18,23 @@ export {
 export {
   Chat,
   ChatBubble,
+  ChatFeedback,
   ChatResult,
   ChatStatus,
   ChatText,
   Composer,
   ConfirmCard,
+  ProposalCard,
   type ChatBubbleProps,
+  type ChatFeedbackLabels,
+  type ChatFeedbackProps,
   type ChatProps,
   type ChatResultProps,
   type ComposerLabels,
   type ComposerProps,
   type ConfirmCardProps,
+  type ProposalCardItem,
+  type ProposalCardProps,
 } from './conversation.tsx';
 export {
   DateField,
@@ -110,10 +116,12 @@ export {
   type SetupGuideStep,
 } from './display.tsx';
 export {
+  AboveNavigationProvider,
   ActionDock,
   NavigationRail,
   Screen,
   SectionNav,
+  SessionBar,
   TabBar,
   TopBar,
   type ActionDockProps,
@@ -121,6 +129,7 @@ export {
   type NavBadge,
   type NavSection,
   type SectionNavProps,
+  type SessionBarProps,
   type NavDestination,
   type NavLinkRenderProps,
   type NavigationRailProps,
@@ -135,6 +144,7 @@ export {
   SheetTextsProvider,
   Snackbar,
   SnackbarProvider,
+  useModal,
   useSnackbar,
   type DialogProps,
   type SheetProps,
@@ -142,6 +152,7 @@ export {
   type SnackbarMessage,
   type SnackbarProps,
 } from './overlays.tsx';
+export { ModuleScene, type ModuleSceneName, type ModuleSceneProps } from './module-scene.tsx';
 export { BrandArt, BrandLogo, BrandSymbol, EntryScreen, type EntryScreenProps } from './brand.tsx';
 export {
   Chip,

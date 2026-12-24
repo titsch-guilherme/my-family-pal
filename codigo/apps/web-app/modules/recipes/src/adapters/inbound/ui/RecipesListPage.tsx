@@ -49,17 +49,8 @@ export function RecipesListPage() {
   const restrictions = useMyRestrictions(context.data);
   const topBar = <RecipeBar title={t.nav.recipes} />;
 
-  // The first load fills the screen; later, a search in progress or failed shows in place of the list and keeps the
-  // search at hand (DIV-326).
-  const firstLoad = search.isPending && searchText(text) === '' && filter === '';
-  if (context.isPending || (firstLoad && !!context.data)) {
-    return (
-      <Screen centered gap={4} topBar={topBar}>
-        <Loading />
-      </Screen>
-    );
-  }
-  if (context.isError || !context.data) {
+  // From the first load on, the search stays at hand: what is loading or failed shows in place of the list (DIV-326).
+  if (context.isError || (!context.isPending && !context.data)) {
     return (
       <Screen centered gap={4} topBar={topBar}>
         <EmptyState role="alert" tone="danger" title={t.common.loadError} actions={<Button variant="outline" onClick={() => void context.refetch()}>{t.common.retry}</Button>} />
@@ -67,7 +58,7 @@ export function RecipesListPage() {
     );
   }
 
-  const canEdit = context.data.canEdit;
+  const canEdit = context.data?.canEdit ?? false;
   const all = search.data?.items ?? [];
   const inGroup = (r: RecipeSummary) => filter === '' || filter === 'favorites' || groupsOfMeals(r.meals ?? []).includes(filter);
   const favoriteIds = new Set(favorites.data ?? []);
@@ -83,7 +74,7 @@ export function RecipesListPage() {
   const body = search.isError ? (
     searchFailed
   ) : search.isPending ? (
-    <Loading />
+    <Loading shape="cards" />
   ) : emptyFamily ? (
     <EmptyState
       tone="alimentacao"

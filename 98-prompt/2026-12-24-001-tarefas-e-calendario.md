@@ -9,3 +9,27 @@ Anexo: 16 capturas de tela do aplicativo de referência. Não estão no reposit�
 ## Prompt 2 (2026-12-24, depois da aprovação da r03)
 
 sim siga com todos os prototipos
+
+## Prompt 3 (2026-12-24, sobre a rodada r04)
+
+prototipos aprovados
+
+## Prompt 4 (2026-12-24)
+
+quando o PR entrar gere uma auditoria de requisito para garantir que está pronto para dev
+
+## Prompt 5 (2026-12-24, sobre a r05 e os 11 RNFs)
+
+aprovado
+
+## Prompt 6 (2026-12-24)
+
+assim que os PRs entrarem pode iniciar o desenvolvimento
+
+## Prompt 7 (2026-12-24, sobre os textos em português e inglês)
+
+considere os textos pre-aprovados
+
+## Prompt 8 (2026-12-24, na conversa do projeto)
+
+Garanta que casa thread siga com outras atividades e não fique parado esperando
