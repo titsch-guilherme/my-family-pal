@@ -17,13 +17,16 @@ public struct MfpParagraph: UIViewRepresentable {
     let alignment: NSTextAlignment
     /// `.ex-name a`: sublinhado fino em `border-strong`, como um link (o nome do exercício abre o detalhe).
     let underline: Bool
+    let bleed: CGFloat
 
     /// - Parameters:
     ///   - lineHeight: `line-height` do CSS, em múltiplos do tamanho (1.25, 1.5…).
+    ///   - bleed: room above and below for what the letters draw outside a tight line (the tail of a "g"), which the label
+    ///     would cut. It counts in the height: the caller takes it back with `.padding(.vertical, -bleed)`.
     public init(_ text: String, _ family: Family = .sans(.regular), size: CGFloat, style: Font.TextStyle = .body,
-                lineHeight: CGFloat, color: Color = MfpColor.textPrimary, alignment: TextAlignment = .leading, underline: Bool = false) {
+                lineHeight: CGFloat, color: Color = MfpColor.textPrimary, alignment: TextAlignment = .leading, underline: Bool = false, bleed: CGFloat = 0) {
         self.text = text; self.family = family; self.size = size; self.style = style; self.lineHeight = lineHeight
-        self.color = color; self.underline = underline
+        self.color = color; self.underline = underline; self.bleed = bleed
         self.alignment = switch alignment { case .center: .center; case .trailing: .right; default: .left }
     }
 
@@ -108,7 +111,7 @@ public struct MfpParagraph: UIViewRepresentable {
         // A altura é linhas × altura de linha exata: o UILabel arredonda para cima, o CSS não.
         let line = font.pointSize * lineHeight
         let lines = max(1, (fit.height / line).rounded())
-        return CGSize(width: proposal.width ?? ceil(fit.width), height: lines * line)
+        return CGSize(width: proposal.width ?? ceil(fit.width), height: lines * line + 2 * bleed)
     }
 }
 #else
@@ -121,9 +124,10 @@ public struct MfpParagraph: View {
     let color: Color
     let alignment: TextAlignment
     let underline: Bool
+    let bleed: CGFloat
     public init(_ text: String, _ family: Family = .sans(.regular), size: CGFloat, style: Font.TextStyle = .body,
-                lineHeight: CGFloat, color: Color = MfpColor.textPrimary, alignment: TextAlignment = .leading, underline: Bool = false) {
-        self.text = text; self.color = color; self.alignment = alignment; self.underline = underline
+                lineHeight: CGFloat, color: Color = MfpColor.textPrimary, alignment: TextAlignment = .leading, underline: Bool = false, bleed: CGFloat = 0) {
+        self.text = text; self.color = color; self.alignment = alignment; self.underline = underline; self.bleed = bleed
         switch family {
         case .serif: font = MfpFont.serif(size, style); extra = size * (lineHeight - MfpFont.serifNaturalLineHeight)
         case .sans(let w): font = MfpFont.sans(size, style, w); extra = size * (lineHeight - MfpFont.sansNaturalLineHeight)
@@ -132,7 +136,7 @@ public struct MfpParagraph: View {
     public var body: some View {
         Text(text).font(font).foregroundStyle(color).multilineTextAlignment(alignment)
             .underline(underline, color: MfpColor.borderStrong)
-            .lineSpacing(max(0, extra)).padding(.vertical, extra / 2)
+            .lineSpacing(max(0, extra)).padding(.vertical, extra / 2 + bleed)
     }
 }
 #endif

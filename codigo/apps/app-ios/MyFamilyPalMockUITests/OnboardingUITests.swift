@@ -24,8 +24,8 @@ import XCTest
 
     func test_RF_ONB_REGISTRO_003_C03_turningKeepsThePage() {
         launch()
-        // Below the tour the app is not there for VoiceOver.
-        XCTAssertFalse(navigation.exists)
+        // The app below takes no touch. XCTest still lists it, although VoiceOver reads only the tour (it is modal).
+        XCTAssertFalse(app.buttons["Alimentação"].firstMatch.isHittable)
         for _ in 0..<3 { app.buttons["Continuar"].firstMatch.tap() }
         let health = app.staticTexts["Treine sem perder a conta"]
         XCTAssertTrue(health.waitForExistence(timeout: 3))

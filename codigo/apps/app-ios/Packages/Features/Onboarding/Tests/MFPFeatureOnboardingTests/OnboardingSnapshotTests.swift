@@ -87,7 +87,10 @@ import UIKit
     func assistente() async throws { try await capture("apresentacao-assistente", at: 5, sizes: Size.allCases) }
 
     @Test("[RF-ONB-REGISTRO-003] apresentacao-continuar")
-    func continuar() async throws { try await capture("apresentacao-continuar", Array(Self.tour.dropFirst(3))) }
+    func continuar() async throws {
+        // Who closed after Alimentação: the modules that were missing come with "Novo" (DEC-1375).
+        try await capture("apresentacao-continuar", TourDefinition.packaged.pages.dropFirst(3).map { PageView(.module($0, isNew: true)) })
+    }
 
     @Test("[RF-ONB-NOVIDADE-001] apresentacao-novidade")
     func novidade() async throws {

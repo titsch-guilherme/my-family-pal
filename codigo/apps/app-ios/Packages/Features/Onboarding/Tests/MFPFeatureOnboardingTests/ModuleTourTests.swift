@@ -174,6 +174,19 @@ private actor MemoryStore: SeenStore {
         #expect(try bar.accessibilityValue().string() == "Página 2 de 5")
     }
 
+    @Test("[RF-ONB-MODULOS-005] C02 Letra grande ou janela baixa: a cena cede a altura ao texto (DEC-1376)")
+    func sceneGivesRoomToTheText() {
+        let phone = TourLayout(size: CGSize(width: 390, height: 844)), tablet = TourLayout(size: CGSize(width: 768, height: 1024))
+        // Room to spare: 40% of the area on a phone, up to 240; 380 from 600 pt of width.
+        #expect(phone.artHeight(room: 500, text: 150) == 200)
+        #expect(phone.artHeight(room: 700, text: 150) == 240)
+        #expect(tablet.artHeight(room: 800, text: 150) == 380)
+        // The text fits exactly in what is left, and the scene is never under 96.
+        #expect(phone.artHeight(room: 400, text: 250) == 130)
+        #expect(tablet.artHeight(room: 500, text: 250) == 222)
+        #expect(phone.artHeight(room: 400, text: 900) == 96)
+    }
+
     @Test("[RF-ONB-MODULOS-007] C01 Aberto por um link: a tela do link fica livre, e a apresentação aparece ao chegar ao Início")
     func openedByALink() async throws {
         let model = await open(MemoryStore(), OpeningSituation(atHome: false, free: true, workoutInProgress: false))

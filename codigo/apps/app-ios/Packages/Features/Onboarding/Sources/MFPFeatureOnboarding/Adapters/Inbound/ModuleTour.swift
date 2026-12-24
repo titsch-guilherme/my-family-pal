@@ -6,12 +6,23 @@ struct TourLayout: Equatable {
     /// iPhone in landscape.
     let short: Bool
     let twoPanes: Bool
-    let artHeight: CGFloat
+    /// From 600 pt of width.
+    let wide: Bool
 
-    init(size: CGSize, largeText: Bool) {
+    init(size: CGSize) {
         short = size.width >= 560 && size.height <= 480
         twoPanes = size.width >= 840 || short
-        artHeight = largeText || size.height <= 640 ? 200 : size.width >= 600 ? 380 : 340
+        wide = size.width >= 600
+    }
+
+    static let mainInsets = EdgeInsets(top: 8, leading: 24, bottom: 16, trailing: 24)
+    var artPadding: CGFloat { wide || twoPanes ? 24 : 16 }
+    var artGap: CGFloat { wide ? 28 : 20 }
+
+    /// Height of the scene over the text (DEC-1376). The text comes first: in `room`, the area between the bar and the
+    /// foot without its margins, the scene shrinks until the text fits, and only below 96 pt does the area scroll.
+    func artHeight(room: CGFloat, text: CGFloat) -> CGFloat {
+        max(96, min(wide ? 380 : min(room * 0.4, 240), room - artGap - text))
     }
 
     var barInsets: EdgeInsets {
@@ -29,6 +40,29 @@ struct TourLayout: Equatable {
     var footTop: CGFloat { short ? 8 : 12 }
     var footSides: CGFloat { twoPanes && !short ? 48 : 24 }
     var footBottom: CGFloat { short ? 12 : twoPanes ? 48 : 28 }
+}
+
+/// The scene over the text, with the height the text leaves for it (`TourLayout.artHeight`).
+struct SceneOverText: Layout {
+    let layout: TourLayout
+    let room: CGFloat
+
+    private func heights(_ width: CGFloat?, _ subviews: Subviews) -> (art: CGFloat, text: CGFloat) {
+        let text = subviews[1].sizeThatFits(ProposedViewSize(width: width, height: nil)).height
+        return (layout.artHeight(room: room, text: text), text)
+    }
+
+    func sizeThatFits(proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) -> CGSize {
+        let h = heights(proposal.width, subviews)
+        return CGSize(width: proposal.width ?? 0, height: h.art + layout.artGap + h.text)
+    }
+
+    func placeSubviews(in bounds: CGRect, proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) {
+        let h = heights(bounds.width, subviews)
+        subviews[0].place(at: bounds.origin, proposal: ProposedViewSize(width: bounds.width, height: h.art))
+        subviews[1].place(at: CGPoint(x: bounds.minX, y: bounds.minY + h.art + layout.artGap),
+                          proposal: ProposedViewSize(width: bounds.width, height: h.text))
+    }
 }
 
 /// Which way a finger turned the page: 56 pt or more, and mostly sideways.
@@ -52,7 +86,6 @@ struct ModuleTour: View {
     let onBack: () -> Void
     let onClose: () -> Void
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
-    @Environment(\.dynamicTypeSize) private var typeSize
     /// The first page starts at the brand symbol, so its scene also forms before the person's eyes.
     @State private var formed = false
 
@@ -62,7 +95,7 @@ struct ModuleTour: View {
 
     var body: some View {
         GeometryReader { geo in
-            let layout = TourLayout(size: geo.size, largeText: typeSize.isAccessibilitySize)
+            let layout = TourLayout(size: geo.size)
             Group {
                 if layout.twoPanes { twoPanes(layout, width: geo.size.width, bottom: geo.safeAreaInsets.bottom) } else { onePane(layout, bottom: geo.safeAreaInsets.bottom) }
             }
@@ -93,23 +126,25 @@ struct ModuleTour: View {
     private func onePane(_ layout: TourLayout, bottom: CGFloat) -> some View {
         VStack(spacing: 0) {
             bar(layout)
-            ScrollView {
-                VStack(alignment: .leading, spacing: 28) {
-                    art(maxWidth: 420).frame(height: layout.artHeight)
-                    text(layout)
+            GeometryReader { area in
+                ScrollView {
+                    SceneOverText(layout: layout, room: area.size.height - TourLayout.mainInsets.top - TourLayout.mainInsets.bottom) {
+                        art(layout, maxWidth: 420)
+                        text(layout)
+                    }
+                    .padding(TourLayout.mainInsets)
+                    .frame(maxWidth: 560)
+                    .frame(maxWidth: .infinity)
                 }
-                .padding(EdgeInsets(top: 8, leading: 24, bottom: 16, trailing: 24))
-                .frame(maxWidth: 560)
-                .frame(maxWidth: .infinity)
+                .scrollBounceBehavior(.basedOnSize)
             }
-            .scrollBounceBehavior(.basedOnSize)
             foot(layout, bottom: bottom).frame(maxWidth: 560)
         }
     }
 
     private func twoPanes(_ layout: TourLayout, width: CGFloat, bottom: CGFloat) -> some View {
         HStack(spacing: 0) {
-            art(maxWidth: 520)
+            art(layout, maxWidth: 520)
                 .padding([.top, .leading, .bottom], layout.artMargin)
                 .frame(width: width * 1.1 / 2.1)
             VStack(alignment: .leading, spacing: 0) {
@@ -136,10 +171,10 @@ struct ModuleTour: View {
         .frame(minHeight: layout.barHeight)
     }
 
-    private func art(maxWidth: CGFloat) -> some View {
+    private func art(_ layout: TourLayout, maxWidth: CGFloat) -> some View {
         MfpModuleScene(formed || isStill ? page.scene : .welcome, still: isStill)
             .frame(maxWidth: maxWidth, maxHeight: .infinity)
-            .padding(24)
+            .padding(layout.artPadding)
             .frame(maxWidth: .infinity, maxHeight: .infinity)
             .background(MfpColor.bgSubtle, in: .rect(cornerRadius: 28))
     }
@@ -211,7 +246,8 @@ private struct TourText: View {
     }
 
     private func title(_ text: String, size: CGFloat, style: Font.TextStyle, lineHeight: CGFloat) -> some View {
-        MfpParagraph(text, .serif, size: short ? 26 : size, style: style, lineHeight: short ? 1.1 : lineHeight)
+        MfpParagraph(text, .serif, size: short ? 26 : size, style: style, lineHeight: short ? 1.1 : lineHeight, bleed: 8)
+            .padding(.vertical, -8)
             .accessibilityAddTraits(.isHeader)
             .accessibilityFocused($titleFocused)
     }
