@@ -169,7 +169,7 @@ export const sendMessageHandler = (deps: SendMessageDeps) => {
             instructions: INSTRUCTIONS,
             context: contextFor({ member, locale: request.locale, timeZone: caller.timeZone, now: startedAt }),
             history: toModel(history, photo),
-            tools: assistant.tools.offeredTo(member.role),
+            tools: assistant.tools.offeredTo(member.role, deps.photos !== undefined),
             toolContext: { caller, member, locale: request.locale, conversationId, today: localDate(startedAt, caller.timeZone) },
             stopped: watcher.stopped,
           },

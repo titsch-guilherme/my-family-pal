@@ -2,12 +2,14 @@ import { Ajv2020, type ValidateFunction } from 'ajv/dist/2020.js';
 import addFormats from 'ajv-formats';
 import type { ServiceSlug } from '@mfp/contracts';
 import { localDate } from '../../../domain/local-date.ts';
+import { maySendPhotos } from '../../../domain/photo.ts';
 import type { ChatRole } from '../../../domain/suggestions.ts';
 import type { AssistantTool, CommandSender, ToolCatalog, ToolContext, ToolOutcome } from '../../../ports/tools.ts';
 import { CATALOG_VERSION, TOOL_DEFINITIONS } from './catalog.generated.ts';
 import { CONFIRMATIONS, leaveFamily } from './confirmations.ts';
 import { DEVICE_QUERIES, shareInviteButton } from './device-actions.ts';
 import { textOf } from './labels.ts';
+import { pickPhoto } from './pick-photo.ts';
 import { isRefusal, reading, type Refusal } from './reads.ts';
 import { RESULTS, resultCard } from './results.ts';
 import type { ServiceClient, ServiceOutcome } from './service-client.ts';
@@ -130,16 +132,14 @@ const behaviorOf = (definition: ToolDefinition, services: ServiceClient): Pick<A
   return definition.confirmation ? { change: 'confirmed', run: proposal(definition, services) } : { change: 'direct', ...direct(definition, services) };
 };
 
+const checked = (tool: Omit<AssistantTool, 'validate'>): AssistantTool => {
+  const validate = ajv.compile(tool.inputSchema);
+  return { ...tool, validate: (args) => (validate(args) ? [] : problemsOf(validate)) };
+};
+
 const toolOf = (definition: ToolDefinition, services: ServiceClient): AssistantTool => {
   const { name, description, inputSchema } = definition;
-  const validate = ajv.compile(inputSchema);
-  return {
-    name,
-    description,
-    inputSchema,
-    validate: (args) => (validate(args) ? [] : problemsOf(validate)),
-    ...behaviorOf(definition, services),
-  };
+  return checked({ name, description, inputSchema, ...behaviorOf(definition, services) });
 };
 
 /** Commands that create a link to share. */
@@ -162,5 +162,9 @@ export const createToolCatalog = (services: ServiceClient, definitions: readonly
   const all = definitions.map((definition) => ({ adultsOnly: definition.adultsOnly, tool: toolOf(definition, services) }));
   const everyone = all.map(({ tool }) => tool);
   const dependents = all.filter(({ adultsOnly }) => !adultsOnly).map(({ tool }) => tool);
-  return { version: CATALOG_VERSION, offeredTo: (role: ChatRole) => (role === 'dependent' ? dependents : everyone) };
+  const photo = checked(pickPhoto);
+  return {
+    version: CATALOG_VERSION,
+    offeredTo: (role: ChatRole, hasPhotos = false) => [...(role === 'dependent' ? dependents : everyone), ...(hasPhotos && maySendPhotos(role) ? [photo] : [])],
+  };
 };
