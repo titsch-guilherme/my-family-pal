@@ -232,7 +232,7 @@ export class IdentidadeFamiliaStack extends Stack {
         ...pseudonym.variables,
         ...managementVariables(this, props.management),
       });
-      props.writeTable.grant(adminCommand, 'dynamodb:GetItem', 'dynamodb:Query', 'dynamodb:PutItem');
+      props.writeTable.grant(adminCommand, 'dynamodb:GetItem', 'dynamodb:Query', 'dynamodb:PutItem', 'dynamodb:DeleteItem');
       // Only counts the sessions it ends.
       props.readTable.grant(adminCommand, 'dynamodb:Query');
       adminCommand.addToRolePolicy(
