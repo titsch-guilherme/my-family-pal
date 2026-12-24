@@ -2,6 +2,7 @@
 import AdminBlockFamily from '@mfp/contracts/family/admin/commands/AdminBlockFamily.v1.json' with { type: 'json' };
 import AdminRemoveMember from '@mfp/contracts/family/admin/commands/AdminRemoveMember.v1.json' with { type: 'json' };
 import AdminRevealSensitiveData from '@mfp/contracts/family/admin/commands/AdminRevealSensitiveData.v1.json' with { type: 'json' };
+import AdminSubmitCatalogBatch from '@mfp/contracts/nutrition/admin/commands/AdminSubmitCatalogBatch.v1.json' with { type: 'json' };
 import { ConflictError } from '@mfp/service-kit/errors';
 import { describe, expect, it } from 'vitest';
 import type { AdminCommand, TwoStepCommand } from '../src/core.ts';
@@ -98,5 +99,16 @@ describe('a command with one step', () => {
     expect((await api.command('bia', 'AdminRevealSensitiveData', { ...body, reason: REASON })).statusCode).toBe(200);
     expect(api.done).toEqual(['reveal fam-1']);
     expect(api.trail.records.slice(-2).map((r) => r.result)).toEqual(['requested', 'done']);
+  });
+
+  it('refuses a body that breaks a choice between fields of the contract', async () => {
+    const side = makeSide('command');
+    const seen: unknown[] = [];
+    const body = { reason: REASON };
+    side.admin.command(AdminSubmitCatalogBatch, { execute: async (given: object) => { seen.push(given); return { result: {} }; } });
+    const answer = await side.command('caio', 'AdminSubmitCatalogBatch', body);
+    expect([answer.statusCode, answer.json().code]).toEqual([400, 'validation-failed']);
+    expect((await side.command('caio', 'AdminSubmitCatalogBatch', { ...body, uploadId: 'upload-1' })).statusCode).toBe(200);
+    expect(seen).toHaveLength(1);
   });
 });
