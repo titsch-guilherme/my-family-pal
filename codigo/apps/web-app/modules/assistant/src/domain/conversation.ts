@@ -24,7 +24,8 @@ export interface ResultCardPart {
   readonly target?: { readonly memberId: string; readonly displayName: string };
   readonly link?: CardLink;
   /** Only a simple record has it, and for a while (RN-IA-CONVERSA-006). */
-  readonly undo?: { readonly state: 'available' | 'done' | 'expired' };
+  /** `until`: when it can no longer be undone (RN-IA-CONVERSA-006). */
+  readonly undo?: { readonly state: 'available' | 'done' | 'expired'; readonly until?: string };
 }
 export interface NoticePart {
   readonly type: 'notice';

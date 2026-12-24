@@ -10,6 +10,7 @@ import { Glyph } from './Glyph.tsx';
 import { noticeText, pathOf, statusText } from './labels.ts';
 import { ProposalView } from './ProposalView.tsx';
 import { t } from './texts.ts';
+import { useExpired } from './use-expired.ts';
 
 const DOMAIN_ICON: Readonly<Record<ResultCardPart['domain'], string>> = {
   health: 'M3 12h4l2-6 4 12 2-6h6',
@@ -27,7 +28,8 @@ function ResultCard({ part, failed, onUndo }: {
   const undone = undo?.state === 'done';
   // What was undone is no longer there to be opened.
   const path = undone ? undefined : part.link && pathOf(part.link);
-  const canUndo = undo?.state === 'available';
+  const over = useExpired(undo?.until);
+  const canUndo = undo?.state === 'available' && !(undo.until && over);
   // The button goes away: the keyboard focus goes to what took its place.
   const touched = useRef(false);
   const badge = useRef<HTMLSpanElement | null>(null);

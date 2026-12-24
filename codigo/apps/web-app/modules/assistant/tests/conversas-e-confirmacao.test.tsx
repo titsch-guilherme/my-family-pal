@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 // Mocked cases of the history (RF-IA-CONVERSA-009) and of the confirmation cards (RF-IA-LIMITES-005, -010, -011).
 import { act, fireEvent, screen, waitFor, within } from '@testing-library/react';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import type { AssistantAction } from '../src/domain/assistant-gateway.ts';
 import type { ConfirmationPart, Conversation, MessagePart } from '../src/domain/conversation.ts';
 import { button, DONE, field, open, says, ScriptedGateway, send, STARTED } from './harness.tsx';
@@ -158,6 +158,15 @@ describe('RF-IA-CONVERSA-005 Resultado da ação com cartão e atalho', () => {
     await click('Desfazer');
     expect(screen.queryByRole('button', { name: 'Desfazer' })).toBeNull();
     expect(screen.queryByText('Desfeito')).toBeNull();
+    expect(screen.getByRole('link', { name: 'Abrir' })).toBeTruthy();
+  });
+
+  it('takes the button away by itself when the time ends on the screen', async () => {
+    vi.useFakeTimers({ shouldAdvanceTime: true });
+    await open(new ScriptedGateway(), withCard(weight({ undo: { state: 'available', until: new Date(Date.now() + 60_000).toISOString() } })));
+    expect(button('Desfazer')).toBeTruthy();
+    await act(async () => void vi.advanceTimersByTime(61_000));
+    expect(screen.queryByRole('button', { name: 'Desfazer' })).toBeNull();
     expect(screen.getByRole('link', { name: 'Abrir' })).toBeTruthy();
   });
 
