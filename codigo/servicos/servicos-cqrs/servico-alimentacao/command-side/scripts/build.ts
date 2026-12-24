@@ -5,8 +5,14 @@ import { build } from 'esbuild';
 import { ARTIFACT_FILE, MANIFEST_FILE } from '../src/main/base-catalog-load.ts';
 import { assertNoLocalCode } from '../../../scripts/lambda-guard.ts';
 
-// `lambda`: the command API. `base-catalog-load`: the load applied at deploy (ADR-0074), with the artifact next to it.
-const functions = { lambda: 'src/main/lambda.ts', 'admin-command': 'src/main/admin-lambda.ts', 'base-catalog-load': 'src/main/base-catalog-load-lambda.ts' } as const;
+// `lambda`: the families' command API. `admin-command`: the families' data for the operators. `management`: the operators' base catalog (ADR-0061).
+// `base-catalog-load`: the load applied at deploy (ADR-0074), with the artifact next to it.
+const functions = {
+  lambda: 'src/main/lambda.ts',
+  'admin-command': 'src/main/admin-lambda.ts',
+  management: 'src/main/management-lambda.ts',
+  'base-catalog-load': 'src/main/base-catalog-load-lambda.ts',
+} as const;
 
 for (const [name, entry] of Object.entries(functions)) {
   assertNoLocalCode(await build({

@@ -9,6 +9,8 @@ import UpdateDiaryEntry from '@mfp/contracts/nutrition/commands/UpdateDiaryEntry
 import AddFoodMeasure from '@mfp/contracts/nutrition/commands/AddFoodMeasure.v1.json' with { type: 'json' };
 import AddFoodToFamilyCatalog from '@mfp/contracts/nutrition/commands/AddFoodToFamilyCatalog.v1.json' with { type: 'json' };
 import CreateFood from '@mfp/contracts/nutrition/commands/CreateFood.v1.json' with { type: 'json' };
+import CreateCompositeFood from '@mfp/contracts/nutrition/commands/CreateCompositeFood.v1.json' with { type: 'json' };
+import UpdateCompositeFood from '@mfp/contracts/nutrition/commands/UpdateCompositeFood.v1.json' with { type: 'json' };
 import DeleteFood from '@mfp/contracts/nutrition/commands/DeleteFood.v1.json' with { type: 'json' };
 import SetFoodAllergens from '@mfp/contracts/nutrition/commands/SetFoodAllergens.v1.json' with { type: 'json' };
 import ApproveWeeklyMenu from '@mfp/contracts/nutrition/commands/ApproveWeeklyMenu.v1.json' with { type: 'json' };
@@ -35,11 +37,13 @@ import { registerCommand, type CommandContext, type CommandOutput, type ServiceA
 import type {
   AddFoodMeasureBody,
   AddFoodToFamilyCatalogBody,
+  CreateCompositeFoodBody,
   CreateFoodBody,
   FoodCommands,
   FoodRef,
   SetFoodAllergensBody,
   SetFoodMenuMealsBody,
+  UpdateCompositeFoodBody,
   UpdateFoodBody,
 } from '../../../application/food-commands.ts';
 import type { CopyDiaryMealBody, DiaryCommands, EntryRef, LogFoodBody, LogPlannedMealBody, SetFavoriteItemBody, UpdateDiaryEntryBody } from '../../../application/diary-commands.ts';
@@ -85,6 +89,8 @@ export const registerCommandRoutes = (app: ServiceApp, handlers: CommandHandlers
   command<CreateFoodBody>('CreateFood', CreateFood, handlers.createFood);
   command<AddFoodToFamilyCatalogBody>('AddFoodToFamilyCatalog', AddFoodToFamilyCatalog, handlers.addFoodToFamilyCatalog);
   command<UpdateFoodBody>('UpdateFood', UpdateFood, handlers.updateFood);
+  command<CreateCompositeFoodBody>('CreateCompositeFood', CreateCompositeFood, handlers.createCompositeFood);
+  command<UpdateCompositeFoodBody>('UpdateCompositeFood', UpdateCompositeFood, handlers.updateCompositeFood);
   command<FoodRef>('DeleteFood', DeleteFood, handlers.deleteFood);
   command<AddFoodMeasureBody>('AddFoodMeasure', AddFoodMeasure, handlers.addFoodMeasure);
   command<SetFoodAllergensBody>('SetFoodAllergens', SetFoodAllergens, handlers.setFoodAllergens);

@@ -1,4 +1,4 @@
-import { BatchGetCommand, DeleteCommand, GetCommand, PutCommand, QueryCommand } from '@aws-sdk/lib-dynamodb';
+import { DeleteCommand, GetCommand, PutCommand, QueryCommand } from '@aws-sdk/lib-dynamodb';
 import type { BaseFoodView, FamilyFoodView } from '../../../domain/food-view.ts';
 import type { FamilyDirectory } from '../../../domain/members.ts';
 import {
@@ -15,6 +15,7 @@ import {
 import type { Reveal } from '../../../domain/reveal.ts';
 import type { MemberHealth } from '../../../domain/member-health.ts';
 import type { DocumentClientLike } from './document-client.ts';
+import { BaseChangeFeed, readBaseItems } from './dynamo-base-items.ts';
 
 const familyPk = (familyId: string) => `FAMILY#${familyId}`;
 const foodSk = (foodId: string) => `FOOD#${foodId}`;
@@ -270,12 +271,18 @@ export class DynamoWriteModelSource implements WriteModelSource {
 /** What the base catalog needs of the name index (`BaseSearchIndex`). */
 export interface BaseIndex {
   search(q: BaseSearch): { ids: string[]; total: number };
+  /** Items the backoffice changed since the index was built. */
+  update(items: ReadonlyArray<BaseFoodView>): void;
 }
+
+/** How long an instance may take to notice a change of the backoffice. */
+const FOLLOW_EVERY_MS = 60_000;
 
 /**
  * Base catalog of the write table (`CATALOG#base`, ADR-0046 and ADR-0074): the search pages through the name index
  * packaged with the Lambda and reads only the page from DynamoDB (BatchGet); a barcode is one read of its pointer
- * `GTIN#<code>`. Items are cached per Lambda instance for a few minutes.
+ * `GTIN#<code>`. Items are cached per Lambda instance for a few minutes. What the backoffice changes reaches the index
+ * and the cache within a minute (RN-BKO-CATBASE-004, -005).
  */
 export class DynamoBaseCatalog implements BaseCatalogSource {
   readonly #client: DocumentClientLike;
@@ -283,18 +290,22 @@ export class DynamoBaseCatalog implements BaseCatalogSource {
   readonly #index: BaseIndex;
   readonly #ttlMs: number;
   readonly #cache = new Map<string, { at: number; item: BaseFoodView | undefined }>();
+  readonly #changes: BaseChangeFeed;
+  #followedAt = Number.NEGATIVE_INFINITY;
 
   constructor(client: DocumentClientLike, writeTableName: string, index: BaseIndex, ttlMs = 5 * 60_000) {
     this.#client = client;
     this.#table = writeTableName;
     this.#index = index;
     this.#ttlMs = ttlMs;
+    this.#changes = new BaseChangeFeed(client, writeTableName);
   }
 
   async search(q: BaseSearch) {
+    await this.#follow();
     const { ids, total } = this.#index.search(q);
     const items = await this.#many(ids);
-    // An item the backoffice deactivated after the index was built drops out of the page (RN-ALI-ALIMENTO-001).
+    // An item deactivated since the last look at the changes drops out of the page (RN-ALI-ALIMENTO-001).
     return { items: ids.flatMap((id) => { const i = items.get(id); return i && i.active ? [i] : []; }), total };
   }
 
@@ -309,7 +320,17 @@ export class DynamoBaseCatalog implements BaseCatalogSource {
     return item?.active ? item : undefined;
   }
 
-  async #many(ids: ReadonlyArray<string>): Promise<Map<string, BaseFoodView>> {
+  /** Only the search needs it: the index was built before the changes. */
+  async #follow(): Promise<void> {
+    if (Date.now() - this.#followedAt < FOLLOW_EVERY_MS) return;
+    await this.#changes.follow(async (ids) => {
+      for (const id of ids) this.#cache.delete(id);
+      this.#index.update([...(await this.#many(ids, true)).values()]);
+    });
+    this.#followedAt = Date.now();
+  }
+
+  async #many(ids: ReadonlyArray<string>, consistent = false): Promise<Map<string, BaseFoodView>> {
     const now = Date.now();
     const found = new Map<string, BaseFoodView>();
     const missing: string[] = [];
@@ -317,19 +338,11 @@ export class DynamoBaseCatalog implements BaseCatalogSource {
       const c = this.#cache.get(id);
       if (c && now - c.at < this.#ttlMs) { if (c.item) found.set(id, c.item); } else missing.push(id);
     }
-    for (let i = 0; i < missing.length; i += 100) {
-      let keys: Record<string, unknown>[] | undefined = missing.slice(i, i + 100).map((id) => ({ PK: BASE_PK, SK: `FOOD#${id}` }));
-      const got = new Set<string>();
-      for (let attempt = 0; keys && keys.length > 0 && attempt < 5; attempt++) {
-        const out = (await this.#client.send(new BatchGetCommand({ RequestItems: { [this.#table]: { Keys: keys } } }))) as {
-          Responses?: Record<string, { data: BaseFoodView }[]>;
-          UnprocessedKeys?: Record<string, { Keys?: Record<string, unknown>[] }>;
-        };
-        for (const r of out.Responses?.[this.#table] ?? []) { found.set(r.data.foodId, r.data); got.add(r.data.foodId); this.#cache.set(r.data.foodId, { at: now, item: r.data }); }
-        keys = out.UnprocessedKeys?.[this.#table]?.Keys;
-      }
-      if (keys && keys.length > 0) throw new Error('base catalog: DynamoDB kept keys unprocessed');
-      for (const id of missing.slice(i, i + 100)) if (!got.has(id)) this.#cache.set(id, { at: now, item: undefined });
+    const rows = await readBaseItems(this.#client, this.#table, missing, consistent);
+    for (const id of missing) {
+      const item = rows.get(id)?.data;
+      this.#cache.set(id, { at: now, item });
+      if (item) found.set(id, item);
     }
     return found;
   }

@@ -33,6 +33,7 @@ export interface Session {
   readonly operator: Operator;
   readonly clientId: string;
   readonly channel: Channel;
+  readonly signedInAt: Date;
   readonly expiresAt: Date;
   readonly recentUntil: Date;
 }
@@ -57,13 +58,15 @@ export const openSession =
     const operator = await operators.ofAccount(claims.subject);
     // 403, not 401: signing in again does not help, and the dashboard then says so.
     if (operator?.status !== 'active') throw new InactiveOperatorError(operator, channel);
-    return { operator, clientId: claims.clientId, channel, expiresAt, recentUntil: new Date(claims.authTime.getTime() + (channel === 'mcp' ? 0 : RECENT_SIGN_IN_MS)) };
+    return { operator, clientId: claims.clientId, channel, signedInAt: claims.authTime, expiresAt, recentUntil: new Date(claims.authTime.getTime() + (channel === 'mcp' ? 0 : RECENT_SIGN_IN_MS)) };
   };
 
 export const assertRole = (session: Session, allowed: ReadonlyArray<OperatorRole>): void => {
   if (!session.operator.roles.some((role) => allowed.includes(role))) throw new ForbiddenError('Seu papel não permite esta operação.', 'role_not_allowed');
 };
 
+export const reauthRequired = (): DomainError => new DomainError('reauth_required', 'Entre de novo com a passkey para continuar.', 401);
+
 export const assertRecentSignIn = (session: Session, now: Date): void => {
-  if (session.recentUntil <= now) throw new DomainError('reauth_required', 'Entre de novo com a passkey para continuar.', 401);
+  if (session.recentUntil <= now) throw reauthRequired();
 };

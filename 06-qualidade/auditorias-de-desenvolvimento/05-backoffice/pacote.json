@@ -5,14 +5,14 @@
   "itens": {
     "TELA:Busca": "9b8e191e457bf4fb",
     "TELA:Catalogo": "19c81e12b20c6902",
-    "TELA:Entrar": "4aa8c8c0fc2ed122",
+    "TELA:Entrar": "ff5fc097ed875b9f",
     "TELA:FichaFamilia": "844ffc4df0d57d5f",
     "TELA:FichaUsuario": "84bc558a04100204",
     "TELA:Lotes": "491098cdc60ae14e",
     "TELA:Operadores": "0fde62b8e6c4bebc",
     "TELA:Trilha": "0e004162b2b8a7f1",
     "TELA:UsoDoAssistente": "4892b37f44466918",
-    "TEXTO:ops.actionFailed": "3bfeccce1a2de356",
+    "TEXTO:ops.actionFailed": "c314d2037f932e42",
     "TEXTO:ops.after": "120b6b178fd88f96",
     "TEXTO:ops.assistantUsage": "634e2b11fd167906",
     "TEXTO:ops.auditTrail": "b1b66a2078e5938b",
@@ -77,7 +77,7 @@
     "TEXTO:ops.system": "2da7a1eb993c6264",
     "TEXTO:ops.undo": "e39ec249b48846ab",
     "TEXTO:ops.until": "7a0d3d046e4a4260",
-    "TEXTO:ops.when": "cc1bf30d184c4c53",
+    "TEXTO:ops.when": "6f734771a836e2ed",
     "TEXTO:opsAudit.actionsOnly": "ddd586675124a909",
     "TEXTO:opsAudit.all": "998d82cfb0095674",
     "TEXTO:opsAudit.allChannels": "47c2861fef92f0e3",
@@ -578,8 +578,8 @@
     "TEXTO:opsUser.unblockTitle": "760758938ee7cb4f",
     "TEXTO:opsUser.unblockedDone": "95da7d5ccab76ecd",
     "TEXTO:opsUser.who": "f4db6382af0e9d10",
-    "DADOS": "779c1efe588e40b8",
-    "ROTEIRO": "0f9f704eb802a3f5",
+    "DADOS": "72bb88683b5cea5b",
+    "ROTEIRO": "0ef9be7aaa958d14",
     "TEXTO:ops.checkingSession": "d9724679517030de",
     "TEXTO:ops.finishingSignIn": "23201bdc45c4b663",
     "TEXTO:ops.notFoundBody": "26027df98bb3b0b8",
@@ -600,6 +600,20 @@
     "TEXTO:opsTeam.resetTitle": "0b5ae870e9e7d37f",
     "TEXTO:opsTeam.roles": "6cb32da6373377d1",
     "TEXTO:opsTeam.rolesRequired": "51733f74239054f8",
+    "TEXTO:opsLogin.approvalGoneBody": "b2a8538a64909371",
+    "TEXTO:opsLogin.approvalGoneTitle": "e93c49a4c0f54348",
+    "TEXTO:opsLogin.approvalRefusedBody": "f02204aba47421c9",
+    "TEXTO:opsLogin.approvalRefusedTitle": "37bfedd6a13ae7c7",
+    "TEXTO:opsLogin.approve": "559b244ad21a8aba",
+    "TEXTO:opsLogin.approveEffect": "e1b075053dd3b47f",
+    "TEXTO:opsLogin.approveNote": "b9b614851364aed1",
+    "TEXTO:opsLogin.approveOverline": "816a9927590cbbe6",
+    "TEXTO:opsLogin.approveReason": "c21f838192496aba",
+    "TEXTO:opsLogin.approveTarget": "132e70e3542a3431",
+    "TEXTO:opsLogin.approveTitle": "36598b3ea91bdcae",
+    "TEXTO:opsLogin.approveUntil": "277b77fbec725ad4",
+    "TEXTO:opsLogin.approvedBody": "dd9805a3b7e56bb6",
+    "TEXTO:opsLogin.approvedTitle": "93a7682cbd3a4885",
     "TEXTO:ops.nextPage": "8e80671d17973313",
     "TEXTO:ops.previousPage": "ecfac554904aaaac",
     "TEXTO:opsBatch.back": "694f1e7f9d803fcb",
@@ -2316,6 +2330,204 @@
     {
       "item": "DADOS",
       "classe": "mecanica",
+      "ref": "DIV-1463",
+      "em": "2026-12-24T14:44:46",
+      "sha": "9e9bd390",
+      "de": "97633f2ddaf7f0dc",
+      "para": "9602b2e7c1b4edba"
+    },
+    {
+      "item": "ROTEIRO",
+      "classe": "mecanica",
+      "ref": "DIV-1463",
+      "em": "2026-12-24T14:44:47",
+      "sha": "9e9bd390",
+      "de": "42b19fb01e05ae04",
+      "para": "e672bb6edaf0a50a"
+    },
+    {
+      "item": "TEXTO:ops.when",
+      "classe": "mecanica",
+      "ref": "DIV-1463",
+      "em": "2026-12-24T14:44:48",
+      "sha": "9e9bd390",
+      "de": "80d8d238c63b4925",
+      "para": "cc1bf30d184c4c53"
+    },
+    {
+      "item": "TEXTO:opsAudit.period",
+      "classe": "mecanica",
+      "ref": "DIV-1463",
+      "em": "2026-12-24T14:44:50",
+      "sha": "9e9bd390",
+      "de": "93bac5b30906e91b",
+      "para": "64220f45dacb1e5d"
+    },
+    {
+      "item": "TELA:Entrar",
+      "classe": "decisao",
+      "ref": "DEC-1464",
+      "em": "2026-12-24T14:44:52",
+      "sha": "9e9bd390",
+      "de": "4aa8c8c0fc2ed122",
+      "para": "ff5fc097ed875b9f"
+    },
+    {
+      "item": "TEXTO:ops.actionFailed",
+      "classe": "decisao",
+      "ref": "DEC-1464",
+      "em": "2026-12-24T14:44:54",
+      "sha": "9e9bd390",
+      "de": "3bfeccce1a2de356",
+      "para": "c314d2037f932e42"
+    },
+    {
+      "item": "TEXTO:opsLogin.approvalGoneBody",
+      "classe": "decisao",
+      "ref": "DEC-1464",
+      "em": "2026-12-24T14:44:55",
+      "sha": "9e9bd390",
+      "de": "",
+      "para": "b2a8538a64909371"
+    },
+    {
+      "item": "TEXTO:opsLogin.approvalGoneTitle",
+      "classe": "decisao",
+      "ref": "DEC-1464",
+      "em": "2026-12-24T14:44:56",
+      "sha": "9e9bd390",
+      "de": "",
+      "para": "e93c49a4c0f54348"
+    },
+    {
+      "item": "TEXTO:opsLogin.approvalRefusedBody",
+      "classe": "decisao",
+      "ref": "DEC-1464",
+      "em": "2026-12-24T14:44:58",
+      "sha": "9e9bd390",
+      "de": "",
+      "para": "f02204aba47421c9"
+    },
+    {
+      "item": "TEXTO:opsLogin.approvalRefusedTitle",
+      "classe": "decisao",
+      "ref": "DEC-1464",
+      "em": "2026-12-24T14:44:59",
+      "sha": "9e9bd390",
+      "de": "",
+      "para": "37bfedd6a13ae7c7"
+    },
+    {
+      "item": "TEXTO:opsLogin.approve",
+      "classe": "decisao",
+      "ref": "DEC-1464",
+      "em": "2026-12-24T14:45:01",
+      "sha": "9e9bd390",
+      "de": "",
+      "para": "559b244ad21a8aba"
+    },
+    {
+      "item": "TEXTO:opsLogin.approveEffect",
+      "classe": "decisao",
+      "ref": "DEC-1464",
+      "em": "2026-12-24T14:45:02",
+      "sha": "9e9bd390",
+      "de": "",
+      "para": "e1b075053dd3b47f"
+    },
+    {
+      "item": "TEXTO:opsLogin.approveNote",
+      "classe": "decisao",
+      "ref": "DEC-1464",
+      "em": "2026-12-24T14:45:04",
+      "sha": "9e9bd390",
+      "de": "",
+      "para": "b9b614851364aed1"
+    },
+    {
+      "item": "TEXTO:opsLogin.approveOverline",
+      "classe": "decisao",
+      "ref": "DEC-1464",
+      "em": "2026-12-24T14:45:05",
+      "sha": "9e9bd390",
+      "de": "",
+      "para": "816a9927590cbbe6"
+    },
+    {
+      "item": "TEXTO:opsLogin.approveReason",
+      "classe": "decisao",
+      "ref": "DEC-1464",
+      "em": "2026-12-24T14:45:06",
+      "sha": "9e9bd390",
+      "de": "",
+      "para": "c21f838192496aba"
+    },
+    {
+      "item": "TEXTO:opsLogin.approveTarget",
+      "classe": "decisao",
+      "ref": "DEC-1464",
+      "em": "2026-12-24T14:45:08",
+      "sha": "9e9bd390",
+      "de": "",
+      "para": "132e70e3542a3431"
+    },
+    {
+      "item": "TEXTO:opsLogin.approveTitle",
+      "classe": "decisao",
+      "ref": "DEC-1464",
+      "em": "2026-12-24T14:45:10",
+      "sha": "9e9bd390",
+      "de": "",
+      "para": "36598b3ea91bdcae"
+    },
+    {
+      "item": "TEXTO:opsLogin.approveUntil",
+      "classe": "decisao",
+      "ref": "DEC-1464",
+      "em": "2026-12-24T14:45:11",
+      "sha": "9e9bd390",
+      "de": "",
+      "para": "277b77fbec725ad4"
+    },
+    {
+      "item": "TEXTO:opsLogin.approvedBody",
+      "classe": "decisao",
+      "ref": "DEC-1464",
+      "em": "2026-12-24T14:45:13",
+      "sha": "9e9bd390",
+      "de": "",
+      "para": "dd9805a3b7e56bb6"
+    },
+    {
+      "item": "TEXTO:opsLogin.approvedTitle",
+      "classe": "decisao",
+      "ref": "DEC-1464",
+      "em": "2026-12-24T14:45:14",
+      "sha": "9e9bd390",
+      "de": "",
+      "para": "93a7682cbd3a4885"
+    },
+    {
+      "item": "DADOS",
+      "classe": "mecanica",
+      "ref": "DIV-1463",
+      "em": "2026-12-24T15:40:59",
+      "sha": "91cc230f",
+      "de": "9602b2e7c1b4edba",
+      "para": "678e5e76e7e05353"
+    },
+    {
+      "item": "ROTEIRO",
+      "classe": "mecanica",
+      "ref": "DIV-1463",
+      "em": "2026-12-24T15:41:00",
+      "sha": "91cc230f",
+      "de": "e672bb6edaf0a50a",
+      "para": "6b4ffb9d388b8b59"
+    },
+    {
+      "item": "DADOS",
+      "classe": "mecanica",
       "ref": "DIV-1420",
       "em": "2026-12-24T17:06:50",
       "sha": "a8384db15",
@@ -2330,6 +2542,33 @@
       "sha": "a8384db15",
       "de": "b1b87e2d512cb8e5",
       "para": "0f9f704eb802a3f5"
+    },
+    {
+      "item": "TEXTO:ops.when",
+      "classe": "mecanica",
+      "ref": "DIV-1249",
+      "em": "2026-12-24T17:51:56",
+      "sha": "226194108",
+      "de": "cc1bf30d184c4c53",
+      "para": "6f734771a836e2ed"
+    },
+    {
+      "item": "DADOS",
+      "classe": "mecanica",
+      "ref": "DIV-1463",
+      "em": "2026-12-24T19:10:17",
+      "sha": "d8d0e98d6",
+      "de": "779c1efe588e40b8",
+      "para": "72bb88683b5cea5b"
+    },
+    {
+      "item": "ROTEIRO",
+      "classe": "mecanica",
+      "ref": "DIV-1463",
+      "em": "2026-12-24T19:10:18",
+      "sha": "d8d0e98d6",
+      "de": "0f9f704eb802a3f5",
+      "para": "0ef9be7aaa958d14"
     }
   ]
 }
