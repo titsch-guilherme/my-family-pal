@@ -12,7 +12,7 @@ atualizado: 2026-12-24
 O texto completo de cada DEC está no [registro](atas-e-decisoes/decisoes-de-implementacao.md); as que deixaram de valer, no [arquivo](atas-e-decisoes/arquivo/decisoes-arquivadas.md).
 Decisões adiadas (ainda sem decisão) ficam em [`09-memoria-multi-sessao/decisoes-adiadas.md`](../09-memoria-multi-sessao/decisoes-adiadas.md) e perguntas em [`backlog/perguntas-em-aberto.md`](backlog/perguntas-em-aberto.md).
 
-## Decisões de implementação perenes (282)
+## Decisões de implementação perenes (283)
 
 | ID | Decisão | Onde vale |
 |---|---|---|
@@ -291,6 +291,7 @@ Decisões adiadas (ainda sem decisão) ficam em [`09-memoria-multi-sessao/deciso
 | DEC-1040 | O aviso de cookies da landing não cobre a chamada principal. No computador (janela a partir de 840 px), vai para o canto inferior direito, sobre a ilustração. No celular e em… | DIV-176; RF-LND-COOKIES-001 C02; `ConsentBanner`; telas da landing com o estado `consentimento`; fluxo… |
 | DEC-1041 | O aviso de cookies fica no canto direito também nas páginas com a ação principal à direita. | DEC-1040; RF-LND-COOKIES-001; `Landing404`, `LandingExcluirConta`, `LandingListaDeEspera`, `ConviteWeb`;… |
 | DEC-1185 | A marcação "No cardápio" é um registro da família à parte do alimento | `CMD-SetFoodMenuMeals`, `QRY-GetFood`, `QRY-GetWeeklyMenu`, `QRY-GetFoodDiary`; RF-ALI-ALIMENTO-019; RN-ALI-ALIMENTO-021 |
+| DEC-1186 | O "Fechar" de um aviso do cardápio vale para uma versão do cardápio | `CMD-DismissMenuWarnings`, `QRY-GetWeeklyMenu`; RF-ALI-CARDAPIO-009; RN-ALI-CARDAPIO-015 |
 | DEC-1240 | O produto ganha um módulo de tarefas e calendário da família, com requisitos, RNFs e ADRs próprios. Um aplicativo de calendário familiar serve de inspiração de comportamento;… | `01-requisitos-funcionais/08-tarefas-e-calendario` |
 | DEC-1241 | Rotina não acumula e não tem cobrança. | `RN-TAR-ROTINA-004`, `-005`; `RF-TAR-ROTINA-002`; ADR-0087 |
 | DEC-1242 | Tarefa doméstica (chore) fica pendente até ser terminada ou até um novo ciclo começar | `RN-TAR-CHORE-005`, `-008`, `-009`; `RF-TAR-CHORE-002`, `-003`; ADR-0087 |
