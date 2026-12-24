@@ -2,6 +2,7 @@
 // web the session is of the service, so a set logged by talking is a result card with "Desfazer", as the service gives it.
 
 import type { ConfirmationPart, Conversation, MessagePart } from '../../domain/conversation.ts';
+import { finishedWorkout, guide } from './prototype-views.ts';
 
 const text = (value: string): MessagePart => ({ type: 'text', text: value });
 const DICTATED = ['treino-serie-voz', 'treino-serie-desfeita', 'treino-desatualizado', 'treino-ultima'];
@@ -40,6 +41,25 @@ export const WORKOUT_CONVERSATIONS: Readonly<Record<string, Conversation>> = {
   'treino-serie-desfeita': talk('treino-serie-desfeita', ['fiz 10 com 30', logged(2, 'Puxada na polia · 30 kg × 10', 'done')]),
   'treino-desatualizado': talk('treino-desatualizado', ['fiz 10 com 30', { type: 'notice', kind: 'stale', messageKey: 'assistant.workout.stale' }]),
   'treino-fora-do-limite': talk('treino-fora-do-limite', ['fiz 10 com 1.200 quilos', { type: 'notice', kind: 'error', messageKey: 'assistant.workout.limit', params: { max: '999' } }]),
+  'treino-sem-plano': talk('treino-sem-plano', [
+    'começa meu treino',
+    text('Qual treino você quer fazer?'),
+    {
+      type: 'choice',
+      choiceId: 'escolha-treino',
+      options: [
+        { optionId: 'corpo-todo-a', label: 'Corpo todo A' },
+        { optionId: 'pernas-e-gluteos', label: 'Pernas e glúteos' },
+        { optionId: 'livre', label: 'Treino livre' },
+      ],
+    },
+  ]),
+  'treino-duvida': talk('treino-duvida', ['como faz esse?', text('Veja o passo a passo.'), guide()]),
+  'treino-concluido': talk('treino-concluido', ['terminei, salva', text('Treino salvo. Bom trabalho!'), finishedWorkout('synced')]),
+  'treino-nao-sincronizado': {
+    conversationId: 'conv-treino-nao-sincronizado',
+    messages: [{ messageId: 'treino-nao-sincronizado-1', role: 'assistant', state: 'complete', parts: [finishedWorkout('not_synced')] }],
+  },
   'treino-dor': talk('treino-dor', [
     'senti uma dor forte no ombro',
     { type: 'notice', kind: 'safety', messageKey: 'assistant.workout.pain' },

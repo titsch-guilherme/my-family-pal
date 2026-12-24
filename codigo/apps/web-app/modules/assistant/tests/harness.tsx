@@ -68,7 +68,7 @@ export class ScriptedWorkouts implements WorkoutGateway {
     this.calls.push(`finish ${finishedAt}`);
     if (this.failing) return Promise.reject(new TypeError('offline'));
     this.session = null;
-    return Promise.resolve({ sessionId: workout.sessionId, name: workout.name, exerciseCount: 3, durationMinutes: 58, setCount: 5, volumeKg: 6240, recordCount: 1 });
+    return Promise.resolve({ sessionId: workout.sessionId, name: workout.name, exerciseCount: 3, durationMinutes: 58, setCount: 5, volumeKg: 6240, records: [{ exerciseName: 'Puxada na polia', kind: 'max_load', value: 32 }] });
   };
   discard = () => {
     this.calls.push('discard');

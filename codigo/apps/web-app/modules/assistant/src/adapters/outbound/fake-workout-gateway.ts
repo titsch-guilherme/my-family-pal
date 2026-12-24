@@ -109,7 +109,7 @@ export function createFakeWorkoutGateway(state: string): WorkoutGateway {
         durationMinutes: 58,
         setCount: done.length,
         volumeKg: done.reduce((sum, { reps = 0, loadKg = 0 }) => sum + reps * loadKg, 0),
-        recordCount: 1,
+        records: [{ exerciseName: 'Puxada na polia', kind: 'max_load', value: 32 }],
       });
     },
     discard() {

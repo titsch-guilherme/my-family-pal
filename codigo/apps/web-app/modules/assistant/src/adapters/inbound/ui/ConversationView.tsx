@@ -13,7 +13,8 @@ import { cardText, count, noticeText, pathOf, statusText } from './labels.ts';
 import { ProposalView } from './ProposalView.tsx';
 import { t } from './texts.ts';
 import { useLoadUnit } from './use-coach.ts';
-import { ViewCardView } from './ViewCardView.tsx';
+import { summaryCard } from './summary-card.ts';
+import { ViewCardView, type StartWorkout } from './ViewCardView.tsx';
 
 const MICROPHONE = 'M12 3a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3zM5 11a7 7 0 0 0 14 0M12 18v3';
 const DOMAIN_ICON: Readonly<Record<ResultCardPart['domain'], string>> = {
@@ -94,22 +95,7 @@ function SessionAction({ part }: { readonly part: SessionActionPart }) {
 /** The workout saved on the panel, with what the service counted (RF-IA-TREINO-007). */
 function WorkoutDone({ summary }: { readonly summary: WorkoutSummary }) {
   const { pounds, shown } = useLoadUnit();
-  const { name, target, durationMinutes, volumeKg, setCount, recordCount } = summary;
-  const numbers = [
-    t.health.durationMinutes(durationMinutes),
-    ...(volumeKg > 0 ? [`${count(Math.round(shown(volumeKg)))} ${pounds ? t.health.unitLb : t.assistant.workout.kg}`] : []),
-    setCount === 1 ? t.health.countSetsOne(setCount) : t.health.countSets(setCount),
-    ...(recordCount > 0 ? [`${count(recordCount)} ${t.assistant.view.stat.records.toLocaleLowerCase()}`] : []),
-  ];
-  const workout = name ?? t.workouts.freeWorkout;
-  return (
-    <ChatResult
-      title={`${t.assistant.view.header.workoutSummary} · ${target ? `${workout} · ${target.displayName}` : workout}`}
-      meta={numbers.join(' · ')}
-      tone="health"
-      icon={<Glyph d={DOMAIN_ICON.health} />}
-    />
-  );
+  return <ViewCardView part={summaryCard(summary, (kg) => `${count(Math.round(shown(kg) * 10) / 10)} ${pounds ? t.health.unitLb : t.assistant.workout.kg}`)} />;
 }
 
 /** Which one: each button says the name and what tells it apart (RF-IA-CONVERSA-004). */
@@ -201,7 +187,7 @@ function UserMessage({ message, onRetry }: { readonly message: Message; readonly
 }
 
 /** Text and result cards share a bubble; a notice or a status stands between bubbles. */
-function AssistantMessage({ message, conversation: { deciding, notUndone }, onChoose, onRetry, onDecide, onAdjust, onUndo }: {
+function AssistantMessage({ message, conversation: { deciding, notUndone }, onChoose, onRetry, onDecide, onAdjust, onUndo, onStart }: {
   readonly message: Message;
   readonly conversation: Conversation;
   readonly onChoose: ConversationViewProps['onChoose'];
@@ -209,6 +195,7 @@ function AssistantMessage({ message, conversation: { deciding, notUndone }, onCh
   readonly onDecide: ConversationViewProps['onDecide'];
   readonly onAdjust: ConversationViewProps['onAdjust'];
   readonly onUndo: ConversationViewProps['onUndo'];
+  readonly onStart: ConversationViewProps['onStart'];
 }) {
   const blocks: ReactNode[] = [];
   let inside: ReactNode[] = [];
@@ -247,7 +234,8 @@ function AssistantMessage({ message, conversation: { deciding, notUndone }, onCh
         inside.push(<SessionAction key={index} part={part} />);
         break;
       case 'workout_done':
-        inside.push(<WorkoutDone key={index} summary={part.summary} />);
+        close();
+        blocks.push(<WorkoutDone key={`done-${index}`} summary={part.summary} />);
         break;
       case 'tool_status':
         if (part.state !== 'running') break;
@@ -260,7 +248,7 @@ function AssistantMessage({ message, conversation: { deciding, notUndone }, onCh
         break;
       case 'view_card':
         close();
-        blocks.push(<ViewCardView key={`view-${index}`} part={part} />);
+        blocks.push(<ViewCardView key={`view-${index}`} part={part} onStart={onStart} />);
         break;
       case 'proposal': {
         close();
@@ -326,9 +314,10 @@ export interface ConversationViewProps {
   /** Takes the person to the field, to say what to change in a proposal. */
   readonly onAdjust: (() => void) | undefined;
   readonly onUndo: ((actionId: string) => void) | undefined;
+  readonly onStart: StartWorkout | undefined;
 }
 
-export function ConversationView({ conversation, onChoose, onRate, onRetry, onDecide, onAdjust, onUndo }: ConversationViewProps) {
+export function ConversationView({ conversation, onChoose, onRate, onRetry, onDecide, onAdjust, onUndo, onStart }: ConversationViewProps) {
   const last = conversation.messages.at(-1);
   return (
     <Chat label={t.nav.assistant}>
@@ -337,7 +326,7 @@ export function ConversationView({ conversation, onChoose, onRate, onRetry, onDe
         return message.role === 'user' ? (
           <UserMessage key={message.messageId} message={message} onRetry={retry} />
         ) : (
-          <AssistantMessage key={message.messageId} message={message} conversation={conversation} onChoose={message === last ? onChoose : undefined} onRetry={retry} onDecide={onDecide} onAdjust={onAdjust} onUndo={onUndo} />
+          <AssistantMessage key={message.messageId} message={message} conversation={conversation} onChoose={message === last ? onChoose : undefined} onRetry={retry} onDecide={onDecide} onAdjust={onAdjust} onUndo={onUndo} onStart={onStart} />
         );
       })}
       {last && canBeRated(last) && !conversation.activity ? (

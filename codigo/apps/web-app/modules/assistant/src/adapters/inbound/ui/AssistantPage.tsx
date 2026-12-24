@@ -1,7 +1,7 @@
 // Assistente (approved prototype assistente-ia/Assistente): start and conversation. RF-IA-CONVERSA-001, -006, -008, -009, -011
 // to -013 and -018.
 
-import { Banner, BannerIcon, Chip, Composer, EmptyState, IconButton, iconButtonClass, Screen, TopBar, useKeyboardOpen, useOnlineStatus } from '@mfp/ui';
+import { Banner, BannerIcon, Chip, Composer, EmptyState, IconButton, iconButtonClass, Screen, TopBar, useKeyboardOpen, useOnlineStatus, useSnackbar } from '@mfp/ui';
 import { useOptionalSession } from '@mfp/web-auth/react';
 import { routes } from '@mfp/web-navigation';
 import { newIdempotencyKey } from '@mfp/web-networking';
@@ -68,6 +68,7 @@ export function AssistantPage() {
   const [adjusting, setAdjusting] = useState(false);
   const resumed = useLocation().state === FROM_CONVERSATIONS;
   const navigate = useNavigate();
+  const snackbar = useSnackbar();
   const field = useRef<HTMLTextAreaElement | null>(null);
   const end = useRef<HTMLDivElement | null>(null);
 
@@ -138,6 +139,12 @@ export function AssistantPage() {
     const focused = document.activeElement;
     if (ended && text.trim() === '' && focused instanceof HTMLButtonElement && field.current?.form?.contains(focused)) field.current.focus();
   }, [answering, text]);
+
+  /** "Começar treino" on the card. With a workout in progress there is no other to start: the panel opens with it. */
+  const startWorkout = async (workoutId: string, memberId?: string) => {
+    if (workout.workout) coach.enter();
+    else if (!(await coach.start(workoutId, memberId))) snackbar({ text: t.assistant.error.failed, tone: 'error' });
+  };
 
   const suggestions = empty && !workout.open && text === '' && !disabled ? (start?.suggestions ?? []).flatMap((id) => [{ id, label: suggestionText(id) }]).filter((item) => item.label !== undefined) : [];
 
@@ -235,6 +242,7 @@ export function AssistantPage() {
                 }
           }
           onUndo={busy || !online ? undefined : (actionId) => void talk.undo(actionId)}
+          onStart={online ? startWorkout : undefined}
         />
       )}
       <div ref={end} hidden />

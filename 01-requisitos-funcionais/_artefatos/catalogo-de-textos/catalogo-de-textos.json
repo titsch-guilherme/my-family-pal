@@ -15392,8 +15392,7 @@
       "destinos": [
         "android:workouts",
         "ios:workouts",
-        "web:workouts",
-        "web:assistant"
+        "web:workouts"
       ],
       "nota": "Plural: use a chave terminada em One quando a contagem for 1."
     },
@@ -15406,8 +15405,7 @@
       "destinos": [
         "android:workouts",
         "ios:workouts",
-        "web:workouts",
-        "web:assistant"
+        "web:workouts"
       ]
     },
     "health.countReps": {
@@ -15970,7 +15968,8 @@
       "destinos": [
         "android:workouts",
         "ios:workouts",
-        "web:workouts"
+        "web:workouts",
+        "web:assistant"
       ]
     },
     "exercises.metricHeaviest": {
@@ -15979,7 +15978,8 @@
       "destinos": [
         "android:workouts",
         "ios:workouts",
-        "web:workouts"
+        "web:workouts",
+        "web:assistant"
       ]
     },
     "exercises.metricVolume": {
@@ -16023,7 +16023,8 @@
       "destinos": [
         "android:workouts",
         "ios:workouts",
-        "web:workouts"
+        "web:workouts",
+        "web:assistant"
       ]
     },
     "exercises.recordVolume": {
@@ -16032,7 +16033,8 @@
       "destinos": [
         "android:workouts",
         "ios:workouts",
-        "web:workouts"
+        "web:workouts",
+        "web:assistant"
       ]
     },
     "exercises.recordWithWeight": {
@@ -16651,7 +16653,8 @@
       "destinos": [
         "android:workouts",
         "ios:workouts",
-        "web:workouts"
+        "web:workouts",
+        "web:assistant"
       ],
       "nota": "Plural: use a chave terminada em One quando a contagem for 1."
     },
@@ -16664,7 +16667,8 @@
       "destinos": [
         "android:workouts",
         "ios:workouts",
-        "web:workouts"
+        "web:workouts",
+        "web:assistant"
       ]
     },
     "workouts.workoutsAndRests": {

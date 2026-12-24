@@ -58,10 +58,10 @@ describe('RF-IA-CONVERSA-016 Cartões de visualização', () => {
     expect(region.querySelector('.mfp-view-card__ring, .mfp-view-card__bar')).toBeNull();
   });
 
-  it('starts the workout of today, or opens it', async () => {
+  it('opens the workout of today', async () => {
     const region = await card(workoutOfToday());
     expect(within(region).getAllByRole('listitem')).toHaveLength(7);
-    expect(linksOf(region)).toEqual([['Começar treino', '/workouts/session?workout=puxar-1'], ['Abrir treino', '/workouts/puxar-1']]);
+    expect(linksOf(region)).toEqual([['Abrir treino', '/workouts/puxar-1']]);
   });
 
   it('keeps the numbers of a trend in text, since its line is decorative', async () => {

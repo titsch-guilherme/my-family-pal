@@ -17,6 +17,7 @@ const ADMIN: AssistantStart = {
 const STARTS: Readonly<Record<string, AssistantStart>> = {
   'inicio-membro': { ...ADMIN, actingAs: { memberId: 'marina', displayName: 'Marina' }, suggestions: ['weeklyMenu', 'logMeal', 'createWorkout', 'logWeight'] },
   'inicio-dependente': { ...ADMIN, actingAs: { memberId: 'lia', displayName: 'Lia' }, suggestions: ['todayWorkout', 'logMeal', 'logWeight'] },
+  'treino-sem-plano': { ...ADMIN, actingAs: { memberId: 'marina', displayName: 'Marina' } },
   limite: { ...ADMIN, availability: 'limit_reached', suggestions: [], limitResetsOn: '2027-01-01' },
   pausado: { ...ADMIN, availability: 'paused', suggestions: [], pausedUntil: '2026-12-20' },
   'pausado-sem-data': { ...ADMIN, availability: 'paused', suggestions: [] },

@@ -36,7 +36,7 @@ function service(sessions: Readonly<Record<string, object | undefined>>) {
     LogWorkoutSet: () => ({ versions: [], result: { revision: 8 } }),
     UpdateWorkoutSessionDraft: () => ({ versions: [] }),
     DiscardWorkoutSession: () => ({ versions: [] }),
-    FinishWorkoutSession: () => ({ versions: [], result: { durationMinutes: 58, setCount: 24, volumeKg: 6240, records: [{}] } }),
+    FinishWorkoutSession: () => ({ versions: [], result: { durationMinutes: 58, setCount: 24, volumeKg: 6240, records: [{ exerciseId: 'puxada', exerciseName: 'Puxada na polia', kind: 'max_load', value: 32, unit: 'kg' }] } }),
   };
   const client = {
     request: (request: HttpRequest) => {
@@ -89,6 +89,6 @@ describe('HTTP gateway of the workout', () => {
     const summary = await gateway.finish((await gateway.active()) as Workout, '2026-12-08T13:00:00.000Z');
     // The workout of the plan stays as it was: taking the changes is chosen on the summary screen.
     expect(commands[0]).toMatchObject({ name: 'FinishWorkoutSession', body: { finishedAt: '2026-12-08T13:00:00.000Z', recordedBy: 'guilherme', updateWorkout: false, useTodayLoadsAsTargets: false } });
-    expect(summary).toEqual({ sessionId: 's-guilherme', name: 'Puxar 1', exerciseCount: 1, durationMinutes: 58, setCount: 24, volumeKg: 6240, recordCount: 1 });
+    expect(summary).toEqual({ sessionId: 's-guilherme', name: 'Puxar 1', exerciseCount: 1, durationMinutes: 58, setCount: 24, volumeKg: 6240, records: [{ exerciseName: 'Puxada na polia', kind: 'max_load', value: 32 }] });
   });
 });

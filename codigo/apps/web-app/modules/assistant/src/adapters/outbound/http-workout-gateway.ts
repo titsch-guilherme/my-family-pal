@@ -251,7 +251,7 @@ export function createHttpWorkoutGateway(client: HttpClient): WorkoutGateway {
         useTodayLoadsAsTargets: false,
         recordedBy: workout.recordedBy,
       };
-      const result = await send<{ readonly durationMinutes: number; readonly setCount: number; readonly volumeKg: number; readonly records: readonly unknown[] }>('FinishWorkoutSession', body);
+      const result = await send<{ readonly durationMinutes: number; readonly setCount: number; readonly volumeKg: number; readonly records: WorkoutSummary['records'] }>('FinishWorkoutSession', body);
       if (!result) throw new Error('no_summary');
       writeDevice(workout.sessionId, null);
       return {
@@ -262,7 +262,7 @@ export function createHttpWorkoutGateway(client: HttpClient): WorkoutGateway {
         durationMinutes: result.durationMinutes,
         setCount: result.setCount,
         volumeKg: result.volumeKg,
-        recordCount: result.records.length,
+        records: result.records.map(({ exerciseName, kind, value }) => ({ exerciseName, kind, value })),
       };
     },
 

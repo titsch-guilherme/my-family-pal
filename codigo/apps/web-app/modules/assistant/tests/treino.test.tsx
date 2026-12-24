@@ -2,6 +2,7 @@
 // The workout conducted by the assistant (RF-IA-TREINO-001 to -008): the panel over a health service with one session.
 import { act, fireEvent, screen, within } from '@testing-library/react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { workoutOfToday } from '../src/adapters/outbound/prototype-views.ts';
 import type { Workout } from '../src/domain/workout.ts';
 import { button, DONE, FakeDevice, field, open, PULL, says, ScriptedGateway, ScriptedWorkouts, send, setOnline, STARTED } from './harness.tsx';
 
@@ -33,6 +34,24 @@ beforeEach(() => {
 });
 
 describe('entering and leaving', () => {
+  it('[RF-IA-TREINO-001] C02 Treino de hoje com botão', async () => {
+    const gateway = new ScriptedGateway();
+    const workouts = new ScriptedWorkouts();
+    await open(gateway, { conversationId: 'c1', messages: [{ messageId: 'a', role: 'assistant', state: 'complete', parts: [workoutOfToday()] }] }, '/assistant', workouts);
+    const card = screen.getByRole('region', { name: 'Puxar 1' });
+    expect(within(card).getByText('Treino de hoje')).toBeTruthy();
+    expect(within(card).getAllByRole('listitem')).toHaveLength(7);
+    // Nothing starts before the touch.
+    expect(workouts.calls).toEqual([]);
+    await touch('Começar treino');
+    expect(workouts.calls).toEqual(['start puxar-1']);
+    expect(panel()).toBeTruthy();
+    expect(gateway.requests).toEqual([]);
+    // Touched again, there is no second session.
+    await touch('Começar treino');
+    expect(workouts.calls).toEqual(['start puxar-1']);
+  });
+
   it('[RF-IA-TREINO-001] C03 Sessão já em andamento', async () => {
     await train(PULL, { entered: false });
     expect(screen.getByText('Treino em andamento')).toBeTruthy();
@@ -284,10 +303,22 @@ describe('the end', () => {
     const { workouts, gateway } = await train(allDone());
     await touch('Concluir treino');
     expect(workouts.calls).toEqual(['finish 2026-12-08T12:31:20.000Z']);
-    expect(screen.getByText('Treino concluído · Puxar 1')).toBeTruthy();
-    expect(screen.getByText('58 min · 6.240 kg · 5 séries · 1 recordes')).toBeTruthy();
+    const card = screen.getByRole('region', { name: 'Puxar 1' });
+    expect(within(card).getByText('Treino concluído')).toBeTruthy();
+    expect(within(card).getByText('Hoje · 3 exercícios')).toBeTruthy();
+    expect([...card.querySelectorAll('dt, dd')].map((each) => each.textContent)).toEqual(['Duração', '58 min', 'Volume', '6.240 kg', 'Séries', '5', 'Recordes', '1']);
+    expect(within(card).getByText('Maior carga: 32 kg')).toBeTruthy();
     expect(screen.queryByRole('region', { name: 'Treino em andamento' })).toBeNull();
     expect(gateway.requests).toEqual([]);
+  });
+
+  it('[RF-IA-TREINO-007] C06 Opções de atualizar o treino', async () => {
+    await train(allDone());
+    await touch('Concluir treino');
+    const card = screen.getByRole('region', { name: 'Puxar 1' });
+    expect(within(card).getByRole('link', { name: 'Abrir resumo' }).getAttribute('href')).toBe(`/workouts/session/summary?session=${PULL.sessionId}`);
+    // The changes of the day are taken there, not here.
+    expect(within(card).queryByRole('checkbox')).toBeNull();
   });
 
   it('[RF-IA-TREINO-007] C05 Sem conexão ao concluir', async () => {

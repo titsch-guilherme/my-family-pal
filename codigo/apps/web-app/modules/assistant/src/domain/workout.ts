@@ -71,8 +71,9 @@ export interface WorkoutSummary {
   readonly durationMinutes: number;
   readonly setCount: number;
   readonly volumeKg: number;
-  readonly recordCount: number;
+  readonly records: ReadonlyArray<{ readonly exerciseName: string; readonly kind: RecordKind; readonly value: number }>;
 }
+export type RecordKind = 'max_load' | 'max_estimated_1rm' | 'max_reps' | 'max_session_volume';
 
 /** What the assistant is told of the panel with each request of the workout mode. Never logged (ADR-0065). */
 export interface SessionContext {
