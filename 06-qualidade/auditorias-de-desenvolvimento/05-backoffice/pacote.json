@@ -12,7 +12,7 @@
     "TELA:Operadores": "0fde62b8e6c4bebc",
     "TELA:Trilha": "8b066feaa9960b2b",
     "TELA:UsoDoAssistente": "6cc450ff4631238c",
-    "TEXTO:ops.actionFailed": "c314d2037f932e42",
+    "TEXTO:ops.actionFailed": "34164251c83486b8",
     "TEXTO:ops.after": "120b6b178fd88f96",
     "TEXTO:ops.assistantUsage": "634e2b11fd167906",
     "TEXTO:ops.auditTrail": "b1b66a2078e5938b",
@@ -24,8 +24,8 @@
     "TEXTO:ops.catalog": "5823db713a3bc304",
     "TEXTO:ops.change": "92fcd8f5182293c2",
     "TEXTO:ops.channel": "d766f9981061fc42",
-    "TEXTO:ops.channelApi": "289e4b620db6a870",
-    "TEXTO:ops.channelMcp": "0b33f8da77fb3838",
+    "TEXTO:ops.channelApi": "5b278e9be60a1b65",
+    "TEXTO:ops.channelMcp": "ee2f466e31ab70e5",
     "TEXTO:ops.channelWeb": "7e578e913175753c",
     "TEXTO:ops.confirm": "d98ce0910b0fd70c",
     "TEXTO:ops.deactivate": "73424124734b8f01",
@@ -587,7 +587,7 @@
     "TEXTO:opsUser.unblockedDone": "95da7d5ccab76ecd",
     "TEXTO:opsUser.who": "f4db6382af0e9d10",
     "DADOS": "b2dc9b41e02c7496",
-    "ROTEIRO": "ea76816fb4dfed95",
+    "ROTEIRO": "ccf85b2555176098",
     "TEXTO:ops.checkingSession": "d9724679517030de",
     "TEXTO:ops.finishingSignIn": "23201bdc45c4b663",
     "TEXTO:ops.notFoundBody": "26027df98bb3b0b8",
@@ -630,9 +630,9 @@
     "TEXTO:opsAccount.connectedAt": "c21d3175bd40ba06",
     "TEXTO:opsAccount.dashboard": "6e630eb60e6fc17e",
     "TEXTO:opsAccount.disconnect": "beab2b7c785fe0f5",
-    "TEXTO:opsAccount.disconnectBody": "2ab9d86c9bf8de87",
-    "TEXTO:opsAccount.disconnectTitle": "0bb26bfc48ae2de0",
-    "TEXTO:opsAccount.disconnected": "fabd1d56df4cbdae",
+    "TEXTO:opsAccount.disconnectBody": "4bf8787d737b147b",
+    "TEXTO:opsAccount.disconnectTitle": "14bfeba610bb0342",
+    "TEXTO:opsAccount.disconnected": "534ce5e444806baa",
     "TEXTO:opsAccount.lastUse": "d15cb053db3205c1",
     "TEXTO:opsAccount.note": "7629c400856404b1",
     "TEXTO:opsAccount.now": "f45a8e128912cab1",
@@ -1664,6 +1664,69 @@
       "sha": "b254bd61",
       "de": "ce3e2d14b910d215",
       "para": "50a1faa5a9061582"
+    },
+    {
+      "item": "ROTEIRO",
+      "classe": "mecanica",
+      "ref": "DIV-1464",
+      "em": "2026-12-24T15:06:52",
+      "sha": "6f7e9085",
+      "de": "ea76816fb4dfed95",
+      "para": "ccf85b2555176098"
+    },
+    {
+      "item": "TEXTO:ops.actionFailed",
+      "classe": "mecanica",
+      "ref": "DIV-1464",
+      "em": "2026-12-24T15:06:53",
+      "sha": "6f7e9085",
+      "de": "c314d2037f932e42",
+      "para": "34164251c83486b8"
+    },
+    {
+      "item": "TEXTO:ops.channelApi",
+      "classe": "mecanica",
+      "ref": "DIV-1464",
+      "em": "2026-12-24T15:06:54",
+      "sha": "6f7e9085",
+      "de": "289e4b620db6a870",
+      "para": "5b278e9be60a1b65"
+    },
+    {
+      "item": "TEXTO:ops.channelMcp",
+      "classe": "mecanica",
+      "ref": "DIV-1464",
+      "em": "2026-12-24T15:06:56",
+      "sha": "6f7e9085",
+      "de": "0b33f8da77fb3838",
+      "para": "ee2f466e31ab70e5"
+    },
+    {
+      "item": "TEXTO:opsAccount.disconnectBody",
+      "classe": "mecanica",
+      "ref": "DIV-1464",
+      "em": "2026-12-24T15:06:57",
+      "sha": "6f7e9085",
+      "de": "2ab9d86c9bf8de87",
+      "para": "4bf8787d737b147b"
+    },
+    {
+      "item": "TEXTO:opsAccount.disconnectTitle",
+      "classe": "mecanica",
+      "ref": "DIV-1464",
+      "em": "2026-12-24T15:06:59",
+      "sha": "6f7e9085",
+      "de": "0bb26bfc48ae2de0",
+      "para": "14bfeba610bb0342"
+    },
+    {
+      "item": "TEXTO:opsAccount.disconnected",
+      "classe": "mecanica",
+      "ref": "DIV-1464",
+      "em": "2026-12-24T15:07:00",
+      "sha": "6f7e9085",
+      "de": "fabd1d56df4cbdae",
+      "para": "534ce5e444806baa"
     }
   ]
 }

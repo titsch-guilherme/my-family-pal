@@ -54,7 +54,7 @@ describe('sign-in of a client', () => {
     });
   });
 
-  it('[RF-BKO-MCP-001] C01 takes the token of the operator, with their roles', async () => {
+  it('[RF-BKO-MCP-001] C01 [RF-BKO-ACESSO-003] C01 takes the token of the operator, with their roles', async () => {
     const value = token();
     expect(await authenticator().authenticate(`Bearer ${value}`)).toEqual({ id: 'sub-bia', clientId: 'claude-code', roles: ['support', 'read-only'], accessToken: value });
     expect((await post(`Bearer ${value}`)).status).toBe(200);
