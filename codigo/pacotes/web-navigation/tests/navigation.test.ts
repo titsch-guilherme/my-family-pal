@@ -20,10 +20,10 @@ describe('contratos de rota', () => {
     expect(routes.auth.signIn('/invite/x')).toBe('/auth/sign-in?returnTo=%2Finvite%2Fx');
   });
 
-  it('every module has at least one mount and no mount is shared', () => {
+  it('every module has at least one mount and no mount is shared; the onboarding has no address (ADR-0091)', () => {
     const all = MODULE_IDS.flatMap((id) => MODULE_MOUNTS[id]);
     expect(new Set(all).size).toBe(all.length);
-    for (const id of MODULE_IDS) expect(MODULE_MOUNTS[id].length).toBeGreaterThan(0);
+    expect(MODULE_IDS.filter((id) => MODULE_MOUNTS[id].length === 0)).toEqual(['onboarding']);
     expect(ownerOf('/invite/abc')).toBe('family');
     expect(ownerOf('/recipes/1?x=1')).toBe('recipes');
     expect(ownerOf('/desconhecido')).toBeNull();
@@ -60,7 +60,7 @@ describe('base path', () => {
 
 describe('arrangeNavItems', () => {
   it('limits to 5 primary destinations, in order', () => {
-    const items: NavItem[] = MODULE_IDS.map((id, i) => ({
+    const items: NavItem[] = MODULE_IDS.filter((id) => MODULE_MOUNTS[id].length > 0).map((id, i) => ({
       id,
       moduleId: id,
       label: id,

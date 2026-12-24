@@ -28,8 +28,25 @@ export const openSignIn = async (page, env) => {
   await expect(page.getByRole('button', { name: 'Continuar com Google' })).toBeVisible();
 };
 
-/** Types the e-mail and password of a test account in the sign-in form of the dev environment (RF-IDF-TESTE-002). */
-export const signInWithPassword = async (page, account, password = account.password) => {
+const skipping = new WeakSet();
+
+/**
+ * Every clean browser shows the module tour over the Home (09-onboarding): the journeys of the other modules close it as
+ * a person does, by tapping "Pular" (ADR-0091 item 7, no test switch), whenever it comes up during the journey.
+ */
+export const skipModuleTour = async (page) => {
+  if (skipping.has(page)) return;
+  skipping.add(page);
+  const tour = page.getByRole('dialog', { name: /^(Conheça o app|Get to know the app)$/ });
+  await page.addLocatorHandler(tour, () => tour.getByRole('button', { name: /^(Pular|Skip|Entendi|Got it)$/ }).click());
+};
+
+/**
+ * Types the e-mail and password of a test account in the sign-in form of the dev environment (RF-IDF-TESTE-002). The
+ * journey of the tour itself passes `{ keepTour: true }`.
+ */
+export const signInWithPassword = async (page, account, password = account.password, { keepTour = false } = {}) => {
+  if (!keepTour) await skipModuleTour(page);
   await page.getByLabel('E-mail', { exact: true }).fill(account.email);
   await page.getByLabel('Senha', { exact: true }).fill(password);
   await page.getByRole('button', { name: 'Entrar com e-mail' }).click();
