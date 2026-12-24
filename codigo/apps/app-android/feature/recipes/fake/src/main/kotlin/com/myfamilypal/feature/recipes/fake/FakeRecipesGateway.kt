@@ -172,11 +172,12 @@ class FakeRecipesGateway(val state: FakeRecipesState = FakeRecipesState()) : Rec
 
     override suspend fun getFood(familyId: String, foodId: String) = run { state.foods.firstOrNull { it.foodId == foodId } ?: fail("food-not-found") }
 
-    override suspend fun listFavoriteRecipes(familyId: String, memberId: String) = run { state.favorites[memberId].orEmpty() }
+    override suspend fun listFavoriteRecipes(familyId: String, memberId: String) = run { state.favorites.values.flatten().distinct() }
 
     override suspend fun setFavoriteRecipe(familyId: String, memberId: String, recipeId: String, favorite: Boolean) = run {
-        val list = state.favorites[memberId].orEmpty().filter { it != recipeId }
-        state.favorites[memberId] = if (favorite) list + recipeId else list
+        // The family's (DEC-1563): unmarking takes it out for everyone.
+        state.favorites.keys.toList().forEach { who -> state.favorites[who] = state.favorites.getValue(who).filter { it != recipeId } }
+        if (favorite) state.favorites[memberId] = state.favorites[memberId].orEmpty() + recipeId
     }
 
     override suspend fun getDietaryRestrictions(familyId: String, memberId: String) = run {
