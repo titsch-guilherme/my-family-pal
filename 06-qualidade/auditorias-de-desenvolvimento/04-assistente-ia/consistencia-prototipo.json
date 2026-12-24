@@ -1,8 +1,8 @@
 {
   "modulo": "04-assistente-ia",
-  "sha": "7abbae2e4",
-  "base": "7abbae2e4cc7b74933b5a0e92870648ce4e9dd9c",
-  "gerado_em": "2026-12-23T23:02:13",
+  "sha": "801817529",
+  "base": "289721a1e48a6bf2f0a823c6e41cda729f6df93f",
+  "gerado_em": "2026-12-24T00:20:20",
   "telas": {
     "AcoesDoAssistente": {
       "hash": "7a5e94a36e5bbb96",
@@ -288,111 +288,6 @@
       "bloqueia": false
     },
     {
-      "checagem": "texto",
-      "tela": "HistoricoConversas",
-      "detalhe": "\"Alimentação\" saiu de compact (7 estado(s): apagada, apagar, apagar-tudo, comMcp, lista, vazia…); continua em expanded, large, medium",
-      "onde": [
-        "HistoricoConversas:apagada@expanded",
-        "HistoricoConversas:apagada@large",
-        "HistoricoConversas:apagada@medium",
-        "HistoricoConversas:apagar-tudo@expanded",
-        "HistoricoConversas:apagar-tudo@large",
-        "HistoricoConversas:apagar-tudo@medium",
-        "HistoricoConversas:apagar@expanded",
-        "HistoricoConversas:apagar@large",
-        "HistoricoConversas:apagar@medium",
-        "HistoricoConversas:comMcp@expanded",
-        "HistoricoConversas:comMcp@large",
-        "HistoricoConversas:comMcp@medium"
-      ],
-      "ocorrencias": 21,
-      "bloqueia": true
-    },
-    {
-      "checagem": "texto",
-      "tela": "HistoricoConversas",
-      "detalhe": "\"Assistente\" saiu de compact (7 estado(s): apagada, apagar, apagar-tudo, comMcp, lista, vazia…); continua em expanded, large, medium",
-      "onde": [
-        "HistoricoConversas:apagada@expanded",
-        "HistoricoConversas:apagada@large",
-        "HistoricoConversas:apagada@medium",
-        "HistoricoConversas:apagar-tudo@expanded",
-        "HistoricoConversas:apagar-tudo@large",
-        "HistoricoConversas:apagar-tudo@medium",
-        "HistoricoConversas:apagar@expanded",
-        "HistoricoConversas:apagar@large",
-        "HistoricoConversas:apagar@medium",
-        "HistoricoConversas:comMcp@expanded",
-        "HistoricoConversas:comMcp@large",
-        "HistoricoConversas:comMcp@medium"
-      ],
-      "ocorrencias": 21,
-      "bloqueia": true
-    },
-    {
-      "checagem": "texto",
-      "tela": "HistoricoConversas",
-      "detalhe": "\"Família\" saiu de compact (7 estado(s): apagada, apagar, apagar-tudo, comMcp, lista, vazia…); continua em expanded, large, medium",
-      "onde": [
-        "HistoricoConversas:apagada@expanded",
-        "HistoricoConversas:apagada@large",
-        "HistoricoConversas:apagada@medium",
-        "HistoricoConversas:apagar-tudo@expanded",
-        "HistoricoConversas:apagar-tudo@large",
-        "HistoricoConversas:apagar-tudo@medium",
-        "HistoricoConversas:apagar@expanded",
-        "HistoricoConversas:apagar@large",
-        "HistoricoConversas:apagar@medium",
-        "HistoricoConversas:comMcp@expanded",
-        "HistoricoConversas:comMcp@large",
-        "HistoricoConversas:comMcp@medium"
-      ],
-      "ocorrencias": 21,
-      "bloqueia": true
-    },
-    {
-      "checagem": "texto",
-      "tela": "HistoricoConversas",
-      "detalhe": "\"Início\" saiu de compact (7 estado(s): apagada, apagar, apagar-tudo, comMcp, lista, vazia…); continua em expanded, large, medium",
-      "onde": [
-        "HistoricoConversas:apagada@expanded",
-        "HistoricoConversas:apagada@large",
-        "HistoricoConversas:apagada@medium",
-        "HistoricoConversas:apagar-tudo@expanded",
-        "HistoricoConversas:apagar-tudo@large",
-        "HistoricoConversas:apagar-tudo@medium",
-        "HistoricoConversas:apagar@expanded",
-        "HistoricoConversas:apagar@large",
-        "HistoricoConversas:apagar@medium",
-        "HistoricoConversas:comMcp@expanded",
-        "HistoricoConversas:comMcp@large",
-        "HistoricoConversas:comMcp@medium"
-      ],
-      "ocorrencias": 21,
-      "bloqueia": true
-    },
-    {
-      "checagem": "texto",
-      "tela": "HistoricoConversas",
-      "detalhe": "\"Saúde\" saiu de compact (7 estado(s): apagada, apagar, apagar-tudo, comMcp, lista, vazia…); continua em expanded, large, medium",
-      "onde": [
-        "HistoricoConversas:apagada@expanded",
-        "HistoricoConversas:apagada@large",
-        "HistoricoConversas:apagada@medium",
-        "HistoricoConversas:apagar-tudo@expanded",
-        "HistoricoConversas:apagar-tudo@large",
-        "HistoricoConversas:apagar-tudo@medium",
-        "HistoricoConversas:apagar@expanded",
-        "HistoricoConversas:apagar@large",
-        "HistoricoConversas:apagar@medium",
-        "HistoricoConversas:comMcp@expanded",
-        "HistoricoConversas:comMcp@large",
-        "HistoricoConversas:comMcp@medium"
-      ],
-      "ocorrencias": 21,
-      "bloqueia": true
-    },
-    {
       "checagem": "tamanho",
       "tela": "ConexaoMcp",
       "detalhe": "mudou só em expanded, large (3 estado(s): copiado, desconectado, aceiteRetirado); compact, medium iguais à base",
@@ -439,13 +334,124 @@
       "bloqueia": false
     }
   ],
-  "aceitos": [],
+  "aceitos": [
+    {
+      "checagem": "texto",
+      "tela": "HistoricoConversas",
+      "detalhe": "\"Alimentação\" saiu de compact (7 estado(s): apagada, apagar, apagar-tudo, comMcp, lista, vazia…); continua em expanded, large, medium",
+      "onde": [
+        "HistoricoConversas:apagada@expanded",
+        "HistoricoConversas:apagada@large",
+        "HistoricoConversas:apagada@medium",
+        "HistoricoConversas:apagar-tudo@expanded",
+        "HistoricoConversas:apagar-tudo@large",
+        "HistoricoConversas:apagar-tudo@medium",
+        "HistoricoConversas:apagar@expanded",
+        "HistoricoConversas:apagar@large",
+        "HistoricoConversas:apagar@medium",
+        "HistoricoConversas:comMcp@expanded",
+        "HistoricoConversas:comMcp@large",
+        "HistoricoConversas:comMcp@medium"
+      ],
+      "ocorrencias": 21,
+      "bloqueia": true,
+      "decisao": "DEC-1003"
+    },
+    {
+      "checagem": "texto",
+      "tela": "HistoricoConversas",
+      "detalhe": "\"Assistente\" saiu de compact (7 estado(s): apagada, apagar, apagar-tudo, comMcp, lista, vazia…); continua em expanded, large, medium",
+      "onde": [
+        "HistoricoConversas:apagada@expanded",
+        "HistoricoConversas:apagada@large",
+        "HistoricoConversas:apagada@medium",
+        "HistoricoConversas:apagar-tudo@expanded",
+        "HistoricoConversas:apagar-tudo@large",
+        "HistoricoConversas:apagar-tudo@medium",
+        "HistoricoConversas:apagar@expanded",
+        "HistoricoConversas:apagar@large",
+        "HistoricoConversas:apagar@medium",
+        "HistoricoConversas:comMcp@expanded",
+        "HistoricoConversas:comMcp@large",
+        "HistoricoConversas:comMcp@medium"
+      ],
+      "ocorrencias": 21,
+      "bloqueia": true,
+      "decisao": "DEC-1003"
+    },
+    {
+      "checagem": "texto",
+      "tela": "HistoricoConversas",
+      "detalhe": "\"Família\" saiu de compact (7 estado(s): apagada, apagar, apagar-tudo, comMcp, lista, vazia…); continua em expanded, large, medium",
+      "onde": [
+        "HistoricoConversas:apagada@expanded",
+        "HistoricoConversas:apagada@large",
+        "HistoricoConversas:apagada@medium",
+        "HistoricoConversas:apagar-tudo@expanded",
+        "HistoricoConversas:apagar-tudo@large",
+        "HistoricoConversas:apagar-tudo@medium",
+        "HistoricoConversas:apagar@expanded",
+        "HistoricoConversas:apagar@large",
+        "HistoricoConversas:apagar@medium",
+        "HistoricoConversas:comMcp@expanded",
+        "HistoricoConversas:comMcp@large",
+        "HistoricoConversas:comMcp@medium"
+      ],
+      "ocorrencias": 21,
+      "bloqueia": true,
+      "decisao": "DEC-1003"
+    },
+    {
+      "checagem": "texto",
+      "tela": "HistoricoConversas",
+      "detalhe": "\"Início\" saiu de compact (7 estado(s): apagada, apagar, apagar-tudo, comMcp, lista, vazia…); continua em expanded, large, medium",
+      "onde": [
+        "HistoricoConversas:apagada@expanded",
+        "HistoricoConversas:apagada@large",
+        "HistoricoConversas:apagada@medium",
+        "HistoricoConversas:apagar-tudo@expanded",
+        "HistoricoConversas:apagar-tudo@large",
+        "HistoricoConversas:apagar-tudo@medium",
+        "HistoricoConversas:apagar@expanded",
+        "HistoricoConversas:apagar@large",
+        "HistoricoConversas:apagar@medium",
+        "HistoricoConversas:comMcp@expanded",
+        "HistoricoConversas:comMcp@large",
+        "HistoricoConversas:comMcp@medium"
+      ],
+      "ocorrencias": 21,
+      "bloqueia": true,
+      "decisao": "DEC-1003"
+    },
+    {
+      "checagem": "texto",
+      "tela": "HistoricoConversas",
+      "detalhe": "\"Saúde\" saiu de compact (7 estado(s): apagada, apagar, apagar-tudo, comMcp, lista, vazia…); continua em expanded, large, medium",
+      "onde": [
+        "HistoricoConversas:apagada@expanded",
+        "HistoricoConversas:apagada@large",
+        "HistoricoConversas:apagada@medium",
+        "HistoricoConversas:apagar-tudo@expanded",
+        "HistoricoConversas:apagar-tudo@large",
+        "HistoricoConversas:apagar-tudo@medium",
+        "HistoricoConversas:apagar@expanded",
+        "HistoricoConversas:apagar@large",
+        "HistoricoConversas:apagar@medium",
+        "HistoricoConversas:comMcp@expanded",
+        "HistoricoConversas:comMcp@large",
+        "HistoricoConversas:comMcp@medium"
+      ],
+      "ocorrencias": 21,
+      "bloqueia": true,
+      "decisao": "DEC-1003"
+    }
+  ],
   "resumo": {
     "telas": 4,
     "celulas": 468,
     "telas_mudadas": 3,
-    "bloqueios": 5,
+    "bloqueios": 0,
     "conferir": 4,
-    "aceitos": 0
+    "aceitos": 5
   }
 }

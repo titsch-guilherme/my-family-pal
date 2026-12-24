@@ -3,7 +3,7 @@ id: REV-IA
 status: ativo
 deriva_de: [01-requisitos-funcionais/04-assistente-ia, 10-revisoes-de-requisitos/README.md]
 afeta: [01-requisitos-funcionais/04-assistente-ia, 05-design, 03-arquitetura/01-sistema/02-decisoes-adr]
-atualizado: 2026-12-23
+atualizado: 2026-12-24
 ---
 
 # Revisões — 04-assistente-ia (`04-assistente-ia`)
@@ -16,11 +16,11 @@ Registro das auditorias de prontidão e das rodadas de revisão holística do m�
 
 <!-- gerado:inicio -->
 
-_Seção gerada por `revisao_requisitos.py` em 2026-12-23T23:02:26. Não edite à mão._
+_Seção gerada por `revisao_requisitos.py` em 2026-12-24T00:01:16. Não edite à mão._
 
-## Prontidão atual (2026-12-23)
+## Prontidão atual (2026-12-24)
 
-**21 de 60 RFs prontos para desenvolvimento (35.0%)**; 3 artefatos bloqueando.
+**60 de 60 RFs prontos para desenvolvimento (100.0%)**; 0 artefatos bloqueando.
 
 | Tipo | Total | Aprovados | Rejeitados na revisão |
 |---|---|---|---|
@@ -28,13 +28,10 @@ _Seção gerada por `revisao_requisitos.py` em 2026-12-23T23:02:26. Não edite �
 | Pergunta em aberto | 35 | 35 | 0 |
 | ADR | 27 | 27 | 0 |
 | Componente | 25 | 25 | 0 |
-| Tela | 4 | 1 | 0 |
+| Tela | 4 | 4 | 0 |
 
 Principais bloqueios:
 
-- Tela Assistente — alterada depois da aprovação (35 RF)
-- Tela ConexaoMcp — alterada depois da aprovação (4 RF)
-- Tela HistoricoConversas — alterada depois da aprovação (2 RF)
 
 ## Auditorias
 
@@ -48,7 +45,7 @@ Principais bloqueios:
 
 | Rodada | Gerada | Registrada | Revisor | Aprovados | Rejeitados | Pendentes |
 |---|---|---|---|---|---|---|
-| [2026-12-23-r13](revisoes/2026-12-23-r13/) | 2026-12-23 | — | — | — | — | — |
+| [2026-12-23-r13](revisoes/2026-12-23-r13/) | 2026-12-23 | 2026-12-24 | Guilherme | 4 | 0 | 0 |
 | [2026-12-22-r12](revisoes/2026-12-22-r12/) | 2026-12-22 | 2026-12-22 | Guilherme | 41 | 0 | 0 |
 | [2026-12-22-r11](revisoes/2026-12-22-r11/) | 2026-12-22 | 2026-12-22 | Guilherme | 6 | 0 | 0 |
 | [2026-12-22-r10](revisoes/2026-12-22-r10/) | 2026-12-22 | 2026-12-22 | Guilherme | 3 | 0 | 0 |
