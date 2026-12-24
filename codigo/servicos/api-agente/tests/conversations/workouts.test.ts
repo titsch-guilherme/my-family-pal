@@ -200,6 +200,17 @@ describe('a workout told by the person, with the real services', () => {
     expect(await refused(world, 'create_workout', { name: 'C', exercises: [PRESS], placement: { cycle: 'end' } })).toContain('no active workout plan');
   });
 
+  it('shows the load in the unit of the person, and keeps it in kg', async () => {
+    const world = await setup();
+    await world.onScreen(PEOPLE.guilherme, 'family', 'UpdateMyPreferences', { familyId: undefined, units: { value: { bodyWeight: 'lb', bodyMeasures: 'in', trainingLoad: 'lb', food: 'us' }, updatedAt: '2026-12-08T12:00:00.000Z' } });
+    const exercise = { ...PRESS, sets: [{ reps: 8, loadKg: 61.23 }] };
+    expect(await ask(world, 'create_workout', { name: 'Treino B', exercises: [exercise] }, true)).toMatchObject({ meta: 'Supino reto com barra · 1 × 8 · 135 lb · 90 s' });
+    const [workout] = docsOf(world, 'WORKOUT');
+    expect(workout?.exercises?.[0]?.sets).toEqual([{ reps: 8, loadKg: 61.23 }]);
+    const heavier = { ...exercise, sets: [{ reps: 8, loadKg: 63.5 }] };
+    expect(await ask(world, 'update_workout', { workoutId: workout?.id, name: 'Treino B', exercises: [heavier] }, true)).toMatchObject({ meta: '− Supino reto com barra · 1 × 8 · 135 lb · 90 s; + Supino reto com barra · 1 × 8 · 140 lb · 90 s' });
+  });
+
   it('takes its place in the active plan, saying which workout leaves that day', async () => {
     const world = await setup();
     const { guilhermeId } = world.family;

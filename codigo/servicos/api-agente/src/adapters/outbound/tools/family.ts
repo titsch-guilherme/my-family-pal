@@ -1,5 +1,6 @@
 import type { Locale } from '../../../domain/message-request.ts';
 import { localDate } from '../../../domain/local-date.ts';
+import { IMPERIAL, INTERNATIONAL, unitsOf, type UnitChoice } from '../../../domain/units.ts';
 import type { ToolContext } from '../../../ports/tools.ts';
 import { shareInviteButton } from './device-actions.ts';
 import { dayLabel, joined, textOf, type TextKey } from './labels.ts';
@@ -50,31 +51,21 @@ const linkInvite: DescribeDirect = async ({ memberId }, context, read) => {
   return inviteCommand(previous ? 'dependent.renewLink' : 'dependent.shareLink', member.displayName, context, 'dependent.linkPending');
 };
 
-interface Units {
-  readonly bodyWeight: 'kg' | 'lb';
-  readonly bodyMeasures: 'cm' | 'in';
-  readonly trainingLoad: 'kg' | 'lb';
-  readonly food: 'metric' | 'us';
-}
-
-const INTERNATIONAL: Units = { bodyWeight: 'kg', bodyMeasures: 'cm', trainingLoad: 'kg', food: 'metric' };
-const IMPERIAL: Units = { bodyWeight: 'lb', bodyMeasures: 'in', trainingLoad: 'lb', food: 'us' };
-
-const UNIT_LABELS: Readonly<Record<keyof Units, TextKey>> = {
+const UNIT_LABELS: Readonly<Record<keyof UnitChoice, TextKey>> = {
   bodyWeight: 'preferences.unitsBodyWeight',
   bodyMeasures: 'preferences.unitsBodyMeasures',
   trainingLoad: 'preferences.unitsTrainingLoad',
   food: 'preferences.unitsFood',
 };
-const UNIT_NAMES = Object.keys(UNIT_LABELS) as ReadonlyArray<keyof Units>;
+const UNIT_NAMES = Object.keys(UNIT_LABELS) as ReadonlyArray<keyof UnitChoice>;
 const FOOD_UNITS: Readonly<Record<string, string>> = { metric: 'g, ml', us: 'oz, fl oz' };
 
 const LANGUAGES: Readonly<Record<string, TextKey>> = { 'en-US': 'preferences.languageEnglish', 'pt-BR': 'preferences.languagePortuguese', system: 'preferences.languageSystem' };
 
-const isSame = (one: Units, other: Units): boolean => UNIT_NAMES.every((name) => one[name] === other[name]);
+const isSame = (one: UnitChoice, other: UnitChoice): boolean => UNIT_NAMES.every((name) => one[name] === other[name]);
 
 /** Every unit at once has the name of its system on the screen; otherwise, each one that was asked for. */
-const unitsLabel = (asked: Partial<Units>, after: Units, locale: Locale): string => {
+const unitsLabel = (asked: Partial<UnitChoice>, after: UnitChoice, locale: Locale): string => {
   const isWhole = UNIT_NAMES.every((name) => asked[name]);
   const system = isSame(after, INTERNATIONAL) ? 'preferences.unitsInternational' : isSame(after, IMPERIAL) ? 'preferences.unitsImperial' : undefined;
   if (isWhole && system) return `${textOf('preferences.units', locale)}: ${textOf(system, locale)}`;
@@ -85,13 +76,13 @@ const unitsLabel = (asked: Partial<Units>, after: Units, locale: Locale): string
  * By request, the units asked for so far. The command takes the four at once and the calls of a round run together:
  * without the ones of the other calls, the last to arrive would undo them.
  */
-const askedSoFar = new WeakMap<ToolContext, Partial<Units>>();
+const askedSoFar = new WeakMap<ToolContext, Partial<UnitChoice>>();
 
 /** Always of the person of the chat: a preference is of the account (RN-IDF-MEMBRO-018). */
 const updatePreferences: DescribeDirect = async (args, context, read) => {
   const { locale, caller } = context;
   const language = args.language as string | undefined;
-  const asked = Object.fromEntries(UNIT_NAMES.flatMap((name) => (args[name] ? [[name, args[name]]] : []))) as Partial<Units>;
+  const asked = Object.fromEntries(UNIT_NAMES.flatMap((name) => (args[name] ? [[name, args[name]]] : []))) as Partial<UnitChoice>;
   const changesUnits = Object.keys(asked).length > 0;
   if (!language && !changesUnits) return invalid('Say the language, or at least one unit.');
   // The app would send the language of the Settings back (ADR-0082 §4).
@@ -99,8 +90,8 @@ const updatePreferences: DescribeDirect = async (args, context, read) => {
   askedSoFar.set(context, { ...askedSoFar.get(context), ...asked });
   const updatedAt = new Date().toISOString();
   // One field for the four units (ADR-0082 §1): the ones nobody asked for stay as the person has them.
-  const current = changesUnits ? (await read<{ units?: { value: Units | null } }>('family', 'GetMyPreferences')).units?.value : undefined;
-  const units: Units = { ...(current ?? (locale === 'en-US' ? IMPERIAL : INTERNATIONAL)), ...askedSoFar.get(context) };
+  const current = changesUnits ? (await read<{ units?: { value: UnitChoice | null } }>('family', 'GetMyPreferences')).units?.value : undefined;
+  const units: UnitChoice = { ...unitsOf(current ?? undefined, locale), ...askedSoFar.get(context) };
   const value = joined(
     language && `${textOf('preferences.language', locale)}: ${textOf(LANGUAGES[language] ?? 'preferences.languageSystem', locale)}`,
     changesUnits ? unitsLabel(asked, units, locale) : undefined,

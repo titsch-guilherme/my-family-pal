@@ -6,6 +6,10 @@ import { ConcurrentUpdateError, type Commit, type MemberDirectory, type TaskRepo
 import { toCloudEvent, toOutboxItem } from '../outbox/cloud-event.ts';
 import { idempotencyItem } from './dynamo-idempotency-store.ts';
 
+/** The document is still the one the command read. */
+const asRead = (version: number | undefined) =>
+  version === undefined ? { ConditionExpression: 'attribute_not_exists(PK)' } : { ConditionExpression: 'version = :v', ExpressionAttributeValues: { ':v': version } };
+
 const isTransactionCanceled = (error: unknown): error is { CancellationReasons?: Array<{ Code?: string }> } =>
   error instanceof Error && error.name === 'TransactionCanceledException';
 
@@ -30,11 +34,10 @@ export class DynamoTaskRepository extends DynamoTaskReader implements TaskReposi
       Put: {
         TableName,
         Item: itemOf(doc, mainSk(doc.kind, doc.id)),
-        ...(before
-          ? { ConditionExpression: 'version = :v', ExpressionAttributeValues: { ':v': before.version } }
-          : { ConditionExpression: 'attribute_not_exists(PK)' }),
+        ...asRead(before?.version),
       },
     }));
+    const checks = change.unchanged.map(({ kind, id, version }) => ({ ConditionCheck: { TableName, Key: { PK, SK: mainSk(kind, id) }, ...asRead(version) } }));
     const copies = change.puts.flatMap(({ doc, before }) => {
       const sks = copySks(doc);
       return [
@@ -52,7 +55,7 @@ export class DynamoTaskRepository extends DynamoTaskReader implements TaskReposi
       },
     };
     try {
-      await this.client.send(new TransactWriteCommand({ TransactItems: [request, ...mains, ...copies, ...events] }));
+      await this.client.send(new TransactWriteCommand({ TransactItems: [request, ...mains, ...checks, ...copies, ...events] }));
     } catch (error) {
       if (isTransactionCanceled(error)) {
         const [first, ...rest] = error.CancellationReasons ?? [];

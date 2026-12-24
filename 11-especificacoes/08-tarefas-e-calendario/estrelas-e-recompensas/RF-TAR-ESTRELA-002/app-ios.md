@@ -7,7 +7,7 @@ rf: RF-TAR-ESTRELA-002
 componente: app-ios
 deriva_de: [01-requisitos-funcionais/08-tarefas-e-calendario/capacidades/estrelas-e-recompensas/historias-de-usuario, 10-revisoes-de-requisitos/08-tarefas-e-calendario]
 afeta: [app-ios]
-base: f9270d2c1930d036
+base: 65e6ef9ab1af4b3b
 atualizado: 2026-12-24
 ---
 
@@ -285,7 +285,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | RN | `RN-TAR-ESTRELA-004` | `95de167a5d8032af` |
 | RN | `RN-TAR-ESTRELA-005` | `a09b679c9f39c20c` |
 | Contrato | `codigo/contratos/planner/commands/CompleteTaskOccurrence.v1.json` | `f9902715ccd367d0` |
-| Contrato | `codigo/contratos/planner/commands/ReopenTaskOccurrence.v1.json` | `ebcad12e4181b5df` |
+| Contrato | `codigo/contratos/planner/commands/ReopenTaskOccurrence.v1.json` | `0f73be24b99c9645` |
 | Contrato | `codigo/contratos/planner/events/StarsChanged.v1.json` | `fc2accd63338b6b7` |
 | Tela | `tarefas-e-calendario/Estrelas` | `859a521bc4944eba` |
 | Componente | `ActionDock` | `d67f7589857e9fd0` |
@@ -315,3 +315,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 |---|---|---|
 | 2026-12-24 | criada | gerada a partir do RF aprovado |
 | 2026-12-24 | base alterada | Contrato `codigo/contratos/planner/commands/CompleteTaskOccurrence.v1.json` (fc52644c→f9902715) |
+| 2026-12-24 | base alterada | Contrato `codigo/contratos/planner/commands/ReopenTaskOccurrence.v1.json` (ebcad12e→0f73be24) |
