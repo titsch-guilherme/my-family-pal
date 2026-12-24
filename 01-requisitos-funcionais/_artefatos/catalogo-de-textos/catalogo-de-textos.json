@@ -5439,6 +5439,7 @@
         "android:menu",
         "ios:menu",
         "web:menu",
+        "ios:home",
         "web:home"
       ]
     },
@@ -5455,6 +5456,7 @@
         "android:menu",
         "ios:menu",
         "web:menu",
+        "ios:home",
         "web:home"
       ]
     },
@@ -5471,6 +5473,7 @@
         "android:menu",
         "ios:menu",
         "web:menu",
+        "ios:home",
         "web:home"
       ]
     },
@@ -14476,6 +14479,7 @@
         "android:menu",
         "ios:menu",
         "web:menu",
+        "ios:home",
         "web:home"
       ],
       "nota": "Guia de primeiro uso do cardápio (RF-ALI-CARDAPIO-013, RN-ALI-CARDAPIO-014; protótipo Cardapio, estado guia)."

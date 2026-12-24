@@ -97,7 +97,8 @@ public struct MfpWidget<Content: View, Foot: View>: View {
 
     private var block: some View {
         VStack(alignment: .leading, spacing: 0) {
-            VStack(alignment: .leading, spacing: MfpSpace.s2) { content }
+            // A title of two lines keeps both when the square leaves little room.
+            VStack(alignment: .leading, spacing: MfpSpace.s2) { content }.fixedSize(horizontal: false, vertical: true)
             if Foot.self != EmptyView.self {
                 Spacer(minLength: MfpSpace.s2)
                 foot

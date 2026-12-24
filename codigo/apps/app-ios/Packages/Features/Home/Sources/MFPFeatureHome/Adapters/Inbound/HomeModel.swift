@@ -11,20 +11,6 @@ public struct HomeLaunched: Equatable, Sendable {
     }
 }
 
-/// One card's data: loading for the first time, failed (with "Tentar de novo" in its place) or loaded.
-public enum Load<Value> {
-    case loading, failed, ready(Value)
-    var value: Value? { if case .ready(let v) = self { v } else { nil } }
-    var isReady: Bool { value != nil }
-    func map<R>(_ f: (Value) -> R) -> Load<R> {
-        switch self {
-        case .loading: .loading
-        case .failed: .failed
-        case .ready(let v): .ready(f(v))
-        }
-    }
-}
-
 /// Home (07-inicio): reads each card from its owning module (RN-INI-RESUMO-009) and keeps each card's failure in its own
 /// place (RF-INI-RESUMO-007). The member's choices (dismissed notices and first steps) are their preferences (ADR-0070).
 @Observable @MainActor

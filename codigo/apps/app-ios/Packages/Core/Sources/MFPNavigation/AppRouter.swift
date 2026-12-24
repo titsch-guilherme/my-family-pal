@@ -72,6 +72,8 @@ public final class AppRouter: Navigator {
 
     /// Treinos fora da tela raiz (biblioteca, execução, resumo): a barra some, como nas telas empilhadas.
     public var workoutsDeep = false
+    /// The workout in progress asked for from the Home; Treinos opens it and clears it.
+    public var workoutToResume: WorkoutToResume?
     /// Objetivos ou Medidas fora da tela raiz (progresso, formulário, avaliação).
     public var goalsDeep = false
     /// Diário, Alimentos, Receitas ou Cardápio fora da tela raiz (adicionar alimento, detalhe, meta, restrições, receita).
@@ -134,11 +136,12 @@ public final class AppRouter: Navigator {
             sections[.nutrition] = route
             // A seção pedida de novo, com uma tela de entrada aberta, volta à raiz dela.
             if nutritionEntry != nil { nutritionEntry = nil; nutritionEntries += 1 }
-        case .diaryLogRecipe, .foodCreate, .recipeCreate, .recipesOfGroup, .memberTargets:
+        case .diaryLogRecipe, .foodCreate, .recipeCreate, .recipesOfGroup, .memberTargets, .memberDiary, .menuToday:
             selectedTab = .nutrition
             sections[.nutrition] = switch route {
             case .foodCreate: .foods
             case .recipeCreate, .recipesOfGroup: .recipes
+            case .menuToday: .menu
             default: .diary
             }
             nutritionEntry = route
@@ -146,6 +149,10 @@ public final class AppRouter: Navigator {
         case .workouts, .goals, .measurements:
             selectedTab = .health
             sections[.health] = route
+        case .workoutInProgress(let workoutId):
+            selectedTab = .health
+            sections[.health] = .workouts
+            workoutToResume = WorkoutToResume(workoutId: workoutId)
         case .assistant: selectedTab = .assistant
         case .family:
             selectedTab = .family
@@ -172,4 +179,10 @@ public final class AppRouter: Navigator {
         DestinationBadges.shared.clearAll()
         go(to: .intro)
     }
+}
+
+/// `workoutId` is `nil` when the workout in progress is not known by the Home: Treinos finds the open one.
+public struct WorkoutToResume: Equatable, Sendable {
+    public let workoutId: String?
+    public init(workoutId: String?) { self.workoutId = workoutId }
 }

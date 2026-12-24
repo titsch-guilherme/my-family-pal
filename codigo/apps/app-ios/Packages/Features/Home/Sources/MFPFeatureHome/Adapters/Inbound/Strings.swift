@@ -35,6 +35,9 @@ enum T {
     static var nutritionAfternoonSnack: String { pick("Lanche da tarde", "Afternoon snack") }
     static var nutritionDinner: String { pick("Jantar", "Dinner") }
     static var nutritionLateSnack: String { pick("Lanche da noite", "Late-night snack") }
+    static var nutritionCarbs: String { pick("Carboidrato", "Carbs") }
+    static var nutritionProtein: String { pick("Proteína", "Protein") }
+    static var nutritionFat: String { pick("Gordura", "Fat") }
     static var nutritionToday: String { pick("Hoje", "Today") }
     static var nutritionTomorrow: String { pick("Amanhã", "Tomorrow") }
     static var navDiary: String { pick("Diário", "Diary") }
@@ -180,5 +183,6 @@ enum T {
     static var homeGuideActionTalk: String { pick("Conversar", "Chat") }
     static func menuRangeSameMonth(_ start: String, _ end: String, _ month: String) -> String { pick("\(start) a \(end) de \(month)", "\(month) \(start) to \(end)") }
     static func menuRangeTwoMonths(_ start: String, _ startMonth: String, _ end: String, _ endMonth: String) -> String { pick("\(start) de \(startMonth) a \(end) de \(endMonth)", "\(startMonth) \(start) to \(endMonth) \(end)") }
+    static var menuGuideDoneStep: String { pick("Feito. ", "Done. ") }
     static func workoutsNextWorkout(_ when: String) -> String { pick("Próximo treino · \(when)", "Next workout · \(when)") }
 }
