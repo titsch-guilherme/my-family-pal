@@ -3,7 +3,7 @@ id: TELAS-IDF
 status: proposto
 deriva_de: [01-requisitos-funcionais/01-identidade-e-familia, 00-visao/glossario, 05-design/design-system, 05-design/design-system/componentes, 05-design/design-system/adaptatividade.md, 05-design/fluxos, 98-prompt/2026-12-07-001-initial-review.md (terceira iteração, item 8)]
 afeta: [app-android, app-ios, web-app, landing-page]
-atualizado: 2026-12-14
+atualizado: 2026-12-24
 ---
 
 # Telas de identidade e família (antigo protótipo 1)
@@ -52,6 +52,7 @@ Cada tela fica na pasta da sua etapa (`1-rascunho`, `2-em-revisao` ou `3-aprovad
 | 18 | [EsqueciSenha](3-aprovado/identidade-e-familia/EsqueciSenha/README.md) | **Nova (2026-12-14).** Pedir o código de nova senha | `preenchido`, `enviando`, `emailInvalido`, `limite`, `erroRede` | RF-IDF-SENHA-004 |
 | 19 | [TrocarSenha](3-aprovado/identidade-e-familia/TrocarSenha/README.md) | **Nova (2026-12-14).** Trocar a senha, aberta pelo perfil | `preenchido`, `salvando`, `atualErrada`, `senhaCurta`, `senhaComum`, `limite`, `trocada` | RF-IDF-SENHA-005, -007 |
 | 20 | [Preferencias](3-aprovado/identidade-e-familia/Preferencias/README.md) | **Nova (r27, em revisão).** Preferências da conta: Idioma, Unidades e Personalizar navegação, para o adulto (pelo próprio perfil) e para o dependente com conta vinculada (pela aba Família) | `adulto`, `iphone`, `dependente`, `idioma`, `unidades`, `unidadesGranular` | RF-IDF-MEMBRO-011, -012; RF-APP-NAV-010; IDF-P-25, IDF-P-28 |
+| 21 | [ContaBloqueada](2-em-revisao/identidade-e-familia/ContaBloqueada/README.md) | **Nova (2026-12-24, em revisão).** "Sua conta está bloqueada": conta ou família bloqueada pelo backoffice, com o contato do suporte. Substitui o estado `bloqueada` da tela 1 | `padrao`, `copiado` | RF-IDF-AUTH-012; BKO-P-23 |
 
 Não desenhadas (de propósito): a **splash** (padrão do sistema, RF-IDF-AUTH-001), a **tela de escolha de conta do Google** (do sistema/Cognito) e a **folha de compartilhamento real** (do sistema; a tela 5 é só um marcador).
 
@@ -113,6 +114,7 @@ Em `medium`/`expanded` a tela 3 vira a 9: a lista fica à esquerda e o perfil (6
 | RF-IDF-AUTH-008 Sair da conta | 7 `confirmarSairConta`; 2 `sairConta` |
 | RF-IDF-AUTH-010 Excluir conta | 7 `confirmarExcluirConta`, `confirmarExcluirContaUnico` |
 | RF-IDF-AUTH-011 Aceitar termos | 12 `primeiroAcesso`, `novaVersao`, `recusou` |
+| RF-IDF-AUTH-012 Conta bloqueada | 21 `padrao`, `copiado` |
 | RF-IDF-MEMBRO-005 Uso pelo dependente com conta | 13 `inicio`, `familia`, `editarMeta`, `semPermissao` |
 | PQ-030 Excluir conta (e dados do usuário na família) | 7 `proprio*` (botão "Excluir conta"), `confirmarExcluirConta` (confirmação reforçada) |
 | PQ-051 Aviso ao marcar "É dependente" | 4 `dependente`, `erroMenor` (Banner `--warning` com link para a Política de privacidade; texto a confirmar) |

@@ -24,6 +24,15 @@
     <string name="start_loading">Opening your account</string>
     <string name="start_error">Couldn\'t open your account</string>
 
+    <string name="blocked_title">Your account is blocked</string>
+    <string name="blocked_body">You can\'t use My Family Pal with this account right now. Your data is still saved.</string>
+    <string name="blocked_help">To find out why or ask us to unblock it, write to support. You can also ask for a copy of your data or to delete your account.</string>
+    <string name="blocked_email">support@my-family-pal.com</string>
+    <string name="blocked_write">Write to support</string>
+    <string name="blocked_copy">Copy e-mail address</string>
+    <string name="blocked_copied">Address copied</string>
+    <string name="blocked_back">Back to sign in</string>
+
     <string name="terms_hello">Hi, %1$s</string>
     <string name="terms_title">Before you start</string>
     <string name="terms_lead">To create your account, read and accept the Terms of Use and the Privacy Policy.</string>

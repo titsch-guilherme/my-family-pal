@@ -3,7 +3,7 @@ id: MOD-IDF
 status: aprovado
 deriva_de: [00-visao/proposta-de-valor, 00-visao/personas-e-jornadas, 00-visao/roadmap, 98-prompt/2026-12-07-001-initial-review.md, 05-design/telas/identidade-e-familia.md]
 afeta: [app-android, app-ios, web-app, landing-page, api-agente, servico-identidade-familia]
-atualizado: 2026-12-18
+atualizado: 2026-12-24
 ---
 
 # 01-identidade-e-familia
@@ -47,7 +47,7 @@ Tecnologia (Amazon Cognito com Google como provedor federado, App Links/Universa
 
 | Capacidade | Resumo | Requisitos |
 |---|---|---|
-| [autenticacao-google](capacidades/autenticacao-google/README.md) | Splash, introdução, login com Google, sessão, sair da conta, excluir conta, termos de uso | `RF-IDF-AUTH-001` a `RF-IDF-AUTH-011` (010 e 011 propostos); backlog `BL-IDF-AUTH-03` e `-04` (01 e 02 viraram `RF-IDF-SENHA-*`) |
+| [autenticacao-google](capacidades/autenticacao-google/README.md) | Splash, introdução, login com Google, sessão, sair da conta, excluir conta, termos de uso, conta bloqueada | `RF-IDF-AUTH-001` a `RF-IDF-AUTH-012` (012 proposto em 2026-12-24); backlog `BL-IDF-AUTH-03` e `-04` (01 e 02 viraram `RF-IDF-SENHA-*`) |
 | [convites](capacidades/convites/README.md) | Criar e compartilhar convite, link, aceite e seus estados, convite de vínculo de dependente | `RF-IDF-CONVITE-001` a `RF-IDF-CONVITE-015` |
 | [gestao-de-familia](capacidades/gestao-de-familia/README.md) | Primeira família, tela Família, nome, papéis, remoção, saída | `RF-IDF-FAMILIA-001` a `RF-IDF-FAMILIA-008` |
 | [cadastro-de-membros](capacidades/cadastro-de-membros/README.md) | Modelo do membro, dependente, vínculo de conta, perfil, matriz de permissões | `RF-IDF-MEMBRO-001` a `RF-IDF-MEMBRO-010` |
@@ -120,3 +120,5 @@ Os itens 1 a 6 vêm dos "pontos em aberto" do protótipo `05-design/telas/identi
 | IDF-P-30 | O padrão de unidade segue o idioma: Imperial em en-US e Internacional em pt-BR? (PQ-206) | (decidido em 2026-12-18, IDF-P-30) Sim, até a pessoa escolher. Quem troca o idioma sem ter escolhido unidades passa a ver o padrão do novo idioma | `RN-IDF-MEMBRO-018` |
 | IDF-P-31 | No perfil de outro adulto, "Remover da família" também vai para a zona de perigo? (PQ-400) | (decidido em 2026-12-18, IDF-P-31) Sim: a mesma seção, no fim da tela, só para o administrador. "Remover papel de administrador" e "Sair da conta" ficam fora, porque não apagam nada | `RF-IDF-MEMBRO-008`, `RN-IDF-MEMBRO-014` |
 | IDF-P-32 | A regra "o que o app faz, o assistente também faz" (IDF-P-29) tem exceções? (PQ-401) | (decidido em 2026-12-18, IDF-P-32) Sim, as três que já são só da tela por segurança: "Excluir conta" (pede reautenticação e não se desfaz; PQ-030, PQ-041, `RF-IDF-AUTH-010`), "Trocar senha" (`RF-IDF-SENHA-007`) e "Sair da conta". Nelas o assistente explica o caminho e oferece o atalho. As outras ações do módulo, inclusive as da zona de perigo que já são ferramentas (`remove_member`, `leave_family`), continuam com a confirmação reforçada | `UA-IDF-MEMBRO`, `UA-IDF-FAMILIA`, `RF-IDF-AUTH-010` |
+| IDF-P-33 | A tela "Sua conta está bloqueada" mostra o motivo do bloqueio, ou se ele é da família? (PQ-1660) | Não: a tela é a mesma nos dois casos e manda falar com o suporte. O motivo que o operador escreve é interno, e o serviço nem o envia ao app | `RF-IDF-AUTH-012`, `RN-IDF-AUTH-014` |
+| IDF-P-34 | O que acontece com o que está guardado no aparelho quando a conta é bloqueada? (PQ-1661) | Apagar, como em "Sair da conta". O que ainda não tinha sido enviado, como um treino feito sem conexão, se perde. A alternativa é esconder e guardar até o desbloqueio, o que mantém dados de saúde da família num aparelho sem acesso | `RF-IDF-AUTH-012`, `RN-IDF-AUTH-015` |
