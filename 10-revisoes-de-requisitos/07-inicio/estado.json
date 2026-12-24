@@ -1,6 +1,5 @@
 {
   "modulo": "07-inicio",
-  "atualizado": "2026-12-24T03:22:38",
   "itens": {
     "MOD:07-inicio": {
       "tipo": "MOD",
@@ -1007,6 +1006,20 @@
           "revisor": "Guilherme",
           "decisao": "aprovado",
           "classe": "mecanica",
+          "regra": "DEC-1373: textos aprovados na r01 entram no catálogo",
+          "divergencias": [
+            "DIV-1370"
+          ],
+          "hash": "571b84b82510454b",
+          "hash_anterior": "0e24e2cc2e0842cf",
+          "feedback": "correção mecânica (DEC-1373: textos aprovados na r01 entram no catálogo); DIV-1370"
+        },
+        {
+          "rodada": "2026-12-22-r11",
+          "data": "2026-12-24",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
           "regra": "DEC-003: o texto segue o requisito e a tela aprovados",
           "divergencias": [
             "DIV-1185"
@@ -1021,7 +1034,7 @@
       "data": "2026-12-23",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "2deebfadbc3b0c3a"
+      "hash": "571b84b82510454b"
     },
     "CT:RF-INI-ATALHO-001": {
       "tipo": "CT",

@@ -1,0 +1,984 @@
+{
+  "modulo": "09-onboarding",
+  "itens": {
+    "MOD:09-onboarding": {
+      "tipo": "MOD",
+      "id": "MOD-ONB",
+      "titulo": "09-onboarding",
+      "historico": [
+        {
+          "rodada": "2026-12-24-r01",
+          "data": "2026-12-24",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "562aad3483cc27c6"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-24-r01",
+      "data": "2026-12-24",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "562aad3483cc27c6"
+    },
+    "PQ:ONB-P-01": {
+      "tipo": "PQ",
+      "id": "ONB-P-01",
+      "titulo": "Em que momento a apresentação aparece: antes de entrar na conta ou depois?",
+      "historico": [
+        {
+          "rodada": "2026-12-24-r01",
+          "data": "2026-12-24",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "8280c30d1f30764b"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-24-r01",
+      "data": "2026-12-24",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "8280c30d1f30764b"
+    },
+    "PQ:ONB-P-02": {
+      "tipo": "PQ",
+      "id": "ONB-P-02",
+      "titulo": "Quem toca em \"Pular\" viu a apresentação?",
+      "historico": [
+        {
+          "rodada": "2026-12-24-r01",
+          "data": "2026-12-24",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "7e5c874827d832da"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-24-r01",
+      "data": "2026-12-24",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "7e5c874827d832da"
+    },
+    "PQ:ONB-P-03": {
+      "tipo": "PQ",
+      "id": "ONB-P-03",
+      "titulo": "O registro é do aparelho ou da pessoa? Num tablet da família, quem entrar depois não vê",
+      "historico": [
+        {
+          "rodada": "2026-12-24-r01",
+          "data": "2026-12-24",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "90b29cd17749ff4b"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-24-r01",
+      "data": "2026-12-24",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "90b29cd17749ff4b"
+    },
+    "PQ:ONB-P-04": {
+      "tipo": "PQ",
+      "id": "ONB-P-04",
+      "titulo": "O que vê quem já usa o app no dia em que a apresentação for lançada?",
+      "historico": [
+        {
+          "rodada": "2026-12-24-r01",
+          "data": "2026-12-24",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "266888613cecf7b2"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-24-r01",
+      "data": "2026-12-24",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "266888613cecf7b2"
+    },
+    "PQ:ONB-P-05": {
+      "tipo": "PQ",
+      "id": "ONB-P-05",
+      "titulo": "O que conta como alteração de um módulo?",
+      "historico": [
+        {
+          "rodada": "2026-12-24-r01",
+          "data": "2026-12-24",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "8422430371ca7f8e"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-24-r01",
+      "data": "2026-12-24",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "8422430371ca7f8e"
+    },
+    "PQ:ONB-P-06": {
+      "tipo": "PQ",
+      "id": "ONB-P-06",
+      "titulo": "E quem ficou várias versões sem atualizar?",
+      "historico": [
+        {
+          "rodada": "2026-12-24-r01",
+          "data": "2026-12-24",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "2708527c616f7c1a"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-24-r01",
+      "data": "2026-12-24",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "2708527c616f7c1a"
+    },
+    "PQ:ONB-P-07": {
+      "tipo": "PQ",
+      "id": "ONB-P-07",
+      "titulo": "Módulo que ainda não foi liberado aparece?",
+      "historico": [
+        {
+          "rodada": "2026-12-24-r01",
+          "data": "2026-12-24",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "f2248d579c62b438"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-24-r01",
+      "data": "2026-12-24",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "f2248d579c62b438"
+    },
+    "PQ:ONB-P-08": {
+      "tipo": "PQ",
+      "id": "ONB-P-08",
+      "titulo": "Trocar de celular e restaurar o backup conta como instalação nova?",
+      "historico": [
+        {
+          "rodada": "2026-12-24-r01",
+          "data": "2026-12-24",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "25887c5d8d2700eb"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-24-r01",
+      "data": "2026-12-24",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "25887c5d8d2700eb"
+    },
+    "PQ:ONB-P-09": {
+      "tipo": "PQ",
+      "id": "ONB-P-09",
+      "titulo": "Dá para ver a apresentação de novo quando quiser?",
+      "historico": [
+        {
+          "rodada": "2026-12-24-r01",
+          "data": "2026-12-24",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "49dbed2b0541d2b6"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-24-r01",
+      "data": "2026-12-24",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "49dbed2b0541d2b6"
+    },
+    "RF:RF-ONB-MODULOS-001": {
+      "tipo": "RF",
+      "id": "RF-ONB-MODULOS-001",
+      "titulo": "Ver a apresentação na primeira abertura",
+      "historico": [
+        {
+          "rodada": "2026-12-24-r01",
+          "data": "2026-12-24",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "aab9ac270446fa41"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-24-r01",
+      "data": "2026-12-24",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "aab9ac270446fa41"
+    },
+    "RF:RF-ONB-MODULOS-002": {
+      "tipo": "RF",
+      "id": "RF-ONB-MODULOS-002",
+      "titulo": "Avançar e voltar entre as páginas",
+      "historico": [
+        {
+          "rodada": "2026-12-24-r01",
+          "data": "2026-12-24",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "e8553a24afe1505f"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-24-r01",
+      "data": "2026-12-24",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "e8553a24afe1505f"
+    },
+    "RF:RF-ONB-MODULOS-003": {
+      "tipo": "RF",
+      "id": "RF-ONB-MODULOS-003",
+      "titulo": "Pular a apresentação",
+      "historico": [
+        {
+          "rodada": "2026-12-24-r01",
+          "data": "2026-12-24",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "adca3d81c64db18c"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-24-r01",
+      "data": "2026-12-24",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "adca3d81c64db18c"
+    },
+    "RF:RF-ONB-MODULOS-004": {
+      "tipo": "RF",
+      "id": "RF-ONB-MODULOS-004",
+      "titulo": "Ver a animação de cada módulo",
+      "historico": [
+        {
+          "rodada": "2026-12-24-r01",
+          "data": "2026-12-24",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "127700dd2f5e7b81"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-24-r01",
+      "data": "2026-12-24",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "127700dd2f5e7b81"
+    },
+    "RF:RF-ONB-MODULOS-005": {
+      "tipo": "RF",
+      "id": "RF-ONB-MODULOS-005",
+      "titulo": "Usar em qualquer tela e com leitor de tela",
+      "historico": [
+        {
+          "rodada": "2026-12-24-r01",
+          "data": "2026-12-24",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "b7f5871c4be9b0e5"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-24-r01",
+      "data": "2026-12-24",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "b7f5871c4be9b0e5"
+    },
+    "RF:RF-ONB-MODULOS-006": {
+      "tipo": "RF",
+      "id": "RF-ONB-MODULOS-006",
+      "titulo": "Ver a apresentação de novo",
+      "historico": [
+        {
+          "rodada": "2026-12-24-r01",
+          "data": "2026-12-24",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "c45f63b631b3acd6"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-24-r01",
+      "data": "2026-12-24",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "c45f63b631b3acd6"
+    },
+    "RF:RF-ONB-MODULOS-007": {
+      "tipo": "RF",
+      "id": "RF-ONB-MODULOS-007",
+      "titulo": "Não interromper o que a pessoa foi fazer",
+      "historico": [
+        {
+          "rodada": "2026-12-24-r01",
+          "data": "2026-12-24",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "6725b16817a51f44"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-24-r01",
+      "data": "2026-12-24",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "6725b16817a51f44"
+    },
+    "CAP:apresentacao-dos-modulos": {
+      "tipo": "CAP",
+      "id": "CAP-ONB-MODULOS",
+      "titulo": "apresentacao-dos-modulos",
+      "historico": [
+        {
+          "rodada": "2026-12-24-r01",
+          "data": "2026-12-24",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "9cc8835237e8a99b"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-24-r01",
+      "data": "2026-12-24",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "9cc8835237e8a99b"
+    },
+    "RF:RF-ONB-NOVIDADE-001": {
+      "tipo": "RF",
+      "id": "RF-ONB-NOVIDADE-001",
+      "titulo": "Ver só o módulo que mudou",
+      "historico": [
+        {
+          "rodada": "2026-12-24-r01",
+          "data": "2026-12-24",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "590cc591cf229c2f"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-24-r01",
+      "data": "2026-12-24",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "590cc591cf229c2f"
+    },
+    "RF:RF-ONB-NOVIDADE-002": {
+      "tipo": "RF",
+      "id": "RF-ONB-NOVIDADE-002",
+      "titulo": "Conhecer um módulo novo",
+      "historico": [
+        {
+          "rodada": "2026-12-24-r01",
+          "data": "2026-12-24",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "39a54fc28363a26b"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-24-r01",
+      "data": "2026-12-24",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "39a54fc28363a26b"
+    },
+    "RF:RF-ONB-NOVIDADE-003": {
+      "tipo": "RF",
+      "id": "RF-ONB-NOVIDADE-003",
+      "titulo": "Juntar as novidades de quem ficou versões sem atualizar",
+      "historico": [
+        {
+          "rodada": "2026-12-24-r01",
+          "data": "2026-12-24",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "e730f0070944bf36"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-24-r01",
+      "data": "2026-12-24",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "e730f0070944bf36"
+    },
+    "CAP:novidades": {
+      "tipo": "CAP",
+      "id": "CAP-ONB-NOVIDADE",
+      "titulo": "novidades",
+      "historico": [
+        {
+          "rodada": "2026-12-24-r01",
+          "data": "2026-12-24",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "897e4495b6d066a9"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-24-r01",
+      "data": "2026-12-24",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "897e4495b6d066a9"
+    },
+    "RF:RF-ONB-REGISTRO-001": {
+      "tipo": "RF",
+      "id": "RF-ONB-REGISTRO-001",
+      "titulo": "Gravar no aparelho o que foi visto",
+      "historico": [
+        {
+          "rodada": "2026-12-24-r01",
+          "data": "2026-12-24",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "51d37c6176c2cbef"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-24-r01",
+      "data": "2026-12-24",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "51d37c6176c2cbef"
+    },
+    "RF:RF-ONB-REGISTRO-002": {
+      "tipo": "RF",
+      "id": "RF-ONB-REGISTRO-002",
+      "titulo": "Ver de novo ao reinstalar ou entrar por outro canal",
+      "historico": [
+        {
+          "rodada": "2026-12-24-r01",
+          "data": "2026-12-24",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "999588065d3bddf8"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-24-r01",
+      "data": "2026-12-24",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "999588065d3bddf8"
+    },
+    "RF:RF-ONB-REGISTRO-003": {
+      "tipo": "RF",
+      "id": "RF-ONB-REGISTRO-003",
+      "titulo": "Continuar de onde parou",
+      "historico": [
+        {
+          "rodada": "2026-12-24-r01",
+          "data": "2026-12-24",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "bc733dd1041a6ab3"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-24-r01",
+      "data": "2026-12-24",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "bc733dd1041a6ab3"
+    },
+    "CAP:registro-no-aparelho": {
+      "tipo": "CAP",
+      "id": "CAP-ONB-REGISTRO",
+      "titulo": "registro-no-aparelho",
+      "historico": [
+        {
+          "rodada": "2026-12-24-r01",
+          "data": "2026-12-24",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "8e11a177042706b0"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-24-r01",
+      "data": "2026-12-24",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "8e11a177042706b0"
+    },
+    "ART:apresentacoes": {
+      "tipo": "ART",
+      "id": "ART-APRESENTACOES",
+      "titulo": "Páginas da apresentação dos módulos",
+      "historico": [
+        {
+          "rodada": "2026-12-24-r01",
+          "data": "2026-12-24",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "3c2bf3412dfd2036"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-24-r01",
+      "data": "2026-12-24",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "3c2bf3412dfd2036"
+    },
+    "CT:RF-ONB-MODULOS-001": {
+      "tipo": "CT",
+      "id": "RF-ONB-MODULOS-001 · casos de teste",
+      "titulo": "Ver a apresentação na primeira abertura",
+      "historico": [
+        {
+          "rodada": "2026-12-24-r01",
+          "data": "2026-12-24",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "40d67f62a3e0f40a"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-24-r01",
+      "data": "2026-12-24",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "40d67f62a3e0f40a"
+    },
+    "CT:RF-ONB-MODULOS-002": {
+      "tipo": "CT",
+      "id": "RF-ONB-MODULOS-002 · casos de teste",
+      "titulo": "Avançar e voltar entre as páginas",
+      "historico": [
+        {
+          "rodada": "2026-12-24-r01",
+          "data": "2026-12-24",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "307be6fc690a100b"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-24-r01",
+      "data": "2026-12-24",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "307be6fc690a100b"
+    },
+    "CT:RF-ONB-MODULOS-003": {
+      "tipo": "CT",
+      "id": "RF-ONB-MODULOS-003 · casos de teste",
+      "titulo": "Pular a apresentação",
+      "historico": [
+        {
+          "rodada": "2026-12-24-r01",
+          "data": "2026-12-24",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "54fa34d17a4ebb74"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-24-r01",
+      "data": "2026-12-24",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "54fa34d17a4ebb74"
+    },
+    "CT:RF-ONB-MODULOS-004": {
+      "tipo": "CT",
+      "id": "RF-ONB-MODULOS-004 · casos de teste",
+      "titulo": "Ver a animação de cada módulo",
+      "historico": [
+        {
+          "rodada": "2026-12-24-r01",
+          "data": "2026-12-24",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "9f35c563e98846c3"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-24-r01",
+      "data": "2026-12-24",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "9f35c563e98846c3"
+    },
+    "CT:RF-ONB-MODULOS-005": {
+      "tipo": "CT",
+      "id": "RF-ONB-MODULOS-005 · casos de teste",
+      "titulo": "Usar em qualquer tela e com leitor de tela",
+      "historico": [
+        {
+          "rodada": "2026-12-24-r01",
+          "data": "2026-12-24",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "1b080a3cb33f6283"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-24-r01",
+      "data": "2026-12-24",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "1b080a3cb33f6283"
+    },
+    "CT:RF-ONB-MODULOS-006": {
+      "tipo": "CT",
+      "id": "RF-ONB-MODULOS-006 · casos de teste",
+      "titulo": "Ver a apresentação de novo",
+      "historico": [
+        {
+          "rodada": "2026-12-24-r01",
+          "data": "2026-12-24",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "eb5c262af1746c8b"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-24-r01",
+      "data": "2026-12-24",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "eb5c262af1746c8b"
+    },
+    "CT:RF-ONB-MODULOS-007": {
+      "tipo": "CT",
+      "id": "RF-ONB-MODULOS-007 · casos de teste",
+      "titulo": "Não interromper o que a pessoa foi fazer",
+      "historico": [
+        {
+          "rodada": "2026-12-24-r01",
+          "data": "2026-12-24",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "2b584ab8955418e8"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-24-r01",
+      "data": "2026-12-24",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "2b584ab8955418e8"
+    },
+    "CT:RF-ONB-NOVIDADE-001": {
+      "tipo": "CT",
+      "id": "RF-ONB-NOVIDADE-001 · casos de teste",
+      "titulo": "Ver só o módulo que mudou",
+      "historico": [
+        {
+          "rodada": "2026-12-24-r01",
+          "data": "2026-12-24",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "5b09b1786e09d3ac"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-24-r01",
+      "data": "2026-12-24",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "5b09b1786e09d3ac"
+    },
+    "CT:RF-ONB-NOVIDADE-002": {
+      "tipo": "CT",
+      "id": "RF-ONB-NOVIDADE-002 · casos de teste",
+      "titulo": "Conhecer um módulo novo",
+      "historico": [
+        {
+          "rodada": "2026-12-24-r01",
+          "data": "2026-12-24",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "09040b6abc0f5dc1"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-24-r01",
+      "data": "2026-12-24",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "09040b6abc0f5dc1"
+    },
+    "CT:RF-ONB-NOVIDADE-003": {
+      "tipo": "CT",
+      "id": "RF-ONB-NOVIDADE-003 · casos de teste",
+      "titulo": "Juntar as novidades de quem ficou versões sem atualizar",
+      "historico": [
+        {
+          "rodada": "2026-12-24-r01",
+          "data": "2026-12-24",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "2351923b75292986"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-24-r01",
+      "data": "2026-12-24",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "2351923b75292986"
+    },
+    "CT:RF-ONB-REGISTRO-001": {
+      "tipo": "CT",
+      "id": "RF-ONB-REGISTRO-001 · casos de teste",
+      "titulo": "Gravar no aparelho o que foi visto",
+      "historico": [
+        {
+          "rodada": "2026-12-24-r01",
+          "data": "2026-12-24",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "348dca5ce84baa4f"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-24-r01",
+      "data": "2026-12-24",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "348dca5ce84baa4f"
+    },
+    "CT:RF-ONB-REGISTRO-002": {
+      "tipo": "CT",
+      "id": "RF-ONB-REGISTRO-002 · casos de teste",
+      "titulo": "Ver de novo ao reinstalar ou entrar por outro canal",
+      "historico": [
+        {
+          "rodada": "2026-12-24-r01",
+          "data": "2026-12-24",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "f5ffc97903be4773"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-24-r01",
+      "data": "2026-12-24",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "f5ffc97903be4773"
+    },
+    "CT:RF-ONB-REGISTRO-003": {
+      "tipo": "CT",
+      "id": "RF-ONB-REGISTRO-003 · casos de teste",
+      "titulo": "Continuar de onde parou",
+      "historico": [
+        {
+          "rodada": "2026-12-24-r01",
+          "data": "2026-12-24",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "cce2d82cf833352c"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-24-r01",
+      "data": "2026-12-24",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "cce2d82cf833352c"
+    },
+    "TELA:onboarding/ApresentacaoModulos": {
+      "tipo": "TELA",
+      "id": "onboarding/ApresentacaoModulos",
+      "titulo": "Apresentação dos módulos",
+      "historico": [
+        {
+          "rodada": "2026-12-24-r01",
+          "data": "2026-12-24",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "9ed617d682a0c6f2"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-24-r01",
+      "data": "2026-12-24",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "9ed617d682a0c6f2",
+      "rfs_hash": {
+        "RF-ONB-MODULOS-001": "aab9ac270446fa41",
+        "RF-ONB-MODULOS-002": "e8553a24afe1505f",
+        "RF-ONB-MODULOS-003": "adca3d81c64db18c",
+        "RF-ONB-MODULOS-004": "127700dd2f5e7b81",
+        "RF-ONB-MODULOS-005": "b7f5871c4be9b0e5",
+        "RF-ONB-MODULOS-006": "c45f63b631b3acd6",
+        "RF-ONB-MODULOS-007": "6725b16817a51f44",
+        "RF-ONB-NOVIDADE-001": "590cc591cf229c2f",
+        "RF-ONB-NOVIDADE-002": "39a54fc28363a26b",
+        "RF-ONB-NOVIDADE-003": "e730f0070944bf36",
+        "RF-ONB-REGISTRO-001": "51d37c6176c2cbef",
+        "RF-ONB-REGISTRO-002": "999588065d3bddf8",
+        "RF-ONB-REGISTRO-003": "bc733dd1041a6ab3"
+      }
+    },
+    "FLUXO:onboarding/01-apresentacao-e-novidades": {
+      "tipo": "FLUXO",
+      "id": "onboarding/01-apresentacao-e-novidades",
+      "titulo": "Fluxo 01. Apresentação e novidades",
+      "historico": [
+        {
+          "rodada": "2026-12-24-r01",
+          "data": "2026-12-24",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "0c30644266ba7f03"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-24-r01",
+      "data": "2026-12-24",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "0c30644266ba7f03",
+      "rfs_hash": {}
+    },
+    "COMP:ModuleScene": {
+      "tipo": "COMP",
+      "id": "ModuleScene",
+      "titulo": "ModuleScene",
+      "historico": [
+        {
+          "rodada": "2026-12-24-r01",
+          "data": "2026-12-24",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "f871ffe24ff578ee"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-24-r01",
+      "data": "2026-12-24",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "f871ffe24ff578ee"
+    },
+    "ADR:ADR-0091": {
+      "tipo": "ADR",
+      "id": "ADR-0091",
+      "titulo": "Apresentação empacotada no app, cenas nativas e registro no aparelho",
+      "historico": [
+        {
+          "rodada": "2026-12-24-r01",
+          "data": "2026-12-24",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "6c1173518da91f56"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-24-r01",
+      "data": "2026-12-24",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "6c1173518da91f56"
+    }
+  },
+  "rodadas": [
+    {
+      "rodada": "2026-12-24-r01",
+      "gerada_em": "2026-12-24T04:04:10",
+      "itens": 52,
+      "registrada_em": "2026-12-24T04:12:54",
+      "revisor": "Guilherme",
+      "aprovados": 44,
+      "rejeitados": 0,
+      "pendentes": 0,
+      "propagado": {
+        "em": "2026-12-24T04:12:54",
+        "confirmado_por": "Guilherme, chat do projeto, 2026-12-24 04:12 UTC"
+      }
+    }
+  ],
+  "auditorias": [
+    {
+      "data": "2026-12-24",
+      "gerado_em": "2026-12-24T04:20:40",
+      "total_rf": 13,
+      "prontos": 13,
+      "percentual": 100.0,
+      "bloqueios": 0,
+      "arquivo": "2026-12-24-auditoria.html",
+      "aprovados": {
+        "MOD": 1,
+        "PQ": 9,
+        "RF": 13,
+        "CAP": 3,
+        "ART": 2,
+        "CT": 13,
+        "TELA": 1,
+        "FLUXO": 1,
+        "COMP": 5,
+        "ADR": 4
+      }
+    }
+  ]
+}
