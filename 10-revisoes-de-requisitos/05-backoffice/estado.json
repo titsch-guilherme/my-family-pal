@@ -5001,6 +5001,34 @@
           "feedback": "correção mecânica (DEC-054: o merge junta textos já aprovados, os do módulo 08 (DEC-1254) e os da main); DIV-1249"
         },
         {
+          "rodada": "2026-12-24-r50",
+          "data": "2026-12-24",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-810: os textos novos da r31 do 03 entram no catálogo nos PRs de código de cada capacidade",
+          "divergencias": [
+            "DIV-537"
+          ],
+          "hash": "b741de79a0f9e6c8",
+          "hash_anterior": "8c47db89eab8c56d",
+          "feedback": "correção mecânica (DEC-810: os textos novos da r31 do 03 entram no catálogo nos PRs de código de cada capacidade); DIV-537"
+        },
+        {
+          "rodada": "2026-12-24-r50",
+          "data": "2026-12-24",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: soma de conteúdos já aprovados",
+          "divergencias": [
+            "DIV-537"
+          ],
+          "hash": "b60a15f7363970b0",
+          "hash_anterior": "1b7579b2790f839c",
+          "feedback": "correção mecânica (DEC-054: soma de conteúdos já aprovados); DIV-537"
+        },
+        {
           "rodada": "2026-12-24-r16",
           "data": "2026-12-24",
           "revisor": "Guilherme",
@@ -5077,6 +5105,20 @@
           "hash": "d787800479fc1a1a",
           "hash_anterior": "1b7579b2790f839c",
           "feedback": "correção mecânica (DEC-054: correção mecânica sem mudança de conteúdo aprovado); DIV-1207"
+        },
+        {
+          "rodada": "2026-12-24-r50",
+          "data": "2026-12-24",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: correção mecânica sem mudança de conteúdo aprovado",
+          "divergencias": [
+            "DIV-1207"
+          ],
+          "hash": "19cb035a1e1b78ed",
+          "hash_anterior": "b60a15f7363970b0",
+          "feedback": "correção mecânica (DEC-054: correção mecânica sem mudança de conteúdo aprovado); DIV-1207"
         }
       ],
       "decisao": "aprovado",
@@ -5084,7 +5126,7 @@
       "data": "2026-12-24",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "d787800479fc1a1a"
+      "hash": "19cb035a1e1b78ed"
     },
     "CT:RF-BKO-MCPMEM-001": {
       "tipo": "CT",

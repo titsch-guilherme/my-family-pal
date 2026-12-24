@@ -59,6 +59,7 @@ const COMMANDS = new Set([
   'RenewInvite',
   'RevokeInvite',
   'SetDietaryRestrictions',
+  'SetExerciseVideo',
   'SetFavoriteItem',
   'SetFoodAllergens',
   'SetMemberMacroTargets',
