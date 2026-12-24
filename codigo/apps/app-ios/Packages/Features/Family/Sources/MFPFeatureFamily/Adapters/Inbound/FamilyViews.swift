@@ -88,10 +88,11 @@ struct FamilyListView: View {
                     addDock(data.viewer)
                 }
                 .refreshable { await model.userRefresh() }
-                .nameDialog(T.familyRenameTitle, isPresented: $renaming, initial: data.family.name, help: T.familyRenameHelp) { name in
-                    await model.rename(name)
-                }
             }
+        }
+        // Outside the states: the pencil answers before the members arrive, and the dialog stays when they do.
+        .nameDialog(T.familyRenameTitle, isPresented: $renaming, initial: model.header?.family.name ?? "", help: T.familyRenameHelp) { name in
+            await model.rename(name)
         }
         .background(MfpColor.bgApp)
         // Below the TopBar, as in the prototype.

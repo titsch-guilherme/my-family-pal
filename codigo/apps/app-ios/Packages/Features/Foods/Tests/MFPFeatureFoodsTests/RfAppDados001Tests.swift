@@ -55,6 +55,46 @@ import ViewInspector
         #expect(!names.contains("Pão italiano"))
     }
 
+    @Test("[RF-APP-DADOS-001] C01 Abrir com o que está guardado: a lista fica na tela enquanto o que mudou é lido de novo")
+    func reloadKeepsList() async throws {
+        let w = FoodsWorld()
+        let model = await w.list()
+        let before = try #require(model.current?.results.value)
+        await w.gateway.setSearchHangs(true)
+        w.changes.changed()
+        let load = Task { await model.load() }
+        while await !w.gateway.searchWaiting { await Task.yield() }
+        #expect(model.current?.results.value == before)
+        #expect(throws: (any Error).self) { try firstLoad(list(model)) }
+        // Left before the answer: the next time it appears, it reads again; a read that fails keeps the list too.
+        load.cancel()
+        await load.value
+        await w.gateway.setSearchHangs(false)
+        await w.gateway.fail(with: FoodsError(.network))
+        await model.load()
+        #expect(model.current?.results.value == before)
+        await w.gateway.fail(with: nil)
+        await w.gateway.update { $0.family.removeAll() }
+        w.changes.changed()
+        await model.load()
+        #expect(model.current?.results.value?.family.isEmpty == true)
+    }
+
+    @Test("[RF-APP-DADOS-001] C02 Primeira vez no aparelho: sair durante a primeira busca não deixa o esqueleto para sempre")
+    func leftWhileLoading() async {
+        let w = FoodsWorld()
+        await w.gateway.setSearchHangs(true)
+        let model = FoodsListModel(useCases: w.useCases, changes: w.changes)
+        let load = Task { await model.load() }
+        while await !w.gateway.searchWaiting { await Task.yield() }
+        load.cancel()
+        await load.value
+        #expect(model.current?.results == .loading)
+        await w.gateway.setSearchHangs(false)
+        await model.load()
+        #expect(model.current?.results.value?.items.isEmpty == false)
+    }
+
     @Test("[RF-APP-DADOS-001] C02 Primeira vez no aparelho: o Diário e o detalhe do alimento têm o esqueleto deles")
     func diaryAndDetail() throws {
         let w = FoodsWorld()

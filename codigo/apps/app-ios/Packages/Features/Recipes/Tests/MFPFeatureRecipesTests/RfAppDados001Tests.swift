@@ -48,6 +48,42 @@ import ViewInspector
         #expect(model.names == ["Omelete de legumes"])
     }
 
+    @Test("[RF-APP-DADOS-001] C01 Abrir com o que está guardado: a busca fica na tela enquanto o que mudou é lido de novo")
+    func reloadKeepsSearch() async throws {
+        let w = RecipesWorld()
+        let model = await w.list()
+        await model.type("omelete")
+        #expect(model.names == ["Omelete de legumes"])
+        await w.gateway.setTypedSearchHangs(true)
+        w.changes.changed()
+        let load = Task { await model.load() }
+        while await !w.gateway.searchWaiting { await Task.yield() }
+        #expect(model.names == ["Omelete de legumes"])
+        #expect(throws: (any Error).self) { try firstLoad(list(model)) }
+        load.cancel()
+        await load.value
+        await w.gateway.setTypedSearchHangs(false)
+        await w.gateway.edit { $0.failWith = RecipesError(.network) }
+        await model.load()
+        #expect(model.names == ["Omelete de legumes"], "a read that fails keeps the list")
+    }
+
+    @Test("[RF-APP-DADOS-001] C02 Primeira vez no aparelho: sair durante a primeira busca não deixa o esqueleto para sempre")
+    func leftWhileLoading() async {
+        let w = RecipesWorld()
+        await w.gateway.setTypedSearchHangs(true)
+        let model = RecipesListModel(useCases: w.useCases, changes: w.changes)
+        model.setText("omelete")
+        let load = Task { await model.load() }
+        while await !w.gateway.searchWaiting { await Task.yield() }
+        load.cancel()
+        await load.value
+        #expect(model.current?.results == .loading)
+        await w.gateway.setTypedSearchHangs(false)
+        await model.load()
+        #expect(model.names == ["Omelete de legumes"])
+    }
+
     @Test("[RF-APP-DADOS-001] C02 Primeira vez no aparelho: a receita tem o esqueleto dela")
     func detailSkeleton() throws {
         let w = RecipesWorld()

@@ -128,6 +128,8 @@ public final class RecipesListModel {
     var searchTask: Task<Void, Never>?
     var debounce: Duration = .milliseconds(300)
     private var seenVersion: Int
+    /// The search the results on screen answer: a reload of the same one keeps them meanwhile.
+    private var answered: String?
     public let useCases: RecipesUseCases
     public let changes: RecipesChanges
 
@@ -148,13 +150,19 @@ public final class RecipesListModel {
 
     var current: State? { state.value }
 
-    /// On appearing: the first load, or a refresh when something changed under another screen.
+    /// On appearing: the first load, or a refresh when something changed under another screen. Leaving the screen
+    /// cancels what is being read, and the next time it appears reads it again.
     public func load() async {
-        guard current != nil else { return await loadAll() }
-        guard changes.version != seenVersion else { return }
-        seenVersion = changes.version
+        guard let s = current else { return await loadAll() }
+        let version = changes.version
+        let changed = version != seenVersion
+        guard changed || s.results == .loading else { return }
         await refresh()
+        if Task.isCancelled { return }
+        seenVersion = version
+        guard changed else { return }
         try? await Task.sleep(for: .seconds(1))
+        if Task.isCancelled { return }
         await refresh()
     }
 
@@ -169,7 +177,7 @@ public final class RecipesListModel {
             if current?.searching == true { await search(debounced: false) }
             await loadExtras(ctx)
         } catch {
-            state = .failed(asRecipesError(error))
+            if !Task.isCancelled { state = .failed(asRecipesError(error)) }
         }
     }
 
@@ -215,12 +223,21 @@ public final class RecipesListModel {
             if Task.isCancelled { return }
         }
         guard let s = current else { return }
-        guard s.searching else { return update { $0.results = .ready($0.all) } }
-        update { $0.results = .loading }
+        guard s.searching else {
+            answered = nil
+            return update { $0.results = .ready($0.all) }
+        }
+        let text = RecipesUseCases.searchText(s.text)
+        // Data already shown is never covered (RN-APP-DADOS-007): the results stay while the same search is read again,
+        // even if that read fails.
+        let reload = !debounced && s.results.value != nil && answered == text
+        if !reload { update { $0.results = .loading } }
         let result: Load<[RecipeSummary]>
         do { result = .ready(try await useCases.search(s.context, text: s.text)) } catch { result = .failed(asRecipesError(error)) }
         if Task.isCancelled { return }
-        guard current?.text == s.text else { return }
+        guard let now = current, RecipesUseCases.searchText(now.text) == text else { return }
+        if reload, result.value == nil { return }
+        answered = text
         update { $0.results = result }
     }
 }

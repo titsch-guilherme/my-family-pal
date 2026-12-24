@@ -439,14 +439,18 @@ public final class FamilyListModel: FamilyActionModel {
     }
 
     public func rename(_ name: String) async -> Bool {
-        guard let id = state.value?.viewer.familyId else { return false }
+        // From the header: the pencil is there before the members (DadosEConexao · primeiraVez).
+        guard let id = header?.viewer.familyId else { return false }
         // RF-IDF-FAMILIA-003: the new name shows at once, even while the projection still holds the old one
         // (E2E journey 02 against dev, 2026-12-13).
         return await act({ try await useCases.renameFamily(id, name: name) }, optimistic: { [self] in
-            guard let now = state.value else { return }
             let change = FamilyFlash.Change.familyName(FamilyRules.normalizeName(name))
             flash.changed(change)
-            state = .ready(change.applied(to: now))
+            if let now = state.value {
+                state = .ready(change.applied(to: now))
+            } else if let known = opening {
+                opening = FamilyOpening(viewer: known.viewer, family: change.applied(to: known.family))
+            }
         }) != nil
     }
 }

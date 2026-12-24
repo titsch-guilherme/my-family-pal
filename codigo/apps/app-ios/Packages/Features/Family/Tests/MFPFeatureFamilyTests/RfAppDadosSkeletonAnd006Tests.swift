@@ -65,6 +65,19 @@ private struct NoNavigation: Navigator {
         _ = try screen.find(text: "Adicionar membro")
     }
 
+    @Test("[RF-APP-DADOS-001] C02 Primeira vez no aparelho: the family can be renamed while its members load")
+    func renameWithSkeleton() async throws {
+        let w = World()
+        await w.gateway.setMembersHang(true)
+        let model = FamilyListModel(useCases: w.useCases, flash: w.flash)
+        let load = Task { await model.refresh() }
+        defer { load.cancel(); model.settling?.cancel() }
+        while model.opening == nil { await Task.yield() }
+        #expect(await model.rename("Os Silva"))
+        #expect(model.state == .loading)
+        #expect(model.header?.family.name == "Os Silva")
+    }
+
     @Test("[RF-APP-DADOS-001] C01 Abrir com o que está guardado: without network the screen opens with the stored list, no skeleton")
     func opensStoredWithoutSkeleton() async throws {
         let w = World()

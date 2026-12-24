@@ -56,6 +56,12 @@ public actor FakeRecipesGateway: RecipesGateway {
     /// Changes the state (tests prepare a case with it).
     public func edit(_ change: @Sendable (inout FakeRecipesState) -> Void) { change(&state) }
 
+    /// The searches with a text never answer, until the task that asked is cancelled; the whole list still does.
+    private var typedSearchHangs = false
+    public func setTypedSearchHangs(_ value: Bool) { typedSearchHangs = value; searchWaiting = false }
+    /// A search is waiting for the answer that does not come.
+    public private(set) var searchWaiting = false
+
     private func check() throws { if let e = state.failWith { throw e } }
 
     private func fail(_ code: String) -> RecipesError {
@@ -76,6 +82,7 @@ public actor FakeRecipesGateway: RecipesGateway {
     public func context() async throws -> RecipesContext? { try check(); return state.context }
 
     public func searchRecipes(familyId: String, text: String?) async throws -> [RecipeSummary] {
+        if typedSearchHangs, text != nil { searchWaiting = true; try await Task.sleep(for: .seconds(3600)) }
         try check()
         let needle = normalize(text ?? "")
         return state.recipes.filter { needle.isEmpty || normalize($0.name).contains(needle) }
