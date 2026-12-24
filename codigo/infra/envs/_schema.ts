@@ -48,6 +48,8 @@ export interface EnvConfig {
     readonly cognitoPrefix: string;
     readonly callbacks: readonly string[];
     readonly logouts: readonly string[];
+    /** App clients of the MCP server (ADR-0062 §2), by the name of the client: only these may authorize, each with its callbacks. */
+    readonly mcpClients: Readonly<Record<string, readonly string[]>>;
     /** First platform administrator (personal data: from `MFP_BACKOFFICE_ADMIN_EMAIL_<ENV>`, never committed). Empty = none. */
     readonly firstAdminEmail: string;
   };
