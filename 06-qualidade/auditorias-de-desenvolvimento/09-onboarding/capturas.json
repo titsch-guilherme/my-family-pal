@@ -895,8 +895,8 @@
       "descricao": "Uma novidade em Alimentação, sem progresso, com \"Entendi\"",
       "roteiro": "apresentacao-novidade",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 29174)",
-      "sha": "befe515a5",
-      "capturado_em": "2026-12-24T13:40:23",
+      "sha": "cda53e647",
+      "capturado_em": "2026-12-24T13:45:28",
       "origem": "playwright"
     },
     {
@@ -937,8 +937,8 @@
       "descricao": "Uma novidade em Alimentação, sem progresso, com \"Entendi\"",
       "roteiro": "apresentacao-novidade",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 29174)",
-      "sha": "befe515a5",
-      "capturado_em": "2026-12-24T13:40:29",
+      "sha": "cda53e647",
+      "capturado_em": "2026-12-24T13:45:35",
       "origem": "playwright"
     },
     {
@@ -979,8 +979,8 @@
       "descricao": "Uma novidade em Alimentação, sem progresso, com \"Entendi\"",
       "roteiro": "apresentacao-novidade",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 29174)",
-      "sha": "befe515a5",
-      "capturado_em": "2026-12-24T13:40:33",
+      "sha": "cda53e647",
+      "capturado_em": "2026-12-24T13:45:39",
       "origem": "playwright"
     },
     {
@@ -1021,8 +1021,8 @@
       "descricao": "Uma novidade em Alimentação, sem progresso, com \"Entendi\"",
       "roteiro": "apresentacao-novidade",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 29174)",
-      "sha": "befe515a5",
-      "capturado_em": "2026-12-24T13:40:26",
+      "sha": "cda53e647",
+      "capturado_em": "2026-12-24T13:45:31",
       "origem": "playwright"
     },
     {
@@ -1175,8 +1175,8 @@
       "descricao": "Tarefas e calendário, só quando o módulo 08 estiver liberado",
       "roteiro": "apresentacao-tarefas",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 29174)",
-      "sha": "befe515a5",
-      "capturado_em": "2026-12-24T13:42:49",
+      "sha": "cda53e647",
+      "capturado_em": "2026-12-24T13:47:33",
       "origem": "playwright"
     },
     {
@@ -1223,8 +1223,8 @@
       "descricao": "Tarefas e calendário, só quando o módulo 08 estiver liberado",
       "roteiro": "apresentacao-tarefas",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 29174)",
-      "sha": "befe515a5",
-      "capturado_em": "2026-12-24T13:42:52",
+      "sha": "cda53e647",
+      "capturado_em": "2026-12-24T13:47:37",
       "origem": "playwright"
     },
     {

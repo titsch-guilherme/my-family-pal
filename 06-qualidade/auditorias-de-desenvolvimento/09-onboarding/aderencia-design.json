@@ -796,17 +796,17 @@
       "prototipo": "05-design/telas/3-aprovado/onboarding/ApresentacaoModulos/ApresentacaoModulos.dc.html",
       "prototipo_img": "proto-ApresentacaoModulos-novidade-compact-dark-web.png",
       "diff_img": "diff-web-apresentacao-novidade-compact-escuro.png",
-      "ssim": 0.9985,
+      "ssim": 0.9989,
       "layout": 1,
-      "cor": 0.9977,
+      "cor": 0.9982,
       "conteudo": 0.5698,
-      "aderencia": 0.9988,
+      "aderencia": 0.9991,
       "deslocamento": 0,
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "befe515a5",
-      "comparado_em": "2026-12-24T13:44:37"
+      "sha": "cda53e647",
+      "comparado_em": "2026-12-24T13:45:49"
     },
     {
       "arquivo": "web-apresentacao-novidade-compact.png",
@@ -819,17 +819,17 @@
       "prototipo": "05-design/telas/3-aprovado/onboarding/ApresentacaoModulos/ApresentacaoModulos.dc.html",
       "prototipo_img": "proto-ApresentacaoModulos-novidade-compact-light-web.png",
       "diff_img": "diff-web-apresentacao-novidade-compact.png",
-      "ssim": 0.9984,
+      "ssim": 0.9986,
       "layout": 1,
-      "cor": 0.9969,
+      "cor": 0.9968,
       "conteudo": 0.5256,
-      "aderencia": 0.9986,
+      "aderencia": 0.9987,
       "deslocamento": 0,
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "befe515a5",
-      "comparado_em": "2026-12-24T13:44:38"
+      "sha": "cda53e647",
+      "comparado_em": "2026-12-24T13:45:50"
     },
     {
       "arquivo": "web-apresentacao-novidade-expanded-escuro.png",
@@ -842,17 +842,17 @@
       "prototipo": "05-design/telas/3-aprovado/onboarding/ApresentacaoModulos/ApresentacaoModulos.dc.html",
       "prototipo_img": "proto-ApresentacaoModulos-novidade-expanded-dark-web.png",
       "diff_img": "diff-web-apresentacao-novidade-expanded-escuro.png",
-      "ssim": 0.9925,
+      "ssim": 0.9933,
       "layout": 1,
-      "cor": 0.9968,
-      "conteudo": 0.4015,
-      "aderencia": 0.9956,
+      "cor": 0.9964,
+      "conteudo": 0.4016,
+      "aderencia": 0.9959,
       "deslocamento": 0,
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "befe515a5",
-      "comparado_em": "2026-12-24T13:44:39"
+      "sha": "cda53e647",
+      "comparado_em": "2026-12-24T13:45:52"
     },
     {
       "arquivo": "web-apresentacao-novidade-expanded.png",
@@ -874,8 +874,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "befe515a5",
-      "comparado_em": "2026-12-24T13:44:41"
+      "sha": "cda53e647",
+      "comparado_em": "2026-12-24T13:45:53"
     },
     {
       "arquivo": "web-apresentacao-novidade-large-escuro.png",
@@ -888,17 +888,17 @@
       "prototipo": "05-design/telas/3-aprovado/onboarding/ApresentacaoModulos/ApresentacaoModulos.dc.html",
       "prototipo_img": "proto-ApresentacaoModulos-novidade-large-dark-web.png",
       "diff_img": "diff-web-apresentacao-novidade-large-escuro.png",
-      "ssim": 0.9901,
+      "ssim": 0.991,
       "layout": 1,
-      "cor": 0.9965,
-      "conteudo": 0.2828,
-      "aderencia": 0.9943,
+      "cor": 0.997,
+      "conteudo": 0.2827,
+      "aderencia": 0.9949,
       "deslocamento": 0,
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "befe515a5",
-      "comparado_em": "2026-12-24T13:44:42"
+      "sha": "cda53e647",
+      "comparado_em": "2026-12-24T13:45:54"
     },
     {
       "arquivo": "web-apresentacao-novidade-large.png",
@@ -911,17 +911,17 @@
       "prototipo": "05-design/telas/3-aprovado/onboarding/ApresentacaoModulos/ApresentacaoModulos.dc.html",
       "prototipo_img": "proto-ApresentacaoModulos-novidade-large-light-web.png",
       "diff_img": "diff-web-apresentacao-novidade-large.png",
-      "ssim": 0.9893,
+      "ssim": 0.9903,
       "layout": 1,
-      "cor": 0.9979,
-      "conteudo": 0.2585,
-      "aderencia": 0.9942,
+      "cor": 0.9984,
+      "conteudo": 0.2584,
+      "aderencia": 0.9948,
       "deslocamento": 0,
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "befe515a5",
-      "comparado_em": "2026-12-24T13:44:43"
+      "sha": "cda53e647",
+      "comparado_em": "2026-12-24T13:45:56"
     },
     {
       "arquivo": "web-apresentacao-novidade-medium-escuro.png",
@@ -943,8 +943,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "befe515a5",
-      "comparado_em": "2026-12-24T13:44:45"
+      "sha": "cda53e647",
+      "comparado_em": "2026-12-24T13:45:57"
     },
     {
       "arquivo": "web-apresentacao-novidade-medium.png",
@@ -957,17 +957,17 @@
       "prototipo": "05-design/telas/3-aprovado/onboarding/ApresentacaoModulos/ApresentacaoModulos.dc.html",
       "prototipo_img": "proto-ApresentacaoModulos-novidade-medium-light-web.png",
       "diff_img": "diff-web-apresentacao-novidade-medium.png",
-      "ssim": 0.6769,
-      "layout": 0.9667,
-      "cor": 0.8978,
-      "conteudo": 0.4519,
-      "aderencia": 0.808,
+      "ssim": 0.9961,
+      "layout": 1,
+      "cor": 0.9992,
+      "conteudo": 0.4337,
+      "aderencia": 0.9979,
       "deslocamento": 0,
       "regioes": [],
       "limiar": 0.95,
-      "status": "abaixo",
-      "sha": "befe515a5",
-      "comparado_em": "2026-12-24T13:44:46"
+      "status": "ok",
+      "sha": "cda53e647",
+      "comparado_em": "2026-12-24T13:45:58"
     },
     {
       "arquivo": "web-apresentacao-novidades-compact-escuro.png",
@@ -1118,17 +1118,17 @@
       "prototipo": "05-design/telas/3-aprovado/onboarding/ApresentacaoModulos/ApresentacaoModulos.dc.html",
       "prototipo_img": "proto-ApresentacaoModulos-tarefas-compact-dark-web.png",
       "diff_img": "diff-web-apresentacao-tarefas-compact-escuro.png",
-      "ssim": 0.9992,
+      "ssim": 0.9981,
       "layout": 1,
-      "cor": 0.9983,
-      "conteudo": 0.5966,
-      "aderencia": 0.9992,
+      "cor": 0.9981,
+      "conteudo": 0.5968,
+      "aderencia": 0.9987,
       "deslocamento": 0,
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "befe515a5",
-      "comparado_em": "2026-12-24T13:44:56"
+      "sha": "cda53e647",
+      "comparado_em": "2026-12-24T13:47:39"
     },
     {
       "arquivo": "web-apresentacao-tarefas-compact.png",
@@ -1141,17 +1141,17 @@
       "prototipo": "05-design/telas/3-aprovado/onboarding/ApresentacaoModulos/ApresentacaoModulos.dc.html",
       "prototipo_img": "proto-ApresentacaoModulos-tarefas-compact-light-web.png",
       "diff_img": "diff-web-apresentacao-tarefas-compact.png",
-      "ssim": 0.9994,
+      "ssim": 0.9974,
       "layout": 1,
       "cor": 0.9994,
       "conteudo": 0.5573,
-      "aderencia": 0.9996,
+      "aderencia": 0.9986,
       "deslocamento": 0,
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "befe515a5",
-      "comparado_em": "2026-12-24T13:44:57"
+      "sha": "cda53e647",
+      "comparado_em": "2026-12-24T13:47:41"
     },
     {
       "arquivo": "web-apresentacao-tarefas-large-escuro.png",
@@ -1164,17 +1164,17 @@
       "prototipo": "05-design/telas/3-aprovado/onboarding/ApresentacaoModulos/ApresentacaoModulos.dc.html",
       "prototipo_img": "proto-ApresentacaoModulos-tarefas-large-dark-web.png",
       "diff_img": "diff-web-apresentacao-tarefas-large-escuro.png",
-      "ssim": 0.6751,
-      "layout": 0.9664,
-      "cor": 0.8409,
-      "conteudo": 0.3038,
-      "aderencia": 0.7956,
+      "ssim": 0.996,
+      "layout": 1,
+      "cor": 0.9967,
+      "conteudo": 0.2793,
+      "aderencia": 0.9974,
       "deslocamento": 0,
       "regioes": [],
       "limiar": 0.95,
-      "status": "abaixo",
-      "sha": "befe515a5",
-      "comparado_em": "2026-12-24T13:44:58"
+      "status": "ok",
+      "sha": "cda53e647",
+      "comparado_em": "2026-12-24T13:47:42"
     },
     {
       "arquivo": "web-apresentacao-tarefas-large.png",
@@ -1196,8 +1196,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "befe515a5",
-      "comparado_em": "2026-12-24T13:45:00"
+      "sha": "cda53e647",
+      "comparado_em": "2026-12-24T13:47:44"
     }
   ]
 }
