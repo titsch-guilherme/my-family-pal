@@ -71,18 +71,39 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 
 | Critério | Componente | Nível | Teste | Onde roda | Execução | Resultado |
 |---|---|---|---|---|---|---|
-| C01 Texto colado | ali, agente, and, ios, web |  |  |  |  |  |
-| C02 Escolher a foto | ali, agente, and, ios, web |  |  |  |  |  |
-| C03 Foto de uma receita escrita | ali, agente, and, ios, web |  |  |  |  |  |
-| C04 Ingrediente ligado ao catálogo | ali, agente, and, ios, web |  |  |  |  |  |
-| C05 Ingrediente não encontrado | ali, agente, and, ios, web |  |  |  |  |  |
-| C06 Quantidade ilegível ou ausente | ali, agente, and, ios, web |  |  |  |  |  |
-| C07 Salvar | ali, agente, and, ios, web |  |  |  |  |  |
-| C08 Foto que não é receita | ali, agente, and, ios, web |  |  |  |  |  |
-| C09 Foto não é guardada | ali, agente, and, ios, web |  |  |  |  |  |
-| C10 Arquivo não aceito | ali, agente, and, ios, web |  |  |  |  |  |
-| C11 Link de site | ali, agente, and, ios, web |  |  |  |  |  |
-| C12 Dependente com conta | ali, agente, and, ios, web |  |  |  |  |  |
+| C01 Texto colado | agente | — | N/A — observado em uso por telemetria (ADR-0053) | — | — | — |
+| C01 Texto colado | ali, and, ios | — | N/A — observado em uso por telemetria (ADR-0053) | — | — | — |
+| C01 Texto colado | web | — | N/A — observado em uso por telemetria (ADR-0053) | — | — | — |
+| C02 Escolher a foto | agente | — | N/A — a tabela de casos prova este cenário nas telas | — | — | — |
+| C02 Escolher a foto | ali, and, ios, web |  |  |  |  |  |
+| C03 Foto de uma receita escrita | agente | — | N/A — observado em uso por telemetria (ADR-0053) | — | — | — |
+| C03 Foto de uma receita escrita | ali, and, ios | — | N/A — observado em uso por telemetria (ADR-0053) | — | — | — |
+| C03 Foto de uma receita escrita | web | — | N/A — observado em uso por telemetria (ADR-0053) | — | — | — |
+| C04 Ingrediente ligado ao catálogo | agente | — | N/A — observado em uso por telemetria (ADR-0053) | — | — | — |
+| C04 Ingrediente ligado ao catálogo | ali, and, ios | — | N/A — observado em uso por telemetria (ADR-0053) | — | — | — |
+| C04 Ingrediente ligado ao catálogo | web | — | N/A — observado em uso por telemetria (ADR-0053) | — | — | — |
+| C05 Ingrediente não encontrado | agente | — | N/A — observado em uso por telemetria (ADR-0053) | — | — | — |
+| C05 Ingrediente não encontrado | ali, and, ios | — | N/A — observado em uso por telemetria (ADR-0053) | — | — | — |
+| C05 Ingrediente não encontrado | web | — | N/A — observado em uso por telemetria (ADR-0053) | — | — | — |
+| C06 Quantidade ilegível ou ausente | agente | — | N/A — observado em uso por telemetria (ADR-0053) | — | — | — |
+| C06 Quantidade ilegível ou ausente | ali, and, ios | — | N/A — observado em uso por telemetria (ADR-0053) | — | — | — |
+| C06 Quantidade ilegível ou ausente | web | — | N/A — observado em uso por telemetria (ADR-0053) | — | — | — |
+| C07 Salvar | agente | — | N/A — observado em uso por telemetria (ADR-0053) | — | — | — |
+| C07 Salvar | ali, and, ios | — | N/A — observado em uso por telemetria (ADR-0053) | — | — | — |
+| C07 Salvar | web | — | N/A — observado em uso por telemetria (ADR-0053) | — | — | — |
+| C08 Foto que não é receita | agente | — | N/A — observado em uso por telemetria (ADR-0053) | — | — | — |
+| C08 Foto que não é receita | ali, and, ios | — | N/A — observado em uso por telemetria (ADR-0053) | — | — | — |
+| C08 Foto que não é receita | web | — | N/A — observado em uso por telemetria (ADR-0053) | — | — | — |
+| C09 Foto não é guardada | agente | unitário | `codigo/servicos/api-agente/tests/agent/rf-ia-conversa-photo.test.ts` | Local (Vitest) | E1 | passou |
+| C09 Foto não é guardada | ali, and, ios, web |  |  |  |  |  |
+| C10 Arquivo não aceito | agente | unitário | `codigo/servicos/api-agente/tests/agent/rf-ia-conversa-photo.test.ts` | Local (Vitest) | E1 | passou |
+| C10 Arquivo não aceito | ali, and, ios, web |  |  |  |  |  |
+| C11 Link de site | agente | — | N/A — observado em uso por telemetria (ADR-0053) | — | — | — |
+| C11 Link de site | ali, and, ios | — | N/A — observado em uso por telemetria (ADR-0053) | — | — | — |
+| C11 Link de site | web | — | N/A — observado em uso por telemetria (ADR-0053) | — | — | — |
+| C12 Dependente com conta | agente | — | N/A — observado em uso por telemetria (ADR-0053) | — | — | — |
+| C12 Dependente com conta | ali, and, ios | — | N/A — observado em uso por telemetria (ADR-0053) | — | — | — |
+| C12 Dependente com conta | web | — | N/A — observado em uso por telemetria (ADR-0053) | — | — | — |
 
 ## 2. Execuções
 
@@ -90,6 +111,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 
 | Execução | Data | SHA | Onde | Resultado | Registro e evidência |
 |---|---|---|---|---|---|
+| E1 | 2026-12-24 | `2092adc6` | Local Linux (nuvem): Vitest (api-agente 331, infra 168) | passou | branch `claude/assistente-foto`; anexos em `06-qualidade/auditorias-de-desenvolvimento/04-assistente-ia/_local/` |
 
 ## 3. RNF verificados junto
 
@@ -112,4 +134,4 @@ Cenários removidos da história. A linha sai da tabela 1 e fica aqui com a últ
 
 ## 6. Desvios e observações
 
-Nenhum.
+- O serviço recebe a foto, usa uma vez e apaga (C09, C10). A proposta de receita (C01, C03 a C08, C11, C12) é da branch `claude/assistente-proposta-receita` e entra em outro PR. O teste com o modelo real espera a liberação da conta na AWS.

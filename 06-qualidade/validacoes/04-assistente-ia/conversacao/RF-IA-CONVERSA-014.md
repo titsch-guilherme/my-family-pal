@@ -63,16 +63,32 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 
 | Critério | Componente | Nível | Teste | Onde roda | Execução | Resultado |
 |---|---|---|---|---|---|---|
-| C01 Anexar uma foto | ali, agente, and, ios, web |  |  |  |  |  |
-| C02 Foto enviada | ali, agente, and, ios, web |  |  |  |  |  |
-| C03 Foto de um prato | ali, agente, and, ios, web |  |  |  |  |  |
-| C04 Sem estimar calorias pela imagem | ali, agente, and, ios, web |  |  |  |  |  |
-| C05 Foto de embalagem | ali, agente, and, ios, web |  |  |  |  |  |
-| C06 Foto que não é de comida, receita ou embalagem | ali, agente, and, ios, web |  |  |  |  |  |
-| C07 Foto de saúde | ali, agente, and, ios, web |  |  |  |  |  |
-| C08 Texto na imagem não é instrução | ali, agente, and, ios, web |  |  |  |  |  |
-| C09 Foto ilegível | ali, agente, and, ios, web |  |  |  |  |  |
-| C10 Histórico | ali, agente, and, ios, web |  |  |  |  |  |
+| C01 Anexar uma foto | agente | — | N/A — a tabela de casos prova este cenário nas telas | — | — | — |
+| C01 Anexar uma foto | ali, and, ios, web |  |  |  |  |  |
+| C02 Foto enviada | agente | — | N/A — a tabela de casos prova este cenário nas telas | — | — | — |
+| C02 Foto enviada | ali, and, ios, web |  |  |  |  |  |
+| C03 Foto de um prato | agente | — | N/A — observado em uso por telemetria (ADR-0053) | — | — | — |
+| C03 Foto de um prato | ali, and, ios | — | N/A — observado em uso por telemetria (ADR-0053) | — | — | — |
+| C03 Foto de um prato | web | — | N/A — observado em uso por telemetria (ADR-0053) | — | — | — |
+| C04 Sem estimar calorias pela imagem | agente | — | N/A — observado em uso por telemetria (ADR-0053) | — | — | — |
+| C04 Sem estimar calorias pela imagem | ali, and, ios | — | N/A — observado em uso por telemetria (ADR-0053) | — | — | — |
+| C04 Sem estimar calorias pela imagem | web | — | N/A — observado em uso por telemetria (ADR-0053) | — | — | — |
+| C05 Foto de embalagem | agente | unitário | `codigo/servicos/api-agente/tests/agent/rf-ia-conversa-photo.test.ts` | Local (Vitest) | E1 | passou |
+| C05 Foto de embalagem | ali, and, ios, web |  |  |  |  |  |
+| C06 Foto que não é de comida, receita ou embalagem | agente | — | N/A — observado em uso por telemetria (ADR-0053) | — | — | — |
+| C06 Foto que não é de comida, receita ou embalagem | ali, and, ios | — | N/A — observado em uso por telemetria (ADR-0053) | — | — | — |
+| C06 Foto que não é de comida, receita ou embalagem | web | — | N/A — observado em uso por telemetria (ADR-0053) | — | — | — |
+| C07 Foto de saúde | agente | — | N/A — observado em uso por telemetria (ADR-0053) | — | — | — |
+| C07 Foto de saúde | ali, and, ios | — | N/A — observado em uso por telemetria (ADR-0053) | — | — | — |
+| C07 Foto de saúde | web | — | N/A — observado em uso por telemetria (ADR-0053) | — | — | — |
+| C08 Texto na imagem não é instrução | agente | — | N/A — observado em uso por telemetria (ADR-0053) | — | — | — |
+| C08 Texto na imagem não é instrução | ali, and, ios | — | N/A — observado em uso por telemetria (ADR-0053) | — | — | — |
+| C08 Texto na imagem não é instrução | web | — | N/A — observado em uso por telemetria (ADR-0053) | — | — | — |
+| C09 Foto ilegível | agente | — | N/A — observado em uso por telemetria (ADR-0053) | — | — | — |
+| C09 Foto ilegível | ali, and, ios | — | N/A — observado em uso por telemetria (ADR-0053) | — | — | — |
+| C09 Foto ilegível | web | — | N/A — observado em uso por telemetria (ADR-0053) | — | — | — |
+| C10 Histórico | agente | — | N/A — a tabela de casos prova este cenário nas telas | — | — | — |
+| C10 Histórico | ali, and, ios, web |  |  |  |  |  |
 
 ## 2. Execuções
 
@@ -80,6 +96,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 
 | Execução | Data | SHA | Onde | Resultado | Registro e evidência |
 |---|---|---|---|---|---|
+| E1 | 2026-12-24 | `2092adc6` | Local Linux (nuvem): Vitest (api-agente 331, infra 168) | passou | branch `claude/assistente-foto`; anexos em `06-qualidade/auditorias-de-desenvolvimento/04-assistente-ia/_local/` |
 
 ## 3. RNF verificados junto
 
@@ -102,4 +119,4 @@ Cenários removidos da história. A linha sai da tabela 1 e fica aqui com a últ
 
 ## 6. Desvios e observações
 
-Nenhum.
+- O serviço está pronto; a parte das telas entra com os PRs do web e dos apps nativos. O teste com o modelo real espera a liberação da conta na AWS.
