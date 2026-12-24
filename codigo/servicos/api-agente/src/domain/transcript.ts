@@ -60,14 +60,27 @@ const cutTo = (text: string, length: number): string => {
   return characters.length > length ? `${characters.slice(0, length - 1).join('')}…` : characters.join('');
 };
 
+/** A confirmed list that failed says so in a notice, and has a result card for each change that was made. */
+const hasFailed = ({ parts }: Message): boolean => parts.some(({ type, kind, messageKey }) => type === 'notice' && kind === 'error' && messageKey !== 'assistant.menu.notApplied');
+
+/** What was made, in a few words. Nothing about what is unknown, undone, refused or still waiting. */
+const doneIn = (part: MessagePart, message: Message): ReadonlyArray<unknown> | undefined => {
+  if (part.type === 'result_card') return (part.undo as { state: string } | undefined)?.state === 'done' ? undefined : [part.title, part.meta];
+  if (message.state === 'interrupted') return undefined;
+  if (part.type === 'proposal' && part.state === 'saved') return [part.kind, part.title, (part.target as { displayName: string } | undefined)?.displayName, ...(part.items as ReadonlyArray<{ title: string }>).map(({ title }) => title)];
+  if (part.type === 'confirmation' && part.state === 'confirmed' && !hasFailed(message)) return [part.titleKey, ...Object.values((part.titleParams as object | undefined) ?? {}), ...(part.details as ReadonlyArray<{ value: string }>).map(({ value }) => value)];
+  return undefined;
+};
+
 const digestLines = (message: Message): readonly object[] => {
   if (message.role === 'user') {
-    const text = message.filtered ? '' : cutTo(textOf(message, undefined), DIGEST_LINE_CHARACTERS);
+    const text = cutTo(textOf(message, undefined), DIGEST_LINE_CHARACTERS);
     return text ? [{ asked: text }] : [];
   }
-  return message.parts.flatMap((part) =>
-    part.type === 'result_card' && (part.undo as { state: string } | undefined)?.state !== 'done' ? [{ done: cutTo([part.title, part.meta].filter(Boolean).join(': '), DIGEST_LINE_CHARACTERS) }] : [],
-  );
+  return message.parts.flatMap((part) => {
+    const done = doneIn(part, message);
+    return done ? [{ done: cutTo(done.filter(Boolean).join(': '), DIGEST_LINE_CHARACTERS) }] : [];
+  });
 };
 
 /**
@@ -81,15 +94,25 @@ const digestOf = (messages: readonly Message[]): string | undefined => {
   return from < lines.length ? `[earlier ${JSON.stringify(lines.slice(from))}]` : undefined;
 };
 
+/** The content filter marks the answer. Requests in a row went through it as one, so all of them stay out. */
+const withoutRefused = (messages: readonly Message[]): Message[] => {
+  const kept: Message[] = [];
+  for (const message of messages) {
+    if (message.filtered) while (kept.at(-1) && (kept.at(-1)?.role === 'user' || !textOf(kept.at(-1) as Message, undefined))) kept.pop();
+    kept.push(message);
+  }
+  return kept;
+};
+
 /**
  * Only text and what became of the cards, after a digest of what is older, starting with the person and with the roles taking turns: an answer that failed leaves two in a row.
  * What the content filter refused stays out: only the request of now goes through it, so it would get in with the next one.
  */
 export const transcriptOf = (messages: readonly Message[], asked?: Asked): TranscriptEntry[] => {
   const entries: TranscriptEntry[] = [];
-  for (const message of messages.slice(-HISTORY_FOR_MODEL)) {
-    // Requests in a row went through the filter as one.
-    if (message.filtered && entries.at(-1)?.role === 'user') entries.pop();
+  const recent = new Set(messages.slice(-HISTORY_FOR_MODEL));
+  const accepted = withoutRefused(messages);
+  for (const message of accepted.filter((each) => recent.has(each))) {
     const text = textOf(message, asked);
     const last = entries.at(-1);
     if (!text || (!last && message.role === 'assistant')) continue;
@@ -97,6 +120,6 @@ export const transcriptOf = (messages: readonly Message[], asked?: Asked): Trans
     else entries.push({ role: message.role, text });
   }
   const [first, ...rest] = entries;
-  const digest = digestOf(messages.slice(0, -HISTORY_FOR_MODEL));
+  const digest = digestOf(accepted.filter((each) => !recent.has(each)));
   return first && digest ? [{ role: first.role, text: `${digest}\n\n${first.text}` }, ...rest] : entries;
 };
