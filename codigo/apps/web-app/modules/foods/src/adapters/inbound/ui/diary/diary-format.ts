@@ -2,8 +2,8 @@
 // restriction warnings (the service sends codes) and the summary values (RN-ALI-DIARIO-003).
 
 import { uiLocale } from '@mfp/web-navigation';
-import { effectiveKcal, type DiaryEntry, type FoodDiary, type Meal, type Targets } from '../../../../domain/diary.ts';
-import type { Macros } from '../../../../domain/food.ts';
+import { effectiveKcal, type DiaryEntry, type FoodDiary, type Meal, type PlannedMeal, type Targets } from '../../../../domain/diary.ts';
+import { round2, type Macros } from '../../../../domain/food.ts';
 import { MEASURE_KINDS, UNIVERSAL_MEASURES } from '../../../../domain/reference-names.generated.ts';
 import { allergenName, amount, dietName, lower, num } from '../format.ts';
 import { foodUnitLabel, plainMeasureBase, shownAmount } from '../food-units.ts';
@@ -110,7 +110,15 @@ export function warningNote(entryName: string, code: string, memberName: string)
 }
 
 /** "1,25 porção" of the menu strip and the snackbar. */
-export const plannedPortion = (portion: number) => `${num(portion, 2)} ${measureLabel('serving', portion)}`;
+export const servingsText = (portion: number) => `${num(portion, 2)} ${measureLabel('serving', portion)}`;
+
+/** What the menu planned for the member: "1,25 porção" of a recipe, "2 xícaras" or "150 g" of a food. */
+export const plannedPortion = (plan: Pick<PlannedMeal, 'serving'>, portion: number) =>
+  plan.serving ? quantityText(round2(portion * plan.serving.quantity), plan.serving.measureName) : servingsText(portion);
+
+/** The unit a planned item is typed in: "porção", the measure of a food ("xícara") or "porção (100 g)". */
+export const plannedUnit = (plan: Pick<PlannedMeal, 'serving'>) =>
+  !plan.serving ? t.nutrition.serving : plan.serving.quantity === 1 ? measureLabel(plan.serving.measureName, 1) : `${t.nutrition.serving} (${plannedPortion(plan, 1)})`;
 
 export interface SummaryNumbers {
   readonly target: number | null;

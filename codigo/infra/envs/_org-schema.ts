@@ -90,6 +90,8 @@ export interface OrgConfig {
   readonly guardrails: {
     readonly stage: GuardrailsStage;
     readonly allowedRegions: readonly string[];
+    /** Where Amazon Bedrock may run a model called from an allowed region (DEC-1001, DEC-1004). */
+    readonly modelRegions: readonly string[];
     readonly attachments: Readonly<Record<PolicyKey, readonly PolicyTarget[]>>;
   };
   readonly billing: {
@@ -136,6 +138,9 @@ export const validateOrg = (config: OrgConfig): OrgConfig => {
   if (config.guardrails.attachments['deny-all'].some((t) => t !== 'suspended')) throw new Error('deny-all only goes to Suspended.');
   if (config.guardrails.allowedRegions.length !== 1 || config.guardrails.allowedRegions[0] !== 'us-east-1') {
     throw new Error('Opening another region needs an ADR (ADR-0002).');
+  }
+  if (config.guardrails.modelRegions.some((region) => !region.startsWith('us-') || region.startsWith('us-gov-'))) {
+    throw new Error('Models only run in the United States (DEC-1001).');
   }
   const prodWrite = config.identityCenter.assignments.some(
     (a) => a.account === 'prod' && (a.permissionSet === 'PlatformAdmin' || a.permissionSet === 'Developer'),

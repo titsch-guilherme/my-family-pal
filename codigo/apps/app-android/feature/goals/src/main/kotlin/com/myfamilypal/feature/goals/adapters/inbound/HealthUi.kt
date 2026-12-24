@@ -247,6 +247,8 @@ internal fun HealthFrame(
     largeTitle: Boolean = true,
     /** A sheet is open: the scrim covers the whole window, top bar included (r11, Sheet README). */
     dimmed: Boolean = false,
+    /** In windows from 600 dp, the snackbar at least this far above the bottom edge (DEC-751: 84 in Objetivos and Progresso). */
+    wideBottom: Dp? = null,
     content: @Composable ColumnScope.() -> Unit,
 ) {
     val c = MfpTheme.colors
@@ -280,7 +282,7 @@ internal fun HealthFrame(
         }
         if (dimmed) Box(Modifier.matchParentSize().background(c.scrim))
         // mfp-snackbar-host: 24 above the tab bar (64), so 88 from the bottom on detail screens, which have no tab bar.
-        MfpSnackbarHost(snackbar, Modifier.align(Alignment.BottomCenter).padding(bottom = if (onBack != null) 88.dp else 20.dp))
+        MfpSnackbarHost(snackbar, Modifier.align(Alignment.BottomCenter).padding(bottom = if (onBack != null) 88.dp else 20.dp), wideBottom = wideBottom)
     }
 }
 

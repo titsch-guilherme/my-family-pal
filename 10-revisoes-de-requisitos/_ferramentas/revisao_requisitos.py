@@ -273,7 +273,7 @@ def expandir_ids(texto: str) -> set[str]:
 
 CAMADAS = ["unitário", "mockado", "screenshot", "e2e"]
 ROTULO_CAMADA = {"unitário": "Unitário", "mockado": "Mockado", "screenshot": "Screenshot", "e2e": "E2E"}
-COMPONENTES_ABREV = {"and", "ios", "web", "admin", "land", "agente", "mcp", "mcp-mem", "id-fam", "ali", "sau", "espera", "infra"}
+COMPONENTES_ABREV = {"and", "ios", "web", "admin", "land", "agente", "mcp", "mcp-mem", "id-fam", "ali", "sau", "tar", "notif", "espera", "infra"}
 UI_ABREV = {"and", "ios", "web", "admin", "land"}
 E2E_SEM_TELA = {"mcp-mem"}   # E2E por um cliente do protocolo, sem app (ADR-0085)
 MARCA_CASOS = re.compile(r"^\*\*Casos de teste\*\*.*$", re.M)

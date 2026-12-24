@@ -165,7 +165,7 @@
                         "type": "string",
                         "minLength": 1,
                         "maxLength": 64,
-                        "description": "Identificador opaco (ULID)."
+                        "description": "Receita da família; quando `itemKind` é `food`, o id do alimento (RF-ALI-ALIMENTO-019)."
                       },
                       "recipeName": {
                         "type": "string",
@@ -173,6 +173,60 @@
                         "maxLength": 120,
                         "pattern": "^\\S(.*\\S)?$",
                         "description": "1 a 120 caracteres, sem espaços nas pontas."
+                      },
+                      "itemKind": {
+                        "type": "string",
+                        "enum": [
+                          "recipe",
+                          "food"
+                        ],
+                        "description": "O que a refeição tem: uma receita ou um alimento marcado para ela (RF-ALI-ALIMENTO-019). Sem o campo, é uma receita."
+                      },
+                      "serving": {
+                        "type": "object",
+                        "additionalProperties": false,
+                        "description": "Só quando `itemKind` é `food`: o que é uma porção do alimento, a medida padrão dele guardada quando ele entrou no cardápio (\"1 xícara\", \"100 g\").",
+                        "properties": {
+                          "quantity": {
+                            "type": "number",
+                            "exclusiveMinimum": 0,
+                            "maximum": 9999,
+                            "multipleOf": 0.01
+                          },
+                          "measureId": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 64,
+                            "description": "Id universal do ART-MEDIDAS-PORCAO ou de uma medida própria do alimento."
+                          },
+                          "measureName": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 64,
+                            "description": "Nome da medida própria, ou o tipo ou id universal, que o cliente traduz."
+                          },
+                          "baseAmount": {
+                            "type": "number",
+                            "exclusiveMinimum": 0,
+                            "maximum": 500000,
+                            "multipleOf": 0.01,
+                            "description": "Equivalência da porção em g ou mL."
+                          },
+                          "baseUnit": {
+                            "type": "string",
+                            "enum": [
+                              "g",
+                              "mL"
+                            ]
+                          }
+                        },
+                        "required": [
+                          "quantity",
+                          "measureId",
+                          "measureName",
+                          "baseAmount",
+                          "baseUnit"
+                        ]
                       },
                       "servings": {
                         "type": "array",
@@ -357,7 +411,7 @@
                   },
                   "minItems": 0,
                   "maxItems": 20,
-                  "description": "Códigos que o cliente escreve com o catálogo (DEC-104): no-targets, no-recipes:<refeição>, repeated-recipes, restrictions:<allergen:x|diet:y>,..., coverage:<memberId>:<data>:<macro>:<%>."
+                  "description": "Códigos que o cliente escreve com o catálogo (DEC-104): no-targets, no-recipes:<refeição>, repeated-recipes, restrictions:<allergen:x|diet:y>,..., coverage:<memberId>:<data>:<macro>:<%>. Sem os que o próprio membro dispensou nesta versão do cardápio (CMD-DismissMenuWarnings, RN-ALI-CARDAPIO-015)."
                 },
                 "includeLateSnack": {
                   "type": "boolean",

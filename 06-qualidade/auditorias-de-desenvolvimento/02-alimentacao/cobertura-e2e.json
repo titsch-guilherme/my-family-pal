@@ -653,7 +653,8 @@
       "cenario": "C01",
       "titulo": "Família sem cardápio vê o guia",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "11-familia-nova-sem-recarregar"
     },
     {
       "rf": "RF-ALI-CARDAPIO-013",
@@ -4801,5 +4802,5 @@
       "jornada": "05-dieta-e-alergias"
     }
   ],
-  "atualizado": "2026-12-23"
+  "atualizado": "2026-12-24"
 }
