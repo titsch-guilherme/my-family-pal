@@ -1,12 +1,11 @@
 import awsLambdaFastify from '@fastify/aws-lambda';
 import { authorizerClaims } from '@mfp/admin-kit';
-import { awsAdminOptions, operatorEnvironment } from '@mfp/admin-kit/aws';
+import { DynamoReveals, awsAdminOptions, operatorEnvironment } from '@mfp/admin-kit/aws';
 import { LAMBDA_OPTIONS, ulid } from '@mfp/service-kit';
 import { resolveSecretVariables } from '@mfp/service-kit/secrets';
 import { createDocumentClient } from '../adapters/outbound/dynamodb/document-client.ts';
 import { DynamoDirectory } from '../adapters/outbound/dynamodb/dynamo-directory.ts';
 import { DynamoIdempotencyStore } from '../adapters/outbound/dynamodb/dynamo-idempotency-store.ts';
-import { DynamoReveals } from '../adapters/outbound/dynamodb/dynamo-reveals.ts';
 import { DynamoBaseCatalog, DynamoWriteStore } from '../adapters/outbound/dynamodb/dynamo-write-store.ts';
 import { buildAdminApp } from './admin-app.ts';
 import { loadConfig } from './config.ts';

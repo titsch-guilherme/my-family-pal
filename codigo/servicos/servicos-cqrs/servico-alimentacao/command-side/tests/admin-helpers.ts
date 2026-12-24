@@ -1,6 +1,5 @@
-import { DEV_CLAIMS_HEADER, LOCAL_WEB_CLIENT, MemoryAuditWriter, MemoryConfirmationStore, devClaims, headerClaims, localOperatorAccounts } from '@mfp/admin-kit/local';
+import { DEV_CLAIMS_HEADER, LOCAL_WEB_CLIENT, MemoryAuditWriter, MemoryConfirmationStore, MemoryReveals, devClaims, headerClaims, localOperatorAccounts } from '@mfp/admin-kit/local';
 import { InMemoryIdempotencyStore } from '@mfp/service-kit/local';
-import { MemoryReveals } from '../src/adapters/outbound/memory/memory-reveals.ts';
 import { MemoryBaseCatalog } from '../src/adapters/outbound/memory/memory-write-store.ts';
 import { buildAdminApp } from '../src/main/admin-app.ts';
 import { seedBaseFoods } from '../src/main/local.ts';

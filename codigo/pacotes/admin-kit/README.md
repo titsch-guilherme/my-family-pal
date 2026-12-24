@@ -32,6 +32,7 @@ admin.command(AdminBlockFamily, blockFamily(deps), ({ familyId }) => ({ target: 
 - **Terceiro argumento:** sobre quem a operação age, para a trilha. É chamado antes e de novo com o resultado, quando só ele tem o nome ou o id.
 - **`execute` devolve `{ result, changes }`** e recebe `{ ctx, idempotency }`, para o serviço que grava estado e outbox na mesma transação.
 - **`changes`** diz só à trilha o que mudou, campo a campo; não vai na resposta. Nunca o valor de um dado de saúde.
+- **Dado sensível** (`requiresActiveReveal`): `whileRevealed({ reveals, clock }, memberOf, command)` responde 403 `sensitive_not_revealed` nas duas etapas sem revelação ativa daquele membro; `DynamoReveals` lê a cópia que o projetor do serviço guarda na tabela `-read`.
 - **Espelho de um command da família** (RN-BKO-API-003): ver `application/admin-mirror.ts` do `servico-alimentacao`, com a prévia que roda o caso de uso sem gravar.
 - **IaC:** `managementFunctions` cria as duas funções de um serviço que espelha a família; `managementVariables`, `grantManagement` e `managementRoutes` são as peças, em [`management-access.ts`](../../infra/lib/services/management-access.ts), com `BackofficeStack.management`.
 
@@ -49,4 +50,4 @@ O termo buscado e o motivo só vão para a trilha, nunca para o log.
 
 ## Testes (`pnpm test`)
 
-`queries.test.ts` e `commands.test.ts` usam contratos reais por HTTP; `aws.test.ts`, as tabelas e as variáveis. A leitura do pool é provada nos testes do `servico-backoffice`.
+`queries.test.ts` e `commands.test.ts` usam contratos reais por HTTP; `reveal.test.ts`, o dado sensível; `aws.test.ts`, as tabelas e as variáveis. A leitura do pool é provada nos testes do `servico-backoffice`.

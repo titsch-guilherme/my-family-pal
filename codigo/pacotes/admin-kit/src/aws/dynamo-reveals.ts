@@ -1,13 +1,13 @@
 import { GetCommand } from '@aws-sdk/lib-dynamodb';
-import type { Reveals } from '../../../ports/reveals.ts';
-import type { DocumentClientLike } from './document-client.ts';
+import type { Reveals } from '../reveal.ts';
+import type { AwsClientLike } from './clients.ts';
 
 /** The reveals in the `-read` table (`FAMILY#<id>` / `REVEAL#<memberId>#<operatorId>`), written by the query side's projector. */
 export class DynamoReveals implements Reveals {
-  readonly #client: DocumentClientLike;
+  readonly #client: AwsClientLike;
   readonly #table: string;
 
-  constructor(client: DocumentClientLike, readTableName: string) {
+  constructor(client: AwsClientLike, readTableName: string) {
     this.#client = client;
     this.#table = readTableName;
   }

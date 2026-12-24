@@ -1,6 +1,5 @@
 // The targets and the restrictions of a member for the operators (RF-BKO-API-005): only while the operator has them revealed.
 import { describe, expect, it } from 'vitest';
-import { DynamoReveals } from '../src/adapters/outbound/dynamodb/dynamo-reveals.ts';
 import { REASON, makeAdminHarness } from './admin-helpers.ts';
 import { FAMILY, MEMBERS, NOW, PEOPLE } from './helpers.ts';
 
@@ -58,12 +57,5 @@ describe('management of the data of a member', () => {
     expect(`${effect}${JSON.stringify(h.trail.records)}${h.logs.join('')}`).not.toMatch(/137|211|\b59\b/);
     expect((await h.preview('bia', 'AdminSetMemberMacroTargets', targetsOf(MEMBERS.marina))).body.result.effect).toBe('Na meta diária do membro: os valores ficam como estão.');
     expect(await h.preview('bia', 'AdminSetMemberMacroTargets', targetsOf(MEMBERS.marina, { mode: 'grams', proteinG: null, carbsG: null, fatG: null }))).toMatchObject({ status: 422, body: { code: 'macro-required' } });
-  });
-
-  it('reads the reveal of the operator in DynamoDB', async () => {
-    const sent: { input: unknown }[] = [];
-    const reveals = new DynamoReveals({ send: async (command: unknown) => (sent.push(command as { input: unknown }), { Item: { revealedUntil: NOW.toISOString() } }) } as never, 'read');
-    expect(await reveals.until(FAMILY, 'marina', 'bia')).toEqual(NOW);
-    expect(sent[0]?.input).toEqual({ TableName: 'read', Key: { PK: `FAMILY#${FAMILY}`, SK: 'REVEAL#marina#bia' }, ConsistentRead: true });
   });
 });

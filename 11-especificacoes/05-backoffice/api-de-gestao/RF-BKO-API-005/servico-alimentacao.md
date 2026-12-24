@@ -111,7 +111,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 ## Notas de implementação
 
 <!-- manual:inicio -->
-- Usa o `admin-mirror.ts` do RF-BKO-API-004. O que é de um membro passa por `whileRevealed` (commands) e `revealed` (consultas), sobre a cópia das revelações que o projetor guarda. Valores de saúde fora da prévia e da trilha (DEC-1504).
+- Usa o `admin-mirror.ts` do RF-BKO-API-004. O que é de um membro passa por `whileRevealed` do `@mfp/admin-kit` (commands) e `revealed` (consultas), sobre a cópia das revelações que o projetor guarda. Valores de saúde fora da prévia e da trilha (DEC-1504).
 <!-- manual:fim -->
 
 ## Histórico

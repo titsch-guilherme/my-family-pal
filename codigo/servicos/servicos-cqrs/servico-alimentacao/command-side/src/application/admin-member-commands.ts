@@ -2,10 +2,8 @@
 // operators. It is health data, so each step needs an open reveal of that member (RN-BKO-VISAO-005), and neither the effect
 // nor the trail says a value.
 
-import type { Session, TwoStepCommand } from '@mfp/admin-kit/core';
-import { ForbiddenError } from '@mfp/service-kit/errors';
+import { whileRevealed, type Reveals } from '@mfp/admin-kit/core';
 import type { MemberRestrictions, MemberTargets, Targets } from '../domain/member-data.ts';
-import type { Reveals } from '../ports/reveals.ts';
 import { mirrorOf, type Change, type Described } from './admin-mirror.ts';
 import { memberCommands, type MemberRef, type SetDietaryRestrictionsBody, type SetMemberMacroTargetsBody } from './member-commands.ts';
 import type { RunDeps } from './run.ts';
@@ -14,24 +12,8 @@ export interface AdminMemberDeps extends RunDeps {
   readonly reveals: Reveals;
 }
 
-/** Only for an operator who revealed the data of that member, while it lasts: 403 before anything is read or confirmed. */
-const whileRevealed = <TBody extends MemberRef>({ reveals, clock }: AdminMemberDeps, command: TwoStepCommand<TBody>): TwoStepCommand<TBody> => {
-  const assertRevealed = async ({ familyId, memberId }: TBody, { operator }: Session) => {
-    const until = await reveals.until(familyId, memberId, operator.operatorId);
-    if (!until || until <= clock.now()) throw new ForbiddenError('Reveal the sensitive data of this member first.', 'sensitive_not_revealed');
-  };
-  return {
-    async preview(body, session) {
-      await assertRevealed(body, session);
-      const { effect } = await command.preview(body, session);
-      return { effect, target: { type: 'member', id: body.memberId } };
-    },
-    async execute(body, session, call) {
-      await assertRevealed(body, session);
-      return command.execute(body, session, call);
-    },
-  };
-};
+/** Both bodies name the member. */
+const memberOf = ({ memberId }: MemberRef) => memberId;
 
 type Field<T> = readonly [field: string, name: string, of: (data: T | undefined) => unknown];
 
@@ -65,10 +47,12 @@ const describeFields =
 export const adminMemberCommands = (deps: AdminMemberDeps) => ({
   setMemberMacroTargets: whileRevealed(
     deps,
+    memberOf,
     mirrorOf<AdminMemberDeps, SetMemberMacroTargetsBody, MemberTargets>(deps, 'targets', (d) => memberCommands(d).setMemberMacroTargets, describeFields('Na meta diária', TARGETS)),
   ),
   setDietaryRestrictions: whileRevealed(
     deps,
+    memberOf,
     mirrorOf<AdminMemberDeps, SetDietaryRestrictionsBody, MemberRestrictions>(deps, 'restrictions', (d) => memberCommands(d).setDietaryRestrictions, describeFields('Nas restrições alimentares', RESTRICTIONS)),
   ),
 });
