@@ -6,7 +6,8 @@ import { usesFood, type Recipe } from '../domain/recipe.ts';
 import { mirrorOf, type Change, type Described, type ReadOf } from './admin-mirror.ts';
 import { foodCommands, type CreateFoodBody, type FoodDeps, type FoodRef, type UpdateFoodBody } from './food-commands.ts';
 
-const measureInWords = ({ kind, name, baseAmount }: Measure) => `${name ?? kind}: ${baseAmount.toLocaleString('pt-BR')}`;
+/** With the kind of a measure that has a name too: changing only the kind is a change. */
+const measureInWords = ({ kind, name, baseAmount }: Measure) => `${name && kind !== 'custom' ? `${name} (${kind})` : (name ?? kind)}: ${baseAmount.toLocaleString('pt-BR')}`;
 
 const MACROS: ReadonlyArray<readonly [keyof Macros, string]> = [
   ['kcal', 'calorias'],
