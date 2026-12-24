@@ -1,8 +1,8 @@
 {
   "modulo": "05-backoffice",
-  "sha": "c4bf648f6",
-  "base": "2809eab33fafa9098559fdc10ea72b0342ba516c",
-  "gerado_em": "2026-12-24T16:55:09",
+  "sha": "a8384db15",
+  "base": "96eb25edebb5fe5c31f7f6c6161e07b4bb56052f",
+  "gerado_em": "2026-12-24T17:06:15",
   "telas": {
     "Busca": {
       "hash": "9b8e191e457bf4fb",
@@ -39,7 +39,7 @@
       "mudou": {}
     },
     "Catalogo": {
-      "hash": "c155eff5900eaf29",
+      "hash": "19c81e12b20c6902",
       "por_tamanho": {
         "compact": {
           "nav": "rail",
@@ -51,26 +51,57 @@
         "medium": {
           "nav": "rail",
           "paineis": 1,
-          "grade": 1,
+          "grade": 2,
           "dock": "",
           "estados_diferentes": 0
         },
         "expanded": {
           "nav": "rail",
           "paineis": 1,
-          "grade": 1,
+          "grade": 2,
           "dock": "",
           "estados_diferentes": 0
         },
         "large": {
           "nav": "gaveta",
           "paineis": 2,
-          "grade": 1,
+          "grade": 2,
           "dock": "",
-          "estados_diferentes": 1
+          "estados_diferentes": 2
         }
       },
-      "mudou": {}
+      "mudou": {
+        "lista": [
+          "compact",
+          "medium",
+          "expanded",
+          "large"
+        ],
+        "editar": [
+          "expanded",
+          "large",
+          "compact",
+          "medium"
+        ],
+        "salvo": [
+          "compact",
+          "medium",
+          "expanded",
+          "large"
+        ],
+        "sugestoes": [
+          "compact",
+          "medium",
+          "expanded",
+          "large"
+        ],
+        "leitura": [
+          "compact",
+          "medium",
+          "expanded",
+          "large"
+        ]
+      }
     },
     "Entrar": {
       "hash": "4aa8c8c0fc2ed122",
@@ -107,7 +138,7 @@
       "mudou": {}
     },
     "FichaFamilia": {
-      "hash": "1a146ea54d55e77a",
+      "hash": "844ffc4df0d57d5f",
       "por_tamanho": {
         "compact": {
           "nav": "rail",
@@ -134,285 +165,116 @@
           "nav": "gaveta",
           "paineis": 2,
           "grade": 2,
-          "dock": "",
-          "estados_diferentes": 1
-        }
-      },
-      "mudou": {
-        "ficha": [
-          "compact",
-          "medium",
-          "expanded",
-          "large"
-        ],
-        "membro": [
-          "compact",
-          "expanded",
-          "medium",
-          "large"
-        ],
-        "revelar": [
-          "compact",
-          "medium",
-          "expanded",
-          "large"
-        ],
-        "revelado": [
-          "compact",
-          "medium",
-          "expanded",
-          "large"
-        ],
-        "dependente": [
-          "compact",
-          "medium",
-          "expanded",
-          "large"
-        ],
-        "bloquearFamilia": [
-          "compact",
-          "medium",
-          "expanded",
-          "large"
-        ],
-        "bloqueada": [
-          "compact",
-          "expanded",
-          "medium",
-          "large"
-        ],
-        "promover": [
-          "medium",
-          "compact",
-          "expanded",
-          "large"
-        ],
-        "promovida": [
-          "compact",
-          "medium",
-          "large",
-          "expanded"
-        ],
-        "cancelarConvite": [
-          "compact",
-          "expanded",
-          "medium",
-          "large"
-        ],
-        "remover": [
-          "compact",
-          "medium",
-          "expanded",
-          "large"
-        ],
-        "excecaoTeto": [
-          "compact",
-          "medium",
-          "expanded",
-          "large"
-        ],
-        "comExcecao": [
-          "compact",
-          "medium",
-          "expanded",
-          "large"
-        ],
-        "leitura": [
-          "compact",
-          "medium",
-          "expanded",
-          "large"
-        ],
-        "pausarAssistente": [
-          "compact",
-          "medium",
-          "expanded",
-          "large"
-        ],
-        "assistentePausado": [
-          "compact",
-          "medium",
-          "expanded",
-          "large"
-        ],
-        "pausaPessoa": [
-          "compact",
-          "medium",
-          "expanded",
-          "large"
-        ],
-        "retomarAssistente": [
-          "compact",
-          "expanded",
-          "medium",
-          "large"
-        ],
-        "pausaSuporte": [
-          "compact",
-          "medium",
-          "expanded",
-          "large"
-        ]
-      }
-    },
-    "FichaUsuario": {
-      "hash": "fd40ed3c977efed5",
-      "por_tamanho": {
-        "compact": {
-          "nav": "rail",
-          "paineis": 1,
-          "grade": 1,
-          "dock": "",
-          "estados_diferentes": 0
-        },
-        "medium": {
-          "nav": "rail",
-          "paineis": 1,
-          "grade": 2,
-          "dock": "",
-          "estados_diferentes": 0
-        },
-        "expanded": {
-          "nav": "rail",
-          "paineis": 1,
-          "grade": 2,
-          "dock": "",
-          "estados_diferentes": 0
-        },
-        "large": {
-          "nav": "gaveta",
-          "paineis": 2,
-          "grade": 2,
-          "dock": "",
-          "estados_diferentes": 4
-        }
-      },
-      "mudou": {
-        "ficha": [
-          "compact",
-          "medium",
-          "expanded",
-          "large"
-        ],
-        "confirmarBloqueio": [
-          "expanded",
-          "large",
-          "compact",
-          "medium"
-        ],
-        "bloqueado": [
-          "compact",
-          "medium",
-          "expanded",
-          "large"
-        ],
-        "confirmarDesbloqueio": [
-          "compact",
-          "expanded",
-          "medium",
-          "large"
-        ],
-        "encerrarSessoes": [
-          "compact",
-          "medium",
-          "expanded",
-          "large"
-        ],
-        "sessoesEncerradas": [
-          "compact",
-          "medium",
-          "expanded",
-          "large"
-        ],
-        "exportar": [
-          "compact",
-          "medium",
-          "expanded",
-          "large"
-        ],
-        "excluir": [
-          "compact",
-          "medium",
-          "expanded",
-          "large"
-        ],
-        "mcpNaoLiberado": [
-          "compact",
-          "medium",
-          "expanded",
-          "large"
-        ],
-        "liberarMcp": [
-          "compact",
-          "medium",
-          "expanded",
-          "large"
-        ],
-        "mcpLiberado": [
-          "compact",
-          "medium",
-          "expanded",
-          "large"
-        ],
-        "retirarMcp": [
-          "compact",
-          "medium",
-          "expanded",
-          "large"
-        ],
-        "mcpRetirado": [
-          "compact",
-          "medium",
-          "expanded",
-          "large"
-        ],
-        "mcpDependente": [
-          "compact",
-          "expanded",
-          "medium",
-          "large"
-        ],
-        "mcpSuporte": [
-          "compact",
-          "medium",
-          "expanded",
-          "large"
-        ]
-      }
-    },
-    "Lotes": {
-      "hash": "e4fb2642f5c04c0f",
-      "por_tamanho": {
-        "compact": {
-          "nav": "rail",
-          "paineis": 1,
-          "grade": 1,
-          "dock": "",
-          "estados_diferentes": 0
-        },
-        "medium": {
-          "nav": "rail",
-          "paineis": 1,
-          "grade": 4,
-          "dock": "",
-          "estados_diferentes": 0
-        },
-        "expanded": {
-          "nav": "rail",
-          "paineis": 1,
-          "grade": 4,
-          "dock": "",
-          "estados_diferentes": 0
-        },
-        "large": {
-          "nav": "gaveta",
-          "paineis": 1,
-          "grade": 4,
           "dock": "",
           "estados_diferentes": 0
         }
       },
       "mudou": {}
+    },
+    "FichaUsuario": {
+      "hash": "84bc558a04100204",
+      "por_tamanho": {
+        "compact": {
+          "nav": "rail",
+          "paineis": 1,
+          "grade": 1,
+          "dock": "",
+          "estados_diferentes": 0
+        },
+        "medium": {
+          "nav": "rail",
+          "paineis": 1,
+          "grade": 2,
+          "dock": "",
+          "estados_diferentes": 0
+        },
+        "expanded": {
+          "nav": "rail",
+          "paineis": 1,
+          "grade": 2,
+          "dock": "",
+          "estados_diferentes": 0
+        },
+        "large": {
+          "nav": "gaveta",
+          "paineis": 2,
+          "grade": 2,
+          "dock": "",
+          "estados_diferentes": 3
+        }
+      },
+      "mudou": {}
+    },
+    "Lotes": {
+      "hash": "491098cdc60ae14e",
+      "por_tamanho": {
+        "compact": {
+          "nav": "rail",
+          "paineis": 1,
+          "grade": 1,
+          "dock": "",
+          "estados_diferentes": 0
+        },
+        "medium": {
+          "nav": "rail",
+          "paineis": 1,
+          "grade": 1,
+          "dock": "",
+          "estados_diferentes": 0
+        },
+        "expanded": {
+          "nav": "rail",
+          "paineis": 1,
+          "grade": 5,
+          "dock": "",
+          "estados_diferentes": 0
+        },
+        "large": {
+          "nav": "gaveta",
+          "paineis": 1,
+          "grade": 5,
+          "dock": "",
+          "estados_diferentes": 0
+        }
+      },
+      "mudou": {
+        "lista": [
+          "compact",
+          "medium",
+          "expanded",
+          "large"
+        ],
+        "enviar": [
+          "compact",
+          "expanded",
+          "large",
+          "medium"
+        ],
+        "previa": [
+          "medium",
+          "compact",
+          "expanded",
+          "large"
+        ],
+        "vencida": [
+          "compact",
+          "medium",
+          "expanded",
+          "large"
+        ],
+        "aplicado": [
+          "compact",
+          "medium",
+          "expanded",
+          "large"
+        ],
+        "desfazer": [
+          "compact",
+          "medium",
+          "expanded",
+          "large"
+        ]
+      }
     },
     "Operadores": {
       "hash": "0fde62b8e6c4bebc",
@@ -514,69 +376,194 @@
           "estados_diferentes": 0
         }
       },
-      "mudou": {}
+      "mudou": {
+        "painel": [
+          "compact",
+          "medium",
+          "expanded",
+          "large"
+        ],
+        "config": [
+          "expanded",
+          "compact",
+          "large",
+          "medium"
+        ],
+        "impacto": [
+          "compact",
+          "medium",
+          "expanded",
+          "large"
+        ]
+      }
     }
   },
   "escopo": {
-    "FichaFamilia": {
+    "Catalogo": {
       "rfs": [
-        "RF-BKO-ACAO-002",
-        "RF-BKO-ACAO-004",
-        "RF-BKO-ACAO-005",
-        "RF-BKO-ACAO-006",
-        "RF-BKO-ACAO-009",
-        "RF-BKO-USOIA-003",
-        "RF-BKO-USOIA-005",
-        "RF-BKO-USOIA-007",
-        "RF-BKO-VISAO-003",
-        "RF-BKO-VISAO-004",
-        "RF-BKO-VISAO-005"
+        "RF-BKO-CATBASE-001",
+        "RF-BKO-CATBASE-005",
+        "RF-BKO-CATBASE-006",
+        "RF-BKO-CATBASE-008"
       ],
       "capacidades": [
-        "acoes-de-familia",
-        "uso-do-assistente",
-        "visao-do-usuario-e-da-familia"
+        "gestao-de-catalogo-base"
       ],
-      "telas_sem_mudanca": [
-        "Busca",
-        "UsoDoAssistente"
-      ]
+      "telas_sem_mudanca": []
     },
-    "FichaUsuario": {
+    "Lotes": {
       "rfs": [
-        "RF-BKO-ACESSO-004",
-        "RF-BKO-MCPMEM-001",
-        "RF-BKO-MCPMEM-002",
-        "RF-BKO-ACAO-001",
-        "RF-BKO-ACAO-003",
-        "RF-BKO-ACAO-007",
-        "RF-BKO-ACAO-008",
-        "RF-BKO-ACAO-009",
-        "RF-BKO-VISAO-002",
-        "RF-BKO-VISAO-006"
+        "RF-BKO-CATBASE-002",
+        "RF-BKO-CATBASE-003",
+        "RF-BKO-CATBASE-004",
+        "RF-BKO-CATBASE-007",
+        "RF-BKO-CATBASE-008"
       ],
       "capacidades": [
-        "acesso-de-operadores",
+        "gestao-de-catalogo-base"
+      ],
+      "telas_sem_mudanca": []
+    },
+    "UsoDoAssistente": {
+      "rfs": [
+        "RF-BKO-MCPMEM-003",
+        "RF-BKO-USOIA-001",
+        "RF-BKO-USOIA-002",
+        "RF-BKO-USOIA-004",
+        "RF-BKO-USOIA-005",
+        "RF-BKO-USOIA-006",
+        "RF-BKO-USOIA-007",
+        "RF-BKO-USOIA-008"
+      ],
+      "capacidades": [
         "acesso-mcp-de-membros",
-        "acoes-de-familia",
-        "visao-do-usuario-e-da-familia"
+        "uso-do-assistente"
       ],
       "telas_sem_mudanca": [
-        "Busca",
-        "Entrar",
-        "Operadores",
-        "UsoDoAssistente"
+        "FichaFamilia",
+        "FichaUsuario"
       ]
     }
   },
-  "achados": [],
+  "achados": [
+    {
+      "checagem": "parcial",
+      "tela": "Catalogo",
+      "detalhe": "`mfp-badge` \"Ativo\": 2× → 3×, ou com outra forma em Catalogo: salvo@compact, salvo@expanded, salvo@large, salvo@medium; continua como era em Catalogo: desativar@compact, desativar@expanded, desativar@large, desativar@medium, editar@compact, editar@expanded (+10)",
+      "onde": [
+        "Catalogo:desativar@compact",
+        "Catalogo:desativar@expanded",
+        "Catalogo:desativar@large",
+        "Catalogo:desativar@medium",
+        "Catalogo:editar@compact",
+        "Catalogo:editar@expanded",
+        "Catalogo:editar@large",
+        "Catalogo:editar@medium",
+        "Catalogo:leitura@compact",
+        "Catalogo:leitura@expanded",
+        "Catalogo:leitura@large",
+        "Catalogo:leitura@medium"
+      ],
+      "ocorrencias": 16,
+      "bloqueia": false
+    },
+    {
+      "checagem": "parcial",
+      "tela": "Catalogo",
+      "detalhe": "`mfp-badge` \"Verificado\": saiu em Catalogo: salvo@compact, salvo@expanded, salvo@large, salvo@medium; continua como era em Catalogo: desativar@compact, desativar@expanded, desativar@large, desativar@medium, editar@compact, editar@expanded (+10)",
+      "onde": [
+        "Catalogo:desativar@compact",
+        "Catalogo:desativar@expanded",
+        "Catalogo:desativar@large",
+        "Catalogo:desativar@medium",
+        "Catalogo:editar@compact",
+        "Catalogo:editar@expanded",
+        "Catalogo:editar@large",
+        "Catalogo:editar@medium",
+        "Catalogo:leitura@compact",
+        "Catalogo:leitura@expanded",
+        "Catalogo:leitura@large",
+        "Catalogo:leitura@medium"
+      ],
+      "ocorrencias": 16,
+      "bloqueia": false
+    },
+    {
+      "checagem": "parcial",
+      "tela": "UsoDoAssistente",
+      "detalhe": "`mfp-button` \"Salvar\": saiu em UsoDoAssistente: impacto@compact, impacto@expanded, impacto@large, impacto@medium; continua como era em UsoDoAssistente: config@compact, config@expanded, config@large, config@medium, foraDaFaixa@compact, foraDaFaixa@expanded (+6)",
+      "onde": [
+        "UsoDoAssistente:config@compact",
+        "UsoDoAssistente:config@expanded",
+        "UsoDoAssistente:config@large",
+        "UsoDoAssistente:config@medium",
+        "UsoDoAssistente:foraDaFaixa@compact",
+        "UsoDoAssistente:foraDaFaixa@expanded",
+        "UsoDoAssistente:foraDaFaixa@large",
+        "UsoDoAssistente:foraDaFaixa@medium",
+        "UsoDoAssistente:salvo@compact",
+        "UsoDoAssistente:salvo@expanded",
+        "UsoDoAssistente:salvo@large",
+        "UsoDoAssistente:salvo@medium"
+      ],
+      "ocorrencias": 12,
+      "bloqueia": false
+    },
+    {
+      "checagem": "parcial",
+      "tela": "UsoDoAssistente",
+      "detalhe": "`mfp-button` \"Descartar\": largura/posição/fonte (2, 14, 15) → (2, 13, 15) (vigésimos da tela, px) em UsoDoAssistente: impacto@expanded; continua como era em UsoDoAssistente: config@expanded, foraDaFaixa@expanded, salvo@expanded",
+      "onde": [
+        "UsoDoAssistente:config@expanded",
+        "UsoDoAssistente:foraDaFaixa@expanded",
+        "UsoDoAssistente:salvo@expanded"
+      ],
+      "ocorrencias": 3,
+      "bloqueia": false
+    },
+    {
+      "checagem": "parcial",
+      "tela": "UsoDoAssistente",
+      "detalhe": "`mfp-button` \"Descartar\": largura/posição/fonte (3, 13, 15) → (3, 12, 15) (vigésimos da tela, px) em UsoDoAssistente: impacto@medium; continua como era em UsoDoAssistente: config@medium, foraDaFaixa@medium, salvo@medium",
+      "onde": [
+        "UsoDoAssistente:config@medium",
+        "UsoDoAssistente:foraDaFaixa@medium",
+        "UsoDoAssistente:salvo@medium"
+      ],
+      "ocorrencias": 3,
+      "bloqueia": false
+    },
+    {
+      "checagem": "parcial",
+      "tela": "UsoDoAssistente",
+      "detalhe": "`mfp-button` \"Descartar\": largura/posição/fonte (5, 7, 15) → (5, 12, 15) (vigésimos da tela, px) em UsoDoAssistente: impacto@compact; continua como era em UsoDoAssistente: config@compact, foraDaFaixa@compact, salvo@compact",
+      "onde": [
+        "UsoDoAssistente:config@compact",
+        "UsoDoAssistente:foraDaFaixa@compact",
+        "UsoDoAssistente:salvo@compact"
+      ],
+      "ocorrencias": 3,
+      "bloqueia": false
+    },
+    {
+      "checagem": "parcial",
+      "tela": "Catalogo",
+      "detalhe": "`mfp-button` \"Enviar lote\": largura/posição/fonte (4, 16, 15) → (4, 8, 15) (vigésimos da tela, px) em Catalogo: editar@medium, lista@medium, salvo@medium; continua como era em Catalogo: recusar@medium, sugestoes@medium",
+      "onde": [
+        "Catalogo:recusar@medium",
+        "Catalogo:sugestoes@medium"
+      ],
+      "ocorrencias": 2,
+      "bloqueia": false
+    }
+  ],
   "aceitos": [],
   "resumo": {
     "telas": 9,
     "celulas": 380,
-    "telas_mudadas": 2,
+    "telas_mudadas": 3,
     "bloqueios": 0,
-    "conferir": 0,
+    "conferir": 7,
     "aceitos": 0
   }
 }

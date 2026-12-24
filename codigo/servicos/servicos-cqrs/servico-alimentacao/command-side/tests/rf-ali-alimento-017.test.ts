@@ -4,8 +4,9 @@ import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { type ArtifactItem, applyBaseCatalog, itemHash } from '../src/application/apply-base-catalog.ts';
 import { readBaseCatalogArtifact } from '../src/main/base-catalog-load.ts';
+import { type BaseFood, checkPer100, copyName, NAME_MAX } from '../src/domain/food.ts';
 import { ALLERGENS, CATEGORIES, DIETS, OPTIONAL_NUTRIENTS } from '../src/domain/reference-data.ts';
-import { allergensOf, isDiscard, mapFood } from '../../../../../ferramentas-de-carga/alimentos/mapeamento.ts';
+import { allergensOf, isDiscard, mapFood, tidy } from '../../../../../ferramentas-de-carga/alimentos/mapeamento.ts';
 import type { BaseCatalogLoadStore, StoredBaseItem } from '../src/ports/base-catalog-load.ts';
 
 /** The base catalog partition in memory, with what each call wrote. */
@@ -85,6 +86,16 @@ describe('RF-ALI-ALIMENTO-017 Gerar o catálogo inicial de alimentos e aplicá-l
       for (const d of i.notForDiets) expect(DIETS).toContain(d);
       for (const n of Object.keys(i.nutrientsPer100)) expect(OPTIONAL_NUTRIENTS).toContain(n);
     }
+  });
+
+  it('[RF-ALI-ALIMENTO-017] todo item da carga pode ser copiado e salvo de novo: nome limpo, macros até 100 g e cópia com até 80 caracteres', () => {
+    const { items } = readBaseCatalogArtifact(new URL('../../../../../ferramentas-de-carga/alimentos/artefato/', import.meta.url).pathname);
+    const wrong = (items as unknown as BaseFood[]).filter((i) =>
+      [i.name, i.names!['pt-BR']!].some((n) => n !== n.trim().replace(/\s+/g, ' ') || copyName(n).length === 0 || copyName(n).length > NAME_MAX));
+    expect(wrong.map((i) => i.name)).toEqual([]);
+    expect(() => (items as unknown as BaseFood[]).forEach((i) => checkPer100(i.per100))).not.toThrow();
+    const oil = { ...(items[0] as unknown as BaseFood), name: 'Oil,  flaxseed ', per100: { kcal: 884, proteinG: 0.11, carbsG: 0, fatG: 100 } };
+    expect(tidy(oil as never)).toMatchObject({ name: 'Oil, flaxseed', per100: { kcal: 884, proteinG: 0.11, carbsG: 0, fatG: 99.9 } });
   });
 
   it('[RF-ALI-ALIMENTO-017] C03 Carga aplicada no deploy', async () => {
