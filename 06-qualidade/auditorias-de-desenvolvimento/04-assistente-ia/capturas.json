@@ -370,8 +370,8 @@
       "descricao": "Ajustar a proposta",
       "roteiro": "assistente-ajustar",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 30162)",
-      "sha": "ec8dc9fa8",
-      "capturado_em": "2026-12-24T11:00:50",
+      "sha": "d1fc045cb",
+      "capturado_em": "2026-12-24T11:03:42",
       "origem": "playwright"
     },
     {
@@ -391,8 +391,8 @@
       "descricao": "Ajustar a proposta",
       "roteiro": "assistente-ajustar",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 30162)",
-      "sha": "ec8dc9fa8",
-      "capturado_em": "2026-12-24T11:00:58",
+      "sha": "d1fc045cb",
+      "capturado_em": "2026-12-24T11:03:50",
       "origem": "playwright"
     },
     {
@@ -412,8 +412,8 @@
       "descricao": "Ajustar a proposta",
       "roteiro": "assistente-ajustar",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 30162)",
-      "sha": "ec8dc9fa8",
-      "capturado_em": "2026-12-24T11:01:02",
+      "sha": "d1fc045cb",
+      "capturado_em": "2026-12-24T11:03:54",
       "origem": "playwright"
     },
     {
@@ -433,8 +433,8 @@
       "descricao": "Ajustar a proposta",
       "roteiro": "assistente-ajustar",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 30162)",
-      "sha": "ec8dc9fa8",
-      "capturado_em": "2026-12-24T11:00:54",
+      "sha": "d1fc045cb",
+      "capturado_em": "2026-12-24T11:03:46",
       "origem": "playwright"
     },
     {
