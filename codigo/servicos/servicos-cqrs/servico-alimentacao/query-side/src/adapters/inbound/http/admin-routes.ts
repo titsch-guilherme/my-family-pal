@@ -1,4 +1,5 @@
 import type { AdminApi, AuditSubject } from '@mfp/admin-kit';
+import AdminGetMemberData from '@mfp/contracts/nutrition/admin/queries/AdminGetMemberData.v1.json' with { type: 'json' };
 import AdminGetRecipe from '@mfp/contracts/nutrition/admin/queries/AdminGetRecipe.v1.json' with { type: 'json' };
 import AdminGetWeeklyMenu from '@mfp/contracts/nutrition/admin/queries/AdminGetWeeklyMenu.v1.json' with { type: 'json' };
 import AdminSearchRecipes from '@mfp/contracts/nutrition/admin/queries/AdminSearchRecipes.v1.json' with { type: 'json' };
@@ -7,11 +8,17 @@ import { UnauthorizedError } from '@mfp/service-kit/errors';
 import type { FastifyRequest } from 'fastify';
 import type { AdminMenuQueries } from '../../../application/admin-menu-queries.ts';
 import type { AdminRecipeQueries } from '../../../application/admin-recipe-queries.ts';
+import type { MemberData } from '../../../application/member-data.ts';
 import type { WeeklyMenuQuery } from '../../../application/menu-queries.ts';
 import type { RecipeQuery, SearchRecipesQuery } from '../../../application/recipe-queries.ts';
 import { timeZoneOf } from '../../../domain/local-date.ts';
 
-export type AdminQueryHandlers = AdminRecipeQueries & AdminMenuQueries;
+/** Roles that may see sensitive data (matrix in the README of the module 05). */
+const REVEALS: ReadonlySet<string> = new Set(['platform-admin', 'support']);
+
+export interface AdminQueryHandlers extends AdminRecipeQueries, AdminMenuQueries {
+  readonly memberData: MemberData;
+}
 
 const actorOf = ({ actor }: FastifyRequest): Actor => {
   if (!actor) throw new UnauthorizedError();
@@ -30,4 +37,15 @@ export const registerAdminQueries = (admin: AdminApi, handlers: AdminQueryHandle
     ofFamily,
   );
   admin.query(AdminGetWeeklyMenu, (query: Omit<WeeklyMenuQuery, 'actor'>, _session, request) => handlers.getWeeklyMenu({ ...query, actor: actorOf(request) }), ofFamily);
+  admin.query(
+    AdminGetMemberData,
+    ({ familyId, memberId }: { readonly familyId: string; readonly memberId: string }, { operator }, request) =>
+      handlers.memberData({
+        familyId,
+        memberId,
+        viewer: { operatorId: operator.operatorId, mayReveal: operator.roles.some((role) => REVEALS.has(role)) },
+        timeZone: timeZoneOf(request.headers['x-time-zone']),
+      }),
+    ({ familyId, memberId }) => ({ target: { type: 'member', id: memberId }, familyId }),
+  );
 };

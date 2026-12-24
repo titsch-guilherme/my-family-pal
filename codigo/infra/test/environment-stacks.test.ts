@@ -87,6 +87,7 @@ const PUBLIC_ROUTES = {
 
 /** Functions allowed to write the write table of their service (policy id prefix in the service stack). */
 // BaseCatalogLoad: the base food catalog load applied at deploy, partition CATALOG#base only (ADR-0074 item 3).
+// AdminCommand: the commands of the backoffice, one function per service that has them (ADR-0061).
 const WRITE_TABLE_WRITERS = ['Command', 'AdminCommand', 'TestAccountPurge', 'InviteExpiry', 'Notifications', 'BaseCatalogLoad'];
 const WRITE_ACTIONS = ['dynamodb:PutItem', 'dynamodb:UpdateItem', 'dynamodb:DeleteItem', 'dynamodb:BatchWriteItem'];
 
@@ -150,8 +151,8 @@ describe.each(['dev', 'prod'] as const)('environment app %s', (env) => {
   it.runIf(env === 'dev')('svc-agente: reaches its own table and nothing of the other services', () => {
     const stack = services.find((s) => s.name === 'mfp-dev-svc-agente')!;
     const tables = statements(stack).filter((s) => actions(s).some((action) => action.startsWith('dynamodb:')));
-    // The answers, and the erasure of a deleted account.
-    expect(tables).toHaveLength(2);
+    // The answers, what people send to the team, and the erasure of a deleted account.
+    expect(tables).toHaveLength(3);
     for (const table of tables) {
       expect(actions(table)).not.toContain('dynamodb:Scan');
       expect(new Set(JSON.stringify(table.Resource).match(/mfp-dev-[a-z-]+/g))).toEqual(new Set(['mfp-dev-svc-agente-data']));
