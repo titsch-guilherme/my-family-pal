@@ -1,6 +1,8 @@
 // @vitest-environment jsdom
 import { fireEvent, screen, waitFor } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
+import { createFakeTasksGateway, createFakeTasksState } from '../src/adapters/outbound/fake-tasks-gateway.ts';
+import { FAKE_NOW } from '../src/di/local-adapters.local.ts';
 import { renderTasks } from './harness.tsx';
 
 const type = async (value: string) => fireEvent.change(await screen.findByRole('searchbox', { name: 'Buscar' }), { target: { value } });
@@ -55,6 +57,29 @@ describe('RF-TAR-QUADRO-004 Buscar uma tarefa', () => {
     await type('lav');
     await waitFor(() => expect(calls.search).toHaveBeenCalledTimes(1));
     expect(calls.search.mock.calls[0]?.[0]).toEqual({ familyId: 'familia-guilherme', text: 'lav', today: '2026-12-08' });
+  });
+
+  it('[RF-TAR-QUADRO-004] C01 a task created since the board was read opens when the board is read again', async () => {
+    const state = createFakeTasksState();
+    const fake = createFakeTasksGateway(state, FAKE_NOW);
+    let created = false;
+    await renderTasks('/tasks', {
+      state,
+      gateway: {
+        getBoard: async (period, call) => {
+          const days = await fake.getBoard(period, call);
+          return created ? days : days.map((day) => ({ ...day, members: day.members.map((m) => ({ ...m, occurrences: m.occurrences.filter((o) => o.title !== 'Lavar o banheiro') })) }));
+        },
+      },
+    });
+    await screen.findByRole('region', { name: 'Tarefas de Marina' });
+    expect(screen.queryByText('Lavar o banheiro')).toBeNull();
+    created = true;
+    fireEvent.click(screen.getByRole('link', { name: 'Buscar tarefa' }));
+    await type('banheiro');
+    fireEvent.click(await screen.findByRole('link', { name: /Lavar o banheiro/ }));
+    expect(await screen.findByRole('dialog', { name: 'Lavar o banheiro' })).toBeTruthy();
+    expect(screen.queryByText('Esta tarefa não existe mais.')).toBeNull();
   });
 
   it('[RF-TAR-QUADRO-004] a task with nothing left to come has no day to open', async () => {
