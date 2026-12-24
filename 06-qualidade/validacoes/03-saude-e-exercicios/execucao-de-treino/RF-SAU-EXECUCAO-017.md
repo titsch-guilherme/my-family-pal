@@ -87,7 +87,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 
 | Execução | Data | SHA | Onde | Resultado | Registro e evidência |
 |---|---|---|---|---|---|
-| E1 | 2026-12-24 | `aba48879f` | Local (Vitest; capturas no Chromium) | passou | command-side 268, query-side 131, workouts 330; capturas do resumo já salvo de 99.7% a 100.0% |
+| E1 | 2026-12-24 | `aba48879f` | Local (Vitest; capturas no Chromium) | passou | [PR 558](https://github.com/titsch-guilherme/my-family-pal/pull/558); command-side 268, query-side 131, workouts 330; capturas do resumo já salvo de 99.7% a 100.0% |
 
 ## 3. RNF verificados junto
 

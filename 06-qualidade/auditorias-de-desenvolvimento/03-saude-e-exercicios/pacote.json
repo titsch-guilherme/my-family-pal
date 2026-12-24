@@ -5,7 +5,7 @@
   "itens": {
     "TELA:AvaliacaoCorporal": "4d0d00242650475b",
     "TELA:BibliotecaExercicios": "d4cddfd9d8214427",
-    "TELA:ExecucaoTreino": "1f3f9a955f99efe2",
+    "TELA:ExecucaoTreino": "a1e13e34431c4b73",
     "TELA:Objetivos": "de2b06046e7f60ff",
     "TELA:Progresso": "35fa431d143251b0",
     "TELA:ResumoTreino": "d601fcf1ad1d79ac",
@@ -2267,6 +2267,15 @@
       "sha": "aba48879f",
       "de": "",
       "para": "0ee161d31300cdca"
+    },
+    {
+      "item": "TELA:ExecucaoTreino",
+      "classe": "decisao",
+      "ref": "DEC-1322",
+      "em": "2026-12-24T15:45:48",
+      "sha": "270ab244e",
+      "de": "1f3f9a955f99efe2",
+      "para": "a1e13e34431c4b73"
     }
   ]
 }
