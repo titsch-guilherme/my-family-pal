@@ -4,9 +4,9 @@ import { readYourWritesOf, type HttpClient, type HttpRequest } from '@mfp/web-ne
 import { fireEvent, screen, waitFor, within } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { createHttpHomeGateway } from '../src/adapters/outbound/http-home-gateway.ts';
-import { FAKE_OWN_GOALS, FAKE_OWN_PLAN, FAKE_OWN_TARGETS } from '../src/adapters/outbound/fake-own-home.ts';
+import { FAKE_OWN_GOALS, FAKE_OWN_MENU, FAKE_OWN_PLAN, FAKE_OWN_TARGETS } from '../src/adapters/outbound/fake-own-home.ts';
 import { nextOwnWorkout, type OwnPlan } from '../src/domain/own-home.ts';
-import { close, openTuesday, renderHome, where } from './home-harness.tsx';
+import { at, close, openTuesday, renderHome, where } from './home-harness.tsx';
 
 const TITLE = /^Início$/;
 const open = (state = 'dependente', options: Omit<Parameters<typeof renderHome>[0] & object, 'state' | 'title'> = {}) => renderHome({ ...options, state, title: TITLE });
@@ -83,6 +83,16 @@ describe('RF-IDF-MEMBRO-005 Uso do app pelo dependente com conta vinculada', () 
     expect(await screen.findByText('Objetivo: ganhar resistência')).toBeTruthy();
     expect(screen.queryByRole('alert')).toBeNull();
     expect(ownTargets).toHaveBeenCalledTimes(1);
+  });
+
+  it.each([
+    [2, '2026-12-07', 'late_snack', 'Próxima · Lanche da noite · Iogurte'],
+    [19, '2026-12-09', 'breakfast', 'Próxima · Café da manhã · Amanhã · Iogurte'],
+  ] as const)('[RF-IDF-MEMBRO-005] sem refeição hoje, às %i h o cartão só diz "Amanhã" da refeição de amanhã', async (hour, date, meal, text) => {
+    at(hour);
+    const weekMenu = async (_familyId: string, weekStart: string) => (weekStart === FAKE_OWN_MENU.weekStart ? { ...FAKE_OWN_MENU, meals: [{ date, meal, recipeId: 'R-IOGURTE', recipeName: 'Iogurte' }] } : null);
+    await open('dependente', { gateway: { weekMenu } });
+    expect(await within(await card(MENU)).findByText(text)).toBeTruthy();
   });
 
   it('[RF-IDF-MEMBRO-005] carregando: os três cartões guardam o lugar', async () => {

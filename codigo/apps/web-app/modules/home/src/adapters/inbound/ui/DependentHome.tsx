@@ -134,7 +134,7 @@ export function DependentHome({ data, launched, now }: { readonly data: HomeData
               ))}
             </ul>
           ) : menu.next ? (
-            <Note>{t.home.menuNext(`${MEAL_LABEL[menu.next.meal.meal]()} · ${t.nutrition.tomorrow}`, menu.next.meal.recipeName)}</Note>
+            <Note>{t.home.menuNext(menu.next.tomorrow ? `${MEAL_LABEL[menu.next.meal.meal]()} · ${t.nutrition.tomorrow}` : MEAL_LABEL[menu.next.meal.meal](), menu.next.meal.recipeName)}</Note>
           ) : null}
         </Card>
       ) : null}
