@@ -43,8 +43,8 @@ class MenuScreenshotTest(private val v: Variante<MenuScreens>) {
     }
 
     companion object {
-        private fun semana(rf: String, id: String, roteiro: MenuScreens.() -> Unit) = Caso(listOf(rf), id, 0, true, roteiro)
-        private fun interna(rf: String, id: String, roteiro: MenuScreens.() -> Unit) = Caso(listOf(rf), id, 0, false, roteiro)
+        private fun semana(rf: String, id: String, roteiro: MenuScreens.() -> Unit) = Caso(listOf(rf), id, 0, true, roteiro = roteiro)
+        private fun interna(rf: String, id: String, comFoco: Boolean = false, roteiro: MenuScreens.() -> Unit) = Caso(listOf(rf), id, 0, false, comFoco, roteiro)
 
         /** "Gerando": the panel while the generator works (the fake answers at once, so the state is set directly). */
         @Suppress("UNCHECKED_CAST")
@@ -110,11 +110,11 @@ class MenuScreenshotTest(private val v: Variante<MenuScreens>) {
             semana("RF-ALI-CARDAPIO-008", "cardapio-semana-passada") { week(LocalDate.of(2026, 11, 30)) },
             interna("RF-ALI-CARDAPIO-011", "cardapio-hoje") { today() },
             interna("RF-ALI-COMPRAS-002", "compras-lista") { shopping() },
-            interna("RF-ALI-COMPRAS-004", "compras-adicionar") {
+            interna("RF-ALI-COMPRAS-004", "compras-adicionar", comFoco = true) {
                 shopping()
                 click("Adicionar item")
             },
-            interna("RF-ALI-COMPRAS-004", "compras-editar") {
+            interna("RF-ALI-COMPRAS-004", "compras-editar", comFoco = true) {
                 shopping()
                 click("Parmesão")
             },

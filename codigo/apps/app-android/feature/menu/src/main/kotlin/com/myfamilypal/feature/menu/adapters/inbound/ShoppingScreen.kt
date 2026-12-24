@@ -21,6 +21,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.SnackbarResult
 import androidx.compose.material3.Text
@@ -222,8 +223,10 @@ private fun ShoppingContent(s: ShoppingViewModel.State, online: Boolean, vm: Sho
 @Composable
 private fun MoveSheet(list: ShoppingList, at: Int, onClose: () -> Unit, onMove: (beforeItemId: String?) -> Unit) {
     MfpSheet(onDismiss = onClose, title = stringResource(R.string.shopping_move, list.toBuy[at].name), closeLabel = stringResource(R.string.common_close)) {
-        SheetAction(MenuIcons.MoveUp, stringResource(R.string.shopping_move_up), enabled = at > 0) { onMove(list.toBuy[at - 1].itemId) }
-        SheetAction(MenuIcons.MoveDown, stringResource(R.string.shopping_move_down), enabled = at < list.toBuy.lastIndex) { onMove(list.toBuy.getOrNull(at + 2)?.itemId) }
+        Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            SheetAction(MenuIcons.MoveUp, stringResource(R.string.shopping_move_up), enabled = at > 0) { onMove(list.toBuy[at - 1].itemId) }
+            SheetAction(MenuIcons.MoveDown, stringResource(R.string.shopping_move_down), enabled = at < list.toBuy.lastIndex) { onMove(list.toBuy.getOrNull(at + 2)?.itemId) }
+        }
     }
 }
 
@@ -241,12 +244,14 @@ private fun LoadingRows() {
     }
 }
 
-private val ITEM_TEXT = TextStyle(fontSize = 16.sp, lineHeight = 22.4.sp)
+/** 16/1.4 of the prototype, in the font of the theme. */
+private val ITEM_TEXT: TextStyle
+    @Composable get() = MaterialTheme.typography.bodyLarge.copy(lineHeight = 22.4.sp)
 
 /** The grip hangs 12 dp out of the column, as in the prototype: 44 dp to touch in the 32 it takes of the row. */
 @Composable
 private fun GripButton(item: ShoppingItem, modifier: Modifier, onClick: () -> Unit) {
-    MfpIconButton(MenuIcons.Grip, stringResource(R.string.shopping_move, item.name), onClick, Modifier.offset(x = (-6).dp).requiredSize(44.dp).then(modifier))
+    MfpIconButton(MenuIcons.Grip, stringResource(R.string.shopping_move, item.name), onClick, Modifier.offset(x = (-6).dp).requiredSize(44.dp).then(modifier), quiet = true)
 }
 
 /** One line: the grip (only of what is to buy), the box and the text, or the [field] while it is edited. */
@@ -295,7 +300,7 @@ private fun ItemRow(
                         MenuFormat.shoppingAmount(LocalContext.current.resources, amount, us = units.food == UnitChoice.Food.Us),
                         Modifier.alignByBaseline(),
                         color = c.textSecondary,
-                        style = TextStyle(fontSize = 15.sp, lineHeight = 21.sp, fontFeatureSettings = "tnum"),
+                        style = ITEM_TEXT.copy(fontSize = 15.sp, lineHeight = 21.sp, fontFeatureSettings = "tnum"),
                     )
                 }
             }

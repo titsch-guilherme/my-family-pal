@@ -230,6 +230,8 @@ fun MfpIconButton(
     large: Boolean = false,
     busy: Boolean = false,
     checked: Boolean? = null,
+    /** Glyph of a quieter `Standard` button, such as the grip of a list. */
+    quiet: Boolean = false,
 ) {
     val c = MfpTheme.colors
     val m = modifier.size(if (large) 48.dp else 44.dp).semantics { if (busy) stateDescription = "carregando" }
@@ -257,7 +259,7 @@ fun MfpIconButton(
     when (style) {
         MfpIconButtonStyle.Standard -> IconButton(
             action, m, enabled,
-            colors = IconButtonDefaults.iconButtonColors(contentColor = c.textPrimary, disabledContainerColor = c.bgSubtle, disabledContentColor = c.textDisabled),
+            colors = IconButtonDefaults.iconButtonColors(contentColor = if (quiet) c.textSecondary else c.textPrimary, disabledContainerColor = c.bgSubtle, disabledContentColor = c.textDisabled),
         ) { glyph() }
         MfpIconButtonStyle.Outline -> OutlinedIconButton(
             action, m, enabled,
