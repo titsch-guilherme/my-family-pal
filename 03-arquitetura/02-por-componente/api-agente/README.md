@@ -98,9 +98,13 @@ Modelo, limites e cotas são configuração: [variáveis do serviço](../../../c
 
 **Aviso de emergência** (`RN-IA-LIMITES-017`): vem de uma lista de expressões em português e inglês (`domain/emergency.ts`), nunca do modelo, e aparece mesmo quando o pedido é recusado ou falha.
 
+**Conversa longa** (`RNF-AGENTE-CUSTOS-002`): as últimas 20 mensagens vão inteiras para o modelo. Das 60 anteriores vai um resumo de até 2.500 caracteres, montado pelo serviço sem chamar o modelo: o que a pessoa pediu, cortado em 160 caracteres, e o que foi feito, pelo título dos cartões. O que o filtro de conteúdo recusou fica fora, e se não couber tudo saem os pedidos mais antigos.
+
+**Falta de permissão** (`RF-IA-CONVERSA-007`): quando os dados do cartão já mostram que o serviço recusaria a ação (remover outro adulto sem ser administrador, mudar o nome de outro adulto), a pessoa é avisada na hora, sem cartão. Quem decide continua sendo o serviço.
+
 **Modo treino** (`RF-IA-TREINO-*`, ADR-0065): com o `sessionContext`, o prompt ganha as instruções do treino e as ações valem para a sessão que está na tela. Sessão no serviço: o agente chama os commands de saúde. Sessão no aparelho: ele devolve um `session_action`, e quem grava é o app.
 
-As ações disponíveis estão na [situação do serviço](../../../codigo/servicos/api-agente/README.md#situação). Ainda não entram: cartões de consulta e o resumo do que passa das 20 últimas mensagens.
+As ações disponíveis estão na [situação do serviço](../../../codigo/servicos/api-agente/README.md#situação).
 
 ## Autenticação e autorização
 
@@ -139,7 +143,7 @@ Sem cache de dados de domínio (sempre consulta os serviços). Estado: históric
 | Histórico de teto, limites e exceções | `PK=SETTINGS#CHANGES`, `SK=<changeId>#<campo>` | Sem `ttl` |
 | Resposta de um command de gestão | `PK=IDEMPOTENCY#<operatorId>`, `SK=<chave>` | Com `ttl`; gravada na transação da mudança |
 
-A conversa que a pessoa envia à equipe ao avaliar fica em outra tabela, `mfp-<env>-agente-shared` (`PK=USER#<userId>`, `SK=SHARED#<messageId>`, `ttl` de 30 dias), para que quem a leia não alcance as outras conversas (ADR-0053, item 5). Ela também sai com a conversa e com a conta.
+A conversa que a pessoa envia à equipe ao avaliar fica em outra tabela, `mfp-<env>-agente-shared` (`PK=USER#<userId>`, `SK=SHARED#<messageId>`, `ttl` de 30 dias), para que quem a leia não alcance as outras conversas (ADR-0053, item 5). Ela também sai com a conversa e com a conta. Nenhuma função lê o conteúdo: a permissão delas só busca as chaves e o `conversationId`, para achar o que apagar, e não deixa a gravação nem a exclusão devolverem o item.
 
 Quando a conta é excluída (`EVT-UserAccountDeleted`), a reação `account-erasure` (fila com DLQ e Lambda própria) apaga tudo o que está em `USER#<userId>` e as mensagens das conversas (`RN-IDF-AUTH-010`, `RN-IA-CONVERSA-010`). O registro de ações é auditoria: fica até o `ttl` dele (`RN-IA-LIMITES-010`). O uso por família fica. Quando a família é excluída (`EVT-FamilyDeleted`), a mesma reação apaga a exceção e a pausa dela e o nome dela dos itens de uso, e o painel mostra o id (`DEC-1443`).
 
