@@ -1,4 +1,4 @@
-import type { ConnectedClient, ConnectedClients } from '../../domain/connected-client.ts';
+import type { ConnectedClient, ConnectedClients, RegisteredClient } from '../../domain/connected-client.ts';
 
 /** Today at that time, as in the approved prototype. */
 const today = (hours: number, minutes: number): Date => {
@@ -17,9 +17,18 @@ export function createFakeConnectedClients(): ConnectedClients {
     { id: 'con_code', name: 'Claude Code', kind: 'mcp', connectedAt: today(8, 0), lastUsedAt: today(11, 14), current: false },
     { id: 'con_claude', name: 'Claude', kind: 'mcp', connectedAt: today(9, 12), lastUsedAt: today(9, 40), current: false },
   ];
+  let registered: readonly RegisteredClient[] = [
+    { name: 'Claude Code', kind: 'mcp', redirect: 'http://localhost (porta livre)', sessions: [{ id: 'con_code_rafa', operatorName: 'Rafa' }, { id: 'con_code_bia', operatorName: 'Bia' }] },
+    { name: 'Claude Desktop', kind: 'mcp', redirect: 'http://localhost (porta livre)', sessions: [] },
+    { name: 'Script de importação', kind: 'api', redirect: null, sessions: [{ id: 'con_script', operatorName: 'Caio' }] },
+  ];
   return {
     list: async () => (sessionStorage.getItem(CLIENTS_KEY) === 'only-this' ? clients.filter((c) => c.current) : clients),
-    disconnect: async (id) => void (clients = clients.filter((c) => c.id !== id)),
+    registered: async () => registered,
+    disconnect: async (id) => {
+      clients = clients.filter((c) => c.id !== id);
+      registered = registered.map((client) => ({ ...client, sessions: client.sessions.filter((session) => session.id !== id) }));
+    },
     disconnectAll: async () => void (clients = []),
   };
 }

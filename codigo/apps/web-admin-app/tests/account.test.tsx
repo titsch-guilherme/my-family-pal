@@ -108,3 +108,79 @@ describe('connected clients (RF-BKO-MCP-007)', () => {
     expect(sent.map(({ name }) => name)).toEqual(['AdminSignOutEverywhere', 'AdminSignOutEverywhere']);
   });
 });
+
+describe('clients of the team (RF-BKO-MCP-007)', () => {
+  const REGISTERED = [
+    { client: 'Claude Code', kind: 'mcp', redirect: 'http://localhost:8765/callback' },
+    { client: 'Claude', kind: 'mcp', redirect: 'https://claude.ai/callback' },
+  ];
+  const TEAM = [PANEL, connection('con_rafa', 'Claude Code', 'mcp', { operatorId: 'op_2', operatorName: 'Rafa' }), CODE, connection('con_bia_2', 'Claude Code', 'mcp'), SCRIPT];
+  /** `failing` is a connection the API does not manage to end. */
+  function teamApi({ roles = ['platform-admin'] as Parameters<typeof operator>[0], failing = '' } = {}) {
+    let items = TEAM;
+    const ended: unknown[] = [];
+    const answer = (url: string, init?: RequestInit): Response => {
+      if (url.includes('AdminGetMyOperator')) return operator(roles);
+      if (url.includes('AdminListOperators')) return Response.json({ items: [], nextCursor: null });
+      // Two pages, so what is counted is the whole team.
+      if (url.includes('AdminListConnectedClients')) {
+        const second = url.includes('cursor=');
+        return Response.json({ items: second ? items.slice(2) : items.slice(0, 2), registeredClients: REGISTERED, nextCursor: second ? null : 'page-2' });
+      }
+      const { connectionId, dryRun } = JSON.parse(String(init?.body)) as { connectionId: string; dryRun?: boolean };
+      if (connectionId === failing) return problem(503, 'unavailable');
+      if (dryRun) return Response.json({ result: { confirmationId: `conf_${connectionId}` } });
+      ended.push(connectionId);
+      items = items.filter((c) => c.connectionId !== connectionId);
+      return Response.json({ result: {} });
+    };
+    return { answer, ended, recover: () => void (failing = '') };
+  }
+
+  it('[RF-BKO-MCP-007] C01 lists the clients that may ask for a sign-in and who is using each one', async () => {
+    const { requests } = await open('/operators', teamApi().answer);
+    await userEvent.click(await screen.findByRole('tab', { name: 'Clientes MCP e API' }));
+    expect((await rowOf('Claude Code')).textContent).toBe('Claude CodeMCPhttp://localhost:8765/callback3 (Rafa, Bia)Revogar');
+    expect((await rowOf('Claude')).textContent).toBe('ClaudeMCPhttps://claude.ai/callback0Revogar');
+    // In use without being registered: it still has to be possible to end its access.
+    expect((await rowOf('Script de importação')).textContent).toBe('Script de importaçãoAPI—1 (Bia)Revogar');
+    expect(screen.queryByText('Painel')).toBeNull();
+    expect(screen.getByRole<HTMLButtonElement>('button', { name: 'Revogar: Claude' }).disabled).toBe(true);
+    expect(requests.filter((url) => url.includes('AdminListConnectedClients')).some((url) => url.includes('operatorId'))).toBe(false);
+    await expectAccessible();
+    await userEvent.click(screen.getByRole('tab', { name: 'Pessoas' }));
+    expect(await screen.findByText('O que cada papel pode fazer')).toBeTruthy();
+  });
+
+  it('[RF-BKO-MCP-007] C02 revokes every sign-in open in that client, after asking, and no other', async () => {
+    const { answer, ended } = teamApi();
+    await open('/operators?tab=clients', answer);
+    await userEvent.click(await button('Revogar: Claude Code'));
+    expect(await screen.findByText('Desconectar Claude Code?')).toBeTruthy();
+    expect(ended).toEqual([]);
+    await userEvent.click(await button('Revogar'));
+    expect(await screen.findByText('Claude Code foi desconectado.')).toBeTruthy();
+    expect([...ended].sort()).toEqual(['con_bia_2', 'con_code', 'con_rafa']);
+    await waitFor(async () => expect((await rowOf('Claude Code')).textContent).toContain('callback0'));
+    expect((await rowOf('Script de importação')).textContent).toContain('1 (Bia)');
+  });
+
+  it('[RF-BKO-MCP-007] C02 says so when one sign-in could not be ended, and a new try ends it', async () => {
+    const { answer, ended, recover } = teamApi({ failing: 'con_rafa' });
+    await open('/operators?tab=clients', answer);
+    await userEvent.click(await button('Revogar: Claude Code'));
+    await userEvent.click(await button('Revogar'));
+    expect(await screen.findByText('Não deu para confirmar se a mudança foi feita. Confira a lista antes de tentar de novo.')).toBeTruthy();
+    expect([...ended].sort()).toEqual(['con_bia_2', 'con_code']);
+    recover();
+    await userEvent.click(await button('Revogar'));
+    expect(await screen.findByText('Claude Code foi desconectado.')).toBeTruthy();
+    expect(ended).toContain('con_rafa');
+  });
+
+  it('[RF-BKO-MCP-007] C01 keeps the tab from who does not manage the operators', async () => {
+    const { requests } = await open('/operators?tab=clients', teamApi({ roles: ['support'] }).answer);
+    expect(await screen.findByText('Seu papel não permite esta ação.')).toBeTruthy();
+    expect(requests.some((url) => url.includes('AdminListConnectedClients'))).toBe(false);
+  });
+});

@@ -1,6 +1,6 @@
-import { Badge, Banner, Button, Dialog, EmptyState, useSnackbar } from '@mfp/ui';
+import { Badge, Button, EmptyState, useSnackbar } from '@mfp/ui';
 import { useState } from 'react';
-import { momentText, useConnectedClients, useDisconnectAll, useDisconnectClient, type ConnectedClient } from '../modules/operator-access/index.ts';
+import { ConfirmDialog, momentText, useConnectedClients, useDisconnectAll, useDisconnectClient, type ConnectedClient } from '../modules/operator-access/index.ts';
 import { useOperator, useSignOut } from './OperatorGate.tsx';
 import { t } from './texts.ts';
 
@@ -51,43 +51,6 @@ function ClientsTable(props: { readonly clients: readonly ConnectedClient[]; rea
     </div>
   );
 }
-
-interface ConfirmProps {
-  readonly title: string;
-  readonly body: string;
-  readonly confirm: string;
-  readonly busy: boolean;
-  readonly failed: boolean;
-  readonly onConfirm: () => void;
-  readonly onClose: () => void;
-}
-
-const ConfirmDialog = ({ title, body, confirm, busy, failed, onConfirm, onClose }: ConfirmProps) => (
-  <Dialog
-    open
-    alert
-    dismissible={!busy}
-    title={title}
-    body={body}
-    onClose={onClose}
-    actions={
-      <>
-        <Button variant="text" disabled={busy} onClick={onClose}>
-          {t.ops.cancel}
-        </Button>
-        <Button variant="danger" busy={busy} onClick={onConfirm}>
-          {confirm}
-        </Button>
-      </>
-    }
-  >
-    {failed ? (
-      <Banner tone="danger" role="alert">
-        {t.ops.actionFailed}
-      </Banner>
-    ) : null}
-  </Dialog>
-);
 
 /** RF-BKO-MCP-007: where the sign-in of the operator is open, and how to end one connection or all of them. */
 export function AccountPage() {
@@ -151,7 +114,7 @@ export function AccountPage() {
           body={t.opsAccount.signOutBody}
           confirm={t.opsAccount.signOutConfirm}
           busy={disconnectAll.isPending || disconnectAll.isSuccess}
-          failed={disconnectAll.isError}
+          error={disconnectAll.isError ? t.ops.actionFailed : null}
           onConfirm={() => disconnectAll.mutate(undefined, { onSuccess: () => void signOut() })}
           onClose={close}
         />
@@ -161,7 +124,7 @@ export function AccountPage() {
           body={t.opsAccount.disconnectBody}
           confirm={t.opsAccount.disconnect}
           busy={disconnect.isPending}
-          failed={disconnect.isError}
+          error={disconnect.isError ? t.ops.actionFailed : null}
           onConfirm={() => end(asked)}
           onClose={close}
         />

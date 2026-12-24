@@ -1,5 +1,7 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
+import { revokeClient } from '../../../application/revoke-client.ts';
 import { useOperatorAccessDependencies } from '../../../di/operator-access-dependencies.tsx';
+import type { RegisteredClient } from '../../../domain/connected-client.ts';
 
 const CLIENTS_KEY = 'connected-clients';
 
@@ -13,6 +15,20 @@ export function useDisconnectClient() {
   const queries = useQueryClient();
   return useMutation({
     mutationFn: (id: string) => connectedClients.disconnect(id),
+    onSettled: () => queries.invalidateQueries({ queryKey: [CLIENTS_KEY] }),
+  });
+}
+
+export function useRegisteredClients() {
+  const { connectedClients } = useOperatorAccessDependencies();
+  return useQuery({ queryKey: [CLIENTS_KEY, 'registered'], queryFn: ({ signal }) => connectedClients.registered({ signal }) });
+}
+
+export function useRevokeClient() {
+  const { connectedClients } = useOperatorAccessDependencies();
+  const queries = useQueryClient();
+  return useMutation({
+    mutationFn: (client: RegisteredClient) => revokeClient(connectedClients, client),
     onSettled: () => queries.invalidateQueries({ queryKey: [CLIENTS_KEY] }),
   });
 }

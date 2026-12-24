@@ -1,5 +1,5 @@
 {
-  "descricao": "O que capturar do backoffice (web-admin-app). As rotas usam os dados de exemplo do build local (`?state=` escolhe o caso) e só existem nele (ADR-0067). Só `expanded` e `large`: o painel não tem layout próprio para telas estreitas. O módulo ainda não tem código; a rota é conferida na implementação de cada capacidade. Nas capturas de Operadores e da Trilha, `prototipo_ocultar` tira do protótipo o que ainda não foi construído (Lotes e a aba Clientes MCP e API): tirar cada seletor quando a área dele for entregue. O código do autenticador não tem captura: a página é do login gerenciado do Cognito (DEC-1201).",
+  "descricao": "O que capturar do backoffice (web-admin-app). As rotas usam os dados de exemplo do build local (`?state=` escolhe o caso) e só existem nele (ADR-0067). Só `expanded` e `large`: o painel não tem layout próprio para telas estreitas. O módulo ainda não tem código; a rota é conferida na implementação de cada capacidade. Nas capturas de Operadores e da Trilha, `prototipo_ocultar` tira do protótipo o que ainda não foi construído (Lotes): tirar o seletor quando a área for entregue. O código do autenticador não tem captura: a página é do login gerenciado do Cognito (DEC-1201).",
   "capturas": [
     {
       "id": "bko-busca-resultados",
@@ -1511,8 +1511,7 @@
         ]
       },
       "prototipo_ocultar": [
-        ".mfp-nav-rail__item[href*=\"Lotes\"]",
-        ".mfp-tabs__tab:nth-child(2)"
+        ".mfp-nav-rail__item[href*=\"Lotes\"]"
       ]
     },
     {
@@ -1562,8 +1561,7 @@
         ]
       },
       "prototipo_ocultar": [
-        ".mfp-nav-rail__item[href*=\"Lotes\"]",
-        ".mfp-tabs__tab:nth-child(2)"
+        ".mfp-nav-rail__item[href*=\"Lotes\"]"
       ]
     },
     {
@@ -1622,8 +1620,7 @@
         ]
       },
       "prototipo_ocultar": [
-        ".mfp-nav-rail__item[href*=\"Lotes\"]",
-        ".mfp-tabs__tab:nth-child(2)"
+        ".mfp-nav-rail__item[href*=\"Lotes\"]"
       ]
     },
     {
@@ -1666,8 +1663,7 @@
         ]
       },
       "prototipo_ocultar": [
-        ".mfp-nav-rail__item[href*=\"Lotes\"]",
-        ".mfp-tabs__tab:nth-child(2)"
+        ".mfp-nav-rail__item[href*=\"Lotes\"]"
       ]
     },
     {
@@ -1715,8 +1711,7 @@
         ]
       },
       "prototipo_ocultar": [
-        ".mfp-nav-rail__item[href*=\"Lotes\"]",
-        ".mfp-tabs__tab:nth-child(2)"
+        ".mfp-nav-rail__item[href*=\"Lotes\"]"
       ]
     },
     {
@@ -1759,8 +1754,7 @@
         ]
       },
       "prototipo_ocultar": [
-        ".mfp-nav-rail__item[href*=\"Lotes\"]",
-        ".mfp-tabs__tab:nth-child(2)"
+        ".mfp-nav-rail__item[href*=\"Lotes\"]"
       ]
     },
     {
@@ -1808,8 +1802,7 @@
         ]
       },
       "prototipo_ocultar": [
-        ".mfp-nav-rail__item[href*=\"Lotes\"]",
-        ".mfp-tabs__tab:nth-child(2)"
+        ".mfp-nav-rail__item[href*=\"Lotes\"]"
       ]
     },
     {
@@ -1849,8 +1842,7 @@
         ]
       },
       "prototipo_ocultar": [
-        ".mfp-nav-rail__item[href*=\"Lotes\"]",
-        ".mfp-tabs__tab:nth-child(2)"
+        ".mfp-nav-rail__item[href*=\"Lotes\"]"
       ]
     },
     {
@@ -1895,8 +1887,7 @@
         ]
       },
       "prototipo_ocultar": [
-        ".mfp-nav-rail__item[href*=\"Lotes\"]",
-        ".mfp-tabs__tab:nth-child(2)"
+        ".mfp-nav-rail__item[href*=\"Lotes\"]"
       ]
     },
     {
@@ -1953,12 +1944,15 @@
         "web"
       ],
       "web": {
-        "rota": "operators?state=clientes",
+        "rota": "operators?tab=clients",
         "tamanhos": [
           "expanded",
           "large"
         ]
-      }
+      },
+      "prototipo_ocultar": [
+        ".mfp-nav-rail__item[href*=\"Lotes\"]"
+      ]
     },
     {
       "id": "bko-trilha-lista",

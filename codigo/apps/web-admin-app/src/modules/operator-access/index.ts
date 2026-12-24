@@ -2,6 +2,7 @@
 export { useActivityLog, useOperatorAccess, useSessionWatch } from './adapters/inbound/ui/use-operator-access.ts';
 export { useActionRequest, useApproveAction } from './adapters/inbound/ui/use-action-request.ts';
 export { useConnectedClients, useDisconnectAll, useDisconnectClient } from './adapters/inbound/ui/use-connected-clients.ts';
+export { ConfirmDialog } from './adapters/inbound/ui/ConfirmDialog.tsx';
 export { momentText } from './adapters/inbound/ui/moment.ts';
 export { OperatorAccessProvider } from './di/operator-access-dependencies.tsx';
 export { roleNames } from './adapters/inbound/ui/texts.ts';

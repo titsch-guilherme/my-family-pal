@@ -23962,7 +23962,8 @@
         "web:admin-shell",
         "web:admin-users-families",
         "web:admin-assistant",
-        "web:admin-audit"
+        "web:admin-audit",
+        "web:admin-operators"
       ]
     },
     "ops.channelMcp": {
@@ -23972,7 +23973,8 @@
         "web:admin-shell",
         "web:admin-users-families",
         "web:admin-assistant",
-        "web:admin-audit"
+        "web:admin-audit",
+        "web:admin-operators"
       ]
     },
     "ops.undo": {
@@ -28592,14 +28594,16 @@
         "client"
       ],
       "destinos": [
-        "web:admin-shell"
+        "web:admin-shell",
+        "web:admin-operators"
       ]
     },
     "opsAccount.disconnectBody": {
       "en-US": "Its access ends now. To use it again, sign in from the client.",
       "pt-BR": "O acesso dele termina agora. Para usar de novo, entre outra vez pelo cliente.",
       "destinos": [
-        "web:admin-shell"
+        "web:admin-shell",
+        "web:admin-operators"
       ]
     },
     "opsAccount.disconnected": {
@@ -28609,7 +28613,8 @@
         "client"
       ],
       "destinos": [
-        "web:admin-shell"
+        "web:admin-shell",
+        "web:admin-operators"
       ]
     },
     "opsAccount.signOutTitle": {
