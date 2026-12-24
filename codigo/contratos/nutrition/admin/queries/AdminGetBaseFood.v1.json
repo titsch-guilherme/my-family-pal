@@ -54,6 +54,12 @@
           "minLength": 1,
           "maxLength": 64,
           "description": "Identificador opaco (ULID)."
+        },
+        "cursor": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 512,
+          "description": "Cursor opaco da próxima página."
         }
       },
       "required": [
@@ -381,12 +387,26 @@
             ]
           },
           "minItems": 0,
-          "maxItems": 200
+          "maxItems": 100
+        },
+        "nextCursor": {
+          "oneOf": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 512,
+              "description": "Cursor opaco da próxima página."
+            },
+            {
+              "type": "null"
+            }
+          ]
         }
       },
       "required": [
         "item",
-        "history"
+        "history",
+        "nextCursor"
       ]
     }
   },

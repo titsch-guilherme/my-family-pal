@@ -32,6 +32,33 @@ describe('RF-BKO-CATBASE-008 C01: histórico do item', () => {
     expect(body.item.values).toEqual({ kcal: 61.3, proteinG: 1, carbsG: 4.4, fatG: 2.2 });
   });
 
+  it('dá no máximo 100 alterações por vez, e o cursor segue até a carga sem repetir nem pular', async () => {
+    const changes = Array.from({ length: 200 }, (_, index) => entry(index + 2));
+    const api = makeManagement([managedFood({ foodId: 'yogurt', version: 201 }), managedFood({ foodId: 'juice' })], { yogurt: changes });
+    const versions: number[][] = [];
+    let cursor: string | null = null;
+    do {
+      const { body } = await api.query('AdminGetBaseFood', { baseFoodId: 'yogurt', ...(cursor ? { cursor } : {}) });
+      versions.push(body.history.map((h: { version: number }) => h.version));
+      cursor = body.nextCursor;
+      if (cursor) expect((await api.query('AdminGetBaseFood', { baseFoodId: 'juice', cursor })).status).toBe(400);
+    } while (cursor);
+    expect(versions.map((page) => page.length)).toEqual([100, 100, 1]);
+    expect(versions.flat()).toEqual(Array.from({ length: 201 }, (_, index) => 201 - index));
+  });
+
+  it('lê no DynamoDB só as versões anteriores ao cursor', async () => {
+    const asked: Record<string, unknown>[] = [];
+    const client = { send: async ({ input }: { input: Record<string, unknown> }) => (asked.push(input), { Items: [] }) };
+    const catalog = new DynamoManagedBaseCatalog(client as never, 'write');
+    await catalog.history('yogurt', { limit: 101 });
+    await catalog.history('yogurt', { limit: 101, before: 102 });
+    expect(asked.map(({ ExpressionAttributeValues: values }) => values)).toEqual([
+      { ':pk': 'CATALOG#base-history', ':oldest': 'yogurt#00000000', ':newest': 'yogurt#99999999' },
+      { ':pk': 'CATALOG#base-history', ':oldest': 'yogurt#00000000', ':newest': 'yogurt#00000101' },
+    ]);
+  });
+
   it('um item criado pelo backoffice não mostra a carga', async () => {
     const api = makeManagement([managedFood({ foodId: 'new', loadedAt: undefined })], { new: [entry(1, { changes: [] })] });
     expect((await api.query('AdminGetBaseFood', { baseFoodId: 'new' })).body.history.map((h: { channel: string }) => h.channel)).toEqual(['web']);
