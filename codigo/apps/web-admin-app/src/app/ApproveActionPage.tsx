@@ -52,7 +52,9 @@ export function ApproveActionPage() {
           </>
         ) : null}
       </dl>
-      <Banner className="admin-access__note">{t.opsLogin.approveNote}</Banner>
+      <Banner className="admin-access__note">
+        <p className="mfp-banner__body">{t.opsLogin.approveNote}</p>
+      </Banner>
       <p className="mfp-text-caption mfp-text-secondary admin-access__until">{t.opsLogin.approveUntil(timeOf(expiresAt))}</p>
       {isFailed ? (
         <Banner tone="danger" role="alert" className="admin-access__note">

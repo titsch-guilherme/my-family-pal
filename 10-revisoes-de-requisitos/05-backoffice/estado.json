@@ -1845,6 +1845,20 @@
           "hash": "0d194e6f594b9748"
         },
         {
+          "rodada": "2026-12-24-r50",
+          "data": "2026-12-24",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: soma de conteúdos já aprovados",
+          "divergencias": [
+            "DIV-1463"
+          ],
+          "hash": "e6f552f56ada1cb7",
+          "hash_anterior": "0d194e6f594b9748",
+          "feedback": "correção mecânica (DEC-054: soma de conteúdos já aprovados); DIV-1463"
+        },
+        {
           "rodada": "2026-12-24-r51",
           "data": "2026-12-24",
           "revisor": "Guilherme",
@@ -1854,11 +1868,11 @@
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-24-r51",
+      "rodada": "2026-12-24-r50",
       "data": "2026-12-24",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "67589f0a61ca931f"
+      "hash": "e6f552f56ada1cb7"
     },
     "ADR:ADR-0060": {
       "tipo": "ADR",
@@ -3963,6 +3977,20 @@
           "hash": "b52b7813fca6ad0b"
         },
         {
+          "rodada": "2026-12-24-r50",
+          "data": "2026-12-24",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: soma de conteúdos já aprovados",
+          "divergencias": [
+            "DIV-1463"
+          ],
+          "hash": "5d01784c9dc2cdd6",
+          "hash_anterior": "b52b7813fca6ad0b",
+          "feedback": "correção mecânica (DEC-054: soma de conteúdos já aprovados); DIV-1463"
+        },
+        {
           "rodada": "2026-12-24-r51",
           "data": "2026-12-24",
           "revisor": "Guilherme",
@@ -3972,11 +4000,11 @@
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-24-r51",
+      "rodada": "2026-12-24-r50",
       "data": "2026-12-24",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "0877e37b47c6409e"
+      "hash": "5d01784c9dc2cdd6"
     },
     "CT:RF-BKO-MCPMEM-001": {
       "tipo": "CT",
