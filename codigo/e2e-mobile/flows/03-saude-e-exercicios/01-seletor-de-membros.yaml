@@ -1,5 +1,5 @@
 appId: ${APP_ID}
-name: "[RF-SAU-TREINO-001] 01 seletor de membros"
+name: "[RF-SAU-TREINO-001][RF-SAU-TREINO-019] 01 seletor de membros e padrões de treino"
 tags:
   - 03-saude-e-exercicios
   - and
@@ -11,11 +11,14 @@ onFlowComplete:
 # cria a família com dois dependentes, o primeiro com nome longo, e abre os Treinos de cada um pelo seletor.
 # Feedback de 2026-12-18: no Android o último chip encolhia e o nome quebrava letra por letra; agora a linha rola para
 # o lado, como no Diário.
+# Depois a pessoa muda os próprios padrões de treino em Preferências e os da Maya no perfil dela, e cada exercício novo
+# entra com os do dono do treino.
 #
 # Só Android por enquanto: o iPhone já rolava e ainda não foi percorrido contra dev.
 #
 # Cobre (requisito · caso), como registra a matriz de cobertura do módulo:
 #   RF-SAU-TREINO-001 · C03 Outro adulto (aqui, os membros da família pelo seletor, com nome longo)
+#   RF-SAU-TREINO-019 · C01 Mudar os padrões, C04 Padrões de quem monta para outro, C05 Responsável define os do dependente
 
 # Pré-voo: conta de teste vazia; entra, aceita os termos e cria a família.
 - runScript:
@@ -76,3 +79,131 @@ onFlowComplete:
 - extendedWaitUntil:
     visible: "Treinos do Bianca Titschkoski de Almeida.*"
     timeout: 30000
+
+# Padrões de treino (RF-SAU-TREINO-019). Antes de mudar qualquer padrão, um treino próprio com o supino: 3 × 12.
+- swipe:
+    from: "Bianca Titschkoski de Almeida"
+    direction: RIGHT
+- tapOn: "Você"
+- extendedWaitUntil:
+    visible: "Nenhum treino ainda"
+    timeout: 30000
+- runFlow: ../../subflows/abrir-novo-treino.yaml
+- runFlow:
+    file: ../../subflows/escolher-exercicio.yaml
+    env:
+      BUSCA: "supino reto"
+      EXERCICIO: "Supino reto com barra"
+- extendedWaitUntil:
+    visible: ".*1 exercício.*"
+    timeout: 30000
+
+# C01: os próprios padrões, em Seu perfil > Preferências; a linha mostra o resumo do que foi salvo.
+- runFlow:
+    file: ../../subflows/abrir-proprio-perfil.yaml
+    env:
+      NOME: "Lia Teste"
+- scrollUntilVisible:
+    element: "Preferências"
+    direction: DOWN
+- tapOn: "Preferências"
+- extendedWaitUntil:
+    visible: ".*3 × 12.*descanso 1:30.*"
+    timeout: 30000
+- runFlow:
+    file: ../../subflows/salvar-padroes-de-treino.yaml
+    env:
+      SERIES: "4"
+      REPETICOES: "10"
+      SEGUNDOS: "45"
+      DESCANSO: "2:00"
+- extendedWaitUntil:
+    visible: ".*4 × 10.*descanso 2:00.*"
+    timeout: 10000
+- takeScreenshot: ${PLAT}-e2e-03-01-padroes-de-treino
+- runFlow: ../../subflows/voltar-de-preferencias.yaml
+- runFlow: ../../subflows/voltar-para-familia.yaml
+
+# C05: os da Maya, no perfil dela, com 2 séries.
+- scrollUntilVisible:
+    element: "Maya.*"
+    direction: DOWN
+- tapOn: "Maya.*"
+- extendedWaitUntil:
+    visible: "Você controla tudo"
+    timeout: 30000
+- runFlow:
+    file: ../../subflows/salvar-padroes-de-treino.yaml
+    env:
+      SERIES: "2"
+      REPETICOES: "12"
+      SEGUNDOS: "60"
+      DESCANSO: "1:30"
+
+# C01: no treino próprio, a remada entra com 4 × 10 e 2:00, e o supino continua com 3 × 12.
+- tapOn: "Saúde"
+- extendedWaitUntil:
+    visible: ".*1 exercício.*"
+    timeout: 30000
+- tapOn: ".*1 exercício.*"
+- extendedWaitUntil:
+    visible: "Adicionar exercício"
+    timeout: 20000
+- tapOn: "Adicionar exercício"
+- runFlow:
+    file: ../../subflows/escolher-exercicio.yaml
+    env:
+      BUSCA: "remada curvada"
+      EXERCICIO: "Remada curvada com barra"
+# O Android volta à lista de treinos; o iPhone fica no treino.
+- runFlow:
+    when:
+      platform: Android
+    commands:
+      - extendedWaitUntil:
+          visible: ".*2 exercícios.*"
+          timeout: 30000
+      - tapOn: ".*2 exercícios.*"
+- extendedWaitUntil:
+    visible: "Ações de Remada curvada com barra"
+    timeout: 30000
+- assertVisible:
+    text: "3 × 12"
+    below: "Supino reto com barra"
+    above: "Remada curvada com barra"
+- assertVisible:
+    text: "4 × 10"
+    below: "Remada curvada com barra"
+- takeScreenshot: ${PLAT}-e2e-03-01-exercicio-com-os-padroes
+- tapOn: "Ações de Remada curvada com barra"
+- extendedWaitUntil:
+    visible: ".*4 × 10 · 2:00.*"
+    timeout: 10000
+- tapOn: "Fechar"
+- runFlow: ../../subflows/voltar.yaml
+
+# C04: o treino montado para a Maya usa os padrões dela, não os de quem monta.
+- extendedWaitUntil:
+    visible: "Bianca Titschkoski de Almeida"
+    timeout: 20000
+- swipe:
+    from: "Bianca Titschkoski de Almeida"
+    direction: LEFT
+- tapOn: "Maya"
+- extendedWaitUntil:
+    visible: "Treinos do Maya.*"
+    timeout: 30000
+- runFlow: ../../subflows/abrir-novo-treino.yaml
+- runFlow:
+    file: ../../subflows/escolher-exercicio.yaml
+    env:
+      BUSCA: "supino reto"
+      EXERCICIO: "Supino reto com barra"
+- extendedWaitUntil:
+    visible: ".*1 exercício.*"
+    timeout: 30000
+- tapOn: ".*1 exercício.*"
+- extendedWaitUntil:
+    visible: "2 × 12"
+    timeout: 20000
+- takeScreenshot: ${PLAT}-e2e-03-01-treino-do-dependente
