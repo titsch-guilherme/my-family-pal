@@ -1,7 +1,7 @@
 {
   "modulo": "05-backoffice",
-  "sha": "d83e8317c",
-  "gerado_em": "2026-12-24T11:10:09",
+  "sha": "2fe77658c",
+  "gerado_em": "2026-12-24T11:50:50",
   "tamanhos": [
     "compact",
     "medium",
@@ -202,13 +202,14 @@
     "Trilha": {
       "prototipo": "05-design/telas/3-aprovado/backoffice/Trilha/Trilha.dc.html",
       "etapa": "3-aprovado",
-      "hash": "0e004162b2b8a7f1",
+      "hash": "8b066feaa9960b2b",
       "estados": [
         "lista",
         "filtrada",
-        "exportar"
+        "exportar",
+        "proprias"
       ],
-      "renderizacoes": 12,
+      "renderizacoes": 16,
       "achados": [],
       "aceitos": [],
       "textos_fora": [],
@@ -252,8 +253,8 @@
   },
   "resumo": {
     "telas": 9,
-    "estados": 87,
-    "renderizacoes": 348,
+    "estados": 88,
+    "renderizacoes": 352,
     "bloqueios": 0,
     "aceitos": 0,
     "por_checagem": {

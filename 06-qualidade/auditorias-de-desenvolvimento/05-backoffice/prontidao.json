@@ -1,14 +1,16 @@
 {
   "modulo": "05-backoffice",
-  "sha": "d83e8317c",
-  "data": "2026-12-24T11:19:45",
-  "pronto": true,
-  "bloqueios": 0,
+  "sha": "2fe77658c",
+  "data": "2026-12-24T12:01:27",
+  "pronto": false,
+  "bloqueios": 1,
   "secoes": [
     {
       "chave": "requisitos",
       "titulo": "Requisitos aprovados e sem mudança depois",
-      "bloqueios": [],
+      "bloqueios": [
+        "1 item(ns) aprovados e alterados depois (nova rodada, ou `recarimbar` se a correção foi mecânica): ART-TEXTOS"
+      ],
       "avisos": [],
       "resumo": "63 de 63 RFs prontos"
     },
@@ -17,7 +19,7 @@
       "titulo": "Protótipos: auditoria do gabarito (controles nativos, tamanho zero, vazamento, classes, estados)",
       "bloqueios": [],
       "avisos": [],
-      "resumo": "348 renderizações em 9 telas"
+      "resumo": "352 renderizações em 9 telas"
     },
     {
       "chave": "consistencia",
@@ -27,11 +29,13 @@
         "FichaUsuario [parcial] `mfp-badge` \"Ativa\": saiu em FichaUsuario: confirmarBloqueio@compact, confirmarBloqueio@expanded, confirmarBloqueio@large, confirmarBloqueio@medium, encerrarSessoes@compact, encerrarSessoes@expanded (+26); continua como era em FichaFamilia: assistentePausado@compact, assistentePausado@expanded, assistentePausado@large, assistentePausado@medium, pausaPessoa@compact, pausaPessoa@expanded (+14)",
         "FichaFamilia [parcial] `mfp-badge` \"Ativo\": 1× → 2×, ou com outra forma em FichaFamilia: bloquearFamilia@compact, bloquearFamilia@expanded, bloquearFamilia@large, bloquearFamilia@medium, cancelarConvite@compact, cancelarConvite@expanded (+46); continua como era em Busca: leitura@compact, leitura@expanded, leitura@large, leitura@medium, resultados@compact, resultados@expanded (+2)",
         "FichaFamilia [parcial] `mfp-badge` \"Bloqueado\": 1× → 2×, ou com outra forma em FichaFamilia: bloqueada@compact, bloqueada@expanded, bloqueada@large, bloqueada@medium; continua como era em Busca: leitura@compact, leitura@expanded, leitura@large, leitura@medium, resultados@compact, resultados@expanded (+2)",
+        "Trilha [parcial] `mfp-badge` \"web\": 3× → 1×, ou com outra forma em Trilha: filtrada@compact, filtrada@expanded, filtrada@large, filtrada@medium; continua como era em Trilha: proprias@compact, proprias@expanded, proprias@large, proprias@medium",
+        "Trilha [parcial] `mfp-button` \"Revelou dados sensíveis\": saiu em Trilha: filtrada@compact, filtrada@expanded, filtrada@large, filtrada@medium; continua como era em Trilha: exportar@compact, exportar@expanded, exportar@large, exportar@medium, lista@compact, lista@expanded (+6)",
+        "Trilha [parcial] `mfp-button` \"Removeu membro\": largura/posição/fonte (2, 8, 14) → (1, 8, 14) (vigésimos da tela, px) em Trilha: filtrada@large; continua como era em Trilha: exportar@large, lista@large, proprias@large",
         "FichaFamilia [parcial] `mfp-field` \"Motivo\": largura/posição/fonte (6, 13, 16) → (6, 12, 16) (vigésimos da tela, px) em FichaFamilia: remover@expanded; continua como era em FichaFamilia: bloquearFamilia@expanded",
-        "FichaUsuario [tamanho] mudou só em compact, medium (2 estado(s): liberarMcp, retirarMcp); expanded, large iguais à base",
-        "Lotes [tamanho] mudou só em compact, medium (1 estado(s): desfazer); expanded, large iguais à base"
+        "FichaUsuario [tamanho] mudou só em compact, medium (2 estado(s): liberarMcp, retirarMcp); expanded, large iguais à base"
       ],
-      "resumo": "348 células em 9 telas"
+      "resumo": "352 células em 9 telas"
     },
     {
       "chave": "textos",
