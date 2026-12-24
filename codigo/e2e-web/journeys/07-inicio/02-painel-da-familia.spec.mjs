@@ -35,7 +35,7 @@ const widget = (page, name) => main(page).getByRole('link', { name });
 const guide = (page) => page.getByRole('region', { name: /^Prepare / });
 const meal = (page, name) => page.getByRole('article', { name });
 const whoseWorkouts = (page) => page.getByRole('group', { name: 'De quem são os treinos' });
-const plan = (page) => page.getByRole('region', { name: 'Plano ativo' });
+const planWeek = (page) => page.getByRole('list', { name: 'Semana do plano' });
 const escape = (text) => text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 const number = (text) => Number(text.replace(/\./g, ''));
 
@@ -102,26 +102,30 @@ const quickCalories = async (page, mealName, kcal, macros = {}) => {
   await expect(page.getByRole('status').filter({ hasText: 'Refeição fora registrado' })).toBeVisible();
 };
 
-/** Builds a workout and a plan by weekday that asks for it only on `day`, for whoever the Workouts screen shows. */
+/** Builds a plan by weekday with one workout, on `day`, for whoever the Workouts screen shows; the other days are rest. */
 const planWorkout = async (page, { name, day, at }) => {
-  await page.getByRole('link', { name: 'Novo treino' }).click();
+  await main(page).getByRole('button', { name: 'Criar plano de treino' }).click();
+  const create = page.getByRole('dialog', { name: 'Criar plano de treino' });
+  await create.getByRole('textbox', { name: 'Nome' }).fill('Plano da semana');
+  await create.getByRole('radio', { name: 'Por dia da semana' }).click();
+  await create.getByRole('button', { name: 'Salvar' }).click();
+  const sheet = page.getByRole('dialog', { name: 'Novo treino' });
+  await sheet.getByRole('textbox', { name: 'Nome do treino' }).fill(name);
+  await sheet.getByRole('radio', { name: day }).click();
+  await sheet.getByRole('button', { name: 'Escolher exercícios' }).click();
   await page.getByRole('searchbox', { name: 'Buscar exercício' }).fill('Agachamento livre');
   await tick(page.getByRole('checkbox', { name: 'Escolher Agachamento livre', exact: true }));
   await page.getByRole('button', { name: /^Adicionar 1/ }).click();
-  await page.getByRole('textbox', { name: 'Nome do treino' }).fill(name);
   await page.getByRole('button', { name: 'Salvar' }).click();
-  await expect(page.getByRole('list', { name: 'Treinos' }).getByRole('link').filter({ hasText: name })).toBeVisible(SETTLED);
-  await page.getByRole('button', { name: 'Criar plano' }).click();
-  await dialog(page).getByRole('textbox', { name: 'Nome' }).fill('Plano da semana');
-  await dialog(page).getByRole('button', { name: 'Salvar' }).click();
-  await expect(plan(page)).toContainText(name, SETTLED);
-  await page.getByRole('button', { name: 'Ações do plano' }).click();
-  await dialog(page).getByRole('button', { name: 'Por dia da semana' }).click();
-  const ask = page.getByRole('dialog', { name: 'Por dia da semana' });
-  for (const weekday of WEEKDAYS) await ask.getByRole('combobox', { name: weekday }).selectOption({ label: weekday === day ? name : 'Folga' });
-  if (at) await ask.getByRole('textbox', { name: `Horário de ${day}` }).fill(at);
-  await ask.getByRole('button', { name: 'Salvar' }).click();
-  await expect(plan(page)).toContainText('Por dia da semana', SETTLED);
+  await expect(planWeek(page).getByRole('listitem', { name: `${day} · ${name}` })).toBeVisible(SETTLED);
+  if (!at) return;
+  // The time of a day is in the sheet of the week, behind "use a workout that exists".
+  await main(page).getByRole('button', { name: 'Adicionar treino' }).click();
+  await page.getByRole('button', { name: 'Usar um treino que já existe' }).click();
+  const week = page.getByRole('dialog', { name: 'Por dia da semana' });
+  await week.getByLabel(`Horário de ${day}`).fill(at);
+  await week.getByRole('button', { name: 'Salvar' }).click();
+  await expect(main(page)).toContainText(`hoje ${at}`, SETTLED);
 };
 
 const openWorkouts = async (page) => {
@@ -271,9 +275,12 @@ test('[RF-INI-PAINEL-001][RF-INI-PAINEL-002][RF-INI-PAINEL-003][RF-INI-PAINEL-00
   await test.step('objetivo da Marina: de 90 para 80 kg, agora com 84 (PAINEL-006 C01)', async () => {
     await nav(page).getByRole('link', { name: 'Saúde', exact: true }).click();
     await sections(page).getByRole('link', { name: 'Medidas' }).click();
+    // Health keeps the member of the last screen (Lia, whose plan was made above).
+    await main(page).getByRole('link', { name: 'Você', exact: true }).click();
     await recordWeight(page, 90);
     await main(page).getByRole('link', { name: /^Peso/ }).click();
     await main(page).getByRole('link', { name: 'Criar objetivo de peso' }).click();
+    await expect(page.getByRole('textbox', { name: 'Valor de partida' })).toHaveValue('90,0');
     await page.getByRole('textbox', { name: 'Alvo' }).fill('80');
     await main(page).getByRole('button', { name: 'Criar objetivo' }).click();
     await expect(page.getByText('Objetivo criado: Chegar a 80 kg.')).toBeVisible();
@@ -296,11 +303,12 @@ test('[RF-INI-PAINEL-001][RF-INI-PAINEL-002][RF-INI-PAINEL-003][RF-INI-PAINEL-00
     const energy = widget(ruiPage, /^Seu resumo do dia: restam [\d.]+ kcal/);
     await expect(energy).toBeVisible(SETTLED);
     const left = number((await energy.getAttribute('aria-label')).match(/restam ([\d.]+) kcal/)[1]);
-    await quickCalories(ruiPage, 'Jantar', left);
+    // One more than what is left: the recipes add up to a fraction of a calorie, and the target has to be reached.
+    await quickCalories(ruiPage, 'Jantar', left + 1);
     await openHome(ruiPage);
     await expect(widget(ruiPage, /^Dia completo, 4 de 5, Falta o treino$/)).toBeVisible(SETTLED);
     await openWorkouts(ruiPage);
-    await ruiPage.getByRole('group', { name: 'Ação principal' }).getByRole('button', { name: /^Iniciar treino/ }).click();
+    await ruiPage.getByRole('group', { name: 'Ação principal' }).getByRole('button', { name: /^Iniciar (este )?treino/ }).click();
     await ruiPage.getByRole('textbox', { name: 'Carga da série 1' }).fill('40');
     await ruiPage.getByRole('button', { name: 'Registrar série 1' }).click();
     await expect(ruiPage.getByRole('button', { name: 'Corrigir série 1' })).toBeVisible();
@@ -320,14 +328,14 @@ test('[RF-INI-PAINEL-001][RF-INI-PAINEL-002][RF-INI-PAINEL-003][RF-INI-PAINEL-00
   await test.step('Marina vê os três no Diário, no Treino de hoje e na Semana de treinos, e o visto no anel do Rui (PAINEL-002 C01, PAINEL-004 C01, PAINEL-005 C01, PAINEL-007 C01, PAINEL-010 C01)', async () => {
     await openHome(page);
     const diary = main(page).getByRole('region', { name: 'Diário da família' });
-    await seen(page, (within) => expect(diary.getByRole('link', { name: 'Rui, 1.800 de 1.800 calorias, dia completo' })).toBeVisible(within));
+    await seen(page, (within) => expect(diary.getByRole('link', { name: /^Rui, 1\.80[01] de 1\.800 calorias, dia completo$/ })).toBeVisible(within));
     await expect(diary.getByRole('link')).toHaveCount(3);
-    await expect(diary.getByRole('link', { name: 'Marina, 1.240 de 2.100 calorias' })).toContainText('59%');
-    await expect(diary.getByRole('link', { name: 'Rui, 1.800 de 1.800 calorias, dia completo' })).toContainText('meta atingida');
+    await expect(diary.getByRole('link', { name: 'Marina Teste, 1.240 de 2.100 calorias' })).toContainText('59%');
+    await expect(diary.getByRole('link', { name: /^Rui, 1\.80[01] de 1\.800 calorias, dia completo$/ })).toContainText('meta atingida');
     await expect(diary.getByRole('link', { name: 'Lia, 0 de 4 refeições' })).toBeVisible();
     const workout = widget(page, /^Treino de hoje, 1 de 2 feitos, /);
     await expect(workout).toBeVisible();
-    await expect(workout).toHaveAccessibleName(/Marina 21:00/);
+    await expect(workout).toHaveAccessibleName(/Marina Teste 21:00/);
     await expect(workout).toHaveAccessibleName(/Rui feito/);
     await expect(workout).toHaveAccessibleName(/Lia folga/);
     const week = widget(page, 'Semana de treinos, 1 treino nesta semana');
@@ -356,7 +364,7 @@ test('[RF-INI-PAINEL-001][RF-INI-PAINEL-002][RF-INI-PAINEL-003][RF-INI-PAINEL-00
       await openHome(page);
       await widget(page, name).click();
       await expect(page.getByRole('heading', { level: 1, name: 'Treinos' })).toBeVisible();
-      await expect(plan(page)).toContainText('Treino A');
+      await expect(planWeek(page).getByRole('listitem', { name: `${today} · Treino A` })).toBeVisible();
       await expect(nav(page).getByRole('link', { name: 'Saúde', exact: true })).toHaveAttribute('aria-current', 'page');
     }
     await openHome(page);

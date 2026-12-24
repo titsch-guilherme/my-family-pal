@@ -72,11 +72,11 @@ test('[RF-INI-RESUMO-001][RF-INI-RESUMO-006][RF-INI-ATALHO-001][RF-INI-ATALHO-00
   });
 
   await test.step('as abas do guia; "Criar" em "Criar um objetivo" abre a criação de objetivo em Saúde (PASSOS-004 C04)', async () => {
-    const tabs = guide(page).getByRole('radiogroup', { name: 'Primeiros passos' }).getByRole('radio');
-    await expect(tabs).toHaveCount(3);
+    const tabs = guide(page).getByRole('tablist', { name: 'Primeiros passos' }).getByRole('tab');
+    await expect(tabs).toHaveText(['Família', 'Alimentação', 'Saúde']);
     await expect(guide(page)).toContainText('Adicionar membros');
     await expect(guide(page)).toContainText('0 de 1 membro');
-    await guide(page).getByRole('radio', { name: 'Saúde' }).click();
+    await guide(page).getByRole('tab', { name: 'Saúde' }).click();
     await expect(page.getByRole('region', { name: 'Prepare os treinos e objetivos' })).toContainText('0 de 4 passos feitos');
     await guide(page).getByRole('link', { name: 'Criar: Criar um objetivo' }).click();
     await expect(page.getByRole('heading', { level: 1, name: 'Novo objetivo' })).toBeVisible();
