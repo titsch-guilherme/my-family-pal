@@ -99,6 +99,13 @@ describe('RF-ALI-ALIMENTO-020 Usar um produto de marca do Open Food Facts', () =
     expect(new Set(all).size).toBe(all.length);
   });
 
+  it('[RF-ALI-ALIMENTO-020] C04 tolera um erro de digitação em palavras com mais de 4 letras', () => {
+    for (const typo of ['sparklin', 'sparkilng', 'sparklling', 'sparkkng', 'spatkling']) {
+      expect(branded.search({ needle: typo, exclude: none }), typo).toMatchObject({ whole: 0, partial: typo === 'sparkkng' ? 0 : 1 });
+    }
+    expect(branded.search({ needle: 'watr', exclude: none }).partial).toBe(0);
+  });
+
   it('[RF-ALI-ALIMENTO-020] C04 categoria, item já copiado, começo de palavra e lista sem texto', () => {
     expect(branded.search({ needle: 'green field', category: 'beverages', exclude: none }).ofTypedBrand).toBe(1);
     expect(branded.search({ needle: 'green field', category: 'eggs', exclude: none }).ofTypedBrand).toBe(0);

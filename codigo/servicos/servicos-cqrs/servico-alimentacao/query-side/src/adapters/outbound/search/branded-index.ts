@@ -1,10 +1,11 @@
-// Name index of the branded products (RN-ALI-ALIMENTO-022 e, ADR-0074 item 5): some 780 thousand names, too many for the
+// Name index of the branded products (RN-ALI-ALIMENTO-022 e, ADR-0074 item 5): some 720 thousand names, too many for the
 // MiniSearch index of the generic foods (4 times the memory and seconds to open). This one is a single binary file read
 // as typed arrays: the sorted words, and for each word the products that have it. The products are numbered from the
 // most to the least looked up, so the answer comes out in order without a score, and the page is read from DynamoDB.
 //
 // File: 4 bytes with the length of the header, the header (JSON), and the sections it lists, each at a multiple of 8.
 import { BRANDED_PREFIX, normalize } from '../../../domain/food-view.ts';
+import { RELEVANCE } from './base-index.ts';
 import { ptTerm, searchTerm, typedTerms } from './terms.ts';
 
 /** Format of the file; another one is refused instead of being searched wrongly. */
@@ -103,6 +104,16 @@ export function buildBrandedIndex(products: ReadonlyArray<IndexedProduct>, gener
   return file;
 }
 
+/** One letter changed, missing or extra, or two neighbours swapped. */
+function oneTypo(a: string, b: string): boolean {
+  if (Math.abs(a.length - b.length) > 1) return false;
+  let i = 0;
+  while (i < a.length && a.charCodeAt(i) === b.charCodeAt(i)) i++;
+  if (a.length > b.length) return a.slice(i + 1) === b.slice(i);
+  if (a.length < b.length) return a.slice(i) === b.slice(i + 1);
+  return a.slice(i + 1) === b.slice(i + 1) || (a[i] === b[i + 1] && a[i + 1] === b[i] && a.slice(i + 2) === b.slice(i + 2));
+}
+
 class PostingLists {
   readonly #keys: ReadonlyArray<string>;
   readonly #offsets: Uint32Array;
@@ -129,6 +140,13 @@ class PostingLists {
     return this.#keys[i];
   }
 
+  /** Positions of the keys one typo away from the word. */
+  near(word: string): number[] {
+    const found: number[] = [];
+    for (let i = 0; i < this.#keys.length; i++) if (oneTypo(word, this.#keys[i]!)) found.push(i);
+    return found;
+  }
+
   each(i: number, visit: (product: number) => void): void {
     const end = this.#offsets[i + 1]!;
     let n = 0;
@@ -146,7 +164,7 @@ class PostingLists {
 /** How well a product answers a search, from the best. */
 const BRAND = 3; // the brand was typed and it is this product's
 const WHOLE = 2; // every typed word is a whole word of the product
-const PREFIX = 1; // some typed word is only the start of one
+const PREFIX = 1; // some typed word is only the start of one, or has a typo
 
 export interface BrandedMatches {
   /** Products of a typed brand: they come before the generic foods (ALI-P-52). */
@@ -194,10 +212,14 @@ export class BrandedIndex {
     let match: Uint8Array | undefined;
     for (const word of words) {
       const has = new Uint8Array(this.count);
+      let found = false;
       for (let i = this.#words.from(word); this.#words.key(i)?.startsWith(word); i++) {
+        found = true;
         const level = this.#words.key(i) === word ? WHOLE : PREFIX;
         this.#words.each(i, (n) => { if (has[n]! < level) has[n] = level; });
       }
+      // A word no product has is taken as a typo, when it is long enough (RN-ALI-ALIMENTO-007).
+      if (!found && word.length >= RELEVANCE.fuzzyMinLength) for (const i of this.#words.near(word)) this.#words.each(i, (n) => { has[n] = PREFIX; });
       if (!match) match = has;
       else for (let n = 0; n < match.length; n++) if (has[n]! < match[n]!) match[n] = has[n]!;
     }
