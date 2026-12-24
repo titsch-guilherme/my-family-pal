@@ -16,6 +16,9 @@ export const PT_BR = {
     recipes: 'Receitas',
     nutrition: 'Alimentação',
   },
+  shell: {
+    loadingModule: (module: string) => `Carregando ${module}…`,
+  },
   recipes: {
     skeletonBody: 'Receitas da família. (esqueleto)',
     empty: 'Nenhuma receita ainda',
@@ -167,6 +170,9 @@ export const EN_US: Texts = {
   nav: {
     recipes: 'Recipes',
     nutrition: 'Nutrition',
+  },
+  shell: {
+    loadingModule: (module: string) => `Loading ${module}…`,
   },
   recipes: {
     skeletonBody: "The family's recipes. (skeleton)",

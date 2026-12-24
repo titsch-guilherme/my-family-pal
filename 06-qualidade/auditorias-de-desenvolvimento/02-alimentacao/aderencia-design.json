@@ -14350,34 +14350,26 @@
       "prototipo": "05-design/telas/3-aprovado/alimentacao/MetaNutricional/MetaNutricional.dc.html",
       "prototipo_img": "proto-MetaNutricional-dependente-compact-dark-and.png",
       "diff_img": "diff-and-meta-nutricional-dependente-compact-escuro-nativo.png",
-      "ssim": 0.3926,
-      "layout": 0.9144,
-      "cor": 0.9448,
-      "conteudo": 0.804,
-      "aderencia": 0.6596,
-      "deslocamento": -4,
+      "ssim": 0.7632,
+      "layout": 0.9792,
+      "cor": 0.9711,
+      "conteudo": 0.748,
+      "aderencia": 0.8696,
+      "deslocamento": 0,
       "regioes": [
         {
-          "tipo": "tom diferente",
-          "area": 0.0669,
-          "x": 0.041,
-          "y": 0.242,
-          "w": 0.882,
-          "h": 0.199
-        },
-        {
           "tipo": "faltando",
-          "area": 0.0573,
+          "area": 0.0299,
           "x": 0.082,
-          "y": 0.896,
+          "y": 0.673,
           "w": 0.841,
-          "h": 0.076
+          "h": 0.057
         }
       ],
       "limiar": 0.95,
       "status": "abaixo",
-      "sha": "d14089144",
-      "comparado_em": "2026-12-24T03:53:36"
+      "sha": "f1f7abd1",
+      "comparado_em": "2026-12-24T14:14:38"
     },
     {
       "arquivo": "and-meta-nutricional-dependente-compact-nativo.png",
@@ -14390,50 +14382,26 @@
       "prototipo": "05-design/telas/3-aprovado/alimentacao/MetaNutricional/MetaNutricional.dc.html",
       "prototipo_img": "proto-MetaNutricional-dependente-compact-light-and.png",
       "diff_img": "diff-and-meta-nutricional-dependente-compact-nativo.png",
-      "ssim": 0.3292,
-      "layout": 0.876,
-      "cor": 0.9759,
-      "conteudo": 0.739,
-      "aderencia": 0.6225,
-      "deslocamento": 24,
+      "ssim": 0.7374,
+      "layout": 0.9746,
+      "cor": 0.9838,
+      "conteudo": 0.6884,
+      "aderencia": 0.8579,
+      "deslocamento": 0,
       "regioes": [
         {
           "tipo": "faltando",
-          "area": 0.064,
-          "x": 0.062,
-          "y": 0.891,
-          "w": 0.923,
-          "h": 0.076
-        },
-        {
-          "tipo": "faltando",
-          "area": 0.0417,
-          "x": 0.062,
-          "y": 0.227,
-          "w": 0.39,
-          "h": 0.18
-        },
-        {
-          "tipo": "faltando",
-          "area": 0.0284,
+          "area": 0.0325,
           "x": 0.062,
           "y": 0.673,
           "w": 0.923,
           "h": 0.057
-        },
-        {
-          "tipo": "faltando",
-          "area": 0.0232,
-          "x": 0.636,
-          "y": 0.227,
-          "w": 0.349,
-          "h": 0.085
         }
       ],
       "limiar": 0.95,
       "status": "abaixo",
-      "sha": "d14089144",
-      "comparado_em": "2026-12-24T03:53:37"
+      "sha": "f1f7abd1",
+      "comparado_em": "2026-12-24T14:14:40"
     },
     {
       "arquivo": "and-meta-nutricional-dependente-expanded-escuro-nativo.png",
@@ -14446,42 +14414,42 @@
       "prototipo": "05-design/telas/3-aprovado/alimentacao/MetaNutricional/MetaNutricional.dc.html",
       "prototipo_img": "proto-MetaNutricional-dependente-expanded-dark-and.png",
       "diff_img": "diff-and-meta-nutricional-dependente-expanded-escuro-nativo.png",
-      "ssim": 0.5376,
-      "layout": 0.8031,
-      "cor": 0.9574,
-      "conteudo": 0.5152,
-      "aderencia": 0.7012,
+      "ssim": 0.6343,
+      "layout": 0.909,
+      "cor": 0.9329,
+      "conteudo": 0.567,
+      "aderencia": 0.7764,
       "deslocamento": 0,
       "regioes": [
         {
-          "tipo": "faltando",
-          "area": 0.0867,
+          "tipo": "a mais",
+          "area": 0.0477,
           "x": 0.172,
-          "y": 0.219,
-          "w": 0.359,
-          "h": 0.375
-        },
-        {
-          "tipo": "faltando",
-          "area": 0.0298,
-          "x": 0.578,
-          "y": 0.292,
-          "w": 0.328,
-          "h": 0.115
+          "y": 0.521,
+          "w": 0.742,
+          "h": 0.156
         },
         {
           "tipo": "a mais",
-          "area": 0.0266,
-          "x": 0.172,
-          "y": 0.635,
-          "w": 0.555,
+          "area": 0.0353,
+          "x": 0.102,
+          "y": 0.896,
+          "w": 0.586,
           "h": 0.073
+        },
+        {
+          "tipo": "a mais",
+          "area": 0.0254,
+          "x": 0.539,
+          "y": 0.417,
+          "w": 0.375,
+          "h": 0.104
         }
       ],
       "limiar": 0.95,
       "status": "abaixo",
-      "sha": "d14089144",
-      "comparado_em": "2026-12-24T03:53:38"
+      "sha": "f1f7abd1",
+      "comparado_em": "2026-12-24T14:14:41"
     },
     {
       "arquivo": "and-meta-nutricional-dependente-expanded-nativo.png",
@@ -14494,42 +14462,42 @@
       "prototipo": "05-design/telas/3-aprovado/alimentacao/MetaNutricional/MetaNutricional.dc.html",
       "prototipo_img": "proto-MetaNutricional-dependente-expanded-light-and.png",
       "diff_img": "diff-and-meta-nutricional-dependente-expanded-nativo.png",
-      "ssim": 0.4623,
-      "layout": 0.7542,
-      "cor": 0.9896,
-      "conteudo": 0.4291,
-      "aderencia": 0.6553,
+      "ssim": 0.5919,
+      "layout": 0.8939,
+      "cor": 0.9346,
+      "conteudo": 0.5195,
+      "aderencia": 0.751,
       "deslocamento": 0,
       "regioes": [
         {
-          "tipo": "faltando",
-          "area": 0.0734,
+          "tipo": "a mais",
+          "area": 0.0433,
           "x": 0.172,
-          "y": 0.219,
-          "w": 0.352,
-          "h": 0.375
+          "y": 0.521,
+          "w": 0.734,
+          "h": 0.156
         },
         {
           "tipo": "a mais",
-          "area": 0.026,
-          "x": 0.172,
-          "y": 0.635,
-          "w": 0.555,
+          "area": 0.0367,
+          "x": 0.094,
+          "y": 0.896,
+          "w": 0.594,
           "h": 0.073
         },
         {
-          "tipo": "faltando",
-          "area": 0.0209,
-          "x": 0.68,
-          "y": 0.885,
-          "w": 0.297,
-          "h": 0.083
+          "tipo": "a mais",
+          "area": 0.0295,
+          "x": 0.523,
+          "y": 0.406,
+          "w": 0.383,
+          "h": 0.115
         }
       ],
       "limiar": 0.95,
       "status": "abaixo",
-      "sha": "d14089144",
-      "comparado_em": "2026-12-24T03:53:40"
+      "sha": "f1f7abd1",
+      "comparado_em": "2026-12-24T14:14:42"
     },
     {
       "arquivo": "and-meta-nutricional-dependente-large-escuro-nativo.png",
@@ -14542,26 +14510,34 @@
       "prototipo": "05-design/telas/3-aprovado/alimentacao/MetaNutricional/MetaNutricional.dc.html",
       "prototipo_img": "proto-MetaNutricional-dependente-large-dark-and.png",
       "diff_img": "diff-and-meta-nutricional-dependente-large-escuro-nativo.png",
-      "ssim": 0.5813,
-      "layout": 0.8173,
-      "cor": 0.9817,
-      "conteudo": 0.3691,
-      "aderencia": 0.7322,
+      "ssim": 0.6471,
+      "layout": 0.9019,
+      "cor": 0.918,
+      "conteudo": 0.4142,
+      "aderencia": 0.7777,
       "deslocamento": 0,
       "regioes": [
         {
-          "tipo": "faltando",
-          "area": 0.0526,
+          "tipo": "a mais",
+          "area": 0.0289,
           "x": 0.35,
-          "y": 0.187,
-          "w": 0.256,
-          "h": 0.32
+          "y": 0.444,
+          "w": 0.528,
+          "h": 0.133
+        },
+        {
+          "tipo": "a mais",
+          "area": 0.0285,
+          "x": 0.239,
+          "y": 0.907,
+          "w": 0.539,
+          "h": 0.062
         }
       ],
       "limiar": 0.95,
       "status": "abaixo",
-      "sha": "d14089144",
-      "comparado_em": "2026-12-24T03:53:41"
+      "sha": "f1f7abd1",
+      "comparado_em": "2026-12-24T14:14:44"
     },
     {
       "arquivo": "and-meta-nutricional-dependente-large-nativo.png",
@@ -14574,26 +14550,34 @@
       "prototipo": "05-design/telas/3-aprovado/alimentacao/MetaNutricional/MetaNutricional.dc.html",
       "prototipo_img": "proto-MetaNutricional-dependente-large-light-and.png",
       "diff_img": "diff-and-meta-nutricional-dependente-large-nativo.png",
-      "ssim": 0.5143,
-      "layout": 0.7605,
-      "cor": 0.9907,
-      "conteudo": 0.3126,
-      "aderencia": 0.6835,
+      "ssim": 0.6079,
+      "layout": 0.8648,
+      "cor": 0.9292,
+      "conteudo": 0.3819,
+      "aderencia": 0.7492,
       "deslocamento": 0,
       "regioes": [
         {
-          "tipo": "faltando",
-          "area": 0.0446,
+          "tipo": "a mais",
+          "area": 0.0431,
+          "x": 0.233,
+          "y": 0.907,
+          "w": 0.544,
+          "h": 0.089
+        },
+        {
+          "tipo": "a mais",
+          "area": 0.0263,
           "x": 0.35,
-          "y": 0.187,
-          "w": 0.25,
-          "h": 0.32
+          "y": 0.444,
+          "w": 0.522,
+          "h": 0.133
         }
       ],
       "limiar": 0.95,
       "status": "abaixo",
-      "sha": "d14089144",
-      "comparado_em": "2026-12-24T03:53:43"
+      "sha": "f1f7abd1",
+      "comparado_em": "2026-12-24T14:14:45"
     },
     {
       "arquivo": "and-meta-nutricional-dependente-medium-escuro-nativo.png",
@@ -14606,50 +14590,34 @@
       "prototipo": "05-design/telas/3-aprovado/alimentacao/MetaNutricional/MetaNutricional.dc.html",
       "prototipo_img": "proto-MetaNutricional-dependente-medium-dark-and.png",
       "diff_img": "diff-and-meta-nutricional-dependente-medium-escuro-nativo.png",
-      "ssim": 0.5118,
-      "layout": 0.8265,
-      "cor": 0.9583,
-      "conteudo": 0.6178,
-      "aderencia": 0.6955,
+      "ssim": 0.6272,
+      "layout": 0.9387,
+      "cor": 0.968,
+      "conteudo": 0.6344,
+      "aderencia": 0.7888,
       "deslocamento": 0,
       "regioes": [
         {
-          "tipo": "faltando",
-          "area": 0.0673,
-          "x": 0.154,
-          "y": 0.2,
-          "w": 0.392,
-          "h": 0.342
-        },
-        {
           "tipo": "a mais",
-          "area": 0.0374,
+          "area": 0.0393,
           "x": 0.154,
-          "y": 0.58,
+          "y": 0.551,
           "w": 0.795,
           "h": 0.067
         },
         {
-          "tipo": "faltando",
-          "area": 0.0261,
-          "x": 0.522,
-          "y": 0.893,
-          "w": 0.427,
+          "tipo": "a mais",
+          "area": 0.0227,
+          "x": 0.558,
+          "y": 0.38,
+          "w": 0.392,
           "h": 0.076
-        },
-        {
-          "tipo": "faltando",
-          "area": 0.0254,
-          "x": 0.617,
-          "y": 0.266,
-          "w": 0.332,
-          "h": 0.105
         }
       ],
       "limiar": 0.95,
       "status": "abaixo",
-      "sha": "d14089144",
-      "comparado_em": "2026-12-24T03:53:45"
+      "sha": "f1f7abd1",
+      "comparado_em": "2026-12-24T14:14:47"
     },
     {
       "arquivo": "and-meta-nutricional-dependente-medium-nativo.png",
@@ -14662,50 +14630,42 @@
       "prototipo": "05-design/telas/3-aprovado/alimentacao/MetaNutricional/MetaNutricional.dc.html",
       "prototipo_img": "proto-MetaNutricional-dependente-medium-light-and.png",
       "diff_img": "diff-and-meta-nutricional-dependente-medium-nativo.png",
-      "ssim": 0.4448,
-      "layout": 0.723,
-      "cor": 0.9881,
-      "conteudo": 0.529,
-      "aderencia": 0.6369,
+      "ssim": 0.5967,
+      "layout": 0.912,
+      "cor": 0.9682,
+      "conteudo": 0.5833,
+      "aderencia": 0.7656,
       "deslocamento": 0,
       "regioes": [
         {
-          "tipo": "faltando",
-          "area": 0.104,
+          "tipo": "a mais",
+          "area": 0.0411,
           "x": 0.142,
-          "y": 0.181,
+          "y": 0.513,
           "w": 0.855,
-          "h": 0.361
-        },
-        {
-          "tipo": "faltando",
-          "area": 0.0431,
-          "x": 0.51,
-          "y": 0.893,
-          "w": 0.487,
           "h": 0.105
         },
         {
           "tipo": "a mais",
-          "area": 0.0377,
+          "area": 0.0302,
           "x": 0.142,
-          "y": 0.589,
-          "w": 0.843,
-          "h": 0.057
+          "y": 0.903,
+          "w": 0.368,
+          "h": 0.095
         },
         {
-          "tipo": "faltando",
-          "area": 0.0241,
-          "x": 0.629,
-          "y": 0.266,
-          "w": 0.344,
-          "h": 0.095
+          "tipo": "a mais",
+          "area": 0.0229,
+          "x": 0.57,
+          "y": 0.371,
+          "w": 0.427,
+          "h": 0.076
         }
       ],
       "limiar": 0.95,
       "status": "abaixo",
-      "sha": "d14089144",
-      "comparado_em": "2026-12-24T03:53:46"
+      "sha": "f1f7abd1",
+      "comparado_em": "2026-12-24T14:14:48"
     },
     {
       "arquivo": "and-meta-nutricional-gramas-compact-escuro-nativo.png",

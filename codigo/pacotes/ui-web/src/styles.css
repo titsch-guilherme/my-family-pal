@@ -273,6 +273,18 @@ body,
 .mfp-skeleton__card { display: flex; flex-direction: column; gap: var(--mfp-space-2); }
 .mfp-skeleton__shape--bubble { height: 56px; width: 70%; border-radius: var(--mfp-radius-lg); }
 .mfp-skeleton__shape--end { align-self: flex-end; }
+/* The food screens, in their own columns and heights: the grid of cards, the summary beside the list (`mfp-nutri-split`),
+   the card rows, the meal cards and the nutrition panel. */
+.mfp-skeleton--grid { display: grid; grid-template-columns: minmax(0, 1fr); }
+.mfp-skeleton--split { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--mfp-space-4); }
+.mfp-skeleton--cards .mfp-skeleton__row { min-height: 76px; }
+.mfp-skeleton__card--meal { min-height: 128px; }
+.mfp-skeleton__shape--summary { height: 272px; }
+.mfp-skeleton__shape--meal { height: 160px; }
+.mfp-skeleton__shape--panel, .mfp-skeleton--panel .mfp-skeleton__shape--block { height: 180px; }
+@media (min-width: 600px) { .mfp-skeleton--grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 840px) { .mfp-skeleton--split { grid-template-columns: minmax(300px, 2fr) minmax(0, 3fr); align-items: start; } }
+@media (min-width: 1200px) { .mfp-skeleton--grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 
 /* Conversation (prototype Assistente): what the reference sheet leaves to the screen around the approved classes. */
 .mfp-chat-bubble__list { margin: 0; padding-inline-start: 20px; display: flex; flex-direction: column; gap: 4px; }
@@ -291,6 +303,8 @@ body,
 .mfp-confirm-card__changes { margin: 0; padding-inline-start: 20px; display: flex; flex-direction: column; gap: 4px; font: 400 14px/1.45 var(--mfp-font-sans); }
 .mfp-confirm-card__consequence { margin: 0; font: 500 14px/1.45 var(--mfp-font-sans); color: var(--mfp-danger-fg); }
 .mfp-composer__limit { margin: 0; padding-inline: var(--mfp-space-2); font: 500 12px/1.3 var(--mfp-font-sans); color: var(--mfp-danger-fg); font-variant-numeric: tabular-nums; }
+/* The bar already draws the focus ring of the field. */
+.mfp-composer__bar .mfp-composer__input:focus-visible { outline: none; }
 .mfp-composer__input:placeholder-shown { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 /* "Ordem da navegação salva" keeps the height of NavegacaoPrincipal (`nav-snack`) on whatever screen the person goes back to, so it wins over the screen's own height. */
 .mfp-snackbar-host[data-message='navigation-order'] { bottom: 156px !important; }
