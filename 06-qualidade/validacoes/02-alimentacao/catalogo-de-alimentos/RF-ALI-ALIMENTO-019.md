@@ -31,7 +31,7 @@ Gerada pelo `validacao.py` (não edite à mão): o hash de cada artefato que est
 | Contrato | `codigo/contratos/nutrition/queries/GetFoodDiary.v1.json` | `f958d6b7b83b8491` | E1 |
 | Contrato | `codigo/contratos/nutrition/queries/GetWeeklyMenu.v1.json` | `02a8cf1e7fd041b5` | E4 |
 | Contrato | `codigo/contratos/nutrition/commands/SetFoodMenuMeals.v1.json` | `12a70637b792fabd` | E1 |
-| Tela | `alimentacao/Alimentos` | `91b890bb4722a9e5` | E5 |
+| Tela | `alimentacao/Alimentos` | `b02ff1dfa0b29eab` | E10 |
 | Componente | `ActionDock` | `d67f7589857e9fd0` | E1 |
 | Componente | `Badge` | `ee6d5a9ea892e214` | E1 |
 | Componente | `Banner` | `ccded58ba9b878c6` | E1 |
@@ -117,6 +117,7 @@ Uma linha por rodada, escrita pelo `validacao.py revalidar` (`V1` = validação 
 | V7 | 2026-12-24 | só and: Contrato `codigo/contratos/nutrition/queries/GetFood.v1.json` falta em and | — | C01: o QRY-GetFood ganhou só o campo opcional composition, que o Android ainda não lê (o leitor ignora campos desconhecidos); C02: o QRY-GetFood ganhou só o campo opcional composition, que o Android ainda não lê (o leitor ignora campos desconhecidos); C03: o QRY-GetFood ganhou só o campo opcional composition, que o Android ainda não lê (o leitor ignora campos desconhecidos); C04: o QRY-GetFood ganhou só o campo opcional composition, que o Android ainda não lê (o leitor ignora campos desconhecidos); C05: o QRY-GetFood ganhou só o campo opcional composition, que o Android ainda não lê (o leitor ignora campos desconhecidos) | E9 |
 | V8 | 2026-12-24 | só ali, web: Contrato `codigo/contratos/nutrition/queries/GetFood.v1.json` 2a65da75→73d0541b | C01, C02, C03, C04, C05 | — | E10 |
 | V9 | 2026-12-24 | só and: Contrato `codigo/contratos/nutrition/queries/GetFood.v1.json` falta em and | — | C01: o QRY-GetFood só ganhou o nome no idioma do app e campos opcionais, e o Android já foi testado com eles no PR 315; C02: o QRY-GetFood só ganhou o nome no idioma do app e campos opcionais, e o Android já foi testado com eles no PR 315; C03: o QRY-GetFood só ganhou o nome no idioma do app e campos opcionais, e o Android já foi testado com eles no PR 315; C04: o QRY-GetFood só ganhou o nome no idioma do app e campos opcionais, e o Android já foi testado com eles no PR 315; C05: o QRY-GetFood só ganhou o nome no idioma do app e campos opcionais, e o Android já foi testado com eles no PR 315 | E8 |
+| V10 | 2026-12-24 | Tela `alimentacao/Alimentos` 91b890bb→b02ff1df | — | C01: o protótipo ganhou só o estado detalheMarca (RF-ALI-ALIMENTO-020, r25), sem mudar os estados deste RF; C02: o protótipo ganhou só o estado detalheMarca (RF-ALI-ALIMENTO-020, r25), sem mudar os estados deste RF; C03: o protótipo ganhou só o estado detalheMarca (RF-ALI-ALIMENTO-020, r25), sem mudar os estados deste RF; C04: o protótipo ganhou só o estado detalheMarca (RF-ALI-ALIMENTO-020, r25), sem mudar os estados deste RF; C05: o protótipo ganhou só o estado detalheMarca (RF-ALI-ALIMENTO-020, r25), sem mudar os estados deste RF | E10 |
 
 ## 5. Critérios retirados
 
