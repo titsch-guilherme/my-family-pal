@@ -19,6 +19,6 @@ Tudo o que `servico-backoffice` precisa implementar neste módulo, na ordem suge
 | 2 | RF-BKO-ACESSO-003 | Um login para o frontend, a API e o MCP | [spec](../acesso-de-operadores/RF-BKO-ACESSO-003/servico-backoffice.md) | em implementação | pronta |  |
 | 3 | RF-BKO-ACESSO-004 | Reautenticar antes de ação irreversível | [spec](../acesso-de-operadores/RF-BKO-ACESSO-004/servico-backoffice.md) | em implementação | pronta |  |
 | 4 | RF-BKO-ACESSO-005 | Sessão com prazo e saída | [spec](../acesso-de-operadores/RF-BKO-ACESSO-005/servico-backoffice.md) | em implementação | pronta |  |
-| 5 | RF-BKO-ACESSO-006 | Gerir operadores | [spec](../acesso-de-operadores/RF-BKO-ACESSO-006/servico-backoffice.md) | em implementação | pronta |  |
+| 5 | RF-BKO-ACESSO-006 | Gerir operadores | [spec](../acesso-de-operadores/RF-BKO-ACESSO-006/servico-backoffice.md) | a atualizar | pronta |  |
 | 6 | RF-BKO-ACESSO-007 | Papel limita o que aparece e o que executa | [spec](../acesso-de-operadores/RF-BKO-ACESSO-007/servico-backoffice.md) | a fazer | pronta |  |
 | 7 | RF-BKO-ACESSO-008 | Recuperar o acesso quando perde a passkey | [spec](../acesso-de-operadores/RF-BKO-ACESSO-008/servico-backoffice.md) | em implementação | pronta |  |

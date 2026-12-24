@@ -7,7 +7,7 @@ rf: RF-BKO-MCP-007
 componente: web-admin-app
 deriva_de: [01-requisitos-funcionais/05-backoffice/capacidades/servidor-mcp/historias-de-usuario, 10-revisoes-de-requisitos/05-backoffice]
 afeta: [web-admin-app]
-base: d90fa2f66c5c24b9
+base: 4d06b8f18366570c
 atualizado: 2026-12-24
 ---
 
@@ -53,7 +53,7 @@ Implemente contra o **fake** do contrato (`adapters/outbound`) para não depende
 
 | Tela | Estados (`?state=`) | Tamanhos (`?size=`) | Protótipo | Etapa |
 |---|---|---|---|---|
-| [Operadores](../../../../05-design/telas/3-aprovado/backoffice/Operadores/README.md) | `lista`, `convidar`, `mudarPapel`, `papelMudado`, `desativar`, `desativado`, `clientes` | compact, medium, expanded, large | [Operadores.dc.html](../../../../05-design/telas/3-aprovado/backoffice/Operadores/Operadores.dc.html) | 3-aprovado |
+| [Operadores](../../../../05-design/telas/3-aprovado/backoffice/Operadores/README.md) | `lista`, `convidar`, `convidado`, `mudarPapel`, `papelMudado`, `desativar`, `desativado`, `redefinir`, `redefinido`, `clientes`, `semPermissao` | compact, medium, expanded, large | [Operadores.dc.html](../../../../05-design/telas/3-aprovado/backoffice/Operadores/Operadores.dc.html) | 3-aprovado |
 
 **Estrutura por tamanho** (medida no protótipo aprovado, no estado mais comum de cada tamanho; "Protótipo que vale" vem do `design_por_tamanho` do roteiro de captura. Abra o protótipo com `?size=` para ver o desenho):
 
@@ -64,6 +64,8 @@ Implemente contra o **fake** do contrato (`adapters/outbound`) para não depende
 | Operadores | expanded | NavigationRail | 1 | — | — | o próprio |
 | Operadores | large | rail expandido (gaveta) | 1 | — | — | o próprio |
 
+- Operadores: a medição é anterior ao protótipo atual (rode `auditoria_dev.py consistencia <modulo>` e gere a spec de novo).
+
 **Componentes do design system** (implemente ou reutilize antes da tela; cada um tem a própria spec):
 
 | Componente | Spec na plataforma | Etapa do design |
@@ -72,9 +74,9 @@ Implemente contra o **fake** do contrato (`adapters/outbound`) para não depende
 | Badge | [Badge/web-app.md](../../../00-design-system/Badge/web-app.md) | 3-aprovado |
 | Button | [Button/web-app.md](../../../00-design-system/Button/web-app.md) | 3-aprovado |
 | Card | [Card/web-app.md](../../../00-design-system/Card/web-app.md) | 3-aprovado |
+| Checkbox | [Checkbox/web-app.md](../../../00-design-system/Checkbox/web-app.md) | 3-aprovado |
 | DataTable | [DataTable/web-app.md](../../../00-design-system/DataTable/web-app.md) | 3-aprovado |
 | Field | [Field/web-app.md](../../../00-design-system/Field/web-app.md) | 3-aprovado |
-| InlineConfirm | [InlineConfirm/web-app.md](../../../00-design-system/InlineConfirm/web-app.md) | 3-aprovado |
 | NavigationRail | [NavigationRail/web-app.md](../../../00-design-system/NavigationRail/web-app.md) | 3-aprovado |
 | SegmentedControl | [SegmentedControl/web-app.md](../../../00-design-system/SegmentedControl/web-app.md) | 3-aprovado |
 | Sheet | [Sheet/web-app.md](../../../00-design-system/Sheet/web-app.md) | 3-aprovado |
@@ -88,10 +90,12 @@ Implemente contra o **fake** do contrato (`adapters/outbound`) para não depende
 | Operadores | `mfp-banner` | `warning` | `Banner` | ✓ |
 | Operadores | `mfp-button` | `danger`, `outline`, `primary`, `sm`, `text` | `Button` | ✓ |
 | Operadores | `mfp-card` | — | `Card` | ✓ |
+| Operadores | `mfp-checkbox` | — | `Checkbox` | ✓ |
 | Operadores | `mfp-data-table` | `compact` | `DataTable` | falta |
 | Operadores | `mfp-dialog` | — | `Dialog` | ✓ |
+| Operadores | `mfp-empty-state` | — | `EmptyState` | ✓ |
 | Operadores | `mfp-field` | — | `Field` | ✓ |
-| Operadores | `mfp-inline-confirm` | `danger`, `end` | `InlineConfirm` | falta |
+| Operadores | `mfp-inline-confirm` | — | `InlineConfirm` | falta |
 | Operadores | `mfp-nav-rail` | `expanded` | `NavigationRail` | ✓ |
 | Operadores | `mfp-segmented` | — | `Segmented` | falta |
 | Operadores | `mfp-snackbar` | — | `Snackbar` | ✓ |
@@ -112,6 +116,8 @@ Variante no código: prop `variant`/`size` (mesmos nomes das classes `mfp-<bloco
 - **DEC-1013** (2026-12-23): **As funções próprias do backoffice ficam no `servico-backoffice`, um pacote com duas Lambdas.** Uma atende os commands e pode mudar o pool; a outra atende as queries e só lê. Não há projeção nem outbox: o dado é o próprio pool do Cognito, lido em toda chamada, para o papel novo e a desativação valerem na hora. A ta…
 - **DEC-1014** (2026-12-23): **A trilha do backoffice começa numa tabela da conta do ambiente** (`mfp-<env>-backoffice-audit`), em que as funções só podem acrescentar registros, com 2 anos de retenção. Quem administra a conta ainda consegue apagá-la, então ela não cumpre a imutabilidade do `RN-BKO-AUDIT-004`. O backoffice não vai a prod antes d…
 - **DEC-1018** (2026-12-24): **Convidar de novo o e-mail de um operador desativado o reativa.** A tabela de estados aprovada prevê a volta por "novo convite", e não havia operação para isso. O `AdminInviteOperator` serve aos dois casos, sem contrato novo: a conta volta com o mesmo `operatorId` e histórico, com o nome e o papel do convite, e cad…
+- **DEC-1202** (2026-12-24): **A tela Operadores pede tudo o que o serviço exige e confirma num diálogo.** O convite pede nome, e-mail, um ou mais papéis, tipo de motivo e motivo. Mudar papel, desativar e redefinir os métodos (`RF-BKO-ACESSO-008` C02, que não tinha tela) abrem no mesmo diálogo, em toda linha, porque o painel preso ao botão fica…
+- **DEC-1203** (2026-12-24): **O painel mostra só o que o papel e a situação do operador permitem.** Quem abre o endereço de `Operadores` sem ser Administrador da plataforma vê "Seu papel não permite esta ação.". A linha de quem está desativado não tem ações; para voltar, a pessoa é convidada de novo (DEC-1018). O Suporte vê "Catálogo", só para…
 
 **Sempre:** textos em recurso traduzível en-US e pt-BR ([internacionalização](../../../../05-design/design-system/internacionalizacao.md)), quatro tamanhos de tela com ActionDock na ação primária ([adaptatividade](../../../../05-design/design-system/adaptatividade.md)), temas claro e escuro, tokens de [plataformas.md](../../../../05-design/design-system/plataformas.md).
 
@@ -158,14 +164,14 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Contrato | `codigo/contratos/backoffice/admin/commands/AdminDeactivateOperator.v1.json` | `b8f15275bbbf6ed0` |
 | Contrato | `codigo/contratos/backoffice/admin/commands/AdminRevokeConnectedClient.v1.json` | `d090203a90734ab6` |
 | Contrato | `codigo/contratos/backoffice/admin/queries/AdminListConnectedClients.v1.json` | `dbe70ef348e4ad3e` |
-| Tela | `backoffice/Operadores` | `67f51870e9ced59d` |
+| Tela | `backoffice/Operadores` | `6bb4d88ee2f47abd` |
 | Componente | `Avatar` | `6401c9f0d21fa338` |
 | Componente | `Badge` | `ee6d5a9ea892e214` |
 | Componente | `Button` | `14619664fcc3d575` |
 | Componente | `Card` | `45548f5420e11dbb` |
+| Componente | `Checkbox` | `ea5728feccf3b51b` |
 | Componente | `DataTable` | `37cd167958beaa19` |
 | Componente | `Field` | `d52ff7b13a7cc200` |
-| Componente | `InlineConfirm` | `77a0f4211b0b008b` |
 | Componente | `NavigationRail` | `6018bfc482d1154d` |
 | Componente | `SegmentedControl` | `7abe6fd2d73d2460` |
 | Componente | `Sheet` | `3bc0c698c67722db` |
@@ -185,3 +191,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-23 | criada | gerada a partir do RF aprovado |
 | 2026-12-23 | base alterada | Tela `backoffice/Operadores` (a4ef80a1→67f51870) |
 | 2026-12-24 | base alterada | Componente `Snackbar` (40edabe7→4043294f) |
+| 2026-12-24 | base alterada | Componente `Checkbox` (novo); Componente `InlineConfirm` (removido); Tela `backoffice/Operadores` (67f51870→6bb4d88e) |

@@ -22,6 +22,7 @@ Implemente antes das telas que os usam (podem ser feitos em paralelo entre si).
 | Banner | [Banner/web-app.md](../../00-design-system/Banner/web-app.md) | em implementação | pronta |
 | Button | [Button/web-app.md](../../00-design-system/Button/web-app.md) | em implementação | pronta |
 | Card | [Card/web-app.md](../../00-design-system/Card/web-app.md) | a atualizar | pronta |
+| Checkbox | [Checkbox/web-app.md](../../00-design-system/Checkbox/web-app.md) | em implementação | pronta |
 | Chip | [Chip/web-app.md](../../00-design-system/Chip/web-app.md) | a fazer | pronta |
 | DataTable | [DataTable/web-app.md](../../00-design-system/DataTable/web-app.md) | a fazer | pronta |
 | EmptyState | [EmptyState/web-app.md](../../00-design-system/EmptyState/web-app.md) | em implementação | pronta |

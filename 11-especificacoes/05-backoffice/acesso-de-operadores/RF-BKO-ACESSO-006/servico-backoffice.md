@@ -1,13 +1,13 @@
 ---
 id: ESP-RF-BKO-ACESSO-006-servico-backoffice
-status: em implementação   # a fazer | em implementação | implementada | a atualizar | obsoleta
+status: a atualizar   # a fazer | em implementação | implementada | a atualizar | obsoleta
 prontidao: pronta   # gerado
 responsavel: 
 rf: RF-BKO-ACESSO-006
 componente: servico-backoffice
 deriva_de: [01-requisitos-funcionais/05-backoffice/capacidades/acesso-de-operadores/historias-de-usuario, 10-revisoes-de-requisitos/05-backoffice]
 afeta: [servico-backoffice]
-base: b1de648f671cdf79
+base: 9985d1aefec4bf14
 atualizado: 2026-12-24
 ---
 
@@ -24,7 +24,7 @@ _Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numer
 
 | Verificação | Situação | Detalhe |
 |---|---|---|
-| RF aprovado na revisão (sem mudança depois) | ✅ | aprovado na rodada 2026-12-13-r01 (2026-12-13) |
+| RF aprovado na revisão (sem mudança depois) | ✅ | aprovado na rodada 2026-12-24-r12 (2026-12-24) |
 | Auditoria de prontidão do RF | ✅ | sem falhas |
 | Schemas dos contratos em `codigo/contratos` | ✅ | 4 publicados |
 | Perguntas em aberto ligadas ao RF | ✅ | todas decididas: BKO-P-18 |
@@ -88,7 +88,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | RF | `RF-BKO-ACESSO-006` | `1bb27c2b571c074f` |
 | Cenário | `Convidar operador` | `7f9f7f4fe01a3e43` |
 | Cenário | `Desativar operador` | `f892ecce49873931` |
-| Cenário | `Mudar papel` | `089c7c3cc12e60f6` |
+| Cenário | `Mudar papel` | `14d1230de9e227c7` |
 | Cenário | `Sem permissão` | `94dd8404a85b9a8e` |
 | Cenário | `Último administrador` | `dd890a764c9399cc` |
 | RN | `RN-BKO-ACESSO-006` | `138e8227f643a5f4` |
@@ -112,3 +112,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-24 | criada | gerada a partir do RF aprovado |
 | 2026-12-24 | base alterada | Contrato `codigo/contratos/backoffice/admin/commands/AdminInviteOperator.v1.json` (ca72f64e→919b5239) |
 | 2026-12-24 | status a fazer → em implementação |  |
+| 2026-12-24 | base alterada; status em implementação → a atualizar | Cenário `Mudar papel` (089c7c3c→14d1230d) |

@@ -10,7 +10,7 @@ atualizado: 2026-12-24
 
 _Gerado por `11-especificacoes/_ferramentas/especificacao.py gerar 05-backoffice`; não edite à mão. Ajustes de mapeamento em [`config.json`](config.json)._
 
-**143 specs** em 62 RFs, **143 prontas** para implementar (138 a fazer, 5 em implementação).
+**143 specs** em 62 RFs, **143 prontas** para implementar (1 a atualizar, 138 a fazer, 4 em implementação).
 
 **Filas por componente:** [`servico-identidade-familia`](_por-componente/servico-identidade-familia.md) · [`servico-alimentacao`](_por-componente/servico-alimentacao.md) · [`servico-saude`](_por-componente/servico-saude.md) · [`servico-backoffice`](_por-componente/servico-backoffice.md) · [`web-admin-app`](_por-componente/web-admin-app.md) · design system: [`00-design-system`](../00-design-system/README.md)
 
@@ -23,7 +23,7 @@ Legenda: `AF` a fazer, `EI` em implementação, `OK` implementada, `AT` a atuali
 | [RF-BKO-ACESSO-003](acesso-de-operadores/RF-BKO-ACESSO-003/README.md) | Um login para o frontend, a API e o MCP |  |  |  | [EI](acesso-de-operadores/RF-BKO-ACESSO-003/servico-backoffice.md) | [AF](acesso-de-operadores/RF-BKO-ACESSO-003/web-admin-app.md) |
 | [RF-BKO-ACESSO-004](acesso-de-operadores/RF-BKO-ACESSO-004/README.md) | Reautenticar antes de ação irreversível |  |  |  | [EI](acesso-de-operadores/RF-BKO-ACESSO-004/servico-backoffice.md) | [AF](acesso-de-operadores/RF-BKO-ACESSO-004/web-admin-app.md) |
 | [RF-BKO-ACESSO-005](acesso-de-operadores/RF-BKO-ACESSO-005/README.md) | Sessão com prazo e saída |  |  |  | [EI](acesso-de-operadores/RF-BKO-ACESSO-005/servico-backoffice.md) | [AF](acesso-de-operadores/RF-BKO-ACESSO-005/web-admin-app.md) |
-| [RF-BKO-ACESSO-006](acesso-de-operadores/RF-BKO-ACESSO-006/README.md) | Gerir operadores |  |  |  | [EI](acesso-de-operadores/RF-BKO-ACESSO-006/servico-backoffice.md) | [AF](acesso-de-operadores/RF-BKO-ACESSO-006/web-admin-app.md) |
+| [RF-BKO-ACESSO-006](acesso-de-operadores/RF-BKO-ACESSO-006/README.md) | Gerir operadores |  |  |  | [AT](acesso-de-operadores/RF-BKO-ACESSO-006/servico-backoffice.md) | [AF](acesso-de-operadores/RF-BKO-ACESSO-006/web-admin-app.md) |
 | [RF-BKO-ACESSO-007](acesso-de-operadores/RF-BKO-ACESSO-007/README.md) | Papel limita o que aparece e o que executa |  |  |  | [AF](acesso-de-operadores/RF-BKO-ACESSO-007/servico-backoffice.md) | [AF](acesso-de-operadores/RF-BKO-ACESSO-007/web-admin-app.md) |
 | [RF-BKO-ACESSO-008](acesso-de-operadores/RF-BKO-ACESSO-008/README.md) | Recuperar o acesso quando perde a passkey |  |  |  | [EI](acesso-de-operadores/RF-BKO-ACESSO-008/servico-backoffice.md) | [AF](acesso-de-operadores/RF-BKO-ACESSO-008/web-admin-app.md) |
 | [RF-BKO-MCPMEM-001](acesso-mcp-de-membros/RF-BKO-MCPMEM-001/README.md) | Liberar o MCP para um membro | [AF](acesso-mcp-de-membros/RF-BKO-MCPMEM-001/servico-identidade-familia.md) |  |  |  | [AF](acesso-mcp-de-membros/RF-BKO-MCPMEM-001/web-admin-app.md) |
