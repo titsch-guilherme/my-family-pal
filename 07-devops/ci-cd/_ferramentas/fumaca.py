@@ -5,6 +5,7 @@ Only the standard library, no secret, no user data: it reads what any visitor re
 
     python3 -I 07-devops/ci-cd/_ferramentas/fumaca.py https://dev.my-family-pal.com --env dev
     python3 -I 07-devops/ci-cd/_ferramentas/fumaca.py https://my-family-pal.com --env prod
+    python3 -I 07-devops/ci-cd/_ferramentas/fumaca.py https://admin.dev.my-family-pal.com --env dev --site backoffice
 
 Checks, each retried a few times (a CDN or Amplify may take a moment to serve the new version):
 - the landing (`/`), the web-app (`/app/`) and a deep link of the web-app (`/app/<route>`, SPA fallback) answer 200
@@ -12,6 +13,7 @@ Checks, each retried a few times (a CDN or Amplify may take a moment to serve th
 - `/app/config.json` answers 200, is JSON and names the expected environment;
 - the API answers on the public path: an unauthenticated query of the identity service is refused with 401 (the route
   and its authorizer exist). The service `GET /health` is not public yet (PQ-142).
+With `--site backoffice` it checks the dashboard of the operators and its management API in the same way.
 
 Exit code 1 when a check fails.
 """
@@ -63,6 +65,12 @@ def unauthorized(status: int, _content_type: str, _body: bytes, _env: str) -> st
     return None if status == 401 else f'status {status}, expected 401 (route and authorizer)'
 
 
+BACKOFFICE_CHECKS = (
+    ('backoffice', '/', html),
+    ('backoffice deep link', '/auth/sign-in', html),
+    ('backoffice config', '/config.json', config),
+    ('management API (no token)', '/api/backoffice/v1/queries/AdminGetMyOperator', unauthorized),
+)
 CHECKS = (
     ('landing', '/', html),
     ('web-app', '/app/', html),
@@ -76,14 +84,16 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument('origin', help='Origin of the environment, e.g. https://dev.my-family-pal.com')
     parser.add_argument('--env', required=True, choices=('dev', 'prod'), help='Expected environment in config.json')
+    parser.add_argument('--site', choices=('app', 'backoffice'), default='app', help='Which site the origin serves')
     args = parser.parse_args()
+    checks = BACKOFFICE_CHECKS if args.site == 'backoffice' else CHECKS
     origin = args.origin.rstrip('/')
     if not origin.startswith('https://'):
         print('error: the origin must be https://', file=sys.stderr)
         return 1
 
     failures = 0
-    for name, path, check in CHECKS:
+    for name, path, check in checks:
         problem: str | None = 'not run'
         for attempt in range(1, ATTEMPTS + 1):
             try:
@@ -98,7 +108,7 @@ def main() -> int:
         else:
             failures += 1
             print(f'FAIL  {name}: {path}: {problem}')
-    print(f'{len(CHECKS) - failures} of {len(CHECKS)} checks passed')
+    print(f'{len(checks) - failures} of {len(checks)} checks passed')
     return 1 if failures else 0
 
 
