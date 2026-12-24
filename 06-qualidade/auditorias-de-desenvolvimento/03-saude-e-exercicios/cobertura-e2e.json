@@ -4326,7 +4326,7 @@
       "cenario": "C01",
       "titulo": "Mudar os padrões",
       "plataforma": "web",
-      "situacao": "a-cobrir",
+      "situacao": "coberto",
       "jornada": "12-outro-adulto-e-dependente-com-conta"
     },
     {
@@ -4390,7 +4390,7 @@
       "cenario": "C04",
       "titulo": "Padrões de quem monta para outro",
       "plataforma": "web",
-      "situacao": "a-cobrir",
+      "situacao": "coberto",
       "jornada": "12-outro-adulto-e-dependente-com-conta"
     },
     {
