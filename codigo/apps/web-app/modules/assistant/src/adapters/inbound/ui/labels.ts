@@ -19,10 +19,16 @@ export function moment(instant: string, now = new Date()): string {
   const midnight = (date: Date) => Date.UTC(date.getFullYear(), date.getMonth(), date.getDate());
   const daysAgo = Math.round((midnight(now) - midnight(at)) / 86_400_000);
   if (daysAgo > 1) return new Intl.DateTimeFormat(locale(), { day: 'numeric', month: 'short' }).format(at).replace(' de ', ' ').replace(/\.$/, '');
-  const day = new Intl.RelativeTimeFormat(locale(), { numeric: 'auto' }).format(-Math.max(daysAgo, 0), 'day');
+  const day = relativeDay(Math.max(daysAgo, 0));
   const time = new Intl.DateTimeFormat(locale(), { hour: '2-digit', minute: '2-digit' }).format(at);
-  return `${day.charAt(0).toUpperCase()}${day.slice(1)}, ${time}`;
+  return `${day}, ${time}`;
 }
+function relativeDay(daysAgo: number): string {
+  const day = new Intl.RelativeTimeFormat(locale(), { numeric: 'auto' }).format(-daysAgo, 'day');
+  return `${day.charAt(0).toUpperCase()}${day.slice(1)}`;
+}
+/** "Hoje" / "Today". */
+export const today = (): string => relativeDay(0);
 /** "20/12" / "12/20". */
 export const shortDay = (date: string): string => day(date, '2-digit');
 
@@ -95,6 +101,12 @@ export function noticeText({ messageKey, params }: NoticePart): NoticeText {
       return { title: t.assistant.proposal.logFailed };
     case 'assistant.proposal.saveFailedPlan':
       return { title: t.assistant.proposal.saveFailedPlan };
+    case 'assistant.workout.stale':
+      return { title: t.assistant.workout.stale };
+    case 'assistant.workout.limit':
+      return { title: t.assistant.workout.limit(params?.max ?? '') };
+    case 'assistant.workout.pain':
+      return { title: t.assistant.workout.pain };
     case 'assistant.safety.emergency':
       return { title: t.assistant.safety.emergency };
     default:
@@ -128,6 +140,8 @@ export function pathOf({ destination, entityId }: CardLink): string | undefined 
       return entityId ? routes.recipes.recipe(entityId) : routes.recipes.root();
     case 'health.workout':
       return entityId ? routes.workouts.workout(entityId) : routes.workouts.root();
+    case 'health.workoutSummary':
+      return routes.workouts.summary(entityId);
     case 'health.plan':
       return routes.workouts.root(entityId);
     case 'health.exercise':
