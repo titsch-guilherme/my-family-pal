@@ -1,0 +1,302 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://my-family-pal.com/contracts/nutrition/queries/GetShoppingList.v1.json",
+  "title": "GetShoppingList",
+  "description": "Lista de compras da família: o que falta comprar, na ordem da família, e os comprados dos últimos 30 dias, do marcado por último ao mais antigo.",
+  "x-contract": {
+    "id": "QRY-GetShoppingList",
+    "service": "nutrition",
+    "route": "GET /api/nutrition/v1/queries/GetShoppingList",
+    "authorization": "qualquer membro da família com conta, inclusive o dependente (RN-ALI-COMPRAS-013)",
+    "requirements": [
+      "RF-ALI-COMPRAS-001",
+      "RF-ALI-COMPRAS-002",
+      "RF-ALI-COMPRAS-003",
+      "RF-ALI-COMPRAS-004",
+      "RF-ALI-COMPRAS-005",
+      "RF-ALI-COMPRAS-006",
+      "RF-ALI-COMPRAS-007"
+    ]
+  },
+  "x-assistant": {
+    "exposed": true,
+    "tool": "get_shopping_list",
+    "confirmation": "none",
+    "description": "Lista de compras da família: o que falta comprar, na ordem da família, e os comprados dos últimos 30 dias, do marcado por último ao mais antigo."
+  },
+  "type": "object",
+  "properties": {
+    "params": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "familyId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "description": "Identificador opaco (ULID)."
+        },
+        "versions": {
+          "type": "string",
+          "maxLength": 4000,
+          "pattern": "^[a-z]+/[^/:,]+:[1-9][0-9]{0,9}(,[a-z]+/[^/:,]+:[1-9][0-9]{0,9}){0,49}$",
+          "description": "Pares `<tipo>/<id>:<versão>` separados por vírgula, como vieram em `versions` de commands aceitos (ADR-0078, DEC-900). A query espera só os tipos de documento que lê; enquanto algum estiver atrás na projeção, responde 409 `projection-behind` com `Retry-After`. Documento excluído conta como em dia."
+        }
+      },
+      "required": [
+        "familyId"
+      ],
+      "description": "Parâmetros da query string. O fim da semana segue o fuso do cabeçalho `X-Time-Zone`."
+    },
+    "result": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "ready": {
+          "type": "boolean",
+          "description": "`false` enquanto a lista da família não foi criada: o app manda CMD-PrepareShoppingList e lê de novo."
+        },
+        "toBuy": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "itemId": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 64,
+                "description": "Item da lista (ULID)."
+              },
+              "kind": {
+                "type": "string",
+                "enum": [
+                  "menu",
+                  "written"
+                ],
+                "description": "`menu`: alimento do cardápio, com `food` e `amount`. `written`: texto livre, com `text` (RN-ALI-COMPRAS-002)."
+              },
+              "text": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 120,
+                "pattern": "^\\S(.*\\S)?$",
+                "description": "Só no item escrito."
+              },
+              "food": {
+                "type": "object",
+                "additionalProperties": false,
+                "description": "Só no item do cardápio.",
+                "properties": {
+                  "foodId": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 64
+                  },
+                  "name": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 120
+                  }
+                },
+                "required": [
+                  "foodId",
+                  "name"
+                ]
+              },
+              "amount": {
+                "type": "object",
+                "additionalProperties": false,
+                "description": "Só no item do cardápio: quanto falta comprar, sem arredondar. O app arredonda para cima ao mostrar, na unidade configurada (RN-ALI-COMPRAS-006).",
+                "properties": {
+                  "value": {
+                    "type": "number",
+                    "exclusiveMinimum": 0,
+                    "maximum": 10000000,
+                    "multipleOf": 0.01,
+                    "description": "Em `unit`."
+                  },
+                  "unit": {
+                    "type": "string",
+                    "enum": [
+                      "g",
+                      "mL"
+                    ]
+                  },
+                  "measure": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "description": "Só quando todas as receitas usam o alimento na mesma medida própria dele: mostra-se esta medida no lugar de g ou mL.",
+                    "properties": {
+                      "quantity": {
+                        "type": "number",
+                        "exclusiveMinimum": 0,
+                        "maximum": 10000000,
+                        "multipleOf": 0.01,
+                        "description": "Quantas da medida, sem arredondar."
+                      },
+                      "measureId": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 64
+                      },
+                      "measureName": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 64,
+                        "description": "Nome da medida própria, ou o tipo, que o cliente traduz."
+                      }
+                    },
+                    "required": [
+                      "quantity",
+                      "measureId",
+                      "measureName"
+                    ]
+                  }
+                },
+                "required": [
+                  "value",
+                  "unit"
+                ]
+              }
+            },
+            "required": [
+              "itemId",
+              "kind"
+            ]
+          },
+          "minItems": 0,
+          "maxItems": 1000
+        },
+        "checked": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "itemId": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 64,
+                "description": "Item da lista (ULID)."
+              },
+              "kind": {
+                "type": "string",
+                "enum": [
+                  "menu",
+                  "written"
+                ],
+                "description": "`menu`: alimento do cardápio, com `food` e `amount`. `written`: texto livre, com `text` (RN-ALI-COMPRAS-002)."
+              },
+              "text": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 120,
+                "pattern": "^\\S(.*\\S)?$",
+                "description": "Só no item escrito."
+              },
+              "food": {
+                "type": "object",
+                "additionalProperties": false,
+                "description": "Só no item do cardápio.",
+                "properties": {
+                  "foodId": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 64
+                  },
+                  "name": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 120
+                  }
+                },
+                "required": [
+                  "foodId",
+                  "name"
+                ]
+              },
+              "amount": {
+                "type": "object",
+                "additionalProperties": false,
+                "description": "Só no item do cardápio: quanto falta comprar, sem arredondar. O app arredonda para cima ao mostrar, na unidade configurada (RN-ALI-COMPRAS-006).",
+                "properties": {
+                  "value": {
+                    "type": "number",
+                    "exclusiveMinimum": 0,
+                    "maximum": 10000000,
+                    "multipleOf": 0.01,
+                    "description": "Em `unit`."
+                  },
+                  "unit": {
+                    "type": "string",
+                    "enum": [
+                      "g",
+                      "mL"
+                    ]
+                  },
+                  "measure": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "description": "Só quando todas as receitas usam o alimento na mesma medida própria dele: mostra-se esta medida no lugar de g ou mL.",
+                    "properties": {
+                      "quantity": {
+                        "type": "number",
+                        "exclusiveMinimum": 0,
+                        "maximum": 10000000,
+                        "multipleOf": 0.01,
+                        "description": "Quantas da medida, sem arredondar."
+                      },
+                      "measureId": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 64
+                      },
+                      "measureName": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 64,
+                        "description": "Nome da medida própria, ou o tipo, que o cliente traduz."
+                      }
+                    },
+                    "required": [
+                      "quantity",
+                      "measureId",
+                      "measureName"
+                    ]
+                  }
+                },
+                "required": [
+                  "value",
+                  "unit"
+                ]
+              },
+              "checkedAt": {
+                "type": "string",
+                "format": "date-time",
+                "description": "Quando foi marcado."
+              }
+            },
+            "required": [
+              "itemId",
+              "kind",
+              "checkedAt"
+            ]
+          },
+          "minItems": 0,
+          "maxItems": 600
+        }
+      },
+      "required": [
+        "ready",
+        "toBuy",
+        "checked"
+      ]
+    }
+  },
+  "required": [
+    "params",
+    "result"
+  ],
+  "additionalProperties": false
+}
