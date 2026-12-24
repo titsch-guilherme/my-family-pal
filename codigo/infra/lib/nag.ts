@@ -72,6 +72,7 @@ const AMPLIFY_SITE: Ack[] = [
 
 const byStack: Record<string, Ack[]> = {
   data: [SECRET],
+  'svc-agente-data': [{ id: 'AwsSolutions-S1', reason: 'A photo lives for seconds, and an access log would keep who sent one; the service records each request.' }],
   'svc-lista-de-espera-data': [SECRET],
   'svc-identidade-familia': [...SERVICE_STACK, SECRET],
   'svc-agente': [
@@ -136,6 +137,16 @@ const byConstruct: Record<string, Record<string, Ack[]>> = {
       {
         id: 'AwsSolutions-IAM5',
         reason: 'Puts and reads the exported files, whose names are random, under audit/* of their bucket; the actions are asserted in test/backoffice-api.test.ts.',
+        },
+      ],
+  },
+  'svc-agente': {
+    Chat: [
+      {
+        id: 'AwsSolutions-IAM5',
+        reason:
+          'Objects under `photos/` of its own bucket: the key has the id of the person and of the photo. The finding names the ' +
+          'environment, so it cannot be told by id; the exact statements are asserted in test/environment-stacks.test.ts.',
       },
     ],
   },
