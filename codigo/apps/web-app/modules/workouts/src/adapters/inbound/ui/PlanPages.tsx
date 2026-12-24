@@ -1207,6 +1207,12 @@ export function WorkoutEditPage() {
   const save = useCommand(uc.saveExercises);
   const remove = useCommand(uc.deleteWorkout);
   const proto = useProtoState();
+  // Who leaves with the save still on its way stays where they went.
+  const onScreen = useRef(false);
+  useEffect(() => {
+    onScreen.current = true;
+    return () => void (onScreen.current = false);
+  }, []);
 
   useEffect(() => {
     if (proto === 'excluirTreino' && workoutId) setOverlay({ kind: 'deleteWorkout' });
@@ -1252,7 +1258,7 @@ export function WorkoutEditPage() {
     if (bad.name || bad.exercises || saving) return;
     if (editing.data) {
       await save.mutateAsync([{ ...editing.data, name: name.trim() }, list_]);
-      navigate(withParams(ROOT, { ...keep, workout: editing.data.workoutId }));
+      if (onScreen.current) navigate(withParams(ROOT, { ...keep, workout: editing.data.workoutId }));
     } else {
       const placement = placementOf(place);
       const input = workoutInput({ ...base, name: name.trim() }, list_);
@@ -1265,7 +1271,7 @@ export function WorkoutEditPage() {
       }
       if (newPlan && placement) await createPlan.mutateAsync([member.memberId, firstPlan(newPlan, placement, id)]);
       newWorkoutDraft = null;
-      navigate(withParams(ROOT, { ...keep, workout: id }));
+      if (onScreen.current) navigate(withParams(ROOT, { ...keep, workout: id }));
     }
   };
   const submit = async () => {
