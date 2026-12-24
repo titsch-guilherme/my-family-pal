@@ -66,6 +66,9 @@ export interface BaseItemChanges {
   readonly status?: 'active' | 'inactive' | undefined;
 }
 
+/** The names of the measures the load brings go up to here (`mapeamento.ts`); a family's own measure keeps its 40. */
+const BASE_MEASURE_NAME_MAX = 60;
+
 /** One field of a change, with the names of the management contract. */
 export interface FieldChange {
   readonly field: string;
@@ -164,7 +167,7 @@ const kindOf = (changes: ReadonlyArray<FieldChange>, after: BaseItem): BaseChang
  * does not name stay, instead of leaving the item.
  */
 export function reviseItem(item: BaseItem, changes: BaseItemChanges, labelChecked: boolean, nextId: () => string, keepsNutrients = false): ItemRevision | undefined {
-  const measures = changes.measures ? checkMeasures(changes.measures, nextId) : item.measures;
+  const measures = changes.measures ? checkMeasures(changes.measures, nextId, BASE_MEASURE_NAME_MAX) : item.measures;
   const keepsDefault = measures.some((m) => m.measureId === item.defaultMeasureId);
   const edited: { -readonly [Field in keyof BaseItem]: BaseItem[Field] } = {
     ...item,
@@ -196,6 +199,6 @@ export function revisionTo(item: BaseItem, next: BaseItem): ItemRevision | undef
 
 /** An item an operator adds. It comes without the seal (RN-BKO-CATBASE-007). */
 export function createItem(food: DescribedFood, origin: BaseOrigin, active: boolean, nextId: () => string): ItemRevision {
-  const item: BaseItem = { foodId: nextId(), ...foodValuesOf(food, nextId), active, verified: false, source: origin };
+  const item: BaseItem = { foodId: nextId(), ...foodValuesOf(food, nextId, BASE_MEASURE_NAME_MAX), active, verified: false, source: origin };
   return { item, change: 'created', changes: [] };
 }

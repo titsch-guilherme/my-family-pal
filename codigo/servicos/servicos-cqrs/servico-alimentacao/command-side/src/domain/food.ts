@@ -89,6 +89,7 @@ export interface FamilyFood extends FoodValues {
 export const NAME_MAX = 80;
 export const BRAND_MAX = 60;
 export const MEASURES_MAX = 20;
+const MEASURE_NAME_MAX = 40;
 
 export const round1 = (n: number) => Math.round(n * 10) / 10;
 export const round2 = (n: number) => Math.round(n * 100) / 100;
@@ -162,7 +163,7 @@ export function checkAllergens(allergens: ReadonlyArray<string> | undefined, die
   return { allergens: a, notForDiets: d };
 }
 
-export function checkMeasures(inputs: ReadonlyArray<MeasureInput>, nextId: () => string): Measure[] {
+export function checkMeasures(inputs: ReadonlyArray<MeasureInput>, nextId: () => string, nameMax = MEASURE_NAME_MAX): Measure[] {
   if (inputs.length > MEASURES_MAX) fail('too-many-measures', `A food has at most ${MEASURES_MAX} measures.`);
   // A measure of its own never takes a universal id nor repeats one: the diary would read "100 g" as the custom measure
   // (cr01 ALI-003, DEC-338).
@@ -170,7 +171,7 @@ export function checkMeasures(inputs: ReadonlyArray<MeasureInput>, nextId: () =>
   if (ids.some((id) => id in UNIVERSAL_MEASURES) || new Set(ids).size !== ids.length) fail('invalid-measure', 'A measure id is repeated or reserved.');
   return inputs.map((m) => {
     if (!(m.baseAmount > 0)) fail('invalid-measure', 'A measure must weigh more than 0.');
-    const name = m.name === undefined ? undefined : cleanText(m.name, 40, 'invalid-measure', 'The measure name');
+    const name = m.name === undefined ? undefined : cleanText(m.name, nameMax, 'invalid-measure', 'The measure name');
     // RF-ALI-ALIMENTO-016 C03: a custom measure needs a name ("fatia", "pote").
     if (m.kind === 'custom' && !name) fail('measure-name-required', 'A custom measure needs a name.');
     return { measureId: m.measureId ?? nextId(), kind: m.kind, ...(name ? { name } : {}), baseAmount: round2(m.baseAmount) };
@@ -242,7 +243,7 @@ export function newFamilyFood(input: NewFamilyFoodInput): FamilyFood {
 }
 
 /** The described food with the checks of the catalog, as the items keep it: per 100. */
-export function foodValuesOf(input: DescribedFood, nextId: () => string): FoodValues {
+export function foodValuesOf(input: DescribedFood, nextId: () => string, measureNameMax?: number): FoodValues {
   const perServing = input.basis.kind === 'perServing';
   const serving = input.basis.servingAmount ?? 0;
   if (perServing && !(serving > 0)) fail('invalid-serving', 'The label serving must be greater than 0.');
@@ -255,7 +256,7 @@ export function foodValuesOf(input: DescribedFood, nextId: () => string): FoodVa
     if (named >= 0) measureInputs[named] = { ...measureInputs[named]!, baseAmount: serving };
     else measureInputs.unshift({ kind: 'serving', baseAmount: serving });
   }
-  const measures = checkMeasures(measureInputs, nextId);
+  const measures = checkMeasures(measureInputs, nextId, measureNameMax);
   return {
     name: cleanText(input.name, NAME_MAX, 'invalid-food-name', 'The food name'),
     brand: input.brand === undefined ? null : cleanText(input.brand, BRAND_MAX, 'invalid-brand', 'The brand'),

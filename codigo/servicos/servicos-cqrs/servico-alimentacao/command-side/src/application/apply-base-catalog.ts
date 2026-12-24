@@ -16,7 +16,7 @@ export interface LoadReport {
   readonly written: number;
   readonly unchanged: number;
   readonly deactivated: number;
-  /** Items an operator corrected: the load left them as they are (ADR-0074 item 4). */
+  /** Items the load left as they are: an operator corrected them (ADR-0074 item 4) or gave their barcode to another item. */
   readonly conflicts: string[];
 }
 
@@ -34,10 +34,12 @@ export async function applyBaseCatalog(store: BaseCatalogLoadStore, version: str
   let deactivated = 0;
   const conflicts: string[] = [];
   const inArtifact = new Set<string>();
+  /** The codes operators gave to items: the load does not take them to another one (RN-BKO-CATBASE-003). */
+  const operatorsCodes = new Map([...stored.values()].flatMap(({ barcode, origin, foodId }) => (barcode && origin === 'backoffice' ? [[barcode, foodId] as const] : [])));
   for (const item of items) {
     inArtifact.add(item.foodId);
     const current = stored.get(item.foodId);
-    if (current?.origin === 'backoffice') {
+    if (current?.origin === 'backoffice' || (item.barcode && operatorsCodes.has(item.barcode))) {
       conflicts.push(item.foodId);
       continue;
     }
