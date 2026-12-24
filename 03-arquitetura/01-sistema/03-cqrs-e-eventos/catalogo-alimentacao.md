@@ -3,7 +3,7 @@ id: ARQ-CATALOGO-ALIMENTACAO
 status: proposto
 deriva_de: [01-requisitos-funcionais/02-alimentacao, 01-requisitos-funcionais/04-assistente-ia/capacidades/catalogo-de-ferramentas, 01-requisitos-funcionais/_artefatos/catalogo-de-medidas-de-porcao, 01-requisitos-funcionais/_artefatos/catalogo-de-nutrientes, 01-requisitos-funcionais/_artefatos/catalogo-de-restricoes-alimentares, 01-requisitos-funcionais/_artefatos/catalogo-de-objetivos-nutricionais, 05-design/telas/alimentacao.md, 03-arquitetura/01-sistema/03-cqrs-e-eventos, ADR-0046, ADR-0047, ADR-0048, ADR-0049]
 afeta: [servico-alimentacao, api-agente, web-app, app-android, app-ios]
-atualizado: 2026-12-23
+atualizado: 2026-12-24
 ---
 
 # Catálogo — `servico-alimentacao`
@@ -24,6 +24,7 @@ Schemas executáveis (JSON Schema 2020-12): [`codigo/contratos/nutrition/`](../.
 - **Privacidade:** eventos não levam valores nutricionais, nomes de alimentos, metas, dietas nem alergias, só referências (`RNF-PRIV-004`, `RNF-PRIV-008`). Dados do serviço são excluídos ao consumir `EVT-MemberRemoved`, `EVT-MemberLeft`, `EVT-FamilyDeleted` e `EVT-UserAccountDeleted`; `EVT-MemberJoined` alimenta a projeção de membros usada nas porções.
 - **Peso, altura, sexo e nascimento:** `QRY-CalculateSuggestedMacroTargets` lê a cópia mínima que o projetor guarda dos eventos do `servico-saude` (DEC-744); sem esses dados, devolve `missingProfile` e não calcula.
 - **Confirmação condicional:** `CMD-GenerateWeeklyMenu` e `CMD-DuplicateWeeklyMenu` (simples só quando substituem um cardápio), `CMD-UpdateMenuMeal` e `CMD-DuplicateMeal` (simples só em cardápio aprovado).
+- **Lista de compras:** `CMD-ApproveWeeklyMenu`, `CMD-UpdateMenuMeal` e `CMD-DuplicateMeal` recalculam a lista na mesma transação do cardápio (`RN-ALI-COMPRAS-003`, `-007`), sem evento próprio: o projetor relê a lista ao receber o evento do cardápio. A lista é um registro só por família; `CMD-PrepareShoppingList` a cria no primeiro uso.
 
 ## Commands
 
@@ -36,25 +37,34 @@ Schemas executáveis (JSON Schema 2020-12): [`codigo/contratos/nutrition/`](../.
 | `CMD-ApproveWeeklyMenu` | adulto da família | `menuId` | `EVT-WeeklyMenuApproved` | `approve_weekly_menu` | simples | RF-ALI-CARDAPIO-005 |
 | `CMD-DismissMenuSetupGuide` | adulto da família (o próprio guia) | — | `EVT-MenuSetupGuideDismissed` | não exposto | nenhuma | RF-ALI-CARDAPIO-013 |
 | `CMD-DismissMenuWarnings` | qualquer membro da família (os próprios avisos) | `menuId`, `warnings` | `EVT-MenuWarningsDismissed` | não exposto | nenhuma | RF-ALI-CARDAPIO-009 |
-| `CMD-CreateRecipe` | adulto da família | `name`, `servings`, `meals`, `ingredients`, `instructions`, `prepMinutes` (opcional) | `EVT-RecipeCreated` | `create_recipe` | nenhuma | RF-ALI-RECEITA-003, RF-ALI-RECEITA-008 |
-| `CMD-UpdateRecipe` | adulto da família | `recipeId`, `name`, `servings`, `meals`, `ingredients`, `instructions`, `prepMinutes` (opcional) | `EVT-RecipeUpdated` | `update_recipe` | nenhuma | RF-ALI-RECEITA-004, RF-ALI-RECEITA-008 |
+| `CMD-CreateRecipe` | adulto da família | `name`, `servings`, `meals`, `ingredients`, `instructions`, `prepMinutes` (opcional), `locale` (opcional; o nome do item do catálogo base fica no idioma do app, DEC-347) | `EVT-RecipeCreated` | `create_recipe` | nenhuma | RF-ALI-RECEITA-003, RF-ALI-RECEITA-008 |
+| `CMD-UpdateRecipe` | adulto da família | `recipeId`, `name`, `servings`, `meals`, `ingredients`, `instructions`, `prepMinutes` (opcional), `locale` (opcional; o nome do item do catálogo base fica no idioma do app, DEC-347) | `EVT-RecipeUpdated` | `update_recipe` | nenhuma | RF-ALI-RECEITA-004, RF-ALI-RECEITA-008 |
 | `CMD-DeleteRecipe` | adulto da família | `recipeId` | `EVT-RecipeDeleted` | `delete_recipe` | simples | RF-ALI-RECEITA-005 |
-| `CMD-AddFoodToFamilyCatalog` | adulto da família | `baseFoodId`, `defaultMeasure` | `EVT-FoodCreated` | `add_food_to_family_catalog` | nenhuma | RF-ALI-ALIMENTO-004, RF-ALI-ALIMENTO-009 |
+| `CMD-AddFoodToFamilyCatalog` | adulto da família | `baseFoodId`, `defaultMeasure`, `locale` (opcional; o nome do item do catálogo base fica no idioma do app, DEC-347) | `EVT-FoodCreated` | `add_food_to_family_catalog` | nenhuma | RF-ALI-ALIMENTO-004, RF-ALI-ALIMENTO-009 |
 | `CMD-CreateFood` | adulto da família | `name`, `brand`, `barcode`, `state`, `category`, `basis`, `values`, `nutrients`, `measures`, `allergens`, `notForDiets` | `EVT-FoodCreated` | `create_food` | nenhuma | RF-ALI-ALIMENTO-005, RF-ALI-ALIMENTO-008, RF-ALI-ALIMENTO-011, RF-ALI-ALIMENTO-012, RF-ALI-ALIMENTO-013, RF-ALI-ALIMENTO-016, RF-ALI-RESTRICAO-006 |
 | `CMD-UpdateFood` | adulto da família | `foodId`, `name`, `brand`, `category`, `values`, `nutrients`, `measures` | `EVT-FoodUpdated` | `update_food` | nenhuma | RF-ALI-ALIMENTO-006, RF-ALI-ALIMENTO-009, RF-ALI-ALIMENTO-012, RF-ALI-ALIMENTO-013 |
+| `CMD-CreateCompositeFood` | adulto da família | `name`, `category`, `servingName`, `ingredients`, `menuMeals` | `EVT-FoodCreated`, `EVT-FoodMenuMealsSet` | não exposto | nenhuma | RF-ALI-ALIMENTO-018, RF-ALI-ALIMENTO-019 |
+| `CMD-UpdateCompositeFood` | adulto da família | `foodId`, `name`, `category`, `servingName`, `ingredients` | `EVT-FoodUpdated`, `EVT-RecipeUpdated` | não exposto | nenhuma | RF-ALI-ALIMENTO-018, RF-ALI-ALIMENTO-006 |
 | `CMD-DeleteFood` | adulto da família | `foodId` | `EVT-FoodDeleted` | `delete_food` | simples | RF-ALI-ALIMENTO-007, RF-ALI-ALIMENTO-009 |
 | `CMD-AddFoodMeasure` | adulto da família | `foodId`, `measure` | `EVT-FoodUpdated` | `add_food_measure` | nenhuma | RF-ALI-ALIMENTO-010 |
 | `CMD-SetFoodAllergens` | adulto da família | `foodId`, `allergens`, `notForDiets` | `EVT-FoodUpdated` | `set_food_allergens` | nenhuma | RF-ALI-RESTRICAO-006 |
 | `CMD-SetFoodMenuMeals` | adulto da família | `foodId`, `meals` | `EVT-FoodMenuMealsSet` | não exposto | nenhuma | RF-ALI-ALIMENTO-019 |
 | `CMD-SetMemberMacroTargets` | self; outro adulto da família (sem delegação); guardian (dependente) | `memberId`, `targets` | `EVT-MacroTargetsSet` | `set_member_macro_targets` | nenhuma | RF-ALI-MACRO-001, RF-ALI-MACRO-002, RF-ALI-MACRO-004, RF-ALI-MACRO-006, RF-ALI-MACRO-009, RF-ALI-MACRO-011 |
 | `CMD-DeleteMemberMacroTargets` | self; outro adulto da família (sem delegação); guardian (dependente) | `memberId` | `EVT-MacroTargetsDeleted` | `delete_member_macro_targets` | simples | RF-ALI-MACRO-005 |
-| `CMD-LogFood` | self; outro adulto da família (sem delegação); guardian (dependente); dependent com conta (o próprio) | `memberId`, `date`, `meal`, `items` | `EVT-DiaryEntriesLogged` | `log_food` | nenhuma | RF-ALI-DIARIO-003, RF-ALI-DIARIO-004, RF-ALI-DIARIO-005, RF-ALI-DIARIO-007, RF-ALI-DIARIO-015, RF-ALI-DIARIO-017 |
-| `CMD-LogPlannedMeal` | self; outro adulto da família (sem delegação); guardian (dependente); dependent com conta (o próprio) | `memberId`, `date`, `meal`, `servings` | `EVT-DiaryEntriesLogged` | `log_planned_meal` | nenhuma | RF-ALI-DIARIO-006 |
+| `CMD-LogFood` | self; outro adulto da família (sem delegação); guardian (dependente); dependent com conta (o próprio) | `memberId`, `date`, `meal`, `items`, `locale` (opcional; o nome do item do catálogo base fica no idioma do app, DEC-347) | `EVT-DiaryEntriesLogged` | `log_food` | nenhuma | RF-ALI-DIARIO-003, RF-ALI-DIARIO-004, RF-ALI-DIARIO-005, RF-ALI-DIARIO-007, RF-ALI-DIARIO-015, RF-ALI-DIARIO-017 |
+| `CMD-LogPlannedMeal` | self; outro adulto da família (sem delegação); guardian (dependente); dependent com conta (o próprio) | `memberId`, `date`, `meal`, `servings`, `replacement` (opcional), `locale` (opcional; o nome do item do catálogo base fica no idioma do app, DEC-347) | `EVT-DiaryEntriesLogged` | `log_planned_meal` | nenhuma | RF-ALI-DIARIO-006 |
 | `CMD-UpdateDiaryEntry` | self; outro adulto da família (sem delegação); guardian (dependente); dependent com conta (o próprio) | `entryId`, `meal`, `measureId`, `quantity` | `EVT-DiaryEntryUpdated` | `update_diary_entry` | nenhuma | RF-ALI-DIARIO-008 |
 | `CMD-DeleteDiaryEntry` | self; outro adulto da família (sem delegação); guardian (dependente); dependent com conta (o próprio) | `entryId` | `EVT-DiaryEntryDeleted` | `delete_diary_entry` | simples | RF-ALI-DIARIO-008 |
 | `CMD-CopyDiaryMeal` | self; outro adulto da família (sem delegação); guardian (dependente); dependent com conta (o próprio) | `memberId`, `fromDate`, `fromMeal`, `toDate`, `toMeal` | `EVT-DiaryEntriesLogged` | `copy_diary_meal` | nenhuma | RF-ALI-DIARIO-010 |
 | `CMD-SetFavoriteItem` | self; guardian (dependente); dependent com conta (o próprio) | `memberId`, `itemKind`, `itemId`, `favorite` | `EVT-FavoriteItemSet` | `set_favorite_item` | nenhuma | RF-ALI-DIARIO-009 |
 | `CMD-SetDietaryRestrictions` | self; outro adulto da família (sem delegação); guardian (dependente); dependent com conta (as próprias) | `memberId`, `diet`, `restrictions` | `EVT-DietaryRestrictionsSet` | `set_dietary_restrictions` | simples | RF-ALI-RESTRICAO-001, RF-ALI-RESTRICAO-002, RF-ALI-RESTRICAO-003 |
+| `CMD-PrepareShoppingList` | qualquer membro da família com conta, inclusive o dependente | — | `EVT-ShoppingListUpdated` | não exposto | nenhuma | RF-ALI-COMPRAS-001, RF-ALI-COMPRAS-002 |
+| `CMD-AddShoppingItems` | qualquer membro da família com conta, inclusive o dependente | `texts` | `EVT-ShoppingListUpdated` | `add_shopping_items` | nenhuma | RF-ALI-COMPRAS-004 |
+| `CMD-UpdateShoppingItem` | qualquer membro da família com conta, inclusive o dependente | `itemId`, `text`, `beforeItemId` | `EVT-ShoppingListUpdated` | `update_shopping_item` | nenhuma | RF-ALI-COMPRAS-004, RF-ALI-COMPRAS-006 |
+| `CMD-SetShoppingItemsChecked` | qualquer membro da família com conta, inclusive o dependente | `itemIds`, `checked` | `EVT-ShoppingListUpdated` | `set_shopping_items_checked` | nenhuma | RF-ALI-COMPRAS-005 |
+| `CMD-RemoveShoppingItem` | qualquer membro da família com conta, inclusive o dependente | `itemId` | `EVT-ShoppingListUpdated` | `remove_shopping_item` | simples | RF-ALI-COMPRAS-004 |
+| `CMD-ClearCheckedShoppingItems` | qualquer membro da família com conta, inclusive o dependente | — | `EVT-ShoppingListUpdated` | `clear_checked_shopping_items` | simples | RF-ALI-COMPRAS-007 |
+| `CMD-RestoreShoppingItems` | qualquer membro da família com conta, inclusive o dependente | `itemIds` | `EVT-ShoppingListUpdated` | não exposto | nenhuma | RF-ALI-COMPRAS-004, RF-ALI-COMPRAS-007 |
 
 ## Queries
 
@@ -66,13 +76,14 @@ Schemas executáveis (JSON Schema 2020-12): [`codigo/contratos/nutrition/`](../.
 | `QRY-SearchRecipes` | qualquer membro da família | Receitas da família por nome e refeição. | `search_recipes` | RF-ALI-RECEITA-001 |
 | `QRY-GetRecipe` | qualquer membro da família | Receita com ingredientes nas medidas do alimento, valores por ingrediente e por porção, nutrientes por porção. | `get_recipe` | RF-ALI-RECEITA-002, RF-ALI-RECEITA-006, RF-ALI-RECEITA-009 |
 | `QRY-SearchFoods` | qualquer membro da família | Busca nos catálogos base e da família por nome ou marca, com filtro de categoria; mostra o selo de verificado. | `search_foods` | RF-ALI-ALIMENTO-001, RF-ALI-ALIMENTO-012, RF-ALI-ALIMENTO-015 |
-| `QRY-GetFood` | qualquer membro da família | Alimento com valores por 100 g/mL, medidas, nutrientes, distribuição das calorias por macro, categoria, alérgenos e selo. | `get_food` | RF-ALI-ALIMENTO-003, RF-ALI-ALIMENTO-010, RF-ALI-ALIMENTO-011, RF-ALI-ALIMENTO-013, RF-ALI-ALIMENTO-014, RF-ALI-ALIMENTO-015, RF-ALI-ALIMENTO-019 |
+| `QRY-GetFood` | qualquer membro da família | Alimento com valores por 100 g/mL, medidas, nutrientes, distribuição das calorias por macro, categoria, alérgenos e selo; no alimento composto, também os ingredientes e a porção. | `get_food` | RF-ALI-ALIMENTO-003, RF-ALI-ALIMENTO-010, RF-ALI-ALIMENTO-011, RF-ALI-ALIMENTO-013, RF-ALI-ALIMENTO-014, RF-ALI-ALIMENTO-015, RF-ALI-ALIMENTO-018, RF-ALI-ALIMENTO-019 |
 | `QRY-LookupFoodByBarcode` | qualquer membro da família | Procura um produto pelo código (EAN/UPC) no catálogo da família e no base. | `lookup_food_by_barcode` | RF-ALI-ALIMENTO-002, RF-ALI-ALIMENTO-008, RF-ALI-DIARIO-004 |
 | `QRY-GetMemberMacroTargets` | self; outro adulto da família; guardian (dependente); dependent com conta (a própria) | Meta do membro (gramas, calorias, % e origem), aviso de meta sugerida antiga e, se pedido, o histórico de versões. | `get_member_macro_targets` | RF-ALI-MACRO-003, RF-ALI-MACRO-007, RF-ALI-MACRO-008, RF-ALI-MACRO-012 |
 | `QRY-CalculateSuggestedMacroTargets` | self; outro adulto da família; nunca para dependente | Calcula a meta sugerida de um adulto (Mifflin-St Jeor × atividade, ajuste pelo ritmo, piso por sexo) e mostra a conta; não grava nada. | `calculate_suggested_macro_targets` | RF-ALI-MACRO-010, RF-ALI-MACRO-012 |
 | `QRY-GetFoodDiary` | self; outro adulto da família (sem delegação); guardian (dependente); dependent com conta (o próprio) | Diário do membro num dia: registros por refeição, totais, restante, macros, faixas por refeição com situação e nutrientes (parciais marcados). | `get_food_diary` | RF-ALI-DIARIO-001, RF-ALI-DIARIO-002, RF-ALI-DIARIO-011, RF-ALI-DIARIO-012, RF-ALI-DIARIO-013, RF-ALI-DIARIO-014, RF-ALI-DIARIO-016, RF-ALI-ALIMENTO-019 |
 | `QRY-ListRecentAndFavoriteItems` | self; outro adulto da família (sem delegação); guardian (dependente); dependent com conta (o próprio) | Recentes (até 20, últimos 30 dias, com a última quantidade) e favoritos do membro, para a busca do diário. | não exposto | RF-ALI-DIARIO-009, RF-ALI-DIARIO-017 |
 | `QRY-GetDietaryRestrictions` | self; outro adulto da família; guardian (dependente); dependent com conta (as próprias) | Dieta e alergias do membro, com o que cada uma exclui. | `get_dietary_restrictions` | RF-ALI-RESTRICAO-001, RF-ALI-RESTRICAO-002, RF-ALI-RESTRICAO-003, RF-ALI-RESTRICAO-005 |
+| `QRY-GetShoppingList` | qualquer membro da família com conta, inclusive o dependente | Lista de compras da família: o que falta comprar, na ordem da família, e os comprados dos últimos 30 dias, do marcado por último ao mais antigo. | `get_shopping_list` | RF-ALI-COMPRAS-001, RF-ALI-COMPRAS-002, RF-ALI-COMPRAS-003, RF-ALI-COMPRAS-004, RF-ALI-COMPRAS-005, RF-ALI-COMPRAS-006, RF-ALI-COMPRAS-007 |
 
 ## Eventos
 
@@ -97,6 +108,7 @@ Schemas executáveis (JSON Schema 2020-12): [`codigo/contratos/nutrition/`](../.
 | `EVT-DiaryEntryDeleted` | Registro do diário removido. | `memberId`, `date`, `entryId` | projeções |
 | `EVT-FavoriteItemSet` | Favorito marcado ou desmarcado. | `memberId`, `itemKind`, `itemId`, `favorite` | projeções |
 | `EVT-DietaryRestrictionsSet` | Dieta ou alergias do membro alteradas (sem a lista: o cardápio relê a projeção). | `memberId` | geração do cardápio, projeções |
+| `EVT-ShoppingListUpdated` | Lista de compras alterada por uma pessoa (sem o texto dos itens). | `change` | projeções |
 
 ## Eventos consumidos
 

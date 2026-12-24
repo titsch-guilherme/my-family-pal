@@ -44,11 +44,35 @@ export interface ChainLink {
   readonly date: string;
 }
 
+/** A change to one occurrence only (RN-TAR-QUADRO-015, -016). A field that is absent follows the series. */
+export interface OneTimeChange {
+  /** Deleted, only this time. */
+  readonly deleted?: true;
+  /** The series alone does not give this occurrence: somebody was added to the day, or it stayed here after a cut. */
+  readonly added?: true;
+  /** Does it instead of the owner in the key. */
+  readonly memberId?: string | null;
+  readonly date?: string;
+  readonly time?: string | null;
+  readonly title?: string;
+  readonly icon?: string | null;
+  readonly description?: string | null;
+  readonly reminder?: boolean;
+  readonly stars?: number;
+  readonly durationMinutes?: number | null;
+}
+
 interface Doc {
   readonly id: string;
   readonly familyId: string;
   /** Optimistic concurrency; also what the client waits for on its next read (ADR-0078). */
   readonly version: number;
+}
+
+export interface LastOccurrence {
+  readonly key: string;
+  /** Its cycle ends on this date: from then on it does not hold back the next one. */
+  readonly closesOn: string;
 }
 
 export interface TaskSeries extends Doc {
@@ -66,6 +90,12 @@ export interface TaskSeries extends Doc {
   readonly recurrence: Recurrence | null;
   /** The series was cut by "this and the next ones": no occurrence on or after this date. */
   readonly endsBefore: string | null;
+  /** Members who left the series by an edit "for one member only": no occurrence for them on or after the date. */
+  readonly memberEnds: Readonly<Record<string, string>>;
+  /** A chore that goes on from another series: the last occurrence there of each slot (member, `open` or `rotation`). */
+  readonly continues?: Readonly<Record<string, LastOccurrence>>;
+  /** Changes to one occurrence only, by its key without the series id (`slotOf`). */
+  readonly exceptions: Readonly<Record<string, OneTimeChange>>;
   /** After completion only: the open occurrence of each slot (member, `open` or `rotation`). */
   readonly chain: Readonly<Record<string, ChainLink>> | null;
   readonly reminder: boolean;
@@ -73,6 +103,8 @@ export interface TaskSeries extends Doc {
   readonly durationMinutes: number | null;
   /** A chore that does not repeat and has nothing left to do: out of the list the board reads every time. */
   readonly finished: boolean;
+  /** Deleted with its history: only the id and the version stay, so that a late copy does not bring it back. */
+  readonly deleted: boolean;
   readonly createdBy: string;
   readonly createdAt: string;
   readonly updatedBy: string;
@@ -108,10 +140,30 @@ export interface DayCompleted extends Doc {
   readonly completedAt: string;
 }
 
+/** A task kept to be created again (RN-TAR-MODELO-001): no date, no members. */
+export interface TaskTemplate extends Doc {
+  readonly kind: 'TEMPLATE';
+  readonly type: TaskType;
+  readonly title: string;
+  readonly icon: string | null;
+  readonly description: string | null;
+  readonly recurrence: Recurrence | null;
+  readonly dayParts: ReadonlyArray<DayPart>;
+  /** `HH:MM` to suggest, not an instant. */
+  readonly localTime: string | null;
+  /** Out of the box: only the id and the version stay. */
+  readonly deleted: boolean;
+  readonly createdBy: string;
+  readonly createdAt: string;
+  readonly updatedBy: string;
+  readonly updatedAt: string;
+}
+
 export interface DocMap {
   readonly TASK: TaskSeries;
   readonly MARK: TaskMark;
   readonly DAYDONE: DayCompleted;
+  readonly TEMPLATE: TaskTemplate;
 }
 export type DocKind = keyof DocMap;
 export type AnyDoc = DocMap[DocKind];

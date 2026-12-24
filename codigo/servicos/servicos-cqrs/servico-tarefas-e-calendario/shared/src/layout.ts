@@ -3,6 +3,7 @@
 //   TASK#<id>                 every series            OPEN#<id>            the ones that may still have an occurrence
 //   MARK#<date>#<key>         mark by original date   SHOWN#<day>#<key>    the ones shown on another day
 //   DAYDONE#<date>~<memberId> the member finished the day
+//   TEMPLATE#<id>             a template of the task box
 // The board then reads its period with range queries, whatever the size of the history.
 import { parseKey } from './keys.ts';
 import type { AnyDoc, DocKind } from './model.ts';
@@ -16,7 +17,7 @@ export const mainSk = (kind: DocKind, id: string): string => (kind === 'MARK' ? 
 
 /** Sort keys of the copies of a document, besides the main item. */
 export const copySks = (doc: AnyDoc): string[] => {
-  if (doc.kind === 'TASK') return doc.finished ? [] : [`OPEN#${doc.id}`];
+  if (doc.kind === 'TASK') return doc.finished || doc.deleted ? [] : [`OPEN#${doc.id}`];
   if (doc.kind !== 'MARK') return [];
   const date = parseKey(doc.id)?.date ?? null;
   const day = shownOn(doc, date);

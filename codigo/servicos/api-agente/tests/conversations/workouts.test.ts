@@ -81,6 +81,23 @@ describe('exercises of the family, with the real services', () => {
     expect(await refused(world, 'update_custom_exercise', { exerciseId })).toContain('Nothing to change');
   });
 
+  it('[RF-SAU-EXERCICIO-007] C01 Adicionar o vídeo, trocar e tirar, em qualquer exercício e só com um link do YouTube', async () => {
+    const world = await setup();
+    const exerciseId = 'barbell-bench-press';
+    const added = await ask(world, 'set_exercise_video', { exerciseId, url: 'https://www.youtube.com/watch?v=dQw4w9WgXcQ&si=quem-mandou' }, true);
+    expect(added).toMatchObject({ domain: 'health', meta: 'Vídeo da família · https://youtu.be/dQw4w9WgXcQ', link: { destination: 'health.exercise', entityId: exerciseId } });
+    expect(docsOf(world, 'VIDEO')).toMatchObject([{ video: { url: 'https://youtu.be/dQw4w9WgXcQ' } }]);
+    expect(await refused(world, 'set_exercise_video', { exerciseId, url: 'https://youtu.be/dQw4w9WgXcQ' })).toContain('already the video');
+    expect(await refused(world, 'set_exercise_video', { exerciseId, url: 'https://vimeo.com/123' })).toContain('Only a link of a YouTube video');
+    await ask(world, 'set_exercise_video', { exerciseId, url: 'https://youtu.be/aaaaaaaaaaa' }, true);
+    expect(await ask(world, 'set_exercise_video', { exerciseId, url: null }, true)).toMatchObject({ meta: 'Tirar vídeo' });
+    expect(docsOf(world, 'VIDEO')).toMatchObject([{ video: null }]);
+    expect(await refused(world, 'set_exercise_video', { exerciseId, url: null })).toContain('no video of the family');
+    // The record of actions says what was done and to which exercise, without the link.
+    expect(summariesOf(world).flatMap((line) => line?.split(':')[0] ?? [])).toEqual(['Adicionar vídeo', 'Trocar vídeo', 'Tirar vídeo']);
+    expect(summariesOf(world).join()).not.toContain('youtu');
+  });
+
   it('are deleted after a touch, saying from how many workouts, of anyone', async () => {
     const world = await setup();
     await world.onScreen(PEOPLE.guilherme, 'health', 'CreateCustomExercise', PRESS);
@@ -198,6 +215,17 @@ describe('a workout told by the person, with the real services', () => {
     expect(summariesOf(world).at(-1)).toBe('Novo treino: Treino B');
     expect(await refused(world, 'create_workout', { name: 'C', exercises: [{ ...PRESS, sets: [{ loadKg: 80 }] }] })).toContain('needs reps');
     expect(await refused(world, 'create_workout', { name: 'C', exercises: [PRESS], placement: { cycle: 'end' } })).toContain('no active workout plan');
+  });
+
+  it('shows the load in the unit of the person, and keeps it in kg', async () => {
+    const world = await setup();
+    await world.onScreen(PEOPLE.guilherme, 'family', 'UpdateMyPreferences', { familyId: undefined, units: { value: { bodyWeight: 'lb', bodyMeasures: 'in', trainingLoad: 'lb', food: 'us' }, updatedAt: '2026-12-08T12:00:00.000Z' } });
+    const exercise = { ...PRESS, sets: [{ reps: 8, loadKg: 61.23 }] };
+    expect(await ask(world, 'create_workout', { name: 'Treino B', exercises: [exercise] }, true)).toMatchObject({ meta: 'Supino reto com barra · 1 × 8 · 135 lb · 90 s' });
+    const [workout] = docsOf(world, 'WORKOUT');
+    expect(workout?.exercises?.[0]?.sets).toEqual([{ reps: 8, loadKg: 61.23 }]);
+    const heavier = { ...exercise, sets: [{ reps: 8, loadKg: 63.5 }] };
+    expect(await ask(world, 'update_workout', { workoutId: workout?.id, name: 'Treino B', exercises: [heavier] }, true)).toMatchObject({ meta: '− Supino reto com barra · 1 × 8 · 135 lb · 90 s; + Supino reto com barra · 1 × 8 · 140 lb · 90 s' });
   });
 
   it('takes its place in the active plan, saying which workout leaves that day', async () => {

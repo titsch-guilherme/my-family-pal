@@ -113,6 +113,22 @@ describe('RF-IA-PLANOS-001 Montar plano de treino', () => {
     await click('Pedir de novo');
     expect(gateway.requests).toMatchObject([{ text: 'almocei arroz' }]);
   });
+  it('[RF-IA-PLANOS-001] C09 Proposta expira: outro pedido, que não é ajuste dela', async () => {
+    const gateway = await open(new ScriptedGateway(), showing(plan()));
+    await send('quantos somos?');
+    await gateway.say(STARTED, says('Três pessoas.'), DONE, 'end');
+    expect(screen.getByText('Esta proposta expirou')).toBeTruthy();
+    expect(screen.queryByText('Substituída')).toBeNull();
+    expect(button('Pedir de novo')).toBeTruthy();
+  });
+  it('stays replaced when the answer brings the adjusted one', async () => {
+    const gateway = await open(new ScriptedGateway(), showing(plan()));
+    await send('tira o supino');
+    await gateway.say(STARTED, { type: 'part.added', messageId: 'a1', partIndex: 0, part: plan({ pendingActionId: 'p2' }) }, DONE, 'end');
+    expect(screen.getByText('Substituída')).toBeTruthy();
+    expect(screen.queryByText('Esta proposta expirou')).toBeNull();
+    expect(button('Salvar plano')).toBeTruthy();
+  });
   it('shows the exercises and the notice, and is gone when discarded', async () => {
     const gateway = new ScriptedGateway();
     gateway.resolution = Promise.resolve('discarded');

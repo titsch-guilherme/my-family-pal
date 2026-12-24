@@ -1,6 +1,7 @@
 import type { Window } from './board.ts';
-import type { FamilyDirectory, TaskMark, TaskSeries } from './model.ts';
-import { occurrencesOf } from './occurrences.ts';
+import type { FamilyDirectory, TaskMark, TaskSeries, TaskTemplate } from './model.ts';
+import { parseKey } from './keys.ts';
+import { occurrenceOf, occurrencesOf } from './occurrences.ts';
 
 /** What the board reads, from either table. */
 export interface TaskReader {
@@ -10,7 +11,22 @@ export interface TaskReader {
   /** Marks whose original date or shown date is in the period. */
   marksBetween(familyId: string, from: string, to: string): Promise<TaskMark[]>;
   marks(familyId: string, keys: ReadonlyArray<string>): Promise<TaskMark[]>;
+  /** The task box, without the deleted ones. */
+  templates(familyId: string): Promise<TaskTemplate[]>;
 }
+
+/**
+ * A series that goes on from another waits for the last occurrence there (RN-TAR-CHORE-010), but not for one that is
+ * gone: deleted later, or handed to a third series by an earlier cut.
+ */
+const withoutGoneLinks = (series: TaskSeries, tasks: ReadonlyMap<string, TaskSeries>, directory: FamilyDirectory): TaskSeries => {
+  if (!series.continues) return series;
+  const waiting = Object.entries(series.continues).filter(([, { key }]) => {
+    const before = tasks.get(parseKey(key)?.seriesId ?? '');
+    return before !== undefined && occurrenceOf(before, directory, key) !== undefined;
+  });
+  return { ...series, continues: Object.fromEntries(waiting) };
+};
 
 /**
  * Reads what a period needs and nothing else: the active series, the marks of the period and, by key, the marks of the
@@ -25,14 +41,17 @@ export const loadWindow = async (
 ): Promise<Window> => {
   const { familyId } = directory;
   const { from, to, today } = period;
-  const [active, inPeriod] = await Promise.all([reader.activeTasks(familyId), reader.marksBetween(familyId, from, to)]);
+  const [stored, inPeriod] = await Promise.all([reader.activeTasks(familyId), reader.marksBetween(familyId, from, to)]);
+  const byId = new Map(stored.map((t) => [t.id, t]));
+  const active = stored.map((t) => withoutGoneLinks(t, byId, directory));
   const tasks = new Map(active.map((t) => [t.id, t]));
   const marks = new Map(inPeriod.map((m) => [m.id, m]));
 
   const wanted = new Set(keys);
   for (const series of active) {
     for (const o of occurrencesOf(series, directory, from, to, today)) {
-      const inside = o.date !== null && o.date >= from && o.date <= to;
+      // By the date in the key, which is where the mark is stored.
+      const inside = o.originalDate !== null && o.originalDate >= from && o.originalDate <= to;
       if (!inside) wanted.add(o.key);
       // The one before the next decides whether it can be done early (RN-TAR-CHORE-010).
       if (series.type === 'chore' && o.previousKey && o.date !== null && o.date > today) wanted.add(o.previousKey);
@@ -42,6 +61,6 @@ export const loadWindow = async (
   if (missingMarks.length > 0) for (const mark of await reader.marks(familyId, missingMarks)) marks.set(mark.id, mark);
 
   const missingTasks = [...new Set([...marks.values()].map((m) => m.seriesId))].filter((id) => !tasks.has(id));
-  if (missingTasks.length > 0) for (const series of await reader.tasks(familyId, missingTasks)) tasks.set(series.id, series);
+  if (missingTasks.length > 0) for (const series of await reader.tasks(familyId, missingTasks)) if (!series.deleted) tasks.set(series.id, series);
   return { directory, from, to, today, tasks, marks };
 };

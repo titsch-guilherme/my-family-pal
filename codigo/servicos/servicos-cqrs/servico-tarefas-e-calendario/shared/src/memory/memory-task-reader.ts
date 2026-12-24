@@ -1,5 +1,5 @@
 import { parseKey } from '../keys.ts';
-import type { AnyDoc, DocKind, DocMap, TaskMark, TaskSeries } from '../model.ts';
+import type { AnyDoc, DocKind, DocMap, TaskMark, TaskSeries, TaskTemplate } from '../model.ts';
 import { shownOn } from '../occurrences.ts';
 import type { TaskReader } from '../window.ts';
 
@@ -20,7 +20,7 @@ export class MemoryTaskReader implements TaskReader {
   }
 
   activeTasks(familyId: string): Promise<TaskSeries[]> {
-    return Promise.resolve(this.#all(familyId, 'TASK').filter((t) => !t.finished));
+    return Promise.resolve(this.#all(familyId, 'TASK').filter((t) => !t.finished && !t.deleted));
   }
 
   tasks(familyId: string, ids: ReadonlyArray<string>): Promise<TaskSeries[]> {
@@ -39,5 +39,9 @@ export class MemoryTaskReader implements TaskReader {
 
   marks(familyId: string, keys: ReadonlyArray<string>): Promise<TaskMark[]> {
     return Promise.resolve(this.#all(familyId, 'MARK').filter((m) => keys.includes(m.id)));
+  }
+
+  templates(familyId: string): Promise<TaskTemplate[]> {
+    return Promise.resolve(this.#all(familyId, 'TEMPLATE').filter((t) => !t.deleted));
   }
 }

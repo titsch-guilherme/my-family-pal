@@ -5,7 +5,7 @@ import './access.css';
 import { t } from './texts.ts';
 
 /** Frame of the access screens (prototype `backoffice/Entrar`): brand, environment and one card. */
-export function AccessScreen(props: { readonly title: string; readonly body: string; readonly role?: 'alert'; readonly children?: ReactNode }) {
+export function AccessScreen(props: { readonly overline?: string; readonly title: string; readonly body?: string; readonly role?: 'alert'; readonly children?: ReactNode }) {
   const { environment } = useConfig();
   return (
     <main className="mfp-app admin-access">
@@ -14,9 +14,9 @@ export function AccessScreen(props: { readonly title: string; readonly body: str
           <BrandLogo name={t.ops.brand} />
           {environment !== 'prod' ? <Badge tone="warning">{t.ops.envDev}</Badge> : null}
         </div>
-        <Card variant="elevated" role={props.role}>
+        <Card variant="elevated" role={props.role} overline={props.overline}>
           <h1 className="mfp-text-h2">{props.title}</h1>
-          <p className="mfp-text-body-sm mfp-text-secondary admin-access__lead">{props.body}</p>
+          {props.body ? <p className="mfp-text-body-sm mfp-text-secondary admin-access__lead">{props.body}</p> : null}
           {props.children}
         </Card>
       </div>
