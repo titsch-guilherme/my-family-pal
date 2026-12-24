@@ -80,8 +80,8 @@ describe('management functions of the nutrition service', () => {
     expect(accessOf('AdminCommand', 'ReadTable')).toEqual([{ actions: ['dynamodb:GetItem'], keys: ['FAMILY#*'] }]);
   });
 
-  it('lets the queries only read the projections', () => {
-    expect(accessOf('AdminQuery', 'WriteTable')).toEqual([]);
+  it('lets the queries only read the projections and the shared catalog', () => {
+    expect(accessOf('AdminQuery', 'WriteTable')).toEqual([{ actions: ['dynamodb:GetItem', 'dynamodb:BatchGetItem'], keys: ['CATALOG#*'] }]);
     expect(accessOf('AdminQuery', 'ReadTable').flatMap(({ actions }) => actions).filter((action) => /Put|Update|Delete|BatchWrite/.test(action))).toEqual([]);
   });
 

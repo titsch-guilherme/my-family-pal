@@ -113,3 +113,4 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | 2026-12-23 | criada | gerada a partir do RF aprovado |
 | 2026-12-24 | status a fazer → implementada | Implementar a API de gestão por módulo no backoffice |
 | 2026-12-24 | base alterada; status implementada → a atualizar | Contrato `codigo/contratos/nutrition/admin/commands/AdminCreateRecipe.v1.json` (6295844e→eb4c5210); Contrato `codigo/contratos/nutrition/admin/commands/AdminUpdateRecipe.v1.json` (accc12c0→7c60c88b) |
+| 2026-12-24 | status a atualizar → implementada |  |

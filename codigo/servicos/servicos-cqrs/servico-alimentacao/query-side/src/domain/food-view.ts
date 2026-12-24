@@ -1,6 +1,8 @@
 // Read views of the food catalog (QRY-SearchFoods, QRY-GetFood, QRY-LookupFoodByBarcode). The shapes mirror the
 // write model of the command side (family foods) and the base catalog items, as stored.
 
+import { authorOf } from './team.ts';
+
 export type FoodState = 'solid' | 'liquid';
 export type Source = 'base' | 'family';
 /** Language of the names of base items (ADR-0075 option D), as in GetExercise. */
@@ -145,7 +147,7 @@ export function foodDetail(food: FoodValues, source: Source, menuMeals: Readonly
     verified: food.verified,
     barcode: food.barcode,
     menuMeals: [...menuMeals],
-    ...(family ? { createdBy: family.createdBy, createdAt: family.createdAt } : {}),
+    ...(family ? { createdBy: authorOf(family.createdBy), createdAt: family.createdAt } : {}),
   };
 }
 

@@ -1,7 +1,7 @@
 import type { Actor } from '@mfp/service-kit';
 import { DomainError, NotFoundError } from '@mfp/service-kit/errors';
+import { memberOf, type ReadPolicy } from '../domain/access.ts';
 import { MIN_SEARCH_LENGTH, foodDetail, matches, normalize, searchItem, searchText, type FoodDetail, type Locale, type SearchItem } from '../domain/food-view.ts';
-import { memberOf } from '../domain/access.ts';
 import type { BaseCatalogSource, DirectoryStore, FoodReadModel, RecordMirror } from '../ports/read-model.ts';
 import { decodePageToken, encodePageToken } from './page-token.ts';
 
@@ -45,11 +45,11 @@ function cursorOffset(cursor: string, search: string): number {
   return offset;
 }
 
-export function createQueryHandlers(views: FoodReadModel & Pick<DirectoryStore, 'getDirectory'> & Pick<RecordMirror, 'getRecord'>, base: BaseCatalogSource) {
+export function createQueryHandlers(views: FoodReadModel & Pick<DirectoryStore, 'getDirectory'> & Pick<RecordMirror, 'getRecord'>, base: BaseCatalogSource, mayRead: ReadPolicy = memberOf) {
   return {
     /** QRY-SearchFoods (RF-ALI-ALIMENTO-001, -012, -015; RN-ALI-ALIMENTO-007). Any member, dependents included. Without text it browses (DEC-071). */
     searchFoods: async (q: SearchFoodsQuery): Promise<SearchFoodsResult> => {
-      await memberOf(views, q.actor, q.familyId);
+      await mayRead(views, q.actor, q.familyId);
       const needle = q.text === undefined ? '' : searchText(q.text);
       if (q.text !== undefined && needle.length < MIN_SEARCH_LENGTH) throw new DomainError('search-too-short', `Type at least ${MIN_SEARCH_LENGTH} characters.`);
       const inCategory = (c: string | null) => q.category === undefined || c === q.category;
@@ -74,7 +74,7 @@ export function createQueryHandlers(views: FoodReadModel & Pick<DirectoryStore, 
 
     /** QRY-GetFood (RF-ALI-ALIMENTO-003, -010, -011, -013, -014, -015, -019). A deactivated base item stays readable (RN-ALI-ALIMENTO-001). */
     getFood: async (q: FoodQuery): Promise<FoodDetail> => {
-      await memberOf(views, q.actor, q.familyId);
+      await mayRead(views, q.actor, q.familyId);
       const [family, marked] = await Promise.all([
         views.getFamilyFood(q.familyId, q.foodId),
         views.getRecord<{ meals: ReadonlyArray<string> }>(q.familyId, 'foodmeals', q.foodId),
