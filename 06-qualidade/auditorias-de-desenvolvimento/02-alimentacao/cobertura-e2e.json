@@ -4575,7 +4575,8 @@
       "cenario": "C01",
       "titulo": "Escolher uma dieta",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "05-dieta-e-alergias"
     },
     {
       "rf": "RF-ALI-RESTRICAO-001",
@@ -4598,7 +4599,8 @@
       "cenario": "C02",
       "titulo": "Uma dieta por vez",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "05-dieta-e-alergias"
     },
     {
       "rf": "RF-ALI-RESTRICAO-001",
@@ -4621,7 +4623,8 @@
       "cenario": "C03",
       "titulo": "Sem dieta",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "05-dieta-e-alergias"
     },
     {
       "rf": "RF-ALI-RESTRICAO-001",
@@ -4644,7 +4647,8 @@
       "cenario": "C01",
       "titulo": "Marcar alergias",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "05-dieta-e-alergias"
     },
     {
       "rf": "RF-ALI-RESTRICAO-002",
@@ -4667,7 +4671,8 @@
       "cenario": "C02",
       "titulo": "Salvar só quando muda",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "05-dieta-e-alergias"
     },
     {
       "rf": "RF-ALI-RESTRICAO-002",
@@ -4690,7 +4695,8 @@
       "cenario": "C03",
       "titulo": "Aviso de saúde",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "05-dieta-e-alergias"
     },
     {
       "rf": "RF-ALI-RESTRICAO-002",
@@ -4847,7 +4853,8 @@
       "cenario": "C01",
       "titulo": "Detalhe do alimento",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "05-dieta-e-alergias"
     },
     {
       "rf": "RF-ALI-RESTRICAO-005",
@@ -4870,7 +4877,8 @@
       "cenario": "C02",
       "titulo": "Receita",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "05-dieta-e-alergias"
     },
     {
       "rf": "RF-ALI-RESTRICAO-005",
@@ -4893,7 +4901,8 @@
       "cenario": "C03",
       "titulo": "Alimento sem informação",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "05-dieta-e-alergias"
     },
     {
       "rf": "RF-ALI-RESTRICAO-005",
@@ -4937,7 +4946,8 @@
       "cenario": "C02",
       "titulo": "Alimento do catálogo base",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "05-dieta-e-alergias"
     },
     {
       "rf": "RF-ALI-RESTRICAO-006",
