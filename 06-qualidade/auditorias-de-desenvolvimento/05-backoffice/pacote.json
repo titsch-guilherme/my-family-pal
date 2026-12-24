@@ -94,7 +94,7 @@
     "TEXTO:opsAudit.last7": "6e06f0e78affa7a4",
     "TEXTO:opsAudit.operator": "1ed3e5f15421e574",
     "TEXTO:opsAudit.overline": "861f7461c0486275",
-    "TEXTO:opsAudit.period": "93bac5b30906e91b",
+    "TEXTO:opsAudit.period": "64220f45dacb1e5d",
     "TEXTO:opsAudit.target": "805eb7d8912fd9ee",
     "TEXTO:opsAudit.targetPlaceholder": "4d66f4fbffe59704",
     "TEXTO:opsAudit.today": "d54968a9ce006d67",
@@ -586,8 +586,8 @@
     "TEXTO:opsUser.unblockTitle": "760758938ee7cb4f",
     "TEXTO:opsUser.unblockedDone": "95da7d5ccab76ecd",
     "TEXTO:opsUser.who": "f4db6382af0e9d10",
-    "DADOS": "97633f2ddaf7f0dc",
-    "ROTEIRO": "42b19fb01e05ae04",
+    "DADOS": "70d56485186fd86b",
+    "ROTEIRO": "cb8042fd5749bcc0",
     "TEXTO:ops.checkingSession": "d9724679517030de",
     "TEXTO:ops.finishingSignIn": "23201bdc45c4b663",
     "TEXTO:ops.notFoundBody": "26027df98bb3b0b8",
@@ -887,6 +887,303 @@
       "sha": "22b4412d5",
       "de": "680f177a2e65e402",
       "para": "42b19fb01e05ae04"
+    },
+    {
+      "item": "DADOS",
+      "classe": "decisao",
+      "ref": "DEC-1440",
+      "em": "2026-12-24T11:31:35",
+      "sha": "6c33dff0b",
+      "de": "97633f2ddaf7f0dc",
+      "para": "70d56485186fd86b"
+    },
+    {
+      "item": "ROTEIRO",
+      "classe": "decisao",
+      "ref": "DEC-1440",
+      "em": "2026-12-24T11:31:36",
+      "sha": "6c33dff0b",
+      "de": "680f177a2e65e402",
+      "para": "420a95de574ba06b"
+    },
+    {
+      "item": "TELA:UsoDoAssistente",
+      "classe": "decisao",
+      "ref": "DEC-1440",
+      "em": "2026-12-24T11:31:37",
+      "sha": "6c33dff0b",
+      "de": "6cc450ff4631238c",
+      "para": "4892b37f44466918"
+    },
+    {
+      "item": "TEXTO:ops.confirm",
+      "classe": "decisao",
+      "ref": "DEC-1440",
+      "em": "2026-12-24T11:31:38",
+      "sha": "6c33dff0b",
+      "de": "d98ce0910b0fd70c",
+      "para": "58ec1fadc00ae05a"
+    },
+    {
+      "item": "TEXTO:opsUsage.capOutOfRange",
+      "classe": "decisao",
+      "ref": "DEC-1440",
+      "em": "2026-12-24T11:31:40",
+      "sha": "6c33dff0b",
+      "de": "",
+      "para": "15b467a397e8f55e"
+    },
+    {
+      "item": "TEXTO:opsUsage.capRange",
+      "classe": "decisao",
+      "ref": "DEC-1440",
+      "em": "2026-12-24T11:31:40",
+      "sha": "6c33dff0b",
+      "de": "",
+      "para": "016bf4722f283b0d"
+    },
+    {
+      "item": "TEXTO:opsUsage.changedBy",
+      "classe": "decisao",
+      "ref": "DEC-1440",
+      "em": "2026-12-24T11:31:40",
+      "sha": "6c33dff0b",
+      "de": "",
+      "para": "6f0776ddf3e2c9a9"
+    },
+    {
+      "item": "TEXTO:opsUsage.corrections",
+      "classe": "decisao",
+      "ref": "DEC-1440",
+      "em": "2026-12-24T11:31:40",
+      "sha": "6c33dff0b",
+      "de": "81138a4e632e6280",
+      "para": "fb4ba9364746c028"
+    },
+    {
+      "item": "TEXTO:opsUsage.defaultCap",
+      "classe": "decisao",
+      "ref": "DEC-1440",
+      "em": "2026-12-24T11:31:40",
+      "sha": "6c33dff0b",
+      "de": "",
+      "para": "0056bd3c1cfab51a"
+    },
+    {
+      "item": "TEXTO:opsUsage.estimate",
+      "classe": "decisao",
+      "ref": "DEC-1440",
+      "em": "2026-12-24T11:31:40",
+      "sha": "6c33dff0b",
+      "de": "",
+      "para": "0471f2b0cd2865ad"
+    },
+    {
+      "item": "TEXTO:opsUsage.exceptionCount",
+      "classe": "decisao",
+      "ref": "DEC-1440",
+      "em": "2026-12-24T11:31:40",
+      "sha": "6c33dff0b",
+      "de": "",
+      "para": "78974c53786509f2"
+    },
+    {
+      "item": "TEXTO:opsUsage.exceptionOf",
+      "classe": "decisao",
+      "ref": "DEC-1440",
+      "em": "2026-12-24T11:31:40",
+      "sha": "6c33dff0b",
+      "de": "",
+      "para": "581ac34d70d104a9"
+    },
+    {
+      "item": "TEXTO:opsUsage.familiesOne",
+      "classe": "decisao",
+      "ref": "DEC-1440",
+      "em": "2026-12-24T11:31:40",
+      "sha": "6c33dff0b",
+      "de": "",
+      "para": "6d726d38dbf7d5e6"
+    },
+    {
+      "item": "TEXTO:opsUsage.filterAbove80",
+      "classe": "decisao",
+      "ref": "DEC-1440",
+      "em": "2026-12-24T11:31:40",
+      "sha": "6c33dff0b",
+      "de": "",
+      "para": "4a992ebb37eb10ff"
+    },
+    {
+      "item": "TEXTO:opsUsage.filterAll",
+      "classe": "decisao",
+      "ref": "DEC-1440",
+      "em": "2026-12-24T11:31:40",
+      "sha": "6c33dff0b",
+      "de": "",
+      "para": "436e9df92c4c073d"
+    },
+    {
+      "item": "TEXTO:opsUsage.filterAtCap",
+      "classe": "decisao",
+      "ref": "DEC-1440",
+      "em": "2026-12-24T11:31:40",
+      "sha": "6c33dff0b",
+      "de": "",
+      "para": "1885f92c030fae2d"
+    },
+    {
+      "item": "TEXTO:opsUsage.filterLabel",
+      "classe": "decisao",
+      "ref": "DEC-1440",
+      "em": "2026-12-24T11:31:40",
+      "sha": "6c33dff0b",
+      "de": "",
+      "para": "ef143a629d3d74ea"
+    },
+    {
+      "item": "TEXTO:opsUsage.impactTitleOne",
+      "classe": "decisao",
+      "ref": "DEC-1440",
+      "em": "2026-12-24T11:31:40",
+      "sha": "6c33dff0b",
+      "de": "",
+      "para": "5a92d3f325fd77fa"
+    },
+    {
+      "item": "TEXTO:opsUsage.initialValue",
+      "classe": "decisao",
+      "ref": "DEC-1440",
+      "em": "2026-12-24T11:31:40",
+      "sha": "6c33dff0b",
+      "de": "",
+      "para": "96949191f8e87557"
+    },
+    {
+      "item": "TEXTO:opsUsage.limitChange",
+      "classe": "decisao",
+      "ref": "DEC-1440",
+      "em": "2026-12-24T11:31:40",
+      "sha": "6c33dff0b",
+      "de": "",
+      "para": "bd207323d12e282f"
+    },
+    {
+      "item": "TEXTO:opsUsage.limitCuts",
+      "classe": "decisao",
+      "ref": "DEC-1440",
+      "em": "2026-12-24T11:31:40",
+      "sha": "6c33dff0b",
+      "de": "",
+      "para": "67f5038ee94fce2b"
+    },
+    {
+      "item": "TEXTO:opsUsage.loadMore",
+      "classe": "decisao",
+      "ref": "DEC-1440",
+      "em": "2026-12-24T11:31:40",
+      "sha": "6c33dff0b",
+      "de": "",
+      "para": "ab670deba5fa56b7"
+    },
+    {
+      "item": "TEXTO:opsUsage.noFamilies",
+      "classe": "decisao",
+      "ref": "DEC-1440",
+      "em": "2026-12-24T11:31:40",
+      "sha": "6c33dff0b",
+      "de": "",
+      "para": "649299207eb2980f"
+    },
+    {
+      "item": "TEXTO:opsUsage.noImpactTitle",
+      "classe": "decisao",
+      "ref": "DEC-1440",
+      "em": "2026-12-24T11:31:40",
+      "sha": "6c33dff0b",
+      "de": "",
+      "para": "9aab98dd29219309"
+    },
+    {
+      "item": "TEXTO:opsUsage.nothingChanged",
+      "classe": "decisao",
+      "ref": "DEC-1440",
+      "em": "2026-12-24T11:31:40",
+      "sha": "6c33dff0b",
+      "de": "",
+      "para": "57a059e90cf977b3"
+    },
+    {
+      "item": "TEXTO:opsUsage.outcomeUnknown",
+      "classe": "decisao",
+      "ref": "DEC-1440",
+      "em": "2026-12-24T11:31:40",
+      "sha": "6c33dff0b",
+      "de": "",
+      "para": "b7a28e81717efa6b"
+    },
+    {
+      "item": "TEXTO:opsUsage.returnTitle",
+      "classe": "decisao",
+      "ref": "DEC-1440",
+      "em": "2026-12-24T11:31:40",
+      "sha": "6c33dff0b",
+      "de": "",
+      "para": "e37ea324618ab1ca"
+    },
+    {
+      "item": "TEXTO:opsUsage.returnTitleOne",
+      "classe": "decisao",
+      "ref": "DEC-1440",
+      "em": "2026-12-24T11:31:40",
+      "sha": "6c33dff0b",
+      "de": "",
+      "para": "f0404abd064e0bfa"
+    },
+    {
+      "item": "TEXTO:opsUsage.revertTo",
+      "classe": "decisao",
+      "ref": "DEC-1440",
+      "em": "2026-12-24T11:31:40",
+      "sha": "6c33dff0b",
+      "de": "",
+      "para": "748cdee4dab8d534"
+    },
+    {
+      "item": "TEXTO:opsUsage.saved",
+      "classe": "decisao",
+      "ref": "DEC-1440",
+      "em": "2026-12-24T11:31:40",
+      "sha": "6c33dff0b",
+      "de": "",
+      "para": "90ec59afbaa6bb8d"
+    },
+    {
+      "item": "TEXTO:opsUsage.savedInPart",
+      "classe": "decisao",
+      "ref": "DEC-1440",
+      "em": "2026-12-24T11:31:40",
+      "sha": "6c33dff0b",
+      "de": "",
+      "para": "2dec92f182eb3e89"
+    },
+    {
+      "item": "ROTEIRO",
+      "classe": "mecanica",
+      "ref": "DIV-1445",
+      "em": "2026-12-24T13:01:11",
+      "sha": "3f8f1d1f9",
+      "de": "420a95de574ba06b",
+      "para": "cb8042fd5749bcc0"
+    },
+    {
+      "item": "TEXTO:opsAudit.period",
+      "classe": "mecanica",
+      "ref": "DIV-1445",
+      "em": "2026-12-24T13:01:12",
+      "sha": "3f8f1d1f9",
+      "de": "93bac5b30906e91b",
+      "para": "64220f45dacb1e5d"
     }
   ]
 }

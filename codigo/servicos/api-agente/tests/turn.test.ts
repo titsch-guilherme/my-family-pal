@@ -16,7 +16,7 @@ describe('runTurn', () => {
         yield { type: 'text', delta: 'um rei' };
       },
     };
-    const caller = { userId: 'guilherme', downstreamToken: () => 'token', timeZone: 'America/Sao_Paulo', correlationId: 'c', traceparent: 't' };
+    const caller = { userId: 'guilherme', downstreamToken: () => 'token', timeZone: 'America/Sao_Paulo', platform: 'web' as const, correlationId: 'c', traceparent: 't' };
     const result = await runTurn(
       { model, limits: turnLimitsOf(DEFAULT_SETTINGS, DEFAULT_OUTPUT_TOKENS), emit: () => undefined, log: { record: () => undefined, error: () => undefined }, records: { now: () => new Date(), newId: () => 'a', write: () => Promise.resolve() } },
       {
@@ -25,7 +25,7 @@ describe('runTurn', () => {
         context: 'who',
         history: [{ role: 'user', text: 'conta uma história' }],
         tools: [],
-        toolContext: { caller, member: GUILHERME, locale: 'pt-BR', conversationId: 'c', today: '2026-12-08' },
+        toolContext: { caller, member: GUILHERME, locale: 'pt-BR', conversationId: 'c', now: new Date('2026-12-08T13:30:00Z'), today: '2026-12-08' },
         stopped: stop.signal,
       },
     );

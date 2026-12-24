@@ -3,10 +3,10 @@
   "titulo": "05-backoffice",
   "sigla": "BKO",
   "data": "2026-12-24",
-  "gerado_em": "2026-12-24T11:11:03",
-  "total_rf": 62,
-  "prontos": 54,
-  "percentual": 87.1,
+  "gerado_em": "2026-12-24T13:34:10",
+  "total_rf": 63,
+  "prontos": 63,
+  "percentual": 100.0,
   "rfs": [
     {
       "id": "RF-BKO-ACESSO-001",
@@ -174,8 +174,8 @@
           "grupo": "Requisito",
           "chave": "casos",
           "rotulo": "Casos de teste com camada",
-          "status": "ok",
-          "detalhe": "aprovados na rodada 2026-12-13-r03; cenários por camada: Unitário 1, Mockado 3, Screenshot 2, E2E 3"
+          "status": "aviso",
+          "detalhe": "aprovados na rodada 2026-12-13-r03; cenários por camada: Unitário 1, Mockado 3, Screenshot 2, E2E 3; componente(s) do RF sem nenhum caso: bko"
         },
         {
           "grupo": "Requisito",
@@ -263,7 +263,7 @@
         }
       ],
       "falhas": 0,
-      "avisos": 2,
+      "avisos": 3,
       "pronto": true
     },
     {
@@ -303,8 +303,8 @@
           "grupo": "Requisito",
           "chave": "casos",
           "rotulo": "Casos de teste com camada",
-          "status": "ok",
-          "detalhe": "aprovados na rodada 2026-12-13-r03; cenários por camada: Unitário 3, Mockado 4, E2E 4"
+          "status": "aviso",
+          "detalhe": "aprovados na rodada 2026-12-13-r03; cenários por camada: Unitário 3, Mockado 4, E2E 4; componente(s) do RF sem nenhum caso: bko"
         },
         {
           "grupo": "Requisito",
@@ -392,7 +392,7 @@
         }
       ],
       "falhas": 0,
-      "avisos": 2,
+      "avisos": 3,
       "pronto": true
     },
     {
@@ -432,8 +432,8 @@
           "grupo": "Requisito",
           "chave": "casos",
           "rotulo": "Casos de teste com camada",
-          "status": "ok",
-          "detalhe": "aprovados na rodada 2026-12-13-r03; cenários por camada: Unitário 1, Mockado 4, E2E 4"
+          "status": "aviso",
+          "detalhe": "aprovados na rodada 2026-12-13-r03; cenários por camada: Unitário 1, Mockado 4, E2E 4; componente(s) do RF sem nenhum caso: bko"
         },
         {
           "grupo": "Requisito",
@@ -521,7 +521,7 @@
         }
       ],
       "falhas": 0,
-      "avisos": 1,
+      "avisos": 2,
       "pronto": true
     },
     {
@@ -561,8 +561,8 @@
           "grupo": "Requisito",
           "chave": "casos",
           "rotulo": "Casos de teste com camada",
-          "status": "ok",
-          "detalhe": "aprovados na rodada 2026-12-13-r03; cenários por camada: Unitário 1, Mockado 3, Screenshot 1, E2E 3"
+          "status": "aviso",
+          "detalhe": "aprovados na rodada 2026-12-13-r03; cenários por camada: Unitário 1, Mockado 3, Screenshot 1, E2E 3; componente(s) do RF sem nenhum caso: bko"
         },
         {
           "grupo": "Requisito",
@@ -650,7 +650,7 @@
         }
       ],
       "falhas": 0,
-      "avisos": 2,
+      "avisos": 3,
       "pronto": true
     },
     {
@@ -690,15 +690,15 @@
           "grupo": "Requisito",
           "chave": "casos",
           "rotulo": "Casos de teste com camada",
-          "status": "ok",
-          "detalhe": "aprovados na rodada 2026-12-13-r03; cenários por camada: Unitário 4, Mockado 5, Screenshot 1, E2E 5"
+          "status": "aviso",
+          "detalhe": "aprovados na rodada 2026-12-13-r03; cenários por camada: Unitário 4, Mockado 5, Screenshot 1, E2E 5; componente(s) do RF sem nenhum caso: bko"
         },
         {
           "grupo": "Requisito",
           "chave": "regras",
           "rotulo": "Regras de negócio",
           "status": "ok",
-          "detalhe": "RN-BKO-ACESSO-006, RN-BKO-ACESSO-007"
+          "detalhe": "RN-BKO-ACESSO-006, RN-BKO-ACESSO-007, RN-BKO-ACESSO-011"
         },
         {
           "grupo": "Requisito",
@@ -779,7 +779,7 @@
         }
       ],
       "falhas": 0,
-      "avisos": 2,
+      "avisos": 3,
       "pronto": true
     },
     {
@@ -819,8 +819,8 @@
           "grupo": "Requisito",
           "chave": "casos",
           "rotulo": "Casos de teste com camada",
-          "status": "ok",
-          "detalhe": "aprovados na rodada 2026-12-24-r13; cenários por camada: Unitário 2, Mockado 2, Screenshot 2, E2E 3"
+          "status": "aviso",
+          "detalhe": "aprovados na rodada 2026-12-24-r13; cenários por camada: Unitário 2, Mockado 2, Screenshot 2, E2E 3; componente(s) do RF sem nenhum caso: bko"
         },
         {
           "grupo": "Requisito",
@@ -908,7 +908,7 @@
         }
       ],
       "falhas": 0,
-      "avisos": 2,
+      "avisos": 3,
       "pronto": true
     },
     {
@@ -948,8 +948,8 @@
           "grupo": "Requisito",
           "chave": "casos",
           "rotulo": "Casos de teste com camada",
-          "status": "ok",
-          "detalhe": "aprovados na rodada 2026-12-13-r03; cenários por camada: Mockado 3, E2E 3"
+          "status": "aviso",
+          "detalhe": "aprovados na rodada 2026-12-13-r03; cenários por camada: Mockado 3, E2E 3; componente(s) do RF sem nenhum caso: bko"
         },
         {
           "grupo": "Requisito",
@@ -1037,7 +1037,136 @@
         }
       ],
       "falhas": 0,
-      "avisos": 2,
+      "avisos": 3,
+      "pronto": true
+    },
+    {
+      "id": "RF-BKO-ACESSO-009",
+      "titulo": "Operador de teste, só em dev",
+      "capacidade": "acesso-de-operadores",
+      "checks": [
+        {
+          "grupo": "Requisito",
+          "chave": "historia",
+          "rotulo": "História com critérios de aceite",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "aprovado",
+          "rotulo": "Requisito aprovado",
+          "status": "ok",
+          "detalhe": "status `aprovado`"
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "sugestoes",
+          "rotulo": "Sem sugestão a confirmar",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "assistente",
+          "rotulo": "Uso via assistente",
+          "status": "aviso",
+          "detalhe": "O RF não é citado no uso-via-assistente da capacidade (pode ser só de interface)."
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "casos",
+          "rotulo": "Casos de teste com camada",
+          "status": "ok",
+          "detalhe": "aprovados na rodada 2026-12-24-r14; cenários por camada: Unitário 3, Mockado 5, E2E 3"
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "regras",
+          "rotulo": "Regras de negócio",
+          "status": "ok",
+          "detalhe": "RN-BKO-ACESSO-010, RN-BKO-ACESSO-011"
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "artefatos",
+          "rotulo": "Artefatos anexos aprovados",
+          "status": "na",
+          "detalhe": "O RF não tem artefato anexo."
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "matriz",
+          "rotulo": "Linha na matriz de rastreabilidade",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "adr",
+          "rotulo": "ADRs aprovados",
+          "status": "ok",
+          "detalhe": "ADR-0060, ADR-0066"
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "contratos",
+          "rotulo": "Contratos no catálogo",
+          "status": "ok",
+          "detalhe": "CMD-CreateTestOperator, CMD-DeleteTestOperator"
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "schema",
+          "rotulo": "Schema em codigo/contratos",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "rnf",
+          "rotulo": "RNF citados existem",
+          "status": "ok",
+          "detalhe": "RNF-MANUT-016, RNF-SEG-019"
+        },
+        {
+          "grupo": "Design",
+          "chave": "tela",
+          "rotulo": "Tela desenhada",
+          "status": "na",
+          "detalhe": "Sem interface própria"
+        },
+        {
+          "grupo": "Design",
+          "chave": "tela_aprovada",
+          "rotulo": "Telas aprovadas",
+          "status": "na",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Design",
+          "chave": "tamanhos",
+          "rotulo": "Layouts por tamanho de tela",
+          "status": "na",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Design",
+          "chave": "componentes",
+          "rotulo": "Componentes aprovados",
+          "status": "na",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Design",
+          "chave": "fluxo",
+          "rotulo": "Fluxo aprovado",
+          "status": "na",
+          "detalhe": ""
+        }
+      ],
+      "falhas": 0,
+      "avisos": 1,
       "pronto": true
     },
     {
@@ -1398,8 +1527,8 @@
           "grupo": "Design",
           "chave": "tela_aprovada",
           "rotulo": "Telas aprovadas",
-          "status": "falha",
-          "detalhe": "UsoDoAssistente (alterada depois da aprovação)"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Design",
@@ -1423,9 +1552,9 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 1,
+      "falhas": 0,
       "avisos": 2,
-      "pronto": false
+      "pronto": true
     },
     {
       "id": "RF-BKO-ACAO-001",
@@ -6300,8 +6429,8 @@
           "grupo": "Design",
           "chave": "tela_aprovada",
           "rotulo": "Telas aprovadas",
-          "status": "falha",
-          "detalhe": "UsoDoAssistente (alterada depois da aprovação)"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Design",
@@ -6325,9 +6454,9 @@
           "detalhe": ""
         }
       ],
-      "falhas": 1,
+      "falhas": 0,
       "avisos": 1,
-      "pronto": false
+      "pronto": true
     },
     {
       "id": "RF-BKO-USOIA-002",
@@ -6429,8 +6558,8 @@
           "grupo": "Design",
           "chave": "tela_aprovada",
           "rotulo": "Telas aprovadas",
-          "status": "falha",
-          "detalhe": "UsoDoAssistente (alterada depois da aprovação)"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Design",
@@ -6454,9 +6583,9 @@
           "detalhe": ""
         }
       ],
-      "falhas": 1,
+      "falhas": 0,
       "avisos": 1,
-      "pronto": false
+      "pronto": true
     },
     {
       "id": "RF-BKO-USOIA-003",
@@ -6687,8 +6816,8 @@
           "grupo": "Design",
           "chave": "tela_aprovada",
           "rotulo": "Telas aprovadas",
-          "status": "falha",
-          "detalhe": "UsoDoAssistente (alterada depois da aprovação)"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Design",
@@ -6712,9 +6841,9 @@
           "detalhe": ""
         }
       ],
-      "falhas": 1,
+      "falhas": 0,
       "avisos": 1,
-      "pronto": false
+      "pronto": true
     },
     {
       "id": "RF-BKO-USOIA-005",
@@ -6816,8 +6945,8 @@
           "grupo": "Design",
           "chave": "tela_aprovada",
           "rotulo": "Telas aprovadas",
-          "status": "falha",
-          "detalhe": "UsoDoAssistente (alterada depois da aprovação)"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Design",
@@ -6841,9 +6970,9 @@
           "detalhe": ""
         }
       ],
-      "falhas": 1,
+      "falhas": 0,
       "avisos": 1,
-      "pronto": false
+      "pronto": true
     },
     {
       "id": "RF-BKO-USOIA-006",
@@ -6861,8 +6990,8 @@
           "grupo": "Requisito",
           "chave": "aprovado",
           "rotulo": "Requisito aprovado",
-          "status": "falha",
-          "detalhe": "aprovado em 2026-12-13-r01 e alterado depois: aprovação invalidada; `reabrir --propagar` volta o status (doc: `aprovado`)."
+          "status": "ok",
+          "detalhe": "status `aprovado`"
         },
         {
           "grupo": "Requisito",
@@ -6945,8 +7074,8 @@
           "grupo": "Design",
           "chave": "tela_aprovada",
           "rotulo": "Telas aprovadas",
-          "status": "falha",
-          "detalhe": "UsoDoAssistente (alterada depois da aprovação)"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Design",
@@ -6970,9 +7099,9 @@
           "detalhe": ""
         }
       ],
-      "falhas": 2,
+      "falhas": 0,
       "avisos": 1,
-      "pronto": false
+      "pronto": true
     },
     {
       "id": "RF-BKO-USOIA-007",
@@ -7074,8 +7203,8 @@
           "grupo": "Design",
           "chave": "tela_aprovada",
           "rotulo": "Telas aprovadas",
-          "status": "falha",
-          "detalhe": "UsoDoAssistente (alterada depois da aprovação)"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Design",
@@ -7099,9 +7228,9 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 1,
+      "falhas": 0,
       "avisos": 2,
-      "pronto": false
+      "pronto": true
     },
     {
       "id": "RF-BKO-USOIA-008",
@@ -7203,8 +7332,8 @@
           "grupo": "Design",
           "chave": "tela_aprovada",
           "rotulo": "Telas aprovadas",
-          "status": "falha",
-          "detalhe": "UsoDoAssistente (alterada depois da aprovação)"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Design",
@@ -7228,9 +7357,9 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 1,
+      "falhas": 0,
       "avisos": 2,
-      "pronto": false
+      "pronto": true
     },
     {
       "id": "RF-BKO-VISAO-001",
@@ -8007,37 +8136,7 @@
       "pronto": true
     }
   ],
-  "bloqueios": [
-    {
-      "chave": "TELA:backoffice/UsoDoAssistente",
-      "tipo": "TELA",
-      "rotulo": "Tela UsoDoAssistente",
-      "situacao": "alterada depois da aprovação",
-      "rfs": [
-        "RF-BKO-MCPMEM-003",
-        "RF-BKO-USOIA-001",
-        "RF-BKO-USOIA-002",
-        "RF-BKO-USOIA-004",
-        "RF-BKO-USOIA-005",
-        "RF-BKO-USOIA-006",
-        "RF-BKO-USOIA-007",
-        "RF-BKO-USOIA-008"
-      ],
-      "ausente": false,
-      "detalhes": []
-    },
-    {
-      "chave": "RF:RF-BKO-USOIA-006",
-      "tipo": "RF",
-      "rotulo": "RF-BKO-USOIA-006 — Histórico das mudanças de parâmetro e volta ao valor anterior",
-      "situacao": "alterado depois da aprovação",
-      "rfs": [
-        "RF-BKO-USOIA-006"
-      ],
-      "ausente": false,
-      "detalhes": []
-    }
-  ],
+  "bloqueios": [],
   "por_tipo": {
     "MOD": {
       "total": 1,
@@ -8056,13 +8155,12 @@
       "rev_aprovado": 12
     },
     "RF": {
-      "total": 62,
-      "aprovado": 61,
-      "em_revisao": 1,
+      "total": 63,
+      "aprovado": 63,
+      "em_revisao": 0,
       "rascunho": 0,
       "rejeitado": 0,
-      "rev_aprovado": 61,
-      "invalidado": 1
+      "rev_aprovado": 63
     },
     "CAP": {
       "total": 9,
@@ -8074,29 +8172,27 @@
     },
     "ART": {
       "total": 2,
-      "aprovado": 0,
-      "em_revisao": 2,
-      "rascunho": 0,
-      "rejeitado": 0,
-      "rev_aprovado": 0,
-      "invalidado": 2
-    },
-    "CT": {
-      "total": 62,
-      "aprovado": 62,
+      "aprovado": 2,
       "em_revisao": 0,
       "rascunho": 0,
       "rejeitado": 0,
-      "rev_aprovado": 62
+      "rev_aprovado": 2
+    },
+    "CT": {
+      "total": 63,
+      "aprovado": 63,
+      "em_revisao": 0,
+      "rascunho": 0,
+      "rejeitado": 0,
+      "rev_aprovado": 63
     },
     "TELA": {
       "total": 9,
-      "aprovado": 8,
-      "em_revisao": 1,
+      "aprovado": 9,
+      "em_revisao": 0,
       "rascunho": 0,
       "rejeitado": 0,
-      "rev_aprovado": 8,
-      "invalidado": 1
+      "rev_aprovado": 9
     },
     "FLUXO": {
       "total": 3,
@@ -8115,18 +8211,15 @@
       "rev_aprovado": 17
     },
     "ADR": {
-      "total": 13,
-      "aprovado": 13,
+      "total": 14,
+      "aprovado": 14,
       "em_revisao": 0,
       "rascunho": 0,
       "rejeitado": 0,
-      "rev_aprovado": 12
+      "rev_aprovado": 13
     }
   },
-  "falhas_por_check": {
-    "Telas aprovadas": 8,
-    "Requisito aprovado": 1
-  },
+  "falhas_por_check": {},
   "pqs_abertas": [],
   "adiadas": [
     {
@@ -8160,53 +8253,8 @@
   ],
   "avisos": [],
   "revisao_adiada": false,
-  "alterados_desde_decisao": [
-    {
-      "chave": "RF:RF-BKO-USOIA-006",
-      "tipo": "RF",
-      "id": "RF-BKO-USOIA-006",
-      "titulo": "Histórico das mudanças de parâmetro e volta ao valor anterior",
-      "decisao": "aprovado",
-      "rodada": "2026-12-13-r01",
-      "invalida_aprovacao": true
-    },
-    {
-      "chave": "ART:catalogo-de-textos",
-      "tipo": "ART",
-      "id": "ART-TEXTOS",
-      "titulo": "Catálogo de textos dos apps",
-      "decisao": "aprovado",
-      "rodada": "2026-12-24-r35",
-      "invalida_aprovacao": true
-    },
-    {
-      "chave": "ART:dados-de-exemplo",
-      "tipo": "ART",
-      "id": "ART-DADOS-EXEMPLO",
-      "titulo": "Dados de exemplo canônicos",
-      "decisao": "aprovado",
-      "rodada": "2026-12-23-r13",
-      "invalida_aprovacao": true
-    },
-    {
-      "chave": "TELA:backoffice/UsoDoAssistente",
-      "tipo": "TELA",
-      "id": "backoffice/UsoDoAssistente",
-      "titulo": "7. Uso do assistente",
-      "decisao": "aprovado",
-      "rodada": "2026-12-23-r08",
-      "invalida_aprovacao": true
-    }
-  ],
-  "telas_a_atualizar": [
-    {
-      "chave": "FLUXO:backoffice/03-calibrar-assistente",
-      "tipo": "FLUXO",
-      "id": "backoffice/03-calibrar-assistente",
-      "rf": "RF-BKO-USOIA-006",
-      "motivo": "RF alterado depois da aprovação da tela (e8f31d8c → b070f82b)"
-    }
-  ],
+  "alterados_desde_decisao": [],
+  "telas_a_atualizar": [],
   "resolvidos": {
     "MOD:05-backoffice": "aprovado na rodada 2026-12-22-r06",
     "PQ:BKO-P-06": "decidida (registrada no módulo)",
@@ -8230,7 +8278,8 @@
     "RF:RF-BKO-ACESSO-006": "aprovado na rodada 2026-12-24-r12",
     "RF:RF-BKO-ACESSO-007": "aprovado na rodada 2026-12-13-r01",
     "RF:RF-BKO-ACESSO-008": "aprovado na rodada 2026-12-13-r01",
-    "CAP:acesso-de-operadores": "aprovado na rodada 2026-12-24-r10",
+    "RF:RF-BKO-ACESSO-009": "aprovado na rodada 2026-12-24-r15",
+    "CAP:acesso-de-operadores": "aprovado na rodada 2026-12-24-r15",
     "RF:RF-BKO-MCPMEM-001": "aprovado na rodada 2026-12-22-r07",
     "RF:RF-BKO-MCPMEM-002": "aprovado na rodada 2026-12-22-r07",
     "RF:RF-BKO-MCPMEM-003": "aprovado na rodada 2026-12-22-r07",
@@ -8282,6 +8331,7 @@
     "RF:RF-BKO-USOIA-003": "aprovado na rodada 2026-12-13-r01",
     "RF:RF-BKO-USOIA-004": "aprovado na rodada 2026-12-13-r01",
     "RF:RF-BKO-USOIA-005": "aprovado na rodada 2026-12-23-r09",
+    "RF:RF-BKO-USOIA-006": "aprovado na rodada 2026-12-24-r40",
     "RF:RF-BKO-USOIA-007": "aprovado na rodada 2026-12-14-r05",
     "RF:RF-BKO-USOIA-008": "aprovado na rodada 2026-12-14-r05",
     "CAP:uso-do-assistente": "aprovado na rodada 2026-12-23-r09",
@@ -8292,6 +8342,8 @@
     "RF:RF-BKO-VISAO-005": "aprovado na rodada 2026-12-23-r09",
     "RF:RF-BKO-VISAO-006": "aprovado na rodada 2026-12-13-r01",
     "CAP:visao-do-usuario-e-da-familia": "aprovado na rodada 2026-12-23-r09",
+    "ART:catalogo-de-textos": "aprovado na rodada 2026-12-24-r40",
+    "ART:dados-de-exemplo": "aprovado na rodada 2026-12-24-r40",
     "CT:RF-BKO-ACESSO-001": "aprovado na rodada 2026-12-24-r11",
     "CT:RF-BKO-ACESSO-002": "aprovado na rodada 2026-12-13-r03",
     "CT:RF-BKO-ACESSO-003": "aprovado na rodada 2026-12-13-r03",
@@ -8300,6 +8352,7 @@
     "CT:RF-BKO-ACESSO-006": "aprovado na rodada 2026-12-13-r03",
     "CT:RF-BKO-ACESSO-007": "aprovado na rodada 2026-12-24-r13",
     "CT:RF-BKO-ACESSO-008": "aprovado na rodada 2026-12-13-r03",
+    "CT:RF-BKO-ACESSO-009": "aprovado na rodada 2026-12-24-r14",
     "CT:RF-BKO-MCPMEM-001": "aprovado na rodada 2026-12-22-r06",
     "CT:RF-BKO-MCPMEM-002": "aprovado na rodada 2026-12-22-r06",
     "CT:RF-BKO-MCPMEM-003": "aprovado na rodada 2026-12-22-r06",
@@ -8362,9 +8415,10 @@
     "TELA:backoffice/Lotes": "aprovado na rodada 2026-12-13-r02",
     "TELA:backoffice/Operadores": "aprovado na rodada 2026-12-24-r13",
     "TELA:backoffice/Trilha": "aprovado na rodada 2026-12-13-r02",
+    "TELA:backoffice/UsoDoAssistente": "aprovado na rodada 2026-12-24-r40",
     "FLUXO:backoffice/01-atender-suporte": "aprovado na rodada 2026-12-13-r02",
     "FLUXO:backoffice/02-lote-do-catalogo": "aprovado na rodada 2026-12-13-r02",
-    "FLUXO:backoffice/03-calibrar-assistente": "aprovado na rodada 2026-12-13-r02",
+    "FLUXO:backoffice/03-calibrar-assistente": "aprovado na rodada 2026-12-24-r40",
     "COMP:Avatar": "aprovado na rodada 2026-12-08-r02 de 06-landing-page",
     "COMP:Badge": "aprovado na rodada 2026-12-08-r02 de 06-landing-page",
     "COMP:Banner": "aprovado na rodada 2026-12-08-r02 de 06-landing-page",
@@ -8393,6 +8447,7 @@
     "ADR:ADR-0061": "aprovado na rodada 2026-12-13-r01",
     "ADR:ADR-0062": "aprovado na rodada 2026-12-13-r01",
     "ADR:ADR-0063": "aprovado na rodada 2026-12-13-r02 de 04-assistente-ia",
+    "ADR:ADR-0066": "aprovado na rodada 2026-12-13-r24 de 01-identidade-e-familia",
     "ADR:ADR-0072": "aprovado na rodada 2026-12-14-r07 de 04-assistente-ia",
     "ADR:ADR-0084": "aprovado na rodada 2026-12-22-r08 de 04-assistente-ia"
   }

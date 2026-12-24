@@ -1811,6 +1811,20 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "74439a8f2dce622a"
+        },
+        {
+          "rodada": "2026-12-24-r40",
+          "data": "2026-12-24",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: correção mecânica; os dados do módulo 08 vêm das telas aprovadas (DEC-1250, DEC-1251)",
+          "divergencias": [
+            "DIV-1244"
+          ],
+          "hash": "d4e92bf06f0eddaa",
+          "hash_anterior": "74439a8f2dce622a",
+          "feedback": "correção mecânica (DEC-054: correção mecânica; os dados do módulo 08 vêm das telas aprovadas (DEC-1250, DEC-1251)); DIV-1244"
         }
       ],
       "decisao": "aprovado",
@@ -1818,7 +1832,7 @@
       "data": "2026-12-24",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "74439a8f2dce622a"
+      "hash": "d4e92bf06f0eddaa"
     },
     "ADR:ADR-0060": {
       "tipo": "ADR",
@@ -3940,14 +3954,36 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "5fbab986cfe2078a"
+        },
+        {
+          "rodada": "2026-12-24-r40",
+          "data": "2026-12-24",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "7299c44c6b5d6d45"
+        },
+        {
+          "rodada": "2026-12-24-r40",
+          "data": "2026-12-24",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: soma de conteúdos já aprovados",
+          "divergencias": [
+            "DIV-1445"
+          ],
+          "hash": "759abab6da358686",
+          "hash_anterior": "7299c44c6b5d6d45",
+          "feedback": "correção mecânica (DEC-054: soma de conteúdos já aprovados); DIV-1445"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-24-r14",
+      "rodada": "2026-12-24-r40",
       "data": "2026-12-24",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "5fbab986cfe2078a"
+      "hash": "759abab6da358686"
     },
     "CT:RF-BKO-MCPMEM-001": {
       "tipo": "CT",
@@ -4318,6 +4354,20 @@
         "em": "2026-12-24T10:57:33",
         "confirmado_por": "Guilherme, thread Implementar o módulo do backoffice, 2026-12-24 10:56 UTC"
       }
+    },
+    {
+      "rodada": "2026-12-24-r40",
+      "gerada_em": "2026-12-24T11:15:31",
+      "itens": 191,
+      "registrada_em": "2026-12-24T11:24:06",
+      "revisor": "Guilherme",
+      "aprovados": 5,
+      "rejeitados": 0,
+      "pendentes": 0,
+      "propagado": {
+        "em": "2026-12-24T11:24:06",
+        "confirmado_por": "Guilherme, thread Implementar o uso do assistente no backoffice, 2026-12-24 11:22 UTC"
+      }
     }
   ],
   "auditorias": [
@@ -4407,23 +4457,23 @@
     },
     {
       "data": "2026-12-24",
-      "gerado_em": "2026-12-24T11:11:03",
-      "total_rf": 62,
-      "prontos": 54,
-      "percentual": 87.1,
-      "bloqueios": 2,
+      "gerado_em": "2026-12-24T13:34:10",
+      "total_rf": 63,
+      "prontos": 63,
+      "percentual": 100.0,
+      "bloqueios": 0,
       "arquivo": "2026-12-24-auditoria.html",
       "aprovados": {
         "MOD": 1,
         "PQ": 13,
-        "RF": 61,
+        "RF": 63,
         "CAP": 9,
-        "ART": 0,
-        "CT": 62,
-        "TELA": 8,
+        "ART": 2,
+        "CT": 63,
+        "TELA": 9,
         "FLUXO": 3,
         "COMP": 17,
-        "ADR": 13
+        "ADR": 14
       }
     }
   ]

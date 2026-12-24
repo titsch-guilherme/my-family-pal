@@ -4,6 +4,7 @@ import { cleanup, fireEvent, screen, waitFor, within } from '@testing-library/re
 import { afterEach, describe, expect, it } from 'vitest';
 import { catalogExercises } from '../src/domain/exercises.ts';
 import { moveExercise, moveExerciseBeside, newWorkoutExercise } from '../src/domain/plan.ts';
+import { APP_TRAINING_DEFAULTS } from '../src/domain/training-defaults.ts';
 import { button, renderWorkouts } from './harness.tsx';
 
 afterEach(cleanup);
@@ -52,7 +53,7 @@ describe('RF-SAU-TREINO-012', () => {
   const withSuperset = (route = '/workouts?workout=w-legs-1') =>
     renderWorkouts(route, {
       edit: (f) => {
-        const line = (id: string, supersetGroup?: number) => ({ ...newWorkoutExercise(catalogExercises('pt-BR').find((e) => e.exerciseId === id)!), ...(supersetGroup ? { supersetGroup } : {}) });
+        const line = (id: string, supersetGroup?: number) => ({ ...newWorkoutExercise(catalogExercises('pt-BR').find((e) => e.exerciseId === id)!, APP_TRAINING_DEFAULTS), ...(supersetGroup ? { supersetGroup } : {}) });
         const workouts = f.state.library.workouts;
         workouts.set('w-legs-1', { ...workouts.get('w-legs-1')!, exercises: [line('back-squat'), line('barbell-curl', 1), line('triceps-rope-pushdown', 1), line('leg-press-45')] });
       },
