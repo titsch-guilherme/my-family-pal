@@ -1,0 +1,24 @@
+import { createWorker } from '@mfp/service-kit';
+import { resolveSecretVariables } from '@mfp/service-kit/secrets';
+import { createAccountErasureHandler } from '../adapters/inbound/sqs/account-erasure-handler.ts';
+import { createDocumentClient } from '../adapters/outbound/dynamodb/document-client.ts';
+import { DynamoConversationRepository } from '../adapters/outbound/dynamodb/dynamo-conversation-repository.ts';
+import { createAccountErasure } from '../application/erase-account.ts';
+
+// Lambda of the account erasure: SQS (rule `mfp.family.UserAccountDeleted.*`) -> table of the assistant.
+const vars = await resolveSecretVariables(process.env);
+if (!vars.TABLE_NAME) throw new Error('TABLE_NAME is required by the account erasure.');
+const env = vars.SERVICE_ENV ?? 'local';
+if (env === 'prod' && !vars.PSEUDONYM_SECRET) throw new Error('PSEUDONYM_SECRET is required in prod.');
+
+const worker = createWorker({
+  service: 'api-agente-account-erasure',
+  metricsService: 'api-agente',
+  side: 'command',
+  env,
+  version: vars.SERVICE_VERSION ?? 'dev',
+  ...(vars.LOG_LEVEL ? { logLevel: vars.LOG_LEVEL } : {}),
+  ...(vars.PSEUDONYM_SECRET ? { pseudonymSecret: vars.PSEUDONYM_SECRET } : {}),
+});
+
+export const handler = createAccountErasureHandler(createAccountErasure(new DynamoConversationRepository(createDocumentClient(), vars.TABLE_NAME)), worker);

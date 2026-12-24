@@ -1,5 +1,5 @@
 import type { DietaryRestrictions, FoodDiary, LogItem, Meal, MemberTargets, PlannedReplacement, RecentAndFavorites, RecipeHit, Suggestion, SuggestionHealthWrites, SuggestionParams, TargetsInput } from './diary.ts';
-import type { FoodDetail, FoodInput, FoodPage, FoodsContext, Macros, MeasureKind } from './food.ts';
+import type { FoodDetail, FoodInput, FoodPage, FoodsContext, Macros, MeasureKind, MenuMealId } from './food.ts';
 
 export interface NewMeasure {
   readonly measureId?: string;
@@ -27,6 +27,8 @@ export interface FoodsGateway {
   deleteFood(familyId: string, foodId: string): Promise<void>;
   addFoodMeasure(familyId: string, foodId: string, measure: NewMeasure): Promise<void>;
   setFoodAllergens(familyId: string, foodId: string, allergens: readonly string[], notForDiets: readonly string[]): Promise<void>;
+  /** CMD-SetFoodMenuMeals: the meals the generated menu can use the food in, of the family or of the base catalog (RF-ALI-ALIMENTO-019). */
+  setFoodMenuMeals(familyId: string, foodId: string, meals: readonly MenuMealId[]): Promise<void>;
 
   // Diary, targets and restrictions of a member (RF-ALI-DIARIO-*, RF-ALI-MACRO-*, RF-ALI-RESTRICAO-*).
   getFoodDiary(familyId: string, memberId: string, date: string, call?: Call): Promise<FoodDiary>;

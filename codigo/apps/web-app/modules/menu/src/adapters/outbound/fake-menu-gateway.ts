@@ -3,7 +3,7 @@
 // weeks and an empty next week. Generating copies the family's pattern into the week, as a draft, with the coverage
 // warnings of the prototype's `avisos` state; the commands follow the service's rules (DEC-104).
 
-import { addDays, mondayOf, weekDays, type Coverage, type Meal, type MemberRestrictions, type MenuContext, type MenuGuide, type MenuMeal, type RecipeInfo, type RecipeOption, type WeeklyMenu } from '../../domain/menu.ts';
+import { addDays, mondayOf, weekDays, type Coverage, type FoodServing, type Meal, type MemberRestrictions, type MenuContext, type MenuGuide, type MenuMeal, type RecipeInfo, type RecipeOption, type WeeklyMenu } from '../../domain/menu.ts';
 import { MenuError, type MenuGateway, type Slot } from '../../domain/menu-gateway.ts';
 
 /** `firstMenu`: a family that never had a menu, as in the prototype's `guia` (RF-ALI-CARDAPIO-013). */
@@ -17,7 +17,9 @@ const MEMBERS = [
   { memberId: 'lia', displayName: 'Lia', kind: 'dependent' as const },
 ];
 
-interface FakeRecipe extends RecipeOption {
+/** A recipe, or with `serving` a food marked for the menu (RF-ALI-ALIMENTO-019). */
+export interface FakeRecipe extends RecipeOption {
+  readonly serving?: FoodServing;
   readonly protein: number;
   readonly carbs: number;
   readonly fat: number;
@@ -62,12 +64,15 @@ const RESTRICTIONS: Record<string, MemberRestrictions> = {
 
 const byId = (id: string) => FAKE_MENU_RECIPES.find((r) => r.recipeId === id);
 
-const mealOf = (date: string, meal: Meal, recipeId: string, servings: [number, number, number]): MenuMeal => {
-  const r = byId(recipeId)!;
+const mealOf = (date: string, meal: Meal, recipeId: string, servings: [number, number, number]): MenuMeal => dishMeal(date, meal, byId(recipeId)!, servings);
+
+const dishMeal = (date: string, meal: Meal, r: FakeRecipe, servings: [number, number, number]): MenuMeal => {
   return {
     date,
     meal,
-    recipeId,
+    itemKind: r.serving ? 'food' : 'recipe',
+    ...(r.serving ? { serving: r.serving } : {}),
+    recipeId: r.recipeId,
     recipeName: r.name,
     servings: MEMBERS.map((m, i) => ({ memberId: m.memberId, servings: servings[i]!, manual: false })),
     perServing: { kcal: r.kcal, proteinG: r.protein, carbsG: r.carbs, fatG: r.fat },
@@ -124,7 +129,7 @@ function planWeek(recipes: ReadonlyArray<FakeRecipe>, days: ReadonlyArray<string
       const used = (uses.get(pick.recipeId) ?? 0) + 1;
       uses.set(pick.recipeId, used);
       if (used > 2) warnings.add('repeated-recipes');
-      meals.push(mealOf(date, meal, pick.recipeId, [meal === 'breakfast' ? 2 : 1, meal === 'afternoon_snack' ? 1.75 : 1, 1]));
+      meals.push(dishMeal(date, meal, pick, [meal === 'breakfast' ? 2 : 1, meal === 'afternoon_snack' ? 1.75 : 1, 1]));
     }
   }
   if (warnings.size > 0 && limiting.size > 0) {
@@ -142,6 +147,8 @@ export interface FakeMenuState {
   /** Members who dismissed the guide. */
   guideDismissed: ReadonlyArray<string>;
   recipes: ReadonlyArray<FakeRecipe>;
+  /** Foods marked for the menu, each with its default measure. */
+  foods: ReadonlyArray<FakeRecipe>;
   seq: number;
 }
 
@@ -154,6 +161,7 @@ export function createFakeMenuState(persona: FakePersona = 'adult'): FakeMenuSta
   return {
     persona,
     recipes: empty ? [] : first ? FAKE_MENU_RECIPES.filter((r) => firstRecipes.includes(r.recipeId)) : FAKE_MENU_RECIPES,
+    foods: [],
     withTargets: first ? ['guilherme'] : ['guilherme', 'marina'],
     // The empty family's screens are the week without a menu (`vazio`); the guide has its own persona.
     guideDismissed: empty ? ['guilherme'] : [],
@@ -208,9 +216,10 @@ export function createFakeMenuGateway(state: FakeMenuState = createFakeMenuState
       await wait(latency * 20);
       adult();
       if (isPast(weekStart)) throw new MenuError('past-week');
-      if (state.recipes.length === 0) throw new MenuError('no-recipes');
+      const dishes = [...state.recipes, ...state.foods];
+      if (dishes.length === 0) throw new MenuError('no-recipes');
       if (state.menus[weekStart] && !options.replaceExisting) throw new MenuError('menu-exists');
-      const { meals, warnings } = planWeek(state.recipes, weekDays(weekStart), options.includeLateSnack);
+      const { meals, warnings } = planWeek(dishes, weekDays(weekStart), options.includeLateSnack);
       const menu: WeeklyMenu = {
         menuId: `cardapio-gerado-${++state.seq}`,
         weekStart,
@@ -291,6 +300,12 @@ export function createFakeMenuGateway(state: FakeMenuState = createFakeMenuState
       if (!r) throw new MenuError('recipe-not-found');
       const info: RecipeInfo = { recipeId: r.recipeId, name: r.name, meals: r.meals, allergens: r.allergens, notForDiets: r.notForDiets, allergenSources: r.allergenSources };
       return info;
+    },
+    async getFood(_familyId, foodId) {
+      await wait(latency);
+      const f = state.foods.find((x) => x.recipeId === foodId);
+      if (!f) throw new MenuError('food-not-found');
+      return { recipeId: f.recipeId, name: f.name, meals: f.meals, allergens: f.allergens, notForDiets: f.notForDiets };
     },
     async getRestrictions(_familyId, memberId) {
       await wait(latency);

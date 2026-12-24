@@ -22,6 +22,8 @@ export interface MenuGateway {
   duplicateWeek(familyId: string, sourceWeekStart: string, targetWeekStart: string, replaceExisting: boolean): Promise<void>;
   listRecipes(familyId: string, call?: Call): Promise<ReadonlyArray<RecipeOption>>;
   getRecipe(familyId: string, recipeId: string, call?: Call): Promise<RecipeInfo>;
+  /** Allergens and diets of a food of the menu, for the same warnings of a recipe (RF-ALI-ALIMENTO-019 C05; QRY-GetFood). */
+  getFood(familyId: string, foodId: string, call?: Call): Promise<RecipeInfo>;
   getRestrictions(familyId: string, memberId: string, call?: Call): Promise<MemberRestrictions | null>;
   /** QRY-GetMenuSetupGuide (RF-ALI-CARDAPIO-013). */
   getSetupGuide(familyId: string, call?: Call): Promise<MenuGuide>;
