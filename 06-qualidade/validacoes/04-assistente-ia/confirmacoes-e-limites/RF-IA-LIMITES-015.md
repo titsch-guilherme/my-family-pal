@@ -5,7 +5,7 @@ deriva_de: [01-requisitos-funcionais/04-assistente-ia/capacidades/confirmacoes-e
 afeta: [api-agente, app-android, app-ios, web-app]
 rf: RF-IA-LIMITES-015
 status_teste: em andamento   # não iniciado | em andamento | automatizado | verificado em dev | verificado em prod | regrediu
-atualizado: 2026-12-23
+atualizado: 2026-12-24
 ---
 
 # Validação — RF-IA-LIMITES-015 Limite de tentativas por pedido
@@ -71,8 +71,8 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C04 Limite de passos atingido | and, ios, web |  |  |  |  |  |
 | C05 Proposta que não fecha | agente | — | N/A — a tabela de casos prova este cenário nas telas | — | — | — |
 | C05 Proposta que não fecha | and, ios, web |  |  |  |  |  |
-| C06 Tentar de novo é um pedido novo | agente | unitário | `codigo/servicos/api-agente/tests/agent/rf-ia-limites.test.ts` | Local (Vitest) | E1 | passou |
-| C06 Tentar de novo é um pedido novo | agente | mockado | `codigo/servicos/api-agente/tests/conversations/lookups.test.ts` | Local (Vitest) | E1 | passou |
+| C06 Tentar de novo é um pedido novo | agente | unitário | `codigo/servicos/api-agente/tests/agent/rf-ia-limites.test.ts` | Local (Vitest) | E2 | passou |
+| C06 Tentar de novo é um pedido novo | agente | mockado | `codigo/servicos/api-agente/tests/conversations/lookups.test.ts` | Local (Vitest) | E2 | passou |
 | C06 Tentar de novo é um pedido novo | and, ios, web |  |  |  |  |  |
 | C07 Sem repetição escondida | agente | — | N/A — a tabela de casos prova este cenário nas telas | — | — | — |
 | C07 Sem repetição escondida | and, ios, web |  |  |  |  |  |
@@ -84,6 +84,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | Execução | Data | SHA | Onde | Resultado | Registro e evidência |
 |---|---|---|---|---|---|
 | E1 | 2026-12-23 | `77b7a0dc` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#428; anexos em `06-qualidade/auditorias-de-desenvolvimento/04-assistente-ia/_local/` |
+| E2 | 2026-12-24 | `72c1bdf62` | Local (Vitest: api-agente 484) | passou | PR titsch-guilherme/my-family-pal#559; anexos em `06-qualidade/auditorias-de-desenvolvimento/04-assistente-ia/_local/` |
 
 ## 3. RNF verificados junto
 

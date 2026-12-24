@@ -61,7 +61,7 @@ export class MonitoringStack extends Stack {
             new cloudwatch.GraphWidget({
               title: `${service}: commands`,
               left: [emf(service, 'CommandAccepted'), emf(service, 'CommandRejected', 'service,env,operation,reason'), emf(service, 'CommandFailed')],
-              width: 24 / SERVICES.length,
+              width: Math.floor(24 / SERVICES.length), // CloudWatch refuses a fractional width.
             }),
         ),
       ],
