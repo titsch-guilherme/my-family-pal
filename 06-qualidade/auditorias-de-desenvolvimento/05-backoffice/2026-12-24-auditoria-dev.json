@@ -1,8 +1,8 @@
 {
   "modulo": "05-backoffice",
   "titulo": "05-backoffice",
-  "gerado_em": "2026-12-24T12:58:17",
-  "sha": "fba701a5b",
+  "gerado_em": "2026-12-24T12:59:25",
+  "sha": "4115972df",
   "rfs": [
     {
       "id": "RF-BKO-ACESSO-001",
@@ -8374,27 +8374,39 @@
       "testes": {
         "servico-identidade-familia": [
           {
+            "nome": "policy of the management queries > [RF-BKO-API-002] C02 asks the reason of each record, in the header and never in the URL",
+            "classe": "tests/rf-bko-api-002.test.ts",
+            "status": "passou",
+            "tempo": "0.004058889",
+            "criterios": [
+              "C02"
+            ],
+            "suite": "identidade-familia-query-side",
+            "sha": "4115972df",
+            "sha_publicado": ""
+          },
+          {
             "nome": "management queries > [RF-BKO-API-002] C01 answers the record of a family, and records it with the reason",
             "classe": "tests/rf-bko-api-002.test.ts",
             "status": "passou",
-            "tempo": "0.087333785",
+            "tempo": "0.076628952",
             "criterios": [
               "C01"
             ],
             "suite": "identidade-familia-query-side",
-            "sha": "e095d549f",
+            "sha": "4115972df",
             "sha_publicado": ""
           },
           {
             "nome": "management queries > [RF-BKO-API-002] C02 refuses a record without a reason",
             "classe": "tests/rf-bko-api-002.test.ts",
             "status": "passou",
-            "tempo": "0.079909396",
+            "tempo": "0.083354041",
             "criterios": [
               "C02"
             ],
             "suite": "identidade-familia-query-side",
-            "sha": "e095d549f",
+            "sha": "4115972df",
             "sha_publicado": ""
           }
         ]
@@ -8445,6 +8457,15 @@
               "onde": "",
               "execucao": "",
               "resultado": ""
+            },
+            {
+              "criterio": "C02 Motivo obrigatório",
+              "componente": "id-fam",
+              "nivel": "unitário",
+              "teste": "`codigo/servicos/servicos-cqrs/servico-identidade-familia/query-side/tests/rf-bko-api-002.test.ts`",
+              "onde": "Local (Vitest)",
+              "execucao": "E1",
+              "resultado": "passou"
             },
             {
               "criterio": "C02 Motivo obrigatório",
@@ -8550,7 +8571,7 @@
           "chave": "criterios",
           "rotulo": "Critérios de aceite com teste passando (todas as plataformas)",
           "status": "aviso",
-          "detalhe": "4/20 linhas critério × componente; sem linha no registro: C01 × servico-alimentacao, C01 × servico-saude, C01 × Backoffice, C02 × servico-alimentacao, C02 × servico-saude, C02 × Backoffice… (`auditoria_dev.py ligar`)"
+          "detalhe": "5/21 linhas critério × componente; sem linha no registro: C01 × servico-alimentacao, C01 × servico-saude, C01 × Backoffice, C02 × servico-alimentacao, C02 × servico-saude, C02 × Backoffice… (`auditoria_dev.py ligar`)"
         },
         {
           "chave": "status_teste",
@@ -8568,7 +8589,7 @@
           "chave": "execucao",
           "rotulo": "Testes que citam o RF executados e passando, em cada componente",
           "status": "aviso",
-          "detalhe": "2 teste(s) passaram; sem resultado de: servico-alimentacao, servico-saude, Backoffice"
+          "detalhe": "3 teste(s) passaram; sem resultado de: servico-alimentacao, servico-saude, Backoffice"
         },
         {
           "chave": "visual",
@@ -8586,7 +8607,7 @@
           "chave": "casos",
           "rotulo": "Cada caso de teste com teste na camada declarada (unitário, mockado, screenshot, E2E)",
           "status": "aviso",
-          "detalhe": "2/10 caso × componente com teste na camada; faltam: C01 Mockado × ali, C01 Mockado × sau, C02 Unitário × id-fam, C02 Mockado × ali, C02 Mockado × sau, C03 Unitário × ali, C03 Mockado × ali, C04 Mockado × ali"
+          "detalhe": "3/10 caso × componente com teste na camada; faltam: C01 Mockado × ali, C01 Mockado × sau, C02 Mockado × ali, C02 Mockado × sau, C03 Unitário × ali, C03 Mockado × ali, C04 Mockado × ali"
         }
       ],
       "sem_linha": [
@@ -8671,14 +8692,6 @@
         },
         {
           "caso": "C02",
-          "camada": "unitário",
-          "abrev": "id-fam",
-          "componente": "servico-identidade-familia",
-          "titulo": "Motivo obrigatório",
-          "motivo": ""
-        },
-        {
-          "caso": "C02",
           "camada": "mockado",
           "abrev": "ali",
           "componente": "servico-alimentacao",
@@ -8746,7 +8759,7 @@
             "unitário": [
               [
                 "id-fam",
-                false
+                true
               ]
             ],
             "mockado": [
@@ -18661,104 +18674,104 @@
             "nome": "management queries > [RF-BKO-VISAO-001] C05 records each search with the term, which never reaches the logs",
             "classe": "tests/rf-bko-api-002.test.ts",
             "status": "passou",
-            "tempo": "0.251288835",
+            "tempo": "0.242869768",
             "criterios": [
               "C05"
             ],
             "suite": "identidade-familia-query-side",
-            "sha": "e095d549f",
+            "sha": "4115972df",
             "sha_publicado": ""
           },
           {
             "nome": "[RF-BKO-VISAO-001] search of accounts > C01 finds a person by the whole e-mail, with the family and the role",
             "classe": "tests/rf-bko-visao-001.test.ts",
             "status": "passou",
-            "tempo": "0.15302821",
+            "tempo": "0.203369693",
             "criterios": [
               "C01"
             ],
             "suite": "identidade-familia-query-side",
-            "sha": "e095d549f",
+            "sha": "4115972df",
             "sha_publicado": ""
           },
           {
             "nome": "[RF-BKO-VISAO-001] search of accounts > C04 finds nothing for an unknown or partial e-mail",
             "classe": "tests/rf-bko-visao-001.test.ts",
             "status": "passou",
-            "tempo": "0.044489813",
+            "tempo": "0.060312363",
             "criterios": [
               "C04"
             ],
             "suite": "identidade-familia-query-side",
-            "sha": "e095d549f",
+            "sha": "4115972df",
             "sha_publicado": ""
           },
           {
             "nome": "[RF-BKO-VISAO-001] search of accounts > C02 finds people and families by part of the name, ignoring case and accents",
             "classe": "tests/rf-bko-visao-001.test.ts",
             "status": "passou",
-            "tempo": "0.052729406",
+            "tempo": "0.052798415",
             "criterios": [
               "C02"
             ],
             "suite": "identidade-familia-query-side",
-            "sha": "e095d549f",
+            "sha": "4115972df",
             "sha_publicado": ""
           },
           {
             "nome": "[RF-BKO-VISAO-001] search of accounts > C03 finds by user, family and member id",
             "classe": "tests/rf-bko-visao-001.test.ts",
             "status": "passou",
-            "tempo": "0.053478126",
+            "tempo": "0.043202341",
             "criterios": [
               "C03"
             ],
             "suite": "identidade-familia-query-side",
-            "sha": "e095d549f",
+            "sha": "4115972df",
             "sha_publicado": ""
           },
           {
             "nome": "[RF-BKO-VISAO-001] search of accounts > refuses a term shorter than three characters and an invalid cursor",
             "classe": "tests/rf-bko-visao-001.test.ts",
             "status": "passou",
-            "tempo": "0.045248533",
+            "tempo": "0.053401172",
             "criterios": [],
             "suite": "identidade-familia-query-side",
-            "sha": "e095d549f",
+            "sha": "4115972df",
             "sha_publicado": ""
           },
           {
             "nome": "[RF-BKO-VISAO-001] search of accounts > C02 pages by 20, most recent first, and the cursor never carries the term",
             "classe": "tests/rf-bko-visao-001.test.ts",
             "status": "passou",
-            "tempo": "0.001339266",
+            "tempo": "0.001295161",
             "criterios": [
               "C02"
             ],
             "suite": "identidade-familia-query-side",
-            "sha": "e095d549f",
+            "sha": "4115972df",
             "sha_publicado": ""
           },
           {
             "nome": "[RF-BKO-VISAO-001] search of accounts > filters by status",
             "classe": "tests/rf-bko-visao-001.test.ts",
             "status": "passou",
-            "tempo": "0.000546825",
+            "tempo": "0.000574281",
             "criterios": [],
             "suite": "identidade-familia-query-side",
-            "sha": "e095d549f",
+            "sha": "4115972df",
             "sha_publicado": ""
           },
           {
             "nome": "[RF-BKO-VISAO-001] search of accounts > C01 answers in the shape of the contract",
             "classe": "tests/rf-bko-visao-001.test.ts",
             "status": "passou",
-            "tempo": "0.08400439",
+            "tempo": "0.08684132",
             "criterios": [
               "C01"
             ],
             "suite": "identidade-familia-query-side",
-            "sha": "e095d549f",
+            "sha": "4115972df",
             "sha_publicado": ""
           }
         ]
@@ -19396,36 +19409,36 @@
             "nome": "management queries > [RF-BKO-VISAO-002] C03 refuses who only curates the catalog",
             "classe": "tests/rf-bko-api-002.test.ts",
             "status": "passou",
-            "tempo": "0.054802758",
+            "tempo": "0.054512875",
             "criterios": [
               "C03"
             ],
             "suite": "identidade-familia-query-side",
-            "sha": "e095d549f",
+            "sha": "4115972df",
             "sha_publicado": ""
           },
           {
             "nome": "user record > [RF-BKO-VISAO-002] C01 shows the account, the family, the last access and the sessions still open",
             "classe": "tests/rf-bko-visao-002-003.test.ts",
             "status": "passou",
-            "tempo": "0.200987321",
+            "tempo": "0.206649868",
             "criterios": [
               "C01"
             ],
             "suite": "identidade-familia-query-side",
-            "sha": "e095d549f",
+            "sha": "4115972df",
             "sha_publicado": ""
           },
           {
             "nome": "user record > [RF-BKO-VISAO-002] C01 shows a blocked account without a family",
             "classe": "tests/rf-bko-visao-002-003.test.ts",
             "status": "passou",
-            "tempo": "0.08616718",
+            "tempo": "0.08658806",
             "criterios": [
               "C01"
             ],
             "suite": "identidade-familia-query-side",
-            "sha": "e095d549f",
+            "sha": "4115972df",
             "sha_publicado": ""
           }
         ]
@@ -19875,36 +19888,36 @@
             "nome": "family record > [RF-BKO-VISAO-003] C01 shows the members, the guardians and the pending invites without the link",
             "classe": "tests/rf-bko-visao-002-003.test.ts",
             "status": "passou",
-            "tempo": "0.075920724",
+            "tempo": "0.098854781",
             "criterios": [
               "C01"
             ],
             "suite": "identidade-familia-query-side",
-            "sha": "e095d549f",
+            "sha": "4115972df",
             "sha_publicado": ""
           },
           {
             "nome": "family record > [RF-BKO-VISAO-003] C02 says only the name, the kind and the guardians of a dependent",
             "classe": "tests/rf-bko-visao-002-003.test.ts",
             "status": "passou",
-            "tempo": "0.051839151",
+            "tempo": "0.051282186",
             "criterios": [
               "C02"
             ],
             "suite": "identidade-familia-query-side",
-            "sha": "e095d549f",
+            "sha": "4115972df",
             "sha_publicado": ""
           },
           {
             "nome": "family record > [RF-BKO-VISAO-003] C03 tells when the only admin is blocked",
             "classe": "tests/rf-bko-visao-002-003.test.ts",
             "status": "passou",
-            "tempo": "0.055012641",
+            "tempo": "0.038340852",
             "criterios": [
               "C03"
             ],
             "suite": "identidade-familia-query-side",
-            "sha": "e095d549f",
+            "sha": "4115972df",
             "sha_publicado": ""
           }
         ]
@@ -21840,8 +21853,8 @@
       "falhou": 0,
       "pulou": 0,
       "total": 184,
-      "sha": "e095d549f",
-      "data": "2026-12-24T12:57:01",
+      "sha": "4115972df",
+      "data": "2026-12-24T12:59:05",
       "comando": "node_modules/.bin/vitest run --reporter=default --reporter=junit --outputFile.junit=/home/user/my-family-pal/06-qualidade/auditorias-de-desenvolvimento/05-backoffice/_local/testes/servico-identidade-familia__identidade-familia-command-side.xml",
       "codigo_saida": 0,
       "maquina": "Linux"
@@ -21850,12 +21863,12 @@
       "componente": "servico-identidade-familia",
       "nome": "identidade-familia-query-side",
       "arquivo": "06-qualidade/auditorias-de-desenvolvimento/05-backoffice/_local/testes/servico-identidade-familia__identidade-familia-query-side.xml",
-      "passou": 127,
+      "passou": 128,
       "falhou": 0,
       "pulou": 0,
-      "total": 127,
-      "sha": "e095d549f",
-      "data": "2026-12-24T12:57:06",
+      "total": 128,
+      "sha": "4115972df",
+      "data": "2026-12-24T12:59:10",
       "comando": "node_modules/.bin/vitest run --reporter=default --reporter=junit --outputFile.junit=/home/user/my-family-pal/06-qualidade/auditorias-de-desenvolvimento/05-backoffice/_local/testes/servico-identidade-familia__identidade-familia-query-side.xml",
       "codigo_saida": 0,
       "maquina": "Linux"
@@ -23161,7 +23174,7 @@
       "id": "05/api-de-gestao",
       "completos": 0,
       "total": 9,
-      "faltam": 178
+      "faltam": 177
     },
     {
       "id": "05/gestao-de-catalogo-base",
