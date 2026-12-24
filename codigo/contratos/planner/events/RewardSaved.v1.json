@@ -1,0 +1,38 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://my-family-pal.com/contracts/planner/events/RewardSaved.v1.json",
+  "title": "RewardSaved",
+  "description": "Recompensa criada ou alterada. Schema do campo `data` do envelope.",
+  "x-contract": {
+    "id": "EVT-RewardSaved",
+    "service": "planner",
+    "type": "mfp.planner.RewardSaved.v1",
+    "envelope": "CloudEvents 1.0 (03-arquitetura/01-sistema/03-cqrs-e-eventos, seção 4)",
+    "consumers": [
+      "projeções"
+    ],
+    "requirements": [
+      "RF-TAR-ESTRELA-004"
+    ]
+  },
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "rewardId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "description": "Identificador opaco (ULID)."
+    },
+    "cost": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 1000,
+      "description": "Custo em estrelas."
+    }
+  },
+  "required": [
+    "rewardId",
+    "cost"
+  ]
+}

@@ -11,7 +11,7 @@ aprovado_em: 2026-12-24
 
 # Formulário de tarefa
 
-Protótipo: [`FormularioTarefa.dc.html`](FormularioTarefa.dc.html) (abrir por um servidor local, ver [como abrir](../../../tarefas-e-calendario.md#como-abrir)). **Aprovado em 2026-12-24 (r04).** Gerado por `05-design/_ferramentas/gerar_prototipos_tarefas.py`: o HTML não se edita à mão.
+Protótipo: [`FormularioTarefa.dc.html`](FormularioTarefa.dc.html) (abrir por um servidor local, ver [como abrir](../../../tarefas-e-calendario.md#como-abrir)). **Aprovado em 2026-12-24 (r04), com ajustes na r05.** Gerado por `05-design/_ferramentas/gerar_prototipos_tarefas.py`: o HTML não se edita à mão.
 
 | | |
 |---|---|
@@ -20,7 +20,7 @@ Protótipo: [`FormularioTarefa.dc.html`](FormularioTarefa.dc.html) (abrir por um
 | Requisitos | RF-TAR-CHORE-001, -004, -005, -006, -007; RF-TAR-ESTRELA-001; RF-TAR-HABITO-003; RF-TAR-MODELO-001, -002; RF-TAR-QUADRO-007; RF-TAR-ROTINA-001, -003 |
 | Componentes do design system | [ActionDock](../../../../design-system/componentes/3-aprovado/ActionDock/README.md), [Avatar](../../../../design-system/componentes/3-aprovado/Avatar/README.md), [Banner](../../../../design-system/componentes/3-aprovado/Banner/README.md), [Button](../../../../design-system/componentes/3-aprovado/Button/README.md), [Checkbox](../../../../design-system/componentes/3-aprovado/Checkbox/README.md), [Chip](../../../../design-system/componentes/3-aprovado/Chip/README.md), [DatePicker](../../../../design-system/componentes/3-aprovado/DatePicker/README.md), [Field](../../../../design-system/componentes/3-aprovado/Field/README.md), [IconButton](../../../../design-system/componentes/3-aprovado/IconButton/README.md), [ListItem](../../../../design-system/componentes/3-aprovado/ListItem/README.md), [NavigationRail](../../../../design-system/componentes/3-aprovado/NavigationRail/README.md), [SegmentedControl](../../../../design-system/componentes/3-aprovado/SegmentedControl/README.md), [Sheet](../../../../design-system/componentes/3-aprovado/Sheet/README.md), [Snackbar](../../../../design-system/componentes/3-aprovado/Snackbar/README.md), [TopBar](../../../../design-system/componentes/3-aprovado/TopBar/README.md) |
 
-Rotina e tarefa doméstica têm formulários diferentes, porque perguntam coisas diferentes: a rotina pede parte do dia e membro; a doméstica aceita ficar sem data, sem hora e sem dono. Uma frase no lugar certo explica o efeito ("Rotinas não acumulam. Se um dia passar em branco, ela volta na próxima vez").
+Rotina e tarefa doméstica têm formulários diferentes, porque perguntam coisas diferentes: a rotina pede parte do dia e membro; a doméstica aceita ficar sem data, sem hora e sem dono. Toda repetição pela data, nas duas, tem “Termina em”, opcional. Uma frase no lugar certo explica o efeito ("Rotinas não acumulam. Se um dia passar em branco, ela volta na próxima vez").
 
 O que é menos usado fica em "Mais opções" (descrição, estrelas e duração). Editar uma tarefa que se repete pergunta o alcance; mudar a repetição vale só daqui para a frente.
 
@@ -29,7 +29,7 @@ O que é menos usado fica em "Mais opções" (descrição, estrelas e duração)
 | Estado | O que mostra | Requisito (cenário) |
 |---|---|---|
 | `rotina` | Nova rotina | RF-TAR-ROTINA-001 |
-| `rotinaPreenchida` | Rotina de vários membros, em duas partes do dia | RF-TAR-ROTINA-001, RF-TAR-ROTINA-003 (C03) |
+| `rotinaPreenchida` | Rotina de vários membros, em duas partes do dia e com fim | RF-TAR-ROTINA-001, RF-TAR-ROTINA-003 (C03) |
 | `rotinaErros` | Campos que faltam | RF-TAR-ROTINA-001 (C04) |
 | `icone` | Escolher o ícone | apoio |
 | `mais` | Mais opções: descrição, estrelas e duração | RF-TAR-ESTRELA-001, RF-TAR-HABITO-003 |

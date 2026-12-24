@@ -6,6 +6,7 @@ import type { Handlers } from '../application/handlers.ts';
 import { listMyActionsHandler } from '../application/list-my-actions.ts';
 import { resolvePendingActionHandler } from '../application/resolve-pending-action.ts';
 import { sendMessageHandler, type Assistant } from '../application/send-message.ts';
+import { undoActionHandler } from '../application/undo-action.ts';
 import { createCommandSender, createToolCatalog } from '../adapters/outbound/tools/contract-tools.ts';
 import { HttpMemberContextReader } from '../adapters/outbound/tools/http-member-context-reader.ts';
 import { ServiceClient } from '../adapters/outbound/tools/service-client.ts';
@@ -78,6 +79,7 @@ export const createContainer = async (config: Config, overrides: Overrides = {})
   const services = overrides.services ?? new ServiceClient(config.apiBaseUrl);
   const assistant = overrides.assistant ?? (await bedrockAssistant(config, services));
   const clock = overrides.clock ?? systemClock;
+  const commands = createCommandSender(services);
   const family = new HttpMemberContextReader(services);
   const members = overrides.members ?? family;
   const availability =
@@ -89,7 +91,8 @@ export const createContainer = async (config: Config, overrides: Overrides = {})
       getAssistantStart: getAssistantStartHandler({ members, availability }),
       conversations: createConversationHandlers({ conversations, clock }),
       listMyActions: listMyActionsHandler({ members, dependents: overrides.dependents ?? family, actions, clock }),
-      resolvePendingAction: resolvePendingActionHandler({ members, conversations, clock, actions, commands: createCommandSender(services) }),
+      resolvePendingAction: resolvePendingActionHandler({ members, conversations, clock, actions, commands }),
+      undoAction: undoActionHandler({ members, conversations, clock, actions, commands }),
       sendMessage: sendMessageHandler({
         members,
         availability,

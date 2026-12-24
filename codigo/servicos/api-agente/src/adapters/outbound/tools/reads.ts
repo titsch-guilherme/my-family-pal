@@ -1,0 +1,50 @@
+import type { ToolContext } from '../../../ports/tools.ts';
+import type { ServiceClient, ServiceOutcome } from './service-client.ts';
+
+export type Refusal = Exclude<ServiceOutcome, { state: 'ok' }> & { readonly reason?: string };
+
+export const NOT_FOUND: Refusal = { state: 'refused', status: 404 };
+export const invalid = (reason: string): Refusal => ({ state: 'refused', status: 422, reason });
+
+/** A query of the family of the person, with their permissions. */
+export type Read = <T>(slug: 'family' | 'health' | 'nutrition', query: string, params?: Readonly<Record<string, string>>) => Promise<T>;
+
+/** What `build` makes of its reads, or the refusal of the first one that was refused. */
+export const reading = async <T extends object>(services: ServiceClient, { caller, member, conversationId }: ToolContext, build: (read: Read) => Promise<T | Refusal> | T | Refusal): Promise<T | Refusal> => {
+  let refusal: Refusal | undefined;
+  const read: Read = async <R>(...[slug, query, params = {}]: Parameters<Read>) => {
+    const answer = await services.ask(caller, slug, query, { params: { familyId: member.familyId, ...params }, conversationId });
+    if (answer.state === 'ok') return answer.body as R;
+    refusal = answer;
+    throw new Error(`${query} gave no answer.`);
+  };
+  try {
+    return await build(read);
+  } catch (error) {
+    if (refusal) return refusal;
+    throw error;
+  }
+};
+
+export const isRefusal = (value: object): value is Refusal => 'state' in value;
+
+export interface Member {
+  readonly memberId: string;
+  readonly displayName: string;
+  readonly kind: 'adult' | 'dependent';
+  readonly role: 'admin' | 'member' | null;
+  readonly status: 'pending' | 'active' | 'removed';
+  readonly hasLinkedAccount?: boolean;
+}
+
+export const findMember = async (read: Read, memberId: unknown): Promise<Member | Refusal> => {
+  const { items } = await read<{ items: readonly Member[] }>('family', 'ListFamilyMembers');
+  return items.find((each) => each.memberId === memberId && each.status !== 'removed') ?? NOT_FOUND;
+};
+
+/** Whose data it is, for the card to say so: nothing when it is of the person of the chat. */
+export const targetOf = async (read: Read, { member }: ToolContext, memberId: string): Promise<{ readonly target?: { readonly memberId: string; readonly displayName: string } } | Refusal> => {
+  if (memberId === member.memberId) return {};
+  const found = await findMember(read, memberId);
+  return isRefusal(found) ? found : { target: { memberId, displayName: found.displayName } };
+};
