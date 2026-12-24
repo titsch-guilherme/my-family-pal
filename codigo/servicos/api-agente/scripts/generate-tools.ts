@@ -9,9 +9,6 @@ export const OUTPUT = new URL('../src/adapters/outbound/tools/catalog.generated.
 
 const SERVICES = ['family', 'health', 'nutrition'] as const;
 
-/** The result is a link the person shares by a button (RN-IA-CONVERSA-011): it never goes through the model. */
-const NOT_FOR_THE_MODEL = new Set(['GetInviteShareLink']);
-
 /**
  * Commands the assistant can use. Each one needs its card in `confirmations.ts` or `results.ts`, with approved texts of
  * the catalog: the others wait for theirs.
@@ -27,9 +24,11 @@ const COMMANDS = new Set([
   'ConvertDependentToAdult',
   'CopyDiaryMeal',
   'CopyWorkout',
+  'CreateAccountLinkInvite',
   'CreateCustomExercise',
   'CreateFood',
   'CreateGoal',
+  'CreateInvite',
   'DeleteCustomExercise',
   'DeleteDiaryEntry',
   'DeleteFood',
@@ -39,21 +38,26 @@ const COMMANDS = new Set([
   'DeleteRecipe',
   'DeleteWorkout',
   'DeleteWorkoutPlan',
+  'DiscardWorkoutSession',
   'DuplicateMeal',
   'DuplicateWeeklyMenu',
+  'FinishWorkoutSession',
   'LeaveFamily',
   'LogPlannedMeal',
   'LogWorkoutSession',
+  'LogWorkoutSet',
   'RecordBodyAssessment',
   'RecordProgress',
   'RemoveMember',
   'RemoveWorkoutFromPlan',
   'RenameFamily',
+  'RenewInvite',
   'RevokeInvite',
   'SetDietaryRestrictions',
   'SetFavoriteItem',
   'SetFoodAllergens',
   'SetMemberMacroTargets',
+  'StartWorkoutSession',
   'UnlinkAccountFromMember',
   'UpdateCustomExercise',
   'UpdateDiaryEntry',
@@ -61,6 +65,7 @@ const COMMANDS = new Set([
   'UpdateGoal',
   'UpdateMemberProfile',
   'UpdateMenuMeal',
+  'UpdateMyPreferences',
   'UpdateProgressEntry',
   'UpdateRecipe',
 ]);
@@ -96,6 +101,26 @@ const LOOKUP_PARAMS: Readonly<Record<string, Readonly<Record<string, object>>>> 
   RemoveWorkoutFromPlan: PLAN_LOOKUP,
   UpdateDiaryEntry: DIARY_LOOKUP,
   UpdateProgressEntry: PROGRESS_LOOKUP,
+};
+
+const oneOf = (values: readonly string[], description: string) => ({ type: 'string', enum: values, description });
+
+/**
+ * Parameters written for the model where the contract has another shape, or where leaving one out means something. The
+ * order of the navigation and the shortcuts of the home are only changed on the screen (UA-APP-NAV, UA-INI-ATALHO).
+ */
+const OWN_PARAMS: Readonly<Record<string, Readonly<Record<string, object>>>> = {
+  UpdateMyPreferences: {
+    language: oneOf(['en-US', 'pt-BR', 'system'], 'Language of the app. `system`: the one of the device. Only when the person asks to change the app, not just the language of the answer.'),
+    bodyWeight: oneOf(['kg', 'lb'], 'Body weight. Only the units the person named; for a whole system, the four of them in the same call.'),
+    bodyMeasures: oneOf(['cm', 'in'], 'Body measurements and height.'),
+    trainingLoad: oneOf(['kg', 'lb'], 'Load of the workouts.'),
+    food: oneOf(['metric', 'us'], 'Foods. `metric`: g and ml; `us`: oz and fl oz.'),
+  },
+};
+
+const OPTIONAL_PARAMS: Readonly<Record<string, Readonly<Record<string, string>>>> = {
+  LookupFoodByBarcode: { barcode: 'Number of the code. Leave out when the person wants to scan a package: the app offers its reader, where there is one.' },
 };
 
 /**
@@ -159,6 +184,32 @@ const EXPLICIT_PARAMS: Readonly<Record<string, Readonly<Record<string, object>>>
   },
 };
 
+const WHOSE_WORKOUT = { memberId: { type: 'string', minLength: 1, maxLength: 64 } };
+
+/**
+ * What the model says of the workout in progress. The session, its times and what was done come from the system
+ * (`workout-session.ts`), so nothing here is required: what the person did not say is on the panel (RN-IA-TREINO-006).
+ */
+const WORKOUT_PARAMS: Readonly<Record<string, (params: Schema['properties']) => Schema['properties']>> = {
+  StartWorkoutSession: ({ workoutId }) => ({
+    ...WHOSE_WORKOUT,
+    workoutId: { ...workoutId, type: 'string', minLength: 1, description: 'Only when the person names a workout. Leave out for the next one of the active plan.' },
+    free: { type: 'boolean', description: 'true only when the person asks for a workout with no exercises planned.' },
+  }),
+  LogWorkoutSet: ({ reps = {}, durationSeconds = {}, distanceMeters = {}, loadKg: { maximum: _limit, ...loadKg } = {}, exerciseIndex = {}, setIndex = {} }) => ({
+    ...WHOSE_WORKOUT,
+    reps: { ...reps, description: 'Only when the person says it.' },
+    // Above the limit, the app says which one it is (RF-IA-TREINO-003).
+    loadKg: { ...loadKg, description: 'In kg, only when the person says it.' },
+    durationSeconds: { ...durationSeconds, description: 'Only when the person says it.' },
+    distanceMeters: { ...distanceMeters, description: 'Only when the person says it.' },
+    exerciseIndex: { ...exerciseIndex, description: 'Position in the workout, from 0. Only when the person names another exercise than the current one.' },
+    setIndex: { ...setIndex, description: 'From 0. Only when the person names a set, as to correct one.' },
+  }),
+  FinishWorkoutSession: () => WHOSE_WORKOUT,
+  DiscardWorkoutSession: () => WHOSE_WORKOUT,
+};
+
 /** The context comes from the system, never from the model (ADR-0052 §2); `versions` is a detail of the clients. */
 const SYSTEM_PARAMS = new Set(['familyId', 'locale', 'versions', 'minVersion']);
 
@@ -185,17 +236,21 @@ const adminsOnly = (authorization: string): boolean => authorization.startsWith(
 const toolsOf = (service: string, kind: 'query' | 'command', contract: Omit<Contract, 'properties'>, params: Schema) => {
   const { tool, confirmation, description } = contract['x-assistant'] as NonNullable<Contract['x-assistant']>;
   if (kind === 'query' && confirmation !== 'none') throw new Error(`${contract.title}: a query never asks for confirmation.`);
+  const ofWorkout = WORKOUT_PARAMS[contract.title];
   const names = Object.keys(params.properties);
+  const described = ofWorkout ? ofWorkout(params.properties) : params.properties;
   return tool.split(' | ').map((toolName) => {
     const fixedParams = FIXED_PARAMS[toolName];
     const lookup = LOOKUP_PARAMS[contract.title] ?? {};
+    const optional = OPTIONAL_PARAMS[contract.title] ?? {};
     const explicit = EXPLICIT_PARAMS[contract.title] ?? {};
     const newIdParam = NEW_ID_PARAMS[contract.title];
     const properties: Record<string, object> = {
-      ...Object.fromEntries(Object.entries(params.properties).filter(([name]) => !SYSTEM_PARAMS.has(name) && !HIDDEN_PARAMS.has(name) && !HIDDEN_OF[contract.title]?.includes(name) && name !== newIdParam && !(fixedParams && name in fixedParams)).map(([name, schema]) => [name, { ...schema, ...(service === 'nutrition' ? NARROWED[name] : {}), ...NARROWED_OF[contract.title]?.[name] }])),
+      ...Object.fromEntries(Object.entries(OWN_PARAMS[contract.title] ?? described).filter(([name]) => !SYSTEM_PARAMS.has(name) && !HIDDEN_PARAMS.has(name) && !HIDDEN_OF[contract.title]?.includes(name) && name !== newIdParam && !(fixedParams && name in fixedParams)).map(([name, schema]) => [name, { ...schema, ...(service === 'nutrition' ? NARROWED[name] : {}), ...NARROWED_OF[contract.title]?.[name] }])),
       ...lookup,
       ...explicit,
     };
+    for (const [name, description] of Object.entries(optional)) properties[name] = { ...properties[name], description };
     // Who a command of the family is about is never a guess; everywhere else, it is the person of the chat (RN-IA-FERRAMENTAS-005).
     const defaultsToSelf = 'memberId' in properties && (kind === 'query' || service !== 'family');
     if (defaultsToSelf) properties.memberId = { ...properties.memberId, description: 'Target member. Leave out for the person of the chat.' };
@@ -217,7 +272,7 @@ const toolsOf = (service: string, kind: 'query' | 'command', contract: Omit<Cont
         type: 'object',
         additionalProperties: false,
         properties,
-        required: [...new Set([...(params.required ?? []), ...REQUIRED_LOOKUPS.filter((name) => name in lookup), ...Object.keys(explicit)])].filter((name) => name in properties && !(defaultsToSelf && name === 'memberId')),
+        required: [...new Set([...(ofWorkout ? [] : (params.required ?? [])), ...REQUIRED_LOOKUPS.filter((name) => name in lookup), ...Object.keys(explicit)])].filter((name) => name in properties && !(name in optional) && !(defaultsToSelf && name === 'memberId')),
       },
     };
   });
@@ -241,7 +296,7 @@ const withoutCitations = (key: string, value: unknown): unknown =>
 export const generate = (): string => {
   const tools = SERVICES.flatMap((service) => [
     ...contractsIn<Contract>(`${service}/queries/`)
-      .filter((contract) => isReady(contract) && !NOT_FOR_THE_MODEL.has(contract.title))
+      .filter((contract) => isReady(contract))
       .flatMap((contract) => toolsOf(service, 'query', contract, contract.properties.params)),
     ...contractsIn<CommandContract>(`${service}/commands/`)
       .filter((contract) => isReady(contract) && COMMANDS.has(contract.title))

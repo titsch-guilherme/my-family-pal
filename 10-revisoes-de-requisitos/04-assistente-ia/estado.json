@@ -278,14 +278,50 @@
           "hash": "db936a4ecb43c0e9",
           "hash_anterior": "5945e523a1126c7f",
           "feedback": "correção mecânica (DEC-054: correção mecânica; o módulo 09 foi aprovado na r01 (DEC-1373)); DIV-1371"
+        },
+        {
+          "rodada": "2026-12-23-r13",
+          "data": "2026-12-24",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: correção mecânica; os dados do módulo 08 vêm das telas aprovadas (DEC-1250, DEC-1251)",
+          "divergencias": [
+            "DIV-1244"
+          ],
+          "hash": "bad4f1ba5554c5ab",
+          "hash_anterior": "db936a4ecb43c0e9",
+          "feedback": "correção mecânica (DEC-054: correção mecânica; os dados do módulo 08 vêm das telas aprovadas (DEC-1250, DEC-1251)); DIV-1244"
+        },
+        {
+          "rodada": "2026-12-24-r16",
+          "data": "2026-12-24",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "4ba71dd833daec1e"
+        },
+        {
+          "rodada": "2026-12-24-r16",
+          "data": "2026-12-24",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: correção mecânica; os dados aprovados na r16 (DEC-1524) somados aos do módulo 08 que já estavam na main (DEC-1250, DEC-1251)",
+          "divergencias": [
+            "DIV-1244"
+          ],
+          "hash": "b04b50f08251fca8",
+          "hash_anterior": "4ba71dd833daec1e",
+          "feedback": "correção mecânica (DEC-054: correção mecânica; os dados aprovados na r16 (DEC-1524) somados aos do módulo 08 que já estavam na main (DEC-1250, DEC-1251)); DIV-1244"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-23-r13",
-      "data": "2026-12-23",
+      "rodada": "2026-12-24-r16",
+      "data": "2026-12-24",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "db936a4ecb43c0e9"
+      "hash": "b04b50f08251fca8"
     },
     "PQ:IA-P-07": {
       "tipo": "PQ",
@@ -787,14 +823,36 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "cb461d7686b9d5fb"
+        },
+        {
+          "rodada": "2026-12-24-r16",
+          "data": "2026-12-24",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "b50a2bbbc8e7cff8"
+        },
+        {
+          "rodada": "2026-12-24-r16",
+          "data": "2026-12-24",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-003: vale o RF aprovado",
+          "divergencias": [
+            "DIV-1524"
+          ],
+          "hash": "e3676d7e48902c4b",
+          "hash_anterior": "b50a2bbbc8e7cff8",
+          "feedback": "correção mecânica (DEC-003: vale o RF aprovado); DIV-1524"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-23-r13",
-      "data": "2026-12-23",
+      "rodada": "2026-12-24-r16",
+      "data": "2026-12-24",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "cb461d7686b9d5fb",
+      "hash": "e3676d7e48902c4b",
       "rfs_hash": {
         "RF-IA-CARDAPIO-001": "dc8096d789c74493",
         "RF-IA-CONVERSA-001": "6f2c6c0816c55935",
@@ -808,7 +866,7 @@
         "RF-IA-CONVERSA-012": "7c92a8c1c4832f2c",
         "RF-IA-CONVERSA-013": "aa23733c5d196e0f",
         "RF-IA-CONVERSA-014": "de9a913b4c97623f",
-        "RF-IA-CONVERSA-015": "31fbc9fe3699ef5e",
+        "RF-IA-CONVERSA-015": "00942e84109d05a6",
         "RF-IA-CONVERSA-016": "0f637a7e185ce132",
         "RF-IA-CONVERSA-017": "fd7f237fe5c9eb21",
         "RF-IA-CONVERSA-018": "0db49b8ab3d83604",
@@ -1327,14 +1385,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "380803c2b638bcc1"
+        },
+        {
+          "rodada": "2026-12-24-r14",
+          "data": "2026-12-24",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "b4d627ddc0f8a8da"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-13-r02",
-      "data": "2026-12-13",
+      "rodada": "2026-12-24-r14",
+      "data": "2026-12-24",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "380803c2b638bcc1"
+      "hash": "b4d627ddc0f8a8da"
     },
     "RF:RF-IA-FERRAMENTAS-005": {
       "tipo": "RF",
@@ -1414,14 +1480,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "a6ad6db6a0e18212"
+        },
+        {
+          "rodada": "2026-12-24-r14",
+          "data": "2026-12-24",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "532ab08e30e3ca2e"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-22-r08",
-      "data": "2026-12-22",
+      "rodada": "2026-12-24-r14",
+      "data": "2026-12-24",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "a6ad6db6a0e18212"
+      "hash": "532ab08e30e3ca2e"
     },
     "RF:RF-IA-LIMITES-001": {
       "tipo": "RF",
@@ -2073,14 +2147,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "31fbc9fe3699ef5e"
+        },
+        {
+          "rodada": "2026-12-24-r16",
+          "data": "2026-12-24",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "00942e84109d05a6"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-13-r02",
-      "data": "2026-12-13",
+      "rodada": "2026-12-24-r16",
+      "data": "2026-12-24",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "31fbc9fe3699ef5e"
+      "hash": "00942e84109d05a6"
     },
     "RF:RF-IA-CONVERSA-016": {
       "tipo": "RF",
@@ -4803,6 +4885,34 @@
       "propagado": {
         "em": "2026-12-24T00:01:15",
         "confirmado_por": "Guilherme, chat do projeto (\"R13 Aprovado\"), 2026-12-23 23:59 UTC"
+      }
+    },
+    {
+      "rodada": "2026-12-24-r14",
+      "gerada_em": "2026-12-24T11:33:32",
+      "itens": 224,
+      "registrada_em": "2026-12-24T11:35:38",
+      "revisor": "Guilherme",
+      "aprovados": 2,
+      "rejeitados": 0,
+      "pendentes": 0,
+      "propagado": {
+        "em": "2026-12-24T11:35:38",
+        "confirmado_por": "Guilherme, thread Implementar o módulo do assistente (cartão), 2026-12-24 11:35 UTC"
+      }
+    },
+    {
+      "rodada": "2026-12-24-r16",
+      "gerada_em": "2026-12-24T12:26:14",
+      "itens": 224,
+      "registrada_em": "2026-12-24T12:37:11",
+      "revisor": "Guilherme",
+      "aprovados": 3,
+      "rejeitados": 0,
+      "pendentes": 0,
+      "propagado": {
+        "em": "2026-12-24T12:37:11",
+        "confirmado_por": "Guilherme, thread Enviar foto e ditar ao assistente (cartão), 2026-12-24 12:36 UTC"
       }
     }
   ],
