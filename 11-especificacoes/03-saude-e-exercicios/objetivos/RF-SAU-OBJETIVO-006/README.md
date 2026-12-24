@@ -4,7 +4,7 @@ status: gerado
 rf: RF-SAU-OBJETIVO-006
 deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios/capacidades/objetivos]
 afeta: [servico-saude, app-android, app-ios, web-app]
-atualizado: 2026-12-23
+atualizado: 2026-12-24
 ---
 
 # RF-SAU-OBJETIVO-006 — Excluir objetivo

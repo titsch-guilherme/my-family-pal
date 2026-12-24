@@ -7,8 +7,8 @@ rf: RF-SAU-TREINO-019
 componente: app-android
 deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios/capacidades/treinos/historias-de-usuario, 10-revisoes-de-requisitos/03-saude-e-exercicios]
 afeta: [app-android]
-base: c6d5276eb04ce9ae
-atualizado: 2026-12-23
+base: da298db50ab587f1
+atualizado: 2026-12-24
 ---
 
 # RF-SAU-TREINO-019 · app-android — Padrões de série do membro
@@ -24,7 +24,7 @@ _Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numer
 
 | Verificação | Situação | Detalhe |
 |---|---|---|
-| RF aprovado na revisão (sem mudança depois) | ✅ | aprovado na rodada 2026-12-23-r34 (2026-12-23) |
+| RF aprovado na revisão (sem mudança depois) | ✅ | aprovado na rodada 2026-12-24-r35 (2026-12-24) |
 | Auditoria de prontidão do RF | ✅ | sem falhas |
 | Telas em `3-aprovado` | ⚠️ | RF sem tela desenhada (confirme se a interface é do sistema) |
 | Componentes do design system em `3-aprovado` | ✅ | 0 componentes |
@@ -59,7 +59,7 @@ Nenhuma tela desenhada liga este RF (interface do sistema ou comportamento sem t
 
 | Regra | Texto |
 |---|---|
-| `RN-SAU-TREINO-019` | **Padrões de série por membro** (decidido em 2026-12-15, TRE-13): número de séries (1 a 20), repetições (1 a 200), duração por série nos exercícios por tempo (5 a 7200 s) e descanso (0 a 600 s). Sem preferência, valem 3 séries de 12 repetições, 60 s por tempo e 90 s de descanso (`RN-SAU-TREINO-015`, DEC-645). Valem para todo exercício novo num treino do membro, inclusive quando outro adulto ou o responsável monta o treino, e não mudam os exercícios que já estão nos treinos. São dado do **membro**, não da conta: ficam no serviço de saúde, junto dos treinos, porque o dependente pode não ter conta e quem monta o treino de outro membro precisa lê-los (as preferências do ADR-0070 e do ADR-0082 são só da própria conta) (decidido em 2026-12-23, SAU-P-30). Lê quem pode ver os treinos do membro (`RN-SAU-TREINO-002`); altera o próprio adulto, ou o responsável no caso de dependente, com ou sem conta. Os quatro valores são salvos juntos; com um valor fora do limite, nada é salvo. |
+| `RN-SAU-TREINO-019` | **Padrões de série por membro** (decidido em 2026-12-15, TRE-13): número de séries (1 a 20), repetições (1 a 200), duração por série nos exercícios por tempo (5 a 7200 s) e descanso (0 a 600 s). Sem preferência, valem 3 séries de 12 repetições, 60 s por tempo e 90 s de descanso (`RN-SAU-TREINO-015`, DEC-645). Exercício com cronômetro não usa os padrões de série nem de tempo, só o de descanso (proposta, 2026-12-24, `SAU-P-34`). Valem para todo exercício novo num treino do membro, inclusive quando outro adulto ou o responsável monta o treino, e não mudam os exercícios que já estão nos treinos. São dado do **membro**, não da conta: ficam no serviço de saúde, junto dos treinos, porque o dependente pode não ter conta e quem monta o treino de outro membro precisa lê-los (as preferências do ADR-0070 e do ADR-0082 são só da própria conta) (decidido em 2026-12-23, SAU-P-30). Lê quem pode ver os treinos do membro (`RN-SAU-TREINO-002`); altera o próprio adulto, ou o responsável no caso de dependente, com ou sem conta. Os quatro valores são salvos juntos; com um valor fora do limite, nada é salvo. |
 
 Fonte: [regras de negócio da capacidade](../../../../01-requisitos-funcionais/03-saude-e-exercicios/capacidades/treinos/regras-de-negocio/README.md).
 
@@ -80,6 +80,7 @@ Fonte: [regras de negócio da capacidade](../../../../01-requisitos-funcionais/0
 | C05 Responsável define os do dependente | cobre | Mockado, Screenshot, E2E | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/RfSauTreino019Test.kt` |
 | C06 Valor fora do limite | cobre | Mockado, Screenshot, E2E | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/RfSauTreino019Test.kt` |
 | C07 Outro adulto não muda os padrões | cobre | Mockado, E2E | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/RfSauTreino019Test.kt` |
+| C08 Exercício com cronômetro (proposta, 2026-12-24) | provável N/A | Unitário, Mockado, E2E | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/RfSauTreino019Test.kt` |
 
 "Sugestão" é um palpite pelo texto do cenário: confirme. O que este componente não cobrir vira `N/A — motivo` na linha dele no registro. Cada teste se chama `[RF-SAU-TREINO-019] <título do cenário>`, para `grep -r RF-SAU-TREINO-019 codigo/` achar todos.
 
@@ -96,6 +97,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Tipo | Artefato | Hash |
 |---|---|---|
 | RF | `RF-SAU-TREINO-019` | `5b4debcbe230fda5` |
+| Cenário | `Exercício com cronômetro (proposta, 2026-12-24)` | `b0509eb4436a7724` |
 | Cenário | `Exercício por tempo` | `d5bc14498049d89e` |
 | Cenário | `Mudar os padrões` | `527e2ccea0792c85` |
 | Cenário | `Outro adulto não muda os padrões` | `5f8b067e844eabd6` |
@@ -103,7 +105,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Cenário | `Responsável define os do dependente` | `787e2e2ed853b675` |
 | Cenário | `Sem preferência` | `6625d2de679c292f` |
 | Cenário | `Valor fora do limite` | `a3fe600784e965cd` |
-| RN | `RN-SAU-TREINO-019` | `267b4966e536907d` |
+| RN | `RN-SAU-TREINO-019` | `a402d4f1c2841499` |
 | Contrato | `codigo/contratos/health/commands/SetTrainingDefaults.v1.json` | `53a7d6e63407c6fd` |
 | Contrato | `codigo/contratos/health/events/TrainingDefaultsSet.v1.json` | `802810adbd1840e6` |
 | Contrato | `codigo/contratos/health/queries/GetTrainingDefaults.v1.json` | `ef2c3dba88da75ec` |
@@ -121,3 +123,4 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Data | Evento | Detalhe |
 |---|---|---|
 | 2026-12-23 | criada | gerada a partir do RF aprovado |
+| 2026-12-24 | base alterada | Cenário `Exercício com cronômetro (proposta, 2026-12-24)` (novo); RN `RN-SAU-TREINO-019` (267b4966→a402d4f1) |

@@ -3,7 +3,7 @@ id: HU-SAU-TREINO
 status: rascunho
 deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios/capacidades/treinos]
 afeta: [app-android, app-ios, web-app, servico-saude]
-atualizado: 2026-12-15
+atualizado: 2026-12-24
 ---
 
 # historias-de-usuario — treinos
@@ -667,6 +667,11 @@ Cenário: Outro adulto não muda os padrões
   Quando o Guilherme abre o perfil dela
   Então não há "Padrões de treino"
   E o serviço recusa a mudança dos padrões da Marina pedida por ele
+
+Cenário: Exercício com cronômetro (proposta, 2026-12-24)
+  Dado que os padrões do Guilherme são 4 séries e 45 s nos exercícios por tempo
+  Quando ele adiciona "Corrida"
+  Então ela entra com "1 × 20:00"
 ```
 
 **Casos de teste**
@@ -680,3 +685,4 @@ Cenário: Outro adulto não muda os padrões
 | C05 Responsável define os do dependente | sau | and, ios, web | and, ios, web | and, ios, web |
 | C06 Valor fora do limite | sau | and, ios, web | and, ios, web | and, ios, web |
 | C07 Outro adulto não muda os padrões | sau | and, ios, web | — | and, ios, web |
+| C08 Exercício com cronômetro (proposta, 2026-12-24) | and, ios, web | and, ios, web | — | and, ios, web |
