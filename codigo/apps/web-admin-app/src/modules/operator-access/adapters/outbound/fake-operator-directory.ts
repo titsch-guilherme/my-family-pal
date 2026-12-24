@@ -13,8 +13,8 @@ export function createFakeOperatorDirectory(operator: Partial<Operator> = {}): O
     async current() {
       const access = sessionStorage.getItem(ACCESS_KEY);
       if (access === 'inactive') return { status: 'inactive' };
-      if (access === 'support') return { status: 'active', operator: { name: 'Bia', roles: ['support'], sessionExpiresAt } };
-      return { status: 'active', operator: { name: 'Rafa', roles: ['platform-admin'], sessionExpiresAt, ...operator } };
+      if (access === 'support') return { status: 'active', operator: { id: 'op_bia', name: 'Bia', email: 'bia@my-family-pal.com', roles: ['support'], sessionExpiresAt } };
+      return { status: 'active', operator: { id: 'op_rafa', name: 'Rafa', email: 'rafa@my-family-pal.com', roles: ['platform-admin'], sessionExpiresAt, ...operator } };
     },
   };
 }

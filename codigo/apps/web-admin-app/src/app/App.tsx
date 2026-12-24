@@ -4,6 +4,7 @@ import { BrowserRouter, Navigate, useRoutes, type RouteObject } from 'react-rout
 import { OperatorAccessProvider } from '../modules/operator-access/index.ts';
 import { ADMIN_MODULES, adminNavEntries, type AdminModuleRegistration } from './admin-modules.ts';
 import { APPROVE_PATH, ApproveActionPage } from './ApproveActionPage.tsx';
+import { ACCOUNT_PATH, AccountPage } from './AccountPage.tsx';
 import { AdminLayout } from './AdminLayout.tsx';
 import { OperatorGate, RequireRole, useOperator } from './OperatorGate.tsx';
 import { AuthCallbackPage, CALLBACK_PATH, RequireSession, SIGN_IN_PATH, SignInPage } from './auth-pages.tsx';
@@ -46,6 +47,7 @@ export function createAdminRoutes(modules: readonly AdminModuleRegistration[] = 
         ...modules.flatMap((m) =>
           featureModuleRouteObjects(m.module).map((route) => ({ ...route, element: <RequireRole roles={m.nav.roles}>{route.element}</RequireRole> })),
         ),
+        { path: ACCOUNT_PATH, element: <AccountPage /> },
         { path: '*', element: <NotFound /> },
       ],
     },

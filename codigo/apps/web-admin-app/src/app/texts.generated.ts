@@ -100,6 +100,9 @@ export const PT_BR = {
     noAccessTitle: 'Sem acesso ao backoffice',
     noAccessBody: 'Esta conta não está ativa no backoffice. Fale com um administrador da plataforma.',
   },
+  opsTeam: {
+    actions: 'Ações',
+  },
   opsAccount: {
     title: 'Minha conta',
     open: (name: string) => `Minha conta, ${name}`,
@@ -225,6 +228,9 @@ export const EN_US: Texts = {
     signInAgain: 'Sign in again',
     noAccessTitle: 'No access to the backoffice',
     noAccessBody: 'This account is not active in the backoffice. Talk to a platform administrator.',
+  },
+  opsTeam: {
+    actions: 'Actions',
   },
   opsAccount: {
     title: 'My account',

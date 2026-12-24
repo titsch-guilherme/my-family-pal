@@ -27790,6 +27790,7 @@
       "en-US": "Actions",
       "pt-BR": "Ações",
       "destinos": [
+        "web:admin-shell",
         "web:admin-operators"
       ]
     },
