@@ -27,7 +27,7 @@
 const { spawnSync } = require('node:child_process');
 const crypto = require('node:crypto');
 const fs = require('node:fs');
-const http = require('node:http');
+const servir = require('./servir-repositorio.cjs');
 const os = require('node:os');
 const path = require('node:path');
 
@@ -41,7 +41,6 @@ function playwright() {
 const TAMANHOS = { compact: [390, 844], medium: [673, 841], expanded: [1024, 768], large: [1440, 900] };
 const ETAPAS = ['3-aprovado', '2-em-revisao', '1-rascunho'];
 const BLOQUEIAM = ['nativo', 'tamanho', 'vazamento', 'classe', 'estado'];
-const MIME = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.cjs': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.svg': 'image/svg+xml', '.png': 'image/png', '.jpg': 'image/jpeg', '.woff2': 'font/woff2' };
 
 function args() {
   const a = process.argv.slice(2);
@@ -182,20 +181,6 @@ function examinar(janela) {
   return { nativos: [...new Set(nativos)], tamanho: [...new Set(tamanho)], vazamento: vaza.slice(0, 4).map((v) => v.txt), classes: [...classes],
     textos: [...textos], vazio: (moldura ? sc.innerText.trim() : [...textos].join(' ')).length < 3,
     marca: (moldura ? sc.innerText : [...textos].join(' ')).replace(/\s+/g, ' ').trim().slice(0, 4000) };
-}
-
-// ---------------------------------------------------------------- servidor de arquivos próprio
-function servir() {
-  return new Promise((ok) => {
-    const srv = http.createServer((req, res) => {
-      const rel = decodeURIComponent(new URL(req.url, 'http://x').pathname);
-      const arq = path.join(raiz, rel);
-      if (!arq.startsWith(raiz) || !fs.existsSync(arq) || fs.statSync(arq).isDirectory()) { res.writeHead(404); res.end(); return; }
-      res.writeHead(200, { 'content-type': MIME[path.extname(arq)] || 'application/octet-stream' });
-      fs.createReadStream(arq).pipe(res);
-    });
-    srv.listen(0, '127.0.0.1', () => ok(srv));
-  });
 }
 
 (async () => {

@@ -836,9 +836,9 @@ def formulario_tarefa():
     ok = "@QuadroTarefas.hoje"
     T.bloco("sobre", "alcance", dialogo("Mudar qual delas?", "“Levar o lixo” se repete toda terça e sexta-feira. O que já passou não muda.", botao("Só esta, de hoje", ok, "secondary") + botao("Esta e as próximas", ok, "secondary") + botao("Cancelar", "@editar", "text"), idt="a1", empilhar=True))
     T.bloco("sobre", "alcanceRepeticao", dialogo("Mudar a repetição?", "A nova repetição vale para esta e as próximas. O que já passou não muda.", botao("Cancelar", "@editar", "text") + botao("Mudar", ok), idt="a2"))
-    T.bloco("sobre", "alcanceMembros", dialogo("Mudar para quem?", "A rotina “Fio dental” é sua e da Marina.", botao("Só para mim", ok, "secondary") + botao("Para nós dois", ok, "secondary") + botao("Cancelar", "@editar", "text"), idt="a3", empilhar=True))
+    T.bloco("sobre", "alcanceMembros", dialogo("Mudar para quem?", "A rotina “Fio dental” é sua e de Marina.", botao("Só para mim", ok, "secondary") + botao("Para nós dois", ok, "secondary") + botao("Cancelar", "@editar", "text"), idt="a3", empilhar=True))
     T.bloco("sobre", "excluidaPorOutro", dialogo("Esta tarefa não existe mais", "Marina excluiu “Levar o lixo” enquanto você editava. Nada foi salvo.", botao("Voltar para Tarefas", ok), idt="a4"))
-    T.bloco("sobre", "mudadaPorOutro", dialogo("Marina mudou esta tarefa", "Ela mudou a hora para 19h enquanto você editava. Suas mudanças ainda não foram salvas.", botao("Ver a versão da Marina", "@editar", "text") + botao("Salvar a minha", ok), idt="a5"))
+    T.bloco("sobre", "mudadaPorOutro", dialogo("Marina mudou esta tarefa", "A hora mudou para 19h enquanto você editava. Suas mudanças ainda não foram salvas.", botao("Ver a versão de Marina", "@editar", "text") + botao("Salvar a minha", ok), idt="a5"))
     T.bloco("sobre", "modeloRepetido", dialogo("Já existe um modelo “Levar o lixo”", "Quer substituir o modelo da caixa ou guardar outro com o mesmo nome?", botao("Substituir", ok, "secondary") + botao("Guardar outro", ok, "secondary") + botao("Não guardar", ok, "text"), idt="a6", empilhar=True))
     T.bloco("sobre", "descartar", dialogo("Sair sem salvar?", "O que você preencheu nesta tarefa será perdido.", botao("Continuar aqui", "@domestica", "text") + botao("Sair sem salvar", ok, "danger"), idt="a7"))
     T.bloco("topo", "salvarErro", faixa("danger", "Você está sem conexão. O que você preencheu continua aqui: tente salvar de novo quando voltar.", icone="offline"))
@@ -894,16 +894,16 @@ def estrelas():
         return f'<section class="tk-balance" aria-label="Saldo">{svg("star", w="1.6")}<div><p class="tk-balance__value">{n}</p><p class="tk-balance__label">{txt}</p></div></section>'
     def hist(*xs):
         return '<h2 class="mfp-text-h3">Histórico</h2>' + lista(*[item(t, m, "", i, trail=f'<span class="tk-amount">{v}</span>') for t, m, i, v in xs])
-    T.bloco("corpo", "saldo", saldo("12", "estrelas da Lia") + hist(("Arrumar a cama", "Hoje · tarefa feita", "bed", "+2"), ("Guardar os brinquedos", "Ontem · tarefa feita", "toy", "+1"), ("Sorvete no parque", "Dom., 6 de dez. · resgate feito por Marina", "gift", "−10"), ("Arrumar a cama", "Dom., 6 de dez. · tarefa feita", "bed", "+2"), ("Lançadas por engano", "Sáb., 5 de dez. · ajuste de Guilherme", "edit", "−2")))
+    T.bloco("corpo", "saldo", saldo("12", "estrelas de Lia") + hist(("Arrumar a cama", "Hoje · tarefa feita", "bed", "+2"), ("Guardar os brinquedos", "Ontem · tarefa feita", "toy", "+1"), ("Sorvete no parque", "Dom., 6 de dez. · resgate feito por Marina", "gift", "−10"), ("Arrumar a cama", "Dom., 6 de dez. · tarefa feita", "bed", "+2"), ("Lançadas por engano", "Sáb., 5 de dez. · ajuste de Guilherme", "edit", "−2")))
     linhas = [("Lição de casa", "Ontem · tarefa feita", "book", "+2"), ("Regar as plantas", "Dom., 6 de dez. · tarefa livre feita", "plant", "+3"), ("Arrumar o quarto", "Sáb., 5 de dez. · tarefa feita", "bed", "+2")]
     pedido = ("Escolher o filme de sexta", "Hoje · pedido esperando um adulto", "film", "10 reservadas")
-    T.bloco("corpo", "reservadas ajustar ajustarErro", saldo("5", "estrelas do Theo · mais 10 reservadas num pedido") + hist(pedido, *linhas))
-    T.bloco("corpo", "ajustado", saldo("10", "estrelas do Theo · mais 10 reservadas num pedido") + hist(("Ajudou a avó", "Agora · ajuste de Guilherme", "edit", "+5"), pedido, *linhas))
+    T.bloco("corpo", "reservadas ajustar ajustarErro", saldo("5", "estrelas de Theo · mais 10 reservadas num pedido") + hist(pedido, *linhas))
+    T.bloco("corpo", "ajustado", saldo("10", "estrelas de Theo · mais 10 reservadas num pedido") + hist(("Ajudou a avó", "Agora · ajuste de Guilherme", "edit", "+5"), pedido, *linhas))
     T.bloco("corpo", "dependente", saldo("5", "estrelas · mais 10 reservadas no seu pedido") + hist(pedido, *linhas))
-    T.bloco("corpo", "negativo", saldo("−2", "estrelas da Marina") + '<p class="tk-note">Uma tarefa foi desmarcada depois do resgate. O saldo volta a subir com as próximas tarefas, e o resgate continua valendo.</p>' + hist(("Lavar o banheiro", "Hoje · tarefa desmarcada", "undo", "−3"), ("Tarde livre", "Ontem · resgate feito por Marina", "gift", "−15"), ("Lavar o banheiro", "Ontem · tarefa feita", "clean", "+3")))
+    T.bloco("corpo", "negativo", saldo("−2", "estrelas de Marina") + '<p class="tk-note">Uma tarefa foi desmarcada depois do resgate. O saldo volta a subir com as próximas tarefas, e o resgate continua valendo.</p>' + hist(("Lavar o banheiro", "Hoje · tarefa desmarcada", "undo", "−3"), ("Tarde livre", "Ontem · resgate feito por Marina", "gift", "−15"), ("Lavar o banheiro", "Ontem · tarefa feita", "clean", "+3")))
     T.bloco("corpo", "semEstrelas", saldo("0", "estrelas suas") + vazio("star", "Nenhuma estrela ainda", "Elas entram quando você conclui uma tarefa que vale estrelas. Para uma tarefa valer, abra “Mais opções” ao criar ou editar."))
     def aj(motivo, erro):
-        return folha("Ajustar estrelas do Theo", seg("O que fazer", [("Dar", "@.", True), ("Tirar", "@.", False)]) + passo("Quantidade", "5", "Menos uma", "Mais uma", "De 1 a 100 de cada vez.") + campo("Motivo", motivo, erro=erro, dica="Ex.: Ajudou a avó", idc="motivo"), "@reservadas", botao("Dar 5 estrelas", "@ajustado" if motivo else "@ajustarErro"), "aj")
+        return folha("Ajustar estrelas de Theo", seg("O que fazer", [("Dar", "@.", True), ("Tirar", "@.", False)]) + passo("Quantidade", "5", "Menos uma", "Mais uma", "De 1 a 100 de cada vez.") + campo("Motivo", motivo, erro=erro, dica="Ex.: Ajudou a avó", idc="motivo"), "@reservadas", botao("Dar 5 estrelas", "@ajustado" if motivo else "@ajustarErro"), "aj")
     T.bloco("sobre", "ajustar", aj("Ajudou a avó", ""))
     T.bloco("sobre", "ajustarErro", aj("", "Escreva o motivo."))
 
@@ -924,7 +924,7 @@ def recompensas():
     f("saldoMudou", "O saldo mudou em outro aparelho (RF-TAR-ESTRELA-005 C05)")
     f("pedidos", "Pedido do Theo para aceitar ou recusar (RF-TAR-ESTRELA-005 C03)")
     f("aceito", "Pedido aceito", aviso="Pedido aceito. Theo ficou com 5 estrelas.")
-    f("recusado", "Pedido recusado: as estrelas voltam", aviso="Pedido recusado. As 10 estrelas voltaram para o Theo.")
+    f("recusado", "Pedido recusado: as estrelas voltam", aviso="Pedido recusado. As 10 estrelas voltaram para Theo.")
     dp = dict(volta="@Estrelas.dependente", dock=None)
     f("dependente", "Theo escolhe uma recompensa (RF-TAR-ESTRELA-005 C02)", **dp)
     f("pedir", "Theo confirma o pedido", **dp)
@@ -943,12 +943,12 @@ def recompensas():
     sal = lambda n, t: f'<p class="tk-note" style="display:flex;align-items:center;gap:8px">{estrela(n)}{t}</p>'
     T.bloco("corpo", "lista acoes excluir resgatar", faixa("info", "Theo pediu “Escolher o filme de sexta”.", acoes=botao("Ver pedido", "@pedidos", "secondary", cls="mfp-button--sm"), icone="gift"))
     T.bloco("corpo", "lista acoes excluir resgatar saldoMudou resgatada", quem("lia"))
-    T.bloco("corpo", "lista acoes excluir resgatar", sal(12, "saldo da Lia") + grade(12))
-    T.bloco("corpo", "resgatada saldoMudou", sal(2, "saldo da Lia") + grade(2))
+    T.bloco("corpo", "lista acoes excluir resgatar", sal(12, "saldo de Lia") + grade(12))
+    T.bloco("corpo", "resgatada saldoMudou", sal(2, "saldo de Lia") + grade(2))
     T.bloco("corpo", "pedidos", '<h2 class="mfp-text-h3">Pedidos</h2>' + f'<article class="tk-reward"><div class="tk-reward__top">{avatar("theo", 44)}<div class="tk-reward__id"><h3>Escolher o filme de sexta</h3><span class="mfp-task-item__meta">{estrela(10)}<span>Theo pediu hoje às 9h05</span></span></div></div><div class="mfp-dialog__actions">{botao("Recusar", "@recusado", "outline")}{botao("Aceitar", "@aceito", "secondary")}</div></article>')
     T.bloco("corpo", "pedidos aceito recusado", quem("theo"))
-    T.bloco("corpo", "pedidos aceito", sal(5, "saldo do Theo") + grade(5))
-    T.bloco("corpo", "recusado", sal(15, "saldo do Theo") + grade(15))
+    T.bloco("corpo", "pedidos aceito", sal(5, "saldo de Theo") + grade(5))
+    T.bloco("corpo", "recusado", sal(15, "saldo de Theo") + grade(15))
     T.bloco("corpo", "vazia", vazio("gift", "Criem a primeira recompensa", "Pode ser escolher o filme, um passeio ou meia hora a mais acordado. Cada família decide o que vale e quanto custa."))
     T.bloco("corpo", "dependente pedir", sal(15, "seu saldo") + grade(15, alvo="@pedir", rot="Pedir", op=False))
     ag = lambda sld, est: '<div class="tk-rewards">' + cartao("Escolher o filme de sexta", "film", 10, "Theo e Lia", sld, op=False, estado=est, alvo="@pedir", rot="Pedir") + cartao("Sorvete no parque", "cone", 10, "Theo e Lia", sld, alvo="@pedir", rot="Pedir", op=False) + cartao("Dormir meia hora mais tarde", "moon", 15, "Theo e Lia", sld, alvo="@pedir", rot="Pedir", op=False) + cartao("Passeio no zoológico", "paw", 60, "Todos", sld, alvo="@pedir", rot="Pedir", op=False) + "</div>"
@@ -960,7 +960,7 @@ def recompensas():
     T.bloco("corpo", "novaErros", form("", "", "Escreva um título.", "Informe o custo, de 1 a 1.000."))
     T.bloco("sobre", "acoes", folha("Sorvete no parque", lista(item("Editar", "Os resgates já feitos não mudam", "@nova", "edit"), item("Excluir", "", "@excluir", "trash", perigo=True)), "@lista", idt="ra"))
     T.bloco("sobre", "excluir", dialogo("Excluir “Sorvete no parque”?", "Ela sai da lista de todos. Os resgates já feitos continuam no histórico, e pedidos sem resposta são cancelados, com as estrelas de volta.", botao("Cancelar", "@lista", "text") + botao("Excluir", "@lista", "danger"), idt="re"))
-    T.bloco("sobre", "resgatar", dialogo("Resgatar para a Lia?", "“Sorvete no parque” custa 10 estrelas. Lia tem 12 e fica com 2.", botao("Cancelar", "@lista", "text") + botao("Resgatar", "@resgatada"), idt="rr"))
+    T.bloco("sobre", "resgatar", dialogo("Resgatar para Lia?", "“Sorvete no parque” custa 10 estrelas. Lia tem 12 e fica com 2.", botao("Cancelar", "@lista", "text") + botao("Resgatar", "@resgatada"), idt="rr"))
     T.bloco("sobre", "saldoMudou", dialogo("As estrelas não dão mais", "Lia usou estrelas em outro aparelho e agora tem 2. Faltam 8 para “Sorvete no parque”. Nada foi descontado.", botao("Entendi", "@resgatada"), idt="rs"))
     T.bloco("sobre", "pedir", dialogo("Pedir “Escolher o filme de sexta”?", "Um adulto precisa aceitar. Até lá, 10 das suas 15 estrelas ficam reservadas.", botao("Cancelar", "@dependente", "text") + botao("Pedir", "@aguardando"), idt="rp"))
 
@@ -1117,7 +1117,7 @@ def calendario():
 
     fato = lambda ic, t, s="": f'<p class="tk-fact">{svg(ic)}<span>{t}{"<small>" + s + "</small>" if s else ""}</span></p>'
     quem = lambda ms: f'<p class="tk-fact">{svg("family")}<span>{" e ".join(P[m][0] for m in ms)}</span></p>'
-    T.bloco("sobre", "detalhe", folha("Consulta da Lia", fato("clock", "Hoje, terça-feira, 8 de dez.", "14h às 15h") + quem(("lia", "marina")) + fato("pin", "Clínica Girassol") + fato("note", "Levar a carteira de vacinação.") + fato("bell", "Lembrete 1 hora antes", "Como a Lia não tem conta, vai para a Marina") + '<p class="tk-note">Criado por Marina.</p>', "@mes", botao("Editar", "@FormularioEvento.editar", "secondary") + botao("Excluir", "@excluirUnico", "text"), "de"))
+    T.bloco("sobre", "detalhe", folha("Consulta da Lia", fato("clock", "Hoje, terça-feira, 8 de dez.", "14h às 15h") + quem(("lia", "marina")) + fato("pin", "Clínica Girassol") + fato("note", "Levar a carteira de vacinação.") + fato("bell", "Lembrete 1 hora antes", "Como Lia não tem conta, vai para Marina") + '<p class="tk-note">Criado por Marina.</p>', "@mes", botao("Editar", "@FormularioEvento.editar", "secondary") + botao("Excluir", "@excluirUnico", "text"), "de"))
     T.bloco("sobre", "detalheRepete", folha("Natação", fato("clock", "Hoje, terça-feira, 8 de dez.", "18h às 19h") + fato("repeat", "Toda terça-feira", "Até 29 de jun. de 2027") + quem(("theo",)) + fato("bell", "Lembrete 30 minutos antes") + '<p class="tk-note">Criado por Guilherme.</p>', "@mes", botao("Editar", "@FormularioEvento.alcance", "secondary") + botao("Excluir", "@excluir", "text"), "dr"))
     T.bloco("sobre", "detalheConectada", folha("Dia de uniforme livre", fato("calendar", "Quinta-feira, 10 de dez.", "Dia inteiro") + quem(("lia",)) + fato("link", "Vem da agenda “Escola da Lia”", "Só dá para mudar na agenda de origem"), "@mes", botao("Ver agendas conectadas", "@AgendasConectadas.lista", "secondary"), "dc"))
     T.bloco("sobre", "ocupado", folha("Ocupado", fato("clock", "Hoje, terça-feira, 8 de dez.", "15h às 16h30") + quem(("guilherme",)) + fato("lock", "Agenda “Trabalho”", "Guilherme mostra só o horário. O título não é guardado no app."), "@mes", "", "do"))
@@ -1238,7 +1238,7 @@ def agendas():
     T.bloco("corpo", "linkIcloud", link_("", como=passos("No app Calendário do iPhone, toque em Calendários.", "Toque no botão de informações da agenda.", "Ligue “Calendário Público” e toque em “Compartilhar Link”.", "Copie o link e cole aqui.")).replace("Escola da Lia", ""))
     T.bloco("corpo", "linkOutlook", link_("", como=passos("No Outlook da web, abra as configurações do Calendário.", "Entre em “Calendários compartilhados” e publique a agenda.", "Copie o link ICS e cole aqui.")).replace("Escola da Lia", ""))
     T.bloco("sobre", "desconectar", dialogo("Desconectar guilherme@exemplo.com?", "Os eventos de “Trabalho” e “Feriados” saem do calendário da família, e o app perde o acesso à conta. Nada é apagado no Google.", botao("Cancelar", "@lista", "text") + botao("Desconectar", "@desconectada", "danger"), idt="d1"))
-    T.bloco("sobre", "tirarLink", dialogo("Tirar “Escola da Lia”?", "Os eventos dela saem do calendário da família. A agenda da escola não muda.", botao("Cancelar", "@agendaLink", "text") + botao("Tirar agenda", "@lista", "danger"), idt="d2"))
+    T.bloco("sobre", "tirarLink", dialogo("Tirar “Escola da Lia”?", "Os eventos dela saem do calendário da família. A agenda de origem não muda.", botao("Cancelar", "@agendaLink", "text") + botao("Tirar agenda", "@lista", "danger"), idt="d2"))
 
 
 # ================================================================ 11. Lembretes
@@ -1258,7 +1258,7 @@ def lembretes():
     f("notificacaoEscondida", "Notificação com os detalhes escondidos (RF-TAR-LEMBRETE-004 C03)")
     def pref(t=True, e=True, h=False):
         return grupo("O que lembrar", caixa("Tarefas domésticas com hora", t, "Na hora marcada"), caixa("Eventos", e, "No tempo escolhido em cada evento")) + grupo("Privacidade", caixa("Esconder detalhes nos lembretes", h, "A notificação diz só “Você tem um lembrete”")) + '<p class="tk-note">Estas escolhas valem em todos os seus aparelhos. Rotinas não têm lembrete, e eventos de agendas conectadas já são avisados pelo app de origem.</p>'
-    T.bloco("corpo", "ligados preferencias semTarefas esconder", lista(item("Ligados neste aparelho", "Celular de Guilherme", "", "bell")))
+    T.bloco("corpo", "ligados preferencias semTarefas esconder", lista(item("Ligados neste aparelho", "", "", "bell")))
     T.bloco("corpo", "ligados preferencias", pref())
     T.bloco("corpo", "semTarefas", pref(t=False))
     T.bloco("corpo", "esconder", pref(h=True))
