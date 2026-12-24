@@ -233,6 +233,27 @@ public actor HTTPFamilyGateway: FamilyGateway {
         // context with the deleted account's version (ADR-0078; review of PR 382).
         me = nil
     }
+
+    // MARK: Training defaults (health service)
+
+    /// The aggregate of the health service is the document, and its reads wait by `versions` (DEC-900).
+    public func getTrainingDefaults(_ familyId: String, memberId: String) async throws -> TrainingDefaults {
+        let client = client, aggregateId = "trainingdefaults/\(memberId)"
+        let d: TrainingDefaultsDTO = try await mapped {
+            try await versions.read(aggregateId) { version in
+                var items = [URLQueryItem(name: "familyId", value: familyId), URLQueryItem(name: "memberId", value: memberId)]
+                if let version { items.append(URLQueryItem(name: "versions", value: "\(aggregateId):\(version)")) }
+                return try await client.send(.query(HealthWorkoutsContracts.getTrainingDefaultsPath, queryItems: items))
+            }
+        }
+        return TrainingDefaults(sets: d.sets, reps: d.reps, durationSeconds: d.durationSeconds, restSeconds: d.restSeconds)
+    }
+
+    public func setTrainingDefaults(_ familyId: String, memberId: String, _ defaults: TrainingDefaults) async throws {
+        let body = SetTrainingDefaultsRequest(familyId: familyId, memberId: memberId, sets: defaults.sets, reps: defaults.reps,
+                                              durationSeconds: defaults.durationSeconds, restSeconds: defaults.restSeconds)
+        _ = try await recorded(try encoder.encode(body), HealthWorkoutsContracts.setTrainingDefaultsPath)
+    }
 }
 
 /// CMD-AcceptInvite body; `leaveCurrentFamily` is left out when nil (RF-IDF-CONVITE-013, cr01 IDF-006).
