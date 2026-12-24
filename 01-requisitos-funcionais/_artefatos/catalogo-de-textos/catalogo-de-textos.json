@@ -218,6 +218,15 @@
         "CAP-IDF-AUTH"
       ]
     },
+    "blocked": {
+      "descricao": "Conta bloqueada pelo backoffice: tela inteira com o contato do suporte.",
+      "capacidades": [
+        "CAP-IDF-AUTH"
+      ],
+      "telas": [
+        "identidade-e-familia/ContaBloqueada"
+      ]
+    },
     "terms": {
       "descricao": "Aceite dos Termos de Uso e da Política de Privacidade.",
       "capacidades": [
@@ -1511,6 +1520,82 @@
         "android:account",
         "ios:account",
         "web:account"
+      ]
+    },
+    "blocked.title": {
+      "en-US": "Your account is blocked",
+      "pt-BR": "Sua conta está bloqueada",
+      "destinos": [
+        "android:account",
+        "ios:account",
+        "web:shell"
+      ],
+      "nota": "Tela ContaBloqueada (RF-IDF-AUTH-012). O mesmo texto vale para a família bloqueada (BKO-P-23)."
+    },
+    "blocked.body": {
+      "en-US": "You can't use My Family Pal with this account right now. Your data is still saved.",
+      "pt-BR": "Você não pode usar o My Family Pal com esta conta agora. Seus dados continuam guardados.",
+      "destinos": [
+        "android:account",
+        "ios:account",
+        "web:shell"
+      ]
+    },
+    "blocked.help": {
+      "en-US": "To find out why or ask us to unblock it, write to support. You can also ask for a copy of your data or to delete your account.",
+      "pt-BR": "Para saber o motivo ou pedir o desbloqueio, escreva para o suporte. Você também pode pedir uma cópia dos seus dados ou a exclusão da conta.",
+      "destinos": [
+        "android:account",
+        "ios:account",
+        "web:shell"
+      ]
+    },
+    "blocked.email": {
+      "en-US": "support@my-family-pal.com",
+      "pt-BR": "support@my-family-pal.com",
+      "destinos": [
+        "android:account",
+        "ios:account",
+        "web:shell"
+      ],
+      "nota": "Contato público decidido em LND-P-03; não se traduz."
+    },
+    "blocked.write": {
+      "en-US": "Write to support",
+      "pt-BR": "Escrever para o suporte",
+      "destinos": [
+        "android:account",
+        "ios:account",
+        "web:shell"
+      ],
+      "nota": "Abre o app de e-mail com o endereço preenchido."
+    },
+    "blocked.copy": {
+      "en-US": "Copy e-mail address",
+      "pt-BR": "Copiar endereço de e-mail",
+      "destinos": [
+        "android:account",
+        "ios:account",
+        "web:shell"
+      ],
+      "nota": "Rótulo acessível do botão de ícone ao lado do endereço."
+    },
+    "blocked.copied": {
+      "en-US": "Address copied",
+      "pt-BR": "Endereço copiado",
+      "destinos": [
+        "android:account",
+        "ios:account",
+        "web:shell"
+      ]
+    },
+    "blocked.back": {
+      "en-US": "Back to sign in",
+      "pt-BR": "Voltar para o login",
+      "destinos": [
+        "android:account",
+        "ios:account",
+        "web:shell"
       ]
     },
     "terms.hello": {
