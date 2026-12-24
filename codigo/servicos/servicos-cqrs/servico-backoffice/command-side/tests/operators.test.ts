@@ -26,11 +26,16 @@ describe('managing operators (RF-BKO-ACESSO-006)', () => {
 
   it('brings a deactivated operator back with a new invitation, as the same operator (DEC-1018)', async () => {
     const api = await makeApi();
+    await api.query('bia', 'AdminGetMyOperator');
     await api.confirm('rafa', 'AdminDeactivateOperator', { operatorId: 'bia', reason: REASON });
     const body = { ...invitation, email: 'Bia@my-family-pal.com', name: 'Bia', roles: ['read-only'] };
     expect((await api.command('rafa', 'AdminInviteOperator', { ...body, dryRun: true })).json().result.target).toEqual({ type: 'operator', id: 'bia', label: 'Bia' });
     expect((await api.confirm('rafa', 'AdminInviteOperator', body)).json().result.operatorId).toBe('bia');
     expect(await api.operator('bia')).toMatchObject({ status: 'invited', roles: ['read-only'] });
+    // The trail tells who came back, and the list no longer shows the passkey of the account that was replaced.
+    expect(api.trail.records.at(-1)).toMatchObject({ operation: 'AdminInviteOperator', result: 'done', target: { type: 'operator', id: 'bia' } });
+    const listed = (await api.query('rafa', 'AdminListOperators', { search: '?status=invited' })).json().items;
+    expect(listed).toMatchObject([{ operatorId: 'bia', factors: { passkeys: 0, totp: false }, lastAccessAt: START.toISOString() }]);
   });
 
   it('C02 changes the role, and the open session has it on the next call', async () => {
