@@ -222,9 +222,10 @@ export const sendMessageHandler = (deps: SendMessageDeps) => {
 
   const resent = async (userId: string, { conversationId, messageId }: SentRequest, now: Date): Promise<Answer> => {
     const found = await conversations.find(userId, conversationId);
-    const existing = found?.messages.find((each) => each.messageId === messageId);
-    if (!found || !existing) throw new NotFoundError('Conversation not found.', 'conversation-not-found');
-    return replay(conversationId, currentCards({ ...found, messages: [existing] }, now)[0] ?? existing);
+    // Among the others: what became of its card depends on what came after it.
+    const existing = found && currentCards(found, now).find((each) => each.messageId === messageId);
+    if (!existing) throw new NotFoundError('Conversation not found.', 'conversation-not-found');
+    return replay(conversationId, existing);
   };
 
   return async (caller: Caller, request: MessageRequest): Promise<Answer> => {

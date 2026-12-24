@@ -168,21 +168,32 @@ const currentUndo = (part: MessagePart, now: Date): MessagePart => {
 };
 
 /**
+ * What a proposal nobody touched became after another request: replaced by its adjustment, or expired when the request was
+ * about something else (RN-IA-PLANOS-006). Until that request is answered, nobody knows which one.
+ */
+const replacedAs = (later: readonly Message[], { kind }: MessagePart): 'superseded' | 'expired' => {
+  const answer = later.find(({ role }) => role === 'assistant');
+  const isAdjusted = later.some(({ parts }) => parts.some((part) => part.type === 'proposal' && part.kind === kind));
+  return !answer || answer.state === 'streaming' || isAdjusted ? 'superseded' : 'expired';
+};
+
+/**
  * The cards as they are now. A pending one is stored once and never rewritten when time passes or another request
  * arrives: only the one the conversation still waits for, and in time, can be touched (RN-IA-LIMITES-007).
  */
 export const currentCards = ({ messages, pendingActionId }: Pick<Conversation, 'messages' | 'pendingActionId'>, now: Date): Message[] => {
-  const current = (part: MessagePart): MessagePart => {
+  const current = (part: MessagePart, index: number): MessagePart => {
     if (part.type === 'result_card') return currentUndo(part, now);
     if ((part.type !== 'confirmation' && part.type !== 'proposal') || part.state !== 'pending') return part;
     if (isExpired(part.expiresAt, now)) return { ...part, state: 'expired' };
-    return part.pendingActionId === pendingActionId ? part : { ...part, state: 'superseded' };
+    if (part.pendingActionId === pendingActionId) return part;
+    return { ...part, state: part.type === 'proposal' ? replacedAs(messages.slice(index + 1), part) : 'superseded' };
   };
-  return messages.map(({ executingUntil, ...message }) => ({
+  return messages.map(({ executingUntil, ...message }, index) => ({
     ...message,
     // Nobody knows whether it was made: neither "confirmed" alone nor a failure would be true.
     ...(executingUntil && isExpired(executingUntil, now) ? { state: 'interrupted' as const } : {}),
-    parts: message.parts.map(current),
+    parts: message.parts.map((part) => current(part, index)),
   }));
 };
 
