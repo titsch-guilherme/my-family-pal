@@ -119,7 +119,8 @@ import XCTest
     func test_RF_APP_TELA_002_C03_scrolledList() {
         openSets()
         for _ in 0..<8 { app.buttons["Adicionar série"].firstMatch.tap() }
-        let list = app.scrollViews.allElementsBoundByIndex.last!
+        // The list of the sets, and not one of the screen behind the sheet.
+        let list = app.scrollViews.containing(NSPredicate(format: "label == 'Remover série 2'")).firstMatch
         list.swipeUp(velocity: .slow)
         settle()
         let row = app.buttons["Remover série 7"].firstMatch

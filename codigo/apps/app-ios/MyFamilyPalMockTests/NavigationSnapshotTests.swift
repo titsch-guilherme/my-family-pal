@@ -1,5 +1,5 @@
 import MFPDesignSystem
-@testable import MFPFeatureFamily
+import MFPFeatureFamily
 import MFPNavigation
 import SwiftUI
 import Testing
@@ -196,7 +196,8 @@ import UIKit
     @Test("[RF-APP-NAV-007] nav-secoes-alimentacao")
     func navSecoesAlimentacao() async throws {
         let d = await app()
-        try await capture("nav-secoes-alimentacao") { RootView(dependencies: d, router: d.router) } after: { d.router.select(.nutrition) }
+        // Diário opens first (DEC-526); the prototype's state shows the Cardápio section.
+        try await capture("nav-secoes-alimentacao") { RootView(dependencies: d, router: d.router) } after: { d.router.go(to: .menu) }
     }
 
     @Test("[RF-APP-NAV-007] nav-secoes-gaveta")
