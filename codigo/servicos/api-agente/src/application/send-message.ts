@@ -4,7 +4,7 @@ import { AnswerText } from '../domain/answer-text.ts';
 import { openOption } from '../domain/choice.ts';
 import type { Signal, SignalCounts } from '../domain/alerts.ts';
 import { attemptToReplace, previewOf, retentionCutoff, titleOf, type Message, type MessagePart } from '../domain/conversation.ts';
-import { costOf, requestCutOf, type ModelPrices, type RequestCut, type TurnLimit, type TurnLimits } from '../domain/limits.ts';
+import { costOf, type ModelPrices, type TurnLimits } from '../domain/limits.ts';
 import { CONFIRMATION_MS, PROPOSAL_MS, confirmationCard, currentCards, proposalCard, summaryOf, type PendingAction } from '../domain/pending-action.ts';
 import { EMERGENCY_NOTICE, citesEmergency } from '../domain/emergency.ts';
 import { localDate } from '../domain/local-date.ts';
