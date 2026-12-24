@@ -1,5 +1,5 @@
 import type { AssistantGateway, AssistantRequest } from '../domain/assistant-gateway.ts';
-import { answerInProgress, asked, cut, decided, EMPTY_CONVERSATION, isAnswering, notSent, readAgain, received, type Conversation, type Decision, type Resolution } from '../domain/conversation.ts';
+import { answerInProgress, asked, cut, cutId, decided, EMPTY_CONVERSATION, isAnswering, notSent, readAgain, received, type Conversation, type Decision, type Resolution } from '../domain/conversation.ts';
 
 export type AskRequest = Omit<AssistantRequest, 'conversationId'>;
 
@@ -25,6 +25,8 @@ export function createTalk(gateway: AssistantGateway, initial: Conversation = EM
   let conversation = initial;
   /** The answer arriving now. Whatever comes from an older one is ignored. */
   let live: AbortController | undefined;
+  /** Stopped before the service said which answer it is: heard only until then, to stop it there too. */
+  let stopping: AbortController | undefined;
   const listeners = new Set<() => void>();
   const set = (next: Conversation) => {
     conversation = next;
@@ -51,6 +53,13 @@ export function createTalk(gateway: AssistantGateway, initial: Conversation = EM
       let answered = false;
       try {
         for await (const event of gateway.send({ ...request, ...(conversationId ? { conversationId } : {}) }, { signal: mine.signal })) {
+          if (stopping === mine && event.type === 'message.started') {
+            stopping = undefined;
+            // Nothing else was asked meanwhile: what the service did in a new conversation can then be read.
+            if (!live && conversation.messages.at(-1)?.messageId === cutId(request.clientMessageId)) set({ ...conversation, conversationId: event.conversationId });
+            await gateway.stop(event.conversationId, event.messageId).catch(() => undefined);
+            mine.abort();
+          }
           if (live !== mine) return;
           answered = true;
           set(received(conversation, event));
@@ -68,7 +77,11 @@ export function createTalk(gateway: AssistantGateway, initial: Conversation = EM
     async stop() {
       const answer = answerInProgress(conversation);
       const { conversationId } = conversation;
-      hangUp();
+      if (answer) hangUp();
+      else {
+        stopping = live;
+        live = undefined;
+      }
       set(cut(conversation));
       if (answer && conversationId) await gateway.stop(conversationId, answer.messageId).catch(() => undefined);
     },

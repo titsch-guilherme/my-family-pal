@@ -4,7 +4,7 @@ import { parseRuntimeConfig } from '@mfp/web-config';
 import { createWebRuntime } from '@mfp/web-runtime';
 import { WebRuntimeProvider } from '@mfp/web-runtime/react';
 import { act, cleanup, fireEvent, render, screen } from '@testing-library/react';
-import { MemoryRouter, Route, Routes } from 'react-router';
+import { Link, MemoryRouter, Route, Routes } from 'react-router';
 import { afterEach, vi } from 'vitest';
 import { ActionsPage } from '../src/adapters/inbound/ui/ActionsPage.tsx';
 import { AssistantPage } from '../src/adapters/inbound/ui/AssistantPage.tsx';
@@ -80,6 +80,13 @@ export class ScriptedGateway implements AssistantGateway {
     });
 }
 
+const StartOfTheApp = () => (
+  <>
+    <p>Entrada do app</p>
+    <Link to="/assistant">Assistente</Link>
+  </>
+);
+
 export async function open(gateway = new ScriptedGateway(), conversation?: Conversation, path = '/assistant') {
   const runtime = createWebRuntime(parseRuntimeConfig({ environment: 'local', auth: { mode: 'dev' }, flags: {} }), {
     app: 'web-app',
@@ -94,7 +101,7 @@ export async function open(gateway = new ScriptedGateway(), conversation?: Conve
             <Routes>
               <Route path="/assistant" element={<AssistantPage />} />
               <Route path="/assistant/conversations" element={<ConversationsPage />} />
-              <Route path="/account/start" element={<p>Entrada do app</p>} />
+              <Route path="/account/start" element={<StartOfTheApp />} />
               <Route path="/assistant/actions" element={<ActionsPage />} />
             </Routes>
           </AssistantDependenciesProvider>

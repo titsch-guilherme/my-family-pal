@@ -275,6 +275,25 @@ describe('RF-IA-LIMITES-010 Permissões atuais a cada pedido', () => {
   });
 });
 
+describe('Outra família', () => {
+  it('opens again for who was removed and has joined another family since', async () => {
+    vi.useFakeTimers();
+    const gateway = await open();
+    gateway.startAnswer = new NotInFamilyError();
+    await send('oi');
+    await act(async () => {
+      void gateway.say(new Error('403'));
+      await vi.advanceTimersByTimeAsync(8_000);
+    });
+    expect(screen.getByText('Entrada do app')).toBeTruthy();
+    gateway.startAnswer = START;
+    await act(async () => void fireEvent.click(screen.getByRole('link', { name: 'Assistente' })));
+    await act(() => vi.advanceTimersByTimeAsync(8_000));
+    expect(screen.queryByText('Entrada do app')).toBeNull();
+    expect(field().disabled).toBe(false);
+  });
+});
+
 describe('Nova conversa', () => {
   it('starts empty again, with the suggestions', async () => {
     const gateway = await open();

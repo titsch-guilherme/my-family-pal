@@ -131,11 +131,14 @@ export function asked(conversation: Conversation, clientMessageId: string, text:
 export const notSent = (conversation: Conversation, clientMessageId: string): Conversation =>
   withoutActivity(change(conversation, clientMessageId, (message) => ({ ...message, state: 'not_sent' })));
 
+/** Id of the mark left by an answer cut before it began. */
+export const cutId = (clientMessageId: string): string => `${clientMessageId}:cut`;
+
 /** The answer stopped before its end: what arrived stays, marked as interrupted, even when nothing had arrived. */
 export function cut(conversation: Conversation): Conversation {
   const last = conversation.messages.at(-1);
   const messages = conversation.messages.map((message): Message => (message.state === 'streaming' ? { ...message, state: 'interrupted' } : message));
-  if (last?.role === 'user') messages.push({ messageId: `${last.messageId}:cut`, role: 'assistant', state: 'interrupted', parts: [] });
+  if (last?.role === 'user') messages.push({ messageId: cutId(last.messageId), role: 'assistant', state: 'interrupted', parts: [] });
   return withoutActivity({ ...conversation, messages, outdated: true });
 }
 
@@ -158,6 +161,12 @@ function put(parts: readonly MessagePart[], index: number, part: MessagePart): M
   return next;
 }
 
+/** What a refusal answers: the last request. */
+const refusing = ({ messages }: Conversation): Pick<Message, 'refuses'> => {
+  const request = messages.findLast((message) => message.role === 'user');
+  return request ? { refuses: request.messageId } : {};
+};
+
 export function received(conversation: Conversation, event: AnswerEvent): Conversation {
   switch (event.type) {
     case 'message.started': {
@@ -178,8 +187,14 @@ export function received(conversation: Conversation, event: AnswerEvent): Conver
       return { ...conversation, activity: event.statusKey };
     case 'tool.finished':
       return { ...conversation, activity: THINKING };
-    case 'part.added':
-      return change(conversation, event.messageId, (message) => ({ ...message, parts: put(message.parts, event.partIndex, event.part) }));
+    case 'part.added': {
+      const { messageId, partIndex, part } = event;
+      if (conversation.messages.some((message) => message.messageId === messageId)) {
+        return change(conversation, messageId, (message) => ({ ...message, parts: put(message.parts, partIndex, part) }));
+      }
+      // Before a refusal, which has no start: the emergency notice comes even when nothing is answered (RN-IA-LIMITES-017).
+      return { ...conversation, messages: [...conversation.messages, { messageId, role: 'assistant', state: 'streaming', parts: put([], partIndex, part), ...refusing(conversation) }] };
+    }
     case 'message.completed':
       return withoutActivity(change(conversation, event.messageId, (message) => ({ ...message, state: event.state })));
     case 'message.failed': {
@@ -188,8 +203,7 @@ export function received(conversation: Conversation, event: AnswerEvent): Conver
         return withoutActivity(change(conversation, messageId, (message) => ({ ...message, state: 'failed', parts: [...message.parts, notice] })));
       }
       // Refused before it began (limit, pause, too many requests): the notice is the whole answer.
-      const request = conversation.messages.findLast((message) => message.role === 'user');
-      const refusal: Message = { messageId, role: 'assistant', state: 'failed', parts: [notice], ...(request ? { refuses: request.messageId } : {}) };
+      const refusal: Message = { messageId, role: 'assistant', state: 'failed', parts: [notice], ...refusing(conversation) };
       return withoutActivity({ ...conversation, messages: [...conversation.messages, refusal] });
     }
     default:

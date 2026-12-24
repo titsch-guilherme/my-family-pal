@@ -35,6 +35,14 @@ describe('conversation', () => {
     expect(asked(refused, 'q1', 'oi').messages.map((message) => message.messageId)).toEqual(['q1']);
   });
 
+  it('keeps the emergency notice that comes before a refusal', () => {
+    const emergency: NoticePart = { type: 'notice', kind: 'safety', messageKey: 'assistant.safety.emergency' };
+    const refused = apply(question, { type: 'part.added', messageId: 'x', partIndex: 0, part: emergency }, { type: 'message.failed', messageId: 'x', notice: RATE });
+    expect(refused.messages[1]).toMatchObject({ state: 'failed', parts: [emergency, RATE], refuses: 'q1' });
+    expect(refused.activity).toBeUndefined();
+    expect(asked(refused, 'q1', 'oi').messages.map((message) => message.messageId)).toEqual(['q1']);
+  });
+
   it('finds the request of an answer', () => {
     const two = asked(apply(question, STARTED), 'q2', 'e amanhã?');
     expect(requestOf(two, two.messages[1]!)?.messageId).toBe('q1');
@@ -100,6 +108,47 @@ describe('talk', () => {
     );
     await talk.ask(REQUEST);
     expect(talk.current().messages).toMatchObject([{ messageId: 'q1', state: 'not_sent' }]);
+  });
+
+  describe('stopped before the service says which answer it is', () => {
+    const slow = () => {
+      let go = () => {};
+      const waiting = new Promise<void>((resolve) => (go = resolve));
+      const stop = vi.fn<AssistantGateway['stop']>(() => Promise.resolve());
+      const talk = createTalk(
+        gatewayWith(
+          async function* () {
+            await waiting;
+            yield STARTED;
+            yield delta(0, 'tarde demais');
+          },
+          { stop },
+        ),
+      );
+      return { talk, stop, go };
+    };
+
+    it('stops it there as soon as it says so, and can then be read again', async () => {
+      const { talk, stop, go } = slow();
+      const asking = talk.ask(REQUEST);
+      await talk.stop();
+      expect(talk.current().messages).toMatchObject([{ messageId: 'q1' }, { state: 'interrupted', parts: [] }]);
+      go();
+      await asking;
+      expect(stop.mock.calls).toEqual([['c1', 'a1']]);
+      expect(talk.current()).toMatchObject({ conversationId: 'c1', outdated: true, messages: [{ messageId: 'q1' }, { state: 'interrupted', parts: [] }] });
+    });
+
+    it('does not bring back a conversation the person left', async () => {
+      const { talk, stop, go } = slow();
+      const asking = talk.ask(REQUEST);
+      await talk.stop();
+      talk.restart();
+      go();
+      await asking;
+      expect(stop).toHaveBeenCalledOnce();
+      expect(talk.current()).toEqual(EMPTY_CONVERSATION);
+    });
   });
 
   it('ignores the rest of an answer after a new conversation', async () => {

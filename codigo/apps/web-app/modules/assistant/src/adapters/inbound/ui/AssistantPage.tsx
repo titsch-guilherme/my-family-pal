@@ -56,7 +56,7 @@ function StateBanner({ online, start }: { readonly online: boolean; readonly sta
 export function AssistantPage() {
   const { draft } = useAssistantDependencies();
   const online = useOnlineStatus();
-  const { data: start, error: startError, refetch } = useAssistantStart();
+  const { data: start, error: startError, isFetching: checking, refetch } = useAssistantStart();
   const { talk, conversation } = useTalk(online);
   const session = useOptionalSession();
   const [text, setText] = useState(draft);
@@ -125,7 +125,8 @@ export function AssistantPage() {
   const suggestions = empty && text === '' && !disabled ? (start?.suggestions ?? []).flatMap((id) => [{ id, label: suggestionText(id) }]).filter((item) => item.label !== undefined) : [];
 
   // The entry of the app knows where to take who has no family, and says so to who was removed from one.
-  if (startError instanceof NotInFamilyError) return <Navigate to={routes.account.start()} replace />;
+  // Not by the answer of a past visit: the person may have joined a family since.
+  if (startError instanceof NotInFamilyError && !checking) return <Navigate to={routes.account.start()} replace />;
 
   return (
     <Screen
