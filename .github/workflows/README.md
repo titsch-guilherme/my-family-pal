@@ -40,6 +40,6 @@ Estrutura **planejada** dos workflows do GitHub Actions. Decisão: [ADR-0036](..
 
 - Runner **Linux** em todos; nenhum runner macOS e nenhum emulador/simulador. Testes com dispositivo, builds iOS e builds de loja são **locais**, com evidência no PR (templates em [`../PULL_REQUEST_TEMPLATE/`](../PULL_REQUEST_TEMPLATE/)).
 - Apps móveis **não** têm workflow de deploy: distribuição pela Play Console e pelo TestFlight a partir da máquina do desenvolvedor.
-- Filtro de caminho por job `changes` (não por `on.paths`); job final `resultado` sempre reporta e é o check obrigatório.
+- Filtro de caminho por job `changes` (não por `on.paths`); job final `resultado` sempre reporta e é o check obrigatório. Ele usa `if: ${{ !cancelled() }}`, não `always()`: com `always()`, a execução cancelada por um push mais novo continua na fila até conseguir um runner para esse job. Suíte nova segue igual.
 - Ações de terceiros fixadas por SHA; `permissions:` mínimas; OIDC sem chaves de acesso (ADR-0009).
 - Prefixo `_` = reutilizável (`workflow_call`); `ci-<componente>` usa o nome do componente igual ao das demais pastas.
