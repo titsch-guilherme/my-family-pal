@@ -9,5 +9,6 @@ status: ativo
 - **Web do "No cardápio":** painel no detalhe do alimento e tela "Usar no cardápio"; o alimento com a medida dele no cartão do cardápio, em "Ajustar refeição" (que consulta o alimento, não uma receita) e em "Comi o planejado". O protótipo `Alimentos` ganhou o painel no estado que faltava (DIV-1185) e o estado do dependente com conta (DIV-1187).
 - **Fechar dos avisos (`RN-ALI-CARDAPIO-015`):** `CMD-DismissMenuWarnings` guarda os avisos fechados por membro e semana, com a versão do cardápio; quando ele muda, os avisos voltam (DEC-1186). No web, dois ou mais avisos viram uma pilha (`BannerStack`, novo no `ui-web`), que abre recolhida. O aviso "Rascunho" fica fora dela.
 - Guilherme confirmou a DEC-1185 em 2026-12-24.
-- Falta: rodar contra dev as jornadas E2E do web (11, "No cardápio", e 12, avisos).
+- Guilherme confirmou os textos em 2026-12-24 (DEC-1187): o aviso de salvo fica e a frase de ajuda perde o artigo.
+- **E2E do web contra dev:** jornadas 02/12 (alimento no cardápio e dependente) e 02/13 (avisos); a 06 abre a pilha dos avisos.
 - Faixas desta thread: DEC-1185 a 1189, DIV-1185 a 1189.

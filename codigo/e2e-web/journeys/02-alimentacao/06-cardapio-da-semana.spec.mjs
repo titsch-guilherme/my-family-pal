@@ -25,6 +25,11 @@ const nav = (page) => page.getByRole('navigation', { name: 'Navegação principa
 const main = (page) => page.getByRole('main');
 const coverage = (page) => page.getByRole('region', { name: 'Cobertura das metas hoje' });
 const notice = (page, title) => main(page).getByRole('status').filter({ hasText: title });
+/** Two or more warnings are shown as one, collapsed every time the screen opens (RN-ALI-CARDAPIO-015). */
+const openWarnings = async (page) => {
+  await main(page).getByRole('button', { name: /^Mais \d+ avisos?$/ }).click();
+  await expect(main(page).getByRole('button', { name: 'Mostrar menos' })).toBeVisible();
+};
 const meal = (page, name) => main(page).getByRole('article').filter({ has: page.getByText(name, { exact: true }) });
 const escape = (text) => text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 
@@ -142,6 +147,7 @@ test('[RF-ALI-CARDAPIO-001][RF-ALI-CARDAPIO-002][RF-ALI-CARDAPIO-003][RF-ALI-CAR
     await page.getByRole('dialog', { name: /^Gerar cardápio/ }).getByRole('button', { name: 'Gerar' }).click();
     await expect(main(page)).toContainText('· rascunho');
     await expect(notice(page, 'Ninguém da família tem meta')).toContainText('O cardápio usa 1 porção para cada um e não há cobertura a calcular.');
+    await openWarnings(page);
     await expect(notice(page, 'Poucas receitas')).toContainText('algumas se repetem mais de duas vezes na semana');
     const week = await recipesOfTheWeek(page);
     expect(week.length - new Set(week).size).toBeGreaterThan(0);
@@ -284,6 +290,7 @@ test('[RF-ALI-CARDAPIO-001][RF-ALI-CARDAPIO-002][RF-ALI-CARDAPIO-003][RF-ALI-CAR
       const week = await recipesOfTheWeek(page);
       return { chicken: week.includes('Frango grelhado'), peanut: week.includes('Pasta de amendoim'), rice: week.includes('Arroz branco') };
     }, { timeout: 60_000 }).toEqual({ chicken: false, peanut: false, rice: true });
+    await openWarnings(page);
     await expect(notice(page, 'Poucas receitas compatíveis com as restrições da família').filter({ hasText: 'Mais limitaram:' })).toContainText(/Mais limitaram: .*amendoim/);
     await adjust(page, 'Lanche da tarde');
     await pick(page, 'Pasta de amendoim');

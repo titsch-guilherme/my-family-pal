@@ -1,6 +1,6 @@
 {
   "modulo": "02-alimentacao",
-  "atualizado": "2026-12-23T23:39:05",
+  "atualizado": "2026-12-24T01:36:32",
   "itens": {
     "MOD:02-alimentacao": {
       "tipo": "MOD",
@@ -3827,6 +3827,20 @@
           "hash": "41d26bc3186e6a83",
           "hash_anterior": "10d638328d76f057",
           "feedback": "correção mecânica (DEC-003: valem os RFs aprovados (ALIMENTO-019 e ALIMENTO-003 C02)); DIV-1185, DIV-1187"
+        },
+        {
+          "rodada": "2026-12-19-r19",
+          "data": "2026-12-24",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-1187: a frase de ajuda do No cardápio perde o artigo antes do nome do alimento",
+          "divergencias": [
+            "DIV-1185"
+          ],
+          "hash": "91b890bb4722a9e5",
+          "hash_anterior": "41d26bc3186e6a83",
+          "feedback": "correção mecânica (DEC-1187: a frase de ajuda do No cardápio perde o artigo antes do nome do alimento); DIV-1185"
         }
       ],
       "decisao": "aprovado",
@@ -3834,7 +3848,7 @@
       "data": "2026-12-19",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "41d26bc3186e6a83",
+      "hash": "91b890bb4722a9e5",
       "rfs_hash": {
         "RF-ALI-ALIMENTO-001": "be8fcdba8fcaab2c",
         "RF-ALI-ALIMENTO-003": "aa2bf3132d41fe94",
