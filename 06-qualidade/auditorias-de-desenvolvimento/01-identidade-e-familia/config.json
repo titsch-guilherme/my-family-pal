@@ -423,6 +423,455 @@
         "C04"
       ],
       "motivo": "Perguntas de módulo desligado somem e idioma/sem conexão não mudam o desenho do estado `faq`; Provado por teste de unidade ou de componente, sem estado próprio no protótipo (DEC-210)."
+    },
+    {
+      "rf": "RF-IDF-SENHA-001",
+      "criterios": [
+        "C04",
+        "C05",
+        "C09",
+        "C10"
+      ],
+      "motivo": "A tabela de casos de teste aprovada do RF não pede captura destes cenários: a prova é o teste na camada declarada."
+    },
+    {
+      "rf": "RF-IDF-SENHA-002",
+      "criterios": [
+        "C03",
+        "C05",
+        "C06"
+      ],
+      "motivo": "A tabela de casos de teste aprovada do RF não pede captura destes cenários: a prova é o teste na camada declarada."
+    },
+    {
+      "rf": "RF-IDF-SENHA-003",
+      "criterios": [
+        "C01",
+        "C02",
+        "C06",
+        "C07",
+        "C08"
+      ],
+      "motivo": "A tabela de casos de teste aprovada do RF não pede captura destes cenários: a prova é o teste na camada declarada."
+    },
+    {
+      "rf": "RF-IDF-SENHA-004",
+      "criterios": [
+        "C02",
+        "C05",
+        "C06"
+      ],
+      "motivo": "A tabela de casos de teste aprovada do RF não pede captura destes cenários: a prova é o teste na camada declarada."
+    },
+    {
+      "rf": "RF-IDF-SENHA-005",
+      "criterios": [
+        "C02",
+        "C03",
+        "C04",
+        "C06"
+      ],
+      "motivo": "A tabela de casos de teste aprovada do RF não pede captura destes cenários: a prova é o teste na camada declarada."
+    },
+    {
+      "rf": "RF-IDF-SENHA-006",
+      "criterios": [
+        "C02",
+        "C03",
+        "C04",
+        "C05"
+      ],
+      "motivo": "A tabela de casos de teste aprovada do RF não pede captura destes cenários: a prova é o teste na camada declarada."
+    },
+    {
+      "rf": "RF-IDF-SENHA-007",
+      "criterios": [
+        "C02"
+      ],
+      "motivo": "A tabela de casos de teste aprovada do RF não pede captura destes cenários: a prova é o teste na camada declarada."
+    },
+    {
+      "rf": "RF-IDF-SENHA-008",
+      "criterios": [
+        "C01",
+        "C02",
+        "C03",
+        "C04"
+      ],
+      "motivo": "A tabela de casos de teste aprovada do RF não pede captura destes cenários: a prova é o teste na camada declarada."
+    },
+    {
+      "rf": "RF-IDF-SENHA-009",
+      "criterios": [
+        "C02",
+        "C03",
+        "C04",
+        "C05"
+      ],
+      "motivo": "A tabela de casos de teste aprovada do RF não pede captura destes cenários: a prova é o teste na camada declarada."
+    },
+    {
+      "rf": "RF-IDF-AUTH-001",
+      "criterios": [
+        "C01",
+        "C02",
+        "C03"
+      ],
+      "motivo": "A tabela de casos de teste aprovada do RF não pede captura destes cenários: a prova é o teste na camada declarada."
+    },
+    {
+      "rf": "RF-IDF-AUTH-003",
+      "criterios": [
+        "C01",
+        "C02"
+      ],
+      "motivo": "A tabela de casos de teste aprovada do RF não pede captura destes cenários: a prova é o teste na camada declarada."
+    },
+    {
+      "rf": "RF-IDF-AUTH-004",
+      "criterios": [
+        "C01"
+      ],
+      "motivo": "A tabela de casos de teste aprovada do RF não pede captura destes cenários: a prova é o teste na camada declarada."
+    },
+    {
+      "rf": "RF-IDF-AUTH-005",
+      "criterios": [
+        "C01",
+        "C02"
+      ],
+      "motivo": "A tabela de casos de teste aprovada do RF não pede captura destes cenários: a prova é o teste na camada declarada."
+    },
+    {
+      "rf": "RF-IDF-AUTH-006",
+      "criterios": [
+        "C01",
+        "C02",
+        "C03"
+      ],
+      "motivo": "A tabela de casos de teste aprovada do RF não pede captura destes cenários: a prova é o teste na camada declarada."
+    },
+    {
+      "rf": "RF-IDF-AUTH-007",
+      "criterios": [
+        "C01",
+        "C02"
+      ],
+      "motivo": "A tabela de casos de teste aprovada do RF não pede captura destes cenários: a prova é o teste na camada declarada."
+    },
+    {
+      "rf": "RF-IDF-AUTH-008",
+      "criterios": [
+        "C02"
+      ],
+      "motivo": "A tabela de casos de teste aprovada do RF não pede captura destes cenários: a prova é o teste na camada declarada."
+    },
+    {
+      "rf": "RF-IDF-AUTH-009",
+      "criterios": [
+        "C02",
+        "C03"
+      ],
+      "motivo": "A tabela de casos de teste aprovada do RF não pede captura destes cenários: a prova é o teste na camada declarada."
+    },
+    {
+      "rf": "RF-IDF-AUTH-010",
+      "criterios": [
+        "C03",
+        "C04"
+      ],
+      "motivo": "A tabela de casos de teste aprovada do RF não pede captura destes cenários: a prova é o teste na camada declarada."
+    },
+    {
+      "rf": "RF-IDF-AUTH-011",
+      "criterios": [
+        "C02",
+        "C03"
+      ],
+      "motivo": "A tabela de casos de teste aprovada do RF não pede captura destes cenários: a prova é o teste na camada declarada."
+    },
+    {
+      "rf": "RF-IDF-MEMBRO-001",
+      "criterios": [
+        "C03",
+        "C04"
+      ],
+      "motivo": "A tabela de casos de teste aprovada do RF não pede captura destes cenários: a prova é o teste na camada declarada."
+    },
+    {
+      "rf": "RF-IDF-MEMBRO-003",
+      "criterios": [
+        "C01",
+        "C02",
+        "C03",
+        "C04"
+      ],
+      "motivo": "A tabela de casos de teste aprovada do RF não pede captura destes cenários: a prova é o teste na camada declarada."
+    },
+    {
+      "rf": "RF-IDF-MEMBRO-004",
+      "criterios": [
+        "C02",
+        "C03"
+      ],
+      "motivo": "A tabela de casos de teste aprovada do RF não pede captura destes cenários: a prova é o teste na camada declarada."
+    },
+    {
+      "rf": "RF-IDF-MEMBRO-005",
+      "criterios": [
+        "C01",
+        "C02",
+        "C03",
+        "C04"
+      ],
+      "motivo": "A tabela de casos de teste aprovada do RF não pede captura destes cenários: a prova é o teste na camada declarada."
+    },
+    {
+      "rf": "RF-IDF-MEMBRO-006",
+      "criterios": [
+        "C01"
+      ],
+      "motivo": "A tabela de casos de teste aprovada do RF não pede captura destes cenários: a prova é o teste na camada declarada."
+    },
+    {
+      "rf": "RF-IDF-MEMBRO-007",
+      "criterios": [
+        "C01",
+        "C03"
+      ],
+      "motivo": "A tabela de casos de teste aprovada do RF não pede captura destes cenários: a prova é o teste na camada declarada."
+    },
+    {
+      "rf": "RF-IDF-MEMBRO-009",
+      "criterios": [
+        "C01",
+        "C02"
+      ],
+      "motivo": "A tabela de casos de teste aprovada do RF não pede captura destes cenários: a prova é o teste na camada declarada."
+    },
+    {
+      "rf": "RF-IDF-MEMBRO-010",
+      "criterios": [
+        "C01",
+        "C02",
+        "C03"
+      ],
+      "motivo": "A tabela de casos de teste aprovada do RF não pede captura destes cenários: a prova é o teste na camada declarada."
+    },
+    {
+      "rf": "RF-IDF-MEMBRO-011",
+      "criterios": [
+        "C01",
+        "C04",
+        "C05",
+        "C06",
+        "C08"
+      ],
+      "motivo": "A tabela de casos de teste aprovada do RF não pede captura destes cenários: a prova é o teste na camada declarada."
+    },
+    {
+      "rf": "RF-IDF-MEMBRO-012",
+      "criterios": [
+        "C01",
+        "C04",
+        "C05",
+        "C06",
+        "C07"
+      ],
+      "motivo": "A tabela de casos de teste aprovada do RF não pede captura destes cenários: a prova é o teste na camada declarada."
+    },
+    {
+      "rf": "RF-IDF-CONVITE-001",
+      "criterios": [
+        "C05",
+        "C06"
+      ],
+      "motivo": "A tabela de casos de teste aprovada do RF não pede captura destes cenários: a prova é o teste na camada declarada."
+    },
+    {
+      "rf": "RF-IDF-CONVITE-002",
+      "criterios": [
+        "C01",
+        "C02",
+        "C03"
+      ],
+      "motivo": "A tabela de casos de teste aprovada do RF não pede captura destes cenários: a prova é o teste na camada declarada."
+    },
+    {
+      "rf": "RF-IDF-CONVITE-003",
+      "criterios": [
+        "C02"
+      ],
+      "motivo": "A tabela de casos de teste aprovada do RF não pede captura destes cenários: a prova é o teste na camada declarada."
+    },
+    {
+      "rf": "RF-IDF-CONVITE-004",
+      "criterios": [
+        "C01",
+        "C03",
+        "C04",
+        "C05",
+        "C06"
+      ],
+      "motivo": "A tabela de casos de teste aprovada do RF não pede captura destes cenários: a prova é o teste na camada declarada."
+    },
+    {
+      "rf": "RF-IDF-CONVITE-005",
+      "criterios": [
+        "C01",
+        "C02",
+        "C03"
+      ],
+      "motivo": "A tabela de casos de teste aprovada do RF não pede captura destes cenários: a prova é o teste na camada declarada."
+    },
+    {
+      "rf": "RF-IDF-CONVITE-006",
+      "criterios": [
+        "C01"
+      ],
+      "motivo": "A tabela de casos de teste aprovada do RF não pede captura destes cenários: a prova é o teste na camada declarada."
+    },
+    {
+      "rf": "RF-IDF-CONVITE-010",
+      "criterios": [
+        "C01",
+        "C02",
+        "C03"
+      ],
+      "motivo": "A tabela de casos de teste aprovada do RF não pede captura destes cenários: a prova é o teste na camada declarada."
+    },
+    {
+      "rf": "RF-IDF-CONVITE-013",
+      "criterios": [
+        "C01",
+        "C02",
+        "C03"
+      ],
+      "motivo": "A tabela de casos de teste aprovada do RF não pede captura destes cenários: a prova é o teste na camada declarada."
+    },
+    {
+      "rf": "RF-IDF-CONVITE-014",
+      "criterios": [
+        "C01",
+        "C02",
+        "C03"
+      ],
+      "motivo": "A tabela de casos de teste aprovada do RF não pede captura destes cenários: a prova é o teste na camada declarada."
+    },
+    {
+      "rf": "RF-IDF-CONVITE-015",
+      "criterios": [
+        "C01",
+        "C02",
+        "C03",
+        "C04"
+      ],
+      "motivo": "A tabela de casos de teste aprovada do RF não pede captura destes cenários: a prova é o teste na camada declarada."
+    },
+    {
+      "rf": "RF-IDF-FAMILIA-001",
+      "criterios": [
+        "C02",
+        "C03"
+      ],
+      "motivo": "A tabela de casos de teste aprovada do RF não pede captura destes cenários: a prova é o teste na camada declarada."
+    },
+    {
+      "rf": "RF-IDF-FAMILIA-002",
+      "criterios": [
+        "C02"
+      ],
+      "motivo": "A tabela de casos de teste aprovada do RF não pede captura destes cenários: a prova é o teste na camada declarada."
+    },
+    {
+      "rf": "RF-IDF-FAMILIA-003",
+      "criterios": [
+        "C02"
+      ],
+      "motivo": "A tabela de casos de teste aprovada do RF não pede captura destes cenários: a prova é o teste na camada declarada."
+    },
+    {
+      "rf": "RF-IDF-FAMILIA-004",
+      "criterios": [
+        "C02"
+      ],
+      "motivo": "A tabela de casos de teste aprovada do RF não pede captura destes cenários: a prova é o teste na camada declarada."
+    },
+    {
+      "rf": "RF-IDF-FAMILIA-005",
+      "criterios": [
+        "C01",
+        "C02"
+      ],
+      "motivo": "A tabela de casos de teste aprovada do RF não pede captura destes cenários: a prova é o teste na camada declarada."
+    },
+    {
+      "rf": "RF-IDF-FAMILIA-006",
+      "criterios": [
+        "C02",
+        "C03",
+        "C04"
+      ],
+      "motivo": "A tabela de casos de teste aprovada do RF não pede captura destes cenários: a prova é o teste na camada declarada."
+    },
+    {
+      "rf": "RF-IDF-FAMILIA-007",
+      "criterios": [
+        "C01"
+      ],
+      "motivo": "A tabela de casos de teste aprovada do RF não pede captura destes cenários: a prova é o teste na camada declarada."
+    },
+    {
+      "rf": "RF-IDF-FAMILIA-008",
+      "criterios": [
+        "C01",
+        "C02",
+        "C03",
+        "C04"
+      ],
+      "motivo": "A tabela de casos de teste aprovada do RF não pede captura destes cenários: a prova é o teste na camada declarada."
+    },
+    {
+      "rf": "RF-IDF-TESTE-001",
+      "criterios": [
+        "C01",
+        "C02",
+        "C03",
+        "C04",
+        "C05",
+        "C06"
+      ],
+      "motivo": "A tabela de casos de teste aprovada do RF não pede captura destes cenários: a prova é o teste na camada declarada."
+    },
+    {
+      "rf": "RF-IDF-TESTE-002",
+      "criterios": [
+        "C01",
+        "C02",
+        "C03"
+      ],
+      "motivo": "A tabela de casos de teste aprovada do RF não pede captura destes cenários: a prova é o teste na camada declarada."
+    },
+    {
+      "rf": "RF-IDF-TESTE-003",
+      "criterios": [
+        "C01",
+        "C02",
+        "C03",
+        "C04",
+        "C05"
+      ],
+      "motivo": "A tabela de casos de teste aprovada do RF não pede captura destes cenários: a prova é o teste na camada declarada."
+    },
+    {
+      "rf": "RF-IDF-TESTE-004",
+      "criterios": [
+        "C01",
+        "C02",
+        "C03",
+        "C04"
+      ],
+      "motivo": "A tabela de casos de teste aprovada do RF não pede captura destes cenários: a prova é o teste na camada declarada."
     }
   ]
 }
