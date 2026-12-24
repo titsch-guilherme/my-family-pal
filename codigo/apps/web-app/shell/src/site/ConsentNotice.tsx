@@ -11,9 +11,11 @@ export interface ConsentNoticeProps {
   readonly store: ConsentStore;
   readonly locale: ConsentLocale;
   readonly now?: () => Date;
+  /** The person has just chosen. */
+  readonly onDecided?: () => void;
 }
 
-export function ConsentNotice({ store, locale, now = () => new Date() }: ConsentNoticeProps) {
+export function ConsentNotice({ store, locale, now = () => new Date(), onDecided }: ConsentNoticeProps) {
   const [choice, setChoice] = useState(() => store.read());
   const [panel, setPanel] = useState(false);
   const [analyticsOn, setAnalyticsOn] = useState(false);
@@ -27,6 +29,7 @@ export function ConsentNotice({ store, locale, now = () => new Date() }: Consent
     const next = decide(status, now());
     store.write(next);
     setChoice(next);
+    onDecided?.();
   };
   if (choice) return null;
   if (panel) {

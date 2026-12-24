@@ -16,6 +16,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
@@ -33,6 +34,7 @@ import com.myfamilypal.core.designsystem.components.MfpListItem
 import com.myfamilypal.core.designsystem.components.MfpTone
 import com.myfamilypal.feature.foods.R
 import com.myfamilypal.feature.foods.domain.FoodRules
+import com.myfamilypal.feature.foods.domain.MenuMealGroup
 
 // Medidas (RF-ALI-ALIMENTO-010 C03) and Alérgenos e dietas (RF-ALI-RESTRICAO-006) of a family food; prototype
 // Alimentos, states `medidas` and `alergenos`.
@@ -44,9 +46,10 @@ private fun FamilyFoodFrame(
     foodId: String,
     snackbar: SnackbarHostState,
     dock: @Composable (busy: Boolean) -> Unit,
+    baseAllowed: Boolean = false,
     content: @Composable (FamilyFoodViewModel.Content, ActionError?) -> Unit,
 ) {
-    LaunchedEffect(foodId) { viewModel.load(foodId) }
+    LaunchedEffect(foodId) { viewModel.load(foodId, baseAllowed) }
     val state by viewModel.state.collectAsStateWithLifecycle()
     val busy by viewModel.busy.collectAsStateWithLifecycle()
     val error by viewModel.error.collectAsStateWithLifecycle()
@@ -184,6 +187,36 @@ fun FoodAllergensRoute(foodId: String, viewModel: FamilyFoodViewModel = hiltView
                     description = if (conflict.isNotEmpty()) stringResource(R.string.foods_diet_no, FoodsFormat.joinNames(conflict.map { FoodsFormat.lower(FoodsFormat.allergenName(it)) })) else null,
                     enabled = conflict.isEmpty(),
                 )
+            }
+        }
+    }
+}
+
+/**
+ * "Usar no cardápio" (RF-ALI-ALIMENTO-019; prototype Alimentos, state `refeicoes`): the meals where the generated menu
+ * may suggest the food in its default measure. A base item is marked without being copied to the family.
+ */
+@Composable
+fun FoodMenuMealsRoute(foodId: String, viewModel: FamilyFoodViewModel = hiltViewModel()) {
+    val snackbar = remember { SnackbarHostState() }
+    val state by viewModel.state.collectAsStateWithLifecycle()
+    val food = (state as? Load.Ready)?.value?.food
+    var groups by remember(food?.foodId) { mutableStateOf(food?.menuGroups ?: emptySet()) }
+    val res = LocalContext.current.resources
+    FamilyFoodFrame(
+        title = stringResource(R.string.foods_menu_meals_title),
+        viewModel = viewModel,
+        foodId = foodId,
+        snackbar = snackbar,
+        dock = { busy -> MfpButton(stringResource(R.string.common_save), { viewModel.setMenuMeals(groups) }, large = true, busy = busy) },
+        baseAllowed = true,
+    ) { c, error ->
+        Note(stringResource(R.string.foods_menu_meals_hint, c.food.name))
+        if (error != null) MfpBanner(commandErrorText(error), tone = MfpTone.Danger)
+        GroupHeading(stringResource(R.string.foods_menu_meals))
+        Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+            MenuMealGroup.entries.forEach { g ->
+                MfpCheckbox(FoodsFormat.menuGroupName(res, g), g in groups, { on -> groups = if (on) groups + g else groups - g })
             }
         }
     }
