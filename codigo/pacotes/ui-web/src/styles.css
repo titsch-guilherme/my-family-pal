@@ -24,6 +24,10 @@ body,
 @media (min-width: 600px) {
   .mfp-shell:has(> .mfp-nav-rail--expanded) { grid-template-columns: var(--mfp-size-nav-drawer) minmax(0, 1fr); }
 }
+/* SessionBar: the reference sheet widens it by the prototype container; in the app the window is the frame. Without an
+   ActionDock it closes the content area, below the screen. */
+.mfp-shell > .mfp-screen > .mfp-pane { flex: 1; }
+@media (min-width: 600px) { .mfp-session-bar { width: min(100% - 2 * var(--mfp-space-4), 640px); margin-inline: auto; } }
 .mfp-pane { display: flex; flex-direction: column; height: 100%; min-height: 0; min-width: 0; }
 .mfp-pane > .mfp-top-bar, .mfp-pane > .mfp-action-dock { flex: none; }
 /* Tabs scroll sideways (overflow-x), so in the scrolling column of the body they would shrink to the border line: keep
@@ -299,6 +303,8 @@ body,
 .mfp-confirm-card__changes { margin: 0; padding-inline-start: 20px; display: flex; flex-direction: column; gap: 4px; font: 400 14px/1.45 var(--mfp-font-sans); }
 .mfp-confirm-card__consequence { margin: 0; font: 500 14px/1.45 var(--mfp-font-sans); color: var(--mfp-danger-fg); }
 .mfp-composer__limit { margin: 0; padding-inline: var(--mfp-space-2); font: 500 12px/1.3 var(--mfp-font-sans); color: var(--mfp-danger-fg); font-variant-numeric: tabular-nums; }
+/* The bar already draws the focus ring of the field. */
+.mfp-composer__bar .mfp-composer__input:focus-visible { outline: none; }
 .mfp-composer__input:placeholder-shown { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 /* "Ordem da navegação salva" keeps the height of NavegacaoPrincipal (`nav-snack`) on whatever screen the person goes back to, so it wins over the screen's own height. */
 .mfp-snackbar-host[data-message='navigation-order'] { bottom: 156px !important; }

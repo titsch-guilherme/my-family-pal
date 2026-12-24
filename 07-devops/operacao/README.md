@@ -50,7 +50,7 @@ Um "app de infra" separado não é criado agora (motivos no mesmo documento, §4
 | Alarme de orçamento/anomalia de custo | Gasto inesperado (consultar o dashboard de custos, 1.1; LLM acima do teto por família aciona a degradação de RNF-CUSTOS-006) |
 | Incluir/remover testador do `dev` | Mudança na allowlist de e-mails (parâmetro SSM `/mfp/dev/auth/allowed-emails`; PQ-073) |
 | Reprocessar mensagens de DLQ | Falha de consumidor de eventos |
-| Reenviar eventos do arquivo do barramento a um assinante novo (`pnpm --filter @mfp/infra replay-to-subscriber`, DEC-190) | Serviço que passou a ouvir eventos de outro depois que eles aconteceram (ex.: `servico-saude` sem a família, `not-a-family-member`); passo a passo em 3.4 |
+| Reenviar eventos do arquivo do barramento a um assinante novo (`pnpm --filter @mfp/infra replay-to-subscriber`, DEC-190) | Serviço que passou a ouvir eventos de outro depois que eles aconteceram (ex.: `servico-saude` sem a família, `not-a-family-member`); passo a passo em 3.5 |
 | Recriar o pipe do outbox (`mfp-<env>-<serviço>-outbox`): os pipes começam em `LATEST`, então um registro gravado no Stream entre a remoção do pipe antigo e a criação do novo nunca chega ao barramento, e por isso também não está no arquivo dele (TRV-007). Antes de uma mudança que substitui o pipe, anote a hora; depois, ache na tabela `-write` os itens `Event` do outbox gravados nessa janela e publique cada CloudEvent no barramento do ambiente (mesmo `source` e `detail-type` que o pipe usa). Os consumidores são idempotentes por estado. `TRIM_HORIZON` não foi adotado porque um pipe novo reenviaria 24 h de eventos | Mudança que substitui o pipe, ou pipe recriado após falha |
 | Renovação/erro de certificado ou DNS | Falha na borda |
 
@@ -81,14 +81,26 @@ Em dev, passou em 2026-12-24 (`DEC-1015`). Repetir antes de prod e na troca para
 
 ### 3.3 Ligar o modelo do assistente numa conta
 
-Uma vez por conta e por modelo, antes de tirar o assistente da lista de módulos escondidos. Quem faz aceita os termos de uso do modelo em nome da conta, então é ato do responsável, com um perfil que possa assinar no AWS Marketplace (`mfp-dev` em dev). A função do assistente não tem essa permissão.
+Uma vez por conta e por modelo, antes de tirar o assistente da lista de módulos escondidos (em dev ele saiu antes, `DEC-1651`). Quem faz aceita os termos de uso do modelo em nome da conta, então é ato do responsável, com um perfil que possa assinar no AWS Marketplace (`mfp-dev` em dev). A função do assistente não tem essa permissão.
 
 1. Conferir que a exceção do modelo na `region-allowlist` está aplicada (DEC-1004, app `org` pelo `deploy-platform.yml`).
 2. Conferir o acesso, com o id de `assistant.model` em `envs/<ambiente>.ts` sem o `us.`: `aws bedrock get-foundation-model-availability --model-id anthropic.claude-haiku-5-5 --region us-east-1 --profile mfp-dev`.
 3. Se `agreementAvailability.status` não for `AVAILABLE`, fazer a primeira chamada, que inicia a assinatura: `aws bedrock-runtime converse --model-id us.anthropic.claude-haiku-5-5 --messages '[{"role":"user","content":[{"text":"oi"}]}]' --region us-east-1 --profile mfp-dev`. A assinatura pode levar até 15 minutos; enquanto isso, a resposta é `AccessDeniedException`.
 4. **Passa** quando o passo 3 devolver um texto. Depois, mandar uma mensagem ao assistente em dev e ver o painel `mfp-dev-assistente` no CloudWatch.
 
-### 3.4 Primeiro deploy do serviço de tarefas e calendário numa conta
+### 3.4 Ligar, trocar o token ou desligar os runners próprios
+
+O que são e por que existem: [`ci-cd` §5.2](../ci-cd/README.md#52-runners-próprios-na-conta-de-dev-dec-1652).
+
+1. **Token:** o responsável cria no GitHub um *fine-grained token* só do repositório `my-family-pal`, com **Administration: Read and write** (registra a máquina) e **Actions: Read** (lê a fila), e o guarda no segredo `mfp/dev/ci-runners/github-token` do Secrets Manager, na conta `mfp-dev`. O token não passa por chat, PR nem log. Ele vence: a troca é um valor novo no mesmo segredo, sem deploy.
+2. **PRs de fork:** em Settings → Actions → General, pedir aprovação para todo colaborador externo (`all_external_contributors`).
+3. **Ligar:** `gh variable set MFP_ANDROID_RUNNER --body mfp-ci`. Vale para os jobs que ainda não começaram a esperar um runner.
+4. **Passa** quando um `verify` do `ci-app-android` mostrar um runner `mfp-dev-ci-runner-*` e a máquina sumir do EC2 depois dele.
+5. **Desligar:** `gh variable delete MFP_ANDROID_RUNNER`. Um job que já esperava o rótulo `mfp-ci` precisa ser cancelado e rodado de novo.
+
+Job parado com a variável ligada: ver o log `/aws/lambda/mfp-dev-ci-runner-launcher`. `401` é token vencido. O que acontece dentro da máquina aparece na saída do console da instância, no EC2.
+
+### 3.5 Primeiro deploy do serviço de tarefas e calendário numa conta
 
 O `servico-tarefas-e-calendario` autoriza pela própria cópia da família, alimentada só pelos eventos `mfp.family.*` que ouvir depois do primeiro deploy. Quem já tinha família recebe 403 `not-a-family-member` até o reenvio.
 

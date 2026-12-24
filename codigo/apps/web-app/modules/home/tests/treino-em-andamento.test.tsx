@@ -73,9 +73,8 @@ it('starts from the first wait again when the Home opens after a stay without a 
       },
     },
   });
-  // Long enough for the waits to run out: from here on, this opening reads every 30 s.
+  // Long enough for the waits to run out: the Home gives way to "Criar sua família" (DIV-377).
   await wait(6_500);
-  fireEvent.click(document.querySelector('a.ini-avatar-link')!);
   created = true;
   fireEvent.click(await screen.findByText('voltar ao Início'));
   await waitFor(() => expect(published).toEqual([false]), { timeout: 3_000 });

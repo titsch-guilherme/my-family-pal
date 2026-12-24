@@ -32,7 +32,7 @@ flowchart LR
 | Gatilho | Workflow | O que roda |
 |---|---|---|
 | Pull request para `main` | `ci-<componente>.yml` | Job `changes` decide o que mudou; jobs de verificação do componente; job `resultado` (check obrigatório) |
-| Push em `main` (merge) | `ci-<componente>.yml` + `deploy-dev.yml` | Mesmas verificações; build único; deploy em `dev`; portão G2 |
+| Push em `main` (merge) | `deploy-dev.yml` + os `ci-<componente>.yml` que ele não chama | Mesmas verificações; build único; deploy em `dev`; portão G2. `ci-servicos`, `ci-api-agente`, `ci-mcp-backoffice`, `ci-web-app`, `ci-web-admin-app` e `ci-landing-page` rodam só dentro do `deploy-dev`, para não ocupar a fila de runners duas vezes no mesmo SHA (`DEC-1650`); por isso o filtro de caminhos do `deploy-dev` cobre os delas e os arquivos de fora que o código, o build e os testes delas leem (catálogos de `_artefatos`, carga de alimentos, logotipo, CSS dos componentes) |
 | Manual, com o SHA aprovado em `dev` | `deploy-prod.yml` | Aprovação no Environment `prod`; deploy dos mesmos artefatos |
 | Agendado (`schedule` nos workflows existentes) | `ci-infra.yml`, `ci-api-agente.yml` | Drift e `cdk diff` de `prod` (semanal); avaliação do assistente em `dev` (semanal) |
 | Release mobile | — (local) | Build de loja assinado e envio à faixa interna/TestFlight a partir da máquina do desenvolvedor (seção 3.4) |
@@ -152,6 +152,20 @@ Detalhes em [`infra-como-codigo`](../infra-como-codigo/README.md). Região únic
 | Environment `platform` | Revisor obrigatório: responsável; só `main` | `mfp-ci-deploy` da `mfp-security` e da `mfp-shared` |
 
 As roles são do baseline (StackSet `mfp-baseline`; na conta de gerenciamento, pilha `mfp-org-management`): `mfp-ci-plan` aceita PRs e `main`, com `ReadOnlyAccess` menos leituras de dados (DynamoDB, logs, Cognito, segredos, configuração de funções, parâmetros SSM fora da versão do bootstrap do CDK, que o `cdk diff` lê, traces do X-Ray, dados do RUM, objetos S3 fora dos assets do CDK) e sem assumir a role de lookup do CDK, que não tem essas negações (TRV-019 do code review cr01); `mfp-ci-deploy` aceita só o Environment da conta e só assume as roles do bootstrap do CDK.
+
+### 5.2 Runners próprios na conta de dev (`DEC-1652`)
+
+O GitHub roda no máximo 20 jobs ao mesmo tempo no repositório. Em 2026-12-24 havia 18 rodando e 311 na fila, e o `verify` do Android, com 9 min em média, é o mais longo: cinco deles ocupavam um quarto das vagas. A pilha `mfp-dev-ci-runners` tira esse job da fila do GitHub.
+
+| Item | Como é |
+|---|---|
+| Quando liga | Uma função olha a fila a cada minuto e liga uma máquina por job à espera, até **2 ao mesmo tempo**. Fila vazia, nenhuma máquina |
+| Máquina | EC2 spot de 8 vCPUs (sob demanda se faltar spot), Ubuntu 24.04. Roda **um** job e é apagada: nenhum job vê o que outro deixou |
+| O que roda nela | Só o `verify` do `ci-app-android.yml`, que não usa segredo |
+| Ligar e desligar | Variável do repositório `MFP_ANDROID_RUNNER` com o valor `mfp-ci`. Sem a variável, o job volta aos runners do GitHub. Runbook em [`operacao` §3.4](../operacao/README.md#34-ligar-trocar-o-token-ou-desligar-os-runners-próprios) |
+| Custo | US$ 0,16 a 0,27 por hora de máquina no spot de 2026-12-24, US$ 0,03 a 0,06 por job de 12 min (com o boot). As duas máquinas ocupadas sem parar custam US$ 8 a 13 por dia, acima do orçamento de `dev` (US$ 20 por mês), e nada no código limita o gasto: ligar nos picos de fila e acompanhar o custo |
+
+**O repositório é público, e um job roda o código do PR.** Por isso: PR de fork vai sempre para os runners do GitHub, e a máquina recusa, antes do primeiro passo, um job de fork que peça o rótulo dela; a rede é separada e não aceita conexão de fora; a máquina não tem role da AWS; o usuário do job não tem `sudo` nem lê os metadados da instância. Workflow com segredo ou com OIDC não vai para esses runners sem uma decisão nova.
 
 ## 6. Checagens locais do fluxo de trabalho
 
