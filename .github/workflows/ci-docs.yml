@@ -43,6 +43,11 @@ jobs:
       - name: Text catalog (generated files match the catalog)
         if: always()
         run: python3 -I 01-requisitos-funcionais/_artefatos/_ferramentas/catalogo_de_textos.py verificar
+      - name: Module tour and its scenes (generated files match the artifacts, ADR-0091)
+        if: always()
+        run: |
+          python3 -I 01-requisitos-funcionais/_artefatos/_ferramentas/apresentacoes.py verificar
+          python3 -I 05-design/_ferramentas/gerar_cenas.py verificar
       - name: Implementation specs
         if: always()
         run: |

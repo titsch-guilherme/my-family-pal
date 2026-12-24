@@ -36,6 +36,10 @@ GENERATED = [
     ("06-qualidade/auditorias-de-desenvolvimento/*/*.html", "python3 -I 06-qualidade/auditorias-de-desenvolvimento/_ferramentas/auditoria_dev.py auditar <modulo>"),
     ("06-qualidade/auditorias-de-desenvolvimento/*/historico.json", "python3 -I 07-devops/ci-cd/_ferramentas/resolver_gerados.py (merges it record by record)"),
     ("*texts.generated.*", "python3 -I 01-requisitos-funcionais/_artefatos/_ferramentas/catalogo_de_textos.py gerar && ... verificar"),
+    ("codigo/apps/app-*/PackagedTour.*", "python3 -I 01-requisitos-funcionais/_artefatos/_ferramentas/apresentacoes.py gerar"),
+    ("codigo/apps/app-*/TourTexts.*", "python3 -I 01-requisitos-funcionais/_artefatos/_ferramentas/apresentacoes.py gerar"),
+    ("codigo/apps/app-*/MfpModuleScenes.kt", "python3 -I 05-design/_ferramentas/gerar_cenas.py gerar"),
+    ("codigo/apps/app-*/ModuleScenes.swift", "python3 -I 05-design/_ferramentas/gerar_cenas.py gerar"),
     ("codigo/apps/app-android/*/res/values*/strings*.xml", "python3 -I 01-requisitos-funcionais/_artefatos/_ferramentas/catalogo_de_textos.py gerar"),
     ("codigo/apps/app-ios/*/Localizable.xcstrings", "python3 -I 01-requisitos-funcionais/_artefatos/_ferramentas/catalogo_de_textos.py gerar"),
 ]

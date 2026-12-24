@@ -366,7 +366,8 @@ fun MfpDividedList(modifier: Modifier = Modifier, items: List<@Composable () -> 
 /**
  * Progresso. Sem `value`: indeterminado (duração desconhecida), com o rótulo para o leitor de tela. Com `value` (0..1+):
  * determinado de 8 dp (12 dp com `large`), cantos arredondados e o texto obrigatório (`label`) abaixo. Acima de 100 % a
- * barra fica cheia e o texto diz o excedente. `module` pinta o preenchimento com a cor do módulo.
+ * barra fica cheia e o texto diz o excedente. `module` pinta o preenchimento com a cor do módulo. `caption` é o texto
+ * visível quando ele não é o nome da barra ("3 de 6"), e `valueText`, o que o leitor de tela diz no lugar da porcentagem.
  */
 @Composable
 fun MfpProgressBar(
@@ -376,6 +377,8 @@ fun MfpProgressBar(
     large: Boolean = false,
     module: MfpModule? = null,
     showLabel: Boolean = value != null,
+    caption: String? = null,
+    valueText: String? = null,
 ) {
     val c = MfpTheme.colors
     val fill = when (module) {
@@ -398,6 +401,7 @@ fun MfpProgressBar(
                 modifier = Modifier.fillMaxWidth().height(height).clip(CircleShape).semantics {
                     contentDescription = label
                     progressBarRangeInfo = ProgressBarRangeInfo(value.coerceIn(0f, 1f), 0f..1f)
+                    if (valueText != null) stateDescription = valueText
                 },
                 color = fill,
                 trackColor = c.progressTrack,
@@ -406,7 +410,11 @@ fun MfpProgressBar(
                 drawStopIndicator = {},
             )
         }
-        if (showLabel) Text(label, style = MaterialTheme.typography.bodySmall, color = c.textSecondary, modifier = Modifier.clearAndSetSemantics {})
+        if (showLabel) {
+            // `.mfp-progress-label`: 13/1.4.
+            val style = if (caption == null) MaterialTheme.typography.bodySmall else MaterialTheme.typography.bodySmall.copy(fontSize = 13.sp, lineHeight = 18.2.sp)
+            Text(caption ?: label, style = style, color = c.textSecondary, modifier = Modifier.clearAndSetSemantics {})
+        }
     }
 }
 

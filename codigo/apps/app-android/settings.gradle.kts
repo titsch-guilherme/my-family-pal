@@ -57,6 +57,7 @@ include(
     ":feature:workouts",
     ":feature:goals",
     ":feature:assistant",
+    ":feature:onboarding",
 )
 
 // Código simulado (ADR-0051): adaptadores em memória, sementes e personas dos testes. Só a variante `mock` do :app

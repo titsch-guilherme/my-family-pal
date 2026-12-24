@@ -1,8 +1,11 @@
 package com.myfamilypal.feature.home
 
+import com.myfamilypal.feature.home.adapters.inbound.HomeUiState
+import com.myfamilypal.feature.home.adapters.inbound.Load
 import com.myfamilypal.feature.home.domain.FailedInvite
 import com.myfamilypal.feature.home.domain.FirstStep
 import com.myfamilypal.feature.home.domain.GreetingPeriod
+import com.myfamilypal.feature.home.domain.HomeContext
 import com.myfamilypal.feature.home.domain.MealSlot
 import com.myfamilypal.feature.home.domain.MenuMeal
 import com.myfamilypal.feature.home.domain.Notice
@@ -30,6 +33,14 @@ class HomeRulesTest {
     private val week = LocalDate.of(2026, 12, 7)
     private fun menu(draft: Boolean = false, vararg meals: Pair<LocalDate, MealSlot>) =
         WeekMenu("M-1", week, draft, meals.map { (d, s) -> MenuMeal(d, s, "R-${s.wire}", "Receita ${s.wire} ${d.dayOfMonth}") })
+
+    @Test fun `RF-ONB-MODULOS-001 the Home answers when the family is known or the reading failed`() {
+        val state = HomeUiState(at(8))
+        assertEquals(false, state.answered)
+        assertEquals(false, state.copy(context = Load.Ready(HomeContext("Guilherme", familyId = null, memberId = null, isAdmin = false))).answered)
+        assertEquals(true, state.copy(context = Load.Ready(HomeContext("Guilherme", "FAM-1", "MBR-1", isAdmin = true))).answered)
+        assertEquals(true, state.copy(context = Load.Failed).answered)
+    }
 
     @Test fun `RF-INI-RESUMO-001 C01 saudação por período e primeiro nome`() {
         assertEquals(GreetingPeriod.Morning, greetingPeriod(at(5)))

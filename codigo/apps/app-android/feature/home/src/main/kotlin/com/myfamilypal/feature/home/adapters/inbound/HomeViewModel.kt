@@ -76,7 +76,10 @@ data class HomeUiState(
      * announced instead of "Atualizado" (APP-P-10, DEC-415; CMP-003 of cr01).
      */
     val refreshFailed: Boolean = false,
-)
+) {
+    /** The family is known, or it is known that the reading failed; without a family the Home is only passing by. */
+    val answered: Boolean get() = context is Load.Failed || context.value()?.familyId != null
+}
 
 /**
  * Home (07-inicio): reads each card from its owning module (RN-INI-RESUMO-009) and keeps each card's failure in its own

@@ -107,6 +107,7 @@ class MainFlowMockedTest {
     private fun openFamily() {
         tap("Continuar com Google")
         gone("Continuar com Google")
+        tap("Pular")
         tap("Família")
         see(ADD_MEMBER)
         see("Marina")

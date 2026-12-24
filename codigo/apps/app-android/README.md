@@ -13,7 +13,7 @@ Código do app Android (Kotlin 2.5.0, Jetpack Compose, Hilt, Navigation 3, Ktor)
 ```
 app/                composition root (Application, MainActivity, shell adaptativo, flavors dev/prod)
 core/<x>/           módulos técnicos: designsystem networking navigation auth contracts storage telemetry config common testing
-feature/<x>/        módulos de domínio: account family home foods recipes menu workouts goals assistant
+feature/<x>/        módulos de domínio: account family home foods recipes menu workouts goals assistant onboarding
 build-logic/        convention plugins (mfp.android.application|library|feature|compose|hilt, mfp.jvm.library, mfp.architecture)
 gradle/libs.versions.toml   version catalog (versões fixas)
 ```
