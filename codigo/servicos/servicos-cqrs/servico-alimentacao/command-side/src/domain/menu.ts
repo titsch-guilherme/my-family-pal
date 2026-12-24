@@ -5,8 +5,8 @@
 
 import { DomainError } from '@mfp/service-kit/errors';
 import { addDays, isDate } from './dates.ts';
-import { MEALS, foodSnapshot, restrictionWarnings, type DishIngredient, type Meal, type PlannedFood, type RecipeSnapshot } from './diary.ts';
-import type { FoodValues } from './food.ts';
+import { MEALS, computeFromBasis, foodSnapshot, restrictionWarnings, type DishIngredient, type Meal, type PlannedFood, type RecipeSnapshot } from './diary.ts';
+import type { FamilyFood, FoodValues } from './food.ts';
 import type { Targets } from './member-data.ts';
 import type { Ingredient, Recipe } from './recipe.ts';
 import { buyingMeasure } from './shopping.ts';
@@ -137,6 +137,8 @@ export const effectiveKcal = (t: Targets | null): number | null => {
 export type Dish = Pick<Recipe, 'recipeId' | 'name' | 'servings' | 'meals' | 'prepMinutes' | 'perServing' | 'nutrientsPerServing' | 'allergens' | 'notForDiets'> & {
   readonly ingredients: ReadonlyArray<Ingredient | { readonly foodId: string }>;
   readonly food?: PlannedFood;
+  /** What one serving takes of each food to buy, when the dish has composite foods (`withOpenComposites`). */
+  readonly toBuy?: ReadonlyArray<DishIngredient>;
 };
 
 /** Warnings a member dismissed on one version of a menu: they come back when it changes (RN-ALI-CARDAPIO-015). */
@@ -184,6 +186,29 @@ export const ingredientsPerServing = (r: Pick<Dish, 'servings' | 'ingredients'>)
     return [{ foodId: i.foodId, name: i.name, unit: i.baseUnit, amount: i.baseAmount / r.servings, measure }];
   });
 
+/** A composite food gives its own ingredients, in proportion, down to the foods that are not made of others. */
+const openComposites = (ingredients: ReadonlyArray<DishIngredient>, foods: ReadonlyMap<string, FamilyFood>): DishIngredient[] =>
+  ingredients.flatMap((ingredient) => {
+    const food = foods.get(ingredient.foodId);
+    if (!food?.composition) return [ingredient];
+    const { servingMeasureId, ingredients: inside } = food.composition;
+    const share = ingredient.amount / food.measures.find((m) => m.measureId === servingMeasureId)!.baseAmount;
+    return openComposites(
+      ingredientsPerServing({ servings: 1, ingredients: inside }).map((i) => ({ ...i, amount: i.amount * share })),
+      foods,
+    );
+  });
+
+/** The dish with the foods to buy of its composite foods (RN-ALI-COMPRAS-004, DEC-1221 g). `foods` are the family's. */
+export function withOpenComposites(dish: Dish, foods: ReadonlyMap<string, FamilyFood>): Dish {
+  if (!dish.ingredients.some((i) => foods.get(i.foodId)?.composition)) return dish;
+  const { food } = dish;
+  const own: DishIngredient[] = food
+    ? [{ foodId: dish.recipeId, name: dish.name, unit: food.basis.unit, amount: computeFromBasis(food.basis, food.measureId, food.quantity).baseAmount as number, measure: null }]
+    : ingredientsPerServing(dish);
+  return { ...dish, toBuy: openComposites(own, foods) };
+}
+
 export const snapshotOf = (r: Dish): RecipeSnapshot => ({
   recipeId: r.recipeId,
   name: r.name,
@@ -191,7 +216,8 @@ export const snapshotOf = (r: Dish): RecipeSnapshot => ({
   nutrientsPerServing: r.nutrientsPerServing,
   allergens: r.allergens,
   notForDiets: r.notForDiets,
-  ...(r.food ? { food: r.food } : { ingredientsPerServing: ingredientsPerServing(r) }),
+  ...(r.food ? { food: r.food } : {}),
+  ...(r.food && !r.toBuy ? {} : { ingredientsPerServing: r.toBuy ?? ingredientsPerServing(r) }),
 });
 
 /**
@@ -295,11 +321,14 @@ export const WEEKDAYS: ReadonlyArray<Weekday> = ['monday', 'tuesday', 'wednesday
  */
 export const constraintWarning = (index: number, reason: string) => `constraint:${index}:${reason}`;
 
+/** Foods of a dish, with what its composite foods are made of. */
+export const foodIdsOf = (dish: Dish): string[] => [...dish.ingredients, ...(dish.toBuy ?? [])].map((i) => i.foodId);
+
 /** Indexes of the requests of this day that the recipe breaks (exclusions and preparation time). */
 const breaks = (recipe: Dish, weekday: Weekday, constraints: ReadonlyArray<MenuConstraint>, categoryOf: (foodId: string) => string | null): number[] =>
   constraints.flatMap((c, i) => {
-    if (c.type === 'exclude_food') return recipe.ingredients.some((g) => g.foodId === c.foodId) ? [i] : [];
-    if (c.type === 'exclude_category') return recipe.ingredients.some((g) => categoryOf(g.foodId) === c.categoryId) ? [i] : [];
+    if (c.type === 'exclude_food') return foodIdsOf(recipe).includes(c.foodId) ? [i] : [];
+    if (c.type === 'exclude_category') return foodIdsOf(recipe).some((id) => categoryOf(id) === c.categoryId) ? [i] : [];
     // A recipe without a preparation time is not refused: nothing says it is over the limit.
     if (c.type === 'max_prep_minutes' && (!c.weekdays || c.weekdays.includes(weekday)))
       return recipe.prepMinutes !== null && recipe.prepMinutes > c.minutes ? [i] : [];

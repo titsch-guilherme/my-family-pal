@@ -1323,6 +1323,9 @@
        "texto": "Cadastrar alimento",
        "exato": true
       }
+     },
+     {
+      "topo": true
      }
     ],
     "tamanhos": [
@@ -1333,6 +1336,135 @@
     ]
    },
    "como_chegar": "Alimentos, estado `criarPorcao` do protótipo: Cadastrar com a porção do rótulo"
+  },
+  {
+   "id": "alimentos-criar-composto",
+   "tela": "Alimentos",
+   "estado": "criarComposto",
+   "rfs": [
+    "RF-ALI-ALIMENTO-018"
+   ],
+   "criterios": [
+    "C01",
+    "C03"
+   ],
+   "descricao": "Cadastrar alimento composto pelos ingredientes",
+   "plataformas": [
+    "web",
+    "and",
+    "ios"
+   ],
+   "web": {
+    "rota": "foods/new",
+    "passos": [
+     {
+      "preencher": {
+       "campo": "Nome",
+       "valor": "Café com leite"
+      }
+     },
+     {
+      "clicar": "Pelos ingredientes"
+     },
+     {
+      "clicar": "Adicionar ingrediente"
+     },
+     {
+      "preencher": {
+       "campo": "Buscar alimento",
+       "valor": "Café coado"
+      }
+     },
+     {
+      "clicar": "Café coado"
+     },
+     {
+      "preencher": {
+       "campo": "Quanto?",
+       "valor": "150"
+      }
+     },
+     {
+      "clicar": {
+       "texto": "Adicionar",
+       "exato": true
+      }
+     },
+     {
+      "clicar": "Adicionar ingrediente"
+     },
+     {
+      "preencher": {
+       "campo": "Buscar alimento",
+       "valor": "Leite integral"
+      }
+     },
+     {
+      "clicar": "Leite integral"
+     },
+     {
+      "preencher": {
+       "campo": "Quanto?",
+       "valor": "50"
+      }
+     },
+     {
+      "clicar": {
+       "texto": "Adicionar",
+       "exato": true
+      }
+     },
+     {
+      "clicar": "Adicionar ingrediente"
+     },
+     {
+      "preencher": {
+       "campo": "Buscar alimento",
+       "valor": "Açúcar"
+      }
+     },
+     {
+      "clicar": "Açúcar"
+     },
+     {
+      "preencher": {
+       "campo": "Quanto?",
+       "valor": "10"
+      }
+     },
+     {
+      "clicar": {
+       "texto": "Adicionar",
+       "exato": true
+      }
+     },
+     {
+      "preencher": {
+       "campo": "Nome da porção",
+       "valor": "1 xícara"
+      }
+     },
+     {
+      "marcar": "Café da manhã"
+     },
+     {
+      "marcar": "Lanches"
+     },
+     {
+      "desfocar": true
+     },
+     {
+      "topo": true
+     }
+    ],
+    "tamanhos": [
+     "compact",
+     "medium",
+     "expanded",
+     "large"
+    ]
+   },
+   "como_chegar": "Alimentos, estado `criarComposto` do protótipo: \"Pelos ingredientes\" no cadastro de alimento"
   },
   {
    "id": "alimentos-medidas",
