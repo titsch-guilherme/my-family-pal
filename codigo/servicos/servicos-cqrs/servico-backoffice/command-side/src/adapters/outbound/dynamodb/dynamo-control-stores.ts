@@ -1,9 +1,9 @@
 import { randomUUID } from 'node:crypto';
 import { DeleteCommand, GetCommand, PutCommand, type GetCommandOutput } from '@aws-sdk/lib-dynamodb';
+import { DynamoConfirmationStore, type AwsClientLike } from '@mfp/admin-kit/aws';
 import type { IdempotencyRecord } from '@mfp/service-kit';
 import { ConflictError } from '@mfp/service-kit/errors';
 import type { ControlStores } from '../../../ports/backoffice.ts';
-import type { DocumentClientLike } from './document-client.ts';
 
 /** Longer than the function's timeout: a holder that died frees the lock by itself. */
 const LOCK_TTL_MS = 30_000;
@@ -16,7 +16,7 @@ const conditionFailed = (error: unknown): boolean => error instanceof Error && e
  * the lock of the administrators). `expiresAt` is the TTL, in seconds; the conditions check it too, because DynamoDB
  * deletes late.
  */
-export const createDynamoControlStores = (client: DocumentClientLike, table: string, now: () => Date = () => new Date()): ControlStores => {
+export const createDynamoControlStores = (client: AwsClientLike, table: string, now: () => Date = () => new Date()): ControlStores => {
   const get = async (pk: string): Promise<Record<string, unknown> | undefined> =>
     ((await client.send(new GetCommand({ TableName: table, Key: { PK: pk }, ConsistentRead: true }))) as GetCommandOutput).Item;
   const put = (item: Record<string, unknown>) => client.send(new PutCommand({ TableName: table, Item: item }));
@@ -31,27 +31,7 @@ export const createDynamoControlStores = (client: DocumentClientLike, table: str
         await put({ PK: `ACTIVITY#${operatorId}`, lastAccessAt: lastAccessAt.toISOString(), passkeys });
       },
     },
-    confirmations: {
-      async save({ id, operatorId, fingerprint, expiresAt }) {
-        await put({ PK: `CONFIRMATION#${id}`, operatorId, fingerprint, expiresAt: seconds(expiresAt) });
-      },
-      async consume(id, operatorId, fingerprint, at) {
-        try {
-          await client.send(
-            new DeleteCommand({
-              TableName: table,
-              Key: { PK: `CONFIRMATION#${id}` },
-              ConditionExpression: 'operatorId = :operator AND fingerprint = :fingerprint AND expiresAt > :now',
-              ExpressionAttributeValues: { ':operator': operatorId, ':fingerprint': fingerprint, ':now': seconds(at) },
-            }),
-          );
-          return true;
-        } catch (error) {
-          if (conditionFailed(error)) return false;
-          throw error;
-        }
-      },
-    },
+    confirmations: new DynamoConfirmationStore(client, table),
     adminLock: {
       async run(work) {
         const key = { PK: 'LOCK#admins' };

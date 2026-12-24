@@ -3,7 +3,7 @@ import { HttpMemberContextReader } from '../src/adapters/outbound/tools/http-mem
 import { ServiceClient } from '../src/adapters/outbound/tools/service-client.ts';
 import type { Caller } from '../src/ports/caller.ts';
 
-const caller: Caller = { userId: 'user-1', downstreamToken: () => 'the-token', timeZone: 'America/Sao_Paulo', correlationId: 'corr-1', traceparent: 'tp' };
+const caller: Caller = { userId: 'user-1', downstreamToken: () => 'the-token', timeZone: 'America/Sao_Paulo', platform: 'web' as const, correlationId: 'corr-1', traceparent: 'tp' };
 
 /** Answers in order; `undefined` is a network failure. The preferences are asked at the same time, and have their own answer. */
 const services = (...answers: Array<[number, unknown?] | undefined>) => {

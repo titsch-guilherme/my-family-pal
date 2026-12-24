@@ -101,7 +101,7 @@ export const makeWorld = async (model: ScriptedModel) => {
 
   /** What someone does on the screens. */
   const onScreen = async <T>(person: { readonly userId: string }, slug: string, name: string, body: object): Promise<T> => {
-    const caller = { userId: person.userId, downstreamToken: () => `token-of-${person.userId}`, timeZone: 'America/Sao_Paulo', correlationId: 'screen', traceparent: '' };
+    const caller = { userId: person.userId, downstreamToken: () => `token-of-${person.userId}`, timeZone: 'America/Sao_Paulo', platform: 'web' as const, correlationId: 'screen', traceparent: '' };
     onScreenKey += 1;
     const answer = await services.send(caller, slug as 'health', name, { body: { familyId: family.familyId, ...body }, conversationId: 'none', idempotencyKey: `on-screen-${String(onScreenKey).padStart(8, '0')}` });
     if (answer.state !== 'ok') throw new Error(`${name}: ${JSON.stringify(answer)}`);
@@ -110,6 +110,7 @@ export const makeWorld = async (model: ScriptedModel) => {
   let onScreenKey = 0;
 
   let now = NOW.getTime();
+  healthCommands.clock.current = new Date(now);
   const chat = await makeChat(model, {
     services,
     clock: { now: () => new Date(now) },
@@ -127,6 +128,7 @@ export const makeWorld = async (model: ScriptedModel) => {
 
   const wait = (ms: number) => {
     now += ms;
+    healthCommands.clock.current = new Date(now);
   };
 
   return { ...chat, wait, identity, family, other, reached, down, lookups, lastAnswers, onScreen, health, healthCommands, nutritionCommands };

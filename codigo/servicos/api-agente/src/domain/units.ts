@@ -8,8 +8,8 @@ export interface UnitChoice {
   readonly food: 'metric' | 'us';
 }
 
-const INTERNATIONAL: UnitChoice = { bodyWeight: 'kg', bodyMeasures: 'cm', trainingLoad: 'kg', food: 'metric' };
-const IMPERIAL: UnitChoice = { bodyWeight: 'lb', bodyMeasures: 'in', trainingLoad: 'lb', food: 'us' };
+export const INTERNATIONAL: UnitChoice = { bodyWeight: 'kg', bodyMeasures: 'cm', trainingLoad: 'kg', food: 'metric' };
+export const IMPERIAL: UnitChoice = { bodyWeight: 'lb', bodyMeasures: 'in', trainingLoad: 'lb', food: 'us' };
 
 /** Without a choice, by the language of the app. */
 export const unitsOf = (choice: UnitChoice | undefined, locale: Locale): UnitChoice => choice ?? (locale === 'en-US' ? IMPERIAL : INTERNATIONAL);

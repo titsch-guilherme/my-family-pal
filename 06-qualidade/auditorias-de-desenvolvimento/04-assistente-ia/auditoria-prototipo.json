@@ -1,7 +1,7 @@
 {
   "modulo": "04-assistente-ia",
-  "sha": "d72f6fad",
-  "gerado_em": "2026-12-23T20:34:04",
+  "sha": "0690696fc",
+  "gerado_em": "2026-12-24T11:34:19",
   "tamanhos": [
     "compact",
     "medium",
@@ -33,7 +33,7 @@
     "Assistente": {
       "prototipo": "05-design/telas/3-aprovado/assistente-ia/Assistente/Assistente.dc.html",
       "etapa": "3-aprovado",
-      "hash": "76b3f56292c1f1cf",
+      "hash": "ee6c116e945e66e9",
       "estados": [
         "inicio",
         "inicio-membro",
@@ -146,7 +146,7 @@
     "ConexaoMcp": {
       "prototipo": "05-design/telas/3-aprovado/assistente-ia/ConexaoMcp/ConexaoMcp.dc.html",
       "etapa": "3-aprovado",
-      "hash": "671895500404b013",
+      "hash": "1c5cb5f06d829b4f",
       "estados": [
         "aviso",
         "avisoNovo",
@@ -173,7 +173,7 @@
     "HistoricoConversas": {
       "prototipo": "05-design/telas/3-aprovado/assistente-ia/HistoricoConversas/HistoricoConversas.dc.html",
       "etapa": "3-aprovado",
-      "hash": "98373f9e239a0d53",
+      "hash": "ed5f22dd877be14e",
       "estados": [
         "lista",
         "apagar",
