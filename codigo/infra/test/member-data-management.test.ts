@@ -1,5 +1,6 @@
 // What a member has in each module, for the operators (RF-BKO-VISAO-004, ADR-0061): one more function in the nutrition and in
 // the health service, that only reads the projections. Needs the service bundles, as the environment synth does.
+// The queries of the nutrition service also read the shared catalog, so nutrition-management.test.ts covers their access.
 import { App, type Stack } from 'aws-cdk-lib';
 import { Template } from 'aws-cdk-lib/assertions';
 import { describe, expect, it } from 'vitest';
@@ -36,7 +37,7 @@ const synth = (withBackoffice: boolean) => {
   const operators = new BackofficeIdentityStack(app, 'operators', config, config.backoffice, { env });
   const tables = new BackofficeDataStack(app, 'tables', config, key, { env });
   const backoffice = new BackofficeStack(app, 'management', config, config.backoffice, {
-    env, key, userPool: operators.userPool, webClient: operators.webClient, mcpClients: operators.mcpClients, controlTable: tables.controlTable, auditTable: tables.auditTable, version: 'test',
+    env, key, userPool: operators.userPool, webClient: operators.webClient, mcpClients: operators.mcpClients, controlTable: tables.controlTable, auditTable: tables.auditTable, exportBucket: tables.exportBucket, version: 'test',
   });
   const common = { env, key, bus, api, authorizer, version: 'test', alarms, management: withBackoffice ? backoffice.management : undefined };
   const nutritionData = new AlimentacaoDataStack(app, 'nutrition-data', config, key, { env });
@@ -57,7 +58,7 @@ const adminFunctions = (template: Template) => Object.keys(template.findResource
 describe('management queries of the nutrition and health services', () => {
   const { of, management, healthData } = synth(true);
 
-  it.each(['nutrition', 'health'])('reads the projections of %s behind the sign-in of the operators, and writes nothing there', (slug) => {
+  it.each(['health'])('reads the projections of %s behind the sign-in of the operators, and writes nothing there', (slug) => {
     const routes = Object.values(management.findResources('AWS::ApiGatewayV2::Route')).map((r) => r['Properties']);
     // Only the generic route: the exact ones belong to other functions, as the base catalog's (nutrition-management.test.ts).
     expect(routes.filter((r) => r.RouteKey.includes(`/${slug}/v1/queries/{`)).map((r) => [r.RouteKey, r.AuthorizationType])).toEqual([[`GET /api/${slug}/v1/queries/{name}`, 'JWT']]);

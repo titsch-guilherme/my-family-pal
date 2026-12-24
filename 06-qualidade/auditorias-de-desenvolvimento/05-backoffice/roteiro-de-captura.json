@@ -1,5 +1,5 @@
 {
-  "descricao": "O que capturar do backoffice (web-admin-app). As rotas usam os dados de exemplo do build local (`?state=` escolhe o caso) e só existem nele (ADR-0067). Só `expanded` e `large`: o painel não tem layout próprio para telas estreitas. O módulo ainda não tem código; a rota é conferida na implementação de cada capacidade. Nas capturas de Operadores, `prototipo_ocultar` tira do protótipo o que ainda não foi construído (Lotes, Trilha e a aba Clientes MCP e API): tirar cada seletor quando a área dele for entregue. O código do autenticador não tem captura: a página é do login gerenciado do Cognito (DEC-1201).",
+  "descricao": "O que capturar do backoffice (web-admin-app). As rotas usam os dados de exemplo do build local (`?state=` escolhe o caso) e só existem nele (ADR-0067). Só `expanded` e `large`: o painel não tem layout próprio para telas estreitas. O módulo ainda não tem código; a rota é conferida na implementação de cada capacidade. Nas capturas de Operadores e da Trilha, `prototipo_ocultar` tira do protótipo o que ainda não foi construído (Lotes e a aba Clientes MCP e API): tirar cada seletor quando a área dele for entregue. O código do autenticador não tem captura: a página é do login gerenciado do Cognito (DEC-1201).",
   "capturas": [
     {
       "id": "bko-busca-resultados",
@@ -1562,7 +1562,7 @@
       ],
       "web": {
         "rota": "operators",
-        "fuso": "Pacific/Auckland",
+        "fuso": "Asia/Dubai",
         "passos": [
           {
             "esperar": "O que cada papel pode fazer"
@@ -1575,7 +1575,6 @@
       },
       "prototipo_ocultar": [
         ".mfp-nav-rail__item[href*=\"Lotes\"]",
-        ".mfp-nav-rail__item[href*=\"Trilha\"]",
         ".mfp-tabs__tab:nth-child(2)"
       ]
     },
@@ -1593,7 +1592,7 @@
       ],
       "web": {
         "rota": "operators",
-        "fuso": "Pacific/Auckland",
+        "fuso": "Asia/Dubai",
         "passos": [
           {
             "clicar": "Convidar operador"
@@ -1627,7 +1626,6 @@
       },
       "prototipo_ocultar": [
         ".mfp-nav-rail__item[href*=\"Lotes\"]",
-        ".mfp-nav-rail__item[href*=\"Trilha\"]",
         ".mfp-tabs__tab:nth-child(2)"
       ]
     },
@@ -1647,7 +1645,7 @@
       ],
       "web": {
         "rota": "operators",
-        "fuso": "Pacific/Auckland",
+        "fuso": "Asia/Dubai",
         "passos": [
           {
             "clicar": "Convidar operador"
@@ -1688,7 +1686,6 @@
       },
       "prototipo_ocultar": [
         ".mfp-nav-rail__item[href*=\"Lotes\"]",
-        ".mfp-nav-rail__item[href*=\"Trilha\"]",
         ".mfp-tabs__tab:nth-child(2)"
       ]
     },
@@ -1708,7 +1705,7 @@
       ],
       "web": {
         "rota": "operators",
-        "fuso": "Pacific/Auckland",
+        "fuso": "Asia/Dubai",
         "passos": [
           {
             "clicar": "Mudar papel: Bia"
@@ -1733,7 +1730,6 @@
       },
       "prototipo_ocultar": [
         ".mfp-nav-rail__item[href*=\"Lotes\"]",
-        ".mfp-nav-rail__item[href*=\"Trilha\"]",
         ".mfp-tabs__tab:nth-child(2)"
       ]
     },
@@ -1751,7 +1747,7 @@
       ],
       "web": {
         "rota": "operators",
-        "fuso": "Pacific/Auckland",
+        "fuso": "Asia/Dubai",
         "passos": [
           {
             "clicar": "Mudar papel: Bia"
@@ -1783,7 +1779,6 @@
       },
       "prototipo_ocultar": [
         ".mfp-nav-rail__item[href*=\"Lotes\"]",
-        ".mfp-nav-rail__item[href*=\"Trilha\"]",
         ".mfp-tabs__tab:nth-child(2)"
       ]
     },
@@ -1803,7 +1798,7 @@
       ],
       "web": {
         "rota": "operators",
-        "fuso": "Pacific/Auckland",
+        "fuso": "Asia/Dubai",
         "passos": [
           {
             "clicar": "Desativar: Bia"
@@ -1828,7 +1823,6 @@
       },
       "prototipo_ocultar": [
         ".mfp-nav-rail__item[href*=\"Lotes\"]",
-        ".mfp-nav-rail__item[href*=\"Trilha\"]",
         ".mfp-tabs__tab:nth-child(2)"
       ]
     },
@@ -1846,7 +1840,7 @@
       ],
       "web": {
         "rota": "operators",
-        "fuso": "Pacific/Auckland",
+        "fuso": "Asia/Dubai",
         "passos": [
           {
             "clicar": "Desativar: Bia"
@@ -1878,7 +1872,6 @@
       },
       "prototipo_ocultar": [
         ".mfp-nav-rail__item[href*=\"Lotes\"]",
-        ".mfp-nav-rail__item[href*=\"Trilha\"]",
         ".mfp-tabs__tab:nth-child(2)"
       ]
     },
@@ -1898,7 +1891,7 @@
       ],
       "web": {
         "rota": "operators",
-        "fuso": "Pacific/Auckland",
+        "fuso": "Asia/Dubai",
         "passos": [
           {
             "clicar": "Redefinir métodos: Bia"
@@ -1920,7 +1913,6 @@
       },
       "prototipo_ocultar": [
         ".mfp-nav-rail__item[href*=\"Lotes\"]",
-        ".mfp-nav-rail__item[href*=\"Trilha\"]",
         ".mfp-tabs__tab:nth-child(2)"
       ]
     },
@@ -1938,7 +1930,7 @@
       ],
       "web": {
         "rota": "operators",
-        "fuso": "Pacific/Auckland",
+        "fuso": "Asia/Dubai",
         "passos": [
           {
             "clicar": "Redefinir métodos: Bia"
@@ -1967,7 +1959,6 @@
       },
       "prototipo_ocultar": [
         ".mfp-nav-rail__item[href*=\"Lotes\"]",
-        ".mfp-nav-rail__item[href*=\"Trilha\"]",
         ".mfp-tabs__tab:nth-child(2)"
       ]
     },
@@ -2006,8 +1997,7 @@
         ]
       },
       "prototipo_ocultar": [
-        ".mfp-nav-rail__item[href*=\"Lotes\"]",
-        ".mfp-nav-rail__item[href*=\"Trilha\"]"
+        ".mfp-nav-rail__item[href*=\"Lotes\"]"
       ]
     },
     {
@@ -2051,12 +2041,21 @@
         "web"
       ],
       "web": {
-        "rota": "audit?state=lista",
+        "rota": "audit",
+        "fuso": "Asia/Dubai",
+        "passos": [
+          {
+            "esperar": "Removeu membro"
+          }
+        ],
         "tamanhos": [
           "expanded",
           "large"
         ]
-      }
+      },
+      "prototipo_ocultar": [
+        ".mfp-nav-rail__item[href*=\"Lotes\"]"
+      ]
     },
     {
       "id": "bko-trilha-filtrada",
@@ -2073,12 +2072,33 @@
         "web"
       ],
       "web": {
-        "rota": "audit?state=filtrada",
+        "rota": "audit",
+        "fuso": "Asia/Dubai",
+        "passos": [
+          {
+            "esperar": "Removeu membro"
+          },
+          {
+            "preencher": {
+              "campo": "Alvo",
+              "valor": "Família de Guilherme"
+            }
+          },
+          {
+            "desfocar": true
+          },
+          {
+            "esperar": "2 eventos"
+          }
+        ],
         "tamanhos": [
           "expanded",
           "large"
         ]
-      }
+      },
+      "prototipo_ocultar": [
+        ".mfp-nav-rail__item[href*=\"Lotes\"]"
+      ]
     },
     {
       "id": "bko-trilha-exportar",
@@ -2095,12 +2115,72 @@
         "web"
       ],
       "web": {
-        "rota": "audit?state=exportar",
+        "rota": "audit",
+        "fuso": "Asia/Dubai",
+        "passos": [
+          {
+            "esperar": "Removeu membro"
+          },
+          {
+            "clicar": "Exportar"
+          },
+          {
+            "preencher": {
+              "campo": "Motivo",
+              "valor": "Auditoria interna de dezembro"
+            }
+          },
+          {
+            "desfocar": true
+          }
+        ],
         "tamanhos": [
           "expanded",
           "large"
         ]
-      }
+      },
+      "prototipo_ocultar": [
+        ".mfp-nav-rail__item[href*=\"Lotes\"]"
+      ]
+    },
+    {
+      "id": "bko-trilha-proprias",
+      "tela": "Trilha",
+      "estado": "proprias",
+      "rfs": [
+        "RF-BKO-AUDIT-002"
+      ],
+      "criterios": [
+        "RF-BKO-AUDIT-002:C02"
+      ],
+      "descricao": "Suporte vê só as próprias ações",
+      "plataformas": [
+        "web"
+      ],
+      "web": {
+        "rota": "",
+        "fuso": "Asia/Dubai",
+        "passos": [
+          {
+            "sessao": {
+              "mfp.fake.operator-access": "support"
+            }
+          },
+          {
+            "ir": "audit"
+          },
+          {
+            "esperar": "4 eventos"
+          }
+        ],
+        "tamanhos": [
+          "expanded",
+          "large"
+        ]
+      },
+      "prototipo_ocultar": [
+        ".mfp-nav-rail__item[href*=\"Lotes\"]"
+      ]
     },
     {
       "id": "bko-uso-do-assistente-painel",
