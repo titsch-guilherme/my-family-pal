@@ -1971,7 +1971,7 @@
     "ios"
    ],
    "web": {
-    "rota": "assistant",
+    "rota": "assistant?state=foto-embalagem",
     "tamanhos": [
      "compact",
      "medium",
