@@ -46,6 +46,48 @@
       "origem": "playwright"
     },
     {
+      "arquivo": "web-bko-entrar-primeiro-acesso-expanded.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Entrar",
+      "estado": "primeiroAcesso",
+      "rfs": [
+        "RF-BKO-ACESSO-002"
+      ],
+      "criterios": [
+        "RF-BKO-ACESSO-002:C01"
+      ],
+      "tamanho": "expanded",
+      "tema": "claro",
+      "descricao": "Primeiro acesso: criar passkey",
+      "roteiro": "bko-entrar-primeiro-acesso",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 24282)",
+      "sha": "bbb3e7c19",
+      "capturado_em": "2026-12-24T14:07:35",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-bko-entrar-primeiro-acesso-large.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Entrar",
+      "estado": "primeiroAcesso",
+      "rfs": [
+        "RF-BKO-ACESSO-002"
+      ],
+      "criterios": [
+        "RF-BKO-ACESSO-002:C01"
+      ],
+      "tamanho": "large",
+      "tema": "claro",
+      "descricao": "Primeiro acesso: criar passkey",
+      "roteiro": "bko-entrar-primeiro-acesso",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 24282)",
+      "sha": "bbb3e7c19",
+      "capturado_em": "2026-12-24T14:07:39",
+      "origem": "playwright"
+    },
+    {
       "arquivo": "web-bko-entrar-recuperar-expanded.png",
       "tipo": "imagem",
       "plataforma": "web",
