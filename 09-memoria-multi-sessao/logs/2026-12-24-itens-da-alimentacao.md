@@ -10,3 +10,4 @@ status: ativo
 - PR das receitas do app na família: `QRY-SearchBaseRecipes`, `QRY-GetBaseRecipe` e `CMD-AddRecipeToFamily`. A leitura guarda o catálogo por 5 min (`DynamoBaseRecipes`) e calcula os valores na hora (`domain/base-recipe-view.ts`). A cópia é uma receita da família com `fromBaseRecipeId`. No web, `AppRecipePage` e o filtro em `RecipesListPage` (`/recipes?source=app`).
 - A planilha das receitas já está nos arquivos do projeto e fica fora do repositório (DEC-521).
 - Pendente: revisão depois do PR 315 (mexe nos mesmos arquivos do serviço), jornada E2E do web depois do deploy em dev. A rodada r23 (telas `MetaNutricional` e `Alimentos` e o catálogo de textos) foi aprovada pelo Guilherme na thread em 2026-12-24 18:33 UTC ("r23 aprovado").
+- A rodada r24 (tela `Receitas` e catálogo de textos) foi aprovada pelo Guilherme no chat do projeto em 2026-12-24 19:00 UTC ("Aprovado").

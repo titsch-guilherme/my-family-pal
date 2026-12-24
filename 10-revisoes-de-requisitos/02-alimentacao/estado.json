@@ -4470,14 +4470,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "8a15d005f4e57c3e"
+        },
+        {
+          "rodada": "2026-12-24-r24",
+          "data": "2026-12-24",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "36806a74563631eb"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-22-r20",
-      "data": "2026-12-23",
+      "rodada": "2026-12-24-r24",
+      "data": "2026-12-24",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "8a15d005f4e57c3e",
+      "hash": "36806a74563631eb",
       "rfs_hash": {
         "RF-ALI-RECEITA-001": "24feed9b2679167b",
         "RF-ALI-RECEITA-002": "d259ba0ca3b85187",
@@ -4981,14 +4989,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "2a6fc8e86b1c570a"
+        },
+        {
+          "rodada": "2026-12-24-r24",
+          "data": "2026-12-24",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "3e93ba517049bbe7"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-24-r23",
+      "rodada": "2026-12-24-r24",
       "data": "2026-12-24",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "2a6fc8e86b1c570a"
+      "hash": "3e93ba517049bbe7"
     },
     "CT:RF-ALI-CARDAPIO-001": {
       "tipo": "CT",
@@ -8639,6 +8655,16 @@
       "registrada_em": "2026-12-24T18:33:38",
       "revisor": "Guilherme",
       "aprovados": 3,
+      "rejeitados": 0,
+      "pendentes": 0
+    },
+    {
+      "rodada": "2026-12-24-r24",
+      "gerada_em": "2026-12-24T18:56:49",
+      "itens": 293,
+      "registrada_em": "2026-12-24T19:02:48",
+      "revisor": "Guilherme",
+      "aprovados": 2,
       "rejeitados": 0,
       "pendentes": 0
     }
