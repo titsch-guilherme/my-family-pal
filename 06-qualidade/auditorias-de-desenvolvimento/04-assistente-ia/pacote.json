@@ -4,7 +4,7 @@
   "sha": "778fb019",
   "itens": {
     "TELA:AcoesDoAssistente": "7a5e94a36e5bbb96",
-    "TELA:Assistente": "ee6c116e945e66e9",
+    "TELA:Assistente": "afb94092ac12c430",
     "TELA:HistoricoConversas": "ed5f22dd877be14e",
     "TEXTO:assistant.actingAs": "b661757fc8ced9ca",
     "TEXTO:assistant.actions.cancelled": "8b16017aa97cfeff",
@@ -132,7 +132,7 @@
     "TEXTO:assistant.status.reading": "ebfe1126f1dabae1",
     "TEXTO:assistant.status.saving": "9881adad80972411",
     "TEXTO:assistant.status.thinking": "e19239022aa39543",
-    "TEXTO:assistant.stop": "1cc53676136f8757",
+    "TEXTO:assistant.stop": "f9f38eb43264485d",
     "TEXTO:assistant.suggestion.createWorkout": "becdf65d389715f6",
     "TEXTO:assistant.suggestion.invite": "035a4d001d66b35d",
     "TEXTO:assistant.suggestion.logMeal": "fc6ee3341c6d52d5",
@@ -157,7 +157,7 @@
     "TEXTO:assistant.view.openSummary": "d808e93f1f4542e5",
     "TEXTO:assistant.view.openWorkout": "bd94b6ff419ba23c",
     "TEXTO:assistant.view.pending": "93d5bb90fdcdeec3",
-    "TEXTO:assistant.view.record": "ef99c37a26fb9f6c",
+    "TEXTO:assistant.view.record": "83d1b41a062f2a4e",
     "TEXTO:assistant.view.startWorkout": "050ee0085fbec61f",
     "TEXTO:assistant.view.stat.carbs": "cb42d58668f2b48e",
     "TEXTO:assistant.view.stat.change": "976e44ecaad3f2ea",
@@ -198,7 +198,7 @@
     "TEXTO:assistant.workout.increase": "74ef8bd3d8fc22fc",
     "TEXTO:assistant.workout.kg": "61781857e3794b8b",
     "TEXTO:assistant.workout.leaveMode": "88b37e5679149063",
-    "TEXTO:assistant.workout.limit": "187abe83043e8314",
+    "TEXTO:assistant.workout.limit": "a898e296fdc42676",
     "TEXTO:assistant.workout.logSet": "89eece0d4b0c19da",
     "TEXTO:assistant.workout.logShort": "ea8a1bdb79140d07",
     "TEXTO:assistant.workout.next": "76cae4f23b77251e",
@@ -224,12 +224,12 @@
     "TEXTO:assistant.workout.voiceHint": "853b8d4b7a32f9f8",
     "TEXTO:assistant.workout.webOffline": "d0d6a2a3d0eb456f",
     "TEXTO:assistant.workout.weight": "a22978bd208e1d16",
-    "TEXTO:common.loadError": "4234c89779254a0d",
+    "TEXTO:common.loadError": "f13bfc3045725d23",
     "TEXTO:common.loadErrorRetry": "9fb430cbcb517a1d",
-    "TEXTO:common.loading": "6f9e9f57fbee5ad3",
+    "TEXTO:common.loading": "87cdea50552fc986",
     "TEXTO:nav.assistant": "47853929214006cd",
-    "DADOS": "d7d4f58a351f4897",
-    "ROTEIRO": "412b5f737b3fd9e3",
+    "DADOS": "659acb76737d72cd",
+    "ROTEIRO": "a0d9424522810f7a",
     "TEXTO:assistant.mcp.accept": "4522dc515f3948e6",
     "TEXTO:assistant.mcp.acceptedOn": "5cfaf9449d819def",
     "TEXTO:assistant.mcp.address": "d4b05b7306057bb6",
@@ -277,7 +277,7 @@
     "TEXTO:adult.promoteTitle": "4cb03cd0413f5e25",
     "TEXTO:assistant.said.assistant": "bb02bc91e3cbdcb5",
     "TEXTO:assistant.said.you": "3a4afaf3ca52c56c",
-    "TEXTO:common.back": "732229cf95500718",
+    "TEXTO:common.back": "9e6fd4d0027fdbd6",
     "TEXTO:dependent.convertConfirm": "19d4aeb291505f5a",
     "TEXTO:dependent.convertTitle": "a981063acd0276b6",
     "TEXTO:dependent.removeConfirm": "21f6332d2afdde8a",
@@ -286,7 +286,68 @@
     "TEXTO:family.addDependent": "6b9f78f41102adb8",
     "TEXTO:family.rename": "936aba676ee51a89",
     "TEXTO:nutrition.deleteNamed": "d57eacf4e154b05f",
-    "TEXTO:workouts.deleteTitle": "cac76c03af1e7998"
+    "TEXTO:workouts.deleteTitle": "cac76c03af1e7998",
+    "TEXTO:assessment.confirmTitle": "2d25d70d43adf16e",
+    "TEXTO:common.delete": "f242364e2c1098e8",
+    "TEXTO:diary.atePlanned": "9dcbb1e6c40d251a",
+    "TEXTO:diary.copyMealFromOtherDay": "8aabe8087531d313",
+    "TEXTO:diary.editEntry": "5fce26bae02cb473",
+    "TEXTO:exercises.createTitle": "9344158982b2a162",
+    "TEXTO:exercises.deleteTitle": "e39448fb112685b0",
+    "TEXTO:exercises.editTitle": "9f6e282c0453fdb9",
+    "TEXTO:foods.addMeasure": "1f2851c2ada3f6b7",
+    "TEXTO:foods.addToFamily": "e50e346fcd12243c",
+    "TEXTO:foods.allergensAndDiets": "4f3ca4a599bedb2a",
+    "TEXTO:foods.createFood": "ecd2d40eb37c52ab",
+    "TEXTO:foods.editFood": "3e39fd2d5ebc38c0",
+    "TEXTO:goals.archive": "84a5fab751f4e2e1",
+    "TEXTO:goals.completeGoal": "1e3bc67f13a104fa",
+    "TEXTO:goals.create": "fa87aaec5d1b544d",
+    "TEXTO:goals.deleteTitle": "d10340e986d76850",
+    "TEXTO:goals.editTitle": "6c545bd93852dca5",
+    "TEXTO:goals.reactivate": "e8bc4c59bb94c7a8",
+    "TEXTO:menu.adjustMeal": "ba8751e3ab060f63",
+    "TEXTO:menu.approve": "15e21e2ad4d83295",
+    "TEXTO:menu.approveTitle": "6569b40c464c76b5",
+    "TEXTO:menu.generate": "7ef3c947a449bbb9",
+    "TEXTO:menu.repeatOtherDays": "8140e85b5b70fbb8",
+    "TEXTO:menu.repeatWeek": "33ac56d31a063b9a",
+    "TEXTO:menu.replace": "e53d2c9b8c1ad2da",
+    "TEXTO:menu.replaceWeekTitle": "ed548852041e5408",
+    "TEXTO:nutrition.markFavorite": "bb29719ac7cd11dc",
+    "TEXTO:nutrition.unmarkFavorite": "c9cc101d2fb43fcf",
+    "TEXTO:progress.deleteTitle": "c7cfccd2eb54eb5e",
+    "TEXTO:progress.recordAnyMeasure": "f1f717c4a5c8dc26",
+    "TEXTO:recipes.editTitle": "f95df21c0928a744",
+    "TEXTO:recipes.logToDiary": "88cb5f33440d4dd9",
+    "TEXTO:restrictions.title": "14948f681ee024c7",
+    "TEXTO:targets.editTitle": "5593c64baf44c60f",
+    "TEXTO:targets.remove": "de0030fb7daf8024",
+    "TEXTO:targets.removeTitle": "5a7cde309398269f",
+    "TEXTO:workouts.activeWorkoutPlan": "1acbce81509b1ce4",
+    "TEXTO:workouts.archive": "278ca766feb4e9b4",
+    "TEXTO:workouts.archiveTitle": "c1b131a7d3c75338",
+    "TEXTO:workouts.copy": "b9dcfeec296ec950",
+    "TEXTO:workouts.copyTitle": "918f928271a37636",
+    "TEXTO:workouts.createWorkoutPlan": "15a30d12db9a8e34",
+    "TEXTO:workouts.editTitle": "3faa1835affb598b",
+    "TEXTO:workouts.logDoneTitle": "dc05058f7c324ae4",
+    "TEXTO:workouts.newWorkout": "37b8e8d1af6cb392",
+    "TEXTO:workouts.removeFromPlan": "fa34dcae934ec119",
+    "TEXTO:workouts.removeFromPlanTitle": "27a929296fb34f5a",
+    "TEXTO:workouts.useThisPlan": "b31211e381d61575",
+    "TEXTO:exercises.metric1rm": "289a0c26839c0828",
+    "TEXTO:exercises.metricHeaviest": "d9a1ddb8dc4df942",
+    "TEXTO:exercises.recordMostReps": "022240fc605675c7",
+    "TEXTO:exercises.recordVolume": "b096f0d39860f00d",
+    "TEXTO:health.durationMinutes": "fd17085aa0ffcb1a",
+    "TEXTO:health.unitLb": "917fb7fa80b16215",
+    "TEXTO:workouts.countExercises": "329ef4ccb79aa551",
+    "TEXTO:workouts.countExercisesOne": "3893c1aa21cb16e2",
+    "TEXTO:workouts.freeWorkout": "64fd3443f77a5320",
+    "TEXTO:shopping.clear": "f4db59d0a218f031",
+    "TEXTO:assistant.view.people": "b23157557bc1951c",
+    "TEXTO:assistant.view.peopleOne": "24b5ed68f6c52975"
   },
   "mudancas": [
     {
@@ -981,6 +1042,879 @@
       "sha": "c8a12c41c",
       "de": "a1ad0385374687c6",
       "para": "412b5f737b3fd9e3"
+    },
+    {
+      "item": "ROTEIRO",
+      "classe": "mecanica",
+      "ref": "DIV-504",
+      "em": "2026-12-24T11:25:35",
+      "sha": "588291b38",
+      "de": "412b5f737b3fd9e3",
+      "para": "bbd15c8eec9fa02f"
+    },
+    {
+      "item": "TEXTO:assessment.confirmTitle",
+      "classe": "mecanica",
+      "ref": "DIV-504",
+      "em": "2026-12-24T11:25:36",
+      "sha": "588291b38",
+      "de": "",
+      "para": "2d25d70d43adf16e"
+    },
+    {
+      "item": "TEXTO:common.delete",
+      "classe": "mecanica",
+      "ref": "DIV-504",
+      "em": "2026-12-24T11:25:37",
+      "sha": "588291b38",
+      "de": "",
+      "para": "d926a6334732c322"
+    },
+    {
+      "item": "TEXTO:diary.atePlanned",
+      "classe": "mecanica",
+      "ref": "DIV-504",
+      "em": "2026-12-24T11:25:38",
+      "sha": "588291b38",
+      "de": "",
+      "para": "9dcbb1e6c40d251a"
+    },
+    {
+      "item": "TEXTO:diary.copyMealFromOtherDay",
+      "classe": "mecanica",
+      "ref": "DIV-504",
+      "em": "2026-12-24T11:25:39",
+      "sha": "588291b38",
+      "de": "",
+      "para": "8aabe8087531d313"
+    },
+    {
+      "item": "TEXTO:diary.editEntry",
+      "classe": "mecanica",
+      "ref": "DIV-504",
+      "em": "2026-12-24T11:25:40",
+      "sha": "588291b38",
+      "de": "",
+      "para": "5fce26bae02cb473"
+    },
+    {
+      "item": "TEXTO:exercises.createTitle",
+      "classe": "mecanica",
+      "ref": "DIV-504",
+      "em": "2026-12-24T11:25:42",
+      "sha": "588291b38",
+      "de": "",
+      "para": "9344158982b2a162"
+    },
+    {
+      "item": "TEXTO:exercises.deleteTitle",
+      "classe": "mecanica",
+      "ref": "DIV-504",
+      "em": "2026-12-24T11:25:43",
+      "sha": "588291b38",
+      "de": "",
+      "para": "e39448fb112685b0"
+    },
+    {
+      "item": "TEXTO:exercises.editTitle",
+      "classe": "mecanica",
+      "ref": "DIV-504",
+      "em": "2026-12-24T11:25:44",
+      "sha": "588291b38",
+      "de": "",
+      "para": "9f6e282c0453fdb9"
+    },
+    {
+      "item": "TEXTO:foods.addMeasure",
+      "classe": "mecanica",
+      "ref": "DIV-504",
+      "em": "2026-12-24T11:25:45",
+      "sha": "588291b38",
+      "de": "",
+      "para": "1f2851c2ada3f6b7"
+    },
+    {
+      "item": "TEXTO:foods.addToFamily",
+      "classe": "mecanica",
+      "ref": "DIV-504",
+      "em": "2026-12-24T11:25:46",
+      "sha": "588291b38",
+      "de": "",
+      "para": "e50e346fcd12243c"
+    },
+    {
+      "item": "TEXTO:foods.allergensAndDiets",
+      "classe": "mecanica",
+      "ref": "DIV-504",
+      "em": "2026-12-24T11:25:47",
+      "sha": "588291b38",
+      "de": "",
+      "para": "4f3ca4a599bedb2a"
+    },
+    {
+      "item": "TEXTO:foods.createFood",
+      "classe": "mecanica",
+      "ref": "DIV-504",
+      "em": "2026-12-24T11:25:49",
+      "sha": "588291b38",
+      "de": "",
+      "para": "ecd2d40eb37c52ab"
+    },
+    {
+      "item": "TEXTO:foods.editFood",
+      "classe": "mecanica",
+      "ref": "DIV-504",
+      "em": "2026-12-24T11:25:50",
+      "sha": "588291b38",
+      "de": "",
+      "para": "3e39fd2d5ebc38c0"
+    },
+    {
+      "item": "TEXTO:goals.archive",
+      "classe": "mecanica",
+      "ref": "DIV-504",
+      "em": "2026-12-24T11:25:51",
+      "sha": "588291b38",
+      "de": "",
+      "para": "84a5fab751f4e2e1"
+    },
+    {
+      "item": "TEXTO:goals.completeGoal",
+      "classe": "mecanica",
+      "ref": "DIV-504",
+      "em": "2026-12-24T11:25:52",
+      "sha": "588291b38",
+      "de": "",
+      "para": "1e3bc67f13a104fa"
+    },
+    {
+      "item": "TEXTO:goals.create",
+      "classe": "mecanica",
+      "ref": "DIV-504",
+      "em": "2026-12-24T11:25:54",
+      "sha": "588291b38",
+      "de": "",
+      "para": "fa87aaec5d1b544d"
+    },
+    {
+      "item": "TEXTO:goals.deleteTitle",
+      "classe": "mecanica",
+      "ref": "DIV-504",
+      "em": "2026-12-24T11:25:55",
+      "sha": "588291b38",
+      "de": "",
+      "para": "d10340e986d76850"
+    },
+    {
+      "item": "TEXTO:goals.editTitle",
+      "classe": "mecanica",
+      "ref": "DIV-504",
+      "em": "2026-12-24T11:25:56",
+      "sha": "588291b38",
+      "de": "",
+      "para": "6c545bd93852dca5"
+    },
+    {
+      "item": "TEXTO:goals.reactivate",
+      "classe": "mecanica",
+      "ref": "DIV-504",
+      "em": "2026-12-24T11:25:57",
+      "sha": "588291b38",
+      "de": "",
+      "para": "e8bc4c59bb94c7a8"
+    },
+    {
+      "item": "TEXTO:menu.adjustMeal",
+      "classe": "mecanica",
+      "ref": "DIV-504",
+      "em": "2026-12-24T11:25:58",
+      "sha": "588291b38",
+      "de": "",
+      "para": "ba8751e3ab060f63"
+    },
+    {
+      "item": "TEXTO:menu.approve",
+      "classe": "mecanica",
+      "ref": "DIV-504",
+      "em": "2026-12-24T11:25:59",
+      "sha": "588291b38",
+      "de": "",
+      "para": "15e21e2ad4d83295"
+    },
+    {
+      "item": "TEXTO:menu.approveTitle",
+      "classe": "mecanica",
+      "ref": "DIV-504",
+      "em": "2026-12-24T11:26:01",
+      "sha": "588291b38",
+      "de": "",
+      "para": "6569b40c464c76b5"
+    },
+    {
+      "item": "TEXTO:menu.generate",
+      "classe": "mecanica",
+      "ref": "DIV-504",
+      "em": "2026-12-24T11:26:02",
+      "sha": "588291b38",
+      "de": "",
+      "para": "7ef3c947a449bbb9"
+    },
+    {
+      "item": "TEXTO:menu.repeatOtherDays",
+      "classe": "mecanica",
+      "ref": "DIV-504",
+      "em": "2026-12-24T11:26:03",
+      "sha": "588291b38",
+      "de": "",
+      "para": "8140e85b5b70fbb8"
+    },
+    {
+      "item": "TEXTO:menu.repeatWeek",
+      "classe": "mecanica",
+      "ref": "DIV-504",
+      "em": "2026-12-24T11:26:04",
+      "sha": "588291b38",
+      "de": "",
+      "para": "33ac56d31a063b9a"
+    },
+    {
+      "item": "TEXTO:menu.replace",
+      "classe": "mecanica",
+      "ref": "DIV-504",
+      "em": "2026-12-24T11:26:05",
+      "sha": "588291b38",
+      "de": "",
+      "para": "e53d2c9b8c1ad2da"
+    },
+    {
+      "item": "TEXTO:menu.replaceWeekTitle",
+      "classe": "mecanica",
+      "ref": "DIV-504",
+      "em": "2026-12-24T11:26:06",
+      "sha": "588291b38",
+      "de": "",
+      "para": "ed548852041e5408"
+    },
+    {
+      "item": "TEXTO:nutrition.markFavorite",
+      "classe": "mecanica",
+      "ref": "DIV-504",
+      "em": "2026-12-24T11:26:08",
+      "sha": "588291b38",
+      "de": "",
+      "para": "bb29719ac7cd11dc"
+    },
+    {
+      "item": "TEXTO:nutrition.unmarkFavorite",
+      "classe": "mecanica",
+      "ref": "DIV-504",
+      "em": "2026-12-24T11:26:09",
+      "sha": "588291b38",
+      "de": "",
+      "para": "c9cc101d2fb43fcf"
+    },
+    {
+      "item": "TEXTO:progress.deleteTitle",
+      "classe": "mecanica",
+      "ref": "DIV-504",
+      "em": "2026-12-24T11:26:10",
+      "sha": "588291b38",
+      "de": "",
+      "para": "c7cfccd2eb54eb5e"
+    },
+    {
+      "item": "TEXTO:progress.recordAnyMeasure",
+      "classe": "mecanica",
+      "ref": "DIV-504",
+      "em": "2026-12-24T11:26:11",
+      "sha": "588291b38",
+      "de": "",
+      "para": "f1f717c4a5c8dc26"
+    },
+    {
+      "item": "TEXTO:recipes.editTitle",
+      "classe": "mecanica",
+      "ref": "DIV-504",
+      "em": "2026-12-24T11:26:12",
+      "sha": "588291b38",
+      "de": "",
+      "para": "f95df21c0928a744"
+    },
+    {
+      "item": "TEXTO:recipes.logToDiary",
+      "classe": "mecanica",
+      "ref": "DIV-504",
+      "em": "2026-12-24T11:26:13",
+      "sha": "588291b38",
+      "de": "",
+      "para": "88cb5f33440d4dd9"
+    },
+    {
+      "item": "TEXTO:restrictions.title",
+      "classe": "mecanica",
+      "ref": "DIV-504",
+      "em": "2026-12-24T11:26:15",
+      "sha": "588291b38",
+      "de": "",
+      "para": "14948f681ee024c7"
+    },
+    {
+      "item": "TEXTO:targets.editTitle",
+      "classe": "mecanica",
+      "ref": "DIV-504",
+      "em": "2026-12-24T11:26:16",
+      "sha": "588291b38",
+      "de": "",
+      "para": "5593c64baf44c60f"
+    },
+    {
+      "item": "TEXTO:targets.remove",
+      "classe": "mecanica",
+      "ref": "DIV-504",
+      "em": "2026-12-24T11:26:17",
+      "sha": "588291b38",
+      "de": "",
+      "para": "de0030fb7daf8024"
+    },
+    {
+      "item": "TEXTO:targets.removeTitle",
+      "classe": "mecanica",
+      "ref": "DIV-504",
+      "em": "2026-12-24T11:26:18",
+      "sha": "588291b38",
+      "de": "",
+      "para": "5a7cde309398269f"
+    },
+    {
+      "item": "TEXTO:workouts.activeWorkoutPlan",
+      "classe": "mecanica",
+      "ref": "DIV-504",
+      "em": "2026-12-24T11:26:19",
+      "sha": "588291b38",
+      "de": "",
+      "para": "1acbce81509b1ce4"
+    },
+    {
+      "item": "TEXTO:workouts.archive",
+      "classe": "mecanica",
+      "ref": "DIV-504",
+      "em": "2026-12-24T11:26:20",
+      "sha": "588291b38",
+      "de": "",
+      "para": "278ca766feb4e9b4"
+    },
+    {
+      "item": "TEXTO:workouts.archiveTitle",
+      "classe": "mecanica",
+      "ref": "DIV-504",
+      "em": "2026-12-24T11:26:21",
+      "sha": "588291b38",
+      "de": "",
+      "para": "c1b131a7d3c75338"
+    },
+    {
+      "item": "TEXTO:workouts.copy",
+      "classe": "mecanica",
+      "ref": "DIV-504",
+      "em": "2026-12-24T11:26:23",
+      "sha": "588291b38",
+      "de": "",
+      "para": "b9dcfeec296ec950"
+    },
+    {
+      "item": "TEXTO:workouts.copyTitle",
+      "classe": "mecanica",
+      "ref": "DIV-504",
+      "em": "2026-12-24T11:26:24",
+      "sha": "588291b38",
+      "de": "",
+      "para": "918f928271a37636"
+    },
+    {
+      "item": "TEXTO:workouts.createWorkoutPlan",
+      "classe": "mecanica",
+      "ref": "DIV-504",
+      "em": "2026-12-24T11:26:25",
+      "sha": "588291b38",
+      "de": "",
+      "para": "15a30d12db9a8e34"
+    },
+    {
+      "item": "TEXTO:workouts.editTitle",
+      "classe": "mecanica",
+      "ref": "DIV-504",
+      "em": "2026-12-24T11:26:26",
+      "sha": "588291b38",
+      "de": "",
+      "para": "3faa1835affb598b"
+    },
+    {
+      "item": "TEXTO:workouts.logDoneTitle",
+      "classe": "mecanica",
+      "ref": "DIV-504",
+      "em": "2026-12-24T11:26:27",
+      "sha": "588291b38",
+      "de": "",
+      "para": "dc05058f7c324ae4"
+    },
+    {
+      "item": "TEXTO:workouts.newWorkout",
+      "classe": "mecanica",
+      "ref": "DIV-504",
+      "em": "2026-12-24T11:26:28",
+      "sha": "588291b38",
+      "de": "",
+      "para": "37b8e8d1af6cb392"
+    },
+    {
+      "item": "TEXTO:workouts.removeFromPlan",
+      "classe": "mecanica",
+      "ref": "DIV-504",
+      "em": "2026-12-24T11:26:30",
+      "sha": "588291b38",
+      "de": "",
+      "para": "fa34dcae934ec119"
+    },
+    {
+      "item": "TEXTO:workouts.removeFromPlanTitle",
+      "classe": "mecanica",
+      "ref": "DIV-504",
+      "em": "2026-12-24T11:26:31",
+      "sha": "588291b38",
+      "de": "",
+      "para": "27a929296fb34f5a"
+    },
+    {
+      "item": "TEXTO:workouts.useThisPlan",
+      "classe": "mecanica",
+      "ref": "DIV-504",
+      "em": "2026-12-24T11:26:32",
+      "sha": "588291b38",
+      "de": "",
+      "para": "b31211e381d61575"
+    },
+    {
+      "item": "ROTEIRO",
+      "classe": "mecanica",
+      "ref": "DIV-1521",
+      "em": "2026-12-24T11:49:47",
+      "sha": "16681b26c",
+      "de": "bbd15c8eec9fa02f",
+      "para": "92371f0a5d821276"
+    },
+    {
+      "item": "ROTEIRO",
+      "classe": "mecanica",
+      "ref": "DIV-1521",
+      "em": "2026-12-24T11:50:04",
+      "sha": "16681b26c",
+      "de": "92371f0a5d821276",
+      "para": "6c44ca2e606dfe36"
+    },
+    {
+      "item": "ROTEIRO",
+      "classe": "mecanica",
+      "ref": "DIV-1533",
+      "em": "2026-12-24T12:01:11",
+      "sha": "21a2ef60b",
+      "de": "bbd15c8eec9fa02f",
+      "para": "66234832dedb7acb"
+    },
+    {
+      "item": "TEXTO:exercises.metric1rm",
+      "classe": "mecanica",
+      "ref": "DIV-1533",
+      "em": "2026-12-24T12:01:12",
+      "sha": "21a2ef60b",
+      "de": "",
+      "para": "289a0c26839c0828"
+    },
+    {
+      "item": "TEXTO:exercises.metricHeaviest",
+      "classe": "mecanica",
+      "ref": "DIV-1533",
+      "em": "2026-12-24T12:01:13",
+      "sha": "21a2ef60b",
+      "de": "",
+      "para": "d9a1ddb8dc4df942"
+    },
+    {
+      "item": "TEXTO:exercises.recordMostReps",
+      "classe": "mecanica",
+      "ref": "DIV-1533",
+      "em": "2026-12-24T12:01:15",
+      "sha": "21a2ef60b",
+      "de": "",
+      "para": "022240fc605675c7"
+    },
+    {
+      "item": "TEXTO:exercises.recordVolume",
+      "classe": "mecanica",
+      "ref": "DIV-1533",
+      "em": "2026-12-24T12:01:17",
+      "sha": "21a2ef60b",
+      "de": "",
+      "para": "b096f0d39860f00d"
+    },
+    {
+      "item": "TEXTO:health.durationMinutes",
+      "classe": "mecanica",
+      "ref": "DIV-1533",
+      "em": "2026-12-24T12:01:19",
+      "sha": "21a2ef60b",
+      "de": "",
+      "para": "fd17085aa0ffcb1a"
+    },
+    {
+      "item": "TEXTO:health.unitLb",
+      "classe": "mecanica",
+      "ref": "DIV-1533",
+      "em": "2026-12-24T12:01:20",
+      "sha": "21a2ef60b",
+      "de": "",
+      "para": "917fb7fa80b16215"
+    },
+    {
+      "item": "TEXTO:workouts.countExercises",
+      "classe": "mecanica",
+      "ref": "DIV-1533",
+      "em": "2026-12-24T12:01:22",
+      "sha": "21a2ef60b",
+      "de": "",
+      "para": "329ef4ccb79aa551"
+    },
+    {
+      "item": "TEXTO:workouts.countExercisesOne",
+      "classe": "mecanica",
+      "ref": "DIV-1533",
+      "em": "2026-12-24T12:01:23",
+      "sha": "21a2ef60b",
+      "de": "",
+      "para": "3893c1aa21cb16e2"
+    },
+    {
+      "item": "TEXTO:workouts.freeWorkout",
+      "classe": "mecanica",
+      "ref": "DIV-1533",
+      "em": "2026-12-24T12:01:25",
+      "sha": "21a2ef60b",
+      "de": "",
+      "para": "64fd3443f77a5320"
+    },
+    {
+      "item": "ROTEIRO",
+      "classe": "mecanica",
+      "ref": "DIV-1533",
+      "em": "2026-12-24T12:09:09",
+      "sha": "82197ee25",
+      "de": "66234832dedb7acb",
+      "para": "bb4a0993e407dfff"
+    },
+    {
+      "item": "DADOS",
+      "classe": "decisao",
+      "ref": "DEC-1524",
+      "em": "2026-12-24T12:37:53",
+      "sha": "0923b89d0",
+      "de": "d7d4f58a351f4897",
+      "para": "637f3100cb5dd49d"
+    },
+    {
+      "item": "ROTEIRO",
+      "classe": "decisao",
+      "ref": "DEC-1524",
+      "em": "2026-12-24T12:37:54",
+      "sha": "0923b89d0",
+      "de": "412b5f737b3fd9e3",
+      "para": "c4aa3d8d536bb5b0"
+    },
+    {
+      "item": "TELA:Assistente",
+      "classe": "decisao",
+      "ref": "DEC-1524",
+      "em": "2026-12-24T12:37:55",
+      "sha": "0923b89d0",
+      "de": "ee6c116e945e66e9",
+      "para": "cc3f24d3c25455d9"
+    },
+    {
+      "item": "ROTEIRO",
+      "classe": "decisao",
+      "ref": "DEC-1524",
+      "em": "2026-12-24T12:38:47",
+      "sha": "d57b4f92f",
+      "de": "c4aa3d8d536bb5b0",
+      "para": "4e88f311428532c5"
+    },
+    {
+      "item": "TELA:Assistente",
+      "classe": "decisao",
+      "ref": "DEC-1534",
+      "em": "2026-12-24T12:42:07",
+      "sha": "9bafd7cb3",
+      "de": "ee6c116e945e66e9",
+      "para": "0a0f8ffab8a78b63"
+    },
+    {
+      "item": "TELA:Assistente",
+      "classe": "mecanica",
+      "ref": "DIV-1524",
+      "em": "2026-12-24T12:44:12",
+      "sha": "6fc4f965d",
+      "de": "cc3f24d3c25455d9",
+      "para": "d1d49c22e9f5b604"
+    },
+    {
+      "item": "TEXTO:common.back",
+      "classe": "mecanica",
+      "ref": "DIV-364",
+      "em": "2026-12-24T13:34:56",
+      "sha": "f3177394",
+      "de": "732229cf95500718",
+      "para": "9e6fd4d0027fdbd6"
+    },
+    {
+      "item": "TEXTO:common.loadError",
+      "classe": "mecanica",
+      "ref": "DIV-364",
+      "em": "2026-12-24T13:34:57",
+      "sha": "f3177394",
+      "de": "4234c89779254a0d",
+      "para": "f13bfc3045725d23"
+    },
+    {
+      "item": "TEXTO:common.loading",
+      "classe": "mecanica",
+      "ref": "DIV-364",
+      "em": "2026-12-24T13:34:58",
+      "sha": "f3177394",
+      "de": "6f9e9f57fbee5ad3",
+      "para": "87cdea50552fc986"
+    },
+    {
+      "item": "TEXTO:common.back",
+      "classe": "mecanica",
+      "ref": "DIV-1541",
+      "em": "2026-12-24T13:35:24",
+      "sha": "e48d829c",
+      "de": "732229cf95500718",
+      "para": "9e6fd4d0027fdbd6"
+    },
+    {
+      "item": "TEXTO:common.loadError",
+      "classe": "mecanica",
+      "ref": "DIV-1541",
+      "em": "2026-12-24T13:35:25",
+      "sha": "e48d829c",
+      "de": "4234c89779254a0d",
+      "para": "f13bfc3045725d23"
+    },
+    {
+      "item": "TEXTO:common.loading",
+      "classe": "mecanica",
+      "ref": "DIV-1541",
+      "em": "2026-12-24T13:35:27",
+      "sha": "e48d829c",
+      "de": "6f9e9f57fbee5ad3",
+      "para": "87cdea50552fc986"
+    },
+    {
+      "item": "TEXTO:common.back",
+      "classe": "mecanica",
+      "ref": "DIV-1242",
+      "em": "2026-12-24T14:12:03",
+      "sha": "a0346cd1",
+      "de": "732229cf95500718",
+      "para": "9e6fd4d0027fdbd6"
+    },
+    {
+      "item": "TEXTO:common.delete",
+      "classe": "mecanica",
+      "ref": "DIV-1242",
+      "em": "2026-12-24T14:12:05",
+      "sha": "a0346cd1",
+      "de": "d926a6334732c322",
+      "para": "f242364e2c1098e8"
+    },
+    {
+      "item": "TEXTO:common.loadError",
+      "classe": "mecanica",
+      "ref": "DIV-1242",
+      "em": "2026-12-24T14:12:07",
+      "sha": "a0346cd1",
+      "de": "4234c89779254a0d",
+      "para": "f13bfc3045725d23"
+    },
+    {
+      "item": "TEXTO:common.loading",
+      "classe": "mecanica",
+      "ref": "DIV-1242",
+      "em": "2026-12-24T14:12:08",
+      "sha": "a0346cd1",
+      "de": "6f9e9f57fbee5ad3",
+      "para": "87cdea50552fc986"
+    },
+    {
+      "item": "ROTEIRO",
+      "classe": "mecanica",
+      "ref": "DIV-504",
+      "em": "2026-12-24T14:15:59",
+      "sha": "5077f66b",
+      "de": "c4aa3d8d536bb5b0",
+      "para": "7f02f5dd1819960c"
+    },
+    {
+      "item": "ROTEIRO",
+      "classe": "mecanica",
+      "ref": "DIV-1521",
+      "em": "2026-12-24T16:12:27",
+      "sha": "58c0220caf",
+      "de": "7f02f5dd1819960c",
+      "para": "4e88f311428532c5"
+    },
+    {
+      "item": "ROTEIRO",
+      "classe": "mecanica",
+      "ref": "DIV-502",
+      "em": "2026-12-24T16:36:43",
+      "sha": "ec372411",
+      "de": "7f02f5dd1819960c",
+      "para": "c2d0a86d8bfb24a1"
+    },
+    {
+      "item": "DADOS",
+      "classe": "decisao",
+      "ref": "DEC-1536",
+      "em": "2026-12-24T16:50:13",
+      "sha": "3f9b6881a",
+      "de": "637f3100cb5dd49d",
+      "para": "659acb76737d72cd"
+    },
+    {
+      "item": "TELA:Assistente",
+      "classe": "decisao",
+      "ref": "DEC-1536",
+      "em": "2026-12-24T16:50:15",
+      "sha": "3f9b6881a",
+      "de": "d1d49c22e9f5b604",
+      "para": "1ffb5c2dbd3d6647"
+    },
+    {
+      "item": "TEXTO:assistant.workout.limit",
+      "classe": "decisao",
+      "ref": "DEC-1536",
+      "em": "2026-12-24T16:50:17",
+      "sha": "3f9b6881a",
+      "de": "187abe83043e8314",
+      "para": "a898e296fdc42676"
+    },
+    {
+      "item": "TEXTO:assistant.stop",
+      "classe": "mecanica",
+      "ref": "DIV-1249",
+      "em": "2026-12-24T17:51:54",
+      "sha": "226194108",
+      "de": "1cc53676136f8757",
+      "para": "f9f38eb43264485d"
+    },
+    {
+      "item": "TEXTO:assistant.view.record",
+      "classe": "mecanica",
+      "ref": "DIV-1249",
+      "em": "2026-12-24T17:51:55",
+      "sha": "226194108",
+      "de": "ef99c37a26fb9f6c",
+      "para": "83d1b41a062f2a4e"
+    },
+    {
+      "item": "TEXTO:assistant.view.people",
+      "classe": "mecanica",
+      "ref": "DIV-1542",
+      "em": "2026-12-24T18:01:11",
+      "sha": "4755fa7b6",
+      "de": "",
+      "para": "b23157557bc1951c"
+    },
+    {
+      "item": "TEXTO:assistant.view.peopleOne",
+      "classe": "mecanica",
+      "ref": "DIV-1542",
+      "em": "2026-12-24T18:01:12",
+      "sha": "4755fa7b6",
+      "de": "",
+      "para": "24b5ed68f6c52975"
+    },
+    {
+      "item": "ROTEIRO",
+      "classe": "mecanica",
+      "ref": "DIV-502",
+      "em": "2026-12-24T18:01:53",
+      "sha": "4755fa7b6",
+      "de": "c2d0a86d8bfb24a1",
+      "para": "39671fd5785d55cc"
+    },
+    {
+      "item": "TEXTO:shopping.clear",
+      "classe": "mecanica",
+      "ref": "DIV-505",
+      "em": "2026-12-24T18:35:48",
+      "sha": "a36022be1c",
+      "de": "",
+      "para": "f4db59d0a218f031"
+    },
+    {
+      "item": "ROTEIRO",
+      "classe": "mecanica",
+      "ref": "DIV-504",
+      "em": "2026-12-24T18:35:52",
+      "sha": "a36022be1c",
+      "de": "4e88f311428532c5",
+      "para": "186a94143f0bc536"
+    },
+    {
+      "item": "ROTEIRO",
+      "classe": "mecanica",
+      "ref": "DIV-504",
+      "em": "2026-12-24T20:06:35",
+      "sha": "72a9495414",
+      "de": "186a94143f0bc536",
+      "para": "8786abad23427deb"
+    },
+    {
+      "item": "ROTEIRO",
+      "classe": "mecanica",
+      "ref": "DIV-1533",
+      "em": "2026-12-24T20:10:28",
+      "sha": "98eb7c1855",
+      "de": "39671fd5785d55cc",
+      "para": "a0081e2546eadf42"
+    },
+    {
+      "item": "TELA:Assistente",
+      "classe": "mecanica",
+      "ref": "DIV-1533",
+      "em": "2026-12-24T20:10:29",
+      "sha": "98eb7c1855",
+      "de": "d1d49c22e9f5b604",
+      "para": "7456b27a793ecf37"
+    },
+    {
+      "item": "ROTEIRO",
+      "classe": "mecanica",
+      "ref": "DIV-1533",
+      "em": "2026-12-24T21:17:24",
+      "sha": "b6dff8e8ec",
+      "de": "a0081e2546eadf42",
+      "para": "a0d9424522810f7a"
+    },
+    {
+      "item": "TELA:Assistente",
+      "classe": "mecanica",
+      "ref": "DIV-1533",
+      "em": "2026-12-24T21:17:26",
+      "sha": "b6dff8e8ec",
+      "de": "7456b27a793ecf37",
+      "para": "afb94092ac12c430"
     }
   ]
 }

@@ -3,6 +3,8 @@
 // restrictions catalog. The base catalog is read-only reference data kept by operators (RN-ALI-ALIMENTO-001).
 
 import { DomainError } from '@mfp/service-kit/errors';
+import type { Composition } from './composite.ts';
+import { stable } from './stable-json.ts';
 import { ALLERGENS, CATEGORIES, DIETS, ENERGY_FACTORS, OPTIONAL_NUTRIENTS, UNIVERSAL_MEASURES } from './reference-data.ts';
 
 export type FoodState = 'solid' | 'liquid';
@@ -52,7 +54,25 @@ export interface BaseFood extends FoodValues {
   readonly origin: 'usda' | 'open-food-facts' | 'seed';
   readonly verified: boolean;
   readonly active: boolean;
+  /** The pt-BR name (machine translation, ADR-0075 option D); `name` is the en-US one. */
+  readonly names?: { readonly 'pt-BR'?: string } | undefined;
 }
+
+/** Language of the app that sent a command (ADR-0075 option D, DEC-347). */
+export type Locale = 'pt-BR' | 'en-US';
+
+/**
+ * DEC-347: what is recorded from a base item (diary entry, recipe ingredient, family copy) keeps its name in the
+ * language of the app that recorded it: pt-BR when the item has one, else the USDA name. Family foods have one name.
+ */
+export const nameIn = <T extends FoodValues & { readonly names?: BaseFood['names'] }>(food: T, locale: Locale | undefined): string =>
+  (locale === 'pt-BR' ? food.names?.['pt-BR'] : undefined) ?? food.name;
+
+/** The food as recorded in `locale`: only the name changes. */
+export const named = <T extends FoodValues & { readonly names?: BaseFood['names'] }>(food: T, locale: Locale | undefined): T => {
+  const name = nameIn(food, locale);
+  return name === food.name ? food : { ...food, name };
+};
 
 export interface FamilyFood extends FoodValues {
   readonly foodId: string;
@@ -61,6 +81,8 @@ export interface FamilyFood extends FoodValues {
   readonly fromBaseFoodId: string | null;
   /** Keeps the base item's seal until the first edit (RN-ALI-ALIMENTO-017). */
   readonly verified: boolean;
+  /** Only in a composite food: what it is made of (RN-ALI-ALIMENTO-020). */
+  readonly composition?: Composition;
   readonly createdBy: string;
   readonly createdAt: string;
   readonly updatedAt: string;
@@ -78,11 +100,38 @@ const fail = (code: string, message: string): never => {
   throw new DomainError(code, message);
 };
 
-const cleanText = (value: string, max: number, code: string, label: string): string => {
+export const cleanText = (value: string, max: number, code: string, label: string): string => {
   const text = value.trim().replace(/\s+/g, ' ');
   if (text.length === 0 || text.length > max) fail(code, `${label} must have 1 to ${max} characters.`);
   return text;
 };
+
+/** Parts of a USDA name that say little about the food: the grade and how much fat was trimmed off. */
+const MINOR_PART = /^(trimmed to .*|all grades|(usda )?(choice|select|prime)|gordura aparada.*|todas as classes|classe .*)$/i;
+
+/** Parts that change the values: lean or with fat, with skin, powder or ready to eat, raw or cooked. */
+const TELLING_PART =
+  /separable lean|parte magra|carne e gordura|meat only|and skin|só a carne|carne e pele|powder|em pó|ready[- ]to|pront[ao] para|concentra|reconstitu|dilu|prepar|\bcook|\braw\b|\bcru[ao]?\b|cozid|assad/i;
+
+/**
+ * The name of a base item within the limit of a family food (RN-ALI-ALIMENTO-005: 1 to 80 characters). USDA names go past
+ * it ("Beef, chuck, … separable lean only, trimmed to 0" fat, all grades, cooked, braised"). The grade and the trimmed fat
+ * go first, then the parts that do not change the values, from the end; the food and the last part always stay (DEC-1562).
+ */
+export function copyName(name: string): string {
+  const parts = name.trim().replace(/\s+/g, ' ').split(', ');
+  const tooLong = () => parts.length > 2 && parts.join(', ').length > NAME_MAX;
+  const drop = (last: number, goes: (part: string) => boolean) => {
+    for (let i = last; i > 0 && tooLong(); i--) if (goes(parts[i]!)) parts.splice(i, 1);
+  };
+  drop(parts.length - 1, (part) => MINOR_PART.test(part));
+  drop(parts.length - 2, (part) => !TELLING_PART.test(part));
+  drop(parts.length - 2, () => true);
+  const text = parts.join(', ');
+  if (text.length <= NAME_MAX) return text;
+  // Cut at a word, and never inside parentheses left open.
+  return text.slice(0, NAME_MAX + 1).replace(/\s+\S*$/, '').replace(/\s*\([^)]*$/, '').replace(/[\s,;]+$/, '');
+}
 
 /** RN-ALI-ALIMENTO-005: the three macros are required and add up to at most 100 g per 100 g (or mL). */
 export function checkPer100(values: Macros): Macros {
@@ -169,9 +218,8 @@ export function calorieSplit(per: Pick<Macros, 'proteinG' | 'carbsG' | 'fatG'>):
   return { carbs: floors[0]!, protein: floors[1]!, fat: floors[2]! };
 }
 
-export interface NewFamilyFoodInput {
-  readonly foodId: string;
-  readonly familyId: string;
+/** A food as a person describes it, by 100 g (or mL) or by the label's serving. */
+export interface DescribedFood {
   readonly name: string;
   readonly brand?: string | undefined;
   readonly barcode?: string | undefined;
@@ -183,6 +231,11 @@ export interface NewFamilyFoodInput {
   readonly measures?: ReadonlyArray<MeasureInput> | undefined;
   readonly allergens?: ReadonlyArray<string> | undefined;
   readonly notForDiets?: ReadonlyArray<string> | undefined;
+}
+
+export interface NewFamilyFoodInput extends DescribedFood {
+  readonly foodId: string;
+  readonly familyId: string;
   readonly createdBy: string;
   readonly now: Date;
   readonly nextId: () => string;
@@ -190,6 +243,22 @@ export interface NewFamilyFoodInput {
 
 /** CMD-CreateFood (RF-ALI-ALIMENTO-005, -011, -012, -013, -016; RF-ALI-RESTRICAO-006). */
 export function newFamilyFood(input: NewFamilyFoodInput): FamilyFood {
+  const at = input.now.toISOString();
+  return {
+    foodId: input.foodId,
+    familyId: input.familyId,
+    ...foodValuesOf(input, input.nextId),
+    fromBaseFoodId: null,
+    verified: false,
+    createdBy: input.createdBy,
+    createdAt: at,
+    updatedAt: at,
+    version: 1,
+  };
+}
+
+/** The described food with the checks of the catalog, as the items keep it: per 100. */
+export function foodValuesOf(input: DescribedFood, nextId: () => string): FoodValues {
   const perServing = input.basis.kind === 'perServing';
   const serving = input.basis.servingAmount ?? 0;
   if (perServing && !(serving > 0)) fail('invalid-serving', 'The label serving must be greater than 0.');
@@ -202,11 +271,8 @@ export function newFamilyFood(input: NewFamilyFoodInput): FamilyFood {
     if (named >= 0) measureInputs[named] = { ...measureInputs[named]!, baseAmount: serving };
     else measureInputs.unshift({ kind: 'serving', baseAmount: serving });
   }
-  const measures = checkMeasures(measureInputs, input.nextId);
-  const at = input.now.toISOString();
+  const measures = checkMeasures(measureInputs, nextId);
   return {
-    foodId: input.foodId,
-    familyId: input.familyId,
     name: cleanText(input.name, NAME_MAX, 'invalid-food-name', 'The food name'),
     brand: input.brand === undefined ? null : cleanText(input.brand, BRAND_MAX, 'invalid-brand', 'The brand'),
     barcode: checkBarcode(input.barcode),
@@ -217,12 +283,6 @@ export function newFamilyFood(input: NewFamilyFoodInput): FamilyFood {
     measures,
     defaultMeasureId: (measures.find((m) => m.kind === 'serving') ?? measures[0])?.measureId ?? null,
     ...checkAllergens(input.allergens, input.notForDiets),
-    fromBaseFoodId: null,
-    verified: false,
-    createdBy: input.createdBy,
-    createdAt: at,
-    updatedAt: at,
-    version: 1,
   };
 }
 
@@ -232,6 +292,8 @@ export function copyBaseFood(input: {
   readonly foodId: string;
   readonly familyId: string;
   readonly defaultMeasure?: MeasureInput | undefined;
+  /** Language of the copy's name (DEC-347). */
+  readonly locale?: Locale | undefined;
   readonly createdBy: string;
   readonly now: Date;
   readonly nextId: () => string;
@@ -249,7 +311,7 @@ export function copyBaseFood(input: {
   return {
     foodId: input.foodId,
     familyId: input.familyId,
-    name: base.name,
+    name: copyName(nameIn(base, input.locale)),
     brand: base.brand,
     barcode: base.barcode,
     state: base.state,
@@ -278,8 +340,24 @@ export interface FoodChanges {
   readonly measures?: ReadonlyArray<MeasureInput> | undefined;
 }
 
+/**
+ * The base catalog keeps two decimals (0.38 g of fat) and the forms send one (0.4): values that only differ by that
+ * rounding are the ones already stored, so they stay as they are and do not count as an edit (RN-ALI-ALIMENTO-017).
+ */
+function changedPer100(stored: Macros, values: Macros): Macros {
+  const next = checkPer100(values);
+  const same = (['kcal', 'proteinG', 'carbsG', 'fatG'] as const).every((k) => next[k] === round1(stored[k]));
+  return same ? stored : next;
+}
+
+/** RN-ALI-ALIMENTO-020: what comes from the ingredients is changed in them, not in the composite food. */
+function assertNotComposite(food: FamilyFood): void {
+  if (food.composition) fail('composite-food', 'The values of a composite food come from its ingredients.');
+}
+
 /** CMD-UpdateFood (RF-ALI-ALIMENTO-006): any edit drops the base item's seal (RN-ALI-ALIMENTO-017). */
 export function updateFamilyFood(food: FamilyFood, changes: FoodChanges, now: Date, nextId: () => string): FamilyFood {
+  if (changes.values !== undefined || changes.nutrients !== undefined || changes.measures !== undefined) assertNotComposite(food);
   const measures = changes.measures === undefined ? food.measures : checkMeasures(changes.measures, nextId);
   const keepsDefault = measures.some((m) => m.measureId === food.defaultMeasureId);
   const next = {
@@ -287,7 +365,7 @@ export function updateFamilyFood(food: FamilyFood, changes: FoodChanges, now: Da
     name: changes.name === undefined ? food.name : cleanText(changes.name, NAME_MAX, 'invalid-food-name', 'The food name'),
     brand: changes.brand === undefined ? food.brand : changes.brand === null ? null : cleanText(changes.brand, BRAND_MAX, 'invalid-brand', 'The brand'),
     category: changes.category === undefined ? food.category : checkCategory(changes.category),
-    per100: changes.values === undefined ? food.per100 : checkPer100(changes.values),
+    per100: changes.values === undefined ? food.per100 : changedPer100(food.per100, changes.values),
     nutrientsPer100: changes.nutrients === undefined ? food.nutrientsPer100 : checkNutrients(changes.nutrients),
     measures,
     defaultMeasureId: keepsDefault ? food.defaultMeasureId : ((measures.find((m) => m.kind === 'serving') ?? measures[0])?.measureId ?? null),
@@ -296,7 +374,8 @@ export function updateFamilyFood(food: FamilyFood, changes: FoodChanges, now: Da
     version: food.version + 1,
   };
   // Nothing changed: the seal stays and nothing is written (cr01 ALI-004; RN-ALI-ALIMENTO-017 drops it on a real edit).
-  const content = (f: FamilyFood) => JSON.stringify([f.name, f.brand, f.category, f.per100, f.nutrientsPer100, f.measures, f.defaultMeasureId]);
+  // Compared by stable JSON: the stored food comes back from DynamoDB with its keys in any order.
+  const content = (f: FamilyFood) => stable([f.name, f.brand, f.category, f.per100, f.nutrientsPer100, f.measures, f.defaultMeasureId]);
   return content(next) === content(food) ? food : next;
 }
 
@@ -311,5 +390,6 @@ export function addMeasure(food: FamilyFood, input: MeasureInput, now: Date, nex
 
 /** CMD-SetFoodAllergens (RF-ALI-RESTRICAO-006). Changing allergens or diets is an edit: the seal goes (RN-ALI-ALIMENTO-017). */
 export function setAllergens(food: FamilyFood, allergens: ReadonlyArray<string>, notForDiets: ReadonlyArray<string> | undefined, now: Date): FamilyFood {
+  assertNotComposite(food);
   return { ...food, ...checkAllergens(allergens, notForDiets ?? food.notForDiets), verified: false, updatedAt: now.toISOString(), version: food.version + 1 };
 }

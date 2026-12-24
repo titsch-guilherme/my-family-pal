@@ -43,6 +43,8 @@ export interface SessionExercise {
   /** Estimated 1RM shown under the name: the current estimate, or the one of the last session. */
   readonly oneRm?: { readonly kg: number; readonly fromLastSession: boolean } | null;
   readonly best?: PreviousBest;
+  /** Sets of a saved session that were records, as the service says; before saving they follow from `best`. */
+  readonly records?: ReadonlyArray<number>;
 }
 
 /** Rest running between sets (kept on the device: the contract does not carry it). */
@@ -98,6 +100,27 @@ export interface FinishOptions {
   readonly finishedAt: string;
 }
 
+/** What a saved session can still take to its workout (RN-SAU-EXECUCAO-018). */
+export interface WorkoutTake {
+  readonly updateWorkout?: boolean;
+  readonly useTodayLoadsAsTargets?: boolean;
+  readonly saveAsNewWorkoutName?: string;
+}
+
+/** A workout already saved, opened from the assistant to be read (RF-SAU-EXECUCAO-017). */
+export interface SavedSession {
+  readonly sessionId: string;
+  readonly memberId: string;
+  /** Null: free workout. */
+  readonly workoutName: string | null;
+  readonly performedAt: string;
+  readonly summary: SessionSummary;
+  /** Null when there is nothing to take, or when the workout changed after the session. */
+  readonly changes: (SessionChanges & { readonly loadsDiffer: boolean }) | null;
+  /** Free workout that did not become a workout of the library yet. */
+  readonly canSaveAsWorkout: boolean;
+}
+
 export interface FinishResult {
   /** Next day of the plan ("Próximo: Dia 3, Pernas 1"). */
   readonly next: { readonly position: number | null; readonly workoutName: string } | null;
@@ -107,21 +130,29 @@ export interface FinishResult {
 
 /* --------------------------------------------------------------------------------------------- sets */
 
+/**
+ * How far the session in progress is, for the screens that only point to it (Treinos, the card of the main navigation):
+ * without what the library and the records say about each exercise.
+ */
+export interface SessionProgress extends Omit<ActiveSession, 'exercises'> {
+  readonly exercises: ReadonlyArray<Pick<SessionExercise, 'exerciseId' | 'sets' | 'skipped'>>;
+}
+
 export const isDone = (set: SessionSet): boolean => !!set.completedAt;
 export const weighted = (ex: Pick<SessionExercise, 'logType'>): boolean => ex.logType === 'weight_reps';
 export const perDumbbell = (ex: Pick<SessionExercise, 'equipment'>): boolean => ex.equipment === 'dumbbell_pair';
 
-export const doneSets = (ex: SessionExercise): number => ex.sets.filter(isDone).length;
-export const pendingSet = (ex: SessionExercise): number => ex.sets.findIndex((s) => !isDone(s));
-export const isFinished = (ex: SessionExercise): boolean => !!ex.skipped || pendingSet(ex) < 0;
+export const doneSets = (ex: Pick<SessionExercise, 'sets'>): number => ex.sets.filter(isDone).length;
+export const pendingSet = (ex: Pick<SessionExercise, 'sets'>): number => ex.sets.findIndex((s) => !isDone(s));
+export const isFinished = (ex: Pick<SessionExercise, 'sets' | 'skipped'>): boolean => !!ex.skipped || pendingSet(ex) < 0;
 
 /** Sets of the session; of a skipped exercise only the ones done count, so the total is never below the sets done. */
 export const totalSetCount = (s: ActiveSession): number => s.exercises.reduce((n, e) => n + (e.skipped ? doneSets(e) : e.sets.length), 0);
 export const doneSetCount = (s: ActiveSession): number => s.exercises.reduce((n, e) => n + doneSets(e), 0);
-export const doneExerciseCount = (s: ActiveSession): number => s.exercises.filter((e) => !e.skipped && e.sets.length > 0 && pendingSet(e) < 0).length;
+export const doneExerciseCount = (s: SessionProgress): number => s.exercises.filter((e) => !e.skipped && e.sets.length > 0 && pendingSet(e) < 0).length;
 
 /** Exercise to show when the session opens: the saved one, else the first with sets to do. */
-export function currentExercise(s: ActiveSession): number {
+export function currentExercise(s: SessionProgress): number {
   if (s.current !== undefined && s.current >= 0 && s.current < s.exercises.length) return s.current;
   const i = s.exercises.findIndex((e) => !isFinished(e));
   return i < 0 ? Math.max(0, s.exercises.length - 1) : i;
@@ -368,6 +399,7 @@ export function withPreviousBest(ex: SessionExercise, best: PreviousBest | null 
  * of the session that reaches each new best gets the "Recorde" mark (RN-SAU-EXERCICIO-007).
  */
 export function recordSets(ex: SessionExercise): ReadonlySet<number> {
+  if (ex.records) return new Set(ex.records);
   const best = ex.best ?? {};
   const out = new Set<number>();
   const mark = (value: (x: SessionSet) => number | null | undefined, previous: number | undefined) => {
@@ -390,7 +422,7 @@ export function recordSets(ex: SessionExercise): ReadonlySet<number> {
   return out;
 }
 
-export const recordCount = (s: ActiveSession): number => s.exercises.reduce((n, e) => n + recordSets(e).size, 0);
+export const recordCount = (s: Pick<ActiveSession, 'exercises'>): number => s.exercises.reduce((n, e) => n + recordSets(e).size, 0);
 
 export interface SessionSummary {
   readonly durationMinutes: number;
@@ -401,6 +433,22 @@ export interface SessionSummary {
   readonly musclesSecondary: ReadonlyArray<Muscle>;
   /** Exercises with sets done, in the order they were done in the session. */
   readonly exercises: ReadonlyArray<SessionExercise>;
+}
+
+/**
+ * First set of each record of a saved session (heaviest load, estimated 1RM, most reps), the one the "Recorde" mark goes
+ * to. The volume of the exercise is of no single set, so it has no mark, as before saving.
+ */
+export function setsOfRecords(sets: ReadonlyArray<SessionSet>, kinds: ReadonlyArray<string>): number[] {
+  const value: Readonly<Record<string, (x: SessionSet) => number | null | undefined>> = { max_load: (x) => x.loadKg, max_estimated_1rm: setOneRm, max_reps: (x) => x.reps };
+  const marked = kinds.flatMap((kind) => {
+    const of = value[kind];
+    if (!of) return [];
+    const values = sets.map((x) => (isDone(x) ? (of(x) ?? 0) : 0));
+    const top = Math.max(0, ...values);
+    return top > 0 ? [values.indexOf(top)] : [];
+  });
+  return [...new Set(marked)].sort((a, b) => a - b);
 }
 
 /** The summary before saving (RF-SAU-EXECUCAO-007): computed on the device from the session. */
@@ -431,8 +479,18 @@ export const missingExercises = (s: ActiveSession): ReadonlyArray<string> =>
  */
 const nameInWorkout = (e: SessionExercise): string | null => (!e.skipped ? e.exerciseName : e.added ? null : (e.swappedFrom?.exerciseName ?? e.exerciseName));
 
+/** What a session changed of its workout, as the summary lists it. */
+export interface SessionChanges {
+  readonly swaps: ReadonlyArray<{ readonly from: string; readonly to: string }>;
+  readonly rests: ReadonlyArray<{ readonly name: string; readonly seconds: number }>;
+  /** Exercise names of each superset made today. */
+  readonly supersets: ReadonlyArray<ReadonlyArray<string>>;
+  /** Changes without a line of their own (exercises added, sets added or removed). */
+  readonly other: boolean;
+}
+
 /** Changes the person can take to the workout when saving (RF-SAU-EXECUCAO-008): the same ones the service applies. */
-export const sessionChanges = (s: ActiveSession) => {
+export const sessionChanges = (s: ActiveSession): SessionChanges => {
   const enters = s.exercises.filter((e) => nameInWorkout(e) === e.exerciseName);
   return {
     swaps: enters.filter((e) => e.swappedFrom).map((e) => ({ from: e.swappedFrom!.exerciseName, to: e.exerciseName })),

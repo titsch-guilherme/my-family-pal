@@ -1,0 +1,19 @@
+{
+ "formato": "mfp-revisao/1",
+ "modulo": "04-assistente-ia",
+ "rodada": "2026-12-24-r15",
+ "gerado_em": "2026-12-24T12:16:49",
+ "exportado_em": "2026-12-24T12:36:18Z",
+ "revisor": "Guilherme",
+ "comentario_geral": "Aprovado num cartão da thread \"Conduzir o treino pelo assistente\" em 2026-12-24 12:36 UTC (\"Aprovar\").",
+ "itens": {
+  "TELA:assistente-ia/Assistente": {
+   "decisao": "aprovado",
+   "feedback": "",
+   "hash": "55ad9041f5fe4f82",
+   "tipo": "TELA",
+   "id": "assistente-ia/Assistente",
+   "titulo": "Assistente"
+  }
+ }
+}

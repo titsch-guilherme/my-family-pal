@@ -22,7 +22,8 @@ export function openPackagedIndex(dir = fileURLToPath(new URL('.', import.meta.u
  * The packaged index opened on the first search, not when the container is built: the projector Lambda shares the
  * composition root but never searches, and its bundle has no index (it failed at init without this).
  */
-export function lazyIndex(open: () => BaseSearchIndex = openPackagedIndex): { search: BaseSearchIndex['search'] } {
+export function lazyIndex(open: () => BaseSearchIndex = openPackagedIndex): Pick<BaseSearchIndex, 'search' | 'update'> {
   let index: BaseSearchIndex | undefined;
-  return { search: (q) => (index ??= open()).search(q) };
+  const opened = () => (index ??= open());
+  return { search: (q) => opened().search(q), update: (items) => opened().update(items) };
 }

@@ -76,6 +76,18 @@ describe('HTTP session gateway (x-result answers)', () => {
     expect(calls.filter((c) => c.path.endsWith('/GetExerciseHistory'))).toHaveLength(1);
   });
 
+  it('[RF-SAU-EXECUCAO-015] C01 the card and Treinos read only the session, however many exercises it has', async () => {
+    const sets = [{ setIndex: 1, reps: 10 }, { setIndex: 0, reps: 12, loadKg: 14, completedAt: '2026-12-08T12:50:00Z' }];
+    const { http, calls } = fakeHttp({ ...context, GetActiveWorkoutSession: { session: { ...wire, workoutName: 'Puxar 1', exercises: [{ exerciseId: 'dumbbell-pullover', sets }, { exerciseId: 'push-up', sets, skipped: true }] } } });
+    const read = await createHttpSessionGateway(http, createHttpHousehold(http)).getSessionProgress('m-1');
+    expect(read?.workoutName).toBe('Puxar 1');
+    expect(read?.exercises).toEqual([
+      { exerciseId: 'dumbbell-pullover', sets: [{ reps: 12, loadKg: 14, completedAt: '2026-12-08T12:50:00Z' }, { reps: 10 }] },
+      { exerciseId: 'push-up', sets: [{ reps: 12, loadKg: 14, completedAt: '2026-12-08T12:50:00Z' }, { reps: 10 }], skipped: true },
+    ]);
+    expect(calls.map((c) => c.path.split('/').pop()).filter((name) => !(name! in context))).toEqual(['GetActiveWorkoutSession']);
+  });
+
   it('follows the revision LogWorkoutSet answers', async () => {
     const { http } = fakeHttp({ ...context, LogWorkoutSet: { status: 'completed', aggregateId: 's-1', result: { revision: 7, restSeconds: 90 } } });
     const gateway = createHttpSessionGateway(http, createHttpHousehold(http));

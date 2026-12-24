@@ -32,15 +32,18 @@ admin.command(AdminBlockFamily, blockFamily(deps), ({ familyId }) => ({ target: 
 - **Terceiro argumento:** sobre quem a operação age, para a trilha. É chamado antes e de novo com o resultado, quando só ele tem o nome ou o id.
 - **`execute` devolve `{ result, changes }`** e recebe `{ ctx, idempotency }`, para o serviço que grava estado e outbox na mesma transação.
 - **`changes`** diz só à trilha o que mudou, campo a campo; não vai na resposta. Nunca o valor de um dado de saúde.
-- **IaC:** `managementVariables`, `grantManagement` e `managementRoutes`, em [`management-access.ts`](../../infra/lib/services/management-access.ts), com `BackofficeStack.management`.
+- **Dado sensível** (`requiresActiveReveal`): `whileRevealed({ reveals, clock }, memberOf, command)` responde 403 `sensitive_not_revealed` nas duas etapas sem revelação ativa daquele membro; `DynamoReveals` lê a cópia que o projetor do serviço guarda na tabela `-read`.
+- **Espelho de um command da família** (RN-BKO-API-003): ver `application/admin-mirror.ts` do `servico-alimentacao`, com a prévia que roda o caso de uso sem gravar.
+- **IaC:** `managementFunctions` cria as duas funções de um serviço que espelha a família; `managementVariables`, `grantManagement` e `managementRoutes` são as peças, em [`management-access.ts`](../../infra/lib/services/management-access.ts), com `BackofficeStack.management`.
 
 ## O que o pacote faz em cada chamada
 
 1. Lê o operador no pool, confere o canal, as 8 horas de sessão e o papel. Papel mudado vale na próxima chamada.
 2. Recusa com `sensitive_param_in_url` o termo ou o motivo na URL. Aceita-os em `X-Mfp-Admin-Params`: JSON em UTF-8, base64url, com as regras do contrato (`DEC-437`).
 3. Sem o motivo que o contrato pede, responde `reason_required`.
-4. No command de duas etapas, `dryRun` devolve o efeito e um `confirmationId` de uso único, válido por 5 minutos.
-5. Grava a trilha: `requested` antes de um command agir, e o resultado depois. Sem trilha, nada muda e nenhum dado sai.
+4. No command de duas etapas, `dryRun` devolve o efeito e um `confirmationId` de uso único, válido por 5 minutos. No canal `mcp`, a ação que pede a passkey guarda também o que o operador vai ler, e só executa depois da aprovação dela no painel (`ConfirmationStore.approve`); o login recente não conta (`DEC-1460`).
+5. Recusa com `dashboard_only`, fora do canal `web`, a operação cujo contrato tem `x-mcp.tool: null`.
+6. Grava a trilha: `requested` antes de um command agir, e o resultado depois. Sem trilha, nada muda e nenhum dado sai.
 
 O termo buscado e o motivo só vão para a trilha, nunca para o log.
 
@@ -48,4 +51,4 @@ O termo buscado e o motivo só vão para a trilha, nunca para o log.
 
 ## Testes (`pnpm test`)
 
-`queries.test.ts` e `commands.test.ts` usam contratos reais por HTTP; `aws.test.ts`, as tabelas e as variáveis. A leitura do pool é provada nos testes do `servico-backoffice`.
+`queries.test.ts` e `commands.test.ts` usam contratos reais por HTTP; `reveal.test.ts`, o dado sensível; `aws.test.ts`, as tabelas e as variáveis. A leitura do pool é provada nos testes do `servico-backoffice`.

@@ -1,6 +1,6 @@
 import type { CognitoAuthConfig } from '../adapters/outbound/auth/cognito-authenticator.ts';
 import type { BedrockConfig } from '../adapters/outbound/llm/bedrock-language-model.ts';
-import { DEFAULT_TURN_LIMITS, TURN_LIMIT_RANGES, type ModelPrices, type TurnLimits } from '../domain/limits.ts';
+import { DEFAULT_OUTPUT_TOKENS, type ModelPrices } from '../domain/limits.ts';
 import type { RequestQuota } from '../ports/usage-repository.ts';
 
 export type StoreKind = 'memory' | 'dynamodb';
@@ -11,6 +11,8 @@ export interface Config {
   readonly store: StoreKind;
   /** Table `mfp-<env>-agente` (injected by the IaC). */
   readonly tableName: string | undefined;
+  /** Of the conversations that people send to the team. */
+  readonly sharedTableName: string | undefined;
   /** Bucket of the photos waiting to be read. `undefined`: no photos in this environment. */
   readonly photoBucket: string | undefined;
   readonly port: number;
@@ -20,10 +22,8 @@ export interface Config {
   readonly cognito: CognitoAuthConfig | undefined;
   /** `undefined`: no model in this environment, and the assistant answers nobody. */
   readonly model: (BedrockConfig & { readonly prices: ModelPrices }) | undefined;
-  readonly limits: TurnLimits;
+  readonly outputTokensPerCall: number;
   readonly quota: RequestQuota;
-  /** Monthly limit of a family, in millionths of a dollar. */
-  readonly monthlyFamilyCost: number;
   readonly version: string;
   readonly logLevel: string | undefined;
   readonly pseudonymSecret: string | undefined;
@@ -44,17 +44,6 @@ const numberIn = (vars: Vars, name: string, fallback: number, [min, max]: readon
   const value = Number(raw);
   if (!Number.isFinite(value) || value < min || value > max) throw new Error(`${name} must be between ${min} and ${max}.`);
   return value;
-};
-
-const limitsOf = (vars: Vars): TurnLimits => {
-  const limit = (name: string, key: keyof TurnLimits): number => numberIn(vars, name, DEFAULT_TURN_LIMITS[key], TURN_LIMIT_RANGES[key]);
-  return {
-    toolCalls: limit('TURN_TOOL_CALLS', 'toolCalls'),
-    modelCalls: limit('TURN_MODEL_CALLS', 'modelCalls'),
-    durationMs: limit('TURN_DURATION_MS', 'durationMs'),
-    inputTokens: limit('TURN_INPUT_TOKENS', 'inputTokens'),
-    outputTokensPerCall: limit('TURN_OUTPUT_TOKENS', 'outputTokensPerCall'),
-  };
 };
 
 /** Inference profile of the United States. `global.` and the other geographies would take conversations out of it (DEC-1001). */
@@ -87,7 +76,7 @@ export const loadConfig = (vars: Vars): Config => {
   const store = (vars.STORE ?? (local ? 'memory' : 'dynamodb')) as StoreKind;
   if (store !== 'memory' && store !== 'dynamodb') throw new Error(`Invalid STORE: ${String(store)}`);
   if (store === 'memory' && !local) throw new Error(`STORE=memory is only allowed in local/test (env=${env}).`);
-  if (store === 'dynamodb' && !vars.TABLE_NAME) throw new Error('TABLE_NAME is required with STORE=dynamodb.');
+  if (store === 'dynamodb' && !(vars.TABLE_NAME && vars.SHARED_TABLE_NAME)) throw new Error('TABLE_NAME and SHARED_TABLE_NAME are required with STORE=dynamodb.');
 
   const apiBaseUrl = vars.API_BASE_URL ?? (local ? 'http://127.0.0.1:4000' : undefined);
   if (!apiBaseUrl) throw new Error('API_BASE_URL is required.');
@@ -99,14 +88,14 @@ export const loadConfig = (vars: Vars): Config => {
     env,
     store,
     tableName: vars.TABLE_NAME,
+    sharedTableName: vars.SHARED_TABLE_NAME,
     photoBucket: vars.PHOTO_BUCKET || undefined,
     port: Number(vars.PORT ?? 8080),
     apiBaseUrl,
     cognito,
     model: modelOf(vars, local),
-    limits: limitsOf(vars),
+    outputTokensPerCall: numberIn(vars, 'TURN_OUTPUT_TOKENS', DEFAULT_OUTPUT_TOKENS, [200, 8_000]),
     quota: { perMinute: numberIn(vars, 'REQUESTS_PER_MINUTE', 10, [1, 60]), perDay: numberIn(vars, 'REQUESTS_PER_DAY', 200, [1, 2_000]) },
-    monthlyFamilyCost: Math.round(numberIn(vars, 'FAMILY_MONTHLY_USD', 3, [0, 100]) * 1_000_000),
     version: vars.SERVICE_VERSION ?? 'dev',
     logLevel: vars.LOG_LEVEL,
     pseudonymSecret: vars.PSEUDONYM_SECRET,

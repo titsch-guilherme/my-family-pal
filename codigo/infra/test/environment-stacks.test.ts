@@ -10,7 +10,7 @@ import { join } from 'node:path';
 import { afterAll, describe, expect, it } from 'vitest';
 import { WILDCARD_RESOURCE_ACTIONS } from '../lib/nag.ts';
 
-type Statement = { Effect: string; Action: string | string[]; Resource: unknown };
+type Statement = { Effect: string; Action: string | string[]; Resource: unknown; Condition?: unknown };
 type Resource = { Type: string; Properties?: Record<string, unknown> };
 type StackTemplate = { name: string; resources: Record<string, Resource> };
 
@@ -74,6 +74,9 @@ const PUBLIC_ROUTES = {
     'POST /api/waitlist/v1/unsubscribe',
   ],
   dev: [
+    // The MCP server checks the token itself: its 401 says where to sign in (ADR-0062).
+    'ANY /mcp',
+    'GET /.well-known/oauth-protected-resource/mcp',
     'POST /api/auth/v1/session',
     'POST /api/backoffice/v1/commands/CreateTestOperator',
     'POST /api/backoffice/v1/commands/DeleteTestOperator',
@@ -84,7 +87,9 @@ const PUBLIC_ROUTES = {
 
 /** Functions allowed to write the write table of their service (policy id prefix in the service stack). */
 // BaseCatalogLoad: the base food catalog load applied at deploy, partition CATALOG#base only (ADR-0074 item 3).
-const WRITE_TABLE_WRITERS = ['Command', 'TestAccountPurge', 'InviteExpiry', 'Notifications', 'BaseCatalogLoad'];
+// ManagementCommand and CatalogBatch: the operators' commands on the base catalog and their batches, with no access to a family's partition (ADR-0061).
+// AdminCommand: the commands of the backoffice, one function per service that has them (ADR-0061).
+const WRITE_TABLE_WRITERS = ['Command', 'AdminCommand', 'TestAccountPurge', 'InviteExpiry', 'Notifications', 'BaseCatalogLoad', 'ManagementCommand', 'CatalogBatch'];
 const WRITE_ACTIONS = ['dynamodb:PutItem', 'dynamodb:UpdateItem', 'dynamodb:DeleteItem', 'dynamodb:BatchWriteItem'];
 
 describe.each(['dev', 'prod'] as const)('environment app %s', (env) => {
@@ -99,6 +104,7 @@ describe.each(['dev', 'prod'] as const)('environment app %s', (env) => {
       'svc-identidade-familia',
       'svc-lista-de-espera',
       'svc-saude',
+      'svc-tarefas-e-calendario',
     ]);
   });
 
@@ -137,21 +143,43 @@ describe.each(['dev', 'prod'] as const)('environment app %s', (env) => {
       expect(method).toMatchObject({
         AuthorizationType: 'COGNITO_USER_POOLS',
         AuthorizationScopes: ['mfp-agent/chat'],
-        Integration: { ResponseTransferMode: 'STREAM', TimeoutInMillis: 90_000 },
+        Integration: { ResponseTransferMode: 'STREAM', TimeoutInMillis: 150_000 },
       });
       expect(JSON.stringify(method.Integration['Uri'])).toContain('response-streaming-invocations');
     }
+    // The team may let a request take up to 120 s (RN-BKO-USOIA-007): cut before, its end and its cost are never stored.
+    const chat = ofType(stack, 'AWS::Lambda::Function').find(([id]) => id.startsWith('Chat'))!;
+    expect(chat[1].Properties?.['Timeout']).toBe(150);
   });
 
   it.runIf(env === 'dev')('svc-agente: reaches its own table and nothing of the other services', () => {
     const stack = services.find((s) => s.name === 'mfp-dev-svc-agente')!;
-    const tables = statements(stack).filter((s) => actions(s).some((action) => action.startsWith('dynamodb:')));
-    // The answers, and the erasure of a deleted account.
-    expect(tables).toHaveLength(2);
+    // The operators' side has a case of its own.
+    const tables = statements(stack).filter((s) => actions(s).some((action) => action.startsWith('dynamodb:')) && !s.id.startsWith('Admin'));
+    expect(tables.length).toBeGreaterThan(0);
     for (const table of tables) {
       expect(actions(table)).not.toContain('dynamodb:Scan');
       expect(new Set(JSON.stringify(table.Resource).match(/mfp-dev-[a-z-]+/g))).toEqual(new Set(['mfp-dev-svc-agente-data']));
     }
+  });
+
+  it.runIf(env === 'dev')('svc-agente: no function reads what a person sent to the team (ADR-0053 §5)', () => {
+    const stack = services.find((s) => s.name === 'mfp-dev-svc-agente')!;
+    const onCopies = statements(stack).filter((s) => JSON.stringify(s.Resource).includes('SharedTable') && actions(s).some((action) => action.startsWith('dynamodb:')));
+    const reads = onCopies.filter((s) => !actions(s).every((action) => ['dynamodb:PutItem', 'dynamodb:DeleteItem', 'dynamodb:BatchWriteItem'].includes(action)));
+    // The answers and the erasure of a deleted account look for the copies to delete.
+    expect(reads).toHaveLength(2);
+    for (const read of reads) {
+      expect(actions(read)).toEqual(['dynamodb:Query']);
+      expect(read.Condition).toEqual({
+        'ForAllValues:StringEquals': { 'dynamodb:Attributes': ['PK', 'SK', 'conversationId'] },
+        StringEquals: { 'dynamodb:Select': 'SPECIFIC_ATTRIBUTES' },
+      });
+    }
+    // A write of a single item can return the one it replaces or deletes.
+    const writesOfOne = onCopies.filter((s) => actions(s).some((action) => ['dynamodb:PutItem', 'dynamodb:DeleteItem'].includes(action)));
+    expect(writesOfOne).toHaveLength(1);
+    expect(writesOfOne[0]!.Condition).toEqual({ StringEqualsIfExists: { 'dynamodb:ReturnValues': 'NONE' } });
   });
 
   it.runIf(env === 'dev')('svc-agente: a photo is private, short-lived and only of the chat (ADR-0055)', () => {
@@ -198,11 +226,33 @@ describe.each(['dev', 'prod'] as const)('environment app %s', (env) => {
     expect(policy.ContentFiltersTierConfig).toEqual({ TierName: 'STANDARD' });
   });
 
-  it.runIf(env === 'dev')('svc-agente: a deleted account, and no other event, reaches the erasure of the history', () => {
+  it.runIf(env === 'dev')('svc-agente: a proposal saved only in part reaches the alarms (ADR-0054 §5)', () => {
+    const stack = services.find((s) => s.name === 'mfp-dev-svc-agente')!;
+    const [, filter] = ofType(stack, 'AWS::Logs::MetricFilter')[0]!;
+    expect(filter.Properties).toMatchObject({ FilterPattern: '{ $.event = "proposal.not_undone" }', MetricTransformations: [{ MetricName: 'ProposalNotUndone', MetricValue: '1' }] });
+    expect(ofType(stack, 'AWS::CloudWatch::Alarm').map(([, r]) => r.Properties)).toContainEqual(expect.objectContaining({ MetricName: 'ProposalNotUndone', Threshold: 0, AlarmActions: [expect.anything()] }));
+  });
+
+  it.runIf(env === 'dev')('svc-agente: a deleted account or family, and no other event, reaches the erasure of the history', () => {
     const stack = services.find((s) => s.name === 'mfp-dev-svc-agente')!;
     const [[, rule], ...others] = ofType(stack, 'AWS::Events::Rule') as [[string, Resource]];
     expect(others).toEqual([]);
-    expect(rule.Properties?.['EventPattern']).toEqual({ source: ['mfp/servico-identidade-familia'], 'detail-type': [{ prefix: 'mfp.family.UserAccountDeleted.' }] });
+    expect(rule.Properties?.['EventPattern']).toEqual({ source: ['mfp/servico-identidade-familia'], 'detail-type': [{ prefix: 'mfp.family.UserAccountDeleted.' }, { prefix: 'mfp.family.FamilyDeleted.' }] });
+  });
+
+  it.runIf(env === 'dev')('svc-agente: the operators reach the counts and the settings, never a conversation, and the chat cannot change the settings', () => {
+    const stack = services.find((s) => s.name === 'mfp-dev-svc-agente')!;
+    const keys = (statement: Statement): string => JSON.stringify(statement.Condition ?? 'every key');
+    const onTable = statements(stack).filter((s) => JSON.stringify(s.Resource).includes('mfp-dev-svc-agente-data'));
+    const operators = onTable.filter(({ id }) => id.startsWith('Admin'));
+    for (const statement of operators) {
+      if (JSON.stringify(statement.Resource).includes('/index/')) expect(JSON.stringify(statement.Resource)).toContain('/index/byMonth');
+      else expect(keys(statement)).toMatch(/^\{"ForAllValues:StringLike":\{"dynamodb:LeadingKeys":\["SETTINGS\*"(,"USAGE#CUTS")?(,"IDEMPOTENCY#\*")?\]\}\}$/);
+    }
+    const writers = operators.filter((s) => actions(s).some((a) => a !== 'dynamodb:GetItem' && a !== 'dynamodb:Query'));
+    expect(writers.map(({ id }) => id)).toEqual([expect.stringMatching(/^AdminCommand/)]);
+    const denied = onTable.filter((s) => s.Effect === 'Deny');
+    expect(denied.map((s) => [s.id.startsWith('Chat'), keys(s)])).toEqual([[true, '{"ForAnyValue:StringLike":{"dynamodb:LeadingKeys":["SETTINGS*"]}}']]);
   });
 
   it.runIf(env === 'dev')('the web origin lets the web-app call the API of the assistant', () => {
@@ -211,7 +261,7 @@ describe.each(['dev', 'prod'] as const)('environment app %s', (env) => {
     expect(JSON.stringify(amplify.Properties?.['CustomHeaders'])).toMatch(/connect-src[^;]*dataplane[^;]*mfpdevagentapiid[^;]*mfp-dev-agente-photos-444444444444\.s3\.us-east-1/i);
   });
 
-  it.each(['svc-alimentacao', 'svc-identidade-familia', 'svc-lista-de-espera', 'svc-saude'])(
+  it.each(['svc-alimentacao', 'svc-identidade-familia', 'svc-lista-de-espera', 'svc-saude', 'svc-tarefas-e-calendario'])(
     '%s: only the functions that own the writes can write the write table',
     (service) => {
       const stack = services.find((s) => s.name === `mfp-${env}-${service}`)!;
@@ -224,7 +274,45 @@ describe.each(['dev', 'prod'] as const)('environment app %s', (env) => {
     },
   );
 
-  it.each(['svc-alimentacao', 'svc-identidade-familia', 'svc-lista-de-espera', 'svc-saude'])(
+  it('RN-BKO-CATBASE-001: the operators reach only the base catalog of the nutrition tables, where there is a backoffice', () => {
+    const tables = statements(services.find((s) => s.name === `mfp-${env}-svc-alimentacao`)!).filter((s) => /^(Management|CatalogBatch)/.test(s.id) && /WriteTable|ReadTable/.test(JSON.stringify(s.Resource)));
+    const reach = tables.map((s) => [s.id.replace(/ServiceRole.*/, ''), actions(s), s.Condition]);
+    const partitions = (...keys: string[]) => ({ 'ForAllValues:StringLike': { 'dynamodb:LeadingKeys': keys } });
+    expect(reach).toEqual(
+      env === 'dev'
+        ? [
+            ['ManagementCommand', ['dynamodb:GetItem', 'dynamodb:PutItem', 'dynamodb:DeleteItem', 'dynamodb:UpdateItem'], partitions('CATALOG#*', 'IDEMP#*')],
+            ['ManagementQuery', ['dynamodb:GetItem', 'dynamodb:BatchGetItem', 'dynamodb:Query'], partitions('CATALOG#*')],
+            ['CatalogBatch', ['dynamodb:GetItem', 'dynamodb:BatchGetItem', 'dynamodb:Query', 'dynamodb:PutItem', 'dynamodb:BatchWriteItem', 'dynamodb:DeleteItem'], partitions('CATALOG#*')],
+          ]
+        : [],
+    );
+  });
+
+  it('RF-BKO-CATBASE-002: the files of the batches are private, kept for 30 days and sent only from the dashboard', () => {
+    const buckets = ofType(services.find((s) => s.name === `mfp-${env}-svc-alimentacao`)!, 'AWS::S3::Bucket');
+    expect(buckets).toHaveLength(env === 'dev' ? 1 : 0);
+    for (const [, { Properties }] of buckets) {
+      expect(Properties).toMatchObject({
+        PublicAccessBlockConfiguration: { BlockPublicAcls: true, BlockPublicPolicy: true, IgnorePublicAcls: true, RestrictPublicBuckets: true },
+        LifecycleConfiguration: { Rules: [{ ExpirationInDays: 30, Status: 'Enabled' }] },
+        CorsConfiguration: { CorsRules: [{ AllowedMethods: ['PUT'] }] },
+      });
+      expect(JSON.stringify(Properties?.['CorsConfiguration'])).toContain('https://admin.dev.my-family-pal.com');
+      expect(JSON.stringify(Properties?.['CorsConfiguration'])).not.toContain('"*"');
+    }
+  });
+
+  it.runIf(env === 'dev')('ADR-0061: every operation of the base catalog has its own route on the management API', () => {
+    const served = (side: string) =>
+      [...readFileSync(new URL(`../../servicos/servicos-cqrs/servico-alimentacao/${side}/src/adapters/inbound/http/management-routes.ts`, import.meta.url), 'utf8').matchAll(/admin\.(?:command|query)\((\w+)/g)].map(([, name]) => name);
+    const routes = stacks.flatMap((stack) => ofType(stack, 'AWS::ApiGatewayV2::Route')).map(([, r]) => String(r.Properties?.['RouteKey']));
+    const expected = [...served('command-side').map((name) => `POST /api/nutrition/v1/commands/${name}`), ...served('query-side').map((name) => `GET /api/nutrition/v1/queries/${name}`)];
+    expect(expected.length).toBeGreaterThan(0);
+    expect(routes.filter((key) => key.includes('/Admin') && key.includes('/nutrition/')).sort()).toEqual(expected.sort());
+  });
+
+  it.each(['svc-alimentacao', 'svc-identidade-familia', 'svc-lista-de-espera', 'svc-saude', 'svc-tarefas-e-calendario'])(
     '%s: every queue is a DLQ or has one, every queue requires TLS and the outbox Pipe has a DLQ',
     (service) => {
       const stack = services.find((s) => s.name === `mfp-${env}-${service}`)!;

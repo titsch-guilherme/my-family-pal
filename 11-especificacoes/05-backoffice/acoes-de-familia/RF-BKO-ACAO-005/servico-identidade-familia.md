@@ -1,14 +1,14 @@
 ---
 id: ESP-RF-BKO-ACAO-005-servico-identidade-familia
-status: a fazer   # a fazer | em implementação | implementada | a atualizar | obsoleta
+status: em implementação   # a fazer | em implementação | implementada | a atualizar | obsoleta
 prontidao: pronta   # gerado
-responsavel: 
+responsavel: Implementar as ações de família no backoffice
 rf: RF-BKO-ACAO-005
 componente: servico-identidade-familia
 deriva_de: [01-requisitos-funcionais/05-backoffice/capacidades/acoes-de-familia/historias-de-usuario, 10-revisoes-de-requisitos/05-backoffice]
 afeta: [servico-identidade-familia]
 base: 19e394cede732134
-atualizado: 2026-12-23
+atualizado: 2026-12-24
 ---
 
 # RF-BKO-ACAO-005 · servico-identidade-familia — Promover adulto a administrador da família
@@ -102,3 +102,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 |---|---|---|
 | 2026-12-23 | criada | gerada a partir do RF aprovado |
 | 2026-12-23 | base alterada | Cenário `Dependente não pode ser promovido` (5bd3ac8f→92b883c6); Cenário `Promover` (5d211473→4c7ffbe1) |
+| 2026-12-24 | status a fazer → em implementação | Implementar as ações de família no backoffice |

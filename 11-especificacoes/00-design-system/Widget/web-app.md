@@ -7,8 +7,8 @@ componente_ds: Widget
 componente: web-app
 deriva_de: [05-design/design-system/componentes/3-aprovado/Widget]
 afeta: [web-app]
-base: 6b777bd4e9054810
-atualizado: 2026-12-22
+base: 4a164ff3fa7353b8
+atualizado: 2026-12-24
 ---
 
 # Widget · web-app
@@ -33,6 +33,7 @@ _Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numer
 
 - `.mfp-widget`: gap 8px · min-height 168px · padding 16px · border 1px solid var(--mfp-border-default) · border-radius 28px · font inherit
 - `.mfp-widget--square`: min-height 0
+- `.mfp-widget--square`: min-height auto
 - `.mfp-widget--circle`: width 100% · max-width 220px
 - `.mfp-widget__head`: gap 8px · min-width 0
 - `.mfp-widget__icon`: width 28px · height 28px · border-radius 999px
@@ -50,8 +51,8 @@ _Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numer
 
 ## 3. Quem depende
 
-- **Telas:** InicioPainel.
-- **RFs:** RF-INI-PAINEL-001, RF-INI-PAINEL-002, RF-INI-PAINEL-003, RF-INI-PAINEL-004, RF-INI-PAINEL-005, RF-INI-PAINEL-006, RF-INI-PAINEL-007, RF-INI-PAINEL-008, RF-INI-PAINEL-009, RF-INI-PAINEL-010, RF-INI-PAINEL-011, RF-INI-PAINEL-012, RF-INI-PASSOS-004, RF-INI-RESUMO-001, RF-INI-RESUMO-002, RF-INI-RESUMO-005, RF-INI-RESUMO-006, RF-INI-RESUMO-007. As specs de tela desses RFs em `web-app` esperam este componente pronto (ou fazem um stub local temporário, registrado nas notas).
+- **Telas:** InicioPainel, QuadroTarefas.
+- **RFs:** RF-INI-PAINEL-001, RF-INI-PAINEL-002, RF-INI-PAINEL-003, RF-INI-PAINEL-004, RF-INI-PAINEL-005, RF-INI-PAINEL-006, RF-INI-PAINEL-007, RF-INI-PAINEL-008, RF-INI-PAINEL-009, RF-INI-PAINEL-010, RF-INI-PAINEL-011, RF-INI-PAINEL-012, RF-INI-PASSOS-004, RF-INI-RESUMO-001, RF-INI-RESUMO-002, RF-INI-RESUMO-005, RF-INI-RESUMO-006, RF-INI-RESUMO-007, RF-TAR-CHORE-002, RF-TAR-CHORE-003, RF-TAR-CHORE-005, RF-TAR-HABITO-001, RF-TAR-LEMBRETE-004, RF-TAR-QUADRO-001, RF-TAR-QUADRO-002, RF-TAR-QUADRO-003, RF-TAR-QUADRO-004, RF-TAR-QUADRO-005, RF-TAR-QUADRO-006, RF-TAR-QUADRO-007, RF-TAR-QUADRO-008, RF-TAR-QUADRO-009, RF-TAR-QUADRO-010, RF-TAR-ROTINA-002. As specs de tela desses RFs em `web-app` esperam este componente pronto (ou fazem um stub local temporário, registrado nas notas).
 
 ## 4. Verificação
 
@@ -63,7 +64,7 @@ _Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numer
 
 | Tipo | Artefato | Hash |
 |---|---|---|
-| Componente | `Widget` | `322dbe14ab5ce256` |
+| Componente | `Widget` | `0a61678c72b64566` |
 <!-- gerado:fim -->
 
 ## Notas de implementação
@@ -77,3 +78,5 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | Data | Evento | Detalhe |
 |---|---|---|
 | 2026-12-22 | criada | gerada a partir do componente do design system |
+| 2026-12-24 | base alterada | Componente `Widget` (322dbe14→37e87a4e) |
+| 2026-12-24 | base alterada | Componente `Widget` (37e87a4e→0a61678c) |

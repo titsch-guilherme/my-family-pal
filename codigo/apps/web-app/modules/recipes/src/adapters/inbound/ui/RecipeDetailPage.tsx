@@ -16,7 +16,7 @@ import { Loading, RecipeBar } from './RecipeBar.tsx';
 import { factsRows, SplitOf } from './recipe-view.tsx';
 import { RESTRICTIONS } from '../../../domain/reference-names.generated.ts';
 import { t } from './texts.ts';
-import { errorCode, useFavoriteRecipes, useMyRestrictions, useRecipe, useRecipeAction, useRecipesContext } from './use-recipes.ts';
+import { errorCode, recipesKeys, useFavoriteRecipes, useMyRestrictions, useRecipe, useRecipeAction, useRecipesContext } from './use-recipes.ts';
 
 /** The restriction of the member that excludes the allergen ("intolerância à lactose"). */
 const restrictionFor = (allergen: string, restrictions: readonly string[]) => restrictions.find((id) => (RESTRICTIONS.find((r) => r.id === id)?.allergens as readonly string[] | undefined)?.includes(allergen));
@@ -42,7 +42,7 @@ export function RecipeDetailPage() {
   if (context.isPending || recipe.isPending) {
     return (
       <Screen centered gap={4} topBar={<RecipeBar title={t.nav.recipes} back={back} />}>
-        <Loading />
+        <Loading shape="item" />
       </Screen>
     );
   }
@@ -68,7 +68,7 @@ export function RecipeDetailPage() {
     if (done.ok) snackbar({ text: favorite ? t.recipes.unmarkFavorite : t.recipes.markFavorite });
   };
   const remove = async () => {
-    const done = await action.run(() => gateway.deleteRecipe(ctx.familyId, r.recipeId));
+    const done = await action.run(() => gateway.deleteRecipe(ctx.familyId, r.recipeId), recipesKeys.recipe(ctx.familyId, recipeId));
     setDeleteOpen(false);
     if (done.ok) {
       snackbar({ text: t.recipes.deleted });

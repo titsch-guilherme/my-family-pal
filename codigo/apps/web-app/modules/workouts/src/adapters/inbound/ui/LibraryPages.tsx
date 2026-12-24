@@ -12,6 +12,7 @@ import { EQUIPMENT_FILTERS, MUSCLE_FILTERS, equipmentOfFilter, matchesFilters, m
 import { swapExercise, workoutInput } from '../../../domain/plan.ts';
 import { EQUIPMENT, MUSCLES, timerModeOf, type DoneSet, type Equipment, type Exercise, type ExerciseHistoryItem, type ExerciseSummary, type Muscle, type PersonalRecord, type RecordKind } from '../../../domain/workouts.ts';
 import { CREATED_RETRIES, CREATED_RETRY_MS, DumbbellIcon, ExerciseArt, FiltersIcon, LoadState, PlusIcon, SearchIcon, TrashIcon, EditIcon, keys, memberParam, useCommand, useHousehold, useMember, withParams, WorkoutsTopBar } from './library-common.tsx';
+import { ExerciseVideoCard } from './ExerciseVideoCard.tsx';
 import { doneSets, dot, equipment, exerciseMeta, kg, list, logType, longDate, lowerFirst, muscle, num, setsLine, shortDate } from './library-format.ts';
 import { muscleMapLabels } from './plan-sheets.tsx';
 import { loadUnitLabel, useLoadUnit } from './load-unit.ts';
@@ -40,7 +41,7 @@ function useContext_(): Context {
   const [params] = useSearchParams();
   const proto = useProtoState();
   const swap = params.get('swap') ?? (proto === 'trocar' ? 'w-pull-1:1' : null);
-  const add = params.get('add') ?? (proto && ['lista', 'ingles', 'filtro', 'filtros', 'detalhe', 'criar'].includes(proto) ? 'w-legs-1' : null);
+  const add = params.get('add') ?? (proto && ['lista', 'ingles', 'filtro', 'filtros', 'detalhe', 'detalheVideo', 'criar'].includes(proto) ? 'w-legs-1' : null);
   return {
     add: swap ? null : add,
     day: params.get('day') ?? (proto && !params.get('add') && add ? '3' : null),
@@ -632,6 +633,7 @@ export function ExerciseDetailPage() {
           <div className="bl-hero" role="img" aria-label={heroLabel()}>
             <DumbbellIcon />
           </div>
+          <ExerciseVideoCard exercise={x} household={household.data} />
           <dl className="bl-facts">
             <dt>{t.exercises.equipment}</dt>
             <dd>{x.equipment === 'dumbbell_pair' ? t.exercises.equipmentPerDumbbell(equipment(x.equipment)) : equipment(x.equipment)}</dd>

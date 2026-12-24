@@ -3,7 +3,10 @@
 // gateways (rules in rf-sau-execucao-016-regras.test.ts). C11 (outside the app) is mobile only.
 import { cleanup, fireEvent, screen, waitFor, within } from '@testing-library/react';
 import { afterEach, describe, expect, it } from 'vitest';
+import { createHttpHousehold } from '../src/adapters/outbound/http-household.ts';
+import { createHttpSessionGateway } from '../src/adapters/outbound/http-session-gateway.ts';
 import type { FakeWorkouts } from '../src/di/local-adapters.local.ts';
+import { recordingHttp } from './health-contract.ts';
 import { click, heading, open, sessionOf, type } from './session-helpers.ts';
 
 afterEach(cleanup);
@@ -177,6 +180,25 @@ describe('RF-SAU-EXECUCAO-016 Marcar a série por tempo com cronômetro ou conta
     await waitFor(() => expect(logged(fake, PLANK)).toEqual([45, null, null]));
     const row = within(screen.getByRole('table', { name: 'Séries de Prancha' })).getAllByRole('row')[1]!;
     expect(row.textContent).toContain('45 s');
+  });
+
+  it('[RF-SAU-EXECUCAO-016] C09 o resumo de um treino já salvo mostra o tempo de cada série', async () => {
+    const at = '2026-12-08T12:50:00Z';
+    const { http } = recordingHttp({
+      GetMyContext: { family: { familyId: 'f-1', memberId: 'm-1', kind: 'adult' } },
+      ListFamilyMembers: { items: [{ memberId: 'm-1', displayName: 'Guilherme', kind: 'adult', status: 'active' }], nextToken: null },
+      GetExercise: { exerciseId: 'plank', name: 'Prancha', primaryMuscles: ['abs'], secondaryMuscles: [], equipment: 'bodyweight', logType: 'duration', timerMode: 'countdown' },
+      GetWorkoutSessionSummary: {
+        sessionId: 'S-9', memberId: 'm-1', workoutName: 'Core', performedAt: at, durationMinutes: 5, setCount: 2, volumeKg: 0, musclesPrimary: ['abs'], musclesSecondary: [], records: [],
+        exercises: [{ exerciseId: 'plank', restSeconds: 60, supersetGroup: null, sets: [{ setIndex: 0, durationSeconds: 45, completedAt: at }, { setIndex: 1, durationSeconds: 90, completedAt: at }] }],
+      },
+    });
+    const saved = await createHttpSessionGateway(http, createHttpHousehold(http)).getSavedSession('S-9');
+    await open('/workouts/session/summary?session=S-9', { edit: (f) => f.state.session.saved.set('S-9', saved) });
+    await heading('Treino concluído');
+    expect(screen.getByText('45 s')).toBeTruthy();
+    expect(screen.getByText('1:30')).toBeTruthy();
+    expect(screen.queryByText(/repetições/)).toBeNull();
   });
 
   it('[RF-SAU-EXECUCAO-016] C10 Um relógio de série por vez', async () => {

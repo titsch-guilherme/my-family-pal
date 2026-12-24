@@ -1,9 +1,9 @@
 // Outbound port of the guided session (health service: QRY-GetActiveWorkoutSession, CMD-StartWorkoutSession,
 // CMD-LogWorkoutSet, CMD-UpdateWorkoutSessionDraft, CMD-FinishWorkoutSession, CMD-DiscardWorkoutSession,
-// QRY-GetExerciseHistory, QRY-SearchExercises for swaps and additions). Pure (R2).
+// QRY-GetWorkoutSessionSummary, CMD-UpdateWorkoutFromSession, QRY-GetExerciseHistory, QRY-SearchExercises for swaps and additions). Pure (R2).
 
 import type { Call } from './household-gateway.ts';
-import type { ActiveSession, FinishOptions, FinishResult, SessionExercise, SessionSet } from './session.ts';
+import type { ActiveSession, FinishOptions, FinishResult, SavedSession, SessionExercise, SessionProgress, SessionSet, WorkoutTake } from './session.ts';
 import type { ExerciseHistoryItem } from './workouts.ts';
 
 /** An exercise the person can swap in or add, with the values of its last session. */
@@ -17,6 +17,8 @@ export interface SessionGateway {
   versionedCommands?(): number;
   /** The member's session in progress, or null (RF-SAU-EXECUCAO-001, -009). */
   getActiveSession(memberId: string, call?: Call): Promise<ActiveSession | null>;
+  /** The same session for a screen that only points to it: one read, with nothing about each exercise. */
+  getSessionProgress(memberId: string, call?: Call): Promise<SessionProgress | null>;
   /** The workout as a session not started (RF-SAU-EXECUCAO-001 C05): nothing is saved. */
   previewSession(memberId: string, workoutId: string, call?: Call): Promise<ActiveSession>;
   /** Starts from a workout (a copy of it) or empty (`workoutId` null: treino livre). */
@@ -28,7 +30,11 @@ export interface SessionGateway {
   /** Keeps the device state alone (the clock of a set, the rest): nothing goes to the service. */
   keepOnDevice(session: ActiveSession): Promise<ActiveSession>;
   finishSession(session: ActiveSession, options: FinishOptions): Promise<FinishResult>;
-  discardSession(session: ActiveSession): Promise<void>;
+  discardSession(session: Pick<ActiveSession, 'sessionId' | 'memberId'>): Promise<void>;
+  /** A session already saved, with what it can still take to its workout (RF-SAU-EXECUCAO-017). */
+  getSavedSession(sessionId: string, call?: Call): Promise<SavedSession>;
+  /** Takes the saved session to its workout; `changed`: the workout changed after the session, so nothing was updated. */
+  takeToWorkout(sessionId: string, take: WorkoutTake): Promise<'updated' | 'changed'>;
   /** Sessions of the exercise, newest first (the history sheet, RF-SAU-EXERCICIO-005). */
   exerciseHistory(memberId: string, exerciseId: string, call?: Call): Promise<ReadonlyArray<ExerciseHistoryItem>>;
   /** Exercises to swap in (same muscles first) or to add (`exerciseId` null), filtered by `text`. */

@@ -29,9 +29,10 @@ class RfAliDiario009Test : FoodsScreenTest() {
     }
 
     @Test
-    fun `(RF-ALI-DIARIO-009) C03 Favoritos são de cada membro`() {
+    fun `(RF-ALI-DIARIO-009) C03 Favoritos são da família`() {
         s.add(member = "marina")
         s.click("Favoritos")
-        s.absent("Pão italiano")
+        // Guilherme marcou o pão italiano; ele aparece também no diário da Marina.
+        s.exists("Pão italiano")
     }
 }

@@ -8,9 +8,11 @@ import type * as cognito from 'aws-cdk-lib/aws-cognito';
 import * as iam from 'aws-cdk-lib/aws-iam';
 import type * as lambda from 'aws-cdk-lib/aws-lambda';
 import * as logs from 'aws-cdk-lib/aws-logs';
+import type * as s3 from 'aws-cdk-lib/aws-s3';
 import * as secretsmanager from 'aws-cdk-lib/aws-secretsmanager';
 import type { Construct } from 'constructs';
 import type { EnvConfig } from '../../envs/_schema.ts';
+import { mcpUrl } from '../backoffice-identity-stack.ts';
 import { serviceDist } from '../paths.ts';
 import { retainInProd } from '../removal.ts';
 import { pseudonymSecretAccess, serviceFunctions, serviceRoutes } from './cqrs-service.ts';
@@ -19,9 +21,12 @@ import { testAccountKeySecretName } from './identidade-familia-stack.ts';
 
 export interface BackofficeStackProps extends StackProps, ManagementResources {
   readonly userPool: cognito.UserPool;
+  readonly exportBucket: s3.IBucket;
   readonly version: string;
 }
 
+/** Seconds. A search or an export of a long period reads one partition per day; the API gives up at 30. */
+const TIMEOUT = 25;
 const CHANGE_POOL = [
   'cognito-idp:AdminCreateUser',
   'cognito-idp:AdminDeleteUser',
@@ -45,7 +50,8 @@ export class BackofficeStack extends Stack {
       corsPreflight: {
         allowOrigins: backoffice.logouts.map((url) => new URL(url).origin),
         allowMethods: [apigw.CorsHttpMethod.GET, apigw.CorsHttpMethod.POST, apigw.CorsHttpMethod.OPTIONS],
-        allowHeaders: ['authorization', 'content-type', 'idempotency-key', 'x-correlation-id', 'traceparent', 'x-mfp-admin-params'],
+        // `x-time-zone`: the operator's IANA zone, for the queries that depend on what "today" is (DEC-1410).
+        allowHeaders: ['authorization', 'content-type', 'idempotency-key', 'x-correlation-id', 'traceparent', 'x-time-zone', 'x-mfp-admin-params'],
         exposeHeaders: ['x-correlation-id', 'traceparent', 'retry-after'],
       },
     });
@@ -71,10 +77,11 @@ export class BackofficeStack extends Stack {
     stage.defaultRouteSettings = { throttlingBurstLimit: 50, throttlingRateLimit: 20 };
     const authorizer = new HttpJwtAuthorizer('Operators', props.userPool.userPoolProviderUrl, {
       authorizerName: 'operators',
-      jwtAudience: [props.webClient.userPoolClientId],
+      // A token of the web has no audience, and API Gateway then compares the app client; one of the MCP carries its address.
+      jwtAudience: [props.webClient.userPoolClientId, mcpUrl(backoffice)],
     });
-    const { key, userPool, webClient, controlTable, auditTable } = props;
-    this.management = { api, authorizer, key, userPool, webClient, controlTable, auditTable };
+    const { key, userPool, webClient, mcpClients, controlTable, auditTable } = props;
+    this.management = { api, authorizer, key, userPool, webClient, mcpClients, controlTable, auditTable };
 
     const pseudonym = pseudonymSecretAccess(this, config, props.key);
     const fn = serviceFunctions(this, prefix, config, {
@@ -83,15 +90,18 @@ export class BackofficeStack extends Stack {
       STORE: 'dynamodb',
       NODE_OPTIONS: '--enable-source-maps',
       ...managementVariables(this, this.management),
+      EXPORT_BUCKET: props.exportBucket.bucketName,
+      // What the operator reads in the page that approves an action of an MCP client (RF-BKO-MCP-004).
+      MCP_CLIENT_NAMES: this.toJsonString(Object.fromEntries(Object.entries(mcpClients).map(([id, client]) => [client.userPoolClientId, backoffice.mcpClients[id]?.name]))),
       ...pseudonym.variables,
     });
     // E2E test operators (DEC-1205): never in prod (`validate` refuses the configuration; this is the second lock). Same
     // key as the test accounts of the app, by name: the function reads the value at the cold start.
     const testOperators = config.auth.testAccounts && config.name !== 'prod';
     const testKeyName = testAccountKeySecretName(config.name);
-    const command = fn('Command', serviceDist('backoffice', 'command-side', 'commands'), 'index.handler', testOperators ? { TEST_OPERATORS: 'enabled', TEST_OPERATOR_KEY_ID: testKeyName } : {});
+    const command = fn('Command', serviceDist('backoffice', 'command-side', 'commands'), 'index.handler', testOperators ? { TEST_OPERATORS: 'enabled', TEST_OPERATOR_KEY_ID: testKeyName } : {}, TIMEOUT);
     if (testOperators) secretsmanager.Secret.fromSecretNameV2(this, 'TestAccountKey', testKeyName).grantRead(command);
-    const query = fn('Query', serviceDist('backoffice', 'command-side', 'queries'), 'index.handler', {});
+    const query = fn('Query', serviceDist('backoffice', 'command-side', 'queries'), 'index.handler', {}, TIMEOUT);
 
     const onPool = (target: lambda.Function, actions: string[]) =>
       target.addToRolePolicy(new iam.PolicyStatement({ actions, resources: [props.userPool.userPoolArn] }));
@@ -99,11 +109,18 @@ export class BackofficeStack extends Stack {
     grantManagement(query, 'query', this.management);
     onPool(command, ['cognito-idp:ListUsers', ...CHANGE_POOL]);
     onPool(query, ['cognito-idp:ListUsers']);
+    // The approval of one action of an MCP client (DEC-1460).
+    controlTable.grant(command, 'dynamodb:UpdateItem');
     // Last access of each operator, noted by a query, and the idempotency of the commands.
     for (const target of [command, query]) {
       pseudonym.grantRead(target);
       controlTable.grant(target, 'dynamodb:GetItem', 'dynamodb:PutItem');
+      // Only here is the trail read; nobody may change or delete a record.
+      auditTable.grant(target, 'dynamodb:Query');
     }
+
+    // Writes the exported file and signs the link that reads it.
+    command.addToRolePolicy(new iam.PolicyStatement({ actions: ['s3:PutObject', 's3:GetObject'], resources: [props.exportBucket.arnForObjects('audit/*')] }));
 
     const { commands } = serviceRoutes({ api, authorizer, slug: 'backoffice', command, query });
     if (testOperators) {
