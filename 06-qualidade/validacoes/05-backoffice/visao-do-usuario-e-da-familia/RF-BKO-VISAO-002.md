@@ -1,0 +1,81 @@
+---
+id: VAL-RF-BKO-VISAO-002
+status: rascunho
+deriva_de: [01-requisitos-funcionais/05-backoffice/capacidades/visao-do-usuario-e-da-familia/historias-de-usuario]
+afeta: [servico-identidade-familia, servico-alimentacao, servico-saude, web-admin-app]
+rf: RF-BKO-VISAO-002
+status_teste: em andamento   # não iniciado | em andamento | automatizado | verificado em dev | verificado em prod | regrediu
+atualizado: 2026-12-24
+---
+
+# Validação — RF-BKO-VISAO-002 Ficha do usuário
+
+Requisito: [RF-BKO-VISAO-002](../../../../01-requisitos-funcionais/05-backoffice/capacidades/visao-do-usuario-e-da-familia/historias-de-usuario/README.md#rf-bko-visao-002--ficha-do-usuário) · capacidade `visao-do-usuario-e-da-familia` · matriz: [RF-BKO-VISAO-002](../../../rastreabilidade/README.md).
+Formato e regras: [`06-qualidade/validacoes`](../../README.md).
+
+## 0. Base validada
+
+Gerada pelo `validacao.py` (não edite à mão): o hash de cada artefato que esta validação cobre e a execução que o validou. `—` = ainda não validado. Se um artefato muda, o registro fica **a revalidar** (ver [Revisitar após mudança](../../README.md#revisitar-a-validação-quando-algo-muda)).
+
+| Tipo | Artefato | Hash | Validado por |
+|---|---|---|---|
+| RF | `RF-BKO-VISAO-002` | `61b6783067276484` | — |
+| Cenário | `Ficha` | `030873c09c297c9c` | — |
+| Cenário | `Motivo pedido uma vez por atendimento` | `540edb65db3af5d2` | — |
+| Cenário | `Papel sem acesso` | `a4e7e57f972371a8` | — |
+| RN | `RN-BKO-VISAO-002` | `c961b19fc4887b60` | — |
+| RN | `RN-BKO-VISAO-003` | `daf4271f44dde39e` | — |
+| Contrato | `codigo/contratos/family/admin/queries/AdminGetUser.v1.json` | `a5cd850342220e5f` | — |
+| Tela | `backoffice/FichaUsuario` | `3391510ecc24e5e6` | — |
+| Componente | `Avatar` | `6401c9f0d21fa338` | — |
+| Componente | `Badge` | `ee6d5a9ea892e214` | — |
+| Componente | `Banner` | `ccded58ba9b878c6` | — |
+| Componente | `Button` | `14619664fcc3d575` | — |
+| Componente | `Card` | `45548f5420e11dbb` | — |
+| Componente | `DataTable` | `37cd167958beaa19` | — |
+| Componente | `Field` | `d52ff7b13a7cc200` | — |
+| Componente | `InlineConfirm` | `77a0f4211b0b008b` | — |
+| Componente | `NavigationRail` | `6018bfc482d1154d` | — |
+| Componente | `SegmentedControl` | `7abe6fd2d73d2460` | — |
+| Componente | `Snackbar` | `4043294fb5739ed8` | — |
+| Fluxo | `backoffice/01-atender-suporte` | `03634ee6ec36aab4` | — |
+
+## 1. Critérios de aceite → testes
+
+Um critério por cenário Gherkin da história, com o título exato. `Teste` = caminho em `codigo/` (o teste cita o `RF-BKO-VISAO-002` no nome ou na anotação) ou `N/A — motivo`. `Execução` e `Resultado` = a execução mais recente que cobre o critério.
+
+| Critério | Componente | Nível | Teste | Onde roda | Execução | Resultado |
+|---|---|---|---|---|---|---|
+| C01 Ficha | id-fam, ali, sau, admin |  |  |  |  |  |
+| C02 Motivo pedido uma vez por atendimento | id-fam, ali, sau, admin |  |  |  |  |  |
+| C03 Papel sem acesso | id-fam, ali, sau, admin |  |  |  |  |  |
+
+## 2. Execuções
+
+`Onde`: `CI <workflow>`, `Local <dispositivo/perfil>`, `dev` ou `prod`. `Registro e evidência`: link do run da CI ou do PR com os anexos (ADR-0036 §7). Execuções antigas ficam; a nova entra embaixo.
+
+| Execução | Data | SHA | Onde | Resultado | Registro e evidência |
+|---|---|---|---|---|---|
+
+## 3. RNF verificados junto
+
+| RNF | Como foi verificado | Execução | Resultado |
+|---|---|---|---|
+
+## 4. Revalidações
+
+Uma linha por rodada, escrita pelo `validacao.py revalidar` (`V1` = validação inicial).
+
+| Rodada | Data | Artefatos alterados | Critérios reexecutados | Sem impacto (motivo) | Execução |
+|---|---|---|---|---|---|
+
+## 5. Critérios retirados
+
+Cenários removidos da história. A linha sai da tabela 1 e fica aqui com a última prova.
+
+| Critério retirado | Retirado em | Rodada | Última execução | Resultado |
+|---|---|---|---|---|
+
+## 6. Desvios e observações
+
+Nenhum.
