@@ -11,7 +11,7 @@ aprovado_em: 2026-12-13
 
 # Assistente
 
-Protótipo: [`Assistente.dc.html`](Assistente.dc.html) (abrir por um servidor local, ver [como abrir](../../../assistente-ia.md#como-abrir)). Aprovado na rodada r13 do módulo 04; a r15 acrescenta os dois estados do web-app (`foto-embalagem-web` e `microfone-negado-web`).
+Protótipo: [`Assistente.dc.html`](Assistente.dc.html) (abrir por um servidor local, ver [como abrir](../../../assistente-ia.md#como-abrir)). Aprovado na rodada r13 do módulo 04; a r16 acrescenta os dois estados do web-app (`foto-embalagem-web` e `microfone-negado-web`).
 
 O arquivo é **gerado**: não edite o HTML. As conversas vêm dos [dados de exemplo](../../../../../01-requisitos-funcionais/_artefatos/dados-de-exemplo/04-assistente-ia.json), no formato do contrato, e os rótulos vêm do catálogo de textos. Para mudar, edite a fonte e rode `python3 -I 05-design/_ferramentas/gerar_prototipos_assistente.py`.
 
