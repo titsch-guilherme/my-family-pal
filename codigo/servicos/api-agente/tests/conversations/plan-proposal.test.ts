@@ -208,6 +208,8 @@ describe('a workout plan put together on request, with the real services', () =>
     await session('01JEXAMPLESESSION000000003', '2026-12-02T12:00:00Z', [{ setIndex: 0, reps: 10 }, { setIndex: 1, reps: 10, loadKg: 40 }, { setIndex: 2, reps: 8, loadKg: 50 }]);
     await world.touch((await propose(world, CYCLE)).card.pendingActionId, 'confirm', guilherme);
     expect(docsOf(world, 'WORKOUT').filter(({ name }) => name === PUSH.name).at(-1)?.exercises[0]?.sets.map(({ loadKg }) => loadKg)).toEqual([undefined, 40, 50, 50]);
+    await world.onScreen(PEOPLE.guilherme, 'family', 'UpdateMyPreferences', { familyId: undefined, units: { value: { bodyWeight: 'kg', bodyMeasures: 'cm', trainingLoad: 'lb', food: 'metric' }, updatedAt: '2026-12-08T12:00:00.000Z' } });
+    expect((await propose(world, CYCLE)).card).toMatchObject({ items: [{ lines: [expect.stringContaining('88,2 lb, 110,2 lb, 110,2 lb'), expect.anything()] }, {}] });
     const withLoad = { ...PUSH, exercises: [{ exerciseId: 'push-up', sets: [{ reps: 10, loadKg: 20 }] }] };
     expect(await refused(world, { ...CYCLE, workouts: [withLoad, CORE] })).toContain('additional properties');
   });

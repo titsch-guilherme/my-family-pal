@@ -46,7 +46,7 @@ export type DescribeDirect = (args: Readonly<Record<string, unknown>>, context: 
 
 const progressCard = (memberId: string, measured: Measured, value: number, date: string, context: ToolContext): DirectCommand['result'] => ({
   title: measureLabel(measured, context.locale),
-  meta: joined(amountLabel(value, measured, context.locale), dateLabel(date, context)),
+  meta: joined(amountLabel(value, measured, context), dateLabel(date, context)),
   link: { destination: 'health.progress', entityId: memberId },
 });
 

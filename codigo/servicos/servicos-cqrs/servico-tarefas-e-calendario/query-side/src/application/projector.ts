@@ -15,9 +15,9 @@ const nameOf = (type: string): string => type.replace(/^mfp\.[a-z-]+\./, '').rep
 
 /** Documents an event touched. A mark also moves its series: the open link of a chain, or a finished chore. */
 const touched = (event: CloudEvent, data: Data): Array<readonly [DocKind, string]> => {
-  const { seriesId, occurrenceKey } = data;
+  const { seriesId, occurrenceKey, newSeriesId } = data;
   if (typeof occurrenceKey === 'string') return [['TASK', event.aggregateid as string], ['MARK', occurrenceKey]];
-  return typeof seriesId === 'string' ? [['TASK', seriesId]] : [];
+  return typeof seriesId === 'string' ? [seriesId, newSeriesId].flatMap((id) => (typeof id === 'string' ? [['TASK', id] as const] : [])) : [];
 };
 
 /**
