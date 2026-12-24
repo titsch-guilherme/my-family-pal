@@ -621,7 +621,10 @@ private struct MfpSnackbarSlot: View {
             .background { MfpWindowProbe { if place != $0 { place = $0 } } }
             .onGeometryChange(for: CGFloat.self) { $0.safeAreaInsets.bottom } action: { safeBottom = $0 }
             .overlay(alignment: .bottom) {
+                // As wide as the window, so it wraps as `proto-snackbar` (`left: 16px; right: 16px` of the window) and
+                // not at the pane beside the rail.
                 MfpSnackbarView(message: message, center: center)
+                    .frame(width: place?.window.width)
                     .padding(.bottom, docks)
                     .offset(offset)
             }
