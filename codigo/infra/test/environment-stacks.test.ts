@@ -202,7 +202,7 @@ describe.each(['dev', 'prod'] as const)('environment app %s', (env) => {
   it('RN-BKO-CATBASE-001: the operators reach only the base catalog of the nutrition tables, where there is a backoffice', () => {
     const tables = statements(services.find((s) => s.name === `mfp-${env}-svc-alimentacao`)!).filter((s) => s.id.startsWith('Management') && /WriteTable|ReadTable/.test(JSON.stringify(s.Resource)));
     const reach = tables.map((s) => [s.id.replace(/ServiceRole.*/, ''), actions(s), s.Condition]);
-    const partitions = (...keys: string[]) => ({ 'ForAllValues:StringLike': { 'dynamodb:LeadingKeys': keys.length === 1 ? keys[0] : keys } });
+    const partitions = (...keys: string[]) => ({ 'ForAllValues:StringLike': { 'dynamodb:LeadingKeys': keys } });
     expect(reach).toEqual(
       env === 'dev'
         ? [

@@ -239,7 +239,7 @@ for kind, n, rfs in [("Q", "ListWorkouts", []), ("Q", "GetWorkout", []), ("Q", "
        cls="read" if kind == "Q" else ("destructive" if n.startswith("Delete") else "write"), tool="admin_" + __import__("re").sub(r"(?<!^)([A-Z])", r"_\1", n).lower(), rfs=["RF-BKO-API-009"])
 
 # ------------------------------------------------------------- nutrition base catalog
-BASEFOOD_SUM = obj({"baseFoodId": ID, "name": s(200), "brand": nullable(s(80)), "barcode": nullable(d("barcode")), "category": s(40), "origin": d("baseOrigin"), "status": enum("active", "inactive"), "verified": BOOL, "energyKcalPer100": {"type": "number", "minimum": 0}, "state": enum("solid", "liquid"), "version": {"type": "integer", "minimum": 1}, "usedByFamilies": INT0}, ["baseFoodId", "name", "category", "origin", "status", "verified", "state", "version"])
+BASEFOOD_SUM = obj({"baseFoodId": ID, "name": s(200), "brand": nullable(s(80)), "barcode": nullable(d("barcode")), "category": s(40), "origin": d("baseOrigin"), "status": enum("active", "inactive"), "verified": BOOL, "energyKcalPer100": {"type": "number", "minimum": 0}, "state": enum("solid", "liquid"), "version": {"type": "integer", "minimum": 1}}, ["baseFoodId", "name", "category", "origin", "status", "verified", "state", "version"])
 op(kind="Q", svc="nutrition", name="AdminSearchBaseFoods", desc="Busca no catálogo base por nome, marca, código de barras ou id, com filtros de estado, selo e origem.", roles=R_ALL, reason=False, cls="read", tool="search_base_catalog",
    params=obj({"term": s(120, 2), "status": enum("active", "inactive", "any"), "verified": BOOL, "origin": d("baseOrigin"), "category": s(40), "cursor": d("cursor"), "limit": {"type": "integer", "minimum": 1, "maximum": 100}}, []),
    result=obj({"items": arr(BASEFOOD_SUM, 100), "total": INT0, "nextCursor": nullable(d("cursor"))}), rfs=["RF-BKO-CATBASE-001"])
@@ -256,7 +256,7 @@ op(kind="C", svc="nutrition", name="AdminUpdateBaseFood", desc="Corrige um item 
 BATCH_STATE = enum("uploading", "validating", "preview-ready", "preview-expired", "applying", "applied", "failed", "discarded")
 BATCH_OP = enum("create", "update", "deactivate", "reactivate", "verify")
 BATCH = obj({"batchId": ID, "kind": enum("change", "undo", "suggestions"), "operations": dict(arr(BATCH_OP, 5), uniqueItems=True), "reason": nullable(s(200)), "fileName": nullable(s(200)), "submittedBy": s(120), "submittedAt": DT, "channel": d("channel"), "state": BATCH_STATE,
-             "progress": obj({"done": INT0, "total": INT0}), "counts": obj({"lines": INT0, "valid": INT0, "invalid": INT0, "created": INT0, "updated": INT0, "unchanged": INT0, "applied": INT0, "skipped": INT0, "familiesAffected": INT0}, ["lines", "valid", "invalid"]),
+             "progress": obj({"done": INT0, "total": INT0}), "counts": obj({"lines": INT0, "valid": INT0, "invalid": INT0, "created": INT0, "updated": INT0, "unchanged": INT0, "applied": INT0, "skipped": INT0}, ["lines", "valid", "invalid"]),
              "failure": nullable(obj({"code": enum("too-many-lines", "file-too-large", "missing-column", "unknown-column", "unreadable-file", "internal"), "field": nullable(s(60))})),
              "previewExpiresAt": nullable(DT), "undoUntil": nullable(DT), "undoOf": nullable(ID), "undoneBy": nullable(ID), "report": nullable(d("download"))},
             ["batchId", "kind", "submittedBy", "submittedAt", "channel", "state", "progress", "counts"])
