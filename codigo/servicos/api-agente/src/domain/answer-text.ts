@@ -22,7 +22,8 @@ export class AnswerText {
 
   add(text: string): TextDelta[] {
     const deltas: TextDelta[] = [];
-    let rest = text;
+    // A part never starts with a blank, which is also all that comes from an answer the content filter refused.
+    let rest = this.#open ? text : text.trimStart();
     while (rest) {
       if (!this.#open || (this.#parts.at(-1) ?? '').length >= MAX_PART) {
         this.#parts.push('');

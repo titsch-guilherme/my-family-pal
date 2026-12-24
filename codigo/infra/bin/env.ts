@@ -174,7 +174,7 @@ stack('svc-alimentacao', 'service', 'servico-alimentacao', 'personal', (id) =>
 
 // Assistant (module 04), where the environment has it.
 const agent = config.assistant
-  ? { throttle: config.assistant.throttle, data: stack('svc-agente-data', 'data', 'api-agente', 'sensitive-health', (id) => new AgenteDataStack(app, id, config, data.key, { env })) }
+  ? { settings: config.assistant, data: stack('svc-agente-data', 'data', 'api-agente', 'sensitive-health', (id) => new AgenteDataStack(app, id, config, data.key, { env })) }
   : undefined;
 const agentStack = agent
   ? stack('svc-agente', 'service', 'api-agente', 'sensitive-health', (id) =>
@@ -188,7 +188,7 @@ const agentStack = agent
         bus: messaging.bus,
         alarms: observability.alarms,
         version,
-        throttle: agent.throttle,
+        settings: agent.settings,
       }),
     )
   : undefined;
