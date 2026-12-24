@@ -11,7 +11,7 @@ const MENU = {
   domain: 'nutrition',
   title: 'Cardápio da semana',
   meta: '14 a 20 de dezembro · Rascunho',
-  link: { destination: 'nutrition.menu' },
+  link: { destination: 'nutrition.menu', entityId: '2026-12-14' },
 } as const satisfies MessagePart;
 const part = (partIndex: number, added: MessagePart): AnswerEvent => ({ type: 'part.added', messageId: 'a1', partIndex, part: added });
 const fails = (notice: Omit<NoticePart, 'type'>): AnswerEvent => ({ type: 'message.failed', messageId: 'a1', notice: { type: 'notice', ...notice } });
@@ -25,7 +25,7 @@ describe('RF-IA-CARDAPIO-001 Gerar o cardápio da semana com pedidos', () => {
     const notApplied = { type: 'notice', kind: 'error', messageKey: 'assistant.menu.notApplied', params: { detail: 'Jantar de terça' } } as const;
     await gateway.say(STARTED, says('Gerei o cardápio.'), part(1, MENU), part(2, notApplied), DONE, 'end');
     expect(screen.getByText('14 a 20 de dezembro · Rascunho')).toBeTruthy();
-    expect(screen.getByRole('link', { name: 'Revisar' }).getAttribute('href')).toBe('/menu');
+    expect(screen.getByRole('link', { name: 'Revisar' }).getAttribute('href')).toBe('/menu?week=2026-12-14');
     expect(screen.queryByRole('link', { name: 'Abrir' })).toBeNull();
     // The menu was made: this is not an error.
     expect(screen.getByText('Não deu para atender: Jantar de terça')).toBeTruthy();

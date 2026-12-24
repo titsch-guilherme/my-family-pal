@@ -101,7 +101,7 @@ const PLAN_READY = text('Montei um plano de 4 treinos, na ordem A B C D. Veja se
 const LUNCH = 'almocei 150 g de arroz, uma concha de feijão e um filé de frango grelhado de 120 g';
 const FOUND = text('Achei os três alimentos. Confira antes de registrar.');
 const weekMenu = (actionId: string, title: string, meta: string) =>
-  ({ type: 'result_card', actionId, domain: 'nutrition', title, meta, link: { destination: 'nutrition.menu' } }) as const satisfies MessagePart;
+  ({ type: 'result_card', actionId, domain: 'nutrition', title, meta, link: { destination: 'nutrition.menu', entityId: '2026-12-14' } }) as const satisfies MessagePart;
 const notDone = (messageKey: string): MessagePart => ({ type: 'notice', kind: 'error', messageKey });
 
 export const PROTOTYPE_CONVERSATIONS: Readonly<Record<string, Conversation>> = {
