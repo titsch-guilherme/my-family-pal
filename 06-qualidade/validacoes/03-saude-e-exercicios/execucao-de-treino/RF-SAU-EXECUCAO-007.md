@@ -124,7 +124,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E17 | 2026-12-20 | `4878eda03` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#384 |
 | E18 | 2026-12-23 | `8e6e2b2d5` | Local (JVM, Gradle) | passou | PR titsch-guilherme/my-family-pal#384 |
 | E19 | 2026-12-23 | `51b781613` | Local (swift test, macOS) | passou | PR titsch-guilherme/my-family-pal#384 |
-| E20 | 2026-12-23 | `d2c10f827` | Local (swift test, macOS) | passou | branch `claude/modulo-03-resumo-ios`: 257 testes do pacote Workouts, 114 do Core e 95 capturas, todos passando |
+| E20 | 2026-12-23 | `f659a03a4` | Local (swift test, macOS) | passou | branch `claude/modulo-03-resumo-ios`: 262 testes do pacote Workouts, 114 do Core e 95 capturas, todos passando |
 
 ## 3. RNF verificados junto
 
