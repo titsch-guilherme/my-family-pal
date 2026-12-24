@@ -440,6 +440,7 @@ Contratos: `servico-saude` ainda **não tem catálogo** (candidatos no `README.m
 | RF-SAU-EXECUCAO-010 | Sessão guiada de um dependente | and, ios, web, sau, agente | CMD-FinishWorkoutSession, CMD-StartWorkoutSession | RNF-PRIV-003, RNF-AGENTE-SEG-009 | ADR-0015, ADR-0017 | R1 ExecucaoTreino | AUT 15/15 ⚠ revalidar (10) ([registro](../validacoes/03-saude-e-exercicios/execucao-de-treino/RF-SAU-EXECUCAO-010.md)) |
 | RF-SAU-EXECUCAO-011 | Pausar e retomar o treino | and, ios, web, sau | CMD-FinishWorkoutSession, CMD-UpdateWorkoutSessionDraft, QRY-GetActiveWorkoutSession | RNF-DISP-007 | ADR-0018, ADR-0038 | R1 ExecucaoTreino | EA 18/18 ([registro](../validacoes/03-saude-e-exercicios/execucao-de-treino/RF-SAU-EXECUCAO-011.md)) |
 | RF-SAU-EXECUCAO-012 | Indicação de aumentar, manter ou diminuir a carga | and, ios, web | QRY-GetExerciseHistory | RNF-CQRS-DESEMP-001 | ADR-0018 | R1 ExecucaoTreino | EA 26/26 ([registro](../validacoes/03-saude-e-exercicios/execucao-de-treino/RF-SAU-EXECUCAO-012.md)) |
+| RF-SAU-EXECUCAO-016 | Marcar a série por tempo com cronômetro ou contagem regressiva | and, ios, web, sau, agente | CMD-LogWorkoutSet, CMD-UpdateWorkoutSessionDraft, QRY-GetExercise | RNF-USAB-010, RNF-DISP-007 | ADR-0038, ADR-0039 | R1 ExecucaoTreino | — |
 
 #### Progresso (`progresso`)
 

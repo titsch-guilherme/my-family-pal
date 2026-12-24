@@ -3,7 +3,7 @@ id: MOD-SAU
 status: aprovado
 deriva_de: [00-visao/proposta-de-valor, 00-visao/roadmap, 98-prompt/2026-12-07-001-initial-review.md, 98-prompt/2026-12-09-001-treinos-expandidos.md, 05-design/_arquivo/0-prototipo-inicial]
 afeta: [app-android, app-ios, web-app, api-agente, servico-saude]
-atualizado: 2026-12-10
+atualizado: 2026-12-24
 aprovado_em: 2026-12-10   # revisão r03 do módulo 03
 ---
 
@@ -64,7 +64,7 @@ Decidido em 2026-12-07 (PQ-147): o app é multi-idioma desde o início (en-US e 
 |---|---|---|
 | [treinos](capacidades/treinos/README.md) | Treinos com exercícios, alvo por série, superset e troca; plano de treino (dias da semana ou sequência); registro rápido de sessão; cópia para outro membro | `RF-SAU-TREINO-001` a `-016` |
 | [exercicios](capacidades/exercicios/README.md) | Biblioteca de exercícios (base e personalizados), grupos musculares, histórico por exercício, 1RM estimado e recordes pessoais | `RF-SAU-EXERCICIO-001` a `-006` |
-| [execucao-de-treino](capacidades/execucao-de-treino/README.md) | Sessão guiada: registro por série, descanso, ajustes na hora, resumo e salvamento | `RF-SAU-EXECUCAO-001` a `-010` |
+| [execucao-de-treino](capacidades/execucao-de-treino/README.md) | Sessão guiada: registro por série, descanso, ajustes na hora, resumo e salvamento | `RF-SAU-EXECUCAO-001` a `-013`, `-015`, `-016` |
 | [objetivos](capacidades/objetivos/README.md) | Objetivos com valor inicial, alvo e prazo; estados; % concluído | `RF-SAU-OBJETIVO-001` a `-007` |
 | [progresso](capacidades/progresso/README.md) | Registros de progresso por objetivo, histórico e gráfico | `RF-SAU-PROGRESSO-001` a `-006` |
 
@@ -104,7 +104,7 @@ Termos já definidos em `00-visao/glossario` (seção 4): "meta" é reservado pa
 
 ## Perguntas em aberto
 
-Todas estão decididas; `SAU-P-30` e `SAU-P-31`, na revisão r34 (2026-12-23), e `SAU-P-26` a `SAU-P-29`, na revisão r23 (2026-12-16). As anteriores: as de 2026-12-07 na revisão da iteração 07 e as demais na revisão r01 do módulo, em 2026-12-09 (`10-revisoes-de-requisitos/03-saude-e-exercicios/revisoes/2026-12-09-r01`). Os requisitos citam a decisão como "(decidido em 2026-12-09, SAU-P-NN)".
+`SAU-P-32` a `SAU-P-36` estão **abertas**, na rodada r35. As outras estão decididas; `SAU-P-30` e `SAU-P-31`, na revisão r34 (2026-12-23), e `SAU-P-26` a `SAU-P-29`, na revisão r23 (2026-12-16). As anteriores: as de 2026-12-07 na revisão da iteração 07 e as demais na revisão r01 do módulo, em 2026-12-09 (`10-revisoes-de-requisitos/03-saude-e-exercicios/revisoes/2026-12-09-r01`). Os requisitos citam a decisão como "(decidido em 2026-12-09, SAU-P-NN)".
 
 | # | Pergunta | Decisão | Afeta |
 |---|---|---|---|
@@ -139,3 +139,8 @@ Todas estão decididas; `SAU-P-30` e `SAU-P-31`, na revisão r34 (2026-12-23), e
 | SAU-P-29 | No iPhone em modo silencioso e com o app em segundo plano, o que avisa o fim do descanso? O iOS cala o som das notificações nesse modo | **Decidido em 2026-12-16 (revisão r23; FB-PLT-03, DEC-525):** ficar com a vibração e a Live Activity nesse caso; com o app aberto, e sempre no Android, o som toca. Descartado: manter o áudio do app ativo durante o treino, o que gasta mais bateria, pode ser recusado na revisão da App Store e muda o que a ADR-0039 proíbe | `RN-SAU-EXECUCAO-013`, `RF-SAU-EXECUCAO-004`, ADR-0039 |
 | SAU-P-30 | Onde ficam os padrões de série do membro? O texto aprovado na r31 dizia "nas preferências (ADR-0070)", mas elas são só da própria conta: ninguém lê as de outra pessoa, e o dependente sem conta não tem nenhuma (PQ-1150) | **Decidido em 2026-12-23 (revisão r34; DEC-1150):** no serviço de saúde, por membro; lê quem vê os treinos e altera o próprio adulto ou o responsável (`CMD-SetTrainingDefaults` e `QRY-GetTrainingDefaults`). Descartado: abrir as preferências da conta a outros membros, com mudança dos ADRs 0070 e 0082 | `RF-SAU-TREINO-019`, `RN-SAU-TREINO-019` |
 | SAU-P-31 | Onde o responsável muda os padrões do dependente? O texto aprovado dizia "nas Preferências do Theo", que não existem para quem não tem conta (PQ-1151) | **Decidido em 2026-12-23 (revisão r34; DEC-1151):** item "Padrões de treino" no perfil do dependente, logo abaixo de "Treinos", com a mesma folha. Descartado: criar uma tela Preferências do dependente, que hoje teria só esse item | `RF-SAU-TREINO-019` C05; telas Dependente e FamiliaAdaptativa |
+| SAU-P-32 | Antes da contagem regressiva, o app dá uns segundos para a pessoa se posicionar? | **Aberta** (PQ-1320, rodada r35). Sugestão: 5 s de "Prepare-se", com "Começar agora" para pular. Alternativa: começar no toque | `RN-SAU-EXECUCAO-017`; C01 |
+| SAU-P-33 | Quando a contagem regressiva chega a zero, a série se registra sozinha e o descanso começa? | **Aberta** (PQ-1321, rodada r35). Sugestão: Sim: na prancha as mãos estão no chão. Alternativa: parar em zero e esperar o toque em "Registrar série" | `RN-SAU-EXECUCAO-017`; C02 |
+| SAU-P-34 | Com que alvo entra um exercício de cronômetro, e o que acontece ao chegar nele? | **Aberta** (PQ-1322, rodada r35). Sugestão: Entra com 1 série de 20 min; no alvo, só avisa e continua contando. Alternativa: entrar sem alvo | `RN-SAU-EXECUCAO-017`, `RN-SAU-TREINO-015`, `-019`; C05, C06 |
+| SAU-P-35 | A série por tempo também registra **distância** (corrida, bicicleta) e **carga** (caminhada do fazendeiro, cadeirinha na parede com anilha)? Hoje nenhum app pede esses dois valores | **Aberta** (PQ-1323, rodada r35). Sugestão: Fazer numa entrega seguinte, com requisito próprio: muda a tabela de séries, o histórico e os recordes. Alternativa: incluir já nesta | `RN-SAU-EXERCICIO-002`; futuro |
+| SAU-P-36 | Nos 96 exercícios de contagem regressiva feitos um lado de cada vez (prancha lateral, alongamentos), o app conta os dois lados? | **Aberta** (PQ-1324, rodada r35). Sugestão: Sim: conta um lado, dá 5 s para trocar, conta o outro e registra uma série. Alternativa: uma contagem por série, e a pessoa inicia de novo no outro lado | `RN-SAU-EXECUCAO-017`; C04 |

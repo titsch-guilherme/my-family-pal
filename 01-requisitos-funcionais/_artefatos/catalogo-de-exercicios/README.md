@@ -3,10 +3,10 @@ id: ART-EXERCICIOS
 status: aprovado
 titulo: Catálogo base de exercícios
 modulos: [03-saude-e-exercicios, 04-assistente-ia]
-requisitos: [RF-SAU-EXERCICIO-001, RF-SAU-EXERCICIO-002, RF-SAU-EXERCICIO-005, RF-SAU-TREINO-003, RF-SAU-TREINO-014, RF-IA-PLANOS-001]
+requisitos: [RF-SAU-EXERCICIO-001, RF-SAU-EXERCICIO-002, RF-SAU-EXERCICIO-005, RF-SAU-EXECUCAO-016, RF-SAU-TREINO-003, RF-SAU-TREINO-014, RF-IA-PLANOS-001]
 deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios/capacidades/exercicios, 01-requisitos-funcionais/03-saude-e-exercicios/README.md]
 afeta: [servico-saude, app-android, app-ios, web-app, web-admin-app, api-agente]
-atualizado: 2026-12-19
+atualizado: 2026-12-24
 aprovado_em: 2026-12-14   # revisão holística (03-saude-e-exercicios)
 ---
 
@@ -57,6 +57,17 @@ Versão `2026-12-19`, feedbacks FB-EXR-03 e FB-EXR-04 da primeira rodada. A font
 - Decisões da r27 (DEC-646): das cópias com o mesmo nome, a nova fica `inactive` (9 ids, em `inativos_por_duplicata` de `novos-do-csv.json`); `side-bridge` e `side-jackknife` voltam a `active` com passos escritos em [`reativados.json`](../../../codigo/ferramentas-de-carga/exercicios/reativados.json). Ficam 1.395 ativos.
 - Mudança feita pelo gerador (`gerar.ts --so-revisao --versao 2026-12-19`); os apps levam a cópia nova.
 
+## Exercícios por tempo: cronômetro ou contagem regressiva (2026-12-24, proposta)
+
+Versão `2026-12-24`, a pedido do responsável ("corrida é por cronômetro, prancha é countdown; revise toda a lista"). A lista inteira, 1.414 exercícios, foi revista pelo Claude pelo nome e, nos casos em dúvida, pelos passos; não é revisão de um profissional de educação física. Aguarda aprovação na rodada r35 do módulo 03.
+
+- **Campo novo `timerMode`** (`RN-SAU-EXERCICIO-010`): `countdown` (contagem regressiva a partir do alvo) ou `stopwatch` (cronômetro a partir de zero). Todo exercício por tempo tem um dos dois; nenhum outro tem. A escolha fica em [`modo-de-tempo.json`](../../../codigo/ferramentas-de-carga/exercicios/modo-de-tempo.json), e o gerador recusa o catálogo se faltar ou sobrar um exercício.
+- **Entre os 1.395 ativos:** 835 por carga e repetições, 345 só por repetições, **182 por contagem regressiva** e **33 por cronômetro**.
+- **Cronômetro:** corrida, caminhada, bicicleta, remo, natação, elíptico, escada e outros cardios; aulas e esportes (yoga, pilates, boxe, aeróbica, esportes de campo); caminhadas com carga em que se mede quanto tempo a pessoa aguenta (fazendeiro, yoke, rickshaw, roda de Conan) e duas provas de resistência (crucifixo de strongman e pinça com anilhas).
+- **Contagem regressiva:** pranchas e outras isometrias, alongamentos, liberação miofascial, posturas de yoga, equilíbrio e exercícios feitos por um tempo combinado (corda, polichinelo, corda naval, sombra de boxe).
+- **Tipo de registro corrigido em 14 exercícios.** De tempo para repetições (9): `ankle-circles`, `knee-circles`, `wrist-circles`, `elbow-circles`, `shoulder-circles`, `standing-hip-circles`, `superman`, `hundreds` e `90-90-hamstring`. De repetições para tempo (5): `mountain-climbers`, `fast-skipping`, `carioca-quick-step`, `kneeling-arm-drill` e `moving-claw-series`. Os motivos estão em `revisao-classificacao.json` e no `relatorio.md`; o do `hundreds`, que veio do CSV, é que os passos contam 100 batidas.
+- **Trenós** continuam por carga e repetições, porque a carga é o que a pessoa acompanha.
+
 ## Regras do artefato
 
 - **Ids e chaves em inglês**; os textos para as pessoas ficam em mapas por idioma (`{"pt-BR": …, "en-US": …}`). Assim o catálogo se encaixa no catálogo único de textos do app (`_artefatos/catalogo-de-textos`, em outra frente de trabalho).
@@ -71,5 +82,6 @@ Versão `2026-12-19`, feedbacks FB-EXR-03 e FB-EXR-04 da primeira rodada. A font
 |---|---|
 | `RF-SAU-EXERCICIO-001`, `-002` | Busca, filtros e ficha do exercício base |
 | `RF-SAU-EXERCICIO-005` | Histórico por exercício (pelo `id`) |
+| `RF-SAU-EXECUCAO-016` | Se a série por tempo usa contagem regressiva ou cronômetro (`timerMode`) |
 | `RF-SAU-TREINO-003`, `-014` | Exercícios do treino e sugestões de troca (mesmo grupo primário, depois mesmo equipamento) |
 | `RF-IA-PLANOS-001` | O assistente só sugere exercícios da biblioteca |

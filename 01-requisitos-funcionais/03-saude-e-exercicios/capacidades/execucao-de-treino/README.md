@@ -3,7 +3,7 @@ id: CAP-SAU-EXECUCAO
 status: aprovado
 deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios, 98-prompt/2026-12-09-001-treinos-expandidos.md]
 afeta: [app-android, app-ios, web-app, api-agente, servico-saude]
-atualizado: 2026-12-19
+atualizado: 2026-12-24
 aprovado_em: 2026-12-10   # revisão r03 do módulo 03
 ---
 
@@ -37,6 +37,7 @@ Membro adulto e administrador (as próprias sessões e, sem delegação, as de o
 | RF-SAU-EXECUCAO-012 | Indicação de aumentar, manter ou diminuir a carga | 1ª rodada de feedbacks (FB-EXE-11); DEC-528 | aprovado |
 | RF-SAU-EXECUCAO-013 | Carga na unidade do usuário | 1ª rodada de feedbacks (CFG-02, unidades no treino); ADR-0082 | aprovado |
 | RF-SAU-EXECUCAO-015 | Treino em andamento à vista nas telas principais | 1ª rodada de feedbacks (TRE-04) | aprovado |
+| RF-SAU-EXECUCAO-016 | Marcar a série por tempo com cronômetro ou contagem regressiva | pedido (2026-12-24) | rascunho |
 
 ## Documentos
 
