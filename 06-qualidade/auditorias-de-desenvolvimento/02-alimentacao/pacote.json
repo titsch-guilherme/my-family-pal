@@ -355,7 +355,7 @@
     "TEXTO:targets.whoSees": "7852dc10e9c31ce3",
     "TEXTO:targets.whoSeesBody": "37e036ccdfcb84ee",
     "DADOS": "c33cbe47f1fcfb11",
-    "ROTEIRO": "5d37bf782e361af6",
+    "ROTEIRO": "70019f6ff779a242",
     "TEXTO:common.back": "dd8e123c1abbe8e1",
     "TEXTO:common.cancel": "7caab2e9843c91ec",
     "TEXTO:common.close": "cbaa13b245368cbc",
@@ -580,7 +580,11 @@
     "TEXTO:foods.menuMealsNone": "d96e8648ef4ba6cb",
     "TEXTO:foods.menuMealsSaved": "b904abbeb667dfaf",
     "TEXTO:foods.menuMealsTitle": "2c661a0296f4a409",
-    "TEXTO:menu.foodPerServing": "f834aad9d7babe0b"
+    "TEXTO:menu.foodPerServing": "f834aad9d7babe0b",
+    "TEXTO:menu.closeWarning": "96771066234602c9",
+    "TEXTO:menu.fewerWarnings": "614a209e330c7e22",
+    "TEXTO:menu.moreWarnings": "905097236c6d59d1",
+    "TEXTO:menu.oneMoreWarning": "ee021d25eda5124d"
   },
   "mudancas": [
     {
@@ -3966,6 +3970,51 @@
       "sha": "ce8efa99e",
       "de": "55f40c0c6d8ebca0",
       "para": "d0b79dab1b475f07"
+    },
+    {
+      "item": "ROTEIRO",
+      "classe": "mecanica",
+      "ref": "DIV-1186",
+      "em": "2026-12-24T00:48:17",
+      "sha": "b866b2312",
+      "de": "5d37bf782e361af6",
+      "para": "70019f6ff779a242"
+    },
+    {
+      "item": "TEXTO:menu.closeWarning",
+      "classe": "mecanica",
+      "ref": "DIV-1186",
+      "em": "2026-12-24T00:48:18",
+      "sha": "b866b2312",
+      "de": "",
+      "para": "96771066234602c9"
+    },
+    {
+      "item": "TEXTO:menu.fewerWarnings",
+      "classe": "mecanica",
+      "ref": "DIV-1186",
+      "em": "2026-12-24T00:48:19",
+      "sha": "b866b2312",
+      "de": "",
+      "para": "614a209e330c7e22"
+    },
+    {
+      "item": "TEXTO:menu.moreWarnings",
+      "classe": "mecanica",
+      "ref": "DIV-1186",
+      "em": "2026-12-24T00:48:20",
+      "sha": "b866b2312",
+      "de": "",
+      "para": "905097236c6d59d1"
+    },
+    {
+      "item": "TEXTO:menu.oneMoreWarning",
+      "classe": "mecanica",
+      "ref": "DIV-1186",
+      "em": "2026-12-24T00:48:21",
+      "sha": "b866b2312",
+      "de": "",
+      "para": "ee021d25eda5124d"
     }
   ]
 }
