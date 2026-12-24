@@ -29314,6 +29314,7 @@
       "pt-BR": "Tarefas",
       "destinos": [
         "web:tasks",
+        "web:home",
         "web:shell"
       ]
     },
@@ -29964,6 +29965,17 @@
     "tasks.undoSkipHint": {
       "en-US": "Goes back to today's list",
       "pt-BR": "Volta a ficar por fazer hoje",
+      "destinos": [
+        "web:tasks"
+      ]
+    },
+    "tasks.ruleAt": {
+      "en-US": "{rule} at {time}",
+      "pt-BR": "{rule} às {time}",
+      "parametros": [
+        "rule",
+        "time"
+      ],
       "destinos": [
         "web:tasks"
       ]
@@ -32205,6 +32217,7 @@
       "pt-BR": "Calendário",
       "destinos": [
         "web:calendar",
+        "web:home",
         "web:shell"
       ]
     },
