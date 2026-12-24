@@ -1,3 +1,6 @@
+import type { Chosen } from './choice.ts';
+import type { Rating } from './rating.ts';
+
 /** Days without new messages after which a conversation leaves the history (RN-IA-CONVERSA-010, RNF-PRIV-007). */
 export const RETENTION_DAYS = 90;
 
@@ -22,6 +25,15 @@ export interface MessagePart {
   readonly [field: string]: unknown;
 }
 
+/** Data of the services on a card (RF-IA-CONVERSA-016). The system writes it, never the model (RN-IA-CONVERSA-021). */
+export interface ViewCard extends MessagePart {
+  readonly type: 'view_card';
+  readonly kind: 'day_summary' | 'week_menu' | 'todays_workout' | 'exercise_guide' | 'workout_summary' | 'measure_trend';
+  readonly title: string;
+  readonly subtitle?: string;
+  readonly stats?: ReadonlyArray<{ readonly labelKey: string; readonly value: string; readonly goal?: string; readonly ratio?: number; readonly tone?: string }>;
+}
+
 export interface Message {
   readonly messageId: string;
   readonly role: 'user' | 'assistant';
@@ -29,8 +41,10 @@ export interface Message {
   readonly createdAt: string;
   readonly state: 'complete' | 'streaming' | 'interrupted' | 'failed' | 'not_sent';
   readonly inputMode?: 'text' | 'voice';
-  readonly rating?: 'helped' | 'not_helped';
+  readonly rating?: Rating;
   readonly parts: readonly MessagePart[];
+  /** This request was a touch on a button. Never sent to the apps: the button shows it. */
+  readonly choice?: Chosen;
   /** Stored while a confirmed action goes out: past this time, whoever was executing it is gone. Never sent to the apps. */
   readonly executingUntil?: string;
   /** The content filter refused this answer or its request: the model must not read either again. Never sent to the apps. */

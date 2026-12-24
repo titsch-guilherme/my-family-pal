@@ -1,8 +1,8 @@
 {
   "modulo": "03-saude-e-exercicios",
-  "sha": "149da3e80",
-  "base": "0c91fe84126e5a236aa0148dc20ab5877ee3c3de",
-  "gerado_em": "2026-12-23T21:36:43",
+  "sha": "c041d3d9d",
+  "base": "3c837c7cf2b81881a64d399fab4f79f6c7b3c847",
+  "gerado_em": "2026-12-24T19:53:44",
   "telas": {
     "AvaliacaoCorporal": {
       "hash": "4d0d00242650475b",
@@ -39,7 +39,7 @@
       "mudou": {}
     },
     "BibliotecaExercicios": {
-      "hash": "d4cddfd9d8214427",
+      "hash": "58de67c3d1be6f39",
       "por_tamanho": {
         "compact": {
           "nav": "sem",
@@ -73,19 +73,19 @@
       "mudou": {}
     },
     "ExecucaoTreino": {
-      "hash": "92b6a50ed36a8d09",
+      "hash": "594fdb50193ddbe4",
       "por_tamanho": {
         "compact": {
           "nav": "sem",
           "paineis": 1,
-          "grade": 1,
+          "grade": 2,
           "dock": "",
           "estados_diferentes": 0
         },
         "medium": {
           "nav": "rail",
           "paineis": 1,
-          "grade": 1,
+          "grade": 2,
           "dock": "",
           "estados_diferentes": 0
         },
@@ -94,7 +94,7 @@
           "paineis": 2,
           "grade": 2,
           "dock": "",
-          "estados_diferentes": 2
+          "estados_diferentes": 6
         },
         "large": {
           "nav": "gaveta",
@@ -107,14 +107,14 @@
       "mudou": {
         "naoIniciado": [
           "compact",
+          "medium",
           "expanded",
-          "large",
-          "medium"
+          "large"
         ]
       }
     },
     "Objetivos": {
-      "hash": "de2b06046e7f60ff",
+      "hash": "e4afdde17756968e",
       "por_tamanho": {
         "compact": {
           "nav": "barra",
@@ -145,7 +145,32 @@
           "estados_diferentes": 0
         }
       },
-      "mudou": {}
+      "mudou": {
+        "treinoEmAndamento": [
+          "compact",
+          "medium",
+          "expanded",
+          "large"
+        ],
+        "treinoDescanso": [
+          "compact",
+          "medium",
+          "expanded",
+          "large"
+        ],
+        "treinoPausado": [
+          "compact",
+          "medium",
+          "large",
+          "expanded"
+        ],
+        "treinoDoTheo": [
+          "compact",
+          "medium",
+          "expanded",
+          "large"
+        ]
+      }
     },
     "Progresso": {
       "hash": "35fa431d143251b0",
@@ -265,7 +290,8 @@
         "RF-SAU-EXECUCAO-010",
         "RF-SAU-EXECUCAO-011",
         "RF-SAU-EXECUCAO-012",
-        "RF-SAU-EXECUCAO-013"
+        "RF-SAU-EXECUCAO-013",
+        "RF-SAU-EXECUCAO-016"
       ],
       "capacidades": [
         "exercicios",
@@ -273,7 +299,30 @@
       ],
       "telas_sem_mudanca": [
         "BibliotecaExercicios",
-        "Objetivos",
+        "ResumoTreino",
+        "TreinosPlano"
+      ]
+    },
+    "Objetivos": {
+      "rfs": [
+        "RF-SAU-EXECUCAO-015",
+        "RF-SAU-OBJETIVO-001",
+        "RF-SAU-OBJETIVO-002",
+        "RF-SAU-OBJETIVO-004",
+        "RF-SAU-OBJETIVO-005",
+        "RF-SAU-OBJETIVO-006",
+        "RF-SAU-OBJETIVO-007",
+        "RF-SAU-PROGRESSO-009"
+      ],
+      "capacidades": [
+        "execucao-de-treino",
+        "objetivos",
+        "progresso"
+      ],
+      "telas_sem_mudanca": [
+        "AvaliacaoCorporal",
+        "BibliotecaExercicios",
+        "Progresso",
         "ResumoTreino",
         "TreinosPlano"
       ]
@@ -283,93 +332,93 @@
     {
       "checagem": "parcial",
       "tela": "ExecucaoTreino",
-      "detalhe": "`mfp-icon-button` \"Trocar exercício\": largura/posição/fonte (1, 13, 16) → (1, 13, 13) (vigésimos da tela, px) em ExecucaoTreino: naoIniciado@expanded; continua como era em ExecucaoTreino: adicionarNaHora@expanded, dependente@expanded, descanso@expanded, descansoAjustado@expanded, descansoFim@expanded, descansoPausado@expanded (+15)",
+      "detalhe": "`mfp-icon-button` \"Trocar exercício\": largura/posição/fonte (1, 13, 16) → (1, 13, 13) (vigésimos da tela, px) em ExecucaoTreino: naoIniciado@expanded; continua como era em ExecucaoTreino: adicionarNaHora@expanded, contagem@expanded, contagemCorrendo@expanded, contagemFim@expanded, contagemLado@expanded, contagemPausada@expanded (+25)",
       "onde": [
         "ExecucaoTreino:adicionarNaHora@expanded",
+        "ExecucaoTreino:contagem@expanded",
+        "ExecucaoTreino:contagemCorrendo@expanded",
+        "ExecucaoTreino:contagemFim@expanded",
+        "ExecucaoTreino:contagemLado@expanded",
+        "ExecucaoTreino:contagemPausada@expanded",
+        "ExecucaoTreino:contagemPreparo@expanded",
+        "ExecucaoTreino:cronometro@expanded",
+        "ExecucaoTreino:cronometroAlvo@expanded",
+        "ExecucaoTreino:cronometroCorrendo@expanded",
         "ExecucaoTreino:dependente@expanded",
-        "ExecucaoTreino:descanso@expanded",
-        "ExecucaoTreino:descansoAjustado@expanded",
-        "ExecucaoTreino:descansoFim@expanded",
-        "ExecucaoTreino:descansoPausado@expanded",
-        "ExecucaoTreino:historico@expanded",
-        "ExecucaoTreino:livre@expanded",
-        "ExecucaoTreino:menu@expanded",
-        "ExecucaoTreino:pausado@expanded",
-        "ExecucaoTreino:permissao@expanded",
-        "ExecucaoTreino:pesoCorporal@expanded"
+        "ExecucaoTreino:descanso@expanded"
       ],
-      "ocorrencias": 21,
+      "ocorrencias": 31,
       "bloqueia": false
     },
     {
       "checagem": "parcial",
       "tela": "ExecucaoTreino",
-      "detalhe": "`mfp-icon-button` \"Trocar exercício\": largura/posição/fonte (1, 15, 16) → (1, 15, 13) (vigésimos da tela, px) em ExecucaoTreino: naoIniciado@large; continua como era em ExecucaoTreino: adicionarNaHora@large, dependente@large, descanso@large, descansoAjustado@large, descansoFim@large, descansoPausado@large (+15)",
+      "detalhe": "`mfp-icon-button` \"Trocar exercício\": largura/posição/fonte (1, 15, 16) → (1, 15, 13) (vigésimos da tela, px) em ExecucaoTreino: naoIniciado@large; continua como era em ExecucaoTreino: adicionarNaHora@large, contagem@large, contagemCorrendo@large, contagemFim@large, contagemLado@large, contagemPausada@large (+25)",
       "onde": [
         "ExecucaoTreino:adicionarNaHora@large",
+        "ExecucaoTreino:contagem@large",
+        "ExecucaoTreino:contagemCorrendo@large",
+        "ExecucaoTreino:contagemFim@large",
+        "ExecucaoTreino:contagemLado@large",
+        "ExecucaoTreino:contagemPausada@large",
+        "ExecucaoTreino:contagemPreparo@large",
+        "ExecucaoTreino:cronometro@large",
+        "ExecucaoTreino:cronometroAlvo@large",
+        "ExecucaoTreino:cronometroCorrendo@large",
         "ExecucaoTreino:dependente@large",
-        "ExecucaoTreino:descanso@large",
-        "ExecucaoTreino:descansoAjustado@large",
-        "ExecucaoTreino:descansoFim@large",
-        "ExecucaoTreino:descansoPausado@large",
-        "ExecucaoTreino:historico@large",
-        "ExecucaoTreino:livre@large",
-        "ExecucaoTreino:menu@large",
-        "ExecucaoTreino:pausado@large",
-        "ExecucaoTreino:permissao@large",
-        "ExecucaoTreino:pesoCorporal@large"
+        "ExecucaoTreino:descanso@large"
       ],
-      "ocorrencias": 21,
+      "ocorrencias": 31,
       "bloqueia": false
     },
     {
       "checagem": "parcial",
       "tela": "ExecucaoTreino",
-      "detalhe": "`mfp-icon-button` \"Trocar exercício\": largura/posição/fonte (1, 9, 16) → (1, 9, 13) (vigésimos da tela, px) em ExecucaoTreino: naoIniciado@medium; continua como era em ExecucaoTreino: adicionarNaHora@medium, dependente@medium, descanso@medium, descansoAjustado@medium, descansoFim@medium, descansoPausado@medium (+15)",
+      "detalhe": "`mfp-icon-button` \"Trocar exercício\": largura/posição/fonte (1, 9, 16) → (1, 9, 13) (vigésimos da tela, px) em ExecucaoTreino: naoIniciado@medium; continua como era em ExecucaoTreino: adicionarNaHora@medium, contagem@medium, contagemCorrendo@medium, contagemFim@medium, contagemLado@medium, contagemPausada@medium (+25)",
       "onde": [
         "ExecucaoTreino:adicionarNaHora@medium",
+        "ExecucaoTreino:contagem@medium",
+        "ExecucaoTreino:contagemCorrendo@medium",
+        "ExecucaoTreino:contagemFim@medium",
+        "ExecucaoTreino:contagemLado@medium",
+        "ExecucaoTreino:contagemPausada@medium",
+        "ExecucaoTreino:contagemPreparo@medium",
+        "ExecucaoTreino:cronometro@medium",
+        "ExecucaoTreino:cronometroAlvo@medium",
+        "ExecucaoTreino:cronometroCorrendo@medium",
         "ExecucaoTreino:dependente@medium",
-        "ExecucaoTreino:descanso@medium",
-        "ExecucaoTreino:descansoAjustado@medium",
-        "ExecucaoTreino:descansoFim@medium",
-        "ExecucaoTreino:descansoPausado@medium",
-        "ExecucaoTreino:historico@medium",
-        "ExecucaoTreino:livre@medium",
-        "ExecucaoTreino:menu@medium",
-        "ExecucaoTreino:pausado@medium",
-        "ExecucaoTreino:permissao@medium",
-        "ExecucaoTreino:pesoCorporal@medium"
+        "ExecucaoTreino:descanso@medium"
       ],
-      "ocorrencias": 21,
+      "ocorrencias": 31,
       "bloqueia": false
     },
     {
       "checagem": "parcial",
       "tela": "ExecucaoTreino",
-      "detalhe": "`mfp-icon-button` \"Trocar exercício\": largura/posição/fonte (2, 1, 16) → (2, 1, 13) (vigésimos da tela, px) em ExecucaoTreino: naoIniciado@compact; continua como era em ExecucaoTreino: adicionarNaHora@compact, dependente@compact, descanso@compact, descansoAjustado@compact, descansoFim@compact, descansoPausado@compact (+15)",
+      "detalhe": "`mfp-icon-button` \"Trocar exercício\": largura/posição/fonte (2, 1, 16) → (2, 1, 13) (vigésimos da tela, px) em ExecucaoTreino: naoIniciado@compact; continua como era em ExecucaoTreino: adicionarNaHora@compact, contagem@compact, contagemCorrendo@compact, contagemFim@compact, contagemLado@compact, contagemPausada@compact (+25)",
       "onde": [
         "ExecucaoTreino:adicionarNaHora@compact",
+        "ExecucaoTreino:contagem@compact",
+        "ExecucaoTreino:contagemCorrendo@compact",
+        "ExecucaoTreino:contagemFim@compact",
+        "ExecucaoTreino:contagemLado@compact",
+        "ExecucaoTreino:contagemPausada@compact",
+        "ExecucaoTreino:contagemPreparo@compact",
+        "ExecucaoTreino:cronometro@compact",
+        "ExecucaoTreino:cronometroAlvo@compact",
+        "ExecucaoTreino:cronometroCorrendo@compact",
         "ExecucaoTreino:dependente@compact",
-        "ExecucaoTreino:descanso@compact",
-        "ExecucaoTreino:descansoAjustado@compact",
-        "ExecucaoTreino:descansoFim@compact",
-        "ExecucaoTreino:descansoPausado@compact",
-        "ExecucaoTreino:historico@compact",
-        "ExecucaoTreino:livre@compact",
-        "ExecucaoTreino:menu@compact",
-        "ExecucaoTreino:pausado@compact",
-        "ExecucaoTreino:permissao@compact",
-        "ExecucaoTreino:pesoCorporal@compact"
+        "ExecucaoTreino:descanso@compact"
       ],
-      "ocorrencias": 21,
+      "ocorrencias": 31,
       "bloqueia": false
     }
   ],
   "aceitos": [],
   "resumo": {
     "telas": 7,
-    "celulas": 484,
-    "telas_mudadas": 1,
+    "celulas": 528,
+    "telas_mudadas": 2,
     "bloqueios": 0,
     "conferir": 4,
     "aceitos": 0

@@ -25,9 +25,11 @@ public final class FoodsModule: Sendable {
     }
 
     /// Food → Diário (the day of a member).
+    /// `connectivity` makes the diary read only offline (RN-ALI-DIARIO-019).
     @MainActor public func makeDiaryView(sectionNav: AnyView? = nil, navigator: (any Navigator)? = nil, initial: [FoodsScreen] = [],
+                                         connectivity: (any ConnectivityMonitor)? = nil,
                                          onDepthChange: @escaping (Bool) -> Void = { _ in }) -> some View {
         DiaryRootView(useCases: useCases, changes: changes, flow: FoodsFlow(stack: initial), sectionNav: sectionNav, navigator: navigator,
-                      onDepthChange: onDepthChange)
+                      connectivity: connectivity, onDepthChange: onDepthChange)
     }
 }

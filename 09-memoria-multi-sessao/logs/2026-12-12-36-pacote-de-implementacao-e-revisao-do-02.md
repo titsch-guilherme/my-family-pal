@@ -6,6 +6,7 @@ data: 2026-12-12
 executado_por: agente (Claude Code, Mac do responsável, worktree sleepy-euler-3b254f)
 pedido: thread "Rever a abordagem contra o vai e volta" ([prompt](../../98-prompt/2026-12-12-003-implementar-pacote-e-revisar-modulo-02.md))
 atualizado: 2026-12-12
+resumo: "Pacote de implementação fechado implementado (`DEC-053` a `DEC-056`): `auditar-prototipo.cjs`, `auditoria_dev.py pronto` e `pacote`, `revisao_requisitos.py recarimbar`, regras 20 a 22 do `AGENTS.md`. Revisão do módulo 02: protótipos sem bloqueio, 24 bloqueios no resto do pacote"
 ---
 
 # Iteração 36 — Pacote de implementação fechado: ferramentas, regras e revisão do módulo 02

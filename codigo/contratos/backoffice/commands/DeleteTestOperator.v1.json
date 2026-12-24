@@ -1,0 +1,32 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://my-family-pal.com/contracts/backoffice/commands/DeleteTestOperator.v1.json",
+  "title": "DeleteTestOperator",
+  "description": "Apaga um operador de teste E2E do pool e encerra as sessões dele. Idempotente. Mesmas condições de CreateTestOperator. Resposta: `{ deleted }`.",
+  "x-contract": {
+    "id": "CMD-DeleteTestOperator",
+    "service": "backoffice",
+    "route": "POST /api/backoffice/v1/commands/DeleteTestOperator",
+    "authorization": "chave de teste no cabeçalho x-mfp-test-key (sem login, sem Idempotency-Key)",
+    "events": [],
+    "requirements": [
+      "RF-BKO-ACESSO-009"
+    ]
+  },
+  "x-assistant": {
+    "exposed": false,
+    "confirmation": "none"
+  },
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "email": {
+      "type": "string",
+      "pattern": "^e2e-[a-z0-9-]{1,60}@my-family-pal\\.com$",
+      "description": "E-mail de um operador de teste. O de um operador real é recusado."
+    }
+  },
+  "required": [
+    "email"
+  ]
+}

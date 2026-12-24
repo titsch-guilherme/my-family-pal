@@ -6,6 +6,7 @@ data: 2026-12-14
 executado_por: agente (Claude Code, Mac do responsável, worktree gifted-banach-ba90ee)
 pedido: thread "Manter sessão do web-app ao abrir link" (prompt em 98-prompt/2026-12-14-001-sessao-web-ao-abrir-link.md)
 atualizado: 2026-12-14
+resumo: "Sessão do web-app ao abrir um link direto (token handler)"
 ---
 
 # Iteração 54: sessão do web-app ao abrir um link direto

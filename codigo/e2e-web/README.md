@@ -18,6 +18,7 @@ e2e-web/
 
 ## Regras
 
+- **Apresentação dos módulos:** todo navegador limpo a mostra sobre o Início. `signInWithPassword` já deixa a jornada tocar em "Pular" quando ela aparece, como uma pessoa faria (ADR-0091, item 7). A jornada do módulo 09 entra com `{ keepTour: true }`.
 - **Conta vazia:** toda jornada cria as contas pelo fixture `accounts` (`await accounts.create('Lia Teste')`) e parte delas. O fixture apaga as contas no fim, com a jornada passando ou falhando. A senha é sorteada a cada execução.
 - **Uma iteração, o máximo de cenários:** a jornada encadeia os cenários com `test.step`, na ordem em que uma pessoa os viveria, sem voltar ao começo entre eles. Cenário novo entra numa jornada que já passa pela tela.
 - **Caixa preta:** sem `page.route`, sem cabeçalho de identidade forjado, sem script injetado na página. Chamada direta à API só para o pré-voo, a limpeza e os cenários que são da própria API pública de conta de teste.

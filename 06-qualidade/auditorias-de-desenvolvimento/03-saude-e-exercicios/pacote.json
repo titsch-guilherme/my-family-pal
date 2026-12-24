@@ -4,9 +4,9 @@
   "sha": "6eb8e8ead",
   "itens": {
     "TELA:AvaliacaoCorporal": "4d0d00242650475b",
-    "TELA:BibliotecaExercicios": "d4cddfd9d8214427",
-    "TELA:ExecucaoTreino": "92b6a50ed36a8d09",
-    "TELA:Objetivos": "de2b06046e7f60ff",
+    "TELA:BibliotecaExercicios": "58de67c3d1be6f39",
+    "TELA:ExecucaoTreino": "a1e13e34431c4b73",
+    "TELA:Objetivos": "e4afdde17756968e",
     "TELA:Progresso": "35fa431d143251b0",
     "TELA:ResumoTreino": "671a3264c88fb814",
     "TELA:TreinosPlano": "17e3ff6063a73260",
@@ -15,7 +15,7 @@
     "TEXTO:assessment.calcAndSave": "8ccbeb1338ff28ea",
     "TEXTO:assessment.confirmBody": "84bd430abd0c676d",
     "TEXTO:assessment.confirmBodyNoEstimate": "6e11725ece947d79",
-    "TEXTO:assessment.confirmTitle": "11ca8e7a4ef74100",
+    "TEXTO:assessment.confirmTitle": "2d25d70d43adf16e",
     "TEXTO:assessment.date": "b91321ce6e989d5f",
     "TEXTO:assessment.delete": "8d90fab110bf4a65",
     "TEXTO:assessment.deleteBody": "03ffba97ede5a00a",
@@ -59,45 +59,45 @@
     "TEXTO:assessment.stepProtocol": "0c7f6a856d61db5a",
     "TEXTO:assessment.title": "bd1fc77a7eba2be0",
     "TEXTO:assessment.viewMeasures": "6b97b078288b6cc5",
-    "TEXTO:common.back": "732229cf95500718",
-    "TEXTO:common.cancel": "7caab2e9843c91ec",
-    "TEXTO:common.close": "cbaa13b245368cbc",
-    "TEXTO:common.continue": "4c3f308aa9c7ce6b",
-    "TEXTO:common.delete": "3b22f4bd4f90ef66",
+    "TEXTO:common.back": "9e6fd4d0027fdbd6",
+    "TEXTO:common.cancel": "79493de11dd68b32",
+    "TEXTO:common.close": "8a9606ddd30d406b",
+    "TEXTO:common.continue": "3e9859e4da7c21ba",
+    "TEXTO:common.delete": "f242364e2c1098e8",
     "TEXTO:common.discard": "03ce8fe300767329",
-    "TEXTO:common.done": "67f28f269024439a",
-    "TEXTO:common.edit": "717bc94e252c15bb",
-    "TEXTO:common.gotIt": "567ccc7a31c2429d",
-    "TEXTO:common.loadError": "4234c89779254a0d",
+    "TEXTO:common.done": "9b40e733608d7048",
+    "TEXTO:common.edit": "55ea5829d418d58c",
+    "TEXTO:common.gotIt": "268ad4bab79e127d",
+    "TEXTO:common.loadError": "f13bfc3045725d23",
     "TEXTO:common.loadErrorRetry": "9fb430cbcb517a1d",
-    "TEXTO:common.loading": "6f9e9f57fbee5ad3",
+    "TEXTO:common.loading": "87cdea50552fc986",
     "TEXTO:common.mainAction": "1a786801f1110792",
-    "TEXTO:common.moreActions": "9d0d9f1a351adc8b",
+    "TEXTO:common.moreActions": "7a9cf56dc09b0eb4",
     "TEXTO:common.name": "f8bf4d6fda52696c",
     "TEXTO:common.nameInvalid": "9b3b96825d457ab2",
-    "TEXTO:common.notNow": "cb4cee229f145633",
-    "TEXTO:common.optional": "e79450d9814cd99c",
-    "TEXTO:common.retry": "3fce05e8f10c4ce2",
-    "TEXTO:common.save": "e090a89e44fcd88c",
-    "TEXTO:common.undo": "d146232e1d36a546",
-    "TEXTO:datePicker.calendar": "4037b1d22ff4beda",
-    "TEXTO:datePicker.choose": "21112ebe398973c2",
-    "TEXTO:datePicker.chooseMonth": "359185d67034311e",
-    "TEXTO:datePicker.dayToday": "c9b4e91ead958dcd",
-    "TEXTO:datePicker.inMonths": "9c9da9236b9738b6",
-    "TEXTO:datePicker.inOneMonth": "532d45b4f824d662",
-    "TEXTO:datePicker.invalid": "2e43d2e06b9f566f",
-    "TEXTO:datePicker.mask": "d8bd88c61c93fb27",
-    "TEXTO:datePicker.nextMonth": "1cc77de16c3d9186",
-    "TEXTO:datePicker.nextYear": "a0081b991ba79ef4",
-    "TEXTO:datePicker.noteFutureOnly": "7a3fa9727f3cba46",
-    "TEXTO:datePicker.noteNoFuture": "88dd6eaa8b56f349",
-    "TEXTO:datePicker.previousMonth": "87938bc9440cd641",
-    "TEXTO:datePicker.previousYear": "2dfd8ce35dfcc6af",
-    "TEXTO:datePicker.today": "ae7d6bd56ef18598",
-    "TEXTO:datePicker.typeDate": "1fe69c1ff3d3a730",
-    "TEXTO:datePicker.use": "6dd54f868125358d",
-    "TEXTO:datePicker.yesterday": "a604b30949cd62b9",
+    "TEXTO:common.notNow": "045759acae76469c",
+    "TEXTO:common.optional": "5758c7f9889f0c1b",
+    "TEXTO:common.retry": "d025101e9a5c78a6",
+    "TEXTO:common.save": "36f35733c7be3fb9",
+    "TEXTO:common.undo": "7f5b270ec12e7d33",
+    "TEXTO:datePicker.calendar": "538b1d47b8e6fe86",
+    "TEXTO:datePicker.choose": "08ebcd12cada85be",
+    "TEXTO:datePicker.chooseMonth": "56a5115d98d8391a",
+    "TEXTO:datePicker.dayToday": "99e2eb4bc515ea0b",
+    "TEXTO:datePicker.inMonths": "6f5f009b59bdf8cf",
+    "TEXTO:datePicker.inOneMonth": "883f746eb09c8a80",
+    "TEXTO:datePicker.invalid": "6fdcadcc5deb8cfa",
+    "TEXTO:datePicker.mask": "3faed487437b6d97",
+    "TEXTO:datePicker.nextMonth": "3f917f18db5fbebe",
+    "TEXTO:datePicker.nextYear": "99c431a8010a134d",
+    "TEXTO:datePicker.noteFutureOnly": "747e2bcf68fedad8",
+    "TEXTO:datePicker.noteNoFuture": "bbc22285bc857e82",
+    "TEXTO:datePicker.previousMonth": "2465ba6c511ccda5",
+    "TEXTO:datePicker.previousYear": "665095d3e6365658",
+    "TEXTO:datePicker.today": "5135880ec6e363a0",
+    "TEXTO:datePicker.typeDate": "c23efea9e82bd518",
+    "TEXTO:datePicker.use": "fea5a9a419233f2b",
+    "TEXTO:datePicker.yesterday": "8dedd5a4b1d19530",
     "TEXTO:exercises.addCount": "a72b57e2e32533bd",
     "TEXTO:exercises.addCountToDay": "a09d82f3c5ad37e6",
     "TEXTO:exercises.addToWorkout": "a2b1b5b089f3fd2f",
@@ -105,15 +105,15 @@
     "TEXTO:exercises.chartMetricLabel": "a789ed7ea4bfdb30",
     "TEXTO:exercises.createFamily": "2e4daaa2588f877c",
     "TEXTO:exercises.createHelp": "ab265a6af475bc1e",
-    "TEXTO:exercises.createTitle": "b8387f3f799dfb7e",
+    "TEXTO:exercises.createTitle": "9344158982b2a162",
     "TEXTO:exercises.deleteBody": "e0e0dd2f9db23d0e",
     "TEXTO:exercises.deleteBodyOne": "686576a8fa062942",
     "TEXTO:exercises.deleteBodyUnused": "aed3ebf85a4f7428",
-    "TEXTO:exercises.deleteTitle": "a8f1e451de19a9cb",
+    "TEXTO:exercises.deleteTitle": "e39448fb112685b0",
     "TEXTO:exercises.disclaimer": "ab2eab01bc296ff0",
     "TEXTO:exercises.duplicate": "3f3d77a19dbf1f0f",
     "TEXTO:exercises.duplicateHelp": "35db113b05588c24",
-    "TEXTO:exercises.editTitle": "33ef9a34ef8bc0b9",
+    "TEXTO:exercises.editTitle": "9f6e282c0453fdb9",
     "TEXTO:exercises.emptyBody": "2b4c3e67e9dec898",
     "TEXTO:exercises.emptyTitle": "9c3cb2231058acb9",
     "TEXTO:exercises.equipment": "9beaa19ecd0fb6e1",
@@ -163,18 +163,18 @@
     "TEXTO:exercises.unitPerDumbbell": "35ab78517172c456",
     "TEXTO:exercises.viewHistoryRecords": "bf9c4f409387b328",
     "TEXTO:goals.actionEdit": "e25ad57763882edc",
-    "TEXTO:goals.archive": "1ba5b4edb9ad3c5d",
+    "TEXTO:goals.archive": "84a5fab751f4e2e1",
     "TEXTO:goals.archiveHelp": "f0727577af0c73b3",
     "TEXTO:goals.archived": "6fc7b26a69ea4255",
     "TEXTO:goals.archivedHint": "cb5cd91ec6c3d3d0",
     "TEXTO:goals.archivedLower": "d12e3b8ed2786f04",
     "TEXTO:goals.archivedOn": "946785632eb901e0",
     "TEXTO:goals.complete": "ff477e31bcfae6ff",
-    "TEXTO:goals.completeGoal": "19f658717ee89f36",
+    "TEXTO:goals.completeGoal": "1e3bc67f13a104fa",
     "TEXTO:goals.completed": "492554979dc8a590",
     "TEXTO:goals.completedLower": "974ce09c10d9b8ef",
     "TEXTO:goals.completedOn": "088e9c9af005e6b4",
-    "TEXTO:goals.create": "aabd41186410daea",
+    "TEXTO:goals.create": "fa87aaec5d1b544d",
     "TEXTO:goals.createFirst": "050b444cf0a9a0a3",
     "TEXTO:goals.created": "6501ed179b378208",
     "TEXTO:goals.dateToday": "d4f9901d3fe66fab",
@@ -188,12 +188,12 @@
     "TEXTO:goals.deleteBody": "24981a39a2e1a4ee",
     "TEXTO:goals.deleteConfirm": "006374c3e55d44d6",
     "TEXTO:goals.deleteSimpleBody": "85a7423f1b970679",
-    "TEXTO:goals.deleteTitle": "252fbac49f25d156",
+    "TEXTO:goals.deleteTitle": "d10340e986d76850",
     "TEXTO:goals.dependentWarningBody": "d4d697cebce1fa90",
     "TEXTO:goals.dependentWarningTitle": "ea126bcbdd2ee474",
     "TEXTO:goals.due": "42244f878fda7c2f",
     "TEXTO:goals.dueToday": "676f74eb92c554ea",
-    "TEXTO:goals.editTitle": "7e68671c5219d2b9",
+    "TEXTO:goals.editTitle": "6c545bd93852dca5",
     "TEXTO:goals.empty": "a1f2d34a60003d9a",
     "TEXTO:goals.emptyBody": "8479cdda61bd5e51",
     "TEXTO:goals.emptyTitle": "1fdbe85c83c5fa1a",
@@ -221,7 +221,7 @@
     "TEXTO:goals.reached": "98615a9b00320976",
     "TEXTO:goals.reachedBody": "1bb83377a914aacf",
     "TEXTO:goals.reachedTitle": "4c84407bd81bae49",
-    "TEXTO:goals.reactivate": "b7fde9e1fccaeaa8",
+    "TEXTO:goals.reactivate": "e8bc4c59bb94c7a8",
     "TEXTO:goals.reduceBy": "1546bda68482abe9",
     "TEXTO:goals.remaining": "928743f59b2dc699",
     "TEXTO:goals.searchMeasure": "cab6ca6103e01f15",
@@ -247,7 +247,7 @@
     "TEXTO:goals.typeMeasurementHelp": "40bd49a2ad676e11",
     "TEXTO:goals.typePerformance": "88c88c6337507619",
     "TEXTO:goals.typePerformanceHelp": "c0367a86bc963b77",
-    "TEXTO:goals.unit": "6e4eb4066cfd1209",
+    "TEXTO:goals.unit": "76f89c68d7ca8d5f",
     "TEXTO:goals.viewAllMeasures": "9421306cdf573dce",
     "TEXTO:health.addSet": "421d9b59ef2a21be",
     "TEXTO:health.colReps": "1c02de70018ff946",
@@ -308,7 +308,7 @@
     "TEXTO:progress.date": "bf0411faa789c9e3",
     "TEXTO:progress.deleteBody": "c7e211d4569b526e",
     "TEXTO:progress.deleteEntry": "dc104356de6c25be",
-    "TEXTO:progress.deleteTitle": "c34bbb4480fe48b3",
+    "TEXTO:progress.deleteTitle": "c7cfccd2eb54eb5e",
     "TEXTO:progress.entries": "d0c3d27e674ae62f",
     "TEXTO:progress.entryMeta": "1363e1e362f9a462",
     "TEXTO:progress.entryTitle": "27c8baebeeea0285",
@@ -335,7 +335,7 @@
     "TEXTO:progress.point": "02c1b9aac1fbc368",
     "TEXTO:progress.pointStart": "f8d071fa9a5bef21",
     "TEXTO:progress.record": "8854cfca01f9f8da",
-    "TEXTO:progress.recordAnyMeasure": "2bd07b25bf250e96",
+    "TEXTO:progress.recordAnyMeasure": "f1f717c4a5c8dc26",
     "TEXTO:progress.recordMeasure": "1136ada9dc31a73f",
     "TEXTO:progress.recorded": "9b58466fdbf9f730",
     "TEXTO:progress.recordedBy": "2d6503069d27b337",
@@ -517,14 +517,14 @@
     "TEXTO:workouts.conflictTitle": "150902465f2cb904",
     "TEXTO:workouts.continueSession": "ec9c1b357631cf25",
     "TEXTO:workouts.copied": "083509077ea1600f",
-    "TEXTO:workouts.copy": "5d0d75606c7324ed",
+    "TEXTO:workouts.copy": "b9dcfeec296ec950",
     "TEXTO:workouts.copyBlankWeights": "3d06a64d66c09524",
     "TEXTO:workouts.copyBody": "c5feed58e60614e4",
     "TEXTO:workouts.copyFromFamily": "e35aba7521f8829f",
     "TEXTO:workouts.copyReplacesPlan": "20dd96036e48a6de",
     "TEXTO:workouts.copyRoleAdult": "4f550e70168234e8",
     "TEXTO:workouts.copyRoleDependent": "98fadcd6bf6a9eb2",
-    "TEXTO:workouts.copyTitle": "eaedc8040a113539",
+    "TEXTO:workouts.copyTitle": "918f928271a37636",
     "TEXTO:workouts.copyTo": "57b9e06097576794",
     "TEXTO:workouts.countExercises": "4bd276b9a886e239",
     "TEXTO:workouts.countExercisesOne": "52a5b9fd6153c4c3",
@@ -547,7 +547,7 @@
     "TEXTO:workouts.deleteWorkout": "854966ce10b57b97",
     "TEXTO:workouts.deleteWorkoutBody": "12350eac3f888214",
     "TEXTO:workouts.discardAndStart": "beb30b4e43305b27",
-    "TEXTO:workouts.editTitle": "81fcdf0a88200907",
+    "TEXTO:workouts.editTitle": "3faa1835affb598b",
     "TEXTO:workouts.editWorkout": "3b5e3e23c78c0fd0",
     "TEXTO:workouts.empty": "d8abd769fb62d136",
     "TEXTO:workouts.emptyBody": "d3a1de474b96d713",
@@ -563,7 +563,7 @@
     "TEXTO:workouts.moveDown": "fe2d2e0675bdedf7",
     "TEXTO:workouts.moveUp": "6ca16a43be0bb58d",
     "TEXTO:workouts.needOneExercise": "a7b541701f82e8f6",
-    "TEXTO:workouts.newWorkout": "f971e42d313ac3e9",
+    "TEXTO:workouts.newWorkout": "37b8e8d1af6cb392",
     "TEXTO:workouts.next": "d8d7ef6f32232653",
     "TEXTO:workouts.nextRef": "0ca968b1bb7565db",
     "TEXTO:workouts.nextWorkout": "64188c25d7bb935a",
@@ -595,7 +595,7 @@
     "TEXTO:workouts.startThis": "d41f9b7db802332d",
     "TEXTO:workouts.superset": "5047ddbe56087402",
     "TEXTO:workouts.supersetRest": "b89cc00f75e02a21",
-    "TEXTO:workouts.swap": "1363eafb1e47da8d",
+    "TEXTO:workouts.swap": "8fcd5b457ffe87cc",
     "TEXTO:workouts.swapHelp": "64ffac3a50fb0511",
     "TEXTO:workouts.swapSameWeight": "2ad0e325b526aa1b",
     "TEXTO:workouts.swapSheetTitle": "fc8f48bf426efeb3",
@@ -613,23 +613,23 @@
     "TEXTO:workouts.workoutName": "ae1685ae452b973d",
     "TEXTO:workouts.workoutsAndRests": "d2c34271dfaa4062",
     "DADOS": "21671eafd0ce329e",
-    "ROTEIRO": "c420dab0c2a9a072",
+    "ROTEIRO": "318a3687dd56af57",
     "TEXTO:session.skipRestShort": "c0bb4174c3c72202",
     "TEXTO:session.suggestKeepNewLoadWhy": "0e46e9a0ad3c11ec",
-    "TEXTO:common.network": "9e078fad64284c9e",
+    "TEXTO:common.network": "05543d64392096a2",
     "TEXTO:health.perSide": "d87c6b2f399f1aa5",
     "TEXTO:workouts.aboutDuration": "711527fbaf059f7a",
     "TEXTO:workouts.activePlanTitle": "f3cacb00f54031ee",
-    "TEXTO:workouts.archive": "6ba2f1d54c856572",
+    "TEXTO:workouts.archive": "278ca766feb4e9b4",
     "TEXTO:workouts.archiveBody": "5853014368e6b77d",
     "TEXTO:workouts.archivePlan": "e431816f4a384096",
     "TEXTO:workouts.archivePlanMeta": "432649c5200cce0d",
-    "TEXTO:workouts.archiveTitle": "02c327cc0588ca78",
+    "TEXTO:workouts.archiveTitle": "c1b131a7d3c75338",
     "TEXTO:workouts.archived": "57c3eaa852c72fda",
     "TEXTO:workouts.chooseOtherHelp": "cbaf86e1665291e7",
     "TEXTO:workouts.chooseOwnHelp": "eef7860ca1c6c238",
     "TEXTO:workouts.choosePlan": "0b9f4878cad097f1",
-    "TEXTO:workouts.createWorkoutPlan": "dc0d689dfa0ffe8d",
+    "TEXTO:workouts.createWorkoutPlan": "15a30d12db9a8e34",
     "TEXTO:workouts.deletePlan": "5a549e99a30680c6",
     "TEXTO:workouts.deletePlanBody": "dbefc3fd4aa5a4d3",
     "TEXTO:workouts.freeWorkouts": "22e4db6967e29cf6",
@@ -641,17 +641,17 @@
     "TEXTO:workouts.planNeedsWorkoutTitle": "87f49c9b52d7f6c2",
     "TEXTO:workouts.plans": "e3cd8f74eb8c6b99",
     "TEXTO:workouts.plansMeta": "68b74dc86f52e54d",
-    "TEXTO:workouts.removeFromPlan": "882620f328436111",
+    "TEXTO:workouts.removeFromPlan": "fa34dcae934ec119",
     "TEXTO:workouts.removeFromPlanCycleBody": "7cf32cc74190f4a9",
     "TEXTO:workouts.removeFromPlanMeta": "644497475072d83c",
-    "TEXTO:workouts.removeFromPlanTitle": "b3495e44e65a944a",
+    "TEXTO:workouts.removeFromPlanTitle": "27a929296fb34f5a",
     "TEXTO:workouts.removeFromPlanWeeklyBody": "a09d4dab20b87aea",
     "TEXTO:workouts.removedFromPlan": "c783b1581a9acbad",
     "TEXTO:workouts.savedOn": "03afe317ded732e3",
     "TEXTO:workouts.savedPlans": "8e49c5ff7e50e4cb",
     "TEXTO:workouts.savedPlansHint": "b2f4a017fd084a06",
     "TEXTO:workouts.useACopy": "2ac41ba2bb737dbe",
-    "TEXTO:workouts.useThisPlan": "5c922a2d0a21eed2",
+    "TEXTO:workouts.useThisPlan": "b31211e381d61575",
     "TEXTO:health.unitCm": "e10482d1e48fa973",
     "TEXTO:health.unitIn": "09abe2902a8c329c",
     "TEXTO:health.unitLb": "1e0342ffd354f59b",
@@ -669,20 +669,20 @@
     "TEXTO:workouts.logDoneMeta": "30ae5adeb39d7421",
     "TEXTO:workouts.logDoneTime": "878f714eb1586fd7",
     "TEXTO:workouts.logDoneTimeInvalid": "86b4ee2dd74757a0",
-    "TEXTO:workouts.logDoneTitle": "918160f2156eb41e",
+    "TEXTO:workouts.logDoneTitle": "dc05058f7c324ae4",
     "TEXTO:workouts.logged": "b5e766b4457cbb0e",
     "TEXTO:workouts.loggedNext": "3a7c19f4cd0446e9",
-    "TEXTO:exercises.activeFilters": "0945af24a890aa5c",
-    "TEXTO:exercises.clearFilters": "c1842e09ae183039",
-    "TEXTO:exercises.createHint": "1fbcd8d741540593",
-    "TEXTO:exercises.filterMuscle": "5cb3ccb71a7e86a2",
-    "TEXTO:exercises.filters": "aa3803bf412a857f",
-    "TEXTO:exercises.filtersActive": "988d1d0f52d033b5",
-    "TEXTO:exercises.filtersActiveOne": "2dfc116024ffa4f4",
-    "TEXTO:exercises.removeFilter": "9fb0dd21ea7970fd",
-    "TEXTO:exercises.showCount": "77d90ca95416ba22",
-    "TEXTO:exercises.showCountOne": "0f0798f40a9006d9",
-    "TEXTO:workouts.activeWorkoutPlan": "f72685dad242ef9f",
+    "TEXTO:exercises.activeFilters": "00b665bcb99a9f06",
+    "TEXTO:exercises.clearFilters": "bf4425c39ff04210",
+    "TEXTO:exercises.createHint": "358e013d6754eb4b",
+    "TEXTO:exercises.filterMuscle": "f44c320047239f80",
+    "TEXTO:exercises.filters": "f9fa779fd20bbfb0",
+    "TEXTO:exercises.filtersActive": "11c59d1c9a9a3460",
+    "TEXTO:exercises.filtersActiveOne": "516393e043792f08",
+    "TEXTO:exercises.removeFilter": "a7b44168241e5ac0",
+    "TEXTO:exercises.showCount": "3be454fa6b2849ba",
+    "TEXTO:exercises.showCountOne": "f908500913a62e93",
+    "TEXTO:workouts.activeWorkoutPlan": "1acbce81509b1ce4",
     "TEXTO:workouts.chooseExercises": "891f1bfc9f2065fa",
     "TEXTO:workouts.emptyBodyPlan": "82363c45e46accaf",
     "TEXTO:workouts.freeWorkoutChoice": "256e7f850ad27142",
@@ -703,9 +703,56 @@
     "TEXTO:workouts.workoutPlanView": "a5fd5ad497be4c8e",
     "TEXTO:workouts.workoutWord": "6bd4f215aea50031",
     "TEXTO:workouts.workoutPlanByStructure": "bcda92b2db867fa1",
-    "TEXTO:workouts.placeRefused": "b5e27828969c7838"
+    "TEXTO:workouts.sessionBarLabel": "bdff7a482fd249b3",
+    "TEXTO:workouts.sessionBarMinute": "2f3bc132268142d8",
+    "TEXTO:workouts.sessionBarMinutes": "fde8ca0f09f94576",
+    "TEXTO:workouts.sessionBarPaused": "a1ae72544cd1877d",
+    "TEXTO:workouts.sessionBarPausedLabel": "a405211ea4157e07",
+    "TEXTO:workouts.sessionBarRestSpoken": "f436c33e68a4267a",
+    "TEXTO:workouts.placeRefused": "b5e27828969c7838",
+    "TEXTO:exercises.logTypeCountdown": "824792b6a814466a",
+    "TEXTO:exercises.logTypeCountdownHint": "2ad2a1295025443a",
+    "TEXTO:exercises.logTypeDistance": "069000fea0033c9a",
+    "TEXTO:exercises.logTypeStopwatch": "5275a9d03b7b34f0",
+    "TEXTO:exercises.logTypeStopwatchHint": "766650102079538c",
+    "TEXTO:session.countdownStartedA11y": "c51222e8de856c16",
+    "TEXTO:session.finishSet": "31bf569f3721ce55",
+    "TEXTO:session.getReady": "4ffb52234dbffe22",
+    "TEXTO:session.goToExercise": "1ea1a0cbe8f3150d",
+    "TEXTO:session.halfwayA11y": "9a07e39b18f37398",
+    "TEXTO:session.lastTime": "a1909dc68c9d6b0a",
+    "TEXTO:session.otherTimerRunning": "3f5f594259d87156",
+    "TEXTO:session.secondSide": "cf5259fd4ab70920",
+    "TEXTO:session.seconds": "6e9a950894777071",
+    "TEXTO:session.setPaused": "e2fc305c0b4c4215",
+    "TEXTO:session.setTarget": "1c824d8ba63352b0",
+    "TEXTO:session.setTargetReached": "7ebff8b1230d5c9b",
+    "TEXTO:session.setTimeUpNotification": "9f054d23610da420",
+    "TEXTO:session.startCountdown": "ff211aede62f16e7",
+    "TEXTO:session.startNow": "a60a239ef14a4276",
+    "TEXTO:session.startStopwatch": "2d4c088ca7e3cf23",
+    "TEXTO:session.stopAndLog": "4af80d049bd6f175",
+    "TEXTO:session.stopwatchStartedA11y": "189ed090249ac50c",
+    "TEXTO:session.switchSides": "90e4a07258b0d89a",
+    "TEXTO:session.switchSidesNow": "4efeff4731e9b692",
+    "TEXTO:session.tenSecondsLeftA11y": "45d6cfa4924a1056",
+    "TEXTO:session.timeColumn": "942c2bde8f53192e",
+    "TEXTO:session.timeInvalid": "c395f60b57b1ccb1",
+    "TEXTO:session.timeLeft": "4e3291f8212ef69d",
+    "TEXTO:session.timeOfSet": "3282ca34ef11366b",
+    "TEXTO:session.timeOfTarget": "3ccce3c8c26efde2",
+    "TEXTO:session.timePerSideColumn": "59f8b93ca48b0de0"
   },
   "mudancas": [
+    {
+      "item": "TEXTO:session.suggestKeepNewLoadWhy",
+      "classe": "decisao",
+      "ref": "DEC-565",
+      "em": "2026-12-16T22:25:17",
+      "sha": "81d9f4d75",
+      "de": "",
+      "para": "3dc07b3f7e841a1f"
+    },
     {
       "item": "TEXTO:session.skipRestShort",
       "classe": "mecanica",
@@ -716,13 +763,31 @@
       "para": "1c6df63cee5e701d"
     },
     {
+      "item": "TEXTO:session.skipRestShort",
+      "classe": "mecanica",
+      "ref": "DEC-575",
+      "em": "2026-12-17T11:08:36",
+      "sha": "95a3a5901",
+      "de": "1c6df63cee5e701d",
+      "para": "c0bb4174c3c72202"
+    },
+    {
+      "item": "TEXTO:workouts.timeOf",
+      "classe": "mecanica",
+      "ref": "DIV-168",
+      "em": "2026-12-17T13:08:07",
+      "sha": "3de31d949",
+      "de": "c3f8fa4600b571cc",
+      "para": "4e1be41d6e576ad9"
+    },
+    {
       "item": "TEXTO:session.suggestKeepNewLoadWhy",
       "classe": "decisao",
       "ref": "DEC-565",
-      "em": "2026-12-16T22:25:17",
-      "sha": "81d9f4d75",
-      "de": "",
-      "para": "3dc07b3f7e841a1f"
+      "em": "2026-12-17T13:08:08",
+      "sha": "3de31d949",
+      "de": "3dc07b3f7e841a1f",
+      "para": "022e3cd40c86d443"
     },
     {
       "item": "TELA:BibliotecaExercicios",
@@ -746,82 +811,10 @@
       "item": "TEXTO:session.skipRestShort",
       "classe": "mecanica",
       "ref": "DEC-575",
-      "em": "2026-12-17T11:08:36",
-      "sha": "95a3a5901",
-      "de": "1c6df63cee5e701d",
-      "para": "c0bb4174c3c72202"
-    },
-    {
-      "item": "TEXTO:session.skipRestShort",
-      "classe": "mecanica",
-      "ref": "DEC-575",
       "em": "2026-12-17T14:33:53",
       "sha": "057a2df7b",
       "de": "1c6df63cee5e701d",
       "para": "c0bb4174c3c72202"
-    },
-    {
-      "item": "ROTEIRO",
-      "classe": "decisao",
-      "ref": "DEC-642",
-      "em": "2026-12-17T16:21:46",
-      "sha": "eb1c4c108",
-      "de": "c5a71395d51a50a8",
-      "para": "17882679becd5ecd"
-    },
-    {
-      "item": "TELA:BibliotecaExercicios",
-      "classe": "decisao",
-      "ref": "DEC-642",
-      "em": "2026-12-17T16:21:47",
-      "sha": "eb1c4c108",
-      "de": "ec4a706dbf55e63d",
-      "para": "414378ebd820d591"
-    },
-    {
-      "item": "TELA:ExecucaoTreino",
-      "classe": "decisao",
-      "ref": "DEC-642",
-      "em": "2026-12-17T16:21:47",
-      "sha": "eb1c4c108",
-      "de": "9cd87367927f0496",
-      "para": "da6f8faae4d3bf53"
-    },
-    {
-      "item": "TELA:TreinosPlano",
-      "classe": "decisao",
-      "ref": "DEC-642",
-      "em": "2026-12-17T16:21:48",
-      "sha": "eb1c4c108",
-      "de": "2818493142451816",
-      "para": "1d272b3235784947"
-    },
-    {
-      "item": "TEXTO:common.retry",
-      "classe": "mecanica",
-      "ref": "DIV-172",
-      "em": "2026-12-17T17:15:00",
-      "sha": "26244b6e5",
-      "de": "9e9b184bba5d00df",
-      "para": "3fce05e8f10c4ce2"
-    },
-    {
-      "item": "TEXTO:workouts.timeOf",
-      "classe": "mecanica",
-      "ref": "DIV-168",
-      "em": "2026-12-17T13:08:07",
-      "sha": "3de31d949",
-      "de": "c3f8fa4600b571cc",
-      "para": "4e1be41d6e576ad9"
-    },
-    {
-      "item": "TEXTO:session.suggestKeepNewLoadWhy",
-      "classe": "decisao",
-      "ref": "DEC-565",
-      "em": "2026-12-17T13:08:08",
-      "sha": "3de31d949",
-      "de": "3dc07b3f7e841a1f",
-      "para": "022e3cd40c86d443"
     },
     {
       "item": "TEXTO:session.skipRestShort",
@@ -867,6 +860,51 @@
       "sha": "8b244d279",
       "de": "c3f8fa4600b571cc",
       "para": "4e1be41d6e576ad9"
+    },
+    {
+      "item": "ROTEIRO",
+      "classe": "decisao",
+      "ref": "DEC-642",
+      "em": "2026-12-17T16:21:46",
+      "sha": "eb1c4c108",
+      "de": "c5a71395d51a50a8",
+      "para": "17882679becd5ecd"
+    },
+    {
+      "item": "TELA:BibliotecaExercicios",
+      "classe": "decisao",
+      "ref": "DEC-642",
+      "em": "2026-12-17T16:21:47",
+      "sha": "eb1c4c108",
+      "de": "ec4a706dbf55e63d",
+      "para": "414378ebd820d591"
+    },
+    {
+      "item": "TELA:ExecucaoTreino",
+      "classe": "decisao",
+      "ref": "DEC-642",
+      "em": "2026-12-17T16:21:47",
+      "sha": "eb1c4c108",
+      "de": "9cd87367927f0496",
+      "para": "da6f8faae4d3bf53"
+    },
+    {
+      "item": "TELA:TreinosPlano",
+      "classe": "decisao",
+      "ref": "DEC-642",
+      "em": "2026-12-17T16:21:48",
+      "sha": "eb1c4c108",
+      "de": "2818493142451816",
+      "para": "1d272b3235784947"
+    },
+    {
+      "item": "TEXTO:common.retry",
+      "classe": "mecanica",
+      "ref": "DIV-172",
+      "em": "2026-12-17T17:15:00",
+      "sha": "26244b6e5",
+      "de": "9e9b184bba5d00df",
+      "para": "3fce05e8f10c4ce2"
     },
     {
       "item": "TEXTO:common.network",
@@ -1400,6 +1438,24 @@
       "para": "0e5e0bf2789faa64"
     },
     {
+      "item": "TEXTO:session.suggestKeepNewLoadWhy",
+      "classe": "mecanica",
+      "ref": "DIV-340",
+      "em": "2026-12-20T02:48:05",
+      "sha": "4b0b3ffa8",
+      "de": "022e3cd40c86d443",
+      "para": "0e46e9a0ad3c11ec"
+    },
+    {
+      "item": "TEXTO:session.setRemoved",
+      "classe": "mecanica",
+      "ref": "DIV-341",
+      "em": "2026-12-20T02:48:05",
+      "sha": "4b0b3ffa8",
+      "de": "408799fd788fc829",
+      "para": "2bb348bf406364d4"
+    },
+    {
       "item": "TEXTO:health.unitKg",
       "classe": "mecanica",
       "ref": "DIV-336",
@@ -1416,6 +1472,33 @@
       "sha": "952d5b6f6",
       "de": "0e5e0bf2789faa64",
       "para": "1e0342ffd354f59b"
+    },
+    {
+      "item": "TEXTO:workouts.planByStructure",
+      "classe": "mecanica",
+      "ref": "DIV-536",
+      "em": "2026-12-23T15:38:21",
+      "sha": "ce7c1bb6e",
+      "de": "a080b87ca7555aa0",
+      "para": "ce11423df423f45e"
+    },
+    {
+      "item": "TEXTO:workouts.workoutPlanByStructure",
+      "classe": "mecanica",
+      "ref": "DIV-536",
+      "em": "2026-12-23T15:38:22",
+      "sha": "ce7c1bb6e",
+      "de": "",
+      "para": "bcda92b2db867fa1"
+    },
+    {
+      "item": "TEXTO:workouts.nextWorkout",
+      "classe": "mecanica",
+      "ref": "DIV-375",
+      "em": "2026-12-23T18:23:11",
+      "sha": "14578863a",
+      "de": "25680a7f520001d9",
+      "para": "64188c25d7bb935a"
     },
     {
       "item": "TELA:TreinosPlano",
@@ -2129,29 +2212,11 @@
       "para": "6bd4f215aea50031"
     },
     {
-      "item": "TEXTO:session.suggestKeepNewLoadWhy",
-      "classe": "mecanica",
-      "ref": "DIV-340",
-      "em": "2026-12-20T02:48:05",
-      "sha": "4b0b3ffa8",
-      "de": "022e3cd40c86d443",
-      "para": "0e46e9a0ad3c11ec"
-    },
-    {
-      "item": "TEXTO:session.setRemoved",
-      "classe": "mecanica",
-      "ref": "DIV-341",
-      "em": "2026-12-20T02:48:05",
-      "sha": "4b0b3ffa8",
-      "de": "408799fd788fc829",
-      "para": "2bb348bf406364d4"
-    },
-    {
       "item": "TEXTO:workouts.planByStructure",
       "classe": "mecanica",
       "ref": "DIV-536",
-      "em": "2026-12-23T15:38:21",
-      "sha": "ce7c1bb6e",
+      "em": "2026-12-23T20:41:04",
+      "sha": "9174a76ca",
       "de": "a080b87ca7555aa0",
       "para": "ce11423df423f45e"
     },
@@ -2159,10 +2224,82 @@
       "item": "TEXTO:workouts.workoutPlanByStructure",
       "classe": "mecanica",
       "ref": "DIV-536",
-      "em": "2026-12-23T15:38:22",
-      "sha": "ce7c1bb6e",
+      "em": "2026-12-23T20:41:05",
+      "sha": "9174a76ca",
       "de": "",
       "para": "bcda92b2db867fa1"
+    },
+    {
+      "item": "ROTEIRO",
+      "classe": "mecanica",
+      "ref": "DIV-539",
+      "em": "2026-12-23T20:41:07",
+      "sha": "9174a76ca",
+      "de": "c420dab0c2a9a072",
+      "para": "1b34876b6d5e869c"
+    },
+    {
+      "item": "TELA:Objetivos",
+      "classe": "mecanica",
+      "ref": "DIV-539",
+      "em": "2026-12-23T20:41:08",
+      "sha": "9174a76ca",
+      "de": "de2b06046e7f60ff",
+      "para": "e4afdde17756968e"
+    },
+    {
+      "item": "TEXTO:workouts.sessionBarLabel",
+      "classe": "mecanica",
+      "ref": "DIV-539",
+      "em": "2026-12-23T20:41:09",
+      "sha": "9174a76ca",
+      "de": "",
+      "para": "bdff7a482fd249b3"
+    },
+    {
+      "item": "TEXTO:workouts.sessionBarMinute",
+      "classe": "mecanica",
+      "ref": "DIV-539",
+      "em": "2026-12-23T20:41:09",
+      "sha": "9174a76ca",
+      "de": "",
+      "para": "2f3bc132268142d8"
+    },
+    {
+      "item": "TEXTO:workouts.sessionBarMinutes",
+      "classe": "mecanica",
+      "ref": "DIV-539",
+      "em": "2026-12-23T20:41:09",
+      "sha": "9174a76ca",
+      "de": "",
+      "para": "fde8ca0f09f94576"
+    },
+    {
+      "item": "TEXTO:workouts.sessionBarPaused",
+      "classe": "mecanica",
+      "ref": "DIV-539",
+      "em": "2026-12-23T20:41:09",
+      "sha": "9174a76ca",
+      "de": "",
+      "para": "a1ae72544cd1877d"
+    },
+    {
+      "item": "TEXTO:workouts.sessionBarPausedLabel",
+      "classe": "mecanica",
+      "ref": "DIV-539",
+      "em": "2026-12-23T20:41:09",
+      "sha": "9174a76ca",
+      "de": "",
+      "para": "a405211ea4157e07"
+    },
+    {
+      "item": "TEXTO:workouts.sessionBarRestSpoken",
+      "classe": "mecanica",
+      "ref": "DIV-539",
+      "em": "2026-12-23T20:41:09",
+      "sha": "9174a76ca",
+      "de": "",
+      "para": "f436c33e68a4267a"
     },
     {
       "item": "TEXTO:workouts.placeRefused",
@@ -2174,13 +2311,22 @@
       "para": "b5e27828969c7838"
     },
     {
-      "item": "TEXTO:workouts.nextWorkout",
-      "classe": "mecanica",
-      "ref": "DIV-375",
-      "em": "2026-12-23T18:23:11",
-      "sha": "14578863a",
-      "de": "25680a7f520001d9",
-      "para": "64188c25d7bb935a"
+      "item": "TELA:ExecucaoTreino",
+      "classe": "decisao",
+      "ref": "DEC-1020",
+      "em": "2026-12-23T21:37:28",
+      "sha": "149da3e80",
+      "de": "1f3f9a955f99efe2",
+      "para": "92b6a50ed36a8d09"
+    },
+    {
+      "item": "TELA:ResumoTreino",
+      "classe": "decisao",
+      "ref": "DEC-1020",
+      "em": "2026-12-23T21:37:35",
+      "sha": "149da3e80",
+      "de": "5777270d5e74a682",
+      "para": "671a3264c88fb814"
     },
     {
       "item": "TEXTO:common.back",
@@ -2201,22 +2347,2263 @@
       "para": "cac76c03af1e7998"
     },
     {
-      "item": "TELA:ExecucaoTreino",
-      "classe": "decisao",
-      "ref": "DEC-1020",
-      "em": "2026-12-23T21:37:28",
-      "sha": "149da3e80",
-      "de": "1f3f9a955f99efe2",
-      "para": "92b6a50ed36a8d09"
+      "item": "TEXTO:exercises.activeFilters",
+      "classe": "mecanica",
+      "ref": "DIV-1580",
+      "em": "2026-12-24T09:46:01",
+      "sha": "8898e89b7",
+      "de": "0945af24a890aa5c",
+      "para": "00b665bcb99a9f06"
     },
     {
-      "item": "TELA:ResumoTreino",
+      "item": "TEXTO:exercises.clearFilters",
+      "classe": "mecanica",
+      "ref": "DIV-1580",
+      "em": "2026-12-24T09:46:02",
+      "sha": "8898e89b7",
+      "de": "c1842e09ae183039",
+      "para": "bf4425c39ff04210"
+    },
+    {
+      "item": "TEXTO:exercises.createHint",
+      "classe": "mecanica",
+      "ref": "DIV-1580",
+      "em": "2026-12-24T09:46:04",
+      "sha": "8898e89b7",
+      "de": "1fbcd8d741540593",
+      "para": "358e013d6754eb4b"
+    },
+    {
+      "item": "TEXTO:exercises.filterMuscle",
+      "classe": "mecanica",
+      "ref": "DIV-1580",
+      "em": "2026-12-24T09:46:05",
+      "sha": "8898e89b7",
+      "de": "5cb3ccb71a7e86a2",
+      "para": "f44c320047239f80"
+    },
+    {
+      "item": "TEXTO:exercises.filters",
+      "classe": "mecanica",
+      "ref": "DIV-1580",
+      "em": "2026-12-24T09:46:07",
+      "sha": "8898e89b7",
+      "de": "aa3803bf412a857f",
+      "para": "f9fa779fd20bbfb0"
+    },
+    {
+      "item": "TEXTO:exercises.filtersActive",
+      "classe": "mecanica",
+      "ref": "DIV-1580",
+      "em": "2026-12-24T09:46:08",
+      "sha": "8898e89b7",
+      "de": "988d1d0f52d033b5",
+      "para": "11c59d1c9a9a3460"
+    },
+    {
+      "item": "TEXTO:exercises.filtersActiveOne",
+      "classe": "mecanica",
+      "ref": "DIV-1580",
+      "em": "2026-12-24T09:46:09",
+      "sha": "8898e89b7",
+      "de": "2dfc116024ffa4f4",
+      "para": "516393e043792f08"
+    },
+    {
+      "item": "TEXTO:exercises.removeFilter",
+      "classe": "mecanica",
+      "ref": "DIV-1580",
+      "em": "2026-12-24T09:46:11",
+      "sha": "8898e89b7",
+      "de": "9fb0dd21ea7970fd",
+      "para": "a7b44168241e5ac0"
+    },
+    {
+      "item": "TEXTO:exercises.showCount",
+      "classe": "mecanica",
+      "ref": "DIV-1580",
+      "em": "2026-12-24T09:46:12",
+      "sha": "8898e89b7",
+      "de": "77d90ca95416ba22",
+      "para": "3be454fa6b2849ba"
+    },
+    {
+      "item": "TEXTO:exercises.showCountOne",
+      "classe": "mecanica",
+      "ref": "DIV-1580",
+      "em": "2026-12-24T09:46:14",
+      "sha": "8898e89b7",
+      "de": "0f0798f40a9006d9",
+      "para": "f908500913a62e93"
+    },
+    {
+      "item": "ROTEIRO",
+      "classe": "mecanica",
+      "ref": "DIV-1580",
+      "em": "2026-12-24T09:46:15",
+      "sha": "8898e89b7",
+      "de": "c420dab0c2a9a072",
+      "para": "970ac072d54c1ced"
+    },
+    {
+      "item": "TELA:BibliotecaExercicios",
       "classe": "decisao",
-      "ref": "DEC-1020",
-      "em": "2026-12-23T21:37:35",
-      "sha": "149da3e80",
-      "de": "5777270d5e74a682",
-      "para": "671a3264c88fb814"
+      "ref": "DEC-1325",
+      "em": "2026-12-24T09:46:17",
+      "sha": "8898e89b7",
+      "de": "d4cddfd9d8214427",
+      "para": "58de67c3d1be6f39"
+    },
+    {
+      "item": "TELA:ExecucaoTreino",
+      "classe": "decisao",
+      "ref": "DEC-1320",
+      "em": "2026-12-24T09:55:01",
+      "sha": "fa13f232d",
+      "de": "1f3f9a955f99efe2",
+      "para": "a1e13e34431c4b73"
+    },
+    {
+      "item": "TEXTO:common.back",
+      "classe": "mecanica",
+      "ref": "DIV-1581",
+      "em": "2026-12-24T09:55:02",
+      "sha": "fa13f232d",
+      "de": "732229cf95500718",
+      "para": "9e6fd4d0027fdbd6"
+    },
+    {
+      "item": "TEXTO:common.cancel",
+      "classe": "mecanica",
+      "ref": "DIV-1581",
+      "em": "2026-12-24T09:55:04",
+      "sha": "fa13f232d",
+      "de": "7caab2e9843c91ec",
+      "para": "79493de11dd68b32"
+    },
+    {
+      "item": "TEXTO:common.close",
+      "classe": "mecanica",
+      "ref": "DIV-1581",
+      "em": "2026-12-24T09:55:06",
+      "sha": "fa13f232d",
+      "de": "cbaa13b245368cbc",
+      "para": "8a9606ddd30d406b"
+    },
+    {
+      "item": "TEXTO:common.continue",
+      "classe": "mecanica",
+      "ref": "DIV-1581",
+      "em": "2026-12-24T09:55:08",
+      "sha": "fa13f232d",
+      "de": "4c3f308aa9c7ce6b",
+      "para": "3e9859e4da7c21ba"
+    },
+    {
+      "item": "TEXTO:common.delete",
+      "classe": "mecanica",
+      "ref": "DIV-1581",
+      "em": "2026-12-24T09:55:10",
+      "sha": "fa13f232d",
+      "de": "3b22f4bd4f90ef66",
+      "para": "660b999b001381ab"
+    },
+    {
+      "item": "TEXTO:common.done",
+      "classe": "mecanica",
+      "ref": "DIV-1581",
+      "em": "2026-12-24T09:55:11",
+      "sha": "fa13f232d",
+      "de": "67f28f269024439a",
+      "para": "9b40e733608d7048"
+    },
+    {
+      "item": "TEXTO:common.edit",
+      "classe": "mecanica",
+      "ref": "DIV-1581",
+      "em": "2026-12-24T09:55:13",
+      "sha": "fa13f232d",
+      "de": "717bc94e252c15bb",
+      "para": "55ea5829d418d58c"
+    },
+    {
+      "item": "TEXTO:common.gotIt",
+      "classe": "mecanica",
+      "ref": "DIV-1581",
+      "em": "2026-12-24T09:55:14",
+      "sha": "fa13f232d",
+      "de": "567ccc7a31c2429d",
+      "para": "268ad4bab79e127d"
+    },
+    {
+      "item": "TEXTO:common.loadError",
+      "classe": "mecanica",
+      "ref": "DIV-1581",
+      "em": "2026-12-24T09:55:16",
+      "sha": "fa13f232d",
+      "de": "4234c89779254a0d",
+      "para": "f13bfc3045725d23"
+    },
+    {
+      "item": "TEXTO:common.loading",
+      "classe": "mecanica",
+      "ref": "DIV-1581",
+      "em": "2026-12-24T09:55:18",
+      "sha": "fa13f232d",
+      "de": "6f9e9f57fbee5ad3",
+      "para": "87cdea50552fc986"
+    },
+    {
+      "item": "TEXTO:common.moreActions",
+      "classe": "mecanica",
+      "ref": "DIV-1581",
+      "em": "2026-12-24T09:55:20",
+      "sha": "fa13f232d",
+      "de": "9d0d9f1a351adc8b",
+      "para": "7a9cf56dc09b0eb4"
+    },
+    {
+      "item": "TEXTO:common.network",
+      "classe": "mecanica",
+      "ref": "DIV-1581",
+      "em": "2026-12-24T09:55:22",
+      "sha": "fa13f232d",
+      "de": "9e078fad64284c9e",
+      "para": "05543d64392096a2"
+    },
+    {
+      "item": "TEXTO:common.notNow",
+      "classe": "mecanica",
+      "ref": "DIV-1581",
+      "em": "2026-12-24T09:55:24",
+      "sha": "fa13f232d",
+      "de": "cb4cee229f145633",
+      "para": "045759acae76469c"
+    },
+    {
+      "item": "TEXTO:common.optional",
+      "classe": "mecanica",
+      "ref": "DIV-1581",
+      "em": "2026-12-24T09:55:27",
+      "sha": "fa13f232d",
+      "de": "e79450d9814cd99c",
+      "para": "5758c7f9889f0c1b"
+    },
+    {
+      "item": "TEXTO:common.retry",
+      "classe": "mecanica",
+      "ref": "DIV-1581",
+      "em": "2026-12-24T09:55:29",
+      "sha": "fa13f232d",
+      "de": "3fce05e8f10c4ce2",
+      "para": "d025101e9a5c78a6"
+    },
+    {
+      "item": "TEXTO:common.save",
+      "classe": "mecanica",
+      "ref": "DIV-1581",
+      "em": "2026-12-24T09:55:31",
+      "sha": "fa13f232d",
+      "de": "e090a89e44fcd88c",
+      "para": "36f35733c7be3fb9"
+    },
+    {
+      "item": "TEXTO:common.undo",
+      "classe": "mecanica",
+      "ref": "DIV-1581",
+      "em": "2026-12-24T09:55:33",
+      "sha": "fa13f232d",
+      "de": "d146232e1d36a546",
+      "para": "7f5b270ec12e7d33"
+    },
+    {
+      "item": "TEXTO:datePicker.calendar",
+      "classe": "mecanica",
+      "ref": "DIV-1581",
+      "em": "2026-12-24T09:55:34",
+      "sha": "fa13f232d",
+      "de": "4037b1d22ff4beda",
+      "para": "538b1d47b8e6fe86"
+    },
+    {
+      "item": "TEXTO:datePicker.choose",
+      "classe": "mecanica",
+      "ref": "DIV-1581",
+      "em": "2026-12-24T09:55:37",
+      "sha": "fa13f232d",
+      "de": "21112ebe398973c2",
+      "para": "08ebcd12cada85be"
+    },
+    {
+      "item": "TEXTO:datePicker.chooseMonth",
+      "classe": "mecanica",
+      "ref": "DIV-1581",
+      "em": "2026-12-24T09:55:38",
+      "sha": "fa13f232d",
+      "de": "359185d67034311e",
+      "para": "56a5115d98d8391a"
+    },
+    {
+      "item": "TEXTO:datePicker.dayToday",
+      "classe": "mecanica",
+      "ref": "DIV-1581",
+      "em": "2026-12-24T09:55:40",
+      "sha": "fa13f232d",
+      "de": "c9b4e91ead958dcd",
+      "para": "99e2eb4bc515ea0b"
+    },
+    {
+      "item": "TEXTO:datePicker.inMonths",
+      "classe": "mecanica",
+      "ref": "DIV-1581",
+      "em": "2026-12-24T09:55:42",
+      "sha": "fa13f232d",
+      "de": "9c9da9236b9738b6",
+      "para": "6f5f009b59bdf8cf"
+    },
+    {
+      "item": "TEXTO:datePicker.inOneMonth",
+      "classe": "mecanica",
+      "ref": "DIV-1581",
+      "em": "2026-12-24T09:55:44",
+      "sha": "fa13f232d",
+      "de": "532d45b4f824d662",
+      "para": "883f746eb09c8a80"
+    },
+    {
+      "item": "TEXTO:datePicker.invalid",
+      "classe": "mecanica",
+      "ref": "DIV-1581",
+      "em": "2026-12-24T09:55:46",
+      "sha": "fa13f232d",
+      "de": "2e43d2e06b9f566f",
+      "para": "6fdcadcc5deb8cfa"
+    },
+    {
+      "item": "TEXTO:datePicker.mask",
+      "classe": "mecanica",
+      "ref": "DIV-1581",
+      "em": "2026-12-24T09:55:49",
+      "sha": "fa13f232d",
+      "de": "d8bd88c61c93fb27",
+      "para": "3faed487437b6d97"
+    },
+    {
+      "item": "TEXTO:datePicker.nextMonth",
+      "classe": "mecanica",
+      "ref": "DIV-1581",
+      "em": "2026-12-24T09:55:51",
+      "sha": "fa13f232d",
+      "de": "1cc77de16c3d9186",
+      "para": "3f917f18db5fbebe"
+    },
+    {
+      "item": "TEXTO:datePicker.nextYear",
+      "classe": "mecanica",
+      "ref": "DIV-1581",
+      "em": "2026-12-24T09:55:54",
+      "sha": "fa13f232d",
+      "de": "a0081b991ba79ef4",
+      "para": "99c431a8010a134d"
+    },
+    {
+      "item": "TEXTO:datePicker.noteFutureOnly",
+      "classe": "mecanica",
+      "ref": "DIV-1581",
+      "em": "2026-12-24T09:55:56",
+      "sha": "fa13f232d",
+      "de": "7a3fa9727f3cba46",
+      "para": "747e2bcf68fedad8"
+    },
+    {
+      "item": "TEXTO:datePicker.noteNoFuture",
+      "classe": "mecanica",
+      "ref": "DIV-1581",
+      "em": "2026-12-24T09:55:59",
+      "sha": "fa13f232d",
+      "de": "88dd6eaa8b56f349",
+      "para": "bbc22285bc857e82"
+    },
+    {
+      "item": "TEXTO:datePicker.previousMonth",
+      "classe": "mecanica",
+      "ref": "DIV-1581",
+      "em": "2026-12-24T09:56:01",
+      "sha": "fa13f232d",
+      "de": "87938bc9440cd641",
+      "para": "2465ba6c511ccda5"
+    },
+    {
+      "item": "TEXTO:datePicker.previousYear",
+      "classe": "mecanica",
+      "ref": "DIV-1581",
+      "em": "2026-12-24T09:56:03",
+      "sha": "fa13f232d",
+      "de": "2dfd8ce35dfcc6af",
+      "para": "665095d3e6365658"
+    },
+    {
+      "item": "TEXTO:datePicker.today",
+      "classe": "mecanica",
+      "ref": "DIV-1581",
+      "em": "2026-12-24T09:56:05",
+      "sha": "fa13f232d",
+      "de": "ae7d6bd56ef18598",
+      "para": "5135880ec6e363a0"
+    },
+    {
+      "item": "TEXTO:datePicker.typeDate",
+      "classe": "mecanica",
+      "ref": "DIV-1581",
+      "em": "2026-12-24T09:56:07",
+      "sha": "fa13f232d",
+      "de": "1fe69c1ff3d3a730",
+      "para": "c23efea9e82bd518"
+    },
+    {
+      "item": "TEXTO:datePicker.use",
+      "classe": "mecanica",
+      "ref": "DIV-1581",
+      "em": "2026-12-24T09:56:09",
+      "sha": "fa13f232d",
+      "de": "6dd54f868125358d",
+      "para": "fea5a9a419233f2b"
+    },
+    {
+      "item": "TEXTO:datePicker.yesterday",
+      "classe": "mecanica",
+      "ref": "DIV-1581",
+      "em": "2026-12-24T09:56:11",
+      "sha": "fa13f232d",
+      "de": "a604b30949cd62b9",
+      "para": "8dedd5a4b1d19530"
+    },
+    {
+      "item": "TEXTO:exercises.logTypeCountdown",
+      "classe": "decisao",
+      "ref": "DEC-1325",
+      "em": "2026-12-24T09:56:12",
+      "sha": "fa13f232d",
+      "de": "",
+      "para": "824792b6a814466a"
+    },
+    {
+      "item": "TEXTO:exercises.logTypeCountdownHint",
+      "classe": "decisao",
+      "ref": "DEC-1325",
+      "em": "2026-12-24T09:56:14",
+      "sha": "fa13f232d",
+      "de": "",
+      "para": "2ad2a1295025443a"
+    },
+    {
+      "item": "TEXTO:exercises.logTypeDistance",
+      "classe": "decisao",
+      "ref": "DEC-1323",
+      "em": "2026-12-24T09:56:16",
+      "sha": "fa13f232d",
+      "de": "",
+      "para": "069000fea0033c9a"
+    },
+    {
+      "item": "TEXTO:exercises.logTypeStopwatch",
+      "classe": "decisao",
+      "ref": "DEC-1325",
+      "em": "2026-12-24T09:56:18",
+      "sha": "fa13f232d",
+      "de": "",
+      "para": "5275a9d03b7b34f0"
+    },
+    {
+      "item": "TEXTO:exercises.logTypeStopwatchHint",
+      "classe": "decisao",
+      "ref": "DEC-1325",
+      "em": "2026-12-24T09:56:20",
+      "sha": "fa13f232d",
+      "de": "",
+      "para": "766650102079538c"
+    },
+    {
+      "item": "TEXTO:goals.unit",
+      "classe": "mecanica",
+      "ref": "DIV-1581",
+      "em": "2026-12-24T09:56:21",
+      "sha": "fa13f232d",
+      "de": "6e4eb4066cfd1209",
+      "para": "76f89c68d7ca8d5f"
+    },
+    {
+      "item": "TEXTO:session.countdownStartedA11y",
+      "classe": "decisao",
+      "ref": "DEC-1320",
+      "em": "2026-12-24T09:56:22",
+      "sha": "fa13f232d",
+      "de": "",
+      "para": "c51222e8de856c16"
+    },
+    {
+      "item": "TEXTO:session.finishSet",
+      "classe": "decisao",
+      "ref": "DEC-1322",
+      "em": "2026-12-24T09:56:24",
+      "sha": "fa13f232d",
+      "de": "",
+      "para": "31bf569f3721ce55"
+    },
+    {
+      "item": "TEXTO:session.getReady",
+      "classe": "decisao",
+      "ref": "DEC-1320",
+      "em": "2026-12-24T09:56:26",
+      "sha": "fa13f232d",
+      "de": "",
+      "para": "4ffb52234dbffe22"
+    },
+    {
+      "item": "TEXTO:session.goToExercise",
+      "classe": "decisao",
+      "ref": "DEC-1320",
+      "em": "2026-12-24T09:56:27",
+      "sha": "fa13f232d",
+      "de": "",
+      "para": "1ea1a0cbe8f3150d"
+    },
+    {
+      "item": "TEXTO:session.halfwayA11y",
+      "classe": "decisao",
+      "ref": "DEC-1320",
+      "em": "2026-12-24T09:56:29",
+      "sha": "fa13f232d",
+      "de": "",
+      "para": "9a07e39b18f37398"
+    },
+    {
+      "item": "TEXTO:session.lastTime",
+      "classe": "decisao",
+      "ref": "DEC-1320",
+      "em": "2026-12-24T09:56:31",
+      "sha": "fa13f232d",
+      "de": "",
+      "para": "a1909dc68c9d6b0a"
+    },
+    {
+      "item": "TEXTO:session.otherTimerRunning",
+      "classe": "decisao",
+      "ref": "DEC-1320",
+      "em": "2026-12-24T09:56:32",
+      "sha": "fa13f232d",
+      "de": "",
+      "para": "3f5f594259d87156"
+    },
+    {
+      "item": "TEXTO:session.secondSide",
+      "classe": "decisao",
+      "ref": "DEC-1324",
+      "em": "2026-12-24T09:56:34",
+      "sha": "fa13f232d",
+      "de": "",
+      "para": "cf5259fd4ab70920"
+    },
+    {
+      "item": "TEXTO:session.seconds",
+      "classe": "decisao",
+      "ref": "DEC-1320",
+      "em": "2026-12-24T09:56:36",
+      "sha": "fa13f232d",
+      "de": "",
+      "para": "6e9a950894777071"
+    },
+    {
+      "item": "TEXTO:session.setPaused",
+      "classe": "decisao",
+      "ref": "DEC-1320",
+      "em": "2026-12-24T09:56:38",
+      "sha": "fa13f232d",
+      "de": "",
+      "para": "e2fc305c0b4c4215"
+    },
+    {
+      "item": "TEXTO:session.setTarget",
+      "classe": "decisao",
+      "ref": "DEC-1320",
+      "em": "2026-12-24T09:56:40",
+      "sha": "fa13f232d",
+      "de": "",
+      "para": "1c824d8ba63352b0"
+    },
+    {
+      "item": "TEXTO:session.setTargetReached",
+      "classe": "decisao",
+      "ref": "DEC-1322",
+      "em": "2026-12-24T09:56:41",
+      "sha": "fa13f232d",
+      "de": "",
+      "para": "7ebff8b1230d5c9b"
+    },
+    {
+      "item": "TEXTO:session.setTimeUpNotification",
+      "classe": "decisao",
+      "ref": "DEC-1321",
+      "em": "2026-12-24T09:56:43",
+      "sha": "fa13f232d",
+      "de": "",
+      "para": "9f054d23610da420"
+    },
+    {
+      "item": "TEXTO:session.startCountdown",
+      "classe": "decisao",
+      "ref": "DEC-1320",
+      "em": "2026-12-24T09:56:45",
+      "sha": "fa13f232d",
+      "de": "",
+      "para": "ff211aede62f16e7"
+    },
+    {
+      "item": "TEXTO:session.startNow",
+      "classe": "decisao",
+      "ref": "DEC-1320",
+      "em": "2026-12-24T09:56:46",
+      "sha": "fa13f232d",
+      "de": "",
+      "para": "a60a239ef14a4276"
+    },
+    {
+      "item": "TEXTO:session.startStopwatch",
+      "classe": "decisao",
+      "ref": "DEC-1322",
+      "em": "2026-12-24T09:56:47",
+      "sha": "fa13f232d",
+      "de": "",
+      "para": "2d4c088ca7e3cf23"
+    },
+    {
+      "item": "TEXTO:session.stopAndLog",
+      "classe": "decisao",
+      "ref": "DEC-1321",
+      "em": "2026-12-24T09:56:49",
+      "sha": "fa13f232d",
+      "de": "",
+      "para": "4af80d049bd6f175"
+    },
+    {
+      "item": "TEXTO:session.stopwatchStartedA11y",
+      "classe": "decisao",
+      "ref": "DEC-1322",
+      "em": "2026-12-24T09:56:51",
+      "sha": "fa13f232d",
+      "de": "",
+      "para": "189ed090249ac50c"
+    },
+    {
+      "item": "TEXTO:session.switchSides",
+      "classe": "decisao",
+      "ref": "DEC-1324",
+      "em": "2026-12-24T09:56:53",
+      "sha": "fa13f232d",
+      "de": "",
+      "para": "90e4a07258b0d89a"
+    },
+    {
+      "item": "TEXTO:session.switchSidesNow",
+      "classe": "decisao",
+      "ref": "DEC-1324",
+      "em": "2026-12-24T09:56:54",
+      "sha": "fa13f232d",
+      "de": "",
+      "para": "4efeff4731e9b692"
+    },
+    {
+      "item": "TEXTO:session.tenSecondsLeftA11y",
+      "classe": "decisao",
+      "ref": "DEC-1320",
+      "em": "2026-12-24T09:56:56",
+      "sha": "fa13f232d",
+      "de": "",
+      "para": "45d6cfa4924a1056"
+    },
+    {
+      "item": "TEXTO:session.timeColumn",
+      "classe": "decisao",
+      "ref": "DEC-1320",
+      "em": "2026-12-24T09:56:58",
+      "sha": "fa13f232d",
+      "de": "",
+      "para": "942c2bde8f53192e"
+    },
+    {
+      "item": "TEXTO:session.timeInvalid",
+      "classe": "decisao",
+      "ref": "DEC-1320",
+      "em": "2026-12-24T09:57:00",
+      "sha": "fa13f232d",
+      "de": "",
+      "para": "c395f60b57b1ccb1"
+    },
+    {
+      "item": "TEXTO:session.timeLeft",
+      "classe": "decisao",
+      "ref": "DEC-1320",
+      "em": "2026-12-24T09:57:02",
+      "sha": "fa13f232d",
+      "de": "",
+      "para": "4e3291f8212ef69d"
+    },
+    {
+      "item": "TEXTO:session.timeOfSet",
+      "classe": "decisao",
+      "ref": "DEC-1320",
+      "em": "2026-12-24T09:57:04",
+      "sha": "fa13f232d",
+      "de": "",
+      "para": "3282ca34ef11366b"
+    },
+    {
+      "item": "TEXTO:session.timeOfTarget",
+      "classe": "decisao",
+      "ref": "DEC-1320",
+      "em": "2026-12-24T09:57:05",
+      "sha": "fa13f232d",
+      "de": "",
+      "para": "3ccce3c8c26efde2"
+    },
+    {
+      "item": "TEXTO:session.timePerSideColumn",
+      "classe": "decisao",
+      "ref": "DEC-1324",
+      "em": "2026-12-24T09:57:07",
+      "sha": "fa13f232d",
+      "de": "",
+      "para": "59f8b93ca48b0de0"
+    },
+    {
+      "item": "TEXTO:workouts.swap",
+      "classe": "mecanica",
+      "ref": "DIV-1581",
+      "em": "2026-12-24T09:57:09",
+      "sha": "fa13f232d",
+      "de": "1363eafb1e47da8d",
+      "para": "8fcd5b457ffe87cc"
+    },
+    {
+      "item": "TELA:BibliotecaExercicios",
+      "classe": "decisao",
+      "ref": "DEC-1325",
+      "em": "2026-12-24T11:05:36",
+      "sha": "121f0c3e",
+      "de": "d4cddfd9d8214427",
+      "para": "58de67c3d1be6f39"
+    },
+    {
+      "item": "TELA:ExecucaoTreino",
+      "classe": "decisao",
+      "ref": "DEC-1320",
+      "em": "2026-12-24T11:05:39",
+      "sha": "121f0c3e",
+      "de": "1f3f9a955f99efe2",
+      "para": "a1e13e34431c4b73"
+    },
+    {
+      "item": "TEXTO:exercises.logTypeCountdown",
+      "classe": "decisao",
+      "ref": "DEC-1325",
+      "em": "2026-12-24T11:05:41",
+      "sha": "121f0c3e",
+      "de": "",
+      "para": "824792b6a814466a"
+    },
+    {
+      "item": "TEXTO:exercises.logTypeCountdownHint",
+      "classe": "decisao",
+      "ref": "DEC-1325",
+      "em": "2026-12-24T11:05:43",
+      "sha": "121f0c3e",
+      "de": "",
+      "para": "2ad2a1295025443a"
+    },
+    {
+      "item": "TEXTO:exercises.logTypeDistance",
+      "classe": "decisao",
+      "ref": "DEC-1323",
+      "em": "2026-12-24T11:05:46",
+      "sha": "121f0c3e",
+      "de": "",
+      "para": "069000fea0033c9a"
+    },
+    {
+      "item": "TEXTO:exercises.logTypeStopwatch",
+      "classe": "decisao",
+      "ref": "DEC-1325",
+      "em": "2026-12-24T11:05:48",
+      "sha": "121f0c3e",
+      "de": "",
+      "para": "5275a9d03b7b34f0"
+    },
+    {
+      "item": "TEXTO:exercises.logTypeStopwatchHint",
+      "classe": "decisao",
+      "ref": "DEC-1325",
+      "em": "2026-12-24T11:05:50",
+      "sha": "121f0c3e",
+      "de": "",
+      "para": "766650102079538c"
+    },
+    {
+      "item": "TEXTO:session.countdownStartedA11y",
+      "classe": "decisao",
+      "ref": "DEC-1320",
+      "em": "2026-12-24T11:05:53",
+      "sha": "121f0c3e",
+      "de": "",
+      "para": "c51222e8de856c16"
+    },
+    {
+      "item": "TEXTO:session.finishSet",
+      "classe": "decisao",
+      "ref": "DEC-1322",
+      "em": "2026-12-24T11:05:56",
+      "sha": "121f0c3e",
+      "de": "",
+      "para": "31bf569f3721ce55"
+    },
+    {
+      "item": "TEXTO:session.getReady",
+      "classe": "decisao",
+      "ref": "DEC-1320",
+      "em": "2026-12-24T11:05:58",
+      "sha": "121f0c3e",
+      "de": "",
+      "para": "4ffb52234dbffe22"
+    },
+    {
+      "item": "TEXTO:session.goToExercise",
+      "classe": "decisao",
+      "ref": "DEC-1320",
+      "em": "2026-12-24T11:06:01",
+      "sha": "121f0c3e",
+      "de": "",
+      "para": "1ea1a0cbe8f3150d"
+    },
+    {
+      "item": "TEXTO:session.halfwayA11y",
+      "classe": "decisao",
+      "ref": "DEC-1320",
+      "em": "2026-12-24T11:06:03",
+      "sha": "121f0c3e",
+      "de": "",
+      "para": "9a07e39b18f37398"
+    },
+    {
+      "item": "TEXTO:session.lastTime",
+      "classe": "decisao",
+      "ref": "DEC-1320",
+      "em": "2026-12-24T11:06:05",
+      "sha": "121f0c3e",
+      "de": "",
+      "para": "a1909dc68c9d6b0a"
+    },
+    {
+      "item": "TEXTO:session.otherTimerRunning",
+      "classe": "decisao",
+      "ref": "DEC-1320",
+      "em": "2026-12-24T11:06:08",
+      "sha": "121f0c3e",
+      "de": "",
+      "para": "3f5f594259d87156"
+    },
+    {
+      "item": "TEXTO:session.secondSide",
+      "classe": "decisao",
+      "ref": "DEC-1324",
+      "em": "2026-12-24T11:06:10",
+      "sha": "121f0c3e",
+      "de": "",
+      "para": "cf5259fd4ab70920"
+    },
+    {
+      "item": "TEXTO:session.seconds",
+      "classe": "decisao",
+      "ref": "DEC-1320",
+      "em": "2026-12-24T11:06:14",
+      "sha": "121f0c3e",
+      "de": "",
+      "para": "6e9a950894777071"
+    },
+    {
+      "item": "TEXTO:session.setPaused",
+      "classe": "decisao",
+      "ref": "DEC-1320",
+      "em": "2026-12-24T11:06:16",
+      "sha": "121f0c3e",
+      "de": "",
+      "para": "e2fc305c0b4c4215"
+    },
+    {
+      "item": "TEXTO:session.setTarget",
+      "classe": "decisao",
+      "ref": "DEC-1320",
+      "em": "2026-12-24T11:06:19",
+      "sha": "121f0c3e",
+      "de": "",
+      "para": "1c824d8ba63352b0"
+    },
+    {
+      "item": "TEXTO:session.setTargetReached",
+      "classe": "decisao",
+      "ref": "DEC-1322",
+      "em": "2026-12-24T11:06:21",
+      "sha": "121f0c3e",
+      "de": "",
+      "para": "7ebff8b1230d5c9b"
+    },
+    {
+      "item": "TEXTO:session.setTimeUpNotification",
+      "classe": "decisao",
+      "ref": "DEC-1321",
+      "em": "2026-12-24T11:06:23",
+      "sha": "121f0c3e",
+      "de": "",
+      "para": "9f054d23610da420"
+    },
+    {
+      "item": "TEXTO:session.startCountdown",
+      "classe": "decisao",
+      "ref": "DEC-1320",
+      "em": "2026-12-24T11:06:26",
+      "sha": "121f0c3e",
+      "de": "",
+      "para": "ff211aede62f16e7"
+    },
+    {
+      "item": "TEXTO:session.startNow",
+      "classe": "decisao",
+      "ref": "DEC-1320",
+      "em": "2026-12-24T11:06:29",
+      "sha": "121f0c3e",
+      "de": "",
+      "para": "a60a239ef14a4276"
+    },
+    {
+      "item": "TEXTO:session.startStopwatch",
+      "classe": "decisao",
+      "ref": "DEC-1322",
+      "em": "2026-12-24T11:06:32",
+      "sha": "121f0c3e",
+      "de": "",
+      "para": "2d4c088ca7e3cf23"
+    },
+    {
+      "item": "TEXTO:session.stopAndLog",
+      "classe": "decisao",
+      "ref": "DEC-1321",
+      "em": "2026-12-24T11:06:34",
+      "sha": "121f0c3e",
+      "de": "",
+      "para": "4af80d049bd6f175"
+    },
+    {
+      "item": "TEXTO:session.stopwatchStartedA11y",
+      "classe": "decisao",
+      "ref": "DEC-1322",
+      "em": "2026-12-24T11:06:37",
+      "sha": "121f0c3e",
+      "de": "",
+      "para": "189ed090249ac50c"
+    },
+    {
+      "item": "TEXTO:session.switchSides",
+      "classe": "decisao",
+      "ref": "DEC-1324",
+      "em": "2026-12-24T11:06:40",
+      "sha": "121f0c3e",
+      "de": "",
+      "para": "90e4a07258b0d89a"
+    },
+    {
+      "item": "TEXTO:session.switchSidesNow",
+      "classe": "decisao",
+      "ref": "DEC-1324",
+      "em": "2026-12-24T11:06:42",
+      "sha": "121f0c3e",
+      "de": "",
+      "para": "4efeff4731e9b692"
+    },
+    {
+      "item": "TEXTO:session.tenSecondsLeftA11y",
+      "classe": "decisao",
+      "ref": "DEC-1320",
+      "em": "2026-12-24T11:06:45",
+      "sha": "121f0c3e",
+      "de": "",
+      "para": "45d6cfa4924a1056"
+    },
+    {
+      "item": "TEXTO:session.timeColumn",
+      "classe": "decisao",
+      "ref": "DEC-1320",
+      "em": "2026-12-24T11:06:49",
+      "sha": "121f0c3e",
+      "de": "",
+      "para": "942c2bde8f53192e"
+    },
+    {
+      "item": "TEXTO:session.timeInvalid",
+      "classe": "decisao",
+      "ref": "DEC-1320",
+      "em": "2026-12-24T11:06:51",
+      "sha": "121f0c3e",
+      "de": "",
+      "para": "c395f60b57b1ccb1"
+    },
+    {
+      "item": "TEXTO:session.timeLeft",
+      "classe": "decisao",
+      "ref": "DEC-1320",
+      "em": "2026-12-24T11:06:54",
+      "sha": "121f0c3e",
+      "de": "",
+      "para": "4e3291f8212ef69d"
+    },
+    {
+      "item": "TEXTO:session.timeOfSet",
+      "classe": "decisao",
+      "ref": "DEC-1320",
+      "em": "2026-12-24T11:06:56",
+      "sha": "121f0c3e",
+      "de": "",
+      "para": "3282ca34ef11366b"
+    },
+    {
+      "item": "TEXTO:session.timeOfTarget",
+      "classe": "decisao",
+      "ref": "DEC-1320",
+      "em": "2026-12-24T11:06:59",
+      "sha": "121f0c3e",
+      "de": "",
+      "para": "3ccce3c8c26efde2"
+    },
+    {
+      "item": "TEXTO:session.timePerSideColumn",
+      "classe": "decisao",
+      "ref": "DEC-1324",
+      "em": "2026-12-24T11:07:01",
+      "sha": "121f0c3e",
+      "de": "",
+      "para": "59f8b93ca48b0de0"
+    },
+    {
+      "item": "TEXTO:assessment.confirmTitle",
+      "classe": "mecanica",
+      "ref": "DIV-504",
+      "em": "2026-12-24T11:47:41",
+      "sha": "a732dc5b2",
+      "de": "11ca8e7a4ef74100",
+      "para": "2d25d70d43adf16e"
+    },
+    {
+      "item": "TEXTO:common.delete",
+      "classe": "mecanica",
+      "ref": "DIV-504",
+      "em": "2026-12-24T11:47:43",
+      "sha": "a732dc5b2",
+      "de": "3b22f4bd4f90ef66",
+      "para": "d926a6334732c322"
+    },
+    {
+      "item": "TEXTO:exercises.createTitle",
+      "classe": "mecanica",
+      "ref": "DIV-504",
+      "em": "2026-12-24T11:47:45",
+      "sha": "a732dc5b2",
+      "de": "b8387f3f799dfb7e",
+      "para": "9344158982b2a162"
+    },
+    {
+      "item": "TEXTO:exercises.deleteTitle",
+      "classe": "mecanica",
+      "ref": "DIV-504",
+      "em": "2026-12-24T11:47:47",
+      "sha": "a732dc5b2",
+      "de": "a8f1e451de19a9cb",
+      "para": "e39448fb112685b0"
+    },
+    {
+      "item": "TEXTO:exercises.editTitle",
+      "classe": "mecanica",
+      "ref": "DIV-504",
+      "em": "2026-12-24T11:47:49",
+      "sha": "a732dc5b2",
+      "de": "33ef9a34ef8bc0b9",
+      "para": "9f6e282c0453fdb9"
+    },
+    {
+      "item": "TEXTO:goals.archive",
+      "classe": "mecanica",
+      "ref": "DIV-504",
+      "em": "2026-12-24T11:47:51",
+      "sha": "a732dc5b2",
+      "de": "1ba5b4edb9ad3c5d",
+      "para": "84a5fab751f4e2e1"
+    },
+    {
+      "item": "TEXTO:goals.completeGoal",
+      "classe": "mecanica",
+      "ref": "DIV-504",
+      "em": "2026-12-24T11:47:53",
+      "sha": "a732dc5b2",
+      "de": "19f658717ee89f36",
+      "para": "1e3bc67f13a104fa"
+    },
+    {
+      "item": "TEXTO:goals.create",
+      "classe": "mecanica",
+      "ref": "DIV-504",
+      "em": "2026-12-24T11:47:54",
+      "sha": "a732dc5b2",
+      "de": "aabd41186410daea",
+      "para": "fa87aaec5d1b544d"
+    },
+    {
+      "item": "TEXTO:goals.deleteTitle",
+      "classe": "mecanica",
+      "ref": "DIV-504",
+      "em": "2026-12-24T11:47:56",
+      "sha": "a732dc5b2",
+      "de": "252fbac49f25d156",
+      "para": "d10340e986d76850"
+    },
+    {
+      "item": "TEXTO:goals.editTitle",
+      "classe": "mecanica",
+      "ref": "DIV-504",
+      "em": "2026-12-24T11:47:58",
+      "sha": "a732dc5b2",
+      "de": "7e68671c5219d2b9",
+      "para": "6c545bd93852dca5"
+    },
+    {
+      "item": "TEXTO:goals.reactivate",
+      "classe": "mecanica",
+      "ref": "DIV-504",
+      "em": "2026-12-24T11:48:00",
+      "sha": "a732dc5b2",
+      "de": "b7fde9e1fccaeaa8",
+      "para": "e8bc4c59bb94c7a8"
+    },
+    {
+      "item": "TEXTO:progress.deleteTitle",
+      "classe": "mecanica",
+      "ref": "DIV-504",
+      "em": "2026-12-24T11:48:02",
+      "sha": "a732dc5b2",
+      "de": "c34bbb4480fe48b3",
+      "para": "c7cfccd2eb54eb5e"
+    },
+    {
+      "item": "TEXTO:progress.recordAnyMeasure",
+      "classe": "mecanica",
+      "ref": "DIV-504",
+      "em": "2026-12-24T11:48:04",
+      "sha": "a732dc5b2",
+      "de": "2bd07b25bf250e96",
+      "para": "f1f717c4a5c8dc26"
+    },
+    {
+      "item": "TEXTO:workouts.activeWorkoutPlan",
+      "classe": "mecanica",
+      "ref": "DIV-504",
+      "em": "2026-12-24T11:48:06",
+      "sha": "a732dc5b2",
+      "de": "f72685dad242ef9f",
+      "para": "1acbce81509b1ce4"
+    },
+    {
+      "item": "TEXTO:workouts.archive",
+      "classe": "mecanica",
+      "ref": "DIV-504",
+      "em": "2026-12-24T11:48:08",
+      "sha": "a732dc5b2",
+      "de": "6ba2f1d54c856572",
+      "para": "278ca766feb4e9b4"
+    },
+    {
+      "item": "TEXTO:workouts.archiveTitle",
+      "classe": "mecanica",
+      "ref": "DIV-504",
+      "em": "2026-12-24T11:48:11",
+      "sha": "a732dc5b2",
+      "de": "02c327cc0588ca78",
+      "para": "c1b131a7d3c75338"
+    },
+    {
+      "item": "TEXTO:workouts.copy",
+      "classe": "mecanica",
+      "ref": "DIV-504",
+      "em": "2026-12-24T11:48:13",
+      "sha": "a732dc5b2",
+      "de": "5d0d75606c7324ed",
+      "para": "b9dcfeec296ec950"
+    },
+    {
+      "item": "TEXTO:workouts.copyTitle",
+      "classe": "mecanica",
+      "ref": "DIV-504",
+      "em": "2026-12-24T11:48:15",
+      "sha": "a732dc5b2",
+      "de": "eaedc8040a113539",
+      "para": "918f928271a37636"
+    },
+    {
+      "item": "TEXTO:workouts.createWorkoutPlan",
+      "classe": "mecanica",
+      "ref": "DIV-504",
+      "em": "2026-12-24T11:48:16",
+      "sha": "a732dc5b2",
+      "de": "dc0d689dfa0ffe8d",
+      "para": "15a30d12db9a8e34"
+    },
+    {
+      "item": "TEXTO:workouts.editTitle",
+      "classe": "mecanica",
+      "ref": "DIV-504",
+      "em": "2026-12-24T11:48:18",
+      "sha": "a732dc5b2",
+      "de": "81fcdf0a88200907",
+      "para": "3faa1835affb598b"
+    },
+    {
+      "item": "TEXTO:workouts.logDoneTitle",
+      "classe": "mecanica",
+      "ref": "DIV-504",
+      "em": "2026-12-24T11:48:20",
+      "sha": "a732dc5b2",
+      "de": "918160f2156eb41e",
+      "para": "dc05058f7c324ae4"
+    },
+    {
+      "item": "TEXTO:workouts.newWorkout",
+      "classe": "mecanica",
+      "ref": "DIV-504",
+      "em": "2026-12-24T11:48:22",
+      "sha": "a732dc5b2",
+      "de": "f971e42d313ac3e9",
+      "para": "37b8e8d1af6cb392"
+    },
+    {
+      "item": "TEXTO:workouts.removeFromPlan",
+      "classe": "mecanica",
+      "ref": "DIV-504",
+      "em": "2026-12-24T11:48:24",
+      "sha": "a732dc5b2",
+      "de": "882620f328436111",
+      "para": "fa34dcae934ec119"
+    },
+    {
+      "item": "TEXTO:workouts.removeFromPlanTitle",
+      "classe": "mecanica",
+      "ref": "DIV-504",
+      "em": "2026-12-24T11:48:26",
+      "sha": "a732dc5b2",
+      "de": "b3495e44e65a944a",
+      "para": "27a929296fb34f5a"
+    },
+    {
+      "item": "TEXTO:workouts.useThisPlan",
+      "classe": "mecanica",
+      "ref": "DIV-504",
+      "em": "2026-12-24T11:48:28",
+      "sha": "a732dc5b2",
+      "de": "5c922a2d0a21eed2",
+      "para": "b31211e381d61575"
+    },
+    {
+      "item": "TELA:BibliotecaExercicios",
+      "classe": "decisao",
+      "ref": "DEC-1325",
+      "em": "2026-12-24T11:48:46",
+      "sha": "a732dc5b2",
+      "de": "d4cddfd9d8214427",
+      "para": "58de67c3d1be6f39"
+    },
+    {
+      "item": "TELA:ExecucaoTreino",
+      "classe": "decisao",
+      "ref": "DEC-1320",
+      "em": "2026-12-24T11:48:48",
+      "sha": "a732dc5b2",
+      "de": "1f3f9a955f99efe2",
+      "para": "a1e13e34431c4b73"
+    },
+    {
+      "item": "TEXTO:exercises.logTypeCountdown",
+      "classe": "decisao",
+      "ref": "DEC-1325",
+      "em": "2026-12-24T11:48:50",
+      "sha": "a732dc5b2",
+      "de": "",
+      "para": "824792b6a814466a"
+    },
+    {
+      "item": "TEXTO:exercises.logTypeCountdownHint",
+      "classe": "decisao",
+      "ref": "DEC-1325",
+      "em": "2026-12-24T11:48:52",
+      "sha": "a732dc5b2",
+      "de": "",
+      "para": "2ad2a1295025443a"
+    },
+    {
+      "item": "TEXTO:exercises.logTypeDistance",
+      "classe": "decisao",
+      "ref": "DEC-1325",
+      "em": "2026-12-24T11:48:54",
+      "sha": "a732dc5b2",
+      "de": "",
+      "para": "069000fea0033c9a"
+    },
+    {
+      "item": "TEXTO:exercises.logTypeStopwatch",
+      "classe": "decisao",
+      "ref": "DEC-1325",
+      "em": "2026-12-24T11:48:56",
+      "sha": "a732dc5b2",
+      "de": "",
+      "para": "5275a9d03b7b34f0"
+    },
+    {
+      "item": "TEXTO:exercises.logTypeStopwatchHint",
+      "classe": "decisao",
+      "ref": "DEC-1325",
+      "em": "2026-12-24T11:48:58",
+      "sha": "a732dc5b2",
+      "de": "",
+      "para": "766650102079538c"
+    },
+    {
+      "item": "TEXTO:session.countdownStartedA11y",
+      "classe": "decisao",
+      "ref": "DEC-1320",
+      "em": "2026-12-24T11:49:00",
+      "sha": "a732dc5b2",
+      "de": "",
+      "para": "c51222e8de856c16"
+    },
+    {
+      "item": "TEXTO:session.finishSet",
+      "classe": "decisao",
+      "ref": "DEC-1320",
+      "em": "2026-12-24T11:49:02",
+      "sha": "a732dc5b2",
+      "de": "",
+      "para": "31bf569f3721ce55"
+    },
+    {
+      "item": "TEXTO:session.getReady",
+      "classe": "decisao",
+      "ref": "DEC-1320",
+      "em": "2026-12-24T11:49:04",
+      "sha": "a732dc5b2",
+      "de": "",
+      "para": "4ffb52234dbffe22"
+    },
+    {
+      "item": "TEXTO:session.goToExercise",
+      "classe": "decisao",
+      "ref": "DEC-1320",
+      "em": "2026-12-24T11:49:06",
+      "sha": "a732dc5b2",
+      "de": "",
+      "para": "1ea1a0cbe8f3150d"
+    },
+    {
+      "item": "TEXTO:session.halfwayA11y",
+      "classe": "decisao",
+      "ref": "DEC-1320",
+      "em": "2026-12-24T11:49:09",
+      "sha": "a732dc5b2",
+      "de": "",
+      "para": "9a07e39b18f37398"
+    },
+    {
+      "item": "TEXTO:session.lastTime",
+      "classe": "decisao",
+      "ref": "DEC-1320",
+      "em": "2026-12-24T11:49:11",
+      "sha": "a732dc5b2",
+      "de": "",
+      "para": "a1909dc68c9d6b0a"
+    },
+    {
+      "item": "TEXTO:session.otherTimerRunning",
+      "classe": "decisao",
+      "ref": "DEC-1320",
+      "em": "2026-12-24T11:49:13",
+      "sha": "a732dc5b2",
+      "de": "",
+      "para": "3f5f594259d87156"
+    },
+    {
+      "item": "TEXTO:session.secondSide",
+      "classe": "decisao",
+      "ref": "DEC-1320",
+      "em": "2026-12-24T11:49:15",
+      "sha": "a732dc5b2",
+      "de": "",
+      "para": "cf5259fd4ab70920"
+    },
+    {
+      "item": "TEXTO:session.seconds",
+      "classe": "decisao",
+      "ref": "DEC-1320",
+      "em": "2026-12-24T11:49:17",
+      "sha": "a732dc5b2",
+      "de": "",
+      "para": "6e9a950894777071"
+    },
+    {
+      "item": "TEXTO:session.setPaused",
+      "classe": "decisao",
+      "ref": "DEC-1320",
+      "em": "2026-12-24T11:49:20",
+      "sha": "a732dc5b2",
+      "de": "",
+      "para": "e2fc305c0b4c4215"
+    },
+    {
+      "item": "TEXTO:session.setTarget",
+      "classe": "decisao",
+      "ref": "DEC-1320",
+      "em": "2026-12-24T11:49:22",
+      "sha": "a732dc5b2",
+      "de": "",
+      "para": "1c824d8ba63352b0"
+    },
+    {
+      "item": "TEXTO:session.setTargetReached",
+      "classe": "decisao",
+      "ref": "DEC-1320",
+      "em": "2026-12-24T11:49:24",
+      "sha": "a732dc5b2",
+      "de": "",
+      "para": "7ebff8b1230d5c9b"
+    },
+    {
+      "item": "TEXTO:session.setTimeUpNotification",
+      "classe": "decisao",
+      "ref": "DEC-1320",
+      "em": "2026-12-24T11:49:27",
+      "sha": "a732dc5b2",
+      "de": "",
+      "para": "9f054d23610da420"
+    },
+    {
+      "item": "TEXTO:session.startCountdown",
+      "classe": "decisao",
+      "ref": "DEC-1320",
+      "em": "2026-12-24T11:49:29",
+      "sha": "a732dc5b2",
+      "de": "",
+      "para": "ff211aede62f16e7"
+    },
+    {
+      "item": "TEXTO:session.startNow",
+      "classe": "decisao",
+      "ref": "DEC-1320",
+      "em": "2026-12-24T11:49:31",
+      "sha": "a732dc5b2",
+      "de": "",
+      "para": "a60a239ef14a4276"
+    },
+    {
+      "item": "TEXTO:session.startStopwatch",
+      "classe": "decisao",
+      "ref": "DEC-1320",
+      "em": "2026-12-24T11:49:32",
+      "sha": "a732dc5b2",
+      "de": "",
+      "para": "2d4c088ca7e3cf23"
+    },
+    {
+      "item": "TEXTO:session.stopAndLog",
+      "classe": "decisao",
+      "ref": "DEC-1320",
+      "em": "2026-12-24T11:49:35",
+      "sha": "a732dc5b2",
+      "de": "",
+      "para": "4af80d049bd6f175"
+    },
+    {
+      "item": "TEXTO:session.stopwatchStartedA11y",
+      "classe": "decisao",
+      "ref": "DEC-1320",
+      "em": "2026-12-24T11:49:37",
+      "sha": "a732dc5b2",
+      "de": "",
+      "para": "189ed090249ac50c"
+    },
+    {
+      "item": "TEXTO:session.switchSides",
+      "classe": "decisao",
+      "ref": "DEC-1320",
+      "em": "2026-12-24T11:49:38",
+      "sha": "a732dc5b2",
+      "de": "",
+      "para": "90e4a07258b0d89a"
+    },
+    {
+      "item": "TEXTO:session.switchSidesNow",
+      "classe": "decisao",
+      "ref": "DEC-1320",
+      "em": "2026-12-24T11:49:40",
+      "sha": "a732dc5b2",
+      "de": "",
+      "para": "4efeff4731e9b692"
+    },
+    {
+      "item": "TEXTO:session.tenSecondsLeftA11y",
+      "classe": "decisao",
+      "ref": "DEC-1320",
+      "em": "2026-12-24T11:49:42",
+      "sha": "a732dc5b2",
+      "de": "",
+      "para": "45d6cfa4924a1056"
+    },
+    {
+      "item": "TEXTO:session.timeColumn",
+      "classe": "decisao",
+      "ref": "DEC-1320",
+      "em": "2026-12-24T11:49:44",
+      "sha": "a732dc5b2",
+      "de": "",
+      "para": "942c2bde8f53192e"
+    },
+    {
+      "item": "TEXTO:session.timeInvalid",
+      "classe": "decisao",
+      "ref": "DEC-1320",
+      "em": "2026-12-24T11:49:46",
+      "sha": "a732dc5b2",
+      "de": "",
+      "para": "c395f60b57b1ccb1"
+    },
+    {
+      "item": "TEXTO:session.timeLeft",
+      "classe": "decisao",
+      "ref": "DEC-1320",
+      "em": "2026-12-24T11:49:49",
+      "sha": "a732dc5b2",
+      "de": "",
+      "para": "4e3291f8212ef69d"
+    },
+    {
+      "item": "TEXTO:session.timeOfSet",
+      "classe": "decisao",
+      "ref": "DEC-1320",
+      "em": "2026-12-24T11:49:51",
+      "sha": "a732dc5b2",
+      "de": "",
+      "para": "3282ca34ef11366b"
+    },
+    {
+      "item": "TEXTO:session.timeOfTarget",
+      "classe": "decisao",
+      "ref": "DEC-1320",
+      "em": "2026-12-24T11:49:53",
+      "sha": "a732dc5b2",
+      "de": "",
+      "para": "3ccce3c8c26efde2"
+    },
+    {
+      "item": "TEXTO:session.timePerSideColumn",
+      "classe": "decisao",
+      "ref": "DEC-1320",
+      "em": "2026-12-24T11:49:55",
+      "sha": "a732dc5b2",
+      "de": "",
+      "para": "59f8b93ca48b0de0"
+    },
+    {
+      "item": "TEXTO:common.back",
+      "classe": "mecanica",
+      "ref": "DIV-1242",
+      "em": "2026-12-24T14:10:33",
+      "sha": "a0346cd1",
+      "de": "732229cf95500718",
+      "para": "9e6fd4d0027fdbd6"
+    },
+    {
+      "item": "TEXTO:common.cancel",
+      "classe": "mecanica",
+      "ref": "DIV-1242",
+      "em": "2026-12-24T14:10:35",
+      "sha": "a0346cd1",
+      "de": "7caab2e9843c91ec",
+      "para": "79493de11dd68b32"
+    },
+    {
+      "item": "TEXTO:common.close",
+      "classe": "mecanica",
+      "ref": "DIV-1242",
+      "em": "2026-12-24T14:10:37",
+      "sha": "a0346cd1",
+      "de": "cbaa13b245368cbc",
+      "para": "8a9606ddd30d406b"
+    },
+    {
+      "item": "TEXTO:common.continue",
+      "classe": "mecanica",
+      "ref": "DIV-1242",
+      "em": "2026-12-24T14:10:39",
+      "sha": "a0346cd1",
+      "de": "4c3f308aa9c7ce6b",
+      "para": "3e9859e4da7c21ba"
+    },
+    {
+      "item": "TEXTO:common.delete",
+      "classe": "mecanica",
+      "ref": "DIV-1242",
+      "em": "2026-12-24T14:10:42",
+      "sha": "a0346cd1",
+      "de": "d926a6334732c322",
+      "para": "f242364e2c1098e8"
+    },
+    {
+      "item": "TEXTO:common.done",
+      "classe": "mecanica",
+      "ref": "DIV-1242",
+      "em": "2026-12-24T14:10:44",
+      "sha": "a0346cd1",
+      "de": "67f28f269024439a",
+      "para": "9b40e733608d7048"
+    },
+    {
+      "item": "TEXTO:common.edit",
+      "classe": "mecanica",
+      "ref": "DIV-1242",
+      "em": "2026-12-24T14:10:47",
+      "sha": "a0346cd1",
+      "de": "717bc94e252c15bb",
+      "para": "55ea5829d418d58c"
+    },
+    {
+      "item": "TEXTO:common.gotIt",
+      "classe": "mecanica",
+      "ref": "DIV-1242",
+      "em": "2026-12-24T14:10:49",
+      "sha": "a0346cd1",
+      "de": "567ccc7a31c2429d",
+      "para": "268ad4bab79e127d"
+    },
+    {
+      "item": "TEXTO:common.loadError",
+      "classe": "mecanica",
+      "ref": "DIV-1242",
+      "em": "2026-12-24T14:10:52",
+      "sha": "a0346cd1",
+      "de": "4234c89779254a0d",
+      "para": "f13bfc3045725d23"
+    },
+    {
+      "item": "TEXTO:common.loading",
+      "classe": "mecanica",
+      "ref": "DIV-1242",
+      "em": "2026-12-24T14:10:54",
+      "sha": "a0346cd1",
+      "de": "6f9e9f57fbee5ad3",
+      "para": "87cdea50552fc986"
+    },
+    {
+      "item": "TEXTO:common.moreActions",
+      "classe": "mecanica",
+      "ref": "DIV-1242",
+      "em": "2026-12-24T14:10:56",
+      "sha": "a0346cd1",
+      "de": "9d0d9f1a351adc8b",
+      "para": "7a9cf56dc09b0eb4"
+    },
+    {
+      "item": "TEXTO:common.network",
+      "classe": "mecanica",
+      "ref": "DIV-1242",
+      "em": "2026-12-24T14:10:59",
+      "sha": "a0346cd1",
+      "de": "9e078fad64284c9e",
+      "para": "05543d64392096a2"
+    },
+    {
+      "item": "TEXTO:common.notNow",
+      "classe": "mecanica",
+      "ref": "DIV-1242",
+      "em": "2026-12-24T14:11:01",
+      "sha": "a0346cd1",
+      "de": "cb4cee229f145633",
+      "para": "045759acae76469c"
+    },
+    {
+      "item": "TEXTO:common.optional",
+      "classe": "mecanica",
+      "ref": "DIV-1242",
+      "em": "2026-12-24T14:11:04",
+      "sha": "a0346cd1",
+      "de": "e79450d9814cd99c",
+      "para": "5758c7f9889f0c1b"
+    },
+    {
+      "item": "TEXTO:common.retry",
+      "classe": "mecanica",
+      "ref": "DIV-1242",
+      "em": "2026-12-24T14:11:06",
+      "sha": "a0346cd1",
+      "de": "3fce05e8f10c4ce2",
+      "para": "d025101e9a5c78a6"
+    },
+    {
+      "item": "TEXTO:common.save",
+      "classe": "mecanica",
+      "ref": "DIV-1242",
+      "em": "2026-12-24T14:11:08",
+      "sha": "a0346cd1",
+      "de": "e090a89e44fcd88c",
+      "para": "36f35733c7be3fb9"
+    },
+    {
+      "item": "TEXTO:common.undo",
+      "classe": "mecanica",
+      "ref": "DIV-1242",
+      "em": "2026-12-24T14:11:11",
+      "sha": "a0346cd1",
+      "de": "d146232e1d36a546",
+      "para": "7f5b270ec12e7d33"
+    },
+    {
+      "item": "TEXTO:datePicker.calendar",
+      "classe": "mecanica",
+      "ref": "DIV-1242",
+      "em": "2026-12-24T14:11:13",
+      "sha": "a0346cd1",
+      "de": "4037b1d22ff4beda",
+      "para": "538b1d47b8e6fe86"
+    },
+    {
+      "item": "TEXTO:datePicker.choose",
+      "classe": "mecanica",
+      "ref": "DIV-1242",
+      "em": "2026-12-24T14:11:16",
+      "sha": "a0346cd1",
+      "de": "21112ebe398973c2",
+      "para": "08ebcd12cada85be"
+    },
+    {
+      "item": "TEXTO:datePicker.chooseMonth",
+      "classe": "mecanica",
+      "ref": "DIV-1242",
+      "em": "2026-12-24T14:11:18",
+      "sha": "a0346cd1",
+      "de": "359185d67034311e",
+      "para": "56a5115d98d8391a"
+    },
+    {
+      "item": "TEXTO:datePicker.dayToday",
+      "classe": "mecanica",
+      "ref": "DIV-1242",
+      "em": "2026-12-24T14:11:21",
+      "sha": "a0346cd1",
+      "de": "c9b4e91ead958dcd",
+      "para": "99e2eb4bc515ea0b"
+    },
+    {
+      "item": "TEXTO:datePicker.inMonths",
+      "classe": "mecanica",
+      "ref": "DIV-1242",
+      "em": "2026-12-24T14:11:23",
+      "sha": "a0346cd1",
+      "de": "9c9da9236b9738b6",
+      "para": "6f5f009b59bdf8cf"
+    },
+    {
+      "item": "TEXTO:datePicker.inOneMonth",
+      "classe": "mecanica",
+      "ref": "DIV-1242",
+      "em": "2026-12-24T14:11:25",
+      "sha": "a0346cd1",
+      "de": "532d45b4f824d662",
+      "para": "883f746eb09c8a80"
+    },
+    {
+      "item": "TEXTO:datePicker.invalid",
+      "classe": "mecanica",
+      "ref": "DIV-1242",
+      "em": "2026-12-24T14:11:27",
+      "sha": "a0346cd1",
+      "de": "2e43d2e06b9f566f",
+      "para": "6fdcadcc5deb8cfa"
+    },
+    {
+      "item": "TEXTO:datePicker.mask",
+      "classe": "mecanica",
+      "ref": "DIV-1242",
+      "em": "2026-12-24T14:11:29",
+      "sha": "a0346cd1",
+      "de": "d8bd88c61c93fb27",
+      "para": "3faed487437b6d97"
+    },
+    {
+      "item": "TEXTO:datePicker.nextMonth",
+      "classe": "mecanica",
+      "ref": "DIV-1242",
+      "em": "2026-12-24T14:11:31",
+      "sha": "a0346cd1",
+      "de": "1cc77de16c3d9186",
+      "para": "3f917f18db5fbebe"
+    },
+    {
+      "item": "TEXTO:datePicker.nextYear",
+      "classe": "mecanica",
+      "ref": "DIV-1242",
+      "em": "2026-12-24T14:11:34",
+      "sha": "a0346cd1",
+      "de": "a0081b991ba79ef4",
+      "para": "99c431a8010a134d"
+    },
+    {
+      "item": "TEXTO:datePicker.noteFutureOnly",
+      "classe": "mecanica",
+      "ref": "DIV-1242",
+      "em": "2026-12-24T14:11:37",
+      "sha": "a0346cd1",
+      "de": "7a3fa9727f3cba46",
+      "para": "747e2bcf68fedad8"
+    },
+    {
+      "item": "TEXTO:datePicker.noteNoFuture",
+      "classe": "mecanica",
+      "ref": "DIV-1242",
+      "em": "2026-12-24T14:11:39",
+      "sha": "a0346cd1",
+      "de": "88dd6eaa8b56f349",
+      "para": "bbc22285bc857e82"
+    },
+    {
+      "item": "TEXTO:datePicker.previousMonth",
+      "classe": "mecanica",
+      "ref": "DIV-1242",
+      "em": "2026-12-24T14:11:41",
+      "sha": "a0346cd1",
+      "de": "87938bc9440cd641",
+      "para": "2465ba6c511ccda5"
+    },
+    {
+      "item": "TEXTO:datePicker.previousYear",
+      "classe": "mecanica",
+      "ref": "DIV-1242",
+      "em": "2026-12-24T14:11:44",
+      "sha": "a0346cd1",
+      "de": "2dfd8ce35dfcc6af",
+      "para": "665095d3e6365658"
+    },
+    {
+      "item": "TEXTO:datePicker.today",
+      "classe": "mecanica",
+      "ref": "DIV-1242",
+      "em": "2026-12-24T14:11:47",
+      "sha": "a0346cd1",
+      "de": "ae7d6bd56ef18598",
+      "para": "5135880ec6e363a0"
+    },
+    {
+      "item": "TEXTO:common.back",
+      "classe": "mecanica",
+      "ref": "DIV-1248",
+      "em": "2026-12-24T14:11:47",
+      "sha": "fb6e91743",
+      "de": "732229cf95500718",
+      "para": "9e6fd4d0027fdbd6"
+    },
+    {
+      "item": "TEXTO:datePicker.typeDate",
+      "classe": "mecanica",
+      "ref": "DIV-1242",
+      "em": "2026-12-24T14:11:49",
+      "sha": "a0346cd1",
+      "de": "1fe69c1ff3d3a730",
+      "para": "c23efea9e82bd518"
+    },
+    {
+      "item": "TEXTO:common.cancel",
+      "classe": "mecanica",
+      "ref": "DIV-1248",
+      "em": "2026-12-24T14:11:51",
+      "sha": "fb6e91743",
+      "de": "7caab2e9843c91ec",
+      "para": "79493de11dd68b32"
+    },
+    {
+      "item": "TEXTO:datePicker.use",
+      "classe": "mecanica",
+      "ref": "DIV-1242",
+      "em": "2026-12-24T14:11:52",
+      "sha": "a0346cd1",
+      "de": "6dd54f868125358d",
+      "para": "fea5a9a419233f2b"
+    },
+    {
+      "item": "TEXTO:datePicker.yesterday",
+      "classe": "mecanica",
+      "ref": "DIV-1242",
+      "em": "2026-12-24T14:11:54",
+      "sha": "a0346cd1",
+      "de": "a604b30949cd62b9",
+      "para": "8dedd5a4b1d19530"
+    },
+    {
+      "item": "TEXTO:common.close",
+      "classe": "mecanica",
+      "ref": "DIV-1248",
+      "em": "2026-12-24T14:11:54",
+      "sha": "fb6e91743",
+      "de": "cbaa13b245368cbc",
+      "para": "8a9606ddd30d406b"
+    },
+    {
+      "item": "TEXTO:goals.unit",
+      "classe": "mecanica",
+      "ref": "DIV-1242",
+      "em": "2026-12-24T14:11:56",
+      "sha": "a0346cd1",
+      "de": "6e4eb4066cfd1209",
+      "para": "76f89c68d7ca8d5f"
+    },
+    {
+      "item": "TEXTO:workouts.swap",
+      "classe": "mecanica",
+      "ref": "DIV-1242",
+      "em": "2026-12-24T14:11:59",
+      "sha": "a0346cd1",
+      "de": "1363eafb1e47da8d",
+      "para": "8fcd5b457ffe87cc"
+    },
+    {
+      "item": "TEXTO:common.continue",
+      "classe": "mecanica",
+      "ref": "DIV-1248",
+      "em": "2026-12-24T14:11:59",
+      "sha": "fb6e91743",
+      "de": "4c3f308aa9c7ce6b",
+      "para": "3e9859e4da7c21ba"
+    },
+    {
+      "item": "TEXTO:common.delete",
+      "classe": "mecanica",
+      "ref": "DIV-1248",
+      "em": "2026-12-24T14:12:02",
+      "sha": "fb6e91743",
+      "de": "3b22f4bd4f90ef66",
+      "para": "660b999b001381ab"
+    },
+    {
+      "item": "TEXTO:common.done",
+      "classe": "mecanica",
+      "ref": "DIV-1248",
+      "em": "2026-12-24T14:12:05",
+      "sha": "fb6e91743",
+      "de": "67f28f269024439a",
+      "para": "9b40e733608d7048"
+    },
+    {
+      "item": "TEXTO:common.edit",
+      "classe": "mecanica",
+      "ref": "DIV-1248",
+      "em": "2026-12-24T14:12:08",
+      "sha": "fb6e91743",
+      "de": "717bc94e252c15bb",
+      "para": "55ea5829d418d58c"
+    },
+    {
+      "item": "TEXTO:common.gotIt",
+      "classe": "mecanica",
+      "ref": "DIV-1248",
+      "em": "2026-12-24T14:12:11",
+      "sha": "fb6e91743",
+      "de": "567ccc7a31c2429d",
+      "para": "268ad4bab79e127d"
+    },
+    {
+      "item": "TEXTO:common.loadError",
+      "classe": "mecanica",
+      "ref": "DIV-1248",
+      "em": "2026-12-24T14:12:15",
+      "sha": "fb6e91743",
+      "de": "4234c89779254a0d",
+      "para": "f13bfc3045725d23"
+    },
+    {
+      "item": "TEXTO:common.loading",
+      "classe": "mecanica",
+      "ref": "DIV-1248",
+      "em": "2026-12-24T14:12:18",
+      "sha": "fb6e91743",
+      "de": "6f9e9f57fbee5ad3",
+      "para": "87cdea50552fc986"
+    },
+    {
+      "item": "TEXTO:common.moreActions",
+      "classe": "mecanica",
+      "ref": "DIV-1248",
+      "em": "2026-12-24T14:12:21",
+      "sha": "fb6e91743",
+      "de": "9d0d9f1a351adc8b",
+      "para": "7a9cf56dc09b0eb4"
+    },
+    {
+      "item": "TEXTO:common.network",
+      "classe": "mecanica",
+      "ref": "DIV-1248",
+      "em": "2026-12-24T14:12:25",
+      "sha": "fb6e91743",
+      "de": "9e078fad64284c9e",
+      "para": "05543d64392096a2"
+    },
+    {
+      "item": "TEXTO:common.notNow",
+      "classe": "mecanica",
+      "ref": "DIV-1248",
+      "em": "2026-12-24T14:12:28",
+      "sha": "fb6e91743",
+      "de": "cb4cee229f145633",
+      "para": "045759acae76469c"
+    },
+    {
+      "item": "TEXTO:common.optional",
+      "classe": "mecanica",
+      "ref": "DIV-1248",
+      "em": "2026-12-24T14:12:31",
+      "sha": "fb6e91743",
+      "de": "e79450d9814cd99c",
+      "para": "5758c7f9889f0c1b"
+    },
+    {
+      "item": "TEXTO:common.retry",
+      "classe": "mecanica",
+      "ref": "DIV-1248",
+      "em": "2026-12-24T14:12:35",
+      "sha": "fb6e91743",
+      "de": "3fce05e8f10c4ce2",
+      "para": "d025101e9a5c78a6"
+    },
+    {
+      "item": "TEXTO:common.save",
+      "classe": "mecanica",
+      "ref": "DIV-1248",
+      "em": "2026-12-24T14:12:38",
+      "sha": "fb6e91743",
+      "de": "e090a89e44fcd88c",
+      "para": "36f35733c7be3fb9"
+    },
+    {
+      "item": "TEXTO:common.undo",
+      "classe": "mecanica",
+      "ref": "DIV-1248",
+      "em": "2026-12-24T14:12:41",
+      "sha": "fb6e91743",
+      "de": "d146232e1d36a546",
+      "para": "7f5b270ec12e7d33"
+    },
+    {
+      "item": "TEXTO:datePicker.calendar",
+      "classe": "mecanica",
+      "ref": "DIV-1248",
+      "em": "2026-12-24T14:12:45",
+      "sha": "fb6e91743",
+      "de": "4037b1d22ff4beda",
+      "para": "538b1d47b8e6fe86"
+    },
+    {
+      "item": "TEXTO:datePicker.choose",
+      "classe": "mecanica",
+      "ref": "DIV-1248",
+      "em": "2026-12-24T14:12:48",
+      "sha": "fb6e91743",
+      "de": "21112ebe398973c2",
+      "para": "08ebcd12cada85be"
+    },
+    {
+      "item": "TEXTO:datePicker.chooseMonth",
+      "classe": "mecanica",
+      "ref": "DIV-1248",
+      "em": "2026-12-24T14:12:51",
+      "sha": "fb6e91743",
+      "de": "359185d67034311e",
+      "para": "56a5115d98d8391a"
+    },
+    {
+      "item": "TEXTO:datePicker.dayToday",
+      "classe": "mecanica",
+      "ref": "DIV-1248",
+      "em": "2026-12-24T14:12:54",
+      "sha": "fb6e91743",
+      "de": "c9b4e91ead958dcd",
+      "para": "99e2eb4bc515ea0b"
+    },
+    {
+      "item": "TEXTO:datePicker.inMonths",
+      "classe": "mecanica",
+      "ref": "DIV-1248",
+      "em": "2026-12-24T14:12:57",
+      "sha": "fb6e91743",
+      "de": "9c9da9236b9738b6",
+      "para": "6f5f009b59bdf8cf"
+    },
+    {
+      "item": "TEXTO:datePicker.inOneMonth",
+      "classe": "mecanica",
+      "ref": "DIV-1248",
+      "em": "2026-12-24T14:13:00",
+      "sha": "fb6e91743",
+      "de": "532d45b4f824d662",
+      "para": "883f746eb09c8a80"
+    },
+    {
+      "item": "TEXTO:datePicker.invalid",
+      "classe": "mecanica",
+      "ref": "DIV-1248",
+      "em": "2026-12-24T14:13:07",
+      "sha": "fb6e91743",
+      "de": "2e43d2e06b9f566f",
+      "para": "6fdcadcc5deb8cfa"
+    },
+    {
+      "item": "TEXTO:datePicker.mask",
+      "classe": "mecanica",
+      "ref": "DIV-1248",
+      "em": "2026-12-24T14:13:10",
+      "sha": "fb6e91743",
+      "de": "d8bd88c61c93fb27",
+      "para": "3faed487437b6d97"
+    },
+    {
+      "item": "TEXTO:datePicker.nextMonth",
+      "classe": "mecanica",
+      "ref": "DIV-1248",
+      "em": "2026-12-24T14:13:13",
+      "sha": "fb6e91743",
+      "de": "1cc77de16c3d9186",
+      "para": "3f917f18db5fbebe"
+    },
+    {
+      "item": "TEXTO:datePicker.nextYear",
+      "classe": "mecanica",
+      "ref": "DIV-1248",
+      "em": "2026-12-24T14:13:16",
+      "sha": "fb6e91743",
+      "de": "a0081b991ba79ef4",
+      "para": "99c431a8010a134d"
+    },
+    {
+      "item": "TEXTO:datePicker.noteFutureOnly",
+      "classe": "mecanica",
+      "ref": "DIV-1248",
+      "em": "2026-12-24T14:13:20",
+      "sha": "fb6e91743",
+      "de": "7a3fa9727f3cba46",
+      "para": "747e2bcf68fedad8"
+    },
+    {
+      "item": "TEXTO:datePicker.noteNoFuture",
+      "classe": "mecanica",
+      "ref": "DIV-1248",
+      "em": "2026-12-24T14:13:23",
+      "sha": "fb6e91743",
+      "de": "88dd6eaa8b56f349",
+      "para": "bbc22285bc857e82"
+    },
+    {
+      "item": "TEXTO:datePicker.previousMonth",
+      "classe": "mecanica",
+      "ref": "DIV-1248",
+      "em": "2026-12-24T14:13:26",
+      "sha": "fb6e91743",
+      "de": "87938bc9440cd641",
+      "para": "2465ba6c511ccda5"
+    },
+    {
+      "item": "TEXTO:datePicker.previousYear",
+      "classe": "mecanica",
+      "ref": "DIV-1248",
+      "em": "2026-12-24T14:13:30",
+      "sha": "fb6e91743",
+      "de": "2dfd8ce35dfcc6af",
+      "para": "665095d3e6365658"
+    },
+    {
+      "item": "TEXTO:datePicker.today",
+      "classe": "mecanica",
+      "ref": "DIV-1248",
+      "em": "2026-12-24T14:13:33",
+      "sha": "fb6e91743",
+      "de": "ae7d6bd56ef18598",
+      "para": "5135880ec6e363a0"
+    },
+    {
+      "item": "TEXTO:datePicker.typeDate",
+      "classe": "mecanica",
+      "ref": "DIV-1248",
+      "em": "2026-12-24T14:13:37",
+      "sha": "fb6e91743",
+      "de": "1fe69c1ff3d3a730",
+      "para": "c23efea9e82bd518"
+    },
+    {
+      "item": "TEXTO:datePicker.use",
+      "classe": "mecanica",
+      "ref": "DIV-1248",
+      "em": "2026-12-24T14:13:40",
+      "sha": "fb6e91743",
+      "de": "6dd54f868125358d",
+      "para": "fea5a9a419233f2b"
+    },
+    {
+      "item": "TEXTO:datePicker.yesterday",
+      "classe": "mecanica",
+      "ref": "DIV-1248",
+      "em": "2026-12-24T14:13:44",
+      "sha": "fb6e91743",
+      "de": "a604b30949cd62b9",
+      "para": "8dedd5a4b1d19530"
+    },
+    {
+      "item": "TEXTO:goals.unit",
+      "classe": "mecanica",
+      "ref": "DIV-1248",
+      "em": "2026-12-24T14:13:47",
+      "sha": "fb6e91743",
+      "de": "6e4eb4066cfd1209",
+      "para": "76f89c68d7ca8d5f"
+    },
+    {
+      "item": "TEXTO:workouts.swap",
+      "classe": "mecanica",
+      "ref": "DIV-1248",
+      "em": "2026-12-24T14:13:50",
+      "sha": "fb6e91743",
+      "de": "1363eafb1e47da8d",
+      "para": "8fcd5b457ffe87cc"
+    },
+    {
+      "item": "TEXTO:common.delete",
+      "classe": "mecanica",
+      "ref": "DIV-1242",
+      "em": "2026-12-24T16:11:37",
+      "sha": "b4d8d3d7e",
+      "de": "660b999b001381ab",
+      "para": "f242364e2c1098e8"
+    },
+    {
+      "item": "ROTEIRO",
+      "classe": "mecanica",
+      "ref": "DIV-1580",
+      "em": "2026-12-24T16:27:39",
+      "sha": "91f9208d",
+      "de": "970ac072d54c1ced",
+      "para": "318a3687dd56af57"
     }
   ]
 }
