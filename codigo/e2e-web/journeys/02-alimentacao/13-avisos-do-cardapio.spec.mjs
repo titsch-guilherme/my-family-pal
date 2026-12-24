@@ -9,13 +9,13 @@
 import { expect, openSignIn, signInWithPassword, test, tick } from '../../support/journey.mjs';
 
 const FOOD = 'Bolo de fubá';
-const PROTEIN = 'Meta de proteína de Ana Teste não atendida';
+const TARGET = /Meta de \S+ de Ana Teste não atendida/;
 const SETTLED = { timeout: 20_000 };
 const nav = (page) => page.getByRole('navigation', { name: 'Navegação principal' });
 const main = (page) => page.getByRole('main');
 const dialog = (page) => page.locator('[role="dialog"], [role="alertdialog"]');
 const warnings = (page) => main(page).getByRole('status').filter({ has: page.getByRole('button', { name: 'Fechar aviso' }) });
-const protein = (page) => warnings(page).filter({ hasText: PROTEIN });
+const targetWarning = (page) => warnings(page).filter({ hasText: TARGET });
 const more = (page) => main(page).getByRole('button', { name: /^Mais \d+ avisos?$/ });
 
 const openMenu = async (page, env) => {
@@ -90,19 +90,19 @@ test('[RF-ALI-CARDAPIO-009] 13 avisos do cardápio', async ({ page, env, account
     await expect(warnings(page)).toHaveCount(1);
   });
 
-  await test.step('Ana fecha o aviso da proteína: some para ela, também ao abrir de novo, e Bruno continua vendo (CARDAPIO-009 C05)', async () => {
+  await test.step('Ana fecha o aviso da meta: some para ela, também ao abrir de novo, e Bruno continua vendo (CARDAPIO-009 C05)', async () => {
     await more(page).click();
     const saved = page.waitForResponse((response) => response.url().endsWith('/DismissMenuWarnings'));
-    await protein(page).getByRole('button', { name: 'Fechar aviso' }).click();
+    await targetWarning(page).getByRole('button', { name: 'Fechar aviso' }).click();
     await expect(warnings(page)).toHaveCount(total - 1);
     expect((await saved).ok()).toBe(true);
     await openMenu(page, env);
     await openStack(page);
     await expect(warnings(page)).toHaveCount(total - 1);
-    await expect(protein(page)).toHaveCount(0);
+    await expect(targetWarning(page)).toHaveCount(0);
     await openMenu(bruno, env);
     await openStack(bruno);
-    await expect(protein(bruno)).toBeVisible();
+    await expect(targetWarning(bruno)).toBeVisible();
   });
 
   await test.step('Bruno ajusta uma refeição e o aviso volta para a Ana (CARDAPIO-009 C06)', async () => {
@@ -117,7 +117,7 @@ test('[RF-ALI-CARDAPIO-009] 13 avisos do cardápio', async ({ page, env, account
     await expect(async () => {
       await openMenu(page, env);
       await openStack(page);
-      await expect(protein(page)).toBeVisible({ timeout: 3_000 });
+      await expect(targetWarning(page)).toBeVisible({ timeout: 3_000 });
     }).toPass({ timeout: 60_000 });
   });
 
