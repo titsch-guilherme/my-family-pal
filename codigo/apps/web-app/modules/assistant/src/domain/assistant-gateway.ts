@@ -40,6 +40,15 @@ export interface AssistantRequest {
   readonly locale: 'pt-BR' | 'en-US';
 }
 
+/** An invite to be sent by the person (RF-IDF-CONVITE-015). */
+export interface SharedInvite {
+  readonly url: string;
+  readonly name: string;
+  /** `link`: to join the account of a dependent to the profile they already have. */
+  readonly type: 'join' | 'link';
+  readonly expiresAt: string;
+}
+
 /** The person has no family, or was removed from it: the assistant is not for them (RF-IA-CONVERSA-001). */
 export class NotInFamilyError extends Error {
   override readonly name = 'NotInFamilyError';
@@ -69,4 +78,6 @@ export interface AssistantGateway {
   /** The touch on "Desfazer" (RF-IA-CONVERSA-005). Safe to repeat. Fails when no answer came back. */
   undo(actionId: string): Promise<UndoResult>;
   stop(conversationId: string, messageId: string): Promise<void>;
+  /** The invite as it is now, from the family service. Fails when it is no longer open. Never kept: the link lets someone in. */
+  invite(inviteId: string): Promise<SharedInvite>;
 }

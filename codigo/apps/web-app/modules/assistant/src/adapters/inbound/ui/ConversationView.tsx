@@ -6,6 +6,7 @@ import { useLayoutEffect, useRef, type ReactNode } from 'react';
 import { Link } from 'react-router';
 import { textOf, unsavedProposal, type Conversation, type Decision, type Message, type NoticePart, type ResultCardPart } from '../../../domain/conversation.ts';
 import { ConfirmationCard } from './ConfirmationCard.tsx';
+import { DeviceAction } from './DeviceAction.tsx';
 import { Glyph } from './Glyph.tsx';
 import { noticeText, pathOf, statusText } from './labels.ts';
 import { ProposalView } from './ProposalView.tsx';
@@ -193,17 +194,10 @@ function AssistantMessage({ message, conversation: { deciding, notUndone }, onRe
         );
         break;
       }
-      case 'device_action': {
-        const path = part.link && pathOf(part.link);
-        if (!path) break;
+      case 'device_action':
         close();
-        blocks.push(
-          <Link key={`open-${index}`} className="mfp-button mfp-button--secondary ast-open" to={path}>
-            {part.labelKey === 'assistant.card.viewAllActions' ? t.assistant.card.viewAllActions : t.assistant.card.openOnScreen}
-          </Link>,
-        );
+        blocks.push(<DeviceAction key={`device-${index}`} part={part} />);
         break;
-      }
       case 'unknown':
         break;
     }

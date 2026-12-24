@@ -186,6 +186,16 @@ export const PROTOTYPE_CONVERSATIONS: Readonly<Record<string, Conversation>> = {
     { type: 'device_action', action: 'open_screen', labelKey: 'assistant.card.openOnScreen', link: { destination: 'family.settings' } },
   ),
   'sem-permissao': afterwards(exchange('sem-permissao', REMOVE, 'complete', CHECK, removeMarina('cancelled')), { type: 'notice', kind: 'permission', messageKey: 'assistant.error.permission' }),
+  convite: exchange(
+    'convite',
+    'convida a ana para a família',
+    'complete',
+    text('Criei o convite da Ana. Ele vale por 7 dias.'),
+    { type: 'result_card', actionId: 'act-044', domain: 'family', title: 'Convite da Ana', meta: 'Válido até 15 dez', link: { destination: 'family.members' } },
+    { type: 'device_action', action: 'share_invite', labelKey: 'assistant.card.shareInvite', payloadRef: 'inv-ana' },
+  ),
+  // The prototype shows the button of the phones. Here the service offers none (RF-IA-CONVERSA-010 C03).
+  leitor: exchange('leitor', 'escaneia este alimento', 'complete', text('No navegador não dá para ler o código de barras. Me diga o nome do alimento, que eu procuro.')),
   pensando: exchange('pensando', WEIGHT, 'streaming', { type: 'tool_status', statusKey: 'assistant.status.thinking', state: 'running' }),
   respondendo: exchange('respondendo', CHICKEN, 'streaming', { type: 'tool_status', statusKey: 'assistant.status.reading', state: 'running' }, text(CHICKEN_PART)),
   interrompida: exchange('interrompida', CHICKEN, 'interrupted', text(CHICKEN_PART)),
@@ -277,6 +287,7 @@ export function createFakeAssistantGateway({ state = '', stepMs = 180 }: FakeAss
     conversation: (conversationId) => Promise.resolve(stored.get(conversationId) ?? { conversationId, messages: [] }),
     actions: () => Promise.resolve(prototypeActions(state)),
     stop: () => Promise.resolve(),
+    invite: () => Promise.resolve({ url: 'https://dev.my-family-pal.com/invite/exemplo-ana', name: 'Ana', type: 'join', expiresAt: new Date(Date.now() + 7 * 86_400_000).toISOString() }),
     decide: (pendingActionId, decision) => {
       const cardState = decision === 'confirm' ? 'confirmed' : 'cancelled';
       const proposalState = decision === 'confirm' ? 'saved' : 'discarded';

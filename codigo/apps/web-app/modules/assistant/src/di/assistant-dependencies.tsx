@@ -23,11 +23,12 @@ const AssistantContext = createContext<AssistantDependencies | null>(null);
 /** `gateway` and `conversation` let tests start from a known state. */
 export function AssistantDependenciesProvider(props: { readonly gateway?: AssistantGateway; readonly conversation?: Conversation; readonly children?: ReactNode }) {
   const http = useHttpClient('agent');
+  const api = useHttpClient('api');
   const cache = useQueryClient();
   const fakes = useLocalAdapters();
   const { gateway: given, conversation } = props;
   const value = useMemo(() => {
-    const gateway = given ?? fakes?.gateway() ?? createHttpAssistantGateway(http);
+    const gateway = given ?? fakes?.gateway() ?? createHttpAssistantGateway(http, api);
     // The conversation goes on when the person visits another tab and comes back. It lives with the other data of the
     // session, so it goes away with them.
     let talk = cache.getQueryData<Talk>(TALK_KEY);
@@ -37,7 +38,7 @@ export function AssistantDependenciesProvider(props: { readonly gateway?: Assist
       cache.setQueryData(TALK_KEY, talk);
     }
     return { gateway, talk, draft: fakes?.draft() ?? '' };
-  }, [given, conversation, fakes, http, cache]);
+  }, [given, conversation, fakes, http, api, cache]);
   return <AssistantContext.Provider value={value}>{props.children}</AssistantContext.Provider>;
 }
 

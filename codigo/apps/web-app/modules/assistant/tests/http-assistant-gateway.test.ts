@@ -4,6 +4,8 @@ import { describe, expect, it } from 'vitest';
 import { createHttpAssistantGateway } from '../src/adapters/outbound/http-assistant-gateway.ts';
 import { ConversationGoneError, NotInFamilyError } from '../src/domain/assistant-gateway.ts';
 
+const gatewayOver = (client: StreamingHttpClient) => createHttpAssistantGateway(client, client);
+
 function http(answer: { readonly data?: unknown; readonly events?: readonly unknown[] }) {
   const requests: HttpRequest[] = [];
   const client = {
@@ -16,7 +18,7 @@ function http(answer: { readonly data?: unknown; readonly events?: readonly unkn
       yield* answer.events ?? [];
     },
   } as unknown as StreamingHttpClient;
-  return { requests, gateway: createHttpAssistantGateway(client) };
+  return { requests, gateway: gatewayOver(client) };
 }
 
 describe('HTTP gateway of the assistant', () => {
@@ -52,7 +54,7 @@ describe('HTTP gateway of the assistant', () => {
       { items: [{ conversationId: 'c2', title: 'Dois', updatedAt: 'y' }] },
     ];
     const queries: unknown[] = [];
-    const gateway = createHttpAssistantGateway({
+    const gateway = gatewayOver({
       request: (request: HttpRequest) => {
         queries.push(request.query);
         return Promise.resolve({ status: 200, data: pages[queries.length - 1] });
@@ -64,7 +66,7 @@ describe('HTTP gateway of the assistant', () => {
 
   it('says apart when the person has no family, and only then', async () => {
     const refusing = (code: string) =>
-      createHttpAssistantGateway({
+      gatewayOver({
         request: () => Promise.reject(new HttpError({ kind: 'http', correlationId: 'c', status: 403, problem: { type: 'about:blank', title: 'Forbidden', status: 403, code } })),
       } as unknown as StreamingHttpClient);
     await expect(refusing('not-a-family-member').start()).rejects.toBeInstanceOf(NotInFamilyError);
@@ -73,7 +75,7 @@ describe('HTTP gateway of the assistant', () => {
 
   it('says when the service no longer keeps the conversation', async () => {
     const missing = () => new HttpError({ kind: 'http', correlationId: 'c', status: 404, problem: { type: 'about:blank', title: 'Not found', status: 404, code: 'conversation-not-found' } });
-    const gateway = createHttpAssistantGateway({
+    const gateway = gatewayOver({
       request: () => Promise.reject(missing()),
       async *stream() {
         throw missing();
@@ -102,13 +104,44 @@ describe('HTTP gateway of the assistant', () => {
     expect(await gateway.undo('act-1')).toBe('done');
     expect(requests).toMatchObject([{ path: '/agent/v1/commands/UndoAssistantAction', body: { actionId: 'act-1' } }]);
     const refusing = (status: number, code?: string) =>
-      createHttpAssistantGateway({
+      gatewayOver({
         request: () => Promise.reject(new HttpError({ kind: 'http', correlationId: 'c', status, ...(code ? { problem: { type: 'about:blank', title: 'No', status, code } } : {}) })),
       } as unknown as StreamingHttpClient).undo('act-1');
     expect(await refusing(409, 'undo-expired')).toBe('expired');
     expect(await refusing(404, 'action-not-found')).toBe('expired');
     expect(await refusing(409, 'undo-refused')).toBe('refused');
     await expect(refusing(502)).rejects.toBeInstanceOf(HttpError);
+  });
+
+  it('keeps the buttons this app can follow, and only them', async () => {
+    const parts = ['open_screen', 'share_invite', 'open_barcode_scanner'].map((action) => ({ type: 'device_action', action, labelKey: 'x', payloadRef: 'i1' }));
+    const { gateway } = http({ data: { conversationId: 'c1', messages: [{ messageId: 'a', role: 'assistant', state: 'complete', parts }] } });
+    expect((await gateway.conversation('c1')).messages[0]!.parts).toEqual([parts[0], parts[1], { type: 'unknown' }]);
+  });
+
+  it('reads an invite from the family service, and fails when it is not pending', async () => {
+    const link = { inviteId: 'i1', url: 'https://dev.my-family-pal.com/invite/abc', expiresAt: '2026-12-31T00:00:00Z' };
+    const answers: Record<string, unknown> = {
+      GetMyContext: { family: { familyId: 'f1' } },
+      GetInviteShareLink: link,
+      ListPendingInvites: { items: [{ inviteId: 'i1', invitedName: 'Ana', type: 'join' }] },
+    };
+    const requests: HttpRequest[] = [];
+    const gateway = gatewayOver({
+      request: (request: HttpRequest) => {
+        requests.push(request);
+        return Promise.resolve({ status: 200, data: answers[request.path.split('/').at(-1)!] });
+      },
+    } as unknown as StreamingHttpClient);
+    expect(await gateway.invite('i1')).toEqual({ url: link.url, expiresAt: link.expiresAt, name: 'Ana', type: 'join' });
+    expect(requests).toMatchObject([
+      { path: '/api/family/v1/queries/GetMyContext' },
+      { path: '/api/family/v1/queries/GetInviteShareLink', query: { familyId: 'f1', inviteId: 'i1' } },
+      { path: '/api/family/v1/queries/ListPendingInvites', query: { familyId: 'f1' } },
+    ]);
+    await expect(gateway.invite('i2')).rejects.toThrow();
+    answers.GetMyContext = { family: null };
+    await expect(gateway.invite('i1')).rejects.toBeInstanceOf(NotInFamilyError);
   });
 
   it('sends the touch on a card', async () => {

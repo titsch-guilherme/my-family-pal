@@ -15,7 +15,7 @@ import { Glyph, HISTORY, PLUS } from './Glyph.tsx';
 import { BackTo } from './inner-screen.tsx';
 import { count, longDay, shortDay, suggestionText } from './labels.ts';
 import { t } from './texts.ts';
-import { isBlocked, useAssistantStart, useTalk } from './use-talk.ts';
+import { isBlocked, useAssistantStart, useEffectsOf, useTalk } from './use-talk.ts';
 import './assistant.css';
 
 const SPARK = 'M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z';
@@ -58,6 +58,7 @@ export function AssistantPage() {
   const online = useOnlineStatus();
   const { data: start, error: startError, isFetching: checking, refetch } = useAssistantStart();
   const { talk, conversation } = useTalk(online);
+  useEffectsOf(conversation);
   const session = useOptionalSession();
   const [text, setText] = useState(draft);
   /** "Ajustar" was touched: the field asks what to change. */

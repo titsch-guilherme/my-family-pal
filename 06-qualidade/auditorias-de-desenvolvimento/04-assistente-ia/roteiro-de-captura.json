@@ -510,7 +510,7 @@
     "ios"
    ],
    "web": {
-    "rota": "assistant",
+    "rota": "assistant?state=convite",
     "tamanhos": [
      "compact",
      "medium",
@@ -532,19 +532,9 @@
    ],
    "descricao": "Abrir o leitor de código de barras",
    "plataformas": [
-    "web",
     "and",
     "ios"
    ],
-   "web": {
-    "rota": "assistant",
-    "tamanhos": [
-     "compact",
-     "medium",
-     "expanded",
-     "large"
-    ]
-   },
    "como_chegar": "Aba Assistente, com a conversa gravada `leitor` dos dados de exemplo (04-assistente-ia.json): Abrir o leitor de código de barras"
   },
   {

@@ -718,7 +718,8 @@
         "ios:goals",
         "web:goals",
         "ios:foods",
-        "ios:menu"
+        "ios:menu",
+        "web:assistant"
       ]
     },
     "common.back": {
@@ -2383,10 +2384,12 @@
       "destinos": [
         "android:family",
         "ios:family",
-        "web:family"
+        "web:family",
+        "web:assistant"
       ],
       "chaves": {
-        "web:family": "share.title"
+        "web:family": "share.title",
+        "web:assistant": "share.title"
       }
     },
     "share.message": {
@@ -2408,7 +2411,8 @@
       "destinos": [
         "android:family",
         "ios:family",
-        "web:family"
+        "web:family",
+        "web:assistant"
       ]
     },
     "share.body": {
@@ -2419,28 +2423,32 @@
         "days:number"
       ],
       "destinos": [
-        "web:family"
+        "web:family",
+        "web:assistant"
       ]
     },
     "share.linkLabel": {
       "en-US": "Invite link",
       "pt-BR": "Link do convite",
       "destinos": [
-        "web:family"
+        "web:family",
+        "web:assistant"
       ]
     },
     "share.copy": {
       "en-US": "Copy link",
       "pt-BR": "Copiar link",
       "destinos": [
-        "web:family"
+        "web:family",
+        "web:assistant"
       ]
     },
     "share.copied": {
       "en-US": "Link copied",
       "pt-BR": "Link copiado",
       "destinos": [
-        "web:family"
+        "web:family",
+        "web:assistant"
       ]
     },
     "share.copiedSnack": {
@@ -2450,21 +2458,24 @@
         "name"
       ],
       "destinos": [
-        "web:family"
+        "web:family",
+        "web:assistant"
       ]
     },
     "share.copyFailed": {
       "en-US": "Couldn't copy. Select the link and copy it by hand.",
       "pt-BR": "Não foi possível copiar. Selecione o link e copie manualmente.",
       "destinos": [
-        "web:family"
+        "web:family",
+        "web:assistant"
       ]
     },
     "share.linkTitle": {
       "en-US": "Share link invite",
       "pt-BR": "Compartilhar convite de vínculo",
       "destinos": [
-        "web:family"
+        "web:family",
+        "web:assistant"
       ]
     },
     "share.previewTitle": {
@@ -3960,7 +3971,8 @@
       "destinos": [
         "android:family",
         "ios:family",
-        "web:family"
+        "web:family",
+        "web:assistant"
       ]
     },
     "dependent.cancelLinkBody": {

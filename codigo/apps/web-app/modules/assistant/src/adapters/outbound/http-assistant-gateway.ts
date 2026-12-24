@@ -1,15 +1,18 @@
 // api-agente over HTTP (contracts in codigo/contratos/agent). The routes are `/agent/v1/...`, apart from the `/api` ones.
 
-import { isHttpError, newIdempotencyKey, type StreamingHttpClient } from '@mfp/web-networking';
-import { ConversationGoneError, NotInFamilyError, type AssistantAction, type AssistantGateway, type AssistantStart, type ConversationSummary } from '../../domain/assistant-gateway.ts';
-import type { AnswerEvent, Conversation, Message, MessagePart, Resolution } from '../../domain/conversation.ts';
+import { isHttpError, newIdempotencyKey, query, type HttpClient, type StreamingHttpClient } from '@mfp/web-networking';
+import { ConversationGoneError, NotInFamilyError, type AssistantAction, type AssistantGateway, type AssistantStart, type ConversationSummary, type SharedInvite } from '../../domain/assistant-gateway.ts';
+import type { AnswerEvent, Conversation, DeviceActionPart, Message, MessagePart, Resolution } from '../../domain/conversation.ts';
 
 const PATH = '/agent/v1';
 /** Most items the contracts give at a time. Both lists cover 90 days, so the pages are few. */
 const PAGE = 50;
 const DRAWN: ReadonlySet<string> = new Set<MessagePart['type']>(['text', 'tool_status', 'result_card', 'notice', 'confirmation', 'proposal']);
 
-const isDrawn = (part: MessagePart): boolean => DRAWN.has(part.type) || (part.type === 'device_action' && part.action === 'open_screen');
+/** What a button can do here. The web-app has no code reader (ADR-0048). */
+const DEVICE_ACTIONS: ReadonlySet<string> = new Set<DeviceActionPart['action']>(['open_screen', 'share_invite']);
+
+const isDrawn = (part: MessagePart): boolean => DRAWN.has(part.type) || (part.type === 'device_action' && DEVICE_ACTIONS.has(part.action));
 /** How long a change can be confirmed (RF-IA-LIMITES-005) and a proposal saved (RF-IA-PLANOS-001). */
 const TIME_TO_DECIDE_MS = { confirmation: 5 * 60_000, proposal: 30 * 60_000 } as const;
 
@@ -30,7 +33,8 @@ const eventOf = (event: AnswerEvent): AnswerEvent => (event.type === 'part.added
 const isProblem = (error: unknown, code: string): boolean => isHttpError(error) && error.problem?.code === code;
 const readable = (error: unknown): unknown => (isProblem(error, 'conversation-not-found') ? new ConversationGoneError() : error);
 
-export function createHttpAssistantGateway(http: StreamingHttpClient): AssistantGateway {
+/** `api` reaches the other services, for what the person does by touch without the assistant. */
+export function createHttpAssistantGateway(http: StreamingHttpClient, api: HttpClient): AssistantGateway {
   const command = async <T = unknown>(name: string, body: Readonly<Record<string, string>>): Promise<T> => {
     const { data } = await http.request<T>({ method: 'POST', path: `${PATH}/commands/${name}`, body, idempotencyKey: newIdempotencyKey() });
     return data;
@@ -105,6 +109,20 @@ export function createHttpAssistantGateway(http: StreamingHttpClient): Assistant
         if (!isHttpError(error) || !error.problem) throw error;
         return isProblem(error, 'undo-expired') || isProblem(error, 'action-not-found') ? 'expired' : 'refused';
       }
+    },
+
+    async invite(inviteId) {
+      const family = <T>(name: string, params: Readonly<Record<string, string>> = {}) => query<T>(api, { service: 'family', name, params });
+      const { family: mine } = await family<{ readonly family: { readonly familyId: string } | null }>('GetMyContext');
+      if (!mine) throw new NotInFamilyError();
+      const { familyId } = mine;
+      const [{ url, expiresAt }, { items }] = await Promise.all([
+        family<Pick<SharedInvite, 'url' | 'expiresAt'>>('GetInviteShareLink', { familyId, inviteId }),
+        family<{ readonly items: ReadonlyArray<{ readonly inviteId: string; readonly invitedName: string; readonly type: SharedInvite['type'] }> }>('ListPendingInvites', { familyId }),
+      ]);
+      const invite = items.find((item) => item.inviteId === inviteId);
+      if (!invite) throw new Error('The invite is no longer pending');
+      return { url, expiresAt, name: invite.invitedName, type: invite.type };
     },
 
     async *send(request, options) {

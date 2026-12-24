@@ -3,6 +3,7 @@
 
 export const PT_BR = {
   common: {
+    close: 'Fechar',
     back: 'Voltar',
     loading: 'Carregando…',
     loadError: 'Não foi possível carregar',
@@ -15,6 +16,17 @@ export const PT_BR = {
     rename: 'Renomear a família',
     addDependent: 'Adicionar dependente',
   },
+  share: {
+    title: 'Compartilhar convite',
+    unknownLink: 'Não foi possível recuperar o link deste convite. Tente de novo ou cancele o convite e crie outro.',
+    body: (name: string, days: number) => `Copie o link e envie para ${name} pelo app que preferir. Vale por ${days} dias e só pode ser usado uma vez.`,
+    linkLabel: 'Link do convite',
+    copy: 'Copiar link',
+    copied: 'Link copiado',
+    copiedSnack: (name: string) => `Link copiado. Cole na conversa com ${name}.`,
+    copyFailed: 'Não foi possível copiar. Selecione o link e copie manualmente.',
+    linkTitle: 'Compartilhar convite de vínculo',
+  },
   adult: {
     editName: 'Editar nome',
     leave: 'Sair da família',
@@ -24,6 +36,7 @@ export const PT_BR = {
     leaveTitle: (family: string) => `Sair da ${family}?`,
   },
   dependent: {
+    cancelLinkTitle: 'Cancelar o convite de vínculo?',
     unlinkTitle: (name: string) => `Desvincular a conta de ${name}?`,
     convertTitle: (name: string) => `Converter ${name} em perfil adulto?`,
     convertConfirm: 'Converter em adulto',
@@ -433,6 +446,7 @@ export type Texts = typeof PT_BR;
 
 export const EN_US: Texts = {
   common: {
+    close: 'Close',
     back: 'Back',
     loading: 'Loading…',
     loadError: "Couldn't load",
@@ -445,6 +459,17 @@ export const EN_US: Texts = {
     rename: 'Rename the family',
     addDependent: 'Add dependent',
   },
+  share: {
+    title: 'Share invite',
+    unknownLink: "Couldn't get this invite's link. Try again, or cancel the invite and create another.",
+    body: (name: string, days: number) => `Copy the link and send it to ${name} with the app you prefer. It's valid for ${days} days and can be used only once.`,
+    linkLabel: 'Invite link',
+    copy: 'Copy link',
+    copied: 'Link copied',
+    copiedSnack: (name: string) => `Link copied. Paste it in your chat with ${name}.`,
+    copyFailed: "Couldn't copy. Select the link and copy it by hand.",
+    linkTitle: 'Share link invite',
+  },
   adult: {
     editName: 'Edit name',
     leave: 'Leave family',
@@ -454,6 +479,7 @@ export const EN_US: Texts = {
     leaveTitle: (family: string) => `Leave ${family}?`,
   },
   dependent: {
+    cancelLinkTitle: 'Cancel the link invite?',
     unlinkTitle: (name: string) => `Unlink ${name}'s account?`,
     convertTitle: (name: string) => `Convert ${name} to an adult profile?`,
     convertConfirm: 'Convert to adult',

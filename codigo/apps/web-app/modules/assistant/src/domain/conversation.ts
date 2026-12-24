@@ -71,18 +71,22 @@ export interface ProposalPart {
   readonly expiresAt?: string;
   readonly link?: CardLink;
 }
-/** Takes the person to the screen of something the assistant never does itself (RF-IA-LIMITES-004). */
-export interface OpenScreenPart {
+/**
+ * A button for what only the person does, by touch (RF-IA-CONVERSA-010): the screen of something the assistant never does
+ * itself (RF-IA-LIMITES-004), or the link of an invite, whose id is `payloadRef`.
+ */
+export interface DeviceActionPart {
   readonly type: 'device_action';
-  readonly action: 'open_screen';
+  readonly action: 'open_screen' | 'share_invite';
   readonly labelKey: string;
+  readonly payloadRef?: string;
   readonly link?: CardLink;
 }
 /** A part this version of the app does not draw yet: kept in its place, never shown. */
 export interface UnknownPart {
   readonly type: 'unknown';
 }
-export type MessagePart = TextPart | ToolStatusPart | ResultCardPart | NoticePart | ConfirmationPart | ProposalPart | OpenScreenPart | UnknownPart;
+export type MessagePart = TextPart | ToolStatusPart | ResultCardPart | NoticePart | ConfirmationPart | ProposalPart | DeviceActionPart | UnknownPart;
 
 export type MessageState = 'complete' | 'streaming' | 'interrupted' | 'failed' | 'not_sent';
 
@@ -307,3 +311,7 @@ export function requestOf(conversation: Conversation, answer: Message): Message 
 
 export const textOf = (message: Message): string =>
   message.parts.flatMap((part) => (part.type === 'text' ? [part.text] : [])).join('\n');
+
+/** Changes each time something is done, or undone, in the conversation on the screen. Empty while nothing was. */
+export const doneIn = ({ messages }: Conversation): string =>
+  messages.flatMap(({ parts }) => parts.flatMap((part) => (part.type === 'result_card' ? [`${part.actionId}:${part.undo?.state === 'done'}`] : []))).join();
