@@ -1397,7 +1397,7 @@
       ],
       "web": {
         "rota": "operators",
-        "fuso": "Pacific/Auckland",
+        "fuso": "Asia/Dubai",
         "passos": [
           {
             "esperar": "O que cada papel pode fazer"
@@ -1427,7 +1427,7 @@
       ],
       "web": {
         "rota": "operators",
-        "fuso": "Pacific/Auckland",
+        "fuso": "Asia/Dubai",
         "passos": [
           {
             "clicar": "Convidar operador"
@@ -1480,7 +1480,7 @@
       ],
       "web": {
         "rota": "operators",
-        "fuso": "Pacific/Auckland",
+        "fuso": "Asia/Dubai",
         "passos": [
           {
             "clicar": "Convidar operador"
@@ -1540,7 +1540,7 @@
       ],
       "web": {
         "rota": "operators",
-        "fuso": "Pacific/Auckland",
+        "fuso": "Asia/Dubai",
         "passos": [
           {
             "clicar": "Mudar papel: Bia"
@@ -1582,7 +1582,7 @@
       ],
       "web": {
         "rota": "operators",
-        "fuso": "Pacific/Auckland",
+        "fuso": "Asia/Dubai",
         "passos": [
           {
             "clicar": "Mudar papel: Bia"
@@ -1633,7 +1633,7 @@
       ],
       "web": {
         "rota": "operators",
-        "fuso": "Pacific/Auckland",
+        "fuso": "Asia/Dubai",
         "passos": [
           {
             "clicar": "Desativar: Bia"
@@ -1675,7 +1675,7 @@
       ],
       "web": {
         "rota": "operators",
-        "fuso": "Pacific/Auckland",
+        "fuso": "Asia/Dubai",
         "passos": [
           {
             "clicar": "Desativar: Bia"
@@ -1726,7 +1726,7 @@
       ],
       "web": {
         "rota": "operators",
-        "fuso": "Pacific/Auckland",
+        "fuso": "Asia/Dubai",
         "passos": [
           {
             "clicar": "Redefinir métodos: Bia"
@@ -1765,7 +1765,7 @@
       ],
       "web": {
         "rota": "operators",
-        "fuso": "Pacific/Auckland",
+        "fuso": "Asia/Dubai",
         "passos": [
           {
             "clicar": "Redefinir métodos: Bia"
