@@ -60,6 +60,8 @@ data class FoodDetail(
     val createdAt: String? = null,
     /** Meals where the generated menu may use the food, marked by the family (RF-ALI-ALIMENTO-019); empty: not used. */
     val menuMeals: List<Meal> = emptyList(),
+    /** Only in a composite food (RF-ALI-ALIMENTO-018). */
+    val composition: Composition? = null,
 ) {
     /** The groups of the screen that [menuMeals] touches (RN-ALI-ALIMENTO-021). */
     val menuGroups: Set<MenuMealGroup> get() = MenuMealGroup.of(menuMeals)
@@ -154,14 +156,17 @@ object FoodRules {
 
 // ------------------------------------------------------------------------------------------- form rules
 
-enum class FieldError { Required, Name, Positive, MacrosOver100, Barcode }
+enum class FieldError { Required, Name, Positive, MacrosOver100, Barcode, ServingName }
 
-enum class FormField { Name, Kcal, ProteinG, CarbsG, FatG, ServingAmount, Barcode }
+enum class FormField { Name, Kcal, ProteinG, CarbsG, FatG, ServingAmount, Barcode, ServingName }
+
+/** How the values of a food are given; [Ingredients] makes a composite one (RF-ALI-ALIMENTO-018). */
+enum class FormBasis { Per100, PerServing, Ingredients }
 
 data class FoodForm(
     val name: String = "",
     val category: String = "",
-    val perServing: Boolean = false,
+    val basis: FormBasis = FormBasis.Per100,
     val liquid: Boolean = false,
     val kcal: String = "",
     val carbsG: String = "",
@@ -171,9 +176,14 @@ data class FoodForm(
     val barcode: String = "",
     val servingAmount: String = "",
     val servingName: String = "",
+    val ingredients: List<FoodIngredient> = emptyList(),
+    val menuGroups: Set<MenuMealGroup> = emptySet(),
 ) {
+    val perServing get() = basis == FormBasis.PerServing
+    val composite get() = basis == FormBasis.Ingredients
+
     companion object {
-        /** Form filled from a family food (edit, RF-ALI-ALIMENTO-006): always per 100. */
+        /** Form filled from a family food (edit, RF-ALI-ALIMENTO-006): per 100, or by its ingredients if it is a composite one. */
         fun from(food: FoodDetail): FoodForm {
             fun text(n: Double) = (if (n == floor(n)) n.toLong().toString() else n.toString()).replace('.', ',')
             return FoodForm(
@@ -186,6 +196,9 @@ data class FoodForm(
                 fatG = text(food.per100.fatG),
                 nutrients = food.nutrientsPer100.mapValues { text(it.value) },
                 barcode = food.barcode.orEmpty(),
+                basis = if (food.composition != null) FormBasis.Ingredients else FormBasis.Per100,
+                servingName = food.composition?.servingName.orEmpty(),
+                ingredients = food.composition?.ingredients.orEmpty(),
             )
         }
     }
@@ -196,7 +209,7 @@ data class FormValidation(val errors: Map<FormField, FieldError>, val input: Foo
 /** Validates the form (RF-ALI-ALIMENTO-005 C02/C03, -016) and builds the CMD-CreateFood body when valid. */
 fun FoodForm.validate(): FormValidation {
     val errors = linkedMapOf<FormField, FieldError>()
-    val cleanName = name.trim().replace(Regex("\\s+"), " ")
+    val cleanName = cleanName(name)
     if (cleanName.isEmpty() || cleanName.length > 80) errors[FormField.Name] = FieldError.Name
     fun macro(field: FormField, text: String): Double {
         val v = FoodRules.parseDecimal(text)

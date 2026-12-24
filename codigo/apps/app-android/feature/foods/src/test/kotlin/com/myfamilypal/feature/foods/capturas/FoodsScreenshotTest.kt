@@ -3,6 +3,7 @@ package com.myfamilypal.feature.foods.capturas
 import androidx.compose.ui.test.junit4.createComposeRule
 import com.myfamilypal.feature.foods.FoodsScreens
 import com.myfamilypal.feature.foods.FoodsWorld
+import com.myfamilypal.feature.foods.latte
 import com.myfamilypal.feature.foods.UNKNOWN_CODE
 import com.myfamilypal.feature.foods.YOGURT_CODE
 import com.myfamilypal.feature.foods.fake.FakePersona
@@ -233,18 +234,22 @@ class FoodsScreenshotTest(private val v: Variante<FoodsScreens>) {
             alimentos("RF-ALI-ALIMENTO-005", "alimentos-criar") {
                 form()
                 type("Nome", "Bolo de fubá da tia")
+                pick("Categoria", "Pães e panificados")
                 type("Calorias, kcal", "340")
                 type("Carboidrato, g", "52")
                 type("Proteína, g", "5")
                 type("Gordura, g", "12")
+                scrollToTop()
             },
             alimentos("RF-ALI-ALIMENTO-005", "alimentos-criar-erro") {
                 form()
                 type("Nome", "Bolo de fubá da tia")
+                pick("Categoria", "Pães e panificados")
                 type("Calorias, kcal", "340")
                 type("Carboidrato, g", "52")
                 type("Gordura, g", "12")
                 click("Salvar")
+                scrollToTop()
             },
             alimentos("RF-ALI-ALIMENTO-016", "alimentos-criar-porcao") {
                 form()
@@ -257,6 +262,15 @@ class FoodsScreenshotTest(private val v: Variante<FoodsScreens>) {
                 type("Carboidrato, g", "20")
                 type("Proteína, g", "3")
                 type("Gordura, g", "4,2")
+                scrollToTop()
+            },
+            alimentos("RF-ALI-ALIMENTO-018", "alimentos-criar-composto") {
+                form()
+                latte()
+                pick("Categoria", "Bebidas")
+                click("Café da manhã")
+                click("Lanches")
+                scrollToTop()
             },
             alimentos("RF-ALI-ALIMENTO-010", "alimentos-medidas") {
                 measures(PAO_DE_QUEIJO)

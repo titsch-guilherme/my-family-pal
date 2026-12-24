@@ -9,12 +9,14 @@ import com.myfamilypal.core.contracts.AddFoodToFamilyCatalogBody
 import com.myfamilypal.core.contracts.BarcodeLookupDto
 import com.myfamilypal.core.contracts.CommandAck
 import com.myfamilypal.core.contracts.CopyDiaryMealBody
+import com.myfamilypal.core.contracts.CreateCompositeFoodBody
 import com.myfamilypal.core.contracts.CreateFoodBody
 import com.myfamilypal.core.contracts.DiaryEntryDto
 import com.myfamilypal.core.contracts.DiaryEntryRefBody
 import com.myfamilypal.core.contracts.DietaryRestrictionsDto
 import com.myfamilypal.core.contracts.EntryIdsResult
 import com.myfamilypal.core.contracts.FamilyContracts
+import com.myfamilypal.core.contracts.CompositeIngredientBody
 import com.myfamilypal.core.contracts.FoodBasisDto
 import com.myfamilypal.core.contracts.FoodDetailDto
 import com.myfamilypal.core.contracts.FoodDiaryDto
@@ -44,10 +46,13 @@ import com.myfamilypal.core.contracts.SetFoodMenuMealsBody
 import com.myfamilypal.core.contracts.SetMemberMacroTargetsBody
 import com.myfamilypal.core.contracts.toWire
 import com.myfamilypal.core.contracts.TargetsDto
+import com.myfamilypal.core.contracts.UpdateCompositeFoodBody
 import com.myfamilypal.core.contracts.UpdateDiaryEntryBody
 import com.myfamilypal.core.contracts.UpdateFoodBody
 import com.myfamilypal.core.networking.ApiClient
 import com.myfamilypal.feature.foods.domain.BarcodeLookup
+import com.myfamilypal.feature.foods.domain.CompositeFoodInput
+import com.myfamilypal.feature.foods.domain.Composition
 import com.myfamilypal.feature.foods.domain.DiaryEntry
 import com.myfamilypal.feature.foods.domain.DietaryRestrictions
 import com.myfamilypal.feature.foods.domain.EntryKind
@@ -55,6 +60,7 @@ import com.myfamilypal.feature.foods.domain.FamilyMember
 import com.myfamilypal.feature.foods.domain.FoodChanges
 import com.myfamilypal.feature.foods.domain.FoodDetail
 import com.myfamilypal.feature.foods.domain.FoodDiary
+import com.myfamilypal.feature.foods.domain.FoodIngredient
 import com.myfamilypal.feature.foods.domain.FoodInput
 import com.myfamilypal.feature.foods.domain.FoodPage
 import com.myfamilypal.feature.foods.domain.FoodSource
@@ -151,6 +157,16 @@ class HttpFoodsGateway @Inject constructor(private val api: ApiClient) : FoodsGa
         return api.command<CreateFoodBody, CommandResult<FoodIdResult>>(N.createFood, body).map { it.result.foodId }
     }
 
+    override suspend fun createCompositeFood(familyId: String, input: CompositeFoodInput): MfpResult<String> {
+        val body = CreateCompositeFoodBody(familyId, input.name, input.servingName, input.ingredients.map { it.body() }, input.category, input.menuMeals.map { it.wire }.ifEmpty { null }, appLocale())
+        return api.command<CreateCompositeFoodBody, CommandResult<FoodIdResult>>(N.createCompositeFood, body).map { it.result.foodId }
+    }
+
+    override suspend fun updateCompositeFood(familyId: String, foodId: String, input: CompositeFoodInput): MfpResult<Unit> {
+        val body = UpdateCompositeFoodBody(familyId, foodId, input.name, input.servingName, input.ingredients.map { it.body() }, input.category, appLocale())
+        return api.command<UpdateCompositeFoodBody, CommandAck>(N.updateCompositeFood, body).map { }
+    }
+
     override suspend fun addFoodToFamilyCatalog(familyId: String, baseFoodId: String, defaultMeasure: NewMeasure?) =
         api.command<AddFoodToFamilyCatalogBody, CommandResult<FoodIdResult>>(N.addFoodToFamilyCatalog, AddFoodToFamilyCatalogBody(familyId, baseFoodId, defaultMeasure?.dto(), appLocale())).map { it.result.foodId }
 
@@ -227,6 +243,8 @@ private fun MacrosDto.toDomain() = Macros(kcal, proteinG, carbsG, fatG)
 private fun Macros.dto() = MacrosDto(kcal, proteinG, carbsG, fatG)
 private fun NewMeasure.dto() = NewMeasureDto(kind, baseAmount, name, measureId)
 
+private fun FoodIngredient.body() = CompositeIngredientBody(foodId, measureId, quantity)
+
 private fun FoodSummaryDto.toDomain() = FoodSummary(
     foodId = foodId,
     source = if (source == "family") FoodSource.Family else FoodSource.Base,
@@ -260,6 +278,9 @@ private fun FoodDetailDto.toDomain() = FoodDetail(
     createdBy = createdBy,
     createdAt = createdAt,
     menuMeals = menuMeals.mapNotNull { Meal.of(it) },
+    composition = composition?.let { c ->
+        Composition(c.servingName, c.servingAmount, c.ingredients.map { FoodIngredient(it.foodId, it.measureId, it.name, it.measureName, it.quantity, it.values.toDomain(), it.baseAmount, it.baseUnit == "mL") })
+    },
 )
 
 private fun LogItem.dto() = when (this) {

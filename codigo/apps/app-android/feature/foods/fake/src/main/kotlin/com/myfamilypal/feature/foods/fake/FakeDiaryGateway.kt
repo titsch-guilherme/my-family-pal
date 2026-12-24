@@ -3,6 +3,7 @@ package com.myfamilypal.feature.foods.fake
 import com.myfamilypal.core.common.MfpError
 import com.myfamilypal.core.common.MfpResult
 import com.myfamilypal.core.common.nutrition.NutritionNames
+import com.myfamilypal.feature.foods.domain.CompositeFoodInput
 import com.myfamilypal.feature.foods.domain.DiaryEntry
 import com.myfamilypal.feature.foods.domain.DietaryRestrictions
 import com.myfamilypal.feature.foods.domain.EntryKind
@@ -376,6 +377,8 @@ internal class FakeDiaryGateway(private val state: FakeFoodsState) : FoodsGatewa
     override suspend fun getFood(familyId: String, foodId: String): MfpResult<FoodDetail> = catalog
     override suspend fun lookupFoodByBarcode(familyId: String, barcode: String): MfpResult<com.myfamilypal.feature.foods.domain.BarcodeLookup> = catalog
     override suspend fun createFood(familyId: String, input: FoodInput): MfpResult<String> = catalog
+    override suspend fun createCompositeFood(familyId: String, input: CompositeFoodInput): MfpResult<String> = catalog
+    override suspend fun updateCompositeFood(familyId: String, foodId: String, input: CompositeFoodInput): MfpResult<Unit> = catalog
     override suspend fun addFoodToFamilyCatalog(familyId: String, baseFoodId: String, defaultMeasure: NewMeasure?): MfpResult<String> = catalog
     override suspend fun updateFood(familyId: String, foodId: String, changes: FoodChanges): MfpResult<Unit> = catalog
     override suspend fun deleteFood(familyId: String, foodId: String): MfpResult<Unit> = catalog
