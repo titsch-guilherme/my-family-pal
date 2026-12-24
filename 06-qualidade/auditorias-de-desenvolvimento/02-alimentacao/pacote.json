@@ -3,8 +3,8 @@
   "carimbado_em": "2026-12-12T23:26:38",
   "sha": "2cf150e1",
   "itens": {
-    "TELA:AdicionarAlimento": "4ce5f7249a118321",
-    "TELA:Alimentos": "70ae8866c55df257",
+    "TELA:AdicionarAlimento": "ebcc17faa91ec410",
+    "TELA:Alimentos": "dbc7ddac0c0f87b3",
     "TELA:Cardapio": "ea2c7b820db276a5",
     "TELA:Diario": "04b9e991ec94c159",
     "TELA:MetaNutricional": "439d4fec58239aa7",
@@ -5494,6 +5494,24 @@
       "sha": "92b0e0949",
       "de": "a2ed5ba216f1b62a",
       "para": "faf8027cd85f0981"
+    },
+    {
+      "item": "TELA:Alimentos",
+      "classe": "decisao",
+      "ref": "DEC-1710",
+      "em": "2026-12-24T23:08:14",
+      "sha": "3ce56a367",
+      "de": "70ae8866c55df257",
+      "para": "dbc7ddac0c0f87b3"
+    },
+    {
+      "item": "TELA:AdicionarAlimento",
+      "classe": "decisao",
+      "ref": "DEC-1710",
+      "em": "2026-12-24T23:08:15",
+      "sha": "3ce56a367",
+      "de": "4ce5f7249a118321",
+      "para": "ebcc17faa91ec410"
     }
   ]
 }
