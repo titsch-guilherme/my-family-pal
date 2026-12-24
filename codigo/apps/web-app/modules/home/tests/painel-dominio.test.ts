@@ -73,6 +73,10 @@ describe('RF-INI-PAINEL-002 Widget Diário da família', () => {
     // Above the target the ring stays full and the number keeps the value.
     const above = diaryRings([guilherme], nutrition({ guilherme: { kcal: 2250, target: 2100 } }), health({}))[0]!;
     expect([above.progress, above.consumedKcal]).toEqual([1, 2250]);
+    // What reads "1.800 de 1.800" has reached the target, whatever the fraction the recipes left (DIV-378).
+    const reached = (kcal: number) => diaryRings([marina], nutrition({ marina: { kcal, target: 1800 } }), health({}))[0]!.progress;
+    expect(reached(1799.6)).toBe(1);
+    expect(reached(1799.4)).toBeLessThan(1);
   });
   it('[RF-INI-PAINEL-002] C02 Membro sem meta', () => {
     const withMenu = diaryRings([lia], nutrition({ lia: { logged: { 0: ['breakfast', 'lunch'] }, planned: ['breakfast', 'lunch', 'dinner'] } }), health({}))[0]!;

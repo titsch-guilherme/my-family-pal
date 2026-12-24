@@ -17,6 +17,9 @@ export class MemoryTaskRepository extends MemoryTaskReader implements TaskReposi
     for (const { doc, before } of change.puts) {
       if (this.docs.get(this.keyOf(familyId, doc.kind, doc.id))?.version !== before?.version) throw new ConcurrentUpdateError();
     }
+    for (const { kind, id, version } of change.unchanged) {
+      if (this.docs.get(this.keyOf(familyId, kind, id))?.version !== version) throw new ConcurrentUpdateError();
+    }
     for (const { doc } of change.puts) this.docs.set(this.keyOf(familyId, doc.kind, doc.id), doc);
     for (const event of change.events) this.outbox.push(toCloudEvent(event, meta));
   }
