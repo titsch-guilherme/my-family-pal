@@ -63,6 +63,12 @@ describe('RF-TAR-QUADRO-007 abrir a tarefa', () => {
     expect((await t.task('guilherme', 'S1', { occurrenceKey: 'S1~2026-12-29~guilherme' })).body.occurrence).toBeNull();
   });
 
+  it('a chore done on a day that is neither its date nor today opens as done', async () => {
+    const key = 'S1~2026-12-15~guilherme';
+    const t = await setup(chore('S1', { date: '2026-12-15', finished: true }), done(key, 'guilherme', '2026-12-18'));
+    expect((await t.task('guilherme', 'S1', { occurrenceKey: key })).body.occurrence?.state).toBe('done');
+  });
+
   it('[RF-TAR-QUADRO-007] C04 Tarefa excluída enquanto era editada', async () => {
     const t = await setup(chore('S1', { deleted: true, finished: true, version: 4 }));
     expect((await t.task('guilherme', 'S1', { minVersion: 4 })).body.code).toBe('task-not-found');

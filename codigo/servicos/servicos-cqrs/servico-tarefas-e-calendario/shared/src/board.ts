@@ -7,6 +7,7 @@ import {
   CORRECTION_DAYS,
   occurrenceOf,
   occurrencesOf,
+  shownOn,
   stateOn,
   timeOf,
   type Marks,
@@ -118,11 +119,12 @@ export const viewOf = (o: Occurrence, state: OccurrenceState, day: string, windo
   };
 };
 
-/** An occurrence on the day it now belongs to: `day` when it is there, or else today, or its own date. */
+/** An occurrence on the day it now belongs to: `day` when it is there, or else today, its own date or the day it was done. */
 export const showOn = (o: Occurrence, day: string, window: Pick<Window, 'marks' | 'today'>, actor: DirectoryMember): OccurrenceView => {
   const { today } = window;
   const mark = window.marks.get(o.key);
-  const shown = [day, today, o.date ?? today].find((d) => stateOn(o, mark, d, today)) ?? day;
+  const handledOn = mark && shownOn(mark, o.date);
+  const shown = [day, today, o.date ?? today, handledOn ?? today].find((d) => stateOn(o, mark, d, today)) ?? day;
   return viewOf(o, stateOn(o, mark, shown, today) ?? 'todo', shown, window, actor);
 };
 
