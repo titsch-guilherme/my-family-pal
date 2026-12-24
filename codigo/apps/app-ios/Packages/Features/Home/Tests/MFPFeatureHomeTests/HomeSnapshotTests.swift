@@ -20,7 +20,7 @@ import UIKit
     /// 18:42 de 8 de dezembro no fuso do aparelho: a hora dos dados guardados no protótipo ("mostrando dados de 18:42").
     private static let savedAt = Calendar.current.date(from: DateComponents(year: 2026, month: 12, day: 8, hour: 18, minute: 42))!
 
-    private func capturar(_ id: String, estado: String? = nil, offline: Bool = false, abaSaude: Bool = false, carregando: Bool = false) async throws {
+    private func capturar(_ id: String, estado: String? = nil, offline: Bool = false, aba: GuideTabId? = nil, carregando: Bool = false) async throws {
         let preferences = MemberPreferencesStore()
         if let recorde = FakeHomeGateway.bestStreak[estado ?? ""] { _ = preferences.update(homeBestStreak: recorde) }
         let connectivity = FixedConnectivity(online: true)
@@ -31,7 +31,7 @@ import UIKit
         if offline { connectivity.set(false) }
         try await Captura.gravar(id, familiaBadge: [nil, "semConexao"].contains(estado)) {
             HomeView(model: model, navigator: SemNavegacao(), shortcuts: [], launched: HomeLaunched())
-                .environment(\.homeGuideModule, abaSaude ? .health : nil)
+                .environment(\.homeGuideModule, aba)
         }
     }
 
@@ -42,10 +42,10 @@ import UIKit
     func vazio() async throws { try await capturar("painel-vazio", estado: "vazio") }
 
     @Test("[RF-INI-PASSOS-004] C02 o guia na aba Alimentação")
-    func guiaAlimentacao() async throws { try await capturar("painel-guia-alimentacao", estado: "guiaAlimentacao") }
+    func guiaAlimentacao() async throws { try await capturar("painel-guia-alimentacao", estado: "guiaAlimentacao", aba: .nutrition) }
 
     @Test("[RF-INI-PASSOS-004] C03 o guia na aba Saúde")
-    func guiaSaude() async throws { try await capturar("painel-guia-saude", estado: "guiaSaude", abaSaude: true) }
+    func guiaSaude() async throws { try await capturar("painel-guia-saude", estado: "guiaSaude", aba: .health) }
 
     @Test("[RF-INI-PAINEL-011] C02 acima da meta, sem vermelho")
     func acimaDaMeta() async throws { try await capturar("painel-acima-da-meta", estado: "acimaDaMeta") }
