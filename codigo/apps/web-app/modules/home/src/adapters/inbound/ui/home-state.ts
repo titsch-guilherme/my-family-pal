@@ -1,7 +1,7 @@
 // State of the Home screen: one TanStack query per source, so each widget loads and fails on its own (RN-INI-RESUMO-007,
 // RN-INI-PAINEL-011), the member's preferences (ADR-0070) and the device clock (RN-INI-RESUMO-001, -003).
 
-import { isHttpError, retryLateMember } from '@mfp/web-networking';
+import { isHttpError, retryLateMember, retryThrottled } from '@mfp/web-networking';
 import { getMemberPreferences, subscribeMemberPreferences } from '@mfp/web-navigation';
 import { useQuery, type UseQueryResult } from '@tanstack/react-query';
 import { useEffect, useMemo, useState, useSyncExternalStore } from 'react';
@@ -42,12 +42,13 @@ export interface HomeLaunched {
 
 // A widget that fails shows its error in its own place at once, with "Tentar de novo" (RF-INI-RESUMO-007 C01): no silent
 // retries that would keep the placeholder for seconds.
-// Except the refusal of a service that has not heard of the member yet, right after the family is created (DIV-377).
-const lateMember = (failures: number, error: Error): boolean =>
-  isHttpError(error) && error.problem?.code === 'not-a-family-member' && retryLateMember(failures, error);
+// Two refusals are asked again: the service that has not heard of the member yet, right after the family is created
+// (DIV-377), and the gateway's "too many requests" (DIV-1182). Neither is about what the widget reads.
+const askAgain = (failures: number, error: Error): boolean =>
+  isHttpError(error) && error.problem?.code === 'not-a-family-member' ? retryLateMember(failures, error) : retryThrottled(failures, error);
 // Read again every time the person comes back to the Home, with what is known on screen meanwhile: the 30 s the app keeps
 // a read as fresh left what was just done out of the panel (DIV-210).
-const ON_OPEN = { retry: lateMember, staleTime: 0, refetchOnMount: 'always' } as const;
+const ON_OPEN = { retry: askAgain, staleTime: 0, refetchOnMount: 'always' } as const;
 
 /**
  * Waits between reads of a context that says "no family". Right after creating or joining one, a page that was reloaded

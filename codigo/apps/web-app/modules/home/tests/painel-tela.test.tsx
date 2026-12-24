@@ -430,6 +430,18 @@ describe('The Home while the context has no family (DIV-377)', () => {
     expect(denied).toHaveBeenCalledTimes(1);
   });
 
+  it('leitura recusada por excesso de pedidos (429) é repetida, sem mostrar erro (DIV-1182)', async () => {
+    const throttled = vi.fn(async (...args: Parameters<typeof real.healthSummary>) => {
+      if (throttled.mock.calls.length < 2) throw new HttpError({ kind: 'http', status: 429, correlationId: 'test' });
+      return real.healthSummary(...args);
+    });
+    await renderHome({ gateway: { healthSummary: throttled } });
+    await screen.findByRole('region', { name: 'Diário da família' });
+    expect(screen.queryByText('Não foi possível carregar os treinos')).toBeNull();
+    expect(await screen.findByText('1 de 2 feitos', {}, { timeout: 4_000 })).toBeTruthy();
+    expect(throttled).toHaveBeenCalledTimes(2);
+  });
+
   it('quem não tem família vai para "Criar sua família", como na tela Família, em vez de ficar com o Início em branco', async () => {
     const reads = vi.fn(without);
     await renderHome({ gateway: { myContext: reads }, settled: false });
