@@ -216,6 +216,7 @@ struct MemberChips: View {
                         .accessibilityAddTraits(m.memberId == memberId ? .isSelected : [])
                     }
                 }
+                .padding(.top, 2).padding(.bottom, 4)  // `.sx-members { padding: 2px 0 4px }`
             }
             .accessibilityElement(children: .contain)
             .accessibilityLabel(T.nutritionWhoseData)
