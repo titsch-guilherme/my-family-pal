@@ -17,7 +17,7 @@ Requisito: [RF-BKO-ACESSO-004](../../../../01-requisitos-funcionais/05-backoffic
 
 | Componente | Spec | Status | Prontidão |
 |---|---|---|---|
-| `servico-backoffice` | [servico-backoffice.md](servico-backoffice.md) | em implementação | pronta |
+| `servico-backoffice` | [servico-backoffice.md](servico-backoffice.md) | a atualizar | pronta |
 | `web-admin-app` | [web-admin-app.md](web-admin-app.md) | a fazer | pronta |
 
 ## Contratos (costura entre componentes)
