@@ -7,7 +7,7 @@ rf: RF-BKO-ACESSO-001
 componente: web-admin-app
 deriva_de: [01-requisitos-funcionais/05-backoffice/capacidades/acesso-de-operadores/historias-de-usuario, 10-revisoes-de-requisitos/05-backoffice]
 afeta: [web-admin-app]
-base: c6419c6ed7616bcf
+base: 7cc15221ce33cda6
 atualizado: 2026-12-24
 ---
 
@@ -24,7 +24,7 @@ _Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numer
 
 | Verificação | Situação | Detalhe |
 |---|---|---|
-| RF aprovado na revisão (sem mudança depois) | ✅ | aprovado na rodada 2026-12-13-r01 (2026-12-13) |
+| RF aprovado na revisão (sem mudança depois) | ✅ | aprovado na rodada 2026-12-24-r11 (2026-12-24) |
 | Auditoria de prontidão do RF | ✅ | sem falhas |
 | Telas em `3-aprovado` | ✅ | Entrar |
 | Componentes do design system em `3-aprovado` | ✅ | 6 componentes |
@@ -63,6 +63,8 @@ Implemente contra o **fake** do contrato (`adapters/outbound`) para não depende
 | Entrar | expanded | sem navegação | 1 | — | — | o próprio |
 | Entrar | large | sem navegação | 1 | — | — | o próprio |
 
+- Entrar: a medição é anterior ao protótipo atual (rode `auditoria_dev.py consistencia <modulo>` e gere a spec de novo).
+
 **Componentes do design system** (implemente ou reutilize antes da tela; cada um tem a própria spec):
 
 | Componente | Spec na plataforma | Etapa do design |
@@ -100,6 +102,7 @@ Variante no código: prop `variant`/`size` (mesmos nomes das classes `mfp-<bloco
 - **DEC-1013** (2026-12-23): **As funções próprias do backoffice ficam no `servico-backoffice`, um pacote com duas Lambdas.** Uma atende os commands e pode mudar o pool; a outra atende as queries e só lê. Não há projeção nem outbox: o dado é o próprio pool do Cognito, lido em toda chamada, para o papel novo e a desativação valerem na hora. A ta…
 - **DEC-1014** (2026-12-23): **A trilha do backoffice começa numa tabela da conta do ambiente** (`mfp-<env>-backoffice-audit`), em que as funções só podem acrescentar registros, com 2 anos de retenção. Quem administra a conta ainda consegue apagá-la, então ela não cumpre a imutabilidade do `RN-BKO-AUDIT-004`. O backoffice não vai a prod antes d…
 - **DEC-1018** (2026-12-24): **Convidar de novo o e-mail de um operador desativado o reativa.** A tabela de estados aprovada prevê a volta por "novo convite", e não havia operação para isso. O `AdminInviteOperator` serve aos dois casos, sem contrato novo: a conta volta com o mesmo `operatorId` e histórico, com o nome e o papel do convite, e cad…
+- **DEC-1201** (2026-12-24): **O painel leva o operador ao login gerenciado e não repete as mensagens dele.** A tela `Entrar` envia o e-mail (`login_hint`); a passkey sem verificação do usuário é recusada pelo Cognito, sem mensagem do painel, e por isso `RF-BKO-ACESSO-001` C02 é provado no E2E, não em teste com a API simulada. O outro método se…
 
 **Sempre:** textos em recurso traduzível en-US e pt-BR ([internacionalização](../../../../05-design/design-system/internacionalizacao.md)), quatro tamanhos de tela com ActionDock na ação primária ([adaptatividade](../../../../05-design/design-system/adaptatividade.md)), temas claro e escuro, tokens de [plataformas.md](../../../../05-design/design-system/plataformas.md).
 
@@ -122,7 +125,7 @@ Fonte: [regras de negócio da capacidade](../../../../01-requisitos-funcionais/0
 | Critério | Sugestão | Camada (casos de teste do RF) | Teste esperado |
 |---|---|---|---|
 | C01 Entrar com passkey | cobre | Mockado, E2E | `codigo/apps/web-admin-app/tests/rf-bko-acesso-001.test.tsx` |
-| C02 Passkey sem verificação do usuário | cobre | Mockado, E2E | `codigo/apps/web-admin-app/tests/rf-bko-acesso-001.test.tsx` |
+| C02 Passkey sem verificação do usuário | cobre | E2E | `codigo/apps/web-admin-app/tests/rf-bko-acesso-001.test.tsx` |
 | C03 Sem passkey no aparelho | provável N/A | Mockado, E2E | `codigo/apps/web-admin-app/tests/rf-bko-acesso-001.test.tsx` |
 | C04 Página de login de outro pool | provável N/A | Mockado | `codigo/apps/web-admin-app/tests/rf-bko-acesso-001.test.tsx` |
 
@@ -142,13 +145,13 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 |---|---|---|
 | RF | `RF-BKO-ACESSO-001` | `d98383677f7a015f` |
 | Cenário | `Entrar com passkey` | `6fdccd3e68b1a44b` |
-| Cenário | `Passkey sem verificação do usuário` | `332499f71f7dda6d` |
+| Cenário | `Passkey sem verificação do usuário` | `1d0f3ee680201f3e` |
 | Cenário | `Página de login de outro pool` | `0f0a38dcff9f38dc` |
-| Cenário | `Sem passkey no aparelho` | `b379d00d2b0bd0b7` |
+| Cenário | `Sem passkey no aparelho` | `378edb43b6dba582` |
 | RN | `RN-BKO-ACESSO-001` | `13e592351a6a7353` |
 | RN | `RN-BKO-ACESSO-002` | `e3b80cfda8c9176a` |
 | Contrato | `codigo/contratos/backoffice/admin/queries/AdminGetMyOperator.v1.json` | `f4570cad435f61e3` |
-| Tela | `backoffice/Entrar` | `4084071cc89e71ce` |
+| Tela | `backoffice/Entrar` | `de6084d409294df7` |
 | Componente | `Badge` | `ee6d5a9ea892e214` |
 | Componente | `Banner` | `ccded58ba9b878c6` |
 | Componente | `Button` | `14619664fcc3d575` |
@@ -169,3 +172,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 |---|---|---|
 | 2026-12-23 | criada | gerada a partir do RF aprovado |
 | 2026-12-24 | base alterada | Contrato `codigo/contratos/backoffice/admin/queries/AdminGetMyOperator.v1.json` (29da6ca2→f4570cad) |
+| 2026-12-24 | base alterada | Cenário `Passkey sem verificação do usuário` (332499f7→1d0f3ee6); Cenário `Sem passkey no aparelho` (b379d00d→378edb43); Tela `backoffice/Entrar` (4084071c→de6084d4) |
