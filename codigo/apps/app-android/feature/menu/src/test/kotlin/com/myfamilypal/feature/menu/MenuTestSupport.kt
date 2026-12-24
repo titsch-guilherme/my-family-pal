@@ -158,6 +158,8 @@ class MenuScreens(
 
     private fun shoppingLines(section: String): List<String> =
         compose.onAllNodesWithContentDescription(section).fetchSemanticsNodes().firstOrNull()?.children.orEmpty()
+            // A row is a node of its own when it is dragged, and only its parts when not.
+            .flatMap { listOf(it) + it.children }
             .mapNotNull { row -> row.config.getOrNull(SemanticsProperties.Text)?.joinToString(" · ") { it.text } }
 
     /** The lines to buy, in order: "Cebola · 2 grandes". */
