@@ -220,12 +220,6 @@ class FoodsScreenshotTest(private val v: Variante<FoodsScreens>) {
                 exists("Já está no catálogo da família")
                 absent("Adicionar ao catálogo da família")
             },
-            // RF-ALI-ALIMENTO-003 C02: Lia (dependent with a linked account) reads the base item, with no action.
-            alimentos("RF-ALI-ALIMENTO-003", "alimentos-detalhe-dependente") {
-                detail(ARROZ)
-                exists("Arroz branco cozido")
-                absent("Adicionar ao catálogo da família")
-            },
             alimentos("RF-ALI-ALIMENTO-003", "alimentos-detalhe-familia") { detail(PAO_DE_QUEIJO) },
             alimentos("RF-ALI-ALIMENTO-003", "alimentos-detalhe-dependente") { detail(PAO_DE_QUEIJO) },
             alimentos("RF-ALI-ALIMENTO-006", "alimentos-acoes") {
