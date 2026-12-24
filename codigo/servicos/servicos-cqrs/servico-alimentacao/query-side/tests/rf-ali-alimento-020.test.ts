@@ -41,6 +41,7 @@ const PRODUCTS: IndexedProduct[] = [
   { foodId: 'off-00000000000202', name: 'Sparkling water', brand: 'Green Field', category: 'beverages' },
   { foodId: 'off-00000000000303', name: 'Whole milk', brand: 'Milk', category: 'dairy' },
   { foodId: 'off-00000000000404', name: 'Cheese bread', names: { 'pt-BR': 'Pão de queijo congelado' }, brand: "Lay's", category: 'bread-and-bakery' },
+  { foodId: 'off-00000000000505', name: 'Whole milk', brand: 'O Organics', category: 'dairy' },
 ];
 const FILE = buildBrandedIndex(PRODUCTS, genericWords(FOODS));
 const branded = new BrandedIndex(FILE);
@@ -89,6 +90,15 @@ describe('RF-ALI-ALIMENTO-020 Usar um produto de marca do Open Food Facts', () =
 
   it('[RF-ALI-ALIMENTO-020] C04 marca com nome de alimento não esconde o alimento', () => {
     expect(search('milk').ids[0]).toMatch(/^usda-/);
+  });
+
+  it('[RF-ALI-ALIMENTO-020] C04 marca com uma palavra que o português liga ("o", "de") também vem primeiro', () => {
+    for (const locale of ['pt-BR', 'en-US'] as const) {
+      expect(branded.search({ needle: 'o organics', exclude: none, locale }).ofTypedBrand, locale).toBe(1);
+      expect(search('o organics milk', { locale }).ids[0], locale).toBe('off-00000000000505');
+    }
+    // The joining word alone is not the brand.
+    expect(branded.search({ needle: 'organics', exclude: none, locale: 'pt-BR' }).ofTypedBrand).toBe(0);
   });
 
   it('[RF-ALI-ALIMENTO-020] C04 as páginas não repetem nem pulam itens entre os grupos', () => {
