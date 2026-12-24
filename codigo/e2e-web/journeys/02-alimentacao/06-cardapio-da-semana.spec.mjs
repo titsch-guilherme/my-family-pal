@@ -134,11 +134,11 @@ test('[RF-ALI-CARDAPIO-001][RF-ALI-CARDAPIO-002][RF-ALI-CARDAPIO-003][RF-ALI-CAR
   });
 
   await test.step('a família cadastra cinco receitas', async () => {
-    await newRecipe(page, { name: 'Banana amassada', category: 'Café da manhã', query: 'banana', food: 'Bananas, raw', grams: 240 });
-    await newRecipe(page, { name: 'Frango grelhado', category: 'Almoço e jantar', query: 'chicken breast', food: 'Chicken, broiler or fryers, breast, skinless, boneless, meat only, cooked, grilled', grams: 300 });
-    await newRecipe(page, { name: 'Arroz branco', category: 'Almoço e jantar', query: 'rice white cooked', food: 'Rice, white, long-grain, regular, enriched, cooked', grams: 300 });
-    await newRecipe(page, { name: 'Iogurte com aveia', category: 'Lanches', query: 'yogurt', food: 'Yogurt, plain, nonfat', grams: 300 });
-    await newRecipe(page, { name: 'Pasta de amendoim', category: 'Lanches', query: 'peanut butter', food: 'Peanut butter, smooth style, with salt', grams: 64 });
+    await newRecipe(page, { name: 'Banana amassada', category: 'Café da manhã', query: 'banana', food: 'Bananas, cruas', grams: 240 });
+    await newRecipe(page, { name: 'Frango grelhado', category: 'Almoço e jantar', query: 'peito de frango grelhado', food: 'Frango, peito, sem pele, sem osso, só a carne, grelhado', grams: 300 });
+    await newRecipe(page, { name: 'Arroz branco', category: 'Almoço e jantar', query: 'arroz branco cozido', food: 'Arroz, branco, grão longo, comum, enriquecido, cozido', grams: 300 });
+    await newRecipe(page, { name: 'Iogurte com aveia', category: 'Lanches', query: 'iogurte natural desnatado', food: 'Iogurte, natural, desnatado', grams: 300 });
+    await newRecipe(page, { name: 'Pasta de amendoim', category: 'Lanches', query: 'pasta de amendoim', food: 'Pasta de amendoim, lisa, com sal', grams: 64 });
   });
 
   await test.step('ninguém tem meta: gera com 1 porção, avisa que não há cobertura e leva às metas; poucas receitas repetem e avisam (CARDAPIO-009 C02 e C03, CARDAPIO-003 C03)', async () => {

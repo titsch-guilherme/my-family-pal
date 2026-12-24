@@ -1,5 +1,6 @@
 ---
 status: ativo
+resumo: "Lista de compras automática (módulo 02): capacidade `lista-de-compras`, 7 RFs e protótipo aprovados na r22 (DEC-1220); auditoria dos 7 RFs passou; serviço e web implementados no PR 475 (DEC-1221); Android e iOS depois"
 ---
 # 2026-12-24: Lista de compras automática (módulo 02)
 

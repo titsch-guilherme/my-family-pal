@@ -6,6 +6,7 @@ data: 2026-12-08
 executado_por: Claude (Sonnet 5.5)
 pedido: "gere um documento de decisão aprovando todos os requisitos" da rodada 2026-12-08-r02; depois "aprovar tudo" e "registrar tudo"
 atualizado: 2026-12-08
+resumo: "Aprovação da r02 do módulo 01 e correção do hash (`rebasear`)"
 ---
 
 # Iteração 15 — Rodada r02 do módulo 01 aprovada e registrada

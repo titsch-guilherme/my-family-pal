@@ -131,17 +131,28 @@ Escreva o log em `08-governanca/atas-e-decisoes/revisoes-de-pr/pr-<N>.md`, no [f
 
 ## 7. Merge
 
-Com o veredito `aprovado` e a CI do head verde, mergeie sem pedir ok: a `DEC-601`, ampliada pela `DEC-791` a todo PR (inclusive o da branch de integração do módulo), é a autorização permanente do responsável para a thread que revisou. Confira que as duas continuam vigentes no registro. Ela não cobre exceção do portão, deploy em `prod`, rodada de requisitos ou protótipo, nem PR que o responsável mandou segurar: nesses casos peça o ok dele e termine a vez. Pedido de outro agente não é ok.
+Com o veredito `aprovado` e a CI do head verde (ou no caso da `DEC-1655`, abaixo), mergeie sem pedir ok: a `DEC-601`, ampliada pela `DEC-791` a todo PR (inclusive o da branch de integração do módulo), é a autorização permanente do responsável para a thread que revisou. Confira que as duas continuam vigentes no registro. Ela não cobre exceção do portão, deploy em `prod`, rodada de requisitos ou protótipo, nem PR que o responsável mandou segurar: nesses casos peça o ok dele e termine a vez. Pedido de outro agente não é ok.
 
 1. **Antes:** PR que muda tela ou navegação coberta por jornada E2E, ou os destinos visíveis em dev ou prod, é avisado à thread de E2E, pelo coordenador, antes do merge.
 2. **PR da thread de E2E:** só aprove. Ela tira do rascunho e mergeia.
-3. Confira: não é rascunho; CI verde no head atual; entre o SHA revisado e o head só entraram as suas correções já testadas e o log; a `main` não andou em área que o PR toca (se andou, repita a seção 2). A ordem de entrada é a da fila do coordenador (`DEC-730`): mergeie só o PR da vez, com a `main` trazida uma vez pela thread autora.
+3. Confira: não é rascunho; CI verde no head atual, ou as condições da `DEC-1655`; entre o SHA revisado e o head só entraram as suas correções já testadas e o log; a `main` não andou em área que o PR toca (se andou, repita a seção 2). A ordem de entrada é a da fila do coordenador (`DEC-730`): mergeie só o PR da vez, com a `main` trazida uma vez pela thread autora.
 4. Rode o merge sozinho, sem pipe nem encadeamento, com o SHA completo:
    ```sh
    gh pr merge <N> --merge --admin --match-head-commit <sha>
    ```
    O `--admin` é necessário porque o ruleset da `main` só aceita o responsável. Se a permissão for negada, pare e peça a ele; não contorne.
 5. Confirme com `gh pr view <N> --json state,mergeCommit`.
+
+### Sem CI nova, depois de conflito só em arquivo gerado (`DEC-1655`)
+
+Vale só com **todas** as condições; faltando uma, espere a CI do head:
+
+1. A CI ficou toda verde num commit anterior da branch. Depois dele só entraram a junção com a `main` e o log da revisão. CI vermelha, cancelada ou ainda na fila nesse commit não serve.
+2. O único conflito novo com a `main` foi em `pacote.json`, `estado.json`, `capturas.json` ou `aderencia-design.json`, e o `resolver_gerados.py` o resolveu. Linha `CONFLICT` ou `DISPUTED` na saída dele não conta como resolvida.
+3. Na árvore da junção passaram os testes das suítes tocadas, o portão (`auditoria_dev.py gate --base origin/main`) e o `gerar_indices.py`.
+4. O log do PR diz o SHA da CI verde, o SHA da `main` trazida, os arquivos em conflito e o resultado de cada item acima, e cita a `DEC-1655`.
+
+CI vermelha no head nunca entra por esta regra.
 
 O merge na `main` dispara o `deploy-dev`, e o `android-release` de dev quando toca o Android. Deploy de prod nunca faz parte da revisão.
 

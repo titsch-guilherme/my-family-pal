@@ -20,7 +20,7 @@ export class MemoryTaskReader implements TaskReader {
   }
 
   activeTasks(familyId: string): Promise<TaskSeries[]> {
-    return Promise.resolve(this.#all(familyId, 'TASK').filter((t) => !t.finished));
+    return Promise.resolve(this.#all(familyId, 'TASK').filter((t) => !t.finished && !t.deleted));
   }
 
   tasks(familyId: string, ids: ReadonlyArray<string>): Promise<TaskSeries[]> {

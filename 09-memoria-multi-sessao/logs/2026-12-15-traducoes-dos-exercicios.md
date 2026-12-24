@@ -1,5 +1,6 @@
 ---
 status: ativo
+resumo: "Revisão do pt-BR e da classificação dos 842 exercícios"
 ---
 # 2026-12-15: Revisão do pt-BR e da classificação dos exercícios gerados
 
