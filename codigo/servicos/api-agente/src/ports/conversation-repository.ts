@@ -13,6 +13,7 @@ export interface NewTurn {
   /** Present only when the request starts a conversation. */
   readonly title?: string;
   readonly clientMessageId: string;
+  /** With the ids of a failed attempt, they take its place. */
   readonly messages: readonly [request: Message, answer: Message];
   readonly now: string;
   /** A conversation last updated before this is out of the history and takes no more requests. */

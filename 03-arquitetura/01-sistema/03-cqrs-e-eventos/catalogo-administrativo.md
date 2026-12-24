@@ -81,7 +81,7 @@ Schemas: [`codigo/contratos/family/admin/`](../../../codigo/contratos/family/adm
 
 | ID | Papéis | Entrada principal | Eventos | Confirmação | Ferramenta MCP | Requisitos |
 |---|---|---|---|---|---|---|
-| `CMD-AdminRevealSensitiveData` | Admin da plataforma, Suporte | `familyId`, `memberId` | `EVT-SensitiveDataRevealed` | nenhuma | `reveal_sensitive_data` | RF-BKO-VISAO-005, RF-BKO-MCP-005 |
+| `CMD-AdminRevealSensitiveData` | Admin da plataforma, Suporte | `familyId`, `memberId` | `EVT-SensitiveDataRevealed` | duas etapas | `reveal_sensitive_data` | RF-BKO-VISAO-005, RF-BKO-MCP-005 |
 | `CMD-AdminBlockUser` | Admin da plataforma, Suporte | `userId` | `EVT-UserBlocked` | duas etapas | `block_user` | RF-BKO-ACAO-001, RF-BKO-API-006 |
 | `CMD-AdminUnblockUser` | Admin da plataforma, Suporte | `userId` | `EVT-UserUnblocked` | duas etapas | `unblock_user` | RF-BKO-ACAO-001, RF-BKO-ACAO-009, RF-BKO-API-006 |
 | `CMD-AdminBlockFamily` | Admin da plataforma, Suporte | `familyId` | `EVT-FamilyBlocked` | duas etapas | `block_family` | RF-BKO-ACAO-002, RF-BKO-API-006 |
@@ -138,6 +138,7 @@ Schemas: [`codigo/contratos/nutrition/admin/`](../../../codigo/contratos/nutriti
 | `CMD-AdminDeleteFood` (espelho de `CMD-DeleteFood`) | Admin da plataforma, Suporte | `familyId`, `foodId` | `EVT-FoodDeleted` | duas etapas | `admin_delete_food` | RF-BKO-API-005 |
 | `CMD-AdminSetMemberMacroTargets` (espelho de `CMD-SetMemberMacroTargets`) | Admin da plataforma, Suporte | `familyId`, `memberId`, `targets` | `EVT-MacroTargetsSet` | duas etapas; exige revelação | `admin_set_member_macro_targets` | RF-BKO-API-005 |
 | `CMD-AdminSetDietaryRestrictions` (espelho de `CMD-SetDietaryRestrictions`) | Admin da plataforma, Suporte | `familyId`, `memberId`, `diet`, `restrictions` | `EVT-DietaryRestrictionsSet` | duas etapas; exige revelação | `admin_set_dietary_restrictions` | RF-BKO-API-005 |
+| `CMD-AdminExportBaseFoods` | Admin da plataforma, Suporte, Curador, Leitura | `term`, `status`, `verified`, `origin`, `category` | — | nenhuma | `export_base_catalog` | RF-BKO-CATBASE-001 |
 | `CMD-AdminUpdateBaseFood` | Admin da plataforma, Curador | `baseFoodId`, `expectedVersion`, `changes`, `labelChecked` | `EVT-BaseFoodChanged` | duas etapas | `update_base_food` | RF-BKO-CATBASE-005, RF-BKO-CATBASE-004, RF-BKO-CATBASE-008 |
 | `CMD-AdminCreateCatalogBatchUpload` | Admin da plataforma, Curador | `fileName`, `contentType`, `sizeBytes` | — | nenhuma | `create_catalog_batch_upload` | RF-BKO-CATBASE-002 |
 | `CMD-AdminSubmitCatalogBatch` | Admin da plataforma, Curador | `uploadId`, `lines` | — | prévia do lote | `submit_catalog_batch` | RF-BKO-CATBASE-002, RF-BKO-CATBASE-004, RF-BKO-MCP-006 |
@@ -239,6 +240,7 @@ Schemas: [`codigo/contratos/backoffice/admin/`](../../../codigo/contratos/backof
 | `CMD-AdminDeactivateOperator` | Admin da plataforma | `operatorId` | — | duas etapas + passkey | `deactivate_operator` | RF-BKO-ACESSO-006, RF-BKO-ACESSO-004, RF-BKO-MCP-007 |
 | `CMD-AdminResetOperatorFactors` | Admin da plataforma | `operatorId` | — | duas etapas + passkey | `reset_operator_factors` | RF-BKO-ACESSO-008, RF-BKO-ACESSO-004 |
 | `CMD-AdminSignOutEverywhere` | Admin da plataforma, Suporte, Curador, Leitura | — | — | duas etapas | `sign_out_everywhere` | RF-BKO-ACESSO-005 |
+| `CMD-AdminApproveActionRequest` | Admin da plataforma, Suporte, Curador, Leitura | `requestId` | — | nenhuma + passkey | — (só o painel) | RF-BKO-MCP-004, RF-BKO-ACESSO-004 |
 | `CMD-AdminRevokeConnectedClient` | Admin da plataforma, Suporte, Curador, Leitura | `connectionId` | — | duas etapas | `revoke_connected_client` | RF-BKO-MCP-007 |
 | `CMD-AdminExportAuditLog` | Admin da plataforma | `filter` | — | duas etapas | `export_audit_log` | RF-BKO-AUDIT-002, RF-BKO-MCP-006 |
 
@@ -248,6 +250,7 @@ Schemas: [`codigo/contratos/backoffice/admin/`](../../../codigo/contratos/backof
 |---|---|---|---|---|---|---|
 | `QRY-AdminGetMyOperator` | Admin da plataforma, Suporte, Curador, Leitura | — | não | não | `get_my_operator` | RF-BKO-ACESSO-003, RF-BKO-ACESSO-007, RF-BKO-MCP-003 |
 | `QRY-AdminListOperators` | Admin da plataforma | `status`, `cursor` | não | não | `list_operators` | RF-BKO-ACESSO-006 |
+| `QRY-AdminGetActionRequest` | Admin da plataforma, Suporte, Curador, Leitura | `requestId` | não | não | — (só o painel) | RF-BKO-MCP-004, RF-BKO-ACESSO-004 |
 | `QRY-AdminListConnectedClients` | Admin da plataforma, Suporte, Curador, Leitura | `operatorId`, `cursor` | não | não | `list_connected_clients` | RF-BKO-MCP-007 |
 | `QRY-AdminSearchAuditLog` | Admin da plataforma, Suporte, Curador, Leitura | `operatorId`, `targetId`, `operation`, `channel`, `onlyActions`, `from`, `to`, `cursor` | não | não | `search_audit_log` | RF-BKO-AUDIT-002, RF-BKO-AUDIT-001 |
 

@@ -2,6 +2,7 @@ import type { CloudEvent } from '@mfp/contracts';
 import { DirectoryConflictError, REMOVED_FOR_GOOD, type MirroredKind, type ReadModel, type WriteModelSource } from '../ports/read-model.ts';
 import { SERVICE_SLUG } from '../service-info.ts';
 import { applyFamilyEvent } from './directory-projection.ts';
+import { revealOf } from '../domain/reveal.ts';
 import { applyHealthEvent, emptyHealth } from '../domain/member-health.ts';
 
 export type ProjectionOutcome = 'applied' | 'skipped' | 'ignored';
@@ -88,6 +89,7 @@ const removed = (name: string, data: Data): readonly [MirroredKind, string] | un
  *   if newer and a record gone from the write table leaves a tombstone with its last version. The one a removal event
  *   names leaves it even when no copy ever got here, or who waits for the removal would wait in vain (ADR-0078);
  * - identity events (`mfp.family.*`): the family directory used to authorize (DEC-070 item 5);
+ * - of the same events, the reveals of the operators, so the management queries know what to show (RN-BKO-VISAO-005);
  * - health events (`mfp.health.*`): the minimal copy of a member's profile, body weights and weight goals that the
  *   suggested target reads (DEC-744). A member who leaves takes their copy along.
  * Unknown types are acknowledged without error (no DLQ for irrelevant events).
@@ -140,6 +142,12 @@ export const createProjector = (source: WriteModelSource, views: ReadModel) => {
 
   const projectFamily = async (event: CloudEvent): Promise<ProjectionOutcome> => {
     const name = nameOf(event.type);
+    if (name === 'SensitiveDataRevealed') {
+      const reveal = revealOf(event.familyid, (event.data ?? {}) as Data);
+      if (!reveal) return 'ignored';
+      await views.putReveal(reveal);
+      return 'applied';
+    }
     if (name === 'FamilyDeleted') {
       const stored = await views.getDirectory(event.familyid);
       for (const m of stored?.directory.members ?? []) await views.deleteHealth(event.familyid, m.memberId);

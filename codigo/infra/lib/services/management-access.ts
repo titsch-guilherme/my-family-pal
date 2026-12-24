@@ -39,13 +39,13 @@ export const managementVariables = (scope: Stack, { userPool, webClient, mcpClie
   BACKOFFICE_AUDIT_TABLE: auditTable.tableName,
 });
 
-/** `side`: only the commands take two steps, so only they write and spend confirmations. */
+/** `side`: only the commands take two steps, so only they write, read and spend confirmations. */
 export const grantManagement = (fn: lambda.Function, side: 'command' | 'query', { key, userPool, controlTable, auditTable }: ManagementResources): void => {
   fn.addToRolePolicy(new iam.PolicyStatement({ actions: ['cognito-idp:AdminGetUser', 'cognito-idp:AdminListGroupsForUser'], resources: [userPool.userPoolArn] }));
   // The trail is append-only: no function may read, change or delete a record.
   // Only on the table: `grant` would add its indexes, which nobody writes.
   fn.addToRolePolicy(new iam.PolicyStatement({ actions: ['dynamodb:PutItem'], resources: [auditTable.tableArn] }));
-  if (side === 'command') controlTable.grant(fn, 'dynamodb:PutItem', 'dynamodb:DeleteItem');
+  if (side === 'command') controlTable.grant(fn, 'dynamodb:GetItem', 'dynamodb:PutItem', 'dynamodb:DeleteItem');
   key.grantEncryptDecrypt(fn);
 };
 
@@ -71,6 +71,20 @@ export const managementRoutes = ({ api, authorizer }: ManagementAccess, slug: st
     const integration = new HttpLambdaIntegration(`AdminQuery${suffix}`, query);
     for (const name of queries) route('queries', name, apigw.HttpMethod.GET, integration);
   }
+};
+
+/** The management queries of a service that only read its projections: `dist/admin-query` of its query side, with the routes. */
+export const managementQuery = (
+  scope: Stack,
+  fn: ServiceFunctionFactory,
+  management: ManagementAccess,
+  { service, slug, readTable, pseudonym }: { readonly service: string; readonly slug: string; readonly readTable: dynamodb.ITableV2; readonly pseudonym: PseudonymSecretAccess },
+): void => {
+  const query = fn('AdminQuery', serviceDist(service, 'query-side', 'admin-query'), 'index.handler', { TABLE_NAME: readTable.tableName, ...pseudonym.variables, ...managementVariables(scope, management) });
+  readTable.grantReadData(query);
+  pseudonym.grantRead(query);
+  grantManagement(query, 'query', management);
+  managementRoutes(management, slug, { query });
 };
 
 export interface ManagedService {
