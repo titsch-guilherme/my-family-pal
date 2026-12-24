@@ -278,6 +278,20 @@
           "hash": "db936a4ecb43c0e9",
           "hash_anterior": "5945e523a1126c7f",
           "feedback": "correção mecânica (DEC-054: correção mecânica; o módulo 09 foi aprovado na r01 (DEC-1373)); DIV-1371"
+        },
+        {
+          "rodada": "2026-12-23-r13",
+          "data": "2026-12-24",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: correção mecânica; os dados do módulo 08 vêm das telas aprovadas (DEC-1250, DEC-1251)",
+          "divergencias": [
+            "DIV-1244"
+          ],
+          "hash": "bad4f1ba5554c5ab",
+          "hash_anterior": "db936a4ecb43c0e9",
+          "feedback": "correção mecânica (DEC-054: correção mecânica; os dados do módulo 08 vêm das telas aprovadas (DEC-1250, DEC-1251)); DIV-1244"
         }
       ],
       "decisao": "aprovado",
@@ -285,7 +299,7 @@
       "data": "2026-12-23",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "db936a4ecb43c0e9"
+      "hash": "bad4f1ba5554c5ab"
     },
     "PQ:IA-P-07": {
       "tipo": "PQ",
@@ -1327,14 +1341,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "380803c2b638bcc1"
+        },
+        {
+          "rodada": "2026-12-24-r14",
+          "data": "2026-12-24",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "b4d627ddc0f8a8da"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-13-r02",
-      "data": "2026-12-13",
+      "rodada": "2026-12-24-r14",
+      "data": "2026-12-24",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "380803c2b638bcc1"
+      "hash": "b4d627ddc0f8a8da"
     },
     "RF:RF-IA-FERRAMENTAS-005": {
       "tipo": "RF",
@@ -1414,14 +1436,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "a6ad6db6a0e18212"
+        },
+        {
+          "rodada": "2026-12-24-r14",
+          "data": "2026-12-24",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "532ab08e30e3ca2e"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-22-r08",
-      "data": "2026-12-22",
+      "rodada": "2026-12-24-r14",
+      "data": "2026-12-24",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "a6ad6db6a0e18212"
+      "hash": "532ab08e30e3ca2e"
     },
     "RF:RF-IA-LIMITES-001": {
       "tipo": "RF",
@@ -4803,6 +4833,20 @@
       "propagado": {
         "em": "2026-12-24T00:01:15",
         "confirmado_por": "Guilherme, chat do projeto (\"R13 Aprovado\"), 2026-12-23 23:59 UTC"
+      }
+    },
+    {
+      "rodada": "2026-12-24-r14",
+      "gerada_em": "2026-12-24T11:33:32",
+      "itens": 224,
+      "registrada_em": "2026-12-24T11:35:38",
+      "revisor": "Guilherme",
+      "aprovados": 2,
+      "rejeitados": 0,
+      "pendentes": 0,
+      "propagado": {
+        "em": "2026-12-24T11:35:38",
+        "confirmado_por": "Guilherme, thread Implementar o módulo do assistente (cartão), 2026-12-24 11:35 UTC"
       }
     }
   ],
