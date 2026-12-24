@@ -1,4 +1,4 @@
-// RF-ALI-RECEITA-003, -004, -006, -008: create or edit a recipe (prototype Receitas, states "criar", "editar" and
+// RF-ALI-RECEITA-003, -004, -006, -008, -012: create or edit a recipe (prototype Receitas, states "criar", "editar" and
 // "ingrediente"). Values per serving are computed from the ingredients as they are added (no field to type them,
 // RF-006 C02). The recipe being written survives a trip to register a missing food, and the food registered comes
 // back as the ingredient to measure (RF-003 C05, DIV-197).
@@ -320,6 +320,9 @@ function QuantityForm(props: { readonly food: FoodDetail; readonly editing: Reci
   // Grams and millilitres are typed in oz and fl oz in US, and kept in g and mL (RN-ALI-ALIMENTO-011).
   const initialText = editing ? num(typedQuantity(editing.quantity, editing.measureId), 2) : '';
   const [quantity, setQuantity] = useState(initialText);
+  const [flexible, setFlexible] = useState(editing?.flexible === true);
+  // An ingredient without calories does not help with any target (RN-ALI-RECEITA-014).
+  const canFlex = food.per100.kcal > 0;
   const [tried, setTried] = useState(false);
   const measure = measures.find((m) => m.measureId === measureId)!;
   const typed = parseQuantity(quantity);
@@ -339,6 +342,7 @@ function QuantityForm(props: { readonly food: FoodDetail; readonly editing: Reci
       baseAmount: computed.baseAmount,
       baseUnit: unit,
       allergens: food.allergens ?? [],
+      flexible: canFlex && flexible,
     });
   };
 
@@ -375,6 +379,7 @@ function QuantityForm(props: { readonly food: FoodDetail; readonly editing: Reci
           {t.recipes.ingredientValues(foodAmount(computed.baseAmount, unit), kcal(computed.values.kcal), num(computed.values.carbsG, 0), num(computed.values.proteinG, 0), num(computed.values.fatG, 0))}
         </p>
       ) : null}
+      {canFlex ? <Checkbox label={t.recipes.flexibleQuantity} description={t.recipes.flexibleQuantityHint} checked={flexible} onChange={(e) => setFlexible(e.target.checked)} /> : null}
     </Screen>
   );
 }
