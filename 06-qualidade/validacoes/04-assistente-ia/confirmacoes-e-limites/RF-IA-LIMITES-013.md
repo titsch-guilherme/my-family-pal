@@ -5,7 +5,7 @@ deriva_de: [01-requisitos-funcionais/04-assistente-ia/capacidades/confirmacoes-e
 afeta: [api-agente, app-android, app-ios, web-app]
 rf: RF-IA-LIMITES-013
 status_teste: em andamento   # não iniciado | em andamento | automatizado | verificado em dev | verificado em prod | regrediu
-atualizado: 2026-12-23
+atualizado: 2026-12-24
 ---
 
 # Validação — RF-IA-LIMITES-013 Tela "Ações do assistente"
@@ -61,21 +61,35 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | Critério | Componente | Nível | Teste | Onde roda | Execução | Resultado |
 |---|---|---|---|---|---|---|
 | C01 Minhas ações | agente | — | N/A — sem caso na tabela do RF; a regra da consulta está coberta em `rf-ia-acoes.test.ts` | — | — | — |
-| C01 Minhas ações | and, ios, web |  |  |  |  |  |
+| C01 Minhas ações | and, ios |  |  |  |  |  |
+| C01 Minhas ações | web | mockado (Testing Library + jsdom) | `codigo/apps/web-app/modules/assistant/tests/conversas-e-confirmacao.test.tsx` | Local (Vitest) | E2 | passou |
+| C01 Minhas ações | web | screenshot (Chromium) | `06-qualidade/auditorias-de-desenvolvimento/04-assistente-ia/roteiro-de-captura.json` | Local (Chromium) | E2 | passou |
 | C02 Resultado de cada ação | agente | unitário | `codigo/servicos/api-agente/tests/agent/rf-ia-acoes.test.ts` | Local (Vitest) | E1 | passou |
-| C02 Resultado de cada ação | and, ios, web |  |  |  |  |  |
+| C02 Resultado de cada ação | and, ios |  |  |  |  |  |
+| C02 Resultado de cada ação | web | mockado (Testing Library + jsdom) | `codigo/apps/web-app/modules/assistant/tests/conversas-e-confirmacao.test.tsx` | Local (Vitest) | E2 | passou |
+| C02 Resultado de cada ação | web | screenshot (Chromium) | `06-qualidade/auditorias-de-desenvolvimento/04-assistente-ia/roteiro-de-captura.json` | Local (Chromium) | E2 | passou |
 | C03 Ações sobre os dependentes | agente | — | N/A — sem caso na tabela do RF; a regra da consulta está coberta em `rf-ia-acoes.test.ts` | — | — | — |
-| C03 Ações sobre os dependentes | and, ios, web |  |  |  |  |  |
+| C03 Ações sobre os dependentes | and, ios |  |  |  |  |  |
+| C03 Ações sobre os dependentes | web | mockado (Testing Library + jsdom) | `codigo/apps/web-app/modules/assistant/tests/conversas-e-confirmacao.test.tsx` | Local (Vitest) | E2 | passou |
+| C03 Ações sobre os dependentes | web | screenshot (Chromium) | `06-qualidade/auditorias-de-desenvolvimento/04-assistente-ia/roteiro-de-captura.json` | Local (Chromium) | E2 | passou |
 | C04 Outro adulto não vê | agente | — | N/A — comportamento do modelo, observado em uso por telemetria (ADR-0053) | — | — | — |
-| C04 Outro adulto não vê | and, ios, web | — | N/A — comportamento do modelo, observado em uso por telemetria (ADR-0053) | — | — | — |
+| C04 Outro adulto não vê | and, ios | — | N/A — comportamento do modelo, observado em uso por telemetria (ADR-0053) | — | — | — |
+| C04 Outro adulto não vê | web | — | N/A — comportamento do modelo, observado em uso por telemetria (ADR-0053) | — | — | — |
 | C05 Sem valores de saúde | agente | unitário | `codigo/servicos/api-agente/tests/agent/rf-ia-acoes.test.ts` | Local (Vitest) | E1 | passou |
-| C05 Sem valores de saúde | and, ios, web |  |  |  |  |  |
+| C05 Sem valores de saúde | and, ios |  |  |  |  |  |
+| C05 Sem valores de saúde | web | mockado (Testing Library + jsdom) | `codigo/apps/web-app/modules/assistant/tests/conversas-e-confirmacao.test.tsx` | Local (Vitest) | E2 | passou |
+| C05 Sem valores de saúde | web | screenshot (Chromium) | `06-qualidade/auditorias-de-desenvolvimento/04-assistente-ia/roteiro-de-captura.json` | Local (Chromium) | E2 | passou |
 | C06 Nenhuma ação | agente | — | N/A — sem caso na tabela do RF; a regra da consulta está coberta em `rf-ia-acoes.test.ts` | — | — | — |
-| C06 Nenhuma ação | and, ios, web |  |  |  |  |  |
+| C06 Nenhuma ação | and, ios |  |  |  |  |  |
+| C06 Nenhuma ação | web | mockado (Testing Library + jsdom) | `codigo/apps/web-app/modules/assistant/tests/conversas-e-confirmacao.test.tsx` | Local (Vitest) | E2 | passou |
+| C06 Nenhuma ação | web | screenshot (Chromium) | `06-qualidade/auditorias-de-desenvolvimento/04-assistente-ia/roteiro-de-captura.json` | Local (Chromium) | E2 | passou |
 | C07 Período | agente | — | N/A — sem caso na tabela do RF; a regra da consulta está coberta em `rf-ia-acoes.test.ts` | — | — | — |
-| C07 Período | and, ios, web |  |  |  |  |  |
+| C07 Período | and, ios |  |  |  |  |  |
+| C07 Período | web | mockado (Testing Library + jsdom) | `codigo/apps/web-app/modules/assistant/tests/conversas-e-confirmacao.test.tsx` | Local (Vitest) | E2 | passou |
+| C07 Período | web | screenshot (Chromium) | `06-qualidade/auditorias-de-desenvolvimento/04-assistente-ia/roteiro-de-captura.json` | Local (Chromium) | E2 | passou |
 | C08 Pergunta por conversa | agente | — | N/A — comportamento do modelo, observado em uso por telemetria (ADR-0053) | — | — | — |
-| C08 Pergunta por conversa | and, ios, web | — | N/A — comportamento do modelo, observado em uso por telemetria (ADR-0053) | — | — | — |
+| C08 Pergunta por conversa | and, ios | — | N/A — comportamento do modelo, observado em uso por telemetria (ADR-0053) | — | — | — |
+| C08 Pergunta por conversa | web | — | N/A — comportamento do modelo, observado em uso por telemetria (ADR-0053) | — | — | — |
 
 ## 2. Execuções
 
@@ -84,6 +98,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | Execução | Data | SHA | Onde | Resultado | Registro e evidência |
 |---|---|---|---|---|---|
 | E1 | 2026-12-23 | `71a74ad4` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#456; anexos em `06-qualidade/auditorias-de-desenvolvimento/04-assistente-ia/_local/` |
+| E2 | 2026-12-24 | `88ec04b5` | Local Linux (nuvem): Vitest (web-app: assistant 65) e capturas no Chromium | passou | branch `claude/assistente-telas`; PR titsch-guilherme/my-family-pal#478; anexos em `06-qualidade/auditorias-de-desenvolvimento/04-assistente-ia/_local/` |
 
 ## 3. RNF verificados junto
 

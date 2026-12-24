@@ -3,7 +3,7 @@ id: ARQ-INFRA-CONTAS
 status: aprovado
 deriva_de: [02-requisitos-nao-funcionais/01-sistema/seguranca, 02-requisitos-nao-funcionais/01-sistema/privacidade-e-conformidade, 02-requisitos-nao-funcionais/01-sistema/custos, 98-prompt/2026-12-07-001-initial-review.md (item 4.1.1)]
 afeta: [api-agente, servicos-cqrs, landing-page, web-app, web-admin-app, 07-devops, codigo/infra]
-atualizado: 2026-12-07
+atualizado: 2026-12-24
 aprovado_em: 2026-12-07   # revisão do responsável (iteração 07)
 ---
 
@@ -58,7 +58,7 @@ SCPs limitam o que **as identidades das contas** podem fazer; RCPs limitam **que
 |---|---|---|---|
 | `deny-leave-organization` | SCP | Root (todas as OUs) | Nega `organizations:LeaveOrganization` |
 | `protect-audit-trail` | SCP | Root | Nega `cloudtrail:StopLogging`, `DeleteTrail`, `UpdateTrail`, `PutEventSelectors`; nega desligar GuardDuty, Security Hub, Config e Access Analyzer, exceto para a role de baseline da organização |
-| `region-allowlist` | SCP | Root | Nega ações fora de `us-east-1` (região primária e do edge, ADR-0002), com `NotAction` para serviços globais (IAM, Organizations, CloudFront, Route 53, WAF global, STS, Support, Budgets, Cost Explorer). Abrir outra região (ex.: célula futura para o Brasil) exige ADR |
+| `region-allowlist` | SCP | Root | Nega ações fora de `us-east-1` (região primária e do edge, ADR-0002), com `NotAction` para serviços globais (IAM, Organizations, CloudFront, Route 53, WAF global, STS, Support, Budgets, Cost Explorer). Exceção (DEC-1004): uma chamada a modelo do Bedrock feita em `us-east-1` por um perfil `us.` pode ser atendida em `us-east-2` e `us-west-2`, com o filtro de conteúdo dela (`bedrock:ApplyGuardrail`); nada mais funciona nessas regiões, e o modelo é negado em qualquer outra. Abrir outra região (ex.: célula futura para o Brasil) exige ADR |
 | `deny-iam-users-and-keys` | SCP | Workloads | Nega `iam:CreateUser`, `iam:CreateAccessKey`, `iam:CreateLoginProfile` (acesso humano só por Identity Center; CI só por OIDC) |
 | `deny-root-user` | SCP + gestão centralizada de root | Workloads, Infrastructure, Security | Remove credenciais de root das contas-membro (gestão centralizada de acesso root do IAM) e nega ações do root |
 | `protect-baseline-roles` | SCP | Root | Nega alterar/apagar as roles de baseline (`mfp-org-*`, `mfp-ci-*`) e o provedor OIDC, exceto pela role de baseline |

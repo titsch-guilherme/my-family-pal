@@ -8,7 +8,8 @@
     },
     "GetFood": {
       "kinds": [
-        "food"
+        "food",
+        "foodmeals"
       ],
       "item": {
         "kind": "food",
@@ -74,7 +75,8 @@
     },
     "GetWeeklyMenu": {
       "kinds": [
-        "menu"
+        "menu",
+        "menuwarnings"
       ]
     },
     "GetMenuSetupGuide": {

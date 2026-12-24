@@ -17,6 +17,7 @@ describe('RF-ALI-CARDAPIO-001 Ver o cardápio da semana', () => {
       meal: 'lunch',
       recipeId: 'R-CURRY',
       recipeName: 'Frango ao curry com arroz integral',
+      itemKind: 'recipe',
       servings: [
         { memberId: MEMBERS.guilherme, servings: 1.5, manual: true },
         { memberId: MEMBERS.marina, servings: 1, manual: false },

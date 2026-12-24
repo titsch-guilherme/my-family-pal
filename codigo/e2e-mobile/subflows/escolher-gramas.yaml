@@ -1,0 +1,16 @@
+appId: ${APP_ID}
+name: "escolher gramas no campo Medida"
+---
+# O campo Medida abre com a medida padrão do alimento; só mexe nele quando ela não é gramas.
+- runFlow:
+    when:
+      notVisible: "Medida: gramas.*"
+    commands:
+      - tapOn: "Medida.*"
+      - extendedWaitUntil:
+          visible: "gramas.*"
+          timeout: 10000
+      - tapOn: "gramas.*"
+      - extendedWaitUntil:
+          visible: "Medida: gramas.*"
+          timeout: 10000

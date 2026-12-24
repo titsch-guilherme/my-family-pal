@@ -50,8 +50,7 @@
           "enum": [
             "invited",
             "active",
-            "deactivated",
-            "locked"
+            "deactivated"
           ]
         },
         "cursor": {
@@ -109,8 +108,7 @@
                 "enum": [
                   "invited",
                   "active",
-                  "deactivated",
-                  "locked"
+                  "deactivated"
                 ]
               },
               "factors": {

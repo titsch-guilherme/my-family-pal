@@ -1,4 +1,13 @@
 {
+  "90-90-hamstring": {
+    "motivo": "os passos contam repetições (10 a 20)",
+    "de": {
+      "logType": "duration"
+    },
+    "para": {
+      "logType": "reps"
+    }
+  },
   "ab-roller": {
     "motivo": "peso do corpo, sem carga em kg",
     "de": {
@@ -33,6 +42,15 @@
     },
     "para": {
       "equipment": "dumbbell_pair"
+    }
+  },
+  "ankle-circles": {
+    "motivo": "os passos contam repetições (cada círculo é uma)",
+    "de": {
+      "logType": "duration"
+    },
+    "para": {
+      "logType": "reps"
     }
   },
   "aqua-jogging": {
@@ -451,6 +469,15 @@
       "equipment": "other"
     }
   },
+  "carioca-quick-step": {
+    "motivo": "deslocamento contínuo, sem repetição para contar",
+    "de": {
+      "logType": "reps"
+    },
+    "para": {
+      "logType": "duration"
+    }
+  },
   "clean-and-jerk": {
     "motivo": "movimento de corpo inteiro",
     "de": {
@@ -746,6 +773,15 @@
       "logType": "reps"
     }
   },
+  "elbow-circles": {
+    "motivo": "círculos contados, igual aos outros do catálogo",
+    "de": {
+      "logType": "duration"
+    },
+    "para": {
+      "logType": "reps"
+    }
+  },
   "exercise-ball-crunch": {
     "motivo": "peso do corpo, sem carga em kg",
     "de": {
@@ -771,6 +807,15 @@
     },
     "para": {
       "equipment": "dumbbell_single"
+    }
+  },
+  "fast-skipping": {
+    "motivo": "deslocamento contínuo, sem repetição para contar",
+    "de": {
+      "logType": "reps"
+    },
+    "para": {
+      "logType": "duration"
     }
   },
   "floor-press": {
@@ -1107,6 +1152,15 @@
       "logType": "reps"
     }
   },
+  "knee-circles": {
+    "motivo": "os passos contam repetições",
+    "de": {
+      "logType": "duration"
+    },
+    "para": {
+      "logType": "reps"
+    }
+  },
   "knee-hip-raise-on-parallel-bars": {
     "motivo": "peso do corpo, sem carga em kg",
     "de": {
@@ -1139,6 +1193,15 @@
         "hamstrings",
         "calves"
       ]
+    }
+  },
+  "kneeling-arm-drill": {
+    "motivo": "movimento contínuo no ritmo da corrida, sem repetição para contar",
+    "de": {
+      "logType": "reps"
+    },
+    "para": {
+      "logType": "duration"
     }
   },
   "leverage-shrug": {
@@ -1233,7 +1296,7 @@
     }
   },
   "mountain-climbers": {
-    "motivo": "o abdômen é principal",
+    "motivo": "o abdômen é principal; feito por tempo (20 a 30 s nos passos)",
     "de": {
       "primaryMuscles": [
         "quadriceps"
@@ -1242,7 +1305,8 @@
         "chest",
         "hamstrings",
         "shoulders"
-      ]
+      ],
+      "logType": "reps"
     },
     "para": {
       "primaryMuscles": [
@@ -1253,7 +1317,17 @@
         "shoulders",
         "chest",
         "hamstrings"
-      ]
+      ],
+      "logType": "duration"
+    }
+  },
+  "moving-claw-series": {
+    "motivo": "educativo feito correndo, sem repetição para contar",
+    "de": {
+      "logType": "reps"
+    },
+    "para": {
+      "logType": "duration"
     }
   },
   "muscle-up": {
@@ -1658,6 +1732,15 @@
       "equipment": "dumbbell_pair"
     }
   },
+  "shoulder-circles": {
+    "motivo": "círculos contados, igual aos outros do catálogo",
+    "de": {
+      "logType": "duration"
+    },
+    "para": {
+      "logType": "reps"
+    }
+  },
   "shoulder-raise": {
     "motivo": "feito em repetições, não por tempo",
     "de": {
@@ -1915,6 +1998,15 @@
       ]
     }
   },
+  "standing-hip-circles": {
+    "motivo": "círculos contados, igual aos outros do catálogo",
+    "de": {
+      "logType": "duration"
+    },
+    "para": {
+      "logType": "reps"
+    }
+  },
   "standing-olympic-plate-hand-squeeze": {
     "motivo": "repetições com carga",
     "de": {
@@ -2028,6 +2120,15 @@
         "lower_back",
         "forearms"
       ]
+    }
+  },
+  "superman": {
+    "motivo": "os passos contam repetições, com 2 s de contração em cada",
+    "de": {
+      "logType": "duration"
+    },
+    "para": {
+      "logType": "reps"
     }
   },
   "suspended-fallout": {
@@ -2232,6 +2333,15 @@
   },
   "windmills": {
     "motivo": "feito em repetições, não por tempo",
+    "de": {
+      "logType": "duration"
+    },
+    "para": {
+      "logType": "reps"
+    }
+  },
+  "wrist-circles": {
+    "motivo": "os passos contam repetições",
     "de": {
       "logType": "duration"
     },

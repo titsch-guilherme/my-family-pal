@@ -26,7 +26,7 @@ Abra `http://localhost:8000/telas/3-aprovado/saude-e-exercicios/TreinosPlano/Tre
 | # | Tela | O que mostra | Estados | Requisitos |
 |---|---|---|---|---|
 | 1 | [TreinosPlano](3-aprovado/saude-e-exercicios/TreinosPlano/README.md) | Plano com dias (visão geral e detalhe do dia), seletor de membro, ações do exercício, séries e descanso, trocar, copiar para a família | 11 | RF-SAU-TREINO-001, -002, -005, -006, -008, -010 a -016 |
-| 2 | [ExecucaoTreino](3-aprovado/saude-e-exercicios/ExecucaoTreino/README.md) | Execução guiada: barra por exercício, séries com valores sugeridos, descanso com ±15 s, superset, peso corporal, ações na hora, histórico, treino do dependente, retomada | 10 | RF-SAU-EXECUCAO-001 a -006, -009, -010 |
+| 2 | [ExecucaoTreino](3-aprovado/saude-e-exercicios/ExecucaoTreino/README.md) | Execução guiada: barra por exercício, séries com valores sugeridos, descanso com ±15 s, superset, peso corporal, série por tempo (contagem regressiva e cronômetro), ações na hora, histórico, treino do dependente, retomada | 32 | RF-SAU-EXECUCAO-001 a -007, -009 a -013, -016 |
 | 3 | [ResumoTreino](3-aprovado/saude-e-exercicios/ResumoTreino/README.md) | Treino concluído: duração, volume, séries, recordes, mapa muscular, séries por exercício, salvar ou descartar | 6 | RF-SAU-EXECUCAO-007 a -009; RF-SAU-EXERCICIO-006 |
 | 4 | [BibliotecaExercicios](3-aprovado/saude-e-exercicios/BibliotecaExercicios/README.md) | Busca e filtros, escolher vários, trocar, criar exercício da família, detalhe com músculos, histórico com 1RM estimado e recordes | 7 | RF-SAU-EXERCICIO-001 a -006; RF-SAU-TREINO-003, -014 |
 | 5 | [Objetivos](3-aprovado/saude-e-exercicios/Objetivos/README.md) | Lista de objetivos do membro com barra de andamento, criar em três passos (tipo, medida do catálogo ou desempenho livre, valores e prazo), alvo atingido com "concluir", editar, concluídos, arquivados, excluir, objetivos do dependente | 15 | RF-SAU-OBJETIVO-001, -002, -004 a -007 |
@@ -55,6 +55,7 @@ Componentes de treinos (aprovados): [StepProgress](../design-system/componentes/
 | RF-SAU-TREINO-016 Copiar para outro membro | TreinosPlano `copiar`, `copiado` |
 | RF-SAU-TREINO-008 Treinos do dependente | TreinosPlano `dependente` |
 | RF-SAU-EXERCICIO-001 a -004 | BibliotecaExercicios `lista`, `filtro`, `vazio`, `criar`, `detalhe` |
+| RF-SAU-EXERCICIO-003 C05 Exercício por tempo | BibliotecaExercicios `criarTempo` |
 | RF-SAU-EXERCICIO-005 Histórico | BibliotecaExercicios `historico`; ExecucaoTreino `historico` |
 | RF-SAU-EXERCICIO-006 Recordes | ExecucaoTreino `descanso`; ResumoTreino `resumo`; BibliotecaExercicios `historico` |
 | RF-SAU-EXECUCAO-001 Iniciar | TreinosPlano (ActionDock); ExecucaoTreino `serie` |
@@ -65,6 +66,7 @@ Componentes de treinos (aprovados): [StepProgress](../design-system/componentes/
 | RF-SAU-EXECUCAO-007, -008 Resumo, salvar, descartar | ResumoTreino `resumo`, `incompleto`, `descartar`, `salvo`, `semRecorde` |
 | RF-SAU-EXECUCAO-009 Retomar | ExecucaoTreino `retomar`; TreinosPlano `emAndamento`; ResumoTreino `semRede` |
 | RF-SAU-EXECUCAO-010 Dependente | ExecucaoTreino `dependente` |
+| RF-SAU-EXECUCAO-016 Série por tempo (r35) | ExecucaoTreino `contagem`, `contagemPreparo`, `contagemCorrendo`, `contagemPausada`, `contagemFim`, `contagemLado`, `cronometro`, `cronometroCorrendo`, `cronometroAlvo`, `tempoSegundoPlano`; componente [SetTimer](../design-system/componentes/3-aprovado/SetTimer/README.md) |
 | RF-SAU-OBJETIVO-001 Listar e ver | Objetivos `lista`, `vazio` |
 | RF-SAU-OBJETIVO-002 Criar | Objetivos `criarTipo`, `criarMedida`, `criarValores`, `criado` |
 | RF-SAU-OBJETIVO-003 Andamento | Progresso `objetivo`, `foco`, `tabela` |

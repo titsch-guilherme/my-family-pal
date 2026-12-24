@@ -89,6 +89,7 @@ const messageFrom = (base: Message, { outcome, parts }: TurnResult, cards: reado
   ...base,
   state: outcome.state,
   parts: outcome.state === 'failed' ? [...parts, ...cards, outcome.notice] : [...parts, ...cards],
+  ...(outcome.state === 'failed' && outcome.filtered ? { filtered: true } : {}),
 });
 
 /** CMD-SendMessage (RF-IA-CONVERSA-002, -011, -012; RF-IA-LIMITES-015). */
@@ -149,7 +150,7 @@ export const sendMessageHandler = (deps: SendMessageDeps) => {
       const startedAt = clock.now();
       emit({ type: 'message.started', conversationId, messageId });
       const watcher = watchStop(userId, conversationId, messageId, log);
-      let result: TurnResult;
+      let result: TurnResult | undefined;
       try {
         // The person's message and the answer being written are already there.
         const found = await conversations.find(userId, conversationId, HISTORY_FOR_MODEL + 1);
@@ -177,6 +178,8 @@ export const sendMessageHandler = (deps: SendMessageDeps) => {
         for (const [index, part] of cards.entries()) emit({ type: 'part.added', messageId, partIndex: result.parts.length + index, part });
       } catch (error) {
         log.error(error);
+        // By words, and never lost with the answer (RN-IA-LIMITES-017).
+        if (citesEmergency(text)) emit({ type: 'part.added', messageId, partIndex: result?.parts.length ?? 0, part: EMERGENCY_NOTICE });
         emit({ type: 'message.failed', messageId, notice: NOTICES.failed });
         return;
       } finally {

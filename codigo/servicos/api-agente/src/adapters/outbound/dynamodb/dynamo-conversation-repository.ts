@@ -56,7 +56,7 @@ const summaryOf = ({ conversationId, title, updatedAt, preview }: ConversationSu
   ...(preview ? { preview } : {}),
 });
 
-const messageOf = ({ messageId, role, createdAt, state, inputMode, rating, parts, executingUntil }: Message): Message => ({
+const messageOf = ({ messageId, role, createdAt, state, inputMode, rating, parts, executingUntil, filtered }: Message): Message => ({
   messageId,
   role,
   createdAt,
@@ -65,6 +65,7 @@ const messageOf = ({ messageId, role, createdAt, state, inputMode, rating, parts
   ...(rating ? { rating } : {}),
   parts,
   ...(executingUntil ? { executingUntil } : {}),
+  ...(filtered ? { filtered } : {}),
 });
 
 interface Cancelled {
@@ -174,6 +175,13 @@ export class DynamoConversationRepository implements ConversationRepository {
 
   async deleteAll(userId: string): Promise<void> {
     for (const { SK } of await this.#keys(userKey(userId), 'CONV#')) await this.delete(userId, SK.slice('CONV#'.length));
+  }
+
+  /** The records of `DynamoActionLog` stay: they are the audit, with a retention of their own (RN-IA-LIMITES-010). */
+  async erase(userId: string): Promise<void> {
+    await this.deleteAll(userId);
+    // What was sent, the decided actions and the counters of `DynamoUsageRepository`, all in the partition of the person.
+    for (const prefix of ['SENT#', 'ACTION#', 'USAGE#']) await this.#deleteKeys(await this.#keys(userKey(userId), prefix));
   }
 
   async findSent(userId: string, clientMessageId: string): Promise<SentRequest | undefined> {
