@@ -49,6 +49,12 @@ describe('calls to the services (ADR-0017)', () => {
     expect(down.calls).toHaveLength(2);
   });
 
+  it('a conflict of the repetition says nothing about the first one, which may have been made', async () => {
+    const sent = (...statuses: number[]) => new ServiceClient('https://api.example.com', () => Promise.resolve(new Response(null, { status: statuses.shift() as number }))).send(caller, 'health', 'CreateWorkout', { body: {}, idempotencyKey: 'key', conversationId: 'c' });
+    expect(await sent(504, 409)).toEqual({ state: 'failed' });
+    expect(await sent(409)).toEqual({ state: 'refused', status: 409 });
+  });
+
   it('treats a cut body like any temporary error', async () => {
     const answers = [new Response('{"userId":'), Response.json(context(family)), new Response('{'), new Response('{')];
     const members = new HttpMemberContextReader(new ServiceClient('https://api.example.com', () => Promise.resolve(answers.shift() as Response)));

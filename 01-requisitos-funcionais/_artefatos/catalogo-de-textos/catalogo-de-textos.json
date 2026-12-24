@@ -1319,7 +1319,10 @@
         "module"
       ],
       "destinos": [
-        "web:shell"
+        "web:shell",
+        "web:foods",
+        "web:menu",
+        "web:recipes"
       ],
       "nota": "module é o nome do módulo (nav.*)."
     },
@@ -5812,7 +5815,8 @@
         "web:recipes",
         "android:menu",
         "ios:menu",
-        "web:menu"
+        "web:menu",
+        "web:assistant"
       ]
     },
     "nutrition.you": {
@@ -6597,7 +6601,8 @@
         "web:foods",
         "android:recipes",
         "ios:recipes",
-        "web:recipes"
+        "web:recipes",
+        "web:assistant"
       ]
     },
     "foods.emptyFamilyTitle": {
@@ -6660,7 +6665,8 @@
       "destinos": [
         "android:foods",
         "ios:foods",
-        "web:foods"
+        "web:foods",
+        "web:assistant"
       ]
     },
     "foods.alreadyInFamily": {
@@ -6712,7 +6718,8 @@
       "destinos": [
         "android:foods",
         "ios:foods",
-        "web:foods"
+        "web:foods",
+        "web:assistant"
       ]
     },
     "foods.measures": {
@@ -6854,7 +6861,8 @@
       "destinos": [
         "android:foods",
         "ios:foods",
-        "web:foods"
+        "web:foods",
+        "web:assistant"
       ]
     },
     "foods.allergensHint": {
@@ -7139,7 +7147,8 @@
       "destinos": [
         "android:foods",
         "ios:foods",
-        "web:foods"
+        "web:foods",
+        "web:assistant"
       ]
     },
     "diary.previousDay": {
@@ -7355,7 +7364,8 @@
       "destinos": [
         "android:foods",
         "ios:foods",
-        "web:foods"
+        "web:foods",
+        "web:assistant"
       ]
     },
     "diary.loggedByAt": {
@@ -7596,7 +7606,8 @@
       "destinos": [
         "android:foods",
         "ios:foods",
-        "web:foods"
+        "web:foods",
+        "web:assistant"
       ]
     },
     "targets.title": {
@@ -7614,7 +7625,8 @@
       "destinos": [
         "android:foods",
         "ios:foods",
-        "web:foods"
+        "web:foods",
+        "web:assistant"
       ]
     },
     "targets.daily": {
@@ -7701,7 +7713,8 @@
       "destinos": [
         "android:foods",
         "ios:foods",
-        "web:foods"
+        "web:foods",
+        "web:assistant"
       ]
     },
     "targets.emptyTitle": {
@@ -7746,7 +7759,8 @@
       "destinos": [
         "android:foods",
         "ios:foods",
-        "web:foods"
+        "web:foods",
+        "web:assistant"
       ]
     },
     "targets.modeGrams": {
@@ -8100,7 +8114,8 @@
       "destinos": [
         "android:foods",
         "ios:foods",
-        "web:foods"
+        "web:foods",
+        "web:assistant"
       ]
     },
     "targets.removeBody": {
@@ -8360,7 +8375,8 @@
       "destinos": [
         "android:recipes",
         "ios:recipes",
-        "web:recipes"
+        "web:recipes",
+        "web:assistant"
       ]
     },
     "recipes.markFavorite": {
@@ -8459,7 +8475,8 @@
       "destinos": [
         "android:recipes",
         "ios:recipes",
-        "web:recipes"
+        "web:recipes",
+        "web:assistant"
       ]
     },
     "recipes.deleteBody": {
@@ -8651,7 +8668,8 @@
       "destinos": [
         "android:menu",
         "ios:menu",
-        "web:menu"
+        "web:menu",
+        "web:assistant"
       ]
     },
     "menu.repeatWeek": {
@@ -8660,7 +8678,8 @@
       "destinos": [
         "android:menu",
         "ios:menu",
-        "web:menu"
+        "web:menu",
+        "web:assistant"
       ]
     },
     "menu.generateBody": {
@@ -8795,7 +8814,8 @@
       "destinos": [
         "android:menu",
         "ios:menu",
-        "web:menu"
+        "web:menu",
+        "web:assistant"
       ]
     },
     "menu.proteinNotMetTitle": {
@@ -8849,7 +8869,8 @@
       "destinos": [
         "android:menu",
         "ios:menu",
-        "web:menu"
+        "web:menu",
+        "web:assistant"
       ]
     },
     "menu.approveBody": {
@@ -8879,7 +8900,8 @@
       "destinos": [
         "android:menu",
         "ios:menu",
-        "web:menu"
+        "web:menu",
+        "web:assistant"
       ]
     },
     "menu.servings": {
@@ -8915,7 +8937,8 @@
       "destinos": [
         "android:menu",
         "ios:menu",
-        "web:menu"
+        "web:menu",
+        "web:assistant"
       ]
     },
     "menu.leaveEmpty": {
@@ -9278,7 +9301,8 @@
       "destinos": [
         "android:foods",
         "ios:foods",
-        "web:foods"
+        "web:foods",
+        "web:assistant"
       ],
       "nota": "Catálogo de alimentos (módulo 02), implementação do web-app (DEC-071)."
     },
@@ -9359,7 +9383,8 @@
         "web:foods",
         "android:recipes",
         "ios:recipes",
-        "web:recipes"
+        "web:recipes",
+        "web:tasks"
       ],
       "nota": "Catálogo de alimentos (módulo 02), mensagens de erro e paginação da lista (code review do PR 67, DEC-071)."
     },
@@ -9717,7 +9742,8 @@
       "destinos": [
         "android:foods",
         "ios:foods",
-        "web:foods"
+        "web:foods",
+        "web:assistant"
       ],
       "nota": "Diário alimentar (módulo 02), implementação do web-app (DEC-102)."
     },
@@ -13992,7 +14018,8 @@
         "android:recipes",
         "ios:recipes",
         "android:home",
-        "ios:home"
+        "ios:home",
+        "web:tasks"
       ],
       "nota": "Cardápio semanal (módulo 02), implementação do web-app (DEC-104)."
     },
@@ -14013,7 +14040,8 @@
         "android:recipes",
         "ios:recipes",
         "android:home",
-        "ios:home"
+        "ios:home",
+        "web:tasks"
       ],
       "nota": "Cardápio semanal (módulo 02), implementação do web-app (DEC-104)."
     },
@@ -14064,7 +14092,8 @@
       "destinos": [
         "android:menu",
         "ios:menu",
-        "web:menu"
+        "web:menu",
+        "web:tasks"
       ],
       "nota": "Cardápio semanal (módulo 02), implementação do web-app (DEC-104)."
     },
@@ -14286,7 +14315,8 @@
       "destinos": [
         "android:menu",
         "ios:menu",
-        "web:menu"
+        "web:menu",
+        "web:assistant"
       ],
       "nota": "Cardápio semanal (módulo 02), implementação do web-app (DEC-104)."
     },
@@ -14306,7 +14336,8 @@
       "destinos": [
         "android:menu",
         "ios:menu",
-        "web:menu"
+        "web:menu",
+        "web:assistant"
       ],
       "nota": "Cardápio semanal (módulo 02), implementação do web-app (DEC-104)."
     },
@@ -14896,7 +14927,8 @@
         "ios:goals",
         "web:goals",
         "web:tasks",
-        "web:calendar"
+        "web:calendar",
+        "web:assistant"
       ]
     },
     "common.undo": {
@@ -16200,7 +16232,8 @@
       "destinos": [
         "android:workouts",
         "ios:workouts",
-        "web:workouts"
+        "web:workouts",
+        "web:assistant"
       ]
     },
     "exercises.editTitle": {
@@ -16209,7 +16242,8 @@
       "destinos": [
         "android:workouts",
         "ios:workouts",
-        "web:workouts"
+        "web:workouts",
+        "web:assistant"
       ],
       "nota": "Exercício da família (RF-SAU-EXERCICIO-004)."
     },
@@ -16276,7 +16310,8 @@
       "destinos": [
         "android:workouts",
         "ios:workouts",
-        "web:workouts"
+        "web:workouts",
+        "web:assistant"
       ]
     },
     "exercises.deleteBody": {
@@ -16456,7 +16491,8 @@
       "destinos": [
         "android:workouts",
         "ios:workouts",
-        "web:workouts"
+        "web:workouts",
+        "web:assistant"
       ]
     },
     "workouts.workoutWord": {
@@ -16578,7 +16614,8 @@
       "destinos": [
         "android:workouts",
         "ios:workouts",
-        "web:workouts"
+        "web:workouts",
+        "web:assistant"
       ],
       "nota": "Editor de treino (RF-SAU-TREINO-003, -004)."
     },
@@ -16603,7 +16640,8 @@
       "en-US": "Active workout plan",
       "pt-BR": "Plano de treino ativo",
       "destinos": [
-        "web:workouts"
+        "web:workouts",
+        "web:assistant"
       ],
       "nota": "Web, TRE-12: \"Plano de treino\" por extenso, como no protótipo TreinosPlano da r31."
     },
@@ -17262,6 +17300,7 @@
       "destinos": [
         "android:workouts",
         "ios:workouts",
+        "web:tasks",
         "web:workouts"
       ]
     },
@@ -17485,7 +17524,8 @@
       "destinos": [
         "android:workouts",
         "ios:workouts",
-        "web:workouts"
+        "web:workouts",
+        "web:assistant"
       ]
     },
     "workouts.copyBody": {
@@ -17541,7 +17581,8 @@
       "destinos": [
         "android:workouts",
         "ios:workouts",
-        "web:workouts"
+        "web:workouts",
+        "web:assistant"
       ]
     },
     "workouts.copied": {
@@ -17664,7 +17705,8 @@
       "en-US": "Create workout plan",
       "pt-BR": "Criar plano de treino",
       "destinos": [
-        "web:workouts"
+        "web:workouts",
+        "web:assistant"
       ],
       "nota": "Ação do estado sem plano (RF-SAU-TREINO-018 C02)."
     },
@@ -17680,7 +17722,8 @@
       "en-US": "Take out of the plan",
       "pt-BR": "Tirar do plano",
       "destinos": [
-        "web:workouts"
+        "web:workouts",
+        "web:assistant"
       ],
       "nota": "Ação do treino do dia; RF-SAU-TREINO-017 (r31, TreinosPlano `tirarDoPlano`)."
     },
@@ -17699,7 +17742,8 @@
         "name"
       ],
       "destinos": [
-        "web:workouts"
+        "web:workouts",
+        "web:assistant"
       ],
       "nota": "RF-SAU-TREINO-017 (r31, TreinosPlano `tirarDoPlano`)."
     },
@@ -17723,7 +17767,8 @@
       "en-US": "Log a finished workout",
       "pt-BR": "Registrar treino feito",
       "destinos": [
-        "web:workouts"
+        "web:workouts",
+        "web:assistant"
       ],
       "nota": "RF-SAU-TREINO-007 (r31, TreinosPlano `registrarFeito`)."
     },
@@ -17941,7 +17986,8 @@
       "en-US": "Archive",
       "pt-BR": "Arquivar",
       "destinos": [
-        "web:workouts"
+        "web:workouts",
+        "web:assistant"
       ],
       "nota": "Botão do plano ativo na tela de planos e da confirmação; RF-SAU-TREINO-018 (r31, TreinosPlano)."
     },
@@ -17952,7 +17998,8 @@
         "name"
       ],
       "destinos": [
-        "web:workouts"
+        "web:workouts",
+        "web:assistant"
       ],
       "nota": "RF-SAU-TREINO-018 C02."
     },
@@ -18057,7 +18104,8 @@
       "en-US": "Use this workout plan",
       "pt-BR": "Usar este plano de treino",
       "destinos": [
-        "web:workouts"
+        "web:workouts",
+        "web:assistant"
       ],
       "nota": "RF-SAU-TREINO-018 C03."
     },
@@ -19778,7 +19826,8 @@
       "en-US": "Unit",
       "pt-BR": "Unidade",
       "destinos": [
-        "web:goals"
+        "web:goals",
+        "web:tasks"
       ]
     },
     "goals.deadline": {
@@ -19914,7 +19963,8 @@
       "destinos": [
         "android:goals",
         "ios:goals",
-        "web:goals"
+        "web:goals",
+        "web:assistant"
       ]
     },
     "goals.created": {
@@ -19935,7 +19985,8 @@
       "destinos": [
         "android:goals",
         "ios:goals",
-        "web:goals"
+        "web:goals",
+        "web:assistant"
       ]
     },
     "goals.actionEdit": {
@@ -19962,7 +20013,8 @@
       "destinos": [
         "android:goals",
         "ios:goals",
-        "web:goals"
+        "web:goals",
+        "web:assistant"
       ]
     },
     "goals.reactivate": {
@@ -19971,7 +20023,8 @@
       "destinos": [
         "android:goals",
         "ios:goals",
-        "web:goals"
+        "web:goals",
+        "web:assistant"
       ],
       "nota": "RF-SAU-OBJETIVO-005 C03: volta a Ativo um objetivo Concluído ou Arquivado."
     },
@@ -20025,7 +20078,8 @@
       "destinos": [
         "android:goals",
         "ios:goals",
-        "web:goals"
+        "web:goals",
+        "web:assistant"
       ]
     },
     "goals.deleteTitle": {
@@ -20037,7 +20091,8 @@
       "destinos": [
         "android:goals",
         "ios:goals",
-        "web:goals"
+        "web:goals",
+        "web:assistant"
       ]
     },
     "goals.deleteBody": {
@@ -20668,7 +20723,8 @@
       "destinos": [
         "android:goals",
         "ios:goals",
-        "web:goals"
+        "web:goals",
+        "web:assistant"
       ]
     },
     "progress.countsFor": {
@@ -20800,7 +20856,8 @@
       "destinos": [
         "android:goals",
         "ios:goals",
-        "web:goals"
+        "web:goals",
+        "web:assistant"
       ]
     },
     "progress.deleteBody": {
@@ -21260,7 +21317,8 @@
       "destinos": [
         "android:goals",
         "ios:goals",
-        "web:goals"
+        "web:goals",
+        "web:assistant"
       ]
     },
     "assessment.confirmBody": {
@@ -23750,7 +23808,8 @@
       "destinos": [
         "web:admin-users-families",
         "web:admin-assistant",
-        "web:admin-audit"
+        "web:admin-audit",
+        "web:tasks"
       ]
     },
     "ops.by": {
@@ -30020,6 +30079,14 @@
         "web:tasks"
       ]
     },
+    "tasks.onlyThis": {
+      "en-US": "Only this one",
+      "pt-BR": "Só esta",
+      "destinos": [
+        "web:tasks"
+      ],
+      "nota": "Quando a data não é a de hoje."
+    },
     "tasks.deleteFollowing": {
       "en-US": "This one and the next ones",
       "pt-BR": "Esta e as próximas",
@@ -30053,6 +30120,21 @@
       "destinos": [
         "web:tasks"
       ]
+    },
+    "tasks.deleteAllBodyOne": {
+      "en-US": "The task and its history go away, including the 1 time it was done. This can't be undone.",
+      "pt-BR": "A tarefa e o histórico dela somem, com a única vez em que foi feita. Isso não pode ser desfeito.",
+      "destinos": [
+        "web:tasks"
+      ]
+    },
+    "tasks.deleteAllBodyPlain": {
+      "en-US": "The task and its history go away. This can't be undone.",
+      "pt-BR": "A tarefa e o histórico dela somem. Isso não pode ser desfeito.",
+      "destinos": [
+        "web:tasks"
+      ],
+      "nota": "O contrato ainda não diz quantas vezes foi feita (DIV-1245)."
     },
     "tasks.deletedToast": {
       "en-US": "“{title}” won't show from today on.",
@@ -30286,6 +30368,13 @@
     "taskForm.partRequired": {
       "en-US": "Choose at least one part of the day.",
       "pt-BR": "Escolha pelo menos uma parte do dia.",
+      "destinos": [
+        "web:tasks"
+      ]
+    },
+    "taskForm.weekdayRequired": {
+      "en-US": "Choose at least one weekday.",
+      "pt-BR": "Escolha pelo menos um dia da semana.",
       "destinos": [
         "web:tasks"
       ]
@@ -30691,6 +30780,17 @@
         "web:tasks"
       ]
     },
+    "taskForm.goneBodyPlain": {
+      "en-US": "“{title}” was deleted while you were editing. Nothing was saved.",
+      "pt-BR": "“{title}” foi excluída enquanto você editava. Nada foi salvo.",
+      "parametros": [
+        "title"
+      ],
+      "destinos": [
+        "web:tasks"
+      ],
+      "nota": "O serviço não diz quem excluiu (DIV-1245)."
+    },
     "taskForm.backToTasks": {
       "en-US": "Back to Tasks",
       "pt-BR": "Voltar para Tarefas",
@@ -30868,6 +30968,95 @@
         "web:tasks"
       ]
     },
+    "taskForm.iconDefault": {
+      "en-US": "Default",
+      "pt-BR": "Padrão",
+      "destinos": [
+        "web:tasks"
+      ]
+    },
+    "taskForm.iconCoffee": {
+      "en-US": "Coffee",
+      "pt-BR": "Café",
+      "destinos": [
+        "web:tasks"
+      ]
+    },
+    "taskForm.iconGym": {
+      "en-US": "Workout",
+      "pt-BR": "Treino",
+      "destinos": [
+        "web:tasks"
+      ]
+    },
+    "taskForm.iconSpeech": {
+      "en-US": "Language",
+      "pt-BR": "Idioma",
+      "destinos": [
+        "web:tasks"
+      ]
+    },
+    "taskForm.iconMoon": {
+      "en-US": "Night",
+      "pt-BR": "Noite",
+      "destinos": [
+        "web:tasks"
+      ]
+    },
+    "taskForm.iconHealth": {
+      "en-US": "Health",
+      "pt-BR": "Saúde",
+      "destinos": [
+        "web:tasks"
+      ]
+    },
+    "taskForm.forWhomOther": {
+      "en-US": "“{title}” belongs to {names}.",
+      "pt-BR": "“{title}” é de {names}.",
+      "parametros": [
+        "title",
+        "names"
+      ],
+      "destinos": [
+        "web:tasks"
+      ],
+      "nota": "Mudar uma tarefa de vários membros quando quem edita não é um deles, ou ela não é uma rotina de dois."
+    },
+    "taskForm.onlyFor": {
+      "en-US": "Only for {name}",
+      "pt-BR": "Só para {name}",
+      "parametros": [
+        "name"
+      ],
+      "destinos": [
+        "web:tasks"
+      ]
+    },
+    "taskForm.forEveryone": {
+      "en-US": "For everyone",
+      "pt-BR": "Para todos",
+      "destinos": [
+        "web:tasks"
+      ]
+    },
+    "taskForm.dateOutsideCycle": {
+      "en-US": "Choose a day between the previous one and the next one.",
+      "pt-BR": "Escolha um dia entre a vez anterior e a próxima.",
+      "destinos": [
+        "web:tasks"
+      ],
+      "nota": "Mudar a data de uma vez só (RN-TAR-QUADRO-015)."
+    },
+    "taskForm.tooManyTasks": {
+      "en-US": "Your family already has {n} active tasks. Delete one to create another.",
+      "pt-BR": "A família já tem {n} tarefas ativas. Exclua uma para criar outra.",
+      "parametros": [
+        "n:number"
+      ],
+      "destinos": [
+        "web:tasks"
+      ]
+    },
     "taskBox.title": {
       "en-US": "Task box",
       "pt-BR": "Caixa de tarefas",
@@ -30888,6 +31077,30 @@
       "parametros": [
         "n:number"
       ],
+      "destinos": [
+        "web:tasks"
+      ]
+    },
+    "taskBox.everyYear": {
+      "en-US": "every year",
+      "pt-BR": "todo ano",
+      "destinos": [
+        "web:tasks"
+      ]
+    },
+    "taskBox.everyNYears": {
+      "en-US": "every {n} years",
+      "pt-BR": "a cada {n} anos",
+      "parametros": [
+        "n:number"
+      ],
+      "destinos": [
+        "web:tasks"
+      ]
+    },
+    "taskBox.full": {
+      "en-US": "The box already has 100 templates. Delete one to save another.",
+      "pt-BR": "A caixa já tem 100 modelos. Exclua um para guardar outro.",
       "destinos": [
         "web:tasks"
       ]
@@ -31263,9 +31476,26 @@
         "web:tasks"
       ]
     },
+    "stars.starsOfOne": {
+      "en-US": "{name}'s star",
+      "pt-BR": "estrela de {name}",
+      "parametros": [
+        "name"
+      ],
+      "destinos": [
+        "web:tasks"
+      ]
+    },
     "stars.yourStars": {
       "en-US": "your stars",
       "pt-BR": "estrelas suas",
+      "destinos": [
+        "web:tasks"
+      ]
+    },
+    "stars.yourStarsOne": {
+      "en-US": "your star",
+      "pt-BR": "estrela sua",
       "destinos": [
         "web:tasks"
       ]
@@ -31280,6 +31510,13 @@
         "web:tasks"
       ]
     },
+    "stars.reservedInRequestOne": {
+      "en-US": "plus 1 held for a request",
+      "pt-BR": "mais 1 reservada num pedido",
+      "destinos": [
+        "web:tasks"
+      ]
+    },
     "stars.reservedInYours": {
       "en-US": "plus {n} held for your request",
       "pt-BR": "mais {n} reservadas no seu pedido",
@@ -31290,12 +31527,26 @@
         "web:tasks"
       ]
     },
+    "stars.reservedInYoursOne": {
+      "en-US": "plus 1 held for your request",
+      "pt-BR": "mais 1 reservada no seu pedido",
+      "destinos": [
+        "web:tasks"
+      ]
+    },
     "stars.reserved": {
       "en-US": "{n} held",
       "pt-BR": "{n} reservadas",
       "parametros": [
         "n:number"
       ],
+      "destinos": [
+        "web:tasks"
+      ]
+    },
+    "stars.reservedOne": {
+      "en-US": "1 held",
+      "pt-BR": "1 reservada",
       "destinos": [
         "web:tasks"
       ]
@@ -31536,12 +31787,32 @@
         "web:tasks"
       ]
     },
+    "stars.gaveToastOne": {
+      "en-US": "{name} got 1 star.",
+      "pt-BR": "{name} ganhou 1 estrela.",
+      "parametros": [
+        "name"
+      ],
+      "destinos": [
+        "web:tasks"
+      ]
+    },
     "stars.tookToast": {
       "en-US": "{name} lost {n} stars.",
       "pt-BR": "{name} perdeu {n} estrelas.",
       "parametros": [
         "name",
         "n:number"
+      ],
+      "destinos": [
+        "web:tasks"
+      ]
+    },
+    "stars.tookToastOne": {
+      "en-US": "{name} lost 1 star.",
+      "pt-BR": "{name} perdeu 1 estrela.",
+      "parametros": [
+        "name"
       ],
       "destinos": [
         "web:tasks"
@@ -31658,6 +31929,37 @@
         "web:tasks"
       ]
     },
+    "rewards.full": {
+      "en-US": "Your family already has {n} rewards. Delete one to create another.",
+      "pt-BR": "A família já tem {n} recompensas. Exclua uma para criar outra.",
+      "parametros": [
+        "n:number"
+      ],
+      "destinos": [
+        "web:tasks"
+      ]
+    },
+    "rewards.gone": {
+      "en-US": "This reward no longer exists.",
+      "pt-BR": "Esta recompensa não existe mais.",
+      "destinos": [
+        "web:tasks"
+      ]
+    },
+    "rewards.costChanged": {
+      "en-US": "The cost of this reward changed. Check it before you go on.",
+      "pt-BR": "O custo desta recompensa mudou. Confira antes de continuar.",
+      "destinos": [
+        "web:tasks"
+      ]
+    },
+    "rewards.answered": {
+      "en-US": "This request has already been answered.",
+      "pt-BR": "Este pedido já teve resposta.",
+      "destinos": [
+        "web:tasks"
+      ]
+    },
     "rewards.validFor": {
       "en-US": "Who can get it",
       "pt-BR": "Para quem vale",
@@ -31717,12 +32019,35 @@
         "web:tasks"
       ]
     },
+    "rewards.redeemBodyOne": {
+      "en-US": "“{reward}” costs 1 star. {name} has {balance} and keeps {rest}.",
+      "pt-BR": "“{reward}” custa 1 estrela. {name} tem {balance} e fica com {rest}.",
+      "parametros": [
+        "reward",
+        "name",
+        "balance:number",
+        "rest:number"
+      ],
+      "destinos": [
+        "web:tasks"
+      ]
+    },
     "rewards.redeemedToast": {
       "en-US": "Redeemed. {name} now has {n} stars.",
       "pt-BR": "Resgate feito. {name} ficou com {n} estrelas.",
       "parametros": [
         "name",
         "n:number"
+      ],
+      "destinos": [
+        "web:tasks"
+      ]
+    },
+    "rewards.redeemedToastOne": {
+      "en-US": "Redeemed. {name} now has 1 star.",
+      "pt-BR": "Resgate feito. {name} ficou com 1 estrela.",
+      "parametros": [
+        "name"
       ],
       "destinos": [
         "web:tasks"
@@ -31748,6 +32073,18 @@
         "web:tasks"
       ]
     },
+    "rewards.notEnoughBodyOne": {
+      "en-US": "{name} used stars on another device and now has {balance}. 1 more is needed for “{reward}”. Nothing was taken.",
+      "pt-BR": "{name} usou estrelas em outro aparelho e agora tem {balance}. Falta 1 para “{reward}”. Nada foi descontado.",
+      "parametros": [
+        "name",
+        "balance:number",
+        "reward"
+      ],
+      "destinos": [
+        "web:tasks"
+      ]
+    },
     "rewards.requests": {
       "en-US": "Requests",
       "pt-BR": "Pedidos",
@@ -31761,6 +32098,17 @@
       "parametros": [
         "name",
         "time"
+      ],
+      "destinos": [
+        "web:tasks"
+      ]
+    },
+    "rewards.requestedOn": {
+      "en-US": "{name} asked on {date}",
+      "pt-BR": "{name} pediu em {date}",
+      "parametros": [
+        "name",
+        "date"
       ],
       "destinos": [
         "web:tasks"
@@ -31791,11 +32139,31 @@
         "web:tasks"
       ]
     },
+    "rewards.acceptedToastOne": {
+      "en-US": "Request accepted. {name} now has 1 star.",
+      "pt-BR": "Pedido aceito. {name} ficou com 1 estrela.",
+      "parametros": [
+        "name"
+      ],
+      "destinos": [
+        "web:tasks"
+      ]
+    },
     "rewards.declinedToast": {
       "en-US": "Request declined. The {n} stars went back to {name}.",
       "pt-BR": "Pedido recusado. As {n} estrelas voltaram para {name}.",
       "parametros": [
         "n:number",
+        "name"
+      ],
+      "destinos": [
+        "web:tasks"
+      ]
+    },
+    "rewards.declinedToastOne": {
+      "en-US": "Request declined. The star went back to {name}.",
+      "pt-BR": "Pedido recusado. A estrela voltou para {name}.",
+      "parametros": [
         "name"
       ],
       "destinos": [
@@ -31830,6 +32198,13 @@
         "web:tasks"
       ]
     },
+    "rewards.askBodyOne": {
+      "en-US": "An adult needs to accept. Until then, 1 of your stars is held.",
+      "pt-BR": "Um adulto precisa aceitar. Até lá, 1 estrela sua fica reservada.",
+      "destinos": [
+        "web:tasks"
+      ]
+    },
     "rewards.waiting": {
       "en-US": "Waiting for an adult",
       "pt-BR": "Aguardando um adulto",
@@ -31843,6 +32218,16 @@
       "parametros": [
         "reward",
         "n:number"
+      ],
+      "destinos": [
+        "web:tasks"
+      ]
+    },
+    "rewards.yourDeclinedOne": {
+      "en-US": "The request “{reward}” wasn't accepted. The star came back to you.",
+      "pt-BR": "O pedido “{reward}” não foi aceito. A estrela voltou para você.",
+      "parametros": [
+        "reward"
       ],
       "destinos": [
         "web:tasks"
@@ -32830,7 +33215,8 @@
       "en-US": "Whose it is",
       "pt-BR": "De quem é",
       "destinos": [
-        "web:calendar"
+        "web:calendar",
+        "web:tasks"
       ]
     },
     "agendas.whatFamilySees": {

@@ -4,14 +4,15 @@ import { AnswerText } from '../domain/answer-text.ts';
 import { previewOf, retentionCutoff, titleOf, type Message, type MessagePart } from '../domain/conversation.ts';
 import type { Signal, SignalCounts } from '../domain/alerts.ts';
 import { costOf, type ModelPrices, type TurnLimits } from '../domain/limits.ts';
-import { CONFIRMATION_MS, confirmationCard, currentCards, summaryOf, type PendingAction } from '../domain/pending-action.ts';
+import { CONFIRMATION_MS, PROPOSAL_MS, confirmationCard, currentCards, proposalCard, summaryOf, type PendingAction } from '../domain/pending-action.ts';
 import { EMERGENCY_NOTICE, citesEmergency } from '../domain/emergency.ts';
 import { localDate } from '../domain/local-date.ts';
 import { requestText, type MessageRequest } from '../domain/message-request.ts';
+import { PAIN_NOTICE, citesPain } from '../domain/pain.ts';
 import { NOTICES, refusalNotice, type NoticePart } from '../domain/notices.ts';
 import { PHOTO_SENT, maySendPhotos, photoOf, type Photo } from '../domain/photo.ts';
 import type { Emit } from '../domain/stream-event.ts';
-import { HISTORY_FOR_MODEL, transcriptOf } from '../domain/transcript.ts';
+import { HISTORY_FOR_MODEL, transcriptOf, type Asked } from '../domain/transcript.ts';
 import type { ActionLog } from '../ports/action-log.ts';
 import type { AvailabilityReader } from '../ports/availability-reader.ts';
 import type { Caller } from '../ports/caller.ts';
@@ -59,16 +60,22 @@ export interface SendMessageDeps {
 export type Answer = (emit: Emit, log: TurnLog) => Promise<void>;
 
 const refused =
-  (messageId: string, text: string, notice: NoticePart, reason: string): Answer =>
+  (messageId: string, safety: NoticePart | undefined, notice: NoticePart, reason: string): Answer =>
   (emit, log) => {
     log.record('turn.refused', { reason });
-    if (citesEmergency(text)) emit({ type: 'part.added', messageId, partIndex: 0, part: EMERGENCY_NOTICE });
+    if (safety) emit({ type: 'part.added', messageId, partIndex: 0, part: safety });
     emit({ type: 'message.failed', messageId, notice });
     return Promise.resolve();
   };
 
 const NO_SIGNALS: SignalCounts = { serviceRefusals: 0, executorBlocks: 0, limitedRequests: 0 };
 const signalOf = ({ userId }: Caller, { familyId, familyName, displayName }: MemberContext, at: Date, counts: SignalCounts): Signal => ({ at: at.toISOString(), familyId, familyName, userId, userName: displayName, ...counts });
+
+/** By words, and never lost with the answer (RN-IA-LIMITES-017). Pain is only of who is working out, and an emergency says more (RN-IA-TREINO-010). */
+const safetyNotice = (text: string, { sessionContext }: MessageRequest): NoticePart | undefined => {
+  if (citesEmergency(text)) return EMERGENCY_NOTICE;
+  return sessionContext && citesPain(text) ? PAIN_NOTICE : undefined;
+};
 
 const isNotice = (part: MessagePart): part is NoticePart => part.type === 'notice';
 
@@ -94,8 +101,8 @@ const replay =
   };
 
 /** The photo goes with the request of now, the last message: the ones before it were not kept. */
-const toModel = (messages: readonly Message[], photo: Photo | undefined): ModelMessage[] =>
-  transcriptOf(messages).map(({ role, text }, index, { length }) => (role === 'user' ? { role, text, ...(photo && index === length - 1 ? { photo } : {}) } : { role, blocks: [{ type: 'text', text }] }));
+const toModel = (messages: readonly Message[], asked: Asked | undefined, photo: Photo | undefined): ModelMessage[] =>
+  transcriptOf(messages, asked).map(({ role, text }, index, { length }) => (role === 'user' ? { role, text, ...(photo && index === length - 1 ? { photo } : {}) } : { role, blocks: [{ type: 'text', text }] }));
 
 const messageFrom = (base: Message, { outcome, parts }: TurnResult, cards: readonly MessagePart[]): Message => ({
   ...base,
@@ -129,15 +136,30 @@ export const sendMessageHandler = (deps: SendMessageDeps) => {
     return { stopped: stop.signal, end: () => done.abort() };
   };
 
+  /** A new request already replaced it, and it can still be adjusted. */
+  const lastProposal = async (userId: string, history: readonly Message[]): Promise<Asked | undefined> => {
+    const card = history.flatMap(({ parts }) => parts).findLast(({ type }) => type === 'proposal');
+    if (!card || card.state === 'saved') return undefined;
+    const pendingActionId = String(card.pendingActionId);
+    const args = (await conversations.findAction(userId, pendingActionId))?.proposal?.asked;
+    return args && { pendingActionId, args };
+  };
+
   /** The action waiting for the touch, and its card as the last part of the answer. */
   const pendingFrom = ({ member, conversationId, message }: Started, { outcome }: TurnResult): { action: PendingAction; card: MessagePart } | undefined => {
-    if (outcome.state !== 'complete' || !outcome.drafts) return undefined;
-    const { drafts } = outcome;
+    if (outcome.state !== 'complete') return undefined;
+    const { drafts = [], proposal } = outcome;
+    if (drafts.length === 0 && !proposal) return undefined;
     const now = clock.now().getTime();
     const pendingActionId = newId(now);
-    const expiresAt = new Date(now + CONFIRMATION_MS).toISOString();
+    const expiresAt = new Date(now + (proposal ? PROPOSAL_MS : CONFIRMATION_MS)).toISOString();
+    const waiting = { pendingActionId, conversationId, messageId: message.messageId, familyId: member.familyId, actor: { memberId: member.memberId, displayName: member.displayName, role: member.role }, expiresAt, state: 'pending' } as const;
+    if (proposal) {
+      const { steps, content, link, asked } = proposal;
+      return { action: { ...waiting, steps, proposal: { kind: content.kind, saveEnabled: content.saveEnabled, link, asked } }, card: proposalCard(pendingActionId, content, expiresAt) };
+    }
     return {
-      action: { pendingActionId, conversationId, messageId: message.messageId, familyId: member.familyId, actor: { memberId: member.memberId, displayName: member.displayName, role: member.role }, steps: drafts.map(({ step }) => step), expiresAt, state: 'pending' },
+      action: { ...waiting, steps: drafts.map(({ step }) => step) },
       card: confirmationCard(pendingActionId, summaryOf(drafts), member.displayName, expiresAt),
     };
   };
@@ -164,6 +186,7 @@ export const sendMessageHandler = (deps: SendMessageDeps) => {
       const { userId } = caller;
       const startedAt = clock.now();
       emit({ type: 'message.started', conversationId, messageId });
+      const safety = safetyNotice(text, request);
       const watcher = watchStop(userId, conversationId, messageId, log);
       let result: TurnResult | undefined;
       try {
@@ -175,15 +198,15 @@ export const sendMessageHandler = (deps: SendMessageDeps) => {
           {
             messageId,
             instructions: INSTRUCTIONS,
-            context: contextFor({ member, locale: request.locale, timeZone: caller.timeZone, now: startedAt }),
-            history: toModel(history, photo),
+            context: contextFor({ member, locale: request.locale, timeZone: caller.timeZone, now: startedAt, workout: request.sessionContext }),
+            history: toModel(history, await lastProposal(userId, history), photo),
             tools: assistant.tools.offeredTo(member.role),
-            toolContext: { caller, member, locale: request.locale, conversationId, now: startedAt, today: localDate(startedAt, caller.timeZone) },
+            toolContext: { caller, member, locale: request.locale, conversationId, now: startedAt, today: localDate(startedAt, caller.timeZone), ...(request.sessionContext ? { workout: request.sessionContext } : {}) },
             stopped: watcher.stopped,
           },
         );
         const pending = pendingFrom(started, result);
-        const cards = [...result.cards, ...(citesEmergency(text) ? [EMERGENCY_NOTICE] : []), ...(pending ? [pending.card] : [])];
+        const cards = [...result.cards, ...(safety ? [safety] : []), ...(pending ? [pending.card] : [])];
         const finished = messageFrom(message, result, cards);
         const [microUsd, cut] = [costOf(result.usage, assistant.prices), watched.cut()];
         if (microUsd > 0 || cut) await usage.addFamilyUse(member, startedAt, { microUsd, cut }).catch(log.error);
@@ -195,8 +218,7 @@ export const sendMessageHandler = (deps: SendMessageDeps) => {
         for (const [index, part] of cards.entries()) emit({ type: 'part.added', messageId, partIndex: result.parts.length + index, part });
       } catch (error) {
         log.error(error);
-        // By words, and never lost with the answer (RN-IA-LIMITES-017).
-        if (citesEmergency(text)) emit({ type: 'part.added', messageId, partIndex: result?.parts.length ?? 0, part: EMERGENCY_NOTICE });
+        if (safety) emit({ type: 'part.added', messageId, partIndex: result?.parts.length ?? 0, part: safety });
         emit({ type: 'message.failed', messageId, notice: NOTICES.failed });
         return;
       } finally {
@@ -224,9 +246,10 @@ export const sendMessageHandler = (deps: SendMessageDeps) => {
 
   const resent = async (userId: string, { conversationId, messageId }: SentRequest, now: Date): Promise<Answer> => {
     const found = await conversations.find(userId, conversationId);
-    const existing = found?.messages.find((each) => each.messageId === messageId);
-    if (!found || !existing) throw new NotFoundError('Conversation not found.', 'conversation-not-found');
-    return replay(conversationId, currentCards({ ...found, messages: [existing] }, now)[0] ?? existing);
+    // Among the others: what became of its card depends on what came after it.
+    const existing = found && currentCards(found, now).find((each) => each.messageId === messageId);
+    if (!existing) throw new NotFoundError('Conversation not found.', 'conversation-not-found');
+    return replay(conversationId, existing);
   };
 
   return async (caller: Caller, request: MessageRequest): Promise<Answer> => {
@@ -250,9 +273,10 @@ export const sendMessageHandler = (deps: SendMessageDeps) => {
     const taken: TakenPhoto | undefined = attachmentId ? await deps.photos?.take(caller.userId, attachmentId) : undefined;
     const photo = taken?.bytes && photoOf(taken.bytes);
     const current = await availability.read(caller.userId, member);
+    const safety = safetyNotice(text, request);
     const refusal = refusalNotice(current);
     if (refusal) {
-      const answered = refused(messageId, text, refusal, current.state);
+      const answered = refused(messageId, safety, refusal, current.state);
       if (current.state !== 'limit_reached') return answered;
       return async (emit, log) => {
         await answered(emit, log);
@@ -260,9 +284,9 @@ export const sendMessageHandler = (deps: SendMessageDeps) => {
         await usage.addSignal({ ...signalOf(caller, member, now, NO_SIGNALS), overCap: true }).catch(log.error);
       };
     }
-    if (!deps.assistant) return refused(messageId, text, NOTICES.unavailable, 'unavailable');
-    if (!(await usage.takeRequest(caller.userId, now, quota))) return refused(messageId, text, NOTICES.rate, 'rate');
-    if (taken && !photo) return refused(messageId, text, NOTICES.photo, 'photo');
+    if (!deps.assistant) return refused(messageId, safety, NOTICES.unavailable, 'unavailable');
+    if (!(await usage.takeRequest(caller.userId, now, quota))) return refused(messageId, safety, NOTICES.rate, 'rate');
+    if (taken && !photo) return refused(messageId, safety, NOTICES.photo, 'photo');
 
     const limits = await deps.limits();
     const createdAt = now.toISOString();

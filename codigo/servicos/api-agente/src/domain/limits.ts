@@ -24,7 +24,7 @@ export const turnLimitsOf = ({ requestLimits: { durationSeconds, ...limits } }: 
 });
 
 /** Why a request was cut: the `limit` field of the `turn.limited` event. */
-export type TurnLimit = keyof TurnLimits | 'repeatedCall' | 'invalidCall';
+export type TurnLimit = keyof TurnLimits | 'repeatedCall' | 'invalidCall' | 'proposalCorrections';
 
 /** Requests the team sees as stopped by a limit, in the names of the contract (SIN-IA-14). `monthlyCap`: refused, over the cap. */
 export const REQUEST_CUTS = ['toolCalls', 'modelCalls', 'duration', 'inputTokens', 'monthlyCap'] as const;

@@ -1,0 +1,245 @@
+import { describe, expect, it } from 'vitest';
+import { cardOf, conversationOf } from '../chat.ts';
+import { streamErrors } from '../contract.ts';
+import { ScriptedModel, call, say } from '../scripted-model.ts';
+import { PEOPLE, makeWorld } from './world.ts';
+
+const guilherme = PEOPLE.guilherme.userId;
+
+type World = Awaited<ReturnType<typeof makeWorld>>;
+interface Doc {
+  readonly kind: string;
+  readonly id: string;
+  readonly name: string;
+  readonly memberId: string;
+  readonly active?: boolean;
+  readonly cycle?: ReadonlyArray<{ readonly workoutId: string | null }>;
+  readonly days?: ReadonlyArray<{ readonly weekday: string; readonly workoutId: string | null; readonly time?: string | null }>;
+  readonly exercises: ReadonlyArray<{ readonly exerciseId: string; readonly sets: ReadonlyArray<{ readonly loadKg?: number }> }>;
+}
+
+const reps = (count: number, each: number) => Array.from({ length: count }, () => ({ reps: each }));
+const PUSH = { name: 'A · Empurrar', estimatedMinutes: 45, exercises: [{ exerciseId: 'barbell-bench-press', sets: reps(4, 10), restSeconds: 90 }, { exerciseId: 'push-up', sets: [{ reps: 12 }, { reps: 10 }] }] };
+const CORE = { name: 'B · Core', exercises: [{ exerciseId: 'plank', sets: [{ durationSeconds: 40 }, { durationSeconds: 40 }], restSeconds: 45 }] };
+const CYCLE = { name: 'Força', model: 'cycle', workouts: [PUSH, CORE], cycle: [PUSH.name, CORE.name, null] };
+
+const docsOf = ({ healthCommands }: World, kind: string) => ([...healthCommands.repo.docs.values()] as unknown as Doc[]).filter((doc) => doc.kind === kind);
+const activeOf = (world: World, memberId: string) => docsOf(world, 'PLAN').find((plan) => plan.memberId === memberId && plan.active);
+const setup = () => makeWorld(new ScriptedModel());
+
+const propose = async (world: World, args: object, input: string | object = 'monta um treino', user: string = guilherme) => {
+  world.model.add(call('propose_workout_plan', args));
+  const { events } = await world.send(input, user);
+  expect(events.flatMap(streamErrors)).toEqual([]);
+  return { card: cardOf(events), conversationId: conversationOf(events) };
+};
+const refused = async (world: World, args: object, user: string = guilherme) => {
+  world.model.add(call('propose_workout_plan', args), say('Não deu.'));
+  await world.send('pedido', user);
+  return world.lastAnswers()[0]?.content;
+};
+const partsOf = async (world: World, conversationId: string) => (await world.read(conversationId, guilherme)).messages.at(-1).parts;
+
+describe('a workout plan put together on request, with the real services', () => {
+  it('[RF-IA-PLANOS-001] C02 Cartão de proposta', async () => {
+    const world = await setup();
+    const { card } = await propose(world, CYCLE);
+    expect(card).toMatchObject({
+      type: 'proposal',
+      kind: 'workout_plan',
+      title: 'Força',
+      subtitle: 'Ciclo de 3 dias · 2 treinos, 1 folga',
+      noticeKey: 'assistant.proposal.notice',
+      saveEnabled: true,
+      state: 'pending',
+      items: [
+        { title: 'A · Empurrar', detail: 'Dia 1 · 2 exercícios · 45 min', lines: [expect.stringMatching(/^Supino.* · 4 × 10 · 90 s$/), expect.stringMatching(/ · 12, 10 · 90 s$/)] },
+        { title: 'B · Core', detail: 'Dia 2 · 1 exercício', lines: [expect.stringMatching(/^Prancha.* · 2 × 40 s · 45 s$/)] },
+      ],
+    });
+    expect(card).not.toHaveProperty('target');
+    expect(card).not.toHaveProperty('noticeEmphasis');
+    expect(docsOf(world, 'WORKOUT')).toEqual([]);
+  });
+
+  it('[RF-IA-PLANOS-001] C03 Só exercícios da biblioteca', async () => {
+    const world = await setup();
+    const invented = { ...CORE, exercises: [{ exerciseId: 'flying-carpet', sets: reps(3, 10) }] };
+    expect(await refused(world, { ...CYCLE, workouts: [PUSH, invented] })).toContain('not_found');
+  });
+
+  it('[RF-IA-PLANOS-001] C04 Ajustar por conversa', async () => {
+    const world = await setup();
+    const first = await propose(world, CYCLE);
+    const second = await propose(world, { ...CYCLE, workouts: [PUSH], cycle: [PUSH.name] }, { text: 'tira o core', conversationId: first.conversationId });
+    // The model adjusts it from what it asked for, with the ids that the card does not show.
+    expect(JSON.stringify(world.model.requests.at(-1)?.messages)).toContain('barbell-bench-press');
+    expect((await world.read(first.conversationId, guilherme)).messages[1].parts[0]).toMatchObject({ state: 'superseded' });
+    expect(second.card).toMatchObject({ items: [{ title: 'A · Empurrar' }] });
+    expect(docsOf(world, 'WORKOUT')).toEqual([]);
+  });
+
+  it('[RF-IA-PLANOS-001] C09 Proposta expira: outro pedido, que não é ajuste dela', async () => {
+    const world = await setup();
+    const { card, conversationId } = await propose(world, CYCLE);
+    world.model.add(say('Três pessoas.'));
+    await world.send({ conversationId, text: 'quantos somos?' }, guilherme);
+    // While it was being answered, the model did not take it for one that ran out of time.
+    expect(JSON.stringify(world.model.requests.at(-1)?.messages)).toContain('superseded');
+    expect((await world.read(conversationId, guilherme)).messages[1].parts[0]).toMatchObject({ state: 'expired' });
+    expect(await world.touch(card.pendingActionId, 'confirm', guilherme)).not.toBe('saved');
+    expect(docsOf(world, 'WORKOUT')).toEqual([]);
+    // It can still be adjusted, and is then replaced.
+    await propose(world, { ...CYCLE, workouts: [PUSH], cycle: [PUSH.name] }, { text: 'tira o core do plano', conversationId });
+    expect((await world.read(conversationId, guilherme)).messages[1].parts[0]).toMatchObject({ state: 'superseded' });
+  });
+
+  it('[RF-IA-PLANOS-001] C06 Salvar', async () => {
+    const world = await setup();
+    const { guilhermeId } = world.family;
+    await propose(world, { ...CYCLE, name: 'Antigo' }).then(({ card }) => world.touch(card.pendingActionId, 'confirm', guilherme));
+    const old = activeOf(world, guilhermeId);
+    const { card, conversationId } = await propose(world, CYCLE);
+    expect(await world.touch(card.pendingActionId, 'confirm', guilherme)).toBe('saved');
+    expect(await world.touch(card.pendingActionId, 'confirm', guilherme)).toBe('saved');
+    const plan = activeOf(world, guilhermeId);
+    expect(plan?.name).toBe('Força');
+    expect(plan?.cycle?.map(({ workoutId }) => docsOf(world, 'WORKOUT').find(({ id }) => id === workoutId)?.name)).toEqual(['A · Empurrar', 'B · Core', undefined]);
+    expect(docsOf(world, 'PLAN').find(({ id }) => id === old?.id)?.active).toBe(false);
+    expect(docsOf(world, 'WORKOUT')).toHaveLength(4);
+    expect(await partsOf(world, conversationId)).toMatchObject([{ state: 'saved', link: { destination: 'health.plan', entityId: guilhermeId } }]);
+    expect((await world.actionsOf(guilherme)).items.map(({ summary, outcome }) => `${summary} (${outcome})`)).toEqual(expect.arrayContaining(['Novo treino: A · Empurrar (done)', 'Criar plano de treino: Força (done)']));
+  });
+
+  it('[RF-IA-PLANOS-001] C07 Tudo ou nada', async () => {
+    const world = await setup();
+    const { card, conversationId } = await propose(world, CYCLE);
+    world.refusing.add('SetWorkoutPlan');
+    expect(await world.touch(card.pendingActionId, 'confirm', guilherme)).toBe('failed');
+    expect(docsOf(world, 'WORKOUT')).toEqual([]);
+    expect(await partsOf(world, conversationId)).toMatchObject([{ type: 'proposal', state: 'pending' }, { messageKey: 'assistant.proposal.saveFailedPlan' }]);
+    expect((await world.actionsOf(guilherme)).items.filter(({ undone }) => undone)).toHaveLength(2);
+    // Another touch creates everything again: the first ones are gone.
+    world.refusing.clear();
+    expect(await world.touch(card.pendingActionId, 'confirm', guilherme)).toBe('saved');
+    expect(docsOf(world, 'WORKOUT')).toHaveLength(2);
+    expect(activeOf(world, world.family.guilhermeId)?.cycle?.[0]?.workoutId).toBe(docsOf(world, 'WORKOUT').find(({ name }) => name === PUSH.name)?.id);
+    expect((await world.actionsOf(guilherme)).items.filter(({ undone }) => undone)).toEqual([]);
+  });
+
+  it('what could not be taken back is said, and another touch does not save it twice', async () => {
+    const world = await setup();
+    const { card, conversationId } = await propose(world, CYCLE);
+    world.refusing.add('SetWorkoutPlan').add('DeleteWorkout');
+    expect(await world.touch(card.pendingActionId, 'confirm', guilherme)).toBe('failed');
+    world.refusing.clear();
+    expect(await world.touch(card.pendingActionId, 'confirm', guilherme)).toBe('failed');
+    expect(docsOf(world, 'WORKOUT')).toHaveLength(2);
+    expect(await partsOf(world, conversationId)).toMatchObject([
+      { type: 'proposal', state: 'discarded' },
+      { type: 'result_card', title: 'Novo treino: A · Empurrar' },
+      { type: 'result_card', title: 'Novo treino: B · Core' },
+      { type: 'notice', messageKey: 'assistant.error.partial', params: { item: 'Criar plano de treino: Força' } },
+    ]);
+  });
+
+  it('an answer that was lost undoes nothing, and another touch goes on without saving anything twice', async () => {
+    for (const command of ['SetWorkoutPlan', 'CreateWorkout']) {
+      const world = await setup();
+      const { guilhermeId } = world.family;
+      const { card, conversationId } = await propose(world, CYCLE);
+      world.lost.add(command);
+      expect(await world.touch(card.pendingActionId, 'confirm', guilherme)).toBe('failed');
+      const parts = await partsOf(world, conversationId);
+      expect(parts[0]).toMatchObject({ type: 'proposal', state: 'pending' });
+      if (command === 'SetWorkoutPlan') {
+        // The plan was saved after all: its workouts are still there.
+        expect(activeOf(world, guilhermeId)?.cycle?.filter(({ workoutId }) => workoutId)).toHaveLength(2);
+        expect(parts.slice(1)).toMatchObject([{ type: 'result_card' }, { type: 'result_card' }, { messageKey: 'assistant.error.partial', params: { item: 'Criar plano de treino: Força' } }]);
+      }
+      world.lost.clear();
+      expect(await world.touch(card.pendingActionId, 'confirm', guilherme)).toBe('saved');
+      expect(docsOf(world, 'WORKOUT')).toHaveLength(2);
+      expect(docsOf(world, 'PLAN')).toHaveLength(1);
+      expect(activeOf(world, guilhermeId)?.cycle?.filter(({ workoutId }) => workoutId)).toHaveLength(2);
+      expect(await partsOf(world, conversationId)).toMatchObject([{ type: 'proposal', state: 'saved' }]);
+      expect(await partsOf(world, conversationId)).toHaveLength(1);
+    }
+  });
+
+  it('discarded after an answer that was lost, the record still says what was made', async () => {
+    const world = await setup();
+    const { card } = await propose(world, CYCLE);
+    world.lost.add('SetWorkoutPlan');
+    await world.touch(card.pendingActionId, 'confirm', guilherme);
+    expect(await world.touch(card.pendingActionId, 'reject', guilherme)).toBe('discarded');
+    expect(docsOf(world, 'WORKOUT')).toHaveLength(2);
+    const outcomes = (await world.actionsOf(guilherme)).items.map(({ summary, outcome }) => `${summary} (${outcome})`);
+    expect(outcomes).toEqual(expect.arrayContaining(['Novo treino: A · Empurrar (done)', 'Novo treino: B · Core (done)', 'Criar plano de treino: Força (failed)']));
+  });
+
+  it('[RF-IA-PLANOS-001] C08 Descartar', async () => {
+    const world = await setup();
+    const { card } = await propose(world, CYCLE);
+    expect(await world.touch(card.pendingActionId, 'reject', guilherme)).toBe('discarded');
+    expect(docsOf(world, 'WORKOUT')).toEqual([]);
+  });
+
+  it('[RF-IA-PLANOS-001] C09 Proposta expira', async () => {
+    const world = await setup();
+    const { card, conversationId } = await propose(world, CYCLE);
+    world.wait(30 * 60_000);
+    expect(await partsOf(world, conversationId)).toMatchObject([{ state: 'expired' }]);
+    expect(await world.touch(card.pendingActionId, 'confirm', guilherme)).toBe('expired');
+  });
+
+  it('[RF-IA-PLANOS-001] C10 Cargas', async () => {
+    const world = await setup();
+    const { guilhermeId } = world.family;
+    const session = (sessionId: string, performedAt: string, sets: readonly object[]) =>
+      world.onScreen(PEOPLE.guilherme, 'health', 'LogWorkoutSession', { memberId: guilhermeId, sessionId, workoutId: null, performedAt, exercises: [{ exerciseId: 'barbell-bench-press', sets }] });
+    await session('01JEXAMPLESESSION000000001', '2026-11-24T12:00:00Z', [{ setIndex: 0, reps: 10, loadKg: 60 }]);
+    await session('01JEXAMPLESESSION000000002', '2026-12-01T12:00:00Z', [{ setIndex: 0, reps: 10, loadKg: 40 }, { setIndex: 1, reps: 8, loadKg: 42.5 }]);
+    const { card } = await propose(world, CYCLE);
+    expect(card).toMatchObject({ items: [{ lines: [expect.stringContaining('4 × 10 · 40 kg, 42,5 kg, 42,5 kg, 42,5 kg · 90 s'), expect.not.stringContaining('kg')] }, {}] });
+    expect(await world.touch(card.pendingActionId, 'confirm', guilherme)).toBe('saved');
+    expect(docsOf(world, 'WORKOUT').find(({ name }) => name === PUSH.name)?.exercises[0]?.sets.map(({ loadKg }) => loadKg)).toEqual([40, 42.5, 42.5, 42.5]);
+    // A set without load keeps its place, and does not take the one of the next.
+    await session('01JEXAMPLESESSION000000003', '2026-12-02T12:00:00Z', [{ setIndex: 0, reps: 10 }, { setIndex: 1, reps: 10, loadKg: 40 }, { setIndex: 2, reps: 8, loadKg: 50 }]);
+    await world.touch((await propose(world, CYCLE)).card.pendingActionId, 'confirm', guilherme);
+    expect(docsOf(world, 'WORKOUT').filter(({ name }) => name === PUSH.name).at(-1)?.exercises[0]?.sets.map(({ loadKg }) => loadKg)).toEqual([undefined, 40, 50, 50]);
+    const withLoad = { ...PUSH, exercises: [{ exerciseId: 'push-up', sets: [{ reps: 10, loadKg: 20 }] }] };
+    expect(await refused(world, { ...CYCLE, workouts: [withLoad, CORE] })).toContain('additional properties');
+  });
+
+  it('[RF-IA-PLANOS-001] C12 Para o dependente', async () => {
+    const world = await setup();
+    const { liaId } = world.family;
+    const days = [{ weekday: 'thu', workout: PUSH.name }, { weekday: 'mon', workout: PUSH.name, time: '07:00' }];
+    const { card } = await propose(world, { memberId: liaId, name: 'Da Lia', model: 'weekly', workouts: [PUSH], days });
+    expect(card).toMatchObject({ target: { memberId: liaId, displayName: 'Lia' }, subtitle: 'Por dia da semana · 1 treino', noticeKey: 'assistant.proposal.notice', noticeEmphasis: true, items: [{ detail: 'segunda-feira 07:00, quinta-feira · 2 exercícios · 45 min' }] });
+    expect(await world.touch(card.pendingActionId, 'confirm', guilherme)).toBe('saved');
+    const workoutId = docsOf(world, 'WORKOUT')[0]?.id;
+    expect(activeOf(world, liaId)?.days?.filter((day) => day.workoutId)).toMatchObject([{ weekday: 'mon', workoutId, time: '07:00' }, { weekday: 'thu', workoutId }]);
+  });
+
+  it('[RF-IA-PLANOS-001] C13 Sem permissão', async () => {
+    const world = await setup();
+    expect(await refused(world, { ...CYCLE, memberId: world.family.marinaId }, PEOPLE.lia.userId)).toContain('"denied"');
+    expect((await propose(world, CYCLE, 'monta para mim', PEOPLE.lia.userId)).card).toMatchObject({ noticeEmphasis: true });
+  });
+
+  it('that does not hold together goes back to the model, with what is wrong', async () => {
+    const world = await setup();
+    const superset = { ...PUSH, exercises: [{ ...PUSH.exercises[0], supersetGroup: 1 }] };
+    const problems: ReadonlyArray<readonly [object, string]> = [
+      [{ ...CYCLE, workouts: [PUSH, PUSH] }, 'its own name'],
+      [{ ...CYCLE, cycle: [PUSH.name] }, 'in no day of the plan'],
+      [{ ...CYCLE, cycle: [PUSH.name, CORE.name, 'C'] }, 'not the name of a workout'],
+      [{ ...CYCLE, model: 'weekly' }, 'takes \\"days\\"'],
+      [{ ...CYCLE, workouts: [superset, CORE] }, '2 to 4 exercises in a row'],
+      [{ ...CYCLE, workouts: [PUSH, { ...CORE, exercises: [{ exerciseId: 'plank', sets: reps(3, 10) }] }] }, 'needs durationSeconds'],
+    ];
+    for (const [args, problem] of problems) expect(await refused(world, args)).toContain(problem);
+  });
+});
