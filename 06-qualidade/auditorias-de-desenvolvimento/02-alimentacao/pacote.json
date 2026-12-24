@@ -610,7 +610,8 @@
     "TEXTO:shopping.title": "e981797447de43b8",
     "TEXTO:shopping.toBuy": "ae3592296ae187eb",
     "TEXTO:shopping.viewList": "351e5118cf28de1e",
-    "TEXTO:shopping.viewMenu": "3bf7858019d82f0c"
+    "TEXTO:shopping.viewMenu": "3bf7858019d82f0c",
+    "TEXTO:shell.loadingModule": "4e91a129f666f92c"
   },
   "mudancas": [
     {
@@ -4563,6 +4564,15 @@
       "sha": "8bb7ebf98",
       "de": "63354b8cd7c26da7",
       "para": "16cb68ed7d45635d"
+    },
+    {
+      "item": "TEXTO:shell.loadingModule",
+      "classe": "mecanica",
+      "ref": "DIV-1600",
+      "em": "2026-12-24T12:11:44",
+      "sha": "93f60180d",
+      "de": "",
+      "para": "4e91a129f666f92c"
     }
   ]
 }

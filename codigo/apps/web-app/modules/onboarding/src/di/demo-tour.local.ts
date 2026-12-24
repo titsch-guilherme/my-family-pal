@@ -18,6 +18,7 @@ const GRAMS: PageText = { title: 'Meta em gramas', body: 'Defina proteína, carb
 
 const everyDestination = TOUR.pages.flatMap((page) => (page.destination ? [page.destination] : []));
 const tour = (): readonly PageView[] => allPages(TOUR, everyDestination).map(pageView);
+const asNew = (page: PageView): PageView => ({ ...page, isNew: true, firstTime: false });
 const news = (id: 'nutrition' | 'health', ...entries: readonly PageText[]): PageView => ({ key: id, scene: id, kicker: newsKicker(moduleName(id), entries.length), entries, firstTime: false });
 
 const STATES: Readonly<Record<string, () => DemoTour>> = {
@@ -27,11 +28,11 @@ const STATES: Readonly<Record<string, () => DemoTour>> = {
   saude: () => ({ pages: tour(), start: 3 }),
   tarefas: () => ({ pages: tour(), start: 4 }),
   assistente: () => ({ pages: tour(), start: 5 }),
-  continuar: () => ({ pages: tour().slice(3) }),
+  continuar: () => ({ pages: tour().slice(3).map(asNew) }),
   novidade: () => ({ pages: [news('nutrition', SHOPPING)] }),
   novidades: () => ({ pages: [news('nutrition', SHOPPING), news('health', TIMED)] }),
   acumuladas: () => ({ pages: [news('nutrition', SHOPPING, GRAMS)] }),
-  moduloNovo: () => ({ pages: tour().slice(4, 5).map((page) => ({ ...page, isNew: true, firstTime: false })) }),
+  moduloNovo: () => ({ pages: tour().slice(4, 5).map(asNew) }),
   movimentoReduzido: () => ({ pages: tour(), start: 2, still: true }),
 };
 

@@ -61,7 +61,22 @@ describe("operators' pool (ADR-0060)", () => {
       RefreshTokenValidity: 480,
       SupportedIdentityProviders: ['COGNITO'],
     });
-    template.resourceCountIs('AWS::Cognito::ManagedLoginBranding', 1);
+    // One for the dashboard and one for each AI client: without it the managed login answers with an error page.
+    template.resourceCountIs('AWS::Cognito::ManagedLoginBranding', 3);
+  });
+
+  it('RF-BKO-MCP-001 C04 has one app client for each registered AI client, only with the scope of the MCP server', () => {
+    template.hasResourceProperties('AWS::Cognito::UserPoolResourceServer', { Identifier: 'https://admin.dev.my-family-pal.com/mcp', Scopes: [Match.objectLike({ ScopeName: 'use' })] });
+    const clients = Object.values(template.findResources('AWS::Cognito::UserPoolClient')).map((c) => c['Properties']).filter((c) => c.ClientName.startsWith('mcp-'));
+    expect(clients.map((c) => [c.ClientName, c.CallbackURLs])).toEqual([
+      ['mcp-claude-code', ['http://localhost:8765/callback']],
+      ['mcp-claude-ai', ['https://claude.ai/api/mcp/auth_callback']],
+    ]);
+    for (const client of clients) {
+      expect(client).toMatchObject({ GenerateSecret: false, AllowedOAuthFlows: ['code'], AccessTokenValidity: 60, RefreshTokenValidity: 480, EnableTokenRevocation: true });
+      expect(client.AllowedOAuthScopes).toHaveLength(1);
+      expect(JSON.stringify(client.AllowedOAuthScopes)).toContain('/use');
+    }
   });
 
   it('has the four roles and makes the first operator a platform administrator', () => {

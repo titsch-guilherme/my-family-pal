@@ -19,7 +19,7 @@ Servidor MCP do backoffice: expõe cada operação da API de gestão como ferram
 | Módulos | uma ferramenta por contrato de `codigo/contratos/*/admin` (87 em 2026-12-24) |
 | URL | `https://admin.my-family-pal.com/mcp` (dev: `https://admin.dev.my-family-pal.com/mcp`) |
 | Dono | A definir |
-| Status | em implementação: servidor pronto (RF-BKO-MCP-001 a 006 e 008), ainda sem publicação em `dev` |
+| Status | em implementação: servidor pronto (RF-BKO-MCP-001 a 006 e 008) e publicado em `dev` |
 
 ## Requisitos de origem
 
@@ -35,7 +35,7 @@ Servidor MCP do backoffice: expõe cada operação da API de gestão como ferram
 
 | Falta | Onde |
 |---|---|
-| Publicar em `dev`: clientes `mcp-*` e escopo `<endereço do MCP>/use` no pool (DEC-1463), audiência na API de gestão, rotas `/mcp` e dos metadados | `RF-BKO-MCP-001` |
-| Página de aprovação com a passkey para uma ação (DEC-1460) e a cobrança dela na API para o canal `mcp` | `RF-BKO-MCP-004` C03 |
+| Conferir em `dev` o login de um cliente real, até a chamada de uma ferramenta | `RF-BKO-MCP-001` |
+| Página de aprovação com a passkey para uma ação (DEC-1460); até lá, a API e o servidor recusam essas ações no canal `mcp` | `RF-BKO-MCP-004` C03 |
 | `reveal_sensitive_data` em duas etapas (DIV-1460) | `RF-BKO-MCP-005` C03 |
 | Lista de clientes conectados e desconexão | `RF-BKO-MCP-007` |

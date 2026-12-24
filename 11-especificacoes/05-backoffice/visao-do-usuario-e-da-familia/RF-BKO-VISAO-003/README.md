@@ -4,7 +4,7 @@ status: gerado
 rf: RF-BKO-VISAO-003
 deriva_de: [01-requisitos-funcionais/05-backoffice/capacidades/visao-do-usuario-e-da-familia]
 afeta: [servico-identidade-familia, servico-alimentacao, servico-saude, web-admin-app]
-atualizado: 2026-12-23
+atualizado: 2026-12-24
 ---
 
 # RF-BKO-VISAO-003 — Ficha da família

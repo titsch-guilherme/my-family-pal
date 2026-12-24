@@ -18,6 +18,9 @@ export const PT_BR = {
     menuSection: 'Cardápio',
     diary: 'Diário',
   },
+  shell: {
+    loadingModule: (module: string) => `Carregando ${module}…`,
+  },
   menu: {
     skeletonBody: 'Cardápio semanal da família. (esqueleto)',
     empty: 'Cardápio da semana vazio',
@@ -255,6 +258,9 @@ export const EN_US: Texts = {
     nutrition: 'Nutrition',
     menuSection: 'Menu',
     diary: 'Diary',
+  },
+  shell: {
+    loadingModule: (module: string) => `Loading ${module}…`,
   },
   menu: {
     skeletonBody: "The family's weekly menu. (skeleton)",

@@ -580,6 +580,396 @@
       "sha": "13f6f2b6",
       "capturado_em": "2026-12-24T06:53:37",
       "origem": "playwright"
+    },
+    {
+      "arquivo": "web-bko-uso-do-assistente-config-expanded.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "UsoDoAssistente",
+      "estado": "config",
+      "rfs": [
+        "RF-BKO-USOIA-001",
+        "RF-BKO-USOIA-002",
+        "RF-BKO-USOIA-004",
+        "RF-BKO-USOIA-006"
+      ],
+      "criterios": [
+        "RF-BKO-USOIA-001:C01",
+        "RF-BKO-USOIA-004:C03",
+        "RF-BKO-USOIA-006:C01"
+      ],
+      "tamanho": "expanded",
+      "tema": "claro",
+      "descricao": "Teto e limites",
+      "roteiro": "bko-uso-do-assistente-config",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 31378)",
+      "sha": "f17f6e6d",
+      "capturado_em": "2026-12-24T11:39:29",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-bko-uso-do-assistente-config-large.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "UsoDoAssistente",
+      "estado": "config",
+      "rfs": [
+        "RF-BKO-USOIA-001",
+        "RF-BKO-USOIA-002",
+        "RF-BKO-USOIA-004",
+        "RF-BKO-USOIA-006"
+      ],
+      "criterios": [
+        "RF-BKO-USOIA-001:C01",
+        "RF-BKO-USOIA-004:C03",
+        "RF-BKO-USOIA-006:C01"
+      ],
+      "tamanho": "large",
+      "tema": "claro",
+      "descricao": "Teto e limites",
+      "roteiro": "bko-uso-do-assistente-config",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 31378)",
+      "sha": "f17f6e6d",
+      "capturado_em": "2026-12-24T11:39:31",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-bko-uso-do-assistente-config-leitura-expanded.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "UsoDoAssistente",
+      "estado": "configLeitura",
+      "rfs": [
+        "RF-BKO-USOIA-001"
+      ],
+      "criterios": [
+        "RF-BKO-USOIA-001:C02"
+      ],
+      "tamanho": "expanded",
+      "tema": "claro",
+      "descricao": "Teto e limites para Suporte e Leitura",
+      "roteiro": "bko-uso-do-assistente-config-leitura",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 31378)",
+      "sha": "f17f6e6d",
+      "capturado_em": "2026-12-24T11:40:16",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-bko-uso-do-assistente-config-leitura-large.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "UsoDoAssistente",
+      "estado": "configLeitura",
+      "rfs": [
+        "RF-BKO-USOIA-001"
+      ],
+      "criterios": [
+        "RF-BKO-USOIA-001:C02"
+      ],
+      "tamanho": "large",
+      "tema": "claro",
+      "descricao": "Teto e limites para Suporte e Leitura",
+      "roteiro": "bko-uso-do-assistente-config-leitura",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 31378)",
+      "sha": "f17f6e6d",
+      "capturado_em": "2026-12-24T11:40:19",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-bko-uso-do-assistente-familias-expanded.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "UsoDoAssistente",
+      "estado": "familias",
+      "rfs": [
+        "RF-BKO-USOIA-001",
+        "RF-BKO-USOIA-003"
+      ],
+      "criterios": [],
+      "tamanho": "expanded",
+      "tema": "claro",
+      "descricao": "Exceções por família",
+      "roteiro": "bko-uso-do-assistente-familias",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 31378)",
+      "sha": "f17f6e6d",
+      "capturado_em": "2026-12-24T11:40:22",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-bko-uso-do-assistente-familias-large.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "UsoDoAssistente",
+      "estado": "familias",
+      "rfs": [
+        "RF-BKO-USOIA-001",
+        "RF-BKO-USOIA-003"
+      ],
+      "criterios": [],
+      "tamanho": "large",
+      "tema": "claro",
+      "descricao": "Exceções por família",
+      "roteiro": "bko-uso-do-assistente-familias",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 31378)",
+      "sha": "f17f6e6d",
+      "capturado_em": "2026-12-24T11:40:24",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-bko-uso-do-assistente-fora-da-faixa-expanded.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "UsoDoAssistente",
+      "estado": "foraDaFaixa",
+      "rfs": [
+        "RF-BKO-USOIA-002",
+        "RF-BKO-USOIA-004"
+      ],
+      "criterios": [
+        "RF-BKO-USOIA-002:C03",
+        "RF-BKO-USOIA-004:C02"
+      ],
+      "tamanho": "expanded",
+      "tema": "claro",
+      "descricao": "Teto e limite fora da faixa",
+      "roteiro": "bko-uso-do-assistente-fora-da-faixa",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 31378)",
+      "sha": "f17f6e6d",
+      "capturado_em": "2026-12-24T11:39:59",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-bko-uso-do-assistente-fora-da-faixa-large.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "UsoDoAssistente",
+      "estado": "foraDaFaixa",
+      "rfs": [
+        "RF-BKO-USOIA-002",
+        "RF-BKO-USOIA-004"
+      ],
+      "criterios": [
+        "RF-BKO-USOIA-002:C03",
+        "RF-BKO-USOIA-004:C02"
+      ],
+      "tamanho": "large",
+      "tema": "claro",
+      "descricao": "Teto e limite fora da faixa",
+      "roteiro": "bko-uso-do-assistente-fora-da-faixa",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 31378)",
+      "sha": "f17f6e6d",
+      "capturado_em": "2026-12-24T11:40:03",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-bko-uso-do-assistente-impacto-expanded.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "UsoDoAssistente",
+      "estado": "impacto",
+      "rfs": [
+        "RF-BKO-USOIA-002"
+      ],
+      "criterios": [
+        "RF-BKO-USOIA-002:C02"
+      ],
+      "tamanho": "expanded",
+      "tema": "claro",
+      "descricao": "Teto mais baixo: aviso de impacto",
+      "roteiro": "bko-uso-do-assistente-impacto",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 31378)",
+      "sha": "f17f6e6d",
+      "capturado_em": "2026-12-24T11:39:35",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-bko-uso-do-assistente-impacto-large.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "UsoDoAssistente",
+      "estado": "impacto",
+      "rfs": [
+        "RF-BKO-USOIA-002"
+      ],
+      "criterios": [
+        "RF-BKO-USOIA-002:C02"
+      ],
+      "tamanho": "large",
+      "tema": "claro",
+      "descricao": "Teto mais baixo: aviso de impacto",
+      "roteiro": "bko-uso-do-assistente-impacto",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 31378)",
+      "sha": "f17f6e6d",
+      "capturado_em": "2026-12-24T11:39:39",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-bko-uso-do-assistente-impacto-limite-expanded.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "UsoDoAssistente",
+      "estado": "impactoLimite",
+      "rfs": [
+        "RF-BKO-USOIA-004"
+      ],
+      "criterios": [
+        "RF-BKO-USOIA-004:C01"
+      ],
+      "tamanho": "expanded",
+      "tema": "claro",
+      "descricao": "Limite do pedido: cortes em 7 dias",
+      "roteiro": "bko-uso-do-assistente-impacto-limite",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 31378)",
+      "sha": "f17f6e6d",
+      "capturado_em": "2026-12-24T11:39:50",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-bko-uso-do-assistente-impacto-limite-large.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "UsoDoAssistente",
+      "estado": "impactoLimite",
+      "rfs": [
+        "RF-BKO-USOIA-004"
+      ],
+      "criterios": [
+        "RF-BKO-USOIA-004:C01"
+      ],
+      "tamanho": "large",
+      "tema": "claro",
+      "descricao": "Limite do pedido: cortes em 7 dias",
+      "roteiro": "bko-uso-do-assistente-impacto-limite",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 31378)",
+      "sha": "f17f6e6d",
+      "capturado_em": "2026-12-24T11:39:54",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-bko-uso-do-assistente-impacto-sobe-expanded.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "UsoDoAssistente",
+      "estado": "impactoSobe",
+      "rfs": [
+        "RF-BKO-USOIA-002"
+      ],
+      "criterios": [
+        "RF-BKO-USOIA-002:C01"
+      ],
+      "tamanho": "expanded",
+      "tema": "claro",
+      "descricao": "Teto mais alto: famílias que voltam",
+      "roteiro": "bko-uso-do-assistente-impacto-sobe",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 31378)",
+      "sha": "f17f6e6d",
+      "capturado_em": "2026-12-24T11:39:43",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-bko-uso-do-assistente-impacto-sobe-large.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "UsoDoAssistente",
+      "estado": "impactoSobe",
+      "rfs": [
+        "RF-BKO-USOIA-002"
+      ],
+      "criterios": [
+        "RF-BKO-USOIA-002:C01"
+      ],
+      "tamanho": "large",
+      "tema": "claro",
+      "descricao": "Teto mais alto: famílias que voltam",
+      "roteiro": "bko-uso-do-assistente-impacto-sobe",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 31378)",
+      "sha": "f17f6e6d",
+      "capturado_em": "2026-12-24T11:39:47",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-bko-uso-do-assistente-painel-expanded.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "UsoDoAssistente",
+      "estado": "painel",
+      "rfs": [
+        "RF-BKO-USOIA-005"
+      ],
+      "criterios": [
+        "RF-BKO-USOIA-005:C02",
+        "RF-BKO-USOIA-005:C03"
+      ],
+      "tamanho": "expanded",
+      "tema": "claro",
+      "descricao": "Visão do mês",
+      "roteiro": "bko-uso-do-assistente-painel",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 31378)",
+      "sha": "f17f6e6d",
+      "capturado_em": "2026-12-24T11:39:24",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-bko-uso-do-assistente-painel-large.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "UsoDoAssistente",
+      "estado": "painel",
+      "rfs": [
+        "RF-BKO-USOIA-005"
+      ],
+      "criterios": [
+        "RF-BKO-USOIA-005:C02",
+        "RF-BKO-USOIA-005:C03"
+      ],
+      "tamanho": "large",
+      "tema": "claro",
+      "descricao": "Visão do mês",
+      "roteiro": "bko-uso-do-assistente-painel",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 31378)",
+      "sha": "f17f6e6d",
+      "capturado_em": "2026-12-24T11:39:26",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-bko-uso-do-assistente-salvo-expanded.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "UsoDoAssistente",
+      "estado": "salvo",
+      "rfs": [
+        "RF-BKO-USOIA-002",
+        "RF-BKO-USOIA-006"
+      ],
+      "criterios": [],
+      "tamanho": "expanded",
+      "tema": "claro",
+      "descricao": "Mudança salva",
+      "roteiro": "bko-uso-do-assistente-salvo",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 31378)",
+      "sha": "f17f6e6d",
+      "capturado_em": "2026-12-24T11:40:08",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-bko-uso-do-assistente-salvo-large.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "UsoDoAssistente",
+      "estado": "salvo",
+      "rfs": [
+        "RF-BKO-USOIA-002",
+        "RF-BKO-USOIA-006"
+      ],
+      "criterios": [],
+      "tamanho": "large",
+      "tema": "claro",
+      "descricao": "Mudança salva",
+      "roteiro": "bko-uso-do-assistente-salvo",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 31378)",
+      "sha": "f17f6e6d",
+      "capturado_em": "2026-12-24T11:40:12",
+      "origem": "playwright"
     }
   ]
 }

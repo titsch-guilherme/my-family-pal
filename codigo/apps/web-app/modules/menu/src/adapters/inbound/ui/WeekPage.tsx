@@ -64,10 +64,29 @@ export function WeekPage() {
     />
   );
 
+  const current = menu.data ?? null;
+  const go = (week: string, d?: string) => void navigate(routes.menu.week(week, d), { replace: true });
+  const header = (
+    <div className="mfp-nutri-day">
+      <IconButton label={t.menu.previousWeek} onClick={() => go(addDays(weekStart, -7))}>
+        <BackIcon />
+      </IconButton>
+      <p ref={title} tabIndex={-1} className="mfp-nutri-day__label">
+        {weekTitle(weekStart, today)}
+        <small>{current ? t.menu.weekLine(weekRange(weekStart), (current.status === 'approved' ? t.menu.statusApproved : t.menu.statusDraft).toLocaleLowerCase()) : weekRange(weekStart)}</small>
+      </p>
+      <IconButton label={t.menu.nextWeek} onClick={() => go(addDays(weekStart, 7))}>
+        <NextIcon />
+      </IconButton>
+    </div>
+  );
+
   if (context.isPending || (menu.isPending && !!context.data) || (noMenu && guide.isPending && !!context.data?.canEdit)) {
     return (
-      <Screen centered gap={4} topBar={topBar()}>
-        <Loading />
+      <Screen centered gap={4} className="mfp-pane--floating" topBar={topBar()}>
+        <DestinationSectionNav className="mfp-nutri-sections" />
+        {header}
+        <Loading shape="week" />
       </Screen>
     );
   }
@@ -80,10 +99,8 @@ export function WeekPage() {
   }
 
   const ctx = context.data;
-  const current = menu.data ?? null;
   const past = isPastWeek(weekStart, today);
   const canEdit = ctx.canEdit && !past;
-  const go = (week: string, d?: string) => void navigate(routes.menu.week(week, d), { replace: true });
   const generating = action.busy && sheet === null && !approveOpen && !replace;
 
   const generate = async (options: { readonly replaceExisting: boolean; readonly includeLateSnack: boolean }) => {
@@ -123,21 +140,6 @@ export function WeekPage() {
   const dayMeals = mealsOf(current, day);
   const relative = relativeDay(day, today);
   const dayLabel = day === today ? t.menu.dayIsToday(dayLong(day)) : dayLong(day);
-
-  const header = (
-    <div className="mfp-nutri-day">
-      <IconButton label={t.menu.previousWeek} onClick={() => go(addDays(weekStart, -7))}>
-        <BackIcon />
-      </IconButton>
-      <p ref={title} tabIndex={-1} className="mfp-nutri-day__label">
-        {weekTitle(weekStart, today)}
-        <small>{current ? t.menu.weekLine(weekRange(weekStart), (current.status === 'approved' ? t.menu.statusApproved : t.menu.statusDraft).toLocaleLowerCase()) : weekRange(weekStart)}</small>
-      </p>
-      <IconButton label={t.menu.nextWeek} onClick={() => go(addDays(weekStart, 7))}>
-        <NextIcon />
-      </IconButton>
-    </div>
-  );
 
   let body: React.ReactNode;
   if (generating) {
@@ -401,7 +403,7 @@ function RepeatWeekSheet(props: { readonly open: boolean; readonly context: Menu
   const loading = results.some((r) => r.isPending && r.fetchStatus !== 'idle');
   return (
     <Sheet open={props.open} title={t.menu.repeatWhichWeek} onClose={props.onClose} closeLabel={t.common.close}>
-      {loading ? <Loading /> : null}
+      {loading ? <Loading shape="list" /> : null}
       {!loading && found.length === 0 ? <p className="mfp-nutri-note">{t.menu.noPastWeeks}</p> : null}
       <ul className="mfp-list">
         {found.map(({ weekStart, menu }) => (
