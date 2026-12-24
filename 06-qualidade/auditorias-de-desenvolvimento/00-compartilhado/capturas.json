@@ -913,9 +913,9 @@
       "descricao": "Sem conexão, tocar em \"Adicionar membro\": Snackbar e nada enfileirado",
       "roteiro": "dados-acao-indisponivel",
       "dados": "app com adaptadores simulados",
-      "sha": "d1310406f",
-      "capturado_em": "2026-12-20T03:42:10",
-      "origem": "swift-snapshot-testing"
+      "sha": "43176b263",
+      "capturado_em": "2026-12-24T08:41:18",
+      "origem": "xctest-render"
     },
     {
       "arquivo": "ios-dados-acao-indisponivel-compact-nativo.png",
@@ -934,9 +934,9 @@
       "descricao": "Sem conexão, tocar em \"Adicionar membro\": Snackbar e nada enfileirado",
       "roteiro": "dados-acao-indisponivel",
       "dados": "app com adaptadores simulados",
-      "sha": "d1310406f",
-      "capturado_em": "2026-12-20T03:42:10",
-      "origem": "swift-snapshot-testing"
+      "sha": "43176b263",
+      "capturado_em": "2026-12-24T08:41:19",
+      "origem": "xctest-render"
     },
     {
       "arquivo": "ios-dados-atualizado-compact-escuro-nativo.png",
@@ -955,9 +955,9 @@
       "descricao": "Fim de puxar para atualizar: a lista fica no mesmo lugar",
       "roteiro": "dados-atualizado",
       "dados": "app com adaptadores simulados",
-      "sha": "d1310406f",
-      "capturado_em": "2026-12-20T03:42:10",
-      "origem": "swift-snapshot-testing"
+      "sha": "43176b263",
+      "capturado_em": "2026-12-24T08:41:19",
+      "origem": "xctest-render"
     },
     {
       "arquivo": "ios-dados-atualizado-compact-nativo.png",
@@ -976,9 +976,9 @@
       "descricao": "Fim de puxar para atualizar: a lista fica no mesmo lugar",
       "roteiro": "dados-atualizado",
       "dados": "app com adaptadores simulados",
-      "sha": "d1310406f",
-      "capturado_em": "2026-12-20T03:42:10",
-      "origem": "swift-snapshot-testing"
+      "sha": "43176b263",
+      "capturado_em": "2026-12-24T08:41:19",
+      "origem": "xctest-render"
     },
     {
       "arquivo": "ios-dados-atualizado-compact.png",
@@ -1016,9 +1016,9 @@
       "descricao": "Família abre com o que está guardado, sem aviso de dado antigo",
       "roteiro": "dados-guardado",
       "dados": "app com adaptadores simulados",
-      "sha": "d1310406f",
-      "capturado_em": "2026-12-20T03:42:10",
-      "origem": "swift-snapshot-testing"
+      "sha": "43176b263",
+      "capturado_em": "2026-12-24T08:41:19",
+      "origem": "xctest-render"
     },
     {
       "arquivo": "ios-dados-guardado-compact-nativo.png",
@@ -1037,9 +1037,9 @@
       "descricao": "Família abre com o que está guardado, sem aviso de dado antigo",
       "roteiro": "dados-guardado",
       "dados": "app com adaptadores simulados",
-      "sha": "d1310406f",
-      "capturado_em": "2026-12-20T03:42:10",
-      "origem": "swift-snapshot-testing"
+      "sha": "43176b263",
+      "capturado_em": "2026-12-24T08:41:19",
+      "origem": "xctest-render"
     },
     {
       "arquivo": "ios-dados-guardado-compact.png",
@@ -1079,9 +1079,9 @@
       "descricao": "Sem conexão: banner com a hora dos dados e \"Adicionar membro\" indisponível",
       "roteiro": "dados-sem-conexao",
       "dados": "app com adaptadores simulados",
-      "sha": "d1310406f",
-      "capturado_em": "2026-12-20T03:42:10",
-      "origem": "swift-snapshot-testing"
+      "sha": "43176b263",
+      "capturado_em": "2026-12-24T08:41:19",
+      "origem": "xctest-render"
     },
     {
       "arquivo": "ios-dados-sem-conexao-compact-nativo.png",
@@ -1102,9 +1102,9 @@
       "descricao": "Sem conexão: banner com a hora dos dados e \"Adicionar membro\" indisponível",
       "roteiro": "dados-sem-conexao",
       "dados": "app com adaptadores simulados",
-      "sha": "d1310406f",
-      "capturado_em": "2026-12-20T03:42:10",
-      "origem": "swift-snapshot-testing"
+      "sha": "43176b263",
+      "capturado_em": "2026-12-24T08:41:19",
+      "origem": "xctest-render"
     },
     {
       "arquivo": "ios-dados-sem-conexao-compact.png",
@@ -1153,9 +1153,9 @@
       "descricao": "Barra inferior no celular: cinco destinos na ordem padrão, Família ativa",
       "roteiro": "nav-barra",
       "dados": "app com adaptadores simulados",
-      "sha": "d1310406f",
-      "capturado_em": "2026-12-20T03:42:10",
-      "origem": "swift-snapshot-testing"
+      "sha": "43176b263",
+      "capturado_em": "2026-12-24T08:41:19",
+      "origem": "xctest-render"
     },
     {
       "arquivo": "ios-nav-barra-compact-nativo.png",
@@ -1184,9 +1184,9 @@
       "descricao": "Barra inferior no celular: cinco destinos na ordem padrão, Família ativa",
       "roteiro": "nav-barra",
       "dados": "app com adaptadores simulados",
-      "sha": "d1310406f",
-      "capturado_em": "2026-12-20T03:42:10",
-      "origem": "swift-snapshot-testing"
+      "sha": "43176b263",
+      "capturado_em": "2026-12-24T08:41:19",
+      "origem": "xctest-render"
     },
     {
       "arquivo": "ios-nav-barra-compact.png",
@@ -1227,9 +1227,9 @@
       "descricao": "A Lia, com a conta vinculada de dependente: os mesmos cinco destinos e Família sem ações",
       "roteiro": "nav-dependente",
       "dados": "app com adaptadores simulados",
-      "sha": "d1310406f",
-      "capturado_em": "2026-12-20T03:42:10",
-      "origem": "swift-snapshot-testing"
+      "sha": "43176b263",
+      "capturado_em": "2026-12-24T08:41:20",
+      "origem": "xctest-render"
     },
     {
       "arquivo": "ios-nav-dependente-compact-nativo.png",
@@ -1249,9 +1249,9 @@
       "descricao": "A Lia, com a conta vinculada de dependente: os mesmos cinco destinos e Família sem ações",
       "roteiro": "nav-dependente",
       "dados": "app com adaptadores simulados",
-      "sha": "d1310406f",
-      "capturado_em": "2026-12-20T03:42:10",
-      "origem": "swift-snapshot-testing"
+      "sha": "43176b263",
+      "capturado_em": "2026-12-24T08:41:20",
+      "origem": "xctest-render"
     },
     {
       "arquivo": "ios-nav-dependente-compact.png",
@@ -1292,9 +1292,9 @@
       "descricao": "Tela de entrada (convite recebido) sem barra, rail nem gaveta",
       "roteiro": "nav-entrada",
       "dados": "app com adaptadores simulados",
-      "sha": "d1310406f",
-      "capturado_em": "2026-12-20T03:42:10",
-      "origem": "swift-snapshot-testing"
+      "sha": "43176b263",
+      "capturado_em": "2026-12-24T08:41:20",
+      "origem": "xctest-render"
     },
     {
       "arquivo": "ios-nav-entrada-compact-nativo.png",
@@ -1313,9 +1313,9 @@
       "descricao": "Tela de entrada (convite recebido) sem barra, rail nem gaveta",
       "roteiro": "nav-entrada",
       "dados": "app com adaptadores simulados",
-      "sha": "d1310406f",
-      "capturado_em": "2026-12-20T03:42:10",
-      "origem": "swift-snapshot-testing"
+      "sha": "43176b263",
+      "capturado_em": "2026-12-24T08:41:20",
+      "origem": "xctest-render"
     },
     {
       "arquivo": "ios-nav-gaveta-expanded-escuro-nativo.png",
@@ -1338,9 +1338,9 @@
       "descricao": "Gaveta em tela larga",
       "roteiro": "nav-gaveta",
       "dados": "app com adaptadores simulados",
-      "sha": "d1310406f",
-      "capturado_em": "2026-12-20T03:42:10",
-      "origem": "swift-snapshot-testing"
+      "sha": "43176b263",
+      "capturado_em": "2026-12-24T08:41:20",
+      "origem": "xctest-render"
     },
     {
       "arquivo": "ios-nav-gaveta-expanded-nativo.png",
@@ -1363,9 +1363,9 @@
       "descricao": "Gaveta em tela larga",
       "roteiro": "nav-gaveta",
       "dados": "app com adaptadores simulados",
-      "sha": "d1310406f",
-      "capturado_em": "2026-12-20T03:42:10",
-      "origem": "swift-snapshot-testing"
+      "sha": "43176b263",
+      "capturado_em": "2026-12-24T08:41:20",
+      "origem": "xctest-render"
     },
     {
       "arquivo": "ios-nav-gaveta-expanded.png",
@@ -1409,9 +1409,9 @@
       "descricao": "Gaveta em tela larga",
       "roteiro": "nav-gaveta",
       "dados": "app com adaptadores simulados",
-      "sha": "d1310406f",
-      "capturado_em": "2026-12-20T03:42:10",
-      "origem": "swift-snapshot-testing"
+      "sha": "43176b263",
+      "capturado_em": "2026-12-24T08:41:20",
+      "origem": "xctest-render"
     },
     {
       "arquivo": "ios-nav-gaveta-large-nativo.png",
@@ -1434,9 +1434,9 @@
       "descricao": "Gaveta em tela larga",
       "roteiro": "nav-gaveta",
       "dados": "app com adaptadores simulados",
-      "sha": "d1310406f",
-      "capturado_em": "2026-12-20T03:42:10",
-      "origem": "swift-snapshot-testing"
+      "sha": "43176b263",
+      "capturado_em": "2026-12-24T08:41:20",
+      "origem": "xctest-render"
     },
     {
       "arquivo": "ios-nav-gaveta-large.png",
@@ -1476,9 +1476,9 @@
       "descricao": "Saúde aberta a partir de \"Mais\": \"Mais\" fica ativo na barra (teste com sete destinos; o app tem cinco)",
       "roteiro": "nav-mais-atual",
       "dados": "app com adaptadores simulados",
-      "sha": "d1310406f",
-      "capturado_em": "2026-12-20T03:42:10",
-      "origem": "swift-snapshot-testing"
+      "sha": "43176b263",
+      "capturado_em": "2026-12-24T08:41:20",
+      "origem": "xctest-render"
     },
     {
       "arquivo": "ios-nav-mais-atual-compact-nativo.png",
@@ -1497,9 +1497,9 @@
       "descricao": "Saúde aberta a partir de \"Mais\": \"Mais\" fica ativo na barra (teste com sete destinos; o app tem cinco)",
       "roteiro": "nav-mais-atual",
       "dados": "app com adaptadores simulados",
-      "sha": "d1310406f",
-      "capturado_em": "2026-12-20T03:42:10",
-      "origem": "swift-snapshot-testing"
+      "sha": "43176b263",
+      "capturado_em": "2026-12-24T08:41:20",
+      "origem": "xctest-render"
     },
     {
       "arquivo": "ios-nav-mais-personalizar-compact-escuro-nativo.png",
@@ -1518,9 +1518,9 @@
       "descricao": "Entrada \"Personalizar navegação\" nas Preferências do próprio perfil (r27 do 01, IDF-P-25)",
       "roteiro": "nav-mais-personalizar",
       "dados": "app com adaptadores simulados",
-      "sha": "d1310406f",
-      "capturado_em": "2026-12-20T03:42:10",
-      "origem": "swift-snapshot-testing"
+      "sha": "43176b263",
+      "capturado_em": "2026-12-24T08:41:21",
+      "origem": "xctest-render"
     },
     {
       "arquivo": "ios-nav-mais-personalizar-compact-nativo.png",
@@ -1539,9 +1539,9 @@
       "descricao": "Entrada \"Personalizar navegação\" nas Preferências do próprio perfil (r27 do 01, IDF-P-25)",
       "roteiro": "nav-mais-personalizar",
       "dados": "app com adaptadores simulados",
-      "sha": "d1310406f",
-      "capturado_em": "2026-12-20T03:42:10",
-      "origem": "swift-snapshot-testing"
+      "sha": "43176b263",
+      "capturado_em": "2026-12-24T08:41:21",
+      "origem": "xctest-render"
     },
     {
       "arquivo": "ios-nav-mais-personalizar-compact.png",
@@ -1581,9 +1581,9 @@
       "descricao": "Ordem salva: a confirmação é a mesma com e sem conexão",
       "roteiro": "nav-ordem-salva",
       "dados": "app com adaptadores simulados",
-      "sha": "d1310406f",
-      "capturado_em": "2026-12-20T03:42:10",
-      "origem": "swift-snapshot-testing"
+      "sha": "43176b263",
+      "capturado_em": "2026-12-24T08:41:21",
+      "origem": "xctest-render"
     },
     {
       "arquivo": "ios-nav-ordem-salva-compact-nativo.png",
@@ -1604,9 +1604,9 @@
       "descricao": "Ordem salva: a confirmação é a mesma com e sem conexão",
       "roteiro": "nav-ordem-salva",
       "dados": "app com adaptadores simulados",
-      "sha": "d1310406f",
-      "capturado_em": "2026-12-20T03:42:10",
-      "origem": "swift-snapshot-testing"
+      "sha": "43176b263",
+      "capturado_em": "2026-12-24T08:41:21",
+      "origem": "xctest-render"
     },
     {
       "arquivo": "ios-nav-personalizar-compact-escuro-nativo.png",
@@ -1626,9 +1626,9 @@
       "descricao": "Personalizar a ordem dos destinos (Início fixo, restaurar padrão)",
       "roteiro": "nav-personalizar",
       "dados": "app com adaptadores simulados",
-      "sha": "d1310406f",
-      "capturado_em": "2026-12-20T03:42:10",
-      "origem": "swift-snapshot-testing"
+      "sha": "43176b263",
+      "capturado_em": "2026-12-24T08:41:21",
+      "origem": "xctest-render"
     },
     {
       "arquivo": "ios-nav-personalizar-compact-nativo.png",
@@ -1648,9 +1648,9 @@
       "descricao": "Personalizar a ordem dos destinos (Início fixo, restaurar padrão)",
       "roteiro": "nav-personalizar",
       "dados": "app com adaptadores simulados",
-      "sha": "d1310406f",
-      "capturado_em": "2026-12-20T03:42:10",
-      "origem": "swift-snapshot-testing"
+      "sha": "43176b263",
+      "capturado_em": "2026-12-24T08:41:21",
+      "origem": "xctest-render"
     },
     {
       "arquivo": "ios-nav-personalizar-compact.png",
@@ -1693,9 +1693,9 @@
       "descricao": "Rail na largura média (foldable, tablet em retrato)",
       "roteiro": "nav-rail",
       "dados": "app com adaptadores simulados",
-      "sha": "d1310406f",
-      "capturado_em": "2026-12-20T03:42:10",
-      "origem": "swift-snapshot-testing"
+      "sha": "43176b263",
+      "capturado_em": "2026-12-24T08:41:21",
+      "origem": "xctest-render"
     },
     {
       "arquivo": "ios-nav-rail-medium-nativo.png",
@@ -1719,9 +1719,9 @@
       "descricao": "Rail na largura média (foldable, tablet em retrato)",
       "roteiro": "nav-rail",
       "dados": "app com adaptadores simulados",
-      "sha": "d1310406f",
-      "capturado_em": "2026-12-20T03:42:10",
-      "origem": "swift-snapshot-testing"
+      "sha": "43176b263",
+      "capturado_em": "2026-12-24T08:41:21",
+      "origem": "xctest-render"
     },
     {
       "arquivo": "ios-nav-rail-medium.png",
@@ -1761,9 +1761,9 @@
       "descricao": "Alimentação com as seções Cardápio, Diário, Receitas e Alimentos",
       "roteiro": "nav-secoes-alimentacao",
       "dados": "app com adaptadores simulados",
-      "sha": "d1310406f",
-      "capturado_em": "2026-12-20T03:42:10",
-      "origem": "swift-snapshot-testing"
+      "sha": "43176b263",
+      "capturado_em": "2026-12-24T08:41:21",
+      "origem": "xctest-render"
     },
     {
       "arquivo": "ios-nav-secoes-alimentacao-compact-nativo.png",
@@ -1782,9 +1782,9 @@
       "descricao": "Alimentação com as seções Cardápio, Diário, Receitas e Alimentos",
       "roteiro": "nav-secoes-alimentacao",
       "dados": "app com adaptadores simulados",
-      "sha": "d1310406f",
-      "capturado_em": "2026-12-20T03:42:10",
-      "origem": "swift-snapshot-testing"
+      "sha": "43176b263",
+      "capturado_em": "2026-12-24T08:41:22",
+      "origem": "xctest-render"
     },
     {
       "arquivo": "ios-nav-secoes-compact-escuro-nativo.png",
@@ -1803,9 +1803,9 @@
       "descricao": "Saúde com as seções Treinos, Objetivos e Medidas no topo",
       "roteiro": "nav-secoes",
       "dados": "app com adaptadores simulados",
-      "sha": "d1310406f",
-      "capturado_em": "2026-12-20T03:42:10",
-      "origem": "swift-snapshot-testing"
+      "sha": "43176b263",
+      "capturado_em": "2026-12-24T08:41:22",
+      "origem": "xctest-render"
     },
     {
       "arquivo": "ios-nav-secoes-compact-nativo.png",
@@ -1824,9 +1824,9 @@
       "descricao": "Saúde com as seções Treinos, Objetivos e Medidas no topo",
       "roteiro": "nav-secoes",
       "dados": "app com adaptadores simulados",
-      "sha": "d1310406f",
-      "capturado_em": "2026-12-20T03:42:10",
-      "origem": "swift-snapshot-testing"
+      "sha": "43176b263",
+      "capturado_em": "2026-12-24T08:41:22",
+      "origem": "xctest-render"
     },
     {
       "arquivo": "ios-nav-secoes-compact.png",
@@ -1864,9 +1864,9 @@
       "descricao": "Seções de Saúde listadas na gaveta",
       "roteiro": "nav-secoes-gaveta",
       "dados": "app com adaptadores simulados",
-      "sha": "d1310406f",
-      "capturado_em": "2026-12-20T03:42:10",
-      "origem": "swift-snapshot-testing"
+      "sha": "43176b263",
+      "capturado_em": "2026-12-24T08:41:22",
+      "origem": "xctest-render"
     },
     {
       "arquivo": "ios-nav-secoes-gaveta-large-nativo.png",
@@ -1885,9 +1885,9 @@
       "descricao": "Seções de Saúde listadas na gaveta",
       "roteiro": "nav-secoes-gaveta",
       "dados": "app com adaptadores simulados",
-      "sha": "d1310406f",
-      "capturado_em": "2026-12-20T03:42:10",
-      "origem": "swift-snapshot-testing"
+      "sha": "43176b263",
+      "capturado_em": "2026-12-24T08:41:22",
+      "origem": "xctest-render"
     },
     {
       "arquivo": "ios-nav-selo-compact-escuro-nativo.png",
@@ -1906,9 +1906,9 @@
       "descricao": "Selo \"1\" em Família pelo convite expirado da Ana, anunciado como \"Família, 1 convite falhou\"",
       "roteiro": "nav-selo",
       "dados": "app com adaptadores simulados",
-      "sha": "d1310406f",
-      "capturado_em": "2026-12-20T03:42:10",
-      "origem": "swift-snapshot-testing"
+      "sha": "43176b263",
+      "capturado_em": "2026-12-24T08:41:22",
+      "origem": "xctest-render"
     },
     {
       "arquivo": "ios-nav-selo-compact-nativo.png",
@@ -1927,9 +1927,9 @@
       "descricao": "Selo \"1\" em Família pelo convite expirado da Ana, anunciado como \"Família, 1 convite falhou\"",
       "roteiro": "nav-selo",
       "dados": "app com adaptadores simulados",
-      "sha": "d1310406f",
-      "capturado_em": "2026-12-20T03:42:10",
-      "origem": "swift-snapshot-testing"
+      "sha": "43176b263",
+      "capturado_em": "2026-12-24T08:41:22",
+      "origem": "xctest-render"
     },
     {
       "arquivo": "ios-nav-selo-compact.png",
@@ -1969,9 +1969,9 @@
       "descricao": "Tela interna no celular: sem a barra de navegação",
       "roteiro": "nav-tela-interna",
       "dados": "app com adaptadores simulados",
-      "sha": "d1310406f",
-      "capturado_em": "2026-12-20T03:42:10",
-      "origem": "swift-snapshot-testing"
+      "sha": "43176b263",
+      "capturado_em": "2026-12-24T08:41:22",
+      "origem": "xctest-render"
     },
     {
       "arquivo": "ios-nav-tela-interna-compact-nativo.png",
@@ -1990,9 +1990,9 @@
       "descricao": "Tela interna no celular: sem a barra de navegação",
       "roteiro": "nav-tela-interna",
       "dados": "app com adaptadores simulados",
-      "sha": "d1310406f",
-      "capturado_em": "2026-12-20T03:42:10",
-      "origem": "swift-snapshot-testing"
+      "sha": "43176b263",
+      "capturado_em": "2026-12-24T08:41:22",
+      "origem": "xctest-render"
     },
     {
       "arquivo": "ios-nav-tela-interna-compact.png",
@@ -2030,9 +2030,9 @@
       "descricao": "Tela interna em janela larga: o rail ou a gaveta continuam",
       "roteiro": "nav-tela-interna-larga",
       "dados": "app com adaptadores simulados",
-      "sha": "d1310406f",
-      "capturado_em": "2026-12-20T03:42:10",
-      "origem": "swift-snapshot-testing"
+      "sha": "43176b263",
+      "capturado_em": "2026-12-24T08:41:23",
+      "origem": "xctest-render"
     },
     {
       "arquivo": "ios-nav-tela-interna-larga-medium-nativo.png",
@@ -2051,9 +2051,9 @@
       "descricao": "Tela interna em janela larga: o rail ou a gaveta continuam",
       "roteiro": "nav-tela-interna-larga",
       "dados": "app com adaptadores simulados",
-      "sha": "d1310406f",
-      "capturado_em": "2026-12-20T03:42:10",
-      "origem": "swift-snapshot-testing"
+      "sha": "43176b263",
+      "capturado_em": "2026-12-24T08:41:23",
+      "origem": "xctest-render"
     },
     {
       "arquivo": "ios-tela-folha-arrastando-compact-nativo.png",
@@ -2072,9 +2072,9 @@
       "descricao": "Folha acompanhando o dedo",
       "roteiro": "tela-folha-arrastando",
       "dados": "app com adaptadores simulados",
-      "sha": "d1310406f",
-      "capturado_em": "2026-12-20T03:42:10",
-      "origem": "swift-snapshot-testing"
+      "sha": "43176b263",
+      "capturado_em": "2026-12-24T08:41:23",
+      "origem": "xctest-render"
     },
     {
       "arquivo": "ios-tela-folha-compact-escuro-nativo.png",
@@ -2091,9 +2091,9 @@
       "descricao": "Folha de ações da receita aberta",
       "roteiro": "tela-folha",
       "dados": "app com adaptadores simulados",
-      "sha": "d1310406f",
-      "capturado_em": "2026-12-20T03:42:10",
-      "origem": "swift-snapshot-testing"
+      "sha": "43176b263",
+      "capturado_em": "2026-12-24T08:41:23",
+      "origem": "xctest-render"
     },
     {
       "arquivo": "ios-tela-folha-compact-nativo.png",
@@ -2110,9 +2110,9 @@
       "descricao": "Folha de ações da receita aberta",
       "roteiro": "tela-folha",
       "dados": "app com adaptadores simulados",
-      "sha": "d1310406f",
-      "capturado_em": "2026-12-20T03:42:10",
-      "origem": "swift-snapshot-testing"
+      "sha": "43176b263",
+      "capturado_em": "2026-12-24T08:41:23",
+      "origem": "xctest-render"
     },
     {
       "arquivo": "ios-tela-folha-medium-escuro-nativo.png",
@@ -2129,9 +2129,9 @@
       "descricao": "Folha de ações da receita aberta",
       "roteiro": "tela-folha",
       "dados": "app com adaptadores simulados",
-      "sha": "d1310406f",
-      "capturado_em": "2026-12-20T03:42:10",
-      "origem": "swift-snapshot-testing"
+      "sha": "43176b263",
+      "capturado_em": "2026-12-24T08:41:23",
+      "origem": "xctest-render"
     },
     {
       "arquivo": "ios-tela-folha-medium-nativo.png",
@@ -2148,9 +2148,9 @@
       "descricao": "Folha de ações da receita aberta",
       "roteiro": "tela-folha",
       "dados": "app com adaptadores simulados",
-      "sha": "d1310406f",
-      "capturado_em": "2026-12-20T03:42:11",
-      "origem": "swift-snapshot-testing"
+      "sha": "43176b263",
+      "capturado_em": "2026-12-24T08:41:23",
+      "origem": "xctest-render"
     },
     {
       "arquivo": "ios-tela-folha-teclado-compact-nativo.png",
@@ -2169,9 +2169,9 @@
       "descricao": "Folha com campo acima do teclado",
       "roteiro": "tela-folha-teclado",
       "dados": "app com adaptadores simulados",
-      "sha": "d1310406f",
-      "capturado_em": "2026-12-20T03:42:11",
-      "origem": "swift-snapshot-testing"
+      "sha": "43176b263",
+      "capturado_em": "2026-12-24T08:41:23",
+      "origem": "xctest-render"
     },
     {
       "arquivo": "ios-tela-formulario-compact-escuro-nativo.png",
@@ -2188,9 +2188,9 @@
       "descricao": "Formulário sem teclado: ação principal no rodapé",
       "roteiro": "tela-formulario",
       "dados": "app com adaptadores simulados",
-      "sha": "d1310406f",
-      "capturado_em": "2026-12-20T03:42:11",
-      "origem": "swift-snapshot-testing"
+      "sha": "43176b263",
+      "capturado_em": "2026-12-24T08:41:23",
+      "origem": "xctest-render"
     },
     {
       "arquivo": "ios-tela-formulario-compact-nativo.png",
@@ -2207,9 +2207,9 @@
       "descricao": "Formulário sem teclado: ação principal no rodapé",
       "roteiro": "tela-formulario",
       "dados": "app com adaptadores simulados",
-      "sha": "d1310406f",
-      "capturado_em": "2026-12-20T03:42:11",
-      "origem": "swift-snapshot-testing"
+      "sha": "43176b263",
+      "capturado_em": "2026-12-24T08:41:24",
+      "origem": "xctest-render"
     },
     {
       "arquivo": "ios-tela-formulario-teclado-compact-nativo.png",
@@ -2228,9 +2228,9 @@
       "descricao": "Teclado aberto: ação encostada nele e campo inteiro",
       "roteiro": "tela-formulario-teclado",
       "dados": "app com adaptadores simulados",
-      "sha": "d1310406f",
-      "capturado_em": "2026-12-20T03:42:11",
-      "origem": "swift-snapshot-testing"
+      "sha": "43176b263",
+      "capturado_em": "2026-12-24T08:41:24",
+      "origem": "xctest-render"
     },
     {
       "arquivo": "ios-tela-treino-teclado-iphone-compact-nativo.png",
@@ -2249,9 +2249,9 @@
       "descricao": "Barra com \"Próximo\" sobre o teclado numérico do iPhone (DEC-632)",
       "roteiro": "tela-treino-teclado-iphone",
       "dados": "app com adaptadores simulados",
-      "sha": "d1310406f",
-      "capturado_em": "2026-12-20T03:42:11",
-      "origem": "swift-snapshot-testing"
+      "sha": "43176b263",
+      "capturado_em": "2026-12-24T08:41:24",
+      "origem": "xctest-render"
     },
     {
       "arquivo": "web-dados-acao-indisponivel-compact-escuro.png",
