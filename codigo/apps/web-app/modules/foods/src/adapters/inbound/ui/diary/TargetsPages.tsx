@@ -108,7 +108,7 @@ export function TargetsPage() {
       </Screen>
     );
   }
-  // RN-ALI-MACRO-017: whoever sees and changes the target sees and changes the daily foods.
+  // RN-ALI-MACRO-017. The prototype `outroAdulto` does not draw it for another adult (DIV-1673).
   const dailyRow = (
     <li>
       <Link to={`${routes.diary.targets()}/daily${q}`} className={listItemClass()}>
@@ -230,15 +230,13 @@ export function TargetsPage() {
             </ul>
           </div>
         ) : null}
-        {/* RF-ALI-MACRO-005: the responsible adult also removes a dependent's target. */}
-        {!params.self ? (
+        {/* RF-ALI-MACRO-005, -013: the responsible adult also removes a dependent's target and sets the daily foods. */}
+        {!params.self && params.member?.kind === 'dependent' ? (
           <ul className="mfp-list">
             {dailyRow}
-            {params.member?.kind === 'dependent' ? (
-              <li>
-                <ListItem as="button" className="mfp-nutri-danger-row" title={t.targets.remove} onClick={() => setRemoveOpen(true)} />
-              </li>
-            ) : null}
+            <li>
+              <ListItem as="button" className="mfp-nutri-danger-row" title={t.targets.remove} onClick={() => setRemoveOpen(true)} />
+            </li>
           </ul>
         ) : null}
       </div>
