@@ -86,6 +86,7 @@ const newRecipe = async (page, { name, category, ingredients }) => {
   }
   await page.getByRole('button', { name: 'Salvar receita' }).click();
   await expect(status(page, 'Receita salva.')).toBeVisible();
+  await expect(page.getByRole('heading', { level: 1, name, exact: true })).toBeVisible();
 };
 
 const generateFirst = async (page) => {
@@ -325,8 +326,10 @@ test('[RF-ALI-COMPRAS-001][RF-ALI-COMPRAS-002][RF-ALI-COMPRAS-003][RF-ALI-COMPRA
   await test.step('com as unidades imperiais, Marina vê o frango em oz e Lia continua em kg (COMPRAS-002 C06)', async () => {
     const units = async (name) => {
       await page.goto(`${env.appUrl}family/preferences`);
+      await main(page).getByRole('button', { name: /^Unidades/ }).click();
       await tick(page.getByRole('radio', { name }));
       await commands.settled();
+      await page.getByRole('dialog', { name: 'Unidades' }).getByRole('button', { name: 'Fechar' }).click();
       await nav(page).getByRole('link', { name: 'Alimentação', exact: true }).click();
       await openList(page);
     };
