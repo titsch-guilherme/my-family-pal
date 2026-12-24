@@ -14,6 +14,8 @@ export interface PendingCommand {
   readonly body: Readonly<Record<string, unknown>>;
   /** What the person asked for in it, one by one, in words: the service says which ones it could not meet. */
   readonly requests?: readonly string[];
+  /** Where the id of what another step of the action created goes in the body: it only exists after the touch. */
+  readonly fills?: ReadonlyArray<{ readonly path: ReadonlyArray<string | number>; readonly step: number }>;
 }
 
 /** What the card shows. Built by the system from the action and the services, never by the model (ADR-0056 §3). */
@@ -44,6 +46,8 @@ export interface ActionStep {
   readonly level: ConfirmationSummary['level'];
   /** Who it is about, when it is about someone. */
   readonly target?: ConfirmationSummary['target'];
+  /** Only of a proposal: takes it back when a later step is not made (ADR-0054 §5). */
+  readonly undo?: PendingCommand;
 }
 
 /** An action the model proposed and only a touch of the person sends out. */
@@ -67,11 +71,13 @@ export interface ProposalContent {
 }
 
 export interface ProposalDraft {
-  /** The exact command of the card. */
-  readonly step: ActionStep;
+  /** The exact commands of the card, in order: all of them are made, or none (ADR-0054 §5). */
+  readonly steps: readonly ActionStep[];
   readonly content: ProposalContent;
   /** Where it is, once saved. */
   readonly link: SavedLink;
+  /** What the model asked for, to make an adjustment from it. */
+  readonly asked: Readonly<Record<string, unknown>>;
 }
 
 export interface SavedLink {
@@ -108,7 +114,9 @@ export interface PendingAction {
   readonly state: 'pending' | 'cancelled' | 'confirmed' | 'done' | 'failed';
   readonly confirmedAt?: string;
   /** Only of a proposal. */
-  readonly proposal?: Pick<ProposalContent, 'kind' | 'saveEnabled'> & { readonly link: SavedLink };
+  readonly proposal?: Pick<ProposalContent, 'kind' | 'saveEnabled'> & Pick<ProposalDraft, 'link' | 'asked'>;
+  /** Times it was taken back after a failure: what is sent again is another command, with another key. */
+  readonly undoneTimes?: number;
 }
 
 export const confirmationCard = (pendingActionId: string, summary: ConfirmationSummary, actor: string, expiresAt: string): MessagePart => ({
@@ -128,10 +136,23 @@ export const proposalCard = (pendingActionId: string, content: ProposalContent, 
   expiresAt,
 });
 
+/** The command with the ids of what was already created. */
+export const filled = ({ fills = [], ...command }: PendingCommand, created: readonly string[]): PendingCommand => {
+  const body = structuredClone(command.body) as Record<string | number, unknown>;
+  for (const { path, step } of fills) {
+    const holder = path.slice(0, -1).reduce((at, key) => at[key] as Record<string | number, unknown>, body);
+    holder[path.at(-1) as string] = created[step];
+  }
+  return { ...command, body };
+};
+
 /** Longer than a command can take: whoever was executing it is gone, and the same key makes it safe to send again. */
 const ABANDONED_AFTER_MS = 60_000;
 
-export const executingUntil = ({ confirmedAt = '', steps }: PendingAction): string => new Date(Date.parse(confirmedAt) + ABANDONED_AFTER_MS * steps.length).toISOString();
+export const executingUntil = ({ confirmedAt = '', steps }: PendingAction): string => {
+  const commands = steps.length + steps.filter(({ undo }) => undo).length;
+  return new Date(Date.parse(confirmedAt) + ABANDONED_AFTER_MS * commands).toISOString();
+};
 
 export const isExpired = (expiresAt: unknown, now: Date): boolean => typeof expiresAt !== 'string' || Date.parse(expiresAt) <= now.getTime();
 

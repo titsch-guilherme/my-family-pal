@@ -9,7 +9,7 @@ import type { AssistantTool, CommandSender, ToolCatalog, ToolContext, ToolOutcom
 import { CATALOG_VERSION, TOOL_DEFINITIONS } from './catalog.generated.ts';
 import { CONFIRMATIONS, leaveFamily } from './confirmations.ts';
 import { MAX_VALUE, textOf } from './labels.ts';
-import { PROPOSALS } from './meal-proposal.ts';
+import { PROPOSALS } from './proposals.ts';
 import { isRefusal, reading, type Refusal } from './reads.ts';
 import { RESULTS, resultCard, unmetIn } from './results.ts';
 import type { ServiceClient, ServiceOutcome } from './service-client.ts';
@@ -150,10 +150,11 @@ const proposed = (definition: ToolDefinition, services: ServiceClient): Assistan
   return async (context, given) => {
     const found = await reading(services, context, (read) => describe(targeted(definition, context, given), context, read));
     if (isRefusal(found)) return outcomeOf(found);
-    const { content, body, line, link } = found;
+    const { content, commands, link } = found;
     const { target } = content;
-    const command = { service, name: operation, body: { ...body, ...paramsFor(definition, context) } };
-    return { state: 'proposed', proposal: { step: { tool: name, command, line, level: 'simple', ...(target ? { target } : {}) }, content, link } };
+    const toSend = ({ name: command, body, fills }: Pick<(typeof commands)[number], 'name' | 'body' | 'fills'>) => ({ service, name: command, body: { ...body, ...paramsFor(definition, context) }, ...(fills ? { fills } : {}) });
+    const steps = commands.map(({ line, undo, ...command }) => ({ tool: name, command: toSend(command), line, level: 'simple' as const, ...(target ? { target } : {}), ...(undo ? { undo: toSend(undo) } : {}) }));
+    return { state: 'proposed', proposal: { steps, content, link, asked: given } };
   };
 };
 

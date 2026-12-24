@@ -1,21 +1,11 @@
-import type { ProposalContent, SavedLink } from '../../../domain/pending-action.ts';
+import type { ProposalContent } from '../../../domain/pending-action.ts';
 import { localTime } from '../../../domain/local-date.ts';
 import type { ToolContext } from '../../../ports/tools.ts';
 import { UNIVERSAL_PORTIONS } from './card-lines.generated.ts';
 import type { Args } from './confirmation-card.ts';
 import { dayLabel, joined, mealLabel, numberLabel, portionLabel, textOf, type Meal } from './labels.ts';
+import type { DescribeProposal } from './proposals.ts';
 import { invalid, isRefusal, targetOf, type Read, type Refusal } from './reads.ts';
-
-/** What a proposal shows, and the command that saves exactly that. */
-export interface Proposed {
-  readonly content: ProposalContent;
-  readonly body: Args;
-  /** For the record of actions: no health value (RN-IA-LIMITES-015). */
-  readonly line: string;
-  readonly link: SavedLink;
-}
-
-export type DescribeProposal = (args: Args, context: ToolContext, read: Read) => Promise<Proposed | Refusal>;
 
 interface Values {
   readonly kcal: number;
@@ -198,13 +188,13 @@ export const proposeMealLog: DescribeProposal = async (args, context, read) => {
       ...(items.some(({ hasAllergen }) => hasAllergen) ? { noticeKey: 'assistant.proposal.restrictionNotice', noticeEmphasis: true } : {}),
       saveEnabled,
     },
-    body: { memberId, date, meal, items: items.flatMap(({ logged }) => (logged ? [logged] : [])) },
-    line: `${textOf('recipes.logToDiary', locale)}: ${joined(mealLabel(meal, locale), day)}`,
+    commands: [
+      {
+        name: 'LogFood',
+        body: { memberId, date, meal, items: items.flatMap(({ logged }) => (logged ? [logged] : [])) },
+        line: `${textOf('recipes.logToDiary', locale)}: ${joined(mealLabel(meal, locale), day)}`,
+      },
+    ],
     link: { destination: 'nutrition.diary', entityId: memberId },
   };
-};
-
-/** By command. */
-export const PROPOSALS: Readonly<Record<string, DescribeProposal>> = {
-  LogFood: proposeMealLog,
 };

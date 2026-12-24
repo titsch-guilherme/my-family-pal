@@ -8,8 +8,14 @@ export interface TranscriptEntry {
   readonly text: string;
 }
 
+/** The arguments of the last proposal: it is adjusted from them, and the card has no ids. */
+export interface Asked {
+  readonly pendingActionId: string;
+  readonly args: Readonly<Record<string, unknown>>;
+}
+
 /** What became of the proposed actions, so that "yes, do it" is not taken for a touch. The names in it are data. */
-const cardText = (part: MessagePart, interrupted: boolean): string | undefined => {
+const cardText = (part: MessagePart, interrupted: boolean, asked: Asked | undefined): string | undefined => {
   switch (part.type) {
     case 'confirmation': {
       const { titleKey, titleParams, details, state } = part;
@@ -19,7 +25,7 @@ const cardText = (part: MessagePart, interrupted: boolean): string | undefined =
     // Whole: an adjustment is another proposal, made from this one.
     case 'proposal': {
       const { kind, title, subtitle, target, items, state } = part;
-      return JSON.stringify({ proposal: kind, title, ...(subtitle ? { subtitle } : {}), ...(target ? { for: (target as { displayName: string }).displayName } : {}), items, state: interrupted && state === 'saved' ? 'unknown' : state });
+      return JSON.stringify({ proposal: kind, title, ...(subtitle ? { subtitle } : {}), ...(target ? { for: (target as { displayName: string }).displayName } : {}), items, ...(asked?.pendingActionId === part.pendingActionId ? { args: asked?.args } : {}), state: interrupted && state === 'saved' ? 'unknown' : state });
     }
     case 'result_card':
       return JSON.stringify({ done: part.title, ...(part.meta ? { what: part.meta } : {}), ...((part.undo as { state: string } | undefined)?.state === 'done' ? { undone: true } : {}) });
@@ -30,11 +36,11 @@ const cardText = (part: MessagePart, interrupted: boolean): string | undefined =
   }
 };
 
-const textOf = (message: Message): string =>
+const textOf = (message: Message, asked: Asked | undefined): string =>
   message.parts
     .flatMap((part) => {
       if (part.type === 'text') return message.filtered ? [] : [String(part.text)];
-      const card = cardText(part, message.state === 'interrupted');
+      const card = cardText(part, message.state === 'interrupted', asked);
       return card ? [`[card ${card}]`] : [];
     })
     .join('\n')
@@ -44,12 +50,12 @@ const textOf = (message: Message): string =>
  * Only text and what became of the cards, starting with the person and with the roles taking turns: an answer that failed leaves two in a row.
  * What the content filter refused stays out: only the request of now goes through it, so it would get in with the next one.
  */
-export const transcriptOf = (messages: readonly Message[]): TranscriptEntry[] => {
+export const transcriptOf = (messages: readonly Message[], asked?: Asked): TranscriptEntry[] => {
   const entries: TranscriptEntry[] = [];
   for (const message of messages.slice(-HISTORY_FOR_MODEL)) {
     // Requests in a row went through the filter as one.
     if (message.filtered && entries.at(-1)?.role === 'user') entries.pop();
-    const text = textOf(message);
+    const text = textOf(message, asked);
     const last = entries.at(-1);
     if (!text || (!last && message.role === 'assistant')) continue;
     if (last?.role === message.role) entries[entries.length - 1] = { role: last.role, text: `${last.text}\n\n${text}` };

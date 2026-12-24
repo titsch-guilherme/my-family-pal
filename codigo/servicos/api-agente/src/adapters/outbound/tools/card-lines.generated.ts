@@ -976,6 +976,22 @@ export const TEXTS = {
       "Copiar “{plan}” para…"
     ]
   },
+  "workouts.countExercises": {
+    "en-US": [
+      "{count} exercises"
+    ],
+    "pt-BR": [
+      "{count} exercícios"
+    ]
+  },
+  "workouts.countExercisesOne": {
+    "en-US": [
+      "{count} exercise"
+    ],
+    "pt-BR": [
+      "{count} exercício"
+    ]
+  },
   "workouts.countRests": {
     "en-US": [
       "{count} rest days"
@@ -1016,12 +1032,36 @@ export const TEXTS = {
       "Ciclo de {days} dias · {workouts}, {rests}"
     ]
   },
+  "workouts.createWorkoutPlan": {
+    "en-US": [
+      "Create workout plan"
+    ],
+    "pt-BR": [
+      "Criar plano de treino"
+    ]
+  },
   "workouts.dayN": {
     "en-US": [
       "Day {n}"
     ],
     "pt-BR": [
       "Dia {n}"
+    ]
+  },
+  "workouts.newWorkout": {
+    "en-US": [
+      "New workout"
+    ],
+    "pt-BR": [
+      "Novo treino"
+    ]
+  },
+  "workouts.superset": {
+    "en-US": [
+      "Superset"
+    ],
+    "pt-BR": [
+      "Superset"
     ]
   },
   "workouts.deletePlanBody": {

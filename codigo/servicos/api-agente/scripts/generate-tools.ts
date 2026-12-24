@@ -164,8 +164,59 @@ const EXPLICIT_PARAMS: Readonly<Record<string, Readonly<Record<string, object>>>
   },
 };
 
+/** A part of a contract, without what the model does not say. */
+const without = (properties: Schema['properties'], ...names: readonly string[]): Schema['properties'] => Object.fromEntries(Object.entries(properties).filter(([name]) => !names.includes(name)));
+
 /** What the model writes of a proposal: the command, without what the system finds or calculates (ADR-0054 §1). */
 const PROPOSALS: Readonly<Record<string, { readonly tool: string; readonly description: string; readonly params: (params: Schema) => Schema }>> = {
+  SetWorkoutPlan: {
+    tool: 'propose_workout_plan',
+    description:
+      'Shows a card with a workout plan you put together, for the person to review and save. Only when the person asks for a plan. First ask what is missing of the goal, days, time and equipment, one short question at a time, never what the profile or the history say. Search the exercises: only the ones of the library. Never for someone who mentions pain or an injury: suggest a professional instead. Loads are not yours: the app fills in the ones of the last session. To adjust a proposal, call it again with the whole plan.',
+    params: ({ properties: { memberId = {}, plan = {} } }) => {
+      const { name, model, days, cycle } = (plan as unknown as Schema).properties;
+      const { weekday, time } = (days?.items as Schema).properties;
+      const { name: workoutName, estimatedMinutes, exercises = {} } = commandContract('health', 'CreateWorkout').properties;
+      const exercise = exercises.items as Schema;
+      const sets = exercise.properties.sets as Readonly<Record<string, unknown>>;
+      const set = sets.items as Schema;
+      return {
+        properties: {
+          memberId,
+          name: { ...name, description: 'Name of the plan.' },
+          model,
+          workouts: {
+            type: 'array',
+            minItems: 1,
+            maxItems: 7,
+            items: {
+              type: 'object',
+              additionalProperties: false,
+              properties: {
+                name: { ...workoutName, description: 'One of its own in the plan.' },
+                estimatedMinutes,
+                exercises: {
+                  ...exercises,
+                  maxItems: 12,
+                  items: { ...exercise, properties: { ...exercise.properties, sets: { ...sets, items: { ...set, properties: without(set.properties, 'loadKg'), description: 'reps, or durationSeconds when the exercise is logged by time.' } } } },
+                },
+              },
+              required: ['name', 'exercises'],
+            },
+          },
+          days: {
+            type: 'array',
+            minItems: 1,
+            maxItems: 7,
+            description: 'Only of the weekly model: the days with a workout. The others are rest.',
+            items: { type: 'object', additionalProperties: false, properties: { weekday, workout: { type: 'string', maxLength: 60, description: 'Name of one of the workouts.' }, time: { ...time, type: 'string', description: 'HH:MM. Only when the person says it.' } }, required: ['weekday', 'workout'] },
+          },
+          cycle: { type: 'array', minItems: 1, maxItems: cycle?.maxItems, description: 'Only of the cycle model: the days in order. Name of one of the workouts, or null for rest.', items: { type: ['string', 'null'], maxLength: 60 } },
+        },
+        required: ['name', 'model', 'workouts'],
+      } as Schema;
+    },
+  },
   LogFood: {
     tool: 'propose_meal_log',
     description:
@@ -219,6 +270,8 @@ interface Contract {
 }
 
 type CommandContract = Omit<Contract, 'properties'> & Schema;
+
+const commandContract = (service: string, name: string): CommandContract => JSON.parse(readFileSync(new URL(`${service}/commands/${name}.v1.json`, CONTRACTS), 'utf8')) as CommandContract;
 
 /** Members with a dependent account are named in the authorization of what they can use. Extra layer: the service decides. */
 const adultsOnly = (authorization: string): boolean => !/^self$|dependent com conta|qualquer membro|^membro da família/.test(authorization);

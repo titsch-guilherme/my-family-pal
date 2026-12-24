@@ -11,6 +11,7 @@ import ListMyAssistantActions from '@mfp/contracts/agent/queries/ListMyAssistant
 import type { JsonSchema } from '@mfp/service-kit';
 import type { Handlers } from '../../../application/handlers.ts';
 import type { Answer } from '../../../application/send-message.ts';
+import type { Alert } from '../../../ports/alert.ts';
 import type { Caller } from '../../../ports/caller.ts';
 
 interface OperationBase {
@@ -23,12 +24,12 @@ export type Operation =
   | (OperationBase & {
       readonly kind: 'command' | 'query';
       /** `input` already validated against `inputSchema`. */
-      readonly run: (caller: Caller, input: never) => Promise<unknown>;
+      readonly run: Run;
     })
   /** Command answered as `text/event-stream` (ADR-0056): refused before the first event like any other, or answered to the end. */
   | (OperationBase & { readonly kind: 'stream'; readonly open: (caller: Caller, input: never) => Promise<Answer> });
 
-type Run = (caller: Caller, input: never) => Promise<unknown>;
+type Run = (caller: Caller, input: never, alert: Alert) => Promise<unknown>;
 
 interface CommandContract {
   readonly title: string;

@@ -9,7 +9,7 @@ import { localDate } from '../domain/local-date.ts';
 import { requestText, type MessageRequest } from '../domain/message-request.ts';
 import { NOTICES, refusalNotice, type NoticePart } from '../domain/notices.ts';
 import type { Emit } from '../domain/stream-event.ts';
-import { HISTORY_FOR_MODEL, transcriptOf } from '../domain/transcript.ts';
+import { HISTORY_FOR_MODEL, transcriptOf, type Asked } from '../domain/transcript.ts';
 import type { ActionLog } from '../ports/action-log.ts';
 import type { AvailabilityReader } from '../ports/availability-reader.ts';
 import type { Caller } from '../ports/caller.ts';
@@ -83,8 +83,8 @@ const replay =
     return Promise.resolve();
   };
 
-const toModel = (messages: readonly Message[]): ModelMessage[] =>
-  transcriptOf(messages).map(({ role, text }) => (role === 'user' ? { role, text } : { role, blocks: [{ type: 'text', text }] }));
+const toModel = (messages: readonly Message[], asked: Asked | undefined): ModelMessage[] =>
+  transcriptOf(messages, asked).map(({ role, text }) => (role === 'user' ? { role, text } : { role, blocks: [{ type: 'text', text }] }));
 
 const messageFrom = (base: Message, { outcome, parts }: TurnResult, cards: readonly MessagePart[]): Message => ({
   ...base,
@@ -118,6 +118,15 @@ export const sendMessageHandler = (deps: SendMessageDeps) => {
     return { stopped: stop.signal, end: () => done.abort() };
   };
 
+  /** A new request already replaced it, and it can still be adjusted. */
+  const lastProposal = async (userId: string, history: readonly Message[]): Promise<Asked | undefined> => {
+    const card = history.flatMap(({ parts }) => parts).findLast(({ type }) => type === 'proposal');
+    if (!card || card.state === 'saved') return undefined;
+    const pendingActionId = String(card.pendingActionId);
+    const args = (await conversations.findAction(userId, pendingActionId))?.proposal?.asked;
+    return args && { pendingActionId, args };
+  };
+
   /** The action waiting for the touch, and its card as the last part of the answer. */
   const pendingFrom = ({ member, conversationId, message }: Started, { outcome }: TurnResult): { action: PendingAction; card: MessagePart } | undefined => {
     if (outcome.state !== 'complete') return undefined;
@@ -128,8 +137,8 @@ export const sendMessageHandler = (deps: SendMessageDeps) => {
     const expiresAt = new Date(now + (proposal ? PROPOSAL_MS : CONFIRMATION_MS)).toISOString();
     const waiting = { pendingActionId, conversationId, messageId: message.messageId, familyId: member.familyId, actor: { memberId: member.memberId, displayName: member.displayName, role: member.role }, expiresAt, state: 'pending' } as const;
     if (proposal) {
-      const { step, content, link } = proposal;
-      return { action: { ...waiting, steps: [step], proposal: { kind: content.kind, saveEnabled: content.saveEnabled, link } }, card: proposalCard(pendingActionId, content, expiresAt) };
+      const { steps, content, link, asked } = proposal;
+      return { action: { ...waiting, steps, proposal: { kind: content.kind, saveEnabled: content.saveEnabled, link, asked } }, card: proposalCard(pendingActionId, content, expiresAt) };
     }
     return {
       action: { ...waiting, steps: drafts.map(({ step }) => step) },
@@ -168,7 +177,7 @@ export const sendMessageHandler = (deps: SendMessageDeps) => {
             messageId,
             instructions: INSTRUCTIONS,
             context: contextFor({ member, locale: request.locale, timeZone: caller.timeZone, now: startedAt }),
-            history: toModel(history),
+            history: toModel(history, await lastProposal(userId, history)),
             tools: assistant.tools.offeredTo(member.role),
             toolContext: { caller, member, locale: request.locale, conversationId, now: startedAt, today: localDate(startedAt, caller.timeZone) },
             stopped: watcher.stopped,

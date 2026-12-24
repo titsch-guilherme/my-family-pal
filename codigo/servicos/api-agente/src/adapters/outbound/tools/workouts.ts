@@ -34,7 +34,7 @@ interface Plan {
   readonly positions: ReadonlyArray<{ readonly weekday?: string; readonly workoutId: string | null; readonly workoutName?: string }>;
 }
 
-const countOf = (count: number, one: TextKey, many: TextKey, locale: Locale): string => textOf(count === 1 ? one : many, locale, { count: String(count) });
+export const countOf = (count: number, one: TextKey, many: TextKey, locale: Locale): string => textOf(count === 1 ? one : many, locale, { count: String(count) });
 
 const workoutsOf = (count: number, locale: Locale): string => countOf(count, 'workouts.countWorkoutsOne', 'workouts.countWorkouts', locale);
 
@@ -93,15 +93,15 @@ const plansOf = (read: Read, memberId: unknown) => read<{ readonly active: Plan 
 
 const NO_PLAN = invalid('It is not the active workout plan of this person.');
 
-const summaryOf = ({ model, days, workouts, rests }: Plan, locale: Locale): string =>
+export const summaryOf = ({ model, days, workouts, rests }: Pick<Plan, 'model' | 'days' | 'workouts' | 'rests'>, locale: Locale): string =>
   model === 'weekly'
     ? joined(textOf('workouts.planByWeekday', locale), workoutsOf(workouts, locale))
     : textOf('workouts.cycleSummary', locale, { days: String(days), workouts: workoutsOf(workouts, locale), rests: countOf(rests, 'workouts.countRestsOne', 'workouts.countRests', locale) });
 
-const WEEKDAYS = ['mon', 'tue', 'wed', 'thu', 'fri', 'sat', 'sun'];
+export const WEEKDAYS = ['mon', 'tue', 'wed', 'thu', 'fri', 'sat', 'sun'];
 
 /** 2024-01-01 was a Monday. */
-const weekdayLabel = (weekday: unknown, locale: Locale): string =>
+export const weekdayLabel = (weekday: unknown, locale: Locale): string =>
   new Intl.DateTimeFormat(locale, { weekday: 'long', timeZone: 'UTC' }).format(new Date(Date.UTC(2024, 0, 1 + WEEKDAYS.indexOf(String(weekday)))));
 
 export const removeWorkoutFromPlan = card(async (read, { planId, memberId, position, weekday }, context) => {
