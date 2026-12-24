@@ -32,6 +32,8 @@ export interface OperatorDirectory extends OperatorReader {
   deactivate(operator: Operator): Promise<void>;
   /** Removes both factors and sends a new invitation, keeping the `operatorId`, the name, the e-mail and the roles. */
   resetFactors(operator: Operator): Promise<Operator>;
+  /** The same for a deactivated operator, who comes back with the name and the roles of the new invitation. */
+  reactivate(operator: Operator, invitation: Invitation): Promise<Operator>;
   signOutEverywhere(operator: Operator): Promise<void>;
 }
 
