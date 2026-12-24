@@ -64,16 +64,16 @@ Auditoria de 2026-12-16 (`FB-DAD-01`), lendo o código das três plataformas. "P
 | 02 | Alimentos (lista) | Barra nas três | Campo de busca real e linhas |
 | 02 | Detalhe do alimento, entrada do diário | Barra nas três | Título, bloco de nutrientes e linhas |
 | 02 | Diário | Barra nas três | Bloco do resumo do dia e quatro grupos de linhas |
-| 02 | Receitas (lista) | Barra nas três | Linhas com imagem |
-| 02 | Receita (detalhe) | Barra nas três | Bloco, título e linhas de ingredientes |
-| 02 | Cardápio (semana, hoje, refeição) | Barra nas três | Título do dia e cartões de refeição |
+| 02 | Receitas (lista) | Pronto no iPhone; barra no web e no Android | Linhas com imagem |
+| 02 | Receita (detalhe) | Pronto no iPhone; barra no web e no Android | Bloco, título e linhas de ingredientes |
+| 02 | Cardápio (semana, hoje, refeição) | Pronto no iPhone; barra no web e no Android | Título do dia e cartões de refeição |
 | 03 | Objetivos | Pronto nas três | Linhas |
 | 03 | Progresso | Pronto no web; moldura vazia no Android | Bloco do gráfico e linhas |
 | 03 | Treinos (plano) e biblioteca de exercícios | Plano pronto nas três; biblioteca pronta no web e no Android | Linhas com ícone |
 | 03 | Execução do treino | Pronto no Android; texto no web | Título, chips e linhas de séries |
 | 03 | Histórico e resumo do treino | Texto no web | Blocos e linhas |
 | 04 | Assistente (conversa) | Texto no web, indicador no Android | Balões dos dois lados |
-| 07 | Início | Formas próprias nas três, sem o componente | Cartões no tamanho real |
+| 07 | Início | Pronto no iPhone; formas próprias no web e no Android, sem o componente | Cartões no tamanho real |
 
 Formulários de criação (novo alimento, nova receita, criar família) abrem sem dados e não têm esqueleto; os de **edição** usam o mesmo formato do detalhe.
 

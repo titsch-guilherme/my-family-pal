@@ -1218,7 +1218,9 @@
         "module"
       ],
       "destinos": [
-        "web:shell"
+        "web:shell",
+        "ios:menu",
+        "ios:recipes"
       ],
       "nota": "module é o nome do módulo (nav.*)."
     },

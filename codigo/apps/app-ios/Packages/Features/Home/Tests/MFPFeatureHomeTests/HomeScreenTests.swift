@@ -1,5 +1,5 @@
 import Foundation
-import MFPDesignSystem
+@testable import MFPDesignSystem
 import MFPNavigation
 import SwiftUI
 import Testing
@@ -220,13 +220,22 @@ private struct Spying: HomeGateway {
 
     // MARK: RF-INI-RESUMO-007 Carregando e falhas
 
-    @Test("[RF-INI-RESUMO-007] C05 carregando pela primeira vez mostra os marcadores")
+    @Test("[RF-INI-RESUMO-007] [RF-APP-DADOS-001] C05 C02 carregando pela primeira vez mostra o esqueleto dos cartões")
     func firstLoad() async throws {
         let (v, m) = await screen("carregando", start: false)
         let task = Task { await m.start(HomeLaunched()) }
         await Task.yield()
-        #expect(has(v, HomeTags.loading))
+        let first = try v.inspect().find(MfpFirstLoad<HomeSkeleton>.self).actualView()
+        #expect(first.loading)
+        #expect(first.delay == mfpSkeletonDelay, "it waits 300 ms before it shows")
+        #expect(try first.skeleton.inspect().find(viewWithAccessibilityLabel: "Carregando o Início").accessibilityIdentifier() == "mfp-skeleton-shine")
         task.cancel()
+    }
+
+    @Test("[RF-APP-DADOS-001] C02 Primeira vez no aparelho: o esqueleto sai quando o resumo chega")
+    func skeletonLeaves() async throws {
+        let (v, _) = await screen()
+        #expect(throws: (any Error).self) { try v.inspect().find(MfpFirstLoad<HomeSkeleton>.self) }
     }
 
     // MARK: RF-INI-PASSOS Primeiros passos

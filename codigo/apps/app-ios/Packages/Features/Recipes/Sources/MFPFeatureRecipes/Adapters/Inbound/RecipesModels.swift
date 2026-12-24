@@ -132,7 +132,13 @@ public final class RecipesListModel {
     public let changes: RecipesChanges
 
     /// Group the list opens on (RF-ALI-CARDAPIO-013 C02, the menu guide's "Adicionar").
-    let opening: Filter?
+    private(set) var opening: Filter?
+    /// The search typed while the list still loads: the first list opens on it.
+    private(set) var openingText = ""
+
+    /// What the search field and the chips show, also before the list arrives.
+    var shownText: String { current?.text ?? openingText }
+    var shownFilter: Filter? { if let s = current { s.filter } else { opening } }
 
     /// `meal`: `breakfast`, `lunchAndDinner` or `snacks`; an unknown one is "Todas".
     public init(useCases: RecipesUseCases, changes: RecipesChanges, meal: String? = nil) {
@@ -159,7 +165,8 @@ public final class RecipesListModel {
         do {
             let ctx = try await useCases.context()
             let all = try await useCases.search(ctx)
-            state = .ready(State(context: ctx, all: all, filter: opening, results: .ready(all)))
+            state = .ready(State(context: ctx, all: all, text: openingText, filter: opening, results: .ready(all)))
+            if current?.searching == true { await search(debounced: false) }
             await loadExtras(ctx)
         } catch {
             state = .failed(asRecipesError(error))
@@ -184,9 +191,19 @@ public final class RecipesListModel {
         await loadExtras(s.context)
     }
 
-    public func setFilter(_ filter: Filter?) { update { $0.filter = $0.filter == filter ? nil : filter } }
+    public func setFilter(_ filter: Filter?) {
+        guard current != nil else {
+            opening = opening == filter ? nil : filter
+            return
+        }
+        update { $0.filter = $0.filter == filter ? nil : filter }
+    }
 
     public func setText(_ text: String) {
+        guard current != nil else {
+            openingText = text
+            return
+        }
         update { $0.text = text }
         searchTask?.cancel()
         searchTask = Task { await search(debounced: true) }
