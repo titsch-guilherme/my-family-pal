@@ -31,6 +31,8 @@ const KEYS = [
   'assistant.confirm.title.cancelInvite',
   'assistant.confirm.title.removeMember',
   'assistant.suggestion.invite',
+  'assistant.view.people',
+  'assistant.view.peopleOne',
   'assistant.workout.confirm.discard',
   'assistant.workout.confirm.discardEffect',
   'assistant.workout.confirm.finish',

@@ -32492,6 +32492,94 @@
       "origem": "playwright"
     },
     {
+      "arquivo": "web-alimentos-criar-composto-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Alimentos",
+      "estado": "criarComposto",
+      "rfs": [
+        "RF-ALI-ALIMENTO-018"
+      ],
+      "criterios": [
+        "C01",
+        "C03"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Cadastrar alimento composto pelos ingredientes",
+      "roteiro": "alimentos-criar-composto",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 8954)",
+      "sha": "cd9fb5cd2",
+      "capturado_em": "2026-12-24T19:06:10",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-alimentos-criar-composto-expanded.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Alimentos",
+      "estado": "criarComposto",
+      "rfs": [
+        "RF-ALI-ALIMENTO-018"
+      ],
+      "criterios": [
+        "C01",
+        "C03"
+      ],
+      "tamanho": "expanded",
+      "tema": "claro",
+      "descricao": "Cadastrar alimento composto pelos ingredientes",
+      "roteiro": "alimentos-criar-composto",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 8954)",
+      "sha": "cd9fb5cd2",
+      "capturado_em": "2026-12-24T19:06:31",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-alimentos-criar-composto-large.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Alimentos",
+      "estado": "criarComposto",
+      "rfs": [
+        "RF-ALI-ALIMENTO-018"
+      ],
+      "criterios": [
+        "C01",
+        "C03"
+      ],
+      "tamanho": "large",
+      "tema": "claro",
+      "descricao": "Cadastrar alimento composto pelos ingredientes",
+      "roteiro": "alimentos-criar-composto",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 8954)",
+      "sha": "cd9fb5cd2",
+      "capturado_em": "2026-12-24T19:06:41",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-alimentos-criar-composto-medium.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Alimentos",
+      "estado": "criarComposto",
+      "rfs": [
+        "RF-ALI-ALIMENTO-018"
+      ],
+      "criterios": [
+        "C01",
+        "C03"
+      ],
+      "tamanho": "medium",
+      "tema": "claro",
+      "descricao": "Cadastrar alimento composto pelos ingredientes",
+      "roteiro": "alimentos-criar-composto",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 8954)",
+      "sha": "cd9fb5cd2",
+      "capturado_em": "2026-12-24T19:06:20",
+      "origem": "playwright"
+    },
+    {
       "arquivo": "web-alimentos-criar-erro-compact.png",
       "tipo": "imagem",
       "plataforma": "web",

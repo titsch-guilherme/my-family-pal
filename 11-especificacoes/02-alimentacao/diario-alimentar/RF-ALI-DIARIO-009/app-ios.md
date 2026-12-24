@@ -150,7 +150,7 @@ Variante no código: parâmetro do inicializador (enum `Variant`/`Size` na ficha
 |---|---|---|---|
 | `adicionar-alimento-busca` | AdicionarAlimento `busca` | compact | — |
 | `adicionar-alimento-favoritos` | AdicionarAlimento `favoritos` | compact | — |
-| `adicionar-alimento-favoritos-familia` | AdicionarAlimento `favoritos` | compact | — |
+| `adicionar-alimento-favoritos-familia` | AdicionarAlimento `favoritos` | compact | só evidência, sem nota |
 
 **Fluxos:** [01-registrar-no-diario](../../../../05-design/fluxos/3-aprovado/alimentacao/01-registrar-no-diario/README.md).
 

@@ -3,6 +3,7 @@
 // restrictions catalog. The base catalog is read-only reference data kept by operators (RN-ALI-ALIMENTO-001).
 
 import { DomainError } from '@mfp/service-kit/errors';
+import type { Composition } from './composite.ts';
 import { stable } from './stable-json.ts';
 import { ALLERGENS, CATEGORIES, DIETS, ENERGY_FACTORS, OPTIONAL_NUTRIENTS, UNIVERSAL_MEASURES } from './reference-data.ts';
 
@@ -80,6 +81,8 @@ export interface FamilyFood extends FoodValues {
   readonly fromBaseFoodId: string | null;
   /** Keeps the base item's seal until the first edit (RN-ALI-ALIMENTO-017). */
   readonly verified: boolean;
+  /** Only in a composite food: what it is made of (RN-ALI-ALIMENTO-020). */
+  readonly composition?: Composition;
   readonly createdBy: string;
   readonly createdAt: string;
   readonly updatedAt: string;
@@ -97,7 +100,7 @@ const fail = (code: string, message: string): never => {
   throw new DomainError(code, message);
 };
 
-const cleanText = (value: string, max: number, code: string, label: string): string => {
+export const cleanText = (value: string, max: number, code: string, label: string): string => {
   const text = value.trim().replace(/\s+/g, ' ');
   if (text.length === 0 || text.length > max) fail(code, `${label} must have 1 to ${max} characters.`);
   return text;
@@ -336,8 +339,14 @@ function changedPer100(stored: Macros, values: Macros): Macros {
   return same ? stored : next;
 }
 
+/** RN-ALI-ALIMENTO-020: what comes from the ingredients is changed in them, not in the composite food. */
+function assertNotComposite(food: FamilyFood): void {
+  if (food.composition) fail('composite-food', 'The values of a composite food come from its ingredients.');
+}
+
 /** CMD-UpdateFood (RF-ALI-ALIMENTO-006): any edit drops the base item's seal (RN-ALI-ALIMENTO-017). */
 export function updateFamilyFood(food: FamilyFood, changes: FoodChanges, now: Date, nextId: () => string): FamilyFood {
+  if (changes.values !== undefined || changes.nutrients !== undefined || changes.measures !== undefined) assertNotComposite(food);
   const measures = changes.measures === undefined ? food.measures : checkMeasures(changes.measures, nextId);
   const keepsDefault = measures.some((m) => m.measureId === food.defaultMeasureId);
   const next = {
@@ -370,5 +379,6 @@ export function addMeasure(food: FamilyFood, input: MeasureInput, now: Date, nex
 
 /** CMD-SetFoodAllergens (RF-ALI-RESTRICAO-006). Changing allergens or diets is an edit: the seal goes (RN-ALI-ALIMENTO-017). */
 export function setAllergens(food: FamilyFood, allergens: ReadonlyArray<string>, notForDiets: ReadonlyArray<string> | undefined, now: Date): FamilyFood {
+  assertNotComposite(food);
   return { ...food, ...checkAllergens(allergens, notForDiets ?? food.notForDiets), verified: false, updatedAt: now.toISOString(), version: food.version + 1 };
 }
