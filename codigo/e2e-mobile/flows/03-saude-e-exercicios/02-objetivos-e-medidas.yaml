@@ -41,6 +41,7 @@ onFlowComplete:
     visible: "Criar família"
     timeout: 30000
 - tapOn: "Criar família"
+- runFlow: ../../subflows/pular-apresentacao.yaml
 - runFlow: ../../subflows/abrir-familia.yaml
 - runFlow:
     file: ../../subflows/adicionar-dependente.yaml

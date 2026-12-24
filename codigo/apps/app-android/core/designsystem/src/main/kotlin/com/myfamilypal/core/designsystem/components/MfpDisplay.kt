@@ -411,8 +411,8 @@ fun MfpProgressBar(
             )
         }
         if (showLabel) {
-            // `.mfp-progress-label`: 13/1.4.
-            val style = if (caption == null) MaterialTheme.typography.bodySmall else MaterialTheme.typography.bodySmall.copy(fontSize = 13.sp, lineHeight = 18.2.sp)
+            // `.mfp-progress-label`: 500 13/1.4.
+            val style = if (caption == null) MaterialTheme.typography.bodySmall else MaterialTheme.typography.bodySmall.copy(fontSize = 13.sp, lineHeight = 18.2.sp, fontWeight = FontWeight.Medium)
             Text(caption ?: label, style = style, color = c.textSecondary, modifier = Modifier.clearAndSetSemantics {})
         }
     }

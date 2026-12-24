@@ -1,0 +1,72 @@
+appId: ${APP_ID}
+name: "[RF-ONB-MODULOS-001] 02 apresentacao depois do convite"
+tags:
+  - 09-onboarding
+  - and
+onFlowComplete:
+  - runScript: ../../scripts/limpeza.js
+---
+# Jornada 02 — Quem entra por convite vê a apresentação (módulo 09). Caixa preta contra dev (ADR-0066): quem convida cria
+# a família; depois, com o app limpo como num aparelho novo, a segunda conta aceita o convite.
+#
+# Cobre: RF-ONB-MODULOS-001 · C02 Quem entra por convite. Só no Android: o app do iOS de dev não recebe o link (PQ-182).
+- runScript:
+    file: ../../scripts/pre-voo.js
+    env:
+      CONTA: "ana"
+      NOME: "Ana Teste"
+- runScript:
+    file: ../../scripts/pre-voo.js
+    env:
+      CONTA: "rui"
+      NOME: "Rui Teste"
+
+- runFlow: ../../subflows/abrir-app.yaml
+- runFlow:
+    file: ../../subflows/entrar-conta-de-teste.yaml
+    env:
+      EMAIL: ${output.ana.email}
+      SENHA: ${output.ana.senha}
+- extendedWaitUntil:
+    visible: "Aceitar e criar conta"
+    timeout: 30000
+- tapOn: "Aceitar e criar conta"
+- extendedWaitUntil:
+    visible: "Criar família"
+    timeout: 30000
+- tapOn: "Criar família"
+- runFlow: ../../subflows/pular-apresentacao.yaml
+- runFlow: ../../subflows/abrir-familia.yaml
+- runFlow:
+    file: ../../subflows/convidar-adulto.yaml
+    env:
+      NOME: "Rui"
+- evalScript: ${output.linkRui = output.link}
+
+# Aparelho novo: Rui entra, abre o link e aceita. Nada aparece entre o convite e a família.
+- runFlow: ../../subflows/abrir-app.yaml
+- runFlow:
+    file: ../../subflows/entrar-conta-de-teste.yaml
+    env:
+      EMAIL: ${output.rui.email}
+      SENHA: ${output.rui.senha}
+- extendedWaitUntil:
+    visible: "Aceitar e criar conta"
+    timeout: 30000
+- tapOn: "Aceitar e criar conta"
+- extendedWaitUntil:
+    visible: "Criar família"
+    timeout: 30000
+- openLink: ${output.linkRui}
+- extendedWaitUntil:
+    visible: "Convite de Ana"
+    timeout: 30000
+- assertNotVisible: "Pular"
+- tapOn: "Aceitar convite"
+- extendedWaitUntil:
+    visible: "A casa inteira num lugar só"
+    timeout: 45000
+- takeScreenshot: ${PLAT}-e2e-09-depois-do-convite
+- tapOn: "Pular"
+- runFlow: ../../subflows/abrir-familia.yaml
+- assertVisible: "Rui \\(você\\)"

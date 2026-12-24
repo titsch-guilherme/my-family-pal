@@ -40,6 +40,7 @@ onFlowComplete:
     visible: "Criar família"
     timeout: 30000
 - tapOn: "Criar família"
+- runFlow: ../../subflows/pular-apresentacao.yaml
 
 # Treinos sem nenhum treino: Novo treino abre a biblioteca para escolher.
 - tapOn: "Saúde"
