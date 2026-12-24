@@ -8,7 +8,7 @@
     "TELA:ExecucaoTreino": "1f3f9a955f99efe2",
     "TELA:Objetivos": "de2b06046e7f60ff",
     "TELA:Progresso": "35fa431d143251b0",
-    "TELA:ResumoTreino": "5777270d5e74a682",
+    "TELA:ResumoTreino": "d601fcf1ad1d79ac",
     "TELA:TreinosPlano": "17e3ff6063a73260",
     "TEXTO:assessment.beforeCalc": "355ea6bb2368b418",
     "TEXTO:assessment.birthDate": "a7f195dd92244e1f",
@@ -613,7 +613,7 @@
     "TEXTO:workouts.workoutName": "ae1685ae452b973d",
     "TEXTO:workouts.workoutsAndRests": "d2c34271dfaa4062",
     "DADOS": "21671eafd0ce329e",
-    "ROTEIRO": "c420dab0c2a9a072",
+    "ROTEIRO": "1f5c203990c6d785",
     "TEXTO:session.skipRestShort": "c0bb4174c3c72202",
     "TEXTO:session.suggestKeepNewLoadWhy": "0e46e9a0ad3c11ec",
     "TEXTO:common.network": "9e078fad64284c9e",
@@ -703,7 +703,12 @@
     "TEXTO:workouts.workoutPlanView": "a5fd5ad497be4c8e",
     "TEXTO:workouts.workoutWord": "6bd4f215aea50031",
     "TEXTO:workouts.workoutPlanByStructure": "bcda92b2db867fa1",
-    "TEXTO:workouts.placeRefused": "b5e27828969c7838"
+    "TEXTO:workouts.placeRefused": "b5e27828969c7838",
+    "TEXTO:summary.bringToWorkout": "1d2fa17fc6007e34",
+    "TEXTO:summary.saveNewAction": "50141ee9c55a1bc7",
+    "TEXTO:summary.updateAction": "45eaa98746b8f8e4",
+    "TEXTO:summary.workoutChanged": "6a0237df517a6ea0",
+    "TEXTO:summary.workoutUpdated": "0ee161d31300cdca"
   },
   "mudancas": [
     {
@@ -2199,6 +2204,69 @@
       "sha": "341a64c8a",
       "de": "f3dc5fa23ea25373",
       "para": "cac76c03af1e7998"
+    },
+    {
+      "item": "ROTEIRO",
+      "classe": "decisao",
+      "ref": "DEC-1535",
+      "em": "2026-12-24T15:45:09",
+      "sha": "aba48879f",
+      "de": "c420dab0c2a9a072",
+      "para": "1f5c203990c6d785"
+    },
+    {
+      "item": "TELA:ResumoTreino",
+      "classe": "decisao",
+      "ref": "DEC-1535",
+      "em": "2026-12-24T15:45:11",
+      "sha": "aba48879f",
+      "de": "5777270d5e74a682",
+      "para": "d601fcf1ad1d79ac"
+    },
+    {
+      "item": "TEXTO:summary.bringToWorkout",
+      "classe": "decisao",
+      "ref": "DEC-1535",
+      "em": "2026-12-24T15:45:13",
+      "sha": "aba48879f",
+      "de": "",
+      "para": "1d2fa17fc6007e34"
+    },
+    {
+      "item": "TEXTO:summary.saveNewAction",
+      "classe": "decisao",
+      "ref": "DEC-1535",
+      "em": "2026-12-24T15:45:16",
+      "sha": "aba48879f",
+      "de": "",
+      "para": "50141ee9c55a1bc7"
+    },
+    {
+      "item": "TEXTO:summary.updateAction",
+      "classe": "decisao",
+      "ref": "DEC-1535",
+      "em": "2026-12-24T15:45:19",
+      "sha": "aba48879f",
+      "de": "",
+      "para": "45eaa98746b8f8e4"
+    },
+    {
+      "item": "TEXTO:summary.workoutChanged",
+      "classe": "decisao",
+      "ref": "DEC-1535",
+      "em": "2026-12-24T15:45:21",
+      "sha": "aba48879f",
+      "de": "",
+      "para": "6a0237df517a6ea0"
+    },
+    {
+      "item": "TEXTO:summary.workoutUpdated",
+      "classe": "decisao",
+      "ref": "DEC-1535",
+      "em": "2026-12-24T15:45:24",
+      "sha": "aba48879f",
+      "de": "",
+      "para": "0ee161d31300cdca"
     }
   ]
 }
