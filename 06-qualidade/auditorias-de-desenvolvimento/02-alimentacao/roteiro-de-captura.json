@@ -113,6 +113,39 @@
    "como_chegar": "AdicionarAlimento, estado `favoritos` do protótipo: Favoritos"
   },
   {
+   "id": "adicionar-alimento-favoritos-familia",
+   "tela": "AdicionarAlimento",
+   "estado": "favoritos",
+   "rfs": [
+    "RF-ALI-DIARIO-009"
+   ],
+   "criterios": [
+    "C03"
+   ],
+   "descricao": "Favoritos da família no diário da Marina",
+   "plataformas": [
+    "web",
+    "and",
+    "ios"
+   ],
+   "web": {
+    "rota": "diary/add?member=marina&meal=afternoon_snack",
+    "passos": [
+     {
+      "clicar": "Favoritos"
+     }
+    ],
+    "tamanhos": [
+     "compact",
+     "medium",
+     "expanded",
+     "large"
+    ]
+   },
+   "como_chegar": "Diário da Marina, Adicionar, aba Favoritos: o que Guilherme marcou aparece",
+   "so_evidencia": "O protótipo mostra a aba Favoritos no diário de Guilherme; esta captura prova que a lista é da família (DEC-1563)"
+  },
+  {
    "id": "adicionar-alimento-escolhidos",
    "tela": "AdicionarAlimento",
    "estado": "escolhidos",

@@ -22,7 +22,7 @@ export type RecordKind =
   | 'targetsversion'
   /** Diet and allergies of a member, id `<memberId>`. */
   | 'restrictions'
-  /** Favorite of a member, id `<memberId>#<itemKind>#<itemId>`. */
+  /** Favorite of the family, id `family#<itemKind>#<itemId>` (before DEC-1563, `<memberId>#<itemKind>#<itemId>`). */
   | 'favorite'
   | 'recipe'
   | 'menu'
