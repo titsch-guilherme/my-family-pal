@@ -1,17 +1,18 @@
 import { ulid } from '@mfp/service-kit';
 import { changeOperatorRoles, deactivateOperator, inviteOperator, resetOperatorFactors, signOutEverywhere } from '../application/commands.ts';
 import { getMyOperator, listOperators } from '../application/queries.ts';
+import { createTestOperatorHandlers, type TestOperatorHandlers } from '../application/test-operators.ts';
 import { openSession } from '../application/session.ts';
 import { createAuditor, type Auditor } from '../adapters/inbound/http/auditor.ts';
 import type { CommandHandlers } from '../adapters/inbound/http/command-routes.ts';
 import type { QueryHandlers } from '../adapters/inbound/http/query-routes.ts';
 import { authorizerClaims, type ClaimsSource } from '../adapters/inbound/http/session-hook.ts';
-import type { AuditTrail, Clock, ControlStores, IdGenerator, OperatorDirectory, PasskeyCounter } from '../ports/backoffice.ts';
+import type { AuditTrail, Clock, ControlStores, IdGenerator, OperatorDirectory, PasskeyCounter, TestOperatorDirectory } from '../ports/backoffice.ts';
 import type { Config } from './config.ts';
 
 /** What the composition builds for the environment: AWS here, memory in `local.ts`. */
 export interface Adapters {
-  readonly operators: OperatorDirectory;
+  readonly operators: OperatorDirectory & TestOperatorDirectory;
   readonly passkeys: PasskeyCounter;
   readonly stores: ControlStores;
   readonly trail: AuditTrail;
@@ -34,6 +35,8 @@ export interface Container {
   readonly ids: IdGenerator;
   readonly commands: CommandHandlers;
   readonly queries: QueryHandlers;
+  /** Served only with `config.testOperatorKey`. */
+  readonly testOperators: TestOperatorHandlers;
 }
 
 const awsAdapters = async (config: Config): Promise<Adapters> => {
@@ -77,5 +80,6 @@ export const createContainer = async (config: Config, overrides: Overrides = {})
       signOut: signOutEverywhere(commandDeps),
     },
     queries: { getMyOperator: getMyOperator(queryDeps), listOperators: listOperators(queryDeps) },
+    testOperators: createTestOperatorHandlers({ directory: operators, clock, ids }),
   };
 };
