@@ -14,8 +14,8 @@ export const IMPERIAL: UnitChoice = { bodyWeight: 'lb', bodyMeasures: 'in', trai
 /** Without a choice, by the language of the app. */
 export const unitsOf = (choice: UnitChoice | undefined, locale: Locale): UnitChoice => choice ?? (locale === 'en-US' ? IMPERIAL : INTERNATIONAL);
 
-const TO_SI = { lb: 0.45359237, in: 2.54 } as const;
+const TO_SI = { lb: 0.45359237, in: 2.54, oz: 28.349523125, 'fl oz': 29.5735295625 } as const;
 
 /** Up to two decimals in SI and one in the others, so that what was said comes back the same: 135 lb is kept as 61.23 kg. */
-export const shownFromSi = (value: number, unit: 'kg' | 'cm' | keyof typeof TO_SI): number =>
-  unit === 'kg' || unit === 'cm' ? Math.round(value * 100) / 100 : Math.round((value / TO_SI[unit]) * 10) / 10;
+export const shownFromSi = (value: number, unit: 'kg' | 'cm' | 'g' | 'mL' | keyof typeof TO_SI): number =>
+  unit in TO_SI ? Math.round((value / TO_SI[unit as keyof typeof TO_SI]) * 10) / 10 : Math.round(value * 100) / 100;

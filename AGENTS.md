@@ -279,7 +279,7 @@ atualizado: 2026-12-07
 8. **Segurança do agente:** o `api-agente` nunca acessa dados diretamente. Só usa as ferramentas expostas pelos contratos CQRS, com o token do usuário, e ações destrutivas ou sensíveis exigem confirmação (ver `01-requisitos-funcionais/04-assistente-ia` e ADR-0017).
 9. **Mudanças pequenas e revisáveis:** uma mudança lógica por vez, com o que mudou e por quê.
 10. **Sem segredos no repositório:** credenciais, tokens e dados reais de usuários nunca entram nos arquivos.
-11. **Memória multi-sessão:** arquivos `98-prompt/[NOT-SENT]*` são rascunhos do responsável ainda não enviados; não os use como fonte. Ao terminar uma iteração, salve o prompt bruto em `98-prompt/AAAA-MM-DD-NNN-tema.md` (se ainda não estiver lá), escreva o log em `09-memoria-multi-sessao/logs/`, atualize o `RESUMO.md` e aplique as regras de aging (ver `09-memoria-multi-sessao/README.md`).
+11. **Memória multi-sessão:** arquivos `98-prompt/[NOT-SENT]*` são rascunhos do responsável ainda não enviados; não os use como fonte. Ao terminar uma iteração, salve o prompt bruto em `98-prompt/AAAA-MM-DD-NNN-tema.md` (se ainda não estiver lá), escreva o log em `09-memoria-multi-sessao/logs/`, com o `resumo` de uma linha no front matter, atualize o `RESUMO.md` se mudou uma decisão vigente ou uma pendência (o índice de logs é gerado) e aplique as regras de aging (ver `09-memoria-multi-sessao/README.md`).
 12. **Domínio e DNS (GoDaddy):** use o `gddy` (skill `gddy:gddy`) conforme `07-devops/dominio-e-dns`. Rode `--dry-run` antes de escrever, peça confirmação explícita antes de compra, troca de servidores de nome, exclusão ou qualquer ação irreversível, não edite à mão registros que o CDK gerencia e nunca grave tokens (`GDDY_PAT`) no repositório.
 13. **Trabalho com sub-agentes:** divida por pasta/escopo sem sobreposição de arquivos, reserve faixas de numeração (ADRs, IDs) por agente e faça uma revisão de consistência entre documentos ao final.
 
@@ -316,7 +316,7 @@ atualizado: 2026-12-07
 - [ ] Se mudou ou criou texto visível ao usuário nos apps: mudou no catálogo de textos (`01-requisitos-funcionais/_artefatos/catalogo-de-textos`), nos dois idiomas, e rodou `catalogo_de_textos.py gerar` e `verificar`?
 - [ ] Se mexeu em código: testes e checagens de arquitetura da plataforma verdes (comandos em `07-devops/README.md`, "Comandos de verificação") e versões novas registradas em `09-modulos-e-camadas` §7?
 - [ ] Perguntas novas registradas em `08-governanca/backlog/perguntas/`?
-- [ ] Log da iteração e `RESUMO.md` atualizados em `09-memoria-multi-sessao`? Decisões adiadas registradas em `decisoes-adiadas.md`?
+- [ ] Log da iteração escrito em `09-memoria-multi-sessao/logs/`, com `resumo`, e `RESUMO.md` atualizado se mudou decisão ou pendência? Decisões adiadas registradas em `decisoes-adiadas.md`?
 - [ ] Portão de código (G0) rodado (`auditoria_dev.py gate --base origin/main` sem bloqueio, uma vez por PR, com a linha `Capacidades:` no PR, aderência ao protótipo acima do limiar) e o relatório da auditoria de desenvolvimento linkado no PR com o template da aplicação (ADR-0044)? A resposta diz, por capacidade, `X de Y` RFs completos?
 - [ ] Antes de implementar um módulo numa plataforma: `auditoria_dev.py pre-voo <modulo>` rodado e as decisões levadas num lote só (seção 7, regra 19)?
 - [ ] Se implementou algo novo: a jornada E2E dos casos que criou ou mudou passou contra dev? Se ainda não, a resposta diz que a feature não está implementada e que a jornada é sua (seção 7, regra 24, `DEC-673`)?
