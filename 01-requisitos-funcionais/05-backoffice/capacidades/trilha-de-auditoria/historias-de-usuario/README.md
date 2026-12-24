@@ -3,7 +3,7 @@ id: HU-BKO-AUDIT
 status: rascunho
 deriva_de: [01-requisitos-funcionais/05-backoffice/capacidades/trilha-de-auditoria]
 afeta: [web-admin-app, mcp-backoffice]
-atualizado: 2026-12-13
+atualizado: 2026-12-24
 ---
 
 # historias-de-usuario — trilha-de-auditoria
@@ -68,9 +68,9 @@ Cenário: Exportar para o titular
 
 | Caso de teste | Unitário | Mockado | Screenshot | E2E |
 |---|---|---|---|---|
-| C01 Filtros | — | admin, id-fam | admin | admin |
-| C02 Próprias ações | — | admin, id-fam | admin | admin |
-| C03 Exportar para o titular | id-fam | admin, id-fam, ali, sau, mcp | — | admin |
+| C01 Filtros | — | admin, bko | admin | admin |
+| C02 Próprias ações | — | admin, bko | admin | admin |
+| C03 Exportar para o titular | bko | admin, bko | admin | admin |
 
 ### RF-BKO-AUDIT-003 — Trilha imutável e com retenção definida
 

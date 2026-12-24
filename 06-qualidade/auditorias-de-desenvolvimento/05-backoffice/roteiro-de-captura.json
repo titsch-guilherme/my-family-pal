@@ -1935,6 +1935,28 @@
       }
     },
     {
+      "id": "bko-trilha-proprias",
+      "tela": "Trilha",
+      "estado": "proprias",
+      "rfs": [
+        "RF-BKO-AUDIT-002"
+      ],
+      "criterios": [
+        "RF-BKO-AUDIT-002:C02"
+      ],
+      "descricao": "Suporte vê só as próprias ações",
+      "plataformas": [
+        "web"
+      ],
+      "web": {
+        "rota": "audit?state=proprias",
+        "tamanhos": [
+          "expanded",
+          "large"
+        ]
+      }
+    },
+    {
       "id": "bko-uso-do-assistente-painel",
       "tela": "UsoDoAssistente",
       "estado": "painel",

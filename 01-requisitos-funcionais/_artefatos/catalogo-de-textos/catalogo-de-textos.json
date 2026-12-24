@@ -27113,6 +27113,145 @@
         "web:admin-audit"
       ]
     },
+    "opsAudit.loadMore": {
+      "en-US": "Load more",
+      "pt-BR": "Carregar mais",
+      "destinos": [
+        "web:admin-audit"
+      ]
+    },
+    "opsAudit.done": {
+      "en-US": "ok",
+      "pt-BR": "ok",
+      "destinos": [
+        "web:admin-audit"
+      ]
+    },
+    "opsAudit.refused": {
+      "en-US": "refused ({code})",
+      "pt-BR": "recusada ({code})",
+      "parametros": [
+        "code"
+      ],
+      "destinos": [
+        "web:admin-audit"
+      ]
+    },
+    "opsAudit.failed": {
+      "en-US": "not completed ({code})",
+      "pt-BR": "não concluída ({code})",
+      "parametros": [
+        "code"
+      ],
+      "destinos": [
+        "web:admin-audit"
+      ]
+    },
+    "opsAudit.opGetMyOperator": {
+      "en-US": "Opened the dashboard",
+      "pt-BR": "Abriu o painel",
+      "destinos": [
+        "web:admin-audit"
+      ]
+    },
+    "opsAudit.opListOperators": {
+      "en-US": "Viewed the operators",
+      "pt-BR": "Viu os operadores",
+      "destinos": [
+        "web:admin-audit"
+      ]
+    },
+    "opsAudit.opInviteOperator": {
+      "en-US": "Invited operator",
+      "pt-BR": "Convidou operador",
+      "destinos": [
+        "web:admin-audit"
+      ]
+    },
+    "opsAudit.opChangeOperatorRoles": {
+      "en-US": "Changed roles",
+      "pt-BR": "Mudou os papéis",
+      "destinos": [
+        "web:admin-audit"
+      ]
+    },
+    "opsAudit.opDeactivateOperator": {
+      "en-US": "Deactivated operator",
+      "pt-BR": "Desativou operador",
+      "destinos": [
+        "web:admin-audit"
+      ]
+    },
+    "opsAudit.opResetOperatorFactors": {
+      "en-US": "Reset access",
+      "pt-BR": "Redefiniu o acesso",
+      "destinos": [
+        "web:admin-audit"
+      ]
+    },
+    "opsAudit.opSignOutEverywhere": {
+      "en-US": "Signed out everywhere",
+      "pt-BR": "Saiu de todos os aparelhos",
+      "destinos": [
+        "web:admin-audit"
+      ]
+    },
+    "opsAudit.opSearchAuditLog": {
+      "en-US": "Viewed the audit trail",
+      "pt-BR": "Consultou a trilha",
+      "destinos": [
+        "web:admin-audit"
+      ]
+    },
+    "opsAudit.opExportAuditLog": {
+      "en-US": "Exported the audit trail",
+      "pt-BR": "Exportou a trilha",
+      "destinos": [
+        "web:admin-audit"
+      ]
+    },
+    "opsAudit.opSearchAccounts": {
+      "en-US": "Searched accounts",
+      "pt-BR": "Buscou contas",
+      "destinos": [
+        "web:admin-audit"
+      ]
+    },
+    "opsAudit.opGetFamily": {
+      "en-US": "Opened the family record",
+      "pt-BR": "Abriu a ficha",
+      "destinos": [
+        "web:admin-audit"
+      ]
+    },
+    "opsAudit.opRevealSensitiveData": {
+      "en-US": "Revealed sensitive data",
+      "pt-BR": "Revelou dados sensíveis",
+      "destinos": [
+        "web:admin-audit"
+      ]
+    },
+    "opsAudit.opBlockFamily": {
+      "en-US": "Blocked family",
+      "pt-BR": "Bloqueou família",
+      "destinos": [
+        "web:admin-audit"
+      ]
+    },
+    "opsAudit.opRemoveMember": {
+      "en-US": "Removed member",
+      "pt-BR": "Removeu membro",
+      "destinos": [
+        "web:admin-audit"
+      ]
+    },
+    "opsAudit.opApplyCatalogBatch": {
+      "en-US": "Applied batch",
+      "pt-BR": "Aplicou lote",
+      "destinos": [
+        "web:admin-audit"
+      ]
+    },
     "opsTeam.overline": {
       "en-US": "Team with access to the backoffice",
       "pt-BR": "Equipe com acesso ao backoffice",
