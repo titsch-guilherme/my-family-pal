@@ -19,10 +19,15 @@ const NOT_FOR_THE_MODEL = new Set(['GetInviteShareLink']);
 const COMMANDS = new Set([
   'AddDependent',
   'ApproveWeeklyMenu',
+  'ArchiveWorkoutPlan',
   'ChangeMemberRole',
+  'ChooseWorkoutPlan',
   'ConvertDependentToAdult',
   'CopyDiaryMeal',
+  'CopyWorkout',
+  'CreateCustomExercise',
   'CreateGoal',
+  'DeleteCustomExercise',
   'DeleteDiaryEntry',
   'DeleteFood',
   'DeleteGoal',
@@ -30,19 +35,23 @@ const COMMANDS = new Set([
   'DeleteProgressEntry',
   'DeleteRecipe',
   'DeleteWorkout',
+  'DeleteWorkoutPlan',
   'DuplicateMeal',
   'DuplicateWeeklyMenu',
   'LeaveFamily',
   'LogPlannedMeal',
+  'LogWorkoutSession',
   'RecordBodyAssessment',
   'RecordProgress',
   'RemoveMember',
+  'RemoveWorkoutFromPlan',
   'RenameFamily',
   'RevokeInvite',
   'SetDietaryRestrictions',
   'SetFavoriteItem',
   'SetMemberMacroTargets',
   'UnlinkAccountFromMember',
+  'UpdateCustomExercise',
   'UpdateDiaryEntry',
   'UpdateGoal',
   'UpdateMemberProfile',
@@ -64,13 +73,21 @@ const PROGRESS_LOOKUP = {
   performanceName: { type: 'string', minLength: 1, maxLength: 60, description: 'Name of the performance, for an entry without measureId.' },
   entryDate: ENTRY_DATE,
 };
+const PLAN_LOOKUP = { memberId: MEMBER };
 const DIARY_LOOKUP = { memberId: MEMBER, entryDate: ENTRY_DATE };
 
 /** Commands that only take the id of an entry: how the tool finds it, for the card to say what it is. They are not sent. */
 const LOOKUP_PARAMS: Readonly<Record<string, Readonly<Record<string, object>>>> = {
   ApproveWeeklyMenu: { weekStart: { type: 'string', format: 'date', description: 'Monday of the week of the menu.' } },
+  ArchiveWorkoutPlan: PLAN_LOOKUP,
+  CopyWorkout: { sourceMemberId: { type: 'string', minLength: 1, maxLength: 64, description: 'Whose workout or plan is copied.' } },
   DeleteDiaryEntry: DIARY_LOOKUP,
   DeleteProgressEntry: PROGRESS_LOOKUP,
+  LogWorkoutSession: {
+    date: { type: 'string', format: 'date', description: 'Day of the workout: up to today, and at most 30 days ago.' },
+    time: { type: 'string', pattern: '^([01][0-9]|2[0-3]):[0-5][0-9]$', description: 'Local time (HH:MM), only when the person says it. Without it, the time of now.' },
+  },
+  RemoveWorkoutFromPlan: PLAN_LOOKUP,
   UpdateDiaryEntry: DIARY_LOOKUP,
   UpdateProgressEntry: PROGRESS_LOOKUP,
 };
@@ -80,11 +97,18 @@ const LOOKUP_PARAMS: Readonly<Record<string, Readonly<Record<string, object>>>> 
  * `leftoverOf`: a copy of a meal is a meal like any other (RN-ALI-CARDAPIO-012).
  * `replaceExisting`: the touch on the card is what says it.
  * `estimateInputs`: sex and birth date change the health profile, which is only done on its screens.
+ * `performedAt`: an instant, made by the tool from the day and the time.
  */
-const HIDDEN_PARAMS = new Set(['replacement', 'estimateInputs', 'leftoverOf', 'replaceExisting']);
+const HIDDEN_PARAMS = new Set(['replacement', 'estimateInputs', 'leftoverOf', 'replaceExisting', 'performedAt']);
+
+/** Hidden only of one command: a workout done is logged without its sets, as on the screen. */
+const HIDDEN_OF: Readonly<Record<string, readonly string[]>> = { LogWorkoutSession: ['exercises'] };
+
+/** Of the ones that only find what the command is about. */
+const REQUIRED_LOOKUPS = ['date', 'entryDate', 'sourceMemberId', 'weekStart'];
 
 /** Ids the client creates: the tool does it. */
-const NEW_ID_PARAMS: Readonly<Record<string, string>> = { RecordBodyAssessment: 'assessmentId' };
+const NEW_ID_PARAMS: Readonly<Record<string, string>> = { LogWorkoutSession: 'sessionId', RecordBodyAssessment: 'assessmentId' };
 
 const { diets, restrictions } = JSON.parse(
   readFileSync(new URL('../../../../01-requisitos-funcionais/_artefatos/catalogo-de-restricoes-alimentares/catalogo-de-restricoes-alimentares.json', import.meta.url), 'utf8'),
@@ -92,6 +116,8 @@ const { diets, restrictions } = JSON.parse(
 
 /** What the contract leaves to the clients, which have the catalogs. Every one of these is required. */
 const EXPLICIT_PARAMS: Readonly<Record<string, Readonly<Record<string, object>>>> = {
+  // Without one, the session is of no workout: there would be nothing to log.
+  LogWorkoutSession: { workoutId: { type: 'string', minLength: 1, maxLength: 64, description: 'Workout that was done.' } },
   // The command replaces the set, and without a diet it removes the one there is.
   SetDietaryRestrictions: {
     diet: { enum: [...diets.map(({ id }) => id), null], description: 'The whole set is replaced: repeat the current diet when it does not change; null for none.' },
@@ -129,7 +155,7 @@ const toolsOf = (service: string, kind: 'query' | 'command', contract: Omit<Cont
     const explicit = EXPLICIT_PARAMS[contract.title] ?? {};
     const newIdParam = NEW_ID_PARAMS[contract.title];
     const properties: Record<string, object> = {
-      ...Object.fromEntries(Object.entries(params.properties).filter(([name]) => !SYSTEM_PARAMS.has(name) && !HIDDEN_PARAMS.has(name) && name !== newIdParam && !(fixedParams && name in fixedParams))),
+      ...Object.fromEntries(Object.entries(params.properties).filter(([name]) => !SYSTEM_PARAMS.has(name) && !HIDDEN_PARAMS.has(name) && !HIDDEN_OF[contract.title]?.includes(name) && name !== newIdParam && !(fixedParams && name in fixedParams))),
       ...lookup,
       ...explicit,
     };
@@ -153,7 +179,7 @@ const toolsOf = (service: string, kind: 'query' | 'command', contract: Omit<Cont
         type: 'object',
         additionalProperties: false,
         properties,
-        required: [...new Set([...(params.required ?? []), ...['entryDate', 'weekStart'].filter((name) => name in lookup), ...Object.keys(explicit)])].filter((name) => name in properties && !(defaultsToSelf && name === 'memberId')),
+        required: [...new Set([...(params.required ?? []), ...REQUIRED_LOOKUPS.filter((name) => name in lookup), ...Object.keys(explicit)])].filter((name) => name in properties && !(defaultsToSelf && name === 'memberId')),
       },
     };
   });

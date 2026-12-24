@@ -2,13 +2,14 @@ import type { ServiceSlug } from '@mfp/contracts';
 import type { MessagePart } from '../../../domain/conversation.ts';
 import type { ActionStep, PendingCommand } from '../../../domain/pending-action.ts';
 import type { ToolContext } from '../../../ports/tools.ts';
-import type { TO_CONFIRM } from './confirmation-card.ts';
+import type { Args, TO_CONFIRM } from './confirmation-card.ts';
 import { diaryOf, findDiaryEntry, findProgressEntry, portionAfter, recordedMeasure } from './entries.ts';
 import { createGoal, updateGoal } from './goals.ts';
 import { MAX_VALUE, amountLabel, dateLabel, dayLabel, joined, mealLabel, measureLabel, numberLabel, portionLabel, textOf, type Meal, type Measured, type TextKey } from './labels.ts';
 import { duplicateMeal, duplicateWeeklyMenu, updateMenuMeal } from './menu.ts';
 import { copyDiaryMeal, setFavoriteItem, setMemberMacroTargets } from './member-nutrition.ts';
 import { invalid, isRefusal, targetOf, type Read, type Refusal } from './reads.ts';
+import { createCustomExercise, logWorkoutSession, updateCustomExercise } from './workouts.ts';
 
 /** What the person sees of a command that needs no confirmation, written by the system (RN-IA-CONVERSA-006). */
 export interface DirectCommand {
@@ -21,7 +22,9 @@ export interface DirectCommand {
   /** Card shown after it is made. */
   readonly result: { readonly title: string; readonly meta?: string; readonly link: { readonly destination: string; readonly entityId?: string } };
   /** Id of what was created, for the link of the card. */
-  readonly createdId?: (result: unknown) => string;
+  readonly createdId?: (result: unknown, aggregateId: string) => string;
+  /** What the tool adds to the command. */
+  readonly added?: Args;
   /** Only of a simple record: the command that deletes what was created, from the result of the one that created it. */
   readonly undo?: (result: unknown) => PendingCommand;
 }
@@ -111,13 +114,16 @@ export const RESULTS: Readonly<Record<string, DescribeDirect>> = {
     result: { title: String(displayName), meta: textOf('badge.dependent', locale), link: { destination: 'family' } },
   }),
   CopyDiaryMeal: copyDiaryMeal,
+  CreateCustomExercise: createCustomExercise,
   CreateGoal: createGoal,
   DuplicateMeal: duplicateMeal,
   DuplicateWeeklyMenu: duplicateWeeklyMenu,
   LogPlannedMeal: logPlannedMeal,
+  LogWorkoutSession: logWorkoutSession,
   RecordProgress: recordProgress,
   SetFavoriteItem: setFavoriteItem,
   SetMemberMacroTargets: setMemberMacroTargets,
+  UpdateCustomExercise: updateCustomExercise,
   UpdateDiaryEntry: updateDiaryEntry,
   UpdateGoal: updateGoal,
   UpdateMemberProfile: ({ memberId, displayName }) => ({
@@ -131,12 +137,12 @@ export const RESULTS: Readonly<Record<string, DescribeDirect>> = {
 };
 
 /** `target` only for data of someone: in the family, the title already says who it is. */
-export const resultCard = (domain: ServiceSlug, { result, target, createdId }: DirectCommand, made?: unknown): MessagePart => ({
+export const resultCard = (domain: ServiceSlug, { result, target, createdId }: DirectCommand, { result: made, aggregateId }: { readonly result?: unknown; readonly aggregateId: string }): MessagePart => ({
   type: 'result_card',
   domain,
   ...result,
   title: result.title.slice(0, MAX_TITLE),
   ...(result.meta ? { meta: result.meta.slice(0, MAX_VALUE) } : {}),
-  ...(createdId ? { link: { ...result.link, entityId: createdId(made) } } : {}),
+  ...(createdId ? { link: { ...result.link, entityId: createdId(made, aggregateId) } } : {}),
   ...(target && domain !== 'family' ? { target } : {}),
 });

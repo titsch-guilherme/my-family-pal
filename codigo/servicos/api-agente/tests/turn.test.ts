@@ -24,7 +24,7 @@ describe('runTurn', () => {
         context: 'who',
         history: [{ role: 'user', text: 'conta uma história' }],
         tools: [],
-        toolContext: { caller, member: GUILHERME, locale: 'pt-BR', conversationId: 'c', today: '2026-12-08' },
+        toolContext: { caller, member: GUILHERME, locale: 'pt-BR', conversationId: 'c', now: new Date('2026-12-08T13:30:00Z'), today: '2026-12-08' },
         stopped: stop.signal,
       },
     );

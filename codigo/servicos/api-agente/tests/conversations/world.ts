@@ -110,6 +110,7 @@ export const makeWorld = async (model: ScriptedModel) => {
   let onScreenKey = 0;
 
   let now = NOW.getTime();
+  healthCommands.clock.current = new Date(now);
   const chat = await makeChat(model, {
     services,
     clock: { now: () => new Date(now) },
@@ -127,6 +128,7 @@ export const makeWorld = async (model: ScriptedModel) => {
 
   const wait = (ms: number) => {
     now += ms;
+    healthCommands.clock.current = new Date(now);
   };
 
   return { ...chat, wait, identity, family, other, reached, down, lookups, lastAnswers, onScreen, healthCommands, nutritionCommands };

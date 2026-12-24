@@ -6,6 +6,7 @@ import { amountLabel, dateLabel, dayLabel, joined, mealLabel, measureLabel, numb
 import { approveWeeklyMenu, confirmDuplicateMeal, confirmDuplicateWeeklyMenu, confirmUpdateMenuMeal } from './menu.ts';
 import { deleteMemberMacroTargets, setDietaryRestrictions } from './member-nutrition.ts';
 import { NOT_FOUND, findMember, invalid, isRefusal, targetOf, type Member, type Refusal } from './reads.ts';
+import { archiveWorkoutPlan, chooseWorkoutPlan, copyWorkout, deleteCustomExercise, deleteWorkoutPlan, removeWorkoutFromPlan } from './workouts.ts';
 
 /** A card about one member of the family, who has to be in it now. */
 const memberCard = (build: (member: Member, args: Args, context: ToolContext) => Card | Refusal): Describe =>
@@ -136,8 +137,12 @@ const deleteDiaryEntry = card(async (read, args, context) => {
 /** By command. One that needs confirmation cannot be offered without its entry: the catalog refuses to load. */
 export const CONFIRMATIONS: Readonly<Record<string, Describe>> = {
   ApproveWeeklyMenu: approveWeeklyMenu,
+  ArchiveWorkoutPlan: archiveWorkoutPlan,
   ChangeMemberRole: changeRole,
+  ChooseWorkoutPlan: chooseWorkoutPlan,
   ConvertDependentToAdult: convertToAdult,
+  CopyWorkout: copyWorkout,
+  DeleteCustomExercise: deleteCustomExercise,
   DeleteDiaryEntry: deleteDiaryEntry,
   DeleteFood: deleteItem('GetFood', 'foodId', 'nutrition.deleteNamed', 'foods.deleteBody'),
   DeleteGoal: deleteGoal,
@@ -145,11 +150,13 @@ export const CONFIRMATIONS: Readonly<Record<string, Describe>> = {
   DeleteProgressEntry: deleteProgressEntry,
   DeleteRecipe: deleteItem('GetRecipe', 'recipeId', 'nutrition.deleteNamed', 'recipes.deleteBodyPlain'),
   DeleteWorkout: deleteWorkout,
+  DeleteWorkoutPlan: deleteWorkoutPlan,
   DuplicateMeal: confirmDuplicateMeal,
   DuplicateWeeklyMenu: confirmDuplicateWeeklyMenu,
   LeaveFamily: leaveFamily,
   RecordBodyAssessment: recordBodyAssessment,
   RemoveMember: removeMember,
+  RemoveWorkoutFromPlan: removeWorkoutFromPlan,
   RenameFamily: renameFamily,
   RevokeInvite: cancelInvite,
   SetDietaryRestrictions: setDietaryRestrictions,
