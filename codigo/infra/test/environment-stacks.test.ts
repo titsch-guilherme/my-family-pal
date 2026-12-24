@@ -141,10 +141,13 @@ describe.each(['dev', 'prod'] as const)('environment app %s', (env) => {
       expect(method).toMatchObject({
         AuthorizationType: 'COGNITO_USER_POOLS',
         AuthorizationScopes: ['mfp-agent/chat'],
-        Integration: { ResponseTransferMode: 'STREAM', TimeoutInMillis: 90_000 },
+        Integration: { ResponseTransferMode: 'STREAM', TimeoutInMillis: 150_000 },
       });
       expect(JSON.stringify(method.Integration['Uri'])).toContain('response-streaming-invocations');
     }
+    // The team may let a request take up to 120 s (RN-BKO-USOIA-007): cut before, its end and its cost are never stored.
+    const chat = ofType(stack, 'AWS::Lambda::Function').find(([id]) => id.startsWith('Chat'))!;
+    expect(chat[1].Properties?.['Timeout']).toBe(150);
   });
 
   it.runIf(env === 'dev')('svc-agente: reaches its own table and nothing of the other services', () => {
