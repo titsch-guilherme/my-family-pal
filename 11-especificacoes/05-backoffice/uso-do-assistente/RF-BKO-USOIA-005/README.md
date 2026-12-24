@@ -4,7 +4,7 @@ status: gerado
 rf: RF-BKO-USOIA-005
 deriva_de: [01-requisitos-funcionais/05-backoffice/capacidades/uso-do-assistente]
 afeta: [web-admin-app]
-atualizado: 2026-12-23
+atualizado: 2026-12-24
 ---
 
 # RF-BKO-USOIA-005 — Ver o consumo do assistente por família
@@ -17,7 +17,7 @@ Requisito: [RF-BKO-USOIA-005](../../../../01-requisitos-funcionais/05-backoffice
 
 | Componente | Spec | Status | Prontidão |
 |---|---|---|---|
-| `web-admin-app` | [web-admin-app.md](web-admin-app.md) | a fazer | pronta |
+| `web-admin-app` | [web-admin-app.md](web-admin-app.md) | a atualizar | pronta |
 
 ## Contratos (costura entre componentes)
 

@@ -379,12 +379,7 @@
           "estados_diferentes": 0
         }
       },
-      "mudou": {
-        "desfazer": [
-          "compact",
-          "medium"
-        ]
-      }
+      "mudou": {}
     },
     "Operadores": {
       "hash": "0fde62b8e6c4bebc",
@@ -492,7 +487,7 @@
       "mudou": {}
     },
     "UsoDoAssistente": {
-      "hash": "6cc450ff4631238c",
+      "hash": "6fb87d84c84e04cd",
       "por_tamanho": {
         "compact": {
           "nav": "rail",
@@ -525,14 +520,13 @@
       },
       "mudou": {
         "painel": [
-          "compact",
           "medium",
           "expanded",
           "large"
         ],
         "config": [
-          "expanded",
           "compact",
+          "expanded",
           "large",
           "medium"
         ],
@@ -679,71 +673,66 @@
         "acesso-mcp-de-membros",
         "uso-do-assistente"
       ],
-      "telas_sem_mudanca": []
+      "telas_sem_mudanca": [
+        "FichaFamilia",
+        "FichaUsuario"
+      ]
     }
   },
   "achados": [
     {
       "checagem": "parcial",
-      "tela": "FichaUsuario",
-      "detalhe": "`mfp-badge` \"Ativa\": saiu em FichaUsuario: confirmarBloqueio@compact, confirmarBloqueio@expanded, confirmarBloqueio@large, confirmarBloqueio@medium, encerrarSessoes@compact, encerrarSessoes@expanded (+26); continua como era em FichaFamilia: assistentePausado@compact, assistentePausado@expanded, assistentePausado@large, assistentePausado@medium, pausaPessoa@compact, pausaPessoa@expanded (+14)",
+      "tela": "UsoDoAssistente",
+      "detalhe": "`mfp-button` \"Salvar\": saiu em UsoDoAssistente: impacto@compact, impacto@expanded, impacto@large, impacto@medium; continua como era em UsoDoAssistente: config@compact, config@expanded, config@large, config@medium, foraDaFaixa@compact, foraDaFaixa@expanded (+6)",
       "onde": [
-        "FichaFamilia:assistentePausado@compact",
-        "FichaFamilia:assistentePausado@expanded",
-        "FichaFamilia:assistentePausado@large",
-        "FichaFamilia:assistentePausado@medium",
-        "FichaFamilia:pausaPessoa@compact",
-        "FichaFamilia:pausaPessoa@expanded",
-        "FichaFamilia:pausaPessoa@large",
-        "FichaFamilia:pausaPessoa@medium",
-        "FichaFamilia:pausaSuporte@compact",
-        "FichaFamilia:pausaSuporte@expanded",
-        "FichaFamilia:pausaSuporte@large",
-        "FichaFamilia:pausaSuporte@medium"
+        "UsoDoAssistente:config@compact",
+        "UsoDoAssistente:config@expanded",
+        "UsoDoAssistente:config@large",
+        "UsoDoAssistente:config@medium",
+        "UsoDoAssistente:foraDaFaixa@compact",
+        "UsoDoAssistente:foraDaFaixa@expanded",
+        "UsoDoAssistente:foraDaFaixa@large",
+        "UsoDoAssistente:foraDaFaixa@medium",
+        "UsoDoAssistente:salvo@compact",
+        "UsoDoAssistente:salvo@expanded",
+        "UsoDoAssistente:salvo@large",
+        "UsoDoAssistente:salvo@medium"
       ],
-      "ocorrencias": 20,
+      "ocorrencias": 12,
       "bloqueia": false
     },
     {
       "checagem": "parcial",
-      "tela": "FichaFamilia",
-      "detalhe": "`mfp-badge` \"Ativo\": 1× → 2×, ou com outra forma em FichaFamilia: bloquearFamilia@compact, bloquearFamilia@expanded, bloquearFamilia@large, bloquearFamilia@medium, cancelarConvite@compact, cancelarConvite@expanded (+46); continua como era em Busca: leitura@compact, leitura@expanded, leitura@large, leitura@medium, resultados@compact, resultados@expanded (+2)",
+      "tela": "UsoDoAssistente",
+      "detalhe": "`mfp-button` \"Descartar\": largura/posição/fonte (2, 14, 15) → (2, 13, 15) (vigésimos da tela, px) em UsoDoAssistente: impacto@expanded; continua como era em UsoDoAssistente: config@expanded, foraDaFaixa@expanded, salvo@expanded",
       "onde": [
-        "Busca:leitura@compact",
-        "Busca:leitura@expanded",
-        "Busca:leitura@large",
-        "Busca:leitura@medium",
-        "Busca:resultados@compact",
-        "Busca:resultados@expanded",
-        "Busca:resultados@large",
-        "Busca:resultados@medium"
+        "UsoDoAssistente:config@expanded",
+        "UsoDoAssistente:foraDaFaixa@expanded",
+        "UsoDoAssistente:salvo@expanded"
       ],
-      "ocorrencias": 8,
+      "ocorrencias": 3,
       "bloqueia": false
     },
     {
       "checagem": "parcial",
-      "tela": "FichaFamilia",
-      "detalhe": "`mfp-badge` \"Bloqueado\": 1× → 2×, ou com outra forma em FichaFamilia: bloqueada@compact, bloqueada@expanded, bloqueada@large, bloqueada@medium; continua como era em Busca: leitura@compact, leitura@expanded, leitura@large, leitura@medium, resultados@compact, resultados@expanded (+2)",
+      "tela": "UsoDoAssistente",
+      "detalhe": "`mfp-button` \"Descartar\": largura/posição/fonte (3, 13, 15) → (3, 12, 15) (vigésimos da tela, px) em UsoDoAssistente: impacto@medium; continua como era em UsoDoAssistente: config@medium, foraDaFaixa@medium, salvo@medium",
       "onde": [
-        "Busca:leitura@compact",
-        "Busca:leitura@expanded",
-        "Busca:leitura@large",
-        "Busca:leitura@medium",
-        "Busca:resultados@compact",
-        "Busca:resultados@expanded",
-        "Busca:resultados@large",
-        "Busca:resultados@medium"
+        "UsoDoAssistente:config@medium",
+        "UsoDoAssistente:foraDaFaixa@medium",
+        "UsoDoAssistente:salvo@medium"
       ],
-      "ocorrencias": 8,
+      "ocorrencias": 3,
       "bloqueia": false
     },
     {
       "checagem": "parcial",
-      "tela": "FichaFamilia",
-      "detalhe": "`mfp-field` \"Motivo\": largura/posição/fonte (6, 13, 16) → (6, 12, 16) (vigésimos da tela, px) em FichaFamilia: remover@expanded; continua como era em FichaFamilia: bloquearFamilia@expanded",
+      "tela": "UsoDoAssistente",
+      "detalhe": "`mfp-button` \"Descartar\": largura/posição/fonte (5, 7, 15) → (5, 12, 15) (vigésimos da tela, px) em UsoDoAssistente: impacto@compact; continua como era em UsoDoAssistente: config@compact, foraDaFaixa@compact, salvo@compact",
       "onde": [
-        "FichaFamilia:bloquearFamilia@expanded"
+        "UsoDoAssistente:config@compact",
+        "UsoDoAssistente:foraDaFaixa@compact",
+        "UsoDoAssistente:salvo@compact"
       ],
       "ocorrencias": 1,
       "bloqueia": false

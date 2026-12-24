@@ -222,11 +222,16 @@
     "UsoDoAssistente": {
       "prototipo": "05-design/telas/3-aprovado/backoffice/UsoDoAssistente/UsoDoAssistente.dc.html",
       "etapa": "3-aprovado",
-      "hash": "6cc450ff4631238c",
+      "hash": "4892b37f44466918",
       "estados": [
         "painel",
         "config",
         "impacto",
+        "impactoSobe",
+        "impactoLimite",
+        "foraDaFaixa",
+        "salvo",
+        "configLeitura",
         "familias",
         "mcp",
         "mcpHistorico",
@@ -238,13 +243,13 @@
         "confirmacaoExigida",
         "retirarExigencia"
       ],
-      "renderizacoes": 52,
+      "renderizacoes": 72,
       "achados": [],
       "aceitos": [],
       "textos_fora": [],
       "textos": {
-        "catalogo": 166,
-        "dado": 9,
+        "catalogo": 193,
+        "dado": 10,
         "fora": 0
       },
       "bloqueios": 0

@@ -50,7 +50,11 @@
     {
       "chave": "matriz",
       "titulo": "Matriz cenário → estado → item do roteiro",
-      "bloqueios": [],
+      "bloqueios": [
+        "1 de 166 cenários sem estado declarado no roteiro (`criterios`) nem em `cenarios_sem_estado`, ex.: RF-BKO-ACESSO-008 C01 \"Entrar com o método de reserva e trocar a passkey\"",
+        "1 estado(s) de protótipo sem item no roteiro nem em `estados_sem_captura`, ex.: Entrar `codigoReserva`",
+        "RF-BKO-ACESSO-007: sem item no roteiro para a tela Busca em Web (acrescente o item, ou decida `telas_por_plataforma` / `adiamentos`)"
+      ],
       "avisos": [
         "RF-BKO-ACAO-004: cita regras ou requisitos de IDF (telas: FichaFamilia); se a tela só fecha com esse módulo, registre um adiamento",
         "RF-BKO-ACAO-005: cita regras ou requisitos de IDF (telas: FichaFamilia); se a tela só fecha com esse módulo, registre um adiamento",
@@ -59,7 +63,7 @@
         "RF-BKO-CATBASE-005: cita regras ou requisitos de ALI (telas: Catalogo); se a tela só fecha com esse módulo, registre um adiamento",
         "RF-BKO-CATBASE-006: cita regras ou requisitos de ALI (telas: Catalogo); se a tela só fecha com esse módulo, registre um adiamento"
       ],
-      "resumo": "166 de 166 cenários ligados a um estado"
+      "resumo": "165 de 166 cenários ligados a um estado"
     },
     {
       "chave": "dados",
