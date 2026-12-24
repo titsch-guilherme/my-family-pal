@@ -750,17 +750,17 @@
       "prototipo": "05-design/telas/3-aprovado/assistente-ia/Assistente/Assistente.dc.html",
       "prototipo_img": "proto-Assistente-confirmada-compact-light-web.png",
       "diff_img": "diff-web-assistente-confirmada-compact.png",
-      "ssim": 0.5209,
-      "layout": 0.9983,
-      "cor": 0.9835,
-      "conteudo": 0.6786,
-      "aderencia": 0.7566,
-      "deslocamento": -8,
+      "ssim": 0.9746,
+      "layout": 1,
+      "cor": 0.9919,
+      "conteudo": 0.6365,
+      "aderencia": 0.9857,
+      "deslocamento": 0,
       "regioes": [],
       "limiar": 0.95,
-      "status": "abaixo",
-      "sha": "6ba3b0302",
-      "comparado_em": "2026-12-24T11:16:23"
+      "status": "ok",
+      "sha": "6f0df78a7",
+      "comparado_em": "2026-12-24T11:17:55"
     },
     {
       "arquivo": "web-assistente-confirmada-expanded.png",
@@ -773,17 +773,17 @@
       "prototipo": "05-design/telas/3-aprovado/assistente-ia/Assistente/Assistente.dc.html",
       "prototipo_img": "proto-Assistente-confirmada-expanded-light-web.png",
       "diff_img": "diff-web-assistente-confirmada-expanded.png",
-      "ssim": 0.9253,
-      "layout": 0.9906,
-      "cor": 0.9941,
-      "conteudo": 0.3371,
-      "aderencia": 0.9587,
-      "deslocamento": -4,
+      "ssim": 0.9807,
+      "layout": 1,
+      "cor": 0.994,
+      "conteudo": 0.3176,
+      "aderencia": 0.9892,
+      "deslocamento": 0,
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "6ba3b0302",
-      "comparado_em": "2026-12-24T11:16:24"
+      "sha": "6f0df78a7",
+      "comparado_em": "2026-12-24T11:17:56"
     },
     {
       "arquivo": "web-assistente-confirmada-large.png",
@@ -805,8 +805,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "6ba3b0302",
-      "comparado_em": "2026-12-24T11:16:26"
+      "sha": "6f0df78a7",
+      "comparado_em": "2026-12-24T11:17:57"
     },
     {
       "arquivo": "web-assistente-confirmada-medium.png",
@@ -828,8 +828,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "6ba3b0302",
-      "comparado_em": "2026-12-24T11:16:27"
+      "sha": "6f0df78a7",
+      "comparado_em": "2026-12-24T11:17:59"
     },
     {
       "arquivo": "web-assistente-desfeito-compact.png",

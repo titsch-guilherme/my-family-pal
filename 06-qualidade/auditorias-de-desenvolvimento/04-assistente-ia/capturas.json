@@ -726,8 +726,8 @@
       "descricao": "Confirmada, com resultado",
       "roteiro": "assistente-confirmada",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 30162)",
-      "sha": "6ba3b0302",
-      "capturado_em": "2026-12-24T11:13:47",
+      "sha": "6f0df78a7",
+      "capturado_em": "2026-12-24T11:17:40",
       "origem": "playwright"
     },
     {
@@ -747,8 +747,8 @@
       "descricao": "Confirmada, com resultado",
       "roteiro": "assistente-confirmada",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 30162)",
-      "sha": "6ba3b0302",
-      "capturado_em": "2026-12-24T11:13:53",
+      "sha": "6f0df78a7",
+      "capturado_em": "2026-12-24T11:17:48",
       "origem": "playwright"
     },
     {
@@ -768,8 +768,8 @@
       "descricao": "Confirmada, com resultado",
       "roteiro": "assistente-confirmada",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 30162)",
-      "sha": "6ba3b0302",
-      "capturado_em": "2026-12-24T11:13:55",
+      "sha": "6f0df78a7",
+      "capturado_em": "2026-12-24T11:17:52",
       "origem": "playwright"
     },
     {
@@ -789,8 +789,8 @@
       "descricao": "Confirmada, com resultado",
       "roteiro": "assistente-confirmada",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 30162)",
-      "sha": "6ba3b0302",
-      "capturado_em": "2026-12-24T11:13:50",
+      "sha": "6f0df78a7",
+      "capturado_em": "2026-12-24T11:17:44",
       "origem": "playwright"
     },
     {
