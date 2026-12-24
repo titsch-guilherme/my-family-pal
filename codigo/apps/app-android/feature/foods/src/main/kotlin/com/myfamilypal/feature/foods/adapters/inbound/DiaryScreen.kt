@@ -414,7 +414,7 @@ private fun MealBlock(
         )
     }
     val items = if (day.future) {
-        planned.map { MfpMealLogItem(it.recipeId, it.recipeName, "${DiaryFormat.kcal(it.kcal)} kcal", DiaryFormat.plannedMeta(res, it.portion)) }
+        planned.map { MfpMealLogItem(it.recipeId, it.recipeName, "${DiaryFormat.kcal(it.kcal)} kcal", DiaryFormat.plannedMeta(res, it.portion, it.serving)) }
     } else {
         entries.map { e -> MfpMealLogItem(e.entryId, e.name, "${DiaryFormat.kcal(e.values.kcal)} kcal", DiaryFormat.entryMeta(res, e).ifEmpty { null }) { onOpen(e) } }
     }
@@ -433,7 +433,7 @@ private fun MealBlock(
             buildAnnotatedString {
                 append("$onTheMenu: ")
                 withStyle(SpanStyle(fontWeight = FontWeight.Bold)) { append(it.recipeName) }
-                append(" · ${DiaryFormat.plannedPortion(res, it.portion)} · ${DiaryFormat.kcal(it.kcal)} kcal")
+                append(" · ${DiaryFormat.plannedPortion(res, it.portion, it.serving)} · ${DiaryFormat.kcal(it.kcal)} kcal")
             }
         },
         plannedAction = plan?.let { p -> { MfpButton(stringResource(R.string.diary_ate_planned), { actions.atePlanned(p) }, style = MfpButtonStyle.Secondary, size = MfpButtonSize.Small, enabled = !busy) } },

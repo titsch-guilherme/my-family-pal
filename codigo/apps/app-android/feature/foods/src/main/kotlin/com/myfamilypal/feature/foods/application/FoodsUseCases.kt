@@ -9,6 +9,7 @@ import com.myfamilypal.feature.foods.domain.FoodPage
 import com.myfamilypal.feature.foods.domain.FoodRules
 import com.myfamilypal.feature.foods.domain.FoodsContext
 import com.myfamilypal.feature.foods.domain.FoodsGateway
+import com.myfamilypal.feature.foods.domain.MenuMealGroup
 import com.myfamilypal.feature.foods.domain.NewMeasure
 import com.myfamilypal.feature.foods.domain.validate
 
@@ -58,6 +59,10 @@ class FoodsUseCases(val gateway: FoodsGateway) {
     /** RF-ALI-RESTRICAO-006 */
     suspend fun setAllergens(context: FoodsContext, foodId: String, allergens: List<String>, notForDiets: List<String>) =
         gateway.setFoodAllergens(context.familyId, foodId, allergens, notForDiets)
+
+    /** RF-ALI-ALIMENTO-019: the meals where the generated menu may use the food; no group takes it out. */
+    suspend fun setMenuMeals(context: FoodsContext, foodId: String, groups: Set<MenuMealGroup>) =
+        gateway.setFoodMenuMeals(context.familyId, foodId, MenuMealGroup.meals(groups))
 
     companion object {
         /** Text that goes to the search: trimmed, at least 2 characters (RF-ALI-ALIMENTO-001 C03), else empty. */

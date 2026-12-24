@@ -188,6 +188,7 @@
     <string name="menu_macro_bar_label">Protein %1$s%%, carbs %2$s%%, fat %3$s%%</string>
     <string name="menu_day_is_today">%1$s · today</string>
     <string name="menu_week_line">%1$s · %2$s</string>
+    <string name="menu_food_per_serving">%1$s per serving · %2$s kcal</string>
     <string name="menu_serving_chip">%1$s, %2$s %3$s</string>
     <string name="menu_week_of">Week of %1$s</string>
 </resources>

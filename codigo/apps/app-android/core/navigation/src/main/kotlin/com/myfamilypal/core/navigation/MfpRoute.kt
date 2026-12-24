@@ -49,6 +49,8 @@ sealed interface MfpRoute : NavKey {
     @Serializable data class FoodEdit(val foodId: String) : MfpRoute
     @Serializable data class FoodMeasures(val foodId: String) : MfpRoute
     @Serializable data class FoodAllergens(val foodId: String) : MfpRoute
+    /** "Usar no cardápio" of a family or base food (RF-ALI-ALIMENTO-019). */
+    @Serializable data class FoodMenuMeals(val foodId: String) : MfpRoute
 
     /** Diário (módulo 02): o dia de um membro; `memberId` e `date` nulos são o próprio usuário e hoje. */
     @Serializable data class Diary(val memberId: String? = null, val date: String? = null) : MfpRoute
