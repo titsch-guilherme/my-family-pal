@@ -120,17 +120,20 @@ const withoutRefused = (messages: readonly Message[]): Message[] => {
  * What the content filter refused stays out: only the request of now goes through it, so it would get in with the next one.
  */
 export const transcriptOf = (messages: readonly Message[], asked?: Asked): TranscriptEntry[] => {
-  const entries: TranscriptEntry[] = [];
   const recent = new Set(messages.slice(-HISTORY_FOR_MODEL));
   const accepted = withoutRefused(messages);
-  for (const message of accepted.filter((each) => recent.has(each))) {
+  // An answer whose request is older than these goes to the digest with it: the model starts with the person.
+  const start = accepted.findIndex((each) => recent.has(each) && each.role === 'user' && textOf(each, asked));
+  if (start === -1) return [];
+  const entries: TranscriptEntry[] = [];
+  for (const message of accepted.slice(start)) {
     const text = textOf(message, asked);
+    if (!text) continue;
     const last = entries.at(-1);
-    if (!text || (!last && message.role === 'assistant')) continue;
     if (last?.role === message.role) entries[entries.length - 1] = { role: last.role, text: `${last.text}\n\n${text}` };
     else entries.push({ role: message.role, text });
   }
   const [first, ...rest] = entries;
-  const digest = digestOf(accepted.filter((each) => !recent.has(each)));
+  const digest = digestOf(accepted.slice(0, start));
   return first && digest ? [{ role: first.role, text: `${digest}\n\n${first.text}` }, ...rest] : entries;
 };

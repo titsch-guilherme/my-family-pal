@@ -34,6 +34,14 @@ describe('the conversation as the model gets it (RNF-AGENTE-CUSTOS-002)', () => 
     expect(entries[0]?.text).toMatch(/\n\npedido 3$/);
   });
 
+  it('keeps what was done in an answer whose request is just out of the last 20, as when a new request is the last message', () => {
+    const done = (turn: number): MessagePart => (turn === 0 ? { type: 'result_card', title: 'Peso', meta: '71,4 kg' } : text(`resposta ${turn}`));
+    const entries = transcriptOf([...talk(HISTORY_FOR_MODEL / 2, done), message(99, 'user', text('pedido de agora'))]);
+    expect(digestIn(entries[0])).toEqual([{ asked: 'pedido 0' }, { done: 'Peso: 71,4 kg' }]);
+    expect(entries[0]?.text).toMatch(/\n\npedido 1$/);
+    expect(entries.at(-1)).toEqual({ role: 'user', text: 'pedido de agora' });
+  });
+
   it('keeps out what the content filter refused, and cuts what is long', () => {
     const [request, answer, ...rest] = talk(12, undefined, (turn) => (turn === 1 ? 'x '.repeat(500) : `pedido ${turn}`)) as [Message, Message, ...Message[]];
     const digest = digestIn(transcriptOf([request, refused(answer), ...rest])[0]) as ReadonlyArray<{ asked: string }>;
