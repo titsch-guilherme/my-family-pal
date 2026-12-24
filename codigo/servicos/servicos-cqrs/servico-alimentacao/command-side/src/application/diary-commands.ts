@@ -22,7 +22,7 @@ import {
   type RecipeSnapshot,
 } from '../domain/diary.ts';
 import { event, type DomainEvent } from '../domain/events.ts';
-import type { BaseFood, FamilyFood, Macros } from '../domain/food.ts';
+import { named, type BaseFood, type FamilyFood, type Locale, type Macros } from '../domain/food.ts';
 import { favoriteKey, type MemberRestrictions } from '../domain/member-data.ts';
 import { memberServing, mondayOf, type WeeklyMenu } from '../domain/menu.ts';
 import type { BaseCatalog, Delete, Put, StoredRecord } from '../ports/write-store.ts';
@@ -48,6 +48,8 @@ export interface LogFoodBody {
   readonly date: string;
   readonly meal: string;
   readonly items: ReadonlyArray<LogItem>;
+  /** Language of the app (DEC-347): entries of base items keep the name in it. */
+  readonly locale?: Locale;
 }
 
 export interface UpdateDiaryEntryBody {
@@ -72,6 +74,8 @@ export interface LogPlannedMealBody {
     readonly measureId?: string;
     readonly quantity: number;
   };
+  /** Language of the app (DEC-347): a food in place of the planned one keeps its name in it. */
+  readonly locale?: Locale;
 }
 
 export interface EntryRef {
@@ -154,7 +158,7 @@ export function diaryCommands(deps: DiaryDeps) {
           if (item.kind === 'food') {
             const food = item.foodId ? await loadFood(body.familyId, item.foodId) : undefined;
             if (!food) throw new NotFoundError('Food not found in the catalog.', 'food-not-found');
-            entries.push(foodEntry(ctx, food, item));
+            entries.push(foodEntry(ctx, named(food, body.locale), item));
           } else if (item.kind === 'recipe') {
             if (!item.recipeId) throw new NotFoundError('Recipe not found in the family.', 'recipe-not-found');
             entries.push(recipeEntry(ctx, await loadRecipe(body.familyId, item.recipeId), item.quantity));
@@ -249,7 +253,7 @@ export function diaryCommands(deps: DiaryDeps) {
         if (swap?.kind === 'food') {
           const food = swap.foodId ? await loadFood(body.familyId, swap.foodId) : undefined;
           if (!food) throw new NotFoundError('Food not found in the catalog.', 'food-not-found');
-          entry = { ...foodEntry(ctx, food, swap), menuRef };
+          entry = { ...foodEntry(ctx, named(food, body.locale), swap), menuRef };
         } else if (swap?.kind === 'recipe') {
           if (!swap.recipeId) throw new NotFoundError('Recipe not found in the family.', 'recipe-not-found');
           entry = recipeEntry(ctx, await loadRecipe(body.familyId, swap.recipeId), swap.quantity, menuRef);

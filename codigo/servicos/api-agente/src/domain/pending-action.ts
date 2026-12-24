@@ -1,3 +1,4 @@
+import { withChosen } from './choice.ts';
 import type { ChatRole } from './suggestions.ts';
 import type { Conversation, Message, MessagePart } from './conversation.ts';
 
@@ -189,7 +190,7 @@ export const currentCards = ({ messages, pendingActionId }: Pick<Conversation, '
     if (part.pendingActionId === pendingActionId) return part;
     return { ...part, state: part.type === 'proposal' ? replacedAs(messages.slice(index + 1), part) : 'superseded' };
   };
-  return messages.map(({ executingUntil, ...message }, index) => ({
+  return withChosen(messages).map(({ executingUntil, ...message }, index) => ({
     ...message,
     // Nobody knows whether it was made: neither "confirmed" alone nor a failure would be true.
     ...(executingUntil && isExpired(executingUntil, now) ? { state: 'interrupted' as const } : {}),

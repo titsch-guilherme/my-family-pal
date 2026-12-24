@@ -78,7 +78,7 @@ Os E2E entram por um login de e-mail e senha que só existe em dev, atrás de to
 - Prefixos numéricos só onde a ordem importa; pastas `_nome` são modelos ou itens compartilhados.
 - Cada pasta tem um `README.md` com seu propósito.
 - Decisões de arquitetura: `03-arquitetura/01-sistema/02-decisoes-adr`, um arquivo por decisão (`NNNN-titulo.md`).
-- Cada iteração de trabalho deixa um log em `09-memoria-multi-sessao/logs/` e atualiza o `RESUMO.md`.
+- Cada iteração de trabalho deixa um log em `09-memoria-multi-sessao/logs/`, com o `resumo` no front matter, e só atualiza o `RESUMO.md` se mudou uma decisão vigente ou uma pendência.
 
 ## Licença
 

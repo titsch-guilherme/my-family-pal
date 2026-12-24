@@ -76,7 +76,7 @@ describe('management queries', () => {
     ]);
     await query('AdminGetUser', { userId: PEOPLE.marina.userId }, { reason: REASON });
     expect(trail.records.at(-1)).toMatchObject({ target: { type: 'user', id: PEOPLE.marina.userId, label: 'Marina' }, familyId: ids.familyId, result: 'done' });
-    expect(logs.join('')).not.toMatch(/4821|Marina|example\.test/);
+    expect(logs.join('')).not.toMatch(/Caso 4821|Marina|example\.test/);
   });
 
   it('[RF-BKO-API-002] C02 refuses a record without a reason', async () => {

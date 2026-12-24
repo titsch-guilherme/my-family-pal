@@ -15,7 +15,7 @@ import type { EnvConfig } from '../../envs/_schema.ts';
 import { serviceDist } from '../paths.ts';
 import { SERVICE } from './alimentacao-data-stack.ts';
 import { eventSource, outboxRelay, projectorQueue, pseudonymSecretAccess, serviceAlarms, serviceFunctions, serviceRoutes } from './cqrs-service.ts';
-import { managementQuery, type ManagementAccess } from './management-access.ts';
+import { managementFunctions, type ManagementAccess } from './management-access.ts';
 import type { AlarmTarget } from '../observability/alarms.ts';
 
 export interface AlimentacaoStackProps extends StackProps {
@@ -110,7 +110,8 @@ export class AlimentacaoStack extends Stack {
 
     // Routes (ADR-0018 paths), all behind the JWT authorizer.
     serviceRoutes({ api: props.api, authorizer: props.authorizer, slug: SLUG, command, query });
-    // What a member has in this module, for the operators (RF-BKO-VISAO-004, ADR-0061).
-    if (props.management) managementQuery(this, fn, props.management, { service: SERVICE, slug: SLUG, readTable: props.readTable, pseudonym });
+    // The data of a family, for the operators (RF-BKO-API-004, ADR-0061).
+    // The same queries answer what a member has in this module (RF-BKO-VISAO-004).
+    if (props.management) managementFunctions(this, fn, props.management, { service: SERVICE, slug: SLUG, writeTable: props.writeTable, readTable: props.readTable, pseudonym });
   }
 }

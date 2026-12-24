@@ -20,7 +20,7 @@ Requisito: [RF-BKO-VISAO-002](../../../../01-requisitos-funcionais/05-backoffice
 | `servico-identidade-familia` | [servico-identidade-familia.md](servico-identidade-familia.md) | em implementação | pronta |
 | `servico-alimentacao` | [servico-alimentacao.md](servico-alimentacao.md) | a fazer | pronta |
 | `servico-saude` | [servico-saude.md](servico-saude.md) | a fazer | pronta |
-| `web-admin-app` | [web-admin-app.md](web-admin-app.md) | a atualizar | pronta |
+| `web-admin-app` | [web-admin-app.md](web-admin-app.md) | em implementação | pronta |
 
 ## Contratos (costura entre componentes)
 
@@ -34,4 +34,4 @@ Requisito: [RF-BKO-VISAO-002](../../../../01-requisitos-funcionais/05-backoffice
 
 ## Design
 
-[FichaUsuario](../../../../05-design/telas/3-aprovado/backoffice/FichaUsuario/README.md) · fluxos: [01-atender-suporte](../../../../05-design/fluxos/3-aprovado/backoffice/01-atender-suporte/README.md) · componentes do design system: Avatar, Badge, Banner, Button, Card, Chip, DataTable, Field, InlineConfirm, NavigationRail, SegmentedControl, Snackbar
+[FichaUsuario](../../../../05-design/telas/3-aprovado/backoffice/FichaUsuario/README.md) · fluxos: [01-atender-suporte](../../../../05-design/fluxos/3-aprovado/backoffice/01-atender-suporte/README.md) · componentes do design system: Avatar, Badge, Banner, Button, Card, DataTable, Field, InlineConfirm, NavigationRail, SegmentedControl, Snackbar
