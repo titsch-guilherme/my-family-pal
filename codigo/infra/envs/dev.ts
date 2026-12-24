@@ -56,7 +56,8 @@ export const dev: EnvConfig = {
   // Prod keeps it hidden until each capability passes its own G0.
   // The Assistant is shown in dev before its model answers (DEC-1651): until then it says that it is unavailable
   // (07-devops/operacao §3.3).
-  webApp: { hiddenModules: [] },
+  // Tasks (module 08) stays hidden until all its screens and its service are there.
+  webApp: { hiddenModules: ['tasks'] },
   assistant: {
     throttle: { rate: 5, burst: 10 },
     // The cheapest Claude of today. Its reasoning would come out of the 1,000 tokens of an answer.
@@ -70,7 +71,8 @@ export const dev: EnvConfig = {
     repository: 'titsch-guilherme/my-family-pal',
     workflow: 'ci-app-android.yml',
     label: 'mfp-ci',
-    max: 2,
+    // Each machine lives for one job, so more of them empty the queue sooner at the same cost per job.
+    max: 6,
     // 8 vCPUs and at least 16 GB, cheapest spot first (2026-12-24).
     instanceTypes: ['m6a.2xlarge', 'c7i.2xlarge', 'm7a.2xlarge', 'c7a.2xlarge'],
     tokenSecretName: 'mfp/dev/ci-runners/github-token',

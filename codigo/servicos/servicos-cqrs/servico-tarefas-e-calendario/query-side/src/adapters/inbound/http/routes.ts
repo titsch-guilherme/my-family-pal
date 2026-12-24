@@ -1,6 +1,7 @@
 // HTTP input adapter: one route per contract in `codigo/contratos/planner/queries`. No business rule here.
 import GetTask from '@mfp/contracts/planner/queries/GetTask.v1.json' with { type: 'json' };
 import GetTaskBoard from '@mfp/contracts/planner/queries/GetTaskBoard.v1.json' with { type: 'json' };
+import ListTaskTemplates from '@mfp/contracts/planner/queries/ListTaskTemplates.v1.json' with { type: 'json' };
 import SearchTasks from '@mfp/contracts/planner/queries/SearchTasks.v1.json' with { type: 'json' };
 import { registerQuery, type JsonSchema, type ServiceApp } from '@mfp/service-kit';
 import type { Caller, QueryHandlers } from '../../../application/queries.ts';
@@ -14,6 +15,7 @@ export const registerQueryRoutes = (app: ServiceApp, handlers: QueryHandlers): v
     ['GetTaskBoard', GetTaskBoard, handlers.getTaskBoard],
     ['GetTask', GetTask, handlers.getTask],
     ['SearchTasks', SearchTasks, handlers.searchTasks],
+    ['ListTaskTemplates', ListTaskTemplates, handlers.listTaskTemplates],
   ];
   for (const [name, contract, handle] of routes) {
     registerQuery<never, unknown>(app, {

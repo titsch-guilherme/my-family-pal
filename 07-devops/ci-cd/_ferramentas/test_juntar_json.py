@@ -69,11 +69,13 @@ class MergeTest(unittest.TestCase):
             self.assertEqual(out["itens"]["RF:A"], {**item(a, theirs), "historico": [a, yes, gone]})
             self.assertEqual(len(disputed), 1)
 
-    def test_two_rounds_of_the_same_day_are_disputed(self):
-        a, b, c = approval("2026-12-01", "h1"), approval("2026-12-02", "h2"), approval("2026-12-02", "h3", rodada="2026-12-02-r02")
-        out, disputed = self.merge({"itens": {"RF:A": item(a)}}, {"itens": {"RF:A": item(a, b)}}, {"itens": {"RF:A": item(a, c)}})
-        self.assertEqual(out["itens"]["RF:A"]["hash"], "h3")
-        self.assertEqual(len(disputed), 1)
+    def test_two_rounds_of_the_same_day_with_the_same_decision_are_summed(self):
+        for decision in ("aprovado", "rejeitado"):
+            a = approval("2026-12-01", "h1")
+            b, c = (approval("2026-12-02", h, decision, rodada=f"2026-12-02-{r}") for h, r in (("h2", "r50"), ("h3", "r40")))
+            out, disputed = self.merge({"itens": {"RF:A": item(a)}}, {"itens": {"RF:A": item(a, b)}}, {"itens": {"RF:A": item(a, c)}})
+            self.assertEqual(disputed, [])
+            self.assertEqual(out["itens"]["RF:A"], {**item(a, c), "historico": [a, c, b]})     # the base on top, both in the history
 
     def test_item_removed_on_one_side_and_changed_on_the_other_is_disputed(self):
         a, b = approval("2026-12-01", "h1"), approval("2026-12-02", "h2")

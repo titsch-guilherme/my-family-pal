@@ -13,7 +13,8 @@
     ],
     "requirements": [
       "RF-ALI-RECEITA-003",
-      "RF-ALI-RECEITA-008"
+      "RF-ALI-RECEITA-008",
+      "RF-ALI-RECEITA-012"
     ]
   },
   "x-assistant": {
@@ -99,6 +100,10 @@
             "multipleOf": 0.01,
             "exclusiveMinimum": 0,
             "description": "Quantidade na medida escolhida (positiva, até duas casas)."
+          },
+          "flexible": {
+            "type": "boolean",
+            "description": "O cardápio pode mudar a quantidade deste ingrediente para chegar à meta de cada membro (RN-ALI-RECEITA-014). Ausente: não. Só vale para alimento com calorias; nos outros é ignorado."
           }
         },
         "required": [

@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { IMPERIAL, INTERNATIONAL } from '../../src/domain/units.ts';
 import { buyingLabel } from '../../src/adapters/outbound/tools/shopping.ts';
 import { cardOf, conversationOf } from '../chat.ts';
 import { streamErrors } from '../contract.ts';
@@ -139,6 +140,14 @@ describe('an amount to buy', () => {
     expect(buyingLabel({ value: 996, unit: 'mL' }, { member: {}, locale: 'pt-BR' })).toBe('1 L');
     expect(buyingLabel({ value: 1391, unit: 'g' }, { member: {}, locale: 'pt-BR' })).toBe('1,4 kg');
     expect(buyingLabel({ value: 60, unit: 'g', measure: { quantity: 1.2, measureName: 'slice' } }, { member: {}, locale: 'pt-BR' })).toBe('2 fatias');
-    expect(buyingLabel({ value: 2000, unit: 'mL' }, { member: {}, locale: 'en-US' })).toBe('2 L');
+    expect(buyingLabel({ value: 2000, unit: 'mL' }, { member: { units: INTERNATIONAL }, locale: 'en-US' })).toBe('2 L');
+  });
+
+  it('comes in ounces for who chose them, rounded up too', () => {
+    expect(buyingLabel({ value: 321.4, unit: 'g' }, { member: { units: IMPERIAL }, locale: 'pt-BR' })).toBe('11,4 oz');
+    expect(buyingLabel({ value: 2000, unit: 'mL' }, { member: {}, locale: 'en-US' })).toBe('67.7 fl oz');
+    // Two pounds are 32 oz, not 32.1.
+    expect(buyingLabel({ value: 907.18, unit: 'g' }, { member: {}, locale: 'en-US' })).toBe('32 oz');
+    expect(buyingLabel({ value: 60, unit: 'g', measure: { quantity: 1.2, measureName: 'slice' } }, { member: {}, locale: 'en-US' })).toBe('2 slices');
   });
 });

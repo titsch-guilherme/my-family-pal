@@ -53,6 +53,7 @@ on:
       - .github/workflows/ci-landing-page.yml
       - .github/actions/infra-setup/**
       - .github/actions/node-setup/**
+      - .github/scripts/run-in-packages.sh
   workflow_dispatch:
 
 permissions:

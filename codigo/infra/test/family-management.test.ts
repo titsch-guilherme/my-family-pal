@@ -33,7 +33,7 @@ const synth = (withBackoffice: boolean): { service: Template; management: Templa
   const operators = new BackofficeIdentityStack(app, 'operators', config, config.backoffice, { env });
   const tables = new BackofficeDataStack(app, 'tables', config, key, { env });
   const backoffice = new BackofficeStack(app, 'management', config, config.backoffice, {
-    env, key, userPool: operators.userPool, webClient: operators.webClient, mcpClients: operators.mcpClients, controlTable: tables.controlTable, auditTable: tables.auditTable, version: 'test',
+    env, key, userPool: operators.userPool, webClient: operators.webClient, mcpClients: operators.mcpClients, controlTable: tables.controlTable, auditTable: tables.auditTable, exportBucket: tables.exportBucket, version: 'test',
   });
   const service = new IdentidadeFamiliaStack(app, 'svc', config, {
     env, key, writeTable, readTable, bus, api, authorizer, version: 'test', alarms, flags, userPool,
@@ -45,37 +45,46 @@ const synth = (withBackoffice: boolean): { service: Template; management: Templa
   return { service: Template.fromStack(service), management: Template.fromStack(backoffice) };
 };
 
-const adminFunctions = (template: Template) =>
-  Object.entries(template.findResources('AWS::Lambda::Function')).filter(([id]) => /^Admin(Query|Command)/.test(id)).map(([id, fn]) => ({ id, ...fn['Properties'] }));
+const adminFunctions = (template: Template, name = 'Admin') =>
+  Object.entries(template.findResources('AWS::Lambda::Function')).filter(([id]) => id.startsWith(name)).map(([, fn]) => fn['Properties']);
 
-/** What the role of a function may do on the tables of the service. */
-const tableActions = (template: Template, fn: 'AdminQuery' | 'AdminCommand'): string[] =>
+interface Statement {
+  readonly Action: string | string[];
+  readonly Resource: unknown;
+}
+/** What the role of a function may do. */
+const statementsOf = (template: Template, name: string): Statement[] =>
   Object.entries(template.findResources('AWS::IAM::Policy'))
-    .filter(([id]) => id.startsWith(fn))
-    .flatMap(([, policy]) => policy['Properties'].PolicyDocument.Statement as { Action: string | string[]; Resource: unknown }[])
-    .filter((s) => JSON.stringify(s.Resource).includes('svc-data'))
-    .flatMap((s) => s.Action);
+    .filter(([id]) => id.startsWith(name))
+    .flatMap(([, policy]) => policy['Properties'].PolicyDocument.Statement as Statement[]);
+const actionsOn = (template: Template, name: string, resource: string): string[] =>
+  statementsOf(template, name).filter((s) => JSON.stringify(s.Resource).includes(resource)).flatMap((s) => s.Action);
 
 describe('management operations of the identity service', () => {
   const { service: template, management } = synth(true);
 
   it('serves them on the API of the operators, behind their sign-in', () => {
     const routes = Object.values(management.findResources('AWS::ApiGatewayV2::Route')).map((r) => r['Properties']);
-    expect(routes.filter((r) => r.RouteKey.includes('/family/')).map((r) => [r.RouteKey, r.AuthorizationType])).toEqual(
-      expect.arrayContaining([['GET /api/family/v1/queries/{name}', 'JWT'], ['POST /api/family/v1/commands/{name}', 'JWT']]),
-    );
+    expect(routes.filter((r) => r.RouteKey.includes('/family/')).map((r) => [r.RouteKey, r.AuthorizationType])).toEqual([
+      ['POST /api/family/v1/commands/{name}', 'JWT'],
+      ['GET /api/family/v1/queries/{name}', 'JWT'],
+    ]);
   });
 
   it('reads the projections and never writes them', () => {
-    const fn = adminFunctions(template).find(({ id }) => id.startsWith('AdminQuery'));
+    const [fn] = adminFunctions(template, 'AdminQuery');
     expect(Object.keys(fn.Environment.Variables)).toEqual(expect.arrayContaining(['TABLE_NAME', 'APP_CLIENTS', 'OPERATOR_POOL_ID', 'BACKOFFICE_AUDIT_TABLE']));
-    const onProjections = tableActions(template, 'AdminQuery');
+    const onProjections = actionsOn(template, 'AdminQuery', 'svc-data');
     expect(onProjections).toEqual(expect.arrayContaining(['dynamodb:GetItem', 'dynamodb:Query', 'dynamodb:Scan']));
     expect(onProjections.filter((action) => /Put|Update|Delete|Write/.test(action))).toEqual([]);
   });
 
-  it('writes a reveal in the table of the service, and deletes nothing there', () => {
-    expect(tableActions(template, 'AdminCommand')).toEqual(['dynamodb:GetItem', 'dynamodb:Query', 'dynamodb:PutItem']);
+  it('[RF-BKO-ACAO-001] the actions write the state, only count the sessions and sign out of the pool of the families', () => {
+    const [fn] = adminFunctions(template, 'AdminCommand');
+    expect(Object.keys(fn.Environment.Variables)).toEqual(expect.arrayContaining(['TABLE_NAME', 'READ_TABLE_NAME', 'USER_POOL_ID', 'APP_CLIENTS', 'BACKOFFICE_CONTROL_TABLE']));
+    expect(actionsOn(template, 'AdminCommand', 'WriteTable').sort()).toEqual(['dynamodb:DeleteItem', 'dynamodb:GetItem', 'dynamodb:PutItem', 'dynamodb:Query']);
+    expect(actionsOn(template, 'AdminCommand', 'ReadTable')).toEqual(['dynamodb:Query']);
+    expect(actionsOn(template, 'AdminCommand', 'identity').filter((a) => a.startsWith('cognito-idp:')).sort()).toEqual(['cognito-idp:AdminUserGlobalSignOut', 'cognito-idp:ListUsers']);
   });
 
   it('has no function where the environment has no backoffice', () => {
