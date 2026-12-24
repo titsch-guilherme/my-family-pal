@@ -5,7 +5,7 @@ deriva_de: [01-requisitos-funcionais/02-alimentacao/capacidades/catalogo-de-alim
 afeta: []
 rf: RF-ALI-ALIMENTO-017
 status_teste: em andamento   # não iniciado | em andamento | automatizado | verificado em dev | verificado em prod | regrediu
-atualizado: 2026-12-15
+atualizado: 2026-12-23
 ---
 
 # Validação — RF-ALI-ALIMENTO-017 Gerar o catálogo inicial de alimentos (carga única)
@@ -50,6 +50,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E3 | 2026-12-14 | `157f42c0` | dev | passou | Carga aplicada no deploy (C03): versão `2026-12-14.1`, 8.157 itens gravados, 0 conflitos, às 22:33 UTC; lido no registro `META#load` da tabela de escrita (FB-CAR-01) |
 | E4 | 2026-12-15 | `135f4976` | prod | passou | Carga aplicada no deploy (C03): versão `2026-12-14.1`, 8.157 itens gravados, 0 conflitos, às 00:28 UTC; log da função de carga, [deploy-prod 49428211995](https://github.com/titsch-guilherme/my-family-pal/actions/runs/49428211995) |
 | E5 | 2026-12-15 | `7264bfb2` | prod | passou | Deploy com a mesma versão (C04): `already-applied`, nada regravado, às 20:23 UTC; log da função de carga, [deploy-prod 49637119378](https://github.com/titsch-guilherme/my-family-pal/actions/runs/49637119378) |
+| E6 | 2026-12-20 | `56c70ac6` | prod | passou | Deploy com a mesma versão do artefato (C04, CAR-01): versão `2026-12-14.1`, 8.157 itens no manifesto do commit; o passo de carga (`BaseCatalogLoadTrigger`) terminou sem erro às 19:46 UTC e a fumaça de prod passou em 5 de 5, [deploy-prod 50669112443](https://github.com/titsch-guilherme/my-family-pal/actions/runs/50669112443). Conferido em 2026-12-23 pelo log do deploy, só leitura; o relatório da função de carga (`already-applied`) não foi lido nesta execução |
 
 ## 3. RNF verificados junto
 

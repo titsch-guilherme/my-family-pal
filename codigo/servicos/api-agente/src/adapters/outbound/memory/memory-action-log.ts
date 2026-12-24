@@ -15,6 +15,11 @@ export class MemoryActionLog implements ActionLog {
     return Promise.resolve();
   }
 
+  find(userId: string, actionId: string): Promise<ActionRecord | undefined> {
+    const record = this.#records.get(actionId);
+    return Promise.resolve(record?.userId === userId && record.kind === 'change' ? record : undefined);
+  }
+
   list(scope: ActionScope, { after, before, limit }: { after: string; before?: string; limit: number }): Promise<readonly ActionRecord[]> {
     const isIn = (record: ActionRecord): boolean =>
       'userId' in scope ? record.userId === scope.userId : record.familyId === scope.familyId && record.targetMemberId === scope.memberId;

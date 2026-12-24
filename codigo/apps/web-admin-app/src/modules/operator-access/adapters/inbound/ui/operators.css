@@ -1,0 +1,11 @@
+/* Operadores (prototype backoffice/Operadores). */
+.admin-team { display: flex; flex-direction: column; gap: var(--mfp-space-5); }
+.admin-team__card { max-width: 820px; box-sizing: border-box; }
+.admin-team__card .mfp-data-table__wrap { margin-top: var(--mfp-space-2); }
+.admin-team__actions { display: flex; justify-content: flex-end; white-space: nowrap; }
+/* The longest form does not fit a laptop's height. */
+.admin-team__dialog { max-height: calc(100vh - 2 * var(--mfp-space-2)); overflow-y: auto; }
+.admin-team__form { display: flex; flex-direction: column; gap: var(--mfp-space-4); }
+.admin-team__roles { border: 0; margin: 0; padding: 0; }
+.admin-team__roles legend { padding: 0; }
+.admin-team__role-list { display: grid; grid-template-columns: auto 1fr; column-gap: var(--mfp-space-8); }
