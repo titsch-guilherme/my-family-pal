@@ -1,8 +1,8 @@
 {
   "modulo": "01-identidade-e-familia",
   "titulo": "01-identidade-e-familia",
-  "gerado_em": "2026-12-24T01:37:59",
-  "sha": "ca6ebf425",
+  "gerado_em": "2026-12-24T01:41:11",
+  "sha": "6f8edf1e2",
   "rfs": [
     {
       "id": "RF-IDF-AUTH-001",
@@ -1355,115 +1355,115 @@
             "nome": "RF-IDF-AUTH-005 Destino após o login > [RF-IDF-AUTH-005] primeiro acesso vai para os termos",
             "classe": "tests/rf-idf-auth.test.tsx",
             "status": "passou",
-            "tempo": "0.172633244",
+            "tempo": "0.160899502",
             "criterios": [],
             "suite": "account",
-            "sha": "734dc0473",
+            "sha": "6f8edf1e2",
             "sha_publicado": ""
           },
           {
             "nome": "RF-IDF-AUTH-005 Destino após o login > [RF-IDF-AUTH-005] C03 conta sem família vai para \"Criar sua família\"",
             "classe": "tests/rf-idf-auth.test.tsx",
             "status": "passou",
-            "tempo": "0.020825155",
+            "tempo": "0.01742917",
             "criterios": [
               "C03"
             ],
             "suite": "account",
-            "sha": "734dc0473",
+            "sha": "6f8edf1e2",
             "sha_publicado": ""
           },
           {
             "nome": "RF-IDF-AUTH-005 Destino após o login > [RF-IDF-AUTH-005] C01 conta com família vai para o início",
             "classe": "tests/rf-idf-auth.test.tsx",
             "status": "passou",
-            "tempo": "0.018090749",
+            "tempo": "0.015654806",
             "criterios": [
               "C01"
             ],
             "suite": "account",
-            "sha": "734dc0473",
+            "sha": "6f8edf1e2",
             "sha_publicado": ""
           },
           {
             "nome": "RF-IDF-AUTH-005 Destino após o login > [RF-IDF-AUTH-005] C01 leitura recusada por excesso de pedidos (429): tenta de novo sozinha e segue para o início",
             "classe": "tests/rf-idf-auth.test.tsx",
             "status": "passou",
-            "tempo": "1.019657986",
+            "tempo": "1.021122644",
             "criterios": [
               "C01"
             ],
             "suite": "account",
-            "sha": "734dc0473",
+            "sha": "6f8edf1e2",
             "sha_publicado": ""
           },
           {
             "nome": "RF-IDF-AUTH-005 Destino após o login > [RF-IDF-AUTH-005] C01 qualquer outra falha da leitura aparece na hora, com \"Tentar de novo\"",
             "classe": "tests/rf-idf-auth.test.tsx",
             "status": "passou",
-            "tempo": "0.031743276",
+            "tempo": "0.035456383",
             "criterios": [
               "C01"
             ],
             "suite": "account",
-            "sha": "734dc0473",
+            "sha": "6f8edf1e2",
             "sha_publicado": ""
           },
           {
             "nome": "RF-IDF-AUTH-009 Login no web-app > [RF-IDF-AUTH-009] C03 Mesma regra de destino: depois do login com Google no web-app o destino segue RF-IDF-AUTH-005",
             "classe": "tests/rf-idf-auth.test.tsx",
             "status": "passou",
-            "tempo": "0.031909139",
+            "tempo": "0.03801083",
             "criterios": [
               "C03"
             ],
             "suite": "account",
-            "sha": "734dc0473",
+            "sha": "6f8edf1e2",
             "sha_publicado": ""
           },
           {
             "nome": "RF-IDF-CONVITE-009/-010 acceptance screen and accepting > [RF-IDF-CONVITE-010][RF-IDF-AUTH-005] CONVITE-010 C01 and AUTH-005 C02: returns from login with ?accept=1 and accepts without a second click",
             "classe": "tests/rf-idf-aceite.test.tsx",
             "status": "passou",
-            "tempo": "0.047530592",
+            "tempo": "0.045029808",
             "criterios": [
               "C01",
               "C02"
             ],
             "suite": "family",
-            "sha": "ce1b8df3f",
+            "sha": "6f8edf1e2",
             "sha_publicado": ""
           },
           {
             "nome": "shell > [RF-IDF-AUTH-005] / passa pelo destino de entrada e monta a navegação com os destinos configurados",
             "classe": "tests/app-shell.test.tsx",
             "status": "passou",
-            "tempo": "0.17992427",
+            "tempo": "0.170275284",
             "criterios": [],
             "suite": "shell",
-            "sha": "734dc0473",
+            "sha": "6f8edf1e2",
             "sha_publicado": ""
           },
           {
             "nome": "shell > [RF-IDF-AUTH-009] C03 Mesma regra de destino: o login com Google no web-app passa pelo destino de entrada (RF-IDF-AUTH-005)",
             "classe": "tests/app-shell.test.tsx",
             "status": "passou",
-            "tempo": "0.032729597",
+            "tempo": "0.036509995",
             "criterios": [
               "C03"
             ],
             "suite": "shell",
-            "sha": "734dc0473",
+            "sha": "6f8edf1e2",
             "sha_publicado": ""
           },
           {
             "nome": "shell > [RF-IDF-AUTH-005] sem returnTo, o login volta para o destino de entrada",
             "classe": "tests/app-shell.test.tsx",
             "status": "passou",
-            "tempo": "0.000594506",
+            "tempo": "0.000852878",
             "criterios": [],
             "suite": "shell",
-            "sha": "734dc0473",
+            "sha": "6f8edf1e2",
             "sha_publicado": ""
           }
         ]
@@ -2169,47 +2169,47 @@
             "nome": "RF-IDF-AUTH-006 sessão do web-app entre cargas da página (token handler) > [RF-IDF-AUTH-006] C01 C03 Reabrir o app com sessão válida e abrir um endereço do web-app: initialize restores the session from the cookie",
             "classe": "tests/auth.test.ts",
             "status": "passou",
-            "tempo": "0.001436955",
+            "tempo": "0.001121667",
             "criterios": [
               "C01",
               "C03"
             ],
             "suite": "web-auth",
-            "sha": "734dc0473",
+            "sha": "6f8edf1e2",
             "sha_publicado": ""
           },
           {
             "nome": "RF-IDF-AUTH-006 sessão do web-app entre cargas da página (token handler) > [RF-IDF-AUTH-006] C02 Sessão expirada ou revogada: initialize ends anonymous",
             "classe": "tests/auth.test.ts",
             "status": "passou",
-            "tempo": "0.000871369",
+            "tempo": "0.000897627",
             "criterios": [
               "C02"
             ],
             "suite": "web-auth",
-            "sha": "734dc0473",
+            "sha": "6f8edf1e2",
             "sha_publicado": ""
           },
           {
             "nome": "RF-IDF-AUTH-006 sessão do web-app entre cargas da página (token handler) > [RF-IDF-AUTH-006] C01 the callback exchanges the code through the handler; the refresh token never reaches JS",
             "classe": "tests/auth.test.ts",
             "status": "passou",
-            "tempo": "0.005837933",
+            "tempo": "0.003768835",
             "criterios": [
               "C01"
             ],
             "suite": "web-auth",
-            "sha": "734dc0473",
+            "sha": "6f8edf1e2",
             "sha_publicado": ""
           },
           {
             "nome": "RF-IDF-AUTH-006 sessão do web-app entre cargas da página (token handler) > [RF-IDF-AUTH-008] sign out clears the cookie before leaving through the managed login logout",
             "classe": "tests/auth.test.ts",
             "status": "passou",
-            "tempo": "0.001084875",
+            "tempo": "0.001167269",
             "criterios": [],
             "suite": "web-auth",
-            "sha": "734dc0473",
+            "sha": "6f8edf1e2",
             "sha_publicado": ""
           }
         ]
@@ -2654,10 +2654,10 @@
             "nome": "RF-IDF-AUTH-009 o login web não depende do token handler (fallback) > [RF-IDF-AUTH-007] code refused by Cognito through the handler (400) is not retried",
             "classe": "tests/auth.test.ts",
             "status": "passou",
-            "tempo": "0.001232893",
+            "tempo": "0.001541948",
             "criterios": [],
             "suite": "web-auth",
-            "sha": "734dc0473",
+            "sha": "6f8edf1e2",
             "sha_publicado": ""
           }
         ]
@@ -2938,66 +2938,66 @@
             "nome": "RF-IDF-AUTH-008 Sair da conta > [RF-IDF-AUTH-008] C01 sair pede confirmação e encerra a sessão",
             "classe": "tests/rf-idf-auth.test.tsx",
             "status": "passou",
-            "tempo": "0.048965693",
+            "tempo": "0.057015233",
             "criterios": [
               "C01"
             ],
             "suite": "account",
-            "sha": "734dc0473",
+            "sha": "6f8edf1e2",
             "sha_publicado": ""
           },
           {
             "nome": "RF-IDF-AUTH-008 Sair da conta > [RF-IDF-AUTH-008] com família, o perfil é o do membro",
             "classe": "tests/rf-idf-auth.test.tsx",
             "status": "passou",
-            "tempo": "0.009780508",
+            "tempo": "0.009770611",
             "criterios": [],
             "suite": "account",
-            "sha": "734dc0473",
+            "sha": "6f8edf1e2",
             "sha_publicado": ""
           },
           {
             "nome": "RF-IDF-AUTH-008 Sair da conta, para o dependente > [RF-IDF-AUTH-008] C01 a Lia sai da conta pelo próprio perfil, sem excluir a conta nem sair da família",
             "classe": "tests/rf-app-nav-dependente.test.tsx",
             "status": "passou",
-            "tempo": "0.130976633",
+            "tempo": "0.116762152",
             "criterios": [
               "C01"
             ],
             "suite": "family",
-            "sha": "ce1b8df3f",
+            "sha": "6f8edf1e2",
             "sha_publicado": ""
           },
           {
             "nome": "RF-IDF-AUTH-008 Sair da conta > [RF-IDF-AUTH-008] C02 Sair da conta não é sair da família: ao entrar de novo continua membro, com o mesmo papel",
             "classe": "tests/rf-idf-auth.test.tsx",
             "status": "passou",
-            "tempo": "0.488848849",
+            "tempo": "0.412308478",
             "criterios": [
               "C02"
             ],
             "suite": "family",
-            "sha": "ce1b8df3f",
+            "sha": "6f8edf1e2",
             "sha_publicado": ""
           },
           {
             "nome": "RF-IDF-AUTH-006 sessão do web-app entre cargas da página (token handler) > [RF-IDF-AUTH-008] sign out clears the cookie before leaving through the managed login logout",
             "classe": "tests/auth.test.ts",
             "status": "passou",
-            "tempo": "0.001084875",
+            "tempo": "0.001167269",
             "criterios": [],
             "suite": "web-auth",
-            "sha": "734dc0473",
+            "sha": "6f8edf1e2",
             "sha_publicado": ""
           },
           {
             "nome": "token handler time limit > [RF-IDF-AUTH-008] a stuck handler does not hold the sign-out: it leaves after the time limit",
             "classe": "tests/auth.test.ts",
             "status": "passou",
-            "tempo": "0.02075113",
+            "tempo": "0.021937867",
             "criterios": [],
             "suite": "web-auth",
-            "sha": "734dc0473",
+            "sha": "6f8edf1e2",
             "sha_publicado": ""
           }
         ]
@@ -3436,68 +3436,68 @@
             "nome": "RF-IDF-AUTH-009 Login no web-app > [RF-IDF-AUTH-009] C03 Mesma regra de destino: depois do login com Google no web-app o destino segue RF-IDF-AUTH-005",
             "classe": "tests/rf-idf-auth.test.tsx",
             "status": "passou",
-            "tempo": "0.031909139",
+            "tempo": "0.03801083",
             "criterios": [
               "C03"
             ],
             "suite": "account",
-            "sha": "734dc0473",
+            "sha": "6f8edf1e2",
             "sha_publicado": ""
           },
           {
             "nome": "shell > [RF-IDF-AUTH-009] C01 Acesso ao web-app sem sessão em qualquer ambiente",
             "classe": "tests/app-shell.test.tsx",
             "status": "passou",
-            "tempo": "0.038628956",
+            "tempo": "0.050426761",
             "criterios": [
               "C01"
             ],
             "suite": "shell",
-            "sha": "734dc0473",
+            "sha": "6f8edf1e2",
             "sha_publicado": ""
           },
           {
             "nome": "shell > [RF-IDF-AUTH-009] C02 Conta não convidada no ambiente dev",
             "classe": "tests/app-shell.test.tsx",
             "status": "passou",
-            "tempo": "0.014804886",
+            "tempo": "0.014993408",
             "criterios": [
               "C02"
             ],
             "suite": "shell",
-            "sha": "734dc0473",
+            "sha": "6f8edf1e2",
             "sha_publicado": ""
           },
           {
             "nome": "shell > [RF-IDF-AUTH-009] C03 Mesma regra de destino: o login com Google no web-app passa pelo destino de entrada (RF-IDF-AUTH-005)",
             "classe": "tests/app-shell.test.tsx",
             "status": "passou",
-            "tempo": "0.032729597",
+            "tempo": "0.036509995",
             "criterios": [
               "C03"
             ],
             "suite": "shell",
-            "sha": "734dc0473",
+            "sha": "6f8edf1e2",
             "sha_publicado": ""
           },
           {
             "nome": "RF-IDF-AUTH-009 o login web não depende do token handler (fallback) > [RF-IDF-AUTH-009] handler missing (404), failing (502) or unreachable: exchanges the code directly and renews in memory",
             "classe": "tests/auth.test.ts",
             "status": "passou",
-            "tempo": "0.004130347",
+            "tempo": "0.003895603",
             "criterios": [],
             "suite": "web-auth",
-            "sha": "734dc0473",
+            "sha": "6f8edf1e2",
             "sha_publicado": ""
           },
           {
             "nome": "RF-IDF-AUTH-009 o login web não depende do token handler (fallback) > [RF-IDF-AUTH-007] code refused by Cognito through the handler (400) is not retried",
             "classe": "tests/auth.test.ts",
             "status": "passou",
-            "tempo": "0.001232893",
+            "tempo": "0.001541948",
             "criterios": [],
             "suite": "web-auth",
-            "sha": "734dc0473",
+            "sha": "6f8edf1e2",
             "sha_publicado": ""
           }
         ]
@@ -3923,82 +3923,82 @@
             "nome": "RF-IDF-AUTH-010 Excluir conta > [RF-IDF-MEMBRO-008] C03 sem família, Excluir conta fica na zona de perigo, com o que apaga",
             "classe": "tests/rf-idf-auth.test.tsx",
             "status": "passou",
-            "tempo": "0.016154268",
+            "tempo": "0.014559542",
             "criterios": [
               "C03"
             ],
             "suite": "account",
-            "sha": "734dc0473",
+            "sha": "6f8edf1e2",
             "sha_publicado": ""
           },
           {
             "nome": "RF-IDF-AUTH-010 Excluir conta > [RF-IDF-AUTH-010] C01 exclui após confirmação reforçada e sai",
             "classe": "tests/rf-idf-auth.test.tsx",
             "status": "passou",
-            "tempo": "0.03334456",
+            "tempo": "0.03277366",
             "criterios": [
               "C01"
             ],
             "suite": "account",
-            "sha": "734dc0473",
+            "sha": "6f8edf1e2",
             "sha_publicado": ""
           },
           {
             "nome": "RF-IDF-AUTH-010 Excluir conta > [RF-IDF-AUTH-010] C04 login antigo pede para entrar de novo",
             "classe": "tests/rf-idf-auth.test.tsx",
             "status": "passou",
-            "tempo": "0.03723269",
+            "tempo": "0.032616395",
             "criterios": [
               "C04"
             ],
             "suite": "account",
-            "sha": "734dc0473",
+            "sha": "6f8edf1e2",
             "sha_publicado": ""
           },
           {
             "nome": "RF-IDF-AUTH-010 Excluir conta > [RF-IDF-AUTH-010] C03 Único administrador ou único adulto ativo: a confirmação diz que a família deixa de existir e lista quem perde o acesso e o que é excluído",
             "classe": "tests/rf-idf-auth.test.tsx",
             "status": "passou",
-            "tempo": "0.095909215",
+            "tempo": "0.146210576",
             "criterios": [
               "C03"
             ],
             "suite": "family",
-            "sha": "ce1b8df3f",
+            "sha": "6f8edf1e2",
             "sha_publicado": ""
           },
           {
             "nome": "RF-IDF-AUTH-010 Excluir conta > [RF-IDF-AUTH-010] C03 único adulto ativo (sem outros adultos): a família e os dependentes são excluídos",
             "classe": "tests/rf-idf-auth.test.tsx",
             "status": "passou",
-            "tempo": "0.134378157",
+            "tempo": "0.12395226",
             "criterios": [
               "C03"
             ],
             "suite": "family",
-            "sha": "ce1b8df3f",
+            "sha": "6f8edf1e2",
             "sha_publicado": ""
           },
           {
             "nome": "RF-IDF-AUTH-010 Excluir conta > [RF-IDF-AUTH-010] C02 depois de excluir, sai do app na hora: não espera leituras de uma conta que não existe mais (DIV-553)",
             "classe": "tests/rf-idf-auth.test.tsx",
             "status": "passou",
-            "tempo": "0.088124867",
+            "tempo": "0.076193406",
             "criterios": [
               "C02"
             ],
             "suite": "family",
-            "sha": "ce1b8df3f",
+            "sha": "6f8edf1e2",
             "sha_publicado": ""
           },
           {
             "nome": "PKCE > [RF-IDF-AUTH-010] reauthentication asks for a fresh sign-in with prompt=login (cr01 IDF-002)",
             "classe": "tests/auth.test.ts",
             "status": "passou",
-            "tempo": "0.014574874",
+            "tempo": "0.005541196",
             "criterios": [],
             "suite": "web-auth",
-            "sha": "734dc0473",
+            "sha": "6f8edf1e2",
             "sha_publicado": ""
           }
         ]
@@ -4792,144 +4792,144 @@
             "nome": "RF-IDF-AUTH-011 Aceitar termos no primeiro acesso > [RF-IDF-AUTH-011] C01 aceitar cria a conta com a versão aceita",
             "classe": "tests/rf-idf-auth.test.tsx",
             "status": "passou",
-            "tempo": "0.032785817",
+            "tempo": "0.032811023",
             "criterios": [
               "C01"
             ],
             "suite": "account",
-            "sha": "734dc0473",
+            "sha": "6f8edf1e2",
             "sha_publicado": ""
           },
           {
             "nome": "RF-IDF-AUTH-011 Aceitar termos no primeiro acesso > [RF-IDF-AUTH-011] C01 aceitar espera a leitura alcançar a conta nova antes de seguir",
             "classe": "tests/rf-idf-auth.test.tsx",
             "status": "passou",
-            "tempo": "0.001788494",
+            "tempo": "0.001715002",
             "criterios": [
               "C01"
             ],
             "suite": "account",
-            "sha": "734dc0473",
+            "sha": "6f8edf1e2",
             "sha_publicado": ""
           },
           {
             "nome": "RF-IDF-AUTH-011 Aceitar termos no primeiro acesso > [RF-LND-LEGAL-002] C02 o link dos termos abre a página pública no idioma do app",
             "classe": "tests/rf-idf-auth.test.tsx",
             "status": "passou",
-            "tempo": "0.023326192",
+            "tempo": "0.021498586",
             "criterios": [
               "C02"
             ],
             "suite": "account",
-            "sha": "734dc0473",
+            "sha": "6f8edf1e2",
             "sha_publicado": ""
           },
           {
             "nome": "RF-IDF-AUTH-011 Aceitar termos no primeiro acesso > [RF-IDF-AUTH-011] C02 recusar sai da conta e não cria nada",
             "classe": "tests/rf-idf-auth.test.tsx",
             "status": "passou",
-            "tempo": "0.023967829",
+            "tempo": "0.02745924",
             "criterios": [
               "C02"
             ],
             "suite": "account",
-            "sha": "734dc0473",
+            "sha": "6f8edf1e2",
             "sha_publicado": ""
           },
           {
             "nome": "RF-IDF-AUTH-011 Nova versão dos termos > [RF-IDF-AUTH-011] C03 Nova versão dos termos: ao abrir o app, precisa aceitar a nova versão para continuar",
             "classe": "tests/rf-idf-auth.test.tsx",
             "status": "passou",
-            "tempo": "0.03497913",
+            "tempo": "0.029468649",
             "criterios": [
               "C03"
             ],
             "suite": "account",
-            "sha": "734dc0473",
+            "sha": "6f8edf1e2",
             "sha_publicado": ""
           },
           {
             "nome": "RF-IDF-AUTH-011 Nova versão dos termos > [RF-IDF-AUTH-011] C03 Nova versão dos termos: recusar não deixa continuar",
             "classe": "tests/rf-idf-auth.test.tsx",
             "status": "passou",
-            "tempo": "0.02610096",
+            "tempo": "0.028482378",
             "criterios": [
               "C03"
             ],
             "suite": "account",
-            "sha": "734dc0473",
+            "sha": "6f8edf1e2",
             "sha_publicado": ""
           },
           {
             "nome": "RF-IDF-AUTH-011 Nova versão dos termos > [RF-IDF-AUTH-011] C03 com a versão vigente aceita, abrir o app não pede os termos de novo",
             "classe": "tests/rf-idf-auth.test.tsx",
             "status": "passou",
-            "tempo": "0.010883047",
+            "tempo": "0.011148807",
             "criterios": [
               "C03"
             ],
             "suite": "account",
-            "sha": "734dc0473",
+            "sha": "6f8edf1e2",
             "sha_publicado": ""
           },
           {
             "nome": "RF-IDF-AUTH-011 Nova versão dos termos > [RF-IDF-AUTH-011] C03 a versão em vigor vem do serviço: pede o aceite e envia a versão do serviço",
             "classe": "tests/rf-idf-auth.test.tsx",
             "status": "passou",
-            "tempo": "0.025661377",
+            "tempo": "0.030027018",
             "criterios": [
               "C03"
             ],
             "suite": "account",
-            "sha": "734dc0473",
+            "sha": "6f8edf1e2",
             "sha_publicado": ""
           },
           {
             "nome": "RF-IDF-AUTH-011 Nova versão dos termos > [RF-IDF-AUTH-011] C03 a versão aceita igual à do serviço não pede os termos, mesmo diferente da embarcada",
             "classe": "tests/rf-idf-auth.test.tsx",
             "status": "passou",
-            "tempo": "0.010624394",
+            "tempo": "0.010094763",
             "criterios": [
               "C03"
             ],
             "suite": "account",
-            "sha": "734dc0473",
+            "sha": "6f8edf1e2",
             "sha_publicado": ""
           },
           {
             "nome": "RF-IDF-CONVITE-009/-010 acceptance screen and accepting > [RF-IDF-AUTH-011] C01 a new person accepts the terms when accepting the invite (account created first)",
             "classe": "tests/rf-idf-aceite.test.tsx",
             "status": "passou",
-            "tempo": "0.067682689",
+            "tempo": "0.05733687",
             "criterios": [
               "C01"
             ],
             "suite": "family",
-            "sha": "ce1b8df3f",
+            "sha": "6f8edf1e2",
             "sha_publicado": ""
           },
           {
             "nome": "RF-IDF-FAMILIA-001 Criar a primeira família > [RF-IDF-AUTH-011] C01 conta recém-criada que a leitura ainda não tem: \"Criar sua família\" espera em vez de voltar aos termos",
             "classe": "tests/rf-idf-familia.test.tsx",
             "status": "passou",
-            "tempo": "1.055092805",
+            "tempo": "1.066510058",
             "criterios": [
               "C01"
             ],
             "suite": "family",
-            "sha": "ce1b8df3f",
+            "sha": "6f8edf1e2",
             "sha_publicado": ""
           },
           {
             "nome": "RF-IDF-FAMILIA-001 Criar a primeira família > [RF-IDF-AUTH-011] C01 se a conta não aparece depois das esperas, mostra a falha com \"Tentar de novo\" e não volta aos termos",
             "classe": "tests/rf-idf-familia.test.tsx",
             "status": "passou",
-            "tempo": "0.070962673",
+            "tempo": "0.068628109",
             "criterios": [
               "C01"
             ],
             "suite": "family",
-            "sha": "ce1b8df3f",
+            "sha": "6f8edf1e2",
             "sha_publicado": ""
           }
         ]
@@ -5527,131 +5527,131 @@
             "nome": "RF-IDF-FAMILIA-001 Criar a primeira família > [RF-IDF-FAMILIA-001] C01/C02 cria com o nome sugerido \"Família de {primeiro nome}\"",
             "classe": "tests/rf-idf-familia.test.tsx",
             "status": "passou",
-            "tempo": "0.294050976",
+            "tempo": "0.266233714",
             "criterios": [
               "C01",
               "C02"
             ],
             "suite": "family",
-            "sha": "ce1b8df3f",
+            "sha": "6f8edf1e2",
             "sha_publicado": ""
           },
           {
             "nome": "RF-IDF-FAMILIA-001 Criar a primeira família > [RF-IDF-AUTH-011] C01 conta recém-criada que a leitura ainda não tem: \"Criar sua família\" espera em vez de voltar aos termos",
             "classe": "tests/rf-idf-familia.test.tsx",
             "status": "passou",
-            "tempo": "1.055092805",
+            "tempo": "1.066510058",
             "criterios": [
               "C01"
             ],
             "suite": "family",
-            "sha": "ce1b8df3f",
+            "sha": "6f8edf1e2",
             "sha_publicado": ""
           },
           {
             "nome": "RF-IDF-FAMILIA-001 Criar a primeira família > [RF-IDF-AUTH-011] C01 se a conta não aparece depois das esperas, mostra a falha com \"Tentar de novo\" e não volta aos termos",
             "classe": "tests/rf-idf-familia.test.tsx",
             "status": "passou",
-            "tempo": "0.070962673",
+            "tempo": "0.068628109",
             "criterios": [
               "C01"
             ],
             "suite": "family",
-            "sha": "ce1b8df3f",
+            "sha": "6f8edf1e2",
             "sha_publicado": ""
           },
           {
             "nome": "RF-IDF-FAMILIA-001 Criar a primeira família > [RF-IDF-FAMILIA-001] sem conta e sem ter acabado de aceitar os termos, vai para os termos",
             "classe": "tests/rf-idf-familia.test.tsx",
             "status": "passou",
-            "tempo": "0.023561893",
+            "tempo": "0.025531888",
             "criterios": [],
             "suite": "family",
-            "sha": "ce1b8df3f",
+            "sha": "6f8edf1e2",
             "sha_publicado": ""
           },
           {
             "nome": "RF-IDF-FAMILIA-001 Criar a primeira família > [RF-IDF-FAMILIA-001] se a leitura da conta falha (o serviço falha), mostra o aviso com \"Tentar de novo\" em vez do formulário vazio",
             "classe": "tests/rf-idf-familia.test.tsx",
             "status": "passou",
-            "tempo": "0.07110836",
+            "tempo": "0.058940857",
             "criterios": [],
             "suite": "family",
-            "sha": "ce1b8df3f",
+            "sha": "6f8edf1e2",
             "sha_publicado": ""
           },
           {
             "nome": "RF-IDF-FAMILIA-001 Criar a primeira família > [RF-IDF-FAMILIA-001] se a leitura da conta falha (a conexão cai), mostra o aviso com \"Tentar de novo\" em vez do formulário vazio",
             "classe": "tests/rf-idf-familia.test.tsx",
             "status": "passou",
-            "tempo": "0.075283411",
+            "tempo": "0.044011535",
             "criterios": [],
             "suite": "family",
-            "sha": "ce1b8df3f",
+            "sha": "6f8edf1e2",
             "sha_publicado": ""
           },
           {
             "nome": "RF-IDF-FAMILIA-001 Criar a primeira família > [RF-IDF-FAMILIA-001] leitura da conta recusada por excesso de pedidos (429): tenta de novo sozinha e abre o formulário preenchido",
             "classe": "tests/rf-idf-familia.test.tsx",
             "status": "passou",
-            "tempo": "1.029180123",
+            "tempo": "1.027015037",
             "criterios": [],
             "suite": "family",
-            "sha": "ce1b8df3f",
+            "sha": "6f8edf1e2",
             "sha_publicado": ""
           },
           {
             "nome": "RF-IDF-FAMILIA-001 Criar a primeira família > [RF-IDF-FAMILIA-001] se uma nova leitura falha com o formulário aberto, o que foi digitado continua na tela",
             "classe": "tests/rf-idf-familia.test.tsx",
             "status": "passou",
-            "tempo": "0.035030528",
+            "tempo": "0.031558254",
             "criterios": [],
             "suite": "family",
-            "sha": "ce1b8df3f",
+            "sha": "6f8edf1e2",
             "sha_publicado": ""
           },
           {
             "nome": "RF-IDF-FAMILIA-001 Criar a primeira família > [RF-IDF-FAMILIA-001] nome vazio desabilita \"Criar família\"",
             "classe": "tests/rf-idf-familia.test.tsx",
             "status": "passou",
-            "tempo": "0.029057509",
+            "tempo": "0.023918765",
             "criterios": [],
             "suite": "family",
-            "sha": "ce1b8df3f",
+            "sha": "6f8edf1e2",
             "sha_publicado": ""
           },
           {
             "nome": "RF-IDF-FAMILIA-001 Criar a primeira família > [RF-IDF-FAMILIA-001] C02 a família criada vale na hora, mesmo com o contexto do servidor atrasado",
             "classe": "tests/rf-idf-familia.test.tsx",
             "status": "passou",
-            "tempo": "0.048059959",
+            "tempo": "0.039896092",
             "criterios": [
               "C02"
             ],
             "suite": "family",
-            "sha": "ce1b8df3f",
+            "sha": "6f8edf1e2",
             "sha_publicado": ""
           },
           {
             "nome": "RF-IDF-FAMILIA-001 Criar a primeira família > [RF-IDF-FAMILIA-001] C02 a lista aberta logo depois de criar, com a leitura ainda recusada, tenta de novo sozinha",
             "classe": "tests/rf-idf-familia.test.tsx",
             "status": "passou",
-            "tempo": "2.395001343",
+            "tempo": "2.374786057",
             "criterios": [
               "C02"
             ],
             "suite": "family",
-            "sha": "ce1b8df3f",
+            "sha": "6f8edf1e2",
             "sha_publicado": ""
           },
           {
             "nome": "RF-IDF-FAMILIA-001 Criar a primeira família > [RF-IDF-FAMILIA-001] quem já tem família vai para a tela Família",
             "classe": "tests/rf-idf-familia.test.tsx",
             "status": "passou",
-            "tempo": "0.050614536",
+            "tempo": "0.044880847",
             "criterios": [],
             "suite": "family",
-            "sha": "ce1b8df3f",
+            "sha": "6f8edf1e2",
             "sha_publicado": ""
           }
         ]
@@ -6230,82 +6230,82 @@
             "nome": "RF-IDF-FAMILIA-002 Tela Família > [RF-IDF-FAMILIA-002] C01 lista você primeiro, com papel, pendentes e dependentes",
             "classe": "tests/rf-idf-familia.test.tsx",
             "status": "passou",
-            "tempo": "0.046546817",
+            "tempo": "0.055460335",
             "criterios": [
               "C01"
             ],
             "suite": "family",
-            "sha": "ce1b8df3f",
+            "sha": "6f8edf1e2",
             "sha_publicado": ""
           },
           {
             "nome": "RF-IDF-FAMILIA-002 Tela Família > [RF-IDF-FAMILIA-002] C02 o membro vê \"Adicionar dependente\", a ajuda e \"gerenciado por você\"; não renomeia (DIV-015)",
             "classe": "tests/rf-idf-familia.test.tsx",
             "status": "passou",
-            "tempo": "0.04266086",
+            "tempo": "0.036018353",
             "criterios": [
               "C02"
             ],
             "suite": "family",
-            "sha": "ce1b8df3f",
+            "sha": "6f8edf1e2",
             "sha_publicado": ""
           },
           {
             "nome": "RF-IDF-FAMILIA-002 Tela Família > [RF-IDF-FAMILIA-002] sem acesso (403) mostra o erro sem nova tentativa",
             "classe": "tests/rf-idf-familia.test.tsx",
             "status": "passou",
-            "tempo": "0.028373144",
+            "tempo": "0.019858579",
             "criterios": [],
             "suite": "family",
-            "sha": "ce1b8df3f",
+            "sha": "6f8edf1e2",
             "sha_publicado": ""
           },
           {
             "nome": "RF-IDF-FAMILIA-002 Tela Família > [RF-IDF-FAMILIA-002] C03 perfil que falha ao carregar (503) oferece nova tentativa em vez de \"Membro não encontrado\"",
             "classe": "tests/rf-idf-familia.test.tsx",
             "status": "passou",
-            "tempo": "0.082764302",
+            "tempo": "0.073929373",
             "criterios": [
               "C03"
             ],
             "suite": "family",
-            "sha": "ce1b8df3f",
+            "sha": "6f8edf1e2",
             "sha_publicado": ""
           },
           {
             "nome": "RF-IDF-FAMILIA-002 Tela Família > [RF-IDF-FAMILIA-002] C03 perfil que falha uma vez por serviço ocupado (503) é lido de novo sem a pessoa pedir",
             "classe": "tests/rf-idf-familia.test.tsx",
             "status": "passou",
-            "tempo": "1.048289998",
+            "tempo": "1.039831981",
             "criterios": [
               "C03"
             ],
             "suite": "family",
-            "sha": "ce1b8df3f",
+            "sha": "6f8edf1e2",
             "sha_publicado": ""
           },
           {
             "nome": "RF-IDF-FAMILIA-002 Tela Família > [RF-IDF-FAMILIA-002] C03 perfil de quem não está mais na família (404) diz \"Membro não encontrado\"",
             "classe": "tests/rf-idf-familia.test.tsx",
             "status": "passou",
-            "tempo": "0.03728314",
+            "tempo": "0.042341788",
             "criterios": [
               "C03"
             ],
             "suite": "family",
-            "sha": "ce1b8df3f",
+            "sha": "6f8edf1e2",
             "sha_publicado": ""
           },
           {
             "nome": "RF-IDF-FAMILIA-002 Tela Família > [RF-IDF-FAMILIA-002] C03 perfil que o servidor recusa (403) termina como o 404, sem \"Tentar de novo\"",
             "classe": "tests/rf-idf-familia.test.tsx",
             "status": "passou",
-            "tempo": "0.043192669",
+            "tempo": "0.073952113",
             "criterios": [
               "C03"
             ],
             "suite": "family",
-            "sha": "ce1b8df3f",
+            "sha": "6f8edf1e2",
             "sha_publicado": ""
           }
         ]
@@ -6995,36 +6995,36 @@
             "nome": "RF-IDF-FAMILIA-003 Nome da família > [RF-IDF-FAMILIA-003] C01 administrador renomeia",
             "classe": "tests/rf-idf-familia.test.tsx",
             "status": "passou",
-            "tempo": "0.059687804",
+            "tempo": "0.068574176",
             "criterios": [
               "C01"
             ],
             "suite": "family",
-            "sha": "ce1b8df3f",
+            "sha": "6f8edf1e2",
             "sha_publicado": ""
           },
           {
             "nome": "RF-IDF-FAMILIA-003 Nome da família > [RF-IDF-FAMILIA-003] C01 Enter no campo salva, como o botão (Field: envio pelo teclado)",
             "classe": "tests/rf-idf-familia.test.tsx",
             "status": "passou",
-            "tempo": "0.058359485",
+            "tempo": "0.055016022",
             "criterios": [
               "C01"
             ],
             "suite": "family",
-            "sha": "ce1b8df3f",
+            "sha": "6f8edf1e2",
             "sha_publicado": ""
           },
           {
             "nome": "RF-IDF-FAMILIA-003 Nome da família > [RF-IDF-FAMILIA-003] C02 Enter com nome inválido não envia nada",
             "classe": "tests/rf-idf-familia.test.tsx",
             "status": "passou",
-            "tempo": "0.043103951",
+            "tempo": "0.034402845",
             "criterios": [
               "C02"
             ],
             "suite": "family",
-            "sha": "ce1b8df3f",
+            "sha": "6f8edf1e2",
             "sha_publicado": ""
           }
         ]
@@ -7525,108 +7525,108 @@
             "nome": "RF-IDF-FAMILIA-004/-005/-006 Papéis e remoção > [RF-IDF-FAMILIA-004] C01 promove membro a administrador com confirmação",
             "classe": "tests/rf-idf-familia.test.tsx",
             "status": "passou",
-            "tempo": "0.102194524",
+            "tempo": "0.061633434",
             "criterios": [
               "C01"
             ],
             "suite": "family",
-            "sha": "ce1b8df3f",
+            "sha": "6f8edf1e2",
             "sha_publicado": ""
           },
           {
             "nome": "RF-IDF-FAMILIA-004/-005/-006 Papéis e remoção > [RF-IDF-FAMILIA-004] C01 quem foi promovido por outro adulto ganha as ações de administrador ao abrir uma tela",
             "classe": "tests/rf-idf-familia.test.tsx",
             "status": "passou",
-            "tempo": "0.088953115",
+            "tempo": "0.072673966",
             "criterios": [
               "C01"
             ],
             "suite": "family",
-            "sha": "ce1b8df3f",
+            "sha": "6f8edf1e2",
             "sha_publicado": ""
           },
           {
             "nome": "RF-IDF-FAMILIA-004/-005/-006 Papéis e remoção > [RF-IDF-FAMILIA-005] C01 quem foi rebaixado por outro adulto vê o papel novo na lista e no perfil",
             "classe": "tests/rf-idf-familia.test.tsx",
             "status": "passou",
-            "tempo": "0.072845814",
+            "tempo": "0.076194396",
             "criterios": [
               "C01"
             ],
             "suite": "family",
-            "sha": "ce1b8df3f",
+            "sha": "6f8edf1e2",
             "sha_publicado": ""
           },
           {
             "nome": "RF-IDF-FAMILIA-004/-005/-006 Papéis e remoção > [RF-IDF-FAMILIA-005] C02 único administrador não vê a opção de deixar o papel",
             "classe": "tests/rf-idf-familia.test.tsx",
             "status": "passou",
-            "tempo": "0.048011017",
+            "tempo": "0.047904375",
             "criterios": [
               "C02"
             ],
             "suite": "family",
-            "sha": "ce1b8df3f",
+            "sha": "6f8edf1e2",
             "sha_publicado": ""
           },
           {
             "nome": "RF-IDF-FAMILIA-004/-005/-006 Papéis e remoção > [RF-IDF-FAMILIA-006] C01 remove membro adulto após confirmação reforçada",
             "classe": "tests/rf-idf-familia.test.tsx",
             "status": "passou",
-            "tempo": "0.067905545",
+            "tempo": "0.072300019",
             "criterios": [
               "C01"
             ],
             "suite": "family",
-            "sha": "ce1b8df3f",
+            "sha": "6f8edf1e2",
             "sha_publicado": ""
           },
           {
             "nome": "RF-IDF-FAMILIA-004/-005/-006 Papéis e remoção > [RF-IDF-FAMILIA-006] C01 na abertura do app, quem foi removido vê o aviso e \"Criar sua família\"",
             "classe": "tests/rf-idf-familia.test.tsx",
             "status": "passou",
-            "tempo": "0.017833452",
+            "tempo": "0.024688985",
             "criterios": [
               "C01"
             ],
             "suite": "family",
-            "sha": "ce1b8df3f",
+            "sha": "6f8edf1e2",
             "sha_publicado": ""
           },
           {
             "nome": "RF-IDF-FAMILIA-004/-005/-006 Papéis e remoção > [RF-IDF-FAMILIA-006] C01 na próxima ação, com o app já aberto na lista, quem foi removido vê o aviso",
             "classe": "tests/rf-idf-familia.test.tsx",
             "status": "passou",
-            "tempo": "0.050615487",
+            "tempo": "0.050925508",
             "criterios": [
               "C01"
             ],
             "suite": "family",
-            "sha": "ce1b8df3f",
+            "sha": "6f8edf1e2",
             "sha_publicado": ""
           },
           {
             "nome": "RF-IDF-FAMILIA-004/-005/-006 Papéis e remoção > [RF-IDF-FAMILIA-006] C01 na próxima ação, com o próprio perfil aberto, quem foi removido vê o aviso",
             "classe": "tests/rf-idf-familia.test.tsx",
             "status": "passou",
-            "tempo": "0.095069074",
+            "tempo": "0.083190919",
             "criterios": [
               "C01"
             ],
             "suite": "family",
-            "sha": "ce1b8df3f",
+            "sha": "6f8edf1e2",
             "sha_publicado": ""
           },
           {
             "nome": "RF-IDF-FAMILIA-004/-005/-006 Papéis e remoção > [RF-IDF-FAMILIA-006] C01 quem nunca foi removido não vê o aviso",
             "classe": "tests/rf-idf-familia.test.tsx",
             "status": "passou",
-            "tempo": "0.021732902",
+            "tempo": "0.016708123",
             "criterios": [
               "C01"
             ],
             "suite": "family",
-            "sha": "ce1b8df3f",
+            "sha": "6f8edf1e2",
             "sha_publicado": ""
           }
         ]
@@ -8138,84 +8138,84 @@
             "nome": "RF-IDF-FAMILIA-004/-005/-006 Papéis e remoção > [RF-IDF-FAMILIA-005] C01 quem foi rebaixado por outro adulto vê o papel novo na lista e no perfil",
             "classe": "tests/rf-idf-familia.test.tsx",
             "status": "passou",
-            "tempo": "0.072845814",
+            "tempo": "0.076194396",
             "criterios": [
               "C01"
             ],
             "suite": "family",
-            "sha": "ce1b8df3f",
+            "sha": "6f8edf1e2",
             "sha_publicado": ""
           },
           {
             "nome": "RF-IDF-FAMILIA-004/-005/-006 Papéis e remoção > [RF-IDF-FAMILIA-005] C02 único administrador não vê a opção de deixar o papel",
             "classe": "tests/rf-idf-familia.test.tsx",
             "status": "passou",
-            "tempo": "0.048011017",
+            "tempo": "0.047904375",
             "criterios": [
               "C02"
             ],
             "suite": "family",
-            "sha": "ce1b8df3f",
+            "sha": "6f8edf1e2",
             "sha_publicado": ""
           },
           {
             "nome": "RF-IDF-FAMILIA-005/-006/-008 Dois administradores, próprio perfil, pendente e dependente > [RF-IDF-FAMILIA-005] C01 Rebaixar outro administrador: Marina passa a ter papel Membro",
             "classe": "tests/rf-idf-familia.test.tsx",
             "status": "passou",
-            "tempo": "0.052347544",
+            "tempo": "0.058788898",
             "criterios": [
               "C01"
             ],
             "suite": "family",
-            "sha": "ce1b8df3f",
+            "sha": "6f8edf1e2",
             "sha_publicado": ""
           },
           {
             "nome": "RF-IDF-FAMILIA-005/-006/-008 Dois administradores, próprio perfil, pendente e dependente > [RF-IDF-FAMILIA-006] C02 Não remove a si mesmo: no próprio perfil a ação é \"Sair da família\", não \"Remover\"",
             "classe": "tests/rf-idf-familia.test.tsx",
             "status": "passou",
-            "tempo": "0.052176127",
+            "tempo": "0.035451994",
             "criterios": [
               "C02"
             ],
             "suite": "family",
-            "sha": "ce1b8df3f",
+            "sha": "6f8edf1e2",
             "sha_publicado": ""
           },
           {
             "nome": "RF-IDF-FAMILIA-005/-006/-008 Dois administradores, próprio perfil, pendente e dependente > [RF-IDF-FAMILIA-006] C03 Remover administrador mantendo ao menos um: com dois administradores, um remove o outro",
             "classe": "tests/rf-idf-familia.test.tsx",
             "status": "passou",
-            "tempo": "0.082808175",
+            "tempo": "0.055909175",
             "criterios": [
               "C03"
             ],
             "suite": "family",
-            "sha": "ce1b8df3f",
+            "sha": "6f8edf1e2",
             "sha_publicado": ""
           },
           {
             "nome": "RF-IDF-FAMILIA-005/-006/-008 Dois administradores, próprio perfil, pendente e dependente > [RF-IDF-FAMILIA-006] C04 Membro pendente: a ação equivalente é \"Cancelar convite\"",
             "classe": "tests/rf-idf-familia.test.tsx",
             "status": "passou",
-            "tempo": "0.051713984",
+            "tempo": "0.034704172",
             "criterios": [
               "C04"
             ],
             "suite": "family",
-            "sha": "ce1b8df3f",
+            "sha": "6f8edf1e2",
             "sha_publicado": ""
           },
           {
             "nome": "RF-IDF-FAMILIA-005/-006/-008 Dois administradores, próprio perfil, pendente e dependente > [RF-IDF-FAMILIA-008] C04 Dependente com conta vinculada: \"Sair da família\" não aparece; só o responsável remove",
             "classe": "tests/rf-idf-familia.test.tsx",
             "status": "passou",
-            "tempo": "0.099333027",
+            "tempo": "0.073745192",
             "criterios": [
               "C04"
             ],
             "suite": "family",
-            "sha": "ce1b8df3f",
+            "sha": "6f8edf1e2",
             "sha_publicado": ""
           }
         ]
@@ -8794,96 +8794,96 @@
             "nome": "RF-IDF-FAMILIA-004/-005/-006 Papéis e remoção > [RF-IDF-FAMILIA-006] C01 remove membro adulto após confirmação reforçada",
             "classe": "tests/rf-idf-familia.test.tsx",
             "status": "passou",
-            "tempo": "0.067905545",
+            "tempo": "0.072300019",
             "criterios": [
               "C01"
             ],
             "suite": "family",
-            "sha": "ce1b8df3f",
+            "sha": "6f8edf1e2",
             "sha_publicado": ""
           },
           {
             "nome": "RF-IDF-FAMILIA-004/-005/-006 Papéis e remoção > [RF-IDF-FAMILIA-006] C01 na abertura do app, quem foi removido vê o aviso e \"Criar sua família\"",
             "classe": "tests/rf-idf-familia.test.tsx",
             "status": "passou",
-            "tempo": "0.017833452",
+            "tempo": "0.024688985",
             "criterios": [
               "C01"
             ],
             "suite": "family",
-            "sha": "ce1b8df3f",
+            "sha": "6f8edf1e2",
             "sha_publicado": ""
           },
           {
             "nome": "RF-IDF-FAMILIA-004/-005/-006 Papéis e remoção > [RF-IDF-FAMILIA-006] C01 na próxima ação, com o app já aberto na lista, quem foi removido vê o aviso",
             "classe": "tests/rf-idf-familia.test.tsx",
             "status": "passou",
-            "tempo": "0.050615487",
+            "tempo": "0.050925508",
             "criterios": [
               "C01"
             ],
             "suite": "family",
-            "sha": "ce1b8df3f",
+            "sha": "6f8edf1e2",
             "sha_publicado": ""
           },
           {
             "nome": "RF-IDF-FAMILIA-004/-005/-006 Papéis e remoção > [RF-IDF-FAMILIA-006] C01 na próxima ação, com o próprio perfil aberto, quem foi removido vê o aviso",
             "classe": "tests/rf-idf-familia.test.tsx",
             "status": "passou",
-            "tempo": "0.095069074",
+            "tempo": "0.083190919",
             "criterios": [
               "C01"
             ],
             "suite": "family",
-            "sha": "ce1b8df3f",
+            "sha": "6f8edf1e2",
             "sha_publicado": ""
           },
           {
             "nome": "RF-IDF-FAMILIA-004/-005/-006 Papéis e remoção > [RF-IDF-FAMILIA-006] C01 quem nunca foi removido não vê o aviso",
             "classe": "tests/rf-idf-familia.test.tsx",
             "status": "passou",
-            "tempo": "0.021732902",
+            "tempo": "0.016708123",
             "criterios": [
               "C01"
             ],
             "suite": "family",
-            "sha": "ce1b8df3f",
+            "sha": "6f8edf1e2",
             "sha_publicado": ""
           },
           {
             "nome": "RF-IDF-FAMILIA-005/-006/-008 Dois administradores, próprio perfil, pendente e dependente > [RF-IDF-FAMILIA-006] C02 Não remove a si mesmo: no próprio perfil a ação é \"Sair da família\", não \"Remover\"",
             "classe": "tests/rf-idf-familia.test.tsx",
             "status": "passou",
-            "tempo": "0.052176127",
+            "tempo": "0.035451994",
             "criterios": [
               "C02"
             ],
             "suite": "family",
-            "sha": "ce1b8df3f",
+            "sha": "6f8edf1e2",
             "sha_publicado": ""
           },
           {
             "nome": "RF-IDF-FAMILIA-005/-006/-008 Dois administradores, próprio perfil, pendente e dependente > [RF-IDF-FAMILIA-006] C03 Remover administrador mantendo ao menos um: com dois administradores, um remove o outro",
             "classe": "tests/rf-idf-familia.test.tsx",
             "status": "passou",
-            "tempo": "0.082808175",
+            "tempo": "0.055909175",
             "criterios": [
               "C03"
             ],
             "suite": "family",
-            "sha": "ce1b8df3f",
+            "sha": "6f8edf1e2",
             "sha_publicado": ""
           },
           {
             "nome": "RF-IDF-FAMILIA-005/-006/-008 Dois administradores, próprio perfil, pendente e dependente > [RF-IDF-FAMILIA-006] C04 Membro pendente: a ação equivalente é \"Cancelar convite\"",
             "classe": "tests/rf-idf-familia.test.tsx",
             "status": "passou",
-            "tempo": "0.051713984",
+            "tempo": "0.034704172",
             "criterios": [
               "C04"
             ],
             "suite": "family",
-            "sha": "ce1b8df3f",
+            "sha": "6f8edf1e2",
             "sha_publicado": ""
           }
         ]
@@ -9627,12 +9627,12 @@
             "nome": "RF-IDF-FAMILIA-007 Remover dependente > [RF-IDF-FAMILIA-007] C01 remove e exclui o perfil do dependente",
             "classe": "tests/rf-idf-membro.test.tsx",
             "status": "passou",
-            "tempo": "0.084445925",
+            "tempo": "0.073589302",
             "criterios": [
               "C01"
             ],
             "suite": "family",
-            "sha": "ce1b8df3f",
+            "sha": "6f8edf1e2",
             "sha_publicado": ""
           }
         ]
@@ -10026,36 +10026,36 @@
             "nome": "RF-IDF-FAMILIA-008 Sair da família > [RF-IDF-FAMILIA-008] C01 membro sai e vê \"Criar sua família\" com o aviso",
             "classe": "tests/rf-idf-familia.test.tsx",
             "status": "passou",
-            "tempo": "0.078123775",
+            "tempo": "0.059333595",
             "criterios": [
               "C01"
             ],
             "suite": "family",
-            "sha": "ce1b8df3f",
+            "sha": "6f8edf1e2",
             "sha_publicado": ""
           },
           {
             "nome": "RF-IDF-FAMILIA-008 Sair da família > [RF-IDF-FAMILIA-008] C03 único administrador é orientado a escolher outro antes",
             "classe": "tests/rf-idf-familia.test.tsx",
             "status": "passou",
-            "tempo": "0.046162032",
+            "tempo": "0.038221856",
             "criterios": [
               "C03"
             ],
             "suite": "family",
-            "sha": "ce1b8df3f",
+            "sha": "6f8edf1e2",
             "sha_publicado": ""
           },
           {
             "nome": "RF-IDF-FAMILIA-005/-006/-008 Dois administradores, próprio perfil, pendente e dependente > [RF-IDF-FAMILIA-008] C04 Dependente com conta vinculada: \"Sair da família\" não aparece; só o responsável remove",
             "classe": "tests/rf-idf-familia.test.tsx",
             "status": "passou",
-            "tempo": "0.099333027",
+            "tempo": "0.073745192",
             "criterios": [
               "C04"
             ],
             "suite": "family",
-            "sha": "ce1b8df3f",
+            "sha": "6f8edf1e2",
             "sha_publicado": ""
           }
         ]
@@ -10719,36 +10719,36 @@
             "nome": "RF-IDF-MEMBRO-001 Adicionar dependente > [RF-IDF-MEMBRO-001] C01 marcar \"É dependente\" mostra o aviso e cria o perfil",
             "classe": "tests/rf-idf-membro.test.tsx",
             "status": "passou",
-            "tempo": "0.484183628",
+            "tempo": "0.498979528",
             "criterios": [
               "C01"
             ],
             "suite": "family",
-            "sha": "ce1b8df3f",
+            "sha": "6f8edf1e2",
             "sha_publicado": ""
           },
           {
             "nome": "RF-IDF-MEMBRO-001 Sem permissão > [RF-IDF-MEMBRO-001, RF-IDF-CONVITE-001] C03 Membro adulto adiciona dependente: só o nome, sem \"É dependente\" (DIV-015)",
             "classe": "tests/rf-idf-membro.test.tsx",
             "status": "passou",
-            "tempo": "0.047907283",
+            "tempo": "0.044379088",
             "criterios": [
               "C03"
             ],
             "suite": "family",
-            "sha": "ce1b8df3f",
+            "sha": "6f8edf1e2",
             "sha_publicado": ""
           },
           {
             "nome": "RF-IDF-MEMBRO-001 Sem permissão > [RF-IDF-MEMBRO-001] C04 Dependente sem permissão: /family/add volta à lista",
             "classe": "tests/rf-idf-membro.test.tsx",
             "status": "passou",
-            "tempo": "0.021156452",
+            "tempo": "0.023574999",
             "criterios": [
               "C04"
             ],
             "suite": "family",
-            "sha": "ce1b8df3f",
+            "sha": "6f8edf1e2",
             "sha_publicado": ""
           }
         ]
@@ -11467,36 +11467,36 @@
             "nome": "RF-IDF-MEMBRO-002 Perfil do dependente > [RF-IDF-MEMBRO-002] C01 responsável vê o que gerencia e a conta opcional",
             "classe": "tests/rf-idf-membro.test.tsx",
             "status": "passou",
-            "tempo": "0.090715611",
+            "tempo": "0.073451676",
             "criterios": [
               "C01"
             ],
             "suite": "family",
-            "sha": "ce1b8df3f",
+            "sha": "6f8edf1e2",
             "sha_publicado": ""
           },
           {
             "nome": "RF-IDF-MEMBRO-002 Perfil do dependente > [RF-IDF-MEMBRO-002] C01 os atalhos abrem a tela do módulo, sem recarregar, filtrada para o dependente (FL-IDF-MEMBRO-02)",
             "classe": "tests/rf-idf-membro.test.tsx",
             "status": "passou",
-            "tempo": "0.074359357",
+            "tempo": "0.056738141",
             "criterios": [
               "C01"
             ],
             "suite": "family",
-            "sha": "ce1b8df3f",
+            "sha": "6f8edf1e2",
             "sha_publicado": ""
           },
           {
             "nome": "RF-IDF-MEMBRO-002 Perfil do dependente > [RF-IDF-MEMBRO-002] C02 membro adulto também é responsável e vê as ações do dependente (DIV-015)",
             "classe": "tests/rf-idf-membro.test.tsx",
             "status": "passou",
-            "tempo": "0.045777456",
+            "tempo": "0.042588794",
             "criterios": [
               "C02"
             ],
             "suite": "family",
-            "sha": "ce1b8df3f",
+            "sha": "6f8edf1e2",
             "sha_publicado": ""
           }
         ]
@@ -13429,36 +13429,36 @@
             "nome": "RF-IDF-MEMBRO-006/-007 Conta do dependente > [RF-IDF-MEMBRO-006] C01 desvincula a conta Google",
             "classe": "tests/rf-idf-membro.test.tsx",
             "status": "passou",
-            "tempo": "0.092469968",
+            "tempo": "0.088770961",
             "criterios": [
               "C01"
             ],
             "suite": "family",
-            "sha": "ce1b8df3f",
+            "sha": "6f8edf1e2",
             "sha_publicado": ""
           },
           {
             "nome": "RF-IDF-MEMBRO-006/-007 Conta do dependente > [RF-IDF-MEMBRO-007] C02 sem conta vinculada não dá para converter em adulto",
             "classe": "tests/rf-idf-membro.test.tsx",
             "status": "passou",
-            "tempo": "0.058534762",
+            "tempo": "0.046841492",
             "criterios": [
               "C02"
             ],
             "suite": "family",
-            "sha": "ce1b8df3f",
+            "sha": "6f8edf1e2",
             "sha_publicado": ""
           },
           {
             "nome": "RF-IDF-MEMBRO-006/-007 Conta do dependente > [RF-IDF-MEMBRO-007] C01 converte dependente com conta em adulto",
             "classe": "tests/rf-idf-membro.test.tsx",
             "status": "passou",
-            "tempo": "0.076821662",
+            "tempo": "0.072851482",
             "criterios": [
               "C01"
             ],
             "suite": "family",
-            "sha": "ce1b8df3f",
+            "sha": "6f8edf1e2",
             "sha_publicado": ""
           }
         ]
@@ -13841,36 +13841,36 @@
             "nome": "RF-IDF-MEMBRO-006/-007 Conta do dependente > [RF-IDF-MEMBRO-007] C02 sem conta vinculada não dá para converter em adulto",
             "classe": "tests/rf-idf-membro.test.tsx",
             "status": "passou",
-            "tempo": "0.058534762",
+            "tempo": "0.046841492",
             "criterios": [
               "C02"
             ],
             "suite": "family",
-            "sha": "ce1b8df3f",
+            "sha": "6f8edf1e2",
             "sha_publicado": ""
           },
           {
             "nome": "RF-IDF-MEMBRO-006/-007 Conta do dependente > [RF-IDF-MEMBRO-007] C01 converte dependente com conta em adulto",
             "classe": "tests/rf-idf-membro.test.tsx",
             "status": "passou",
-            "tempo": "0.076821662",
+            "tempo": "0.072851482",
             "criterios": [
               "C01"
             ],
             "suite": "family",
-            "sha": "ce1b8df3f",
+            "sha": "6f8edf1e2",
             "sha_publicado": ""
           },
           {
             "nome": "RF-IDF-MEMBRO-007 Sem transição automática > [RF-IDF-MEMBRO-007] C03 Sem transição automática: sem data de nascimento, o dependente continua dependente com o tempo",
             "classe": "tests/rf-idf-membro.test.tsx",
             "status": "passou",
-            "tempo": "0.071115829",
+            "tempo": "0.060488326",
             "criterios": [
               "C03"
             ],
             "suite": "family",
-            "sha": "ce1b8df3f",
+            "sha": "6f8edf1e2",
             "sha_publicado": ""
           }
         ]
@@ -14421,108 +14421,108 @@
             "nome": "RF-IDF-AUTH-010 Excluir conta > [RF-IDF-MEMBRO-008] C03 sem família, Excluir conta fica na zona de perigo, com o que apaga",
             "classe": "tests/rf-idf-auth.test.tsx",
             "status": "passou",
-            "tempo": "0.016154268",
+            "tempo": "0.014559542",
             "criterios": [
               "C03"
             ],
             "suite": "account",
-            "sha": "734dc0473",
+            "sha": "6f8edf1e2",
             "sha_publicado": ""
           },
           {
             "nome": "RF-IDF-MEMBRO-008 Perfil de membro adulto > [RF-IDF-MEMBRO-008] C01 o próprio perfil mostra e-mail, papel, status e família",
             "classe": "tests/rf-idf-membro.test.tsx",
             "status": "passou",
-            "tempo": "0.060642176",
+            "tempo": "0.039276716",
             "criterios": [
               "C01"
             ],
             "suite": "family",
-            "sha": "ce1b8df3f",
+            "sha": "6f8edf1e2",
             "sha_publicado": ""
           },
           {
             "nome": "RF-IDF-MEMBRO-008 Perfil de membro adulto > [RF-IDF-MEMBRO-008] C02 perfil de outro adulto não mostra o e-mail",
             "classe": "tests/rf-idf-membro.test.tsx",
             "status": "passou",
-            "tempo": "0.049823769",
+            "tempo": "0.039502948",
             "criterios": [
               "C02"
             ],
             "suite": "family",
-            "sha": "ce1b8df3f",
+            "sha": "6f8edf1e2",
             "sha_publicado": ""
           },
           {
             "nome": "RF-IDF-MEMBRO-008 Perfil de membro adulto > [RF-IDF-MEMBRO-008] C03 a zona de perigo reúne Sair da família e Excluir conta no fim do próprio perfil, com o que cada uma apaga",
             "classe": "tests/rf-idf-membro.test.tsx",
             "status": "passou",
-            "tempo": "0.071066731",
+            "tempo": "0.067674077",
             "criterios": [
               "C03"
             ],
             "suite": "family",
-            "sha": "ce1b8df3f",
+            "sha": "6f8edf1e2",
             "sha_publicado": ""
           },
           {
             "nome": "RF-IDF-MEMBRO-008 Perfil de membro adulto > [RF-IDF-MEMBRO-008] C03 o administrador vê Remover da família na zona de perigo do perfil de outro adulto",
             "classe": "tests/rf-idf-membro.test.tsx",
             "status": "passou",
-            "tempo": "0.043213523",
+            "tempo": "0.051081423",
             "criterios": [
               "C03"
             ],
             "suite": "family",
-            "sha": "ce1b8df3f",
+            "sha": "6f8edf1e2",
             "sha_publicado": ""
           },
           {
             "nome": "RF-IDF-MEMBRO-008 Perfil de membro adulto > [RF-IDF-MEMBRO-008] C04 o membro que abre o perfil de outro adulto não vê a zona de perigo",
             "classe": "tests/rf-idf-membro.test.tsx",
             "status": "passou",
-            "tempo": "0.03421947",
+            "tempo": "0.032525603",
             "criterios": [
               "C04"
             ],
             "suite": "family",
-            "sha": "ce1b8df3f",
+            "sha": "6f8edf1e2",
             "sha_publicado": ""
           },
           {
             "nome": "RF-IDF-MEMBRO-008 Perfil de membro adulto > [RF-IDF-MEMBRO-008] C01 o próprio perfil tem a entrada Preferências, que abre a tela de preferências",
             "classe": "tests/rf-idf-membro.test.tsx",
             "status": "passou",
-            "tempo": "0.077374468",
+            "tempo": "0.064824315",
             "criterios": [
               "C01"
             ],
             "suite": "family",
-            "sha": "ce1b8df3f",
+            "sha": "6f8edf1e2",
             "sha_publicado": ""
           },
           {
             "nome": "DangerZone > [RF-IDF-MEMBRO-008] C03 mostra cada ação com o que ela apaga, numa seção com o título",
             "classe": "tests/danger-zone.test.tsx",
             "status": "passou",
-            "tempo": "0.132820377",
+            "tempo": "0.125604128",
             "criterios": [
               "C03"
             ],
             "suite": "ui-web",
-            "sha": "ce1b8df3f",
+            "sha": "6f8edf1e2",
             "sha_publicado": ""
           },
           {
             "nome": "DangerZone > [RF-IDF-MEMBRO-008] C04 sem ação destrutiva, nada aparece",
             "classe": "tests/danger-zone.test.tsx",
             "status": "passou",
-            "tempo": "0.002706502",
+            "tempo": "0.003796628",
             "criterios": [
               "C04"
             ],
             "suite": "ui-web",
-            "sha": "ce1b8df3f",
+            "sha": "6f8edf1e2",
             "sha_publicado": ""
           }
         ]
@@ -15362,72 +15362,72 @@
             "nome": "RF-IDF-MEMBRO-009 Editar nome de exibição > [RF-IDF-MEMBRO-009] C01 edita o próprio nome",
             "classe": "tests/rf-idf-membro.test.tsx",
             "status": "passou",
-            "tempo": "0.096079772",
+            "tempo": "0.086990545",
             "criterios": [
               "C01"
             ],
             "suite": "family",
-            "sha": "ce1b8df3f",
+            "sha": "6f8edf1e2",
             "sha_publicado": ""
           },
           {
             "nome": "RF-IDF-MEMBRO-009 Editar nome de exibição > [RF-IDF-MEMBRO-009] C01 o nome novo aparece na hora, mesmo com a projeção atrasada",
             "classe": "tests/rf-idf-membro.test.tsx",
             "status": "passou",
-            "tempo": "0.161582307",
+            "tempo": "0.146518548",
             "criterios": [
               "C01"
             ],
             "suite": "family",
-            "sha": "ce1b8df3f",
+            "sha": "6f8edf1e2",
             "sha_publicado": ""
           },
           {
             "nome": "RF-IDF-MEMBRO-009 Editar nome de exibição > [RF-IDF-MEMBRO-009] C01 o nome novo não volta ao antigo quando a tela relê a projeção atrasada",
             "classe": "tests/rf-idf-membro.test.tsx",
             "status": "passou",
-            "tempo": "0.21061099",
+            "tempo": "0.208912471",
             "criterios": [
               "C01"
             ],
             "suite": "family",
-            "sha": "ce1b8df3f",
+            "sha": "6f8edf1e2",
             "sha_publicado": ""
           },
           {
             "nome": "RF-IDF-MEMBRO-009 Leitura atrasada depois de renomear (DEC-372 no web) > [RF-IDF-MEMBRO-009] C01 a leitura que ainda traz o nome antigo é mostrada com o nome novo, e a projeção em dia fica",
             "classe": "tests/rf-idf-membro.test.tsx",
             "status": "passou",
-            "tempo": "3.083110912",
+            "tempo": "3.098626043",
             "criterios": [
               "C01"
             ],
             "suite": "family",
-            "sha": "ce1b8df3f",
+            "sha": "6f8edf1e2",
             "sha_publicado": ""
           },
           {
             "nome": "RF-IDF-MEMBRO-009 Nome de outro adulto e de pendente > [RF-IDF-MEMBRO-009] C02 Administrador não edita nome de outro adulto ativo",
             "classe": "tests/rf-idf-membro.test.tsx",
             "status": "passou",
-            "tempo": "0.038630833",
+            "tempo": "0.035268482",
             "criterios": [
               "C02"
             ],
             "suite": "family",
-            "sha": "ce1b8df3f",
+            "sha": "6f8edf1e2",
             "sha_publicado": ""
           },
           {
             "nome": "RF-IDF-MEMBRO-009 Nome de outro adulto e de pendente > [RF-IDF-MEMBRO-009] C03 Administrador corrige nome de pendente: a tela de aceite mostra \"Você aparecerá como Pedro H.\"",
             "classe": "tests/rf-idf-membro.test.tsx",
             "status": "passou",
-            "tempo": "0.114348264",
+            "tempo": "0.105598454",
             "criterios": [
               "C03"
             ],
             "suite": "family",
-            "sha": "ce1b8df3f",
+            "sha": "6f8edf1e2",
             "sha_publicado": ""
           }
         ]
@@ -16049,36 +16049,36 @@
             "nome": "RF-IDF-MEMBRO-010 Ações conforme papel > [RF-IDF-MEMBRO-010] C01 membro sem papel de administrador não vê ações sobre outros adultos",
             "classe": "tests/rf-idf-membro.test.tsx",
             "status": "passou",
-            "tempo": "0.036842937",
+            "tempo": "0.029305137",
             "criterios": [
               "C01"
             ],
             "suite": "family",
-            "sha": "ce1b8df3f",
+            "sha": "6f8edf1e2",
             "sha_publicado": ""
           },
           {
             "nome": "RF-IDF-MEMBRO-010 Recusa no servidor e no assistente > [RF-IDF-MEMBRO-010] C02 Servidor recusa mesmo sem a interface: a ação é recusada e nada é alterado",
             "classe": "tests/rf-idf-membro.test.tsx",
             "status": "passou",
-            "tempo": "0.061857319",
+            "tempo": "0.059233727",
             "criterios": [
               "C02"
             ],
             "suite": "family",
-            "sha": "ce1b8df3f",
+            "sha": "6f8edf1e2",
             "sha_publicado": ""
           },
           {
             "nome": "RF-IDF-MEMBRO-010 Recusa no servidor e no assistente > [RF-IDF-MEMBRO-010] C02 Servidor recusa: renomear a família como Membro volta admin-required e nada muda",
             "classe": "tests/rf-idf-membro.test.tsx",
             "status": "passou",
-            "tempo": "0.000776957",
+            "tempo": "0.001062885",
             "criterios": [
               "C02"
             ],
             "suite": "family",
-            "sha": "ce1b8df3f",
+            "sha": "6f8edf1e2",
             "sha_publicado": ""
           }
         ]
@@ -16704,60 +16704,60 @@
             "nome": "RF-IDF-MEMBRO-011 Idioma do app escolhido pelo usuário > [RF-IDF-MEMBRO-011] C02 escolher English (US) grava o idioma na conta, sem botão de salvar",
             "classe": "tests/rf-idf-preferencias.test.tsx",
             "status": "passou",
-            "tempo": "0.284619664",
+            "tempo": "0.26156614",
             "criterios": [
               "C02"
             ],
             "suite": "family",
-            "sha": "ce1b8df3f",
+            "sha": "6f8edf1e2",
             "sha_publicado": ""
           },
           {
             "nome": "RF-IDF-MEMBRO-011 Idioma do app escolhido pelo usuário > [RF-IDF-MEMBRO-011] C05 voltar ao idioma do sistema grava null",
             "classe": "tests/rf-idf-preferencias.test.tsx",
             "status": "passou",
-            "tempo": "0.106594748",
+            "tempo": "0.069612286",
             "criterios": [
               "C05"
             ],
             "suite": "family",
-            "sha": "ce1b8df3f",
+            "sha": "6f8edf1e2",
             "sha_publicado": ""
           },
           {
             "nome": "RF-IDF-MEMBRO-011 Idioma do app escolhido pelo usuário > [RF-IDF-MEMBRO-011] C07 dependente com conta vinculada abre Preferências pela aba Família e escolhe o próprio idioma",
             "classe": "tests/rf-idf-preferencias.test.tsx",
             "status": "passou",
-            "tempo": "0.106161211",
+            "tempo": "0.113143214",
             "criterios": [
               "C07"
             ],
             "suite": "family",
-            "sha": "ce1b8df3f",
+            "sha": "6f8edf1e2",
             "sha_publicado": ""
           },
           {
             "nome": "RF-IDF-MEMBRO-011 Idioma do app escolhido pelo usuário > [RF-IDF-MEMBRO-011] C01 sem escolha, o app fica no idioma inicial",
             "classe": "tests/rf-idf-membro-011.test.tsx",
             "status": "passou",
-            "tempo": "0.019343287",
+            "tempo": "0.022009386",
             "criterios": [
               "C01"
             ],
             "suite": "shell",
-            "sha": "734dc0473",
+            "sha": "6f8edf1e2",
             "sha_publicado": ""
           },
           {
             "nome": "RF-IDF-MEMBRO-011 Idioma do app escolhido pelo usuário > [RF-IDF-MEMBRO-011] C04 o idioma da conta vale neste aparelho assim que chega, e voltar ao sistema devolve o inicial",
             "classe": "tests/rf-idf-membro-011.test.tsx",
             "status": "passou",
-            "tempo": "0.006264622",
+            "tempo": "0.007094491",
             "criterios": [
               "C04"
             ],
             "suite": "shell",
-            "sha": "734dc0473",
+            "sha": "6f8edf1e2",
             "sha_publicado": ""
           }
         ]
@@ -17850,36 +17850,36 @@
             "nome": "RF-IDF-MEMBRO-012 Unidades de medida > [RF-IDF-MEMBRO-012] C01 sem escolha, as unidades seguem o idioma (pt-BR: Internacional)",
             "classe": "tests/rf-idf-preferencias.test.tsx",
             "status": "passou",
-            "tempo": "0.026640785",
+            "tempo": "0.026011314",
             "criterios": [
               "C01"
             ],
             "suite": "family",
-            "sha": "ce1b8df3f",
+            "sha": "6f8edf1e2",
             "sha_publicado": ""
           },
           {
             "nome": "RF-IDF-MEMBRO-012 Unidades de medida > [RF-IDF-MEMBRO-012] C02 no modo simples, Imperial (EUA) troca as quatro unidades de uma vez",
             "classe": "tests/rf-idf-preferencias.test.tsx",
             "status": "passou",
-            "tempo": "0.066980745",
+            "tempo": "0.064884761",
             "criterios": [
               "C02"
             ],
             "suite": "family",
-            "sha": "ce1b8df3f",
+            "sha": "6f8edf1e2",
             "sha_publicado": ""
           },
           {
             "nome": "RF-IDF-MEMBRO-012 Unidades de medida > [RF-IDF-MEMBRO-012] C03 no modo granular, cada tipo de medida tem a própria unidade",
             "classe": "tests/rf-idf-preferencias.test.tsx",
             "status": "passou",
-            "tempo": "0.101602561",
+            "tempo": "0.07110295",
             "criterios": [
               "C03"
             ],
             "suite": "family",
-            "sha": "ce1b8df3f",
+            "sha": "6f8edf1e2",
             "sha_publicado": ""
           }
         ]
@@ -18919,73 +18919,73 @@
             "nome": "RF-IDF-CONVITE-001/-015 add member and share on the web-app > [RF-IDF-CONVITE-001] C01 creates the invite and [RF-IDF-CONVITE-015] C01 copies the link",
             "classe": "tests/rf-idf-convite.test.tsx",
             "status": "passou",
-            "tempo": "0.293990781",
+            "tempo": "0.301159078",
             "criterios": [
               "C01",
               "C01"
             ],
             "suite": "family",
-            "sha": "ce1b8df3f",
+            "sha": "6f8edf1e2",
             "sha_publicado": ""
           },
           {
             "nome": "RF-IDF-CONVITE-001/-015 add member and share on the web-app > [RF-IDF-CONVITE-015] C02 falha ao copiar orienta a copiar manualmente",
             "classe": "tests/rf-idf-convite.test.tsx",
             "status": "passou",
-            "tempo": "0.106182765",
+            "tempo": "0.11231804",
             "criterios": [
               "C02"
             ],
             "suite": "family",
-            "sha": "ce1b8df3f",
+            "sha": "6f8edf1e2",
             "sha_publicado": ""
           },
           {
             "nome": "RF-IDF-CONVITE-001/-015 add member and share on the web-app > [RF-IDF-CONVITE-001] C03 nome vazio desabilita o envio",
             "classe": "tests/rf-idf-convite.test.tsx",
             "status": "passou",
-            "tempo": "0.039827341",
+            "tempo": "0.046431447",
             "criterios": [
               "C03"
             ],
             "suite": "family",
-            "sha": "ce1b8df3f",
+            "sha": "6f8edf1e2",
             "sha_publicado": ""
           },
           {
             "nome": "RF-IDF-CONVITE-001 dependent notice and permission > [RF-IDF-CONVITE-001] C04 Aviso ao marcar \"É dependente\": disclaimer about dependent data with a link to the Privacy Policy",
             "classe": "tests/rf-idf-convite.test.tsx",
             "status": "passou",
-            "tempo": "0.044409582",
+            "tempo": "0.041264249",
             "criterios": [
               "C04"
             ],
             "suite": "family",
-            "sha": "ce1b8df3f",
+            "sha": "6f8edf1e2",
             "sha_publicado": ""
           },
           {
             "nome": "RF-IDF-CONVITE-001 dependent notice and permission > [RF-IDF-CONVITE-001] C06 Membro sem permissão: a tela Família não mostra \"Adicionar\"",
             "classe": "tests/rf-idf-convite.test.tsx",
             "status": "passou",
-            "tempo": "0.033006263",
+            "tempo": "0.040527887",
             "criterios": [
               "C06"
             ],
             "suite": "family",
-            "sha": "ce1b8df3f",
+            "sha": "6f8edf1e2",
             "sha_publicado": ""
           },
           {
             "nome": "RF-IDF-MEMBRO-001 Sem permissão > [RF-IDF-MEMBRO-001, RF-IDF-CONVITE-001] C03 Membro adulto adiciona dependente: só o nome, sem \"É dependente\" (DIV-015)",
             "classe": "tests/rf-idf-membro.test.tsx",
             "status": "passou",
-            "tempo": "0.047907283",
+            "tempo": "0.044379088",
             "criterios": [
               "C03"
             ],
             "suite": "family",
-            "sha": "ce1b8df3f",
+            "sha": "6f8edf1e2",
             "sha_publicado": ""
           }
         ]
@@ -20476,24 +20476,24 @@
             "nome": "RF-IDF-CONVITE-003 Membro pendente > [RF-IDF-CONVITE-003] C01 pending shows with validity and without a stored link",
             "classe": "tests/rf-idf-convite.test.tsx",
             "status": "passou",
-            "tempo": "0.095387996",
+            "tempo": "0.085939265",
             "criterios": [
               "C01"
             ],
             "suite": "family",
-            "sha": "ce1b8df3f",
+            "sha": "6f8edf1e2",
             "sha_publicado": ""
           },
           {
             "nome": "RF-IDF-CONVITE-003 share sheet closed > [RF-IDF-CONVITE-003] C02 Folha de compartilhamento fechada sem enviar: Pedro continua Pendente e o convite pode ser compartilhado de novo",
             "classe": "tests/rf-idf-convite.test.tsx",
             "status": "passou",
-            "tempo": "0.116144186",
+            "tempo": "0.121596395",
             "criterios": [
               "C02"
             ],
             "suite": "family",
-            "sha": "ce1b8df3f",
+            "sha": "6f8edf1e2",
             "sha_publicado": ""
           }
         ]
@@ -22279,12 +22279,12 @@
             "nome": "RF-IDF-CONVITE-006 share again > [RF-IDF-CONVITE-006] C01 Reenviar convite válido: o mesmo link, mesmo criado em outra sessão, e a validade não muda",
             "classe": "tests/rf-idf-convite.test.tsx",
             "status": "passou",
-            "tempo": "0.091402642",
+            "tempo": "0.087011787",
             "criterios": [
               "C01"
             ],
             "suite": "family",
-            "sha": "ce1b8df3f",
+            "sha": "6f8edf1e2",
             "sha_publicado": ""
           }
         ]
@@ -22663,24 +22663,24 @@
             "nome": "RF-IDF-CONVITE-007 Cancelar convite > [RF-IDF-CONVITE-007] C01 cancels and the member leaves the list",
             "classe": "tests/rf-idf-convite.test.tsx",
             "status": "passou",
-            "tempo": "0.085608506",
+            "tempo": "0.093850408",
             "criterios": [
               "C01"
             ],
             "suite": "family",
-            "sha": "ce1b8df3f",
+            "sha": "6f8edf1e2",
             "sha_publicado": ""
           },
           {
             "nome": "RF-IDF-CONVITE-007 Link cancelado > [RF-IDF-CONVITE-007] C02 Link cancelado aberto depois: mostra \"convite indisponível\"",
             "classe": "tests/rf-idf-convite.test.tsx",
             "status": "passou",
-            "tempo": "0.105256015",
+            "tempo": "0.115382194",
             "criterios": [
               "C02"
             ],
             "suite": "family",
-            "sha": "ce1b8df3f",
+            "sha": "6f8edf1e2",
             "sha_publicado": ""
           }
         ]
@@ -23261,12 +23261,12 @@
             "nome": "RF-IDF-CONVITE-008 Gerar novo convite após expirar > [RF-IDF-CONVITE-008] C01 expired shows the notice and creates a new link",
             "classe": "tests/rf-idf-convite.test.tsx",
             "status": "passou",
-            "tempo": "0.090102751",
+            "tempo": "0.066901761",
             "criterios": [
               "C01"
             ],
             "suite": "family",
-            "sha": "ce1b8df3f",
+            "sha": "6f8edf1e2",
             "sha_publicado": ""
           }
         ]
@@ -23584,61 +23584,61 @@
             "nome": "HTTP adapter: invite preview read before the projection catches up > [RF-IDF-CONVITE-009] C01 an invite opened right after it was created is read again and comes back valid",
             "classe": "tests/http-family-gateway.test.ts",
             "status": "passou",
-            "tempo": "0.049235202",
+            "tempo": "0.043699899",
             "criterios": [
               "C01"
             ],
             "suite": "family",
-            "sha": "ce1b8df3f",
+            "sha": "6f8edf1e2",
             "sha_publicado": ""
           },
           {
             "nome": "RF-IDF-CONVITE-009/-010 acceptance screen and accepting > [RF-IDF-CONVITE-009] C01 without a session shows who invited, the name and \"Entrar com Google e aceitar\"",
             "classe": "tests/rf-idf-aceite.test.tsx",
             "status": "passou",
-            "tempo": "0.218309826",
+            "tempo": "0.171238747",
             "criterios": [
               "C01"
             ],
             "suite": "family",
-            "sha": "ce1b8df3f",
+            "sha": "6f8edf1e2",
             "sha_publicado": ""
           },
           {
             "nome": "RF-IDF-CONVITE-009/-010 acceptance screen and accepting > [RF-IDF-CONVITE-010] C02 with a session and no family accepts and enters",
             "classe": "tests/rf-idf-aceite.test.tsx",
             "status": "passou",
-            "tempo": "0.125348123",
+            "tempo": "0.08574579",
             "criterios": [
               "C02"
             ],
             "suite": "family",
-            "sha": "ce1b8df3f",
+            "sha": "6f8edf1e2",
             "sha_publicado": ""
           },
           {
             "nome": "RF-IDF-CONVITE-009/-010 acceptance screen and accepting > [RF-IDF-CONVITE-010][RF-IDF-AUTH-005] CONVITE-010 C01 and AUTH-005 C02: returns from login with ?accept=1 and accepts without a second click",
             "classe": "tests/rf-idf-aceite.test.tsx",
             "status": "passou",
-            "tempo": "0.047530592",
+            "tempo": "0.045029808",
             "criterios": [
               "C01",
               "C02"
             ],
             "suite": "family",
-            "sha": "ce1b8df3f",
+            "sha": "6f8edf1e2",
             "sha_publicado": ""
           },
           {
             "nome": "RF-IDF-CONVITE-009/-010 acceptance screen and accepting > [RF-IDF-AUTH-011] C01 a new person accepts the terms when accepting the invite (account created first)",
             "classe": "tests/rf-idf-aceite.test.tsx",
             "status": "passou",
-            "tempo": "0.067682689",
+            "tempo": "0.05733687",
             "criterios": [
               "C01"
             ],
             "suite": "family",
-            "sha": "ce1b8df3f",
+            "sha": "6f8edf1e2",
             "sha_publicado": ""
           }
         ]
@@ -24202,61 +24202,61 @@
             "nome": "RF-IDF-CONVITE-009/-010 acceptance screen and accepting > [RF-IDF-CONVITE-010] C02 with a session and no family accepts and enters",
             "classe": "tests/rf-idf-aceite.test.tsx",
             "status": "passou",
-            "tempo": "0.125348123",
+            "tempo": "0.08574579",
             "criterios": [
               "C02"
             ],
             "suite": "family",
-            "sha": "ce1b8df3f",
+            "sha": "6f8edf1e2",
             "sha_publicado": ""
           },
           {
             "nome": "RF-IDF-CONVITE-009/-010 acceptance screen and accepting > [RF-IDF-CONVITE-010][RF-IDF-AUTH-005] CONVITE-010 C01 and AUTH-005 C02: returns from login with ?accept=1 and accepts without a second click",
             "classe": "tests/rf-idf-aceite.test.tsx",
             "status": "passou",
-            "tempo": "0.047530592",
+            "tempo": "0.045029808",
             "criterios": [
               "C01",
               "C02"
             ],
             "suite": "family",
-            "sha": "ce1b8df3f",
+            "sha": "6f8edf1e2",
             "sha_publicado": ""
           },
           {
             "nome": "RF-IDF-CONVITE-010 the context after accepting (ADR-0078) > [RF-IDF-CONVITE-010] C01 the context with the new family is read before leaving the acceptance screen",
             "classe": "tests/rf-idf-aceite.test.tsx",
             "status": "passou",
-            "tempo": "0.053927868",
+            "tempo": "0.038014707",
             "criterios": [
               "C01"
             ],
             "suite": "family",
-            "sha": "ce1b8df3f",
+            "sha": "6f8edf1e2",
             "sha_publicado": ""
           },
           {
             "nome": "RF-IDF-CONVITE-010 Convite expira entre a abertura e o aceite > [RF-IDF-CONVITE-010] C03 Convite cancelado depois de aberto: on completion, shows \"convite indisponível\" and does not join the family",
             "classe": "tests/rf-idf-aceite.test.tsx",
             "status": "passou",
-            "tempo": "0.038659869",
+            "tempo": "0.031847732",
             "criterios": [
               "C03"
             ],
             "suite": "family",
-            "sha": "ce1b8df3f",
+            "sha": "6f8edf1e2",
             "sha_publicado": ""
           },
           {
             "nome": "RF-IDF-CONVITE-010 Convite expira entre a abertura e o aceite > [RF-IDF-CONVITE-010] C03 Convite expirado antes de terminar o login: a volta com ?accept=1 mostra \"convite indisponível\"",
             "classe": "tests/rf-idf-aceite.test.tsx",
             "status": "passou",
-            "tempo": "0.033514017",
+            "tempo": "0.027027978",
             "criterios": [
               "C03"
             ],
             "suite": "family",
-            "sha": "ce1b8df3f",
+            "sha": "6f8edf1e2",
             "sha_publicado": ""
           }
         ]
@@ -24778,36 +24778,36 @@
             "nome": "HTTP adapter: invite preview read before the projection catches up > [RF-IDF-CONVITE-011] C01 an invite that stays unavailable is answered as unavailable within 2 seconds",
             "classe": "tests/http-family-gateway.test.ts",
             "status": "passou",
-            "tempo": "0.002583785",
+            "tempo": "0.002200347",
             "criterios": [
               "C01"
             ],
             "suite": "family",
-            "sha": "ce1b8df3f",
+            "sha": "6f8edf1e2",
             "sha_publicado": ""
           },
           {
             "nome": "HTTP adapter: invite preview read before the projection catches up > [RF-IDF-CONVITE-011] C01 a token outside the contract format is unavailable without calling the API (DIV-183)",
             "classe": "tests/http-family-gateway.test.ts",
             "status": "passou",
-            "tempo": "0.002164803",
+            "tempo": "0.001988543",
             "criterios": [
               "C01"
             ],
             "suite": "family",
-            "sha": "ce1b8df3f",
+            "sha": "6f8edf1e2",
             "sha_publicado": ""
           },
           {
             "nome": "RF-IDF-CONVITE-011 Convite indisponível > [RF-IDF-CONVITE-011] C01 expired and unknown show the same screen",
             "classe": "tests/rf-idf-aceite.test.tsx",
             "status": "passou",
-            "tempo": "0.074248753",
+            "tempo": "0.087796828",
             "criterios": [
               "C01"
             ],
             "suite": "family",
-            "sha": "ce1b8df3f",
+            "sha": "6f8edf1e2",
             "sha_publicado": ""
           }
         ]
@@ -25339,12 +25339,12 @@
             "nome": "RF-IDF-CONVITE-012 already a member of this family > [RF-IDF-CONVITE-012] C01 shows \"Você já faz parte desta família\"",
             "classe": "tests/rf-idf-aceite.test.tsx",
             "status": "passou",
-            "tempo": "0.038794412",
+            "tempo": "0.038309015",
             "criterios": [
               "C01"
             ],
             "suite": "family",
-            "sha": "ce1b8df3f",
+            "sha": "6f8edf1e2",
             "sha_publicado": ""
           }
         ]
@@ -25836,37 +25836,37 @@
             "nome": "RF-IDF-CONVITE-013 already a member of another family > [RF-IDF-CONVITE-013] C03 the only admin with other adults is blocked",
             "classe": "tests/rf-idf-aceite.test.tsx",
             "status": "passou",
-            "tempo": "0.064121293",
+            "tempo": "0.039419227",
             "criterios": [
               "C03"
             ],
             "suite": "family",
-            "sha": "ce1b8df3f",
+            "sha": "6f8edf1e2",
             "sha_publicado": ""
           },
           {
             "nome": "RF-IDF-CONVITE-013 already a member of another family > [RF-IDF-CONVITE-013] C01/C02 leaves the current family and accepts after confirmation",
             "classe": "tests/rf-idf-aceite.test.tsx",
             "status": "passou",
-            "tempo": "0.07906144",
+            "tempo": "0.077161758",
             "criterios": [
               "C01",
               "C02"
             ],
             "suite": "family",
-            "sha": "ce1b8df3f",
+            "sha": "6f8edf1e2",
             "sha_publicado": ""
           },
           {
             "nome": "RF-IDF-CONVITE-013 already a member of another family > [RF-IDF-CONVITE-013] C02 convite cancelado durante a troca: o único adulto continua na família atual",
             "classe": "tests/rf-idf-aceite.test.tsx",
             "status": "passou",
-            "tempo": "0.078666954",
+            "tempo": "0.05129749",
             "criterios": [
               "C02"
             ],
             "suite": "family",
-            "sha": "ce1b8df3f",
+            "sha": "6f8edf1e2",
             "sha_publicado": ""
           }
         ]
@@ -26493,24 +26493,24 @@
             "nome": "RF-IDF-CONVITE-014 Convite de vínculo > [RF-IDF-CONVITE-014] C01 Criar convite de vínculo: o perfil mostra \"Vínculo pendente\" mesmo que outra mudança chegue antes do convite",
             "classe": "tests/rf-idf-convite.test.tsx",
             "status": "passou",
-            "tempo": "0.082239744",
+            "tempo": "0.080417207",
             "criterios": [
               "C01"
             ],
             "suite": "family",
-            "sha": "ce1b8df3f",
+            "sha": "6f8edf1e2",
             "sha_publicado": ""
           },
           {
             "nome": "RF-IDF-CONVITE-014 Convite de vínculo > [RF-IDF-CONVITE-014] C01 Criar convite de vínculo: com o anterior vencido, \"Gerar novo convite de vínculo\" cria outro e abre o compartilhamento",
             "classe": "tests/rf-idf-convite.test.tsx",
             "status": "passou",
-            "tempo": "0.103106617",
+            "tempo": "0.0911313",
             "criterios": [
               "C01"
             ],
             "suite": "family",
-            "sha": "ce1b8df3f",
+            "sha": "6f8edf1e2",
             "sha_publicado": ""
           }
         ]
@@ -27007,25 +27007,25 @@
             "nome": "RF-IDF-CONVITE-001/-015 add member and share on the web-app > [RF-IDF-CONVITE-001] C01 creates the invite and [RF-IDF-CONVITE-015] C01 copies the link",
             "classe": "tests/rf-idf-convite.test.tsx",
             "status": "passou",
-            "tempo": "0.293990781",
+            "tempo": "0.301159078",
             "criterios": [
               "C01",
               "C01"
             ],
             "suite": "family",
-            "sha": "ce1b8df3f",
+            "sha": "6f8edf1e2",
             "sha_publicado": ""
           },
           {
             "nome": "RF-IDF-CONVITE-001/-015 add member and share on the web-app > [RF-IDF-CONVITE-015] C02 falha ao copiar orienta a copiar manualmente",
             "classe": "tests/rf-idf-convite.test.tsx",
             "status": "passou",
-            "tempo": "0.106182765",
+            "tempo": "0.11231804",
             "criterios": [
               "C02"
             ],
             "suite": "family",
-            "sha": "ce1b8df3f",
+            "sha": "6f8edf1e2",
             "sha_publicado": ""
           }
         ]
@@ -27412,48 +27412,48 @@
             "nome": "RF-IDF-SOBRE-001 Link \"Sobre o app\" na tela Família > [RF-IDF-SOBRE-001] C01 Link visto por qualquer membro: admin, adult member and linked dependent see it after the list",
             "classe": "tests/rf-idf-sobre.test.tsx",
             "status": "passou",
-            "tempo": "0.298098905",
+            "tempo": "0.269923753",
             "criterios": [
               "C01"
             ],
             "suite": "family",
-            "sha": "ce1b8df3f",
+            "sha": "6f8edf1e2",
             "sha_publicado": ""
           },
           {
             "nome": "RF-IDF-SOBRE-001 Link \"Sobre o app\" na tela Família > [RF-IDF-SOBRE-001] C02 Abrir a tela Sobre o app: the item opens it and back returns to Family",
             "classe": "tests/rf-idf-sobre.test.tsx",
             "status": "passou",
-            "tempo": "0.102161467",
+            "tempo": "0.096021755",
             "criterios": [
               "C02"
             ],
             "suite": "family",
-            "sha": "ce1b8df3f",
+            "sha": "6f8edf1e2",
             "sha_publicado": ""
           },
           {
             "nome": "RF-IDF-SOBRE-001 Link \"Sobre o app\" na tela Família > [RF-IDF-SOBRE-001] C03 Telas grandes: the item closes the list column and About fills the detail with the list visible",
             "classe": "tests/rf-idf-sobre.test.tsx",
             "status": "passou",
-            "tempo": "0.065471563",
+            "tempo": "0.053255228",
             "criterios": [
               "C03"
             ],
             "suite": "family",
-            "sha": "ce1b8df3f",
+            "sha": "6f8edf1e2",
             "sha_publicado": ""
           },
           {
             "nome": "RF-IDF-SOBRE-001 Link \"Sobre o app\" na tela Família > [RF-IDF-SOBRE-001] C04 Carregando ou sem conexão: the item stays visible and works",
             "classe": "tests/rf-idf-sobre.test.tsx",
             "status": "passou",
-            "tempo": "0.099153022",
+            "tempo": "0.093269105",
             "criterios": [
               "C04"
             ],
             "suite": "family",
-            "sha": "ce1b8df3f",
+            "sha": "6f8edf1e2",
             "sha_publicado": ""
           }
         ]
@@ -28172,72 +28172,72 @@
             "nome": "RF-IDF-SOBRE-002 Tela Sobre o app (unit) > [RF-IDF-SOBRE-002] C02 Versão no web-app: the version and build are the ones the published shell declares",
             "classe": "tests/rf-idf-sobre-rules.test.ts",
             "status": "passou",
-            "tempo": "0.00477582",
+            "tempo": "0.004018419",
             "criterios": [
               "C02"
             ],
             "suite": "family",
-            "sha": "ce1b8df3f",
+            "sha": "6f8edf1e2",
             "sha_publicado": ""
           },
           {
             "nome": "RF-IDF-SOBRE-002 Tela Sobre o app (unit) > [RF-IDF-SOBRE-002] C03 Idioma: the about group has the same keys in en-US and pt-BR, none empty",
             "classe": "tests/rf-idf-sobre-rules.test.ts",
             "status": "passou",
-            "tempo": "0.003471147",
+            "tempo": "0.00320866",
             "criterios": [
               "C03"
             ],
             "suite": "family",
-            "sha": "ce1b8df3f",
+            "sha": "6f8edf1e2",
             "sha_publicado": ""
           },
           {
             "nome": "RF-IDF-SOBRE-002 Tela Sobre o app > [RF-IDF-SOBRE-002] C01 Conteúdo da tela: title, name, version and the four items in order",
             "classe": "tests/rf-idf-sobre.test.tsx",
             "status": "passou",
-            "tempo": "0.028335839",
+            "tempo": "0.023986164",
             "criterios": [
               "C01"
             ],
             "suite": "family",
-            "sha": "ce1b8df3f",
+            "sha": "6f8edf1e2",
             "sha_publicado": ""
           },
           {
             "nome": "RF-IDF-SOBRE-002 Tela Sobre o app > [RF-IDF-SOBRE-002] C02 Versão no web-app: the version is the published shell build",
             "classe": "tests/rf-idf-sobre.test.tsx",
             "status": "passou",
-            "tempo": "0.022900536",
+            "tempo": "0.015340727",
             "criterios": [
               "C02"
             ],
             "suite": "family",
-            "sha": "ce1b8df3f",
+            "sha": "6f8edf1e2",
             "sha_publicado": ""
           },
           {
             "nome": "RF-IDF-SOBRE-002 Tela Sobre o app > [RF-IDF-SOBRE-002] C03 Idioma: every text follows the app language (en-US)",
             "classe": "tests/rf-idf-sobre.test.tsx",
             "status": "passou",
-            "tempo": "0.02147056",
+            "tempo": "0.016381295",
             "criterios": [
               "C03"
             ],
             "suite": "family",
-            "sha": "ce1b8df3f",
+            "sha": "6f8edf1e2",
             "sha_publicado": ""
           },
           {
             "nome": "RF-IDF-SOBRE-002 Tela Sobre o app > [RF-IDF-SOBRE-002] C04 Sem conexão: the screen, the FAQ and the licenses open offline",
             "classe": "tests/rf-idf-sobre.test.tsx",
             "status": "passou",
-            "tempo": "0.081612191",
+            "tempo": "0.059550942",
             "criterios": [
               "C04"
             ],
             "suite": "family",
-            "sha": "ce1b8df3f",
+            "sha": "6f8edf1e2",
             "sha_publicado": ""
           }
         ]
@@ -28892,96 +28892,96 @@
             "nome": "RF-IDF-SOBRE-003 Termos de Uso e Política de Privacidade a partir do app (unit) > [RF-IDF-SOBRE-003] C03 Abrir a Política de Privacidade no idioma primário: en-US has no prefix, pt-BR has /pt-br",
             "classe": "tests/rf-idf-sobre-rules.test.ts",
             "status": "passou",
-            "tempo": "0.000490509",
+            "tempo": "0.000507564",
             "criterios": [
               "C03"
             ],
             "suite": "family",
-            "sha": "ce1b8df3f",
+            "sha": "6f8edf1e2",
             "sha_publicado": ""
           },
           {
             "nome": "RF-IDF-SOBRE-003 Termos de Uso e Política de Privacidade a partir do app (unit) > [RF-IDF-SOBRE-003] C04 Mesmo ambiente: the links are paths, so they resolve on the origin the web-app runs on",
             "classe": "tests/rf-idf-sobre-rules.test.ts",
             "status": "passou",
-            "tempo": "0.000927402",
+            "tempo": "0.001059845",
             "criterios": [
               "C04"
             ],
             "suite": "family",
-            "sha": "ce1b8df3f",
+            "sha": "6f8edf1e2",
             "sha_publicado": ""
           },
           {
             "nome": "RF-IDF-SOBRE-003 Termos de Uso e Política de Privacidade a partir do app > [RF-IDF-SOBRE-003] C01 Versão aceita visível: version and date accepted, in the format of the language",
             "classe": "tests/rf-idf-sobre.test.tsx",
             "status": "passou",
-            "tempo": "0.096087189",
+            "tempo": "0.102269701",
             "criterios": [
               "C01"
             ],
             "suite": "family",
-            "sha": "ce1b8df3f",
+            "sha": "6f8edf1e2",
             "sha_publicado": ""
           },
           {
             "nome": "RF-IDF-SOBRE-003 Termos de Uso e Política de Privacidade a partir do app > [RF-IDF-SOBRE-003] C02 Abrir os Termos de Uso: the landing page in pt-BR, in a new tab",
             "classe": "tests/rf-idf-sobre.test.tsx",
             "status": "passou",
-            "tempo": "0.016144089",
+            "tempo": "0.014765048",
             "criterios": [
               "C02"
             ],
             "suite": "family",
-            "sha": "ce1b8df3f",
+            "sha": "6f8edf1e2",
             "sha_publicado": ""
           },
           {
             "nome": "RF-IDF-SOBRE-003 Termos de Uso e Política de Privacidade a partir do app > [RF-IDF-SOBRE-003] C03 Abrir a Política de Privacidade no idioma primário: /privacy/ without prefix",
             "classe": "tests/rf-idf-sobre.test.tsx",
             "status": "passou",
-            "tempo": "0.022085778",
+            "tempo": "0.014272747",
             "criterios": [
               "C03"
             ],
             "suite": "family",
-            "sha": "ce1b8df3f",
+            "sha": "6f8edf1e2",
             "sha_publicado": ""
           },
           {
             "nome": "RF-IDF-SOBRE-003 Termos de Uso e Política de Privacidade a partir do app > [RF-IDF-SOBRE-003] C04 Mesmo ambiente: the links are paths of the origin the web-app runs on, never another host",
             "classe": "tests/rf-idf-sobre.test.tsx",
             "status": "passou",
-            "tempo": "0.031388895",
+            "tempo": "0.033744439",
             "criterios": [
               "C04"
             ],
             "suite": "family",
-            "sha": "ce1b8df3f",
+            "sha": "6f8edf1e2",
             "sha_publicado": ""
           },
           {
             "nome": "RF-IDF-SOBRE-003 Termos de Uso e Política de Privacidade a partir do app > [RF-IDF-SOBRE-003] C05 Sem conexão: nothing opens and the offline notice shows",
             "classe": "tests/rf-idf-sobre.test.tsx",
             "status": "passou",
-            "tempo": "0.037680996",
+            "tempo": "0.045949718",
             "criterios": [
               "C05"
             ],
             "suite": "family",
-            "sha": "ce1b8df3f",
+            "sha": "6f8edf1e2",
             "sha_publicado": ""
           },
           {
             "nome": "RF-IDF-SOBRE-003 Termos de Uso e Política de Privacidade a partir do app > [RF-IDF-SOBRE-003] C06 Nova versão ainda não aceita: the screen shows only the version the person accepted",
             "classe": "tests/rf-idf-sobre.test.tsx",
             "status": "passou",
-            "tempo": "0.041962953",
+            "tempo": "0.03847372",
             "criterios": [
               "C06"
             ],
             "suite": "family",
-            "sha": "ce1b8df3f",
+            "sha": "6f8edf1e2",
             "sha_publicado": ""
           }
         ]
@@ -29910,108 +29910,108 @@
             "nome": "RF-IDF-SOBRE-004 Licenças de código aberto > [RF-IDF-SOBRE-004] C01 Lista de bibliotecas: section, explanation, name, version and license, alphabetical",
             "classe": "tests/rf-idf-sobre.test.tsx",
             "status": "passou",
-            "tempo": "0.02966121",
+            "tempo": "0.024676281",
             "criterios": [
               "C01"
             ],
             "suite": "family",
-            "sha": "ce1b8df3f",
+            "sha": "6f8edf1e2",
             "sha_publicado": ""
           },
           {
             "nome": "RF-IDF-SOBRE-004 Licenças de código aberto > [RF-IDF-SOBRE-004] C02 Fontes e ícones empacotados: DM Sans and Fraunces (OFL-1.1) and Lucide (ISC)",
             "classe": "tests/rf-idf-sobre.test.tsx",
             "status": "passou",
-            "tempo": "0.023459275",
+            "tempo": "0.019836865",
             "criterios": [
               "C02"
             ],
             "suite": "family",
-            "sha": "ce1b8df3f",
+            "sha": "6f8edf1e2",
             "sha_publicado": ""
           },
           {
             "nome": "RF-IDF-SOBRE-004 Licenças de código aberto > [RF-IDF-SOBRE-004] C03 Texto completo da licença: the text with the copyright notice, and back to the list",
             "classe": "tests/rf-idf-sobre.test.tsx",
             "status": "passou",
-            "tempo": "0.049987443",
+            "tempo": "0.071888105",
             "criterios": [
               "C03"
             ],
             "suite": "family",
-            "sha": "ce1b8df3f",
+            "sha": "6f8edf1e2",
             "sha_publicado": ""
           },
           {
             "nome": "RF-IDF-SOBRE-004 Licenças de código aberto > [RF-IDF-SOBRE-004] C04 Lista fiel ao que foi instalado: the screen shows exactly the merged build lists",
             "classe": "tests/rf-idf-sobre.test.tsx",
             "status": "passou",
-            "tempo": "0.02463622",
+            "tempo": "0.018609203",
             "criterios": [
               "C04"
             ],
             "suite": "family",
-            "sha": "ce1b8df3f",
+            "sha": "6f8edf1e2",
             "sha_publicado": ""
           },
           {
             "nome": "RF-IDF-SOBRE-004 Licenças de código aberto > [RF-IDF-SOBRE-004] C05 Sem conexão: the list and the full texts open offline",
             "classe": "tests/rf-idf-sobre.test.tsx",
             "status": "passou",
-            "tempo": "0.035606081",
+            "tempo": "0.029312619",
             "criterios": [
               "C05"
             ],
             "suite": "family",
-            "sha": "ce1b8df3f",
+            "sha": "6f8edf1e2",
             "sha_publicado": ""
           },
           {
             "nome": "RF-IDF-SOBRE-004 Licenças de terceiros (lista gerada no build do web-app) > [RF-IDF-SOBRE-004] C02 Fontes e ícones empacotados: DM Sans, Fraunces (OFL-1.1) and Lucide (ISC) with their texts",
             "classe": "tests/licenses-plugin.test.ts",
             "status": "passou",
-            "tempo": "0.003879128",
+            "tempo": "0.005678894",
             "criterios": [
               "C02"
             ],
             "suite": "shell",
-            "sha": "734dc0473",
+            "sha": "6f8edf1e2",
             "sha_publicado": ""
           },
           {
             "nome": "RF-IDF-SOBRE-004 Licenças de terceiros (lista gerada no build do web-app) > [RF-IDF-SOBRE-004] C04 Lista fiel ao que foi instalado: every bundled package once, sorted, workspace code out",
             "classe": "tests/licenses-plugin.test.ts",
             "status": "passou",
-            "tempo": "0.00999846",
+            "tempo": "0.016291421",
             "criterios": [
               "C04"
             ],
             "suite": "shell",
-            "sha": "734dc0473",
+            "sha": "6f8edf1e2",
             "sha_publicado": ""
           },
           {
             "nome": "RF-IDF-SOBRE-004 Licenças de terceiros (lista gerada no build do web-app) > [RF-IDF-SOBRE-004] C04 a bundled package without a license id or text fails the build",
             "classe": "tests/licenses-plugin.test.ts",
             "status": "passou",
-            "tempo": "0.002073227",
+            "tempo": "0.004092211",
             "criterios": [
               "C04"
             ],
             "suite": "shell",
-            "sha": "734dc0473",
+            "sha": "6f8edf1e2",
             "sha_publicado": ""
           },
           {
             "nome": "RF-IDF-SOBRE-004 Licenças de terceiros (lista gerada no build do web-app) > [RF-IDF-SOBRE-004] C04 the versioned texts cover the bundled packages whose tarball ships no LICENSE file",
             "classe": "tests/licenses-plugin.test.ts",
             "status": "passou",
-            "tempo": "0.000728556",
+            "tempo": "0.002944569",
             "criterios": [
               "C04"
             ],
             "suite": "shell",
-            "sha": "734dc0473",
+            "sha": "6f8edf1e2",
             "sha_publicado": ""
           }
         ]
@@ -30773,60 +30773,60 @@
             "nome": "RF-IDF-SOBRE-005 Atribuições de dados e conteúdo (unit) > [RF-IDF-SOBRE-005] C05 Nova fonte de dados: every source of the list has its name and text in both languages and https links",
             "classe": "tests/rf-idf-sobre-rules.test.ts",
             "status": "passou",
-            "tempo": "0.00079614",
+            "tempo": "0.000699252",
             "criterios": [
               "C05"
             ],
             "suite": "family",
-            "sha": "ce1b8df3f",
+            "sha": "6f8edf1e2",
             "sha_publicado": ""
           },
           {
             "nome": "RF-IDF-SOBRE-005 Atribuições de dados e conteúdo > [RF-IDF-SOBRE-005] C01 Seção de dados acima das bibliotecas",
             "classe": "tests/rf-idf-sobre.test.tsx",
             "status": "passou",
-            "tempo": "0.016327023",
+            "tempo": "0.018775674",
             "criterios": [
               "C01"
             ],
             "suite": "family",
-            "sha": "ce1b8df3f",
+            "sha": "6f8edf1e2",
             "sha_publicado": ""
           },
           {
             "nome": "RF-IDF-SOBRE-005 Atribuições de dados e conteúdo > [RF-IDF-SOBRE-005] C02 Open Food Facts: ODbL and Database Contents License, with source and license links",
             "classe": "tests/rf-idf-sobre.test.tsx",
             "status": "passou",
-            "tempo": "0.024103258",
+            "tempo": "0.016307017",
             "criterios": [
               "C02"
             ],
             "suite": "family",
-            "sha": "ce1b8df3f",
+            "sha": "6f8edf1e2",
             "sha_publicado": ""
           },
           {
             "nome": "RF-IDF-SOBRE-005 Atribuições de dados e conteúdo > [RF-IDF-SOBRE-005] C03 USDA FoodData Central: public domain (CC0 1.0), with source and license links",
             "classe": "tests/rf-idf-sobre.test.tsx",
             "status": "passou",
-            "tempo": "0.021515532",
+            "tempo": "0.015656334",
             "criterios": [
               "C03"
             ],
             "suite": "family",
-            "sha": "ce1b8df3f",
+            "sha": "6f8edf1e2",
             "sha_publicado": ""
           },
           {
             "nome": "RF-IDF-SOBRE-005 Atribuições de dados e conteúdo > [RF-IDF-SOBRE-005] C04 Links externos: new tab; offline, the notice and nothing opens",
             "classe": "tests/rf-idf-sobre.test.tsx",
             "status": "passou",
-            "tempo": "0.037669289",
+            "tempo": "0.024140248",
             "criterios": [
               "C04"
             ],
             "suite": "family",
-            "sha": "ce1b8df3f",
+            "sha": "6f8edf1e2",
             "sha_publicado": ""
           }
         ]
@@ -31523,72 +31523,72 @@
             "nome": "RF-IDF-SOBRE-006 Perguntas frequentes sobre as funcionalidades (unit) > [RF-IDF-SOBRE-006] C03 Só o que existe na versão: a topic about a module shows only when one of its modules is available",
             "classe": "tests/rf-idf-sobre-rules.test.ts",
             "status": "passou",
-            "tempo": "0.00068558",
+            "tempo": "0.000726199",
             "criterios": [
               "C03"
             ],
             "suite": "family",
-            "sha": "ce1b8df3f",
+            "sha": "6f8edf1e2",
             "sha_publicado": ""
           },
           {
             "nome": "RF-IDF-SOBRE-006 Perguntas frequentes sobre as funcionalidades > [RF-IDF-SOBRE-006] C01 Perguntas agrupadas por assunto, todas fechadas",
             "classe": "tests/rf-idf-sobre.test.tsx",
             "status": "passou",
-            "tempo": "0.019417389",
+            "tempo": "0.01288411",
             "criterios": [
               "C01"
             ],
             "suite": "family",
-            "sha": "ce1b8df3f",
+            "sha": "6f8edf1e2",
             "sha_publicado": ""
           },
           {
             "nome": "RF-IDF-SOBRE-006 Perguntas frequentes sobre as funcionalidades > [RF-IDF-SOBRE-006] C02 Abrir uma resposta: below the question, toggles, several open, announced as expanded",
             "classe": "tests/rf-idf-sobre.test.tsx",
             "status": "passou",
-            "tempo": "0.022884791",
+            "tempo": "0.017554079",
             "criterios": [
               "C02"
             ],
             "suite": "family",
-            "sha": "ce1b8df3f",
+            "sha": "6f8edf1e2",
             "sha_publicado": ""
           },
           {
             "nome": "RF-IDF-SOBRE-006 Perguntas frequentes sobre as funcionalidades > [RF-IDF-SOBRE-006] C03 Só o que existe na versão: a module turned off hides its questions",
             "classe": "tests/rf-idf-sobre.test.tsx",
             "status": "passou",
-            "tempo": "0.012982979",
+            "tempo": "0.013578771",
             "criterios": [
               "C03"
             ],
             "suite": "family",
-            "sha": "ce1b8df3f",
+            "sha": "6f8edf1e2",
             "sha_publicado": ""
           },
           {
             "nome": "RF-IDF-SOBRE-006 Perguntas frequentes sobre as funcionalidades > [RF-IDF-SOBRE-006] C04 Idioma e sem conexão: questions in the app language, open offline",
             "classe": "tests/rf-idf-sobre.test.tsx",
             "status": "passou",
-            "tempo": "0.023654792",
+            "tempo": "0.014457223",
             "criterios": [
               "C04"
             ],
             "suite": "family",
-            "sha": "ce1b8df3f",
+            "sha": "6f8edf1e2",
             "sha_publicado": ""
           },
           {
             "nome": "RF-IDF-SOBRE-006 Perguntas frequentes sobre as funcionalidades > [RF-IDF-SOBRE-006] C05 Não encontrou a resposta: ask the assistant and the support e-mail",
             "classe": "tests/rf-idf-sobre.test.tsx",
             "status": "passou",
-            "tempo": "0.044168804",
+            "tempo": "0.036240688",
             "criterios": [
               "C05"
             ],
             "suite": "family",
-            "sha": "ce1b8df3f",
+            "sha": "6f8edf1e2",
             "sha_publicado": ""
           }
         ]
@@ -38774,108 +38774,108 @@
             "nome": "[RF-IDF-TESTE-002] Entrar com e-mail e senha de conta de teste > C01 com o toggle ligado em dev, a tela de entrada mostra o formulário e entra com e-mail e senha",
             "classe": "tests/rf-idf-teste-002.test.tsx",
             "status": "passou",
-            "tempo": "0.204951615",
+            "tempo": "0.189715957",
             "criterios": [
               "C01"
             ],
             "suite": "shell",
-            "sha": "734dc0473",
+            "sha": "6f8edf1e2",
             "sha_publicado": ""
           },
           {
             "nome": "[RF-IDF-TESTE-002] Entrar com e-mail e senha de conta de teste > C02 e-mail ou senha errados mostram uma única mensagem, sem dizer qual",
             "classe": "tests/rf-idf-teste-002.test.tsx",
             "status": "passou",
-            "tempo": "0.073299005",
+            "tempo": "0.064106307",
             "criterios": [
               "C02"
             ],
             "suite": "shell",
-            "sha": "734dc0473",
+            "sha": "6f8edf1e2",
             "sha_publicado": ""
           },
           {
             "nome": "[RF-IDF-TESTE-002] Entrar com e-mail e senha de conta de teste > C03 com o toggle desligado, ou sem resposta do servidor, o formulário não aparece",
             "classe": "tests/rf-idf-teste-002.test.tsx",
             "status": "passou",
-            "tempo": "0.068385049",
+            "tempo": "0.074884626",
             "criterios": [
               "C03"
             ],
             "suite": "shell",
-            "sha": "734dc0473",
+            "sha": "6f8edf1e2",
             "sha_publicado": ""
           },
           {
             "nome": "[RF-IDF-TESTE-002] Entrar com e-mail e senha de conta de teste > C04 em prod o formulário não aparece e o toggle nem é consultado",
             "classe": "tests/rf-idf-teste-002.test.tsx",
             "status": "passou",
-            "tempo": "0.043125391",
+            "tempo": "0.050837412",
             "criterios": [
               "C04"
             ],
             "suite": "shell",
-            "sha": "734dc0473",
+            "sha": "6f8edf1e2",
             "sha_publicado": ""
           },
           {
             "nome": "[RF-IDF-TESTE-002] Entrar com e-mail e senha de conta de teste > sem um adaptador de sessão com login por senha, o formulário não aparece",
             "classe": "tests/rf-idf-teste-002.test.tsx",
             "status": "passou",
-            "tempo": "0.038532456",
+            "tempo": "0.042535647",
             "criterios": [],
             "suite": "shell",
-            "sha": "734dc0473",
+            "sha": "6f8edf1e2",
             "sha_publicado": ""
           },
           {
             "nome": "[RF-IDF-TESTE-002] Entrar com e-mail e senha de conta de teste > o botão só habilita com e-mail e senha preenchidos",
             "classe": "tests/rf-idf-teste-002.test.tsx",
             "status": "passou",
-            "tempo": "0.036350729",
+            "tempo": "0.038721676",
             "criterios": [],
             "suite": "shell",
-            "sha": "734dc0473",
+            "sha": "6f8edf1e2",
             "sha_publicado": ""
           },
           {
             "nome": "adaptador Cognito > password sign-in of test accounts (RF-IDF-TESTE-002) > signs in with InitiateAuth USER_PASSWORD_AUTH and keeps the same kind of session",
             "classe": "tests/auth.test.ts",
             "status": "passou",
-            "tempo": "0.001195568",
+            "tempo": "0.001917134",
             "criterios": [],
             "suite": "web-auth",
-            "sha": "734dc0473",
+            "sha": "6f8edf1e2",
             "sha_publicado": ""
           },
           {
             "nome": "adaptador Cognito > password sign-in of test accounts (RF-IDF-TESTE-002) > refreshes a password session through the API, not through /oauth2/token",
             "classe": "tests/auth.test.ts",
             "status": "passou",
-            "tempo": "0.001673664",
+            "tempo": "0.002325256",
             "criterios": [],
             "suite": "web-auth",
-            "sha": "734dc0473",
+            "sha": "6f8edf1e2",
             "sha_publicado": ""
           },
           {
             "nome": "adaptador Cognito > password sign-in of test accounts (RF-IDF-TESTE-002) > answers one error for a wrong password, an unknown e-mail, a disabled toggle or a challenge",
             "classe": "tests/auth.test.ts",
             "status": "passou",
-            "tempo": "0.001825352",
+            "tempo": "0.002172858",
             "criterios": [],
             "suite": "web-auth",
-            "sha": "734dc0473",
+            "sha": "6f8edf1e2",
             "sha_publicado": ""
           },
           {
             "nome": "adaptador Cognito > password sign-in of test accounts (RF-IDF-TESTE-002) > is not offered when the region of the user pool is unknown, and is with an explicit region",
             "classe": "tests/auth.test.ts",
             "status": "passou",
-            "tempo": "0.000417407",
+            "tempo": "0.000602045",
             "criterios": [],
             "suite": "web-auth",
-            "sha": "734dc0473",
+            "sha": "6f8edf1e2",
             "sha_publicado": ""
           }
         ]
@@ -40493,8 +40493,8 @@
       "falhou": 0,
       "pulou": 0,
       "total": 22,
-      "sha": "734dc0473",
-      "data": "2026-12-23T23:39:49",
+      "sha": "6f8edf1e2",
+      "data": "2026-12-24T01:39:32",
       "comando": "node_modules/.bin/vitest run --reporter=default --reporter=junit --outputFile.junit=/home/user/my-family-pal/06-qualidade/auditorias-de-desenvolvimento/01-identidade-e-familia/_local/testes/web-app__account.xml",
       "codigo_saida": 0,
       "maquina": "Linux"
@@ -40507,8 +40507,8 @@
       "falhou": 0,
       "pulou": 0,
       "total": 189,
-      "sha": "ce1b8df3f",
-      "data": "2026-12-23T23:48:53",
+      "sha": "6f8edf1e2",
+      "data": "2026-12-24T01:39:28",
       "comando": "node_modules/.bin/vitest run --reporter=default --reporter=junit --outputFile.junit=/home/user/my-family-pal/06-qualidade/auditorias-de-desenvolvimento/01-identidade-e-familia/_local/testes/web-app__family.xml",
       "codigo_saida": 0,
       "maquina": "Linux"
@@ -40521,8 +40521,8 @@
       "falhou": 0,
       "pulou": 0,
       "total": 135,
-      "sha": "734dc0473",
-      "data": "2026-12-23T23:39:53",
+      "sha": "6f8edf1e2",
+      "data": "2026-12-24T01:39:38",
       "comando": "node_modules/.bin/vitest run --reporter=default --reporter=junit --outputFile.junit=/home/user/my-family-pal/06-qualidade/auditorias-de-desenvolvimento/01-identidade-e-familia/_local/testes/web-app__shell.xml",
       "codigo_saida": 0,
       "maquina": "Linux"
@@ -40531,12 +40531,12 @@
       "componente": "web-app",
       "nome": "ui-web",
       "arquivo": "06-qualidade/auditorias-de-desenvolvimento/01-identidade-e-familia/_local/testes/web-app__ui-web.xml",
-      "passou": 107,
+      "passou": 114,
       "falhou": 0,
       "pulou": 0,
-      "total": 107,
-      "sha": "ce1b8df3f",
-      "data": "2026-12-23T23:48:59",
+      "total": 114,
+      "sha": "6f8edf1e2",
+      "data": "2026-12-24T01:39:45",
       "comando": "node_modules/.bin/vitest run --reporter=default --reporter=junit --outputFile.junit=/home/user/my-family-pal/06-qualidade/auditorias-de-desenvolvimento/01-identidade-e-familia/_local/testes/web-app__ui-web.xml",
       "codigo_saida": 0,
       "maquina": "Linux"
@@ -40549,8 +40549,8 @@
       "falhou": 0,
       "pulou": 0,
       "total": 20,
-      "sha": "734dc0473",
-      "data": "2026-12-23T23:39:50",
+      "sha": "6f8edf1e2",
+      "data": "2026-12-24T01:39:33",
       "comando": "node_modules/.bin/vitest run --reporter=default --reporter=junit --outputFile.junit=/home/user/my-family-pal/06-qualidade/auditorias-de-desenvolvimento/01-identidade-e-familia/_local/testes/web-app__web-auth.xml",
       "codigo_saida": 0,
       "maquina": "Linux"
@@ -62549,43 +62549,43 @@
       "id": "01/autenticacao-google",
       "completos": 1,
       "total": 11,
-      "faltam": 111
+      "faltam": 113
     },
     {
       "id": "01/gestao-de-familia",
       "completos": 0,
       "total": 8,
-      "faltam": 126
+      "faltam": 128
     },
     {
       "id": "01/cadastro-de-membros",
       "completos": 0,
       "total": 12,
-      "faltam": 182
+      "faltam": 184
     },
     {
       "id": "01/convites",
       "completos": 0,
       "total": 15,
-      "faltam": 207
+      "faltam": 209
     },
     {
       "id": "01/sobre-o-app",
       "completos": 0,
       "total": 6,
-      "faltam": 121
+      "faltam": 123
     },
     {
       "id": "01/autenticacao-email-senha",
       "completos": 0,
       "total": 9,
-      "faltam": 329
+      "faltam": 331
     },
     {
       "id": "01/login-de-teste",
       "completos": 0,
       "total": 4,
-      "faltam": 67
+      "faltam": 69
     }
   ]
 }
