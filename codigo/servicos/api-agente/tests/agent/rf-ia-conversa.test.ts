@@ -35,7 +35,7 @@ describe('RF-IA-CONVERSA-002 Pedido em linguagem natural', () => {
 
 describe('RF-IA-CONVERSA-003 O assistente sabe quem é o usuário', () => {
   it('[RF-IA-CONVERSA-003] C01 Pronome em primeira pessoa', async () => {
-    const marina = { familyId: 'fam-1', memberId: 'marina', displayName: 'Marina', role: 'member' } as const;
+    const marina = { familyId: 'fam-1', familyName: 'Família de Guilherme', memberId: 'marina', displayName: 'Marina', role: 'member' } as const;
     const chat = await makeChat(new ScriptedModel(call('get_member_macro_targets'), say('100 g de proteína.')), { members: { read: () => Promise.resolve(marina) } });
     await chat.send('mostra minhas metas de macros', 'marina', { 'x-time-zone': 'America/New_York' });
     expect(JSON.parse(chat.model.requests[0]?.context ?? '')).toEqual({
@@ -46,7 +46,7 @@ describe('RF-IA-CONVERSA-003 O assistente sabe quem é o usuário', () => {
       timeZone: 'America/New_York',
     });
     expect(chat.calls).toHaveLength(1);
-    expect(chat.calls[0]).toMatchObject({ query: 'GetMemberMacroTargets', params: { familyId: 'fam-1', memberId: 'marina' }, headers: { 'x-time-zone': 'America/New_York' } });
+    expect(chat.calls[0]).toMatchObject({ query: 'GetMemberMacroTargets', params: { familyId: 'fam-1', familyName: 'Família de Guilherme', memberId: 'marina' }, headers: { 'x-time-zone': 'America/New_York' } });
   });
 
   it('refuses a time zone that is not one', async () => {

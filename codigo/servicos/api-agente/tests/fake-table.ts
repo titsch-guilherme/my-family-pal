@@ -130,9 +130,19 @@ export class FakeTable {
     return {};
   }
 
+  /** The index of the use by month: a global one, so it has no strong reads. */
+  #queryMonth({ ConsistentRead, ExclusiveStartKey }: QueryCommand['input'], values: Record<string, string>): unknown {
+    if (ConsistentRead) throw new Error('ValidationException: Consistent reads are not supported on global secondary indexes');
+    const found = this.items.filter((item) => item.usageMonth === values[':month'] && (values[':family'] === undefined || item.PK === values[':family'])).toSorted((a, b) => (a.PK < b.PK ? -1 : 1));
+    const start = ExclusiveStartKey ? found.findIndex((item) => item.PK === ExclusiveStartKey.PK) + 1 : 0;
+    const page = found.slice(start, start + this.pageSize);
+    return { Items: page, ...(start + this.pageSize < found.length ? { LastEvaluatedKey: { PK: page.at(-1)?.PK } } : {}) };
+  }
+
   #query(input: QueryCommand['input']): unknown {
-    expect(input.ConsistentRead).toBe(true);
     const values = input.ExpressionAttributeValues as Record<string, string>;
+    if (input.IndexName === 'byMonth') return this.#queryMonth(input, values);
+    expect(input.ConsistentRead).toBe(true);
     const byDate = input.IndexName === 'byUpdatedAt';
     if (byDate && input.ExclusiveStartKey && String(input.ExclusiveStartKey.updatedAt) <= (values[':after'] as string)) {
       throw new Error('ValidationException: The provided starting key is outside the range of the key condition');
@@ -140,7 +150,7 @@ export class FakeTable {
     const field = byDate ? 'updatedAt' : 'SK';
     const found = this.items
       .filter((item) => item.PK === values[':pk'])
-      .filter((item) => (byDate ? item.updatedAt !== undefined && String(item.updatedAt) > (values[':after'] as string) : item.SK.startsWith(values[':prefix'] ?? '') && (values[':before'] === undefined || item.SK < values[':before'])))
+      .filter((item) => (byDate ? item.updatedAt !== undefined && String(item.updatedAt) > (values[':after'] as string) : item.SK.startsWith(values[':prefix'] ?? '') && (values[':before'] === undefined || item.SK < values[':before']) && item.SK >= (values[':day'] ?? '')))
       .sort((a, b) => (String(a[field]) < String(b[field]) ? -1 : 1) * (input.ScanIndexForward === false ? -1 : 1));
     const start = input.ExclusiveStartKey ? found.findIndex((item) => item.SK === input.ExclusiveStartKey?.SK) + 1 : 0;
     const end = start + (input.Limit ?? this.pageSize);

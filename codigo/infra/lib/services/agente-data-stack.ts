@@ -7,6 +7,7 @@ import type { EnvConfig } from '../../envs/_schema.ts';
 
 export const SERVICE = 'agente';
 export const BY_UPDATED_AT = 'byUpdatedAt';
+export const BY_MONTH = 'byMonth';
 
 export class AgenteDataStack extends Stack {
   readonly table: dynamodb.TableV2;
@@ -19,6 +20,10 @@ export class AgenteDataStack extends Stack {
       sortKey: { name: 'SK', type: dynamodb.AttributeType.STRING },
       // Conversations of a person by the last message, with strong reads. A local index only exists if born with the table.
       localSecondaryIndexes: [{ indexName: BY_UPDATED_AT, sortKey: { name: 'updatedAt', type: dynamodb.AttributeType.STRING } }],
+      // Use of the families in a month, for the team (RF-BKO-USOIA-005). Only that has `usageMonth`: no conversation is here.
+      globalSecondaryIndexes: [
+        { indexName: BY_MONTH, partitionKey: { name: 'usageMonth', type: dynamodb.AttributeType.STRING }, sortKey: { name: 'PK', type: dynamodb.AttributeType.STRING } },
+      ],
       timeToLiveAttribute: 'ttl',
       billing: dynamodb.Billing.onDemand(),
       encryption: dynamodb.TableEncryptionV2.customerManagedKey(key),

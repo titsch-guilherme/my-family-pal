@@ -8,6 +8,7 @@ import type * as dynamodb from 'aws-cdk-lib/aws-dynamodb';
 import type * as events from 'aws-cdk-lib/aws-events';
 import * as iam from 'aws-cdk-lib/aws-iam';
 import type * as kms from 'aws-cdk-lib/aws-kms';
+import type * as lambda from 'aws-cdk-lib/aws-lambda';
 import * as logs from 'aws-cdk-lib/aws-logs';
 import * as ssm from 'aws-cdk-lib/aws-ssm';
 import type { Construct } from 'constructs';
@@ -15,10 +16,11 @@ import type { EnvConfig } from '../../envs/_schema.ts';
 import type { AlarmTarget } from '../observability/alarms.ts';
 import { agentDist } from '../paths.ts';
 import { retainInProd } from '../removal.ts';
-import { BY_UPDATED_AT, SERVICE } from './agente-data-stack.ts';
+import { BY_MONTH, BY_UPDATED_AT, SERVICE } from './agente-data-stack.ts';
 import { assistantDashboard } from './assistant-dashboard.ts';
 import { assistantModel } from './assistant-model.ts';
 import { accountErasure, pseudonymSecretAccess, serviceFunctions } from './cqrs-service.ts';
+import { grantManagement, managementRoutes, managementVariables, type ManagementAccess } from './management-access.ts';
 
 export interface AgenteStackProps extends StackProps {
   readonly key: kms.IKey;
@@ -31,12 +33,16 @@ export interface AgenteStackProps extends StackProps {
   readonly alarms: AlarmTarget;
   readonly version: string;
   readonly settings: NonNullable<EnvConfig['assistant']>;
+  /** `undefined`: an environment without the backoffice. */
+  readonly management: ManagementAccess | undefined;
 }
 
 /** Scope the pre token generation trigger adds to the tokens of the apps (ADR-0015). */
 const SCOPE = 'mfp-agent/chat';
 /** A request takes up to 60 s (ADR-0063); the rest is for the start of the function and for storing the end. */
 const TIMEOUT_SECONDS = 90;
+
+const WRITE = ['PutItem', 'UpdateItem', 'DeleteItem', 'BatchWriteItem'].map((action) => `dynamodb:${action}`);
 
 /** Id of the assistant's API, read by the web origin at deploy time. */
 export const agentApiParameter = (env: string): string => `/mfp/${env}/agent/api-id`;
@@ -73,6 +79,15 @@ export class AgenteStack extends Stack {
         resources: [props.table.tableArn, `${props.table.tableArn}/index/${BY_UPDATED_AT}`],
       }),
     );
+    // The settings are of the team: whatever the model is told, the chat has no way to change them (RN-BKO-USOIA-002).
+    chat.addToRolePolicy(
+      new iam.PolicyStatement({
+        effect: iam.Effect.DENY,
+        actions: WRITE,
+        resources: [props.table.tableArn],
+        conditions: { 'ForAnyValue:StringLike': { 'dynamodb:LeadingKeys': ['SETTINGS*'] } },
+      }),
+    );
     props.key.grantEncryptDecrypt(chat);
     pseudonym.grantRead(chat);
     if (props.settings.model) {
@@ -82,10 +97,29 @@ export class AgenteStack extends Stack {
 
     // A deleted account takes its conversations along (RN-IDF-AUTH-010, RN-IA-CONVERSA-010).
     const erasure = fn('AccountErasure', agentDist('account-erasure'), 'index.handler', { TABLE_NAME: props.table.tableName, ...pseudonym.variables }, 30);
-    erasure.addToRolePolicy(new iam.PolicyStatement({ actions: ['dynamodb:Query', 'dynamodb:BatchWriteItem'], resources: [props.table.tableArn] }));
+    erasure.addToRolePolicy(new iam.PolicyStatement({ actions: ['dynamodb:Query', 'dynamodb:BatchWriteItem', 'dynamodb:UpdateItem'], resources: [props.table.tableArn] }));
     props.key.grantEncryptDecrypt(erasure);
     pseudonym.grantRead(erasure);
-    accountErasure(this, prefix, erasure, { bus: props.bus, alarms: props.alarms, service: SERVICE });
+    accountErasure(this, prefix, erasure, { bus: props.bus, alarms: props.alarms, service: SERVICE, alsoOf: ['mfp.family.FamilyDeleted.'] });
+
+    if (props.management) {
+      // The operators' side (ADR-0061): other functions, other login, and only the counts and the settings of the table.
+      const { management, table } = props;
+      const reading = (keys: string[]) => ({ 'ForAllValues:StringLike': { 'dynamodb:LeadingKeys': keys } });
+      const variables = { TABLE_NAME: table.tableName, ...managementVariables(this, management), ...pseudonym.variables };
+      const admin = (side: 'command' | 'query', name: string): lambda.Function => {
+        const target = fn(name, agentDist(side === 'command' ? 'admin-commands' : 'admin-queries'), 'index.handler', variables);
+        target.addToRolePolicy(new iam.PolicyStatement({ actions: ['dynamodb:Query'], resources: [`${table.tableArn}/index/${BY_MONTH}`] }));
+        target.addToRolePolicy(
+          new iam.PolicyStatement({ actions: ['dynamodb:GetItem', 'dynamodb:Query'], resources: [table.tableArn], conditions: reading(['SETTINGS*', 'USAGE#CUTS', 'IDEMPOTENCY#*']) }),
+        );
+        if (side === 'command') target.addToRolePolicy(new iam.PolicyStatement({ actions: ['dynamodb:PutItem'], resources: [table.tableArn], conditions: reading(['SETTINGS*', 'IDEMPOTENCY#*']) }));
+        grantManagement(target, side, management);
+        pseudonym.grantRead(target);
+        return target;
+      };
+      managementRoutes(management, 'agent', { command: admin('command', 'AdminCommand'), query: admin('query', 'AdminQuery') });
+    }
 
     const accessLogs = new logs.LogGroup(this, 'AccessLogs', {
       logGroupName: `/mfp/${config.name}/agent/access`,

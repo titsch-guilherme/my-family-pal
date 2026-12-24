@@ -10,8 +10,6 @@ import type { AssistantTool, PreparedChange, ToolContext, ToolOutcome } from '..
 import type { TurnLog } from '../ports/turn-log.ts';
 import { recordedOutcome, type ActionRecorder } from './action-recorder.ts';
 
-const MODEL_ATTEMPTS = 2;
-
 /** Longest result of a tool handed to the model: a few thousand tokens. */
 const MAX_RESULT_CHARS = 20_000;
 
@@ -281,7 +279,7 @@ export const runTurn = async (deps: TurnDeps, input: TurnInput): Promise<TurnRes
         }
         checkSignals();
         if (!(error instanceof ModelError)) throw error;
-        if (error.temporary && received === 0 && attempt < MODEL_ATTEMPTS) continue;
+        if (error.temporary && received === 0 && attempt <= limits.transientRetries) continue;
         log.record('turn.failed', { reason: 'model_unavailable', temporary: error.temporary, error_type: error.cause instanceof Error ? error.cause.name : 'none' });
         throw failed(NOTICES.unavailable);
       }

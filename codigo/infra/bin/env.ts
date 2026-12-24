@@ -85,11 +85,12 @@ const flags = stack('flags', 'service', 'platform', 'internal', (id) => new Flag
 const identity = stack('identity', 'identity', 'platform', 'personal', (id) =>
   new IdentityStack(app, id, config, { env, key: data.key, readTable: svcData.readTable, writeTable: svcData.writeTable, flags }),
 );
+let management: BackofficeStack | undefined;
 if (config.backoffice) {
   const { backoffice } = config;
   const operators = stack('backoffice-identity', 'identity', 'web-admin-app', 'personal', (id) => new BackofficeIdentityStack(app, id, config, backoffice, { env }));
   const backofficeData = stack('backoffice-data', 'data', 'servico-backoffice', 'personal', (id) => new BackofficeDataStack(app, id, config, data.key, { env }));
-  const management = stack('backoffice-api', 'service', 'servico-backoffice', 'personal', (id) =>
+  management = stack('backoffice-api', 'service', 'servico-backoffice', 'personal', (id) =>
     new BackofficeStack(app, id, config, backoffice, {
       env,
       key: data.key,
@@ -198,6 +199,7 @@ const agentStack = agent
         alarms: observability.alarms,
         version,
         settings: agent.settings,
+        management: management?.management,
       }),
     )
   : undefined;

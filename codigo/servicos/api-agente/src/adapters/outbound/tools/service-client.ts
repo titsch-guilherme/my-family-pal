@@ -1,5 +1,6 @@
 import { Headers, type ServiceSlug } from '@mfp/contracts';
 import { DomainError, ForbiddenError, UnauthorizedError, commandRoutePath, queryRoutePath } from '@mfp/service-kit';
+import { DEFAULT_SETTINGS } from '../../../domain/usage-settings.ts';
 import type { Caller } from '../../../ports/caller.ts';
 
 export type Fetch = (url: string, init: RequestInit) => Promise<Response>;
@@ -7,7 +8,6 @@ export type Fetch = (url: string, init: RequestInit) => Promise<Response>;
 const TIMEOUT_MS = 5_000;
 /** A command writes and may call others: cutting it early leaves the person without knowing what happened. */
 const COMMAND_TIMEOUT_MS = 15_000;
-const RETRIES = 1;
 /** Short wait before the repetition (ADR-0063 §3). */
 const RETRY_WAIT_MS = 200;
 
@@ -39,10 +39,12 @@ export type ServiceOutcome =
 export class ServiceClient {
   readonly #baseUrl: string;
   readonly #fetch: Fetch;
+  readonly #retries: () => Promise<number>;
 
-  constructor(baseUrl: string, fetchImpl: Fetch = fetch) {
+  constructor(baseUrl: string, fetchImpl: Fetch = fetch, retries: () => Promise<number> = () => Promise.resolve(DEFAULT_SETTINGS.requestLimits.transientRetries)) {
     this.#baseUrl = new URL(baseUrl).origin;
     this.#fetch = fetchImpl;
+    this.#retries = retries;
   }
 
   ask(caller: Caller, slug: ServiceSlug, name: string, { params = {}, conversationId }: QueryOptions = {}): Promise<ServiceOutcome> {
@@ -69,9 +71,9 @@ export class ServiceClient {
     };
   }
 
-  /** Repeats once on a temporary error (RNF-AGENTE-CUSTOS-003). */
+  /** Repeats on a temporary error as many times as the team set, once by default (RNF-AGENTE-CUSTOS-003). */
   async #call(url: string, init: RequestInit, timeoutMs: number): Promise<ServiceOutcome> {
-    for (let attempt = 0; attempt <= RETRIES; attempt += 1) {
+    for (let attempt = 0; attempt === 0 || attempt <= (await this.#retries()); attempt += 1) {
       if (attempt > 0) await new Promise((resolve) => setTimeout(resolve, RETRY_WAIT_MS));
       const response = await this.#fetchOnce(url, init, timeoutMs);
       if (response?.ok) {

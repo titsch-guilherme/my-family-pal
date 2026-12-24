@@ -2,7 +2,7 @@ import { setTimeout as sleep } from 'node:timers/promises';
 import { ConflictError, ForbiddenError, NotFoundError, ValidationError } from '@mfp/service-kit/errors';
 import { AnswerText } from '../domain/answer-text.ts';
 import { previewOf, retentionCutoff, titleOf, type Message, type MessagePart } from '../domain/conversation.ts';
-import { costOf, monthOf, type ModelPrices, type TurnLimits } from '../domain/limits.ts';
+import { costOf, requestCutOf, type ModelPrices, type RequestCut, type TurnLimit, type TurnLimits } from '../domain/limits.ts';
 import { CONFIRMATION_MS, confirmationCard, currentCards, summaryOf, type PendingAction } from '../domain/pending-action.ts';
 import { EMERGENCY_NOTICE, citesEmergency } from '../domain/emergency.ts';
 import { localDate } from '../domain/local-date.ts';
@@ -40,7 +40,8 @@ export interface SendMessageDeps {
   readonly actions: ActionLog;
   readonly clock: Clock;
   readonly newId: (at: number) => string;
-  readonly limits: TurnLimits;
+  /** Read on every request: the team changes them (RF-BKO-USOIA-004). */
+  readonly limits: () => Promise<TurnLimits>;
   readonly quota: RequestQuota;
   /** How often a touch on "Parar" is looked for: it may reach another instance. */
   readonly stopPollMs: number;
@@ -59,6 +60,21 @@ const refused =
     emit({ type: 'message.failed', messageId, notice });
     return Promise.resolve();
   };
+
+/** Also learns which limit stopped the request, for the counts the team reads. */
+const watchingCuts = (log: TurnLog): { readonly log: TurnLog; readonly cut: () => RequestCut | undefined } => {
+  let cut: RequestCut | undefined;
+  return {
+    cut: () => cut,
+    log: {
+      record: (event, fields) => {
+        if (event === 'turn.limited') cut = requestCutOf(fields.limit as TurnLimit);
+        log.record(event, fields);
+      },
+      error: (error) => log.error(error),
+    },
+  };
+};
 
 const isNotice = (part: MessagePart): part is NoticePart => part.type === 'notice';
 
@@ -95,7 +111,7 @@ const messageFrom = (base: Message, { outcome, parts }: TurnResult, cards: reado
 
 /** CMD-SendMessage (RF-IA-CONVERSA-002, -011, -012; RF-IA-LIMITES-015). */
 export const sendMessageHandler = (deps: SendMessageDeps) => {
-  const { members, availability, conversations, usage, clock, newId, limits, quota } = deps;
+  const { members, availability, conversations, usage, clock, newId, quota } = deps;
 
   /** Aborts when the person stops the answer or deletes the conversation. */
   const watchStop = (userId: string, conversationId: string, messageId: string, log: TurnLog) => {
@@ -136,6 +152,7 @@ export const sendMessageHandler = (deps: SendMessageDeps) => {
     readonly member: MemberContext;
     readonly request: MessageRequest;
     readonly assistant: Assistant;
+    readonly limits: TurnLimits;
     readonly conversationId: string;
     readonly message: Message;
     /** What the person asked. */
@@ -145,7 +162,8 @@ export const sendMessageHandler = (deps: SendMessageDeps) => {
   const answer =
     (started: Started): Answer =>
     async (emit, log) => {
-      const { caller, member, request, assistant, conversationId, message, text } = started;
+      const { caller, member, request, assistant, limits, conversationId, message, text } = started;
+      const watched = watchingCuts(log);
       const { messageId } = message;
       const { userId } = caller;
       const startedAt = clock.now();
@@ -157,7 +175,7 @@ export const sendMessageHandler = (deps: SendMessageDeps) => {
         const found = await conversations.find(userId, conversationId, HISTORY_FOR_MODEL + 1);
         const history = (found ? currentCards(found, startedAt) : []).filter((each) => each.messageId !== messageId);
         result = await runTurn(
-          { model: assistant.model, limits, emit, log, records: { newId: () => newId(clock.now().getTime()), now: () => clock.now(), write: recorderFor(deps)({ caller, member, conversationId }) } },
+          { model: assistant.model, limits, emit, log: watched.log, records: { newId: () => newId(clock.now().getTime()), now: () => clock.now(), write: recorderFor(deps)({ caller, member, conversationId }) } },
           {
             messageId,
             instructions: INSTRUCTIONS,
@@ -171,8 +189,8 @@ export const sendMessageHandler = (deps: SendMessageDeps) => {
         const pending = pendingFrom(started, result);
         const cards = [...result.cards, ...(citesEmergency(text) ? [EMERGENCY_NOTICE] : []), ...(pending ? [pending.card] : [])];
         const finished = messageFrom(message, result, cards);
-        const cost = costOf(result.usage, assistant.prices);
-        if (cost > 0) await usage.addFamilyCost(member.familyId, monthOf(startedAt), cost).catch(log.error);
+        const [microUsd, cut] = [costOf(result.usage, assistant.prices), watched.cut()];
+        if (microUsd > 0 || cut) await usage.addFamilyUse(member, startedAt, { microUsd, cut }).catch(log.error);
         const preview = previewOf(finished);
         await conversations.finishTurn(userId, conversationId, finished, { updatedAt: clock.now().toISOString(), ...(preview ? { preview } : {}), ...(pending ? { pendingAction: pending.action } : {}) });
         // Only now: a card the person sees is one they can touch.
@@ -227,10 +245,18 @@ export const sendMessageHandler = (deps: SendMessageDeps) => {
     const messageId = newId(now.getTime() + 1);
     const current = await availability.read(caller.userId, member);
     const refusal = refusalNotice(current);
-    if (refusal) return refused(messageId, text, refusal, current.state);
+    if (refusal) {
+      const answered = refused(messageId, text, refusal, current.state);
+      if (current.state !== 'limit_reached') return answered;
+      return async (emit, log) => {
+        await answered(emit, log);
+        await usage.addFamilyUse(member, now, { microUsd: 0, cut: 'monthlyCap' }).catch(log.error);
+      };
+    }
     if (!deps.assistant) return refused(messageId, text, NOTICES.unavailable, 'unavailable');
     if (!(await usage.takeRequest(caller.userId, now, quota))) return refused(messageId, text, NOTICES.rate, 'rate');
 
+    const limits = await deps.limits();
     const createdAt = now.toISOString();
     const conversationId = request.conversationId ?? newId(now.getTime());
     const message: Message = { messageId, role: 'assistant', createdAt, state: 'streaming', parts: [] };
@@ -248,7 +274,7 @@ export const sendMessageHandler = (deps: SendMessageDeps) => {
     });
     switch (started.state) {
       case 'started':
-        return answer({ caller, member, request, assistant: deps.assistant, conversationId, message, text });
+        return answer({ caller, member, request, assistant: deps.assistant, limits, conversationId, message, text });
       case 'busy':
         throw new ConflictError('Another request of this conversation is being answered.', 'request-in-progress');
       case 'missing':

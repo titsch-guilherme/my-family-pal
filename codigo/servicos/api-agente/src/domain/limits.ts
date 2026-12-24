@@ -1,3 +1,5 @@
+import type { UsageSettings } from './usage-settings.ts';
+
 /** Limits of one request, from the person's message to the end of the answer (ADR-0063, RN-IA-LIMITES-018). */
 export interface TurnLimits {
   readonly toolCalls: number;
@@ -6,27 +8,33 @@ export interface TurnLimits {
   /** Input tokens added up; what the provider reads from its cache does not count. */
   readonly inputTokens: number;
   readonly outputTokensPerCall: number;
+  /** Automatic repetitions after a temporary error (ADR-0063 §3). */
+  readonly transientRetries: number;
+  /** New attempts at a proposal that came invalid. */
+  readonly corrections: number;
 }
 
-export const DEFAULT_TURN_LIMITS: TurnLimits = {
-  toolCalls: 8,
-  modelCalls: 6,
-  durationMs: 60_000,
-  inputTokens: 40_000,
-  outputTokensPerCall: 1_000,
-};
+/** The one limit the team does not change: how long an answer may be. */
+export const DEFAULT_OUTPUT_TOKENS = 1_000;
 
-/** Accepted range of each value when it comes from the configuration. */
-export const TURN_LIMIT_RANGES: Readonly<Record<keyof TurnLimits, readonly [min: number, max: number]>> = {
-  toolCalls: [1, 20],
-  modelCalls: [1, 12],
-  durationMs: [5_000, 120_000],
-  inputTokens: [4_000, 200_000],
-  outputTokensPerCall: [200, 8_000],
-};
+export const turnLimitsOf = ({ requestLimits: { durationSeconds, ...limits } }: UsageSettings, outputTokensPerCall: number): TurnLimits => ({
+  ...limits,
+  durationMs: durationSeconds * 1_000,
+  outputTokensPerCall,
+});
 
 /** Why a request was cut: the `limit` field of the `turn.limited` event. */
 export type TurnLimit = keyof TurnLimits | 'repeatedCall' | 'invalidCall';
+
+/** Requests the team sees as stopped by a limit, in the names of the contract (SIN-IA-14). `monthlyCap`: refused, over the cap. */
+export const REQUEST_CUTS = ['toolCalls', 'modelCalls', 'duration', 'inputTokens', 'monthlyCap'] as const;
+export type RequestCut = (typeof REQUEST_CUTS)[number];
+
+/** `undefined`: ended by something the team has no setting for. */
+export const requestCutOf = (limit: TurnLimit): RequestCut | undefined => {
+  if (limit === 'durationMs') return 'duration';
+  return limit === 'toolCalls' || limit === 'modelCalls' || limit === 'inputTokens' ? limit : undefined;
+};
 
 /** US dollars per million tokens, which is the same number in millionths of a dollar per token. */
 export interface ModelPrices {
@@ -41,6 +49,8 @@ export const costOf = (usage: ModelPrices, prices: ModelPrices): number =>
 
 /** Month of the family limit: UTC, `YYYY-MM`. */
 export const monthOf = (now: Date): string => now.toISOString().slice(0, 7);
+
+export const MICRO_USD = 1_000_000;
 
 /** First day of the next month (`YYYY-MM-DD`), when the limit starts again (RN-IA-CONVERSA-015). */
 export const nextMonthStart = (now: Date): string => new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth() + 1, 1)).toISOString().slice(0, 10);
