@@ -1038,6 +1038,20 @@
         },
         {
           "rodada": "2026-12-22-r11",
+          "data": "2026-12-23",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-810: os textos novos da r31 do 03 entram no catálogo nos PRs de código de cada capacidade",
+          "divergencias": [
+            "DIV-537"
+          ],
+          "hash": "f28183ce63e5f77f",
+          "hash_anterior": "fd9e1d08c7bf4e7f",
+          "feedback": "correção mecânica (DEC-810: os textos novos da r31 do 03 entram no catálogo nos PRs de código de cada capacidade); DIV-537"
+        },
+        {
+          "rodada": "2026-12-22-r11",
           "data": "2026-12-24",
           "revisor": "Guilherme",
           "decisao": "aprovado",

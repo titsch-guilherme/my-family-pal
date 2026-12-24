@@ -15,7 +15,7 @@ import { createWorkout, setWorkoutPlan, updateWorkout } from './workout-changes.
 import { copyDiaryMeal, setFavoriteItem, setMemberMacroTargets } from './member-nutrition.ts';
 import { invalid, isRefusal, targetOf, type Read, type Refusal } from './reads.ts';
 import { addShoppingItems, setShoppingItemsChecked, updateShoppingItem } from './shopping.ts';
-import { createCustomExercise, logWorkoutSession, updateCustomExercise } from './workouts.ts';
+import { createCustomExercise, logWorkoutSession, setExerciseVideo, updateCustomExercise } from './workouts.ts';
 
 /** What the person sees of a command that needs no confirmation, written by the system (RN-IA-CONVERSA-006). */
 export interface DirectCommand {
@@ -144,6 +144,7 @@ export const RESULTS: Readonly<Record<string, DescribeDirect>> = {
   LogPlannedMeal: logPlannedMeal,
   LogWorkoutSession: logWorkoutSession,
   RecordProgress: recordProgress,
+  SetExerciseVideo: setExerciseVideo,
   SetFavoriteItem: setFavoriteItem,
   SetFoodAllergens: setFoodAllergens,
   SetMemberMacroTargets: setMemberMacroTargets,
