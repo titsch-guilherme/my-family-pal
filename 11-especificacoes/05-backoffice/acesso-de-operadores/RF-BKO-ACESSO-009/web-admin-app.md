@@ -1,7 +1,7 @@
 ---
 id: ESP-RF-BKO-ACESSO-009-web-admin-app
 status: a fazer   # a fazer | em implementação | implementada | a atualizar | obsoleta
-prontidao: bloqueada   # gerado
+prontidao: pronta   # gerado
 responsavel: 
 rf: RF-BKO-ACESSO-009
 componente: web-admin-app
@@ -24,13 +24,13 @@ _Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numer
 
 | Verificação | Situação | Detalhe |
 |---|---|---|
-| RF aprovado na revisão (sem mudança depois) | ⛔ | sem decisão registrada |
-| Auditoria de prontidão do RF | ⛔ | Requisito aprovado: status `proposto`; Casos de teste com camada: a aprovar; cenários por camada: Unitário 3, Mockado 5, E2E 3 |
+| RF aprovado na revisão (sem mudança depois) | ✅ | aprovado na rodada 2026-12-24-r14 (2026-12-24) |
+| Auditoria de prontidão do RF | ✅ | sem falhas |
 | Telas em `3-aprovado` | ⚠️ | RF sem tela desenhada (confirme se a interface é do sistema) |
 | Componentes do design system em `3-aprovado` | ✅ | 0 componentes |
 | Schemas dos contratos em `codigo/contratos` | ✅ | 2 publicados |
 
-**Bloqueada:** resolva os itens ⛔ antes de começar.
+**Pronta**, depois de tratar os avisos ⚠️ acima.
 
 ## 2. Onde implementar
 

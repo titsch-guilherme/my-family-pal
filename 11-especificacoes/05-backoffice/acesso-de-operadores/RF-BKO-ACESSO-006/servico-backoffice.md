@@ -1,6 +1,6 @@
 ---
 id: ESP-RF-BKO-ACESSO-006-servico-backoffice
-status: a atualizar   # a fazer | em implementação | implementada | a atualizar | obsoleta
+status: implementada   # a fazer | em implementação | implementada | a atualizar | obsoleta
 prontidao: pronta   # gerado
 responsavel: 
 rf: RF-BKO-ACESSO-006
