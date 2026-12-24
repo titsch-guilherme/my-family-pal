@@ -46,6 +46,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C03 Sem passkey no aparelho |  |  |  |  |  |  |
 | C04 Página de login de outro pool |  |  |  |  |  |  |
 | C01 Entrar com passkey | admin | mockado | `codigo/apps/web-admin-app/tests/operator-access.test.tsx` | Local (Vitest) | E1 | passou |
+| C02 Passkey sem verificação do usuário | admin | — | N/A — a recusa é do login gerenciado; prova na jornada E2E (DEC-1201) | — | — | — |
 | C03 Sem passkey no aparelho | admin | mockado | `codigo/apps/web-admin-app/tests/operator-access.test.tsx` | Local (Vitest) | E1 | passou |
 | C04 Página de login de outro pool | admin | mockado | `codigo/apps/web-admin-app/tests/operator-access.test.tsx` | Local (Vitest) | E1 | passou |
 
@@ -55,7 +56,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 
 | Execução | Data | SHA | Onde | Resultado | Registro e evidência |
 |---|---|---|---|---|---|
-| E1 | 2026-12-24 | `7dcce19d7` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#NNN; anexos em `06-qualidade/auditorias-de-desenvolvimento/05-backoffice/_local/` |
+| E1 | 2026-12-24 | `b14a633af` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#NNN; anexos em `06-qualidade/auditorias-de-desenvolvimento/05-backoffice/_local/` |
 
 ## 3. RNF verificados junto
 

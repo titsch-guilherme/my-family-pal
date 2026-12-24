@@ -2,7 +2,7 @@
   "modulo": "05-backoffice",
   "limiar": 0.95,
   "metodo": "imagens com desfoque leve; só regiões com conteúdo (fundo liso igual nas duas é ignorado); nota = 0,5 × estrutura (SSIM da luminância, alinhamento vertical) + 0,3 × layout (cobertura das áreas com conteúdo) + 0,2 × cor (histogramas RGB); divergência localizada = bloco ≥ 2% da tela com componente a mais, faltando ou fundo de outro tom",
-  "atualizado": "2026-12-24T01:23:04",
+  "atualizado": "2026-12-24T01:37:17",
   "comparacoes": [
     {
       "arquivo": "web-bko-entrar-entrar-expanded.png",
@@ -24,8 +24,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "7dcce19d7",
-      "comparado_em": "2026-12-24T01:22:54"
+      "sha": "b61513f1a",
+      "comparado_em": "2026-12-24T01:37:07"
     },
     {
       "arquivo": "web-bko-entrar-entrar-large.png",
@@ -47,8 +47,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "7dcce19d7",
-      "comparado_em": "2026-12-24T01:22:56"
+      "sha": "b61513f1a",
+      "comparado_em": "2026-12-24T01:37:09"
     },
     {
       "arquivo": "web-bko-entrar-sem-acesso-expanded.png",
@@ -70,8 +70,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "7dcce19d7",
-      "comparado_em": "2026-12-24T01:22:58"
+      "sha": "b61513f1a",
+      "comparado_em": "2026-12-24T01:37:11"
     },
     {
       "arquivo": "web-bko-entrar-sem-acesso-large.png",
@@ -93,8 +93,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "7dcce19d7",
-      "comparado_em": "2026-12-24T01:23:00"
+      "sha": "b61513f1a",
+      "comparado_em": "2026-12-24T01:37:13"
     },
     {
       "arquivo": "web-bko-entrar-sessao-expirada-expanded.png",
@@ -116,8 +116,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "7dcce19d7",
-      "comparado_em": "2026-12-24T01:23:02"
+      "sha": "b61513f1a",
+      "comparado_em": "2026-12-24T01:37:15"
     },
     {
       "arquivo": "web-bko-entrar-sessao-expirada-large.png",
@@ -139,8 +139,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "7dcce19d7",
-      "comparado_em": "2026-12-24T01:23:04"
+      "sha": "b61513f1a",
+      "comparado_em": "2026-12-24T01:37:17"
     }
   ]
 }
