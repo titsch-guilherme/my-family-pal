@@ -202,7 +202,9 @@ onFlowComplete:
 
 # Sem sódio informado, o detalhe não mostra sódio; e uma medida nova aparece no alimento (ALIMENTO-013 C02,
 # ALIMENTO-010 C03).
-- tapOn: "Buscar alimento"
+- tapOn:
+    text: "Buscar alimento"
+    point: "87%,50%"
 - eraseText: 30
 - inputText: "pão da padaria"
 - runFlow: ../../subflows/fechar-teclado.yaml
