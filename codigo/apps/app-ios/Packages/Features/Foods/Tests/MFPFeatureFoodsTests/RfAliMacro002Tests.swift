@@ -32,4 +32,11 @@ import Testing
         #expect(T.targetsLastChange(Fmt.shortDate(last.changedAt), s.who(last.changedBy, you: T.diaryYouLower)).hasPrefix("Última alteração:"))
         #expect(s.who(last.changedBy, you: T.diaryYouLower) == "você")
     }
+
+    @Test("[RF-ALI-MACRO-002] C02 Outro adulto da família: a meta dele não mostra a última alteração (DIV-1722)")
+    func rfAliMacro002C02UltimaAlteracao() {
+        #expect(TargetsView.showsLastChange(isSelf: true, dependent: false))
+        #expect(TargetsView.showsLastChange(isSelf: false, dependent: true))
+        #expect(!TargetsView.showsLastChange(isSelf: false, dependent: false))
+    }
 }

@@ -103,6 +103,10 @@ struct TargetsView: View {
         .onAppear { if let n = model.changes.take() { snackbar.show(MfpSnackbarMessage(noticeText(n))) } }
     }
 
+    /// "Última alteração" on one's own target and on a dependent's; another adult's target leaves it out, as the
+    /// prototype MetaNutricional `outroAdulto` (DIV-1722).
+    static func showsLastChange(isSelf: Bool, dependent: Bool) -> Bool { isSelf || dependent }
+
     private func dailyPanel(_ s: MemberData<MemberTargets>, _ targets: Targets) -> some View {
         Panel {
             Note(T.targetsDaily)
@@ -117,7 +121,7 @@ struct TargetsView: View {
             if targets.origin == .suggested, let last, let goalKg = s.data.weightGoalTargetKg {
                 Note(T.targetsDefinedByPercentSuggested(Fmt.shortDate(last.changedAt),
                                                         T.goalsDefaultNameReach("\(Fmt.num(FoodWeight.shown(goalKg), 1)) \(FoodWeight.unit)")))
-            } else if s.isSelf, let last {
+            } else if TargetsView.showsLastChange(isSelf: s.isSelf, dependent: s.dependent), let last {
                 Note(T.targetsLastChange(Fmt.shortDate(last.changedAt), s.who(last.changedBy, you: T.diaryYouLower)))
             }
         }
