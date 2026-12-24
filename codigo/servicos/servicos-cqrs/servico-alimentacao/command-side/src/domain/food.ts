@@ -225,6 +225,22 @@ export interface NewFamilyFoodInput extends DescribedFood {
   readonly nextId: () => string;
 }
 
+/** CMD-CreateFood (RF-ALI-ALIMENTO-005, -011, -012, -013, -016; RF-ALI-RESTRICAO-006). */
+export function newFamilyFood(input: NewFamilyFoodInput): FamilyFood {
+  const at = input.now.toISOString();
+  return {
+    foodId: input.foodId,
+    familyId: input.familyId,
+    ...foodValuesOf(input, input.nextId),
+    fromBaseFoodId: null,
+    verified: false,
+    createdBy: input.createdBy,
+    createdAt: at,
+    updatedAt: at,
+    version: 1,
+  };
+}
+
 /** The described food with the checks of the catalog, as the items keep it: per 100. */
 export function foodValuesOf(input: DescribedFood, nextId: () => string): FoodValues {
   const perServing = input.basis.kind === 'perServing';
@@ -251,22 +267,6 @@ export function foodValuesOf(input: DescribedFood, nextId: () => string): FoodVa
     measures,
     defaultMeasureId: (measures.find((m) => m.kind === 'serving') ?? measures[0])?.measureId ?? null,
     ...checkAllergens(input.allergens, input.notForDiets),
-  };
-}
-
-/** CMD-CreateFood (RF-ALI-ALIMENTO-005, -011, -012, -013, -016; RF-ALI-RESTRICAO-006). */
-export function newFamilyFood(input: NewFamilyFoodInput): FamilyFood {
-  const at = input.now.toISOString();
-  return {
-    foodId: input.foodId,
-    familyId: input.familyId,
-    ...foodValuesOf(input, input.nextId),
-    fromBaseFoodId: null,
-    verified: false,
-    createdBy: input.createdBy,
-    createdAt: at,
-    updatedAt: at,
-    version: 1,
   };
 }
 
