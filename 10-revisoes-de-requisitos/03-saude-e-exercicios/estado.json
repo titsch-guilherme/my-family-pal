@@ -1,6 +1,6 @@
 {
   "modulo": "03-saude-e-exercicios",
-  "atualizado": "2026-12-24T01:12:43",
+  "atualizado": "2026-12-24T02:41:24",
   "itens": {
     "MOD:03-saude-e-exercicios": {
       "tipo": "MOD",
@@ -6024,6 +6024,12 @@
         "em": "2026-12-23T20:54:46",
         "confirmado_por": "Guilherme, na thread \"Definir os padrões de série do treino\", 2026-12-23 20:53 UTC (\"ambos aprovados\")"
       }
+    },
+    {
+      "rodada": "2026-12-24-r35",
+      "gerada_em": "2026-12-24T02:41:19",
+      "itens": 208,
+      "registrada_em": null
     }
   ],
   "auditorias": [
@@ -6192,20 +6198,20 @@
     },
     {
       "data": "2026-12-24",
-      "gerado_em": "2026-12-24T01:12:43",
-      "total_rf": 56,
-      "prontos": 52,
-      "percentual": 92.9,
-      "bloqueios": 4,
+      "gerado_em": "2026-12-24T02:41:19",
+      "total_rf": 57,
+      "prontos": 32,
+      "percentual": 56.1,
+      "bloqueios": 21,
       "arquivo": "2026-12-24-auditoria.html",
       "aprovados": {
-        "MOD": 1,
+        "MOD": 0,
         "PQ": 8,
-        "RF": 56,
-        "CAP": 5,
-        "ART": 4,
-        "CT": 56,
-        "TELA": 7,
+        "RF": 53,
+        "CAP": 2,
+        "ART": 2,
+        "CT": 53,
+        "TELA": 5,
         "FLUXO": 2,
         "COMP": 26,
         "ADR": 12

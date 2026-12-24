@@ -16,33 +16,39 @@ Registro das auditorias de prontidão e das rodadas de revisão holística do m�
 
 <!-- gerado:inicio -->
 
-_Seção gerada por `revisao_requisitos.py` em 2026-12-24T01:12:43. Não edite à mão._
+_Seção gerada por `revisao_requisitos.py` em 2026-12-24T02:41:24. Não edite à mão._
 
 ## Prontidão atual (2026-12-24)
 
-**52 de 56 RFs prontos para desenvolvimento (92.9%)**; 4 artefatos bloqueando.
+**32 de 57 RFs prontos para desenvolvimento (56.1%)**; 21 artefatos bloqueando.
 
 | Tipo | Total | Aprovados | Rejeitados na revisão |
 |---|---|---|---|
-| Requisito | 56 | 56 | 0 |
-| Pergunta em aberto | 31 | 8 | 0 |
+| Requisito | 57 | 53 | 0 |
+| Pergunta em aberto | 36 | 8 | 0 |
 | ADR | 12 | 12 | 0 |
-| Componente | 26 | 26 | 0 |
-| Tela | 7 | 7 | 0 |
+| Componente | 27 | 26 | 0 |
+| Tela | 7 | 5 | 0 |
 | Fluxo | 2 | 2 | 0 |
 
 Principais bloqueios:
 
-- RF-SAU-EXECUCAO-013: linha na matriz de rastreabilidade — ausente (1 RF)
-- RF-SAU-EXECUCAO-015: linha na matriz de rastreabilidade — ausente (1 RF)
-- RF-SAU-EXERCICIO-007: linha na matriz de rastreabilidade — ausente (1 RF)
-- RF-SAU-PROGRESSO-009: linha na matriz de rastreabilidade — ausente (1 RF)
+- Componente SetTimer — em revisão (14 RF)
+- Tela ExecucaoTreino — alterada depois da aprovação (14 RF)
+- Tela BibliotecaExercicios — alterada depois da aprovação (10 RF)
+- Artefato ART-EXERCICIOS — Catálogo base de exercícios — alterado depois da aprovação (6 RF)
+- Aprovação dos RFs da capacidade execucao-de-treino — não aprovados (1 RF)
+- RF-SAU-EXERCICIO-002 — Ver exercício — alterado depois da aprovação (1 RF)
+- RF-SAU-EXERCICIO-003 — Criar exercício personalizado da família — alterado depois da aprovação (1 RF)
+- RF-SAU-TREINO-019 — Padrões de série do membro — alterado depois da aprovação (1 RF)
+- Aprovação dos casos de teste da capacidade execucao-de-treino — não aprovados (1 RF)
+- Casos de teste de RF-SAU-EXERCICIO-002 — alterados depois da aprovação (1 RF)
 
 ## Auditorias
 
 | Data | RFs prontos | % | Bloqueios | Relatório |
 |---|---|---|---|---|
-| 2026-12-24 | 52 / 56 | 92.9% | 4 | [2026-12-24-auditoria.html](auditorias/2026-12-24-auditoria.html) |
+| 2026-12-24 | 32 / 57 | 56.1% | 21 | [2026-12-24-auditoria.html](auditorias/2026-12-24-auditoria.html) |
 | 2026-12-23 | 52 / 56 | 92.9% | 4 | [2026-12-23-auditoria.html](auditorias/2026-12-23-auditoria.html) |
 | 2026-12-20 | 51 / 56 | 91.1% | 7 | [2026-12-20-auditoria.html](auditorias/2026-12-20-auditoria.html) |
 | 2026-12-19 | 11 / 56 | 19.6% | 13 | [2026-12-19-auditoria.html](auditorias/2026-12-19-auditoria.html) |
@@ -56,6 +62,7 @@ Principais bloqueios:
 
 | Rodada | Gerada | Registrada | Revisor | Aprovados | Rejeitados | Pendentes |
 |---|---|---|---|---|---|---|
+| [2026-12-24-r35](revisoes/2026-12-24-r35/) | 2026-12-24 | — | — | — | — | — |
 | [2026-12-23-r34](revisoes/2026-12-23-r34/) | 2026-12-23 | 2026-12-23 | Guilherme | 6 | 0 | 0 |
 | [2026-12-19-r32](revisoes/2026-12-19-r32/) | 2026-12-19 | 2026-12-19 | Guilherme | 7 | 0 | 0 |
 | [2026-12-18-r27](revisoes/2026-12-18-r27/) | 2026-12-18 | 2026-12-18 | Guilherme | 4 | 0 | 0 |
