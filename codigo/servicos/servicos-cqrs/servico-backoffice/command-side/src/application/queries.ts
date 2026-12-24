@@ -31,8 +31,11 @@ export const getMyOperator =
   ({ passkeys, activity, clock }: QueryDeps) =>
   async (session: Session, accessToken: string) => {
     const now = clock.now();
-    const current = { lastAccessAt: now, passkeys: await passkeys.count(accessToken) };
-    await activity.put(session.operator.operatorId, current);
+    const { operatorId } = session.operator;
+    // Only the token of the web may ask Cognito for the passkeys: the one of an AI client has no access to the account.
+    const counted = session.channel === 'web' ? await passkeys.count(accessToken) : (await activity.get(operatorId))?.passkeys;
+    const current = { lastAccessAt: now, passkeys: counted ?? 0 };
+    await activity.put(operatorId, current);
     return {
       operator: view(session.operator, current),
       channel: session.channel,
