@@ -1,0 +1,59 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://my-family-pal.com/contracts/health/commands/UpdateWorkoutFromSession.v1.json",
+  "title": "UpdateWorkoutFromSession",
+  "description": "Leva para o treino as mudanças de uma sessão já salva (RN-SAU-EXECUCAO-018): as mudanças do dia, as cargas de hoje como alvo ou, no treino livre, um treino novo. A sessão não muda. Se o treino mudou depois da sessão, recusa com 409 `workout-changed`.",
+  "x-contract": {
+    "id": "CMD-UpdateWorkoutFromSession",
+    "status": "proposed",
+    "service": "health",
+    "route": "POST /api/health/v1/commands/UpdateWorkoutFromSession",
+    "authorization": "self; outro adulto da família (RN-SAU-TREINO-002, sem delegação); guardian (dependente); dependent com conta (o próprio)",
+    "events": [
+      "EVT-WorkoutUpdated",
+      "EVT-WorkoutCreated"
+    ],
+    "requirements": [
+      "RF-SAU-EXECUCAO-017"
+    ]
+  },
+  "x-assistant": {
+    "exposed": false,
+    "confirmation": "none",
+    "description": "Leva para o treino as mudanças de uma sessão já salva. As opções são da pessoa, na tela de resumo (RN-IA-TREINO-012)."
+  },
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "familyId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "description": "Identificador opaco (ULID)."
+    },
+    "sessionId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "description": "Identificador opaco (ULID)."
+    },
+    "updateWorkout": {
+      "type": "boolean",
+      "description": "\"Atualizar o treino com essas mudanças\"."
+    },
+    "useTodayLoadsAsTargets": {
+      "type": "boolean"
+    },
+    "saveAsNewWorkoutName": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 60,
+      "pattern": "^\\S(.*\\S)?$",
+      "description": "Treino livre: \"Salvar como treino novo\"."
+    }
+  },
+  "required": [
+    "familyId",
+    "sessionId"
+  ]
+}
