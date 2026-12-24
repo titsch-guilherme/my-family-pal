@@ -1,8 +1,8 @@
 // What this browser keeps of the family (RN-IDF-AUTH-015): the read cache in memory and the `mfp.` entries of the
 // storages (drafts, changes not sent yet, state of a workout). Choices of the browser itself stay.
 
-/** Entries that say nothing about the family: tour already seen, notice and sound of the rest timer, local fakes. */
-const OF_THE_BROWSER = ['mfp.onboarding.seen', 'mfp.workouts.noticeAsked', 'mfp.workouts.restSound', 'mfp.dev-session.', 'mfp.dev-fake.'];
+/** Entries that say nothing about the family: tour already seen, notice and sound of the rest timer. */
+const OF_THE_BROWSER = ['mfp.onboarding.seen', 'mfp.workouts.noticeAsked', 'mfp.workouts.restSound'];
 
 const storages = (): Storage[] => {
   try {
