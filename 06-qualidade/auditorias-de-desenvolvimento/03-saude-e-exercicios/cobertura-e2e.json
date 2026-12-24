@@ -1999,7 +1999,8 @@
       "cenario": "C01",
       "titulo": "Adicionar o vídeo",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "05-exercicios-e-treinos"
     },
     {
       "rf": "RF-SAU-EXERCICIO-007",
@@ -2020,7 +2021,8 @@
       "cenario": "C05",
       "titulo": "Trocar ou tirar o vídeo",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "05-exercicios-e-treinos"
     },
     {
       "rf": "RF-SAU-OBJETIVO-001",

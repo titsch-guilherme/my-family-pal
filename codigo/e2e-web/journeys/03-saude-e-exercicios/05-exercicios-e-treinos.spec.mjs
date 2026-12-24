@@ -8,6 +8,7 @@
 //   RF-SAU-EXERCICIO-002 · C01 Detalhe de um exercício base
 //   RF-SAU-EXERCICIO-003 · C01 Criar; C02 Campos mínimos; C03 Sem grupo muscular; C04 Atalho na busca
 //   RF-SAU-EXERCICIO-004 · C02 Excluir em uso; C03 Exercício base não é editável
+//   RF-SAU-EXERCICIO-007 · C01 Adicionar o vídeo; C05 Trocar ou tirar o vídeo
 //   RF-SAU-TREINO-001 · C01 Lista; C02 Sem treinos
 //   RF-SAU-TREINO-002 · C01 Detalhe
 //   RF-SAU-TREINO-003 · C01 Treino válido; C02 Exercício por duração; C03 Treino sem exercícios; C05 Nome antes
@@ -41,7 +42,7 @@ const dayOrder = (page) =>
     .evaluateAll((buttons) => buttons.map((b) => b.getAttribute('aria-label').replace('Ações de ', '')));
 const OWN = 'Subida no caixote';
 
-test('[RF-SAU-EXERCICIO-001][RF-SAU-EXERCICIO-002][RF-SAU-EXERCICIO-003][RF-SAU-EXERCICIO-004][RF-SAU-TREINO-001][RF-SAU-TREINO-002][RF-SAU-TREINO-003][RF-SAU-TREINO-004][RF-SAU-TREINO-005][RF-SAU-TREINO-008][RF-SAU-TREINO-010][RF-SAU-TREINO-011][RF-SAU-TREINO-012][RF-SAU-TREINO-013][RF-SAU-TREINO-014][RF-SAU-TREINO-015][RF-SAU-TREINO-016] 05 exercícios e treinos', async ({ page, browser, accounts, env }) => {
+test('[RF-SAU-EXERCICIO-001][RF-SAU-EXERCICIO-002][RF-SAU-EXERCICIO-003][RF-SAU-EXERCICIO-004][RF-SAU-EXERCICIO-007][RF-SAU-TREINO-001][RF-SAU-TREINO-002][RF-SAU-TREINO-003][RF-SAU-TREINO-004][RF-SAU-TREINO-005][RF-SAU-TREINO-008][RF-SAU-TREINO-010][RF-SAU-TREINO-011][RF-SAU-TREINO-012][RF-SAU-TREINO-013][RF-SAU-TREINO-014][RF-SAU-TREINO-015][RF-SAU-TREINO-016] 05 exercícios e treinos', async ({ page, browser, accounts, env }) => {
   test.setTimeout(420_000);
   page.setDefaultTimeout(30_000);
   const admin = await accounts.create('Ana Teste');
@@ -120,6 +121,35 @@ test('[RF-SAU-EXERCICIO-001][RF-SAU-EXERCICIO-002][RF-SAU-EXERCICIO-003][RF-SAU-
     await expect(page.getByRole('link', { name: 'Duplicar como exercício da família' })).toBeVisible();
     await expect(page.getByRole('link', { name: /^Editar/ })).toHaveCount(0);
     await expect(page.getByRole('button', { name: /^Excluir/ })).toHaveCount(0);
+    await page.goBack();
+  });
+
+  await test.step('o vídeo da família no exercício: adicionar, trocar e tirar, e cada mudança fica depois de recarregar', async () => {
+    const video = page.getByRole('region', { name: 'Vídeo da família' });
+    const save = async (link) => {
+      await dialog(page).getByRole('textbox', { name: 'Link do YouTube' }).fill(link);
+      await dialog(page).getByRole('button', { name: 'Salvar' }).click();
+      await expect(dialog(page)).toHaveCount(0);
+    };
+    // The read model follows the command shortly after, and the page reads the exercise once.
+    const staysAfterReload = (check) =>
+      expect(async () => {
+        await page.reload();
+        await check({ timeout: 5_000 });
+      }).toPass({ timeout: 40_000 });
+    await search(page).fill('supino reto');
+    await results(page).getByRole('link').filter({ has: page.getByText('Supino reto com barra', { exact: true }) }).click();
+    await video.getByRole('button', { name: 'Adicionar vídeo' }).click();
+    await save('https://www.youtube.com/watch?v=abc123XYZ_0&si=origem');
+    await expect(video.getByText(/^youtu\.be\/abc123XYZ_0 · adicionado por /)).toBeVisible();
+    await staysAfterReload((within) => expect(video.getByRole('link', { name: 'Ver vídeo' })).toHaveAttribute('href', 'https://youtu.be/abc123XYZ_0', within));
+    await video.getByRole('button', { name: 'Trocar vídeo' }).click();
+    await save('https://m.youtube.com/shorts/outro_VID-1');
+    await expect(video.getByText(/^youtu\.be\/outro_VID-1 · adicionado por /)).toBeVisible();
+    await staysAfterReload((within) => expect(video.getByRole('link', { name: 'Ver vídeo' })).toHaveAttribute('href', 'https://youtu.be/outro_VID-1', within));
+    await video.getByRole('button', { name: 'Tirar vídeo' }).click();
+    await expect(video.getByRole('button', { name: 'Adicionar vídeo' })).toBeVisible();
+    await staysAfterReload((within) => expect(video.getByRole('button', { name: 'Adicionar vídeo' })).toBeVisible(within));
     await page.goBack();
   });
 
