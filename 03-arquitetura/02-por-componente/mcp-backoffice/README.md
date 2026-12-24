@@ -43,7 +43,7 @@ sequenceDiagram
 ## Camadas (hexagonal, como os serviços)
 
 - `domain`: ferramenta derivada do contrato, resposta (prévia ou resultado), erros e limite de chamadas.
-- `application`: executar ferramenta (leitura direta; escrita em duas etapas). A etapa sai do servidor, nunca do modelo: sem `confirmationId`, a chamada vai como prévia.
+- `application`: listar as ferramentas dos papéis do operador, lidos da API de gestão a cada lista e não do token (DEC-1469), e executar ferramenta (leitura direta; escrita em duas etapas). A etapa sai do servidor, nunca do modelo: sem `confirmationId`, a chamada vai como prévia.
 - `adapters/inbound`: rotas MCP (`POST /mcp`, `GET /.well-known/oauth-protected-resource/mcp`), validação JWT do pool do backoffice.
 - `adapters/outbound`: validação do token no pool do backoffice e cliente HTTP da API de gestão (repassa o token do operador).
 - `generated/`: lista gerada dos contratos `codigo/contratos/*/admin`, de onde saem as ferramentas (não editar à mão) + teste de paridade.
@@ -51,7 +51,7 @@ sequenceDiagram
 ## Segurança
 
 - Valida emissor, assinatura, validade, audiência (o endereço do servidor, RFC 8707), `client_id` (app clients `mcp-*`) e escopo; recusa o resto (RNF-MCPBKO-SEG-001).
-- A passkey libera uma ação de cada vez, nunca o login do cliente (DEC-1460). Até a página de aprovação existir, o servidor recusa a execução das ações que pedem passkey.
+- A passkey libera uma ação de cada vez, nunca o login do cliente (DEC-1460). A confirmação dessas ações devolve `reauth_required` com `approvalUrl`: a página do painel onde o operador vê o cliente, a ação, o alvo e o efeito, e aprova. Só depois a mesma confirmação executa. As operações dessa página não viram ferramenta, e a API as recusa fora do canal `web` (DEC-1464).
 - O token do operador é repassado só para a API de gestão no mesmo domínio; nunca para terceiros.
 - Nenhum papel de IAM com acesso a dados de famílias (RNF-MCPBKO-SEG-003).
 
