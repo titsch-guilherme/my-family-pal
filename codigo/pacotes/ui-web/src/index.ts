@@ -244,6 +244,7 @@ export {
   type MealLogProps,
   type NutritionFactsRow,
 } from './nutrition.tsx';
+export { ViewCard, type ViewCardAmount, type ViewCardKind, type ViewCardMacro, type ViewCardProps, type ViewCardRow } from './view-card.tsx';
 export {
   WidgetArt,
   WidgetCelebration,
