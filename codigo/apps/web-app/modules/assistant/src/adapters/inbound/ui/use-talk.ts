@@ -1,17 +1,29 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
+import { retryRead } from '@mfp/web-networking';
 import { useEffect, useSyncExternalStore } from 'react';
 import { useAssistantDependencies } from '../../../di/assistant-dependencies.tsx';
 import type { Talk } from '../../../application/talk.ts';
-import type { ConversationSummary } from '../../../domain/assistant-gateway.ts';
+import { NotInFamilyError, type AssistantStart, type ConversationSummary } from '../../../domain/assistant-gateway.ts';
 import type { Conversation } from '../../../domain/conversation.ts';
 
 /** Time between readings while the service still has something to finish. */
 const READ_AGAIN_MS = 3_000;
+/** While a limit or a pause holds the field, how often to see whether it is over (RF-IA-CONVERSA-018). */
+const CHECK_AGAIN_MS = 60_000;
+
+export const isBlocked = (start: AssistantStart | undefined): boolean => start?.availability === 'paused' || start?.availability === 'limit_reached';
 
 export function useAssistantStart() {
   const { gateway } = useAssistantDependencies();
   // Read again on every visit: the limit, a pause or the person's role may have changed.
-  return useQuery({ queryKey: ['assistant', 'start'], queryFn: ({ signal }) => gateway.start({ signal }), staleTime: 0 });
+  return useQuery({
+    queryKey: ['assistant', 'start'],
+    queryFn: ({ signal }) => gateway.start({ signal }),
+    staleTime: 0,
+    // Right after joining a family, the service may not have heard of the person yet (see `retryLateMember`).
+    retry: (failures, error) => (error instanceof NotInFamilyError ? failures < 3 : retryRead(failures, error)),
+    refetchInterval: ({ state }) => (isBlocked(state.data) ? CHECK_AGAIN_MS : false),
+  });
 }
 
 const CONVERSATIONS = ['assistant', 'conversations'] as const;

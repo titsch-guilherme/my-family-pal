@@ -133,6 +133,17 @@ function AssistantMessage({ message, deciding, onRetry, onDecide }: {
         );
         break;
       }
+      case 'device_action': {
+        const path = part.link && pathOf(part.link);
+        if (!path) break;
+        close();
+        blocks.push(
+          <Link key={`open-${index}`} className="mfp-button mfp-button--secondary ast-open" to={path}>
+            {t.assistant.card.openOnScreen}
+          </Link>,
+        );
+        break;
+      }
       case 'unknown':
         break;
     }

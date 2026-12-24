@@ -1,7 +1,8 @@
 // @vitest-environment jsdom
 // Mocked cases of the Assistente screen (04-assistente-ia, conversacao) in the web-app.
 import { act, fireEvent, screen, waitFor, within } from '@testing-library/react';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
+import { NotInFamilyError } from '../src/domain/assistant-gateway.ts';
 import { button, DONE, field, open, refuse, says, ScriptedGateway, send, setOnline, START, STARTED, write } from './harness.tsx';
 
 describe('RF-IA-CONVERSA-001 Acesso ao assistente', () => {
@@ -11,6 +12,12 @@ describe('RF-IA-CONVERSA-001 Acesso ao assistente', () => {
     expect(screen.getByText('Como posso ajudar hoje?')).toBeTruthy();
     expect(button('Criar um treino')).toBeTruthy();
     expect(field().disabled).toBe(false);
+  });
+  it('[RF-IA-CONVERSA-001] C02 Sem sessão ou sem família: vai para a entrada do app, que leva cada um ao seu lugar', async () => {
+    vi.useFakeTimers();
+    await open(new ScriptedGateway(new NotInFamilyError()));
+    await act(() => vi.advanceTimersByTimeAsync(8_000));
+    expect(screen.getByText('Entrada do app')).toBeTruthy();
   });
 });
 
@@ -239,6 +246,32 @@ describe('RF-IA-CONVERSA-018 Assistente pausado pela equipe', () => {
     await gateway.say(refuse({ kind: 'unavailable', messageKey: 'assistant.paused.title' }), 'end');
     expect(within(screen.getByRole('alert')).getByText('Assistente pausado')).toBeTruthy();
     await waitFor(() => expect(field().disabled).toBe(true));
+  });
+  it('[RF-IA-CONVERSA-018] C05 Fim da pausa: o campo volta sem reabrir o app', async () => {
+    vi.useFakeTimers();
+    const gateway = await open(new ScriptedGateway({ ...START, availability: 'paused', suggestions: [] }));
+    await act(() => vi.advanceTimersByTimeAsync(0));
+    expect(field().disabled).toBe(true);
+    gateway.startAnswer = START;
+    await act(() => vi.advanceTimersByTimeAsync(61_000));
+    expect(screen.queryByText('Assistente pausado')).toBeNull();
+    await send('oi');
+    expect(gateway.requests).toHaveLength(1);
+  });
+});
+
+describe('RF-IA-LIMITES-010 Permissões atuais a cada pedido', () => {
+  it('[RF-IA-LIMITES-010] C01 Usuário removido com conversa aberta: o pedido é recusado e o app diz que saiu da família', async () => {
+    const gateway = await open();
+    vi.useFakeTimers();
+    gateway.startAnswer = new NotInFamilyError();
+    await send('quais receitas temos?');
+    await act(async () => {
+      void gateway.say(new Error('403'));
+      await vi.advanceTimersByTimeAsync(8_000);
+    });
+    // "Você não faz mais parte da família…" is shown by the entry of the app (RF-IDF-FAMILIA-006).
+    expect(screen.getByText('Entrada do app')).toBeTruthy();
   });
 });
 

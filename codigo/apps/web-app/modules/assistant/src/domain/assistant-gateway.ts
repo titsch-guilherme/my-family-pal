@@ -40,8 +40,14 @@ export interface AssistantRequest {
   readonly locale: 'pt-BR' | 'en-US';
 }
 
+/** The person has no family, or was removed from it: the assistant is not for them (RF-IA-CONVERSA-001). */
+export class NotInFamilyError extends Error {
+  override readonly name = 'NotInFamilyError';
+}
+
 /** Outbound port of the assistant: the api-agente service. */
 export interface AssistantGateway {
+  /** Fails with `NotInFamilyError` for who is in no family. */
   start(options?: { readonly signal?: AbortSignal }): Promise<AssistantStart>;
   conversation(conversationId: string, options?: { readonly signal?: AbortSignal }): Promise<Conversation>;
   /** Every conversation of the person, newest first (RF-IA-CONVERSA-009). */

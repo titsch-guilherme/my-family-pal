@@ -453,7 +453,7 @@
     "ios"
    ],
    "web": {
-    "rota": "assistant",
+    "rota": "assistant?state=so-na-tela",
     "tamanhos": [
      "compact",
      "medium",

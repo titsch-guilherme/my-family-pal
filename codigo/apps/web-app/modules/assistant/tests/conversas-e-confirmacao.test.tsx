@@ -237,6 +237,28 @@ describe('RF-IA-LIMITES-011 Pedidos em lote', () => {
   });
 });
 
+describe('RF-IA-LIMITES-004 Ação que só pode ser feita na interface', () => {
+  it('[RF-IA-LIMITES-004] C04 Ação que só pode ser feita na interface: o impacto e "Abrir na tela", sem confirmar nada', async () => {
+    await open(new ScriptedGateway(), {
+      conversationId: 'c1',
+      messages: [
+        {
+          messageId: 'a1',
+          role: 'assistant',
+          state: 'complete',
+          parts: [
+            { type: 'text', text: 'Excluir a família apaga os dados de todos.' },
+            { type: 'device_action', action: 'open_screen', link: { destination: 'family.settings' } },
+          ],
+        },
+      ],
+    });
+    expect(screen.getByText('Excluir a família apaga os dados de todos.')).toBeTruthy();
+    expect(screen.getByRole('link', { name: 'Abrir na tela' }).getAttribute('href')).toBe('/family');
+    expect(screen.queryByRole('button', { name: 'Confirmar' })).toBeNull();
+  });
+});
+
 describe('RF-IA-LIMITES-013 Tela "Ações do assistente"', () => {
   const action = (actionId: string, summary: string, more: Partial<AssistantAction> = {}): AssistantAction => ({
     actionId,

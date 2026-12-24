@@ -6,16 +6,16 @@ import { useOptionalSession } from '@mfp/web-auth/react';
 import { routes } from '@mfp/web-navigation';
 import { newIdempotencyKey } from '@mfp/web-networking';
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
-import { Link, useLocation, useNavigate } from 'react-router';
+import { Link, Navigate, useLocation, useNavigate } from 'react-router';
 import { useAssistantDependencies } from '../../../di/assistant-dependencies.tsx';
-import type { AssistantStart } from '../../../domain/assistant-gateway.ts';
+import { NotInFamilyError, type AssistantStart } from '../../../domain/assistant-gateway.ts';
 import { isAnswering, MAX_MESSAGE_LENGTH, requestOf, textOf, type Message } from '../../../domain/conversation.ts';
 import { ConversationView } from './ConversationView.tsx';
 import { Glyph, HISTORY, PLUS } from './Glyph.tsx';
 import { BackTo } from './inner-screen.tsx';
 import { count, longDay, shortDay, suggestionText } from './labels.ts';
 import { t } from './texts.ts';
-import { useAssistantStart, useTalk } from './use-talk.ts';
+import { isBlocked, useAssistantStart, useTalk } from './use-talk.ts';
 import './assistant.css';
 
 const SPARK = 'M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z';
@@ -56,7 +56,7 @@ function StateBanner({ online, start }: { readonly online: boolean; readonly sta
 export function AssistantPage() {
   const { draft } = useAssistantDependencies();
   const online = useOnlineStatus();
-  const { data: start, refetch } = useAssistantStart();
+  const { data: start, error: startError, refetch } = useAssistantStart();
   const { talk, conversation } = useTalk(online);
   const session = useOptionalSession();
   const [text, setText] = useState(draft);
@@ -67,7 +67,7 @@ export function AssistantPage() {
 
   const answering = isAnswering(conversation);
   const empty = conversation.messages.length === 0;
-  const blocked = start?.availability === 'paused' || start?.availability === 'limit_reached';
+  const blocked = isBlocked(start);
   const lockedOffline = useLockedOffline(online, () => text.trim() !== '' || conversation.messages.at(-1)?.state === 'not_sent');
   const disabled = blocked || lockedOffline;
   const busy = answering || conversation.deciding !== undefined;
@@ -86,8 +86,9 @@ export function AssistantPage() {
     ask(textOf(request), same ? { clientMessageId: request.messageId } : {});
   };
 
-  // The limit or a pause may have begun in the middle of the conversation: the refusal says so first.
-  const refusal = conversation.messages.at(-1)?.refuses;
+  // The limit, a pause or the end of the person's time in the family may have come in the middle of the conversation.
+  const last = conversation.messages.at(-1);
+  const refusal = last?.refuses ?? (last?.state === 'not_sent' ? last.messageId : undefined);
   useEffect(() => {
     if (refusal) void refetch();
   }, [refusal, refetch]);
@@ -122,6 +123,9 @@ export function AssistantPage() {
   }, [answering, text]);
 
   const suggestions = empty && text === '' && !disabled ? (start?.suggestions ?? []).flatMap((id) => [{ id, label: suggestionText(id) }]).filter((item) => item.label !== undefined) : [];
+
+  // The entry of the app knows where to take who has no family (RF-IDF-AUTH-005), and says so to who was removed from one.
+  if (startError instanceof NotInFamilyError) return <Navigate to={routes.account.start()} replace />;
 
   return (
     <Screen

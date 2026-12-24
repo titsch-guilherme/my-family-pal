@@ -1,7 +1,7 @@
 // api-agente over HTTP (contracts in codigo/contratos/agent). The routes are `/agent/v1/...`, apart from the `/api` ones.
 
-import { newIdempotencyKey, type StreamingHttpClient } from '@mfp/web-networking';
-import type { AssistantAction, AssistantGateway, AssistantStart, ConversationSummary } from '../../domain/assistant-gateway.ts';
+import { isHttpError, newIdempotencyKey, type StreamingHttpClient } from '@mfp/web-networking';
+import { NotInFamilyError, type AssistantAction, type AssistantGateway, type AssistantStart, type ConversationSummary } from '../../domain/assistant-gateway.ts';
 import type { AnswerEvent, Conversation, Message, MessagePart, Resolution } from '../../domain/conversation.ts';
 
 const PATH = '/agent/v1';
@@ -9,7 +9,8 @@ const PATH = '/agent/v1';
 const PAGE = 50;
 const DRAWN: ReadonlySet<string> = new Set<MessagePart['type']>(['text', 'tool_status', 'result_card', 'notice', 'confirmation']);
 
-const partOf = (part: MessagePart): MessagePart => (DRAWN.has(part.type) ? part : { type: 'unknown' });
+const isDrawn = (part: MessagePart): boolean => DRAWN.has(part.type) || (part.type === 'device_action' && part.action === 'open_screen');
+const partOf = (part: MessagePart): MessagePart => (isDrawn(part) ? part : { type: 'unknown' });
 const eventOf = (event: AnswerEvent): AnswerEvent => (event.type === 'part.added' ? { ...event, part: partOf(event.part) } : event);
 
 export function createHttpAssistantGateway(http: StreamingHttpClient): AssistantGateway {
@@ -36,8 +37,12 @@ export function createHttpAssistantGateway(http: StreamingHttpClient): Assistant
 
   return {
     async start(options) {
-      const { data } = await http.request<AssistantStart>({ method: 'GET', path: `${PATH}/queries/GetAssistantStart`, ...options });
-      return data;
+      try {
+        const { data } = await http.request<AssistantStart>({ method: 'GET', path: `${PATH}/queries/GetAssistantStart`, ...options });
+        return data;
+      } catch (error) {
+        throw isHttpError(error) && error.problem?.code === 'not-a-family-member' ? new NotInFamilyError() : error;
+      }
     },
 
     async conversation(conversationId, options) {

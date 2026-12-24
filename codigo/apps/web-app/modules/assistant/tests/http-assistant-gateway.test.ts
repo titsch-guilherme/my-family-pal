@@ -1,7 +1,8 @@
 // The gateway against the contracts of codigo/contratos/agent.
-import type { HttpRequest, StreamingHttpClient } from '@mfp/web-networking';
+import { HttpError, type HttpRequest, type StreamingHttpClient } from '@mfp/web-networking';
 import { describe, expect, it } from 'vitest';
 import { createHttpAssistantGateway } from '../src/adapters/outbound/http-assistant-gateway.ts';
+import { NotInFamilyError } from '../src/domain/assistant-gateway.ts';
 
 function http(answer: { readonly data?: unknown; readonly events?: readonly unknown[] }) {
   const requests: HttpRequest[] = [];
@@ -59,6 +60,15 @@ describe('HTTP gateway of the assistant', () => {
     } as unknown as StreamingHttpClient);
     expect((await gateway.conversations()).map((item) => Object.values(item))).toEqual([['c1', 'Um', 'x'], ['c2', 'Dois', 'y']]);
     expect(queries).toEqual([{ limit: 50 }, { limit: 50, cursor: 'n' }]);
+  });
+
+  it('says apart when the person has no family, and only then', async () => {
+    const refusing = (code: string) =>
+      createHttpAssistantGateway({
+        request: () => Promise.reject(new HttpError({ kind: 'http', correlationId: 'c', status: 403, problem: { type: 'about:blank', title: 'Forbidden', status: 403, code } })),
+      } as unknown as StreamingHttpClient);
+    await expect(refusing('not-a-family-member').start()).rejects.toBeInstanceOf(NotInFamilyError);
+    await expect(refusing('forbidden').start()).rejects.toBeInstanceOf(HttpError);
   });
 
   it('sends the touch on a card', async () => {

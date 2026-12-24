@@ -31,11 +31,11 @@ export class ScriptedGateway implements AssistantGateway {
   #queue: (AnswerEvent | 'end' | Error)[] = [];
   #wake = () => {};
 
-  startAnswer: AssistantStart;
-  constructor(startAnswer: AssistantStart = START) {
+  startAnswer: AssistantStart | Error;
+  constructor(startAnswer: AssistantStart | Error = START) {
     this.startAnswer = startAnswer;
   }
-  start = () => Promise.resolve(this.startAnswer);
+  start = () => (this.startAnswer instanceof Error ? Promise.reject(this.startAnswer) : Promise.resolve(this.startAnswer));
   conversation = () => {
     this.reads += 1;
     return Promise.resolve(this.stored);
@@ -94,6 +94,7 @@ export async function open(gateway = new ScriptedGateway(), conversation?: Conve
             <Routes>
               <Route path="/assistant" element={<AssistantPage />} />
               <Route path="/assistant/conversations" element={<ConversationsPage />} />
+              <Route path="/account/start" element={<p>Entrada do app</p>} />
               <Route path="/assistant/actions" element={<ActionsPage />} />
             </Routes>
           </AssistantDependenciesProvider>

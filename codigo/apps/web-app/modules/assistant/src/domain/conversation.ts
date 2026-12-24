@@ -43,11 +43,17 @@ export interface ConfirmationPart {
   readonly state: 'pending' | 'confirmed' | 'cancelled' | 'expired' | 'superseded';
   readonly expiresAt?: string;
 }
+/** Takes the person to the screen of something the assistant never does itself (RF-IA-LIMITES-004). */
+export interface OpenScreenPart {
+  readonly type: 'device_action';
+  readonly action: 'open_screen';
+  readonly link?: CardLink;
+}
 /** A part this version of the app does not draw yet: kept in its place, never shown. */
 export interface UnknownPart {
   readonly type: 'unknown';
 }
-export type MessagePart = TextPart | ToolStatusPart | ResultCardPart | NoticePart | ConfirmationPart | UnknownPart;
+export type MessagePart = TextPart | ToolStatusPart | ResultCardPart | NoticePart | ConfirmationPart | OpenScreenPart | UnknownPart;
 
 export type MessageState = 'complete' | 'streaming' | 'interrupted' | 'failed' | 'not_sent';
 
