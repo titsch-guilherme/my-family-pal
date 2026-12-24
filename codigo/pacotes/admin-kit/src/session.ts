@@ -35,6 +35,8 @@ export interface Session {
   readonly operator: Operator;
   readonly clientId: string;
   readonly channel: Channel;
+  /** When the passkey was used to sign in; nothing when it was the password with the code. */
+  readonly passkeyAt: Date | undefined;
   readonly expiresAt: Date;
   /** Until when the passkey of this sign-in is recent; already past when the operator came in without one. */
   readonly recentUntil: Date;
@@ -60,15 +62,17 @@ export const openSession =
     const operator = await operators.ofAccount(claims.subject);
     // 403, not 401: signing in again does not help, and the dashboard then says so.
     if (operator?.status !== 'active') throw new InactiveOperatorError(operator, channel);
-    const signInCounts = claims.withPasskey && channel !== 'mcp';
-    const recentUntil = new Date(claims.authTime.getTime() + (signInCounts ? RECENT_SIGN_IN_MS : 0));
-    return { operator, clientId: claims.clientId, channel, expiresAt, recentUntil };
+    const passkeyAt = claims.withPasskey ? claims.authTime : undefined;
+    const recentUntil = new Date(claims.authTime.getTime() + (passkeyAt && channel !== 'mcp' ? RECENT_SIGN_IN_MS : 0));
+    return { operator, clientId: claims.clientId, channel, passkeyAt, expiresAt, recentUntil };
   };
 
 export const assertRole = (session: Session, allowed: ReadonlyArray<OperatorRole>): void => {
   if (!session.operator.roles.some((role) => allowed.includes(role))) throw new ForbiddenError('Seu papel não permite esta operação.', 'role_not_allowed');
 };
 
+export const reauthRequired = (): DomainError => new DomainError('reauth_required', 'Entre de novo com a passkey para continuar.', 401);
+
 export const assertRecentSignIn = (session: Session, now: Date): void => {
-  if (session.recentUntil <= now) throw new DomainError('reauth_required', 'Entre de novo com a passkey para continuar.', 401);
+  if (session.recentUntil <= now) throw reauthRequired();
 };

@@ -1,8 +1,8 @@
 {
   "modulo": "09-onboarding",
   "titulo": "09-onboarding",
-  "gerado_em": "2026-12-24T13:09:51",
-  "sha": "055b9544",
+  "gerado_em": "2026-12-24T16:51:53",
+  "sha": "47db79fbc",
   "rfs": [
     {
       "id": "RF-ONB-MODULOS-001",
@@ -67,6 +67,14 @@
           "onde": "Local (Vitest, Chromium)",
           "resultado": "passou",
           "evidencia": "PR titsch-guilherme/my-family-pal#500; relatório do `gate` do PR"
+        },
+        {
+          "id": "E4",
+          "data": "2026-12-24",
+          "sha": "15b528f42",
+          "onde": "dev",
+          "resultado": "passou",
+          "evidencia": "PR titsch-guilherme/my-family-pal#569; jornada web 09/01 no app publicado (`a8d977a3c`)"
         }
       ],
       "a_revalidar": null,
@@ -78,121 +86,131 @@
       "testes": {
         "web-app": [
           {
+            "nome": "[RF-ONB-MODULOS-001][RF-ONB-MODULOS-002][RF-ONB-MODULOS-003][RF-ONB-MODULOS-005][RF-ONB-NOVIDADE-001][RF-ONB-REGISTRO-001][RF-ONB-REGISTRO-002] 01 apresentação dos módulos",
+            "classe": "09-onboarding/01-apresentacao-dos-modulos.spec.mjs",
+            "status": "passou",
+            "tempo": "57.696",
+            "criterios": [],
+            "suite": "e2e",
+            "sha": "47db79fbc",
+            "sha_publicado": "a8d977a3c5c78ea35c1190089afe6cffabf51e2c"
+          },
+          {
             "nome": "RF-ONB-MODULOS-001 e -002 > [RF-ONB-MODULOS-001] C05 abre completa sem nenhuma chamada de rede",
             "classe": "tests/apresentacao.test.tsx",
             "status": "passou",
-            "tempo": "0.127169461",
+            "tempo": "0.146333503",
             "criterios": [
               "C05"
             ],
             "suite": "onboarding",
-            "sha": "055b9544",
+            "sha": "47db79fbc",
             "sha_publicado": ""
           },
           {
             "nome": "RF-ONB-MODULOS-001 e -002 > [RF-ONB-MODULOS-002] C01 avançar pelo botão e deslizando, com a posição",
             "classe": "tests/apresentacao.test.tsx",
             "status": "passou",
-            "tempo": "0.021677749",
+            "tempo": "0.03126844",
             "criterios": [
               "C01"
             ],
             "suite": "onboarding",
-            "sha": "055b9544",
+            "sha": "47db79fbc",
             "sha_publicado": ""
           },
           {
             "nome": "RF-ONB-MODULOS-001 e -002 > [RF-ONB-MODULOS-002] C02 voltar pelo botão, deslizando e pelo navegador",
             "classe": "tests/apresentacao.test.tsx",
             "status": "passou",
-            "tempo": "0.038199633",
+            "tempo": "0.03195701",
             "criterios": [
               "C02"
             ],
             "suite": "onboarding",
-            "sha": "055b9544",
+            "sha": "47db79fbc",
             "sha_publicado": ""
           },
           {
             "nome": "RF-ONB-MODULOS-001 e -002 > na primeira página não há botão de voltar",
             "classe": "tests/apresentacao.test.tsx",
             "status": "passou",
-            "tempo": "0.006686238",
+            "tempo": "0.006477515",
             "criterios": [],
             "suite": "onboarding",
-            "sha": "055b9544",
+            "sha": "47db79fbc",
             "sha_publicado": ""
           },
           {
             "nome": "RF-ONB-MODULOS-001 e -002 > [RF-ONB-MODULOS-002] C04 terminar fecha, mostra o Início e tira as páginas do histórico",
             "classe": "tests/apresentacao.test.tsx",
             "status": "passou",
-            "tempo": "0.02407764",
+            "tempo": "0.048054717",
             "criterios": [
               "C04"
             ],
             "suite": "onboarding",
-            "sha": "055b9544",
+            "sha": "47db79fbc",
             "sha_publicado": ""
           },
           {
             "nome": "RF-ONB-MODULOS-001 e -002 > [RF-ONB-MODULOS-002] C05 nada avança sozinho",
             "classe": "tests/apresentacao.test.tsx",
             "status": "passou",
-            "tempo": "0.010876427",
+            "tempo": "0.011967025",
             "criterios": [
               "C05"
             ],
             "suite": "onboarding",
-            "sha": "055b9544",
+            "sha": "47db79fbc",
             "sha_publicado": ""
           },
           {
             "nome": "quando a apresentação aparece > [RF-ONB-MODULOS-001] C02 quem entra por convite: nada entre o convite e a família, e a apresentação no primeiro Início",
             "classe": "tests/apresentacao-dos-modulos.test.tsx",
             "status": "passou",
-            "tempo": "0.01995024",
+            "tempo": "0.014219201",
             "criterios": [
               "C02"
             ],
             "suite": "shell",
-            "sha": "055b9544",
+            "sha": "47db79fbc",
             "sha_publicado": ""
           },
           {
             "nome": "quando a apresentação aparece > [RF-ONB-MODULOS-001] C03 antes de entrar na conta não abre",
             "classe": "tests/apresentacao-dos-modulos.test.tsx",
             "status": "passou",
-            "tempo": "0.005744312",
+            "tempo": "0.003557794",
             "criterios": [
               "C03"
             ],
             "suite": "shell",
-            "sha": "055b9544",
+            "sha": "47db79fbc",
             "sha_publicado": ""
           },
           {
             "nome": "what is still to be seen, same table on the three platforms (ADR-0091 item 5) > [RF-ONB-MODULOS-001] C01 Primeira abertura: boas-vindas e uma página por módulo, na ordem do artefato",
             "classe": "tests/tour.test.ts",
             "status": "passou",
-            "tempo": "0.002912123",
+            "tempo": "0.003218756",
             "criterios": [
               "C01"
             ],
             "suite": "web-onboarding",
-            "sha": "055b9544",
+            "sha": "47db79fbc",
             "sha_publicado": ""
           },
           {
             "nome": "what is still to be seen, same table on the three platforms (ADR-0091 item 5) > [RF-ONB-MODULOS-001] C04 Só módulos disponíveis: sem Tarefas e calendário",
             "classe": "tests/tour.test.ts",
             "status": "passou",
-            "tempo": "0.000390697",
+            "tempo": "0.000990825",
             "criterios": [
               "C04"
             ],
             "suite": "web-onboarding",
-            "sha": "055b9544",
+            "sha": "47db79fbc",
             "sha_publicado": ""
           }
         ]
@@ -247,6 +265,15 @@
               "onde": "Local (Chromium)",
               "execucao": "E3",
               "resultado": "passou"
+            },
+            {
+              "criterio": "C01 Primeira abertura depois de criar a família",
+              "componente": "web",
+              "nivel": "E2E caixa preta (Playwright, contra dev)",
+              "teste": "`codigo/e2e-web/journeys/09-onboarding/01-apresentacao-dos-modulos.spec.mjs`",
+              "onde": "dev",
+              "execucao": "E4",
+              "resultado": "passou"
             }
           ],
           "sem_linha": [
@@ -277,6 +304,15 @@
               "onde": "Local (Vitest)",
               "execucao": "E3",
               "resultado": "passou"
+            },
+            {
+              "criterio": "C02 Quem entra por convite",
+              "componente": "web",
+              "nivel": "E2E caixa preta (Playwright, contra dev)",
+              "teste": "`codigo/e2e-web/journeys/09-onboarding/01-apresentacao-dos-modulos.spec.mjs`",
+              "onde": "dev",
+              "execucao": "E4",
+              "resultado": "passou"
             }
           ],
           "sem_linha": [
@@ -306,6 +342,15 @@
               "teste": "`codigo/apps/web-app/shell/tests/apresentacao-dos-modulos.test.tsx`",
               "onde": "Local (Vitest)",
               "execucao": "E3",
+              "resultado": "passou"
+            },
+            {
+              "criterio": "C03 Antes de entrar na conta",
+              "componente": "web",
+              "nivel": "E2E caixa preta (Playwright, contra dev)",
+              "teste": "`codigo/e2e-web/journeys/09-onboarding/01-apresentacao-dos-modulos.spec.mjs`",
+              "onde": "dev",
+              "execucao": "E4",
               "resultado": "passou"
             }
           ],
@@ -387,7 +432,7 @@
           "chave": "criterios",
           "rotulo": "Critérios de aceite com teste passando (todas as plataformas)",
           "status": "aviso",
-          "detalhe": "6/16 linhas critério × componente; sem linha no registro: C01 × Android, C01 × iOS, C02 × Android, C02 × iOS, C03 × Android, C03 × iOS… (`auditoria_dev.py ligar`)"
+          "detalhe": "9/19 linhas critério × componente; sem linha no registro: C01 × Android, C01 × iOS, C02 × Android, C02 × iOS, C03 × Android, C03 × iOS… (`auditoria_dev.py ligar`)"
         },
         {
           "chave": "status_teste",
@@ -405,7 +450,7 @@
           "chave": "execucao",
           "rotulo": "Testes que citam o RF executados e passando, em cada componente",
           "status": "aviso",
-          "detalhe": "10 teste(s) passaram; sem resultado de: Android, iOS"
+          "detalhe": "11 teste(s) passaram; sem resultado de: Android, iOS"
         },
         {
           "chave": "visual",
@@ -423,7 +468,7 @@
           "chave": "casos",
           "rotulo": "Cada caso de teste com teste na camada declarada (unitário, mockado, screenshot, E2E)",
           "status": "aviso",
-          "detalhe": "6/27 caso × componente com teste na camada; faltam: C01 Unitário × and, C01 Unitário × ios, C01 Screenshot × and, C01 Screenshot × ios, C01 E2E × and, C01 E2E × ios, C01 E2E × web, C02 Mockado × and…"
+          "detalhe": "9/27 caso × componente com teste na camada; faltam: C01 Unitário × and, C01 Unitário × ios, C01 Screenshot × and, C01 Screenshot × ios, C01 E2E × and, C01 E2E × ios, C02 Mockado × and, C02 Mockado × ios…"
         }
       ],
       "sem_linha": [
@@ -529,14 +574,6 @@
           "motivo": "sem jornada"
         },
         {
-          "caso": "C01",
-          "camada": "e2e",
-          "abrev": "web",
-          "componente": "web-app",
-          "titulo": "Primeira abertura depois de criar a família",
-          "motivo": "sem jornada"
-        },
-        {
           "caso": "C02",
           "camada": "mockado",
           "abrev": "and",
@@ -569,14 +606,6 @@
           "motivo": "sem jornada"
         },
         {
-          "caso": "C02",
-          "camada": "e2e",
-          "abrev": "web",
-          "componente": "web-app",
-          "titulo": "Quem entra por convite",
-          "motivo": "sem jornada"
-        },
-        {
           "caso": "C03",
           "camada": "mockado",
           "abrev": "and",
@@ -605,14 +634,6 @@
           "camada": "e2e",
           "abrev": "ios",
           "componente": "app-ios",
-          "titulo": "Antes de entrar na conta",
-          "motivo": "sem jornada"
-        },
-        {
-          "caso": "C03",
-          "camada": "e2e",
-          "abrev": "web",
-          "componente": "web-app",
           "titulo": "Antes de entrar na conta",
           "motivo": "sem jornada"
         },
@@ -693,7 +714,7 @@
               ],
               [
                 "web",
-                false
+                true
               ]
             ]
           }
@@ -727,7 +748,7 @@
               ],
               [
                 "web",
-                false
+                true
               ]
             ]
           }
@@ -761,7 +782,7 @@
               ],
               [
                 "web",
-                false
+                true
               ]
             ]
           }
@@ -872,6 +893,14 @@
           "onde": "Local (Vitest, Chromium)",
           "resultado": "passou",
           "evidencia": "PR titsch-guilherme/my-family-pal#500; relatório do `gate` do PR"
+        },
+        {
+          "id": "E4",
+          "data": "2026-12-24",
+          "sha": "15b528f42",
+          "onde": "dev",
+          "resultado": "passou",
+          "evidencia": "PR titsch-guilherme/my-family-pal#569; jornada web 09/01 no app publicado (`a8d977a3c`)"
         }
       ],
       "a_revalidar": null,
@@ -883,51 +912,61 @@
       "testes": {
         "web-app": [
           {
+            "nome": "[RF-ONB-MODULOS-001][RF-ONB-MODULOS-002][RF-ONB-MODULOS-003][RF-ONB-MODULOS-005][RF-ONB-NOVIDADE-001][RF-ONB-REGISTRO-001][RF-ONB-REGISTRO-002] 01 apresentação dos módulos",
+            "classe": "09-onboarding/01-apresentacao-dos-modulos.spec.mjs",
+            "status": "passou",
+            "tempo": "57.696",
+            "criterios": [],
+            "suite": "e2e",
+            "sha": "47db79fbc",
+            "sha_publicado": "a8d977a3c5c78ea35c1190089afe6cffabf51e2c"
+          },
+          {
             "nome": "RF-ONB-MODULOS-001 e -002 > [RF-ONB-MODULOS-002] C01 avançar pelo botão e deslizando, com a posição",
             "classe": "tests/apresentacao.test.tsx",
             "status": "passou",
-            "tempo": "0.021677749",
+            "tempo": "0.03126844",
             "criterios": [
               "C01"
             ],
             "suite": "onboarding",
-            "sha": "055b9544",
+            "sha": "47db79fbc",
             "sha_publicado": ""
           },
           {
             "nome": "RF-ONB-MODULOS-001 e -002 > [RF-ONB-MODULOS-002] C02 voltar pelo botão, deslizando e pelo navegador",
             "classe": "tests/apresentacao.test.tsx",
             "status": "passou",
-            "tempo": "0.038199633",
+            "tempo": "0.03195701",
             "criterios": [
               "C02"
             ],
             "suite": "onboarding",
-            "sha": "055b9544",
+            "sha": "47db79fbc",
             "sha_publicado": ""
           },
           {
             "nome": "RF-ONB-MODULOS-001 e -002 > [RF-ONB-MODULOS-002] C04 terminar fecha, mostra o Início e tira as páginas do histórico",
             "classe": "tests/apresentacao.test.tsx",
             "status": "passou",
-            "tempo": "0.02407764",
+            "tempo": "0.048054717",
             "criterios": [
               "C04"
             ],
             "suite": "onboarding",
-            "sha": "055b9544",
+            "sha": "47db79fbc",
             "sha_publicado": ""
           },
           {
             "nome": "RF-ONB-MODULOS-001 e -002 > [RF-ONB-MODULOS-002] C05 nada avança sozinho",
             "classe": "tests/apresentacao.test.tsx",
             "status": "passou",
-            "tempo": "0.010876427",
+            "tempo": "0.011967025",
             "criterios": [
               "C05"
             ],
             "suite": "onboarding",
-            "sha": "055b9544",
+            "sha": "47db79fbc",
             "sha_publicado": ""
           }
         ]
@@ -955,18 +994,18 @@
         "web-apresentacao-familia-large.png"
       ],
       "design": [
-        "web-apresentacao-familia-large-escuro.png",
         "web-apresentacao-familia-large.png",
-        "web-apresentacao-familia-compact-escuro.png",
+        "web-apresentacao-familia-large-escuro.png",
+        "web-apresentacao-assistente-compact.png",
         "web-apresentacao-assistente-expanded.png",
+        "web-apresentacao-assistente-medium-escuro.png",
+        "web-apresentacao-familia-compact-escuro.png",
+        "web-apresentacao-familia-compact.png",
+        "web-apresentacao-assistente-medium.png",
+        "web-apresentacao-assistente-compact-escuro.png",
         "web-apresentacao-assistente-large-escuro.png",
         "web-apresentacao-assistente-large.png",
         "web-apresentacao-assistente-expanded-escuro.png",
-        "web-apresentacao-familia-compact.png",
-        "web-apresentacao-assistente-medium.png",
-        "web-apresentacao-assistente-medium-escuro.png",
-        "web-apresentacao-assistente-compact-escuro.png",
-        "web-apresentacao-assistente-compact.png",
         "web-apresentacao-boas-vindas-compact-escuro.png",
         "web-apresentacao-boas-vindas-compact.png",
         "web-apresentacao-boas-vindas-expanded-escuro.png",
@@ -998,6 +1037,15 @@
               "onde": "Local (Chromium)",
               "execucao": "E3",
               "resultado": "passou"
+            },
+            {
+              "criterio": "C01 Avançar",
+              "componente": "web",
+              "nivel": "E2E caixa preta (Playwright, contra dev)",
+              "teste": "`codigo/e2e-web/journeys/09-onboarding/01-apresentacao-dos-modulos.spec.mjs`",
+              "onde": "dev",
+              "execucao": "E4",
+              "resultado": "passou"
             }
           ],
           "sem_linha": [
@@ -1023,6 +1071,15 @@
               "teste": "`codigo/apps/web-app/modules/onboarding/tests/apresentacao.test.tsx`",
               "onde": "Local (Vitest)",
               "execucao": "E3",
+              "resultado": "passou"
+            },
+            {
+              "criterio": "C02 Voltar",
+              "componente": "web",
+              "nivel": "E2E caixa preta (Playwright, contra dev)",
+              "teste": "`codigo/e2e-web/journeys/09-onboarding/01-apresentacao-dos-modulos.spec.mjs`",
+              "onde": "dev",
+              "execucao": "E4",
               "resultado": "passou"
             }
           ],
@@ -1089,6 +1146,15 @@
               "onde": "Local (Chromium)",
               "execucao": "E3",
               "resultado": "passou"
+            },
+            {
+              "criterio": "C04 Terminar",
+              "componente": "web",
+              "nivel": "E2E caixa preta (Playwright, contra dev)",
+              "teste": "`codigo/e2e-web/journeys/09-onboarding/01-apresentacao-dos-modulos.spec.mjs`",
+              "onde": "dev",
+              "execucao": "E4",
+              "resultado": "passou"
             }
           ],
           "sem_linha": [
@@ -1152,7 +1218,7 @@
           "chave": "criterios",
           "rotulo": "Critérios de aceite com teste passando (todas as plataformas)",
           "status": "aviso",
-          "detalhe": "7/17 linhas critério × componente; sem linha no registro: C01 × Android, C01 × iOS, C02 × Android, C02 × iOS, C03 × Android, C03 × iOS… (`auditoria_dev.py ligar`)"
+          "detalhe": "10/20 linhas critério × componente; sem linha no registro: C01 × Android, C01 × iOS, C02 × Android, C02 × iOS, C03 × Android, C03 × iOS… (`auditoria_dev.py ligar`)"
         },
         {
           "chave": "status_teste",
@@ -1170,7 +1236,7 @@
           "chave": "execucao",
           "rotulo": "Testes que citam o RF executados e passando, em cada componente",
           "status": "aviso",
-          "detalhe": "4 teste(s) passaram; sem resultado de: Android, iOS"
+          "detalhe": "5 teste(s) passaram; sem resultado de: Android, iOS"
         },
         {
           "chave": "visual",
@@ -1188,7 +1254,7 @@
           "chave": "casos",
           "rotulo": "Cada caso de teste com teste na camada declarada (unitário, mockado, screenshot, E2E)",
           "status": "aviso",
-          "detalhe": "7/31 caso × componente com teste na camada; faltam: C01 Mockado × and, C01 Mockado × ios, C01 Screenshot × and, C01 Screenshot × ios, C01 E2E × and, C01 E2E × ios, C01 E2E × web, C02 Mockado × and…"
+          "detalhe": "10/31 caso × componente com teste na camada; faltam: C01 Mockado × and, C01 Mockado × ios, C01 Screenshot × and, C01 Screenshot × ios, C01 E2E × and, C01 E2E × ios, C02 Mockado × and, C02 Mockado × ios…"
         }
       ],
       "sem_linha": [
@@ -1294,14 +1360,6 @@
           "motivo": "sem jornada"
         },
         {
-          "caso": "C01",
-          "camada": "e2e",
-          "abrev": "web",
-          "componente": "web-app",
-          "titulo": "Avançar",
-          "motivo": "sem jornada"
-        },
-        {
           "caso": "C02",
           "camada": "mockado",
           "abrev": "and",
@@ -1330,14 +1388,6 @@
           "camada": "e2e",
           "abrev": "ios",
           "componente": "app-ios",
-          "titulo": "Voltar",
-          "motivo": "sem jornada"
-        },
-        {
-          "caso": "C02",
-          "camada": "e2e",
-          "abrev": "web",
-          "componente": "web-app",
           "titulo": "Voltar",
           "motivo": "sem jornada"
         },
@@ -1410,14 +1460,6 @@
           "camada": "e2e",
           "abrev": "ios",
           "componente": "app-ios",
-          "titulo": "Terminar",
-          "motivo": "sem jornada"
-        },
-        {
-          "caso": "C04",
-          "camada": "e2e",
-          "abrev": "web",
-          "componente": "web-app",
           "titulo": "Terminar",
           "motivo": "sem jornada"
         },
@@ -1482,7 +1524,7 @@
               ],
               [
                 "web",
-                false
+                true
               ]
             ]
           }
@@ -1516,7 +1558,7 @@
               ],
               [
                 "web",
-                false
+                true
               ]
             ]
           }
@@ -1590,7 +1632,7 @@
               ],
               [
                 "web",
-                false
+                true
               ]
             ]
           }
@@ -1681,6 +1723,14 @@
           "onde": "Local (Vitest, Chromium)",
           "resultado": "passou",
           "evidencia": "PR titsch-guilherme/my-family-pal#500; relatório do `gate` do PR"
+        },
+        {
+          "id": "E4",
+          "data": "2026-12-24",
+          "sha": "15b528f42",
+          "onde": "dev",
+          "resultado": "passou",
+          "evidencia": "PR titsch-guilherme/my-family-pal#569; jornada web 09/01 no app publicado (`a8d977a3c`)"
         }
       ],
       "a_revalidar": null,
@@ -1692,27 +1742,37 @@
       "testes": {
         "web-app": [
           {
+            "nome": "[RF-ONB-MODULOS-001][RF-ONB-MODULOS-002][RF-ONB-MODULOS-003][RF-ONB-MODULOS-005][RF-ONB-NOVIDADE-001][RF-ONB-REGISTRO-001][RF-ONB-REGISTRO-002] 01 apresentação dos módulos",
+            "classe": "09-onboarding/01-apresentacao-dos-modulos.spec.mjs",
+            "status": "passou",
+            "tempo": "57.696",
+            "criterios": [],
+            "suite": "e2e",
+            "sha": "47db79fbc",
+            "sha_publicado": "a8d977a3c5c78ea35c1190089afe6cffabf51e2c"
+          },
+          {
             "nome": "RF-ONB-MODULOS-003 > [RF-ONB-MODULOS-003] C01 pular na primeira página fecha sem confirmação e grava todos",
             "classe": "tests/apresentacao.test.tsx",
             "status": "passou",
-            "tempo": "0.009328163",
+            "tempo": "0.008694365",
             "criterios": [
               "C01"
             ],
             "suite": "onboarding",
-            "sha": "055b9544",
+            "sha": "47db79fbc",
             "sha_publicado": ""
           },
           {
             "nome": "what is recorded > [RF-ONB-MODULOS-003] C02 pular na segunda página marca todos, e a apresentação não volta",
             "classe": "tests/tour.test.ts",
             "status": "passou",
-            "tempo": "0.000144763",
+            "tempo": "0.000221739",
             "criterios": [
               "C02"
             ],
             "suite": "web-onboarding",
-            "sha": "055b9544",
+            "sha": "47db79fbc",
             "sha_publicado": ""
           }
         ]
@@ -1736,14 +1796,14 @@
         "web-apresentacao-boas-vindas-medium.png"
       ],
       "design": [
+        "web-apresentacao-assistente-compact.png",
         "web-apresentacao-assistente-expanded.png",
+        "web-apresentacao-assistente-medium-escuro.png",
+        "web-apresentacao-assistente-medium.png",
+        "web-apresentacao-assistente-compact-escuro.png",
         "web-apresentacao-assistente-large-escuro.png",
         "web-apresentacao-assistente-large.png",
         "web-apresentacao-assistente-expanded-escuro.png",
-        "web-apresentacao-assistente-medium.png",
-        "web-apresentacao-assistente-medium-escuro.png",
-        "web-apresentacao-assistente-compact-escuro.png",
-        "web-apresentacao-assistente-compact.png",
         "web-apresentacao-boas-vindas-compact-escuro.png",
         "web-apresentacao-boas-vindas-compact.png",
         "web-apresentacao-boas-vindas-expanded-escuro.png",
@@ -1775,6 +1835,15 @@
               "onde": "Local (Chromium)",
               "execucao": "E3",
               "resultado": "passou"
+            },
+            {
+              "criterio": "C01 Pular na primeira página",
+              "componente": "web",
+              "nivel": "E2E caixa preta (Playwright, contra dev)",
+              "teste": "`codigo/e2e-web/journeys/09-onboarding/01-apresentacao-dos-modulos.spec.mjs`",
+              "onde": "dev",
+              "execucao": "E4",
+              "resultado": "passou"
             }
           ],
           "sem_linha": [
@@ -1804,6 +1873,15 @@
               "teste": "`codigo/pacotes/web-onboarding/tests/tour.test.ts`",
               "onde": "Local (Vitest)",
               "execucao": "E3",
+              "resultado": "passou"
+            },
+            {
+              "criterio": "C02 Pular não traz de volta",
+              "componente": "web",
+              "nivel": "E2E caixa preta (Playwright, contra dev)",
+              "teste": "`codigo/e2e-web/journeys/09-onboarding/01-apresentacao-dos-modulos.spec.mjs`",
+              "onde": "dev",
+              "execucao": "E4",
               "resultado": "passou"
             }
           ],
@@ -1868,7 +1946,7 @@
           "chave": "criterios",
           "rotulo": "Critérios de aceite com teste passando (todas as plataformas)",
           "status": "aviso",
-          "detalhe": "4/10 linhas critério × componente; sem linha no registro: C01 × Android, C01 × iOS, C02 × Android, C02 × iOS, C03 × Android, C03 × iOS (`auditoria_dev.py ligar`)"
+          "detalhe": "6/12 linhas critério × componente; sem linha no registro: C01 × Android, C01 × iOS, C02 × Android, C02 × iOS, C03 × Android, C03 × iOS (`auditoria_dev.py ligar`)"
         },
         {
           "chave": "status_teste",
@@ -1886,7 +1964,7 @@
           "chave": "execucao",
           "rotulo": "Testes que citam o RF executados e passando, em cada componente",
           "status": "aviso",
-          "detalhe": "2 teste(s) passaram; sem resultado de: Android, iOS"
+          "detalhe": "3 teste(s) passaram; sem resultado de: Android, iOS"
         },
         {
           "chave": "visual",
@@ -1904,7 +1982,7 @@
           "chave": "casos",
           "rotulo": "Cada caso de teste com teste na camada declarada (unitário, mockado, screenshot, E2E)",
           "status": "aviso",
-          "detalhe": "4/18 caso × componente com teste na camada; faltam: C01 Mockado × and, C01 Mockado × ios, C01 Screenshot × and, C01 Screenshot × ios, C01 E2E × and, C01 E2E × ios, C01 E2E × web, C02 Unitário × and…"
+          "detalhe": "6/18 caso × componente com teste na camada; faltam: C01 Mockado × and, C01 Mockado × ios, C01 Screenshot × and, C01 Screenshot × ios, C01 E2E × and, C01 E2E × ios, C02 Unitário × and, C02 Unitário × ios…"
         }
       ],
       "sem_linha": [
@@ -1990,14 +2068,6 @@
           "motivo": "sem jornada"
         },
         {
-          "caso": "C01",
-          "camada": "e2e",
-          "abrev": "web",
-          "componente": "web-app",
-          "titulo": "Pular na primeira página",
-          "motivo": "sem jornada"
-        },
-        {
           "caso": "C02",
           "camada": "unitário",
           "abrev": "and",
@@ -2026,14 +2096,6 @@
           "camada": "e2e",
           "abrev": "ios",
           "componente": "app-ios",
-          "titulo": "Pular não traz de volta",
-          "motivo": "sem jornada"
-        },
-        {
-          "caso": "C02",
-          "camada": "e2e",
-          "abrev": "web",
-          "componente": "web-app",
           "titulo": "Pular não traz de volta",
           "motivo": "sem jornada"
         },
@@ -2098,7 +2160,7 @@
               ],
               [
                 "web",
-                false
+                true
               ]
             ]
           }
@@ -2132,7 +2194,7 @@
               ],
               [
                 "web",
-                false
+                true
               ]
             ]
           }
@@ -2237,36 +2299,36 @@
             "nome": "RF-ONB-MODULOS-004 > [RF-ONB-MODULOS-004] C01 as mesmas formas vão de uma cena à outra",
             "classe": "tests/apresentacao.test.tsx",
             "status": "passou",
-            "tempo": "0.266046246",
+            "tempo": "0.268385282",
             "criterios": [
               "C01"
             ],
             "suite": "onboarding",
-            "sha": "055b9544",
+            "sha": "47db79fbc",
             "sha_publicado": ""
           },
           {
             "nome": "RF-ONB-MODULOS-004 > [RF-ONB-MODULOS-004] C02 com movimento reduzido a cena já nasce pronta, com o mesmo texto e as mesmas ações",
             "classe": "tests/apresentacao.test.tsx",
             "status": "passou",
-            "tempo": "0.006060055",
+            "tempo": "0.005766507",
             "criterios": [
               "C02"
             ],
             "suite": "onboarding",
-            "sha": "055b9544",
+            "sha": "47db79fbc",
             "sha_publicado": ""
           },
           {
             "nome": "RF-ONB-MODULOS-004 > [RF-ONB-MODULOS-004] C03 trocar de página não espera a animação",
             "classe": "tests/apresentacao.test.tsx",
             "status": "passou",
-            "tempo": "0.014078181",
+            "tempo": "0.015931943",
             "criterios": [
               "C03"
             ],
             "suite": "onboarding",
-            "sha": "055b9544",
+            "sha": "47db79fbc",
             "sha_publicado": ""
           }
         ]
@@ -2292,22 +2354,22 @@
         "web-apresentacao-tarefas-large.png"
       ],
       "design": [
+        "web-apresentacao-familia-large.png",
         "web-apresentacao-saude-large.png",
+        "web-apresentacao-saude-large-escuro.png",
         "web-apresentacao-alimentacao-large-escuro.png",
         "web-apresentacao-alimentacao-large.png",
-        "web-apresentacao-saude-large-escuro.png",
         "web-apresentacao-tarefas-large-escuro.png",
         "web-apresentacao-familia-large-escuro.png",
         "web-apresentacao-tarefas-large.png",
-        "web-apresentacao-familia-large.png",
-        "web-apresentacao-saude-compact.png",
         "web-apresentacao-saude-compact-escuro.png",
         "web-apresentacao-alimentacao-compact.png",
-        "web-apresentacao-alimentacao-compact-escuro.png",
+        "web-apresentacao-saude-compact.png",
         "web-apresentacao-tarefas-compact-escuro.png",
+        "web-apresentacao-alimentacao-compact-escuro.png",
         "web-apresentacao-familia-compact-escuro.png",
-        "web-apresentacao-tarefas-compact.png",
         "web-apresentacao-familia-compact.png",
+        "web-apresentacao-tarefas-compact.png",
         "web-apresentacao-movimento-reduzido-compact-escuro.png",
         "web-apresentacao-movimento-reduzido-compact.png"
       ],
@@ -2830,6 +2892,14 @@
           "onde": "Local (Vitest, Chromium)",
           "resultado": "passou",
           "evidencia": "PR titsch-guilherme/my-family-pal#500; relatório do `gate` do PR"
+        },
+        {
+          "id": "E4",
+          "data": "2026-12-24",
+          "sha": "15b528f42",
+          "onde": "dev",
+          "resultado": "passou",
+          "evidencia": "PR titsch-guilherme/my-family-pal#569; jornada web 09/01 no app publicado (`a8d977a3c`)"
         }
       ],
       "a_revalidar": null,
@@ -2841,39 +2911,49 @@
       "testes": {
         "web-app": [
           {
+            "nome": "[RF-ONB-MODULOS-001][RF-ONB-MODULOS-002][RF-ONB-MODULOS-003][RF-ONB-MODULOS-005][RF-ONB-NOVIDADE-001][RF-ONB-REGISTRO-001][RF-ONB-REGISTRO-002] 01 apresentação dos módulos",
+            "classe": "09-onboarding/01-apresentacao-dos-modulos.spec.mjs",
+            "status": "passou",
+            "tempo": "57.696",
+            "criterios": [],
+            "suite": "e2e",
+            "sha": "47db79fbc",
+            "sha_publicado": "a8d977a3c5c78ea35c1190089afe6cffabf51e2c"
+          },
+          {
             "nome": "RF-ONB-MODULOS-005 > [RF-ONB-MODULOS-005] C01 o foco vai para o título, a cena é ignorada e a posição é lida",
             "classe": "tests/apresentacao.test.tsx",
             "status": "passou",
-            "tempo": "0.013813299",
+            "tempo": "0.017287697",
             "criterios": [
               "C01"
             ],
             "suite": "onboarding",
-            "sha": "055b9544",
+            "sha": "47db79fbc",
             "sha_publicado": ""
           },
           {
             "nome": "RF-ONB-MODULOS-005 > [RF-ONB-MODULOS-005] C04 pelo teclado o foco não sai da apresentação, e Esc não a fecha",
             "classe": "tests/apresentacao.test.tsx",
             "status": "passou",
-            "tempo": "0.011166322",
+            "tempo": "0.013274512",
             "criterios": [
               "C04"
             ],
             "suite": "onboarding",
-            "sha": "055b9544",
+            "sha": "47db79fbc",
             "sha_publicado": ""
           },
           {
             "nome": "RF-ONB-MODULOS-005 > [RF-ONB-MODULOS-005] C04 com um botão só, voltar do título também fica dentro",
             "classe": "tests/apresentacao.test.tsx",
             "status": "passou",
-            "tempo": "0.006893898",
+            "tempo": "0.008332387",
             "criterios": [
               "C04"
             ],
             "suite": "onboarding",
-            "sha": "055b9544",
+            "sha": "47db79fbc",
             "sha_publicado": ""
           }
         ]
@@ -2983,6 +3063,15 @@
               "onde": "Local (Vitest)",
               "execucao": "E3",
               "resultado": "passou"
+            },
+            {
+              "criterio": "C04 Teclado no navegador",
+              "componente": "web",
+              "nivel": "E2E caixa preta (Playwright, contra dev)",
+              "teste": "`codigo/e2e-web/journeys/09-onboarding/01-apresentacao-dos-modulos.spec.mjs`",
+              "onde": "dev",
+              "execucao": "E4",
+              "resultado": "passou"
             }
           ],
           "sem_linha": [
@@ -3016,7 +3105,7 @@
           "chave": "criterios",
           "rotulo": "Critérios de aceite com teste passando (todas as plataformas)",
           "status": "aviso",
-          "detalhe": "4/12 linhas critério × componente; sem linha no registro: C01 × Android, C01 × iOS, C02 × Android, C02 × iOS, C03 × Android, C03 × iOS… (`auditoria_dev.py ligar`)"
+          "detalhe": "5/13 linhas critério × componente; sem linha no registro: C01 × Android, C01 × iOS, C02 × Android, C02 × iOS, C03 × Android, C03 × iOS… (`auditoria_dev.py ligar`)"
         },
         {
           "chave": "status_teste",
@@ -3034,7 +3123,7 @@
           "chave": "execucao",
           "rotulo": "Testes que citam o RF executados e passando, em cada componente",
           "status": "aviso",
-          "detalhe": "3 teste(s) passaram; sem resultado de: Android, iOS"
+          "detalhe": "4 teste(s) passaram; sem resultado de: Android, iOS"
         },
         {
           "chave": "visual",
@@ -3052,7 +3141,7 @@
           "chave": "casos",
           "rotulo": "Cada caso de teste com teste na camada declarada (unitário, mockado, screenshot, E2E)",
           "status": "aviso",
-          "detalhe": "3/10 caso × componente com teste na camada; faltam: C01 Mockado × and, C01 Mockado × ios, C02 Screenshot × and, C02 Screenshot × ios, C03 Screenshot × and, C03 Screenshot × ios, C04 E2E × web"
+          "detalhe": "4/10 caso × componente com teste na camada; faltam: C01 Mockado × and, C01 Mockado × ios, C02 Screenshot × and, C02 Screenshot × ios, C03 Screenshot × and, C03 Screenshot × ios"
         }
       ],
       "sem_linha": [
@@ -3146,14 +3235,6 @@
           "componente": "app-ios",
           "titulo": "Tela larga",
           "motivo": ""
-        },
-        {
-          "caso": "C04",
-          "camada": "e2e",
-          "abrev": "web",
-          "componente": "web-app",
-          "titulo": "Teclado no navegador",
-          "motivo": "sem jornada"
         }
       ],
       "casos_tabela": [
@@ -3226,7 +3307,7 @@
             "e2e": [
               [
                 "web",
-                false
+                true
               ]
             ]
           }
@@ -3327,12 +3408,12 @@
             "nome": "what is recorded > [RF-ONB-MODULOS-006] C02 rever até o fim marca a novidade como vista",
             "classe": "tests/tour.test.ts",
             "status": "passou",
-            "tempo": "0.000268803",
+            "tempo": "0.000348613",
             "criterios": [
               "C02"
             ],
             "suite": "web-onboarding",
-            "sha": "055b9544",
+            "sha": "47db79fbc",
             "sha_publicado": ""
           }
         ]
@@ -3673,60 +3754,60 @@
             "nome": "quando a apresentação aparece > [RF-ONB-MODULOS-007] C01 aberto por um link: a tela do link fica livre, e a apresentação aparece ao chegar ao Início",
             "classe": "tests/apresentacao-dos-modulos.test.tsx",
             "status": "passou",
-            "tempo": "0.102016071",
+            "tempo": "0.138678548",
             "criterios": [
               "C01"
             ],
             "suite": "shell",
-            "sha": "055b9544",
+            "sha": "47db79fbc",
             "sha_publicado": ""
           },
           {
             "nome": "quando a apresentação aparece > [RF-ONB-MODULOS-007] C02 com treino em andamento fica para a próxima abertura",
             "classe": "tests/apresentacao-dos-modulos.test.tsx",
             "status": "passou",
-            "tempo": "0.015547601",
+            "tempo": "0.008786066",
             "criterios": [
               "C02"
             ],
             "suite": "shell",
-            "sha": "055b9544",
+            "sha": "47db79fbc",
             "sha_publicado": ""
           },
           {
             "nome": "quando a apresentação aparece > [RF-ONB-MODULOS-007] C02 com o Início lento, espera a resposta sobre o treino o tempo que for",
             "classe": "tests/apresentacao-dos-modulos.test.tsx",
             "status": "passou",
-            "tempo": "0.005182196",
+            "tempo": "0.003882969",
             "criterios": [
               "C02"
             ],
             "suite": "shell",
-            "sha": "055b9544",
+            "sha": "47db79fbc",
             "sha_publicado": ""
           },
           {
             "nome": "uma vez por abertura > [RF-ONB-MODULOS-007] C03 depois de fechada, sair do Início e voltar não a mostra de novo",
             "classe": "tests/apresentacao-dos-modulos.test.tsx",
             "status": "passou",
-            "tempo": "0.011107522",
+            "tempo": "0.028523925",
             "criterios": [
               "C03"
             ],
             "suite": "shell",
-            "sha": "055b9544",
+            "sha": "47db79fbc",
             "sha_publicado": ""
           },
           {
             "nome": "nextOpening > [RF-ONB-MODULOS-007] C03 uma vez por abertura: depois de fechada, voltar ao Início não a reabre",
             "classe": "tests/opening.test.ts",
             "status": "passou",
-            "tempo": "0.002013492",
+            "tempo": "0.0064754",
             "criterios": [
               "C03"
             ],
             "suite": "web-onboarding",
-            "sha": "055b9544",
+            "sha": "47db79fbc",
             "sha_publicado": ""
           }
         ]
@@ -4097,6 +4178,14 @@
           "onde": "Local (Vitest, Chromium)",
           "resultado": "passou",
           "evidencia": "PR titsch-guilherme/my-family-pal#500; relatório do `gate` do PR"
+        },
+        {
+          "id": "E4",
+          "data": "2026-12-24",
+          "sha": "15b528f42",
+          "onde": "dev",
+          "resultado": "passou",
+          "evidencia": "PR titsch-guilherme/my-family-pal#569; jornada web 09/01 no app publicado (`a8d977a3c`)"
         }
       ],
       "a_revalidar": null,
@@ -4108,75 +4197,85 @@
       "testes": {
         "web-app": [
           {
+            "nome": "[RF-ONB-MODULOS-001][RF-ONB-MODULOS-002][RF-ONB-MODULOS-003][RF-ONB-MODULOS-005][RF-ONB-NOVIDADE-001][RF-ONB-REGISTRO-001][RF-ONB-REGISTRO-002] 01 apresentação dos módulos",
+            "classe": "09-onboarding/01-apresentacao-dos-modulos.spec.mjs",
+            "status": "passou",
+            "tempo": "57.696",
+            "criterios": [],
+            "suite": "e2e",
+            "sha": "47db79fbc",
+            "sha_publicado": "a8d977a3c5c78ea35c1190089afe6cffabf51e2c"
+          },
+          {
             "nome": "novidades e registro > [RF-ONB-NOVIDADE-001] C01 uma novidade: uma página só, \"Novidade em Alimentação\", com \"Entendi\"",
             "classe": "tests/apresentacao.test.tsx",
             "status": "passou",
-            "tempo": "0.006278745",
+            "tempo": "0.00686799",
             "criterios": [
               "C01"
             ],
             "suite": "onboarding",
-            "sha": "055b9544",
+            "sha": "47db79fbc",
             "sha_publicado": ""
           },
           {
             "nome": "what is still to be seen, same table on the three platforms (ADR-0091 item 5) > [RF-ONB-NOVIDADE-001] C01 Um módulo com novidade: só a página dele",
             "classe": "tests/tour.test.ts",
             "status": "passou",
-            "tempo": "0.000302328",
+            "tempo": "0.000386944",
             "criterios": [
               "C01"
             ],
             "suite": "web-onboarding",
-            "sha": "055b9544",
+            "sha": "47db79fbc",
             "sha_publicado": ""
           },
           {
             "nome": "what is still to be seen, same table on the three platforms (ADR-0091 item 5) > [RF-ONB-NOVIDADE-001] C02 Dois módulos com novidade, na ordem do artefato",
             "classe": "tests/tour.test.ts",
             "status": "passou",
-            "tempo": "0.000442858",
+            "tempo": "0.000588285",
             "criterios": [
               "C02"
             ],
             "suite": "web-onboarding",
-            "sha": "055b9544",
+            "sha": "47db79fbc",
             "sha_publicado": ""
           },
           {
             "nome": "what is still to be seen, same table on the three platforms (ADR-0091 item 5) > [RF-ONB-NOVIDADE-001] C03 Atualização sem novidade: nada aparece",
             "classe": "tests/tour.test.ts",
             "status": "passou",
-            "tempo": "0.000193555",
+            "tempo": "0.001693555",
             "criterios": [
               "C03"
             ],
             "suite": "web-onboarding",
-            "sha": "055b9544",
+            "sha": "47db79fbc",
             "sha_publicado": ""
           },
           {
             "nome": "what is still to be seen, same table on the three platforms (ADR-0091 item 5) > [RF-ONB-NOVIDADE-001] C04 Novidade já vista: nada aparece",
             "classe": "tests/tour.test.ts",
             "status": "passou",
-            "tempo": "0.000178539",
+            "tempo": "0.00026624",
             "criterios": [
               "C04"
             ],
             "suite": "web-onboarding",
-            "sha": "055b9544",
+            "sha": "47db79fbc",
             "sha_publicado": ""
           },
           {
             "nome": "what is still to be seen, same table on the three platforms (ADR-0091 item 5) > [RF-ONB-NOVIDADE-001] C05 Quem já usava o app não tem registro: a apresentação inteira, sem novidades à parte",
             "classe": "tests/tour.test.ts",
             "status": "passou",
-            "tempo": "0.000155134",
+            "tempo": "0.000255673",
             "criterios": [
               "C05"
             ],
             "suite": "web-onboarding",
-            "sha": "055b9544",
+            "sha": "47db79fbc",
             "sha_publicado": ""
           }
         ]
@@ -4196,14 +4295,14 @@
       "design": [
         "web-apresentacao-novidade-large.png",
         "web-apresentacao-novidade-large-escuro.png",
-        "web-apresentacao-novidade-expanded-escuro.png",
         "web-apresentacao-novidade-expanded.png",
-        "web-apresentacao-novidade-medium.png",
+        "web-apresentacao-novidade-expanded-escuro.png",
         "web-apresentacao-novidade-medium-escuro.png",
-        "web-apresentacao-novidade-compact.png",
-        "web-apresentacao-novidade-compact-escuro.png",
+        "web-apresentacao-novidade-medium.png",
+        "web-apresentacao-novidades-compact-escuro.png",
         "web-apresentacao-novidades-compact.png",
-        "web-apresentacao-novidades-compact-escuro.png"
+        "web-apresentacao-novidade-compact-escuro.png",
+        "web-apresentacao-novidade-compact.png"
       ],
       "cenarios": [
         {
@@ -4299,6 +4398,15 @@
               "onde": "Local (Vitest)",
               "execucao": "E3",
               "resultado": "passou"
+            },
+            {
+              "criterio": "C03 Atualização sem novidade",
+              "componente": "web",
+              "nivel": "E2E caixa preta (Playwright, contra dev)",
+              "teste": "`codigo/e2e-web/journeys/09-onboarding/01-apresentacao-dos-modulos.spec.mjs`",
+              "onde": "dev",
+              "execucao": "E4",
+              "resultado": "passou"
             }
           ],
           "sem_linha": [
@@ -4374,7 +4482,7 @@
           "chave": "criterios",
           "rotulo": "Critérios de aceite com teste passando (todas as plataformas)",
           "status": "aviso",
-          "detalhe": "8/18 linhas critério × componente; sem linha no registro: C01 × Android, C01 × iOS, C02 × Android, C02 × iOS, C03 × Android, C03 × iOS… (`auditoria_dev.py ligar`)"
+          "detalhe": "9/19 linhas critério × componente; sem linha no registro: C01 × Android, C01 × iOS, C02 × Android, C02 × iOS, C03 × Android, C03 × iOS… (`auditoria_dev.py ligar`)"
         },
         {
           "chave": "status_teste",
@@ -4392,7 +4500,7 @@
           "chave": "execucao",
           "rotulo": "Testes que citam o RF executados e passando, em cada componente",
           "status": "aviso",
-          "detalhe": "6 teste(s) passaram; sem resultado de: Android, iOS"
+          "detalhe": "7 teste(s) passaram; sem resultado de: Android, iOS"
         },
         {
           "chave": "visual",
@@ -4410,7 +4518,7 @@
           "chave": "casos",
           "rotulo": "Cada caso de teste com teste na camada declarada (unitário, mockado, screenshot, E2E)",
           "status": "aviso",
-          "detalhe": "8/27 caso × componente com teste na camada; faltam: C01 Unitário × and, C01 Unitário × ios, C01 Mockado × and, C01 Mockado × ios, C01 Screenshot × and, C01 Screenshot × ios, C02 Unitário × and, C02 Unitário × ios…"
+          "detalhe": "9/27 caso × componente com teste na camada; faltam: C01 Unitário × and, C01 Unitário × ios, C01 Mockado × and, C01 Mockado × ios, C01 Screenshot × and, C01 Screenshot × ios, C02 Unitário × and, C02 Unitário × ios…"
         }
       ],
       "sem_linha": [
@@ -4580,14 +4688,6 @@
           "motivo": "sem jornada"
         },
         {
-          "caso": "C03",
-          "camada": "e2e",
-          "abrev": "web",
-          "componente": "web-app",
-          "titulo": "Atualização sem novidade",
-          "motivo": "sem jornada"
-        },
-        {
           "caso": "C04",
           "camada": "unitário",
           "abrev": "and",
@@ -4732,7 +4832,7 @@
               ],
               [
                 "web",
-                false
+                true
               ]
             ]
           }
@@ -4857,48 +4957,48 @@
             "nome": "novidades e registro > [RF-ONB-NOVIDADE-002] C01 módulo novo: só a página dele, com a etiqueta \"Novo\"",
             "classe": "tests/apresentacao.test.tsx",
             "status": "passou",
-            "tempo": "0.006541061",
+            "tempo": "0.007275082",
             "criterios": [
               "C01"
             ],
             "suite": "onboarding",
-            "sha": "055b9544",
+            "sha": "47db79fbc",
             "sha_publicado": ""
           },
           {
             "nome": "what is still to be seen, same table on the three platforms (ADR-0091 item 5) > [RF-ONB-NOVIDADE-002] C01 Módulo que chega com a atualização: só a página dele, com Novo",
             "classe": "tests/tour.test.ts",
             "status": "passou",
-            "tempo": "0.000138227",
+            "tempo": "0.000868402",
             "criterios": [
               "C01"
             ],
             "suite": "web-onboarding",
-            "sha": "055b9544",
+            "sha": "47db79fbc",
             "sha_publicado": ""
           },
           {
             "nome": "what is still to be seen, same table on the three platforms (ADR-0091 item 5) > [RF-ONB-NOVIDADE-002] C02 Módulo liberado sem atualizar o app: a página dele, com Novo",
             "classe": "tests/tour.test.ts",
             "status": "passou",
-            "tempo": "0.000156679",
+            "tempo": "0.001453571",
             "criterios": [
               "C02"
             ],
             "suite": "web-onboarding",
-            "sha": "055b9544",
+            "sha": "47db79fbc",
             "sha_publicado": ""
           },
           {
             "nome": "what is still to be seen, same table on the three platforms (ADR-0091 item 5) > [RF-ONB-NOVIDADE-002] C03 Módulo novo já na segunda revisão: a apresentação, e não a novidade",
             "classe": "tests/tour.test.ts",
             "status": "passou",
-            "tempo": "0.000266417",
+            "tempo": "0.000295813",
             "criterios": [
               "C03"
             ],
             "suite": "web-onboarding",
-            "sha": "055b9544",
+            "sha": "47db79fbc",
             "sha_publicado": ""
           }
         ]
@@ -5346,36 +5446,36 @@
             "nome": "what is still to be seen, same table on the three platforms (ADR-0091 item 5) > [RF-ONB-NOVIDADE-003] C01 Duas novidades no mesmo módulo: uma página, a mais recente primeiro",
             "classe": "tests/tour.test.ts",
             "status": "passou",
-            "tempo": "0.000162267",
+            "tempo": "0.000293826",
             "criterios": [
               "C01"
             ],
             "suite": "web-onboarding",
-            "sha": "055b9544",
+            "sha": "47db79fbc",
             "sha_publicado": ""
           },
           {
             "nome": "what is still to be seen, same table on the three platforms (ADR-0091 item 5) > [RF-ONB-NOVIDADE-003] C02 Cinco novidades: as três mais recentes",
             "classe": "tests/tour.test.ts",
             "status": "passou",
-            "tempo": "0.000136008",
+            "tempo": "0.000142322",
             "criterios": [
               "C02"
             ],
             "suite": "web-onboarding",
-            "sha": "055b9544",
+            "sha": "47db79fbc",
             "sha_publicado": ""
           },
           {
             "nome": "what is recorded > [RF-ONB-NOVIDADE-003] C02 as novidades que não couberam também ficam vistas",
             "classe": "tests/tour.test.ts",
             "status": "passou",
-            "tempo": "0.000345454",
+            "tempo": "0.000394481",
             "criterios": [
               "C02"
             ],
             "suite": "web-onboarding",
-            "sha": "055b9544",
+            "sha": "47db79fbc",
             "sha_publicado": ""
           }
         ]
@@ -5387,8 +5487,8 @@
         "web-apresentacao-acumuladas-large.png"
       ],
       "design": [
-        "web-apresentacao-acumuladas-large.png",
         "web-apresentacao-acumuladas-large-escuro.png",
+        "web-apresentacao-acumuladas-large.png",
         "web-apresentacao-acumuladas-compact.png",
         "web-apresentacao-acumuladas-compact-escuro.png"
       ],
@@ -5706,6 +5806,14 @@
           "onde": "Local (Vitest, Chromium)",
           "resultado": "passou",
           "evidencia": "PR titsch-guilherme/my-family-pal#500; relatório do `gate` do PR"
+        },
+        {
+          "id": "E4",
+          "data": "2026-12-24",
+          "sha": "15b528f42",
+          "onde": "dev",
+          "resultado": "passou",
+          "evidencia": "PR titsch-guilherme/my-family-pal#569; jornada web 09/01 no app publicado (`a8d977a3c`)"
         }
       ],
       "a_revalidar": null,
@@ -5717,87 +5825,97 @@
       "testes": {
         "web-app": [
           {
+            "nome": "[RF-ONB-MODULOS-001][RF-ONB-MODULOS-002][RF-ONB-MODULOS-003][RF-ONB-MODULOS-005][RF-ONB-NOVIDADE-001][RF-ONB-REGISTRO-001][RF-ONB-REGISTRO-002] 01 apresentação dos módulos",
+            "classe": "09-onboarding/01-apresentacao-dos-modulos.spec.mjs",
+            "status": "passou",
+            "tempo": "57.696",
+            "criterios": [],
+            "suite": "e2e",
+            "sha": "47db79fbc",
+            "sha_publicado": "a8d977a3c5c78ea35c1190089afe6cffabf51e2c"
+          },
+          {
             "nome": "novidades e registro > [RF-ONB-REGISTRO-001] C05 sem poder gravar, fecha normalmente e sem mensagem",
             "classe": "tests/apresentacao.test.tsx",
             "status": "passou",
-            "tempo": "0.007992825",
+            "tempo": "0.012949448",
             "criterios": [
               "C05"
             ],
             "suite": "onboarding",
-            "sha": "055b9544",
+            "sha": "47db79fbc",
             "sha_publicado": ""
           },
           {
             "nome": "record of this browser (ADR-0091 item 3) > [RF-ONB-REGISTRO-001] C01 o que foi visto continua na próxima abertura",
             "classe": "tests/seen-store.test.ts",
             "status": "passou",
-            "tempo": "0.003328966",
+            "tempo": "0.003208291",
             "criterios": [
               "C01"
             ],
             "suite": "web-onboarding",
-            "sha": "055b9544",
+            "sha": "47db79fbc",
             "sha_publicado": ""
           },
           {
             "nome": "record of this browser (ADR-0091 item 3) > [RF-ONB-REGISTRO-001] C04 o registro não sai do aparelho: só o módulo e a revisão, numa chave do navegador, sem chamada",
             "classe": "tests/seen-store.test.ts",
             "status": "passou",
-            "tempo": "0.00125364",
+            "tempo": "0.001251239",
             "criterios": [
               "C04"
             ],
             "suite": "web-onboarding",
-            "sha": "055b9544",
+            "sha": "47db79fbc",
             "sha_publicado": ""
           },
           {
             "nome": "record of this browser (ADR-0091 item 3) > [RF-ONB-REGISTRO-001] C02 sair da conta e entrar de novo não mostra a apresentação outra vez",
             "classe": "tests/seen-store.test.ts",
             "status": "passou",
-            "tempo": "0.000425346",
+            "tempo": "0.000443375",
             "criterios": [
               "C02"
             ],
             "suite": "web-onboarding",
-            "sha": "055b9544",
+            "sha": "47db79fbc",
             "sha_publicado": ""
           },
           {
             "nome": "record of this browser (ADR-0091 item 3) > [RF-ONB-REGISTRO-001] C03 outra pessoa no mesmo aparelho não mostra a apresentação outra vez",
             "classe": "tests/seen-store.test.ts",
             "status": "passou",
-            "tempo": "0.000288173",
+            "tempo": "0.000378443",
             "criterios": [
               "C03"
             ],
             "suite": "web-onboarding",
-            "sha": "055b9544",
+            "sha": "47db79fbc",
             "sha_publicado": ""
           },
           {
             "nome": "record of this browser (ADR-0091 item 3) > [RF-ONB-REGISTRO-001] C05 sem poder gravar, vale a memória da aba",
             "classe": "tests/seen-store.test.ts",
             "status": "passou",
-            "tempo": "0.001911431",
+            "tempo": "0.00135474",
             "criterios": [
               "C05"
             ],
             "suite": "web-onboarding",
-            "sha": "055b9544",
+            "sha": "47db79fbc",
             "sha_publicado": ""
           },
           {
             "nome": "what is recorded > [RF-ONB-REGISTRO-001] C01 ver até o fim grava todos, e nada mais aparece",
             "classe": "tests/tour.test.ts",
             "status": "passou",
-            "tempo": "0.000339202",
+            "tempo": "0.000500208",
             "criterios": [
               "C01"
             ],
             "suite": "web-onboarding",
-            "sha": "055b9544",
+            "sha": "47db79fbc",
             "sha_publicado": ""
           }
         ]
@@ -5813,14 +5931,14 @@
         "web-apresentacao-assistente-medium.png"
       ],
       "design": [
+        "web-apresentacao-assistente-compact.png",
         "web-apresentacao-assistente-expanded.png",
+        "web-apresentacao-assistente-medium-escuro.png",
+        "web-apresentacao-assistente-medium.png",
+        "web-apresentacao-assistente-compact-escuro.png",
         "web-apresentacao-assistente-large-escuro.png",
         "web-apresentacao-assistente-large.png",
-        "web-apresentacao-assistente-expanded-escuro.png",
-        "web-apresentacao-assistente-medium.png",
-        "web-apresentacao-assistente-medium-escuro.png",
-        "web-apresentacao-assistente-compact-escuro.png",
-        "web-apresentacao-assistente-compact.png"
+        "web-apresentacao-assistente-expanded-escuro.png"
       ],
       "cenarios": [
         {
@@ -5834,6 +5952,15 @@
               "teste": "`codigo/pacotes/web-onboarding/tests/seen-store.test.ts`",
               "onde": "Local (Vitest)",
               "execucao": "E3",
+              "resultado": "passou"
+            },
+            {
+              "criterio": "C01 Ver até o fim",
+              "componente": "web",
+              "nivel": "E2E caixa preta (Playwright, contra dev)",
+              "teste": "`codigo/e2e-web/journeys/09-onboarding/01-apresentacao-dos-modulos.spec.mjs`",
+              "onde": "dev",
+              "execucao": "E4",
               "resultado": "passou"
             }
           ],
@@ -5865,6 +5992,15 @@
               "onde": "Local (Vitest)",
               "execucao": "E3",
               "resultado": "passou"
+            },
+            {
+              "criterio": "C02 Sair da conta",
+              "componente": "web",
+              "nivel": "E2E caixa preta (Playwright, contra dev)",
+              "teste": "`codigo/e2e-web/journeys/09-onboarding/01-apresentacao-dos-modulos.spec.mjs`",
+              "onde": "dev",
+              "execucao": "E4",
+              "resultado": "passou"
             }
           ],
           "sem_linha": [
@@ -5885,6 +6021,15 @@
               "teste": "`codigo/pacotes/web-onboarding/tests/seen-store.test.ts`",
               "onde": "Local (Vitest)",
               "execucao": "E3",
+              "resultado": "passou"
+            },
+            {
+              "criterio": "C03 Outra pessoa no mesmo aparelho",
+              "componente": "web",
+              "nivel": "E2E caixa preta (Playwright, contra dev)",
+              "teste": "`codigo/e2e-web/journeys/09-onboarding/01-apresentacao-dos-modulos.spec.mjs`",
+              "onde": "dev",
+              "execucao": "E4",
               "resultado": "passou"
             }
           ],
@@ -5961,7 +6106,7 @@
           "chave": "criterios",
           "rotulo": "Critérios de aceite com teste passando (todas as plataformas)",
           "status": "aviso",
-          "detalhe": "5/15 linhas critério × componente; sem linha no registro: C01 × Android, C01 × iOS, C02 × Android, C02 × iOS, C03 × Android, C03 × iOS… (`auditoria_dev.py ligar`)"
+          "detalhe": "8/18 linhas critério × componente; sem linha no registro: C01 × Android, C01 × iOS, C02 × Android, C02 × iOS, C03 × Android, C03 × iOS… (`auditoria_dev.py ligar`)"
         },
         {
           "chave": "status_teste",
@@ -5979,7 +6124,7 @@
           "chave": "execucao",
           "rotulo": "Testes que citam o RF executados e passando, em cada componente",
           "status": "aviso",
-          "detalhe": "7 teste(s) passaram; sem resultado de: Android, iOS"
+          "detalhe": "8 teste(s) passaram; sem resultado de: Android, iOS"
         },
         {
           "chave": "visual",
@@ -5997,7 +6142,7 @@
           "chave": "casos",
           "rotulo": "Cada caso de teste com teste na camada declarada (unitário, mockado, screenshot, E2E)",
           "status": "aviso",
-          "detalhe": "5/24 caso × componente com teste na camada; faltam: C01 Unitário × and, C01 Unitário × ios, C01 E2E × and, C01 E2E × ios, C01 E2E × web, C02 Unitário × and, C02 Unitário × ios, C02 E2E × and…"
+          "detalhe": "8/24 caso × componente com teste na camada; faltam: C01 Unitário × and, C01 Unitário × ios, C01 E2E × and, C01 E2E × ios, C02 Unitário × and, C02 Unitário × ios, C02 E2E × and, C02 E2E × ios…"
         }
       ],
       "sem_linha": [
@@ -6087,14 +6232,6 @@
           "motivo": "sem jornada"
         },
         {
-          "caso": "C01",
-          "camada": "e2e",
-          "abrev": "web",
-          "componente": "web-app",
-          "titulo": "Ver até o fim",
-          "motivo": "sem jornada"
-        },
-        {
           "caso": "C02",
           "camada": "unitário",
           "abrev": "and",
@@ -6127,14 +6264,6 @@
           "motivo": "sem jornada"
         },
         {
-          "caso": "C02",
-          "camada": "e2e",
-          "abrev": "web",
-          "componente": "web-app",
-          "titulo": "Sair da conta",
-          "motivo": "sem jornada"
-        },
-        {
           "caso": "C03",
           "camada": "unitário",
           "abrev": "and",
@@ -6163,14 +6292,6 @@
           "camada": "e2e",
           "abrev": "ios",
           "componente": "app-ios",
-          "titulo": "Outra pessoa no mesmo aparelho",
-          "motivo": "sem jornada"
-        },
-        {
-          "caso": "C03",
-          "camada": "e2e",
-          "abrev": "web",
-          "componente": "web-app",
           "titulo": "Outra pessoa no mesmo aparelho",
           "motivo": "sem jornada"
         },
@@ -6237,7 +6358,7 @@
               ],
               [
                 "web",
-                false
+                true
               ]
             ]
           }
@@ -6271,7 +6392,7 @@
               ],
               [
                 "web",
-                false
+                true
               ]
             ]
           }
@@ -6305,7 +6426,7 @@
               ],
               [
                 "web",
-                false
+                true
               ]
             ]
           }
@@ -6416,6 +6537,14 @@
           "onde": "Local (Vitest, Chromium)",
           "resultado": "passou",
           "evidencia": "PR titsch-guilherme/my-family-pal#500; relatório do `gate` do PR"
+        },
+        {
+          "id": "E4",
+          "data": "2026-12-24",
+          "sha": "15b528f42",
+          "onde": "dev",
+          "resultado": "passou",
+          "evidencia": "PR titsch-guilherme/my-family-pal#569; jornada web 09/01 no app publicado (`a8d977a3c`)"
         }
       ],
       "a_revalidar": null,
@@ -6427,27 +6556,37 @@
       "testes": {
         "web-app": [
           {
+            "nome": "[RF-ONB-MODULOS-001][RF-ONB-MODULOS-002][RF-ONB-MODULOS-003][RF-ONB-MODULOS-005][RF-ONB-NOVIDADE-001][RF-ONB-REGISTRO-001][RF-ONB-REGISTRO-002] 01 apresentação dos módulos",
+            "classe": "09-onboarding/01-apresentacao-dos-modulos.spec.mjs",
+            "status": "passou",
+            "tempo": "57.696",
+            "criterios": [],
+            "suite": "e2e",
+            "sha": "47db79fbc",
+            "sha_publicado": "a8d977a3c5c78ea35c1190089afe6cffabf51e2c"
+          },
+          {
             "nome": "novidades e registro > [RF-ONB-REGISTRO-002] C04 com os dados do navegador apagados, a apresentação inteira volta",
             "classe": "tests/apresentacao.test.tsx",
             "status": "passou",
-            "tempo": "0.010300405",
+            "tempo": "0.015854174",
             "criterios": [
               "C04"
             ],
             "suite": "onboarding",
-            "sha": "055b9544",
+            "sha": "47db79fbc",
             "sha_publicado": ""
           },
           {
             "nome": "what is still to be seen, same table on the three platforms (ADR-0091 item 5) > [RF-ONB-REGISTRO-002] C02 Outro canal não tem registro: a apresentação inteira",
             "classe": "tests/tour.test.ts",
             "status": "passou",
-            "tempo": "0.000098554",
+            "tempo": "0.000172865",
             "criterios": [
               "C02"
             ],
             "suite": "web-onboarding",
-            "sha": "055b9544",
+            "sha": "47db79fbc",
             "sha_publicado": ""
           }
         ]
@@ -6506,6 +6645,15 @@
               "onde": "Local (Vitest)",
               "execucao": "E3",
               "resultado": "passou"
+            },
+            {
+              "criterio": "C02 Outro canal",
+              "componente": "web",
+              "nivel": "E2E caixa preta (Playwright, contra dev)",
+              "teste": "`codigo/e2e-web/journeys/09-onboarding/01-apresentacao-dos-modulos.spec.mjs`",
+              "onde": "dev",
+              "execucao": "E4",
+              "resultado": "passou"
             }
           ],
           "sem_linha": [
@@ -6557,6 +6705,15 @@
               "onde": "Local (Vitest)",
               "execucao": "E3",
               "resultado": "passou"
+            },
+            {
+              "criterio": "C04 Dados do navegador apagados",
+              "componente": "web",
+              "nivel": "E2E caixa preta (Playwright, contra dev)",
+              "teste": "`codigo/e2e-web/journeys/09-onboarding/01-apresentacao-dos-modulos.spec.mjs`",
+              "onde": "dev",
+              "execucao": "E4",
+              "resultado": "passou"
             }
           ],
           "sem_linha": [
@@ -6590,7 +6747,7 @@
           "chave": "criterios",
           "rotulo": "Critérios de aceite com teste passando (todas as plataformas)",
           "status": "aviso",
-          "detalhe": "4/12 linhas critério × componente; sem linha no registro: C01 × Android, C01 × iOS, C02 × Android, C02 × iOS, C03 × Android, C03 × iOS… (`auditoria_dev.py ligar`)"
+          "detalhe": "6/14 linhas critério × componente; sem linha no registro: C01 × Android, C01 × iOS, C02 × Android, C02 × iOS, C03 × Android, C03 × iOS… (`auditoria_dev.py ligar`)"
         },
         {
           "chave": "status_teste",
@@ -6608,7 +6765,7 @@
           "chave": "execucao",
           "rotulo": "Testes que citam o RF executados e passando, em cada componente",
           "status": "aviso",
-          "detalhe": "2 teste(s) passaram; sem resultado de: Android, iOS"
+          "detalhe": "3 teste(s) passaram; sem resultado de: Android, iOS"
         },
         {
           "chave": "visual",
@@ -6626,7 +6783,7 @@
           "chave": "casos",
           "rotulo": "Cada caso de teste com teste na camada declarada (unitário, mockado, screenshot, E2E)",
           "status": "aviso",
-          "detalhe": "2/12 caso × componente com teste na camada; faltam: C01 Mockado × and, C01 Mockado × ios, C01 E2E × and, C01 E2E × ios, C02 Unitário × and, C02 Unitário × ios, C02 E2E × web, C03 Unitário × and…"
+          "detalhe": "4/12 caso × componente com teste na camada; faltam: C01 Mockado × and, C01 Mockado × ios, C01 E2E × and, C01 E2E × ios, C02 Unitário × and, C02 Unitário × ios, C03 Unitário × and, C03 Unitário × ios"
         }
       ],
       "sem_linha": [
@@ -6722,14 +6879,6 @@
           "motivo": ""
         },
         {
-          "caso": "C02",
-          "camada": "e2e",
-          "abrev": "web",
-          "componente": "web-app",
-          "titulo": "Outro canal",
-          "motivo": "sem jornada"
-        },
-        {
           "caso": "C03",
           "camada": "unitário",
           "abrev": "and",
@@ -6744,14 +6893,6 @@
           "componente": "app-ios",
           "titulo": "Celular novo com backup restaurado",
           "motivo": ""
-        },
-        {
-          "caso": "C04",
-          "camada": "e2e",
-          "abrev": "web",
-          "componente": "web-app",
-          "titulo": "Dados do navegador apagados",
-          "motivo": "sem jornada"
         }
       ],
       "casos_tabela": [
@@ -6802,7 +6943,7 @@
             "e2e": [
               [
                 "web",
-                false
+                true
               ]
             ]
           }
@@ -6836,7 +6977,7 @@
             "e2e": [
               [
                 "web",
-                false
+                true
               ]
             ]
           }
@@ -6921,60 +7062,60 @@
             "nome": "novidades e registro > [RF-ONB-REGISTRO-003] C01 fechar em Saúde e abrir de novo continua em Saúde, contando só o que falta",
             "classe": "tests/apresentacao.test.tsx",
             "status": "passou",
-            "tempo": "0.024871255",
+            "tempo": "0.019733727",
             "criterios": [
               "C01"
             ],
             "suite": "onboarding",
-            "sha": "055b9544",
+            "sha": "47db79fbc",
             "sha_publicado": ""
           },
           {
             "nome": "what is still to be seen, same table on the three platforms (ADR-0091 item 5) > [RF-ONB-REGISTRO-003] C01 Fechou em Saúde: continua em Saúde, sem boas-vindas",
             "classe": "tests/tour.test.ts",
             "status": "passou",
-            "tempo": "0.000088809",
+            "tempo": "0.000099253",
             "criterios": [
               "C01"
             ],
             "suite": "web-onboarding",
-            "sha": "055b9544",
+            "sha": "47db79fbc",
             "sha_publicado": ""
           },
           {
             "nome": "what is still to be seen, same table on the three platforms (ADR-0091 item 5) > [RF-ONB-REGISTRO-003] C02 Fechou nas boas-vindas: nada gravado, começa do início",
             "classe": "tests/tour.test.ts",
             "status": "passou",
-            "tempo": "0.000081108",
+            "tempo": "0.000146406",
             "criterios": [
               "C02"
             ],
             "suite": "web-onboarding",
-            "sha": "055b9544",
+            "sha": "47db79fbc",
             "sha_publicado": ""
           },
           {
             "nome": "what is recorded > [RF-ONB-REGISTRO-003] C01 fechar no meio grava os que passaram e continua no primeiro que faltou",
             "classe": "tests/tour.test.ts",
             "status": "passou",
-            "tempo": "0.000189917",
+            "tempo": "0.000206873",
             "criterios": [
               "C01"
             ],
             "suite": "web-onboarding",
-            "sha": "055b9544",
+            "sha": "47db79fbc",
             "sha_publicado": ""
           },
           {
             "nome": "what is recorded > [RF-ONB-REGISTRO-003] C02 sair das boas-vindas não grava nada",
             "classe": "tests/tour.test.ts",
             "status": "passou",
-            "tempo": "0.000229463",
+            "tempo": "0.000195067",
             "criterios": [
               "C02"
             ],
             "suite": "web-onboarding",
-            "sha": "055b9544",
+            "sha": "47db79fbc",
             "sha_publicado": ""
           }
         ]
@@ -6984,8 +7125,8 @@
         "web-apresentacao-continuar-compact.png"
       ],
       "design": [
-        "web-apresentacao-continuar-compact.png",
-        "web-apresentacao-continuar-compact-escuro.png"
+        "web-apresentacao-continuar-compact-escuro.png",
+        "web-apresentacao-continuar-compact.png"
       ],
       "cenarios": [
         {
@@ -7425,14 +7566,29 @@
   "suites": [
     {
       "componente": "web-app",
+      "nome": "e2e",
+      "arquivo": "06-qualidade/auditorias-de-desenvolvimento/09-onboarding/_local/testes/web-app__e2e.xml",
+      "passou": 1,
+      "falhou": 0,
+      "pulou": 0,
+      "total": 1,
+      "sha": "47db79fbc",
+      "data": "2026-12-24T16:51:15",
+      "comando": "MFP_E2E_OUTPUT_DIR=\"/home/user/my-family-pal/06-qualidade/auditorias-de-desenvolvimento/09-onboarding/_local/testes/web-app__e2e\" MFP_E2E_JUNIT=\"/home/user/my-family-pal/06-qualidade/auditorias-de-desenvolvimento/09-onboarding/_local/testes/web-app__e2e.xml\" node_modules/.bin/playwright test --trace off journeys/09-onboarding/",
+      "codigo_saida": 0,
+      "maquina": "Linux",
+      "sha_publicado": "a8d977a3c5c78ea35c1190089afe6cffabf51e2c"
+    },
+    {
+      "componente": "web-app",
       "nome": "onboarding",
       "arquivo": "06-qualidade/auditorias-de-desenvolvimento/09-onboarding/_local/testes/web-app__onboarding.xml",
       "passou": 21,
       "falhou": 0,
       "pulou": 0,
       "total": 21,
-      "sha": "055b9544",
-      "data": "2026-12-24T12:59:16",
+      "sha": "47db79fbc",
+      "data": "2026-12-24T16:50:15",
       "comando": "node_modules/.bin/vitest run --reporter=default --reporter=junit --outputFile.junit=/home/user/my-family-pal/06-qualidade/auditorias-de-desenvolvimento/09-onboarding/_local/testes/web-app__onboarding.xml",
       "codigo_saida": 0,
       "maquina": "Linux"
@@ -7441,12 +7597,12 @@
       "componente": "web-app",
       "nome": "shell",
       "arquivo": "06-qualidade/auditorias-de-desenvolvimento/09-onboarding/_local/testes/web-app__shell.xml",
-      "passou": 147,
+      "passou": 150,
       "falhou": 0,
       "pulou": 0,
-      "total": 147,
-      "sha": "055b9544",
-      "data": "2026-12-24T12:59:20",
+      "total": 150,
+      "sha": "47db79fbc",
+      "data": "2026-12-24T16:50:21",
       "comando": "node_modules/.bin/vitest run --reporter=default --reporter=junit --outputFile.junit=/home/user/my-family-pal/06-qualidade/auditorias-de-desenvolvimento/09-onboarding/_local/testes/web-app__shell.xml",
       "codigo_saida": 0,
       "maquina": "Linux"
@@ -7455,12 +7611,12 @@
       "componente": "web-app",
       "nome": "ui-web",
       "arquivo": "06-qualidade/auditorias-de-desenvolvimento/09-onboarding/_local/testes/web-app__ui-web.xml",
-      "passou": 117,
+      "passou": 122,
       "falhou": 0,
       "pulou": 0,
-      "total": 117,
-      "sha": "055b9544",
-      "data": "2026-12-24T12:59:26",
+      "total": 122,
+      "sha": "47db79fbc",
+      "data": "2026-12-24T16:50:30",
       "comando": "node_modules/.bin/vitest run --reporter=default --reporter=junit --outputFile.junit=/home/user/my-family-pal/06-qualidade/auditorias-de-desenvolvimento/09-onboarding/_local/testes/web-app__ui-web.xml",
       "codigo_saida": 0,
       "maquina": "Linux"
@@ -7473,8 +7629,8 @@
       "falhou": 0,
       "pulou": 0,
       "total": 35,
-      "sha": "055b9544",
-      "data": "2026-12-24T12:59:17",
+      "sha": "47db79fbc",
+      "data": "2026-12-24T16:50:16",
       "comando": "node_modules/.bin/vitest run --reporter=default --reporter=junit --outputFile.junit=/home/user/my-family-pal/06-qualidade/auditorias-de-desenvolvimento/09-onboarding/_local/testes/web-app__web-onboarding.xml",
       "codigo_saida": 0,
       "maquina": "Linux"
@@ -7497,9 +7653,9 @@
       "tema": "escuro",
       "descricao": "Duas novidades do mesmo módulo na mesma página",
       "roteiro": "apresentacao-acumuladas",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 22281)",
-      "sha": "055b9544",
-      "capturado_em": "2026-12-24T12:57:35",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 969)",
+      "sha": "47db79fbc",
+      "capturado_em": "2026-12-24T16:49:55",
       "origem": "playwright"
     },
     {
@@ -7518,9 +7674,9 @@
       "tema": "claro",
       "descricao": "Duas novidades do mesmo módulo na mesma página",
       "roteiro": "apresentacao-acumuladas",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 22281)",
-      "sha": "055b9544",
-      "capturado_em": "2026-12-24T12:55:50",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 969)",
+      "sha": "47db79fbc",
+      "capturado_em": "2026-12-24T16:48:14",
       "origem": "playwright"
     },
     {
@@ -7539,9 +7695,9 @@
       "tema": "escuro",
       "descricao": "Duas novidades do mesmo módulo na mesma página",
       "roteiro": "apresentacao-acumuladas",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 22281)",
-      "sha": "055b9544",
-      "capturado_em": "2026-12-24T12:57:39",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 969)",
+      "sha": "47db79fbc",
+      "capturado_em": "2026-12-24T16:49:59",
       "origem": "playwright"
     },
     {
@@ -7560,9 +7716,9 @@
       "tema": "claro",
       "descricao": "Duas novidades do mesmo módulo na mesma página",
       "roteiro": "apresentacao-acumuladas",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 22281)",
-      "sha": "055b9544",
-      "capturado_em": "2026-12-24T12:55:55",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 969)",
+      "sha": "47db79fbc",
+      "capturado_em": "2026-12-24T16:48:18",
       "origem": "playwright"
     },
     {
@@ -7582,9 +7738,9 @@
       "tema": "escuro",
       "descricao": "Alimentação",
       "roteiro": "apresentacao-alimentacao",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 22281)",
-      "sha": "055b9544",
-      "capturado_em": "2026-12-24T12:56:28",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 969)",
+      "sha": "47db79fbc",
+      "capturado_em": "2026-12-24T16:48:49",
       "origem": "playwright"
     },
     {
@@ -7604,9 +7760,9 @@
       "tema": "claro",
       "descricao": "Alimentação",
       "roteiro": "apresentacao-alimentacao",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 22281)",
-      "sha": "055b9544",
-      "capturado_em": "2026-12-24T12:54:39",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 969)",
+      "sha": "47db79fbc",
+      "capturado_em": "2026-12-24T16:47:09",
       "origem": "playwright"
     },
     {
@@ -7626,9 +7782,9 @@
       "tema": "escuro",
       "descricao": "Alimentação",
       "roteiro": "apresentacao-alimentacao",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 22281)",
-      "sha": "055b9544",
-      "capturado_em": "2026-12-24T12:56:33",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 969)",
+      "sha": "47db79fbc",
+      "capturado_em": "2026-12-24T16:48:53",
       "origem": "playwright"
     },
     {
@@ -7648,9 +7804,9 @@
       "tema": "claro",
       "descricao": "Alimentação",
       "roteiro": "apresentacao-alimentacao",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 22281)",
-      "sha": "055b9544",
-      "capturado_em": "2026-12-24T12:54:43",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 969)",
+      "sha": "47db79fbc",
+      "capturado_em": "2026-12-24T16:47:13",
       "origem": "playwright"
     },
     {
@@ -7673,9 +7829,9 @@
       "tema": "escuro",
       "descricao": "Última página: sem \"Pular\", com \"Começar\"",
       "roteiro": "apresentacao-assistente",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 22281)",
-      "sha": "055b9544",
-      "capturado_em": "2026-12-24T12:56:54",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 969)",
+      "sha": "47db79fbc",
+      "capturado_em": "2026-12-24T16:49:14",
       "origem": "playwright"
     },
     {
@@ -7698,9 +7854,9 @@
       "tema": "claro",
       "descricao": "Última página: sem \"Pular\", com \"Começar\"",
       "roteiro": "apresentacao-assistente",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 22281)",
-      "sha": "055b9544",
-      "capturado_em": "2026-12-24T12:55:05",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 969)",
+      "sha": "47db79fbc",
+      "capturado_em": "2026-12-24T16:47:33",
       "origem": "playwright"
     },
     {
@@ -7723,9 +7879,9 @@
       "tema": "escuro",
       "descricao": "Última página: sem \"Pular\", com \"Começar\"",
       "roteiro": "apresentacao-assistente",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 22281)",
-      "sha": "055b9544",
-      "capturado_em": "2026-12-24T12:57:02",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 969)",
+      "sha": "47db79fbc",
+      "capturado_em": "2026-12-24T16:49:22",
       "origem": "playwright"
     },
     {
@@ -7748,9 +7904,9 @@
       "tema": "claro",
       "descricao": "Última página: sem \"Pular\", com \"Começar\"",
       "roteiro": "apresentacao-assistente",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 22281)",
-      "sha": "055b9544",
-      "capturado_em": "2026-12-24T12:55:15",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 969)",
+      "sha": "47db79fbc",
+      "capturado_em": "2026-12-24T16:47:41",
       "origem": "playwright"
     },
     {
@@ -7773,9 +7929,9 @@
       "tema": "escuro",
       "descricao": "Última página: sem \"Pular\", com \"Começar\"",
       "roteiro": "apresentacao-assistente",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 22281)",
-      "sha": "055b9544",
-      "capturado_em": "2026-12-24T12:57:06",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 969)",
+      "sha": "47db79fbc",
+      "capturado_em": "2026-12-24T16:49:26",
       "origem": "playwright"
     },
     {
@@ -7798,9 +7954,9 @@
       "tema": "claro",
       "descricao": "Última página: sem \"Pular\", com \"Começar\"",
       "roteiro": "apresentacao-assistente",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 22281)",
-      "sha": "055b9544",
-      "capturado_em": "2026-12-24T12:55:19",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 969)",
+      "sha": "47db79fbc",
+      "capturado_em": "2026-12-24T16:47:45",
       "origem": "playwright"
     },
     {
@@ -7823,9 +7979,9 @@
       "tema": "escuro",
       "descricao": "Última página: sem \"Pular\", com \"Começar\"",
       "roteiro": "apresentacao-assistente",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 22281)",
-      "sha": "055b9544",
-      "capturado_em": "2026-12-24T12:56:58",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 969)",
+      "sha": "47db79fbc",
+      "capturado_em": "2026-12-24T16:49:18",
       "origem": "playwright"
     },
     {
@@ -7848,9 +8004,9 @@
       "tema": "claro",
       "descricao": "Última página: sem \"Pular\", com \"Começar\"",
       "roteiro": "apresentacao-assistente",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 22281)",
-      "sha": "055b9544",
-      "capturado_em": "2026-12-24T12:55:10",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 969)",
+      "sha": "47db79fbc",
+      "capturado_em": "2026-12-24T16:47:37",
       "origem": "playwright"
     },
     {
@@ -7880,9 +8036,9 @@
       "tema": "escuro",
       "descricao": "Boas-vindas, \"1 de 6\", com \"Pular\" e sem \"Voltar\"",
       "roteiro": "apresentacao-boas-vindas",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 22281)",
-      "sha": "055b9544",
-      "capturado_em": "2026-12-24T12:56:06",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 969)",
+      "sha": "47db79fbc",
+      "capturado_em": "2026-12-24T16:48:28",
       "origem": "playwright"
     },
     {
@@ -7912,9 +8068,9 @@
       "tema": "claro",
       "descricao": "Boas-vindas, \"1 de 6\", com \"Pular\" e sem \"Voltar\"",
       "roteiro": "apresentacao-boas-vindas",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 22281)",
-      "sha": "055b9544",
-      "capturado_em": "2026-12-24T12:54:15",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 969)",
+      "sha": "47db79fbc",
+      "capturado_em": "2026-12-24T16:46:48",
       "origem": "playwright"
     },
     {
@@ -7944,9 +8100,9 @@
       "tema": "escuro",
       "descricao": "Boas-vindas, \"1 de 6\", com \"Pular\" e sem \"Voltar\"",
       "roteiro": "apresentacao-boas-vindas",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 22281)",
-      "sha": "055b9544",
-      "capturado_em": "2026-12-24T12:56:12",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 969)",
+      "sha": "47db79fbc",
+      "capturado_em": "2026-12-24T16:48:34",
       "origem": "playwright"
     },
     {
@@ -7976,9 +8132,9 @@
       "tema": "claro",
       "descricao": "Boas-vindas, \"1 de 6\", com \"Pular\" e sem \"Voltar\"",
       "roteiro": "apresentacao-boas-vindas",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 22281)",
-      "sha": "055b9544",
-      "capturado_em": "2026-12-24T12:54:22",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 969)",
+      "sha": "47db79fbc",
+      "capturado_em": "2026-12-24T16:46:53",
       "origem": "playwright"
     },
     {
@@ -8008,9 +8164,9 @@
       "tema": "escuro",
       "descricao": "Boas-vindas, \"1 de 6\", com \"Pular\" e sem \"Voltar\"",
       "roteiro": "apresentacao-boas-vindas",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 22281)",
-      "sha": "055b9544",
-      "capturado_em": "2026-12-24T12:56:15",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 969)",
+      "sha": "47db79fbc",
+      "capturado_em": "2026-12-24T16:48:37",
       "origem": "playwright"
     },
     {
@@ -8040,9 +8196,9 @@
       "tema": "claro",
       "descricao": "Boas-vindas, \"1 de 6\", com \"Pular\" e sem \"Voltar\"",
       "roteiro": "apresentacao-boas-vindas",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 22281)",
-      "sha": "055b9544",
-      "capturado_em": "2026-12-24T12:54:25",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 969)",
+      "sha": "47db79fbc",
+      "capturado_em": "2026-12-24T16:46:56",
       "origem": "playwright"
     },
     {
@@ -8072,9 +8228,9 @@
       "tema": "escuro",
       "descricao": "Boas-vindas, \"1 de 6\", com \"Pular\" e sem \"Voltar\"",
       "roteiro": "apresentacao-boas-vindas",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 22281)",
-      "sha": "055b9544",
-      "capturado_em": "2026-12-24T12:56:09",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 969)",
+      "sha": "47db79fbc",
+      "capturado_em": "2026-12-24T16:48:31",
       "origem": "playwright"
     },
     {
@@ -8104,9 +8260,9 @@
       "tema": "claro",
       "descricao": "Boas-vindas, \"1 de 6\", com \"Pular\" e sem \"Voltar\"",
       "roteiro": "apresentacao-boas-vindas",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 22281)",
-      "sha": "055b9544",
-      "capturado_em": "2026-12-24T12:54:18",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 969)",
+      "sha": "47db79fbc",
+      "capturado_em": "2026-12-24T16:46:50",
       "origem": "playwright"
     },
     {
@@ -8125,9 +8281,9 @@
       "tema": "escuro",
       "descricao": "Fechou depois de Alimentação e volta em Saúde, \"1 de 3\"",
       "roteiro": "apresentacao-continuar",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 22281)",
-      "sha": "055b9544",
-      "capturado_em": "2026-12-24T12:57:10",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 969)",
+      "sha": "47db79fbc",
+      "capturado_em": "2026-12-24T16:49:30",
       "origem": "playwright"
     },
     {
@@ -8146,9 +8302,9 @@
       "tema": "claro",
       "descricao": "Fechou depois de Alimentação e volta em Saúde, \"1 de 3\"",
       "roteiro": "apresentacao-continuar",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 22281)",
-      "sha": "055b9544",
-      "capturado_em": "2026-12-24T12:55:24",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 969)",
+      "sha": "47db79fbc",
+      "capturado_em": "2026-12-24T16:47:49",
       "origem": "playwright"
     },
     {
@@ -8171,9 +8327,9 @@
       "tema": "escuro",
       "descricao": "Família, com \"Voltar\" e \"Pular\"",
       "roteiro": "apresentacao-familia",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 22281)",
-      "sha": "055b9544",
-      "capturado_em": "2026-12-24T12:56:20",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 969)",
+      "sha": "47db79fbc",
+      "capturado_em": "2026-12-24T16:48:41",
       "origem": "playwright"
     },
     {
@@ -8196,9 +8352,9 @@
       "tema": "claro",
       "descricao": "Família, com \"Voltar\" e \"Pular\"",
       "roteiro": "apresentacao-familia",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 22281)",
-      "sha": "055b9544",
-      "capturado_em": "2026-12-24T12:54:30",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 969)",
+      "sha": "47db79fbc",
+      "capturado_em": "2026-12-24T16:47:00",
       "origem": "playwright"
     },
     {
@@ -8221,9 +8377,9 @@
       "tema": "escuro",
       "descricao": "Família, com \"Voltar\" e \"Pular\"",
       "roteiro": "apresentacao-familia",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 22281)",
-      "sha": "055b9544",
-      "capturado_em": "2026-12-24T12:56:24",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 969)",
+      "sha": "47db79fbc",
+      "capturado_em": "2026-12-24T16:48:45",
       "origem": "playwright"
     },
     {
@@ -8246,9 +8402,9 @@
       "tema": "claro",
       "descricao": "Família, com \"Voltar\" e \"Pular\"",
       "roteiro": "apresentacao-familia",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 22281)",
-      "sha": "055b9544",
-      "capturado_em": "2026-12-24T12:54:34",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 969)",
+      "sha": "47db79fbc",
+      "capturado_em": "2026-12-24T16:47:04",
       "origem": "playwright"
     },
     {
@@ -8268,9 +8424,9 @@
       "tema": "escuro",
       "descricao": "Módulo novo com a etiqueta \"Novo\"",
       "roteiro": "apresentacao-modulo-novo",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 22281)",
-      "sha": "055b9544",
-      "capturado_em": "2026-12-24T12:57:43",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 969)",
+      "sha": "47db79fbc",
+      "capturado_em": "2026-12-24T16:50:03",
       "origem": "playwright"
     },
     {
@@ -8290,9 +8446,9 @@
       "tema": "claro",
       "descricao": "Módulo novo com a etiqueta \"Novo\"",
       "roteiro": "apresentacao-modulo-novo",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 22281)",
-      "sha": "055b9544",
-      "capturado_em": "2026-12-24T12:55:59",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 969)",
+      "sha": "47db79fbc",
+      "capturado_em": "2026-12-24T16:48:22",
       "origem": "playwright"
     },
     {
@@ -8311,9 +8467,9 @@
       "tema": "escuro",
       "descricao": "Movimento reduzido: a cena aparece pronta",
       "roteiro": "apresentacao-movimento-reduzido",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 22281)",
-      "sha": "055b9544",
-      "capturado_em": "2026-12-24T12:57:46",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 969)",
+      "sha": "47db79fbc",
+      "capturado_em": "2026-12-24T16:50:06",
       "origem": "playwright"
     },
     {
@@ -8332,9 +8488,9 @@
       "tema": "claro",
       "descricao": "Movimento reduzido: a cena aparece pronta",
       "roteiro": "apresentacao-movimento-reduzido",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 22281)",
-      "sha": "055b9544",
-      "capturado_em": "2026-12-24T12:56:02",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 969)",
+      "sha": "47db79fbc",
+      "capturado_em": "2026-12-24T16:48:25",
       "origem": "playwright"
     },
     {
@@ -8353,9 +8509,9 @@
       "tema": "escuro",
       "descricao": "Uma novidade em Alimentação, sem progresso, com \"Entendi\"",
       "roteiro": "apresentacao-novidade",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 22281)",
-      "sha": "055b9544",
-      "capturado_em": "2026-12-24T12:57:14",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 969)",
+      "sha": "47db79fbc",
+      "capturado_em": "2026-12-24T16:49:34",
       "origem": "playwright"
     },
     {
@@ -8374,9 +8530,9 @@
       "tema": "claro",
       "descricao": "Uma novidade em Alimentação, sem progresso, com \"Entendi\"",
       "roteiro": "apresentacao-novidade",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 22281)",
-      "sha": "055b9544",
-      "capturado_em": "2026-12-24T12:55:28",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 969)",
+      "sha": "47db79fbc",
+      "capturado_em": "2026-12-24T16:47:53",
       "origem": "playwright"
     },
     {
@@ -8395,9 +8551,9 @@
       "tema": "escuro",
       "descricao": "Uma novidade em Alimentação, sem progresso, com \"Entendi\"",
       "roteiro": "apresentacao-novidade",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 22281)",
-      "sha": "055b9544",
-      "capturado_em": "2026-12-24T12:57:23",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 969)",
+      "sha": "47db79fbc",
+      "capturado_em": "2026-12-24T16:49:43",
       "origem": "playwright"
     },
     {
@@ -8416,9 +8572,9 @@
       "tema": "claro",
       "descricao": "Uma novidade em Alimentação, sem progresso, com \"Entendi\"",
       "roteiro": "apresentacao-novidade",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 22281)",
-      "sha": "055b9544",
-      "capturado_em": "2026-12-24T12:55:37",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 969)",
+      "sha": "47db79fbc",
+      "capturado_em": "2026-12-24T16:48:02",
       "origem": "playwright"
     },
     {
@@ -8437,9 +8593,9 @@
       "tema": "escuro",
       "descricao": "Uma novidade em Alimentação, sem progresso, com \"Entendi\"",
       "roteiro": "apresentacao-novidade",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 22281)",
-      "sha": "055b9544",
-      "capturado_em": "2026-12-24T12:57:27",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 969)",
+      "sha": "47db79fbc",
+      "capturado_em": "2026-12-24T16:49:47",
       "origem": "playwright"
     },
     {
@@ -8458,9 +8614,9 @@
       "tema": "claro",
       "descricao": "Uma novidade em Alimentação, sem progresso, com \"Entendi\"",
       "roteiro": "apresentacao-novidade",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 22281)",
-      "sha": "055b9544",
-      "capturado_em": "2026-12-24T12:55:41",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 969)",
+      "sha": "47db79fbc",
+      "capturado_em": "2026-12-24T16:48:06",
       "origem": "playwright"
     },
     {
@@ -8479,9 +8635,9 @@
       "tema": "escuro",
       "descricao": "Uma novidade em Alimentação, sem progresso, com \"Entendi\"",
       "roteiro": "apresentacao-novidade",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 22281)",
-      "sha": "055b9544",
-      "capturado_em": "2026-12-24T12:57:18",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 969)",
+      "sha": "47db79fbc",
+      "capturado_em": "2026-12-24T16:49:39",
       "origem": "playwright"
     },
     {
@@ -8500,9 +8656,9 @@
       "tema": "claro",
       "descricao": "Uma novidade em Alimentação, sem progresso, com \"Entendi\"",
       "roteiro": "apresentacao-novidade",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 22281)",
-      "sha": "055b9544",
-      "capturado_em": "2026-12-24T12:55:33",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 969)",
+      "sha": "47db79fbc",
+      "capturado_em": "2026-12-24T16:47:58",
       "origem": "playwright"
     },
     {
@@ -8521,9 +8677,9 @@
       "tema": "escuro",
       "descricao": "Dois módulos com novidade, \"1 de 2\"",
       "roteiro": "apresentacao-novidades",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 22281)",
-      "sha": "055b9544",
-      "capturado_em": "2026-12-24T12:57:30",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 969)",
+      "sha": "47db79fbc",
+      "capturado_em": "2026-12-24T16:49:51",
       "origem": "playwright"
     },
     {
@@ -8542,9 +8698,9 @@
       "tema": "claro",
       "descricao": "Dois módulos com novidade, \"1 de 2\"",
       "roteiro": "apresentacao-novidades",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 22281)",
-      "sha": "055b9544",
-      "capturado_em": "2026-12-24T12:55:46",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 969)",
+      "sha": "47db79fbc",
+      "capturado_em": "2026-12-24T16:48:10",
       "origem": "playwright"
     },
     {
@@ -8564,9 +8720,9 @@
       "tema": "escuro",
       "descricao": "Saúde",
       "roteiro": "apresentacao-saude",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 22281)",
-      "sha": "055b9544",
-      "capturado_em": "2026-12-24T12:56:37",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 969)",
+      "sha": "47db79fbc",
+      "capturado_em": "2026-12-24T16:48:57",
       "origem": "playwright"
     },
     {
@@ -8586,9 +8742,9 @@
       "tema": "claro",
       "descricao": "Saúde",
       "roteiro": "apresentacao-saude",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 22281)",
-      "sha": "055b9544",
-      "capturado_em": "2026-12-24T12:54:48",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 969)",
+      "sha": "47db79fbc",
+      "capturado_em": "2026-12-24T16:47:17",
       "origem": "playwright"
     },
     {
@@ -8608,9 +8764,9 @@
       "tema": "escuro",
       "descricao": "Saúde",
       "roteiro": "apresentacao-saude",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 22281)",
-      "sha": "055b9544",
-      "capturado_em": "2026-12-24T12:56:41",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 969)",
+      "sha": "47db79fbc",
+      "capturado_em": "2026-12-24T16:49:01",
       "origem": "playwright"
     },
     {
@@ -8630,9 +8786,9 @@
       "tema": "claro",
       "descricao": "Saúde",
       "roteiro": "apresentacao-saude",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 22281)",
-      "sha": "055b9544",
-      "capturado_em": "2026-12-24T12:54:52",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 969)",
+      "sha": "47db79fbc",
+      "capturado_em": "2026-12-24T16:47:21",
       "origem": "playwright"
     },
     {
@@ -8654,9 +8810,9 @@
       "tema": "escuro",
       "descricao": "Tarefas e calendário, só quando o módulo 08 estiver liberado",
       "roteiro": "apresentacao-tarefas",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 22281)",
-      "sha": "055b9544",
-      "capturado_em": "2026-12-24T12:56:45",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 969)",
+      "sha": "47db79fbc",
+      "capturado_em": "2026-12-24T16:49:06",
       "origem": "playwright"
     },
     {
@@ -8678,9 +8834,9 @@
       "tema": "claro",
       "descricao": "Tarefas e calendário, só quando o módulo 08 estiver liberado",
       "roteiro": "apresentacao-tarefas",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 22281)",
-      "sha": "055b9544",
-      "capturado_em": "2026-12-24T12:54:56",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 969)",
+      "sha": "47db79fbc",
+      "capturado_em": "2026-12-24T16:47:25",
       "origem": "playwright"
     },
     {
@@ -8702,9 +8858,9 @@
       "tema": "escuro",
       "descricao": "Tarefas e calendário, só quando o módulo 08 estiver liberado",
       "roteiro": "apresentacao-tarefas",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 22281)",
-      "sha": "055b9544",
-      "capturado_em": "2026-12-24T12:56:49",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 969)",
+      "sha": "47db79fbc",
+      "capturado_em": "2026-12-24T16:49:10",
       "origem": "playwright"
     },
     {
@@ -8726,9 +8882,9 @@
       "tema": "claro",
       "descricao": "Tarefas e calendário, só quando o módulo 08 estiver liberado",
       "roteiro": "apresentacao-tarefas",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 22281)",
-      "sha": "055b9544",
-      "capturado_em": "2026-12-24T12:55:01",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 969)",
+      "sha": "47db79fbc",
+      "capturado_em": "2026-12-24T16:47:29",
       "origem": "playwright"
     }
   ],
@@ -8749,17 +8905,17 @@
         "prototipo": "05-design/telas/3-aprovado/onboarding/ApresentacaoModulos/ApresentacaoModulos.dc.html",
         "prototipo_img": "proto-ApresentacaoModulos-acumuladas-compact-dark-web.png",
         "diff_img": "diff-web-apresentacao-acumuladas-compact-escuro.png",
-        "ssim": 0.9977,
+        "ssim": 0.9987,
         "layout": 1,
-        "cor": 0.9982,
-        "conteudo": 0.6839,
-        "aderencia": 0.9985,
+        "cor": 0.998,
+        "conteudo": 0.6078,
+        "aderencia": 0.999,
         "deslocamento": 0,
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "055b9544",
-        "comparado_em": "2026-12-24T12:57:48"
+        "sha": "47db79fbc",
+        "comparado_em": "2026-12-24T16:50:13"
       },
       {
         "arquivo": "web-apresentacao-acumuladas-compact.png",
@@ -8772,17 +8928,17 @@
         "prototipo": "05-design/telas/3-aprovado/onboarding/ApresentacaoModulos/ApresentacaoModulos.dc.html",
         "prototipo_img": "proto-ApresentacaoModulos-acumuladas-compact-light-web.png",
         "diff_img": "diff-web-apresentacao-acumuladas-compact.png",
-        "ssim": 0.9972,
+        "ssim": 0.9986,
         "layout": 1,
-        "cor": 0.9983,
-        "conteudo": 0.634,
-        "aderencia": 0.9983,
+        "cor": 0.9971,
+        "conteudo": 0.5642,
+        "aderencia": 0.9988,
         "deslocamento": 0,
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "055b9544",
-        "comparado_em": "2026-12-24T12:57:50"
+        "sha": "47db79fbc",
+        "comparado_em": "2026-12-24T16:50:15"
       },
       {
         "arquivo": "web-apresentacao-acumuladas-large-escuro.png",
@@ -8795,17 +8951,17 @@
         "prototipo": "05-design/telas/3-aprovado/onboarding/ApresentacaoModulos/ApresentacaoModulos.dc.html",
         "prototipo_img": "proto-ApresentacaoModulos-acumuladas-large-dark-web.png",
         "diff_img": "diff-web-apresentacao-acumuladas-large-escuro.png",
-        "ssim": 0.9904,
+        "ssim": 0.9926,
         "layout": 1,
-        "cor": 0.9965,
-        "conteudo": 0.2932,
-        "aderencia": 0.9945,
+        "cor": 0.9973,
+        "conteudo": 0.2931,
+        "aderencia": 0.9957,
         "deslocamento": 0,
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "055b9544",
-        "comparado_em": "2026-12-24T12:57:51"
+        "sha": "47db79fbc",
+        "comparado_em": "2026-12-24T16:50:16"
       },
       {
         "arquivo": "web-apresentacao-acumuladas-large.png",
@@ -8818,17 +8974,17 @@
         "prototipo": "05-design/telas/3-aprovado/onboarding/ApresentacaoModulos/ApresentacaoModulos.dc.html",
         "prototipo_img": "proto-ApresentacaoModulos-acumuladas-large-light-web.png",
         "diff_img": "diff-web-apresentacao-acumuladas-large.png",
-        "ssim": 0.9897,
+        "ssim": 0.9947,
         "layout": 1,
-        "cor": 0.9979,
-        "conteudo": 0.269,
-        "aderencia": 0.9944,
+        "cor": 0.9974,
+        "conteudo": 0.2688,
+        "aderencia": 0.9968,
         "deslocamento": 0,
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "055b9544",
-        "comparado_em": "2026-12-24T12:57:52"
+        "sha": "47db79fbc",
+        "comparado_em": "2026-12-24T16:50:18"
       },
       {
         "arquivo": "web-apresentacao-alimentacao-compact-escuro.png",
@@ -8841,17 +8997,17 @@
         "prototipo": "05-design/telas/3-aprovado/onboarding/ApresentacaoModulos/ApresentacaoModulos.dc.html",
         "prototipo_img": "proto-ApresentacaoModulos-alimentacao-compact-dark-web.png",
         "diff_img": "diff-web-apresentacao-alimentacao-compact-escuro.png",
-        "ssim": 0.9977,
+        "ssim": 0.999,
         "layout": 1,
-        "cor": 0.9981,
-        "conteudo": 0.6764,
-        "aderencia": 0.9985,
+        "cor": 0.9985,
+        "conteudo": 0.6039,
+        "aderencia": 0.9992,
         "deslocamento": 0,
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "055b9544",
-        "comparado_em": "2026-12-24T12:57:54"
+        "sha": "47db79fbc",
+        "comparado_em": "2026-12-24T16:50:19"
       },
       {
         "arquivo": "web-apresentacao-alimentacao-compact.png",
@@ -8864,17 +9020,17 @@
         "prototipo": "05-design/telas/3-aprovado/onboarding/ApresentacaoModulos/ApresentacaoModulos.dc.html",
         "prototipo_img": "proto-ApresentacaoModulos-alimentacao-compact-light-web.png",
         "diff_img": "diff-web-apresentacao-alimentacao-compact.png",
-        "ssim": 0.9972,
+        "ssim": 0.998,
         "layout": 1,
-        "cor": 0.9983,
-        "conteudo": 0.6164,
-        "aderencia": 0.9983,
+        "cor": 0.9982,
+        "conteudo": 0.5542,
+        "aderencia": 0.9987,
         "deslocamento": 0,
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "055b9544",
-        "comparado_em": "2026-12-24T12:57:55"
+        "sha": "47db79fbc",
+        "comparado_em": "2026-12-24T16:50:21"
       },
       {
         "arquivo": "web-apresentacao-alimentacao-large-escuro.png",
@@ -8887,17 +9043,17 @@
         "prototipo": "05-design/telas/3-aprovado/onboarding/ApresentacaoModulos/ApresentacaoModulos.dc.html",
         "prototipo_img": "proto-ApresentacaoModulos-alimentacao-large-dark-web.png",
         "diff_img": "diff-web-apresentacao-alimentacao-large-escuro.png",
-        "ssim": 0.9904,
+        "ssim": 0.9948,
         "layout": 1,
-        "cor": 0.9966,
-        "conteudo": 0.2927,
-        "aderencia": 0.9945,
+        "cor": 0.9979,
+        "conteudo": 0.2924,
+        "aderencia": 0.997,
         "deslocamento": 0,
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "055b9544",
-        "comparado_em": "2026-12-24T12:57:56"
+        "sha": "47db79fbc",
+        "comparado_em": "2026-12-24T16:50:22"
       },
       {
         "arquivo": "web-apresentacao-alimentacao-large.png",
@@ -8910,17 +9066,17 @@
         "prototipo": "05-design/telas/3-aprovado/onboarding/ApresentacaoModulos/ApresentacaoModulos.dc.html",
         "prototipo_img": "proto-ApresentacaoModulos-alimentacao-large-light-web.png",
         "diff_img": "diff-web-apresentacao-alimentacao-large.png",
-        "ssim": 0.9907,
+        "ssim": 0.9957,
         "layout": 1,
-        "cor": 0.9985,
-        "conteudo": 0.2644,
-        "aderencia": 0.995,
+        "cor": 0.9969,
+        "conteudo": 0.2642,
+        "aderencia": 0.9972,
         "deslocamento": 0,
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "055b9544",
-        "comparado_em": "2026-12-24T12:57:58"
+        "sha": "47db79fbc",
+        "comparado_em": "2026-12-24T16:50:24"
       },
       {
         "arquivo": "web-apresentacao-assistente-compact-escuro.png",
@@ -8933,17 +9089,17 @@
         "prototipo": "05-design/telas/3-aprovado/onboarding/ApresentacaoModulos/ApresentacaoModulos.dc.html",
         "prototipo_img": "proto-ApresentacaoModulos-assistente-compact-dark-web.png",
         "diff_img": "diff-web-apresentacao-assistente-compact-escuro.png",
-        "ssim": 0.9996,
+        "ssim": 0.9999,
         "layout": 1,
-        "cor": 0.9995,
-        "conteudo": 0.5743,
-        "aderencia": 0.9997,
+        "cor": 0.9993,
+        "conteudo": 0.5168,
+        "aderencia": 0.9998,
         "deslocamento": 0,
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "055b9544",
-        "comparado_em": "2026-12-24T12:57:59"
+        "sha": "47db79fbc",
+        "comparado_em": "2026-12-24T16:50:25"
       },
       {
         "arquivo": "web-apresentacao-assistente-compact.png",
@@ -8956,17 +9112,17 @@
         "prototipo": "05-design/telas/3-aprovado/onboarding/ApresentacaoModulos/ApresentacaoModulos.dc.html",
         "prototipo_img": "proto-ApresentacaoModulos-assistente-compact-light-web.png",
         "diff_img": "diff-web-apresentacao-assistente-compact.png",
-        "ssim": 0.9996,
+        "ssim": 0.999,
         "layout": 1,
-        "cor": 0.9995,
-        "conteudo": 0.5323,
-        "aderencia": 0.9997,
+        "cor": 0.9996,
+        "conteudo": 0.4857,
+        "aderencia": 0.9994,
         "deslocamento": 0,
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "055b9544",
-        "comparado_em": "2026-12-24T12:58:00"
+        "sha": "47db79fbc",
+        "comparado_em": "2026-12-24T16:50:27"
       },
       {
         "arquivo": "web-apresentacao-assistente-expanded-escuro.png",
@@ -8979,17 +9135,17 @@
         "prototipo": "05-design/telas/3-aprovado/onboarding/ApresentacaoModulos/ApresentacaoModulos.dc.html",
         "prototipo_img": "proto-ApresentacaoModulos-assistente-expanded-dark-web.png",
         "diff_img": "diff-web-apresentacao-assistente-expanded-escuro.png",
-        "ssim": 0.9993,
+        "ssim": 0.9999,
         "layout": 1,
-        "cor": 0.9986,
-        "conteudo": 0.3383,
-        "aderencia": 0.9994,
+        "cor": 0.9997,
+        "conteudo": 0.3379,
+        "aderencia": 0.9999,
         "deslocamento": 0,
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "055b9544",
-        "comparado_em": "2026-12-24T12:58:01"
+        "sha": "47db79fbc",
+        "comparado_em": "2026-12-24T16:50:28"
       },
       {
         "arquivo": "web-apresentacao-assistente-expanded.png",
@@ -9002,17 +9158,17 @@
         "prototipo": "05-design/telas/3-aprovado/onboarding/ApresentacaoModulos/ApresentacaoModulos.dc.html",
         "prototipo_img": "proto-ApresentacaoModulos-assistente-expanded-light-web.png",
         "diff_img": "diff-web-apresentacao-assistente-expanded.png",
-        "ssim": 0.9991,
+        "ssim": 0.9995,
         "layout": 1,
-        "cor": 0.9983,
-        "conteudo": 0.3267,
-        "aderencia": 0.9992,
+        "cor": 0.9992,
+        "conteudo": 0.3265,
+        "aderencia": 0.9996,
         "deslocamento": 0,
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "055b9544",
-        "comparado_em": "2026-12-24T12:58:03"
+        "sha": "47db79fbc",
+        "comparado_em": "2026-12-24T16:50:30"
       },
       {
         "arquivo": "web-apresentacao-assistente-large-escuro.png",
@@ -9025,17 +9181,17 @@
         "prototipo": "05-design/telas/3-aprovado/onboarding/ApresentacaoModulos/ApresentacaoModulos.dc.html",
         "prototipo_img": "proto-ApresentacaoModulos-assistente-large-dark-web.png",
         "diff_img": "diff-web-apresentacao-assistente-large-escuro.png",
-        "ssim": 0.9989,
+        "ssim": 0.9997,
         "layout": 1,
-        "cor": 0.9993,
-        "conteudo": 0.2365,
-        "aderencia": 0.9993,
+        "cor": 0.9996,
+        "conteudo": 0.2363,
+        "aderencia": 0.9998,
         "deslocamento": 0,
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "055b9544",
-        "comparado_em": "2026-12-24T12:58:04"
+        "sha": "47db79fbc",
+        "comparado_em": "2026-12-24T16:50:31"
       },
       {
         "arquivo": "web-apresentacao-assistente-large.png",
@@ -9048,17 +9204,17 @@
         "prototipo": "05-design/telas/3-aprovado/onboarding/ApresentacaoModulos/ApresentacaoModulos.dc.html",
         "prototipo_img": "proto-ApresentacaoModulos-assistente-large-light-web.png",
         "diff_img": "diff-web-apresentacao-assistente-large.png",
-        "ssim": 0.999,
+        "ssim": 0.9998,
         "layout": 1,
-        "cor": 0.9992,
-        "conteudo": 0.2159,
-        "aderencia": 0.9993,
+        "cor": 0.9995,
+        "conteudo": 0.2158,
+        "aderencia": 0.9998,
         "deslocamento": 0,
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "055b9544",
-        "comparado_em": "2026-12-24T12:58:05"
+        "sha": "47db79fbc",
+        "comparado_em": "2026-12-24T16:50:33"
       },
       {
         "arquivo": "web-apresentacao-assistente-medium-escuro.png",
@@ -9080,8 +9236,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "055b9544",
-        "comparado_em": "2026-12-24T12:58:07"
+        "sha": "47db79fbc",
+        "comparado_em": "2026-12-24T16:50:34"
       },
       {
         "arquivo": "web-apresentacao-assistente-medium.png",
@@ -9094,17 +9250,17 @@
         "prototipo": "05-design/telas/3-aprovado/onboarding/ApresentacaoModulos/ApresentacaoModulos.dc.html",
         "prototipo_img": "proto-ApresentacaoModulos-assistente-medium-light-web.png",
         "diff_img": "diff-web-apresentacao-assistente-medium.png",
-        "ssim": 0.9994,
+        "ssim": 0.9996,
         "layout": 1,
-        "cor": 0.9992,
-        "conteudo": 0.3912,
-        "aderencia": 0.9995,
+        "cor": 0.9994,
+        "conteudo": 0.391,
+        "aderencia": 0.9997,
         "deslocamento": 0,
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "055b9544",
-        "comparado_em": "2026-12-24T12:58:08"
+        "sha": "47db79fbc",
+        "comparado_em": "2026-12-24T16:50:36"
       },
       {
         "arquivo": "web-apresentacao-boas-vindas-compact-escuro.png",
@@ -9120,14 +9276,14 @@
         "ssim": 1,
         "layout": 1,
         "cor": 0.9998,
-        "conteudo": 0.5882,
+        "conteudo": 0.5401,
         "aderencia": 0.9999,
         "deslocamento": 0,
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "055b9544",
-        "comparado_em": "2026-12-24T12:58:09"
+        "sha": "47db79fbc",
+        "comparado_em": "2026-12-24T16:50:37"
       },
       {
         "arquivo": "web-apresentacao-boas-vindas-compact.png",
@@ -9143,14 +9299,14 @@
         "ssim": 1,
         "layout": 1,
         "cor": 0.9999,
-        "conteudo": 0.5186,
+        "conteudo": 0.4795,
         "aderencia": 1,
         "deslocamento": 0,
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "055b9544",
-        "comparado_em": "2026-12-24T12:58:11"
+        "sha": "47db79fbc",
+        "comparado_em": "2026-12-24T16:50:38"
       },
       {
         "arquivo": "web-apresentacao-boas-vindas-expanded-escuro.png",
@@ -9172,8 +9328,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "055b9544",
-        "comparado_em": "2026-12-24T12:58:12"
+        "sha": "47db79fbc",
+        "comparado_em": "2026-12-24T16:50:40"
       },
       {
         "arquivo": "web-apresentacao-boas-vindas-expanded.png",
@@ -9195,8 +9351,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "055b9544",
-        "comparado_em": "2026-12-24T12:58:13"
+        "sha": "47db79fbc",
+        "comparado_em": "2026-12-24T16:50:41"
       },
       {
         "arquivo": "web-apresentacao-boas-vindas-large-escuro.png",
@@ -9218,8 +9374,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "055b9544",
-        "comparado_em": "2026-12-24T12:58:15"
+        "sha": "47db79fbc",
+        "comparado_em": "2026-12-24T16:50:43"
       },
       {
         "arquivo": "web-apresentacao-boas-vindas-large.png",
@@ -9241,8 +9397,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "055b9544",
-        "comparado_em": "2026-12-24T12:58:16"
+        "sha": "47db79fbc",
+        "comparado_em": "2026-12-24T16:50:44"
       },
       {
         "arquivo": "web-apresentacao-boas-vindas-medium-escuro.png",
@@ -9264,8 +9420,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "055b9544",
-        "comparado_em": "2026-12-24T12:58:17"
+        "sha": "47db79fbc",
+        "comparado_em": "2026-12-24T16:50:45"
       },
       {
         "arquivo": "web-apresentacao-boas-vindas-medium.png",
@@ -9287,8 +9443,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "055b9544",
-        "comparado_em": "2026-12-24T12:58:18"
+        "sha": "47db79fbc",
+        "comparado_em": "2026-12-24T16:50:47"
       },
       {
         "arquivo": "web-apresentacao-continuar-compact-escuro.png",
@@ -9301,17 +9457,17 @@
         "prototipo": "05-design/telas/3-aprovado/onboarding/ApresentacaoModulos/ApresentacaoModulos.dc.html",
         "prototipo_img": "proto-ApresentacaoModulos-continuar-compact-dark-web.png",
         "diff_img": "diff-web-apresentacao-continuar-compact-escuro.png",
-        "ssim": 0.9981,
+        "ssim": 0.9948,
         "layout": 1,
-        "cor": 0.9957,
-        "conteudo": 0.6056,
-        "aderencia": 0.9982,
+        "cor": 0.9966,
+        "conteudo": 0.5581,
+        "aderencia": 0.9967,
         "deslocamento": 0,
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "055b9544",
-        "comparado_em": "2026-12-24T12:58:20"
+        "sha": "47db79fbc",
+        "comparado_em": "2026-12-24T16:50:48"
       },
       {
         "arquivo": "web-apresentacao-continuar-compact.png",
@@ -9324,17 +9480,17 @@
         "prototipo": "05-design/telas/3-aprovado/onboarding/ApresentacaoModulos/ApresentacaoModulos.dc.html",
         "prototipo_img": "proto-ApresentacaoModulos-continuar-compact-light-web.png",
         "diff_img": "diff-web-apresentacao-continuar-compact.png",
-        "ssim": 0.9976,
+        "ssim": 0.9988,
         "layout": 1,
-        "cor": 0.9965,
-        "conteudo": 0.545,
-        "aderencia": 0.9981,
+        "cor": 0.9982,
+        "conteudo": 0.5074,
+        "aderencia": 0.9991,
         "deslocamento": 0,
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "055b9544",
-        "comparado_em": "2026-12-24T12:58:21"
+        "sha": "47db79fbc",
+        "comparado_em": "2026-12-24T16:50:49"
       },
       {
         "arquivo": "web-apresentacao-familia-compact-escuro.png",
@@ -9347,17 +9503,17 @@
         "prototipo": "05-design/telas/3-aprovado/onboarding/ApresentacaoModulos/ApresentacaoModulos.dc.html",
         "prototipo_img": "proto-ApresentacaoModulos-familia-compact-dark-web.png",
         "diff_img": "diff-web-apresentacao-familia-compact-escuro.png",
-        "ssim": 0.9987,
+        "ssim": 0.9995,
         "layout": 1,
-        "cor": 0.9983,
-        "conteudo": 0.6105,
-        "aderencia": 0.999,
+        "cor": 0.9991,
+        "conteudo": 0.5604,
+        "aderencia": 0.9996,
         "deslocamento": 0,
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "055b9544",
-        "comparado_em": "2026-12-24T12:58:22"
+        "sha": "47db79fbc",
+        "comparado_em": "2026-12-24T16:50:51"
       },
       {
         "arquivo": "web-apresentacao-familia-compact.png",
@@ -9370,17 +9526,17 @@
         "prototipo": "05-design/telas/3-aprovado/onboarding/ApresentacaoModulos/ApresentacaoModulos.dc.html",
         "prototipo_img": "proto-ApresentacaoModulos-familia-compact-light-web.png",
         "diff_img": "diff-web-apresentacao-familia-compact.png",
-        "ssim": 0.999,
+        "ssim": 0.9994,
         "layout": 1,
-        "cor": 0.9994,
-        "conteudo": 0.5432,
-        "aderencia": 0.9994,
+        "cor": 0.9995,
+        "conteudo": 0.5033,
+        "aderencia": 0.9996,
         "deslocamento": 0,
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "055b9544",
-        "comparado_em": "2026-12-24T12:58:23"
+        "sha": "47db79fbc",
+        "comparado_em": "2026-12-24T16:50:52"
       },
       {
         "arquivo": "web-apresentacao-familia-large-escuro.png",
@@ -9393,17 +9549,17 @@
         "prototipo": "05-design/telas/3-aprovado/onboarding/ApresentacaoModulos/ApresentacaoModulos.dc.html",
         "prototipo_img": "proto-ApresentacaoModulos-familia-large-dark-web.png",
         "diff_img": "diff-web-apresentacao-familia-large-escuro.png",
-        "ssim": 0.9958,
+        "ssim": 0.9965,
         "layout": 1,
-        "cor": 0.9985,
-        "conteudo": 0.2512,
-        "aderencia": 0.9976,
+        "cor": 0.9988,
+        "conteudo": 0.2511,
+        "aderencia": 0.998,
         "deslocamento": 0,
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "055b9544",
-        "comparado_em": "2026-12-24T12:58:25"
+        "sha": "47db79fbc",
+        "comparado_em": "2026-12-24T16:50:54"
       },
       {
         "arquivo": "web-apresentacao-familia-large.png",
@@ -9416,17 +9572,17 @@
         "prototipo": "05-design/telas/3-aprovado/onboarding/ApresentacaoModulos/ApresentacaoModulos.dc.html",
         "prototipo_img": "proto-ApresentacaoModulos-familia-large-light-web.png",
         "diff_img": "diff-web-apresentacao-familia-large.png",
-        "ssim": 0.9972,
+        "ssim": 0.9844,
         "layout": 1,
-        "cor": 0.9972,
-        "conteudo": 0.2209,
-        "aderencia": 0.998,
+        "cor": 0.9966,
+        "conteudo": 0.2217,
+        "aderencia": 0.9915,
         "deslocamento": 0,
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "055b9544",
-        "comparado_em": "2026-12-24T12:58:26"
+        "sha": "47db79fbc",
+        "comparado_em": "2026-12-24T16:50:55"
       },
       {
         "arquivo": "web-apresentacao-modulo-novo-compact-escuro.png",
@@ -9439,17 +9595,17 @@
         "prototipo": "05-design/telas/3-aprovado/onboarding/ApresentacaoModulos/ApresentacaoModulos.dc.html",
         "prototipo_img": "proto-ApresentacaoModulos-moduloNovo-compact-dark-web.png",
         "diff_img": "diff-web-apresentacao-modulo-novo-compact-escuro.png",
-        "ssim": 0.9982,
+        "ssim": 0.9991,
         "layout": 1,
-        "cor": 0.9975,
-        "conteudo": 0.6015,
-        "aderencia": 0.9986,
+        "cor": 0.9981,
+        "conteudo": 0.5483,
+        "aderencia": 0.9992,
         "deslocamento": 0,
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "055b9544",
-        "comparado_em": "2026-12-24T12:58:27"
+        "sha": "47db79fbc",
+        "comparado_em": "2026-12-24T16:50:56"
       },
       {
         "arquivo": "web-apresentacao-modulo-novo-compact.png",
@@ -9462,17 +9618,17 @@
         "prototipo": "05-design/telas/3-aprovado/onboarding/ApresentacaoModulos/ApresentacaoModulos.dc.html",
         "prototipo_img": "proto-ApresentacaoModulos-moduloNovo-compact-light-web.png",
         "diff_img": "diff-web-apresentacao-modulo-novo-compact.png",
-        "ssim": 0.9984,
+        "ssim": 0.9994,
         "layout": 1,
-        "cor": 0.9985,
-        "conteudo": 0.5507,
-        "aderencia": 0.9989,
+        "cor": 0.9994,
+        "conteudo": 0.5041,
+        "aderencia": 0.9996,
         "deslocamento": 0,
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "055b9544",
-        "comparado_em": "2026-12-24T12:58:29"
+        "sha": "47db79fbc",
+        "comparado_em": "2026-12-24T16:50:58"
       },
       {
         "arquivo": "web-apresentacao-movimento-reduzido-compact-escuro.png",
@@ -9485,17 +9641,17 @@
         "prototipo": "05-design/telas/3-aprovado/onboarding/ApresentacaoModulos/ApresentacaoModulos.dc.html",
         "prototipo_img": "proto-ApresentacaoModulos-movimentoReduzido-compact-dark-web.png",
         "diff_img": "diff-web-apresentacao-movimento-reduzido-compact-escuro.png",
-        "ssim": 1,
+        "ssim": 0.9999,
         "layout": 1,
         "cor": 0.9997,
-        "conteudo": 0.6764,
+        "conteudo": 0.6039,
         "aderencia": 0.9999,
         "deslocamento": 0,
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "055b9544",
-        "comparado_em": "2026-12-24T12:58:30"
+        "sha": "47db79fbc",
+        "comparado_em": "2026-12-24T16:50:59"
       },
       {
         "arquivo": "web-apresentacao-movimento-reduzido-compact.png",
@@ -9511,14 +9667,14 @@
         "ssim": 0.9999,
         "layout": 1,
         "cor": 0.9997,
-        "conteudo": 0.6164,
+        "conteudo": 0.5542,
         "aderencia": 0.9999,
         "deslocamento": 0,
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "055b9544",
-        "comparado_em": "2026-12-24T12:58:31"
+        "sha": "47db79fbc",
+        "comparado_em": "2026-12-24T16:51:00"
       },
       {
         "arquivo": "web-apresentacao-novidade-compact-escuro.png",
@@ -9531,17 +9687,17 @@
         "prototipo": "05-design/telas/3-aprovado/onboarding/ApresentacaoModulos/ApresentacaoModulos.dc.html",
         "prototipo_img": "proto-ApresentacaoModulos-novidade-compact-dark-web.png",
         "diff_img": "diff-web-apresentacao-novidade-compact-escuro.png",
-        "ssim": 0.9971,
+        "ssim": 0.9985,
         "layout": 1,
-        "cor": 0.9984,
-        "conteudo": 0.6467,
-        "aderencia": 0.9983,
+        "cor": 0.9977,
+        "conteudo": 0.5698,
+        "aderencia": 0.9988,
         "deslocamento": 0,
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "055b9544",
-        "comparado_em": "2026-12-24T12:58:33"
+        "sha": "47db79fbc",
+        "comparado_em": "2026-12-24T16:51:02"
       },
       {
         "arquivo": "web-apresentacao-novidade-compact.png",
@@ -9554,17 +9710,17 @@
         "prototipo": "05-design/telas/3-aprovado/onboarding/ApresentacaoModulos/ApresentacaoModulos.dc.html",
         "prototipo_img": "proto-ApresentacaoModulos-novidade-compact-light-web.png",
         "diff_img": "diff-web-apresentacao-novidade-compact.png",
-        "ssim": 0.9969,
+        "ssim": 0.9988,
         "layout": 1,
-        "cor": 0.9982,
-        "conteudo": 0.5949,
-        "aderencia": 0.9981,
+        "cor": 0.997,
+        "conteudo": 0.5256,
+        "aderencia": 0.9988,
         "deslocamento": 0,
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "055b9544",
-        "comparado_em": "2026-12-24T12:58:34"
+        "sha": "47db79fbc",
+        "comparado_em": "2026-12-24T16:51:03"
       },
       {
         "arquivo": "web-apresentacao-novidade-expanded-escuro.png",
@@ -9577,17 +9733,17 @@
         "prototipo": "05-design/telas/3-aprovado/onboarding/ApresentacaoModulos/ApresentacaoModulos.dc.html",
         "prototipo_img": "proto-ApresentacaoModulos-novidade-expanded-dark-web.png",
         "diff_img": "diff-web-apresentacao-novidade-expanded-escuro.png",
-        "ssim": 0.992,
+        "ssim": 0.995,
         "layout": 1,
-        "cor": 0.9975,
+        "cor": 0.9957,
         "conteudo": 0.4016,
-        "aderencia": 0.9955,
+        "aderencia": 0.9966,
         "deslocamento": 0,
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "055b9544",
-        "comparado_em": "2026-12-24T12:58:35"
+        "sha": "47db79fbc",
+        "comparado_em": "2026-12-24T16:51:05"
       },
       {
         "arquivo": "web-apresentacao-novidade-expanded.png",
@@ -9600,17 +9756,17 @@
         "prototipo": "05-design/telas/3-aprovado/onboarding/ApresentacaoModulos/ApresentacaoModulos.dc.html",
         "prototipo_img": "proto-ApresentacaoModulos-novidade-expanded-light-web.png",
         "diff_img": "diff-web-apresentacao-novidade-expanded.png",
-        "ssim": 0.9919,
+        "ssim": 0.9924,
         "layout": 1,
-        "cor": 0.9986,
-        "conteudo": 0.3836,
-        "aderencia": 0.9956,
+        "cor": 0.9987,
+        "conteudo": 0.3833,
+        "aderencia": 0.996,
         "deslocamento": 0,
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "055b9544",
-        "comparado_em": "2026-12-24T12:58:36"
+        "sha": "47db79fbc",
+        "comparado_em": "2026-12-24T16:51:06"
       },
       {
         "arquivo": "web-apresentacao-novidade-large-escuro.png",
@@ -9623,17 +9779,17 @@
         "prototipo": "05-design/telas/3-aprovado/onboarding/ApresentacaoModulos/ApresentacaoModulos.dc.html",
         "prototipo_img": "proto-ApresentacaoModulos-novidade-large-dark-web.png",
         "diff_img": "diff-web-apresentacao-novidade-large-escuro.png",
-        "ssim": 0.9901,
+        "ssim": 0.991,
         "layout": 1,
-        "cor": 0.9965,
-        "conteudo": 0.2828,
-        "aderencia": 0.9943,
+        "cor": 0.997,
+        "conteudo": 0.2827,
+        "aderencia": 0.9949,
         "deslocamento": 0,
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "055b9544",
-        "comparado_em": "2026-12-24T12:58:38"
+        "sha": "47db79fbc",
+        "comparado_em": "2026-12-24T16:51:07"
       },
       {
         "arquivo": "web-apresentacao-novidade-large.png",
@@ -9646,17 +9802,17 @@
         "prototipo": "05-design/telas/3-aprovado/onboarding/ApresentacaoModulos/ApresentacaoModulos.dc.html",
         "prototipo_img": "proto-ApresentacaoModulos-novidade-large-light-web.png",
         "diff_img": "diff-web-apresentacao-novidade-large.png",
-        "ssim": 0.9885,
+        "ssim": 0.9903,
         "layout": 1,
-        "cor": 0.9975,
-        "conteudo": 0.2585,
-        "aderencia": 0.9938,
+        "cor": 0.9984,
+        "conteudo": 0.2584,
+        "aderencia": 0.9948,
         "deslocamento": 0,
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "055b9544",
-        "comparado_em": "2026-12-24T12:58:39"
+        "sha": "47db79fbc",
+        "comparado_em": "2026-12-24T16:51:09"
       },
       {
         "arquivo": "web-apresentacao-novidade-medium-escuro.png",
@@ -9678,8 +9834,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "055b9544",
-        "comparado_em": "2026-12-24T12:58:40"
+        "sha": "47db79fbc",
+        "comparado_em": "2026-12-24T16:51:10"
       },
       {
         "arquivo": "web-apresentacao-novidade-medium.png",
@@ -9692,17 +9848,17 @@
         "prototipo": "05-design/telas/3-aprovado/onboarding/ApresentacaoModulos/ApresentacaoModulos.dc.html",
         "prototipo_img": "proto-ApresentacaoModulos-novidade-medium-light-web.png",
         "diff_img": "diff-web-apresentacao-novidade-medium.png",
-        "ssim": 0.9947,
+        "ssim": 0.9951,
         "layout": 1,
         "cor": 0.9987,
         "conteudo": 0.4337,
-        "aderencia": 0.9971,
+        "aderencia": 0.9973,
         "deslocamento": 0,
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "055b9544",
-        "comparado_em": "2026-12-24T12:58:42"
+        "sha": "47db79fbc",
+        "comparado_em": "2026-12-24T16:51:12"
       },
       {
         "arquivo": "web-apresentacao-novidades-compact-escuro.png",
@@ -9715,17 +9871,17 @@
         "prototipo": "05-design/telas/3-aprovado/onboarding/ApresentacaoModulos/ApresentacaoModulos.dc.html",
         "prototipo_img": "proto-ApresentacaoModulos-novidades-compact-dark-web.png",
         "diff_img": "diff-web-apresentacao-novidades-compact-escuro.png",
-        "ssim": 0.9974,
+        "ssim": 0.9984,
         "layout": 1,
-        "cor": 0.9985,
-        "conteudo": 0.7021,
-        "aderencia": 0.9984,
+        "cor": 0.9975,
+        "conteudo": 0.6252,
+        "aderencia": 0.9987,
         "deslocamento": 0,
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "055b9544",
-        "comparado_em": "2026-12-24T12:58:43"
+        "sha": "47db79fbc",
+        "comparado_em": "2026-12-24T16:51:13"
       },
       {
         "arquivo": "web-apresentacao-novidades-compact.png",
@@ -9738,17 +9894,17 @@
         "prototipo": "05-design/telas/3-aprovado/onboarding/ApresentacaoModulos/ApresentacaoModulos.dc.html",
         "prototipo_img": "proto-ApresentacaoModulos-novidades-compact-light-web.png",
         "diff_img": "diff-web-apresentacao-novidades-compact.png",
-        "ssim": 0.9973,
+        "ssim": 0.9985,
         "layout": 1,
-        "cor": 0.9983,
-        "conteudo": 0.6416,
-        "aderencia": 0.9983,
+        "cor": 0.9971,
+        "conteudo": 0.5722,
+        "aderencia": 0.9987,
         "deslocamento": 0,
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "055b9544",
-        "comparado_em": "2026-12-24T12:58:44"
+        "sha": "47db79fbc",
+        "comparado_em": "2026-12-24T16:51:14"
       },
       {
         "arquivo": "web-apresentacao-saude-compact-escuro.png",
@@ -9761,17 +9917,17 @@
         "prototipo": "05-design/telas/3-aprovado/onboarding/ApresentacaoModulos/ApresentacaoModulos.dc.html",
         "prototipo_img": "proto-ApresentacaoModulos-saude-compact-dark-web.png",
         "diff_img": "diff-web-apresentacao-saude-compact-escuro.png",
-        "ssim": 0.9981,
+        "ssim": 0.9989,
         "layout": 1,
-        "cor": 0.9957,
-        "conteudo": 0.609,
-        "aderencia": 0.9982,
+        "cor": 0.9958,
+        "conteudo": 0.552,
+        "aderencia": 0.9986,
         "deslocamento": 0,
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "055b9544",
-        "comparado_em": "2026-12-24T12:58:45"
+        "sha": "47db79fbc",
+        "comparado_em": "2026-12-24T16:51:15"
       },
       {
         "arquivo": "web-apresentacao-saude-compact.png",
@@ -9784,17 +9940,17 @@
         "prototipo": "05-design/telas/3-aprovado/onboarding/ApresentacaoModulos/ApresentacaoModulos.dc.html",
         "prototipo_img": "proto-ApresentacaoModulos-saude-compact-light-web.png",
         "diff_img": "diff-web-apresentacao-saude-compact.png",
-        "ssim": 0.9976,
+        "ssim": 0.9988,
         "layout": 1,
-        "cor": 0.9966,
-        "conteudo": 0.5612,
-        "aderencia": 0.9981,
+        "cor": 0.9982,
+        "conteudo": 0.5153,
+        "aderencia": 0.9991,
         "deslocamento": 0,
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "055b9544",
-        "comparado_em": "2026-12-24T12:58:47"
+        "sha": "47db79fbc",
+        "comparado_em": "2026-12-24T16:51:17"
       },
       {
         "arquivo": "web-apresentacao-saude-large-escuro.png",
@@ -9807,17 +9963,17 @@
         "prototipo": "05-design/telas/3-aprovado/onboarding/ApresentacaoModulos/ApresentacaoModulos.dc.html",
         "prototipo_img": "proto-ApresentacaoModulos-saude-large-dark-web.png",
         "diff_img": "diff-web-apresentacao-saude-large-escuro.png",
-        "ssim": 0.9926,
+        "ssim": 0.9937,
         "layout": 1,
-        "cor": 0.9966,
-        "conteudo": 0.2583,
-        "aderencia": 0.9956,
+        "cor": 0.9975,
+        "conteudo": 0.2584,
+        "aderencia": 0.9963,
         "deslocamento": 0,
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "055b9544",
-        "comparado_em": "2026-12-24T12:58:48"
+        "sha": "47db79fbc",
+        "comparado_em": "2026-12-24T16:51:18"
       },
       {
         "arquivo": "web-apresentacao-saude-large.png",
@@ -9830,17 +9986,17 @@
         "prototipo": "05-design/telas/3-aprovado/onboarding/ApresentacaoModulos/ApresentacaoModulos.dc.html",
         "prototipo_img": "proto-ApresentacaoModulos-saude-large-light-web.png",
         "diff_img": "diff-web-apresentacao-saude-large.png",
-        "ssim": 0.9898,
+        "ssim": 0.9911,
         "layout": 1,
-        "cor": 0.9954,
-        "conteudo": 0.2345,
-        "aderencia": 0.994,
+        "cor": 0.9964,
+        "conteudo": 0.2344,
+        "aderencia": 0.9948,
         "deslocamento": 0,
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "055b9544",
-        "comparado_em": "2026-12-24T12:58:49"
+        "sha": "47db79fbc",
+        "comparado_em": "2026-12-24T16:51:20"
       },
       {
         "arquivo": "web-apresentacao-tarefas-compact-escuro.png",
@@ -9853,17 +10009,17 @@
         "prototipo": "05-design/telas/3-aprovado/onboarding/ApresentacaoModulos/ApresentacaoModulos.dc.html",
         "prototipo_img": "proto-ApresentacaoModulos-tarefas-compact-dark-web.png",
         "diff_img": "diff-web-apresentacao-tarefas-compact-escuro.png",
-        "ssim": 0.9984,
+        "ssim": 0.999,
         "layout": 1,
-        "cor": 0.9977,
-        "conteudo": 0.6526,
-        "aderencia": 0.9987,
+        "cor": 0.9983,
+        "conteudo": 0.5966,
+        "aderencia": 0.9991,
         "deslocamento": 0,
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "055b9544",
-        "comparado_em": "2026-12-24T12:58:50"
+        "sha": "47db79fbc",
+        "comparado_em": "2026-12-24T16:51:21"
       },
       {
         "arquivo": "web-apresentacao-tarefas-compact.png",
@@ -9876,17 +10032,17 @@
         "prototipo": "05-design/telas/3-aprovado/onboarding/ApresentacaoModulos/ApresentacaoModulos.dc.html",
         "prototipo_img": "proto-ApresentacaoModulos-tarefas-compact-light-web.png",
         "diff_img": "diff-web-apresentacao-tarefas-compact.png",
-        "ssim": 0.9985,
+        "ssim": 0.9994,
         "layout": 1,
-        "cor": 0.9987,
-        "conteudo": 0.6076,
-        "aderencia": 0.999,
+        "cor": 0.9994,
+        "conteudo": 0.5573,
+        "aderencia": 0.9996,
         "deslocamento": 0,
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "055b9544",
-        "comparado_em": "2026-12-24T12:58:52"
+        "sha": "47db79fbc",
+        "comparado_em": "2026-12-24T16:51:22"
       },
       {
         "arquivo": "web-apresentacao-tarefas-large-escuro.png",
@@ -9899,17 +10055,17 @@
         "prototipo": "05-design/telas/3-aprovado/onboarding/ApresentacaoModulos/ApresentacaoModulos.dc.html",
         "prototipo_img": "proto-ApresentacaoModulos-tarefas-large-dark-web.png",
         "diff_img": "diff-web-apresentacao-tarefas-large-escuro.png",
-        "ssim": 0.9955,
+        "ssim": 0.996,
         "layout": 1,
         "cor": 0.9968,
-        "conteudo": 0.2794,
-        "aderencia": 0.9971,
+        "conteudo": 0.2793,
+        "aderencia": 0.9974,
         "deslocamento": 0,
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "055b9544",
-        "comparado_em": "2026-12-24T12:58:53"
+        "sha": "47db79fbc",
+        "comparado_em": "2026-12-24T16:51:23"
       },
       {
         "arquivo": "web-apresentacao-tarefas-large.png",
@@ -9922,17 +10078,17 @@
         "prototipo": "05-design/telas/3-aprovado/onboarding/ApresentacaoModulos/ApresentacaoModulos.dc.html",
         "prototipo_img": "proto-ApresentacaoModulos-tarefas-large-light-web.png",
         "diff_img": "diff-web-apresentacao-tarefas-large.png",
-        "ssim": 0.9959,
+        "ssim": 0.9971,
         "layout": 1,
-        "cor": 0.9993,
+        "cor": 0.9994,
         "conteudo": 0.2516,
-        "aderencia": 0.9978,
+        "aderencia": 0.9984,
         "deslocamento": 0,
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "055b9544",
-        "comparado_em": "2026-12-24T12:58:54"
+        "sha": "47db79fbc",
+        "comparado_em": "2026-12-24T16:51:25"
       }
     ]
   },
@@ -9942,19 +10098,19 @@
       "id": "09/apresentacao-dos-modulos",
       "completos": 0,
       "total": 7,
-      "faltam": 225
+      "faltam": 216
     },
     {
       "id": "09/novidades",
       "completos": 0,
       "total": 3,
-      "faltam": 93
+      "faltam": 92
     },
     {
       "id": "09/registro-no-aparelho",
       "completos": 0,
       "total": 3,
-      "faltam": 99
+      "faltam": 94
     }
   ]
 }

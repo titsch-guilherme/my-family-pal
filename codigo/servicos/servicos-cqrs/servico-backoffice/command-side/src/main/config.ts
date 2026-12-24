@@ -8,6 +8,8 @@ export interface Config {
   readonly operators: OperatorEnvironment | undefined;
   /** Bucket of the exported files. */
   readonly exportBucket: string | undefined;
+  /** Name of each MCP client of the pool, by app client, for the operator to read. */
+  readonly clientNames: Readonly<Record<string, string>>;
   readonly port: number;
   readonly version: string;
   readonly logLevel: string | undefined;
@@ -41,6 +43,7 @@ export const loadConfig = (vars: Readonly<Record<string, string | undefined>>): 
     store,
     operators,
     exportBucket: vars.EXPORT_BUCKET,
+    clientNames: JSON.parse(vars.MCP_CLIENT_NAMES || '{}') as Record<string, string>,
     port: Number(vars.PORT ?? 3000),
     version: vars.SERVICE_VERSION ?? 'dev',
     logLevel: vars.LOG_LEVEL,

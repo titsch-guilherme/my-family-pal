@@ -152,7 +152,7 @@ Resumo (decisão e análise completa em [ADR-0002](../02-decisoes-adr/0002-regia
 
 | Conta | Região | Observação |
 |---|---|---|
-| `mfp-management` | `us-east-1` | Organizations, Identity Center, AWS Budgets (um por conta de workload: `dev` US$ 20/mês, `prod` US$ 50/mês — PQ-068), Cost Explorer e Cost Anomaly Detection (globais); acesso das contas-membro ao próprio custo no Cost Explorer habilitado (dashboard de custos: [`alertas-e-slos.md`](../08-observabilidade-e-feature-toggles/alertas-e-slos.md)) |
+| `mfp-management` | `us-east-1` | Organizations, Identity Center, AWS Budgets (um por conta de workload: `dev` US$ 40/mês, `prod` US$ 50/mês — PQ-068), Cost Explorer e Cost Anomaly Detection (globais); acesso das contas-membro ao próprio custo no Cost Explorer habilitado (dashboard de custos: [`alertas-e-slos.md`](../08-observabilidade-e-feature-toggles/alertas-e-slos.md)) |
 | `mfp-security` | `us-east-1` | Agregadores de GuardDuty, Security Hub, Config; bucket de logs de auditoria |
 | `mfp-shared` | `us-east-1` | Zona Route 53 do apex (global), artefatos compartilhados |
 | `mfp-dev` / `mfp-prod` | `us-east-1` | Workload completo do ambiente e edge |

@@ -140,6 +140,13 @@ describe('session', () => {
     expect(await mine({ claims })).toMatchObject({ channel: 'mcp', recentPasskeyUntil: null, operator: { factors: { passkeys: 0 } } });
     expect((await mine()).operator.factors.passkeys).toBe(1);
     expect((await mine({ claims })).operator.factors.passkeys).toBe(1);
+
+    // The dashboard counts between the read and the write of the AI client: the count stays.
+    const { get } = api.stores.activity;
+    api.stores.activity.get = async () => ({ lastAccessAt: START, passkeys: 0 });
+    await mine({ claims });
+    api.stores.activity.get = get;
+    expect((await mine({ claims })).operator.factors.passkeys).toBe(1);
   });
 
   it('RF-BKO-ACESSO-005 C02 asks for a new sign-in after 8 hours', async () => {

@@ -18,7 +18,7 @@ export class ApiOperatorPasskeys implements OperatorPasskeys {
     if (this.#ready.has(operator.id)) return true;
     const answer = await this.#api.send({ method: 'GET', path: PATH, accessToken: operator.accessToken, ...trace });
     if (!answer) throw serviceUnavailable(false);
-    if (answer.status !== 200) throw failureOf(answer, { confirmation: 'none' }, false);
+    if (answer.status !== 200) throw failureOf(answer, { confirmation: 'none' });
     const { operator: profile } = (answer.body ?? {}) as { readonly operator?: { readonly factors?: { readonly passkeys?: number } } };
     if (!profile?.factors?.passkeys) return false;
     this.#ready.add(operator.id);

@@ -221,7 +221,7 @@
     "ios"
    ],
    "web": {
-    "rota": "assistant",
+    "rota": "assistant?state=desfeito",
     "tamanhos": [
      "compact",
      "medium",
@@ -251,7 +251,7 @@
     "ios"
    ],
    "web": {
-    "rota": "assistant",
+    "rota": "assistant?state=escolha",
     "tamanhos": [
      "compact",
      "medium",
@@ -343,7 +343,8 @@
      "medium",
      "expanded",
      "large"
-    ]
+    ],
+    "passos": [{"esperar": "Convite cancelado."}, {"topo": true}, {"pausa": 200}]
    },
    "como_chegar": "Aba Assistente, com a conversa gravada `confirmada` dos dados de exemplo (04-assistente-ia.json): Confirmada, com resultado"
   },
@@ -914,12 +915,23 @@
     "ios"
    ],
    "web": {
-    "rota": "assistant",
+    "rota": "assistant?state=plano",
     "tamanhos": [
      "compact",
      "medium",
      "expanded",
      "large"
+    ],
+    "passos": [
+     {
+      "esperar": "Força 4 dias"
+     },
+     {
+      "topo": true
+     },
+     {
+      "pausa": 200
+     }
     ]
    },
    "como_chegar": "Aba Assistente, com a conversa gravada `plano` dos dados de exemplo (04-assistente-ia.json): Proposta de plano de treino"
@@ -941,12 +953,26 @@
     "ios"
    ],
    "web": {
-    "rota": "assistant",
+    "rota": "assistant?state=ajustar",
     "tamanhos": [
      "compact",
      "medium",
      "expanded",
      "large"
+    ],
+    "passos": [
+     {
+      "clicar": "Ajustar"
+     },
+     {
+      "desfocar": true
+     },
+     {
+      "topo": true
+     },
+     {
+      "pausa": 200
+     }
     ]
    },
    "como_chegar": "Aba Assistente, com a conversa gravada `ajustar` dos dados de exemplo (04-assistente-ia.json): Ajustar a proposta"
@@ -968,12 +994,23 @@
     "ios"
    ],
    "web": {
-    "rota": "assistant",
+    "rota": "assistant?state=plano-ajustado",
     "tamanhos": [
      "compact",
      "medium",
      "expanded",
      "large"
+    ],
+    "passos": [
+     {
+      "esperar": "Força 3 dias"
+     },
+     {
+      "topo": true
+     },
+     {
+      "pausa": 200
+     }
     ]
    },
    "como_chegar": "Aba Assistente, com a conversa gravada `plano-ajustado` dos dados de exemplo (04-assistente-ia.json): Proposta substituída por outra"
@@ -995,12 +1032,23 @@
     "ios"
    ],
    "web": {
-    "rota": "assistant",
+    "rota": "assistant?state=plano-salvo",
     "tamanhos": [
      "compact",
      "medium",
      "expanded",
      "large"
+    ],
+    "passos": [
+     {
+      "esperar": "Plano salvo"
+     },
+     {
+      "topo": true
+     },
+     {
+      "pausa": 200
+     }
     ]
    },
    "como_chegar": "Aba Assistente, com a conversa gravada `plano-salvo` dos dados de exemplo (04-assistente-ia.json): Plano salvo"
@@ -1022,12 +1070,23 @@
     "ios"
    ],
    "web": {
-    "rota": "assistant",
+    "rota": "assistant?state=plano-dependente",
     "tamanhos": [
      "compact",
      "medium",
      "expanded",
      "large"
+    ],
+    "passos": [
+     {
+      "esperar": "Lia em casa"
+     },
+     {
+      "topo": true
+     },
+     {
+      "pausa": 200
+     }
     ]
    },
    "como_chegar": "Aba Assistente, com a conversa gravada `plano-dependente` dos dados de exemplo (04-assistente-ia.json): Plano para a Lia"
@@ -1049,12 +1108,23 @@
     "ios"
    ],
    "web": {
-    "rota": "assistant",
+    "rota": "assistant?state=plano-expirado",
     "tamanhos": [
      "compact",
      "medium",
      "expanded",
      "large"
+    ],
+    "passos": [
+     {
+      "esperar": "Esta proposta expirou"
+     },
+     {
+      "topo": true
+     },
+     {
+      "pausa": 200
+     }
     ]
    },
    "como_chegar": "Aba Assistente, com a conversa gravada `plano-expirado` dos dados de exemplo (04-assistente-ia.json): Proposta expirada"
@@ -1076,12 +1146,23 @@
     "ios"
    ],
    "web": {
-    "rota": "assistant",
+    "rota": "assistant?state=plano-descartado",
     "tamanhos": [
      "compact",
      "medium",
      "expanded",
      "large"
+    ],
+    "passos": [
+     {
+      "esperar": "Descartada"
+     },
+     {
+      "topo": true
+     },
+     {
+      "pausa": 200
+     }
     ]
    },
    "como_chegar": "Aba Assistente, com a conversa gravada `plano-descartado` dos dados de exemplo (04-assistente-ia.json): Proposta descartada"
@@ -1103,12 +1184,23 @@
     "ios"
    ],
    "web": {
-    "rota": "assistant",
+    "rota": "assistant?state=plano-falha",
     "tamanhos": [
      "compact",
      "medium",
      "expanded",
      "large"
+    ],
+    "passos": [
+     {
+      "esperar": "Tentar de novo"
+     },
+     {
+      "topo": true
+     },
+     {
+      "pausa": 200
+     }
     ]
    },
    "como_chegar": "Aba Assistente, com a conversa gravada `plano-falha` dos dados de exemplo (04-assistente-ia.json): Falha ao salvar o plano"
@@ -1130,7 +1222,7 @@
     "ios"
    ],
    "web": {
-    "rota": "assistant",
+    "rota": "assistant?state=plano-recusado",
     "tamanhos": [
      "compact",
      "medium",
@@ -1158,12 +1250,23 @@
     "ios"
    ],
    "web": {
-    "rota": "assistant",
+    "rota": "assistant?state=refeicao",
     "tamanhos": [
      "compact",
      "medium",
      "expanded",
      "large"
+    ],
+    "passos": [
+     {
+      "esperar": "Registrar"
+     },
+     {
+      "topo": true
+     },
+     {
+      "pausa": 200
+     }
     ]
    },
    "como_chegar": "Aba Assistente, com a conversa gravada `refeicao` dos dados de exemplo (04-assistente-ia.json): Proposta de refeição"
@@ -1186,12 +1289,23 @@
     "ios"
    ],
    "web": {
-    "rota": "assistant",
+    "rota": "assistant?state=refeicao-marcas",
     "tamanhos": [
      "compact",
      "medium",
      "expanded",
      "large"
+    ],
+    "passos": [
+     {
+      "esperar": "Medida padrão"
+     },
+     {
+      "topo": true
+     },
+     {
+      "pausa": 200
+     }
     ]
    },
    "como_chegar": "Aba Assistente, com a conversa gravada `refeicao-marcas` dos dados de exemplo (04-assistente-ia.json): Medida padrão e item não encontrado"
@@ -1214,12 +1328,23 @@
     "ios"
    ],
    "web": {
-    "rota": "assistant",
+    "rota": "assistant?state=refeicao-dependente",
     "tamanhos": [
      "compact",
      "medium",
      "expanded",
      "large"
+    ],
+    "passos": [
+     {
+      "esperar": "Para Lia"
+     },
+     {
+      "topo": true
+     },
+     {
+      "pausa": 200
+     }
     ]
    },
    "como_chegar": "Aba Assistente, com a conversa gravada `refeicao-dependente` dos dados de exemplo (04-assistente-ia.json): Refeição da Lia, com aviso de restrição"
@@ -1241,12 +1366,23 @@
     "ios"
    ],
    "web": {
-    "rota": "assistant",
+    "rota": "assistant?state=refeicao-registrada",
     "tamanhos": [
      "compact",
      "medium",
      "expanded",
      "large"
+    ],
+    "passos": [
+     {
+      "esperar": "Registrada"
+     },
+     {
+      "topo": true
+     },
+     {
+      "pausa": 200
+     }
     ]
    },
    "como_chegar": "Aba Assistente, com a conversa gravada `refeicao-registrada` dos dados de exemplo (04-assistente-ia.json): Refeição registrada"
@@ -1268,12 +1404,23 @@
     "ios"
    ],
    "web": {
-    "rota": "assistant",
+    "rota": "assistant?state=refeicao-falha",
     "tamanhos": [
      "compact",
      "medium",
      "expanded",
      "large"
+    ],
+    "passos": [
+     {
+      "esperar": "Tentar de novo"
+     },
+     {
+      "topo": true
+     },
+     {
+      "pausa": 200
+     }
     ]
    },
    "como_chegar": "Aba Assistente, com a conversa gravada `refeicao-falha` dos dados de exemplo (04-assistente-ia.json): Falha ao registrar"
@@ -1295,7 +1442,7 @@
     "ios"
    ],
    "web": {
-    "rota": "assistant",
+    "rota": "assistant?state=planejado",
     "tamanhos": [
      "compact",
      "medium",
@@ -1322,7 +1469,7 @@
     "ios"
    ],
    "web": {
-    "rota": "assistant",
+    "rota": "assistant?state=receita-foto",
     "tamanhos": [
      "compact",
      "medium",
@@ -1351,13 +1498,14 @@
     "ios"
    ],
    "web": {
-    "rota": "assistant",
+    "rota": "assistant?state=receita",
     "tamanhos": [
      "compact",
      "medium",
      "expanded",
      "large"
-    ]
+    ],
+    "passos": [{"esperar": "Ajustar"}, {"topo": true}, {"pausa": 200}]
    },
    "como_chegar": "Aba Assistente, com a conversa gravada `receita` dos dados de exemplo (04-assistente-ia.json): Proposta de receita com ingredientes a resolver"
   },
@@ -1378,13 +1526,14 @@
     "ios"
    ],
    "web": {
-    "rota": "assistant",
+    "rota": "assistant?state=receita-pronta",
     "tamanhos": [
      "compact",
      "medium",
      "expanded",
      "large"
-    ]
+    ],
+    "passos": [{"esperar": "Ajustar"}, {"topo": true}, {"pausa": 200}]
    },
    "como_chegar": "Aba Assistente, com a conversa gravada `receita-pronta` dos dados de exemplo (04-assistente-ia.json): Proposta de receita pronta para salvar"
   },
@@ -1405,13 +1554,14 @@
     "ios"
    ],
    "web": {
-    "rota": "assistant",
+    "rota": "assistant?state=receita-salva",
     "tamanhos": [
      "compact",
      "medium",
      "expanded",
      "large"
-    ]
+    ],
+    "passos": [{"esperar": "Receita salva"}, {"topo": true}, {"pausa": 200}]
    },
    "como_chegar": "Aba Assistente, com a conversa gravada `receita-salva` dos dados de exemplo (04-assistente-ia.json): Receita salva"
   },
@@ -1432,7 +1582,7 @@
     "ios"
    ],
    "web": {
-    "rota": "assistant",
+    "rota": "assistant?state=foto-ilegivel",
     "tamanhos": [
      "compact",
      "medium",
@@ -1459,7 +1609,7 @@
     "ios"
    ],
    "web": {
-    "rota": "assistant",
+    "rota": "assistant?state=foto-recusada",
     "tamanhos": [
      "compact",
      "medium",
@@ -1487,12 +1637,23 @@
     "ios"
    ],
    "web": {
-    "rota": "assistant",
+    "rota": "assistant?state=cardapio",
     "tamanhos": [
      "compact",
      "medium",
      "expanded",
      "large"
+    ],
+    "passos": [
+     {
+      "esperar": "Revisar"
+     },
+     {
+      "topo": true
+     },
+     {
+      "pausa": 200
+     }
     ]
    },
    "como_chegar": "Aba Assistente, com a conversa gravada `cardapio` dos dados de exemplo (04-assistente-ia.json): Cardápio com pedidos"
@@ -1514,12 +1675,23 @@
     "ios"
    ],
    "web": {
-    "rota": "assistant",
+    "rota": "assistant?state=cardapio-avisos",
     "tamanhos": [
      "compact",
      "medium",
      "expanded",
      "large"
+    ],
+    "passos": [
+     {
+      "esperar": "Revisar"
+     },
+     {
+      "topo": true
+     },
+     {
+      "pausa": 200
+     }
     ]
    },
    "como_chegar": "Aba Assistente, com a conversa gravada `cardapio-avisos` dos dados de exemplo (04-assistente-ia.json): Pedido que não pôde ser atendido"
@@ -1541,12 +1713,23 @@
     "ios"
    ],
    "web": {
-    "rota": "assistant",
+    "rota": "assistant?state=cardapio-recusado",
     "tamanhos": [
      "compact",
      "medium",
      "expanded",
      "large"
+    ],
+    "passos": [
+     {
+      "esperar": "Não tenho como"
+     },
+     {
+      "topo": true
+     },
+     {
+      "pausa": 200
+     }
     ]
    },
    "como_chegar": "Aba Assistente, com a conversa gravada `cardapio-recusado` dos dados de exemplo (04-assistente-ia.json): Pedido que o app não sabe aplicar"
@@ -1604,12 +1787,23 @@
     "ios"
    ],
    "web": {
-    "rota": "assistant",
+    "rota": "assistant?state=cartao-dia",
     "tamanhos": [
      "compact",
      "medium",
      "expanded",
      "large"
+    ],
+    "passos": [
+     {
+      "esperar": "Abrir diário"
+     },
+     {
+      "topo": true
+     },
+     {
+      "pausa": 200
+     }
     ]
    },
    "como_chegar": "Aba Assistente, com a conversa gravada `cartao-dia` dos dados de exemplo (04-assistente-ia.json): Cartão: resumo do dia"
@@ -1631,12 +1825,23 @@
     "ios"
    ],
    "web": {
-    "rota": "assistant",
+    "rota": "assistant?state=cartao-dia-vazio",
     "tamanhos": [
      "compact",
      "medium",
      "expanded",
      "large"
+    ],
+    "passos": [
+     {
+      "esperar": "Nada registrado hoje."
+     },
+     {
+      "topo": true
+     },
+     {
+      "pausa": 200
+     }
     ]
    },
    "como_chegar": "Aba Assistente, com a conversa gravada `cartao-dia-vazio` dos dados de exemplo (04-assistente-ia.json): Cartão: dia sem registros"
@@ -1658,12 +1863,23 @@
     "ios"
    ],
    "web": {
-    "rota": "assistant",
+    "rota": "assistant?state=cartao-dia-dependente",
     "tamanhos": [
      "compact",
      "medium",
      "expanded",
      "large"
+    ],
+    "passos": [
+     {
+      "esperar": "Abrir diário"
+     },
+     {
+      "topo": true
+     },
+     {
+      "pausa": 200
+     }
     ]
    },
    "como_chegar": "Aba Assistente, com a conversa gravada `cartao-dia-dependente` dos dados de exemplo (04-assistente-ia.json): Cartão: dia da Lia"
@@ -1685,12 +1901,23 @@
     "ios"
    ],
    "web": {
-    "rota": "assistant",
+    "rota": "assistant?state=cartao-cardapio",
     "tamanhos": [
      "compact",
      "medium",
      "expanded",
      "large"
+    ],
+    "passos": [
+     {
+      "esperar": "Abrir cardápio"
+     },
+     {
+      "topo": true
+     },
+     {
+      "pausa": 200
+     }
     ]
    },
    "como_chegar": "Aba Assistente, com a conversa gravada `cartao-cardapio` dos dados de exemplo (04-assistente-ia.json): Cartão: cardápio da semana"
@@ -1712,12 +1939,23 @@
     "ios"
    ],
    "web": {
-    "rota": "assistant",
+    "rota": "assistant?state=cartao-medida",
     "tamanhos": [
      "compact",
      "medium",
      "expanded",
      "large"
+    ],
+    "passos": [
+     {
+      "esperar": "Abrir medidas"
+     },
+     {
+      "topo": true
+     },
+     {
+      "pausa": 200
+     }
     ]
    },
    "como_chegar": "Aba Assistente, com a conversa gravada `cartao-medida` dos dados de exemplo (04-assistente-ia.json): Cartão: evolução do peso"
@@ -1741,12 +1979,23 @@
     "ios"
    ],
    "web": {
-    "rota": "assistant",
+    "rota": "assistant?state=treino-hoje",
     "tamanhos": [
      "compact",
      "medium",
      "expanded",
      "large"
+    ],
+    "passos": [
+     {
+      "esperar": "Começar treino"
+     },
+     {
+      "topo": true
+     },
+     {
+      "pausa": 200
+     }
     ]
    },
    "como_chegar": "Aba Assistente, com a conversa gravada `treino-hoje` dos dados de exemplo (04-assistente-ia.json) e o retrato de sessão de treino correspondente (`sessoes_de_treino`): Cartão: treino de hoje, com Começar treino"
@@ -1756,10 +2005,12 @@
    "tela": "Assistente",
    "estado": "foto-anexada",
    "rfs": [
-    "RF-IA-CONVERSA-014"
+    "RF-IA-CONVERSA-014",
+    "RF-IA-RECEITA-001"
    ],
    "criterios": [
-    "RF-IA-CONVERSA-014:C01"
+    "RF-IA-CONVERSA-014:C01",
+    "RF-IA-RECEITA-001:C09"
    ],
    "descricao": "Foto anexada, antes de enviar",
    "plataformas": [
@@ -1768,7 +2019,7 @@
     "ios"
    ],
    "web": {
-    "rota": "assistant",
+    "rota": "assistant?state=foto-anexada",
     "tamanhos": [
      "compact",
      "medium",
@@ -1797,7 +2048,35 @@
     "ios"
    ],
    "web": {
-    "rota": "assistant",
+    "rota": "assistant?state=foto-prato",
+    "tamanhos": [
+     "compact",
+     "medium",
+     "expanded",
+     "large"
+    ],
+    "passos": [{"esperar": "Ajustar"}, {"topo": true}, {"pausa": 200}]
+   },
+   "como_chegar": "Aba Assistente, com a conversa gravada `foto-prato` dos dados de exemplo (04-assistente-ia.json): Foto do prato vira proposta de registro"
+  },
+  {
+   "id": "assistente-foto-historico",
+   "tela": "Assistente",
+   "estado": "foto-ilegivel",
+   "rfs": [
+    "RF-IA-CONVERSA-014"
+   ],
+   "criterios": [
+    "RF-IA-CONVERSA-014:C10"
+   ],
+   "descricao": "Conversa com foto reaberta em outro aparelho: só a marca",
+   "plataformas": [
+    "web",
+    "and",
+    "ios"
+   ],
+   "web": {
+    "rota": "assistant?state=foto-historico",
     "tamanhos": [
      "compact",
      "medium",
@@ -1805,7 +2084,8 @@
      "large"
     ]
    },
-   "como_chegar": "Aba Assistente, com a conversa gravada `foto-prato` dos dados de exemplo (04-assistente-ia.json): Foto do prato vira proposta de registro"
+   "so_evidencia": ["web", "and", "ios"],
+   "como_chegar": "Aba Assistente, com a conversa `foto-ilegivel` aberta sem a foto no aparelho: a marca \"Foto enviada\" fica no lugar da miniatura"
   },
   {
    "id": "assistente-foto-embalagem",
@@ -1825,7 +2105,7 @@
     "ios"
    ],
    "web": {
-    "rota": "assistant",
+    "rota": "assistant?state=foto-embalagem",
     "tamanhos": [
      "compact",
      "medium",
@@ -1852,7 +2132,7 @@
     "ios"
    ],
    "web": {
-    "rota": "assistant",
+    "rota": "assistant?state=foto-equipamento",
     "tamanhos": [
      "compact",
      "medium",
@@ -1879,7 +2159,7 @@
     "ios"
    ],
    "web": {
-    "rota": "assistant",
+    "rota": "assistant?state=foto-saude",
     "tamanhos": [
      "compact",
      "medium",
@@ -1962,7 +2242,7 @@
     "ios"
    ],
    "web": {
-    "rota": "assistant",
+    "rota": "assistant?state=avaliada",
     "tamanhos": [
      "compact",
      "medium",
@@ -1990,13 +2270,14 @@
     "ios"
    ],
    "web": {
-    "rota": "assistant",
+    "rota": "assistant?state=nao-ajudou",
     "tamanhos": [
      "compact",
      "medium",
      "expanded",
      "large"
-    ]
+    ],
+    "passos": [{"clicar": "Não ajudou"}, {"clicar": "Não entendeu o pedido"}, {"desfocar": true}]
    },
    "como_chegar": "Aba Assistente, com a conversa gravada `nao-ajudou` dos dados de exemplo (04-assistente-ia.json): Não ajudou: motivo e envio da conversa"
   },
@@ -2018,12 +2299,23 @@
     "ios"
    ],
    "web": {
-    "rota": "assistant",
+    "rota": "assistant?state=limite-tentativas",
     "tamanhos": [
      "compact",
      "medium",
      "expanded",
      "large"
+    ],
+    "passos": [
+     {
+      "esperar": "Tentar de novo"
+     },
+     {
+      "topo": true
+     },
+     {
+      "pausa": 200
+     }
     ]
    },
    "como_chegar": "Aba Assistente, com a conversa gravada `limite-tentativas` dos dados de exemplo (04-assistente-ia.json): Limite de tentativas atingido"
@@ -2045,12 +2337,23 @@
     "ios"
    ],
    "web": {
-    "rota": "assistant",
+    "rota": "assistant?state=proposta-nao-fechou",
     "tamanhos": [
      "compact",
      "medium",
      "expanded",
      "large"
+    ],
+    "passos": [
+     {
+      "esperar": "Tentar de novo"
+     },
+     {
+      "topo": true
+     },
+     {
+      "pausa": 200
+     }
     ]
    },
    "como_chegar": "Aba Assistente, com a conversa gravada `proposta-nao-fechou` dos dados de exemplo (04-assistente-ia.json): Proposta que não fechou"

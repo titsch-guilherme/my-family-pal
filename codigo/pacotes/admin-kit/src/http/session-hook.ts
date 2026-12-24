@@ -1,5 +1,5 @@
 import { buildActor, type ServiceApp } from '@mfp/service-kit';
-import { DomainError, UnauthorizedError } from '@mfp/service-kit/errors';
+import { DomainError, ForbiddenError, UnauthorizedError } from '@mfp/service-kit/errors';
 import type { FastifyRequest } from 'fastify';
 import { InactiveOperatorError, assertRole, type Session, type TokenClaims } from '../session.ts';
 import type { Auditor } from './auditor.ts';
@@ -61,6 +61,7 @@ export const installOperatorSession = (app: ServiceApp, { operations, claims, op
       request.operatorSession = session;
       request.actor = buildActor(session.operator.operatorId, {}, undefined, 'admin');
       request.log = request.log.child({ actor_hash: app.mfp.pseudonymize(session.operator.operatorId), channel: session.channel });
+      if (operation.dashboardOnly && session.channel !== 'web') throw new ForbiddenError('Esta operação só existe no painel.', 'dashboard_only');
       assertRole(session, operation.roles);
       assertNoneInUrl(request, operation);
     } catch (error) {
