@@ -5,7 +5,7 @@ import { getMemberPreferences, subscribeMemberPreferences } from '@mfp/web-navig
 import { Fragment, useSyncExternalStore } from 'react';
 import { Link } from 'react-router';
 import { isMet, servingOf, type Coverage, type MenuContext, type MenuMeal } from '../../../domain/menu.ts';
-import { foodPortion, kcalText, macroShares, mealName, memberName, servingText, servingUnit } from './format.ts';
+import { foodPortion, kcalText, macroShares, mealName, memberName, ownAmounts, servingText, servingUnit } from './format.ts';
 import { MoreIcon } from './icons.tsx';
 import { t } from './texts.ts';
 
@@ -30,6 +30,7 @@ export function FamilyMealCard({ meal, context, adjustTo }: { readonly meal: Men
         const servings = servingOf(meal, m.memberId);
         return { name: m.displayName, servings: servingText(servings), tone: toneOf(context, m.memberId), label: t.menu.servingChip(m.displayName, servingText(servings), servingUnit(servings)) };
       })}
+      note={ownAmounts(meal.flexibleIngredients ?? [], context.memberId)}
       action={
         adjustTo ? (
           <Link to={adjustTo} className={iconButtonClass(undefined, undefined, 'mfp-meal-card__action')} aria-label={t.menu.adjustNamed(meal.recipeName)}>

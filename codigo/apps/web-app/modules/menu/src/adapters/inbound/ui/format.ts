@@ -2,8 +2,8 @@
 // macro bar and the service's warning codes (DEC-104).
 
 import type { Macro } from '@mfp/ui';
-import { effectiveUnits, fromSi, getMemberPreferences, shownFood, uiLocale } from '@mfp/web-navigation';
-import { addDays, daysBetween, parseWarning, type FoodServing, type Macros, type Meal, type MenuWarning, type Member } from '../../../domain/menu.ts';
+import { effectiveUnits, fromSi, getMemberPreferences, shownFood, storedFood, uiLocale } from '@mfp/web-navigation';
+import { addDays, daysBetween, parseWarning, type FlexibleIngredient, type FoodServing, type Macros, type Meal, type MenuWarning, type Member } from '../../../domain/menu.ts';
 import { ALLERGENS, DIETS, MEASURE_KINDS, RESTRICTIONS, UNIVERSAL_MEASURES } from '../../../domain/reference-names.generated.ts';
 import type { ShoppingAmount } from '../../../domain/shopping.ts';
 import { t } from './texts.ts';
@@ -68,6 +68,28 @@ export function foodPortion({ quantity, measureName }: FoodServing): string {
   // A measure of the food has its own name; a kind or a universal one comes as an id, in the language of the app.
   const known = [...MEASURE_KINDS, ...UNIVERSAL_MEASURES].some((m) => m.id === measureName);
   return `${num(quantity)} ${known ? nameIn([...MEASURE_KINDS, ...UNIVERSAL_MEASURES], measureName).toLocaleLowerCase(lang()) : measureName}`;
+}
+
+const foodSystem = () => effectiveUnits(getMemberPreferences().preferences.units?.value ?? null, lang()).food;
+
+/** Amount of a flexible ingredient without its unit, as its field shows it: "46", or "1,6" in oz. */
+export const ingredientQuantity = (value: number, unit: 'g' | 'mL'): string => num(shownFood(value, foodSystem(), unit), foodSystem() === 'us' ? 1 : 0);
+/** What was typed in the field, kept in g or mL. */
+export const storedIngredient = (typed: number, unit: 'g' | 'mL'): number => storedFood(typed, foodSystem(), unit);
+/** "46 g", "1,6 oz". */
+export const ingredientAmount = (value: number, unit: 'g' | 'mL'): string =>
+  `${ingredientQuantity(value, unit)} ${foodSystem() === 'us' ? (unit === 'mL' ? t.nutrition.unitFlOz : t.nutrition.unitOz) : unit}`;
+/** "gramas", "mililitros", "onças". */
+export const ingredientUnitName = (unit: 'g' | 'mL'): string =>
+  foodSystem() === 'us' ? (unit === 'mL' ? t.nutrition.fluidOunces : t.nutrition.ounces) : nameIn(UNIVERSAL_MEASURES, unit === 'mL' ? 'milliliter' : 'gram').toLocaleLowerCase(lang());
+
+/** RN-ALI-CARDAPIO-018: "Para você: 60 g de arroz branco cru", only what differs from the recipe; `null` without any. */
+export function ownAmounts(ingredients: ReadonlyArray<FlexibleIngredient>, memberId: string): string | null {
+  const own = ingredients.flatMap((i) => {
+    const mine = i.members.find((m) => m.memberId === memberId);
+    return mine?.adjusted ? [t.menu.amountOfFood(ingredientAmount(mine.amount, i.unit), i.name.charAt(0).toLocaleLowerCase(lang()) + i.name.slice(1))] : [];
+  });
+  return own.length > 0 ? t.menu.ownAmounts(listText(own)) : null;
 }
 
 /** Plural of a measure in the UI language ("grande" → "grandes", "porção" → "porções"); sizes and compound names stay as they are in en-US. */

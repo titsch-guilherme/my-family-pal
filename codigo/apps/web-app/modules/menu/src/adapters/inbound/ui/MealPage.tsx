@@ -1,15 +1,16 @@
 // Adjust a meal of the menu (prototype Cardapio, states refeicao and duplicarRefeicao): swap the recipe, change each
-// member's serving, repeat it on other days or leave it empty. RF-ALI-CARDAPIO-004, -010 and RF-ALI-RESTRICAO-004 C04.
+// member's serving and flexible ingredients, repeat it on other days or leave it empty. RF-ALI-CARDAPIO-004, -010, -014
+// and RF-ALI-RESTRICAO-004 C04.
 
 import { ActionDock, Banner, BannerIcon, Button, Checkbox, Dialog, EmptyState, Field, ListItem, Screen, Sheet, useSnackbar } from '@mfp/ui';
 import { routes } from '@mfp/web-navigation';
 import { useEffect, useRef, useState } from 'react';
 import { useNavigate, useSearchParams } from 'react-router';
 import { useMenuGateway } from '../../../di/menu-dependencies.tsx';
-import { isDate, isPastWeek, MEALS, mondayOf, parseServing, servingOf, weekDays, type Meal, type MemberRestrictions, type MenuContext, type MenuMeal, type RecipeInfo, type RecipeOption } from '../../../domain/menu.ts';
+import { isDate, isPastWeek, MEALS, mondayOf, parseAmount, parseServing, servingOf, weekDays, type FlexibleIngredient, type Meal, type MemberRestrictions, type MenuContext, type MenuMeal, type RecipeInfo, type RecipeOption } from '../../../domain/menu.ts';
 import { RESTRICTIONS } from '../../../domain/reference-names.generated.ts';
 import { commandErrorText } from './error-text.ts';
-import { allergenName, dayLong, dietName, kcalText, mealInText, mealName, memberName, restrictionName, servingText, weekdayInText } from './format.ts';
+import { allergenName, dayLong, dietName, ingredientAmount, ingredientQuantity, ingredientUnitName, kcalText, listText, mealInText, mealName, memberName, restrictionName, servingText, storedIngredient, weekdayInText } from './format.ts';
 import { SearchIcon, WARNING_PATH } from './icons.tsx';
 import { Loading, MenuBar } from './MenuBar.tsx';
 import { FamilyMealCard } from './menu-view.tsx';
@@ -72,6 +73,8 @@ function MealEditor({ context, menuId, meal, today, back }: { readonly context: 
   const [recipeId, setRecipeId] = useState(meal.recipeId);
   const served = () => Object.fromEntries(context.members.map((m) => [m.memberId, servingText(servingOf(meal, m.memberId))]));
   const [texts, setTexts] = useState<Record<string, string>>(served);
+  // What was typed for the flexible ingredients, by `amountKey`; the others show what the menu has.
+  const [amountTexts, setAmountTexts] = useState<Record<string, string>>({});
   // The menu is read again after a save (the projection lags, DIV-207): a newer serving replaces the field only where
   // the person has not typed, so a late read never overwrites what was typed (revisão do PR 310).
   const seeded = useRef<Record<string, string>>(texts);
@@ -90,22 +93,38 @@ function MealEditor({ context, menuId, meal, today, back }: { readonly context: 
   const recipe = useDishInfo(context, recipeId, meal.itemKind === 'food' && recipeId === meal.recipeId);
   const restrictions = useRestrictions(context, context.members.map((m) => m.memberId));
   const chosen = recipes.data?.find((r) => r.recipeId === recipeId);
-  const shown: MenuMeal = recipeId === meal.recipeId || !chosen ? meal : { ...meal, itemKind: 'recipe', serving: undefined, recipeId, recipeName: chosen.name, perServing: { ...meal.perServing, kcal: chosen.kcal } };
+  const shown: MenuMeal = recipeId === meal.recipeId || !chosen ? meal : { ...meal, itemKind: 'recipe', serving: undefined, flexibleIngredients: undefined, recipeId, recipeName: chosen.name, perServing: { ...meal.perServing, kcal: chosen.kcal } };
 
   const parsed = Object.fromEntries(Object.entries(texts).map(([id, text]) => [id, parseServing(text)]));
-  const invalid = Object.values(parsed).some((v) => v === null);
+  const flexible = shown.flexibleIngredients ?? [];
+  const amounts = flexible.flatMap((i) =>
+    i.members.flatMap(({ memberId, amount }) => {
+      const text = amountTexts[amountKey(i.foodId, memberId)];
+      if (text === undefined || text === ingredientQuantity(amount, i.unit)) return [];
+      const typed = parseAmount(text);
+      return [{ memberId, foodId: i.foodId, amount: typed === null ? null : storedIngredient(typed, i.unit) }];
+    }),
+  );
+  const changedAmounts = amounts.filter((a) => a.amount !== null) as Array<{ memberId: string; foodId: string; amount: number }>;
+  const invalid = Object.values(parsed).some((v) => v === null) || changedAmounts.length < amounts.length;
   const changed = context.members
     .filter((m) => parsed[m.memberId] !== null && parsed[m.memberId] !== servingOf(meal, m.memberId))
     .map((m) => ({ memberId: m.memberId, servings: parsed[m.memberId]! }));
 
   const save = async () => {
     if (invalid) return;
-    if (changed.length === 0 && recipeId === meal.recipeId) {
+    if (changed.length === 0 && changedAmounts.length === 0 && recipeId === meal.recipeId) {
       void navigate(back);
       return;
     }
     const done = await action.run(() =>
-      gateway.updateMeal(context.familyId, menuId, { date: meal.date, meal: meal.meal, ...(recipeId !== meal.recipeId ? { recipeId } : {}), ...(changed.length ? { servings: changed } : {}) }),
+      gateway.updateMeal(context.familyId, menuId, {
+        date: meal.date,
+        meal: meal.meal,
+        ...(recipeId !== meal.recipeId ? { recipeId } : {}),
+        ...(changed.length ? { servings: changed } : {}),
+        ...(changedAmounts.length ? { ingredientAmounts: changedAmounts } : {}),
+      }),
     );
     if (done.ok) {
       if (changed.length || recipeId !== meal.recipeId) remember(context.familyId, menuId, meal, changed, recipeId !== meal.recipeId);
@@ -192,6 +211,9 @@ function MealEditor({ context, menuId, meal, today, back }: { readonly context: 
           </div>
           <p className="mfp-nutri-note">{t.menu.servingsHint}</p>
         </section>
+        {flexible.length > 0 ? (
+          <FlexiblePanel context={context} ingredients={flexible} texts={amountTexts} onChange={(key, text) => setAmountTexts((s) => ({ ...s, [key]: text }))} />
+        ) : null}
         <ul className="mfp-list">
           <li>
             <ListItem as="button" title={t.menu.swapRecipe} onClick={() => setSheet('swap')} />
@@ -235,6 +257,55 @@ function MealEditor({ context, menuId, meal, today, back }: { readonly context: 
       />
       {sheet === 'repeat' ? <RepeatMealSheet meal={meal} today={today} busy={action.busy} onClose={() => setSheet(null)} onRepeat={(dates) => void repeat(dates)} /> : null}
     </Screen>
+  );
+}
+
+const amountKey = (foodId: string, memberId: string) => `${foodId}:${memberId}`;
+
+/** "Ingredientes flexíveis": the recipe's amount, each member's and how much to prepare (RN-ALI-CARDAPIO-018). */
+function FlexiblePanel(props: { readonly context: MenuContext; readonly ingredients: ReadonlyArray<FlexibleIngredient>; readonly texts: Readonly<Record<string, string>>; readonly onChange: (key: string, text: string) => void }) {
+  const { context, texts } = props;
+  const units = [...new Set(props.ingredients.map((i) => ingredientUnitName(i.unit)))];
+  return (
+    <section className="mfp-nutri-panel" aria-label={t.menu.flexibleIngredients}>
+      <h2>{t.menu.flexibleIngredients}</h2>
+      <p className="mfp-nutri-note">{t.menu.flexibleHint(listText(units))}</p>
+      {props.ingredients.map((i) => {
+        // What was not typed keeps its exact amount: 46.25 g shows as 46 and still adds up as 46.25.
+        const eaten = i.members.map((m) => {
+          const shown = ingredientQuantity(m.amount, i.unit);
+          const text = texts[amountKey(i.foodId, m.memberId)] ?? shown;
+          const typed = parseAmount(text);
+          return { ...m, text, amount: text === shown ? m.amount : typed === null ? null : storedIngredient(typed, i.unit) };
+        });
+        return (
+          <div key={i.foodId} className="mfp-nutri-stack">
+            <div>
+              <h3>{i.name}</h3>
+              <p className="mfp-nutri-note">{t.menu.flexibleInRecipe(ingredientAmount(i.amountPerServing, i.unit))}</p>
+            </div>
+            <div className="mfp-nutri-members">
+              {eaten.map((m) => {
+                const name = memberName(context.members, m.memberId, context.memberId);
+                return (
+                  <Field
+                    key={m.memberId}
+                    label={name}
+                    aria-label={t.menu.flexibleFor(i.name, name, ingredientUnitName(i.unit))}
+                    inputMode="decimal"
+                    value={m.text}
+                    help={m.manual ? t.menu.manualServing : undefined}
+                    error={m.amount === null ? t.menu.flexibleInvalid : undefined}
+                    onChange={(e) => props.onChange(amountKey(i.foodId, m.memberId), e.target.value)}
+                  />
+                );
+              })}
+            </div>
+            <p className="mfp-nutri-note">{t.menu.flexibleTotal(ingredientAmount(eaten.reduce((sum, m) => sum + (m.amount ?? 0), 0), i.unit))}</p>
+          </div>
+        );
+      })}
+    </section>
   );
 }
 
