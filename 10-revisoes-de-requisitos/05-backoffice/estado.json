@@ -2035,6 +2035,20 @@
           "hash": "42783bbbe5c9863a",
           "hash_anterior": "cfcb1d736d744ca9",
           "feedback": "correção mecânica (DEC-054: correção mecânica; os campos vêm da DEC-1403); DIV-1403"
+        },
+        {
+          "rodada": "2026-12-24-r50",
+          "data": "2026-12-24",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: correção mecânica; os campos vêm da DEC-1403",
+          "divergencias": [
+            "DIV-1403"
+          ],
+          "hash": "f0b47fa347cacf2a",
+          "hash_anterior": "1780f90a876e7051",
+          "feedback": "correção mecânica (DEC-054: correção mecânica; os campos vêm da DEC-1403); DIV-1403"
         }
       ],
       "decisao": "aprovado",
@@ -2042,7 +2056,7 @@
       "data": "2026-12-24",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "1780f90a876e7051"
+      "hash": "f0b47fa347cacf2a"
     },
     "ADR:ADR-0060": {
       "tipo": "ADR",
