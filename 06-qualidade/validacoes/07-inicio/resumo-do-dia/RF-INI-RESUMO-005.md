@@ -45,6 +45,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 |---|---|---|---|---|---|---|
 | C01 Abrir o assistente pelo Início | web | mockado (Testing Library, gateway simulado) | `codigo/apps/web-app/modules/home/tests/inicio-tela.test.tsx` | Local (Vitest) | E5 | passou |
 | C01 Abrir o assistente pelo Início | web | mockado (Testing Library, gateway simulado) | `codigo/apps/web-app/modules/assistant/tests/assistente-tela.test.tsx` | Local (Vitest) | E5 | passou |
+| C01 Abrir o assistente pelo Início | web | E2E caixa preta (Playwright, contra dev) | `codigo/e2e-web/journeys/07-inicio/01-inicio-do-adulto.spec.mjs` | dev | E6 | passou |
 | C01 Abrir o assistente pelo Início | and | mockado | `codigo/apps/app-android/feature/home/src/test/kotlin/com/myfamilypal/feature/home/HomeScreenTest.kt` | Local (JVM, Gradle) | E2 | passou |
 | C01 Abrir o assistente pelo Início | ios | mockado | `codigo/apps/app-ios/Packages/Features/Home/Tests/MFPFeatureHomeTests/HomeScreenTests.swift` | Local (swift test, macOS) | E3 | passou |
 
@@ -59,6 +60,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E3 | 2026-12-14 | `5eb217e1d` | Local (swift test, macOS) | passou | PR titsch-guilherme/my-family-pal#213; anexos em `06-qualidade/auditorias-de-desenvolvimento/07-inicio/_local/` |
 | E4 | 2026-12-23 | `04e9ebdfb` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#468; anexos em `06-qualidade/auditorias-de-desenvolvimento/07-inicio/_local/` |
 | E5 | 2026-12-24 | `b32886b4b` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#570; módulos `home` (161 testes) e `assistant` (105) |
+| E6 | 2026-12-24 | `35317156c` | dev | passou | PR titsch-guilherme/my-family-pal#NNN; jornada web 07/01 no app publicado (`f8e004866`), três passadas |
 
 ## 3. RNF verificados junto
 
