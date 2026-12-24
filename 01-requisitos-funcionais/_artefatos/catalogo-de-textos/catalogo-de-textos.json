@@ -20425,7 +20425,8 @@
       "destinos": [
         "android:goals",
         "ios:goals",
-        "web:goals"
+        "web:goals",
+        "web:assistant"
       ]
     },
     "progress.deleteBody": {

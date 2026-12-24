@@ -20,7 +20,11 @@ export interface ResultCardPart {
   readonly domain: 'family' | 'nutrition' | 'health';
   readonly title: string;
   readonly meta?: string;
+  /** Whose data it is, when not the person's. */
+  readonly target?: { readonly memberId: string; readonly displayName: string };
   readonly link?: CardLink;
+  /** Only a simple record has it, and for a while (RN-IA-CONVERSA-006). */
+  readonly undo?: { readonly state: 'available' | 'done' | 'expired' };
 }
 export interface NoticePart {
   readonly type: 'notice';
@@ -83,6 +87,10 @@ export interface Conversation {
   readonly activity?: string;
   /** Card whose touch is on its way to the service. */
   readonly deciding?: string;
+  /** Card being undone: the id of its action. */
+  readonly undoing?: string;
+  /** Card the service did not undo, until another try. */
+  readonly notUndone?: string;
   /** What is on the screen may not be what was done (a cut, or "Parar"): the service has to be read again. */
   readonly outdated?: boolean;
 }
@@ -119,6 +127,21 @@ export function decided({ deciding, ...conversation }: Conversation, resolution:
   return resolution && deciding ? withCards(next, resolution === 'failed' ? 'confirmed' : resolution, deciding) : next;
 }
 
+/** What the service made of "Desfazer". `undefined`: no answer came back, and only reading again tells. */
+export type UndoResult = 'done' | 'expired' | 'refused' | undefined;
+
+export const undoing = ({ notUndone: _, ...conversation }: Conversation, actionId: string): Conversation => ({ ...conversation, undoing: actionId });
+
+export function undone({ undoing: actionId, ...conversation }: Conversation, result: UndoResult): Conversation {
+  if (!actionId || !result) return { ...conversation, outdated: true };
+  if (result === 'refused') return { ...conversation, notUndone: actionId };
+  const messages = conversation.messages.map((message) => ({
+    ...message,
+    parts: message.parts.map((part) => (part.type === 'result_card' && part.actionId === actionId ? { ...part, undo: { state: result } } : part)),
+  }));
+  return { ...conversation, messages };
+}
+
 /** The request shows right away, before the service answers. Sending again puts it at the end instead of repeating it. */
 export function asked(conversation: Conversation, clientMessageId: string, text: string): Conversation {
   const message: Message = { messageId: clientMessageId, role: 'user', state: 'complete', parts: [{ type: 'text', text }] };
@@ -133,6 +156,10 @@ export const notSent = (conversation: Conversation, clientMessageId: string): Co
 
 /** The service no longer keeps the conversation: only what was never sent stays, to be sent again in a new one. */
 export const gone = (conversation: Conversation): Conversation => ({ messages: conversation.messages.filter((message) => message.state === 'not_sent') });
+
+/** A request the service had already taken, in a conversation the person deleted since: it goes away with it. */
+export const forgotten = (conversation: Conversation, clientMessageId: string): Conversation =>
+  withoutActivity({ ...conversation, messages: conversation.messages.filter((message) => message.messageId !== clientMessageId) });
 
 /** Id of the mark left by an answer cut before it began. */
 export const cutId = (clientMessageId: string): string => `${clientMessageId}:cut`;
@@ -214,6 +241,9 @@ export function received(conversation: Conversation, event: AnswerEvent): Conver
       return conversation;
   }
 }
+
+/** Something is on its way to the service: nothing else can be asked. */
+export const isBusy = (conversation: Conversation): boolean => isAnswering(conversation) || conversation.deciding !== undefined || conversation.undoing !== undefined;
 
 export const isAnswering = (conversation: Conversation): boolean =>
   conversation.activity !== undefined || conversation.messages.some((message) => message.state === 'streaming');

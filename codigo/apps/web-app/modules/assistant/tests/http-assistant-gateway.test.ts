@@ -97,6 +97,20 @@ describe('HTTP gateway of the assistant', () => {
     expect(await minutesLeft(-7, 'expired')).toBe(-7);
   });
 
+  it('undoes an action, and says why when it does not', async () => {
+    const { requests, gateway } = http({ data: { ok: true } });
+    expect(await gateway.undo('act-1')).toBe('done');
+    expect(requests).toMatchObject([{ path: '/agent/v1/commands/UndoAssistantAction', body: { actionId: 'act-1' } }]);
+    const refusing = (status: number, code?: string) =>
+      createHttpAssistantGateway({
+        request: () => Promise.reject(new HttpError({ kind: 'http', correlationId: 'c', status, ...(code ? { problem: { type: 'about:blank', title: 'No', status, code } } : {}) })),
+      } as unknown as StreamingHttpClient).undo('act-1');
+    expect(await refusing(409, 'undo-expired')).toBe('expired');
+    expect(await refusing(404, 'action-not-found')).toBe('expired');
+    expect(await refusing(409, 'undo-refused')).toBe('refused');
+    await expect(refusing(502)).rejects.toBeInstanceOf(HttpError);
+  });
+
   it('sends the touch on a card', async () => {
     const { requests, gateway } = http({ data: { state: 'confirmed' } });
     expect(await gateway.decide('p1', 'confirm')).toBe('confirmed');

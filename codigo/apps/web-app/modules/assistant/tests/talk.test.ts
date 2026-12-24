@@ -71,6 +71,7 @@ const gatewayWith = (send: AssistantGateway['send'], more: Partial<AssistantGate
   deleteConversation: () => Promise.resolve(),
   deleteAllConversations: () => Promise.resolve(),
   decide: () => Promise.resolve('confirmed'),
+  undo: () => Promise.resolve('done'),
   stop: () => Promise.resolve(),
   send,
   ...more,
@@ -127,6 +128,22 @@ describe('talk', () => {
     await talk.ask(REQUEST);
     expect(asked).toEqual(['c1', undefined]);
     expect(talk.current()).toMatchObject({ conversationId: 'c2', messages: [{ messageId: 'q1', state: 'complete' }, { messageId: 'a1' }] });
+  });
+
+  it('lets go of a request the service had taken before the person deleted the conversation', async () => {
+    let lost = false;
+    const talk = createTalk(
+      gatewayWith(async function* () {
+        // The connection falls before the first event; then the conversation is deleted on another device.
+        if (lost) throw new ConversationGoneError();
+        lost = true;
+        throw new Error('offline');
+      }),
+    );
+    await talk.ask(REQUEST);
+    expect(talk.current().messages).toMatchObject([{ messageId: 'q1', state: 'not_sent' }]);
+    await talk.ask(REQUEST);
+    expect(talk.current()).toEqual({ messages: [] });
   });
 
   it('is empty when the conversation read again is no longer kept, and stays when it only cannot be read', async () => {

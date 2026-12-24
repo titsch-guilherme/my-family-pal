@@ -96,6 +96,16 @@ export function createHttpAssistantGateway(http: StreamingHttpClient): Assistant
       return (await command<{ readonly state: Resolution }>('ResolvePendingAction', { pendingActionId, decision })).state;
     },
 
+    async undo(actionId) {
+      try {
+        await command('UndoAssistantAction', { actionId });
+        return 'done';
+      } catch (error) {
+        if (!isHttpError(error) || !error.problem) throw error;
+        return isProblem(error, 'undo-expired') || isProblem(error, 'action-not-found') ? 'expired' : 'refused';
+      }
+    },
+
     async *send(request, options) {
       const events = http.stream<AnswerEvent>({
         method: 'POST',

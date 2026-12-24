@@ -1,4 +1,4 @@
-import type { AnswerEvent, Conversation, Decision, Resolution } from './conversation.ts';
+import type { AnswerEvent, Conversation, Decision, Resolution, UndoResult } from './conversation.ts';
 
 export interface AssistantStart {
   readonly availability: 'available' | 'limit_reached' | 'paused' | 'unavailable';
@@ -66,5 +66,7 @@ export interface AssistantGateway {
   send(request: AssistantRequest, options?: { readonly signal?: AbortSignal }): AsyncIterable<AnswerEvent>;
   /** The touch on a confirmation card. Safe to repeat: the service carries out an action only once. */
   decide(pendingActionId: string, decision: Decision): Promise<Resolution>;
+  /** The touch on "Desfazer" (RF-IA-CONVERSA-005). Safe to repeat. Fails when no answer came back. */
+  undo(actionId: string): Promise<UndoResult>;
   stop(conversationId: string, messageId: string): Promise<void>;
 }

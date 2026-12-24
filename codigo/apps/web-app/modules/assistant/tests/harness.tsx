@@ -11,7 +11,7 @@ import { AssistantPage } from '../src/adapters/inbound/ui/AssistantPage.tsx';
 import { ConversationsPage } from '../src/adapters/inbound/ui/ConversationsPage.tsx';
 import { AssistantDependenciesProvider } from '../src/di/assistant-dependencies.tsx';
 import type { AssistantAction, AssistantGateway, AssistantRequest, AssistantStart, ConversationSummary } from '../src/domain/assistant-gateway.ts';
-import type { AnswerEvent, Conversation, Decision, NoticePart, Resolution } from '../src/domain/conversation.ts';
+import type { AnswerEvent, Conversation, Decision, NoticePart, Resolution, UndoResult } from '../src/domain/conversation.ts';
 
 document.documentElement.lang = 'pt-BR';
 
@@ -57,6 +57,12 @@ export class ScriptedGateway implements AssistantGateway {
   decide = (pendingActionId: string, decision: Decision) => {
     this.decisions.push([pendingActionId, decision]);
     return this.resolution;
+  };
+  readonly undone: string[] = [];
+  undoResult: Promise<UndoResult> = Promise.resolve('done');
+  undo = (actionId: string) => {
+    this.undone.push(actionId);
+    return this.undoResult;
   };
   stop = (_conversationId: string, messageId: string) => {
     this.stopped.push(messageId);

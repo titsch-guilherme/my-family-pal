@@ -74,6 +74,17 @@ const INVITE = 'cancela o convite do pedro';
 const CAN_CANCEL = text('Posso cancelar. Confirme no cartão.');
 const REMOVE = 'remove a marina da família';
 const CHECK = text('Remover alguém não pode ser desfeito. Confira o que muda.');
+const RECORDED = text('Pronto. Registrei 62 kg para a Marina hoje.');
+const weightOfMarina = (state: 'available' | 'done') =>
+  ({
+    type: 'result_card',
+    actionId: 'act-009',
+    domain: 'health',
+    title: 'Peso da Marina',
+    meta: '62 kg · hoje',
+    link: { destination: 'health.progress', entityId: 'marina' },
+    undo: { state },
+  }) as const satisfies MessagePart;
 /** What the assistant says after the card was decided. */
 const afterwards = (conversation: Conversation, ...parts: readonly MessagePart[]): Conversation => ({
   ...conversation,
@@ -95,13 +106,16 @@ export const PROTOTYPE_CONVERSATIONS: Readonly<Record<string, Conversation>> = {
   expirada: exchange('expirada', INVITE, 'complete', CAN_CANCEL, cancelInvite('expired')),
   retomada: exchange('retomada', INVITE, 'complete', CAN_CANCEL, cancelInvite('expired')),
   lote: exchange('lote', 'troca o descanso para 60 segundos em todos os exercícios dos meus treinos', 'complete', text('São 6 alterações. Confira a lista antes de confirmar.'), batch),
-  resultado: exchange('resultado', WEIGHT, 'complete', text('Pronto. Registrei 62 kg para a Marina hoje.'), {
+  resultado: exchange('resultado', WEIGHT, 'complete', RECORDED, weightOfMarina('available')),
+  desfeito: exchange('desfeito', WEIGHT, 'complete', RECORDED, { ...weightOfMarina('done'), actionId: 'act-010' }),
+  planejado: exchange('planejado', 'jantei o que estava no cardápio', 'complete', text('Registrei o jantar planejado de hoje.'), {
     type: 'result_card',
-    actionId: 'act-009',
-    domain: 'health',
-    title: 'Peso da Marina',
-    meta: '62 kg · hoje',
-    link: { destination: 'health.progress', entityId: 'marina' },
+    actionId: 'act-011',
+    domain: 'nutrition',
+    title: 'Jantar · Sopa de legumes',
+    meta: '1 porção · 310 kcal',
+    link: { destination: 'nutrition.diary' },
+    undo: { state: 'available' },
   }),
   saude: exchange(
     'saude',
@@ -207,6 +221,12 @@ export function createFakeAssistantGateway({ state = '', stepMs = 180 }: FakeAss
     stored.set(conversationId, { conversationId, messages: [...before, ...messages] });
   };
 
+  const changeParts = (update: (part: MessagePart) => MessagePart) => {
+    for (const [id, conversation] of stored) {
+      stored.set(id, { ...conversation, messages: conversation.messages.map((message) => ({ ...message, parts: message.parts.map(update) })) });
+    }
+  };
+
   return {
     start: () => Promise.resolve(STARTS[state] ?? ADMIN),
     conversation: (conversationId) => Promise.resolve(stored.get(conversationId) ?? { conversationId, messages: [] }),
@@ -214,14 +234,12 @@ export function createFakeAssistantGateway({ state = '', stepMs = 180 }: FakeAss
     stop: () => Promise.resolve(),
     decide: (pendingActionId, decision) => {
       const cardState = decision === 'confirm' ? 'confirmed' : 'cancelled';
-      for (const [id, conversation] of stored) {
-        const messages = conversation.messages.map((message) => ({
-          ...message,
-          parts: message.parts.map((part) => (part.type === 'confirmation' && part.pendingActionId === pendingActionId && part.state === 'pending' ? { ...part, state: cardState } as const : part)),
-        }));
-        stored.set(id, { ...conversation, messages });
-      }
+      changeParts((part) => (part.type === 'confirmation' && part.pendingActionId === pendingActionId && part.state === 'pending' ? { ...part, state: cardState } : part));
       return Promise.resolve(cardState);
+    },
+    undo: (actionId) => {
+      changeParts((part) => (part.type === 'result_card' && part.actionId === actionId ? { ...part, undo: { state: 'done' } } : part));
+      return Promise.resolve('done');
     },
     conversations: () => Promise.resolve([...history]),
     deleteConversation: (conversationId) => {

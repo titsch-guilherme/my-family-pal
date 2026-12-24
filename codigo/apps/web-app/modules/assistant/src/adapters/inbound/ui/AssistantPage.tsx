@@ -9,7 +9,7 @@ import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { Link, Navigate, useLocation, useNavigate } from 'react-router';
 import { useAssistantDependencies } from '../../../di/assistant-dependencies.tsx';
 import { NotInFamilyError, type AssistantStart } from '../../../domain/assistant-gateway.ts';
-import { isAnswering, MAX_MESSAGE_LENGTH, requestOf, textOf, type Message } from '../../../domain/conversation.ts';
+import { isAnswering, isBusy, MAX_MESSAGE_LENGTH, requestOf, textOf, type Message } from '../../../domain/conversation.ts';
 import { ConversationView } from './ConversationView.tsx';
 import { Glyph, HISTORY, PLUS } from './Glyph.tsx';
 import { BackTo } from './inner-screen.tsx';
@@ -70,7 +70,7 @@ export function AssistantPage() {
   const blocked = isBlocked(start);
   const lockedOffline = useLockedOffline(online, () => text.trim() !== '' || conversation.messages.at(-1)?.state === 'not_sent');
   const disabled = blocked || lockedOffline;
-  const busy = answering || conversation.deciding !== undefined;
+  const busy = isBusy(conversation);
   const name = start?.actingAs.displayName ?? session.session?.user.name?.split(' ')[0] ?? '';
   const length = [...text.trim()].length;
 
@@ -194,6 +194,7 @@ export function AssistantPage() {
           onRetry={busy || disabled ? undefined : retry}
           // A card already shown can still be decided when the limit or a pause begins: it calls no model.
           onDecide={answering || !online ? undefined : (pendingActionId, decision) => void talk.decide(pendingActionId, decision)}
+          onUndo={busy || !online ? undefined : (actionId) => void talk.undo(actionId)}
         />
       )}
       <div ref={end} hidden />

@@ -1,5 +1,5 @@
 import { ConversationGoneError, type AssistantGateway, type AssistantRequest } from '../domain/assistant-gateway.ts';
-import { answerInProgress, asked, cut, cutId, decided, EMPTY_CONVERSATION, gone, isAnswering, notSent, readAgain, received, type Conversation, type Decision, type Resolution } from '../domain/conversation.ts';
+import { answerInProgress, asked, cut, cutId, decided, EMPTY_CONVERSATION, forgotten, gone, isAnswering, isBusy, notSent, readAgain, received, undoing, undone, type Conversation, type Decision, type Resolution, type UndoResult } from '../domain/conversation.ts';
 
 export type AskRequest = Omit<AssistantRequest, 'conversationId'>;
 
@@ -13,6 +13,8 @@ export interface Talk {
   readonly stop: () => Promise<void>;
   /** The touch on a card. A second one is ignored while the first is on its way (RF-IA-LIMITES-005). */
   readonly decide: (pendingActionId: string, decision: Decision) => Promise<void>;
+  /** The touch on "Desfazer" (RF-IA-CONVERSA-005). */
+  readonly undo: (actionId: string) => Promise<void>;
   /** Reads the conversation from the service: what was really done (RF-IA-CONVERSA-013). */
   readonly reload: () => Promise<void>;
   /** Goes on with a conversation of the history (RF-IA-CONVERSA-009). Fails when it cannot be read. */
@@ -45,7 +47,7 @@ export function createTalk(gateway: AssistantGateway, initial: Conversation = EM
     },
 
     async ask(request) {
-      if (isAnswering(conversation) || conversation.deciding !== undefined) return;
+      if (isBusy(conversation)) return;
       const mine = new AbortController();
       live = mine;
       const { conversationId } = conversation;
@@ -74,7 +76,9 @@ export function createTalk(gateway: AssistantGateway, initial: Conversation = EM
       // With no event at all, the request can be sent again: the service answers the same id only once.
       if (!answered) {
         const unsent = notSent(conversation, request.clientMessageId);
-        set(failure instanceof ConversationGoneError ? gone(unsent) : unsent);
+        if (!(failure instanceof ConversationGoneError)) set(unsent);
+        // Refused even as a new conversation: the service had it before, and will never answer it again.
+        else set(conversationId ? gone(unsent) : forgotten(conversation, request.clientMessageId));
       }
       else if (isAnswering(conversation)) set(cut(conversation));
     },
@@ -92,22 +96,30 @@ export function createTalk(gateway: AssistantGateway, initial: Conversation = EM
     },
 
     async decide(pendingActionId, decision) {
-      if (conversation.deciding !== undefined || isAnswering(conversation)) return;
+      if (isBusy(conversation)) return;
       const { conversationId } = conversation;
       set({ ...conversation, deciding: pendingActionId });
       const resolution = await gateway.decide(pendingActionId, decision).catch((): Resolution => undefined);
       if (conversation.conversationId === conversationId && conversation.deciding === pendingActionId) set(decided(conversation, resolution));
     },
 
+    async undo(actionId) {
+      if (isBusy(conversation)) return;
+      const { conversationId } = conversation;
+      set(undoing(conversation, actionId));
+      const result = await gateway.undo(actionId).catch((): UndoResult => undefined);
+      if (conversation.conversationId === conversationId && conversation.undoing === actionId) set(undone(conversation, result));
+    },
+
     async reload() {
       const { conversationId } = conversation;
-      if (!conversationId || live || conversation.deciding) return;
+      if (!conversationId || live || conversation.deciding || conversation.undoing) return;
       const stored = await gateway.conversation(conversationId).catch((error: unknown) => {
         if (error instanceof ConversationGoneError) return undefined;
         throw error;
       });
       // Something newer than what was read began meanwhile.
-      if (live || conversation.deciding || conversation.conversationId !== conversationId) return;
+      if (live || conversation.deciding || conversation.undoing || conversation.conversationId !== conversationId) return;
       set(stored ? readAgain(conversation, stored) : gone(conversation));
     },
 

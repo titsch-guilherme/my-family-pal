@@ -358,6 +358,9 @@ export const PT_BR = {
   workouts: {
     deleteTitle: (name: string) => `Excluir “${name}”?`,
   },
+  progress: {
+    deleteTitle: (date: string) => `Excluir o registro de ${date}?`,
+  },
 };
 
 export type Texts = typeof PT_BR;
@@ -718,5 +721,8 @@ export const EN_US: Texts = {
   },
   workouts: {
     deleteTitle: (name: string) => `Delete “${name}”?`,
+  },
+  progress: {
+    deleteTitle: (date: string) => `Delete the entry from ${date}?`,
   },
 };

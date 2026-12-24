@@ -98,6 +98,8 @@ export function cardText(key: string, params: Readonly<Record<string, string>> =
       return t.dependent.removeConfirm;
     case 'nutrition.deleteNamed':
       return t.nutrition.deleteNamed(name);
+    case 'progress.deleteTitle':
+      return t.progress.deleteTitle(params.date ?? '');
     case 'workouts.deleteTitle':
       return t.workouts.deleteTitle(name);
     default:
@@ -146,7 +148,7 @@ export function pathOf({ destination, entityId }: CardLink): string | undefined 
     case 'nutrition.menu':
       return routes.menu.root();
     case 'nutrition.diary':
-      return routes.diary.root();
+      return routes.diary.root(entityId);
     case 'nutrition.recipe':
       return entityId ? routes.recipes.recipe(entityId) : routes.recipes.root();
     case 'health.workout':
@@ -154,7 +156,7 @@ export function pathOf({ destination, entityId }: CardLink): string | undefined 
     case 'health.plan':
       return routes.workouts.root();
     case 'health.progress':
-      return routes.measurements.root();
+      return entityId ? `${routes.measurements.root()}?member=${encodeURIComponent(entityId)}` : routes.measurements.root();
     default:
       return undefined;
   }
