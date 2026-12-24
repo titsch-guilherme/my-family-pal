@@ -40,7 +40,7 @@ const synth = (withBackoffice: boolean) => {
   const operators = new BackofficeIdentityStack(app, 'operators', config, config.backoffice, { env });
   const tables = new BackofficeDataStack(app, 'tables', config, key, { env });
   const backoffice = new BackofficeStack(app, 'management', config, config.backoffice, {
-    env, key, userPool: operators.userPool, webClient: operators.webClient, controlTable: tables.controlTable, auditTable: tables.auditTable, version: 'test',
+    env, key, userPool: operators.userPool, webClient: operators.webClient, mcpClients: operators.mcpClients, controlTable: tables.controlTable, auditTable: tables.auditTable, version: 'test',
   });
   const common = { env, key, bus, api, authorizer, version: 'test', alarms, management: withBackoffice ? backoffice.management : undefined };
   const healthData = new SaudeDataStack(app, 'health-data', config, key, { env });
@@ -77,6 +77,11 @@ describe('management functions of the health service', () => {
     expect(accessOf('AdminCommand', 'ReadTable')).toEqual([{ actions: ['dynamodb:GetItem'], keys: ['FAMILY#*'] }]);
     expect(accessOf('AdminQuery', 'WriteTable')).toEqual([]);
     expect(accessOf('AdminQuery', 'ReadTable').flatMap(({ actions }) => actions).filter((action) => /Put|Update|Delete|BatchWrite/.test(action))).toEqual([]);
+  });
+
+  it('lets the browser send the time zone of the operator, which says what "today" is (DEC-1410)', () => {
+    const [api] = Object.values(management.findResources('AWS::ApiGatewayV2::Api'));
+    expect(api?.['Properties'].CorsConfiguration.AllowHeaders).toEqual(expect.arrayContaining(['x-time-zone', 'x-mfp-admin-params']));
   });
 
   it('lets a reveal leave the projections of the health service by itself', () => {

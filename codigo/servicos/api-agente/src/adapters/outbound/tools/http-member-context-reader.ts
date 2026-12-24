@@ -1,3 +1,4 @@
+import type { UnitChoice } from '../../../domain/units.ts';
 import type { Caller } from '../../../ports/caller.ts';
 import type { DependentsReader, MemberContext, MemberContextReader } from '../../../ports/member-context.ts';
 import type { ServiceClient } from './service-client.ts';
@@ -11,6 +12,11 @@ interface MyContext {
     readonly kind: 'adult' | 'dependent';
     readonly role: 'admin' | 'member' | null;
   } | null;
+}
+
+/** Same, of `QRY-GetMyPreferences`. */
+interface MyPreferences {
+  readonly units?: { readonly value: UnitChoice | null };
 }
 
 /** Same, of `QRY-ListFamilyMembers`. */
@@ -27,10 +33,14 @@ export class HttpMemberContextReader implements DependentsReader, MemberContextR
   }
 
   async read(caller: Caller): Promise<MemberContext | undefined> {
+    const preferred = this.#services.query(caller, 'family', 'GetMyPreferences');
+    // Only matters to who is in a family. Awaited below, where it fails the reading: a guessed unit would record a wrong value.
+    preferred.catch(() => undefined);
     const context = (await this.#services.query(caller, 'family', 'GetMyContext')) as MyContext | undefined;
     if (!context?.family) return undefined;
+    const units = ((await preferred) as MyPreferences | undefined)?.units?.value;
     const { familyId, memberId, kind, role } = context.family;
-    return { familyId, memberId, displayName: context.displayName, role: kind === 'dependent' ? 'dependent' : (role ?? 'member') };
+    return { familyId, memberId, displayName: context.displayName, role: kind === 'dependent' ? 'dependent' : (role ?? 'member'), ...(units ? { units } : {}) };
   }
 
   async dependentsOf(caller: Caller, { familyId }: MemberContext): Promise<readonly string[]> {

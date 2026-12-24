@@ -6,6 +6,7 @@ data: 2026-12-09
 executado_por: Claude (Opus 5.5)
 pedido: "padronizar todas as strings usadas nas apps frontend derivando desse catálogo único, também centralizando a tradução" (SAU-P-17, revisão 2026-12-09-r01 do módulo 03)
 atualizado: 2026-12-09
+resumo: "Catálogo único de textos e traduções dos apps"
 ---
 
 # Iteração 21: catálogo único de textos e traduções dos apps

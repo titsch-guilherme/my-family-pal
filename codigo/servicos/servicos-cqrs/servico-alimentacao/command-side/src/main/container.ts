@@ -4,6 +4,7 @@ import { foodCommands } from '../application/food-commands.ts';
 import { memberCommands } from '../application/member-commands.ts';
 import { menuCommands } from '../application/menu-commands.ts';
 import { recipeCommands } from '../application/recipe-commands.ts';
+import { shoppingCommands } from '../application/shopping-commands.ts';
 import type { BaseFood } from '../domain/food.ts';
 import type { CommandHandlers } from '../adapters/inbound/http/routes.ts';
 import type { MemberDirectory } from '../ports/directory.ts';
@@ -58,6 +59,6 @@ export const createContainer = async (config: Config, overrides: Overrides = {})
     config,
     ...(overrides.localIdentity ? { localIdentity: overrides.localIdentity } : {}),
     idempotencyStore,
-    handlers: { ...foodCommands(deps), ...diaryCommands(deps), ...memberCommands(deps), ...recipeCommands(deps), ...menuCommands(deps) },
+    handlers: { ...foodCommands(deps), ...diaryCommands(deps), ...memberCommands(deps), ...recipeCommands(deps), ...menuCommands(deps), ...shoppingCommands(deps) },
   };
 };

@@ -1,5 +1,6 @@
 ---
 status: ativo
+resumo: "API de gestão por módulo (módulo 05): receitas de uma família pelos operadores"
 ---
 # 2026-12-24: API de gestão por módulo (módulo 05)
 

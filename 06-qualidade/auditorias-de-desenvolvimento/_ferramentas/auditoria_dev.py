@@ -117,7 +117,7 @@ TIPOS_IMAGENS = ("midia", "design")  # capturas e vídeos; protótipos e mapas d
 PLATAFORMAS_UI = {"web-app": "web", "landing-page": "web", "web-admin-app": "web", "app-android": "and", "app-ios": "ios"}
 ROTULO_PLAT = {"web": "Web", "and": "Android", "ios": "iOS"}
 ROTULO_COMP = {"servico-identidade-familia": "Serviço", "web-app": "Web", "app-android": "Android", "app-ios": "iOS",
-               "landing-page": "Landing", "web-admin-app": "Backoffice", "api-agente": "Assistente"}
+               "landing-page": "Landing", "web-admin-app": "Backoffice", "api-agente": "Assistente", "mcp-backoffice": "MCP"}
 OK, AVISO, FALHA, NA = "ok", "aviso", "falha", "na"
 ADIADO = "adiado"                    # verificação adiada por decisão do responsável (`adiamentos` na config.json)
 DECISOES_DIR = "08-governanca/atas-e-decisoes/decisoes"
@@ -1660,7 +1660,8 @@ def cmd_auditar(a) -> None:
 
 RAIZ_COMP = {"app-android": "codigo/apps/app-android", "app-ios": "codigo/apps/app-ios", "web-app": "codigo/apps/web-app",
              "landing-page": "codigo/apps/landing-page", "web-admin-app": "codigo/apps/web-admin-app",
-             "api-agente": "codigo/servicos/api-agente", "mcp-membros": "codigo/servicos/mcp-membros"}
+             "api-agente": "codigo/servicos/api-agente", "mcp-membros": "codigo/servicos/mcp-membros",
+             "mcp-backoffice": "codigo/servicos/mcp-backoffice"}
 RAIZ_PLAT = {"web": ["codigo/apps/web-app", "codigo/pacotes/ui-web"], "and": ["codigo/apps/app-android"],
              "ios": ["codigo/apps/app-ios"]}
 RAIZ_ADMIN = [RAIZ_COMP["web-admin-app"], "codigo/pacotes/ui-web"]   # fora de RAIZ_PLAT: mudar o backoffice não envelhece captura do web-app

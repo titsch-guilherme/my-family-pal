@@ -1,7 +1,7 @@
 // The operators' commands on the workouts, the plan and the goals of a member (RF-BKO-API-009). It is health data, so each step
 // needs an open reveal of that member (RN-BKO-VISAO-005), and neither the effect nor the trail says a value.
 
-import { whileRevealed, type Reveals } from '@mfp/admin-kit/core';
+import { sameValue, whileRevealed, type Reveals } from '@mfp/admin-kit/core';
 import type { DocKind, DocMap } from '../domain/model.ts';
 import { mirrorOf, type Change, type ChangesOf, type Described } from './admin-mirror.ts';
 import type { CommandDeps, CommandHandlers } from './commands.ts';
@@ -23,7 +23,7 @@ const trailOf = <K extends Owned>(what: string, { before, after }: Change<K>, fi
 };
 
 const changedFields = <K extends Owned>({ before, after }: Change<K>, fields: ReadonlyArray<Field<K>>) =>
-  fields.filter(([field]) => JSON.stringify(before?.[field]) !== JSON.stringify(after?.[field]));
+  fields.filter(([field]) => !sameValue(before?.[field], after?.[field]));
 
 const inWords = <K extends Owned>(subject: string, fields: ReadonlyArray<Field<K>>) =>
   fields.length === 0 ? `${subject}, os valores ficam como estão.` : `${subject}, mudam: ${fields.map(([, name]) => name).join('; ')}.`;

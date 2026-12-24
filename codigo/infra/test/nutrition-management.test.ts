@@ -41,7 +41,7 @@ const synth = (withBackoffice: boolean) => {
   const { api, authorizer } = new ApiStack(app, 'api', config, { env, userPool, clients: Object.values(clients) });
   const operators = new BackofficeIdentityStack(app, 'operators', config, config.backoffice, { env });
   const { controlTable, auditTable } = new BackofficeDataStack(app, 'tables', config, key, { env });
-  const backoffice = new BackofficeStack(app, 'management', config, config.backoffice, { env, key, userPool: operators.userPool, webClient: operators.webClient, controlTable, auditTable, version: 'test' });
+  const backoffice = new BackofficeStack(app, 'management', config, config.backoffice, { env, key, userPool: operators.userPool, webClient: operators.webClient, mcpClients: operators.mcpClients, controlTable, auditTable, version: 'test' });
   const { writeTable, readTable } = new AlimentacaoDataStack(app, 'nutrition-data', config, key, { env });
   const nutrition = new AlimentacaoStack(app, 'nutrition', config, { env, key, bus, api, authorizer, version: 'test', alarms, writeTable, readTable, management: withBackoffice ? backoffice.management : undefined });
   // Another pair of functions on the same slug, as the base catalog has.

@@ -52,6 +52,18 @@ describe('management of the weekly menu of a family', () => {
     });
   });
 
+  it('[RF-BKO-API-003] C02 Trocar uma refeição: names the right meal when the menu was approved before the shopping list existed', async () => {
+    const { h, menuId, swap } = await withMenu();
+    await h.ok(PEOPLE.marina, 'ApproveWeeklyMenu', { familyId: FAMILY, menuId });
+    // Without a list, the command reads the week's menus again to start one.
+    const lists = [...h.store.records.keys()].filter((key) => key.startsWith(`${FAMILY}#shopping#`));
+    expect(lists).toHaveLength(1);
+    for (const key of lists) h.store.records.delete(key);
+    const { effect } = await h.confirm('bia', 'AdminUpdateMenuMeal', swap);
+    expect(effect).toContain(`No jantar de 09/12/2026, sai "Frango ao curry" e entra "${SOPA}".`);
+    expect(h.trail.records.at(-1)?.changes).toEqual([{ field: 'meal', after: `jantar de ${WEDNESDAY}` }, { field: 'recipe', before: 'Frango ao curry', after: SOPA }]);
+  });
+
   it('[RF-BKO-API-003] C02 Trocar uma refeição: the use case warns of an incompatible swap, without saying whose restriction', async () => {
     const { h, ids, swap } = await withMenu();
     await h.ok(PEOPLE.marina, 'SetDietaryRestrictions', { familyId: FAMILY, memberId: MEMBERS.marina, restrictions: ['lactose-intolerance'] });
@@ -105,5 +117,15 @@ describe('management of the weekly menu of a family', () => {
     expect(removed.effect).toContain('sai "Frango ao curry" e entra nada.');
     expect(mealOf(h, WEDNESDAY, 'dinner')).toBeUndefined();
     expect(menuOf(h, WEEK)?.status).toBe('draft');
+  });
+
+  it('says when the same recipe changes nothing, or comes in its current version', async () => {
+    const { h, ids, swap } = await withMenu();
+    const same = { ...swap, recipeId: ids['Frango ao curry']! };
+    expect((await h.preview('bia', 'AdminUpdateMenuMeal', same)).body.result.effect).toContain('No jantar de 09/12/2026, "Frango ao curry" fica como está.');
+    await h.ok(PEOPLE.marina, 'UpdateRecipe', { familyId: FAMILY, recipeId: same.recipeId, name: 'Frango ao curry suave' });
+    const { effect } = await h.confirm('bia', 'AdminUpdateMenuMeal', same);
+    expect(effect).toContain('"Frango ao curry suave" passa para a versão atual da receita.');
+    expect(h.trail.records.at(-1)?.changes).toContainEqual({ field: 'recipe', before: 'Frango ao curry', after: 'Frango ao curry suave' });
   });
 });
