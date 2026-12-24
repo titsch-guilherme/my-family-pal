@@ -5647,6 +5647,12 @@
         "em": "2026-12-24T11:39:05",
         "confirmado_por": "Guilherme, cartão da r50 na thread \"Implementar o servidor MCP do backoffice\", 2026-12-24 11:38 UTC (\"Aprovar os 7 itens\")"
       }
+    },
+    {
+      "rodada": "2026-12-24-r41",
+      "gerada_em": "2026-12-24T23:11:15",
+      "itens": 194,
+      "registrada_em": null
     }
   ],
   "auditorias": [
