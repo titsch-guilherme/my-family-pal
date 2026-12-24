@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { ingredientLines } from '../src/domain/recipe-view.ts';
 import { PEOPLE, makeHarness } from './helpers.ts';
 import { recipe, seedRecipes } from './recipe-helpers.ts';
 
@@ -14,5 +15,9 @@ describe('RF-ALI-RECEITA-012 Marcar um ingrediente como flexível', () => {
       ['Arroz branco cozido', true],
       ['Feijão carioca cozido', false],
     ]);
+  });
+
+  it('[RN-ALI-RECEITA-014] a marca é da receita: os ingredientes de um alimento composto (QRY-GetFood) não a levam', () => {
+    for (const line of ingredientLines(recipe().ingredients)) expect(line).not.toHaveProperty('flexible');
   });
 });
