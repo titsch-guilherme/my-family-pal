@@ -54,6 +54,8 @@ public final class DiaryModel: FoodsCommandModel {
     }
 
     public var day: Day? { state.value }
+    /// The family or its day is being read, with nothing of it on screen yet.
+    var loadingDay: Bool { if let day { day.diary == .loading } else { state == .loading } }
 
     /// Opens the diary of `memberId` (or the user) on `date` (or today); a later call only reloads after a change.
     public func load(memberId: String? = nil, date: DiaryDay? = nil) async {

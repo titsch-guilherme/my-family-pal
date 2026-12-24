@@ -1219,6 +1219,7 @@
       ],
       "destinos": [
         "web:shell",
+        "ios:foods",
         "ios:menu",
         "ios:recipes"
       ],

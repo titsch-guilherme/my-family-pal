@@ -165,6 +165,12 @@ public final class FoodsListModel {
     }
 
     public private(set) var state: Load<State> = .loading
+    /// What is typed and chosen while the family still loads: the first search uses it.
+    private(set) var openingText = ""
+    private(set) var openingCategory = ""
+    /// What the search field and the chips show, also before the list arrives.
+    var shownText: String { current?.text ?? openingText }
+    var shownCategory: String { current?.category ?? openingCategory }
     /// The pending typed search (tests await it).
     var searchTask: Task<Void, Never>?
     private var seenVersion: Int
@@ -191,19 +197,27 @@ public final class FoodsListModel {
 
     private func loadContext() async {
         state = .loading
-        do { await search(State(context: try await useCases.context()), debounced: false) }
-        catch { state = .failed(asFoodsError(error)) }
+        do {
+            let context = try await useCases.context()
+            await search(State(context: context, text: openingText, category: openingCategory), debounced: false)
+        } catch { state = .failed(asFoodsError(error)) }
     }
 
     public func setText(_ text: String) {
-        guard var s = current else { return }
+        guard var s = current else {
+            openingText = text
+            return
+        }
         let same = FoodsUseCases.searchText(text) == FoodsUseCases.searchText(s.text)
         s.text = text
         if same { state = .ready(s) } else { searchTask?.cancel(); searchTask = Task { await search(s, debounced: true) } }
     }
 
     public func setCategory(_ category: String) async {
-        guard var s = current else { return }
+        guard var s = current else {
+            openingCategory = openingCategory == category ? "" : category
+            return
+        }
         s.category = s.category == category ? "" : category
         await search(s, debounced: false)
     }

@@ -20,6 +20,7 @@ enum T {
     static var commonMainAction: String { pick("Ação principal", "Main action") }
     static var foodsTitle: String { pick("Alimentos", "Foods") }
     static var navNutrition: String { pick("Alimentação", "Nutrition") }
+    static func shellLoadingModule(_ module: String) -> String { pick("Carregando \(module)…", "Loading \(module)…") }
     static var foodsEmpty: String { pick("Nenhum alimento cadastrado", "No foods yet") }
     static var foodsPlaceholderBody: String { pick("Catálogo de alimentos e macros por membro.", "Food catalog and macros per member.") }
     static var nutritionBreakfast: String { pick("Café da manhã", "Breakfast") }

@@ -41,12 +41,13 @@ struct DiaryDayView: View {
         let day = model.day
         FoodsPage(title: T.navDiary, large: true, onMore: day == nil ? nil : { moreOpen = true }, sectionNav: sectionNav,
                   fab: day?.canLog == true && day?.diary.value != nil ? (T.nutritionAdd, { addOpen = true }) : nil, snackbar: snackbar) {
-            switch model.state {
-            case .loading: FoodsLoading()
-            case .failed: FoodsLoadError { Task { await model.retry() } }
-            case .ready(let d): DiaryDayContent(model: model, day: d, navigator: navigator, onNavigate: onNavigate,
-                                                onOpen: { itemOpen = $0 }, onCopy: { copy($0) }, onPickDate: { pickDate = true })
+            if let day {
+                DiaryDayContent(model: model, day: day, navigator: navigator, onNavigate: onNavigate,
+                                onOpen: { itemOpen = $0 }, onCopy: { copy($0) }, onPickDate: { pickDate = true })
             }
+            if case .failed = model.state { FoodsLoadError { Task { await model.retry() } } }
+            // One loading for the family and the day, so the skeleton neither restarts nor is announced twice.
+            if model.loadingDay { FoodsLoading(shape: .day, what: T.navDiary) }
         }
         .mfpSheet(item: openSheet) { kind in if let day { sheet(kind, day) } }
         .task { await model.load() }
@@ -171,7 +172,7 @@ private struct DiaryDayContent: View {
         }
         DayNavigation(day: day, onPickDate: onPickDate) { d in Task { await model.go(date: d) } }
         switch day.diary {
-        case .loading: FoodsLoading()
+        case .loading: EmptyView()
         case .failed: FoodsLoadError { Task { await model.retry() } }
         case .ready(let d):
             if day.future && !d.plannedMeals.isEmpty { MfpBanner(T.diaryPlannedBanner) }
@@ -442,7 +443,7 @@ struct CopyMealSheet: View {
                         MfpButton(T.diaryCopyTo, busy: model.busy) { copy(otherDate, otherMeal) }
                     } else {
                         switch model.copySources {
-                        case .loading: FoodsLoading()
+                        case .loading: FoodsLoading(what: T.navDiary)
                         case .failed: EmptyView()
                         case .ready(let sources):
                             VStack(spacing: 4) {
@@ -543,15 +544,12 @@ private struct DiaryDetailPage<Content: View>: View {
 
     var body: some View {
         FoodsPage(title: title, onBack: onBack) {
-            switch model.state {
-            case .loading: FoodsLoading()
-            case .failed: FoodsLoadError { Task { await model.retry() } }
-            case .ready(let day):
-                switch day.diary {
-                case .loading: FoodsLoading()
-                case .failed: FoodsLoadError { Task { await model.retry() } }
-                case .ready(let d): content(day, d)
-                }
+            if model.loadingDay {
+                FoodsLoading(shape: .item, what: title)
+            } else if let day = model.day, let diary = day.diary.value {
+                content(day, diary)
+            } else {
+                FoodsLoadError { Task { await model.retry() } }
             }
         }
     }
