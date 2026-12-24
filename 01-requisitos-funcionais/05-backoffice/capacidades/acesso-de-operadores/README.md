@@ -3,7 +3,7 @@ id: CAP-BKO-ACESSO
 status: aprovado
 deriva_de: [01-requisitos-funcionais/05-backoffice, 98-prompt/2026-12-13-007-backoffice-v1.md]
 afeta: [web-admin-app, mcp-backoffice]
-atualizado: 2026-12-13
+atualizado: 2026-12-24
 ---
 
 # acesso-de-operadores
@@ -30,6 +30,7 @@ Operador (qualquer papel); administrador da plataforma (gere operadores e papéi
 | RF-BKO-ACESSO-006 | Gerir operadores | derivado (sem cadastro aberto, PQ-063); | aprovado |
 | RF-BKO-ACESSO-007 | Papel limita o que aparece e o que executa | derivado; | aprovado |
 | RF-BKO-ACESSO-008 | Recuperar o acesso quando perde a passkey | derivado | aprovado |
+| RF-BKO-ACESSO-009 | Operador de teste, só em dev | decisão do responsável (2026-12-24, `DEC-1205`) | aprovado |
 
 ## Documentos
 
