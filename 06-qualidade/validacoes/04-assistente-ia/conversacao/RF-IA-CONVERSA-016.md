@@ -1,0 +1,114 @@
+---
+id: VAL-RF-IA-CONVERSA-016
+status: rascunho
+deriva_de: [01-requisitos-funcionais/04-assistente-ia/capacidades/conversacao/historias-de-usuario]
+afeta: [servico-alimentacao, servico-saude, api-agente, app-android, app-ios, web-app]
+rf: RF-IA-CONVERSA-016
+status_teste: em andamento   # não iniciado | em andamento | automatizado | verificado em dev | verificado em prod | regrediu
+atualizado: 2026-12-24
+---
+
+# Validação — RF-IA-CONVERSA-016 Cartões de visualização
+
+Requisito: [RF-IA-CONVERSA-016](../../../../01-requisitos-funcionais/04-assistente-ia/capacidades/conversacao/historias-de-usuario/README.md#rf-ia-conversa-016--cartões-de-visualização) · capacidade `conversacao` · matriz: [RF-IA-CONVERSA-016](../../../rastreabilidade/README.md).
+Formato e regras: [`06-qualidade/validacoes`](../../README.md).
+
+## 0. Base validada
+
+Gerada pelo `validacao.py` (não edite à mão): o hash de cada artefato que esta validação cobre e a execução que o validou. `—` = ainda não validado. Se um artefato muda, o registro fica **a revalidar** (ver [Revisitar após mudança](../../README.md#revisitar-a-validação-quando-algo-muda)).
+
+| Tipo | Artefato | Hash | Validado por |
+|---|---|---|---|
+| RF | `RF-IA-CONVERSA-016` | `69fa271fa0d32dde` | — |
+| Cenário | `Resumo do dia alimentar` | `fd3f9842858762f0` | — |
+| Cenário | `Cardápio da semana` | `49d188428367cc5c` | — |
+| Cenário | `Treino de hoje` | `672870b60cba6508` | — |
+| Cenário | `Evolução de uma medida` | `d4a87297d5092c86` | — |
+| Cenário | `Números vêm do serviço` | `2633379b23d0f606` | — |
+| Cenário | `Cartão de outro membro` | `ee08d15f0736c384` | — |
+| Cenário | `Sem dados` | `be0c9710d1cac29f` | — |
+| Cenário | `Consulta sem cartão próprio` | `9de7c02c7eed38be` | — |
+| RN | `RN-IA-CONVERSA-021` | `5b19ce85448229cf` | — |
+| Contrato | `codigo/contratos/agent/queries/GetConversation.v1.json` | `6081e6d66b13e00f` | — |
+| Tela | `assistente-ia/Assistente` | `cb461d7686b9d5fb` | — |
+| Componente | `Avatar` | `6401c9f0d21fa338` | — |
+| Componente | `Badge` | `ee6d5a9ea892e214` | — |
+| Componente | `Banner` | `ccded58ba9b878c6` | — |
+| Componente | `Button` | `14619664fcc3d575` | — |
+| Componente | `ChatBubble` | `67acb76a2d00f116` | — |
+| Componente | `Checkbox` | `ea5728feccf3b51b` | — |
+| Componente | `Chip` | `7b4bc821aeb40fc0` | — |
+| Componente | `Composer` | `87b07821f778a31d` | — |
+| Componente | `ConfirmCard` | `ea39d622ca63897c` | — |
+| Componente | `EmptyState` | `e81b481a75b072a7` | — |
+| Componente | `IconButton` | `9f61e15a74322502` | — |
+| Componente | `NavigationRail` | `6018bfc482d1154d` | — |
+| Componente | `ProposalCard` | `13e998fd1685dcf7` | — |
+| Componente | `RestTimer` | `863e1849bde4e57a` | — |
+| Componente | `StatGroup` | `cc5cce7564c42049` | — |
+| Componente | `StepProgress` | `31f512198ce7e7a4` | — |
+| Componente | `TabBar` | `09a5d97222cbf08e` | — |
+| Componente | `TopBar` | `b587f4f3dccd38b7` | — |
+| Componente | `ViewCard` | `afaced133da0ed21` | — |
+| Componente | `WorkoutCoach` | `9185ee181e1e1f1e` | — |
+
+## 1. Critérios de aceite → testes
+
+Um critério por cenário Gherkin da história, com o título exato. `Teste` = caminho em `codigo/` (o teste cita o `RF-IA-CONVERSA-016` no nome ou na anotação) ou `N/A — motivo`. `Execução` e `Resultado` = a execução mais recente que cobre o critério.
+
+| Critério | Componente | Nível | Teste | Onde roda | Execução | Resultado |
+|---|---|---|---|---|---|---|
+| C01 Resumo do dia alimentar | ali, sau, agente | — | N/A — observado em uso por telemetria (ADR-0053) | — | — | — |
+| C01 Resumo do dia alimentar | and, ios, web | — | N/A — observado em uso por telemetria (ADR-0053) | — | — | — |
+| C02 Cardápio da semana | ali, sau, agente | — | N/A — observado em uso por telemetria (ADR-0053) | — | — | — |
+| C02 Cardápio da semana | and, ios, web | — | N/A — observado em uso por telemetria (ADR-0053) | — | — | — |
+| C03 Treino de hoje | ali, sau, agente | — | N/A — observado em uso por telemetria (ADR-0053) | — | — | — |
+| C03 Treino de hoje | and, ios, web | — | N/A — observado em uso por telemetria (ADR-0053) | — | — | — |
+| C04 Evolução de uma medida | ali, sau, agente | — | N/A — observado em uso por telemetria (ADR-0053) | — | — | — |
+| C04 Evolução de uma medida | and, ios, web | — | N/A — observado em uso por telemetria (ADR-0053) | — | — | — |
+| C05 Números vêm do serviço | ali, sau, agente | — | N/A — sem caso neste componente (casos de teste do RF) | — | — | — |
+| C05 Números vêm do serviço | and, ios |  |  |  |  |  |
+| C05 Números vêm do serviço | web |  |  |  |  |  |
+| C06 Cartão de outro membro | ali, sau, agente | — | N/A — sem caso neste componente (casos de teste do RF) | — | — | — |
+| C06 Cartão de outro membro | and, ios |  |  |  |  |  |
+| C06 Cartão de outro membro | web |  |  |  |  |  |
+| C07 Sem dados | ali | unitário | `codigo/servicos/servicos-cqrs/servico-alimentacao/query-side/tests/rf-ia-conversa-016.test.ts` | Local (Vitest) | E1 | passou |
+| C07 Sem dados | sau | unitário | `codigo/servicos/servicos-cqrs/servico-saude/query-side/tests/rf-ia-conversa-016.test.ts` | Local (Vitest) | E1 | passou |
+| C07 Sem dados | agente | unitário | `codigo/servicos/api-agente/tests/tools/rf-ia-conversa-016.test.ts` | Local (Vitest) | E1 | passou |
+| C07 Sem dados | and, ios |  |  |  |  |  |
+| C07 Sem dados | web |  |  |  |  |  |
+| C08 Consulta sem cartão próprio | ali, sau, agente | — | N/A — observado em uso por telemetria (ADR-0053) | — | — | — |
+| C08 Consulta sem cartão próprio | and, ios, web | — | N/A — observado em uso por telemetria (ADR-0053) | — | — | — |
+
+## 2. Execuções
+
+`Onde`: `CI <workflow>`, `Local <dispositivo/perfil>`, `dev` ou `prod`. `Registro e evidência`: link do run da CI ou do PR com os anexos (ADR-0036 §7). Execuções antigas ficam; a nova entra embaixo.
+
+| Execução | Data | SHA | Onde | Resultado | Registro e evidência |
+|---|---|---|---|---|---|
+| E1 | 2026-12-24 | `bd72e0db` | Local Linux (nuvem): Vitest (api-agente, servico-alimentacao e servico-saude) | passou | anexos em `06-qualidade/auditorias-de-desenvolvimento/04-assistente-ia/_local/` |
+
+## 3. RNF verificados junto
+
+| RNF | Como foi verificado | Execução | Resultado |
+|---|---|---|---|
+
+## 4. Revalidações
+
+Uma linha por rodada, escrita pelo `validacao.py revalidar` (`V1` = validação inicial).
+
+| Rodada | Data | Artefatos alterados | Critérios reexecutados | Sem impacto (motivo) | Execução |
+|---|---|---|---|---|---|
+
+## 5. Critérios retirados
+
+Cenários removidos da história. A linha sai da tabela 1 e fica aqui com a última prova.
+
+| Critério retirado | Retirado em | Rodada | Última execução | Resultado |
+|---|---|---|---|---|
+
+## 6. Desvios e observações
+
+- Serviço primeiro (DEC-055): os cartões na conversa entram no PR das telas web, e nos apps depois dele.
+- Com os serviços reais em memória, `codigo/servicos/api-agente/tests/conversations/view-cards.test.ts` confere os cinco cartões contra o contrato, a faixa do membro, as unidades e o que fica só no texto.
+- O guia do exercício corta o que passa dos limites do contrato (`DIV-1540`). O que não vira cartão está na `DEC-1540`.
