@@ -108,8 +108,8 @@ describe('managing operators (RF-BKO-ACESSO-006)', () => {
   });
 });
 
-describe('session (RF-BKO-ACESSO-003, -005, -007)', () => {
-  it('tells the operator of the token, the channel and the ends of the session', async () => {
+describe('session', () => {
+  it('RF-BKO-ACESSO-003 tells the operator of the token, the channel and the ends of the session', async () => {
     const api = await makeApi();
     const answer = (await api.query('caio', 'AdminGetMyOperator', { signedInAgo: 2 * MINUTE })).json();
     expect(answer).toMatchObject({
