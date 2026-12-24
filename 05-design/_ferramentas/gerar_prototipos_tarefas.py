@@ -557,6 +557,8 @@ def quadro():
     f("acoesRotina", "Opções de uma rotina, com histórico (RF-TAR-HABITO-001)")
     f("acoesUnica", "Opções de uma tarefa que não se repete: sem “Pular” (RF-TAR-QUADRO-006 C03)")
     f("acoesLivre", "Opções de uma tarefa livre (RF-TAR-CHORE-005)")
+    f("acoesPega", "Opções da livre que você pegou: “Devolver” no lugar de “Pegar para mim” (RF-TAR-CHORE-005, RN-TAR-CHORE-013)")
+    f("acoesPulada", "Opções de uma pulada: “Desfazer pulo” no lugar de “Pular desta vez” (RF-TAR-QUADRO-006 C02)")
     f("acoesDia", "Opções de uma tarefa feita: por quem conta e quem marcou (RF-TAR-QUADRO-005)")
     f("pulada", "Pulada desta vez, com desfazer (RF-TAR-QUADRO-006)", aviso="“Levar o lixo” foi pulada desta vez.|Desfazer pulo|@hoje")
     f("excluir", "Excluir: alcance (RF-TAR-QUADRO-008)")
@@ -572,7 +574,7 @@ def quadro():
     f("dependente", "O quadro do Theo, com conta própria (RF-TAR-QUADRO-009)", sobre="", acoes=ib("search", "Buscar", "@.") + ib("star", "Minhas estrelas", "@Estrelas.dependente"), dock=None)
     f("dependenteAcoes", "Opções do Theo: sem criar, editar, pular nem excluir (RF-TAR-QUADRO-009 C03)", sobre="", acoes=ib("search", "Buscar", "@.") + ib("star", "Minhas estrelas", "@Estrelas.dependente"), dock=None)
 
-    sobre_hoje = ["hoje", "marcada", "livreFeita", "quemFez", "pega", "jaPega", "comemoracao", "semMovimento", "filtro", "acoes", "acoesRotina", "acoesUnica", "acoesLivre", "acoesDia", "pulada",
+    sobre_hoje = ["hoje", "marcada", "livreFeita", "quemFez", "pega", "jaPega", "comemoracao", "semMovimento", "filtro", "acoes", "acoesRotina", "acoesUnica", "acoesLivre", "acoesPega", "acoesPulada", "acoesDia", "pulada",
                   "excluir", "excluirTudo", "excluida", "adicionar", "menu", "pedido", "naoExiste", "semConexao", "marcarSemConexao"]
     hoje = sobre_hoje + ["membro", "parteEscondida", "filtrado"]
     dep = ["dependente", "dependenteAcoes"]
@@ -604,8 +606,8 @@ def quadro():
     encomenda = tarefa("Buscar a encomenda na portaria", "package", href="@acoesLivre")
     def livres(*xs):
         return f'<section class="tk-free" aria-label="Tarefas livres"><h2 class="tk-free__title">Livres</h2><p class="tk-free__note">Para quem puder fazer</p><ul class="tk-tasks">{"".join(xs)}</ul></section>'
-    T.bloco("corpo", [s for s in sobre_hoje if s not in ("pega", "livreFeita", "quemFez", "jaPega")] + ["filtrado"], livres(regar(), encomenda))
-    T.bloco("corpo", "pega jaPega", livres(encomenda))
+    T.bloco("corpo", [s for s in sobre_hoje if s not in ("pega", "acoesPega", "livreFeita", "quemFez", "jaPega")] + ["filtrado"], livres(regar(), encomenda))
+    T.bloco("corpo", "pega acoesPega jaPega", livres(encomenda))
     T.bloco("corpo", "livreFeita quemFez", livres(tarefa("Regar as plantas", "plant", est="feita", estrelas=3, meta="Feita por Guilherme", href="@acoesDia", check="@hoje"), encomenda))
     T.bloco("corpo", dep, livres(tarefa("Regar as plantas", "plant", estrelas=3, href="@dependenteAcoes"), tarefa("Buscar a encomenda na portaria", "package", href="@dependenteAcoes")))
     T.bloco("corpo", "amanha", livres(tarefa("Descongelar o frango", "food", est="futura", hora="8h")))
@@ -613,9 +615,9 @@ def quadro():
     # Grupos
     def gui(cafe="feita", treino="", carro="", lixo="", porta="", fio="", regar_=False, festa="", filtro=False):
         pend = [tarefa("Levar o carro à revisão", "car", 1, desde="seg., 7 de dez.", est=carro, href="@acoesUnica")]
-        hj = [tarefa("Levar o lixo", "bin", 1, hora="18h30", est=lixo)]
+        hj = [tarefa("Levar o lixo", "bin", 1, hora="18h30", est=lixo, href="@acoesPulada" if lixo == "pulada" else "@acoes")]
         if regar_:
-            hj.append(tarefa("Regar as plantas", "plant", 1, estrelas=3, href="@acoesLivre"))
+            hj.append(tarefa("Regar as plantas", "plant", 1, estrelas=3, href="@acoesPega"))
         man = [tarefa("Café", "coffee", 1, est=cafe, href="@acoesDia", check="@."), tarefa("Treinar", "gym", 1, est=treino, minutos=45, href="@acoesRotina", check="@hoje" if treino else "@marcada")]
         if filtro:
             hj, man = [x for x in hj if "--skipped" not in x], man[1:]
@@ -642,15 +644,15 @@ def quadro():
     pontos = "".join(f'<i style="left:{x}%;animation-delay:{(x * 7) % 10 / 20}s"></i>' for x in range(4, 98, 8))
     msg = '<div class="mfp-widget-celebrate" role="status"><div><p class="mfp-widget-celebrate__title">Tudo feito hoje!</p><p class="mfp-widget-celebrate__body">6 de 6, Guilherme.</p></div>' + svg("star", "mfp-widget-celebrate__art", w="1.6") + "</div>"
     quadro_ = lambda *g, c="": f'<div class="tk-board {c}">{"".join(g)}</div>'
-    normais = [s for s in sobre_hoje if s not in ("marcada", "pega", "jaPega", "comemoracao", "semMovimento", "pulada", "excluida")]
-    com = normais + ["marcada", "pega", "jaPega", "pulada", "excluida", "comemoracao", "semMovimento"]
+    normais = [s for s in sobre_hoje if s not in ("marcada", "pega", "jaPega", "comemoracao", "semMovimento", "pulada", "excluida", "acoesPega", "acoesPulada")]
+    com = normais + ["marcada", "pega", "acoesPega", "jaPega", "pulada", "acoesPulada", "excluida", "comemoracao", "semMovimento"]
     lixo_ = secao("Hoje", [tarefa("Levar o lixo", "bin", 1, hora="18h30")])
     sem_lixo = gui().replace(lixo_, "").replace("1 de 6", "1 de 5").replace('valuemax="6"', 'valuemax="5"').replace("value:17%", "value:20%")
     tudo = dict(cafe="feita", treino="feita", carro="feita", lixo="feita", porta="feita", fio="feita")
     T.bloco("corpo", com, quadro_(
-        se(normais + ["jaPega"], gui()), se("marcada", gui(treino="feita")), se("pega", gui(regar_=True)), se("pulada", gui(lixo="pulada")), se("excluida", sem_lixo),
+        se(normais + ["jaPega"], gui()), se("marcada", gui(treino="feita")), se("pega acoesPega", gui(regar_=True)), se("pulada acoesPulada", gui(lixo="pulada")), se("excluida", sem_lixo),
         se("comemoracao", gui(**tudo, festa=f'<div class="tk-party">{msg}<div class="tk-party__bits" aria-hidden="true">{pontos}</div></div>')), se("semMovimento", gui(**tudo, festa=f'<div class="tk-party">{msg}</div>')),
-        se([x for x in com if x != "jaPega"], mar()), se("jaPega", mar(extra=tarefa("Regar as plantas", "plant", 2, estrelas=3, href="@acoesLivre"))), teo(), lia()))
+        se([x for x in com if x != "jaPega"], mar()), se("jaPega", mar(extra=tarefa("Regar as plantas", "plant", 2, estrelas=3))), teo(), lia()))
     T.bloco("corpo", "membro", quadro_(mar(), c="tk-board--one"))
     T.bloco("corpo", "parteEscondida", quadro_(mar(True), c="tk-board--one"))
     T.bloco("corpo", "filtrado", quadro_(gui(filtro=True), mar(filtro=True), teo(filtro=True), lia(True)))
@@ -679,11 +681,16 @@ def quadro():
 
     # Semana: no celular e no foldable, um membro por vez; em telas largas, todos
     F, A = True, False
+    escovar = lambda *a: [("Escovar os dentes", x) for x in a]
     sem = {
-        "guilherme": [[("Café", F), ("Treinar", F)], [("Café", F), ("Treinar", F), ("Fio dental", A)], [("Café", F), ("Treinar", A), ("Levar o lixo", A), ("Fio dental", A)], [("Café", A), ("Treinar", A), ("Fio dental", A)], [("Café", A), ("Lavar a louça", A), ("Treinar", A)], [("Levar o lixo", A), ("Café", A), ("Treinar", A)], [("Café", A), ("Treinar", A)]],
-        "marina": [[("Devocional", F), ("Colocar ração", F)], [("Devocional", F), ("Colocar ração", F)], [("Lavar o banheiro", A), ("Devocional", F), ("Estudar inglês", A)], [("Lavar a louça", A), ("Devocional", A)], [("Devocional", A), ("Estudar inglês", A)], [("Devocional", A), ("Lavar a louça", A)], [("Devocional", A)]],
-        "theo": [[("Escovar os dentes", F)], [("Lição de casa", F), ("Escovar os dentes", F)], [("Arrumar o quarto", A), ("Lição de casa", A)], [("Lição de casa", A)], [("Lição de casa", A)], [("Lição de casa", A)], [("Arrumar o quarto", A)]],
-        "lia": [[("Arrumar a cama", F)], [("Arrumar a cama", F)], [("Arrumar a cama", F), ("Guardar os brinquedos", A)], [("Arrumar a cama", A)], [("Arrumar a cama", A), ("Guardar os brinquedos", A)], [("Arrumar a cama", A)], [("Arrumar a cama", A)]],
+        "guilherme": [[("Café", F), ("Treinar", F)], [("Levar o carro à revisão", A), ("Pagar a conta de luz", F), ("Café", F), ("Treinar", F), ("Fio dental", A)],
+                      [("Levar o carro à revisão", A), ("Levar o lixo", A), ("Consertar a porta", A), ("Café", F), ("Treinar", A), ("Fio dental", A)],
+                      [("Café", A), ("Treinar", A), ("Fio dental", A)], [("Lavar a louça", A), ("Café", A), ("Treinar", A)], [("Levar o lixo", A), ("Café", A), ("Treinar", A)], [("Café", A), ("Treinar", A)]],
+        "marina": [[("Devocional", F), ("Colocar ração", F), ("Colocar ração", F)], [("Devocional", F), ("Colocar ração", F), ("Colocar ração", F)],
+                   [("Lavar o banheiro", A), ("Devocional", F), ("Colocar ração", F), ("Colocar ração", A), ("Estudar inglês", A)],
+                   [("Lavar a louça", A), ("Devocional", A), ("Colocar ração", A), ("Colocar ração", A)], [("Devocional", A), ("Colocar ração", A), ("Estudar inglês", A)], [("Lavar a louça", A), ("Devocional", A)], [("Devocional", A), ("Colocar ração", A)]],
+        "theo": [escovar(F, F), escovar(F) + [("Lição de casa", F)] + escovar(F), [("Arrumar o quarto", A)] + escovar(F) + [("Lição de casa", A)] + escovar(A)] + [escovar(A) + [("Lição de casa", A)] + escovar(A) for _ in range(3)] + [[("Arrumar o quarto", A)] + escovar(A, A)],
+        "lia": [[("Arrumar a cama", F)] + escovar(F), [("Arrumar a cama", F)] + escovar(F), [("Arrumar a cama", F)] + escovar(F) + [("Guardar os brinquedos", A)] + escovar(A), [("Arrumar a cama", A)] + escovar(A, A)] + [[("Arrumar a cama", A)] + escovar(A) for _ in range(3)],
     }
     mini = lambda xs: '<ul class="tk-mini">' + "".join(f'<li{" class=f" if x[1] else ""}>{svg("check") if x[1] else "<span class=o></span>"}<span>{x[0]}{"<span class=mfp-visually-hidden> (feita)</span>" if x[1] else ""}</span></li>' for x in xs) + "</ul>"
     mini_ = lambda xs: mini(xs).replace("class=f", 'class="f"').replace("class=o", 'class="o"').replace("class=mfp-visually-hidden", 'class="mfp-visually-hidden"')
@@ -719,6 +726,8 @@ def quadro():
             item("Pular desta vez", "Volta amanhã", "@.", "skip"), ed, cx, ex), "@hoje", idt="ar"))
     T.bloco("sobre", "acoesUnica", folha("Levar o carro à revisão", '<p class="tk-note">Tarefa doméstica · Guilherme · pendente desde seg., 7 de dez.</p>' + lista(item("Marcar como feita", "Conta no dia de hoje", "@.", "check"), item("Mudar a data", "", "@.", "calendar"), item("Passar para outra pessoa", "", "@.", "swap"), ed, cx, ex), "@hoje", idt="au"))
     T.bloco("sobre", "acoesLivre", folha("Regar as plantas", '<p class="tk-note">Tarefa doméstica livre · a cada 3 dias · 3 estrelas</p>' + lista(item("Marcar como feita", "Conta para você", "@livreFeita", "check"), item("Pegar para mim", "Só desta vez", "@pega", "hand"), item("Pular desta vez", "Volta na sexta-feira, 11 de dez.", "@.", "skip"), ed, cx, ex), "@hoje", idt="al"))
+    T.bloco("sobre", "acoesPega", folha("Regar as plantas", '<p class="tk-note">Tarefa doméstica livre · é sua desta vez · 3 estrelas</p>' + lista(item("Marcar como feita", "", "@.", "check"), item("Devolver", "Volta para “Livres”, para quem puder fazer", "@hoje", "undo"), item("Pular desta vez", "Volta na sexta-feira, 11 de dez.", "@.", "skip"), ed, cx, ex), "@pega", idt="ap"))
+    T.bloco("sobre", "acoesPulada", folha("Levar o lixo", '<p class="tk-note">Tarefa doméstica · Guilherme · pulada desta vez</p>' + lista(item("Desfazer pulo", "Volta a ficar por fazer hoje", "@hoje", "undo"), ed, cx, ex), "@pulada", idt="aq"))
     T.bloco("sobre", "acoesDia", folha("Café", '<p class="tk-note">Rotina · Guilherme · todo dia, de manhã</p>' + f'<p class="tk-fact">{svg("check")}<span>Feita por Guilherme<small>Marcada por Marina, hoje às 7h12</small></span></p>' + lista(item("Desmarcar", "", "@hoje", "undo"), item("Histórico", "7 seguidas", "@Habito.mes", "calendar"), ed, ex), "@hoje", idt="ad"))
     T.bloco("sobre", "dependenteAcoes", folha("Regar as plantas", '<p class="tk-note">Tarefa livre · 3 estrelas</p>' + lista(item("Marcar como feita", "Você ganha 3 estrelas", "@dependente", "check"), item("Pegar para mim", "Só desta vez", "@dependente", "hand"), item("Abrir cronômetro", "", "@Cronometro.semDuracao", "timer")), "@dependente", idt="dp"))
     T.bloco("sobre", "quemFez", folha("Quem fez “Regar as plantas”?", '<p class="tk-note">As 3 estrelas vão para quem fez.</p>' + lista(*[item(P[m][0] + (" (você)" if m == "guilherme" else ""), "", "@livreFeita", lead=avatar(m, 40), trail=svg("check") if m == "guilherme" else "") for m in FAM]), "@livreFeita", idt="qf"))
@@ -737,7 +746,7 @@ def formulario_tarefa():
     f = lambda i, r, t, **k: T.estado(i, r, **{**dict(titulo=t, volta="@QuadroTarefas.hoje", dock=salvar), **k})
     R1, D1, E1 = "Nova rotina", "Nova tarefa doméstica", "Editar tarefa"
     f("rotina", "Nova rotina (RF-TAR-ROTINA-001)", R1)
-    f("rotinaPreenchida", "Rotina de vários membros, em duas partes do dia (RF-TAR-ROTINA-001 C03, RF-TAR-ROTINA-003)", R1)
+    f("rotinaPreenchida", "Rotina de vários membros, em duas partes do dia e com fim (RF-TAR-ROTINA-001 C03, RF-TAR-ROTINA-003)", R1)
     f("rotinaErros", "Campos que faltam (RF-TAR-ROTINA-001 C04)", R1)
     f("icone", "Escolher o ícone", R1)
     f("mais", "Mais opções: descrição, estrelas e duração (RF-TAR-ESTRELA-001, RF-TAR-HABITO-003)", R1)
@@ -782,11 +791,12 @@ def formulario_tarefa():
     guardar = caixa("Guardar na caixa de tarefas", False, "Fica como modelo para criar de novo depois", cartao=True)
     guardar_on = caixa("Guardar na caixa de tarefas", True, "Fica como modelo para criar de novo depois", cartao=True)
     ajuda = '<p class="tk-note">Rotinas não acumulam. Se um dia passar em branco, ela volta na próxima vez.</p>'
-    def rotina(tit, ic, ms, rep, pt, e1="", e2="", e3=""):
-        return (titulo(tit, ic, e1, "Ex.: Escovar os dentes") + grupo("De quem é", membros(*ms, erro=e2)) + grupo("Quando", rep, '<p class="tk-dayhead">Parte do dia</p>', partes(*pt, erro=e3), data("Começa em", "8 de dez. de 2026", "Hoje"), ajuda))
+    fim = lambda v="": data("Termina em", v or "Sem fim", opcional=True, vazio=not v)
+    def rotina(tit, ic, ms, rep, pt, e1="", e2="", e3="", ate=""):
+        return (titulo(tit, ic, e1, "Ex.: Escovar os dentes") + grupo("De quem é", membros(*ms, erro=e2)) + grupo("Quando", rep, '<p class="tk-dayhead">Parte do dia</p>', partes(*pt, erro=e3), data("Começa em", "8 de dez. de 2026", "Hoje"), fim(ate), ajuda))
     rot_base = rotina("", "repeat", [], cada(1, "dias"), ["Manhã"])
     T.bloco("corpo", "rotina icone", rot_base + mais + guardar)
-    T.bloco("corpo", "rotinaPreenchida", rotina("Escovar os dentes", "tooth", ["guilherme", "theo", "lia"], cada(1, "dias"), ["Manhã", "Noite"]) + '<p class="tk-note">Cada um marca a sua, uma vez de manhã e outra à noite.</p>' + mais + guardar)
+    T.bloco("corpo", "rotinaPreenchida", rotina("Escovar os dentes", "tooth", ["guilherme", "theo", "lia"], cada(1, "dias"), ["Manhã", "Noite"], ate="30 de jun. de 2027") + '<p class="tk-note">Cada um marca a sua, uma vez de manhã e outra à noite.</p>' + mais + guardar)
     T.bloco("corpo", "rotinaErros", rotina("", "repeat", [], cada(1, "semanas") + semana_(1, 3), [], "Escreva um título.", "Escolha pelo menos um membro.", "Escolha pelo menos uma parte do dia.") + mais + guardar)
     T.bloco("corpo", "mais", titulo("Arrumar a cama", "bed") + grupo("Mais opções", campo("Descrição", "Esticar o lençol e guardar o pijama.", ajuda="37 de 500", opcional=True, area=True), passo("Estrelas", "2", "Menos uma estrela", "Mais uma estrela", "De 0 a 10. Com 0, nada aparece no quadro."),
             campo("Duração", "5", ajuda="De 1 a 180 minutos. Mostra o cronômetro na tarefa.", opcional=True, unidade="min")) + guardar)
@@ -807,20 +817,20 @@ def formulario_tarefa():
     T.bloco("corpo", "domestica descartar salvarErro", guardar)
     T.bloco("corpo", "caixaCheia modeloRepetido", guardar_on)
     T.bloco("corpo", "semData", titulo("Consertar a porta", "wrench") + eu + grupo("Quando", f'<div class="mfp-field-row">{data("Data", "Sem data", opcional=True, vazio=True)}</div>', '<p class="tk-note">Aparece todos os dias em “Sem data”, até alguém fazer.</p>', repetir(False)) + mais + guardar)
-    T.bloco("corpo", "repetirData", titulo("Lavar o banheiro", "clean") + grupo("A quem cabe", quem_seg(False), membros("marina")) + grupo("Quando", f'<div class="mfp-field-row">{data("Data", "8 de dez. de 2026", "Hoje", opcional=False)}{data("Hora", "Sem hora", opcional=True, vazio=True, icone="clock")}</div>', repetir(True), como(True), cada(1, "semanas", un), semana_(2), data("Termina em", "31 de mar. de 2027", opcional=True),
+    T.bloco("corpo", "repetirData", titulo("Lavar o banheiro", "clean") + grupo("A quem cabe", quem_seg(False), membros("marina")) + grupo("Quando", f'<div class="mfp-field-row">{data("Data", "8 de dez. de 2026", "Hoje", opcional=False)}{data("Hora", "Sem hora", opcional=True, vazio=True, icone="clock")}</div>', repetir(True), como(True), cada(1, "semanas", un), semana_(2), fim("31 de mar. de 2027"),
             '<p class="tk-note">Se não for feita, fica pendente até a terça-feira seguinte, quando a nova começa.</p>') + mais + guardar)
     T.bloco("corpo", "repetirConclusao", titulo("Trocar o filtro do ar", "wrench") + eu + grupo("Quando", f'<div class="mfp-field-row">{data("Data", "8 de dez. de 2026", "Hoje", opcional=False)}{data("Hora", "Sem hora", opcional=True, vazio=True, icone="clock")}</div>', repetir(True), como(False),
             seg("Intervalo", [("Logo em seguida", "@.", False), ("Após um tempo", "@.", True)]), cada(3, "meses", un), '<p class="tk-note">Se for feita hoje, a próxima fica para 8 de mar. de 2027.</p>') + mais + guardar)
-    T.bloco("corpo", "livre", titulo("Regar as plantas", "plant") + grupo("A quem cabe", quem_seg(True), '<p class="tk-note">Aparece em “Livres”, para quem puder fazer. O lembrete vai para todos os adultos.</p>') + grupo("Quando", dh(h="9h"), lem, repetir(True), como(True), cada(3, "dias", un)) + mais + guardar)
+    T.bloco("corpo", "livre", titulo("Regar as plantas", "plant") + grupo("A quem cabe", quem_seg(True), '<p class="tk-note">Aparece em “Livres”, para quem puder fazer. O lembrete vai para todos os adultos.</p>') + grupo("Quando", dh(h="9h"), lem, repetir(True), como(True), cada(3, "dias", un), fim()) + mais + guardar)
     dois = lambda rev: seg("Como dividir", [("Uma para cada", "@cadaUm", not rev), ("Revezar", "@revezar", rev)])
     T.bloco("corpo", "cadaUm", titulo("Arrumar o quarto", "bed") + grupo("A quem cabe", quem_seg(False), membros("theo", "lia"), dois(False), '<p class="tk-note">Theo e Lia têm cada um a sua. Marcar uma não marca a outra.</p>') + grupo("Quando", dh(h="17h"), lem, repetir(False)) + mais + guardar)
     setas = lambda m, a, b: (ib("up", f"Mover {P[m][0]} para cima", "@.") if a else "") + (ib("down", f"Mover {P[m][0]} para baixo", "@.") if b else "")
     T.bloco("corpo", "revezar", titulo("Lavar a louça", "clean") + grupo("A quem cabe", quem_seg(False), membros("guilherme", "marina"), dois(True), lista(item("1. Marina", "Quarta-feira, 9 de dez.", lead=avatar("marina", 36), trail=setas("marina", False, True)), item("2. Guilherme", "Quinta-feira, 10 de dez.", lead=avatar("guilherme", 36), trail=setas("guilherme", True, False))),
-            '<p class="tk-note">A vez passa todo dia, mesmo quando alguém não faz.</p>') + grupo("Quando", f'<div class="mfp-field-row">{data("Data", "9 de dez.")}{data("Hora", "Sem hora", opcional=True, vazio=True, icone="clock")}</div>', repetir(True), como(True), cada(1, "dias", un)) + mais + guardar)
+            '<p class="tk-note">A vez passa todo dia, mesmo quando alguém não faz.</p>') + grupo("Quando", f'<div class="mfp-field-row">{data("Data", "9 de dez.")}{data("Hora", "Sem hora", opcional=True, vazio=True, icone="clock")}</div>', repetir(True), como(True), cada(1, "dias", un), fim()) + mais + guardar)
     T.bloco("corpo", "domesticaErros", titulo("", "tasks", "Escreva um título.") + eu + grupo("Quando", dh(), lem, repetir(True), como(True), cada(1, "semanas", un), semana_(2), data("Termina em", "1º de dez. de 2026", erro="O fim precisa ser depois de 8 de dez.")) + mais + guardar)
-    T.bloco("corpo", "doModelo", faixa("info", "Preenchido com um modelo da caixa. Nada é criado até você salvar.", icone="box") + titulo("Preparar a mala da escola", "bag") + grupo("A quem cabe", quem_seg(False), membros()) + grupo("Quando", dh(h="20h"), lem, repetir(True), como(True), cada(1, "semanas", un), semana_(0, 1, 2, 3, 4)) + mais)
+    T.bloco("corpo", "doModelo", faixa("info", "Preenchido com um modelo da caixa. Nada é criado até você salvar.", icone="box") + titulo("Preparar a mala da escola", "bag") + grupo("A quem cabe", quem_seg(False), membros()) + grupo("Quando", dh(h="20h"), lem, repetir(True), como(True), cada(1, "semanas", un), semana_(0, 1, 2, 3, 4), fim()) + mais)
     ed = ["editar", "alcance", "alcanceRepeticao", "alcanceMembros", "excluidaPorOutro", "mudadaPorOutro"]
-    T.bloco("corpo", [s for s in ed if s != "alcanceMembros"], titulo("Levar o lixo", "bin") + eu + grupo("Quando", dh(h="20h"), lem, repetir(True), como(True), cada(1, "semanas", un), semana_(2, 5)) + mais)
+    T.bloco("corpo", [s for s in ed if s != "alcanceMembros"], titulo("Levar o lixo", "bin") + eu + grupo("Quando", dh(h="20h"), lem, repetir(True), como(True), cada(1, "semanas", un), semana_(2, 5), fim()) + mais)
     T.bloco("corpo", "alcanceMembros", rotina("Fio dental", "tooth", ["guilherme", "marina"], cada(1, "dias"), ["Manhã"]) + mais)
 
     ok = "@QuadroTarefas.hoje"
@@ -1177,6 +1187,7 @@ def agendas():
     f("googleSemPermissao", "Faltou dar a permissão de leitura (FL-TAR-AGENDA-01, E2)", **s("Conectar o Google", "@vazia", ("Tentar de novo", "@escolher")))
     f("escolher", "Escolher as agendas: todas começam desligadas (RF-TAR-AGENDA-001 C01)", **s("Escolher agendas", "@lista", ("Pronto", "@lista")))
     f("agenda", "Uma agenda: dono, nome e detalhe (RF-TAR-AGENDA-003)", **s("Trabalho", "@lista", ("Salvar", "@lista")))
+    f("agendaLink", "Uma agenda por link: dono, nome, detalhe, trocar o link ou tirar (RF-TAR-AGENDA-003, -006)", **s("Escola da Lia", "@lista", ("Salvar", "@lista")))
     f("link", "Assinar por link (RF-TAR-AGENDA-002)", **s("Agenda por link", "@lista", ("Salvar agenda", "@lista")))
     f("linkIcloud", "Como conseguir o link no iCloud (RF-TAR-AGENDA-002 C04)", **s("Agenda do iCloud", "@lista", ("Salvar agenda", "@lista")))
     f("linkOutlook", "Como conseguir o link no Outlook (RF-TAR-AGENDA-002 C04)", **s("Agenda do Outlook", "@lista", ("Salvar agenda", "@lista")))
@@ -1185,7 +1196,7 @@ def agendas():
     f("problema", "Precisa reconectar (RF-TAR-AGENDA-005 C01)")
     f("linkParado", "O link parou de funcionar (RF-TAR-AGENDA-005 C03)")
     f("desconectar", "Desconectar a conta: o que acontece (RF-TAR-AGENDA-006)")
-    f("tirarLink", "Tirar uma agenda por link (RF-TAR-AGENDA-006 C03)")
+    f("tirarLink", "Tirar uma agenda por link (RF-TAR-AGENDA-006 C03)", **s("Escola da Lia", "@lista", ("Salvar", "@lista")))
     f("desconectada", "Conta desconectada", aviso="Conta desconectada. Os eventos dela saíram do calendário.")
     f("outroAdulto", "Marina vê o que o Guilherme conectou, sem mudar (RF-TAR-AGENDA-003 C04)")
     f("limite", "Limite de 20 agendas (RN-TAR-AGENDA-001)", **s("Escolher agendas", "@lista", ("Pronto", "@lista")))
@@ -1197,13 +1208,13 @@ def agendas():
     fer = item("Feriados", "Família toda · tudo", "@agenda", "calendar", trail=selo("Ligada", "success"), chevron=True)
     pess = item("Pessoal", "Não aparece para a família", "@agenda", "calendar", trail=selo("Desligada", "info"), chevron=True)
     goog = conta("Google", "guilherme@exemplo.com · atualizada às 10h48", [trab, fer, pess], botao("Desconectar conta", "@desconectar", "text"))
-    esc = item("Escola da Lia", "Lia · tudo · atualizada às 10h30", "@tirarLink", "link", trail=selo("Ligada", "success"), chevron=True)
-    links = conta("Links", "Conectados por Marina", [esc])
-    T.bloco("corpo", "lista escolherOrigem desconectar tirarLink", so_le + goog + links)
+    esc = item("Escola da Lia", "Lia · tudo · atualizada às 10h30", "@agendaLink", "link", trail=selo("Ligada", "success"), chevron=True)
+    links = conta("Links", "Conectados por você", [esc])
+    T.bloco("corpo", "lista escolherOrigem desconectar", so_le + goog + links)
     T.bloco("corpo", "desconectada", so_le + links)
     T.bloco("corpo", "problema", so_le + conta("Google", "guilherme@exemplo.com", [trab, fer], botao("Desconectar conta", "@desconectar", "text"), faixa("warning", "O acesso foi retirado na conta Google. Última atualização: ontem às 14h10. Suas escolhas continuam guardadas.", "Precisa reconectar", botao("Reconectar", "@lista", "secondary", cls="mfp-button--sm"), "warn")) + links)
-    T.bloco("corpo", "linkParado", so_le + goog + conta("Links", "Conectados por você", [item("Escola da Lia", "Lia · tudo", "@tirarLink", "link", chevron=True)], "", faixa("warning", "O link não responde desde domingo às 10h30. Os eventos que já vieram continuam no calendário.", "“Escola da Lia” não está atualizando", botao("Trocar o link", "@link", "secondary", cls="mfp-button--sm"), "warn")))
-    T.bloco("corpo", "outroAdulto", '<p class="tk-note">Só quem conectou muda o que a agenda mostra. Você pode esconder uma agenda neste aparelho, no filtro do Calendário.</p>' + conta("Google de Guilherme", "Atualizada às 10h48", [item("Trabalho", "Guilherme · só ocupado", "", "calendar"), item("Feriados", "Família toda · tudo", "", "calendar")]) + conta("Links", "Conectados por você", [esc]))
+    T.bloco("corpo", "linkParado", so_le + goog + conta("Links", "Conectados por você", [item("Escola da Lia", "Lia · tudo", "@agendaLink", "link", chevron=True)], "", faixa("warning", "O link não responde desde domingo às 10h30. Os eventos que já vieram continuam no calendário.", "“Escola da Lia” não está atualizando", botao("Trocar o link", "@link", "secondary", cls="mfp-button--sm"), "warn")))
+    T.bloco("corpo", "outroAdulto", '<p class="tk-note">Só quem conectou muda o que a agenda mostra. Você pode esconder uma agenda neste aparelho, no filtro do Calendário.</p>' + conta("Google de Guilherme", "Atualizada às 10h48", [item("Trabalho", "Guilherme · só ocupado", "", "calendar"), item("Feriados", "Família toda · tudo", "", "calendar")]) + conta("Link de Guilherme", "Atualizado às 10h30", [item("Escola da Lia", "Lia · tudo", "", "link")]))
     T.bloco("corpo", "vazia googleCancelado", vazio("link", "Tragam as agendas que vocês já usam", "Conecte uma conta do Google ou cole o link de uma agenda publicada, como a da escola. Você escolhe o que a família vê."))
     T.bloco("sobre", "escolherOrigem", folha("De onde vem a agenda?", lista(item("Google", "Entrar e escolher as agendas da conta", "@google", "calendar", chevron=True), item("iCloud", "Link público da agenda", "@linkIcloud", "link", chevron=True), item("Outlook", "Link público da agenda", "@linkOutlook", "link", chevron=True), item("Outro link", "Escola, time, feriados", "@link", "link", chevron=True)), "@lista", idt="or"))
     T.bloco("corpo", "googleSemPermissao", faixa("warning", "Sem a permissão de ver eventos, não dá para trazer a agenda. Na tela do Google, deixe a caixa “ver eventos” marcada.", "Faltou uma permissão", icone="warn"))
@@ -1215,6 +1226,8 @@ def agendas():
     dono = lambda on: chips("De quem é", chip("Família toda", on == "", "@."), *[chip("Você" if m == "guilherme" else P[m][0], m == on, "@.", m) for m in FAM])
     det = lambda occ: seg("O que a família vê", [("Tudo", "@.", not occ), ("Só ocupado", "@.", occ)]) + ('<p class="tk-note">Aparece “Ocupado” com seu nome. Título, local e notas não são guardados.</p>' if occ else '<p class="tk-note">Título, horário, local e notas. Convidados e anexos nunca são guardados.</p>')
     T.bloco("corpo", "agenda", caixa("Mostrar no calendário da família", True, "", True) + campo("Nome", "Trabalho") + grupo("De quem é", dono("guilherme")) + grupo("O que a família vê", det(True)))
+    T.bloco("corpo", "agendaLink tirarLink", caixa("Mostrar no calendário da família", True, "", True) + campo("Nome", "Escola da Lia") + grupo("De quem é", dono("lia")) + grupo("O que a família vê", det(False)) +
+            lista(item("Trocar o link", "O link atual fica guardado e não aparece aqui", "@link", "link", chevron=True)) + botao("Tirar agenda", "@tirarLink", "text"))
     def link_(v, erro="", como=""):
         return como + campo("Link da agenda", v, "" if erro else "Começa com https:// ou webcal://", erro, idc="link") + campo("Nome", "Escola da Lia") + grupo("De quem é", dono("lia")) + grupo("O que a família vê", det(False)) + faixa("info", "Quem tem este link consegue ver a agenda. Guardamos com segurança.", icone="lock")
     v = "https://agenda.escola.example/publica.ics"
@@ -1225,7 +1238,7 @@ def agendas():
     T.bloco("corpo", "linkIcloud", link_("", como=passos("No app Calendário do iPhone, toque em Calendários.", "Toque no botão de informações da agenda.", "Ligue “Calendário Público” e toque em “Compartilhar Link”.", "Copie o link e cole aqui.")).replace("Escola da Lia", ""))
     T.bloco("corpo", "linkOutlook", link_("", como=passos("No Outlook da web, abra as configurações do Calendário.", "Entre em “Calendários compartilhados” e publique a agenda.", "Copie o link ICS e cole aqui.")).replace("Escola da Lia", ""))
     T.bloco("sobre", "desconectar", dialogo("Desconectar guilherme@exemplo.com?", "Os eventos de “Trabalho” e “Feriados” saem do calendário da família, e o app perde o acesso à conta. Nada é apagado no Google.", botao("Cancelar", "@lista", "text") + botao("Desconectar", "@desconectada", "danger"), idt="d1"))
-    T.bloco("sobre", "tirarLink", dialogo("Tirar “Escola da Lia”?", "Os eventos dela saem do calendário da família. A agenda da escola não muda.", botao("Cancelar", "@lista", "text") + botao("Tirar agenda", "@lista", "danger"), idt="d2"))
+    T.bloco("sobre", "tirarLink", dialogo("Tirar “Escola da Lia”?", "Os eventos dela saem do calendário da família. A agenda da escola não muda.", botao("Cancelar", "@agendaLink", "text") + botao("Tirar agenda", "@lista", "danger"), idt="d2"))
 
 
 # ================================================================ 11. Lembretes

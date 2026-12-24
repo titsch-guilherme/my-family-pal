@@ -2,7 +2,7 @@
 // In the web-app it is the contract of each remote (Module Federation, `./Module`); in the web-admin-app it can be
 // used to compose internal modules statically, with the same shape.
 
-import { createContext, useContext, type ReactNode } from 'react';
+import { createContext, useContext, type ComponentType, type ReactNode } from 'react';
 import { Link, Navigate, Outlet, useRoutes, type RouteObject } from 'react-router';
 import type { DestinationId } from '../destinations.ts';
 import type { NavItem } from '../nav-item.ts';
@@ -34,6 +34,15 @@ export interface FeatureModule<TId extends string = ModuleId> {
    * brings its own providers.
    */
   readonly aboveNavigation?: ReactNode;
+  /** Optional: a full screen the shell opens over the Home (the module tour, RN-ONB-MODULOS-001). */
+  readonly homeOverlay?: ComponentType<HomeOverlayProps>;
+}
+
+export interface HomeOverlayProps {
+  /** Destinations launched in this environment (RN-ONB-MODULOS-003). */
+  readonly launched: readonly string[];
+  /** The person finished or skipped: the host does not open it again in this page load. */
+  readonly onClose: () => void;
 }
 
 export class FeatureModuleContractError extends Error {
