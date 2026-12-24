@@ -127,6 +127,8 @@ public final class MenuWeekModel: MenuCommandModel {
     public private(set) var replace: MenuDay?
     public var sheet: Sheet?
     public var approveOpen = false
+    /// The warning stack opens unfolded (the screen opens folded; previews and captures of the state `avisos` open it).
+    public var warningsOpen = false
     private var seenVersion: Int
 
     override init(useCases: MenuUseCases, changes: MenuChanges) {

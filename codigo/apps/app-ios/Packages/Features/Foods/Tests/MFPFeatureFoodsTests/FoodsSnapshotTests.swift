@@ -256,7 +256,9 @@ import UIKit
     @Test("[RF-ALI-ALIMENTO-011] adicionar-alimento-liquido")
     func adicionarLiquido() async throws {
         let m = await FoodsWorld().add(meal: .afternoonSnack)
-        let c = try await open(m, "suco", "Suco de laranja")
+        var c = try await open(m, "suco", "Suco de laranja")
+        // Prototype AdicionarAlimento `liquido`: 250 in millilitres, the unit inside the field.
+        c.measureId = "milliliter"; c.measureName = nil; c.quantity = 250
         try await adicionar("adicionar-alimento-liquido", m, sheet: .detail(c, confirm: false))
     }
 

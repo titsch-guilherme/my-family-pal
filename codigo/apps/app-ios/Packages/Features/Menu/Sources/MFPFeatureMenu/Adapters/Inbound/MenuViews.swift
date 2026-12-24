@@ -119,7 +119,8 @@ struct MenuWeekView: View {
         if !s.generating, let menu, !s.past, s.context.canEdit {
             // RN-ALI-CARDAPIO-015: two or more warnings fold into one (BannerStack), each with "Fechar aviso".
             MfpBannerStack(warningViews(menu.warnings, context: s.context),
-                           more: { $0 == 1 ? T.menuOneMoreWarning : T.menuMoreWarnings(String($0)) }, less: T.menuFewerWarnings) { v in
+                           more: { $0 == 1 ? T.menuOneMoreWarning : T.menuMoreWarnings(String($0)) }, less: T.menuFewerWarnings,
+                           expanded: model.warningsOpen) { v in
                 warningBanner(v, s)
             }
         }

@@ -10,9 +10,13 @@ public struct MfpBannerStack<Item: Identifiable, Banner: View>: View {
     let banner: (Item) -> Banner
     @State private var expanded = false
 
-    /// - Parameter more: the toggle's text for N hidden banners ("Mais 2 avisos", "Mais 1 aviso").
-    public init(_ items: [Item], more: @escaping (Int) -> String, less: String, @ViewBuilder banner: @escaping (Item) -> Banner) {
+    /// - Parameters:
+    ///   - more: the toggle's text for N hidden banners ("Mais 2 avisos", "Mais 1 aviso").
+    ///   - expanded: opens already unfolded (the prototype state `avisos` shows the list open).
+    public init(_ items: [Item], more: @escaping (Int) -> String, less: String, expanded: Bool = false,
+                @ViewBuilder banner: @escaping (Item) -> Banner) {
         self.items = items; self.more = more; self.less = less; self.banner = banner
+        _expanded = State(initialValue: expanded)
     }
 
     public var body: some View {

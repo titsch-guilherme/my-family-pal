@@ -201,13 +201,16 @@ struct TargetsEditView: View {
     var body: some View {
         let s = model.current
         let title = s.map { $0.isSelf ? T.targetsEditTitle : T.targetsChangeOf($0.memberName) } ?? T.targetsEditTitle
-        MemberPage(title: title, model: model, snackbar: nil, onBack: onBack, spacing: MfpSpace.s3) { s in
+        // The page body is 16 apart (`proto-shell__body`): the banner, then the form in one `sx-stack`, 12 apart.
+        MemberPage(title: title, model: model, snackbar: nil, onBack: onBack, spacing: MfpSpace.s4) { s in
             TargetsBanner(isSelf: s.isSelf, dependent: s.dependent, name: s.memberName)
-            if let form { fields(form) }
-            // RN-ALI-MACRO-004: the app never suggests a dependent's target (prototype MetaNutricional `dependente`).
-            if s.dependent && !s.isSelf { Note(T.targetsDependentNoSuggestion) }
-            Note(T.targetsHealthNotice)
-            if let e = model.error { MfpBanner(commandErrorText(e), tone: .danger) }
+            VStack(alignment: .leading, spacing: MfpSpace.s3) {
+                if let form { fields(form) }
+                // RN-ALI-MACRO-004: the app never suggests a dependent's target (prototype MetaNutricional `dependente`).
+                if s.dependent && !s.isSelf { Note(T.targetsDependentNoSuggestion) }
+                Note(T.targetsHealthNotice)
+                if let e = model.error { MfpBanner(commandErrorText(e), tone: .danger) }
+            }
         } dock: { _ in
             FoodsDock(title: T.commonSave, busy: model.busy) {
                 guard var f = form else { return }
@@ -245,7 +248,8 @@ struct TargetsEditView: View {
                 }
             }
         } else {
-            a; b; c
+            // `.sx-fields`: one column, 16 apart.
+            VStack(spacing: MfpSpace.s4) { a; b; c }
         }
     }
 

@@ -552,10 +552,22 @@ struct MfpSnackbarView: View {
 
     var body: some View {
         // `.mfp-snackbar`: abraça o texto (até 560 pt); a que some sozinha não tem Fechar, só a de erro com ação, que fica
-        // até a pessoa agir.
+        // até a pessoa agir. Como o `fit-content` do CSS: o texto que cabe numa linha abraça; o que quebra ocupa a largura
+        // toda (`.mfp-snackbar__text { flex: 1 }`), e a ação fica na borda, não colada no fim da linha mais longa.
+        ViewThatFits(in: .horizontal) {
+            card(fill: false).fixedSize(horizontal: true, vertical: false)
+            card(fill: true)
+        }
+        .frame(maxWidth: 560)
+        .padding(.horizontal, MfpSpace.s4)
+        .padding(.bottom, MfpSpace.s3)
+    }
+
+    private func card(fill: Bool) -> some View {
         HStack(spacing: MfpSpace.s3) {
             if message.error { Image(systemName: "exclamationmark.triangle.fill").frame(width: 20, height: 20).accessibilityHidden(true) }
             Text(message.text).font(MfpFont.bodySm).padding(.vertical, 6).fixedSize(horizontal: false, vertical: true)
+                .frame(maxWidth: fill ? .infinity : nil, alignment: .leading)
             if let label = message.actionLabel {
                 Button(label) { center.performAction() }.font(MfpFont.button).foregroundStyle(MfpColor.actionInverse)
                     .padding(.horizontal, MfpSpace.s3).frame(minHeight: 44)
@@ -570,9 +582,6 @@ struct MfpSnackbarView: View {
         .frame(minHeight: 48)
         .background(MfpColor.bgInverse, in: .rect(cornerRadius: MfpRadius.md))
         .shadow(color: .black.opacity(0.12), radius: 6, y: 4)
-        .frame(maxWidth: 560)
-        .padding(.horizontal, MfpSpace.s4)
-        .padding(.bottom, MfpSpace.s3)
     }
 }
 
