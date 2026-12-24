@@ -29,7 +29,7 @@ export function safeReturnTo(value: string | null | undefined): string {
 export function RequireSession(props: { readonly children?: ReactNode }) {
   const { status } = useSession();
   const location = useLocation();
-  if (status === 'unknown') return <p role="status">Verificando sua sessão…</p>;
+  if (status === 'unknown') return <p role="status">{t.ops.checkingSession}</p>;
   if (status === 'anonymous') return <Navigate to={signInPath(`${location.pathname}${location.search}`)} replace />;
   return props.children;
 }
@@ -135,13 +135,13 @@ export function AuthCallbackPage() {
       .catch(() => setFailed(true));
   }, [session, activity, navigate]);
 
-  if (!failed) return <p role="status">Concluindo login…</p>;
+  if (!failed) return <p role="status">{t.ops.finishingSignIn}</p>;
   return (
     <EmptyState
       role="alert"
       tone="danger"
-      title="Não foi possível concluir o login"
-      actions={<Button onClick={() => navigate(signInPath(), { replace: true })}>Tentar de novo</Button>}
+      title={t.ops.signInFailed}
+      actions={<Button onClick={() => navigate(signInPath(), { replace: true })}>{t.ops.retry}</Button>}
     />
   );
 }

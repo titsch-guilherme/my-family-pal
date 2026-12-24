@@ -4,7 +4,7 @@ status: gerado
 rf: RF-SAU-EXERCICIO-005
 deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios/capacidades/exercicios]
 afeta: [servico-saude, app-android, app-ios, web-app]
-atualizado: 2026-12-23
+atualizado: 2026-12-24
 ---
 
 # RF-SAU-EXERCICIO-005 — Ver o histórico do exercício de um membro (cargas, 1RM estimado, gráfico)
@@ -34,4 +34,4 @@ Requisito: [RF-SAU-EXERCICIO-005](../../../../01-requisitos-funcionais/03-saude-
 
 ## Design
 
-[BibliotecaExercicios](../../../../05-design/telas/3-aprovado/saude-e-exercicios/BibliotecaExercicios/README.md), [ExecucaoTreino](../../../../05-design/telas/3-aprovado/saude-e-exercicios/ExecucaoTreino/README.md) · componentes do design system: ActionDock, Badge, Banner, Button, Card, Checkbox, Chip, EmptyState, Field, IconButton, ListItem, MuscleMap, NavigationRail, RestTimer, SegmentedControl, SetRow, Sheet, StepProgress, TopBar
+[BibliotecaExercicios](../../../../05-design/telas/3-aprovado/saude-e-exercicios/BibliotecaExercicios/README.md), [ExecucaoTreino](../../../../05-design/telas/3-aprovado/saude-e-exercicios/ExecucaoTreino/README.md) · componentes do design system: ActionDock, Badge, Banner, Button, Card, Checkbox, Chip, EmptyState, Field, IconButton, ListItem, MuscleMap, NavigationRail, RestTimer, SegmentedControl, SetRow, SetTimer, Sheet, StepProgress, TopBar

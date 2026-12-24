@@ -7,7 +7,7 @@ deriva_de: [01-requisitos-funcionais/01-identidade-e-familia, 05-design/telas/id
 afeta: [app-android, app-ios, web-app]
 atualizado: 2026-12-18
 aprovado_em: 2026-12-13
-reaprovar: "2026-12-18 (r27, revisão do responsável): no perfil de Guilherme, as preferências viraram um item \"Preferências\" que abre a tela Preferências (IDF-P-25). 2026-12-18 (rodada r27): no perfil de Guilherme e de Marina, zona de perigo no fim do painel (Sair da família e Excluir conta; Remover da família) e seção Preferências com Idioma e Unidades, como no PerfilAdulto"
+reaprovar: "2026-12-23 (r34 do módulo 03): no perfil de Lia, item Padrões de treino, como em Dependente (RF-SAU-TREINO-019). 2026-12-18 (r27, revisão do responsável): no perfil de Guilherme, as preferências viraram um item \"Preferências\" que abre a tela Preferências (IDF-P-25). 2026-12-18 (rodada r27): no perfil de Guilherme e de Marina, zona de perigo no fim do painel (Sair da família e Excluir conta; Remover da família) e seção Preferências com Idioma e Unidades, como no PerfilAdulto"
 ---
 
 # 9. Família adaptativa: TabBar → NavigationRail → lista-detalhe

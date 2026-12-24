@@ -166,7 +166,7 @@ python3 -I 06-qualidade/auditorias-de-desenvolvimento/_ferramentas/auditoria_dev
 | Dados | `_artefatos/dados-de-exemplo/<modulo>.json` com uma resposta por consulta, válida contra `codigo/contratos` | arquivo de dados; se o contrato não tem o campo que a tela mostra, é divergência |
 | Specs | geradas e verificadas | `especificacao.py gerar` |
 | Configuração | suítes, roteiro, `contrato` e a tabela `nativos` | `config.json` |
-| Divergências | nenhuma linha `aberta` ou `decidida` do módulo | `08-governanca/backlog/divergencias.md` |
+| Divergências | nenhuma linha `aberta` ou `decidida` do módulo | `08-governanca/backlog/divergencias/` |
 
 ## Regras
 

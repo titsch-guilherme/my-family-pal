@@ -1,14 +1,14 @@
 ---
 id: QUAL-RASTREABILIDADE
 status: rascunho
-deriva_de: [01-requisitos-funcionais/00-compartilhado, 01-requisitos-funcionais/01-identidade-e-familia, 01-requisitos-funcionais/02-alimentacao, 01-requisitos-funcionais/03-saude-e-exercicios, 01-requisitos-funcionais/04-assistente-ia, 01-requisitos-funcionais/05-backoffice, 01-requisitos-funcionais/06-landing-page, 01-requisitos-funcionais/07-inicio, 01-requisitos-funcionais/08-tarefas-e-calendario, 02-requisitos-nao-funcionais, 03-arquitetura/01-sistema/03-cqrs-e-eventos/catalogo-identidade-familia.md, 03-arquitetura/01-sistema/03-cqrs-e-eventos/catalogo-lista-de-espera.md, 03-arquitetura/01-sistema/02-decisoes-adr, 05-design/telas/identidade-e-familia.md, 03-arquitetura/01-sistema/09-modulos-e-camadas, 03-arquitetura/01-sistema/02-decisoes-adr/0035-ambiente-local-completo.md, 03-arquitetura/01-sistema/02-decisoes-adr/0036-workflows-github-templates-de-pr-e-testes-locais.md, codigo]
+deriva_de: [01-requisitos-funcionais/00-compartilhado, 01-requisitos-funcionais/01-identidade-e-familia, 01-requisitos-funcionais/02-alimentacao, 01-requisitos-funcionais/03-saude-e-exercicios, 01-requisitos-funcionais/04-assistente-ia, 01-requisitos-funcionais/05-backoffice, 01-requisitos-funcionais/06-landing-page, 01-requisitos-funcionais/07-inicio, 01-requisitos-funcionais/08-tarefas-e-calendario, 01-requisitos-funcionais/09-onboarding, 02-requisitos-nao-funcionais, 03-arquitetura/01-sistema/03-cqrs-e-eventos/catalogo-identidade-familia.md, 03-arquitetura/01-sistema/03-cqrs-e-eventos/catalogo-lista-de-espera.md, 03-arquitetura/01-sistema/02-decisoes-adr, 05-design/telas/identidade-e-familia.md, 03-arquitetura/01-sistema/09-modulos-e-camadas, 03-arquitetura/01-sistema/02-decisoes-adr/0035-ambiente-local-completo.md, 03-arquitetura/01-sistema/02-decisoes-adr/0036-workflows-github-templates-de-pr-e-testes-locais.md, codigo]
 afeta: [06-qualidade/estrategia-de-testes, 06-qualidade/validacoes, 07-devops/ci-cd, .github]
 atualizado: 2026-12-24
 ---
 
 # Rastreabilidade
 
-Matriz que liga **requisito → quem o implementa → contrato → qualidade exigida → decisão → tela → teste**. Cobre os módulos `00-compartilhado`, `01-identidade-e-familia`, `04-assistente-ia`, `02-alimentacao`, `03-saude-e-exercicios`, `05-backoffice`, `06-landing-page`, `07-inicio` e `08-tarefas-e-calendario`. Os módulos 05, 06 e 07 ainda não têm catálogo de contratos: as linhas trazem placeholders `pendente (...)` e a ferramenta do assistente correspondente.
+Matriz que liga **requisito → quem o implementa → contrato → qualidade exigida → decisão → tela → teste**. Cobre os módulos `00-compartilhado`, `01-identidade-e-familia`, `04-assistente-ia`, `02-alimentacao`, `03-saude-e-exercicios`, `05-backoffice`, `06-landing-page`, `07-inicio`, `08-tarefas-e-calendario` e `09-onboarding`. Os módulos 05, 06 e 07 ainda não têm catálogo de contratos: as linhas trazem placeholders `pendente (...)` e a ferramenta do assistente correspondente.
 
 ## Como ler e manter
 
@@ -411,6 +411,7 @@ Contratos: `servico-saude` ainda **não tem catálogo** (candidatos no `README.m
 | RF-SAU-TREINO-016 | Copiar treino ou plano para outro membro da família | and, ios, web, sau, agente | CMD-CopyWorkout, EVT-WorkoutCopied, EVT-WorkoutCreated | RNF-PRIV-003, RNF-AGENTE-SEG-009 | ADR-0017 | R1 TreinosPlano |
 | RF-SAU-TREINO-017 | Tirar um treino do plano de treino | and, ios, web, sau, agente | CMD-RemoveWorkoutFromPlan, EVT-WorkoutPlanSet | RNF-CQRS-SEG-001 | ADR-0018 | R1 TreinosPlano `tirarDoPlano` |
 | RF-SAU-TREINO-018 | Planos de treino da família: arquivar, escolher e excluir | and, ios, web, sau, agente | QRY-ListWorkoutPlans, CMD-ArchiveWorkoutPlan, CMD-ChooseWorkoutPlan, CMD-DeleteWorkoutPlan, EVT-WorkoutPlanArchived, EVT-WorkoutPlanDeleted, EVT-WorkoutCopied | RNF-CQRS-SEG-001, RNF-PRIV-003 | ADR-0018 | R1 TreinosPlano `planos`, `arquivarPlano`, `semPlano`, `escolherPlano`, `escolherPlanoOutro`, `excluirPlano` |
+| RF-SAU-TREINO-019 | Padrões de série do membro | and, ios, web, sau, agente | CMD-SetTrainingDefaults, QRY-GetTrainingDefaults, EVT-TrainingDefaultsSet | RNF-CQRS-SEG-001, RNF-PRIV-003 | — | R1 Preferencias `treinos`, `treinosErro`; Dependente `padroesTreino` |
 
 #### Exercícios (`exercicios`)
 
@@ -439,6 +440,7 @@ Contratos: `servico-saude` ainda **não tem catálogo** (candidatos no `README.m
 | RF-SAU-EXECUCAO-010 | Sessão guiada de um dependente | and, ios, web, sau, agente | CMD-FinishWorkoutSession, CMD-StartWorkoutSession | RNF-PRIV-003, RNF-AGENTE-SEG-009 | ADR-0015, ADR-0017 | R1 ExecucaoTreino |
 | RF-SAU-EXECUCAO-011 | Pausar e retomar o treino | and, ios, web, sau | CMD-FinishWorkoutSession, CMD-UpdateWorkoutSessionDraft, QRY-GetActiveWorkoutSession | RNF-DISP-007 | ADR-0018, ADR-0038 | R1 ExecucaoTreino |
 | RF-SAU-EXECUCAO-012 | Indicação de aumentar, manter ou diminuir a carga | and, ios, web | QRY-GetExerciseHistory | RNF-CQRS-DESEMP-001 | ADR-0018 | R1 ExecucaoTreino |
+| RF-SAU-EXECUCAO-016 | Marcar a série por tempo com cronômetro ou contagem regressiva | and, ios, web, sau, agente | CMD-LogWorkoutSet, CMD-UpdateWorkoutSessionDraft, QRY-GetExercise | RNF-USAB-010, RNF-DISP-007 | ADR-0038, ADR-0039 | R1 ExecucaoTreino |
 
 #### Progresso (`progresso`)
 
@@ -793,6 +795,38 @@ Requisitos aprovados em 2026-12-24 e telas aprovadas na r04 e na r05 ([índice](
 | RF-TAR-LEMBRETE-004 | Abrir o item pelo lembrete | and, ios, notif | QRY-GetTask, QRY-GetEvent | RNF-PRIV-019 | ADR-0089, ADR-0040 | QuadroTarefas `naoExiste`; Calendario `naoExiste`; Lembretes `esconder`, `notificacaoEscondida` |
 | RF-TAR-LEMBRETE-005 | Escolher quais lembretes receber | apps, notif | QRY-GetReminderPreferences, CMD-UpdateReminderPreferences | RNF-USAB-011 | ADR-0089, ADR-0070 | Lembretes `preferencias`, `semTarefas` |
 
+### 1.9 Onboarding (`RF-ONB-*`)
+
+Requisitos aprovados em 2026-12-24 (r01, DEC-1373). Sem contratos: nada passa pelos serviços (ADR-0091).
+
+#### Apresentação dos módulos (`apresentacao-dos-modulos`)
+
+| RF | Título | Componentes | Contratos | RNF | ADR | Tela |
+|---|---|---|---|---|---|---|
+| RF-ONB-MODULOS-001 | Ver a apresentação na primeira abertura | apps | — | RNF-USAB-015, RNF-DESEMP-005 | ADR-0091 | ApresentacaoModulos `boasVindas`, `familia`, `alimentacao`, `saude`, `tarefas`, `assistente` |
+| RF-ONB-MODULOS-002 | Avançar e voltar entre as páginas | apps | — | RNF-USAB-009 | ADR-0091 | ApresentacaoModulos `boasVindas`, `alimentacao`, `assistente` |
+| RF-ONB-MODULOS-003 | Pular a apresentação | apps | — | RNF-USAB-015 | ADR-0091 | ApresentacaoModulos `boasVindas`, `assistente` |
+| RF-ONB-MODULOS-004 | Ver a animação de cada módulo | apps | — | RNF-USAB-008, RNF-DESEMP-007 | ADR-0091 | ApresentacaoModulos `alimentacao`, `movimentoReduzido` |
+| RF-ONB-MODULOS-005 | Usar em qualquer tela e com leitor de tela | apps | — | RNF-USAB-005, RNF-USAB-006, RNF-USAB-007 | ADR-0091 | ApresentacaoModulos `letraGrande` e `?size=` |
+| RF-ONB-MODULOS-006 | Ver a apresentação de novo | apps | — | RNF-USAB-015 | ADR-0091 | ApresentacaoModulos `boasVindas` |
+| RF-ONB-MODULOS-007 | Não interromper o que a pessoa foi fazer | apps | — | RNF-USAB-015 | ADR-0091 | n/p |
+
+#### Novidades (`novidades`)
+
+| RF | Título | Componentes | Contratos | RNF | ADR | Tela |
+|---|---|---|---|---|---|---|
+| RF-ONB-NOVIDADE-001 | Ver só o módulo que mudou | apps | — | RNF-USAB-015 | ADR-0091 | ApresentacaoModulos `novidade`, `novidades` |
+| RF-ONB-NOVIDADE-002 | Conhecer um módulo novo | apps | — | RNF-USAB-015 | ADR-0091 | ApresentacaoModulos `moduloNovo` |
+| RF-ONB-NOVIDADE-003 | Juntar as novidades de quem ficou versões sem atualizar | apps | — | RNF-USAB-015 | ADR-0091 | ApresentacaoModulos `acumuladas` |
+
+#### Registro no aparelho (`registro-no-aparelho`)
+
+| RF | Título | Componentes | Contratos | RNF | ADR | Tela |
+|---|---|---|---|---|---|---|
+| RF-ONB-REGISTRO-001 | Gravar no aparelho o que foi visto | apps | — | RNF-USAB-015 | ADR-0091 | n/p |
+| RF-ONB-REGISTRO-002 | Ver de novo ao reinstalar ou entrar por outro canal | apps | — | RNF-USAB-015 | ADR-0091 | ApresentacaoModulos `boasVindas` |
+| RF-ONB-REGISTRO-003 | Continuar de onde parou | apps | — | RNF-USAB-015 | ADR-0091 | ApresentacaoModulos `continuar` |
+
 ## 2. RNF de sistema → forma de verificação → ferramenta/pipeline
 
 Fonte das metas: [`02-requisitos-nao-funcionais/01-sistema`](../../02-requisitos-nao-funcionais/01-sistema/README.md). Estágios do pipeline: **PR** (a cada pull request), **dev** (após deploy em `dev.my-family-pal.com`), **prod** (sintético/monitoramento contínuo), **agendado**, **release** (por versão de loja), **manual**. Ferramentas marcadas `(proposta)` ainda não foram decididas em ADR.
@@ -881,6 +915,7 @@ Fonte das metas: [`02-requisitos-nao-funcionais/01-sistema`](../../02-requisitos
 | RNF-SEG-021/022 | Credenciais cifradas; busca de link sem alcançar a rede interna | Teste de contrato, varredura de log, endereços proibidos | Vitest no PR; varredura agendada |
 | RNF-CUSTOS-012 | Custo por família dentro da estimativa | Medição por tag com carga simulada | Revisão mensal |
 | RNF-USAB-014 | Marcar em um toque, acessível | Teste de interface e de acessibilidade | Testes de componente; auditoria manual |
+| RNF-USAB-015 | Apresentação que se pula em um toque e não se repete | Teste de interface; conferência dos textos | Testes de componente; schema do artefato |
 
 RNF por componente (`02-por-componente/`) seguem as mesmas ferramentas por tipo de componente; ver [`estrategia-de-testes`](../estrategia-de-testes/README.md) e, para o assistente, [`avaliacao-do-assistente`](../avaliacao-do-assistente/README.md).
 

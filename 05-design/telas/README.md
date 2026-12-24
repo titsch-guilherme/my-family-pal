@@ -20,6 +20,7 @@ telas/
 ├── backoffice.md                índice das telas do backoffice (aprovadas)
 ├── inicio.md                    índice das telas do Início (módulo 07)
 ├── tarefas-e-calendario.md      índice das telas de tarefas e calendário (módulo 08)
+├── onboarding.md                índice das telas do onboarding (módulo 09)
 ├── _compartilhado/              runtime dos protótipos (_runtime/) e moldura (proto.css); não é design
 ├── 1-rascunho/<modulo>/<Tela>/  em elaboração
 ├── 2-em-revisao/<modulo>/<Tela>/ prontas para a revisão do responsável
@@ -39,6 +40,7 @@ O front matter do `README.md` de cada tela lista os componentes usados (`compone
 | Backoffice v1 (painel da equipe, `web-admin-app`) | [`backoffice.md`](backoffice.md) | 9 telas, aprovadas na r02 do 05 (2026-12-13) |
 | Início (módulo 07) | [`inicio.md`](inicio.md) | 1 tela (Inicio), desenhada em 2026-12-14 (`DEC-310`) |
 | Tarefas e calendário (módulo 08) | [`tarefas-e-calendario.md`](tarefas-e-calendario.md) | 11 telas, aprovadas em 2026-12-24 (r04) |
+| Onboarding (módulo 09) | [`onboarding.md`](onboarding.md) | 1 tela (ApresentacaoModulos), aprovada (2026-12-24, r01) |
 
 ## Como abrir
 
