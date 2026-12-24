@@ -108,7 +108,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E2 | 2026-12-23 | `0fdeec02c` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#442; `servico-alimentacao`: query-side 175 testes |
 | E3 | 2026-12-23 | `ad0e90ba5` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#457; `servico-identidade-familia`: command-side 184 e query-side 103 testes |
 | E4 | 2026-12-23 | `04e9ebdfb` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#468; anexos em `06-qualidade/auditorias-de-desenvolvimento/07-inicio/_local/` |
-| E5 | 2026-12-24 | `61a15bdfd` | dev | passou | PR titsch-guilherme/my-family-pal#PRWEB2; jornada web 07/02 no app publicado (`457d83783`, com o deploy de `12901306e` em curso) |
+| E5 | 2026-12-24 | `61a15bdfd` | dev | passou | PR titsch-guilherme/my-family-pal#484; jornada web 07/02 no app publicado (`457d83783`, com o deploy de `12901306e` em curso) |
 
 ## 3. RNF verificados junto
 
