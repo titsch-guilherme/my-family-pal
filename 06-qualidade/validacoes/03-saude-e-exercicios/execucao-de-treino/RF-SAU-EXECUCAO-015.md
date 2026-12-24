@@ -98,7 +98,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 |---|---|---|---|---|---|
 | E1 | 2026-12-23 | `da03318d4` | Local Linux (nuvem): Vitest (web-app: workouts 310, shell 138, ui-web 94, web-navigation 56), teclado 16 e capturas no Chromium | passou | branch `claude/cartao-continuar` (TRE-04, cartão Continuar no web); [PR 441](https://github.com/titsch-guilherme/my-family-pal/pull/441) |
 | E2 | 2026-12-24 | `e58a3fcd4` | Local Linux (nuvem): Vitest (web-app: workouts 316, shell 150, ui-web 119, web-navigation 60), teclado 16 e capturas no Chromium | passou | [PR 441](https://github.com/titsch-guilherme/my-family-pal/pull/441), com a main de 2026-12-24 |
-| E3 | 2026-12-24 | `5c6605533` | Local Linux (nuvem), JVM/Gradle: suíte do 03 (811) e do 00 com o app (1302); 6 capturas Roborazzi de Objetivos, de 98,7% a 99,2% do protótipo | passou | [PR 545](https://github.com/titsch-guilherme/my-family-pal/pull/545), só o Android |
+| E3 | 2026-12-24 | `657179fcf` | Local Linux (nuvem), JVM/Gradle: suíte do 03 (811) e do 00 com o app (1307); 6 capturas Roborazzi de Objetivos, de 98,7% a 99,2% do protótipo | passou | [PR 545](https://github.com/titsch-guilherme/my-family-pal/pull/545), só o Android |
 
 ## 3. RNF verificados junto
 
