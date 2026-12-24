@@ -58,18 +58,30 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 
 | Critério | Componente | Nível | Teste | Onde roda | Execução | Resultado |
 |---|---|---|---|---|---|---|
-| C01 Resumo do dia alimentar | ali, sau, agente | — | N/A — observado em uso por telemetria (ADR-0053) | — | — | — |
+| C01 Resumo do dia alimentar | ali | — | N/A — observado em uso por telemetria (ADR-0053) | — | — | — |
+| C01 Resumo do dia alimentar | sau | — | N/A — observado em uso por telemetria (ADR-0053) | — | — | — |
+| C01 Resumo do dia alimentar | agente | — | N/A — observado em uso por telemetria (ADR-0053) | — | — | — |
 | C01 Resumo do dia alimentar | and, ios, web | — | N/A — observado em uso por telemetria (ADR-0053) | — | — | — |
-| C02 Cardápio da semana | ali, sau, agente | — | N/A — observado em uso por telemetria (ADR-0053) | — | — | — |
+| C02 Cardápio da semana | ali | — | N/A — observado em uso por telemetria (ADR-0053) | — | — | — |
+| C02 Cardápio da semana | sau | — | N/A — observado em uso por telemetria (ADR-0053) | — | — | — |
+| C02 Cardápio da semana | agente | — | N/A — observado em uso por telemetria (ADR-0053) | — | — | — |
 | C02 Cardápio da semana | and, ios, web | — | N/A — observado em uso por telemetria (ADR-0053) | — | — | — |
-| C03 Treino de hoje | ali, sau, agente | — | N/A — observado em uso por telemetria (ADR-0053) | — | — | — |
+| C03 Treino de hoje | ali | — | N/A — observado em uso por telemetria (ADR-0053) | — | — | — |
+| C03 Treino de hoje | sau | — | N/A — observado em uso por telemetria (ADR-0053) | — | — | — |
+| C03 Treino de hoje | agente | — | N/A — observado em uso por telemetria (ADR-0053) | — | — | — |
 | C03 Treino de hoje | and, ios, web | — | N/A — observado em uso por telemetria (ADR-0053) | — | — | — |
-| C04 Evolução de uma medida | ali, sau, agente | — | N/A — observado em uso por telemetria (ADR-0053) | — | — | — |
+| C04 Evolução de uma medida | ali | — | N/A — observado em uso por telemetria (ADR-0053) | — | — | — |
+| C04 Evolução de uma medida | sau | — | N/A — observado em uso por telemetria (ADR-0053) | — | — | — |
+| C04 Evolução de uma medida | agente | — | N/A — observado em uso por telemetria (ADR-0053) | — | — | — |
 | C04 Evolução de uma medida | and, ios, web | — | N/A — observado em uso por telemetria (ADR-0053) | — | — | — |
-| C05 Números vêm do serviço | ali, sau, agente | — | N/A — sem caso neste componente (casos de teste do RF) | — | — | — |
+| C05 Números vêm do serviço | ali | — | N/A — sem caso neste componente (casos de teste do RF) | — | — | — |
+| C05 Números vêm do serviço | sau | — | N/A — sem caso neste componente (casos de teste do RF) | — | — | — |
+| C05 Números vêm do serviço | agente | — | N/A — sem caso neste componente (casos de teste do RF) | — | — | — |
 | C05 Números vêm do serviço | and, ios |  |  |  |  |  |
 | C05 Números vêm do serviço | web |  |  |  |  |  |
-| C06 Cartão de outro membro | ali, sau, agente | — | N/A — sem caso neste componente (casos de teste do RF) | — | — | — |
+| C06 Cartão de outro membro | ali | — | N/A — sem caso neste componente (casos de teste do RF) | — | — | — |
+| C06 Cartão de outro membro | sau | — | N/A — sem caso neste componente (casos de teste do RF) | — | — | — |
+| C06 Cartão de outro membro | agente | — | N/A — sem caso neste componente (casos de teste do RF) | — | — | — |
 | C06 Cartão de outro membro | and, ios |  |  |  |  |  |
 | C06 Cartão de outro membro | web |  |  |  |  |  |
 | C07 Sem dados | ali | unitário | `codigo/servicos/servicos-cqrs/servico-alimentacao/query-side/tests/rf-ia-conversa-016.test.ts` | Local (Vitest) | E1 | passou |
@@ -77,7 +89,9 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C07 Sem dados | agente | unitário | `codigo/servicos/api-agente/tests/tools/rf-ia-conversa-016.test.ts` | Local (Vitest) | E1 | passou |
 | C07 Sem dados | and, ios |  |  |  |  |  |
 | C07 Sem dados | web |  |  |  |  |  |
-| C08 Consulta sem cartão próprio | ali, sau, agente | — | N/A — observado em uso por telemetria (ADR-0053) | — | — | — |
+| C08 Consulta sem cartão próprio | ali | — | N/A — observado em uso por telemetria (ADR-0053) | — | — | — |
+| C08 Consulta sem cartão próprio | sau | — | N/A — observado em uso por telemetria (ADR-0053) | — | — | — |
+| C08 Consulta sem cartão próprio | agente | — | N/A — observado em uso por telemetria (ADR-0053) | — | — | — |
 | C08 Consulta sem cartão próprio | and, ios, web | — | N/A — observado em uso por telemetria (ADR-0053) | — | — | — |
 
 ## 2. Execuções
@@ -86,7 +100,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 
 | Execução | Data | SHA | Onde | Resultado | Registro e evidência |
 |---|---|---|---|---|---|
-| E1 | 2026-12-24 | `bd72e0db` | Local Linux (nuvem): Vitest (api-agente, servico-alimentacao e servico-saude) | passou | anexos em `06-qualidade/auditorias-de-desenvolvimento/04-assistente-ia/_local/` |
+| E1 | 2026-12-24 | `bd72e0db` | Local Linux (nuvem): Vitest (api-agente, servico-alimentacao e servico-saude) | passou | PR titsch-guilherme/my-family-pal#511; anexos em `06-qualidade/auditorias-de-desenvolvimento/04-assistente-ia/_local/` |
 
 ## 3. RNF verificados junto
 
