@@ -2173,6 +2173,120 @@ importers:
         specifier: 5.1.2
         version: 5.1.2(@opentelemetry/api@1.9.1)(@types/node@26.6.11)(jsdom@31.0.1(@noble/hashes@1.8.0))(vite@8.4.1(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.4.2)(terser@5.51.4))
 
+  servicos/servicos-cqrs/servico-tarefas-e-calendario/command-side:
+    dependencies:
+      '@aws-sdk/client-dynamodb':
+        specifier: 3.1185.0
+        version: 3.1185.0
+      '@aws-sdk/lib-dynamodb':
+        specifier: 3.1185.0
+        version: 3.1185.0(@aws-sdk/client-dynamodb@3.1185.0)
+      '@fastify/aws-lambda':
+        specifier: 6.4.2
+        version: 6.4.2
+      '@mfp/contracts':
+        specifier: workspace:*
+        version: link:../../../../contratos
+      '@mfp/service-kit':
+        specifier: workspace:*
+        version: link:../../../../pacotes/service-kit
+      '@mfp/servico-tarefas-e-calendario-shared':
+        specifier: workspace:*
+        version: link:../shared
+      fastify:
+        specifier: 5.12.8
+        version: 5.12.8
+    devDependencies:
+      '@types/aws-lambda':
+        specifier: 8.10.164
+        version: 8.10.164
+      '@types/node':
+        specifier: 26.6.11
+        version: 26.6.11
+      ajv:
+        specifier: 8.20.0
+        version: 8.20.0
+      ajv-formats:
+        specifier: 3.0.1
+        version: 3.0.1(ajv@8.20.0)
+      esbuild:
+        specifier: 0.28.2
+        version: 0.28.2
+      typescript:
+        specifier: 7.0.2
+        version: 7.0.2
+      vitest:
+        specifier: 5.1.2
+        version: 5.1.2(@opentelemetry/api@1.9.1)(@types/node@26.6.11)(jsdom@31.0.1(@noble/hashes@1.8.0))(vite@8.4.1(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.4.2)(terser@5.51.4))
+
+  servicos/servicos-cqrs/servico-tarefas-e-calendario/query-side:
+    dependencies:
+      '@aws-sdk/client-dynamodb':
+        specifier: 3.1185.0
+        version: 3.1185.0
+      '@aws-sdk/lib-dynamodb':
+        specifier: 3.1185.0
+        version: 3.1185.0(@aws-sdk/client-dynamodb@3.1185.0)
+      '@fastify/aws-lambda':
+        specifier: 6.4.2
+        version: 6.4.2
+      '@mfp/contracts':
+        specifier: workspace:*
+        version: link:../../../../contratos
+      '@mfp/service-kit':
+        specifier: workspace:*
+        version: link:../../../../pacotes/service-kit
+      '@mfp/servico-tarefas-e-calendario-shared':
+        specifier: workspace:*
+        version: link:../shared
+      fastify:
+        specifier: 5.12.8
+        version: 5.12.8
+    devDependencies:
+      '@types/aws-lambda':
+        specifier: 8.10.164
+        version: 8.10.164
+      '@types/node':
+        specifier: 26.6.11
+        version: 26.6.11
+      ajv:
+        specifier: 8.20.0
+        version: 8.20.0
+      ajv-formats:
+        specifier: 3.0.1
+        version: 3.0.1(ajv@8.20.0)
+      esbuild:
+        specifier: 0.28.2
+        version: 0.28.2
+      typescript:
+        specifier: 7.0.2
+        version: 7.0.2
+      vitest:
+        specifier: 5.1.2
+        version: 5.1.2(@opentelemetry/api@1.9.1)(@types/node@26.6.11)(jsdom@31.0.1(@noble/hashes@1.8.0))(vite@8.4.1(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.4.2)(terser@5.51.4))
+
+  servicos/servicos-cqrs/servico-tarefas-e-calendario/shared:
+    dependencies:
+      '@aws-sdk/client-dynamodb':
+        specifier: 3.1185.0
+        version: 3.1185.0
+      '@aws-sdk/lib-dynamodb':
+        specifier: 3.1185.0
+        version: 3.1185.0(@aws-sdk/client-dynamodb@3.1185.0)
+      '@mfp/service-kit':
+        specifier: workspace:*
+        version: link:../../../../pacotes/service-kit
+    devDependencies:
+      '@types/node':
+        specifier: 26.6.11
+        version: 26.6.11
+      typescript:
+        specifier: 7.0.2
+        version: 7.0.2
+      vitest:
+        specifier: 5.1.2
+        version: 5.1.2(@opentelemetry/api@1.9.1)(@types/node@26.6.11)(jsdom@31.0.1(@noble/hashes@1.8.0))(vite@8.4.1(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.4.2)(terser@5.51.4))
+
 packages:
 
   '@aws-cdk/asset-awscli-v1@2.2.297':

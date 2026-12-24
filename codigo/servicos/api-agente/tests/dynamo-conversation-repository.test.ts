@@ -197,6 +197,23 @@ describe('one request of a conversation', () => {
     expect(await repository.findAction('g', 'p2')).toBeUndefined();
   });
 
+  it('waits again for a proposal that was not saved, unless the conversation went on', async () => {
+    const { repository } = setup();
+    const action = { pendingActionId: 'p1', conversationId: 'b', messageId: 'm1-2', familyId: 'f', actor: { memberId: 'guilherme', displayName: 'Guilherme', role: 'admin' }, steps: [], expiresAt: at(5), state: 'pending' } as const;
+    await repository.startTurn('g', turn('b', 1, 0));
+    await repository.finishTurn('g', 'b', answer('m1-2', 'complete'), { updatedAt: at(1), pendingAction: action });
+    const confirmed = { ...action, state: 'confirmed' } as const;
+    expect(await repository.decideAction('g', confirmed, answer('m1-2', 'complete'))).toBe(true);
+    await repository.finishAction('g', action, answer('m1-2', 'complete'), at(1));
+    expect((await repository.find('g', 'b'))?.pendingActionId).toBe('p1');
+
+    expect(await repository.decideAction('g', confirmed, answer('m1-2', 'complete'))).toBe(true);
+    await repository.startTurn('g', turn('b', 2, 2));
+    await repository.finishAction('g', action, answer('m1-2', 'complete'), at(1));
+    expect((await repository.find('g', 'b'))?.pendingActionId).toBeUndefined();
+    expect(await repository.findAction('g', 'p1')).toMatchObject({ state: 'pending' });
+  });
+
   it('marks as undone only the card of that action', async () => {
     const { table, repository } = setup();
     const card = (actionId: string) => ({ type: 'result_card', domain: 'health', title: actionId, actionId, undo: { state: 'available' } }) as const;

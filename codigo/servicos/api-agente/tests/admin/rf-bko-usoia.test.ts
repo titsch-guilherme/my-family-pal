@@ -147,6 +147,14 @@ describe('RF-BKO-USOIA-004 Alterar os limites por pedido do agente', () => {
     expect((await chat.send('oi')).events.at(-1)).toMatchObject({ type: 'message.failed' });
     expect(chat.model.requests).toHaveLength(1);
   });
+
+  it.each([0, 1, 3])('a proposal that does not pass goes back to the model as many times as the team set: %i', async (corrections) => {
+    const admin = makeAdmin();
+    await admin.change('rafa', LIMITS, { limits: { corrections } });
+    const chat = await makeChat(new ScriptedModel(...[1, 2, 3, 4].map(() => call('propose_meal_log', {}))), admin);
+    expect((await chat.send('almocei')).events.at(-1)).toMatchObject({ type: 'message.failed', notice: { messageKey: 'assistant.attempts.proposal' } });
+    expect(chat.model.requests).toHaveLength(corrections + 1);
+  });
 });
 
 describe('RF-BKO-USOIA-005 Ver o consumo do assistente por família', () => {
