@@ -176,14 +176,6 @@ export const TEXTS = {
       "Concluir treino"
     ]
   },
-  "assistant.workout.kg": {
-    "en-US": [
-      "kg"
-    ],
-    "pt-BR": [
-      "kg"
-    ]
-  },
   "assistant.workout.repsUnit": {
     "en-US": [
       "reps"
@@ -1166,6 +1158,22 @@ export const TEXTS = {
     ],
     "pt-BR": [
       "Dieta e alergias"
+    ]
+  },
+  "role.admin": {
+    "en-US": [
+      "Admin"
+    ],
+    "pt-BR": [
+      "Administrador"
+    ]
+  },
+  "role.member": {
+    "en-US": [
+      "Member"
+    ],
+    "pt-BR": [
+      "Membro"
     ]
   },
   "session.seconds": {
