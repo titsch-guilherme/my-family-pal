@@ -4,7 +4,7 @@ status: gerado
 rf: RF-IA-MCP-006
 deriva_de: [01-requisitos-funcionais/04-assistente-ia/capacidades/acesso-por-mcp]
 afeta: [api-agente, mcp-membros, app-android, app-ios, web-app]
-atualizado: 2026-12-23
+atualizado: 2026-12-24
 ---
 
 # RF-IA-MCP-006 — O que foi feito por MCP aparece em "Ações do assistente"

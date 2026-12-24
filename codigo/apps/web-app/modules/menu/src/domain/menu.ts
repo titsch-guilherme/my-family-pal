@@ -21,10 +21,23 @@ export interface MenuServing {
 export interface MenuMeal {
   readonly date: string;
   readonly meal: Meal;
+  /** With `itemKind: food`, a food the family marked for the meal, and its id (RF-ALI-ALIMENTO-019, DEC-1185). */
+  readonly itemKind?: 'recipe' | 'food' | undefined;
   readonly recipeId: string;
   readonly recipeName: string;
   readonly servings: ReadonlyArray<MenuServing>;
   readonly perServing: Macros;
+  /** Only of a food: its default measure, which is one serving. */
+  readonly serving?: FoodServing | undefined;
+}
+
+/** What one serving of a food of the menu is: "1 xícara", "100 g". */
+export interface FoodServing {
+  readonly quantity: number;
+  readonly measureId: string;
+  readonly measureName: string;
+  readonly baseAmount: number;
+  readonly baseUnit: 'g' | 'mL';
 }
 
 export interface Coverage {

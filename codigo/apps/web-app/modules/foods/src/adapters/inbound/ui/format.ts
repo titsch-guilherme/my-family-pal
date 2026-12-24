@@ -1,9 +1,10 @@
 // Numbers, units and reference names of the food screens, in the UI language (`<html lang>`, RNF-I18N-001).
 
 import { uiLocale } from '@mfp/web-navigation';
-import type { FoodDetail, FoodSummary, Measure } from '../../../domain/food.ts';
+import type { FoodDetail, FoodSummary, Measure, MenuMealGroup } from '../../../domain/food.ts';
 import { ALLERGENS, CATEGORIES, DIETS, MEASURE_KINDS, NUTRIENTS, RESTRICTIONS } from '../../../domain/reference-names.generated.ts';
 import { foodSystem, foodUnitLabel, shownAmount } from './food-units.ts';
+import { t } from './texts.ts';
 
 const lang = () => uiLocale();
 
@@ -33,6 +34,9 @@ export const categoryOptions = () => CATEGORIES.map((c) => ({ value: c.id, label
 
 /** "unidade", "copo": the measure's own name, else the kind's name in lower case. */
 export const measureName = (m: Pick<Measure, 'kind' | 'name'>) => m.name ?? measureKindName(m.kind).toLocaleLowerCase(lang());
+
+/** "Café da manhã", "Almoço e jantar" or "Lanches": the groups of the meals a food can enter in the menu. */
+export const menuGroupName = (group: MenuMealGroup) => ({ breakfast: t.nutrition.breakfast, lunchAndDinner: t.recipes.lunchAndDinner, snacks: t.recipes.snacks })[group];
 
 export const unitOf = (food: Pick<FoodDetail, 'state'> | Pick<FoodSummary, 'baseUnit'>) =>
   ('state' in food ? food.state === 'liquid' : food.baseUnit === 'mL') ? 'mL' : 'g';

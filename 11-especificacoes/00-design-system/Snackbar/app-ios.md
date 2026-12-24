@@ -1,14 +1,14 @@
 ---
 id: ESP-DS-Snackbar-app-ios
-status: em implementação   # a fazer | em implementação | implementada | a atualizar | obsoleta
+status: a atualizar   # a fazer | em implementação | implementada | a atualizar | obsoleta
 prontidao: pronta   # gerado
 responsavel: 
 componente_ds: Snackbar
 componente: app-ios
 deriva_de: [05-design/design-system/componentes/3-aprovado/Snackbar]
 afeta: [app-ios]
-base: 742bc9c895be99fe
-atualizado: 2026-12-10
+base: 38e7b2a37b1199c8
+atualizado: 2026-12-24
 ---
 
 # Snackbar · app-ios
@@ -51,7 +51,7 @@ _Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numer
 
 | Tipo | Artefato | Hash |
 |---|---|---|
-| Componente | `Snackbar` | `40edabe787a2d1cc` |
+| Componente | `Snackbar` | `4043294fb5739ed8` |
 <!-- gerado:fim -->
 
 ## Notas de implementação
@@ -67,3 +67,4 @@ Falta: instalar um centro no app e usá-lo nas ações de família (hoje elas mo
 |---|---|---|
 | 2026-12-08 | criada | gerada a partir do componente do design system |
 | 2026-12-10 | status a fazer → em implementação |  |
+| 2026-12-24 | base alterada; status em implementação → a atualizar | Componente `Snackbar` (40edabe7→4043294f) |

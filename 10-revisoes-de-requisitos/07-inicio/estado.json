@@ -1,6 +1,6 @@
 {
   "modulo": "07-inicio",
-  "atualizado": "2026-12-23T21:28:52",
+  "atualizado": "2026-12-23T23:39:07",
   "itens": {
     "MOD:07-inicio": {
       "tipo": "MOD",
@@ -930,6 +930,20 @@
           "hash": "fd9e1d08c7bf4e7f",
           "hash_anterior": "1ebc4632f3c3592a",
           "feedback": "correção mecânica (DEC-810: os textos novos da r31 do 03 entram no catálogo nos PRs de código de cada capacidade); DIV-538"
+        },
+        {
+          "rodada": "2026-12-22-r11",
+          "data": "2026-12-23",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-003: valem o RF aprovado (ALIMENTO-019) e os textos da tela aprovada",
+          "divergencias": [
+            "DIV-1185"
+          ],
+          "hash": "59aef99c3d129363",
+          "hash_anterior": "fd9e1d08c7bf4e7f",
+          "feedback": "correção mecânica (DEC-003: valem o RF aprovado (ALIMENTO-019) e os textos da tela aprovada); DIV-1185"
         }
       ],
       "decisao": "aprovado",
@@ -937,7 +951,7 @@
       "data": "2026-12-23",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "fd9e1d08c7bf4e7f"
+      "hash": "59aef99c3d129363"
     },
     "CT:RF-INI-ATALHO-001": {
       "tipo": "CT",

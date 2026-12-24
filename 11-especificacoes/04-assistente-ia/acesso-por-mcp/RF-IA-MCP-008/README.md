@@ -4,7 +4,7 @@ status: gerado
 rf: RF-IA-MCP-008
 deriva_de: [01-requisitos-funcionais/04-assistente-ia/capacidades/acesso-por-mcp]
 afeta: [mcp-membros]
-atualizado: 2026-12-23
+atualizado: 2026-12-24
 ---
 
 # RF-IA-MCP-008 — Erros, limites e conteúdo para o cliente
