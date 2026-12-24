@@ -63,6 +63,10 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C02 Dias sem marcar |  |  |  |  |  |  |
 | C03 Dias não previstos |  |  |  |  |  |  |
 | C04 Dependente com conta |  |  |  |  |  |  |
+| C01 Mês do hábito | tar | unitário | `codigo/servicos/servicos-cqrs/servico-tarefas-e-calendario/query-side/tests/rf-tar-habito.test.ts` | Local (Vitest) | E1 | passou |
+| C03 Dias não previstos | tar | unitário | `codigo/servicos/servicos-cqrs/servico-tarefas-e-calendario/query-side/tests/rf-tar-habito.test.ts` | Local (Vitest) | E1 | passou |
+| C04 Dependente com conta | tar | unitário | `codigo/servicos/servicos-cqrs/servico-tarefas-e-calendario/query-side/tests/rf-tar-habito.test.ts` | Local (Vitest) | E1 | passou |
+| C02 Dias sem marcar | tar | — | N/A — a cor e o texto dos dias vazios são da tela | — | — | — |
 
 ## 2. Execuções
 
@@ -70,6 +74,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 
 | Execução | Data | SHA | Onde | Resultado | Registro e evidência |
 |---|---|---|---|---|---|
+| E1 | 2026-12-24 | `0d159cca2` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#PRNUM; anexos em `06-qualidade/auditorias-de-desenvolvimento/08-tarefas-e-calendario/_local/` |
 
 ## 3. RNF verificados junto
 

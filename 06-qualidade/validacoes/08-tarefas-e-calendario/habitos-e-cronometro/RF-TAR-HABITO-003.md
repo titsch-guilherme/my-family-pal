@@ -54,6 +54,9 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C01 Com duração |  |  |  |  |  |  |
 | C02 Sem duração |  |  |  |  |  |  |
 | C03 Fora do limite |  |  |  |  |  |  |
+| C01 Com duração | tar | unitário | `codigo/servicos/servicos-cqrs/servico-tarefas-e-calendario/command-side/tests/rf-tar-habito.test.ts` | Local (Vitest) | E1 | passou |
+| C02 Sem duração | tar | unitário | `codigo/servicos/servicos-cqrs/servico-tarefas-e-calendario/command-side/tests/rf-tar-habito.test.ts` | Local (Vitest) | E1 | passou |
+| C03 Fora do limite | tar | unitário | `codigo/servicos/servicos-cqrs/servico-tarefas-e-calendario/command-side/tests/rf-tar-habito.test.ts` | Local (Vitest) | E1 | passou |
 
 ## 2. Execuções
 
@@ -61,6 +64,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 
 | Execução | Data | SHA | Onde | Resultado | Registro e evidência |
 |---|---|---|---|---|---|
+| E1 | 2026-12-24 | `0d159cca2` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#PRNUM; anexos em `06-qualidade/auditorias-de-desenvolvimento/08-tarefas-e-calendario/_local/` |
 
 ## 3. RNF verificados junto
 
