@@ -1,8 +1,8 @@
 {
   "modulo": "05-backoffice",
   "titulo": "05-backoffice",
-  "gerado_em": "2026-12-24T11:45:25",
-  "sha": "94ea1335a",
+  "gerado_em": "2026-12-24T11:45:56",
+  "sha": "6a877ba70",
   "rfs": [
     {
       "id": "RF-BKO-ACESSO-001",
@@ -17840,7 +17840,16 @@
       ],
       "registro": "06-qualidade/validacoes/05-backoffice/visao-do-usuario-e-da-familia/RF-BKO-VISAO-001.md",
       "status_teste": "em andamento",
-      "execucoes": [],
+      "execucoes": [
+        {
+          "id": "E1",
+          "data": "2026-12-24",
+          "sha": "94ea1335a",
+          "onde": "Local (Vitest)",
+          "resultado": "passou",
+          "evidencia": "PR do serviço da busca e das fichas; anexos em `06-qualidade/auditorias-de-desenvolvimento/05-backoffice/_local/`; anexos em `06-qualidade/auditorias-de-desenvolvimento/05-backoffice/_local/`"
+        }
+      ],
       "a_revalidar": null,
       "base_adiada": {},
       "adiamentos": [],
@@ -17850,31 +17859,37 @@
       "testes": {
         "servico-identidade-familia": [
           {
-            "nome": "[RF-BKO-VISAO-001] search of accounts > finds a person by the whole e-mail, with the family and the role",
+            "nome": "[RF-BKO-VISAO-001] search of accounts > C01 finds a person by the whole e-mail, with the family and the role",
             "classe": "tests/rf-bko-visao-001.test.ts",
             "status": "passou",
-            "tempo": "0.166560813",
-            "criterios": [],
+            "tempo": "0.176873599",
+            "criterios": [
+              "C01"
+            ],
             "suite": "identidade-familia-query-side",
             "sha": "94ea1335a",
             "sha_publicado": ""
           },
           {
-            "nome": "[RF-BKO-VISAO-001] search of accounts > finds people and families by part of the name, ignoring case and accents",
+            "nome": "[RF-BKO-VISAO-001] search of accounts > C02 finds people and families by part of the name, ignoring case and accents",
             "classe": "tests/rf-bko-visao-001.test.ts",
             "status": "passou",
-            "tempo": "0.047218145",
-            "criterios": [],
+            "tempo": "0.058341232",
+            "criterios": [
+              "C02"
+            ],
             "suite": "identidade-familia-query-side",
             "sha": "94ea1335a",
             "sha_publicado": ""
           },
           {
-            "nome": "[RF-BKO-VISAO-001] search of accounts > finds by user, family and member id",
+            "nome": "[RF-BKO-VISAO-001] search of accounts > C03 finds by user, family and member id",
             "classe": "tests/rf-bko-visao-001.test.ts",
             "status": "passou",
-            "tempo": "0.036875537",
-            "criterios": [],
+            "tempo": "0.049013193",
+            "criterios": [
+              "C03"
+            ],
             "suite": "identidade-familia-query-side",
             "sha": "94ea1335a",
             "sha_publicado": ""
@@ -17883,18 +17898,20 @@
             "nome": "[RF-BKO-VISAO-001] search of accounts > refuses a term shorter than three characters and an invalid cursor",
             "classe": "tests/rf-bko-visao-001.test.ts",
             "status": "passou",
-            "tempo": "0.035924621",
+            "tempo": "0.04930721",
             "criterios": [],
             "suite": "identidade-familia-query-side",
             "sha": "94ea1335a",
             "sha_publicado": ""
           },
           {
-            "nome": "[RF-BKO-VISAO-001] search of accounts > pages by 20, most recent first, and the cursor never carries the term",
+            "nome": "[RF-BKO-VISAO-001] search of accounts > C02 pages by 20, most recent first, and the cursor never carries the term",
             "classe": "tests/rf-bko-visao-001.test.ts",
             "status": "passou",
-            "tempo": "0.000959459",
-            "criterios": [],
+            "tempo": "0.001604842",
+            "criterios": [
+              "C02"
+            ],
             "suite": "identidade-familia-query-side",
             "sha": "94ea1335a",
             "sha_publicado": ""
@@ -17903,18 +17920,20 @@
             "nome": "[RF-BKO-VISAO-001] search of accounts > filters by status",
             "classe": "tests/rf-bko-visao-001.test.ts",
             "status": "passou",
-            "tempo": "0.000308914",
+            "tempo": "0.000599338",
             "criterios": [],
             "suite": "identidade-familia-query-side",
             "sha": "94ea1335a",
             "sha_publicado": ""
           },
           {
-            "nome": "[RF-BKO-VISAO-001] search of accounts > answers in the shape of the contract",
+            "nome": "[RF-BKO-VISAO-001] search of accounts > C01 answers in the shape of the contract",
             "classe": "tests/rf-bko-visao-001.test.ts",
             "status": "passou",
-            "tempo": "0.062110652",
-            "criterios": [],
+            "tempo": "0.07751357",
+            "criterios": [
+              "C01"
+            ],
             "suite": "identidade-familia-query-side",
             "sha": "94ea1335a",
             "sha_publicado": ""
@@ -17936,15 +17955,23 @@
               "onde": "",
               "execucao": "",
               "resultado": ""
+            },
+            {
+              "criterio": "C01 Busca por e-mail",
+              "componente": "id-fam",
+              "nivel": "unitário",
+              "teste": "`codigo/servicos/servicos-cqrs/servico-identidade-familia/query-side/tests/rf-bko-visao-001.test.ts`",
+              "onde": "Local (Vitest)",
+              "execucao": "E1",
+              "resultado": "passou"
             }
           ],
           "sem_linha": [
-            "servico-identidade-familia",
             "servico-alimentacao",
             "servico-saude",
             "web-admin-app"
           ],
-          "status": "falha",
+          "status": "aviso",
           "capturas": []
         },
         {
@@ -17959,15 +17986,23 @@
               "onde": "",
               "execucao": "",
               "resultado": ""
+            },
+            {
+              "criterio": "C02 Busca por nome",
+              "componente": "id-fam",
+              "nivel": "unitário",
+              "teste": "`codigo/servicos/servicos-cqrs/servico-identidade-familia/query-side/tests/rf-bko-visao-001.test.ts`",
+              "onde": "Local (Vitest)",
+              "execucao": "E1",
+              "resultado": "passou"
             }
           ],
           "sem_linha": [
-            "servico-identidade-familia",
             "servico-alimentacao",
             "servico-saude",
             "web-admin-app"
           ],
-          "status": "falha",
+          "status": "aviso",
           "capturas": []
         },
         {
@@ -17982,15 +18017,23 @@
               "onde": "",
               "execucao": "",
               "resultado": ""
+            },
+            {
+              "criterio": "C03 Busca por identificador",
+              "componente": "id-fam",
+              "nivel": "unitário",
+              "teste": "`codigo/servicos/servicos-cqrs/servico-identidade-familia/query-side/tests/rf-bko-visao-001.test.ts`",
+              "onde": "Local (Vitest)",
+              "execucao": "E1",
+              "resultado": "passou"
             }
           ],
           "sem_linha": [
-            "servico-identidade-familia",
             "servico-alimentacao",
             "servico-saude",
             "web-admin-app"
           ],
-          "status": "falha",
+          "status": "aviso",
           "capturas": []
         },
         {
@@ -18062,8 +18105,8 @@
         {
           "chave": "criterios",
           "rotulo": "Critérios de aceite com teste passando (todas as plataformas)",
-          "status": "falha",
-          "detalhe": "0/25 linhas critério × componente; sem linha no registro: C01 × Serviço, C01 × servico-alimentacao, C01 × servico-saude, C01 × Backoffice, C02 × Serviço, C02 × servico-alimentacao… (`auditoria_dev.py ligar`)"
+          "status": "aviso",
+          "detalhe": "3/25 linhas critério × componente; sem linha no registro: C01 × servico-alimentacao, C01 × servico-saude, C01 × Backoffice, C02 × servico-alimentacao, C02 × servico-saude, C02 × Backoffice… (`auditoria_dev.py ligar`)"
         },
         {
           "chave": "status_teste",
@@ -18106,11 +18149,6 @@
         {
           "cenario": "C01",
           "titulo": "Busca por e-mail",
-          "componente": "servico-identidade-familia"
-        },
-        {
-          "cenario": "C01",
-          "titulo": "Busca por e-mail",
           "componente": "servico-alimentacao"
         },
         {
@@ -18126,11 +18164,6 @@
         {
           "cenario": "C02",
           "titulo": "Busca por nome",
-          "componente": "servico-identidade-familia"
-        },
-        {
-          "cenario": "C02",
-          "titulo": "Busca por nome",
           "componente": "servico-alimentacao"
         },
         {
@@ -18142,11 +18175,6 @@
           "cenario": "C02",
           "titulo": "Busca por nome",
           "componente": "web-admin-app"
-        },
-        {
-          "cenario": "C03",
-          "titulo": "Busca por identificador",
-          "componente": "servico-identidade-familia"
         },
         {
           "cenario": "C03",
@@ -18517,7 +18545,16 @@
       ],
       "registro": "06-qualidade/validacoes/05-backoffice/visao-do-usuario-e-da-familia/RF-BKO-VISAO-002.md",
       "status_teste": "em andamento",
-      "execucoes": [],
+      "execucoes": [
+        {
+          "id": "E1",
+          "data": "2026-12-24",
+          "sha": "94ea1335a",
+          "onde": "Local (Vitest)",
+          "resultado": "passou",
+          "evidencia": "PR do serviço da busca e das fichas; anexos em `06-qualidade/auditorias-de-desenvolvimento/05-backoffice/_local/`; anexos em `06-qualidade/auditorias-de-desenvolvimento/05-backoffice/_local/`"
+        }
+      ],
       "a_revalidar": null,
       "base_adiada": {},
       "adiamentos": [],
@@ -18530,7 +18567,7 @@
             "nome": "user record > [RF-BKO-VISAO-002] C01 shows the account, the family, the last access and the sessions still open",
             "classe": "tests/rf-bko-visao-002-003.test.ts",
             "status": "passou",
-            "tempo": "0.246151702",
+            "tempo": "0.212620429",
             "criterios": [
               "C01"
             ],
@@ -18542,7 +18579,7 @@
             "nome": "user record > [RF-BKO-VISAO-002] C01 shows a blocked account without a family",
             "classe": "tests/rf-bko-visao-002-003.test.ts",
             "status": "passou",
-            "tempo": "0.085112506",
+            "tempo": "0.072817475",
             "criterios": [
               "C01"
             ],
@@ -18567,15 +18604,23 @@
               "onde": "",
               "execucao": "",
               "resultado": ""
+            },
+            {
+              "criterio": "C01 Ficha",
+              "componente": "id-fam",
+              "nivel": "unitário",
+              "teste": "`codigo/servicos/servicos-cqrs/servico-identidade-familia/query-side/tests/rf-bko-visao-002-003.test.ts`",
+              "onde": "Local (Vitest)",
+              "execucao": "E1",
+              "resultado": "passou"
             }
           ],
           "sem_linha": [
-            "servico-identidade-familia",
             "servico-alimentacao",
             "servico-saude",
             "web-admin-app"
           ],
-          "status": "falha",
+          "status": "aviso",
           "capturas": []
         },
         {
@@ -18647,8 +18692,8 @@
         {
           "chave": "criterios",
           "rotulo": "Critérios de aceite com teste passando (todas as plataformas)",
-          "status": "falha",
-          "detalhe": "0/15 linhas critério × componente; sem linha no registro: C01 × Serviço, C01 × servico-alimentacao, C01 × servico-saude, C01 × Backoffice, C02 × Serviço, C02 × servico-alimentacao… (`auditoria_dev.py ligar`)"
+          "status": "aviso",
+          "detalhe": "1/15 linhas critério × componente; sem linha no registro: C01 × servico-alimentacao, C01 × servico-saude, C01 × Backoffice, C02 × Serviço, C02 × servico-alimentacao, C02 × servico-saude… (`auditoria_dev.py ligar`)"
         },
         {
           "chave": "status_teste",
@@ -18683,16 +18728,11 @@
         {
           "chave": "casos",
           "rotulo": "Cada caso de teste com teste na camada declarada (unitário, mockado, screenshot, E2E)",
-          "status": "falha",
-          "detalhe": "0/11 caso × componente com teste na camada; faltam: C01 Unitário × ali, C01 Unitário × id-fam, C01 Unitário × mcp, C01 Unitário × sau, C01 Mockado × admin, C01 Screenshot × admin, C01 E2E × admin, C02 Mockado × admin…"
+          "status": "aviso",
+          "detalhe": "1/11 caso × componente com teste na camada; faltam: C01 Unitário × ali, C01 Unitário × mcp, C01 Unitário × sau, C01 Mockado × admin, C01 Screenshot × admin, C01 E2E × admin, C02 Mockado × admin, C02 E2E × admin…"
         }
       ],
       "sem_linha": [
-        {
-          "cenario": "C01",
-          "titulo": "Ficha",
-          "componente": "servico-identidade-familia"
-        },
         {
           "cenario": "C01",
           "titulo": "Ficha",
@@ -18756,14 +18796,6 @@
           "camada": "unitário",
           "abrev": "ali",
           "componente": "servico-alimentacao",
-          "titulo": "Ficha",
-          "motivo": ""
-        },
-        {
-          "caso": "C01",
-          "camada": "unitário",
-          "abrev": "id-fam",
-          "componente": "servico-identidade-familia",
           "titulo": "Ficha",
           "motivo": ""
         },
@@ -18852,7 +18884,7 @@
               ],
               [
                 "id-fam",
-                false
+                true
               ],
               [
                 "mcp",
@@ -18966,7 +18998,16 @@
       ],
       "registro": "06-qualidade/validacoes/05-backoffice/visao-do-usuario-e-da-familia/RF-BKO-VISAO-003.md",
       "status_teste": "em andamento",
-      "execucoes": [],
+      "execucoes": [
+        {
+          "id": "E1",
+          "data": "2026-12-24",
+          "sha": "94ea1335a",
+          "onde": "Local (Vitest)",
+          "resultado": "passou",
+          "evidencia": "PR do serviço da busca e das fichas; anexos em `06-qualidade/auditorias-de-desenvolvimento/05-backoffice/_local/`; anexos em `06-qualidade/auditorias-de-desenvolvimento/05-backoffice/_local/`"
+        }
+      ],
       "a_revalidar": null,
       "base_adiada": {},
       "adiamentos": [],
@@ -18979,7 +19020,7 @@
             "nome": "family record > [RF-BKO-VISAO-003] C01 shows the members, the guardians and the pending invites without the link",
             "classe": "tests/rf-bko-visao-002-003.test.ts",
             "status": "passou",
-            "tempo": "0.09445942",
+            "tempo": "0.067691227",
             "criterios": [
               "C01"
             ],
@@ -18991,7 +19032,7 @@
             "nome": "family record > [RF-BKO-VISAO-003] C03 tells when the only admin is blocked",
             "classe": "tests/rf-bko-visao-002-003.test.ts",
             "status": "passou",
-            "tempo": "0.040013388",
+            "tempo": "0.037012083",
             "criterios": [
               "C03"
             ],
@@ -19016,15 +19057,23 @@
               "onde": "",
               "execucao": "",
               "resultado": ""
+            },
+            {
+              "criterio": "C01 Ficha",
+              "componente": "id-fam",
+              "nivel": "unitário",
+              "teste": "`codigo/servicos/servicos-cqrs/servico-identidade-familia/query-side/tests/rf-bko-visao-002-003.test.ts`",
+              "onde": "Local (Vitest)",
+              "execucao": "E1",
+              "resultado": "passou"
             }
           ],
           "sem_linha": [
-            "servico-identidade-familia",
             "servico-alimentacao",
             "servico-saude",
             "web-admin-app"
           ],
-          "status": "falha",
+          "status": "aviso",
           "capturas": []
         },
         {
@@ -19062,15 +19111,23 @@
               "onde": "",
               "execucao": "",
               "resultado": ""
+            },
+            {
+              "criterio": "C03 Família sem administrador ativo",
+              "componente": "id-fam",
+              "nivel": "unitário",
+              "teste": "`codigo/servicos/servicos-cqrs/servico-identidade-familia/query-side/tests/rf-bko-visao-002-003.test.ts`",
+              "onde": "Local (Vitest)",
+              "execucao": "E1",
+              "resultado": "passou"
             }
           ],
           "sem_linha": [
-            "servico-identidade-familia",
             "servico-alimentacao",
             "servico-saude",
             "web-admin-app"
           ],
-          "status": "falha",
+          "status": "aviso",
           "capturas": []
         }
       ],
@@ -19096,8 +19153,8 @@
         {
           "chave": "criterios",
           "rotulo": "Critérios de aceite com teste passando (todas as plataformas)",
-          "status": "falha",
-          "detalhe": "0/15 linhas critério × componente; sem linha no registro: C01 × Serviço, C01 × servico-alimentacao, C01 × servico-saude, C01 × Backoffice, C02 × Serviço, C02 × servico-alimentacao… (`auditoria_dev.py ligar`)"
+          "status": "aviso",
+          "detalhe": "2/15 linhas critério × componente; sem linha no registro: C01 × servico-alimentacao, C01 × servico-saude, C01 × Backoffice, C02 × Serviço, C02 × servico-alimentacao, C02 × servico-saude… (`auditoria_dev.py ligar`)"
         },
         {
           "chave": "status_teste",
@@ -19132,19 +19189,14 @@
         {
           "chave": "casos",
           "rotulo": "Cada caso de teste com teste na camada declarada (unitário, mockado, screenshot, E2E)",
-          "status": "falha",
-          "detalhe": "0/17 caso × componente com teste na camada; faltam: C01 Unitário × ali, C01 Unitário × id-fam, C01 Unitário × mcp, C01 Unitário × sau, C01 Mockado × admin, C01 Screenshot × admin, C01 E2E × admin, C02 Mockado × admin…"
+          "status": "aviso",
+          "detalhe": "2/17 caso × componente com teste na camada; faltam: C01 Unitário × ali, C01 Unitário × mcp, C01 Unitário × sau, C01 Mockado × admin, C01 Screenshot × admin, C01 E2E × admin, C02 Mockado × admin, C02 Screenshot × admin…"
         }
       ],
       "sem_linha": [
         {
           "cenario": "C01",
           "titulo": "Ficha",
-          "componente": "servico-identidade-familia"
-        },
-        {
-          "cenario": "C01",
-          "titulo": "Ficha",
           "componente": "servico-alimentacao"
         },
         {
@@ -19176,11 +19228,6 @@
           "cenario": "C02",
           "titulo": "Dependente sem dado sensível à vista",
           "componente": "web-admin-app"
-        },
-        {
-          "cenario": "C03",
-          "titulo": "Família sem administrador ativo",
-          "componente": "servico-identidade-familia"
         },
         {
           "cenario": "C03",
@@ -19205,14 +19252,6 @@
           "camada": "unitário",
           "abrev": "ali",
           "componente": "servico-alimentacao",
-          "titulo": "Ficha",
-          "motivo": ""
-        },
-        {
-          "caso": "C01",
-          "camada": "unitário",
-          "abrev": "id-fam",
-          "componente": "servico-identidade-familia",
           "titulo": "Ficha",
           "motivo": ""
         },
@@ -19285,14 +19324,6 @@
           "camada": "unitário",
           "abrev": "ali",
           "componente": "servico-alimentacao",
-          "titulo": "Família sem administrador ativo",
-          "motivo": ""
-        },
-        {
-          "caso": "C03",
-          "camada": "unitário",
-          "abrev": "id-fam",
-          "componente": "servico-identidade-familia",
           "titulo": "Família sem administrador ativo",
           "motivo": ""
         },
@@ -19349,7 +19380,7 @@
               ],
               [
                 "id-fam",
-                false
+                true
               ],
               [
                 "mcp",
@@ -19415,7 +19446,7 @@
               ],
               [
                 "id-fam",
-                false
+                true
               ],
               [
                 "mcp",
@@ -20833,8 +20864,8 @@
       "criterios": {
         "rotulo": "Critérios de aceite com teste passando (todas as plataformas)",
         "ok": 0,
-        "aviso": 7,
-        "falha": 3,
+        "aviso": 10,
+        "falha": 0,
         "na": 52,
         "adiado": 0
       },
@@ -20881,8 +20912,8 @@
       "casos": {
         "rotulo": "Cada caso de teste com teste na camada declarada (unitário, mockado, screenshot, E2E)",
         "ok": 0,
-        "aviso": 5,
-        "falha": 57,
+        "aviso": 7,
+        "falha": 55,
         "na": 0,
         "adiado": 0
       }
@@ -22248,19 +22279,19 @@
       "id": "05/acesso-mcp-de-membros",
       "completos": 0,
       "total": 3,
-      "faltam": 77
+      "faltam": 78
     },
     {
       "id": "05/acoes-de-familia",
       "completos": 0,
       "total": 9,
-      "faltam": 188
+      "faltam": 189
     },
     {
       "id": "05/api-de-gestao",
       "completos": 0,
       "total": 9,
-      "faltam": 169
+      "faltam": 170
     },
     {
       "id": "05/gestao-de-catalogo-base",
@@ -22278,7 +22309,7 @@
       "id": "05/trilha-de-auditoria",
       "completos": 0,
       "total": 3,
-      "faltam": 79
+      "faltam": 80
     },
     {
       "id": "05/uso-do-assistente",
@@ -22290,7 +22321,7 @@
       "id": "05/visao-do-usuario-e-da-familia",
       "completos": 0,
       "total": 6,
-      "faltam": 219
+      "faltam": 211
     }
   ]
 }
