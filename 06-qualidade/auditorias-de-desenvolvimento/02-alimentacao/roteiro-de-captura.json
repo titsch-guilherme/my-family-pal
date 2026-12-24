@@ -818,14 +818,16 @@
     "RF-ALI-RESTRICAO-006",
     "RF-ALI-ALIMENTO-015",
     "RF-ALI-ALIMENTO-010",
-    "RF-ALI-ALIMENTO-011"
+    "RF-ALI-ALIMENTO-011",
+    "RF-ALI-ALIMENTO-019"
    ],
    "criterios": [
     "RF-ALI-ALIMENTO-003:C01",
     "RF-ALI-ALIMENTO-006:C02",
     "RF-ALI-ALIMENTO-013:C01",
     "RF-ALI-ALIMENTO-014:C01",
-    "RF-ALI-RESTRICAO-006:C02"
+    "RF-ALI-RESTRICAO-006:C02",
+    "RF-ALI-ALIMENTO-019:C02"
    ],
    "descricao": "Alimento do catálogo base, só leitura",
    "plataformas": [
@@ -887,12 +889,14 @@
     "RF-ALI-ALIMENTO-003",
     "RF-ALI-ALIMENTO-013",
     "RF-ALI-ALIMENTO-015",
-    "RF-ALI-RESTRICAO-006"
+    "RF-ALI-RESTRICAO-006",
+    "RF-ALI-ALIMENTO-019"
    ],
    "criterios": [
     "RF-ALI-ALIMENTO-003:C01",
     "RF-ALI-ALIMENTO-013:C02",
-    "RF-ALI-ALIMENTO-015:C02"
+    "RF-ALI-ALIMENTO-015:C02",
+    "RF-ALI-ALIMENTO-019:C01"
    ],
    "descricao": "Alimento da família, com alérgenos",
    "plataformas": [
@@ -1329,6 +1333,33 @@
     ]
    },
    "como_chegar": "Alimentos, estado `alergenos` do protótipo: Alérgenos e dietas do alimento"
+  },
+  {
+   "id": "alimentos-refeicoes",
+   "tela": "Alimentos",
+   "estado": "refeicoes",
+   "rfs": [
+    "RF-ALI-ALIMENTO-019"
+   ],
+   "criterios": [
+    "C01"
+   ],
+   "descricao": "Refeições em que o alimento entra no cardápio",
+   "plataformas": [
+    "web",
+    "and",
+    "ios"
+   ],
+   "web": {
+    "rota": "foods/alimento-pao-de-queijo-da-vo/menu",
+    "tamanhos": [
+     "compact",
+     "medium",
+     "expanded",
+     "large"
+    ]
+   },
+   "como_chegar": "Alimentos, estado `refeicoes` do protótipo: \"Usar ao gerar o cardápio\" no detalhe do alimento"
   },
   {
    "id": "alimentos-excluir",
