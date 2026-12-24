@@ -20,6 +20,8 @@ const cardText = (part: MessagePart, interrupted: boolean): string | undefined =
       return JSON.stringify({ done: part.title, ...(part.meta ? { what: part.meta } : {}), ...((part.undo as { state: string } | undefined)?.state === 'done' ? { undone: true } : {}) });
     case 'session_action':
       return JSON.stringify({ workout: part.action, ...(part.meta ? { what: part.meta } : {}), state: part.state });
+    case 'attachment':
+      return JSON.stringify({ photo: 'sent' });
     case 'notice':
       if (part.kind === 'stale') return JSON.stringify({ notDone: 'the workout changed before the answer' });
       return part.messageKey === 'assistant.error.partial' ? JSON.stringify({ notDone: (part.params as { item: string }).item }) : undefined;
@@ -39,7 +41,7 @@ const textOf = (message: Message): string =>
     .trim();
 
 /**
- * Only text and what became of the cards, starting with the person and with the roles taking turns: an answer that failed leaves two in a row.
+ * Only text, what became of the cards and where a photo was sent, starting with the person and with the roles taking turns: an answer that failed leaves two in a row.
  * What the content filter refused stays out: only the request of now goes through it, so it would get in with the next one.
  */
 export const transcriptOf = (messages: readonly Message[]): TranscriptEntry[] => {

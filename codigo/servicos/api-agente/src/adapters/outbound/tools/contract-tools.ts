@@ -1,3 +1,4 @@
+import { randomUUID } from 'node:crypto';
 import { Ajv2020, type ValidateFunction } from 'ajv/dist/2020.js';
 import addFormats from 'ajv-formats';
 import type { ServiceSlug } from '@mfp/contracts';
@@ -7,8 +8,8 @@ import type { Clock } from '../../../ports/conversation-repository.ts';
 import type { AssistantTool, CommandSender, ToolCatalog, ToolContext } from '../../../ports/tools.ts';
 import { CATALOG_VERSION, TOOL_DEFINITIONS } from './catalog.generated.ts';
 import { CONFIRMATIONS, leaveFamily } from './confirmations.ts';
-import { textOf } from './labels.ts';
-import { isRefusal, outcomeOf, reading } from './reads.ts';
+import { MAX_VALUE, textOf } from './labels.ts';
+import { isRefusal, outcomeOf, reading, type Refusal } from './reads.ts';
 import { RESULTS, resultCard } from './results.ts';
 import type { ServiceClient } from './service-client.ts';
 import { WORKOUT_COMMANDS, WORKOUT_TOOLS } from './workout-session.ts';
@@ -20,9 +21,10 @@ export interface ToolDefinition {
   readonly kind: 'query' | 'command';
   readonly operation: string;
   readonly description: string;
-  /** Level fixed by the contract. A command without it is made right away. */
+  /** Level of the contract; `conditional`: its card decides. A command without it is made right away. */
   readonly confirmation?: 'simple' | 'reinforced' | 'conditional';
   readonly adultsOnly: boolean;
+  readonly adminsOnly?: boolean;
   /** Parameters filled by the system, that the model does not see. */
   readonly systemParams: readonly string[];
   /** Parameters that the tool itself decides: one command can be two tools. */
@@ -31,6 +33,8 @@ export interface ToolDefinition {
   readonly defaultsToSelf?: boolean;
   /** Parameters that only find what the command is about, for its card: the command does not have them. */
   readonly lookupParams?: readonly string[];
+  /** Id the contract asks the client for: one for each proposal, so that the same touch never records twice. */
+  readonly newIdParam?: string;
   readonly inputSchema: { readonly type: string; readonly additionalProperties: boolean; readonly properties: object; readonly required: readonly string[] };
 }
 
@@ -61,16 +65,18 @@ const query =
 
 /** Never sends the command: describes it, for the person to decide with a touch (RN-IA-LIMITES-005). */
 const proposal = (definition: ToolDefinition, services: ServiceClient): AssistantTool['run'] => {
-  const { name, service, operation, confirmation } = definition;
-  const level = confirmation === 'reinforced' ? confirmation : 'simple';
+  const { name, service, operation, confirmation = 'simple' } = definition;
   const describe = CONFIRMATIONS[operation];
   if (!describe) throw new Error(`${operation} has no confirmation card.`);
   return async (context, args) => {
     const chosen = { ...targeted(definition, context, args), ...definition.fixedParams };
     const described = await describe(services, context, chosen);
     if (!('summary' in described)) return outcomeOf(described);
-    const body = bodyOf(definition, context, chosen);
-    return { state: 'to_confirm', draft: { step: { tool: name, command: { service, name: operation, body }, line: described.line, level, ...(described.record ? { record: described.record } : {}), ...(described.summary.target ? { target: described.summary.target } : {}) }, summary: { level, ...described.summary } } };
+    const { summary, line, record, accepted } = described;
+    // The highest, when a card does not say it.
+    const level = confirmation === 'conditional' ? (described.level ?? 'reinforced') : confirmation;
+    const body = { ...bodyOf(definition, context, chosen), ...(definition.newIdParam ? { [definition.newIdParam]: randomUUID() } : {}), ...accepted };
+    return { state: 'to_confirm', draft: { step: { tool: name, command: { service, name: operation, body }, line, level, ...(record ? { record } : {}), ...(summary.target ? { target: summary.target } : {}) }, summary: { level, ...summary } } };
   };
 };
 
@@ -82,13 +88,15 @@ const direct = (definition: ToolDefinition, services: ServiceClient): Pick<Assis
   const described = async (context: ToolContext, given: Readonly<Record<string, unknown>>) => {
     const args = targeted(definition, context, given);
     const command = await reading(services, context, (read) => describe(args, context, read));
-    if (isRefusal(command)) return command;
+    if (isRefusal(command) || 'toConfirm' in command) return command;
     const { title, value, record, target } = command;
-    return { command, body: bodyOf(definition, context, args), step: { line: `${textOf(title, context.locale)}: ${value}`, ...(record ? { record } : {}), ...(target ? { target } : {}) } };
+    return { command, body: { ...bodyOf(definition, context, args), ...(definition.newIdParam ? { [definition.newIdParam]: randomUUID() } : {}), ...command.added }, step: { line: `${textOf(title, context.locale)}: ${value}`.slice(0, MAX_VALUE), ...(record ? { record } : {}), ...(target ? { target } : {}) } };
   };
+  const propose = CONFIRMATIONS[operation] ? proposal(definition, services) : undefined;
   return {
     prepare: async (context, args) => {
       const found = await described(context, args);
+      if ('toConfirm' in found) return propose ? propose(context, args) : { state: 'failed' };
       if (isRefusal(found)) return outcomeOf(found);
       const { command, body, step } = found;
       return {
@@ -97,20 +105,22 @@ const direct = (definition: ToolDefinition, services: ServiceClient): Pick<Assis
           const { caller, conversationId } = context;
           const outcome = outcomeOf(await services.send(caller, service, operation, { body, conversationId, idempotencyKey }));
           if (outcome.state !== 'ok') return outcome;
-          const undo = command.undo?.((outcome.result as { result: unknown }).result);
-          return { state: 'done', card: resultCard(service, command), ...(undo ? { undo } : {}) };
+          const made = outcome.result as { readonly result?: unknown; readonly aggregateId: string };
+          const undo = command.undo?.(made.result);
+          return { state: 'done', card: resultCard(service, command, made), ...(undo ? { undo } : {}) };
         },
       };
     },
-    run: CONFIRMATIONS[operation]
-      ? proposal(definition, services)
-      : async (context, args) => {
-          const found = await described(context, args);
-          if (isRefusal(found)) return outcomeOf(found);
-          const { command, body, step } = found;
-          const summary = { level: 'simple', titleKey: command.title, details: [{ labelKey: 'assistant.confirm.label.change', value: command.value }], confirmLabelKey: 'assistant.confirm.confirm' } as const;
-          return { state: 'to_confirm', draft: { step: { tool: name, command: { service, name: operation, body }, level: 'simple', ...step }, summary } };
-        },
+    run:
+      propose ??
+      (async (context, args) => {
+        const found = await described(context, args);
+        if ('toConfirm' in found) return { state: 'failed' };
+        if (isRefusal(found)) return outcomeOf(found);
+        const { command, body, step } = found;
+        const summary = { level: 'simple', titleKey: command.title, details: [{ labelKey: 'assistant.confirm.label.change', value: command.value }], confirmLabelKey: 'assistant.confirm.confirm' } as const;
+        return { state: 'to_confirm', draft: { step: { tool: name, command: { service, name: operation, body }, level: 'simple', ...step }, summary } };
+      }),
   };
 };
 
@@ -118,7 +128,9 @@ const behaviorOf = (definition: ToolDefinition, services: ServiceClient): Pick<A
   const ofWorkout = WORKOUT_TOOLS[definition.operation];
   if (ofWorkout) return ofWorkout(services);
   if (definition.kind === 'query') return { run: query(definition, services) };
-  return definition.confirmation ? { change: 'confirmed', run: proposal(definition, services) } : { change: 'direct', ...direct(definition, services) };
+  // `conditional` with a result card: what is there decides whether it needs the touch.
+  const mayBeDirect = definition.confirmation === 'conditional' && definition.operation in RESULTS;
+  return definition.confirmation && !mayBeDirect ? { change: 'confirmed', run: proposal(definition, services) } : { change: 'direct', ...direct(definition, services) };
 };
 
 const toolOf = (definition: ToolDefinition, services: ServiceClient): AssistantTool => {
@@ -148,8 +160,12 @@ export const createCommandSender = (services: ServiceClient, clock: Clock): Comm
 });
 
 export const createToolCatalog = (services: ServiceClient, definitions: readonly ToolDefinition[] = TOOL_DEFINITIONS): ToolCatalog => {
-  const all = definitions.map((definition) => ({ adultsOnly: definition.adultsOnly, tool: toolOf(definition, services) }));
-  const everyone = all.map(({ tool }) => tool);
-  const dependents = all.filter(({ adultsOnly }) => !adultsOnly).map(({ tool }) => tool);
-  return { version: CATALOG_VERSION, offeredTo: (role: ChatRole) => (role === 'dependent' ? dependents : everyone) };
+  const all = definitions.map((definition) => ({ definition, tool: toolOf(definition, services) }));
+  const toolsFor = (can: (definition: ToolDefinition) => boolean) => all.filter(({ definition }) => can(definition)).map(({ tool }) => tool);
+  const byRole: Readonly<Record<ChatRole, readonly AssistantTool[]>> = {
+    admin: toolsFor(() => true),
+    member: toolsFor(({ adminsOnly }) => !adminsOnly),
+    dependent: toolsFor(({ adultsOnly }) => !adultsOnly),
+  };
+  return { version: CATALOG_VERSION, offeredTo: (role: ChatRole) => byRole[role] };
 };

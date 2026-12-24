@@ -1,3 +1,5 @@
+import type { Photo } from '../domain/photo.ts';
+
 /** Block of a model answer. `opaque` is content of the provider (reasoning) sent back unchanged, and never shown. */
 export type ModelBlock =
   | { readonly type: 'text'; readonly text: string }
@@ -14,7 +16,7 @@ export interface ToolAnswer {
 }
 
 export type ModelMessage =
-  | { readonly role: 'user'; readonly text: string }
+  | { readonly role: 'user'; readonly text: string; readonly photo?: Photo }
   | { readonly role: 'assistant'; readonly blocks: readonly ModelBlock[] }
   | { readonly role: 'tools'; readonly answers: readonly ToolAnswer[] };
 

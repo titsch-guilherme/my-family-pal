@@ -1,13 +1,14 @@
 import { randomUUID } from 'node:crypto';
 import { ConflictError } from '@mfp/service-kit/errors';
 import { InMemoryIdempotencyStore } from '@mfp/service-kit/local';
-import type { Operator, OperatorRole } from '../../../domain/operator.ts';
-import type { AuditRecord, AuditTrail, Clock, Confirmation, ControlStores, Invitation, OperatorActivity, OperatorDirectory } from '../../../ports/backoffice.ts';
+import { isTestOperator, type Operator, type OperatorRole } from '../../../domain/operator.ts';
+import type { AuditRecord, AuditTrail, Clock, Confirmation, ControlStores, Invitation, OperatorActivity, NewTestOperator, OperatorDirectory, TestOperatorDirectory, TestOperatorEntry } from '../../../ports/backoffice.ts';
 
 /** Operators in memory (local runs and tests). */
-export class MemoryOperatorDirectory implements OperatorDirectory {
+export class MemoryOperatorDirectory implements OperatorDirectory, TestOperatorDirectory {
   readonly signedOut: string[] = [];
   readonly #operators: Map<string, Operator>;
+  readonly #testCreatedAt = new Map<string, Date>();
   readonly #clock: Clock;
 
   constructor(operators: ReadonlyArray<Operator>, clock: Clock) {
@@ -51,6 +52,25 @@ export class MemoryOperatorDirectory implements OperatorDirectory {
 
   async signOutEverywhere(operator: Operator): Promise<void> {
     this.signedOut.push(operator.operatorId);
+  }
+
+  /** Starts active: in memory nobody goes through the first sign-in. */
+  async createTest({ email, name, roles }: NewTestOperator): Promise<TestOperatorEntry> {
+    const createdAt = this.#clock.now();
+    const { operatorId } = this.#save({ operatorId: randomUUID(), email, name, roles, status: 'active', totp: true, invitedAt: undefined });
+    this.#testCreatedAt.set(operatorId, createdAt);
+    return { operatorId, email, createdAt };
+  }
+
+  async listTest(): Promise<ReadonlyArray<TestOperatorEntry>> {
+    return (await this.list())
+      .filter((o) => isTestOperator(o.email))
+      .map(({ operatorId, email, invitedAt }) => ({ operatorId, email, createdAt: this.#testCreatedAt.get(operatorId) ?? invitedAt ?? new Date(0) }));
+  }
+
+  async deleteTest(email: string): Promise<boolean> {
+    const found = (await this.listTest()).find((entry) => entry.email === email);
+    return found ? this.#operators.delete(found.operatorId) : false;
   }
 
   #save(operator: Operator): Operator {
