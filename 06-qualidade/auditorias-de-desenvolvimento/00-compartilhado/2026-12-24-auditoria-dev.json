@@ -1,8 +1,8 @@
 {
   "modulo": "00-compartilhado",
   "titulo": "00-compartilhado",
-  "gerado_em": "2026-12-24T12:53:58",
-  "sha": "e48e9b845",
+  "gerado_em": "2026-12-24T12:58:36",
+  "sha": "7b999f484",
   "rfs": [
     {
       "id": "RF-APP-DADOS-001",
@@ -115,10 +115,17 @@
           "onde": "Local macOS: Vitest e Chromium",
           "resultado": "passou",
           "evidencia": "PR titsch-guilherme/my-family-pal#256; web: shell 80, família 158, metas 104, alimentos 129, treinos 164, receitas 31, ui-web 84 e navegação 44 testes; `check-keyboard.mjs` com 16 conferências; 28 capturas comparadas, todas acima de 95%"
+        },
+        {
+          "id": "E12",
+          "data": "2026-12-24",
+          "sha": "e48e9b845",
+          "onde": "Local (Linux, contêiner da nuvem): Gradle JVM e Roborazzi",
+          "resultado": "passou",
+          "evidencia": "PR titsch-guilherme/my-family-pal#528; Android: 1.274 testes na suíte do 00 e 2.295 na do 02, nenhuma falha; 22 capturas do 00 comparadas, todas acima de 95%"
         }
       ],
       "a_revalidar": [
-        "app-android",
         "app-ios",
         "web-app"
       ],
@@ -127,7 +134,7 @@
       "criterios_adiados": {},
       "erros_registro": [],
       "avisos_registro": [
-        "a revalidar: Tela `compartilhado/DadosEConexao` falta em and, ios; Componente `NavigationRail` falta em and, ios; Componente `Snackbar` 40edabe7→4043294f → critérios C01, C02, C03, C04, C05"
+        "a revalidar: Tela `compartilhado/DadosEConexao` falta em ios; Componente `NavigationRail` falta em ios; Componente `Snackbar` falta em ios, web → critérios C01, C02, C03, C04, C05"
       ],
       "testes": {
         "app-android": [
@@ -298,7 +305,7 @@
               "nivel": "unidade",
               "teste": "`codigo/apps/app-android/feature/family/src/test/kotlin/com/myfamilypal/feature/family/DataAndConnectionTest.kt`",
               "onde": "Local (JVM, Gradle)",
-              "execucao": "E7",
+              "execucao": "E12",
               "resultado": "passou"
             },
             {
@@ -307,7 +314,7 @@
               "nivel": "mockado (Compose + gateway em memória)",
               "teste": "`codigo/apps/app-android/feature/family/src/test/kotlin/com/myfamilypal/feature/family/DataAndConnectionTest.kt`",
               "onde": "Local (JVM, Gradle)",
-              "execucao": "E7",
+              "execucao": "E12",
               "resultado": "passou"
             },
             {
@@ -369,7 +376,7 @@
               "nivel": "unidade",
               "teste": "`codigo/apps/app-android/feature/family/src/test/kotlin/com/myfamilypal/feature/family/DataAndConnectionTest.kt`",
               "onde": "Local (JVM, Gradle)",
-              "execucao": "E7",
+              "execucao": "E12",
               "resultado": "passou"
             },
             {
@@ -378,7 +385,43 @@
               "nivel": "mockado (Compose + gateway em memória)",
               "teste": "`codigo/apps/app-android/feature/family/src/test/kotlin/com/myfamilypal/feature/family/DataAndConnectionTest.kt`",
               "onde": "Local (JVM, Gradle)",
-              "execucao": "E7",
+              "execucao": "E12",
+              "resultado": "passou"
+            },
+            {
+              "criterio": "C02 Primeira vez no aparelho",
+              "componente": "and",
+              "nivel": "screenshot (Roborazzi)",
+              "teste": "`codigo/apps/app-android/feature/family/src/test/kotlin/com/myfamilypal/feature/family/capturas/FamilyScreenshotTest.kt`",
+              "onde": "Local (JVM, Gradle)",
+              "execucao": "E12",
+              "resultado": "passou"
+            },
+            {
+              "criterio": "C02 Primeira vez no aparelho",
+              "componente": "and",
+              "nivel": "mockado (Compose + gateway em memória)",
+              "teste": "`codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/RfAppDados001Test.kt`",
+              "onde": "Local (JVM, Gradle)",
+              "execucao": "E12",
+              "resultado": "passou"
+            },
+            {
+              "criterio": "C02 Primeira vez no aparelho",
+              "componente": "and",
+              "nivel": "mockado (Compose + gateway em memória)",
+              "teste": "`codigo/apps/app-android/feature/menu/src/test/kotlin/com/myfamilypal/feature/menu/RfAppDados001Test.kt`",
+              "onde": "Local (JVM, Gradle)",
+              "execucao": "E12",
+              "resultado": "passou"
+            },
+            {
+              "criterio": "C02 Primeira vez no aparelho",
+              "componente": "and",
+              "nivel": "mockado (Compose + gateway em memória)",
+              "teste": "`codigo/apps/app-android/feature/recipes/src/test/kotlin/com/myfamilypal/feature/recipes/RfAppDados001Test.kt`",
+              "onde": "Local (JVM, Gradle)",
+              "execucao": "E12",
               "resultado": "passou"
             },
             {
@@ -448,7 +491,43 @@
               "nivel": "mockado (Compose + gateway em memória)",
               "teste": "`codigo/apps/app-android/feature/family/src/test/kotlin/com/myfamilypal/feature/family/DataAndConnectionTest.kt`",
               "onde": "Local (JVM, Gradle)",
-              "execucao": "E7",
+              "execucao": "E12",
+              "resultado": "passou"
+            },
+            {
+              "criterio": "C03 Primeira vez com movimento reduzido",
+              "componente": "and",
+              "nivel": "screenshot (Roborazzi)",
+              "teste": "`codigo/apps/app-android/feature/family/src/test/kotlin/com/myfamilypal/feature/family/capturas/FamilyScreenshotTest.kt`",
+              "onde": "Local (JVM, Gradle)",
+              "execucao": "E12",
+              "resultado": "passou"
+            },
+            {
+              "criterio": "C03 Primeira vez com movimento reduzido",
+              "componente": "and",
+              "nivel": "mockado (Compose + gateway em memória)",
+              "teste": "`codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/RfAppDados001Test.kt`",
+              "onde": "Local (JVM, Gradle)",
+              "execucao": "E12",
+              "resultado": "passou"
+            },
+            {
+              "criterio": "C03 Primeira vez com movimento reduzido",
+              "componente": "and",
+              "nivel": "mockado (Compose + gateway em memória)",
+              "teste": "`codigo/apps/app-android/feature/menu/src/test/kotlin/com/myfamilypal/feature/menu/RfAppDados001Test.kt`",
+              "onde": "Local (JVM, Gradle)",
+              "execucao": "E12",
+              "resultado": "passou"
+            },
+            {
+              "criterio": "C03 Primeira vez com movimento reduzido",
+              "componente": "and",
+              "nivel": "mockado (Compose + gateway em memória)",
+              "teste": "`codigo/apps/app-android/feature/recipes/src/test/kotlin/com/myfamilypal/feature/recipes/RfAppDados001Test.kt`",
+              "onde": "Local (JVM, Gradle)",
+              "execucao": "E12",
               "resultado": "passou"
             },
             {
@@ -509,7 +588,34 @@
               "nivel": "unidade",
               "teste": "`codigo/apps/app-android/feature/family/src/test/kotlin/com/myfamilypal/feature/family/DataAndConnectionTest.kt`",
               "onde": "Local (JVM, Gradle)",
-              "execucao": "E7",
+              "execucao": "E12",
+              "resultado": "passou"
+            },
+            {
+              "criterio": "C04 Carga rápida não pisca",
+              "componente": "and",
+              "nivel": "unidade",
+              "teste": "`codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/RfAppDados001Test.kt`",
+              "onde": "Local (JVM, Gradle)",
+              "execucao": "E12",
+              "resultado": "passou"
+            },
+            {
+              "criterio": "C04 Carga rápida não pisca",
+              "componente": "and",
+              "nivel": "unidade",
+              "teste": "`codigo/apps/app-android/feature/menu/src/test/kotlin/com/myfamilypal/feature/menu/RfAppDados001Test.kt`",
+              "onde": "Local (JVM, Gradle)",
+              "execucao": "E12",
+              "resultado": "passou"
+            },
+            {
+              "criterio": "C04 Carga rápida não pisca",
+              "componente": "and",
+              "nivel": "unidade",
+              "teste": "`codigo/apps/app-android/feature/recipes/src/test/kotlin/com/myfamilypal/feature/recipes/RfAppDados001Test.kt`",
+              "onde": "Local (JVM, Gradle)",
+              "execucao": "E12",
               "resultado": "passou"
             },
             {
@@ -554,7 +660,7 @@
               "nivel": "unidade",
               "teste": "`codigo/apps/app-android/feature/family/src/test/kotlin/com/myfamilypal/feature/family/DataAndConnectionTest.kt`",
               "onde": "Local (JVM, Gradle)",
-              "execucao": "E7",
+              "execucao": "E12",
               "resultado": "passou"
             },
             {
@@ -607,13 +713,13 @@
           "chave": "registro",
           "rotulo": "Registro de validação consistente (`validacao.py verificar`)",
           "status": "aviso",
-          "detalhe": "a revalidar: Tela `compartilhado/DadosEConexao` falta em and, ios; Componente `NavigationRail` falta em and, ios; Componente `Snackbar` 40edabe7→4043294f → critérios C01, C02, C03, C04, C05"
+          "detalhe": "a revalidar: Tela `compartilhado/DadosEConexao` falta em ios; Componente `NavigationRail` falta em ios; Componente `Snackbar` falta em ios, web → critérios C01, C02, C03, C04, C05"
         },
         {
           "chave": "criterios",
           "rotulo": "Critérios de aceite com teste passando (todas as plataformas)",
           "status": "ok",
-          "detalhe": "26/26 linhas critério × componente"
+          "detalhe": "37/37 linhas critério × componente"
         },
         {
           "chave": "status_teste",
@@ -625,7 +731,7 @@
           "chave": "base",
           "rotulo": "Base validada fechada e sem mudança depois (sem ⚠ revalidar)",
           "status": "falha",
-          "detalhe": "a revalidar: Tela `compartilhado/DadosEConexao` falta em and, ios; Componente `NavigationRail` falta em and, ios; Componente `Snackbar` 40edabe7→4043294f"
+          "detalhe": "a revalidar: Tela `compartilhado/DadosEConexao` falta em ios; Componente `NavigationRail` falta em ios; Componente `Snackbar` falta em ios, web"
         },
         {
           "chave": "execucao",
@@ -20100,19 +20206,19 @@
       "id": "00/dados-e-conexao",
       "completos": 0,
       "total": 6,
-      "faltam": 113
+      "faltam": 112
     },
     {
       "id": "00/navegacao-principal",
       "completos": 0,
       "total": 10,
-      "faltam": 158
+      "faltam": 157
     },
     {
       "id": "00/teclado-e-folhas",
       "completos": 0,
       "total": 2,
-      "faltam": 41
+      "faltam": 40
     }
   ]
 }
