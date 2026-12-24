@@ -89,7 +89,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | Execução | Data | SHA | Onde | Resultado | Registro e evidência |
 |---|---|---|---|---|---|
 | E1 | 2026-12-24 | `a07f63165` | Local (Vitest; capturas no Chromium) | passou | [PR 505](https://github.com/titsch-guilherme/my-family-pal/pull/505); command-side 258, query-side 122, workouts 306, family 198, teclado 16; capturas das folhas de 99,8% a 100% |
-| E2 | 2026-12-24 | `a9526f0ac` | Local (JVM, Gradle) | passou | [PR 540](https://github.com/titsch-guilherme/my-family-pal/pull/540); unit-jvm do 03 (796), do 01 (2302) e do 00 (1300); capturas das folhas de 98,0% a 98,6% |
+| E2 | 2026-12-24 | `a9526f0ac` | Local (JVM, Gradle) | passou | [PR 540](https://github.com/titsch-guilherme/my-family-pal/pull/540); unit-jvm do 03 (796), do 01 (2302) e do 00 (1300); capturas das folhas de 98,0% a 98,6%; em `10baee8f9`, depois da correção do espaço do aviso: unit-jvm do 03 (797) e Maestro simulado 2 de 2 |
 
 ## 3. RNF verificados junto
 
