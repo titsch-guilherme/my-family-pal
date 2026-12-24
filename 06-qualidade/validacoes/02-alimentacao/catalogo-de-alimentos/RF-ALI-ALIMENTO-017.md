@@ -31,13 +31,8 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 
 | Critério | Componente | Nível | Teste | Onde roda | Execução | Resultado |
 |---|---|---|---|---|---|---|
-| C01 Gerar o artefato | servico-alimentacao | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-alimento-017.test.ts` | Local (Vitest) | E1 | passou |
-| C02 Open Food Facts em partição separada | servico-alimentacao | — | N/A — o Branded Foods com GTIN e o Open Food Facts entram no segundo PR da carga (artefato grande no S3, ADR-0074 item 2; `DEC-540`) | — | — | pendente |
-| C03 Carga aplicada no deploy | servico-alimentacao | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-alimento-017.test.ts` | Local (Vitest) | E1 | passou |
-| C03 Carga aplicada no deploy | servico-alimentacao | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/query-side/tests/rf-ali-alimento-017.test.ts` | Local (Vitest) | E2 | passou |
-| C04 Deploy com a mesma versão do artefato | servico-alimentacao | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-alimento-017.test.ts` | Local (Vitest) | E1 | passou |
-| C05 Versão nova do artefato | servico-alimentacao | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-alimento-017.test.ts` | Local (Vitest) | E1 | passou |
-| C06 Item corrigido no backoffice | servico-alimentacao | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-alimento-017.test.ts` | Local (Vitest) | E1 | passou |
+| C02 Open Food Facts em partição separada | ali | — | N/A — o Branded Foods com GTIN e o Open Food Facts entram no segundo PR da carga (artefato grande no S3, ADR-0074 item 2; `DEC-540`) | — | — | pendente |
+| C03 Carga aplicada no deploy | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/query-side/tests/rf-ali-alimento-017.test.ts` | Local (Vitest) | E2 | passou |
 | C01 Gerar o artefato | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-alimento-017.test.ts` | Local (Vitest) | E7 | passou |
 | C03 Carga aplicada no deploy | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-alimento-017.test.ts` | Local (Vitest) | E7 | passou |
 | C04 Deploy com a mesma versão do artefato | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-alimento-017.test.ts` | Local (Vitest) | E7 | passou |
