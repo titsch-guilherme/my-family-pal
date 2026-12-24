@@ -180,6 +180,8 @@ export const resolvePendingActionHandler = ({ members, conversations, commands, 
     const message = withCard(before.message, pendingActionId, { state: decidedAs(action, confirmed) });
     if (!(await conversations.decideAction(userId, decided, confirmed ? { ...message, executingUntil: executingUntil(decided) } : message))) return alreadyDecided(caller, (await conversations.findAction(userId, pendingActionId)) ?? action, decision, alert);
     if (member) return execute(caller, decided, { message, updatedAt: before.updatedAt }, member, alert);
+    // Already tried: the record says what each step became, and some of it may have stayed made.
+    if (action.confirmedAt) return { state: decidedAs(action, false) };
     const { conversationId, familyId, actor } = action;
     const record = recorder({ caller, member: { familyId, ...actor }, conversationId });
     await Promise.all(action.steps.map((step, index) => record(actionIdOf(pendingActionId, index), { ...entryOf(step), ...(action.proposal ? { confirmation: 'proposal' as const } : {}), outcome: 'cancelled' })));
