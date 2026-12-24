@@ -46,6 +46,28 @@ import Testing
         #expect(detail.content?.recipe.name == "Mingau de aveia")
     }
 
+    @Test("[RF-ALI-RECEITA-003] C01 Receita válida - sair do detalhe durante a espera e voltar lê a receita (DIV-1306)")
+    func rfAliReceita003C01LeftWhileWaiting() async throws {
+        let w = RecipesWorld()
+        let m = await w.form()
+        m.change { $0.name = "Mingau de aveia"; $0.servings = "2" }
+        m.toggleGroup(.breakfast)
+        await m.addIngredient("aveia", "Aveia em flocos", "80")
+        let id = try #require(await m.save())
+        let made = try #require(await w.recipe(id))
+        await w.gateway.edit { $0.recipes.removeAll { $0.recipeId == id } }
+        let detail = RecipeDetailModel(recipeId: id, useCases: w.useCases, changes: w.changes)
+        detail.createdDelays = [.seconds(30)]
+        let loading = Task { await detail.load() }
+        try await Task.sleep(for: .milliseconds(50))
+        loading.cancel()
+        await loading.value
+        #expect(detail.state == .loading)
+        await w.gateway.edit { $0.recipes.append(made) }
+        await detail.load()
+        #expect(detail.content?.recipe.name == "Mingau de aveia")
+    }
+
     @Test("[RF-ALI-RECEITA-003] C01 Receita válida - uma receita que não foi criada agora diz logo que não está mais na família")
     func rfAliReceita003C01Gone() async {
         let m = await RecipesWorld().detail("receita-que-saiu")

@@ -257,6 +257,11 @@ public final class RecipeDetailModel: RecipesCommandModel {
         loaded = true
         seenVersion = changes.version
         await refresh()
+        // The person left while it was being read: coming back reads again (DIV-1306).
+        if Task.isCancelled {
+            if content == nil { loaded = false } else { seenVersion = -1 }
+            return
+        }
         // Again after the projection had time to catch up, as the list does (eventual consistency).
         guard changed else { return }
         rereadTask?.cancel()
@@ -280,6 +285,7 @@ public final class RecipeDetailModel: RecipesCommandModel {
             let restrictions = try? await useCases.restrictions(ctx)
             state = .ready(Content(context: ctx, recipe: recipe, favorite: favorite, restrictions: restrictions))
         } catch {
+            if Task.isCancelled { return } // not a failure to show: the screen is gone
             let e = asRecipesError(error)
             if content == nil || e.code == "recipe-not-found" { state = .failed(e) }
         }

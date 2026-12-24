@@ -22,6 +22,7 @@ public struct FoodsRootView: View {
                 onDepthChange: @escaping (Bool) -> Void = { _ in }, onCreateDone: ((String?) -> Void)? = nil) {
         self.useCases = useCases; self.changes = changes; self.sectionNav = sectionNav; self.onDepthChange = onDepthChange
         self.onCreateDone = onCreateDone
+        flow.asked = onCreateDone != nil
         _flow = State(initialValue: flow)
         _list = State(initialValue: FoodsListModel(useCases: useCases, changes: changes))
     }
@@ -89,7 +90,7 @@ struct FoodsCatalogScreen: View {
         case .detail:
             if let m = models.detail { FoodDetailView(model: m, snackbar: snackbar, onBack: { flow.pop() }, onNavigate: { flow.push($0) }).id(ObjectIdentifier(m)) }
         case .create, .edit:
-            if let m = models.form { FoodFormView(model: m, onBack: { if let onCreateDone, flow.stack == [.create(barcode: nil)] { onCreateDone(m.savedId) } else { flow.pop() } }).id(ObjectIdentifier(m)) }
+            if let m = models.form { FoodFormView(model: m, onBack: { if let onCreateDone, flow.answersRequest { onCreateDone(m.savedId) } else { flow.pop() } }).id(ObjectIdentifier(m)) }
         case .measures:
             if let m = models.family { FoodMeasuresView(model: m, snackbar: snackbar, onBack: { flow.pop() }).id(ObjectIdentifier(m)) }
         case .allergens:

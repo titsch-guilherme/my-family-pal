@@ -92,7 +92,11 @@ public final class FoodsChanges {
 /// The stack of one Food section (Diário or Alimentos).
 @Observable @MainActor
 public final class FoodsFlow {
-    public var stack: [FoodsScreen] = []
+    public var stack: [FoodsScreen] = [] { didSet { if stack.isEmpty { asked = false } } }
+    /// Another section opened the form and waits for the food. Leaving it for the catalog ends the request (DIV-1305).
+    var asked = false
+    /// Closing the form now goes back to the section that asked.
+    var answersRequest: Bool { asked && stack == [.create(barcode: nil)] }
     public init(stack: [FoodsScreen] = []) { self.stack = stack }
     public var screen: FoodsScreen? { stack.last }
     public func push(_ s: FoodsScreen) { stack.append(s) }
