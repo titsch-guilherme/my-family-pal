@@ -31,6 +31,19 @@ export const PT_BR = {
     offlinePull: (time: string) => `Sem conexão. Os dados são de ${time}`,
     offlineAction: 'Sem conexão. Tente quando estiver online',
   },
+  nutrition: {
+    you: 'Você',
+    tomorrow: 'Amanhã',
+  },
+  addFood: {
+    search: 'Buscar',
+  },
+  foods: {
+    all: 'Todos',
+  },
+  menu: {
+    day: 'Dia',
+  },
   datePicker: {
     choose: 'Escolher data',
     today: 'Hoje',
@@ -330,6 +343,19 @@ export const EN_US: Texts = {
     refreshFailedShowing: (time: string) => `Couldn't refresh, showing data from ${time}`,
     offlinePull: (time: string) => `Offline. Data is from ${time}`,
     offlineAction: "Offline. Try again when you're online",
+  },
+  nutrition: {
+    you: 'You',
+    tomorrow: 'Tomorrow',
+  },
+  addFood: {
+    search: 'Search',
+  },
+  foods: {
+    all: 'All',
+  },
+  menu: {
+    day: 'Day',
   },
   datePicker: {
     choose: 'Choose date',

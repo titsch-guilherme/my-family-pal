@@ -3811,7 +3811,7 @@
       "data": "2026-12-24",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "3413293dcf190e12",
+      "hash": "b450d8df5bdd2eb1",
       "historico": [
         {
           "rodada": "2026-12-12-r09",
@@ -4023,6 +4023,20 @@
           "hash": "3413293dcf190e12",
           "hash_anterior": "7d48879203f5a0bc",
           "feedback": "correção mecânica (DEC-1254: textos do módulo 08 pré-aprovados, somados aos textos do onboarding já aprovados); DIV-1242"
+        },
+        {
+          "rodada": "2026-12-24-r35",
+          "data": "2026-12-24",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: só destinos novos em textos já aprovados",
+          "divergencias": [
+            "DIV-1242"
+          ],
+          "hash": "b450d8df5bdd2eb1",
+          "hash_anterior": "3413293dcf190e12",
+          "feedback": "correção mecânica (DEC-054: só destinos novos em textos já aprovados); DIV-1242"
         }
       ]
     },

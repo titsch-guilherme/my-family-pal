@@ -2252,7 +2252,8 @@
       "destinos": [
         "android:family",
         "ios:family",
-        "web:family"
+        "web:family",
+        "web:tasks"
       ],
       "chaves": {
         "web:family": "badge.member"
@@ -5826,7 +5827,9 @@
         "web:recipes",
         "android:menu",
         "ios:menu",
-        "web:menu"
+        "web:menu",
+        "web:tasks",
+        "web:calendar"
       ]
     },
     "nutrition.whoseData": {
@@ -5907,7 +5910,9 @@
         "web:menu",
         "android:home",
         "ios:home",
-        "web:home"
+        "web:home",
+        "web:tasks",
+        "web:calendar"
       ]
     },
     "nav.diary": {
@@ -6330,7 +6335,9 @@
       "destinos": [
         "android:foods",
         "ios:foods",
-        "web:foods"
+        "web:foods",
+        "web:tasks",
+        "web:calendar"
       ]
     },
     "addFood.codeNotFound": {
@@ -6576,7 +6583,9 @@
       "destinos": [
         "android:foods",
         "ios:foods",
-        "web:foods"
+        "web:foods",
+        "web:tasks",
+        "web:calendar"
       ]
     },
     "foods.createFood": {
@@ -8599,7 +8608,9 @@
       "destinos": [
         "android:menu",
         "ios:menu",
-        "web:menu"
+        "web:menu",
+        "web:tasks",
+        "web:calendar"
       ]
     },
     "menu.adjustNamed": {
@@ -27657,7 +27668,8 @@
       "en-US": "Period",
       "pt-BR": "Período",
       "destinos": [
-        "web:admin-audit"
+        "web:admin-audit",
+        "web:tasks"
       ]
     },
     "opsAudit.last7": {
@@ -28997,7 +29009,8 @@
       "en-US": "Tasks",
       "pt-BR": "Tarefas",
       "destinos": [
-        "web:tasks"
+        "web:tasks",
+        "web:shell"
       ]
     },
     "tasks.whose": {
@@ -31528,7 +31541,8 @@
       "en-US": "Calendar",
       "pt-BR": "Calendário",
       "destinos": [
-        "web:calendar"
+        "web:calendar",
+        "web:shell"
       ]
     },
     "calendar.mode": {
@@ -31549,7 +31563,8 @@
       "en-US": "Week",
       "pt-BR": "Semana",
       "destinos": [
-        "web:calendar"
+        "web:calendar",
+        "web:tasks"
       ]
     },
     "calendar.month": {
@@ -31570,7 +31585,8 @@
       "en-US": "Today",
       "pt-BR": "Hoje",
       "destinos": [
-        "web:calendar"
+        "web:calendar",
+        "web:tasks"
       ]
     },
     "calendar.fromToday": {

@@ -22,6 +22,9 @@ export const PT_BR = {
     moreActions: 'Mais ações',
     gotIt: 'Entendi',
   },
+  role: {
+    member: 'Membro',
+  },
   data: {
     refresh: 'Atualizar',
     refreshing: 'Atualizando',
@@ -30,6 +33,19 @@ export const PT_BR = {
     refreshFailedShowing: (time: string) => `Não foi possível atualizar, mostrando dados de ${time}`,
     offlinePull: (time: string) => `Sem conexão. Os dados são de ${time}`,
     offlineAction: 'Sem conexão. Tente quando estiver online',
+  },
+  nutrition: {
+    you: 'Você',
+    tomorrow: 'Amanhã',
+  },
+  addFood: {
+    search: 'Buscar',
+  },
+  foods: {
+    all: 'Todos',
+  },
+  menu: {
+    day: 'Dia',
   },
   datePicker: {
     choose: 'Escolher data',
@@ -50,6 +66,9 @@ export const PT_BR = {
     noteNoFuture: 'Datas futuras não podem ser escolhidas.',
     noteFutureOnly: 'Só datas depois de hoje podem ser escolhidas.',
     dayToday: (day: string) => `${day}, hoje`,
+  },
+  opsAudit: {
+    period: 'Período',
   },
   planner: {
     wholeFamily: 'Família toda',
@@ -442,6 +461,10 @@ export const PT_BR = {
     waiting: 'Aguardando um adulto',
     yourDeclined: (reward: string, n: number) => `O pedido “${reward}” não foi aceito. As ${n} estrelas voltaram para você.`,
   },
+  calendar: {
+    week: 'Semana',
+    today: 'Hoje',
+  },
   reminders: {
     title: 'Lembretes',
     askTitle: 'Quer receber um lembrete na hora marcada?',
@@ -489,6 +512,9 @@ export const EN_US: Texts = {
     moreActions: 'More actions',
     gotIt: 'Got it',
   },
+  role: {
+    member: 'Member',
+  },
   data: {
     refresh: 'Refresh',
     refreshing: 'Refreshing',
@@ -497,6 +523,19 @@ export const EN_US: Texts = {
     refreshFailedShowing: (time: string) => `Couldn't refresh, showing data from ${time}`,
     offlinePull: (time: string) => `Offline. Data is from ${time}`,
     offlineAction: "Offline. Try again when you're online",
+  },
+  nutrition: {
+    you: 'You',
+    tomorrow: 'Tomorrow',
+  },
+  addFood: {
+    search: 'Search',
+  },
+  foods: {
+    all: 'All',
+  },
+  menu: {
+    day: 'Day',
   },
   datePicker: {
     choose: 'Choose date',
@@ -517,6 +556,9 @@ export const EN_US: Texts = {
     noteNoFuture: "Future dates can't be chosen.",
     noteFutureOnly: 'Only dates after today can be chosen.',
     dayToday: (day: string) => `${day}, today`,
+  },
+  opsAudit: {
+    period: 'Period',
   },
   planner: {
     wholeFamily: 'Whole family',
@@ -908,6 +950,10 @@ export const EN_US: Texts = {
     askBody: (cost: number, balance: number) => `An adult needs to accept. Until then, ${cost} of your ${balance} stars are held.`,
     waiting: 'Waiting for an adult',
     yourDeclined: (reward: string, n: number) => `The request “${reward}” wasn't accepted. The ${n} stars came back to you.`,
+  },
+  calendar: {
+    week: 'Week',
+    today: 'Today',
   },
   reminders: {
     title: 'Reminders',
