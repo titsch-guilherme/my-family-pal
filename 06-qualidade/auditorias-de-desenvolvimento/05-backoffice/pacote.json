@@ -5,7 +5,7 @@
   "itens": {
     "TELA:Busca": "9b8e191e457bf4fb",
     "TELA:Catalogo": "c155eff5900eaf29",
-    "TELA:Entrar": "51e61a8e578f94c6",
+    "TELA:Entrar": "08e8e2eb715235ab",
     "TELA:FichaFamilia": "844ffc4df0d57d5f",
     "TELA:FichaUsuario": "84bc558a04100204",
     "TELA:Lotes": "e4fb2642f5c04c0f",
@@ -587,7 +587,26 @@
     "TEXTO:opsUser.unblockedDone": "95da7d5ccab76ecd",
     "TEXTO:opsUser.who": "f4db6382af0e9d10",
     "DADOS": "97633f2ddaf7f0dc",
-    "ROTEIRO": "7c49b700c796b819"
+    "ROTEIRO": "5d6d30c02797e0a0"
   },
-  "mudancas": []
+  "mudancas": [
+    {
+      "item": "TELA:Entrar",
+      "classe": "decisao",
+      "ref": "DEC-1201",
+      "em": "2026-12-24T01:37:58",
+      "sha": "b61513f1a",
+      "de": "51e61a8e578f94c6",
+      "para": "08e8e2eb715235ab"
+    },
+    {
+      "item": "ROTEIRO",
+      "classe": "mecanica",
+      "ref": "DIV-1200",
+      "em": "2026-12-24T01:38:00",
+      "sha": "b61513f1a",
+      "de": "7c49b700c796b819",
+      "para": "5d6d30c02797e0a0"
+    }
+  ]
 }

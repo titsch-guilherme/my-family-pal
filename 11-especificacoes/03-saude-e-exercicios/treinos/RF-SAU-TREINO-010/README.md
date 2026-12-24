@@ -4,7 +4,7 @@ status: gerado
 rf: RF-SAU-TREINO-010
 deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios/capacidades/treinos]
 afeta: [servico-saude, app-android, app-ios, web-app]
-atualizado: 2026-12-23
+atualizado: 2026-12-24
 ---
 
 # RF-SAU-TREINO-010 — Plano de treino por estrutura (ciclo com folgas)
@@ -20,7 +20,7 @@ Requisito: [RF-SAU-TREINO-010](../../../../01-requisitos-funcionais/03-saude-e-e
 | `servico-saude` | [servico-saude.md](servico-saude.md) | implementada | pronta |
 | `app-android` | [app-android.md](app-android.md) | a atualizar | pronta |
 | `app-ios` | [app-ios.md](app-ios.md) | a atualizar | pronta |
-| `web-app` | [web-app.md](web-app.md) | implementada | pronta |
+| `web-app` | [web-app.md](web-app.md) | a atualizar | pronta |
 
 ## Contratos (costura entre componentes)
 

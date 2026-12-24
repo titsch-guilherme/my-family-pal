@@ -1,0 +1,349 @@
+{
+  "descricao": "Capturas do módulo 09 (onboarding): um item por estado do protótipo onboarding/ApresentacaoModulos. No web, o build local (`dev.fakeAdapters`) abre cada estado por `?onboarding=`, com as páginas de exemplo do protótipo, que nunca vão para um build publicado. A letra grande só tem captura nos apps, como na tabela de casos do RF-ONB-MODULOS-005.",
+  "capturas": [
+    {
+      "id": "apresentacao-boas-vindas",
+      "tela": "ApresentacaoModulos",
+      "estado": "boasVindas",
+      "rfs": [
+        "RF-ONB-MODULOS-001",
+        "RF-ONB-MODULOS-002",
+        "RF-ONB-MODULOS-003",
+        "RF-ONB-MODULOS-005",
+        "RF-ONB-MODULOS-007",
+        "RF-ONB-REGISTRO-002"
+      ],
+      "criterios": [
+        "RF-ONB-MODULOS-001:C01",
+        "RF-ONB-MODULOS-001:C02",
+        "RF-ONB-MODULOS-002:C03",
+        "RF-ONB-MODULOS-003:C01",
+        "RF-ONB-MODULOS-005:C03",
+        "RF-ONB-MODULOS-007:C01",
+        "RF-ONB-REGISTRO-002:C02"
+      ],
+      "descricao": "Boas-vindas, \"1 de 6\", com \"Pular\" e sem \"Voltar\"",
+      "plataformas": [
+        "web",
+        "and",
+        "ios"
+      ],
+      "web": {
+        "rota": "home?state=vazio&onboarding=boasVindas",
+        "tamanhos": [
+          "compact",
+          "medium",
+          "expanded",
+          "large"
+        ]
+      },
+      "como_chegar": "Aparelho sem registro: entrar e chegar ao Início"
+    },
+    {
+      "id": "apresentacao-familia",
+      "tela": "ApresentacaoModulos",
+      "estado": "familia",
+      "rfs": [
+        "RF-ONB-MODULOS-002",
+        "RF-ONB-MODULOS-004"
+      ],
+      "criterios": [
+        "RF-ONB-MODULOS-002:C01",
+        "RF-ONB-MODULOS-002:C02",
+        "RF-ONB-MODULOS-004:C01",
+        "RF-ONB-MODULOS-004:C04"
+      ],
+      "descricao": "Família, com \"Voltar\" e \"Pular\"",
+      "plataformas": [
+        "web",
+        "and",
+        "ios"
+      ],
+      "web": {
+        "rota": "home?state=vazio&onboarding=familia",
+        "tamanhos": [
+          "compact",
+          "large"
+        ]
+      },
+      "como_chegar": "Primeira abertura, \"Continuar\" até a página"
+    },
+    {
+      "id": "apresentacao-alimentacao",
+      "tela": "ApresentacaoModulos",
+      "estado": "alimentacao",
+      "rfs": [
+        "RF-ONB-MODULOS-004"
+      ],
+      "criterios": [
+        "RF-ONB-MODULOS-004:C01",
+        "RF-ONB-MODULOS-004:C04"
+      ],
+      "descricao": "Alimentação",
+      "plataformas": [
+        "web",
+        "and",
+        "ios"
+      ],
+      "web": {
+        "rota": "home?state=vazio&onboarding=alimentacao",
+        "tamanhos": [
+          "compact",
+          "large"
+        ]
+      },
+      "como_chegar": "Primeira abertura, \"Continuar\" até a página"
+    },
+    {
+      "id": "apresentacao-saude",
+      "tela": "ApresentacaoModulos",
+      "estado": "saude",
+      "rfs": [
+        "RF-ONB-MODULOS-004"
+      ],
+      "criterios": [
+        "RF-ONB-MODULOS-004:C01",
+        "RF-ONB-MODULOS-004:C04"
+      ],
+      "descricao": "Saúde",
+      "plataformas": [
+        "web",
+        "and",
+        "ios"
+      ],
+      "web": {
+        "rota": "home?state=vazio&onboarding=saude",
+        "tamanhos": [
+          "compact",
+          "large"
+        ]
+      },
+      "como_chegar": "Primeira abertura, \"Continuar\" até a página"
+    },
+    {
+      "id": "apresentacao-tarefas",
+      "tela": "ApresentacaoModulos",
+      "estado": "tarefas",
+      "rfs": [
+        "RF-ONB-MODULOS-001",
+        "RF-ONB-MODULOS-004"
+      ],
+      "criterios": [
+        "RF-ONB-MODULOS-001:C04",
+        "RF-ONB-MODULOS-004:C01",
+        "RF-ONB-MODULOS-004:C04"
+      ],
+      "descricao": "Tarefas e calendário, só quando o módulo 08 estiver liberado",
+      "plataformas": [
+        "web",
+        "and",
+        "ios"
+      ],
+      "web": {
+        "rota": "home?state=vazio&onboarding=tarefas",
+        "tamanhos": [
+          "compact",
+          "large"
+        ]
+      },
+      "como_chegar": "Primeira abertura, \"Continuar\" até a página, com o módulo 08 liberado"
+    },
+    {
+      "id": "apresentacao-assistente",
+      "tela": "ApresentacaoModulos",
+      "estado": "assistente",
+      "rfs": [
+        "RF-ONB-MODULOS-002",
+        "RF-ONB-MODULOS-003",
+        "RF-ONB-REGISTRO-001"
+      ],
+      "criterios": [
+        "RF-ONB-MODULOS-002:C04",
+        "RF-ONB-MODULOS-003:C03",
+        "RF-ONB-REGISTRO-001:C01"
+      ],
+      "descricao": "Última página: sem \"Pular\", com \"Começar\"",
+      "plataformas": [
+        "web",
+        "and",
+        "ios"
+      ],
+      "web": {
+        "rota": "home?state=vazio&onboarding=assistente",
+        "tamanhos": [
+          "compact",
+          "medium",
+          "expanded",
+          "large"
+        ]
+      },
+      "como_chegar": "Primeira abertura, \"Continuar\" até a página"
+    },
+    {
+      "id": "apresentacao-continuar",
+      "tela": "ApresentacaoModulos",
+      "estado": "continuar",
+      "rfs": [
+        "RF-ONB-REGISTRO-003"
+      ],
+      "criterios": [
+        "RF-ONB-REGISTRO-003:C01"
+      ],
+      "descricao": "Fechou depois de Alimentação e volta em Saúde, \"1 de 3\"",
+      "plataformas": [
+        "web",
+        "and",
+        "ios"
+      ],
+      "web": {
+        "rota": "home?state=vazio&onboarding=continuar",
+        "tamanhos": [
+          "compact"
+        ]
+      },
+      "como_chegar": "Fechar o app depois de passar de Alimentação e abrir de novo"
+    },
+    {
+      "id": "apresentacao-novidade",
+      "tela": "ApresentacaoModulos",
+      "estado": "novidade",
+      "rfs": [
+        "RF-ONB-NOVIDADE-001"
+      ],
+      "criterios": [
+        "RF-ONB-NOVIDADE-001:C01"
+      ],
+      "descricao": "Uma novidade em Alimentação, sem progresso, com \"Entendi\"",
+      "plataformas": [
+        "web",
+        "and",
+        "ios"
+      ],
+      "web": {
+        "rota": "home?state=vazio&onboarding=novidade",
+        "tamanhos": [
+          "compact",
+          "medium",
+          "expanded",
+          "large"
+        ]
+      },
+      "como_chegar": "Atualizar para uma versão com revisão nova de Alimentação"
+    },
+    {
+      "id": "apresentacao-novidades",
+      "tela": "ApresentacaoModulos",
+      "estado": "novidades",
+      "rfs": [
+        "RF-ONB-NOVIDADE-001"
+      ],
+      "criterios": [
+        "RF-ONB-NOVIDADE-001:C02"
+      ],
+      "descricao": "Dois módulos com novidade, \"1 de 2\"",
+      "plataformas": [
+        "web",
+        "and",
+        "ios"
+      ],
+      "web": {
+        "rota": "home?state=vazio&onboarding=novidades",
+        "tamanhos": [
+          "compact"
+        ]
+      },
+      "como_chegar": "Atualizar com revisão nova de Alimentação e de Saúde"
+    },
+    {
+      "id": "apresentacao-acumuladas",
+      "tela": "ApresentacaoModulos",
+      "estado": "acumuladas",
+      "rfs": [
+        "RF-ONB-NOVIDADE-003"
+      ],
+      "criterios": [
+        "RF-ONB-NOVIDADE-003:C01"
+      ],
+      "descricao": "Duas novidades do mesmo módulo na mesma página",
+      "plataformas": [
+        "web",
+        "and",
+        "ios"
+      ],
+      "web": {
+        "rota": "home?state=vazio&onboarding=acumuladas",
+        "tamanhos": [
+          "compact",
+          "large"
+        ]
+      },
+      "como_chegar": "Atualizar duas revisões de Alimentação de uma vez"
+    },
+    {
+      "id": "apresentacao-modulo-novo",
+      "tela": "ApresentacaoModulos",
+      "estado": "moduloNovo",
+      "rfs": [
+        "RF-ONB-NOVIDADE-002"
+      ],
+      "criterios": [
+        "RF-ONB-NOVIDADE-002:C01",
+        "RF-ONB-NOVIDADE-002:C02"
+      ],
+      "descricao": "Módulo novo com a etiqueta \"Novo\"",
+      "plataformas": [
+        "web",
+        "and",
+        "ios"
+      ],
+      "web": {
+        "rota": "home?state=vazio&onboarding=moduloNovo",
+        "tamanhos": [
+          "compact"
+        ]
+      },
+      "como_chegar": "Aparelho que já viu os outros módulos; Tarefas e calendário passa a estar disponível"
+    },
+    {
+      "id": "apresentacao-movimento-reduzido",
+      "tela": "ApresentacaoModulos",
+      "estado": "movimentoReduzido",
+      "rfs": [
+        "RF-ONB-MODULOS-004"
+      ],
+      "criterios": [
+        "RF-ONB-MODULOS-004:C02"
+      ],
+      "descricao": "Movimento reduzido: a cena aparece pronta",
+      "plataformas": [
+        "web",
+        "and",
+        "ios"
+      ],
+      "web": {
+        "rota": "home?state=vazio&onboarding=movimentoReduzido",
+        "tamanhos": [
+          "compact"
+        ]
+      },
+      "como_chegar": "Ligar o movimento reduzido do sistema e abrir a página de Alimentação"
+    },
+    {
+      "id": "apresentacao-letra-grande",
+      "tela": "ApresentacaoModulos",
+      "estado": "letraGrande",
+      "rfs": [
+        "RF-ONB-MODULOS-005"
+      ],
+      "criterios": [
+        "RF-ONB-MODULOS-005:C02"
+      ],
+      "descricao": "Maior letra do sistema: o texto rola e as ações ficam no rodapé",
+      "plataformas": [
+        "and",
+        "ios"
+      ],
+      "como_chegar": "Maior tamanho de letra do sistema, página de Alimentação"
+    }
+  ]
+}
