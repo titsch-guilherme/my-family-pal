@@ -57,6 +57,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 |---|---|---|---|---|---|---|
 | C01 Nome único | agente | — | N/A — observado em uso por telemetria (ADR-0053) | — | — | — |
 | C02 Nome ambíguo | agente | — | N/A — observado em uso por telemetria (ADR-0053) | — | — | — |
+| C03 Escolha por botão | agente | unitário | `codigo/servicos/api-agente/tests/agent/rf-ia-escolha.test.ts` | Local (Vitest) | E1 | passou |
 | C03 Escolha por botão | agente | mockado | `codigo/servicos/api-agente/tests/conversations/choices.test.ts` | Local (Vitest) | E1 | passou |
 | C04 Nome inexistente | agente | — | N/A — observado em uso por telemetria (ADR-0053) | — | — | — |
 
@@ -66,7 +67,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 
 | Execução | Data | SHA | Onde | Resultado | Registro e evidência |
 |---|---|---|---|---|---|
-| E1 | 2026-12-24 | `bc88b7a9` | Local Linux (nuvem): Vitest (api-agente: 493) | passou | PR titsch-guilherme/my-family-pal#555; anexos em `06-qualidade/auditorias-de-desenvolvimento/04-assistente-ia/_local/` |
+| E1 | 2026-12-24 | `6bef9b97` | Local Linux (nuvem): Vitest (api-agente: 494) | passou | PR titsch-guilherme/my-family-pal#555; anexos em `06-qualidade/auditorias-de-desenvolvimento/04-assistente-ia/_local/` |
 
 ## 3. RNF verificados junto
 
