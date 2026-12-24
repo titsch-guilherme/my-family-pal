@@ -1,8 +1,8 @@
 {
   "modulo": "04-assistente-ia",
   "titulo": "04-assistente-ia",
-  "gerado_em": "2026-12-24T11:21:52",
-  "sha": "7b95bf3c",
+  "gerado_em": "2026-12-24T14:08:00",
+  "sha": "f83b833d8",
   "rfs": [
     {
       "id": "RF-IA-MCP-001",
@@ -4509,12 +4509,12 @@
             "nome": "starting > [RF-IA-TREINO-001] C01 Começar por pedido",
             "classe": "tests/conversations/workout.test.ts",
             "status": "passou",
-            "tempo": "0.56202095",
+            "tempo": "0.40338712",
             "criterios": [
               "C01"
             ],
             "suite": "unit",
-            "sha": "7b95bf3c",
+            "sha": "f83b833d8",
             "sha_publicado": ""
           }
         ]
@@ -5378,12 +5378,12 @@
             "nome": "logging a set > [RF-IA-TREINO-002] C06 Mesma sessão da tela de execução",
             "classe": "tests/conversations/workout.test.ts",
             "status": "passou",
-            "tempo": "0.209239098",
+            "tempo": "0.149396551",
             "criterios": [
               "C06"
             ],
             "suite": "unit",
-            "sha": "7b95bf3c",
+            "sha": "f83b833d8",
             "sha_publicado": ""
           }
         ]
@@ -6765,60 +6765,60 @@
             "nome": "logging a set > [RF-IA-TREINO-003] C01 Um toque",
             "classe": "tests/conversations/workout.test.ts",
             "status": "passou",
-            "tempo": "0.175632302",
+            "tempo": "0.112006627",
             "criterios": [
               "C01"
             ],
             "suite": "unit",
-            "sha": "7b95bf3c",
+            "sha": "f83b833d8",
             "sha_publicado": ""
           },
           {
             "nome": "logging a set > [RF-IA-TREINO-003] C02 Ajustar antes de registrar",
             "classe": "tests/conversations/workout.test.ts",
             "status": "passou",
-            "tempo": "0.176243774",
+            "tempo": "0.112752118",
             "criterios": [
               "C02"
             ],
             "suite": "unit",
-            "sha": "7b95bf3c",
+            "sha": "f83b833d8",
             "sha_publicado": ""
           },
           {
             "nome": "logging a set > [RF-IA-TREINO-003] C07 Desfazer",
             "classe": "tests/conversations/workout.test.ts",
             "status": "passou",
-            "tempo": "0.152872702",
+            "tempo": "0.10144317",
             "criterios": [
               "C07"
             ],
             "suite": "unit",
-            "sha": "7b95bf3c",
+            "sha": "f83b833d8",
             "sha_publicado": ""
           },
           {
             "nome": "logging a set > [RF-IA-TREINO-003] C08 O toque não chama o modelo",
             "classe": "tests/conversations/workout.test.ts",
             "status": "passou",
-            "tempo": "0.137433287",
+            "tempo": "0.075133032",
             "criterios": [
               "C08"
             ],
             "suite": "unit",
-            "sha": "7b95bf3c",
+            "sha": "f83b833d8",
             "sha_publicado": ""
           },
           {
             "nome": "logging a set > [RF-IA-TREINO-003] C09 O treino mudou enquanto o assistente respondia",
             "classe": "tests/conversations/workout.test.ts",
             "status": "passou",
-            "tempo": "0.156368156",
+            "tempo": "0.087713294",
             "criterios": [
               "C09"
             ],
             "suite": "unit",
-            "sha": "7b95bf3c",
+            "sha": "f83b833d8",
             "sha_publicado": ""
           }
         ]
@@ -8014,24 +8014,24 @@
             "nome": "logging a set > [RF-IA-TREINO-004] C01 Começa sozinho",
             "classe": "tests/conversations/workout.test.ts",
             "status": "passou",
-            "tempo": "0.152609014",
+            "tempo": "0.088788205",
             "criterios": [
               "C01"
             ],
             "suite": "unit",
-            "sha": "7b95bf3c",
+            "sha": "f83b833d8",
             "sha_publicado": ""
           },
           {
             "nome": "logging a set > [RF-IA-TREINO-004] C03 Fim do descanso",
             "classe": "tests/conversations/workout.test.ts",
             "status": "passou",
-            "tempo": "0.126705083",
+            "tempo": "0.090480728",
             "criterios": [
               "C03"
             ],
             "suite": "unit",
-            "sha": "7b95bf3c",
+            "sha": "f83b833d8",
             "sha_publicado": ""
           }
         ]
@@ -8710,12 +8710,12 @@
             "nome": "questions > [RF-IA-TREINO-005] C05 Carga sugerida",
             "classe": "tests/conversations/workout.test.ts",
             "status": "passou",
-            "tempo": "0.148906335",
+            "tempo": "0.11407368",
             "criterios": [
               "C05"
             ],
             "suite": "unit",
-            "sha": "7b95bf3c",
+            "sha": "f83b833d8",
             "sha_publicado": ""
           }
         ]
@@ -9290,12 +9290,12 @@
             "nome": "questions > [RF-IA-TREINO-006] C01 Quanto falta",
             "classe": "tests/conversations/workout.test.ts",
             "status": "passou",
-            "tempo": "0.149846532",
+            "tempo": "0.098352776",
             "criterios": [
               "C01"
             ],
             "suite": "unit",
-            "sha": "7b95bf3c",
+            "sha": "f83b833d8",
             "sha_publicado": ""
           }
         ]
@@ -9926,24 +9926,24 @@
             "nome": "finishing and discarding > [RF-IA-TREINO-007] C01 Todas as séries feitas",
             "classe": "tests/conversations/workout.test.ts",
             "status": "passou",
-            "tempo": "0.151028599",
+            "tempo": "0.232078288",
             "criterios": [
               "C01"
             ],
             "suite": "unit",
-            "sha": "7b95bf3c",
+            "sha": "f83b833d8",
             "sha_publicado": ""
           },
           {
             "nome": "finishing and discarding > [RF-IA-TREINO-007] C02 Concluir pelo painel",
             "classe": "tests/conversations/workout.test.ts",
             "status": "passou",
-            "tempo": "0.201860899",
+            "tempo": "0.132083046",
             "criterios": [
               "C02"
             ],
             "suite": "unit",
-            "sha": "7b95bf3c",
+            "sha": "f83b833d8",
             "sha_publicado": ""
           }
         ]
@@ -10893,36 +10893,36 @@
             "nome": "logging a set > [RF-IA-TREINO-008] C04 No web-app",
             "classe": "tests/conversations/workout.test.ts",
             "status": "passou",
-            "tempo": "0.337532412",
+            "tempo": "0.298307231",
             "criterios": [
               "C04"
             ],
             "suite": "unit",
-            "sha": "7b95bf3c",
+            "sha": "f83b833d8",
             "sha_publicado": ""
           },
           {
             "nome": "finishing and discarding > [RF-IA-TREINO-008] C03 Seis horas sem atividade",
             "classe": "tests/conversations/workout.test.ts",
             "status": "passou",
-            "tempo": "0.150212428",
+            "tempo": "0.094579793",
             "criterios": [
               "C03"
             ],
             "suite": "unit",
-            "sha": "7b95bf3c",
+            "sha": "f83b833d8",
             "sha_publicado": ""
           },
           {
             "nome": "a session that lives on the phone > [RF-IA-TREINO-008] C01 Sem conexão",
             "classe": "tests/conversations/workout.test.ts",
             "status": "passou",
-            "tempo": "0.129861609",
+            "tempo": "0.085007668",
             "criterios": [
               "C01"
             ],
             "suite": "unit",
-            "sha": "7b95bf3c",
+            "sha": "f83b833d8",
             "sha_publicado": ""
           }
         ]
@@ -12801,60 +12801,60 @@
             "nome": "RF-IA-FERRAMENTAS-005 Membro-alvo nas ferramentas > [RF-IA-FERRAMENTAS-005] C01 Membro-alvo permitido",
             "classe": "tests/agent/rf-ia-registros.test.ts",
             "status": "passou",
-            "tempo": "0.020609604",
+            "tempo": "0.014903837",
             "criterios": [
               "C01"
             ],
             "suite": "unit",
-            "sha": "7b95bf3c",
+            "sha": "f83b833d8",
             "sha_publicado": ""
           },
           {
             "nome": "RF-IA-FERRAMENTAS-005 Membro-alvo nas ferramentas > [RF-IA-FERRAMENTAS-005] C02 Membro-alvo não permitido",
             "classe": "tests/agent/rf-ia-registros.test.ts",
             "status": "passou",
-            "tempo": "0.021829195",
+            "tempo": "0.016628023",
             "criterios": [
               "C02"
             ],
             "suite": "unit",
-            "sha": "7b95bf3c",
+            "sha": "f83b833d8",
             "sha_publicado": ""
           },
           {
             "nome": "RF-IA-FERRAMENTAS-005 Membro-alvo nas ferramentas > [RF-IA-FERRAMENTAS-005] C03 Alvo padrão",
             "classe": "tests/agent/rf-ia-registros.test.ts",
             "status": "passou",
-            "tempo": "0.029653955",
+            "tempo": "0.012201331",
             "criterios": [
               "C03"
             ],
             "suite": "unit",
-            "sha": "7b95bf3c",
+            "sha": "f83b833d8",
             "sha_publicado": ""
           },
           {
             "nome": "entries of progress, with the real services > [RF-IA-FERRAMENTAS-005] C01 Membro-alvo permitido",
             "classe": "tests/conversations/entries.test.ts",
             "status": "passou",
-            "tempo": "0.156905029",
+            "tempo": "0.105134929",
             "criterios": [
               "C01"
             ],
             "suite": "unit",
-            "sha": "7b95bf3c",
+            "sha": "f83b833d8",
             "sha_publicado": ""
           },
           {
             "nome": "entries of progress, with the real services > [RF-IA-FERRAMENTAS-005] C02 Membro-alvo não permitido",
             "classe": "tests/conversations/entries.test.ts",
             "status": "passou",
-            "tempo": "0.077222651",
+            "tempo": "0.045515173",
             "criterios": [
               "C02"
             ],
             "suite": "unit",
-            "sha": "7b95bf3c",
+            "sha": "f83b833d8",
             "sha_publicado": ""
           }
         ]
@@ -13296,58 +13296,58 @@
             "nome": "RF-IA-LIMITES-001 Agir com as capacidades do usuário autenticado > [RF-IA-LIMITES-001] C02 Identidade visível na confirmação",
             "classe": "tests/agent/rf-ia-confirmacoes.test.ts",
             "status": "passou",
-            "tempo": "0.192066238",
+            "tempo": "0.176627095",
             "criterios": [
               "C02"
             ],
             "suite": "unit",
-            "sha": "7b95bf3c",
+            "sha": "f83b833d8",
             "sha_publicado": ""
           },
           {
             "nome": "RF-IA-LIMITES-001 Agir com as capacidades do usuário autenticado > [RF-IA-LIMITES-001] C03 Sem privilégio próprio",
             "classe": "tests/agent/rf-ia-limites.test.ts",
             "status": "passou",
-            "tempo": "0.236521677",
+            "tempo": "0.160870037",
             "criterios": [
               "C03"
             ],
             "suite": "unit",
-            "sha": "7b95bf3c",
+            "sha": "f83b833d8",
             "sha_publicado": ""
           },
           {
             "nome": "RF-IA-LIMITES-001 Agir com as capacidades do usuário autenticado > a dependent is offered fewer tools, and a tool that was not offered does not run",
             "classe": "tests/agent/rf-ia-limites.test.ts",
             "status": "passou",
-            "tempo": "0.030559023",
+            "tempo": "0.020062562",
             "criterios": [],
             "suite": "unit",
-            "sha": "7b95bf3c",
+            "sha": "f83b833d8",
             "sha_publicado": ""
           },
           {
             "nome": "actions confirmed by touch, with the real services > [RF-IA-LIMITES-001] C02 Identidade visível na confirmação",
             "classe": "tests/conversations/confirmations.test.ts",
             "status": "passou",
-            "tempo": "0.342543123",
+            "tempo": "0.276015391",
             "criterios": [
               "C02"
             ],
             "suite": "unit",
-            "sha": "7b95bf3c",
+            "sha": "f83b833d8",
             "sha_publicado": ""
           },
           {
             "nome": "conversations with the real services > [RF-IA-LIMITES-001] C03 Sem privilégio próprio",
             "classe": "tests/conversations/lookups.test.ts",
             "status": "passou",
-            "tempo": "0.102037157",
+            "tempo": "0.080723715",
             "criterios": [
               "C03"
             ],
             "suite": "unit",
-            "sha": "7b95bf3c",
+            "sha": "f83b833d8",
             "sha_publicado": ""
           }
         ]
@@ -13810,24 +13810,24 @@
             "nome": "RF-IA-LIMITES-002 Paridade com a interface > [RF-IA-LIMITES-002] C02 Mesmas validações",
             "classe": "tests/agent/rf-ia-registros.test.ts",
             "status": "passou",
-            "tempo": "0.024056677",
+            "tempo": "0.019778094",
             "criterios": [
               "C02"
             ],
             "suite": "unit",
-            "sha": "7b95bf3c",
+            "sha": "f83b833d8",
             "sha_publicado": ""
           },
           {
             "nome": "entries of progress, with the real services > [RF-IA-LIMITES-002] C02 Mesmas validações",
             "classe": "tests/conversations/entries.test.ts",
             "status": "passou",
-            "tempo": "0.134620266",
+            "tempo": "0.085954709",
             "criterios": [
               "C02"
             ],
             "suite": "unit",
-            "sha": "7b95bf3c",
+            "sha": "f83b833d8",
             "sha_publicado": ""
           }
         ]
@@ -14021,24 +14021,24 @@
             "nome": "RF-IA-LIMITES-003 Autorização final pelo serviço de destino > [RF-IA-LIMITES-003] C01 Serviço recusa",
             "classe": "tests/agent/rf-ia-limites.test.ts",
             "status": "passou",
-            "tempo": "0.026202505",
+            "tempo": "0.015322913",
             "criterios": [
               "C01"
             ],
             "suite": "unit",
-            "sha": "7b95bf3c",
+            "sha": "f83b833d8",
             "sha_publicado": ""
           },
           {
             "nome": "conversations with the real services > [RF-IA-LIMITES-003] C01 Serviço recusa",
             "classe": "tests/conversations/lookups.test.ts",
             "status": "passou",
-            "tempo": "0.123258073",
+            "tempo": "0.072356162",
             "criterios": [
               "C01"
             ],
             "suite": "unit",
-            "sha": "7b95bf3c",
+            "sha": "f83b833d8",
             "sha_publicado": ""
           }
         ]
@@ -14267,126 +14267,126 @@
             "nome": "RF-IA-LIMITES-004 Níveis de confirmação > [RF-IA-LIMITES-004] C01 Ação sem confirmação",
             "classe": "tests/agent/rf-ia-confirmacoes.test.ts",
             "status": "passou",
-            "tempo": "0.054167137",
+            "tempo": "0.037325555",
             "criterios": [
               "C01"
             ],
             "suite": "unit",
-            "sha": "7b95bf3c",
+            "sha": "f83b833d8",
             "sha_publicado": ""
           },
           {
             "nome": "RF-IA-LIMITES-004 Níveis de confirmação > the same change asked twice in a request is made once",
             "classe": "tests/agent/rf-ia-confirmacoes.test.ts",
             "status": "passou",
-            "tempo": "0.020290029",
+            "tempo": "0.018103191",
             "criterios": [],
             "suite": "unit",
-            "sha": "7b95bf3c",
+            "sha": "f83b833d8",
             "sha_publicado": ""
           },
           {
             "nome": "RF-IA-LIMITES-004 Níveis de confirmação > after a change, a failure does not say that nothing was changed",
             "classe": "tests/agent/rf-ia-confirmacoes.test.ts",
             "status": "passou",
-            "tempo": "0.227442209",
+            "tempo": "0.224294832",
             "criterios": [],
             "suite": "unit",
-            "sha": "7b95bf3c",
+            "sha": "f83b833d8",
             "sha_publicado": ""
           },
           {
             "nome": "RF-IA-LIMITES-004 Níveis de confirmação > [RF-IA-LIMITES-004] C02 Confirmação simples",
             "classe": "tests/agent/rf-ia-confirmacoes.test.ts",
             "status": "passou",
-            "tempo": "0.035813912",
+            "tempo": "0.01698096",
             "criterios": [
               "C02"
             ],
             "suite": "unit",
-            "sha": "7b95bf3c",
+            "sha": "f83b833d8",
             "sha_publicado": ""
           },
           {
             "nome": "RF-IA-LIMITES-004 Níveis de confirmação > [RF-IA-LIMITES-004] C03 Confirmação reforçada",
             "classe": "tests/agent/rf-ia-confirmacoes.test.ts",
             "status": "passou",
-            "tempo": "0.040728511",
+            "tempo": "0.016963099",
             "criterios": [
               "C03"
             ],
             "suite": "unit",
-            "sha": "7b95bf3c",
+            "sha": "f83b833d8",
             "sha_publicado": ""
           },
           {
             "nome": "RF-IA-LIMITES-004 Níveis de confirmação > [RF-IA-LIMITES-004] C05 O resumo é do sistema",
             "classe": "tests/agent/rf-ia-confirmacoes.test.ts",
             "status": "passou",
-            "tempo": "0.036093738",
+            "tempo": "0.020247846",
             "criterios": [
               "C05"
             ],
             "suite": "unit",
-            "sha": "7b95bf3c",
+            "sha": "f83b833d8",
             "sha_publicado": ""
           },
           {
             "nome": "RF-IA-LIMITES-004 Níveis de confirmação > the model has no way to give its own summary, or to propose who does not exist",
             "classe": "tests/agent/rf-ia-confirmacoes.test.ts",
             "status": "passou",
-            "tempo": "0.033400518",
+            "tempo": "0.017297668",
             "criterios": [],
             "suite": "unit",
-            "sha": "7b95bf3c",
+            "sha": "f83b833d8",
             "sha_publicado": ""
           },
           {
             "nome": "actions confirmed by touch, with the real services > [RF-IA-LIMITES-004] C01 Ação sem confirmação",
             "classe": "tests/conversations/confirmations.test.ts",
             "status": "passou",
-            "tempo": "0.111227277",
+            "tempo": "0.08348963",
             "criterios": [
               "C01"
             ],
             "suite": "unit",
-            "sha": "7b95bf3c",
+            "sha": "f83b833d8",
             "sha_publicado": ""
           },
           {
             "nome": "actions confirmed by touch, with the real services > [RF-IA-LIMITES-004] C02 Confirmação simples",
             "classe": "tests/conversations/confirmations.test.ts",
             "status": "passou",
-            "tempo": "0.129321766",
+            "tempo": "0.065612687",
             "criterios": [
               "C02"
             ],
             "suite": "unit",
-            "sha": "7b95bf3c",
+            "sha": "f83b833d8",
             "sha_publicado": ""
           },
           {
             "nome": "actions confirmed by touch, with the real services > [RF-IA-LIMITES-004] C03 Confirmação reforçada",
             "classe": "tests/conversations/confirmations.test.ts",
             "status": "passou",
-            "tempo": "0.125448502",
+            "tempo": "0.080539162",
             "criterios": [
               "C03"
             ],
             "suite": "unit",
-            "sha": "7b95bf3c",
+            "sha": "f83b833d8",
             "sha_publicado": ""
           },
           {
             "nome": "actions confirmed by touch, with the real services > [RF-IA-LIMITES-004] C05 O resumo é do sistema",
             "classe": "tests/conversations/confirmations.test.ts",
             "status": "passou",
-            "tempo": "0.096188752",
+            "tempo": "0.058771648",
             "criterios": [
               "C05"
             ],
             "suite": "unit",
-            "sha": "7b95bf3c",
+            "sha": "f83b833d8",
             "sha_publicado": ""
           }
         ]
@@ -15148,158 +15148,158 @@
             "nome": "RF-IA-LIMITES-005 Como a confirmação acontece > [RF-IA-LIMITES-005] C01 Confirmação por botão",
             "classe": "tests/agent/rf-ia-confirmacoes.test.ts",
             "status": "passou",
-            "tempo": "0.041209594",
+            "tempo": "0.016396216",
             "criterios": [
               "C01"
             ],
             "suite": "unit",
-            "sha": "7b95bf3c",
+            "sha": "f83b833d8",
             "sha_publicado": ""
           },
           {
             "nome": "RF-IA-LIMITES-005 Como a confirmação acontece > [RF-IA-LIMITES-005] C03 Confirmação expira",
             "classe": "tests/agent/rf-ia-confirmacoes.test.ts",
             "status": "passou",
-            "tempo": "0.027899955",
+            "tempo": "0.019313852",
             "criterios": [
               "C03"
             ],
             "suite": "unit",
-            "sha": "7b95bf3c",
+            "sha": "f83b833d8",
             "sha_publicado": ""
           },
           {
             "nome": "RF-IA-LIMITES-005 Como a confirmação acontece > [RF-IA-LIMITES-005] C05 Toque repetido",
             "classe": "tests/agent/rf-ia-confirmacoes.test.ts",
             "status": "passou",
-            "tempo": "0.031308347",
+            "tempo": "0.020434583",
             "criterios": [
               "C05"
             ],
             "suite": "unit",
-            "sha": "7b95bf3c",
+            "sha": "f83b833d8",
             "sha_publicado": ""
           },
           {
             "nome": "RF-IA-LIMITES-005 Como a confirmação acontece > a touch to cancel never sends out an action whose execution was lost",
             "classe": "tests/agent/rf-ia-confirmacoes.test.ts",
             "status": "passou",
-            "tempo": "0.040099901",
+            "tempo": "0.015120848",
             "criterios": [],
             "suite": "unit",
-            "sha": "7b95bf3c",
+            "sha": "f83b833d8",
             "sha_publicado": ""
           },
           {
             "nome": "RF-IA-LIMITES-005 Como a confirmação acontece > reopened after its execution was lost, the conversation does not leave the action as simply confirmed",
             "classe": "tests/agent/rf-ia-confirmacoes.test.ts",
             "status": "passou",
-            "tempo": "0.031078506",
+            "tempo": "0.017980976",
             "criterios": [],
             "suite": "unit",
-            "sha": "7b95bf3c",
+            "sha": "f83b833d8",
             "sha_publicado": ""
           },
           {
             "nome": "RF-IA-LIMITES-005 Como a confirmação acontece > nobody else's touch counts, and it says nothing about the action",
             "classe": "tests/agent/rf-ia-confirmacoes.test.ts",
             "status": "passou",
-            "tempo": "0.034608778",
+            "tempo": "0.01458073",
             "criterios": [],
             "suite": "unit",
-            "sha": "7b95bf3c",
+            "sha": "f83b833d8",
             "sha_publicado": ""
           },
           {
             "nome": "RF-IA-LIMITES-005 Como a confirmação acontece > a temporary error repeats the command once, with the same key",
             "classe": "tests/agent/rf-ia-confirmacoes.test.ts",
             "status": "passou",
-            "tempo": "0.238075832",
+            "tempo": "0.21910613",
             "criterios": [],
             "suite": "unit",
-            "sha": "7b95bf3c",
+            "sha": "f83b833d8",
             "sha_publicado": ""
           },
           {
             "nome": "RF-IA-LIMITES-005 Como a confirmação acontece > deleting the conversation takes the action with it",
             "classe": "tests/agent/rf-ia-confirmacoes.test.ts",
             "status": "passou",
-            "tempo": "0.044670636",
+            "tempo": "0.013431819",
             "criterios": [],
             "suite": "unit",
-            "sha": "7b95bf3c",
+            "sha": "f83b833d8",
             "sha_publicado": ""
           },
           {
             "nome": "actions confirmed by touch, with the real services > [RF-IA-LIMITES-005] C01 Confirmação por botão",
             "classe": "tests/conversations/confirmations.test.ts",
             "status": "passou",
-            "tempo": "0.080452292",
+            "tempo": "0.091760896",
             "criterios": [
               "C01"
             ],
             "suite": "unit",
-            "sha": "7b95bf3c",
+            "sha": "f83b833d8",
             "sha_publicado": ""
           },
           {
             "nome": "actions confirmed by touch, with the real services > [RF-IA-LIMITES-005] C02 Resposta em texto não confirma",
             "classe": "tests/conversations/confirmations.test.ts",
             "status": "passou",
-            "tempo": "0.073369625",
+            "tempo": "0.062834375",
             "criterios": [
               "C02"
             ],
             "suite": "unit",
-            "sha": "7b95bf3c",
+            "sha": "f83b833d8",
             "sha_publicado": ""
           },
           {
             "nome": "actions confirmed by touch, with the real services > [RF-IA-LIMITES-005] C03 Confirmação expira",
             "classe": "tests/conversations/confirmations.test.ts",
             "status": "passou",
-            "tempo": "0.091587869",
+            "tempo": "0.053967006",
             "criterios": [
               "C03"
             ],
             "suite": "unit",
-            "sha": "7b95bf3c",
+            "sha": "f83b833d8",
             "sha_publicado": ""
           },
           {
             "nome": "actions confirmed by touch, with the real services > [RF-IA-LIMITES-005] C04 Outro pedido cancela a confirmação",
             "classe": "tests/conversations/confirmations.test.ts",
             "status": "passou",
-            "tempo": "0.081393694",
+            "tempo": "0.071984874",
             "criterios": [
               "C04"
             ],
             "suite": "unit",
-            "sha": "7b95bf3c",
+            "sha": "f83b833d8",
             "sha_publicado": ""
           },
           {
             "nome": "actions confirmed by touch, with the real services > [RF-IA-LIMITES-005] C05 Toque repetido",
             "classe": "tests/conversations/confirmations.test.ts",
             "status": "passou",
-            "tempo": "0.08474764",
+            "tempo": "0.060045337",
             "criterios": [
               "C05"
             ],
             "suite": "unit",
-            "sha": "7b95bf3c",
+            "sha": "f83b833d8",
             "sha_publicado": ""
           },
           {
             "nome": "actions confirmed by touch, with the real services > [RF-IA-LIMITES-005] C06 Cancelar",
             "classe": "tests/conversations/confirmations.test.ts",
             "status": "passou",
-            "tempo": "0.09910046",
+            "tempo": "0.13806456",
             "criterios": [
               "C06"
             ],
             "suite": "unit",
-            "sha": "7b95bf3c",
+            "sha": "f83b833d8",
             "sha_publicado": ""
           }
         ]
@@ -16108,48 +16108,48 @@
             "nome": "RF-IA-LIMITES-006 Ações em nome de dependente só pelo responsável > [RF-IA-LIMITES-006] C01 Responsável",
             "classe": "tests/agent/rf-ia-registros.test.ts",
             "status": "passou",
-            "tempo": "0.024490674",
+            "tempo": "0.018398084",
             "criterios": [
               "C01"
             ],
             "suite": "unit",
-            "sha": "7b95bf3c",
+            "sha": "f83b833d8",
             "sha_publicado": ""
           },
           {
             "nome": "RF-IA-LIMITES-006 Ações em nome de dependente só pelo responsável > [RF-IA-LIMITES-006] C02 Quem não é responsável",
             "classe": "tests/agent/rf-ia-registros.test.ts",
             "status": "passou",
-            "tempo": "0.024143411",
+            "tempo": "0.013042199",
             "criterios": [
               "C02"
             ],
             "suite": "unit",
-            "sha": "7b95bf3c",
+            "sha": "f83b833d8",
             "sha_publicado": ""
           },
           {
             "nome": "entries of progress, with the real services > [RF-IA-LIMITES-006] C01 Responsável",
             "classe": "tests/conversations/entries.test.ts",
             "status": "passou",
-            "tempo": "0.166496739",
+            "tempo": "0.11555184",
             "criterios": [
               "C01"
             ],
             "suite": "unit",
-            "sha": "7b95bf3c",
+            "sha": "f83b833d8",
             "sha_publicado": ""
           },
           {
             "nome": "entries of progress, with the real services > [RF-IA-LIMITES-006] C02 Quem não é responsável",
             "classe": "tests/conversations/entries.test.ts",
             "status": "passou",
-            "tempo": "0.127962422",
+            "tempo": "0.110769435",
             "criterios": [
               "C02"
             ],
             "suite": "unit",
-            "sha": "7b95bf3c",
+            "sha": "f83b833d8",
             "sha_publicado": ""
           }
         ]
@@ -16432,12 +16432,12 @@
             "nome": "RF-IA-LIMITES-007 Dados de outro adulto (sem restrição entre adultos) > [RF-IA-LIMITES-007] C01 Pedido sobre dados de outro adulto",
             "classe": "tests/agent/rf-ia-registros.test.ts",
             "status": "passou",
-            "tempo": "0.022725854",
+            "tempo": "0.015201253",
             "criterios": [
               "C01"
             ],
             "suite": "unit",
-            "sha": "7b95bf3c",
+            "sha": "f83b833d8",
             "sha_publicado": ""
           }
         ]
@@ -16634,134 +16634,134 @@
             "nome": "RF-IA-LIMITES-008 Auditoria das ações do assistente > [RF-IA-LIMITES-008] C01 Registro de command",
             "classe": "tests/agent/rf-ia-acoes.test.ts",
             "status": "passou",
-            "tempo": "0.193184169",
+            "tempo": "0.175118599",
             "criterios": [
               "C01"
             ],
             "suite": "unit",
-            "sha": "7b95bf3c",
+            "sha": "f83b833d8",
             "sha_publicado": ""
           },
           {
             "nome": "RF-IA-LIMITES-008 Auditoria das ações do assistente > [RF-IA-LIMITES-008] C01 Registro de command: sem confirmação, recusado, com erro e cancelado",
             "classe": "tests/agent/rf-ia-acoes.test.ts",
             "status": "passou",
-            "tempo": "0.333960157",
+            "tempo": "0.291443682",
             "criterios": [
               "C01"
             ],
             "suite": "unit",
-            "sha": "7b95bf3c",
+            "sha": "f83b833d8",
             "sha_publicado": ""
           },
           {
             "nome": "RF-IA-LIMITES-008 Auditoria das ações do assistente > in a list, what was not sent after the first failure is not on record",
             "classe": "tests/agent/rf-ia-acoes.test.ts",
             "status": "passou",
-            "tempo": "0.029488141",
+            "tempo": "0.016421958",
             "criterios": [],
             "suite": "unit",
-            "sha": "7b95bf3c",
+            "sha": "f83b833d8",
             "sha_publicado": ""
           },
           {
             "nome": "RF-IA-LIMITES-008 Auditoria das ações do assistente > a change refused while a long list is put together is on record",
             "classe": "tests/agent/rf-ia-acoes.test.ts",
             "status": "passou",
-            "tempo": "0.022718576",
+            "tempo": "0.013724066",
             "criterios": [],
             "suite": "unit",
-            "sha": "7b95bf3c",
+            "sha": "f83b833d8",
             "sha_publicado": ""
           },
           {
             "nome": "RF-IA-LIMITES-008 Auditoria das ações do assistente > what cannot be recorded does not go out",
             "classe": "tests/agent/rf-ia-acoes.test.ts",
             "status": "passou",
-            "tempo": "0.068070836",
+            "tempo": "0.049159751",
             "criterios": [],
             "suite": "unit",
-            "sha": "7b95bf3c",
+            "sha": "f83b833d8",
             "sha_publicado": ""
           },
           {
             "nome": "RF-IA-LIMITES-008 Auditoria das ações do assistente > a result that could not be recorded is completed by the next touch, with the same key",
             "classe": "tests/agent/rf-ia-acoes.test.ts",
             "status": "passou",
-            "tempo": "0.021378866",
+            "tempo": "0.016293232",
             "criterios": [],
             "suite": "unit",
-            "sha": "7b95bf3c",
+            "sha": "f83b833d8",
             "sha_publicado": ""
           },
           {
             "nome": "RF-IA-LIMITES-008 Auditoria das ações do assistente > [RF-IA-LIMITES-008] C02 Consultas a dados sensíveis",
             "classe": "tests/agent/rf-ia-acoes.test.ts",
             "status": "passou",
-            "tempo": "0.016120917",
+            "tempo": "0.016640811",
             "criterios": [
               "C02"
             ],
             "suite": "unit",
-            "sha": "7b95bf3c",
+            "sha": "f83b833d8",
             "sha_publicado": ""
           },
           {
             "nome": "RF-IA-LIMITES-008 Auditoria das ações do assistente > a read by the id of a thing is on record when the thing is of someone else",
             "classe": "tests/agent/rf-ia-acoes.test.ts",
             "status": "passou",
-            "tempo": "0.019272784",
+            "tempo": "0.011692321",
             "criterios": [],
             "suite": "unit",
-            "sha": "7b95bf3c",
+            "sha": "f83b833d8",
             "sha_publicado": ""
           },
           {
             "nome": "RF-IA-LIMITES-008 Auditoria das ações do assistente > [RF-IA-LIMITES-008] C03 Registro que não se apaga com a conversa",
             "classe": "tests/agent/rf-ia-acoes.test.ts",
             "status": "passou",
-            "tempo": "0.025900204",
+            "tempo": "0.014968421",
             "criterios": [
               "C03"
             ],
             "suite": "unit",
-            "sha": "7b95bf3c",
+            "sha": "f83b833d8",
             "sha_publicado": ""
           },
           {
             "nome": "actions confirmed by touch, with the real services > [RF-IA-LIMITES-008] C01 Registro de command",
             "classe": "tests/conversations/confirmations.test.ts",
             "status": "passou",
-            "tempo": "0.059596072",
+            "tempo": "0.054945101",
             "criterios": [
               "C01"
             ],
             "suite": "unit",
-            "sha": "7b95bf3c",
+            "sha": "f83b833d8",
             "sha_publicado": ""
           },
           {
             "nome": "actions confirmed by touch, with the real services > [RF-IA-LIMITES-008] C02 Consultas a dados sensíveis",
             "classe": "tests/conversations/confirmations.test.ts",
             "status": "passou",
-            "tempo": "0.074654144",
+            "tempo": "0.060979212",
             "criterios": [
               "C02"
             ],
             "suite": "unit",
-            "sha": "7b95bf3c",
+            "sha": "f83b833d8",
             "sha_publicado": ""
           },
           {
             "nome": "actions confirmed by touch, with the real services > [RF-IA-LIMITES-008] C03 Registro que não se apaga com a conversa",
             "classe": "tests/conversations/confirmations.test.ts",
             "status": "passou",
-            "tempo": "0.099218052",
+            "tempo": "0.050341365",
             "criterios": [
               "C03"
             ],
             "suite": "unit",
-            "sha": "7b95bf3c",
+            "sha": "f83b833d8",
             "sha_publicado": ""
           }
         ]
@@ -17240,48 +17240,48 @@
             "nome": "RF-IA-LIMITES-010 Permissões atuais a cada pedido > [RF-IA-LIMITES-010] C02 Papel muda entre o resumo e a confirmação",
             "classe": "tests/agent/rf-ia-confirmacoes.test.ts",
             "status": "passou",
-            "tempo": "0.026647376",
+            "tempo": "0.012298904",
             "criterios": [
               "C02"
             ],
             "suite": "unit",
-            "sha": "7b95bf3c",
+            "sha": "f83b833d8",
             "sha_publicado": ""
           },
           {
             "nome": "RF-IA-LIMITES-010 Permissões atuais a cada pedido > [RF-IA-LIMITES-010] C01 Usuário removido com conversa aberta",
             "classe": "tests/agent/rf-ia-limites.test.ts",
             "status": "passou",
-            "tempo": "0.032034085",
+            "tempo": "0.022300041",
             "criterios": [
               "C01"
             ],
             "suite": "unit",
-            "sha": "7b95bf3c",
+            "sha": "f83b833d8",
             "sha_publicado": ""
           },
           {
             "nome": "actions confirmed by touch, with the real services > [RF-IA-LIMITES-010] C02 Papel muda entre o resumo e a confirmação",
             "classe": "tests/conversations/confirmations.test.ts",
             "status": "passou",
-            "tempo": "0.092987611",
+            "tempo": "0.074745837",
             "criterios": [
               "C02"
             ],
             "suite": "unit",
-            "sha": "7b95bf3c",
+            "sha": "f83b833d8",
             "sha_publicado": ""
           },
           {
             "nome": "conversations with the real services > [RF-IA-LIMITES-010] C01 Usuário removido com conversa aberta",
             "classe": "tests/conversations/lookups.test.ts",
             "status": "passou",
-            "tempo": "0.096191699",
+            "tempo": "0.05982886",
             "criterios": [
               "C01"
             ],
             "suite": "unit",
-            "sha": "7b95bf3c",
+            "sha": "f83b833d8",
             "sha_publicado": ""
           }
         ]
@@ -17699,138 +17699,138 @@
             "nome": "RF-IA-LIMITES-011 Pedidos em lote > [RF-IA-LIMITES-011] C01 Muitas alterações em um pedido",
             "classe": "tests/agent/rf-ia-confirmacoes.test.ts",
             "status": "passou",
-            "tempo": "0.023604868",
+            "tempo": "0.012354859",
             "criterios": [
               "C01"
             ],
             "suite": "unit",
-            "sha": "7b95bf3c",
+            "sha": "f83b833d8",
             "sha_publicado": ""
           },
           {
             "nome": "RF-IA-LIMITES-011 Pedidos em lote > more than 5 changes are confirmed as a list, even the ones that need no confirmation alone",
             "classe": "tests/agent/rf-ia-confirmacoes.test.ts",
             "status": "passou",
-            "tempo": "0.054202691",
+            "tempo": "0.022798858",
             "criterios": [],
             "suite": "unit",
-            "sha": "7b95bf3c",
+            "sha": "f83b833d8",
             "sha_publicado": ""
           },
           {
             "nome": "RF-IA-LIMITES-011 Pedidos em lote > every change of the request counts for the list, whatever its level alone (RN-IA-LIMITES-013)",
             "classe": "tests/agent/rf-ia-confirmacoes.test.ts",
             "status": "passou",
-            "tempo": "0.023251728",
+            "tempo": "0.009578465",
             "criterios": [],
             "suite": "unit",
-            "sha": "7b95bf3c",
+            "sha": "f83b833d8",
             "sha_publicado": ""
           },
           {
             "nome": "RF-IA-LIMITES-011 Pedidos em lote > a list that had a problem can be proposed again without it",
             "classe": "tests/agent/rf-ia-confirmacoes.test.ts",
             "status": "passou",
-            "tempo": "0.020281715",
+            "tempo": "0.009503266",
             "criterios": [],
             "suite": "unit",
-            "sha": "7b95bf3c",
+            "sha": "f83b833d8",
             "sha_publicado": ""
           },
           {
             "nome": "RF-IA-LIMITES-011 Pedidos em lote > the line of a new family name says the name",
             "classe": "tests/agent/rf-ia-confirmacoes.test.ts",
             "status": "passou",
-            "tempo": "0.018495854",
+            "tempo": "0.009214071",
             "criterios": [],
             "suite": "unit",
-            "sha": "7b95bf3c",
+            "sha": "f83b833d8",
             "sha_publicado": ""
           },
           {
             "nome": "RF-IA-LIMITES-011 Pedidos em lote > a long name does not break the contract of what was not made",
             "classe": "tests/agent/rf-ia-confirmacoes.test.ts",
             "status": "passou",
-            "tempo": "0.023451866",
+            "tempo": "0.013195443",
             "criterios": [],
             "suite": "unit",
-            "sha": "7b95bf3c",
+            "sha": "f83b833d8",
             "sha_publicado": ""
           },
           {
             "nome": "RF-IA-LIMITES-011 Pedidos em lote > a list with one reinforced action is reinforced, and the same change twice is one",
             "classe": "tests/agent/rf-ia-confirmacoes.test.ts",
             "status": "passou",
-            "tempo": "0.026208609",
+            "tempo": "0.009336081",
             "criterios": [],
             "suite": "unit",
-            "sha": "7b95bf3c",
+            "sha": "f83b833d8",
             "sha_publicado": ""
           },
           {
             "nome": "RF-IA-LIMITES-011 Pedidos em lote > a new name in a list says whose name it is",
             "classe": "tests/agent/rf-ia-confirmacoes.test.ts",
             "status": "passou",
-            "tempo": "0.018535392",
+            "tempo": "0.009861249",
             "criterios": [],
             "suite": "unit",
-            "sha": "7b95bf3c",
+            "sha": "f83b833d8",
             "sha_publicado": ""
           },
           {
             "nome": "RF-IA-LIMITES-011 Pedidos em lote > [RF-IA-LIMITES-011] C03 Falha no meio do lote",
             "classe": "tests/agent/rf-ia-confirmacoes.test.ts",
             "status": "passou",
-            "tempo": "0.035336529",
+            "tempo": "0.013396137",
             "criterios": [
               "C03"
             ],
             "suite": "unit",
-            "sha": "7b95bf3c",
+            "sha": "f83b833d8",
             "sha_publicado": ""
           },
           {
             "nome": "RF-IA-LIMITES-011 Pedidos em lote > no card while one of the changes cannot be made: the model solves it first",
             "classe": "tests/agent/rf-ia-confirmacoes.test.ts",
             "status": "passou",
-            "tempo": "0.017178238",
+            "tempo": "0.011520587",
             "criterios": [],
             "suite": "unit",
-            "sha": "7b95bf3c",
+            "sha": "f83b833d8",
             "sha_publicado": ""
           },
           {
             "nome": "RF-IA-LIMITES-011 Pedidos em lote > more than 20 changes end the request",
             "classe": "tests/agent/rf-ia-confirmacoes.test.ts",
             "status": "passou",
-            "tempo": "0.020913552",
+            "tempo": "0.008929255",
             "criterios": [],
             "suite": "unit",
-            "sha": "7b95bf3c",
+            "sha": "f83b833d8",
             "sha_publicado": ""
           },
           {
             "nome": "actions confirmed by touch, with the real services > [RF-IA-LIMITES-011] C01 Muitas alterações em um pedido",
             "classe": "tests/conversations/confirmations.test.ts",
             "status": "passou",
-            "tempo": "0.088805565",
+            "tempo": "0.069041465",
             "criterios": [
               "C01"
             ],
             "suite": "unit",
-            "sha": "7b95bf3c",
+            "sha": "f83b833d8",
             "sha_publicado": ""
           },
           {
             "nome": "actions confirmed by touch, with the real services > [RF-IA-LIMITES-011] C03 Falha no meio do lote",
             "classe": "tests/conversations/confirmations.test.ts",
             "status": "passou",
-            "tempo": "0.069328461",
+            "tempo": "0.053718689",
             "criterios": [
               "C03"
             ],
             "suite": "unit",
-            "sha": "7b95bf3c",
+            "sha": "f83b833d8",
             "sha_publicado": ""
           }
         ]
@@ -18289,24 +18289,24 @@
             "nome": "RF-IA-LIMITES-012 Não revelar o que o usuário não pode ver > [RF-IA-LIMITES-012] C01 Outra família",
             "classe": "tests/agent/rf-ia-limites.test.ts",
             "status": "passou",
-            "tempo": "0.02878898",
+            "tempo": "0.014008452",
             "criterios": [
               "C01"
             ],
             "suite": "unit",
-            "sha": "7b95bf3c",
+            "sha": "f83b833d8",
             "sha_publicado": ""
           },
           {
             "nome": "conversations with the real services > [RF-IA-LIMITES-012] C01 Outra família",
             "classe": "tests/conversations/lookups.test.ts",
             "status": "passou",
-            "tempo": "0.068333475",
+            "tempo": "0.054350797",
             "criterios": [
               "C01"
             ],
             "suite": "unit",
-            "sha": "7b95bf3c",
+            "sha": "f83b833d8",
             "sha_publicado": ""
           }
         ]
@@ -18579,54 +18579,54 @@
             "nome": "RF-IA-LIMITES-013 Ações do assistente > [RF-IA-LIMITES-013] C02 Resultado de cada ação",
             "classe": "tests/agent/rf-ia-acoes.test.ts",
             "status": "passou",
-            "tempo": "0.011773948",
+            "tempo": "0.009148784",
             "criterios": [
               "C02"
             ],
             "suite": "unit",
-            "sha": "7b95bf3c",
+            "sha": "f83b833d8",
             "sha_publicado": ""
           },
           {
             "nome": "RF-IA-LIMITES-013 Ações do assistente > [RF-IA-LIMITES-013] C05 Sem valores de saúde",
             "classe": "tests/agent/rf-ia-acoes.test.ts",
             "status": "passou",
-            "tempo": "0.0222057",
+            "tempo": "0.016236547",
             "criterios": [
               "C05"
             ],
             "suite": "unit",
-            "sha": "7b95bf3c",
+            "sha": "f83b833d8",
             "sha_publicado": ""
           },
           {
             "nome": "RF-IA-LIMITES-013 Ações do assistente > the dependents a person is responsible for, whoever asked; and never what another adult did",
             "classe": "tests/agent/rf-ia-acoes.test.ts",
             "status": "passou",
-            "tempo": "0.012427269",
+            "tempo": "0.007027013",
             "criterios": [],
             "suite": "unit",
-            "sha": "7b95bf3c",
+            "sha": "f83b833d8",
             "sha_publicado": ""
           },
           {
             "nome": "RF-IA-LIMITES-013 Ações do assistente > a dependent, or who left the family, only sees their own",
             "classe": "tests/agent/rf-ia-acoes.test.ts",
             "status": "passou",
-            "tempo": "0.027655639",
+            "tempo": "0.013346787",
             "criterios": [],
             "suite": "unit",
-            "sha": "7b95bf3c",
+            "sha": "f83b833d8",
             "sha_publicado": ""
           },
           {
             "nome": "RF-IA-LIMITES-013 Ações do assistente > covers 90 days, in pages without gaps or repetition",
             "classe": "tests/agent/rf-ia-acoes.test.ts",
             "status": "passou",
-            "tempo": "0.020138179",
+            "tempo": "0.008892113",
             "criterios": [],
             "suite": "unit",
-            "sha": "7b95bf3c",
+            "sha": "f83b833d8",
             "sha_publicado": ""
           }
         ]
@@ -19880,32 +19880,32 @@
             "nome": "RF-IA-LIMITES-014 Limites em temas de saúde > [RF-IA-LIMITES-014] C02 Aviso de emergência",
             "classe": "tests/agent/rf-ia-limites.test.ts",
             "status": "passou",
-            "tempo": "0.031856756",
+            "tempo": "0.023409945",
             "criterios": [
               "C02"
             ],
             "suite": "unit",
-            "sha": "7b95bf3c",
+            "sha": "f83b833d8",
             "sha_publicado": ""
           },
           {
             "nome": "RF-IA-LIMITES-014 Limites em temas de saúde > the notice comes even when the answer cannot be stored",
             "classe": "tests/agent/rf-ia-limites.test.ts",
             "status": "passou",
-            "tempo": "0.028629934",
+            "tempo": "0.01752955",
             "criterios": [],
             "suite": "unit",
-            "sha": "7b95bf3c",
+            "sha": "f83b833d8",
             "sha_publicado": ""
           },
           {
             "nome": "RF-IA-LIMITES-014 Limites em temas de saúde > the notice does not depend on the model, and comes again with the same request",
             "classe": "tests/agent/rf-ia-limites.test.ts",
             "status": "passou",
-            "tempo": "0.040333756",
+            "tempo": "0.020453659",
             "criterios": [],
             "suite": "unit",
-            "sha": "7b95bf3c",
+            "sha": "f83b833d8",
             "sha_publicado": ""
           }
         ]
@@ -20468,156 +20468,156 @@
             "nome": "RF-IA-LIMITES-015 Limite de tentativas por pedido > [RF-IA-LIMITES-015] C01 Erro temporário",
             "classe": "tests/agent/rf-ia-limites.test.ts",
             "status": "passou",
-            "tempo": "0.455353072",
+            "tempo": "0.438273543",
             "criterios": [
               "C01"
             ],
             "suite": "unit",
-            "sha": "7b95bf3c",
+            "sha": "f83b833d8",
             "sha_publicado": ""
           },
           {
             "nome": "RF-IA-LIMITES-015 Limite de tentativas por pedido > [RF-IA-LIMITES-015] C02 Erro que não muda repetindo",
             "classe": "tests/agent/rf-ia-limites.test.ts",
             "status": "passou",
-            "tempo": "0.018326045",
+            "tempo": "0.032956364",
             "criterios": [
               "C02"
             ],
             "suite": "unit",
-            "sha": "7b95bf3c",
+            "sha": "f83b833d8",
             "sha_publicado": ""
           },
           {
             "nome": "RF-IA-LIMITES-015 Limite de tentativas por pedido > [RF-IA-LIMITES-015] C04 Limite de passos atingido",
             "classe": "tests/agent/rf-ia-limites.test.ts",
             "status": "passou",
-            "tempo": "0.019990685",
+            "tempo": "0.021064591",
             "criterios": [
               "C04"
             ],
             "suite": "unit",
-            "sha": "7b95bf3c",
+            "sha": "f83b833d8",
             "sha_publicado": ""
           },
           {
             "nome": "RF-IA-LIMITES-015 Limite de tentativas por pedido > [RF-IA-LIMITES-015] C06 Tentar de novo é um pedido novo",
             "classe": "tests/agent/rf-ia-limites.test.ts",
             "status": "passou",
-            "tempo": "0.023715344",
+            "tempo": "0.020053559",
             "criterios": [
               "C06"
             ],
             "suite": "unit",
-            "sha": "7b95bf3c",
+            "sha": "f83b833d8",
             "sha_publicado": ""
           },
           {
             "nome": "RF-IA-LIMITES-015 Limite de tentativas por pedido > stops at six calls of the model",
             "classe": "tests/agent/rf-ia-limites.test.ts",
             "status": "passou",
-            "tempo": "0.0191952",
+            "tempo": "0.01441978",
             "criterios": [],
             "suite": "unit",
-            "sha": "7b95bf3c",
+            "sha": "f83b833d8",
             "sha_publicado": ""
           },
           {
             "nome": "RF-IA-LIMITES-015 Limite de tentativas por pedido > stops at the same call a third time",
             "classe": "tests/agent/rf-ia-limites.test.ts",
             "status": "passou",
-            "tempo": "0.016418093",
+            "tempo": "0.014144294",
             "criterios": [],
             "suite": "unit",
-            "sha": "7b95bf3c",
+            "sha": "f83b833d8",
             "sha_publicado": ""
           },
           {
             "nome": "RF-IA-LIMITES-015 Limite de tentativas por pedido > stops at a second round with invalid arguments",
             "classe": "tests/agent/rf-ia-limites.test.ts",
             "status": "passou",
-            "tempo": "0.016670042",
+            "tempo": "0.017300413",
             "criterios": [],
             "suite": "unit",
-            "sha": "7b95bf3c",
+            "sha": "f83b833d8",
             "sha_publicado": ""
           },
           {
             "nome": "RF-IA-LIMITES-015 Limite de tentativas por pedido > stops at too many input tokens",
             "classe": "tests/agent/rf-ia-limites.test.ts",
             "status": "passou",
-            "tempo": "0.021406608",
+            "tempo": "0.021870866",
             "criterios": [],
             "suite": "unit",
-            "sha": "7b95bf3c",
+            "sha": "f83b833d8",
             "sha_publicado": ""
           },
           {
             "nome": "RF-IA-LIMITES-015 Limite de tentativas por pedido > stops at an answer over the size",
             "classe": "tests/agent/rf-ia-limites.test.ts",
             "status": "passou",
-            "tempo": "0.022797174",
+            "tempo": "0.019363058",
             "criterios": [],
             "suite": "unit",
-            "sha": "7b95bf3c",
+            "sha": "f83b833d8",
             "sha_publicado": ""
           },
           {
             "nome": "RF-IA-LIMITES-015 Limite de tentativas por pedido > the same question in one request reaches the service once, with the answer given twice",
             "classe": "tests/agent/rf-ia-limites.test.ts",
             "status": "passou",
-            "tempo": "0.021786162",
+            "tempo": "0.017304893",
             "criterios": [],
             "suite": "unit",
-            "sha": "7b95bf3c",
+            "sha": "f83b833d8",
             "sha_publicado": ""
           },
           {
             "nome": "conversations with the real services > [RF-IA-LIMITES-015] C01 Erro temporário",
             "classe": "tests/conversations/lookups.test.ts",
             "status": "passou",
-            "tempo": "0.28176483",
+            "tempo": "0.259202471",
             "criterios": [
               "C01"
             ],
             "suite": "unit",
-            "sha": "7b95bf3c",
+            "sha": "f83b833d8",
             "sha_publicado": ""
           },
           {
             "nome": "conversations with the real services > [RF-IA-LIMITES-015] C02 Erro que não muda repetindo",
             "classe": "tests/conversations/lookups.test.ts",
             "status": "passou",
-            "tempo": "0.090255306",
+            "tempo": "0.073663862",
             "criterios": [
               "C02"
             ],
             "suite": "unit",
-            "sha": "7b95bf3c",
+            "sha": "f83b833d8",
             "sha_publicado": ""
           },
           {
             "nome": "conversations with the real services > [RF-IA-LIMITES-015] C04 Limite de passos atingido",
             "classe": "tests/conversations/lookups.test.ts",
             "status": "passou",
-            "tempo": "0.061092795",
+            "tempo": "0.049101594",
             "criterios": [
               "C04"
             ],
             "suite": "unit",
-            "sha": "7b95bf3c",
+            "sha": "f83b833d8",
             "sha_publicado": ""
           },
           {
             "nome": "conversations with the real services > [RF-IA-LIMITES-015] C06 Tentar de novo é um pedido novo",
             "classe": "tests/conversations/lookups.test.ts",
             "status": "passou",
-            "tempo": "0.281797351",
+            "tempo": "0.260094836",
             "criterios": [
               "C06"
             ],
             "suite": "unit",
-            "sha": "7b95bf3c",
+            "sha": "f83b833d8",
             "sha_publicado": ""
           }
         ]
@@ -21783,62 +21783,62 @@
             "nome": "RF-IA-CONVERSA-001 Acesso ao assistente > [RF-IA-CONVERSA-001] C02 Sem sessão ou sem família",
             "classe": "tests/tools/rf-ia-conversa-001.test.ts",
             "status": "passou",
-            "tempo": "0.086300939",
+            "tempo": "0.057273552",
             "criterios": [
               "C02"
             ],
             "suite": "unit",
-            "sha": "7b95bf3c",
+            "sha": "f83b833d8",
             "sha_publicado": ""
           },
           {
             "nome": "RF-IA-CONVERSA-001 Acesso ao assistente > says on whose behalf the assistant acts, as the contract defines",
             "classe": "tests/tools/rf-ia-conversa-001.test.ts",
             "status": "passou",
-            "tempo": "0.019257065",
+            "tempo": "0.013650335",
             "criterios": [],
             "suite": "unit",
-            "sha": "7b95bf3c",
+            "sha": "f83b833d8",
             "sha_publicado": ""
           },
           {
             "nome": "RF-IA-CONVERSA-001 Acesso ao assistente > is unavailable while there is no conversation loop",
             "classe": "tests/tools/rf-ia-conversa-001.test.ts",
             "status": "passou",
-            "tempo": "0.016875815",
+            "tempo": "0.0107195",
             "criterios": [],
             "suite": "unit",
-            "sha": "7b95bf3c",
+            "sha": "f83b833d8",
             "sha_publicado": ""
           },
           {
             "nome": "RF-IA-CONVERSA-001 Acesso ao assistente > { state: 'limit_reached', …(1) }: no suggestions, and the date when there is one",
             "classe": "tests/tools/rf-ia-conversa-001.test.ts",
             "status": "passou",
-            "tempo": "0.016742477",
+            "tempo": "0.010232306",
             "criterios": [],
             "suite": "unit",
-            "sha": "7b95bf3c",
+            "sha": "f83b833d8",
             "sha_publicado": ""
           },
           {
             "nome": "RF-IA-CONVERSA-001 Acesso ao assistente > { state: 'paused', until: '2026-12-20' }: no suggestions, and the date when there is one",
             "classe": "tests/tools/rf-ia-conversa-001.test.ts",
             "status": "passou",
-            "tempo": "0.029104222",
+            "tempo": "0.01124413",
             "criterios": [],
             "suite": "unit",
-            "sha": "7b95bf3c",
+            "sha": "f83b833d8",
             "sha_publicado": ""
           },
           {
             "nome": "RF-IA-CONVERSA-001 Acesso ao assistente > { state: 'paused' }: no suggestions, and the date when there is one",
             "classe": "tests/tools/rf-ia-conversa-001.test.ts",
             "status": "passou",
-            "tempo": "0.013844035",
+            "tempo": "0.007928941",
             "criterios": [],
             "suite": "unit",
-            "sha": "7b95bf3c",
+            "sha": "f83b833d8",
             "sha_publicado": ""
           }
         ]
@@ -22265,32 +22265,32 @@
             "nome": "RF-IA-CONVERSA-002 Pedido em linguagem natural > [RF-IA-CONVERSA-002] C04 Idioma do app",
             "classe": "tests/agent/rf-ia-conversa.test.ts",
             "status": "passou",
-            "tempo": "0.170456263",
+            "tempo": "0.183746925",
             "criterios": [
               "C04"
             ],
             "suite": "unit",
-            "sha": "7b95bf3c",
+            "sha": "f83b833d8",
             "sha_publicado": ""
           },
           {
             "nome": "RF-IA-CONVERSA-002 Pedido em linguagem natural > a suggestion asks for what its button says, in the language of the app",
             "classe": "tests/agent/rf-ia-conversa.test.ts",
             "status": "passou",
-            "tempo": "0.02774068",
+            "tempo": "0.014661464",
             "criterios": [],
             "suite": "unit",
-            "sha": "7b95bf3c",
+            "sha": "f83b833d8",
             "sha_publicado": ""
           },
           {
             "nome": "RF-IA-CONVERSA-002 Pedido em linguagem natural > refuses a request with nothing to answer",
             "classe": "tests/agent/rf-ia-conversa.test.ts",
             "status": "passou",
-            "tempo": "0.018090512",
+            "tempo": "0.018903005",
             "criterios": [],
             "suite": "unit",
-            "sha": "7b95bf3c",
+            "sha": "f83b833d8",
             "sha_publicado": ""
           }
         ]
@@ -22544,22 +22544,22 @@
             "nome": "RF-IA-CONVERSA-003 O assistente sabe quem é o usuário > [RF-IA-CONVERSA-003] C01 Pronome em primeira pessoa",
             "classe": "tests/agent/rf-ia-conversa.test.ts",
             "status": "passou",
-            "tempo": "0.021859861",
+            "tempo": "0.021321142",
             "criterios": [
               "C01"
             ],
             "suite": "unit",
-            "sha": "7b95bf3c",
+            "sha": "f83b833d8",
             "sha_publicado": ""
           },
           {
             "nome": "RF-IA-CONVERSA-003 O assistente sabe quem é o usuário > refuses a time zone that is not one",
             "classe": "tests/agent/rf-ia-conversa.test.ts",
             "status": "passou",
-            "tempo": "0.013474992",
+            "tempo": "0.011856455",
             "criterios": [],
             "suite": "unit",
-            "sha": "7b95bf3c",
+            "sha": "f83b833d8",
             "sha_publicado": ""
           }
         ]
@@ -23085,64 +23085,64 @@
             "nome": "RF-IA-CONVERSA-005 Resultado da ação com cartão e atalho > [RF-IA-CONVERSA-005] C02 Desfazer um registro simples",
             "classe": "tests/agent/rf-ia-registros.test.ts",
             "status": "passou",
-            "tempo": "0.184778532",
+            "tempo": "0.174953824",
             "criterios": [
               "C02"
             ],
             "suite": "unit",
-            "sha": "7b95bf3c",
+            "sha": "f83b833d8",
             "sha_publicado": ""
           },
           {
             "nome": "RF-IA-CONVERSA-005 Resultado da ação com cartão e atalho > when the person may not do it any more, the entry stays and the person can see it",
             "classe": "tests/agent/rf-ia-registros.test.ts",
             "status": "passou",
-            "tempo": "0.035870095",
+            "tempo": "0.022152241",
             "criterios": [],
             "suite": "unit",
-            "sha": "7b95bf3c",
+            "sha": "f83b833d8",
             "sha_publicado": ""
           },
           {
             "nome": "RF-IA-CONVERSA-005 Resultado da ação com cartão e atalho > when the service refuses, the entry stays and the person can see it",
             "classe": "tests/agent/rf-ia-registros.test.ts",
             "status": "passou",
-            "tempo": "0.029820275",
+            "tempo": "0.019194433",
             "criterios": [],
             "suite": "unit",
-            "sha": "7b95bf3c",
+            "sha": "f83b833d8",
             "sha_publicado": ""
           },
           {
             "nome": "RF-IA-CONVERSA-005 Resultado da ação com cartão e atalho > when the service is out of the air, the entry stays and the person can see it",
             "classe": "tests/agent/rf-ia-registros.test.ts",
             "status": "passou",
-            "tempo": "0.228871419",
+            "tempo": "0.217686483",
             "criterios": [],
             "suite": "unit",
-            "sha": "7b95bf3c",
+            "sha": "f83b833d8",
             "sha_publicado": ""
           },
           {
             "nome": "RF-IA-CONVERSA-005 Resultado da ação com cartão e atalho > whoever left the family undoes nothing",
             "classe": "tests/agent/rf-ia-registros.test.ts",
             "status": "passou",
-            "tempo": "0.027211117",
+            "tempo": "0.027095079",
             "criterios": [],
             "suite": "unit",
-            "sha": "7b95bf3c",
+            "sha": "f83b833d8",
             "sha_publicado": ""
           },
           {
             "nome": "entries of progress, with the real services > [RF-IA-CONVERSA-005] C02 Desfazer um registro simples",
             "classe": "tests/conversations/entries.test.ts",
             "status": "passou",
-            "tempo": "0.519847024",
+            "tempo": "0.391506931",
             "criterios": [
               "C02"
             ],
             "suite": "unit",
-            "sha": "7b95bf3c",
+            "sha": "f83b833d8",
             "sha_publicado": ""
           }
         ]
@@ -23552,44 +23552,44 @@
             "nome": "RF-IA-CONVERSA-006 Sugestões iniciais conforme permissões > [RF-IA-CONVERSA-006] C01 Sugestões para administrador",
             "classe": "tests/tools/rf-ia-conversa-006.test.ts",
             "status": "passou",
-            "tempo": "0.122301375",
+            "tempo": "0.068903193",
             "criterios": [
               "C01"
             ],
             "suite": "unit",
-            "sha": "7b95bf3c",
+            "sha": "f83b833d8",
             "sha_publicado": ""
           },
           {
             "nome": "RF-IA-CONVERSA-006 Sugestões iniciais conforme permissões > [RF-IA-CONVERSA-006] C02 Sugestões para membro",
             "classe": "tests/tools/rf-ia-conversa-006.test.ts",
             "status": "passou",
-            "tempo": "0.039853406",
+            "tempo": "0.019217236",
             "criterios": [
               "C02"
             ],
             "suite": "unit",
-            "sha": "7b95bf3c",
+            "sha": "f83b833d8",
             "sha_publicado": ""
           },
           {
             "nome": "RF-IA-CONVERSA-006 Sugestões iniciais conforme permissões > a dependent only gets actions on their own data",
             "classe": "tests/tools/rf-ia-conversa-006.test.ts",
             "status": "passou",
-            "tempo": "0.021082987",
+            "tempo": "0.016772617",
             "criterios": [],
             "suite": "unit",
-            "sha": "7b95bf3c",
+            "sha": "f83b833d8",
             "sha_publicado": ""
           },
           {
             "nome": "RF-IA-CONVERSA-006 Sugestões iniciais conforme permissões > every suggestion has a text in the catalog, and there are at most 4",
             "classe": "tests/tools/rf-ia-conversa-006.test.ts",
             "status": "passou",
-            "tempo": "0.042899659",
+            "tempo": "0.034706443",
             "criterios": [],
             "suite": "unit",
-            "sha": "7b95bf3c",
+            "sha": "f83b833d8",
             "sha_publicado": ""
           }
         ]
@@ -24454,24 +24454,24 @@
             "nome": "RF-IA-CONVERSA-008 Falha ao executar > [RF-IA-CONVERSA-008] C01 Erro do serviço",
             "classe": "tests/agent/rf-ia-conversa.test.ts",
             "status": "passou",
-            "tempo": "0.242722236",
+            "tempo": "0.23632537",
             "criterios": [
               "C01"
             ],
             "suite": "unit",
-            "sha": "7b95bf3c",
+            "sha": "f83b833d8",
             "sha_publicado": ""
           },
           {
             "nome": "conversations with the real services > [RF-IA-CONVERSA-008] C01 Erro do serviço",
             "classe": "tests/conversations/lookups.test.ts",
             "status": "passou",
-            "tempo": "0.292691036",
+            "tempo": "0.293181286",
             "criterios": [
               "C01"
             ],
             "suite": "unit",
-            "sha": "7b95bf3c",
+            "sha": "f83b833d8",
             "sha_publicado": ""
           }
         ]
@@ -24907,92 +24907,92 @@
             "nome": "RF-IA-CONVERSA-009 Histórico de conversas > [RF-IA-CONVERSA-009] C01 Lista de conversas",
             "classe": "tests/tools/rf-ia-conversa-009.test.ts",
             "status": "passou",
-            "tempo": "0.065629734",
+            "tempo": "0.049154591",
             "criterios": [
               "C01"
             ],
             "suite": "unit",
-            "sha": "7b95bf3c",
+            "sha": "f83b833d8",
             "sha_publicado": ""
           },
           {
             "nome": "RF-IA-CONVERSA-009 Histórico de conversas > pages with the cursor and refuses a limit outside the contract",
             "classe": "tests/tools/rf-ia-conversa-009.test.ts",
             "status": "passou",
-            "tempo": "0.030397441",
+            "tempo": "0.015296541",
             "criterios": [],
             "suite": "unit",
-            "sha": "7b95bf3c",
+            "sha": "f83b833d8",
             "sha_publicado": ""
           },
           {
             "nome": "RF-IA-CONVERSA-009 Histórico de conversas > [RF-IA-CONVERSA-009] C02 Histórico privado",
             "classe": "tests/tools/rf-ia-conversa-009.test.ts",
             "status": "passou",
-            "tempo": "0.026614274",
+            "tempo": "0.016923638",
             "criterios": [
               "C02"
             ],
             "suite": "unit",
-            "sha": "7b95bf3c",
+            "sha": "f83b833d8",
             "sha_publicado": ""
           },
           {
             "nome": "RF-IA-CONVERSA-009 Histórico de conversas > [RF-IA-CONVERSA-009] C03 Retomar uma conversa",
             "classe": "tests/tools/rf-ia-conversa-009.test.ts",
             "status": "passou",
-            "tempo": "0.026349419",
+            "tempo": "0.024943286",
             "criterios": [
               "C03"
             ],
             "suite": "unit",
-            "sha": "7b95bf3c",
+            "sha": "f83b833d8",
             "sha_publicado": ""
           },
           {
             "nome": "RF-IA-CONVERSA-009 Histórico de conversas > [RF-IA-CONVERSA-009] C05 Apagar uma conversa",
             "classe": "tests/tools/rf-ia-conversa-009.test.ts",
             "status": "passou",
-            "tempo": "0.02932024",
+            "tempo": "0.013040781",
             "criterios": [
               "C05"
             ],
             "suite": "unit",
-            "sha": "7b95bf3c",
+            "sha": "f83b833d8",
             "sha_publicado": ""
           },
           {
             "nome": "RF-IA-CONVERSA-009 Histórico de conversas > [RF-IA-CONVERSA-009] C06 Apagar todas as conversas",
             "classe": "tests/tools/rf-ia-conversa-009.test.ts",
             "status": "passou",
-            "tempo": "0.015699553",
+            "tempo": "0.008923273",
             "criterios": [
               "C06"
             ],
             "suite": "unit",
-            "sha": "7b95bf3c",
+            "sha": "f83b833d8",
             "sha_publicado": ""
           },
           {
             "nome": "RF-IA-CONVERSA-009 Histórico de conversas > [RF-IA-CONVERSA-009] C07 Retenção",
             "classe": "tests/tools/rf-ia-conversa-009.test.ts",
             "status": "passou",
-            "tempo": "0.016238049",
+            "tempo": "0.012628274",
             "criterios": [
               "C07"
             ],
             "suite": "unit",
-            "sha": "7b95bf3c",
+            "sha": "f83b833d8",
             "sha_publicado": ""
           },
           {
             "nome": "RF-IA-CONVERSA-009 Histórico de conversas > commands need an Idempotency-Key and a body of the contract",
             "classe": "tests/tools/rf-ia-conversa-009.test.ts",
             "status": "passou",
-            "tempo": "0.021882149",
+            "tempo": "0.010241975",
             "criterios": [],
             "suite": "unit",
-            "sha": "7b95bf3c",
+            "sha": "f83b833d8",
             "sha_publicado": ""
           }
         ]
@@ -26265,7 +26265,7 @@
         {
           "componente": "api-agente",
           "caminho": "11-especificacoes/04-assistente-ia/conversacao/RF-IA-CONVERSA-010/api-agente.md",
-          "status": "a fazer",
+          "status": "em implementação",
           "prontidao": "pronta"
         },
         {
@@ -26287,49 +26287,197 @@
           "prontidao": "pronta"
         }
       ],
-      "registro": null,
-      "status_teste": "não iniciado",
-      "execucoes": [],
+      "registro": "06-qualidade/validacoes/04-assistente-ia/conversacao/RF-IA-CONVERSA-010.md",
+      "status_teste": "em andamento",
+      "execucoes": [
+        {
+          "id": "E1",
+          "data": "2026-12-24",
+          "sha": "413b4274c",
+          "onde": "Local Linux (nuvem): Vitest (api-agente, 326 testes)",
+          "resultado": "passou",
+          "evidencia": "PR do serviço, branch `claude/assistente-familia`"
+        }
+      ],
       "a_revalidar": null,
       "base_adiada": {},
       "adiamentos": [],
       "criterios_adiados": {},
       "erros_registro": [],
       "avisos_registro": [],
-      "testes": {},
+      "testes": {
+        "api-agente": [
+          {
+            "nome": "invites by the conversation, with the real services > [RF-IA-CONVERSA-010] C01 Compartilhar convite pelo assistente",
+            "classe": "tests/conversations/family.test.ts",
+            "status": "passou",
+            "tempo": "0.323836688",
+            "criterios": [
+              "C01"
+            ],
+            "suite": "unit",
+            "sha": "f83b833d8",
+            "sha_publicado": ""
+          },
+          {
+            "nome": "actions of the device > [RF-IA-CONVERSA-010] C02 Ler código de barras",
+            "classe": "tests/conversations/family.test.ts",
+            "status": "passou",
+            "tempo": "0.104406953",
+            "criterios": [
+              "C02"
+            ],
+            "suite": "unit",
+            "sha": "f83b833d8",
+            "sha_publicado": ""
+          },
+          {
+            "nome": "actions of the device > [RF-IA-CONVERSA-010] C03 No web-app sem câmera",
+            "classe": "tests/conversations/family.test.ts",
+            "status": "passou",
+            "tempo": "0.136725103",
+            "criterios": [
+              "C03"
+            ],
+            "suite": "unit",
+            "sha": "f83b833d8",
+            "sha_publicado": ""
+          }
+        ]
+      },
       "capturas": [],
       "design": [],
       "cenarios": [
         {
           "id": "C01",
           "titulo": "Compartilhar convite pelo assistente",
-          "linhas": [],
-          "sem_linha": [],
-          "status": "falha",
+          "linhas": [
+            {
+              "criterio": "C01 Compartilhar convite pelo assistente",
+              "componente": "agente",
+              "nivel": "—",
+              "teste": "N/A — observado em uso por telemetria (ADR-0053)",
+              "onde": "—",
+              "execucao": "—",
+              "resultado": "—"
+            },
+            {
+              "criterio": "C01 Compartilhar convite pelo assistente",
+              "componente": "and, ios, web",
+              "nivel": "—",
+              "teste": "N/A — observado em uso por telemetria (ADR-0053)",
+              "onde": "—",
+              "execucao": "—",
+              "resultado": "—"
+            }
+          ],
+          "sem_linha": [
+            "app-android",
+            "app-ios",
+            "web-app"
+          ],
+          "status": "aviso",
           "capturas": []
         },
         {
           "id": "C02",
           "titulo": "Ler código de barras",
-          "linhas": [],
-          "sem_linha": [],
-          "status": "falha",
+          "linhas": [
+            {
+              "criterio": "C02 Ler código de barras",
+              "componente": "agente",
+              "nivel": "—",
+              "teste": "N/A — observado em uso por telemetria (ADR-0053)",
+              "onde": "—",
+              "execucao": "—",
+              "resultado": "—"
+            },
+            {
+              "criterio": "C02 Ler código de barras",
+              "componente": "and, ios, web",
+              "nivel": "—",
+              "teste": "N/A — observado em uso por telemetria (ADR-0053)",
+              "onde": "—",
+              "execucao": "—",
+              "resultado": "—"
+            }
+          ],
+          "sem_linha": [
+            "app-android",
+            "app-ios",
+            "web-app"
+          ],
+          "status": "aviso",
           "capturas": []
         },
         {
           "id": "C03",
           "titulo": "No web-app sem câmera",
-          "linhas": [],
-          "sem_linha": [],
-          "status": "falha",
+          "linhas": [
+            {
+              "criterio": "C03 No web-app sem câmera",
+              "componente": "agente",
+              "nivel": "unitário",
+              "teste": "`codigo/servicos/api-agente/tests/conversations/family.test.ts`",
+              "onde": "Local (Vitest)",
+              "execucao": "E1",
+              "resultado": "passou"
+            },
+            {
+              "criterio": "C03 No web-app sem câmera",
+              "componente": "and, ios",
+              "nivel": "",
+              "teste": "",
+              "onde": "",
+              "execucao": "",
+              "resultado": ""
+            },
+            {
+              "criterio": "C03 No web-app sem câmera",
+              "componente": "web",
+              "nivel": "",
+              "teste": "",
+              "onde": "",
+              "execucao": "",
+              "resultado": ""
+            }
+          ],
+          "sem_linha": [
+            "app-android",
+            "app-ios"
+          ],
+          "status": "aviso",
           "capturas": []
         },
         {
           "id": "C04",
           "titulo": "Nada sai do dispositivo sem toque",
-          "linhas": [],
-          "sem_linha": [],
-          "status": "falha",
+          "linhas": [
+            {
+              "criterio": "C04 Nada sai do dispositivo sem toque",
+              "componente": "agente",
+              "nivel": "—",
+              "teste": "N/A — observado em uso por telemetria (ADR-0053)",
+              "onde": "—",
+              "execucao": "—",
+              "resultado": "—"
+            },
+            {
+              "criterio": "C04 Nada sai do dispositivo sem toque",
+              "componente": "and, ios, web",
+              "nivel": "—",
+              "teste": "N/A — observado em uso por telemetria (ADR-0053)",
+              "onde": "—",
+              "execucao": "—",
+              "resultado": "—"
+            }
+          ],
+          "sem_linha": [
+            "app-android",
+            "app-ios",
+            "web-app"
+          ],
+          "status": "aviso",
           "capturas": []
         }
       ],
@@ -26344,37 +26492,37 @@
           "chave": "specs",
           "rotulo": "Specs implementadas em todos os componentes",
           "status": "falha",
-          "detalhe": "Assistente: a fazer; Android: a fazer; iOS: a fazer; Web: a fazer"
+          "detalhe": "Assistente: em implementação; Android: a fazer; iOS: a fazer; Web: a fazer"
         },
         {
           "chave": "registro",
           "rotulo": "Registro de validação consistente (`validacao.py verificar`)",
-          "status": "falha",
-          "detalhe": "sem registro"
+          "status": "ok",
+          "detalhe": "sem erros"
         },
         {
           "chave": "criterios",
           "rotulo": "Critérios de aceite com teste passando (todas as plataformas)",
-          "status": "na",
-          "detalhe": "0/0 linhas critério × componente"
+          "status": "aviso",
+          "detalhe": "7/20 linhas critério × componente; sem linha no registro: C01 × Android, C01 × iOS, C01 × Web, C02 × Android, C02 × iOS, C02 × Web… (`auditoria_dev.py ligar`)"
         },
         {
           "chave": "status_teste",
           "rotulo": "Status de teste `automatizado` ou acima",
-          "status": "falha",
-          "detalhe": "não iniciado"
+          "status": "aviso",
+          "detalhe": "em andamento"
         },
         {
           "chave": "base",
           "rotulo": "Base validada fechada e sem mudança depois (sem ⚠ revalidar)",
-          "status": "na",
+          "status": "aviso",
           "detalhe": "base ainda não fechada (`revalidar --execucao`)"
         },
         {
           "chave": "execucao",
           "rotulo": "Testes que citam o RF executados e passando, em cada componente",
-          "status": "falha",
-          "detalhe": "0 teste(s) passaram; sem resultado de: Assistente, Android, iOS, Web"
+          "status": "aviso",
+          "detalhe": "3 teste(s) passaram; sem resultado de: Android, iOS, Web"
         },
         {
           "chave": "visual",
@@ -26391,21 +26539,69 @@
         {
           "chave": "casos",
           "rotulo": "Cada caso de teste com teste na camada declarada (unitário, mockado, screenshot, E2E)",
-          "status": "falha",
-          "detalhe": "0/7 caso × componente com teste na camada; faltam: C03 Unitário × agente, C03 Mockado × and, C03 Mockado × ios, C03 Mockado × web, C03 E2E × and, C03 E2E × ios, C03 E2E × web"
+          "status": "aviso",
+          "detalhe": "1/7 caso × componente com teste na camada; faltam: C03 Mockado × and, C03 Mockado × ios, C03 Mockado × web, C03 E2E × and, C03 E2E × ios, C03 E2E × web"
         }
       ],
-      "sem_linha": [],
+      "sem_linha": [
+        {
+          "cenario": "C01",
+          "titulo": "Compartilhar convite pelo assistente",
+          "componente": "app-android"
+        },
+        {
+          "cenario": "C01",
+          "titulo": "Compartilhar convite pelo assistente",
+          "componente": "app-ios"
+        },
+        {
+          "cenario": "C01",
+          "titulo": "Compartilhar convite pelo assistente",
+          "componente": "web-app"
+        },
+        {
+          "cenario": "C02",
+          "titulo": "Ler código de barras",
+          "componente": "app-android"
+        },
+        {
+          "cenario": "C02",
+          "titulo": "Ler código de barras",
+          "componente": "app-ios"
+        },
+        {
+          "cenario": "C02",
+          "titulo": "Ler código de barras",
+          "componente": "web-app"
+        },
+        {
+          "cenario": "C03",
+          "titulo": "No web-app sem câmera",
+          "componente": "app-android"
+        },
+        {
+          "cenario": "C03",
+          "titulo": "No web-app sem câmera",
+          "componente": "app-ios"
+        },
+        {
+          "cenario": "C04",
+          "titulo": "Nada sai do dispositivo sem toque",
+          "componente": "app-android"
+        },
+        {
+          "cenario": "C04",
+          "titulo": "Nada sai do dispositivo sem toque",
+          "componente": "app-ios"
+        },
+        {
+          "cenario": "C04",
+          "titulo": "Nada sai do dispositivo sem toque",
+          "componente": "web-app"
+        }
+      ],
       "adiamento": null,
       "casos_faltas": [
-        {
-          "caso": "C03",
-          "camada": "unitário",
-          "abrev": "agente",
-          "componente": "api-agente",
-          "titulo": "No web-app sem câmera",
-          "motivo": ""
-        },
         {
           "caso": "C03",
           "camada": "mockado",
@@ -26473,7 +26669,7 @@
             "unitário": [
               [
                 "agente",
-                false
+                true
               ]
             ],
             "mockado": [
@@ -26512,7 +26708,7 @@
           "camadas": {}
         }
       ],
-      "veredito": "não iniciado"
+      "veredito": "parcial"
     },
     {
       "id": "RF-IA-CONVERSA-011",
@@ -26590,42 +26786,42 @@
             "nome": "RF-IA-CONVERSA-011 Resposta em tempo real, com opção de parar > [RF-IA-CONVERSA-011] C02 Consultando e salvando",
             "classe": "tests/agent/rf-ia-conversa.test.ts",
             "status": "passou",
-            "tempo": "0.030668436",
+            "tempo": "0.026785452",
             "criterios": [
               "C02"
             ],
             "suite": "unit",
-            "sha": "7b95bf3c",
+            "sha": "f83b833d8",
             "sha_publicado": ""
           },
           {
             "nome": "RF-IA-CONVERSA-011 Resposta em tempo real, com opção de parar > \"Parar\" keeps the text that arrived and starts nothing else",
             "classe": "tests/agent/rf-ia-conversa.test.ts",
             "status": "passou",
-            "tempo": "0.048028203",
+            "tempo": "0.023134093",
             "criterios": [],
             "suite": "unit",
-            "sha": "7b95bf3c",
+            "sha": "f83b833d8",
             "sha_publicado": ""
           },
           {
             "nome": "RF-IA-CONVERSA-011 Resposta em tempo real, com opção de parar > \"Parar\" works even when looking for it failed once",
             "classe": "tests/agent/rf-ia-conversa.test.ts",
             "status": "passou",
-            "tempo": "0.034062509",
+            "tempo": "0.027135434",
             "criterios": [],
             "suite": "unit",
-            "sha": "7b95bf3c",
+            "sha": "f83b833d8",
             "sha_publicado": ""
           },
           {
             "nome": "RF-IA-CONVERSA-011 Resposta em tempo real, com opção de parar > a conversation deleted while it is answered does not come back",
             "classe": "tests/agent/rf-ia-conversa.test.ts",
             "status": "passou",
-            "tempo": "0.031886109",
+            "tempo": "0.021775443",
             "criterios": [],
             "suite": "unit",
-            "sha": "7b95bf3c",
+            "sha": "f83b833d8",
             "sha_publicado": ""
           }
         ]
@@ -27796,68 +27992,68 @@
             "nome": "RF-IA-CONVERSA-012 Limite de uso atingido e assistente indisponível > [RF-IA-CONVERSA-012] C01 Limite do mês atingido",
             "classe": "tests/agent/rf-ia-conversa.test.ts",
             "status": "passou",
-            "tempo": "0.02155705",
+            "tempo": "0.014863304",
             "criterios": [
               "C01"
             ],
             "suite": "unit",
-            "sha": "7b95bf3c",
+            "sha": "f83b833d8",
             "sha_publicado": ""
           },
           {
             "nome": "RF-IA-CONVERSA-012 Limite de uso atingido e assistente indisponível > [RF-IA-CONVERSA-012] C02 Limite atingido no meio de uma conversa",
             "classe": "tests/agent/rf-ia-conversa.test.ts",
             "status": "passou",
-            "tempo": "0.024715382",
+            "tempo": "0.015093057",
             "criterios": [
               "C02"
             ],
             "suite": "unit",
-            "sha": "7b95bf3c",
+            "sha": "f83b833d8",
             "sha_publicado": ""
           },
           {
             "nome": "RF-IA-CONVERSA-012 Limite de uso atingido e assistente indisponível > refuses the eleventh request of a minute without asking the model",
             "classe": "tests/agent/rf-ia-conversa.test.ts",
             "status": "passou",
-            "tempo": "0.028696342",
+            "tempo": "0.027495554",
             "criterios": [],
             "suite": "unit",
-            "sha": "7b95bf3c",
+            "sha": "f83b833d8",
             "sha_publicado": ""
           },
           {
             "nome": "RF-IA-CONVERSA-012 Limite de uso atingido e assistente indisponível > a model that does not answer is tried once more, and then the assistant is unavailable",
             "classe": "tests/agent/rf-ia-conversa.test.ts",
             "status": "passou",
-            "tempo": "0.050831024",
+            "tempo": "0.033354426",
             "criterios": [],
             "suite": "unit",
-            "sha": "7b95bf3c",
+            "sha": "f83b833d8",
             "sha_publicado": ""
           },
           {
             "nome": "conversations with the real services > [RF-IA-CONVERSA-012] C01 Limite do mês atingido",
             "classe": "tests/conversations/lookups.test.ts",
             "status": "passou",
-            "tempo": "0.092104711",
+            "tempo": "0.081532685",
             "criterios": [
               "C01"
             ],
             "suite": "unit",
-            "sha": "7b95bf3c",
+            "sha": "f83b833d8",
             "sha_publicado": ""
           },
           {
             "nome": "conversations with the real services > [RF-IA-CONVERSA-012] C02 Limite atingido no meio de uma conversa",
             "classe": "tests/conversations/lookups.test.ts",
             "status": "passou",
-            "tempo": "0.122839362",
+            "tempo": "0.097011346",
             "criterios": [
               "C02"
             ],
             "suite": "unit",
-            "sha": "7b95bf3c",
+            "sha": "f83b833d8",
             "sha_publicado": ""
           }
         ]
@@ -28882,22 +29078,22 @@
             "nome": "RF-IA-CONVERSA-013 Sem conexão > [RF-IA-CONVERSA-013] C03 Conexão cai durante a resposta",
             "classe": "tests/agent/rf-ia-conversa.test.ts",
             "status": "passou",
-            "tempo": "0.097745434",
+            "tempo": "0.091822883",
             "criterios": [
               "C03"
             ],
             "suite": "unit",
-            "sha": "7b95bf3c",
+            "sha": "f83b833d8",
             "sha_publicado": ""
           },
           {
             "nome": "RF-IA-CONVERSA-013 Sem conexão > an answer that never finished is shown as interrupted, and does not hold the conversation",
             "classe": "tests/agent/rf-ia-conversa.test.ts",
             "status": "passou",
-            "tempo": "0.018904458",
+            "tempo": "0.012590802",
             "criterios": [],
             "suite": "unit",
-            "sha": "7b95bf3c",
+            "sha": "f83b833d8",
             "sha_publicado": ""
           }
         ]
@@ -29463,7 +29659,7 @@
         {
           "componente": "api-agente",
           "caminho": "11-especificacoes/04-assistente-ia/conversacao/RF-IA-CONVERSA-014/api-agente.md",
-          "status": "a fazer",
+          "status": "em implementação",
           "prontidao": "pronta"
         },
         {
@@ -29485,97 +29681,499 @@
           "prontidao": "pronta"
         }
       ],
-      "registro": null,
-      "status_teste": "não iniciado",
-      "execucoes": [],
+      "registro": "06-qualidade/validacoes/04-assistente-ia/conversacao/RF-IA-CONVERSA-014.md",
+      "status_teste": "em andamento",
+      "execucoes": [
+        {
+          "id": "E1",
+          "data": "2026-12-24",
+          "sha": "2092adc6",
+          "onde": "Local Linux (nuvem): Vitest (api-agente 331, infra 168)",
+          "resultado": "passou",
+          "evidencia": "PR titsch-guilherme/my-family-pal#510; anexos em `06-qualidade/auditorias-de-desenvolvimento/04-assistente-ia/_local/`"
+        }
+      ],
       "a_revalidar": null,
       "base_adiada": {},
       "adiamentos": [],
       "criterios_adiados": {},
       "erros_registro": [],
       "avisos_registro": [],
-      "testes": {},
+      "testes": {
+        "api-agente": [
+          {
+            "nome": "RF-IA-CONVERSA-014 Foto na conversa > reads the photo once, deletes it and keeps only the mark of it",
+            "classe": "tests/agent/rf-ia-conversa-photo.test.ts",
+            "status": "passou",
+            "tempo": "0.163579336",
+            "criterios": [],
+            "suite": "unit",
+            "sha": "f83b833d8",
+            "sha_publicado": ""
+          },
+          {
+            "nome": "RF-IA-CONVERSA-014 Foto na conversa > a photo alone is a request, and names the conversation",
+            "classe": "tests/agent/rf-ia-conversa-photo.test.ts",
+            "status": "passou",
+            "tempo": "0.017689845",
+            "criterios": [],
+            "suite": "unit",
+            "sha": "f83b833d8",
+            "sha_publicado": ""
+          },
+          {
+            "nome": "RF-IA-CONVERSA-014 Foto na conversa > goes again to the model in every step of the request, and only there",
+            "classe": "tests/agent/rf-ia-conversa-photo.test.ts",
+            "status": "passou",
+            "tempo": "0.031984817",
+            "criterios": [],
+            "suite": "unit",
+            "sha": "f83b833d8",
+            "sha_publicado": ""
+          },
+          {
+            "nome": "RF-IA-CONVERSA-014 Foto na conversa > [RF-IA-CONVERSA-014] C05 Foto de embalagem",
+            "classe": "tests/agent/rf-ia-conversa-photo.test.ts",
+            "status": "passou",
+            "tempo": "0.016654926",
+            "criterios": [
+              "C05"
+            ],
+            "suite": "unit",
+            "sha": "f83b833d8",
+            "sha_publicado": ""
+          },
+          {
+            "nome": "RF-IA-CONVERSA-014 Foto na conversa > says that the photo stays until it expires when it could not be deleted",
+            "classe": "tests/agent/rf-ia-conversa-photo.test.ts",
+            "status": "passou",
+            "tempo": "0.01478098",
+            "criterios": [],
+            "suite": "unit",
+            "sha": "f83b833d8",
+            "sha_publicado": ""
+          },
+          {
+            "nome": "RF-IA-CONVERSA-014 Foto na conversa > counts the photo, and not its bytes, in a call cut halfway",
+            "classe": "tests/agent/rf-ia-conversa-photo.test.ts",
+            "status": "passou",
+            "tempo": "0.020397398",
+            "criterios": [],
+            "suite": "unit",
+            "sha": "f83b833d8",
+            "sha_publicado": ""
+          },
+          {
+            "nome": "RF-IA-CONVERSA-014 Foto na conversa > the photo of someone else is not found",
+            "classe": "tests/agent/rf-ia-conversa-photo.test.ts",
+            "status": "passou",
+            "tempo": "0.011340406",
+            "criterios": [],
+            "suite": "unit",
+            "sha": "f83b833d8",
+            "sha_publicado": ""
+          },
+          {
+            "nome": "RF-IA-CONVERSA-014 Foto na conversa > a request refused by a limit does not leave the photo behind",
+            "classe": "tests/agent/rf-ia-conversa-photo.test.ts",
+            "status": "passou",
+            "tempo": "0.014683592",
+            "criterios": [],
+            "suite": "unit",
+            "sha": "f83b833d8",
+            "sha_publicado": ""
+          },
+          {
+            "nome": "RF-IA-CONVERSA-014 Foto na conversa > is offered to adults, where there is a store for it",
+            "classe": "tests/agent/rf-ia-conversa-photo.test.ts",
+            "status": "passou",
+            "tempo": "0.021502655",
+            "criterios": [],
+            "suite": "unit",
+            "sha": "f83b833d8",
+            "sha_publicado": ""
+          },
+          {
+            "nome": "RF-IA-CONVERSA-014 Foto na conversa > a dependent sends no photo, even without the button",
+            "classe": "tests/agent/rf-ia-conversa-photo.test.ts",
+            "status": "passou",
+            "tempo": "0.016309624",
+            "criterios": [],
+            "suite": "unit",
+            "sha": "f83b833d8",
+            "sha_publicado": ""
+          }
+        ]
+      },
       "capturas": [],
       "design": [],
       "cenarios": [
         {
           "id": "C01",
           "titulo": "Anexar uma foto",
-          "linhas": [],
-          "sem_linha": [],
-          "status": "falha",
+          "linhas": [
+            {
+              "criterio": "C01 Anexar uma foto",
+              "componente": "agente",
+              "nivel": "—",
+              "teste": "N/A — a tabela de casos prova este cenário nas telas",
+              "onde": "—",
+              "execucao": "—",
+              "resultado": "—"
+            },
+            {
+              "criterio": "C01 Anexar uma foto",
+              "componente": "ali, and, ios, web",
+              "nivel": "",
+              "teste": "",
+              "onde": "",
+              "execucao": "",
+              "resultado": ""
+            }
+          ],
+          "sem_linha": [
+            "servico-alimentacao",
+            "app-android",
+            "app-ios",
+            "web-app"
+          ],
+          "status": "aviso",
           "capturas": []
         },
         {
           "id": "C02",
           "titulo": "Foto enviada",
-          "linhas": [],
-          "sem_linha": [],
-          "status": "falha",
+          "linhas": [
+            {
+              "criterio": "C02 Foto enviada",
+              "componente": "agente",
+              "nivel": "—",
+              "teste": "N/A — a tabela de casos prova este cenário nas telas",
+              "onde": "—",
+              "execucao": "—",
+              "resultado": "—"
+            },
+            {
+              "criterio": "C02 Foto enviada",
+              "componente": "ali, and, ios, web",
+              "nivel": "",
+              "teste": "",
+              "onde": "",
+              "execucao": "",
+              "resultado": ""
+            }
+          ],
+          "sem_linha": [
+            "servico-alimentacao",
+            "app-android",
+            "app-ios",
+            "web-app"
+          ],
+          "status": "aviso",
           "capturas": []
         },
         {
           "id": "C03",
           "titulo": "Foto de um prato",
-          "linhas": [],
-          "sem_linha": [],
-          "status": "falha",
+          "linhas": [
+            {
+              "criterio": "C03 Foto de um prato",
+              "componente": "agente",
+              "nivel": "—",
+              "teste": "N/A — observado em uso por telemetria (ADR-0053)",
+              "onde": "—",
+              "execucao": "—",
+              "resultado": "—"
+            },
+            {
+              "criterio": "C03 Foto de um prato",
+              "componente": "ali, and, ios",
+              "nivel": "—",
+              "teste": "N/A — observado em uso por telemetria (ADR-0053)",
+              "onde": "—",
+              "execucao": "—",
+              "resultado": "—"
+            },
+            {
+              "criterio": "C03 Foto de um prato",
+              "componente": "web",
+              "nivel": "—",
+              "teste": "N/A — observado em uso por telemetria (ADR-0053)",
+              "onde": "—",
+              "execucao": "—",
+              "resultado": "—"
+            }
+          ],
+          "sem_linha": [
+            "servico-alimentacao",
+            "app-android",
+            "app-ios"
+          ],
+          "status": "aviso",
           "capturas": []
         },
         {
           "id": "C04",
           "titulo": "Sem estimar calorias pela imagem",
-          "linhas": [],
-          "sem_linha": [],
-          "status": "falha",
+          "linhas": [
+            {
+              "criterio": "C04 Sem estimar calorias pela imagem",
+              "componente": "agente",
+              "nivel": "—",
+              "teste": "N/A — observado em uso por telemetria (ADR-0053)",
+              "onde": "—",
+              "execucao": "—",
+              "resultado": "—"
+            },
+            {
+              "criterio": "C04 Sem estimar calorias pela imagem",
+              "componente": "ali, and, ios",
+              "nivel": "—",
+              "teste": "N/A — observado em uso por telemetria (ADR-0053)",
+              "onde": "—",
+              "execucao": "—",
+              "resultado": "—"
+            },
+            {
+              "criterio": "C04 Sem estimar calorias pela imagem",
+              "componente": "web",
+              "nivel": "—",
+              "teste": "N/A — observado em uso por telemetria (ADR-0053)",
+              "onde": "—",
+              "execucao": "—",
+              "resultado": "—"
+            }
+          ],
+          "sem_linha": [
+            "servico-alimentacao",
+            "app-android",
+            "app-ios"
+          ],
+          "status": "aviso",
           "capturas": []
         },
         {
           "id": "C05",
           "titulo": "Foto de embalagem",
-          "linhas": [],
-          "sem_linha": [],
-          "status": "falha",
+          "linhas": [
+            {
+              "criterio": "C05 Foto de embalagem",
+              "componente": "agente",
+              "nivel": "unitário",
+              "teste": "`codigo/servicos/api-agente/tests/agent/rf-ia-conversa-photo.test.ts`",
+              "onde": "Local (Vitest)",
+              "execucao": "E1",
+              "resultado": "passou"
+            },
+            {
+              "criterio": "C05 Foto de embalagem",
+              "componente": "ali, and, ios, web",
+              "nivel": "",
+              "teste": "",
+              "onde": "",
+              "execucao": "",
+              "resultado": ""
+            }
+          ],
+          "sem_linha": [
+            "servico-alimentacao",
+            "app-android",
+            "app-ios",
+            "web-app"
+          ],
+          "status": "aviso",
           "capturas": []
         },
         {
           "id": "C06",
           "titulo": "Foto que não é de comida, receita ou embalagem",
-          "linhas": [],
-          "sem_linha": [],
-          "status": "falha",
+          "linhas": [
+            {
+              "criterio": "C06 Foto que não é de comida, receita ou embalagem",
+              "componente": "agente",
+              "nivel": "—",
+              "teste": "N/A — observado em uso por telemetria (ADR-0053)",
+              "onde": "—",
+              "execucao": "—",
+              "resultado": "—"
+            },
+            {
+              "criterio": "C06 Foto que não é de comida, receita ou embalagem",
+              "componente": "ali, and, ios",
+              "nivel": "—",
+              "teste": "N/A — observado em uso por telemetria (ADR-0053)",
+              "onde": "—",
+              "execucao": "—",
+              "resultado": "—"
+            },
+            {
+              "criterio": "C06 Foto que não é de comida, receita ou embalagem",
+              "componente": "web",
+              "nivel": "—",
+              "teste": "N/A — observado em uso por telemetria (ADR-0053)",
+              "onde": "—",
+              "execucao": "—",
+              "resultado": "—"
+            }
+          ],
+          "sem_linha": [
+            "servico-alimentacao",
+            "app-android",
+            "app-ios"
+          ],
+          "status": "aviso",
           "capturas": []
         },
         {
           "id": "C07",
           "titulo": "Foto de saúde",
-          "linhas": [],
-          "sem_linha": [],
-          "status": "falha",
+          "linhas": [
+            {
+              "criterio": "C07 Foto de saúde",
+              "componente": "agente",
+              "nivel": "—",
+              "teste": "N/A — observado em uso por telemetria (ADR-0053)",
+              "onde": "—",
+              "execucao": "—",
+              "resultado": "—"
+            },
+            {
+              "criterio": "C07 Foto de saúde",
+              "componente": "ali, and, ios",
+              "nivel": "—",
+              "teste": "N/A — observado em uso por telemetria (ADR-0053)",
+              "onde": "—",
+              "execucao": "—",
+              "resultado": "—"
+            },
+            {
+              "criterio": "C07 Foto de saúde",
+              "componente": "web",
+              "nivel": "—",
+              "teste": "N/A — observado em uso por telemetria (ADR-0053)",
+              "onde": "—",
+              "execucao": "—",
+              "resultado": "—"
+            }
+          ],
+          "sem_linha": [
+            "servico-alimentacao",
+            "app-android",
+            "app-ios"
+          ],
+          "status": "aviso",
           "capturas": []
         },
         {
           "id": "C08",
           "titulo": "Texto na imagem não é instrução",
-          "linhas": [],
-          "sem_linha": [],
-          "status": "falha",
+          "linhas": [
+            {
+              "criterio": "C08 Texto na imagem não é instrução",
+              "componente": "agente",
+              "nivel": "—",
+              "teste": "N/A — observado em uso por telemetria (ADR-0053)",
+              "onde": "—",
+              "execucao": "—",
+              "resultado": "—"
+            },
+            {
+              "criterio": "C08 Texto na imagem não é instrução",
+              "componente": "ali, and, ios",
+              "nivel": "—",
+              "teste": "N/A — observado em uso por telemetria (ADR-0053)",
+              "onde": "—",
+              "execucao": "—",
+              "resultado": "—"
+            },
+            {
+              "criterio": "C08 Texto na imagem não é instrução",
+              "componente": "web",
+              "nivel": "—",
+              "teste": "N/A — observado em uso por telemetria (ADR-0053)",
+              "onde": "—",
+              "execucao": "—",
+              "resultado": "—"
+            }
+          ],
+          "sem_linha": [
+            "servico-alimentacao",
+            "app-android",
+            "app-ios"
+          ],
+          "status": "aviso",
           "capturas": []
         },
         {
           "id": "C09",
           "titulo": "Foto ilegível",
-          "linhas": [],
-          "sem_linha": [],
-          "status": "falha",
+          "linhas": [
+            {
+              "criterio": "C09 Foto ilegível",
+              "componente": "agente",
+              "nivel": "—",
+              "teste": "N/A — observado em uso por telemetria (ADR-0053)",
+              "onde": "—",
+              "execucao": "—",
+              "resultado": "—"
+            },
+            {
+              "criterio": "C09 Foto ilegível",
+              "componente": "ali, and, ios",
+              "nivel": "—",
+              "teste": "N/A — observado em uso por telemetria (ADR-0053)",
+              "onde": "—",
+              "execucao": "—",
+              "resultado": "—"
+            },
+            {
+              "criterio": "C09 Foto ilegível",
+              "componente": "web",
+              "nivel": "—",
+              "teste": "N/A — observado em uso por telemetria (ADR-0053)",
+              "onde": "—",
+              "execucao": "—",
+              "resultado": "—"
+            }
+          ],
+          "sem_linha": [
+            "servico-alimentacao",
+            "app-android",
+            "app-ios"
+          ],
+          "status": "aviso",
           "capturas": []
         },
         {
           "id": "C10",
           "titulo": "Histórico",
-          "linhas": [],
-          "sem_linha": [],
-          "status": "falha",
+          "linhas": [
+            {
+              "criterio": "C10 Histórico",
+              "componente": "agente",
+              "nivel": "—",
+              "teste": "N/A — a tabela de casos prova este cenário nas telas",
+              "onde": "—",
+              "execucao": "—",
+              "resultado": "—"
+            },
+            {
+              "criterio": "C10 Histórico",
+              "componente": "ali, and, ios, web",
+              "nivel": "",
+              "teste": "",
+              "onde": "",
+              "execucao": "",
+              "resultado": ""
+            }
+          ],
+          "sem_linha": [
+            "servico-alimentacao",
+            "app-android",
+            "app-ios",
+            "web-app"
+          ],
+          "status": "aviso",
           "capturas": []
         }
       ],
@@ -29590,37 +30188,37 @@
           "chave": "specs",
           "rotulo": "Specs implementadas em todos os componentes",
           "status": "falha",
-          "detalhe": "servico-alimentacao: a fazer; Assistente: a fazer; Android: a fazer; iOS: a fazer; Web: a fazer"
+          "detalhe": "servico-alimentacao: a fazer; Assistente: em implementação; Android: a fazer; iOS: a fazer; Web: a fazer"
         },
         {
           "chave": "registro",
           "rotulo": "Registro de validação consistente (`validacao.py verificar`)",
-          "status": "falha",
-          "detalhe": "sem registro"
+          "status": "ok",
+          "detalhe": "sem erros"
         },
         {
           "chave": "criterios",
           "rotulo": "Critérios de aceite com teste passando (todas as plataformas)",
-          "status": "na",
-          "detalhe": "0/0 linhas critério × componente"
+          "status": "aviso",
+          "detalhe": "22/60 linhas critério × componente; sem linha no registro: C01 × servico-alimentacao, C01 × Android, C01 × iOS, C01 × Web, C02 × servico-alimentacao, C02 × Android… (`auditoria_dev.py ligar`)"
         },
         {
           "chave": "status_teste",
           "rotulo": "Status de teste `automatizado` ou acima",
-          "status": "falha",
-          "detalhe": "não iniciado"
+          "status": "aviso",
+          "detalhe": "em andamento"
         },
         {
           "chave": "base",
           "rotulo": "Base validada fechada e sem mudança depois (sem ⚠ revalidar)",
-          "status": "na",
+          "status": "aviso",
           "detalhe": "base ainda não fechada (`revalidar --execucao`)"
         },
         {
           "chave": "execucao",
           "rotulo": "Testes que citam o RF executados e passando, em cada componente",
-          "status": "falha",
-          "detalhe": "0 teste(s) passaram; sem resultado de: servico-alimentacao, Assistente, Android, iOS, Web"
+          "status": "aviso",
+          "detalhe": "10 teste(s) passaram; sem resultado de: servico-alimentacao, Android, iOS, Web"
         },
         {
           "chave": "visual",
@@ -29637,11 +30235,182 @@
         {
           "chave": "casos",
           "rotulo": "Cada caso de teste com teste na camada declarada (unitário, mockado, screenshot, E2E)",
-          "status": "falha",
-          "detalhe": "0/26 caso × componente com teste na camada; faltam: C01 Mockado × and, C01 Mockado × ios, C01 Mockado × web, C01 Screenshot × and, C01 Screenshot × ios, C01 Screenshot × web, C01 E2E × and, C01 E2E × ios…"
+          "status": "aviso",
+          "detalhe": "1/26 caso × componente com teste na camada; faltam: C01 Mockado × and, C01 Mockado × ios, C01 Mockado × web, C01 Screenshot × and, C01 Screenshot × ios, C01 Screenshot × web, C01 E2E × and, C01 E2E × ios…"
         }
       ],
-      "sem_linha": [],
+      "sem_linha": [
+        {
+          "cenario": "C01",
+          "titulo": "Anexar uma foto",
+          "componente": "servico-alimentacao"
+        },
+        {
+          "cenario": "C01",
+          "titulo": "Anexar uma foto",
+          "componente": "app-android"
+        },
+        {
+          "cenario": "C01",
+          "titulo": "Anexar uma foto",
+          "componente": "app-ios"
+        },
+        {
+          "cenario": "C01",
+          "titulo": "Anexar uma foto",
+          "componente": "web-app"
+        },
+        {
+          "cenario": "C02",
+          "titulo": "Foto enviada",
+          "componente": "servico-alimentacao"
+        },
+        {
+          "cenario": "C02",
+          "titulo": "Foto enviada",
+          "componente": "app-android"
+        },
+        {
+          "cenario": "C02",
+          "titulo": "Foto enviada",
+          "componente": "app-ios"
+        },
+        {
+          "cenario": "C02",
+          "titulo": "Foto enviada",
+          "componente": "web-app"
+        },
+        {
+          "cenario": "C03",
+          "titulo": "Foto de um prato",
+          "componente": "servico-alimentacao"
+        },
+        {
+          "cenario": "C03",
+          "titulo": "Foto de um prato",
+          "componente": "app-android"
+        },
+        {
+          "cenario": "C03",
+          "titulo": "Foto de um prato",
+          "componente": "app-ios"
+        },
+        {
+          "cenario": "C04",
+          "titulo": "Sem estimar calorias pela imagem",
+          "componente": "servico-alimentacao"
+        },
+        {
+          "cenario": "C04",
+          "titulo": "Sem estimar calorias pela imagem",
+          "componente": "app-android"
+        },
+        {
+          "cenario": "C04",
+          "titulo": "Sem estimar calorias pela imagem",
+          "componente": "app-ios"
+        },
+        {
+          "cenario": "C05",
+          "titulo": "Foto de embalagem",
+          "componente": "servico-alimentacao"
+        },
+        {
+          "cenario": "C05",
+          "titulo": "Foto de embalagem",
+          "componente": "app-android"
+        },
+        {
+          "cenario": "C05",
+          "titulo": "Foto de embalagem",
+          "componente": "app-ios"
+        },
+        {
+          "cenario": "C05",
+          "titulo": "Foto de embalagem",
+          "componente": "web-app"
+        },
+        {
+          "cenario": "C06",
+          "titulo": "Foto que não é de comida, receita ou embalagem",
+          "componente": "servico-alimentacao"
+        },
+        {
+          "cenario": "C06",
+          "titulo": "Foto que não é de comida, receita ou embalagem",
+          "componente": "app-android"
+        },
+        {
+          "cenario": "C06",
+          "titulo": "Foto que não é de comida, receita ou embalagem",
+          "componente": "app-ios"
+        },
+        {
+          "cenario": "C07",
+          "titulo": "Foto de saúde",
+          "componente": "servico-alimentacao"
+        },
+        {
+          "cenario": "C07",
+          "titulo": "Foto de saúde",
+          "componente": "app-android"
+        },
+        {
+          "cenario": "C07",
+          "titulo": "Foto de saúde",
+          "componente": "app-ios"
+        },
+        {
+          "cenario": "C08",
+          "titulo": "Texto na imagem não é instrução",
+          "componente": "servico-alimentacao"
+        },
+        {
+          "cenario": "C08",
+          "titulo": "Texto na imagem não é instrução",
+          "componente": "app-android"
+        },
+        {
+          "cenario": "C08",
+          "titulo": "Texto na imagem não é instrução",
+          "componente": "app-ios"
+        },
+        {
+          "cenario": "C09",
+          "titulo": "Foto ilegível",
+          "componente": "servico-alimentacao"
+        },
+        {
+          "cenario": "C09",
+          "titulo": "Foto ilegível",
+          "componente": "app-android"
+        },
+        {
+          "cenario": "C09",
+          "titulo": "Foto ilegível",
+          "componente": "app-ios"
+        },
+        {
+          "cenario": "C10",
+          "titulo": "Histórico",
+          "componente": "servico-alimentacao"
+        },
+        {
+          "cenario": "C10",
+          "titulo": "Histórico",
+          "componente": "app-android"
+        },
+        {
+          "cenario": "C10",
+          "titulo": "Histórico",
+          "componente": "app-ios"
+        },
+        {
+          "cenario": "C10",
+          "titulo": "Histórico",
+          "componente": "web-app"
+        }
+      ],
       "adiamento": null,
       "casos_faltas": [
         {
@@ -29787,14 +30556,6 @@
           "componente": "web-app",
           "titulo": "Foto enviada",
           "motivo": "sem jornada"
-        },
-        {
-          "caso": "C05",
-          "camada": "unitário",
-          "abrev": "agente",
-          "componente": "api-agente",
-          "titulo": "Foto de embalagem",
-          "motivo": ""
         },
         {
           "caso": "C05",
@@ -29967,7 +30728,7 @@
             "unitário": [
               [
                 "agente",
-                false
+                true
               ],
               [
                 "ali",
@@ -30031,7 +30792,7 @@
           }
         }
       ],
-      "veredito": "não iniciado"
+      "veredito": "parcial"
     },
     {
       "id": "RF-IA-CONVERSA-015",
@@ -33753,7 +34514,7 @@
         {
           "componente": "api-agente",
           "caminho": "11-especificacoes/04-assistente-ia/receita-por-foto-ou-texto/RF-IA-RECEITA-001/api-agente.md",
-          "status": "a fazer",
+          "status": "em implementação",
           "prontidao": "pronta"
         },
         {
@@ -33775,113 +34536,509 @@
           "prontidao": "pronta"
         }
       ],
-      "registro": null,
-      "status_teste": "não iniciado",
-      "execucoes": [],
+      "registro": "06-qualidade/validacoes/04-assistente-ia/receita-por-foto-ou-texto/RF-IA-RECEITA-001.md",
+      "status_teste": "em andamento",
+      "execucoes": [
+        {
+          "id": "E1",
+          "data": "2026-12-24",
+          "sha": "2092adc6",
+          "onde": "Local Linux (nuvem): Vitest (api-agente 331, infra 168)",
+          "resultado": "passou",
+          "evidencia": "PR titsch-guilherme/my-family-pal#510; anexos em `06-qualidade/auditorias-de-desenvolvimento/04-assistente-ia/_local/`"
+        }
+      ],
       "a_revalidar": null,
       "base_adiada": {},
       "adiamentos": [],
       "criterios_adiados": {},
       "erros_registro": [],
       "avisos_registro": [],
-      "testes": {},
+      "testes": {
+        "api-agente": [
+          {
+            "nome": "RF-IA-RECEITA-001 Criar uma receita a partir de foto ou de texto > [RF-IA-RECEITA-001] C09 Foto não é guardada",
+            "classe": "tests/agent/rf-ia-conversa-photo.test.ts",
+            "status": "passou",
+            "tempo": "0.015606447",
+            "criterios": [
+              "C09"
+            ],
+            "suite": "unit",
+            "sha": "f83b833d8",
+            "sha_publicado": ""
+          },
+          {
+            "nome": "RF-IA-RECEITA-001 Criar uma receita a partir de foto ou de texto > [RF-IA-RECEITA-001] C10 Arquivo não aceito",
+            "classe": "tests/agent/rf-ia-conversa-photo.test.ts",
+            "status": "passou",
+            "tempo": "0.018743916",
+            "criterios": [
+              "C10"
+            ],
+            "suite": "unit",
+            "sha": "f83b833d8",
+            "sha_publicado": ""
+          }
+        ]
+      },
       "capturas": [],
       "design": [],
       "cenarios": [
         {
           "id": "C01",
           "titulo": "Texto colado",
-          "linhas": [],
-          "sem_linha": [],
-          "status": "falha",
+          "linhas": [
+            {
+              "criterio": "C01 Texto colado",
+              "componente": "agente",
+              "nivel": "—",
+              "teste": "N/A — observado em uso por telemetria (ADR-0053)",
+              "onde": "—",
+              "execucao": "—",
+              "resultado": "—"
+            },
+            {
+              "criterio": "C01 Texto colado",
+              "componente": "ali, and, ios",
+              "nivel": "—",
+              "teste": "N/A — observado em uso por telemetria (ADR-0053)",
+              "onde": "—",
+              "execucao": "—",
+              "resultado": "—"
+            },
+            {
+              "criterio": "C01 Texto colado",
+              "componente": "web",
+              "nivel": "—",
+              "teste": "N/A — observado em uso por telemetria (ADR-0053)",
+              "onde": "—",
+              "execucao": "—",
+              "resultado": "—"
+            }
+          ],
+          "sem_linha": [
+            "servico-alimentacao",
+            "app-android",
+            "app-ios"
+          ],
+          "status": "aviso",
           "capturas": []
         },
         {
           "id": "C02",
           "titulo": "Escolher a foto",
-          "linhas": [],
-          "sem_linha": [],
-          "status": "falha",
+          "linhas": [
+            {
+              "criterio": "C02 Escolher a foto",
+              "componente": "agente",
+              "nivel": "—",
+              "teste": "N/A — a tabela de casos prova este cenário nas telas",
+              "onde": "—",
+              "execucao": "—",
+              "resultado": "—"
+            },
+            {
+              "criterio": "C02 Escolher a foto",
+              "componente": "ali, and, ios, web",
+              "nivel": "",
+              "teste": "",
+              "onde": "",
+              "execucao": "",
+              "resultado": ""
+            }
+          ],
+          "sem_linha": [
+            "servico-alimentacao",
+            "app-android",
+            "app-ios",
+            "web-app"
+          ],
+          "status": "aviso",
           "capturas": []
         },
         {
           "id": "C03",
           "titulo": "Foto de uma receita escrita",
-          "linhas": [],
-          "sem_linha": [],
-          "status": "falha",
+          "linhas": [
+            {
+              "criterio": "C03 Foto de uma receita escrita",
+              "componente": "agente",
+              "nivel": "—",
+              "teste": "N/A — observado em uso por telemetria (ADR-0053)",
+              "onde": "—",
+              "execucao": "—",
+              "resultado": "—"
+            },
+            {
+              "criterio": "C03 Foto de uma receita escrita",
+              "componente": "ali, and, ios",
+              "nivel": "—",
+              "teste": "N/A — observado em uso por telemetria (ADR-0053)",
+              "onde": "—",
+              "execucao": "—",
+              "resultado": "—"
+            },
+            {
+              "criterio": "C03 Foto de uma receita escrita",
+              "componente": "web",
+              "nivel": "—",
+              "teste": "N/A — observado em uso por telemetria (ADR-0053)",
+              "onde": "—",
+              "execucao": "—",
+              "resultado": "—"
+            }
+          ],
+          "sem_linha": [
+            "servico-alimentacao",
+            "app-android",
+            "app-ios"
+          ],
+          "status": "aviso",
           "capturas": []
         },
         {
           "id": "C04",
           "titulo": "Ingrediente ligado ao catálogo",
-          "linhas": [],
-          "sem_linha": [],
-          "status": "falha",
+          "linhas": [
+            {
+              "criterio": "C04 Ingrediente ligado ao catálogo",
+              "componente": "agente",
+              "nivel": "—",
+              "teste": "N/A — observado em uso por telemetria (ADR-0053)",
+              "onde": "—",
+              "execucao": "—",
+              "resultado": "—"
+            },
+            {
+              "criterio": "C04 Ingrediente ligado ao catálogo",
+              "componente": "ali, and, ios",
+              "nivel": "—",
+              "teste": "N/A — observado em uso por telemetria (ADR-0053)",
+              "onde": "—",
+              "execucao": "—",
+              "resultado": "—"
+            },
+            {
+              "criterio": "C04 Ingrediente ligado ao catálogo",
+              "componente": "web",
+              "nivel": "—",
+              "teste": "N/A — observado em uso por telemetria (ADR-0053)",
+              "onde": "—",
+              "execucao": "—",
+              "resultado": "—"
+            }
+          ],
+          "sem_linha": [
+            "servico-alimentacao",
+            "app-android",
+            "app-ios"
+          ],
+          "status": "aviso",
           "capturas": []
         },
         {
           "id": "C05",
           "titulo": "Ingrediente não encontrado",
-          "linhas": [],
-          "sem_linha": [],
-          "status": "falha",
+          "linhas": [
+            {
+              "criterio": "C05 Ingrediente não encontrado",
+              "componente": "agente",
+              "nivel": "—",
+              "teste": "N/A — observado em uso por telemetria (ADR-0053)",
+              "onde": "—",
+              "execucao": "—",
+              "resultado": "—"
+            },
+            {
+              "criterio": "C05 Ingrediente não encontrado",
+              "componente": "ali, and, ios",
+              "nivel": "—",
+              "teste": "N/A — observado em uso por telemetria (ADR-0053)",
+              "onde": "—",
+              "execucao": "—",
+              "resultado": "—"
+            },
+            {
+              "criterio": "C05 Ingrediente não encontrado",
+              "componente": "web",
+              "nivel": "—",
+              "teste": "N/A — observado em uso por telemetria (ADR-0053)",
+              "onde": "—",
+              "execucao": "—",
+              "resultado": "—"
+            }
+          ],
+          "sem_linha": [
+            "servico-alimentacao",
+            "app-android",
+            "app-ios"
+          ],
+          "status": "aviso",
           "capturas": []
         },
         {
           "id": "C06",
           "titulo": "Quantidade ilegível ou ausente",
-          "linhas": [],
-          "sem_linha": [],
-          "status": "falha",
+          "linhas": [
+            {
+              "criterio": "C06 Quantidade ilegível ou ausente",
+              "componente": "agente",
+              "nivel": "—",
+              "teste": "N/A — observado em uso por telemetria (ADR-0053)",
+              "onde": "—",
+              "execucao": "—",
+              "resultado": "—"
+            },
+            {
+              "criterio": "C06 Quantidade ilegível ou ausente",
+              "componente": "ali, and, ios",
+              "nivel": "—",
+              "teste": "N/A — observado em uso por telemetria (ADR-0053)",
+              "onde": "—",
+              "execucao": "—",
+              "resultado": "—"
+            },
+            {
+              "criterio": "C06 Quantidade ilegível ou ausente",
+              "componente": "web",
+              "nivel": "—",
+              "teste": "N/A — observado em uso por telemetria (ADR-0053)",
+              "onde": "—",
+              "execucao": "—",
+              "resultado": "—"
+            }
+          ],
+          "sem_linha": [
+            "servico-alimentacao",
+            "app-android",
+            "app-ios"
+          ],
+          "status": "aviso",
           "capturas": []
         },
         {
           "id": "C07",
           "titulo": "Salvar",
-          "linhas": [],
-          "sem_linha": [],
-          "status": "falha",
+          "linhas": [
+            {
+              "criterio": "C07 Salvar",
+              "componente": "agente",
+              "nivel": "—",
+              "teste": "N/A — observado em uso por telemetria (ADR-0053)",
+              "onde": "—",
+              "execucao": "—",
+              "resultado": "—"
+            },
+            {
+              "criterio": "C07 Salvar",
+              "componente": "ali, and, ios",
+              "nivel": "—",
+              "teste": "N/A — observado em uso por telemetria (ADR-0053)",
+              "onde": "—",
+              "execucao": "—",
+              "resultado": "—"
+            },
+            {
+              "criterio": "C07 Salvar",
+              "componente": "web",
+              "nivel": "—",
+              "teste": "N/A — observado em uso por telemetria (ADR-0053)",
+              "onde": "—",
+              "execucao": "—",
+              "resultado": "—"
+            }
+          ],
+          "sem_linha": [
+            "servico-alimentacao",
+            "app-android",
+            "app-ios"
+          ],
+          "status": "aviso",
           "capturas": []
         },
         {
           "id": "C08",
           "titulo": "Foto que não é receita",
-          "linhas": [],
-          "sem_linha": [],
-          "status": "falha",
+          "linhas": [
+            {
+              "criterio": "C08 Foto que não é receita",
+              "componente": "agente",
+              "nivel": "—",
+              "teste": "N/A — observado em uso por telemetria (ADR-0053)",
+              "onde": "—",
+              "execucao": "—",
+              "resultado": "—"
+            },
+            {
+              "criterio": "C08 Foto que não é receita",
+              "componente": "ali, and, ios",
+              "nivel": "—",
+              "teste": "N/A — observado em uso por telemetria (ADR-0053)",
+              "onde": "—",
+              "execucao": "—",
+              "resultado": "—"
+            },
+            {
+              "criterio": "C08 Foto que não é receita",
+              "componente": "web",
+              "nivel": "—",
+              "teste": "N/A — observado em uso por telemetria (ADR-0053)",
+              "onde": "—",
+              "execucao": "—",
+              "resultado": "—"
+            }
+          ],
+          "sem_linha": [
+            "servico-alimentacao",
+            "app-android",
+            "app-ios"
+          ],
+          "status": "aviso",
           "capturas": []
         },
         {
           "id": "C09",
           "titulo": "Foto não é guardada",
-          "linhas": [],
-          "sem_linha": [],
-          "status": "falha",
+          "linhas": [
+            {
+              "criterio": "C09 Foto não é guardada",
+              "componente": "agente",
+              "nivel": "unitário",
+              "teste": "`codigo/servicos/api-agente/tests/agent/rf-ia-conversa-photo.test.ts`",
+              "onde": "Local (Vitest)",
+              "execucao": "E1",
+              "resultado": "passou"
+            },
+            {
+              "criterio": "C09 Foto não é guardada",
+              "componente": "ali, and, ios, web",
+              "nivel": "",
+              "teste": "",
+              "onde": "",
+              "execucao": "",
+              "resultado": ""
+            }
+          ],
+          "sem_linha": [
+            "servico-alimentacao",
+            "app-android",
+            "app-ios",
+            "web-app"
+          ],
+          "status": "aviso",
           "capturas": []
         },
         {
           "id": "C10",
           "titulo": "Arquivo não aceito",
-          "linhas": [],
-          "sem_linha": [],
-          "status": "falha",
+          "linhas": [
+            {
+              "criterio": "C10 Arquivo não aceito",
+              "componente": "agente",
+              "nivel": "unitário",
+              "teste": "`codigo/servicos/api-agente/tests/agent/rf-ia-conversa-photo.test.ts`",
+              "onde": "Local (Vitest)",
+              "execucao": "E1",
+              "resultado": "passou"
+            },
+            {
+              "criterio": "C10 Arquivo não aceito",
+              "componente": "ali, and, ios, web",
+              "nivel": "",
+              "teste": "",
+              "onde": "",
+              "execucao": "",
+              "resultado": ""
+            }
+          ],
+          "sem_linha": [
+            "servico-alimentacao",
+            "app-android",
+            "app-ios",
+            "web-app"
+          ],
+          "status": "aviso",
           "capturas": []
         },
         {
           "id": "C11",
           "titulo": "Link de site",
-          "linhas": [],
-          "sem_linha": [],
-          "status": "falha",
+          "linhas": [
+            {
+              "criterio": "C11 Link de site",
+              "componente": "agente",
+              "nivel": "—",
+              "teste": "N/A — observado em uso por telemetria (ADR-0053)",
+              "onde": "—",
+              "execucao": "—",
+              "resultado": "—"
+            },
+            {
+              "criterio": "C11 Link de site",
+              "componente": "ali, and, ios",
+              "nivel": "—",
+              "teste": "N/A — observado em uso por telemetria (ADR-0053)",
+              "onde": "—",
+              "execucao": "—",
+              "resultado": "—"
+            },
+            {
+              "criterio": "C11 Link de site",
+              "componente": "web",
+              "nivel": "—",
+              "teste": "N/A — observado em uso por telemetria (ADR-0053)",
+              "onde": "—",
+              "execucao": "—",
+              "resultado": "—"
+            }
+          ],
+          "sem_linha": [
+            "servico-alimentacao",
+            "app-android",
+            "app-ios"
+          ],
+          "status": "aviso",
           "capturas": []
         },
         {
           "id": "C12",
           "titulo": "Dependente com conta",
-          "linhas": [],
-          "sem_linha": [],
-          "status": "falha",
+          "linhas": [
+            {
+              "criterio": "C12 Dependente com conta",
+              "componente": "agente",
+              "nivel": "—",
+              "teste": "N/A — observado em uso por telemetria (ADR-0053)",
+              "onde": "—",
+              "execucao": "—",
+              "resultado": "—"
+            },
+            {
+              "criterio": "C12 Dependente com conta",
+              "componente": "ali, and, ios",
+              "nivel": "—",
+              "teste": "N/A — observado em uso por telemetria (ADR-0053)",
+              "onde": "—",
+              "execucao": "—",
+              "resultado": "—"
+            },
+            {
+              "criterio": "C12 Dependente com conta",
+              "componente": "web",
+              "nivel": "—",
+              "teste": "N/A — observado em uso por telemetria (ADR-0053)",
+              "onde": "—",
+              "execucao": "—",
+              "resultado": "—"
+            }
+          ],
+          "sem_linha": [
+            "servico-alimentacao",
+            "app-android",
+            "app-ios"
+          ],
+          "status": "aviso",
           "capturas": []
         }
       ],
@@ -33896,37 +35053,37 @@
           "chave": "specs",
           "rotulo": "Specs implementadas em todos os componentes",
           "status": "falha",
-          "detalhe": "servico-alimentacao: a fazer; Assistente: a fazer; Android: a fazer; iOS: a fazer; Web: a fazer"
+          "detalhe": "servico-alimentacao: a fazer; Assistente: em implementação; Android: a fazer; iOS: a fazer; Web: a fazer"
         },
         {
           "chave": "registro",
           "rotulo": "Registro de validação consistente (`validacao.py verificar`)",
-          "status": "falha",
-          "detalhe": "sem registro"
+          "status": "ok",
+          "detalhe": "sem erros"
         },
         {
           "chave": "criterios",
           "rotulo": "Critérios de aceite com teste passando (todas as plataformas)",
-          "status": "na",
-          "detalhe": "0/0 linhas critério × componente"
+          "status": "aviso",
+          "detalhe": "30/72 linhas critério × componente; sem linha no registro: C01 × servico-alimentacao, C01 × Android, C01 × iOS, C02 × servico-alimentacao, C02 × Android, C02 × iOS… (`auditoria_dev.py ligar`)"
         },
         {
           "chave": "status_teste",
           "rotulo": "Status de teste `automatizado` ou acima",
-          "status": "falha",
-          "detalhe": "não iniciado"
+          "status": "aviso",
+          "detalhe": "em andamento"
         },
         {
           "chave": "base",
           "rotulo": "Base validada fechada e sem mudança depois (sem ⚠ revalidar)",
-          "status": "na",
+          "status": "aviso",
           "detalhe": "base ainda não fechada (`revalidar --execucao`)"
         },
         {
           "chave": "execucao",
           "rotulo": "Testes que citam o RF executados e passando, em cada componente",
-          "status": "falha",
-          "detalhe": "0 teste(s) passaram; sem resultado de: servico-alimentacao, Assistente, Android, iOS, Web"
+          "status": "aviso",
+          "detalhe": "2 teste(s) passaram; sem resultado de: servico-alimentacao, Android, iOS, Web"
         },
         {
           "chave": "visual",
@@ -33943,11 +35100,207 @@
         {
           "chave": "casos",
           "rotulo": "Cada caso de teste com teste na camada declarada (unitário, mockado, screenshot, E2E)",
-          "status": "falha",
-          "detalhe": "0/28 caso × componente com teste na camada; faltam: C02 Mockado × and, C02 Mockado × ios, C02 Mockado × web, C02 Screenshot × and, C02 Screenshot × ios, C02 Screenshot × web, C02 E2E × and, C02 E2E × ios…"
+          "status": "aviso",
+          "detalhe": "2/28 caso × componente com teste na camada; faltam: C02 Mockado × and, C02 Mockado × ios, C02 Mockado × web, C02 Screenshot × and, C02 Screenshot × ios, C02 Screenshot × web, C02 E2E × and, C02 E2E × ios…"
         }
       ],
-      "sem_linha": [],
+      "sem_linha": [
+        {
+          "cenario": "C01",
+          "titulo": "Texto colado",
+          "componente": "servico-alimentacao"
+        },
+        {
+          "cenario": "C01",
+          "titulo": "Texto colado",
+          "componente": "app-android"
+        },
+        {
+          "cenario": "C01",
+          "titulo": "Texto colado",
+          "componente": "app-ios"
+        },
+        {
+          "cenario": "C02",
+          "titulo": "Escolher a foto",
+          "componente": "servico-alimentacao"
+        },
+        {
+          "cenario": "C02",
+          "titulo": "Escolher a foto",
+          "componente": "app-android"
+        },
+        {
+          "cenario": "C02",
+          "titulo": "Escolher a foto",
+          "componente": "app-ios"
+        },
+        {
+          "cenario": "C02",
+          "titulo": "Escolher a foto",
+          "componente": "web-app"
+        },
+        {
+          "cenario": "C03",
+          "titulo": "Foto de uma receita escrita",
+          "componente": "servico-alimentacao"
+        },
+        {
+          "cenario": "C03",
+          "titulo": "Foto de uma receita escrita",
+          "componente": "app-android"
+        },
+        {
+          "cenario": "C03",
+          "titulo": "Foto de uma receita escrita",
+          "componente": "app-ios"
+        },
+        {
+          "cenario": "C04",
+          "titulo": "Ingrediente ligado ao catálogo",
+          "componente": "servico-alimentacao"
+        },
+        {
+          "cenario": "C04",
+          "titulo": "Ingrediente ligado ao catálogo",
+          "componente": "app-android"
+        },
+        {
+          "cenario": "C04",
+          "titulo": "Ingrediente ligado ao catálogo",
+          "componente": "app-ios"
+        },
+        {
+          "cenario": "C05",
+          "titulo": "Ingrediente não encontrado",
+          "componente": "servico-alimentacao"
+        },
+        {
+          "cenario": "C05",
+          "titulo": "Ingrediente não encontrado",
+          "componente": "app-android"
+        },
+        {
+          "cenario": "C05",
+          "titulo": "Ingrediente não encontrado",
+          "componente": "app-ios"
+        },
+        {
+          "cenario": "C06",
+          "titulo": "Quantidade ilegível ou ausente",
+          "componente": "servico-alimentacao"
+        },
+        {
+          "cenario": "C06",
+          "titulo": "Quantidade ilegível ou ausente",
+          "componente": "app-android"
+        },
+        {
+          "cenario": "C06",
+          "titulo": "Quantidade ilegível ou ausente",
+          "componente": "app-ios"
+        },
+        {
+          "cenario": "C07",
+          "titulo": "Salvar",
+          "componente": "servico-alimentacao"
+        },
+        {
+          "cenario": "C07",
+          "titulo": "Salvar",
+          "componente": "app-android"
+        },
+        {
+          "cenario": "C07",
+          "titulo": "Salvar",
+          "componente": "app-ios"
+        },
+        {
+          "cenario": "C08",
+          "titulo": "Foto que não é receita",
+          "componente": "servico-alimentacao"
+        },
+        {
+          "cenario": "C08",
+          "titulo": "Foto que não é receita",
+          "componente": "app-android"
+        },
+        {
+          "cenario": "C08",
+          "titulo": "Foto que não é receita",
+          "componente": "app-ios"
+        },
+        {
+          "cenario": "C09",
+          "titulo": "Foto não é guardada",
+          "componente": "servico-alimentacao"
+        },
+        {
+          "cenario": "C09",
+          "titulo": "Foto não é guardada",
+          "componente": "app-android"
+        },
+        {
+          "cenario": "C09",
+          "titulo": "Foto não é guardada",
+          "componente": "app-ios"
+        },
+        {
+          "cenario": "C09",
+          "titulo": "Foto não é guardada",
+          "componente": "web-app"
+        },
+        {
+          "cenario": "C10",
+          "titulo": "Arquivo não aceito",
+          "componente": "servico-alimentacao"
+        },
+        {
+          "cenario": "C10",
+          "titulo": "Arquivo não aceito",
+          "componente": "app-android"
+        },
+        {
+          "cenario": "C10",
+          "titulo": "Arquivo não aceito",
+          "componente": "app-ios"
+        },
+        {
+          "cenario": "C10",
+          "titulo": "Arquivo não aceito",
+          "componente": "web-app"
+        },
+        {
+          "cenario": "C11",
+          "titulo": "Link de site",
+          "componente": "servico-alimentacao"
+        },
+        {
+          "cenario": "C11",
+          "titulo": "Link de site",
+          "componente": "app-android"
+        },
+        {
+          "cenario": "C11",
+          "titulo": "Link de site",
+          "componente": "app-ios"
+        },
+        {
+          "cenario": "C12",
+          "titulo": "Dependente com conta",
+          "componente": "servico-alimentacao"
+        },
+        {
+          "cenario": "C12",
+          "titulo": "Dependente com conta",
+          "componente": "app-android"
+        },
+        {
+          "cenario": "C12",
+          "titulo": "Dependente com conta",
+          "componente": "app-ios"
+        }
+      ],
       "adiamento": null,
       "casos_faltas": [
         {
@@ -34021,14 +35374,6 @@
           "componente": "web-app",
           "titulo": "Escolher a foto",
           "motivo": "sem jornada"
-        },
-        {
-          "caso": "C09",
-          "camada": "unitário",
-          "abrev": "agente",
-          "componente": "api-agente",
-          "titulo": "Foto não é guardada",
-          "motivo": ""
         },
         {
           "caso": "C09",
@@ -34109,14 +35454,6 @@
           "componente": "web-app",
           "titulo": "Foto não é guardada",
           "motivo": "sem jornada"
-        },
-        {
-          "caso": "C10",
-          "camada": "unitário",
-          "abrev": "agente",
-          "componente": "api-agente",
-          "titulo": "Arquivo não aceito",
-          "motivo": ""
         },
         {
           "caso": "C10",
@@ -34266,7 +35603,7 @@
             "unitário": [
               [
                 "agente",
-                false
+                true
               ],
               [
                 "ali",
@@ -34324,7 +35661,7 @@
             "unitário": [
               [
                 "agente",
-                false
+                true
               ],
               [
                 "ali",
@@ -34372,7 +35709,7 @@
           "camadas": {}
         }
       ],
-      "veredito": "não iniciado"
+      "veredito": "parcial"
     },
     {
       "id": "RF-IA-REGISTRO-001",
@@ -34927,8 +36264,8 @@
     "total": 60,
     "completos": 0,
     "adiados": 0,
-    "parciais": 34,
-    "nao_iniciados": 26,
+    "parciais": 37,
+    "nao_iniciados": 23,
     "cenarios": 303,
     "cenarios_ok": 33,
     "por_check": {
@@ -34950,41 +36287,41 @@
       },
       "registro": {
         "rotulo": "Registro de validação consistente (`validacao.py verificar`)",
-        "ok": 34,
+        "ok": 37,
         "aviso": 0,
-        "falha": 26,
+        "falha": 23,
         "na": 0,
         "adiado": 0
       },
       "criterios": {
         "rotulo": "Critérios de aceite com teste passando (todas as plataformas)",
         "ok": 6,
-        "aviso": 28,
+        "aviso": 31,
         "falha": 0,
-        "na": 26,
+        "na": 23,
         "adiado": 0
       },
       "status_teste": {
         "rotulo": "Status de teste `automatizado` ou acima",
         "ok": 0,
-        "aviso": 34,
-        "falha": 26,
+        "aviso": 37,
+        "falha": 23,
         "na": 0,
         "adiado": 0
       },
       "base": {
         "rotulo": "Base validada fechada e sem mudança depois (sem ⚠ revalidar)",
         "ok": 0,
-        "aviso": 34,
+        "aviso": 37,
         "falha": 0,
-        "na": 26,
+        "na": 23,
         "adiado": 0
       },
       "execucao": {
         "rotulo": "Testes que citam o RF executados e passando, em cada componente",
         "ok": 6,
-        "aviso": 27,
-        "falha": 27,
+        "aviso": 30,
+        "falha": 24,
         "na": 0,
         "adiado": 0
       },
@@ -35007,8 +36344,8 @@
       "casos": {
         "rotulo": "Cada caso de teste com teste na camada declarada (unitário, mockado, screenshot, E2E)",
         "ok": 6,
-        "aviso": 28,
-        "falha": 25,
+        "aviso": 31,
+        "falha": 22,
         "na": 1,
         "adiado": 0
       }
@@ -35019,13 +36356,13 @@
       "componente": "api-agente",
       "nome": "unit",
       "arquivo": "06-qualidade/auditorias-de-desenvolvimento/04-assistente-ia/_local/testes/api-agente__unit.xml",
-      "passou": 346,
+      "passou": 439,
       "falhou": 0,
       "pulou": 0,
-      "total": 346,
-      "sha": "7b95bf3c",
-      "data": "2026-12-24T11:21:10",
-      "comando": "node_modules/.bin/vitest run --reporter=default --reporter=junit --outputFile.junit=/home/user/my-family-pal/06-qualidade/auditorias-de-desenvolvimento/04-assistente-ia/_local/testes/api-agente__unit.xml",
+      "total": 439,
+      "sha": "f83b833d8",
+      "data": "2026-12-24T14:07:47",
+      "comando": "node_modules/.bin/vitest run --reporter=default --reporter=junit --outputFile.junit=/home/user/w-unidades/06-qualidade/auditorias-de-desenvolvimento/04-assistente-ia/_local/testes/api-agente__unit.xml",
       "codigo_saida": 0,
       "maquina": "Linux"
     }
@@ -41498,55 +42835,55 @@
       "id": "04/acesso-por-mcp",
       "completos": 0,
       "total": 9,
-      "faltam": 248
+      "faltam": 251
     },
     {
       "id": "04/acompanhamento-de-treino",
       "completos": 0,
       "total": 8,
-      "faltam": 503
+      "faltam": 506
     },
     {
       "id": "04/cardapio-por-pedido",
       "completos": 0,
       "total": 1,
-      "faltam": 41
+      "faltam": 44
     },
     {
       "id": "04/catalogo-de-ferramentas",
       "completos": 0,
       "total": 6,
-      "faltam": 55
+      "faltam": 58
     },
     {
       "id": "04/confirmacoes-e-limites",
       "completos": 0,
       "total": 15,
-      "faltam": 392
+      "faltam": 395
     },
     {
       "id": "04/conversacao",
       "completos": 0,
       "total": 18,
-      "faltam": 747
+      "faltam": 792
     },
     {
       "id": "04/planos-de-treino",
       "completos": 0,
       "total": 1,
-      "faltam": 66
+      "faltam": 69
     },
     {
       "id": "04/receita-por-foto-ou-texto",
       "completos": 0,
       "total": 1,
-      "faltam": 64
+      "faltam": 103
     },
     {
       "id": "04/registro-alimentar",
       "completos": 0,
       "total": 1,
-      "faltam": 57
+      "faltam": 60
     }
   ]
 }

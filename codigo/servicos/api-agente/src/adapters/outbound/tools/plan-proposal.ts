@@ -100,7 +100,7 @@ export const proposeWorkoutPlan: DescribeProposal = async (args, context, read):
   const isForDependent = whose?.kind === 'dependent' || (!whose && member.role === 'dependent');
   const { plan, fills } = planCommandOf(asked);
   const savedAs = (exercise: AskedExercise) => ({ ...exercise, sets: setsOf(exercise, known.get(exercise.exerciseId) as Exercise) });
-  const linesOf = ({ exercises }: AskedWorkout) => exercises.map((exercise) => fitted(lineOf(savedAs(exercise), known.get(exercise.exerciseId) as Exercise, locale), MAX_LINE));
+  const linesOf = ({ exercises }: AskedWorkout) => exercises.map((exercise) => fitted(lineOf(savedAs(exercise), known.get(exercise.exerciseId) as Exercise, context), MAX_LINE));
   return {
     content: {
       kind: 'workout_plan',

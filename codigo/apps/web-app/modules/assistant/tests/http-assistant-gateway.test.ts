@@ -1,6 +1,6 @@
 // The gateway against the contracts of codigo/contratos/agent.
 import { HttpError, type HttpRequest, type StreamingHttpClient } from '@mfp/web-networking';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { createHttpAssistantGateway } from '../src/adapters/outbound/http-assistant-gateway.ts';
 import { ConversationGoneError, NotInFamilyError } from '../src/domain/assistant-gateway.ts';
 
@@ -16,8 +16,11 @@ function http(answer: { readonly data?: unknown; readonly events?: readonly unkn
       yield* answer.events ?? [];
     },
   } as unknown as StreamingHttpClient;
-  return { requests, gateway: createHttpAssistantGateway(client) };
+  return { client, requests, gateway: createHttpAssistantGateway(client) };
 }
+
+/** What every service answers to a command. */
+const accepted = (result: Readonly<Record<string, unknown>>) => ({ data: { commandId: 'k1', status: 'completed', result } });
 
 describe('HTTP gateway of the assistant', () => {
   it('sends the request with its own id as the idempotency key', async () => {
@@ -49,8 +52,40 @@ describe('HTTP gateway of the assistant', () => {
     ]);
   });
 
+  it('sends the photo straight to the store, without the token of the person, and then its id with the request', async () => {
+    const { client, requests } = http(accepted({ attachmentId: 'photo-1', uploadUrl: 'https://store.example/photo-1?signed', expiresAt: 'x' }));
+    const uploads: [unknown, RequestInit | undefined][] = [];
+    let status = 200;
+    const gateway = createHttpAssistantGateway(client, (input, init) => {
+      uploads.push([input, init]);
+      return Promise.resolve(new Response(null, { status }));
+    });
+    const photo = new Blob(['photo'], { type: 'image/jpeg' });
+    const sending = async () => {
+      for await (const _ of gateway.send({ clientMessageId: 'q1', text: '', photo, locale: 'pt-BR' }));
+    };
+    await sending();
+    expect(requests.map(({ path, body }) => [path, body])).toEqual([
+      ['/agent/v1/commands/CreateAttachmentUpload', { contentType: 'image/jpeg', sizeBytes: 5 }],
+      ['/agent/v1/commands/SendMessage', { clientMessageId: 'q1', locale: 'pt-BR', attachmentId: 'photo-1', inputMode: 'text' }],
+    ]);
+    expect(uploads).toMatchObject([['https://store.example/photo-1?signed', { method: 'PUT', headers: { 'content-type': 'image/jpeg' }, body: photo, credentials: 'omit' }]]);
+    // Not stored: the request does not go without it.
+    status = 403;
+    await expect(sending()).rejects.toThrow('403');
+    expect(requests).toHaveLength(3);
+    // Stopped as the photo gets there: the service hears nothing.
+    status = 200;
+    const live = new AbortController();
+    const stopped = createHttpAssistantGateway(client, () => (live.abort(), Promise.resolve(new Response(null, { status }))));
+    const onUploaded = vi.fn();
+    await expect(stopped.send({ clientMessageId: 'q2', text: '', photo, locale: 'pt-BR' }, { signal: live.signal, onUploaded })[Symbol.asyncIterator]().next()).rejects.toThrow();
+    expect(onUploaded).not.toHaveBeenCalled();
+    expect(requests.filter(({ path }) => path.endsWith('SendMessage'))).toHaveLength(1);
+  });
+
   it('reads a conversation and stops an answer', async () => {
-    const { requests, gateway } = http({ data: { conversationId: 'c1', title: 'x', messages: [{ messageId: 'm', role: 'user', state: 'complete', createdAt: 'x', parts: [{ type: 'attachment' }] }] } });
+    const { requests, gateway } = http({ data: { conversationId: 'c1', title: 'x', messages: [{ messageId: 'm', role: 'user', state: 'complete', createdAt: 'x', parts: [{ type: 'viewer' }] }] } });
     expect(await gateway.conversation('c1')).toEqual({ conversationId: 'c1', messages: [{ messageId: 'm', role: 'user', state: 'complete', parts: [{ type: 'unknown' }] }] });
     await gateway.stop('c1', 'a1');
     expect(requests).toMatchObject([
@@ -125,7 +160,7 @@ describe('HTTP gateway of the assistant', () => {
   });
 
   it('sends the touch on a card', async () => {
-    const { requests, gateway } = http({ data: { state: 'confirmed' } });
+    const { requests, gateway } = http(accepted({ state: 'confirmed' }));
     expect(await gateway.decide('p1', 'confirm')).toBe('confirmed');
     expect(requests).toMatchObject([{ path: '/agent/v1/commands/ResolvePendingAction', body: { pendingActionId: 'p1', decision: 'confirm' } }]);
   });

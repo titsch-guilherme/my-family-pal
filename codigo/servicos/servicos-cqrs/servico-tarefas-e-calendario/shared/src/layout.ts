@@ -16,7 +16,7 @@ export const mainSk = (kind: DocKind, id: string): string => (kind === 'MARK' ? 
 
 /** Sort keys of the copies of a document, besides the main item. */
 export const copySks = (doc: AnyDoc): string[] => {
-  if (doc.kind === 'TASK') return doc.finished ? [] : [`OPEN#${doc.id}`];
+  if (doc.kind === 'TASK') return doc.finished || doc.deleted ? [] : [`OPEN#${doc.id}`];
   if (doc.kind !== 'MARK') return [];
   const date = parseKey(doc.id)?.date ?? null;
   const day = shownOn(doc, date);
