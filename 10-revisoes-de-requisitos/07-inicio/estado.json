@@ -1,6 +1,6 @@
 {
   "modulo": "07-inicio",
-  "atualizado": "2026-12-23T20:58:13",
+  "atualizado": "2026-12-23T21:28:52",
   "itens": {
     "MOD:07-inicio": {
       "tipo": "MOD",
@@ -916,6 +916,20 @@
           "hash": "1ebc4632f3c3592a",
           "hash_anterior": "ba41e217484b7d29",
           "feedback": "correção mecânica (DEC-054: correção mecânica; nenhum texto mudou); DIV-513"
+        },
+        {
+          "rodada": "2026-12-22-r11",
+          "data": "2026-12-23",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-810: os textos novos da r31 do 03 entram no catálogo nos PRs de código de cada capacidade",
+          "divergencias": [
+            "DIV-538"
+          ],
+          "hash": "fd9e1d08c7bf4e7f",
+          "hash_anterior": "1ebc4632f3c3592a",
+          "feedback": "correção mecânica (DEC-810: os textos novos da r31 do 03 entram no catálogo nos PRs de código de cada capacidade); DIV-538"
         }
       ],
       "decisao": "aprovado",
@@ -923,7 +937,7 @@
       "data": "2026-12-23",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "1ebc4632f3c3592a"
+      "hash": "fd9e1d08c7bf4e7f"
     },
     "CT:RF-INI-ATALHO-001": {
       "tipo": "CT",
@@ -2585,6 +2599,26 @@
       "percentual": 100.0,
       "bloqueios": 0,
       "arquivo": "2026-12-22-auditoria.html",
+      "aprovados": {
+        "MOD": 1,
+        "PQ": 20,
+        "RF": 27,
+        "CAP": 4,
+        "ART": 1,
+        "CT": 27,
+        "TELA": 2,
+        "COMP": 16,
+        "ADR": 6
+      }
+    },
+    {
+      "data": "2026-12-23",
+      "gerado_em": "2026-12-23T21:23:00",
+      "total_rf": 27,
+      "prontos": 27,
+      "percentual": 100.0,
+      "bloqueios": 0,
+      "arquivo": "2026-12-23-auditoria.html",
       "aprovados": {
         "MOD": 1,
         "PQ": 20,

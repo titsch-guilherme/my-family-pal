@@ -8,7 +8,8 @@
     },
     "GetFood": {
       "kinds": [
-        "food"
+        "food",
+        "foodmeals"
       ],
       "item": {
         "kind": "food",
@@ -83,6 +84,14 @@
         "guide",
         "recipe",
         "targets"
+      ]
+    },
+    "GetHomeNutritionSummary": {
+      "kinds": [
+        "entry",
+        "targets",
+        "menu",
+        "recipe"
       ]
     }
   }

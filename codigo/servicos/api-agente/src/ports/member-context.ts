@@ -13,3 +13,8 @@ export interface MemberContextReader {
   /** `undefined`: the person has no account yet or is in no family. */
   read(caller: Caller): Promise<MemberContext | undefined>;
 }
+
+export interface DependentsReader {
+  /** Ids of the dependents this person is responsible for now (QRY-ListFamilyMembers, `isGuardianOf`). */
+  dependentsOf(caller: Caller, member: MemberContext): Promise<readonly string[]>;
+}
