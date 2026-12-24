@@ -169,9 +169,8 @@ export function calorieSplit(per: Pick<Macros, 'proteinG' | 'carbsG' | 'fatG'>):
   return { carbs: floors[0]!, protein: floors[1]!, fat: floors[2]! };
 }
 
-export interface NewFamilyFoodInput {
-  readonly foodId: string;
-  readonly familyId: string;
+/** A food as a person describes it, by 100 g (or mL) or by the label's serving. */
+export interface DescribedFood {
   readonly name: string;
   readonly brand?: string | undefined;
   readonly barcode?: string | undefined;
@@ -183,13 +182,18 @@ export interface NewFamilyFoodInput {
   readonly measures?: ReadonlyArray<MeasureInput> | undefined;
   readonly allergens?: ReadonlyArray<string> | undefined;
   readonly notForDiets?: ReadonlyArray<string> | undefined;
+}
+
+export interface NewFamilyFoodInput extends DescribedFood {
+  readonly foodId: string;
+  readonly familyId: string;
   readonly createdBy: string;
   readonly now: Date;
   readonly nextId: () => string;
 }
 
-/** CMD-CreateFood (RF-ALI-ALIMENTO-005, -011, -012, -013, -016; RF-ALI-RESTRICAO-006). */
-export function newFamilyFood(input: NewFamilyFoodInput): FamilyFood {
+/** The described food with the checks of the catalog, as the items keep it: per 100. */
+export function foodValuesOf(input: DescribedFood, nextId: () => string): FoodValues {
   const perServing = input.basis.kind === 'perServing';
   const serving = input.basis.servingAmount ?? 0;
   if (perServing && !(serving > 0)) fail('invalid-serving', 'The label serving must be greater than 0.');
@@ -202,11 +206,8 @@ export function newFamilyFood(input: NewFamilyFoodInput): FamilyFood {
     if (named >= 0) measureInputs[named] = { ...measureInputs[named]!, baseAmount: serving };
     else measureInputs.unshift({ kind: 'serving', baseAmount: serving });
   }
-  const measures = checkMeasures(measureInputs, input.nextId);
-  const at = input.now.toISOString();
+  const measures = checkMeasures(measureInputs, nextId);
   return {
-    foodId: input.foodId,
-    familyId: input.familyId,
     name: cleanText(input.name, NAME_MAX, 'invalid-food-name', 'The food name'),
     brand: input.brand === undefined ? null : cleanText(input.brand, BRAND_MAX, 'invalid-brand', 'The brand'),
     barcode: checkBarcode(input.barcode),
@@ -217,6 +218,16 @@ export function newFamilyFood(input: NewFamilyFoodInput): FamilyFood {
     measures,
     defaultMeasureId: (measures.find((m) => m.kind === 'serving') ?? measures[0])?.measureId ?? null,
     ...checkAllergens(input.allergens, input.notForDiets),
+  };
+}
+
+/** CMD-CreateFood (RF-ALI-ALIMENTO-005, -011, -012, -013, -016; RF-ALI-RESTRICAO-006). */
+export function newFamilyFood(input: NewFamilyFoodInput): FamilyFood {
+  const at = input.now.toISOString();
+  return {
+    foodId: input.foodId,
+    familyId: input.familyId,
+    ...foodValuesOf(input, input.nextId),
     fromBaseFoodId: null,
     verified: false,
     createdBy: input.createdBy,

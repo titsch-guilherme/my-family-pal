@@ -16,6 +16,7 @@ import type { Construct } from 'constructs';
 import type { EnvConfig } from '../../envs/_schema.ts';
 import { serviceDist } from '../paths.ts';
 import { SERVICE } from './alimentacao-data-stack.ts';
+import { BATCH_WORKER_TIMEOUT, catalogBatches } from './catalog-batches.ts';
 import { eventSource, outboxRelay, projectorQueue, pseudonymSecretAccess, serviceAlarms, serviceFunctions, serviceRoutes, type ServiceFunctionFactory } from './cqrs-service.ts';
 import { grantManagement, managementRoutes, managementVariables, type ManagementAccess } from './management-access.ts';
 import type { AlarmTarget } from '../observability/alarms.ts';
@@ -113,23 +114,35 @@ export class AlimentacaoStack extends Stack {
     // Routes (ADR-0018 paths), all behind the JWT authorizer.
     serviceRoutes({ api: props.api, authorizer: props.authorizer, slug: SLUG, command, query });
 
-    if (props.management) this.baseCatalogManagement(props.management, props.writeTable, fn, pseudonym);
+    if (props.management) this.baseCatalogManagement(config, props.management, props, fn, pseudonym);
   }
 
   /** The operators' functions (RF-BKO-CATBASE-*, ADR-0061): apart from the families' ones, with only the base catalog in reach. */
   private baseCatalogManagement(
+    config: EnvConfig,
     management: ManagementAccess,
-    writeTable: dynamodb.ITableV2,
+    { writeTable, key, alarms }: AlimentacaoStackProps,
     fn: ServiceFunctionFactory,
     pseudonym: ReturnType<typeof pseudonymSecretAccess>,
   ): void {
-    const variables = { ...managementVariables(this, management), ...pseudonym.variables };
+    const batches = catalogBatches(this, {
+      prefix: `mfp-${config.name}-${SERVICE}`,
+      origins: (config.backoffice?.logouts ?? []).map((url) => new URL(url).origin),
+      alarms,
+      service: SERVICE,
+    });
+    const variables = { ...managementVariables(this, management), ...batches.variables, ...pseudonym.variables };
     const command = fn('ManagementCommand', serviceDist(SERVICE, 'command-side', 'management'), 'index.handler', { TABLE_NAME: writeTable.tableName, ...variables });
     const query = fn('ManagementQuery', serviceDist(SERVICE, 'query-side', 'management'), 'index.handler', { TABLE_NAME: writeTable.tableName, WRITE_TABLE_NAME: writeTable.tableName, ...variables }, 20);
     for (const [side, handler] of [['command', command], ['query', query]] as const) {
       grantManagement(handler, side, management);
       pseudonym.grantRead(handler);
     }
+    batches.grantStart(command);
+    batches.grantReports(query);
+    const worker = fn('CatalogBatch', serviceDist(SERVICE, 'command-side', 'catalog-batch'), 'index.handler', { TABLE_NAME: writeTable.tableName, ...batches.variables, ...pseudonym.variables }, BATCH_WORKER_TIMEOUT);
+    batches.runWith(worker, key);
+    pseudonym.grantRead(worker);
     // Operators sign in to another pool: whatever goes wrong here, no family's partition is in reach.
     const allow = (handler: lambda.Function, actions: string[], partitions: string[]) =>
       handler.addToRolePolicy(
@@ -139,7 +152,8 @@ export class AlimentacaoStack extends Stack {
           conditions: { 'ForAllValues:StringLike': { 'dynamodb:LeadingKeys': partitions } },
         }),
       );
-    allow(command, ['GetItem', 'PutItem', 'DeleteItem'], ['CATALOG#*', 'IDEMP#*']);
+    allow(command, ['GetItem', 'PutItem', 'DeleteItem', 'UpdateItem'], ['CATALOG#*', 'IDEMP#*']);
+    allow(worker, ['GetItem', 'BatchGetItem', 'Query', 'PutItem', 'BatchWriteItem', 'DeleteItem'], ['CATALOG#*']);
     allow(query, ['GetItem', 'BatchGetItem', 'Query'], ['CATALOG#*']);
     managementRoutes(management, SLUG, { command, query });
   }

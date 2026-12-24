@@ -12,9 +12,11 @@ import {
   checkNutrients,
   checkPer100,
   cleanText,
+  foodValuesOf,
   round1,
   scaleNutrients,
   servingToPer100,
+  type DescribedFood,
   type FoodState,
   type FoodValues,
   type Macros,
@@ -105,14 +107,16 @@ const keepUnchanged = (stored: Macros, given: Macros): Macros => {
 };
 
 /** The values given for 100 g (or mL) or for the label's serving, as the item keeps them: per 100. */
-const valuesPer100 = (item: BaseItem, changes: BaseItemChanges): Pick<BaseItem, 'per100' | 'nutrientsPer100'> => {
+const valuesPer100 = (item: BaseItem, changes: BaseItemChanges, keepsNutrients: boolean): Pick<BaseItem, 'per100' | 'nutrientsPer100'> => {
   const perServing = changes.basis?.kind === 'perServing';
   const serving = changes.basis?.servingAmount ?? 0;
   if (perServing && !(serving > 0)) invalid('invalid-serving', 'The label serving must be greater than 0.');
   const { values, nutrients } = changes;
   return {
     per100: values ? keepUnchanged(item.per100, checkPer100(perServing ? servingToPer100(values, serving) : values)) : item.per100,
-    nutrientsPer100: nutrients ? checkNutrients(perServing ? scaleNutrients(nutrients, 100 / serving) : nutrients) : item.nutrientsPer100,
+    nutrientsPer100: nutrients
+      ? { ...(keepsNutrients ? item.nutrientsPer100 : {}), ...checkNutrients(perServing ? scaleNutrients(nutrients, 100 / serving) : nutrients) }
+      : item.nutrientsPer100,
   };
 };
 
@@ -147,14 +151,15 @@ const kindOf = (changes: ReadonlyArray<FieldChange>, after: BaseItem): BaseChang
 
 /**
  * RF-BKO-CATBASE-005: a correction. A new nutritional value drops the seal, unless the operator checked the label, which
- * gives it (RN-BKO-CATBASE-004, -007). `undefined` when nothing changes.
+ * gives it (RN-BKO-CATBASE-004, -007). `undefined` when nothing changes. `keepsNutrients`: the nutrients that `changes`
+ * does not name stay, instead of leaving the item.
  */
-export function reviseItem(item: BaseItem, changes: BaseItemChanges, labelChecked: boolean, nextId: () => string): ItemRevision | undefined {
+export function reviseItem(item: BaseItem, changes: BaseItemChanges, labelChecked: boolean, nextId: () => string, keepsNutrients = false): ItemRevision | undefined {
   const measures = changes.measures ? checkMeasures(changes.measures, nextId) : item.measures;
   const keepsDefault = measures.some((m) => m.measureId === item.defaultMeasureId);
   const edited: BaseItem = {
     ...item,
-    ...valuesPer100(item, changes),
+    ...valuesPer100(item, changes, keepsNutrients),
     name: changes.name === undefined ? item.name : cleanText(changes.name, NAME_MAX, 'invalid-food-name', 'The food name'),
     brand: changes.brand == null ? (changes.brand === null ? null : item.brand) : cleanText(changes.brand, BRAND_MAX, 'invalid-brand', 'The brand'),
     barcode: changes.barcode === undefined ? item.barcode : checkBarcode(changes.barcode),
@@ -166,7 +171,17 @@ export function reviseItem(item: BaseItem, changes: BaseItemChanges, labelChecke
     active: changes.status === undefined ? item.active : changes.status === 'active',
   };
   const losesSeal = differences(item, edited).some(isNutritional);
-  const next = { ...edited, verified: labelChecked || (item.verified && !losesSeal) };
-  const fields = differences(item, next);
-  return fields.length === 0 ? undefined : { item: next, change: kindOf(fields, next), changes: fields };
+  return revisionTo(item, { ...edited, verified: labelChecked || (item.verified && !losesSeal) });
+}
+
+/** The change that takes the item to `next`; `undefined` when they are the same. */
+export function revisionTo(item: BaseItem, next: BaseItem): ItemRevision | undefined {
+  const changes = differences(item, next);
+  return changes.length === 0 ? undefined : { item: next, change: kindOf(changes, next), changes };
+}
+
+/** An item an operator adds. It comes without the seal (RN-BKO-CATBASE-007). */
+export function createItem(food: DescribedFood, origin: BaseOrigin, active: boolean, nextId: () => string): ItemRevision {
+  const item: BaseItem = { foodId: nextId(), ...foodValuesOf(food, nextId), active, verified: false, source: origin };
+  return { item, change: 'created', changes: [] };
 }
