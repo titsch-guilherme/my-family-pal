@@ -200,9 +200,9 @@ test('[RF-INI-PAINEL-001][RF-INI-PAINEL-002][RF-INI-PAINEL-003][RF-INI-PAINEL-00
 
   await test.step('três receitas, a meta de 2.100 kcal da Marina e o cardápio da semana em rascunho', async () => {
     await nav(page).getByRole('link', { name: 'Alimentação' }).click();
-    await newRecipe(page, { name: 'Banana amassada', category: 'Café da manhã', query: 'banana', food: 'Bananas, raw', grams: 240 });
-    await newRecipe(page, { name: 'Frango grelhado', category: 'Almoço e jantar', query: 'chicken breast', food: 'Chicken, broiler or fryers, breast, skinless, boneless, meat only, cooked, grilled', grams: 300 });
-    await newRecipe(page, { name: 'Iogurte com aveia', category: 'Lanches', query: 'yogurt', food: 'Yogurt, plain, nonfat', grams: 300 });
+    await newRecipe(page, { name: 'Banana amassada', category: 'Café da manhã', query: 'banana', food: 'Bananas, cruas', grams: 240 });
+    await newRecipe(page, { name: 'Frango grelhado', category: 'Almoço e jantar', query: 'peito de frango grelhado', food: 'Frango, peito, sem pele, sem osso, só a carne, grelhado', grams: 300 });
+    await newRecipe(page, { name: 'Iogurte com aveia', category: 'Lanches', query: 'iogurte natural desnatado', food: 'Iogurte, natural, desnatado', grams: 300 });
     await setTarget(page, 2100);
     await setTarget(ruiPage, 1800);
     await nav(page).getByRole('link', { name: 'Cardápio' }).click();

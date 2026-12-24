@@ -375,7 +375,6 @@ CLASSES = {
     "config": ("two-step", True, False, False),
 }
 CONFIRM_OVERRIDE = {
-    "AdminRevealSensitiveData": "none",
     "AdminCreateCatalogBatchUpload": "none",
     "AdminSubmitCatalogBatch": "batch-preview",
     "AdminUndoCatalogBatch": "batch-preview",

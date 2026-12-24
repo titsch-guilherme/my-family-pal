@@ -87,6 +87,7 @@ const PUBLIC_ROUTES = {
 
 /** Functions allowed to write the write table of their service (policy id prefix in the service stack). */
 // BaseCatalogLoad: the base food catalog load applied at deploy, partition CATALOG#base only (ADR-0074 item 3).
+// AdminCommand: the commands of the backoffice, one function per service that has them (ADR-0061).
 const WRITE_TABLE_WRITERS = ['Command', 'AdminCommand', 'TestAccountPurge', 'InviteExpiry', 'Notifications', 'BaseCatalogLoad'];
 const WRITE_ACTIONS = ['dynamodb:PutItem', 'dynamodb:UpdateItem', 'dynamodb:DeleteItem', 'dynamodb:BatchWriteItem'];
 

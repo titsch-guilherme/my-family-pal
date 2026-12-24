@@ -81,7 +81,7 @@ Schemas: [`codigo/contratos/family/admin/`](../../../codigo/contratos/family/adm
 
 | ID | Papéis | Entrada principal | Eventos | Confirmação | Ferramenta MCP | Requisitos |
 |---|---|---|---|---|---|---|
-| `CMD-AdminRevealSensitiveData` | Admin da plataforma, Suporte | `familyId`, `memberId` | `EVT-SensitiveDataRevealed` | nenhuma | `reveal_sensitive_data` | RF-BKO-VISAO-005, RF-BKO-MCP-005 |
+| `CMD-AdminRevealSensitiveData` | Admin da plataforma, Suporte | `familyId`, `memberId` | `EVT-SensitiveDataRevealed` | duas etapas | `reveal_sensitive_data` | RF-BKO-VISAO-005, RF-BKO-MCP-005 |
 | `CMD-AdminBlockUser` | Admin da plataforma, Suporte | `userId` | `EVT-UserBlocked` | duas etapas | `block_user` | RF-BKO-ACAO-001, RF-BKO-API-006 |
 | `CMD-AdminUnblockUser` | Admin da plataforma, Suporte | `userId` | `EVT-UserUnblocked` | duas etapas | `unblock_user` | RF-BKO-ACAO-001, RF-BKO-ACAO-009, RF-BKO-API-006 |
 | `CMD-AdminBlockFamily` | Admin da plataforma, Suporte | `familyId` | `EVT-FamilyBlocked` | duas etapas | `block_family` | RF-BKO-ACAO-002, RF-BKO-API-006 |
@@ -130,8 +130,8 @@ Schemas: [`codigo/contratos/nutrition/admin/`](../../../codigo/contratos/nutriti
 |---|---|---|---|---|---|---|
 | `CMD-AdminGenerateWeeklyMenu` (espelho de `CMD-GenerateWeeklyMenu`) | Admin da plataforma, Suporte | `familyId`, `weekStart`, `replaceExisting`, `options` | `EVT-WeeklyMenuGenerated` | duas etapas | `admin_generate_weekly_menu` | RF-BKO-API-003 |
 | `CMD-AdminUpdateMenuMeal` (espelho de `CMD-UpdateMenuMeal`) | Admin da plataforma, Suporte | `familyId`, `menuId`, `date`, `meal`, `recipeId`, `servings`, `leftoverOf` | `EVT-WeeklyMenuUpdated` | duas etapas | `admin_update_menu_meal` | RF-BKO-API-003 |
-| `CMD-AdminCreateRecipe` (espelho de `CMD-CreateRecipe`) | Admin da plataforma, Suporte | `familyId`, `name`, `servings`, `meals`, `ingredients`, `instructions`, `prepMinutes` | `EVT-RecipeCreated` | duas etapas | `admin_create_recipe` | RF-BKO-API-004 |
-| `CMD-AdminUpdateRecipe` (espelho de `CMD-UpdateRecipe`) | Admin da plataforma, Suporte | `familyId`, `recipeId`, `name`, `servings`, `meals`, `ingredients`, `instructions`, `prepMinutes` | `EVT-RecipeUpdated` | duas etapas | `admin_update_recipe` | RF-BKO-API-004 |
+| `CMD-AdminCreateRecipe` (espelho de `CMD-CreateRecipe`) | Admin da plataforma, Suporte | `familyId`, `name`, `servings`, `meals`, `ingredients`, `instructions`, `prepMinutes`, `locale` | `EVT-RecipeCreated` | duas etapas | `admin_create_recipe` | RF-BKO-API-004 |
+| `CMD-AdminUpdateRecipe` (espelho de `CMD-UpdateRecipe`) | Admin da plataforma, Suporte | `familyId`, `recipeId`, `name`, `servings`, `meals`, `ingredients`, `instructions`, `prepMinutes`, `locale` | `EVT-RecipeUpdated` | duas etapas | `admin_update_recipe` | RF-BKO-API-004 |
 | `CMD-AdminDeleteRecipe` (espelho de `CMD-DeleteRecipe`) | Admin da plataforma, Suporte | `familyId`, `recipeId` | `EVT-RecipeDeleted` | duas etapas | `admin_delete_recipe` | RF-BKO-API-004 |
 | `CMD-AdminCreateFood` (espelho de `CMD-CreateFood`) | Admin da plataforma, Suporte | `familyId`, `name`, `brand`, `barcode`, `state`, `category`, `basis`, `values`, `nutrients`, `measures`, `allergens`, `notForDiets` | `EVT-FoodCreated` | duas etapas | `admin_create_food` | RF-BKO-API-005 |
 | `CMD-AdminUpdateFood` (espelho de `CMD-UpdateFood`) | Admin da plataforma, Suporte | `familyId`, `foodId`, `name`, `brand`, `category`, `values`, `nutrients`, `measures` | `EVT-FoodUpdated` | duas etapas | `admin_update_food` | RF-BKO-API-005 |
@@ -153,8 +153,8 @@ Schemas: [`codigo/contratos/nutrition/admin/`](../../../codigo/contratos/nutriti
 | `QRY-AdminGetWeeklyMenu` (espelho de `QRY-GetWeeklyMenu`) | Admin da plataforma, Suporte, Leitura | `familyId`, `weekStart`, `date`, `versions` | sim | não | `admin_get_weekly_menu` | RF-BKO-API-003 |
 | `QRY-AdminSearchRecipes` (espelho de `QRY-SearchRecipes`) | Admin da plataforma, Suporte, Leitura | `familyId`, `text`, `meal`, `cursor`, `versions` | sim | não | `admin_search_recipes` | RF-BKO-API-004 |
 | `QRY-AdminGetRecipe` (espelho de `QRY-GetRecipe`) | Admin da plataforma, Suporte, Leitura | `familyId`, `recipeId`, `minVersion`, `versions` | sim | não | `admin_get_recipe` | RF-BKO-API-004 |
-| `QRY-AdminSearchFoods` (espelho de `QRY-SearchFoods`) | Admin da plataforma, Suporte, Leitura | `familyId`, `text`, `category`, `cursor`, `versions` | sim | não | `admin_search_foods` | RF-BKO-API-005 |
-| `QRY-AdminGetFood` (espelho de `QRY-GetFood`) | Admin da plataforma, Suporte, Leitura | `familyId`, `foodId`, `minVersion`, `versions` | sim | não | `admin_get_food` | RF-BKO-API-005 |
+| `QRY-AdminSearchFoods` (espelho de `QRY-SearchFoods`) | Admin da plataforma, Suporte, Leitura | `familyId`, `text`, `category`, `cursor`, `locale`, `versions` | sim | não | `admin_search_foods` | RF-BKO-API-005 |
+| `QRY-AdminGetFood` (espelho de `QRY-GetFood`) | Admin da plataforma, Suporte, Leitura | `familyId`, `foodId`, `locale`, `minVersion`, `versions` | sim | não | `admin_get_food` | RF-BKO-API-005 |
 | `QRY-AdminGetMemberMacroTargets` (espelho de `QRY-GetMemberMacroTargets`) | Admin da plataforma, Suporte, Leitura | `familyId`, `memberId`, `includeHistory`, `minVersion`, `versions` | sim | sim | `admin_get_member_macro_targets` | RF-BKO-API-005 |
 | `QRY-AdminGetDietaryRestrictions` (espelho de `QRY-GetDietaryRestrictions`) | Admin da plataforma, Suporte, Leitura | `familyId`, `memberId`, `minVersion`, `versions` | sim | sim | `admin_get_dietary_restrictions` | RF-BKO-API-005 |
 | `QRY-AdminGetFoodDiary` (espelho de `QRY-GetFoodDiary`) | Admin da plataforma, Suporte, Leitura | `familyId`, `memberId`, `date`, `versions` | sim | sim | `admin_get_food_diary` | RF-BKO-API-005 |

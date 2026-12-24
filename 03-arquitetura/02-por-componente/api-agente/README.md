@@ -115,6 +115,7 @@ As ações disponíveis estão na [situação do serviço](../../../codigo/servi
 - Chama somente `https://<api do ambiente>/api/<servico>/v1/...` (lista de hosts permitidos); sem ferramenta HTTP genérica.
 - Cabeçalhos: `Authorization` (token do usuário), `Idempotency-Key` (uma por ação confirmada/executada), `X-Correlation-Id`, `X-Conversation-Id`, `X-Time-Zone` (o fuso do aparelho, repassado), `traceparent`. O serviço grava `actor.via=agent` e o `conversationId` a partir de `X-Conversation-Id` (`RNF-AGENTE-SEG-016`, ADR-0072 §1).
 - Resultados das queries entram no contexto do modelo delimitados como dados; campos sensíveis só quando a tarefa exige.
+- **Idioma fixado pelo executor (DEC-347):** as ferramentas cujo contrato tem `locale` (`search_foods`, `get_food`, `log_food`, `log_planned_meal`, `create_recipe`, `update_recipe`, `add_food_to_family_catalog`) recebem o `locale` da conversa (`CMD-SendMessage`), fixado pelo executor como o `familyId`; o modelo não o escolhe. Assim a busca acha "ovo" pelo nome pt-BR e o que o assistente registra guarda o nome no idioma de quem conversa, como nos apps (ADR-0075 opção D).
 
 ## Estado e cache
 
