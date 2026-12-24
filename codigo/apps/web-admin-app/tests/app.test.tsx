@@ -31,16 +31,16 @@ async function renderApp(path: string, options: { anonymous?: boolean } = {}) {
 }
 
 describe('app composition', () => {
-  it('registers the three modules with a sorted menu', () => {
-    expect(ADMIN_MODULES.map((m) => m.module.id)).toEqual(['users-families', 'catalog', 'assistant-monitoring']);
-    expect(adminNavEntries().map((e) => e.to)).toEqual(['/families', '/catalog', '/assistant-monitoring']);
+  it('registers the modules with a sorted menu', () => {
+    expect(ADMIN_MODULES.map((m) => m.module.id)).toEqual(['users-families', 'catalog', 'assistant-monitoring', 'operator-access']);
+    expect(adminNavEntries(ADMIN_MODULES, { roles: ['platform-admin'] }).map((e) => e.to)).toEqual(['/families', '/catalog', '/assistant-monitoring', '/operators']);
   });
 
   it('root redirects to users and families, with side navigation', async () => {
     await renderApp('/');
     expect(await screen.findByRole('heading', { name: 'Usuários e famílias' })).toBeTruthy();
     const nav = screen.getByRole('navigation', { name: 'Navegação do backoffice' });
-    expect(nav.textContent).toContain('Catálogo base');
+    expect(nav.textContent).toBe('My Family PalBackoffice · localBuscaCatálogoUso do assistenteOperadoresRRafaAdministrador da plataformaSair');
   });
 
   it('mounts the placeholder modules', async () => {

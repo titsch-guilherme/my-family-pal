@@ -1,0 +1,218 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://my-family-pal.com/contracts/planner/commands/CreateRoutine.v1.json",
+  "title": "CreateRoutine",
+  "description": "Cria uma rotina para um ou mais membros, nas partes do dia escolhidas. Não acumula, não cobra e não tem lembrete.",
+  "x-contract": {
+    "id": "CMD-CreateRoutine",
+    "service": "planner",
+    "route": "POST /api/planner/v1/commands/CreateRoutine",
+    "authorization": "adulto da família",
+    "events": [
+      "EVT-TaskCreated",
+      "EVT-TaskTemplateSaved"
+    ],
+    "aggregateId": "seriesId",
+    "requirements": [
+      "RF-TAR-ROTINA-001",
+      "RF-TAR-ROTINA-003",
+      "RF-TAR-MODELO-002",
+      "RF-TAR-ESTRELA-001",
+      "RF-TAR-HABITO-003"
+    ]
+  },
+  "x-assistant": {
+    "exposed": true,
+    "tool": "create_routine",
+    "confirmation": "simple",
+    "description": "Cria uma rotina para um ou mais membros, nas partes do dia escolhidas. Não acumula, não cobra e não tem lembrete."
+  },
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "familyId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "description": "Identificador opaco (ULID)."
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 60,
+      "pattern": "^\\S(.*\\S)?$",
+      "description": "1 a 60 caracteres, sem espaços nas pontas."
+    },
+    "icon": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9-]*$",
+      "maxLength": 40,
+      "description": "Id do ícone do conjunto do app (ex.: `trash`). Sem ele, vale o ícone padrão. Decorativo: o leitor de tela lê só o título."
+    },
+    "description": {
+      "type": "string",
+      "maxLength": 500,
+      "description": "Até 500 caracteres."
+    },
+    "memberIds": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 64,
+        "description": "Membro da família (ULID)."
+      },
+      "minItems": 1,
+      "maxItems": 20,
+      "uniqueItems": true,
+      "description": "Um ou mais membros da família."
+    },
+    "recurrence": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "mode": {
+              "const": "scheduled"
+            },
+            "frequency": {
+              "const": "daily"
+            },
+            "interval": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 30,
+              "description": "A cada N; de 1 a 30."
+            },
+            "until": {
+              "type": "string",
+              "format": "date",
+              "description": "Última data em que pode se repetir. Sem ela, não termina."
+            }
+          },
+          "required": [
+            "mode",
+            "frequency",
+            "interval"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "mode": {
+              "const": "scheduled"
+            },
+            "frequency": {
+              "const": "weekly"
+            },
+            "interval": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 12,
+              "description": "A cada N; de 1 a 12."
+            },
+            "weekdays": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "enum": [
+                  "MO",
+                  "TU",
+                  "WE",
+                  "TH",
+                  "FR",
+                  "SA",
+                  "SU"
+                ]
+              },
+              "minItems": 1,
+              "maxItems": 7,
+              "uniqueItems": true,
+              "description": "Dias da semana."
+            },
+            "until": {
+              "type": "string",
+              "format": "date",
+              "description": "Última data em que pode se repetir. Sem ela, não termina."
+            }
+          },
+          "required": [
+            "mode",
+            "frequency",
+            "interval",
+            "weekdays"
+          ]
+        }
+      ],
+      "description": "Repetição da rotina (RN-TAR-ROTINA-002)."
+    },
+    "dayParts": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": [
+          "morning",
+          "afternoon",
+          "evening"
+        ],
+        "description": "Parte do dia, pelas janelas do cardápio (RN-TAR-QUADRO-002)."
+      },
+      "minItems": 1,
+      "maxItems": 3,
+      "uniqueItems": true,
+      "description": "Uma marcação para cada parte (RN-TAR-ROTINA-003)."
+    },
+    "startDate": {
+      "type": "string",
+      "format": "date",
+      "description": "Data de início; o app manda a de hoje se a pessoa não mudar."
+    },
+    "stars": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 10,
+      "description": "Estrelas que a tarefa vale; 0 não mostra nada (RN-TAR-ESTRELA-001)."
+    },
+    "durationMinutes": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 180,
+      "description": "Duração em minutos, para o cronômetro (RN-TAR-HABITO-007)."
+    },
+    "saveAsTemplate": {
+      "type": "boolean",
+      "description": "Guarda também na caixa de tarefas."
+    }
+  },
+  "required": [
+    "familyId",
+    "title",
+    "memberIds",
+    "recurrence",
+    "dayParts",
+    "startDate"
+  ],
+  "x-result": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "seriesId": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 64,
+        "description": "Série da tarefa (ULID)."
+      },
+      "templateId": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 64,
+        "description": "Modelo criado."
+      }
+    },
+    "required": [
+      "seriesId"
+    ]
+  }
+}

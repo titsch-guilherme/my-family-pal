@@ -3,6 +3,7 @@ import type { getAssistantStartHandler } from './get-assistant-start.ts';
 import type { listMyActionsHandler } from './list-my-actions.ts';
 import type { resolvePendingActionHandler } from './resolve-pending-action.ts';
 import type { sendMessageHandler } from './send-message.ts';
+import type { undoActionHandler } from './undo-action.ts';
 
 /** Use cases the input adapter exposes. */
 export interface Handlers {
@@ -11,4 +12,5 @@ export interface Handlers {
   readonly listMyActions: ReturnType<typeof listMyActionsHandler>;
   readonly resolvePendingAction: ReturnType<typeof resolvePendingActionHandler>;
   readonly sendMessage: ReturnType<typeof sendMessageHandler>;
+  readonly undoAction: ReturnType<typeof undoActionHandler>;
 }

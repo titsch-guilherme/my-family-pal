@@ -1,0 +1,40 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://my-family-pal.com/contracts/planner/events/TaskDeleted.v1.json",
+  "title": "TaskDeleted",
+  "description": "Tarefa excluída. Schema do campo `data` do envelope.",
+  "x-contract": {
+    "id": "EVT-TaskDeleted",
+    "service": "planner",
+    "type": "mfp.planner.TaskDeleted.v1",
+    "envelope": "CloudEvents 1.0 (03-arquitetura/01-sistema/03-cqrs-e-eventos, seção 4)",
+    "consumers": [
+      "projeções"
+    ],
+    "requirements": [
+      "RF-TAR-QUADRO-008"
+    ]
+  },
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "seriesId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "description": "Série da tarefa (ULID)."
+    },
+    "scope": {
+      "type": "string",
+      "enum": [
+        "this",
+        "thisAndFollowing",
+        "all"
+      ]
+    }
+  },
+  "required": [
+    "seriesId",
+    "scope"
+  ]
+}

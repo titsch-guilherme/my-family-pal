@@ -10,7 +10,7 @@ atualizado: 2026-12-23
 
 Remote Module Federation do web-app. Assistente da família (chat e confirmações). Origem: `01-requisitos-funcionais/04-assistente-ia/capacidades/*`.
 
-**Estado:** início e conversa em tempo real, cartões de confirmação e de visualização, "Conversas" e "Ações do assistente". Ainda não têm tela: foto, ditado, "Desfazer", avaliação da resposta, propostas, cartões de escolha, o modo treino e o cartão do treino concluído. Um tipo de parte que esta versão não conhece fica fora da conversa: nunca aparece o dado cru.
+**Estado:** início e conversa em tempo real, cartões de confirmação, de proposta, de escolha e de visualização, "Desfazer", avaliação da resposta, "Conversas" e "Ações do assistente". Ainda não têm tela: foto, ditado, o modo treino e o cartão do treino concluído. Um tipo de parte que esta versão não conhece fica fora da conversa: nunca aparece o dado cru.
 
 | Camada | Arquivo |
 |---|---|

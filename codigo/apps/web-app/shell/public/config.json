@@ -12,7 +12,8 @@
     "menu": "http://localhost:3106/app/remotes/menu/mf-manifest.json",
     "workouts": "http://localhost:3107/app/remotes/workouts/mf-manifest.json",
     "goals": "http://localhost:3108/app/remotes/goals/mf-manifest.json",
-    "assistant": "http://localhost:3109/app/remotes/assistant/mf-manifest.json"
+    "assistant": "http://localhost:3109/app/remotes/assistant/mf-manifest.json",
+    "onboarding": "http://localhost:3110/app/remotes/onboarding/mf-manifest.json"
   },
   "flags": { "dev.fakeAdapters": true },
   "telemetry": { "sink": "console", "sampleRate": 1 }

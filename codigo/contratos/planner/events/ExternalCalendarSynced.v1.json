@@ -1,0 +1,49 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://my-family-pal.com/contracts/planner/events/ExternalCalendarSynced.v1.json",
+  "title": "ExternalCalendarSynced",
+  "description": "Agenda conectada atualizada (só contagens). Schema do campo `data` do envelope.",
+  "x-contract": {
+    "id": "EVT-ExternalCalendarSynced",
+    "service": "planner",
+    "type": "mfp.planner.ExternalCalendarSynced.v1",
+    "envelope": "CloudEvents 1.0 (03-arquitetura/01-sistema/03-cqrs-e-eventos, seção 4)",
+    "consumers": [
+      "projeções"
+    ],
+    "requirements": [
+      "RF-TAR-AGENDA-004"
+    ]
+  },
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "calendarId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "description": "Identificador opaco (ULID)."
+    },
+    "added": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 5000
+    },
+    "updated": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 5000
+    },
+    "removed": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 5000
+    }
+  },
+  "required": [
+    "calendarId",
+    "added",
+    "updated",
+    "removed"
+  ]
+}

@@ -9,7 +9,7 @@ import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { Link, Navigate, useLocation, useNavigate } from 'react-router';
 import { useAssistantDependencies } from '../../../di/assistant-dependencies.tsx';
 import { NotInFamilyError, type AssistantStart } from '../../../domain/assistant-gateway.ts';
-import { isAnswering, isBusy, MAX_MESSAGE_LENGTH, requestOf, textOf, type Message } from '../../../domain/conversation.ts';
+import { isAnswering, isBusy, MAX_MESSAGE_LENGTH, requestOf, textOf, type Choice, type Message } from '../../../domain/conversation.ts';
 import { ConversationView } from './ConversationView.tsx';
 import { Glyph, HISTORY, PLUS } from './Glyph.tsx';
 import { BackTo } from './inner-screen.tsx';
@@ -76,7 +76,7 @@ export function AssistantPage() {
   const name = start?.actingAs.displayName ?? session.session?.user.name?.split(' ')[0] ?? '';
   const length = [...text.trim()].length;
 
-  const ask = (request: string, options: { readonly clientMessageId?: string; readonly suggestionId?: string } = {}) => {
+  const ask = (request: string, options: { readonly clientMessageId?: string; readonly suggestionId?: string; readonly choice?: Choice } = {}) => {
     const locale = document.documentElement.lang === 'pt-BR' ? 'pt-BR' : 'en-US';
     void talk.ask({ clientMessageId: newIdempotencyKey(), text: request, locale, ...options });
   };
@@ -85,7 +85,7 @@ export function AssistantPage() {
     if (!request) return;
     // The service never took it, or refused it before it began: the same request. Otherwise its answer already exists.
     const same = request.state === 'not_sent' || message.refuses !== undefined;
-    ask(textOf(request), same ? { clientMessageId: request.messageId } : {});
+    ask(textOf(request), same ? { clientMessageId: request.messageId, ...(request.choice ? { choice: request.choice } : {}) } : {});
   };
 
   // The limit, a pause or the end of the person's time in the family may have come in the middle of the conversation.
@@ -195,6 +195,8 @@ export function AssistantPage() {
       ) : (
         <ConversationView
           conversation={conversation}
+          onChoose={busy || disabled ? undefined : (choice, label) => ask(label, { choice })}
+          onRate={online ? (messageId, feedback) => void talk.rate(messageId, feedback) : undefined}
           onRetry={busy || disabled ? undefined : retry}
           // A card already shown can still be decided when the limit or a pause begins: it calls no model.
           onDecide={answering || !online ? undefined : (pendingActionId, decision) => void talk.decide(pendingActionId, decision)}

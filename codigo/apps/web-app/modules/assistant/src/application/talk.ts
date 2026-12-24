@@ -1,5 +1,5 @@
 import { ConversationGoneError, type AssistantGateway, type AssistantRequest } from '../domain/assistant-gateway.ts';
-import { answerInProgress, asked, cut, cutId, decided, EMPTY_CONVERSATION, forgotten, gone, isAnswering, isBusy, notSent, readAgain, received, undoing, undone, type Conversation, type Decision, type Resolution, type UndoResult } from '../domain/conversation.ts';
+import { answerInProgress, asked, cut, cutId, decided, EMPTY_CONVERSATION, forgotten, gone, isAnswering, isBusy, notSent, rated, readAgain, received, undoing, undone, type Conversation, type Decision, type Feedback, type Resolution, type UndoResult } from '../domain/conversation.ts';
 
 export type AskRequest = Omit<AssistantRequest, 'conversationId'>;
 
@@ -15,6 +15,8 @@ export interface Talk {
   readonly decide: (pendingActionId: string, decision: Decision) => Promise<void>;
   /** The touch on "Desfazer" (RF-IA-CONVERSA-005). */
   readonly undo: (actionId: string) => Promise<void>;
+  /** What the person says of an answer (RF-IA-CONVERSA-017). It shows right away, and goes back when it does not arrive. */
+  readonly rate: (messageId: string, feedback: Feedback) => Promise<void>;
   /** Reads the conversation from the service: what was really done (RF-IA-CONVERSA-013). */
   readonly reload: () => Promise<void>;
   /** Goes on with a conversation of the history (RF-IA-CONVERSA-009). Fails when it cannot be read. */
@@ -29,6 +31,8 @@ export function createTalk(gateway: AssistantGateway, initial: Conversation = EM
   let live: AbortController | undefined;
   /** Stopped before the service said which answer it is: heard only until then, to stop it there too. */
   let stopping: AbortController | undefined;
+  /** One at a time, in the order of the touches: the last one is what counts. */
+  let rating: Promise<void> = Promise.resolve();
   const listeners = new Set<() => void>();
   const set = (next: Conversation) => {
     conversation = next;
@@ -51,7 +55,7 @@ export function createTalk(gateway: AssistantGateway, initial: Conversation = EM
       const mine = new AbortController();
       live = mine;
       const { conversationId } = conversation;
-      set(asked(conversation, request.clientMessageId, request.text));
+      set(asked(conversation, request.clientMessageId, request.text, request.choice));
       let answered = false;
       let failure: unknown;
       try {
@@ -109,6 +113,19 @@ export function createTalk(gateway: AssistantGateway, initial: Conversation = EM
       set(undoing(conversation, actionId));
       const result = await gateway.undo(actionId).catch((): UndoResult => undefined);
       if (conversation.conversationId === conversationId && conversation.undoing === actionId) set(undone(conversation, result));
+    },
+
+    rate(messageId, feedback) {
+      const { conversationId } = conversation;
+      if (!conversationId) return Promise.resolve();
+      const before = conversation.messages.find((message) => message.messageId === messageId)?.rating;
+      set(rated(conversation, messageId, feedback.rating));
+      rating = rating
+        .then(() => gateway.rate(conversationId, messageId, feedback))
+        .catch(() => {
+          if (conversation.conversationId === conversationId) set({ ...rated(conversation, messageId, before), notRated: messageId });
+        });
+      return rating;
     },
 
     async reload() {
