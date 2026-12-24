@@ -4982,12 +4982,54 @@
           "revisor": "Guilherme",
           "decisao": "aprovado",
           "classe": "mecanica",
+          "regra": "DEC-810: os textos novos da r31 do 03 entram no catálogo nos PRs de código de cada capacidade",
+          "divergencias": [
+            "DIV-537"
+          ],
+          "hash": "b741de79a0f9e6c8",
+          "hash_anterior": "8c47db89eab8c56d",
+          "feedback": "correção mecânica (DEC-810: os textos novos da r31 do 03 entram no catálogo nos PRs de código de cada capacidade); DIV-537"
+        },
+        {
+          "rodada": "2026-12-24-r50",
+          "data": "2026-12-24",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: soma de conteúdos já aprovados",
+          "divergencias": [
+            "DIV-537"
+          ],
+          "hash": "b60a15f7363970b0",
+          "hash_anterior": "1b7579b2790f839c",
+          "feedback": "correção mecânica (DEC-054: soma de conteúdos já aprovados); DIV-537"
+        },
+        {
+          "rodada": "2026-12-24-r50",
+          "data": "2026-12-24",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
           "regra": "DEC-054: vale o RF aprovado",
           "divergencias": [
             "DIV-1550"
           ],
           "hash": "be55ce03752674ba",
           "hash_anterior": "1b7579b2790f839c",
+          "feedback": "correção mecânica (DEC-054: vale o RF aprovado); DIV-1550"
+        },
+        {
+          "rodada": "2026-12-24-r50",
+          "data": "2026-12-24",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: vale o RF aprovado",
+          "divergencias": [
+            "DIV-1550"
+          ],
+          "hash": "fa72bedd4a061a4d",
+          "hash_anterior": "b60a15f7363970b0",
           "feedback": "correção mecânica (DEC-054: vale o RF aprovado); DIV-1550"
         }
       ],
@@ -4996,7 +5038,7 @@
       "data": "2026-12-24",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "be55ce03752674ba"
+      "hash": "fa72bedd4a061a4d"
     },
     "CT:RF-BKO-MCPMEM-001": {
       "tipo": "CT",

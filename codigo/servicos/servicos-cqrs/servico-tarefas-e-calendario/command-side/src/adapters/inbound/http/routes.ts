@@ -4,10 +4,13 @@ import CompleteTaskOccurrence from '@mfp/contracts/planner/commands/CompleteTask
 import CreateChore from '@mfp/contracts/planner/commands/CreateChore.v1.json' with { type: 'json' };
 import CreateRoutine from '@mfp/contracts/planner/commands/CreateRoutine.v1.json' with { type: 'json' };
 import DeleteTask from '@mfp/contracts/planner/commands/DeleteTask.v1.json' with { type: 'json' };
+import DeleteTaskTemplate from '@mfp/contracts/planner/commands/DeleteTaskTemplate.v1.json' with { type: 'json' };
 import ReopenTaskOccurrence from '@mfp/contracts/planner/commands/ReopenTaskOccurrence.v1.json' with { type: 'json' };
+import SaveTaskTemplate from '@mfp/contracts/planner/commands/SaveTaskTemplate.v1.json' with { type: 'json' };
 import SkipTaskOccurrence from '@mfp/contracts/planner/commands/SkipTaskOccurrence.v1.json' with { type: 'json' };
 import UnskipTaskOccurrence from '@mfp/contracts/planner/commands/UnskipTaskOccurrence.v1.json' with { type: 'json' };
 import UpdateTask from '@mfp/contracts/planner/commands/UpdateTask.v1.json' with { type: 'json' };
+import UpdateTaskTemplate from '@mfp/contracts/planner/commands/UpdateTaskTemplate.v1.json' with { type: 'json' };
 import { registerCommand, type CommandOutput, type JsonSchema, type ServiceApp } from '@mfp/service-kit';
 import type { CommandEnvelope, CommandHandlers } from '../../../application/commands.ts';
 import { API_MAJOR, SERVICE_SLUG } from '../../../service-info.ts';
@@ -44,6 +47,9 @@ export const registerCommandRoutes = (app: ServiceApp, handlers: CommandHandlers
     ['CreateChore', CreateChore, handlers.createChore],
     ['UpdateTask', UpdateTask, handlers.updateTask],
     ['DeleteTask', DeleteTask, handlers.deleteTask],
+    ['SaveTaskTemplate', SaveTaskTemplate, handlers.saveTaskTemplate],
+    ['UpdateTaskTemplate', UpdateTaskTemplate, handlers.updateTaskTemplate],
+    ['DeleteTaskTemplate', DeleteTaskTemplate, handlers.deleteTaskTemplate],
     ['CompleteTaskOccurrence', CompleteTaskOccurrence, handlers.completeTaskOccurrence],
     ['ReopenTaskOccurrence', ReopenTaskOccurrence, handlers.reopenTaskOccurrence],
     ['SkipTaskOccurrence', SkipTaskOccurrence, handlers.skipTaskOccurrence],
