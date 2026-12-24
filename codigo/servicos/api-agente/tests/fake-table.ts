@@ -95,7 +95,12 @@ export class FakeTable {
       const { PK, SK } = command.input.Key as Item;
       return { Item: this.items.find((item) => item.PK === PK && item.SK === SK) };
     }
-    if (command instanceof QueryCommand) return this.#query(command.input);
+    if (command instanceof QueryCommand) {
+      const { TableName, Select, ProjectionExpression } = command.input;
+      // What the role of the functions allows there (agente-stack.ts).
+      if (TableName?.endsWith('-shared') && (Select !== 'SPECIFIC_ATTRIBUTES' || ProjectionExpression !== 'PK, SK, conversationId')) throw new Error('AccessDeniedException');
+      return this.#query(command.input);
+    }
     if (command instanceof BatchWriteCommand) {
       const [[tableName, requests]] = Object.entries(command.input.RequestItems ?? {}) as unknown as [[string, Array<{ DeleteRequest: { Key: Item } }>]];
       for (const { DeleteRequest } of requests) expectTable(tableName, DeleteRequest.Key.SK);
