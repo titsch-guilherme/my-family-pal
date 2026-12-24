@@ -17,6 +17,7 @@ import { PROPOSALS } from './proposals.ts';
 import { isRefusal, outcomeOf, reading } from './reads.ts';
 import { RESULTS, resultCard, unmetIn } from './results.ts';
 import type { ServiceClient } from './service-client.ts';
+import { shoppingAnswer } from './shopping.ts';
 import { viewOf } from './view-cards.ts';
 import { WORKOUT_COMMANDS, WORKOUT_TOOLS } from './workout-session.ts';
 
@@ -82,6 +83,7 @@ const query =
     const ask = async () => outcomeOf(await services.ask(caller, service, operation, { params, conversationId, locale }));
     const onDevice = DEVICE_QUERIES[operation];
     if (onDevice) return await onDevice(context, args, ask);
+    if (operation === 'GetShoppingList') return await shoppingAnswer(services, context, ask);
     const outcome = await ask();
     if (outcome.state !== 'ok') return outcome;
     const view = await viewOf(services, context, { operation, params, result: outcome.result });
