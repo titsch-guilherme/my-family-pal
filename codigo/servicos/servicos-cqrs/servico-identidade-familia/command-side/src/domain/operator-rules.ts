@@ -1,6 +1,6 @@
 import { ConflictError, NotFoundError } from '@mfp/service-kit/errors';
 import type { Draft } from './draft.ts';
-import type { Block, Family, MemberRole, UserAccount } from './model.ts';
+import { admins, isAdmin, type Block, type Family, type Member, type MemberRole, type UserAccount } from './model.ts';
 import { cancelInvite, inviteOf, memberOf, setRole, takeOut } from './rules.ts';
 
 // What an operator of the backoffice does to an account or a family (CAP-BKO-ACAO). Their role was already checked; here
@@ -71,12 +71,23 @@ export const revokeInvite = (d: Draft, inviteId: string): void => {
   cancelInvite(d, family, invite);
 };
 
+/** RN-BKO-ACAO-004: someone who can still sign in has to be left to administer the family. */
+const assertAnotherActiveAdmin = (d: Draft, family: Family, leaving: Member): void => {
+  if (!isAdmin(leaving)) return;
+  const left = admins(family).filter(({ memberId, userId }) => memberId !== leaving.memberId && userId && !d.user(userId)?.block);
+  if (left.length === 0) throw new ConflictError('The family needs at least one active admin.', 'last-admin');
+};
+
 export const changeRole = (d: Draft, memberId: string, role: MemberRole): void => {
   const family = familyOf(d);
-  if (memberOf(family, memberId).role === role) throw new ConflictError('The member already has this role.', 'role-unchanged');
+  const member = memberOf(family, memberId);
+  if (member.role === role) throw new ConflictError('The member already has this role.', 'role-unchanged');
+  if (role === 'member') assertAnotherActiveAdmin(d, family, member);
   setRole(d, family, memberId, role);
 };
 
 export const removeMember = (d: Draft, memberId: string): void => {
-  takeOut(d, familyOf(d), memberId);
+  const family = familyOf(d);
+  assertAnotherActiveAdmin(d, family, memberOf(family, memberId));
+  takeOut(d, family, memberId);
 };

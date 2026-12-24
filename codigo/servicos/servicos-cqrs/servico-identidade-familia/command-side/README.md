@@ -40,7 +40,7 @@ src/
 - **Bloqueio (`RN-BKO-ACAO-003`):** conta bloqueada, ou de família bloqueada, tem todo command recusado com `403 account-blocked`, na hora, porque a conferência é no estado gravado. Convite de família bloqueada responde `invite-unavailable`.
 - **Eventos de conta** (`UserAccountRegistered`, `UserTermsAccepted`, `UserPreferencesUpdated`, `UserAccountDeleted`, `UserBlocked`, `UserUnblocked`, `UserSessionsEnded`) não pertencem a família: `familyid = "none"` e outbox em `USER#<userId>`.
 
-Códigos de erro (`code` do problem+json): `account-not-registered`, `already-in-family`, `already-member-of-this-family`, `not-a-family-member`, `admin-required`, `guardian-required`, `profile-edit-not-allowed`, `invalid-name`, `invalid-role-target`, `last-admin`, `last-admin-must-promote`, `cannot-remove-self`, `dependent-cannot-leave`, `dependent-cannot-delete-account`, `reauthentication-required`, `terms-version-outdated`, `not-a-dependent`, `not-a-pending-member`, `account-not-linked`, `account-already-linked`, `account-link-required`, `invite-unavailable`, `invite-already-used`, `invite-still-valid`, `invite-not-revocable`, `invite-not-found`, `member-not-found`, `user-required`, `system-only`, `concurrent-update`, `account-blocked`. Só nas ações do backoffice: `already-blocked`, `not-blocked`, `user-not-found`, `family-not-found`.
+Códigos de erro (`code` do problem+json): `account-not-registered`, `already-in-family`, `already-member-of-this-family`, `not-a-family-member`, `admin-required`, `guardian-required`, `profile-edit-not-allowed`, `invalid-name`, `invalid-role-target`, `last-admin`, `last-admin-must-promote`, `cannot-remove-self`, `dependent-cannot-leave`, `dependent-cannot-delete-account`, `reauthentication-required`, `terms-version-outdated`, `not-a-dependent`, `not-a-pending-member`, `account-not-linked`, `account-already-linked`, `account-link-required`, `invite-unavailable`, `invite-already-used`, `invite-still-valid`, `invite-not-revocable`, `invite-not-found`, `member-not-found`, `user-required`, `system-only`, `concurrent-update`, `account-blocked`. Só nas ações do backoffice: `already-blocked`, `not-blocked`, `user-not-found`, `family-not-found`, `role-unchanged`.
 
 ## Tabela `-write`
 
@@ -56,10 +56,11 @@ Códigos de erro (`code` do problem+json): `account-not-registered`, `already-in
 
 ## Ações do backoffice
 
-`AdminBlockUser`, `AdminUnblockUser`, `AdminBlockFamily`, `AdminUnblockFamily` e `AdminEndUserSessions` (RF-BKO-ACAO, contratos em `family/admin`) respondem na API de gestão, com o login dos operadores (ADR-0061). O [`@mfp/admin-kit`](../../../../pacotes/admin-kit/README.md) confere sessão, papel, motivo e as duas etapas e escreve a trilha; `application/admin-actions.ts` aplica as regras de `domain/block.ts`, na prévia e na execução.
+`AdminBlockUser`, `AdminUnblockUser`, `AdminBlockFamily`, `AdminUnblockFamily`, `AdminEndUserSessions`, `AdminRevokeInvite`, `AdminPromoteMember`, `AdminDemoteMember` e `AdminRemoveMember` (RF-BKO-ACAO, contratos em `family/admin`) respondem na API de gestão, com o login dos operadores (ADR-0061). O [`@mfp/admin-kit`](../../../../pacotes/admin-kit/README.md) confere sessão, papel, motivo e as duas etapas e escreve a trilha; `application/admin-actions.ts` aplica as regras de `domain/operator-rules.ts`, na prévia e na execução.
 
 - `block { since, by, reasonCategory }` fica na conta ou na família. `sessionsEndedAt` diz até quando as sessões abertas foram encerradas; a ficha não mostra as anteriores.
 - As sessões são encerradas no user pool (`AdminUserGlobalSignOut`) **antes** da gravação: se o Cognito falhar, nada muda. O token de acesso já emitido vale até vencer (1 hora), e por isso cada serviço também confere o bloqueio.
+- Convite, papel e remoção usam as mesmas regras dos commands das famílias (`setRole`, `takeOut` e `cancelInvite`, em `domain/rules.ts`) e emitem os mesmos eventos, com `actortype: admin`. O operador ainda não deixa a família sem um administrador que possa entrar: administrador bloqueado não conta (`last-admin`). Remover pede passkey recente (`401 reauth_required`).
 - Variáveis próprias: `READ_TABLE_NAME` (só para contar as sessões encerradas), `USER_POOL_ID` e `APP_CLIENTS`. Ambiente sem backoffice não tem a função.
 
 ## Validação de entrada: JSON Schema + Ajv nativo do Fastify
