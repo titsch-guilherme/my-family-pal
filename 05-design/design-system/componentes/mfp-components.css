@@ -484,6 +484,8 @@ a.mfp-widget, button.mfp-widget { cursor: pointer; }
 a.mfp-widget:hover, button.mfp-widget:hover { background-image: linear-gradient(var(--mfp-state-hover), var(--mfp-state-hover)); }
 .mfp-widget--rect { grid-column: span 2; }
 .mfp-widget--square, .mfp-widget--circle { grid-column: span 1; aspect-ratio: 1 / 1; min-height: 0; }
+/* 1:1 while the content fits; taller, never cut, when it does not (long text, narrow screen, large font). */
+.mfp-widget--square { min-height: auto; overflow: clip; }
 .mfp-widget--circle { width: 100%; max-width: 220px; justify-self: center; }
 .mfp-widget__head { display: flex; align-items: center; gap: var(--mfp-space-2); min-width: 0; }
 .mfp-widget__icon { flex: none; display: grid; place-items: center; width: 28px; height: 28px; border-radius: var(--mfp-radius-full); background: var(--_icon-bg, var(--mfp-bg-subtle)); color: var(--_icon-fg, var(--mfp-text-secondary)); }
