@@ -63,6 +63,7 @@ function TrainingDefaultsForm({ familyId, memberId, onClose, saved }: Props & { 
   return (
     <form
       className="mfp-stack"
+      style={{ gap: 'var(--mfp-space-4)' }}
       noValidate
       onSubmit={(event) => {
         event.preventDefault();

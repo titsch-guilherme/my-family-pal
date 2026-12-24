@@ -803,6 +803,38 @@
       ]
     },
     {
+      "id": "dependente-padroes-treino",
+      "tela": "Dependente",
+      "estado": "padroesTreino",
+      "rfs": [
+        "RF-SAU-TREINO-019"
+      ],
+      "descricao": "Folha \"Padrões de treino\" do dependente, aberta pelo responsável",
+      "plataformas": [
+        "web",
+        "and",
+        "ios"
+      ],
+      "web": {
+        "rota": "family/members/m-lia1",
+        "tamanhos": [
+          "compact"
+        ],
+        "passos": [
+          {
+            "clicar": "Padrões de treino"
+          },
+          {
+            "pausa": 600
+          }
+        ]
+      },
+      "como_chegar": "Família → dependente → Padrões de treino",
+      "criterios": [
+        "RF-SAU-TREINO-019:C05"
+      ]
+    },
+    {
       "id": "aceitar-convite",
       "tela": "AceitarConvite",
       "estado": "valido",
@@ -1428,6 +1460,136 @@
       "como_chegar": "Seu perfil → Preferências",
       "criterios": [
         "RF-IDF-MEMBRO-012:C03"
+      ]
+    },
+    {
+      "id": "preferencias-treinos",
+      "tela": "Preferencias",
+      "estado": "treinos",
+      "rfs": [
+        "RF-SAU-TREINO-019"
+      ],
+      "descricao": "Folha \"Padrões de treino\" do adulto, com 4 séries, 10 repetições, 45 s e descanso de 2:00",
+      "plataformas": [
+        "web",
+        "and",
+        "ios"
+      ],
+      "web": {
+        "rota": "family/preferences",
+        "tamanhos": [
+          "compact"
+        ],
+        "passos": [
+          {
+            "clicar": "Padrões de treino"
+          },
+          {
+            "pausa": 600
+          },
+          {
+            "preencher": {
+              "campo": "Séries",
+              "valor": "4"
+            }
+          },
+          {
+            "preencher": {
+              "campo": "Repetições",
+              "valor": "10"
+            }
+          },
+          {
+            "preencher": {
+              "campo": "Tempo por série",
+              "valor": "45"
+            }
+          },
+          {
+            "preencher": {
+              "campo": "Descanso entre séries",
+              "valor": "2:00"
+            }
+          },
+          {
+            "desfocar": true
+          },
+          {
+            "pausa": 300
+          }
+        ]
+      },
+      "como_chegar": "Seu perfil → Preferências → Padrões de treino",
+      "criterios": [
+        "RF-SAU-TREINO-019:C01"
+      ]
+    },
+    {
+      "id": "preferencias-treinos-erro",
+      "tela": "Preferencias",
+      "estado": "treinosErro",
+      "rfs": [
+        "RF-SAU-TREINO-019"
+      ],
+      "descricao": "Folha \"Padrões de treino\" com 25 séries: o campo diz o limite e nada é salvo",
+      "plataformas": [
+        "web",
+        "and",
+        "ios"
+      ],
+      "web": {
+        "rota": "family/preferences",
+        "tamanhos": [
+          "compact"
+        ],
+        "passos": [
+          {
+            "clicar": "Padrões de treino"
+          },
+          {
+            "pausa": 600
+          },
+          {
+            "preencher": {
+              "campo": "Séries",
+              "valor": "25"
+            }
+          },
+          {
+            "preencher": {
+              "campo": "Repetições",
+              "valor": "10"
+            }
+          },
+          {
+            "preencher": {
+              "campo": "Tempo por série",
+              "valor": "45"
+            }
+          },
+          {
+            "preencher": {
+              "campo": "Descanso entre séries",
+              "valor": "2:00"
+            }
+          },
+          {
+            "clicar": "Salvar"
+          },
+          {
+            "pausa": 300
+          },
+          {
+            "desfocar": true
+          },
+          {
+            "pausa": 300
+          }
+        ]
+      },
+      "como_chegar": "Seu perfil → Preferências → Padrões de treino",
+      "criterios": [
+        "RF-SAU-TREINO-019:C06"
       ]
     },
     {

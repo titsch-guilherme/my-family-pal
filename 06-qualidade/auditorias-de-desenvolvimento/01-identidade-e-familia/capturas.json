@@ -9684,9 +9684,9 @@
       "tema": "claro",
       "descricao": "Perfil de dependente sem conta: autonomia do responsável, vincular conta, converter, remover",
       "roteiro": "dependente",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 7061)",
-      "sha": "734dc0473",
-      "capturado_em": "2026-12-23T23:41:16",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 32174)",
+      "sha": "f37f5d456",
+      "capturado_em": "2026-12-24T10:55:00",
       "origem": "playwright"
     },
     {
@@ -9746,9 +9746,30 @@
       "tema": "claro",
       "descricao": "Perfil de dependente sem conta: autonomia do responsável, vincular conta, converter, remover",
       "roteiro": "dependente",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 7061)",
-      "sha": "734dc0473",
-      "capturado_em": "2026-12-23T23:41:19",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 32174)",
+      "sha": "f37f5d456",
+      "capturado_em": "2026-12-24T10:55:02",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-dependente-padroes-treino-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Dependente",
+      "estado": "padroesTreino",
+      "rfs": [
+        "RF-SAU-TREINO-019"
+      ],
+      "criterios": [
+        "RF-SAU-TREINO-019:C05"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Folha \"Padrões de treino\" do dependente, aberta pelo responsável",
+      "roteiro": "dependente-padroes-treino",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 32174)",
+      "sha": "f37f5d456",
+      "capturado_em": "2026-12-24T10:56:00",
       "origem": "playwright"
     },
     {
@@ -10936,9 +10957,9 @@
       "tema": "claro",
       "descricao": "Preferências do adulto: idioma, unidades e personalizar navegação",
       "roteiro": "preferencias",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3800: servidor desta worktree (pid 50351)",
-      "sha": "5cb983dc9",
-      "capturado_em": "2026-12-20T04:48:41",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 32174)",
+      "sha": "f37f5d456",
+      "capturado_em": "2026-12-24T10:55:09",
       "origem": "playwright"
     },
     {
@@ -11004,9 +11025,51 @@
       "tema": "claro",
       "descricao": "Preferências do adulto: idioma, unidades e personalizar navegação",
       "roteiro": "preferencias",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3800: servidor desta worktree (pid 50351)",
-      "sha": "5cb983dc9",
-      "capturado_em": "2026-12-20T04:48:43",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 32174)",
+      "sha": "f37f5d456",
+      "capturado_em": "2026-12-24T10:55:12",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-preferencias-treinos-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Preferencias",
+      "estado": "treinos",
+      "rfs": [
+        "RF-SAU-TREINO-019"
+      ],
+      "criterios": [
+        "RF-SAU-TREINO-019:C01"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Folha \"Padrões de treino\" do adulto, com 4 séries, 10 repetições, 45 s e descanso de 2:00",
+      "roteiro": "preferencias-treinos",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 32174)",
+      "sha": "f37f5d456",
+      "capturado_em": "2026-12-24T10:56:06",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-preferencias-treinos-erro-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Preferencias",
+      "estado": "treinosErro",
+      "rfs": [
+        "RF-SAU-TREINO-019"
+      ],
+      "criterios": [
+        "RF-SAU-TREINO-019:C06"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Folha \"Padrões de treino\" com 25 séries: o campo diz o limite e nada é salvo",
+      "roteiro": "preferencias-treinos-erro",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 32174)",
+      "sha": "f37f5d456",
+      "capturado_em": "2026-12-24T10:56:14",
       "origem": "playwright"
     },
     {
