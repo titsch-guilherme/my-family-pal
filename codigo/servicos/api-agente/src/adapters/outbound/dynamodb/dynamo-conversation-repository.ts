@@ -63,7 +63,7 @@ const summaryOf = ({ conversationId, title, updatedAt, preview }: ConversationSu
   ...(preview ? { preview } : {}),
 });
 
-const messageOf = ({ messageId, role, createdAt, state, inputMode, rating, parts, choice, executingUntil, filtered }: Message): Message => ({
+const messageOf = ({ messageId, role, createdAt, state, inputMode, rating, parts, choice, executingUntil, filtered, changed }: Message): Message => ({
   messageId,
   role,
   createdAt,
@@ -74,6 +74,7 @@ const messageOf = ({ messageId, role, createdAt, state, inputMode, rating, parts
   ...(choice ? { choice } : {}),
   ...(executingUntil ? { executingUntil } : {}),
   ...(filtered ? { filtered } : {}),
+  ...(changed ? { changed } : {}),
 });
 
 interface Cancelled {
@@ -239,7 +240,10 @@ export class DynamoConversationRepository implements ConversationRepository {
               },
             },
             takeConversation,
-            ...turn.messages.map((message) => ({ Put: { TableName: this.#tableName, Item: this.#messageItem(userId, conversationId, message) } })),
+            ...turn.messages.map((message) => ({ Put: { TableName: this.#tableName, Item: this.#messageItem(userId, conversationId, message) } })).map(({ Put }, index) => ({
+              // In the place of a failed attempt, and never over an answer that came meanwhile.
+              Put: index === 0 ? Put : { ...Put, ConditionExpression: 'attribute_not_exists(PK) OR #state = :failed', ExpressionAttributeNames: { '#state': 'state' }, ExpressionAttributeValues: { ':failed': 'failed' } },
+            })),
           ],
         }),
       );
@@ -472,7 +476,8 @@ export class DynamoConversationRepository implements ConversationRepository {
           KeyConditionExpression: 'PK = :pk AND begins_with(SK, :prefix)',
           ExpressionAttributeValues: { ':pk': PK, ':prefix': prefix },
           ConsistentRead: true,
-          ...(projection ? { ProjectionExpression: projection } : {}),
+          // `Select` by name: without it, the permission to read the copies sent to the team does not match (agente-stack.ts).
+          ...(projection ? { ProjectionExpression: projection, Select: 'SPECIFIC_ATTRIBUTES' as const } : {}),
           ...(start ? { ExclusiveStartKey: start } : {}),
         }),
       )) as Page<T>;

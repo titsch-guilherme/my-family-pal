@@ -12097,6 +12097,25 @@
         "web:assistant"
       ]
     },
+    "assistant.view.people": {
+      "en-US": "{count} people",
+      "pt-BR": "{count} pessoas",
+      "parametros": [
+        "count:number"
+      ],
+      "destinos": [
+        "web:assistant"
+      ],
+      "nota": "Subtítulo do cartão do cardápio da semana, montado pelo api-agente no idioma do pedido; os clientes só mostram."
+    },
+    "assistant.view.peopleOne": {
+      "en-US": "1 person",
+      "pt-BR": "1 pessoa",
+      "destinos": [
+        "web:assistant"
+      ],
+      "nota": "Singular de assistant.view.people."
+    },
     "assistant.view.howTo": {
       "en-US": "How to do it",
       "pt-BR": "Como fazer",
