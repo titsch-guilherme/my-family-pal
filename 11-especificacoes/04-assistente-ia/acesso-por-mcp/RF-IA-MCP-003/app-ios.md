@@ -7,8 +7,8 @@ rf: RF-IA-MCP-003
 componente: app-ios
 deriva_de: [01-requisitos-funcionais/04-assistente-ia/capacidades/acesso-por-mcp/historias-de-usuario, 10-revisoes-de-requisitos/04-assistente-ia]
 afeta: [app-ios]
-base: 7511d4350e6a2ec0
-atualizado: 2026-12-22
+base: 7ec8e466058acbe0
+atualizado: 2026-12-24
 ---
 
 # RF-IA-MCP-003 · app-ios — Aviso e aceite antes de conectar
@@ -142,6 +142,7 @@ Variante no código: parâmetro do inicializador (enum `Variant`/`Size` na ficha
 - **DEC-471** (2026-12-14): **iOS: família recém-criada que a leitura ainda não tem não devolve a "Criar sua família"; e a marca da conta nova é da sessão que aceitou os termos.** (1) Jornada 01 no iOS contra dev: `CreateFamily` aceito às 18:24:04,383 UTC e projetado às 18:24:05,58 a 05,61 (1,25 s); a aba Família, aberta nesse intervalo, leu o…
 - **DEC-569** (2026-12-17): **Três respostas do responsável sobre testes e divergências da execução de treino.** (1) Três casos deixam de pedir captura e seguem com o teste mockado, porque não têm desenho próprio: registrar pela tecla de envio (RF-SAU-EXECUCAO-002 C04), fim do descanso em segundo plano (RF-SAU-EXECUCAO-004 C03) e movimento red…
 - **DEC-944** (2026-12-22): **Onde o MCP para membros aparece.** Para o membro liberado, a entrada "Conectar outra IA" fica em Conversas, abaixo de "Ações do assistente". Para a equipe, liberar e retirar ficam num cartão da ficha do usuário, e a lista de liberados é uma aba em "Uso do assistente", que Suporte e Leitura também consultam
+- **DEC-1003** (2026-12-23): **Em Conversas, no celular, a barra de navegação some; do tablet em diante ela continua.** É uma tela interna do Assistente, com "Voltar", e segue a `RN-APP-NAV-006`. A mesma rodada aprovou, em Assistente, o campo que cresce com a mensagem até 144 px e a opção sem os botões de foto e de ditado, que é a do web-app po…
 
 **Sempre:** textos em recurso traduzível en-US e pt-BR ([internacionalização](../../../../05-design/design-system/internacionalizacao.md)), quatro tamanhos de tela com ActionDock na ação primária ([adaptatividade](../../../../05-design/design-system/adaptatividade.md)), temas claro e escuro, tokens de [plataformas.md](../../../../05-design/design-system/plataformas.md).
 
@@ -192,7 +193,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Contrato | `codigo/contratos/family/commands/AcceptMcpNotice.v1.json` | `e665d22e275dcba3` |
 | Contrato | `codigo/contratos/family/commands/WithdrawMcpNotice.v1.json` | `666132ef965217cd` |
 | Contrato | `codigo/contratos/family/queries/GetMyMcpAccess.v1.json` | `77420748965e4257` |
-| Tela | `assistente-ia/ConexaoMcp` | `554e67412b7b64c6` |
+| Tela | `assistente-ia/ConexaoMcp` | `b9562efccc55b267` |
 | Componente | `ActionDock` | `d67f7589857e9fd0` |
 | Componente | `Banner` | `ccded58ba9b878c6` |
 | Componente | `Button` | `14619664fcc3d575` |
@@ -201,7 +202,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Componente | `Field` | `d52ff7b13a7cc200` |
 | Componente | `ListItem` | `e28783b7588ad6d2` |
 | Componente | `NavigationRail` | `6018bfc482d1154d` |
-| Componente | `Snackbar` | `40edabe787a2d1cc` |
+| Componente | `Snackbar` | `4043294fb5739ed8` |
 | Componente | `TopBar` | `b587f4f3dccd38b7` |
 <!-- gerado:fim -->
 
@@ -218,3 +219,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-22 | criada | gerada a partir do RF aprovado |
 | 2026-12-22 | base alterada | Componente `ActionDock` (novo); Componente `Banner` (novo); Componente `Button` (novo); Componente `Card` (novo); Componente `EmptyState` (novo); Componente `Field` (novo); Componente `ListItem` (novo); Componente `NavigationRail` (novo); Componente `Snackbar` (novo); Componente `TopBar` (novo); RF `RF-IA-MCP-003` (e4497d10→e3228999); Tela `assistente-ia/ConexaoMcp` (novo) |
 | 2026-12-22 | base alterada | Contrato `codigo/contratos/family/commands/AcceptMcpNotice.v1.json` (novo); Contrato `codigo/contratos/family/commands/WithdrawMcpNotice.v1.json` (novo); Contrato `codigo/contratos/family/queries/GetMyMcpAccess.v1.json` (novo); Tela `assistente-ia/ConexaoMcp` (ffefb73b→554e6741) |
+| 2026-12-24 | base alterada | Componente `Snackbar` (40edabe7→4043294f); Tela `assistente-ia/ConexaoMcp` (554e6741→b9562efc) |

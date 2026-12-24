@@ -12,6 +12,7 @@ import CreateFood from '@mfp/contracts/nutrition/commands/CreateFood.v1.json' wi
 import DeleteFood from '@mfp/contracts/nutrition/commands/DeleteFood.v1.json' with { type: 'json' };
 import SetFoodAllergens from '@mfp/contracts/nutrition/commands/SetFoodAllergens.v1.json' with { type: 'json' };
 import ApproveWeeklyMenu from '@mfp/contracts/nutrition/commands/ApproveWeeklyMenu.v1.json' with { type: 'json' };
+import SetFoodMenuMeals from '@mfp/contracts/nutrition/commands/SetFoodMenuMeals.v1.json' with { type: 'json' };
 import DismissMenuSetupGuide from '@mfp/contracts/nutrition/commands/DismissMenuSetupGuide.v1.json' with { type: 'json' };
 import DuplicateMeal from '@mfp/contracts/nutrition/commands/DuplicateMeal.v1.json' with { type: 'json' };
 import DuplicateWeeklyMenu from '@mfp/contracts/nutrition/commands/DuplicateWeeklyMenu.v1.json' with { type: 'json' };
@@ -30,6 +31,7 @@ import type {
   FoodCommands,
   FoodRef,
   SetFoodAllergensBody,
+  SetFoodMenuMealsBody,
   UpdateFoodBody,
 } from '../../../application/food-commands.ts';
 import type { CopyDiaryMealBody, DiaryCommands, EntryRef, LogFoodBody, LogPlannedMealBody, SetFavoriteItemBody, UpdateDiaryEntryBody } from '../../../application/diary-commands.ts';
@@ -69,6 +71,7 @@ export const registerCommandRoutes = (app: ServiceApp, handlers: CommandHandlers
   command<FoodRef>('DeleteFood', DeleteFood, handlers.deleteFood);
   command<AddFoodMeasureBody>('AddFoodMeasure', AddFoodMeasure, handlers.addFoodMeasure);
   command<SetFoodAllergensBody>('SetFoodAllergens', SetFoodAllergens, handlers.setFoodAllergens);
+  command<SetFoodMenuMealsBody>('SetFoodMenuMeals', SetFoodMenuMeals, handlers.setFoodMenuMeals);
   command<LogFoodBody>('LogFood', LogFood, handlers.logFood);
   command<UpdateDiaryEntryBody>('UpdateDiaryEntry', UpdateDiaryEntry, handlers.updateDiaryEntry);
   command<EntryRef>('DeleteDiaryEntry', DeleteDiaryEntry, handlers.deleteDiaryEntry);

@@ -5,7 +5,7 @@ modulo: assistente-ia
 componentes: [ListItem, IconButton, Button, EmptyState, TopBar, TabBar, NavigationRail, Snackbar]
 deriva_de: [01-requisitos-funcionais/04-assistente-ia, 05-design/telas/assistente-ia.md, 05-design/conversa-com-assistente, 01-requisitos-funcionais/_artefatos/dados-de-exemplo/04-assistente-ia.json]
 afeta: [app-android, app-ios, web-app]
-atualizado: 2026-12-22
+atualizado: 2026-12-23
 aprovado_em: 2026-12-13
 ---
 
@@ -22,7 +22,7 @@ O arquivo é **gerado**: não edite o HTML. As conversas vêm dos [dados de exem
 | Requisitos | RF-IA-CONVERSA-009, RF-IA-MCP-002 |
 | Componentes do design system | [ListItem](../../../../design-system/componentes/3-aprovado/ListItem/README.md), [IconButton](../../../../design-system/componentes/3-aprovado/IconButton/README.md), [Button](../../../../design-system/componentes/3-aprovado/Button/README.md), [EmptyState](../../../../design-system/componentes/3-aprovado/EmptyState/README.md), [TopBar](../../../../design-system/componentes/3-aprovado/TopBar/README.md), [TabBar](../../../../design-system/componentes/3-aprovado/TabBar/README.md), [NavigationRail](../../../../design-system/componentes/3-aprovado/NavigationRail/README.md), [Snackbar](../../../../design-system/componentes/3-aprovado/Snackbar/README.md) |
 
-Lista das conversas guardadas do usuário do chat, da mais recente para a mais antiga. Só a própria pessoa vê. Cada linha abre a conversa; a lixeira apaga uma; "Apagar todas as conversas" limpa a lista. A tela também leva às **Ações do assistente**, que não se apagam com a conversa.
+Lista das conversas guardadas do usuário do chat, da mais recente para a mais antiga. Só a própria pessoa vê. Cada linha abre a conversa; a lixeira apaga uma; "Apagar todas as conversas" limpa a lista. A tela também leva às **Ações do assistente**, que não se apagam com a conversa. É uma tela interna: no celular não há TabBar (`RN-APP-NAV-006`), e o aviso fica a 24 px de baixo, à esquerda do conteúdo a partir de `expanded`.
 
 ## Estados
 

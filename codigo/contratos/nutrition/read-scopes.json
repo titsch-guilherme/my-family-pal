@@ -8,7 +8,8 @@
     },
     "GetFood": {
       "kinds": [
-        "food"
+        "food",
+        "foodmeals"
       ],
       "item": {
         "kind": "food",

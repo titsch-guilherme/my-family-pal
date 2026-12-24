@@ -4,8 +4,8 @@
   "sha": "778fb019",
   "itens": {
     "TELA:AcoesDoAssistente": "7a5e94a36e5bbb96",
-    "TELA:Assistente": "76b3f56292c1f1cf",
-    "TELA:HistoricoConversas": "98373f9e239a0d53",
+    "TELA:Assistente": "ee6c116e945e66e9",
+    "TELA:HistoricoConversas": "6789264234538262",
     "TEXTO:assistant.actingAs": "b661757fc8ced9ca",
     "TEXTO:assistant.actions.cancelled": "8b16017aa97cfeff",
     "TEXTO:assistant.actions.confirmedByYou": "13c49ac7b35db34f",
@@ -228,7 +228,7 @@
     "TEXTO:common.loadErrorRetry": "9fb430cbcb517a1d",
     "TEXTO:common.loading": "6f9e9f57fbee5ad3",
     "TEXTO:nav.assistant": "47853929214006cd",
-    "DADOS": "58c8766a273a44cb",
+    "DADOS": "d7d4f58a351f4897",
     "ROTEIRO": "b27a4a147180404f",
     "TEXTO:assistant.mcp.accept": "4522dc515f3948e6",
     "TEXTO:assistant.mcp.acceptedOn": "5cfaf9449d819def",
@@ -265,7 +265,7 @@
     "TEXTO:assistant.mcp.withdrawTitle": "da48058b2a5329f7",
     "TEXTO:assistant.mcp.withdrawn": "e89d9447d9ab7c1c",
     "TEXTO:assistant.actions.viaClient": "0423761986f82da2",
-    "TELA:ConexaoMcp": "671895500404b013",
+    "TELA:ConexaoMcp": "339819a08d3d9263",
     "TEXTO:assistant.paused.body": "420d702e2cf717c2",
     "TEXTO:assistant.paused.bodyUntil": "562d6f8b668a98ef",
     "TEXTO:assistant.paused.title": "84fb66f78171c6df"
@@ -729,6 +729,42 @@
       "sha": "958e0627",
       "de": "a97dea23450c8b55",
       "para": "76b3f56292c1f1cf"
+    },
+    {
+      "item": "DADOS",
+      "classe": "decisao",
+      "ref": "DEC-1003",
+      "em": "2026-12-24T00:21:48",
+      "sha": "801817529",
+      "de": "58c8766a273a44cb",
+      "para": "d7d4f58a351f4897"
+    },
+    {
+      "item": "TELA:Assistente",
+      "classe": "decisao",
+      "ref": "DEC-1003",
+      "em": "2026-12-24T00:21:50",
+      "sha": "801817529",
+      "de": "76b3f56292c1f1cf",
+      "para": "ee6c116e945e66e9"
+    },
+    {
+      "item": "TELA:ConexaoMcp",
+      "classe": "decisao",
+      "ref": "DEC-1003",
+      "em": "2026-12-24T00:21:52",
+      "sha": "801817529",
+      "de": "671895500404b013",
+      "para": "339819a08d3d9263"
+    },
+    {
+      "item": "TELA:HistoricoConversas",
+      "classe": "decisao",
+      "ref": "DEC-1003",
+      "em": "2026-12-24T00:21:53",
+      "sha": "801817529",
+      "de": "98373f9e239a0d53",
+      "para": "6789264234538262"
     }
   ]
 }

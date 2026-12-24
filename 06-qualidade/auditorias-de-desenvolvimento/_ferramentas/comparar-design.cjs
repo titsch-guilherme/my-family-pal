@@ -281,7 +281,10 @@ async function compararNoNavegador({ protoUrl, implUrl, largura, busca, corte, m
       // regras @media (min-width: 600px) da folha de referência valem até no tamanho compacto (margens de 24 px).
       const page = await ctxProto.newPage();
       await page.setViewportSize({ width: w + 80, height: h + 400 });
-      const q = new URLSearchParams({ state: estado, size: tamanho, theme: tema, plataforma: c.plataforma });
+      // `prototipo_opcoes` (na config do módulo): opções do protótipo para a plataforma, por tela. Ex.: `campo=texto`
+      // enquanto a plataforma não tem foto e ditado no assistente.
+      const opcoes = cfg.prototipo_opcoes?.[c.plataforma]?.[tela];
+      const q = new URLSearchParams({ state: estado, size: tamanho, theme: tema, plataforma: c.plataforma, ...opcoes });
       await page.goto(url.pathToFileURL(proto).href + '?' + q.toString(), { waitUntil: 'load' });
       // Captura do aparelho: a moldura do protótipo toma a largura lógica do aparelho e a altura da área do app.
       if (tela_app) await page.addStyleTag({ content: `.proto--adaptive[data-size] { --proto-w: ${tela_app[0]}px !important; --proto-h: ${tela_app[1]}px !important; }` });

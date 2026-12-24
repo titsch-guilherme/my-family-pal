@@ -9,6 +9,8 @@
  */
 export type RecordKind =
   | 'food'
+  /** Meals the family marked on a food, its own or of the base catalog, id `<foodId>` (RN-ALI-ALIMENTO-021). */
+  | 'foodmeals'
   | 'guard'
   /** Diary entry, id `<memberId>#<date>#<entryId>` (a member's day is a prefix). */
   | 'entry'

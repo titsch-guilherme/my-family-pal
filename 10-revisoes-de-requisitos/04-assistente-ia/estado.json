@@ -1,6 +1,6 @@
 {
   "modulo": "04-assistente-ia",
-  "atualizado": "2026-12-23T20:29:49",
+  "atualizado": "2026-12-24T00:01:15",
   "itens": {
     "MOD:04-assistente-ia": {
       "tipo": "MOD",
@@ -257,14 +257,22 @@
           "hash": "8dea3f23590ad900",
           "hash_anterior": "0e5f6a9e177ffde9",
           "feedback": "correção mecânica (DEC-054: correção mecânica; textos e dados vêm dos protótipos aprovados do 05); DIV-513"
+        },
+        {
+          "rodada": "2026-12-23-r13",
+          "data": "2026-12-23",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "5945e523a1126c7f"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-22-r10",
-      "data": "2026-12-22",
+      "rodada": "2026-12-23-r13",
+      "data": "2026-12-23",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "8dea3f23590ad900"
+      "hash": "5945e523a1126c7f"
     },
     "PQ:IA-P-07": {
       "tipo": "PQ",
@@ -758,14 +766,22 @@
           "hash": "4291e92cf7b9ed79",
           "hash_anterior": "4eeb0ef75f061d51",
           "feedback": "correção mecânica (DEC-1000: o administrador vê 4 sugestões (RN-IA-CONVERSA-007)); DIV-500"
+        },
+        {
+          "rodada": "2026-12-23-r13",
+          "data": "2026-12-23",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "cb461d7686b9d5fb"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-22-r10",
-      "data": "2026-12-22",
+      "rodada": "2026-12-23-r13",
+      "data": "2026-12-23",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "4291e92cf7b9ed79",
+      "hash": "cb461d7686b9d5fb",
       "rfs_hash": {
         "RF-IA-CARDAPIO-001": "dc8096d789c74493",
         "RF-IA-CONVERSA-001": "6f2c6c0816c55935",
@@ -852,14 +868,22 @@
           "hash": "bc492838e9762d33",
           "hash_anterior": "bc492838e9762d33",
           "feedback": "correção mecânica (DEC-948: os cenários novos não aparecem nessas telas); DIV-366"
+        },
+        {
+          "rodada": "2026-12-23-r13",
+          "data": "2026-12-23",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "94474f16b96dc8f6"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-22-r09",
-      "data": "2026-12-22",
+      "rodada": "2026-12-23-r13",
+      "data": "2026-12-23",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "bc492838e9762d33",
+      "hash": "94474f16b96dc8f6",
       "rfs_hash": {
         "RF-IA-CONVERSA-009": "cdf41bde8ad6adbb",
         "RF-IA-MCP-002": "cc61b881c8181d60"
@@ -4397,14 +4421,22 @@
           "hash": "554e67412b7b64c6",
           "hash_anterior": "554e67412b7b64c6",
           "feedback": "correção mecânica (DEC-948: os cenários novos não aparecem nessas telas); DIV-366"
+        },
+        {
+          "rodada": "2026-12-23-r13",
+          "data": "2026-12-23",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "b9562efccc55b267"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-22-r09",
-      "data": "2026-12-22",
+      "rodada": "2026-12-23-r13",
+      "data": "2026-12-23",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "554e67412b7b64c6",
+      "hash": "b9562efccc55b267",
       "rfs_hash": {
         "RF-IA-MCP-001": "fe871fab7f48b13c",
         "RF-IA-MCP-002": "cc61b881c8181d60",
@@ -4716,6 +4748,20 @@
       "propagado": {
         "em": "2026-12-22T21:58:47",
         "confirmado_por": "Guilherme, thread Continuar o MCP para membros no Air, 2026-12-23 02:58 UTC"
+      }
+    },
+    {
+      "rodada": "2026-12-23-r13",
+      "gerada_em": "2026-12-23T23:02:24",
+      "itens": 224,
+      "registrada_em": "2026-12-24T00:01:15",
+      "revisor": "Guilherme",
+      "aprovados": 4,
+      "rejeitados": 0,
+      "pendentes": 0,
+      "propagado": {
+        "em": "2026-12-24T00:01:15",
+        "confirmado_por": "Guilherme, chat do projeto (\"R13 Aprovado\"), 2026-12-23 23:59 UTC"
       }
     }
   ],

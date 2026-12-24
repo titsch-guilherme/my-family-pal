@@ -1,0 +1,31 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://my-family-pal.com/contracts/nutrition/events/FoodMenuMealsSet.v1.json",
+  "title": "FoodMenuMealsSet",
+  "description": "Refeições em que o cardápio pode usar um alimento marcadas ou desmarcadas pela família. Schema do campo `data` do envelope.",
+  "x-contract": {
+    "id": "EVT-FoodMenuMealsSet",
+    "service": "nutrition",
+    "type": "mfp.nutrition.FoodMenuMealsSet.v1",
+    "envelope": "CloudEvents 1.0 (03-arquitetura/01-sistema/03-cqrs-e-eventos, seção 4)",
+    "consumers": [
+      "projeções"
+    ],
+    "requirements": [
+      "RF-ALI-ALIMENTO-019"
+    ]
+  },
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "foodId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "description": "Alimento: id do catálogo base ou ULID de um alimento da família."
+    }
+  },
+  "required": [
+    "foodId"
+  ]
+}

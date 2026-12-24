@@ -2,7 +2,7 @@
 id: ESP-FILA-AND-IA
 status: gerado
 afeta: [app-android]
-atualizado: 2026-12-23
+atualizado: 2026-12-24
 ---
 
 # Fila de `app-android` — 04-assistente-ia
@@ -35,7 +35,7 @@ Implemente antes das telas que os usam (podem ser feitos em paralelo entre si).
 | NavigationRail | [NavigationRail/app-android.md](../../00-design-system/NavigationRail/app-android.md) | a atualizar | pronta |
 | ProposalCard | [ProposalCard/app-android.md](../../00-design-system/ProposalCard/app-android.md) | a fazer | pronta |
 | RestTimer | [RestTimer/app-android.md](../../00-design-system/RestTimer/app-android.md) | a fazer | pronta |
-| Snackbar | [Snackbar/app-android.md](../../00-design-system/Snackbar/app-android.md) | em implementação | pronta |
+| Snackbar | [Snackbar/app-android.md](../../00-design-system/Snackbar/app-android.md) | a atualizar | pronta |
 | StatGroup | [StatGroup/app-android.md](../../00-design-system/StatGroup/app-android.md) | a fazer | pronta |
 | StepProgress | [StepProgress/app-android.md](../../00-design-system/StepProgress/app-android.md) | a fazer | pronta |
 | TabBar | [TabBar/app-android.md](../../00-design-system/TabBar/app-android.md) | em implementação | pronta |
