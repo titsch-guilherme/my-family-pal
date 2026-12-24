@@ -1,0 +1,211 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://my-family-pal.com/contracts/planner/queries/ListRewards.v1.json",
+  "title": "ListRewards",
+  "description": "Recompensas da família e os pedidos sem resposta. O dependente recebe só as que valem para ele e os próprios pedidos.",
+  "x-contract": {
+    "id": "QRY-ListRewards",
+    "service": "planner",
+    "route": "GET /api/planner/v1/queries/ListRewards",
+    "authorization": "qualquer membro da família; dependent com conta (só as que valem para ele)",
+    "requirements": [
+      "RF-TAR-ESTRELA-004",
+      "RF-TAR-ESTRELA-005"
+    ]
+  },
+  "x-assistant": {
+    "exposed": true,
+    "tool": "list_rewards",
+    "confirmation": "none",
+    "description": "Recompensas da família e os pedidos sem resposta. O dependente recebe só as que valem para ele e os próprios pedidos."
+  },
+  "type": "object",
+  "properties": {
+    "params": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "familyId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "description": "Identificador opaco (ULID)."
+        },
+        "versions": {
+          "type": "string",
+          "maxLength": 4000,
+          "pattern": "^[a-z]+/[^/:,]+:[1-9][0-9]{0,9}(,[a-z]+/[^/:,]+:[1-9][0-9]{0,9}){0,49}$",
+          "description": "Pares `<tipo>/<id>:<versão>` separados por vírgula, como vieram em `versions` de commands aceitos (ADR-0078). A query espera só os tipos de documento que lê; enquanto algum estiver atrás na projeção, responde 409 `projection-behind` com `Retry-After`."
+        }
+      },
+      "required": [
+        "familyId"
+      ],
+      "description": "Parâmetros da query string."
+    },
+    "result": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "rewards": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "rewardId": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 64,
+                "description": "Identificador opaco (ULID)."
+              },
+              "title": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 60,
+                "pattern": "^\\S(.*\\S)?$",
+                "description": "1 a 60 caracteres, sem espaços nas pontas."
+              },
+              "icon": {
+                "oneOf": [
+                  {
+                    "type": "string",
+                    "pattern": "^[a-z][a-z0-9-]*$",
+                    "maxLength": 40
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "description": "Id do ícone do conjunto do app (ex.: `trash`). Sem ele, vale o ícone padrão. Decorativo: o leitor de tela lê só o título."
+              },
+              "description": {
+                "oneOf": [
+                  {
+                    "type": "string",
+                    "maxLength": 500
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "description": "Até 500 caracteres."
+              },
+              "cost": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 1000,
+                "description": "Custo em estrelas."
+              },
+              "memberIds": {
+                "oneOf": [
+                  {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 64,
+                      "description": "Membro da família (ULID)."
+                    },
+                    "minItems": 1,
+                    "maxItems": 20,
+                    "uniqueItems": true
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "description": "Para quem vale; `null` é todos."
+              },
+              "version": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 2147483647,
+                "description": "Versão do documento lida pelo cliente; diferente da atual responde 409."
+              }
+            },
+            "required": [
+              "rewardId",
+              "title",
+              "icon",
+              "description",
+              "cost",
+              "memberIds",
+              "version"
+            ]
+          },
+          "minItems": 0,
+          "maxItems": 50
+        },
+        "requests": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "requestId": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 64,
+                "description": "Identificador opaco (ULID)."
+              },
+              "rewardId": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 64,
+                "description": "Identificador opaco (ULID)."
+              },
+              "title": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 60,
+                "pattern": "^\\S(.*\\S)?$",
+                "description": "1 a 60 caracteres, sem espaços nas pontas."
+              },
+              "cost": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 1000,
+                "description": "Custo em estrelas."
+              },
+              "memberId": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 64,
+                "description": "Membro da família (ULID)."
+              },
+              "requestedAt": {
+                "type": "string",
+                "format": "date-time",
+                "description": "Instante em UTC."
+              },
+              "status": {
+                "type": "string",
+                "enum": [
+                  "waiting",
+                  "declined"
+                ],
+                "description": "O pedido recusado continua visível só para quem pediu, por 7 dias."
+              }
+            },
+            "required": [
+              "requestId",
+              "rewardId",
+              "title",
+              "cost",
+              "memberId",
+              "requestedAt",
+              "status"
+            ]
+          },
+          "minItems": 0,
+          "maxItems": 200
+        }
+      },
+      "required": [
+        "rewards",
+        "requests"
+      ]
+    }
+  }
+}

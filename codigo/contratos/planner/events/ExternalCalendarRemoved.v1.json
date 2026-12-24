@@ -1,0 +1,31 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://my-family-pal.com/contracts/planner/events/ExternalCalendarRemoved.v1.json",
+  "title": "ExternalCalendarRemoved",
+  "description": "Agenda por link retirada. Schema do campo `data` do envelope.",
+  "x-contract": {
+    "id": "EVT-ExternalCalendarRemoved",
+    "service": "planner",
+    "type": "mfp.planner.ExternalCalendarRemoved.v1",
+    "envelope": "CloudEvents 1.0 (03-arquitetura/01-sistema/03-cqrs-e-eventos, seção 4)",
+    "consumers": [
+      "projeções"
+    ],
+    "requirements": [
+      "RF-TAR-AGENDA-006"
+    ]
+  },
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "calendarId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "description": "Identificador opaco (ULID)."
+    }
+  },
+  "required": [
+    "calendarId"
+  ]
+}

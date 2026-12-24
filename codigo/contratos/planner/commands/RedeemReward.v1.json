@@ -1,0 +1,98 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://my-family-pal.com/contracts/planner/commands/RedeemReward.v1.json",
+  "title": "RedeemReward",
+  "description": "Troca estrelas por uma recompensa. O adulto resgata; o dependente com conta faz um pedido, que reserva as estrelas. Sem saldo, 422 `insufficient-stars` com o saldo atual.",
+  "x-contract": {
+    "id": "CMD-RedeemReward",
+    "service": "planner",
+    "route": "POST /api/planner/v1/commands/RedeemReward",
+    "authorization": "adulto da família; dependent com conta (só para si, vira pedido)",
+    "events": [
+      "EVT-RewardRequested",
+      "EVT-RewardRedeemed",
+      "EVT-StarsChanged"
+    ],
+    "aggregateId": "rewardId",
+    "requirements": [
+      "RF-TAR-ESTRELA-005"
+    ]
+  },
+  "x-assistant": {
+    "exposed": true,
+    "tool": "redeem_reward",
+    "confirmation": "simple",
+    "description": "Troca estrelas por uma recompensa. O adulto resgata; o dependente com conta faz um pedido, que reserva as estrelas. Sem saldo, 422 `insufficient-stars` com o saldo atual."
+  },
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "familyId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "description": "Identificador opaco (ULID)."
+    },
+    "rewardId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "description": "Identificador opaco (ULID)."
+    },
+    "memberId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "description": "Para quem é o resgate."
+    },
+    "expectedCost": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 1000,
+      "description": "Custo que a pessoa viu; se mudou, 409."
+    }
+  },
+  "required": [
+    "familyId",
+    "rewardId",
+    "memberId",
+    "expectedCost"
+  ],
+  "x-result": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "outcome": {
+        "type": "string",
+        "enum": [
+          "redeemed",
+          "requested"
+        ]
+      },
+      "requestId": {
+        "oneOf": [
+          {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "description": "Pedido, quando é do dependente."
+      },
+      "balance": {
+        "type": "integer",
+        "minimum": -100000,
+        "maximum": 100000,
+        "description": "Saldo disponível, sem o reservado; pode ser negativo (RN-TAR-ESTRELA-004)."
+      }
+    },
+    "required": [
+      "outcome",
+      "requestId",
+      "balance"
+    ]
+  }
+}

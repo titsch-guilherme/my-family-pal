@@ -15,7 +15,7 @@ status: ativo
 - As capturas de referência não entraram no repositório: mostram contas e agendas reais.
 - **Protótipos (DEC-1249):** 11 telas com 174 estados, 3 componentes e 5 fluxos, gerados por `05-design/_ferramentas/gerar_prototipos_tarefas.py`. A auditoria do protótipo passou sem bloqueio nos quatro tamanhos; os textos ainda não estão no catálogo. Índice em [`telas/tarefas-e-calendario.md`](../../05-design/telas/tarefas-e-calendario.md). Aprovados na r04 (DEC-1250), hoje em `3-aprovado`.
 - **Pendências da revisão da PR 476:** glossário, roadmap, PQ-005, PQ-014, índices e catálogo atualizados com o que a r03 decidiu. O README do módulo e os ADR-0086 a ADR-0090 ficaram com "proposto" no corpo de propósito: trocar o texto invalida a aprovação (conferido com `reabrir`). O README muda na próxima rodada que o reabrir.
-- **A decidir nos schemas:** se desmarcar ou desfazer o pulo antes da hora reagenda o lembrete (`RN-TAR-LEMBRETE-005`).
-- **r05, a fazer:** fim da repetição na rotina; agenda por link (dono, detalhe e só quem conectou tira); devolver tarefa pega e desfazer pulo nas opções. Achados na revisão da PR 491.
-- **Falta:** textos no catálogo; schemas; destinos na navegação (00) e widget no Início (07).
+- **Contratos:** 72 schemas em `codigo/contratos/planner` e `codigo/contratos/notifications`. Duas dúvidas novas seguem com sugestão: PQ-1264 (lembrete volta ao desmarcar) e PQ-1265 (fuso das 9h no evento de dia inteiro).
+- **r05:** “Termina em” opcional em toda repetição pela data; `agendaLink` (dono, detalhe, trocar e tirar); `acoesPega` (“Devolver”) e `acoesPulada` (“Desfazer pulo”); a semana de exemplo bate com os dias. Achados na revisão da PR 491. Aprovada (DEC-1251), junto com os 11 RNFs (DEC-1252).
+- **Falta:** textos no catálogo; destinos na navegação (00) e widget no Início (07).
 - Faixa desta thread: 1240 a 1259 para DEC, DIV e PQ.
