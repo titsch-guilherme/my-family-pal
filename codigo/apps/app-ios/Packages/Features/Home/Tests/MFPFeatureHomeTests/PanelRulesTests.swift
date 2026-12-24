@@ -99,6 +99,15 @@ import Testing
         #expect(above.consumedKcal == 2250)
     }
 
+    @Test("[RF-INI-PAINEL-002] C01 o anel fecha com os números inteiros da tela (DIV-378)")
+    func ringFromTheShownNumbers() {
+        func progress(_ kcal: Double) -> Double {
+            diaryRings([marina], nutrition: nutrition(["marina": Food(kcal: kcal, target: 1800)]), health: known())[0].progress
+        }
+        #expect(progress(1799.6) == 1)
+        #expect(progress(1799.4) < 1)
+    }
+
     @Test("[RF-INI-PAINEL-002] C02 membro sem meta")
     func ringWithoutTarget() {
         let two: [Int: [MealSlot]] = [0: [.breakfast, .lunch]]

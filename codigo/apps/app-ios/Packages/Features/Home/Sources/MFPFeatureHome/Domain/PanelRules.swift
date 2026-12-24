@@ -71,7 +71,8 @@ public func diaryRings(_ members: [PanelMember], nutrition: HomeNutritionSummary
         let logged = day?.loggedMeals.count ?? 0
         let planned = day?.plannedMeals.count ?? 0
         let mealsOfDay = planned > 0 ? planned : ringMealsWithoutMenu
-        let share = target.map { consumed / $0 } ?? Double(logged) / Double(mealsOfDay)
+        // From the whole numbers the screen shows: "1.800 de 1.800" is the target reached, not 99.9% of it (DIV-378).
+        let share = target.map { consumed.rounded() / max(1, $0.rounded()) } ?? Double(logged) / Double(mealsOfDay)
         return DiaryRing(
             member: member, consumedKcal: consumed, targetKcal: target, loggedMeals: logged, mealsOfDay: mealsOfDay,
             progress: min(1, share),
