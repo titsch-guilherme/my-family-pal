@@ -484,7 +484,8 @@
       "cenario": "C04",
       "titulo": "Vários avisos viram um",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "13-avisos-do-cardapio"
     },
     {
       "rf": "RF-ALI-CARDAPIO-009",
@@ -505,7 +506,8 @@
       "cenario": "C05",
       "titulo": "Dispensar um aviso",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "13-avisos-do-cardapio"
     },
     {
       "rf": "RF-ALI-CARDAPIO-009",
@@ -526,7 +528,8 @@
       "cenario": "C06",
       "titulo": "O aviso dispensado volta quando o cardápio muda",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "13-avisos-do-cardapio"
     },
     {
       "rf": "RF-ALI-CARDAPIO-010",
@@ -1054,7 +1057,8 @@
       "cenario": "C02",
       "titulo": "Dependente com conta vinculada",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "12-alimento-no-cardapio"
     },
     {
       "rf": "RF-ALI-ALIMENTO-004",
@@ -1819,7 +1823,8 @@
       "cenario": "C01",
       "titulo": "Marcar as refeições de um alimento da família",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "12-alimento-no-cardapio"
     },
     {
       "rf": "RF-ALI-ALIMENTO-019",
@@ -1840,7 +1845,8 @@
       "cenario": "C02",
       "titulo": "Marcar um alimento do catálogo base",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "12-alimento-no-cardapio"
     },
     {
       "rf": "RF-ALI-ALIMENTO-019",
@@ -1861,7 +1867,8 @@
       "cenario": "C03",
       "titulo": "O cardápio usa o alimento nas refeições marcadas",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "12-alimento-no-cardapio"
     },
     {
       "rf": "RF-ALI-RECEITA-001",
