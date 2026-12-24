@@ -11,7 +11,7 @@ atualizado: 2026-12-24
 
 _Gerado por `11-especificacoes/_ferramentas/especificacao.py`; não edite à mão._
 
-Requisito: [RF-TAR-ROTINA-002](../../../../01-requisitos-funcionais/08-tarefas-e-calendario/capacidades/rotinas/historias-de-usuario/README.md#rf-tar-rotina-002--rotina-não-feita-passa-em-branco) · capacidade `rotinas` · revisão: aprovado em 2026-12-24-r03 · registro de validação: `06-qualidade/validacoes/08-tarefas-e-calendario/rotinas/RF-TAR-ROTINA-002.md`
+Requisito: [RF-TAR-ROTINA-002](../../../../01-requisitos-funcionais/08-tarefas-e-calendario/capacidades/rotinas/historias-de-usuario/README.md#rf-tar-rotina-002--rotina-não-feita-passa-em-branco) · capacidade `rotinas` · revisão: aprovado em 2026-12-24-r07 · registro de validação: `06-qualidade/validacoes/08-tarefas-e-calendario/rotinas/RF-TAR-ROTINA-002.md`
 
 ## Specs por componente
 

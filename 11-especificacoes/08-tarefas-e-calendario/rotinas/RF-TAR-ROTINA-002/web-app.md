@@ -7,7 +7,7 @@ rf: RF-TAR-ROTINA-002
 componente: web-app
 deriva_de: [01-requisitos-funcionais/08-tarefas-e-calendario/capacidades/rotinas/historias-de-usuario, 10-revisoes-de-requisitos/08-tarefas-e-calendario]
 afeta: [web-app]
-base: 0b034e1d7ecdf5b5
+base: fd84cd327320e488
 atualizado: 2026-12-24
 ---
 
@@ -24,7 +24,7 @@ _Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numer
 
 | Verificação | Situação | Detalhe |
 |---|---|---|
-| RF aprovado na revisão (sem mudança depois) | ✅ | aprovado na rodada 2026-12-24-r03 (2026-12-24) |
+| RF aprovado na revisão (sem mudança depois) | ✅ | aprovado na rodada 2026-12-24-r07 (2026-12-24) |
 | Auditoria de prontidão do RF | ✅ | sem falhas |
 | Telas em `3-aprovado` | ✅ | QuadroTarefas |
 | Componentes do design system em `3-aprovado` | ✅ | 20 componentes |
@@ -316,7 +316,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 |---|---|---|
 | RF | `RF-TAR-ROTINA-002` | `91a7f41b0eae9c5a` |
 | Cenário | `No dia seguinte ela volta limpa` | `d8ee26c493e88cb6` |
-| Cenário | `Não entra nas pendências` | `721236448b5dfdcd` |
+| Cenário | `Não entra nas pendências` | `eacfe57be2aa7757` |
 | Cenário | `Parte do dia que já passou` | `72b6cb92f57e0590` |
 | Cenário | `Sem aviso` | `3658cda0158f4260` |
 | Cenário | `Vários dias sem marcar` | `22d4f56a262d70ef` |
@@ -358,3 +358,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | Data | Evento | Detalhe |
 |---|---|---|
 | 2026-12-24 | criada | gerada a partir do RF aprovado |
+| 2026-12-24 | base alterada | Cenário `Não entra nas pendências` (72123644→eacfe57b) |

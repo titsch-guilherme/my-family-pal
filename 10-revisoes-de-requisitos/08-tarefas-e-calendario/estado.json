@@ -1,6 +1,6 @@
 {
   "modulo": "08-tarefas-e-calendario",
-  "atualizado": "2026-12-24T03:40:04",
+  "atualizado": "2026-12-24T03:53:07",
   "itens": {
     "PQ:TAR-P-01": {
       "tipo": "PQ",
@@ -1626,14 +1626,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "68e30171a19c10b7"
+        },
+        {
+          "rodada": "2026-12-24-r07",
+          "data": "2026-12-24",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "cfc50b0fdf41e3e3"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-24-r03",
+      "rodada": "2026-12-24-r07",
       "data": "2026-12-24",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "68e30171a19c10b7"
+      "hash": "cfc50b0fdf41e3e3"
     },
     "RF:RF-TAR-ROTINA-003": {
       "tipo": "RF",
@@ -3522,6 +3530,20 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "5aa19e79dfaea0e1"
+        },
+        {
+          "rodada": "2026-12-24-r05",
+          "data": "2026-12-24",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-1255: o filtro se chama Pendentes, como a tela já mostra",
+          "divergencias": [
+            "DIV-1243"
+          ],
+          "hash": "5aa19e79dfaea0e1",
+          "hash_anterior": "5aa19e79dfaea0e1",
+          "feedback": "correção mecânica (DEC-1255: o filtro se chama Pendentes, como a tela já mostra); DIV-1243"
         }
       ],
       "decisao": "aprovado",
@@ -3531,6 +3553,8 @@
       "feedback": "",
       "hash": "5aa19e79dfaea0e1",
       "rfs_hash": {
+        "RF-APP-DADOS-004": null,
+        "RF-APP-DADOS-006": null,
         "RF-TAR-CHORE-002": "3bf7db99bb6ca5a6",
         "RF-TAR-CHORE-003": "ef1a8478d70a6f59",
         "RF-TAR-CHORE-005": "f397b32d38e8dc51",
@@ -3546,7 +3570,7 @@
         "RF-TAR-QUADRO-008": "53c1e69060c85122",
         "RF-TAR-QUADRO-009": "fb1fe031bca1eee5",
         "RF-TAR-QUADRO-010": "c7691394bc530657",
-        "RF-TAR-ROTINA-002": "68e30171a19c10b7"
+        "RF-TAR-ROTINA-002": "cfc50b0fdf41e3e3"
       }
     },
     "TELA:tarefas-e-calendario/Recompensas": {
@@ -3893,6 +3917,20 @@
       "propagado": {
         "em": "2026-12-24T03:07:34",
         "confirmado_por": "Guilherme, cartão de decisão, 2026-12-24 03:07 UTC (\"Sim, reaprovo os dois\")"
+      }
+    },
+    {
+      "rodada": "2026-12-24-r07",
+      "gerada_em": "2026-12-24T03:51:58",
+      "itens": 189,
+      "registrada_em": "2026-12-24T03:52:00",
+      "revisor": "Guilherme",
+      "aprovados": 1,
+      "rejeitados": 0,
+      "pendentes": 0,
+      "propagado": {
+        "em": "2026-12-24T03:52:00",
+        "confirmado_por": "Guilherme, cartão de decisão na thread, 2026-12-24 03:51 UTC"
       }
     }
   ],

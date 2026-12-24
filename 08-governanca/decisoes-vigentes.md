@@ -12,7 +12,7 @@ atualizado: 2026-12-24
 O texto completo de cada DEC está no [registro](atas-e-decisoes/decisoes-de-implementacao.md); as que deixaram de valer, no [arquivo](atas-e-decisoes/arquivo/decisoes-arquivadas.md).
 Decisões adiadas (ainda sem decisão) ficam em [`09-memoria-multi-sessao/decisoes-adiadas.md`](../09-memoria-multi-sessao/decisoes-adiadas.md) e perguntas em [`backlog/perguntas-em-aberto.md`](backlog/perguntas-em-aberto.md).
 
-## Decisões de implementação perenes (295)
+## Decisões de implementação perenes (296)
 
 | ID | Decisão | Onde vale |
 |---|---|---|
@@ -311,6 +311,7 @@ Decisões adiadas (ainda sem decisão) ficam em [`09-memoria-multi-sessao/deciso
 | DEC-1252 | Os 11 RNFs do módulo 08 estão aprovados | `02-requisitos-nao-funcionais/01-sistema`; `01-requisitos-funcionais/08-tarefas-e-calendario` |
 | DEC-1253 | `CAP-TAR-AGENDA` e ADR-0088 reaprovados (r06): | `01-requisitos-funcionais/08-tarefas-e-calendario/capacidades/agendas-externas`; ADR-0088 |
 | DEC-1254 | Textos do módulo 08 pré-aprovados: | ART-TEXTOS; `01-requisitos-funcionais/_artefatos/catalogo-de-textos/catalogo-de-textos.json`; DIV-1242 |
+| DEC-1255 | O cenário "Não entra nas pendências" do RF-TAR-ROTINA-002 diz "Pendentes" | RF-TAR-ROTINA-002; `10-revisoes-de-requisitos/08-tarefas-e-calendario/revisoes/2026-12-24-r07` |
 
 ## Decisões de implementação temporárias abertas (67)
 

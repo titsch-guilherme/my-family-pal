@@ -1,9 +1,9 @@
 {
   "modulo": "08-tarefas-e-calendario",
-  "sha": "d2bd1607b",
-  "data": "2026-12-24T03:42:40",
-  "pronto": false,
-  "bloqueios": 1,
+  "sha": "288d77e77",
+  "data": "2026-12-24T03:53:11",
+  "pronto": true,
+  "bloqueios": 0,
   "secoes": [
     {
       "chave": "requisitos",
@@ -29,9 +29,7 @@
     {
       "chave": "textos",
       "titulo": "Catálogo de textos completo",
-      "bloqueios": [
-        "1 texto(s) de cenário fora do catálogo, ex.: RF-TAR-ROTINA-002: \"Atrasadas\" não está no catálogo de textos (pt-BR)"
-      ],
+      "bloqueios": [],
       "avisos": [
         "RF-TAR-CALENDARIO-002: \"Consulta da Maya\" não aparece em nenhum protótipo do módulo (telas do RF: FormularioEvento)",
         "RF-TAR-CALENDARIO-002: \"Aniversário da Natália\" não aparece em nenhum protótipo do módulo (telas do RF: FormularioEvento)",
