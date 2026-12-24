@@ -5,7 +5,7 @@ import type { Dictation } from '../../domain/dictation.ts';
 const SAID = 'quanta proteína comi hoje';
 
 export const createFakeDictation = (state: string): Dictation => ({
-  support: () => Promise.resolve('ready'),
+  support: () => Promise.resolve(state === 'sem-ditado' ? 'none' : 'ready'),
   download: () => Promise.resolve(true),
   listen(_locale, { onText, onEnd }) {
     let open = true;

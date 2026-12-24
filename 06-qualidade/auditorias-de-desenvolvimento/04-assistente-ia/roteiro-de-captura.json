@@ -1469,7 +1469,7 @@
     "ios"
    ],
    "web": {
-    "rota": "assistant",
+    "rota": "assistant?state=receita-foto",
     "tamanhos": [
      "compact",
      "medium",
@@ -1498,13 +1498,14 @@
     "ios"
    ],
    "web": {
-    "rota": "assistant",
+    "rota": "assistant?state=receita",
     "tamanhos": [
      "compact",
      "medium",
      "expanded",
      "large"
-    ]
+    ],
+    "passos": [{"esperar": "Ajustar"}, {"topo": true}, {"pausa": 200}]
    },
    "como_chegar": "Aba Assistente, com a conversa gravada `receita` dos dados de exemplo (04-assistente-ia.json): Proposta de receita com ingredientes a resolver"
   },
@@ -1525,13 +1526,14 @@
     "ios"
    ],
    "web": {
-    "rota": "assistant",
+    "rota": "assistant?state=receita-pronta",
     "tamanhos": [
      "compact",
      "medium",
      "expanded",
      "large"
-    ]
+    ],
+    "passos": [{"esperar": "Ajustar"}, {"topo": true}, {"pausa": 200}]
    },
    "como_chegar": "Aba Assistente, com a conversa gravada `receita-pronta` dos dados de exemplo (04-assistente-ia.json): Proposta de receita pronta para salvar"
   },
@@ -1552,13 +1554,14 @@
     "ios"
    ],
    "web": {
-    "rota": "assistant",
+    "rota": "assistant?state=receita-salva",
     "tamanhos": [
      "compact",
      "medium",
      "expanded",
      "large"
-    ]
+    ],
+    "passos": [{"esperar": "Receita salva"}, {"topo": true}, {"pausa": 200}]
    },
    "como_chegar": "Aba Assistente, com a conversa gravada `receita-salva` dos dados de exemplo (04-assistente-ia.json): Receita salva"
   },
@@ -1579,7 +1582,7 @@
     "ios"
    ],
    "web": {
-    "rota": "assistant",
+    "rota": "assistant?state=foto-ilegivel",
     "tamanhos": [
      "compact",
      "medium",
@@ -1606,7 +1609,7 @@
     "ios"
    ],
    "web": {
-    "rota": "assistant",
+    "rota": "assistant?state=foto-recusada",
     "tamanhos": [
      "compact",
      "medium",
@@ -1903,10 +1906,12 @@
    "tela": "Assistente",
    "estado": "foto-anexada",
    "rfs": [
-    "RF-IA-CONVERSA-014"
+    "RF-IA-CONVERSA-014",
+    "RF-IA-RECEITA-001"
    ],
    "criterios": [
-    "RF-IA-CONVERSA-014:C01"
+    "RF-IA-CONVERSA-014:C01",
+    "RF-IA-RECEITA-001:C09"
    ],
    "descricao": "Foto anexada, antes de enviar",
    "plataformas": [
@@ -1915,7 +1920,7 @@
     "ios"
    ],
    "web": {
-    "rota": "assistant",
+    "rota": "assistant?state=foto-anexada",
     "tamanhos": [
      "compact",
      "medium",
@@ -1944,7 +1949,35 @@
     "ios"
    ],
    "web": {
-    "rota": "assistant",
+    "rota": "assistant?state=foto-prato",
+    "tamanhos": [
+     "compact",
+     "medium",
+     "expanded",
+     "large"
+    ],
+    "passos": [{"esperar": "Ajustar"}, {"topo": true}, {"pausa": 200}]
+   },
+   "como_chegar": "Aba Assistente, com a conversa gravada `foto-prato` dos dados de exemplo (04-assistente-ia.json): Foto do prato vira proposta de registro"
+  },
+  {
+   "id": "assistente-foto-historico",
+   "tela": "Assistente",
+   "estado": "foto-ilegivel",
+   "rfs": [
+    "RF-IA-CONVERSA-014"
+   ],
+   "criterios": [
+    "RF-IA-CONVERSA-014:C10"
+   ],
+   "descricao": "Conversa com foto reaberta em outro aparelho: só a marca",
+   "plataformas": [
+    "web",
+    "and",
+    "ios"
+   ],
+   "web": {
+    "rota": "assistant?state=foto-historico",
     "tamanhos": [
      "compact",
      "medium",
@@ -1952,7 +1985,8 @@
      "large"
     ]
    },
-   "como_chegar": "Aba Assistente, com a conversa gravada `foto-prato` dos dados de exemplo (04-assistente-ia.json): Foto do prato vira proposta de registro"
+   "so_evidencia": ["web", "and", "ios"],
+   "como_chegar": "Aba Assistente, com a conversa `foto-ilegivel` aberta sem a foto no aparelho: a marca \"Foto enviada\" fica no lugar da miniatura"
   },
   {
    "id": "assistente-foto-embalagem",
@@ -1971,7 +2005,7 @@
     "ios"
    ],
    "web": {
-    "rota": "assistant",
+    "rota": "assistant?state=foto-embalagem",
     "tamanhos": [
      "compact",
      "medium",
@@ -1979,6 +2013,7 @@
      "large"
     ]
    },
+   "so_evidencia": ["web"],
    "como_chegar": "Aba Assistente, com a conversa gravada `foto-embalagem` dos dados de exemplo (04-assistente-ia.json): Foto de embalagem"
   },
   {
@@ -1998,7 +2033,7 @@
     "ios"
    ],
    "web": {
-    "rota": "assistant",
+    "rota": "assistant?state=foto-equipamento",
     "tamanhos": [
      "compact",
      "medium",
@@ -2025,7 +2060,7 @@
     "ios"
    ],
    "web": {
-    "rota": "assistant",
+    "rota": "assistant?state=foto-saude",
     "tamanhos": [
      "compact",
      "medium",
@@ -2070,6 +2105,63 @@
     ]
    },
    "como_chegar": "Aba Assistente, com a conversa gravada `ditando` dos dados de exemplo (04-assistente-ia.json): Ditado por voz: ouvindo"
+  },
+  {
+   "id": "assistente-ditado-respondido",
+   "tela": "Assistente",
+   "estado": "cartao-dia",
+   "rfs": [
+    "RF-IA-CONVERSA-015"
+   ],
+   "criterios": [
+    "RF-IA-CONVERSA-015:C04",
+    "RF-IA-CONVERSA-015:C07"
+   ],
+   "descricao": "Pedido ditado e respondido em texto",
+   "plataformas": [
+    "web",
+    "and",
+    "ios"
+   ],
+   "web": {
+    "rota": "assistant?state=ditado-respondido",
+    "tamanhos": [
+     "compact",
+     "medium",
+     "expanded",
+     "large"
+    ]
+   },
+   "so_evidencia": ["web", "and", "ios"],
+   "como_chegar": "Aba Assistente, com um pedido ditado e enviado: a conversa guarda só o texto e a resposta vem em texto"
+  },
+  {
+   "id": "assistente-sem-ditado",
+   "tela": "Assistente",
+   "estado": "inicio",
+   "rfs": [
+    "RF-IA-CONVERSA-015"
+   ],
+   "criterios": [
+    "RF-IA-CONVERSA-015:C05"
+   ],
+   "descricao": "Aparelho sem transcrição local: sem o microfone",
+   "plataformas": [
+    "web",
+    "and",
+    "ios"
+   ],
+   "web": {
+    "rota": "assistant?state=sem-ditado",
+    "tamanhos": [
+     "compact",
+     "medium",
+     "expanded",
+     "large"
+    ]
+   },
+   "so_evidencia": ["web", "and", "ios"],
+   "como_chegar": "Aba Assistente, num aparelho ou navegador que não transcreve a fala nele mesmo"
   },
   {
    "id": "assistente-microfone-negado",

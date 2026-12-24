@@ -4,7 +4,7 @@
 
 import type { AssistantAction, AssistantGateway, AssistantStart, ConversationSummary } from '../../domain/assistant-gateway.ts';
 import type { AnswerEvent, ConfirmationPart, Conversation, Message, MessagePart, MessageState, Rating } from '../../domain/conversation.ts';
-import { adjustedPlan, lunch, lunchOfThePhoto, planOfLia, snackOfLia, snackToCheck, strengthPlan, WHOLE_PLAN } from './prototype-proposals.ts';
+import { adjustedPlan, lunch, lunchOfThePhoto, planOfLia, snackOfLia, replacedSoup, snackToCheck, soupReady, soupToSolve, strengthPlan, WHOLE_PLAN } from './prototype-proposals.ts';
 
 const ADMIN: AssistantStart = {
   availability: 'available',
@@ -112,12 +112,16 @@ const LUNCH = 'almocei 150 g de arroz, uma concha de feijão e um filé de frang
 const FOUND = text('Achei os três alimentos. Confira antes de registrar.');
 const notDone = (messageKey: string): MessagePart => ({ type: 'notice', kind: 'error', messageKey });
 
-const withPhoto = (id: string, request: string, ...parts: readonly MessagePart[]): Conversation => {
-  const conversation = exchange(id, request, 'complete', ...parts);
-  const mark: MessagePart = { type: 'attachment', kind: 'image', state: 'discarded' };
-  return { ...conversation, messages: conversation.messages.map((message) => (message.role === 'user' ? { ...message, photo: prototypePhoto(112, 84, '#ffffff'), parts: [mark, ...message.parts] } : message)) };
-};
+const SENT_PHOTO: MessagePart = { type: 'attachment', kind: 'image', state: 'discarded' };
+const asSent = (conversation: Conversation, more: Partial<Message> = {}): Conversation => ({
+  ...conversation,
+  messages: conversation.messages.map((message) => (message.role === 'user' ? { ...message, ...more, parts: [SENT_PHOTO, ...message.parts] } : message)),
+});
+const withPhoto = (id: string, request: string, ...parts: readonly MessagePart[]): Conversation =>
+  asSent(exchange(id, request, 'complete', ...parts), { photo: prototypePhoto(112, 84, '#ffffff') });
 const RECIPE = 'quero criar uma receita por foto';
+const THIS_RECIPE = 'cria essa receita';
+const TO_SOLVE = text('Li a receita. Dois ingredientes precisam da sua atenção antes de salvar.');
 const PICK_PHOTO: readonly MessagePart[] = [text('Tire uma foto da receita escrita ou escolha uma da galeria.'), { type: 'device_action', action: 'pick_photo' }];
 
 export const PROTOTYPE_CONVERSATIONS: Readonly<Record<string, Conversation>> = {
@@ -184,10 +188,24 @@ export const PROTOTYPE_CONVERSATIONS: Readonly<Record<string, Conversation>> = {
   desfeito: exchange('desfeito', WEIGHT, 'complete', RECORDED, { ...weightOfMarina('done'), actionId: 'act-010' }),
   'receita-foto': exchange('receita-foto', RECIPE, 'complete', ...PICK_PHOTO),
   'foto-recusada': afterwards(exchange('foto-recusada', RECIPE, 'complete', ...PICK_PHOTO), notDone('assistant.attachment.invalid')),
-  'foto-ilegivel': withPhoto('foto-ilegivel', 'cria essa receita', text('Não consegui ler uma receita nessa foto. Tente outra foto ou cole o texto.')),
+  receita: afterwards(withPhoto('receita', THIS_RECIPE, TO_SOLVE, soupToSolve()), text('Posso trocar o gengibre em pó por Gengibre, do catálogo, e tirar o sal.')),
+  'receita-pronta': {
+    conversationId: 'conv-receita-pronta',
+    messages: [
+      ...withPhoto('receita-antes', THIS_RECIPE, TO_SOLVE, replacedSoup()).messages,
+      ...exchange('receita-pronta', 'pode trocar e tirar o sal', 'complete', text('Feito. Agora todos os ingredientes estão no catálogo.'), soupReady()).messages,
+    ],
+  },
+  'receita-salva': withPhoto('receita-salva', THIS_RECIPE, text('Li a receita e todos os ingredientes estão no catálogo.'), soupReady({ state: 'saved', link: { destination: 'nutrition.recipe', entityId: 'rec-creme' } })),
+  'foto-ilegivel': withPhoto('foto-ilegivel', THIS_RECIPE, text('Não consegui ler uma receita nessa foto. Tente outra foto ou cole o texto.')),
+  // The same, opened again on another device: the photo stayed on the one that sent it.
+  'foto-historico': asSent(exchange('foto-historico', THIS_RECIPE, 'complete', text('Não consegui ler uma receita nessa foto. Tente outra foto ou cole o texto.'))),
   'foto-prato': withPhoto('foto-prato', 'registra meu almoço', text('Reconheci três alimentos. Confira as quantidades antes de registrar.'), lunchOfThePhoto()),
+  // On a phone, the code is read to confirm. The web has no reader (ADR-0048), so it suggests the name.
+  'foto-embalagem': withPhoto('foto-embalagem', 'que alimento é esse?', text('Parece ser Iogurte natural integral. Para confirmar, busque o alimento pelo nome.')),
   'foto-equipamento': withPhoto('foto-equipamento', 'que exercício eu faço aqui?', text('Parece uma polia alta. Você pode fazer puxada na polia, tríceps corda e pullover na polia.')),
   'foto-saude': withPhoto('foto-saude', 'o que é essa mancha?', { type: 'notice', kind: 'safety', messageKey: 'assistant.photo.health' }),
+  'ditado-respondido': exchange('ditado-respondido', 'quanta proteína comi hoje', 'complete', text('Até agora, 43 g de proteína, no almoço.')),
   planejado: exchange('planejado', 'jantei o que estava no cardápio', 'complete', text('Registrei o jantar planejado de hoje.'), {
     type: 'result_card',
     actionId: 'act-011',

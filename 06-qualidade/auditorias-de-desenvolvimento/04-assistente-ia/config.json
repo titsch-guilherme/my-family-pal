@@ -348,6 +348,9 @@
   }
  ],
  "estados_sem_captura": [],
+ "adiamentos": [
+  {"rf": "RF-IA-CONVERSA-015", "verificacoes": ["casos", "criterios"], "casos": ["C03"], "componentes": ["web-app"], "decisao": "DEC-1523", "gatilho": "PR do web do modo treino (RF-IA-TREINO-003)", "motivo": "O envio ao fim da fala só existe com o modo treino aberto, e a tela dele entra no web em outro PR."}
+ ],
  "excecoes_aderencia": [],
  "telas_por_plataforma": [],
  "rfs_sem_observacao": [

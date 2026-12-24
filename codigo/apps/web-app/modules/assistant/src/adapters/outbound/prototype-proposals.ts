@@ -74,6 +74,22 @@ export const lunchOfThePhoto = (): ProposalPart =>
     ],
     total: '414 kcal · 36 g de proteína',
   }, {});
+const PUMPKIN: readonly ProposalItem[] = [
+  { title: 'Abóbora cabotiá', detail: '600 g' },
+  { title: 'Cebola', detail: '1 unidade (110 g)' },
+];
+const SEASONING: readonly ProposalItem[] = [
+  { title: 'Alho', detail: '2 dentes (6 g)' },
+  { title: 'Azeite de oliva', detail: '1 colher de sopa (13 g)' },
+];
+const soup = (more: Partial<ProposalPart>): ProposalPart =>
+  proposal({ pendingActionId: 'pa-receita', kind: 'recipe', title: 'Creme de abóbora', subtitle: '4 porções · 40 min · Almoço e jantar', items: PUMPKIN }, more);
+/** Two ingredients have to be solved first (RN-IA-RECEITA-003). */
+export const soupToSolve = (): ProposalPart =>
+  soup({ saveEnabled: false, items: [...PUMPKIN, ...SEASONING, { title: 'Gengibre em pó', flag: 'not_found' }, { title: 'Sal', flag: 'no_quantity' }] });
+export const replacedSoup = (): ProposalPart => soup({ state: 'superseded', saveEnabled: false });
+export const soupReady = (more: Partial<ProposalPart> = {}): ProposalPart =>
+  soup({ pendingActionId: 'pa-receita-2', items: [...PUMPKIN, ...SEASONING, { title: 'Gengibre', detail: '1 colher de chá (2 g)' }], total: '118 kcal por porção', ...more });
 const snack = (more: Partial<ProposalPart>): ProposalPart => lunch({ pendingActionId: 'pa-lanche', title: 'Lanche da tarde', ...more });
 export const snackToCheck = (): ProposalPart =>
   snack({
