@@ -1,5 +1,5 @@
 // Empacotamento Lambda: um bundle ESM por função, Node 26, arm64 (ADR-0006/0033).
-// Uso: `pnpm build` -> dist/query-api/index.mjs e dist/projector/index.mjs. Zip e publicação ficam no IaC/CI.
+// Uso: `pnpm build` -> dist/{query-api,projector,management}/index.mjs. Zip e publicação ficam no IaC/CI.
 import { readFileSync, writeFileSync } from 'node:fs';
 import { build } from 'esbuild';
 import { buildIndex, readArtifact } from '../src/adapters/outbound/search/base-index.ts';
@@ -18,6 +18,8 @@ const banner = [
 const functions = {
   'query-api': 'src/main/lambda.ts',
   projector: 'src/main/projector-lambda.ts',
+  // The operators' queries (ADR-0061).
+  management: 'src/main/management-lambda.ts',
 } as const;
 
 for (const [name, entry] of Object.entries(functions)) {

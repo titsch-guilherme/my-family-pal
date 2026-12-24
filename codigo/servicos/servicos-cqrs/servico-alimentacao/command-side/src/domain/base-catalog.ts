@@ -42,6 +42,7 @@ export interface StoredBaseItem {
   readonly version: number;
   /** Version of the load that wrote the item last: a load makes no new version of the item, and a write must notice it. */
   readonly loadVersion?: string | undefined;
+  readonly loadedAt?: string | undefined;
 }
 
 export interface BaseItemChanges {

@@ -22,8 +22,8 @@ export const historyKey = (foodId: string, version: number): string => `${foodId
 interface Row {
   readonly data: BaseItem;
   readonly version?: number;
-  readonly itemHash?: string;
   readonly loadVersion?: string;
+  readonly loadedAt?: string;
 }
 
 const foodKey = (foodId: string) => ({ PK: BASE_PK, SK: `FOOD#${foodId}` });
@@ -52,7 +52,7 @@ export class DynamoBaseCatalogStore implements BaseCatalogStore {
 
   async find(foodId: string): Promise<StoredBaseItem | undefined> {
     const row = await this.#get<Row>(foodKey(foodId));
-    return row && { item: row.data, version: row.version ?? 1, loadVersion: row.loadVersion };
+    return row && { item: row.data, version: row.version ?? 1, loadVersion: row.loadVersion, loadedAt: row.loadedAt };
   }
 
   async ownerOf(barcode: string): Promise<string | undefined> {
@@ -66,7 +66,7 @@ export class DynamoBaseCatalogStore implements BaseCatalogStore {
     const put = (Item: object, condition: object = {}) => ({ Put: { TableName, Item, ...condition } });
     const barcodeChanged = item.barcode !== before.item.barcode;
     const items = [
-      put({ ...foodKey(foodId), entity: 'BaseFood', data: item, origin: 'backoffice', loadVersion: before.loadVersion, version, updatedAt: at }, unchanged(before)),
+      put({ ...foodKey(foodId), entity: 'BaseFood', data: item, origin: 'backoffice', loadVersion: before.loadVersion, loadedAt: before.loadedAt, version, updatedAt: at }, unchanged(before)),
       put({ PK: HISTORY_PK, SK: historyKey(foodId, version), entity: 'BaseHistory', ...entry }, { ConditionExpression: 'attribute_not_exists(PK)' }),
       put({ PK: CHANGES_PK, SK: `${at}#${foodId}`, entity: 'BaseChange', foodId }),
       put(toOutboxItem(toCloudEvent(event, meta), now)),

@@ -1,5 +1,5 @@
 // The operators' commands on the base catalog (RF-BKO-CATBASE-*, RN-BKO-CATBASE-*; ADR-0046, ADR-0061).
-import type { AdminCommand, CommandCall, Reason, Session, TwoStepCommand } from '@mfp/admin-kit/core';
+import type { CommandCall, Reason, Session, TwoStepCommand } from '@mfp/admin-kit/core';
 import { ConflictError, DomainError, NotFoundError } from '@mfp/service-kit/errors';
 import { reviseItem, type BaseItem, type BaseItemChanges, type FieldChange, type ItemRevision, type StoredBaseItem } from '../domain/base-catalog.ts';
 import { NO_FAMILY, event } from '../domain/events.ts';
@@ -84,7 +84,7 @@ export const updateBaseFood = ({ catalog, clock, ids }: BaseCatalogDeps): TwoSte
     const { item, change, changes } = revision;
     const version = stored.version + 1;
     const now = clock.now();
-    const output = { aggregateId: item.foodId, result: { version, verified: item.verified } };
+    const output = { aggregateId: item.foodId, result: { version, verified: item.verified }, changes };
     await catalog.write({
       before: stored,
       item,
@@ -131,7 +131,5 @@ export const updateBaseFood = ({ catalog, clock, ids }: BaseCatalogDeps): TwoSte
         }
       }
     },
-    // The item's history keeps every field before and after, under this version.
-    changes: ({ version }) => [{ field: 'version', before: version - 1, after: version }],
-  } satisfies AdminCommand<UpdateBaseFood, UpdatedBaseFood>;
+  };
 };
