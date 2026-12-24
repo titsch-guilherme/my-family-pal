@@ -141,7 +141,7 @@ struct DiaryDayView: View {
                         Task { await model.setFavorite(entry, !favorite) }
                     }
                 }
-                TapRow(title: T.diaryRemove) { itemOpen = nil; Task { await model.remove(entry) } }
+                TapRow(title: T.diaryRemove, danger: true) { itemOpen = nil; Task { await model.remove(entry) } }
             }
             .padding(.horizontal, MfpSpace.s4).padding(.top, MfpSpace.s2)
         }

@@ -14696,6 +14696,7 @@
       "en-US": "Close warning",
       "pt-BR": "Fechar aviso",
       "destinos": [
+        "ios:menu",
         "web:menu"
       ],
       "nota": "Avisos do cardápio que se fecham e se empilham (RF-ALI-CARDAPIO-009, RN-ALI-CARDAPIO-015, componente BannerStack). Android e iPhone entram no PR de cada plataforma."
@@ -14707,6 +14708,7 @@
         "count"
       ],
       "destinos": [
+        "ios:menu",
         "web:menu"
       ],
       "nota": "Avisos do cardápio que se fecham e se empilham (RF-ALI-CARDAPIO-009, RN-ALI-CARDAPIO-015, componente BannerStack). Android e iPhone entram no PR de cada plataforma."
@@ -14715,6 +14717,7 @@
       "en-US": "1 more warning",
       "pt-BR": "Mais 1 aviso",
       "destinos": [
+        "ios:menu",
         "web:menu"
       ],
       "nota": "Avisos do cardápio que se fecham e se empilham (RF-ALI-CARDAPIO-009, RN-ALI-CARDAPIO-015, componente BannerStack). Android e iPhone entram no PR de cada plataforma."
@@ -14723,6 +14726,7 @@
       "en-US": "Show less",
       "pt-BR": "Mostrar menos",
       "destinos": [
+        "ios:menu",
         "web:menu"
       ],
       "nota": "Avisos do cardápio que se fecham e se empilham (RF-ALI-CARDAPIO-009, RN-ALI-CARDAPIO-015, componente BannerStack). Android e iPhone entram no PR de cada plataforma."

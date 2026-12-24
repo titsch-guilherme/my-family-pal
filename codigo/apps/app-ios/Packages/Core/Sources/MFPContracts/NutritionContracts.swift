@@ -52,6 +52,7 @@ public enum NutritionContracts {
     public static let duplicateWeeklyMenu = c("DuplicateWeeklyMenu")
     public static let getMenuSetupGuide = q("GetMenuSetupGuide")
     public static let dismissMenuSetupGuide = c("DismissMenuSetupGuide")
+    public static let dismissMenuWarnings = c("DismissMenuWarnings")
 }
 
 // MARK: - Foods
@@ -445,6 +446,11 @@ public struct MenuSetupGuideDTO: Codable, Equatable, Sendable {
 public struct DismissMenuSetupGuideBody: Codable, Equatable, Sendable {
     public let familyId: String
     public init(familyId: String) { self.familyId = familyId }
+}
+/// CMD-DismissMenuWarnings (RF-ALI-CARDAPIO-009 C05): the codes of the closed warning, for this member only.
+public struct DismissMenuWarningsBody: Codable, Equatable, Sendable {
+    public let familyId: String, menuId: String, warnings: [String]
+    public init(familyId: String, menuId: String, warnings: [String]) { self.familyId = familyId; self.menuId = menuId; self.warnings = warnings }
 }
 public struct DuplicateWeeklyMenuBody: Codable, Equatable, Sendable {
     public let familyId: String, sourceWeekStart: String, targetWeekStart: String, replaceExisting: Bool

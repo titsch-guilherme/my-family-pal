@@ -239,6 +239,17 @@ public final class MenuWeekModel: MenuCommandModel {
         if await run({ try await useCases.dismissGuide(s.context) }) { update { $0.guide = nil } }
     }
 
+    /// "Fechar aviso" (RF-ALI-CARDAPIO-009 C05): the banner leaves at once, only for this member; it comes back if the
+    /// service refuses, or when the menu changes and the warning still holds (the service's part).
+    public func dismissWarning(codes: [String]) async {
+        guard let s = current, let menu, !codes.isEmpty else { return }
+        let before = menu.warnings
+        update { if case .ready(var m?) = $0.menu { m.warnings.removeAll { codes.contains($0) }; $0.menu = .ready(m) } }
+        if !(await run({ try await useCases.dismissWarnings(s.context, menuId: menu.menuId, codes: codes) })) {
+            update { if case .ready(var m?) = $0.menu { m.warnings = before; $0.menu = .ready(m) } }
+        }
+    }
+
     @discardableResult
     public func approve() async -> MenuNotice? {
         guard let s = current, let menu else { return nil }

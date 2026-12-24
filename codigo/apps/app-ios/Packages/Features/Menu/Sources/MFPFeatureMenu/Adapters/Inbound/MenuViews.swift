@@ -117,7 +117,11 @@ struct MenuWeekView: View {
             }
         }
         if !s.generating, let menu, !s.past, s.context.canEdit {
-            ForEach(warningViews(menu.warnings, context: s.context)) { v in warningBanner(v, s) }
+            // RN-ALI-CARDAPIO-015: two or more warnings fold into one (BannerStack), each with "Fechar aviso".
+            MfpBannerStack(warningViews(menu.warnings, context: s.context),
+                           more: { $0 == 1 ? T.menuOneMoreWarning : T.menuMoreWarnings(String($0)) }, less: T.menuFewerWarnings) { v in
+                warningBanner(v, s)
+            }
         }
         if s.generating {
             Panel {
@@ -172,7 +176,8 @@ struct MenuWeekView: View {
     }
 
     private func warningBanner(_ v: WarningView, _ s: MenuWeekModel.State) -> some View {
-        MfpBanner(v.body, title: v.title, tone: .warning, glyph: MenuGlyph.warning, onDismiss: nil) {
+        MfpBanner(v.body, title: v.title, tone: .warning, glyph: MenuGlyph.warning,
+                  onDismiss: { Task { await model.dismissWarning(codes: v.codes) } }, dismissLabel: T.menuCloseWarning) {
             if let onLink {
                 // The actions wrap, 8 apart (prototype Cardapio, `avisos`): side by side from medium, one under the other
                 // when they do not fit.

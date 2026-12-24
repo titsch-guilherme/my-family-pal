@@ -134,6 +134,10 @@ public actor HTTPMenuGateway: MenuGateway {
         try await command(NutritionContracts.dismissMenuSetupGuide, DismissMenuSetupGuideBody(familyId: familyId))
     }
 
+    public func dismissWarnings(familyId: String, menuId: String, codes: [String]) async throws {
+        try await command(NutritionContracts.dismissMenuWarnings, DismissMenuWarningsBody(familyId: familyId, menuId: menuId, warnings: codes))
+    }
+
     // MARK: Mapping
 
     static func meals(_ list: [String]?) -> [Meal] { (list ?? []).compactMap(Meal.init(rawValue:)) }

@@ -214,10 +214,12 @@ struct TapRow: View {
     var meta: String?
     var selected = false
     var chevron = false
+    /// The destructive option of a sheet, in `danger-fg` (prototype Diario, `itemAcoes`: "Remover").
+    var danger = false
     var action: (() -> Void)?
     var body: some View {
         if let action {
-            Button(action: action) { MfpListItem(title, meta: meta, selected: selected, chevron: chevron) }
+            Button(action: action) { MfpListItem(title, meta: meta, selected: selected, chevron: chevron, danger: danger) }
                 .buttonStyle(.plain)
                 .accessibilityAddTraits(selected ? .isSelected : [])
         } else {

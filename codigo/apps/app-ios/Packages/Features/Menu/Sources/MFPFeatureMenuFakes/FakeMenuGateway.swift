@@ -138,6 +138,8 @@ public struct FakeMenuState: Sendable {
     public var withTargets: Set<String>
     /// Members who dismissed the guide; the empty family's screens are the week without a menu (`vazio`).
     public var guideDismissed: Set<String>
+    /// Warning codes each member closed, by menu; any change to the menu brings them back (RN-ALI-CARDAPIO-015).
+    public var dismissedWarnings: [String: Set<String>] = [:]
     /// When set, every call fails with it (load error states).
     public var failWith: MenuError?
 
@@ -192,7 +194,10 @@ public actor FakeMenuGateway: MenuGateway {
         var m = menu
         m.meals = (meals ?? menu.meals).sorted { $0.date != $1.date ? $0.date < $1.date : $0.meal < $1.meal }
         state.menus[m.weekStart] = m
+        state.dismissedWarnings = state.dismissedWarnings.filter { !$0.key.hasPrefix("\(m.menuId):") }
     }
+
+    private var me: String { state.persona == .dependent ? "lia" : "guilherme" }
 
     private func same(_ a: MenuMeal, _ b: Slot) -> Bool { a.date == b.date && a.meal == b.meal }
 
@@ -209,6 +214,8 @@ public actor FakeMenuGateway: MenuGateway {
             menu.coverage = []
             menu.warnings = menu.warnings.filter { !$0.hasPrefix("coverage:") }
         }
+        let dismissed = state.dismissedWarnings["\(menu.menuId):\(me)"] ?? []
+        menu.warnings = menu.warnings.filter { !dismissed.contains($0) }
         return menu
     }
 
@@ -321,5 +328,12 @@ public actor FakeMenuGateway: MenuGateway {
         try check()
         try adult()
         state.guideDismissed.insert("guilherme")
+    }
+
+    /// Only for the member who closes them; a dependent closes the warnings they see (CMD-DismissMenuWarnings).
+    public func dismissWarnings(familyId: String, menuId: String, codes: [String]) async throws {
+        try check()
+        _ = try find(menuId)
+        state.dismissedWarnings["\(menuId):\(me)", default: []].formUnion(codes)
     }
 }
