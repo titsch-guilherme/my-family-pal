@@ -4,6 +4,8 @@ import type { TaskType } from '@mfp/servico-tarefas-e-calendario-shared';
 
 export interface EventDataMap {
   readonly TaskCreated: { readonly seriesId: string; readonly type: TaskType; readonly memberIds: ReadonlyArray<string>; readonly open: boolean };
+  readonly TaskUpdated: { readonly seriesId: string; readonly scope: 'this' | 'thisAndFollowing'; readonly newSeriesId?: string };
+  readonly TaskDeleted: { readonly seriesId: string; readonly scope: 'this' | 'thisAndFollowing' | 'all' };
   readonly TaskOccurrenceCompleted: { readonly occurrenceKey: string; readonly type: TaskType; readonly completedBy: string; readonly completedAt: string };
   readonly TaskOccurrenceReopened: { readonly occurrenceKey: string };
   readonly TaskOccurrenceSkipped: { readonly occurrenceKey: string };

@@ -30,4 +30,6 @@ Domínio comum aos dois lados do serviço. Não é publicado nem tem função La
 | `SHOWN#<data>#<chave>` | A mesma marca, no dia em que ela aparece no quadro (só se for outro dia) |
 | `DAYDONE#<data>~<membro>` | O evento de dia concluído já saiu para este membro neste dia |
 
+Mudança de uma vez só e exclusão de uma vez só ficam na própria série (`exceptions`, pela chave da ocorrência sem o id). "Esta e as próximas" corta a série (`endsBefore`, ou `memberEnds` quando vale para um membro só) e cria outra. O que já foi feito ou pulado depois do corte continua na série antiga (`added`), e a nova não pede de novo.
+
 Uma ocorrência não é gravada: só existe item quando alguém marca, pula ou pega a tarefa. Uma rotina que passou em branco não gera item nenhum.
