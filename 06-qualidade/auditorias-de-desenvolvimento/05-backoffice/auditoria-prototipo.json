@@ -1,7 +1,7 @@
 {
   "modulo": "05-backoffice",
-  "sha": "09b8ac1604",
-  "gerado_em": "2026-12-24T20:22:40",
+  "sha": "76d76764c",
+  "gerado_em": "2026-12-24T21:59:48",
   "tamanhos": [
     "compact",
     "medium",
@@ -57,7 +57,7 @@
     "Entrar": {
       "prototipo": "05-design/telas/3-aprovado/backoffice/Entrar/Entrar.dc.html",
       "etapa": "3-aprovado",
-      "hash": "ff5fc097ed875b9f",
+      "hash": "a9fc864af0d7113d",
       "estados": [
         "entrar",
         "primeiroAcesso",
