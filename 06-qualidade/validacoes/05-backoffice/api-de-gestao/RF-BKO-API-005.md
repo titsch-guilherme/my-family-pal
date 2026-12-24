@@ -29,10 +29,10 @@ Gerada pelo `validacao.py` (não edite à mão): o hash de cada artefato que est
 | Contrato | `codigo/contratos/nutrition/admin/commands/AdminCreateFood.v1.json` | `798fe99be3818f2c` | E1 |
 | Contrato | `codigo/contratos/nutrition/admin/commands/AdminDeleteFood.v1.json` | `4c55d520b39b0120` | E1 |
 | Contrato | `codigo/contratos/nutrition/admin/queries/AdminGetDietaryRestrictions.v1.json` | `ff3ecfa9a0ca1381` | E1 |
-| Contrato | `codigo/contratos/nutrition/admin/queries/AdminGetFood.v1.json` | `97a43ddfb1e7fa2a` | E1 |
+| Contrato | `codigo/contratos/nutrition/admin/queries/AdminGetFood.v1.json` | `4d43d6a302505d88` | E2 |
 | Contrato | `codigo/contratos/nutrition/admin/queries/AdminGetFoodDiary.v1.json` | `f41dde77619c2537` | E1 |
 | Contrato | `codigo/contratos/nutrition/admin/queries/AdminGetMemberMacroTargets.v1.json` | `fcb083f151120cfc` | E1 |
-| Contrato | `codigo/contratos/nutrition/admin/queries/AdminSearchFoods.v1.json` | `abba1c3e49390cdc` | E1 |
+| Contrato | `codigo/contratos/nutrition/admin/queries/AdminSearchFoods.v1.json` | `52a79e005b79abfe` | E2 |
 | Contrato | `codigo/contratos/nutrition/admin/commands/AdminSetDietaryRestrictions.v1.json` | `e166e8a77eeb2778` | E1 |
 | Contrato | `codigo/contratos/nutrition/admin/commands/AdminSetMemberMacroTargets.v1.json` | `f1aa2b6f70248a72` | E1 |
 | Contrato | `codigo/contratos/nutrition/admin/commands/AdminUpdateFood.v1.json` | `0368859c0c50aa0c` | E1 |
@@ -64,6 +64,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | Execução | Data | SHA | Onde | Resultado | Registro e evidência |
 |---|---|---|---|---|---|
 | E1 | 2026-12-24 | `d4ffe4c1d` | Local (Vitest) | passou | PR dos alimentos, das metas e das restrições na API de gestão; resultados em `06-qualidade/auditorias-de-desenvolvimento/05-backoffice/_local/` |
+| E2 | 2026-12-24 | `ab5e26e27` | Local (Vitest) | passou | Contratos de busca e detalhe de alimento mudados na main, sem mudança no código destas operações; resultados em `06-qualidade/auditorias-de-desenvolvimento/05-backoffice/_local/` |
 
 ## 3. RNF verificados junto
 
@@ -77,6 +78,7 @@ Uma linha por rodada, escrita pelo `validacao.py revalidar` (`V1` = validação 
 | Rodada | Data | Artefatos alterados | Critérios reexecutados | Sem impacto (motivo) | Execução |
 |---|---|---|---|---|---|
 | V1 | 2026-12-24 | validação inicial | C01, C02, C03 | — | E1 |
+| V2 | 2026-12-24 | Contrato `codigo/contratos/nutrition/admin/queries/AdminGetFood.v1.json` 97a43ddf→4d43d6a3; Contrato `codigo/contratos/nutrition/admin/queries/AdminSearchFoods.v1.json` abba1c3e→52a79e00 | C01, C02, C03 | — | E2 |
 
 ## 5. Critérios retirados
 
