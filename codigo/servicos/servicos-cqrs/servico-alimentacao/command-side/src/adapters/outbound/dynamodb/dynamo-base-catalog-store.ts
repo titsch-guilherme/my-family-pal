@@ -14,6 +14,7 @@ import { ConcurrentUpdateError } from '../../../ports/write-store.ts';
 import { toCloudEvent, toOutboxItem } from '../outbox/cloud-event.ts';
 import type { DocumentClientLike } from './document-client.ts';
 import { batchLineItem } from './dynamo-catalog-batch-store.ts';
+import { settleItems } from './dynamo-food-suggestions.ts';
 import { idempotencyPut } from './dynamo-idempotency-store.ts';
 import { BASE_PK } from './dynamo-write-store.ts';
 
@@ -70,7 +71,7 @@ export class DynamoBaseCatalogStore implements BaseCatalogStore {
     return (await this.#get<{ foodId: string }>(barcodeKey(barcode)))?.foodId;
   }
 
-  async write({ before, item, entry, event, meta, idempotency, line }: BaseItemWrite): Promise<void> {
+  async write({ before, item, entry, event, meta, idempotency, line, suggestion }: BaseItemWrite): Promise<void> {
     const TableName = this.#table;
     const now = this.#now();
     const { foodId, version, at } = entry;
@@ -105,6 +106,7 @@ export class DynamoBaseCatalogStore implements BaseCatalogStore {
       ...(line
         ? [put(batchLineItem(line.batchId, { index: line.index, line: line.settled }, now), { ConditionExpression: '#line.#result = :valid', ExpressionAttributeNames: { '#line': 'line', '#result': 'result' }, ExpressionAttributeValues: { ':valid': 'valid' } })]
         : []),
+      ...(suggestion ? settleItems(TableName, suggestion) : []),
       ...(idempotency ? [idempotencyPut(TableName, idempotency, now)] : []),
     ];
     try {

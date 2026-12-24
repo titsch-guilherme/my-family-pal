@@ -154,11 +154,12 @@ export class AlimentacaoStack extends Stack {
           conditions: { 'ForAllValues:StringLike': { 'dynamodb:LeadingKeys': partitions } },
         }),
       );
-    allow(command, ['GetItem', 'PutItem', 'DeleteItem', 'UpdateItem'], ['CATALOG#*', 'IDEMP#*']);
+    allow(command, ['GetItem', 'BatchGetItem', 'Query', 'PutItem', 'BatchWriteItem', 'DeleteItem', 'UpdateItem'], ['CATALOG#*', 'IDEMP#*']);
     allow(worker, ['GetItem', 'BatchGetItem', 'Query', 'PutItem', 'BatchWriteItem', 'DeleteItem'], ['CATALOG#*']);
     allow(query, ['GetItem', 'BatchGetItem', 'Query'], ['CATALOG#*']);
     managementRoutes(management, SLUG, { command, query });
     this.baseFoodRecipes(config, { writeTable, bus, alarms }, fn, pseudonym);
+    this.foodSuggestions(config, { writeTable, bus, alarms }, fn, pseudonym);
   }
 
   /**
@@ -187,5 +188,30 @@ export class AlimentacaoStack extends Stack {
       targets: [new targets.SqsQueue(queue)],
     });
     dlqAlarm(this, alarms, 'BaseFoodRecipesDlqAlarm', dlq, `${SERVICE}-base-food-recipes`);
+  }
+
+  /** RF-BKO-CATBASE-006: the products the families register go to the operators' queue when the base catalog has no such code. */
+  private foodSuggestions(
+    config: EnvConfig,
+    { writeTable, bus, alarms }: Pick<AlimentacaoStackProps, 'writeTable' | 'bus' | 'alarms'>,
+    fn: ServiceFunctionFactory,
+    pseudonym: ReturnType<typeof pseudonymSecretAccess>,
+  ): void {
+    const prefix = `mfp-${config.name}-${SERVICE}`;
+    const collector = fn('FoodSuggestions', serviceDist(SERVICE, 'command-side', 'food-suggestions'), 'index.handler', { TABLE_NAME: writeTable.tableName, ...pseudonym.variables }, 30);
+    writeTable.grantReadWriteData(collector);
+    pseudonym.grantRead(collector);
+    const secure = { encryption: sqs.QueueEncryption.SQS_MANAGED, enforceSSL: true };
+    const dlq = new sqs.Queue(this, 'FoodSuggestionsDlq', { queueName: `${prefix}-food-suggestions-dlq`, retentionPeriod: Duration.days(14), ...secure });
+    const queue = new sqs.Queue(this, 'FoodSuggestionsQueue', { queueName: `${prefix}-food-suggestions`, visibilityTimeout: Duration.minutes(3), ...secure, deadLetterQueue: { queue: dlq, maxReceiveCount: 5 } });
+    collector.addEventSource(new SqsEventSource(queue, { batchSize: 10, maxConcurrency: 2, reportBatchItemFailures: true }));
+    new events.Rule(this, 'FamilyFoodCreated', {
+      ruleName: `${prefix}-food-suggestions`,
+      eventBus: bus,
+      // A copy of a base item is no news to the catalog.
+      eventPattern: { source: [SOURCE], detailType: ['mfp.nutrition.FoodCreated.v1'], detail: { data: { fromBaseFoodId: [null] } } },
+      targets: [new targets.SqsQueue(queue)],
+    });
+    dlqAlarm(this, alarms, 'FoodSuggestionsDlqAlarm', dlq, `${SERVICE}-food-suggestions`);
   }
 }

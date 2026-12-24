@@ -84,9 +84,10 @@ const PUBLIC_ROUTES = {
 
 /** Functions allowed to write the write table of their service (policy id prefix in the service stack). */
 // BaseCatalogLoad: the base food catalog load applied at deploy, partition CATALOG#base only (ADR-0074 item 3).
+// FoodSuggestions: the products the families register, in the operators' queue (RF-BKO-CATBASE-006).
 // BaseFoodRecipes: the families' recipes that use a corrected item (RN-BKO-CATBASE-004).
 // ManagementCommand and CatalogBatch: the operators' commands on the base catalog and their batches, with no access to a family's partition (ADR-0061).
-const WRITE_TABLE_WRITERS = ['Command', 'TestAccountPurge', 'InviteExpiry', 'Notifications', 'BaseCatalogLoad', 'ManagementCommand', 'CatalogBatch', 'BaseFoodRecipes'];
+const WRITE_TABLE_WRITERS = ['Command', 'TestAccountPurge', 'InviteExpiry', 'Notifications', 'BaseCatalogLoad', 'ManagementCommand', 'CatalogBatch', 'BaseFoodRecipes', 'FoodSuggestions'];
 const WRITE_ACTIONS = ['dynamodb:PutItem', 'dynamodb:UpdateItem', 'dynamodb:DeleteItem', 'dynamodb:BatchWriteItem'];
 
 describe.each(['dev', 'prod'] as const)('environment app %s', (env) => {
@@ -207,7 +208,7 @@ describe.each(['dev', 'prod'] as const)('environment app %s', (env) => {
     expect(reach).toEqual(
       env === 'dev'
         ? [
-            ['ManagementCommand', ['dynamodb:GetItem', 'dynamodb:PutItem', 'dynamodb:DeleteItem', 'dynamodb:UpdateItem'], partitions('CATALOG#*', 'IDEMP#*')],
+            ['ManagementCommand', ['dynamodb:GetItem', 'dynamodb:BatchGetItem', 'dynamodb:Query', 'dynamodb:PutItem', 'dynamodb:BatchWriteItem', 'dynamodb:DeleteItem', 'dynamodb:UpdateItem'], partitions('CATALOG#*', 'IDEMP#*')],
             ['ManagementQuery', ['dynamodb:GetItem', 'dynamodb:BatchGetItem', 'dynamodb:Query'], partitions('CATALOG#*')],
             ['CatalogBatch', ['dynamodb:GetItem', 'dynamodb:BatchGetItem', 'dynamodb:Query', 'dynamodb:PutItem', 'dynamodb:BatchWriteItem', 'dynamodb:DeleteItem'], partitions('CATALOG#*')],
           ]

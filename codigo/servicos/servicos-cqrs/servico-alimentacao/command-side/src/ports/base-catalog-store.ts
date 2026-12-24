@@ -1,6 +1,7 @@
 import type { IdempotencyRecord } from '@mfp/service-kit';
 import type { PreviewedLine } from '../domain/catalog-batch.ts';
 import type { BaseItem, HistoryEntry, StoredBaseItem } from '../domain/base-catalog.ts';
+import type { Settlement } from '../domain/food-suggestion.ts';
 import type { DomainEvent } from '../domain/events.ts';
 import type { EventMetadata } from './write-store.ts';
 
@@ -12,6 +13,8 @@ export interface BaseItemWrite {
   readonly event: DomainEvent;
   readonly meta: EventMetadata;
   readonly idempotency?: IdempotencyRecord;
+  /** The suggestion the item comes from, which leaves the queue with it. */
+  readonly suggestion?: Settlement | undefined;
   /** The line of a batch that asked for it, already with its result: a line is applied once, whoever repeats it. */
   readonly line?: { readonly batchId: string; readonly index: number; readonly settled: PreviewedLine } | undefined;
 }
@@ -24,7 +27,7 @@ export interface BaseCatalogStore {
   /**
    * Writes the item's new version, its history, its barcode, the event and the idempotency record in one transaction.
    * @throws DuplicateRequestError if the Idempotency-Key was written by another request.
-   * @throws ConcurrentUpdateError if the item, the barcode or the line changed since they were read.
+   * @throws ConcurrentUpdateError if the item, the barcode, the line or the suggestion changed since they were read.
    */
   write(change: BaseItemWrite): Promise<void>;
   findMany(foodIds: ReadonlyArray<string>): Promise<ReadonlyMap<string, StoredBaseItem>>;

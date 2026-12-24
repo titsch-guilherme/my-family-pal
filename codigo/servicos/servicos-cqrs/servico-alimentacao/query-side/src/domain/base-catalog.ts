@@ -42,7 +42,7 @@ export interface BaseFoodFilter {
 }
 
 /** A UPC-A is read with or without the zero that makes it an EAN-13. */
-const withoutZeros = (barcode: string): string => barcode.replace(/^0+/, '');
+export const withoutZeros = (barcode: string): string => barcode.replace(/^0+/, '');
 
 const found = (food: ListedBaseFood, term: string, words: ReadonlyArray<string>): boolean => {
   if (food.foodId === term || (food.barcode !== null && withoutZeros(food.barcode) === withoutZeros(term))) return true;

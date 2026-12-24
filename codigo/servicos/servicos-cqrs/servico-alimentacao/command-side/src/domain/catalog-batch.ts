@@ -18,7 +18,8 @@ import type { BatchFailure, BatchFormat } from './batch-file.ts';
 import type { DescribedFood } from './food.ts';
 
 export type BatchOperation = 'create' | 'update' | 'deactivate' | 'reactivate' | 'verify';
-export type BatchKind = 'change' | 'undo';
+/** `suggestions`: the ones approved together. It has no file, and what the operator confirmed was its preview. */
+export type BatchKind = 'change' | 'undo' | 'suggestions';
 export type BatchState = 'validating' | 'preview-ready' | 'applying' | 'applied' | 'failed';
 
 export const PREVIEW_TTL_MS = 24 * 60 * 60_000;
@@ -156,6 +157,28 @@ export function assertUndoable({ state, kind, finishedAt, undoneBy }: CatalogBat
   if (undoneBy !== null) throw new ConflictError(`Este lote já foi desfeito pelo ${undoneBy}.`, 'batch_already_undone');
   if (now.getTime() - Date.parse(finishedAt) > UNDO_TTL_MS) throw new ConflictError('O prazo de 30 dias para desfazer este lote acabou.', 'batch_undo_expired');
 }
+
+/** RN-BKO-CATBASE-009: the items of the suggestions approved together, ready to be applied. */
+export const suggestionsBatch = (batchId: string, author: BatchAuthor, lines: number, now: Date): CatalogBatch => ({
+  ...newBatch({ batchId, kind: 'suggestions', submitted: author, total: lines }),
+  state: 'applying',
+  applied: author,
+  operations: ['create'],
+  counts: { ...NO_LINES, lines, valid: lines, created: lines },
+  previewExpiresAt: new Date(now.getTime() + PREVIEW_TTL_MS).toISOString(),
+});
+
+export const suggestionLine = (line: number, item: BaseItem): PreviewedLine => ({
+  line,
+  op: 'create',
+  baseFoodId: item.foodId,
+  barcode: item.barcode,
+  name: item.name,
+  result: 'valid',
+  errors: [],
+  changes: [],
+  plan: { revision: { item, change: 'created', changes: [] }, over: null },
+});
 
 /** What the lines of a slice add to the counts of the preview. */
 export function countPreviewed(counts: BatchCounts, lines: ReadonlyArray<PreviewedLine>): BatchCounts {
