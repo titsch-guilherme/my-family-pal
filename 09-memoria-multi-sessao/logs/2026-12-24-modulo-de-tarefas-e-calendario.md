@@ -17,5 +17,6 @@ status: ativo
 - **Pendências da revisão da PR 476:** glossário, roadmap, PQ-005, PQ-014, índices e catálogo atualizados com o que a r03 decidiu. O README do módulo e os ADR-0086 a ADR-0090 ficaram com "proposto" no corpo de propósito: trocar o texto invalida a aprovação (conferido com `reabrir`). O README muda na próxima rodada que o reabrir.
 - **Contratos:** 72 schemas em `codigo/contratos/planner` e `codigo/contratos/notifications`. Duas dúvidas novas seguem com sugestão: PQ-1264 (lembrete volta ao desmarcar) e PQ-1265 (fuso das 9h no evento de dia inteiro).
 - **r05:** “Termina em” opcional em toda repetição pela data; `agendaLink` (dono, detalhe, trocar e tirar); `acoesPega` (“Devolver”) e `acoesPulada` (“Desfazer pulo”); a semana de exemplo bate com os dias. Achados na revisão da PR 491. Aprovada (DEC-1251), junto com os 11 RNFs (DEC-1252).
-- **Falta:** textos no catálogo; destinos na navegação (00) e widget no Início (07).
+- **Pacote de desenvolvimento:** textos em pt-BR e en-US no catálogo (DEC-1254, a revisar), dados de exemplo das 14 consultas, roteiro com os 177 estados, `config.json` e specs geradas. A auditoria de estrutura deixou de tratar dois botões de largura fixa no ActionDock como largura total.
+- **Falta:** destinos na navegação (00) e widget no Início (07).
 - Faixa desta thread: 1240 a 1259 para DEC, DIV e PQ.

@@ -1,6 +1,6 @@
 {
   "modulo": "07-inicio",
-  "atualizado": "2026-12-24T01:48:55",
+  "atualizado": "2026-12-24T03:40:04",
   "itens": {
     "MOD:07-inicio": {
       "tipo": "MOD",
@@ -986,6 +986,20 @@
           "hash": "68573da81bd0b3ab",
           "hash_anterior": "9be5f238fc9064d7",
           "feedback": "correção mecânica (DEC-003: o texto segue o requisito e o componente aprovados); DIV-502"
+        },
+        {
+          "rodada": "2026-12-22-r11",
+          "data": "2026-12-24",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-1254: textos do módulo 08 pré-aprovados pelo responsável",
+          "divergencias": [
+            "DIV-1242"
+          ],
+          "hash": "7bdaae495db50e72",
+          "hash_anterior": "68573da81bd0b3ab",
+          "feedback": "correção mecânica (DEC-1254: textos do módulo 08 pré-aprovados pelo responsável); DIV-1242"
         }
       ],
       "decisao": "aprovado",
@@ -993,7 +1007,7 @@
       "data": "2026-12-23",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "68573da81bd0b3ab"
+      "hash": "7bdaae495db50e72"
     },
     "CT:RF-INI-ATALHO-001": {
       "tipo": "CT",

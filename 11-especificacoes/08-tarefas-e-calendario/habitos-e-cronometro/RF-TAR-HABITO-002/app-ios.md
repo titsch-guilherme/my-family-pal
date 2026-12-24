@@ -1,0 +1,301 @@
+---
+id: ESP-RF-TAR-HABITO-002-app-ios
+status: a fazer   # a fazer | em implementação | implementada | a atualizar | obsoleta
+prontidao: pronta   # gerado
+responsavel: 
+rf: RF-TAR-HABITO-002
+componente: app-ios
+deriva_de: [01-requisitos-funcionais/08-tarefas-e-calendario/capacidades/habitos-e-cronometro/historias-de-usuario, 10-revisoes-de-requisitos/08-tarefas-e-calendario]
+afeta: [app-ios]
+base: 3059fe0261688ccc
+atualizado: 2026-12-24
+---
+
+# RF-TAR-HABITO-002 · app-ios — Sequência e recorde
+
+<!-- gerado:inicio -->
+_Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numeradas são reescritas a cada geração; escreva só em "Notas de implementação"._
+
+**Requisito:** [RF-TAR-HABITO-002](../../../../01-requisitos-funcionais/08-tarefas-e-calendario/capacidades/habitos-e-cronometro/historias-de-usuario/README.md#rf-tar-habito-002--sequência-e-recorde-decidido-em-2026-12-24-tar-p-23) · capacidade `habitos-e-cronometro` · visão do RF: [README](README.md) · fila: [_por-componente/app-ios.md](../../_por-componente/app-ios.md)
+
+> Como membro da família, quero ver quantas vezes seguidas fiz a rotina, para ter vontade de continuar.
+
+## 1. Pronta para implementar?
+
+| Verificação | Situação | Detalhe |
+|---|---|---|
+| RF aprovado na revisão (sem mudança depois) | ✅ | aprovado na rodada 2026-12-24-r03 (2026-12-24) |
+| Auditoria de prontidão do RF | ✅ | sem falhas |
+| Telas em `3-aprovado` | ✅ | Habito |
+| Componentes do design system em `3-aprovado` | ✅ | 10 componentes |
+| Schemas dos contratos em `codigo/contratos` | ✅ | 1 publicados |
+
+**Pronta.**
+
+## 2. Onde implementar
+
+- **Módulo:** `MFPFeatureHabitos-e-cronometro` em `codigo/apps/app-ios/Packages/Features/Habitos-e-cronometro/` (a criar pela receita de 09-modulos-e-camadas §6).
+- **Camadas:** `Sources/MFPFeatureHabitos-e-cronometro/{Domain,Application,Adapters/Outbound,Adapters/Inbound,DI}`. `domain` com entidades e portas; `application` com um caso de uso por intenção; `adapters/outbound` com o cliente HTTP do contrato e um fake; `adapters/inbound` com estado de tela (UDF) e a tela; `di` com a composição.
+- **Regras de arquitetura:** [09-modulos-e-camadas §3.3](../../../../03-arquitetura/01-sistema/09-modulos-e-camadas/README.md#33-regras-obrigatórias-e-verificáveis) (R1 a R7). Navegação para outro domínio só por `core:navigation`.
+- **Arquitetura do componente:** [03-arquitetura/02-por-componente/app-ios](../../../../03-arquitetura/02-por-componente/app-ios/README.md) · ficha [04-componentes/app-ios](../../../../04-componentes/app-ios/README.md).
+
+## 3. Contratos
+
+| Contrato | Papel neste componente | Schema | Catálogo |
+|---|---|---|---|
+| `QRY-GetHabitProgress` | consulta (`GET`); respeita a consistência eventual | [GetHabitProgress.v1.json](../../../../codigo/contratos/planner/queries/GetHabitProgress.v1.json) | [catálogo](../../../../03-arquitetura/01-sistema/03-cqrs-e-eventos/catalogo-tarefas-e-calendario.md) |
+
+Implemente contra o **fake** do contrato (`adapters/outbound`) para não depender do serviço; a integração real entra no teste E2E do RF depois que o serviço estiver em `implementada`. Tipos e paths vêm de `MFPContracts`.
+
+## 4. Interface: telas, design system e fluxos
+
+| Tela | Estados (`?state=`) | Tamanhos (`?size=`) | Protótipo | Etapa |
+|---|---|---|---|---|
+| [Habito](../../../../05-design/telas/3-aprovado/tarefas-e-calendario/Habito/README.md) | `mes`, `hojePorFazer`, `naoPrevistos`, `recomeco`, `mesAnterior`, `novo`, `semConexao`, `dependente` | compact, medium, expanded, large | [Habito.dc.html](../../../../05-design/telas/3-aprovado/tarefas-e-calendario/Habito/Habito.dc.html) | 3-aprovado |
+
+**Estrutura por tamanho** (medida no protótipo aprovado, no estado mais comum de cada tamanho; "Protótipo que vale" vem do `design_por_tamanho` do roteiro de captura. Abra o protótipo com `?size=` para ver o desenho):
+
+| Tela | Tamanho | Navegação | Painéis | Grade de cartões | ActionDock | Protótipo que vale |
+|---|---|---|---|---|---|---|
+| Habito | compact | sem navegação | 1 | — | — | o próprio |
+| Habito | medium | NavigationRail | 1 | 3 colunas | — | o próprio |
+| Habito | expanded | NavigationRail | 1 | 3 colunas | — | o próprio |
+| Habito | large | rail expandido (gaveta) | 1 | 3 colunas | — | o próprio |
+
+**Componentes do design system** (implemente ou reutilize antes da tela; cada um tem a própria spec):
+
+| Componente | Spec na plataforma | Etapa do design |
+|---|---|---|
+| ActionDock | [ActionDock/app-ios.md](../../../00-design-system/ActionDock/app-ios.md) | 3-aprovado |
+| Banner | [Banner/app-ios.md](../../../00-design-system/Banner/app-ios.md) | 3-aprovado |
+| Button | [Button/app-ios.md](../../../00-design-system/Button/app-ios.md) | 3-aprovado |
+| IconButton | [IconButton/app-ios.md](../../../00-design-system/IconButton/app-ios.md) | 3-aprovado |
+| MonthGrid | [MonthGrid/app-ios.md](../../../00-design-system/MonthGrid/app-ios.md) | 3-aprovado |
+| NavigationRail | [NavigationRail/app-ios.md](../../../00-design-system/NavigationRail/app-ios.md) | 3-aprovado |
+| SegmentedControl | [SegmentedControl/app-ios.md](../../../00-design-system/SegmentedControl/app-ios.md) | 3-aprovado |
+| Snackbar | [Snackbar/app-ios.md](../../../00-design-system/Snackbar/app-ios.md) | 3-aprovado |
+| StatGroup | [StatGroup/app-ios.md](../../../00-design-system/StatGroup/app-ios.md) | 3-aprovado |
+| TopBar | [TopBar/app-ios.md](../../../00-design-system/TopBar/app-ios.md) | 3-aprovado |
+
+**Mapa da tela para SwiftUI** (gerado do protótipo aprovado; medidas dos componentes na spec de cada um em `00-design-system`; pt = px do protótipo):
+
+| Tela | Bloco do protótipo | Variantes usadas | No código | Existe |
+|---|---|---|---|---|
+| Habito | `mfp-action-dock` | `with-tabbar` | `MfpActionDock` | ✓ |
+| Habito | `mfp-avatar` | — | `MfpAvatar` | ✓ |
+| Habito | `mfp-banner` | `info` | `MfpBanner` | ✓ |
+| Habito | `mfp-button` | `lg`, `outline`, `primary` | `MfpButton` | ✓ |
+| Habito | `mfp-date-field` | — | `MfpDateField` | falta |
+| Habito | `mfp-field` | — | `MfpField` | ✓ |
+| Habito | `mfp-field-row` | — | `MfpFieldRow` | falta |
+| Habito | `mfp-icon-button` | `outline` | `MfpIconButton` | ✓ |
+| Habito | `mfp-month-grid` | `habit` | `MfpMonthGrid` | falta |
+| Habito | `mfp-nav-rail` | `expanded` | `MfpNavRail` | ✓ |
+| Habito | `mfp-segmented` | — | `MfpSegmented` | falta |
+| Habito | `mfp-snackbar` | — | `MfpSnackbar` | falta |
+| Habito | `mfp-stat` | — | `MfpStat` | falta |
+| Habito | `mfp-stat-group` | — | `MfpStatGroup` | ✓ |
+| Habito | `mfp-tab-bar` | — | `MfpTabBar (DEC-001)` | ✓ |
+| Habito | `mfp-task-item` | — | `MfpTaskItem` | falta |
+| Habito | `mfp-top-bar` | `large` | `MfpTopBar (DEC-001: do design system, não a barra do sistema)` | ✓ |
+| Habito | `mfp-widget-celebrate` | — | `MfpWidgetCelebrate` | falta |
+
+Variante no código: parâmetro do inicializador (enum `Variant`/`Size` na ficha do componente). Bloco que "falta" é implementado (ou estendido) no design system da plataforma antes da tela.
+
+**Medidas próprias das telas** (o `<style>` do protótipo, além do design system):
+
+- Habito: `.tk-wide`: padding-inline 16px
+- Habito: `.tk-wide` (min-width: 600px): padding-inline 24px
+- Habito: `.tk-scroll`: gap 8px · padding 4px 0
+- Habito: `.tk-chips`: gap 10px 8px
+- Habito: `.tk-bar`: gap 10px
+- Habito: `.tk-datenav`: gap 4px
+- Habito: `.tk-datenav__label`: min-width 0 · margin 0 · font 700 16px/1.3 "DM Sans"
+- Habito: `.tk-bar > .mfp-segmented` (min-width: 600px): min-width 260px
+- Habito: `.tk-datenav__label` (min-width: 840px): min-width 200px
+- Habito: `.tk-board`: gap 16px
+- Habito: `.tk-board` (min-width: 840px): gap 12px
+- Habito: `.tk-group`: min-width 0 · padding 14px · border 1px solid var(--mfp-border-default) · border-radius 20px
+- Habito: `.tk-group__head`: gap 10px · margin-bottom 10px
+- Habito: `.tk-group__id`: min-width 0
+- Habito: `.tk-group__name`: margin 0 · font 600 19px/1.2 "Fraunces", Georgia, "Times New Roman", serif
+- Habito: `.tk-group__count`: margin 2px 0 0 · font 500 13px/1.3 "DM Sans"
+- Habito: `.tk-tasks`: margin 0 · padding 0
+- Habito: `.tk-part`: margin 14px 0 2px · font 700 13px/1.3 "DM Sans"
+- Habito: `.tk-part__toggle`: min-height 44px · margin -10px 0 · border-radius 8px
+- Habito: `.tk-part__toggle svg`: width 18px · height 18px
+- Habito: `.tk-free`: padding 12px 14px · border-radius 20px
+- Habito: `.tk-free__title`: margin 0 · font 600 19px/1.2 "Fraunces", Georgia, "Times New Roman", serif
+- Habito: `.tk-free__note`: margin 2px 0 0 · font 400 13px/1.35 "DM Sans"
+- Habito: `.tk-free .tk-tasks`: column-gap 24px · margin-top 4px
+- Habito: `.tk-party`: margin-bottom 14px
+- Habito: `.tk-party__bits`: border-radius 28px
+- Habito: `.tk-party__bits i`: width 8px · height 12px · border-radius 2px
+- Habito: `.tk-week`: gap 12px
+- Habito: `.tk-day`: padding 12px 14px · border 1px solid var(--mfp-border-default) · border-radius 16px
+- Habito: `.tk-day__head`: gap 8px · margin 0 · font 700 15px/1.3 "DM Sans"
+- Habito: `.tk-day__head span`: font 500 13px/1.3 "DM Sans"
+- Habito: `.tk-table`: width 100% · font 400 13px/1.35 "DM Sans"
+- Habito: `.tk-table th`: padding 8px 6px · font 500 13px/1.3 "DM Sans"
+- Habito: `.tk-table thead th:first-child`: width 92px
+- Habito: `.tk-table th strong`: font 600 20px/1.1 "Fraunces", Georgia, "Times New Roman", serif
+- Habito: `.tk-table td, .tk-table tbody th`: padding 10px 6px
+- Habito: `.tk-table thead .is-today`: border-radius 12px 12px 0 0
+- Habito: `.tk-mini`: margin 0 · padding 0 · gap 5px
+- Habito: `.tk-mini li`: gap 6px · line-height 1.35
+- Habito: `.tk-mini svg`: width 14px · height 14px · margin-top calc(.675em - 7px)
+- Habito: `.tk-mini .o`: width 10px · height 10px · margin calc(.675em - 5px) 2px 0 · border 1.5px solid var(--mfp-border-control) · border-radius 50%
+- Habito: `.tk-whead`: gap 4px
+- Habito: `.tk-block`: gap 12px · padding 16px · border 1px solid var(--mfp-border-default) · border-radius 20px
+- Habito: `.tk-block__title`: margin 0 · font 700 16px/1.3 "DM Sans"
+- Habito: `.tk-block .mfp-field-row .mfp-date-field__button` (min-width: 380px): gap 6px
+- Habito: `.mfp-stat dd small`: font 500 13px/1.3 "DM Sans"
+- Habito: `.tk-note`: margin 0 · font 400 14px/1.45 "DM Sans"
+- Habito: `.tk-iconrow`: gap 12px
+- Habito: `.tk-iconrow > .tk-iconpick`: margin-top 23px
+- Habito: `.tk-iconpick`: width 48px · height 48px · border 1.5px solid var(--mfp-border-control) · border-radius 12px
+- Habito: `.tk-iconpick svg`: width 24px · height 24px
+- Habito: `.tk-icons`: gap 10px
+- Habito: `.tk-stepper`: gap 10px
+- Habito: `.tk-stepper__value`: min-width 44px · font 600 22px/1.2 "Fraunces", Georgia, "Times New Roman", serif
+- Habito: `.tk-every`: gap 10px
+- Habito: `.tk-weekdays`: gap 6px · max-width 400px
+- Habito: `.tk-weekdays a`: height 44px · border 1.5px solid var(--mfp-border-control) · border-radius 999px · font 500 13px/1 "DM Sans"
+- Habito: `.tk-order`: margin 0 · padding 0
+- Habito: `.tk-balance`: gap 16px · padding 20px · border-radius 28px
+- Habito: `.tk-balance > svg`: width 44px · height 44px
+- Habito: `.tk-balance__value`: margin 0 · font 600 40px/1.05 "Fraunces", Georgia, "Times New Roman", serif
+- Habito: `.tk-balance__label`: margin 2px 0 0 · font 500 14px/1.35 "DM Sans"
+- Habito: `.tk-amount`: font 700 15px/1.3 "DM Sans"
+- Habito: `.tk-rewards`: gap 12px
+- Habito: `.tk-reward`: gap 12px · padding 16px · border 1px solid var(--mfp-border-default) · border-radius 20px
+- Habito: `.tk-reward__top`: gap 12px
+- Habito: `.tk-reward__id`: min-width 0
+- Habito: `.tk-reward__id h3`: margin 0 0 6px · font 700 16px/1.3 "DM Sans"
+- Habito: `.tk-reward__foot`: gap 10px · margin-top auto
+- Habito: `.tk-reward__foot p`: margin 0 · font 500 13px/1.35 "DM Sans"
+- Habito: `.tk-timer`: gap 20px · padding 20px 0
+- Habito: `.tk-dial`: width 260px · height 260px
+- Habito: `.tk-dial svg`: width 100% · height 100%
+- Habito: `.tk-dial__time`: gap 4px
+- Habito: `.tk-dial__time strong`: font 600 60px/1 "Fraunces", Georgia, "Times New Roman", serif
+- Habito: `.tk-dial__time span`: font 500 14px/1.3 "DM Sans"
+- Habito: `.tk-dial--plain`: height auto
+- Habito: `.tk-dial--plain .tk-dial__time`: padding 40px 0
+- Habito: `.tk-row`: gap 10px
+- Habito: `.tk-cal`: gap 16px
+- Habito: `.tk-cal .mfp-month-grid__day` (min-width: 840px): min-height 92px · padding 4px
+- Habito: `.tk-list`: gap 8px · min-width 0
+- Habito: `.tk-dayhead`: margin 0 · font 700 15px/1.3 "DM Sans"
+- Habito: `.tk-cols`: gap 20px
+- Habito: `.tk-cols` (min-width: 840px): gap 8px
+- Habito: `.tk-cols .tk-list` (min-width: 840px): padding 8px 4px · border-radius 12px · min-height 420px
+- Habito: `.tk-fact`: margin 0 · padding-block 6px · gap 12px · font 400 16px/1.45 "DM Sans"
+- Habito: `.tk-fact svg`: width 22px · height 22px · margin-top 1px
+- Habito: `.tk-fact small`: font 400 13px/1.4 "DM Sans"
+- Habito: `.tk-sheet`: max-height 92%
+- Habito: `.tk-steps`: margin 0 · padding-left 22px · gap 8px · font 400 15px/1.45 "DM Sans"
+- Habito: `.mfp-snackbar__text:last-child`: padding-right 10px
+- Habito: `.tk-system`: padding 64px 16px · gap 36px
+- Habito: `.tk-system__clock`: margin 0 · font 600 72px/1 "Fraunces", Georgia, "Times New Roman", serif
+- Habito: `.tk-system__clock span`: margin-top 8px · font 500 16px/1.3 "DM Sans"
+- Habito: `.tk-notif`: width 100% · max-width 420px · gap 12px · padding 14px · border-radius 20px
+- Habito: `.tk-notif img`: width 40px · height 40px
+- Habito: `.tk-notif p`: margin 0 · font 700 16px/1.3 "DM Sans"
+- Habito: `.tk-notif p + p`: font-size 14px
+
+**Capturas esperadas** (swift-snapshot-testing (scripts/snapshots.sh) e Maestro (simulador de referência); arquivo `ios-<id>-<tamanho>[-escuro].png`; roteiro em `06-qualidade/auditorias-de-desenvolvimento/08-tarefas-e-calendario/roteiro-de-captura.json`):
+
+| Captura | Tela e estado | Tamanhos | Observação |
+|---|---|---|---|
+| `habito-mes` | Habito `mes` | compact | — |
+| `habito-hoje-por-fazer` | Habito `hojePorFazer` | compact | — |
+| `habito-recomeco` | Habito `recomeco` | compact | — |
+
+**Decisões do responsável que valem aqui** ([registro de decisões](../../../../08-governanca/atas-e-decisoes/decisoes-de-implementacao.md); leia a linha inteira antes de implementar):
+
+- **DEC-001** (2026-12-11): No iOS, o app segue o protótipo e não os componentes do sistema: TopBar, TabBar e Dialog são do design system (o Dialog é apresentado como `fullScreenCover` com fundo transparente, não como `alert`)
+- **DEC-014** (2026-12-11): As margens de 36/32 pt das telas de entrada contam a partir da área segura (abaixo da barra de status); no Maestro, compara-se só a área do app, sem as barras
+- **DEC-120** (2026-12-13): (DEC-096 a DEC-119 são de outras threads.) Fuso horário no `servico-saude` (B3 e B4 do code review do PR 68): toda chamada a `/api/health` leva o cabeçalho `X-Time-Zone` com o fuso IANA do aparelho; sem ele vale `America/Sao_Paulo`, fuso inválido dá 400 `invalid-time-zone`. O serviço calcula hoje, o dia da semana e…
+- **DEC-121** (2026-12-13): Demais pontos do code review do PR 68 e perfil de saúde da r13: (1) o perfil de saúde (`RN-SAU-PROGRESSO-011`) mora no `servico-saude`, com a query `GetHealthProfile` e o command `UpdateHealthProfile`; `RecordBodyAssessment` troca `ageYears` por `birthDate` em `estimateInputs` e grava sexo e data no perfil (contrato…
+- **DEC-236** (2026-12-13): A sessão que nasce do login por senha é renovada pela API do Cognito (`REFRESH_TOKEN_AUTH`), não por `/oauth2/token`, nos três clientes. O cliente guarda de onde veio a sessão junto dos tokens _(vigente até a revisão do ADR-0066 (escolha delegada; o responsável pode desfazer))_
+- **DEC-333** (2026-12-14): **"Hoje" do diário e do cardápio é o dia do aparelho de quem chama (módulo 02, cardápio semanal).** Pedido do Guilherme na correção por capacidade: o `servico-alimentacao` deixa de decidir "data futura" (RN-ALI-DIARIO-005) e "semana passada" (RN-ALI-CARDAPIO-011) em UTC com um dia de folga. Como no `servico-saude` (…
+- **DEC-415** (2026-12-14): **Texto do aviso quando a atualização falha com dados na tela.** O APP-P-10 decidiu que o aviso aparece quando "a última atualização falhou ou está sem conexão", sem texto para a falha. Com conexão, uma atualização que falha (servidor fora, 5xx, rede sem internet) mantém os dados e mostra "Não foi possível atualizar…
+- **DEC-471** (2026-12-14): **iOS: família recém-criada que a leitura ainda não tem não devolve a "Criar sua família"; e a marca da conta nova é da sessão que aceitou os termos.** (1) Jornada 01 no iOS contra dev: `CreateFamily` aceito às 18:24:04,383 UTC e projetado às 18:24:05,58 a 05,61 (1,25 s); a aba Família, aberta nesse intervalo, leu o…
+- **DEC-569** (2026-12-17): **Três respostas do responsável sobre testes e divergências da execução de treino.** (1) Três casos deixam de pedir captura e seguem com o teste mockado, porque não têm desenho próprio: registrar pela tecla de envio (RF-SAU-EXECUCAO-002 C04), fim do descanso em segundo plano (RF-SAU-EXECUCAO-004 C03) e movimento red…
+
+**Sempre:** textos em recurso traduzível en-US e pt-BR ([internacionalização](../../../../05-design/design-system/internacionalizacao.md)), quatro tamanhos de tela com ActionDock na ação primária ([adaptatividade](../../../../05-design/design-system/adaptatividade.md)), temas claro e escuro, tokens de [plataformas.md](../../../../05-design/design-system/plataformas.md).
+
+## 5. Regras de negócio
+
+| Regra | Texto |
+|---|---|
+| `RN-TAR-HABITO-003` | A **sequência** conta as ocorrências previstas feitas em seguida. Um dia não previsto não conta. Rotina com mais de uma parte do dia soma quando todas as partes do dia foram feitas. |
+| `RN-TAR-HABITO-004` | Hoje só soma depois de feito e só interrompe depois que o dia acaba. Dia pulado não soma nem interrompe. Corrigir um dos últimos 7 dias refaz a conta. |
+| `RN-TAR-HABITO-005` | O **recorde** é a maior sequência dos últimos 12 meses. Quando a sequência termina, o app não avisa nem lamenta. Esta sequência é da rotina e é diferente da sequência de dias completos do Início (`RN-INI-PAINEL-009`). |
+
+Fonte: [regras de negócio da capacidade](../../../../01-requisitos-funcionais/08-tarefas-e-calendario/capacidades/habitos-e-cronometro/regras-de-negocio/README.md).
+
+## 6. Qualidade exigida
+
+- **RNF:** [RNF-I18N-011](../../../../02-requisitos-nao-funcionais/01-sistema/internacionalizacao/README.md) (mais os transversais da matriz: RNF-SEG-008, RNF-OBS-001, RNF-OBS-003, RNF-USAB-001, RNF-USAB-003, RNF-COMPAT-004).
+- **ADRs:** [ADR-0087](../../../../03-arquitetura/01-sistema/02-decisoes-adr/0087-recorrencia-e-ocorrencias-calculadas-na-leitura.md) (aprovado), [ADR-0090](../../../../03-arquitetura/01-sistema/02-decisoes-adr/0090-estrelas-como-extrato-e-habitos-na-leitura.md) (aprovado).
+
+## 7. Critérios de aceite → testes
+
+| Critério | Sugestão | Camada (casos de teste do RF) | Teste esperado |
+|---|---|---|---|
+| C01 Sequência em andamento | cobre | Mockado | `codigo/apps/app-ios/Packages/Features/Habitos-e-cronometro/Tests/MFPFeatureHabitos-e-cronometroTests/RfTarHabito002Tests.swift` |
+| C02 Hoje ainda por fazer | provável N/A | — (sem caso neste componente: `N/A — motivo` no registro) | `codigo/apps/app-ios/Packages/Features/Habitos-e-cronometro/Tests/MFPFeatureHabitos-e-cronometroTests/RfTarHabito002Tests.swift` |
+| C03 Dia em branco | provável N/A | — (sem caso neste componente: `N/A — motivo` no registro) | `codigo/apps/app-ios/Packages/Features/Habitos-e-cronometro/Tests/MFPFeatureHabitos-e-cronometroTests/RfTarHabito002Tests.swift` |
+| C04 Sem cobrança | cobre | Mockado | `codigo/apps/app-ios/Packages/Features/Habitos-e-cronometro/Tests/MFPFeatureHabitos-e-cronometroTests/RfTarHabito002Tests.swift` |
+| C05 Dia pulado | provável N/A | — (sem caso neste componente: `N/A — motivo` no registro) | `codigo/apps/app-ios/Packages/Features/Habitos-e-cronometro/Tests/MFPFeatureHabitos-e-cronometroTests/RfTarHabito002Tests.swift` |
+
+"Sugestão" é um palpite pelo texto do cenário: confirme. O que este componente não cobrir vira `N/A — motivo` na linha dele no registro. Cada teste se chama `[RF-TAR-HABITO-002] <título do cenário>`, para `grep -r RF-TAR-HABITO-002 codigo/` achar todos.
+
+- **Níveis:** unidade (Swift Testing) em `Tests/`; UI no simulador (local, MCP do Xcode, evidência no PR). Onde roda: Local simulador iOS ([estratégia de testes](../../../../06-qualidade/estrategia-de-testes/README.md)).
+- **Camadas:** a coluna Camada vem da tabela **Casos de teste** do RF, aprovada na revisão. Cada caso precisa de um teste nessa camada (no registro, a coluna `Nível` começa pelo nome da camada), e a auditoria de desenvolvimento confere.
+- **Verificar antes do PR:** `scripts/verify.sh` e testes no simulador (em `codigo/apps/app-ios`, Mac) ([comandos de verificação](../../../../07-devops/README.md#comandos-de-verificação-o-mesmo-que-o-ci-roda)).
+- **Registro de validação:** `06-qualidade/validacoes/08-tarefas-e-calendario/habitos-e-cronometro/RF-TAR-HABITO-002.md` (ainda não criado). Se não existir, o primeiro PR de código do RF cria com todos os componentes: `python3 -I 06-qualidade/validacoes/_ferramentas/validacao.py novo RF-TAR-HABITO-002 --componentes tar,and,ios,web`. Cada componente preenche as próprias linhas (`Componente` = `ios`), acrescenta a execução e, no fim, `revalidar` e `indice 08-tarefas-e-calendario --matriz` (`/validar-requisito`).
+- **Definition of Done:** [template de PR do componente](../../../../.github/PULL_REQUEST_TEMPLATE/app-ios.md); marque esta spec como `implementada` com `especificacao.py status`.
+
+## 8. Base desta spec
+
+Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validações). Se mudar, a spec fica desatualizada.
+
+| Tipo | Artefato | Hash |
+|---|---|---|
+| RF | `RF-TAR-HABITO-002` | `b5f7b8ae9faf42e0` |
+| Cenário | `Dia em branco` | `3d6b0675353e648e` |
+| Cenário | `Dia pulado` | `fcb9c35a4b2a296c` |
+| Cenário | `Hoje ainda por fazer` | `7cd32043c8398d88` |
+| Cenário | `Sem cobrança` | `7f286aeb91f9b00c` |
+| Cenário | `Sequência em andamento` | `75262b1a2bb982aa` |
+| RN | `RN-TAR-HABITO-003` | `42ca7985678ba97d` |
+| RN | `RN-TAR-HABITO-004` | `5a06c473ad939a71` |
+| RN | `RN-TAR-HABITO-005` | `f5a5ffeb69ec5a68` |
+| Contrato | `codigo/contratos/planner/queries/GetHabitProgress.v1.json` | `fb96a7f7e617d804` |
+| Tela | `tarefas-e-calendario/Habito` | `0ceecc76e7cd5e3c` |
+| Componente | `ActionDock` | `d67f7589857e9fd0` |
+| Componente | `Banner` | `ccded58ba9b878c6` |
+| Componente | `Button` | `14619664fcc3d575` |
+| Componente | `IconButton` | `9f61e15a74322502` |
+| Componente | `MonthGrid` | `80db64f978f300b8` |
+| Componente | `NavigationRail` | `6018bfc482d1154d` |
+| Componente | `SegmentedControl` | `7abe6fd2d73d2460` |
+| Componente | `Snackbar` | `4043294fb5739ed8` |
+| Componente | `StatGroup` | `cc5cce7564c42049` |
+| Componente | `TopBar` | `b587f4f3dccd38b7` |
+<!-- gerado:fim -->
+
+## Notas de implementação
+
+<!-- manual:inicio -->
+Escreva aqui decisões locais, desvios, links de PR e o que o próximo implementador precisa saber. Esta seção não é reescrita.
+<!-- manual:fim -->
+
+## Histórico
+
+| Data | Evento | Detalhe |
+|---|---|---|
+| 2026-12-24 | criada | gerada a partir do RF aprovado |

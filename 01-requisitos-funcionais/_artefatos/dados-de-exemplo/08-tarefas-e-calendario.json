@@ -1,0 +1,4746 @@
+{
+  "modulo": "08-tarefas-e-calendario",
+  "contrato": "planner",
+  "data_de_referencia": "2026-12-08",
+  "observacao": "Dados sintéticos do módulo 08, na forma dos contratos. O nome do caso é o estado do protótipo que ele alimenta. As horas estão em UTC (DEC-1244); os protótipos as mostram no horário de Brasília (UTC-3). Dono de evento vazio é a família toda.",
+  "nomes_dos_cenarios": [
+    "Guilherme",
+    "Jessica",
+    "Maya",
+    "Theo",
+    "Natália"
+  ],
+  "respostas": {
+    "GetTaskBoard": [
+      {
+        "caso": "hoje",
+        "params": {
+          "familyId": "familia-guilherme",
+          "from": "2026-12-08",
+          "days": 1,
+          "today": "2026-12-08"
+        },
+        "result": {
+          "days": [
+            {
+              "date": "2026-12-08",
+              "open": [
+                {
+                  "occurrenceKey": "s-regar:2026-12-08:open",
+                  "seriesId": "s-regar",
+                  "type": "chore",
+                  "title": "Regar as plantas",
+                  "icon": "plant",
+                  "state": "todo",
+                  "date": "2026-12-08",
+                  "originalDate": "2026-12-08",
+                  "time": null,
+                  "dayPart": null,
+                  "memberId": null,
+                  "open": true,
+                  "recurring": true,
+                  "stars": 3,
+                  "durationMinutes": null,
+                  "completion": null,
+                  "canChange": true
+                },
+                {
+                  "occurrenceKey": "s-encomenda:2026-12-08:open",
+                  "seriesId": "s-encomenda",
+                  "type": "chore",
+                  "title": "Buscar a encomenda na portaria",
+                  "icon": "package",
+                  "state": "todo",
+                  "date": "2026-12-08",
+                  "originalDate": "2026-12-08",
+                  "time": null,
+                  "dayPart": null,
+                  "memberId": null,
+                  "open": true,
+                  "recurring": false,
+                  "stars": 0,
+                  "durationMinutes": null,
+                  "completion": null,
+                  "canChange": true
+                }
+              ],
+              "members": [
+                {
+                  "memberId": "guilherme",
+                  "progress": {
+                    "done": 1,
+                    "total": 6
+                  },
+                  "occurrences": [
+                    {
+                      "occurrenceKey": "s-carro:2026-12-07:guilherme",
+                      "seriesId": "s-carro",
+                      "type": "chore",
+                      "title": "Levar o carro à revisão",
+                      "icon": "car",
+                      "state": "pending",
+                      "date": "2026-12-07",
+                      "originalDate": "2026-12-07",
+                      "time": null,
+                      "dayPart": null,
+                      "memberId": "guilherme",
+                      "open": false,
+                      "recurring": false,
+                      "stars": 0,
+                      "durationMinutes": null,
+                      "completion": null,
+                      "canChange": true
+                    },
+                    {
+                      "occurrenceKey": "s-lixo:2026-12-08:guilherme",
+                      "seriesId": "s-lixo",
+                      "type": "chore",
+                      "title": "Levar o lixo",
+                      "icon": "trash",
+                      "state": "todo",
+                      "date": "2026-12-08",
+                      "originalDate": "2026-12-08",
+                      "time": "2026-12-08T21:30:00Z",
+                      "dayPart": null,
+                      "memberId": "guilherme",
+                      "open": false,
+                      "recurring": true,
+                      "stars": 0,
+                      "durationMinutes": null,
+                      "completion": null,
+                      "canChange": true
+                    },
+                    {
+                      "occurrenceKey": "s-porta:no-date:guilherme",
+                      "seriesId": "s-porta",
+                      "type": "chore",
+                      "title": "Consertar a porta",
+                      "icon": "repair",
+                      "state": "todo",
+                      "date": null,
+                      "originalDate": null,
+                      "time": null,
+                      "dayPart": null,
+                      "memberId": "guilherme",
+                      "open": false,
+                      "recurring": false,
+                      "stars": 0,
+                      "durationMinutes": null,
+                      "completion": null,
+                      "canChange": true
+                    },
+                    {
+                      "occurrenceKey": "s-cafe:2026-12-08:guilherme:morning",
+                      "seriesId": "s-cafe",
+                      "type": "routine",
+                      "title": "Café",
+                      "icon": "coffee",
+                      "state": "done",
+                      "date": "2026-12-08",
+                      "originalDate": "2026-12-08",
+                      "time": null,
+                      "dayPart": "morning",
+                      "memberId": "guilherme",
+                      "open": false,
+                      "recurring": true,
+                      "stars": 0,
+                      "durationMinutes": null,
+                      "completion": {
+                        "countsFor": "guilherme",
+                        "markedBy": "marina",
+                        "completedAt": "2026-12-08T10:12:00Z",
+                        "date": "2026-12-08"
+                      },
+                      "canChange": true
+                    },
+                    {
+                      "occurrenceKey": "s-treinar:2026-12-08:guilherme:morning",
+                      "seriesId": "s-treinar",
+                      "type": "routine",
+                      "title": "Treinar",
+                      "icon": "gym",
+                      "state": "todo",
+                      "date": "2026-12-08",
+                      "originalDate": "2026-12-08",
+                      "time": null,
+                      "dayPart": "morning",
+                      "memberId": "guilherme",
+                      "open": false,
+                      "recurring": true,
+                      "stars": 0,
+                      "durationMinutes": 45,
+                      "completion": null,
+                      "canChange": true
+                    },
+                    {
+                      "occurrenceKey": "s-fio:2026-12-08:guilherme:evening",
+                      "seriesId": "s-fio",
+                      "type": "routine",
+                      "title": "Fio dental",
+                      "icon": "tooth",
+                      "state": "todo",
+                      "date": "2026-12-08",
+                      "originalDate": "2026-12-08",
+                      "time": null,
+                      "dayPart": "evening",
+                      "memberId": "guilherme",
+                      "open": false,
+                      "recurring": true,
+                      "stars": 0,
+                      "durationMinutes": null,
+                      "completion": null,
+                      "canChange": true
+                    }
+                  ]
+                },
+                {
+                  "memberId": "marina",
+                  "progress": {
+                    "done": 2,
+                    "total": 5
+                  },
+                  "occurrences": [
+                    {
+                      "occurrenceKey": "s-banheiro:2026-12-08:marina",
+                      "seriesId": "s-banheiro",
+                      "type": "chore",
+                      "title": "Lavar o banheiro",
+                      "icon": "cleaning",
+                      "state": "todo",
+                      "date": "2026-12-08",
+                      "originalDate": "2026-12-08",
+                      "time": null,
+                      "dayPart": null,
+                      "memberId": "marina",
+                      "open": false,
+                      "recurring": true,
+                      "stars": 0,
+                      "durationMinutes": null,
+                      "completion": null,
+                      "canChange": true
+                    },
+                    {
+                      "occurrenceKey": "s-devocional:2026-12-08:marina:morning",
+                      "seriesId": "s-devocional",
+                      "type": "routine",
+                      "title": "Devocional",
+                      "icon": "book",
+                      "state": "done",
+                      "date": "2026-12-08",
+                      "originalDate": "2026-12-08",
+                      "time": null,
+                      "dayPart": "morning",
+                      "memberId": "marina",
+                      "open": false,
+                      "recurring": true,
+                      "stars": 0,
+                      "durationMinutes": null,
+                      "completion": {
+                        "countsFor": "marina",
+                        "markedBy": "marina",
+                        "completedAt": "2026-12-08T10:12:00Z",
+                        "date": "2026-12-08"
+                      },
+                      "canChange": true
+                    },
+                    {
+                      "occurrenceKey": "s-racao:2026-12-08:marina:morning",
+                      "seriesId": "s-racao",
+                      "type": "routine",
+                      "title": "Colocar ração",
+                      "icon": "pet",
+                      "state": "done",
+                      "date": "2026-12-08",
+                      "originalDate": "2026-12-08",
+                      "time": null,
+                      "dayPart": "morning",
+                      "memberId": "marina",
+                      "open": false,
+                      "recurring": true,
+                      "stars": 0,
+                      "durationMinutes": null,
+                      "completion": {
+                        "countsFor": "marina",
+                        "markedBy": "marina",
+                        "completedAt": "2026-12-08T10:12:00Z",
+                        "date": "2026-12-08"
+                      },
+                      "canChange": true
+                    },
+                    {
+                      "occurrenceKey": "s-racao:2026-12-08:marina:evening",
+                      "seriesId": "s-racao",
+                      "type": "routine",
+                      "title": "Colocar ração",
+                      "icon": "pet",
+                      "state": "todo",
+                      "date": "2026-12-08",
+                      "originalDate": "2026-12-08",
+                      "time": null,
+                      "dayPart": "evening",
+                      "memberId": "marina",
+                      "open": false,
+                      "recurring": true,
+                      "stars": 0,
+                      "durationMinutes": null,
+                      "completion": null,
+                      "canChange": true
+                    },
+                    {
+                      "occurrenceKey": "s-ingles:2026-12-08:marina:evening",
+                      "seriesId": "s-ingles",
+                      "type": "routine",
+                      "title": "Estudar inglês",
+                      "icon": "speech",
+                      "state": "todo",
+                      "date": "2026-12-08",
+                      "originalDate": "2026-12-08",
+                      "time": null,
+                      "dayPart": "evening",
+                      "memberId": "marina",
+                      "open": false,
+                      "recurring": true,
+                      "stars": 0,
+                      "durationMinutes": 20,
+                      "completion": null,
+                      "canChange": true
+                    }
+                  ]
+                },
+                {
+                  "memberId": "theo",
+                  "progress": {
+                    "done": 1,
+                    "total": 4
+                  },
+                  "occurrences": [
+                    {
+                      "occurrenceKey": "s-quarto:2026-12-08:theo",
+                      "seriesId": "s-quarto",
+                      "type": "chore",
+                      "title": "Arrumar o quarto",
+                      "icon": "bed",
+                      "state": "todo",
+                      "date": "2026-12-08",
+                      "originalDate": "2026-12-08",
+                      "time": null,
+                      "dayPart": null,
+                      "memberId": "theo",
+                      "open": false,
+                      "recurring": true,
+                      "stars": 2,
+                      "durationMinutes": null,
+                      "completion": null,
+                      "canChange": true
+                    },
+                    {
+                      "occurrenceKey": "s-dentes:2026-12-08:theo:morning",
+                      "seriesId": "s-dentes",
+                      "type": "routine",
+                      "title": "Escovar os dentes",
+                      "icon": "tooth",
+                      "state": "done",
+                      "date": "2026-12-08",
+                      "originalDate": "2026-12-08",
+                      "time": null,
+                      "dayPart": "morning",
+                      "memberId": "theo",
+                      "open": false,
+                      "recurring": true,
+                      "stars": 0,
+                      "durationMinutes": 2,
+                      "completion": {
+                        "countsFor": "theo",
+                        "markedBy": "theo",
+                        "completedAt": "2026-12-08T10:12:00Z",
+                        "date": "2026-12-08"
+                      },
+                      "canChange": true
+                    },
+                    {
+                      "occurrenceKey": "s-licao:2026-12-08:theo:afternoon",
+                      "seriesId": "s-licao",
+                      "type": "routine",
+                      "title": "Lição de casa",
+                      "icon": "book",
+                      "state": "todo",
+                      "date": "2026-12-08",
+                      "originalDate": "2026-12-08",
+                      "time": null,
+                      "dayPart": "afternoon",
+                      "memberId": "theo",
+                      "open": false,
+                      "recurring": true,
+                      "stars": 2,
+                      "durationMinutes": 30,
+                      "completion": null,
+                      "canChange": true
+                    },
+                    {
+                      "occurrenceKey": "s-dentes:2026-12-08:theo:evening",
+                      "seriesId": "s-dentes",
+                      "type": "routine",
+                      "title": "Escovar os dentes",
+                      "icon": "tooth",
+                      "state": "todo",
+                      "date": "2026-12-08",
+                      "originalDate": "2026-12-08",
+                      "time": null,
+                      "dayPart": "evening",
+                      "memberId": "theo",
+                      "open": false,
+                      "recurring": true,
+                      "stars": 0,
+                      "durationMinutes": 2,
+                      "completion": null,
+                      "canChange": true
+                    }
+                  ]
+                },
+                {
+                  "memberId": "lia",
+                  "progress": {
+                    "done": 2,
+                    "total": 4
+                  },
+                  "occurrences": [
+                    {
+                      "occurrenceKey": "s-cama:2026-12-08:lia:morning",
+                      "seriesId": "s-cama",
+                      "type": "routine",
+                      "title": "Arrumar a cama",
+                      "icon": "bed",
+                      "state": "done",
+                      "date": "2026-12-08",
+                      "originalDate": "2026-12-08",
+                      "time": null,
+                      "dayPart": "morning",
+                      "memberId": "lia",
+                      "open": false,
+                      "recurring": true,
+                      "stars": 2,
+                      "durationMinutes": null,
+                      "completion": {
+                        "countsFor": "lia",
+                        "markedBy": "marina",
+                        "completedAt": "2026-12-08T10:12:00Z",
+                        "date": "2026-12-08"
+                      },
+                      "canChange": true
+                    },
+                    {
+                      "occurrenceKey": "s-dentes:2026-12-08:lia:morning",
+                      "seriesId": "s-dentes",
+                      "type": "routine",
+                      "title": "Escovar os dentes",
+                      "icon": "tooth",
+                      "state": "done",
+                      "date": "2026-12-08",
+                      "originalDate": "2026-12-08",
+                      "time": null,
+                      "dayPart": "morning",
+                      "memberId": "lia",
+                      "open": false,
+                      "recurring": true,
+                      "stars": 0,
+                      "durationMinutes": 2,
+                      "completion": {
+                        "countsFor": "lia",
+                        "markedBy": "marina",
+                        "completedAt": "2026-12-08T10:12:00Z",
+                        "date": "2026-12-08"
+                      },
+                      "canChange": true
+                    },
+                    {
+                      "occurrenceKey": "s-brinquedos:2026-12-08:lia:evening",
+                      "seriesId": "s-brinquedos",
+                      "type": "routine",
+                      "title": "Guardar os brinquedos",
+                      "icon": "toys",
+                      "state": "todo",
+                      "date": "2026-12-08",
+                      "originalDate": "2026-12-08",
+                      "time": null,
+                      "dayPart": "evening",
+                      "memberId": "lia",
+                      "open": false,
+                      "recurring": true,
+                      "stars": 1,
+                      "durationMinutes": null,
+                      "completion": null,
+                      "canChange": true
+                    },
+                    {
+                      "occurrenceKey": "s-dentes:2026-12-08:lia:evening",
+                      "seriesId": "s-dentes",
+                      "type": "routine",
+                      "title": "Escovar os dentes",
+                      "icon": "tooth",
+                      "state": "todo",
+                      "date": "2026-12-08",
+                      "originalDate": "2026-12-08",
+                      "time": null,
+                      "dayPart": "evening",
+                      "memberId": "lia",
+                      "open": false,
+                      "recurring": true,
+                      "stars": 0,
+                      "durationMinutes": 2,
+                      "completion": null,
+                      "canChange": true
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "openRewardRequests": 1
+        }
+      },
+      {
+        "caso": "vazio",
+        "params": {
+          "familyId": "familia-guilherme",
+          "from": "2026-12-08",
+          "days": 1,
+          "today": "2026-12-08"
+        },
+        "result": {
+          "days": [
+            {
+              "date": "2026-12-08",
+              "open": [],
+              "members": [
+                {
+                  "memberId": "guilherme",
+                  "progress": {
+                    "done": 0,
+                    "total": 0
+                  },
+                  "occurrences": []
+                },
+                {
+                  "memberId": "marina",
+                  "progress": {
+                    "done": 0,
+                    "total": 0
+                  },
+                  "occurrences": []
+                },
+                {
+                  "memberId": "theo",
+                  "progress": {
+                    "done": 0,
+                    "total": 0
+                  },
+                  "occurrences": []
+                },
+                {
+                  "memberId": "lia",
+                  "progress": {
+                    "done": 0,
+                    "total": 0
+                  },
+                  "occurrences": []
+                }
+              ]
+            }
+          ],
+          "openRewardRequests": 0
+        }
+      },
+      {
+        "caso": "comemoracao",
+        "params": {
+          "familyId": "familia-guilherme",
+          "from": "2026-12-08",
+          "days": 1,
+          "today": "2026-12-08"
+        },
+        "result": {
+          "days": [
+            {
+              "date": "2026-12-08",
+              "open": [
+                {
+                  "occurrenceKey": "s-regar:2026-12-08:open",
+                  "seriesId": "s-regar",
+                  "type": "chore",
+                  "title": "Regar as plantas",
+                  "icon": "plant",
+                  "state": "todo",
+                  "date": "2026-12-08",
+                  "originalDate": "2026-12-08",
+                  "time": null,
+                  "dayPart": null,
+                  "memberId": null,
+                  "open": true,
+                  "recurring": true,
+                  "stars": 3,
+                  "durationMinutes": null,
+                  "completion": null,
+                  "canChange": true
+                },
+                {
+                  "occurrenceKey": "s-encomenda:2026-12-08:open",
+                  "seriesId": "s-encomenda",
+                  "type": "chore",
+                  "title": "Buscar a encomenda na portaria",
+                  "icon": "package",
+                  "state": "todo",
+                  "date": "2026-12-08",
+                  "originalDate": "2026-12-08",
+                  "time": null,
+                  "dayPart": null,
+                  "memberId": null,
+                  "open": true,
+                  "recurring": false,
+                  "stars": 0,
+                  "durationMinutes": null,
+                  "completion": null,
+                  "canChange": true
+                }
+              ],
+              "members": [
+                {
+                  "memberId": "guilherme",
+                  "progress": {
+                    "done": 6,
+                    "total": 6
+                  },
+                  "occurrences": [
+                    {
+                      "occurrenceKey": "s-carro:2026-12-07:guilherme",
+                      "seriesId": "s-carro",
+                      "type": "chore",
+                      "title": "Levar o carro à revisão",
+                      "icon": "car",
+                      "state": "done",
+                      "date": "2026-12-07",
+                      "originalDate": "2026-12-07",
+                      "time": null,
+                      "dayPart": null,
+                      "memberId": "guilherme",
+                      "open": false,
+                      "recurring": false,
+                      "stars": 0,
+                      "durationMinutes": null,
+                      "completion": {
+                        "countsFor": "guilherme",
+                        "markedBy": "guilherme",
+                        "completedAt": "2026-12-08T21:40:00Z",
+                        "date": "2026-12-08"
+                      },
+                      "canChange": true
+                    },
+                    {
+                      "occurrenceKey": "s-lixo:2026-12-08:guilherme",
+                      "seriesId": "s-lixo",
+                      "type": "chore",
+                      "title": "Levar o lixo",
+                      "icon": "trash",
+                      "state": "done",
+                      "date": "2026-12-08",
+                      "originalDate": "2026-12-08",
+                      "time": "2026-12-08T21:30:00Z",
+                      "dayPart": null,
+                      "memberId": "guilherme",
+                      "open": false,
+                      "recurring": true,
+                      "stars": 0,
+                      "durationMinutes": null,
+                      "completion": {
+                        "countsFor": "guilherme",
+                        "markedBy": "guilherme",
+                        "completedAt": "2026-12-08T21:40:00Z",
+                        "date": "2026-12-08"
+                      },
+                      "canChange": true
+                    },
+                    {
+                      "occurrenceKey": "s-porta:no-date:guilherme",
+                      "seriesId": "s-porta",
+                      "type": "chore",
+                      "title": "Consertar a porta",
+                      "icon": "repair",
+                      "state": "done",
+                      "date": null,
+                      "originalDate": null,
+                      "time": null,
+                      "dayPart": null,
+                      "memberId": "guilherme",
+                      "open": false,
+                      "recurring": false,
+                      "stars": 0,
+                      "durationMinutes": null,
+                      "completion": {
+                        "countsFor": "guilherme",
+                        "markedBy": "guilherme",
+                        "completedAt": "2026-12-08T21:40:00Z",
+                        "date": "2026-12-08"
+                      },
+                      "canChange": true
+                    },
+                    {
+                      "occurrenceKey": "s-cafe:2026-12-08:guilherme:morning",
+                      "seriesId": "s-cafe",
+                      "type": "routine",
+                      "title": "Café",
+                      "icon": "coffee",
+                      "state": "done",
+                      "date": "2026-12-08",
+                      "originalDate": "2026-12-08",
+                      "time": null,
+                      "dayPart": "morning",
+                      "memberId": "guilherme",
+                      "open": false,
+                      "recurring": true,
+                      "stars": 0,
+                      "durationMinutes": null,
+                      "completion": {
+                        "countsFor": "guilherme",
+                        "markedBy": "marina",
+                        "completedAt": "2026-12-08T10:12:00Z",
+                        "date": "2026-12-08"
+                      },
+                      "canChange": true
+                    },
+                    {
+                      "occurrenceKey": "s-treinar:2026-12-08:guilherme:morning",
+                      "seriesId": "s-treinar",
+                      "type": "routine",
+                      "title": "Treinar",
+                      "icon": "gym",
+                      "state": "done",
+                      "date": "2026-12-08",
+                      "originalDate": "2026-12-08",
+                      "time": null,
+                      "dayPart": "morning",
+                      "memberId": "guilherme",
+                      "open": false,
+                      "recurring": true,
+                      "stars": 0,
+                      "durationMinutes": 45,
+                      "completion": {
+                        "countsFor": "guilherme",
+                        "markedBy": "guilherme",
+                        "completedAt": "2026-12-08T21:40:00Z",
+                        "date": "2026-12-08"
+                      },
+                      "canChange": true
+                    },
+                    {
+                      "occurrenceKey": "s-fio:2026-12-08:guilherme:evening",
+                      "seriesId": "s-fio",
+                      "type": "routine",
+                      "title": "Fio dental",
+                      "icon": "tooth",
+                      "state": "done",
+                      "date": "2026-12-08",
+                      "originalDate": "2026-12-08",
+                      "time": null,
+                      "dayPart": "evening",
+                      "memberId": "guilherme",
+                      "open": false,
+                      "recurring": true,
+                      "stars": 0,
+                      "durationMinutes": null,
+                      "completion": {
+                        "countsFor": "guilherme",
+                        "markedBy": "guilherme",
+                        "completedAt": "2026-12-08T21:40:00Z",
+                        "date": "2026-12-08"
+                      },
+                      "canChange": true
+                    }
+                  ]
+                },
+                {
+                  "memberId": "marina",
+                  "progress": {
+                    "done": 2,
+                    "total": 5
+                  },
+                  "occurrences": [
+                    {
+                      "occurrenceKey": "s-banheiro:2026-12-08:marina",
+                      "seriesId": "s-banheiro",
+                      "type": "chore",
+                      "title": "Lavar o banheiro",
+                      "icon": "cleaning",
+                      "state": "todo",
+                      "date": "2026-12-08",
+                      "originalDate": "2026-12-08",
+                      "time": null,
+                      "dayPart": null,
+                      "memberId": "marina",
+                      "open": false,
+                      "recurring": true,
+                      "stars": 0,
+                      "durationMinutes": null,
+                      "completion": null,
+                      "canChange": true
+                    },
+                    {
+                      "occurrenceKey": "s-devocional:2026-12-08:marina:morning",
+                      "seriesId": "s-devocional",
+                      "type": "routine",
+                      "title": "Devocional",
+                      "icon": "book",
+                      "state": "done",
+                      "date": "2026-12-08",
+                      "originalDate": "2026-12-08",
+                      "time": null,
+                      "dayPart": "morning",
+                      "memberId": "marina",
+                      "open": false,
+                      "recurring": true,
+                      "stars": 0,
+                      "durationMinutes": null,
+                      "completion": {
+                        "countsFor": "marina",
+                        "markedBy": "marina",
+                        "completedAt": "2026-12-08T10:12:00Z",
+                        "date": "2026-12-08"
+                      },
+                      "canChange": true
+                    },
+                    {
+                      "occurrenceKey": "s-racao:2026-12-08:marina:morning",
+                      "seriesId": "s-racao",
+                      "type": "routine",
+                      "title": "Colocar ração",
+                      "icon": "pet",
+                      "state": "done",
+                      "date": "2026-12-08",
+                      "originalDate": "2026-12-08",
+                      "time": null,
+                      "dayPart": "morning",
+                      "memberId": "marina",
+                      "open": false,
+                      "recurring": true,
+                      "stars": 0,
+                      "durationMinutes": null,
+                      "completion": {
+                        "countsFor": "marina",
+                        "markedBy": "marina",
+                        "completedAt": "2026-12-08T10:12:00Z",
+                        "date": "2026-12-08"
+                      },
+                      "canChange": true
+                    },
+                    {
+                      "occurrenceKey": "s-racao:2026-12-08:marina:evening",
+                      "seriesId": "s-racao",
+                      "type": "routine",
+                      "title": "Colocar ração",
+                      "icon": "pet",
+                      "state": "todo",
+                      "date": "2026-12-08",
+                      "originalDate": "2026-12-08",
+                      "time": null,
+                      "dayPart": "evening",
+                      "memberId": "marina",
+                      "open": false,
+                      "recurring": true,
+                      "stars": 0,
+                      "durationMinutes": null,
+                      "completion": null,
+                      "canChange": true
+                    },
+                    {
+                      "occurrenceKey": "s-ingles:2026-12-08:marina:evening",
+                      "seriesId": "s-ingles",
+                      "type": "routine",
+                      "title": "Estudar inglês",
+                      "icon": "speech",
+                      "state": "todo",
+                      "date": "2026-12-08",
+                      "originalDate": "2026-12-08",
+                      "time": null,
+                      "dayPart": "evening",
+                      "memberId": "marina",
+                      "open": false,
+                      "recurring": true,
+                      "stars": 0,
+                      "durationMinutes": 20,
+                      "completion": null,
+                      "canChange": true
+                    }
+                  ]
+                },
+                {
+                  "memberId": "theo",
+                  "progress": {
+                    "done": 1,
+                    "total": 4
+                  },
+                  "occurrences": [
+                    {
+                      "occurrenceKey": "s-quarto:2026-12-08:theo",
+                      "seriesId": "s-quarto",
+                      "type": "chore",
+                      "title": "Arrumar o quarto",
+                      "icon": "bed",
+                      "state": "todo",
+                      "date": "2026-12-08",
+                      "originalDate": "2026-12-08",
+                      "time": null,
+                      "dayPart": null,
+                      "memberId": "theo",
+                      "open": false,
+                      "recurring": true,
+                      "stars": 2,
+                      "durationMinutes": null,
+                      "completion": null,
+                      "canChange": true
+                    },
+                    {
+                      "occurrenceKey": "s-dentes:2026-12-08:theo:morning",
+                      "seriesId": "s-dentes",
+                      "type": "routine",
+                      "title": "Escovar os dentes",
+                      "icon": "tooth",
+                      "state": "done",
+                      "date": "2026-12-08",
+                      "originalDate": "2026-12-08",
+                      "time": null,
+                      "dayPart": "morning",
+                      "memberId": "theo",
+                      "open": false,
+                      "recurring": true,
+                      "stars": 0,
+                      "durationMinutes": 2,
+                      "completion": {
+                        "countsFor": "theo",
+                        "markedBy": "theo",
+                        "completedAt": "2026-12-08T10:12:00Z",
+                        "date": "2026-12-08"
+                      },
+                      "canChange": true
+                    },
+                    {
+                      "occurrenceKey": "s-licao:2026-12-08:theo:afternoon",
+                      "seriesId": "s-licao",
+                      "type": "routine",
+                      "title": "Lição de casa",
+                      "icon": "book",
+                      "state": "todo",
+                      "date": "2026-12-08",
+                      "originalDate": "2026-12-08",
+                      "time": null,
+                      "dayPart": "afternoon",
+                      "memberId": "theo",
+                      "open": false,
+                      "recurring": true,
+                      "stars": 2,
+                      "durationMinutes": 30,
+                      "completion": null,
+                      "canChange": true
+                    },
+                    {
+                      "occurrenceKey": "s-dentes:2026-12-08:theo:evening",
+                      "seriesId": "s-dentes",
+                      "type": "routine",
+                      "title": "Escovar os dentes",
+                      "icon": "tooth",
+                      "state": "todo",
+                      "date": "2026-12-08",
+                      "originalDate": "2026-12-08",
+                      "time": null,
+                      "dayPart": "evening",
+                      "memberId": "theo",
+                      "open": false,
+                      "recurring": true,
+                      "stars": 0,
+                      "durationMinutes": 2,
+                      "completion": null,
+                      "canChange": true
+                    }
+                  ]
+                },
+                {
+                  "memberId": "lia",
+                  "progress": {
+                    "done": 2,
+                    "total": 4
+                  },
+                  "occurrences": [
+                    {
+                      "occurrenceKey": "s-cama:2026-12-08:lia:morning",
+                      "seriesId": "s-cama",
+                      "type": "routine",
+                      "title": "Arrumar a cama",
+                      "icon": "bed",
+                      "state": "done",
+                      "date": "2026-12-08",
+                      "originalDate": "2026-12-08",
+                      "time": null,
+                      "dayPart": "morning",
+                      "memberId": "lia",
+                      "open": false,
+                      "recurring": true,
+                      "stars": 2,
+                      "durationMinutes": null,
+                      "completion": {
+                        "countsFor": "lia",
+                        "markedBy": "marina",
+                        "completedAt": "2026-12-08T10:12:00Z",
+                        "date": "2026-12-08"
+                      },
+                      "canChange": true
+                    },
+                    {
+                      "occurrenceKey": "s-dentes:2026-12-08:lia:morning",
+                      "seriesId": "s-dentes",
+                      "type": "routine",
+                      "title": "Escovar os dentes",
+                      "icon": "tooth",
+                      "state": "done",
+                      "date": "2026-12-08",
+                      "originalDate": "2026-12-08",
+                      "time": null,
+                      "dayPart": "morning",
+                      "memberId": "lia",
+                      "open": false,
+                      "recurring": true,
+                      "stars": 0,
+                      "durationMinutes": 2,
+                      "completion": {
+                        "countsFor": "lia",
+                        "markedBy": "marina",
+                        "completedAt": "2026-12-08T10:12:00Z",
+                        "date": "2026-12-08"
+                      },
+                      "canChange": true
+                    },
+                    {
+                      "occurrenceKey": "s-brinquedos:2026-12-08:lia:evening",
+                      "seriesId": "s-brinquedos",
+                      "type": "routine",
+                      "title": "Guardar os brinquedos",
+                      "icon": "toys",
+                      "state": "todo",
+                      "date": "2026-12-08",
+                      "originalDate": "2026-12-08",
+                      "time": null,
+                      "dayPart": "evening",
+                      "memberId": "lia",
+                      "open": false,
+                      "recurring": true,
+                      "stars": 1,
+                      "durationMinutes": null,
+                      "completion": null,
+                      "canChange": true
+                    },
+                    {
+                      "occurrenceKey": "s-dentes:2026-12-08:lia:evening",
+                      "seriesId": "s-dentes",
+                      "type": "routine",
+                      "title": "Escovar os dentes",
+                      "icon": "tooth",
+                      "state": "todo",
+                      "date": "2026-12-08",
+                      "originalDate": "2026-12-08",
+                      "time": null,
+                      "dayPart": "evening",
+                      "memberId": "lia",
+                      "open": false,
+                      "recurring": true,
+                      "stars": 0,
+                      "durationMinutes": 2,
+                      "completion": null,
+                      "canChange": true
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "openRewardRequests": 0
+        }
+      },
+      {
+        "caso": "amanha",
+        "params": {
+          "familyId": "familia-guilherme",
+          "from": "2026-12-09",
+          "days": 1,
+          "today": "2026-12-08"
+        },
+        "result": {
+          "days": [
+            {
+              "date": "2026-12-09",
+              "open": [
+                {
+                  "occurrenceKey": "s-frango:2026-12-09:open",
+                  "seriesId": "s-frango",
+                  "type": "chore",
+                  "title": "Descongelar o frango",
+                  "icon": "food",
+                  "state": "todo",
+                  "date": "2026-12-09",
+                  "originalDate": "2026-12-09",
+                  "time": "2026-12-09T11:00:00Z",
+                  "dayPart": null,
+                  "memberId": null,
+                  "open": true,
+                  "recurring": false,
+                  "stars": 0,
+                  "durationMinutes": null,
+                  "completion": null,
+                  "canChange": true
+                }
+              ],
+              "members": [
+                {
+                  "memberId": "guilherme",
+                  "progress": {
+                    "done": 0,
+                    "total": 1
+                  },
+                  "occurrences": [
+                    {
+                      "occurrenceKey": "s-treinar:2026-12-09:guilherme:morning",
+                      "seriesId": "s-treinar",
+                      "type": "routine",
+                      "title": "Treinar",
+                      "icon": "gym",
+                      "state": "todo",
+                      "date": "2026-12-09",
+                      "originalDate": "2026-12-09",
+                      "time": null,
+                      "dayPart": "morning",
+                      "memberId": "guilherme",
+                      "open": false,
+                      "recurring": true,
+                      "stars": 0,
+                      "durationMinutes": 45,
+                      "completion": null,
+                      "canChange": true
+                    }
+                  ]
+                },
+                {
+                  "memberId": "marina",
+                  "progress": {
+                    "done": 0,
+                    "total": 1
+                  },
+                  "occurrences": [
+                    {
+                      "occurrenceKey": "s-louca:2026-12-09:marina",
+                      "seriesId": "s-louca",
+                      "type": "chore",
+                      "title": "Lavar a louça",
+                      "icon": "cleaning",
+                      "state": "todo",
+                      "date": "2026-12-09",
+                      "originalDate": "2026-12-09",
+                      "time": null,
+                      "dayPart": null,
+                      "memberId": "marina",
+                      "open": false,
+                      "recurring": true,
+                      "stars": 0,
+                      "durationMinutes": null,
+                      "completion": null,
+                      "canChange": true
+                    }
+                  ]
+                },
+                {
+                  "memberId": "theo",
+                  "progress": {
+                    "done": 0,
+                    "total": 0
+                  },
+                  "occurrences": []
+                },
+                {
+                  "memberId": "lia",
+                  "progress": {
+                    "done": 0,
+                    "total": 0
+                  },
+                  "occurrences": []
+                }
+              ]
+            }
+          ],
+          "openRewardRequests": 0
+        }
+      },
+      {
+        "caso": "dependente",
+        "params": {
+          "familyId": "familia-guilherme",
+          "from": "2026-12-08",
+          "days": 1,
+          "today": "2026-12-08"
+        },
+        "result": {
+          "days": [
+            {
+              "date": "2026-12-08",
+              "open": [
+                {
+                  "occurrenceKey": "s-regar:2026-12-08:open",
+                  "seriesId": "s-regar",
+                  "type": "chore",
+                  "title": "Regar as plantas",
+                  "icon": "plant",
+                  "state": "todo",
+                  "date": "2026-12-08",
+                  "originalDate": "2026-12-08",
+                  "time": null,
+                  "dayPart": null,
+                  "memberId": null,
+                  "open": true,
+                  "recurring": true,
+                  "stars": 3,
+                  "durationMinutes": null,
+                  "completion": null,
+                  "canChange": true
+                },
+                {
+                  "occurrenceKey": "s-encomenda:2026-12-08:open",
+                  "seriesId": "s-encomenda",
+                  "type": "chore",
+                  "title": "Buscar a encomenda na portaria",
+                  "icon": "package",
+                  "state": "todo",
+                  "date": "2026-12-08",
+                  "originalDate": "2026-12-08",
+                  "time": null,
+                  "dayPart": null,
+                  "memberId": null,
+                  "open": true,
+                  "recurring": false,
+                  "stars": 0,
+                  "durationMinutes": null,
+                  "completion": null,
+                  "canChange": true
+                }
+              ],
+              "members": [
+                {
+                  "memberId": "guilherme",
+                  "progress": {
+                    "done": 1,
+                    "total": 6
+                  },
+                  "occurrences": [
+                    {
+                      "occurrenceKey": "s-carro:2026-12-07:guilherme",
+                      "seriesId": "s-carro",
+                      "type": "chore",
+                      "title": "Levar o carro à revisão",
+                      "icon": "car",
+                      "state": "pending",
+                      "date": "2026-12-07",
+                      "originalDate": "2026-12-07",
+                      "time": null,
+                      "dayPart": null,
+                      "memberId": "guilherme",
+                      "open": false,
+                      "recurring": false,
+                      "stars": 0,
+                      "durationMinutes": null,
+                      "completion": null,
+                      "canChange": false
+                    },
+                    {
+                      "occurrenceKey": "s-lixo:2026-12-08:guilherme",
+                      "seriesId": "s-lixo",
+                      "type": "chore",
+                      "title": "Levar o lixo",
+                      "icon": "trash",
+                      "state": "todo",
+                      "date": "2026-12-08",
+                      "originalDate": "2026-12-08",
+                      "time": "2026-12-08T21:30:00Z",
+                      "dayPart": null,
+                      "memberId": "guilherme",
+                      "open": false,
+                      "recurring": true,
+                      "stars": 0,
+                      "durationMinutes": null,
+                      "completion": null,
+                      "canChange": false
+                    },
+                    {
+                      "occurrenceKey": "s-porta:no-date:guilherme",
+                      "seriesId": "s-porta",
+                      "type": "chore",
+                      "title": "Consertar a porta",
+                      "icon": "repair",
+                      "state": "todo",
+                      "date": null,
+                      "originalDate": null,
+                      "time": null,
+                      "dayPart": null,
+                      "memberId": "guilherme",
+                      "open": false,
+                      "recurring": false,
+                      "stars": 0,
+                      "durationMinutes": null,
+                      "completion": null,
+                      "canChange": false
+                    },
+                    {
+                      "occurrenceKey": "s-cafe:2026-12-08:guilherme:morning",
+                      "seriesId": "s-cafe",
+                      "type": "routine",
+                      "title": "Café",
+                      "icon": "coffee",
+                      "state": "done",
+                      "date": "2026-12-08",
+                      "originalDate": "2026-12-08",
+                      "time": null,
+                      "dayPart": "morning",
+                      "memberId": "guilherme",
+                      "open": false,
+                      "recurring": true,
+                      "stars": 0,
+                      "durationMinutes": null,
+                      "completion": {
+                        "countsFor": "guilherme",
+                        "markedBy": "marina",
+                        "completedAt": "2026-12-08T10:12:00Z",
+                        "date": "2026-12-08"
+                      },
+                      "canChange": false
+                    },
+                    {
+                      "occurrenceKey": "s-treinar:2026-12-08:guilherme:morning",
+                      "seriesId": "s-treinar",
+                      "type": "routine",
+                      "title": "Treinar",
+                      "icon": "gym",
+                      "state": "todo",
+                      "date": "2026-12-08",
+                      "originalDate": "2026-12-08",
+                      "time": null,
+                      "dayPart": "morning",
+                      "memberId": "guilherme",
+                      "open": false,
+                      "recurring": true,
+                      "stars": 0,
+                      "durationMinutes": 45,
+                      "completion": null,
+                      "canChange": false
+                    },
+                    {
+                      "occurrenceKey": "s-fio:2026-12-08:guilherme:evening",
+                      "seriesId": "s-fio",
+                      "type": "routine",
+                      "title": "Fio dental",
+                      "icon": "tooth",
+                      "state": "todo",
+                      "date": "2026-12-08",
+                      "originalDate": "2026-12-08",
+                      "time": null,
+                      "dayPart": "evening",
+                      "memberId": "guilherme",
+                      "open": false,
+                      "recurring": true,
+                      "stars": 0,
+                      "durationMinutes": null,
+                      "completion": null,
+                      "canChange": false
+                    }
+                  ]
+                },
+                {
+                  "memberId": "marina",
+                  "progress": {
+                    "done": 2,
+                    "total": 5
+                  },
+                  "occurrences": [
+                    {
+                      "occurrenceKey": "s-banheiro:2026-12-08:marina",
+                      "seriesId": "s-banheiro",
+                      "type": "chore",
+                      "title": "Lavar o banheiro",
+                      "icon": "cleaning",
+                      "state": "todo",
+                      "date": "2026-12-08",
+                      "originalDate": "2026-12-08",
+                      "time": null,
+                      "dayPart": null,
+                      "memberId": "marina",
+                      "open": false,
+                      "recurring": true,
+                      "stars": 0,
+                      "durationMinutes": null,
+                      "completion": null,
+                      "canChange": false
+                    },
+                    {
+                      "occurrenceKey": "s-devocional:2026-12-08:marina:morning",
+                      "seriesId": "s-devocional",
+                      "type": "routine",
+                      "title": "Devocional",
+                      "icon": "book",
+                      "state": "done",
+                      "date": "2026-12-08",
+                      "originalDate": "2026-12-08",
+                      "time": null,
+                      "dayPart": "morning",
+                      "memberId": "marina",
+                      "open": false,
+                      "recurring": true,
+                      "stars": 0,
+                      "durationMinutes": null,
+                      "completion": {
+                        "countsFor": "marina",
+                        "markedBy": "marina",
+                        "completedAt": "2026-12-08T10:12:00Z",
+                        "date": "2026-12-08"
+                      },
+                      "canChange": false
+                    },
+                    {
+                      "occurrenceKey": "s-racao:2026-12-08:marina:morning",
+                      "seriesId": "s-racao",
+                      "type": "routine",
+                      "title": "Colocar ração",
+                      "icon": "pet",
+                      "state": "done",
+                      "date": "2026-12-08",
+                      "originalDate": "2026-12-08",
+                      "time": null,
+                      "dayPart": "morning",
+                      "memberId": "marina",
+                      "open": false,
+                      "recurring": true,
+                      "stars": 0,
+                      "durationMinutes": null,
+                      "completion": {
+                        "countsFor": "marina",
+                        "markedBy": "marina",
+                        "completedAt": "2026-12-08T10:12:00Z",
+                        "date": "2026-12-08"
+                      },
+                      "canChange": false
+                    },
+                    {
+                      "occurrenceKey": "s-racao:2026-12-08:marina:evening",
+                      "seriesId": "s-racao",
+                      "type": "routine",
+                      "title": "Colocar ração",
+                      "icon": "pet",
+                      "state": "todo",
+                      "date": "2026-12-08",
+                      "originalDate": "2026-12-08",
+                      "time": null,
+                      "dayPart": "evening",
+                      "memberId": "marina",
+                      "open": false,
+                      "recurring": true,
+                      "stars": 0,
+                      "durationMinutes": null,
+                      "completion": null,
+                      "canChange": false
+                    },
+                    {
+                      "occurrenceKey": "s-ingles:2026-12-08:marina:evening",
+                      "seriesId": "s-ingles",
+                      "type": "routine",
+                      "title": "Estudar inglês",
+                      "icon": "speech",
+                      "state": "todo",
+                      "date": "2026-12-08",
+                      "originalDate": "2026-12-08",
+                      "time": null,
+                      "dayPart": "evening",
+                      "memberId": "marina",
+                      "open": false,
+                      "recurring": true,
+                      "stars": 0,
+                      "durationMinutes": 20,
+                      "completion": null,
+                      "canChange": false
+                    }
+                  ]
+                },
+                {
+                  "memberId": "theo",
+                  "progress": {
+                    "done": 1,
+                    "total": 4
+                  },
+                  "occurrences": [
+                    {
+                      "occurrenceKey": "s-quarto:2026-12-08:theo",
+                      "seriesId": "s-quarto",
+                      "type": "chore",
+                      "title": "Arrumar o quarto",
+                      "icon": "bed",
+                      "state": "todo",
+                      "date": "2026-12-08",
+                      "originalDate": "2026-12-08",
+                      "time": null,
+                      "dayPart": null,
+                      "memberId": "theo",
+                      "open": false,
+                      "recurring": true,
+                      "stars": 2,
+                      "durationMinutes": null,
+                      "completion": null,
+                      "canChange": true
+                    },
+                    {
+                      "occurrenceKey": "s-dentes:2026-12-08:theo:morning",
+                      "seriesId": "s-dentes",
+                      "type": "routine",
+                      "title": "Escovar os dentes",
+                      "icon": "tooth",
+                      "state": "done",
+                      "date": "2026-12-08",
+                      "originalDate": "2026-12-08",
+                      "time": null,
+                      "dayPart": "morning",
+                      "memberId": "theo",
+                      "open": false,
+                      "recurring": true,
+                      "stars": 0,
+                      "durationMinutes": 2,
+                      "completion": {
+                        "countsFor": "theo",
+                        "markedBy": "theo",
+                        "completedAt": "2026-12-08T10:12:00Z",
+                        "date": "2026-12-08"
+                      },
+                      "canChange": true
+                    },
+                    {
+                      "occurrenceKey": "s-licao:2026-12-08:theo:afternoon",
+                      "seriesId": "s-licao",
+                      "type": "routine",
+                      "title": "Lição de casa",
+                      "icon": "book",
+                      "state": "todo",
+                      "date": "2026-12-08",
+                      "originalDate": "2026-12-08",
+                      "time": null,
+                      "dayPart": "afternoon",
+                      "memberId": "theo",
+                      "open": false,
+                      "recurring": true,
+                      "stars": 2,
+                      "durationMinutes": 30,
+                      "completion": null,
+                      "canChange": true
+                    },
+                    {
+                      "occurrenceKey": "s-dentes:2026-12-08:theo:evening",
+                      "seriesId": "s-dentes",
+                      "type": "routine",
+                      "title": "Escovar os dentes",
+                      "icon": "tooth",
+                      "state": "todo",
+                      "date": "2026-12-08",
+                      "originalDate": "2026-12-08",
+                      "time": null,
+                      "dayPart": "evening",
+                      "memberId": "theo",
+                      "open": false,
+                      "recurring": true,
+                      "stars": 0,
+                      "durationMinutes": 2,
+                      "completion": null,
+                      "canChange": true
+                    }
+                  ]
+                },
+                {
+                  "memberId": "lia",
+                  "progress": {
+                    "done": 2,
+                    "total": 4
+                  },
+                  "occurrences": [
+                    {
+                      "occurrenceKey": "s-cama:2026-12-08:lia:morning",
+                      "seriesId": "s-cama",
+                      "type": "routine",
+                      "title": "Arrumar a cama",
+                      "icon": "bed",
+                      "state": "done",
+                      "date": "2026-12-08",
+                      "originalDate": "2026-12-08",
+                      "time": null,
+                      "dayPart": "morning",
+                      "memberId": "lia",
+                      "open": false,
+                      "recurring": true,
+                      "stars": 2,
+                      "durationMinutes": null,
+                      "completion": {
+                        "countsFor": "lia",
+                        "markedBy": "marina",
+                        "completedAt": "2026-12-08T10:12:00Z",
+                        "date": "2026-12-08"
+                      },
+                      "canChange": false
+                    },
+                    {
+                      "occurrenceKey": "s-dentes:2026-12-08:lia:morning",
+                      "seriesId": "s-dentes",
+                      "type": "routine",
+                      "title": "Escovar os dentes",
+                      "icon": "tooth",
+                      "state": "done",
+                      "date": "2026-12-08",
+                      "originalDate": "2026-12-08",
+                      "time": null,
+                      "dayPart": "morning",
+                      "memberId": "lia",
+                      "open": false,
+                      "recurring": true,
+                      "stars": 0,
+                      "durationMinutes": 2,
+                      "completion": {
+                        "countsFor": "lia",
+                        "markedBy": "marina",
+                        "completedAt": "2026-12-08T10:12:00Z",
+                        "date": "2026-12-08"
+                      },
+                      "canChange": false
+                    },
+                    {
+                      "occurrenceKey": "s-brinquedos:2026-12-08:lia:evening",
+                      "seriesId": "s-brinquedos",
+                      "type": "routine",
+                      "title": "Guardar os brinquedos",
+                      "icon": "toys",
+                      "state": "todo",
+                      "date": "2026-12-08",
+                      "originalDate": "2026-12-08",
+                      "time": null,
+                      "dayPart": "evening",
+                      "memberId": "lia",
+                      "open": false,
+                      "recurring": true,
+                      "stars": 1,
+                      "durationMinutes": null,
+                      "completion": null,
+                      "canChange": false
+                    },
+                    {
+                      "occurrenceKey": "s-dentes:2026-12-08:lia:evening",
+                      "seriesId": "s-dentes",
+                      "type": "routine",
+                      "title": "Escovar os dentes",
+                      "icon": "tooth",
+                      "state": "todo",
+                      "date": "2026-12-08",
+                      "originalDate": "2026-12-08",
+                      "time": null,
+                      "dayPart": "evening",
+                      "memberId": "lia",
+                      "open": false,
+                      "recurring": true,
+                      "stars": 0,
+                      "durationMinutes": 2,
+                      "completion": null,
+                      "canChange": false
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "openRewardRequests": null
+        }
+      }
+    ],
+    "GetTask": [
+      {
+        "caso": "levarOLixo",
+        "params": {
+          "familyId": "familia-guilherme",
+          "seriesId": "s-lixo",
+          "occurrenceKey": "s-lixo:2026-12-08:guilherme",
+          "today": "2026-12-08"
+        },
+        "result": {
+          "seriesId": "s-lixo",
+          "type": "chore",
+          "title": "Levar o lixo",
+          "icon": "trash",
+          "description": null,
+          "assignment": {
+            "kind": "members",
+            "memberIds": [
+              "guilherme"
+            ]
+          },
+          "date": "2026-12-08",
+          "time": "2026-12-08T21:30:00Z",
+          "dayParts": [],
+          "recurrence": {
+            "mode": "scheduled",
+            "frequency": "weekly",
+            "interval": 1,
+            "weekdays": [
+              "TU",
+              "FR"
+            ],
+            "timeZone": "America/Sao_Paulo"
+          },
+          "reminder": true,
+          "stars": 0,
+          "durationMinutes": null,
+          "occurrence": {
+            "occurrenceKey": "s-lixo:2026-12-08:guilherme",
+            "seriesId": "s-lixo",
+            "type": "chore",
+            "title": "Levar o lixo",
+            "icon": "trash",
+            "state": "todo",
+            "date": "2026-12-08",
+            "originalDate": "2026-12-08",
+            "time": "2026-12-08T21:30:00Z",
+            "dayPart": null,
+            "memberId": "guilherme",
+            "open": false,
+            "recurring": true,
+            "stars": 0,
+            "durationMinutes": null,
+            "completion": null,
+            "canChange": true
+          },
+          "createdBy": "guilherme",
+          "updatedBy": "guilherme",
+          "updatedAt": "2026-12-01T12:00:00Z",
+          "canEdit": true,
+          "version": 3
+        }
+      }
+    ],
+    "SearchTasks": [
+      {
+        "caso": "lavar",
+        "params": {
+          "familyId": "familia-guilherme",
+          "text": "lava",
+          "today": "2026-12-08"
+        },
+        "result": {
+          "items": [
+            {
+              "seriesId": "s-banheiro",
+              "occurrenceKey": "s-banheiro:2026-12-08:marina",
+              "type": "chore",
+              "title": "Lavar o banheiro",
+              "icon": "cleaning",
+              "assignment": {
+                "kind": "members",
+                "memberIds": [
+                  "marina"
+                ]
+              },
+              "nextDate": "2026-12-08"
+            },
+            {
+              "seriesId": "s-louca",
+              "occurrenceKey": "s-louca:2026-12-09:marina",
+              "type": "chore",
+              "title": "Lavar a louça",
+              "icon": "cleaning",
+              "assignment": {
+                "kind": "rotation",
+                "memberIds": [
+                  "guilherme",
+                  "marina"
+                ]
+              },
+              "nextDate": "2026-12-09"
+            },
+            {
+              "seriesId": "s-maos",
+              "occurrenceKey": "s-maos:2026-12-08:theo:afternoon",
+              "type": "routine",
+              "title": "Lavar as mãos antes de comer",
+              "icon": "cleaning",
+              "assignment": {
+                "kind": "members",
+                "memberIds": [
+                  "theo",
+                  "lia"
+                ]
+              },
+              "nextDate": "2026-12-08"
+            }
+          ],
+          "nextToken": null
+        }
+      },
+      {
+        "caso": "vazia",
+        "params": {
+          "familyId": "familia-guilherme",
+          "text": "Lavar o carro",
+          "today": "2026-12-08"
+        },
+        "result": {
+          "items": [],
+          "nextToken": null
+        }
+      }
+    ],
+    "ListTaskTemplates": [
+      {
+        "caso": "lista",
+        "params": {
+          "familyId": "familia-guilherme"
+        },
+        "result": {
+          "templates": [
+            {
+              "templateId": "m-mala",
+              "type": "chore",
+              "title": "Preparar a mala da escola",
+              "icon": "toys",
+              "description": "Conferir a agenda e a garrafa de água.",
+              "recurrence": {
+                "mode": "scheduled",
+                "frequency": "weekly",
+                "interval": 1,
+                "weekdays": [
+                  "SU",
+                  "MO",
+                  "TU",
+                  "WE",
+                  "TH"
+                ]
+              },
+              "dayParts": [],
+              "localTime": "20:00",
+              "version": 1
+            },
+            {
+              "templateId": "m-faxina",
+              "type": "chore",
+              "title": "Faxina de verão",
+              "icon": "cleaning",
+              "description": null,
+              "recurrence": null,
+              "dayParts": [],
+              "localTime": null,
+              "version": 1
+            },
+            {
+              "templateId": "m-dentes",
+              "type": "routine",
+              "title": "Escovar os dentes",
+              "icon": "tooth",
+              "description": null,
+              "recurrence": {
+                "mode": "scheduled",
+                "frequency": "daily",
+                "interval": 1
+              },
+              "dayParts": [
+                "morning",
+                "evening"
+              ],
+              "localTime": null,
+              "version": 1
+            },
+            {
+              "templateId": "m-banho",
+              "type": "chore",
+              "title": "Dar banho no cachorro",
+              "icon": "pet",
+              "description": null,
+              "recurrence": {
+                "mode": "afterCompletion",
+                "delay": {
+                  "unit": "day",
+                  "interval": 30
+                }
+              },
+              "dayParts": [],
+              "localTime": null,
+              "version": 1
+            },
+            {
+              "templateId": "m-ler",
+              "type": "routine",
+              "title": "Ler antes de dormir",
+              "icon": "book",
+              "description": null,
+              "recurrence": {
+                "mode": "scheduled",
+                "frequency": "daily",
+                "interval": 1
+              },
+              "dayParts": [
+                "evening"
+              ],
+              "localTime": null,
+              "version": 1
+            }
+          ]
+        }
+      },
+      {
+        "caso": "vazia",
+        "params": {
+          "familyId": "familia-guilherme"
+        },
+        "result": {
+          "templates": []
+        }
+      }
+    ],
+    "ListCalendarEntries": [
+      {
+        "caso": "mes",
+        "params": {
+          "familyId": "familia-guilherme",
+          "from": "2026-12-01",
+          "to": "2026-12-31",
+          "today": "2026-12-08"
+        },
+        "result": {
+          "entries": [
+            {
+              "kind": "event",
+              "eventId": "e-natacao",
+              "occurrenceDate": "2026-12-01",
+              "occurrenceKey": null,
+              "title": "Natação",
+              "when": {
+                "allDay": false,
+                "start": "2026-12-01T21:00:00Z",
+                "end": "2026-12-01T22:00:00Z"
+              },
+              "memberIds": [
+                "theo"
+              ],
+              "location": null,
+              "recurring": true,
+              "calendarId": null,
+              "state": null
+            },
+            {
+              "kind": "event",
+              "eventId": "e-reuniao",
+              "occurrenceDate": null,
+              "occurrenceKey": null,
+              "title": "Reunião da escola",
+              "when": {
+                "allDay": false,
+                "start": "2026-12-02T22:00:00Z",
+                "end": "2026-12-02T23:00:00Z"
+              },
+              "memberIds": [
+                "guilherme",
+                "marina"
+              ],
+              "location": "Escola",
+              "recurring": false,
+              "calendarId": null,
+              "state": null
+            },
+            {
+              "kind": "event",
+              "eventId": "e-vovo",
+              "occurrenceDate": null,
+              "occurrenceKey": null,
+              "title": "Aniversário da vovó",
+              "when": {
+                "allDay": true,
+                "startDate": "2026-12-05",
+                "endDate": "2026-12-05"
+              },
+              "memberIds": [],
+              "location": null,
+              "recurring": false,
+              "calendarId": null,
+              "state": null
+            },
+            {
+              "kind": "event",
+              "eventId": "e-dentista",
+              "occurrenceDate": null,
+              "occurrenceKey": null,
+              "title": "Dentista do Theo",
+              "when": {
+                "allDay": false,
+                "start": "2026-12-08T11:00:00Z",
+                "end": "2026-12-08T11:45:00Z"
+              },
+              "memberIds": [
+                "theo",
+                "guilherme"
+              ],
+              "location": "Rua das Flores, 120",
+              "recurring": false,
+              "calendarId": null,
+              "state": null
+            },
+            {
+              "kind": "event",
+              "eventId": "e-consulta",
+              "occurrenceDate": null,
+              "occurrenceKey": null,
+              "title": "Consulta da Lia",
+              "when": {
+                "allDay": false,
+                "start": "2026-12-08T17:00:00Z",
+                "end": "2026-12-08T18:00:00Z"
+              },
+              "memberIds": [
+                "lia",
+                "marina"
+              ],
+              "location": "Clínica Girassol",
+              "recurring": false,
+              "calendarId": null,
+              "state": null
+            },
+            {
+              "kind": "external",
+              "eventId": "x-ocupado-1",
+              "occurrenceDate": null,
+              "occurrenceKey": null,
+              "title": null,
+              "when": {
+                "allDay": false,
+                "start": "2026-12-08T18:00:00Z",
+                "end": "2026-12-08T19:30:00Z"
+              },
+              "memberIds": [
+                "guilherme"
+              ],
+              "location": null,
+              "recurring": false,
+              "calendarId": "cal-trabalho",
+              "state": null
+            },
+            {
+              "kind": "event",
+              "eventId": "e-natacao",
+              "occurrenceDate": "2026-12-08",
+              "occurrenceKey": null,
+              "title": "Natação",
+              "when": {
+                "allDay": false,
+                "start": "2026-12-08T21:00:00Z",
+                "end": "2026-12-08T22:00:00Z"
+              },
+              "memberIds": [
+                "theo"
+              ],
+              "location": null,
+              "recurring": true,
+              "calendarId": null,
+              "state": null
+            },
+            {
+              "kind": "external",
+              "eventId": "x-uniforme",
+              "occurrenceDate": null,
+              "occurrenceKey": null,
+              "title": "Dia de uniforme livre",
+              "when": {
+                "allDay": true,
+                "startDate": "2026-12-10",
+                "endDate": "2026-12-10"
+              },
+              "memberIds": [
+                "lia"
+              ],
+              "location": null,
+              "recurring": false,
+              "calendarId": "cal-escola",
+              "state": null
+            },
+            {
+              "kind": "event",
+              "eventId": "e-ioga",
+              "occurrenceDate": null,
+              "occurrenceKey": null,
+              "title": "Ioga",
+              "when": {
+                "allDay": false,
+                "start": "2026-12-10T10:00:00Z",
+                "end": "2026-12-10T11:00:00Z"
+              },
+              "memberIds": [
+                "marina"
+              ],
+              "location": null,
+              "recurring": false,
+              "calendarId": null,
+              "state": null
+            },
+            {
+              "kind": "external",
+              "eventId": "x-ocupado-2",
+              "occurrenceDate": null,
+              "occurrenceKey": null,
+              "title": null,
+              "when": {
+                "allDay": false,
+                "start": "2026-12-10T13:00:00Z",
+                "end": "2026-12-10T14:00:00Z"
+              },
+              "memberIds": [
+                "guilherme"
+              ],
+              "location": null,
+              "recurring": false,
+              "calendarId": "cal-trabalho",
+              "state": null
+            },
+            {
+              "kind": "event",
+              "eventId": "e-apresentacao",
+              "occurrenceDate": null,
+              "occurrenceKey": null,
+              "title": "Apresentação de Natal",
+              "when": {
+                "allDay": false,
+                "start": "2026-12-10T22:00:00Z",
+                "end": "2026-12-10T23:30:00Z"
+              },
+              "memberIds": [],
+              "location": "Escola",
+              "recurring": false,
+              "calendarId": null,
+              "state": null
+            },
+            {
+              "kind": "event",
+              "eventId": "e-feira",
+              "occurrenceDate": null,
+              "occurrenceKey": null,
+              "title": "Feira de ciências",
+              "when": {
+                "allDay": false,
+                "start": "2026-12-12T12:00:00Z",
+                "end": "2026-12-12T15:00:00Z"
+              },
+              "memberIds": [
+                "theo",
+                "marina"
+              ],
+              "location": "Escola",
+              "recurring": false,
+              "calendarId": null,
+              "state": null
+            },
+            {
+              "kind": "event",
+              "eventId": "e-natacao",
+              "occurrenceDate": "2026-12-15",
+              "occurrenceKey": null,
+              "title": "Natação",
+              "when": {
+                "allDay": false,
+                "start": "2026-12-15T21:00:00Z",
+                "end": "2026-12-15T22:00:00Z"
+              },
+              "memberIds": [
+                "theo"
+              ],
+              "location": null,
+              "recurring": true,
+              "calendarId": null,
+              "state": null
+            },
+            {
+              "kind": "event",
+              "eventId": "e-viagem",
+              "occurrenceDate": null,
+              "occurrenceKey": null,
+              "title": "Viagem à praia",
+              "when": {
+                "allDay": true,
+                "startDate": "2026-12-18",
+                "endDate": "2026-12-20"
+              },
+              "memberIds": [],
+              "location": null,
+              "recurring": false,
+              "calendarId": null,
+              "state": null
+            },
+            {
+              "kind": "event",
+              "eventId": "e-natacao",
+              "occurrenceDate": "2026-12-22",
+              "occurrenceKey": null,
+              "title": "Natação",
+              "when": {
+                "allDay": false,
+                "start": "2026-12-22T21:00:00Z",
+                "end": "2026-12-22T22:00:00Z"
+              },
+              "memberIds": [
+                "theo"
+              ],
+              "location": null,
+              "recurring": true,
+              "calendarId": null,
+              "state": null
+            },
+            {
+              "kind": "event",
+              "eventId": "e-ceia",
+              "occurrenceDate": null,
+              "occurrenceKey": null,
+              "title": "Ceia de Natal",
+              "when": {
+                "allDay": false,
+                "start": "2026-12-24T23:00:00Z",
+                "end": "2026-12-25T02:00:00Z"
+              },
+              "memberIds": [],
+              "location": "Casa da vovó",
+              "recurring": false,
+              "calendarId": null,
+              "state": null
+            },
+            {
+              "kind": "external",
+              "eventId": "x-natal",
+              "occurrenceDate": null,
+              "occurrenceKey": null,
+              "title": "Natal",
+              "when": {
+                "allDay": true,
+                "startDate": "2026-12-25",
+                "endDate": "2026-12-25"
+              },
+              "memberIds": [],
+              "location": null,
+              "recurring": false,
+              "calendarId": "cal-feriados",
+              "state": null
+            },
+            {
+              "kind": "event",
+              "eventId": "e-natacao",
+              "occurrenceDate": "2026-12-29",
+              "occurrenceKey": null,
+              "title": "Natação",
+              "when": {
+                "allDay": false,
+                "start": "2026-12-29T21:00:00Z",
+                "end": "2026-12-29T22:00:00Z"
+              },
+              "memberIds": [
+                "theo"
+              ],
+              "location": null,
+              "recurring": true,
+              "calendarId": null,
+              "state": null
+            }
+          ],
+          "problems": []
+        }
+      },
+      {
+        "caso": "camadas",
+        "params": {
+          "familyId": "familia-guilherme",
+          "from": "2026-12-01",
+          "to": "2026-12-31",
+          "today": "2026-12-08",
+          "includeChores": true
+        },
+        "result": {
+          "entries": [
+            {
+              "kind": "event",
+              "eventId": "e-natacao",
+              "occurrenceDate": "2026-12-01",
+              "occurrenceKey": null,
+              "title": "Natação",
+              "when": {
+                "allDay": false,
+                "start": "2026-12-01T21:00:00Z",
+                "end": "2026-12-01T22:00:00Z"
+              },
+              "memberIds": [
+                "theo"
+              ],
+              "location": null,
+              "recurring": true,
+              "calendarId": null,
+              "state": null
+            },
+            {
+              "kind": "event",
+              "eventId": "e-reuniao",
+              "occurrenceDate": null,
+              "occurrenceKey": null,
+              "title": "Reunião da escola",
+              "when": {
+                "allDay": false,
+                "start": "2026-12-02T22:00:00Z",
+                "end": "2026-12-02T23:00:00Z"
+              },
+              "memberIds": [
+                "guilherme",
+                "marina"
+              ],
+              "location": "Escola",
+              "recurring": false,
+              "calendarId": null,
+              "state": null
+            },
+            {
+              "kind": "event",
+              "eventId": "e-vovo",
+              "occurrenceDate": null,
+              "occurrenceKey": null,
+              "title": "Aniversário da vovó",
+              "when": {
+                "allDay": true,
+                "startDate": "2026-12-05",
+                "endDate": "2026-12-05"
+              },
+              "memberIds": [],
+              "location": null,
+              "recurring": false,
+              "calendarId": null,
+              "state": null
+            },
+            {
+              "kind": "chore",
+              "eventId": "s-banheiro",
+              "occurrenceDate": "2026-12-08",
+              "occurrenceKey": "s-banheiro:2026-12-08:marina",
+              "title": "Lavar o banheiro",
+              "when": {
+                "allDay": true,
+                "startDate": "2026-12-08",
+                "endDate": "2026-12-08"
+              },
+              "memberIds": [
+                "marina"
+              ],
+              "location": null,
+              "recurring": true,
+              "calendarId": null,
+              "state": "todo"
+            },
+            {
+              "kind": "event",
+              "eventId": "e-dentista",
+              "occurrenceDate": null,
+              "occurrenceKey": null,
+              "title": "Dentista do Theo",
+              "when": {
+                "allDay": false,
+                "start": "2026-12-08T11:00:00Z",
+                "end": "2026-12-08T11:45:00Z"
+              },
+              "memberIds": [
+                "theo",
+                "guilherme"
+              ],
+              "location": "Rua das Flores, 120",
+              "recurring": false,
+              "calendarId": null,
+              "state": null
+            },
+            {
+              "kind": "event",
+              "eventId": "e-consulta",
+              "occurrenceDate": null,
+              "occurrenceKey": null,
+              "title": "Consulta da Lia",
+              "when": {
+                "allDay": false,
+                "start": "2026-12-08T17:00:00Z",
+                "end": "2026-12-08T18:00:00Z"
+              },
+              "memberIds": [
+                "lia",
+                "marina"
+              ],
+              "location": "Clínica Girassol",
+              "recurring": false,
+              "calendarId": null,
+              "state": null
+            },
+            {
+              "kind": "external",
+              "eventId": "x-ocupado-1",
+              "occurrenceDate": null,
+              "occurrenceKey": null,
+              "title": null,
+              "when": {
+                "allDay": false,
+                "start": "2026-12-08T18:00:00Z",
+                "end": "2026-12-08T19:30:00Z"
+              },
+              "memberIds": [
+                "guilherme"
+              ],
+              "location": null,
+              "recurring": false,
+              "calendarId": "cal-trabalho",
+              "state": null
+            },
+            {
+              "kind": "event",
+              "eventId": "e-natacao",
+              "occurrenceDate": "2026-12-08",
+              "occurrenceKey": null,
+              "title": "Natação",
+              "when": {
+                "allDay": false,
+                "start": "2026-12-08T21:00:00Z",
+                "end": "2026-12-08T22:00:00Z"
+              },
+              "memberIds": [
+                "theo"
+              ],
+              "location": null,
+              "recurring": true,
+              "calendarId": null,
+              "state": null
+            },
+            {
+              "kind": "chore",
+              "eventId": "s-lixo",
+              "occurrenceDate": "2026-12-08",
+              "occurrenceKey": "s-lixo:2026-12-08:guilherme",
+              "title": "Levar o lixo",
+              "when": {
+                "allDay": false,
+                "start": "2026-12-08T21:30:00Z",
+                "end": null
+              },
+              "memberIds": [
+                "guilherme"
+              ],
+              "location": null,
+              "recurring": true,
+              "calendarId": null,
+              "state": "todo"
+            },
+            {
+              "kind": "external",
+              "eventId": "x-uniforme",
+              "occurrenceDate": null,
+              "occurrenceKey": null,
+              "title": "Dia de uniforme livre",
+              "when": {
+                "allDay": true,
+                "startDate": "2026-12-10",
+                "endDate": "2026-12-10"
+              },
+              "memberIds": [
+                "lia"
+              ],
+              "location": null,
+              "recurring": false,
+              "calendarId": "cal-escola",
+              "state": null
+            },
+            {
+              "kind": "event",
+              "eventId": "e-ioga",
+              "occurrenceDate": null,
+              "occurrenceKey": null,
+              "title": "Ioga",
+              "when": {
+                "allDay": false,
+                "start": "2026-12-10T10:00:00Z",
+                "end": "2026-12-10T11:00:00Z"
+              },
+              "memberIds": [
+                "marina"
+              ],
+              "location": null,
+              "recurring": false,
+              "calendarId": null,
+              "state": null
+            },
+            {
+              "kind": "external",
+              "eventId": "x-ocupado-2",
+              "occurrenceDate": null,
+              "occurrenceKey": null,
+              "title": null,
+              "when": {
+                "allDay": false,
+                "start": "2026-12-10T13:00:00Z",
+                "end": "2026-12-10T14:00:00Z"
+              },
+              "memberIds": [
+                "guilherme"
+              ],
+              "location": null,
+              "recurring": false,
+              "calendarId": "cal-trabalho",
+              "state": null
+            },
+            {
+              "kind": "event",
+              "eventId": "e-apresentacao",
+              "occurrenceDate": null,
+              "occurrenceKey": null,
+              "title": "Apresentação de Natal",
+              "when": {
+                "allDay": false,
+                "start": "2026-12-10T22:00:00Z",
+                "end": "2026-12-10T23:30:00Z"
+              },
+              "memberIds": [],
+              "location": "Escola",
+              "recurring": false,
+              "calendarId": null,
+              "state": null
+            },
+            {
+              "kind": "chore",
+              "eventId": "s-lixo",
+              "occurrenceDate": "2026-12-11",
+              "occurrenceKey": "s-lixo:2026-12-11:guilherme",
+              "title": "Levar o lixo",
+              "when": {
+                "allDay": false,
+                "start": "2026-12-11T21:30:00Z",
+                "end": null
+              },
+              "memberIds": [
+                "guilherme"
+              ],
+              "location": null,
+              "recurring": true,
+              "calendarId": null,
+              "state": "todo"
+            },
+            {
+              "kind": "event",
+              "eventId": "e-feira",
+              "occurrenceDate": null,
+              "occurrenceKey": null,
+              "title": "Feira de ciências",
+              "when": {
+                "allDay": false,
+                "start": "2026-12-12T12:00:00Z",
+                "end": "2026-12-12T15:00:00Z"
+              },
+              "memberIds": [
+                "theo",
+                "marina"
+              ],
+              "location": "Escola",
+              "recurring": false,
+              "calendarId": null,
+              "state": null
+            },
+            {
+              "kind": "event",
+              "eventId": "e-natacao",
+              "occurrenceDate": "2026-12-15",
+              "occurrenceKey": null,
+              "title": "Natação",
+              "when": {
+                "allDay": false,
+                "start": "2026-12-15T21:00:00Z",
+                "end": "2026-12-15T22:00:00Z"
+              },
+              "memberIds": [
+                "theo"
+              ],
+              "location": null,
+              "recurring": true,
+              "calendarId": null,
+              "state": null
+            },
+            {
+              "kind": "event",
+              "eventId": "e-viagem",
+              "occurrenceDate": null,
+              "occurrenceKey": null,
+              "title": "Viagem à praia",
+              "when": {
+                "allDay": true,
+                "startDate": "2026-12-18",
+                "endDate": "2026-12-20"
+              },
+              "memberIds": [],
+              "location": null,
+              "recurring": false,
+              "calendarId": null,
+              "state": null
+            },
+            {
+              "kind": "event",
+              "eventId": "e-natacao",
+              "occurrenceDate": "2026-12-22",
+              "occurrenceKey": null,
+              "title": "Natação",
+              "when": {
+                "allDay": false,
+                "start": "2026-12-22T21:00:00Z",
+                "end": "2026-12-22T22:00:00Z"
+              },
+              "memberIds": [
+                "theo"
+              ],
+              "location": null,
+              "recurring": true,
+              "calendarId": null,
+              "state": null
+            },
+            {
+              "kind": "event",
+              "eventId": "e-ceia",
+              "occurrenceDate": null,
+              "occurrenceKey": null,
+              "title": "Ceia de Natal",
+              "when": {
+                "allDay": false,
+                "start": "2026-12-24T23:00:00Z",
+                "end": "2026-12-25T02:00:00Z"
+              },
+              "memberIds": [],
+              "location": "Casa da vovó",
+              "recurring": false,
+              "calendarId": null,
+              "state": null
+            },
+            {
+              "kind": "external",
+              "eventId": "x-natal",
+              "occurrenceDate": null,
+              "occurrenceKey": null,
+              "title": "Natal",
+              "when": {
+                "allDay": true,
+                "startDate": "2026-12-25",
+                "endDate": "2026-12-25"
+              },
+              "memberIds": [],
+              "location": null,
+              "recurring": false,
+              "calendarId": "cal-feriados",
+              "state": null
+            },
+            {
+              "kind": "event",
+              "eventId": "e-natacao",
+              "occurrenceDate": "2026-12-29",
+              "occurrenceKey": null,
+              "title": "Natação",
+              "when": {
+                "allDay": false,
+                "start": "2026-12-29T21:00:00Z",
+                "end": "2026-12-29T22:00:00Z"
+              },
+              "memberIds": [
+                "theo"
+              ],
+              "location": null,
+              "recurring": true,
+              "calendarId": null,
+              "state": null
+            }
+          ],
+          "problems": []
+        }
+      },
+      {
+        "caso": "vazio",
+        "params": {
+          "familyId": "familia-guilherme",
+          "from": "2026-12-01",
+          "to": "2026-12-31",
+          "today": "2026-12-08"
+        },
+        "result": {
+          "entries": [],
+          "problems": []
+        }
+      },
+      {
+        "caso": "conexaoComProblema",
+        "params": {
+          "familyId": "familia-guilherme",
+          "from": "2026-12-01",
+          "to": "2026-12-31",
+          "today": "2026-12-08"
+        },
+        "result": {
+          "entries": [
+            {
+              "kind": "event",
+              "eventId": "e-natacao",
+              "occurrenceDate": "2026-12-01",
+              "occurrenceKey": null,
+              "title": "Natação",
+              "when": {
+                "allDay": false,
+                "start": "2026-12-01T21:00:00Z",
+                "end": "2026-12-01T22:00:00Z"
+              },
+              "memberIds": [
+                "theo"
+              ],
+              "location": null,
+              "recurring": true,
+              "calendarId": null,
+              "state": null
+            },
+            {
+              "kind": "event",
+              "eventId": "e-reuniao",
+              "occurrenceDate": null,
+              "occurrenceKey": null,
+              "title": "Reunião da escola",
+              "when": {
+                "allDay": false,
+                "start": "2026-12-02T22:00:00Z",
+                "end": "2026-12-02T23:00:00Z"
+              },
+              "memberIds": [
+                "guilherme",
+                "marina"
+              ],
+              "location": "Escola",
+              "recurring": false,
+              "calendarId": null,
+              "state": null
+            },
+            {
+              "kind": "event",
+              "eventId": "e-vovo",
+              "occurrenceDate": null,
+              "occurrenceKey": null,
+              "title": "Aniversário da vovó",
+              "when": {
+                "allDay": true,
+                "startDate": "2026-12-05",
+                "endDate": "2026-12-05"
+              },
+              "memberIds": [],
+              "location": null,
+              "recurring": false,
+              "calendarId": null,
+              "state": null
+            },
+            {
+              "kind": "event",
+              "eventId": "e-dentista",
+              "occurrenceDate": null,
+              "occurrenceKey": null,
+              "title": "Dentista do Theo",
+              "when": {
+                "allDay": false,
+                "start": "2026-12-08T11:00:00Z",
+                "end": "2026-12-08T11:45:00Z"
+              },
+              "memberIds": [
+                "theo",
+                "guilherme"
+              ],
+              "location": "Rua das Flores, 120",
+              "recurring": false,
+              "calendarId": null,
+              "state": null
+            },
+            {
+              "kind": "event",
+              "eventId": "e-consulta",
+              "occurrenceDate": null,
+              "occurrenceKey": null,
+              "title": "Consulta da Lia",
+              "when": {
+                "allDay": false,
+                "start": "2026-12-08T17:00:00Z",
+                "end": "2026-12-08T18:00:00Z"
+              },
+              "memberIds": [
+                "lia",
+                "marina"
+              ],
+              "location": "Clínica Girassol",
+              "recurring": false,
+              "calendarId": null,
+              "state": null
+            },
+            {
+              "kind": "external",
+              "eventId": "x-ocupado-1",
+              "occurrenceDate": null,
+              "occurrenceKey": null,
+              "title": null,
+              "when": {
+                "allDay": false,
+                "start": "2026-12-08T18:00:00Z",
+                "end": "2026-12-08T19:30:00Z"
+              },
+              "memberIds": [
+                "guilherme"
+              ],
+              "location": null,
+              "recurring": false,
+              "calendarId": "cal-trabalho",
+              "state": null
+            },
+            {
+              "kind": "event",
+              "eventId": "e-natacao",
+              "occurrenceDate": "2026-12-08",
+              "occurrenceKey": null,
+              "title": "Natação",
+              "when": {
+                "allDay": false,
+                "start": "2026-12-08T21:00:00Z",
+                "end": "2026-12-08T22:00:00Z"
+              },
+              "memberIds": [
+                "theo"
+              ],
+              "location": null,
+              "recurring": true,
+              "calendarId": null,
+              "state": null
+            },
+            {
+              "kind": "external",
+              "eventId": "x-uniforme",
+              "occurrenceDate": null,
+              "occurrenceKey": null,
+              "title": "Dia de uniforme livre",
+              "when": {
+                "allDay": true,
+                "startDate": "2026-12-10",
+                "endDate": "2026-12-10"
+              },
+              "memberIds": [
+                "lia"
+              ],
+              "location": null,
+              "recurring": false,
+              "calendarId": "cal-escola",
+              "state": null
+            },
+            {
+              "kind": "event",
+              "eventId": "e-ioga",
+              "occurrenceDate": null,
+              "occurrenceKey": null,
+              "title": "Ioga",
+              "when": {
+                "allDay": false,
+                "start": "2026-12-10T10:00:00Z",
+                "end": "2026-12-10T11:00:00Z"
+              },
+              "memberIds": [
+                "marina"
+              ],
+              "location": null,
+              "recurring": false,
+              "calendarId": null,
+              "state": null
+            },
+            {
+              "kind": "external",
+              "eventId": "x-ocupado-2",
+              "occurrenceDate": null,
+              "occurrenceKey": null,
+              "title": null,
+              "when": {
+                "allDay": false,
+                "start": "2026-12-10T13:00:00Z",
+                "end": "2026-12-10T14:00:00Z"
+              },
+              "memberIds": [
+                "guilherme"
+              ],
+              "location": null,
+              "recurring": false,
+              "calendarId": "cal-trabalho",
+              "state": null
+            },
+            {
+              "kind": "event",
+              "eventId": "e-apresentacao",
+              "occurrenceDate": null,
+              "occurrenceKey": null,
+              "title": "Apresentação de Natal",
+              "when": {
+                "allDay": false,
+                "start": "2026-12-10T22:00:00Z",
+                "end": "2026-12-10T23:30:00Z"
+              },
+              "memberIds": [],
+              "location": "Escola",
+              "recurring": false,
+              "calendarId": null,
+              "state": null
+            },
+            {
+              "kind": "event",
+              "eventId": "e-feira",
+              "occurrenceDate": null,
+              "occurrenceKey": null,
+              "title": "Feira de ciências",
+              "when": {
+                "allDay": false,
+                "start": "2026-12-12T12:00:00Z",
+                "end": "2026-12-12T15:00:00Z"
+              },
+              "memberIds": [
+                "theo",
+                "marina"
+              ],
+              "location": "Escola",
+              "recurring": false,
+              "calendarId": null,
+              "state": null
+            },
+            {
+              "kind": "event",
+              "eventId": "e-natacao",
+              "occurrenceDate": "2026-12-15",
+              "occurrenceKey": null,
+              "title": "Natação",
+              "when": {
+                "allDay": false,
+                "start": "2026-12-15T21:00:00Z",
+                "end": "2026-12-15T22:00:00Z"
+              },
+              "memberIds": [
+                "theo"
+              ],
+              "location": null,
+              "recurring": true,
+              "calendarId": null,
+              "state": null
+            },
+            {
+              "kind": "event",
+              "eventId": "e-viagem",
+              "occurrenceDate": null,
+              "occurrenceKey": null,
+              "title": "Viagem à praia",
+              "when": {
+                "allDay": true,
+                "startDate": "2026-12-18",
+                "endDate": "2026-12-20"
+              },
+              "memberIds": [],
+              "location": null,
+              "recurring": false,
+              "calendarId": null,
+              "state": null
+            },
+            {
+              "kind": "event",
+              "eventId": "e-natacao",
+              "occurrenceDate": "2026-12-22",
+              "occurrenceKey": null,
+              "title": "Natação",
+              "when": {
+                "allDay": false,
+                "start": "2026-12-22T21:00:00Z",
+                "end": "2026-12-22T22:00:00Z"
+              },
+              "memberIds": [
+                "theo"
+              ],
+              "location": null,
+              "recurring": true,
+              "calendarId": null,
+              "state": null
+            },
+            {
+              "kind": "event",
+              "eventId": "e-ceia",
+              "occurrenceDate": null,
+              "occurrenceKey": null,
+              "title": "Ceia de Natal",
+              "when": {
+                "allDay": false,
+                "start": "2026-12-24T23:00:00Z",
+                "end": "2026-12-25T02:00:00Z"
+              },
+              "memberIds": [],
+              "location": "Casa da vovó",
+              "recurring": false,
+              "calendarId": null,
+              "state": null
+            },
+            {
+              "kind": "external",
+              "eventId": "x-natal",
+              "occurrenceDate": null,
+              "occurrenceKey": null,
+              "title": "Natal",
+              "when": {
+                "allDay": true,
+                "startDate": "2026-12-25",
+                "endDate": "2026-12-25"
+              },
+              "memberIds": [],
+              "location": null,
+              "recurring": false,
+              "calendarId": "cal-feriados",
+              "state": null
+            },
+            {
+              "kind": "event",
+              "eventId": "e-natacao",
+              "occurrenceDate": "2026-12-29",
+              "occurrenceKey": null,
+              "title": "Natação",
+              "when": {
+                "allDay": false,
+                "start": "2026-12-29T21:00:00Z",
+                "end": "2026-12-29T22:00:00Z"
+              },
+              "memberIds": [
+                "theo"
+              ],
+              "location": null,
+              "recurring": true,
+              "calendarId": null,
+              "state": null
+            }
+          ],
+          "problems": [
+            {
+              "connectionId": "con-google",
+              "calendarId": "cal-trabalho",
+              "problem": "reauthRequired"
+            }
+          ]
+        }
+      }
+    ],
+    "GetEvent": [
+      {
+        "caso": "detalhe",
+        "params": {
+          "familyId": "familia-guilherme",
+          "eventId": "e-consulta"
+        },
+        "result": {
+          "kind": "event",
+          "eventId": "e-consulta",
+          "occurrenceDate": null,
+          "title": "Consulta da Lia",
+          "when": {
+            "allDay": false,
+            "start": "2026-12-08T17:00:00Z",
+            "end": "2026-12-08T18:00:00Z"
+          },
+          "memberIds": [
+            "lia",
+            "marina"
+          ],
+          "location": "Clínica Girassol",
+          "notes": "Levar a carteira de vacinação.",
+          "recurrence": null,
+          "reminders": [
+            "1hour"
+          ],
+          "timeZone": "America/Sao_Paulo",
+          "calendar": null,
+          "createdBy": "marina",
+          "canEdit": true,
+          "version": 1
+        }
+      },
+      {
+        "caso": "detalheRepete",
+        "params": {
+          "familyId": "familia-guilherme",
+          "eventId": "e-natacao",
+          "occurrenceDate": "2026-12-08"
+        },
+        "result": {
+          "kind": "event",
+          "eventId": "e-natacao",
+          "occurrenceDate": "2026-12-08",
+          "title": "Natação",
+          "when": {
+            "allDay": false,
+            "start": "2026-12-08T21:00:00Z",
+            "end": "2026-12-08T22:00:00Z"
+          },
+          "memberIds": [
+            "theo"
+          ],
+          "location": null,
+          "notes": null,
+          "recurrence": {
+            "mode": "scheduled",
+            "frequency": "weekly",
+            "interval": 1,
+            "weekdays": [
+              "TU"
+            ],
+            "until": "2027-06-29",
+            "timeZone": "America/Sao_Paulo"
+          },
+          "reminders": [
+            "30min"
+          ],
+          "timeZone": "America/Sao_Paulo",
+          "calendar": null,
+          "createdBy": "guilherme",
+          "canEdit": true,
+          "version": 1
+        }
+      },
+      {
+        "caso": "detalheConectada",
+        "params": {
+          "familyId": "familia-guilherme",
+          "eventId": "x-uniforme"
+        },
+        "result": {
+          "kind": "external",
+          "eventId": "x-uniforme",
+          "occurrenceDate": null,
+          "title": "Dia de uniforme livre",
+          "when": {
+            "allDay": true,
+            "startDate": "2026-12-10",
+            "endDate": "2026-12-10"
+          },
+          "memberIds": [
+            "lia"
+          ],
+          "location": null,
+          "notes": null,
+          "recurrence": null,
+          "reminders": [],
+          "timeZone": null,
+          "calendar": {
+            "calendarId": "cal-escola",
+            "name": "Escola da Lia"
+          },
+          "createdBy": null,
+          "canEdit": false,
+          "version": null
+        }
+      },
+      {
+        "caso": "ocupado",
+        "params": {
+          "familyId": "familia-guilherme",
+          "eventId": "x-ocupado-1"
+        },
+        "result": {
+          "kind": "external",
+          "eventId": "x-ocupado-1",
+          "occurrenceDate": null,
+          "title": null,
+          "when": {
+            "allDay": false,
+            "start": "2026-12-08T18:00:00Z",
+            "end": "2026-12-08T19:30:00Z"
+          },
+          "memberIds": [
+            "guilherme"
+          ],
+          "location": null,
+          "notes": null,
+          "recurrence": null,
+          "reminders": [],
+          "timeZone": null,
+          "calendar": {
+            "calendarId": "cal-trabalho",
+            "name": "Trabalho"
+          },
+          "createdBy": null,
+          "canEdit": false,
+          "version": null
+        }
+      }
+    ],
+    "SearchCalendar": [
+      {
+        "caso": "consulta",
+        "params": {
+          "familyId": "familia-guilherme",
+          "text": "consulta",
+          "today": "2026-12-08"
+        },
+        "result": {
+          "entries": [
+            {
+              "kind": "event",
+              "eventId": "e-consulta",
+              "occurrenceDate": null,
+              "occurrenceKey": null,
+              "title": "Consulta da Lia",
+              "when": {
+                "allDay": false,
+                "start": "2026-12-08T17:00:00Z",
+                "end": "2026-12-08T18:00:00Z"
+              },
+              "memberIds": [
+                "lia",
+                "marina"
+              ],
+              "location": "Clínica Girassol",
+              "recurring": false,
+              "calendarId": null,
+              "state": null
+            },
+            {
+              "kind": "event",
+              "eventId": "e-consulta-marina",
+              "occurrenceDate": null,
+              "occurrenceKey": null,
+              "title": "Consulta da Marina",
+              "when": {
+                "allDay": false,
+                "start": "2027-01-12T13:00:00Z",
+                "end": "2027-01-12T14:00:00Z"
+              },
+              "memberIds": [
+                "marina"
+              ],
+              "location": "Clínica Girassol",
+              "recurring": false,
+              "calendarId": null,
+              "state": null
+            },
+            {
+              "kind": "event",
+              "eventId": "e-consulta-theo",
+              "occurrenceDate": null,
+              "occurrenceKey": null,
+              "title": "Consulta do Theo",
+              "when": {
+                "allDay": false,
+                "start": "2026-11-13T19:00:00Z",
+                "end": "2026-11-13T20:00:00Z"
+              },
+              "memberIds": [
+                "theo"
+              ],
+              "location": "Clínica Girassol",
+              "recurring": false,
+              "calendarId": null,
+              "state": null
+            }
+          ],
+          "nextToken": null
+        }
+      },
+      {
+        "caso": "vazia",
+        "params": {
+          "familyId": "familia-guilherme",
+          "text": "pescaria",
+          "today": "2026-12-08"
+        },
+        "result": {
+          "entries": [],
+          "nextToken": null
+        }
+      }
+    ],
+    "ListCalendarConnections": [
+      {
+        "caso": "lista",
+        "params": {
+          "familyId": "familia-guilherme"
+        },
+        "result": {
+          "accounts": [
+            {
+              "connectionId": "con-google",
+              "provider": "google",
+              "connectedBy": "guilherme",
+              "accountLabel": "guilherme@exemplo.com",
+              "canChange": true,
+              "problem": null,
+              "lastSyncedAt": "2026-12-08T13:48:00Z",
+              "calendars": [
+                {
+                  "calendarId": "cal-trabalho",
+                  "name": "Trabalho",
+                  "enabled": true,
+                  "detail": "busyOnly",
+                  "ownerMemberId": "guilherme",
+                  "lastSyncedAt": "2026-12-08T13:48:00Z",
+                  "problem": null
+                },
+                {
+                  "calendarId": "cal-feriados",
+                  "name": "Feriados",
+                  "enabled": true,
+                  "detail": "full",
+                  "ownerMemberId": null,
+                  "lastSyncedAt": "2026-12-08T13:48:00Z",
+                  "problem": null
+                },
+                {
+                  "calendarId": "cal-pessoal",
+                  "name": "Pessoal",
+                  "enabled": false,
+                  "detail": "busyOnly",
+                  "ownerMemberId": "guilherme",
+                  "lastSyncedAt": null,
+                  "problem": null
+                }
+              ]
+            }
+          ],
+          "links": [
+            {
+              "calendarId": "cal-escola",
+              "name": "Escola da Lia",
+              "enabled": true,
+              "detail": "full",
+              "ownerMemberId": "lia",
+              "lastSyncedAt": "2026-12-08T13:30:00Z",
+              "problem": null,
+              "connectedBy": "guilherme",
+              "canChange": true
+            }
+          ],
+          "enabledCount": 3,
+          "enabledLimit": 20
+        }
+      },
+      {
+        "caso": "vazia",
+        "params": {
+          "familyId": "familia-guilherme"
+        },
+        "result": {
+          "accounts": [],
+          "links": [],
+          "enabledCount": 0,
+          "enabledLimit": 20
+        }
+      },
+      {
+        "caso": "problema",
+        "params": {
+          "familyId": "familia-guilherme"
+        },
+        "result": {
+          "accounts": [
+            {
+              "connectionId": "con-google",
+              "provider": "google",
+              "connectedBy": "guilherme",
+              "accountLabel": "guilherme@exemplo.com",
+              "canChange": true,
+              "problem": "reauthRequired",
+              "lastSyncedAt": "2026-12-07T17:10:00Z",
+              "calendars": [
+                {
+                  "calendarId": "cal-trabalho",
+                  "name": "Trabalho",
+                  "enabled": true,
+                  "detail": "busyOnly",
+                  "ownerMemberId": "guilherme",
+                  "lastSyncedAt": "2026-12-08T13:48:00Z",
+                  "problem": null
+                },
+                {
+                  "calendarId": "cal-feriados",
+                  "name": "Feriados",
+                  "enabled": true,
+                  "detail": "full",
+                  "ownerMemberId": null,
+                  "lastSyncedAt": "2026-12-08T13:48:00Z",
+                  "problem": null
+                },
+                {
+                  "calendarId": "cal-pessoal",
+                  "name": "Pessoal",
+                  "enabled": false,
+                  "detail": "busyOnly",
+                  "ownerMemberId": "guilherme",
+                  "lastSyncedAt": null,
+                  "problem": null
+                }
+              ]
+            }
+          ],
+          "links": [
+            {
+              "calendarId": "cal-escola",
+              "name": "Escola da Lia",
+              "enabled": true,
+              "detail": "full",
+              "ownerMemberId": "lia",
+              "lastSyncedAt": "2026-12-08T13:30:00Z",
+              "problem": null,
+              "connectedBy": "guilherme",
+              "canChange": true
+            }
+          ],
+          "enabledCount": 3,
+          "enabledLimit": 20
+        }
+      },
+      {
+        "caso": "linkParado",
+        "params": {
+          "familyId": "familia-guilherme"
+        },
+        "result": {
+          "accounts": [
+            {
+              "connectionId": "con-google",
+              "provider": "google",
+              "connectedBy": "guilherme",
+              "accountLabel": "guilherme@exemplo.com",
+              "canChange": true,
+              "problem": null,
+              "lastSyncedAt": "2026-12-08T13:48:00Z",
+              "calendars": [
+                {
+                  "calendarId": "cal-trabalho",
+                  "name": "Trabalho",
+                  "enabled": true,
+                  "detail": "busyOnly",
+                  "ownerMemberId": "guilherme",
+                  "lastSyncedAt": "2026-12-08T13:48:00Z",
+                  "problem": null
+                },
+                {
+                  "calendarId": "cal-feriados",
+                  "name": "Feriados",
+                  "enabled": true,
+                  "detail": "full",
+                  "ownerMemberId": null,
+                  "lastSyncedAt": "2026-12-08T13:48:00Z",
+                  "problem": null
+                },
+                {
+                  "calendarId": "cal-pessoal",
+                  "name": "Pessoal",
+                  "enabled": false,
+                  "detail": "busyOnly",
+                  "ownerMemberId": "guilherme",
+                  "lastSyncedAt": null,
+                  "problem": null
+                }
+              ]
+            }
+          ],
+          "links": [
+            {
+              "calendarId": "cal-escola",
+              "name": "Escola da Lia",
+              "enabled": true,
+              "detail": "full",
+              "ownerMemberId": "lia",
+              "lastSyncedAt": "2026-12-06T13:30:00Z",
+              "problem": "notUpdating",
+              "connectedBy": "guilherme",
+              "canChange": true
+            }
+          ],
+          "enabledCount": 3,
+          "enabledLimit": 20
+        }
+      },
+      {
+        "caso": "outroAdulto",
+        "params": {
+          "familyId": "familia-guilherme"
+        },
+        "result": {
+          "accounts": [
+            {
+              "connectionId": "con-google",
+              "provider": "google",
+              "connectedBy": "guilherme",
+              "accountLabel": null,
+              "canChange": false,
+              "problem": null,
+              "lastSyncedAt": "2026-12-08T13:48:00Z",
+              "calendars": [
+                {
+                  "calendarId": "cal-trabalho",
+                  "name": "Trabalho",
+                  "enabled": true,
+                  "detail": "busyOnly",
+                  "ownerMemberId": "guilherme",
+                  "lastSyncedAt": "2026-12-08T13:48:00Z",
+                  "problem": null
+                },
+                {
+                  "calendarId": "cal-feriados",
+                  "name": "Feriados",
+                  "enabled": true,
+                  "detail": "full",
+                  "ownerMemberId": null,
+                  "lastSyncedAt": "2026-12-08T13:48:00Z",
+                  "problem": null
+                }
+              ]
+            }
+          ],
+          "links": [
+            {
+              "calendarId": "cal-escola",
+              "name": "Escola da Lia",
+              "enabled": true,
+              "detail": "full",
+              "ownerMemberId": "lia",
+              "lastSyncedAt": "2026-12-08T13:30:00Z",
+              "problem": null,
+              "connectedBy": "guilherme",
+              "canChange": false
+            }
+          ],
+          "enabledCount": 3,
+          "enabledLimit": 20
+        }
+      },
+      {
+        "caso": "limite",
+        "params": {
+          "familyId": "familia-guilherme"
+        },
+        "result": {
+          "accounts": [
+            {
+              "connectionId": "con-google",
+              "provider": "google",
+              "connectedBy": "guilherme",
+              "accountLabel": "guilherme@exemplo.com",
+              "canChange": true,
+              "problem": null,
+              "lastSyncedAt": "2026-12-08T13:48:00Z",
+              "calendars": [
+                {
+                  "calendarId": "cal-trabalho",
+                  "name": "Trabalho",
+                  "enabled": true,
+                  "detail": "busyOnly",
+                  "ownerMemberId": "guilherme",
+                  "lastSyncedAt": "2026-12-08T13:48:00Z",
+                  "problem": null
+                },
+                {
+                  "calendarId": "cal-feriados",
+                  "name": "Feriados",
+                  "enabled": true,
+                  "detail": "full",
+                  "ownerMemberId": null,
+                  "lastSyncedAt": "2026-12-08T13:48:00Z",
+                  "problem": null
+                },
+                {
+                  "calendarId": "cal-pessoal",
+                  "name": "Pessoal",
+                  "enabled": false,
+                  "detail": "busyOnly",
+                  "ownerMemberId": "guilherme",
+                  "lastSyncedAt": null,
+                  "problem": null
+                },
+                {
+                  "calendarId": "cal-aniversarios",
+                  "name": "Aniversários",
+                  "enabled": false,
+                  "detail": "busyOnly",
+                  "ownerMemberId": "guilherme",
+                  "lastSyncedAt": null,
+                  "problem": null
+                }
+              ]
+            }
+          ],
+          "links": [
+            {
+              "calendarId": "cal-escola",
+              "name": "Escola da Lia",
+              "enabled": true,
+              "detail": "full",
+              "ownerMemberId": "lia",
+              "lastSyncedAt": "2026-12-08T13:30:00Z",
+              "problem": null,
+              "connectedBy": "guilherme",
+              "canChange": true
+            }
+          ],
+          "enabledCount": 20,
+          "enabledLimit": 20
+        }
+      }
+    ],
+    "GetHabitProgress": [
+      {
+        "caso": "mes",
+        "params": {
+          "familyId": "familia-guilherme",
+          "seriesId": "s-devocional",
+          "memberId": "marina",
+          "month": "2026-12",
+          "today": "2026-12-08"
+        },
+        "result": {
+          "title": "Devocional",
+          "icon": "book",
+          "days": [
+            {
+              "date": "2026-12-01",
+              "state": "blank"
+            },
+            {
+              "date": "2026-12-02",
+              "state": "done"
+            },
+            {
+              "date": "2026-12-03",
+              "state": "done"
+            },
+            {
+              "date": "2026-12-04",
+              "state": "done"
+            },
+            {
+              "date": "2026-12-05",
+              "state": "done"
+            },
+            {
+              "date": "2026-12-06",
+              "state": "done"
+            },
+            {
+              "date": "2026-12-07",
+              "state": "done"
+            },
+            {
+              "date": "2026-12-08",
+              "state": "done"
+            },
+            {
+              "date": "2026-12-09",
+              "state": "planned"
+            },
+            {
+              "date": "2026-12-10",
+              "state": "planned"
+            },
+            {
+              "date": "2026-12-11",
+              "state": "planned"
+            },
+            {
+              "date": "2026-12-12",
+              "state": "planned"
+            },
+            {
+              "date": "2026-12-13",
+              "state": "planned"
+            },
+            {
+              "date": "2026-12-14",
+              "state": "planned"
+            },
+            {
+              "date": "2026-12-15",
+              "state": "planned"
+            },
+            {
+              "date": "2026-12-16",
+              "state": "planned"
+            },
+            {
+              "date": "2026-12-17",
+              "state": "planned"
+            },
+            {
+              "date": "2026-12-18",
+              "state": "planned"
+            },
+            {
+              "date": "2026-12-19",
+              "state": "planned"
+            },
+            {
+              "date": "2026-12-20",
+              "state": "planned"
+            },
+            {
+              "date": "2026-12-21",
+              "state": "planned"
+            },
+            {
+              "date": "2026-12-22",
+              "state": "planned"
+            },
+            {
+              "date": "2026-12-23",
+              "state": "planned"
+            },
+            {
+              "date": "2026-12-24",
+              "state": "planned"
+            },
+            {
+              "date": "2026-12-25",
+              "state": "planned"
+            },
+            {
+              "date": "2026-12-26",
+              "state": "planned"
+            },
+            {
+              "date": "2026-12-27",
+              "state": "planned"
+            },
+            {
+              "date": "2026-12-28",
+              "state": "planned"
+            },
+            {
+              "date": "2026-12-29",
+              "state": "planned"
+            },
+            {
+              "date": "2026-12-30",
+              "state": "planned"
+            },
+            {
+              "date": "2026-12-31",
+              "state": "planned"
+            }
+          ],
+          "doneDays": 7,
+          "streak": 7,
+          "record": 21
+        }
+      },
+      {
+        "caso": "hojePorFazer",
+        "params": {
+          "familyId": "familia-guilherme",
+          "seriesId": "s-treinar",
+          "memberId": "guilherme",
+          "month": "2026-12",
+          "today": "2026-12-08"
+        },
+        "result": {
+          "title": "Treinar",
+          "icon": "gym",
+          "days": [
+            {
+              "date": "2026-12-01",
+              "state": "done"
+            },
+            {
+              "date": "2026-12-02",
+              "state": "blank"
+            },
+            {
+              "date": "2026-12-03",
+              "state": "done"
+            },
+            {
+              "date": "2026-12-04",
+              "state": "done"
+            },
+            {
+              "date": "2026-12-05",
+              "state": "done"
+            },
+            {
+              "date": "2026-12-06",
+              "state": "done"
+            },
+            {
+              "date": "2026-12-07",
+              "state": "done"
+            },
+            {
+              "date": "2026-12-08",
+              "state": "planned"
+            },
+            {
+              "date": "2026-12-09",
+              "state": "planned"
+            },
+            {
+              "date": "2026-12-10",
+              "state": "planned"
+            },
+            {
+              "date": "2026-12-11",
+              "state": "planned"
+            },
+            {
+              "date": "2026-12-12",
+              "state": "planned"
+            },
+            {
+              "date": "2026-12-13",
+              "state": "planned"
+            },
+            {
+              "date": "2026-12-14",
+              "state": "planned"
+            },
+            {
+              "date": "2026-12-15",
+              "state": "planned"
+            },
+            {
+              "date": "2026-12-16",
+              "state": "planned"
+            },
+            {
+              "date": "2026-12-17",
+              "state": "planned"
+            },
+            {
+              "date": "2026-12-18",
+              "state": "planned"
+            },
+            {
+              "date": "2026-12-19",
+              "state": "planned"
+            },
+            {
+              "date": "2026-12-20",
+              "state": "planned"
+            },
+            {
+              "date": "2026-12-21",
+              "state": "planned"
+            },
+            {
+              "date": "2026-12-22",
+              "state": "planned"
+            },
+            {
+              "date": "2026-12-23",
+              "state": "planned"
+            },
+            {
+              "date": "2026-12-24",
+              "state": "planned"
+            },
+            {
+              "date": "2026-12-25",
+              "state": "planned"
+            },
+            {
+              "date": "2026-12-26",
+              "state": "planned"
+            },
+            {
+              "date": "2026-12-27",
+              "state": "planned"
+            },
+            {
+              "date": "2026-12-28",
+              "state": "planned"
+            },
+            {
+              "date": "2026-12-29",
+              "state": "planned"
+            },
+            {
+              "date": "2026-12-30",
+              "state": "planned"
+            },
+            {
+              "date": "2026-12-31",
+              "state": "planned"
+            }
+          ],
+          "doneDays": 6,
+          "streak": 5,
+          "record": 12
+        }
+      },
+      {
+        "caso": "naoPrevistos",
+        "params": {
+          "familyId": "familia-guilherme",
+          "seriesId": "s-ingles",
+          "memberId": "marina",
+          "month": "2026-12",
+          "today": "2026-12-08"
+        },
+        "result": {
+          "title": "Estudar inglês",
+          "icon": "speech",
+          "days": [
+            {
+              "date": "2026-12-01",
+              "state": "done"
+            },
+            {
+              "date": "2026-12-03",
+              "state": "done"
+            },
+            {
+              "date": "2026-12-08",
+              "state": "planned"
+            },
+            {
+              "date": "2026-12-10",
+              "state": "planned"
+            },
+            {
+              "date": "2026-12-15",
+              "state": "planned"
+            },
+            {
+              "date": "2026-12-17",
+              "state": "planned"
+            },
+            {
+              "date": "2026-12-22",
+              "state": "planned"
+            },
+            {
+              "date": "2026-12-24",
+              "state": "planned"
+            },
+            {
+              "date": "2026-12-29",
+              "state": "planned"
+            },
+            {
+              "date": "2026-12-31",
+              "state": "planned"
+            }
+          ],
+          "doneDays": 2,
+          "streak": 2,
+          "record": 9
+        }
+      }
+    ],
+    "GetStars": [
+      {
+        "caso": "saldo",
+        "params": {
+          "familyId": "familia-guilherme",
+          "memberId": "lia"
+        },
+        "result": {
+          "members": [
+            {
+              "memberId": "guilherme",
+              "balance": 0,
+              "reserved": 0
+            },
+            {
+              "memberId": "marina",
+              "balance": 4,
+              "reserved": 0
+            },
+            {
+              "memberId": "theo",
+              "balance": 5,
+              "reserved": 10
+            },
+            {
+              "memberId": "lia",
+              "balance": 12,
+              "reserved": 0
+            }
+          ],
+          "history": [
+            {
+              "entryId": "l5",
+              "at": "2026-12-08T10:20:00Z",
+              "kind": "earned",
+              "amount": 2,
+              "label": "Arrumar a cama",
+              "actorMemberId": "marina"
+            },
+            {
+              "entryId": "l4",
+              "at": "2026-12-07T22:05:00Z",
+              "kind": "earned",
+              "amount": 1,
+              "label": "Guardar os brinquedos",
+              "actorMemberId": "marina"
+            },
+            {
+              "entryId": "l3",
+              "at": "2026-12-06T19:00:00Z",
+              "kind": "redeemed",
+              "amount": -10,
+              "label": "Sorvete no parque",
+              "actorMemberId": "marina"
+            },
+            {
+              "entryId": "l2",
+              "at": "2026-12-06T11:00:00Z",
+              "kind": "earned",
+              "amount": 2,
+              "label": "Arrumar a cama",
+              "actorMemberId": "marina"
+            },
+            {
+              "entryId": "l1",
+              "at": "2026-12-05T21:00:00Z",
+              "kind": "adjusted",
+              "amount": -2,
+              "label": "Lançadas por engano",
+              "actorMemberId": "guilherme"
+            }
+          ],
+          "nextToken": null
+        }
+      },
+      {
+        "caso": "reservadas",
+        "params": {
+          "familyId": "familia-guilherme",
+          "memberId": "theo"
+        },
+        "result": {
+          "members": [
+            {
+              "memberId": "guilherme",
+              "balance": 0,
+              "reserved": 0
+            },
+            {
+              "memberId": "marina",
+              "balance": 4,
+              "reserved": 0
+            },
+            {
+              "memberId": "theo",
+              "balance": 5,
+              "reserved": 10
+            },
+            {
+              "memberId": "lia",
+              "balance": 12,
+              "reserved": 0
+            }
+          ],
+          "history": [
+            {
+              "entryId": "t3",
+              "at": "2026-12-07T20:00:00Z",
+              "kind": "earned",
+              "amount": 2,
+              "label": "Lição de casa",
+              "actorMemberId": "theo"
+            },
+            {
+              "entryId": "t2",
+              "at": "2026-12-06T13:00:00Z",
+              "kind": "earned",
+              "amount": 3,
+              "label": "Regar as plantas",
+              "actorMemberId": "theo"
+            },
+            {
+              "entryId": "t1",
+              "at": "2026-12-05T14:00:00Z",
+              "kind": "earned",
+              "amount": 2,
+              "label": "Arrumar o quarto",
+              "actorMemberId": "theo"
+            }
+          ],
+          "nextToken": null
+        }
+      },
+      {
+        "caso": "negativo",
+        "params": {
+          "familyId": "familia-guilherme",
+          "memberId": "marina"
+        },
+        "result": {
+          "members": [
+            {
+              "memberId": "guilherme",
+              "balance": 0,
+              "reserved": 0
+            },
+            {
+              "memberId": "marina",
+              "balance": -2,
+              "reserved": 0
+            },
+            {
+              "memberId": "theo",
+              "balance": 5,
+              "reserved": 10
+            },
+            {
+              "memberId": "lia",
+              "balance": 12,
+              "reserved": 0
+            }
+          ],
+          "history": [
+            {
+              "entryId": "m3",
+              "at": "2026-12-08T12:00:00Z",
+              "kind": "reversed",
+              "amount": -3,
+              "label": "Lavar o banheiro",
+              "actorMemberId": "marina"
+            },
+            {
+              "entryId": "m2",
+              "at": "2026-12-07T18:00:00Z",
+              "kind": "redeemed",
+              "amount": -15,
+              "label": "Tarde livre",
+              "actorMemberId": "marina"
+            },
+            {
+              "entryId": "m1",
+              "at": "2026-12-07T13:00:00Z",
+              "kind": "earned",
+              "amount": 3,
+              "label": "Lavar o banheiro",
+              "actorMemberId": "marina"
+            }
+          ],
+          "nextToken": null
+        }
+      },
+      {
+        "caso": "dependente",
+        "params": {
+          "familyId": "familia-guilherme"
+        },
+        "result": {
+          "members": [
+            {
+              "memberId": "theo",
+              "balance": 5,
+              "reserved": 10
+            }
+          ],
+          "history": [
+            {
+              "entryId": "t3",
+              "at": "2026-12-07T20:00:00Z",
+              "kind": "earned",
+              "amount": 2,
+              "label": "Lição de casa",
+              "actorMemberId": "theo"
+            },
+            {
+              "entryId": "t2",
+              "at": "2026-12-06T13:00:00Z",
+              "kind": "earned",
+              "amount": 3,
+              "label": "Regar as plantas",
+              "actorMemberId": "theo"
+            },
+            {
+              "entryId": "t1",
+              "at": "2026-12-05T14:00:00Z",
+              "kind": "earned",
+              "amount": 2,
+              "label": "Arrumar o quarto",
+              "actorMemberId": "theo"
+            }
+          ],
+          "nextToken": null
+        }
+      }
+    ],
+    "ListRewards": [
+      {
+        "caso": "lista",
+        "params": {
+          "familyId": "familia-guilherme"
+        },
+        "result": {
+          "rewards": [
+            {
+              "rewardId": "r-sorvete",
+              "title": "Sorvete no parque",
+              "icon": "cone",
+              "description": null,
+              "cost": 10,
+              "memberIds": [
+                "theo",
+                "lia"
+              ],
+              "version": 1
+            },
+            {
+              "rewardId": "r-filme",
+              "title": "Escolher o filme de sexta",
+              "icon": "film",
+              "description": null,
+              "cost": 10,
+              "memberIds": [
+                "theo",
+                "lia"
+              ],
+              "version": 1
+            },
+            {
+              "rewardId": "r-dormir",
+              "title": "Dormir meia hora mais tarde",
+              "icon": "moon",
+              "description": null,
+              "cost": 15,
+              "memberIds": [
+                "theo",
+                "lia"
+              ],
+              "version": 1
+            },
+            {
+              "rewardId": "r-zoo",
+              "title": "Passeio no zoológico",
+              "icon": "pet",
+              "description": null,
+              "cost": 60,
+              "memberIds": null,
+              "version": 1
+            }
+          ],
+          "requests": [
+            {
+              "requestId": "p-1",
+              "rewardId": "r-filme",
+              "title": "Escolher o filme de sexta",
+              "cost": 10,
+              "memberId": "theo",
+              "requestedAt": "2026-12-08T12:05:00Z",
+              "status": "waiting"
+            }
+          ]
+        }
+      },
+      {
+        "caso": "vazia",
+        "params": {
+          "familyId": "familia-guilherme"
+        },
+        "result": {
+          "rewards": [],
+          "requests": []
+        }
+      },
+      {
+        "caso": "dependente",
+        "params": {
+          "familyId": "familia-guilherme"
+        },
+        "result": {
+          "rewards": [
+            {
+              "rewardId": "r-sorvete",
+              "title": "Sorvete no parque",
+              "icon": "cone",
+              "description": null,
+              "cost": 10,
+              "memberIds": [
+                "theo",
+                "lia"
+              ],
+              "version": 1
+            },
+            {
+              "rewardId": "r-filme",
+              "title": "Escolher o filme de sexta",
+              "icon": "film",
+              "description": null,
+              "cost": 10,
+              "memberIds": [
+                "theo",
+                "lia"
+              ],
+              "version": 1
+            },
+            {
+              "rewardId": "r-dormir",
+              "title": "Dormir meia hora mais tarde",
+              "icon": "moon",
+              "description": null,
+              "cost": 15,
+              "memberIds": [
+                "theo",
+                "lia"
+              ],
+              "version": 1
+            },
+            {
+              "rewardId": "r-zoo",
+              "title": "Passeio no zoológico",
+              "icon": "pet",
+              "description": null,
+              "cost": 60,
+              "memberIds": null,
+              "version": 1
+            }
+          ],
+          "requests": []
+        }
+      },
+      {
+        "caso": "naoAceito",
+        "params": {
+          "familyId": "familia-guilherme"
+        },
+        "result": {
+          "rewards": [
+            {
+              "rewardId": "r-sorvete",
+              "title": "Sorvete no parque",
+              "icon": "cone",
+              "description": null,
+              "cost": 10,
+              "memberIds": [
+                "theo",
+                "lia"
+              ],
+              "version": 1
+            },
+            {
+              "rewardId": "r-filme",
+              "title": "Escolher o filme de sexta",
+              "icon": "film",
+              "description": null,
+              "cost": 10,
+              "memberIds": [
+                "theo",
+                "lia"
+              ],
+              "version": 1
+            },
+            {
+              "rewardId": "r-dormir",
+              "title": "Dormir meia hora mais tarde",
+              "icon": "moon",
+              "description": null,
+              "cost": 15,
+              "memberIds": [
+                "theo",
+                "lia"
+              ],
+              "version": 1
+            },
+            {
+              "rewardId": "r-zoo",
+              "title": "Passeio no zoológico",
+              "icon": "pet",
+              "description": null,
+              "cost": 60,
+              "memberIds": null,
+              "version": 1
+            }
+          ],
+          "requests": [
+            {
+              "requestId": "p-1",
+              "rewardId": "r-filme",
+              "title": "Escolher o filme de sexta",
+              "cost": 10,
+              "memberId": "theo",
+              "requestedAt": "2026-12-08T12:05:00Z",
+              "status": "declined"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "respostas_de_outros_servicos": {
+    "notifications": {
+      "GetReminderPreferences": [
+        {
+          "caso": "preferencias",
+          "params": {
+            "familyId": "familia-guilherme"
+          },
+          "result": {
+            "chores": true,
+            "events": true,
+            "hideDetails": false,
+            "devices": [
+              {
+                "deviceId": "aparelho-guilherme",
+                "platform": "ios"
+              }
+            ]
+          }
+        },
+        {
+          "caso": "semTarefas",
+          "params": {
+            "familyId": "familia-guilherme"
+          },
+          "result": {
+            "chores": false,
+            "events": true,
+            "hideDetails": false,
+            "devices": [
+              {
+                "deviceId": "aparelho-guilherme",
+                "platform": "ios"
+              }
+            ]
+          }
+        },
+        {
+          "caso": "esconder",
+          "params": {
+            "familyId": "familia-guilherme"
+          },
+          "result": {
+            "chores": true,
+            "events": true,
+            "hideDetails": true,
+            "devices": [
+              {
+                "deviceId": "aparelho-guilherme",
+                "platform": "ios"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "nutrition": {
+      "GetWeeklyMenu": [
+        {
+          "caso": "camadas",
+          "params": {
+            "familyId": "familia-guilherme",
+            "weekStart": "2026-12-07"
+          },
+          "result": {
+            "menu": {
+              "menuId": "cardapio-2026-12-07",
+              "weekStart": "2026-12-07",
+              "status": "approved",
+              "meals": [
+                {
+                  "date": "2026-12-08",
+                  "meal": "breakfast",
+                  "recipeId": "receita-iogurte-com-frutas",
+                  "recipeName": "Iogurte com frutas",
+                  "servings": [
+                    {
+                      "memberId": "guilherme",
+                      "servings": 1.5
+                    },
+                    {
+                      "memberId": "marina",
+                      "servings": 1
+                    },
+                    {
+                      "memberId": "lia",
+                      "servings": 1
+                    }
+                  ],
+                  "perServing": {
+                    "kcal": 220,
+                    "proteinG": 9,
+                    "carbsG": 30,
+                    "fatG": 7
+                  }
+                },
+                {
+                  "date": "2026-12-08",
+                  "meal": "lunch",
+                  "recipeId": "receita-frango-ao-curry-com-arroz",
+                  "recipeName": "Frango ao curry com arroz",
+                  "servings": [
+                    {
+                      "memberId": "guilherme",
+                      "servings": 1
+                    },
+                    {
+                      "memberId": "marina",
+                      "servings": 1
+                    },
+                    {
+                      "memberId": "lia",
+                      "servings": 1
+                    }
+                  ],
+                  "perServing": {
+                    "kcal": 620,
+                    "proteinG": 43,
+                    "carbsG": 65,
+                    "fatG": 19
+                  }
+                },
+                {
+                  "date": "2026-12-08",
+                  "meal": "afternoon_snack",
+                  "recipeId": "receita-sanduiche-natural",
+                  "recipeName": "Sanduíche natural",
+                  "servings": [
+                    {
+                      "memberId": "guilherme",
+                      "servings": 1.5
+                    },
+                    {
+                      "memberId": "marina",
+                      "servings": 1
+                    },
+                    {
+                      "memberId": "lia",
+                      "servings": 1
+                    }
+                  ],
+                  "perServing": {
+                    "kcal": 280,
+                    "proteinG": 14,
+                    "carbsG": 32,
+                    "fatG": 10
+                  }
+                },
+                {
+                  "date": "2026-12-08",
+                  "meal": "dinner",
+                  "recipeId": "receita-salada-de-grao-de-bico",
+                  "recipeName": "Salada de grão-de-bico",
+                  "servings": [
+                    {
+                      "memberId": "guilherme",
+                      "servings": 1.5
+                    },
+                    {
+                      "memberId": "marina",
+                      "servings": 1
+                    },
+                    {
+                      "memberId": "lia",
+                      "servings": 1
+                    }
+                  ],
+                  "perServing": {
+                    "kcal": 350,
+                    "proteinG": 15,
+                    "carbsG": 42,
+                    "fatG": 13
+                  }
+                }
+              ],
+              "coverage": [
+                {
+                  "memberId": "guilherme",
+                  "date": "2026-12-07",
+                  "percent": {
+                    "kcal": 94,
+                    "protein": 57,
+                    "carbs": 114,
+                    "fat": 90
+                  }
+                },
+                {
+                  "memberId": "marina",
+                  "date": "2026-12-07",
+                  "percent": {
+                    "kcal": 77,
+                    "protein": 47,
+                    "carbs": 94,
+                    "fat": 71
+                  }
+                },
+                {
+                  "memberId": "guilherme",
+                  "date": "2026-12-08",
+                  "percent": {
+                    "kcal": 86,
+                    "protein": 72,
+                    "carbs": 89,
+                    "fat": 88
+                  }
+                },
+                {
+                  "memberId": "marina",
+                  "date": "2026-12-08",
+                  "percent": {
+                    "kcal": 82,
+                    "protein": 74,
+                    "carbs": 84,
+                    "fat": 79
+                  }
+                },
+                {
+                  "memberId": "guilherme",
+                  "date": "2026-12-09",
+                  "percent": {
+                    "kcal": 114,
+                    "protein": 114,
+                    "carbs": 111,
+                    "fat": 111
+                  }
+                },
+                {
+                  "memberId": "marina",
+                  "date": "2026-12-09",
+                  "percent": {
+                    "kcal": 93,
+                    "protein": 95,
+                    "carbs": 92,
+                    "fat": 87
+                  }
+                },
+                {
+                  "memberId": "guilherme",
+                  "date": "2026-12-10",
+                  "percent": {
+                    "kcal": 89,
+                    "protein": 86,
+                    "carbs": 80,
+                    "fat": 99
+                  }
+                },
+                {
+                  "memberId": "marina",
+                  "date": "2026-12-10",
+                  "percent": {
+                    "kcal": 72,
+                    "protein": 72,
+                    "carbs": 66,
+                    "fat": 77
+                  }
+                },
+                {
+                  "memberId": "guilherme",
+                  "date": "2026-12-11",
+                  "percent": {
+                    "kcal": 97,
+                    "protein": 73,
+                    "carbs": 98,
+                    "fat": 112
+                  }
+                },
+                {
+                  "memberId": "marina",
+                  "date": "2026-12-11",
+                  "percent": {
+                    "kcal": 94,
+                    "protein": 75,
+                    "carbs": 91,
+                    "fat": 110
+                  }
+                },
+                {
+                  "memberId": "guilherme",
+                  "date": "2026-12-12",
+                  "percent": {
+                    "kcal": 97,
+                    "protein": 89,
+                    "carbs": 79,
+                    "fat": 127
+                  }
+                },
+                {
+                  "memberId": "marina",
+                  "date": "2026-12-12",
+                  "percent": {
+                    "kcal": 101,
+                    "protein": 95,
+                    "carbs": 82,
+                    "fat": 127
+                  }
+                },
+                {
+                  "memberId": "guilherme",
+                  "date": "2026-12-13",
+                  "percent": {
+                    "kcal": 98,
+                    "protein": 99,
+                    "carbs": 79,
+                    "fat": 121
+                  }
+                },
+                {
+                  "memberId": "marina",
+                  "date": "2026-12-13",
+                  "percent": {
+                    "kcal": 92,
+                    "protein": 92,
+                    "carbs": 78,
+                    "fat": 106
+                  }
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "health": {
+      "GetWorkoutPlan": [
+        {
+          "caso": "camadas",
+          "params": {
+            "familyId": "familia-guilherme",
+            "memberId": "guilherme"
+          },
+          "result": {
+            "active": {
+              "planId": "p-ppl",
+              "name": "Empurrar, puxar e pernas",
+              "model": "cycle",
+              "cycle": [
+                {
+                  "workoutId": "w-push-1"
+                },
+                {
+                  "workoutId": "w-pull-1"
+                },
+                {
+                  "workoutId": "w-legs-1"
+                },
+                {
+                  "workoutId": null
+                },
+                {
+                  "workoutId": "w-push-2"
+                },
+                {
+                  "workoutId": "w-pull-2"
+                },
+                {
+                  "workoutId": "w-legs-2"
+                },
+                {
+                  "workoutId": null
+                }
+              ]
+            },
+            "next": {
+              "position": 1,
+              "workoutId": "w-pull-1",
+              "workoutName": "Puxar 1",
+              "restSuggestedBefore": 0
+            },
+            "inactivePlans": []
+          }
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,441 @@
+---
+id: ESP-RF-TAR-LEMBRETE-003-app-ios
+status: a fazer   # a fazer | em implementação | implementada | a atualizar | obsoleta
+prontidao: pronta   # gerado
+responsavel: 
+rf: RF-TAR-LEMBRETE-003
+componente: app-ios
+deriva_de: [01-requisitos-funcionais/08-tarefas-e-calendario/capacidades/lembretes/historias-de-usuario, 10-revisoes-de-requisitos/08-tarefas-e-calendario]
+afeta: [app-ios]
+base: 20775d5c6ec4e4c8
+atualizado: 2026-12-24
+---
+
+# RF-TAR-LEMBRETE-003 · app-ios — Lembrar de um evento
+
+<!-- gerado:inicio -->
+_Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numeradas são reescritas a cada geração; escreva só em "Notas de implementação"._
+
+**Requisito:** [RF-TAR-LEMBRETE-003](../../../../01-requisitos-funcionais/08-tarefas-e-calendario/capacidades/lembretes/historias-de-usuario/README.md#rf-tar-lembrete-003--lembrar-de-um-evento) · capacidade `lembretes` · visão do RF: [README](README.md) · fila: [_por-componente/app-ios.md](../../_por-componente/app-ios.md)
+
+> Como participante de um evento, quero ser avisado antes de ele começar, para chegar a tempo.
+
+## 1. Pronta para implementar?
+
+| Verificação | Situação | Detalhe |
+|---|---|---|
+| RF aprovado na revisão (sem mudança depois) | ✅ | aprovado na rodada 2026-12-24-r03 (2026-12-24) |
+| Auditoria de prontidão do RF | ✅ | sem falhas |
+| Telas em `3-aprovado` | ✅ | FormularioEvento, Lembretes |
+| Componentes do design system em `3-aprovado` | ✅ | 15 componentes |
+| Schemas dos contratos em `codigo/contratos` | ✅ | 2 publicados |
+
+**Pronta.**
+
+## 2. Onde implementar
+
+- **Módulo:** `MFPFeatureLembretes` em `codigo/apps/app-ios/Packages/Features/Lembretes/` (a criar pela receita de 09-modulos-e-camadas §6).
+- **Camadas:** `Sources/MFPFeatureLembretes/{Domain,Application,Adapters/Outbound,Adapters/Inbound,DI}`. `domain` com entidades e portas; `application` com um caso de uso por intenção; `adapters/outbound` com o cliente HTTP do contrato e um fake; `adapters/inbound` com estado de tela (UDF) e a tela; `di` com a composição.
+- **Regras de arquitetura:** [09-modulos-e-camadas §3.3](../../../../03-arquitetura/01-sistema/09-modulos-e-camadas/README.md#33-regras-obrigatórias-e-verificáveis) (R1 a R7). Navegação para outro domínio só por `core:navigation`.
+- **Arquitetura do componente:** [03-arquitetura/02-por-componente/app-ios](../../../../03-arquitetura/02-por-componente/app-ios/README.md) · ficha [04-componentes/app-ios](../../../../04-componentes/app-ios/README.md).
+
+## 3. Contratos
+
+| Contrato | Papel neste componente | Schema | Catálogo |
+|---|---|---|---|
+| `CMD-CreateEvent` | envia (`POST`, com `Idempotency-Key` por tentativa) | [CreateEvent.v1.json](../../../../codigo/contratos/planner/commands/CreateEvent.v1.json) | [catálogo](../../../../03-arquitetura/01-sistema/03-cqrs-e-eventos/catalogo-tarefas-e-calendario.md) |
+| `CMD-UpdateEvent` | envia (`POST`, com `Idempotency-Key` por tentativa) | [UpdateEvent.v1.json](../../../../codigo/contratos/planner/commands/UpdateEvent.v1.json) | [catálogo](../../../../03-arquitetura/01-sistema/03-cqrs-e-eventos/catalogo-tarefas-e-calendario.md) |
+
+Implemente contra o **fake** do contrato (`adapters/outbound`) para não depender do serviço; a integração real entra no teste E2E do RF depois que o serviço estiver em `implementada`. Tipos e paths vêm de `MFPContracts`.
+
+## 4. Interface: telas, design system e fluxos
+
+| Tela | Estados (`?state=`) | Tamanhos (`?size=`) | Protótipo | Etapa |
+|---|---|---|---|---|
+| [FormularioEvento](../../../../05-design/telas/3-aprovado/tarefas-e-calendario/FormularioEvento/README.md) | `novo`, `preenchido`, `diaInteiro`, `repetir`, `fimAntes`, `conflito`, `lembretes`, `editar`, `alcance`, `descartar`, `salvarErro` | compact, medium, expanded, large | [FormularioEvento.dc.html](../../../../05-design/telas/3-aprovado/tarefas-e-calendario/FormularioEvento/FormularioEvento.dc.html) | 3-aprovado |
+| [Lembretes](../../../../05-design/telas/3-aprovado/tarefas-e-calendario/Lembretes/README.md) | `oferta`, `ligados`, `negado`, `preferencias`, `semTarefas`, `esconder`, `web`, `notificacaoTarefa`, `notificacaoEvento`, `notificacaoEscondida` | compact, medium, expanded, large | [Lembretes.dc.html](../../../../05-design/telas/3-aprovado/tarefas-e-calendario/Lembretes/Lembretes.dc.html) | 3-aprovado |
+
+**Estrutura por tamanho** (medida no protótipo aprovado, no estado mais comum de cada tamanho; "Protótipo que vale" vem do `design_por_tamanho` do roteiro de captura. Abra o protótipo com `?size=` para ver o desenho):
+
+| Tela | Tamanho | Navegação | Painéis | Grade de cartões | ActionDock | Protótipo que vale |
+|---|---|---|---|---|---|---|
+| FormularioEvento | compact | sem navegação | 1 | 2 colunas | botão de largura total | o próprio |
+| FormularioEvento | medium | NavigationRail | 1 | 2 colunas | botão alinhado ao fim | o próprio |
+| FormularioEvento | expanded | NavigationRail | 1 | 2 colunas | botão alinhado ao fim | o próprio |
+| FormularioEvento | large | rail expandido (gaveta) | 1 | 2 colunas | botão alinhado ao fim | o próprio |
+| Lembretes | compact | sem navegação | 1 | 2 colunas | botão de largura total | o próprio |
+| Lembretes | medium | NavigationRail | 1 | 2 colunas | botão alinhado ao fim | o próprio |
+| Lembretes | expanded | NavigationRail | 1 | 2 colunas | botão alinhado ao fim | o próprio |
+| Lembretes | large | rail expandido (gaveta) | 1 | 2 colunas | botão alinhado ao fim | o próprio |
+
+**Componentes do design system** (implemente ou reutilize antes da tela; cada um tem a própria spec):
+
+| Componente | Spec na plataforma | Etapa do design |
+|---|---|---|
+| ActionDock | [ActionDock/app-ios.md](../../../00-design-system/ActionDock/app-ios.md) | 3-aprovado |
+| Avatar | [Avatar/app-ios.md](../../../00-design-system/Avatar/app-ios.md) | 3-aprovado |
+| Banner | [Banner/app-ios.md](../../../00-design-system/Banner/app-ios.md) | 3-aprovado |
+| Button | [Button/app-ios.md](../../../00-design-system/Button/app-ios.md) | 3-aprovado |
+| Checkbox | [Checkbox/app-ios.md](../../../00-design-system/Checkbox/app-ios.md) | 3-aprovado |
+| Chip | [Chip/app-ios.md](../../../00-design-system/Chip/app-ios.md) | 3-aprovado |
+| DatePicker | [DatePicker/app-ios.md](../../../00-design-system/DatePicker/app-ios.md) | 3-aprovado |
+| Field | [Field/app-ios.md](../../../00-design-system/Field/app-ios.md) | 3-aprovado |
+| IconButton | [IconButton/app-ios.md](../../../00-design-system/IconButton/app-ios.md) | 3-aprovado |
+| ListItem | [ListItem/app-ios.md](../../../00-design-system/ListItem/app-ios.md) | 3-aprovado |
+| NavigationRail | [NavigationRail/app-ios.md](../../../00-design-system/NavigationRail/app-ios.md) | 3-aprovado |
+| SegmentedControl | [SegmentedControl/app-ios.md](../../../00-design-system/SegmentedControl/app-ios.md) | 3-aprovado |
+| Sheet | [Sheet/app-ios.md](../../../00-design-system/Sheet/app-ios.md) | 3-aprovado |
+| Snackbar | [Snackbar/app-ios.md](../../../00-design-system/Snackbar/app-ios.md) | 3-aprovado |
+| TopBar | [TopBar/app-ios.md](../../../00-design-system/TopBar/app-ios.md) | 3-aprovado |
+
+**Mapa da tela para SwiftUI** (gerado do protótipo aprovado; medidas dos componentes na spec de cada um em `00-design-system`; pt = px do protótipo):
+
+| Tela | Bloco do protótipo | Variantes usadas | No código | Existe |
+|---|---|---|---|---|
+| FormularioEvento | `mfp-action-dock` | `with-tabbar` | `MfpActionDock` | ✓ |
+| FormularioEvento | `mfp-avatar` | `sm`, `tone-1`, `tone-2`, `tone-3`, `tone-4` | `MfpAvatar` | ✓ |
+| FormularioEvento | `mfp-banner` | `danger`, `warning` | `MfpBanner` | ✓ |
+| FormularioEvento | `mfp-button` | `danger`, `lg`, `outline`, `primary`, `secondary`, `text` | `MfpButton` | ✓ |
+| FormularioEvento | `mfp-checkbox` | — | `MfpCheckbox` | ✓ |
+| FormularioEvento | `mfp-chip` | — | `MfpChip` | ✓ |
+| FormularioEvento | `mfp-date-field` | — | `MfpDateField` | falta |
+| FormularioEvento | `mfp-dialog` | — | `MfpDialog (fullScreenCover transparente, DEC-001)` | ✓ |
+| FormularioEvento | `mfp-field` | `error` | `MfpField` | ✓ |
+| FormularioEvento | `mfp-field-row` | — | `MfpFieldRow` | falta |
+| FormularioEvento | `mfp-icon-button` | `outline` | `MfpIconButton` | ✓ |
+| FormularioEvento | `mfp-list-item` | `interactive` | `MfpListItem` | ✓ |
+| FormularioEvento | `mfp-month-grid` | — | `MfpMonthGrid` | falta |
+| FormularioEvento | `mfp-nav-rail` | `expanded` | `MfpNavRail` | ✓ |
+| FormularioEvento | `mfp-segmented` | — | `MfpSegmented` | falta |
+| FormularioEvento | `mfp-sheet` | `contained` | `MfpSheet` | falta |
+| FormularioEvento | `mfp-snackbar` | — | `MfpSnackbar` | falta |
+| FormularioEvento | `mfp-stat` | — | `MfpStat` | falta |
+| FormularioEvento | `mfp-tab-bar` | — | `MfpTabBar (DEC-001)` | ✓ |
+| FormularioEvento | `mfp-task-item` | — | `MfpTaskItem` | falta |
+| FormularioEvento | `mfp-top-bar` | `large` | `MfpTopBar (DEC-001: do design system, não a barra do sistema)` | ✓ |
+| FormularioEvento | `mfp-widget-celebrate` | — | `MfpWidgetCelebrate` | falta |
+| Lembretes | `mfp-action-dock` | `with-tabbar` | `MfpActionDock` | ✓ |
+| Lembretes | `mfp-avatar` | — | `MfpAvatar` | ✓ |
+| Lembretes | `mfp-banner` | `info`, `warning` | `MfpBanner` | ✓ |
+| Lembretes | `mfp-button` | `lg`, `outline`, `primary`, `secondary`, `sm`, `text` | `MfpButton` | ✓ |
+| Lembretes | `mfp-checkbox` | — | `MfpCheckbox` | ✓ |
+| Lembretes | `mfp-date-field` | — | `MfpDateField` | falta |
+| Lembretes | `mfp-dialog` | — | `MfpDialog (fullScreenCover transparente, DEC-001)` | ✓ |
+| Lembretes | `mfp-field` | — | `MfpField` | ✓ |
+| Lembretes | `mfp-field-row` | — | `MfpFieldRow` | falta |
+| Lembretes | `mfp-icon-button` | `outline` | `MfpIconButton` | ✓ |
+| Lembretes | `mfp-list-item` | — | `MfpListItem` | ✓ |
+| Lembretes | `mfp-month-grid` | — | `MfpMonthGrid` | falta |
+| Lembretes | `mfp-nav-rail` | `expanded` | `MfpNavRail` | ✓ |
+| Lembretes | `mfp-segmented` | — | `MfpSegmented` | falta |
+| Lembretes | `mfp-snackbar` | — | `MfpSnackbar` | falta |
+| Lembretes | `mfp-stat` | — | `MfpStat` | falta |
+| Lembretes | `mfp-tab-bar` | — | `MfpTabBar (DEC-001)` | ✓ |
+| Lembretes | `mfp-task-item` | — | `MfpTaskItem` | falta |
+| Lembretes | `mfp-top-bar` | `large` | `MfpTopBar (DEC-001: do design system, não a barra do sistema)` | ✓ |
+| Lembretes | `mfp-widget-celebrate` | — | `MfpWidgetCelebrate` | falta |
+
+Variante no código: parâmetro do inicializador (enum `Variant`/`Size` na ficha do componente). Bloco que "falta" é implementado (ou estendido) no design system da plataforma antes da tela.
+
+**Medidas próprias das telas** (o `<style>` do protótipo, além do design system):
+
+- FormularioEvento: `.tk-wide`: padding-inline 16px
+- FormularioEvento: `.tk-wide` (min-width: 600px): padding-inline 24px
+- FormularioEvento: `.tk-scroll`: gap 8px · padding 4px 0
+- FormularioEvento: `.tk-chips`: gap 10px 8px
+- FormularioEvento: `.tk-bar`: gap 10px
+- FormularioEvento: `.tk-datenav`: gap 4px
+- FormularioEvento: `.tk-datenav__label`: min-width 0 · margin 0 · font 700 16px/1.3 "DM Sans"
+- FormularioEvento: `.tk-bar > .mfp-segmented` (min-width: 600px): min-width 260px
+- FormularioEvento: `.tk-datenav__label` (min-width: 840px): min-width 200px
+- FormularioEvento: `.tk-board`: gap 16px
+- FormularioEvento: `.tk-board` (min-width: 840px): gap 12px
+- FormularioEvento: `.tk-group`: min-width 0 · padding 14px · border 1px solid var(--mfp-border-default) · border-radius 20px
+- FormularioEvento: `.tk-group__head`: gap 10px · margin-bottom 10px
+- FormularioEvento: `.tk-group__id`: min-width 0
+- FormularioEvento: `.tk-group__name`: margin 0 · font 600 19px/1.2 "Fraunces", Georgia, "Times New Roman", serif
+- FormularioEvento: `.tk-group__count`: margin 2px 0 0 · font 500 13px/1.3 "DM Sans"
+- FormularioEvento: `.tk-tasks`: margin 0 · padding 0
+- FormularioEvento: `.tk-part`: margin 14px 0 2px · font 700 13px/1.3 "DM Sans"
+- FormularioEvento: `.tk-part__toggle`: min-height 44px · margin -10px 0 · border-radius 8px
+- FormularioEvento: `.tk-part__toggle svg`: width 18px · height 18px
+- FormularioEvento: `.tk-free`: padding 12px 14px · border-radius 20px
+- FormularioEvento: `.tk-free__title`: margin 0 · font 600 19px/1.2 "Fraunces", Georgia, "Times New Roman", serif
+- FormularioEvento: `.tk-free__note`: margin 2px 0 0 · font 400 13px/1.35 "DM Sans"
+- FormularioEvento: `.tk-free .tk-tasks`: column-gap 24px · margin-top 4px
+- FormularioEvento: `.tk-party`: margin-bottom 14px
+- FormularioEvento: `.tk-party__bits`: border-radius 28px
+- FormularioEvento: `.tk-party__bits i`: width 8px · height 12px · border-radius 2px
+- FormularioEvento: `.tk-week`: gap 12px
+- FormularioEvento: `.tk-day`: padding 12px 14px · border 1px solid var(--mfp-border-default) · border-radius 16px
+- FormularioEvento: `.tk-day__head`: gap 8px · margin 0 · font 700 15px/1.3 "DM Sans"
+- FormularioEvento: `.tk-day__head span`: font 500 13px/1.3 "DM Sans"
+- FormularioEvento: `.tk-table`: width 100% · font 400 13px/1.35 "DM Sans"
+- FormularioEvento: `.tk-table th`: padding 8px 6px · font 500 13px/1.3 "DM Sans"
+- FormularioEvento: `.tk-table thead th:first-child`: width 92px
+- FormularioEvento: `.tk-table th strong`: font 600 20px/1.1 "Fraunces", Georgia, "Times New Roman", serif
+- FormularioEvento: `.tk-table td, .tk-table tbody th`: padding 10px 6px
+- FormularioEvento: `.tk-table thead .is-today`: border-radius 12px 12px 0 0
+- FormularioEvento: `.tk-mini`: margin 0 · padding 0 · gap 5px
+- FormularioEvento: `.tk-mini li`: gap 6px · line-height 1.35
+- FormularioEvento: `.tk-mini svg`: width 14px · height 14px · margin-top calc(.675em - 7px)
+- FormularioEvento: `.tk-mini .o`: width 10px · height 10px · margin calc(.675em - 5px) 2px 0 · border 1.5px solid var(--mfp-border-control) · border-radius 50%
+- FormularioEvento: `.tk-whead`: gap 4px
+- FormularioEvento: `.tk-block`: gap 12px · padding 16px · border 1px solid var(--mfp-border-default) · border-radius 20px
+- FormularioEvento: `.tk-block__title`: margin 0 · font 700 16px/1.3 "DM Sans"
+- FormularioEvento: `.tk-block .mfp-field-row .mfp-date-field__button` (min-width: 380px): gap 6px
+- FormularioEvento: `.mfp-stat dd small`: font 500 13px/1.3 "DM Sans"
+- FormularioEvento: `.tk-note`: margin 0 · font 400 14px/1.45 "DM Sans"
+- FormularioEvento: `.tk-iconrow`: gap 12px
+- FormularioEvento: `.tk-iconrow > .tk-iconpick`: margin-top 23px
+- FormularioEvento: `.tk-iconpick`: width 48px · height 48px · border 1.5px solid var(--mfp-border-control) · border-radius 12px
+- FormularioEvento: `.tk-iconpick svg`: width 24px · height 24px
+- FormularioEvento: `.tk-icons`: gap 10px
+- FormularioEvento: `.tk-stepper`: gap 10px
+- FormularioEvento: `.tk-stepper__value`: min-width 44px · font 600 22px/1.2 "Fraunces", Georgia, "Times New Roman", serif
+- FormularioEvento: `.tk-every`: gap 10px
+- FormularioEvento: `.tk-weekdays`: gap 6px · max-width 400px
+- FormularioEvento: `.tk-weekdays a`: height 44px · border 1.5px solid var(--mfp-border-control) · border-radius 999px · font 500 13px/1 "DM Sans"
+- FormularioEvento: `.tk-order`: margin 0 · padding 0
+- FormularioEvento: `.tk-balance`: gap 16px · padding 20px · border-radius 28px
+- FormularioEvento: `.tk-balance > svg`: width 44px · height 44px
+- FormularioEvento: `.tk-balance__value`: margin 0 · font 600 40px/1.05 "Fraunces", Georgia, "Times New Roman", serif
+- FormularioEvento: `.tk-balance__label`: margin 2px 0 0 · font 500 14px/1.35 "DM Sans"
+- FormularioEvento: `.tk-amount`: font 700 15px/1.3 "DM Sans"
+- FormularioEvento: `.tk-rewards`: gap 12px
+- FormularioEvento: `.tk-reward`: gap 12px · padding 16px · border 1px solid var(--mfp-border-default) · border-radius 20px
+- FormularioEvento: `.tk-reward__top`: gap 12px
+- FormularioEvento: `.tk-reward__id`: min-width 0
+- FormularioEvento: `.tk-reward__id h3`: margin 0 0 6px · font 700 16px/1.3 "DM Sans"
+- FormularioEvento: `.tk-reward__foot`: gap 10px · margin-top auto
+- FormularioEvento: `.tk-reward__foot p`: margin 0 · font 500 13px/1.35 "DM Sans"
+- FormularioEvento: `.tk-timer`: gap 20px · padding 20px 0
+- FormularioEvento: `.tk-dial`: width 260px · height 260px
+- FormularioEvento: `.tk-dial svg`: width 100% · height 100%
+- FormularioEvento: `.tk-dial__time`: gap 4px
+- FormularioEvento: `.tk-dial__time strong`: font 600 60px/1 "Fraunces", Georgia, "Times New Roman", serif
+- FormularioEvento: `.tk-dial__time span`: font 500 14px/1.3 "DM Sans"
+- FormularioEvento: `.tk-dial--plain`: height auto
+- FormularioEvento: `.tk-dial--plain .tk-dial__time`: padding 40px 0
+- FormularioEvento: `.tk-row`: gap 10px
+- FormularioEvento: `.tk-cal`: gap 16px
+- FormularioEvento: `.tk-cal .mfp-month-grid__day` (min-width: 840px): min-height 92px · padding 4px
+- FormularioEvento: `.tk-list`: gap 8px · min-width 0
+- FormularioEvento: `.tk-dayhead`: margin 0 · font 700 15px/1.3 "DM Sans"
+- FormularioEvento: `.tk-cols`: gap 20px
+- FormularioEvento: `.tk-cols` (min-width: 840px): gap 8px
+- FormularioEvento: `.tk-cols .tk-list` (min-width: 840px): padding 8px 4px · border-radius 12px · min-height 420px
+- FormularioEvento: `.tk-fact`: margin 0 · padding-block 6px · gap 12px · font 400 16px/1.45 "DM Sans"
+- FormularioEvento: `.tk-fact svg`: width 22px · height 22px · margin-top 1px
+- FormularioEvento: `.tk-fact small`: font 400 13px/1.4 "DM Sans"
+- FormularioEvento: `.tk-sheet`: max-height 92%
+- FormularioEvento: `.tk-steps`: margin 0 · padding-left 22px · gap 8px · font 400 15px/1.45 "DM Sans"
+- FormularioEvento: `.mfp-snackbar__text:last-child`: padding-right 10px
+- FormularioEvento: `.tk-system`: padding 64px 16px · gap 36px
+- FormularioEvento: `.tk-system__clock`: margin 0 · font 600 72px/1 "Fraunces", Georgia, "Times New Roman", serif
+- FormularioEvento: `.tk-system__clock span`: margin-top 8px · font 500 16px/1.3 "DM Sans"
+- FormularioEvento: `.tk-notif`: width 100% · max-width 420px · gap 12px · padding 14px · border-radius 20px
+- FormularioEvento: `.tk-notif img`: width 40px · height 40px
+- FormularioEvento: `.tk-notif p`: margin 0 · font 700 16px/1.3 "DM Sans"
+- FormularioEvento: `.tk-notif p + p`: font-size 14px
+- Lembretes: `.tk-wide`: padding-inline 16px
+- Lembretes: `.tk-wide` (min-width: 600px): padding-inline 24px
+- Lembretes: `.tk-scroll`: gap 8px · padding 4px 0
+- Lembretes: `.tk-chips`: gap 10px 8px
+- Lembretes: `.tk-bar`: gap 10px
+- Lembretes: `.tk-datenav`: gap 4px
+- Lembretes: `.tk-datenav__label`: min-width 0 · margin 0 · font 700 16px/1.3 "DM Sans"
+- Lembretes: `.tk-bar > .mfp-segmented` (min-width: 600px): min-width 260px
+- Lembretes: `.tk-datenav__label` (min-width: 840px): min-width 200px
+- Lembretes: `.tk-board`: gap 16px
+- Lembretes: `.tk-board` (min-width: 840px): gap 12px
+- Lembretes: `.tk-group`: min-width 0 · padding 14px · border 1px solid var(--mfp-border-default) · border-radius 20px
+- Lembretes: `.tk-group__head`: gap 10px · margin-bottom 10px
+- Lembretes: `.tk-group__id`: min-width 0
+- Lembretes: `.tk-group__name`: margin 0 · font 600 19px/1.2 "Fraunces", Georgia, "Times New Roman", serif
+- Lembretes: `.tk-group__count`: margin 2px 0 0 · font 500 13px/1.3 "DM Sans"
+- Lembretes: `.tk-tasks`: margin 0 · padding 0
+- Lembretes: `.tk-part`: margin 14px 0 2px · font 700 13px/1.3 "DM Sans"
+- Lembretes: `.tk-part__toggle`: min-height 44px · margin -10px 0 · border-radius 8px
+- Lembretes: `.tk-part__toggle svg`: width 18px · height 18px
+- Lembretes: `.tk-free`: padding 12px 14px · border-radius 20px
+- Lembretes: `.tk-free__title`: margin 0 · font 600 19px/1.2 "Fraunces", Georgia, "Times New Roman", serif
+- Lembretes: `.tk-free__note`: margin 2px 0 0 · font 400 13px/1.35 "DM Sans"
+- Lembretes: `.tk-free .tk-tasks`: column-gap 24px · margin-top 4px
+- Lembretes: `.tk-party`: margin-bottom 14px
+- Lembretes: `.tk-party__bits`: border-radius 28px
+- Lembretes: `.tk-party__bits i`: width 8px · height 12px · border-radius 2px
+- Lembretes: `.tk-week`: gap 12px
+- Lembretes: `.tk-day`: padding 12px 14px · border 1px solid var(--mfp-border-default) · border-radius 16px
+- Lembretes: `.tk-day__head`: gap 8px · margin 0 · font 700 15px/1.3 "DM Sans"
+- Lembretes: `.tk-day__head span`: font 500 13px/1.3 "DM Sans"
+- Lembretes: `.tk-table`: width 100% · font 400 13px/1.35 "DM Sans"
+- Lembretes: `.tk-table th`: padding 8px 6px · font 500 13px/1.3 "DM Sans"
+- Lembretes: `.tk-table thead th:first-child`: width 92px
+- Lembretes: `.tk-table th strong`: font 600 20px/1.1 "Fraunces", Georgia, "Times New Roman", serif
+- Lembretes: `.tk-table td, .tk-table tbody th`: padding 10px 6px
+- Lembretes: `.tk-table thead .is-today`: border-radius 12px 12px 0 0
+- Lembretes: `.tk-mini`: margin 0 · padding 0 · gap 5px
+- Lembretes: `.tk-mini li`: gap 6px · line-height 1.35
+- Lembretes: `.tk-mini svg`: width 14px · height 14px · margin-top calc(.675em - 7px)
+- Lembretes: `.tk-mini .o`: width 10px · height 10px · margin calc(.675em - 5px) 2px 0 · border 1.5px solid var(--mfp-border-control) · border-radius 50%
+- Lembretes: `.tk-whead`: gap 4px
+- Lembretes: `.tk-block`: gap 12px · padding 16px · border 1px solid var(--mfp-border-default) · border-radius 20px
+- Lembretes: `.tk-block__title`: margin 0 · font 700 16px/1.3 "DM Sans"
+- Lembretes: `.tk-block .mfp-field-row .mfp-date-field__button` (min-width: 380px): gap 6px
+- Lembretes: `.mfp-stat dd small`: font 500 13px/1.3 "DM Sans"
+- Lembretes: `.tk-note`: margin 0 · font 400 14px/1.45 "DM Sans"
+- Lembretes: `.tk-iconrow`: gap 12px
+- Lembretes: `.tk-iconrow > .tk-iconpick`: margin-top 23px
+- Lembretes: `.tk-iconpick`: width 48px · height 48px · border 1.5px solid var(--mfp-border-control) · border-radius 12px
+- Lembretes: `.tk-iconpick svg`: width 24px · height 24px
+- Lembretes: `.tk-icons`: gap 10px
+- Lembretes: `.tk-stepper`: gap 10px
+- Lembretes: `.tk-stepper__value`: min-width 44px · font 600 22px/1.2 "Fraunces", Georgia, "Times New Roman", serif
+- Lembretes: `.tk-every`: gap 10px
+- Lembretes: `.tk-weekdays`: gap 6px · max-width 400px
+- Lembretes: `.tk-weekdays a`: height 44px · border 1.5px solid var(--mfp-border-control) · border-radius 999px · font 500 13px/1 "DM Sans"
+- Lembretes: `.tk-order`: margin 0 · padding 0
+- Lembretes: `.tk-balance`: gap 16px · padding 20px · border-radius 28px
+- Lembretes: `.tk-balance > svg`: width 44px · height 44px
+- Lembretes: `.tk-balance__value`: margin 0 · font 600 40px/1.05 "Fraunces", Georgia, "Times New Roman", serif
+- Lembretes: `.tk-balance__label`: margin 2px 0 0 · font 500 14px/1.35 "DM Sans"
+- Lembretes: `.tk-amount`: font 700 15px/1.3 "DM Sans"
+- Lembretes: `.tk-rewards`: gap 12px
+- Lembretes: `.tk-reward`: gap 12px · padding 16px · border 1px solid var(--mfp-border-default) · border-radius 20px
+- Lembretes: `.tk-reward__top`: gap 12px
+- Lembretes: `.tk-reward__id`: min-width 0
+- Lembretes: `.tk-reward__id h3`: margin 0 0 6px · font 700 16px/1.3 "DM Sans"
+- Lembretes: `.tk-reward__foot`: gap 10px · margin-top auto
+- Lembretes: `.tk-reward__foot p`: margin 0 · font 500 13px/1.35 "DM Sans"
+- Lembretes: `.tk-timer`: gap 20px · padding 20px 0
+- Lembretes: `.tk-dial`: width 260px · height 260px
+- Lembretes: `.tk-dial svg`: width 100% · height 100%
+- Lembretes: `.tk-dial__time`: gap 4px
+- Lembretes: `.tk-dial__time strong`: font 600 60px/1 "Fraunces", Georgia, "Times New Roman", serif
+- Lembretes: `.tk-dial__time span`: font 500 14px/1.3 "DM Sans"
+- Lembretes: `.tk-dial--plain`: height auto
+- Lembretes: `.tk-dial--plain .tk-dial__time`: padding 40px 0
+- Lembretes: `.tk-row`: gap 10px
+- Lembretes: `.tk-cal`: gap 16px
+- Lembretes: `.tk-cal .mfp-month-grid__day` (min-width: 840px): min-height 92px · padding 4px
+- Lembretes: `.tk-list`: gap 8px · min-width 0
+- Lembretes: `.tk-dayhead`: margin 0 · font 700 15px/1.3 "DM Sans"
+- Lembretes: `.tk-cols`: gap 20px
+- Lembretes: `.tk-cols` (min-width: 840px): gap 8px
+- Lembretes: `.tk-cols .tk-list` (min-width: 840px): padding 8px 4px · border-radius 12px · min-height 420px
+- Lembretes: `.tk-fact`: margin 0 · padding-block 6px · gap 12px · font 400 16px/1.45 "DM Sans"
+- Lembretes: `.tk-fact svg`: width 22px · height 22px · margin-top 1px
+- Lembretes: `.tk-fact small`: font 400 13px/1.4 "DM Sans"
+- Lembretes: `.tk-sheet`: max-height 92%
+- Lembretes: `.tk-steps`: margin 0 · padding-left 22px · gap 8px · font 400 15px/1.45 "DM Sans"
+- Lembretes: `.mfp-snackbar__text:last-child`: padding-right 10px
+- Lembretes: `.tk-system`: padding 64px 16px · gap 36px
+- Lembretes: `.tk-system__clock`: margin 0 · font 600 72px/1 "Fraunces", Georgia, "Times New Roman", serif
+- Lembretes: `.tk-system__clock span`: margin-top 8px · font 500 16px/1.3 "DM Sans"
+- Lembretes: `.tk-notif`: width 100% · max-width 420px · gap 12px · padding 14px · border-radius 20px
+- Lembretes: `.tk-notif img`: width 40px · height 40px
+- Lembretes: `.tk-notif p`: margin 0 · font 700 16px/1.3 "DM Sans"
+- Lembretes: `.tk-notif p + p`: font-size 14px
+
+**Capturas esperadas** (swift-snapshot-testing (scripts/snapshots.sh) e Maestro (simulador de referência); arquivo `ios-<id>-<tamanho>[-escuro].png`; roteiro em `06-qualidade/auditorias-de-desenvolvimento/08-tarefas-e-calendario/roteiro-de-captura.json`):
+
+| Captura | Tela e estado | Tamanhos | Observação |
+|---|---|---|---|
+| `formulario-evento-lembretes` | FormularioEvento `lembretes` | compact | — |
+| `lembretes-notificacao-evento` | Lembretes `notificacaoEvento` | compact | — |
+
+**Decisões do responsável que valem aqui** ([registro de decisões](../../../../08-governanca/atas-e-decisoes/decisoes-de-implementacao.md); leia a linha inteira antes de implementar):
+
+- **DEC-001** (2026-12-11): No iOS, o app segue o protótipo e não os componentes do sistema: TopBar, TabBar e Dialog são do design system (o Dialog é apresentado como `fullScreenCover` com fundo transparente, não como `alert`)
+- **DEC-014** (2026-12-11): As margens de 36/32 pt das telas de entrada contam a partir da área segura (abaixo da barra de status); no Maestro, compara-se só a área do app, sem as barras
+- **DEC-120** (2026-12-13): (DEC-096 a DEC-119 são de outras threads.) Fuso horário no `servico-saude` (B3 e B4 do code review do PR 68): toda chamada a `/api/health` leva o cabeçalho `X-Time-Zone` com o fuso IANA do aparelho; sem ele vale `America/Sao_Paulo`, fuso inválido dá 400 `invalid-time-zone`. O serviço calcula hoje, o dia da semana e…
+- **DEC-121** (2026-12-13): Demais pontos do code review do PR 68 e perfil de saúde da r13: (1) o perfil de saúde (`RN-SAU-PROGRESSO-011`) mora no `servico-saude`, com a query `GetHealthProfile` e o command `UpdateHealthProfile`; `RecordBodyAssessment` troca `ageYears` por `birthDate` em `estimateInputs` e grava sexo e data no perfil (contrato…
+- **DEC-236** (2026-12-13): A sessão que nasce do login por senha é renovada pela API do Cognito (`REFRESH_TOKEN_AUTH`), não por `/oauth2/token`, nos três clientes. O cliente guarda de onde veio a sessão junto dos tokens _(vigente até a revisão do ADR-0066 (escolha delegada; o responsável pode desfazer))_
+- **DEC-333** (2026-12-14): **"Hoje" do diário e do cardápio é o dia do aparelho de quem chama (módulo 02, cardápio semanal).** Pedido do Guilherme na correção por capacidade: o `servico-alimentacao` deixa de decidir "data futura" (RN-ALI-DIARIO-005) e "semana passada" (RN-ALI-CARDAPIO-011) em UTC com um dia de folga. Como no `servico-saude` (…
+- **DEC-415** (2026-12-14): **Texto do aviso quando a atualização falha com dados na tela.** O APP-P-10 decidiu que o aviso aparece quando "a última atualização falhou ou está sem conexão", sem texto para a falha. Com conexão, uma atualização que falha (servidor fora, 5xx, rede sem internet) mantém os dados e mostra "Não foi possível atualizar…
+- **DEC-471** (2026-12-14): **iOS: família recém-criada que a leitura ainda não tem não devolve a "Criar sua família"; e a marca da conta nova é da sessão que aceitou os termos.** (1) Jornada 01 no iOS contra dev: `CreateFamily` aceito às 18:24:04,383 UTC e projetado às 18:24:05,58 a 05,61 (1,25 s); a aba Família, aberta nesse intervalo, leu o…
+- **DEC-569** (2026-12-17): **Três respostas do responsável sobre testes e divergências da execução de treino.** (1) Três casos deixam de pedir captura e seguem com o teste mockado, porque não têm desenho próprio: registrar pela tecla de envio (RF-SAU-EXECUCAO-002 C04), fim do descanso em segundo plano (RF-SAU-EXECUCAO-004 C03) e movimento red…
+
+**Sempre:** textos em recurso traduzível en-US e pt-BR ([internacionalização](../../../../05-design/design-system/internacionalizacao.md)), quatro tamanhos de tela com ActionDock na ação primária ([adaptatividade](../../../../05-design/design-system/adaptatividade.md)), temas claro e escuro, tokens de [plataformas.md](../../../../05-design/design-system/plataformas.md).
+
+## 5. Regras de negócio
+
+| Regra | Texto |
+|---|---|
+| `RN-TAR-LEMBRETE-003` | Um lembrete vai para **quem é responsável** pela tarefa ou participa do evento, desde que tenha conta e lembretes ligados. Se for de membro sem conta, vai para os adultos que participam ou, sem nenhum, para quem criou. |
+| `RN-TAR-LEMBRETE-005` | O lembrete acompanha o item: feita, pulada, excluída ou com hora mudada, o anterior deixa de valer. O instante é guardado em UTC. Numa repetição com hora, a hora local continua a mesma depois da mudança do horário de verão (decidido em 2026-12-24, TAR-P-19). |
+| `RN-TAR-LEMBRETE-007` | Um evento tem até 2 lembretes: na hora, 10 minutos, 30 minutos, 1 hora ou 1 dia antes. O padrão é 30 minutos; em evento de dia inteiro, 9h do dia anterior. Eventos de agendas conectadas não têm lembrete, porque o app de origem já avisa. |
+
+Fonte: [regras de negócio da capacidade](../../../../01-requisitos-funcionais/08-tarefas-e-calendario/capacidades/lembretes/regras-de-negocio/README.md).
+
+## 6. Qualidade exigida
+
+- **RNF:** [RNF-DISP-010](../../../../02-requisitos-nao-funcionais/01-sistema/disponibilidade-e-resiliencia/README.md), [RNF-I18N-011](../../../../02-requisitos-nao-funcionais/01-sistema/internacionalizacao/README.md) (mais os transversais da matriz: RNF-SEG-008, RNF-OBS-001, RNF-OBS-003, RNF-USAB-001, RNF-USAB-003, RNF-COMPAT-004).
+- **ADRs:** [ADR-0088](../../../../03-arquitetura/01-sistema/02-decisoes-adr/0088-agendas-externas-somente-leitura.md) (aprovado), [ADR-0089](../../../../03-arquitetura/01-sistema/02-decisoes-adr/0089-lembretes-e-notificacoes-como-recurso-comum.md) (aprovado).
+
+## 7. Critérios de aceite → testes
+
+| Critério | Sugestão | Camada (casos de teste do RF) | Teste esperado |
+|---|---|---|---|
+| C01 Antes do evento | provável N/A | Mockado | `codigo/apps/app-ios/Packages/Features/Lembretes/Tests/MFPFeatureLembretesTests/RfTarLembrete003Tests.swift` |
+| C02 Participante sem conta | provável N/A | — (sem caso neste componente: `N/A — motivo` no registro) | `codigo/apps/app-ios/Packages/Features/Lembretes/Tests/MFPFeatureLembretesTests/RfTarLembrete003Tests.swift` |
+| C03 Evento cancelado | provável N/A | Mockado | `codigo/apps/app-ios/Packages/Features/Lembretes/Tests/MFPFeatureLembretesTests/RfTarLembrete003Tests.swift` |
+| C04 Agenda conectada | cobre | — (sem caso neste componente: `N/A — motivo` no registro) | `codigo/apps/app-ios/Packages/Features/Lembretes/Tests/MFPFeatureLembretesTests/RfTarLembrete003Tests.swift` |
+
+"Sugestão" é um palpite pelo texto do cenário: confirme. O que este componente não cobrir vira `N/A — motivo` na linha dele no registro. Cada teste se chama `[RF-TAR-LEMBRETE-003] <título do cenário>`, para `grep -r RF-TAR-LEMBRETE-003 codigo/` achar todos.
+
+- **Níveis:** unidade (Swift Testing) em `Tests/`; UI no simulador (local, MCP do Xcode, evidência no PR). Onde roda: Local simulador iOS ([estratégia de testes](../../../../06-qualidade/estrategia-de-testes/README.md)).
+- **Camadas:** a coluna Camada vem da tabela **Casos de teste** do RF, aprovada na revisão. Cada caso precisa de um teste nessa camada (no registro, a coluna `Nível` começa pelo nome da camada), e a auditoria de desenvolvimento confere.
+- **Verificar antes do PR:** `scripts/verify.sh` e testes no simulador (em `codigo/apps/app-ios`, Mac) ([comandos de verificação](../../../../07-devops/README.md#comandos-de-verificação-o-mesmo-que-o-ci-roda)).
+- **Registro de validação:** `06-qualidade/validacoes/08-tarefas-e-calendario/lembretes/RF-TAR-LEMBRETE-003.md` (ainda não criado). Se não existir, o primeiro PR de código do RF cria com todos os componentes: `python3 -I 06-qualidade/validacoes/_ferramentas/validacao.py novo RF-TAR-LEMBRETE-003 --componentes tar,notif,and,ios,web`. Cada componente preenche as próprias linhas (`Componente` = `ios`), acrescenta a execução e, no fim, `revalidar` e `indice 08-tarefas-e-calendario --matriz` (`/validar-requisito`).
+- **Definition of Done:** [template de PR do componente](../../../../.github/PULL_REQUEST_TEMPLATE/app-ios.md); marque esta spec como `implementada` com `especificacao.py status`.
+
+## 8. Base desta spec
+
+Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validações). Se mudar, a spec fica desatualizada.
+
+| Tipo | Artefato | Hash |
+|---|---|---|
+| RF | `RF-TAR-LEMBRETE-003` | `cf17b6e167ee0bee` |
+| Cenário | `Agenda conectada` | `de0e2eb60985ea7c` |
+| Cenário | `Antes do evento` | `725bbaf27851bf4a` |
+| Cenário | `Evento cancelado` | `d5f660f7d1f2ba20` |
+| Cenário | `Participante sem conta` | `7bc483df9f236684` |
+| RN | `RN-TAR-LEMBRETE-003` | `980d3f5f8693ea54` |
+| RN | `RN-TAR-LEMBRETE-005` | `edbc7d8b6e456526` |
+| RN | `RN-TAR-LEMBRETE-007` | `d984dc16f8ce7993` |
+| Contrato | `codigo/contratos/planner/commands/CreateEvent.v1.json` | `ecc27dc1e10d75de` |
+| Contrato | `codigo/contratos/planner/commands/UpdateEvent.v1.json` | `1b45cfbb09a08712` |
+| Contrato | `codigo/contratos/planner/events/ReminderCancelled.v1.json` | `bf8b081d1b0fc7a5` |
+| Contrato | `codigo/contratos/planner/events/ReminderScheduled.v1.json` | `f5cb53406a16c2b2` |
+| Tela | `tarefas-e-calendario/FormularioEvento` | `9d583da72437a98c` |
+| Tela | `tarefas-e-calendario/Lembretes` | `b203b4a59064b4d3` |
+| Componente | `ActionDock` | `d67f7589857e9fd0` |
+| Componente | `Avatar` | `6401c9f0d21fa338` |
+| Componente | `Banner` | `ccded58ba9b878c6` |
+| Componente | `Button` | `14619664fcc3d575` |
+| Componente | `Checkbox` | `ea5728feccf3b51b` |
+| Componente | `Chip` | `7b4bc821aeb40fc0` |
+| Componente | `DatePicker` | `c4b326c3acb4046a` |
+| Componente | `Field` | `d52ff7b13a7cc200` |
+| Componente | `IconButton` | `9f61e15a74322502` |
+| Componente | `ListItem` | `e28783b7588ad6d2` |
+| Componente | `NavigationRail` | `6018bfc482d1154d` |
+| Componente | `SegmentedControl` | `7abe6fd2d73d2460` |
+| Componente | `Sheet` | `3bc0c698c67722db` |
+| Componente | `Snackbar` | `4043294fb5739ed8` |
+| Componente | `TopBar` | `b587f4f3dccd38b7` |
+<!-- gerado:fim -->
+
+## Notas de implementação
+
+<!-- manual:inicio -->
+Escreva aqui decisões locais, desvios, links de PR e o que o próximo implementador precisa saber. Esta seção não é reescrita.
+<!-- manual:fim -->
+
+## Histórico
+
+| Data | Evento | Detalhe |
+|---|---|---|
+| 2026-12-24 | criada | gerada a partir do RF aprovado |

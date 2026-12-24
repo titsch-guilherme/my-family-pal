@@ -1,0 +1,437 @@
+---
+id: ESP-RF-TAR-MODELO-001-app-ios
+status: a fazer   # a fazer | em implementação | implementada | a atualizar | obsoleta
+prontidao: pronta   # gerado
+responsavel: 
+rf: RF-TAR-MODELO-001
+componente: app-ios
+deriva_de: [01-requisitos-funcionais/08-tarefas-e-calendario/capacidades/caixa-de-tarefas/historias-de-usuario, 10-revisoes-de-requisitos/08-tarefas-e-calendario]
+afeta: [app-ios]
+base: c9177ff507558a72
+atualizado: 2026-12-24
+---
+
+# RF-TAR-MODELO-001 · app-ios — Guardar uma tarefa na caixa de tarefas
+
+<!-- gerado:inicio -->
+_Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numeradas são reescritas a cada geração; escreva só em "Notas de implementação"._
+
+**Requisito:** [RF-TAR-MODELO-001](../../../../01-requisitos-funcionais/08-tarefas-e-calendario/capacidades/caixa-de-tarefas/historias-de-usuario/README.md#rf-tar-modelo-001--guardar-uma-tarefa-na-caixa-de-tarefas) · capacidade `caixa-de-tarefas` · visão do RF: [README](README.md) · fila: [_por-componente/app-ios.md](../../_por-componente/app-ios.md)
+
+> Como membro adulto, quero guardar uma tarefa que uso de vez em quando, para não digitar tudo de novo.
+
+## 1. Pronta para implementar?
+
+| Verificação | Situação | Detalhe |
+|---|---|---|
+| RF aprovado na revisão (sem mudança depois) | ✅ | aprovado na rodada 2026-12-24-r03 (2026-12-24) |
+| Auditoria de prontidão do RF | ✅ | sem falhas |
+| Telas em `3-aprovado` | ✅ | CaixaTarefas, FormularioTarefa |
+| Componentes do design system em `3-aprovado` | ✅ | 16 componentes |
+| Schemas dos contratos em `codigo/contratos` | ✅ | 1 publicados |
+
+**Pronta.**
+
+## 2. Onde implementar
+
+- **Módulo:** `MFPFeatureCaixa-de-tarefas` em `codigo/apps/app-ios/Packages/Features/Caixa-de-tarefas/` (a criar pela receita de 09-modulos-e-camadas §6).
+- **Camadas:** `Sources/MFPFeatureCaixa-de-tarefas/{Domain,Application,Adapters/Outbound,Adapters/Inbound,DI}`. `domain` com entidades e portas; `application` com um caso de uso por intenção; `adapters/outbound` com o cliente HTTP do contrato e um fake; `adapters/inbound` com estado de tela (UDF) e a tela; `di` com a composição.
+- **Regras de arquitetura:** [09-modulos-e-camadas §3.3](../../../../03-arquitetura/01-sistema/09-modulos-e-camadas/README.md#33-regras-obrigatórias-e-verificáveis) (R1 a R7). Navegação para outro domínio só por `core:navigation`.
+- **Arquitetura do componente:** [03-arquitetura/02-por-componente/app-ios](../../../../03-arquitetura/02-por-componente/app-ios/README.md) · ficha [04-componentes/app-ios](../../../../04-componentes/app-ios/README.md).
+
+## 3. Contratos
+
+| Contrato | Papel neste componente | Schema | Catálogo |
+|---|---|---|---|
+| `CMD-SaveTaskTemplate` | envia (`POST`, com `Idempotency-Key` por tentativa) | [SaveTaskTemplate.v1.json](../../../../codigo/contratos/planner/commands/SaveTaskTemplate.v1.json) | [catálogo](../../../../03-arquitetura/01-sistema/03-cqrs-e-eventos/catalogo-tarefas-e-calendario.md) |
+
+Implemente contra o **fake** do contrato (`adapters/outbound`) para não depender do serviço; a integração real entra no teste E2E do RF depois que o serviço estiver em `implementada`. Tipos e paths vêm de `MFPContracts`.
+
+## 4. Interface: telas, design system e fluxos
+
+| Tela | Estados (`?state=`) | Tamanhos (`?size=`) | Protótipo | Etapa |
+|---|---|---|---|---|
+| [CaixaTarefas](../../../../05-design/telas/3-aprovado/tarefas-e-calendario/CaixaTarefas/README.md) | `lista`, `vazia`, `guardada`, `acoes`, `editar`, `excluir`, `excluido` | compact, medium, expanded, large | [CaixaTarefas.dc.html](../../../../05-design/telas/3-aprovado/tarefas-e-calendario/CaixaTarefas/CaixaTarefas.dc.html) | 3-aprovado |
+| [FormularioTarefa](../../../../05-design/telas/3-aprovado/tarefas-e-calendario/FormularioTarefa/README.md) | `rotina`, `rotinaPreenchida`, `rotinaErros`, `icone`, `mais`, `domestica`, `semData`, `repetirData`, `repetirConclusao`, `livre`, `cadaUm`, `revezar`, `domesticaErros`, `doModelo`, `modeloRepetido`, `caixaCheia`, `editar`, `alcance`, `alcanceRepeticao`, `alcanceMembros`, `excluidaPorOutro`, `mudadaPorOutro`, `descartar`, `salvarErro` | compact, medium, expanded, large | [FormularioTarefa.dc.html](../../../../05-design/telas/3-aprovado/tarefas-e-calendario/FormularioTarefa/FormularioTarefa.dc.html) | 3-aprovado |
+
+**Estrutura por tamanho** (medida no protótipo aprovado, no estado mais comum de cada tamanho; "Protótipo que vale" vem do `design_por_tamanho` do roteiro de captura. Abra o protótipo com `?size=` para ver o desenho):
+
+| Tela | Tamanho | Navegação | Painéis | Grade de cartões | ActionDock | Protótipo que vale |
+|---|---|---|---|---|---|---|
+| CaixaTarefas | compact | sem navegação | 1 | — | botão de largura total | o próprio |
+| CaixaTarefas | medium | NavigationRail | 1 | — | botão alinhado ao fim | o próprio |
+| CaixaTarefas | expanded | NavigationRail | 1 | — | botão alinhado ao fim | o próprio |
+| CaixaTarefas | large | rail expandido (gaveta) | 1 | — | botão alinhado ao fim | o próprio |
+| FormularioTarefa | compact | sem navegação | 1 | 2 colunas | botão de largura total | o próprio |
+| FormularioTarefa | medium | NavigationRail | 1 | 2 colunas | botão alinhado ao fim | o próprio |
+| FormularioTarefa | expanded | NavigationRail | 1 | 2 colunas | botão alinhado ao fim | o próprio |
+| FormularioTarefa | large | rail expandido (gaveta) | 1 | 2 colunas | botão alinhado ao fim | o próprio |
+
+**Componentes do design system** (implemente ou reutilize antes da tela; cada um tem a própria spec):
+
+| Componente | Spec na plataforma | Etapa do design |
+|---|---|---|
+| ActionDock | [ActionDock/app-ios.md](../../../00-design-system/ActionDock/app-ios.md) | 3-aprovado |
+| Avatar | [Avatar/app-ios.md](../../../00-design-system/Avatar/app-ios.md) | 3-aprovado |
+| Banner | [Banner/app-ios.md](../../../00-design-system/Banner/app-ios.md) | 3-aprovado |
+| Button | [Button/app-ios.md](../../../00-design-system/Button/app-ios.md) | 3-aprovado |
+| Checkbox | [Checkbox/app-ios.md](../../../00-design-system/Checkbox/app-ios.md) | 3-aprovado |
+| Chip | [Chip/app-ios.md](../../../00-design-system/Chip/app-ios.md) | 3-aprovado |
+| DatePicker | [DatePicker/app-ios.md](../../../00-design-system/DatePicker/app-ios.md) | 3-aprovado |
+| EmptyState | [EmptyState/app-ios.md](../../../00-design-system/EmptyState/app-ios.md) | 3-aprovado |
+| Field | [Field/app-ios.md](../../../00-design-system/Field/app-ios.md) | 3-aprovado |
+| IconButton | [IconButton/app-ios.md](../../../00-design-system/IconButton/app-ios.md) | 3-aprovado |
+| ListItem | [ListItem/app-ios.md](../../../00-design-system/ListItem/app-ios.md) | 3-aprovado |
+| NavigationRail | [NavigationRail/app-ios.md](../../../00-design-system/NavigationRail/app-ios.md) | 3-aprovado |
+| SegmentedControl | [SegmentedControl/app-ios.md](../../../00-design-system/SegmentedControl/app-ios.md) | 3-aprovado |
+| Sheet | [Sheet/app-ios.md](../../../00-design-system/Sheet/app-ios.md) | 3-aprovado |
+| Snackbar | [Snackbar/app-ios.md](../../../00-design-system/Snackbar/app-ios.md) | 3-aprovado |
+| TopBar | [TopBar/app-ios.md](../../../00-design-system/TopBar/app-ios.md) | 3-aprovado |
+
+**Mapa da tela para SwiftUI** (gerado do protótipo aprovado; medidas dos componentes na spec de cada um em `00-design-system`; pt = px do protótipo):
+
+| Tela | Bloco do protótipo | Variantes usadas | No código | Existe |
+|---|---|---|---|---|
+| CaixaTarefas | `mfp-action-dock` | `with-tabbar` | `MfpActionDock` | ✓ |
+| CaixaTarefas | `mfp-avatar` | — | `MfpAvatar` | ✓ |
+| CaixaTarefas | `mfp-button` | `danger`, `lg`, `outline`, `primary`, `text` | `MfpButton` | ✓ |
+| CaixaTarefas | `mfp-checkbox` | — | `MfpCheckbox` | ✓ |
+| CaixaTarefas | `mfp-date-field` | — | `MfpDateField` | falta |
+| CaixaTarefas | `mfp-dialog` | — | `MfpDialog (fullScreenCover transparente, DEC-001)` | ✓ |
+| CaixaTarefas | `mfp-empty-state` | — | `MfpEmptyState` | ✓ |
+| CaixaTarefas | `mfp-field` | — | `MfpField` | ✓ |
+| CaixaTarefas | `mfp-field-row` | — | `MfpFieldRow` | falta |
+| CaixaTarefas | `mfp-icon-button` | `outline` | `MfpIconButton` | ✓ |
+| CaixaTarefas | `mfp-list-item` | `interactive` | `MfpListItem` | ✓ |
+| CaixaTarefas | `mfp-month-grid` | — | `MfpMonthGrid` | falta |
+| CaixaTarefas | `mfp-nav-rail` | `expanded` | `MfpNavRail` | ✓ |
+| CaixaTarefas | `mfp-segmented` | — | `MfpSegmented` | falta |
+| CaixaTarefas | `mfp-sheet` | `contained` | `MfpSheet` | falta |
+| CaixaTarefas | `mfp-snackbar` | — | `MfpSnackbar` | falta |
+| CaixaTarefas | `mfp-stat` | — | `MfpStat` | falta |
+| CaixaTarefas | `mfp-tab-bar` | — | `MfpTabBar (DEC-001)` | ✓ |
+| CaixaTarefas | `mfp-task-item` | — | `MfpTaskItem` | falta |
+| CaixaTarefas | `mfp-top-bar` | `large` | `MfpTopBar (DEC-001: do design system, não a barra do sistema)` | ✓ |
+| CaixaTarefas | `mfp-widget-celebrate` | — | `MfpWidgetCelebrate` | falta |
+| FormularioTarefa | `mfp-action-dock` | `with-tabbar` | `MfpActionDock` | ✓ |
+| FormularioTarefa | `mfp-avatar` | `sm`, `tone-1`, `tone-2`, `tone-3`, `tone-4` | `MfpAvatar` | ✓ |
+| FormularioTarefa | `mfp-banner` | `danger`, `info` | `MfpBanner` | ✓ |
+| FormularioTarefa | `mfp-button` | `danger`, `lg`, `outline`, `primary`, `secondary`, `text` | `MfpButton` | ✓ |
+| FormularioTarefa | `mfp-checkbox` | `card` | `MfpCheckbox` | ✓ |
+| FormularioTarefa | `mfp-chip` | — | `MfpChip` | ✓ |
+| FormularioTarefa | `mfp-date-field` | — | `MfpDateField` | falta |
+| FormularioTarefa | `mfp-dialog` | — | `MfpDialog (fullScreenCover transparente, DEC-001)` | ✓ |
+| FormularioTarefa | `mfp-field` | `error`, `unit` | `MfpField` | ✓ |
+| FormularioTarefa | `mfp-field-row` | — | `MfpFieldRow` | falta |
+| FormularioTarefa | `mfp-icon-button` | `outline` | `MfpIconButton` | ✓ |
+| FormularioTarefa | `mfp-list-item` | `interactive` | `MfpListItem` | ✓ |
+| FormularioTarefa | `mfp-month-grid` | — | `MfpMonthGrid` | falta |
+| FormularioTarefa | `mfp-nav-rail` | `expanded` | `MfpNavRail` | ✓ |
+| FormularioTarefa | `mfp-segmented` | — | `MfpSegmented` | falta |
+| FormularioTarefa | `mfp-sheet` | `contained` | `MfpSheet` | falta |
+| FormularioTarefa | `mfp-snackbar` | — | `MfpSnackbar` | falta |
+| FormularioTarefa | `mfp-stat` | — | `MfpStat` | falta |
+| FormularioTarefa | `mfp-tab-bar` | — | `MfpTabBar (DEC-001)` | ✓ |
+| FormularioTarefa | `mfp-task-item` | — | `MfpTaskItem` | falta |
+| FormularioTarefa | `mfp-top-bar` | `large` | `MfpTopBar (DEC-001: do design system, não a barra do sistema)` | ✓ |
+| FormularioTarefa | `mfp-widget-celebrate` | — | `MfpWidgetCelebrate` | falta |
+
+Variante no código: parâmetro do inicializador (enum `Variant`/`Size` na ficha do componente). Bloco que "falta" é implementado (ou estendido) no design system da plataforma antes da tela.
+
+**Medidas próprias das telas** (o `<style>` do protótipo, além do design system):
+
+- CaixaTarefas: `.tk-wide`: padding-inline 16px
+- CaixaTarefas: `.tk-wide` (min-width: 600px): padding-inline 24px
+- CaixaTarefas: `.tk-scroll`: gap 8px · padding 4px 0
+- CaixaTarefas: `.tk-chips`: gap 10px 8px
+- CaixaTarefas: `.tk-bar`: gap 10px
+- CaixaTarefas: `.tk-datenav`: gap 4px
+- CaixaTarefas: `.tk-datenav__label`: min-width 0 · margin 0 · font 700 16px/1.3 "DM Sans"
+- CaixaTarefas: `.tk-bar > .mfp-segmented` (min-width: 600px): min-width 260px
+- CaixaTarefas: `.tk-datenav__label` (min-width: 840px): min-width 200px
+- CaixaTarefas: `.tk-board`: gap 16px
+- CaixaTarefas: `.tk-board` (min-width: 840px): gap 12px
+- CaixaTarefas: `.tk-group`: min-width 0 · padding 14px · border 1px solid var(--mfp-border-default) · border-radius 20px
+- CaixaTarefas: `.tk-group__head`: gap 10px · margin-bottom 10px
+- CaixaTarefas: `.tk-group__id`: min-width 0
+- CaixaTarefas: `.tk-group__name`: margin 0 · font 600 19px/1.2 "Fraunces", Georgia, "Times New Roman", serif
+- CaixaTarefas: `.tk-group__count`: margin 2px 0 0 · font 500 13px/1.3 "DM Sans"
+- CaixaTarefas: `.tk-tasks`: margin 0 · padding 0
+- CaixaTarefas: `.tk-part`: margin 14px 0 2px · font 700 13px/1.3 "DM Sans"
+- CaixaTarefas: `.tk-part__toggle`: min-height 44px · margin -10px 0 · border-radius 8px
+- CaixaTarefas: `.tk-part__toggle svg`: width 18px · height 18px
+- CaixaTarefas: `.tk-free`: padding 12px 14px · border-radius 20px
+- CaixaTarefas: `.tk-free__title`: margin 0 · font 600 19px/1.2 "Fraunces", Georgia, "Times New Roman", serif
+- CaixaTarefas: `.tk-free__note`: margin 2px 0 0 · font 400 13px/1.35 "DM Sans"
+- CaixaTarefas: `.tk-free .tk-tasks`: column-gap 24px · margin-top 4px
+- CaixaTarefas: `.tk-party`: margin-bottom 14px
+- CaixaTarefas: `.tk-party__bits`: border-radius 28px
+- CaixaTarefas: `.tk-party__bits i`: width 8px · height 12px · border-radius 2px
+- CaixaTarefas: `.tk-week`: gap 12px
+- CaixaTarefas: `.tk-day`: padding 12px 14px · border 1px solid var(--mfp-border-default) · border-radius 16px
+- CaixaTarefas: `.tk-day__head`: gap 8px · margin 0 · font 700 15px/1.3 "DM Sans"
+- CaixaTarefas: `.tk-day__head span`: font 500 13px/1.3 "DM Sans"
+- CaixaTarefas: `.tk-table`: width 100% · font 400 13px/1.35 "DM Sans"
+- CaixaTarefas: `.tk-table th`: padding 8px 6px · font 500 13px/1.3 "DM Sans"
+- CaixaTarefas: `.tk-table thead th:first-child`: width 92px
+- CaixaTarefas: `.tk-table th strong`: font 600 20px/1.1 "Fraunces", Georgia, "Times New Roman", serif
+- CaixaTarefas: `.tk-table td, .tk-table tbody th`: padding 10px 6px
+- CaixaTarefas: `.tk-table thead .is-today`: border-radius 12px 12px 0 0
+- CaixaTarefas: `.tk-mini`: margin 0 · padding 0 · gap 5px
+- CaixaTarefas: `.tk-mini li`: gap 6px · line-height 1.35
+- CaixaTarefas: `.tk-mini svg`: width 14px · height 14px · margin-top calc(.675em - 7px)
+- CaixaTarefas: `.tk-mini .o`: width 10px · height 10px · margin calc(.675em - 5px) 2px 0 · border 1.5px solid var(--mfp-border-control) · border-radius 50%
+- CaixaTarefas: `.tk-whead`: gap 4px
+- CaixaTarefas: `.tk-block`: gap 12px · padding 16px · border 1px solid var(--mfp-border-default) · border-radius 20px
+- CaixaTarefas: `.tk-block__title`: margin 0 · font 700 16px/1.3 "DM Sans"
+- CaixaTarefas: `.tk-block .mfp-field-row .mfp-date-field__button` (min-width: 380px): gap 6px
+- CaixaTarefas: `.mfp-stat dd small`: font 500 13px/1.3 "DM Sans"
+- CaixaTarefas: `.tk-note`: margin 0 · font 400 14px/1.45 "DM Sans"
+- CaixaTarefas: `.tk-iconrow`: gap 12px
+- CaixaTarefas: `.tk-iconrow > .tk-iconpick`: margin-top 23px
+- CaixaTarefas: `.tk-iconpick`: width 48px · height 48px · border 1.5px solid var(--mfp-border-control) · border-radius 12px
+- CaixaTarefas: `.tk-iconpick svg`: width 24px · height 24px
+- CaixaTarefas: `.tk-icons`: gap 10px
+- CaixaTarefas: `.tk-stepper`: gap 10px
+- CaixaTarefas: `.tk-stepper__value`: min-width 44px · font 600 22px/1.2 "Fraunces", Georgia, "Times New Roman", serif
+- CaixaTarefas: `.tk-every`: gap 10px
+- CaixaTarefas: `.tk-weekdays`: gap 6px · max-width 400px
+- CaixaTarefas: `.tk-weekdays a`: height 44px · border 1.5px solid var(--mfp-border-control) · border-radius 999px · font 500 13px/1 "DM Sans"
+- CaixaTarefas: `.tk-order`: margin 0 · padding 0
+- CaixaTarefas: `.tk-balance`: gap 16px · padding 20px · border-radius 28px
+- CaixaTarefas: `.tk-balance > svg`: width 44px · height 44px
+- CaixaTarefas: `.tk-balance__value`: margin 0 · font 600 40px/1.05 "Fraunces", Georgia, "Times New Roman", serif
+- CaixaTarefas: `.tk-balance__label`: margin 2px 0 0 · font 500 14px/1.35 "DM Sans"
+- CaixaTarefas: `.tk-amount`: font 700 15px/1.3 "DM Sans"
+- CaixaTarefas: `.tk-rewards`: gap 12px
+- CaixaTarefas: `.tk-reward`: gap 12px · padding 16px · border 1px solid var(--mfp-border-default) · border-radius 20px
+- CaixaTarefas: `.tk-reward__top`: gap 12px
+- CaixaTarefas: `.tk-reward__id`: min-width 0
+- CaixaTarefas: `.tk-reward__id h3`: margin 0 0 6px · font 700 16px/1.3 "DM Sans"
+- CaixaTarefas: `.tk-reward__foot`: gap 10px · margin-top auto
+- CaixaTarefas: `.tk-reward__foot p`: margin 0 · font 500 13px/1.35 "DM Sans"
+- CaixaTarefas: `.tk-timer`: gap 20px · padding 20px 0
+- CaixaTarefas: `.tk-dial`: width 260px · height 260px
+- CaixaTarefas: `.tk-dial svg`: width 100% · height 100%
+- CaixaTarefas: `.tk-dial__time`: gap 4px
+- CaixaTarefas: `.tk-dial__time strong`: font 600 60px/1 "Fraunces", Georgia, "Times New Roman", serif
+- CaixaTarefas: `.tk-dial__time span`: font 500 14px/1.3 "DM Sans"
+- CaixaTarefas: `.tk-dial--plain`: height auto
+- CaixaTarefas: `.tk-dial--plain .tk-dial__time`: padding 40px 0
+- CaixaTarefas: `.tk-row`: gap 10px
+- CaixaTarefas: `.tk-cal`: gap 16px
+- CaixaTarefas: `.tk-cal .mfp-month-grid__day` (min-width: 840px): min-height 92px · padding 4px
+- CaixaTarefas: `.tk-list`: gap 8px · min-width 0
+- CaixaTarefas: `.tk-dayhead`: margin 0 · font 700 15px/1.3 "DM Sans"
+- CaixaTarefas: `.tk-cols`: gap 20px
+- CaixaTarefas: `.tk-cols` (min-width: 840px): gap 8px
+- CaixaTarefas: `.tk-cols .tk-list` (min-width: 840px): padding 8px 4px · border-radius 12px · min-height 420px
+- CaixaTarefas: `.tk-fact`: margin 0 · padding-block 6px · gap 12px · font 400 16px/1.45 "DM Sans"
+- CaixaTarefas: `.tk-fact svg`: width 22px · height 22px · margin-top 1px
+- CaixaTarefas: `.tk-fact small`: font 400 13px/1.4 "DM Sans"
+- CaixaTarefas: `.tk-sheet`: max-height 92%
+- CaixaTarefas: `.tk-steps`: margin 0 · padding-left 22px · gap 8px · font 400 15px/1.45 "DM Sans"
+- CaixaTarefas: `.mfp-snackbar__text:last-child`: padding-right 10px
+- CaixaTarefas: `.tk-system`: padding 64px 16px · gap 36px
+- CaixaTarefas: `.tk-system__clock`: margin 0 · font 600 72px/1 "Fraunces", Georgia, "Times New Roman", serif
+- CaixaTarefas: `.tk-system__clock span`: margin-top 8px · font 500 16px/1.3 "DM Sans"
+- CaixaTarefas: `.tk-notif`: width 100% · max-width 420px · gap 12px · padding 14px · border-radius 20px
+- CaixaTarefas: `.tk-notif img`: width 40px · height 40px
+- CaixaTarefas: `.tk-notif p`: margin 0 · font 700 16px/1.3 "DM Sans"
+- CaixaTarefas: `.tk-notif p + p`: font-size 14px
+- FormularioTarefa: `.tk-wide`: padding-inline 16px
+- FormularioTarefa: `.tk-wide` (min-width: 600px): padding-inline 24px
+- FormularioTarefa: `.tk-scroll`: gap 8px · padding 4px 0
+- FormularioTarefa: `.tk-chips`: gap 10px 8px
+- FormularioTarefa: `.tk-bar`: gap 10px
+- FormularioTarefa: `.tk-datenav`: gap 4px
+- FormularioTarefa: `.tk-datenav__label`: min-width 0 · margin 0 · font 700 16px/1.3 "DM Sans"
+- FormularioTarefa: `.tk-bar > .mfp-segmented` (min-width: 600px): min-width 260px
+- FormularioTarefa: `.tk-datenav__label` (min-width: 840px): min-width 200px
+- FormularioTarefa: `.tk-board`: gap 16px
+- FormularioTarefa: `.tk-board` (min-width: 840px): gap 12px
+- FormularioTarefa: `.tk-group`: min-width 0 · padding 14px · border 1px solid var(--mfp-border-default) · border-radius 20px
+- FormularioTarefa: `.tk-group__head`: gap 10px · margin-bottom 10px
+- FormularioTarefa: `.tk-group__id`: min-width 0
+- FormularioTarefa: `.tk-group__name`: margin 0 · font 600 19px/1.2 "Fraunces", Georgia, "Times New Roman", serif
+- FormularioTarefa: `.tk-group__count`: margin 2px 0 0 · font 500 13px/1.3 "DM Sans"
+- FormularioTarefa: `.tk-tasks`: margin 0 · padding 0
+- FormularioTarefa: `.tk-part`: margin 14px 0 2px · font 700 13px/1.3 "DM Sans"
+- FormularioTarefa: `.tk-part__toggle`: min-height 44px · margin -10px 0 · border-radius 8px
+- FormularioTarefa: `.tk-part__toggle svg`: width 18px · height 18px
+- FormularioTarefa: `.tk-free`: padding 12px 14px · border-radius 20px
+- FormularioTarefa: `.tk-free__title`: margin 0 · font 600 19px/1.2 "Fraunces", Georgia, "Times New Roman", serif
+- FormularioTarefa: `.tk-free__note`: margin 2px 0 0 · font 400 13px/1.35 "DM Sans"
+- FormularioTarefa: `.tk-free .tk-tasks`: column-gap 24px · margin-top 4px
+- FormularioTarefa: `.tk-party`: margin-bottom 14px
+- FormularioTarefa: `.tk-party__bits`: border-radius 28px
+- FormularioTarefa: `.tk-party__bits i`: width 8px · height 12px · border-radius 2px
+- FormularioTarefa: `.tk-week`: gap 12px
+- FormularioTarefa: `.tk-day`: padding 12px 14px · border 1px solid var(--mfp-border-default) · border-radius 16px
+- FormularioTarefa: `.tk-day__head`: gap 8px · margin 0 · font 700 15px/1.3 "DM Sans"
+- FormularioTarefa: `.tk-day__head span`: font 500 13px/1.3 "DM Sans"
+- FormularioTarefa: `.tk-table`: width 100% · font 400 13px/1.35 "DM Sans"
+- FormularioTarefa: `.tk-table th`: padding 8px 6px · font 500 13px/1.3 "DM Sans"
+- FormularioTarefa: `.tk-table thead th:first-child`: width 92px
+- FormularioTarefa: `.tk-table th strong`: font 600 20px/1.1 "Fraunces", Georgia, "Times New Roman", serif
+- FormularioTarefa: `.tk-table td, .tk-table tbody th`: padding 10px 6px
+- FormularioTarefa: `.tk-table thead .is-today`: border-radius 12px 12px 0 0
+- FormularioTarefa: `.tk-mini`: margin 0 · padding 0 · gap 5px
+- FormularioTarefa: `.tk-mini li`: gap 6px · line-height 1.35
+- FormularioTarefa: `.tk-mini svg`: width 14px · height 14px · margin-top calc(.675em - 7px)
+- FormularioTarefa: `.tk-mini .o`: width 10px · height 10px · margin calc(.675em - 5px) 2px 0 · border 1.5px solid var(--mfp-border-control) · border-radius 50%
+- FormularioTarefa: `.tk-whead`: gap 4px
+- FormularioTarefa: `.tk-block`: gap 12px · padding 16px · border 1px solid var(--mfp-border-default) · border-radius 20px
+- FormularioTarefa: `.tk-block__title`: margin 0 · font 700 16px/1.3 "DM Sans"
+- FormularioTarefa: `.tk-block .mfp-field-row .mfp-date-field__button` (min-width: 380px): gap 6px
+- FormularioTarefa: `.mfp-stat dd small`: font 500 13px/1.3 "DM Sans"
+- FormularioTarefa: `.tk-note`: margin 0 · font 400 14px/1.45 "DM Sans"
+- FormularioTarefa: `.tk-iconrow`: gap 12px
+- FormularioTarefa: `.tk-iconrow > .tk-iconpick`: margin-top 23px
+- FormularioTarefa: `.tk-iconpick`: width 48px · height 48px · border 1.5px solid var(--mfp-border-control) · border-radius 12px
+- FormularioTarefa: `.tk-iconpick svg`: width 24px · height 24px
+- FormularioTarefa: `.tk-icons`: gap 10px
+- FormularioTarefa: `.tk-stepper`: gap 10px
+- FormularioTarefa: `.tk-stepper__value`: min-width 44px · font 600 22px/1.2 "Fraunces", Georgia, "Times New Roman", serif
+- FormularioTarefa: `.tk-every`: gap 10px
+- FormularioTarefa: `.tk-weekdays`: gap 6px · max-width 400px
+- FormularioTarefa: `.tk-weekdays a`: height 44px · border 1.5px solid var(--mfp-border-control) · border-radius 999px · font 500 13px/1 "DM Sans"
+- FormularioTarefa: `.tk-order`: margin 0 · padding 0
+- FormularioTarefa: `.tk-balance`: gap 16px · padding 20px · border-radius 28px
+- FormularioTarefa: `.tk-balance > svg`: width 44px · height 44px
+- FormularioTarefa: `.tk-balance__value`: margin 0 · font 600 40px/1.05 "Fraunces", Georgia, "Times New Roman", serif
+- FormularioTarefa: `.tk-balance__label`: margin 2px 0 0 · font 500 14px/1.35 "DM Sans"
+- FormularioTarefa: `.tk-amount`: font 700 15px/1.3 "DM Sans"
+- FormularioTarefa: `.tk-rewards`: gap 12px
+- FormularioTarefa: `.tk-reward`: gap 12px · padding 16px · border 1px solid var(--mfp-border-default) · border-radius 20px
+- FormularioTarefa: `.tk-reward__top`: gap 12px
+- FormularioTarefa: `.tk-reward__id`: min-width 0
+- FormularioTarefa: `.tk-reward__id h3`: margin 0 0 6px · font 700 16px/1.3 "DM Sans"
+- FormularioTarefa: `.tk-reward__foot`: gap 10px · margin-top auto
+- FormularioTarefa: `.tk-reward__foot p`: margin 0 · font 500 13px/1.35 "DM Sans"
+- FormularioTarefa: `.tk-timer`: gap 20px · padding 20px 0
+- FormularioTarefa: `.tk-dial`: width 260px · height 260px
+- FormularioTarefa: `.tk-dial svg`: width 100% · height 100%
+- FormularioTarefa: `.tk-dial__time`: gap 4px
+- FormularioTarefa: `.tk-dial__time strong`: font 600 60px/1 "Fraunces", Georgia, "Times New Roman", serif
+- FormularioTarefa: `.tk-dial__time span`: font 500 14px/1.3 "DM Sans"
+- FormularioTarefa: `.tk-dial--plain`: height auto
+- FormularioTarefa: `.tk-dial--plain .tk-dial__time`: padding 40px 0
+- FormularioTarefa: `.tk-row`: gap 10px
+- FormularioTarefa: `.tk-cal`: gap 16px
+- FormularioTarefa: `.tk-cal .mfp-month-grid__day` (min-width: 840px): min-height 92px · padding 4px
+- FormularioTarefa: `.tk-list`: gap 8px · min-width 0
+- FormularioTarefa: `.tk-dayhead`: margin 0 · font 700 15px/1.3 "DM Sans"
+- FormularioTarefa: `.tk-cols`: gap 20px
+- FormularioTarefa: `.tk-cols` (min-width: 840px): gap 8px
+- FormularioTarefa: `.tk-cols .tk-list` (min-width: 840px): padding 8px 4px · border-radius 12px · min-height 420px
+- FormularioTarefa: `.tk-fact`: margin 0 · padding-block 6px · gap 12px · font 400 16px/1.45 "DM Sans"
+- FormularioTarefa: `.tk-fact svg`: width 22px · height 22px · margin-top 1px
+- FormularioTarefa: `.tk-fact small`: font 400 13px/1.4 "DM Sans"
+- FormularioTarefa: `.tk-sheet`: max-height 92%
+- FormularioTarefa: `.tk-steps`: margin 0 · padding-left 22px · gap 8px · font 400 15px/1.45 "DM Sans"
+- FormularioTarefa: `.mfp-snackbar__text:last-child`: padding-right 10px
+- FormularioTarefa: `.tk-system`: padding 64px 16px · gap 36px
+- FormularioTarefa: `.tk-system__clock`: margin 0 · font 600 72px/1 "Fraunces", Georgia, "Times New Roman", serif
+- FormularioTarefa: `.tk-system__clock span`: margin-top 8px · font 500 16px/1.3 "DM Sans"
+- FormularioTarefa: `.tk-notif`: width 100% · max-width 420px · gap 12px · padding 14px · border-radius 20px
+- FormularioTarefa: `.tk-notif img`: width 40px · height 40px
+- FormularioTarefa: `.tk-notif p`: margin 0 · font 700 16px/1.3 "DM Sans"
+- FormularioTarefa: `.tk-notif p + p`: font-size 14px
+
+**Capturas esperadas** (swift-snapshot-testing (scripts/snapshots.sh) e Maestro (simulador de referência); arquivo `ios-<id>-<tamanho>[-escuro].png`; roteiro em `06-qualidade/auditorias-de-desenvolvimento/08-tarefas-e-calendario/roteiro-de-captura.json`):
+
+| Captura | Tela e estado | Tamanhos | Observação |
+|---|---|---|---|
+| `caixa-tarefas-guardada` | CaixaTarefas `guardada` | compact | — |
+| `formulario-tarefa-modelo-repetido` | FormularioTarefa `modeloRepetido` | compact | — |
+| `formulario-tarefa-caixa-cheia` | FormularioTarefa `caixaCheia` | compact | — |
+
+**Decisões do responsável que valem aqui** ([registro de decisões](../../../../08-governanca/atas-e-decisoes/decisoes-de-implementacao.md); leia a linha inteira antes de implementar):
+
+- **DEC-001** (2026-12-11): No iOS, o app segue o protótipo e não os componentes do sistema: TopBar, TabBar e Dialog são do design system (o Dialog é apresentado como `fullScreenCover` com fundo transparente, não como `alert`)
+- **DEC-014** (2026-12-11): As margens de 36/32 pt das telas de entrada contam a partir da área segura (abaixo da barra de status); no Maestro, compara-se só a área do app, sem as barras
+- **DEC-120** (2026-12-13): (DEC-096 a DEC-119 são de outras threads.) Fuso horário no `servico-saude` (B3 e B4 do code review do PR 68): toda chamada a `/api/health` leva o cabeçalho `X-Time-Zone` com o fuso IANA do aparelho; sem ele vale `America/Sao_Paulo`, fuso inválido dá 400 `invalid-time-zone`. O serviço calcula hoje, o dia da semana e…
+- **DEC-121** (2026-12-13): Demais pontos do code review do PR 68 e perfil de saúde da r13: (1) o perfil de saúde (`RN-SAU-PROGRESSO-011`) mora no `servico-saude`, com a query `GetHealthProfile` e o command `UpdateHealthProfile`; `RecordBodyAssessment` troca `ageYears` por `birthDate` em `estimateInputs` e grava sexo e data no perfil (contrato…
+- **DEC-236** (2026-12-13): A sessão que nasce do login por senha é renovada pela API do Cognito (`REFRESH_TOKEN_AUTH`), não por `/oauth2/token`, nos três clientes. O cliente guarda de onde veio a sessão junto dos tokens _(vigente até a revisão do ADR-0066 (escolha delegada; o responsável pode desfazer))_
+- **DEC-333** (2026-12-14): **"Hoje" do diário e do cardápio é o dia do aparelho de quem chama (módulo 02, cardápio semanal).** Pedido do Guilherme na correção por capacidade: o `servico-alimentacao` deixa de decidir "data futura" (RN-ALI-DIARIO-005) e "semana passada" (RN-ALI-CARDAPIO-011) em UTC com um dia de folga. Como no `servico-saude` (…
+- **DEC-415** (2026-12-14): **Texto do aviso quando a atualização falha com dados na tela.** O APP-P-10 decidiu que o aviso aparece quando "a última atualização falhou ou está sem conexão", sem texto para a falha. Com conexão, uma atualização que falha (servidor fora, 5xx, rede sem internet) mantém os dados e mostra "Não foi possível atualizar…
+- **DEC-471** (2026-12-14): **iOS: família recém-criada que a leitura ainda não tem não devolve a "Criar sua família"; e a marca da conta nova é da sessão que aceitou os termos.** (1) Jornada 01 no iOS contra dev: `CreateFamily` aceito às 18:24:04,383 UTC e projetado às 18:24:05,58 a 05,61 (1,25 s); a aba Família, aberta nesse intervalo, leu o…
+- **DEC-569** (2026-12-17): **Três respostas do responsável sobre testes e divergências da execução de treino.** (1) Três casos deixam de pedir captura e seguem com o teste mockado, porque não têm desenho próprio: registrar pela tecla de envio (RF-SAU-EXECUCAO-002 C04), fim do descanso em segundo plano (RF-SAU-EXECUCAO-004 C03) e movimento red…
+- **DEC-1251** (2026-12-24): **Ajustes do módulo 08 aprovados (r05):** "Termina em" opcional em toda repetição pela data; tela própria da agenda por link, com dono, detalhe, trocar e tirar; "Devolver" e "Desfazer pulo" também nas opções da tarefa. Fecha as quatro lacunas da DEC-1250
+
+**Sempre:** textos em recurso traduzível en-US e pt-BR ([internacionalização](../../../../05-design/design-system/internacionalizacao.md)), quatro tamanhos de tela com ActionDock na ação primária ([adaptatividade](../../../../05-design/design-system/adaptatividade.md)), temas claro e escuro, tokens de [plataformas.md](../../../../05-design/design-system/plataformas.md).
+
+## 5. Regras de negócio
+
+| Regra | Texto |
+|---|---|
+| `RN-TAR-MODELO-001` | A **caixa de tarefas** é da família. Um modelo guarda tipo, título, ícone, descrição, repetição e partes do dia ou hora. Não guarda data nem membros. |
+| `RN-TAR-MODELO-002` | Dois modelos podem ter o mesmo título, mas o app avisa antes e oferece substituir. |
+
+Fonte: [regras de negócio da capacidade](../../../../01-requisitos-funcionais/08-tarefas-e-calendario/capacidades/caixa-de-tarefas/regras-de-negocio/README.md).
+
+## 6. Qualidade exigida
+
+- **RNF:** [RNF-CQRS-DISP-001](../../../../02-requisitos-nao-funcionais/02-por-componente/servicos-cqrs/README.md) (mais os transversais da matriz: RNF-SEG-008, RNF-OBS-001, RNF-OBS-003, RNF-USAB-001, RNF-USAB-003, RNF-COMPAT-004).
+- **ADRs:** [ADR-0086](../../../../03-arquitetura/01-sistema/02-decisoes-adr/0086-servico-de-tarefas-e-calendario.md) (aprovado).
+
+## 7. Critérios de aceite → testes
+
+| Critério | Sugestão | Camada (casos de teste do RF) | Teste esperado |
+|---|---|---|---|
+| C01 Guardar ao criar | cobre | Mockado, E2E | `codigo/apps/app-ios/Packages/Features/Caixa-de-tarefas/Tests/MFPFeatureCaixa-de-tarefasTests/RfTarModelo001Tests.swift` |
+| C02 Nome repetido | provável N/A | Mockado | `codigo/apps/app-ios/Packages/Features/Caixa-de-tarefas/Tests/MFPFeatureCaixa-de-tarefasTests/RfTarModelo001Tests.swift` |
+
+"Sugestão" é um palpite pelo texto do cenário: confirme. O que este componente não cobrir vira `N/A — motivo` na linha dele no registro. Cada teste se chama `[RF-TAR-MODELO-001] <título do cenário>`, para `grep -r RF-TAR-MODELO-001 codigo/` achar todos.
+
+- **Níveis:** unidade (Swift Testing) em `Tests/`; UI no simulador (local, MCP do Xcode, evidência no PR). Onde roda: Local simulador iOS ([estratégia de testes](../../../../06-qualidade/estrategia-de-testes/README.md)).
+- **Camadas:** a coluna Camada vem da tabela **Casos de teste** do RF, aprovada na revisão. Cada caso precisa de um teste nessa camada (no registro, a coluna `Nível` começa pelo nome da camada), e a auditoria de desenvolvimento confere.
+- **Verificar antes do PR:** `scripts/verify.sh` e testes no simulador (em `codigo/apps/app-ios`, Mac) ([comandos de verificação](../../../../07-devops/README.md#comandos-de-verificação-o-mesmo-que-o-ci-roda)).
+- **Registro de validação:** `06-qualidade/validacoes/08-tarefas-e-calendario/caixa-de-tarefas/RF-TAR-MODELO-001.md` (ainda não criado). Se não existir, o primeiro PR de código do RF cria com todos os componentes: `python3 -I 06-qualidade/validacoes/_ferramentas/validacao.py novo RF-TAR-MODELO-001 --componentes tar,and,ios,web`. Cada componente preenche as próprias linhas (`Componente` = `ios`), acrescenta a execução e, no fim, `revalidar` e `indice 08-tarefas-e-calendario --matriz` (`/validar-requisito`).
+- **Definition of Done:** [template de PR do componente](../../../../.github/PULL_REQUEST_TEMPLATE/app-ios.md); marque esta spec como `implementada` com `especificacao.py status`.
+
+## 8. Base desta spec
+
+Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validações). Se mudar, a spec fica desatualizada.
+
+| Tipo | Artefato | Hash |
+|---|---|---|
+| RF | `RF-TAR-MODELO-001` | `ffeec8a0aedc4534` |
+| Cenário | `Guardar ao criar` | `03199910c2888bd7` |
+| Cenário | `Nome repetido` | `41d8dcf8a83d8408` |
+| RN | `RN-TAR-MODELO-001` | `097be5b9d80edc86` |
+| RN | `RN-TAR-MODELO-002` | `5585df198afcf2a6` |
+| Contrato | `codigo/contratos/planner/commands/SaveTaskTemplate.v1.json` | `e15267bf00130fd2` |
+| Contrato | `codigo/contratos/planner/events/TaskTemplateSaved.v1.json` | `29f9b2b4e5185be5` |
+| Tela | `tarefas-e-calendario/CaixaTarefas` | `c34cd9342513e640` |
+| Tela | `tarefas-e-calendario/FormularioTarefa` | `d990e1dfafaff174` |
+| Componente | `ActionDock` | `d67f7589857e9fd0` |
+| Componente | `Avatar` | `6401c9f0d21fa338` |
+| Componente | `Banner` | `ccded58ba9b878c6` |
+| Componente | `Button` | `14619664fcc3d575` |
+| Componente | `Checkbox` | `ea5728feccf3b51b` |
+| Componente | `Chip` | `7b4bc821aeb40fc0` |
+| Componente | `DatePicker` | `c4b326c3acb4046a` |
+| Componente | `EmptyState` | `e81b481a75b072a7` |
+| Componente | `Field` | `d52ff7b13a7cc200` |
+| Componente | `IconButton` | `9f61e15a74322502` |
+| Componente | `ListItem` | `e28783b7588ad6d2` |
+| Componente | `NavigationRail` | `6018bfc482d1154d` |
+| Componente | `SegmentedControl` | `7abe6fd2d73d2460` |
+| Componente | `Sheet` | `3bc0c698c67722db` |
+| Componente | `Snackbar` | `4043294fb5739ed8` |
+| Componente | `TopBar` | `b587f4f3dccd38b7` |
+<!-- gerado:fim -->
+
+## Notas de implementação
+
+<!-- manual:inicio -->
+Escreva aqui decisões locais, desvios, links de PR e o que o próximo implementador precisa saber. Esta seção não é reescrita.
+<!-- manual:fim -->
+
+## Histórico
+
+| Data | Evento | Detalhe |
+|---|---|---|
+| 2026-12-24 | criada | gerada a partir do RF aprovado |

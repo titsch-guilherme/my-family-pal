@@ -167,6 +167,14 @@
     "web:admin-audit": {
       "plataforma": "web",
       "arquivo": "codigo/apps/web-admin-app/src/app/audit/texts.generated.ts"
+    },
+    "web:tasks": {
+      "plataforma": "web",
+      "arquivo": "codigo/apps/web-app/modules/tasks/src/adapters/inbound/ui/texts.generated.ts"
+    },
+    "web:calendar": {
+      "plataforma": "web",
+      "arquivo": "codigo/apps/web-app/modules/calendar/src/adapters/inbound/ui/texts.generated.ts"
     }
   },
   "grupos": {
@@ -596,6 +604,81 @@
       "telas": [
         "backoffice/Operadores"
       ]
+    },
+    "planner": {
+      "descricao": "Tarefas e calendário: textos usados nas duas áreas (membros, datas, repetição, falta de conexão).",
+      "telas": [
+        "tarefas/QuadroTarefas",
+        "tarefas/Calendario",
+        "tarefas/FormularioTarefa",
+        "tarefas/FormularioEvento"
+      ]
+    },
+    "tasks": {
+      "descricao": "Quadro de tarefas: rotinas, tarefas domésticas, tarefas livres, filtro, busca e ações de uma tarefa.",
+      "telas": [
+        "tarefas/QuadroTarefas"
+      ]
+    },
+    "taskForm": {
+      "descricao": "Criar e editar rotina ou tarefa doméstica.",
+      "telas": [
+        "tarefas/FormularioTarefa"
+      ]
+    },
+    "taskBox": {
+      "descricao": "Caixa de tarefas: modelos da família.",
+      "telas": [
+        "tarefas/CaixaTarefas"
+      ]
+    },
+    "timer": {
+      "descricao": "Cronômetro de uma tarefa com duração.",
+      "telas": [
+        "tarefas/Cronometro"
+      ]
+    },
+    "habit": {
+      "descricao": "Histórico de um hábito (rotina).",
+      "telas": [
+        "tarefas/Habito"
+      ]
+    },
+    "stars": {
+      "descricao": "Saldo e histórico de estrelas.",
+      "telas": [
+        "tarefas/Estrelas"
+      ]
+    },
+    "rewards": {
+      "descricao": "Recompensas: lista, resgate direto do adulto e pedido do membro.",
+      "telas": [
+        "tarefas/Recompensas"
+      ]
+    },
+    "calendar": {
+      "descricao": "Calendário da família: agenda, semana, mês, evento, filtro, busca e estado das agendas conectadas.",
+      "telas": [
+        "tarefas/Calendario"
+      ]
+    },
+    "eventForm": {
+      "descricao": "Criar e editar evento.",
+      "telas": [
+        "tarefas/FormularioEvento"
+      ]
+    },
+    "agendas": {
+      "descricao": "Agendas conectadas: Google e link público (iCloud, Outlook, outros).",
+      "telas": [
+        "tarefas/AgendasConectadas"
+      ]
+    },
+    "reminders": {
+      "descricao": "Lembretes: pedido de permissão, preferências e texto da notificação.",
+      "telas": [
+        "tarefas/Lembretes"
+      ]
     }
   },
   "textos": {
@@ -641,7 +724,9 @@
         "ios:goals",
         "web:goals",
         "ios:foods",
-        "ios:menu"
+        "ios:menu",
+        "web:tasks",
+        "web:calendar"
       ],
       "chaves": {
         "web:account": "profile.cancel"
@@ -668,7 +753,9 @@
         "android:goals",
         "ios:goals",
         "web:goals",
-        "ios:foods"
+        "ios:foods",
+        "web:tasks",
+        "web:calendar"
       ]
     },
     "common.close": {
@@ -695,7 +782,9 @@
         "ios:goals",
         "web:goals",
         "ios:foods",
-        "ios:menu"
+        "ios:menu",
+        "web:tasks",
+        "web:calendar"
       ]
     },
     "common.back": {
@@ -724,7 +813,9 @@
         "web:goals",
         "web:assistant",
         "ios:foods",
-        "ios:menu"
+        "ios:menu",
+        "web:tasks",
+        "web:calendar"
       ],
       "chaves": {
         "web:account": "profile.back"
@@ -756,7 +847,9 @@
         "ios:foods",
         "ios:menu",
         "android:workouts",
-        "ios:workouts"
+        "ios:workouts",
+        "web:tasks",
+        "web:calendar"
       ],
       "chaves": {
         "web:account": "start.retry"
@@ -827,7 +920,9 @@
         "android:menu",
         "ios:foods",
         "ios:menu",
-        "android:workouts"
+        "android:workouts",
+        "web:tasks",
+        "web:calendar"
       ]
     },
     "common.loading": {
@@ -853,7 +948,9 @@
         "android:goals",
         "android:workouts",
         "ios:goals",
-        "ios:workouts"
+        "ios:workouts",
+        "web:tasks",
+        "web:calendar"
       ]
     },
     "common.signOut": {
@@ -877,7 +974,9 @@
       "pt-BR": "(você)",
       "destinos": [
         "web:family",
-        "web:account"
+        "web:account",
+        "web:tasks",
+        "web:calendar"
       ],
       "chaves": {
         "web:family": "common.you",
@@ -927,7 +1026,9 @@
         "android:menu",
         "ios:foods",
         "ios:recipes",
-        "ios:menu"
+        "ios:menu",
+        "web:tasks",
+        "web:calendar"
       ]
     },
     "common.mainAction": {
@@ -4913,7 +5014,9 @@
         "web:family",
         "android:home",
         "ios:home",
-        "web:home"
+        "web:home",
+        "web:tasks",
+        "web:calendar"
       ]
     },
     "data.refreshing": {
@@ -4926,7 +5029,9 @@
         "web:family",
         "android:home",
         "ios:home",
-        "web:home"
+        "web:home",
+        "web:tasks",
+        "web:calendar"
       ]
     },
     "data.refreshed": {
@@ -4939,7 +5044,9 @@
         "web:family",
         "android:home",
         "ios:home",
-        "web:home"
+        "web:home",
+        "web:tasks",
+        "web:calendar"
       ]
     },
     "data.offlineShowing": {
@@ -4955,7 +5062,9 @@
         "web:family",
         "android:home",
         "ios:home",
-        "web:home"
+        "web:home",
+        "web:tasks",
+        "web:calendar"
       ]
     },
     "data.refreshFailedShowing": {
@@ -4971,7 +5080,9 @@
         "web:family",
         "android:home",
         "ios:home",
-        "web:home"
+        "web:home",
+        "web:tasks",
+        "web:calendar"
       ]
     },
     "data.offlinePull": {
@@ -4987,7 +5098,9 @@
         "web:family",
         "android:home",
         "ios:home",
-        "web:home"
+        "web:home",
+        "web:tasks",
+        "web:calendar"
       ]
     },
     "data.offlineAction": {
@@ -5000,7 +5113,9 @@
         "web:family",
         "android:home",
         "ios:home",
-        "web:home"
+        "web:home",
+        "web:tasks",
+        "web:calendar"
       ]
     },
     "nutrition.breakfast": {
@@ -14588,7 +14703,9 @@
         "web:workouts",
         "android:goals",
         "ios:goals",
-        "web:goals"
+        "web:goals",
+        "web:tasks",
+        "web:calendar"
       ]
     },
     "common.undo": {
@@ -14600,7 +14717,9 @@
         "web:workouts",
         "android:goals",
         "ios:goals",
-        "web:goals"
+        "web:goals",
+        "web:tasks",
+        "web:calendar"
       ]
     },
     "common.continue": {
@@ -14612,7 +14731,9 @@
         "web:workouts",
         "android:goals",
         "ios:goals",
-        "web:goals"
+        "web:goals",
+        "web:tasks",
+        "web:calendar"
       ]
     },
     "common.notNow": {
@@ -14624,7 +14745,9 @@
         "web:workouts",
         "android:goals",
         "ios:goals",
-        "web:goals"
+        "web:goals",
+        "web:tasks",
+        "web:calendar"
       ]
     },
     "common.edit": {
@@ -14636,7 +14759,9 @@
         "web:workouts",
         "android:goals",
         "ios:goals",
-        "web:goals"
+        "web:goals",
+        "web:tasks",
+        "web:calendar"
       ]
     },
     "common.discard": {
@@ -14660,7 +14785,9 @@
         "web:workouts",
         "android:goals",
         "ios:goals",
-        "web:goals"
+        "web:goals",
+        "web:tasks",
+        "web:calendar"
       ]
     },
     "common.optional": {
@@ -14672,7 +14799,9 @@
         "web:workouts",
         "android:goals",
         "ios:goals",
-        "web:goals"
+        "web:goals",
+        "web:tasks",
+        "web:calendar"
       ],
       "nota": "Depois do rótulo de um campo opcional."
     },
@@ -14685,7 +14814,9 @@
         "web:workouts",
         "android:goals",
         "ios:goals",
-        "web:goals"
+        "web:goals",
+        "web:tasks",
+        "web:calendar"
       ]
     },
     "common.gotIt": {
@@ -14697,7 +14828,9 @@
         "web:workouts",
         "android:goals",
         "ios:goals",
-        "web:goals"
+        "web:goals",
+        "web:tasks",
+        "web:calendar"
       ]
     },
     "family.memberHelp": {
@@ -20993,7 +21126,9 @@
       "pt-BR": "Escolher data",
       "destinos": [
         "web:goals",
-        "web:workouts"
+        "web:workouts",
+        "web:tasks",
+        "web:calendar"
       ]
     },
     "datePicker.today": {
@@ -21001,7 +21136,9 @@
       "pt-BR": "Hoje",
       "destinos": [
         "web:goals",
-        "web:workouts"
+        "web:workouts",
+        "web:tasks",
+        "web:calendar"
       ]
     },
     "datePicker.yesterday": {
@@ -21009,7 +21146,9 @@
       "pt-BR": "Ontem",
       "destinos": [
         "web:goals",
-        "web:workouts"
+        "web:workouts",
+        "web:tasks",
+        "web:calendar"
       ]
     },
     "datePicker.inOneMonth": {
@@ -21017,7 +21156,9 @@
       "pt-BR": "Em 1 mês",
       "destinos": [
         "web:goals",
-        "web:workouts"
+        "web:workouts",
+        "web:tasks",
+        "web:calendar"
       ]
     },
     "datePicker.inMonths": {
@@ -21028,7 +21169,9 @@
       ],
       "destinos": [
         "web:goals",
-        "web:workouts"
+        "web:workouts",
+        "web:tasks",
+        "web:calendar"
       ]
     },
     "datePicker.use": {
@@ -21039,7 +21182,9 @@
       ],
       "destinos": [
         "web:goals",
-        "web:workouts"
+        "web:workouts",
+        "web:tasks",
+        "web:calendar"
       ]
     },
     "datePicker.previousMonth": {
@@ -21047,7 +21192,9 @@
       "pt-BR": "Mês anterior",
       "destinos": [
         "web:goals",
-        "web:workouts"
+        "web:workouts",
+        "web:tasks",
+        "web:calendar"
       ]
     },
     "datePicker.nextMonth": {
@@ -21055,7 +21202,9 @@
       "pt-BR": "Próximo mês",
       "destinos": [
         "web:goals",
-        "web:workouts"
+        "web:workouts",
+        "web:tasks",
+        "web:calendar"
       ]
     },
     "datePicker.previousYear": {
@@ -21063,7 +21212,9 @@
       "pt-BR": "Ano anterior",
       "destinos": [
         "web:goals",
-        "web:workouts"
+        "web:workouts",
+        "web:tasks",
+        "web:calendar"
       ]
     },
     "datePicker.nextYear": {
@@ -21071,7 +21222,9 @@
       "pt-BR": "Próximo ano",
       "destinos": [
         "web:goals",
-        "web:workouts"
+        "web:workouts",
+        "web:tasks",
+        "web:calendar"
       ]
     },
     "datePicker.chooseMonth": {
@@ -21079,7 +21232,9 @@
       "pt-BR": "Escolher mês e ano",
       "destinos": [
         "web:goals",
-        "web:workouts"
+        "web:workouts",
+        "web:tasks",
+        "web:calendar"
       ]
     },
     "datePicker.typeDate": {
@@ -21087,7 +21242,9 @@
       "pt-BR": "Digitar",
       "destinos": [
         "web:goals",
-        "web:workouts"
+        "web:workouts",
+        "web:tasks",
+        "web:calendar"
       ]
     },
     "datePicker.calendar": {
@@ -21095,7 +21252,9 @@
       "pt-BR": "Calendário",
       "destinos": [
         "web:goals",
-        "web:workouts"
+        "web:workouts",
+        "web:tasks",
+        "web:calendar"
       ]
     },
     "datePicker.mask": {
@@ -21103,7 +21262,9 @@
       "pt-BR": "dd/mm/aaaa",
       "destinos": [
         "web:goals",
-        "web:workouts"
+        "web:workouts",
+        "web:tasks",
+        "web:calendar"
       ],
       "nota": "Máscara de digitação da data no idioma (DS-COMP-DATEPICKER, Digitar)."
     },
@@ -21112,21 +21273,27 @@
       "pt-BR": "Informe uma data válida.",
       "destinos": [
         "web:goals",
-        "web:workouts"
+        "web:workouts",
+        "web:tasks",
+        "web:calendar"
       ]
     },
     "datePicker.noteNoFuture": {
       "en-US": "Future dates can't be chosen.",
       "pt-BR": "Datas futuras não podem ser escolhidas.",
       "destinos": [
-        "web:goals"
+        "web:goals",
+        "web:tasks",
+        "web:calendar"
       ]
     },
     "datePicker.noteFutureOnly": {
       "en-US": "Only dates after today can be chosen.",
       "pt-BR": "Só datas depois de hoje podem ser escolhidas.",
       "destinos": [
-        "web:goals"
+        "web:goals",
+        "web:tasks",
+        "web:calendar"
       ]
     },
     "datePicker.dayToday": {
@@ -21137,7 +21304,9 @@
       ],
       "destinos": [
         "web:goals",
-        "web:workouts"
+        "web:workouts",
+        "web:tasks",
+        "web:calendar"
       ],
       "nota": "Rótulo acessível do dia atual na grade: day é a data por extenso."
     },
@@ -27356,6 +27525,4459 @@
       "pt-BR": "Cada cliente age sempre como o operador que fez o login, com o papel dele. Não existe chave de serviço com acesso próprio.",
       "destinos": [
         "web:admin-operators"
+      ]
+    },
+    "planner.wholeFamily": {
+      "en-US": "Whole family",
+      "pt-BR": "Família toda",
+      "destinos": [
+        "web:tasks",
+        "web:calendar"
+      ]
+    },
+    "planner.members": {
+      "en-US": "Members",
+      "pt-BR": "Membros",
+      "destinos": [
+        "web:tasks",
+        "web:calendar"
+      ]
+    },
+    "planner.name": {
+      "en-US": "Title",
+      "pt-BR": "Título",
+      "destinos": [
+        "web:tasks",
+        "web:calendar"
+      ]
+    },
+    "planner.titleRequired": {
+      "en-US": "Enter a title.",
+      "pt-BR": "Escreva um título.",
+      "destinos": [
+        "web:tasks",
+        "web:calendar"
+      ]
+    },
+    "planner.details": {
+      "en-US": "Details",
+      "pt-BR": "Detalhes",
+      "destinos": [
+        "web:tasks",
+        "web:calendar"
+      ]
+    },
+    "planner.notes": {
+      "en-US": "Notes",
+      "pt-BR": "Notas",
+      "destinos": [
+        "web:tasks",
+        "web:calendar"
+      ]
+    },
+    "planner.everyLabel": {
+      "en-US": "Every",
+      "pt-BR": "A cada",
+      "destinos": [
+        "web:tasks",
+        "web:calendar"
+      ]
+    },
+    "planner.unitDays": {
+      "en-US": "days",
+      "pt-BR": "dias",
+      "destinos": [
+        "web:tasks",
+        "web:calendar"
+      ]
+    },
+    "planner.unitWeeks": {
+      "en-US": "weeks",
+      "pt-BR": "semanas",
+      "destinos": [
+        "web:tasks",
+        "web:calendar"
+      ]
+    },
+    "planner.unitMonths": {
+      "en-US": "months",
+      "pt-BR": "meses",
+      "destinos": [
+        "web:tasks",
+        "web:calendar"
+      ]
+    },
+    "planner.unitYears": {
+      "en-US": "years",
+      "pt-BR": "anos",
+      "destinos": [
+        "web:tasks",
+        "web:calendar"
+      ]
+    },
+    "planner.endsOn": {
+      "en-US": "Ends on",
+      "pt-BR": "Termina em",
+      "destinos": [
+        "web:tasks",
+        "web:calendar"
+      ]
+    },
+    "planner.noEnd": {
+      "en-US": "No end",
+      "pt-BR": "Sem fim",
+      "destinos": [
+        "web:tasks",
+        "web:calendar"
+      ]
+    },
+    "planner.weekdays": {
+      "en-US": "Days of the week",
+      "pt-BR": "Dias da semana",
+      "destinos": [
+        "web:tasks",
+        "web:calendar"
+      ]
+    },
+    "planner.intervalLess": {
+      "en-US": "Decrease the interval",
+      "pt-BR": "Diminuir o intervalo",
+      "destinos": [
+        "web:tasks",
+        "web:calendar"
+      ]
+    },
+    "planner.intervalMore": {
+      "en-US": "Increase the interval",
+      "pt-BR": "Aumentar o intervalo",
+      "destinos": [
+        "web:tasks",
+        "web:calendar"
+      ]
+    },
+    "planner.endAfterDate": {
+      "en-US": "The end must be after {date}.",
+      "pt-BR": "O fim precisa ser depois de {date}.",
+      "parametros": [
+        "date"
+      ],
+      "destinos": [
+        "web:tasks",
+        "web:calendar"
+      ]
+    },
+    "planner.fieldValue": {
+      "en-US": "{field}: {value}",
+      "pt-BR": "{field}: {value}",
+      "parametros": [
+        "field",
+        "value"
+      ],
+      "destinos": [
+        "web:tasks",
+        "web:calendar"
+      ],
+      "nota": "Nome acessível de um campo que abre um seletor: lê o campo e o valor escolhido."
+    },
+    "planner.keepEditing": {
+      "en-US": "Keep editing",
+      "pt-BR": "Continuar aqui",
+      "destinos": [
+        "web:tasks",
+        "web:calendar"
+      ]
+    },
+    "planner.leaveTitle": {
+      "en-US": "Leave without saving?",
+      "pt-BR": "Sair sem salvar?",
+      "destinos": [
+        "web:tasks",
+        "web:calendar"
+      ]
+    },
+    "planner.leave": {
+      "en-US": "Leave without saving",
+      "pt-BR": "Sair sem salvar",
+      "destinos": [
+        "web:tasks",
+        "web:calendar"
+      ]
+    },
+    "planner.offlineForm": {
+      "en-US": "You're offline. What you filled in is still here: try saving again when you're back.",
+      "pt-BR": "Você está sem conexão. O que você preencheu continua aqui: tente salvar de novo quando voltar.",
+      "destinos": [
+        "web:tasks",
+        "web:calendar"
+      ]
+    },
+    "planner.timeRange": {
+      "en-US": "{start} to {end}",
+      "pt-BR": "{start} às {end}",
+      "parametros": [
+        "start",
+        "end"
+      ],
+      "destinos": [
+        "web:tasks",
+        "web:calendar"
+      ]
+    },
+    "planner.previous": {
+      "en-US": "Previous",
+      "pt-BR": "Anterior",
+      "destinos": [
+        "web:tasks",
+        "web:calendar"
+      ]
+    },
+    "planner.next": {
+      "en-US": "Next",
+      "pt-BR": "Próximo",
+      "destinos": [
+        "web:tasks",
+        "web:calendar"
+      ]
+    },
+    "planner.deviceOnly": {
+      "en-US": "Only on this device.",
+      "pt-BR": "Vale só neste aparelho.",
+      "destinos": [
+        "web:tasks",
+        "web:calendar"
+      ]
+    },
+    "planner.repeat": {
+      "en-US": "Repeat",
+      "pt-BR": "Repetir",
+      "destinos": [
+        "web:tasks",
+        "web:calendar"
+      ]
+    },
+    "planner.start": {
+      "en-US": "Start",
+      "pt-BR": "Início",
+      "destinos": [
+        "web:tasks",
+        "web:calendar"
+      ]
+    },
+    "planner.startTime": {
+      "en-US": "Start time",
+      "pt-BR": "Hora de início",
+      "destinos": [
+        "web:tasks",
+        "web:calendar"
+      ]
+    },
+    "planner.filterOnly": {
+      "en-US": "Filter: only {names}",
+      "pt-BR": "Filtro: só {names}",
+      "parametros": [
+        "names"
+      ],
+      "destinos": [
+        "web:tasks",
+        "web:calendar"
+      ]
+    },
+    "planner.clearFilters": {
+      "en-US": "Clear filters",
+      "pt-BR": "Limpar filtros",
+      "destinos": [
+        "web:tasks",
+        "web:calendar"
+      ]
+    },
+    "planner.filter": {
+      "en-US": "Filter",
+      "pt-BR": "Filtrar",
+      "destinos": [
+        "web:tasks",
+        "web:calendar"
+      ]
+    },
+    "planner.filterOn": {
+      "en-US": "Filter on",
+      "pt-BR": "Filtro ligado",
+      "destinos": [
+        "web:tasks",
+        "web:calendar"
+      ]
+    },
+    "planner.moreOptions": {
+      "en-US": "More options",
+      "pt-BR": "Mais opções",
+      "destinos": [
+        "web:tasks",
+        "web:calendar"
+      ]
+    },
+    "planner.todayDate": {
+      "en-US": "Today, {date}",
+      "pt-BR": "Hoje, {date}",
+      "parametros": [
+        "date"
+      ],
+      "destinos": [
+        "web:tasks",
+        "web:calendar"
+      ]
+    },
+    "planner.choreKind": {
+      "en-US": "Chore",
+      "pt-BR": "Tarefa doméstica",
+      "destinos": [
+        "web:tasks",
+        "web:calendar"
+      ]
+    },
+    "planner.routineKind": {
+      "en-US": "Routine",
+      "pt-BR": "Rotina",
+      "destinos": [
+        "web:tasks",
+        "web:calendar"
+      ]
+    },
+    "planner.morning": {
+      "en-US": "Morning",
+      "pt-BR": "Manhã",
+      "destinos": [
+        "web:tasks",
+        "web:calendar"
+      ]
+    },
+    "planner.afternoon": {
+      "en-US": "Afternoon",
+      "pt-BR": "Tarde",
+      "destinos": [
+        "web:tasks",
+        "web:calendar"
+      ]
+    },
+    "planner.evening": {
+      "en-US": "Evening",
+      "pt-BR": "Noite",
+      "destinos": [
+        "web:tasks",
+        "web:calendar"
+      ]
+    },
+    "planner.noRepeat": {
+      "en-US": "Doesn't repeat",
+      "pt-BR": "Sem repetição",
+      "destinos": [
+        "web:tasks",
+        "web:calendar"
+      ]
+    },
+    "planner.everyDay": {
+      "en-US": "every day",
+      "pt-BR": "todo dia",
+      "destinos": [
+        "web:tasks",
+        "web:calendar"
+      ]
+    },
+    "planner.everyWeekday": {
+      "en-US": "every {days}",
+      "pt-BR": "toda {days}",
+      "parametros": [
+        "days"
+      ],
+      "destinos": [
+        "web:tasks",
+        "web:calendar"
+      ],
+      "nota": "De segunda a sexta-feira. Sábado e domingo usam everyWeekendDay."
+    },
+    "planner.everyWeekendDay": {
+      "en-US": "every {days}",
+      "pt-BR": "todo {days}",
+      "parametros": [
+        "days"
+      ],
+      "destinos": [
+        "web:tasks",
+        "web:calendar"
+      ]
+    },
+    "planner.everyNDays": {
+      "en-US": "every {n} days",
+      "pt-BR": "a cada {n} dias",
+      "parametros": [
+        "n:number"
+      ],
+      "destinos": [
+        "web:tasks",
+        "web:calendar"
+      ]
+    },
+    "planner.everyNWeeks": {
+      "en-US": "every {n} weeks, on {days}",
+      "pt-BR": "a cada {n} semanas, {days}",
+      "parametros": [
+        "n:number",
+        "days"
+      ],
+      "destinos": [
+        "web:tasks",
+        "web:calendar"
+      ]
+    },
+    "planner.everyMonth": {
+      "en-US": "every month, on day {day}",
+      "pt-BR": "todo mês, no dia {day}",
+      "parametros": [
+        "day"
+      ],
+      "destinos": [
+        "web:tasks",
+        "web:calendar"
+      ]
+    },
+    "planner.everyNMonths": {
+      "en-US": "every {n} months, on day {day}",
+      "pt-BR": "a cada {n} meses, no dia {day}",
+      "parametros": [
+        "n:number",
+        "day"
+      ],
+      "destinos": [
+        "web:tasks",
+        "web:calendar"
+      ]
+    },
+    "planner.everyYear": {
+      "en-US": "every year, on {date}",
+      "pt-BR": "todo ano, em {date}",
+      "parametros": [
+        "date"
+      ],
+      "destinos": [
+        "web:tasks",
+        "web:calendar"
+      ]
+    },
+    "planner.everyNYears": {
+      "en-US": "every {n} years, on {date}",
+      "pt-BR": "a cada {n} anos, em {date}",
+      "parametros": [
+        "n:number",
+        "date"
+      ],
+      "destinos": [
+        "web:tasks",
+        "web:calendar"
+      ]
+    },
+    "planner.sinceDate": {
+      "en-US": "Since {date}",
+      "pt-BR": "Desde {date}",
+      "parametros": [
+        "date"
+      ],
+      "destinos": [
+        "web:tasks",
+        "web:calendar"
+      ]
+    },
+    "planner.deleteItemTitle": {
+      "en-US": "Delete “{title}”?",
+      "pt-BR": "Excluir “{title}”?",
+      "parametros": [
+        "title"
+      ],
+      "destinos": [
+        "web:tasks",
+        "web:calendar"
+      ]
+    },
+    "planner.onlyThisToday": {
+      "en-US": "Only this one, today",
+      "pt-BR": "Só este, de hoje",
+      "destinos": [
+        "web:tasks",
+        "web:calendar"
+      ]
+    },
+    "planner.participants": {
+      "en-US": "Participants",
+      "pt-BR": "Participantes",
+      "destinos": [
+        "web:tasks",
+        "web:calendar"
+      ]
+    },
+    "tasks.title": {
+      "en-US": "Tasks",
+      "pt-BR": "Tarefas",
+      "destinos": [
+        "web:tasks"
+      ]
+    },
+    "tasks.whose": {
+      "en-US": "Whose tasks",
+      "pt-BR": "De quem são as tarefas",
+      "destinos": [
+        "web:tasks"
+      ]
+    },
+    "tasks.openColumn": {
+      "en-US": "Up for grabs",
+      "pt-BR": "Livres",
+      "destinos": [
+        "web:tasks"
+      ]
+    },
+    "tasks.openHint": {
+      "en-US": "For whoever can do it",
+      "pt-BR": "Para quem puder fazer",
+      "destinos": [
+        "web:tasks"
+      ]
+    },
+    "tasks.openTasks": {
+      "en-US": "Open tasks",
+      "pt-BR": "Tarefas livres",
+      "destinos": [
+        "web:tasks"
+      ]
+    },
+    "tasks.tasksOf": {
+      "en-US": "{name}'s tasks",
+      "pt-BR": "Tarefas de {name}",
+      "parametros": [
+        "name"
+      ],
+      "destinos": [
+        "web:tasks"
+      ]
+    },
+    "tasks.progress": {
+      "en-US": "{done} of {total}",
+      "pt-BR": "{done} de {total}",
+      "parametros": [
+        "done:number",
+        "total:number"
+      ],
+      "destinos": [
+        "web:tasks"
+      ]
+    },
+    "tasks.progressLabel": {
+      "en-US": "{name}: {done} of {total} tasks done",
+      "pt-BR": "{name}: {done} de {total} tarefas feitas",
+      "parametros": [
+        "name",
+        "done:number",
+        "total:number"
+      ],
+      "destinos": [
+        "web:tasks"
+      ]
+    },
+    "tasks.pendingSection": {
+      "en-US": "Overdue",
+      "pt-BR": "Pendentes",
+      "destinos": [
+        "web:tasks"
+      ]
+    },
+    "tasks.noDate": {
+      "en-US": "No date",
+      "pt-BR": "Sem data",
+      "destinos": [
+        "web:tasks"
+      ]
+    },
+    "tasks.minutes": {
+      "en-US": "{n} min",
+      "pt-BR": "{n} min",
+      "parametros": [
+        "n:number"
+      ],
+      "destinos": [
+        "web:tasks"
+      ]
+    },
+    "tasks.starsWord": {
+      "en-US": "stars",
+      "pt-BR": "estrelas",
+      "destinos": [
+        "web:tasks"
+      ]
+    },
+    "tasks.starWord": {
+      "en-US": "star",
+      "pt-BR": "estrela",
+      "destinos": [
+        "web:tasks"
+      ]
+    },
+    "tasks.starsCount": {
+      "en-US": "{n} stars",
+      "pt-BR": "{n} estrelas",
+      "parametros": [
+        "n:number"
+      ],
+      "destinos": [
+        "web:tasks"
+      ]
+    },
+    "tasks.starCount": {
+      "en-US": "{n} star",
+      "pt-BR": "{n} estrela",
+      "parametros": [
+        "n:number"
+      ],
+      "destinos": [
+        "web:tasks"
+      ]
+    },
+    "tasks.taskCount": {
+      "en-US": "{n} tasks",
+      "pt-BR": "{n} tarefas",
+      "parametros": [
+        "n:number"
+      ],
+      "destinos": [
+        "web:tasks"
+      ]
+    },
+    "tasks.taskCountOne": {
+      "en-US": "1 task",
+      "pt-BR": "1 tarefa",
+      "destinos": [
+        "web:tasks"
+      ]
+    },
+    "tasks.mark": {
+      "en-US": "Mark {title} as done",
+      "pt-BR": "Marcar {title} como feita",
+      "parametros": [
+        "title"
+      ],
+      "destinos": [
+        "web:tasks"
+      ]
+    },
+    "tasks.unmarkLabel": {
+      "en-US": "Mark {title} as not done",
+      "pt-BR": "Desmarcar {title}",
+      "parametros": [
+        "title"
+      ],
+      "destinos": [
+        "web:tasks"
+      ]
+    },
+    "tasks.openTimer": {
+      "en-US": "Timer for {title}",
+      "pt-BR": "Cronômetro de {title}",
+      "parametros": [
+        "title"
+      ],
+      "destinos": [
+        "web:tasks"
+      ]
+    },
+    "tasks.addTask": {
+      "en-US": "Add task",
+      "pt-BR": "Adicionar tarefa",
+      "destinos": [
+        "web:tasks"
+      ]
+    },
+    "tasks.emptyTitle": {
+      "en-US": "Start with your first task",
+      "pt-BR": "Comece pela primeira tarefa",
+      "destinos": [
+        "web:tasks"
+      ]
+    },
+    "tasks.emptyRoutineLead": {
+      "en-US": "A",
+      "pt-BR": "Uma",
+      "destinos": [
+        "web:tasks"
+      ]
+    },
+    "tasks.emptyRoutineWord": {
+      "en-US": "routine",
+      "pt-BR": "rotina",
+      "destinos": [
+        "web:tasks"
+      ]
+    },
+    "tasks.emptyRoutineBody": {
+      "en-US": "is a habit, like brushing teeth: if it goes by, it comes back next time. A",
+      "pt-BR": "é um hábito, como escovar os dentes: se passar em branco, volta na próxima vez. Uma",
+      "destinos": [
+        "web:tasks"
+      ]
+    },
+    "tasks.emptyChoreWord": {
+      "en-US": "chore",
+      "pt-BR": "tarefa doméstica",
+      "destinos": [
+        "web:tasks"
+      ]
+    },
+    "tasks.emptyChoreBody": {
+      "en-US": "needs to get done, like taking out the trash: it stays overdue until someone does it.",
+      "pt-BR": "precisa ser feita, como levar o lixo: fica pendente até alguém fazer.",
+      "destinos": [
+        "web:tasks"
+      ]
+    },
+    "tasks.createRoutine": {
+      "en-US": "Create a routine",
+      "pt-BR": "Criar uma rotina",
+      "destinos": [
+        "web:tasks"
+      ]
+    },
+    "tasks.createChore": {
+      "en-US": "Create a chore",
+      "pt-BR": "Criar uma tarefa doméstica",
+      "destinos": [
+        "web:tasks"
+      ]
+    },
+    "tasks.doneBy": {
+      "en-US": "Done by {name}",
+      "pt-BR": "Feita por {name}",
+      "parametros": [
+        "name"
+      ],
+      "destinos": [
+        "web:tasks"
+      ]
+    },
+    "tasks.doneBySentence": {
+      "en-US": "Done by {name}.",
+      "pt-BR": "Feita por {name}.",
+      "parametros": [
+        "name"
+      ],
+      "destinos": [
+        "web:tasks"
+      ]
+    },
+    "tasks.whoDid": {
+      "en-US": "Who did “{title}”?",
+      "pt-BR": "Quem fez “{title}”?",
+      "parametros": [
+        "title"
+      ],
+      "destinos": [
+        "web:tasks"
+      ]
+    },
+    "tasks.starsGoTo": {
+      "en-US": "The {n} stars go to whoever did it.",
+      "pt-BR": "As {n} estrelas vão para quem fez.",
+      "parametros": [
+        "n:number"
+      ],
+      "destinos": [
+        "web:tasks"
+      ]
+    },
+    "tasks.starGoesTo": {
+      "en-US": "The star goes to whoever did it.",
+      "pt-BR": "A estrela vai para quem fez.",
+      "destinos": [
+        "web:tasks"
+      ]
+    },
+    "tasks.takenToast": {
+      "en-US": "“{title}” is yours this time.",
+      "pt-BR": "“{title}” é sua desta vez.",
+      "parametros": [
+        "title"
+      ],
+      "destinos": [
+        "web:tasks"
+      ]
+    },
+    "tasks.giveBack": {
+      "en-US": "Give back",
+      "pt-BR": "Devolver",
+      "destinos": [
+        "web:tasks"
+      ]
+    },
+    "tasks.alreadyTaken": {
+      "en-US": "{name} already took this task.",
+      "pt-BR": "{name} já pegou esta tarefa.",
+      "parametros": [
+        "name"
+      ],
+      "destinos": [
+        "web:tasks"
+      ]
+    },
+    "tasks.allDone": {
+      "en-US": "All done for today!",
+      "pt-BR": "Tudo feito hoje!",
+      "destinos": [
+        "web:tasks"
+      ]
+    },
+    "tasks.allDoneCount": {
+      "en-US": "{done} of {total}, {name}.",
+      "pt-BR": "{done} de {total}, {name}.",
+      "parametros": [
+        "done:number",
+        "total:number",
+        "name"
+      ],
+      "destinos": [
+        "web:tasks"
+      ]
+    },
+    "tasks.rotation": {
+      "en-US": "Rotation",
+      "pt-BR": "Revezamento",
+      "destinos": [
+        "web:tasks"
+      ]
+    },
+    "tasks.notYet": {
+      "en-US": "It's not that day yet",
+      "pt-BR": "Ainda não chegou o dia",
+      "destinos": [
+        "web:tasks"
+      ]
+    },
+    "tasks.pastHint": {
+      "en-US": "Forgot to mark something? You can fix the last 7 days.",
+      "pt-BR": "Esqueceu de marcar algo? Dá para corrigir os últimos 7 dias.",
+      "destinos": [
+        "web:tasks"
+      ]
+    },
+    "tasks.doneMark": {
+      "en-US": "(done)",
+      "pt-BR": "(feita)",
+      "destinos": [
+        "web:tasks"
+      ]
+    },
+    "tasks.filterNote": {
+      "en-US": "Only on this device. The day's progress doesn't change.",
+      "pt-BR": "Vale só neste aparelho. O progresso do dia não muda.",
+      "destinos": [
+        "web:tasks"
+      ]
+    },
+    "tasks.filterTitle": {
+      "en-US": "What to show",
+      "pt-BR": "O que mostrar",
+      "destinos": [
+        "web:tasks"
+      ]
+    },
+    "tasks.showCompleted": {
+      "en-US": "Completed",
+      "pt-BR": "Concluídas",
+      "destinos": [
+        "web:tasks"
+      ]
+    },
+    "tasks.showSkipped": {
+      "en-US": "Skipped",
+      "pt-BR": "Puladas",
+      "destinos": [
+        "web:tasks"
+      ]
+    },
+    "tasks.showTasks": {
+      "en-US": "Show tasks",
+      "pt-BR": "Mostrar tarefas",
+      "destinos": [
+        "web:tasks"
+      ]
+    },
+    "tasks.filterHides": {
+      "en-US": "Filter: no completed and no skipped",
+      "pt-BR": "Filtro: sem concluídas e sem puladas",
+      "destinos": [
+        "web:tasks"
+      ]
+    },
+    "tasks.filterHidesCompleted": {
+      "en-US": "Filter: no completed",
+      "pt-BR": "Filtro: sem concluídas",
+      "destinos": [
+        "web:tasks"
+      ]
+    },
+    "tasks.filterHidesSkipped": {
+      "en-US": "Filter: no skipped",
+      "pt-BR": "Filtro: sem puladas",
+      "destinos": [
+        "web:tasks"
+      ]
+    },
+    "tasks.search": {
+      "en-US": "Search tasks",
+      "pt-BR": "Buscar tarefa",
+      "destinos": [
+        "web:tasks"
+      ]
+    },
+    "tasks.searchHint": {
+      "en-US": "Name or description",
+      "pt-BR": "Nome ou descrição",
+      "destinos": [
+        "web:tasks"
+      ]
+    },
+    "tasks.nextOn": {
+      "en-US": "next: {date}",
+      "pt-BR": "próxima: {date}",
+      "parametros": [
+        "date"
+      ],
+      "destinos": [
+        "web:tasks"
+      ]
+    },
+    "tasks.rotationOf": {
+      "en-US": "{names} rotate",
+      "pt-BR": "Revezamento de {names}",
+      "parametros": [
+        "names"
+      ],
+      "destinos": [
+        "web:tasks"
+      ]
+    },
+    "tasks.searchEmpty": {
+      "en-US": "Nothing with that name",
+      "pt-BR": "Nada com esse nome",
+      "destinos": [
+        "web:tasks"
+      ]
+    },
+    "tasks.searchCreateBody": {
+      "en-US": "You can create a task called “{title}”.",
+      "pt-BR": "Você pode criar uma tarefa chamada “{title}”.",
+      "parametros": [
+        "title"
+      ],
+      "destinos": [
+        "web:tasks"
+      ]
+    },
+    "tasks.searchCreate": {
+      "en-US": "Create “{title}”",
+      "pt-BR": "Criar “{title}”",
+      "parametros": [
+        "title"
+      ],
+      "destinos": [
+        "web:tasks"
+      ]
+    },
+    "tasks.skipOnce": {
+      "en-US": "Skip this time",
+      "pt-BR": "Pular desta vez",
+      "destinos": [
+        "web:tasks"
+      ]
+    },
+    "tasks.backOn": {
+      "en-US": "Back on {date}",
+      "pt-BR": "Volta {date}",
+      "parametros": [
+        "date"
+      ],
+      "destinos": [
+        "web:tasks"
+      ]
+    },
+    "tasks.backTomorrow": {
+      "en-US": "Back tomorrow",
+      "pt-BR": "Volta amanhã",
+      "destinos": [
+        "web:tasks"
+      ]
+    },
+    "tasks.reassign": {
+      "en-US": "Give to someone else",
+      "pt-BR": "Passar para outra pessoa",
+      "destinos": [
+        "web:tasks"
+      ]
+    },
+    "tasks.reassignHint": {
+      "en-US": "Just this time",
+      "pt-BR": "Só desta vez",
+      "destinos": [
+        "web:tasks"
+      ]
+    },
+    "tasks.openTimerAction": {
+      "en-US": "Open timer",
+      "pt-BR": "Abrir cronômetro",
+      "destinos": [
+        "web:tasks"
+      ]
+    },
+    "tasks.startTimer": {
+      "en-US": "Start timer",
+      "pt-BR": "Iniciar cronômetro",
+      "destinos": [
+        "web:tasks"
+      ]
+    },
+    "tasks.inMorning": {
+      "en-US": "in the morning",
+      "pt-BR": "de manhã",
+      "destinos": [
+        "web:tasks"
+      ]
+    },
+    "tasks.inAfternoon": {
+      "en-US": "in the afternoon",
+      "pt-BR": "à tarde",
+      "destinos": [
+        "web:tasks"
+      ]
+    },
+    "tasks.atNight": {
+      "en-US": "at night",
+      "pt-BR": "à noite",
+      "destinos": [
+        "web:tasks"
+      ]
+    },
+    "tasks.streak": {
+      "en-US": "{n} in a row",
+      "pt-BR": "{n} seguidas",
+      "parametros": [
+        "n:number"
+      ],
+      "destinos": [
+        "web:tasks"
+      ]
+    },
+    "tasks.streakOne": {
+      "en-US": "1 in a row",
+      "pt-BR": "1 seguida",
+      "destinos": [
+        "web:tasks"
+      ]
+    },
+    "tasks.pendingSince": {
+      "en-US": "overdue since {date}",
+      "pt-BR": "pendente desde {date}",
+      "parametros": [
+        "date"
+      ],
+      "destinos": [
+        "web:tasks"
+      ]
+    },
+    "tasks.countsToday": {
+      "en-US": "Counts for today",
+      "pt-BR": "Conta no dia de hoje",
+      "destinos": [
+        "web:tasks"
+      ]
+    },
+    "tasks.changeDate": {
+      "en-US": "Change the date",
+      "pt-BR": "Mudar a data",
+      "destinos": [
+        "web:tasks"
+      ]
+    },
+    "tasks.openChore": {
+      "en-US": "Open chore",
+      "pt-BR": "Tarefa doméstica livre",
+      "destinos": [
+        "web:tasks"
+      ]
+    },
+    "tasks.openTask": {
+      "en-US": "Open task",
+      "pt-BR": "Tarefa livre",
+      "destinos": [
+        "web:tasks"
+      ]
+    },
+    "tasks.countsForYou": {
+      "en-US": "Counts for you",
+      "pt-BR": "Conta para você",
+      "destinos": [
+        "web:tasks"
+      ]
+    },
+    "tasks.take": {
+      "en-US": "Take it",
+      "pt-BR": "Pegar para mim",
+      "destinos": [
+        "web:tasks"
+      ]
+    },
+    "tasks.yoursThisTime": {
+      "en-US": "yours this time",
+      "pt-BR": "é sua desta vez",
+      "destinos": [
+        "web:tasks"
+      ]
+    },
+    "tasks.giveBackHint": {
+      "en-US": "Goes back to “Up for grabs”, for whoever can do it",
+      "pt-BR": "Volta para “Livres”, para quem puder fazer",
+      "destinos": [
+        "web:tasks"
+      ]
+    },
+    "tasks.skippedMark": {
+      "en-US": "Skipped",
+      "pt-BR": "Pulada",
+      "destinos": [
+        "web:tasks"
+      ]
+    },
+    "tasks.skippedThisTime": {
+      "en-US": "skipped this time",
+      "pt-BR": "pulada desta vez",
+      "destinos": [
+        "web:tasks"
+      ]
+    },
+    "tasks.undoSkip": {
+      "en-US": "Undo skip",
+      "pt-BR": "Desfazer pulo",
+      "destinos": [
+        "web:tasks"
+      ]
+    },
+    "tasks.undoSkipHint": {
+      "en-US": "Goes back to today's list",
+      "pt-BR": "Volta a ficar por fazer hoje",
+      "destinos": [
+        "web:tasks"
+      ]
+    },
+    "tasks.markedBy": {
+      "en-US": "Marked by {name}, today at {time}",
+      "pt-BR": "Marcada por {name}, hoje às {time}",
+      "parametros": [
+        "name",
+        "time"
+      ],
+      "destinos": [
+        "web:tasks"
+      ]
+    },
+    "tasks.unmark": {
+      "en-US": "Mark as not done",
+      "pt-BR": "Desmarcar",
+      "destinos": [
+        "web:tasks"
+      ]
+    },
+    "tasks.skippedToast": {
+      "en-US": "“{title}” was skipped this time.",
+      "pt-BR": "“{title}” foi pulada desta vez.",
+      "parametros": [
+        "title"
+      ],
+      "destinos": [
+        "web:tasks"
+      ]
+    },
+    "tasks.deleteRepeats": {
+      "en-US": "It repeats {rule}. What do you want to delete?",
+      "pt-BR": "Ela se repete {rule}. O que você quer excluir?",
+      "parametros": [
+        "rule"
+      ],
+      "destinos": [
+        "web:tasks"
+      ]
+    },
+    "tasks.deleteThis": {
+      "en-US": "Only this one, today",
+      "pt-BR": "Só esta, de hoje",
+      "destinos": [
+        "web:tasks"
+      ]
+    },
+    "tasks.deleteFollowing": {
+      "en-US": "This one and the next ones",
+      "pt-BR": "Esta e as próximas",
+      "destinos": [
+        "web:tasks"
+      ]
+    },
+    "tasks.deleteAll": {
+      "en-US": "Delete everything",
+      "pt-BR": "Excluir tudo",
+      "destinos": [
+        "web:tasks"
+      ]
+    },
+    "tasks.deleteAllTitle": {
+      "en-US": "Delete everything in “{title}”?",
+      "pt-BR": "Excluir tudo de “{title}”?",
+      "parametros": [
+        "title"
+      ],
+      "destinos": [
+        "web:tasks"
+      ]
+    },
+    "tasks.deleteAllBody": {
+      "en-US": "The task and its history go away, including the {n} times it was done. This can't be undone.",
+      "pt-BR": "A tarefa e o histórico dela somem, com as {n} vezes em que foi feita. Isso não pode ser desfeito.",
+      "parametros": [
+        "n:number"
+      ],
+      "destinos": [
+        "web:tasks"
+      ]
+    },
+    "tasks.deletedToast": {
+      "en-US": "“{title}” won't show from today on.",
+      "pt-BR": "“{title}” não aparece mais a partir de hoje.",
+      "parametros": [
+        "title"
+      ],
+      "destinos": [
+        "web:tasks"
+      ]
+    },
+    "tasks.routineExplain": {
+      "en-US": "A habit in a part of the day. It doesn't pile up: if it goes by, it comes back next time.",
+      "pt-BR": "Um hábito numa parte do dia. Não acumula: se passar em branco, volta na próxima vez.",
+      "destinos": [
+        "web:tasks"
+      ]
+    },
+    "tasks.choreExplain": {
+      "en-US": "Something that needs to get done. It stays overdue until someone does it.",
+      "pt-BR": "Algo que precisa ser feito. Fica pendente até alguém fazer.",
+      "destinos": [
+        "web:tasks"
+      ]
+    },
+    "tasks.fromBox": {
+      "en-US": "From the task box",
+      "pt-BR": "Da caixa de tarefas",
+      "destinos": [
+        "web:tasks"
+      ]
+    },
+    "tasks.fromBoxHint": {
+      "en-US": "A template you saved",
+      "pt-BR": "Um modelo que vocês guardaram",
+      "destinos": [
+        "web:tasks"
+      ]
+    },
+    "tasks.starsMenuHint": {
+      "en-US": "Everyone's balance and history",
+      "pt-BR": "Saldo e histórico de cada um",
+      "destinos": [
+        "web:tasks"
+      ]
+    },
+    "tasks.requestsWaitingOne": {
+      "en-US": "1 request waiting for you",
+      "pt-BR": "1 pedido esperando você",
+      "destinos": [
+        "web:tasks"
+      ]
+    },
+    "tasks.requestsWaiting": {
+      "en-US": "{n} requests waiting for you",
+      "pt-BR": "{n} pedidos esperando você",
+      "parametros": [
+        "n:number"
+      ],
+      "destinos": [
+        "web:tasks"
+      ]
+    },
+    "tasks.boxMenuHint": {
+      "en-US": "Templates to create again",
+      "pt-BR": "Modelos para criar de novo",
+      "destinos": [
+        "web:tasks"
+      ]
+    },
+    "tasks.requestToast": {
+      "en-US": "{name} asked for “{reward}”.",
+      "pt-BR": "{name} pediu “{reward}”.",
+      "parametros": [
+        "name",
+        "reward"
+      ],
+      "destinos": [
+        "web:tasks"
+      ]
+    },
+    "tasks.seeRequest": {
+      "en-US": "See request",
+      "pt-BR": "Ver pedido",
+      "destinos": [
+        "web:tasks"
+      ]
+    },
+    "tasks.gone": {
+      "en-US": "This task no longer exists.",
+      "pt-BR": "Esta tarefa não existe mais.",
+      "destinos": [
+        "web:tasks"
+      ]
+    },
+    "tasks.offline": {
+      "en-US": "You're offline. This is the board from {time}.",
+      "pt-BR": "Você está sem conexão. Este é o quadro das {time}.",
+      "parametros": [
+        "time"
+      ],
+      "destinos": [
+        "web:tasks"
+      ]
+    },
+    "tasks.loading": {
+      "en-US": "Loading tasks",
+      "pt-BR": "Carregando as tarefas",
+      "destinos": [
+        "web:tasks"
+      ]
+    },
+    "tasks.youEarn": {
+      "en-US": "You earn {n} stars",
+      "pt-BR": "Você ganha {n} estrelas",
+      "parametros": [
+        "n:number"
+      ],
+      "destinos": [
+        "web:tasks"
+      ]
+    },
+    "tasks.youEarnOne": {
+      "en-US": "You earn 1 star",
+      "pt-BR": "Você ganha 1 estrela",
+      "destinos": [
+        "web:tasks"
+      ]
+    },
+    "taskForm.newRoutine": {
+      "en-US": "New routine",
+      "pt-BR": "Nova rotina",
+      "destinos": [
+        "web:tasks"
+      ]
+    },
+    "taskForm.newChore": {
+      "en-US": "New chore",
+      "pt-BR": "Nova tarefa doméstica",
+      "destinos": [
+        "web:tasks"
+      ]
+    },
+    "taskForm.edit": {
+      "en-US": "Edit task",
+      "pt-BR": "Editar tarefa",
+      "destinos": [
+        "web:tasks"
+      ]
+    },
+    "taskForm.partOfDay": {
+      "en-US": "Part of the day",
+      "pt-BR": "Parte do dia",
+      "destinos": [
+        "web:tasks"
+      ]
+    },
+    "taskForm.partsOfDay": {
+      "en-US": "Parts of the day",
+      "pt-BR": "Partes do dia",
+      "destinos": [
+        "web:tasks"
+      ]
+    },
+    "taskForm.startsOn": {
+      "en-US": "Starts on",
+      "pt-BR": "Começa em",
+      "destinos": [
+        "web:tasks"
+      ]
+    },
+    "taskForm.routineHint": {
+      "en-US": "Routines don't pile up. If a day goes by, it comes back next time.",
+      "pt-BR": "Rotinas não acumulam. Se um dia passar em branco, ela volta na próxima vez.",
+      "destinos": [
+        "web:tasks"
+      ]
+    },
+    "taskForm.moreHint": {
+      "en-US": "Description, stars and duration",
+      "pt-BR": "Descrição, estrelas e duração",
+      "destinos": [
+        "web:tasks"
+      ]
+    },
+    "taskForm.saveToBox": {
+      "en-US": "Save to the task box",
+      "pt-BR": "Guardar na caixa de tarefas",
+      "destinos": [
+        "web:tasks"
+      ]
+    },
+    "taskForm.saveToBoxHint": {
+      "en-US": "It becomes a template to create again later",
+      "pt-BR": "Fica como modelo para criar de novo depois",
+      "destinos": [
+        "web:tasks"
+      ]
+    },
+    "taskForm.titleExample": {
+      "en-US": "E.g. Brush teeth",
+      "pt-BR": "Ex.: Escovar os dentes",
+      "destinos": [
+        "web:tasks"
+      ]
+    },
+    "taskForm.eachMarks": {
+      "en-US": "Each person marks their own, {parts}.",
+      "pt-BR": "Cada um marca a sua, {parts}.",
+      "parametros": [
+        "parts"
+      ],
+      "destinos": [
+        "web:tasks"
+      ]
+    },
+    "taskForm.eachMarksTwo": {
+      "en-US": "Each person marks their own, once in the morning and again at night.",
+      "pt-BR": "Cada um marca a sua, uma vez de manhã e outra à noite.",
+      "destinos": [
+        "web:tasks"
+      ]
+    },
+    "taskForm.memberRequired": {
+      "en-US": "Choose at least one member.",
+      "pt-BR": "Escolha pelo menos um membro.",
+      "destinos": [
+        "web:tasks"
+      ]
+    },
+    "taskForm.partRequired": {
+      "en-US": "Choose at least one part of the day.",
+      "pt-BR": "Escolha pelo menos uma parte do dia.",
+      "destinos": [
+        "web:tasks"
+      ]
+    },
+    "taskForm.description": {
+      "en-US": "Description",
+      "pt-BR": "Descrição",
+      "destinos": [
+        "web:tasks"
+      ]
+    },
+    "taskForm.charCount": {
+      "en-US": "{count} of {max}",
+      "pt-BR": "{count} de {max}",
+      "parametros": [
+        "count:number",
+        "max:number"
+      ],
+      "destinos": [
+        "web:tasks"
+      ]
+    },
+    "taskForm.stars": {
+      "en-US": "Stars",
+      "pt-BR": "Estrelas",
+      "destinos": [
+        "web:tasks"
+      ]
+    },
+    "taskForm.starsHint": {
+      "en-US": "From 0 to 10. With 0, nothing shows on the board.",
+      "pt-BR": "De 0 a 10. Com 0, nada aparece no quadro.",
+      "destinos": [
+        "web:tasks"
+      ]
+    },
+    "taskForm.durationMinutes": {
+      "en-US": "Duration in minutes",
+      "pt-BR": "Duração em minutos",
+      "destinos": [
+        "web:tasks"
+      ]
+    },
+    "taskForm.durationHint": {
+      "en-US": "From 1 to 180 minutes. Shows the timer on the task.",
+      "pt-BR": "De 1 a 180 minutos. Mostra o cronômetro na tarefa.",
+      "destinos": [
+        "web:tasks"
+      ]
+    },
+    "taskForm.starsLess": {
+      "en-US": "One star less",
+      "pt-BR": "Menos uma estrela",
+      "destinos": [
+        "web:tasks"
+      ]
+    },
+    "taskForm.starsMore": {
+      "en-US": "One star more",
+      "pt-BR": "Mais uma estrela",
+      "destinos": [
+        "web:tasks"
+      ]
+    },
+    "taskForm.whoDoes": {
+      "en-US": "Who does it",
+      "pt-BR": "A quem cabe",
+      "destinos": [
+        "web:tasks"
+      ]
+    },
+    "taskForm.chooseMembers": {
+      "en-US": "Choose members",
+      "pt-BR": "Escolher membros",
+      "destinos": [
+        "web:tasks"
+      ]
+    },
+    "taskForm.open": {
+      "en-US": "Open to all",
+      "pt-BR": "Livre",
+      "destinos": [
+        "web:tasks"
+      ]
+    },
+    "taskForm.date": {
+      "en-US": "Date",
+      "pt-BR": "Data",
+      "destinos": [
+        "web:tasks"
+      ]
+    },
+    "taskForm.time": {
+      "en-US": "Time",
+      "pt-BR": "Hora",
+      "destinos": [
+        "web:tasks"
+      ]
+    },
+    "taskForm.noTime": {
+      "en-US": "No time",
+      "pt-BR": "Sem hora",
+      "destinos": [
+        "web:tasks"
+      ]
+    },
+    "taskForm.remind": {
+      "en-US": "Remind at the set time",
+      "pt-BR": "Lembrar na hora marcada",
+      "destinos": [
+        "web:tasks"
+      ]
+    },
+    "taskForm.remindHint": {
+      "en-US": "Only whoever is responsible",
+      "pt-BR": "Só para quem é responsável",
+      "destinos": [
+        "web:tasks"
+      ]
+    },
+    "taskForm.noDateHint": {
+      "en-US": "Shows every day under “No date” until someone does it.",
+      "pt-BR": "Aparece todos os dias em “Sem data”, até alguém fazer.",
+      "destinos": [
+        "web:tasks"
+      ]
+    },
+    "taskForm.byDate": {
+      "en-US": "By date",
+      "pt-BR": "Pela data",
+      "destinos": [
+        "web:tasks"
+      ]
+    },
+    "taskForm.afterDone": {
+      "en-US": "After it's done",
+      "pt-BR": "Depois de feita",
+      "destinos": [
+        "web:tasks"
+      ]
+    },
+    "taskForm.nextStarts": {
+      "en-US": "When the next one starts",
+      "pt-BR": "Quando a próxima começa",
+      "destinos": [
+        "web:tasks"
+      ]
+    },
+    "taskForm.overdueUntil": {
+      "en-US": "If it isn't done, it stays overdue until {date}, when the new one starts.",
+      "pt-BR": "Se não for feita, fica pendente até {date}, quando a nova começa.",
+      "parametros": [
+        "date"
+      ],
+      "destinos": [
+        "web:tasks"
+      ]
+    },
+    "taskForm.rightAway": {
+      "en-US": "Right away",
+      "pt-BR": "Logo em seguida",
+      "destinos": [
+        "web:tasks"
+      ]
+    },
+    "taskForm.afterAWhile": {
+      "en-US": "After a while",
+      "pt-BR": "Após um tempo",
+      "destinos": [
+        "web:tasks"
+      ]
+    },
+    "taskForm.ifDoneToday": {
+      "en-US": "If it's done today, the next one is on {date}.",
+      "pt-BR": "Se for feita hoje, a próxima fica para {date}.",
+      "parametros": [
+        "date"
+      ],
+      "destinos": [
+        "web:tasks"
+      ]
+    },
+    "taskForm.interval": {
+      "en-US": "Interval",
+      "pt-BR": "Intervalo",
+      "destinos": [
+        "web:tasks"
+      ]
+    },
+    "taskForm.openHint": {
+      "en-US": "Shows under “Up for grabs”, for whoever can do it. The reminder goes to all adults.",
+      "pt-BR": "Aparece em “Livres”, para quem puder fazer. O lembrete vai para todos os adultos.",
+      "destinos": [
+        "web:tasks"
+      ]
+    },
+    "taskForm.split": {
+      "en-US": "How to split",
+      "pt-BR": "Como dividir",
+      "destinos": [
+        "web:tasks"
+      ]
+    },
+    "taskForm.oneEach": {
+      "en-US": "One for each",
+      "pt-BR": "Uma para cada",
+      "destinos": [
+        "web:tasks"
+      ]
+    },
+    "taskForm.rotate": {
+      "en-US": "Take turns",
+      "pt-BR": "Revezar",
+      "destinos": [
+        "web:tasks"
+      ]
+    },
+    "taskForm.oneEachHint": {
+      "en-US": "{names} each have their own. Marking one doesn't mark the other.",
+      "pt-BR": "{names} têm cada um a sua. Marcar uma não marca a outra.",
+      "parametros": [
+        "names"
+      ],
+      "destinos": [
+        "web:tasks"
+      ]
+    },
+    "taskForm.turnPasses": {
+      "en-US": "The turn passes {rule}, even when someone doesn't do it.",
+      "pt-BR": "A vez passa {rule}, mesmo quando alguém não faz.",
+      "parametros": [
+        "rule"
+      ],
+      "destinos": [
+        "web:tasks"
+      ]
+    },
+    "taskForm.moveUp": {
+      "en-US": "Move {name} up",
+      "pt-BR": "Mover {name} para cima",
+      "parametros": [
+        "name"
+      ],
+      "destinos": [
+        "web:tasks"
+      ]
+    },
+    "taskForm.moveDown": {
+      "en-US": "Move {name} down",
+      "pt-BR": "Mover {name} para baixo",
+      "parametros": [
+        "name"
+      ],
+      "destinos": [
+        "web:tasks"
+      ]
+    },
+    "taskForm.fromTemplate": {
+      "en-US": "Filled in from a template in the box. Nothing is created until you save.",
+      "pt-BR": "Preenchido com um modelo da caixa. Nada é criado até você salvar.",
+      "destinos": [
+        "web:tasks"
+      ]
+    },
+    "taskForm.templateExistsTitle": {
+      "en-US": "There's already a template “{title}”",
+      "pt-BR": "Já existe um modelo “{title}”",
+      "parametros": [
+        "title"
+      ],
+      "destinos": [
+        "web:tasks"
+      ]
+    },
+    "taskForm.templateExistsBody": {
+      "en-US": "Replace the template in the box or save another with the same name?",
+      "pt-BR": "Quer substituir o modelo da caixa ou guardar outro com o mesmo nome?",
+      "destinos": [
+        "web:tasks"
+      ]
+    },
+    "taskForm.replace": {
+      "en-US": "Replace",
+      "pt-BR": "Substituir",
+      "destinos": [
+        "web:tasks"
+      ]
+    },
+    "taskForm.saveAnother": {
+      "en-US": "Save another",
+      "pt-BR": "Guardar outro",
+      "destinos": [
+        "web:tasks"
+      ]
+    },
+    "taskForm.dontSave": {
+      "en-US": "Don't save",
+      "pt-BR": "Não guardar",
+      "destinos": [
+        "web:tasks"
+      ]
+    },
+    "taskForm.boxFull": {
+      "en-US": "Task created. The box already has 100 templates, so this one didn't fit.",
+      "pt-BR": "Tarefa criada. A caixa já tem 100 modelos, e este não coube.",
+      "destinos": [
+        "web:tasks"
+      ]
+    },
+    "taskForm.scopeTitle": {
+      "en-US": "Change which one?",
+      "pt-BR": "Mudar qual delas?",
+      "destinos": [
+        "web:tasks"
+      ]
+    },
+    "taskForm.scopeBody": {
+      "en-US": "“{title}” repeats {rule}. What's past doesn't change.",
+      "pt-BR": "“{title}” se repete {rule}. O que já passou não muda.",
+      "parametros": [
+        "title",
+        "rule"
+      ],
+      "destinos": [
+        "web:tasks"
+      ]
+    },
+    "taskForm.changeRepeatTitle": {
+      "en-US": "Change the repeat?",
+      "pt-BR": "Mudar a repetição?",
+      "destinos": [
+        "web:tasks"
+      ]
+    },
+    "taskForm.changeRepeatBody": {
+      "en-US": "The new repeat applies to this one and the next ones. What's past doesn't change.",
+      "pt-BR": "A nova repetição vale para esta e as próximas. O que já passou não muda.",
+      "destinos": [
+        "web:tasks"
+      ]
+    },
+    "taskForm.change": {
+      "en-US": "Change",
+      "pt-BR": "Mudar",
+      "destinos": [
+        "web:tasks"
+      ]
+    },
+    "taskForm.forWhomTitle": {
+      "en-US": "Change for whom?",
+      "pt-BR": "Mudar para quem?",
+      "destinos": [
+        "web:tasks"
+      ]
+    },
+    "taskForm.forWhomBody": {
+      "en-US": "The routine “{title}” is yours and {name}'s.",
+      "pt-BR": "A rotina “{title}” é sua e de {name}.",
+      "parametros": [
+        "title",
+        "name"
+      ],
+      "destinos": [
+        "web:tasks"
+      ]
+    },
+    "taskForm.onlyMe": {
+      "en-US": "Just for me",
+      "pt-BR": "Só para mim",
+      "destinos": [
+        "web:tasks"
+      ]
+    },
+    "taskForm.bothOfUs": {
+      "en-US": "For both of us",
+      "pt-BR": "Para nós dois",
+      "destinos": [
+        "web:tasks"
+      ]
+    },
+    "taskForm.allOfUs": {
+      "en-US": "For all of us",
+      "pt-BR": "Para todos nós",
+      "destinos": [
+        "web:tasks"
+      ]
+    },
+    "taskForm.goneTitle": {
+      "en-US": "This task no longer exists",
+      "pt-BR": "Esta tarefa não existe mais",
+      "destinos": [
+        "web:tasks"
+      ]
+    },
+    "taskForm.goneBody": {
+      "en-US": "{name} deleted “{title}” while you were editing. Nothing was saved.",
+      "pt-BR": "{name} excluiu “{title}” enquanto você editava. Nada foi salvo.",
+      "parametros": [
+        "name",
+        "title"
+      ],
+      "destinos": [
+        "web:tasks"
+      ]
+    },
+    "taskForm.backToTasks": {
+      "en-US": "Back to Tasks",
+      "pt-BR": "Voltar para Tarefas",
+      "destinos": [
+        "web:tasks"
+      ]
+    },
+    "taskForm.conflictTitle": {
+      "en-US": "{name} changed this task",
+      "pt-BR": "{name} mudou esta tarefa",
+      "parametros": [
+        "name"
+      ],
+      "destinos": [
+        "web:tasks"
+      ]
+    },
+    "taskForm.conflictTime": {
+      "en-US": "The time was changed to {time} while you were editing. Your changes aren't saved yet.",
+      "pt-BR": "A hora mudou para {time} enquanto você editava. Suas mudanças ainda não foram salvas.",
+      "parametros": [
+        "time"
+      ],
+      "destinos": [
+        "web:tasks"
+      ]
+    },
+    "taskForm.conflictOther": {
+      "en-US": "The task changed while you were editing. Your changes aren't saved yet.",
+      "pt-BR": "A tarefa mudou enquanto você editava. Suas mudanças ainda não foram salvas.",
+      "destinos": [
+        "web:tasks"
+      ]
+    },
+    "taskForm.seeTheirs": {
+      "en-US": "See {name}'s version",
+      "pt-BR": "Ver a versão de {name}",
+      "parametros": [
+        "name"
+      ],
+      "destinos": [
+        "web:tasks"
+      ]
+    },
+    "taskForm.saveMine": {
+      "en-US": "Save mine",
+      "pt-BR": "Salvar a minha",
+      "destinos": [
+        "web:tasks"
+      ]
+    },
+    "taskForm.leaveBody": {
+      "en-US": "What you filled in for this task will be lost.",
+      "pt-BR": "O que você preencheu nesta tarefa será perdido.",
+      "destinos": [
+        "web:tasks"
+      ]
+    },
+    "taskForm.icon": {
+      "en-US": "Icon",
+      "pt-BR": "Ícone",
+      "destinos": [
+        "web:tasks"
+      ]
+    },
+    "taskForm.chooseIcon": {
+      "en-US": "Choose the icon",
+      "pt-BR": "Escolher o ícone",
+      "destinos": [
+        "web:tasks"
+      ]
+    },
+    "taskForm.icons": {
+      "en-US": "Icons",
+      "pt-BR": "Ícones",
+      "destinos": [
+        "web:tasks"
+      ]
+    },
+    "taskForm.iconTooth": {
+      "en-US": "Teeth",
+      "pt-BR": "Dentes",
+      "destinos": [
+        "web:tasks"
+      ]
+    },
+    "taskForm.iconBed": {
+      "en-US": "Bed",
+      "pt-BR": "Cama",
+      "destinos": [
+        "web:tasks"
+      ]
+    },
+    "taskForm.iconBook": {
+      "en-US": "Book",
+      "pt-BR": "Livro",
+      "destinos": [
+        "web:tasks"
+      ]
+    },
+    "taskForm.iconPet": {
+      "en-US": "Pet",
+      "pt-BR": "Bicho de estimação",
+      "destinos": [
+        "web:tasks"
+      ]
+    },
+    "taskForm.iconPlant": {
+      "en-US": "Plant",
+      "pt-BR": "Planta",
+      "destinos": [
+        "web:tasks"
+      ]
+    },
+    "taskForm.iconTrash": {
+      "en-US": "Trash",
+      "pt-BR": "Lixo",
+      "destinos": [
+        "web:tasks"
+      ]
+    },
+    "taskForm.iconCleaning": {
+      "en-US": "Cleaning",
+      "pt-BR": "Limpeza",
+      "destinos": [
+        "web:tasks"
+      ]
+    },
+    "taskForm.iconCar": {
+      "en-US": "Car",
+      "pt-BR": "Carro",
+      "destinos": [
+        "web:tasks"
+      ]
+    },
+    "taskForm.iconRepair": {
+      "en-US": "Repair",
+      "pt-BR": "Conserto",
+      "destinos": [
+        "web:tasks"
+      ]
+    },
+    "taskForm.iconShopping": {
+      "en-US": "Shopping",
+      "pt-BR": "Compras",
+      "destinos": [
+        "web:tasks"
+      ]
+    },
+    "taskForm.iconPackage": {
+      "en-US": "Package",
+      "pt-BR": "Encomenda",
+      "destinos": [
+        "web:tasks"
+      ]
+    },
+    "taskForm.iconToys": {
+      "en-US": "Toys",
+      "pt-BR": "Brinquedos",
+      "destinos": [
+        "web:tasks"
+      ]
+    },
+    "taskForm.iconFood": {
+      "en-US": "Food",
+      "pt-BR": "Comida",
+      "destinos": [
+        "web:tasks"
+      ]
+    },
+    "taskForm.iconGift": {
+      "en-US": "Gift",
+      "pt-BR": "Presente",
+      "destinos": [
+        "web:tasks"
+      ]
+    },
+    "taskBox.title": {
+      "en-US": "Task box",
+      "pt-BR": "Caixa de tarefas",
+      "destinos": [
+        "web:tasks"
+      ]
+    },
+    "taskBox.intro": {
+      "en-US": "Tap a template to create the task. You choose the date and who does it.",
+      "pt-BR": "Toque num modelo para criar a tarefa. Você escolhe a data e quem faz.",
+      "destinos": [
+        "web:tasks"
+      ]
+    },
+    "taskBox.daysAfterDone": {
+      "en-US": "{n} days after it's done",
+      "pt-BR": "{n} dias depois de feita",
+      "parametros": [
+        "n:number"
+      ],
+      "destinos": [
+        "web:tasks"
+      ]
+    },
+    "taskBox.optionsOf": {
+      "en-US": "Options for {title}",
+      "pt-BR": "Opções de {title}",
+      "parametros": [
+        "title"
+      ],
+      "destinos": [
+        "web:tasks"
+      ]
+    },
+    "taskBox.emptyTitle": {
+      "en-US": "Save what comes back now and then",
+      "pt-BR": "Guarde o que se repete de vez em quando",
+      "destinos": [
+        "web:tasks"
+      ]
+    },
+    "taskBox.emptyBody": {
+      "en-US": "When you create a task, turn on “Save to the task box”. It stays here as a template, to create again in a few taps.",
+      "pt-BR": "Ao criar uma tarefa, ligue “Guardar na caixa de tarefas”. Ela fica aqui como modelo, para criar de novo em poucos toques.",
+      "destinos": [
+        "web:tasks"
+      ]
+    },
+    "taskBox.savedToast": {
+      "en-US": "“{title}” is in the task box.",
+      "pt-BR": "“{title}” está na caixa de tarefas.",
+      "parametros": [
+        "title"
+      ],
+      "destinos": [
+        "web:tasks"
+      ]
+    },
+    "taskBox.create": {
+      "en-US": "Create task",
+      "pt-BR": "Criar tarefa",
+      "destinos": [
+        "web:tasks"
+      ]
+    },
+    "taskBox.edit": {
+      "en-US": "Change template",
+      "pt-BR": "Mudar modelo",
+      "destinos": [
+        "web:tasks"
+      ]
+    },
+    "taskBox.delete": {
+      "en-US": "Delete template",
+      "pt-BR": "Excluir modelo",
+      "destinos": [
+        "web:tasks"
+      ]
+    },
+    "taskBox.kindAndRepeat": {
+      "en-US": "Type and repeat",
+      "pt-BR": "Tipo e repetição",
+      "destinos": [
+        "web:tasks"
+      ]
+    },
+    "taskBox.kindFixed": {
+      "en-US": "{kind}. A template's type doesn't change.",
+      "pt-BR": "{kind}. O tipo de um modelo não muda.",
+      "parametros": [
+        "kind"
+      ],
+      "destinos": [
+        "web:tasks"
+      ]
+    },
+    "taskBox.editNote": {
+      "en-US": "Existing tasks don't change.",
+      "pt-BR": "As tarefas que já existem não mudam.",
+      "destinos": [
+        "web:tasks"
+      ]
+    },
+    "taskBox.deleteTitle": {
+      "en-US": "Delete the template “{title}”?",
+      "pt-BR": "Excluir o modelo “{title}”?",
+      "parametros": [
+        "title"
+      ],
+      "destinos": [
+        "web:tasks"
+      ]
+    },
+    "taskBox.deleteBody": {
+      "en-US": "It leaves the family's box. Tasks created from it stay on the board.",
+      "pt-BR": "Ele sai da caixa da família. As tarefas criadas com ele continuam no quadro.",
+      "destinos": [
+        "web:tasks"
+      ]
+    },
+    "taskBox.deletedToast": {
+      "en-US": "Template deleted. Tasks created from it stay on the board.",
+      "pt-BR": "Modelo excluído. As tarefas criadas com ele continuam no quadro.",
+      "destinos": [
+        "web:tasks"
+      ]
+    },
+    "timer.title": {
+      "en-US": "Timer",
+      "pt-BR": "Cronômetro",
+      "destinos": [
+        "web:tasks"
+      ]
+    },
+    "timer.minutes": {
+      "en-US": "{n} minutes",
+      "pt-BR": "{n} minutos",
+      "parametros": [
+        "n:number"
+      ],
+      "destinos": [
+        "web:tasks"
+      ]
+    },
+    "timer.minuteOne": {
+      "en-US": "1 minute",
+      "pt-BR": "1 minuto",
+      "destinos": [
+        "web:tasks"
+      ]
+    },
+    "timer.optionalHint": {
+      "en-US": "The timer is optional. The task counts just the same without it.",
+      "pt-BR": "O cronômetro é opcional. A tarefa vale do mesmo jeito sem ele.",
+      "destinos": [
+        "web:tasks"
+      ]
+    },
+    "timer.start": {
+      "en-US": "Start",
+      "pt-BR": "Começar",
+      "destinos": [
+        "web:tasks"
+      ]
+    },
+    "timer.pause": {
+      "en-US": "Pause",
+      "pt-BR": "Pausar",
+      "destinos": [
+        "web:tasks"
+      ]
+    },
+    "timer.keepsRunning": {
+      "en-US": "You can leave the app: the time stays right.",
+      "pt-BR": "Pode sair do app: o tempo continua certo.",
+      "destinos": [
+        "web:tasks"
+      ]
+    },
+    "timer.markDone": {
+      "en-US": "Mark as done",
+      "pt-BR": "Marcar como feita",
+      "destinos": [
+        "web:tasks"
+      ]
+    },
+    "timer.paused": {
+      "en-US": "paused",
+      "pt-BR": "em pausa",
+      "destinos": [
+        "web:tasks"
+      ]
+    },
+    "timer.running": {
+      "en-US": "running",
+      "pt-BR": "contando",
+      "destinos": [
+        "web:tasks"
+      ]
+    },
+    "timer.ended": {
+      "en-US": "time's up",
+      "pt-BR": "tempo encerrado",
+      "destinos": [
+        "web:tasks"
+      ]
+    },
+    "timer.endedBody": {
+      "en-US": "Time's up. The task is only done when you mark it.",
+      "pt-BR": "O tempo acabou. A tarefa só fica feita quando você marcar.",
+      "destinos": [
+        "web:tasks"
+      ]
+    },
+    "timer.offline": {
+      "en-US": "You need to be online to mark tasks.",
+      "pt-BR": "Para marcar tarefas, é preciso estar online.",
+      "destinos": [
+        "web:tasks"
+      ]
+    },
+    "habit.routineOf": {
+      "en-US": "{name}'s routine",
+      "pt-BR": "Rotina de {name}",
+      "parametros": [
+        "name"
+      ],
+      "destinos": [
+        "web:tasks"
+      ]
+    },
+    "habit.yours": {
+      "en-US": "Your routine",
+      "pt-BR": "Sua rotina",
+      "destinos": [
+        "web:tasks"
+      ]
+    },
+    "habit.inARow": {
+      "en-US": "in a row",
+      "pt-BR": "seguidas",
+      "destinos": [
+        "web:tasks"
+      ]
+    },
+    "habit.inARowOne": {
+      "en-US": "in a row",
+      "pt-BR": "seguida",
+      "destinos": [
+        "web:tasks"
+      ]
+    },
+    "habit.inTheMonth": {
+      "en-US": "This month",
+      "pt-BR": "No mês",
+      "destinos": [
+        "web:tasks"
+      ]
+    },
+    "habit.days": {
+      "en-US": "{n} days",
+      "pt-BR": "{n} dias",
+      "parametros": [
+        "n:number"
+      ],
+      "destinos": [
+        "web:tasks"
+      ]
+    },
+    "habit.startsToday": {
+      "en-US": "Starts today.",
+      "pt-BR": "Começa hoje.",
+      "destinos": [
+        "web:tasks"
+      ]
+    },
+    "habit.stillToday": {
+      "en-US": "There's still time today.",
+      "pt-BR": "Hoje ainda dá para fazer.",
+      "destinos": [
+        "web:tasks"
+      ]
+    },
+    "habit.legend": {
+      "en-US": "Filled days were done. To fix one of the last 7 days, open the day in Tasks.",
+      "pt-BR": "Dias cheios foram feitos. Para corrigir um dos últimos 7 dias, abra o dia em Tarefas.",
+      "destinos": [
+        "web:tasks"
+      ]
+    },
+    "habit.onlyDays": {
+      "en-US": "Only {days} count.",
+      "pt-BR": "Só as {days} contam.",
+      "parametros": [
+        "days"
+      ],
+      "destinos": [
+        "web:tasks"
+      ]
+    },
+    "habit.dayDone": {
+      "en-US": "Day {day}, done",
+      "pt-BR": "Dia {day}, feito",
+      "parametros": [
+        "day"
+      ],
+      "destinos": [
+        "web:tasks"
+      ]
+    },
+    "habit.dayMissed": {
+      "en-US": "Day {day}, not marked",
+      "pt-BR": "Dia {day}, não marcado",
+      "parametros": [
+        "day"
+      ],
+      "destinos": [
+        "web:tasks"
+      ]
+    },
+    "habit.daySkipped": {
+      "en-US": "Day {day}, skipped",
+      "pt-BR": "Dia {day}, pulado",
+      "parametros": [
+        "day"
+      ],
+      "destinos": [
+        "web:tasks"
+      ]
+    },
+    "habit.day": {
+      "en-US": "Day {day}",
+      "pt-BR": "Dia {day}",
+      "parametros": [
+        "day"
+      ],
+      "destinos": [
+        "web:tasks"
+      ]
+    },
+    "habit.twelveMonths": {
+      "en-US": "You can go back up to 12 months.",
+      "pt-BR": "Dá para voltar até 12 meses.",
+      "destinos": [
+        "web:tasks"
+      ]
+    },
+    "habit.offline": {
+      "en-US": "You're offline. This is the history from {time}.",
+      "pt-BR": "Você está sem conexão. Este é o histórico de {time}.",
+      "parametros": [
+        "time"
+      ],
+      "destinos": [
+        "web:tasks"
+      ]
+    },
+    "habit.twoParts": {
+      "en-US": "The day counts when you do it in the morning and at night.",
+      "pt-BR": "O dia conta quando você faz de manhã e à noite.",
+      "destinos": [
+        "web:tasks"
+      ]
+    },
+    "habit.allParts": {
+      "en-US": "The day counts when you do every part of it.",
+      "pt-BR": "O dia conta quando você faz todas as partes dele.",
+      "destinos": [
+        "web:tasks"
+      ]
+    },
+    "stars.title": {
+      "en-US": "Stars",
+      "pt-BR": "Estrelas",
+      "destinos": [
+        "web:tasks"
+      ]
+    },
+    "stars.mine": {
+      "en-US": "My stars",
+      "pt-BR": "Minhas estrelas",
+      "destinos": [
+        "web:tasks"
+      ]
+    },
+    "stars.starsOf": {
+      "en-US": "{name}'s stars",
+      "pt-BR": "estrelas de {name}",
+      "parametros": [
+        "name"
+      ],
+      "destinos": [
+        "web:tasks"
+      ]
+    },
+    "stars.yourStars": {
+      "en-US": "your stars",
+      "pt-BR": "estrelas suas",
+      "destinos": [
+        "web:tasks"
+      ]
+    },
+    "stars.reservedInRequest": {
+      "en-US": "plus {n} held for a request",
+      "pt-BR": "mais {n} reservadas num pedido",
+      "parametros": [
+        "n:number"
+      ],
+      "destinos": [
+        "web:tasks"
+      ]
+    },
+    "stars.reservedInYours": {
+      "en-US": "plus {n} held for your request",
+      "pt-BR": "mais {n} reservadas no seu pedido",
+      "parametros": [
+        "n:number"
+      ],
+      "destinos": [
+        "web:tasks"
+      ]
+    },
+    "stars.reserved": {
+      "en-US": "{n} held",
+      "pt-BR": "{n} reservadas",
+      "parametros": [
+        "n:number"
+      ],
+      "destinos": [
+        "web:tasks"
+      ]
+    },
+    "stars.taskDone": {
+      "en-US": "task done",
+      "pt-BR": "tarefa feita",
+      "destinos": [
+        "web:tasks"
+      ]
+    },
+    "stars.openTaskDone": {
+      "en-US": "open task done",
+      "pt-BR": "tarefa livre feita",
+      "destinos": [
+        "web:tasks"
+      ]
+    },
+    "stars.taskUnmarked": {
+      "en-US": "task marked as not done",
+      "pt-BR": "tarefa desmarcada",
+      "destinos": [
+        "web:tasks"
+      ]
+    },
+    "stars.redeemedBy": {
+      "en-US": "redeemed by {name}",
+      "pt-BR": "resgate feito por {name}",
+      "parametros": [
+        "name"
+      ],
+      "destinos": [
+        "web:tasks"
+      ]
+    },
+    "stars.adjustedBy": {
+      "en-US": "adjusted by {name}",
+      "pt-BR": "ajuste de {name}",
+      "parametros": [
+        "name"
+      ],
+      "destinos": [
+        "web:tasks"
+      ]
+    },
+    "stars.requestWaiting": {
+      "en-US": "request waiting for an adult",
+      "pt-BR": "pedido esperando um adulto",
+      "destinos": [
+        "web:tasks"
+      ]
+    },
+    "stars.now": {
+      "en-US": "Now",
+      "pt-BR": "Agora",
+      "destinos": [
+        "web:tasks"
+      ]
+    },
+    "stars.seeRewards": {
+      "en-US": "See rewards",
+      "pt-BR": "Ver recompensas",
+      "destinos": [
+        "web:tasks"
+      ]
+    },
+    "stars.whose": {
+      "en-US": "Whose stars",
+      "pt-BR": "De quem são as estrelas",
+      "destinos": [
+        "web:tasks"
+      ]
+    },
+    "stars.balance": {
+      "en-US": "Balance",
+      "pt-BR": "Saldo",
+      "destinos": [
+        "web:tasks"
+      ]
+    },
+    "stars.history": {
+      "en-US": "History",
+      "pt-BR": "Histórico",
+      "destinos": [
+        "web:tasks"
+      ]
+    },
+    "stars.negativeNote": {
+      "en-US": "A task was marked as not done after a reward was redeemed. The balance goes back up with the next tasks, and the reward still counts.",
+      "pt-BR": "Uma tarefa foi desmarcada depois do resgate. O saldo volta a subir com as próximas tarefas, e o resgate continua valendo.",
+      "destinos": [
+        "web:tasks"
+      ]
+    },
+    "stars.emptyTitle": {
+      "en-US": "No stars yet",
+      "pt-BR": "Nenhuma estrela ainda",
+      "destinos": [
+        "web:tasks"
+      ]
+    },
+    "stars.emptyBody": {
+      "en-US": "They come in when you finish a task that's worth stars. To make a task worth stars, open “More options” when you create or edit it.",
+      "pt-BR": "Elas entram quando você conclui uma tarefa que vale estrelas. Para uma tarefa valer, abra “Mais opções” ao criar ou editar.",
+      "destinos": [
+        "web:tasks"
+      ]
+    },
+    "stars.adjust": {
+      "en-US": "Adjust stars",
+      "pt-BR": "Ajustar estrelas",
+      "destinos": [
+        "web:tasks"
+      ]
+    },
+    "stars.adjustOf": {
+      "en-US": "Adjust {name}'s stars",
+      "pt-BR": "Ajustar estrelas de {name}",
+      "parametros": [
+        "name"
+      ],
+      "destinos": [
+        "web:tasks"
+      ]
+    },
+    "stars.whatToDo": {
+      "en-US": "What to do",
+      "pt-BR": "O que fazer",
+      "destinos": [
+        "web:tasks"
+      ]
+    },
+    "stars.give": {
+      "en-US": "Give",
+      "pt-BR": "Dar",
+      "destinos": [
+        "web:tasks"
+      ]
+    },
+    "stars.take": {
+      "en-US": "Take away",
+      "pt-BR": "Tirar",
+      "destinos": [
+        "web:tasks"
+      ]
+    },
+    "stars.amount": {
+      "en-US": "How many",
+      "pt-BR": "Quantas",
+      "destinos": [
+        "web:tasks"
+      ]
+    },
+    "stars.amountHint": {
+      "en-US": "From 1 to 100 at a time.",
+      "pt-BR": "De 1 a 100 de cada vez.",
+      "destinos": [
+        "web:tasks"
+      ]
+    },
+    "stars.less": {
+      "en-US": "One less",
+      "pt-BR": "Menos uma",
+      "destinos": [
+        "web:tasks"
+      ]
+    },
+    "stars.more": {
+      "en-US": "One more",
+      "pt-BR": "Mais uma",
+      "destinos": [
+        "web:tasks"
+      ]
+    },
+    "stars.reason": {
+      "en-US": "Reason",
+      "pt-BR": "Motivo",
+      "destinos": [
+        "web:tasks"
+      ]
+    },
+    "stars.reasonExample": {
+      "en-US": "E.g. Helped grandma",
+      "pt-BR": "Ex.: Ajudou a avó",
+      "destinos": [
+        "web:tasks"
+      ]
+    },
+    "stars.reasonRequired": {
+      "en-US": "Enter the reason.",
+      "pt-BR": "Escreva o motivo.",
+      "destinos": [
+        "web:tasks"
+      ]
+    },
+    "stars.giveConfirm": {
+      "en-US": "Give {n} stars",
+      "pt-BR": "Dar {n} estrelas",
+      "parametros": [
+        "n:number"
+      ],
+      "destinos": [
+        "web:tasks"
+      ]
+    },
+    "stars.giveConfirmOne": {
+      "en-US": "Give 1 star",
+      "pt-BR": "Dar 1 estrela",
+      "destinos": [
+        "web:tasks"
+      ]
+    },
+    "stars.takeConfirm": {
+      "en-US": "Take away {n} stars",
+      "pt-BR": "Tirar {n} estrelas",
+      "parametros": [
+        "n:number"
+      ],
+      "destinos": [
+        "web:tasks"
+      ]
+    },
+    "stars.takeConfirmOne": {
+      "en-US": "Take away 1 star",
+      "pt-BR": "Tirar 1 estrela",
+      "destinos": [
+        "web:tasks"
+      ]
+    },
+    "stars.gaveToast": {
+      "en-US": "{name} got {n} stars.",
+      "pt-BR": "{name} ganhou {n} estrelas.",
+      "parametros": [
+        "name",
+        "n:number"
+      ],
+      "destinos": [
+        "web:tasks"
+      ]
+    },
+    "stars.tookToast": {
+      "en-US": "{name} lost {n} stars.",
+      "pt-BR": "{name} perdeu {n} estrelas.",
+      "parametros": [
+        "name",
+        "n:number"
+      ],
+      "destinos": [
+        "web:tasks"
+      ]
+    },
+    "rewards.title": {
+      "en-US": "Rewards",
+      "pt-BR": "Recompensas",
+      "destinos": [
+        "web:tasks"
+      ]
+    },
+    "rewards.balanceOf": {
+      "en-US": "{name}'s balance",
+      "pt-BR": "saldo de {name}",
+      "parametros": [
+        "name"
+      ],
+      "destinos": [
+        "web:tasks"
+      ]
+    },
+    "rewards.yourBalance": {
+      "en-US": "your balance",
+      "pt-BR": "seu saldo",
+      "destinos": [
+        "web:tasks"
+      ]
+    },
+    "rewards.canRedeem": {
+      "en-US": "Ready to redeem",
+      "pt-BR": "Já dá para resgatar",
+      "destinos": [
+        "web:tasks"
+      ]
+    },
+    "rewards.redeem": {
+      "en-US": "Redeem",
+      "pt-BR": "Resgatar",
+      "destinos": [
+        "web:tasks"
+      ]
+    },
+    "rewards.missing": {
+      "en-US": "{n} stars to go",
+      "pt-BR": "Faltam {n} estrelas",
+      "parametros": [
+        "n:number"
+      ],
+      "destinos": [
+        "web:tasks"
+      ]
+    },
+    "rewards.missingOne": {
+      "en-US": "1 star to go",
+      "pt-BR": "Falta 1 estrela",
+      "destinos": [
+        "web:tasks"
+      ]
+    },
+    "rewards.new": {
+      "en-US": "New reward",
+      "pt-BR": "Nova recompensa",
+      "destinos": [
+        "web:tasks"
+      ]
+    },
+    "rewards.edit": {
+      "en-US": "Edit reward",
+      "pt-BR": "Editar recompensa",
+      "destinos": [
+        "web:tasks"
+      ]
+    },
+    "rewards.forWhom": {
+      "en-US": "Who it's for",
+      "pt-BR": "Para quem",
+      "destinos": [
+        "web:tasks"
+      ]
+    },
+    "rewards.emptyTitle": {
+      "en-US": "Create the first reward",
+      "pt-BR": "Criem a primeira recompensa",
+      "destinos": [
+        "web:tasks"
+      ]
+    },
+    "rewards.emptyBody": {
+      "en-US": "It can be picking the movie, an outing or staying up half an hour later. Each family decides what counts and how much it costs.",
+      "pt-BR": "Pode ser escolher o filme, um passeio ou meia hora a mais acordado. Cada família decide o que vale e quanto custa.",
+      "destinos": [
+        "web:tasks"
+      ]
+    },
+    "rewards.cost": {
+      "en-US": "Cost in stars",
+      "pt-BR": "Custo em estrelas",
+      "destinos": [
+        "web:tasks"
+      ]
+    },
+    "rewards.costHint": {
+      "en-US": "From 1 to 1,000.",
+      "pt-BR": "De 1 a 1.000.",
+      "destinos": [
+        "web:tasks"
+      ]
+    },
+    "rewards.costInvalid": {
+      "en-US": "Enter the cost, from 1 to 1,000.",
+      "pt-BR": "Informe o custo, de 1 a 1.000.",
+      "destinos": [
+        "web:tasks"
+      ]
+    },
+    "rewards.validFor": {
+      "en-US": "Who can get it",
+      "pt-BR": "Para quem vale",
+      "destinos": [
+        "web:tasks"
+      ]
+    },
+    "rewards.nameExample": {
+      "en-US": "E.g. Pick the movie",
+      "pt-BR": "Ex.: Escolher o filme",
+      "destinos": [
+        "web:tasks"
+      ]
+    },
+    "rewards.descriptionExample": {
+      "en-US": "E.g. Good for Friday night",
+      "pt-BR": "Ex.: Vale para a noite de sexta-feira",
+      "destinos": [
+        "web:tasks"
+      ]
+    },
+    "rewards.editNote": {
+      "en-US": "Rewards already redeemed don't change",
+      "pt-BR": "Os resgates já feitos não mudam",
+      "destinos": [
+        "web:tasks"
+      ]
+    },
+    "rewards.deleteBody": {
+      "en-US": "It leaves everyone's list. Rewards already redeemed stay in the history, and unanswered requests are canceled, with the stars returned.",
+      "pt-BR": "Ela sai da lista de todos. Os resgates já feitos continuam no histórico, e pedidos sem resposta são cancelados, com as estrelas de volta.",
+      "destinos": [
+        "web:tasks"
+      ]
+    },
+    "rewards.redeemTitle": {
+      "en-US": "Redeem for {name}?",
+      "pt-BR": "Resgatar para {name}?",
+      "parametros": [
+        "name"
+      ],
+      "destinos": [
+        "web:tasks"
+      ]
+    },
+    "rewards.redeemBody": {
+      "en-US": "“{reward}” costs {cost} stars. {name} has {balance} and keeps {rest}.",
+      "pt-BR": "“{reward}” custa {cost} estrelas. {name} tem {balance} e fica com {rest}.",
+      "parametros": [
+        "reward",
+        "cost:number",
+        "name",
+        "balance:number",
+        "rest:number"
+      ],
+      "destinos": [
+        "web:tasks"
+      ]
+    },
+    "rewards.redeemedToast": {
+      "en-US": "Redeemed. {name} now has {n} stars.",
+      "pt-BR": "Resgate feito. {name} ficou com {n} estrelas.",
+      "parametros": [
+        "name",
+        "n:number"
+      ],
+      "destinos": [
+        "web:tasks"
+      ]
+    },
+    "rewards.notEnoughTitle": {
+      "en-US": "Not enough stars anymore",
+      "pt-BR": "As estrelas não dão mais",
+      "destinos": [
+        "web:tasks"
+      ]
+    },
+    "rewards.notEnoughBody": {
+      "en-US": "{name} used stars on another device and now has {balance}. {missing} to go for “{reward}”. Nothing was taken.",
+      "pt-BR": "{name} usou estrelas em outro aparelho e agora tem {balance}. Faltam {missing} para “{reward}”. Nada foi descontado.",
+      "parametros": [
+        "name",
+        "balance:number",
+        "missing:number",
+        "reward"
+      ],
+      "destinos": [
+        "web:tasks"
+      ]
+    },
+    "rewards.requests": {
+      "en-US": "Requests",
+      "pt-BR": "Pedidos",
+      "destinos": [
+        "web:tasks"
+      ]
+    },
+    "rewards.requestedAt": {
+      "en-US": "{name} asked today at {time}",
+      "pt-BR": "{name} pediu hoje às {time}",
+      "parametros": [
+        "name",
+        "time"
+      ],
+      "destinos": [
+        "web:tasks"
+      ]
+    },
+    "rewards.accept": {
+      "en-US": "Accept",
+      "pt-BR": "Aceitar",
+      "destinos": [
+        "web:tasks"
+      ]
+    },
+    "rewards.decline": {
+      "en-US": "Decline",
+      "pt-BR": "Recusar",
+      "destinos": [
+        "web:tasks"
+      ]
+    },
+    "rewards.acceptedToast": {
+      "en-US": "Request accepted. {name} now has {n} stars.",
+      "pt-BR": "Pedido aceito. {name} ficou com {n} estrelas.",
+      "parametros": [
+        "name",
+        "n:number"
+      ],
+      "destinos": [
+        "web:tasks"
+      ]
+    },
+    "rewards.declinedToast": {
+      "en-US": "Request declined. The {n} stars went back to {name}.",
+      "pt-BR": "Pedido recusado. As {n} estrelas voltaram para {name}.",
+      "parametros": [
+        "n:number",
+        "name"
+      ],
+      "destinos": [
+        "web:tasks"
+      ]
+    },
+    "rewards.ask": {
+      "en-US": "Ask",
+      "pt-BR": "Pedir",
+      "destinos": [
+        "web:tasks"
+      ]
+    },
+    "rewards.askTitle": {
+      "en-US": "Ask for “{reward}”?",
+      "pt-BR": "Pedir “{reward}”?",
+      "parametros": [
+        "reward"
+      ],
+      "destinos": [
+        "web:tasks"
+      ]
+    },
+    "rewards.askBody": {
+      "en-US": "An adult needs to accept. Until then, {cost} of your {balance} stars are held.",
+      "pt-BR": "Um adulto precisa aceitar. Até lá, {cost} das suas {balance} estrelas ficam reservadas.",
+      "parametros": [
+        "cost:number",
+        "balance:number"
+      ],
+      "destinos": [
+        "web:tasks"
+      ]
+    },
+    "rewards.waiting": {
+      "en-US": "Waiting for an adult",
+      "pt-BR": "Aguardando um adulto",
+      "destinos": [
+        "web:tasks"
+      ]
+    },
+    "rewards.yourDeclined": {
+      "en-US": "The request “{reward}” wasn't accepted. The {n} stars came back to you.",
+      "pt-BR": "O pedido “{reward}” não foi aceito. As {n} estrelas voltaram para você.",
+      "parametros": [
+        "reward",
+        "n:number"
+      ],
+      "destinos": [
+        "web:tasks"
+      ]
+    },
+    "calendar.title": {
+      "en-US": "Calendar",
+      "pt-BR": "Calendário",
+      "destinos": [
+        "web:calendar"
+      ]
+    },
+    "calendar.mode": {
+      "en-US": "View",
+      "pt-BR": "Modo",
+      "destinos": [
+        "web:calendar"
+      ]
+    },
+    "calendar.agenda": {
+      "en-US": "Agenda",
+      "pt-BR": "Agenda",
+      "destinos": [
+        "web:calendar"
+      ]
+    },
+    "calendar.week": {
+      "en-US": "Week",
+      "pt-BR": "Semana",
+      "destinos": [
+        "web:calendar"
+      ]
+    },
+    "calendar.month": {
+      "en-US": "Month",
+      "pt-BR": "Mês",
+      "destinos": [
+        "web:calendar"
+      ]
+    },
+    "calendar.newEvent": {
+      "en-US": "New event",
+      "pt-BR": "Novo evento",
+      "destinos": [
+        "web:calendar"
+      ]
+    },
+    "calendar.today": {
+      "en-US": "Today",
+      "pt-BR": "Hoje",
+      "destinos": [
+        "web:calendar"
+      ]
+    },
+    "calendar.fromToday": {
+      "en-US": "From today on",
+      "pt-BR": "A partir de hoje",
+      "destinos": [
+        "web:calendar"
+      ]
+    },
+    "calendar.dayNoEvents": {
+      "en-US": "{day}, no events",
+      "pt-BR": "{day}, sem eventos",
+      "parametros": [
+        "day"
+      ],
+      "destinos": [
+        "web:calendar"
+      ]
+    },
+    "calendar.dayOneEvent": {
+      "en-US": "{day}, 1 event",
+      "pt-BR": "{day}, 1 evento",
+      "parametros": [
+        "day"
+      ],
+      "destinos": [
+        "web:calendar"
+      ]
+    },
+    "calendar.dayEvents": {
+      "en-US": "{day}, {n} events",
+      "pt-BR": "{day}, {n} eventos",
+      "parametros": [
+        "day",
+        "n:number"
+      ],
+      "destinos": [
+        "web:calendar"
+      ]
+    },
+    "calendar.noEvents": {
+      "en-US": "No events",
+      "pt-BR": "Sem eventos",
+      "destinos": [
+        "web:calendar"
+      ]
+    },
+    "calendar.busy": {
+      "en-US": "Busy",
+      "pt-BR": "Ocupado",
+      "destinos": [
+        "web:calendar"
+      ]
+    },
+    "calendar.allDay": {
+      "en-US": "All day",
+      "pt-BR": "Dia inteiro",
+      "destinos": [
+        "web:calendar"
+      ]
+    },
+    "calendar.more": {
+      "en-US": "{n} more",
+      "pt-BR": "mais {n}",
+      "parametros": [
+        "n:number"
+      ],
+      "destinos": [
+        "web:calendar"
+      ]
+    },
+    "calendar.emptyTitle": {
+      "en-US": "The family calendar starts here",
+      "pt-BR": "O calendário da família começa aqui",
+      "destinos": [
+        "web:calendar"
+      ]
+    },
+    "calendar.emptyBody": {
+      "en-US": "Create an event or connect a calendar you already use. The app only reads your calendars.",
+      "pt-BR": "Crie um evento ou conecte uma agenda que vocês já usam. O app só lê suas agendas.",
+      "destinos": [
+        "web:calendar"
+      ]
+    },
+    "calendar.connect": {
+      "en-US": "Connect a calendar",
+      "pt-BR": "Conectar uma agenda",
+      "destinos": [
+        "web:calendar"
+      ]
+    },
+    "calendar.reminderBefore": {
+      "en-US": "Reminder {time}",
+      "pt-BR": "Lembrete {time}",
+      "parametros": [
+        "time"
+      ],
+      "destinos": [
+        "web:calendar"
+      ]
+    },
+    "calendar.reminderGoesTo": {
+      "en-US": "{name} has no account, so it goes to {guardian}",
+      "pt-BR": "Como {name} não tem conta, vai para {guardian}",
+      "parametros": [
+        "name",
+        "guardian"
+      ],
+      "destinos": [
+        "web:calendar"
+      ]
+    },
+    "calendar.createdBy": {
+      "en-US": "Created by {name}.",
+      "pt-BR": "Criado por {name}.",
+      "parametros": [
+        "name"
+      ],
+      "destinos": [
+        "web:calendar"
+      ]
+    },
+    "calendar.until": {
+      "en-US": "Until {date}",
+      "pt-BR": "Até {date}",
+      "parametros": [
+        "date"
+      ],
+      "destinos": [
+        "web:calendar"
+      ]
+    },
+    "calendar.fromAgenda": {
+      "en-US": "From the calendar “{agenda}”",
+      "pt-BR": "Vem da agenda “{agenda}”",
+      "parametros": [
+        "agenda"
+      ],
+      "destinos": [
+        "web:calendar"
+      ]
+    },
+    "calendar.readOnly": {
+      "en-US": "It can only be changed in the original calendar",
+      "pt-BR": "Só dá para mudar na agenda de origem",
+      "destinos": [
+        "web:calendar"
+      ]
+    },
+    "calendar.seeAgendas": {
+      "en-US": "See connected calendars",
+      "pt-BR": "Ver agendas conectadas",
+      "destinos": [
+        "web:calendar"
+      ]
+    },
+    "calendar.agendaNamed": {
+      "en-US": "Calendar “{agenda}”",
+      "pt-BR": "Agenda “{agenda}”",
+      "parametros": [
+        "agenda"
+      ],
+      "destinos": [
+        "web:calendar"
+      ]
+    },
+    "calendar.busyNote": {
+      "en-US": "{name} shares only the time. The title isn't stored in the app.",
+      "pt-BR": "{name} mostra só o horário. O título não é guardado no app.",
+      "parametros": [
+        "name"
+      ],
+      "destinos": [
+        "web:calendar"
+      ]
+    },
+    "calendar.deleteRepeats": {
+      "en-US": "This event repeats {rule}. What do you want to delete?",
+      "pt-BR": "Este evento se repete {rule}. O que você quer excluir?",
+      "parametros": [
+        "rule"
+      ],
+      "destinos": [
+        "web:calendar"
+      ]
+    },
+    "calendar.thisAndNext": {
+      "en-US": "This and the next ones",
+      "pt-BR": "Este e os próximos",
+      "destinos": [
+        "web:calendar"
+      ]
+    },
+    "calendar.deleteBody": {
+      "en-US": "The event goes away for everyone, and the reminder is no longer sent.",
+      "pt-BR": "O evento some para todos, e o lembrete não é mais enviado.",
+      "destinos": [
+        "web:calendar"
+      ]
+    },
+    "calendar.deletedToast": {
+      "en-US": "“{title}” was deleted.",
+      "pt-BR": "“{title}” foi excluído.",
+      "parametros": [
+        "title"
+      ],
+      "destinos": [
+        "web:calendar"
+      ]
+    },
+    "calendar.filterTitle": {
+      "en-US": "What to show",
+      "pt-BR": "O que mostrar",
+      "destinos": [
+        "web:calendar"
+      ]
+    },
+    "calendar.filterNote": {
+      "en-US": "Only on this device. Whole-family events show with anyone turned on.",
+      "pt-BR": "Vale só neste aparelho. Eventos da família toda aparecem com qualquer pessoa ligada.",
+      "destinos": [
+        "web:calendar"
+      ]
+    },
+    "calendar.alsoShow": {
+      "en-US": "Also show",
+      "pt-BR": "Também mostrar",
+      "destinos": [
+        "web:calendar"
+      ]
+    },
+    "calendar.chores": {
+      "en-US": "Chores",
+      "pt-BR": "Tarefas domésticas",
+      "destinos": [
+        "web:calendar"
+      ]
+    },
+    "calendar.choresHint": {
+      "en-US": "The ones with a date",
+      "pt-BR": "As que têm data",
+      "destinos": [
+        "web:calendar"
+      ]
+    },
+    "calendar.meals": {
+      "en-US": "Meals",
+      "pt-BR": "Refeições",
+      "destinos": [
+        "web:calendar"
+      ]
+    },
+    "calendar.mealsHint": {
+      "en-US": "From each person's plan",
+      "pt-BR": "Do plano de cada um",
+      "destinos": [
+        "web:calendar"
+      ]
+    },
+    "calendar.show": {
+      "en-US": "Show calendar",
+      "pt-BR": "Mostrar calendário",
+      "destinos": [
+        "web:calendar"
+      ]
+    },
+    "calendar.mealsFailed": {
+      "en-US": "Meals didn't load. The events are complete.",
+      "pt-BR": "As refeições não carregaram. Os eventos estão completos.",
+      "destinos": [
+        "web:calendar"
+      ]
+    },
+    "calendar.choresFailed": {
+      "en-US": "Chores didn't load. The events are complete.",
+      "pt-BR": "As tarefas não carregaram. Os eventos estão completos.",
+      "destinos": [
+        "web:calendar"
+      ]
+    },
+    "calendar.search": {
+      "en-US": "Search events",
+      "pt-BR": "Buscar evento",
+      "destinos": [
+        "web:calendar"
+      ]
+    },
+    "calendar.searchHint": {
+      "en-US": "Title, place or notes",
+      "pt-BR": "Título, local ou notas",
+      "destinos": [
+        "web:calendar"
+      ]
+    },
+    "calendar.upcoming": {
+      "en-US": "Upcoming",
+      "pt-BR": "Próximos",
+      "destinos": [
+        "web:calendar"
+      ]
+    },
+    "calendar.past": {
+      "en-US": "Past",
+      "pt-BR": "Passados",
+      "destinos": [
+        "web:calendar"
+      ]
+    },
+    "calendar.searchEmpty": {
+      "en-US": "No events with that text",
+      "pt-BR": "Nenhum evento com esse texto",
+      "destinos": [
+        "web:calendar"
+      ]
+    },
+    "calendar.searchEmptyBody": {
+      "en-US": "Search covers 12 months back and 12 ahead. “Busy” events have no text to find.",
+      "pt-BR": "A busca olha 12 meses para trás e 12 para a frente. Eventos “Ocupado” não têm texto para achar.",
+      "destinos": [
+        "web:calendar"
+      ]
+    },
+    "calendar.agendasStatus": {
+      "en-US": "{n} calendars",
+      "pt-BR": "{n} agendas",
+      "parametros": [
+        "n:number"
+      ],
+      "destinos": [
+        "web:calendar"
+      ]
+    },
+    "calendar.agendasStatusOne": {
+      "en-US": "1 calendar",
+      "pt-BR": "1 agenda",
+      "destinos": [
+        "web:calendar"
+      ]
+    },
+    "calendar.agendasUpdatedAt": {
+      "en-US": "updated at {time}",
+      "pt-BR": "atualizadas às {time}",
+      "parametros": [
+        "time"
+      ],
+      "destinos": [
+        "web:calendar"
+      ]
+    },
+    "calendar.remindersOn": {
+      "en-US": "On for this device",
+      "pt-BR": "Ligados neste aparelho",
+      "destinos": [
+        "web:calendar"
+      ]
+    },
+    "calendar.remindersOff": {
+      "en-US": "Off for this device",
+      "pt-BR": "Desligados neste aparelho",
+      "destinos": [
+        "web:calendar"
+      ]
+    },
+    "calendar.refreshNow": {
+      "en-US": "Refresh now",
+      "pt-BR": "Atualizar agora",
+      "destinos": [
+        "web:calendar"
+      ]
+    },
+    "calendar.refreshedToast": {
+      "en-US": "Calendars updated at {time}.",
+      "pt-BR": "Agendas atualizadas às {time}.",
+      "parametros": [
+        "time"
+      ],
+      "destinos": [
+        "web:calendar"
+      ]
+    },
+    "calendar.stale": {
+      "en-US": "The calendar “{agenda}” hasn't updated since {time}.",
+      "pt-BR": "A agenda “{agenda}” não atualiza desde {time}.",
+      "parametros": [
+        "agenda",
+        "time"
+      ],
+      "destinos": [
+        "web:calendar"
+      ]
+    },
+    "calendar.openAgendas": {
+      "en-US": "See calendars",
+      "pt-BR": "Ver agendas",
+      "destinos": [
+        "web:calendar"
+      ]
+    },
+    "calendar.gone": {
+      "en-US": "This event no longer exists.",
+      "pt-BR": "Este evento não existe mais.",
+      "destinos": [
+        "web:calendar"
+      ]
+    },
+    "calendar.offline": {
+      "en-US": "You're offline. This is the calendar from {time}.",
+      "pt-BR": "Você está sem conexão. Este é o calendário das {time}.",
+      "parametros": [
+        "time"
+      ],
+      "destinos": [
+        "web:calendar"
+      ]
+    },
+    "calendar.loading": {
+      "en-US": "Loading the calendar",
+      "pt-BR": "Carregando o calendário",
+      "destinos": [
+        "web:calendar"
+      ]
+    },
+    "calendar.askAdult": {
+      "en-US": "Created by {name}. To change it, talk to an adult in the family.",
+      "pt-BR": "Criado por {name}. Para mudar, fale com um adulto da família.",
+      "parametros": [
+        "name"
+      ],
+      "destinos": [
+        "web:calendar"
+      ]
+    },
+    "eventForm.edit": {
+      "en-US": "Edit event",
+      "pt-BR": "Editar evento",
+      "destinos": [
+        "web:calendar"
+      ]
+    },
+    "eventForm.end": {
+      "en-US": "End",
+      "pt-BR": "Fim",
+      "destinos": [
+        "web:calendar"
+      ]
+    },
+    "eventForm.endTime": {
+      "en-US": "End time",
+      "pt-BR": "Hora de fim",
+      "destinos": [
+        "web:calendar"
+      ]
+    },
+    "eventForm.who": {
+      "en-US": "Who takes part",
+      "pt-BR": "Quem participa",
+      "destinos": [
+        "web:calendar"
+      ]
+    },
+    "eventForm.whoHint": {
+      "en-US": "With no one chosen, the event is for the whole family.",
+      "pt-BR": "Sem ninguém escolhido, o evento é da família toda.",
+      "destinos": [
+        "web:calendar"
+      ]
+    },
+    "eventForm.reminder": {
+      "en-US": "Reminder",
+      "pt-BR": "Lembrete",
+      "destinos": [
+        "web:calendar"
+      ]
+    },
+    "eventForm.place": {
+      "en-US": "Place",
+      "pt-BR": "Local",
+      "destinos": [
+        "web:calendar"
+      ]
+    },
+    "eventForm.titleExample": {
+      "en-US": "E.g. Dentist appointment",
+      "pt-BR": "Ex.: Consulta do dentista",
+      "destinos": [
+        "web:calendar"
+      ]
+    },
+    "eventForm.placeExample": {
+      "en-US": "E.g. School",
+      "pt-BR": "Ex.: Escola",
+      "destinos": [
+        "web:calendar"
+      ]
+    },
+    "eventForm.atStart": {
+      "en-US": "At the start",
+      "pt-BR": "Na hora",
+      "destinos": [
+        "web:calendar"
+      ]
+    },
+    "eventForm.tenMinutes": {
+      "en-US": "10 minutes before",
+      "pt-BR": "10 minutos antes",
+      "destinos": [
+        "web:calendar"
+      ]
+    },
+    "eventForm.thirtyMinutes": {
+      "en-US": "30 minutes before",
+      "pt-BR": "30 minutos antes",
+      "destinos": [
+        "web:calendar"
+      ]
+    },
+    "eventForm.oneHour": {
+      "en-US": "1 hour before",
+      "pt-BR": "1 hora antes",
+      "destinos": [
+        "web:calendar"
+      ]
+    },
+    "eventForm.oneDay": {
+      "en-US": "1 day before",
+      "pt-BR": "1 dia antes",
+      "destinos": [
+        "web:calendar"
+      ]
+    },
+    "eventForm.dayBeforeAt": {
+      "en-US": "At {time} the day before",
+      "pt-BR": "Às {time} do dia anterior",
+      "parametros": [
+        "time"
+      ],
+      "destinos": [
+        "web:calendar"
+      ]
+    },
+    "eventForm.remindersHint": {
+      "en-US": "Choose up to 2. They arrive on the phone and tablet of whoever takes part.",
+      "pt-BR": "Escolha até 2. Eles chegam no celular e no tablet de quem participa.",
+      "destinos": [
+        "web:calendar"
+      ]
+    },
+    "eventForm.endAfterStart": {
+      "en-US": "The end must be after the start.",
+      "pt-BR": "O fim precisa ser depois do início.",
+      "destinos": [
+        "web:calendar"
+      ]
+    },
+    "eventForm.overlapTitle": {
+      "en-US": "Time already taken",
+      "pt-BR": "Horário ocupado",
+      "destinos": [
+        "web:calendar"
+      ]
+    },
+    "eventForm.overlapBody": {
+      "en-US": "{name} already has “{title}”, from {start} to {end}. You can save anyway.",
+      "pt-BR": "{name} já tem “{title}”, das {start} às {end}. Você pode salvar mesmo assim.",
+      "parametros": [
+        "name",
+        "title",
+        "start",
+        "end"
+      ],
+      "destinos": [
+        "web:calendar"
+      ]
+    },
+    "eventForm.overlapBusy": {
+      "en-US": "{name} is busy from {start} to {end}. You can save anyway.",
+      "pt-BR": "{name} está com o horário ocupado das {start} às {end}. Você pode salvar mesmo assim.",
+      "parametros": [
+        "name",
+        "start",
+        "end"
+      ],
+      "destinos": [
+        "web:calendar"
+      ]
+    },
+    "eventForm.scopeTitle": {
+      "en-US": "Change which events?",
+      "pt-BR": "Mudar quais eventos?",
+      "destinos": [
+        "web:calendar"
+      ]
+    },
+    "eventForm.scopeBody": {
+      "en-US": "“{title}” repeats {rule}.",
+      "pt-BR": "“{title}” se repete {rule}.",
+      "parametros": [
+        "title",
+        "rule"
+      ],
+      "destinos": [
+        "web:calendar"
+      ]
+    },
+    "eventForm.onlyThisDate": {
+      "en-US": "Only this one, {date}",
+      "pt-BR": "Só este, de {date}",
+      "parametros": [
+        "date"
+      ],
+      "destinos": [
+        "web:calendar"
+      ]
+    },
+    "eventForm.leaveBody": {
+      "en-US": "What you filled in for this event will be lost.",
+      "pt-BR": "O que você preencheu neste evento será perdido.",
+      "destinos": [
+        "web:calendar"
+      ]
+    },
+    "agendas.title": {
+      "en-US": "Connected calendars",
+      "pt-BR": "Agendas conectadas",
+      "destinos": [
+        "web:calendar"
+      ]
+    },
+    "agendas.intro": {
+      "en-US": "My Family Pal only reads your calendars. Nothing in them is changed.",
+      "pt-BR": "O My Family Pal só lê suas agendas. Nada é mudado nelas.",
+      "destinos": [
+        "web:calendar"
+      ]
+    },
+    "agendas.google": {
+      "en-US": "Google",
+      "pt-BR": "Google",
+      "destinos": [
+        "web:calendar"
+      ]
+    },
+    "agendas.updatedAt": {
+      "en-US": "updated {time}",
+      "pt-BR": "atualizada {time}",
+      "parametros": [
+        "time"
+      ],
+      "destinos": [
+        "web:calendar"
+      ]
+    },
+    "agendas.updatedAtSentence": {
+      "en-US": "Updated {time}",
+      "pt-BR": "Atualizada {time}",
+      "parametros": [
+        "time"
+      ],
+      "destinos": [
+        "web:calendar"
+      ]
+    },
+    "agendas.linkUpdatedAt": {
+      "en-US": "Updated {time}",
+      "pt-BR": "Atualizado {time}",
+      "parametros": [
+        "time"
+      ],
+      "destinos": [
+        "web:calendar"
+      ]
+    },
+    "agendas.onlyBusy": {
+      "en-US": "only busy",
+      "pt-BR": "só ocupado",
+      "destinos": [
+        "web:calendar"
+      ]
+    },
+    "agendas.everything": {
+      "en-US": "everything",
+      "pt-BR": "tudo",
+      "destinos": [
+        "web:calendar"
+      ]
+    },
+    "agendas.everythingOption": {
+      "en-US": "Everything",
+      "pt-BR": "Tudo",
+      "destinos": [
+        "web:calendar"
+      ]
+    },
+    "agendas.on": {
+      "en-US": "On",
+      "pt-BR": "Ligada",
+      "destinos": [
+        "web:calendar"
+      ]
+    },
+    "agendas.off": {
+      "en-US": "Off",
+      "pt-BR": "Desligada",
+      "destinos": [
+        "web:calendar"
+      ]
+    },
+    "agendas.hidden": {
+      "en-US": "Not shown to the family",
+      "pt-BR": "Não aparece para a família",
+      "destinos": [
+        "web:calendar"
+      ]
+    },
+    "agendas.disconnect": {
+      "en-US": "Disconnect account",
+      "pt-BR": "Desconectar conta",
+      "destinos": [
+        "web:calendar"
+      ]
+    },
+    "agendas.disconnectShort": {
+      "en-US": "Disconnect",
+      "pt-BR": "Desconectar",
+      "destinos": [
+        "web:calendar"
+      ]
+    },
+    "agendas.links": {
+      "en-US": "Links",
+      "pt-BR": "Links",
+      "destinos": [
+        "web:calendar"
+      ]
+    },
+    "agendas.connectedByYou": {
+      "en-US": "Connected by you",
+      "pt-BR": "Conectados por você",
+      "destinos": [
+        "web:calendar"
+      ]
+    },
+    "agendas.connect": {
+      "en-US": "Connect calendar",
+      "pt-BR": "Conectar agenda",
+      "destinos": [
+        "web:calendar"
+      ]
+    },
+    "agendas.emptyTitle": {
+      "en-US": "Bring in the calendars you already use",
+      "pt-BR": "Tragam as agendas que vocês já usam",
+      "destinos": [
+        "web:calendar"
+      ]
+    },
+    "agendas.emptyBody": {
+      "en-US": "Connect a Google account or paste the link of a published calendar, like the school's. You choose what the family sees.",
+      "pt-BR": "Conecte uma conta do Google ou cole o link de uma agenda publicada, como a da escola. Você escolhe o que a família vê.",
+      "destinos": [
+        "web:calendar"
+      ]
+    },
+    "agendas.sourceTitle": {
+      "en-US": "Where does the calendar come from?",
+      "pt-BR": "De onde vem a agenda?",
+      "destinos": [
+        "web:calendar"
+      ]
+    },
+    "agendas.googleHint": {
+      "en-US": "Sign in and choose the account's calendars",
+      "pt-BR": "Entrar e escolher as agendas da conta",
+      "destinos": [
+        "web:calendar"
+      ]
+    },
+    "agendas.icloud": {
+      "en-US": "iCloud",
+      "pt-BR": "iCloud",
+      "destinos": [
+        "web:calendar"
+      ]
+    },
+    "agendas.publicLink": {
+      "en-US": "Public calendar link",
+      "pt-BR": "Link público da agenda",
+      "destinos": [
+        "web:calendar"
+      ]
+    },
+    "agendas.outlook": {
+      "en-US": "Outlook",
+      "pt-BR": "Outlook",
+      "destinos": [
+        "web:calendar"
+      ]
+    },
+    "agendas.otherLink": {
+      "en-US": "Another link",
+      "pt-BR": "Outro link",
+      "destinos": [
+        "web:calendar"
+      ]
+    },
+    "agendas.otherLinkHint": {
+      "en-US": "School, team, holidays",
+      "pt-BR": "Escola, time, feriados",
+      "destinos": [
+        "web:calendar"
+      ]
+    },
+    "agendas.connectGoogle": {
+      "en-US": "Connect Google",
+      "pt-BR": "Conectar o Google",
+      "destinos": [
+        "web:calendar"
+      ]
+    },
+    "agendas.whatWeAsk": {
+      "en-US": "What the app asks Google for",
+      "pt-BR": "O que o app pede ao Google",
+      "destinos": [
+        "web:calendar"
+      ]
+    },
+    "agendas.askSee": {
+      "en-US": "See your calendars and events",
+      "pt-BR": "Ver suas agendas e eventos",
+      "destinos": [
+        "web:calendar"
+      ]
+    },
+    "agendas.askSeeHint": {
+      "en-US": "Read only",
+      "pt-BR": "Só leitura",
+      "destinos": [
+        "web:calendar"
+      ]
+    },
+    "agendas.askNothing": {
+      "en-US": "Nothing is created, changed or deleted",
+      "pt-BR": "Nada é criado, mudado ou apagado",
+      "destinos": [
+        "web:calendar"
+      ]
+    },
+    "agendas.askNothingHint": {
+      "en-US": "Not now, not later",
+      "pt-BR": "Nem agora, nem depois",
+      "destinos": [
+        "web:calendar"
+      ]
+    },
+    "agendas.askChoose": {
+      "en-US": "You choose what shows",
+      "pt-BR": "Você escolhe o que aparece",
+      "destinos": [
+        "web:calendar"
+      ]
+    },
+    "agendas.askChooseHint": {
+      "en-US": "All calendars start turned off",
+      "pt-BR": "As agendas começam todas desligadas",
+      "destinos": [
+        "web:calendar"
+      ]
+    },
+    "agendas.otherAccount": {
+      "en-US": "It can be a different account from the one you use to sign in to the app. Your sign-in doesn't change.",
+      "pt-BR": "Pode ser uma conta diferente da que você usa para entrar no app. Seu login não muda.",
+      "destinos": [
+        "web:calendar"
+      ]
+    },
+    "agendas.continueGoogle": {
+      "en-US": "Continue to Google",
+      "pt-BR": "Continuar no Google",
+      "destinos": [
+        "web:calendar"
+      ]
+    },
+    "agendas.cancelledToast": {
+      "en-US": "No account was connected.",
+      "pt-BR": "Nenhuma conta foi conectada.",
+      "destinos": [
+        "web:calendar"
+      ]
+    },
+    "agendas.missingTitle": {
+      "en-US": "A permission is missing",
+      "pt-BR": "Faltou uma permissão",
+      "destinos": [
+        "web:calendar"
+      ]
+    },
+    "agendas.missingBody": {
+      "en-US": "Without permission to see events, the calendar can't be brought in. On the Google screen, leave the “see events” box checked.",
+      "pt-BR": "Sem a permissão de ver eventos, não dá para trazer a agenda. Na tela do Google, deixe a caixa “ver eventos” marcada.",
+      "destinos": [
+        "web:calendar"
+      ]
+    },
+    "agendas.choose": {
+      "en-US": "Choose calendars",
+      "pt-BR": "Escolher agendas",
+      "destinos": [
+        "web:calendar"
+      ]
+    },
+    "agendas.chooseIntro": {
+      "en-US": "{email}. Turn on only the ones the family can see.",
+      "pt-BR": "{email}. Ligue só as que a família pode ver.",
+      "parametros": [
+        "email"
+      ],
+      "destinos": [
+        "web:calendar"
+      ]
+    },
+    "agendas.showInFamily": {
+      "en-US": "Show in the family calendar",
+      "pt-BR": "Mostrar no calendário da família",
+      "destinos": [
+        "web:calendar"
+      ]
+    },
+    "agendas.whose": {
+      "en-US": "Whose it is",
+      "pt-BR": "De quem é",
+      "destinos": [
+        "web:calendar"
+      ]
+    },
+    "agendas.whatFamilySees": {
+      "en-US": "What the family sees",
+      "pt-BR": "O que a família vê",
+      "destinos": [
+        "web:calendar"
+      ]
+    },
+    "agendas.onlyBusyOption": {
+      "en-US": "Only busy",
+      "pt-BR": "Só ocupado",
+      "destinos": [
+        "web:calendar"
+      ]
+    },
+    "agendas.onlyBusyHint": {
+      "en-US": "“Busy” shows with your name. Title, place and notes aren't stored.",
+      "pt-BR": "Aparece “Ocupado” com seu nome. Título, local e notas não são guardados.",
+      "destinos": [
+        "web:calendar"
+      ]
+    },
+    "agendas.everythingHint": {
+      "en-US": "Title, time, place and notes. Guests and attachments are never stored.",
+      "pt-BR": "Título, horário, local e notas. Convidados e anexos nunca são guardados.",
+      "destinos": [
+        "web:calendar"
+      ]
+    },
+    "agendas.changeLink": {
+      "en-US": "Change the link",
+      "pt-BR": "Trocar o link",
+      "destinos": [
+        "web:calendar"
+      ]
+    },
+    "agendas.changeLinkHint": {
+      "en-US": "The current link stays stored and isn't shown here",
+      "pt-BR": "O link atual fica guardado e não aparece aqui",
+      "destinos": [
+        "web:calendar"
+      ]
+    },
+    "agendas.remove": {
+      "en-US": "Remove calendar",
+      "pt-BR": "Tirar agenda",
+      "destinos": [
+        "web:calendar"
+      ]
+    },
+    "agendas.removeShort": {
+      "en-US": "Remove",
+      "pt-BR": "Tirar",
+      "destinos": [
+        "web:calendar"
+      ]
+    },
+    "agendas.byLink": {
+      "en-US": "Calendar by link",
+      "pt-BR": "Agenda por link",
+      "destinos": [
+        "web:calendar"
+      ]
+    },
+    "agendas.link": {
+      "en-US": "Calendar link",
+      "pt-BR": "Link da agenda",
+      "destinos": [
+        "web:calendar"
+      ]
+    },
+    "agendas.linkHint": {
+      "en-US": "Starts with https:// or webcal://",
+      "pt-BR": "Começa com https:// ou webcal://",
+      "destinos": [
+        "web:calendar"
+      ]
+    },
+    "agendas.linkPrivacy": {
+      "en-US": "Anyone with this link can see the calendar. We store it securely.",
+      "pt-BR": "Quem tem este link consegue ver a agenda. Guardamos com segurança.",
+      "destinos": [
+        "web:calendar"
+      ]
+    },
+    "agendas.save": {
+      "en-US": "Save calendar",
+      "pt-BR": "Salvar agenda",
+      "destinos": [
+        "web:calendar"
+      ]
+    },
+    "agendas.fromIcloud": {
+      "en-US": "iCloud calendar",
+      "pt-BR": "Agenda do iCloud",
+      "destinos": [
+        "web:calendar"
+      ]
+    },
+    "agendas.howToGetLink": {
+      "en-US": "How to get the link",
+      "pt-BR": "Como conseguir o link",
+      "destinos": [
+        "web:calendar"
+      ]
+    },
+    "agendas.icloudSteps": {
+      "en-US": [
+        "In the iPhone Calendar app, tap Calendars.",
+        "Tap the calendar's info button.",
+        "Turn on “Public Calendar” and tap “Share Link”.",
+        "Copy the link and paste it here."
+      ],
+      "pt-BR": [
+        "No app Calendário do iPhone, toque em Calendários.",
+        "Toque no botão de informações da agenda.",
+        "Ligue “Calendário Público” e toque em “Compartilhar Link”.",
+        "Copie o link e cole aqui."
+      ],
+      "destinos": [
+        "web:calendar"
+      ]
+    },
+    "agendas.fromOutlook": {
+      "en-US": "Outlook calendar",
+      "pt-BR": "Agenda do Outlook",
+      "destinos": [
+        "web:calendar"
+      ]
+    },
+    "agendas.outlookSteps": {
+      "en-US": [
+        "In Outlook on the web, open the Calendar settings.",
+        "Go to “Shared calendars” and publish the calendar.",
+        "Copy the ICS link and paste it here."
+      ],
+      "pt-BR": [
+        "No Outlook da web, abra as configurações do Calendário.",
+        "Entre em “Calendários compartilhados” e publique a agenda.",
+        "Copie o link ICS e cole aqui."
+      ],
+      "destinos": [
+        "web:calendar"
+      ]
+    },
+    "agendas.notACalendar": {
+      "en-US": "This address isn't a calendar. Look for a link that ends in .ics.",
+      "pt-BR": "Este endereço não é de uma agenda. Procure por um link que termina em .ics.",
+      "destinos": [
+        "web:calendar"
+      ]
+    },
+    "agendas.linkNotAccepted": {
+      "en-US": "We only accept public links that start with https:// or webcal://.",
+      "pt-BR": "Só aceitamos links públicos que começam com https:// ou webcal://.",
+      "destinos": [
+        "web:calendar"
+      ]
+    },
+    "agendas.needsReconnect": {
+      "en-US": "Needs to reconnect",
+      "pt-BR": "Precisa reconectar",
+      "destinos": [
+        "web:calendar"
+      ]
+    },
+    "agendas.accessRemoved": {
+      "en-US": "Access was removed in the Google account. Last update: {time}. Your choices are still saved.",
+      "pt-BR": "O acesso foi retirado na conta Google. Última atualização: {time}. Suas escolhas continuam guardadas.",
+      "parametros": [
+        "time"
+      ],
+      "destinos": [
+        "web:calendar"
+      ]
+    },
+    "agendas.reconnect": {
+      "en-US": "Reconnect",
+      "pt-BR": "Reconectar",
+      "destinos": [
+        "web:calendar"
+      ]
+    },
+    "agendas.notUpdatingTitle": {
+      "en-US": "“{agenda}” isn't updating",
+      "pt-BR": "“{agenda}” não está atualizando",
+      "parametros": [
+        "agenda"
+      ],
+      "destinos": [
+        "web:calendar"
+      ]
+    },
+    "agendas.notUpdatingBody": {
+      "en-US": "The link hasn't responded since {time}. Events that already came in stay in the calendar.",
+      "pt-BR": "O link não responde desde {time}. Os eventos que já vieram continuam no calendário.",
+      "parametros": [
+        "time"
+      ],
+      "destinos": [
+        "web:calendar"
+      ]
+    },
+    "agendas.disconnectTitle": {
+      "en-US": "Disconnect {email}?",
+      "pt-BR": "Desconectar {email}?",
+      "parametros": [
+        "email"
+      ],
+      "destinos": [
+        "web:calendar"
+      ]
+    },
+    "agendas.disconnectBody": {
+      "en-US": "Events from {agendas} leave the family calendar, and the app loses access to the account. Nothing is deleted in Google.",
+      "pt-BR": "Os eventos de {agendas} saem do calendário da família, e o app perde o acesso à conta. Nada é apagado no Google.",
+      "parametros": [
+        "agendas"
+      ],
+      "destinos": [
+        "web:calendar"
+      ]
+    },
+    "agendas.removeTitle": {
+      "en-US": "Remove “{agenda}”?",
+      "pt-BR": "Tirar “{agenda}”?",
+      "parametros": [
+        "agenda"
+      ],
+      "destinos": [
+        "web:calendar"
+      ]
+    },
+    "agendas.removeBody": {
+      "en-US": "Its events leave the family calendar. The original calendar doesn't change.",
+      "pt-BR": "Os eventos dela saem do calendário da família. A agenda de origem não muda.",
+      "destinos": [
+        "web:calendar"
+      ]
+    },
+    "agendas.disconnectedToast": {
+      "en-US": "Account disconnected. Its events left the calendar.",
+      "pt-BR": "Conta desconectada. Os eventos dela saíram do calendário.",
+      "destinos": [
+        "web:calendar"
+      ]
+    },
+    "agendas.removedToast": {
+      "en-US": "Calendar removed. Its events left the calendar.",
+      "pt-BR": "Agenda retirada. Os eventos dela saíram do calendário.",
+      "destinos": [
+        "web:calendar"
+      ]
+    },
+    "agendas.onlyOwner": {
+      "en-US": "Only whoever connected a calendar changes what it shows. You can hide a calendar on this device, in the Calendar filter.",
+      "pt-BR": "Só quem conectou muda o que a agenda mostra. Você pode esconder uma agenda neste aparelho, no filtro do Calendário.",
+      "destinos": [
+        "web:calendar"
+      ]
+    },
+    "agendas.googleOf": {
+      "en-US": "{name}'s Google",
+      "pt-BR": "Google de {name}",
+      "parametros": [
+        "name"
+      ],
+      "destinos": [
+        "web:calendar"
+      ]
+    },
+    "agendas.linkOf": {
+      "en-US": "{name}'s link",
+      "pt-BR": "Link de {name}",
+      "parametros": [
+        "name"
+      ],
+      "destinos": [
+        "web:calendar"
+      ]
+    },
+    "agendas.limit": {
+      "en-US": "The family already has 20 calendars on. Turn one off to turn on another.",
+      "pt-BR": "A família já tem 20 agendas ligadas. Desligue uma para ligar outra.",
+      "destinos": [
+        "web:calendar"
+      ]
+    },
+    "reminders.title": {
+      "en-US": "Reminders",
+      "pt-BR": "Lembretes",
+      "destinos": [
+        "web:calendar",
+        "web:tasks"
+      ]
+    },
+    "reminders.askTitle": {
+      "en-US": "Want a reminder at the set time?",
+      "pt-BR": "Quer receber um lembrete na hora marcada?",
+      "destinos": [
+        "web:calendar",
+        "web:tasks"
+      ]
+    },
+    "reminders.askBody": {
+      "en-US": "We notify you on your phone at {time}, only whoever is responsible. You can change it later in Reminders.",
+      "pt-BR": "Avisamos no celular às {time}, só para quem é responsável. Dá para mudar depois em Lembretes.",
+      "parametros": [
+        "time"
+      ],
+      "destinos": [
+        "web:calendar",
+        "web:tasks"
+      ]
+    },
+    "reminders.turnOn": {
+      "en-US": "Turn on reminders",
+      "pt-BR": "Ligar lembretes",
+      "destinos": [
+        "web:calendar",
+        "web:tasks"
+      ]
+    },
+    "reminders.what": {
+      "en-US": "What to remind",
+      "pt-BR": "O que lembrar",
+      "destinos": [
+        "web:calendar",
+        "web:tasks"
+      ]
+    },
+    "reminders.chores": {
+      "en-US": "Chores with a time",
+      "pt-BR": "Tarefas domésticas com hora",
+      "destinos": [
+        "web:calendar",
+        "web:tasks"
+      ]
+    },
+    "reminders.choresHint": {
+      "en-US": "At the set time",
+      "pt-BR": "Na hora marcada",
+      "destinos": [
+        "web:calendar",
+        "web:tasks"
+      ]
+    },
+    "reminders.events": {
+      "en-US": "Events",
+      "pt-BR": "Eventos",
+      "destinos": [
+        "web:calendar",
+        "web:tasks"
+      ]
+    },
+    "reminders.eventsHint": {
+      "en-US": "At the time chosen in each event",
+      "pt-BR": "No tempo escolhido em cada evento",
+      "destinos": [
+        "web:calendar",
+        "web:tasks"
+      ]
+    },
+    "reminders.hideDetails": {
+      "en-US": "Hide details in reminders",
+      "pt-BR": "Esconder detalhes nos lembretes",
+      "destinos": [
+        "web:calendar",
+        "web:tasks"
+      ]
+    },
+    "reminders.hideDetailsHint": {
+      "en-US": "The notification says only “You have a reminder”",
+      "pt-BR": "A notificação diz só “Você tem um lembrete”",
+      "destinos": [
+        "web:calendar",
+        "web:tasks"
+      ]
+    },
+    "reminders.note": {
+      "en-US": "These choices apply to all your devices. Routines have no reminder, and events from connected calendars are already announced by the original app.",
+      "pt-BR": "Estas escolhas valem em todos os seus aparelhos. Rotinas não têm lembrete, e eventos de agendas conectadas já são avisados pelo app de origem.",
+      "destinos": [
+        "web:calendar",
+        "web:tasks"
+      ]
+    },
+    "reminders.onToast": {
+      "en-US": "Reminders on for this device.",
+      "pt-BR": "Lembretes ligados neste aparelho.",
+      "destinos": [
+        "web:calendar",
+        "web:tasks"
+      ]
+    },
+    "reminders.offTitle": {
+      "en-US": "Reminders off for this device",
+      "pt-BR": "Lembretes desligados neste aparelho",
+      "destinos": [
+        "web:calendar",
+        "web:tasks"
+      ]
+    },
+    "reminders.offBody": {
+      "en-US": "My Family Pal notifications are off in the system settings. Your tasks and events are still saved.",
+      "pt-BR": "As notificações do My Family Pal estão desligadas nos ajustes do sistema. Suas tarefas e eventos continuam salvos.",
+      "destinos": [
+        "web:calendar",
+        "web:tasks"
+      ]
+    },
+    "reminders.openSettings": {
+      "en-US": "Open settings",
+      "pt-BR": "Abrir ajustes",
+      "destinos": [
+        "web:calendar",
+        "web:tasks"
+      ]
+    },
+    "reminders.webNote": {
+      "en-US": "There are no notifications in the browser. Reminders arrive on the phone and tablet with the app.",
+      "pt-BR": "No navegador não há notificações. Os lembretes chegam no celular e no tablet com o app.",
+      "destinos": [
+        "web:calendar",
+        "web:tasks"
+      ]
+    },
+    "reminders.notificationToday": {
+      "en-US": "Today at {time}",
+      "pt-BR": "Hoje às {time}",
+      "parametros": [
+        "time"
+      ],
+      "destinos": [
+        "web:calendar",
+        "web:tasks"
+      ]
+    },
+    "reminders.notificationAt": {
+      "en-US": "At {time}",
+      "pt-BR": "Às {time}",
+      "parametros": [
+        "time"
+      ],
+      "destinos": [
+        "web:calendar",
+        "web:tasks"
+      ]
+    },
+    "reminders.notificationHidden": {
+      "en-US": "You have a reminder",
+      "pt-BR": "Você tem um lembrete",
+      "destinos": [
+        "web:calendar",
+        "web:tasks"
       ]
     }
   }

@@ -1,6 +1,6 @@
 {
   "modulo": "08-tarefas-e-calendario",
-  "atualizado": "2026-12-24T03:07:34",
+  "atualizado": "2026-12-24T03:40:04",
   "itens": {
     "PQ:TAR-P-01": {
       "tipo": "PQ",
@@ -3055,6 +3055,20 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "23b89d5df0838d8f"
+        },
+        {
+          "rodada": "2026-12-24-r05",
+          "data": "2026-12-24",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-1254: textos pré-aprovados, nome do membro sem artigo",
+          "divergencias": [
+            "DIV-1242"
+          ],
+          "hash": "0addf9a6915e2d94",
+          "hash_anterior": "23b89d5df0838d8f",
+          "feedback": "correção mecânica (DEC-1254: textos pré-aprovados, nome do membro sem artigo); DIV-1242"
         }
       ],
       "decisao": "aprovado",
@@ -3062,7 +3076,7 @@
       "data": "2026-12-24",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "23b89d5df0838d8f",
+      "hash": "0addf9a6915e2d94",
       "rfs_hash": {
         "RF-TAR-AGENDA-001": "a33ff705b0785e73",
         "RF-TAR-AGENDA-002": "959127afc21fc27f",
@@ -3138,6 +3152,20 @@
           "hash": "1a61d487306dc624",
           "hash_anterior": "517a222bdef8a82b",
           "feedback": "correção mecânica (DEC-1250: telas e componentes aprovados na r04); DIV-1240"
+        },
+        {
+          "rodada": "2026-12-24-r04",
+          "data": "2026-12-24",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-1254: textos pré-aprovados, nome do membro sem artigo",
+          "divergencias": [
+            "DIV-1242"
+          ],
+          "hash": "e26bc6f0f8a74509",
+          "hash_anterior": "1a61d487306dc624",
+          "feedback": "correção mecânica (DEC-1254: textos pré-aprovados, nome do membro sem artigo); DIV-1242"
         }
       ],
       "decisao": "aprovado",
@@ -3145,7 +3173,7 @@
       "data": "2026-12-24",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "1a61d487306dc624",
+      "hash": "e26bc6f0f8a74509",
       "rfs_hash": {
         "RF-APP-DADOS-004": null,
         "RF-APP-DADOS-006": null,
@@ -3226,6 +3254,20 @@
           "hash": "7009a9f82d9d773a",
           "hash_anterior": "bbd18ba58955230e",
           "feedback": "correção mecânica (DEC-1250: telas e componentes aprovados na r04); DIV-1240"
+        },
+        {
+          "rodada": "2026-12-24-r04",
+          "data": "2026-12-24",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-1254: textos pré-aprovados, nome do membro sem artigo",
+          "divergencias": [
+            "DIV-1242"
+          ],
+          "hash": "859a521bc4944eba",
+          "hash_anterior": "7009a9f82d9d773a",
+          "feedback": "correção mecânica (DEC-1254: textos pré-aprovados, nome do membro sem artigo); DIV-1242"
         }
       ],
       "decisao": "aprovado",
@@ -3233,7 +3275,7 @@
       "data": "2026-12-24",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "7009a9f82d9d773a",
+      "hash": "859a521bc4944eba",
       "rfs_hash": {
         "RF-TAR-ESTRELA-002": "b9a460369a1409b2",
         "RF-TAR-ESTRELA-003": "030b3b3b1280156f",
@@ -3314,6 +3356,20 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "37b5bcaada97f37e"
+        },
+        {
+          "rodada": "2026-12-24-r05",
+          "data": "2026-12-24",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-1254: textos pré-aprovados, nome do membro sem artigo",
+          "divergencias": [
+            "DIV-1242"
+          ],
+          "hash": "d990e1dfafaff174",
+          "hash_anterior": "37b5bcaada97f37e",
+          "feedback": "correção mecânica (DEC-1254: textos pré-aprovados, nome do membro sem artigo); DIV-1242"
         }
       ],
       "decisao": "aprovado",
@@ -3321,7 +3377,7 @@
       "data": "2026-12-24",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "37b5bcaada97f37e",
+      "hash": "d990e1dfafaff174",
       "rfs_hash": {
         "RF-TAR-CHORE-001": "e4636252f90f2350",
         "RF-TAR-CHORE-004": "81b8dbab5d03d378",
@@ -3402,6 +3458,20 @@
           "hash": "83b0c431f60b231e",
           "hash_anterior": "3f1f8bdfaca61e60",
           "feedback": "correção mecânica (DEC-1250: telas e componentes aprovados na r04); DIV-1240"
+        },
+        {
+          "rodada": "2026-12-24-r04",
+          "data": "2026-12-24",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-1254: textos pré-aprovados, nome do membro sem artigo",
+          "divergencias": [
+            "DIV-1242"
+          ],
+          "hash": "b203b4a59064b4d3",
+          "hash_anterior": "83b0c431f60b231e",
+          "feedback": "correção mecânica (DEC-1254: textos pré-aprovados, nome do membro sem artigo); DIV-1242"
         }
       ],
       "decisao": "aprovado",
@@ -3409,7 +3479,7 @@
       "data": "2026-12-24",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "83b0c431f60b231e",
+      "hash": "b203b4a59064b4d3",
       "rfs_hash": {
         "RF-TAR-LEMBRETE-001": "4a6ec289888202a7",
         "RF-TAR-LEMBRETE-002": "29f3ed122b55bc8f",
@@ -3505,6 +3575,20 @@
           "hash": "adad22013d201de3",
           "hash_anterior": "681dd6300e5bd0ff",
           "feedback": "correção mecânica (DEC-1250: telas e componentes aprovados na r04); DIV-1240"
+        },
+        {
+          "rodada": "2026-12-24-r04",
+          "data": "2026-12-24",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-1254: textos pré-aprovados, nome do membro sem artigo",
+          "divergencias": [
+            "DIV-1242"
+          ],
+          "hash": "f1749b9275420286",
+          "hash_anterior": "adad22013d201de3",
+          "feedback": "correção mecânica (DEC-1254: textos pré-aprovados, nome do membro sem artigo); DIV-1242"
         }
       ],
       "decisao": "aprovado",
@@ -3512,7 +3596,7 @@
       "data": "2026-12-24",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "adad22013d201de3",
+      "hash": "f1749b9275420286",
       "rfs_hash": {
         "RF-TAR-ESTRELA-004": "7db661b8af3bd54e",
         "RF-TAR-ESTRELA-005": "792bf774fc58d62c"

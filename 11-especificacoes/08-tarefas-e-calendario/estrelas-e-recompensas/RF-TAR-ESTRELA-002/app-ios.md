@@ -1,0 +1,314 @@
+---
+id: ESP-RF-TAR-ESTRELA-002-app-ios
+status: a fazer   # a fazer | em implementação | implementada | a atualizar | obsoleta
+prontidao: pronta   # gerado
+responsavel: 
+rf: RF-TAR-ESTRELA-002
+componente: app-ios
+deriva_de: [01-requisitos-funcionais/08-tarefas-e-calendario/capacidades/estrelas-e-recompensas/historias-de-usuario, 10-revisoes-de-requisitos/08-tarefas-e-calendario]
+afeta: [app-ios]
+base: 937c28e3ea5b2b46
+atualizado: 2026-12-24
+---
+
+# RF-TAR-ESTRELA-002 · app-ios — Ganhar estrelas ao concluir
+
+<!-- gerado:inicio -->
+_Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numeradas são reescritas a cada geração; escreva só em "Notas de implementação"._
+
+**Requisito:** [RF-TAR-ESTRELA-002](../../../../01-requisitos-funcionais/08-tarefas-e-calendario/capacidades/estrelas-e-recompensas/historias-de-usuario/README.md#rf-tar-estrela-002--ganhar-estrelas-ao-concluir-decidido-em-2026-12-24-tar-p-20) · capacidade `estrelas-e-recompensas` · visão do RF: [README](README.md) · fila: [_por-componente/app-ios.md](../../_por-componente/app-ios.md)
+
+> Como membro da família, quero ganhar as estrelas quando faço a tarefa, para ver o resultado na hora.
+
+## 1. Pronta para implementar?
+
+| Verificação | Situação | Detalhe |
+|---|---|---|
+| RF aprovado na revisão (sem mudança depois) | ✅ | aprovado na rodada 2026-12-24-r03 (2026-12-24) |
+| Auditoria de prontidão do RF | ✅ | sem falhas |
+| Telas em `3-aprovado` | ✅ | Estrelas |
+| Componentes do design system em `3-aprovado` | ✅ | 13 componentes |
+| Schemas dos contratos em `codigo/contratos` | ✅ | 2 publicados |
+
+**Pronta.**
+
+## 2. Onde implementar
+
+- **Módulo:** `MFPFeatureEstrelas-e-recompensas` em `codigo/apps/app-ios/Packages/Features/Estrelas-e-recompensas/` (a criar pela receita de 09-modulos-e-camadas §6).
+- **Camadas:** `Sources/MFPFeatureEstrelas-e-recompensas/{Domain,Application,Adapters/Outbound,Adapters/Inbound,DI}`. `domain` com entidades e portas; `application` com um caso de uso por intenção; `adapters/outbound` com o cliente HTTP do contrato e um fake; `adapters/inbound` com estado de tela (UDF) e a tela; `di` com a composição.
+- **Regras de arquitetura:** [09-modulos-e-camadas §3.3](../../../../03-arquitetura/01-sistema/09-modulos-e-camadas/README.md#33-regras-obrigatórias-e-verificáveis) (R1 a R7). Navegação para outro domínio só por `core:navigation`.
+- **Arquitetura do componente:** [03-arquitetura/02-por-componente/app-ios](../../../../03-arquitetura/02-por-componente/app-ios/README.md) · ficha [04-componentes/app-ios](../../../../04-componentes/app-ios/README.md).
+
+## 3. Contratos
+
+| Contrato | Papel neste componente | Schema | Catálogo |
+|---|---|---|---|
+| `CMD-CompleteTaskOccurrence` | envia (`POST`, com `Idempotency-Key` por tentativa) | [CompleteTaskOccurrence.v1.json](../../../../codigo/contratos/planner/commands/CompleteTaskOccurrence.v1.json) | [catálogo](../../../../03-arquitetura/01-sistema/03-cqrs-e-eventos/catalogo-tarefas-e-calendario.md) |
+| `CMD-ReopenTaskOccurrence` | envia (`POST`, com `Idempotency-Key` por tentativa) | [ReopenTaskOccurrence.v1.json](../../../../codigo/contratos/planner/commands/ReopenTaskOccurrence.v1.json) | [catálogo](../../../../03-arquitetura/01-sistema/03-cqrs-e-eventos/catalogo-tarefas-e-calendario.md) |
+
+Implemente contra o **fake** do contrato (`adapters/outbound`) para não depender do serviço; a integração real entra no teste E2E do RF depois que o serviço estiver em `implementada`. Tipos e paths vêm de `MFPContracts`.
+
+## 4. Interface: telas, design system e fluxos
+
+| Tela | Estados (`?state=`) | Tamanhos (`?size=`) | Protótipo | Etapa |
+|---|---|---|---|---|
+| [Estrelas](../../../../05-design/telas/3-aprovado/tarefas-e-calendario/Estrelas/README.md) | `saldo`, `reservadas`, `negativo`, `semEstrelas`, `ajustar`, `ajustarErro`, `ajustado`, `dependente` | compact, medium, expanded, large | [Estrelas.dc.html](../../../../05-design/telas/3-aprovado/tarefas-e-calendario/Estrelas/Estrelas.dc.html) | 3-aprovado |
+
+**Estrutura por tamanho** (medida no protótipo aprovado, no estado mais comum de cada tamanho; "Protótipo que vale" vem do `design_por_tamanho` do roteiro de captura. Abra o protótipo com `?size=` para ver o desenho):
+
+| Tela | Tamanho | Navegação | Painéis | Grade de cartões | ActionDock | Protótipo que vale |
+|---|---|---|---|---|---|---|
+| Estrelas | compact | sem navegação | 1 | — | botão de largura total | o próprio |
+| Estrelas | medium | NavigationRail | 1 | — | botão alinhado ao fim | o próprio |
+| Estrelas | expanded | NavigationRail | 1 | — | botão alinhado ao fim | o próprio |
+| Estrelas | large | rail expandido (gaveta) | 1 | — | botão alinhado ao fim | o próprio |
+
+**Componentes do design system** (implemente ou reutilize antes da tela; cada um tem a própria spec):
+
+| Componente | Spec na plataforma | Etapa do design |
+|---|---|---|
+| ActionDock | [ActionDock/app-ios.md](../../../00-design-system/ActionDock/app-ios.md) | 3-aprovado |
+| Avatar | [Avatar/app-ios.md](../../../00-design-system/Avatar/app-ios.md) | 3-aprovado |
+| Button | [Button/app-ios.md](../../../00-design-system/Button/app-ios.md) | 3-aprovado |
+| Chip | [Chip/app-ios.md](../../../00-design-system/Chip/app-ios.md) | 3-aprovado |
+| EmptyState | [EmptyState/app-ios.md](../../../00-design-system/EmptyState/app-ios.md) | 3-aprovado |
+| Field | [Field/app-ios.md](../../../00-design-system/Field/app-ios.md) | 3-aprovado |
+| IconButton | [IconButton/app-ios.md](../../../00-design-system/IconButton/app-ios.md) | 3-aprovado |
+| ListItem | [ListItem/app-ios.md](../../../00-design-system/ListItem/app-ios.md) | 3-aprovado |
+| NavigationRail | [NavigationRail/app-ios.md](../../../00-design-system/NavigationRail/app-ios.md) | 3-aprovado |
+| SegmentedControl | [SegmentedControl/app-ios.md](../../../00-design-system/SegmentedControl/app-ios.md) | 3-aprovado |
+| Sheet | [Sheet/app-ios.md](../../../00-design-system/Sheet/app-ios.md) | 3-aprovado |
+| Snackbar | [Snackbar/app-ios.md](../../../00-design-system/Snackbar/app-ios.md) | 3-aprovado |
+| TopBar | [TopBar/app-ios.md](../../../00-design-system/TopBar/app-ios.md) | 3-aprovado |
+
+**Mapa da tela para SwiftUI** (gerado do protótipo aprovado; medidas dos componentes na spec de cada um em `00-design-system`; pt = px do protótipo):
+
+| Tela | Bloco do protótipo | Variantes usadas | No código | Existe |
+|---|---|---|---|---|
+| Estrelas | `mfp-action-dock` | `with-tabbar` | `MfpActionDock` | ✓ |
+| Estrelas | `mfp-avatar` | `sm`, `tone-1`, `tone-2`, `tone-3`, `tone-4` | `MfpAvatar` | ✓ |
+| Estrelas | `mfp-button` | `lg`, `outline`, `primary` | `MfpButton` | ✓ |
+| Estrelas | `mfp-chip` | — | `MfpChip` | ✓ |
+| Estrelas | `mfp-date-field` | — | `MfpDateField` | falta |
+| Estrelas | `mfp-empty-state` | — | `MfpEmptyState` | ✓ |
+| Estrelas | `mfp-field` | `error` | `MfpField` | ✓ |
+| Estrelas | `mfp-field-row` | — | `MfpFieldRow` | falta |
+| Estrelas | `mfp-icon-button` | `outline` | `MfpIconButton` | ✓ |
+| Estrelas | `mfp-list-item` | — | `MfpListItem` | ✓ |
+| Estrelas | `mfp-month-grid` | — | `MfpMonthGrid` | falta |
+| Estrelas | `mfp-nav-rail` | `expanded` | `MfpNavRail` | ✓ |
+| Estrelas | `mfp-segmented` | — | `MfpSegmented` | falta |
+| Estrelas | `mfp-sheet` | `contained` | `MfpSheet` | falta |
+| Estrelas | `mfp-snackbar` | — | `MfpSnackbar` | falta |
+| Estrelas | `mfp-stat` | — | `MfpStat` | falta |
+| Estrelas | `mfp-tab-bar` | — | `MfpTabBar (DEC-001)` | ✓ |
+| Estrelas | `mfp-task-item` | — | `MfpTaskItem` | falta |
+| Estrelas | `mfp-top-bar` | `large` | `MfpTopBar (DEC-001: do design system, não a barra do sistema)` | ✓ |
+| Estrelas | `mfp-widget-celebrate` | — | `MfpWidgetCelebrate` | falta |
+
+Variante no código: parâmetro do inicializador (enum `Variant`/`Size` na ficha do componente). Bloco que "falta" é implementado (ou estendido) no design system da plataforma antes da tela.
+
+**Medidas próprias das telas** (o `<style>` do protótipo, além do design system):
+
+- Estrelas: `.tk-wide`: padding-inline 16px
+- Estrelas: `.tk-wide` (min-width: 600px): padding-inline 24px
+- Estrelas: `.tk-scroll`: gap 8px · padding 4px 0
+- Estrelas: `.tk-chips`: gap 10px 8px
+- Estrelas: `.tk-bar`: gap 10px
+- Estrelas: `.tk-datenav`: gap 4px
+- Estrelas: `.tk-datenav__label`: min-width 0 · margin 0 · font 700 16px/1.3 "DM Sans"
+- Estrelas: `.tk-bar > .mfp-segmented` (min-width: 600px): min-width 260px
+- Estrelas: `.tk-datenav__label` (min-width: 840px): min-width 200px
+- Estrelas: `.tk-board`: gap 16px
+- Estrelas: `.tk-board` (min-width: 840px): gap 12px
+- Estrelas: `.tk-group`: min-width 0 · padding 14px · border 1px solid var(--mfp-border-default) · border-radius 20px
+- Estrelas: `.tk-group__head`: gap 10px · margin-bottom 10px
+- Estrelas: `.tk-group__id`: min-width 0
+- Estrelas: `.tk-group__name`: margin 0 · font 600 19px/1.2 "Fraunces", Georgia, "Times New Roman", serif
+- Estrelas: `.tk-group__count`: margin 2px 0 0 · font 500 13px/1.3 "DM Sans"
+- Estrelas: `.tk-tasks`: margin 0 · padding 0
+- Estrelas: `.tk-part`: margin 14px 0 2px · font 700 13px/1.3 "DM Sans"
+- Estrelas: `.tk-part__toggle`: min-height 44px · margin -10px 0 · border-radius 8px
+- Estrelas: `.tk-part__toggle svg`: width 18px · height 18px
+- Estrelas: `.tk-free`: padding 12px 14px · border-radius 20px
+- Estrelas: `.tk-free__title`: margin 0 · font 600 19px/1.2 "Fraunces", Georgia, "Times New Roman", serif
+- Estrelas: `.tk-free__note`: margin 2px 0 0 · font 400 13px/1.35 "DM Sans"
+- Estrelas: `.tk-free .tk-tasks`: column-gap 24px · margin-top 4px
+- Estrelas: `.tk-party`: margin-bottom 14px
+- Estrelas: `.tk-party__bits`: border-radius 28px
+- Estrelas: `.tk-party__bits i`: width 8px · height 12px · border-radius 2px
+- Estrelas: `.tk-week`: gap 12px
+- Estrelas: `.tk-day`: padding 12px 14px · border 1px solid var(--mfp-border-default) · border-radius 16px
+- Estrelas: `.tk-day__head`: gap 8px · margin 0 · font 700 15px/1.3 "DM Sans"
+- Estrelas: `.tk-day__head span`: font 500 13px/1.3 "DM Sans"
+- Estrelas: `.tk-table`: width 100% · font 400 13px/1.35 "DM Sans"
+- Estrelas: `.tk-table th`: padding 8px 6px · font 500 13px/1.3 "DM Sans"
+- Estrelas: `.tk-table thead th:first-child`: width 92px
+- Estrelas: `.tk-table th strong`: font 600 20px/1.1 "Fraunces", Georgia, "Times New Roman", serif
+- Estrelas: `.tk-table td, .tk-table tbody th`: padding 10px 6px
+- Estrelas: `.tk-table thead .is-today`: border-radius 12px 12px 0 0
+- Estrelas: `.tk-mini`: margin 0 · padding 0 · gap 5px
+- Estrelas: `.tk-mini li`: gap 6px · line-height 1.35
+- Estrelas: `.tk-mini svg`: width 14px · height 14px · margin-top calc(.675em - 7px)
+- Estrelas: `.tk-mini .o`: width 10px · height 10px · margin calc(.675em - 5px) 2px 0 · border 1.5px solid var(--mfp-border-control) · border-radius 50%
+- Estrelas: `.tk-whead`: gap 4px
+- Estrelas: `.tk-block`: gap 12px · padding 16px · border 1px solid var(--mfp-border-default) · border-radius 20px
+- Estrelas: `.tk-block__title`: margin 0 · font 700 16px/1.3 "DM Sans"
+- Estrelas: `.tk-block .mfp-field-row .mfp-date-field__button` (min-width: 380px): gap 6px
+- Estrelas: `.mfp-stat dd small`: font 500 13px/1.3 "DM Sans"
+- Estrelas: `.tk-note`: margin 0 · font 400 14px/1.45 "DM Sans"
+- Estrelas: `.tk-iconrow`: gap 12px
+- Estrelas: `.tk-iconrow > .tk-iconpick`: margin-top 23px
+- Estrelas: `.tk-iconpick`: width 48px · height 48px · border 1.5px solid var(--mfp-border-control) · border-radius 12px
+- Estrelas: `.tk-iconpick svg`: width 24px · height 24px
+- Estrelas: `.tk-icons`: gap 10px
+- Estrelas: `.tk-stepper`: gap 10px
+- Estrelas: `.tk-stepper__value`: min-width 44px · font 600 22px/1.2 "Fraunces", Georgia, "Times New Roman", serif
+- Estrelas: `.tk-every`: gap 10px
+- Estrelas: `.tk-weekdays`: gap 6px · max-width 400px
+- Estrelas: `.tk-weekdays a`: height 44px · border 1.5px solid var(--mfp-border-control) · border-radius 999px · font 500 13px/1 "DM Sans"
+- Estrelas: `.tk-order`: margin 0 · padding 0
+- Estrelas: `.tk-balance`: gap 16px · padding 20px · border-radius 28px
+- Estrelas: `.tk-balance > svg`: width 44px · height 44px
+- Estrelas: `.tk-balance__value`: margin 0 · font 600 40px/1.05 "Fraunces", Georgia, "Times New Roman", serif
+- Estrelas: `.tk-balance__label`: margin 2px 0 0 · font 500 14px/1.35 "DM Sans"
+- Estrelas: `.tk-amount`: font 700 15px/1.3 "DM Sans"
+- Estrelas: `.tk-rewards`: gap 12px
+- Estrelas: `.tk-reward`: gap 12px · padding 16px · border 1px solid var(--mfp-border-default) · border-radius 20px
+- Estrelas: `.tk-reward__top`: gap 12px
+- Estrelas: `.tk-reward__id`: min-width 0
+- Estrelas: `.tk-reward__id h3`: margin 0 0 6px · font 700 16px/1.3 "DM Sans"
+- Estrelas: `.tk-reward__foot`: gap 10px · margin-top auto
+- Estrelas: `.tk-reward__foot p`: margin 0 · font 500 13px/1.35 "DM Sans"
+- Estrelas: `.tk-timer`: gap 20px · padding 20px 0
+- Estrelas: `.tk-dial`: width 260px · height 260px
+- Estrelas: `.tk-dial svg`: width 100% · height 100%
+- Estrelas: `.tk-dial__time`: gap 4px
+- Estrelas: `.tk-dial__time strong`: font 600 60px/1 "Fraunces", Georgia, "Times New Roman", serif
+- Estrelas: `.tk-dial__time span`: font 500 14px/1.3 "DM Sans"
+- Estrelas: `.tk-dial--plain`: height auto
+- Estrelas: `.tk-dial--plain .tk-dial__time`: padding 40px 0
+- Estrelas: `.tk-row`: gap 10px
+- Estrelas: `.tk-cal`: gap 16px
+- Estrelas: `.tk-cal .mfp-month-grid__day` (min-width: 840px): min-height 92px · padding 4px
+- Estrelas: `.tk-list`: gap 8px · min-width 0
+- Estrelas: `.tk-dayhead`: margin 0 · font 700 15px/1.3 "DM Sans"
+- Estrelas: `.tk-cols`: gap 20px
+- Estrelas: `.tk-cols` (min-width: 840px): gap 8px
+- Estrelas: `.tk-cols .tk-list` (min-width: 840px): padding 8px 4px · border-radius 12px · min-height 420px
+- Estrelas: `.tk-fact`: margin 0 · padding-block 6px · gap 12px · font 400 16px/1.45 "DM Sans"
+- Estrelas: `.tk-fact svg`: width 22px · height 22px · margin-top 1px
+- Estrelas: `.tk-fact small`: font 400 13px/1.4 "DM Sans"
+- Estrelas: `.tk-sheet`: max-height 92%
+- Estrelas: `.tk-steps`: margin 0 · padding-left 22px · gap 8px · font 400 15px/1.45 "DM Sans"
+- Estrelas: `.mfp-snackbar__text:last-child`: padding-right 10px
+- Estrelas: `.tk-system`: padding 64px 16px · gap 36px
+- Estrelas: `.tk-system__clock`: margin 0 · font 600 72px/1 "Fraunces", Georgia, "Times New Roman", serif
+- Estrelas: `.tk-system__clock span`: margin-top 8px · font 500 16px/1.3 "DM Sans"
+- Estrelas: `.tk-notif`: width 100% · max-width 420px · gap 12px · padding 14px · border-radius 20px
+- Estrelas: `.tk-notif img`: width 40px · height 40px
+- Estrelas: `.tk-notif p`: margin 0 · font 700 16px/1.3 "DM Sans"
+- Estrelas: `.tk-notif p + p`: font-size 14px
+
+**Capturas esperadas** (swift-snapshot-testing (scripts/snapshots.sh) e Maestro (simulador de referência); arquivo `ios-<id>-<tamanho>[-escuro].png`; roteiro em `06-qualidade/auditorias-de-desenvolvimento/08-tarefas-e-calendario/roteiro-de-captura.json`):
+
+| Captura | Tela e estado | Tamanhos | Observação |
+|---|---|---|---|
+| `estrelas-saldo` | Estrelas `saldo` | compact | — |
+| `estrelas-reservadas` | Estrelas `reservadas` | compact | — |
+| `estrelas-negativo` | Estrelas `negativo` | compact | — |
+
+**Decisões do responsável que valem aqui** ([registro de decisões](../../../../08-governanca/atas-e-decisoes/decisoes-de-implementacao.md); leia a linha inteira antes de implementar):
+
+- **DEC-001** (2026-12-11): No iOS, o app segue o protótipo e não os componentes do sistema: TopBar, TabBar e Dialog são do design system (o Dialog é apresentado como `fullScreenCover` com fundo transparente, não como `alert`)
+- **DEC-014** (2026-12-11): As margens de 36/32 pt das telas de entrada contam a partir da área segura (abaixo da barra de status); no Maestro, compara-se só a área do app, sem as barras
+- **DEC-120** (2026-12-13): (DEC-096 a DEC-119 são de outras threads.) Fuso horário no `servico-saude` (B3 e B4 do code review do PR 68): toda chamada a `/api/health` leva o cabeçalho `X-Time-Zone` com o fuso IANA do aparelho; sem ele vale `America/Sao_Paulo`, fuso inválido dá 400 `invalid-time-zone`. O serviço calcula hoje, o dia da semana e…
+- **DEC-121** (2026-12-13): Demais pontos do code review do PR 68 e perfil de saúde da r13: (1) o perfil de saúde (`RN-SAU-PROGRESSO-011`) mora no `servico-saude`, com a query `GetHealthProfile` e o command `UpdateHealthProfile`; `RecordBodyAssessment` troca `ageYears` por `birthDate` em `estimateInputs` e grava sexo e data no perfil (contrato…
+- **DEC-236** (2026-12-13): A sessão que nasce do login por senha é renovada pela API do Cognito (`REFRESH_TOKEN_AUTH`), não por `/oauth2/token`, nos três clientes. O cliente guarda de onde veio a sessão junto dos tokens _(vigente até a revisão do ADR-0066 (escolha delegada; o responsável pode desfazer))_
+- **DEC-333** (2026-12-14): **"Hoje" do diário e do cardápio é o dia do aparelho de quem chama (módulo 02, cardápio semanal).** Pedido do Guilherme na correção por capacidade: o `servico-alimentacao` deixa de decidir "data futura" (RN-ALI-DIARIO-005) e "semana passada" (RN-ALI-CARDAPIO-011) em UTC com um dia de folga. Como no `servico-saude` (…
+- **DEC-415** (2026-12-14): **Texto do aviso quando a atualização falha com dados na tela.** O APP-P-10 decidiu que o aviso aparece quando "a última atualização falhou ou está sem conexão", sem texto para a falha. Com conexão, uma atualização que falha (servidor fora, 5xx, rede sem internet) mantém os dados e mostra "Não foi possível atualizar…
+- **DEC-471** (2026-12-14): **iOS: família recém-criada que a leitura ainda não tem não devolve a "Criar sua família"; e a marca da conta nova é da sessão que aceitou os termos.** (1) Jornada 01 no iOS contra dev: `CreateFamily` aceito às 18:24:04,383 UTC e projetado às 18:24:05,58 a 05,61 (1,25 s); a aba Família, aberta nesse intervalo, leu o…
+- **DEC-569** (2026-12-17): **Três respostas do responsável sobre testes e divergências da execução de treino.** (1) Três casos deixam de pedir captura e seguem com o teste mockado, porque não têm desenho próprio: registrar pela tecla de envio (RF-SAU-EXECUCAO-002 C04), fim do descanso em segundo plano (RF-SAU-EXECUCAO-004 C03) e movimento red…
+
+**Sempre:** textos em recurso traduzível en-US e pt-BR ([internacionalização](../../../../05-design/design-system/internacionalizacao.md)), quatro tamanhos de tela com ActionDock na ação primária ([adaptatividade](../../../../05-design/design-system/adaptatividade.md)), temas claro e escuro, tokens de [plataformas.md](../../../../05-design/design-system/plataformas.md).
+
+## 5. Regras de negócio
+
+| Regra | Texto |
+|---|---|
+| `RN-TAR-ESTRELA-003` | As estrelas entram quando a tarefa é marcada como feita e vão para **por quem ela conta**. Cada ocorrência dá estrelas uma vez só, com o valor daquele momento. |
+| `RN-TAR-ESTRELA-004` | Desmarcar tira as mesmas estrelas. Se elas já foram gastas, o saldo fica negativo até a pessoa ganhar mais; o resgate não é desfeito. |
+| `RN-TAR-ESTRELA-005` | Pular, passar em branco ou não fazer **nunca tira estrelas**. O app não usa estrelas como castigo. |
+
+Fonte: [regras de negócio da capacidade](../../../../01-requisitos-funcionais/08-tarefas-e-calendario/capacidades/estrelas-e-recompensas/regras-de-negocio/README.md).
+
+## 6. Qualidade exigida
+
+- **RNF:** [RNF-USAB-014](../../../../02-requisitos-nao-funcionais/01-sistema/usabilidade-e-acessibilidade/README.md) (mais os transversais da matriz: RNF-SEG-008, RNF-OBS-001, RNF-OBS-003, RNF-USAB-001, RNF-USAB-003, RNF-COMPAT-004).
+- **ADRs:** [ADR-0090](../../../../03-arquitetura/01-sistema/02-decisoes-adr/0090-estrelas-como-extrato-e-habitos-na-leitura.md) (aprovado).
+
+## 7. Critérios de aceite → testes
+
+| Critério | Sugestão | Camada (casos de teste do RF) | Teste esperado |
+|---|---|---|---|
+| C01 Tarefa feita | provável N/A | Mockado, E2E | `codigo/apps/app-ios/Packages/Features/Estrelas-e-recompensas/Tests/MFPFeatureEstrelas-e-recompensasTests/RfTarEstrela002Tests.swift` |
+| C02 Desmarcar | provável N/A | Mockado | `codigo/apps/app-ios/Packages/Features/Estrelas-e-recompensas/Tests/MFPFeatureEstrelas-e-recompensasTests/RfTarEstrela002Tests.swift` |
+| C03 Marcar duas vezes | cobre | — (sem caso neste componente: `N/A — motivo` no registro) | `codigo/apps/app-ios/Packages/Features/Estrelas-e-recompensas/Tests/MFPFeatureEstrelas-e-recompensasTests/RfTarEstrela002Tests.swift` |
+| C04 Tarefa livre | provável N/A | Mockado | `codigo/apps/app-ios/Packages/Features/Estrelas-e-recompensas/Tests/MFPFeatureEstrelas-e-recompensasTests/RfTarEstrela002Tests.swift` |
+| C05 Pulada ou não feita | provável N/A | — (sem caso neste componente: `N/A — motivo` no registro) | `codigo/apps/app-ios/Packages/Features/Estrelas-e-recompensas/Tests/MFPFeatureEstrelas-e-recompensasTests/RfTarEstrela002Tests.swift` |
+| C06 Desmarcar depois de gastar | provável N/A | — (sem caso neste componente: `N/A — motivo` no registro) | `codigo/apps/app-ios/Packages/Features/Estrelas-e-recompensas/Tests/MFPFeatureEstrelas-e-recompensasTests/RfTarEstrela002Tests.swift` |
+
+"Sugestão" é um palpite pelo texto do cenário: confirme. O que este componente não cobrir vira `N/A — motivo` na linha dele no registro. Cada teste se chama `[RF-TAR-ESTRELA-002] <título do cenário>`, para `grep -r RF-TAR-ESTRELA-002 codigo/` achar todos.
+
+- **Níveis:** unidade (Swift Testing) em `Tests/`; UI no simulador (local, MCP do Xcode, evidência no PR). Onde roda: Local simulador iOS ([estratégia de testes](../../../../06-qualidade/estrategia-de-testes/README.md)).
+- **Camadas:** a coluna Camada vem da tabela **Casos de teste** do RF, aprovada na revisão. Cada caso precisa de um teste nessa camada (no registro, a coluna `Nível` começa pelo nome da camada), e a auditoria de desenvolvimento confere.
+- **Verificar antes do PR:** `scripts/verify.sh` e testes no simulador (em `codigo/apps/app-ios`, Mac) ([comandos de verificação](../../../../07-devops/README.md#comandos-de-verificação-o-mesmo-que-o-ci-roda)).
+- **Registro de validação:** `06-qualidade/validacoes/08-tarefas-e-calendario/estrelas-e-recompensas/RF-TAR-ESTRELA-002.md` (ainda não criado). Se não existir, o primeiro PR de código do RF cria com todos os componentes: `python3 -I 06-qualidade/validacoes/_ferramentas/validacao.py novo RF-TAR-ESTRELA-002 --componentes tar,and,ios,web`. Cada componente preenche as próprias linhas (`Componente` = `ios`), acrescenta a execução e, no fim, `revalidar` e `indice 08-tarefas-e-calendario --matriz` (`/validar-requisito`).
+- **Definition of Done:** [template de PR do componente](../../../../.github/PULL_REQUEST_TEMPLATE/app-ios.md); marque esta spec como `implementada` com `especificacao.py status`.
+
+## 8. Base desta spec
+
+Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validações). Se mudar, a spec fica desatualizada.
+
+| Tipo | Artefato | Hash |
+|---|---|---|
+| RF | `RF-TAR-ESTRELA-002` | `0dc0e7981bf804f4` |
+| Cenário | `Desmarcar` | `79b1d896f7f6a805` |
+| Cenário | `Desmarcar depois de gastar` | `e9873685d919ab8b` |
+| Cenário | `Marcar duas vezes` | `9399e0e58c801885` |
+| Cenário | `Pulada ou não feita` | `674d50a3c5515b68` |
+| Cenário | `Tarefa feita` | `bfce5495d381c216` |
+| Cenário | `Tarefa livre` | `ba0fd74eb2c7dd0a` |
+| RN | `RN-TAR-ESTRELA-003` | `268ef0dde4ba5a00` |
+| RN | `RN-TAR-ESTRELA-004` | `95de167a5d8032af` |
+| RN | `RN-TAR-ESTRELA-005` | `a09b679c9f39c20c` |
+| Contrato | `codigo/contratos/planner/commands/CompleteTaskOccurrence.v1.json` | `fc52644c2a2de9de` |
+| Contrato | `codigo/contratos/planner/commands/ReopenTaskOccurrence.v1.json` | `ebcad12e4181b5df` |
+| Contrato | `codigo/contratos/planner/events/StarsChanged.v1.json` | `fc2accd63338b6b7` |
+| Tela | `tarefas-e-calendario/Estrelas` | `859a521bc4944eba` |
+| Componente | `ActionDock` | `d67f7589857e9fd0` |
+| Componente | `Avatar` | `6401c9f0d21fa338` |
+| Componente | `Button` | `14619664fcc3d575` |
+| Componente | `Chip` | `7b4bc821aeb40fc0` |
+| Componente | `EmptyState` | `e81b481a75b072a7` |
+| Componente | `Field` | `d52ff7b13a7cc200` |
+| Componente | `IconButton` | `9f61e15a74322502` |
+| Componente | `ListItem` | `e28783b7588ad6d2` |
+| Componente | `NavigationRail` | `6018bfc482d1154d` |
+| Componente | `SegmentedControl` | `7abe6fd2d73d2460` |
+| Componente | `Sheet` | `3bc0c698c67722db` |
+| Componente | `Snackbar` | `4043294fb5739ed8` |
+| Componente | `TopBar` | `b587f4f3dccd38b7` |
+<!-- gerado:fim -->
+
+## Notas de implementação
+
+<!-- manual:inicio -->
+Escreva aqui decisões locais, desvios, links de PR e o que o próximo implementador precisa saber. Esta seção não é reescrita.
+<!-- manual:fim -->
+
+## Histórico
+
+| Data | Evento | Detalhe |
+|---|---|---|
+| 2026-12-24 | criada | gerada a partir do RF aprovado |

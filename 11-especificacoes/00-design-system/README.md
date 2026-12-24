@@ -31,9 +31,11 @@ Legenda: `AF` a fazer, `EI` em implementação, `OK` implementada, `AT` a atuali
 | ConfirmCard | [AF](ConfirmCard/app-android.md) | [AF](ConfirmCard/app-ios.md) | [OK](ConfirmCard/web-app.md) |
 | ConsentBanner | [OB](ConsentBanner/app-android.md) | [OB](ConsentBanner/app-ios.md) | [AT](ConsentBanner/web-app.md) |
 | DataTable |  |  | [AF](DataTable/web-app.md) |
+| DatePicker | [AF](DatePicker/app-android.md) | [AF](DatePicker/app-ios.md) | [AF](DatePicker/web-app.md) |
 | EmptyState | [EI](EmptyState/app-android.md) | [EI](EmptyState/app-ios.md) | [EI](EmptyState/web-app.md) |
 | EnergySummary | [AF](EnergySummary/app-android.md) | [AF](EnergySummary/app-ios.md) | [AF](EnergySummary/web-app.md) |
 | EnergySummaryCompact | [AF](EnergySummaryCompact/app-android.md) | [AF](EnergySummaryCompact/app-ios.md) | [AF](EnergySummaryCompact/web-app.md) |
+| EventItem | [AF](EventItem/app-android.md) | [AF](EventItem/app-ios.md) | [AF](EventItem/web-app.md) |
 | Fab | [AF](Fab/app-android.md) | [AF](Fab/app-ios.md) | [AF](Fab/web-app.md) |
 | Field | [EI](Field/app-android.md) | [EI](Field/app-ios.md) | [EI](Field/web-app.md) |
 | FoodItem | [AF](FoodItem/app-android.md) | [AF](FoodItem/app-ios.md) | [AF](FoodItem/web-app.md) |
@@ -43,6 +45,7 @@ Legenda: `AF` a fazer, `EI` em implementação, `OK` implementada, `AT` a atuali
 | MacroSplit | [AF](MacroSplit/app-android.md) | [AF](MacroSplit/app-ios.md) | [AF](MacroSplit/web-app.md) |
 | MealCard | [AF](MealCard/app-android.md) | [AF](MealCard/app-ios.md) | [AF](MealCard/web-app.md) |
 | MealLog | [AF](MealLog/app-android.md) | [AF](MealLog/app-ios.md) | [AF](MealLog/web-app.md) |
+| MonthGrid | [AF](MonthGrid/app-android.md) | [AF](MonthGrid/app-ios.md) | [AF](MonthGrid/web-app.md) |
 | MuscleMap | [AF](MuscleMap/app-android.md) | [AF](MuscleMap/app-ios.md) | [AF](MuscleMap/web-app.md) |
 | NavigationRail | [AT](NavigationRail/app-android.md) | [AT](NavigationRail/app-ios.md) | [AT](NavigationRail/web-app.md) |
 | NutritionFacts | [AF](NutritionFacts/app-android.md) | [AF](NutritionFacts/app-ios.md) | [AF](NutritionFacts/web-app.md) |
@@ -64,6 +67,7 @@ Legenda: `AF` a fazer, `EI` em implementação, `OK` implementada, `AT` a atuali
 | StepProgress | [AF](StepProgress/app-android.md) | [AF](StepProgress/app-ios.md) | [AF](StepProgress/web-app.md) |
 | StoreBadge |  |  | [EI](StoreBadge/web-app.md) |
 | TabBar | [EI](TabBar/app-android.md) | [EI](TabBar/app-ios.md) | [EI](TabBar/web-app.md) |
+| TaskItem | [AF](TaskItem/app-android.md) | [AF](TaskItem/app-ios.md) | [AF](TaskItem/web-app.md) |
 | TopBar | [EI](TopBar/app-android.md) | [EI](TopBar/app-ios.md) | [EI](TopBar/web-app.md) |
 | ViewCard | [AF](ViewCard/app-android.md) | [AF](ViewCard/app-ios.md) | [AF](ViewCard/web-app.md) |
 | Widget | [AF](Widget/app-android.md) | [AF](Widget/app-ios.md) | [AF](Widget/web-app.md) |
