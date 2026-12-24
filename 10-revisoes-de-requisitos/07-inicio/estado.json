@@ -1,6 +1,6 @@
 {
   "modulo": "07-inicio",
-  "atualizado": "2026-12-23T21:27:43",
+  "atualizado": "2026-12-23T21:46:43",
   "itens": {
     "MOD:07-inicio": {
       "tipo": "MOD",
@@ -223,14 +223,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "9e4716ed791f6c3e"
+        },
+        {
+          "rodada": "2026-12-23-r12",
+          "data": "2026-12-24",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "47f11a8ec72240ce"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-14-r08",
-      "data": "2026-12-14",
+      "rodada": "2026-12-23-r12",
+      "data": "2026-12-24",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "9e4716ed791f6c3e"
+      "hash": "47f11a8ec72240ce"
     },
     "RF:RF-INI-RESUMO-001": {
       "tipo": "RF",
@@ -2581,6 +2589,20 @@
       "propagado": {
         "em": "2026-12-22T21:42:52",
         "confirmado_por": "Guilherme, thread do projeto, 2026-12-23 02:41 UTC (\"aprovado\")"
+      }
+    },
+    {
+      "rodada": "2026-12-23-r12",
+      "gerada_em": "2026-12-23T21:46:31",
+      "itens": 110,
+      "registrada_em": "2026-12-23T21:46:43",
+      "revisor": "Guilherme",
+      "aprovados": 1,
+      "rejeitados": 0,
+      "pendentes": 0,
+      "propagado": {
+        "em": "2026-12-23T21:46:43",
+        "confirmado_por": "Guilherme, thread do módulo 07 no projeto, 2026-12-24 02:45 UTC (\"aprovado\")"
       }
     }
   ],

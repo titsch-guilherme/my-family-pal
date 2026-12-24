@@ -1,0 +1,19 @@
+{
+  "formato": "mfp-revisao/1",
+  "modulo": "07-inicio",
+  "rodada": "2026-12-23-r12",
+  "gerado_em": "2026-12-23T21:46:31",
+  "exportado_em": "2026-12-24T02:45:35Z",
+  "revisor": "Guilherme",
+  "comentario_geral": "Aprovado na thread do projeto em 2026-12-24 02:45 UTC (\"aprovado\"), resposta à mensagem que pedia para registrar a reaprovação da capacidade Resumo do dia, com a exceção da DEC-320 na RN-INI-RESUMO-002 como única mudança, e a aprovação da r31 do módulo 01.",
+  "itens": {
+    "CAP:resumo-do-dia": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "47f11a8ec72240ce",
+      "tipo": "CAP",
+      "id": "CAP-INI-RESUMO",
+      "titulo": "resumo-do-dia"
+    }
+  }
+}
