@@ -29,14 +29,14 @@ Tudo o que `api-agente` precisa implementar neste módulo, na ordem sugerida. Pe
 | 12 | RF-IA-FERRAMENTAS-002 | Ficha obrigatória de cada ferramenta | [spec](../catalogo-de-ferramentas/RF-IA-FERRAMENTAS-002/api-agente.md) | a fazer | pronta |  |
 | 13 | RF-IA-FERRAMENTAS-003 | Ferramentas espelham commands e queries | [spec](../catalogo-de-ferramentas/RF-IA-FERRAMENTAS-003/api-agente.md) | a fazer | pronta |  |
 | 14 | RF-IA-FERRAMENTAS-004 | Ferramentas visíveis conforme o papel do usuário | [spec](../catalogo-de-ferramentas/RF-IA-FERRAMENTAS-004/api-agente.md) | a fazer | pronta |  |
-| 15 | RF-IA-FERRAMENTAS-005 | Membro-alvo nas ferramentas | [spec](../catalogo-de-ferramentas/RF-IA-FERRAMENTAS-005/api-agente.md) | a fazer | pronta |  |
+| 15 | RF-IA-FERRAMENTAS-005 | Membro-alvo nas ferramentas | [spec](../catalogo-de-ferramentas/RF-IA-FERRAMENTAS-005/api-agente.md) | em implementação | pronta |  |
 | 16 | RF-IA-LIMITES-001 | Agir com as capacidades do usuário autenticado | [spec](../confirmacoes-e-limites/RF-IA-LIMITES-001/api-agente.md) | em implementação | pronta | Implementar o módulo do assistente |
-| 17 | RF-IA-LIMITES-002 | Paridade com a interface | [spec](../confirmacoes-e-limites/RF-IA-LIMITES-002/api-agente.md) | a fazer | pronta |  |
+| 17 | RF-IA-LIMITES-002 | Paridade com a interface | [spec](../confirmacoes-e-limites/RF-IA-LIMITES-002/api-agente.md) | em implementação | pronta |  |
 | 18 | RF-IA-LIMITES-003 | Autorização final pelo serviço de destino | [spec](../confirmacoes-e-limites/RF-IA-LIMITES-003/api-agente.md) | em implementação | pronta | Implementar o módulo do assistente |
 | 19 | RF-IA-LIMITES-004 | Níveis de confirmação | [spec](../confirmacoes-e-limites/RF-IA-LIMITES-004/api-agente.md) | em implementação | pronta | Implementar o módulo do assistente |
 | 20 | RF-IA-LIMITES-005 | Como a confirmação acontece | [spec](../confirmacoes-e-limites/RF-IA-LIMITES-005/api-agente.md) | em implementação | pronta | Implementar o módulo do assistente |
-| 21 | RF-IA-LIMITES-006 | Ações em nome de dependente só pelo responsável | [spec](../confirmacoes-e-limites/RF-IA-LIMITES-006/api-agente.md) | a fazer | pronta |  |
-| 22 | RF-IA-LIMITES-007 | Dados de outro adulto (sem restrição entre adultos) | [spec](../confirmacoes-e-limites/RF-IA-LIMITES-007/api-agente.md) | a fazer | pronta |  |
+| 21 | RF-IA-LIMITES-006 | Ações em nome de dependente só pelo responsável | [spec](../confirmacoes-e-limites/RF-IA-LIMITES-006/api-agente.md) | em implementação | pronta |  |
+| 22 | RF-IA-LIMITES-007 | Dados de outro adulto (sem restrição entre adultos) | [spec](../confirmacoes-e-limites/RF-IA-LIMITES-007/api-agente.md) | em implementação | pronta |  |
 | 23 | RF-IA-LIMITES-008 | Auditoria das ações do assistente | [spec](../confirmacoes-e-limites/RF-IA-LIMITES-008/api-agente.md) | em implementação | pronta |  |
 | 24 | RF-IA-LIMITES-009 | Conteúdo não é instrução | [spec](../confirmacoes-e-limites/RF-IA-LIMITES-009/api-agente.md) | a fazer | pronta |  |
 | 25 | RF-IA-LIMITES-010 | Permissões atuais a cada pedido | [spec](../confirmacoes-e-limites/RF-IA-LIMITES-010/api-agente.md) | em implementação | pronta | Implementar o módulo do assistente |
@@ -49,7 +49,7 @@ Tudo o que `api-agente` precisa implementar neste módulo, na ordem sugerida. Pe
 | 32 | RF-IA-CONVERSA-002 | Pedido em linguagem natural | [spec](../conversacao/RF-IA-CONVERSA-002/api-agente.md) | em implementação | pronta | Implementar o módulo do assistente |
 | 33 | RF-IA-CONVERSA-003 | O assistente sabe quem é o usuário | [spec](../conversacao/RF-IA-CONVERSA-003/api-agente.md) | em implementação | pronta | Implementar o módulo do assistente |
 | 34 | RF-IA-CONVERSA-004 | Referência a membros por nome e desambiguação | [spec](../conversacao/RF-IA-CONVERSA-004/api-agente.md) | a fazer | pronta |  |
-| 35 | RF-IA-CONVERSA-005 | Resultado da ação com cartão e atalho | [spec](../conversacao/RF-IA-CONVERSA-005/api-agente.md) | a fazer | pronta |  |
+| 35 | RF-IA-CONVERSA-005 | Resultado da ação com cartão e atalho | [spec](../conversacao/RF-IA-CONVERSA-005/api-agente.md) | em implementação | pronta |  |
 | 36 | RF-IA-CONVERSA-006 | Sugestões iniciais conforme permissões | [spec](../conversacao/RF-IA-CONVERSA-006/api-agente.md) | em implementação | pronta | Implementar o módulo do assistente |
 | 37 | RF-IA-CONVERSA-007 | Pedido fora do que o app faz ou não permitido | [spec](../conversacao/RF-IA-CONVERSA-007/api-agente.md) | a fazer | pronta |  |
 | 38 | RF-IA-CONVERSA-008 | Falha ao executar | [spec](../conversacao/RF-IA-CONVERSA-008/api-agente.md) | em implementação | pronta | Implementar o módulo do assistente |
