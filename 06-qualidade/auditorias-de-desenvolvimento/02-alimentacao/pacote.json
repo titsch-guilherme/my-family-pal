@@ -422,9 +422,9 @@
     "TEXTO:foods.errorInRecipes": "02441a0e5d9add78",
     "TEXTO:foods.errorMeasureExists": "dd5b430431467a20",
     "TEXTO:foods.errorTooManyMeasures": "bb9e29f0d29fe792",
-    "TEXTO:foods.loadMore": "28f7dd9f4ca8cfb2",
+    "TEXTO:foods.loadMore": "c0f9957646d59935",
     "TEXTO:menu.chooseRecipe": "0846cf9384e0bf79",
-    "TEXTO:menu.dayGroup": "800a3eca727ed069",
+    "TEXTO:menu.dayGroup": "6b8e6d83a8969c60",
     "TEXTO:menu.dayIsToday": "bf51293c6fae72e2",
     "TEXTO:menu.errorGeneric": "94bb2411b6a82f76",
     "TEXTO:menu.errorMenuExists": "482c30ffef629e53",
@@ -452,10 +452,10 @@
     "TEXTO:menu.noTargetsBody": "210f87294ad79cc7",
     "TEXTO:menu.noTargetsTitle": "e5e5471850758bb6",
     "TEXTO:menu.openWeek": "c27141e39f3d237d",
-    "TEXTO:menu.rangeSameMonth": "ec2d1630fa7ed1fb",
+    "TEXTO:menu.rangeSameMonth": "fffa7fca7c61f39a",
     "TEXTO:menu.rangeShortSameMonth": "fdf1c437d8dd0240",
     "TEXTO:menu.rangeShortTwoMonths": "fe02e32da3865f73",
-    "TEXTO:menu.rangeTwoMonths": "421658d376705def",
+    "TEXTO:menu.rangeTwoMonths": "59ddef7af8727499",
     "TEXTO:menu.repeatInDaysPlural": "3bf78587c8cd4bfd",
     "TEXTO:menu.repeatedRecipes": "714a1e9bd4a1ec76",
     "TEXTO:menu.replace": "5c6912865842061c",
@@ -4421,6 +4421,42 @@
       "sha": "4d40ac392",
       "de": "506dd4ead2723881",
       "para": "efa8fa0e60555cf4"
+    },
+    {
+      "item": "TEXTO:foods.loadMore",
+      "classe": "mecanica",
+      "ref": "DIV-1242",
+      "em": "2026-12-24T13:54:40",
+      "sha": "2e8708eb1",
+      "de": "28f7dd9f4ca8cfb2",
+      "para": "c0f9957646d59935"
+    },
+    {
+      "item": "TEXTO:menu.dayGroup",
+      "classe": "mecanica",
+      "ref": "DIV-1242",
+      "em": "2026-12-24T13:54:41",
+      "sha": "2e8708eb1",
+      "de": "800a3eca727ed069",
+      "para": "6b8e6d83a8969c60"
+    },
+    {
+      "item": "TEXTO:menu.rangeSameMonth",
+      "classe": "mecanica",
+      "ref": "DIV-1242",
+      "em": "2026-12-24T13:54:42",
+      "sha": "2e8708eb1",
+      "de": "ec2d1630fa7ed1fb",
+      "para": "fffa7fca7c61f39a"
+    },
+    {
+      "item": "TEXTO:menu.rangeTwoMonths",
+      "classe": "mecanica",
+      "ref": "DIV-1242",
+      "em": "2026-12-24T13:54:44",
+      "sha": "2e8708eb1",
+      "de": "421658d376705def",
+      "para": "59ddef7af8727499"
     }
   ]
 }

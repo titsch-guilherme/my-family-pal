@@ -157,8 +157,8 @@
     "TEXTO:home.workoutsDone": "b466a109fb899582",
     "TEXTO:home.workoutsDoneOne": "6c7dd951e71012ce",
     "TEXTO:home.workoutsLoadError": "62d5db3acaa440ba",
-    "TEXTO:menu.rangeSameMonth": "ec2d1630fa7ed1fb",
-    "TEXTO:menu.rangeTwoMonths": "421658d376705def",
+    "TEXTO:menu.rangeSameMonth": "fffa7fca7c61f39a",
+    "TEXTO:menu.rangeTwoMonths": "59ddef7af8727499",
     "TEXTO:menu.statusDraft": "39fd85852655242e",
     "TEXTO:nav.account": "ad532e6b30693137",
     "TEXTO:nav.assistant": "47853929214006cd",
@@ -462,6 +462,24 @@
       "sha": "3de11e003",
       "de": "506dd4ead2723881",
       "para": "efa8fa0e60555cf4"
+    },
+    {
+      "item": "TEXTO:menu.rangeSameMonth",
+      "classe": "mecanica",
+      "ref": "DIV-1242",
+      "em": "2026-12-24T13:54:47",
+      "sha": "2e8708eb1",
+      "de": "ec2d1630fa7ed1fb",
+      "para": "fffa7fca7c61f39a"
+    },
+    {
+      "item": "TEXTO:menu.rangeTwoMonths",
+      "classe": "mecanica",
+      "ref": "DIV-1242",
+      "em": "2026-12-24T13:54:49",
+      "sha": "2e8708eb1",
+      "de": "421658d376705def",
+      "para": "59ddef7af8727499"
     }
   ]
 }
