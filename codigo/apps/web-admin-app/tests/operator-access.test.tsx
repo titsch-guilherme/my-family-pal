@@ -182,7 +182,7 @@ describe('session limits (RN-BKO-ACESSO-004)', () => {
     expect(session.getSnapshot().status).toBe('authenticated');
   });
 
-  it('[RF-BKO-ACESSO-005] C02 Prazo máximo [RF-BKO-ACESSO-003] C03 Sessão vencida em todos os canais: asks for a new sign-in at the limit even in use', async () => {
+  it('[RF-BKO-ACESSO-005] C02 Prazo máximo: asks for a new sign-in at the limit even in use', async () => {
     const { session } = await open('/', () => operator(['support']));
     await menu();
     later(8 * HOUR);

@@ -98,6 +98,17 @@ describe('connected clients (RF-BKO-MCP-007)', () => {
     expect(sent).toHaveLength(3);
   });
 
+  it('[RF-BKO-ACESSO-003] C03 Sessão vencida em todos os canais: asks for a new sign-in when the API ends the session', async () => {
+    let ended = false;
+    const { answer } = api();
+    const { session } = await open('/', (url, init) => (ended ? problem(401, 'unauthenticated') : answer(url, init)));
+    const account = await screen.findByRole('link', { name: 'Minha conta, Bia' });
+    ended = true;
+    await userEvent.click(account);
+    expect(await screen.findByRole('heading', { name: 'Entrar' })).toBeTruthy();
+    expect(session.getSnapshot().status).toBe('anonymous');
+  });
+
   it('[RF-BKO-ACESSO-003] C04 signs out of every device and client, this session included', async () => {
     const { answer, sent } = api();
     const { session } = await open('/account', answer);

@@ -54,10 +54,17 @@ describe('sign-in of a client', () => {
     });
   });
 
-  it('[RF-BKO-MCP-001] C01 [RF-BKO-ACESSO-003] C01 takes the token of the operator, with their roles', async () => {
+  it('[RF-BKO-MCP-001] C01 takes the token of the operator, with their roles', async () => {
     const value = token();
     expect(await authenticator().authenticate(`Bearer ${value}`)).toEqual({ id: 'sub-bia', clientId: 'claude-code', roles: ['support', 'read-only'], accessToken: value });
     expect((await post(`Bearer ${value}`)).status).toBe(200);
+  });
+
+  it('[RF-BKO-ACESSO-003] C01 gives each client a token of its own, for the same operator with the same roles', async () => {
+    const [code, web] = await Promise.all(['claude-code', 'claude-ai'].map((clientId) => authenticator().authenticate(`Bearer ${token({ client_id: clientId })}`)));
+    expect(code).toMatchObject({ id: 'sub-bia', clientId: 'claude-code', roles: ['support', 'read-only'] });
+    expect(web).toMatchObject({ id: 'sub-bia', clientId: 'claude-ai', roles: ['support', 'read-only'] });
+    expect(web?.accessToken).not.toBe(code?.accessToken);
   });
 
   it('[RF-BKO-MCP-001] C02 answers 401 with the address of the metadata', async () => {
