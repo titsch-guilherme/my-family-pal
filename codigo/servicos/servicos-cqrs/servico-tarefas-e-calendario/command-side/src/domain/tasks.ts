@@ -16,7 +16,7 @@ import {
 import { DomainError, ValidationError } from '@mfp/service-kit/errors';
 import type { Work } from './work.ts';
 
-/** Active series of a family: what the board of a day can show (contract limit of a list). */
+/** Active series of a family: what the board of a day can show (contract limit of a list; DEC-1256). */
 export const MAX_ACTIVE_TASKS = 500;
 
 interface CommonInput {
