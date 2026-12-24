@@ -6,8 +6,7 @@ name: ci-web-admin-app
 
 on:
   pull_request:
-  push:
-    branches: [main]
+  # No push trigger: on main, deploy-dev calls this suite on the SHA it deploys (DEC-1650).
   workflow_call:
 
 permissions:
