@@ -9,7 +9,8 @@ import type { ToolSpec } from './language-model.ts';
 import type { MemberContext } from './member-context.ts';
 
 /**
- * `shown`: parts the system adds to the answer, after the card if there is one, such as a button of the device. The model does not get them.
+ * `shown`: parts the system adds to the answer, after the card if there is one: a button of the device, or the card of a query, of which
+ * the model is only told what the person sees (RN-IA-CONVERSA-021).
  * `denied` and `rejected` do not change by repeating; `failed` already includes the automatic repetition.
  */
 export type ToolOutcome =
