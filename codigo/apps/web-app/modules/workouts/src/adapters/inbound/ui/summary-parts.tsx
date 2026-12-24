@@ -101,7 +101,7 @@ export function ExerciseSets({ exercise, onCorrect, typed }: { readonly exercise
                       ) : null}
                     </button>
                   ) : (
-                    <>
+                    <span className="mfp-rs-value">
                       {valueText(exercise, set)}
                       {records.has(i) ? (
                         <span className="mfp-set-row__record">
@@ -109,7 +109,7 @@ export function ExerciseSets({ exercise, onCorrect, typed }: { readonly exercise
                           {t.health.recordBadge}
                         </span>
                       ) : null}
-                    </>
+                    </span>
                   )}
                 </td>
                 <td>{oneRmCell(exercise, set.reps, setOneRm(set))}</td>
