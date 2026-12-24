@@ -3811,7 +3811,7 @@
       "data": "2026-12-24",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "ca1e3cfe74327a74",
+      "hash": "8aeba47d1a616036",
       "historico": [
         {
           "rodada": "2026-12-12-r09",
@@ -4087,6 +4087,34 @@
           "revisor": "Guilherme",
           "decisao": "aprovado",
           "classe": "mecanica",
+          "regra": "DEC-054: um texto já aprovado ganhou destinos do web, como pede a RN-APP-DADOS-007; nenhum texto mudou",
+          "divergencias": [
+            "DIV-1600"
+          ],
+          "hash": "e73f6ce11041f6d0",
+          "hash_anterior": "a066e4f393581d70",
+          "feedback": "correção mecânica (DEC-054: um texto já aprovado ganhou destinos do web, como pede a RN-APP-DADOS-007; nenhum texto mudou); DIV-1600"
+        },
+        {
+          "rodada": "2026-12-24-r35",
+          "data": "2026-12-24",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: um texto já aprovado ganhou destinos do web, como pede a RN-APP-DADOS-007; nenhum texto mudou",
+          "divergencias": [
+            "DIV-1600"
+          ],
+          "hash": "406feaf3dd46fa97",
+          "hash_anterior": "80f676d0e4793890",
+          "feedback": "correção mecânica (DEC-054: um texto já aprovado ganhou destinos do web, como pede a RN-APP-DADOS-007; nenhum texto mudou); DIV-1600"
+        },
+        {
+          "rodada": "2026-12-24-r35",
+          "data": "2026-12-24",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
           "regra": "DEC-054: vale o RF aprovado; só o destino dos textos mudou",
           "divergencias": [
             "DIV-504"
@@ -4121,6 +4149,20 @@
           ],
           "hash": "ca1e3cfe74327a74",
           "hash_anterior": "80f676d0e4793890",
+          "feedback": "correção mecânica (DEC-054: soma de conteúdos já aprovados); DIV-504"
+        },
+        {
+          "rodada": "2026-12-24-r35",
+          "data": "2026-12-24",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: soma de conteúdos já aprovados",
+          "divergencias": [
+            "DIV-504"
+          ],
+          "hash": "8aeba47d1a616036",
+          "hash_anterior": "406feaf3dd46fa97",
           "feedback": "correção mecânica (DEC-054: soma de conteúdos já aprovados); DIV-504"
         }
       ]

@@ -75,7 +75,7 @@ export function TargetsPage() {
   const topBar = <FoodBar title={t.targets.title} back={`${routes.diary.root()}${params.query()}`} {...(!params.self && params.member ? { overline: `${t.nav.nutrition} · ${params.member.displayName}` } : {})} />;
   const chips = params.context ? <MemberChips context={params.context} memberId={params.memberId} onPick={(m) => void navigate(`${routes.diary.targets()}${m === params.context!.memberId ? '' : `?member=${encodeURIComponent(m)}`}`)} /> : null;
   if (query.isError) return <Screen centered gap={4} topBar={topBar}><EmptyState role="alert" tone="danger" title={t.common.loadError} /></Screen>;
-  if (!query.data || !params.context) return <Screen centered gap={4} topBar={topBar}><Loading /></Screen>;
+  if (!query.data || !params.context) return <Screen centered gap={4} topBar={topBar}><Loading what={t.targets.title} /></Screen>;
   const targets = query.data.targets;
   const editLink = `${routes.diary.targets()}/edit${q}`;
   const suggestLink = `${routes.diary.targets()}/suggest${q}`;
@@ -256,7 +256,7 @@ export function TargetsEditPage() {
   // "Ajustar" on the suggestion opens this page with it, in calories and % (RF-ALI-MACRO-010 C01).
   const fromSuggestion = (useLocation().state as { suggested?: Targets } | null)?.suggested;
   const topBar = <FoodBar title={params.self ? t.targets.editTitle : t.targets.changeOf(params.member?.displayName ?? '')} back={viewLink} />;
-  if (!query.data || !params.context) return <Screen centered gap={4} topBar={topBar}>{query.isError ? <EmptyState role="alert" tone="danger" title={t.common.loadError} /> : <Loading />}</Screen>;
+  if (!query.data || !params.context) return <Screen centered gap={4} topBar={topBar}>{query.isError ? <EmptyState role="alert" tone="danger" title={t.common.loadError} /> : <Loading what={t.targets.title} />}</Screen>;
 
   const start = fromSuggestion ?? current;
   const m = mode ?? start?.mode ?? 'grams';
@@ -394,7 +394,7 @@ export function TargetsEditPage() {
 export function TargetsHistoryPage() {
   const { params, query, viewLink } = useTargetsScreen(true);
   const topBar = <FoodBar title={t.targets.historyTitle} back={viewLink} />;
-  if (!query.data || !params.context) return <Screen centered gap={4} topBar={topBar}>{query.isError ? <EmptyState role="alert" tone="danger" title={t.common.loadError} /> : <Loading />}</Screen>;
+  if (!query.data || !params.context) return <Screen centered gap={4} topBar={topBar}>{query.isError ? <EmptyState role="alert" tone="danger" title={t.common.loadError} /> : <Loading what={t.targets.title} />}</Screen>;
   const items = query.data.history ?? [];
   const who = (id: string) => (id === params.context!.memberId ? t.diary.youLower : (params.context!.memberNames[id] ?? id));
   return (
