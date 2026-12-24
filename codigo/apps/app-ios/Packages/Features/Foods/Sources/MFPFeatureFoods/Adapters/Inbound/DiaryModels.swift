@@ -55,10 +55,14 @@ public final class DiaryModel: FoodsCommandModel {
 
     public var day: Day? { state.value }
 
-    /// Opens the diary of `memberId` (or the user) on `date` (or today); a later call only reloads after a change.
+    /// Opens the diary of `memberId` (or the user) on `date` (or today). A later call, back on the diary, rereads the day: the menu
+    /// or another member may have changed it meanwhile (as the web); after a change made here it rereads twice.
     public func load(memberId: String? = nil, date: DiaryDay? = nil) async {
         if let day {
-            if changes.version != seenVersion { seenVersion = changes.version; await fetch(day); rereadSoon() }
+            let changed = changes.version != seenVersion
+            seenVersion = changes.version
+            await fetch(day)
+            if changed { rereadSoon() }
             return
         }
         asked = (memberId, date)

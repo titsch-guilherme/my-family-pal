@@ -1,5 +1,6 @@
 package com.myfamilypal.feature.foods
 
+import com.myfamilypal.feature.foods.adapters.inbound.DiaryRoute
 import com.myfamilypal.feature.foods.domain.EntryKind
 import kotlin.test.Test
 import kotlin.test.assertEquals
@@ -46,5 +47,17 @@ class RfAliDiario006Test : FoodsScreenTest() {
         s.click("Comi o planejado")
         s.exists("Jantar registrado: Omelete de legumes, 1 porção.")
         assertEquals(1.0, planned("lia").single().entry.quantity)
+    }
+
+    @Test
+    fun `(RF-ALI-DIARIO-006) C01 Comi o planejado - voltar ao diário mostra o cardápio aprovado depois da primeira leitura (DIV-1179)`() {
+        val approved = s.world.state.diary.planned.toMap()
+        s.world.state.diary.planned.clear()
+        val vm = s.diary()
+        s.absent("Comi o planejado")
+        s.world.state.diary.planned.putAll(approved)
+        s.show { DiaryRoute(null, null, vm) }
+        s.idle(1_000)
+        s.exists("Comi o planejado")
     }
 }

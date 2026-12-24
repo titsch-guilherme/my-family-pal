@@ -100,6 +100,8 @@ onFlowComplete:
       platform: Android
     commands:
       - hideKeyboard
+- waitForAnimationToEnd:
+    timeout: 5000
 - tapOn: "Salvar receita"
 
 # Salvar abre o detalhe: porções, tempo, refeições, distribuição, ingredientes, preparo e nutrientes por porção, com os

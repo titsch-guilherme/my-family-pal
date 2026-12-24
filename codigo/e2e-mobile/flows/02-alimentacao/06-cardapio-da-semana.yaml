@@ -1,0 +1,694 @@
+appId: ${APP_ID}
+name: "[RF-ALI-CARDAPIO-001][RF-ALI-CARDAPIO-002][RF-ALI-CARDAPIO-003][RF-ALI-CARDAPIO-004][RF-ALI-CARDAPIO-006][RF-ALI-CARDAPIO-008][RF-ALI-CARDAPIO-009][RF-ALI-CARDAPIO-012][RF-ALI-CARDAPIO-013][RF-ALI-RESTRICAO-004] 06 cardápio da semana"
+tags:
+  - 02-alimentacao
+  - and
+onFlowComplete:
+  - runScript: ../../scripts/limpeza.js
+---
+# Jornada 06 — O cardápio da semana da família (módulo 02, Android). Caixa preta contra dev (ADR-0066): uma conta de
+# teste vazia cria a família, tenta gerar sem receitas, cadastra cinco, gera sem meta e com meta, ajusta refeições, anda
+# entre semanas, repete a semana e gera de novo com dieta e alergia. Nada é simulado. Porte da jornada web 02/06.
+# 
+# Cobre (requisito · caso), como registra a matriz de cobertura do módulo:
+#   RF-ALI-CARDAPIO-001 · C02
+#   RF-ALI-CARDAPIO-002 · C01 e C03
+#   RF-ALI-CARDAPIO-003 · C03
+#   RF-ALI-CARDAPIO-004 · C01, C02 e C03
+#   RF-ALI-CARDAPIO-006 · C01 e C02
+#   RF-ALI-CARDAPIO-008 · C01
+#   RF-ALI-CARDAPIO-009 · C01, C02 e C03
+#   RF-ALI-CARDAPIO-012 · C01
+#   RF-ALI-CARDAPIO-013 · C06
+#   RF-ALI-RESTRICAO-004 · C01, C02, C03 e C04
+
+# Pré-voo: conta de teste vazia; entra, aceita os termos, cria a família e abre o Cardápio.
+- runScript:
+    file: ../../scripts/pre-voo.js
+    env:
+      NOME: "Marina Teste"
+- runFlow: ../../subflows/abrir-app.yaml
+- runFlow:
+    file: ../../subflows/entrar-conta-de-teste.yaml
+    env:
+      EMAIL: ${output.conta.email}
+      SENHA: ${output.conta.senha}
+- extendedWaitUntil:
+    visible: "Aceitar e criar conta"
+    timeout: 30000
+- tapOn: "Aceitar e criar conta"
+- extendedWaitUntil:
+    visible: "Criar família"
+    timeout: 30000
+- tapOn: "Criar família"
+- extendedWaitUntil:
+    visible: "Alimentação"
+    timeout: 30000
+- tapOn: "Alimentação"
+- tapOn: "Cardápio"
+
+# Família sem cardápio vê o guia; dispensar deixa a semana vazia com o aviso e Gerar cardápio (CARDAPIO-013 C06,
+# CARDAPIO-001 C02).
+- extendedWaitUntil:
+    visible: "Prepare o primeiro cardápio"
+    timeout: 30000
+- tapOn: "Dispensar"
+- extendedWaitUntil:
+    visible: "Ainda não há cardápio para esta semana"
+    timeout: 20000
+- assertVisible: "Gerar cardápio"
+
+# Sem receitas: explica que é preciso cadastrar e leva a Nova receita (CARDAPIO-002 C03).
+- tapOn: "Gerar cardápio"
+- extendedWaitUntil:
+    visible: "Usa as receitas da família.*"
+    timeout: 15000
+- tapOn: "Gerar"
+- extendedWaitUntil:
+    visible: "É preciso cadastrar receitas"
+    timeout: 20000
+- assertVisible: ".*Cadastre pelo menos uma para gerar\\."
+- tapOn: "Nova receita"
+- extendedWaitUntil:
+    visible: "Rende \\(porções\\)"
+    timeout: 15000
+- runFlow: ../../subflows/voltar.yaml
+- extendedWaitUntil:
+    visible: "Receitas"
+    timeout: 15000
+- tapOn: "Receitas"
+
+# A família cadastra cinco receitas.
+- runFlow:
+    file: ../../subflows/nova-receita.yaml
+    env:
+      BOTAO: "Criar receita"
+      NOME: "Banana amassada"
+      CATEGORIA: "Café da manhã"
+      BUSCA: "banana"
+      ALIMENTO: "Bananas, raw"
+      GRAMAS: "240"
+- runFlow:
+    file: ../../subflows/nova-receita.yaml
+    env:
+      BOTAO: "Adicionar"
+      NOME: "Frango grelhado"
+      CATEGORIA: "Almoço e jantar"
+      BUSCA: "chicken breast"
+      ALIMENTO: "Chicken, broiler or fryers, breast, skinless, boneless, meat only, cooked, grilled"
+      GRAMAS: "300"
+- runFlow:
+    file: ../../subflows/nova-receita.yaml
+    env:
+      BOTAO: "Adicionar"
+      NOME: "Arroz branco"
+      CATEGORIA: "Almoço e jantar"
+      BUSCA: "rice white cooked"
+      ALIMENTO: "Rice, white, long-grain, regular, enriched, cooked"
+      GRAMAS: "300"
+- runFlow:
+    file: ../../subflows/nova-receita.yaml
+    env:
+      BOTAO: "Adicionar"
+      NOME: "Iogurte com aveia"
+      CATEGORIA: "Lanches"
+      BUSCA: "yogurt"
+      ALIMENTO: "Yogurt, plain, nonfat"
+      GRAMAS: "300"
+- runFlow:
+    file: ../../subflows/nova-receita.yaml
+    env:
+      BOTAO: "Adicionar"
+      NOME: "Pasta de amendoim"
+      CATEGORIA: "Lanches"
+      BUSCA: "peanut butter"
+      ALIMENTO: "Peanut butter, smooth style, with salt"
+      GRAMAS: "64"
+- extendedWaitUntil:
+    visible: "Pasta de amendoim"
+    timeout: 20000
+
+# Ninguém tem meta: gera com 1 porção, avisa que não há cobertura e leva às metas; poucas receitas repetem e avisam
+# (CARDAPIO-009 C02 e C03, CARDAPIO-003 C03).
+- tapOn: "Cardápio"
+- extendedWaitUntil:
+    visible: "Gerar cardápio"
+    timeout: 20000
+- tapOn: "Gerar cardápio"
+- extendedWaitUntil:
+    visible: "Gerar"
+    timeout: 15000
+- tapOn: "Gerar"
+- extendedWaitUntil:
+    visible: "\\d+ (a \\d+ )?de .* · rascunho"
+    timeout: 60000
+- scrollUntilVisible:
+    element: "Ninguém da família tem meta"
+    direction: DOWN
+- assertVisible: "O cardápio usa 1 porção para cada um e não há cobertura a calcular\\."
+- scrollUntilVisible:
+    element: "Cobertura das metas hoje"
+    direction: DOWN
+- scrollUntilVisible:
+    element: "Marina Teste: sem meta, sem cobertura\\..*"
+    direction: DOWN
+- assertVisible: "sem meta"
+- assertNotVisible: "\\d+% da meta"
+- scrollUntilVisible:
+    element: "Semana anterior"
+    direction: UP
+- scrollUntilVisible:
+    element: "Há poucas receitas para variar: algumas se repetem mais de duas vezes na semana\\."
+    direction: DOWN
+- runFlow: ../../subflows/ajustar-ultima-refeicao.yaml
+- assertVisible: "Marina Teste, 1 porção"
+- runFlow: ../../subflows/voltar.yaml
+- extendedWaitUntil:
+    visible: "Jantar"
+    timeout: 15000
+- scrollUntilVisible:
+    element: "Semana anterior"
+    direction: UP
+- scrollUntilVisible:
+    element: "Metas diárias de macros"
+    direction: DOWN
+- tapOn: "Metas diárias de macros"
+- extendedWaitUntil:
+    visible: "Definir em gramas"
+    timeout: 20000
+
+# Com meta: gerar de novo avisa que substitui; fechar mantém o rascunho (CARDAPIO-006 C02).
+- tapOn: "Definir em gramas"
+- extendedWaitUntil:
+    visible: "Alterar meta"
+    timeout: 15000
+- runFlow:
+    file: ../../subflows/preencher-numero.yaml
+    env:
+      CAMPO: "Carboidrato, g"
+      VALOR: "200"
+      LARGO: "sim"
+- runFlow:
+    file: ../../subflows/preencher-numero.yaml
+    env:
+      CAMPO: "Proteína, g"
+      VALOR: "120"
+      LARGO: "sim"
+- tapOn: "Salvar"
+- extendedWaitUntil:
+    visible: "Meta diária"
+    timeout: 20000
+- runFlow: ../../subflows/voltar.yaml
+- extendedWaitUntil:
+    visible: "Ninguém da família tem meta"
+    timeout: 20000
+- scrollUntilVisible:
+    element: "Semana anterior"
+    direction: UP
+- tapOn: "Mais ações"
+- extendedWaitUntil:
+    visible: "Gerar cardápio"
+    timeout: 15000
+- tapOn: "Gerar cardápio"
+- extendedWaitUntil:
+    visible: "Substituir o rascunho atual"
+    timeout: 15000
+- assertVisible: "O rascunho de agora é descartado\\."
+- tapOn: "Fechar"
+- extendedWaitUntil:
+    visible: "Ninguém da família tem meta"
+    timeout: 15000
+
+# Gerar cria um rascunho novo, com porções pela meta, cobertura e o aviso da proteína (CARDAPIO-006 C01,
+# CARDAPIO-002 C01, CARDAPIO-009 C01).
+- scrollUntilVisible:
+    element: "Semana anterior"
+    direction: UP
+- tapOn: "Mais ações"
+- extendedWaitUntil:
+    visible: "Gerar cardápio"
+    timeout: 15000
+- tapOn: "Gerar cardápio"
+- extendedWaitUntil:
+    visible: "Substituir o rascunho atual"
+    timeout: 15000
+- tapOn: "Gerar"
+- extendedWaitUntil:
+    notVisible: "Ninguém da família tem meta"
+    timeout: 60000
+- extendedWaitUntil:
+    visible: "\\d+ (a \\d+ )?de .* · rascunho"
+    timeout: 30000
+- scrollUntilVisible:
+    element: "Meta de proteína de Marina Teste não atendida"
+    direction: DOWN
+- assertVisible: ".*Cadastre mais receitas ou ajuste a meta\\."
+- scrollUntilVisible:
+    element: "Prot\\. \\d+% · Carb\\. \\d+%"
+    direction: DOWN
+- runFlow:
+    file: ../../subflows/conferir-dia-do-cardapio.yaml
+    env:
+      DIA: "0"
+      ALMOCO: "(Frango grelhado|Arroz branco)"
+      LANCHE: "(Iogurte com aveia|Pasta de amendoim)"
+      JANTAR: "(Frango grelhado|Arroz branco)"
+- runFlow:
+    file: ../../subflows/conferir-dia-do-cardapio.yaml
+    env:
+      DIA: "1"
+      ALMOCO: "(Frango grelhado|Arroz branco)"
+      LANCHE: "(Iogurte com aveia|Pasta de amendoim)"
+      JANTAR: "(Frango grelhado|Arroz branco)"
+- runFlow:
+    file: ../../subflows/conferir-dia-do-cardapio.yaml
+    env:
+      DIA: "2"
+      ALMOCO: "(Frango grelhado|Arroz branco)"
+      LANCHE: "(Iogurte com aveia|Pasta de amendoim)"
+      JANTAR: "(Frango grelhado|Arroz branco)"
+- runFlow:
+    file: ../../subflows/conferir-dia-do-cardapio.yaml
+    env:
+      DIA: "3"
+      ALMOCO: "(Frango grelhado|Arroz branco)"
+      LANCHE: "(Iogurte com aveia|Pasta de amendoim)"
+      JANTAR: "(Frango grelhado|Arroz branco)"
+- runFlow:
+    file: ../../subflows/conferir-dia-do-cardapio.yaml
+    env:
+      DIA: "4"
+      ALMOCO: "(Frango grelhado|Arroz branco)"
+      LANCHE: "(Iogurte com aveia|Pasta de amendoim)"
+      JANTAR: "(Frango grelhado|Arroz branco)"
+- runFlow:
+    file: ../../subflows/conferir-dia-do-cardapio.yaml
+    env:
+      DIA: "5"
+      ALMOCO: "(Frango grelhado|Arroz branco)"
+      LANCHE: "(Iogurte com aveia|Pasta de amendoim)"
+      JANTAR: "(Frango grelhado|Arroz branco)"
+- runFlow:
+    file: ../../subflows/conferir-dia-do-cardapio.yaml
+    env:
+      DIA: "6"
+      ALMOCO: "(Frango grelhado|Arroz branco)"
+      LANCHE: "(Iogurte com aveia|Pasta de amendoim)"
+      JANTAR: "(Frango grelhado|Arroz branco)"
+
+# Volta ao dia de hoje, o da cobertura das metas.
+- evalScript: ${output.hoje = (new Date().getDay() + 6) % 7}
+- scrollUntilVisible:
+    element: "Semana anterior"
+    direction: UP
+- scrollUntilVisible:
+    element:
+      text: "(Seg|Ter|Qua|Qui|Sex|Sáb|Dom) \\d+"
+      index: ${output.hoje}
+    direction: DOWN
+- tapOn:
+    text: "(Seg|Ter|Qua|Qui|Sex|Sáb|Dom) \\d+"
+    index: ${output.hoje}
+- scrollUntilVisible:
+    element: "Cobertura das metas hoje"
+    direction: DOWN
+- scrollUntilVisible:
+    element: "Ajustar Banana amassada"
+    direction: DOWN
+- tapOn: "Ajustar Banana amassada"
+- extendedWaitUntil:
+    visible: ".* · Café da manhã"
+    timeout: 15000
+- assertVisible: "Marina Teste, .* porções"
+- scrollUntilVisible:
+    element: "Calculadas pela meta de cada um\\..*"
+    direction: DOWN
+- runFlow: ../../subflows/voltar.yaml
+- extendedWaitUntil:
+    visible: "Banana amassada"
+    timeout: 15000
+
+# Trocar a receita do jantar recalcula a porção e a cobertura (CARDAPIO-004 C01).
+- scrollUntilVisible:
+    element: "Semana anterior"
+    direction: UP
+- scrollUntilVisible:
+    element: "Cobertura das metas hoje"
+    direction: DOWN
+- scrollUntilVisible:
+    element: "Prot\\. \\d+% · Carb\\. \\d+%"
+    direction: DOWN
+- copyTextFrom: "Prot\\. \\d+% · Carb\\. \\d+%"
+- evalScript: ${output.cobertura = maestro.copiedText}
+- runFlow: ../../subflows/ajustar-ultima-refeicao.yaml
+- scrollUntilVisible:
+    element: "Marina Teste, .* porç(ão|ões)"
+    direction: DOWN
+- copyTextFrom: "Marina Teste, .* porç(ão|ões)"
+- evalScript: ${output.porcao = maestro.copiedText}
+- evalScript: ${output.outra = "Arroz branco"}
+- runFlow:
+    when:
+      visible: "Arroz branco"
+    commands:
+      - evalScript: ${output.outra = "Frango grelhado"}
+- scrollUntilVisible:
+    element: "Trocar a receita"
+    direction: DOWN
+- tapOn: "Trocar a receita"
+- extendedWaitUntil:
+    visible: "Escolher a receita"
+    timeout: 15000
+- tapOn:
+    text: "${output.outra}"
+    below: "Escolher a receita"
+- extendedWaitUntil:
+    visible: "Trocar a receita"
+    timeout: 15000
+- tapOn: "Salvar"
+- extendedWaitUntil:
+    visible: "Refeição salva\\."
+    timeout: 20000
+- scrollUntilVisible:
+    element: "Cobertura das metas hoje"
+    direction: UP
+- scrollUntilVisible:
+    element: "Prot\\. \\d+% · Carb\\. \\d+%"
+    direction: DOWN
+- extendedWaitUntil:
+    notVisible: "${output.cobertura}"
+    timeout: 20000
+- scrollUntilVisible:
+    element: "Prot\\. \\d+% · Carb\\. \\d+%"
+    direction: DOWN
+- copyTextFrom: "Prot\\. \\d+% · Carb\\. \\d+%"
+- evalScript: ${output.cobertura = maestro.copiedText}
+- runFlow: ../../subflows/ajustar-ultima-refeicao.yaml
+- assertVisible: "${output.outra}"
+- extendedWaitUntil:
+    notVisible: "${output.porcao}"
+    timeout: 15000
+
+# A porção manual fica marcada e também recalcula a cobertura (CARDAPIO-004 C02).
+- scrollUntilVisible:
+    element: "Você"
+    direction: DOWN
+- runFlow:
+    file: ../../subflows/trocar-quantidade.yaml
+    env:
+      CAMPO: "Você"
+      VALOR: "1,5"
+- tapOn: "Salvar"
+- extendedWaitUntil:
+    visible: "Refeição salva\\."
+    timeout: 20000
+- scrollUntilVisible:
+    element: "Cobertura das metas hoje"
+    direction: UP
+- scrollUntilVisible:
+    element: "Prot\\. \\d+% · Carb\\. \\d+%"
+    direction: DOWN
+- extendedWaitUntil:
+    notVisible: "${output.cobertura}"
+    timeout: 20000
+- runFlow: ../../subflows/ajustar-ultima-refeicao.yaml
+- assertVisible: "Marina Teste, 1,5 porção"
+- scrollUntilVisible:
+    element: "ajustada à mão"
+    direction: DOWN
+- runFlow: ../../subflows/voltar.yaml
+- extendedWaitUntil:
+    visible: "Jantar"
+    timeout: 15000
+
+# Receita de lanche no almoço: avisa que a categoria não combina e deixa usar (CARDAPIO-004 C03).
+- scrollUntilVisible:
+    element: "Semana anterior"
+    direction: UP
+- scrollUntilVisible:
+    element: "Almoço"
+    direction: DOWN
+- scrollUntilVisible:
+    element: "Ajustar (Frango grelhado|Arroz branco)"
+    direction: DOWN
+    centerElement: true
+- tapOn:
+    text: "Ajustar (Frango grelhado|Arroz branco)"
+    index: 0
+- extendedWaitUntil:
+    visible: ".* · Almoço"
+    timeout: 15000
+- scrollUntilVisible:
+    element: "Trocar a receita"
+    direction: DOWN
+- tapOn: "Trocar a receita"
+- extendedWaitUntil:
+    visible: "Escolher a receita"
+    timeout: 15000
+- tapOn:
+    text: "Iogurte com aveia"
+    below: "Escolher a receita"
+- extendedWaitUntil:
+    visible: "Usar “Iogurte com aveia” no almoço\\?"
+    timeout: 15000
+- assertVisible: ".*a categoria não combina com o almoço\\..*"
+- tapOn: "Usar mesmo assim"
+- tapOn: "Salvar"
+- extendedWaitUntil:
+    visible: "Refeição salva\\."
+    timeout: 20000
+- runFlow:
+    file: ../../subflows/conferir-dia-do-cardapio.yaml
+    env:
+      DIA: "${output.hoje}"
+      ALMOCO: "Iogurte com aveia"
+      LANCHE: "(Iogurte com aveia|Pasta de amendoim)"
+      JANTAR: "(Frango grelhado|Arroz branco)"
+
+# A próxima semana está sem cardápio; a volta mostra esta semana (CARDAPIO-008 C01).
+- scrollUntilVisible:
+    element: "Semana anterior"
+    direction: UP
+- assertVisible: "Esta semana"
+- assertVisible: "\\d+ (a \\d+ )?de .* · rascunho"
+- tapOn: "Próxima semana"
+- extendedWaitUntil:
+    visible: "Ainda não há cardápio para esta semana"
+    timeout: 20000
+- tapOn: "Semana anterior"
+- extendedWaitUntil:
+    visible: "Esta semana"
+    timeout: 15000
+- extendedWaitUntil:
+    visible: "\\d+ (a \\d+ )?de .* · rascunho"
+    timeout: 15000
+
+# Repetir esta semana na próxima: as refeições vêm copiadas, em rascunho, com cobertura; repetir de novo pede
+# confirmação (CARDAPIO-012 C01).
+- tapOn: "Próxima semana"
+- extendedWaitUntil:
+    visible: "Repetir uma semana"
+    timeout: 15000
+- tapOn: "Repetir uma semana"
+- extendedWaitUntil:
+    visible: "Repetir qual semana\\?"
+    timeout: 15000
+- extendedWaitUntil:
+    visible: "rascunho · 28 refeições"
+    timeout: 15000
+- tapOn: "rascunho · 28 refeições"
+- extendedWaitUntil:
+    visible: "\\d+ (a \\d+ )?de .* · rascunho"
+    timeout: 30000
+- runFlow:
+    file: ../../subflows/conferir-dia-do-cardapio.yaml
+    env:
+      DIA: "${output.hoje}"
+      ALMOCO: "Iogurte com aveia"
+      LANCHE: "(Iogurte com aveia|Pasta de amendoim)"
+      JANTAR: "${output.outra}"
+- scrollUntilVisible:
+    element: "Prot\\. \\d+% · Carb\\. \\d+%"
+    direction: UP
+- scrollUntilVisible:
+    element: "Semana anterior"
+    direction: UP
+- tapOn: "Mais ações"
+- extendedWaitUntil:
+    visible: "Repetir uma semana"
+    timeout: 15000
+- tapOn: "Repetir uma semana"
+- extendedWaitUntil:
+    visible: "Repetir qual semana\\?"
+    timeout: 15000
+- extendedWaitUntil:
+    visible: "rascunho · 28 refeições"
+    timeout: 15000
+- tapOn: "rascunho · 28 refeições"
+- extendedWaitUntil:
+    visible: "Substituir o cardápio de .*\\?"
+    timeout: 15000
+- assertVisible: "O cardápio de agora é descartado e a cópia nasce em rascunho\\."
+- tapOn: "Substituir"
+- extendedWaitUntil:
+    notVisible: "Substituir o cardápio de .*\\?"
+    timeout: 20000
+- extendedWaitUntil:
+    visible: "\\d+ (a \\d+ )?de .* · rascunho"
+    timeout: 30000
+- runFlow:
+    file: ../../subflows/conferir-dia-do-cardapio.yaml
+    env:
+      DIA: "${output.hoje}"
+      ALMOCO: "Iogurte com aveia"
+      LANCHE: "(Iogurte com aveia|Pasta de amendoim)"
+      JANTAR: "${output.outra}"
+- scrollUntilVisible:
+    element: "Semana anterior"
+    direction: UP
+- tapOn: "Semana anterior"
+- extendedWaitUntil:
+    visible: "Esta semana"
+    timeout: 15000
+
+# Vegetariana e alérgica a amendoim: o cardápio novo deixa de fora o frango e a pasta de amendoim e diz o que limitou
+# (RESTRICAO-004 C01, C02 e C03).
+- tapOn: "Diário"
+- extendedWaitUntil:
+    visible: "Resumo do dia"
+    timeout: 20000
+- tapOn: "Mais ações"
+- tapOn: "Dieta e alergias"
+- extendedWaitUntil:
+    visible: "Alterar: Dieta"
+    timeout: 20000
+- tapOn: "Alterar: Dieta"
+- extendedWaitUntil:
+    visible: "Sem carnes e peixes\\."
+    timeout: 15000
+- tapOn: "Vegetariana"
+- tapOn: "Salvar"
+- extendedWaitUntil:
+    visible: "Alterar: Dieta"
+    timeout: 20000
+- extendedWaitUntil:
+    visible: "Vegetariana"
+    timeout: 15000
+- tapOn: "Alterar: Alergias e intolerâncias"
+- extendedWaitUntil:
+    visible: "Amendoim"
+    timeout: 15000
+- tapOn: "Amendoim"
+- tapOn: "Salvar"
+- extendedWaitUntil:
+    visible: "Alterar: Dieta"
+    timeout: 20000
+- extendedWaitUntil:
+    visible: "Alergia a amendoim"
+    timeout: 15000
+- runFlow: ../../subflows/voltar.yaml
+- extendedWaitUntil:
+    visible: "Resumo do dia"
+    timeout: 15000
+- tapOn: "Cardápio"
+- extendedWaitUntil:
+    visible: "\\d+ (a \\d+ )?de .* · rascunho"
+    timeout: 20000
+- scrollUntilVisible:
+    element: "Semana anterior"
+    direction: UP
+- tapOn: "Mais ações"
+- extendedWaitUntil:
+    visible: "Gerar cardápio"
+    timeout: 15000
+- tapOn: "Gerar cardápio"
+- extendedWaitUntil:
+    visible: "Substituir o rascunho atual"
+    timeout: 15000
+- tapOn: "Gerar"
+- extendedWaitUntil:
+    visible: "\\d+ (a \\d+ )?de .* · rascunho"
+    timeout: 60000
+- scrollUntilVisible:
+    element: "Mais limitaram: .*amendoim.*"
+    direction: DOWN
+- runFlow:
+    file: ../../subflows/conferir-dia-do-cardapio.yaml
+    env:
+      DIA: "0"
+      ALMOCO: "Arroz branco"
+      LANCHE: "Iogurte com aveia"
+      JANTAR: "Arroz branco"
+- runFlow:
+    file: ../../subflows/conferir-dia-do-cardapio.yaml
+    env:
+      DIA: "1"
+      ALMOCO: "Arroz branco"
+      LANCHE: "Iogurte com aveia"
+      JANTAR: "Arroz branco"
+- runFlow:
+    file: ../../subflows/conferir-dia-do-cardapio.yaml
+    env:
+      DIA: "2"
+      ALMOCO: "Arroz branco"
+      LANCHE: "Iogurte com aveia"
+      JANTAR: "Arroz branco"
+- runFlow:
+    file: ../../subflows/conferir-dia-do-cardapio.yaml
+    env:
+      DIA: "3"
+      ALMOCO: "Arroz branco"
+      LANCHE: "Iogurte com aveia"
+      JANTAR: "Arroz branco"
+- runFlow:
+    file: ../../subflows/conferir-dia-do-cardapio.yaml
+    env:
+      DIA: "4"
+      ALMOCO: "Arroz branco"
+      LANCHE: "Iogurte com aveia"
+      JANTAR: "Arroz branco"
+- runFlow:
+    file: ../../subflows/conferir-dia-do-cardapio.yaml
+    env:
+      DIA: "5"
+      ALMOCO: "Arroz branco"
+      LANCHE: "Iogurte com aveia"
+      JANTAR: "Arroz branco"
+- runFlow:
+    file: ../../subflows/conferir-dia-do-cardapio.yaml
+    env:
+      DIA: "6"
+      ALMOCO: "Arroz branco"
+      LANCHE: "Iogurte com aveia"
+      JANTAR: "Arroz branco"
+
+# A troca manual avisa quem tem a alergia e pede confirmação (RESTRICAO-004 C04).
+- scrollUntilVisible:
+    element: "Ajustar Iogurte com aveia"
+    direction: UP
+- tapOn: "Ajustar Iogurte com aveia"
+- extendedWaitUntil:
+    visible: ".* · Lanche da tarde"
+    timeout: 15000
+- scrollUntilVisible:
+    element: "Trocar a receita"
+    direction: DOWN
+- tapOn: "Trocar a receita"
+- extendedWaitUntil:
+    visible: "Escolher a receita"
+    timeout: 15000
+- tapOn:
+    text: "Pasta de amendoim"
+    below: "Escolher a receita"
+- extendedWaitUntil:
+    visible: ".*atenção à alergia a amendoim de Marina Teste.*"
+    timeout: 15000
+- assertVisible: "Usar mesmo assim"
+- tapOn: "Cancelar"
+- extendedWaitUntil:
+    notVisible: "Usar mesmo assim"
+    timeout: 15000
+- scrollUntilVisible:
+    element: "Iogurte com aveia"
+    direction: UP
+- assertNotVisible: "Pasta de amendoim"

@@ -1,0 +1,36 @@
+appId: ${APP_ID}
+name: "conferir as refeições de um dia do cardápio"
+---
+# Escolhe o dia pela posição na semana (0 é segunda) e confere a receita de cada refeição.
+# env: DIA, ALMOCO, LANCHE e JANTAR (receitas em regex); o café da manhã é sempre "Banana amassada".
+- scrollUntilVisible:
+    element: "Semana anterior"
+    direction: UP
+- scrollUntilVisible:
+    element:
+      text: "(Seg|Ter|Qua|Qui|Sex|Sáb|Dom) \\d+"
+      index: ${DIA}
+    direction: DOWN
+- tapOn:
+    text: "(Seg|Ter|Qua|Qui|Sex|Sáb|Dom) \\d+"
+    index: ${DIA}
+- scrollUntilVisible:
+    element:
+      text: "Banana amassada"
+      below: "Café da manhã"
+    direction: DOWN
+- scrollUntilVisible:
+    element:
+      text: ${ALMOCO}
+      below: "Almoço"
+    direction: DOWN
+- scrollUntilVisible:
+    element:
+      text: ${LANCHE}
+      below: "Lanche da tarde"
+    direction: DOWN
+- scrollUntilVisible:
+    element:
+      text: ${JANTAR}
+      below: "Jantar"
+    direction: DOWN

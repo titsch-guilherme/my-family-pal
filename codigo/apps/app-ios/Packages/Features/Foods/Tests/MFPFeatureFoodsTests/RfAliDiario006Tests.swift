@@ -51,4 +51,15 @@ import Testing
         #expect(notices == ["Jantar registrado: Omelete de legumes, 1 porção."])
         #expect(await planned(w, "lia").first?.entry.quantity == 1)
     }
+
+    @Test("[RF-ALI-DIARIO-006] C01 Comi o planejado: voltar ao diário mostra o cardápio aprovado depois da primeira leitura (DIV-1179)")
+    func rfAliDiario006C01MenuApprovedLater() async throws {
+        let w = FoodsWorld()
+        await w.gateway.update { $0.planned = [:] }
+        let m = await w.diary()
+        #expect(m.d.plannedMeals.isEmpty)
+        await w.gateway.update { $0.planned = ["guilherme": [FakeFoodsData.today: FakeFoodsData.plannedToday]] }
+        await m.load()
+        #expect(m.d.plannedMeals.contains { $0.meal == .dinner })
+    }
 }
