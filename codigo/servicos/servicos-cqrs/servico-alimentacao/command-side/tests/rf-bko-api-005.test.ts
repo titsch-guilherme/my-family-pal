@@ -50,6 +50,17 @@ describe('management of the foods of a family', () => {
     expect(h.trail.records.at(-1)?.changes).toEqual([{ field: 'food', before: BOLO.name, after: BOLO.name }, { field: 'per100.kcal', before: 259, after: 300 }, { field: 'recipesRecomputed', after: 46 }]);
   });
 
+  it('counts what is recomputed through a composite food made with it', async () => {
+    const { h, foodId, fix } = await withFoodInRecipe();
+    const composite = await h.ok<{ foodId: string }>(PEOPLE.marina, 'CreateCompositeFood', { familyId: FAMILY, name: 'Torrada pronta', servingName: '1 porção', ingredients: [{ foodId, measureId: 'gram', quantity: 100 }] });
+    await h.ok(PEOPLE.marina, 'CreateRecipe', { familyId: FAMILY, name: 'Lanche', servings: 1, meals: ['breakfast'], ingredients: [{ foodId: composite.foodId, measureId: 'gram', quantity: 100 }] });
+    const { status, effect } = await h.confirm('bia', 'AdminUpdateFood', fix);
+    expect(status).toBe(200);
+    expect(h.food(composite.foodId)).toMatchObject({ per100: { kcal: 300 } });
+    expect(effect).toContain('Receitas recalculadas: 2. Alimentos compostos recalculados: 1.');
+    expect(h.trail.records.at(-1)?.changes).toEqual(expect.arrayContaining([{ field: 'recipesRecomputed', after: 2 }, { field: 'compositesRecomputed', after: 1 }]));
+  });
+
   it('says that only the kind of a named measure changed', async () => {
     const h = await makeAdminHarness();
     const { foodId } = await h.ok<{ foodId: string }>(PEOPLE.marina, 'CreateFood', { ...BOLO, measures: [{ kind: 'slice', name: 'Pedaço', baseAmount: 25 }] });

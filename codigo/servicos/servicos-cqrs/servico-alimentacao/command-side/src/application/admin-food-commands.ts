@@ -1,6 +1,7 @@
 // CMD-AdminCreateFood, -UpdateFood and -DeleteFood (RF-BKO-API-005): the commands of the family's own foods, for the operators.
 
 import { sameValue, type AuditChange } from '@mfp/admin-kit/core';
+import { compositesUsing } from '../domain/composite.ts';
 import type { FamilyFood, Macros, Measure } from '../domain/food.ts';
 import { usesFood, type Recipe } from '../domain/recipe.ts';
 import { mirrorOf, type Change, type Described, type ReadOf } from './admin-mirror.ts';
@@ -32,14 +33,18 @@ const inWords = (name: string, before: unknown, after: unknown) => {
 
 const describeUpdate = (before: FamilyFood, after: FamilyFood, readOf: ReadOf): Described => {
   const changed = FIELDS.map(([field, name, of]) => ({ field, name, before: of(before), after: of(after) })).filter((c) => !sameValue(c.before, c.after));
-  const recipes = readOf<Recipe>('recipe').filter((recipe) => usesFood(recipe, before.foodId)).length;
+  // A recipe made with a composite food made with this one is recomputed too (RN-ALI-ALIMENTO-020).
+  const composites = compositesUsing(before.foodId, readOf<FamilyFood>('food'));
+  const recomputed = [before, ...composites];
+  const recipes = readOf<Recipe>('recipe').filter((recipe) => recomputed.some(({ foodId }) => usesFood(recipe, foodId))).length;
   const words = [...(before.name === after.name ? [] : [`nome para "${after.name}"`]), ...changed.map((c) => inWords(c.name, c.before, c.after))];
   return {
-    effect: `${recipes === 0 ? 'Nenhuma receita usa este alimento' : `Receitas recalculadas: ${recipes}`}. O diário e os cardápios já gerados não mudam. No alimento "${before.name}", mudam: ${words.join('; ')}.`,
+    effect: `${recipes === 0 ? 'Nenhuma receita usa este alimento' : `Receitas recalculadas: ${recipes}`}.${composites.length > 0 ? ` Alimentos compostos recalculados: ${composites.length}.` : ''} O diário e os cardápios já gerados não mudam. No alimento "${before.name}", mudam: ${words.join('; ')}.`,
     changes: [
       { field: 'food', before: before.name, after: after.name },
       ...changed.map(({ field, before: old, after: current }): AuditChange => ({ field, before: old, after: current })),
       ...(recipes > 0 ? [{ field: 'recipesRecomputed', after: recipes }] : []),
+      ...(composites.length > 0 ? [{ field: 'compositesRecomputed', after: composites.length }] : []),
     ],
   };
 };
