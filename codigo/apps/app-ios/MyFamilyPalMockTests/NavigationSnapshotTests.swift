@@ -195,7 +195,10 @@ import UIKit
     @Test("[RF-APP-NAV-007] nav-secoes-alimentacao")
     func navSecoesAlimentacao() async throws {
         let d = await app()
-        try await capture("nav-secoes-alimentacao") { RootView(dependencies: d, router: d.router) } after: { d.router.select(.nutrition) }
+        // Alimentação opens on Diário (C05); the prototype shows Cardápio chosen in the selector.
+        try await capture("nav-secoes-alimentacao") { RootView(dependencies: d, router: d.router) } after: {
+            d.router.select(.nutrition)
+        } press: { $0 == "Cardápio" }
     }
 
     @Test("[RF-APP-NAV-007] nav-secoes-gaveta")

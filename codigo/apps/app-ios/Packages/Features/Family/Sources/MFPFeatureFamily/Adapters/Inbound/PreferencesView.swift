@@ -68,6 +68,11 @@ enum PreferencesText {
     }
 }
 
+/// Line between two rows, drawn over the next one: in the CSS the 1 px border is part of the row's 64 px.
+private struct PreferencesDivider: View {
+    var body: some View { MfpListDivider().padding(.bottom, -1).zIndex(1) }
+}
+
 /// Link-out icon of the Language row on the iPhone (prototype Preferencias, `iphone`).
 private let externalGlyph = "M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"
 
@@ -108,18 +113,18 @@ struct PreferencesView: View {
                 }
                 .buttonStyle(.plain)
                 .accessibilityAddTraits(.isLink)
-                MfpListDivider()
+                PreferencesDivider()
                 Button { unitsOpen = true } label: {
                     MfpListItem(T.preferencesUnits, meta: PreferencesText.unitsMeta(units), divided: true, chevron: true)
                 }
                 .buttonStyle(.plain)
-                MfpListDivider()
+                PreferencesDivider()
                 Button { soundOpen = true } label: {
                     MfpListItem(T.preferencesRestSound, meta: PreferencesText.soundName(restSound), divided: true, chevron: true)
                 }
                 .buttonStyle(.plain)
                 if model.hasFamily {
-                    MfpListDivider()
+                    PreferencesDivider()
                     Button { navigator.go(to: .navigationSettings) } label: {
                         MfpListItem(T.navigationCustomize, meta: T.preferencesNavigationMeta, divided: true, chevron: true)
                     }
