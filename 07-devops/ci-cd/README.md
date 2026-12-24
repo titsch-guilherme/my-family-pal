@@ -153,6 +153,20 @@ Detalhes em [`infra-como-codigo`](../infra-como-codigo/README.md). Região únic
 
 As roles são do baseline (StackSet `mfp-baseline`; na conta de gerenciamento, pilha `mfp-org-management`): `mfp-ci-plan` aceita PRs e `main`, com `ReadOnlyAccess` menos leituras de dados (DynamoDB, logs, Cognito, segredos, configuração de funções, parâmetros SSM fora da versão do bootstrap do CDK, que o `cdk diff` lê, traces do X-Ray, dados do RUM, objetos S3 fora dos assets do CDK) e sem assumir a role de lookup do CDK, que não tem essas negações (TRV-019 do code review cr01); `mfp-ci-deploy` aceita só o Environment da conta e só assume as roles do bootstrap do CDK.
 
+### 5.2 Runners próprios na conta de dev (`DEC-1652`)
+
+O GitHub roda no máximo 20 jobs ao mesmo tempo no repositório. Em 2026-12-24 havia 18 rodando e 311 na fila, e o `verify` do Android, com 9 min em média, é o mais longo: cinco deles ocupavam um quarto das vagas. A pilha `mfp-dev-ci-runners` tira esse job da fila do GitHub.
+
+| Item | Como é |
+|---|---|
+| Quando liga | Uma função olha a fila a cada minuto e liga uma máquina por job à espera, até **2 ao mesmo tempo**. Fila vazia, nenhuma máquina |
+| Máquina | EC2 spot de 8 vCPUs (sob demanda se faltar spot), Ubuntu 24.04. Roda **um** job e é apagada: nenhum job vê o que outro deixou |
+| O que roda nela | Só o `verify` do `ci-app-android.yml`, que não usa segredo |
+| Ligar e desligar | Variável do repositório `MFP_ANDROID_RUNNER` com o valor `mfp-ci`. Sem a variável, o job volta aos runners do GitHub. Runbook em [`operacao` §3.4](../operacao/README.md#34-ligar-trocar-o-token-ou-desligar-os-runners-próprios) |
+| Custo | US$ 0,16 a 0,27 por hora de máquina no spot de 2026-12-24, cerca de US$ 0,03 por job, dentro do orçamento de `dev` |
+
+**O repositório é público, e um job roda o código do PR.** Por isso: PR de fork vai sempre para os runners do GitHub, e a máquina recusa, antes do primeiro passo, um job de fork que peça o rótulo dela; a rede é separada e não aceita conexão de fora; a máquina não tem role da AWS; o usuário do job não tem `sudo` nem lê os metadados da instância. Workflow com segredo ou com OIDC não vai para esses runners sem uma decisão nova.
+
 ## 6. Checagens locais do fluxo de trabalho
 
 Ferramentas em [`_ferramentas/`](_ferramentas/), só com biblioteca padrão, para o trabalho no Mac (`AGENTS.md`, seção 7, regras 14 a 17). Origem: [análise de 2026-12-11](../../08-governanca/atas-e-decisoes/2026-12-11-analise-vai-e-volta-modulos-01-e-06.md), EP-22.

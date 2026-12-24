@@ -66,6 +66,15 @@ export const dev: EnvConfig = {
       fields: { thinking: { type: 'disabled' } },
     },
   },
+  ciRunners: {
+    repository: 'titsch-guilherme/my-family-pal',
+    workflow: 'ci-app-android.yml',
+    label: 'mfp-ci',
+    max: 2,
+    // 8 vCPUs and at least 16 GB, cheapest spot first (2026-12-24).
+    instanceTypes: ['m6a.2xlarge', 'c7i.2xlarge', 'm7a.2xlarge', 'c7a.2xlarge'],
+    tokenSecretName: 'mfp/dev/ci-runners/github-token',
+  },
   data: { retainOnDelete: false, pointInTimeRecovery: false, deletionProtection: false },
   observability: {
     logRetentionDays: 14,

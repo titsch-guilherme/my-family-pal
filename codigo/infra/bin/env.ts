@@ -16,6 +16,7 @@ import { BackofficeWebStack, backofficeApiParameter, backofficeClientParameter }
 import { BackofficeDataStack } from '../lib/services/backoffice-data-stack.ts';
 import { BackofficeStack } from '../lib/services/backoffice-stack.ts';
 import { McpBackofficeStack } from '../lib/services/mcp-backoffice-stack.ts';
+import { CiRunnersStack } from '../lib/ci-runners-stack.ts';
 import { DataStack } from '../lib/data-stack.ts';
 import { DnsStack } from '../lib/dns-stack.ts';
 import { EdgeStack } from '../lib/edge-stack.ts';
@@ -212,6 +213,12 @@ const agentStack = agent
 // Read at deploy time, like the values below: the preview stack has no cross-stack export of the assistant.
 const agentOrigin = (scope: Construct): string =>
   `https://${ssm.StringParameter.valueForStringParameter(scope, agentApiParameter(config.name))}.execute-api.${config.region}.amazonaws.com`;
+
+// GitHub Actions runners (DEC-1652): in a network of their own, with no access to the other stacks.
+if (config.ciRunners) {
+  const { ciRunners } = config;
+  stack('ci-runners', 'service', 'platform', 'internal', (id) => new CiRunnersStack(app, id, config, ciRunners, { env }));
+}
 
 // Values the stacks deployed by hand (preview) read at deploy time, so they need no cross-stack export that a
 // pipeline deploy without them would try to remove.
