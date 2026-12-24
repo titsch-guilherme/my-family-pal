@@ -84,8 +84,11 @@ describe('RF-IA-LIMITES-015 Limite de tentativas por pedido', () => {
     vi.useFakeTimers();
     const gateway = await open();
     await send('monta o cardápio');
-    await gateway.say(STARTED, FAILED, 'end');
-    await act(() => vi.advanceTimersByTimeAsync(10 * 60_000));
+    await act(async () => {
+      void gateway.say(STARTED, FAILED, 'end');
+      await vi.advanceTimersByTimeAsync(10 * 60_000);
+    });
+    expect(screen.getByRole('alert')).toBeTruthy();
     expect(gateway.requests).toHaveLength(1);
   });
 });
