@@ -19,6 +19,8 @@ const idsIn = (data: unknown): string[] => {
 const familyView = (f: FamilyView): FamilyView => ({
   familyId: f.familyId,
   name: f.name,
+  ...(f.createdAt ? { createdAt: f.createdAt } : {}),
+  ...(f.block ? { block: f.block } : {}),
   version: f.version,
   members: f.members.map((m) => ({
     memberId: m.memberId,
@@ -49,6 +51,8 @@ const userView = (u: UserView): UserView => ({
   userId: u.userId,
   email: u.email,
   displayName: u.displayName,
+  ...(u.createdAt ? { createdAt: u.createdAt } : {}),
+  ...(u.block ? { block: u.block } : {}),
   ...(u.pictureUrl ? { pictureUrl: u.pictureUrl } : {}),
   termsAcceptedVersion: u.termsAcceptedVersion,
   ...(u.termsAcceptedAt ? { termsAcceptedAt: u.termsAcceptedAt } : {}),

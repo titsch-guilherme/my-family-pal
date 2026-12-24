@@ -34,7 +34,7 @@ jobs:
         run: |
           if [ "${{ github.event_name }}" != "pull_request" ]; then echo "landing=true" >> "$GITHUB_OUTPUT"; exit 0; fi
           changed=$(git diff --name-only "$BASE" HEAD)
-          if echo "$changed" | grep -qE '^(codigo/apps/landing-page/|codigo/pacotes/(ui-web|design-tokens|web-[a-z-]+)/|codigo/contratos/|codigo/(package\.json|pnpm-workspace\.yaml|pnpm-lock\.yaml|tsconfig\.base\.json|\.nvmrc)$|\.github/workflows/ci-landing-page\.yml$|\.github/actions/node-setup/)'; then
+          if echo "$changed" | grep -qE '^(codigo/apps/landing-page/|codigo/pacotes/(ui-web|design-tokens|web-[a-z-]+)/|codigo/contratos/|codigo/apps/scripts/|05-design/design-system/tokens/|05-design/design-system/componentes/mfp-components\.css$|05-design/marca/logotipo/|codigo/(package\.json|pnpm-workspace\.yaml|pnpm-lock\.yaml|tsconfig\.base\.json|\.nvmrc|\.npmrc)$|\.github/workflows/ci-landing-page\.yml$|\.github/actions/node-setup/)'; then
             echo "landing=true" >> "$GITHUB_OUTPUT"
           else
             echo "landing=false" >> "$GITHUB_OUTPUT"

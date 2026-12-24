@@ -4011,6 +4011,20 @@
           "revisor": "Guilherme",
           "decisao": "aprovado",
           "classe": "mecanica",
+          "regra": "DEC-810: os textos novos da r31 do 03 entram no catálogo nos PRs de código de cada capacidade",
+          "divergencias": [
+            "DIV-539"
+          ],
+          "hash": "1343c89c9bf038f9",
+          "hash_anterior": "c9f1c409bda74c5e",
+          "feedback": "correção mecânica (DEC-810: os textos novos da r31 do 03 entram no catálogo nos PRs de código de cada capacidade); DIV-539"
+        },
+        {
+          "rodada": "2026-12-24-r40",
+          "data": "2026-12-24",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
           "regra": "DEC-1254: textos do módulo 08 pré-aprovados pelo responsável",
           "divergencias": [
             "DIV-1250"
@@ -4053,7 +4067,7 @@
       "data": "2026-12-24",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "a26484825bcf83df"
+      "hash": "1343c89c9bf038f9"
     },
     "CT:RF-BKO-MCPMEM-001": {
       "tipo": "CT",
