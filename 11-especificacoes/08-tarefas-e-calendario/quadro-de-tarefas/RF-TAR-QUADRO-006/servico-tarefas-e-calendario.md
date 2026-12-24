@@ -1,6 +1,6 @@
 ---
 id: ESP-RF-TAR-QUADRO-006-servico-tarefas-e-calendario
-status: a atualizar   # a fazer | em implementação | implementada | a atualizar | obsoleta
+status: em implementação   # a fazer | em implementação | implementada | a atualizar | obsoleta
 prontidao: pronta   # gerado
 responsavel: Escrever o módulo de tarefas e calendário da família
 rf: RF-TAR-QUADRO-006
@@ -107,3 +107,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-24 | criada | gerada a partir do RF aprovado |
 | 2026-12-24 | status a fazer → em implementação | Escrever o módulo de tarefas e calendário da família |
 | 2026-12-24 | base alterada; status em implementação → a atualizar | Contrato `codigo/contratos/planner/commands/UnskipTaskOccurrence.v1.json` (e77269fd→a4b2e1ce) |
+| 2026-12-24 | status a atualizar → em implementação |  |

@@ -1,6 +1,6 @@
 ---
 id: ESP-RF-TAR-QUADRO-005-servico-tarefas-e-calendario
-status: a atualizar   # a fazer | em implementação | implementada | a atualizar | obsoleta
+status: em implementação   # a fazer | em implementação | implementada | a atualizar | obsoleta
 prontidao: pronta   # gerado
 responsavel: Escrever o módulo de tarefas e calendário da família
 rf: RF-TAR-QUADRO-005
@@ -121,3 +121,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-24 | base alterada | Contrato `codigo/contratos/planner/commands/CompleteTaskOccurrence.v1.json` (fc52644c→f9902715) |
 | 2026-12-24 | status a fazer → em implementação | Escrever o módulo de tarefas e calendário da família |
 | 2026-12-24 | base alterada; status em implementação → a atualizar | Contrato `codigo/contratos/planner/commands/ReopenTaskOccurrence.v1.json` (ebcad12e→0f73be24) |
+| 2026-12-24 | status a atualizar → em implementação |  |
