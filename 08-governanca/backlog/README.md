@@ -300,7 +300,7 @@ Itens derivados das decisões de [`atas-e-decisoes/2026-12-07-revisao-do-respons
 | Item | Origem |
 |---|---|
 | Criar senha para usuário autenticado via Google | PQ-059 |
-| Entrar com Apple (Sign in with Apple), `BL-IDF-AUTH-04` | RISCO-001; PQ-221; ADR-0071, seção 8 |
+| Entrar com Apple (Sign in with Apple), `BL-IDF-AUTH-04`. Ao rever, avaliar junto a conexão com o iCloud por conta para as agendas externas (ADR-0088, `DEC-1246`) | RISCO-001; PQ-221; ADR-0071, seção 8 |
 
 Depende de: EP-04. Sign in with Apple já tem item (acima); decidir antes da primeira submissão.
 
@@ -611,12 +611,28 @@ Origem: [ADR-0057](../../03-arquitetura/01-sistema/02-decisoes-adr/0057-distribu
 | iOS: certificado de distribuição e perfis (ad hoc para o App Distribution de dev; App Store para prod), guardados como segredo da CI ou na Keychain do Mac; `DEVELOPMENT_TEAM` no `project.yml` | Conta Apple |
 | iOS: envio da variante Dev ao Firebase App Distribution (ad hoc, registrando os UDIDs dos testadores) ou TestFlight interno; workflow `ios-release.yml` num runner macOS ou envio local | Conta Apple |
 | iOS: chave de API do App Store Connect (papel mínimo) e app no App Store Connect; `apple-app-site-association` com o Team ID | Conta Apple |
-| iOS: chave APNs no Firebase (para avisos do App Tester e, no futuro, notificações) | Conta Apple |
+| iOS: chave APNs no Firebase (para avisos do App Tester e para os lembretes do módulo 08, ADR-0089) | Conta Apple |
+| iOS: ligar as notificações do módulo 08 no iPhone e no iPad: capacidade Push Notifications no App ID e no perfil, chave APNs no Firebase de dev e de prod e prova de entrega em aparelho (`CAP-TAR-LEMBRETE`, ADR-0089, `DEC-1246`). Até lá, os lembretes saem só no Android | Conta Apple |
 | Android: criar o app na Play Console, ativar o Play App Signing com a chave de upload de prod, subir o primeiro AAB (artefato do `android-release.yml`) na faixa interna | Conta Google Play Console (US$ 25) |
 | Android: registrar o certificado de app signing do Play no Firebase de prod, num segundo cliente OAuth Android e no `assetlinks.json` de prod | App na Play Console |
 | `assetlinks.json` de dev e prod com as impressões das chaves de upload (`07-devops/ci-cd/distribuicao-dos-apps.md` §2) | Pipeline da landing publicar o `.well-known` |
 | R8 (minify) no release Android, com regras e envio do mapping ao Crashlytics | — |
 | `last_trace_id` como chave do Crashlytics e Performance Monitoring (ADR-0012) | — |
+
+### EP-28 — Módulo 08: tarefas e calendário
+
+Requisitos aprovados em 2026-12-24 (rodada r03; 51 RFs, ADR-0086 a ADR-0090). A implementação espera o design das telas.
+
+| Item | Origem | Bloqueado por |
+|---|---|---|
+| Protótipos das telas de Tarefas, Calendário, Agendas conectadas e Lembretes | `08-tarefas-e-calendario` | livre para começar |
+| Schemas em `codigo/contratos/planner` e `codigo/contratos/notifications` | `catalogo-tarefas-e-calendario.md` | livre para começar |
+| Quadro, rotinas, tarefas domésticas e caixa de tarefas (primeira entrega) | `CAP-TAR-QUADRO`, `-ROTINA`, `-CHORE`, `-MODELO` | ADR-0086; ADR-0087 |
+| Estrelas e recompensas; hábitos e cronômetro | `CAP-TAR-ESTRELA`, `CAP-TAR-HABITO`; ADR-0090 | primeira entrega |
+| Calendário da família | `CAP-TAR-CALENDARIO` | primeira entrega |
+| Lembretes e `servico-notificacoes` | `CAP-TAR-LEMBRETE`; ADR-0089 | iPhone: chave APNs e conta Apple (EP-27) |
+| Agendas externas | `CAP-TAR-AGENDA`; ADR-0088 | `prod`: verificação de escopos pelo Google |
+| Destinos Tarefas e Calendário na navegação e widget no Início | `RF-APP-NAV-001`; módulo 07 | rodadas dos módulos 00 e 07 |
 
 ## Perguntas em aberto
 

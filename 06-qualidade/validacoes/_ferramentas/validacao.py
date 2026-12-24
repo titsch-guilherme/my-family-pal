@@ -63,7 +63,8 @@ ONDE_VALIDOS = ("CI", "Local", "dev", "prod")
 # Abreviações da matriz de rastreabilidade ("Como ler e manter") -> nome do componente
 COMPONENTES = {"and": "app-android", "ios": "app-ios", "web": "web-app", "admin": "web-admin-app",
                "land": "landing-page", "agente": "api-agente", "id-fam": "servico-identidade-familia",
-               "ali": "servico-alimentacao", "sau": "servico-saude", "bko": "servico-backoffice"}
+               "ali": "servico-alimentacao", "sau": "servico-saude", "bko": "servico-backoffice",
+               "tar": "servico-tarefas-e-calendario", "notif": "servico-notificacoes"}
 COMPONENTES_UI = {"and", "ios", "web", "admin", "land", "apps"}
 # Ordem dos tipos na base validada e alcance de uma mudança em cada um
 TIPOS_BASE = ["RF", "Cenário", "RN", "Contrato", "Tela", "Componente", "Fluxo", "RNF"]
