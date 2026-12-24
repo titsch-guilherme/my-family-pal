@@ -1,5 +1,7 @@
-// The health data of a member for the operators (RF-BKO-API-009, ADR-0061): two functions in the health
-// service, with the least access to its tables. The ones of nutrition are in nutrition-management.test.ts. Needs the service bundles, as the environment synth does.
+// What a member has in each module, for the operators (RF-BKO-VISAO-004, ADR-0061): one more function in the nutrition and in
+// the health service, that only reads the projections. Needs the service bundles, as the environment synth does.
+// In the health service they answer the management of its data too (RF-BKO-API-009), and a second function has the commands; the ones of
+// nutrition are in nutrition-management.test.ts.
 import { App } from 'aws-cdk-lib';
 import { Template } from 'aws-cdk-lib/assertions';
 import { describe, expect, it } from 'vitest';
