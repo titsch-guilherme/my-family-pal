@@ -2,57 +2,138 @@ import type { Message, MessagePart } from './conversation.ts';
 
 /** Messages of the conversation sent to the model (RNF-AGENTE-CUSTOS-002). */
 export const HISTORY_FOR_MODEL = 20;
+/** Messages before those, of which only a digest goes: a longer conversation is not worth its cost. */
+export const EARLIER_FOR_MODEL = 60;
+const DIGEST_CHARACTERS = 2_500;
+const DIGEST_LINE_CHARACTERS = 160;
 
 export interface TranscriptEntry {
   readonly role: 'user' | 'assistant';
   readonly text: string;
 }
 
+/** The arguments of the last proposal: it is adjusted from them, and the card has no ids. */
+export interface Asked {
+  readonly pendingActionId: string;
+  readonly args: Readonly<Record<string, unknown>>;
+}
+
 /** What became of the proposed actions, so that "yes, do it" is not taken for a touch. The names in it are data. */
-const cardText = (part: MessagePart, interrupted: boolean): string | undefined => {
+const cardText = (part: MessagePart, interrupted: boolean, asked: Asked | undefined): string | undefined => {
   switch (part.type) {
     case 'confirmation': {
       const { titleKey, titleParams, details, state } = part;
       const changes = (details as ReadonlyArray<{ labelKey: string; value: string }>).filter(({ labelKey }) => labelKey === 'assistant.confirm.label.change').map(({ value }) => value);
       return JSON.stringify({ action: titleKey, ...(titleParams as object | undefined), ...(changes.length > 0 ? { changes } : {}), state: interrupted && state === 'confirmed' ? 'unknown' : state });
     }
+    // Whole: an adjustment is another proposal, made from this one.
+    case 'proposal': {
+      const { kind, title, subtitle, target, items, state } = part;
+      return JSON.stringify({ proposal: kind, title, ...(subtitle ? { subtitle } : {}), ...(target ? { for: (target as { displayName: string }).displayName } : {}), items, ...(asked?.pendingActionId === part.pendingActionId ? { args: asked?.args } : {}), state: interrupted && state === 'saved' ? 'unknown' : state });
+    }
     case 'result_card':
       return JSON.stringify({ done: part.title, ...(part.meta ? { what: part.meta } : {}), ...((part.undo as { state: string } | undefined)?.state === 'done' ? { undone: true } : {}) });
+    // With the ids: the answer to it is one of them.
+    case 'choice': {
+      const { options, selectedOptionId } = part;
+      return JSON.stringify({ askedWhich: options, ...(selectedOptionId ? { chosenId: selectedOptionId } : {}) });
+    }
+    case 'view_card': {
+      const { kind, title, target } = part;
+      return JSON.stringify({ shown: kind, title, ...(target ? { of: (target as { displayName: string }).displayName } : {}) });
+    }
+    case 'session_action':
+      return JSON.stringify({ workout: part.action, ...(part.meta ? { what: part.meta } : {}), state: part.state });
     case 'device_action':
       return JSON.stringify({ button: part.action });
     case 'attachment':
       return JSON.stringify({ photo: 'sent' });
     case 'notice':
+      if (part.kind === 'stale') return JSON.stringify({ notDone: 'the workout changed before the answer' });
       return part.messageKey === 'assistant.error.partial' ? JSON.stringify({ notDone: (part.params as { item: string }).item }) : undefined;
     default:
       return undefined;
   }
 };
 
-const textOf = (message: Message): string =>
+const textOf = (message: Message, asked: Asked | undefined): string =>
   message.parts
     .flatMap((part) => {
       if (part.type === 'text') return message.filtered ? [] : [String(part.text)];
-      const card = cardText(part, message.state === 'interrupted');
+      const card = cardText(part, message.state === 'interrupted', asked);
       return card ? [`[card ${card}]`] : [];
     })
     .join('\n')
     .trim();
 
+const cutTo = (text: string, length: number): string => {
+  const characters = [...text.replace(/\s+/g, ' ').trim()];
+  return characters.length > length ? `${characters.slice(0, length - 1).join('')}…` : characters.join('');
+};
+
+/** A confirmed list that failed says so in a notice, and has a result card for each change that was made. */
+const hasFailed = ({ parts }: Message): boolean => parts.some(({ type, kind, messageKey }) => type === 'notice' && kind === 'error' && messageKey !== 'assistant.menu.notApplied');
+
+/** What was made, in a few words. Nothing about what is unknown, undone, refused or still waiting. */
+const doneIn = (part: MessagePart, message: Message): ReadonlyArray<unknown> | undefined => {
+  if (part.type === 'result_card') return (part.undo as { state: string } | undefined)?.state === 'done' ? undefined : [part.title, part.meta];
+  if (message.state === 'interrupted') return undefined;
+  if (part.type === 'proposal' && part.state === 'saved') return [part.kind, part.title, (part.target as { displayName: string } | undefined)?.displayName, ...(part.items as ReadonlyArray<{ title: string }>).map(({ title }) => title)];
+  if (part.type === 'confirmation' && part.state === 'confirmed' && !hasFailed(message)) return [part.titleKey, ...Object.values((part.titleParams as object | undefined) ?? {}), ...(part.details as ReadonlyArray<{ value: string }>).map(({ value }) => value)];
+  return undefined;
+};
+
+const digestLines = (message: Message): readonly object[] => {
+  if (message.role === 'user') {
+    const text = cutTo(textOf(message, undefined), DIGEST_LINE_CHARACTERS);
+    return text ? [{ asked: text }] : [];
+  }
+  return message.parts.flatMap((part) => {
+    const done = doneIn(part, message);
+    return done ? [{ done: cutTo(done.filter(Boolean).join(': '), DIGEST_LINE_CHARACTERS) }] : [];
+  });
+};
+
 /**
- * Only text, what became of the cards and where a photo was sent, starting with the person and with the roles taking turns: an answer that failed leaves two in a row.
+ * What came before the messages that go whole: what was asked and what was done, without another call to the model (RNF-AGENTE-CUSTOS-002).
+ * When it does not fit, the oldest go first.
+ */
+const digestOf = (messages: readonly Message[]): string | undefined => {
+  const lines = messages.flatMap(digestLines);
+  let size = 0;
+  const from = lines.findLastIndex((line) => (size += JSON.stringify(line).length + 1) > DIGEST_CHARACTERS) + 1;
+  return from < lines.length ? `[earlier ${JSON.stringify(lines.slice(from))}]` : undefined;
+};
+
+/** The content filter marks the answer. Requests in a row went through it as one, so all of them stay out. */
+const withoutRefused = (messages: readonly Message[]): Message[] => {
+  const kept: Message[] = [];
+  for (const message of messages) {
+    if (message.filtered) while (kept.at(-1) && (kept.at(-1)?.role === 'user' || !textOf(kept.at(-1) as Message, undefined))) kept.pop();
+    kept.push(message);
+  }
+  return kept;
+};
+
+/**
+ * Only text, what became of the cards and where a photo was sent, after a digest of what is older, starting with the person and with the roles taking turns: an answer that failed leaves two in a row.
  * What the content filter refused stays out: only the request of now goes through it, so it would get in with the next one.
  */
-export const transcriptOf = (messages: readonly Message[]): TranscriptEntry[] => {
+export const transcriptOf = (messages: readonly Message[], asked?: Asked): TranscriptEntry[] => {
+  const recent = new Set(messages.slice(-HISTORY_FOR_MODEL));
+  const accepted = withoutRefused(messages);
+  // An answer whose request is older than these goes to the digest with it: the model starts with the person.
+  const start = accepted.findIndex((each) => recent.has(each) && each.role === 'user' && textOf(each, asked));
+  if (start === -1) return [];
   const entries: TranscriptEntry[] = [];
-  for (const message of messages.slice(-HISTORY_FOR_MODEL)) {
-    // Requests in a row went through the filter as one.
-    if (message.filtered && entries.at(-1)?.role === 'user') entries.pop();
-    const text = textOf(message);
+  for (const message of accepted.slice(start)) {
+    const text = textOf(message, asked);
+    if (!text) continue;
     const last = entries.at(-1);
-    if (!text || (!last && message.role === 'assistant')) continue;
     if (last?.role === message.role) entries[entries.length - 1] = { role: last.role, text: `${last.text}\n\n${text}` };
     else entries.push({ role: message.role, text });
   }
-  return entries;
+  const [first, ...rest] = entries;
+  const digest = digestOf(accepted.slice(0, start));
+  return first && digest ? [{ role: first.role, text: `${digest}\n\n${first.text}` }, ...rest] : entries;
 };

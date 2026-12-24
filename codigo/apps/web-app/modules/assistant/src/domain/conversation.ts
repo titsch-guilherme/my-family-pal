@@ -23,8 +23,8 @@ export interface ResultCardPart {
   /** Whose data it is, when not the person's. */
   readonly target?: { readonly memberId: string; readonly displayName: string };
   readonly link?: CardLink;
-  /** Only a simple record has it, and for a while (RN-IA-CONVERSA-006). */
-  readonly undo?: { readonly state: 'available' | 'done' | 'expired' };
+  /** Only a simple record has it, and only until `until` (RN-IA-CONVERSA-006). */
+  readonly undo?: { readonly state: 'available' | 'done' | 'expired'; readonly until?: string };
 }
 export interface NoticePart {
   readonly type: 'notice';
@@ -110,6 +110,17 @@ export interface Choice {
   readonly choiceId: string;
   readonly optionId: string;
 }
+/** A photo went with the request. The service reads it once and deletes it: only this mark stays (RF-IA-CONVERSA-014). */
+export interface AttachmentPart {
+  readonly type: 'attachment';
+  readonly kind: 'image';
+  readonly state: 'sent' | 'discarded';
+}
+/** Asks for a photo, by the same way of the button of the field (RF-IA-RECEITA-001). */
+export interface PickPhotoPart {
+  readonly type: 'device_action';
+  readonly action: 'pick_photo';
+}
 /**
  * A button for what only the person does, by touch (RF-IA-CONVERSA-010): the screen of something the assistant never does
  * itself (RF-IA-LIMITES-004), or the link of an invite, whose id is `payloadRef`.
@@ -125,7 +136,7 @@ export interface DeviceActionPart {
 export interface UnknownPart {
   readonly type: 'unknown';
 }
-export type MessagePart = TextPart | ToolStatusPart | ResultCardPart | NoticePart | ConfirmationPart | ProposalPart | ChoicePart | DeviceActionPart | ViewCardPart | UnknownPart;
+export type MessagePart = TextPart | ToolStatusPart | ResultCardPart | NoticePart | ConfirmationPart | ProposalPart | ChoicePart | AttachmentPart | PickPhotoPart | DeviceActionPart | ViewCardPart | UnknownPart;
 
 export type Rating = 'helped' | 'not_helped';
 export type RatingReason = 'not_understood' | 'wrong_information' | 'unrequested_action' | 'other';
@@ -145,6 +156,8 @@ export interface Message {
   readonly state: MessageState;
   readonly parts: readonly MessagePart[];
   readonly rating?: Rating;
+  /** The photo of this request, while this screen is open: what is shown, and what is sent again. */
+  readonly photo?: Blob;
   /** This request was a touch on a button: sent again, it still is. */
   readonly choice?: Choice;
   /** The request this notice refused. The service keeps neither of them, so sending again replaces both. */
@@ -260,12 +273,29 @@ export function rated({ notRated: _, ...conversation }: Conversation, messageId:
 export const canBeRated = ({ role, state, parts }: Message): boolean =>
   role === 'assistant' && state === 'complete' && parts.length > 0 && !parts.some((part) => part.type === 'notice' || part.type === 'choice' || isPending(part));
 
+const PHOTO: AttachmentPart = { type: 'attachment', kind: 'image', state: 'sent' };
+export const hasPhoto = (message: Message): boolean => message.parts.some((part) => part.type === 'attachment');
+
+/** Failures after which something may have been done with no card, such as a workout that started. */
+const MAY_HAVE_CHANGED: ReadonlySet<string> = new Set(['attempts', 'unavailable']);
+
+/**
+ * The same asked again after an attempt that did nothing: the service puts the new one in its place, and so does the screen.
+ * When something may have been done, the service says whether it takes the place, with the id of its answer.
+ */
+const withoutFailedAttempt = (messages: readonly Message[], text: string): readonly Message[] => {
+  const [request, answer] = messages.slice(-2);
+  const failed = request?.role === 'user' && answer?.state === 'failed' && !answer.refuses && answer.parts.every((part) => part.type === 'text' || (part.type === 'notice' && !MAY_HAVE_CHANGED.has(part.kind)));
+  return failed && request.parts.every((part) => part.type === 'text') && textOf(request) === text ? messages.slice(0, -2) : messages;
+};
+
 /** The request shows right away, before the service answers. Sending again puts it at the end instead of repeating it. */
-export function asked(conversation: Conversation, clientMessageId: string, text: string, choice?: Choice): Conversation {
-  const message: Message = { messageId: clientMessageId, role: 'user', state: 'complete', parts: [{ type: 'text', text }], ...(choice ? { choice } : {}) };
+export function asked(conversation: Conversation, { clientMessageId, text, choice, photo }: { readonly clientMessageId: string; readonly text: string; readonly choice?: Choice; readonly photo?: Blob }): Conversation {
+  const parts: MessagePart[] = [...(photo ? [PHOTO] : []), ...(text ? [{ type: 'text' as const, text }] : [])];
+  const message: Message = { messageId: clientMessageId, role: 'user', state: 'complete', parts, ...(choice ? { choice } : {}), ...(photo ? { photo } : {}) };
   // Another request takes the place of a change still to be confirmed.
   const others = withCards(choice ? chosen(conversation, choice) : conversation, 'superseded').messages.filter((other) => other.messageId !== clientMessageId && other.refuses !== clientMessageId);
-  return { ...conversation, messages: [...others, message], activity: THINKING };
+  return { ...conversation, messages: [...(photo ? others : withoutFailedAttempt(others, text)), message], activity: THINKING };
 }
 
 /** The service never got the request: nothing was done (RN-IA-CONVERSA-017). */
@@ -291,6 +321,23 @@ export function cut(conversation: Conversation): Conversation {
 }
 
 /**
+ * The service has no photo to give, and its own ids for the requests: the photos still here go back by the answer that
+ * follows them. An answer cut before it had an id can only be the last one, and one this screen did not know.
+ */
+function withPhotos(stored: readonly Message[], shown: readonly Message[]): readonly Message[] {
+  const known = new Set(shown.map((message) => message.messageId));
+  const photos = new Map(shown.flatMap(({ photo }, index) => (photo && shown[index + 1] ? [[shown[index + 1]!.messageId, photo] as const] : [])));
+  const asking = shown.findLast((message) => message.role === 'user');
+  const cutPhoto = asking && photos.get(cutId(asking.messageId));
+  return stored.map((message, index) => {
+    const answer = stored[index + 1];
+    if (!hasPhoto(message) || !answer) return message;
+    const photo = photos.get(answer.messageId) ?? (index + 2 === stored.length && !known.has(answer.messageId) ? cutPhoto : undefined);
+    return photo ? { ...message, photo } : message;
+  });
+}
+
+/**
  * What the service keeps, plus what only this screen knows: requests that were not sent or were refused. While the service
  * is still writing the answer that was cut here, nothing changes on the screen.
  */
@@ -298,7 +345,7 @@ export function readAgain(conversation: Conversation, stored: Conversation): Con
   if (stored.messages.some((message) => message.state === 'streaming')) return conversation;
   const refused = new Set(conversation.messages.map((message) => message.refuses));
   const onlyHere = conversation.messages.filter((message) => message.state === 'not_sent' || message.refuses !== undefined || refused.has(message.messageId));
-  return { ...stored, messages: [...stored.messages, ...onlyHere] };
+  return { ...stored, messages: [...withPhotos(stored.messages, conversation.messages.filter((message) => !onlyHere.includes(message))), ...onlyHere] };
 }
 
 /** Parts may be skipped by index (a card between two texts): the gap is held by an unknown part until its own arrives. */
@@ -308,6 +355,22 @@ function put(parts: readonly MessagePart[], index: number, part: MessagePart): M
   next[index] = part;
   return next;
 }
+
+/**
+ * Once the request is answered, a proposal it replaced without an adjustment has expired instead (RN-IA-PLANOS-006): the
+ * service says the same when it is read again.
+ */
+const withoutAdjustment = (conversation: Conversation): Conversation => ({
+  ...conversation,
+  messages: conversation.messages.map((message, index) => ({
+    ...message,
+    parts: message.parts.map((part) => {
+      if (part.type !== 'proposal' || part.state !== 'superseded') return part;
+      const isAdjusted = conversation.messages.slice(index + 1).some(({ parts }) => parts.some((later) => later.type === 'proposal' && later.kind === part.kind));
+      return isAdjusted ? part : { ...part, state: 'expired' as const };
+    }),
+  })),
+});
 
 /** What a refusal answers: the last request. */
 const refusing = ({ messages }: Conversation): Pick<Message, 'refuses'> => {
@@ -319,7 +382,10 @@ export function received(conversation: Conversation, event: AnswerEvent): Conver
   switch (event.type) {
     case 'message.started': {
       // The same request sent twice gets the same answer from the start: it takes the place of what was there.
-      const messages = conversation.messages.filter((message) => message.messageId !== event.messageId);
+      const replaced = conversation.messages.find((message) => message.messageId === event.messageId);
+      const before = replaced && requestOf(conversation, replaced);
+      const isAskedAgain = before !== undefined && before !== conversation.messages.findLast((message) => message.role === 'user');
+      const messages = conversation.messages.filter((message) => message !== replaced && !(isAskedAgain && message === before));
       const answer: Message = { messageId: event.messageId, role: 'assistant', state: 'streaming', parts: [] };
       return { ...conversation, conversationId: event.conversationId, messages: [...messages, answer] };
     }
@@ -344,11 +410,11 @@ export function received(conversation: Conversation, event: AnswerEvent): Conver
       return { ...conversation, messages: [...conversation.messages, { messageId, role: 'assistant', state: 'streaming', parts: put([], partIndex, part), ...refusing(conversation) }] };
     }
     case 'message.completed':
-      return withoutActivity(change(conversation, event.messageId, (message) => ({ ...message, state: event.state })));
+      return withoutAdjustment(withoutActivity(change(conversation, event.messageId, (message) => ({ ...message, state: event.state }))));
     case 'message.failed': {
       const { messageId, notice } = event;
       if (conversation.messages.some((message) => message.messageId === messageId)) {
-        return withoutActivity(change(conversation, messageId, (message) => ({ ...message, state: 'failed', parts: [...message.parts, notice] })));
+        return withoutAdjustment(withoutActivity(change(conversation, messageId, (message) => ({ ...message, state: 'failed', parts: [...message.parts, notice] }))));
       }
       // Refused before it began (limit, pause, too many requests): the notice is the whole answer.
       const refusal: Message = { messageId, role: 'assistant', state: 'failed', parts: [notice], ...refusing(conversation) };

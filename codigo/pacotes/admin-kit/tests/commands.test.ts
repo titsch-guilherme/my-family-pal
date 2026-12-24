@@ -6,12 +6,17 @@ import AdminSubmitCatalogBatch from '@mfp/contracts/nutrition/admin/commands/Adm
 import { ConflictError } from '@mfp/service-kit/errors';
 import { describe, expect, it } from 'vitest';
 import type { AdminCommand, TwoStepCommand } from '../src/core.ts';
+import { LOCAL_MCP_CLIENT } from '../src/local/index.ts';
 import { MINUTE, REASON, makeSide } from './helpers.ts';
 
 interface Family { readonly familyId: string }
 
-const makeCommands = () => {
-  const side = makeSide('command');
+/** No contract in one step asks for a reason today, so this one is a real contract without its second step. */
+const { dryRun: _dryRun, confirmationId: _confirmationId, ...oneStepProperties } = AdminRevealSensitiveData.properties;
+const ONE_STEP = { ...AdminRevealSensitiveData, properties: oneStepProperties, 'x-admin': { ...AdminRevealSensitiveData['x-admin'], confirmation: 'none' } };
+
+const makeCommands = (clientId?: string) => {
+  const side = makeSide('command', undefined, clientId);
   const done: string[] = [];
   const act = (name: string): TwoStepCommand<Family, { blocked: boolean }> => ({
     preview: async ({ familyId }) => ({ effect: 'A família perde o acesso.', target: { type: 'family', id: familyId, label: 'Família Souza' } }),
@@ -28,7 +33,7 @@ const makeCommands = () => {
   const subject = ({ familyId }: Family) => ({ target: { type: 'family' as const, id: familyId }, familyId });
   side.admin.command(AdminBlockFamily, act('block'), subject);
   side.admin.command(AdminRemoveMember, act('remove'), subject);
-  side.admin.command(AdminRevealSensitiveData, reveal, subject);
+  side.admin.command(ONE_STEP, reveal, subject);
   /** Both steps, as the frontend does them. */
   const confirm = async (as: string, name: string, body: object) => {
     const preview = await side.command(as, name, { ...body, dryRun: true });
@@ -73,6 +78,51 @@ describe('a command with two steps', () => {
     api.clock.advance(5 * MINUTE);
     expect((await api.confirm('rafa', 'AdminRemoveMember', remove)).json().code).toBe('reauth_required');
     expect((await api.confirm('rafa', 'AdminBlockFamily', body)).statusCode).toBe(200);
+  });
+
+  it('[RF-BKO-MCP-004] C03 in the MCP needs the approval of that action, and never takes the sign-in for it (DEC-1460)', async () => {
+    const api = makeCommands(LOCAL_MCP_CLIENT);
+    const remove = { ...body, memberId: 'm-1' };
+    const preview = async () => (await api.command('rafa', 'AdminRemoveMember', { ...remove, dryRun: true })).json().result;
+    const [first, other] = [await preview(), await preview()];
+    expect(first.recentPasskeyRequired).toBe(true);
+    const confirm = (confirmationId: string, over = {}) => api.command('rafa', 'AdminRemoveMember', { ...remove, ...over, confirmationId });
+
+    expect((await confirm(first.confirmationId)).json().code).toBe('reauth_required');
+    expect(api.trail.records.at(-1)).toMatchObject({ result: 'refused', channel: 'mcp', code: 'reauth_required' });
+    const { approval } = (await api.confirmations.find(first.confirmationId, 'rafa', api.clock.now())) ?? {};
+    expect(approval).toEqual({
+      clientId: LOCAL_MCP_CLIENT, operation: 'AdminRemoveMember', effect: 'A família perde o acesso.', target: { type: 'family', id: 'fam-1', label: 'Família Souza' },
+      reason: REASON, requestedAt: api.clock.now(), approved: false,
+    });
+
+    expect(await api.confirmations.approve(first.confirmationId, 'rafa', api.clock.now())).toBe(true);
+    // Neither another action nor other parameters go with it.
+    expect((await confirm(other.confirmationId)).json().code).toBe('reauth_required');
+    expect((await confirm(first.confirmationId, { memberId: 'm-2' })).json().code).toBe('confirmation_mismatch');
+    expect(api.done).toEqual([]);
+    expect((await confirm(first.confirmationId)).statusCode).toBe(200);
+    expect(api.trail.records.slice(-2)).toMatchObject([{ result: 'requested', recentPasskey: true }, { result: 'done', recentPasskey: true }]);
+    expect((await confirm(first.confirmationId)).json().code).toBe('confirmation_mismatch');
+    expect(api.done).toHaveLength(1);
+  });
+
+  it('in the MCP keeps no approval of what does not need the passkey', async () => {
+    const api = makeCommands(LOCAL_MCP_CLIENT);
+    const { confirmationId } = (await api.command('rafa', 'AdminBlockFamily', { ...body, dryRun: true })).json().result;
+    expect(await api.confirmations.find(confirmationId, 'rafa', api.clock.now())).not.toHaveProperty('approval');
+    expect(await api.confirmations.approve(confirmationId, 'rafa', api.clock.now())).toBe(false);
+    expect((await api.command('rafa', 'AdminBlockFamily', { ...body, confirmationId })).statusCode).toBe(200);
+  });
+
+  it('expires the approval with the confirmation', async () => {
+    const api = makeCommands(LOCAL_MCP_CLIENT);
+    const remove = { ...body, memberId: 'm-1' };
+    const { confirmationId } = (await api.command('rafa', 'AdminRemoveMember', { ...remove, dryRun: true })).json().result;
+    await api.confirmations.approve(confirmationId, 'rafa', api.clock.now());
+    api.clock.advance(5 * MINUTE);
+    expect((await api.command('rafa', 'AdminRemoveMember', { ...remove, confirmationId })).json().code).toBe('confirmation_mismatch');
+    expect(api.done).toEqual([]);
   });
 
   it('records a refusal of the service and a failure', async () => {

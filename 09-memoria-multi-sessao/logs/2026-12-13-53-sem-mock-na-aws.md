@@ -6,6 +6,7 @@ data: 2026-12-13
 executado_por: agente (Claude Code, Mac do responsável, worktree sem-mock-na-aws)
 pedido: thread "Garantir que nenhum mock chegue à AWS" (prompt em 98-prompt/2026-12-13-011-sem-mock-na-aws.md)
 atualizado: 2026-12-13
+resumo: "Nenhum mock na AWS: ADR-0067 (aprovado), DEC-240 a DEC-249, entrada da Lambda só AWS, gêmeos `*.local`/`*.release` no web, fase 2 da ADR-0051 concluída, `verificar-sem-mock` no synth e na CI, PR 91"
 ---
 
 # Iteração 53: nenhum código simulado em artefatos de dev e prod

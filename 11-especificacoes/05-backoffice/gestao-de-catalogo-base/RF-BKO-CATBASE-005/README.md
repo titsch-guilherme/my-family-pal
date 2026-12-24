@@ -4,7 +4,7 @@ status: gerado
 rf: RF-BKO-CATBASE-005
 deriva_de: [01-requisitos-funcionais/05-backoffice/capacidades/gestao-de-catalogo-base]
 afeta: [servico-alimentacao, web-admin-app]
-atualizado: 2026-12-23
+atualizado: 2026-12-24
 ---
 
 # RF-BKO-CATBASE-005 — Corrigir um item pela tela
@@ -17,7 +17,7 @@ Requisito: [RF-BKO-CATBASE-005](../../../../01-requisitos-funcionais/05-backoffi
 
 | Componente | Spec | Status | Prontidão |
 |---|---|---|---|
-| `servico-alimentacao` | [servico-alimentacao.md](servico-alimentacao.md) | a fazer | pronta |
+| `servico-alimentacao` | [servico-alimentacao.md](servico-alimentacao.md) | a atualizar | pronta |
 | `web-admin-app` | [web-admin-app.md](web-admin-app.md) | a fazer | pronta |
 
 ## Contratos (costura entre componentes)
@@ -32,4 +32,4 @@ Requisito: [RF-BKO-CATBASE-005](../../../../01-requisitos-funcionais/05-backoffi
 
 ## Design
 
-[Catalogo](../../../../05-design/telas/3-aprovado/backoffice/Catalogo/README.md) · fluxos: [02-lote-do-catalogo](../../../../05-design/fluxos/3-aprovado/backoffice/02-lote-do-catalogo/README.md) · componentes do design system: Avatar, Badge, Banner, Button, Card, Chip, DataTable, Field, NavigationRail, SegmentedControl, Snackbar
+[Catalogo](../../../../05-design/telas/3-aprovado/backoffice/Catalogo/README.md) · fluxos: [02-lote-do-catalogo](../../../../05-design/fluxos/3-aprovado/backoffice/02-lote-do-catalogo/README.md) · componentes do design system: Avatar, Badge, Banner, Button, Card, Checkbox, Chip, DataTable, Field, NavigationRail, SegmentedControl, Sheet, Snackbar

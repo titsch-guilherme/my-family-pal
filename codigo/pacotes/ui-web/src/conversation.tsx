@@ -196,6 +196,8 @@ export interface ChatFeedbackProps<Reason extends string> {
   readonly labels: ChatFeedbackLabels;
   readonly reasons: ReadonlyArray<{ readonly id: Reason; readonly label: string }>;
   readonly disabled?: boolean;
+  /** What was said did not arrive: no thanks, and the panel comes back with it, to be sent again. */
+  readonly failed?: boolean;
   /** `undefined`: the marked button was touched again. */
   readonly onRate: (rating: 'helped' | 'not_helped' | undefined) => void;
   /** "Enviar" of the panel. Nothing in it is required, and the conversation only goes with `share`. */
@@ -203,7 +205,7 @@ export interface ChatFeedbackProps<Reason extends string> {
 }
 
 /** "Ajudou" and "Não ajudou" below an answer. The second opens a panel, for who wants to say why. */
-export function ChatFeedback<Reason extends string>({ rating, labels, reasons, disabled, onRate, onDetail }: ChatFeedbackProps<Reason>) {
+export function ChatFeedback<Reason extends string>({ rating, labels, reasons, disabled, failed, onRate, onDetail }: ChatFeedbackProps<Reason>) {
   const titleId = useId();
   const [open, setOpen] = useState(false);
   const [thanked, setThanked] = useState(false);
@@ -236,13 +238,13 @@ export function ChatFeedback<Reason extends string>({ rating, labels, reasons, d
         <IconButton label={labels.notHelped} aria-pressed={rating === 'not_helped'} disabled={disabled} onClick={() => touch('not_helped')}>
           <Glyph d={THUMB_DOWN} />
         </IconButton>
-        {rating === 'helped' || (rating === 'not_helped' && thanked) ? (
+        {!failed && (rating === 'helped' || (rating === 'not_helped' && thanked)) ? (
           <span ref={thanks} className="mfp-chat-feedback__thanks" role="status" tabIndex={-1}>
             {labels.thanks}
           </span>
         ) : null}
       </div>
-      {open && rating === 'not_helped' ? (
+      {(open || (thanked && failed)) && rating === 'not_helped' ? (
         <section className="mfp-chat-feedback__panel" aria-labelledby={titleId}>
           <h3 className="mfp-chat-feedback__title" id={titleId}>
             {labels.reasonTitle}
@@ -417,7 +419,7 @@ export interface ComposerLabels {
 export interface ComposerProps extends Omit<HTMLAttributes<HTMLFormElement>, 'onChange' | 'onSubmit'> {
   readonly value: string;
   readonly onChange: (value: string) => void;
-  /** Receives the text without the spaces around it. Never called empty, blocked, or while a response is arriving. */
+  /** Receives the text without the spaces around it: empty only with an `attachment`. Never called blocked, or while a response is arriving. */
   readonly onSend: (text: string) => void;
   /** A response is arriving: "Parar" takes the place of "Enviar" and the field stays free for the next message. */
   readonly responding?: boolean;
@@ -436,6 +438,10 @@ export interface ComposerProps extends Omit<HTMLAttributes<HTMLFormElement>, 'on
   /** Buttons before the field (photo) and between the field and "Enviar" (dictation). */
   readonly leading?: ReactNode;
   readonly trailing?: ReactNode;
+  /** What goes with the message (a photo), over the field. It can be sent without a text. */
+  readonly attachment?: ReactNode;
+  /** Something of the message is still being prepared: the field stays free, and sending waits. */
+  readonly waiting?: boolean;
   readonly inputRef?: Ref<HTMLTextAreaElement>;
 }
 
@@ -453,13 +459,15 @@ export function Composer({
   disabled = false,
   leading,
   trailing,
+  attachment,
+  waiting = false,
   inputRef,
   className,
   ...rest
 }: ComposerProps) {
   const id = useId();
   const field = useRef<HTMLTextAreaElement | null>(null);
-  const blocked = disabled || value.trim() === '' || overLimit !== undefined;
+  const blocked = disabled || waiting || (value.trim() === '' && !attachment) || overLimit !== undefined;
 
   // The field follows its text up to the maximum height of the style sheet, and scrolls from there on.
   useLayoutEffect(() => {
@@ -491,6 +499,7 @@ export function Composer({
       {...rest}
     >
       {suggestions ? <div className="mfp-composer__suggestions">{suggestions}</div> : null}
+      {attachment}
       <div className="mfp-composer__bar">
         {leading}
         <label className="mfp-visually-hidden" htmlFor={`${id}-input`}>

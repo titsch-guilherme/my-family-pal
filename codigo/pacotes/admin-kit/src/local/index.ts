@@ -7,6 +7,8 @@ import type { AuditRecord, AuditWriter, Confirmation, ConfirmationStore, Operato
 /** Header (JSON) with the claims of the access token in local runs and tests. */
 export const DEV_CLAIMS_HEADER = 'x-dev-operator-claims';
 export const LOCAL_WEB_CLIENT = 'local-web-admin-app';
+/** Client of the local `mcp-backoffice`. */
+export const LOCAL_MCP_CLIENT = 'local-mcp';
 
 export const headerClaims: ClaimsSource = (request) => {
   const raw = request.headers[DEV_CLAIMS_HEADER];
@@ -19,8 +21,8 @@ export const headerClaims: ClaimsSource = (request) => {
 };
 
 /** Value of the header for an operator who signed in at `signedInAt`. */
-export const devClaims = (operatorId: string, signedInAt: Date): string =>
-  JSON.stringify({ sub: operatorId, client_id: LOCAL_WEB_CLIENT, token_use: 'access', auth_time: String(Math.floor(signedInAt.getTime() / 1000)) });
+export const devClaims = (operatorId: string, signedInAt: Date, clientId = LOCAL_WEB_CLIENT): string =>
+  JSON.stringify({ sub: operatorId, client_id: clientId, token_use: 'access', auth_time: String(Math.floor(signedInAt.getTime() / 1000)) });
 
 const operator = (operatorId: string, name: string, roles: Operator['roles']): Operator => ({
   operatorId,
@@ -59,9 +61,21 @@ export class MemoryConfirmationStore implements ConfirmationStore {
     this.#confirmations.set(confirmation.id, confirmation);
   }
 
-  async consume(id: string, operatorId: string, fingerprint: string, now: Date): Promise<boolean> {
+  async find(id: string, operatorId: string, now: Date): Promise<Confirmation | undefined> {
     const saved = this.#confirmations.get(id);
-    const valid = saved?.operatorId === operatorId && saved.fingerprint === fingerprint && saved.expiresAt > now;
+    return saved?.operatorId === operatorId && saved.expiresAt > now ? saved : undefined;
+  }
+
+  async approve(id: string, operatorId: string, now: Date): Promise<boolean> {
+    const saved = await this.find(id, operatorId, now);
+    if (!saved?.approval) return false;
+    await this.save({ ...saved, approval: { ...saved.approval, approved: true } });
+    return true;
+  }
+
+  async consume(id: string, operatorId: string, fingerprint: string, now: Date, { approved = false } = {}): Promise<boolean> {
+    const saved = await this.find(id, operatorId, now);
+    const valid = saved?.fingerprint === fingerprint && (!approved || saved.approval?.approved === true);
     return valid && this.#confirmations.delete(id);
   }
 }

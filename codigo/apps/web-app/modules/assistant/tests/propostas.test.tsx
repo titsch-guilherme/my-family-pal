@@ -69,6 +69,13 @@ describe('RF-IA-REGISTRO-001 Registrar o que comeu', () => {
     expect(gateway.decisions).toEqual([['p1', 'confirm'], ['p1', 'confirm']]);
     expect(gateway.requests).toEqual([]);
   });
+  it('asks again, and saves nothing, when it is the answer that failed', async () => {
+    const [question, reply] = showing(lunch(), { type: 'notice', kind: 'error', messageKey: 'assistant.error.failed', retry: true }).messages;
+    const gateway = await open(new ScriptedGateway(), { conversationId: 'c1', messages: [question!, { ...reply!, state: 'failed' }] });
+    await click('Tentar de novo');
+    expect(gateway.decisions).toEqual([]);
+    expect(gateway.requests).toMatchObject([{ text: 'almocei arroz' }]);
+  });
   it('does not save while an item has to be solved, and says which', async () => {
     await open(new ScriptedGateway(), showing(lunch({ saveEnabled: false, items: [{ title: 'Sal', flag: 'no_quantity' }, { title: 'Banana', flag: 'default_measure' }] })));
     expect(button('Registrar').disabled).toBe(true);
@@ -105,6 +112,22 @@ describe('RF-IA-PLANOS-001 Montar plano de treino', () => {
     expect(screen.queryByRole('button', { name: 'Salvar plano' })).toBeNull();
     await click('Pedir de novo');
     expect(gateway.requests).toMatchObject([{ text: 'almocei arroz' }]);
+  });
+  it('[RF-IA-PLANOS-001] C09 Proposta expira: outro pedido, que não é ajuste dela', async () => {
+    const gateway = await open(new ScriptedGateway(), showing(plan()));
+    await send('quantos somos?');
+    await gateway.say(STARTED, says('Três pessoas.'), DONE, 'end');
+    expect(screen.getByText('Esta proposta expirou')).toBeTruthy();
+    expect(screen.queryByText('Substituída')).toBeNull();
+    expect(button('Pedir de novo')).toBeTruthy();
+  });
+  it('stays replaced when the answer brings the adjusted one', async () => {
+    const gateway = await open(new ScriptedGateway(), showing(plan()));
+    await send('tira o supino');
+    await gateway.say(STARTED, { type: 'part.added', messageId: 'a1', partIndex: 0, part: plan({ pendingActionId: 'p2' }) }, DONE, 'end');
+    expect(screen.getByText('Substituída')).toBeTruthy();
+    expect(screen.queryByText('Esta proposta expirou')).toBeNull();
+    expect(button('Salvar plano')).toBeTruthy();
   });
   it('shows the exercises and the notice, and is gone when discarded', async () => {
     const gateway = new ScriptedGateway();

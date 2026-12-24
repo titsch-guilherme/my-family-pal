@@ -40,6 +40,11 @@ export const dev: EnvConfig = {
     cognitoPrefix: 'mfp-dev-backoffice',
     callbacks: [`${backoffice}/auth/callback`, 'http://localhost:3200/auth/callback'],
     logouts: [`${backoffice}/`, 'http://localhost:3200/'],
+    mcpClients: {
+      // The port is fixed: `claude mcp add --callback-port 8765` (runbook of the component).
+      'claude-code': { name: 'Claude Code', callbacks: ['http://localhost:8765/callback'] },
+      'claude-ai': { name: 'Claude', callbacks: ['https://claude.ai/api/mcp/auth_callback'] },
+    },
     firstAdminEmail: process.env.MFP_BACKOFFICE_ADMIN_EMAIL_DEV ?? '',
   },
   api: { corsOrigins: [origin, preview, 'http://localhost:4000'] },
@@ -49,9 +54,9 @@ export const dev: EnvConfig = {
   preview: { inPipeline: true, webApp: true },
   // Module 02 entered main without its G0 (DEC-330); shown in dev, even partial, so Recipes can be validated (DEC-336).
   // Prod keeps it hidden until each capability passes its own G0.
-  // The model of the assistant has not answered in dev yet (07-devops/operacao §3.3), and until then the Assistant would only
-  // say that it is unavailable. Remove the id once it answers.
-  webApp: { hiddenModules: ['assistant'] },
+  // The Assistant is shown in dev before its model answers (DEC-1651): until then it says that it is unavailable
+  // (07-devops/operacao §3.3).
+  webApp: { hiddenModules: [] },
   assistant: {
     throttle: { rate: 5, burst: 10 },
     // The cheapest Claude of today. Its reasoning would come out of the 1,000 tokens of an answer.
@@ -60,6 +65,16 @@ export const dev: EnvConfig = {
       prices: { input: 0.11, output: 0.55, cacheRead: 0.011, cacheWrite: 0.1375 },
       fields: { thinking: { type: 'disabled' } },
     },
+  },
+  ciRunners: {
+    repository: 'titsch-guilherme/my-family-pal',
+    workflow: 'ci-app-android.yml',
+    label: 'mfp-ci',
+    // Each machine lives for one job, so more of them empty the queue sooner at the same cost per job.
+    max: 6,
+    // 8 vCPUs and at least 16 GB, cheapest spot first (2026-12-24).
+    instanceTypes: ['m6a.2xlarge', 'c7i.2xlarge', 'm7a.2xlarge', 'c7a.2xlarge'],
+    tokenSecretName: 'mfp/dev/ci-runners/github-token',
   },
   data: { retainOnDelete: false, pointInTimeRecovery: false, deletionProtection: false },
   observability: {

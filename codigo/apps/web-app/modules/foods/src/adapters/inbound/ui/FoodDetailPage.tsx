@@ -43,7 +43,7 @@ export function FoodDetailPage() {
   const [chosen, setChosen] = useState<string | undefined>();
   const canEdit = context.data?.canEdit ?? false;
 
-  if (context.isPending || food.isPending) return <Screen centered topBar={<FoodBar title={t.nav.foods} back={routes.foods.root()} />}><Loading /></Screen>;
+  if (context.isPending || food.isPending) return <Screen centered topBar={<FoodBar title={t.nav.foods} back={routes.foods.root()} />}><Loading shape="item" /></Screen>;
   if (food.isError || !food.data || !context.data) {
     const gone = errorCode(food.error) === 'food-not-found';
     return (
@@ -121,9 +121,12 @@ export function FoodDetailPage() {
           <li>
             <ListItem as="button" leading={<MeasureIcon />} title={t.foods.measures} onClick={() => void navigate(foodPaths.measures(f.foodId))} />
           </li>
-          <li>
-            <ListItem as="button" leading={<LeafIcon />} title={t.foods.allergensAndDiets} onClick={() => void navigate(foodPaths.allergens(f.foodId))} />
-          </li>
+          {/* The allergens and diets of a composite food come from its ingredients (RN-ALI-ALIMENTO-020). */}
+          {f.composition ? null : (
+            <li>
+              <ListItem as="button" leading={<LeafIcon />} title={t.foods.allergensAndDiets} onClick={() => void navigate(foodPaths.allergens(f.foodId))} />
+            </li>
+          )}
           <li>
             <ListItem
               as="button"

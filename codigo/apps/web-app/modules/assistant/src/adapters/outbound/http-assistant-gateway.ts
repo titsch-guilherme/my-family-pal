@@ -1,18 +1,21 @@
 // api-agente over HTTP (contracts in codigo/contratos/agent). The routes are `/agent/v1/...`, apart from the `/api` ones.
 
+import type { CommandAccepted } from '@mfp/contracts';
 import { isHttpError, newIdempotencyKey, query, type HttpClient, type StreamingHttpClient } from '@mfp/web-networking';
 import { ConversationGoneError, NotInFamilyError, type AssistantAction, type AssistantGateway, type AssistantStart, type ConversationSummary, type SharedInvite } from '../../domain/assistant-gateway.ts';
-import type { AnswerEvent, Conversation, DeviceActionPart, Message, MessagePart, Resolution } from '../../domain/conversation.ts';
+import type { AnswerEvent, Conversation, DeviceActionPart, Message, MessagePart, PickPhotoPart, Resolution } from '../../domain/conversation.ts';
 
 const PATH = '/agent/v1';
 /** Most items the contracts give at a time. Both lists cover 90 days, so the pages are few. */
 const PAGE = 50;
-const DRAWN: ReadonlySet<string> = new Set<MessagePart['type']>(['text', 'tool_status', 'result_card', 'notice', 'confirmation', 'proposal', 'choice', 'view_card']);
+const DRAWN: ReadonlySet<string> = new Set<MessagePart['type']>(['text', 'tool_status', 'result_card', 'notice', 'confirmation', 'proposal', 'choice', 'attachment', 'view_card']);
 
 /** What a button can do here. The web-app has no code reader (ADR-0048). */
-const DEVICE_ACTIONS: ReadonlySet<string> = new Set<DeviceActionPart['action']>(['open_screen', 'share_invite']);
+const DEVICE_ACTIONS: ReadonlySet<string> = new Set<(DeviceActionPart | PickPhotoPart)['action']>(['open_screen', 'share_invite', 'pick_photo']);
 
 const isDrawn = (part: MessagePart): boolean => DRAWN.has(part.type) || (part.type === 'device_action' && DEVICE_ACTIONS.has(part.action));
+/** Most time to send a photo, on a slow connection. */
+const UPLOAD_MS = 60_000;
 /** How long a change can be confirmed (RF-IA-LIMITES-005) and a proposal saved (RF-IA-PLANOS-001). */
 const TIME_TO_DECIDE_MS = { confirmation: 5 * 60_000, proposal: 30 * 60_000 } as const;
 
@@ -34,10 +37,10 @@ const isProblem = (error: unknown, code: string): boolean => isHttpError(error) 
 const readable = (error: unknown): unknown => (isProblem(error, 'conversation-not-found') ? new ConversationGoneError() : error);
 
 /** `api` reaches the other services, for what the person does by touch without the assistant. */
-export function createHttpAssistantGateway(http: StreamingHttpClient, api: HttpClient): AssistantGateway {
-  const command = async <T = unknown>(name: string, body: Readonly<Record<string, string | boolean>>): Promise<T> => {
-    const { data } = await http.request<T>({ method: 'POST', path: `${PATH}/commands/${name}`, body, idempotencyKey: newIdempotencyKey() });
-    return data;
+export function createHttpAssistantGateway(http: StreamingHttpClient, api: HttpClient, upload: typeof globalThis.fetch = (input, init) => globalThis.fetch(input, init)): AssistantGateway {
+  const command = async <T = unknown>(name: string, body: Readonly<Record<string, string | number | boolean>>): Promise<T> => {
+    const { data } = await http.request<CommandAccepted<T>>({ method: 'POST', path: `${PATH}/commands/${name}`, body, idempotencyKey: newIdempotencyKey() });
+    return (data?.result ?? {}) as T;
   };
 
   const everyPage = async <T>(name: string, options?: { readonly signal?: AbortSignal }): Promise<readonly T[]> => {
@@ -54,6 +57,22 @@ export function createHttpAssistantGateway(http: StreamingHttpClient, api: HttpC
       cursor = data.nextCursor;
     } while (cursor);
     return all;
+  };
+
+  /** Straight to the store, by an address that is good for this photo only (ADR-0055): no token of the person goes there. */
+  const sendPhoto = async (photo: Blob, signal: AbortSignal | undefined): Promise<string> => {
+    const { attachmentId, uploadUrl } = await command<{ readonly attachmentId: string; readonly uploadUrl: string }>('CreateAttachmentUpload', { contentType: photo.type, sizeBytes: photo.size });
+    const timeout = AbortSignal.timeout(UPLOAD_MS);
+    const answer = await upload(uploadUrl, {
+      method: 'PUT',
+      headers: { 'content-type': photo.type },
+      body: photo,
+      credentials: 'omit',
+      referrerPolicy: 'no-referrer',
+      signal: signal ? AbortSignal.any([signal, timeout]) : timeout,
+    });
+    if (!answer.ok) throw new Error(`The photo was not stored: ${answer.status}`);
+    return attachmentId;
   };
 
   return {
@@ -128,11 +147,14 @@ export function createHttpAssistantGateway(http: StreamingHttpClient, api: HttpC
       return { url, expiresAt, name: invite.invitedName, type: invite.type };
     },
 
-    async *send({ text, ...request }, options) {
+    async *send({ text, photo, ...request }, { onUploaded, ...options } = {}) {
+      const attachmentId = photo && (await sendPhoto(photo, options.signal));
+      options.signal?.throwIfAborted();
+      onUploaded?.();
       const events = http.stream<AnswerEvent>({
         method: 'POST',
         path: `${PATH}/commands/SendMessage`,
-        body: { ...request, ...(request.choice ? {} : { text }), inputMode: 'text' },
+        body: { ...request, ...(request.choice || !text ? {} : { text }), ...(attachmentId ? { attachmentId } : {}), inputMode: 'text' },
         idempotencyKey: request.clientMessageId,
         ...options,
       });

@@ -75,6 +75,12 @@ export function noticeText({ messageKey, params }: NoticePart): NoticeText {
       return { title: t.assistant.error.permission };
     case 'assistant.error.rate':
       return { title: t.assistant.error.rate };
+    case 'assistant.attachment.invalid':
+      return { title: t.assistant.attachment.invalid };
+    case 'assistant.photo.unreadable':
+      return { title: t.assistant.photo.unreadable };
+    case 'assistant.photo.health':
+      return { title: t.assistant.photo.health };
     case 'assistant.attempts.title':
       return { title: t.assistant.attempts.title, body: t.assistant.attempts.body };
     case 'assistant.limit.title':
@@ -108,7 +114,9 @@ export function pathOf({ destination, entityId }: CardLink): string | undefined 
     case 'assistant.actions':
       return routes.assistant.actions();
     case 'nutrition.menu':
-      return routes.menu.root();
+      return entityId ? routes.menu.week(entityId) : routes.menu.root();
+    case 'nutrition.shopping':
+      return routes.menu.shopping();
     case 'nutrition.diary':
       return routes.diary.root(entityId);
     case 'nutrition.targets':

@@ -253,7 +253,7 @@
     <string name="assistant_workout_all_done">Todas as séries feitas</string>
     <string name="assistant_workout_expand">Mostrar o painel do treino</string>
     <string name="assistant_workout_bodyweight">Peso do corpo</string>
-    <string name="assistant_workout_limit">A carga vai até %1$s kg. Nada foi registrado.</string>
+    <string name="assistant_workout_limit">A carga vai até %1$s. Nada foi registrado.</string>
     <string name="assistant_workout_undone">Desfeita</string>
     <string name="assistant_voice_dictated">Ditado</string>
     <string name="assistant_view_pending">Não registrado</string>

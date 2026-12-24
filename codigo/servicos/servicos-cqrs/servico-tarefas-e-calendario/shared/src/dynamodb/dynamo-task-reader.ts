@@ -1,0 +1,106 @@
+import { BatchGetCommand, GetCommand, QueryCommand } from '@aws-sdk/lib-dynamodb';
+import { dayRange, familyPk, mainSk } from '../layout.ts';
+import type { AnyDoc, DocKind, DocMap, FamilyDirectory, TaskMark, TaskSeries } from '../model.ts';
+import type { TaskReader } from '../window.ts';
+import type { DocumentClientLike } from './document-client.ts';
+
+type Item = Record<string, unknown>;
+const BATCH = 100;
+const MAX_ATTEMPTS = 5;
+
+/** Stored item -> document (without the storage attributes). */
+export const fromItem = <D>(item: Item | undefined): D | undefined => {
+  if (!item) return undefined;
+  const { PK: _pk, SK: _sk, entity: _entity, directoryVersion: _dv, ...doc } = item;
+  return doc as D;
+};
+
+/** Items of a document: the main one and its copies (`layout.ts`). */
+export const itemOf = (doc: AnyDoc, sk: string): Item => ({ PK: familyPk(doc.familyId), SK: sk, entity: doc.kind, ...doc });
+
+/** Reads tasks and marks from either table of the service: consistent in `-write`, eventual in `-read`. */
+export class DynamoTaskReader implements TaskReader {
+  protected readonly client: DocumentClientLike;
+  protected readonly table: string;
+  readonly #consistent: boolean;
+
+  constructor(client: DocumentClientLike, table: string, options: { readonly consistent: boolean }) {
+    this.client = client;
+    this.table = table;
+    this.#consistent = options.consistent;
+  }
+
+  async get<K extends DocKind>(familyId: string, kind: K, id: string): Promise<DocMap[K] | undefined> {
+    const out = (await this.client.send(
+      new GetCommand({ TableName: this.table, Key: { PK: familyPk(familyId), SK: mainSk(kind, id) }, ConsistentRead: this.#consistent }),
+    )) as { Item?: Item } | undefined;
+    return fromItem<DocMap[K]>(out?.Item);
+  }
+
+  activeTasks(familyId: string): Promise<TaskSeries[]> {
+    return this.#query<TaskSeries>(familyId, 'begins_with(SK, :from)', { ':from': 'OPEN#' });
+  }
+
+  tasks(familyId: string, ids: ReadonlyArray<string>): Promise<TaskSeries[]> {
+    return this.#batch<TaskSeries>(familyId, ids.map((id) => mainSk('TASK', id)));
+  }
+
+  async marksBetween(familyId: string, from: string, to: string): Promise<TaskMark[]> {
+    const pages = await Promise.all(
+      (['MARK', 'SHOWN'] as const).map((prefix) => {
+        const [low, high] = dayRange(prefix, from, to);
+        return this.#query<TaskMark>(familyId, 'SK BETWEEN :from AND :to', { ':from': low, ':to': high });
+      }),
+    );
+    return pages.flat();
+  }
+
+  marks(familyId: string, keys: ReadonlyArray<string>): Promise<TaskMark[]> {
+    return this.#batch<TaskMark>(familyId, keys.map((key) => mainSk('MARK', key)));
+  }
+
+  async #query<D>(familyId: string, condition: string, values: Item): Promise<D[]> {
+    const docs: D[] = [];
+    let start: Item | undefined;
+    do {
+      const out = (await this.client.send(
+        new QueryCommand({
+          TableName: this.table,
+          KeyConditionExpression: `PK = :pk AND ${condition}`,
+          ExpressionAttributeValues: { ':pk': familyPk(familyId), ...values },
+          ConsistentRead: this.#consistent,
+          ...(start ? { ExclusiveStartKey: start } : {}),
+        }),
+      )) as { Items?: Item[]; LastEvaluatedKey?: Item } | undefined;
+      docs.push(...(out?.Items ?? []).map((item) => fromItem<D>(item) as D));
+      start = out?.LastEvaluatedKey;
+    } while (start);
+    return docs;
+  }
+
+  async #batch<D>(familyId: string, sortKeys: ReadonlyArray<string>): Promise<D[]> {
+    const docs: D[] = [];
+    const unique = [...new Set(sortKeys)];
+    for (let i = 0; i < unique.length; i += BATCH) {
+      let keys: Item[] = unique.slice(i, i + BATCH).map((SK) => ({ PK: familyPk(familyId), SK }));
+      for (let attempt = 1; keys.length > 0; attempt += 1) {
+        // Throttled keys come back in `UnprocessedKeys`; giving up silently would show a done task as not done.
+        if (attempt > MAX_ATTEMPTS) throw new Error('BatchGetItem left unprocessed keys.');
+        if (attempt > 1) await new Promise((resolve) => setTimeout(resolve, 25 * 2 ** attempt));
+        const out = (await this.client.send(
+          new BatchGetCommand({ RequestItems: { [this.table]: { Keys: keys, ConsistentRead: this.#consistent } } }),
+        )) as { Responses?: Record<string, Item[]>; UnprocessedKeys?: Record<string, { Keys?: Item[] }> } | undefined;
+        docs.push(...(out?.Responses?.[this.table] ?? []).map((item) => fromItem<D>(item) as D));
+        keys = out?.UnprocessedKeys?.[this.table]?.Keys ?? [];
+      }
+    }
+    return docs;
+  }
+}
+
+/** Projection of the family kept by the projector in the `-read` table (`FAMILY#<id>`/`DIRECTORY`). */
+export const readDirectory = async (client: DocumentClientLike, readTable: string, familyId: string): Promise<{ directory: FamilyDirectory; version: number } | undefined> => {
+  const out = (await client.send(new GetCommand({ TableName: readTable, Key: { PK: familyPk(familyId), SK: 'DIRECTORY' }, ConsistentRead: true }))) as { Item?: Item } | undefined;
+  if (!out?.Item) return undefined;
+  return { directory: fromItem<FamilyDirectory>(out.Item) as FamilyDirectory, version: Number(out.Item.directoryVersion ?? 0) };
+};

@@ -222,14 +222,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "9e4716ed791f6c3e"
+        },
+        {
+          "rodada": "2026-12-23-r12",
+          "data": "2026-12-24",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "47f11a8ec72240ce"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-14-r08",
-      "data": "2026-12-14",
+      "rodada": "2026-12-23-r12",
+      "data": "2026-12-24",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "9e4716ed791f6c3e"
+      "hash": "47f11a8ec72240ce"
     },
     "RF:RF-INI-RESUMO-001": {
       "tipo": "RF",
@@ -946,6 +954,20 @@
         },
         {
           "rodada": "2026-12-22-r11",
+          "data": "2026-12-23",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: correção mecânica; a regra aprovada RN-ALI-DIARIO-019 já pede o aviso sem conexão no diário",
+          "divergencias": [
+            "DIV-337"
+          ],
+          "hash": "0316a485bd5a1d39",
+          "hash_anterior": "85ea55f4f8533f07",
+          "feedback": "correção mecânica (DEC-054: correção mecânica; a regra aprovada RN-ALI-DIARIO-019 já pede o aviso sem conexão no diário); DIV-337"
+        },
+        {
+          "rodada": "2026-12-22-r11",
           "data": "2026-12-24",
           "revisor": "Guilherme",
           "decisao": "aprovado",
@@ -1027,6 +1049,20 @@
           "hash": "2deebfadbc3b0c3a",
           "hash_anterior": "0e24e2cc2e0842cf",
           "feedback": "correção mecânica (DEC-003: o texto segue o requisito e a tela aprovados); DIV-1185"
+        },
+        {
+          "rodada": "2026-12-22-r11",
+          "data": "2026-12-24",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-1220: textos e título que a r22 já aprovou",
+          "divergencias": [
+            "DIV-1221"
+          ],
+          "hash": "231e5032c2f1fdaa",
+          "hash_anterior": "9be5f238fc9064d7",
+          "feedback": "correção mecânica (DEC-1220: textos e título que a r22 já aprovou); DIV-1221"
         }
       ],
       "decisao": "aprovado",
@@ -2247,6 +2283,20 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "8e4e20738f0c5071"
+        },
+        {
+          "rodada": "2026-12-22-r11",
+          "data": "2026-12-24",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-003: vale o componente aprovado (SessionBar, RF-SAU-EXECUCAO-015 C01)",
+          "divergencias": [
+            "DIV-1343"
+          ],
+          "hash": "c0412509c65c3138",
+          "hash_anterior": "8e4e20738f0c5071",
+          "feedback": "correção mecânica (DEC-003: vale o componente aprovado (SessionBar, RF-SAU-EXECUCAO-015 C01)); DIV-1343"
         }
       ],
       "decisao": "aprovado",
@@ -2254,7 +2304,7 @@
       "data": "2026-12-23",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "8e4e20738f0c5071",
+      "hash": "c0412509c65c3138",
       "rfs_hash": {
         "RF-INI-PAINEL-001": "ce03594b196fe58e",
         "RF-INI-PAINEL-002": "8d1493da0b77ac60",
@@ -2288,6 +2338,34 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "322dbe14ab5ce256"
+        },
+        {
+          "rodada": "2026-12-20-r10",
+          "data": "2026-12-23",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-003: vale o RF aprovado (RF-INI-PAINEL-005 C01)",
+          "divergencias": [
+            "DIV-376"
+          ],
+          "hash": "37e87a4e34bfb7b9",
+          "hash_anterior": "322dbe14ab5ce256",
+          "feedback": "correção mecânica (DEC-003: vale o RF aprovado (RF-INI-PAINEL-005 C01)); DIV-376"
+        },
+        {
+          "rodada": "2026-12-20-r10",
+          "data": "2026-12-24",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-003: vale o RF aprovado (RF-INI-PAINEL-005 C01)",
+          "divergencias": [
+            "DIV-1342"
+          ],
+          "hash": "0a61678c72b64566",
+          "hash_anterior": "37e87a4e34bfb7b9",
+          "feedback": "correção mecânica (DEC-003: vale o RF aprovado (RF-INI-PAINEL-005 C01)); DIV-1342"
         }
       ],
       "decisao": "aprovado",
@@ -2295,7 +2373,7 @@
       "data": "2026-12-20",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "322dbe14ab5ce256"
+      "hash": "0a61678c72b64566"
     },
     "PQ:INI-P-18": {
       "tipo": "PQ",
@@ -2608,6 +2686,20 @@
       "propagado": {
         "em": "2026-12-22T21:42:52",
         "confirmado_por": "Guilherme, thread do projeto, 2026-12-23 02:41 UTC (\"aprovado\")"
+      }
+    },
+    {
+      "rodada": "2026-12-23-r12",
+      "gerada_em": "2026-12-23T21:46:31",
+      "itens": 110,
+      "registrada_em": "2026-12-23T21:46:43",
+      "revisor": "Guilherme",
+      "aprovados": 1,
+      "rejeitados": 0,
+      "pendentes": 0,
+      "propagado": {
+        "em": "2026-12-23T21:46:43",
+        "confirmado_por": "Guilherme, thread do módulo 07 no projeto, 2026-12-24 02:45 UTC (\"aprovado\")"
       }
     }
   ],

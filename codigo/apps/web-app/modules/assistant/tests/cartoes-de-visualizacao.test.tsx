@@ -64,6 +64,11 @@ describe('RF-IA-CONVERSA-016 Cartões de visualização', () => {
     expect(linksOf(region)).toEqual([['Começar treino', '/workouts/session?workout=puxar-1'], ['Abrir treino', '/workouts/puxar-1']]);
   });
 
+  it('starts the workout of another member for that member', async () => {
+    const region = await card({ ...workoutOfToday(), target: { memberId: 'lia', displayName: 'Lia' } });
+    expect(linksOf(region)[0]).toEqual(['Começar treino', '/workouts/session?workout=puxar-1&member=lia']);
+  });
+
   it('keeps the numbers of a trend in text, since its line is decorative', async () => {
     const region = await card(weight());
     expect([...region.querySelectorAll('dt, dd')].map((each) => each.textContent)).toEqual(['Mais recente', '82,4 kg', 'Em 30 dias', '−1,6 kg']);
