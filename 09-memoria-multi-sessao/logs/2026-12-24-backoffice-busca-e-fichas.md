@@ -15,3 +15,4 @@ status: ativo
 
 - 2026-12-24 12:10 UTC: r21 aprovada pelo Guilherme (3 itens: `FichaFamilia`, `FichaUsuario`, textos), registrada e propagada.
 - **Dados do membro por módulo (`RF-BKO-VISAO-004`):** prontos em branch local, nos serviços de alimentação e de saúde e na ficha da família (DIV-1402, DEC-1409 e DEC-1410). A r22 leva o protótipo e os textos ao responsável.
+- 2026-12-24 12:35 UTC: r22 aprovada pelo Guilherme (2 itens: `FichaFamilia`, textos), registrada e propagada.

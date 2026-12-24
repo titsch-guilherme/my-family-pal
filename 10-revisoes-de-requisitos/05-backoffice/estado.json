@@ -2015,14 +2015,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "81f4dc70ff8a5fa2"
+        },
+        {
+          "rodada": "2026-12-24-r22",
+          "data": "2026-12-24",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "00b9b8a57bfc62f4"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-24-r21",
+      "rodada": "2026-12-24-r22",
       "data": "2026-12-24",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "81f4dc70ff8a5fa2",
+      "hash": "00b9b8a57bfc62f4",
       "rfs_hash": {
         "RF-BKO-ACAO-002": "ba95e40c8354c8fa",
         "RF-BKO-ACAO-004": "63631d166e574876",
@@ -3929,14 +3937,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "091d19031f2e7b43"
+        },
+        {
+          "rodada": "2026-12-24-r22",
+          "data": "2026-12-24",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "5831b60225201b14"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-24-r21",
+      "rodada": "2026-12-24-r22",
       "data": "2026-12-24",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "091d19031f2e7b43"
+      "hash": "5831b60225201b14"
     },
     "CT:RF-BKO-MCPMEM-001": {
       "tipo": "CT",
@@ -4340,7 +4356,15 @@
       "rodada": "2026-12-24-r22",
       "gerada_em": "2026-12-24T12:22:15",
       "itens": 194,
-      "registrada_em": null
+      "registrada_em": "2026-12-24T12:36:14",
+      "revisor": "Guilherme",
+      "aprovados": 2,
+      "rejeitados": 0,
+      "pendentes": 0,
+      "propagado": {
+        "em": "2026-12-24T12:36:14",
+        "confirmado_por": "Guilherme, thread \"Implementar busca e fichas do backoffice\" (\"Aprovado\"), 2026-12-24 12:35 UTC"
+      }
     }
   ],
   "auditorias": [
