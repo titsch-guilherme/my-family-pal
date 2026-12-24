@@ -22,8 +22,9 @@ public struct MfpSetupGuideStep: Identifiable {
 
 /// The steps that make an area ready for use, each with its own count. Steps to do keep their order and the done ones
 /// go to the end, so the next action stays on top; the first step to do is the current one. `dismissTitle` is the
-/// Button text, small at the right of the header; `footer` holds the area's main action, still available with steps to do.
-public struct MfpSetupGuide<Footer: View>: View {
+/// Button text, small at the right of the header; `displayTitle` draws the title in the display font (Home); `tabs` is a
+/// SegmentedControl between the header and the progress, when the guide has one part per module; `footer` holds the area's main action, still available with steps to do.
+public struct MfpSetupGuide<Tabs: View, Footer: View>: View {
     let overline: String
     let title: String
     let body_: String?
@@ -32,13 +33,17 @@ public struct MfpSetupGuide<Footer: View>: View {
     let doneText: String
     let dismissTitle: String?
     let onDismiss: (() -> Void)?
+    let displayTitle: Bool
+    let tabs: Tabs
     let footer: Footer
 
     public init(overline: String, title: String, body: String? = nil, steps: [MfpSetupGuideStep],
                 progressText: @escaping (Int, Int) -> String, doneText: String,
-                dismissTitle: String? = nil, onDismiss: (() -> Void)? = nil, @ViewBuilder footer: () -> Footer) {
+                dismissTitle: String? = nil, onDismiss: (() -> Void)? = nil, displayTitle: Bool = false,
+                @ViewBuilder tabs: () -> Tabs, @ViewBuilder footer: () -> Footer) {
         self.overline = overline; self.title = title; self.body_ = body; self.steps = steps; self.progressText = progressText
-        self.doneText = doneText; self.dismissTitle = dismissTitle; self.onDismiss = onDismiss; self.footer = footer()
+        self.doneText = doneText; self.dismissTitle = dismissTitle; self.onDismiss = onDismiss
+        self.displayTitle = displayTitle; self.tabs = tabs(); self.footer = footer()
     }
 
     public var body: some View {
@@ -47,11 +52,12 @@ public struct MfpSetupGuide<Footer: View>: View {
         MfpCard {
             VStack(alignment: .leading, spacing: MfpSpace.s3) {
                 HStack(alignment: .top, spacing: MfpSpace.s3) {
-                    MfpCardHeader(title, overline: overline).frame(maxWidth: .infinity, alignment: .leading)
+                    MfpCardHeader(title, overline: overline, display: displayTitle).frame(maxWidth: .infinity, alignment: .leading)
                     if let dismissTitle, let onDismiss {
                         MfpButton(dismissTitle, variant: .text, size: .small, fullWidth: false, action: onDismiss)
                     }
                 }
+                tabs
                 if let body_ { Text(body_).font(MfpFont.bodySm).foregroundStyle(MfpColor.textSecondary) }
                 MfpProgressBar(progressText(done, steps.count), value: steps.isEmpty ? 0 : Double(done) / Double(steps.count))
                 VStack(spacing: 0) {
@@ -91,5 +97,14 @@ public struct MfpSetupGuide<Footer: View>: View {
         }
         .padding(.vertical, MfpSpace.s3)
         .frame(minHeight: 48)
+    }
+}
+
+extension MfpSetupGuide where Tabs == EmptyView {
+    public init(overline: String, title: String, body: String? = nil, steps: [MfpSetupGuideStep],
+                progressText: @escaping (Int, Int) -> String, doneText: String,
+                dismissTitle: String? = nil, onDismiss: (() -> Void)? = nil, @ViewBuilder footer: () -> Footer) {
+        self.init(overline: overline, title: title, body: body, steps: steps, progressText: progressText, doneText: doneText,
+                  dismissTitle: dismissTitle, onDismiss: onDismiss, tabs: { EmptyView() }, footer: footer)
     }
 }

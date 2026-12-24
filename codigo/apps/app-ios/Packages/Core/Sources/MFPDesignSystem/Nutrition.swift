@@ -401,10 +401,13 @@ public struct MfpEnergySummaryCompact: View {
     let sub: String?
     let over: Bool
     let macros: [MfpEnergyMacro]
+    /// 28 pt on the Home panel, among the widgets.
+    let corner: CGFloat
 
     public init(label: String, progress: Double, main: AttributedString, ringLabel: String? = nil, sub: String? = nil, over: Bool = false,
-                macros: [MfpEnergyMacro] = []) {
+                macros: [MfpEnergyMacro] = [], corner: CGFloat = MfpRadius.lg) {
         self.label = label; self.progress = progress; self.main = main; self.ringLabel = ringLabel; self.sub = sub; self.over = over; self.macros = macros
+        self.corner = corner
     }
 
     /// The strong part of the main line ("Restam **953** kcal"): Fraunces 20.
@@ -439,8 +442,8 @@ public struct MfpEnergySummaryCompact: View {
             }
         }
         .padding(.horizontal, MfpSpace.s3).padding(.vertical, 10)
-        .background(MfpColor.bgSurface, in: .rect(cornerRadius: MfpRadius.lg))
-        .overlay { RoundedRectangle(cornerRadius: MfpRadius.lg).strokeBorder(MfpColor.borderDefault) }
+        .background(MfpColor.bgSurface, in: .rect(cornerRadius: corner))
+        .overlay { RoundedRectangle(cornerRadius: corner).strokeBorder(MfpColor.borderDefault) }
         .accessibilityElement(children: .contain)
         .accessibilityLabel(label)
     }
