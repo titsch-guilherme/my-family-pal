@@ -150,6 +150,7 @@ Variante no código: parâmetro do inicializador (enum `Variant`/`Size` na ficha
 | `assistente-inicio` | Assistente `inicio` | compact | — |
 | `assistente-inicio-membro` | Assistente `inicio-membro` | compact | — |
 | `assistente-inicio-dependente` | Assistente `inicio-dependente` | compact | — |
+| `assistente-pensando` | Assistente `pensando` | compact | — |
 
 **Decisões do responsável que valem aqui** ([registro de decisões](../../../../08-governanca/atas-e-decisoes/decisoes-de-implementacao.md); leia a linha inteira antes de implementar):
 

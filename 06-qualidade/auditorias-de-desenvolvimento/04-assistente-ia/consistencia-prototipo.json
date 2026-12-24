@@ -1,8 +1,8 @@
 {
   "modulo": "04-assistente-ia",
-  "sha": "801817529",
-  "base": "289721a1e48a6bf2f0a823c6e41cda729f6df93f",
-  "gerado_em": "2026-12-24T00:20:20",
+  "sha": "47c22a0d",
+  "base": "e5568c0ad397afa56c0f08cbe940be6183763b0f",
+  "gerado_em": "2026-12-24T00:41:23",
   "telas": {
     "AcoesDoAssistente": {
       "hash": "7a5e94a36e5bbb96",
@@ -80,7 +80,7 @@
       }
     },
     "ConexaoMcp": {
-      "hash": "339819a08d3d9263",
+      "hash": "1c5cb5f06d829b4f",
       "por_tamanho": {
         "compact": {
           "nav": "sem",
@@ -111,23 +111,10 @@
           "estados_diferentes": 0
         }
       },
-      "mudou": {
-        "copiado": [
-          "expanded",
-          "large"
-        ],
-        "desconectado": [
-          "expanded",
-          "large"
-        ],
-        "aceiteRetirado": [
-          "expanded",
-          "large"
-        ]
-      }
+      "mudou": {}
     },
     "HistoricoConversas": {
-      "hash": "6789264234538262",
+      "hash": "ed5f22dd877be14e",
       "por_tamanho": {
         "compact": {
           "nav": "sem",
@@ -166,9 +153,7 @@
           "compact"
         ],
         "apagada": [
-          "compact",
-          "expanded",
-          "large"
+          "compact"
         ],
         "apagar-tudo": [
           "compact"
@@ -237,20 +222,6 @@
         "AcoesDoAssistente"
       ]
     },
-    "ConexaoMcp": {
-      "rfs": [
-        "RF-IA-MCP-001",
-        "RF-IA-MCP-002",
-        "RF-IA-MCP-003",
-        "RF-IA-MCP-007"
-      ],
-      "capacidades": [
-        "acesso-por-mcp"
-      ],
-      "telas_sem_mudanca": [
-        "AcoesDoAssistente"
-      ]
-    },
     "HistoricoConversas": {
       "rfs": [
         "RF-IA-MCP-002",
@@ -261,7 +232,8 @@
         "conversacao"
       ],
       "telas_sem_mudanca": [
-        "AcoesDoAssistente"
+        "AcoesDoAssistente",
+        "ConexaoMcp"
       ]
     }
   },
@@ -289,24 +261,12 @@
     },
     {
       "checagem": "tamanho",
-      "tela": "ConexaoMcp",
-      "detalhe": "mudou só em expanded, large (3 estado(s): copiado, desconectado, aceiteRetirado); compact, medium iguais à base",
-      "onde": [
-        "ConexaoMcp:aceiteRetirado@compact",
-        "ConexaoMcp:aceiteRetirado@medium",
-        "ConexaoMcp:copiado@compact",
-        "ConexaoMcp:copiado@medium",
-        "ConexaoMcp:desconectado@compact",
-        "ConexaoMcp:desconectado@medium"
-      ],
-      "ocorrencias": 6,
-      "bloqueia": false
-    },
-    {
-      "checagem": "tamanho",
       "tela": "HistoricoConversas",
-      "detalhe": "mudou só em compact (6 estado(s): lista, apagar, apagar-tudo, vazia, comMcp, vaziaComMcp); medium, expanded, large iguais à base",
+      "detalhe": "mudou só em compact (7 estado(s): lista, apagar, apagada, apagar-tudo, vazia, comMcp…); medium, expanded, large iguais à base",
       "onde": [
+        "HistoricoConversas:apagada@expanded",
+        "HistoricoConversas:apagada@large",
+        "HistoricoConversas:apagada@medium",
         "HistoricoConversas:apagar-tudo@expanded",
         "HistoricoConversas:apagar-tudo@large",
         "HistoricoConversas:apagar-tudo@medium",
@@ -315,22 +275,9 @@
         "HistoricoConversas:apagar@medium",
         "HistoricoConversas:comMcp@expanded",
         "HistoricoConversas:comMcp@large",
-        "HistoricoConversas:comMcp@medium",
-        "HistoricoConversas:lista@expanded",
-        "HistoricoConversas:lista@large",
-        "HistoricoConversas:lista@medium"
+        "HistoricoConversas:comMcp@medium"
       ],
-      "ocorrencias": 18,
-      "bloqueia": false
-    },
-    {
-      "checagem": "tamanho",
-      "tela": "HistoricoConversas",
-      "detalhe": "mudou só em compact, expanded, large (1 estado(s): apagada); medium iguais à base",
-      "onde": [
-        "HistoricoConversas:apagada@medium"
-      ],
-      "ocorrencias": 1,
+      "ocorrencias": 21,
       "bloqueia": false
     }
   ],
@@ -449,9 +396,9 @@
   "resumo": {
     "telas": 4,
     "celulas": 468,
-    "telas_mudadas": 3,
+    "telas_mudadas": 2,
     "bloqueios": 0,
-    "conferir": 4,
+    "conferir": 2,
     "aceitos": 5
   }
 }

@@ -83,11 +83,14 @@ export class BackofficeIdentityStack extends Stack {
       authFlows: { user: true },
       oAuth: {
         flows: { authorizationCodeGrant: true },
-        scopes: [cognito.OAuthScope.OPENID, cognito.OAuthScope.EMAIL, cognito.OAuthScope.PROFILE],
+        // COGNITO_ADMIN: only with it does an operator's own token list the passkeys (ListWebAuthnCredentials).
+        scopes: [cognito.OAuthScope.OPENID, cognito.OAuthScope.EMAIL, cognito.OAuthScope.PROFILE, cognito.OAuthScope.COGNITO_ADMIN],
         callbackUrls: [...backoffice.callbacks],
         logoutUrls: [...backoffice.logouts],
       },
       supportedIdentityProviders: [cognito.UserPoolClientIdentityProvider.COGNITO],
+      // With that scope the operator may write these attributes, and only the name can change.
+      writeAttributes: new cognito.ClientAttributes().withStandardAttributes({ email: true, fullname: true }),
       // RN-BKO-ACESSO-004: 15 minutes in the web, sessions of up to 8 hours.
       accessTokenValidity: Duration.minutes(15),
       idTokenValidity: Duration.minutes(15),

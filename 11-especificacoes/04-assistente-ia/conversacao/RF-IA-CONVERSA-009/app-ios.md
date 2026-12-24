@@ -7,7 +7,7 @@ rf: RF-IA-CONVERSA-009
 componente: app-ios
 deriva_de: [01-requisitos-funcionais/04-assistente-ia/capacidades/conversacao/historias-de-usuario, 10-revisoes-de-requisitos/04-assistente-ia]
 afeta: [app-ios]
-base: 40b604c8f61ac634
+base: 6eccf6012bb7598a
 atualizado: 2026-12-24
 ---
 
@@ -263,7 +263,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Contrato | `codigo/contratos/agent/queries/GetConversation.v1.json` | `6081e6d66b13e00f` |
 | Contrato | `codigo/contratos/agent/queries/ListConversations.v1.json` | `824af32d7973bf2e` |
 | Tela | `assistente-ia/Assistente` | `cb461d7686b9d5fb` |
-| Tela | `assistente-ia/HistoricoConversas` | `94474f16b96dc8f6` |
+| Tela | `assistente-ia/HistoricoConversas` | `05bfe4559bffbaff` |
 | Componente | `Avatar` | `6401c9f0d21fa338` |
 | Componente | `Badge` | `ee6d5a9ea892e214` |
 | Componente | `Banner` | `ccded58ba9b878c6` |
@@ -309,3 +309,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-22 | base alterada | Componente `Chip` (e8dd6477→7b4bc821); Tela `assistente-ia/Assistente` (0bc9a1af→4eeb0ef7); Tela `assistente-ia/HistoricoConversas` (b9b50dc0→bc492838) |
 | 2026-12-23 | base alterada | Tela `assistente-ia/Assistente` (4eeb0ef7→4291e92c) |
 | 2026-12-24 | base alterada | Componente `Snackbar` (40edabe7→4043294f); Tela `assistente-ia/Assistente` (4291e92c→cb461d76); Tela `assistente-ia/HistoricoConversas` (bc492838→94474f16) |
+| 2026-12-24 | base alterada | Tela `assistente-ia/HistoricoConversas` (94474f16→05bfe455) |

@@ -150,6 +150,7 @@ Variante no código: prop `variant`/`size` (mesmos nomes das classes `mfp-<bloco
 | `assistente-inicio` | Assistente `inicio` | compact, medium, expanded, large | — |
 | `assistente-inicio-membro` | Assistente `inicio-membro` | compact, medium, expanded, large | — |
 | `assistente-inicio-dependente` | Assistente `inicio-dependente` | compact, medium, expanded, large | — |
+| `assistente-pensando` | Assistente `pensando` | compact, medium, expanded, large | — |
 
 **Decisões do responsável que valem aqui** ([registro de decisões](../../../../08-governanca/atas-e-decisoes/decisoes-de-implementacao.md); leia a linha inteira antes de implementar):
 

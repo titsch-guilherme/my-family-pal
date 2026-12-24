@@ -7,7 +7,7 @@ rf: RF-IA-MCP-002
 componente: web-app
 deriva_de: [01-requisitos-funcionais/04-assistente-ia/capacidades/acesso-por-mcp/historias-de-usuario, 10-revisoes-de-requisitos/04-assistente-ia]
 afeta: [web-app]
-base: 60c19381938ed075
+base: 0f274c345f3b7b66
 atualizado: 2026-12-24
 ---
 
@@ -259,8 +259,8 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Cenário | `Token de outro lugar` | `9202bbd39444e290` |
 | RN | `RN-IA-MCP-003` | `3b9589c6cb7864e3` |
 | Contrato | `codigo/contratos/family/queries/GetMyMcpAccess.v1.json` | `77420748965e4257` |
-| Tela | `assistente-ia/ConexaoMcp` | `b9562efccc55b267` |
-| Tela | `assistente-ia/HistoricoConversas` | `94474f16b96dc8f6` |
+| Tela | `assistente-ia/ConexaoMcp` | `5252676fd158b6df` |
+| Tela | `assistente-ia/HistoricoConversas` | `05bfe4559bffbaff` |
 | Componente | `ActionDock` | `d67f7589857e9fd0` |
 | Componente | `Banner` | `ccded58ba9b878c6` |
 | Componente | `Button` | `14619664fcc3d575` |
@@ -292,3 +292,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-22 | base alterada | RN `RN-IA-MCP-003` (3b9589c6→2b554bcb) |
 | 2026-12-22 | base alterada | RN `RN-IA-MCP-003` (2b554bcb→3b9589c6) |
 | 2026-12-24 | base alterada | Componente `Snackbar` (40edabe7→4043294f); Tela `assistente-ia/ConexaoMcp` (554e6741→b9562efc); Tela `assistente-ia/HistoricoConversas` (bc492838→94474f16) |
+| 2026-12-24 | base alterada | Tela `assistente-ia/ConexaoMcp` (b9562efc→5252676f); Tela `assistente-ia/HistoricoConversas` (94474f16→05bfe455) |

@@ -1,6 +1,6 @@
 {
   "modulo": "04-assistente-ia",
-  "atualizado": "2026-12-24T00:01:15",
+  "atualizado": "2026-12-24T00:30:26",
   "itens": {
     "MOD:04-assistente-ia": {
       "tipo": "MOD",
@@ -876,6 +876,20 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "94474f16b96dc8f6"
+        },
+        {
+          "rodada": "2026-12-23-r13",
+          "data": "2026-12-24",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-1050: aviso no centro da janela em qualquer largura; escolha do Guilherme no cartão da revisão do PR 471 (DEC-1003)",
+          "divergencias": [
+            "DIV-501"
+          ],
+          "hash": "05bfe4559bffbaff",
+          "hash_anterior": "94474f16b96dc8f6",
+          "feedback": "correção mecânica (DEC-1050: aviso no centro da janela em qualquer largura; escolha do Guilherme no cartão da revisão do PR 471 (DEC-1003)); DIV-501"
         }
       ],
       "decisao": "aprovado",
@@ -883,7 +897,7 @@
       "data": "2026-12-23",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "94474f16b96dc8f6",
+      "hash": "05bfe4559bffbaff",
       "rfs_hash": {
         "RF-IA-CONVERSA-009": "cdf41bde8ad6adbb",
         "RF-IA-MCP-002": "cc61b881c8181d60"
@@ -4429,6 +4443,20 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "b9562efccc55b267"
+        },
+        {
+          "rodada": "2026-12-23-r13",
+          "data": "2026-12-24",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-1050: aviso no centro da janela em qualquer largura; escolha do Guilherme no cartão da revisão do PR 471 (DEC-1003)",
+          "divergencias": [
+            "DIV-501"
+          ],
+          "hash": "5252676fd158b6df",
+          "hash_anterior": "b9562efccc55b267",
+          "feedback": "correção mecânica (DEC-1050: aviso no centro da janela em qualquer largura; escolha do Guilherme no cartão da revisão do PR 471 (DEC-1003)); DIV-501"
         }
       ],
       "decisao": "aprovado",
@@ -4436,7 +4464,7 @@
       "data": "2026-12-23",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "b9562efccc55b267",
+      "hash": "5252676fd158b6df",
       "rfs_hash": {
         "RF-IA-MCP-001": "fe871fab7f48b13c",
         "RF-IA-MCP-002": "cc61b881c8181d60",

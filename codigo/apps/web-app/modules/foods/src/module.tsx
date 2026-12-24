@@ -12,6 +12,7 @@ import { FoodDetailPage } from './adapters/inbound/ui/FoodDetailPage.tsx';
 import { FoodFormPage } from './adapters/inbound/ui/FoodFormPage.tsx';
 import { FoodsListPage } from './adapters/inbound/ui/FoodsListPage.tsx';
 import { MeasuresPage } from './adapters/inbound/ui/MeasuresPage.tsx';
+import { MenuMealsPage } from './adapters/inbound/ui/MenuMealsPage.tsx';
 import { AddFoodPage } from './adapters/inbound/ui/diary/AddFoodPage.tsx';
 import { MealDetailPage, NutrientsPage } from './adapters/inbound/ui/diary/DiaryDetailPages.tsx';
 import { EditEntryPage } from './adapters/inbound/ui/diary/EditEntryPage.tsx';
@@ -46,6 +47,7 @@ const foodsModule: FeatureModule<'foods'> = {
         { path: ':foodId/edit', element: <FoodFormPage /> },
         { path: ':foodId/measures', element: <MeasuresPage /> },
         { path: ':foodId/allergens', element: <AllergensPage /> },
+        { path: ':foodId/menu', element: <MenuMealsPage /> },
       ],
     },
     {
