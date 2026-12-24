@@ -2,7 +2,7 @@
 id: VAL-RF-SAU-EXERCICIO-002
 status: rascunho
 deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios/capacidades/exercicios/historias-de-usuario]
-afeta: [servico-saude, app-android, app-ios, web-app]
+afeta: [servico-saude, app-android, app-ios, web-app, api-agente]
 rf: RF-SAU-EXERCICIO-002
 status_teste: em andamento   # não iniciado | em andamento | automatizado | verificado em dev | verificado em prod | regrediu
 atualizado: 2026-12-24
@@ -64,6 +64,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C02 Atalho para o histórico | and | mockado (Compose/Robolectric + repositórios em memória) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/ExerciseScreenTest.kt` | Local (JVM, Gradle) | E12 | passou |
 | C01 Detalhe de um exercício base | ios | mockado (ViewInspector, dados em memória) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExercicio002ScreenTests.swift` | Local (swift test, macOS) | E12 | passou |
 | C02 Atalho para o histórico | ios | mockado (ViewInspector, dados em memória) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExercicio002ScreenTests.swift` | Local (swift test, macOS) | E12 | passou |
+| C02 Atalho para o histórico | agente | unidade | `codigo/servicos/api-agente/tests/conversations/workouts.test.ts` | Local (Vitest) | E15 | passou |
 | C03 Como o tempo é contado (proposta, 2026-12-24) | sau | N/A | N/A — cenário novo da r35, ainda sem código (DEC-1326): o teste entra no PR da plataforma que implementar | — | — | — |
 | C03 Como o tempo é contado (proposta, 2026-12-24) | web | N/A | N/A — cenário novo da r35, ainda sem código (DEC-1326): o teste entra no PR da plataforma que implementar | — | — | — |
 | C03 Como o tempo é contado (proposta, 2026-12-24) | and | N/A | N/A — cenário novo da r35, ainda sem código (DEC-1326): o teste entra no PR da plataforma que implementar | — | — | — |
@@ -89,6 +90,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E12 | 2026-12-19 | `2ef660256` | Local macOS: Vitest (serviço, web-app), Gradle JVM e Roborazzi (Android), swift test e snapshots no simulador (iOS), Maestro e E2E contra dev (Android e iOS) | passou | PR titsch-guilherme/my-family-pal#356 |
 | E13 | 2026-12-23 | `8134625b4` | Local Linux (nuvem): Vitest (contratos 500; serviço: command-side 246, query-side 103; web-app: workouts, goals, ui-web), teclado e capturas no Chromium | passou | branch `claude/video-do-exercicio` (TRE-14, vídeo do exercício no serviço e no web); PR a abrir |
 | E14 | 2026-12-24 | `d8ebaf719` | Local Linux (nuvem): Vitest (contratos 596; serviço: command-side 259, query-side 122; web-app: workouts 314, goals 116, ui-web 117) e capturas no Chromium | passou | [PR 439](https://github.com/titsch-guilherme/my-family-pal/pull/439), com a `main` em `141fb32fa` |
+| E15 | 2026-12-24 | `b573c3946` | Local Linux (nuvem): Vitest (api-agente) | passou | branch `claude/assistente-exercicio-historico` (teste do assistente, DEC-1030); PR a abrir |
 
 ## 3. RNF verificados junto
 
