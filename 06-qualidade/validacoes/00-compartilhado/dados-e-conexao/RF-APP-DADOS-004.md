@@ -17,27 +17,27 @@ Formato e regras: [`06-qualidade/validacoes`](../../README.md).
 
 Gerada pelo `validacao.py` (não edite à mão): o hash de cada artefato que esta validação cobre e a execução que o validou. `—` = ainda não validado. Se um artefato muda, o registro fica **a revalidar** (ver [Revisitar após mudança](../../README.md#revisitar-a-validação-quando-algo-muda)).
 
-| Tipo | Artefato | Hash | Validado por | Falta revalidar |
-|---|---|---|---|---|
-| RF | `RF-APP-DADOS-004` | `f7962b822b81002c` | E1 | — |
-| Cenário | `Ação que muda dados da família` | `182c3038167c0cf0` | E1 | — |
-| Cenário | `Nada é enfileirado` | `ee6fc46d00806c7f` | E1 | — |
-| Cenário | `A ação volta com a conexão` | `591f863ff9c04c1c` | E1 | — |
-| RN | `RN-APP-DADOS-005` | `e11f3ee9744d5521` | E1 | — |
-| Tela | `compartilhado/DadosEConexao` | `b1fbc59349abd50b` | E7 | and |
-| Componente | `ActionDock` | `d67f7589857e9fd0` | E4 | — |
-| Componente | `Avatar` | `6401c9f0d21fa338` | E1 | — |
-| Componente | `Badge` | `ee6d5a9ea892e214` | E1 | — |
-| Componente | `Banner` | `ccded58ba9b878c6` | E1 | — |
-| Componente | `Button` | `14619664fcc3d575` | E1 | — |
-| Componente | `IconButton` | `9f61e15a74322502` | E1 | — |
-| Componente | `ListItem` | `e28783b7588ad6d2` | E1 | — |
-| Componente | `NavigationRail` | `6018bfc482d1154d` | E7 | and |
-| Componente | `ProgressBar` | `0eee6fe36a1ffd6d` | E1 | — |
-| Componente | `Skeleton` | `8c231d77db883013` | E4 | — |
-| Componente | `Snackbar` | `4043294fb5739ed8` | E8 | and |
-| Componente | `TabBar` | `09a5d97222cbf08e` | E1 | — |
-| Componente | `TopBar` | `b587f4f3dccd38b7` | E1 | — |
+| Tipo | Artefato | Hash | Validado por |
+|---|---|---|---|
+| RF | `RF-APP-DADOS-004` | `f7962b822b81002c` | E1 |
+| Cenário | `Ação que muda dados da família` | `182c3038167c0cf0` | E1 |
+| Cenário | `Nada é enfileirado` | `ee6fc46d00806c7f` | E1 |
+| Cenário | `A ação volta com a conexão` | `591f863ff9c04c1c` | E1 |
+| RN | `RN-APP-DADOS-005` | `e11f3ee9744d5521` | E1 |
+| Tela | `compartilhado/DadosEConexao` | `b1fbc59349abd50b` | E9 |
+| Componente | `ActionDock` | `d67f7589857e9fd0` | E4 |
+| Componente | `Avatar` | `6401c9f0d21fa338` | E1 |
+| Componente | `Badge` | `ee6d5a9ea892e214` | E1 |
+| Componente | `Banner` | `ccded58ba9b878c6` | E1 |
+| Componente | `Button` | `14619664fcc3d575` | E1 |
+| Componente | `IconButton` | `9f61e15a74322502` | E1 |
+| Componente | `ListItem` | `e28783b7588ad6d2` | E1 |
+| Componente | `NavigationRail` | `6018bfc482d1154d` | E9 |
+| Componente | `ProgressBar` | `0eee6fe36a1ffd6d` | E1 |
+| Componente | `Skeleton` | `8c231d77db883013` | E4 |
+| Componente | `Snackbar` | `4043294fb5739ed8` | E9 |
+| Componente | `TabBar` | `09a5d97222cbf08e` | E1 |
+| Componente | `TopBar` | `b587f4f3dccd38b7` | E1 |
 
 ## 1. Critérios de aceite → testes
 
@@ -96,6 +96,7 @@ Uma linha por rodada, escrita pelo `validacao.py revalidar` (`V1` = validação 
 | V6 | 2026-12-17 | só ios: Tela `compartilhado/DadosEConexao` falta em and, ios; Componente `NavigationRail` falta em and, ios | C01, C02, C03 | — | E6 |
 | V7 | 2026-12-24 | só ios: Tela `compartilhado/DadosEConexao` falta em and; Componente `NavigationRail` falta em and; Componente `Snackbar` 40edabe7→4043294f | C01, C02, C03 | — | E7 |
 | V8 | 2026-12-24 | só web: Componente `Snackbar` falta em and, web | C01, C02, C03 | — | E8 |
+| V9 | 2026-12-24 | só and: Tela `compartilhado/DadosEConexao` falta em and; Componente `NavigationRail` falta em and; Componente `Snackbar` falta em and | C01, C02, C03 | — | E9 |
 
 ## 5. Critérios retirados
 
