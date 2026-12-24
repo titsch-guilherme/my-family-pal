@@ -1,13 +1,13 @@
 ---
 id: ESP-RF-BKO-ACESSO-002-servico-backoffice
-status: a fazer   # a fazer | em implementação | implementada | a atualizar | obsoleta
+status: implementada   # a fazer | em implementação | implementada | a atualizar | obsoleta
 prontidao: pronta   # gerado
-responsavel: 
+responsavel: Claude
 rf: RF-BKO-ACESSO-002
 componente: servico-backoffice
 deriva_de: [01-requisitos-funcionais/05-backoffice/capacidades/acesso-de-operadores/historias-de-usuario, 10-revisoes-de-requisitos/05-backoffice]
 afeta: [servico-backoffice]
-base: 3058edd7f8f673de
+base: 6fdc65038bb92433
 atualizado: 2026-12-24
 ---
 
@@ -24,7 +24,7 @@ _Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numer
 
 | Verificação | Situação | Detalhe |
 |---|---|---|
-| RF aprovado na revisão (sem mudança depois) | ✅ | aprovado na rodada 2026-12-13-r01 (2026-12-13) |
+| RF aprovado na revisão (sem mudança depois) | ✅ | aprovado na rodada 2026-12-24-r18 (2026-12-24) |
 | Auditoria de prontidão do RF | ✅ | sem falhas |
 | Schemas dos contratos em `codigo/contratos` | ✅ | 2 publicados |
 
@@ -82,7 +82,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 |---|---|---|
 | RF | `RF-BKO-ACESSO-002` | `9720a7a51ecc2014` |
 | Cenário | `Configuração obrigatória` | `6fcfbf1c71cc95e2` |
-| Cenário | `Convite vencido` | `9c4705f85ed2d018` |
+| Cenário | `Convite vencido` | `683d1461a44d6530` |
 | Cenário | `Desistir no meio` | `60a4ca37755f22bc` |
 | RN | `RN-BKO-ACESSO-002` | `e3b80cfda8c9176a` |
 | RN | `RN-BKO-ACESSO-006` | `138e8227f643a5f4` |
@@ -102,3 +102,5 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 |---|---|---|
 | 2026-12-24 | criada | gerada a partir do RF aprovado |
 | 2026-12-24 | base alterada | Contrato `codigo/contratos/backoffice/admin/commands/AdminInviteOperator.v1.json` (ca72f64e→919b5239) |
+| 2026-12-24 | base alterada | Cenário `Convite vencido` (9c4705f8→683d1461) |
+| 2026-12-24 | status a fazer → implementada | Claude |

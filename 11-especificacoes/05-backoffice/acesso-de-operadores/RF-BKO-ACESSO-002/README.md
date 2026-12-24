@@ -11,7 +11,7 @@ atualizado: 2026-12-24
 
 _Gerado por `11-especificacoes/_ferramentas/especificacao.py`; não edite à mão._
 
-Requisito: [RF-BKO-ACESSO-002](../../../../01-requisitos-funcionais/05-backoffice/capacidades/acesso-de-operadores/historias-de-usuario/README.md#rf-bko-acesso-002--primeiro-acesso-cadastrar-passkey-e-método-de-reserva) · capacidade `acesso-de-operadores` · revisão: aprovado em 2026-12-13-r01 · registro de validação: `06-qualidade/validacoes/05-backoffice/acesso-de-operadores/RF-BKO-ACESSO-002.md`
+Requisito: [RF-BKO-ACESSO-002](../../../../01-requisitos-funcionais/05-backoffice/capacidades/acesso-de-operadores/historias-de-usuario/README.md#rf-bko-acesso-002--primeiro-acesso-cadastrar-passkey-e-método-de-reserva) · capacidade `acesso-de-operadores` · revisão: aprovado em 2026-12-24-r18 · registro de validação: `06-qualidade/validacoes/05-backoffice/acesso-de-operadores/RF-BKO-ACESSO-002.md`
 
 ## Specs por componente
 

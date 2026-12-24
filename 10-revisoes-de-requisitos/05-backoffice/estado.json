@@ -1979,6 +1979,20 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "03b941141e331257"
+        },
+        {
+          "rodada": "2026-12-24-r17",
+          "data": "2026-12-24",
+          "revisor": "Coordenador do projeto, por delegação do Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-1211: a tela já mostra a explicação que o caso C03 passou a citar",
+          "divergencias": [
+            "DIV-1210"
+          ],
+          "hash": "03b941141e331257",
+          "hash_anterior": "03b941141e331257",
+          "feedback": "correção mecânica (DEC-1211: a tela já mostra a explicação que o caso C03 passou a citar); DIV-1210"
         }
       ],
       "decisao": "aprovado",
@@ -1989,7 +2003,7 @@
       "hash": "03b941141e331257",
       "rfs_hash": {
         "RF-BKO-ACESSO-001": "81f0d902de270db9",
-        "RF-BKO-ACESSO-002": "acc525e1fa853d2c",
+        "RF-BKO-ACESSO-002": "b10ff7f0d0b60952",
         "RF-BKO-ACESSO-003": "605d34abeed69383",
         "RF-BKO-ACESSO-004": "881e1c8b3f56d07c",
         "RF-BKO-ACESSO-005": "0f80f56c3103acf4",
@@ -4453,23 +4467,23 @@
     },
     {
       "data": "2026-12-24",
-      "gerado_em": "2026-12-24T01:35:51",
-      "total_rf": 62,
-      "prontos": 62,
+      "gerado_em": "2026-12-24T14:10:53",
+      "total_rf": 63,
+      "prontos": 63,
       "percentual": 100.0,
       "bloqueios": 0,
       "arquivo": "2026-12-24-auditoria.html",
       "aprovados": {
         "MOD": 1,
         "PQ": 13,
-        "RF": 62,
+        "RF": 63,
         "CAP": 9,
         "ART": 2,
-        "CT": 62,
+        "CT": 63,
         "TELA": 9,
         "FLUXO": 3,
-        "COMP": 16,
-        "ADR": 13
+        "COMP": 17,
+        "ADR": 14
       }
     }
   ]
