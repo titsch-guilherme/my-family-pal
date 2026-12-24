@@ -60,7 +60,7 @@ describe('approving an action of the MCP (RF-BKO-MCP-004)', () => {
     await expectAccessible();
   });
 
-  it('[RF-BKO-MCP-004] C03 Irreversível pede a pessoa: asks for the passkey and finishes on the way back', async () => {
+  it('[RF-BKO-MCP-004] C03 [RF-BKO-ACESSO-004] C04 Pelo MCP: asks for the passkey and finishes on the way back', async () => {
     const session = createDevSessionProvider();
     const signIn = vi.spyOn(session, 'signIn').mockResolvedValue(undefined as never);
     const { answer, approvals } = api({ approve: [problem(401, 'reauth_required')] });
