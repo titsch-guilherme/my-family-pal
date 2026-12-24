@@ -7,7 +7,7 @@ rf: RF-TAR-AGENDA-001
 componente: web-app
 deriva_de: [01-requisitos-funcionais/08-tarefas-e-calendario/capacidades/agendas-externas/historias-de-usuario, 10-revisoes-de-requisitos/08-tarefas-e-calendario]
 afeta: [web-app]
-base: 9af9d1e742be6115
+base: 83cdeb8d89a493db
 atualizado: 2026-12-24
 ---
 
@@ -321,7 +321,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | RN | `RN-TAR-AGENDA-002` | `579bef0f161069eb` |
 | RN | `RN-TAR-AGENDA-003` | `e8e8d16d073d97d0` |
 | Contrato | `codigo/contratos/planner/commands/FinishCalendarConnection.v1.json` | `4e9ae6d76b400162` |
-| Contrato | `codigo/contratos/planner/commands/StartCalendarConnection.v1.json` | `d5c85da3415aceeb` |
+| Contrato | `codigo/contratos/planner/commands/StartCalendarConnection.v1.json` | `02b7077c15b8dd2e` |
 | Contrato | `codigo/contratos/planner/events/CalendarAccountConnected.v1.json` | `44aa2e1816178b02` |
 | Tela | `tarefas-e-calendario/AgendasConectadas` | `0addf9a6915e2d94` |
 | Componente | `ActionDock` | `d67f7589857e9fd0` |
@@ -353,3 +353,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | Data | Evento | Detalhe |
 |---|---|---|
 | 2026-12-24 | criada | gerada a partir do RF aprovado |
+| 2026-12-24 | base alterada | Contrato `codigo/contratos/planner/commands/StartCalendarConnection.v1.json` (d5c85da3→02b7077c) |

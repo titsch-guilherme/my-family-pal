@@ -7,7 +7,7 @@ rf: RF-TAR-HABITO-004
 componente: app-ios
 deriva_de: [01-requisitos-funcionais/08-tarefas-e-calendario/capacidades/habitos-e-cronometro/historias-de-usuario, 10-revisoes-de-requisitos/08-tarefas-e-calendario]
 afeta: [app-ios]
-base: 72628dc81d168a1e
+base: 20a0c72bf73dd6fb
 atualizado: 2026-12-24
 ---
 
@@ -274,7 +274,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | RN | `RN-TAR-HABITO-008` | `65bbefbcfe939839` |
 | RN | `RN-TAR-HABITO-009` | `bcaa2d4266e1c7ed` |
 | RN | `RN-TAR-HABITO-010` | `d60a80cf3b091a34` |
-| Contrato | `codigo/contratos/planner/commands/CompleteTaskOccurrence.v1.json` | `fc52644c2a2de9de` |
+| Contrato | `codigo/contratos/planner/commands/CompleteTaskOccurrence.v1.json` | `f9902715ccd367d0` |
 | Tela | `tarefas-e-calendario/Cronometro` | `699336c1ea838a39` |
 | Componente | `ActionDock` | `d67f7589857e9fd0` |
 | Componente | `Button` | `14619664fcc3d575` |
@@ -296,3 +296,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | Data | Evento | Detalhe |
 |---|---|---|
 | 2026-12-24 | criada | gerada a partir do RF aprovado |
+| 2026-12-24 | base alterada | Contrato `codigo/contratos/planner/commands/CompleteTaskOccurrence.v1.json` (fc52644c→f9902715) |

@@ -7,7 +7,7 @@ rf: RF-TAR-CHORE-006
 componente: app-ios
 deriva_de: [01-requisitos-funcionais/08-tarefas-e-calendario/capacidades/tarefas-domesticas/historias-de-usuario, 10-revisoes-de-requisitos/08-tarefas-e-calendario]
 afeta: [app-ios]
-base: 6d8d0483ff532189
+base: 5e98e9176f8e35fd
 atualizado: 2026-12-24
 ---
 
@@ -274,7 +274,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Cenário | `Pendência individual` | `433e50b8c5da1104` |
 | Cenário | `Uma para cada` | `115c11698be9046d` |
 | RN | `RN-TAR-CHORE-014` | `0273a7a0560bf44d` |
-| Contrato | `codigo/contratos/planner/commands/CompleteTaskOccurrence.v1.json` | `fc52644c2a2de9de` |
+| Contrato | `codigo/contratos/planner/commands/CompleteTaskOccurrence.v1.json` | `f9902715ccd367d0` |
 | Contrato | `codigo/contratos/planner/commands/CreateChore.v1.json` | `fe64695f38cfbdfe` |
 | Tela | `tarefas-e-calendario/FormularioTarefa` | `d990e1dfafaff174` |
 | Componente | `ActionDock` | `d67f7589857e9fd0` |
@@ -305,3 +305,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | Data | Evento | Detalhe |
 |---|---|---|
 | 2026-12-24 | criada | gerada a partir do RF aprovado |
+| 2026-12-24 | base alterada | Contrato `codigo/contratos/planner/commands/CompleteTaskOccurrence.v1.json` (fc52644c→f9902715) |

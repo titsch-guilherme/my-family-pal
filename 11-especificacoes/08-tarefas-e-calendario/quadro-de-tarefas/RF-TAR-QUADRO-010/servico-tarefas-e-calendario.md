@@ -7,7 +7,7 @@ rf: RF-TAR-QUADRO-010
 componente: servico-tarefas-e-calendario
 deriva_de: [01-requisitos-funcionais/08-tarefas-e-calendario/capacidades/quadro-de-tarefas/historias-de-usuario, 10-revisoes-de-requisitos/08-tarefas-e-calendario]
 afeta: [servico-tarefas-e-calendario]
-base: d8d9077f7c5a16d8
+base: 3b0e95ce11341b7b
 atualizado: 2026-12-24
 ---
 
@@ -88,7 +88,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Cenário | `Uma vez por dia` | `7ed2cf3a9af1a792` |
 | Cenário | `Última tarefa do dia` | `1ac1cab36cb8e24a` |
 | RN | `RN-TAR-QUADRO-018` | `256aefb8e48c0086` |
-| Contrato | `codigo/contratos/planner/commands/CompleteTaskOccurrence.v1.json` | `fc52644c2a2de9de` |
+| Contrato | `codigo/contratos/planner/commands/CompleteTaskOccurrence.v1.json` | `f9902715ccd367d0` |
 | Contrato | `codigo/contratos/planner/events/TaskDayCompleted.v1.json` | `39b52da73b7958f9` |
 <!-- gerado:fim -->
 
@@ -103,3 +103,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | Data | Evento | Detalhe |
 |---|---|---|
 | 2026-12-24 | criada | gerada a partir do RF aprovado |
+| 2026-12-24 | base alterada | Contrato `codigo/contratos/planner/commands/CompleteTaskOccurrence.v1.json` (fc52644c→f9902715) |

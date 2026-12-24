@@ -7,7 +7,7 @@ rf: RF-TAR-AGENDA-005
 componente: web-app
 deriva_de: [01-requisitos-funcionais/08-tarefas-e-calendario/capacidades/agendas-externas/historias-de-usuario, 10-revisoes-de-requisitos/08-tarefas-e-calendario]
 afeta: [web-app]
-base: e1e1f24d0054aa25
+base: 2dffca7a18dc13be
 atualizado: 2026-12-24
 ---
 
@@ -449,9 +449,9 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Cenário | `Reconectar` | `cf79a8c787d2b670` |
 | RN | `RN-TAR-AGENDA-011` | `65892bb61243cf9b` |
 | Contrato | `codigo/contratos/planner/commands/FinishCalendarConnection.v1.json` | `4e9ae6d76b400162` |
-| Contrato | `codigo/contratos/planner/commands/StartCalendarConnection.v1.json` | `d5c85da3415aceeb` |
-| Contrato | `codigo/contratos/planner/commands/SubscribeCalendarLink.v1.json` | `d1f8450d5d46ed3c` |
-| Contrato | `codigo/contratos/planner/events/CalendarConnectionBroken.v1.json` | `6d22ec3a5f5956ba` |
+| Contrato | `codigo/contratos/planner/commands/StartCalendarConnection.v1.json` | `02b7077c15b8dd2e` |
+| Contrato | `codigo/contratos/planner/commands/SubscribeCalendarLink.v1.json` | `29d938c2b86c93ad` |
+| Contrato | `codigo/contratos/planner/events/CalendarConnectionBroken.v1.json` | `746cbecdf8ba303b` |
 | Contrato | `codigo/contratos/planner/queries/ListCalendarConnections.v1.json` | `2662408a165caedf` |
 | Tela | `tarefas-e-calendario/AgendasConectadas` | `0addf9a6915e2d94` |
 | Tela | `tarefas-e-calendario/Calendario` | `e26bc6f0f8a74509` |
@@ -488,3 +488,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | Data | Evento | Detalhe |
 |---|---|---|
 | 2026-12-24 | criada | gerada a partir do RF aprovado |
+| 2026-12-24 | base alterada | Contrato `codigo/contratos/planner/commands/StartCalendarConnection.v1.json` (d5c85da3→02b7077c); Contrato `codigo/contratos/planner/commands/SubscribeCalendarLink.v1.json` (d1f8450d→29d938c2); Contrato `codigo/contratos/planner/events/CalendarConnectionBroken.v1.json` (6d22ec3a→746cbecd) |

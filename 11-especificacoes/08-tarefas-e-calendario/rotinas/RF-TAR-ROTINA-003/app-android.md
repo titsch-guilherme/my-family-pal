@@ -7,7 +7,7 @@ rf: RF-TAR-ROTINA-003
 componente: app-android
 deriva_de: [01-requisitos-funcionais/08-tarefas-e-calendario/capacidades/rotinas/historias-de-usuario, 10-revisoes-de-requisitos/08-tarefas-e-calendario]
 afeta: [app-android]
-base: 6c1aca9d417f4ad9
+base: 0977f187f33f12e4
 atualizado: 2026-12-24
 ---
 
@@ -280,7 +280,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Cenário | `Cada um marca a sua` | `bc69d3f4abddac33` |
 | Cenário | `Tirar um membro` | `e18a27983d9d2b26` |
 | RN | `RN-TAR-ROTINA-007` | `04f715bcdd28e857` |
-| Contrato | `codigo/contratos/planner/commands/CompleteTaskOccurrence.v1.json` | `fc52644c2a2de9de` |
+| Contrato | `codigo/contratos/planner/commands/CompleteTaskOccurrence.v1.json` | `f9902715ccd367d0` |
 | Contrato | `codigo/contratos/planner/commands/CreateRoutine.v1.json` | `34046f14258c223a` |
 | Tela | `tarefas-e-calendario/FormularioTarefa` | `d990e1dfafaff174` |
 | Componente | `ActionDock` | `d67f7589857e9fd0` |
@@ -311,3 +311,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | Data | Evento | Detalhe |
 |---|---|---|
 | 2026-12-24 | criada | gerada a partir do RF aprovado |
+| 2026-12-24 | base alterada | Contrato `codigo/contratos/planner/commands/CompleteTaskOccurrence.v1.json` (fc52644c→f9902715) |

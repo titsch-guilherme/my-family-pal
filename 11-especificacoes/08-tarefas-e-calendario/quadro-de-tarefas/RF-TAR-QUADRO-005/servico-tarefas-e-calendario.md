@@ -7,7 +7,7 @@ rf: RF-TAR-QUADRO-005
 componente: servico-tarefas-e-calendario
 deriva_de: [01-requisitos-funcionais/08-tarefas-e-calendario/capacidades/quadro-de-tarefas/historias-de-usuario, 10-revisoes-de-requisitos/08-tarefas-e-calendario]
 afeta: [servico-tarefas-e-calendario]
-base: 222ccbc41deff314
+base: 50ce5a6c650b8a15
 atualizado: 2026-12-24
 ---
 
@@ -101,7 +101,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | RN | `RN-TAR-QUADRO-011` | `9b144b73721a7b49` |
 | RN | `RN-TAR-QUADRO-012` | `4546c39752440606` |
 | RN | `RN-TAR-QUADRO-013` | `e120ca7a1e1b0834` |
-| Contrato | `codigo/contratos/planner/commands/CompleteTaskOccurrence.v1.json` | `fc52644c2a2de9de` |
+| Contrato | `codigo/contratos/planner/commands/CompleteTaskOccurrence.v1.json` | `f9902715ccd367d0` |
 | Contrato | `codigo/contratos/planner/commands/ReopenTaskOccurrence.v1.json` | `ebcad12e4181b5df` |
 | Contrato | `codigo/contratos/planner/events/TaskOccurrenceCompleted.v1.json` | `6c953cf0b9429135` |
 | Contrato | `codigo/contratos/planner/events/TaskOccurrenceReopened.v1.json` | `c5fbf3ed8c79b0a3` |
@@ -118,3 +118,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | Data | Evento | Detalhe |
 |---|---|---|
 | 2026-12-24 | criada | gerada a partir do RF aprovado |
+| 2026-12-24 | base alterada | Contrato `codigo/contratos/planner/commands/CompleteTaskOccurrence.v1.json` (fc52644c→f9902715) |

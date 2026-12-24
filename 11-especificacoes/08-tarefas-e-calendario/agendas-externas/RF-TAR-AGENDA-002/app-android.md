@@ -7,7 +7,7 @@ rf: RF-TAR-AGENDA-002
 componente: app-android
 deriva_de: [01-requisitos-funcionais/08-tarefas-e-calendario/capacidades/agendas-externas/historias-de-usuario, 10-revisoes-de-requisitos/08-tarefas-e-calendario]
 afeta: [app-android]
-base: 12e33fd7576d7c18
+base: 14d576bdd68ec4dc
 atualizado: 2026-12-24
 ---
 
@@ -297,7 +297,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | RN | `RN-TAR-AGENDA-001` | `be31c9bd73a49ce1` |
 | RN | `RN-TAR-AGENDA-004` | `a21c090d5e87c039` |
 | RN | `RN-TAR-AGENDA-005` | `6737299a405987a8` |
-| Contrato | `codigo/contratos/planner/commands/SubscribeCalendarLink.v1.json` | `d1f8450d5d46ed3c` |
+| Contrato | `codigo/contratos/planner/commands/SubscribeCalendarLink.v1.json` | `29d938c2b86c93ad` |
 | Contrato | `codigo/contratos/planner/events/ExternalCalendarAdded.v1.json` | `d654acac17b23448` |
 | Tela | `tarefas-e-calendario/AgendasConectadas` | `0addf9a6915e2d94` |
 | Componente | `ActionDock` | `d67f7589857e9fd0` |
@@ -329,3 +329,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | Data | Evento | Detalhe |
 |---|---|---|
 | 2026-12-24 | criada | gerada a partir do RF aprovado |
+| 2026-12-24 | base alterada | Contrato `codigo/contratos/planner/commands/SubscribeCalendarLink.v1.json` (d1f8450d→29d938c2) |

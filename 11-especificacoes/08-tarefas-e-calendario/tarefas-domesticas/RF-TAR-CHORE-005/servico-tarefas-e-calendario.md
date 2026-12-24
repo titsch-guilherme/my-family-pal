@@ -7,7 +7,7 @@ rf: RF-TAR-CHORE-005
 componente: servico-tarefas-e-calendario
 deriva_de: [01-requisitos-funcionais/08-tarefas-e-calendario/capacidades/tarefas-domesticas/historias-de-usuario, 10-revisoes-de-requisitos/08-tarefas-e-calendario]
 afeta: [servico-tarefas-e-calendario]
-base: 616b79230b481204
+base: f4aecd8d9c80c557
 atualizado: 2026-12-24
 ---
 
@@ -91,7 +91,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | RN | `RN-TAR-CHORE-012` | `3b7a1a64f9be6cd5` |
 | RN | `RN-TAR-CHORE-013` | `030271c1d28e8938` |
 | Contrato | `codigo/contratos/planner/commands/ClaimTaskOccurrence.v1.json` | `781f99abf06bd8ae` |
-| Contrato | `codigo/contratos/planner/commands/CompleteTaskOccurrence.v1.json` | `fc52644c2a2de9de` |
+| Contrato | `codigo/contratos/planner/commands/CompleteTaskOccurrence.v1.json` | `f9902715ccd367d0` |
 | Contrato | `codigo/contratos/planner/commands/CreateChore.v1.json` | `fe64695f38cfbdfe` |
 | Contrato | `codigo/contratos/planner/events/TaskOccurrenceClaimed.v1.json` | `a0fd296106fccbc7` |
 <!-- gerado:fim -->
@@ -107,3 +107,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | Data | Evento | Detalhe |
 |---|---|---|
 | 2026-12-24 | criada | gerada a partir do RF aprovado |
+| 2026-12-24 | base alterada | Contrato `codigo/contratos/planner/commands/CompleteTaskOccurrence.v1.json` (fc52644c→f9902715) |

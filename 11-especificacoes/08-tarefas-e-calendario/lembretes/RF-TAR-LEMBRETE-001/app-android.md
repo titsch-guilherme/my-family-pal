@@ -7,7 +7,7 @@ rf: RF-TAR-LEMBRETE-001
 componente: app-android
 deriva_de: [01-requisitos-funcionais/08-tarefas-e-calendario/capacidades/lembretes/historias-de-usuario, 10-revisoes-de-requisitos/08-tarefas-e-calendario]
 afeta: [app-android]
-base: 110eba55433cbb07
+base: 94d8edb89ad58f78
 atualizado: 2026-12-24
 ---
 
@@ -280,7 +280,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Cenário | `Sair da conta` | `37f91a927b21d218` |
 | RN | `RN-TAR-LEMBRETE-001` | `79ef55f1d33da791` |
 | RN | `RN-TAR-LEMBRETE-002` | `18718014dcb2dfa1` |
-| Contrato | `codigo/contratos/notifications/commands/RegisterDevice.v1.json` | `b56d4038255ec316` |
+| Contrato | `codigo/contratos/notifications/commands/RegisterDevice.v1.json` | `bac6324550c0693d` |
 | Contrato | `codigo/contratos/notifications/commands/UnregisterDevice.v1.json` | `2941f02229264c7d` |
 | Contrato | `codigo/contratos/notifications/events/DeviceRegistered.v1.json` | `8e366b514315eae6` |
 | Tela | `tarefas-e-calendario/Lembretes` | `b203b4a59064b4d3` |
@@ -310,3 +310,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | Data | Evento | Detalhe |
 |---|---|---|
 | 2026-12-24 | criada | gerada a partir do RF aprovado |
+| 2026-12-24 | base alterada | Contrato `codigo/contratos/notifications/commands/RegisterDevice.v1.json` (b56d4038→bac63245) |
