@@ -2,7 +2,7 @@
 id: VAL-RF-SAU-TREINO-019
 status: rascunho
 deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios/capacidades/treinos/historias-de-usuario]
-afeta: [servico-saude, web-app]
+afeta: [servico-saude, web-app, app-android]
 rf: RF-SAU-TREINO-019
 status_teste: em andamento   # não iniciado | em andamento | automatizado | verificado em dev | verificado em prod | regrediu
 atualizado: 2026-12-24
@@ -65,6 +65,22 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C01 Mudar os padrões | web | screenshot (Chromium) | `06-qualidade/auditorias-de-desenvolvimento/01-identidade-e-familia/roteiro-de-captura.json` | Local (Chromium) | E1 | passou |
 | C05 Responsável define os do dependente | web | screenshot (Chromium) | `06-qualidade/auditorias-de-desenvolvimento/01-identidade-e-familia/roteiro-de-captura.json` | Local (Chromium) | E1 | passou |
 | C06 Valor fora do limite | web | screenshot (Chromium) | `06-qualidade/auditorias-de-desenvolvimento/01-identidade-e-familia/roteiro-de-captura.json` | Local (Chromium) | E1 | passou |
+| C01 Mudar os padrões | and | unitário | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/RfSauTreino019Test.kt` | Local (JVM, Gradle) | E2 | passou |
+| C02 Exercício por tempo | and | unitário | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/RfSauTreino019Test.kt` | Local (JVM, Gradle) | E2 | passou |
+| C08 Exercício com cronômetro (proposta, 2026-12-24) | and | unitário | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/RfSauTreino019Test.kt` | Local (JVM, Gradle) | E2 | passou |
+| C01 Mudar os padrões | and | mockado (Compose/Robolectric + repositórios em memória) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/RfSauTreino019ScreenTest.kt` | Local (JVM, Gradle) | E2 | passou |
+| C02 Exercício por tempo | and | mockado (Compose/Robolectric + repositórios em memória) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/RfSauTreino019ScreenTest.kt` | Local (JVM, Gradle) | E2 | passou |
+| C03 Sem preferência | and | mockado (Compose/Robolectric + repositórios em memória) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/RfSauTreino019ScreenTest.kt` | Local (JVM, Gradle) | E2 | passou |
+| C04 Padrões de quem monta para outro | and | mockado (Compose/Robolectric + repositórios em memória) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/RfSauTreino019ScreenTest.kt` | Local (JVM, Gradle) | E2 | passou |
+| C05 Responsável define os do dependente | and | mockado (Compose/Robolectric + repositórios em memória) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/RfSauTreino019ScreenTest.kt` | Local (JVM, Gradle) | E2 | passou |
+| C08 Exercício com cronômetro (proposta, 2026-12-24) | and | mockado (Compose/Robolectric + repositórios em memória) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/RfSauTreino019ScreenTest.kt` | Local (JVM, Gradle) | E2 | passou |
+| C01 Mudar os padrões | and | mockado (Compose/Robolectric + repositórios em memória) | `codigo/apps/app-android/feature/family/src/test/kotlin/com/myfamilypal/feature/family/RfSauTreino019Test.kt` | Local (JVM, Gradle) | E2 | passou |
+| C05 Responsável define os do dependente | and | mockado (Compose/Robolectric + repositórios em memória) | `codigo/apps/app-android/feature/family/src/test/kotlin/com/myfamilypal/feature/family/RfSauTreino019Test.kt` | Local (JVM, Gradle) | E2 | passou |
+| C06 Valor fora do limite | and | mockado (Compose/Robolectric + repositórios em memória) | `codigo/apps/app-android/feature/family/src/test/kotlin/com/myfamilypal/feature/family/RfSauTreino019Test.kt` | Local (JVM, Gradle) | E2 | passou |
+| C07 Outro adulto não muda os padrões | and | mockado (Compose/Robolectric + repositórios em memória) | `codigo/apps/app-android/feature/family/src/test/kotlin/com/myfamilypal/feature/family/RfSauTreino019Test.kt` | Local (JVM, Gradle) | E2 | passou |
+| C01 Mudar os padrões | and | screenshot (Roborazzi) | `06-qualidade/auditorias-de-desenvolvimento/01-identidade-e-familia/roteiro-de-captura.json` | Local (Roborazzi) | E2 | passou |
+| C05 Responsável define os do dependente | and | screenshot (Roborazzi) | `06-qualidade/auditorias-de-desenvolvimento/01-identidade-e-familia/roteiro-de-captura.json` | Local (Roborazzi) | E2 | passou |
+| C06 Valor fora do limite | and | screenshot (Roborazzi) | `06-qualidade/auditorias-de-desenvolvimento/01-identidade-e-familia/roteiro-de-captura.json` | Local (Roborazzi) | E2 | passou |
 
 ## 2. Execuções
 
@@ -73,6 +89,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | Execução | Data | SHA | Onde | Resultado | Registro e evidência |
 |---|---|---|---|---|---|
 | E1 | 2026-12-24 | `a07f63165` | Local (Vitest; capturas no Chromium) | passou | [PR 505](https://github.com/titsch-guilherme/my-family-pal/pull/505); command-side 258, query-side 122, workouts 306, family 198, teclado 16; capturas das folhas de 99,8% a 100% |
+| E2 | 2026-12-24 | `a9526f0ac` | Local (JVM, Gradle) | passou | [PR 540](https://github.com/titsch-guilherme/my-family-pal/pull/540); unit-jvm do 03 (796), do 01 (2302) e do 00 (1300); capturas das folhas de 98,0% a 98,6% |
 
 ## 3. RNF verificados junto
 
