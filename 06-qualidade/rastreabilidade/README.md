@@ -84,7 +84,7 @@ Sem contrato: a navegação é só de cliente. Tela: componentes e telas de `05-
 
 | RF | Título | Componentes | Contratos | RNF | ADR | Tela | Teste |
 |---|---|---|---|---|---|---|---|
-| RF-IDF-FAMILIA-001 | Criar a primeira família | and, ios, web, id-fam | CMD-CreateFamily, EVT-FamilyCreated, EVT-MemberJoined | RNF-CQRS-DISP-001 | ADR-0015, ADR-0019 | 2 | AUT 12/12 ⚠ revalidar (1) ([registro](../validacoes/01-identidade-e-familia/gestao-de-familia/RF-IDF-FAMILIA-001.md)) |
+| RF-IDF-FAMILIA-001 | Criar a primeira família | and, ios, web, id-fam | CMD-CreateFamily, EVT-FamilyCreated, EVT-MemberJoined | RNF-CQRS-DISP-001 | ADR-0015, ADR-0019 | 2 | AUT 12/12 ([registro](../validacoes/01-identidade-e-familia/gestao-de-familia/RF-IDF-FAMILIA-001.md)) |
 | RF-IDF-FAMILIA-002 | Tela Família (gerenciar membros) | and, ios, web, id-fam | QRY-GetFamily, QRY-ListFamilyMembers, QRY-ListPendingInvites | RNF-DESEMP-001, RNF-CQRS-CONS-001 | ADR-0020 | 3 `admin`, `membro`; 9 | AUT 13/13 ⚠ revalidar (6) ([registro](../validacoes/01-identidade-e-familia/gestao-de-familia/RF-IDF-FAMILIA-002.md)) |
 | RF-IDF-FAMILIA-003 | Nome da família | and, ios, web, id-fam | CMD-RenameFamily, EVT-FamilyRenamed | RNF-CQRS-SEG-001 | ADR-0018 | 3 `renomear`; campo em 2; sobrelinha da TopBar em 3 e 9 | AUT 9/9 ⚠ revalidar (1) ([registro](../validacoes/01-identidade-e-familia/gestao-de-familia/RF-IDF-FAMILIA-003.md)) |
 | RF-IDF-FAMILIA-004 | Promover membro a administrador | and, ios, web, id-fam | CMD-ChangeMemberRole, EVT-MemberRoleChanged | RNF-CQRS-SEG-001, RNF-SEG-008 | ADR-0015 | 7 `adminVeMembro`, `confirmarPromover` | AUT 10/10 ⚠ revalidar (5) ([registro](../validacoes/01-identidade-e-familia/gestao-de-familia/RF-IDF-FAMILIA-004.md)) |

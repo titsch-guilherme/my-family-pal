@@ -10,7 +10,7 @@ atualizado: 2026-12-23
 
 Índice **gerado** por `validacao.py indice` (não edite à mão). Um registro por RF, na pasta da capacidade. Formato e processo: [`06-qualidade/validacoes`](../README.md).
 
-Registros: 56 de 65 RFs; a revalidar: 44.
+Registros: 56 de 65 RFs; a revalidar: 43.
 
 ### `autenticacao-email-senha`
 
@@ -83,7 +83,7 @@ Registros: 56 de 65 RFs; a revalidar: 44.
 
 | RF | Título | Status de teste | Critérios cobertos | Última execução | Registro |
 |---|---|---|---|---|---|
-| RF-IDF-FAMILIA-001 | Criar a primeira família | automatizado ⚠ revalidar (1 artefato(s)) | 12/12 | E8 2026-12-17 `b47abb5` dev: Playwright no Chromium: passou | [RF-IDF-FAMILIA-001.md](gestao-de-familia/RF-IDF-FAMILIA-001.md) |
+| RF-IDF-FAMILIA-001 | Criar a primeira família | automatizado | 12/12 | E10 2026-12-23 `1ee840f` dev: Maestro no emulador Android: passou | [RF-IDF-FAMILIA-001.md](gestao-de-familia/RF-IDF-FAMILIA-001.md) |
 | RF-IDF-FAMILIA-002 | Tela Família (gerenciar membros) | automatizado ⚠ revalidar (6 artefato(s)) | 13/13 | E10 2026-12-17 `879c7c6` Local macOS: Vitest, swift test e capturas no simulador (iOS): passou | [RF-IDF-FAMILIA-002.md](gestao-de-familia/RF-IDF-FAMILIA-002.md) |
 | RF-IDF-FAMILIA-003 | Nome da família | automatizado ⚠ revalidar (1 artefato(s)) | 9/9 | E10 2026-12-17 `2d8cd11` Local macOS: swift test e capturas no simulador (iOS): passou | [RF-IDF-FAMILIA-003.md](gestao-de-familia/RF-IDF-FAMILIA-003.md) |
 | RF-IDF-FAMILIA-004 | Promover membro a administrador | automatizado ⚠ revalidar (5 artefato(s)) | 10/10 | E5 2026-12-17 `2d8cd11` Local macOS: Vitest, swift test e capturas no simulador (iOS) e no Playwright (web): passou | [RF-IDF-FAMILIA-004.md](gestao-de-familia/RF-IDF-FAMILIA-004.md) |
