@@ -1,0 +1,53 @@
+{
+  "modulo": "09-onboarding",
+  "sha": "f7c891ce3",
+  "base": "",
+  "gerado_em": "2026-12-24T04:19:16",
+  "telas": {
+    "ApresentacaoModulos": {
+      "hash": "d5f32b9660a9c1fd",
+      "por_tamanho": {
+        "compact": {
+          "nav": "sem",
+          "paineis": 1,
+          "grade": 1,
+          "dock": "",
+          "estados_diferentes": 0
+        },
+        "medium": {
+          "nav": "sem",
+          "paineis": 1,
+          "grade": 1,
+          "dock": "",
+          "estados_diferentes": 0
+        },
+        "expanded": {
+          "nav": "sem",
+          "paineis": 1,
+          "grade": 1,
+          "dock": "",
+          "estados_diferentes": 0
+        },
+        "large": {
+          "nav": "sem",
+          "paineis": 1,
+          "grade": 1,
+          "dock": "",
+          "estados_diferentes": 0
+        }
+      },
+      "mudou": {}
+    }
+  },
+  "escopo": {},
+  "achados": [],
+  "aceitos": [],
+  "resumo": {
+    "telas": 1,
+    "celulas": 52,
+    "telas_mudadas": 0,
+    "bloqueios": 0,
+    "conferir": 0,
+    "aceitos": 0
+  }
+}

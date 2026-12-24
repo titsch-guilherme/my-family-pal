@@ -19,3 +19,10 @@ relatorios-standalone/
 # GOOGLE_SERVICES_JSON_BASE64; locally codigo/apps/scripts/firebase-config.sh dev|prod fetches them.
 codigo/apps/app-android/app/src/*/google-services.json
 codigo/apps/app-ios/Firebase/*/GoogleService-Info.plist
+
+# Generated indexes (DEC-1360): each clone generates its own with 07-devops/ci-cd/_ferramentas/gerar_indices.py
+/08-governanca/decisoes-vigentes.md
+/06-qualidade/validacoes/[0-9][0-9]-*/README.md
+/10-revisoes-de-requisitos/[0-9][0-9]-*/README.md
+/11-especificacoes/[0-9][0-9]-*/README.md
+/11-especificacoes/[0-9][0-9]-*/_por-componente/

@@ -22,6 +22,10 @@
       "plataforma": "android",
       "res": "codigo/apps/app-android/feature/home/src/main/res"
     },
+    "android:onboarding": {
+      "plataforma": "android",
+      "res": "codigo/apps/app-android/feature/onboarding/src/main/res"
+    },
     "android:menu": {
       "plataforma": "android",
       "res": "codigo/apps/app-android/feature/menu/src/main/res"
@@ -62,6 +66,11 @@
     "ios:home": {
       "plataforma": "ios",
       "arquivo": "codigo/apps/app-ios/Packages/Features/Home/Sources/MFPFeatureHome/Adapters/Inbound/Strings.swift",
+      "enum": "T"
+    },
+    "ios:onboarding": {
+      "plataforma": "ios",
+      "arquivo": "codigo/apps/app-ios/Packages/Features/Onboarding/Sources/MFPFeatureOnboarding/Adapters/Inbound/Strings.swift",
       "enum": "T"
     },
     "ios:menu": {
@@ -111,6 +120,10 @@
     "web:home": {
       "plataforma": "web",
       "arquivo": "codigo/apps/web-app/modules/home/src/adapters/inbound/ui/texts.generated.ts"
+    },
+    "web:onboarding": {
+      "plataforma": "web",
+      "arquivo": "codigo/apps/web-app/modules/onboarding/src/adapters/inbound/ui/texts.generated.ts"
     },
     "web:menu": {
       "plataforma": "web",
@@ -595,6 +608,16 @@
       "descricao": "Backoffice: operadores e clientes.",
       "telas": [
         "backoffice/Operadores"
+      ]
+    },
+    "onboarding": {
+      "descricao": "Apresentação animada dos módulos na primeira instalação e novidades depois de uma atualização.",
+      "capacidades": [
+        "CAP-ONB-MODULOS",
+        "CAP-ONB-NOVIDADE"
+      ],
+      "telas": [
+        "onboarding/ApresentacaoModulos"
       ]
     }
   },
@@ -8950,7 +8973,7 @@
     },
     "foods.menuMealsHint": {
       "en-US": "The menu can suggest {name} in the marked meals, in the default measure. With none marked, it only goes in through the diary.",
-      "pt-BR": "O cardápio pode sugerir o {name} nas refeições marcadas, na medida padrão. Sem nenhuma marcada, ele só entra pelo diário.",
+      "pt-BR": "O cardápio pode sugerir {name} nas refeições marcadas, na medida padrão. Sem nenhuma marcada, ele só entra pelo diário.",
       "parametros": [
         "name"
       ],
@@ -27508,6 +27531,305 @@
       "pt-BR": "Confira o endereço ou escolha uma opção do menu.",
       "destinos": [
         "web:admin-shell"
+      ]
+    },
+    "onboarding.dialogLabel": {
+      "en-US": "Get to know the app",
+      "pt-BR": "Conheça o app",
+      "destinos": [
+        "android:onboarding",
+        "ios:onboarding",
+        "web:onboarding"
+      ],
+      "nota": "Nome acessível da apresentação, lido pelo leitor de tela ao abrir."
+    },
+    "onboarding.continue": {
+      "en-US": "Continue",
+      "pt-BR": "Continuar",
+      "destinos": [
+        "android:onboarding",
+        "ios:onboarding",
+        "web:onboarding"
+      ]
+    },
+    "onboarding.start": {
+      "en-US": "Get started",
+      "pt-BR": "Começar",
+      "destinos": [
+        "android:onboarding",
+        "ios:onboarding",
+        "web:onboarding"
+      ],
+      "nota": "Ação da última página da primeira apresentação."
+    },
+    "onboarding.skip": {
+      "en-US": "Skip",
+      "pt-BR": "Pular",
+      "destinos": [
+        "android:onboarding",
+        "ios:onboarding",
+        "web:onboarding"
+      ]
+    },
+    "onboarding.back": {
+      "en-US": "Back",
+      "pt-BR": "Voltar",
+      "destinos": [
+        "android:onboarding",
+        "ios:onboarding",
+        "web:onboarding"
+      ],
+      "nota": "Nome acessível do botão de voltar uma página."
+    },
+    "onboarding.gotIt": {
+      "en-US": "Got it",
+      "pt-BR": "Entendi",
+      "destinos": [
+        "android:onboarding",
+        "ios:onboarding",
+        "web:onboarding"
+      ],
+      "nota": "Ação da última página quando só há novidades."
+    },
+    "onboarding.progress": {
+      "en-US": "{position} of {total}",
+      "pt-BR": "{position} de {total}",
+      "parametros": [
+        "position:number",
+        "total:number"
+      ],
+      "destinos": [
+        "android:onboarding",
+        "ios:onboarding",
+        "web:onboarding"
+      ]
+    },
+    "onboarding.progressLabel": {
+      "en-US": "Tour progress",
+      "pt-BR": "Progresso da apresentação",
+      "destinos": [
+        "android:onboarding",
+        "ios:onboarding",
+        "web:onboarding"
+      ],
+      "nota": "Nome acessível da barra de progresso."
+    },
+    "onboarding.progressValue": {
+      "en-US": "Page {position} of {total}",
+      "pt-BR": "Página {position} de {total}",
+      "parametros": [
+        "position:number",
+        "total:number"
+      ],
+      "destinos": [
+        "android:onboarding",
+        "ios:onboarding",
+        "web:onboarding"
+      ],
+      "nota": "Lido pelo leitor de tela."
+    },
+    "onboarding.newsIn": {
+      "en-US": "New in {module}",
+      "pt-BR": "Novidade em {module}",
+      "parametros": [
+        "module"
+      ],
+      "destinos": [
+        "android:onboarding",
+        "ios:onboarding",
+        "web:onboarding"
+      ],
+      "nota": "module é o nome do módulo (onboarding.*.name). Uma novidade na página."
+    },
+    "onboarding.manyNewsIn": {
+      "en-US": "New in {module}",
+      "pt-BR": "Novidades em {module}",
+      "parametros": [
+        "module"
+      ],
+      "destinos": [
+        "android:onboarding",
+        "ios:onboarding",
+        "web:onboarding"
+      ],
+      "nota": "module é o nome do módulo (onboarding.*.name). Duas ou três novidades na página."
+    },
+    "onboarding.newsTitle": {
+      "en-US": "What changed here",
+      "pt-BR": "O que mudou por aqui",
+      "destinos": [
+        "android:onboarding",
+        "ios:onboarding",
+        "web:onboarding"
+      ],
+      "nota": "Título da página com duas ou três novidades do mesmo módulo."
+    },
+    "onboarding.newBadge": {
+      "en-US": "New",
+      "pt-BR": "Novo",
+      "destinos": [
+        "android:onboarding",
+        "ios:onboarding",
+        "web:onboarding"
+      ],
+      "nota": "Etiqueta de um módulo que chegou depois da primeira apresentação."
+    },
+    "onboarding.welcome.title": {
+      "en-US": "Your whole home in one place",
+      "pt-BR": "A casa inteira num lugar só",
+      "destinos": [
+        "android:onboarding",
+        "ios:onboarding",
+        "web:onboarding"
+      ]
+    },
+    "onboarding.welcome.body": {
+      "en-US": "Take a minute to see what the app does for your family.",
+      "pt-BR": "Conheça em um minuto o que o app faz pela sua família.",
+      "destinos": [
+        "android:onboarding",
+        "ios:onboarding",
+        "web:onboarding"
+      ]
+    },
+    "onboarding.family.name": {
+      "en-US": "Family",
+      "pt-BR": "Família",
+      "destinos": [
+        "android:onboarding",
+        "ios:onboarding",
+        "web:onboarding"
+      ],
+      "nota": "Nome do módulo, igual ao da navegação."
+    },
+    "onboarding.family.title": {
+      "en-US": "Everyone has a place",
+      "pt-BR": "Cada um tem o seu lugar",
+      "destinos": [
+        "android:onboarding",
+        "ios:onboarding",
+        "web:onboarding"
+      ]
+    },
+    "onboarding.family.body": {
+      "en-US": "Adults sign in with their own account. Kids have a profile that the adults look after.",
+      "pt-BR": "Adultos entram com a própria conta. As crianças têm um perfil cuidado pelos adultos.",
+      "destinos": [
+        "android:onboarding",
+        "ios:onboarding",
+        "web:onboarding"
+      ]
+    },
+    "onboarding.nutrition.name": {
+      "en-US": "Food",
+      "pt-BR": "Alimentação",
+      "destinos": [
+        "android:onboarding",
+        "ios:onboarding",
+        "web:onboarding"
+      ],
+      "nota": "Nome do módulo, igual ao da navegação."
+    },
+    "onboarding.nutrition.title": {
+      "en-US": "Dinner is already sorted",
+      "pt-BR": "O jantar já está resolvido",
+      "destinos": [
+        "android:onboarding",
+        "ios:onboarding",
+        "web:onboarding"
+      ]
+    },
+    "onboarding.nutrition.body": {
+      "en-US": "Plan the week's menu with your own recipes and log what each person ate.",
+      "pt-BR": "Monte o cardápio da semana com as receitas da casa e registre o que cada um comeu.",
+      "destinos": [
+        "android:onboarding",
+        "ios:onboarding",
+        "web:onboarding"
+      ]
+    },
+    "onboarding.health.name": {
+      "en-US": "Health",
+      "pt-BR": "Saúde",
+      "destinos": [
+        "android:onboarding",
+        "ios:onboarding",
+        "web:onboarding"
+      ],
+      "nota": "Nome do módulo, igual ao da navegação."
+    },
+    "onboarding.health.title": {
+      "en-US": "Train without losing count",
+      "pt-BR": "Treine sem perder a conta",
+      "destinos": [
+        "android:onboarding",
+        "ios:onboarding",
+        "web:onboarding"
+      ]
+    },
+    "onboarding.health.body": {
+      "en-US": "Follow your workout set by set and watch your goals move forward.",
+      "pt-BR": "Siga o treino série por série e veja seus objetivos avançarem.",
+      "destinos": [
+        "android:onboarding",
+        "ios:onboarding",
+        "web:onboarding"
+      ]
+    },
+    "onboarding.tasksCalendar.name": {
+      "en-US": "Tasks and calendar",
+      "pt-BR": "Tarefas e calendário",
+      "destinos": [
+        "android:onboarding",
+        "ios:onboarding",
+        "web:onboarding"
+      ],
+      "nota": "Nome do módulo, igual ao da navegação."
+    },
+    "onboarding.tasksCalendar.title": {
+      "en-US": "The week, where everyone can see it",
+      "pt-BR": "A semana à vista de todos",
+      "destinos": [
+        "android:onboarding",
+        "ios:onboarding",
+        "web:onboarding"
+      ]
+    },
+    "onboarding.tasksCalendar.body": {
+      "en-US": "Routines, chores and events live together, so nobody has to remember it all alone.",
+      "pt-BR": "Rotinas, tarefas da casa e compromissos ficam juntos, e ninguém precisa lembrar de tudo sozinho.",
+      "destinos": [
+        "android:onboarding",
+        "ios:onboarding",
+        "web:onboarding"
+      ]
+    },
+    "onboarding.assistant.name": {
+      "en-US": "Assistant",
+      "pt-BR": "Assistente",
+      "destinos": [
+        "android:onboarding",
+        "ios:onboarding",
+        "web:onboarding"
+      ],
+      "nota": "Nome do módulo, igual ao da navegação."
+    },
+    "onboarding.assistant.title": {
+      "en-US": "Just ask",
+      "pt-BR": "É só pedir",
+      "destinos": [
+        "android:onboarding",
+        "ios:onboarding",
+        "web:onboarding"
+      ]
+    },
+    "onboarding.assistant.body": {
+      "en-US": "Say what you need in your own words. The assistant does it, and checks with you before important changes.",
+      "pt-BR": "Escreva o que precisa, do seu jeito. O assistente faz e confirma antes das mudanças importantes.",
+      "destinos": [
+        "android:onboarding",
+        "ios:onboarding",
+        "web:onboarding"
       ]
     }
   }
