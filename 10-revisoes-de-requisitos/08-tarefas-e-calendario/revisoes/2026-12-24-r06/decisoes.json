@@ -1,0 +1,27 @@
+{
+  "formato": "mfp-revisao/1",
+  "modulo": "08-tarefas-e-calendario",
+  "rodada": "2026-12-24-r06",
+  "gerado_em": "2026-12-24T03:06:39",
+  "exportado_em": "2026-12-24T03:07:17Z",
+  "revisor": "Guilherme",
+  "comentario_geral": "Reaprovação pelo cartão de decisão na thread (\"Sim, reaprovo os dois\"), 2026-12-24 03:07 UTC: só muda o número de duas metas (DIV-1241). Arquivo montado pela thread a partir de itens.json, não exportado da página.",
+  "itens": {
+    "CAP:agendas-externas": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "cf59d2047d3a2b85",
+      "tipo": "CAP",
+      "id": "CAP-TAR-AGENDA",
+      "titulo": "agendas-externas"
+    },
+    "ADR:ADR-0088": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "52946a359758b8f6",
+      "tipo": "ADR",
+      "id": "ADR-0088",
+      "titulo": "Agendas externas somente leitura, por conta Google e por link"
+    }
+  }
+}
