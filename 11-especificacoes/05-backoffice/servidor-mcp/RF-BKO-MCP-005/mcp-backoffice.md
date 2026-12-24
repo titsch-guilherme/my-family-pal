@@ -7,7 +7,7 @@ rf: RF-BKO-MCP-005
 componente: mcp-backoffice
 deriva_de: [01-requisitos-funcionais/05-backoffice/capacidades/servidor-mcp/historias-de-usuario, 10-revisoes-de-requisitos/05-backoffice]
 afeta: [mcp-backoffice]
-base: ec8ece41e2b58945
+base: dea987d09a2ca2ac
 atualizado: 2026-12-24
 ---
 
@@ -84,7 +84,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Cenário | `Motivo obrigatório` | `22d7cd0f54fc3f15` |
 | Cenário | `Revelar pelo MCP` | `42bdeba4e7ee71d3` |
 | RN | `RN-BKO-MCP-005` | `fac6a20c98b8ab79` |
-| Contrato | `codigo/contratos/family/admin/commands/AdminRevealSensitiveData.v1.json` | `33ad5b577361d68c` |
+| Contrato | `codigo/contratos/family/admin/commands/AdminRevealSensitiveData.v1.json` | `b37f136692e5b177` |
 <!-- gerado:fim -->
 
 ## Notas de implementação
@@ -99,3 +99,5 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 |---|---|---|
 | 2026-12-24 | criada | gerada a partir do RF aprovado |
 | 2026-12-24 | status a fazer → em implementação |  |
+| 2026-12-24 | base alterada; status em implementação → a atualizar | Contrato `codigo/contratos/family/admin/commands/AdminRevealSensitiveData.v1.json` (33ad5b57→b37f1366) |
+| 2026-12-24 | status a atualizar → em implementação |  |

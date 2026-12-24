@@ -31,20 +31,26 @@ Node 26.14.0, TypeScript 7.0.2 e **Fastify 5.12.8**, arquitetura hexagonal ([ADR
 Ações: `COMMANDS`, em `scripts/generate-tools.ts`, diz quais commands o assistente usa. Cada um tem o seu cartão em `adapters/outbound/tools`: `confirmations.ts` (o que muda, antes do toque) ou `results.ts` (o que mudou, quando o contrato não pede confirmação). Um command sem cartão impede o serviço de subir. Hoje há:
 
 - **Família**: nome, papéis, convites, dependentes, perfis e, das preferências, o idioma e as unidades (`family.ts`).
-- **Saúde**: progresso, avaliação corporal, objetivos, treinos, planos, exercícios próprios e o treino já feito. Um plano inteiro sai como proposta.
+- **Saúde**: progresso, avaliação corporal, objetivos, treinos, planos, exercícios próprios, padrões de treino e o treino já feito. Um plano inteiro sai como proposta.
 - **Alimentação**: diário, metas, dieta e alergias, favoritos, cardápio da semana, alimentos da família e receitas. Gerar o cardápio da semana com pedidos. Uma refeição dita em palavras livres e uma receita por texto saem como propostas.
 
 Quem vê cada ferramenta sai da autorização do contrato: as só de administrador não vão para os outros adultos, e o dependente com conta recebe só as que o contrato abre para ele (`RN-IA-FERRAMENTAS-004`). É uma camada a mais: quem decide é o serviço dono.
 
 O que o cartão mostra vem sempre dos serviços, nunca do modelo. Para achar o registro que o modelo citou, a ferramenta pede dados que não vão no command (`LOOKUP_PARAMS`: de quem é, qual medida, qual dia). Sem `memberId`, a ação é da pessoa que conversa. O valor de saúde aparece só no cartão: o registro de ações guarda o `record` do cartão, sem ele (`RN-IA-LIMITES-015`).
 
+As quantidades dos cartões saem nas unidades da conta de quem conversa (`RN-IDF-MEMBRO-018` e `-019`), também quando o dado é de outra pessoa: peso, medidas, carga e alimentos (g e mL, ou oz e fl oz). A conversão fica em `domain/units.ts` e `labels.ts`. O command leva sempre o valor em kg, cm, g ou mL, e os nutrientes continuam em gramas.
+
+Cartões de visualização (`RF-IA-CONVERSA-016`): `view-cards.ts` diz quais consultas têm cartão (dia alimentar, cardápio da semana, treino de hoje, guia do exercício e evolução de uma medida). O cartão nasce da resposta da consulta, nas unidades e no idioma da pessoa, e entra no fim da resposta. O modelo recebe o que o cartão mostra, para não repetir. Ficam só no texto: consulta sem cartão próprio, dado ausente, mais de três cartões num pedido e o que foi lido antes de uma alteração. "Treino concluído" sai do command que conclui a sessão (`workout-session.ts`), não de uma consulta.
+
 **Propostas** (ADR-0054): as ferramentas `propose_*` (`PROPOSALS`, em `scripts/generate-tools.ts`) só montam o cartão, com tudo o que será salvo. O toque em salvar, por até 30 minutos, manda os commands do serviço dono. Se um é recusado, os anteriores são desfeitos e o cartão continua lá para outro toque. Se um fica sem resposta, ele pode ter sido gravado: nada é desfeito, o cartão mostra o que ficou salvo e outro toque continua com as mesmas chaves, sem gravar duas vezes. Quando algo fica salvo sem o resto, o serviço escreve o log `proposal.not_undone`, que aciona um alarme.
 
 **Treino em andamento** (`workout-session.ts`, `RF-IA-TREINO-*`): começar, registrar uma série, desfazer, concluir e descartar. Onde a sessão vive decide o que sai (ADR-0065): no web, os commands do serviço de saúde; nos aparelhos, um `session_action` que o app aplica. O `sessionContext` do pedido diz qual sessão está na tela e em que revisão. Se ela mudou, nada é gravado e a resposta traz o aviso `assistant.workout.stale`. Cada pedido registra no máximo uma série. Os parâmetros que o modelo vê (`WORKOUT_PARAMS`) são próprios, porque os commands pedem ids que ele não conhece. O aviso de dor (`domain/pain.ts`) vem de uma lista de palavras, como o de emergência. O `sessionContext` nunca vai para o log.
 
-Ação que depende do aparelho sai como botão (`device_action`), e nada acontece sem o toque (`RF-IA-CONVERSA-010`). A ferramenta devolve o botão em `shown`, que vai para a conversa e não para o modelo. O de compartilhar leva só o id do convite: o app pede o link a `QRY-GetInviteShareLink` no toque, e o link nunca passa pelo modelo, pela conversa guardada ou pelo registro de ações. O de abrir o leitor (`lookup_food_by_barcode` sem o número) só sai nos apps Android e iOS. O app diz qual é no cabeçalho `X-Client-Platform` (`web`, `android` ou `ios`; sem ele, `web`), e é por ele também que o idioma não é gravado a partir do iPhone (ADR-0082 §4, `DEC-1550`).
+Ação que depende do aparelho sai como botão (`device_action`), e nada acontece sem o toque (`RF-IA-CONVERSA-010`). A ferramenta devolve o botão em `shown`, que vai para a conversa e não para o modelo. O de compartilhar leva só o id do convite: o app pede o link a `QRY-GetInviteShareLink` no toque, e o link nunca passa pelo modelo, pela conversa guardada ou pelo registro de ações. O de abrir o leitor (`lookup_food_by_barcode` sem o número) só sai nos apps Android e iOS. O de escolher a foto (`pick_photo`, que não vem de um contrato) só é oferecido a adultos e onde há armazenamento de fotos. O app diz qual é no cabeçalho `X-Client-Platform` (`web`, `android` ou `ios`; sem ele, `web`), e é por ele também que o idioma não é gravado a partir do iPhone (ADR-0082 §4, `DEC-1550`).
 
 Em `update_my_preferences`, o modelo escolhe idioma e unidades por nome, e o sistema monta o command: as unidades que a pessoa não citou ficam como estavam. A ordem da navegação, os atalhos do Início, os avisos e o recorde da sequência não são parâmetros (`DEC-1551`).
+
+`list_my_assistant_actions` ("O que você fez por mim hoje?") é a única consulta do próprio serviço: usa a mesma leitura de `QRY-ListMyAssistantActions`, traz até 50 ações e mostra o botão que abre a tela "Ações do assistente". O modelo recebe o resumo de cada ação, sem ids nem valores de saúde.
 
 Uma lista de alterações conta como uma chamada no limite de 8 do ADR-0063: ela vira um cartão só, e sem isso o lote de até 20 da `RN-IA-LIMITES-013` nunca caberia num pedido.
 
@@ -68,6 +74,7 @@ pnpm --filter @mfp/api-agente dev                 # http://localhost:4000/agent/
 |---|---|
 | `SERVICE_ENV`, `SERVICE_VERSION`, `LOG_LEVEL`, `PSEUDONYM_SECRET`, `PORT` (8080) | Como nos serviços |
 | `TABLE_NAME` | Tabela `mfp-<env>-agente` |
+| `SHARED_TABLE_NAME` | Tabela `mfp-<env>-agente-shared`: a conversa que a pessoa envia à equipe ao avaliar, por 30 dias (ADR-0053, item 5) |
 | `PHOTO_BUCKET` | Bucket `mfp-<env>-agente-photos-<conta>`, onde a foto espera a leitura única (ADR-0055). Sem ele, o assistente não oferece foto |
 | `API_BASE_URL` | Origem dos serviços: único endereço que recebe o token do usuário |
 | `COGNITO_USER_POOL_ID`, `COGNITO_CLIENT_IDS` (separados por vírgula) | Validação do token de acesso |

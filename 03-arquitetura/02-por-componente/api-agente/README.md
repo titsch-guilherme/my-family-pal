@@ -3,7 +3,7 @@ id: ARQ-COMP-API-AGENTE
 status: proposto
 deriva_de: [AGENTS.md, 01-requisitos-funcionais/04-assistente-ia, 02-requisitos-nao-funcionais/02-por-componente/api-agente/seguranca-do-agente, 03-arquitetura/01-sistema/09-modulos-e-camadas, ADR-0007, ADR-0016, ADR-0017, ADR-0024, ADR-0033, ADR-0072, DEC-1001]
 afeta: [api-agente]
-atualizado: 2026-12-23
+atualizado: 2026-12-24
 ---
 
 # Arquitetura — `api-agente`
@@ -38,7 +38,7 @@ Estrutura por responsabilidade (as pastas abaixo se distribuem nas camadas da ta
 codigo/servicos/api-agente/src/
 ├── http/          servidor (/invocations, /ping); roteia ações lógicas; streaming
 ├── auth/          validação do JWT do Cognito (JWKS, iss, token_use, client_id, exp, escopo mfp-agent/chat)
-├── context/       contexto da requisição: uid, família ativa, papel (claims) + QRY-GetMyContext
+├── context/       contexto da requisição: uid, família ativa, papel (claims) + QRY-GetMyContext, unidades da conta (QRY-GetMyPreferences)
 ├── tools/         registro de ferramentas gerado de codigo/contratos (x-assistant.*)
 ├── policy/        filtro de ferramentas por escopo/papel, regras de confirmação (nível efetivo = máximo entre contrato e `agent-controls`), pausa por pessoa/família, marcação de conteúdo de terceiros
 ├── executor/      execução determinística: valida schema, fixa contexto, chama /api com o token do usuário
@@ -98,9 +98,13 @@ Modelo, limites e cotas são configuração: [variáveis do serviço](../../../c
 
 **Aviso de emergência** (`RN-IA-LIMITES-017`): vem de uma lista de expressões em português e inglês (`domain/emergency.ts`), nunca do modelo, e aparece mesmo quando o pedido é recusado ou falha.
 
+**Conversa longa** (`RNF-AGENTE-CUSTOS-002`): as últimas 20 mensagens vão inteiras para o modelo. Das 60 anteriores vai um resumo de até 2.500 caracteres, montado pelo serviço sem chamar o modelo: o que a pessoa pediu, cortado em 160 caracteres, e o que foi feito, pelo título dos cartões. O que o filtro de conteúdo recusou fica fora, e se não couber tudo saem os pedidos mais antigos.
+
+**Falta de permissão** (`RF-IA-CONVERSA-007`): quando os dados do cartão já mostram que o serviço recusaria a ação (remover outro adulto sem ser administrador, mudar o nome de outro adulto), a pessoa é avisada na hora, sem cartão. Quem decide continua sendo o serviço.
+
 **Modo treino** (`RF-IA-TREINO-*`, ADR-0065): com o `sessionContext`, o prompt ganha as instruções do treino e as ações valem para a sessão que está na tela. Sessão no serviço: o agente chama os commands de saúde. Sessão no aparelho: ele devolve um `session_action`, e quem grava é o app.
 
-As ações disponíveis estão na [situação do serviço](../../../codigo/servicos/api-agente/README.md#situação). Ainda não entram: foto, resposta por opções, cartões de consulta e o resumo do que passa das 20 últimas mensagens.
+As ações disponíveis estão na [situação do serviço](../../../codigo/servicos/api-agente/README.md#situação).
 
 ## Autenticação e autorização
 
@@ -115,6 +119,7 @@ As ações disponíveis estão na [situação do serviço](../../../codigo/servi
 - Chama somente `https://<api do ambiente>/api/<servico>/v1/...` (lista de hosts permitidos); sem ferramenta HTTP genérica.
 - Cabeçalhos: `Authorization` (token do usuário), `Idempotency-Key` (uma por ação confirmada/executada), `X-Correlation-Id`, `X-Conversation-Id`, `X-Time-Zone` (o fuso do aparelho, repassado), `traceparent`. O serviço grava `actor.via=agent` e o `conversationId` a partir de `X-Conversation-Id` (`RNF-AGENTE-SEG-016`, ADR-0072 §1).
 - Resultados das queries entram no contexto do modelo delimitados como dados; campos sensíveis só quando a tarefa exige.
+- **Idioma fixado pelo executor (DEC-347):** as ferramentas cujo contrato tem `locale` (`search_foods`, `get_food`, `log_food`, `log_planned_meal`, `create_recipe`, `update_recipe`, `add_food_to_family_catalog`) recebem o `locale` da conversa (`CMD-SendMessage`), fixado pelo executor como o `familyId`; o modelo não o escolhe. Assim a busca acha "ovo" pelo nome pt-BR e o que o assistente registra guarda o nome no idioma de quem conversa, como nos apps (ADR-0075 opção D).
 
 ## Estado e cache
 
@@ -130,6 +135,8 @@ Sem cache de dados de domínio (sempre consulta os serviços). Estado: históric
 | Leitura de dado de outro membro | As mesmas chaves, com `#LOOKUPS` | `ttl` de 365 dias. Nenhuma tela lista. A cópia imutável na conta de segurança (`RNF-OBS-007`) entra com a infraestrutura |
 | Uso por pessoa | `PK=USER#<userId>`, `SK=USAGE#<minuto ou dia em UTC>` | `ttl` de 2 dias. Contador de pedidos |
 | Custo por família | `PK=FAMILY#<familyId>`, `SK=USAGE#<AAAA-MM>` | `ttl` de 400 dias. Em milionésimos de dólar, no mês em UTC |
+
+A conversa que a pessoa envia à equipe ao avaliar fica em outra tabela, `mfp-<env>-agente-shared` (`PK=USER#<userId>`, `SK=SHARED#<messageId>`, `ttl` de 30 dias), para que quem a leia não alcance as outras conversas (ADR-0053, item 5). Ela também sai com a conversa e com a conta.
 
 Quando a conta é excluída (`EVT-UserAccountDeleted`), a reação `account-erasure` (fila com DLQ e Lambda própria) apaga tudo o que está em `USER#<userId>` e as mensagens das conversas (`RN-IDF-AUTH-010`, `RN-IA-CONVERSA-010`). O registro de ações é auditoria: fica até o `ttl` dele (`RN-IA-LIMITES-010`). O custo por família não identifica a pessoa.
 

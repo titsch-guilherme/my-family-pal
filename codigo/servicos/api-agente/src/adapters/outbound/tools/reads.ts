@@ -4,6 +4,8 @@ import type { ServiceClient, ServiceOutcome } from './service-client.ts';
 export type Refusal = Exclude<ServiceOutcome, { state: 'ok' }> & { readonly reason?: string };
 
 export const NOT_FOUND: Refusal = { state: 'refused', status: 404 };
+/** The service would refuse it only after the touch: the person hears it now, without a card (RF-IA-CONVERSA-007). */
+export const NOT_ALLOWED: Refusal = { state: 'refused', status: 403 };
 export const invalid = (reason: string): Refusal => ({ state: 'refused', status: 422, reason });
 
 export const outcomeOf = (answer: ServiceOutcome | Refusal): ToolOutcome => {
@@ -21,10 +23,10 @@ export type Read = <T>(slug: 'family' | 'health' | 'nutrition', query: string, p
 const OF_THE_ACCOUNT = new Set(['GetMyPreferences']);
 
 /** What `build` makes of its reads, or the refusal of the first one that was refused. */
-export const reading = async <T extends object>(services: ServiceClient, { caller, member, conversationId }: Pick<ToolContext, 'caller' | 'member' | 'conversationId'>, build: (read: Read) => Promise<T | Refusal> | T | Refusal): Promise<T | Refusal> => {
+export const reading = async <T extends object>(services: ServiceClient, { caller, member, conversationId, locale }: Pick<ToolContext, 'caller' | 'member' | 'conversationId'> & Partial<Pick<ToolContext, 'locale'>>, build: (read: Read) => Promise<T | Refusal> | T | Refusal): Promise<T | Refusal> => {
   let refusal: Refusal | undefined;
   const read: Read = async <R>(...[slug, query, params = {}]: Parameters<Read>) => {
-    const answer = await services.ask(caller, slug, query, { params: { ...(OF_THE_ACCOUNT.has(query) ? {} : { familyId: member.familyId }), ...params }, conversationId });
+    const answer = await services.ask(caller, slug, query, { params: { ...(OF_THE_ACCOUNT.has(query) ? {} : { familyId: member.familyId }), ...params }, conversationId, ...(locale ? { locale } : {}) });
     if (answer.state === 'ok') return answer.body as R;
     refusal = answer;
     throw new Error(`${query} gave no answer.`);

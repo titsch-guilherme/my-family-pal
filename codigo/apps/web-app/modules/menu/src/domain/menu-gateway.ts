@@ -2,6 +2,7 @@
 // restrictions for the warnings. Adapters: HTTP (servico-alimentacao and identity) and fake (dev and tests).
 
 import type { Meal, MemberRestrictions, MenuContext, MenuGuide, RecipeInfo, RecipeOption, WeeklyMenu } from './menu.ts';
+import type { ShoppingList } from './shopping.ts';
 
 export interface Call {
   readonly signal?: AbortSignal;
@@ -31,6 +32,20 @@ export interface MenuGateway {
   getSetupGuide(familyId: string, call?: Call): Promise<MenuGuide>;
   /** CMD-DismissMenuSetupGuide (RF-ALI-CARDAPIO-013 C06): only for the member who dismisses it. */
   dismissSetupGuide(familyId: string): Promise<void>;
+  /** QRY-GetShoppingList (RF-ALI-COMPRAS-001). */
+  getShoppingList(familyId: string, call?: Call): Promise<ShoppingList>;
+  /** CMD-PrepareShoppingList: the first list, with what is missing of the menus already approved. */
+  prepareShoppingList(familyId: string): Promise<void>;
+  /** CMD-AddShoppingItems: the ids of the new items, in the order of `texts`. */
+  addShoppingItems(familyId: string, texts: ReadonlyArray<string>): Promise<ReadonlyArray<string>>;
+  /** CMD-UpdateShoppingItem: the text, the place (`beforeItemId: null` is the end), or both. */
+  updateShoppingItem(familyId: string, itemId: string, change: { readonly text?: string; readonly beforeItemId?: string | null }): Promise<void>;
+  setShoppingItemsChecked(familyId: string, itemIds: ReadonlyArray<string>, checked: boolean): Promise<void>;
+  removeShoppingItem(familyId: string, itemId: string): Promise<void>;
+  /** CMD-ClearCheckedShoppingItems: the ids of the cleared items, to undo it. */
+  clearCheckedShoppingItems(familyId: string): Promise<ReadonlyArray<string>>;
+  /** CMD-RestoreShoppingItems: undoes a removal or a clearing, each item back in its place. */
+  restoreShoppingItems(familyId: string, itemIds: ReadonlyArray<string>): Promise<void>;
 }
 
 /** A command refused by the service: `code` of its problem+json (`menu-exists`, `past-week`, `no-recipes`…) or `network`. */

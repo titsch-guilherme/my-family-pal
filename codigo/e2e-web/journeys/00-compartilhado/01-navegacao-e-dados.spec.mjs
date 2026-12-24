@@ -245,6 +245,30 @@ test('[RF-APP-NAV-001][RF-APP-NAV-003][RF-APP-NAV-004][RF-APP-NAV-005][RF-APP-NA
     await expect(page.getByRole('main').getByRole('status', { name: 'Carregando membros' })).toHaveCount(0);
   });
 
+  await test.step('abrir de novo Diário, Cardápio, Alimentos e Receitas: o conteúdo guardado aparece na hora, sem o esqueleto', async () => {
+    // A family with no food data: each screen has a text that only shows once its data is there.
+    const main = page.getByRole('main');
+    const screens = [
+      ['Diário', main.getByRole('article', { name: 'Café da manhã' })],
+      ['Cardápio', main.getByRole('region', { name: 'Prepare o primeiro cardápio' })],
+      ['Alimentos', main.getByRole('heading', { name: 'A família ainda não cadastrou alimentos' })],
+      ['Receitas', main.getByRole('heading', { name: 'Nenhuma receita ainda' })],
+    ];
+    await dest(page, 'Alimentação').click();
+    for (const [name, content] of screens) {
+      await dest(page, name).click();
+      await expect(content).toBeVisible();
+    }
+    for (const [name, content] of screens) {
+      await dest(page, name).click();
+      await expect(content).toBeVisible({ timeout: 1_000 });
+      // The first load shows the skeleton (role "status"); with the data kept it must not show.
+      await expect(main.getByRole('status', { name: /^Carregando / })).toHaveCount(0);
+    }
+    await dest(page, 'Família').click();
+    await expect(members(page)).toHaveCount(3);
+  });
+
   await test.step('personalizar a navegação: Saúde em segundo, salvar; a ordem fica ao recarregar e vale no outro aparelho da pessoa', async () => {
     await members(page).filter({ hasText: `${ADMIN} (você)` }).click();
     // The order of the navigation is one of the Preferences of the profile (RF-IDF-MEMBRO-011).

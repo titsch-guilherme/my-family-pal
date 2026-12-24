@@ -76,6 +76,20 @@ describe('DynamoDB adapters of the command side', () => {
     expect((await t.board('2026-12-24')).map((o) => o.state)).toEqual(['pending']);
   });
 
+  it('an edit reads the marks ahead of the cut, and deleting everything leaves no copy on the board', async () => {
+    const t = await setup();
+    const { body } = await t.send('CreateRoutine', { title: 'A', memberIds: ['guilherme'], recurrence: daily, dayParts: ['morning'], startDate: WED });
+    const id = body.result.seriesId as string;
+    await t.send('SkipTaskOccurrence', { occurrenceKey: `${id}~2027-02-10~guilherme~morning`, today: WED });
+    const edit = await t.send('UpdateTask', { seriesId: id, occurrenceKey: `${id}~${WED}~guilherme~morning`, scope: 'thisAndFollowing', changes: { title: 'B' }, today: WED, expectedVersion: 1 });
+    const next = edit.body.result.newSeriesId as string;
+    expect((await t.board('2027-02-10', WED)).map((o) => [o.title, o.state])).toEqual([['A', 'skipped']]);
+    expect((await t.board('2027-02-11', WED)).map((o) => o.title)).toEqual(['B']);
+    expect((await t.send('DeleteTask', { seriesId: next, scope: 'all', today: WED })).body.result).toBeUndefined();
+    expect(t.db.sortKeys(WRITE)).not.toContain(`OPEN#${next}`);
+    expect(await t.board('2027-02-11', WED)).toEqual([]);
+  });
+
   it('the cost of the board does not grow with the history', async () => {
     const t = await setup();
     t.db.pageSize = 1000;
@@ -97,12 +111,21 @@ describe('DynamoDB adapters of the command side', () => {
     expect((await t.send('CompleteTaskOccurrence', input, 'guilherme-1')).body).toEqual(second.body);
   });
 
+  it('two members who mark theirs at the same moment: the task leaves the active ones', async () => {
+    const t = await setup();
+    const { body } = await t.send('CreateChore', { title: 'A', assignment: { kind: 'members', memberIds: ['guilherme', 'jessica'] }, date: WED });
+    const mark = (memberId: string) => t.send('CompleteTaskOccurrence', { occurrenceKey: `${body.result.seriesId}~${WED}~${memberId}`, date: WED, today: WED });
+    t.db.beforeNextWrite = () => mark('jessica');
+    expect((await mark('guilherme')).body.result).toMatchObject({ alreadyDone: false });
+    expect(await t.repo.activeTasks(FAMILY)).toEqual([]);
+  });
+
   it('maps a canceled transaction to a repeated request or a concurrent change, and nothing else', async () => {
     const { db, repo } = await setup();
     const commit = () =>
       repo.commit({
         familyId: FAMILY,
-        change: { puts: [], events: [] },
+        change: { puts: [], unchanged: [], events: [] },
         meta: { correlationId: 'c', traceparent: 't', causationId: 'k', actorType: 'user' },
         idempotency: { scope: 'U', key: 'k', operation: 'X', fingerprint: 'f', status: 200, body: {}, createdAt: '', expiresAt: Number.MAX_SAFE_INTEGER },
       });
