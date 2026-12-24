@@ -34,6 +34,7 @@ Para corrigir um texto ou uma classificação, mude o arquivo da revisão e rode
 | `revisao-nomes.pt-BR.json` | id do exercício | Nome e sinônimos de busca |
 | `revisao-passos.pt-BR.json` | texto do passo em inglês (`passos`) ou id (`excecoes`, quando um passo repetido na fonte está errado num exercício) | Passos |
 | `revisao-classificacao.json` | id do exercício | Músculos, equipamento e tipo de registro, com o valor anterior (`de`), o novo (`para`) e o motivo |
+| `modo-de-tempo.json` | listas `countdown` e `stopwatch` de ids | Como o app conta o tempo (`timerMode`). Todo exercício por tempo está em uma das listas, e só nelas |
 
 O exercício sai `translation: reviewed` quando o nome e todos os passos estão na revisão. O gerador para com erro se a revisão citar um id ou passo que não existe, ou se o valor `de` não for mais o do mapeamento. Para desfazer uma correção de classificação, troque o `para` (ou gere de novo com `--fonte`).
 

@@ -40,6 +40,7 @@ import com.myfamilypal.core.contracts.RecipePageDto
 import com.myfamilypal.core.contracts.SetDietaryRestrictionsBody
 import com.myfamilypal.core.contracts.SetFavoriteItemBody
 import com.myfamilypal.core.contracts.SetFoodAllergensBody
+import com.myfamilypal.core.contracts.SetFoodMenuMealsBody
 import com.myfamilypal.core.contracts.SetMemberMacroTargetsBody
 import com.myfamilypal.core.contracts.SetTargetsDto
 import com.myfamilypal.core.contracts.TargetsDto
@@ -65,6 +66,7 @@ import com.myfamilypal.feature.foods.domain.KcalRange
 import com.myfamilypal.feature.foods.domain.LogItem
 import com.myfamilypal.feature.foods.domain.LogResult
 import com.myfamilypal.feature.foods.domain.Macros
+import com.myfamilypal.feature.foods.domain.FoodServing
 import com.myfamilypal.feature.foods.domain.Meal
 import com.myfamilypal.feature.foods.domain.MealStatus
 import com.myfamilypal.feature.foods.domain.MealSummary
@@ -160,6 +162,8 @@ class HttpFoodsGateway @Inject constructor(private val api: ApiClient) : FoodsGa
 
     override suspend fun setFoodAllergens(familyId: String, foodId: String, allergens: List<String>, notForDiets: List<String>) =
         api.command<SetFoodAllergensBody, CommandAck>(N.setFoodAllergens, SetFoodAllergensBody(familyId, foodId, allergens, notForDiets)).map { }
+    override suspend fun setFoodMenuMeals(familyId: String, foodId: String, meals: List<Meal>) =
+        api.command<SetFoodMenuMealsBody, CommandAck>(N.setFoodMenuMeals, SetFoodMenuMealsBody(familyId, foodId, meals.map { it.wire })).map { }
 
     override suspend fun getFoodDiary(familyId: String, memberId: String, date: LocalDate) =
         api.query<FoodDiaryDto>(N.getFoodDiary, mapOf("familyId" to familyId, "memberId" to memberId, "date" to date.toString())).map { it.toDomain() }
@@ -261,6 +265,7 @@ private fun FoodDetailDto.toDomain() = FoodDetail(
     barcode = barcode,
     createdBy = createdBy,
     createdAt = createdAt,
+    menuMeals = menuMeals.mapNotNull { Meal.of(it) },
 )
 
 private fun LogItem.dto() = when (this) {
@@ -311,7 +316,7 @@ private fun FoodDiaryDto.toDomain() = FoodDiary(
     nutrients = nutrients.orEmpty(),
     partialNutrients = partialNutrients.orEmpty(),
     estimated = estimated == true,
-    plannedMeals = plannedMeals.orEmpty().mapNotNull { p -> Meal.of(p.meal)?.let { PlannedMeal(it, p.recipeId, p.recipeName, p.portion, p.kcal) } },
+    plannedMeals = plannedMeals.orEmpty().mapNotNull { p -> Meal.of(p.meal)?.let { PlannedMeal(it, p.recipeId, p.recipeName, p.portion, p.kcal, p.serving?.takeIf { p.itemKind == "food" }?.let { s -> FoodServing(s.quantity, s.measureId, s.measureName, s.baseAmount, s.baseUnit == "mL") }) } },
 )
 
 private fun QuickItemDto.toDomain() = QuickItem(

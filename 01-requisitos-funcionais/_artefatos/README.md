@@ -52,3 +52,4 @@ Dados que fazem parte do requisito e que o código consome como estão: catálog
 | ART-MEDIDAS-PORCAO | [catalogo-de-medidas-de-porcao](catalogo-de-medidas-de-porcao/README.md) | rascunho | — |
 | ART-CATEGORIAS-ALIMENTOS | [catalogo-de-categorias-de-alimentos](catalogo-de-categorias-de-alimentos/README.md) | rascunho | — |
 | ART-OBJETIVOS-NUTRICIONAIS | [catalogo-de-objetivos-nutricionais](catalogo-de-objetivos-nutricionais/README.md) | rascunho | — |
+| ART-APRESENTACOES | [apresentacoes](apresentacoes/README.md) | aprovado | — |

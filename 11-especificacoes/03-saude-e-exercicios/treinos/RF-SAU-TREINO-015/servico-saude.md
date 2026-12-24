@@ -7,8 +7,8 @@ rf: RF-SAU-TREINO-015
 componente: servico-saude
 deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios/capacidades/treinos/historias-de-usuario, 10-revisoes-de-requisitos/03-saude-e-exercicios]
 afeta: [servico-saude]
-base: d727ea1a51395eb1
-atualizado: 2026-12-23
+base: 7a51f5592e263807
+atualizado: 2026-12-24
 ---
 
 # RF-SAU-TREINO-015 · servico-saude — Descanso por exercício e duração estimada do treino
@@ -50,7 +50,7 @@ _Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numer
 
 | Regra | Texto |
 |---|---|
-| `RN-SAU-TREINO-015` | **Descanso e duração estimada:** cada exercício do treino tem descanso entre séries (0 a 600 s; padrão 90 s). Um exercício novo no treino entra com 3 séries de 12 repetições, ou de 60 s quando o registro é por tempo, nas três plataformas (DEC-645). Duração estimada = soma, em cada série, de 3 s por repetição (ou a duração da série) + o descanso, + 60 s de troca por exercício, arredondada para minutos; num superset, o descanso somado entra uma vez por rodada (`RN-SAU-TREINO-013`). Duração informada à mão (`RN-SAU-TREINO-001`) prevalece sobre a calculada. |
+| `RN-SAU-TREINO-015` | **Descanso e duração estimada:** cada exercício do treino tem descanso entre séries (0 a 600 s; padrão 90 s). Um exercício novo no treino entra com 3 séries de 12 repetições, ou de 60 s quando o registro é por tempo, nas três plataformas (DEC-645); **com cronômetro** (`RN-SAU-EXERCICIO-010`), entra com 1 série de 20 min (proposta, 2026-12-24, `SAU-P-34`). Duração estimada = soma, em cada série, de 3 s por repetição (ou a duração da série) + o descanso, + 60 s de troca por exercício, arredondada para minutos; num superset, o descanso somado entra uma vez por rodada (`RN-SAU-TREINO-013`). Duração informada à mão (`RN-SAU-TREINO-001`) prevalece sobre a calculada. |
 
 Fonte: [regras de negócio da capacidade](../../../../01-requisitos-funcionais/03-saude-e-exercicios/capacidades/treinos/regras-de-negocio/README.md).
 
@@ -72,7 +72,7 @@ Fonte: [regras de negócio da capacidade](../../../../01-requisitos-funcionais/0
 - **Níveis:** unidade (domínio e handlers) e integração (Fastify `inject`, adaptadores) em `tests/` de cada lado; contrato (payload validado pelo JSON Schema). Onde roda: CI ci-servicos-cqrs ([estratégia de testes](../../../../06-qualidade/estrategia-de-testes/README.md)).
 - **Camadas:** a coluna Camada vem da tabela **Casos de teste** do RF, aprovada na revisão. Cada caso precisa de um teste nessa camada (no registro, a coluna `Nível` começa pelo nome da camada), e a auditoria de desenvolvimento confere.
 - **Verificar antes do PR:** `pnpm typecheck && pnpm test && pnpm build` em `command-side` e `query-side` ([comandos de verificação](../../../../07-devops/README.md#comandos-de-verificação-o-mesmo-que-o-ci-roda)).
-- **Registro de validação:** [RF-SAU-TREINO-015.md](../../../../06-qualidade/validacoes/03-saude-e-exercicios/treinos/RF-SAU-TREINO-015.md). Se não existir, o primeiro PR de código do RF cria com todos os componentes: `python3 -I 06-qualidade/validacoes/_ferramentas/validacao.py novo RF-SAU-TREINO-015 --componentes sau,and,ios,web`. Cada componente preenche as próprias linhas (`Componente` = `sau`), acrescenta a execução e, no fim, `revalidar` e `indice 03-saude-e-exercicios --matriz` (`/validar-requisito`).
+- **Registro de validação:** [RF-SAU-TREINO-015.md](../../../../06-qualidade/validacoes/03-saude-e-exercicios/treinos/RF-SAU-TREINO-015.md). Se não existir, o primeiro PR de código do RF cria com todos os componentes: `python3 -I 06-qualidade/validacoes/_ferramentas/validacao.py novo RF-SAU-TREINO-015 --componentes sau,and,ios,web`. Cada componente preenche as próprias linhas (`Componente` = `sau`), acrescenta a execução e, no fim, `revalidar` (`/validar-requisito`).
 - **Definition of Done:** [template de PR do componente](../../../../.github/PULL_REQUEST_TEMPLATE/servicos-cqrs.md); marque esta spec como `implementada` com `especificacao.py status`.
 
 ## 7. Base desta spec
@@ -84,7 +84,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | RF | `RF-SAU-TREINO-015` | `7ac068380920b409` |
 | Cenário | `Descanso padrão` | `74e86adca72f51e0` |
 | Cenário | `Duração estimada` | `c85d5ad333fd3c12` |
-| RN | `RN-SAU-TREINO-015` | `cedce0ae4d1c05d0` |
+| RN | `RN-SAU-TREINO-015` | `2976ca3d6e1d1a3a` |
 | Contrato | `codigo/contratos/health/commands/CreateWorkout.v1.json` | `9394534f59a8ff8b` |
 | Contrato | `codigo/contratos/health/commands/UpdateWorkout.v1.json` | `a7987878361d79fe` |
 | Contrato | `codigo/contratos/health/queries/GetWorkout.v1.json` | `4f55a7eacd4faec3` |
@@ -107,3 +107,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-20 | base alterada | Contrato `codigo/contratos/health/queries/GetWorkout.v1.json` (c92f9293→4f55a7ea) |
 | 2026-12-23 | base alterada | RN `RN-SAU-TREINO-015` (215bea77→cedce0ae) |
 | 2026-12-23 | base alterada | Contrato `codigo/contratos/health/commands/CreateWorkout.v1.json` (041a970c→9394534f) |
+| 2026-12-24 | base alterada | RN `RN-SAU-TREINO-015` (cedce0ae→2976ca3d) |

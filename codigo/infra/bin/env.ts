@@ -12,6 +12,7 @@ import { RequiredTags } from '../aspects/required-tags.ts';
 import { launchedWebAppModules, validate, type EnvConfig } from '../envs/_schema.ts';
 import { ApiStack } from '../lib/api-stack.ts';
 import { BackofficeIdentityStack } from '../lib/backoffice-identity-stack.ts';
+import { BackofficeWebStack, backofficeApiParameter, backofficeClientParameter } from '../lib/backoffice-web-stack.ts';
 import { BackofficeDataStack } from '../lib/services/backoffice-data-stack.ts';
 import { BackofficeStack } from '../lib/services/backoffice-stack.ts';
 import { DataStack } from '../lib/data-stack.ts';
@@ -24,7 +25,7 @@ import { acknowledgeNagFindings } from '../lib/nag.ts';
 import { MonitoringStack } from '../lib/monitoring-stack.ts';
 import { ObservabilityStack, rumMonitorParameter, type RumApp } from '../lib/observability-stack.ts';
 import { PreviewStack } from '../lib/preview-stack.ts';
-import { AgenteDataStack } from '../lib/services/agente-data-stack.ts';
+import { AgenteDataStack, photoOrigin } from '../lib/services/agente-data-stack.ts';
 import { AgenteStack, agentApiParameter } from '../lib/services/agente-stack.ts';
 import { AlimentacaoDataStack } from '../lib/services/alimentacao-data-stack.ts';
 import { AlimentacaoStack } from '../lib/services/alimentacao-stack.ts';
@@ -88,7 +89,7 @@ if (config.backoffice) {
   const { backoffice } = config;
   const operators = stack('backoffice-identity', 'identity', 'web-admin-app', 'personal', (id) => new BackofficeIdentityStack(app, id, config, backoffice, { env }));
   const backofficeData = stack('backoffice-data', 'data', 'servico-backoffice', 'personal', (id) => new BackofficeDataStack(app, id, config, data.key, { env }));
-  stack('backoffice-api', 'service', 'servico-backoffice', 'personal', (id) =>
+  const management = stack('backoffice-api', 'service', 'servico-backoffice', 'personal', (id) =>
     new BackofficeStack(app, id, config, backoffice, {
       env,
       key: data.key,
@@ -99,6 +100,14 @@ if (config.backoffice) {
       version,
     }),
   );
+  const web = stack('backoffice-web', 'edge', 'web-admin-app', 'public', (id) =>
+    new BackofficeWebStack(app, id, config, backoffice, { env, domain: new URL(backoffice.origin).hostname, version }),
+  );
+  // Order only, no export: it reads both ids from SSM at deploy.
+  new ssm.StringParameter(management, 'ApiIdParameter', { parameterName: backofficeApiParameter(config.name), stringValue: management.api.apiId });
+  new ssm.StringParameter(operators, 'WebClientIdParameter', { parameterName: backofficeClientParameter(config.name), stringValue: operators.webClient.userPoolClientId });
+  web.addStackDependency(management);
+  web.addStackDependency(operators);
 }
 const api = stack('api', 'api', 'platform', 'internal', (id) =>
   new ApiStack(app, id, config, { env, userPool: identity.userPool, clients: Object.values(identity.clients) }),
@@ -182,6 +191,7 @@ const agentStack = agent
         env,
         key: data.key,
         table: agent.data.table,
+        photos: agent.data.photos,
         userPool: identity.userPool,
         clients: Object.values(identity.clients),
         apiBaseUrl: api.api.apiEndpoint,
@@ -290,7 +300,7 @@ if (config.preview && (config.preview.inPipeline || flag('preview'))) {
       version,
       webApp: config.preview?.webApp ?? false,
       runtimeConfig: (scope) => runtimeConfig(previewAuth(scope), previewRum(scope), agentStack ? agentOrigin(scope) : ''),
-      ...(agentStack ? { agentOrigin } : {}),
+      ...(agentStack ? { agentOrigin, photoOrigin: photoOrigin(config, agentStack.account) } : {}),
       // dev serves its own zone from Amplify (approved 2026-12-13); prod's zone is the apex of mfp-shared.
       ...(dns ? { domain: host } : config.apexZone ? { apexDomain: config.apexZone } : {}),
     }),

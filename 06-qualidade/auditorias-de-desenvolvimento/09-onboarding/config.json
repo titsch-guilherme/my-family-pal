@@ -1,0 +1,205 @@
+{
+  "descricao": "Suítes que provam o módulo 09 (onboarding), sem serviço (ADR-0091). O web vem primeiro (DEC-055); as suítes de Android e iPhone rodam no Mac quando o módulo de cada app existir.",
+  "aderencia_minima": 0.95,
+  "contrato": "family",
+  "catalogo_destinos": [
+    "onboarding"
+  ],
+  "dados_de_exemplo": "01-requisitos-funcionais/_artefatos/dados-de-exemplo/09-onboarding.json",
+  "suites": [
+    {
+      "componente": "web-app",
+      "nome": "onboarding",
+      "pasta": "codigo/apps/web-app/modules/onboarding",
+      "comando": "node_modules/.bin/vitest run --reporter=default --reporter=junit --outputFile.junit={saida}"
+    },
+    {
+      "componente": "web-app",
+      "nome": "web-onboarding",
+      "pasta": "codigo/pacotes/web-onboarding",
+      "comando": "node_modules/.bin/vitest run --reporter=default --reporter=junit --outputFile.junit={saida}"
+    },
+    {
+      "componente": "web-app",
+      "nome": "shell",
+      "pasta": "codigo/apps/web-app/shell",
+      "comando": "node_modules/.bin/vitest run --reporter=default --reporter=junit --outputFile.junit={saida}"
+    },
+    {
+      "componente": "web-app",
+      "nome": "ui-web",
+      "pasta": "codigo/pacotes/ui-web",
+      "comando": "node_modules/.bin/vitest run --reporter=default --reporter=junit --outputFile.junit={saida}"
+    },
+    {
+      "componente": "app-android",
+      "nome": "unit-jvm",
+      "pasta": "codigo/apps/app-android",
+      "requer": [
+        "$ANDROID_HOME",
+        "local.properties"
+      ],
+      "comando": "./gradlew --console=plain :feature:onboarding:testDebugUnitTest :app:testMockDebugUnitTest -Proborazzi.test.record=true",
+      "resultados": "**/build/test-results/**/TEST-*.xml",
+      "capturas": {
+        "pasta": "feature/onboarding",
+        "plataforma": "and",
+        "origem": "roborazzi"
+      }
+    },
+    {
+      "componente": "app-ios",
+      "nome": "onboarding",
+      "pasta": "codigo/apps/app-ios/Packages/Features/Onboarding",
+      "requer": "xcrun",
+      "comando": "swift test --xunit-output .build/xunit.xml",
+      "resultados": ".build/xunit*.xml"
+    },
+    {
+      "componente": "app-ios",
+      "nome": "snapshots",
+      "pasta": "codigo/apps/app-ios",
+      "requer": "xcrun",
+      "comando": "MFP_SNAPSHOT_PACKAGES=Onboarding scripts/snapshots.sh {saida_dir} {saida}",
+      "capturas": {
+        "pasta": "{saida_dir}",
+        "plataforma": "ios",
+        "origem": "swift-snapshot-testing"
+      }
+    }
+  ],
+  "excecoes_aderencia": [],
+  "nativos": [
+    {
+      "componente": "Barras do sistema (status e navegação)",
+      "plataformas": [
+        "and",
+        "ios"
+      ],
+      "comparacao": "mascara",
+      "motivo": "O sistema desenha relógio, bateria e a barra de gestos; o protótipo não as desenha (DEC-056)."
+    }
+  ],
+  "cenarios_sem_estado": [
+    {
+      "rf": "RF-ONB-MODULOS-001",
+      "criterios": [
+        "C03",
+        "C05"
+      ],
+      "motivo": "A apresentação não abre antes da entrada, e sem conexão ela é igual: não há desenho novo. Provado por teste de componente na camada da tabela de casos."
+    },
+    {
+      "rf": "RF-ONB-MODULOS-002",
+      "criterios": [
+        "C05"
+      ],
+      "motivo": "A espera não muda o desenho. Provado por teste de componente com o relógio adiantado."
+    },
+    {
+      "rf": "RF-ONB-MODULOS-003",
+      "criterios": [
+        "C02"
+      ],
+      "motivo": "Depois de pular, a pessoa está no Início e nada aparece. Provado por teste de unidade e pela jornada E2E."
+    },
+    {
+      "rf": "RF-ONB-MODULOS-004",
+      "criterios": [
+        "C03"
+      ],
+      "motivo": "O redirecionamento da animação no meio do caminho não aparece numa captura parada. Provado por teste de componente."
+    },
+    {
+      "rf": "RF-ONB-MODULOS-005",
+      "criterios": [
+        "C01",
+        "C04"
+      ],
+      "motivo": "Foco, leitura e teclado não mudam o desenho. Provado por teste de componente e, no web, pela jornada E2E."
+    },
+    {
+      "rf": "RF-ONB-MODULOS-006",
+      "criterios": [
+        "C01",
+        "C02"
+      ],
+      "motivo": "Rever abre em `boasVindas`, já capturado; o item no Sobre o app é da tela do módulo 01. Provado por teste de unidade e de componente."
+    },
+    {
+      "rf": "RF-ONB-MODULOS-007",
+      "criterios": [
+        "C02",
+        "C03"
+      ],
+      "motivo": "A apresentação não aparece: é a outra tela, ou o Início, sem mudança. Provado por teste de unidade e de componente."
+    },
+    {
+      "rf": "RF-ONB-NOVIDADE-001",
+      "criterios": [
+        "C03",
+        "C04",
+        "C05"
+      ],
+      "motivo": "Nada aparece, ou aparece a apresentação inteira já capturada. Provado por teste de unidade."
+    },
+    {
+      "rf": "RF-ONB-NOVIDADE-002",
+      "criterios": [
+        "C03"
+      ],
+      "motivo": "A mesma página de `moduloNovo`; muda só a decisão. Provado por teste de unidade."
+    },
+    {
+      "rf": "RF-ONB-NOVIDADE-003",
+      "criterios": [
+        "C02"
+      ],
+      "motivo": "O corte em três novidades é da função que decide as páginas. Provado por teste de unidade."
+    },
+    {
+      "rf": "RF-ONB-REGISTRO-001",
+      "criterios": [
+        "C02",
+        "C03",
+        "C04",
+        "C05"
+      ],
+      "motivo": "O registro não tem tela. Provado por teste de unidade e pela jornada E2E."
+    },
+    {
+      "rf": "RF-ONB-REGISTRO-002",
+      "criterios": [
+        "C01",
+        "C03",
+        "C04"
+      ],
+      "motivo": "Reinstalar ou trocar de canal abre em `boasVindas`, já capturado. Provado por teste e pela jornada E2E."
+    },
+    {
+      "rf": "RF-ONB-REGISTRO-003",
+      "criterios": [
+        "C02",
+        "C03"
+      ],
+      "motivo": "Reabre em `boasVindas` ou na mesma página, já capturadas. Provado por teste de unidade e de componente."
+    }
+  ],
+  "adiamentos": [
+    {
+      "rf": "RF-ONB-MODULOS-006",
+      "telas": [
+        "ApresentacaoModulos"
+      ],
+      "verificacoes": [
+        "casos",
+        "criterios",
+        "visual",
+        "design"
+      ],
+      "decisao": "DEC-1373",
+      "gatilho": "rodada do módulo 01 com o item \"Conhecer o app\" na tela Sobre o app",
+      "motivo": "O item fica numa tela aprovada do módulo 01, que muda numa rodada própria (ONB-P-09, aprovada na r01). A apresentação já aceita ser aberta de novo; falta só a entrada."
+    }
+  ]
+}

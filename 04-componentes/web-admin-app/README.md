@@ -66,6 +66,8 @@ Decisões de 2026-12-07 ([ADR-0036](../../03-arquitetura/01-sistema/02-decisoes-
 | prod | `https://admin.my-family-pal.com` |
 | dev | `https://admin.dev.my-family-pal.com` |
 
+Em dev, o painel é publicado pelo `deploy-dev` na pilha `mfp-dev-backoffice-web` (`DEC-1200`). Só entra quem o administrador da plataforma convidou.
+
 Novos ambientes (`test.`, `performance-test.`) seguem o mesmo padrão; ambiente é parâmetro (ver `03-arquitetura/01-sistema/07-infraestrutura`).
 
 ## Notas

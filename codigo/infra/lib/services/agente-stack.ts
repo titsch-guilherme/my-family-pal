@@ -9,6 +9,7 @@ import type * as events from 'aws-cdk-lib/aws-events';
 import * as iam from 'aws-cdk-lib/aws-iam';
 import type * as kms from 'aws-cdk-lib/aws-kms';
 import * as logs from 'aws-cdk-lib/aws-logs';
+import type * as s3 from 'aws-cdk-lib/aws-s3';
 import * as ssm from 'aws-cdk-lib/aws-ssm';
 import type { Construct } from 'constructs';
 import type { EnvConfig } from '../../envs/_schema.ts';
@@ -23,6 +24,7 @@ import { accountErasure, pseudonymSecretAccess, serviceFunctions } from './cqrs-
 export interface AgenteStackProps extends StackProps {
   readonly key: kms.IKey;
   readonly table: dynamodb.ITableV2;
+  readonly photos: s3.IBucket;
   readonly userPool: cognito.IUserPool;
   readonly clients: readonly cognito.IUserPoolClient[];
   /** Origin of the CQRS services, the only one that gets the person's token. */
@@ -58,6 +60,7 @@ export class AgenteStack extends Stack {
       'index.handler',
       {
         TABLE_NAME: props.table.tableName,
+        PHOTO_BUCKET: props.photos.bucketName,
         API_BASE_URL: props.apiBaseUrl,
         COGNITO_USER_POOL_ID: props.userPool.userPoolId,
         COGNITO_CLIENT_IDS: props.clients.map((client) => client.userPoolClientId).join(','),
@@ -73,6 +76,9 @@ export class AgenteStack extends Stack {
         resources: [props.table.tableArn, `${props.table.tableArn}/index/${BY_UPDATED_AT}`],
       }),
     );
+    chat.addToRolePolicy(new iam.PolicyStatement({ actions: ['s3:PutObject', 's3:GetObject', 's3:DeleteObject'], resources: [props.photos.arnForObjects('photos/*')] }));
+    // Without it, a photo that is not there is answered as one it may not read.
+    chat.addToRolePolicy(new iam.PolicyStatement({ actions: ['s3:ListBucket'], resources: [props.photos.bucketArn] }));
     props.key.grantEncryptDecrypt(chat);
     pseudonym.grantRead(chat);
     if (props.settings.model) {

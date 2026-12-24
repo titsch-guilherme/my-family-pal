@@ -23,11 +23,13 @@ class ArquivarTest(unittest.TestCase):
     def arquiva(self, config, trocas=()):
         with tempfile.TemporaryDirectory() as pasta:
             raiz = Path(pasta)
-            registro, arquivo = raiz / 'registro.md', raiz / 'arquivo.md'
-            texto = '\n'.join(LINHA.format(d) for d in ('DEC-901', 'DEC-902')) + '\n'
-            for de, para in trocas:
-                texto = texto.replace(de, para)
-            registro.write_text(texto)
+            registro, arquivo = raiz / 'decisoes', raiz / 'arquivo.md'
+            registro.mkdir()
+            for dec in ('DEC-901', 'DEC-902'):
+                texto = LINHA.format(dec) + '\n'
+                for de, para in trocas:
+                    texto = texto.replace(de, para)
+                (registro / f'{dec}.md').write_text(texto)
             cfg = raiz / '06-qualidade/auditorias-de-desenvolvimento/00-x/config.json'
             cfg.parent.mkdir(parents=True)
             cfg.write_text(json.dumps(config))
@@ -37,7 +39,7 @@ class ArquivarTest(unittest.TestCase):
                                      citadas_nas_configs=lambda: citadas), \
                     contextlib.redirect_stdout(saida), contextlib.redirect_stderr(saida):
                 decisoes.arquivar({'módulo 00 fechado'}, sem_gh=True, dry_run=False)
-            return registro.read_text(), arquivo.read_text(), saida.getvalue()
+            return ''.join(p.read_text() for p in sorted(registro.iterdir())), arquivo.read_text(), saida.getvalue()
 
     def test_cited_decision_stays_and_the_other_is_archived(self):
         registro, arquivo, saida = self.arquiva({'adiamentos': [{'rf': 'RF-X', 'decisao': 'DEC-901'}]})

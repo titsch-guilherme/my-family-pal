@@ -22,7 +22,7 @@ export interface FamilyDirectory {
   readonly members: ReadonlyArray<DirectoryMember>;
 }
 
-export type DocKind = 'EXERCISE' | 'WORKOUT' | 'PLAN' | 'SESSION' | 'GOAL' | 'ENTRY' | 'ASSESSMENT' | 'PROFILE' | 'PLANLOG' | 'ACTIVE';
+export type DocKind = 'EXERCISE' | 'WORKOUT' | 'PLAN' | 'SESSION' | 'GOAL' | 'ENTRY' | 'ASSESSMENT' | 'PROFILE' | 'TRAININGDEFAULTS' | 'PLANLOG' | 'ACTIVE';
 
 interface DocBase<K extends DocKind> {
   readonly kind: K;
@@ -278,7 +278,22 @@ export interface HealthProfile extends DocBase<'PROFILE'> {
   readonly updatedAt: string;
 }
 
-export type AnyDoc = CustomExercise | Workout | Plan | Session | Goal | ProgressEntry | BodyAssessment | HealthProfile | PlanLog | ActiveSessionMarker;
+/**
+ * Set defaults of a member (RN-SAU-TREINO-019, DEC-1150): what a new exercise gets in that member's workouts. The
+ * document id is the member id. A member who never changed them has none, and the defaults of the app apply.
+ */
+export interface TrainingDefaults extends DocBase<'TRAININGDEFAULTS'> {
+  readonly memberId: string;
+  readonly sets: number;
+  readonly reps: number;
+  /** Per set, in exercises by time. */
+  readonly durationSeconds: number;
+  readonly restSeconds: number;
+  readonly updatedBy: string;
+  readonly updatedAt: string;
+}
+
+export type AnyDoc = CustomExercise | Workout | Plan | Session | Goal | ProgressEntry | BodyAssessment | HealthProfile | TrainingDefaults | PlanLog | ActiveSessionMarker;
 export interface DocMap {
   readonly EXERCISE: CustomExercise;
   readonly WORKOUT: Workout;
@@ -288,6 +303,7 @@ export interface DocMap {
   readonly ENTRY: ProgressEntry;
   readonly ASSESSMENT: BodyAssessment;
   readonly PROFILE: HealthProfile;
+  readonly TRAININGDEFAULTS: TrainingDefaults;
   readonly PLANLOG: PlanLog;
   readonly ACTIVE: ActiveSessionMarker;
 }
@@ -298,3 +314,6 @@ export interface DocKey {
 }
 
 export const DEFAULT_REST_SECONDS = 90;
+/** Target of a set nobody filled in, by repetitions or by time (RN-SAU-TREINO-015, DEC-645). */
+export const DEFAULT_REPS = 12;
+export const DEFAULT_DURATION_SECONDS = 60;

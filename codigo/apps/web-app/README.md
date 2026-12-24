@@ -32,7 +32,7 @@ apps/web-app/
         └── standalone.tsx
 ```
 
-Módulos: `account`, `family` (fluxo completo), `home`, `foods`, `recipes`, `menu`, `workouts`, `goals`, `assistant` — catálogo em [`03-arquitetura/01-sistema/09-modulos-e-camadas`](../../../03-arquitetura/01-sistema/09-modulos-e-camadas/README.md).
+Módulos: `account`, `family` (fluxo completo), `home`, `foods`, `recipes`, `menu`, `workouts`, `goals`, `assistant`, `onboarding` (sem endereço: o shell o abre sobre o Início, ADR-0091) — catálogo em [`03-arquitetura/01-sistema/09-modulos-e-camadas`](../../../03-arquitetura/01-sistema/09-modulos-e-camadas/README.md).
 
 ## Contrato de remote
 
@@ -53,7 +53,7 @@ Adicionar um módulo: criar `modules/<id>` (copiar um placeholder), acrescentar 
 | Teclado e folhas num navegador de verdade (com os servidores de dev no ar; precisa do `playwright`) | `node apps/web-app/tooling/check-keyboard.mjs` |
 | Regras de dependência | `pnpm --filter @mfp/web-app-shell lint` |
 
-Portas: shell 3000; `account` 3101, `family` 3102, `home` 3103, `foods` 3104, `recipes` 3105, `menu` 3106, `workouts` 3107, `goals` 3108, `assistant` 3109. Remote que não estiver rodando aparece como "indisponível" no shell.
+Portas: shell 3000; `account` 3101, `family` 3102, `home` 3103, `foods` 3104, `recipes` 3105, `menu` 3106, `workouts` 3107, `goals` 3108, `assistant` 3109, `onboarding` 3110. Remote que não estiver rodando aparece como "indisponível" no shell.
 
 ## Regras de dependência (verificadas)
 

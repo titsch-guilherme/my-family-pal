@@ -27,6 +27,11 @@ export const PT_BR = {
     signOutEverywhere: 'Sair de todos os aparelhos e clientes',
     notAllowed: 'Seu papel não permite esta ação.',
     envDev: 'dev',
+    checkingSession: 'Verificando sua sessão…',
+    finishingSignIn: 'Concluindo o login…',
+    signInFailed: 'Não foi possível concluir o login',
+    notFoundTitle: 'Página não encontrada',
+    notFoundBody: 'Confira o endereço ou escolha uma opção do menu.',
   },
   opsLogin: {
     signIn: 'Entrar',
@@ -108,6 +113,11 @@ export const EN_US: Texts = {
     signOutEverywhere: 'Sign out of all devices and clients',
     notAllowed: 'Your role does not allow this action.',
     envDev: 'dev',
+    checkingSession: 'Checking your session…',
+    finishingSignIn: 'Finishing sign-in…',
+    signInFailed: 'We could not finish signing you in',
+    notFoundTitle: 'Page not found',
+    notFoundBody: 'Check the address or choose an option from the menu.',
   },
   opsLogin: {
     signIn: 'Sign in',
