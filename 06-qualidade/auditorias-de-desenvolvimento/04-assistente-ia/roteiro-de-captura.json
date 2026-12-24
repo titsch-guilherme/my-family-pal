@@ -89,10 +89,12 @@
    "tela": "Assistente",
    "estado": "pensando",
    "rfs": [
-    "RF-IA-CONVERSA-011"
+    "RF-IA-CONVERSA-011",
+    "RF-IA-CONVERSA-006"
    ],
    "criterios": [
-    "RF-IA-CONVERSA-011:C01"
+    "RF-IA-CONVERSA-011:C01",
+    "RF-IA-CONVERSA-006:C04"
    ],
    "descricao": "Pedido enviado: pensando",
    "plataformas": [
@@ -119,6 +121,7 @@
     "RF-IA-CONVERSA-011"
    ],
    "criterios": [
+    "RF-IA-CONVERSA-011:C07",
     "RF-IA-CONVERSA-011:C02",
     "RF-IA-CONVERSA-011:C03",
     "RF-IA-CONVERSA-011:C04"
@@ -191,7 +194,7 @@
     "ios"
    ],
    "web": {
-    "rota": "assistant",
+    "rota": "assistant?state=resultado",
     "tamanhos": [
      "compact",
      "medium",
@@ -684,7 +687,8 @@
     "RF-IA-CONVERSA-012"
    ],
    "criterios": [
-    "RF-IA-CONVERSA-012:C01"
+    "RF-IA-CONVERSA-012:C01",
+    "RF-IA-CONVERSA-012:C02"
    ],
    "descricao": "Limite do mês atingido",
    "plataformas": [
@@ -882,7 +886,7 @@
     "ios"
    ],
    "web": {
-    "rota": "assistant",
+    "rota": "assistant?state=acoes-do-dia",
     "tamanhos": [
      "compact",
      "medium",
@@ -2692,6 +2696,7 @@
    ],
    "criterios": [
     "RF-IA-CONVERSA-009:C01",
+    "RF-IA-CONVERSA-009:C02",
     "RF-IA-CONVERSA-009:C04",
     "RF-IA-CONVERSA-009:C07"
    ],

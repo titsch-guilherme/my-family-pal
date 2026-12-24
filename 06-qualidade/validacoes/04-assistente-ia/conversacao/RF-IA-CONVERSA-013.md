@@ -5,7 +5,7 @@ deriva_de: [01-requisitos-funcionais/04-assistente-ia/capacidades/conversacao/hi
 afeta: [api-agente, app-android, app-ios, web-app]
 rf: RF-IA-CONVERSA-013
 status_teste: em andamento   # não iniciado | em andamento | automatizado | verificado em dev | verificado em prod | regrediu
-atualizado: 2026-12-23
+atualizado: 2026-12-24
 ---
 
 # Validação — RF-IA-CONVERSA-013 Sem conexão
@@ -54,11 +54,17 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | Critério | Componente | Nível | Teste | Onde roda | Execução | Resultado |
 |---|---|---|---|---|---|---|
 | C01 Abrir sem conexão | agente | — | N/A — a tabela de casos prova este cenário nas telas | — | — | — |
-| C01 Abrir sem conexão | and, ios, web |  |  |  |  |  |
+| C01 Abrir sem conexão | and, ios |  |  |  |  |  |
+| C01 Abrir sem conexão | web | mockado (Testing Library + jsdom) | `codigo/apps/web-app/modules/assistant/tests/assistente-tela.test.tsx` | Local (Vitest) | E2 | passou |
+| C01 Abrir sem conexão | web | screenshot (Chromium) | `06-qualidade/auditorias-de-desenvolvimento/04-assistente-ia/roteiro-de-captura.json` | Local (Chromium) | E2 | passou |
 | C02 Enviar sem conexão | agente | — | N/A — a tabela de casos prova este cenário nas telas | — | — | — |
-| C02 Enviar sem conexão | and, ios, web |  |  |  |  |  |
+| C02 Enviar sem conexão | and, ios |  |  |  |  |  |
+| C02 Enviar sem conexão | web | mockado (Testing Library + jsdom) | `codigo/apps/web-app/modules/assistant/tests/assistente-tela.test.tsx` | Local (Vitest) | E2 | passou |
+| C02 Enviar sem conexão | web | screenshot (Chromium) | `06-qualidade/auditorias-de-desenvolvimento/04-assistente-ia/roteiro-de-captura.json` | Local (Chromium) | E2 | passou |
 | C03 Conexão cai durante a resposta | agente | unitário | `codigo/servicos/api-agente/tests/agent/rf-ia-conversa.test.ts` | Local (Vitest) | E1 | passou |
-| C03 Conexão cai durante a resposta | and, ios, web |  |  |  |  |  |
+| C03 Conexão cai durante a resposta | and, ios |  |  |  |  |  |
+| C03 Conexão cai durante a resposta | web | mockado (Testing Library + jsdom) | `codigo/apps/web-app/modules/assistant/tests/assistente-tela.test.tsx` | Local (Vitest) | E2 | passou |
+| C03 Conexão cai durante a resposta | web | screenshot (Chromium) | `06-qualidade/auditorias-de-desenvolvimento/04-assistente-ia/roteiro-de-captura.json` | Local (Chromium) | E2 | passou |
 
 ## 2. Execuções
 
@@ -67,6 +73,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | Execução | Data | SHA | Onde | Resultado | Registro e evidência |
 |---|---|---|---|---|---|
 | E1 | 2026-12-23 | `77b7a0dc` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#428; anexos em `06-qualidade/auditorias-de-desenvolvimento/04-assistente-ia/_local/` |
+| E2 | 2026-12-24 | `9921a7f7` | Local Linux (nuvem): Vitest (web-app: assistant 65) e capturas no Chromium | passou | branch `claude/assistente-telas`; PR titsch-guilherme/my-family-pal#PRNUM; anexos em `06-qualidade/auditorias-de-desenvolvimento/04-assistente-ia/_local/` |
 
 ## 3. RNF verificados junto
 

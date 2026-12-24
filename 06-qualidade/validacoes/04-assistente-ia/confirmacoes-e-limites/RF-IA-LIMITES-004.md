@@ -5,7 +5,7 @@ deriva_de: [01-requisitos-funcionais/04-assistente-ia/capacidades/confirmacoes-e
 afeta: [api-agente, app-android, app-ios, web-app]
 rf: RF-IA-LIMITES-004
 status_teste: em andamento   # não iniciado | em andamento | automatizado | verificado em dev | verificado em prod | regrediu
-atualizado: 2026-12-23
+atualizado: 2026-12-24
 ---
 
 # Validação — RF-IA-LIMITES-004 Níveis de confirmação
@@ -58,18 +58,26 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | Critério | Componente | Nível | Teste | Onde roda | Execução | Resultado |
 |---|---|---|---|---|---|---|
 | C01 Ação sem confirmação | agente | mockado | `codigo/servicos/api-agente/tests/conversations/confirmations.test.ts` | Local (Vitest) | E1 | passou |
-| C01 Ação sem confirmação | and, ios, web | — | N/A — garantia do serviço, sem tela | — | — | — |
+| C01 Ação sem confirmação | and, ios | — | N/A — garantia do serviço, sem tela | — | — | — |
+| C01 Ação sem confirmação | web | — | N/A — garantia do serviço, sem tela | — | — | — |
 | C02 Confirmação simples | agente | unitário | `codigo/servicos/api-agente/tests/agent/rf-ia-confirmacoes.test.ts` | Local (Vitest) | E1 | passou |
 | C02 Confirmação simples | agente | mockado | `codigo/servicos/api-agente/tests/conversations/confirmations.test.ts` | Local (Vitest) | E1 | passou |
-| C02 Confirmação simples | and, ios, web |  |  |  |  |  |
+| C02 Confirmação simples | and, ios |  |  |  |  |  |
+| C02 Confirmação simples | web | mockado (Testing Library + jsdom) | `codigo/apps/web-app/modules/assistant/tests/conversas-e-confirmacao.test.tsx` | Local (Vitest) | E2 | passou |
+| C02 Confirmação simples | web | screenshot (Chromium) | `06-qualidade/auditorias-de-desenvolvimento/04-assistente-ia/roteiro-de-captura.json` | Local (Chromium) | E2 | passou |
 | C03 Confirmação reforçada | agente | unitário | `codigo/servicos/api-agente/tests/agent/rf-ia-confirmacoes.test.ts` | Local (Vitest) | E1 | passou |
 | C03 Confirmação reforçada | agente | mockado | `codigo/servicos/api-agente/tests/conversations/confirmations.test.ts` | Local (Vitest) | E1 | passou |
-| C03 Confirmação reforçada | and, ios, web |  |  |  |  |  |
+| C03 Confirmação reforçada | and, ios |  |  |  |  |  |
+| C03 Confirmação reforçada | web | mockado (Testing Library + jsdom) | `codigo/apps/web-app/modules/assistant/tests/conversas-e-confirmacao.test.tsx` | Local (Vitest) | E2 | passou |
+| C03 Confirmação reforçada | web | screenshot (Chromium) | `06-qualidade/auditorias-de-desenvolvimento/04-assistente-ia/roteiro-de-captura.json` | Local (Chromium) | E2 | passou |
 | C04 Ação que só pode ser feita na interface (decidido em 2026-12-07, PQ-041) | agente | — | N/A — observado em uso por telemetria (ADR-0053) | — | — | — |
-| C04 Ação que só pode ser feita na interface (decidido em 2026-12-07, PQ-041) | and, ios, web |  |  |  |  |  |
+| C04 Ação que só pode ser feita na interface (decidido em 2026-12-07, PQ-041) | and, ios |  |  |  |  |  |
+| C04 Ação que só pode ser feita na interface (decidido em 2026-12-07, PQ-041) | web | mockado (Testing Library + jsdom) | `codigo/apps/web-app/modules/assistant/tests/conversas-e-confirmacao.test.tsx` | Local (Vitest) | E2 | passou |
+| C04 Ação que só pode ser feita na interface (decidido em 2026-12-07, PQ-041) | web | screenshot (Chromium) | `06-qualidade/auditorias-de-desenvolvimento/04-assistente-ia/roteiro-de-captura.json` | Local (Chromium) | E2 | passou |
 | C05 O resumo é do sistema | agente | unitário | `codigo/servicos/api-agente/tests/agent/rf-ia-confirmacoes.test.ts` | Local (Vitest) | E1 | passou |
 | C05 O resumo é do sistema | agente | mockado | `codigo/servicos/api-agente/tests/conversations/confirmations.test.ts` | Local (Vitest) | E1 | passou |
-| C05 O resumo é do sistema | and, ios, web | — | N/A — garantia do serviço, sem tela | — | — | — |
+| C05 O resumo é do sistema | and, ios | — | N/A — garantia do serviço, sem tela | — | — | — |
+| C05 O resumo é do sistema | web | — | N/A — garantia do serviço, sem tela | — | — | — |
 
 ## 2. Execuções
 
@@ -78,6 +86,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | Execução | Data | SHA | Onde | Resultado | Registro e evidência |
 |---|---|---|---|---|---|
 | E1 | 2026-12-23 | `c75680a8` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#448; anexos em `06-qualidade/auditorias-de-desenvolvimento/04-assistente-ia/_local/` |
+| E2 | 2026-12-24 | `9921a7f7` | Local Linux (nuvem): Vitest (web-app: assistant 65) e capturas no Chromium | passou | branch `claude/assistente-telas`; PR titsch-guilherme/my-family-pal#PRNUM; anexos em `06-qualidade/auditorias-de-desenvolvimento/04-assistente-ia/_local/` |
 
 ## 3. RNF verificados junto
 

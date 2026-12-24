@@ -270,7 +270,7 @@ describe('RF-IA-LIMITES-010 Permissões atuais a cada pedido', () => {
       void gateway.say(new Error('403'));
       await vi.advanceTimersByTimeAsync(8_000);
     });
-    // "Você não faz mais parte da família…" is shown by the entry of the app (RF-IDF-FAMILIA-006).
+    // "Você não faz mais parte da família…" is shown by the entry of the app (module 01).
     expect(screen.getByText('Entrada do app')).toBeTruthy();
   });
 });

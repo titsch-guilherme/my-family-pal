@@ -139,7 +139,7 @@ function AssistantMessage({ message, deciding, onRetry, onDecide }: {
         close();
         blocks.push(
           <Link key={`open-${index}`} className="mfp-button mfp-button--secondary ast-open" to={path}>
-            {t.assistant.card.openOnScreen}
+            {part.labelKey === 'assistant.card.viewAllActions' ? t.assistant.card.viewAllActions : t.assistant.card.openOnScreen}
           </Link>,
         );
         break;

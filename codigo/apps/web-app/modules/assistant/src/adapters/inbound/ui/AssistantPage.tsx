@@ -124,7 +124,7 @@ export function AssistantPage() {
 
   const suggestions = empty && text === '' && !disabled ? (start?.suggestions ?? []).flatMap((id) => [{ id, label: suggestionText(id) }]).filter((item) => item.label !== undefined) : [];
 
-  // The entry of the app knows where to take who has no family (RF-IDF-AUTH-005), and says so to who was removed from one.
+  // The entry of the app knows where to take who has no family, and says so to who was removed from one.
   if (startError instanceof NotInFamilyError) return <Navigate to={routes.account.start()} replace />;
 
   return (

@@ -248,7 +248,7 @@ describe('RF-IA-LIMITES-004 Ação que só pode ser feita na interface', () => {
           state: 'complete',
           parts: [
             { type: 'text', text: 'Excluir a família apaga os dados de todos.' },
-            { type: 'device_action', action: 'open_screen', link: { destination: 'family.settings' } },
+            { type: 'device_action', action: 'open_screen', labelKey: 'assistant.card.openOnScreen', link: { destination: 'family.settings' } },
           ],
         },
       ],

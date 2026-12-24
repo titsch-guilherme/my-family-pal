@@ -47,6 +47,7 @@ export interface ConfirmationPart {
 export interface OpenScreenPart {
   readonly type: 'device_action';
   readonly action: 'open_screen';
+  readonly labelKey: string;
   readonly link?: CardLink;
 }
 /** A part this version of the app does not draw yet: kept in its place, never shown. */
