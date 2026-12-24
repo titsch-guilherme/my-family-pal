@@ -8,6 +8,7 @@ import type { Clock } from '../../../ports/conversation-repository.ts';
 import type { AssistantTool, CommandSender, ToolCatalog, ToolContext } from '../../../ports/tools.ts';
 import { CATALOG_VERSION, TOOL_DEFINITIONS } from './catalog.generated.ts';
 import { CONFIRMATIONS, leaveFamily } from './confirmations.ts';
+import { DEVICE_QUERIES, shareInviteButton } from './device-actions.ts';
 import { MAX_VALUE, textOf } from './labels.ts';
 import { isRefusal, outcomeOf, reading, type Refusal } from './reads.ts';
 import { RESULTS, resultCard } from './results.ts';
@@ -60,7 +61,9 @@ const query =
   (definition: ToolDefinition, services: ServiceClient): AssistantTool['run'] =>
   async (context, args) => {
     const params = { ...targeted(definition, context, args), ...paramsFor(definition, context) };
-    return outcomeOf(await services.ask(context.caller, definition.service, definition.operation, { params, conversationId: context.conversationId }));
+    const ask = async () => outcomeOf(await services.ask(context.caller, definition.service, definition.operation, { params, conversationId: context.conversationId }));
+    const onDevice = DEVICE_QUERIES[definition.operation];
+    return onDevice ? onDevice(context, args, ask) : ask();
   };
 
 /** Never sends the command: describes it, for the person to decide with a touch (RN-IA-LIMITES-005). */
@@ -90,7 +93,7 @@ const direct = (definition: ToolDefinition, services: ServiceClient): Pick<Assis
     const command = await reading(services, context, (read) => describe(args, context, read));
     if (isRefusal(command) || 'toConfirm' in command) return command;
     const { title, value, record, target } = command;
-    return { command, body: { ...bodyOf(definition, context, args), ...(definition.newIdParam ? { [definition.newIdParam]: randomUUID() } : {}), ...command.added }, step: { line: `${textOf(title, context.locale)}: ${value}`.slice(0, MAX_VALUE), ...(record ? { record } : {}), ...(target ? { target } : {}) } };
+    return { command, body: { ...(command.body ?? bodyOf(definition, context, args)), ...(definition.newIdParam ? { [definition.newIdParam]: randomUUID() } : {}), ...command.added }, step: { line: `${textOf(title, context.locale)}: ${value}`.slice(0, MAX_VALUE), ...(record ? { record } : {}), ...(target ? { target } : {}) } };
   };
   const propose = CONFIRMATIONS[operation] ? proposal(definition, services) : undefined;
   return {
@@ -107,7 +110,9 @@ const direct = (definition: ToolDefinition, services: ServiceClient): Pick<Assis
           if (outcome.state !== 'ok') return outcome;
           const made = outcome.result as { readonly result?: unknown; readonly aggregateId: string };
           const undo = command.undo?.(made.result);
-          return { state: 'done', card: resultCard(service, command, made), ...(undo ? { undo } : {}) };
+          const { meta, shown } = command.completed?.(made.result) ?? {};
+          const card = resultCard(service, meta ? { ...command, result: { ...command.result, meta } } : command, made);
+          return { state: 'done', card, ...(undo ? { undo } : {}), ...(shown ? { shown } : {}) };
         },
       };
     },
@@ -145,6 +150,9 @@ const toolOf = (definition: ToolDefinition, services: ServiceClient): AssistantT
   };
 };
 
+/** Commands that create a link to share. */
+const INVITES = new Set(['CreateInvite', 'RenewInvite', 'CreateAccountLinkInvite']);
+
 export const createCommandSender = (services: ServiceClient, clock: Clock): CommandSender => ({
   send: async ({ service, name, body }, { caller, member, conversationId, idempotencyKey }) => {
     const now = clock.now();
@@ -155,7 +163,9 @@ export const createCommandSender = (services: ServiceClient, clock: Clock): Comm
       const card = await leaveFamily(services, { caller, member, locale: 'en-US', conversationId, now, today: localDate(now, caller.timeZone) }, body);
       if (!('summary' in card)) return outcomeOf(card);
     }
-    return outcomeOf(await services.send(caller, service as ServiceSlug, name, { body, conversationId, idempotencyKey }));
+    const outcome = outcomeOf(await services.send(caller, service as ServiceSlug, name, { body, conversationId, idempotencyKey }));
+    if (outcome.state !== 'ok' || !INVITES.has(name)) return outcome;
+    return { ...outcome, shown: [shareInviteButton((outcome.result as { result: { inviteId: string } }).result.inviteId)] };
   },
 });
 

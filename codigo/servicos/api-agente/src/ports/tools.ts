@@ -8,15 +8,18 @@ import type { Caller } from './caller.ts';
 import type { ToolSpec } from './language-model.ts';
 import type { MemberContext } from './member-context.ts';
 
-/** `denied` and `rejected` do not change by repeating; `failed` already includes the automatic repetition. */
+/**
+ * `shown`: parts the system adds to the answer, after the card if there is one, such as a button of the device. The model does not get them.
+ * `denied` and `rejected` do not change by repeating; `failed` already includes the automatic repetition.
+ */
 export type ToolOutcome =
   /** `card`: what a command shows after the touch, built by the system from the answer of the service (RN-IA-CONVERSA-006). */
-  | { readonly state: 'ok'; readonly result: unknown; readonly card?: MessagePart }
+  | { readonly state: 'ok'; readonly result: unknown; readonly card?: MessagePart; readonly shown?: readonly MessagePart[] }
   /**
    * Changed without confirmation. Whoever records the action gives a result card its `actionId`, and its "Desfazer" when
    * there is an `undo`. Without a card, `data` is what the model tells the person.
    */
-  | { readonly state: 'done'; readonly card?: MessagePart; readonly undo?: PendingCommand; readonly data?: unknown }
+  | { readonly state: 'done'; readonly card?: MessagePart; readonly undo?: PendingCommand; readonly data?: unknown; readonly shown?: readonly MessagePart[] }
   /** Nothing was changed: the action waits for the touch of the person. */
   | { readonly state: 'to_confirm'; readonly draft: ActionDraft }
   /** `reason`: why, for the model to explain. `notices`: what the app says about it by itself. */

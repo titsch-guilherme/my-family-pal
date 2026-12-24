@@ -1,0 +1,399 @@
+{
+  "descricao": "Suítes que provam o módulo 08. Mesmo formato do config.json do módulo 01. O código começa por `servico-tarefas-e-calendario` e pelo web-app, uma capacidade por PR; as suítes de Android e iOS entram com a primeira capacidade de cada app.",
+  "aderencia_minima": 0.95,
+  "contrato": "planner",
+  "catalogo_destinos": [
+    "tasks",
+    "calendar"
+  ],
+  "dados_de_exemplo": "01-requisitos-funcionais/_artefatos/dados-de-exemplo/08-tarefas-e-calendario.json",
+  "suites": [
+    {
+      "componente": "servico-tarefas-e-calendario",
+      "nome": "command-side",
+      "pasta": "codigo/servicos/servicos-cqrs/servico-tarefas-e-calendario/command-side",
+      "comando": "node_modules/.bin/vitest run --reporter=default --reporter=junit --outputFile.junit={saida}"
+    },
+    {
+      "componente": "servico-tarefas-e-calendario",
+      "nome": "query-side",
+      "pasta": "codigo/servicos/servicos-cqrs/servico-tarefas-e-calendario/query-side",
+      "comando": "node_modules/.bin/vitest run --reporter=default --reporter=junit --outputFile.junit={saida}"
+    },
+    {
+      "componente": "web-app",
+      "nome": "tasks",
+      "pasta": "codigo/apps/web-app/modules/tasks",
+      "comando": "node_modules/.bin/vitest run --reporter=default --reporter=junit --outputFile.junit={saida}"
+    },
+    {
+      "componente": "web-app",
+      "nome": "calendar",
+      "pasta": "codigo/apps/web-app/modules/calendar",
+      "comando": "node_modules/.bin/vitest run --reporter=default --reporter=junit --outputFile.junit={saida}"
+    },
+    {
+      "componente": "web-app",
+      "nome": "shell",
+      "pasta": "codigo/apps/web-app/shell",
+      "comando": "node_modules/.bin/vitest run --reporter=default --reporter=junit --outputFile.junit={saida}"
+    }
+  ],
+  "excecoes_aderencia": [],
+  "telas_por_plataforma": [],
+  "adiamentos": [],
+  "nativos": [
+    {
+      "componente": "Barras do sistema (status e navegação)",
+      "plataformas": [
+        "and",
+        "ios"
+      ],
+      "comparacao": "mascara",
+      "motivo": "O sistema desenha relógio, bateria e a barra de gestos; o protótipo não as desenha (DEC-056, como nos módulos 01, 02 e 03)."
+    },
+    {
+      "componente": "Notificação na tela de bloqueio",
+      "plataformas": [
+        "and",
+        "ios"
+      ],
+      "comparacao": "so_evidencia",
+      "telas": [
+        {
+          "tela": "Lembretes",
+          "estados": [
+            "notificacaoTarefa",
+            "notificacaoEvento",
+            "notificacaoEscondida"
+          ]
+        }
+      ],
+      "motivo": "O sistema desenha a moldura e a posição da notificação; a captura só prova o texto (como a sessão de treino em segundo plano, DEC-039)."
+    }
+  ],
+  "cenarios_sem_estado": [
+    {
+      "rf": "RF-TAR-AGENDA-001",
+      "criterios": [
+        "C02"
+      ],
+      "motivo": "O login não muda: não há tela que mostre isso. Provado em teste do serviço."
+    },
+    {
+      "rf": "RF-TAR-AGENDA-004",
+      "criterios": [
+        "C01",
+        "C02",
+        "C04"
+      ],
+      "motivo": "Regra do serviço, permissão, sincronização ou aviso do sistema: não muda o desenho da tela. Provado em testes do serviço e, quando a pessoa vê o efeito, na jornada E2E."
+    },
+    {
+      "rf": "RF-TAR-AGENDA-005",
+      "criterios": [
+        "C02"
+      ],
+      "motivo": "Resultado de uma ação cujo antes e depois já são estados capturados. Provado em teste mockado da tela e na jornada E2E."
+    },
+    {
+      "rf": "RF-TAR-AGENDA-006",
+      "criterios": [
+        "C02"
+      ],
+      "motivo": "Regra do serviço, permissão, sincronização ou aviso do sistema: não muda o desenho da tela. Provado em testes do serviço e, quando a pessoa vê o efeito, na jornada E2E."
+    },
+    {
+      "rf": "RF-TAR-CALENDARIO-001",
+      "criterios": [
+        "C06"
+      ],
+      "motivo": "Regra do serviço, permissão, sincronização ou aviso do sistema: não muda o desenho da tela. Provado em testes do serviço e, quando a pessoa vê o efeito, na jornada E2E."
+    },
+    {
+      "rf": "RF-TAR-CALENDARIO-006",
+      "criterios": [
+        "C03"
+      ],
+      "motivo": "Regra do serviço, permissão, sincronização ou aviso do sistema: não muda o desenho da tela. Provado em testes do serviço e, quando a pessoa vê o efeito, na jornada E2E."
+    },
+    {
+      "rf": "RF-TAR-ESTRELA-001",
+      "criterios": [
+        "C02",
+        "C03"
+      ],
+      "motivo": "Variação de um estado já capturado, sem desenho próprio no protótipo aprovado. Provada em teste mockado da tela."
+    },
+    {
+      "rf": "RF-TAR-ESTRELA-001",
+      "criterios": [
+        "C04"
+      ],
+      "motivo": "Regra do serviço, permissão, sincronização ou aviso do sistema: não muda o desenho da tela. Provado em testes do serviço e, quando a pessoa vê o efeito, na jornada E2E."
+    },
+    {
+      "rf": "RF-TAR-ESTRELA-002",
+      "criterios": [
+        "C02"
+      ],
+      "motivo": "Variação de um estado já capturado, sem desenho próprio no protótipo aprovado. Provada em teste mockado da tela."
+    },
+    {
+      "rf": "RF-TAR-ESTRELA-002",
+      "criterios": [
+        "C03",
+        "C05"
+      ],
+      "motivo": "Regra do serviço, permissão, sincronização ou aviso do sistema: não muda o desenho da tela. Provado em testes do serviço e, quando a pessoa vê o efeito, na jornada E2E."
+    },
+    {
+      "rf": "RF-TAR-ESTRELA-003",
+      "criterios": [
+        "C03"
+      ],
+      "motivo": "Regra do serviço, permissão, sincronização ou aviso do sistema: não muda o desenho da tela. Provado em testes do serviço e, quando a pessoa vê o efeito, na jornada E2E."
+    },
+    {
+      "rf": "RF-TAR-ESTRELA-004",
+      "criterios": [
+        "C03"
+      ],
+      "motivo": "Regra do serviço, permissão, sincronização ou aviso do sistema: não muda o desenho da tela. Provado em testes do serviço e, quando a pessoa vê o efeito, na jornada E2E."
+    },
+    {
+      "rf": "RF-TAR-ESTRELA-006",
+      "criterios": [
+        "C03"
+      ],
+      "motivo": "Regra do serviço, permissão, sincronização ou aviso do sistema: não muda o desenho da tela. Provado em testes do serviço e, quando a pessoa vê o efeito, na jornada E2E."
+    },
+    {
+      "rf": "RF-TAR-HABITO-001",
+      "criterios": [
+        "C04"
+      ],
+      "motivo": "Regra do serviço, permissão, sincronização ou aviso do sistema: não muda o desenho da tela. Provado em testes do serviço e, quando a pessoa vê o efeito, na jornada E2E."
+    },
+    {
+      "rf": "RF-TAR-HABITO-002",
+      "criterios": [
+        "C05"
+      ],
+      "motivo": "Variação de um estado já capturado, sem desenho próprio no protótipo aprovado. Provada em teste mockado da tela."
+    },
+    {
+      "rf": "RF-TAR-HABITO-003",
+      "criterios": [
+        "C03"
+      ],
+      "motivo": "Variação de um estado já capturado, sem desenho próprio no protótipo aprovado. Provada em teste mockado da tela."
+    },
+    {
+      "rf": "RF-TAR-HABITO-004",
+      "criterios": [
+        "C03"
+      ],
+      "motivo": "Depende do relógio (virada do dia, app em segundo plano, segunda vez no dia): não aparece numa captura parada. Provado em teste mockado com o relógio fixo."
+    },
+    {
+      "rf": "RF-TAR-HABITO-004",
+      "criterios": [
+        "C04"
+      ],
+      "motivo": "Resultado de uma ação cujo antes e depois já são estados capturados. Provado em teste mockado da tela e na jornada E2E."
+    },
+    {
+      "rf": "RF-TAR-LEMBRETE-001",
+      "criterios": [
+        "C03"
+      ],
+      "motivo": "Regra do serviço, permissão, sincronização ou aviso do sistema: não muda o desenho da tela. Provado em testes do serviço e, quando a pessoa vê o efeito, na jornada E2E."
+    },
+    {
+      "rf": "RF-TAR-LEMBRETE-002",
+      "criterios": [
+        "C02",
+        "C03",
+        "C04",
+        "C05"
+      ],
+      "motivo": "Regra do serviço, permissão, sincronização ou aviso do sistema: não muda o desenho da tela. Provado em testes do serviço e, quando a pessoa vê o efeito, na jornada E2E."
+    },
+    {
+      "rf": "RF-TAR-LEMBRETE-003",
+      "criterios": [
+        "C02",
+        "C03",
+        "C04"
+      ],
+      "motivo": "Regra do serviço, permissão, sincronização ou aviso do sistema: não muda o desenho da tela. Provado em testes do serviço e, quando a pessoa vê o efeito, na jornada E2E."
+    },
+    {
+      "rf": "RF-TAR-LEMBRETE-004",
+      "criterios": [
+        "C01"
+      ],
+      "motivo": "Resultado de uma ação cujo antes e depois já são estados capturados. Provado em teste mockado da tela e na jornada E2E."
+    },
+    {
+      "rf": "RF-TAR-LEMBRETE-005",
+      "criterios": [
+        "C02"
+      ],
+      "motivo": "Regra do serviço, permissão, sincronização ou aviso do sistema: não muda o desenho da tela. Provado em testes do serviço e, quando a pessoa vê o efeito, na jornada E2E."
+    },
+    {
+      "rf": "RF-TAR-QUADRO-001",
+      "criterios": [
+        "C05"
+      ],
+      "motivo": "Depende do relógio (virada do dia, app em segundo plano, segunda vez no dia): não aparece numa captura parada. Provado em teste mockado com o relógio fixo."
+    },
+    {
+      "rf": "RF-TAR-QUADRO-001",
+      "criterios": [
+        "C06"
+      ],
+      "motivo": "Regra do serviço, permissão, sincronização ou aviso do sistema: não muda o desenho da tela. Provado em testes do serviço e, quando a pessoa vê o efeito, na jornada E2E."
+    },
+    {
+      "rf": "RF-TAR-QUADRO-005",
+      "criterios": [
+        "C04"
+      ],
+      "motivo": "Regra do serviço, permissão, sincronização ou aviso do sistema: não muda o desenho da tela. Provado em testes do serviço e, quando a pessoa vê o efeito, na jornada E2E."
+    },
+    {
+      "rf": "RF-TAR-QUADRO-008",
+      "criterios": [
+        "C03"
+      ],
+      "motivo": "Resultado de uma ação cujo antes e depois já são estados capturados. Provado em teste mockado da tela e na jornada E2E."
+    },
+    {
+      "rf": "RF-TAR-QUADRO-009",
+      "criterios": [
+        "C02"
+      ],
+      "motivo": "Resultado de uma ação cujo antes e depois já são estados capturados. Provado em teste mockado da tela e na jornada E2E."
+    },
+    {
+      "rf": "RF-TAR-QUADRO-009",
+      "criterios": [
+        "C04"
+      ],
+      "motivo": "Regra do serviço, permissão, sincronização ou aviso do sistema: não muda o desenho da tela. Provado em testes do serviço e, quando a pessoa vê o efeito, na jornada E2E."
+    },
+    {
+      "rf": "RF-TAR-QUADRO-010",
+      "criterios": [
+        "C02"
+      ],
+      "motivo": "Depende do relógio (virada do dia, app em segundo plano, segunda vez no dia): não aparece numa captura parada. Provado em teste mockado com o relógio fixo."
+    },
+    {
+      "rf": "RF-TAR-QUADRO-010",
+      "criterios": [
+        "C04",
+        "C05"
+      ],
+      "motivo": "Variação de um estado já capturado, sem desenho próprio no protótipo aprovado. Provada em teste mockado da tela."
+    },
+    {
+      "rf": "RF-TAR-ROTINA-001",
+      "criterios": [
+        "C02",
+        "C05"
+      ],
+      "motivo": "Variação de um estado já capturado, sem desenho próprio no protótipo aprovado. Provada em teste mockado da tela."
+    },
+    {
+      "rf": "RF-TAR-ROTINA-002",
+      "criterios": [
+        "C02",
+        "C05"
+      ],
+      "motivo": "Depende do relógio (virada do dia, app em segundo plano, segunda vez no dia): não aparece numa captura parada. Provado em teste mockado com o relógio fixo."
+    },
+    {
+      "rf": "RF-TAR-ROTINA-002",
+      "criterios": [
+        "C04"
+      ],
+      "motivo": "Regra do serviço, permissão, sincronização ou aviso do sistema: não muda o desenho da tela. Provado em testes do serviço e, quando a pessoa vê o efeito, na jornada E2E."
+    },
+    {
+      "rf": "RF-TAR-ROTINA-003",
+      "criterios": [
+        "C02"
+      ],
+      "motivo": "Regra do serviço, permissão, sincronização ou aviso do sistema: não muda o desenho da tela. Provado em testes do serviço e, quando a pessoa vê o efeito, na jornada E2E."
+    },
+    {
+      "rf": "RF-TAR-CHORE-001",
+      "criterios": [
+        "C06"
+      ],
+      "motivo": "Variação de um estado já capturado, sem desenho próprio no protótipo aprovado. Provada em teste mockado da tela."
+    },
+    {
+      "rf": "RF-TAR-CHORE-002",
+      "criterios": [
+        "C02"
+      ],
+      "motivo": "Resultado de uma ação cujo antes e depois já são estados capturados. Provado em teste mockado da tela e na jornada E2E."
+    },
+    {
+      "rf": "RF-TAR-CHORE-002",
+      "criterios": [
+        "C04"
+      ],
+      "motivo": "Regra do serviço, permissão, sincronização ou aviso do sistema: não muda o desenho da tela. Provado em testes do serviço e, quando a pessoa vê o efeito, na jornada E2E."
+    },
+    {
+      "rf": "RF-TAR-CHORE-003",
+      "criterios": [
+        "C01"
+      ],
+      "motivo": "Depende do relógio (virada do dia, app em segundo plano, segunda vez no dia): não aparece numa captura parada. Provado em teste mockado com o relógio fixo."
+    },
+    {
+      "rf": "RF-TAR-CHORE-003",
+      "criterios": [
+        "C03",
+        "C04"
+      ],
+      "motivo": "Regra do serviço, permissão, sincronização ou aviso do sistema: não muda o desenho da tela. Provado em testes do serviço e, quando a pessoa vê o efeito, na jornada E2E."
+    },
+    {
+      "rf": "RF-TAR-CHORE-004",
+      "criterios": [
+        "C03",
+        "C04"
+      ],
+      "motivo": "Regra do serviço, permissão, sincronização ou aviso do sistema: não muda o desenho da tela. Provado em testes do serviço e, quando a pessoa vê o efeito, na jornada E2E."
+    },
+    {
+      "rf": "RF-TAR-CHORE-006",
+      "criterios": [
+        "C02"
+      ],
+      "motivo": "Regra do serviço, permissão, sincronização ou aviso do sistema: não muda o desenho da tela. Provado em testes do serviço e, quando a pessoa vê o efeito, na jornada E2E."
+    },
+    {
+      "rf": "RF-TAR-CHORE-007",
+      "criterios": [
+        "C02"
+      ],
+      "motivo": "Regra do serviço, permissão, sincronização ou aviso do sistema: não muda o desenho da tela. Provado em testes do serviço e, quando a pessoa vê o efeito, na jornada E2E."
+    },
+    {
+      "rf": "RF-TAR-CHORE-007",
+      "criterios": [
+        "C03"
+      ],
+      "motivo": "Resultado de uma ação cujo antes e depois já são estados capturados. Provado em teste mockado da tela e na jornada E2E."
+    }
+  ]
+}

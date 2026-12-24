@@ -20,6 +20,8 @@ const cardText = (part: MessagePart, interrupted: boolean): string | undefined =
       return JSON.stringify({ done: part.title, ...(part.meta ? { what: part.meta } : {}), ...((part.undo as { state: string } | undefined)?.state === 'done' ? { undone: true } : {}) });
     case 'session_action':
       return JSON.stringify({ workout: part.action, ...(part.meta ? { what: part.meta } : {}), state: part.state });
+    case 'device_action':
+      return JSON.stringify({ button: part.action });
     case 'attachment':
       return JSON.stringify({ photo: 'sent' });
     case 'notice':
