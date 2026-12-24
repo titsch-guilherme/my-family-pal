@@ -171,6 +171,8 @@ const agentStack = agent
         userPool: identity.userPool,
         clients: Object.values(identity.clients),
         apiBaseUrl: api.api.apiEndpoint,
+        bus: messaging.bus,
+        alarms: observability.alarms,
         version,
         throttle: agent.throttle,
       }),
