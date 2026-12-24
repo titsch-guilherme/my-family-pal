@@ -54,7 +54,8 @@ export function createLibraryUseCases(library: LibraryGateway, household: Househ
     rename: (workout: Workout, name: string) => library.updateWorkout(workout.workoutId, workoutInput({ ...workout, name }, workout.exercises)),
     /** What new exercises of the member's workouts start with (RF-SAU-TREINO-019). */
     trainingDefaults: (memberId: string, call?: Call) => library.getTrainingDefaults(memberId, call),
-    /** RF-SAU-EXERCICIO-001 C05: the chosen exercises go to the end, with the defaults of the owner of the workout (RF-SAU-TREINO-019). */
+    /** RF-SAU-EXERCICIO-001 C05: the chosen exercises go to the end with 3 sets and the default rest. */
+    // Or with what the owner of the workout chose as defaults (RF-SAU-TREINO-019).
     async addExercises(workoutId: string, chosen: ReadonlyArray<ExerciseSummary>) {
       const workout = await library.getWorkout(workoutId);
       const defaults = await library.getTrainingDefaults(workout.memberId);

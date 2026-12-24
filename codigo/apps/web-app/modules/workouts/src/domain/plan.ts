@@ -158,7 +158,8 @@ export function removeExercise<T extends Pick<WorkoutExercise, 'supersetGroup'>>
 
 /* ------------------------------------------------------------------------------------ add, swap */
 
-/** An exercise added from the library, with the defaults of the member who owns the workout (RF-SAU-EXERCICIO-001 C05, RF-SAU-TREINO-019). */
+/** Exercises added from the library: 3 sets with the default target and the default rest, at the end (RF-SAU-EXERCICIO-001, C05). */
+// The defaults are of the member who owns the workout, who may have changed them (RF-SAU-TREINO-019).
 export function newWorkoutExercise(exercise: ExerciseSummary, defaults: TrainingDefaults): WorkoutExercise {
   return {
     exerciseId: exercise.exerciseId,

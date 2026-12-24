@@ -22,7 +22,6 @@ internal object HealthReadScopes {
         "GetProgressHistory" to listOf("goal", "entry", "assessment"),
         "ListBodyAssessments" to listOf("assessment", "entry"),
         "GetHealthProfile" to listOf("profile"),
-        "GetTrainingDefaults" to listOf("trainingdefaults"),
         "GetHomeHealthSummary" to listOf("plan", "workout", "session", "goal", "entry", "assessment"),
     )
 
