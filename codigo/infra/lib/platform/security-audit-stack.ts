@@ -144,6 +144,17 @@ export class SecurityAuditStack extends Stack {
     // Alarms.
     const topic = new sns.Topic(this, 'AlertTopic', { topicName: 'mfp-security-alerts', masterKey: key, enforceSSL: true });
     topic.addSubscription(new subscriptions.EmailSubscription(config.security.alertEmail));
+    topic.addToResourcePolicy(
+      new iam.PolicyStatement({
+        sid: 'AlertsPublish',
+        principals: [new iam.ServicePrincipal('events.amazonaws.com')],
+        actions: ['sns:Publish'],
+        resources: [topic.topicArn],
+      }),
+    );
+    // The rules get the topic by ARN: with the topic itself, the CDK also lets EventBridge use the key with no
+    // condition, which cancels the condition of `AlertsEncrypt`.
+    const alertTarget = new targets.SnsTopic(sns.Topic.fromTopicArn(this, 'AlertTarget', topic.topicArn));
     const bus = new events.EventBus(this, 'AlertBus', { eventBusName: ALERT_BUS_NAME });
     new events.CfnEventBusPolicy(this, 'AlertBusFromOrganization', {
       eventBusName: bus.eventBusName,
@@ -160,12 +171,12 @@ export class SecurityAuditStack extends Stack {
       ruleName: 'mfp-security-forwarded-alerts',
       eventBus: bus,
       eventPattern: { account: [{ prefix: '' }] as unknown as string[] },
-      targets: [new targets.SnsTopic(topic)],
+      targets: [alertTarget],
     });
     new events.Rule(this, 'GuardDutyHighFindings', {
       ruleName: 'mfp-security-guardduty-high',
       eventPattern: { source: ['aws.guardduty'], detailType: ['GuardDuty Finding'], detail: { severity: [{ numeric: ['>=', 7] }] } },
-      targets: [new targets.SnsTopic(topic)],
+      targets: [alertTarget],
     });
 
     // GuardDuty for the whole organization.
