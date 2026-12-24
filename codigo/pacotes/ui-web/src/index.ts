@@ -18,6 +18,7 @@ export {
 export {
   Chat,
   ChatBubble,
+  ChatFeedback,
   ChatResult,
   ChatStatus,
   ChatText,
@@ -25,6 +26,8 @@ export {
   ConfirmCard,
   ProposalCard,
   type ChatBubbleProps,
+  type ChatFeedbackLabels,
+  type ChatFeedbackProps,
   type ChatProps,
   type ChatResultProps,
   type ComposerLabels,

@@ -1,10 +1,10 @@
 // The messages of one conversation. Everything that is not text of the assistant is drawn by the system from typed parts
 // (ADR-0056): result cards, notices and what it is doing now.
 
-import { Badge, Banner, Button, Chat, ChatBubble, ChatResult, ChatStatus, ChatText } from '@mfp/ui';
+import { Badge, Banner, Button, Chat, ChatBubble, ChatFeedback, ChatResult, ChatStatus, ChatText, Chip } from '@mfp/ui';
 import { useLayoutEffect, useRef, type ReactNode } from 'react';
 import { Link } from 'react-router';
-import { textOf, unsavedProposal, type Conversation, type Decision, type Message, type NoticePart, type ResultCardPart } from '../../../domain/conversation.ts';
+import { canBeRated, textOf, unsavedProposal, type Choice, type ChoicePart, type Conversation, type Decision, type Feedback, type Message, type NoticePart, type ResultCardPart } from '../../../domain/conversation.ts';
 import { ConfirmationCard } from './ConfirmationCard.tsx';
 import { Glyph } from './Glyph.tsx';
 import { noticeText, pathOf, statusText } from './labels.ts';
@@ -72,6 +72,47 @@ function ResultCard({ part, failed, onUndo }: {
   );
 }
 
+/** Which one: each button says the name and what tells it apart (RF-IA-CONVERSA-004). */
+function Choices({ part, onChoose }: { readonly part: ChoicePart; readonly onChoose: ((choice: Choice, label: string) => void) | undefined }) {
+  const { choiceId, options, selectedOptionId } = part;
+  return (
+    <div className="ast-choices" role="group">
+      {options.map(({ optionId, label }) => (
+        <Chip key={optionId} {...(selectedOptionId === optionId ? { selected: true } : { mode: 'action' as const })} disabled={!onChoose || selectedOptionId !== undefined} onClick={() => onChoose?.({ choiceId, optionId }, label)}>
+          {label}
+        </Chip>
+      ))}
+    </div>
+  );
+}
+
+function Feedback({ message, failed, onRate }: { readonly message: Message; readonly failed: boolean; readonly onRate: ((feedback: Feedback) => void) | undefined }) {
+  const texts = t.assistant.feedback;
+  const { notUnderstood, wrongInformation, unrequestedAction, other } = texts.reason;
+  return (
+    <>
+      <ChatFeedback
+        rating={message.rating}
+        labels={{ group: texts.groupLabel, helped: texts.helped, notHelped: texts.notHelped, thanks: texts.thanks, reasonTitle: texts.reasonTitle, share: texts.share, send: texts.send }}
+        reasons={[
+          { id: 'not_understood', label: notUnderstood },
+          { id: 'wrong_information', label: wrongInformation },
+          { id: 'unrequested_action', label: unrequestedAction },
+          { id: 'other', label: other },
+        ]}
+        disabled={!onRate}
+        onRate={(rating) => onRate?.(rating ? { rating } : {})}
+        onDetail={({ reason, share }) => onRate?.({ rating: 'not_helped', shareConversation: share, ...(reason ? { reason } : {}) })}
+      />
+      {failed ? (
+        <p className="mfp-chat-bubble__text" role="alert">
+          {t.assistant.error.failed}
+        </p>
+      ) : null}
+    </>
+  );
+}
+
 function RetryButton({ onRetry }: { readonly onRetry: () => void }) {
   return (
     <Button variant="outline" size="sm" onClick={onRetry}>
@@ -114,9 +155,10 @@ function UserMessage({ message, onRetry }: { readonly message: Message; readonly
 }
 
 /** Text and result cards share a bubble; a notice or a status stands between bubbles. */
-function AssistantMessage({ message, conversation: { deciding, notUndone }, onRetry, onDecide, onAdjust, onUndo }: {
+function AssistantMessage({ message, conversation: { deciding, notUndone }, onChoose, onRetry, onDecide, onAdjust, onUndo }: {
   readonly message: Message;
   readonly conversation: Conversation;
+  readonly onChoose: ConversationViewProps['onChoose'];
   readonly onRetry: (() => void) | undefined;
   readonly onDecide: ConversationViewProps['onDecide'];
   readonly onAdjust: ConversationViewProps['onAdjust'];
@@ -193,6 +235,10 @@ function AssistantMessage({ message, conversation: { deciding, notUndone }, onRe
         );
         break;
       }
+      case 'choice':
+        close();
+        blocks.push(<Choices key={part.choiceId} part={part} onChoose={onChoose} />);
+        break;
       case 'device_action': {
         const path = part.link && pathOf(part.link);
         if (!path) break;
@@ -216,13 +262,16 @@ export interface ConversationViewProps {
   readonly conversation: Conversation;
   /** Asks again what this message says, or answers. `undefined` while nothing can be sent. */
   readonly onRetry: ((message: Message) => void) | undefined;
+  readonly onChoose: ((choice: Choice, label: string) => void) | undefined;
+  readonly onRate: ((messageId: string, feedback: Feedback) => void) | undefined;
   readonly onDecide: ((pendingActionId: string, decision: Decision) => void) | undefined;
   /** Takes the person to the field, to say what to change in a proposal. */
   readonly onAdjust: (() => void) | undefined;
   readonly onUndo: ((actionId: string) => void) | undefined;
 }
 
-export function ConversationView({ conversation, onRetry, onDecide, onAdjust, onUndo }: ConversationViewProps) {
+export function ConversationView({ conversation, onChoose, onRate, onRetry, onDecide, onAdjust, onUndo }: ConversationViewProps) {
+  const last = conversation.messages.at(-1);
   return (
     <Chat label={t.nav.assistant}>
       {conversation.messages.map((message) => {
@@ -230,9 +279,12 @@ export function ConversationView({ conversation, onRetry, onDecide, onAdjust, on
         return message.role === 'user' ? (
           <UserMessage key={message.messageId} message={message} onRetry={retry} />
         ) : (
-          <AssistantMessage key={message.messageId} message={message} conversation={conversation} onRetry={retry} onDecide={onDecide} onAdjust={onAdjust} onUndo={onUndo} />
+          <AssistantMessage key={message.messageId} message={message} conversation={conversation} onChoose={message === last ? onChoose : undefined} onRetry={retry} onDecide={onDecide} onAdjust={onAdjust} onUndo={onUndo} />
         );
       })}
+      {last && canBeRated(last) && !conversation.activity ? (
+        <Feedback key={`feedback-${last.messageId}`} message={last} failed={conversation.notRated === last.messageId} onRate={onRate && ((feedback) => onRate(last.messageId, feedback))} />
+      ) : null}
       {conversation.activity ? <ChatStatus>{statusText(conversation.activity)}</ChatStatus> : null}
     </Chat>
   );

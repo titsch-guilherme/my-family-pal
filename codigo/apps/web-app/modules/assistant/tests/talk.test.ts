@@ -72,6 +72,7 @@ const gatewayWith = (send: AssistantGateway['send'], more: Partial<AssistantGate
   deleteAllConversations: () => Promise.resolve(),
   decide: () => Promise.resolve('confirmed'),
   undo: () => Promise.resolve('done'),
+  rate: () => Promise.resolve(),
   stop: () => Promise.resolve(),
   send,
   ...more,
@@ -79,6 +80,26 @@ const gatewayWith = (send: AssistantGateway['send'], more: Partial<AssistantGate
 const REQUEST = { clientMessageId: 'q1', text: 'oi', locale: 'pt-BR' } as const;
 
 describe('talk', () => {
+  it('sends the ratings in the order of the touches, and goes back when one does not arrive', async () => {
+    const sent: unknown[] = [];
+    const first = Promise.withResolvers<void>();
+    const rate = (_c: string, _m: string, feedback: object) => {
+      sent.push(feedback);
+      return sent.length === 1 ? first.promise : Promise.reject(new Error('offline'));
+    };
+    const answered: Conversation = { conversationId: 'c1', messages: [{ messageId: 'a', role: 'assistant', state: 'complete', parts: [{ type: 'text', text: 'Oi.' }] }] };
+    const talk = createTalk(gatewayWith(async function* () {}, { rate }), answered);
+    void talk.rate('a', { rating: 'helped' });
+    const second = talk.rate('a', {});
+    await Promise.resolve();
+    expect(talk.current().messages[0]).not.toHaveProperty('rating');
+    expect(sent).toEqual([{ rating: 'helped' }]);
+    first.resolve();
+    await second;
+    expect(sent).toEqual([{ rating: 'helped' }, {}]);
+    expect(talk.current()).toMatchObject({ notRated: 'a', messages: [{ rating: 'helped' }] });
+  });
+
   it('keeps the conversation of the first answer in the next request', async () => {
     const send = vi.fn(async function* (): AsyncGenerator<AnswerEvent> {
       yield STARTED;

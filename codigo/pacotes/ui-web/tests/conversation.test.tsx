@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-// Conversation with the assistant (components in 3-aprovado/ChatBubble, ConfirmCard, ProposalCard and Composer).
+// Conversation with the assistant (components in 3-aprovado/ChatBubble, ChatFeedback, ConfirmCard, ProposalCard and Composer).
 import { cleanup, createEvent, fireEvent, render, screen, within } from '@testing-library/react';
 import { useState } from 'react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
@@ -194,5 +194,25 @@ describe('Composer', () => {
     expect(field().disabled).toBe(true);
     expect(button('Enviar').disabled).toBe(true);
     expect(document.getElementById(field().getAttribute('aria-describedby')!)!.textContent).toBe('Sem conexão');
+  });
+});
+
+describe('ChatFeedback', () => {
+  it('asks why only when it did not help, and forgets it when the mark is taken back', () => {
+    const onRate = vi.fn();
+    const labels = { group: 'Avaliar', helped: 'Ajudou', notHelped: 'Não ajudou', thanks: 'Obrigado', reasonTitle: 'O que aconteceu?', share: 'Enviar esta conversa', send: 'Enviar' };
+    const feedback = (rating?: 'helped' | 'not_helped') => <ChatFeedback rating={rating} labels={labels} reasons={[{ id: 'other', label: 'Outro' }]} onRate={onRate} onDetail={vi.fn()} />;
+    const { rerender } = render(feedback());
+    expect(screen.getByRole('group', { name: 'Avaliar' })).toBeTruthy();
+    fireEvent.click(screen.getByRole('button', { name: 'Não ajudou' }));
+    rerender(feedback('not_helped'));
+    fireEvent.click(screen.getByRole('button', { name: 'Outro' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Não ajudou' }));
+    rerender(feedback());
+    expect(screen.queryByRole('region', { name: 'O que aconteceu?' })).toBeNull();
+    fireEvent.click(screen.getByRole('button', { name: 'Não ajudou' }));
+    rerender(feedback('not_helped'));
+    expect(screen.getByRole('button', { name: 'Outro' }).getAttribute('aria-pressed')).toBe('false');
+    expect(onRate.mock.calls).toEqual([['not_helped'], [undefined], ['not_helped']]);
   });
 });

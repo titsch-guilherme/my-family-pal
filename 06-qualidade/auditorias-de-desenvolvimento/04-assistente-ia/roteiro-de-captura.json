@@ -251,7 +251,7 @@
     "ios"
    ],
    "web": {
-    "rota": "assistant",
+    "rota": "assistant?state=escolha",
     "tamanhos": [
      "compact",
      "medium",
@@ -2106,7 +2106,7 @@
     "ios"
    ],
    "web": {
-    "rota": "assistant",
+    "rota": "assistant?state=avaliada",
     "tamanhos": [
      "compact",
      "medium",
@@ -2134,13 +2134,14 @@
     "ios"
    ],
    "web": {
-    "rota": "assistant",
+    "rota": "assistant?state=nao-ajudou",
     "tamanhos": [
      "compact",
      "medium",
      "expanded",
      "large"
-    ]
+    ],
+    "passos": [{"clicar": "Não ajudou"}, {"clicar": "Não entendeu o pedido"}, {"desfocar": true}]
    },
    "como_chegar": "Aba Assistente, com a conversa gravada `nao-ajudou` dos dados de exemplo (04-assistente-ia.json): Não ajudou: motivo e envio da conversa"
   },

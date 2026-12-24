@@ -3,7 +3,7 @@
 // 01-requisitos-funcionais/_artefatos/dados-de-exemplo/04-assistente-ia.json.
 
 import type { AssistantAction, AssistantGateway, AssistantStart, ConversationSummary } from '../../domain/assistant-gateway.ts';
-import type { AnswerEvent, ConfirmationPart, Conversation, Message, MessagePart, MessageState } from '../../domain/conversation.ts';
+import type { AnswerEvent, ConfirmationPart, Conversation, Message, MessagePart, MessageState, Rating } from '../../domain/conversation.ts';
 import { adjustedPlan, lunch, planOfLia, snackOfLia, snackToCheck, strengthPlan, WHOLE_PLAN } from './prototype-proposals.ts';
 
 const ADMIN: AssistantStart = {
@@ -76,7 +76,7 @@ const CAN_CANCEL = text('Posso cancelar. Confirme no cartão.');
 const REMOVE = 'remove a marina da família';
 const CHECK = text('Remover alguém não pode ser desfeito. Confira o que muda.');
 const RECORDED = text('Pronto. Registrei 62 kg para a Marina hoje.');
-const weightOfMarina = (state: 'available' | 'done') =>
+const weightOfMarina = (state: 'available' | 'done' | 'expired') =>
   ({
     type: 'result_card',
     actionId: 'act-009',
@@ -86,6 +86,10 @@ const weightOfMarina = (state: 'available' | 'done') =>
     link: { destination: 'health.progress', entityId: 'marina' },
     undo: { state },
   }) as const satisfies MessagePart;
+const ratedAs = (rating: Rating, conversation: Conversation): Conversation => ({
+  ...conversation,
+  messages: conversation.messages.map((message) => (message.role === 'assistant' ? { ...message, rating } : message)),
+});
 /** What the assistant says after the card was decided. */
 const afterwards = (conversation: Conversation, ...parts: readonly MessagePart[]): Conversation => ({
   ...conversation,
@@ -137,6 +141,13 @@ export const PROTOTYPE_CONVERSATIONS: Readonly<Record<string, Conversation>> = {
   'refeicao-dependente': exchange('refeicao-dependente', 'a lia comeu meio sanduíche de queijo no lanche', 'complete', text('Confira o lanche da Lia antes de registrar.'), snackOfLia()),
   'refeicao-registrada': afterwards(exchange('refeicao-registrada', LUNCH, 'complete', FOUND, lunch({ state: 'saved', link: { destination: 'nutrition.diary' } })), text('Almoço registrado no seu diário.')),
   'refeicao-falha': exchange('refeicao-falha', LUNCH, 'complete', FOUND, lunch(), notDone('assistant.proposal.logFailed')),
+  escolha: exchange('escolha', 'comi um iogurte no lanche', 'complete', text('Achei mais de um iogurte no catálogo da família. Qual deles?'), {
+    type: 'choice',
+    choiceId: 'choice-iogurte',
+    options: ['Iogurte natural integral', 'Iogurte grego', 'Iogurte natural desnatado'].map((label, index) => ({ optionId: `food-${index}`, label })),
+  }),
+  avaliada: ratedAs('helped', exchange('avaliada', WEIGHT, 'complete', RECORDED, { ...weightOfMarina('expired'), actionId: 'act-012' })),
+  'nao-ajudou': exchange('nao-ajudou', 'me mostra o treino de perna', 'complete', text('Não encontrei um treino com esse nome.')),
   confirmacao: exchange('confirmacao', INVITE, 'complete', CAN_CANCEL, cancelInvite('pending')),
   reforcada: exchange('reforcada', REMOVE, 'complete', CHECK, removeMarina('pending', { labelKey: 'assistant.confirm.label.data', value: 'Os dados dela nesta família são apagados' })),
   confirmada: afterwards(exchange('confirmada', INVITE, 'complete', CAN_CANCEL, cancelInvite('confirmed')), text('Convite cancelado.'), {
@@ -277,6 +288,12 @@ export function createFakeAssistantGateway({ state = '', stepMs = 180 }: FakeAss
     conversation: (conversationId) => Promise.resolve(stored.get(conversationId) ?? { conversationId, messages: [] }),
     actions: () => Promise.resolve(prototypeActions(state)),
     stop: () => Promise.resolve(),
+    rate: (conversationId, messageId, { rating }) => {
+      const conversation = stored.get(conversationId);
+      const change = ({ rating: _before, ...message }: Message): Message => ({ ...message, ...(rating ? { rating } : {}) });
+      if (conversation) stored.set(conversationId, { ...conversation, messages: conversation.messages.map((message) => (message.messageId === messageId ? change(message) : message)) });
+      return Promise.resolve();
+    },
     decide: (pendingActionId, decision) => {
       const cardState = decision === 'confirm' ? 'confirmed' : 'cancelled';
       const proposalState = decision === 'confirm' ? 'saved' : 'discarded';
