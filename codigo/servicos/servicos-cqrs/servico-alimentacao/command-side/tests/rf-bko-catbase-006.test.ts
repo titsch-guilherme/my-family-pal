@@ -5,7 +5,7 @@ import { DynamoBaseCatalogStore } from '../src/adapters/outbound/dynamodb/dynamo
 import { DynamoFoodSuggestions } from '../src/adapters/outbound/dynamodb/dynamo-food-suggestions.ts';
 import { MemoryWriteStore } from '../src/adapters/outbound/memory/memory-write-store.ts';
 import { collectSuggestion } from '../src/application/food-suggestions.ts';
-import { suggestionOf, type FoodSuggestion, type Settlement } from '../src/domain/food-suggestion.ts';
+import { approvedItem, suggestionOf, type FoodSuggestion, type Settlement } from '../src/domain/food-suggestion.ts';
 import { newFamilyFood, type FamilyFood } from '../src/domain/food.ts';
 import { ConcurrentUpdateError } from '../src/ports/write-store.ts';
 import { FAMILY, NOW, OTHER_FAMILY } from './helpers.ts';
@@ -74,6 +74,18 @@ describe('RF-BKO-CATBASE-006: o que entra na fila de sugestões', () => {
     const handler = createFoodSuggestionsHandler(async ({ foodId }) => (foodId === 'ruim' ? Promise.reject(new Error('x')) : true), worker);
     expect(await handler({ Records: [record('1', 'bom'), record('2', 'ruim')] })).toEqual({ batchItemFailures: [{ itemIdentifier: '2' }] });
     expect(lines.join('')).not.toMatch(new RegExp(`${FAMILY}|"bom"`));
+  });
+});
+
+describe('RF-BKO-CATBASE-006: o item de uma sugestão aprovada', () => {
+  const suggestion = suggestionOf(product(), NOW)!;
+
+  it('C01: leva o que a família digitou, com a origem de sugestão revisada e sem o selo', () => {
+    expect(approvedItem(suggestion, undefined, () => 'b1')).toEqual({ foodId: 'b1', ...suggestion.values, active: true, verified: false, source: 'reviewed-suggestion' });
+  });
+
+  it('C01: o que a pessoa que revisa corrige vale sobre o que a família digitou', () => {
+    expect(approvedItem(suggestion, { name: 'Biscoito integral de aveia' }, () => 'b1')).toMatchObject({ name: 'Biscoito integral de aveia', brand: 'Serra', verified: false });
   });
 });
 
