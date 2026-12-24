@@ -44,6 +44,7 @@ describe('RF-IA-CONVERSA-003 O assistente sabe quem é o usuário', () => {
       today: '2026-12-08',
       weekday: 'Tuesday',
       timeZone: 'America/New_York',
+      units: { bodyWeight: 'kg', bodyMeasures: 'cm', trainingLoad: 'kg', food: 'metric' },
     });
     expect(chat.calls).toHaveLength(1);
     expect(chat.calls[0]).toMatchObject({ query: 'GetMemberMacroTargets', params: { familyId: 'fam-1', memberId: 'marina' }, headers: { 'x-time-zone': 'America/New_York' } });

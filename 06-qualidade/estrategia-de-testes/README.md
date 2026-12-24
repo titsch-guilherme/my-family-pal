@@ -3,7 +3,7 @@ id: QUAL-ESTRATEGIA-TESTES
 status: rascunho
 deriva_de: [03-arquitetura/01-sistema/02-decisoes-adr/0066-e2e-caixa-preta-e-login-de-teste.md, 03-arquitetura/01-sistema/02-decisoes-adr/0085-e2e-do-mcp-e-do-assistente-sem-o-app.md, 02-requisitos-nao-funcionais, 03-arquitetura/01-sistema/02-decisoes-adr/0009-ci-cd-github-actions-oidc.md, 03-arquitetura/01-sistema/02-decisoes-adr/0035-ambiente-local-completo.md, 03-arquitetura/01-sistema/02-decisoes-adr/0036-workflows-github-templates-de-pr-e-testes-locais.md, 08-governanca/atas-e-decisoes/2026-12-07-revisao-do-responsavel.md, 03-arquitetura/01-sistema/02-decisoes-adr/0008-iac-aws-cdk-typescript.md, 03-arquitetura/01-sistema/02-decisoes-adr/0018-contratos-cqrs-sobre-http-e-envelope-de-eventos.md, 03-arquitetura/01-sistema/02-decisoes-adr/0030-codigo-em-pasta-raiz-codigo.md, 03-arquitetura/01-sistema/09-modulos-e-camadas/README.md, 07-devops/ci-cd/README.md]
 afeta: [codigo, codigo/e2e-mobile, codigo/e2e-web, .github, codigo/ambiente-local, 07-devops/ci-cd, 06-qualidade/rastreabilidade, 06-qualidade/validacoes]
-atualizado: 2026-12-23
+atualizado: 2026-12-24
 ---
 
 # Estratégia de testes
@@ -141,7 +141,7 @@ Regras: (1) teste comum **nunca** chama o modelo de verdade nem usa "tentar de n
 | Regras de segurança e custo | `cdk-nag` (AwsSolutions + regras próprias: sem NAT Gateway, sem recurso de custo fixo, RNF-CUSTOS-002) | PR |
 | Snapshot | Testes de snapshot/assertions (`aws-cdk-lib/assertions`) de recursos críticos (CloudFront, WAF, Cognito, tabelas, SCPs) | PR |
 | Diff | `cdk diff` com a role `mfp-ci-plan`, anexado ao PR | PR |
-| Tags e orçamento | Aspect de tags obrigatórias; Budgets por conta de workload (`dev` US$ 20, `prod` US$ 50) com alertas (RNF-CUSTOS-003/005/009) | PR |
+| Tags e orçamento | Aspect de tags obrigatórias; Budgets por conta de workload (`dev` US$ 40, `prod` US$ 50) com alertas (RNF-CUSTOS-003/005/009) | PR |
 | Drift | Detecção semanal em `prod` (RNF-MANUT-001) | agendado |
 | Política de regiões | Nenhum recurso fora de `us-east-1` (região única, ADR-0002, PQ-067); SCP `region-allowlist` | PR |
 

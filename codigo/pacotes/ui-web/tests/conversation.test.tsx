@@ -150,6 +150,17 @@ describe('Composer', () => {
     expect(onSend).toHaveBeenCalledExactlyOnceWith('oi');
   });
 
+  it('sends what goes with the message without a text, once it is ready', () => {
+    const onSend = vi.fn();
+    const { rerender } = render(<Harness onSend={onSend} waiting attachment={<p>Foto</p>} />);
+    expect(field().disabled).toBe(false);
+    fireEvent.keyDown(field(), { key: 'Enter' });
+    expect(onSend).not.toHaveBeenCalled();
+    rerender(<Harness onSend={onSend} attachment={<p>Foto</p>} />);
+    fireEvent.click(button('Enviar'));
+    expect(onSend).toHaveBeenCalledExactlyOnceWith('');
+  });
+
   it('Enter sends; Shift+Enter and the Enter of an input method do not', () => {
     const onSend = vi.fn();
     render(<Harness initial="oi" onSend={onSend} />);
