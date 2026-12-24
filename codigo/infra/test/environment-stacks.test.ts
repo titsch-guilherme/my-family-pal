@@ -87,8 +87,9 @@ const PUBLIC_ROUTES = {
 
 /** Functions allowed to write the write table of their service (policy id prefix in the service stack). */
 // BaseCatalogLoad: the base food catalog load applied at deploy, partition CATALOG#base only (ADR-0074 item 3).
+// BrandedCatalogLoad: the branded products, on their own table (RF-ALI-ALIMENTO-020).
 // AdminCommand: the commands of the backoffice, one function per service that has them (ADR-0061).
-const WRITE_TABLE_WRITERS = ['Command', 'AdminCommand', 'TestAccountPurge', 'InviteExpiry', 'Notifications', 'BaseCatalogLoad'];
+const WRITE_TABLE_WRITERS = ['Command', 'AdminCommand', 'TestAccountPurge', 'InviteExpiry', 'Notifications', 'BaseCatalogLoad', 'BrandedCatalogLoad'];
 const WRITE_ACTIONS = ['dynamodb:PutItem', 'dynamodb:UpdateItem', 'dynamodb:DeleteItem', 'dynamodb:BatchWriteItem'];
 
 describe.each(['dev', 'prod'] as const)('environment app %s', (env) => {
@@ -200,6 +201,28 @@ describe.each(['dev', 'prod'] as const)('environment app %s', (env) => {
     // The other wildcards of the function are the ones of the tracing and of the environment key.
     const wild = statements(stack).filter((s) => s.id.startsWith('ChatServiceRole') && JSON.stringify(s.Resource).includes('*'));
     expect(new Set(wild.flatMap(actions))).toEqual(new Set(['s3:PutObject', 's3:GetObject', 's3:DeleteObject', 'xray:PutTraceSegments', 'xray:PutTelemetryRecords']));
+  });
+
+  it('svc-alimentacao: only dev has the branded products, on a table apart from the families and read from the load bucket', () => {
+    const data = stacks.find((s) => s.name === `mfp-${env}-svc-alimentacao-data`)!;
+    const stack = services.find((s) => s.name === `mfp-${env}-svc-alimentacao`)!;
+    const tables = ofType(data, 'AWS::DynamoDB::GlobalTable').map(([, r]) => r.Properties ?? {});
+    const branded = tables.filter((t) => String(t['TableName']).endsWith('-branded'));
+    const reach = statements(stack).filter((s) => actions(s).some((action) => action.startsWith('s3:')));
+    const functions = ofType(stack, 'AWS::Lambda::Function').filter(([id]) => id.startsWith('BrandedCatalogLoad'));
+    if (env === 'prod') {
+      // Not before the open copy of the data is online (ALI-P-55, DEC-1710).
+      expect([branded, reach, functions]).toEqual([[], [], []]);
+      return;
+    }
+    expect(branded).toHaveLength(1);
+    expect(branded[0]).not.toHaveProperty('StreamSpecification');
+    expect(functions).toHaveLength(1);
+    expect(reach.map((s) => [s.id.replace(/ServiceRole.*/, ''), actions(s)]).sort()).toEqual([
+      ['BrandedCatalogLoad', ['s3:GetObject']],
+      ['Query', ['s3:GetObject']],
+    ]);
+    for (const s of reach) expect(JSON.stringify(s.Resource)).toContain('/alimentos-de-marca/*');
   });
 
   it.runIf(env === 'dev')('svc-agente: calls one model, through its US profile, always with the content filter', () => {

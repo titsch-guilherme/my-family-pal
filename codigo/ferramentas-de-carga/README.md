@@ -6,6 +6,7 @@ Geradores dos artefatos de carga dos catálogos base (ADR-0074). Cada pasta é u
 |---|---|---|---|
 | Exercícios (ART-EXERCICIOS) | [`exercicios/`](exercicios/) | `servico-saude` e os três apps | Arquivo no git, embutido nos apps e lido pelo serviço (`DEC-550`) |
 | Alimentos (`CATALOG#base`) | [`alimentos/`](alimentos/) | `servico-alimentacao` | Lambda `base-catalog-load`, chamada por um CDK Trigger no deploy (`DEC-540`) |
+| Produtos de marca (Open Food Facts) | [`alimentos-de-marca/`](alimentos-de-marca/) | `servico-alimentacao` | Lambda `branded-catalog-load`, que lê os arquivos do bucket de cargas da `mfp-shared` (`DEC-1711`); só em `dev` por enquanto |
 
 ## Alimentos
 
@@ -25,6 +26,27 @@ node codigo/ferramentas-de-carga/alimentos/gerar.ts --do-artefato --versao AAAA-
 ```
 
 `--do-artefato` lê os itens do `artefato/alimentos-base.jsonl.gz` atual e os descartes do `relatorio.md` anterior.
+
+## Produtos de marca
+
+A fonte é o export JSONL do Open Food Facts (ODbL, 14 GB), trocado todo dia no mesmo endereço. Por isso a carga tem dois passos: `extrair.ts` guarda só os produtos vendidos nos EUA e os campos usados, com o SHA-256 da fonte e do extrato; `gerar.ts` parte do extrato e é determinístico. Os arquivos passam do limite do git e ficam no bucket `mfp-shared-load-artifacts-<conta>`; aqui ficam só o `manifesto.json` e o `relatorio.md`.
+
+Para publicar uma versão:
+
+1. Rode o workflow `publicar-carga` com uma versão nova (`AAAA-MM-DD.N`). O responsável aprova no Environment `platform`. O workflow grava o extrato e os dois arquivos da carga, e nunca escreve por cima de uma versão que já existe.
+2. Baixe o artefato `manifesto-alimentos-de-marca-<versão>` da execução, confira o relatório e ponha os dois arquivos em `alimentos-de-marca/artefato/` por PR.
+3. O merge aplica a carga em `dev`. O deploy não espera a carga terminar: o resultado está no log da função `BrandedCatalogLoad`.
+
+Para medir ou testar uma mudança do gerador na sua máquina, sem publicar:
+
+```bash
+node codigo/ferramentas-de-carga/alimentos-de-marca/extrair.ts --fonte <openfoodfacts-products.jsonl.gz> --saida <pasta>
+node --max-old-space-size=8192 codigo/ferramentas-de-carga/alimentos-de-marca/gerar.ts --extrato <pasta> --saida <pasta> --versao AAAA-MM-DD.N
+```
+
+O `gerar.ts` escreve o manifesto em `artefato/`: não faça commit dele se os arquivos não estiverem no bucket, porque a função de carga recusa o que não bate com o hash.
+
+A ODbL pede que a cópia adaptada seja oferecida a quem usa o app. O arquivo público e o link em "Licenças e atribuições" vêm antes de `prod` (`DEC-1710`).
 
 ## Exercícios
 

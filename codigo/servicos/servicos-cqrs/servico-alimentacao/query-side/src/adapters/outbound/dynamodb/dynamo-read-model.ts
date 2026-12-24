@@ -1,5 +1,5 @@
 import { BatchGetCommand, DeleteCommand, GetCommand, PutCommand, QueryCommand } from '@aws-sdk/lib-dynamodb';
-import type { BaseFoodView, FamilyFoodView } from '../../../domain/food-view.ts';
+import { BRANDED_PREFIX, type BaseFoodView, type FamilyFoodView } from '../../../domain/food-view.ts';
 import type { FamilyDirectory } from '../../../domain/members.ts';
 import {
   DirectoryConflictError,
@@ -267,32 +267,38 @@ export class DynamoWriteModelSource implements WriteModelSource {
   }
 }
 
-/** What the base catalog needs of the name index (`BaseSearchIndex`). */
+/** What the base catalog needs of the name indexes: the branded one is opened from S3, so the answer may take a moment. */
 export interface BaseIndex {
-  search(q: BaseSearch): { ids: string[]; total: number };
+  search(q: BaseSearch): { ids: string[]; total: number } | Promise<{ ids: string[]; total: number }>;
 }
 
+/** The branded products of Open Food Facts live in a table of their own, spread by the last two digits of the id. */
+const brandedKey = (foodId: string) => ({ PK: `CATALOG#open-food-facts#${foodId.slice(-2)}`, SK: `FOOD#${foodId}` });
+
 /**
- * Base catalog of the write table (`CATALOG#base`, ADR-0046 and ADR-0074): the search pages through the name index
- * packaged with the Lambda and reads only the page from DynamoDB (BatchGet); a barcode is one read of its pointer
- * `GTIN#<code>`. Items are cached per Lambda instance for a few minutes.
+ * Base catalog of the write table (`CATALOG#base`, ADR-0046 and ADR-0074) and, where the environment has it, of the
+ * branded table: the search pages through the name indexes and reads only the page from DynamoDB (BatchGet); a barcode is
+ * one read of its pointer `GTIN#<code>` and, for a branded product, of the id made of the code. Items are cached per
+ * Lambda instance for a few minutes.
  */
 export class DynamoBaseCatalog implements BaseCatalogSource {
   readonly #client: DocumentClientLike;
   readonly #table: string;
+  readonly #brandedTable: string | undefined;
   readonly #index: BaseIndex;
   readonly #ttlMs: number;
   readonly #cache = new Map<string, { at: number; item: BaseFoodView | undefined }>();
 
-  constructor(client: DocumentClientLike, writeTableName: string, index: BaseIndex, ttlMs = 5 * 60_000) {
+  constructor(client: DocumentClientLike, writeTableName: string, index: BaseIndex, { ttlMs = 5 * 60_000, brandedTable }: { readonly ttlMs?: number; readonly brandedTable?: string | undefined } = {}) {
     this.#client = client;
     this.#table = writeTableName;
+    this.#brandedTable = brandedTable;
     this.#index = index;
     this.#ttlMs = ttlMs;
   }
 
   async search(q: BaseSearch) {
-    const { ids, total } = this.#index.search(q);
+    const { ids, total } = await this.#index.search(q);
     const items = await this.#many(ids);
     // An item the backoffice deactivated after the index was built drops out of the page (RN-ALI-ALIMENTO-001).
     return { items: ids.flatMap((id) => { const i = items.get(id); return i && i.active ? [i] : []; }), total };
@@ -304,9 +310,12 @@ export class DynamoBaseCatalog implements BaseCatalogSource {
 
   async byBarcode(barcode: string) {
     const out = (await this.#client.send(new GetCommand({ TableName: this.#table, Key: { PK: BASE_PK, SK: `GTIN#${barcode}` } }))) as { Item?: { foodId: string } } | undefined;
-    if (!out?.Item) return undefined;
-    const item = await this.get(out.Item.foodId);
-    return item?.active ? item : undefined;
+    // The USDA item first when both sources have the code (RN-ALI-ALIMENTO-022 b).
+    for (const id of [out?.Item?.foodId, ...(this.#brandedTable ? [`${BRANDED_PREFIX}${barcode.padStart(14, '0')}`] : [])]) {
+      const item = id === undefined ? undefined : await this.get(id);
+      if (item?.active) return item;
+    }
+    return undefined;
   }
 
   async #many(ids: ReadonlyArray<string>): Promise<Map<string, BaseFoodView>> {
@@ -318,17 +327,26 @@ export class DynamoBaseCatalog implements BaseCatalogSource {
       if (c && now - c.at < this.#ttlMs) { if (c.item) found.set(id, c.item); } else missing.push(id);
     }
     for (let i = 0; i < missing.length; i += 100) {
-      let keys: Record<string, unknown>[] | undefined = missing.slice(i, i + 100).map((id) => ({ PK: BASE_PK, SK: `FOOD#${id}` }));
-      const got = new Set<string>();
-      for (let attempt = 0; keys && keys.length > 0 && attempt < 5; attempt++) {
-        const out = (await this.#client.send(new BatchGetCommand({ RequestItems: { [this.#table]: { Keys: keys } } }))) as {
-          Responses?: Record<string, { data: BaseFoodView }[]>;
-          UnprocessedKeys?: Record<string, { Keys?: Record<string, unknown>[] }>;
-        };
-        for (const r of out.Responses?.[this.#table] ?? []) { found.set(r.data.foodId, r.data); got.add(r.data.foodId); this.#cache.set(r.data.foodId, { at: now, item: r.data }); }
-        keys = out.UnprocessedKeys?.[this.#table]?.Keys;
+      const branded: Record<string, unknown>[] = [];
+      const generic: Record<string, unknown>[] = [];
+      for (const id of missing.slice(i, i + 100)) {
+        if (!id.startsWith(BRANDED_PREFIX)) generic.push({ PK: BASE_PK, SK: `FOOD#${id}` });
+        else if (this.#brandedTable) branded.push(brandedKey(id));
       }
-      if (keys && keys.length > 0) throw new Error('base catalog: DynamoDB kept keys unprocessed');
+      let pending: Record<string, { Keys?: Record<string, unknown>[] }> = {
+        ...(generic.length > 0 ? { [this.#table]: { Keys: generic } } : {}),
+        ...(this.#brandedTable && branded.length > 0 ? { [this.#brandedTable]: { Keys: branded } } : {}),
+      };
+      const got = new Set<string>();
+      for (let attempt = 0; Object.keys(pending).length > 0 && attempt < 5; attempt++) {
+        const out = (await this.#client.send(new BatchGetCommand({ RequestItems: pending as never }))) as {
+          Responses?: Record<string, { data: BaseFoodView }[]>;
+          UnprocessedKeys?: typeof pending;
+        };
+        for (const r of Object.values(out.Responses ?? {}).flat()) { found.set(r.data.foodId, r.data); got.add(r.data.foodId); this.#cache.set(r.data.foodId, { at: now, item: r.data }); }
+        pending = out.UnprocessedKeys ?? {};
+      }
+      if (Object.keys(pending).length > 0) throw new Error('base catalog: DynamoDB kept keys unprocessed');
       for (const id of missing.slice(i, i + 100)) if (!got.has(id)) this.#cache.set(id, { at: now, item: undefined });
     }
     return found;

@@ -8,7 +8,7 @@ import { createMenuQueries } from '../application/menu-queries.ts';
 import { createHomeQueries } from '../application/home-queries.ts';
 import { createShoppingQueries } from '../application/shopping-queries.ts';
 import { waitingForVersions } from '../application/read-your-writes.ts';
-import type { BaseCatalogSource, ReadModel, WriteModelSource } from '../ports/read-model.ts';
+import type { BaseCatalogSource, BaseSearch, ReadModel, WriteModelSource } from '../ports/read-model.ts';
 import type { Config } from './config.ts';
 
 export interface Container {
@@ -49,7 +49,15 @@ export const createContainer = async (config: Config, overrides: Overrides = {})
     if (!baseCatalog) {
       const { DynamoBaseCatalog } = await import('../adapters/outbound/dynamodb/dynamo-read-model.ts');
       const { lazyIndex } = await import('../adapters/outbound/search/packaged-index.ts');
-      baseCatalog = new DynamoBaseCatalog(client, config.writeTableName as string, lazyIndex());
+      const generic = lazyIndex();
+      if (config.brandedTableName && config.loadBucket) {
+        const { publishedBrandedIndex } = await import('../adapters/outbound/search/published-index.ts');
+        const { loadBucket } = await import('../adapters/outbound/s3/load-bucket.ts');
+        const { searchCatalog } = await import('../adapters/outbound/search/catalog-search.ts');
+        const branded = publishedBrandedIndex(loadBucket(config.loadBucket));
+        const index = { search: async (q: BaseSearch) => searchCatalog(generic, await branded(), q) };
+        baseCatalog = new DynamoBaseCatalog(client, config.writeTableName as string, index, { brandedTable: config.brandedTableName });
+      } else baseCatalog = new DynamoBaseCatalog(client, config.writeTableName as string, generic);
     }
   }
   const clock = overrides.clock ?? { now: () => new Date() };

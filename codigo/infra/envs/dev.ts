@@ -1,4 +1,6 @@
+import { loadBucketName } from '../lib/platform/names.ts';
 import type { EnvConfig } from './_schema.ts';
+import { envVar, PLACEHOLDER_ACCOUNTS } from './_vars.ts';
 
 const origin = 'https://dev.my-family-pal.com';
 // Stopgap origin on Amplify Hosting (`mfp-dev-preview`) while CloudFront is blocked; drop it with that stack.
@@ -75,6 +77,7 @@ export const dev: EnvConfig = {
     instanceTypes: ['m6a.2xlarge', 'c7i.2xlarge', 'm7a.2xlarge', 'c7a.2xlarge'],
     tokenSecretName: 'mfp/dev/ci-runners/github-token',
   },
+  brandedFoods: { bucket: loadBucketName(envVar('MFP_AWS_ACCOUNT_SHARED', PLACEHOLDER_ACCOUNTS.shared)) },
   data: { retainOnDelete: false, pointInTimeRecovery: false, deletionProtection: false },
   observability: {
     logRetentionDays: 14,

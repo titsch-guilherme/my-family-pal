@@ -2,14 +2,17 @@
 // (03-cqrs-e-eventos), the same shape as the identity service: write table Stream -> EventBridge Pipe (outbox items
 // only, enriched into the CloudEvent) -> environment bus -> rule `mfp.nutrition.*` -> SQS (+ DLQ) -> projector -> read table.
 // Built with the helpers of cqrs-service.ts under the construct ids it always had, so no logical id changes (cr01 TRV-004).
-import { Duration, Stack, type StackProps } from 'aws-cdk-lib';
+import { Duration, Stack, Validations, type StackProps } from 'aws-cdk-lib';
 import * as triggers from 'aws-cdk-lib/triggers';
 import * as apigw from 'aws-cdk-lib/aws-apigatewayv2';
 import type { HttpJwtAuthorizer } from 'aws-cdk-lib/aws-apigatewayv2-authorizers';
 import type * as dynamodb from 'aws-cdk-lib/aws-dynamodb';
 import * as events from 'aws-cdk-lib/aws-events';
 import * as targets from 'aws-cdk-lib/aws-events-targets';
+import * as iam from 'aws-cdk-lib/aws-iam';
 import type * as kms from 'aws-cdk-lib/aws-kms';
+import type * as lambda from 'aws-cdk-lib/aws-lambda';
+import * as s3 from 'aws-cdk-lib/aws-s3';
 import type { Construct } from 'constructs';
 import type { EnvConfig } from '../../envs/_schema.ts';
 import { serviceDist } from '../paths.ts';
@@ -22,6 +25,8 @@ export interface AlimentacaoStackProps extends StackProps {
   readonly key: kms.IKey;
   readonly writeTable: dynamodb.ITableV2;
   readonly readTable: dynamodb.ITableV2;
+  /** Branded products and the bucket they are loaded from; both or none (`brandedFoods` of the environment). */
+  readonly brandedTable?: dynamodb.ITableV2 | undefined;
   readonly bus: events.IEventBus;
   readonly api: apigw.HttpApi;
   readonly authorizer: HttpJwtAuthorizer;
@@ -39,6 +44,15 @@ const IDENTITY_SOURCE = eventSource('identidade-familia');
 /** Health events carry what the suggested target uses (DEC-744): the projector keeps a minimal copy per member. */
 const HEALTH_SOURCE = eventSource('saude');
 
+/** Reads the files of the branded load and nothing else of the bucket. */
+const readLoadFiles = (fn: lambda.Function, bucket: s3.IBucket): void => {
+  fn.addToRolePolicy(new iam.PolicyStatement({ actions: ['s3:GetObject'], resources: [bucket.arnForObjects('alimentos-de-marca/*')] }));
+  Validations.of(fn).acknowledge({
+    id: 'AwsSolutions-IAM5',
+    reason: 'Each version of the load has its own key under `alimentos-de-marca/`; the statement is asserted in test/environment-stacks.test.ts.',
+  });
+};
+
 export class AlimentacaoStack extends Stack {
   constructor(scope: Construct, id: string, config: EnvConfig, props: AlimentacaoStackProps) {
     super(scope, id, props);
@@ -52,27 +66,37 @@ export class AlimentacaoStack extends Stack {
 
     const fn = serviceFunctions(this, prefix, config, common);
 
+    const branded = config.brandedFoods && props.brandedTable ? { table: props.brandedTable, bucket: s3.Bucket.fromBucketName(this, 'LoadBucket', config.brandedFoods.bucket) } : undefined;
+    const brandedTable: Record<string, string> = branded ? { BRANDED_TABLE_NAME: branded.table.tableName } : {};
+
     // Command side: writes the records and the outbox in one transaction; reads the base catalog partition.
     const pseudonym = pseudonymSecretAccess(this, config, props.key);
     const command = fn('Command', serviceDist(SERVICE, 'command-side'), 'index.handler', {
       TABLE_NAME: props.writeTable.tableName,
       // The family directory (`FAMILY#<id>`/`DIRECTORY`) the projector keeps in the read table, read with ConsistentRead.
       READ_TABLE_NAME: props.readTable.tableName,
+      ...brandedTable,
       ...pseudonym.variables,
     });
     props.writeTable.grantReadWriteData(command);
     pseudonym.grantRead(command);
     props.readTable.grantReadData(command);
+    branded?.table.grantReadData(command);
 
     // Query side: reads its projections and the base catalog, which lives in the write table (`CATALOG#base`).
+    // With the branded products it also keeps their name index in memory, read from the load bucket.
     const query = fn('Query', serviceDist(SERVICE, 'query-side', 'query-api'), 'index.handler', {
       TABLE_NAME: props.readTable.tableName,
       WRITE_TABLE_NAME: props.writeTable.tableName,
+      ...brandedTable,
+      ...(branded ? { LOAD_BUCKET: branded.bucket.bucketName } : {}),
       ...pseudonym.variables,
-    });
+    }, undefined, branded ? 1024 : undefined);
     props.readTable.grantReadData(query);
     pseudonym.grantRead(query);
     props.writeTable.grantReadData(query);
+    branded?.table.grantReadData(query);
+    if (branded) readLoadFiles(query, branded.bucket);
 
     // Base food catalog load (RF-ALI-ALIMENTO-017, ADR-0074 item 3): applied at deploy, after the functions are up,
     // whenever the artifact packaged with it changes; the same artifact in dev and prod. It writes only `CATALOG#base`
@@ -80,6 +104,15 @@ export class AlimentacaoStack extends Stack {
     const baseLoad = fn('BaseCatalogLoad', serviceDist(SERVICE, 'command-side', 'base-catalog-load'), 'index.handler', { TABLE_NAME: props.writeTable.tableName }, 900);
     props.writeTable.grantReadWriteData(baseLoad);
     new triggers.Trigger(this, 'BaseCatalogLoadTrigger', { handler: baseLoad, executeAfter: [command, query], timeout: Duration.minutes(15) });
+
+    // Branded products (RF-ALI-ALIMENTO-020): the same, called without waiting, because hundreds of thousands of items may
+    // take longer than one run. A run that ends without finishing fails, and Lambda calls it again to go on.
+    if (branded) {
+      const brandedLoad = fn('BrandedCatalogLoad', serviceDist(SERVICE, 'command-side', 'branded-catalog-load'), 'index.handler', { ...brandedTable, LOAD_BUCKET: branded.bucket.bucketName }, 900, 1769);
+      branded.table.grantReadWriteData(brandedLoad);
+      readLoadFiles(brandedLoad, branded.bucket);
+      new triggers.Trigger(this, 'BrandedCatalogLoadTrigger', { handler: brandedLoad, executeAfter: [command, query], invocationType: triggers.InvocationType.EVENT });
+    }
 
     // Projector: SQS -> read table (reads the state the thin events point to from the write table).
     const projector = fn(

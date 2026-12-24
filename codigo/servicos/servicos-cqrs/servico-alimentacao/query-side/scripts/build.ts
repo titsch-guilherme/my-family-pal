@@ -1,9 +1,10 @@
 // Empacotamento Lambda: um bundle ESM por função, Node 26, arm64 (ADR-0006/0033).
 // Uso: `pnpm build` -> dist/query-api, dist/admin-query e dist/projector (index.mjs). Zip e publicação ficam no IaC/CI.
-import { readFileSync, writeFileSync } from 'node:fs';
+import { copyFileSync, existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { build } from 'esbuild';
 import { buildIndex, readArtifact } from '../src/adapters/outbound/search/base-index.ts';
 import { INDEX_FILE } from '../src/adapters/outbound/search/packaged-index.ts';
+import { BRANDED_MANIFEST } from '../src/adapters/outbound/search/published-index.ts';
 import { assertNoLocalCode } from '../../../scripts/lambda-guard.ts';
 
 const banner = [
@@ -45,3 +46,7 @@ const indexPath = `dist/query-api/${INDEX_FILE}`;
 const { json, count } = buildIndex(readArtifact(readFileSync(artifact)));
 writeFileSync(indexPath, json);
 console.log(`base catalog index: ${count} item(s) -> ${indexPath}`);
+
+// The index of the branded products is in S3 (ADR-0074 item 2): only the manifest that points to it goes along.
+const brandedManifest = new URL('../../alimentos-de-marca/artefato/manifesto.json', new URL('./', artifact));
+if (existsSync(brandedManifest)) copyFileSync(brandedManifest, `dist/query-api/${BRANDED_MANIFEST}`);

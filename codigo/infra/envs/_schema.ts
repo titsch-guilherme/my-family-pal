@@ -109,6 +109,12 @@ export interface EnvConfig {
    * `mfp-dns-prod-writer`. The account id comes from `MFP_AWS_ACCOUNT_SHARED`.
    */
   readonly apexZone?: { readonly name: string; readonly writerRoleArn: string };
+  /**
+   * Branded products of Open Food Facts (RF-ALI-ALIMENTO-020), loaded from the bucket of `mfp-shared`. Left out, the
+   * environment has only the USDA catalog. Prod stays without them until the open copy of the data is online
+   * (ALI-P-55, DEC-1710).
+   */
+  readonly brandedFoods?: { readonly bucket: string };
   readonly data: { readonly retainOnDelete: boolean; readonly pointInTimeRecovery: boolean; readonly deletionProtection: boolean };
   /** ADR-0010, ADR-0011, ADR-0012, ADR-0014 and 03-arquitetura/.../08-observabilidade-e-feature-toggles. */
   readonly observability: {
@@ -169,6 +175,7 @@ export const validate = (config: EnvConfig): EnvConfig => {
   if (config.name === 'prod' && (!config.apexZone || !/^arn:aws:iam::\d{12}:role\//.test(config.apexZone.writerRoleArn))) {
     throw new Error('prod writes in the apex zone of mfp-shared: set MFP_AWS_ACCOUNT_SHARED.');
   }
+  if (config.brandedFoods && !/-\d{12}$/.test(config.brandedFoods.bucket)) throw new Error('The load bucket is in mfp-shared: set MFP_AWS_ACCOUNT_SHARED.');
   const hidden = config.webApp?.hiddenModules ?? [];
   const unknown = hidden.filter((id) => !(WEB_APP_MODULES as readonly string[]).includes(id));
   if (unknown.length) throw new Error(`Unknown web-app modules in webApp.hiddenModules: ${unknown.join(', ')}.`);

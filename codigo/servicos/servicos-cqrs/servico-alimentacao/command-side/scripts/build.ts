@@ -1,12 +1,14 @@
 // Empacotamento Lambda: bundle ESM único, Node 26, arm64 (ADR-0006/0033).
 // Uso: `pnpm build` -> dist/lambda/index.mjs (+ sourcemap). Zip e publicação ficam no IaC/CI.
-import { copyFileSync } from 'node:fs';
+import { copyFileSync, existsSync } from 'node:fs';
 import { build } from 'esbuild';
 import { ARTIFACT_FILE, MANIFEST_FILE } from '../src/main/base-catalog-load.ts';
+import { BRANDED_MANIFEST } from '../src/main/branded-catalog-load.ts';
 import { assertNoLocalCode } from '../../../scripts/lambda-guard.ts';
 
 // `lambda`: the command API. `base-catalog-load`: the load applied at deploy (ADR-0074), with the artifact next to it.
-const functions = { lambda: 'src/main/lambda.ts', 'admin-command': 'src/main/admin-lambda.ts', 'base-catalog-load': 'src/main/base-catalog-load-lambda.ts' } as const;
+// `branded-catalog-load`: the same for the branded products, whose artifact is in S3 and only the manifest goes along.
+const functions = { lambda: 'src/main/lambda.ts', 'admin-command': 'src/main/admin-lambda.ts', 'base-catalog-load': 'src/main/base-catalog-load-lambda.ts', 'branded-catalog-load': 'src/main/branded-catalog-load-lambda.ts' } as const;
 
 for (const [name, entry] of Object.entries(functions)) {
   assertNoLocalCode(await build({
@@ -37,3 +39,5 @@ for (const [name, entry] of Object.entries(functions)) {
 
 const artifactDir = new URL('../../../../../ferramentas-de-carga/alimentos/artefato/', import.meta.url);
 for (const file of [ARTIFACT_FILE, MANIFEST_FILE]) copyFileSync(new URL(file, artifactDir), `dist/base-catalog-load/${file}`);
+const brandedManifest = new URL('../../alimentos-de-marca/artefato/manifesto.json', artifactDir);
+if (existsSync(brandedManifest)) copyFileSync(brandedManifest, `dist/branded-catalog-load/${BRANDED_MANIFEST}`);
