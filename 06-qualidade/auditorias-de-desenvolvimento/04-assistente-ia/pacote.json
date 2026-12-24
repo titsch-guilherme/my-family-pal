@@ -331,7 +331,7 @@
     "TEXTO:workouts.copyTitle": "918f928271a37636",
     "TEXTO:workouts.createWorkoutPlan": "15a30d12db9a8e34",
     "TEXTO:workouts.editTitle": "3faa1835affb598b",
-    "TEXTO:workouts.logDoneTitle": "dc05058f7c324ae4",
+    "TEXTO:workouts.logDoneTitle": "eab6daec100d460c",
     "TEXTO:workouts.newWorkout": "37b8e8d1af6cb392",
     "TEXTO:workouts.removeFromPlan": "fa34dcae934ec119",
     "TEXTO:workouts.removeFromPlanTitle": "27a929296fb34f5a",
@@ -1651,6 +1651,15 @@
       "sha": "58c0220caf",
       "de": "7f02f5dd1819960c",
       "para": "4e88f311428532c5"
+    },
+    {
+      "item": "TEXTO:workouts.logDoneTitle",
+      "classe": "mecanica",
+      "ref": "DIV-1582",
+      "em": "2026-12-24T13:14:45",
+      "sha": "b79d42eb0",
+      "de": "dc05058f7c324ae4",
+      "para": "eab6daec100d460c"
     }
   ]
 }
