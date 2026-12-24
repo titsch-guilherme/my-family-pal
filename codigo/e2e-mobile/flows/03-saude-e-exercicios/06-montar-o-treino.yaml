@@ -127,16 +127,25 @@ onFlowComplete:
 - runFlow: ../../subflows/fechar-teclado-da-folha.yaml
 - waitForAnimationToEnd
 - tapOn: "Aplicar às séries seguintes.*"
+# O teclado move a folha: cada toque espera ela parar, senão o número cai no campo de antes.
+- waitForAnimationToEnd
 - tapOn: "Repetições da série 1"
+- waitForAnimationToEnd
 - eraseText: 4
 - inputText: "13"
+- waitForAnimationToEnd
 - tapOn: "Repetições da série 2"
+- waitForAnimationToEnd
 - eraseText: 4
 - inputText: "9"
+- waitForAnimationToEnd
 - tapOn: "Repetições da série 3"
+- waitForAnimationToEnd
 - eraseText: 4
 - inputText: "11"
+- waitForAnimationToEnd
 - tapOn: "Repetições da série 4"
+- waitForAnimationToEnd
 - eraseText: 4
 - inputText: "11"
 - runFlow: ../../subflows/fechar-teclado-da-folha.yaml
