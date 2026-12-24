@@ -5,7 +5,7 @@ deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios/capacidades/execucao-
 afeta: []
 rf: RF-SAU-EXECUCAO-015
 status_teste: em andamento   # não iniciado | em andamento | automatizado | verificado em dev | verificado em prod | regrediu
-atualizado: 2026-12-23
+atualizado: 2026-12-24
 ---
 
 # Validação — RF-SAU-EXECUCAO-015 Treino em andamento à vista nas telas principais
@@ -17,37 +17,37 @@ Formato e regras: [`06-qualidade/validacoes`](../../README.md).
 
 Gerada pelo `validacao.py` (não edite à mão): o hash de cada artefato que esta validação cobre e a execução que o validou. `—` = ainda não validado. Se um artefato muda, o registro fica **a revalidar** (ver [Revisitar após mudança](../../README.md#revisitar-a-validação-quando-algo-muda)).
 
-| Tipo | Artefato | Hash | Validado por |
-|---|---|---|---|
-| RF | `RF-SAU-EXECUCAO-015` | `01168bdd51de4939` | E1 |
-| Cenário | `Cartão Continuar` | `bb6a609675da4665` | E1 |
-| Cenário | `Onde não aparece` | `6af304f292a48be9` | E1 |
-| Cenário | `Descanso correndo` | `b3a67878a18ddaf3` | E1 |
-| Cenário | `Pausado` | `7ab237cb96bef09c` | E1 |
-| Cenário | `Tela larga` | `ad0485f10249bb2e` | E1 |
-| Cenário | `Sessão de outro membro` | `46eb3984ba3436d1` | E1 |
-| Cenário | `Leitor de tela` | `e1afa37463292873` | E1 |
-| Contrato | `codigo/contratos/health/queries/GetActiveWorkoutSession.v1.json` | `6f96ab9e4556e274` | E1 |
-| Tela | `saude-e-exercicios/Objetivos` | `d41b5bf0cb2d1786` | E1 |
-| Componente | `ActionDock` | `d67f7589857e9fd0` | E1 |
-| Componente | `Avatar` | `6401c9f0d21fa338` | E1 |
-| Componente | `Badge` | `ee6d5a9ea892e214` | E1 |
-| Componente | `Banner` | `ccded58ba9b878c6` | E1 |
-| Componente | `Button` | `14619664fcc3d575` | E1 |
-| Componente | `Checkbox` | `ea5728feccf3b51b` | E1 |
-| Componente | `Chip` | `7b4bc821aeb40fc0` | E1 |
-| Componente | `EmptyState` | `e81b481a75b072a7` | E1 |
-| Componente | `Field` | `d52ff7b13a7cc200` | E1 |
-| Componente | `IconButton` | `9f61e15a74322502` | E1 |
-| Componente | `ListItem` | `e28783b7588ad6d2` | E1 |
-| Componente | `NavigationRail` | `6018bfc482d1154d` | E1 |
-| Componente | `ProgressBar` | `0eee6fe36a1ffd6d` | E1 |
-| Componente | `SegmentedControl` | `7abe6fd2d73d2460` | E1 |
-| Componente | `SessionBar` | `ec1771b240ca363b` | E1 |
-| Componente | `Sheet` | `3bc0c698c67722db` | E1 |
-| Componente | `Snackbar` | `40edabe787a2d1cc` | E1 |
-| Componente | `TabBar` | `09a5d97222cbf08e` | E1 |
-| Componente | `TopBar` | `b587f4f3dccd38b7` | E1 |
+| Tipo | Artefato | Hash | Validado por | Falta revalidar |
+|---|---|---|---|---|
+| RF | `RF-SAU-EXECUCAO-015` | `01168bdd51de4939` | E1 | — |
+| Cenário | `Cartão Continuar` | `bb6a609675da4665` | E1 | — |
+| Cenário | `Onde não aparece` | `6af304f292a48be9` | E1 | — |
+| Cenário | `Descanso correndo` | `b3a67878a18ddaf3` | E1 | — |
+| Cenário | `Pausado` | `7ab237cb96bef09c` | E1 | — |
+| Cenário | `Tela larga` | `ad0485f10249bb2e` | E1 | — |
+| Cenário | `Sessão de outro membro` | `46eb3984ba3436d1` | E1 | — |
+| Cenário | `Leitor de tela` | `e1afa37463292873` | E1 | — |
+| Contrato | `codigo/contratos/health/queries/GetActiveWorkoutSession.v1.json` | `6f96ab9e4556e274` | E1 | — |
+| Tela | `saude-e-exercicios/Objetivos` | `d41b5bf0cb2d1786` | E1 | — |
+| Componente | `ActionDock` | `d67f7589857e9fd0` | E1 | — |
+| Componente | `Avatar` | `6401c9f0d21fa338` | E1 | — |
+| Componente | `Badge` | `ee6d5a9ea892e214` | E1 | — |
+| Componente | `Banner` | `ccded58ba9b878c6` | E1 | — |
+| Componente | `Button` | `14619664fcc3d575` | E1 | — |
+| Componente | `Checkbox` | `ea5728feccf3b51b` | E1 | — |
+| Componente | `Chip` | `7b4bc821aeb40fc0` | E1 | — |
+| Componente | `EmptyState` | `e81b481a75b072a7` | E1 | — |
+| Componente | `Field` | `d52ff7b13a7cc200` | E1 | — |
+| Componente | `IconButton` | `9f61e15a74322502` | E1 | — |
+| Componente | `ListItem` | `e28783b7588ad6d2` | E1 | — |
+| Componente | `NavigationRail` | `6018bfc482d1154d` | E1 | — |
+| Componente | `ProgressBar` | `0eee6fe36a1ffd6d` | E1 | — |
+| Componente | `SegmentedControl` | `7abe6fd2d73d2460` | E1 | — |
+| Componente | `SessionBar` | `ec1771b240ca363b` | E1 | — |
+| Componente | `Sheet` | `3bc0c698c67722db` | E1 | — |
+| Componente | `Snackbar` | `4043294fb5739ed8` | E2 | and, ios |
+| Componente | `TabBar` | `09a5d97222cbf08e` | E1 | — |
+| Componente | `TopBar` | `b587f4f3dccd38b7` | E1 | — |
 
 ## 1. Critérios de aceite → testes
 
@@ -55,30 +55,30 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 
 | Critério | Componente | Nível | Teste | Onde roda | Execução | Resultado |
 |---|---|---|---|---|---|---|
-| C01 Cartão Continuar | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-015.test.tsx` | Local (Vitest) | E1 | passou |
-| C01 Cartão Continuar | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/shell/tests/navegacao-principal.test.tsx` | Local (Vitest) | E1 | passou |
-| C01 Cartão Continuar | web | screenshot (Chromium) | `06-qualidade/auditorias-de-desenvolvimento/03-saude-e-exercicios/roteiro-de-captura.json` | Local (Chromium) | E1 | passou |
+| C01 Cartão Continuar | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-015.test.tsx` | Local (Vitest) | E2 | passou |
+| C01 Cartão Continuar | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/shell/tests/navegacao-principal.test.tsx` | Local (Vitest) | E2 | passou |
+| C01 Cartão Continuar | web | screenshot (Chromium) | `06-qualidade/auditorias-de-desenvolvimento/03-saude-e-exercicios/roteiro-de-captura.json` | Local (Chromium) | E2 | passou |
 | C01 Cartão Continuar | and | N/A | N/A — ainda sem código: o teste entra no PR da plataforma que implementar | — | — | — |
 | C01 Cartão Continuar | ios | N/A | N/A — ainda sem código: o teste entra no PR da plataforma que implementar | — | — | — |
-| C02 Onde não aparece | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-015.test.tsx` | Local (Vitest) | E1 | passou |
-| C02 Onde não aparece | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/shell/tests/navegacao-principal.test.tsx` | Local (Vitest) | E1 | passou |
+| C02 Onde não aparece | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-015.test.tsx` | Local (Vitest) | E2 | passou |
+| C02 Onde não aparece | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/shell/tests/navegacao-principal.test.tsx` | Local (Vitest) | E2 | passou |
 | C02 Onde não aparece | and | N/A | N/A — ainda sem código: o teste entra no PR da plataforma que implementar | — | — | — |
 | C02 Onde não aparece | ios | N/A | N/A — ainda sem código: o teste entra no PR da plataforma que implementar | — | — | — |
-| C03 Descanso correndo | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-015.test.tsx` | Local (Vitest) | E1 | passou |
-| C03 Descanso correndo | web | screenshot (Chromium) | `06-qualidade/auditorias-de-desenvolvimento/03-saude-e-exercicios/roteiro-de-captura.json` | Local (Chromium) | E1 | passou |
+| C03 Descanso correndo | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-015.test.tsx` | Local (Vitest) | E2 | passou |
+| C03 Descanso correndo | web | screenshot (Chromium) | `06-qualidade/auditorias-de-desenvolvimento/03-saude-e-exercicios/roteiro-de-captura.json` | Local (Chromium) | E2 | passou |
 | C03 Descanso correndo | and | N/A | N/A — ainda sem código: o teste entra no PR da plataforma que implementar | — | — | — |
 | C03 Descanso correndo | ios | N/A | N/A — ainda sem código: o teste entra no PR da plataforma que implementar | — | — | — |
-| C04 Pausado | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-015.test.tsx` | Local (Vitest) | E1 | passou |
+| C04 Pausado | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-015.test.tsx` | Local (Vitest) | E2 | passou |
 | C04 Pausado | and | N/A | N/A — ainda sem código: o teste entra no PR da plataforma que implementar | — | — | — |
 | C04 Pausado | ios | N/A | N/A — ainda sem código: o teste entra no PR da plataforma que implementar | — | — | — |
-| C05 Tela larga | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/shell/tests/navegacao-principal.test.tsx` | Local (Vitest) | E1 | passou |
-| C05 Tela larga | web | screenshot (Chromium) | `06-qualidade/auditorias-de-desenvolvimento/03-saude-e-exercicios/roteiro-de-captura.json` | Local (Chromium) | E1 | passou |
+| C05 Tela larga | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/shell/tests/navegacao-principal.test.tsx` | Local (Vitest) | E2 | passou |
+| C05 Tela larga | web | screenshot (Chromium) | `06-qualidade/auditorias-de-desenvolvimento/03-saude-e-exercicios/roteiro-de-captura.json` | Local (Chromium) | E2 | passou |
 | C05 Tela larga | and | N/A | N/A — ainda sem código: o teste entra no PR da plataforma que implementar | — | — | — |
 | C05 Tela larga | ios | N/A | N/A — ainda sem código: o teste entra no PR da plataforma que implementar | — | — | — |
-| C06 Sessão de outro membro | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-015.test.tsx` | Local (Vitest) | E1 | passou |
+| C06 Sessão de outro membro | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-015.test.tsx` | Local (Vitest) | E2 | passou |
 | C06 Sessão de outro membro | and | N/A | N/A — ainda sem código: o teste entra no PR da plataforma que implementar | — | — | — |
 | C06 Sessão de outro membro | ios | N/A | N/A — ainda sem código: o teste entra no PR da plataforma que implementar | — | — | — |
-| C07 Leitor de tela | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-015.test.tsx` | Local (Vitest) | E1 | passou |
+| C07 Leitor de tela | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-015.test.tsx` | Local (Vitest) | E2 | passou |
 | C07 Leitor de tela | and | N/A | N/A — ainda sem código: o teste entra no PR da plataforma que implementar | — | — | — |
 | C07 Leitor de tela | ios | N/A | N/A — ainda sem código: o teste entra no PR da plataforma que implementar | — | — | — |
 
@@ -103,6 +103,7 @@ Uma linha por rodada, escrita pelo `validacao.py revalidar` (`V1` = validação 
 | Rodada | Data | Artefatos alterados | Critérios reexecutados | Sem impacto (motivo) | Execução |
 |---|---|---|---|---|---|
 | V1 | 2026-12-23 | validação inicial | C01, C02, C03, C04, C05, C06, C07 | — | E1 |
+| V2 | 2026-12-24 | só web: Componente `Snackbar` 40edabe7→4043294f | C01, C02, C03, C04, C05, C06, C07 | — | E2 |
 
 ## 5. Critérios retirados
 
