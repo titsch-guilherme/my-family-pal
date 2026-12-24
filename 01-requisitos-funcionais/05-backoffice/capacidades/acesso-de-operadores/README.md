@@ -30,7 +30,7 @@ Operador (qualquer papel); administrador da plataforma (gere operadores e papéi
 | RF-BKO-ACESSO-006 | Gerir operadores | derivado (sem cadastro aberto, PQ-063); | aprovado |
 | RF-BKO-ACESSO-007 | Papel limita o que aparece e o que executa | derivado; | aprovado |
 | RF-BKO-ACESSO-008 | Recuperar o acesso quando perde a passkey | derivado | aprovado |
-| RF-BKO-ACESSO-009 | Operador de teste, só em dev | decisão do responsável (2026-12-24, `DEC-1204`) | aprovado |
+| RF-BKO-ACESSO-009 | Operador de teste, só em dev | decisão do responsável (2026-12-24, `DEC-1205`) | aprovado |
 
 ## Documentos
 

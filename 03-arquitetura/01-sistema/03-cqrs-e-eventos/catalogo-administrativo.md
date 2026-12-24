@@ -255,7 +255,7 @@ Schemas: [`codigo/contratos/backoffice/admin/`](../../../codigo/contratos/backof
 
 ## Operadores de teste, só em dev
 
-Fora da API administrativa: sem login, com a chave de teste do E2E em `x-mfp-test-key`, e só onde `testAccounts` está ligado na infraestrutura (nunca em `prod`; `DEC-1204`). Schemas: [`codigo/contratos/backoffice/commands/`](../../../codigo/contratos/backoffice/commands/). Sem evento e sem ferramenta MCP.
+Fora da API administrativa: sem login, com a chave de teste do E2E em `x-mfp-test-key`, e só onde `testAccounts` está ligado na infraestrutura (nunca em `prod`; `DEC-1205`). Schemas: [`codigo/contratos/backoffice/commands/`](../../../codigo/contratos/backoffice/commands/). Sem evento e sem ferramenta MCP.
 
 | ID | Entrada principal | Requisitos |
 |---|---|---|

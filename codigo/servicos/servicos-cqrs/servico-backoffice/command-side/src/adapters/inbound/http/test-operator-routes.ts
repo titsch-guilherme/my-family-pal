@@ -1,4 +1,4 @@
-// Routes of the E2E test operators (DEC-1204). Public for the gateway (no JWT) and guarded here by the test key of the
+// Routes of the E2E test operators (DEC-1205). Public for the gateway (no JWT) and guarded here by the test key of the
 // app's journeys, compared in constant time. Registered only where the composition has the capability, never in prod.
 import { createHash, timingSafeEqual } from 'node:crypto';
 import { TEST_ACCOUNT_KEY_HEADER } from '@mfp/contracts';

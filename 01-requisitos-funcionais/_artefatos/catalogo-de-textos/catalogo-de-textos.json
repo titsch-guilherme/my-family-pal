@@ -301,7 +301,7 @@
       ]
     },
     "preferences": {
-      "descricao": "Tela Preferências da própria conta: idioma do app, unidades de medida e a entrada de Personalizar navegação (RF-IDF-MEMBRO-011 e -012, r27; IDF-P-25 e IDF-P-28).",
+      "descricao": "Tela Preferências da própria conta: idioma do app, unidades de medida e a entrada de Personalizar navegação e os padrões de treino (RF-IDF-MEMBRO-011 e -012, r27; IDF-P-25 e IDF-P-28; RF-SAU-TREINO-019).",
       "capacidades": [
         "CAP-IDF-MEMBRO"
       ]
@@ -3590,6 +3590,155 @@
         "ios:family",
         "web:family"
       ]
+    },
+    "preferences.training": {
+      "en-US": "Workout defaults",
+      "pt-BR": "Padrões de treino",
+      "destinos": [
+        "android:family",
+        "ios:family",
+        "web:family"
+      ],
+      "nota": "RF-SAU-TREINO-019 (r34, folha Padrões de treino)."
+    },
+    "preferences.trainingMeta": {
+      "en-US": "{sets} × {reps} · {sets} × {seconds} s timed · {rest} rest",
+      "pt-BR": "{sets} × {reps} · {sets} × {seconds} s por tempo · descanso {rest}",
+      "parametros": [
+        "sets:number",
+        "reps:number",
+        "seconds:number",
+        "rest"
+      ],
+      "destinos": [
+        "android:family",
+        "ios:family",
+        "web:family"
+      ],
+      "nota": "RF-SAU-TREINO-019 (r34). rest em m:ss."
+    },
+    "preferences.trainingBody": {
+      "en-US": "They apply to exercises added to your workouts from now on. Exercises already in your workouts don't change.",
+      "pt-BR": "Valem para os exercícios que entrarem nos seus treinos daqui em diante. Os que já estão nos treinos não mudam.",
+      "destinos": [
+        "android:family",
+        "ios:family",
+        "web:family"
+      ],
+      "nota": "RF-SAU-TREINO-019 (r34, folha Padrões de treino)."
+    },
+    "preferences.trainingBodyDependent": {
+      "en-US": "They apply to exercises added to {name}'s workouts from now on. Exercises already in the workouts don't change.",
+      "pt-BR": "Valem para os exercícios que entrarem nos treinos de {name} daqui em diante. Os que já estão nos treinos não mudam.",
+      "parametros": [
+        "name"
+      ],
+      "destinos": [
+        "android:family",
+        "ios:family",
+        "web:family"
+      ],
+      "nota": "RF-SAU-TREINO-019 (r34, folha Padrões de treino)."
+    },
+    "preferences.trainingSets": {
+      "en-US": "Sets",
+      "pt-BR": "Séries",
+      "destinos": [
+        "android:family",
+        "ios:family",
+        "web:family"
+      ],
+      "nota": "RF-SAU-TREINO-019 (r34, folha Padrões de treino)."
+    },
+    "preferences.trainingReps": {
+      "en-US": "Reps",
+      "pt-BR": "Repetições",
+      "destinos": [
+        "android:family",
+        "ios:family",
+        "web:family"
+      ],
+      "nota": "RF-SAU-TREINO-019 (r34, folha Padrões de treino)."
+    },
+    "preferences.trainingSeconds": {
+      "en-US": "Time per set",
+      "pt-BR": "Tempo por série",
+      "destinos": [
+        "android:family",
+        "ios:family",
+        "web:family"
+      ],
+      "nota": "RF-SAU-TREINO-019 (r34, folha Padrões de treino)."
+    },
+    "preferences.trainingRest": {
+      "en-US": "Rest between sets",
+      "pt-BR": "Descanso entre séries",
+      "destinos": [
+        "android:family",
+        "ios:family",
+        "web:family"
+      ],
+      "nota": "RF-SAU-TREINO-019 (r34, folha Padrões de treino)."
+    },
+    "preferences.trainingUnitSeconds": {
+      "en-US": "s",
+      "pt-BR": "s",
+      "destinos": [
+        "android:family",
+        "ios:family",
+        "web:family"
+      ],
+      "nota": "RF-SAU-TREINO-019 (r34, folha Padrões de treino)."
+    },
+    "preferences.trainingUnitMinutes": {
+      "en-US": "min",
+      "pt-BR": "min",
+      "destinos": [
+        "android:family",
+        "ios:family",
+        "web:family"
+      ],
+      "nota": "RF-SAU-TREINO-019 (r34, folha Padrões de treino)."
+    },
+    "preferences.trainingSetsInvalid": {
+      "en-US": "Enter 1 to 20 sets.",
+      "pt-BR": "Use de 1 a 20 séries.",
+      "destinos": [
+        "android:family",
+        "ios:family",
+        "web:family"
+      ],
+      "nota": "RF-SAU-TREINO-019 (r34, folha Padrões de treino)."
+    },
+    "preferences.trainingRepsInvalid": {
+      "en-US": "Enter 1 to 200 reps.",
+      "pt-BR": "Use de 1 a 200 repetições.",
+      "destinos": [
+        "android:family",
+        "ios:family",
+        "web:family"
+      ],
+      "nota": "RF-SAU-TREINO-019 (r34, folha Padrões de treino)."
+    },
+    "preferences.trainingSecondsInvalid": {
+      "en-US": "Enter 5 to 7,200 seconds.",
+      "pt-BR": "Use de 5 a 7.200 segundos.",
+      "destinos": [
+        "android:family",
+        "ios:family",
+        "web:family"
+      ],
+      "nota": "RF-SAU-TREINO-019 (r34, folha Padrões de treino)."
+    },
+    "preferences.trainingRestInvalid": {
+      "en-US": "Enter 0:00 to 10:00.",
+      "pt-BR": "Use de 0:00 a 10:00.",
+      "destinos": [
+        "android:family",
+        "ios:family",
+        "web:family"
+      ],
+      "nota": "RF-SAU-TREINO-019 (r34, folha Padrões de treino)."
     },
     "dependent.meta": {
       "en-US": "Minor · managed by you",
@@ -16027,6 +16176,56 @@
       ],
       "nota": "RF-SAU-EXERCICIO-003, C02."
     },
+    "exercises.logTypeCountdown": {
+      "en-US": "Time, counting down",
+      "pt-BR": "Tempo com contagem regressiva",
+      "destinos": [
+        "android:workouts",
+        "ios:workouts",
+        "web:workouts"
+      ],
+      "nota": "RF-SAU-EXECUCAO-016 (r35). RN-SAU-EXERCICIO-010."
+    },
+    "exercises.logTypeStopwatch": {
+      "en-US": "Time, with a stopwatch",
+      "pt-BR": "Tempo com cronômetro",
+      "destinos": [
+        "android:workouts",
+        "ios:workouts",
+        "web:workouts"
+      ],
+      "nota": "RF-SAU-EXECUCAO-016 (r35). RN-SAU-EXERCICIO-010."
+    },
+    "exercises.logTypeDistance": {
+      "en-US": "Distance and time (stopwatch)",
+      "pt-BR": "Distância e tempo (cronômetro)",
+      "destinos": [
+        "android:workouts",
+        "ios:workouts",
+        "web:workouts"
+      ],
+      "nota": "RF-SAU-EXECUCAO-016 (r35). RN-SAU-EXERCICIO-010."
+    },
+    "exercises.logTypeCountdownHint": {
+      "en-US": "The time is the goal: it counts down and alerts you at the end, like a plank.",
+      "pt-BR": "O tempo é a meta: conta para baixo e avisa no fim, como a prancha.",
+      "destinos": [
+        "android:workouts",
+        "ios:workouts",
+        "web:workouts"
+      ],
+      "nota": "RF-SAU-EXECUCAO-016 (r35). RN-SAU-EXERCICIO-010."
+    },
+    "exercises.logTypeStopwatchHint": {
+      "en-US": "The time is the result: it counts up until you stop, like a run.",
+      "pt-BR": "O tempo é o resultado: conta para cima até você parar, como a corrida.",
+      "destinos": [
+        "android:workouts",
+        "ios:workouts",
+        "web:workouts"
+      ],
+      "nota": "RF-SAU-EXECUCAO-016 (r35). RN-SAU-EXERCICIO-010."
+    },
     "workouts.libraryLabel": {
       "en-US": "Exercise library",
       "pt-BR": "Biblioteca de exercícios",
@@ -22554,6 +22753,315 @@
         "ios:workouts",
         "web:workouts"
       ]
+    },
+    "session.timeColumn": {
+      "en-US": "Time",
+      "pt-BR": "Tempo",
+      "destinos": [
+        "android:workouts",
+        "ios:workouts",
+        "web:workouts"
+      ],
+      "nota": "RF-SAU-EXECUCAO-016 (r35). Coluna da série por tempo."
+    },
+    "session.timePerSideColumn": {
+      "en-US": "Time per side",
+      "pt-BR": "Tempo por lado",
+      "destinos": [
+        "android:workouts",
+        "ios:workouts",
+        "web:workouts"
+      ],
+      "nota": "RF-SAU-EXECUCAO-016 (r35)."
+    },
+    "session.timeOfSet": {
+      "en-US": "Time of set {n}",
+      "pt-BR": "Tempo da série {n}",
+      "parametros": [
+        "n:number"
+      ],
+      "destinos": [
+        "android:workouts",
+        "ios:workouts",
+        "web:workouts"
+      ],
+      "nota": "RF-SAU-EXECUCAO-016 (r35). Rótulo acessível do campo."
+    },
+    "session.seconds": {
+      "en-US": "{seconds} s",
+      "pt-BR": "{seconds} s",
+      "parametros": [
+        "seconds:number"
+      ],
+      "destinos": [
+        "android:workouts",
+        "ios:workouts",
+        "web:workouts"
+      ],
+      "nota": "RF-SAU-EXECUCAO-016 (r35). Tempo abaixo de 1 min; a partir daí m:ss e h:mm:ss."
+    },
+    "session.lastTime": {
+      "en-US": "last time: {time}",
+      "pt-BR": "última vez: {time}",
+      "parametros": [
+        "time"
+      ],
+      "destinos": [
+        "android:workouts",
+        "ios:workouts",
+        "web:workouts"
+      ],
+      "nota": "RF-SAU-EXECUCAO-016 (r35). Na linha abaixo do nome do exercício."
+    },
+    "session.startCountdown": {
+      "en-US": "Start countdown",
+      "pt-BR": "Iniciar contagem",
+      "destinos": [
+        "android:workouts",
+        "ios:workouts",
+        "web:workouts"
+      ],
+      "nota": "RF-SAU-EXECUCAO-016 (r35)."
+    },
+    "session.startStopwatch": {
+      "en-US": "Start stopwatch",
+      "pt-BR": "Iniciar cronômetro",
+      "destinos": [
+        "android:workouts",
+        "ios:workouts",
+        "web:workouts"
+      ],
+      "nota": "RF-SAU-EXECUCAO-016 (r35)."
+    },
+    "session.getReady": {
+      "en-US": "Get ready",
+      "pt-BR": "Prepare-se",
+      "destinos": [
+        "android:workouts",
+        "ios:workouts",
+        "web:workouts"
+      ],
+      "nota": "RF-SAU-EXECUCAO-016 (r35)."
+    },
+    "session.startNow": {
+      "en-US": "Start now",
+      "pt-BR": "Começar agora",
+      "destinos": [
+        "android:workouts",
+        "ios:workouts",
+        "web:workouts"
+      ],
+      "nota": "RF-SAU-EXECUCAO-016 (r35)."
+    },
+    "session.switchSides": {
+      "en-US": "Switch sides",
+      "pt-BR": "Troque de lado",
+      "destinos": [
+        "android:workouts",
+        "ios:workouts",
+        "web:workouts"
+      ],
+      "nota": "RF-SAU-EXECUCAO-016 (r35)."
+    },
+    "session.switchSidesNow": {
+      "en-US": "Switch now",
+      "pt-BR": "Trocar de lado",
+      "destinos": [
+        "android:workouts",
+        "ios:workouts",
+        "web:workouts"
+      ],
+      "nota": "RF-SAU-EXECUCAO-016 (r35). Botão principal durante o primeiro lado."
+    },
+    "session.secondSide": {
+      "en-US": "{name} · 2nd side · {time}",
+      "pt-BR": "{name} · 2º lado · {time}",
+      "parametros": [
+        "name",
+        "time"
+      ],
+      "destinos": [
+        "android:workouts",
+        "ios:workouts",
+        "web:workouts"
+      ],
+      "nota": "RF-SAU-EXECUCAO-016 (r35)."
+    },
+    "session.stopAndLog": {
+      "en-US": "Stop and log",
+      "pt-BR": "Parar e registrar",
+      "destinos": [
+        "android:workouts",
+        "ios:workouts",
+        "web:workouts"
+      ],
+      "nota": "RF-SAU-EXECUCAO-016 (r35)."
+    },
+    "session.finishSet": {
+      "en-US": "Finish set",
+      "pt-BR": "Concluir série",
+      "destinos": [
+        "android:workouts",
+        "ios:workouts",
+        "web:workouts"
+      ],
+      "nota": "RF-SAU-EXECUCAO-016 (r35)."
+    },
+    "session.setPaused": {
+      "en-US": "Set paused",
+      "pt-BR": "Série em pausa",
+      "destinos": [
+        "android:workouts",
+        "ios:workouts",
+        "web:workouts"
+      ],
+      "nota": "RF-SAU-EXECUCAO-016 (r35)."
+    },
+    "session.setTarget": {
+      "en-US": "Target: {time}",
+      "pt-BR": "Alvo: {time}",
+      "parametros": [
+        "time"
+      ],
+      "destinos": [
+        "android:workouts",
+        "ios:workouts",
+        "web:workouts"
+      ],
+      "nota": "RF-SAU-EXECUCAO-016 (r35)."
+    },
+    "session.setTargetReached": {
+      "en-US": "{time} target reached",
+      "pt-BR": "Alvo de {time} alcançado",
+      "parametros": [
+        "time"
+      ],
+      "destinos": [
+        "android:workouts",
+        "ios:workouts",
+        "web:workouts"
+      ],
+      "nota": "RF-SAU-EXECUCAO-016 (r35)."
+    },
+    "session.timeLeft": {
+      "en-US": "Left",
+      "pt-BR": "Faltam",
+      "destinos": [
+        "android:workouts",
+        "ios:workouts",
+        "web:workouts"
+      ],
+      "nota": "RF-SAU-EXECUCAO-016 (r35). Live Activity (só iOS, ADR-0039)."
+    },
+    "session.timeOfTarget": {
+      "en-US": "{time} of {target}",
+      "pt-BR": "{time} de {target}",
+      "parametros": [
+        "time",
+        "target"
+      ],
+      "destinos": [
+        "android:workouts",
+        "ios:workouts",
+        "web:workouts"
+      ],
+      "nota": "RF-SAU-EXECUCAO-016 (r35). Notificação fixa do Android."
+    },
+    "session.setTimeUpNotification": {
+      "en-US": "Time! Set {n} of {name} logged.",
+      "pt-BR": "Tempo! Série {n} de {name} registrada.",
+      "parametros": [
+        "n:number",
+        "name"
+      ],
+      "destinos": [
+        "android:workouts",
+        "ios:workouts",
+        "web:workouts"
+      ],
+      "nota": "RF-SAU-EXECUCAO-016 (r35). Notificação no fim da contagem, fora do app (só mobile, ADR-0039)."
+    },
+    "session.otherTimerRunning": {
+      "en-US": "{name} is being timed.",
+      "pt-BR": "{name} está contando.",
+      "parametros": [
+        "name"
+      ],
+      "destinos": [
+        "android:workouts",
+        "ios:workouts",
+        "web:workouts"
+      ],
+      "nota": "RF-SAU-EXECUCAO-016 (r35)."
+    },
+    "session.goToExercise": {
+      "en-US": "Go to {name}",
+      "pt-BR": "Ir para {name}",
+      "parametros": [
+        "name"
+      ],
+      "destinos": [
+        "android:workouts",
+        "ios:workouts",
+        "web:workouts"
+      ],
+      "nota": "RF-SAU-EXECUCAO-016 (r35)."
+    },
+    "session.timeInvalid": {
+      "en-US": "Enter 1 second to 6 hours.",
+      "pt-BR": "Use de 1 segundo a 6 horas.",
+      "destinos": [
+        "android:workouts",
+        "ios:workouts",
+        "web:workouts"
+      ],
+      "nota": "RF-SAU-EXECUCAO-016 (r35)."
+    },
+    "session.countdownStartedA11y": {
+      "en-US": "Countdown started: {time}",
+      "pt-BR": "Contagem iniciada: {time}",
+      "parametros": [
+        "time"
+      ],
+      "destinos": [
+        "android:workouts",
+        "ios:workouts",
+        "web:workouts"
+      ],
+      "nota": "RF-SAU-EXECUCAO-016 (r35). Leitor de tela."
+    },
+    "session.stopwatchStartedA11y": {
+      "en-US": "Stopwatch started",
+      "pt-BR": "Cronômetro iniciado",
+      "destinos": [
+        "android:workouts",
+        "ios:workouts",
+        "web:workouts"
+      ],
+      "nota": "RF-SAU-EXECUCAO-016 (r35). Leitor de tela."
+    },
+    "session.halfwayA11y": {
+      "en-US": "Halfway: {time} left",
+      "pt-BR": "Metade: faltam {time}",
+      "parametros": [
+        "time"
+      ],
+      "destinos": [
+        "android:workouts",
+        "ios:workouts",
+        "web:workouts"
+      ],
+      "nota": "RF-SAU-EXECUCAO-016 (r35). Leitor de tela."
+    },
+    "session.tenSecondsLeftA11y": {
+      "en-US": "10 seconds left",
+      "pt-BR": "Faltam 10 segundos",
+      "destinos": [
+        "android:workouts",
+        "ios:workouts",
+        "web:workouts"
+      ],
+      "nota": "RF-SAU-EXECUCAO-016 (r35). Leitor de tela."
     },
     "summary.pageLabel": {
       "en-US": "Summary · last page",

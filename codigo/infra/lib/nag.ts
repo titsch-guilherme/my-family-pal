@@ -110,7 +110,7 @@ const byStack: Record<string, Ack[]> = {
   'backoffice-api': [
     {
       id: 'AwsSolutions-APIG4',
-      reason: 'Only the two routes of the E2E test operators, behind their key and absent from prod (DEC-1204); the list is asserted in test/backoffice-api.test.ts.',
+      reason: 'Only the two routes of the E2E test operators, behind their key and absent from prod (DEC-1205); the list is asserted in test/backoffice-api.test.ts.',
     },
   ],
   'backoffice-web': AMPLIFY_SITE.filter(({ id }) => !id.startsWith('AwsSolutions-SF')),

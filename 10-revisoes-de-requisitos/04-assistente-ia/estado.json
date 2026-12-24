@@ -4865,6 +4865,26 @@
         "COMP": 25,
         "ADR": 25
       }
+    },
+    {
+      "data": "2026-12-24",
+      "gerado_em": "2026-12-24T01:12:44",
+      "total_rf": 60,
+      "prontos": 60,
+      "percentual": 100.0,
+      "bloqueios": 0,
+      "arquivo": "2026-12-24-auditoria.html",
+      "aprovados": {
+        "MOD": 1,
+        "PQ": 35,
+        "RF": 60,
+        "CAP": 8,
+        "ART": 3,
+        "CT": 60,
+        "TELA": 4,
+        "COMP": 25,
+        "ADR": 27
+      }
     }
   ]
 }

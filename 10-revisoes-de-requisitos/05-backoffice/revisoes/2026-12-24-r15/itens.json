@@ -1,7 +1,7 @@
 {
   "modulo": "05-backoffice",
   "rodada": "2026-12-24-r15",
-  "gerado_em": "2026-12-24T10:53:08",
+  "gerado_em": "2026-12-24T10:54:28",
   "itens": {
     "MOD:05-backoffice": {
       "tipo": "MOD",
@@ -183,17 +183,17 @@
       "tipo": "RF",
       "id": "RF-BKO-ACESSO-009",
       "titulo": "Operador de teste, só em dev",
-      "hash": "8ed8b7e0f81bbd46",
+      "hash": "46158e7f195a0508",
       "status_doc": "aprovado",
-      "resolvido": "aprovado na rodada 2026-12-24-r14"
+      "resolvido": ""
     },
     "CAP:acesso-de-operadores": {
       "tipo": "CAP",
       "id": "CAP-BKO-ACESSO",
       "titulo": "acesso-de-operadores",
-      "hash": "84e4f0aae28da8c5",
+      "hash": "cd850fba6d515f38",
       "status_doc": "aprovado",
-      "resolvido": "aprovado na rodada 2026-12-24-r14"
+      "resolvido": ""
     },
     "RF:RF-BKO-MCPMEM-001": {
       "tipo": "RF",
@@ -559,9 +559,9 @@
       "tipo": "CAP",
       "id": "CAP-BKO-AUDIT",
       "titulo": "trilha-de-auditoria",
-      "hash": "722b7c1eb4c53434",
+      "hash": "25a9de562c8002b2",
       "status_doc": "aprovado",
-      "resolvido": ""
+      "resolvido": "aprovado na rodada 2026-12-13-r01"
     },
     "RF:RF-BKO-USOIA-001": {
       "tipo": "RF",
@@ -695,9 +695,9 @@
       "tipo": "ART",
       "id": "ART-TEXTOS",
       "titulo": "Catálogo de textos dos apps",
-      "hash": "5ab4d2a033697200",
+      "hash": "7d48879203f5a0bc",
       "status_doc": "aprovado",
-      "resolvido": ""
+      "resolvido": "aprovado na rodada 2026-12-24-r35 de 03-saude-e-exercicios"
     },
     "ART:dados-de-exemplo": {
       "tipo": "ART",
@@ -1087,9 +1087,9 @@
       "tipo": "CT",
       "id": "RF-BKO-AUDIT-002 · casos de teste",
       "titulo": "Consultar a trilha",
-      "hash": "2d3143a7d8678b86",
+      "hash": "7e023ce446936f63",
       "status_doc": "proposto",
-      "resolvido": ""
+      "resolvido": "aprovado na rodada 2026-12-13-r03"
     },
     "CT:RF-BKO-AUDIT-003": {
       "tipo": "CT",
@@ -1271,9 +1271,9 @@
       "tipo": "TELA",
       "id": "backoffice/Trilha",
       "titulo": "8. Trilha de auditoria",
-      "hash": "e24026dc3f84c130",
+      "hash": "2627b8d9ac1f6748",
       "status_doc": "aprovado",
-      "resolvido": ""
+      "resolvido": "aprovado na rodada 2026-12-13-r02"
     },
     "TELA:backoffice/UsoDoAssistente": {
       "tipo": "TELA",

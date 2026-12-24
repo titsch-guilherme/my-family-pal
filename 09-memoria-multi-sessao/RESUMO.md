@@ -19,6 +19,7 @@ Leitura obrigatória no início de cada sessão (ver `09-memoria-multi-sessao/RE
 - **Semana de 14 a 20/12:** cerca de 300 PRs mergeados. Os temas estão em "O que mudou na semana" abaixo.
 - **Congelamento de 2026-12-20:** a pedido do responsável (cota semanal a 95%), as threads pararam por volta das 17 h UTC. Todo o código com commit fora da `main` foi para o GitHub. O estado de cada thread está na branch `claude/open-items-2026-12-20`, em `09-memoria-multi-sessao/open-items-2026-12-20/`, com um arquivo por thread e o índice `00-indice-rodada-de-feedbacks.md`. **Comece por ele ao retomar.**
 - **Onde roda (DEC-792):** requisitos, backend, serviços, apps React e todo code review rodam na nuvem do Claude; Android e iOS, no Mac, principalmente o MacBook Air (`/Users/jessicatitschkoski/projects/my-family-pal`; o MacBook Pro continua em `/Users/gcastro/projects/my-family-pal`). No Mac, cada thread usa uma worktree em `.claude/worktrees/<nome>` do clone da máquina, e há um emulador e um simulador por máquina, com revezamento.
+- **Aprovado, sem código (2026-12-24):** rodada r35 do módulo 03, exercícios por tempo com cronômetro ou contagem regressiva; PR 493 entra depois do 443, com exceção (DEC-1326) ([log](logs/2026-12-24-exercicios-por-tempo.md)).
 
 ## O que mudou na semana (14 a 20/12)
 
@@ -220,5 +221,6 @@ O índice completo de DECs e ADRs está em [`08-governanca/decisoes-vigentes.md`
 | — | 2026-12-22 | Rodada r11 do 07: o painel do Início pronto para o código (regras que faltavam, duas consultas propostas, textos, dados de exemplo e roteiro de captura) | [log](logs/2026-12-22-rodada-r11-inicio-painel.md) | ativo |
 | — | 2026-12-23 | Código do módulo 04: base do `api-agente`, início e histórico de conversas | [log](logs/2026-12-23-modulo-do-assistente.md) | ativo |
 | — | 2026-12-23 | Tela de treinos no web: protótipo `TreinosPlano` alinhado ao requisito (REV-011) e os itens TRE e EXR da r31 | [log](logs/2026-12-23-tela-de-treinos-no-web.md) | ativo |
+| — | 2026-12-23 | Padrões de série do membro (TRE-13): rodadas r34 do 03 e r32 do 01 aprovadas, contratos propostos e specs prontas; falta o código | [log](logs/2026-12-23-padroes-de-serie-do-treino.md) | ativo |
 | — | 2026-12-23 | "No cardápio" de um alimento e Fechar dos avisos do cardápio (módulo 02) | [log](logs/2026-12-23-no-cardapio-da-alimentacao.md) | ativo |
 | — | 2026-12-24 | Módulo de onboarding: requisitos, ADR-0091 e protótipo animado (módulo 09) | [log](logs/2026-12-24-modulo-de-onboarding.md) | ativo |

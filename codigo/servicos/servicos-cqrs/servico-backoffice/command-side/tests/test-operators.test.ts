@@ -1,4 +1,4 @@
-// Test operators of the E2E journeys (RF-BKO-ACESSO-009, DEC-1204).
+// Test operators of the E2E journeys (RF-BKO-ACESSO-009, DEC-1205).
 import { describe, expect, it } from 'vitest';
 import { buildApp } from '../src/main/app.ts';
 import { loadConfig } from '../src/main/config.ts';
