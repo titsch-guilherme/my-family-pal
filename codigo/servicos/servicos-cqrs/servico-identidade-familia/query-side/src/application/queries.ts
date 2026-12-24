@@ -10,6 +10,7 @@ import {
   type FamilyView,
   type MemberRole,
   type MemberView,
+  type UserView,
 } from '../domain/views.ts';
 import type { InviteTokenOpener, ReadModelRepository } from '../ports/read-model.ts';
 import { decodePageToken, encodePageToken } from './page-token.ts';
@@ -34,8 +35,9 @@ interface Viewing {
  * hints). Removed members are refused on the next request (RN-IDF-FAMILIA-007).
  */
 const viewing = async (views: ReadModelRepository, actor: Actor, familyId: string, minVersion?: number): Promise<Viewing> => {
-  const family = await views.getFamily(familyId);
+  const [family, user] = await Promise.all([views.getFamily(familyId), views.getUser(actor.userId)]);
   reached(family, minVersion);
+  assertNotBlocked(user, family);
   const viewer = family?.members.find((m) => m.userId === actor.userId && m.status === 'active');
   if (!family || !viewer) throw new ForbiddenError('The user does not belong to this family.', 'not-a-family-member');
   return { family, viewer };
@@ -48,6 +50,11 @@ const viewing = async (views: ReadModelRepository, actor: Actor, familyId: strin
  */
 const reached = (view: { readonly version: number } | undefined, minVersion: number | undefined): void => {
   if (minVersion !== undefined && (!view || view.version < minVersion)) throw new ProjectionBehindError();
+};
+
+/** RN-BKO-ACAO-003: a blocked account, or one of a blocked family, sees nothing. */
+const assertNotBlocked = (user: UserView | undefined, family: FamilyView | undefined): void => {
+  if (user?.block || (user && family?.block && family.familyId === user.familyId)) throw new ForbiddenError('The account is blocked.', 'account-blocked');
 };
 
 /** Who sees whom (RN-IDF-FAMILIA-010, RN-IDF-MEMBRO-007/-012): pending only for admins; a dependent sees adults and dependents, not pending. */
@@ -110,6 +117,7 @@ export const createQueryHandlers = (views: ReadModelRepository, clock: Clock, li
     reached(user, params.minVersion);
     if (!user) throw new NotFoundError('The account has not been created yet.', 'account-not-registered');
     const family = user.familyId ? await views.getFamily(user.familyId) : undefined;
+    assertNotBlocked(user, family);
     const member = family?.members.find((m) => m.memberId === user.memberId && m.status === 'active');
     // The account and the family are two documents: the projector re-reads the account on any of its events (the
     // registration, just before accepting an invite), so it may point to a family that does not list the member yet.
@@ -141,6 +149,7 @@ export const createQueryHandlers = (views: ReadModelRepository, clock: Clock, li
     const user = await views.getUser(actor.userId);
     reached(user, params.minVersion);
     if (!user) throw new NotFoundError('The account has not been created yet.', 'account-not-registered');
+    assertNotBlocked(user, user.familyId ? await views.getFamily(user.familyId) : undefined);
     return myPreferences(user.preferences);
   },
 
