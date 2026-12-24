@@ -88,7 +88,8 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 
 | Execução | Data | SHA | Onde | Resultado | Registro e evidência |
 |---|---|---|---|---|---|
-| E1 | 2026-12-23 | `da03318d4` | Local Linux (nuvem): Vitest (web-app: workouts 310, shell 138, ui-web 94, web-navigation 56), teclado 16 e capturas no Chromium | passou | branch `claude/cartao-continuar` (TRE-04, cartão Continuar no web); PR a abrir |
+| E1 | 2026-12-23 | `da03318d4` | Local Linux (nuvem): Vitest (web-app: workouts 310, shell 138, ui-web 94, web-navigation 56), teclado 16 e capturas no Chromium | passou | branch `claude/cartao-continuar` (TRE-04, cartão Continuar no web); [PR 441](https://github.com/titsch-guilherme/my-family-pal/pull/441) |
+| E2 | 2026-12-24 | `e58a3fcd4` | Local Linux (nuvem): Vitest (web-app: workouts 316, shell 150, ui-web 119, web-navigation 60), teclado 16 e capturas no Chromium | passou | [PR 441](https://github.com/titsch-guilherme/my-family-pal/pull/441), com a main de 2026-12-24 |
 
 ## 3. RNF verificados junto
 
