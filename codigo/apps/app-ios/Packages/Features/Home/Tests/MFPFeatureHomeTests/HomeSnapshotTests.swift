@@ -135,7 +135,7 @@ private struct SemNavegacao: Navigator { func go(to route: Route) {} }
                     .environment(\.locale, Locale(identifier: "pt_BR"))
                     // Without animation: the snackbar is already in place, not on its way in.
                     .transaction { $0.disablesAnimations = true }
-                let vc = UIHostingController(rootView: raiz)
+                let vc = UIHostingController(rootView: raiz.mfpWindowSpace())
                 let config = ViewImageConfig(safeArea: .zero, size: tamanho.tela, traits: traits)
                 var imagem = UIImage()
                 for _ in 0..<2 {

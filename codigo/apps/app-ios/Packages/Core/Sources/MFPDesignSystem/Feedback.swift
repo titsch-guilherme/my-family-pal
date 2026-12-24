@@ -576,18 +576,81 @@ struct MfpSnackbarView: View {
     }
 }
 
+/// The window's frame in global coordinates, for views that place themselves against the whole window and not the pane
+/// they are in (the snackbar, DEC-751). Set by `mfpWindowSpace()` at the root; nil without it.
+private struct MfpWindowFrameKey: EnvironmentKey { static let defaultValue: CGRect? = nil }
+/// How far above the window's bottom edge the snackbar sits (`proto-snackbar { bottom: 84px }` in the food screens).
+/// nil keeps it where the screen anchors it. The snackbar never goes below that anchor, so a dock stays uncovered.
+private struct MfpSnackbarBottomKey: EnvironmentKey { static let defaultValue: CGFloat? = nil }
+
+extension EnvironmentValues {
+    public var mfpWindowFrame: CGRect? {
+        get { self[MfpWindowFrameKey.self] }
+        set { self[MfpWindowFrameKey.self] = newValue }
+    }
+    public var mfpSnackbarBottom: CGFloat? {
+        get { self[MfpSnackbarBottomKey.self] }
+        set { self[MfpSnackbarBottomKey.self] = newValue }
+    }
+}
+
+private struct MfpWindowSpace: ViewModifier {
+    @State private var frame: CGRect?
+    func body(content: Content) -> some View {
+        content
+            .environment(\.mfpWindowFrame, frame)
+            .onGeometryChange(for: CGRect.self) { $0.frame(in: .global) } action: { frame = $0 }
+    }
+}
+
+/// Centers the snackbar in the window, as the prototypes' `proto-snackbar` (`left: 16px; right: 16px`), and lifts it to
+/// `mfpSnackbarBottom` above the window's bottom edge (DEC-751). It measures the screen the snackbar is drawn over, never
+/// the snackbar itself, so the offset it applies cannot feed back into what it measures.
+private struct MfpSnackbarHost: Equatable {
+    var frame: CGRect = .zero
+    var safeBottom: CGFloat = 0
+}
+
+private struct MfpSnackbarPlacement: ViewModifier {
+    @Environment(\.mfpWindowFrame) private var window
+    @Environment(\.mfpSnackbarBottom) private var bottom
+    let center: MfpSnackbarCenter
+    let docks: MfpDocks?
+    @State private var host = MfpSnackbarHost()
+    func body(content: Content) -> some View {
+        content
+            .onGeometryChange(for: MfpSnackbarHost.self) {
+                MfpSnackbarHost(frame: $0.frame(in: .global), safeBottom: $0.safeAreaInsets.bottom)
+            } action: { host = $0 }
+            .overlay(alignment: .bottom) {
+                if let message = center.current {
+                    MfpSnackbarView(message: message, center: center)
+                        .padding(.bottom, docks?.height ?? 0)
+                        .offset(offset)
+                        .transition(.move(edge: .bottom).combined(with: .opacity))
+                        .id(message.id)
+                }
+            }
+    }
+    private var offset: CGSize {
+        guard let window, host.frame != .zero else { return .zero }
+        // Both frames are global, so their difference holds wherever the window sits on the screen.
+        let dx = window.midX - host.frame.midX
+        guard let bottom else { return CGSize(width: dx, height: 0) }
+        // Where the card's bottom edge sits before the lift: the screen's bottom, less its safe area, the docks and the 12 pt.
+        let cardBottom = host.frame.maxY - host.safeBottom - (docks?.height ?? 0) - MfpSpace.s3
+        return CGSize(width: dx, height: min(0, (window.maxY - bottom) - cardBottom))
+    }
+}
+
 extension View {
+    /// Marks the whole window, so the snackbar can center itself in it (DEC-751). Apply once, at the root.
+    public func mfpWindowSpace() -> some View { modifier(MfpWindowSpace()) }
+
     /// Mostra a Snackbar de `center` acima da área segura inferior, com transição de baixo para cima.
     /// `above`: the action docks on screen, when they are drawn by the screens below this one (the app's own messages).
     public func mfpSnackbar(_ center: MfpSnackbarCenter, above docks: MfpDocks? = nil) -> some View {
-        overlay(alignment: .bottom) {
-            if let message = center.current {
-                MfpSnackbarView(message: message, center: center)
-                    .padding(.bottom, docks?.height ?? 0)
-                    .transition(.move(edge: .bottom).combined(with: .opacity))
-                    .id(message.id)
-            }
-        }
+        modifier(MfpSnackbarPlacement(center: center, docks: docks))
         .animation(.easeOut(duration: 0.2), value: center.current?.id)
     }
 }
