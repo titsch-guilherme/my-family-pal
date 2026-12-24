@@ -17,9 +17,9 @@
       "tema": "claro",
       "descricao": "Ação do MCP aprovada",
       "roteiro": "bko-entrar-acao-aprovada",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 18030)",
-      "sha": "26883cd2",
-      "capturado_em": "2026-12-24T14:40:27",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 5495)",
+      "sha": "16a2aabdf2",
+      "capturado_em": "2026-12-24T20:31:17",
       "origem": "playwright"
     },
     {
@@ -38,9 +38,9 @@
       "tema": "claro",
       "descricao": "Ação do MCP aprovada",
       "roteiro": "bko-entrar-acao-aprovada",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 18030)",
-      "sha": "26883cd2",
-      "capturado_em": "2026-12-24T14:40:29",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 5495)",
+      "sha": "16a2aabdf2",
+      "capturado_em": "2026-12-24T20:31:19",
       "origem": "playwright"
     },
     {
@@ -59,9 +59,9 @@
       "tema": "claro",
       "descricao": "Ação do MCP recusada",
       "roteiro": "bko-entrar-acao-recusada",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 18030)",
-      "sha": "26883cd2",
-      "capturado_em": "2026-12-24T14:40:32",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 5495)",
+      "sha": "16a2aabdf2",
+      "capturado_em": "2026-12-24T20:31:22",
       "origem": "playwright"
     },
     {
@@ -80,9 +80,9 @@
       "tema": "claro",
       "descricao": "Ação do MCP recusada",
       "roteiro": "bko-entrar-acao-recusada",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 18030)",
-      "sha": "26883cd2",
-      "capturado_em": "2026-12-24T14:40:34",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 5495)",
+      "sha": "16a2aabdf2",
+      "capturado_em": "2026-12-24T20:31:24",
       "origem": "playwright"
     },
     {
@@ -101,9 +101,9 @@
       "tema": "claro",
       "descricao": "Aprovar ação pedida pelo MCP",
       "roteiro": "bko-entrar-aprovar-acao",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 18030)",
-      "sha": "26883cd2",
-      "capturado_em": "2026-12-24T14:40:23",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 5495)",
+      "sha": "16a2aabdf2",
+      "capturado_em": "2026-12-24T20:31:13",
       "origem": "playwright"
     },
     {
@@ -122,9 +122,9 @@
       "tema": "claro",
       "descricao": "Aprovar ação pedida pelo MCP",
       "roteiro": "bko-entrar-aprovar-acao",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 18030)",
-      "sha": "26883cd2",
-      "capturado_em": "2026-12-24T14:40:25",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 5495)",
+      "sha": "16a2aabdf2",
+      "capturado_em": "2026-12-24T20:31:15",
       "origem": "playwright"
     },
     {
@@ -187,9 +187,9 @@
       "tema": "claro",
       "descricao": "Pedido do MCP vencido ou inválido",
       "roteiro": "bko-entrar-pedido-invalido",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 18030)",
-      "sha": "26883cd2",
-      "capturado_em": "2026-12-24T14:40:36",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 5495)",
+      "sha": "16a2aabdf2",
+      "capturado_em": "2026-12-24T20:31:26",
       "origem": "playwright"
     },
     {
@@ -208,9 +208,9 @@
       "tema": "claro",
       "descricao": "Pedido do MCP vencido ou inválido",
       "roteiro": "bko-entrar-pedido-invalido",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 18030)",
-      "sha": "26883cd2",
-      "capturado_em": "2026-12-24T14:40:38",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 5495)",
+      "sha": "16a2aabdf2",
+      "capturado_em": "2026-12-24T20:31:28",
       "origem": "playwright"
     },
     {
@@ -765,9 +765,9 @@
       "tema": "claro",
       "descricao": "Exportar com motivo",
       "roteiro": "bko-trilha-exportar",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 24813)",
-      "sha": "177ae304",
-      "capturado_em": "2026-12-24T13:05:34",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 5495)",
+      "sha": "16a2aabdf2",
+      "capturado_em": "2026-12-24T20:30:13",
       "origem": "playwright"
     },
     {
@@ -786,9 +786,9 @@
       "tema": "claro",
       "descricao": "Exportar com motivo",
       "roteiro": "bko-trilha-exportar",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 24813)",
-      "sha": "177ae304",
-      "capturado_em": "2026-12-24T13:05:37",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 5495)",
+      "sha": "16a2aabdf2",
+      "capturado_em": "2026-12-24T20:30:16",
       "origem": "playwright"
     },
     {
@@ -807,9 +807,9 @@
       "tema": "claro",
       "descricao": "Filtrada pela Família de Guilherme",
       "roteiro": "bko-trilha-filtrada",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 24813)",
-      "sha": "177ae304",
-      "capturado_em": "2026-12-24T13:05:27",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 5495)",
+      "sha": "16a2aabdf2",
+      "capturado_em": "2026-12-24T20:30:06",
       "origem": "playwright"
     },
     {
@@ -828,9 +828,9 @@
       "tema": "claro",
       "descricao": "Filtrada pela Família de Guilherme",
       "roteiro": "bko-trilha-filtrada",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 24813)",
-      "sha": "177ae304",
-      "capturado_em": "2026-12-24T13:05:30",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 5495)",
+      "sha": "16a2aabdf2",
+      "capturado_em": "2026-12-24T20:30:10",
       "origem": "playwright"
     },
     {
@@ -852,9 +852,9 @@
       "tema": "claro",
       "descricao": "Eventos da semana",
       "roteiro": "bko-trilha-lista",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 24813)",
-      "sha": "177ae304",
-      "capturado_em": "2026-12-24T13:05:22",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 5495)",
+      "sha": "16a2aabdf2",
+      "capturado_em": "2026-12-24T20:30:01",
       "origem": "playwright"
     },
     {
@@ -876,9 +876,9 @@
       "tema": "claro",
       "descricao": "Eventos da semana",
       "roteiro": "bko-trilha-lista",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 24813)",
-      "sha": "177ae304",
-      "capturado_em": "2026-12-24T13:05:24",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 5495)",
+      "sha": "16a2aabdf2",
+      "capturado_em": "2026-12-24T20:30:03",
       "origem": "playwright"
     },
     {
@@ -897,9 +897,9 @@
       "tema": "claro",
       "descricao": "Suporte vê só as próprias ações",
       "roteiro": "bko-trilha-proprias",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 24813)",
-      "sha": "177ae304",
-      "capturado_em": "2026-12-24T13:05:41",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 5495)",
+      "sha": "16a2aabdf2",
+      "capturado_em": "2026-12-24T20:30:19",
       "origem": "playwright"
     },
     {
@@ -918,9 +918,9 @@
       "tema": "claro",
       "descricao": "Suporte vê só as próprias ações",
       "roteiro": "bko-trilha-proprias",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 24813)",
-      "sha": "177ae304",
-      "capturado_em": "2026-12-24T13:05:44",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 5495)",
+      "sha": "16a2aabdf2",
+      "capturado_em": "2026-12-24T20:30:23",
       "origem": "playwright"
     },
     {
