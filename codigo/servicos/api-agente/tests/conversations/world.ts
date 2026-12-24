@@ -71,6 +71,10 @@ export const makeWorld = async (model: ScriptedModel) => {
   const reached: Reached[] = [];
   /** Queries and commands that are out of the air. */
   const down = new Set<string>();
+  /** The ones that are made, and whose answer never arrives. */
+  const lost = new Set<string>();
+  /** The ones the service says no to. */
+  const refusing = new Set<string>();
 
   const serviceOf = (pathname: string, isCommand: boolean) => {
     if (pathname.startsWith('/api/health/')) return isCommand ? healthCommands : health;
@@ -87,6 +91,10 @@ export const makeWorld = async (model: ScriptedModel) => {
       reached.push({ query, status: 503 });
       return new Response(null, { status: 503 });
     }
+    if (refusing.has(query)) {
+      reached.push({ query, status: 422 });
+      return new Response(null, { status: 422 });
+    }
     const isCommand = init.method === 'POST';
     const { app } = serviceOf(pathname, isCommand);
     const response = await app.inject({
@@ -96,6 +104,7 @@ export const makeWorld = async (model: ScriptedModel) => {
     });
     reached.push({ query, status: response.statusCode });
     if (isCommand) await sync();
+    if (lost.has(query)) return new Response(null, { status: 502 });
     return new Response(response.body, { status: response.statusCode });
   });
 
@@ -131,5 +140,5 @@ export const makeWorld = async (model: ScriptedModel) => {
     healthCommands.clock.current = new Date(now);
   };
 
-  return { ...chat, wait, identity, family, other, reached, down, lookups, lastAnswers, onScreen, health, healthCommands, nutritionCommands };
+  return { ...chat, wait, identity, family, other, reached, down, lost, refusing, lookups, lastAnswers, onScreen, health, healthCommands, nutritionCommands };
 };
