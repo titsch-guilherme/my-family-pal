@@ -152,6 +152,17 @@ describe('a workout plan put together on request, with the real services', () =>
     }
   });
 
+  it('discarded after an answer that was lost, the record still says what was made', async () => {
+    const world = await setup();
+    const { card } = await propose(world, CYCLE);
+    world.lost.add('SetWorkoutPlan');
+    await world.touch(card.pendingActionId, 'confirm', guilherme);
+    expect(await world.touch(card.pendingActionId, 'reject', guilherme)).toBe('discarded');
+    expect(docsOf(world, 'WORKOUT')).toHaveLength(2);
+    const outcomes = (await world.actionsOf(guilherme)).items.map(({ summary, outcome }) => `${summary} (${outcome})`);
+    expect(outcomes).toEqual(expect.arrayContaining(['Novo treino: A · Empurrar (done)', 'Novo treino: B · Core (done)', 'Criar plano de treino: Força (failed)']));
+  });
+
   it('[RF-IA-PLANOS-001] C08 Descartar', async () => {
     const world = await setup();
     const { card } = await propose(world, CYCLE);

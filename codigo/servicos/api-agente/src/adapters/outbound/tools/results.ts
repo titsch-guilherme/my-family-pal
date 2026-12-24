@@ -151,7 +151,6 @@ export const RESULTS: Readonly<Record<string, DescribeDirect>> = {
   UpdateRecipe: updateRecipe,
 };
 
-/** `target` only for data of someone: in the family, the title already says who it is. */
 /** Which requests of the command the service could not meet: it says `constraint:<index>:<reason>` for each one. */
 export const unmetIn = (made: unknown): ReadonlySet<number> => {
   const { warnings = [] } = (made ?? {}) as { readonly warnings?: readonly string[] };
@@ -164,6 +163,7 @@ const metaOf = ({ result, requests = [] }: DirectCommand, made: unknown): string
   return joined(...(result.meta ? [result.meta] : []), ...requests.filter((_, index) => !unmet.has(index)));
 };
 
+/** `target` only for data of someone: in the family, the title already says who it is. */
 export const resultCard = (domain: ServiceSlug, command: DirectCommand, { result: made, aggregateId }: { readonly result?: unknown; readonly aggregateId: string }): MessagePart => {
   const { result, target, createdId } = command;
   const meta = metaOf(command, made);
