@@ -1,13 +1,13 @@
 ---
 id: ESP-RF-ALI-RECEITA-010-web-app
-status: a fazer   # a fazer | em implementação | implementada | a atualizar | obsoleta
+status: implementada   # a fazer | em implementação | implementada | a atualizar | obsoleta
 prontidao: pronta   # gerado
 responsavel: 
 rf: RF-ALI-RECEITA-010
 componente: web-app
 deriva_de: [01-requisitos-funcionais/02-alimentacao/capacidades/catalogo-de-receitas/historias-de-usuario, 10-revisoes-de-requisitos/02-alimentacao]
 afeta: [web-app]
-base: fc771993d2c84bcc
+base: e0767898f873bca1
 atualizado: 2026-12-24
 ---
 
@@ -264,7 +264,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Contrato | `codigo/contratos/nutrition/events/RecipeCreated.v1.json` | `23987f975eb68651` |
 | Contrato | `codigo/contratos/nutrition/queries/GetBaseRecipe.v1.json` | `7f48d623f5a95c13` |
 | Contrato | `codigo/contratos/nutrition/queries/SearchBaseRecipes.v1.json` | `706531866e2fc4ae` |
-| Tela | `alimentacao/Receitas` | `36806a74563631eb` |
+| Tela | `alimentacao/Receitas` | `e99fd27af1962b96` |
 | Componente | `ActionDock` | `d67f7589857e9fd0` |
 | Componente | `Badge` | `ee6d5a9ea892e214` |
 | Componente | `Banner` | `ccded58ba9b878c6` |
@@ -299,3 +299,5 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 |---|---|---|
 | 2026-12-24 | criada | gerada a partir do RF aprovado |
 | 2026-12-24 | base alterada | Contrato `codigo/contratos/nutrition/commands/AddRecipeToFamily.v1.json` (novo); Contrato `codigo/contratos/nutrition/events/RecipeCreated.v1.json` (novo); Contrato `codigo/contratos/nutrition/queries/GetBaseRecipe.v1.json` (novo); Contrato `codigo/contratos/nutrition/queries/SearchBaseRecipes.v1.json` (novo); Tela `alimentacao/Receitas` (8a15d005→36806a74) |
+| 2026-12-24 | base alterada | Tela `alimentacao/Receitas` (36806a74→e99fd27a) |
+| 2026-12-24 | status a fazer → implementada |  |

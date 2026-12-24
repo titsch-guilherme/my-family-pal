@@ -7,7 +7,7 @@ rf: RF-ALI-RECEITA-001
 componente: web-app
 deriva_de: [01-requisitos-funcionais/02-alimentacao/capacidades/catalogo-de-receitas/historias-de-usuario, 10-revisoes-de-requisitos/02-alimentacao]
 afeta: [web-app]
-base: 3c9b6898353b8789
+base: f6a50f530185673c
 atualizado: 2026-12-24
 ---
 
@@ -258,7 +258,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | RN | `RN-ALI-RECEITA-001` | `8cb1187259ac99f1` |
 | RN | `RN-ALI-RECEITA-008` | `b1d633e6e50f8b91` |
 | Contrato | `codigo/contratos/nutrition/queries/SearchRecipes.v1.json` | `10119ae166d48edc` |
-| Tela | `alimentacao/Receitas` | `36806a74563631eb` |
+| Tela | `alimentacao/Receitas` | `e99fd27af1962b96` |
 | Componente | `ActionDock` | `d67f7589857e9fd0` |
 | Componente | `Badge` | `ee6d5a9ea892e214` |
 | Componente | `Banner` | `ccded58ba9b878c6` |
@@ -306,3 +306,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-23 | base alterada | Contrato `codigo/contratos/nutrition/queries/SearchRecipes.v1.json` (c9e454dd→10119ae1) |
 | 2026-12-24 | base alterada | Componente `Snackbar` (40edabe7→4043294f); Contrato `codigo/contratos/nutrition/queries/SearchRecipes.v1.json` (c9e454dd→10119ae1) |
 | 2026-12-24 | base alterada | Tela `alimentacao/Receitas` (8a15d005→36806a74) |
+| 2026-12-24 | base alterada | Tela `alimentacao/Receitas` (36806a74→e99fd27a) |

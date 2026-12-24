@@ -30113,9 +30113,9 @@
       "tema": "claro",
       "descricao": "Aviso de restrição antes de registrar, não bloqueia",
       "roteiro": "adicionar-alimento-aviso",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 15615)",
-      "sha": "62e20d0f9",
-      "capturado_em": "2026-12-24T15:20:20",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 13156)",
+      "sha": "fdf3af0a9",
+      "capturado_em": "2026-12-24T20:05:07",
       "origem": "playwright"
     },
     {
@@ -30136,9 +30136,9 @@
       "tema": "claro",
       "descricao": "Aviso de restrição antes de registrar, não bloqueia",
       "roteiro": "adicionar-alimento-aviso",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 15615)",
-      "sha": "62e20d0f9",
-      "capturado_em": "2026-12-24T15:20:30",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 13156)",
+      "sha": "fdf3af0a9",
+      "capturado_em": "2026-12-24T20:05:19",
       "origem": "playwright"
     },
     {
@@ -30159,9 +30159,9 @@
       "tema": "claro",
       "descricao": "Aviso de restrição antes de registrar, não bloqueia",
       "roteiro": "adicionar-alimento-aviso",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 15615)",
-      "sha": "62e20d0f9",
-      "capturado_em": "2026-12-24T15:20:35",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 13156)",
+      "sha": "fdf3af0a9",
+      "capturado_em": "2026-12-24T20:05:24",
       "origem": "playwright"
     },
     {
@@ -30182,9 +30182,9 @@
       "tema": "claro",
       "descricao": "Aviso de restrição antes de registrar, não bloqueia",
       "roteiro": "adicionar-alimento-aviso",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 15615)",
-      "sha": "62e20d0f9",
-      "capturado_em": "2026-12-24T15:20:25",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 13156)",
+      "sha": "fdf3af0a9",
+      "capturado_em": "2026-12-24T20:05:13",
       "origem": "playwright"
     },
     {
@@ -30429,9 +30429,9 @@
       "tema": "claro",
       "descricao": "Cadastrar: alimento ou receita",
       "roteiro": "adicionar-alimento-cadastrar",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 15615)",
-      "sha": "62e20d0f9",
-      "capturado_em": "2026-12-24T15:18:48",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 13156)",
+      "sha": "fdf3af0a9",
+      "capturado_em": "2026-12-24T20:04:35",
       "origem": "playwright"
     },
     {
@@ -30452,9 +30452,9 @@
       "tema": "claro",
       "descricao": "Cadastrar: alimento ou receita",
       "roteiro": "adicionar-alimento-cadastrar",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 15615)",
-      "sha": "62e20d0f9",
-      "capturado_em": "2026-12-24T15:18:56",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 13156)",
+      "sha": "fdf3af0a9",
+      "capturado_em": "2026-12-24T20:04:43",
       "origem": "playwright"
     },
     {
@@ -30475,9 +30475,9 @@
       "tema": "claro",
       "descricao": "Cadastrar: alimento ou receita",
       "roteiro": "adicionar-alimento-cadastrar",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 15615)",
-      "sha": "62e20d0f9",
-      "capturado_em": "2026-12-24T15:18:59",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 13156)",
+      "sha": "fdf3af0a9",
+      "capturado_em": "2026-12-24T20:04:48",
       "origem": "playwright"
     },
     {
@@ -30498,9 +30498,9 @@
       "tema": "claro",
       "descricao": "Cadastrar: alimento ou receita",
       "roteiro": "adicionar-alimento-cadastrar",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 15615)",
-      "sha": "62e20d0f9",
-      "capturado_em": "2026-12-24T15:18:52",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 13156)",
+      "sha": "fdf3af0a9",
+      "capturado_em": "2026-12-24T20:04:39",
       "origem": "playwright"
     },
     {
@@ -31362,9 +31362,9 @@
       "tema": "claro",
       "descricao": "Registrar uma receita da família",
       "roteiro": "adicionar-alimento-receita",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 15615)",
-      "sha": "62e20d0f9",
-      "capturado_em": "2026-12-24T15:20:06",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 13156)",
+      "sha": "fdf3af0a9",
+      "capturado_em": "2026-12-24T20:04:51",
       "origem": "playwright"
     },
     {
@@ -31385,9 +31385,9 @@
       "tema": "claro",
       "descricao": "Registrar uma receita da família",
       "roteiro": "adicionar-alimento-receita",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 15615)",
-      "sha": "62e20d0f9",
-      "capturado_em": "2026-12-24T15:20:12",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 13156)",
+      "sha": "fdf3af0a9",
+      "capturado_em": "2026-12-24T20:04:58",
       "origem": "playwright"
     },
     {
@@ -31408,9 +31408,9 @@
       "tema": "claro",
       "descricao": "Registrar uma receita da família",
       "roteiro": "adicionar-alimento-receita",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 15615)",
-      "sha": "62e20d0f9",
-      "capturado_em": "2026-12-24T15:20:15",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 13156)",
+      "sha": "fdf3af0a9",
+      "capturado_em": "2026-12-24T20:05:02",
       "origem": "playwright"
     },
     {
@@ -31431,9 +31431,9 @@
       "tema": "claro",
       "descricao": "Registrar uma receita da família",
       "roteiro": "adicionar-alimento-receita",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 15615)",
-      "sha": "62e20d0f9",
-      "capturado_em": "2026-12-24T15:20:09",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 13156)",
+      "sha": "fdf3af0a9",
+      "capturado_em": "2026-12-24T20:04:55",
       "origem": "playwright"
     },
     {
@@ -32872,9 +32872,9 @@
       "tema": "claro",
       "descricao": "Alimento da família sem alérgenos informados",
       "roteiro": "alimentos-detalhe-sem-alergenos",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 1295)",
-      "sha": "ee503107b",
-      "capturado_em": "2026-12-23T23:58:54",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 13156)",
+      "sha": "fdf3af0a9",
+      "capturado_em": "2026-12-24T20:05:36",
       "origem": "playwright"
     },
     {
@@ -32893,9 +32893,9 @@
       "tema": "claro",
       "descricao": "Alimento da família sem alérgenos informados",
       "roteiro": "alimentos-detalhe-sem-alergenos",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 1295)",
-      "sha": "ee503107b",
-      "capturado_em": "2026-12-23T23:59:16",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 13156)",
+      "sha": "fdf3af0a9",
+      "capturado_em": "2026-12-24T20:05:59",
       "origem": "playwright"
     },
     {
@@ -32914,9 +32914,9 @@
       "tema": "claro",
       "descricao": "Alimento da família sem alérgenos informados",
       "roteiro": "alimentos-detalhe-sem-alergenos",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 1295)",
-      "sha": "ee503107b",
-      "capturado_em": "2026-12-23T23:59:28",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 13156)",
+      "sha": "fdf3af0a9",
+      "capturado_em": "2026-12-24T20:06:11",
       "origem": "playwright"
     },
     {
@@ -32935,9 +32935,9 @@
       "tema": "claro",
       "descricao": "Alimento da família sem alérgenos informados",
       "roteiro": "alimentos-detalhe-sem-alergenos",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 1295)",
-      "sha": "ee503107b",
-      "capturado_em": "2026-12-23T23:59:05",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 13156)",
+      "sha": "fdf3af0a9",
+      "capturado_em": "2026-12-24T20:05:48",
       "origem": "playwright"
     },
     {
@@ -36707,9 +36707,9 @@
       "tema": "claro",
       "descricao": "Diário do dependente, sem meta, aviso de alergia",
       "roteiro": "diario-lia",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 15615)",
-      "sha": "62e20d0f9",
-      "capturado_em": "2026-12-24T15:30:37",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 13156)",
+      "sha": "fdf3af0a9",
+      "capturado_em": "2026-12-24T20:06:15",
       "origem": "playwright"
     },
     {
@@ -36767,9 +36767,9 @@
       "tema": "claro",
       "descricao": "Diário do dependente, sem meta, aviso de alergia",
       "roteiro": "diario-lia",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 15615)",
-      "sha": "62e20d0f9",
-      "capturado_em": "2026-12-24T15:30:43",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 13156)",
+      "sha": "fdf3af0a9",
+      "capturado_em": "2026-12-24T20:06:21",
       "origem": "playwright"
     },
     {
@@ -36827,9 +36827,9 @@
       "tema": "claro",
       "descricao": "Diário do dependente, sem meta, aviso de alergia",
       "roteiro": "diario-lia",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 15615)",
-      "sha": "62e20d0f9",
-      "capturado_em": "2026-12-24T15:30:46",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 13156)",
+      "sha": "fdf3af0a9",
+      "capturado_em": "2026-12-24T20:06:25",
       "origem": "playwright"
     },
     {
@@ -36887,9 +36887,9 @@
       "tema": "claro",
       "descricao": "Diário do dependente, sem meta, aviso de alergia",
       "roteiro": "diario-lia",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 15615)",
-      "sha": "62e20d0f9",
-      "capturado_em": "2026-12-24T15:30:40",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 13156)",
+      "sha": "fdf3af0a9",
+      "capturado_em": "2026-12-24T20:06:18",
       "origem": "playwright"
     },
     {
@@ -40787,9 +40787,9 @@
       "tema": "claro",
       "descricao": "Ações da receita",
       "roteiro": "receitas-acoes",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 19304)",
-      "sha": "30cbfab2c",
-      "capturado_em": "2026-12-24T18:58:10",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 13156)",
+      "sha": "fdf3af0a9",
+      "capturado_em": "2026-12-24T20:07:34",
       "origem": "playwright"
     },
     {
@@ -40807,9 +40807,9 @@
       "tema": "claro",
       "descricao": "Ações da receita",
       "roteiro": "receitas-acoes",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 19304)",
-      "sha": "30cbfab2c",
-      "capturado_em": "2026-12-24T18:58:18",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 13156)",
+      "sha": "fdf3af0a9",
+      "capturado_em": "2026-12-24T20:07:42",
       "origem": "playwright"
     },
     {
@@ -40827,9 +40827,9 @@
       "tema": "claro",
       "descricao": "Ações da receita",
       "roteiro": "receitas-acoes",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 19304)",
-      "sha": "30cbfab2c",
-      "capturado_em": "2026-12-24T18:58:22",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 13156)",
+      "sha": "fdf3af0a9",
+      "capturado_em": "2026-12-24T20:07:45",
       "origem": "playwright"
     },
     {
@@ -40847,9 +40847,9 @@
       "tema": "claro",
       "descricao": "Ações da receita",
       "roteiro": "receitas-acoes",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 19304)",
-      "sha": "30cbfab2c",
-      "capturado_em": "2026-12-24T18:58:14",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 13156)",
+      "sha": "fdf3af0a9",
+      "capturado_em": "2026-12-24T20:07:38",
       "origem": "playwright"
     },
     {
@@ -40869,9 +40869,9 @@
       "tema": "claro",
       "descricao": "Criar receita com as refeições em que se aplica",
       "roteiro": "receitas-criar",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 19304)",
-      "sha": "30cbfab2c",
-      "capturado_em": "2026-12-24T18:58:25",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 13156)",
+      "sha": "fdf3af0a9",
+      "capturado_em": "2026-12-24T20:07:49",
       "origem": "playwright"
     },
     {
@@ -40891,9 +40891,9 @@
       "tema": "claro",
       "descricao": "Criar receita com as refeições em que se aplica",
       "roteiro": "receitas-criar",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 19304)",
-      "sha": "30cbfab2c",
-      "capturado_em": "2026-12-24T18:58:34",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 13156)",
+      "sha": "fdf3af0a9",
+      "capturado_em": "2026-12-24T20:07:55",
       "origem": "playwright"
     },
     {
@@ -40913,9 +40913,9 @@
       "tema": "claro",
       "descricao": "Criar receita com as refeições em que se aplica",
       "roteiro": "receitas-criar",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 19304)",
-      "sha": "30cbfab2c",
-      "capturado_em": "2026-12-24T18:58:37",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 13156)",
+      "sha": "fdf3af0a9",
+      "capturado_em": "2026-12-24T20:07:59",
       "origem": "playwright"
     },
     {
@@ -40935,9 +40935,9 @@
       "tema": "claro",
       "descricao": "Criar receita com as refeições em que se aplica",
       "roteiro": "receitas-criar",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 19304)",
-      "sha": "30cbfab2c",
-      "capturado_em": "2026-12-24T18:58:30",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 13156)",
+      "sha": "fdf3af0a9",
+      "capturado_em": "2026-12-24T20:07:52",
       "origem": "playwright"
     },
     {
@@ -40959,9 +40959,9 @@
       "tema": "claro",
       "descricao": "Receita: ingredientes, valores e nutrientes por porção",
       "roteiro": "receitas-detalhe",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 19304)",
-      "sha": "30cbfab2c",
-      "capturado_em": "2026-12-24T18:57:54",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 13156)",
+      "sha": "fdf3af0a9",
+      "capturado_em": "2026-12-24T20:07:21",
       "origem": "playwright"
     },
     {
@@ -40983,9 +40983,9 @@
       "tema": "claro",
       "descricao": "Receita: ingredientes, valores e nutrientes por porção",
       "roteiro": "receitas-detalhe",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 19304)",
-      "sha": "30cbfab2c",
-      "capturado_em": "2026-12-24T18:58:02",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 13156)",
+      "sha": "fdf3af0a9",
+      "capturado_em": "2026-12-24T20:07:27",
       "origem": "playwright"
     },
     {
@@ -41007,9 +41007,9 @@
       "tema": "claro",
       "descricao": "Receita: ingredientes, valores e nutrientes por porção",
       "roteiro": "receitas-detalhe",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 19304)",
-      "sha": "30cbfab2c",
-      "capturado_em": "2026-12-24T18:58:06",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 13156)",
+      "sha": "fdf3af0a9",
+      "capturado_em": "2026-12-24T20:07:31",
       "origem": "playwright"
     },
     {
@@ -41031,9 +41031,9 @@
       "tema": "claro",
       "descricao": "Receita: ingredientes, valores e nutrientes por porção",
       "roteiro": "receitas-detalhe",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 19304)",
-      "sha": "30cbfab2c",
-      "capturado_em": "2026-12-24T18:57:58",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 13156)",
+      "sha": "fdf3af0a9",
+      "capturado_em": "2026-12-24T20:07:24",
       "origem": "playwright"
     },
     {
@@ -41052,9 +41052,9 @@
       "tema": "claro",
       "descricao": "Receitas do app, para adicionar à família",
       "roteiro": "receitas-do-app",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 19304)",
-      "sha": "30cbfab2c",
-      "capturado_em": "2026-12-24T18:57:24",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 13156)",
+      "sha": "fdf3af0a9",
+      "capturado_em": "2026-12-24T20:06:54",
       "origem": "playwright"
     },
     {
@@ -41073,9 +41073,9 @@
       "tema": "claro",
       "descricao": "Receita do app: ingredientes e valores, só leitura",
       "roteiro": "receitas-do-app-detalhe",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 19304)",
-      "sha": "30cbfab2c",
-      "capturado_em": "2026-12-24T18:57:39",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 13156)",
+      "sha": "fdf3af0a9",
+      "capturado_em": "2026-12-24T20:07:07",
       "origem": "playwright"
     },
     {
@@ -41094,9 +41094,9 @@
       "tema": "claro",
       "descricao": "Receita do app: ingredientes e valores, só leitura",
       "roteiro": "receitas-do-app-detalhe",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 19304)",
-      "sha": "30cbfab2c",
-      "capturado_em": "2026-12-24T18:57:47",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 13156)",
+      "sha": "fdf3af0a9",
+      "capturado_em": "2026-12-24T20:07:14",
       "origem": "playwright"
     },
     {
@@ -41115,9 +41115,9 @@
       "tema": "claro",
       "descricao": "Receita do app: ingredientes e valores, só leitura",
       "roteiro": "receitas-do-app-detalhe",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 19304)",
-      "sha": "30cbfab2c",
-      "capturado_em": "2026-12-24T18:57:50",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 13156)",
+      "sha": "fdf3af0a9",
+      "capturado_em": "2026-12-24T20:07:17",
       "origem": "playwright"
     },
     {
@@ -41136,9 +41136,9 @@
       "tema": "claro",
       "descricao": "Receita do app: ingredientes e valores, só leitura",
       "roteiro": "receitas-do-app-detalhe",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 19304)",
-      "sha": "30cbfab2c",
-      "capturado_em": "2026-12-24T18:57:43",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 13156)",
+      "sha": "fdf3af0a9",
+      "capturado_em": "2026-12-24T20:07:11",
       "origem": "playwright"
     },
     {
@@ -41157,9 +41157,9 @@
       "tema": "claro",
       "descricao": "Receitas do app, para adicionar à família",
       "roteiro": "receitas-do-app",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 19304)",
-      "sha": "30cbfab2c",
-      "capturado_em": "2026-12-24T18:57:32",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 13156)",
+      "sha": "fdf3af0a9",
+      "capturado_em": "2026-12-24T20:07:01",
       "origem": "playwright"
     },
     {
@@ -41178,9 +41178,9 @@
       "tema": "claro",
       "descricao": "Receitas do app, para adicionar à família",
       "roteiro": "receitas-do-app",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 19304)",
-      "sha": "30cbfab2c",
-      "capturado_em": "2026-12-24T18:57:36",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 13156)",
+      "sha": "fdf3af0a9",
+      "capturado_em": "2026-12-24T20:07:04",
       "origem": "playwright"
     },
     {
@@ -41199,9 +41199,9 @@
       "tema": "claro",
       "descricao": "Receitas do app, para adicionar à família",
       "roteiro": "receitas-do-app",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 19304)",
-      "sha": "30cbfab2c",
-      "capturado_em": "2026-12-24T18:57:28",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 13156)",
+      "sha": "fdf3af0a9",
+      "capturado_em": "2026-12-24T20:06:57",
       "origem": "playwright"
     },
     {
@@ -41220,9 +41220,9 @@
       "tema": "claro",
       "descricao": "Editar receita",
       "roteiro": "receitas-editar",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 19304)",
-      "sha": "30cbfab2c",
-      "capturado_em": "2026-12-24T18:59:04",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 13156)",
+      "sha": "fdf3af0a9",
+      "capturado_em": "2026-12-24T20:08:26",
       "origem": "playwright"
     },
     {
@@ -41241,9 +41241,9 @@
       "tema": "claro",
       "descricao": "Editar receita",
       "roteiro": "receitas-editar",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 19304)",
-      "sha": "30cbfab2c",
-      "capturado_em": "2026-12-24T18:59:12",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 13156)",
+      "sha": "fdf3af0a9",
+      "capturado_em": "2026-12-24T20:08:34",
       "origem": "playwright"
     },
     {
@@ -41262,9 +41262,9 @@
       "tema": "claro",
       "descricao": "Editar receita",
       "roteiro": "receitas-editar",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 19304)",
-      "sha": "30cbfab2c",
-      "capturado_em": "2026-12-24T18:59:15",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 13156)",
+      "sha": "fdf3af0a9",
+      "capturado_em": "2026-12-24T20:08:37",
       "origem": "playwright"
     },
     {
@@ -41283,9 +41283,9 @@
       "tema": "claro",
       "descricao": "Editar receita",
       "roteiro": "receitas-editar",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 19304)",
-      "sha": "30cbfab2c",
-      "capturado_em": "2026-12-24T18:59:08",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 13156)",
+      "sha": "fdf3af0a9",
+      "capturado_em": "2026-12-24T20:08:30",
       "origem": "playwright"
     },
     {
@@ -41304,9 +41304,9 @@
       "tema": "claro",
       "descricao": "Receita excluída",
       "roteiro": "receitas-excluida",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 19304)",
-      "sha": "30cbfab2c",
-      "capturado_em": "2026-12-24T18:59:40",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 13156)",
+      "sha": "fdf3af0a9",
+      "capturado_em": "2026-12-24T20:09:01",
       "origem": "playwright"
     },
     {
@@ -41325,9 +41325,9 @@
       "tema": "claro",
       "descricao": "Receita excluída",
       "roteiro": "receitas-excluida",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 19304)",
-      "sha": "30cbfab2c",
-      "capturado_em": "2026-12-24T18:59:53",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 13156)",
+      "sha": "fdf3af0a9",
+      "capturado_em": "2026-12-24T20:09:13",
       "origem": "playwright"
     },
     {
@@ -41346,9 +41346,9 @@
       "tema": "claro",
       "descricao": "Receita excluída",
       "roteiro": "receitas-excluida",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 19304)",
-      "sha": "30cbfab2c",
-      "capturado_em": "2026-12-24T18:59:59",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 13156)",
+      "sha": "fdf3af0a9",
+      "capturado_em": "2026-12-24T20:09:19",
       "origem": "playwright"
     },
     {
@@ -41367,9 +41367,9 @@
       "tema": "claro",
       "descricao": "Receita excluída",
       "roteiro": "receitas-excluida",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 19304)",
-      "sha": "30cbfab2c",
-      "capturado_em": "2026-12-24T18:59:47",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 13156)",
+      "sha": "fdf3af0a9",
+      "capturado_em": "2026-12-24T20:09:07",
       "origem": "playwright"
     },
     {
@@ -41388,9 +41388,9 @@
       "tema": "claro",
       "descricao": "Excluir receita que está no cardápio",
       "roteiro": "receitas-excluir",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 19304)",
-      "sha": "30cbfab2c",
-      "capturado_em": "2026-12-24T18:59:20",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 13156)",
+      "sha": "fdf3af0a9",
+      "capturado_em": "2026-12-24T20:08:42",
       "origem": "playwright"
     },
     {
@@ -41409,9 +41409,9 @@
       "tema": "claro",
       "descricao": "Excluir receita que está no cardápio",
       "roteiro": "receitas-excluir",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 19304)",
-      "sha": "30cbfab2c",
-      "capturado_em": "2026-12-24T18:59:29",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 13156)",
+      "sha": "fdf3af0a9",
+      "capturado_em": "2026-12-24T20:08:51",
       "origem": "playwright"
     },
     {
@@ -41430,9 +41430,9 @@
       "tema": "claro",
       "descricao": "Excluir receita que está no cardápio",
       "roteiro": "receitas-excluir",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 19304)",
-      "sha": "30cbfab2c",
-      "capturado_em": "2026-12-24T18:59:34",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 13156)",
+      "sha": "fdf3af0a9",
+      "capturado_em": "2026-12-24T20:08:55",
       "origem": "playwright"
     },
     {
@@ -41451,9 +41451,9 @@
       "tema": "claro",
       "descricao": "Excluir receita que está no cardápio",
       "roteiro": "receitas-excluir",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 19304)",
-      "sha": "30cbfab2c",
-      "capturado_em": "2026-12-24T18:59:25",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 13156)",
+      "sha": "fdf3af0a9",
+      "capturado_em": "2026-12-24T20:08:46",
       "origem": "playwright"
     },
     {
@@ -41472,9 +41472,9 @@
       "tema": "claro",
       "descricao": "Ingrediente numa medida do alimento",
       "roteiro": "receitas-ingrediente",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 19304)",
-      "sha": "30cbfab2c",
-      "capturado_em": "2026-12-24T18:58:44",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 13156)",
+      "sha": "fdf3af0a9",
+      "capturado_em": "2026-12-24T20:08:05",
       "origem": "playwright"
     },
     {
@@ -41493,9 +41493,9 @@
       "tema": "claro",
       "descricao": "Ingrediente numa medida do alimento",
       "roteiro": "receitas-ingrediente",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 19304)",
-      "sha": "30cbfab2c",
-      "capturado_em": "2026-12-24T18:58:55",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 13156)",
+      "sha": "fdf3af0a9",
+      "capturado_em": "2026-12-24T20:08:17",
       "origem": "playwright"
     },
     {
@@ -41514,9 +41514,9 @@
       "tema": "claro",
       "descricao": "Ingrediente numa medida do alimento",
       "roteiro": "receitas-ingrediente",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 19304)",
-      "sha": "30cbfab2c",
-      "capturado_em": "2026-12-24T18:59:01",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 13156)",
+      "sha": "fdf3af0a9",
+      "capturado_em": "2026-12-24T20:08:23",
       "origem": "playwright"
     },
     {
@@ -41535,9 +41535,9 @@
       "tema": "claro",
       "descricao": "Ingrediente numa medida do alimento",
       "roteiro": "receitas-ingrediente",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 19304)",
-      "sha": "30cbfab2c",
-      "capturado_em": "2026-12-24T18:58:49",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 13156)",
+      "sha": "fdf3af0a9",
+      "capturado_em": "2026-12-24T20:08:11",
       "origem": "playwright"
     },
     {
@@ -41559,9 +41559,9 @@
       "tema": "claro",
       "descricao": "Receitas da família, com aviso de restrição",
       "roteiro": "receitas-lista",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 19304)",
-      "sha": "30cbfab2c",
-      "capturado_em": "2026-12-24T18:56:53",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 13156)",
+      "sha": "fdf3af0a9",
+      "capturado_em": "2026-12-24T20:06:28",
       "origem": "playwright"
     },
     {
@@ -41583,9 +41583,9 @@
       "tema": "claro",
       "descricao": "Receitas da família, com aviso de restrição",
       "roteiro": "receitas-lista",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 19304)",
-      "sha": "30cbfab2c",
-      "capturado_em": "2026-12-24T18:57:01",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 13156)",
+      "sha": "fdf3af0a9",
+      "capturado_em": "2026-12-24T20:06:35",
       "origem": "playwright"
     },
     {
@@ -41607,9 +41607,9 @@
       "tema": "claro",
       "descricao": "Receitas da família, com aviso de restrição",
       "roteiro": "receitas-lista",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 19304)",
-      "sha": "30cbfab2c",
-      "capturado_em": "2026-12-24T18:57:05",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 13156)",
+      "sha": "fdf3af0a9",
+      "capturado_em": "2026-12-24T20:06:38",
       "origem": "playwright"
     },
     {
@@ -41631,9 +41631,9 @@
       "tema": "claro",
       "descricao": "Receitas da família, com aviso de restrição",
       "roteiro": "receitas-lista",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 19304)",
-      "sha": "30cbfab2c",
-      "capturado_em": "2026-12-24T18:56:57",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 13156)",
+      "sha": "fdf3af0a9",
+      "capturado_em": "2026-12-24T20:06:31",
       "origem": "playwright"
     },
     {
@@ -41652,9 +41652,9 @@
       "tema": "claro",
       "descricao": "Sem receitas",
       "roteiro": "receitas-vazio",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 19304)",
-      "sha": "30cbfab2c",
-      "capturado_em": "2026-12-24T18:57:09",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 13156)",
+      "sha": "fdf3af0a9",
+      "capturado_em": "2026-12-24T20:06:41",
       "origem": "playwright"
     },
     {
@@ -41673,9 +41673,9 @@
       "tema": "claro",
       "descricao": "Sem receitas",
       "roteiro": "receitas-vazio",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 19304)",
-      "sha": "30cbfab2c",
-      "capturado_em": "2026-12-24T18:57:17",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 13156)",
+      "sha": "fdf3af0a9",
+      "capturado_em": "2026-12-24T20:06:47",
       "origem": "playwright"
     },
     {
@@ -41694,9 +41694,9 @@
       "tema": "claro",
       "descricao": "Sem receitas",
       "roteiro": "receitas-vazio",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 19304)",
-      "sha": "30cbfab2c",
-      "capturado_em": "2026-12-24T18:57:21",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 13156)",
+      "sha": "fdf3af0a9",
+      "capturado_em": "2026-12-24T20:06:51",
       "origem": "playwright"
     },
     {
@@ -41715,9 +41715,9 @@
       "tema": "claro",
       "descricao": "Sem receitas",
       "roteiro": "receitas-vazio",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 19304)",
-      "sha": "30cbfab2c",
-      "capturado_em": "2026-12-24T18:57:13",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 13156)",
+      "sha": "fdf3af0a9",
+      "capturado_em": "2026-12-24T20:06:44",
       "origem": "playwright"
     },
     {

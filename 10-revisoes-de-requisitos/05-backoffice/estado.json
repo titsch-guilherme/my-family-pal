@@ -4254,6 +4254,20 @@
           "hash": "6b99e03519d9e30b",
           "hash_anterior": "0109714a78106357",
           "feedback": "correção mecânica (DEC-1673: textos dos alimentos do dia a dia, aprovados na r23 do 02 pelo Guilherme em 2026-12-24); DIV-1670"
+        },
+        {
+          "rodada": "2026-12-24-r40",
+          "data": "2026-12-24",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-1676: textos das receitas do app, aprovados na r24 do 02 pelo Guilherme em 2026-12-24",
+          "divergencias": [
+            "DIV-1674"
+          ],
+          "hash": "5efffc34798fb957",
+          "hash_anterior": "6b99e03519d9e30b",
+          "feedback": "correção mecânica (DEC-1676: textos das receitas do app, aprovados na r24 do 02 pelo Guilherme em 2026-12-24); DIV-1674"
         }
       ],
       "decisao": "aprovado",
@@ -4261,7 +4275,7 @@
       "data": "2026-12-24",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "6b99e03519d9e30b"
+      "hash": "5efffc34798fb957"
     },
     "CT:RF-BKO-MCPMEM-001": {
       "tipo": "CT",

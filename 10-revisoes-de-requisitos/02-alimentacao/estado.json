@@ -4494,6 +4494,20 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "36806a74563631eb"
+        },
+        {
+          "rodada": "2026-12-24-r24",
+          "data": "2026-12-24",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-1677: filtro Do app na lista de receitas, aprovado na r24 pelo Guilherme em 2026-12-24",
+          "divergencias": [
+            "DIV-1676"
+          ],
+          "hash": "e99fd27af1962b96",
+          "hash_anterior": "36806a74563631eb",
+          "feedback": "correção mecânica (DEC-1677: filtro Do app na lista de receitas, aprovado na r24 pelo Guilherme em 2026-12-24); DIV-1676"
         }
       ],
       "decisao": "aprovado",
@@ -4501,13 +4515,14 @@
       "data": "2026-12-24",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "36806a74563631eb",
+      "hash": "e99fd27af1962b96",
       "rfs_hash": {
         "RF-ALI-RECEITA-001": "24feed9b2679167b",
         "RF-ALI-RECEITA-002": "d259ba0ca3b85187",
         "RF-ALI-RECEITA-003": "f0e9daf1ccbe07e9",
         "RF-ALI-RECEITA-004": "c45496fb9c64ecd1",
         "RF-ALI-RECEITA-005": "59e118b1ef5257a1",
+        "RF-ALI-RECEITA-007": null,
         "RF-ALI-RECEITA-008": "534e42cfe24c19ee",
         "RF-ALI-RECEITA-009": "c64a8e03c6d0fc0b",
         "RF-ALI-RECEITA-010": "5ed4d788356dd3d2",
