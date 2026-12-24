@@ -72,9 +72,10 @@ export const resolvePendingActionHandler = ({ members, conversations, commands, 
       }
       made += 1;
     }
+    // Before the action is closed: when this fails, a later touch goes on, and completes the record with the same keys.
+    await Promise.all(entries.map((entry, index) => record(actionIdOf(pendingActionId, index), entry)));
     const outcome = failure ? unfinished(action, made, failure) : [];
     await conversations.finishAction(caller.userId, { ...action, state: failure ? 'failed' : 'done' }, { ...message, parts: [...message.parts, ...outcome] });
-    await Promise.all(entries.map((entry, index) => record(actionIdOf(pendingActionId, index), entry)));
     return { state: failure ? 'failed' : 'confirmed' };
   };
 

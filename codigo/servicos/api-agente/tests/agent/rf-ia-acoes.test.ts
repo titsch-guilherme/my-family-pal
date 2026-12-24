@@ -110,6 +110,24 @@ describe('RF-IA-LIMITES-008 Auditoria das ações do assistente', () => {
     expect(touched.calls.map(({ query }) => query)).not.toContain('RemoveMember');
   });
 
+  it('a result that could not be recorded is completed by the next touch, with the same key', async () => {
+    let now = NOW.getTime();
+    const actions = new MemoryActionLog();
+    const write = actions.write.bind(actions);
+    let failing = true;
+    actions.write = (record) => (failing && record.outcome ? Promise.reject(new Error('throttled')) : write(record));
+    const chat = await chatWith([call('remove_member', { memberId: 'marina' })], family, { actions, clock: { now: () => new Date(now) } });
+    const { pendingActionId } = cardOf((await chat.send('remove a marina')).events);
+    expect(await chat.touch(pendingActionId)).not.toBe('confirmed');
+    expect((await chat.actionsOf()).items).toEqual([]);
+    failing = false;
+    now += 2 * 60_000;
+    expect(await chat.touch(pendingActionId)).toBe('confirmed');
+    expect((await chat.actionsOf()).items).toMatchObject([{ outcome: 'done' }]);
+    const keys = chat.calls.filter(({ query }) => query === 'RemoveMember').map(({ headers }) => headers['idempotency-key']);
+    expect(keys).toEqual([`agent-${pendingActionId}`, `agent-${pendingActionId}`]);
+  });
+
   it('[RF-IA-LIMITES-008] C02 Consultas a dados sensíveis', async () => {
     const ask = (memberId?: string) => call('get_progress_history', { measureId: 'weight', ...(memberId ? { memberId } : {}) });
     const chat = await chatWith([ask(), ask('marina'), say('71,4 kg.')]);

@@ -1,0 +1,43 @@
+{
+  "formato": "mfp-revisao/1",
+  "modulo": "04-assistente-ia",
+  "rodada": "2026-12-23-r13",
+  "gerado_em": "2026-12-23T23:02:24",
+  "exportado_em": "2026-12-23T23:59:29Z",
+  "revisor": "Guilherme",
+  "comentario_geral": "Aprovado no chat do projeto em 2026-12-23 23:59 UTC (\"R13 Aprovado\"), em resposta à mensagem sobre os 4 itens desta rodada.",
+  "itens": {
+    "ART:dados-de-exemplo": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "5945e523a1126c7f",
+      "tipo": "ART",
+      "id": "ART-DADOS-EXEMPLO",
+      "titulo": "Dados de exemplo canônicos"
+    },
+    "TELA:assistente-ia/Assistente": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "cb461d7686b9d5fb",
+      "tipo": "TELA",
+      "id": "assistente-ia/Assistente",
+      "titulo": "Assistente"
+    },
+    "TELA:assistente-ia/ConexaoMcp": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "b9562efccc55b267",
+      "tipo": "TELA",
+      "id": "assistente-ia/ConexaoMcp",
+      "titulo": "Conectar outra IA"
+    },
+    "TELA:assistente-ia/HistoricoConversas": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "94474f16b96dc8f6",
+      "tipo": "TELA",
+      "id": "assistente-ia/HistoricoConversas",
+      "titulo": "Conversas"
+    }
+  }
+}

@@ -1,9 +1,10 @@
 // Packaging: single ESM bundles, Node 26 (ADR-0007/0033). Usage: `pnpm build` -> dist/container/index.mjs (AgentCore)
-// and dist/lambda/index.mjs (plan B, API Gateway with response streaming), each with its sourcemap.
+// and dist/lambda/index.mjs (plan B, API Gateway with response streaming) and dist/account-erasure/index.mjs (reaction to a
+// deleted account), each with its sourcemap.
 import { build } from 'esbuild';
 import { assertNoLocalCode } from '../../servicos-cqrs/scripts/lambda-guard.ts';
 
-const ENTRIES = { container: 'src/main/runtime.ts', lambda: 'src/main/lambda.ts' };
+const ENTRIES = { container: 'src/main/runtime.ts', lambda: 'src/main/lambda.ts', 'account-erasure': 'src/main/account-erasure-lambda.ts' };
 
 for (const [target, entry] of Object.entries(ENTRIES)) {
   assertNoLocalCode(await build({
