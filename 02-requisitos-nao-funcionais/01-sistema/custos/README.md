@@ -10,7 +10,7 @@ aprovado_em: 2026-12-07   # revisão do responsável (iteração 07)
 
 ## Descrição
 
-O produto começa com poucos usuários; o custo de infraestrutura deve acompanhar o uso e tender a zero sem uso (serverless/on-demand, decisão 4 da iteração 4). O custo de LLM é o item variável mais relevante e precisa de teto por família. Contas AWS separadas por ambiente permitem orçamento por conta. Orçamento aprovado (PQ-068): **dev US$ 20/mês e prod US$ 50/mês**; os custos fixos inevitáveis são aceitos (PQ-069); custo de LLM com meta de US$ 1 e teto de US$ 3 por família/mês aceitos (PQ-038). Arquitetura em `03-arquitetura/01-sistema/07-infraestrutura/`.
+O produto começa com poucos usuários; o custo de infraestrutura deve acompanhar o uso e tender a zero sem uso (serverless/on-demand, decisão 4 da iteração 4). O custo de LLM é o item variável mais relevante e precisa de teto por família. Contas AWS separadas por ambiente permitem orçamento por conta. Orçamento aprovado (PQ-068): **dev US$ 40/mês e prod US$ 50/mês**; os custos fixos inevitáveis são aceitos (PQ-069); custo de LLM com meta de US$ 1 e teto de US$ 3 por família/mês aceitos (PQ-038). Arquitetura em `03-arquitetura/01-sistema/07-infraestrutura/`.
 
 ## Requisitos
 
@@ -23,10 +23,10 @@ O produto começa com poucos usuários; o custo de infraestrutura deve acompanha
 | RNF-CUSTOS-005 | Recursos devem ter tags de custo (`env`, `component`, `owner`) | % de recursos com tags | 100% dos recursos que aceitam tags | Regra AWS Config/lint de IaC | infra | proposto |
 | RNF-CUSTOS-006 | O custo de LLM por família ativa deve ter teto | USD/família/mês (tokens de entrada + saída) | Meta USD 1,00/família ativa/mês; teto USD 3,00/família/mês (aceitos, PQ-038), configurável, com degradação (modelo menor ou mensagem de limite) ao atingir | Métrica de tokens por família; relatório mensal; teste de limite | api-agente | proposto |
 | RNF-CUSTOS-007 | Telemetria e logs devem ter retenção e amostragem para controlar custo | Retenção; taxa de amostragem de traces | Logs: 14 dias em `dev`, 30 dias em `prod` (auditoria segue [privacidade-e-conformidade](../privacidade-e-conformidade/README.md)); traces com amostragem 100% em `dev`, 10% em `prod` (erros 100%) | Configuração em IaC | todos | proposto |
-| RNF-CUSTOS-009 | Orçamento mensal por ambiente (PQ-068) | USD/mês por conta AWS | `dev` USD 20/mês; `prod` USD 50/mês (alertas de RNF-CUSTOS-003 calculados sobre estes valores) | AWS Budgets em IaC; revisão mensal | infra | proposto |
+| RNF-CUSTOS-009 | Orçamento mensal por ambiente (PQ-068, `DEC-1653`) | USD/mês por conta AWS | `dev` USD 40/mês; `prod` USD 50/mês (alertas de RNF-CUSTOS-003 calculados sobre estes valores) | AWS Budgets em IaC; revisão mensal | infra | proposto |
 | RNF-CUSTOS-010 | Custos fixos inevitáveis aceitos (PQ-069) | Lista de itens fixos | Zona Route 53, WAF, KMS, Secrets Manager e similares aceitos desde que listados, dentro do orçamento e sem outros recursos fixos (RNF-CUSTOS-002) | Revisão da lista a cada mudança de IaC | infra | proposto |
 | RNF-CUSTOS-011 | Dashboard de monitoramento de custos (PQ-038) | Painel | Custo por ambiente, por serviço/componente (tags de RNF-CUSTOS-005) e de LLM por família (tokens e USD, % do teto) visíveis num painel no backoffice ou num app de infra (local a definir, ver perguntas); atualização diária | Painel versionado em IaC/código; revisão mensal | infra, web-admin-app, api-agente | proposto |
-| RNF-CUSTOS-012 | Tarefas, calendário e lembretes baratos por família | Custo AWS mensal por família ativa (estimativa, a medir em dev) | <= US$ 0,05 no uso comum; <= US$ 0,20 com um tablet sempre aberto no quadro; nenhum recurso de custo fixo além das chaves KMS | Medição por tag em dev com carga simulada; revisão mensal | servicos-cqrs, infra | proposto |
+| RNF-CUSTOS-012 | Tarefas, calendário e lembretes baratos por família | Custo AWS mensal por família ativa (estimativa, a medir em dev) | <= US$ 0,05 no uso comum; <= US$ 0,20 com um tablet sempre aberto no quadro; nenhum recurso de custo fixo além das chaves KMS | Medição por tag em dev com carga simulada; revisão mensal | servicos-cqrs, infra | aprovado |
 | RNF-CUSTOS-008 | Cada feature nova com custo variável deve declarar a estimativa por usuário ativo | Campo na ficha da capacidade | Estimativa registrada antes de aprovar | Revisão de PR | todos | proposto |
 
 ## Cenários de qualidade
@@ -51,7 +51,7 @@ AWS Budgets, Cost Explorer, Cost Anomaly Detection; métrica própria de tokens 
 
 ## Perguntas em aberto
 
-- ~~Orçamento mensal por ambiente~~: resolvido (PQ-068): dev US$ 20, prod US$ 50. Se o prod ocioso previsto (RNF-CUSTOS-001) não couber em US$ 50 com WAF/KMS/Route 53, o responsável precisa ajustar uma das metas (nova pergunta registrada no relatório).
+- ~~Orçamento mensal por ambiente~~: resolvido (PQ-068): dev US$ 40, prod US$ 50. Se o prod ocioso previsto (RNF-CUSTOS-001) não couber em US$ 50 com WAF/KMS/Route 53, o responsável precisa ajustar uma das metas (nova pergunta registrada no relatório).
 - O dashboard de custos (RNF-CUSTOS-011) fica no backoffice (`web-admin-app`) ou num app de infra separado?
 - Modelo de monetização (assinatura?) define o teto de custo LLM por família?
 - ~~Itens fixos aceitos~~: aceitos (PQ-069), ver RNF-CUSTOS-010.

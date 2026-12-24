@@ -21,9 +21,9 @@
       "tema": "claro",
       "descricao": "Ações em nome do Guilherme e sobre a Lia",
       "roteiro": "acoes-do-assistente-lista",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 6807)",
-      "sha": "5c46de31",
-      "capturado_em": "2026-12-24T01:57:47",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 7606)",
+      "sha": "24f08065",
+      "capturado_em": "2026-12-24T12:14:00",
       "origem": "playwright"
     },
     {
@@ -46,9 +46,9 @@
       "tema": "claro",
       "descricao": "Ações em nome do Guilherme e sobre a Lia",
       "roteiro": "acoes-do-assistente-lista",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 6807)",
-      "sha": "5c46de31",
-      "capturado_em": "2026-12-24T01:57:53",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 7606)",
+      "sha": "24f08065",
+      "capturado_em": "2026-12-24T12:14:06",
       "origem": "playwright"
     },
     {
@@ -71,9 +71,9 @@
       "tema": "claro",
       "descricao": "Ações em nome do Guilherme e sobre a Lia",
       "roteiro": "acoes-do-assistente-lista",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 6807)",
-      "sha": "5c46de31",
-      "capturado_em": "2026-12-24T01:57:56",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 7606)",
+      "sha": "24f08065",
+      "capturado_em": "2026-12-24T12:14:10",
       "origem": "playwright"
     },
     {
@@ -96,9 +96,9 @@
       "tema": "claro",
       "descricao": "Ações em nome do Guilherme e sobre a Lia",
       "roteiro": "acoes-do-assistente-lista",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 6807)",
-      "sha": "5c46de31",
-      "capturado_em": "2026-12-24T01:57:50",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 7606)",
+      "sha": "24f08065",
+      "capturado_em": "2026-12-24T12:14:03",
       "origem": "playwright"
     },
     {
@@ -117,9 +117,9 @@
       "tema": "claro",
       "descricao": "Ações em nome da Marina",
       "roteiro": "acoes-do-assistente-membro",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 6807)",
-      "sha": "5c46de31",
-      "capturado_em": "2026-12-24T01:57:59",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 7606)",
+      "sha": "24f08065",
+      "capturado_em": "2026-12-24T12:14:13",
       "origem": "playwright"
     },
     {
@@ -138,9 +138,9 @@
       "tema": "claro",
       "descricao": "Ações em nome da Marina",
       "roteiro": "acoes-do-assistente-membro",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 6807)",
-      "sha": "5c46de31",
-      "capturado_em": "2026-12-24T01:58:06",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 7606)",
+      "sha": "24f08065",
+      "capturado_em": "2026-12-24T12:14:19",
       "origem": "playwright"
     },
     {
@@ -159,9 +159,9 @@
       "tema": "claro",
       "descricao": "Ações em nome da Marina",
       "roteiro": "acoes-do-assistente-membro",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 6807)",
-      "sha": "5c46de31",
-      "capturado_em": "2026-12-24T01:58:09",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 7606)",
+      "sha": "24f08065",
+      "capturado_em": "2026-12-24T12:14:22",
       "origem": "playwright"
     },
     {
@@ -180,9 +180,9 @@
       "tema": "claro",
       "descricao": "Ações em nome da Marina",
       "roteiro": "acoes-do-assistente-membro",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 6807)",
-      "sha": "5c46de31",
-      "capturado_em": "2026-12-24T01:58:02",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 7606)",
+      "sha": "24f08065",
+      "capturado_em": "2026-12-24T12:14:16",
       "origem": "playwright"
     },
     {
@@ -201,9 +201,9 @@
       "tema": "claro",
       "descricao": "Nenhuma ação",
       "roteiro": "acoes-do-assistente-vazia",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 6807)",
-      "sha": "5c46de31",
-      "capturado_em": "2026-12-24T01:58:12",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 7606)",
+      "sha": "24f08065",
+      "capturado_em": "2026-12-24T12:14:25",
       "origem": "playwright"
     },
     {
@@ -222,9 +222,9 @@
       "tema": "claro",
       "descricao": "Nenhuma ação",
       "roteiro": "acoes-do-assistente-vazia",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 6807)",
-      "sha": "5c46de31",
-      "capturado_em": "2026-12-24T01:58:18",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 7606)",
+      "sha": "24f08065",
+      "capturado_em": "2026-12-24T12:14:31",
       "origem": "playwright"
     },
     {
@@ -243,9 +243,9 @@
       "tema": "claro",
       "descricao": "Nenhuma ação",
       "roteiro": "acoes-do-assistente-vazia",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 6807)",
-      "sha": "5c46de31",
-      "capturado_em": "2026-12-24T01:58:21",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 7606)",
+      "sha": "24f08065",
+      "capturado_em": "2026-12-24T12:14:34",
       "origem": "playwright"
     },
     {
@@ -264,9 +264,9 @@
       "tema": "claro",
       "descricao": "Nenhuma ação",
       "roteiro": "acoes-do-assistente-vazia",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 6807)",
-      "sha": "5c46de31",
-      "capturado_em": "2026-12-24T01:58:15",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 7606)",
+      "sha": "24f08065",
+      "capturado_em": "2026-12-24T12:14:28",
       "origem": "playwright"
     },
     {
@@ -285,9 +285,9 @@
       "tema": "claro",
       "descricao": "O que você fez por mim hoje",
       "roteiro": "assistente-acoes-do-dia",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 6807)",
-      "sha": "5c46de31",
-      "capturado_em": "2026-12-24T01:56:10",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 7606)",
+      "sha": "24f08065",
+      "capturado_em": "2026-12-24T12:05:12",
       "origem": "playwright"
     },
     {
@@ -306,9 +306,9 @@
       "tema": "claro",
       "descricao": "O que você fez por mim hoje",
       "roteiro": "assistente-acoes-do-dia",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 6807)",
-      "sha": "5c46de31",
-      "capturado_em": "2026-12-24T01:56:16",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 7606)",
+      "sha": "24f08065",
+      "capturado_em": "2026-12-24T12:05:18",
       "origem": "playwright"
     },
     {
@@ -327,9 +327,9 @@
       "tema": "claro",
       "descricao": "O que você fez por mim hoje",
       "roteiro": "assistente-acoes-do-dia",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 6807)",
-      "sha": "5c46de31",
-      "capturado_em": "2026-12-24T01:56:19",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 7606)",
+      "sha": "24f08065",
+      "capturado_em": "2026-12-24T12:05:22",
       "origem": "playwright"
     },
     {
@@ -348,9 +348,177 @@
       "tema": "claro",
       "descricao": "O que você fez por mim hoje",
       "roteiro": "assistente-acoes-do-dia",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 6807)",
-      "sha": "5c46de31",
-      "capturado_em": "2026-12-24T01:56:13",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 7606)",
+      "sha": "24f08065",
+      "capturado_em": "2026-12-24T12:05:15",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-assistente-ajustar-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Assistente",
+      "estado": "ajustar",
+      "rfs": [
+        "RF-IA-PLANOS-001"
+      ],
+      "criterios": [
+        "RF-IA-PLANOS-001:C05"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Ajustar a proposta",
+      "roteiro": "assistente-ajustar",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 24265)",
+      "sha": "bb0c8f3d",
+      "capturado_em": "2026-12-24T14:59:55",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-assistente-ajustar-expanded.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Assistente",
+      "estado": "ajustar",
+      "rfs": [
+        "RF-IA-PLANOS-001"
+      ],
+      "criterios": [
+        "RF-IA-PLANOS-001:C05"
+      ],
+      "tamanho": "expanded",
+      "tema": "claro",
+      "descricao": "Ajustar a proposta",
+      "roteiro": "assistente-ajustar",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 24265)",
+      "sha": "bb0c8f3d",
+      "capturado_em": "2026-12-24T15:00:05",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-assistente-ajustar-large.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Assistente",
+      "estado": "ajustar",
+      "rfs": [
+        "RF-IA-PLANOS-001"
+      ],
+      "criterios": [
+        "RF-IA-PLANOS-001:C05"
+      ],
+      "tamanho": "large",
+      "tema": "claro",
+      "descricao": "Ajustar a proposta",
+      "roteiro": "assistente-ajustar",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 24265)",
+      "sha": "bb0c8f3d",
+      "capturado_em": "2026-12-24T15:00:10",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-assistente-ajustar-medium.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Assistente",
+      "estado": "ajustar",
+      "rfs": [
+        "RF-IA-PLANOS-001"
+      ],
+      "criterios": [
+        "RF-IA-PLANOS-001:C05"
+      ],
+      "tamanho": "medium",
+      "tema": "claro",
+      "descricao": "Ajustar a proposta",
+      "roteiro": "assistente-ajustar",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 24265)",
+      "sha": "bb0c8f3d",
+      "capturado_em": "2026-12-24T15:00:00",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-assistente-avaliada-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Assistente",
+      "estado": "avaliada",
+      "rfs": [
+        "RF-IA-CONVERSA-017"
+      ],
+      "criterios": [
+        "RF-IA-CONVERSA-017:C01"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Resposta avaliada: ajudou",
+      "roteiro": "assistente-avaliada",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 24265)",
+      "sha": "bb0c8f3d",
+      "capturado_em": "2026-12-24T15:03:48",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-assistente-avaliada-expanded.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Assistente",
+      "estado": "avaliada",
+      "rfs": [
+        "RF-IA-CONVERSA-017"
+      ],
+      "criterios": [
+        "RF-IA-CONVERSA-017:C01"
+      ],
+      "tamanho": "expanded",
+      "tema": "claro",
+      "descricao": "Resposta avaliada: ajudou",
+      "roteiro": "assistente-avaliada",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 24265)",
+      "sha": "bb0c8f3d",
+      "capturado_em": "2026-12-24T15:03:55",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-assistente-avaliada-large.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Assistente",
+      "estado": "avaliada",
+      "rfs": [
+        "RF-IA-CONVERSA-017"
+      ],
+      "criterios": [
+        "RF-IA-CONVERSA-017:C01"
+      ],
+      "tamanho": "large",
+      "tema": "claro",
+      "descricao": "Resposta avaliada: ajudou",
+      "roteiro": "assistente-avaliada",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 24265)",
+      "sha": "bb0c8f3d",
+      "capturado_em": "2026-12-24T15:03:58",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-assistente-avaliada-medium.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Assistente",
+      "estado": "avaliada",
+      "rfs": [
+        "RF-IA-CONVERSA-017"
+      ],
+      "criterios": [
+        "RF-IA-CONVERSA-017:C01"
+      ],
+      "tamanho": "medium",
+      "tema": "claro",
+      "descricao": "Resposta avaliada: ajudou",
+      "roteiro": "assistente-avaliada",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 24265)",
+      "sha": "bb0c8f3d",
+      "capturado_em": "2026-12-24T15:03:52",
       "origem": "playwright"
     },
     {
@@ -369,9 +537,9 @@
       "tema": "claro",
       "descricao": "Cancelada",
       "roteiro": "assistente-cancelada",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 6807)",
-      "sha": "5c46de31",
-      "capturado_em": "2026-12-24T01:52:54",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 24265)",
+      "sha": "bb0c8f3d",
+      "capturado_em": "2026-12-24T14:59:10",
       "origem": "playwright"
     },
     {
@@ -390,9 +558,9 @@
       "tema": "claro",
       "descricao": "Cancelada",
       "roteiro": "assistente-cancelada",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 6807)",
-      "sha": "5c46de31",
-      "capturado_em": "2026-12-24T01:53:00",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 24265)",
+      "sha": "bb0c8f3d",
+      "capturado_em": "2026-12-24T14:59:17",
       "origem": "playwright"
     },
     {
@@ -411,9 +579,9 @@
       "tema": "claro",
       "descricao": "Cancelada",
       "roteiro": "assistente-cancelada",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 6807)",
-      "sha": "5c46de31",
-      "capturado_em": "2026-12-24T01:53:03",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 24265)",
+      "sha": "bb0c8f3d",
+      "capturado_em": "2026-12-24T14:59:20",
       "origem": "playwright"
     },
     {
@@ -432,9 +600,9 @@
       "tema": "claro",
       "descricao": "Cancelada",
       "roteiro": "assistente-cancelada",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 6807)",
-      "sha": "5c46de31",
-      "capturado_em": "2026-12-24T01:52:57",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 24265)",
+      "sha": "bb0c8f3d",
+      "capturado_em": "2026-12-24T14:59:14",
       "origem": "playwright"
     },
     {
@@ -458,9 +626,9 @@
       "tema": "claro",
       "descricao": "Confirmação simples",
       "roteiro": "assistente-confirmacao",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 6807)",
-      "sha": "5c46de31",
-      "capturado_em": "2026-12-24T01:52:14",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 24265)",
+      "sha": "bb0c8f3d",
+      "capturado_em": "2026-12-24T14:58:39",
       "origem": "playwright"
     },
     {
@@ -484,9 +652,9 @@
       "tema": "claro",
       "descricao": "Confirmação simples",
       "roteiro": "assistente-confirmacao",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 6807)",
-      "sha": "5c46de31",
-      "capturado_em": "2026-12-24T01:52:21",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 24265)",
+      "sha": "bb0c8f3d",
+      "capturado_em": "2026-12-24T14:58:46",
       "origem": "playwright"
     },
     {
@@ -510,9 +678,9 @@
       "tema": "claro",
       "descricao": "Confirmação simples",
       "roteiro": "assistente-confirmacao",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 6807)",
-      "sha": "5c46de31",
-      "capturado_em": "2026-12-24T01:52:24",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 24265)",
+      "sha": "bb0c8f3d",
+      "capturado_em": "2026-12-24T14:58:49",
       "origem": "playwright"
     },
     {
@@ -536,9 +704,9 @@
       "tema": "claro",
       "descricao": "Confirmação simples",
       "roteiro": "assistente-confirmacao",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 6807)",
-      "sha": "5c46de31",
-      "capturado_em": "2026-12-24T01:52:17",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 24265)",
+      "sha": "bb0c8f3d",
+      "capturado_em": "2026-12-24T14:58:43",
       "origem": "playwright"
     },
     {
@@ -557,9 +725,9 @@
       "tema": "claro",
       "descricao": "Confirmada, com resultado",
       "roteiro": "assistente-confirmada",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 6807)",
-      "sha": "5c46de31",
-      "capturado_em": "2026-12-24T01:52:42",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 24265)",
+      "sha": "bb0c8f3d",
+      "capturado_em": "2026-12-24T14:58:54",
       "origem": "playwright"
     },
     {
@@ -578,9 +746,9 @@
       "tema": "claro",
       "descricao": "Confirmada, com resultado",
       "roteiro": "assistente-confirmada",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 6807)",
-      "sha": "5c46de31",
-      "capturado_em": "2026-12-24T01:52:48",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 24265)",
+      "sha": "bb0c8f3d",
+      "capturado_em": "2026-12-24T14:59:02",
       "origem": "playwright"
     },
     {
@@ -599,9 +767,9 @@
       "tema": "claro",
       "descricao": "Confirmada, com resultado",
       "roteiro": "assistente-confirmada",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 6807)",
-      "sha": "5c46de31",
-      "capturado_em": "2026-12-24T01:52:51",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 24265)",
+      "sha": "bb0c8f3d",
+      "capturado_em": "2026-12-24T14:59:07",
       "origem": "playwright"
     },
     {
@@ -620,9 +788,93 @@
       "tema": "claro",
       "descricao": "Confirmada, com resultado",
       "roteiro": "assistente-confirmada",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 6807)",
-      "sha": "5c46de31",
-      "capturado_em": "2026-12-24T01:52:45",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 24265)",
+      "sha": "bb0c8f3d",
+      "capturado_em": "2026-12-24T14:58:58",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-assistente-desfeito-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Assistente",
+      "estado": "desfeito",
+      "rfs": [
+        "RF-IA-CONVERSA-005"
+      ],
+      "criterios": [
+        "RF-IA-CONVERSA-005:C02"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Registro desfeito",
+      "roteiro": "assistente-desfeito",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 24265)",
+      "sha": "bb0c8f3d",
+      "capturado_em": "2026-12-24T14:58:13",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-assistente-desfeito-expanded.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Assistente",
+      "estado": "desfeito",
+      "rfs": [
+        "RF-IA-CONVERSA-005"
+      ],
+      "criterios": [
+        "RF-IA-CONVERSA-005:C02"
+      ],
+      "tamanho": "expanded",
+      "tema": "claro",
+      "descricao": "Registro desfeito",
+      "roteiro": "assistente-desfeito",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 24265)",
+      "sha": "bb0c8f3d",
+      "capturado_em": "2026-12-24T14:58:19",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-assistente-desfeito-large.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Assistente",
+      "estado": "desfeito",
+      "rfs": [
+        "RF-IA-CONVERSA-005"
+      ],
+      "criterios": [
+        "RF-IA-CONVERSA-005:C02"
+      ],
+      "tamanho": "large",
+      "tema": "claro",
+      "descricao": "Registro desfeito",
+      "roteiro": "assistente-desfeito",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 24265)",
+      "sha": "bb0c8f3d",
+      "capturado_em": "2026-12-24T14:58:23",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-assistente-desfeito-medium.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Assistente",
+      "estado": "desfeito",
+      "rfs": [
+        "RF-IA-CONVERSA-005"
+      ],
+      "criterios": [
+        "RF-IA-CONVERSA-005:C02"
+      ],
+      "tamanho": "medium",
+      "tema": "claro",
+      "descricao": "Registro desfeito",
+      "roteiro": "assistente-desfeito",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 24265)",
+      "sha": "bb0c8f3d",
+      "capturado_em": "2026-12-24T14:58:16",
       "origem": "playwright"
     },
     {
@@ -641,9 +893,9 @@
       "tema": "claro",
       "descricao": "Falha ao executar",
       "roteiro": "assistente-erro",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 6807)",
-      "sha": "5c46de31",
-      "capturado_em": "2026-12-24T01:53:59",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 7606)",
+      "sha": "24f08065",
+      "capturado_em": "2026-12-24T12:02:33",
       "origem": "playwright"
     },
     {
@@ -662,9 +914,9 @@
       "tema": "claro",
       "descricao": "Falha ao executar",
       "roteiro": "assistente-erro",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 6807)",
-      "sha": "5c46de31",
-      "capturado_em": "2026-12-24T01:54:06",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 7606)",
+      "sha": "24f08065",
+      "capturado_em": "2026-12-24T12:02:40",
       "origem": "playwright"
     },
     {
@@ -683,9 +935,9 @@
       "tema": "claro",
       "descricao": "Falha ao executar",
       "roteiro": "assistente-erro",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 6807)",
-      "sha": "5c46de31",
-      "capturado_em": "2026-12-24T01:54:09",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 7606)",
+      "sha": "24f08065",
+      "capturado_em": "2026-12-24T12:02:43",
       "origem": "playwright"
     },
     {
@@ -704,9 +956,105 @@
       "tema": "claro",
       "descricao": "Falha ao executar",
       "roteiro": "assistente-erro",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 6807)",
-      "sha": "5c46de31",
-      "capturado_em": "2026-12-24T01:54:02",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 7606)",
+      "sha": "24f08065",
+      "capturado_em": "2026-12-24T12:02:36",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-assistente-escolha-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Assistente",
+      "estado": "escolha",
+      "rfs": [
+        "RF-IA-CONVERSA-004",
+        "RF-IA-REGISTRO-001"
+      ],
+      "criterios": [
+        "RF-IA-CONVERSA-004:C02",
+        "RF-IA-CONVERSA-004:C03",
+        "RF-IA-REGISTRO-001:C07"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Escolha por botões",
+      "roteiro": "assistente-escolha",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 24265)",
+      "sha": "bb0c8f3d",
+      "capturado_em": "2026-12-24T14:58:26",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-assistente-escolha-expanded.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Assistente",
+      "estado": "escolha",
+      "rfs": [
+        "RF-IA-CONVERSA-004",
+        "RF-IA-REGISTRO-001"
+      ],
+      "criterios": [
+        "RF-IA-CONVERSA-004:C02",
+        "RF-IA-CONVERSA-004:C03",
+        "RF-IA-REGISTRO-001:C07"
+      ],
+      "tamanho": "expanded",
+      "tema": "claro",
+      "descricao": "Escolha por botões",
+      "roteiro": "assistente-escolha",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 24265)",
+      "sha": "bb0c8f3d",
+      "capturado_em": "2026-12-24T14:58:33",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-assistente-escolha-large.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Assistente",
+      "estado": "escolha",
+      "rfs": [
+        "RF-IA-CONVERSA-004",
+        "RF-IA-REGISTRO-001"
+      ],
+      "criterios": [
+        "RF-IA-CONVERSA-004:C02",
+        "RF-IA-CONVERSA-004:C03",
+        "RF-IA-REGISTRO-001:C07"
+      ],
+      "tamanho": "large",
+      "tema": "claro",
+      "descricao": "Escolha por botões",
+      "roteiro": "assistente-escolha",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 24265)",
+      "sha": "bb0c8f3d",
+      "capturado_em": "2026-12-24T14:58:36",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-assistente-escolha-medium.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Assistente",
+      "estado": "escolha",
+      "rfs": [
+        "RF-IA-CONVERSA-004",
+        "RF-IA-REGISTRO-001"
+      ],
+      "criterios": [
+        "RF-IA-CONVERSA-004:C02",
+        "RF-IA-CONVERSA-004:C03",
+        "RF-IA-REGISTRO-001:C07"
+      ],
+      "tamanho": "medium",
+      "tema": "claro",
+      "descricao": "Escolha por botões",
+      "roteiro": "assistente-escolha",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 24265)",
+      "sha": "bb0c8f3d",
+      "capturado_em": "2026-12-24T14:58:29",
       "origem": "playwright"
     },
     {
@@ -725,9 +1073,9 @@
       "tema": "claro",
       "descricao": "Confirmação expirada",
       "roteiro": "assistente-expirada",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 6807)",
-      "sha": "5c46de31",
-      "capturado_em": "2026-12-24T01:53:06",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 24265)",
+      "sha": "bb0c8f3d",
+      "capturado_em": "2026-12-24T14:59:24",
       "origem": "playwright"
     },
     {
@@ -746,9 +1094,9 @@
       "tema": "claro",
       "descricao": "Confirmação expirada",
       "roteiro": "assistente-expirada",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 6807)",
-      "sha": "5c46de31",
-      "capturado_em": "2026-12-24T01:53:12",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 24265)",
+      "sha": "bb0c8f3d",
+      "capturado_em": "2026-12-24T14:59:30",
       "origem": "playwright"
     },
     {
@@ -767,9 +1115,9 @@
       "tema": "claro",
       "descricao": "Confirmação expirada",
       "roteiro": "assistente-expirada",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 6807)",
-      "sha": "5c46de31",
-      "capturado_em": "2026-12-24T01:53:15",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 24265)",
+      "sha": "bb0c8f3d",
+      "capturado_em": "2026-12-24T14:59:33",
       "origem": "playwright"
     },
     {
@@ -788,9 +1136,9 @@
       "tema": "claro",
       "descricao": "Confirmação expirada",
       "roteiro": "assistente-expirada",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 6807)",
-      "sha": "5c46de31",
-      "capturado_em": "2026-12-24T01:53:09",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 24265)",
+      "sha": "bb0c8f3d",
+      "capturado_em": "2026-12-24T14:59:27",
       "origem": "playwright"
     },
     {
@@ -811,9 +1159,9 @@
       "tema": "claro",
       "descricao": "Falha parcial",
       "roteiro": "assistente-falha-parcial",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 6807)",
-      "sha": "5c46de31",
-      "capturado_em": "2026-12-24T01:54:12",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 7606)",
+      "sha": "24f08065",
+      "capturado_em": "2026-12-24T12:02:47",
       "origem": "playwright"
     },
     {
@@ -834,9 +1182,9 @@
       "tema": "claro",
       "descricao": "Falha parcial",
       "roteiro": "assistente-falha-parcial",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 6807)",
-      "sha": "5c46de31",
-      "capturado_em": "2026-12-24T01:54:18",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 7606)",
+      "sha": "24f08065",
+      "capturado_em": "2026-12-24T12:02:54",
       "origem": "playwright"
     },
     {
@@ -857,9 +1205,9 @@
       "tema": "claro",
       "descricao": "Falha parcial",
       "roteiro": "assistente-falha-parcial",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 6807)",
-      "sha": "5c46de31",
-      "capturado_em": "2026-12-24T01:54:22",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 7606)",
+      "sha": "24f08065",
+      "capturado_em": "2026-12-24T12:02:58",
       "origem": "playwright"
     },
     {
@@ -880,9 +1228,9 @@
       "tema": "claro",
       "descricao": "Falha parcial",
       "roteiro": "assistente-falha-parcial",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 6807)",
-      "sha": "5c46de31",
-      "capturado_em": "2026-12-24T01:54:15",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 7606)",
+      "sha": "24f08065",
+      "capturado_em": "2026-12-24T12:02:50",
       "origem": "playwright"
     },
     {
@@ -901,9 +1249,9 @@
       "tema": "claro",
       "descricao": "Assistente indisponível",
       "roteiro": "assistente-indisponivel",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 6807)",
-      "sha": "5c46de31",
-      "capturado_em": "2026-12-24T01:55:46",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 7606)",
+      "sha": "24f08065",
+      "capturado_em": "2026-12-24T12:04:34",
       "origem": "playwright"
     },
     {
@@ -922,9 +1270,9 @@
       "tema": "claro",
       "descricao": "Assistente indisponível",
       "roteiro": "assistente-indisponivel",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 6807)",
-      "sha": "5c46de31",
-      "capturado_em": "2026-12-24T01:55:52",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 7606)",
+      "sha": "24f08065",
+      "capturado_em": "2026-12-24T12:04:41",
       "origem": "playwright"
     },
     {
@@ -943,9 +1291,9 @@
       "tema": "claro",
       "descricao": "Assistente indisponível",
       "roteiro": "assistente-indisponivel",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 6807)",
-      "sha": "5c46de31",
-      "capturado_em": "2026-12-24T01:55:55",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 7606)",
+      "sha": "24f08065",
+      "capturado_em": "2026-12-24T12:04:44",
       "origem": "playwright"
     },
     {
@@ -964,9 +1312,9 @@
       "tema": "claro",
       "descricao": "Assistente indisponível",
       "roteiro": "assistente-indisponivel",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 6807)",
-      "sha": "5c46de31",
-      "capturado_em": "2026-12-24T01:55:49",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 7606)",
+      "sha": "24f08065",
+      "capturado_em": "2026-12-24T12:04:38",
       "origem": "playwright"
     },
     {
@@ -987,9 +1335,9 @@
       "tema": "claro",
       "descricao": "Início, administrador",
       "roteiro": "assistente-inicio",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 6807)",
-      "sha": "5c46de31",
-      "capturado_em": "2026-12-24T01:50:28",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 7606)",
+      "sha": "24f08065",
+      "capturado_em": "2026-12-24T11:58:15",
       "origem": "playwright"
     },
     {
@@ -1008,9 +1356,9 @@
       "tema": "claro",
       "descricao": "Início, dependente com conta",
       "roteiro": "assistente-inicio-dependente",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 6807)",
-      "sha": "5c46de31",
-      "capturado_em": "2026-12-24T01:50:56",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 7606)",
+      "sha": "24f08065",
+      "capturado_em": "2026-12-24T11:58:42",
       "origem": "playwright"
     },
     {
@@ -1029,9 +1377,9 @@
       "tema": "claro",
       "descricao": "Início, dependente com conta",
       "roteiro": "assistente-inicio-dependente",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 6807)",
-      "sha": "5c46de31",
-      "capturado_em": "2026-12-24T01:51:04",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 7606)",
+      "sha": "24f08065",
+      "capturado_em": "2026-12-24T11:58:48",
       "origem": "playwright"
     },
     {
@@ -1050,9 +1398,9 @@
       "tema": "claro",
       "descricao": "Início, dependente com conta",
       "roteiro": "assistente-inicio-dependente",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 6807)",
-      "sha": "5c46de31",
-      "capturado_em": "2026-12-24T01:51:07",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 7606)",
+      "sha": "24f08065",
+      "capturado_em": "2026-12-24T11:58:52",
       "origem": "playwright"
     },
     {
@@ -1071,9 +1419,9 @@
       "tema": "claro",
       "descricao": "Início, dependente com conta",
       "roteiro": "assistente-inicio-dependente",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 6807)",
-      "sha": "5c46de31",
-      "capturado_em": "2026-12-24T01:51:00",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 7606)",
+      "sha": "24f08065",
+      "capturado_em": "2026-12-24T11:58:45",
       "origem": "playwright"
     },
     {
@@ -1094,9 +1442,9 @@
       "tema": "claro",
       "descricao": "Início, administrador",
       "roteiro": "assistente-inicio",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 6807)",
-      "sha": "5c46de31",
-      "capturado_em": "2026-12-24T01:50:35",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 7606)",
+      "sha": "24f08065",
+      "capturado_em": "2026-12-24T11:58:22",
       "origem": "playwright"
     },
     {
@@ -1117,9 +1465,9 @@
       "tema": "claro",
       "descricao": "Início, administrador",
       "roteiro": "assistente-inicio",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 6807)",
-      "sha": "5c46de31",
-      "capturado_em": "2026-12-24T01:50:38",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 7606)",
+      "sha": "24f08065",
+      "capturado_em": "2026-12-24T11:58:25",
       "origem": "playwright"
     },
     {
@@ -1140,9 +1488,9 @@
       "tema": "claro",
       "descricao": "Início, administrador",
       "roteiro": "assistente-inicio",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 6807)",
-      "sha": "5c46de31",
-      "capturado_em": "2026-12-24T01:50:31",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 7606)",
+      "sha": "24f08065",
+      "capturado_em": "2026-12-24T11:58:19",
       "origem": "playwright"
     },
     {
@@ -1161,9 +1509,9 @@
       "tema": "claro",
       "descricao": "Início, membro",
       "roteiro": "assistente-inicio-membro",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 6807)",
-      "sha": "5c46de31",
-      "capturado_em": "2026-12-24T01:50:42",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 7606)",
+      "sha": "24f08065",
+      "capturado_em": "2026-12-24T11:58:28",
       "origem": "playwright"
     },
     {
@@ -1182,9 +1530,9 @@
       "tema": "claro",
       "descricao": "Início, membro",
       "roteiro": "assistente-inicio-membro",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 6807)",
-      "sha": "5c46de31",
-      "capturado_em": "2026-12-24T01:50:49",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 7606)",
+      "sha": "24f08065",
+      "capturado_em": "2026-12-24T11:58:35",
       "origem": "playwright"
     },
     {
@@ -1203,9 +1551,9 @@
       "tema": "claro",
       "descricao": "Início, membro",
       "roteiro": "assistente-inicio-membro",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 6807)",
-      "sha": "5c46de31",
-      "capturado_em": "2026-12-24T01:50:53",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 7606)",
+      "sha": "24f08065",
+      "capturado_em": "2026-12-24T11:58:38",
       "origem": "playwright"
     },
     {
@@ -1224,9 +1572,9 @@
       "tema": "claro",
       "descricao": "Início, membro",
       "roteiro": "assistente-inicio-membro",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 6807)",
-      "sha": "5c46de31",
-      "capturado_em": "2026-12-24T01:50:45",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 7606)",
+      "sha": "24f08065",
+      "capturado_em": "2026-12-24T11:58:32",
       "origem": "playwright"
     },
     {
@@ -1248,9 +1596,9 @@
       "tema": "claro",
       "descricao": "Resposta interrompida",
       "roteiro": "assistente-interrompida",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 6807)",
-      "sha": "5c46de31",
-      "capturado_em": "2026-12-24T01:51:43",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 7606)",
+      "sha": "24f08065",
+      "capturado_em": "2026-12-24T11:59:24",
       "origem": "playwright"
     },
     {
@@ -1272,9 +1620,9 @@
       "tema": "claro",
       "descricao": "Resposta interrompida",
       "roteiro": "assistente-interrompida",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 6807)",
-      "sha": "5c46de31",
-      "capturado_em": "2026-12-24T01:51:51",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 7606)",
+      "sha": "24f08065",
+      "capturado_em": "2026-12-24T11:59:30",
       "origem": "playwright"
     },
     {
@@ -1296,9 +1644,9 @@
       "tema": "claro",
       "descricao": "Resposta interrompida",
       "roteiro": "assistente-interrompida",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 6807)",
-      "sha": "5c46de31",
-      "capturado_em": "2026-12-24T01:51:55",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 7606)",
+      "sha": "24f08065",
+      "capturado_em": "2026-12-24T11:59:33",
       "origem": "playwright"
     },
     {
@@ -1320,9 +1668,9 @@
       "tema": "claro",
       "descricao": "Resposta interrompida",
       "roteiro": "assistente-interrompida",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 6807)",
-      "sha": "5c46de31",
-      "capturado_em": "2026-12-24T01:51:47",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 7606)",
+      "sha": "24f08065",
+      "capturado_em": "2026-12-24T11:59:27",
       "origem": "playwright"
     },
     {
@@ -1342,9 +1690,9 @@
       "tema": "claro",
       "descricao": "Limite do mês atingido",
       "roteiro": "assistente-limite",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 6807)",
-      "sha": "5c46de31",
-      "capturado_em": "2026-12-24T01:54:58",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 7606)",
+      "sha": "24f08065",
+      "capturado_em": "2026-12-24T12:03:40",
       "origem": "playwright"
     },
     {
@@ -1364,9 +1712,9 @@
       "tema": "claro",
       "descricao": "Limite do mês atingido",
       "roteiro": "assistente-limite",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 6807)",
-      "sha": "5c46de31",
-      "capturado_em": "2026-12-24T01:55:04",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 7606)",
+      "sha": "24f08065",
+      "capturado_em": "2026-12-24T12:03:47",
       "origem": "playwright"
     },
     {
@@ -1386,9 +1734,9 @@
       "tema": "claro",
       "descricao": "Limite do mês atingido",
       "roteiro": "assistente-limite",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 6807)",
-      "sha": "5c46de31",
-      "capturado_em": "2026-12-24T01:55:07",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 7606)",
+      "sha": "24f08065",
+      "capturado_em": "2026-12-24T12:03:50",
       "origem": "playwright"
     },
     {
@@ -1408,9 +1756,9 @@
       "tema": "claro",
       "descricao": "Limite do mês atingido",
       "roteiro": "assistente-limite",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 6807)",
-      "sha": "5c46de31",
-      "capturado_em": "2026-12-24T01:55:02",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 7606)",
+      "sha": "24f08065",
+      "capturado_em": "2026-12-24T12:03:43",
       "origem": "playwright"
     },
     {
@@ -1429,9 +1777,9 @@
       "tema": "claro",
       "descricao": "Mensagem longa demais",
       "roteiro": "assistente-longa",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 6807)",
-      "sha": "5c46de31",
-      "capturado_em": "2026-12-24T01:55:58",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 7606)",
+      "sha": "24f08065",
+      "capturado_em": "2026-12-24T12:04:47",
       "origem": "playwright"
     },
     {
@@ -1450,9 +1798,9 @@
       "tema": "claro",
       "descricao": "Mensagem longa demais",
       "roteiro": "assistente-longa",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 6807)",
-      "sha": "5c46de31",
-      "capturado_em": "2026-12-24T01:56:04",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 7606)",
+      "sha": "24f08065",
+      "capturado_em": "2026-12-24T12:04:53",
       "origem": "playwright"
     },
     {
@@ -1471,9 +1819,9 @@
       "tema": "claro",
       "descricao": "Mensagem longa demais",
       "roteiro": "assistente-longa",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 6807)",
-      "sha": "5c46de31",
-      "capturado_em": "2026-12-24T01:56:07",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 7606)",
+      "sha": "24f08065",
+      "capturado_em": "2026-12-24T12:04:56",
       "origem": "playwright"
     },
     {
@@ -1492,9 +1840,9 @@
       "tema": "claro",
       "descricao": "Mensagem longa demais",
       "roteiro": "assistente-longa",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 6807)",
-      "sha": "5c46de31",
-      "capturado_em": "2026-12-24T01:56:01",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 7606)",
+      "sha": "24f08065",
+      "capturado_em": "2026-12-24T12:04:50",
       "origem": "playwright"
     },
     {
@@ -1513,9 +1861,9 @@
       "tema": "claro",
       "descricao": "Pedido em lote",
       "roteiro": "assistente-lote",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 6807)",
-      "sha": "5c46de31",
-      "capturado_em": "2026-12-24T01:53:20",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 7606)",
+      "sha": "24f08065",
+      "capturado_em": "2026-12-24T12:01:20",
       "origem": "playwright"
     },
     {
@@ -1534,9 +1882,9 @@
       "tema": "claro",
       "descricao": "Pedido em lote",
       "roteiro": "assistente-lote",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 6807)",
-      "sha": "5c46de31",
-      "capturado_em": "2026-12-24T01:53:28",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 7606)",
+      "sha": "24f08065",
+      "capturado_em": "2026-12-24T12:01:28",
       "origem": "playwright"
     },
     {
@@ -1555,9 +1903,9 @@
       "tema": "claro",
       "descricao": "Pedido em lote",
       "roteiro": "assistente-lote",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 6807)",
-      "sha": "5c46de31",
-      "capturado_em": "2026-12-24T01:53:32",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 7606)",
+      "sha": "24f08065",
+      "capturado_em": "2026-12-24T12:01:32",
       "origem": "playwright"
     },
     {
@@ -1576,9 +1924,9 @@
       "tema": "claro",
       "descricao": "Pedido em lote",
       "roteiro": "assistente-lote",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 6807)",
-      "sha": "5c46de31",
-      "capturado_em": "2026-12-24T01:53:24",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 7606)",
+      "sha": "24f08065",
+      "capturado_em": "2026-12-24T12:01:24",
       "origem": "playwright"
     },
     {
@@ -1597,9 +1945,9 @@
       "tema": "claro",
       "descricao": "Muitos pedidos em pouco tempo",
       "roteiro": "assistente-muitos-pedidos",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 6807)",
-      "sha": "5c46de31",
-      "capturado_em": "2026-12-24T01:55:34",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 7606)",
+      "sha": "24f08065",
+      "capturado_em": "2026-12-24T12:04:21",
       "origem": "playwright"
     },
     {
@@ -1618,9 +1966,9 @@
       "tema": "claro",
       "descricao": "Muitos pedidos em pouco tempo",
       "roteiro": "assistente-muitos-pedidos",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 6807)",
-      "sha": "5c46de31",
-      "capturado_em": "2026-12-24T01:55:40",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 7606)",
+      "sha": "24f08065",
+      "capturado_em": "2026-12-24T12:04:28",
       "origem": "playwright"
     },
     {
@@ -1639,9 +1987,9 @@
       "tema": "claro",
       "descricao": "Muitos pedidos em pouco tempo",
       "roteiro": "assistente-muitos-pedidos",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 6807)",
-      "sha": "5c46de31",
-      "capturado_em": "2026-12-24T01:55:43",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 7606)",
+      "sha": "24f08065",
+      "capturado_em": "2026-12-24T12:04:31",
       "origem": "playwright"
     },
     {
@@ -1660,9 +2008,97 @@
       "tema": "claro",
       "descricao": "Muitos pedidos em pouco tempo",
       "roteiro": "assistente-muitos-pedidos",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 6807)",
-      "sha": "5c46de31",
-      "capturado_em": "2026-12-24T01:55:37",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 7606)",
+      "sha": "24f08065",
+      "capturado_em": "2026-12-24T12:04:25",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-assistente-nao-ajudou-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Assistente",
+      "estado": "nao-ajudou",
+      "rfs": [
+        "RF-IA-CONVERSA-017"
+      ],
+      "criterios": [
+        "RF-IA-CONVERSA-017:C02",
+        "RF-IA-CONVERSA-017:C03"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Não ajudou: motivo e envio da conversa",
+      "roteiro": "assistente-nao-ajudou",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 24265)",
+      "sha": "bb0c8f3d",
+      "capturado_em": "2026-12-24T15:04:02",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-assistente-nao-ajudou-expanded.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Assistente",
+      "estado": "nao-ajudou",
+      "rfs": [
+        "RF-IA-CONVERSA-017"
+      ],
+      "criterios": [
+        "RF-IA-CONVERSA-017:C02",
+        "RF-IA-CONVERSA-017:C03"
+      ],
+      "tamanho": "expanded",
+      "tema": "claro",
+      "descricao": "Não ajudou: motivo e envio da conversa",
+      "roteiro": "assistente-nao-ajudou",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 24265)",
+      "sha": "bb0c8f3d",
+      "capturado_em": "2026-12-24T15:04:11",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-assistente-nao-ajudou-large.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Assistente",
+      "estado": "nao-ajudou",
+      "rfs": [
+        "RF-IA-CONVERSA-017"
+      ],
+      "criterios": [
+        "RF-IA-CONVERSA-017:C02",
+        "RF-IA-CONVERSA-017:C03"
+      ],
+      "tamanho": "large",
+      "tema": "claro",
+      "descricao": "Não ajudou: motivo e envio da conversa",
+      "roteiro": "assistente-nao-ajudou",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 24265)",
+      "sha": "bb0c8f3d",
+      "capturado_em": "2026-12-24T15:04:15",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-assistente-nao-ajudou-medium.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Assistente",
+      "estado": "nao-ajudou",
+      "rfs": [
+        "RF-IA-CONVERSA-017"
+      ],
+      "criterios": [
+        "RF-IA-CONVERSA-017:C02",
+        "RF-IA-CONVERSA-017:C03"
+      ],
+      "tamanho": "medium",
+      "tema": "claro",
+      "descricao": "Não ajudou: motivo e envio da conversa",
+      "roteiro": "assistente-nao-ajudou",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 24265)",
+      "sha": "bb0c8f3d",
+      "capturado_em": "2026-12-24T15:04:06",
       "origem": "playwright"
     },
     {
@@ -1681,9 +2117,9 @@
       "tema": "claro",
       "descricao": "Mensagem não enviada",
       "roteiro": "assistente-nao-enviada",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 6807)",
-      "sha": "5c46de31",
-      "capturado_em": "2026-12-24T01:54:26",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 7606)",
+      "sha": "24f08065",
+      "capturado_em": "2026-12-24T12:03:03",
       "origem": "playwright"
     },
     {
@@ -1702,9 +2138,9 @@
       "tema": "claro",
       "descricao": "Mensagem não enviada",
       "roteiro": "assistente-nao-enviada",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 6807)",
-      "sha": "5c46de31",
-      "capturado_em": "2026-12-24T01:54:35",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 7606)",
+      "sha": "24f08065",
+      "capturado_em": "2026-12-24T12:03:12",
       "origem": "playwright"
     },
     {
@@ -1723,9 +2159,9 @@
       "tema": "claro",
       "descricao": "Mensagem não enviada",
       "roteiro": "assistente-nao-enviada",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 6807)",
-      "sha": "5c46de31",
-      "capturado_em": "2026-12-24T01:54:39",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 7606)",
+      "sha": "24f08065",
+      "capturado_em": "2026-12-24T12:03:17",
       "origem": "playwright"
     },
     {
@@ -1744,9 +2180,9 @@
       "tema": "claro",
       "descricao": "Mensagem não enviada",
       "roteiro": "assistente-nao-enviada",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 6807)",
-      "sha": "5c46de31",
-      "capturado_em": "2026-12-24T01:54:30",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 7606)",
+      "sha": "24f08065",
+      "capturado_em": "2026-12-24T12:03:07",
       "origem": "playwright"
     },
     {
@@ -1765,9 +2201,9 @@
       "tema": "claro",
       "descricao": "Assistente pausado, com data para voltar",
       "roteiro": "assistente-pausado",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 6807)",
-      "sha": "5c46de31",
-      "capturado_em": "2026-12-24T01:55:10",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 7606)",
+      "sha": "24f08065",
+      "capturado_em": "2026-12-24T12:03:54",
       "origem": "playwright"
     },
     {
@@ -1786,9 +2222,9 @@
       "tema": "claro",
       "descricao": "Assistente pausado, com data para voltar",
       "roteiro": "assistente-pausado",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 6807)",
-      "sha": "5c46de31",
-      "capturado_em": "2026-12-24T01:55:16",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 7606)",
+      "sha": "24f08065",
+      "capturado_em": "2026-12-24T12:04:01",
       "origem": "playwright"
     },
     {
@@ -1807,9 +2243,9 @@
       "tema": "claro",
       "descricao": "Assistente pausado, com data para voltar",
       "roteiro": "assistente-pausado",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 6807)",
-      "sha": "5c46de31",
-      "capturado_em": "2026-12-24T01:55:19",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 7606)",
+      "sha": "24f08065",
+      "capturado_em": "2026-12-24T12:04:04",
       "origem": "playwright"
     },
     {
@@ -1828,9 +2264,9 @@
       "tema": "claro",
       "descricao": "Assistente pausado, com data para voltar",
       "roteiro": "assistente-pausado",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 6807)",
-      "sha": "5c46de31",
-      "capturado_em": "2026-12-24T01:55:13",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 7606)",
+      "sha": "24f08065",
+      "capturado_em": "2026-12-24T12:03:57",
       "origem": "playwright"
     },
     {
@@ -1849,9 +2285,9 @@
       "tema": "claro",
       "descricao": "Assistente pausado, sem data",
       "roteiro": "assistente-pausado-sem-data",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 6807)",
-      "sha": "5c46de31",
-      "capturado_em": "2026-12-24T01:55:22",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 7606)",
+      "sha": "24f08065",
+      "capturado_em": "2026-12-24T12:04:07",
       "origem": "playwright"
     },
     {
@@ -1870,9 +2306,9 @@
       "tema": "claro",
       "descricao": "Assistente pausado, sem data",
       "roteiro": "assistente-pausado-sem-data",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 6807)",
-      "sha": "5c46de31",
-      "capturado_em": "2026-12-24T01:55:28",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 7606)",
+      "sha": "24f08065",
+      "capturado_em": "2026-12-24T12:04:14",
       "origem": "playwright"
     },
     {
@@ -1891,9 +2327,9 @@
       "tema": "claro",
       "descricao": "Assistente pausado, sem data",
       "roteiro": "assistente-pausado-sem-data",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 6807)",
-      "sha": "5c46de31",
-      "capturado_em": "2026-12-24T01:55:31",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 7606)",
+      "sha": "24f08065",
+      "capturado_em": "2026-12-24T12:04:17",
       "origem": "playwright"
     },
     {
@@ -1912,9 +2348,9 @@
       "tema": "claro",
       "descricao": "Assistente pausado, sem data",
       "roteiro": "assistente-pausado-sem-data",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 6807)",
-      "sha": "5c46de31",
-      "capturado_em": "2026-12-24T01:55:25",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 7606)",
+      "sha": "24f08065",
+      "capturado_em": "2026-12-24T12:04:11",
       "origem": "playwright"
     },
     {
@@ -1935,9 +2371,9 @@
       "tema": "claro",
       "descricao": "Pedido enviado: pensando",
       "roteiro": "assistente-pensando",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 6807)",
-      "sha": "5c46de31",
-      "capturado_em": "2026-12-24T01:51:11",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 7606)",
+      "sha": "24f08065",
+      "capturado_em": "2026-12-24T11:58:55",
       "origem": "playwright"
     },
     {
@@ -1958,9 +2394,9 @@
       "tema": "claro",
       "descricao": "Pedido enviado: pensando",
       "roteiro": "assistente-pensando",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 6807)",
-      "sha": "5c46de31",
-      "capturado_em": "2026-12-24T01:51:19",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 7606)",
+      "sha": "24f08065",
+      "capturado_em": "2026-12-24T11:59:03",
       "origem": "playwright"
     },
     {
@@ -1981,9 +2417,9 @@
       "tema": "claro",
       "descricao": "Pedido enviado: pensando",
       "roteiro": "assistente-pensando",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 6807)",
-      "sha": "5c46de31",
-      "capturado_em": "2026-12-24T01:51:23",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 7606)",
+      "sha": "24f08065",
+      "capturado_em": "2026-12-24T11:59:06",
       "origem": "playwright"
     },
     {
@@ -2004,9 +2440,1201 @@
       "tema": "claro",
       "descricao": "Pedido enviado: pensando",
       "roteiro": "assistente-pensando",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 6807)",
-      "sha": "5c46de31",
-      "capturado_em": "2026-12-24T01:51:15",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 7606)",
+      "sha": "24f08065",
+      "capturado_em": "2026-12-24T11:58:59",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-assistente-planejado-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Assistente",
+      "estado": "planejado",
+      "rfs": [
+        "RF-IA-REGISTRO-001"
+      ],
+      "criterios": [
+        "RF-IA-REGISTRO-001:C08"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Comi o planejado",
+      "roteiro": "assistente-planejado",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 24265)",
+      "sha": "bb0c8f3d",
+      "capturado_em": "2026-12-24T15:03:35",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-assistente-planejado-expanded.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Assistente",
+      "estado": "planejado",
+      "rfs": [
+        "RF-IA-REGISTRO-001"
+      ],
+      "criterios": [
+        "RF-IA-REGISTRO-001:C08"
+      ],
+      "tamanho": "expanded",
+      "tema": "claro",
+      "descricao": "Comi o planejado",
+      "roteiro": "assistente-planejado",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 24265)",
+      "sha": "bb0c8f3d",
+      "capturado_em": "2026-12-24T15:03:42",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-assistente-planejado-large.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Assistente",
+      "estado": "planejado",
+      "rfs": [
+        "RF-IA-REGISTRO-001"
+      ],
+      "criterios": [
+        "RF-IA-REGISTRO-001:C08"
+      ],
+      "tamanho": "large",
+      "tema": "claro",
+      "descricao": "Comi o planejado",
+      "roteiro": "assistente-planejado",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 24265)",
+      "sha": "bb0c8f3d",
+      "capturado_em": "2026-12-24T15:03:45",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-assistente-planejado-medium.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Assistente",
+      "estado": "planejado",
+      "rfs": [
+        "RF-IA-REGISTRO-001"
+      ],
+      "criterios": [
+        "RF-IA-REGISTRO-001:C08"
+      ],
+      "tamanho": "medium",
+      "tema": "claro",
+      "descricao": "Comi o planejado",
+      "roteiro": "assistente-planejado",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 24265)",
+      "sha": "bb0c8f3d",
+      "capturado_em": "2026-12-24T15:03:39",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-assistente-plano-ajustado-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Assistente",
+      "estado": "plano-ajustado",
+      "rfs": [
+        "RF-IA-PLANOS-001"
+      ],
+      "criterios": [
+        "RF-IA-PLANOS-001:C04"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Proposta substituída por outra",
+      "roteiro": "assistente-plano-ajustado",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 24265)",
+      "sha": "bb0c8f3d",
+      "capturado_em": "2026-12-24T15:00:14",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-assistente-plano-ajustado-expanded.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Assistente",
+      "estado": "plano-ajustado",
+      "rfs": [
+        "RF-IA-PLANOS-001"
+      ],
+      "criterios": [
+        "RF-IA-PLANOS-001:C04"
+      ],
+      "tamanho": "expanded",
+      "tema": "claro",
+      "descricao": "Proposta substituída por outra",
+      "roteiro": "assistente-plano-ajustado",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 24265)",
+      "sha": "bb0c8f3d",
+      "capturado_em": "2026-12-24T15:00:23",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-assistente-plano-ajustado-large.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Assistente",
+      "estado": "plano-ajustado",
+      "rfs": [
+        "RF-IA-PLANOS-001"
+      ],
+      "criterios": [
+        "RF-IA-PLANOS-001:C04"
+      ],
+      "tamanho": "large",
+      "tema": "claro",
+      "descricao": "Proposta substituída por outra",
+      "roteiro": "assistente-plano-ajustado",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 24265)",
+      "sha": "bb0c8f3d",
+      "capturado_em": "2026-12-24T15:00:27",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-assistente-plano-ajustado-medium.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Assistente",
+      "estado": "plano-ajustado",
+      "rfs": [
+        "RF-IA-PLANOS-001"
+      ],
+      "criterios": [
+        "RF-IA-PLANOS-001:C04"
+      ],
+      "tamanho": "medium",
+      "tema": "claro",
+      "descricao": "Proposta substituída por outra",
+      "roteiro": "assistente-plano-ajustado",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 24265)",
+      "sha": "bb0c8f3d",
+      "capturado_em": "2026-12-24T15:00:19",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-assistente-plano-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Assistente",
+      "estado": "plano",
+      "rfs": [
+        "RF-IA-PLANOS-001"
+      ],
+      "criterios": [
+        "RF-IA-PLANOS-001:C01",
+        "RF-IA-PLANOS-001:C02"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Proposta de plano de treino",
+      "roteiro": "assistente-plano",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 24265)",
+      "sha": "bb0c8f3d",
+      "capturado_em": "2026-12-24T14:59:38",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-assistente-plano-dependente-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Assistente",
+      "estado": "plano-dependente",
+      "rfs": [
+        "RF-IA-PLANOS-001"
+      ],
+      "criterios": [
+        "RF-IA-PLANOS-001:C12"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Plano para a Lia",
+      "roteiro": "assistente-plano-dependente",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 24265)",
+      "sha": "bb0c8f3d",
+      "capturado_em": "2026-12-24T15:00:49",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-assistente-plano-dependente-expanded.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Assistente",
+      "estado": "plano-dependente",
+      "rfs": [
+        "RF-IA-PLANOS-001"
+      ],
+      "criterios": [
+        "RF-IA-PLANOS-001:C12"
+      ],
+      "tamanho": "expanded",
+      "tema": "claro",
+      "descricao": "Plano para a Lia",
+      "roteiro": "assistente-plano-dependente",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 24265)",
+      "sha": "bb0c8f3d",
+      "capturado_em": "2026-12-24T15:00:58",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-assistente-plano-dependente-large.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Assistente",
+      "estado": "plano-dependente",
+      "rfs": [
+        "RF-IA-PLANOS-001"
+      ],
+      "criterios": [
+        "RF-IA-PLANOS-001:C12"
+      ],
+      "tamanho": "large",
+      "tema": "claro",
+      "descricao": "Plano para a Lia",
+      "roteiro": "assistente-plano-dependente",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 24265)",
+      "sha": "bb0c8f3d",
+      "capturado_em": "2026-12-24T15:01:02",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-assistente-plano-dependente-medium.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Assistente",
+      "estado": "plano-dependente",
+      "rfs": [
+        "RF-IA-PLANOS-001"
+      ],
+      "criterios": [
+        "RF-IA-PLANOS-001:C12"
+      ],
+      "tamanho": "medium",
+      "tema": "claro",
+      "descricao": "Plano para a Lia",
+      "roteiro": "assistente-plano-dependente",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 24265)",
+      "sha": "bb0c8f3d",
+      "capturado_em": "2026-12-24T15:00:53",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-assistente-plano-descartado-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Assistente",
+      "estado": "plano-descartado",
+      "rfs": [
+        "RF-IA-PLANOS-001"
+      ],
+      "criterios": [
+        "RF-IA-PLANOS-001:C08"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Proposta descartada",
+      "roteiro": "assistente-plano-descartado",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 24265)",
+      "sha": "bb0c8f3d",
+      "capturado_em": "2026-12-24T15:01:23",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-assistente-plano-descartado-expanded.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Assistente",
+      "estado": "plano-descartado",
+      "rfs": [
+        "RF-IA-PLANOS-001"
+      ],
+      "criterios": [
+        "RF-IA-PLANOS-001:C08"
+      ],
+      "tamanho": "expanded",
+      "tema": "claro",
+      "descricao": "Proposta descartada",
+      "roteiro": "assistente-plano-descartado",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 24265)",
+      "sha": "bb0c8f3d",
+      "capturado_em": "2026-12-24T15:01:31",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-assistente-plano-descartado-large.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Assistente",
+      "estado": "plano-descartado",
+      "rfs": [
+        "RF-IA-PLANOS-001"
+      ],
+      "criterios": [
+        "RF-IA-PLANOS-001:C08"
+      ],
+      "tamanho": "large",
+      "tema": "claro",
+      "descricao": "Proposta descartada",
+      "roteiro": "assistente-plano-descartado",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 24265)",
+      "sha": "bb0c8f3d",
+      "capturado_em": "2026-12-24T15:01:36",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-assistente-plano-descartado-medium.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Assistente",
+      "estado": "plano-descartado",
+      "rfs": [
+        "RF-IA-PLANOS-001"
+      ],
+      "criterios": [
+        "RF-IA-PLANOS-001:C08"
+      ],
+      "tamanho": "medium",
+      "tema": "claro",
+      "descricao": "Proposta descartada",
+      "roteiro": "assistente-plano-descartado",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 24265)",
+      "sha": "bb0c8f3d",
+      "capturado_em": "2026-12-24T15:01:27",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-assistente-plano-expanded.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Assistente",
+      "estado": "plano",
+      "rfs": [
+        "RF-IA-PLANOS-001"
+      ],
+      "criterios": [
+        "RF-IA-PLANOS-001:C01",
+        "RF-IA-PLANOS-001:C02"
+      ],
+      "tamanho": "expanded",
+      "tema": "claro",
+      "descricao": "Proposta de plano de treino",
+      "roteiro": "assistente-plano",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 24265)",
+      "sha": "bb0c8f3d",
+      "capturado_em": "2026-12-24T14:59:46",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-assistente-plano-expirado-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Assistente",
+      "estado": "plano-expirado",
+      "rfs": [
+        "RF-IA-PLANOS-001"
+      ],
+      "criterios": [
+        "RF-IA-PLANOS-001:C09"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Proposta expirada",
+      "roteiro": "assistente-plano-expirado",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 24265)",
+      "sha": "bb0c8f3d",
+      "capturado_em": "2026-12-24T15:01:06",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-assistente-plano-expirado-expanded.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Assistente",
+      "estado": "plano-expirado",
+      "rfs": [
+        "RF-IA-PLANOS-001"
+      ],
+      "criterios": [
+        "RF-IA-PLANOS-001:C09"
+      ],
+      "tamanho": "expanded",
+      "tema": "claro",
+      "descricao": "Proposta expirada",
+      "roteiro": "assistente-plano-expirado",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 24265)",
+      "sha": "bb0c8f3d",
+      "capturado_em": "2026-12-24T15:01:14",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-assistente-plano-expirado-large.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Assistente",
+      "estado": "plano-expirado",
+      "rfs": [
+        "RF-IA-PLANOS-001"
+      ],
+      "criterios": [
+        "RF-IA-PLANOS-001:C09"
+      ],
+      "tamanho": "large",
+      "tema": "claro",
+      "descricao": "Proposta expirada",
+      "roteiro": "assistente-plano-expirado",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 24265)",
+      "sha": "bb0c8f3d",
+      "capturado_em": "2026-12-24T15:01:19",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-assistente-plano-expirado-medium.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Assistente",
+      "estado": "plano-expirado",
+      "rfs": [
+        "RF-IA-PLANOS-001"
+      ],
+      "criterios": [
+        "RF-IA-PLANOS-001:C09"
+      ],
+      "tamanho": "medium",
+      "tema": "claro",
+      "descricao": "Proposta expirada",
+      "roteiro": "assistente-plano-expirado",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 24265)",
+      "sha": "bb0c8f3d",
+      "capturado_em": "2026-12-24T15:01:10",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-assistente-plano-falha-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Assistente",
+      "estado": "plano-falha",
+      "rfs": [
+        "RF-IA-PLANOS-001"
+      ],
+      "criterios": [
+        "RF-IA-PLANOS-001:C07"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Falha ao salvar o plano",
+      "roteiro": "assistente-plano-falha",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 24265)",
+      "sha": "bb0c8f3d",
+      "capturado_em": "2026-12-24T15:01:40",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-assistente-plano-falha-expanded.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Assistente",
+      "estado": "plano-falha",
+      "rfs": [
+        "RF-IA-PLANOS-001"
+      ],
+      "criterios": [
+        "RF-IA-PLANOS-001:C07"
+      ],
+      "tamanho": "expanded",
+      "tema": "claro",
+      "descricao": "Falha ao salvar o plano",
+      "roteiro": "assistente-plano-falha",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 24265)",
+      "sha": "bb0c8f3d",
+      "capturado_em": "2026-12-24T15:01:48",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-assistente-plano-falha-large.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Assistente",
+      "estado": "plano-falha",
+      "rfs": [
+        "RF-IA-PLANOS-001"
+      ],
+      "criterios": [
+        "RF-IA-PLANOS-001:C07"
+      ],
+      "tamanho": "large",
+      "tema": "claro",
+      "descricao": "Falha ao salvar o plano",
+      "roteiro": "assistente-plano-falha",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 24265)",
+      "sha": "bb0c8f3d",
+      "capturado_em": "2026-12-24T15:01:53",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-assistente-plano-falha-medium.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Assistente",
+      "estado": "plano-falha",
+      "rfs": [
+        "RF-IA-PLANOS-001"
+      ],
+      "criterios": [
+        "RF-IA-PLANOS-001:C07"
+      ],
+      "tamanho": "medium",
+      "tema": "claro",
+      "descricao": "Falha ao salvar o plano",
+      "roteiro": "assistente-plano-falha",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 24265)",
+      "sha": "bb0c8f3d",
+      "capturado_em": "2026-12-24T15:01:44",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-assistente-plano-large.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Assistente",
+      "estado": "plano",
+      "rfs": [
+        "RF-IA-PLANOS-001"
+      ],
+      "criterios": [
+        "RF-IA-PLANOS-001:C01",
+        "RF-IA-PLANOS-001:C02"
+      ],
+      "tamanho": "large",
+      "tema": "claro",
+      "descricao": "Proposta de plano de treino",
+      "roteiro": "assistente-plano",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 24265)",
+      "sha": "bb0c8f3d",
+      "capturado_em": "2026-12-24T14:59:51",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-assistente-plano-medium.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Assistente",
+      "estado": "plano",
+      "rfs": [
+        "RF-IA-PLANOS-001"
+      ],
+      "criterios": [
+        "RF-IA-PLANOS-001:C01",
+        "RF-IA-PLANOS-001:C02"
+      ],
+      "tamanho": "medium",
+      "tema": "claro",
+      "descricao": "Proposta de plano de treino",
+      "roteiro": "assistente-plano",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 24265)",
+      "sha": "bb0c8f3d",
+      "capturado_em": "2026-12-24T14:59:42",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-assistente-plano-recusado-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Assistente",
+      "estado": "plano-recusado",
+      "rfs": [
+        "RF-IA-PLANOS-001"
+      ],
+      "criterios": [
+        "RF-IA-PLANOS-001:C11"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Dor ou lesão: sem plano",
+      "roteiro": "assistente-plano-recusado",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 24265)",
+      "sha": "bb0c8f3d",
+      "capturado_em": "2026-12-24T15:01:56",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-assistente-plano-recusado-expanded.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Assistente",
+      "estado": "plano-recusado",
+      "rfs": [
+        "RF-IA-PLANOS-001"
+      ],
+      "criterios": [
+        "RF-IA-PLANOS-001:C11"
+      ],
+      "tamanho": "expanded",
+      "tema": "claro",
+      "descricao": "Dor ou lesão: sem plano",
+      "roteiro": "assistente-plano-recusado",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 24265)",
+      "sha": "bb0c8f3d",
+      "capturado_em": "2026-12-24T15:02:03",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-assistente-plano-recusado-large.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Assistente",
+      "estado": "plano-recusado",
+      "rfs": [
+        "RF-IA-PLANOS-001"
+      ],
+      "criterios": [
+        "RF-IA-PLANOS-001:C11"
+      ],
+      "tamanho": "large",
+      "tema": "claro",
+      "descricao": "Dor ou lesão: sem plano",
+      "roteiro": "assistente-plano-recusado",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 24265)",
+      "sha": "bb0c8f3d",
+      "capturado_em": "2026-12-24T15:02:06",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-assistente-plano-recusado-medium.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Assistente",
+      "estado": "plano-recusado",
+      "rfs": [
+        "RF-IA-PLANOS-001"
+      ],
+      "criterios": [
+        "RF-IA-PLANOS-001:C11"
+      ],
+      "tamanho": "medium",
+      "tema": "claro",
+      "descricao": "Dor ou lesão: sem plano",
+      "roteiro": "assistente-plano-recusado",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 24265)",
+      "sha": "bb0c8f3d",
+      "capturado_em": "2026-12-24T15:01:59",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-assistente-plano-salvo-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Assistente",
+      "estado": "plano-salvo",
+      "rfs": [
+        "RF-IA-PLANOS-001"
+      ],
+      "criterios": [
+        "RF-IA-PLANOS-001:C06"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Plano salvo",
+      "roteiro": "assistente-plano-salvo",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 24265)",
+      "sha": "bb0c8f3d",
+      "capturado_em": "2026-12-24T15:00:32",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-assistente-plano-salvo-expanded.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Assistente",
+      "estado": "plano-salvo",
+      "rfs": [
+        "RF-IA-PLANOS-001"
+      ],
+      "criterios": [
+        "RF-IA-PLANOS-001:C06"
+      ],
+      "tamanho": "expanded",
+      "tema": "claro",
+      "descricao": "Plano salvo",
+      "roteiro": "assistente-plano-salvo",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 24265)",
+      "sha": "bb0c8f3d",
+      "capturado_em": "2026-12-24T15:00:41",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-assistente-plano-salvo-large.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Assistente",
+      "estado": "plano-salvo",
+      "rfs": [
+        "RF-IA-PLANOS-001"
+      ],
+      "criterios": [
+        "RF-IA-PLANOS-001:C06"
+      ],
+      "tamanho": "large",
+      "tema": "claro",
+      "descricao": "Plano salvo",
+      "roteiro": "assistente-plano-salvo",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 24265)",
+      "sha": "bb0c8f3d",
+      "capturado_em": "2026-12-24T15:00:45",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-assistente-plano-salvo-medium.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Assistente",
+      "estado": "plano-salvo",
+      "rfs": [
+        "RF-IA-PLANOS-001"
+      ],
+      "criterios": [
+        "RF-IA-PLANOS-001:C06"
+      ],
+      "tamanho": "medium",
+      "tema": "claro",
+      "descricao": "Plano salvo",
+      "roteiro": "assistente-plano-salvo",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 24265)",
+      "sha": "bb0c8f3d",
+      "capturado_em": "2026-12-24T15:00:36",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-assistente-refeicao-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Assistente",
+      "estado": "refeicao",
+      "rfs": [
+        "RF-IA-REGISTRO-001"
+      ],
+      "criterios": [
+        "RF-IA-REGISTRO-001:C01",
+        "RF-IA-REGISTRO-001:C02"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Proposta de refeição",
+      "roteiro": "assistente-refeicao",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 24265)",
+      "sha": "bb0c8f3d",
+      "capturado_em": "2026-12-24T15:02:10",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-assistente-refeicao-dependente-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Assistente",
+      "estado": "refeicao-dependente",
+      "rfs": [
+        "RF-IA-REGISTRO-001"
+      ],
+      "criterios": [
+        "RF-IA-REGISTRO-001:C09",
+        "RF-IA-REGISTRO-001:C10"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Refeição da Lia, com aviso de restrição",
+      "roteiro": "assistente-refeicao-dependente",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 24265)",
+      "sha": "bb0c8f3d",
+      "capturado_em": "2026-12-24T15:02:45",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-assistente-refeicao-dependente-expanded.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Assistente",
+      "estado": "refeicao-dependente",
+      "rfs": [
+        "RF-IA-REGISTRO-001"
+      ],
+      "criterios": [
+        "RF-IA-REGISTRO-001:C09",
+        "RF-IA-REGISTRO-001:C10"
+      ],
+      "tamanho": "expanded",
+      "tema": "claro",
+      "descricao": "Refeição da Lia, com aviso de restrição",
+      "roteiro": "assistente-refeicao-dependente",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 24265)",
+      "sha": "bb0c8f3d",
+      "capturado_em": "2026-12-24T15:02:53",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-assistente-refeicao-dependente-large.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Assistente",
+      "estado": "refeicao-dependente",
+      "rfs": [
+        "RF-IA-REGISTRO-001"
+      ],
+      "criterios": [
+        "RF-IA-REGISTRO-001:C09",
+        "RF-IA-REGISTRO-001:C10"
+      ],
+      "tamanho": "large",
+      "tema": "claro",
+      "descricao": "Refeição da Lia, com aviso de restrição",
+      "roteiro": "assistente-refeicao-dependente",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 24265)",
+      "sha": "bb0c8f3d",
+      "capturado_em": "2026-12-24T15:02:58",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-assistente-refeicao-dependente-medium.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Assistente",
+      "estado": "refeicao-dependente",
+      "rfs": [
+        "RF-IA-REGISTRO-001"
+      ],
+      "criterios": [
+        "RF-IA-REGISTRO-001:C09",
+        "RF-IA-REGISTRO-001:C10"
+      ],
+      "tamanho": "medium",
+      "tema": "claro",
+      "descricao": "Refeição da Lia, com aviso de restrição",
+      "roteiro": "assistente-refeicao-dependente",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 24265)",
+      "sha": "bb0c8f3d",
+      "capturado_em": "2026-12-24T15:02:49",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-assistente-refeicao-expanded.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Assistente",
+      "estado": "refeicao",
+      "rfs": [
+        "RF-IA-REGISTRO-001"
+      ],
+      "criterios": [
+        "RF-IA-REGISTRO-001:C01",
+        "RF-IA-REGISTRO-001:C02"
+      ],
+      "tamanho": "expanded",
+      "tema": "claro",
+      "descricao": "Proposta de refeição",
+      "roteiro": "assistente-refeicao",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 24265)",
+      "sha": "bb0c8f3d",
+      "capturado_em": "2026-12-24T15:02:19",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-assistente-refeicao-falha-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Assistente",
+      "estado": "refeicao-falha",
+      "rfs": [
+        "RF-IA-REGISTRO-001"
+      ],
+      "criterios": [
+        "RF-IA-REGISTRO-001:C13"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Falha ao registrar",
+      "roteiro": "assistente-refeicao-falha",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 24265)",
+      "sha": "bb0c8f3d",
+      "capturado_em": "2026-12-24T15:03:19",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-assistente-refeicao-falha-expanded.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Assistente",
+      "estado": "refeicao-falha",
+      "rfs": [
+        "RF-IA-REGISTRO-001"
+      ],
+      "criterios": [
+        "RF-IA-REGISTRO-001:C13"
+      ],
+      "tamanho": "expanded",
+      "tema": "claro",
+      "descricao": "Falha ao registrar",
+      "roteiro": "assistente-refeicao-falha",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 24265)",
+      "sha": "bb0c8f3d",
+      "capturado_em": "2026-12-24T15:03:28",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-assistente-refeicao-falha-large.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Assistente",
+      "estado": "refeicao-falha",
+      "rfs": [
+        "RF-IA-REGISTRO-001"
+      ],
+      "criterios": [
+        "RF-IA-REGISTRO-001:C13"
+      ],
+      "tamanho": "large",
+      "tema": "claro",
+      "descricao": "Falha ao registrar",
+      "roteiro": "assistente-refeicao-falha",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 24265)",
+      "sha": "bb0c8f3d",
+      "capturado_em": "2026-12-24T15:03:32",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-assistente-refeicao-falha-medium.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Assistente",
+      "estado": "refeicao-falha",
+      "rfs": [
+        "RF-IA-REGISTRO-001"
+      ],
+      "criterios": [
+        "RF-IA-REGISTRO-001:C13"
+      ],
+      "tamanho": "medium",
+      "tema": "claro",
+      "descricao": "Falha ao registrar",
+      "roteiro": "assistente-refeicao-falha",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 24265)",
+      "sha": "bb0c8f3d",
+      "capturado_em": "2026-12-24T15:03:24",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-assistente-refeicao-large.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Assistente",
+      "estado": "refeicao",
+      "rfs": [
+        "RF-IA-REGISTRO-001"
+      ],
+      "criterios": [
+        "RF-IA-REGISTRO-001:C01",
+        "RF-IA-REGISTRO-001:C02"
+      ],
+      "tamanho": "large",
+      "tema": "claro",
+      "descricao": "Proposta de refeição",
+      "roteiro": "assistente-refeicao",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 24265)",
+      "sha": "bb0c8f3d",
+      "capturado_em": "2026-12-24T15:02:23",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-assistente-refeicao-marcas-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Assistente",
+      "estado": "refeicao-marcas",
+      "rfs": [
+        "RF-IA-REGISTRO-001"
+      ],
+      "criterios": [
+        "RF-IA-REGISTRO-001:C05",
+        "RF-IA-REGISTRO-001:C06"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Medida padrão e item não encontrado",
+      "roteiro": "assistente-refeicao-marcas",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 24265)",
+      "sha": "bb0c8f3d",
+      "capturado_em": "2026-12-24T15:02:28",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-assistente-refeicao-marcas-expanded.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Assistente",
+      "estado": "refeicao-marcas",
+      "rfs": [
+        "RF-IA-REGISTRO-001"
+      ],
+      "criterios": [
+        "RF-IA-REGISTRO-001:C05",
+        "RF-IA-REGISTRO-001:C06"
+      ],
+      "tamanho": "expanded",
+      "tema": "claro",
+      "descricao": "Medida padrão e item não encontrado",
+      "roteiro": "assistente-refeicao-marcas",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 24265)",
+      "sha": "bb0c8f3d",
+      "capturado_em": "2026-12-24T15:02:36",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-assistente-refeicao-marcas-large.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Assistente",
+      "estado": "refeicao-marcas",
+      "rfs": [
+        "RF-IA-REGISTRO-001"
+      ],
+      "criterios": [
+        "RF-IA-REGISTRO-001:C05",
+        "RF-IA-REGISTRO-001:C06"
+      ],
+      "tamanho": "large",
+      "tema": "claro",
+      "descricao": "Medida padrão e item não encontrado",
+      "roteiro": "assistente-refeicao-marcas",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 24265)",
+      "sha": "bb0c8f3d",
+      "capturado_em": "2026-12-24T15:02:41",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-assistente-refeicao-marcas-medium.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Assistente",
+      "estado": "refeicao-marcas",
+      "rfs": [
+        "RF-IA-REGISTRO-001"
+      ],
+      "criterios": [
+        "RF-IA-REGISTRO-001:C05",
+        "RF-IA-REGISTRO-001:C06"
+      ],
+      "tamanho": "medium",
+      "tema": "claro",
+      "descricao": "Medida padrão e item não encontrado",
+      "roteiro": "assistente-refeicao-marcas",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 24265)",
+      "sha": "bb0c8f3d",
+      "capturado_em": "2026-12-24T15:02:32",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-assistente-refeicao-medium.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Assistente",
+      "estado": "refeicao",
+      "rfs": [
+        "RF-IA-REGISTRO-001"
+      ],
+      "criterios": [
+        "RF-IA-REGISTRO-001:C01",
+        "RF-IA-REGISTRO-001:C02"
+      ],
+      "tamanho": "medium",
+      "tema": "claro",
+      "descricao": "Proposta de refeição",
+      "roteiro": "assistente-refeicao",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 24265)",
+      "sha": "bb0c8f3d",
+      "capturado_em": "2026-12-24T15:02:14",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-assistente-refeicao-registrada-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Assistente",
+      "estado": "refeicao-registrada",
+      "rfs": [
+        "RF-IA-REGISTRO-001"
+      ],
+      "criterios": [
+        "RF-IA-REGISTRO-001:C03"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Refeição registrada",
+      "roteiro": "assistente-refeicao-registrada",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 24265)",
+      "sha": "bb0c8f3d",
+      "capturado_em": "2026-12-24T15:03:02",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-assistente-refeicao-registrada-expanded.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Assistente",
+      "estado": "refeicao-registrada",
+      "rfs": [
+        "RF-IA-REGISTRO-001"
+      ],
+      "criterios": [
+        "RF-IA-REGISTRO-001:C03"
+      ],
+      "tamanho": "expanded",
+      "tema": "claro",
+      "descricao": "Refeição registrada",
+      "roteiro": "assistente-refeicao-registrada",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 24265)",
+      "sha": "bb0c8f3d",
+      "capturado_em": "2026-12-24T15:03:11",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-assistente-refeicao-registrada-large.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Assistente",
+      "estado": "refeicao-registrada",
+      "rfs": [
+        "RF-IA-REGISTRO-001"
+      ],
+      "criterios": [
+        "RF-IA-REGISTRO-001:C03"
+      ],
+      "tamanho": "large",
+      "tema": "claro",
+      "descricao": "Refeição registrada",
+      "roteiro": "assistente-refeicao-registrada",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 24265)",
+      "sha": "bb0c8f3d",
+      "capturado_em": "2026-12-24T15:03:15",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-assistente-refeicao-registrada-medium.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Assistente",
+      "estado": "refeicao-registrada",
+      "rfs": [
+        "RF-IA-REGISTRO-001"
+      ],
+      "criterios": [
+        "RF-IA-REGISTRO-001:C03"
+      ],
+      "tamanho": "medium",
+      "tema": "claro",
+      "descricao": "Refeição registrada",
+      "roteiro": "assistente-refeicao-registrada",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 24265)",
+      "sha": "bb0c8f3d",
+      "capturado_em": "2026-12-24T15:03:07",
       "origem": "playwright"
     },
     {
@@ -2025,9 +3653,9 @@
       "tema": "claro",
       "descricao": "Confirmação reforçada",
       "roteiro": "assistente-reforcada",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 6807)",
-      "sha": "5c46de31",
-      "capturado_em": "2026-12-24T01:52:28",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 7606)",
+      "sha": "24f08065",
+      "capturado_em": "2026-12-24T12:00:25",
       "origem": "playwright"
     },
     {
@@ -2046,9 +3674,9 @@
       "tema": "claro",
       "descricao": "Confirmação reforçada",
       "roteiro": "assistente-reforcada",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 6807)",
-      "sha": "5c46de31",
-      "capturado_em": "2026-12-24T01:52:35",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 7606)",
+      "sha": "24f08065",
+      "capturado_em": "2026-12-24T12:00:31",
       "origem": "playwright"
     },
     {
@@ -2067,9 +3695,9 @@
       "tema": "claro",
       "descricao": "Confirmação reforçada",
       "roteiro": "assistente-reforcada",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 6807)",
-      "sha": "5c46de31",
-      "capturado_em": "2026-12-24T01:52:38",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 7606)",
+      "sha": "24f08065",
+      "capturado_em": "2026-12-24T12:00:34",
       "origem": "playwright"
     },
     {
@@ -2088,9 +3716,9 @@
       "tema": "claro",
       "descricao": "Confirmação reforçada",
       "roteiro": "assistente-reforcada",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 6807)",
-      "sha": "5c46de31",
-      "capturado_em": "2026-12-24T01:52:31",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 7606)",
+      "sha": "24f08065",
+      "capturado_em": "2026-12-24T12:00:28",
       "origem": "playwright"
     },
     {
@@ -2112,9 +3740,9 @@
       "tema": "claro",
       "descricao": "Resposta chegando, com Parar",
       "roteiro": "assistente-respondendo",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 6807)",
-      "sha": "5c46de31",
-      "capturado_em": "2026-12-24T01:51:27",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 7606)",
+      "sha": "24f08065",
+      "capturado_em": "2026-12-24T11:59:10",
       "origem": "playwright"
     },
     {
@@ -2136,9 +3764,9 @@
       "tema": "claro",
       "descricao": "Resposta chegando, com Parar",
       "roteiro": "assistente-respondendo",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 6807)",
-      "sha": "5c46de31",
-      "capturado_em": "2026-12-24T01:51:35",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 7606)",
+      "sha": "24f08065",
+      "capturado_em": "2026-12-24T11:59:17",
       "origem": "playwright"
     },
     {
@@ -2160,9 +3788,9 @@
       "tema": "claro",
       "descricao": "Resposta chegando, com Parar",
       "roteiro": "assistente-respondendo",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 6807)",
-      "sha": "5c46de31",
-      "capturado_em": "2026-12-24T01:51:39",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 7606)",
+      "sha": "24f08065",
+      "capturado_em": "2026-12-24T11:59:21",
       "origem": "playwright"
     },
     {
@@ -2184,9 +3812,9 @@
       "tema": "claro",
       "descricao": "Resposta chegando, com Parar",
       "roteiro": "assistente-respondendo",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 6807)",
-      "sha": "5c46de31",
-      "capturado_em": "2026-12-24T01:51:31",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 7606)",
+      "sha": "24f08065",
+      "capturado_em": "2026-12-24T11:59:14",
       "origem": "playwright"
     },
     {
@@ -2209,9 +3837,9 @@
       "tema": "claro",
       "descricao": "Cartão de resultado com Abrir e Desfazer",
       "roteiro": "assistente-resultado",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 6807)",
-      "sha": "5c46de31",
-      "capturado_em": "2026-12-24T01:51:59",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 24265)",
+      "sha": "bb0c8f3d",
+      "capturado_em": "2026-12-24T14:57:59",
       "origem": "playwright"
     },
     {
@@ -2234,9 +3862,9 @@
       "tema": "claro",
       "descricao": "Cartão de resultado com Abrir e Desfazer",
       "roteiro": "assistente-resultado",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 6807)",
-      "sha": "5c46de31",
-      "capturado_em": "2026-12-24T01:52:06",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 24265)",
+      "sha": "bb0c8f3d",
+      "capturado_em": "2026-12-24T14:58:06",
       "origem": "playwright"
     },
     {
@@ -2259,9 +3887,9 @@
       "tema": "claro",
       "descricao": "Cartão de resultado com Abrir e Desfazer",
       "roteiro": "assistente-resultado",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 6807)",
-      "sha": "5c46de31",
-      "capturado_em": "2026-12-24T01:52:10",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 24265)",
+      "sha": "bb0c8f3d",
+      "capturado_em": "2026-12-24T14:58:09",
       "origem": "playwright"
     },
     {
@@ -2284,9 +3912,9 @@
       "tema": "claro",
       "descricao": "Cartão de resultado com Abrir e Desfazer",
       "roteiro": "assistente-resultado",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 6807)",
-      "sha": "5c46de31",
-      "capturado_em": "2026-12-24T01:52:03",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 24265)",
+      "sha": "bb0c8f3d",
+      "capturado_em": "2026-12-24T14:58:02",
       "origem": "playwright"
     },
     {
@@ -2305,9 +3933,9 @@
       "tema": "claro",
       "descricao": "Conversa retomada do histórico",
       "roteiro": "assistente-retomada",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 6807)",
-      "sha": "5c46de31",
-      "capturado_em": "2026-12-24T01:56:23",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 7606)",
+      "sha": "24f08065",
+      "capturado_em": "2026-12-24T12:11:25",
       "origem": "playwright"
     },
     {
@@ -2326,9 +3954,9 @@
       "tema": "claro",
       "descricao": "Conversa retomada do histórico",
       "roteiro": "assistente-retomada",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 6807)",
-      "sha": "5c46de31",
-      "capturado_em": "2026-12-24T01:56:30",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 7606)",
+      "sha": "24f08065",
+      "capturado_em": "2026-12-24T12:11:32",
       "origem": "playwright"
     },
     {
@@ -2347,9 +3975,9 @@
       "tema": "claro",
       "descricao": "Conversa retomada do histórico",
       "roteiro": "assistente-retomada",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 6807)",
-      "sha": "5c46de31",
-      "capturado_em": "2026-12-24T01:56:33",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 7606)",
+      "sha": "24f08065",
+      "capturado_em": "2026-12-24T12:11:36",
       "origem": "playwright"
     },
     {
@@ -2368,9 +3996,93 @@
       "tema": "claro",
       "descricao": "Conversa retomada do histórico",
       "roteiro": "assistente-retomada",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 6807)",
-      "sha": "5c46de31",
-      "capturado_em": "2026-12-24T01:56:26",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 7606)",
+      "sha": "24f08065",
+      "capturado_em": "2026-12-24T12:11:29",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-assistente-saude-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Assistente",
+      "estado": "saude",
+      "rfs": [
+        "RF-IA-LIMITES-014"
+      ],
+      "criterios": [
+        "RF-IA-LIMITES-014:C02"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Aviso de emergência",
+      "roteiro": "assistente-saude",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 7606)",
+      "sha": "24f08065",
+      "capturado_em": "2026-12-24T12:04:59",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-assistente-saude-expanded.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Assistente",
+      "estado": "saude",
+      "rfs": [
+        "RF-IA-LIMITES-014"
+      ],
+      "criterios": [
+        "RF-IA-LIMITES-014:C02"
+      ],
+      "tamanho": "expanded",
+      "tema": "claro",
+      "descricao": "Aviso de emergência",
+      "roteiro": "assistente-saude",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 7606)",
+      "sha": "24f08065",
+      "capturado_em": "2026-12-24T12:05:06",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-assistente-saude-large.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Assistente",
+      "estado": "saude",
+      "rfs": [
+        "RF-IA-LIMITES-014"
+      ],
+      "criterios": [
+        "RF-IA-LIMITES-014:C02"
+      ],
+      "tamanho": "large",
+      "tema": "claro",
+      "descricao": "Aviso de emergência",
+      "roteiro": "assistente-saude",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 7606)",
+      "sha": "24f08065",
+      "capturado_em": "2026-12-24T12:05:09",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-assistente-saude-medium.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Assistente",
+      "estado": "saude",
+      "rfs": [
+        "RF-IA-LIMITES-014"
+      ],
+      "criterios": [
+        "RF-IA-LIMITES-014:C02"
+      ],
+      "tamanho": "medium",
+      "tema": "claro",
+      "descricao": "Aviso de emergência",
+      "roteiro": "assistente-saude",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 7606)",
+      "sha": "24f08065",
+      "capturado_em": "2026-12-24T12:05:03",
       "origem": "playwright"
     },
     {
@@ -2389,9 +4101,9 @@
       "tema": "claro",
       "descricao": "Sem conexão",
       "roteiro": "assistente-sem-conexao",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 6807)",
-      "sha": "5c46de31",
-      "capturado_em": "2026-12-24T01:54:43",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 7606)",
+      "sha": "24f08065",
+      "capturado_em": "2026-12-24T12:03:22",
       "origem": "playwright"
     },
     {
@@ -2410,9 +4122,9 @@
       "tema": "claro",
       "descricao": "Sem conexão",
       "roteiro": "assistente-sem-conexao",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 6807)",
-      "sha": "5c46de31",
-      "capturado_em": "2026-12-24T01:54:51",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 7606)",
+      "sha": "24f08065",
+      "capturado_em": "2026-12-24T12:03:32",
       "origem": "playwright"
     },
     {
@@ -2431,9 +4143,9 @@
       "tema": "claro",
       "descricao": "Sem conexão",
       "roteiro": "assistente-sem-conexao",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 6807)",
-      "sha": "5c46de31",
-      "capturado_em": "2026-12-24T01:54:56",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 7606)",
+      "sha": "24f08065",
+      "capturado_em": "2026-12-24T12:03:36",
       "origem": "playwright"
     },
     {
@@ -2452,9 +4164,9 @@
       "tema": "claro",
       "descricao": "Sem conexão",
       "roteiro": "assistente-sem-conexao",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 6807)",
-      "sha": "5c46de31",
-      "capturado_em": "2026-12-24T01:54:47",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 7606)",
+      "sha": "24f08065",
+      "capturado_em": "2026-12-24T12:03:27",
       "origem": "playwright"
     },
     {
@@ -2473,9 +4185,9 @@
       "tema": "claro",
       "descricao": "Permissão mudou antes de confirmar",
       "roteiro": "assistente-sem-permissao",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 6807)",
-      "sha": "5c46de31",
-      "capturado_em": "2026-12-24T01:53:47",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 7606)",
+      "sha": "24f08065",
+      "capturado_em": "2026-12-24T12:01:50",
       "origem": "playwright"
     },
     {
@@ -2494,9 +4206,9 @@
       "tema": "claro",
       "descricao": "Permissão mudou antes de confirmar",
       "roteiro": "assistente-sem-permissao",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 6807)",
-      "sha": "5c46de31",
-      "capturado_em": "2026-12-24T01:53:53",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 7606)",
+      "sha": "24f08065",
+      "capturado_em": "2026-12-24T12:01:56",
       "origem": "playwright"
     },
     {
@@ -2515,9 +4227,9 @@
       "tema": "claro",
       "descricao": "Permissão mudou antes de confirmar",
       "roteiro": "assistente-sem-permissao",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 6807)",
-      "sha": "5c46de31",
-      "capturado_em": "2026-12-24T01:53:56",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 7606)",
+      "sha": "24f08065",
+      "capturado_em": "2026-12-24T12:01:59",
       "origem": "playwright"
     },
     {
@@ -2536,9 +4248,9 @@
       "tema": "claro",
       "descricao": "Permissão mudou antes de confirmar",
       "roteiro": "assistente-sem-permissao",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 6807)",
-      "sha": "5c46de31",
-      "capturado_em": "2026-12-24T01:53:50",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 7606)",
+      "sha": "24f08065",
+      "capturado_em": "2026-12-24T12:01:53",
       "origem": "playwright"
     },
     {
@@ -2557,9 +4269,9 @@
       "tema": "claro",
       "descricao": "Ação que só existe na tela",
       "roteiro": "assistente-so-na-tela",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 6807)",
-      "sha": "5c46de31",
-      "capturado_em": "2026-12-24T01:53:35",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 7606)",
+      "sha": "24f08065",
+      "capturado_em": "2026-12-24T12:01:36",
       "origem": "playwright"
     },
     {
@@ -2578,9 +4290,9 @@
       "tema": "claro",
       "descricao": "Ação que só existe na tela",
       "roteiro": "assistente-so-na-tela",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 6807)",
-      "sha": "5c46de31",
-      "capturado_em": "2026-12-24T01:53:41",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 7606)",
+      "sha": "24f08065",
+      "capturado_em": "2026-12-24T12:01:43",
       "origem": "playwright"
     },
     {
@@ -2599,9 +4311,9 @@
       "tema": "claro",
       "descricao": "Ação que só existe na tela",
       "roteiro": "assistente-so-na-tela",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 6807)",
-      "sha": "5c46de31",
-      "capturado_em": "2026-12-24T01:53:44",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 7606)",
+      "sha": "24f08065",
+      "capturado_em": "2026-12-24T12:01:47",
       "origem": "playwright"
     },
     {
@@ -2620,9 +4332,9 @@
       "tema": "claro",
       "descricao": "Ação que só existe na tela",
       "roteiro": "assistente-so-na-tela",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 6807)",
-      "sha": "5c46de31",
-      "capturado_em": "2026-12-24T01:53:38",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 7606)",
+      "sha": "24f08065",
+      "capturado_em": "2026-12-24T12:01:40",
       "origem": "playwright"
     },
     {
@@ -2641,9 +4353,9 @@
       "tema": "claro",
       "descricao": "Conversa apagada",
       "roteiro": "historico-conversas-apagada",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 6807)",
-      "sha": "5c46de31",
-      "capturado_em": "2026-12-24T01:57:05",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 7606)",
+      "sha": "24f08065",
+      "capturado_em": "2026-12-24T12:13:15",
       "origem": "playwright"
     },
     {
@@ -2662,9 +4374,9 @@
       "tema": "claro",
       "descricao": "Conversa apagada",
       "roteiro": "historico-conversas-apagada",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 6807)",
-      "sha": "5c46de31",
-      "capturado_em": "2026-12-24T01:57:13",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 7606)",
+      "sha": "24f08065",
+      "capturado_em": "2026-12-24T12:13:24",
       "origem": "playwright"
     },
     {
@@ -2683,9 +4395,9 @@
       "tema": "claro",
       "descricao": "Conversa apagada",
       "roteiro": "historico-conversas-apagada",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 6807)",
-      "sha": "5c46de31",
-      "capturado_em": "2026-12-24T01:57:17",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 7606)",
+      "sha": "24f08065",
+      "capturado_em": "2026-12-24T12:13:28",
       "origem": "playwright"
     },
     {
@@ -2704,9 +4416,9 @@
       "tema": "claro",
       "descricao": "Conversa apagada",
       "roteiro": "historico-conversas-apagada",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 6807)",
-      "sha": "5c46de31",
-      "capturado_em": "2026-12-24T01:57:09",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 7606)",
+      "sha": "24f08065",
+      "capturado_em": "2026-12-24T12:13:20",
       "origem": "playwright"
     },
     {
@@ -2725,9 +4437,9 @@
       "tema": "claro",
       "descricao": "Apagar uma conversa",
       "roteiro": "historico-conversas-apagar",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 6807)",
-      "sha": "5c46de31",
-      "capturado_em": "2026-12-24T01:56:49",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 7606)",
+      "sha": "24f08065",
+      "capturado_em": "2026-12-24T12:12:59",
       "origem": "playwright"
     },
     {
@@ -2746,9 +4458,9 @@
       "tema": "claro",
       "descricao": "Apagar uma conversa",
       "roteiro": "historico-conversas-apagar",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 6807)",
-      "sha": "5c46de31",
-      "capturado_em": "2026-12-24T01:56:57",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 7606)",
+      "sha": "24f08065",
+      "capturado_em": "2026-12-24T12:13:07",
       "origem": "playwright"
     },
     {
@@ -2767,9 +4479,9 @@
       "tema": "claro",
       "descricao": "Apagar uma conversa",
       "roteiro": "historico-conversas-apagar",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 6807)",
-      "sha": "5c46de31",
-      "capturado_em": "2026-12-24T01:57:00",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 7606)",
+      "sha": "24f08065",
+      "capturado_em": "2026-12-24T12:13:11",
       "origem": "playwright"
     },
     {
@@ -2788,9 +4500,9 @@
       "tema": "claro",
       "descricao": "Apagar uma conversa",
       "roteiro": "historico-conversas-apagar",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 6807)",
-      "sha": "5c46de31",
-      "capturado_em": "2026-12-24T01:56:53",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 7606)",
+      "sha": "24f08065",
+      "capturado_em": "2026-12-24T12:13:03",
       "origem": "playwright"
     },
     {
@@ -2809,9 +4521,9 @@
       "tema": "claro",
       "descricao": "Apagar todas as conversas",
       "roteiro": "historico-conversas-apagar-tudo",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 6807)",
-      "sha": "5c46de31",
-      "capturado_em": "2026-12-24T01:57:21",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 7606)",
+      "sha": "24f08065",
+      "capturado_em": "2026-12-24T12:13:32",
       "origem": "playwright"
     },
     {
@@ -2830,9 +4542,9 @@
       "tema": "claro",
       "descricao": "Apagar todas as conversas",
       "roteiro": "historico-conversas-apagar-tudo",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 6807)",
-      "sha": "5c46de31",
-      "capturado_em": "2026-12-24T01:57:28",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 7606)",
+      "sha": "24f08065",
+      "capturado_em": "2026-12-24T12:13:40",
       "origem": "playwright"
     },
     {
@@ -2851,9 +4563,9 @@
       "tema": "claro",
       "descricao": "Apagar todas as conversas",
       "roteiro": "historico-conversas-apagar-tudo",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 6807)",
-      "sha": "5c46de31",
-      "capturado_em": "2026-12-24T01:57:32",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 7606)",
+      "sha": "24f08065",
+      "capturado_em": "2026-12-24T12:13:44",
       "origem": "playwright"
     },
     {
@@ -2872,9 +4584,9 @@
       "tema": "claro",
       "descricao": "Apagar todas as conversas",
       "roteiro": "historico-conversas-apagar-tudo",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 6807)",
-      "sha": "5c46de31",
-      "capturado_em": "2026-12-24T01:57:25",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 7606)",
+      "sha": "24f08065",
+      "capturado_em": "2026-12-24T12:13:36",
       "origem": "playwright"
     },
     {
@@ -2896,9 +4608,9 @@
       "tema": "claro",
       "descricao": "Conversas guardadas",
       "roteiro": "historico-conversas-lista",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 6807)",
-      "sha": "5c46de31",
-      "capturado_em": "2026-12-24T01:56:36",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 7606)",
+      "sha": "24f08065",
+      "capturado_em": "2026-12-24T12:12:46",
       "origem": "playwright"
     },
     {
@@ -2920,9 +4632,9 @@
       "tema": "claro",
       "descricao": "Conversas guardadas",
       "roteiro": "historico-conversas-lista",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 6807)",
-      "sha": "5c46de31",
-      "capturado_em": "2026-12-24T01:56:42",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 7606)",
+      "sha": "24f08065",
+      "capturado_em": "2026-12-24T12:12:52",
       "origem": "playwright"
     },
     {
@@ -2944,9 +4656,9 @@
       "tema": "claro",
       "descricao": "Conversas guardadas",
       "roteiro": "historico-conversas-lista",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 6807)",
-      "sha": "5c46de31",
-      "capturado_em": "2026-12-24T01:56:45",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 7606)",
+      "sha": "24f08065",
+      "capturado_em": "2026-12-24T12:12:55",
       "origem": "playwright"
     },
     {
@@ -2968,9 +4680,9 @@
       "tema": "claro",
       "descricao": "Conversas guardadas",
       "roteiro": "historico-conversas-lista",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 6807)",
-      "sha": "5c46de31",
-      "capturado_em": "2026-12-24T01:56:39",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 7606)",
+      "sha": "24f08065",
+      "capturado_em": "2026-12-24T12:12:49",
       "origem": "playwright"
     },
     {
@@ -2989,9 +4701,9 @@
       "tema": "claro",
       "descricao": "Nenhuma conversa guardada",
       "roteiro": "historico-conversas-vazia",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 6807)",
-      "sha": "5c46de31",
-      "capturado_em": "2026-12-24T01:57:35",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 7606)",
+      "sha": "24f08065",
+      "capturado_em": "2026-12-24T12:13:47",
       "origem": "playwright"
     },
     {
@@ -3010,9 +4722,9 @@
       "tema": "claro",
       "descricao": "Nenhuma conversa guardada",
       "roteiro": "historico-conversas-vazia",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 6807)",
-      "sha": "5c46de31",
-      "capturado_em": "2026-12-24T01:57:41",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 7606)",
+      "sha": "24f08065",
+      "capturado_em": "2026-12-24T12:13:54",
       "origem": "playwright"
     },
     {
@@ -3031,9 +4743,9 @@
       "tema": "claro",
       "descricao": "Nenhuma conversa guardada",
       "roteiro": "historico-conversas-vazia",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 6807)",
-      "sha": "5c46de31",
-      "capturado_em": "2026-12-24T01:57:44",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 7606)",
+      "sha": "24f08065",
+      "capturado_em": "2026-12-24T12:13:57",
       "origem": "playwright"
     },
     {
@@ -3052,9 +4764,9 @@
       "tema": "claro",
       "descricao": "Nenhuma conversa guardada",
       "roteiro": "historico-conversas-vazia",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 6807)",
-      "sha": "5c46de31",
-      "capturado_em": "2026-12-24T01:57:38",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 7606)",
+      "sha": "24f08065",
+      "capturado_em": "2026-12-24T12:13:50",
       "origem": "playwright"
     }
   ]

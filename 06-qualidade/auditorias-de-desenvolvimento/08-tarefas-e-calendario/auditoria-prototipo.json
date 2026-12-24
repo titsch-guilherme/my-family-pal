@@ -1,7 +1,7 @@
 {
   "modulo": "08-tarefas-e-calendario",
-  "sha": "842e7a703",
-  "gerado_em": "2026-12-24T02:18:34",
+  "sha": "d2bd1607b",
+  "gerado_em": "2026-12-24T03:40:07",
   "tamanhos": [
     "compact",
     "medium",
@@ -11,8 +11,8 @@
   "telas": {
     "AgendasConectadas": {
       "prototipo": "05-design/telas/3-aprovado/tarefas-e-calendario/AgendasConectadas/AgendasConectadas.dc.html",
-      "etapa": "2-em-revisao",
-      "hash": "dbfc544d7366c384",
+      "etapa": "3-aprovado",
+      "hash": "615b329bcd08e528",
       "estados": [
         "lista",
         "vazia",
@@ -22,6 +22,7 @@
         "googleSemPermissao",
         "escolher",
         "agenda",
+        "agendaLink",
         "link",
         "linkIcloud",
         "linkOutlook",
@@ -35,62 +36,21 @@
         "outroAdulto",
         "limite"
       ],
-      "renderizacoes": 80,
+      "renderizacoes": 84,
       "achados": [],
       "aceitos": [],
-      "textos_fora": [
-        {
-          "texto": "Trabalho",
-          "estado": "lista"
-        },
-        {
-          "texto": "Ligada",
-          "estado": "lista"
-        },
-        {
-          "texto": "Feriados",
-          "estado": "lista"
-        },
-        {
-          "texto": "Pessoal",
-          "estado": "lista"
-        },
-        {
-          "texto": "Desligada",
-          "estado": "lista"
-        },
-        {
-          "texto": "Links",
-          "estado": "lista"
-        },
-        {
-          "texto": "iCloud",
-          "estado": "escolherOrigem"
-        },
-        {
-          "texto": "Outlook",
-          "estado": "escolherOrigem"
-        },
-        {
-          "texto": "Reconectar",
-          "estado": "problema"
-        },
-        {
-          "texto": "Aniversários",
-          "estado": "limite"
-        }
-      ],
+      "textos_fora": [],
       "textos": {
-        "catalogo": 93,
-        "dado": 6,
-        "fora": 10
+        "catalogo": 103,
+        "dado": 8,
+        "fora": 0
       },
       "bloqueios": 0
     },
     "CaixaTarefas": {
       "prototipo": "05-design/telas/3-aprovado/tarefas-e-calendario/CaixaTarefas/CaixaTarefas.dc.html",
-      "etapa": "2-em-revisao",
-      "hash": "1377a5b0eb269707",
+      "etapa": "3-aprovado",
+      "hash": "fab39ee69fcb8e59",
       "estados": [
         "lista",
         "vazia",
@@ -103,31 +63,18 @@
       "renderizacoes": 28,
       "achados": [],
       "aceitos": [],
-      "textos_fora": [
-        {
-          "texto": "Título",
-          "estado": "editar"
-        },
-        {
-          "texto": "Repetir",
-          "estado": "editar"
-        },
-        {
-          "texto": "Detalhes",
-          "estado": "editar"
-        }
-      ],
+      "textos_fora": [],
       "textos": {
-        "catalogo": 52,
-        "dado": 1,
-        "fora": 3
+        "catalogo": 56,
+        "dado": 0,
+        "fora": 0
       },
       "bloqueios": 0
     },
     "Calendario": {
       "prototipo": "05-design/telas/3-aprovado/tarefas-e-calendario/Calendario/Calendario.dc.html",
-      "etapa": "2-em-revisao",
-      "hash": "4e2590bcd12199b1",
+      "etapa": "3-aprovado",
+      "hash": "5157780514eed2cf",
       "estados": [
         "mes",
         "mesDia",
@@ -159,79 +106,18 @@
       "renderizacoes": 104,
       "achados": [],
       "aceitos": [],
-      "textos_fora": [
-        {
-          "texto": "Agenda",
-          "estado": "mes"
-        },
-        {
-          "texto": "Mês",
-          "estado": "mes"
-        },
-        {
-          "texto": "Ocupado",
-          "estado": "mes"
-        },
-        {
-          "texto": "Natação",
-          "estado": "mes"
-        },
-        {
-          "texto": "Filtrar",
-          "estado": "mes"
-        },
-        {
-          "texto": "Modo",
-          "estado": "mes"
-        },
-        {
-          "texto": "Anterior",
-          "estado": "mes"
-        },
-        {
-          "texto": "Natal",
-          "estado": "mes"
-        },
-        {
-          "texto": "Escola",
-          "estado": "semana"
-        },
-        {
-          "texto": "Trabalho",
-          "estado": "filtro"
-        },
-        {
-          "texto": "Feriados",
-          "estado": "filtro"
-        },
-        {
-          "texto": "Refeições",
-          "estado": "filtro"
-        },
-        {
-          "texto": "Próximos",
-          "estado": "busca"
-        },
-        {
-          "texto": "Passados",
-          "estado": "busca"
-        },
-        {
-          "texto": "Lembretes",
-          "estado": "menu"
-        }
-      ],
+      "textos_fora": [],
       "textos": {
-        "catalogo": 206,
-        "dado": 22,
-        "fora": 15
+        "catalogo": 219,
+        "dado": 24,
+        "fora": 0
       },
       "bloqueios": 0
     },
     "Cronometro": {
       "prototipo": "05-design/telas/3-aprovado/tarefas-e-calendario/Cronometro/Cronometro.dc.html",
-      "etapa": "2-em-revisao",
-      "hash": "3c2aaf16a908e9b3",
+      "etapa": "3-aprovado",
+      "hash": "754e7beca8059afe",
       "estados": [
         "pronto",
         "contando",
@@ -244,27 +130,18 @@
       "renderizacoes": 28,
       "achados": [],
       "aceitos": [],
-      "textos_fora": [
-        {
-          "texto": "Começar",
-          "estado": "pronto"
-        },
-        {
-          "texto": "contando",
-          "estado": "semDuracao"
-        }
-      ],
+      "textos_fora": [],
       "textos": {
-        "catalogo": 26,
-        "dado": 2,
-        "fora": 2
+        "catalogo": 29,
+        "dado": 1,
+        "fora": 0
       },
       "bloqueios": 0
     },
     "Estrelas": {
       "prototipo": "05-design/telas/3-aprovado/tarefas-e-calendario/Estrelas/Estrelas.dc.html",
-      "etapa": "2-em-revisao",
-      "hash": "0d4e02715eb53394",
+      "etapa": "3-aprovado",
+      "hash": "882f5245506506e9",
       "estados": [
         "saldo",
         "reservadas",
@@ -278,31 +155,18 @@
       "renderizacoes": 32,
       "achados": [],
       "aceitos": [],
-      "textos_fora": [
-        {
-          "texto": "Estrelas",
-          "estado": "saldo"
-        },
-        {
-          "texto": "Dar",
-          "estado": "ajustar"
-        },
-        {
-          "texto": "Tirar",
-          "estado": "ajustar"
-        }
-      ],
+      "textos_fora": [],
       "textos": {
-        "catalogo": 59,
-        "dado": 5,
-        "fora": 3
+        "catalogo": 64,
+        "dado": 3,
+        "fora": 0
       },
       "bloqueios": 0
     },
     "FormularioEvento": {
       "prototipo": "05-design/telas/3-aprovado/tarefas-e-calendario/FormularioEvento/FormularioEvento.dc.html",
-      "etapa": "2-em-revisao",
-      "hash": "6fe62d51289a93c7",
+      "etapa": "3-aprovado",
+      "hash": "f93f89bc534851d1",
       "estados": [
         "novo",
         "preenchido",
@@ -319,67 +183,18 @@
       "renderizacoes": 44,
       "achados": [],
       "aceitos": [],
-      "textos_fora": [
-        {
-          "texto": "Título",
-          "estado": "novo"
-        },
-        {
-          "texto": "Fim",
-          "estado": "novo"
-        },
-        {
-          "texto": "Repetir",
-          "estado": "novo"
-        },
-        {
-          "texto": "Lembrete",
-          "estado": "novo"
-        },
-        {
-          "texto": "Detalhes",
-          "estado": "novo"
-        },
-        {
-          "texto": "Local",
-          "estado": "novo"
-        },
-        {
-          "texto": "Notas",
-          "estado": "novo"
-        },
-        {
-          "texto": "Participantes",
-          "estado": "novo"
-        },
-        {
-          "texto": "dias",
-          "estado": "repetir"
-        },
-        {
-          "texto": "meses",
-          "estado": "repetir"
-        },
-        {
-          "texto": "anos",
-          "estado": "repetir"
-        },
-        {
-          "texto": "Lembretes",
-          "estado": "lembretes"
-        }
-      ],
+      "textos_fora": [],
       "textos": {
-        "catalogo": 71,
-        "dado": 20,
-        "fora": 12
+        "catalogo": 85,
+        "dado": 18,
+        "fora": 0
       },
       "bloqueios": 0
     },
     "FormularioTarefa": {
       "prototipo": "05-design/telas/3-aprovado/tarefas-e-calendario/FormularioTarefa/FormularioTarefa.dc.html",
-      "etapa": "2-em-revisao",
-      "hash": "507f9f9a0d3f9298",
+      "etapa": "3-aprovado",
+      "hash": "2a9f279da05da627",
       "estados": [
         "rotina",
         "rotinaPreenchida",
@@ -409,127 +224,18 @@
       "renderizacoes": 96,
       "achados": [],
       "aceitos": [],
-      "textos_fora": [
-        {
-          "texto": "Título",
-          "estado": "rotina"
-        },
-        {
-          "texto": "dias",
-          "estado": "rotina"
-        },
-        {
-          "texto": "Manhã",
-          "estado": "rotina"
-        },
-        {
-          "texto": "Tarde",
-          "estado": "rotina"
-        },
-        {
-          "texto": "Noite",
-          "estado": "rotina"
-        },
-        {
-          "texto": "Ícones",
-          "estado": "icone"
-        },
-        {
-          "texto": "Dentes",
-          "estado": "icone"
-        },
-        {
-          "texto": "Cama",
-          "estado": "icone"
-        },
-        {
-          "texto": "Livro",
-          "estado": "icone"
-        },
-        {
-          "texto": "Planta",
-          "estado": "icone"
-        },
-        {
-          "texto": "Lixo",
-          "estado": "icone"
-        },
-        {
-          "texto": "Limpeza",
-          "estado": "icone"
-        },
-        {
-          "texto": "Carro",
-          "estado": "icone"
-        },
-        {
-          "texto": "Conserto",
-          "estado": "icone"
-        },
-        {
-          "texto": "Compras",
-          "estado": "icone"
-        },
-        {
-          "texto": "Encomenda",
-          "estado": "icone"
-        },
-        {
-          "texto": "Brinquedos",
-          "estado": "icone"
-        },
-        {
-          "texto": "Comida",
-          "estado": "icone"
-        },
-        {
-          "texto": "Presente",
-          "estado": "icone"
-        },
-        {
-          "texto": "Estrelas",
-          "estado": "mais"
-        },
-        {
-          "texto": "Livre",
-          "estado": "domestica"
-        },
-        {
-          "texto": "Repetir",
-          "estado": "domestica"
-        },
-        {
-          "texto": "meses",
-          "estado": "repetirData"
-        },
-        {
-          "texto": "anos",
-          "estado": "repetirData"
-        },
-        {
-          "texto": "Intervalo",
-          "estado": "repetirConclusao"
-        },
-        {
-          "texto": "Revezar",
-          "estado": "cadaUm"
-        },
-        {
-          "texto": "Mudar",
-          "estado": "alcanceRepeticao"
-        }
-      ],
+      "textos_fora": [],
       "textos": {
-        "catalogo": 127,
-        "dado": 20,
-        "fora": 27
+        "catalogo": 161,
+        "dado": 17,
+        "fora": 0
       },
       "bloqueios": 0
     },
     "Habito": {
       "prototipo": "05-design/telas/3-aprovado/tarefas-e-calendario/Habito/Habito.dc.html",
-      "etapa": "2-em-revisao",
-      "hash": "7c65128c32cdeeed",
+      "etapa": "3-aprovado",
+      "hash": "8778a082059daf36",
       "estados": [
         "mes",
         "hojePorFazer",
@@ -543,39 +249,18 @@
       "renderizacoes": 32,
       "achados": [],
       "aceitos": [],
-      "textos_fora": [
-        {
-          "texto": "Devocional",
-          "estado": "mes"
-        },
-        {
-          "texto": "seguidas",
-          "estado": "mes"
-        },
-        {
-          "texto": "dias",
-          "estado": "mes"
-        },
-        {
-          "texto": "Treinar",
-          "estado": "hojePorFazer"
-        },
-        {
-          "texto": "seguida",
-          "estado": "recomeco"
-        }
-      ],
+      "textos_fora": [],
       "textos": {
-        "catalogo": 101,
-        "dado": 8,
-        "fora": 5
+        "catalogo": 105,
+        "dado": 9,
+        "fora": 0
       },
       "bloqueios": 0
     },
     "Lembretes": {
       "prototipo": "05-design/telas/3-aprovado/tarefas-e-calendario/Lembretes/Lembretes.dc.html",
-      "etapa": "2-em-revisao",
-      "hash": "36eca9cfc03bb075",
+      "etapa": "3-aprovado",
+      "hash": "4665b9e03f5c1f21",
       "estados": [
         "oferta",
         "ligados",
@@ -591,31 +276,18 @@
       "renderizacoes": 40,
       "achados": [],
       "aceitos": [],
-      "textos_fora": [
-        {
-          "texto": "Título",
-          "estado": "oferta"
-        },
-        {
-          "texto": "Lembretes",
-          "estado": "ligados"
-        },
-        {
-          "texto": "Eventos",
-          "estado": "ligados"
-        }
-      ],
+      "textos_fora": [],
       "textos": {
-        "catalogo": 45,
-        "dado": 1,
-        "fora": 3
+        "catalogo": 48,
+        "dado": 0,
+        "fora": 0
       },
       "bloqueios": 0
     },
     "QuadroTarefas": {
       "prototipo": "05-design/telas/3-aprovado/tarefas-e-calendario/QuadroTarefas/QuadroTarefas.dc.html",
-      "etapa": "2-em-revisao",
-      "hash": "267ede29411da06c",
+      "etapa": "3-aprovado",
+      "hash": "97ae5a33d5fdb76e",
       "estados": [
         "hoje",
         "membro",
@@ -640,6 +312,8 @@
         "acoesRotina",
         "acoesUnica",
         "acoesLivre",
+        "acoesPega",
+        "acoesPulada",
         "acoesDia",
         "pulada",
         "excluir",
@@ -655,114 +329,21 @@
         "dependente",
         "dependenteAcoes"
       ],
-      "renderizacoes": 148,
+      "renderizacoes": 156,
       "achados": [],
       "aceitos": [],
-      "textos_fora": [
-        {
-          "texto": "Livres",
-          "estado": "hoje"
-        },
-        {
-          "texto": "estrelas",
-          "estado": "hoje"
-        },
-        {
-          "texto": "Manhã",
-          "estado": "hoje"
-        },
-        {
-          "texto": "Treinar",
-          "estado": "hoje"
-        },
-        {
-          "texto": "Noite",
-          "estado": "hoje"
-        },
-        {
-          "texto": "Devocional",
-          "estado": "hoje"
-        },
-        {
-          "texto": "Tarde",
-          "estado": "hoje"
-        },
-        {
-          "texto": "estrela",
-          "estado": "hoje"
-        },
-        {
-          "texto": "Filtrar",
-          "estado": "hoje"
-        },
-        {
-          "texto": "Anterior",
-          "estado": "hoje"
-        },
-        {
-          "texto": "Uma",
-          "estado": "vazio"
-        },
-        {
-          "texto": "rotina",
-          "estado": "vazio"
-        },
-        {
-          "texto": "Devolver",
-          "estado": "pega"
-        },
-        {
-          "texto": "Revezamento",
-          "estado": "amanha"
-        },
-        {
-          "texto": "(feita)",
-          "estado": "semana"
-        },
-        {
-          "texto": "Concluídas",
-          "estado": "filtro"
-        },
-        {
-          "texto": "Puladas",
-          "estado": "filtro"
-        },
-        {
-          "texto": "Desmarcar",
-          "estado": "acoesDia"
-        },
-        {
-          "texto": "Pulada",
-          "estado": "pulada"
-        },
-        {
-          "texto": "Rotina",
-          "estado": "adicionar"
-        },
-        {
-          "texto": "Estrelas",
-          "estado": "menu"
-        },
-        {
-          "texto": "Recompensas",
-          "estado": "menu"
-        },
-        {
-          "texto": "Lembretes",
-          "estado": "menu"
-        }
-      ],
+      "textos_fora": [],
       "textos": {
-        "catalogo": 218,
-        "dado": 15,
-        "fora": 23
+        "catalogo": 246,
+        "dado": 13,
+        "fora": 0
       },
       "bloqueios": 0
     },
     "Recompensas": {
       "prototipo": "05-design/telas/3-aprovado/tarefas-e-calendario/Recompensas/Recompensas.dc.html",
-      "etapa": "2-em-revisao",
-      "hash": "25f351942513dc2a",
+      "etapa": "3-aprovado",
+      "hash": "9cc12bc7f6f3f6ca",
       "estados": [
         "lista",
         "vazia",
@@ -784,48 +365,19 @@
       "renderizacoes": 64,
       "achados": [],
       "aceitos": [],
-      "textos_fora": [
-        {
-          "texto": "Recompensas",
-          "estado": "lista"
-        },
-        {
-          "texto": "estrelas",
-          "estado": "lista"
-        },
-        {
-          "texto": "Resgatar",
-          "estado": "lista"
-        },
-        {
-          "texto": "Título",
-          "estado": "nova"
-        },
-        {
-          "texto": "Pedidos",
-          "estado": "pedidos"
-        },
-        {
-          "texto": "Aceitar",
-          "estado": "pedidos"
-        },
-        {
-          "texto": "Pedir",
-          "estado": "dependente"
-        }
-      ],
+      "textos_fora": [],
       "textos": {
-        "catalogo": 73,
-        "dado": 4,
-        "fora": 7
+        "catalogo": 81,
+        "dado": 3,
+        "fora": 0
       },
       "bloqueios": 0
     }
   },
   "resumo": {
     "telas": 11,
-    "estados": 174,
-    "renderizacoes": 696,
+    "estados": 177,
+    "renderizacoes": 708,
     "bloqueios": 0,
     "aceitos": 0,
     "por_checagem": {
@@ -836,9 +388,9 @@
       "estado": 0
     },
     "textos": {
-      "catalogo": 1071,
-      "dado": 104,
-      "fora": 110
+      "catalogo": 1197,
+      "dado": 96,
+      "fora": 0
     }
   }
 }

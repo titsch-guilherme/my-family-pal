@@ -1,7 +1,7 @@
 // Rules of the conversation and of one talk, without a screen or a network (RF-IA-CONVERSA-011 to -013).
 import { describe, expect, it, vi } from 'vitest';
 import { createTalk } from '../src/application/talk.ts';
-import type { AssistantGateway } from '../src/domain/assistant-gateway.ts';
+import { ConversationGoneError, type AssistantGateway } from '../src/domain/assistant-gateway.ts';
 import { asked, cut, EMPTY_CONVERSATION, readAgain, received, requestOf, THINKING, type AnswerEvent, type Conversation, type NoticePart } from '../src/domain/conversation.ts';
 
 const RATE: NoticePart = { type: 'notice', kind: 'limit', messageKey: 'assistant.error.rate' };
@@ -71,6 +71,8 @@ const gatewayWith = (send: AssistantGateway['send'], more: Partial<AssistantGate
   deleteConversation: () => Promise.resolve(),
   deleteAllConversations: () => Promise.resolve(),
   decide: () => Promise.resolve('confirmed'),
+  undo: () => Promise.resolve('done'),
+  rate: () => Promise.resolve(),
   stop: () => Promise.resolve(),
   send,
   ...more,
@@ -78,6 +80,41 @@ const gatewayWith = (send: AssistantGateway['send'], more: Partial<AssistantGate
 const REQUEST = { clientMessageId: 'q1', text: 'oi', locale: 'pt-BR' } as const;
 
 describe('talk', () => {
+  it('sends the ratings in the order of the touches, and goes back when one does not arrive', async () => {
+    const sent: unknown[] = [];
+    const first = Promise.withResolvers<void>();
+    const rate = (_c: string, _m: string, feedback: object) => {
+      sent.push(feedback);
+      return sent.length === 1 ? first.promise : Promise.reject(new Error('offline'));
+    };
+    const answered: Conversation = { conversationId: 'c1', messages: [{ messageId: 'a', role: 'assistant', state: 'complete', parts: [{ type: 'text', text: 'Oi.' }] }] };
+    const talk = createTalk(gatewayWith(async function* () {}, { rate }), answered);
+    void talk.rate('a', { rating: 'helped' });
+    const second = talk.rate('a', {});
+    await Promise.resolve();
+    expect(talk.current().messages[0]).not.toHaveProperty('rating');
+    expect(sent).toEqual([{ rating: 'helped' }]);
+    first.resolve();
+    await second;
+    expect(sent).toEqual([{ rating: 'helped' }, {}]);
+    expect(talk.current()).toMatchObject({ notRated: 'a', messages: [{ rating: 'helped' }] });
+  });
+
+  it('keeps the last rating when only the one before it does not arrive', async () => {
+    const first = Promise.withResolvers<void>();
+    let calls = 0;
+    const rate = () => (calls++ === 0 ? first.promise : Promise.resolve());
+    const answered: Conversation = { conversationId: 'c1', messages: [{ messageId: 'a', role: 'assistant', state: 'complete', parts: [{ type: 'text', text: 'Oi.' }] }] };
+    const talk = createTalk(gatewayWith(async function* () {}, { rate }), answered);
+    void talk.rate('a', { rating: 'helped' });
+    const second = talk.rate('a', { rating: 'not_helped' });
+    first.reject(new Error('offline'));
+    await second;
+    expect(calls).toBe(2);
+    expect(talk.current()).toMatchObject({ messages: [{ rating: 'not_helped' }] });
+    expect(talk.current().notRated).toBeUndefined();
+  });
+
   it('keeps the conversation of the first answer in the next request', async () => {
     const send = vi.fn(async function* (): AsyncGenerator<AnswerEvent> {
       yield STARTED;
@@ -108,6 +145,52 @@ describe('talk', () => {
     );
     await talk.ask(REQUEST);
     expect(talk.current().messages).toMatchObject([{ messageId: 'q1', state: 'not_sent' }]);
+  });
+
+  it('sends again in a new conversation what the service refused because the old one was deleted', async () => {
+    const asked: (string | undefined)[] = [];
+    const talk = createTalk(
+      gatewayWith(async function* ({ conversationId }) {
+        asked.push(conversationId);
+        if (conversationId) throw new ConversationGoneError();
+        yield { ...STARTED, conversationId: 'c2' };
+        yield { type: 'message.completed', messageId: 'a1', state: 'complete' };
+      }),
+      { conversationId: 'c1', messages: [{ messageId: 'old', role: 'user', state: 'complete', parts: [{ type: 'text', text: 'antes' }] }] },
+    );
+    await talk.ask(REQUEST);
+    expect(talk.current()).toMatchObject({ messages: [{ messageId: 'q1', state: 'not_sent' }] });
+    expect(talk.current().messages).toHaveLength(1);
+    await talk.ask(REQUEST);
+    expect(asked).toEqual(['c1', undefined]);
+    expect(talk.current()).toMatchObject({ conversationId: 'c2', messages: [{ messageId: 'q1', state: 'complete' }, { messageId: 'a1' }] });
+  });
+
+  it('lets go of a request the service had taken before the person deleted the conversation', async () => {
+    let lost = false;
+    const talk = createTalk(
+      gatewayWith(async function* () {
+        // The connection falls before the first event; then the conversation is deleted on another device.
+        if (lost) throw new ConversationGoneError();
+        lost = true;
+        throw new Error('offline');
+      }),
+    );
+    await talk.ask(REQUEST);
+    expect(talk.current().messages).toMatchObject([{ messageId: 'q1', state: 'not_sent' }]);
+    await talk.ask(REQUEST);
+    expect(talk.current()).toEqual({ messages: [] });
+  });
+
+  it('is empty when the conversation read again is no longer kept, and stays when it only cannot be read', async () => {
+    let failure: Error = new Error('503');
+    const cutThere: Conversation = { conversationId: 'c1', outdated: true, messages: [{ messageId: 'a1', role: 'assistant', state: 'interrupted', parts: [] }] };
+    const talk = createTalk(gatewayWith(async function* () {}, { conversation: () => Promise.reject(failure) }), cutThere);
+    await expect(talk.reload()).rejects.toThrow('503');
+    expect(talk.current()).toEqual(cutThere);
+    failure = new ConversationGoneError();
+    await talk.reload();
+    expect(talk.current()).toEqual(EMPTY_CONVERSATION);
   });
 
   describe('stopped before the service says which answer it is', () => {

@@ -78,8 +78,8 @@ Cenário: Vários dias sem marcar
 
 Cenário: Não entra nas pendências
   Dado que a rotina de ontem ficou em branco
-  Quando a pessoa liga "Atrasadas" no filtro
-  Então a rotina não aparece entre as atrasadas
+  Quando a pessoa liga "Pendentes" no filtro
+  Então a rotina não aparece entre as pendentes
 
 Cenário: Sem aviso
   Dado que a parte do dia da rotina terminou e ela não foi feita

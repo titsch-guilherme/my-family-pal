@@ -95,12 +95,20 @@ export class MemoryConversationRepository implements ConversationRepository {
     return Promise.resolve(true);
   }
 
-  finishAction(userId: string, action: PendingAction, answer: Message): Promise<void> {
+  finishAction(userId: string, action: PendingAction, answer: Message, updatedAt?: string): Promise<void> {
     const key = `${userId} ${action.pendingActionId}`;
     if (this.#actions.get(key)?.state !== 'confirmed') return Promise.resolve();
     this.#actions.set(key, action);
     const current = this.#byUser.get(userId)?.get(action.conversationId);
-    if (current) this.#write(userId, current, answer);
+    const waitsAgain = action.state === 'pending' && current?.updatedAt === updatedAt;
+    if (current) this.#write(userId, { ...current, ...(waitsAgain ? { pendingActionId: action.pendingActionId } : {}) }, answer);
+    return Promise.resolve();
+  }
+
+  markUndone(userId: string, conversationId: string, actionId: string): Promise<void> {
+    const found = this.#byUser.get(userId)?.get(conversationId);
+    const parts = (each: Message) => each.parts.map((part) => (part.type === 'result_card' && part.actionId === actionId ? { ...part, undo: { state: 'done' } } : part));
+    if (found) this.put(userId, { ...found, messages: found.messages.map((each) => ({ ...each, parts: parts(each) })) });
     return Promise.resolve();
   }
 

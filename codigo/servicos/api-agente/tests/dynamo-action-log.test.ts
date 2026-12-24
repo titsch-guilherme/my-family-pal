@@ -34,6 +34,17 @@ describe('DynamoActionLog', () => {
     expect(await log.list({ familyId: 'f', memberId: 'lia' }, { after: '2026-01-01', limit: 5 })).toEqual([record(1, { targetMemberId: 'lia' })]);
   });
 
+  it('finds a change of the person who asked, with how to undo it', async () => {
+    const log = new DynamoActionLog(new FakeTable([]), 'agente');
+    const undoable = record(1, { targetMemberId: 'lia', undo: { command: { service: 'health', name: 'DeleteProgressEntry', body: { entryId: 'e' } }, until: record(11).occurredAt } });
+    await log.write(undoable);
+    expect(await log.find('g', 'A001')).toEqual(undoable);
+    expect(await log.find('m', 'A001')).toBeUndefined();
+    expect(await log.find('g', 'A002')).toBeUndefined();
+    await log.write({ ...undoable, undoneAt: record(2).occurredAt });
+    expect(await log.list({ familyId: 'f', memberId: 'lia' }, { after: '2026-01-01', limit: 5 })).toMatchObject([{ undoneAt: record(2).occurredAt }]);
+  });
+
   it('lists newest first across pages, without lookups, unfinished ones, or anything out of the period', async () => {
     const log = new DynamoActionLog(new FakeTable([]), 'agente');
     for (let n = 0; n < 120; n += 1) await log.write(record(n, n % 2 ? {} : { outcome: undefined as never }));

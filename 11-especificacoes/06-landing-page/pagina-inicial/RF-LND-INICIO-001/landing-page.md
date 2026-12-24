@@ -7,8 +7,8 @@ rf: RF-LND-INICIO-001
 componente: landing-page
 deriva_de: [01-requisitos-funcionais/06-landing-page/capacidades/pagina-inicial/historias-de-usuario, 10-revisoes-de-requisitos/06-landing-page]
 afeta: [landing-page]
-base: 6c08b557b6bb6f81
-atualizado: 2026-12-16
+base: 0b995d27ca31e872
+atualizado: 2026-12-23
 ---
 
 # RF-LND-INICIO-001 · landing-page — Cabeçalho: logotipo, navegação, idioma e "Entrar"
@@ -321,6 +321,15 @@ Variante no código: prop `variant`/`size`. Bloco que "falta" é implementado (o
 - **DEC-466** (2026-12-14): **Web: o perfil do membro segue a regra do app para leitura que falha.** A leitura do perfil (`QRY-GetMemberProfile`) era a única do app com `retry: false`, sem motivo registrado, desde a primeira versão do módulo. Em dev com a cota de Lambda em 5, uma resposta 5xx do serviço ocupado deixava "Não foi possível carreg…
 - **DEC-467** (2026-12-14): **Web, tela do treino: a leitura que confirma uma alteração tem de ser mais nova que a do começo.** Achado da jornada 05 contra dev depois do PR 173 (1 falha em 3 execuções): superset feito e desfeito em seguida, e a troca de exercício seguinte foi salva com o superset de volta. A tela guarda o que salvou até a leit…
 - **DEC-569** (2026-12-17): **Três respostas do responsável sobre testes e divergências da execução de treino.** (1) Três casos deixam de pedir captura e seguem com o teste mockado, porque não têm desenho próprio: registrar pela tecla de envio (RF-SAU-EXECUCAO-002 C04), fim do descanso em segundo plano (RF-SAU-EXECUCAO-004 C03) e movimento red…
+- **DEC-619** (2026-12-17): **O serviço diz ao app de qual família a pessoa foi removida.** `GetMyContext` ganha o campo opcional `removedFromFamilyName`, com o nome que a família tinha na hora. Ele só vem para quem foi removido por outra pessoa e está sem família, e some quando ela cria ou entra em outra. Quem sai por conta própria não o rece…
+- **DEC-644** (2026-12-17): **Aviso ao sair do treino no web com algo ainda sendo salvo.** Cada mudança da sessão aparece na tela na hora e vai ao serviço depois, em fila, e nada da sessão fica no navegador (cr01 SAU-007). Fechar ou recarregar a aba nesse intervalo perdia o que ainda estava na fila. Enquanto houver mudança a caminho, o navegad…
+- **DEC-720** (2026-12-18): (Faixa DEC-720 a DEC-729 da thread do aviso a quem é removido.) **A recusa do serviço por falta de permissão continua com o erro genérico nos três apps.** Quando uma ação volta com 403 (por exemplo, a pessoa deixou de ser administradora com a tela aberta), o app mostra o mesmo texto de erro de hoje; não há texto pró…
+- **DEC-721** (2026-12-18): **A mensagem do convite traz o nome da família.** O texto `share.message` do catálogo passa a ser "{inviter} convidou você para a família {family} no My Family Pal. Toque para entrar: {link}" (en-US: "{inviter} invited you to join {family} on My Family Pal. Tap to join: {link}"), como pede o RF-IDF-CONVITE-002 C01.…
+- **DEC-743** (2026-12-18): **Meta sugerida agora, num PR próprio (gatilho da DEC-070 cumprido).** O `servico-saude` já publica peso, objetivo e perfil de saúde, então o adiamento do item 2 da DEC-070 acaba: `RF-ALI-MACRO-010` e `-012` entram em PRs próprios, lendo peso e objetivo da Saúde, e a tela de ver a meta no web chega a 95% com a linha…
+- **DEC-745** (2026-12-18): **Meta sugerida: o caso "Meta manual" do web fica para o PR do web.** Estende a DEC-070 só ao caso `RF-ALI-MACRO-012` C02 no `web-app`: o PR do serviço muda os contratos da meta sugerida, o portão conta o web como afetado e cobraria a captura do caso, que chega no PR do web (branch `claude/meta-sugerida-web-u09xzi`,…
+- **DEC-901** (2026-12-20): **ADR-0078 nos apps: a saúde começa pelo fim do treino, a alimentação pelo diário.** Na saúde, web, Android e iPhone trocam primeiro a janela de 30 s do fim do treino (sessão salva ou descartada, treino em andamento, treino e plano atualizados) pela leitura até a versão; as outras telas da saúde passam depois, uma d…
+- **DEC-931** (2026-12-20): **O PR 392 entra com o portão bloqueado só pela suíte E2E do 03 no web.** A jornada 12 do 03, e também a 01 do 00, falham contra dev com "Não foi possível carregar os membros" logo depois de aceitar um convite. A correção desse defeito está no próprio PR, no gateway da família, e o E2E roda contra o que está publica…
+- **DEC-932** (2026-12-20): **O PR 396 entra com o portão bloqueado só pela jornada 12 do 03 no web.** O PR corrige o que a jornada acusa depois do aceite do convite (a tela relê o contexto da conta antes de ir ao Início), e o E2E roda contra o que está publicado, então a jornada só passa depois do merge e do deploy-dev. A exceção vale só para…
 
 **Sempre:** textos em recurso traduzível en-US e pt-BR ([internacionalização](../../../../05-design/design-system/internacionalizacao.md)), quatro tamanhos de tela com ActionDock na ação primária ([adaptatividade](../../../../05-design/design-system/adaptatividade.md)), temas claro e escuro, tokens de [plataformas.md](../../../../05-design/design-system/plataformas.md).
 
@@ -330,7 +339,7 @@ Variante no código: prop `variant`/`size`. Bloco que "falta" é implementado (o
 |---|---|
 | `RN-LND-INICIO-001` | A landing é pública: nenhuma página exige login, e nenhuma página coleta dados pessoais, exceto a inscrição na lista de espera quando esse modo estiver ativo (`CAP-LND-ESPERA`). |
 | `RN-LND-INICIO-002` | "Entrar" e "Usar no navegador" levam sempre ao `web-app` do mesmo ambiente (`/app/` em `my-family-pal.com` ou `dev.my-family-pal.com`). A landing não mostra estado de sessão nem pede credenciais. |
-| `RN-LND-INICIO-006` | O logotipo é o oficial K3 ("F na bola rosé"), usado a partir dos arquivos de `05-design/marca/logotipo`, sem redesenho. Ele leva à página inicial do idioma atual. |
+| `RN-LND-INICIO-006` | O logotipo é o oficial, "quatro blocos" (sem letra, com versão para o tema claro e o escuro), usado a partir dos arquivos de `05-design/marca/logotipo`, sem redesenho. Ele leva à página inicial do idioma atual. |
 | `RN-LND-INICIO-015` | O cabeçalho é o mesmo em todas as páginas da landing. Atalhos de seção da página inicial usam âncoras estáveis (`#how-it-works`, `#modules`, `#assistant`, `#privacy`, `#faq`), que podem ser linkadas de fora. |
 
 Fonte: [regras de negócio da capacidade](../../../../01-requisitos-funcionais/06-landing-page/capacidades/pagina-inicial/regras-de-negocio/README.md).
@@ -374,7 +383,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Cenário | `Tela pequena` | `3e7bbeb676da3859` |
 | RN | `RN-LND-INICIO-001` | `40f02435a241243b` |
 | RN | `RN-LND-INICIO-002` | `c4ff6452e4a8a527` |
-| RN | `RN-LND-INICIO-006` | `cbb96afb712489a0` |
+| RN | `RN-LND-INICIO-006` | `ffee30a56c1a5e08` |
 | RN | `RN-LND-INICIO-015` | `d886d7e5b2c58224` |
 | Tela | `landing-page/LandingInicio` | `cfa6bc12271be298` |
 | Tela | `landing-page/LandingRecursos` | `086f2f5a3c1f597a` |
@@ -384,10 +393,10 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Componente | `Badge` | `ee6d5a9ea892e214` |
 | Componente | `Banner` | `ccded58ba9b878c6` |
 | Componente | `Button` | `14619664fcc3d575` |
-| Componente | `Card` | `b02205848c0fef54` |
+| Componente | `Card` | `45548f5420e11dbb` |
 | Componente | `ChatBubble` | `67acb76a2d00f116` |
 | Componente | `Checkbox` | `ea5728feccf3b51b` |
-| Componente | `Chip` | `e8dd6477845bc4e8` |
+| Componente | `Chip` | `7b4bc821aeb40fc0` |
 | Componente | `Composer` | `87b07821f778a31d` |
 | Componente | `ConfirmCard` | `ea39d622ca63897c` |
 | Componente | `ConsentBanner` | `96b2177a2d454a24` |
@@ -421,3 +430,4 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | 2026-12-11 | base alterada; status implementada → a atualizar | Tela `landing-page/LandingInicio` (ee0f9928→cfa6bc12); Tela `landing-page/LandingRecursos` (01d85fc0→086f2f5a) |
 | 2026-12-13 | base alterada | Componente `Accordion` (630532d0→ceea928c) |
 | 2026-12-16 | base alterada | Componente `ActionDock` (8b6041c4→d67f7589) |
+| 2026-12-23 | base alterada | Componente `Card` (b0220584→45548f54); Componente `Chip` (e8dd6477→7b4bc821); RN `RN-LND-INICIO-006` (cbb96afb→ffee30a5) |

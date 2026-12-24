@@ -3,7 +3,7 @@ id: DEVOPS-CICD
 status: proposto
 deriva_de: [03-arquitetura/01-sistema/02-decisoes-adr/0009-ci-cd-github-actions-oidc.md, 03-arquitetura/01-sistema/02-decisoes-adr/0036-workflows-github-templates-de-pr-e-testes-locais.md, 03-arquitetura/01-sistema/02-decisoes-adr/0035-ambiente-local-completo.md, 03-arquitetura/01-sistema/02-decisoes-adr/0030-codigo-em-pasta-raiz-codigo.md, 03-arquitetura/01-sistema/02-decisoes-adr/0004-frontends-estaticos-s3-cloudfront.md, 03-arquitetura/01-sistema/02-decisoes-adr/0008-iac-aws-cdk-typescript.md, 03-arquitetura/01-sistema/02-decisoes-adr/0031-apps-mobile-multi-modulares.md, 03-arquitetura/01-sistema/02-decisoes-adr/0032-frontends-web-react-hexagonal-e-microfrontends.md, 03-arquitetura/01-sistema/02-decisoes-adr/0033-microsservicos-fastify-hexagonal.md, 03-arquitetura/01-sistema/02-decisoes-adr/0034-monorepo-js-pnpm-node-26.md, 08-governanca/atas-e-decisoes/2026-12-07-revisao-do-responsavel.md]
 afeta: [.github, landing-page, web-app, web-admin-app, app-android, app-ios, api-agente, servicos-cqrs, codigo/infra, codigo/contratos]
-atualizado: 2026-12-14
+atualizado: 2026-12-24
 ---
 
 # CI/CD
@@ -32,7 +32,7 @@ flowchart LR
 | Gatilho | Workflow | O que roda |
 |---|---|---|
 | Pull request para `main` | `ci-<componente>.yml` | Job `changes` decide o que mudou; jobs de verificação do componente; job `resultado` (check obrigatório) |
-| Push em `main` (merge) | `ci-<componente>.yml` + `deploy-dev.yml` | Mesmas verificações; build único; deploy em `dev`; portão G2 |
+| Push em `main` (merge) | `deploy-dev.yml` + os `ci-<componente>.yml` que ele não chama | Mesmas verificações; build único; deploy em `dev`; portão G2. `ci-servicos`, `ci-api-agente`, `ci-mcp-backoffice`, `ci-web-app`, `ci-web-admin-app` e `ci-landing-page` rodam só dentro do `deploy-dev`, para não ocupar a fila de runners duas vezes no mesmo SHA (`DEC-1650`); por isso o filtro de caminhos do `deploy-dev` cobre os delas e os arquivos de fora que o código, o build e os testes delas leem (catálogos de `_artefatos`, carga de alimentos, logotipo, CSS dos componentes) |
 | Manual, com o SHA aprovado em `dev` | `deploy-prod.yml` | Aprovação no Environment `prod`; deploy dos mesmos artefatos |
 | Agendado (`schedule` nos workflows existentes) | `ci-infra.yml`, `ci-api-agente.yml` | Drift e `cdk diff` de `prod` (semanal); avaliação do assistente em `dev` (semanal) |
 | Release mobile | — (local) | Build de loja assinado e envio à faixa interna/TestFlight a partir da máquina do desenvolvedor (seção 3.4) |
@@ -44,10 +44,11 @@ flowchart LR
 | `ci-web-app.yml` | `codigo/apps/web-app/**`, `codigo/pacotes/web-*/**`, `codigo/pacotes/ui-web/**`, `codigo/contratos/**`, base | Linux | Shell + **um job por remote** alterado (matriz); seção 3.1 |
 | `ci-web-admin-app.yml` | `codigo/apps/web-admin-app/**` + pacotes web, contratos, base | Linux | Seção 3.1 |
 | `ci-landing-page.yml` | `codigo/apps/landing-page/**` + pacotes web, base | Linux | Seção 3.1 |
-| `ci-app-android.yml` | `codigo/apps/app-android/**` | Linux | Seção 3.4 (sem emulador) |
+| `ci-app-android.yml` | `codigo/apps/app-android/**`, `codigo/contratos/**`, `01-requisitos-funcionais/_artefatos/**` | Linux | Seção 3.4 (sem emulador) |
 | `ci-app-ios.yml` | `codigo/apps/app-ios/**` | Linux | Seção 3.4 (sem Mac) |
 | `ci-servicos.yml` | `codigo/servicos/servicos-cqrs/**`, `codigo/pacotes/service-kit/**`, `codigo/contratos/**`, base | Linux + DynamoDB Local | Matriz serviço × lado; seção 3.2 |
 | `ci-api-agente.yml` | `codigo/servicos/api-agente/**`, `service-kit`, contratos, base | Linux | Seção 3.3 |
+| `ci-mcp-backoffice.yml` | `codigo/servicos/mcp-backoffice/**`, serviços, `service-kit`, contratos, base | Linux | Typecheck, test e pacote do Lambda |
 | `ci-contratos.yml` | `codigo/contratos/**` | Linux | Seção 3.6 |
 | `ci-infra.yml` | `codigo/infra/**` | Linux | Seção 3.5 |
 | `ci-docs.yml` | `**/*.md`, `.github/**` | Linux | Links relativos e front matter (templates de PR são exceção) |
@@ -56,7 +57,7 @@ flowchart LR
 | `deploy-platform.yml` | manual | Linux | Apps `org` (conta de gerenciamento) e `platform` (`mfp-security`, `mfp-shared`): synth, diff no resumo e deploy com aprovação no Environment `org` ou `platform` (seção 3.5) |
 | `_node.yml`, `_cdk-deploy.yml`, `_frontend-deploy.yml` | reutilizáveis (`workflow_call`) | Linux | Setup Node/pnpm e tarefas; deploy CDK; deploy de frontend |
 
-"Base" = `codigo/package.json`, `pnpm-workspace.yaml`, `pnpm-lock.yaml`, `tsconfig.base.json`, `.nvmrc` (disparam todos os workflows JS/TS). O filtro de caminho fica num job `changes` (não em `on.paths`) para que o job `resultado` sempre reporte; a proteção de `main` exige só os `resultado`. Regras comuns (permissões mínimas, ações fixadas por SHA, toolchain conferido no início, concorrência): [ADR-0036 §2](../../03-arquitetura/01-sistema/02-decisoes-adr/0036-workflows-github-templates-de-pr-e-testes-locais.md#2-regras-comuns-a-todos-os-workflows).
+"Base" = `codigo/package.json`, `pnpm-workspace.yaml`, `pnpm-lock.yaml`, `tsconfig.base.json`, `.nvmrc`, `.npmrc` (disparam todos os workflows JS/TS). Além da pasta do componente, o filtro de cada suíte cita os arquivos de fora que o código, o build e os testes dela leem (catálogos de `_artefatos`, carga de alimentos, tokens, CSS dos componentes, logotipo, versão dos termos dos apps), e o `ci-mcp-backoffice` cita as rotas do `api-agente`, de onde tira as operações já servidas; quem passa a ler um arquivo novo de fora o põe no filtro da suíte e no do `deploy-dev`. O filtro de caminho fica num job `changes` (não em `on.paths`) para que o job `resultado` sempre reporte; a proteção de `main` exige só os `resultado`. Regras comuns (permissões mínimas, ações fixadas por SHA, toolchain conferido no início, concorrência): [ADR-0036 §2](../../03-arquitetura/01-sistema/02-decisoes-adr/0036-workflows-github-templates-de-pr-e-testes-locais.md#2-regras-comuns-a-todos-os-workflows).
 
 ## 3. Pipelines por tipo de artefato
 
@@ -94,7 +95,7 @@ Igual aos serviços, com três diferenças:
 
 | Etapa | Android (`codigo/apps/app-android`) | iOS (`codigo/apps/app-ios`) |
 |---|---|---|
-| CI (PR), runner Linux | `ci-app-android.yml`: `./gradlew assembleDevDebug testDevDebugUnitTest verifyArchitecture lintDevDebug`; testes do Compose na JVM (Robolectric/Roborazzi, quando existirem). **Sem emulador** | `ci-app-ios.yml`: só o que roda **sem Mac** — regras de dependência de `scripts/verify.sh`, validação do `project.yml`, lint de Swift (proposta) e pacotes compatíveis com Linux, se houver |
+| CI (PR), runner Linux | `ci-app-android.yml`: `./gradlew testDebugUnitTest testDevDebugUnitTest testMockDebugUnitTest testProdDebugUnitTest :core:common:test :core:config:test :core:contracts:test lintDebug :app:lintDevDebug verifyArchitecture :app:assembleDevDebug` e `scripts/check-tests-ran.sh` (`testDevDebugUnitTest` sozinho só roda o `:app`). Erro do Lint falha; os que já existiam estão no `lint-baseline.xml` de cada módulo, que só diminui. **Sem emulador** | `ci-app-ios.yml`: só o que roda **sem Mac** — regras de dependência de `scripts/verify.sh`, validação do `project.yml`, lint de Swift (proposta) e pacotes compatíveis com Linux, se houver |
 | Local (PR, evidência anexada) | Instrumentados em emulador com **Gradle Managed Devices** (API 30 e atual; celular, tablet, dobrável; um emulador por vez, com o `emulator-5554` desligado, `DEC-672`); `adb` para capturas, vídeo e App Links em `dev` | `scripts/verify.sh` completo, `generate-project.sh` + `xcodebuild` (`Dev`/`Prod`), Swift Testing e XCUITest no **simulador iOS 26** e no mais recente, pelo **MCP do Xcode** (`claude mcp add --transport stdio xcode -- xcrun mcpbridge`, Xcode 26.3+) ou `xcodebuild test` |
 | Back-end dos testes locais | Ambiente local (`http://10.0.2.2:4000`) ou `dev` | Ambiente local (`http://localhost:4000`) ou `dev` |
 | Variantes | dev (aponta para `dev.my-family-pal.com`) e prod; configuração local só de depuração (ADR-0035) | idem (esquemas/configurações) |
@@ -151,6 +152,20 @@ Detalhes em [`infra-como-codigo`](../infra-como-codigo/README.md). Região únic
 | Environment `platform` | Revisor obrigatório: responsável; só `main` | `mfp-ci-deploy` da `mfp-security` e da `mfp-shared` |
 
 As roles são do baseline (StackSet `mfp-baseline`; na conta de gerenciamento, pilha `mfp-org-management`): `mfp-ci-plan` aceita PRs e `main`, com `ReadOnlyAccess` menos leituras de dados (DynamoDB, logs, Cognito, segredos, configuração de funções, parâmetros SSM fora da versão do bootstrap do CDK, que o `cdk diff` lê, traces do X-Ray, dados do RUM, objetos S3 fora dos assets do CDK) e sem assumir a role de lookup do CDK, que não tem essas negações (TRV-019 do code review cr01); `mfp-ci-deploy` aceita só o Environment da conta e só assume as roles do bootstrap do CDK.
+
+### 5.2 Runners próprios na conta de dev (`DEC-1652`)
+
+O GitHub roda no máximo 20 jobs ao mesmo tempo no repositório. Em 2026-12-24 havia 18 rodando e 311 na fila, e o `verify` do Android, com 9 min em média, é o mais longo: cinco deles ocupavam um quarto das vagas. A pilha `mfp-dev-ci-runners` tira esse job da fila do GitHub.
+
+| Item | Como é |
+|---|---|
+| Quando liga | Uma função olha a fila a cada minuto e liga uma máquina por job à espera, até **2 ao mesmo tempo**. Fila vazia, nenhuma máquina |
+| Máquina | EC2 spot de 8 vCPUs (sob demanda se faltar spot), Ubuntu 24.04. Roda **um** job e é apagada: nenhum job vê o que outro deixou |
+| O que roda nela | Só o `verify` do `ci-app-android.yml`, que não usa segredo |
+| Ligar e desligar | Variável do repositório `MFP_ANDROID_RUNNER` com o valor `mfp-ci`. Sem a variável, o job volta aos runners do GitHub. Runbook em [`operacao` §3.4](../operacao/README.md#34-ligar-trocar-o-token-ou-desligar-os-runners-próprios) |
+| Custo | US$ 0,16 a 0,27 por hora de máquina no spot de 2026-12-24, US$ 0,03 a 0,06 por job de 12 min (com o boot). Ficam sempre ligados, com o orçamento de `dev` em US$ 40 por mês (`DEC-1653`). O orçamento só avisa: as duas máquinas ocupadas sem parar custam US$ 8 a 13 por dia, e nada no código limita o gasto. No ritmo de 2026-12-24 (de 60 a 100 `verify` por dia, a cerca de US$ 0,05 cada), são US$ 3 a 5 por dia, e um mês inteiro assim passa dos US$ 40. Passou do previsto, desligar pela variável |
+
+**O repositório é público, e um job roda o código do PR.** Por isso: PR de fork vai sempre para os runners do GitHub, e a máquina recusa, antes do primeiro passo, um job de fork que peça o rótulo dela; a rede é separada e não aceita conexão de fora; a máquina não tem role da AWS; o usuário do job não tem `sudo` nem lê os metadados da instância. Workflow com segredo ou com OIDC não vai para esses runners sem uma decisão nova.
 
 ## 6. Checagens locais do fluxo de trabalho
 
