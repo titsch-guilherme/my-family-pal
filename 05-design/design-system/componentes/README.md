@@ -76,6 +76,7 @@ A etapa de cada componente é a pasta do link (`2-em-revisao/…`, `3-aprovado/�
 | [StepProgress](3-aprovado/StepProgress/README.md) | `mfp-step-progress` | execução guiada | — |
 | [SetRow](3-aprovado/SetRow/README.md) | `mfp-set-table`, `mfp-set-row` | alvo e registro de séries | — |
 | [RestTimer](3-aprovado/RestTimer/README.md) | `mfp-rest-timer` | descanso entre séries | — |
+| [SetTimer](2-em-revisao/SetTimer/README.md) | `mfp-set-timer` + `--prep`, `--paused`, `--target` | série por tempo: contagem regressiva ou cronômetro (`RF-SAU-EXECUCAO-016`) | — |
 | [MuscleMap](3-aprovado/MuscleMap/README.md) | `mfp-muscle-map`, `mfp-muscle-legend` | resumo do treino | — |
 | [StatGroup](3-aprovado/StatGroup/README.md) | `mfp-stat-group`, `mfp-stat` | resumo do treino | — |
 | [SessionBar](3-aprovado/SessionBar/README.md) | `mfp-session-bar` + `--rest`, `--paused`; `__icon`, `__text`, `__title`, `__meta`, `__time`, `__action` | `RF-SAU-EXECUCAO-015` (TRE-04) | — |

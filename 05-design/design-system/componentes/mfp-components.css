@@ -1218,6 +1218,29 @@ a.mfp-widget:hover, button.mfp-widget:hover { background-image: linear-gradient(
 .mfp-rest-timer--paused .mfp-rest-timer__time { opacity: .7; }
 .mfp-rest-timer--done { background: var(--mfp-success-bg); color: var(--mfp-success-fg); }
 
+/* SetTimer: relógio da série por tempo (contagem regressiva ou cronômetro), ancorado acima da ActionDock */
+.mfp-set-timer {
+  display: grid; gap: var(--mfp-space-2); padding: var(--mfp-space-4); text-align: center;
+  border: 1px solid var(--mfp-border-default); border-bottom: 0; border-radius: var(--mfp-radius-xl) var(--mfp-radius-xl) 0 0;
+  background: var(--mfp-bg-surface); color: var(--mfp-text-primary); box-shadow: var(--mfp-shadow-raised);
+}
+.mfp-set-timer__label { margin: 0; font: 600 12px/1.3 var(--mfp-font-sans); letter-spacing: .08em; text-transform: uppercase; color: var(--mfp-text-secondary); }
+.mfp-set-timer__time { margin: 0; font: 600 72px/1 var(--mfp-font-display); font-variant-numeric: tabular-nums; color: var(--mfp-action-primary-bg); }
+.mfp-set-timer__meta { margin: 0; font: 500 14px/1.35 var(--mfp-font-sans); color: var(--mfp-text-secondary); }
+.mfp-set-timer__track { height: 8px; margin-top: var(--mfp-space-1); border-radius: var(--mfp-radius-full); background: var(--mfp-bg-subtle); overflow: hidden; }
+.mfp-set-timer__fill { height: 100%; width: calc(var(--mfp-set-timer-value, .5) * 100%); border-radius: inherit; background: var(--mfp-action-primary-bg); }
+.mfp-set-timer__actions { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--mfp-space-2); }
+.mfp-set-timer__action {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 48px; padding: 0 16px; box-sizing: border-box;
+  border: 0; border-radius: var(--mfp-radius-full); background: var(--mfp-action-secondary-bg); color: var(--mfp-action-secondary-fg);
+  font: 700 14px/1.2 var(--mfp-font-sans); text-decoration: none; cursor: pointer;
+}
+.mfp-set-timer__action--quiet { background: transparent; color: var(--mfp-text-secondary); }
+.mfp-set-timer__action svg { width: 18px; height: 18px; }
+.mfp-set-timer__action:focus-visible { outline: 2px solid var(--mfp-border-focus); outline-offset: 2px; }
+.mfp-set-timer--prep .mfp-set-timer__time, .mfp-set-timer--paused .mfp-set-timer__time { color: var(--mfp-text-secondary); }
+.mfp-set-timer--target .mfp-set-timer__meta { justify-self: center; padding: 4px 12px; border-radius: var(--mfp-radius-full); background: var(--mfp-success-bg); color: var(--mfp-success-fg); font-weight: 700; }
+
 /* MuscleMap: silhuetas de frente e de costas com grupos musculares em tom forte (primário) e claro (secundário) */
 .mfp-muscle-map { display: flex; justify-content: center; gap: var(--mfp-space-6); margin: 0; }
 .mfp-muscle-map figure { margin: 0; text-align: center; }
