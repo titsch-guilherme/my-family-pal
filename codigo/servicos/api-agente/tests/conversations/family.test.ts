@@ -196,6 +196,20 @@ describe('preferences by the conversation, with the real services', () => {
     expect((await world.actionsOf(guilherme)).items.map(({ summary }) => summary)).toContain('Preferências: Carga dos treinos: lb');
   });
 
+  it('two calls of the same round keep both units, alone or in a long list', async () => {
+    const both = { bodyWeight: 'kg', bodyMeasures: 'cm', trainingLoad: 'lb', food: 'us' };
+    const calls = [['update_my_preferences', { trainingLoad: 'lb' }], ['update_my_preferences', { food: 'us' }]] as const;
+    const world = await makeWorld(new ScriptedModel({ calls }, say('Certo.')));
+    expect(partsOf((await world.send('carga em libras e alimentos em onças', guilherme)).events)).toMatchObject([{ meta: 'Carga dos treinos: lb' }, { meta: 'Alimentos: oz, fl oz' }]);
+    expect((await preferencesOf(world)).units?.value).toEqual(both);
+
+    const invites = ['Ana', 'Bia', 'Caio', 'Davi'].map((invitedName) => ['create_invite', { invitedName }] as const);
+    const other = await makeWorld(new ScriptedModel({ calls: [...calls, ...invites] }));
+    const card = cardOf((await other.send('e convida todo mundo', guilherme)).events);
+    expect(await other.touch(card.pendingActionId, 'confirm', guilherme)).toBe('confirmed');
+    expect((await preferencesOf(other)).units?.value).toEqual(both);
+  });
+
   it('who never chose starts from the units of the language of the app', async () => {
     const world = await makeWorld(new ScriptedModel());
     expect(await change(world, { bodyWeight: 'kg' }, guilherme, {}, 'en-US')).toMatchObject([{ title: 'Preferences', meta: 'Body weight: kg' }]);

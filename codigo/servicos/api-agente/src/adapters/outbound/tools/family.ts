@@ -81,18 +81,26 @@ const unitsLabel = (asked: Partial<Units>, after: Units, locale: Locale): string
   return joined(...UNIT_NAMES.map((name) => asked[name] && `${textOf(UNIT_LABELS[name], locale)}: ${FOOD_UNITS[asked[name]] ?? asked[name]}`));
 };
 
+/**
+ * By request, the units asked for so far. The command takes the four at once and the calls of a round run together:
+ * without the ones of the other calls, the last to arrive would undo them.
+ */
+const askedSoFar = new WeakMap<ToolContext, Partial<Units>>();
+
 /** Always of the person of the chat: a preference is of the account (RN-IDF-MEMBRO-018). */
-const updatePreferences: DescribeDirect = async (args, { locale, caller }, read) => {
+const updatePreferences: DescribeDirect = async (args, context, read) => {
+  const { locale, caller } = context;
   const language = args.language as string | undefined;
   const asked = Object.fromEntries(UNIT_NAMES.flatMap((name) => (args[name] ? [[name, args[name]]] : []))) as Partial<Units>;
   const changesUnits = Object.keys(asked).length > 0;
   if (!language && !changesUnits) return invalid('Say the language, or at least one unit.');
   // The app would send the language of the Settings back (ADR-0082 §4).
   if (language && caller.platform === 'ios') return invalid('On the iPhone, the language of the app only changes in Settings > My Family Pal > Language. Nothing was changed.');
+  askedSoFar.set(context, { ...askedSoFar.get(context), ...asked });
   const updatedAt = new Date().toISOString();
   // One field for the four units (ADR-0082 §1): the ones nobody asked for stay as the person has them.
   const current = changesUnits ? (await read<{ units?: { value: Units | null } }>('family', 'GetMyPreferences')).units?.value : undefined;
-  const units: Units = { ...(current ?? (locale === 'en-US' ? IMPERIAL : INTERNATIONAL)), ...asked };
+  const units: Units = { ...(current ?? (locale === 'en-US' ? IMPERIAL : INTERNATIONAL)), ...askedSoFar.get(context) };
   const value = joined(
     language && `${textOf('preferences.language', locale)}: ${textOf(LANGUAGES[language] ?? 'preferences.languageSystem', locale)}`,
     changesUnits ? unitsLabel(asked, units, locale) : undefined,
