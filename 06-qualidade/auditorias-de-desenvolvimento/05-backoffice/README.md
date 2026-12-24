@@ -11,6 +11,6 @@ Gerado por `auditoria_dev.py auditar 05-backoffice` (não edite à mão). Proces
 
 | Data | Commit | RFs completos | Cenários ok | Capturas | Relatório |
 |---|---|---|---|---|---|
-| 2026-12-24 | `7f958ca5b` | 0/63 | 45/221 | 62 | [2026-12-24-auditoria-dev.html](2026-12-24-auditoria-dev.html) |
+| 2026-12-24 | `194892f8f` | 0/63 | 48/221 | 62 | [2026-12-24-auditoria-dev.html](2026-12-24-auditoria-dev.html) |
 
 Arquivos: `config.json` (suítes de teste), `roteiro-de-captura.json` (o que capturar), `capturas.json` (manifesto do que foi capturado), `historico.json`. As imagens ficam em `my-family-pal-screenshots/` (DEC-602) e o XML de testes em `_local/`, tudo fora do git (ADR-0043).
