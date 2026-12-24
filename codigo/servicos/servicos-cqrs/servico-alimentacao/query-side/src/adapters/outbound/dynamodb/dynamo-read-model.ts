@@ -15,7 +15,7 @@ import {
 import type { Reveal } from '../../../domain/reveal.ts';
 import type { MemberHealth } from '../../../domain/member-health.ts';
 import type { DocumentClientLike } from './document-client.ts';
-import { BASE_PK, BaseChangeFeed, readBaseItems } from './dynamo-base-items.ts';
+import { BaseChangeFeed, readBaseItems } from './dynamo-base-items.ts';
 
 const familyPk = (familyId: string) => `FAMILY#${familyId}`;
 const foodSk = (foodId: string) => `FOOD#${foodId}`;
@@ -25,6 +25,8 @@ const conditionFailed = (error: unknown) => (error as { name?: string }).name ==
 /** Tombstones of removed records leave the table on their own after a week (DynamoDB TTL on `expiresAt`). */
 const TOMBSTONE_TTL_S = 7 * 24 * 3600;
 const tombstoneExpiry = () => Math.floor(Date.now() / 1000) + TOMBSTONE_TTL_S;
+/** Partition of the base catalog in the write table (kept by operators / the load of RF-ALI-ALIMENTO-017). */
+export const BASE_PK = 'CATALOG#base';
 
 const queryAll = async <T>(client: DocumentClientLike, table: string, pk: string, prefix: string, consistent: boolean): Promise<T[]> => {
   const items: T[] = [];
@@ -280,7 +282,7 @@ const FOLLOW_EVERY_MS = 60_000;
  * Base catalog of the write table (`CATALOG#base`, ADR-0046 and ADR-0074): the search pages through the name index
  * packaged with the Lambda and reads only the page from DynamoDB (BatchGet); a barcode is one read of its pointer
  * `GTIN#<code>`. Items are cached per Lambda instance for a few minutes. What the backoffice changes reaches the index
- * and the cache within a minute (RF-BKO-CATBASE-004, -005).
+ * and the cache within a minute (RN-BKO-CATBASE-004, -005).
  */
 export class DynamoBaseCatalog implements BaseCatalogSource {
   readonly #client: DocumentClientLike;
