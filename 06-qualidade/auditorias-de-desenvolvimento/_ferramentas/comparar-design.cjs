@@ -310,6 +310,12 @@ async function compararNoNavegador({ protoUrl, implUrl, largura, busca, corte, m
         // do protótipo (proto-dock) não fazem parte dela.
         const wp = nav ? w - nav.implementacao + nav.prototipo : w;
         await page.setViewportSize({ width: wp, height: h });
+        // Com `landing-size.js` (telas do backoffice), a janela folgada abriu a página dentro da moldura de tamanho: na
+        // largura exata ela reabre sem a moldura.
+        if (await page.evaluate(() => Boolean(window.mfpLandingSize))) {
+          await page.goto(url.pathToFileURL(proto).href + '?' + q.toString(), { waitUntil: 'load' });
+          await page.waitForTimeout(600);
+        }
         await page.addStyleTag({ content: '.proto-dock { display: none !important; }' });
         await page.waitForTimeout(400);
         await page.screenshot({ path: protoPng });

@@ -1,0 +1,3062 @@
+{
+  "modulo": "04-assistente-ia",
+  "capturas": [
+    {
+      "arquivo": "web-acoes-do-assistente-lista-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "AcoesDoAssistente",
+      "estado": "lista",
+      "rfs": [
+        "RF-IA-LIMITES-013"
+      ],
+      "criterios": [
+        "RF-IA-LIMITES-013:C01",
+        "RF-IA-LIMITES-013:C02",
+        "RF-IA-LIMITES-013:C03",
+        "RF-IA-LIMITES-013:C05",
+        "RF-IA-LIMITES-013:C07"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Ações em nome do Guilherme e sobre a Lia",
+      "roteiro": "acoes-do-assistente-lista",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 6807)",
+      "sha": "5c46de31",
+      "capturado_em": "2026-12-24T01:57:47",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-acoes-do-assistente-lista-expanded.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "AcoesDoAssistente",
+      "estado": "lista",
+      "rfs": [
+        "RF-IA-LIMITES-013"
+      ],
+      "criterios": [
+        "RF-IA-LIMITES-013:C01",
+        "RF-IA-LIMITES-013:C02",
+        "RF-IA-LIMITES-013:C03",
+        "RF-IA-LIMITES-013:C05",
+        "RF-IA-LIMITES-013:C07"
+      ],
+      "tamanho": "expanded",
+      "tema": "claro",
+      "descricao": "Ações em nome do Guilherme e sobre a Lia",
+      "roteiro": "acoes-do-assistente-lista",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 6807)",
+      "sha": "5c46de31",
+      "capturado_em": "2026-12-24T01:57:53",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-acoes-do-assistente-lista-large.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "AcoesDoAssistente",
+      "estado": "lista",
+      "rfs": [
+        "RF-IA-LIMITES-013"
+      ],
+      "criterios": [
+        "RF-IA-LIMITES-013:C01",
+        "RF-IA-LIMITES-013:C02",
+        "RF-IA-LIMITES-013:C03",
+        "RF-IA-LIMITES-013:C05",
+        "RF-IA-LIMITES-013:C07"
+      ],
+      "tamanho": "large",
+      "tema": "claro",
+      "descricao": "Ações em nome do Guilherme e sobre a Lia",
+      "roteiro": "acoes-do-assistente-lista",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 6807)",
+      "sha": "5c46de31",
+      "capturado_em": "2026-12-24T01:57:56",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-acoes-do-assistente-lista-medium.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "AcoesDoAssistente",
+      "estado": "lista",
+      "rfs": [
+        "RF-IA-LIMITES-013"
+      ],
+      "criterios": [
+        "RF-IA-LIMITES-013:C01",
+        "RF-IA-LIMITES-013:C02",
+        "RF-IA-LIMITES-013:C03",
+        "RF-IA-LIMITES-013:C05",
+        "RF-IA-LIMITES-013:C07"
+      ],
+      "tamanho": "medium",
+      "tema": "claro",
+      "descricao": "Ações em nome do Guilherme e sobre a Lia",
+      "roteiro": "acoes-do-assistente-lista",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 6807)",
+      "sha": "5c46de31",
+      "capturado_em": "2026-12-24T01:57:50",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-acoes-do-assistente-membro-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "AcoesDoAssistente",
+      "estado": "membro",
+      "rfs": [
+        "RF-IA-LIMITES-013"
+      ],
+      "criterios": [
+        "RF-IA-LIMITES-013:C04"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Ações em nome da Marina",
+      "roteiro": "acoes-do-assistente-membro",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 6807)",
+      "sha": "5c46de31",
+      "capturado_em": "2026-12-24T01:57:59",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-acoes-do-assistente-membro-expanded.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "AcoesDoAssistente",
+      "estado": "membro",
+      "rfs": [
+        "RF-IA-LIMITES-013"
+      ],
+      "criterios": [
+        "RF-IA-LIMITES-013:C04"
+      ],
+      "tamanho": "expanded",
+      "tema": "claro",
+      "descricao": "Ações em nome da Marina",
+      "roteiro": "acoes-do-assistente-membro",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 6807)",
+      "sha": "5c46de31",
+      "capturado_em": "2026-12-24T01:58:06",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-acoes-do-assistente-membro-large.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "AcoesDoAssistente",
+      "estado": "membro",
+      "rfs": [
+        "RF-IA-LIMITES-013"
+      ],
+      "criterios": [
+        "RF-IA-LIMITES-013:C04"
+      ],
+      "tamanho": "large",
+      "tema": "claro",
+      "descricao": "Ações em nome da Marina",
+      "roteiro": "acoes-do-assistente-membro",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 6807)",
+      "sha": "5c46de31",
+      "capturado_em": "2026-12-24T01:58:09",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-acoes-do-assistente-membro-medium.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "AcoesDoAssistente",
+      "estado": "membro",
+      "rfs": [
+        "RF-IA-LIMITES-013"
+      ],
+      "criterios": [
+        "RF-IA-LIMITES-013:C04"
+      ],
+      "tamanho": "medium",
+      "tema": "claro",
+      "descricao": "Ações em nome da Marina",
+      "roteiro": "acoes-do-assistente-membro",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 6807)",
+      "sha": "5c46de31",
+      "capturado_em": "2026-12-24T01:58:02",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-acoes-do-assistente-vazia-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "AcoesDoAssistente",
+      "estado": "vazia",
+      "rfs": [
+        "RF-IA-LIMITES-013"
+      ],
+      "criterios": [
+        "RF-IA-LIMITES-013:C06"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Nenhuma ação",
+      "roteiro": "acoes-do-assistente-vazia",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 6807)",
+      "sha": "5c46de31",
+      "capturado_em": "2026-12-24T01:58:12",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-acoes-do-assistente-vazia-expanded.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "AcoesDoAssistente",
+      "estado": "vazia",
+      "rfs": [
+        "RF-IA-LIMITES-013"
+      ],
+      "criterios": [
+        "RF-IA-LIMITES-013:C06"
+      ],
+      "tamanho": "expanded",
+      "tema": "claro",
+      "descricao": "Nenhuma ação",
+      "roteiro": "acoes-do-assistente-vazia",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 6807)",
+      "sha": "5c46de31",
+      "capturado_em": "2026-12-24T01:58:18",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-acoes-do-assistente-vazia-large.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "AcoesDoAssistente",
+      "estado": "vazia",
+      "rfs": [
+        "RF-IA-LIMITES-013"
+      ],
+      "criterios": [
+        "RF-IA-LIMITES-013:C06"
+      ],
+      "tamanho": "large",
+      "tema": "claro",
+      "descricao": "Nenhuma ação",
+      "roteiro": "acoes-do-assistente-vazia",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 6807)",
+      "sha": "5c46de31",
+      "capturado_em": "2026-12-24T01:58:21",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-acoes-do-assistente-vazia-medium.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "AcoesDoAssistente",
+      "estado": "vazia",
+      "rfs": [
+        "RF-IA-LIMITES-013"
+      ],
+      "criterios": [
+        "RF-IA-LIMITES-013:C06"
+      ],
+      "tamanho": "medium",
+      "tema": "claro",
+      "descricao": "Nenhuma ação",
+      "roteiro": "acoes-do-assistente-vazia",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 6807)",
+      "sha": "5c46de31",
+      "capturado_em": "2026-12-24T01:58:15",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-assistente-acoes-do-dia-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Assistente",
+      "estado": "acoes-do-dia",
+      "rfs": [
+        "RF-IA-LIMITES-013"
+      ],
+      "criterios": [
+        "RF-IA-LIMITES-013:C08"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "O que você fez por mim hoje",
+      "roteiro": "assistente-acoes-do-dia",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 6807)",
+      "sha": "5c46de31",
+      "capturado_em": "2026-12-24T01:56:10",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-assistente-acoes-do-dia-expanded.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Assistente",
+      "estado": "acoes-do-dia",
+      "rfs": [
+        "RF-IA-LIMITES-013"
+      ],
+      "criterios": [
+        "RF-IA-LIMITES-013:C08"
+      ],
+      "tamanho": "expanded",
+      "tema": "claro",
+      "descricao": "O que você fez por mim hoje",
+      "roteiro": "assistente-acoes-do-dia",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 6807)",
+      "sha": "5c46de31",
+      "capturado_em": "2026-12-24T01:56:16",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-assistente-acoes-do-dia-large.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Assistente",
+      "estado": "acoes-do-dia",
+      "rfs": [
+        "RF-IA-LIMITES-013"
+      ],
+      "criterios": [
+        "RF-IA-LIMITES-013:C08"
+      ],
+      "tamanho": "large",
+      "tema": "claro",
+      "descricao": "O que você fez por mim hoje",
+      "roteiro": "assistente-acoes-do-dia",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 6807)",
+      "sha": "5c46de31",
+      "capturado_em": "2026-12-24T01:56:19",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-assistente-acoes-do-dia-medium.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Assistente",
+      "estado": "acoes-do-dia",
+      "rfs": [
+        "RF-IA-LIMITES-013"
+      ],
+      "criterios": [
+        "RF-IA-LIMITES-013:C08"
+      ],
+      "tamanho": "medium",
+      "tema": "claro",
+      "descricao": "O que você fez por mim hoje",
+      "roteiro": "assistente-acoes-do-dia",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 6807)",
+      "sha": "5c46de31",
+      "capturado_em": "2026-12-24T01:56:13",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-assistente-cancelada-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Assistente",
+      "estado": "cancelada",
+      "rfs": [
+        "RF-IA-LIMITES-005"
+      ],
+      "criterios": [
+        "RF-IA-LIMITES-005:C06"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Cancelada",
+      "roteiro": "assistente-cancelada",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 6807)",
+      "sha": "5c46de31",
+      "capturado_em": "2026-12-24T01:52:54",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-assistente-cancelada-expanded.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Assistente",
+      "estado": "cancelada",
+      "rfs": [
+        "RF-IA-LIMITES-005"
+      ],
+      "criterios": [
+        "RF-IA-LIMITES-005:C06"
+      ],
+      "tamanho": "expanded",
+      "tema": "claro",
+      "descricao": "Cancelada",
+      "roteiro": "assistente-cancelada",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 6807)",
+      "sha": "5c46de31",
+      "capturado_em": "2026-12-24T01:53:00",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-assistente-cancelada-large.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Assistente",
+      "estado": "cancelada",
+      "rfs": [
+        "RF-IA-LIMITES-005"
+      ],
+      "criterios": [
+        "RF-IA-LIMITES-005:C06"
+      ],
+      "tamanho": "large",
+      "tema": "claro",
+      "descricao": "Cancelada",
+      "roteiro": "assistente-cancelada",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 6807)",
+      "sha": "5c46de31",
+      "capturado_em": "2026-12-24T01:53:03",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-assistente-cancelada-medium.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Assistente",
+      "estado": "cancelada",
+      "rfs": [
+        "RF-IA-LIMITES-005"
+      ],
+      "criterios": [
+        "RF-IA-LIMITES-005:C06"
+      ],
+      "tamanho": "medium",
+      "tema": "claro",
+      "descricao": "Cancelada",
+      "roteiro": "assistente-cancelada",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 6807)",
+      "sha": "5c46de31",
+      "capturado_em": "2026-12-24T01:52:57",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-assistente-confirmacao-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Assistente",
+      "estado": "confirmacao",
+      "rfs": [
+        "RF-IA-LIMITES-004",
+        "RF-IA-LIMITES-005",
+        "RF-IA-LIMITES-001"
+      ],
+      "criterios": [
+        "RF-IA-LIMITES-004:C02",
+        "RF-IA-LIMITES-004:C05",
+        "RF-IA-LIMITES-005:C01",
+        "RF-IA-LIMITES-001:C02"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Confirmação simples",
+      "roteiro": "assistente-confirmacao",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 6807)",
+      "sha": "5c46de31",
+      "capturado_em": "2026-12-24T01:52:14",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-assistente-confirmacao-expanded.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Assistente",
+      "estado": "confirmacao",
+      "rfs": [
+        "RF-IA-LIMITES-004",
+        "RF-IA-LIMITES-005",
+        "RF-IA-LIMITES-001"
+      ],
+      "criterios": [
+        "RF-IA-LIMITES-004:C02",
+        "RF-IA-LIMITES-004:C05",
+        "RF-IA-LIMITES-005:C01",
+        "RF-IA-LIMITES-001:C02"
+      ],
+      "tamanho": "expanded",
+      "tema": "claro",
+      "descricao": "Confirmação simples",
+      "roteiro": "assistente-confirmacao",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 6807)",
+      "sha": "5c46de31",
+      "capturado_em": "2026-12-24T01:52:21",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-assistente-confirmacao-large.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Assistente",
+      "estado": "confirmacao",
+      "rfs": [
+        "RF-IA-LIMITES-004",
+        "RF-IA-LIMITES-005",
+        "RF-IA-LIMITES-001"
+      ],
+      "criterios": [
+        "RF-IA-LIMITES-004:C02",
+        "RF-IA-LIMITES-004:C05",
+        "RF-IA-LIMITES-005:C01",
+        "RF-IA-LIMITES-001:C02"
+      ],
+      "tamanho": "large",
+      "tema": "claro",
+      "descricao": "Confirmação simples",
+      "roteiro": "assistente-confirmacao",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 6807)",
+      "sha": "5c46de31",
+      "capturado_em": "2026-12-24T01:52:24",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-assistente-confirmacao-medium.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Assistente",
+      "estado": "confirmacao",
+      "rfs": [
+        "RF-IA-LIMITES-004",
+        "RF-IA-LIMITES-005",
+        "RF-IA-LIMITES-001"
+      ],
+      "criterios": [
+        "RF-IA-LIMITES-004:C02",
+        "RF-IA-LIMITES-004:C05",
+        "RF-IA-LIMITES-005:C01",
+        "RF-IA-LIMITES-001:C02"
+      ],
+      "tamanho": "medium",
+      "tema": "claro",
+      "descricao": "Confirmação simples",
+      "roteiro": "assistente-confirmacao",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 6807)",
+      "sha": "5c46de31",
+      "capturado_em": "2026-12-24T01:52:17",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-assistente-confirmada-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Assistente",
+      "estado": "confirmada",
+      "rfs": [
+        "RF-IA-LIMITES-005"
+      ],
+      "criterios": [
+        "RF-IA-LIMITES-005:C01"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Confirmada, com resultado",
+      "roteiro": "assistente-confirmada",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 6807)",
+      "sha": "5c46de31",
+      "capturado_em": "2026-12-24T01:52:42",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-assistente-confirmada-expanded.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Assistente",
+      "estado": "confirmada",
+      "rfs": [
+        "RF-IA-LIMITES-005"
+      ],
+      "criterios": [
+        "RF-IA-LIMITES-005:C01"
+      ],
+      "tamanho": "expanded",
+      "tema": "claro",
+      "descricao": "Confirmada, com resultado",
+      "roteiro": "assistente-confirmada",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 6807)",
+      "sha": "5c46de31",
+      "capturado_em": "2026-12-24T01:52:48",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-assistente-confirmada-large.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Assistente",
+      "estado": "confirmada",
+      "rfs": [
+        "RF-IA-LIMITES-005"
+      ],
+      "criterios": [
+        "RF-IA-LIMITES-005:C01"
+      ],
+      "tamanho": "large",
+      "tema": "claro",
+      "descricao": "Confirmada, com resultado",
+      "roteiro": "assistente-confirmada",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 6807)",
+      "sha": "5c46de31",
+      "capturado_em": "2026-12-24T01:52:51",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-assistente-confirmada-medium.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Assistente",
+      "estado": "confirmada",
+      "rfs": [
+        "RF-IA-LIMITES-005"
+      ],
+      "criterios": [
+        "RF-IA-LIMITES-005:C01"
+      ],
+      "tamanho": "medium",
+      "tema": "claro",
+      "descricao": "Confirmada, com resultado",
+      "roteiro": "assistente-confirmada",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 6807)",
+      "sha": "5c46de31",
+      "capturado_em": "2026-12-24T01:52:45",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-assistente-erro-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Assistente",
+      "estado": "erro",
+      "rfs": [
+        "RF-IA-CONVERSA-008"
+      ],
+      "criterios": [
+        "RF-IA-CONVERSA-008:C01"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Falha ao executar",
+      "roteiro": "assistente-erro",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 6807)",
+      "sha": "5c46de31",
+      "capturado_em": "2026-12-24T01:53:59",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-assistente-erro-expanded.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Assistente",
+      "estado": "erro",
+      "rfs": [
+        "RF-IA-CONVERSA-008"
+      ],
+      "criterios": [
+        "RF-IA-CONVERSA-008:C01"
+      ],
+      "tamanho": "expanded",
+      "tema": "claro",
+      "descricao": "Falha ao executar",
+      "roteiro": "assistente-erro",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 6807)",
+      "sha": "5c46de31",
+      "capturado_em": "2026-12-24T01:54:06",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-assistente-erro-large.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Assistente",
+      "estado": "erro",
+      "rfs": [
+        "RF-IA-CONVERSA-008"
+      ],
+      "criterios": [
+        "RF-IA-CONVERSA-008:C01"
+      ],
+      "tamanho": "large",
+      "tema": "claro",
+      "descricao": "Falha ao executar",
+      "roteiro": "assistente-erro",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 6807)",
+      "sha": "5c46de31",
+      "capturado_em": "2026-12-24T01:54:09",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-assistente-erro-medium.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Assistente",
+      "estado": "erro",
+      "rfs": [
+        "RF-IA-CONVERSA-008"
+      ],
+      "criterios": [
+        "RF-IA-CONVERSA-008:C01"
+      ],
+      "tamanho": "medium",
+      "tema": "claro",
+      "descricao": "Falha ao executar",
+      "roteiro": "assistente-erro",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 6807)",
+      "sha": "5c46de31",
+      "capturado_em": "2026-12-24T01:54:02",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-assistente-expirada-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Assistente",
+      "estado": "expirada",
+      "rfs": [
+        "RF-IA-LIMITES-005"
+      ],
+      "criterios": [
+        "RF-IA-LIMITES-005:C03"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Confirmação expirada",
+      "roteiro": "assistente-expirada",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 6807)",
+      "sha": "5c46de31",
+      "capturado_em": "2026-12-24T01:53:06",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-assistente-expirada-expanded.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Assistente",
+      "estado": "expirada",
+      "rfs": [
+        "RF-IA-LIMITES-005"
+      ],
+      "criterios": [
+        "RF-IA-LIMITES-005:C03"
+      ],
+      "tamanho": "expanded",
+      "tema": "claro",
+      "descricao": "Confirmação expirada",
+      "roteiro": "assistente-expirada",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 6807)",
+      "sha": "5c46de31",
+      "capturado_em": "2026-12-24T01:53:12",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-assistente-expirada-large.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Assistente",
+      "estado": "expirada",
+      "rfs": [
+        "RF-IA-LIMITES-005"
+      ],
+      "criterios": [
+        "RF-IA-LIMITES-005:C03"
+      ],
+      "tamanho": "large",
+      "tema": "claro",
+      "descricao": "Confirmação expirada",
+      "roteiro": "assistente-expirada",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 6807)",
+      "sha": "5c46de31",
+      "capturado_em": "2026-12-24T01:53:15",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-assistente-expirada-medium.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Assistente",
+      "estado": "expirada",
+      "rfs": [
+        "RF-IA-LIMITES-005"
+      ],
+      "criterios": [
+        "RF-IA-LIMITES-005:C03"
+      ],
+      "tamanho": "medium",
+      "tema": "claro",
+      "descricao": "Confirmação expirada",
+      "roteiro": "assistente-expirada",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 6807)",
+      "sha": "5c46de31",
+      "capturado_em": "2026-12-24T01:53:09",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-assistente-falha-parcial-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Assistente",
+      "estado": "falha-parcial",
+      "rfs": [
+        "RF-IA-CONVERSA-008",
+        "RF-IA-LIMITES-011"
+      ],
+      "criterios": [
+        "RF-IA-CONVERSA-008:C02",
+        "RF-IA-LIMITES-011:C03"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Falha parcial",
+      "roteiro": "assistente-falha-parcial",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 6807)",
+      "sha": "5c46de31",
+      "capturado_em": "2026-12-24T01:54:12",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-assistente-falha-parcial-expanded.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Assistente",
+      "estado": "falha-parcial",
+      "rfs": [
+        "RF-IA-CONVERSA-008",
+        "RF-IA-LIMITES-011"
+      ],
+      "criterios": [
+        "RF-IA-CONVERSA-008:C02",
+        "RF-IA-LIMITES-011:C03"
+      ],
+      "tamanho": "expanded",
+      "tema": "claro",
+      "descricao": "Falha parcial",
+      "roteiro": "assistente-falha-parcial",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 6807)",
+      "sha": "5c46de31",
+      "capturado_em": "2026-12-24T01:54:18",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-assistente-falha-parcial-large.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Assistente",
+      "estado": "falha-parcial",
+      "rfs": [
+        "RF-IA-CONVERSA-008",
+        "RF-IA-LIMITES-011"
+      ],
+      "criterios": [
+        "RF-IA-CONVERSA-008:C02",
+        "RF-IA-LIMITES-011:C03"
+      ],
+      "tamanho": "large",
+      "tema": "claro",
+      "descricao": "Falha parcial",
+      "roteiro": "assistente-falha-parcial",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 6807)",
+      "sha": "5c46de31",
+      "capturado_em": "2026-12-24T01:54:22",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-assistente-falha-parcial-medium.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Assistente",
+      "estado": "falha-parcial",
+      "rfs": [
+        "RF-IA-CONVERSA-008",
+        "RF-IA-LIMITES-011"
+      ],
+      "criterios": [
+        "RF-IA-CONVERSA-008:C02",
+        "RF-IA-LIMITES-011:C03"
+      ],
+      "tamanho": "medium",
+      "tema": "claro",
+      "descricao": "Falha parcial",
+      "roteiro": "assistente-falha-parcial",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 6807)",
+      "sha": "5c46de31",
+      "capturado_em": "2026-12-24T01:54:15",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-assistente-indisponivel-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Assistente",
+      "estado": "indisponivel",
+      "rfs": [
+        "RF-IA-CONVERSA-012"
+      ],
+      "criterios": [
+        "RF-IA-CONVERSA-012:C04"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Assistente indisponível",
+      "roteiro": "assistente-indisponivel",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 6807)",
+      "sha": "5c46de31",
+      "capturado_em": "2026-12-24T01:55:46",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-assistente-indisponivel-expanded.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Assistente",
+      "estado": "indisponivel",
+      "rfs": [
+        "RF-IA-CONVERSA-012"
+      ],
+      "criterios": [
+        "RF-IA-CONVERSA-012:C04"
+      ],
+      "tamanho": "expanded",
+      "tema": "claro",
+      "descricao": "Assistente indisponível",
+      "roteiro": "assistente-indisponivel",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 6807)",
+      "sha": "5c46de31",
+      "capturado_em": "2026-12-24T01:55:52",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-assistente-indisponivel-large.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Assistente",
+      "estado": "indisponivel",
+      "rfs": [
+        "RF-IA-CONVERSA-012"
+      ],
+      "criterios": [
+        "RF-IA-CONVERSA-012:C04"
+      ],
+      "tamanho": "large",
+      "tema": "claro",
+      "descricao": "Assistente indisponível",
+      "roteiro": "assistente-indisponivel",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 6807)",
+      "sha": "5c46de31",
+      "capturado_em": "2026-12-24T01:55:55",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-assistente-indisponivel-medium.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Assistente",
+      "estado": "indisponivel",
+      "rfs": [
+        "RF-IA-CONVERSA-012"
+      ],
+      "criterios": [
+        "RF-IA-CONVERSA-012:C04"
+      ],
+      "tamanho": "medium",
+      "tema": "claro",
+      "descricao": "Assistente indisponível",
+      "roteiro": "assistente-indisponivel",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 6807)",
+      "sha": "5c46de31",
+      "capturado_em": "2026-12-24T01:55:49",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-assistente-inicio-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Assistente",
+      "estado": "inicio",
+      "rfs": [
+        "RF-IA-CONVERSA-001",
+        "RF-IA-CONVERSA-006"
+      ],
+      "criterios": [
+        "RF-IA-CONVERSA-001:C01",
+        "RF-IA-CONVERSA-006:C01"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Início, administrador",
+      "roteiro": "assistente-inicio",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 6807)",
+      "sha": "5c46de31",
+      "capturado_em": "2026-12-24T01:50:28",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-assistente-inicio-dependente-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Assistente",
+      "estado": "inicio-dependente",
+      "rfs": [
+        "RF-IA-CONVERSA-006"
+      ],
+      "criterios": [
+        "RF-IA-CONVERSA-006:C03"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Início, dependente com conta",
+      "roteiro": "assistente-inicio-dependente",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 6807)",
+      "sha": "5c46de31",
+      "capturado_em": "2026-12-24T01:50:56",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-assistente-inicio-dependente-expanded.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Assistente",
+      "estado": "inicio-dependente",
+      "rfs": [
+        "RF-IA-CONVERSA-006"
+      ],
+      "criterios": [
+        "RF-IA-CONVERSA-006:C03"
+      ],
+      "tamanho": "expanded",
+      "tema": "claro",
+      "descricao": "Início, dependente com conta",
+      "roteiro": "assistente-inicio-dependente",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 6807)",
+      "sha": "5c46de31",
+      "capturado_em": "2026-12-24T01:51:04",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-assistente-inicio-dependente-large.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Assistente",
+      "estado": "inicio-dependente",
+      "rfs": [
+        "RF-IA-CONVERSA-006"
+      ],
+      "criterios": [
+        "RF-IA-CONVERSA-006:C03"
+      ],
+      "tamanho": "large",
+      "tema": "claro",
+      "descricao": "Início, dependente com conta",
+      "roteiro": "assistente-inicio-dependente",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 6807)",
+      "sha": "5c46de31",
+      "capturado_em": "2026-12-24T01:51:07",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-assistente-inicio-dependente-medium.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Assistente",
+      "estado": "inicio-dependente",
+      "rfs": [
+        "RF-IA-CONVERSA-006"
+      ],
+      "criterios": [
+        "RF-IA-CONVERSA-006:C03"
+      ],
+      "tamanho": "medium",
+      "tema": "claro",
+      "descricao": "Início, dependente com conta",
+      "roteiro": "assistente-inicio-dependente",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 6807)",
+      "sha": "5c46de31",
+      "capturado_em": "2026-12-24T01:51:00",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-assistente-inicio-expanded.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Assistente",
+      "estado": "inicio",
+      "rfs": [
+        "RF-IA-CONVERSA-001",
+        "RF-IA-CONVERSA-006"
+      ],
+      "criterios": [
+        "RF-IA-CONVERSA-001:C01",
+        "RF-IA-CONVERSA-006:C01"
+      ],
+      "tamanho": "expanded",
+      "tema": "claro",
+      "descricao": "Início, administrador",
+      "roteiro": "assistente-inicio",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 6807)",
+      "sha": "5c46de31",
+      "capturado_em": "2026-12-24T01:50:35",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-assistente-inicio-large.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Assistente",
+      "estado": "inicio",
+      "rfs": [
+        "RF-IA-CONVERSA-001",
+        "RF-IA-CONVERSA-006"
+      ],
+      "criterios": [
+        "RF-IA-CONVERSA-001:C01",
+        "RF-IA-CONVERSA-006:C01"
+      ],
+      "tamanho": "large",
+      "tema": "claro",
+      "descricao": "Início, administrador",
+      "roteiro": "assistente-inicio",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 6807)",
+      "sha": "5c46de31",
+      "capturado_em": "2026-12-24T01:50:38",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-assistente-inicio-medium.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Assistente",
+      "estado": "inicio",
+      "rfs": [
+        "RF-IA-CONVERSA-001",
+        "RF-IA-CONVERSA-006"
+      ],
+      "criterios": [
+        "RF-IA-CONVERSA-001:C01",
+        "RF-IA-CONVERSA-006:C01"
+      ],
+      "tamanho": "medium",
+      "tema": "claro",
+      "descricao": "Início, administrador",
+      "roteiro": "assistente-inicio",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 6807)",
+      "sha": "5c46de31",
+      "capturado_em": "2026-12-24T01:50:31",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-assistente-inicio-membro-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Assistente",
+      "estado": "inicio-membro",
+      "rfs": [
+        "RF-IA-CONVERSA-006"
+      ],
+      "criterios": [
+        "RF-IA-CONVERSA-006:C02"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Início, membro",
+      "roteiro": "assistente-inicio-membro",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 6807)",
+      "sha": "5c46de31",
+      "capturado_em": "2026-12-24T01:50:42",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-assistente-inicio-membro-expanded.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Assistente",
+      "estado": "inicio-membro",
+      "rfs": [
+        "RF-IA-CONVERSA-006"
+      ],
+      "criterios": [
+        "RF-IA-CONVERSA-006:C02"
+      ],
+      "tamanho": "expanded",
+      "tema": "claro",
+      "descricao": "Início, membro",
+      "roteiro": "assistente-inicio-membro",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 6807)",
+      "sha": "5c46de31",
+      "capturado_em": "2026-12-24T01:50:49",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-assistente-inicio-membro-large.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Assistente",
+      "estado": "inicio-membro",
+      "rfs": [
+        "RF-IA-CONVERSA-006"
+      ],
+      "criterios": [
+        "RF-IA-CONVERSA-006:C02"
+      ],
+      "tamanho": "large",
+      "tema": "claro",
+      "descricao": "Início, membro",
+      "roteiro": "assistente-inicio-membro",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 6807)",
+      "sha": "5c46de31",
+      "capturado_em": "2026-12-24T01:50:53",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-assistente-inicio-membro-medium.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Assistente",
+      "estado": "inicio-membro",
+      "rfs": [
+        "RF-IA-CONVERSA-006"
+      ],
+      "criterios": [
+        "RF-IA-CONVERSA-006:C02"
+      ],
+      "tamanho": "medium",
+      "tema": "claro",
+      "descricao": "Início, membro",
+      "roteiro": "assistente-inicio-membro",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 6807)",
+      "sha": "5c46de31",
+      "capturado_em": "2026-12-24T01:50:45",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-assistente-interrompida-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Assistente",
+      "estado": "interrompida",
+      "rfs": [
+        "RF-IA-CONVERSA-011",
+        "RF-IA-CONVERSA-013"
+      ],
+      "criterios": [
+        "RF-IA-CONVERSA-011:C04",
+        "RF-IA-CONVERSA-011:C05",
+        "RF-IA-CONVERSA-013:C03"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Resposta interrompida",
+      "roteiro": "assistente-interrompida",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 6807)",
+      "sha": "5c46de31",
+      "capturado_em": "2026-12-24T01:51:43",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-assistente-interrompida-expanded.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Assistente",
+      "estado": "interrompida",
+      "rfs": [
+        "RF-IA-CONVERSA-011",
+        "RF-IA-CONVERSA-013"
+      ],
+      "criterios": [
+        "RF-IA-CONVERSA-011:C04",
+        "RF-IA-CONVERSA-011:C05",
+        "RF-IA-CONVERSA-013:C03"
+      ],
+      "tamanho": "expanded",
+      "tema": "claro",
+      "descricao": "Resposta interrompida",
+      "roteiro": "assistente-interrompida",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 6807)",
+      "sha": "5c46de31",
+      "capturado_em": "2026-12-24T01:51:51",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-assistente-interrompida-large.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Assistente",
+      "estado": "interrompida",
+      "rfs": [
+        "RF-IA-CONVERSA-011",
+        "RF-IA-CONVERSA-013"
+      ],
+      "criterios": [
+        "RF-IA-CONVERSA-011:C04",
+        "RF-IA-CONVERSA-011:C05",
+        "RF-IA-CONVERSA-013:C03"
+      ],
+      "tamanho": "large",
+      "tema": "claro",
+      "descricao": "Resposta interrompida",
+      "roteiro": "assistente-interrompida",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 6807)",
+      "sha": "5c46de31",
+      "capturado_em": "2026-12-24T01:51:55",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-assistente-interrompida-medium.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Assistente",
+      "estado": "interrompida",
+      "rfs": [
+        "RF-IA-CONVERSA-011",
+        "RF-IA-CONVERSA-013"
+      ],
+      "criterios": [
+        "RF-IA-CONVERSA-011:C04",
+        "RF-IA-CONVERSA-011:C05",
+        "RF-IA-CONVERSA-013:C03"
+      ],
+      "tamanho": "medium",
+      "tema": "claro",
+      "descricao": "Resposta interrompida",
+      "roteiro": "assistente-interrompida",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 6807)",
+      "sha": "5c46de31",
+      "capturado_em": "2026-12-24T01:51:47",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-assistente-limite-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Assistente",
+      "estado": "limite",
+      "rfs": [
+        "RF-IA-CONVERSA-012"
+      ],
+      "criterios": [
+        "RF-IA-CONVERSA-012:C01",
+        "RF-IA-CONVERSA-012:C02"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Limite do mês atingido",
+      "roteiro": "assistente-limite",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 6807)",
+      "sha": "5c46de31",
+      "capturado_em": "2026-12-24T01:54:58",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-assistente-limite-expanded.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Assistente",
+      "estado": "limite",
+      "rfs": [
+        "RF-IA-CONVERSA-012"
+      ],
+      "criterios": [
+        "RF-IA-CONVERSA-012:C01",
+        "RF-IA-CONVERSA-012:C02"
+      ],
+      "tamanho": "expanded",
+      "tema": "claro",
+      "descricao": "Limite do mês atingido",
+      "roteiro": "assistente-limite",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 6807)",
+      "sha": "5c46de31",
+      "capturado_em": "2026-12-24T01:55:04",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-assistente-limite-large.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Assistente",
+      "estado": "limite",
+      "rfs": [
+        "RF-IA-CONVERSA-012"
+      ],
+      "criterios": [
+        "RF-IA-CONVERSA-012:C01",
+        "RF-IA-CONVERSA-012:C02"
+      ],
+      "tamanho": "large",
+      "tema": "claro",
+      "descricao": "Limite do mês atingido",
+      "roteiro": "assistente-limite",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 6807)",
+      "sha": "5c46de31",
+      "capturado_em": "2026-12-24T01:55:07",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-assistente-limite-medium.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Assistente",
+      "estado": "limite",
+      "rfs": [
+        "RF-IA-CONVERSA-012"
+      ],
+      "criterios": [
+        "RF-IA-CONVERSA-012:C01",
+        "RF-IA-CONVERSA-012:C02"
+      ],
+      "tamanho": "medium",
+      "tema": "claro",
+      "descricao": "Limite do mês atingido",
+      "roteiro": "assistente-limite",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 6807)",
+      "sha": "5c46de31",
+      "capturado_em": "2026-12-24T01:55:02",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-assistente-longa-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Assistente",
+      "estado": "longa",
+      "rfs": [
+        "RF-IA-CONVERSA-012"
+      ],
+      "criterios": [
+        "RF-IA-CONVERSA-012:C05"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Mensagem longa demais",
+      "roteiro": "assistente-longa",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 6807)",
+      "sha": "5c46de31",
+      "capturado_em": "2026-12-24T01:55:58",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-assistente-longa-expanded.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Assistente",
+      "estado": "longa",
+      "rfs": [
+        "RF-IA-CONVERSA-012"
+      ],
+      "criterios": [
+        "RF-IA-CONVERSA-012:C05"
+      ],
+      "tamanho": "expanded",
+      "tema": "claro",
+      "descricao": "Mensagem longa demais",
+      "roteiro": "assistente-longa",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 6807)",
+      "sha": "5c46de31",
+      "capturado_em": "2026-12-24T01:56:04",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-assistente-longa-large.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Assistente",
+      "estado": "longa",
+      "rfs": [
+        "RF-IA-CONVERSA-012"
+      ],
+      "criterios": [
+        "RF-IA-CONVERSA-012:C05"
+      ],
+      "tamanho": "large",
+      "tema": "claro",
+      "descricao": "Mensagem longa demais",
+      "roteiro": "assistente-longa",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 6807)",
+      "sha": "5c46de31",
+      "capturado_em": "2026-12-24T01:56:07",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-assistente-longa-medium.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Assistente",
+      "estado": "longa",
+      "rfs": [
+        "RF-IA-CONVERSA-012"
+      ],
+      "criterios": [
+        "RF-IA-CONVERSA-012:C05"
+      ],
+      "tamanho": "medium",
+      "tema": "claro",
+      "descricao": "Mensagem longa demais",
+      "roteiro": "assistente-longa",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 6807)",
+      "sha": "5c46de31",
+      "capturado_em": "2026-12-24T01:56:01",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-assistente-lote-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Assistente",
+      "estado": "lote",
+      "rfs": [
+        "RF-IA-LIMITES-011"
+      ],
+      "criterios": [
+        "RF-IA-LIMITES-011:C01"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Pedido em lote",
+      "roteiro": "assistente-lote",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 6807)",
+      "sha": "5c46de31",
+      "capturado_em": "2026-12-24T01:53:20",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-assistente-lote-expanded.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Assistente",
+      "estado": "lote",
+      "rfs": [
+        "RF-IA-LIMITES-011"
+      ],
+      "criterios": [
+        "RF-IA-LIMITES-011:C01"
+      ],
+      "tamanho": "expanded",
+      "tema": "claro",
+      "descricao": "Pedido em lote",
+      "roteiro": "assistente-lote",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 6807)",
+      "sha": "5c46de31",
+      "capturado_em": "2026-12-24T01:53:28",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-assistente-lote-large.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Assistente",
+      "estado": "lote",
+      "rfs": [
+        "RF-IA-LIMITES-011"
+      ],
+      "criterios": [
+        "RF-IA-LIMITES-011:C01"
+      ],
+      "tamanho": "large",
+      "tema": "claro",
+      "descricao": "Pedido em lote",
+      "roteiro": "assistente-lote",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 6807)",
+      "sha": "5c46de31",
+      "capturado_em": "2026-12-24T01:53:32",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-assistente-lote-medium.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Assistente",
+      "estado": "lote",
+      "rfs": [
+        "RF-IA-LIMITES-011"
+      ],
+      "criterios": [
+        "RF-IA-LIMITES-011:C01"
+      ],
+      "tamanho": "medium",
+      "tema": "claro",
+      "descricao": "Pedido em lote",
+      "roteiro": "assistente-lote",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 6807)",
+      "sha": "5c46de31",
+      "capturado_em": "2026-12-24T01:53:24",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-assistente-muitos-pedidos-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Assistente",
+      "estado": "muitos-pedidos",
+      "rfs": [
+        "RF-IA-CONVERSA-012"
+      ],
+      "criterios": [
+        "RF-IA-CONVERSA-012:C03"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Muitos pedidos em pouco tempo",
+      "roteiro": "assistente-muitos-pedidos",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 6807)",
+      "sha": "5c46de31",
+      "capturado_em": "2026-12-24T01:55:34",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-assistente-muitos-pedidos-expanded.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Assistente",
+      "estado": "muitos-pedidos",
+      "rfs": [
+        "RF-IA-CONVERSA-012"
+      ],
+      "criterios": [
+        "RF-IA-CONVERSA-012:C03"
+      ],
+      "tamanho": "expanded",
+      "tema": "claro",
+      "descricao": "Muitos pedidos em pouco tempo",
+      "roteiro": "assistente-muitos-pedidos",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 6807)",
+      "sha": "5c46de31",
+      "capturado_em": "2026-12-24T01:55:40",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-assistente-muitos-pedidos-large.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Assistente",
+      "estado": "muitos-pedidos",
+      "rfs": [
+        "RF-IA-CONVERSA-012"
+      ],
+      "criterios": [
+        "RF-IA-CONVERSA-012:C03"
+      ],
+      "tamanho": "large",
+      "tema": "claro",
+      "descricao": "Muitos pedidos em pouco tempo",
+      "roteiro": "assistente-muitos-pedidos",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 6807)",
+      "sha": "5c46de31",
+      "capturado_em": "2026-12-24T01:55:43",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-assistente-muitos-pedidos-medium.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Assistente",
+      "estado": "muitos-pedidos",
+      "rfs": [
+        "RF-IA-CONVERSA-012"
+      ],
+      "criterios": [
+        "RF-IA-CONVERSA-012:C03"
+      ],
+      "tamanho": "medium",
+      "tema": "claro",
+      "descricao": "Muitos pedidos em pouco tempo",
+      "roteiro": "assistente-muitos-pedidos",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 6807)",
+      "sha": "5c46de31",
+      "capturado_em": "2026-12-24T01:55:37",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-assistente-nao-enviada-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Assistente",
+      "estado": "nao-enviada",
+      "rfs": [
+        "RF-IA-CONVERSA-013"
+      ],
+      "criterios": [
+        "RF-IA-CONVERSA-013:C02"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Mensagem não enviada",
+      "roteiro": "assistente-nao-enviada",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 6807)",
+      "sha": "5c46de31",
+      "capturado_em": "2026-12-24T01:54:26",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-assistente-nao-enviada-expanded.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Assistente",
+      "estado": "nao-enviada",
+      "rfs": [
+        "RF-IA-CONVERSA-013"
+      ],
+      "criterios": [
+        "RF-IA-CONVERSA-013:C02"
+      ],
+      "tamanho": "expanded",
+      "tema": "claro",
+      "descricao": "Mensagem não enviada",
+      "roteiro": "assistente-nao-enviada",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 6807)",
+      "sha": "5c46de31",
+      "capturado_em": "2026-12-24T01:54:35",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-assistente-nao-enviada-large.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Assistente",
+      "estado": "nao-enviada",
+      "rfs": [
+        "RF-IA-CONVERSA-013"
+      ],
+      "criterios": [
+        "RF-IA-CONVERSA-013:C02"
+      ],
+      "tamanho": "large",
+      "tema": "claro",
+      "descricao": "Mensagem não enviada",
+      "roteiro": "assistente-nao-enviada",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 6807)",
+      "sha": "5c46de31",
+      "capturado_em": "2026-12-24T01:54:39",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-assistente-nao-enviada-medium.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Assistente",
+      "estado": "nao-enviada",
+      "rfs": [
+        "RF-IA-CONVERSA-013"
+      ],
+      "criterios": [
+        "RF-IA-CONVERSA-013:C02"
+      ],
+      "tamanho": "medium",
+      "tema": "claro",
+      "descricao": "Mensagem não enviada",
+      "roteiro": "assistente-nao-enviada",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 6807)",
+      "sha": "5c46de31",
+      "capturado_em": "2026-12-24T01:54:30",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-assistente-pausado-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Assistente",
+      "estado": "pausado",
+      "rfs": [
+        "RF-IA-CONVERSA-018"
+      ],
+      "criterios": [
+        "RF-IA-CONVERSA-018:C01"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Assistente pausado, com data para voltar",
+      "roteiro": "assistente-pausado",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 6807)",
+      "sha": "5c46de31",
+      "capturado_em": "2026-12-24T01:55:10",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-assistente-pausado-expanded.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Assistente",
+      "estado": "pausado",
+      "rfs": [
+        "RF-IA-CONVERSA-018"
+      ],
+      "criterios": [
+        "RF-IA-CONVERSA-018:C01"
+      ],
+      "tamanho": "expanded",
+      "tema": "claro",
+      "descricao": "Assistente pausado, com data para voltar",
+      "roteiro": "assistente-pausado",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 6807)",
+      "sha": "5c46de31",
+      "capturado_em": "2026-12-24T01:55:16",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-assistente-pausado-large.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Assistente",
+      "estado": "pausado",
+      "rfs": [
+        "RF-IA-CONVERSA-018"
+      ],
+      "criterios": [
+        "RF-IA-CONVERSA-018:C01"
+      ],
+      "tamanho": "large",
+      "tema": "claro",
+      "descricao": "Assistente pausado, com data para voltar",
+      "roteiro": "assistente-pausado",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 6807)",
+      "sha": "5c46de31",
+      "capturado_em": "2026-12-24T01:55:19",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-assistente-pausado-medium.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Assistente",
+      "estado": "pausado",
+      "rfs": [
+        "RF-IA-CONVERSA-018"
+      ],
+      "criterios": [
+        "RF-IA-CONVERSA-018:C01"
+      ],
+      "tamanho": "medium",
+      "tema": "claro",
+      "descricao": "Assistente pausado, com data para voltar",
+      "roteiro": "assistente-pausado",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 6807)",
+      "sha": "5c46de31",
+      "capturado_em": "2026-12-24T01:55:13",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-assistente-pausado-sem-data-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Assistente",
+      "estado": "pausado-sem-data",
+      "rfs": [
+        "RF-IA-CONVERSA-018"
+      ],
+      "criterios": [
+        "RF-IA-CONVERSA-018:C02"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Assistente pausado, sem data",
+      "roteiro": "assistente-pausado-sem-data",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 6807)",
+      "sha": "5c46de31",
+      "capturado_em": "2026-12-24T01:55:22",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-assistente-pausado-sem-data-expanded.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Assistente",
+      "estado": "pausado-sem-data",
+      "rfs": [
+        "RF-IA-CONVERSA-018"
+      ],
+      "criterios": [
+        "RF-IA-CONVERSA-018:C02"
+      ],
+      "tamanho": "expanded",
+      "tema": "claro",
+      "descricao": "Assistente pausado, sem data",
+      "roteiro": "assistente-pausado-sem-data",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 6807)",
+      "sha": "5c46de31",
+      "capturado_em": "2026-12-24T01:55:28",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-assistente-pausado-sem-data-large.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Assistente",
+      "estado": "pausado-sem-data",
+      "rfs": [
+        "RF-IA-CONVERSA-018"
+      ],
+      "criterios": [
+        "RF-IA-CONVERSA-018:C02"
+      ],
+      "tamanho": "large",
+      "tema": "claro",
+      "descricao": "Assistente pausado, sem data",
+      "roteiro": "assistente-pausado-sem-data",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 6807)",
+      "sha": "5c46de31",
+      "capturado_em": "2026-12-24T01:55:31",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-assistente-pausado-sem-data-medium.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Assistente",
+      "estado": "pausado-sem-data",
+      "rfs": [
+        "RF-IA-CONVERSA-018"
+      ],
+      "criterios": [
+        "RF-IA-CONVERSA-018:C02"
+      ],
+      "tamanho": "medium",
+      "tema": "claro",
+      "descricao": "Assistente pausado, sem data",
+      "roteiro": "assistente-pausado-sem-data",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 6807)",
+      "sha": "5c46de31",
+      "capturado_em": "2026-12-24T01:55:25",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-assistente-pensando-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Assistente",
+      "estado": "pensando",
+      "rfs": [
+        "RF-IA-CONVERSA-011",
+        "RF-IA-CONVERSA-006"
+      ],
+      "criterios": [
+        "RF-IA-CONVERSA-011:C01",
+        "RF-IA-CONVERSA-006:C04"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Pedido enviado: pensando",
+      "roteiro": "assistente-pensando",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 6807)",
+      "sha": "5c46de31",
+      "capturado_em": "2026-12-24T01:51:11",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-assistente-pensando-expanded.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Assistente",
+      "estado": "pensando",
+      "rfs": [
+        "RF-IA-CONVERSA-011",
+        "RF-IA-CONVERSA-006"
+      ],
+      "criterios": [
+        "RF-IA-CONVERSA-011:C01",
+        "RF-IA-CONVERSA-006:C04"
+      ],
+      "tamanho": "expanded",
+      "tema": "claro",
+      "descricao": "Pedido enviado: pensando",
+      "roteiro": "assistente-pensando",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 6807)",
+      "sha": "5c46de31",
+      "capturado_em": "2026-12-24T01:51:19",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-assistente-pensando-large.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Assistente",
+      "estado": "pensando",
+      "rfs": [
+        "RF-IA-CONVERSA-011",
+        "RF-IA-CONVERSA-006"
+      ],
+      "criterios": [
+        "RF-IA-CONVERSA-011:C01",
+        "RF-IA-CONVERSA-006:C04"
+      ],
+      "tamanho": "large",
+      "tema": "claro",
+      "descricao": "Pedido enviado: pensando",
+      "roteiro": "assistente-pensando",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 6807)",
+      "sha": "5c46de31",
+      "capturado_em": "2026-12-24T01:51:23",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-assistente-pensando-medium.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Assistente",
+      "estado": "pensando",
+      "rfs": [
+        "RF-IA-CONVERSA-011",
+        "RF-IA-CONVERSA-006"
+      ],
+      "criterios": [
+        "RF-IA-CONVERSA-011:C01",
+        "RF-IA-CONVERSA-006:C04"
+      ],
+      "tamanho": "medium",
+      "tema": "claro",
+      "descricao": "Pedido enviado: pensando",
+      "roteiro": "assistente-pensando",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 6807)",
+      "sha": "5c46de31",
+      "capturado_em": "2026-12-24T01:51:15",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-assistente-reforcada-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Assistente",
+      "estado": "reforcada",
+      "rfs": [
+        "RF-IA-LIMITES-004"
+      ],
+      "criterios": [
+        "RF-IA-LIMITES-004:C03"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Confirmação reforçada",
+      "roteiro": "assistente-reforcada",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 6807)",
+      "sha": "5c46de31",
+      "capturado_em": "2026-12-24T01:52:28",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-assistente-reforcada-expanded.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Assistente",
+      "estado": "reforcada",
+      "rfs": [
+        "RF-IA-LIMITES-004"
+      ],
+      "criterios": [
+        "RF-IA-LIMITES-004:C03"
+      ],
+      "tamanho": "expanded",
+      "tema": "claro",
+      "descricao": "Confirmação reforçada",
+      "roteiro": "assistente-reforcada",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 6807)",
+      "sha": "5c46de31",
+      "capturado_em": "2026-12-24T01:52:35",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-assistente-reforcada-large.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Assistente",
+      "estado": "reforcada",
+      "rfs": [
+        "RF-IA-LIMITES-004"
+      ],
+      "criterios": [
+        "RF-IA-LIMITES-004:C03"
+      ],
+      "tamanho": "large",
+      "tema": "claro",
+      "descricao": "Confirmação reforçada",
+      "roteiro": "assistente-reforcada",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 6807)",
+      "sha": "5c46de31",
+      "capturado_em": "2026-12-24T01:52:38",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-assistente-reforcada-medium.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Assistente",
+      "estado": "reforcada",
+      "rfs": [
+        "RF-IA-LIMITES-004"
+      ],
+      "criterios": [
+        "RF-IA-LIMITES-004:C03"
+      ],
+      "tamanho": "medium",
+      "tema": "claro",
+      "descricao": "Confirmação reforçada",
+      "roteiro": "assistente-reforcada",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 6807)",
+      "sha": "5c46de31",
+      "capturado_em": "2026-12-24T01:52:31",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-assistente-respondendo-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Assistente",
+      "estado": "respondendo",
+      "rfs": [
+        "RF-IA-CONVERSA-011"
+      ],
+      "criterios": [
+        "RF-IA-CONVERSA-011:C07",
+        "RF-IA-CONVERSA-011:C02",
+        "RF-IA-CONVERSA-011:C03",
+        "RF-IA-CONVERSA-011:C04"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Resposta chegando, com Parar",
+      "roteiro": "assistente-respondendo",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 6807)",
+      "sha": "5c46de31",
+      "capturado_em": "2026-12-24T01:51:27",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-assistente-respondendo-expanded.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Assistente",
+      "estado": "respondendo",
+      "rfs": [
+        "RF-IA-CONVERSA-011"
+      ],
+      "criterios": [
+        "RF-IA-CONVERSA-011:C07",
+        "RF-IA-CONVERSA-011:C02",
+        "RF-IA-CONVERSA-011:C03",
+        "RF-IA-CONVERSA-011:C04"
+      ],
+      "tamanho": "expanded",
+      "tema": "claro",
+      "descricao": "Resposta chegando, com Parar",
+      "roteiro": "assistente-respondendo",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 6807)",
+      "sha": "5c46de31",
+      "capturado_em": "2026-12-24T01:51:35",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-assistente-respondendo-large.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Assistente",
+      "estado": "respondendo",
+      "rfs": [
+        "RF-IA-CONVERSA-011"
+      ],
+      "criterios": [
+        "RF-IA-CONVERSA-011:C07",
+        "RF-IA-CONVERSA-011:C02",
+        "RF-IA-CONVERSA-011:C03",
+        "RF-IA-CONVERSA-011:C04"
+      ],
+      "tamanho": "large",
+      "tema": "claro",
+      "descricao": "Resposta chegando, com Parar",
+      "roteiro": "assistente-respondendo",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 6807)",
+      "sha": "5c46de31",
+      "capturado_em": "2026-12-24T01:51:39",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-assistente-respondendo-medium.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Assistente",
+      "estado": "respondendo",
+      "rfs": [
+        "RF-IA-CONVERSA-011"
+      ],
+      "criterios": [
+        "RF-IA-CONVERSA-011:C07",
+        "RF-IA-CONVERSA-011:C02",
+        "RF-IA-CONVERSA-011:C03",
+        "RF-IA-CONVERSA-011:C04"
+      ],
+      "tamanho": "medium",
+      "tema": "claro",
+      "descricao": "Resposta chegando, com Parar",
+      "roteiro": "assistente-respondendo",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 6807)",
+      "sha": "5c46de31",
+      "capturado_em": "2026-12-24T01:51:31",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-assistente-resultado-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Assistente",
+      "estado": "resultado",
+      "rfs": [
+        "RF-IA-CONVERSA-005",
+        "RF-IA-LIMITES-004",
+        "RF-IA-LIMITES-001"
+      ],
+      "criterios": [
+        "RF-IA-CONVERSA-005:C01",
+        "RF-IA-LIMITES-004:C01",
+        "RF-IA-LIMITES-001:C01"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Cartão de resultado com Abrir e Desfazer",
+      "roteiro": "assistente-resultado",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 6807)",
+      "sha": "5c46de31",
+      "capturado_em": "2026-12-24T01:51:59",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-assistente-resultado-expanded.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Assistente",
+      "estado": "resultado",
+      "rfs": [
+        "RF-IA-CONVERSA-005",
+        "RF-IA-LIMITES-004",
+        "RF-IA-LIMITES-001"
+      ],
+      "criterios": [
+        "RF-IA-CONVERSA-005:C01",
+        "RF-IA-LIMITES-004:C01",
+        "RF-IA-LIMITES-001:C01"
+      ],
+      "tamanho": "expanded",
+      "tema": "claro",
+      "descricao": "Cartão de resultado com Abrir e Desfazer",
+      "roteiro": "assistente-resultado",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 6807)",
+      "sha": "5c46de31",
+      "capturado_em": "2026-12-24T01:52:06",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-assistente-resultado-large.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Assistente",
+      "estado": "resultado",
+      "rfs": [
+        "RF-IA-CONVERSA-005",
+        "RF-IA-LIMITES-004",
+        "RF-IA-LIMITES-001"
+      ],
+      "criterios": [
+        "RF-IA-CONVERSA-005:C01",
+        "RF-IA-LIMITES-004:C01",
+        "RF-IA-LIMITES-001:C01"
+      ],
+      "tamanho": "large",
+      "tema": "claro",
+      "descricao": "Cartão de resultado com Abrir e Desfazer",
+      "roteiro": "assistente-resultado",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 6807)",
+      "sha": "5c46de31",
+      "capturado_em": "2026-12-24T01:52:10",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-assistente-resultado-medium.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Assistente",
+      "estado": "resultado",
+      "rfs": [
+        "RF-IA-CONVERSA-005",
+        "RF-IA-LIMITES-004",
+        "RF-IA-LIMITES-001"
+      ],
+      "criterios": [
+        "RF-IA-CONVERSA-005:C01",
+        "RF-IA-LIMITES-004:C01",
+        "RF-IA-LIMITES-001:C01"
+      ],
+      "tamanho": "medium",
+      "tema": "claro",
+      "descricao": "Cartão de resultado com Abrir e Desfazer",
+      "roteiro": "assistente-resultado",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 6807)",
+      "sha": "5c46de31",
+      "capturado_em": "2026-12-24T01:52:03",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-assistente-retomada-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Assistente",
+      "estado": "retomada",
+      "rfs": [
+        "RF-IA-CONVERSA-009"
+      ],
+      "criterios": [
+        "RF-IA-CONVERSA-009:C03"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Conversa retomada do histórico",
+      "roteiro": "assistente-retomada",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 6807)",
+      "sha": "5c46de31",
+      "capturado_em": "2026-12-24T01:56:23",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-assistente-retomada-expanded.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Assistente",
+      "estado": "retomada",
+      "rfs": [
+        "RF-IA-CONVERSA-009"
+      ],
+      "criterios": [
+        "RF-IA-CONVERSA-009:C03"
+      ],
+      "tamanho": "expanded",
+      "tema": "claro",
+      "descricao": "Conversa retomada do histórico",
+      "roteiro": "assistente-retomada",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 6807)",
+      "sha": "5c46de31",
+      "capturado_em": "2026-12-24T01:56:30",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-assistente-retomada-large.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Assistente",
+      "estado": "retomada",
+      "rfs": [
+        "RF-IA-CONVERSA-009"
+      ],
+      "criterios": [
+        "RF-IA-CONVERSA-009:C03"
+      ],
+      "tamanho": "large",
+      "tema": "claro",
+      "descricao": "Conversa retomada do histórico",
+      "roteiro": "assistente-retomada",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 6807)",
+      "sha": "5c46de31",
+      "capturado_em": "2026-12-24T01:56:33",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-assistente-retomada-medium.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Assistente",
+      "estado": "retomada",
+      "rfs": [
+        "RF-IA-CONVERSA-009"
+      ],
+      "criterios": [
+        "RF-IA-CONVERSA-009:C03"
+      ],
+      "tamanho": "medium",
+      "tema": "claro",
+      "descricao": "Conversa retomada do histórico",
+      "roteiro": "assistente-retomada",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 6807)",
+      "sha": "5c46de31",
+      "capturado_em": "2026-12-24T01:56:26",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-assistente-sem-conexao-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Assistente",
+      "estado": "sem-conexao",
+      "rfs": [
+        "RF-IA-CONVERSA-013"
+      ],
+      "criterios": [
+        "RF-IA-CONVERSA-013:C01"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Sem conexão",
+      "roteiro": "assistente-sem-conexao",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 6807)",
+      "sha": "5c46de31",
+      "capturado_em": "2026-12-24T01:54:43",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-assistente-sem-conexao-expanded.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Assistente",
+      "estado": "sem-conexao",
+      "rfs": [
+        "RF-IA-CONVERSA-013"
+      ],
+      "criterios": [
+        "RF-IA-CONVERSA-013:C01"
+      ],
+      "tamanho": "expanded",
+      "tema": "claro",
+      "descricao": "Sem conexão",
+      "roteiro": "assistente-sem-conexao",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 6807)",
+      "sha": "5c46de31",
+      "capturado_em": "2026-12-24T01:54:51",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-assistente-sem-conexao-large.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Assistente",
+      "estado": "sem-conexao",
+      "rfs": [
+        "RF-IA-CONVERSA-013"
+      ],
+      "criterios": [
+        "RF-IA-CONVERSA-013:C01"
+      ],
+      "tamanho": "large",
+      "tema": "claro",
+      "descricao": "Sem conexão",
+      "roteiro": "assistente-sem-conexao",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 6807)",
+      "sha": "5c46de31",
+      "capturado_em": "2026-12-24T01:54:56",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-assistente-sem-conexao-medium.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Assistente",
+      "estado": "sem-conexao",
+      "rfs": [
+        "RF-IA-CONVERSA-013"
+      ],
+      "criterios": [
+        "RF-IA-CONVERSA-013:C01"
+      ],
+      "tamanho": "medium",
+      "tema": "claro",
+      "descricao": "Sem conexão",
+      "roteiro": "assistente-sem-conexao",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 6807)",
+      "sha": "5c46de31",
+      "capturado_em": "2026-12-24T01:54:47",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-assistente-sem-permissao-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Assistente",
+      "estado": "sem-permissao",
+      "rfs": [
+        "RF-IA-LIMITES-010"
+      ],
+      "criterios": [
+        "RF-IA-LIMITES-010:C02"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Permissão mudou antes de confirmar",
+      "roteiro": "assistente-sem-permissao",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 6807)",
+      "sha": "5c46de31",
+      "capturado_em": "2026-12-24T01:53:47",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-assistente-sem-permissao-expanded.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Assistente",
+      "estado": "sem-permissao",
+      "rfs": [
+        "RF-IA-LIMITES-010"
+      ],
+      "criterios": [
+        "RF-IA-LIMITES-010:C02"
+      ],
+      "tamanho": "expanded",
+      "tema": "claro",
+      "descricao": "Permissão mudou antes de confirmar",
+      "roteiro": "assistente-sem-permissao",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 6807)",
+      "sha": "5c46de31",
+      "capturado_em": "2026-12-24T01:53:53",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-assistente-sem-permissao-large.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Assistente",
+      "estado": "sem-permissao",
+      "rfs": [
+        "RF-IA-LIMITES-010"
+      ],
+      "criterios": [
+        "RF-IA-LIMITES-010:C02"
+      ],
+      "tamanho": "large",
+      "tema": "claro",
+      "descricao": "Permissão mudou antes de confirmar",
+      "roteiro": "assistente-sem-permissao",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 6807)",
+      "sha": "5c46de31",
+      "capturado_em": "2026-12-24T01:53:56",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-assistente-sem-permissao-medium.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Assistente",
+      "estado": "sem-permissao",
+      "rfs": [
+        "RF-IA-LIMITES-010"
+      ],
+      "criterios": [
+        "RF-IA-LIMITES-010:C02"
+      ],
+      "tamanho": "medium",
+      "tema": "claro",
+      "descricao": "Permissão mudou antes de confirmar",
+      "roteiro": "assistente-sem-permissao",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 6807)",
+      "sha": "5c46de31",
+      "capturado_em": "2026-12-24T01:53:50",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-assistente-so-na-tela-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Assistente",
+      "estado": "so-na-tela",
+      "rfs": [
+        "RF-IA-LIMITES-004"
+      ],
+      "criterios": [
+        "RF-IA-LIMITES-004:C04"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Ação que só existe na tela",
+      "roteiro": "assistente-so-na-tela",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 6807)",
+      "sha": "5c46de31",
+      "capturado_em": "2026-12-24T01:53:35",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-assistente-so-na-tela-expanded.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Assistente",
+      "estado": "so-na-tela",
+      "rfs": [
+        "RF-IA-LIMITES-004"
+      ],
+      "criterios": [
+        "RF-IA-LIMITES-004:C04"
+      ],
+      "tamanho": "expanded",
+      "tema": "claro",
+      "descricao": "Ação que só existe na tela",
+      "roteiro": "assistente-so-na-tela",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 6807)",
+      "sha": "5c46de31",
+      "capturado_em": "2026-12-24T01:53:41",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-assistente-so-na-tela-large.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Assistente",
+      "estado": "so-na-tela",
+      "rfs": [
+        "RF-IA-LIMITES-004"
+      ],
+      "criterios": [
+        "RF-IA-LIMITES-004:C04"
+      ],
+      "tamanho": "large",
+      "tema": "claro",
+      "descricao": "Ação que só existe na tela",
+      "roteiro": "assistente-so-na-tela",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 6807)",
+      "sha": "5c46de31",
+      "capturado_em": "2026-12-24T01:53:44",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-assistente-so-na-tela-medium.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Assistente",
+      "estado": "so-na-tela",
+      "rfs": [
+        "RF-IA-LIMITES-004"
+      ],
+      "criterios": [
+        "RF-IA-LIMITES-004:C04"
+      ],
+      "tamanho": "medium",
+      "tema": "claro",
+      "descricao": "Ação que só existe na tela",
+      "roteiro": "assistente-so-na-tela",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 6807)",
+      "sha": "5c46de31",
+      "capturado_em": "2026-12-24T01:53:38",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-historico-conversas-apagada-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "HistoricoConversas",
+      "estado": "apagada",
+      "rfs": [
+        "RF-IA-CONVERSA-009"
+      ],
+      "criterios": [
+        "RF-IA-CONVERSA-009:C05"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Conversa apagada",
+      "roteiro": "historico-conversas-apagada",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 6807)",
+      "sha": "5c46de31",
+      "capturado_em": "2026-12-24T01:57:05",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-historico-conversas-apagada-expanded.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "HistoricoConversas",
+      "estado": "apagada",
+      "rfs": [
+        "RF-IA-CONVERSA-009"
+      ],
+      "criterios": [
+        "RF-IA-CONVERSA-009:C05"
+      ],
+      "tamanho": "expanded",
+      "tema": "claro",
+      "descricao": "Conversa apagada",
+      "roteiro": "historico-conversas-apagada",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 6807)",
+      "sha": "5c46de31",
+      "capturado_em": "2026-12-24T01:57:13",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-historico-conversas-apagada-large.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "HistoricoConversas",
+      "estado": "apagada",
+      "rfs": [
+        "RF-IA-CONVERSA-009"
+      ],
+      "criterios": [
+        "RF-IA-CONVERSA-009:C05"
+      ],
+      "tamanho": "large",
+      "tema": "claro",
+      "descricao": "Conversa apagada",
+      "roteiro": "historico-conversas-apagada",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 6807)",
+      "sha": "5c46de31",
+      "capturado_em": "2026-12-24T01:57:17",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-historico-conversas-apagada-medium.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "HistoricoConversas",
+      "estado": "apagada",
+      "rfs": [
+        "RF-IA-CONVERSA-009"
+      ],
+      "criterios": [
+        "RF-IA-CONVERSA-009:C05"
+      ],
+      "tamanho": "medium",
+      "tema": "claro",
+      "descricao": "Conversa apagada",
+      "roteiro": "historico-conversas-apagada",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 6807)",
+      "sha": "5c46de31",
+      "capturado_em": "2026-12-24T01:57:09",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-historico-conversas-apagar-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "HistoricoConversas",
+      "estado": "apagar",
+      "rfs": [
+        "RF-IA-CONVERSA-009"
+      ],
+      "criterios": [
+        "RF-IA-CONVERSA-009:C05"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Apagar uma conversa",
+      "roteiro": "historico-conversas-apagar",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 6807)",
+      "sha": "5c46de31",
+      "capturado_em": "2026-12-24T01:56:49",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-historico-conversas-apagar-expanded.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "HistoricoConversas",
+      "estado": "apagar",
+      "rfs": [
+        "RF-IA-CONVERSA-009"
+      ],
+      "criterios": [
+        "RF-IA-CONVERSA-009:C05"
+      ],
+      "tamanho": "expanded",
+      "tema": "claro",
+      "descricao": "Apagar uma conversa",
+      "roteiro": "historico-conversas-apagar",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 6807)",
+      "sha": "5c46de31",
+      "capturado_em": "2026-12-24T01:56:57",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-historico-conversas-apagar-large.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "HistoricoConversas",
+      "estado": "apagar",
+      "rfs": [
+        "RF-IA-CONVERSA-009"
+      ],
+      "criterios": [
+        "RF-IA-CONVERSA-009:C05"
+      ],
+      "tamanho": "large",
+      "tema": "claro",
+      "descricao": "Apagar uma conversa",
+      "roteiro": "historico-conversas-apagar",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 6807)",
+      "sha": "5c46de31",
+      "capturado_em": "2026-12-24T01:57:00",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-historico-conversas-apagar-medium.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "HistoricoConversas",
+      "estado": "apagar",
+      "rfs": [
+        "RF-IA-CONVERSA-009"
+      ],
+      "criterios": [
+        "RF-IA-CONVERSA-009:C05"
+      ],
+      "tamanho": "medium",
+      "tema": "claro",
+      "descricao": "Apagar uma conversa",
+      "roteiro": "historico-conversas-apagar",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 6807)",
+      "sha": "5c46de31",
+      "capturado_em": "2026-12-24T01:56:53",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-historico-conversas-apagar-tudo-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "HistoricoConversas",
+      "estado": "apagar-tudo",
+      "rfs": [
+        "RF-IA-CONVERSA-009"
+      ],
+      "criterios": [
+        "RF-IA-CONVERSA-009:C06"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Apagar todas as conversas",
+      "roteiro": "historico-conversas-apagar-tudo",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 6807)",
+      "sha": "5c46de31",
+      "capturado_em": "2026-12-24T01:57:21",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-historico-conversas-apagar-tudo-expanded.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "HistoricoConversas",
+      "estado": "apagar-tudo",
+      "rfs": [
+        "RF-IA-CONVERSA-009"
+      ],
+      "criterios": [
+        "RF-IA-CONVERSA-009:C06"
+      ],
+      "tamanho": "expanded",
+      "tema": "claro",
+      "descricao": "Apagar todas as conversas",
+      "roteiro": "historico-conversas-apagar-tudo",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 6807)",
+      "sha": "5c46de31",
+      "capturado_em": "2026-12-24T01:57:28",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-historico-conversas-apagar-tudo-large.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "HistoricoConversas",
+      "estado": "apagar-tudo",
+      "rfs": [
+        "RF-IA-CONVERSA-009"
+      ],
+      "criterios": [
+        "RF-IA-CONVERSA-009:C06"
+      ],
+      "tamanho": "large",
+      "tema": "claro",
+      "descricao": "Apagar todas as conversas",
+      "roteiro": "historico-conversas-apagar-tudo",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 6807)",
+      "sha": "5c46de31",
+      "capturado_em": "2026-12-24T01:57:32",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-historico-conversas-apagar-tudo-medium.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "HistoricoConversas",
+      "estado": "apagar-tudo",
+      "rfs": [
+        "RF-IA-CONVERSA-009"
+      ],
+      "criterios": [
+        "RF-IA-CONVERSA-009:C06"
+      ],
+      "tamanho": "medium",
+      "tema": "claro",
+      "descricao": "Apagar todas as conversas",
+      "roteiro": "historico-conversas-apagar-tudo",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 6807)",
+      "sha": "5c46de31",
+      "capturado_em": "2026-12-24T01:57:25",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-historico-conversas-lista-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "HistoricoConversas",
+      "estado": "lista",
+      "rfs": [
+        "RF-IA-CONVERSA-009"
+      ],
+      "criterios": [
+        "RF-IA-CONVERSA-009:C01",
+        "RF-IA-CONVERSA-009:C02",
+        "RF-IA-CONVERSA-009:C04",
+        "RF-IA-CONVERSA-009:C07"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Conversas guardadas",
+      "roteiro": "historico-conversas-lista",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 6807)",
+      "sha": "5c46de31",
+      "capturado_em": "2026-12-24T01:56:36",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-historico-conversas-lista-expanded.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "HistoricoConversas",
+      "estado": "lista",
+      "rfs": [
+        "RF-IA-CONVERSA-009"
+      ],
+      "criterios": [
+        "RF-IA-CONVERSA-009:C01",
+        "RF-IA-CONVERSA-009:C02",
+        "RF-IA-CONVERSA-009:C04",
+        "RF-IA-CONVERSA-009:C07"
+      ],
+      "tamanho": "expanded",
+      "tema": "claro",
+      "descricao": "Conversas guardadas",
+      "roteiro": "historico-conversas-lista",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 6807)",
+      "sha": "5c46de31",
+      "capturado_em": "2026-12-24T01:56:42",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-historico-conversas-lista-large.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "HistoricoConversas",
+      "estado": "lista",
+      "rfs": [
+        "RF-IA-CONVERSA-009"
+      ],
+      "criterios": [
+        "RF-IA-CONVERSA-009:C01",
+        "RF-IA-CONVERSA-009:C02",
+        "RF-IA-CONVERSA-009:C04",
+        "RF-IA-CONVERSA-009:C07"
+      ],
+      "tamanho": "large",
+      "tema": "claro",
+      "descricao": "Conversas guardadas",
+      "roteiro": "historico-conversas-lista",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 6807)",
+      "sha": "5c46de31",
+      "capturado_em": "2026-12-24T01:56:45",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-historico-conversas-lista-medium.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "HistoricoConversas",
+      "estado": "lista",
+      "rfs": [
+        "RF-IA-CONVERSA-009"
+      ],
+      "criterios": [
+        "RF-IA-CONVERSA-009:C01",
+        "RF-IA-CONVERSA-009:C02",
+        "RF-IA-CONVERSA-009:C04",
+        "RF-IA-CONVERSA-009:C07"
+      ],
+      "tamanho": "medium",
+      "tema": "claro",
+      "descricao": "Conversas guardadas",
+      "roteiro": "historico-conversas-lista",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 6807)",
+      "sha": "5c46de31",
+      "capturado_em": "2026-12-24T01:56:39",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-historico-conversas-vazia-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "HistoricoConversas",
+      "estado": "vazia",
+      "rfs": [
+        "RF-IA-CONVERSA-009"
+      ],
+      "criterios": [
+        "RF-IA-CONVERSA-009:C06"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Nenhuma conversa guardada",
+      "roteiro": "historico-conversas-vazia",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 6807)",
+      "sha": "5c46de31",
+      "capturado_em": "2026-12-24T01:57:35",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-historico-conversas-vazia-expanded.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "HistoricoConversas",
+      "estado": "vazia",
+      "rfs": [
+        "RF-IA-CONVERSA-009"
+      ],
+      "criterios": [
+        "RF-IA-CONVERSA-009:C06"
+      ],
+      "tamanho": "expanded",
+      "tema": "claro",
+      "descricao": "Nenhuma conversa guardada",
+      "roteiro": "historico-conversas-vazia",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 6807)",
+      "sha": "5c46de31",
+      "capturado_em": "2026-12-24T01:57:41",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-historico-conversas-vazia-large.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "HistoricoConversas",
+      "estado": "vazia",
+      "rfs": [
+        "RF-IA-CONVERSA-009"
+      ],
+      "criterios": [
+        "RF-IA-CONVERSA-009:C06"
+      ],
+      "tamanho": "large",
+      "tema": "claro",
+      "descricao": "Nenhuma conversa guardada",
+      "roteiro": "historico-conversas-vazia",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 6807)",
+      "sha": "5c46de31",
+      "capturado_em": "2026-12-24T01:57:44",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-historico-conversas-vazia-medium.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "HistoricoConversas",
+      "estado": "vazia",
+      "rfs": [
+        "RF-IA-CONVERSA-009"
+      ],
+      "criterios": [
+        "RF-IA-CONVERSA-009:C06"
+      ],
+      "tamanho": "medium",
+      "tema": "claro",
+      "descricao": "Nenhuma conversa guardada",
+      "roteiro": "historico-conversas-vazia",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 6807)",
+      "sha": "5c46de31",
+      "capturado_em": "2026-12-24T01:57:38",
+      "origem": "playwright"
+    }
+  ],
+  "atualizado": "2026-12-24T01:58:21"
+}

@@ -227,7 +227,7 @@
     "TEXTO:nutrition.carbs": "79a32a4bbc06017c",
     "TEXTO:nutrition.contains": "6a1e8e6dadeb5ff0",
     "TEXTO:nutrition.delete": "87ad432a55dce699",
-    "TEXTO:nutrition.deleteNamed": "3d6dbf8c8bd104cd",
+    "TEXTO:nutrition.deleteNamed": "d57eacf4e154b05f",
     "TEXTO:nutrition.dinner": "8afa040cab411542",
     "TEXTO:nutrition.edit": "ab12a612c225f260",
     "TEXTO:nutrition.facts": "69cf93f969de0311",
@@ -356,7 +356,7 @@
     "TEXTO:targets.whoSeesBody": "37e036ccdfcb84ee",
     "DADOS": "c33cbe47f1fcfb11",
     "ROTEIRO": "55cf84e12e6484a0",
-    "TEXTO:common.back": "dd8e123c1abbe8e1",
+    "TEXTO:common.back": "732229cf95500718",
     "TEXTO:common.cancel": "7caab2e9843c91ec",
     "TEXTO:common.close": "cbaa13b245368cbc",
     "TEXTO:common.mainAction": "1a786801f1110792",
@@ -4098,11 +4098,29 @@
       "para": "ee021d25eda5124d"
     },
     {
+      "item": "TEXTO:common.back",
+      "classe": "mecanica",
+      "ref": "DIV-502",
+      "em": "2026-12-24T01:48:57",
+      "sha": "fb3a15363",
+      "de": "dd8e123c1abbe8e1",
+      "para": "732229cf95500718"
+    },
+    {
+      "item": "TEXTO:nutrition.deleteNamed",
+      "classe": "mecanica",
+      "ref": "DIV-502",
+      "em": "2026-12-24T01:48:59",
+      "sha": "fb3a15363",
+      "de": "3d6dbf8c8bd104cd",
+      "para": "d57eacf4e154b05f"
+    },
+    {
       "item": "TELA:Alimentos",
       "classe": "decisao",
       "ref": "DEC-1187",
-      "em": "2026-12-24T01:37:57",
-      "sha": "4a41a27ba",
+      "em": "2026-12-24T02:32:03",
+      "sha": "78d4cbfc5",
       "de": "cac2a6052f7035ce",
       "para": "70ae8866c55df257"
     },
@@ -4110,8 +4128,8 @@
       "item": "TEXTO:foods.menuMealsHint",
       "classe": "decisao",
       "ref": "DEC-1187",
-      "em": "2026-12-24T01:37:59",
-      "sha": "4a41a27ba",
+      "em": "2026-12-24T02:32:04",
+      "sha": "78d4cbfc5",
       "de": "e30f8748bd3dfabe",
       "para": "82118875911b9cc5"
     },
@@ -4119,8 +4137,8 @@
       "item": "TELA:Cardapio",
       "classe": "decisao",
       "ref": "DEC-1186",
-      "em": "2026-12-24T01:42:12",
-      "sha": "40f392db9",
+      "em": "2026-12-24T02:32:05",
+      "sha": "78d4cbfc5",
       "de": "8facc8686c78b1fd",
       "para": "0a71c8c467140b54"
     },
@@ -4128,18 +4146,9 @@
       "item": "ROTEIRO",
       "classe": "decisao",
       "ref": "DEC-1186",
-      "em": "2026-12-24T01:42:13",
-      "sha": "40f392db9",
+      "em": "2026-12-24T02:32:06",
+      "sha": "78d4cbfc5",
       "de": "70019f6ff779a242",
-      "para": "c3dba1f03c7aaab6"
-    },
-    {
-      "item": "ROTEIRO",
-      "classe": "decisao",
-      "ref": "DEC-1186",
-      "em": "2026-12-24T01:43:33",
-      "sha": "40f392db9",
-      "de": "c3dba1f03c7aaab6",
       "para": "55cf84e12e6484a0"
     }
   ]
