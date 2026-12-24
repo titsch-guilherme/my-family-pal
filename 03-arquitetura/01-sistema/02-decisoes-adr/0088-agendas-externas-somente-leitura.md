@@ -20,10 +20,10 @@ aprovado_em: 2026-12-24   # revisão holística (08-tarefas-e-calendario)
 
 1. **Dois caminhos, só leitura:** conta Google por OAuth e qualquer agenda por link iCalendar. Escrever de volta fica fora.
 2. **OAuth separado do login.** Um cliente OAuth próprio, com `calendar.calendarlist.readonly` e `calendar.events.readonly`, código com PKCE e `state` de uso único. A troca do código é feita no serviço; o app nunca vê os tokens. Recusar ou desconectar não afeta o login.
-3. **Tokens e links cifrados** com chave KMS própria e contexto de família e conexão, no padrão do ADR-0041. Nunca saem em resposta, log ou evento (`RNF-SEG-016`).
+3. **Tokens e links cifrados** com chave KMS própria e contexto de família e conexão, no padrão do ADR-0041. Nunca saem em resposta, log ou evento (`RNF-SEG-021`).
 4. **Sincronização incremental do Google:** cada agenda guarda o `syncToken`; resposta 410 apaga a cópia e refaz a carga. Um aviso do Google (canal de notificação) pede a sincronização, e uma verificação periódica cobre avisos perdidos. A validade e a renovação dos canais **serão confirmadas na implementação**.
 5. **Links:** verificação a cada 60 minutos com requisição condicional (`ETag`, `Last-Modified`), espaçada quando nada muda. Uma fila com limite por provedor separa isso do tráfego dos apps.
-6. **Busca segura de link:** só HTTPS, porta 443, destino público conferido depois de resolver o nome e a cada redirecionamento (até 3), 10 s, 5 MB e 5.000 eventos (`RNF-SEG-017`). A função que busca não tem permissão sobre outras tabelas.
+6. **Busca segura de link:** só HTTPS, porta 443, destino público conferido depois de resolver o nome e a cada redirecionamento (até 3), 10 s, 5 MB e 5.000 eventos (`RNF-SEG-022`). A função que busca não tem permissão sobre outras tabelas.
 7. **Guardar o mínimo:** de 1 mês atrás a 12 à frente. Em "Só ocupado", o serviço descarta o texto antes de gravar. Convidados e anexos nunca são gravados.
 8. **Desconectar apaga:** o acesso é revogado no Google e os eventos saem em até 24 horas (`RNF-PRIV-018`). Saída da família e exclusão de conta fazem o mesmo.
 9. **Uso limitado:** dados do Google servem só para mostrar a agenda à família e responder a quem pergunta ao assistente. Não vão para treino, análise nem para o MCP de membros, até TAR-P-12 ser decidida e a política conferida.

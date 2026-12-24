@@ -1,0 +1,189 @@
+---
+id: ESP-RF-ONB-REGISTRO-003-app-ios
+status: a fazer   # a fazer | em implementação | implementada | a atualizar | obsoleta
+prontidao: pronta   # gerado
+responsavel: 
+rf: RF-ONB-REGISTRO-003
+componente: app-ios
+deriva_de: [01-requisitos-funcionais/09-onboarding/capacidades/registro-no-aparelho/historias-de-usuario, 10-revisoes-de-requisitos/09-onboarding]
+afeta: [app-ios]
+base: 075c4f267a1edc49
+atualizado: 2026-12-24
+---
+
+# RF-ONB-REGISTRO-003 · app-ios — Continuar de onde parou
+
+<!-- gerado:inicio -->
+_Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numeradas são reescritas a cada geração; escreva só em "Notas de implementação"._
+
+**Requisito:** [RF-ONB-REGISTRO-003](../../../../01-requisitos-funcionais/09-onboarding/capacidades/registro-no-aparelho/historias-de-usuario/README.md#rf-onb-registro-003--continuar-de-onde-parou) · capacidade `registro-no-aparelho` · visão do RF: [README](README.md) · fila: [_por-componente/app-ios.md](../../_por-componente/app-ios.md)
+
+> Como pessoa que fechou o app no meio da apresentação, quero continuar nas páginas que faltam, para não recomeçar do zero.
+
+## 1. Pronta para implementar?
+
+| Verificação | Situação | Detalhe |
+|---|---|---|
+| RF aprovado na revisão (sem mudança depois) | ✅ | aprovado na rodada 2026-12-24-r01 (2026-12-24) |
+| Auditoria de prontidão do RF | ✅ | sem falhas |
+| Telas em `3-aprovado` | ✅ | ApresentacaoModulos |
+| Componentes do design system em `3-aprovado` | ✅ | 5 componentes |
+
+**Pronta.**
+
+## 2. Onde implementar
+
+- **Módulo:** `MFPFeatureRegistro-no-aparelho` em `codigo/apps/app-ios/Packages/Features/Registro-no-aparelho/` (a criar pela receita de 09-modulos-e-camadas §6).
+- **Camadas:** `Sources/MFPFeatureRegistro-no-aparelho/{Domain,Application,Adapters/Outbound,Adapters/Inbound,DI}`. `domain` com entidades e portas; `application` com um caso de uso por intenção; `adapters/outbound` com o cliente HTTP do contrato e um fake; `adapters/inbound` com estado de tela (UDF) e a tela; `di` com a composição.
+- **Regras de arquitetura:** [09-modulos-e-camadas §3.3](../../../../03-arquitetura/01-sistema/09-modulos-e-camadas/README.md#33-regras-obrigatórias-e-verificáveis) (R1 a R7). Navegação para outro domínio só por `core:navigation`.
+- **Arquitetura do componente:** [03-arquitetura/02-por-componente/app-ios](../../../../03-arquitetura/02-por-componente/app-ios/README.md) · ficha [04-componentes/app-ios](../../../../04-componentes/app-ios/README.md).
+
+## 3. Contratos
+
+Sem contrato próprio. Matriz: —.
+
+## 4. Interface: telas, design system e fluxos
+
+| Tela | Estados (`?state=`) | Tamanhos (`?size=`) | Protótipo | Etapa |
+|---|---|---|---|---|
+| [ApresentacaoModulos](../../../../05-design/telas/3-aprovado/onboarding/ApresentacaoModulos/README.md) | `boasVindas`, `familia`, `alimentacao`, `saude`, `tarefas`, `assistente`, `continuar`, `novidade`, `novidades`, `acumuladas`, `moduloNovo`, `movimentoReduzido`, `letraGrande` | compact, medium, expanded, large | [ApresentacaoModulos.dc.html](../../../../05-design/telas/3-aprovado/onboarding/ApresentacaoModulos/ApresentacaoModulos.dc.html) | 3-aprovado |
+
+**Estrutura por tamanho** (medida no protótipo aprovado, no estado mais comum de cada tamanho; "Protótipo que vale" vem do `design_por_tamanho` do roteiro de captura. Abra o protótipo com `?size=` para ver o desenho):
+
+| Tela | Tamanho | Navegação | Painéis | Grade de cartões | ActionDock | Protótipo que vale |
+|---|---|---|---|---|---|---|
+| ApresentacaoModulos | compact | sem navegação | 1 | — | — | o próprio |
+| ApresentacaoModulos | medium | sem navegação | 1 | — | — | o próprio |
+| ApresentacaoModulos | expanded | sem navegação | 1 | — | — | o próprio |
+| ApresentacaoModulos | large | sem navegação | 1 | — | — | o próprio |
+
+**Componentes do design system** (implemente ou reutilize antes da tela; cada um tem a própria spec):
+
+| Componente | Spec na plataforma | Etapa do design |
+|---|---|---|
+| Badge | [Badge/app-ios.md](../../../00-design-system/Badge/app-ios.md) | 3-aprovado |
+| Button | [Button/app-ios.md](../../../00-design-system/Button/app-ios.md) | 3-aprovado |
+| IconButton | [IconButton/app-ios.md](../../../00-design-system/IconButton/app-ios.md) | 3-aprovado |
+| ModuleScene | [ModuleScene/app-ios.md](../../../00-design-system/ModuleScene/app-ios.md) | 3-aprovado |
+| ProgressBar | [ProgressBar/app-ios.md](../../../00-design-system/ProgressBar/app-ios.md) | 3-aprovado |
+
+**Mapa da tela para SwiftUI** (gerado do protótipo aprovado; medidas dos componentes na spec de cada um em `00-design-system`; pt = px do protótipo):
+
+| Tela | Bloco do protótipo | Variantes usadas | No código | Existe |
+|---|---|---|---|---|
+| ApresentacaoModulos | `mfp-badge` | `success` | `MfpBadge` | ✓ |
+| ApresentacaoModulos | `mfp-button` | `block`, `lg`, `primary`, `text` | `MfpButton` | ✓ |
+| ApresentacaoModulos | `mfp-icon-button` | — | `MfpIconButton` | ✓ |
+| ApresentacaoModulos | `mfp-module-scene` | `still` | `MfpModuleScene` | falta |
+| ApresentacaoModulos | `mfp-progress` | — | `MfpProgressBar` | ✓ |
+| ApresentacaoModulos | `mfp-progress-label` | — | `MfpProgressLabel` | falta |
+
+Variante no código: parâmetro do inicializador (enum `Variant`/`Size` na ficha do componente). Bloco que "falta" é implementado (ou estendido) no design system da plataforma antes da tela.
+
+**Medidas próprias das telas** (o `<style>` do protótipo, além do design system):
+
+- ApresentacaoModulos: `.onb`: min-height 0
+- ApresentacaoModulos: `.onb__bar`: min-height 64px · padding 12px 12px 4px
+- ApresentacaoModulos: `.onb__main`: min-height 0 · gap 28px · padding 8px 24px 16px
+- ApresentacaoModulos: `.onb__art`: height 340px · padding 24px · border-radius 28px
+- ApresentacaoModulos: `.onb__art svg`: width 100% · height 100% · min-height 0 · max-width 420px
+- ApresentacaoModulos: `.onb__text`: gap 12px
+- ApresentacaoModulos: `.onb__kicker`: gap 8px · min-height 22px · font 700 14px/1.3 "DM Sans" · margin 0
+- ApresentacaoModulos: `.onb__news`: margin 0 · padding 0 · gap 16px
+- ApresentacaoModulos: `.onb__news li`: gap 4px
+- ApresentacaoModulos: `.onb__foot`: gap 16px · padding 12px 24px 28px
+- ApresentacaoModulos: `.onb--large-text .mfp-text-display`: font-size 60px
+- ApresentacaoModulos: `.onb--large-text .mfp-text-body`: font-size 30px
+- ApresentacaoModulos: `.onb--large-text .onb__kicker`: font-size 26px
+- ApresentacaoModulos: `.onb--large-text .onb__art`: height 200px
+- ApresentacaoModulos: `.onb__main, .onb__foot` (min-width: 600px): width 100% · max-width 560px · margin-inline auto
+- ApresentacaoModulos: `.onb__art` (min-width: 600px): height 380px
+- ApresentacaoModulos: `.onb__art` (min-width: 840px): height auto · margin 24px 0 24px 24px
+- ApresentacaoModulos: `.onb__art svg` (min-width: 840px): max-width 520px
+- ApresentacaoModulos: `.onb__text` (min-width: 840px): max-height 100% · padding 16px 48px · max-width 520px
+- ApresentacaoModulos: `.onb__bar` (min-width: 840px): padding 24px 24px 0 36px
+- ApresentacaoModulos: `.onb__foot` (min-width: 840px): max-width 520px · margin 0 · padding 12px 48px 48px
+
+**Capturas esperadas** (swift-snapshot-testing (scripts/snapshots.sh) e Maestro (simulador de referência); arquivo `ios-<id>-<tamanho>[-escuro].png`; roteiro em `06-qualidade/auditorias-de-desenvolvimento/09-onboarding/roteiro-de-captura.json`):
+
+| Captura | Tela e estado | Tamanhos | Observação |
+|---|---|---|---|
+| `apresentacao-continuar` | ApresentacaoModulos `continuar` | compact | — |
+
+**Decisões do responsável que valem aqui** ([registro de decisões](../../../../08-governanca/atas-e-decisoes/decisoes-de-implementacao.md); leia a linha inteira antes de implementar):
+
+- **DEC-001** (2026-12-11): No iOS, o app segue o protótipo e não os componentes do sistema: TopBar, TabBar e Dialog são do design system (o Dialog é apresentado como `fullScreenCover` com fundo transparente, não como `alert`)
+- **DEC-014** (2026-12-11): As margens de 36/32 pt das telas de entrada contam a partir da área segura (abaixo da barra de status); no Maestro, compara-se só a área do app, sem as barras
+- **DEC-120** (2026-12-13): (DEC-096 a DEC-119 são de outras threads.) Fuso horário no `servico-saude` (B3 e B4 do code review do PR 68): toda chamada a `/api/health` leva o cabeçalho `X-Time-Zone` com o fuso IANA do aparelho; sem ele vale `America/Sao_Paulo`, fuso inválido dá 400 `invalid-time-zone`. O serviço calcula hoje, o dia da semana e…
+- **DEC-121** (2026-12-13): Demais pontos do code review do PR 68 e perfil de saúde da r13: (1) o perfil de saúde (`RN-SAU-PROGRESSO-011`) mora no `servico-saude`, com a query `GetHealthProfile` e o command `UpdateHealthProfile`; `RecordBodyAssessment` troca `ageYears` por `birthDate` em `estimateInputs` e grava sexo e data no perfil (contrato…
+- **DEC-236** (2026-12-13): A sessão que nasce do login por senha é renovada pela API do Cognito (`REFRESH_TOKEN_AUTH`), não por `/oauth2/token`, nos três clientes. O cliente guarda de onde veio a sessão junto dos tokens _(vigente até a revisão do ADR-0066 (escolha delegada; o responsável pode desfazer))_
+- **DEC-333** (2026-12-14): **"Hoje" do diário e do cardápio é o dia do aparelho de quem chama (módulo 02, cardápio semanal).** Pedido do Guilherme na correção por capacidade: o `servico-alimentacao` deixa de decidir "data futura" (RN-ALI-DIARIO-005) e "semana passada" (RN-ALI-CARDAPIO-011) em UTC com um dia de folga. Como no `servico-saude` (…
+- **DEC-415** (2026-12-14): **Texto do aviso quando a atualização falha com dados na tela.** O APP-P-10 decidiu que o aviso aparece quando "a última atualização falhou ou está sem conexão", sem texto para a falha. Com conexão, uma atualização que falha (servidor fora, 5xx, rede sem internet) mantém os dados e mostra "Não foi possível atualizar…
+- **DEC-471** (2026-12-14): **iOS: família recém-criada que a leitura ainda não tem não devolve a "Criar sua família"; e a marca da conta nova é da sessão que aceitou os termos.** (1) Jornada 01 no iOS contra dev: `CreateFamily` aceito às 18:24:04,383 UTC e projetado às 18:24:05,58 a 05,61 (1,25 s); a aba Família, aberta nesse intervalo, leu o…
+- **DEC-569** (2026-12-17): **Três respostas do responsável sobre testes e divergências da execução de treino.** (1) Três casos deixam de pedir captura e seguem com o teste mockado, porque não têm desenho próprio: registrar pela tecla de envio (RF-SAU-EXECUCAO-002 C04), fim do descanso em segundo plano (RF-SAU-EXECUCAO-004 C03) e movimento red…
+- **DEC-1373** (2026-12-24): **Rodada r01 do módulo 09 aprovada inteira:** 13 RFs com os casos de teste, 3 capacidades, o artefato `apresentacoes`, ADR-0091, as sugestões ONB-P-01 a ONB-P-09, a tela ApresentacaoModulos, o componente ModuleScene e o fluxo 01. Com a auditoria de requisitos passando, a implementação pode começar
+- **DEC-1374** (2026-12-24): **Textos do onboarding que a rodada não tinha em en-US:** "Get to know the app" (Conheça o app), "Tour progress" (Progresso da apresentação), "What changed here" (O que mudou por aqui) e "New in {module}" também quando há várias novidades. O nome do módulo é o da navegação, então Alimentação é "Food" em en-US
+
+**Sempre:** textos em recurso traduzível en-US e pt-BR ([internacionalização](../../../../05-design/design-system/internacionalizacao.md)), quatro tamanhos de tela com ActionDock na ação primária ([adaptatividade](../../../../05-design/design-system/adaptatividade.md)), temas claro e escuro, tokens de [plataformas.md](../../../../05-design/design-system/plataformas.md).
+
+## 5. Regras de negócio
+
+| Regra | Texto |
+|---|---|
+| `RN-ONB-REGISTRO-002` | Um módulo fica **visto** quando a pessoa sai da página dele para a seguinte ou termina. "Pular" marca como vistos todos os que estavam pendentes naquela abertura. Voltar uma página não desfaz. (decidido em 2026-12-24, ONB-P-02) |
+| `RN-ONB-REGISTRO-006` | Quem interrompe continua na primeira página pendente, sem as boas-vindas se já houver algum módulo visto. A etiqueta "Novo" não aparece enquanto a primeira apresentação não termina. |
+
+Fonte: [regras de negócio da capacidade](../../../../01-requisitos-funcionais/09-onboarding/capacidades/registro-no-aparelho/regras-de-negocio/README.md).
+
+## 6. Qualidade exigida
+
+- **RNF:** [RNF-USAB-015](../../../../02-requisitos-nao-funcionais/01-sistema/usabilidade-e-acessibilidade/README.md) (mais os transversais da matriz: RNF-SEG-008, RNF-OBS-001, RNF-OBS-003, RNF-USAB-001, RNF-USAB-003, RNF-COMPAT-004).
+- **ADRs:** [ADR-0091](../../../../03-arquitetura/01-sistema/02-decisoes-adr/0091-apresentacao-empacotada-e-registro-no-aparelho.md) (aprovado).
+
+## 7. Critérios de aceite → testes
+
+| Critério | Sugestão | Camada (casos de teste do RF) | Teste esperado |
+|---|---|---|---|
+| C01 Fechar no meio | cobre | Unitário, Mockado, E2E | `codigo/apps/app-ios/Packages/Features/Registro-no-aparelho/Tests/MFPFeatureRegistro-no-aparelhoTests/RfOnbRegistro003Tests.swift` |
+| C02 Fechar nas boas-vindas | cobre | Unitário | `codigo/apps/app-ios/Packages/Features/Registro-no-aparelho/Tests/MFPFeatureRegistro-no-aparelhoTests/RfOnbRegistro003Tests.swift` |
+| C03 Girar ou desdobrar | provável N/A | Mockado | `codigo/apps/app-ios/Packages/Features/Registro-no-aparelho/Tests/MFPFeatureRegistro-no-aparelhoTests/RfOnbRegistro003Tests.swift` |
+
+"Sugestão" é um palpite pelo texto do cenário: confirme. O que este componente não cobrir vira `N/A — motivo` na linha dele no registro. Cada teste se chama `[RF-ONB-REGISTRO-003] <título do cenário>`, para `grep -r RF-ONB-REGISTRO-003 codigo/` achar todos.
+
+- **Níveis:** unidade (Swift Testing) em `Tests/`; UI no simulador (local, MCP do Xcode, evidência no PR). Onde roda: Local simulador iOS ([estratégia de testes](../../../../06-qualidade/estrategia-de-testes/README.md)).
+- **Camadas:** a coluna Camada vem da tabela **Casos de teste** do RF, aprovada na revisão. Cada caso precisa de um teste nessa camada (no registro, a coluna `Nível` começa pelo nome da camada), e a auditoria de desenvolvimento confere.
+- **Verificar antes do PR:** `scripts/verify.sh` e testes no simulador (em `codigo/apps/app-ios`, Mac) ([comandos de verificação](../../../../07-devops/README.md#comandos-de-verificação-o-mesmo-que-o-ci-roda)).
+- **Registro de validação:** [RF-ONB-REGISTRO-003.md](../../../../06-qualidade/validacoes/09-onboarding/registro-no-aparelho/RF-ONB-REGISTRO-003.md). Se não existir, o primeiro PR de código do RF cria com todos os componentes: `python3 -I 06-qualidade/validacoes/_ferramentas/validacao.py novo RF-ONB-REGISTRO-003 --componentes and,ios,web`. Cada componente preenche as próprias linhas (`Componente` = `ios`), acrescenta a execução e, no fim, `revalidar` (`/validar-requisito`).
+- **Definition of Done:** [template de PR do componente](../../../../.github/PULL_REQUEST_TEMPLATE/app-ios.md); marque esta spec como `implementada` com `especificacao.py status`.
+
+## 8. Base desta spec
+
+Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validações). Se mudar, a spec fica desatualizada.
+
+| Tipo | Artefato | Hash |
+|---|---|---|
+| RF | `RF-ONB-REGISTRO-003` | `9d41ea071703b092` |
+| Cenário | `Fechar nas boas-vindas` | `b401eb224e84e861` |
+| Cenário | `Fechar no meio` | `4f3be4ff252f27f6` |
+| Cenário | `Girar ou desdobrar` | `b946cc62f01a7bd7` |
+| RN | `RN-ONB-REGISTRO-002` | `b7d48be6fbb58875` |
+| RN | `RN-ONB-REGISTRO-006` | `b9e4a5e35dadefc2` |
+| Tela | `onboarding/ApresentacaoModulos` | `9ed617d682a0c6f2` |
+| Componente | `Badge` | `ee6d5a9ea892e214` |
+| Componente | `Button` | `14619664fcc3d575` |
+| Componente | `IconButton` | `9f61e15a74322502` |
+| Componente | `ModuleScene` | `f871ffe24ff578ee` |
+| Componente | `ProgressBar` | `0eee6fe36a1ffd6d` |
+<!-- gerado:fim -->
+
+## Notas de implementação
+
+<!-- manual:inicio -->
+Escreva aqui decisões locais, desvios, links de PR e o que o próximo implementador precisa saber. Esta seção não é reescrita.
+<!-- manual:fim -->
+
+## Histórico
+
+| Data | Evento | Detalhe |
+|---|---|---|
+| 2026-12-24 | criada | gerada a partir do RF aprovado |

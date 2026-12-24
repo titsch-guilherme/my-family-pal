@@ -21,7 +21,6 @@ export const assistantMonitoringModule: FeatureModule<typeof ASSISTANT_MONITORIN
 
 export const assistantMonitoringNavEntry = {
   id: ASSISTANT_MONITORING_ID,
-  label: 'Assistente',
   to: `/${ASSISTANT_MONITORING_MOUNT}`,
   order: 30,
 } as const;

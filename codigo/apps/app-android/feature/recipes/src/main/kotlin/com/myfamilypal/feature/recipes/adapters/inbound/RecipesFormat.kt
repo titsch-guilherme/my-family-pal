@@ -10,6 +10,7 @@ import com.myfamilypal.feature.recipes.domain.MealGroup
 import com.myfamilypal.feature.recipes.domain.Measure
 import com.myfamilypal.feature.recipes.domain.RecipeIngredient
 import com.myfamilypal.feature.recipes.domain.RecipeRules
+import java.math.RoundingMode
 import java.text.NumberFormat
 import java.time.LocalDate
 import java.time.format.TextStyle
@@ -26,6 +27,7 @@ internal object RecipesFormat {
     fun num(value: Double, digits: Int = 1): String = NumberFormat.getNumberInstance(locale()).apply {
         maximumFractionDigits = digits
         minimumFractionDigits = 0
+        roundingMode = RoundingMode.HALF_UP // as the web-app and the service; Java's default goes to the even neighbor
     }.format(value)
 
     fun kcal(value: Double) = num(value, 0)

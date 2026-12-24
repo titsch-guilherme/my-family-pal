@@ -76,7 +76,8 @@ describe('tools (ADR-0052 §3)', () => {
     ]);
     expect(names).not.toContain('get_invite_share_link');
     expect(offeredTo('dependent').length).toBeLessThan(names.length);
-    expect(offeredTo('member')).toHaveLength(names.length);
+    const ofMembers = new Set(offeredTo('member').map(({ name }) => name));
+    expect(names.filter((name) => !ofMembers.has(name))).toEqual(['promote_member_to_admin', 'rename_family', 'revoke_admin_role']);
   });
 });
 

@@ -31,7 +31,7 @@ export interface ProcessSpec {
   readonly health: string | undefined;
 }
 
-const WEB_APP_REMOTES = ['account', 'family', 'home', 'foods', 'recipes', 'menu', 'workouts', 'goals', 'assistant'];
+const WEB_APP_REMOTES = ['account', 'family', 'home', 'foods', 'recipes', 'menu', 'workouts', 'goals', 'assistant', 'onboarding'];
 
 const node = (file: string) => ({ command: process.execPath, args: [path.join(LOCAL_ROOT, 'src', file)] });
 

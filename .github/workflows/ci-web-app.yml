@@ -35,7 +35,7 @@ jobs:
         run: |
           if [ "${{ github.event_name }}" != "pull_request" ]; then echo "web=true" >> "$GITHUB_OUTPUT"; exit 0; fi
           changed=$(git diff --name-only "$BASE" HEAD)
-          if echo "$changed" | grep -qE '^(codigo/apps/web-app/|codigo/pacotes/(ui-web|design-tokens|web-[a-z-]+)/|codigo/contratos/|05-design/design-system/tokens/|codigo/apps/app-android/core/designsystem/.*/MfpColorTokens\.kt$|codigo/apps/app-ios/Packages/Core/Sources/MFPDesignSystem/Tokens\.swift$|codigo/(package\.json|pnpm-workspace\.yaml|pnpm-lock\.yaml|tsconfig\.base\.json|\.nvmrc)$|\.github/workflows/ci-web-app\.yml$|\.github/actions/node-setup/)'; then
+          if echo "$changed" | grep -qE '^(codigo/apps/web-app/|codigo/pacotes/(ui-web|design-tokens|web-[a-z-]+)/|codigo/contratos/|05-design/design-system/tokens/|01-requisitos-funcionais/_artefatos/apresentacoes/|codigo/apps/app-android/core/designsystem/.*/MfpColorTokens\.kt$|codigo/apps/app-ios/Packages/Core/Sources/MFPDesignSystem/Tokens\.swift$|codigo/(package\.json|pnpm-workspace\.yaml|pnpm-lock\.yaml|tsconfig\.base\.json|\.nvmrc)$|\.github/workflows/ci-web-app\.yml$|\.github/actions/node-setup/)'; then
             echo "web=true" >> "$GITHUB_OUTPUT"
           else
             echo "web=false" >> "$GITHUB_OUTPUT"
@@ -59,6 +59,7 @@ jobs:
           - apps/web-app/modules/goals
           - apps/web-app/modules/home
           - apps/web-app/modules/menu
+          - apps/web-app/modules/onboarding
           - apps/web-app/modules/recipes
           - apps/web-app/modules/workouts
           - pacotes/ui-web
@@ -67,6 +68,7 @@ jobs:
           - pacotes/web-consent
           - pacotes/web-navigation
           - pacotes/web-networking
+          - pacotes/web-onboarding
           - pacotes/web-runtime
           - pacotes/web-telemetry
     steps:

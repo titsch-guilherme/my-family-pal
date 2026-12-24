@@ -42,6 +42,8 @@ export interface EnvConfig {
   };
   /** Operators' pool of the backoffice (ADR-0060). Absent = the environment has no backoffice yet. */
   readonly backoffice?: {
+    /** Address of the dashboard. */
+    readonly origin: string;
     /** Cognito managed-login prefix; also the relying party of the passkeys. */
     readonly cognitoPrefix: string;
     readonly callbacks: readonly string[];
@@ -118,7 +120,7 @@ export interface EnvConfig {
 }
 
 /** Remotes of the web-app, the same ids as MODULE_IDS of @mfp/web-navigation. */
-export const WEB_APP_MODULES = ['account', 'family', 'home', 'foods', 'recipes', 'menu', 'workouts', 'goals', 'assistant'] as const;
+export const WEB_APP_MODULES = ['account', 'family', 'home', 'foods', 'recipes', 'menu', 'workouts', 'goals', 'assistant', 'onboarding'] as const;
 export type WebAppModule = (typeof WEB_APP_MODULES)[number];
 
 /** Modules of the web-app this environment publishes and lists in `config.json`. */

@@ -1,0 +1,181 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://my-family-pal.com/contracts/planner/queries/GetStars.v1.json",
+  "title": "GetStars",
+  "description": "Saldo de estrelas de cada membro que a pessoa pode ver, na ordem da família e sem ranking. Com `memberId`, também o histórico dele, do mais novo ao mais antigo.",
+  "x-contract": {
+    "id": "QRY-GetStars",
+    "service": "planner",
+    "route": "GET /api/planner/v1/queries/GetStars",
+    "authorization": "qualquer membro da família; dependent com conta (só as próprias)",
+    "requirements": [
+      "RF-TAR-ESTRELA-003"
+    ]
+  },
+  "x-assistant": {
+    "exposed": true,
+    "tool": "get_stars",
+    "confirmation": "none",
+    "description": "Saldo de estrelas de cada membro que a pessoa pode ver, na ordem da família e sem ranking. Com `memberId`, também o histórico dele, do mais novo ao mais antigo."
+  },
+  "type": "object",
+  "properties": {
+    "params": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "familyId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "description": "Identificador opaco (ULID)."
+        },
+        "memberId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "description": "Membro da família (ULID)."
+        },
+        "nextToken": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2000,
+          "description": "Continuação da página, opaca."
+        },
+        "versions": {
+          "type": "string",
+          "maxLength": 4000,
+          "pattern": "^[a-z]+/[^/:,]+:[1-9][0-9]{0,9}(,[a-z]+/[^/:,]+:[1-9][0-9]{0,9}){0,49}$",
+          "description": "Pares `<tipo>/<id>:<versão>` separados por vírgula, como vieram em `versions` de commands aceitos (ADR-0078). A query espera só os tipos de documento que lê; enquanto algum estiver atrás na projeção, responde 409 `projection-behind` com `Retry-After`."
+        }
+      },
+      "required": [
+        "familyId"
+      ],
+      "description": "Parâmetros da query string."
+    },
+    "result": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "members": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "memberId": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 64,
+                "description": "Membro da família (ULID)."
+              },
+              "balance": {
+                "type": "integer",
+                "minimum": -100000,
+                "maximum": 100000,
+                "description": "Saldo disponível, sem o reservado; pode ser negativo (RN-TAR-ESTRELA-004)."
+              },
+              "reserved": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 100000,
+                "description": "Reservadas em pedidos sem resposta."
+              }
+            },
+            "required": [
+              "memberId",
+              "balance",
+              "reserved"
+            ]
+          },
+          "minItems": 0,
+          "maxItems": 20
+        },
+        "history": {
+          "oneOf": [
+            {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "entryId": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 64,
+                    "description": "Identificador opaco (ULID)."
+                  },
+                  "at": {
+                    "type": "string",
+                    "format": "date-time",
+                    "description": "Instante em UTC."
+                  },
+                  "kind": {
+                    "type": "string",
+                    "enum": [
+                      "earned",
+                      "reversed",
+                      "redeemed",
+                      "adjusted"
+                    ]
+                  },
+                  "amount": {
+                    "type": "integer",
+                    "minimum": -1000,
+                    "maximum": 1000,
+                    "description": "Positivo entra, negativo sai."
+                  },
+                  "label": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 100,
+                    "description": "Título da tarefa ou da recompensa na época, ou o motivo do ajuste."
+                  },
+                  "actorMemberId": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 64,
+                    "description": "Quem lançou."
+                  }
+                },
+                "required": [
+                  "entryId",
+                  "at",
+                  "kind",
+                  "amount",
+                  "label",
+                  "actorMemberId"
+                ]
+              },
+              "minItems": 0,
+              "maxItems": 50
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "`null` sem `memberId`."
+        },
+        "nextToken": {
+          "oneOf": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 2000
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Continuação da página, opaca."
+        }
+      },
+      "required": [
+        "members",
+        "history",
+        "nextToken"
+      ]
+    }
+  }
+}

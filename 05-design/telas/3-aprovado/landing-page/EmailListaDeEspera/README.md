@@ -22,14 +22,14 @@ A landing entra no ar antes do app, no modo lista de espera (decisão do respons
 | Tamanhos de tela | `compact`, `medium`, `expanded`, `large` no próprio protótipo (`?size=`, moldura de 390, 673, 1024 e 1440 px): o corpo é fluido abaixo de 600 px (`compact`) e fica numa coluna fixa de 600 px centrada a partir do `medium`, como num cliente de e-mail. Sem ActionDock: e-mail não tem rodapé fixo; o botão do e-mail é a única ação |
 | Requisitos | RF-LND-ESPERA-004 (estado `confirmacao`), RF-LND-ESPERA-005 (link "Sair da lista" e saída em um clique nos dois modelos), RF-LND-ESPERA-006 (estado `aviso-lancamento`, a definir por requisito futuro); RF-LND-ESPERA-003 (idioma da inscrição e uso único do e-mail no texto) |
 | Componentes do design system | [SiteHeader](../../../../design-system/componentes/3-aprovado/SiteHeader/README.md) (só a classe `mfp-brand-logo` do logotipo), [Button](../../../../design-system/componentes/3-aprovado/Button/README.md), [Badge](../../../../design-system/componentes/3-aprovado/Badge/README.md), [StoreBadge](../../../../design-system/componentes/3-aprovado/StoreBadge/README.md) |
-| Classes usadas | `mfp-brand-logo` (logotipo horizontal K3, claro e escuro), `mfp-button--primary --lg`, `mfp-badge--success`, `mfp-store-badges` + `mfp-store-badge` |
+| Classes usadas | `mfp-brand-logo` (logotipo horizontal oficial, claro e escuro), `mfp-button--primary --lg`, `mfp-badge--success`, `mfp-store-badges` + `mfp-store-badge` |
 | Contratos (propostos) | `EVT-WaitlistSignupRequested` dispara a confirmação; `EVT-WaitlistLaunchNoticeStarted` dispara o aviso, um por inscrição confirmada (`EVT-WaitlistLaunchNoticeSent`); `CMD-ConfirmWaitlistEmail` e `CMD-LeaveWaitlist` pelos links ([catálogo](../../../../../03-arquitetura/01-sistema/03-cqrs-e-eventos/catalogo-lista-de-espera.md), [ADR-0037](../../../../../03-arquitetura/01-sistema/02-decisoes-adr/0037-lista-de-espera-da-landing.md)) |
 
 Visão do módulo, rastreabilidade e pontos a confirmar: [`landing-page.md`](../../../landing-page.md).
 
 ## Estrutura comum
 
-1. Logotipo oficial K3 (`logotipo-horizontal.svg`; versão escura no tema escuro), 32 px de altura, com link para o início.
+1. Logotipo oficial, "quatro blocos" (`logotipo-horizontal.svg`; versão escura no tema escuro), 32 px de altura, com link para o início.
 2. Título em Fraunces (28 px no celular, 32 px a partir de 600 px) e corpo em DM Sans 16 px.
 3. Uma única ação primária em abeto (`mfp-button--primary --lg`). Nada em rosé; o latão não aparece.
 4. Textos de apoio em 14 px (`text-secondary`).
