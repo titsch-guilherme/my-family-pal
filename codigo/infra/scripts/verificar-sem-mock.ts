@@ -48,8 +48,8 @@ export const MARKERS: ReadonlyArray<{ readonly id: string; readonly pattern: Reg
  * Firebase's `Logger$FakeLogger`, Google Utilities' `com.gul.KeychainStorage.InMemoryCache`). `FakeQuant` is a TensorFlow
  * Lite quantization op named inside ML Kit's barcode library (`lib/<abi>/libbarhopper_v3.so`, scanner of module 02). */
 export const ALLOWED: Readonly<Record<'text' | 'binary', ReadonlySet<string>>> = {
-  // JS bundles (web, Lambdas): the web-auth token store and thread-stream's stand-ins.
-  text: new Set(['InMemorySessionStore', 'FakeWeakRef', 'FakeFinalizationRegistry']),
+  // JS bundles (web, Lambdas): the web-auth token store, thread-stream's stand-ins and the MCP SDK's default event bus.
+  text: new Set(['InMemorySessionStore', 'FakeWeakRef', 'FakeFinalizationRegistry', 'InMemoryServerEventBus']),
   // Native binaries: the iOS cache fallback. The iOS `InMemorySessionStore` was a fake and is not allowed here.
   binary: new Set(['InMemoryCacheStore', 'FakeQuant']),
 };

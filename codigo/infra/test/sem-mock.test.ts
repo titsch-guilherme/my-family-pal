@@ -136,7 +136,7 @@ describe('verificar-sem-mock', () => {
   });
 
   it('ignores look-alikes and the allowed real code', () => {
-    expect(markersIn('beginFakeDrag personal persona InMemorySessionStore FakeWeakRef')).toEqual([]);
+    expect(markersIn('beginFakeDrag personal persona InMemorySessionStore FakeWeakRef InMemoryServerEventBus')).toEqual([]);
     expect(markersIn('InMemoryCacheStore')).toHaveLength(1);
     expect(markersIn("sessionStorage.getItem('mfp.dev-fake.persona')").map((m) => m.id)).toEqual(['dev persona']);
   });
