@@ -6,6 +6,8 @@ export interface Config {
   readonly store: 'memory' | 'dynamodb';
   /** Pool, tables and app clients of the operators; `undefined` with the memory store. */
   readonly operators: OperatorEnvironment | undefined;
+  /** Name of each MCP client of the pool, by app client, for the operator to read. */
+  readonly clientNames: Readonly<Record<string, string>>;
   readonly port: number;
   readonly version: string;
   readonly logLevel: string | undefined;
@@ -36,6 +38,7 @@ export const loadConfig = (vars: Readonly<Record<string, string | undefined>>): 
     env,
     store,
     operators: store === 'dynamodb' ? operatorEnvironment(vars) : undefined,
+    clientNames: JSON.parse(vars.MCP_CLIENT_NAMES || '{}') as Record<string, string>,
     port: Number(vars.PORT ?? 3000),
     version: vars.SERVICE_VERSION ?? 'dev',
     logLevel: vars.LOG_LEVEL,
