@@ -1,8 +1,8 @@
 {
   "modulo": "01-identidade-e-familia",
   "titulo": "01-identidade-e-familia",
-  "gerado_em": "2026-12-24T21:27:38",
-  "sha": "ffb1c123c0",
+  "gerado_em": "2026-12-24T21:28:46",
+  "sha": "7d9ed00eb0",
   "rfs": [
     {
       "id": "RF-IDF-AUTH-001",
@@ -1323,17 +1323,12 @@
           "evidencia": "PR titsch-guilherme/my-family-pal#619; web: família 198, conta 24, web-auth 27, shell 156, ui-web 125, web-networking 38 e web-runtime 7; capturas de `login` e `criar-familia` refeitas e acima de 95%"
         }
       ],
-      "a_revalidar": [
-        "app-android",
-        "app-ios"
-      ],
+      "a_revalidar": null,
       "base_adiada": {},
       "adiamentos": [],
       "criterios_adiados": {},
       "erros_registro": [],
-      "avisos_registro": [
-        "a revalidar: Tela `identidade-e-familia/Login` falta em and, ios → critérios C01, C02, C03"
-      ],
+      "avisos_registro": [],
       "testes": {
         "servico-identidade-familia": [
           {
@@ -1747,8 +1742,8 @@
         {
           "chave": "registro",
           "rotulo": "Registro de validação consistente (`validacao.py verificar`)",
-          "status": "aviso",
-          "detalhe": "a revalidar: Tela `identidade-e-familia/Login` falta em and, ios → critérios C01, C02, C03"
+          "status": "ok",
+          "detalhe": "sem erros"
         },
         {
           "chave": "criterios",
@@ -1765,8 +1760,8 @@
         {
           "chave": "base",
           "rotulo": "Base validada fechada e sem mudança depois (sem ⚠ revalidar)",
-          "status": "falha",
-          "detalhe": "a revalidar: Tela `identidade-e-familia/Login` falta em and, ios"
+          "status": "ok",
+          "detalhe": "fechada"
         },
         {
           "chave": "execucao",
@@ -41484,8 +41479,8 @@
       },
       "registro": {
         "rotulo": "Registro de validação consistente (`validacao.py verificar`)",
-        "ok": 11,
-        "aviso": 46,
+        "ok": 12,
+        "aviso": 45,
         "falha": 9,
         "na": 0,
         "adiado": 0
@@ -41508,9 +41503,9 @@
       },
       "base": {
         "rotulo": "Base validada fechada e sem mudança depois (sem ⚠ revalidar)",
-        "ok": 8,
+        "ok": 9,
         "aviso": 3,
-        "falha": 46,
+        "falha": 45,
         "na": 9,
         "adiado": 0
       },
@@ -64036,7 +64031,7 @@
       "id": "01/autenticacao-google",
       "completos": 0,
       "total": 12,
-      "faltam": 163
+      "faltam": 160
     },
     {
       "id": "01/gestao-de-familia",
