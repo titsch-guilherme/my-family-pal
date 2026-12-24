@@ -41,6 +41,7 @@ import com.myfamilypal.core.contracts.SetDietaryRestrictionsBody
 import com.myfamilypal.core.contracts.SetFavoriteItemBody
 import com.myfamilypal.core.contracts.SetFoodAllergensBody
 import com.myfamilypal.core.contracts.SetMemberMacroTargetsBody
+import com.myfamilypal.core.contracts.toWire
 import com.myfamilypal.core.contracts.TargetsDto
 import com.myfamilypal.core.contracts.UpdateDiaryEntryBody
 import com.myfamilypal.core.contracts.UpdateFoodBody
@@ -202,7 +203,7 @@ class HttpFoodsGateway @Inject constructor(private val api: ApiClient) : FoodsGa
 
     override suspend fun setMemberMacroTargets(familyId: String, memberId: String, targets: TargetsInput): MfpResult<Unit> {
         val dto = TargetsDto(targets.kcal, targets.proteinG, targets.carbsG, targets.fatG, if (targets.percentMode) "percent" else "grams", targets.percent?.let { PercentDto(it.carbs, it.protein, it.fat) }, targets.origin?.wire)
-        return api.command<SetMemberMacroTargetsBody, CommandAck>(N.setMemberMacroTargets, SetMemberMacroTargetsBody(familyId, memberId, dto)).map { }
+        return api.command<SetMemberMacroTargetsBody, CommandAck>(N.setMemberMacroTargets, SetMemberMacroTargetsBody(familyId, memberId, dto.toWire())).map { }
     }
 
     override suspend fun deleteMemberMacroTargets(familyId: String, memberId: String) =

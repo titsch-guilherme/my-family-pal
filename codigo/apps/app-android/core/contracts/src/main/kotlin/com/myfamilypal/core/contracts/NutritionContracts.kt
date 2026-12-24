@@ -1,6 +1,11 @@
 package com.myfamilypal.core.contracts
 
 import kotlinx.serialization.Serializable
+import kotlinx.serialization.json.JsonNull
+import kotlinx.serialization.json.JsonObject
+import kotlinx.serialization.json.JsonPrimitive
+import kotlinx.serialization.json.buildJsonObject
+import kotlinx.serialization.json.put
 
 // Contracts of servico-alimentacao (`codigo/contratos/nutrition`, v1): foods, diary, targets, restrictions, recipes
 // and the weekly menu. Written by hand from the schemas until generation (ADR-0018). Enums stay as open Strings.
@@ -161,7 +166,23 @@ data class QuickItemDto(
 
 @Serializable data class TargetsHistoryItemDto(val targets: TargetsDto, val changedBy: String = "", val changedAt: String = "")
 @Serializable data class MemberTargetsDto(val targets: TargetsDto? = null, val staleSuggestion: Boolean = false, val history: List<TargetsHistoryItemDto>? = null)
-@Serializable data class SetMemberMacroTargetsBody(val familyId: String, val memberId: String, val targets: TargetsDto)
+/**
+ * The body of SetMemberMacroTargets. `targets` goes as a [JsonObject] because the contract requires `proteinG`,
+ * `carbsG`, `fatG` and `mode` even when null or equal to the default, and the app's client leaves out both (review of
+ * PR 467, finding 5: a target in grams went without `mode` and the service answered 400). Build it with [toWire].
+ */
+@Serializable data class SetMemberMacroTargetsBody(val familyId: String, val memberId: String, val targets: JsonObject)
+
+/** The targets as the contract writes them: the required keys always present, a missing macro as `null`. */
+fun TargetsDto.toWire(): JsonObject = buildJsonObject {
+    kcal?.let { put("kcal", it) }
+    put("proteinG", proteinG?.let(::JsonPrimitive) ?: JsonNull)
+    put("carbsG", carbsG?.let(::JsonPrimitive) ?: JsonNull)
+    put("fatG", fatG?.let(::JsonPrimitive) ?: JsonNull)
+    put("mode", mode)
+    percent?.let { put("percent", buildJsonObject { put("carbs", it.carbs); put("protein", it.protein); put("fat", it.fat) }) }
+    origin?.let { put("origin", it) }
+}
 @Serializable data class MemberRefNutritionBody(val familyId: String, val memberId: String)
 
 @Serializable data class DietaryRestrictionsDto(val diet: String? = null, val restrictions: List<String> = emptyList(), val excludedAllergens: List<String> = emptyList())
