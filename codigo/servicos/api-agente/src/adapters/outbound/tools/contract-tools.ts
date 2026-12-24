@@ -5,6 +5,7 @@ import type { ServiceSlug } from '@mfp/contracts';
 import { localDate } from '../../../domain/local-date.ts';
 import { notApplied } from '../../../domain/notices.ts';
 import type { ChatRole } from '../../../domain/suggestions.ts';
+import type { Clock } from '../../../ports/conversation-repository.ts';
 import type { AssistantTool, CommandSender, ToolCatalog, ToolContext, ToolOutcome } from '../../../ports/tools.ts';
 import { askToChoose } from './ask-to-choose.ts';
 import { CATALOG_VERSION, TOOL_DEFINITIONS } from './catalog.generated.ts';
@@ -12,9 +13,10 @@ import { CONFIRMATIONS, leaveFamily } from './confirmations.ts';
 import { DEVICE_QUERIES, shareInviteButton } from './device-actions.ts';
 import { fitted, textOf } from './labels.ts';
 import { PROPOSALS } from './proposals.ts';
-import { isRefusal, reading, type Refusal } from './reads.ts';
+import { isRefusal, outcomeOf, reading } from './reads.ts';
 import { RESULTS, resultCard, unmetIn } from './results.ts';
-import type { ServiceClient, ServiceOutcome } from './service-client.ts';
+import type { ServiceClient } from './service-client.ts';
+import { WORKOUT_COMMANDS, WORKOUT_TOOLS } from './workout-session.ts';
 
 /** One query or command exposed to the assistant (`x-assistant`), as written by `scripts/generate-tools.ts`. */
 export interface ToolDefinition {
@@ -48,14 +50,6 @@ const ajv = new Ajv2020({ strict: false, allErrors: true, multipleOfPrecision: 6
 addFormats.default(ajv);
 
 const problemsOf = ({ errors }: ValidateFunction): string[] => (errors ?? []).map(({ instancePath, message }) => `${instancePath || '/'} ${message ?? 'is invalid'}.`);
-
-const outcomeOf = (answer: ServiceOutcome | Refusal): ToolOutcome => {
-  if (answer.state === 'ok') return { state: 'ok', result: answer.body };
-  if (answer.state === 'failed') return { state: 'failed' };
-  if (answer.status === 401 || answer.status === 403) return { state: 'denied' };
-  if (answer.status === 404) return { state: 'not_found' };
-  return { state: 'rejected', ...('reason' in answer && answer.reason ? { reason: answer.reason } : {}) };
-};
 
 const withNotices = (outcome: ToolOutcome, requests: readonly string[] = []): ToolOutcome => {
   if (outcome.state !== 'ok') return outcome;
@@ -166,6 +160,8 @@ const proposed = (definition: ToolDefinition, services: ServiceClient): Assistan
 };
 
 const behaviorOf = (definition: ToolDefinition, services: ServiceClient): Pick<AssistantTool, 'run' | 'prepare' | 'change'> => {
+  const ofWorkout = WORKOUT_TOOLS[definition.operation];
+  if (ofWorkout) return ofWorkout(services);
   if (definition.kind === 'query') return { run: query(definition, services) };
   if (definition.kind === 'proposal') return { change: 'proposal', run: proposed(definition, services) };
   // `conditional` with a result card: what is there decides whether it needs the touch.
@@ -186,11 +182,13 @@ const toolOf = (definition: ToolDefinition, services: ServiceClient): AssistantT
 /** Commands that create a link to share. */
 const INVITES = new Set(['CreateInvite', 'RenewInvite', 'CreateAccountLinkInvite']);
 
-export const createCommandSender = (services: ServiceClient): CommandSender => ({
+export const createCommandSender = (services: ServiceClient, clock: Clock): CommandSender => ({
   send: async ({ service, name, body, requests }, { caller, member, conversationId, idempotencyKey }) => {
+    const now = clock.now();
+    const ofWorkout = WORKOUT_COMMANDS[name];
+    if (ofWorkout) return ofWorkout(services, { caller, member, conversationId, idempotencyKey, now }, body);
     // The same command deletes the family when nobody else is left, which the card did not say (RN-IA-LIMITES-006).
     if (name === 'LeaveFamily') {
-      const now = new Date();
       const card = await leaveFamily(services, { caller, member, locale: 'en-US', conversationId, now, today: localDate(now, caller.timeZone) }, body);
       if (!('summary' in card)) return outcomeOf(card);
     }

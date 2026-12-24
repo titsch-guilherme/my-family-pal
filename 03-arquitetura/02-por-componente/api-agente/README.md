@@ -102,7 +102,9 @@ Modelo, limites e cotas são configuração: [variáveis do serviço](../../../c
 
 **Falta de permissão** (`RF-IA-CONVERSA-007`): quando os dados do cartão já mostram que o serviço recusaria a ação (remover outro adulto sem ser administrador, mudar o nome de outro adulto), a pessoa é avisada na hora, sem cartão. Quem decide continua sendo o serviço.
 
-Ainda não entram: foto, modo treino e cartões de consulta.
+**Modo treino** (`RF-IA-TREINO-*`, ADR-0065): com o `sessionContext`, o prompt ganha as instruções do treino e as ações valem para a sessão que está na tela. Sessão no serviço: o agente chama os commands de saúde. Sessão no aparelho: ele devolve um `session_action`, e quem grava é o app.
+
+As ações disponíveis estão na [situação do serviço](../../../codigo/servicos/api-agente/README.md#situação). Ainda não entram: cartões de consulta.
 
 ## Autenticação e autorização
 

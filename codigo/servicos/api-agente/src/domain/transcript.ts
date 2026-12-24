@@ -38,11 +38,14 @@ const cardText = (part: MessagePart, interrupted: boolean, asked: Asked | undefi
       const { options, selectedOptionId } = part;
       return JSON.stringify({ askedWhich: options, ...(selectedOptionId ? { chosenId: selectedOptionId } : {}) });
     }
+    case 'session_action':
+      return JSON.stringify({ workout: part.action, ...(part.meta ? { what: part.meta } : {}), state: part.state });
     case 'device_action':
       return JSON.stringify({ button: part.action });
     case 'attachment':
       return JSON.stringify({ photo: 'sent' });
     case 'notice':
+      if (part.kind === 'stale') return JSON.stringify({ notDone: 'the workout changed before the answer' });
       return part.messageKey === 'assistant.error.partial' ? JSON.stringify({ notDone: (part.params as { item: string }).item }) : undefined;
     default:
       return undefined;
