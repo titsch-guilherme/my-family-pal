@@ -42,7 +42,7 @@ describe('RF-IA-CONVERSA-006 Sugestões iniciais conforme permissões', () => {
 });
 
 describe('RF-IA-CONVERSA-008 Falha ao executar', () => {
-  it('[RF-IA-CONVERSA-008] C01 Erro do serviço: a mensagem do catálogo e "Tentar de novo", que pede outra vez', async () => {
+  it('[RF-IA-CONVERSA-008] C01 Erro do serviço: a mensagem do catálogo e "Tentar de novo", que pede outra vez no lugar da que falhou', async () => {
     const gateway = await open();
     await send('registra meu peso');
     await gateway.say(STARTED, { type: 'message.failed', messageId: 'a1', notice: { type: 'notice', kind: 'error', messageKey: 'assistant.error.failed', retry: true } }, 'end');
@@ -51,6 +51,12 @@ describe('RF-IA-CONVERSA-008 Falha ao executar', () => {
     expect(gateway.requests.map((request) => request.text)).toEqual(['registra meu peso', 'registra meu peso']);
     // The failed answer already exists on the service: the same id would only repeat it.
     expect(gateway.requests[1]?.clientMessageId).not.toBe(gateway.requests[0]?.clientMessageId);
+    expect(screen.getAllByText('registra meu peso')).toHaveLength(1);
+    expect(screen.queryByRole('alert')).toBeNull();
+    // The service answers in the place of the attempt that failed.
+    await gateway.say(STARTED, { type: 'text.delta', messageId: 'a1', partIndex: 0, delta: 'Registrado.' }, DONE, 'end');
+    expect(screen.getByText('Registrado.')).toBeTruthy();
+    expect(screen.getAllByText('registra meu peso')).toHaveLength(1);
   });
 });
 

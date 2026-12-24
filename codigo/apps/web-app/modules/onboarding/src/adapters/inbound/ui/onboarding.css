@@ -37,7 +37,7 @@
   .onb__foot { max-width: 520px; margin: 0; padding: 12px 48px 48px; }
 }
 @media (min-width: 560px) and (max-height: 480px) {
-  .onb__art { margin: 12px 0 12px 12px; }
+  .onb__art { margin: 12px 0 12px 12px; padding: 24px; }
   .onb__text { gap: 8px; padding: 4px 24px; }
   .onb__text h1 { font-size: 26px; }
   .onb__bar { min-height: 56px; padding: 4px 12px 0; }

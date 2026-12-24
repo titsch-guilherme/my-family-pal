@@ -2,7 +2,7 @@ import { setTimeout as sleep } from 'node:timers/promises';
 import { ConflictError, ForbiddenError, NotFoundError, ValidationError } from '@mfp/service-kit/errors';
 import { AnswerText } from '../domain/answer-text.ts';
 import { openOption } from '../domain/choice.ts';
-import { previewOf, retentionCutoff, titleOf, type Message, type MessagePart } from '../domain/conversation.ts';
+import { attemptToReplace, previewOf, retentionCutoff, titleOf, type Message, type MessagePart } from '../domain/conversation.ts';
 import { costOf, monthOf, type ModelPrices, type TurnLimits } from '../domain/limits.ts';
 import { CONFIRMATION_MS, PROPOSAL_MS, confirmationCard, currentCards, proposalCard, summaryOf, type PendingAction } from '../domain/pending-action.ts';
 import { EMERGENCY_NOTICE, citesEmergency } from '../domain/emergency.ts';
@@ -12,7 +12,7 @@ import { PAIN_NOTICE, citesPain } from '../domain/pain.ts';
 import { NOTICES, refusalNotice, type NoticePart } from '../domain/notices.ts';
 import { PHOTO_SENT, maySendPhotos, photoOf, type Photo } from '../domain/photo.ts';
 import type { Emit } from '../domain/stream-event.ts';
-import { HISTORY_FOR_MODEL, transcriptOf, type Asked } from '../domain/transcript.ts';
+import { EARLIER_FOR_MODEL, HISTORY_FOR_MODEL, transcriptOf, type Asked } from '../domain/transcript.ts';
 import type { ActionLog } from '../ports/action-log.ts';
 import type { AvailabilityReader } from '../ports/availability-reader.ts';
 import type { Caller } from '../ports/caller.ts';
@@ -99,11 +99,12 @@ const replay =
 const toModel = (messages: readonly Message[], asked: Asked | undefined, photo: Photo | undefined): ModelMessage[] =>
   transcriptOf(messages, asked).map(({ role, text }, index, { length }) => (role === 'user' ? { role, text, ...(photo && index === length - 1 ? { photo } : {}) } : { role, blocks: [{ type: 'text', text }] }));
 
-const messageFrom = (base: Message, { outcome, parts }: TurnResult, cards: readonly MessagePart[]): Message => ({
+const messageFrom = (base: Message, { outcome, parts, changed }: TurnResult, cards: readonly MessagePart[]): Message => ({
   ...base,
   state: outcome.state,
   parts: outcome.state === 'failed' ? [...parts, ...cards, outcome.notice] : [...parts, ...cards],
   ...(outcome.state === 'failed' && outcome.filtered ? { filtered: true } : {}),
+  ...(outcome.state === 'failed' && changed ? { changed: true } : {}),
 });
 
 /** CMD-SendMessage (RF-IA-CONVERSA-002, -011, -012; RF-IA-LIMITES-015). */
@@ -192,7 +193,7 @@ export const sendMessageHandler = (deps: SendMessageDeps) => {
       let result: TurnResult | undefined;
       try {
         // The person's message and the answer being written are already there.
-        const found = await conversations.find(userId, conversationId, HISTORY_FOR_MODEL + 1);
+        const found = await conversations.find(userId, conversationId, HISTORY_FOR_MODEL + EARLIER_FOR_MODEL + 1);
         const history = (found ? currentCards(found, startedAt) : []).filter((each) => each.messageId !== messageId);
         result = await runTurn(
           { model: assistant.model, limits, emit, log, records: { newId: () => newId(clock.now().getTime()), now: () => clock.now(), write: recorderFor(deps)({ caller, member, conversationId }) } },
@@ -269,18 +270,22 @@ export const sendMessageHandler = (deps: SendMessageDeps) => {
     if (sent) return resent(caller.userId, sent, now);
     const text = written ?? (await chosenText(caller.userId, request)) ?? '';
     const userMessageId = newId(now.getTime());
-    const messageId = newId(now.getTime() + 1);
+    const newMessageId = newId(now.getTime() + 1);
     // Before any refusal: from here on the photo is out of the store, whatever happens to the request (RN-IA-CONVERSA-018).
     const taken: TakenPhoto | undefined = attachmentId ? await deps.photos?.take(caller.userId, attachmentId) : undefined;
     const photo = taken?.bytes && photoOf(taken.bytes);
     const current = await availability.read(caller.userId, member);
     const safety = safetyNotice(text, request);
     const refusal = refusalNotice(current);
-    if (refusal) return refused(messageId, safety, refusal, current.state);
-    if (!deps.assistant) return refused(messageId, safety, NOTICES.unavailable, 'unavailable');
-    if (!(await usage.takeRequest(caller.userId, now, quota))) return refused(messageId, safety, NOTICES.rate, 'rate');
-    if (taken && !photo) return refused(messageId, safety, NOTICES.photo, 'photo');
+    if (refusal) return refused(newMessageId, safety, refusal, current.state);
+    if (!deps.assistant) return refused(newMessageId, safety, NOTICES.unavailable, 'unavailable');
+    if (!(await usage.takeRequest(caller.userId, now, quota))) return refused(newMessageId, safety, NOTICES.rate, 'rate');
+    if (taken && !photo) return refused(newMessageId, safety, NOTICES.photo, 'photo');
 
+    const failed = request.conversationId && !taken ? attemptToReplace((await conversations.find(caller.userId, request.conversationId, 2))?.messages ?? [], text) : undefined;
+    const messageId = failed?.answer.messageId ?? newMessageId;
+    // Asked again in writing, a touch on a button is still the answer to its question.
+    const choice = written ? failed?.request.choice : request.choice;
     const createdAt = now.toISOString();
     const conversationId = request.conversationId ?? newId(now.getTime());
     const message: Message = { messageId, role: 'assistant', createdAt, state: 'streaming', parts: [] };
@@ -289,7 +294,7 @@ export const sendMessageHandler = (deps: SendMessageDeps) => {
       ...(request.conversationId ? {} : { title: titleOf(text) || PHOTO_SENT[request.locale] }),
       clientMessageId: request.clientMessageId,
       messages: [
-        { messageId: userMessageId, role: 'user', createdAt, state: 'complete', inputMode: request.inputMode ?? 'text', parts: [...(taken ? [{ type: 'attachment' as const, kind: 'image', state: taken.discarded ? 'discarded' : 'sent' }] : []), ...(text ? [{ type: 'text' as const, text }] : [])], ...(request.choice && !written ? { choice: request.choice } : {}) },
+        { messageId: failed?.request.messageId ?? userMessageId, role: 'user', createdAt, state: 'complete', inputMode: request.inputMode ?? 'text', parts: [...(taken ? [{ type: 'attachment' as const, kind: 'image', state: taken.discarded ? 'discarded' : 'sent' }] : []), ...(text ? [{ type: 'text' as const, text }] : [])], ...(choice ? { choice } : {}) },
         message,
       ],
       now: createdAt,

@@ -63,7 +63,7 @@ const summaryOf = ({ conversationId, title, updatedAt, preview }: ConversationSu
   ...(preview ? { preview } : {}),
 });
 
-const messageOf = ({ messageId, role, createdAt, state, inputMode, rating, parts, choice, executingUntil, filtered }: Message): Message => ({
+const messageOf = ({ messageId, role, createdAt, state, inputMode, rating, parts, choice, executingUntil, filtered, changed }: Message): Message => ({
   messageId,
   role,
   createdAt,
@@ -74,6 +74,7 @@ const messageOf = ({ messageId, role, createdAt, state, inputMode, rating, parts
   ...(choice ? { choice } : {}),
   ...(executingUntil ? { executingUntil } : {}),
   ...(filtered ? { filtered } : {}),
+  ...(changed ? { changed } : {}),
 });
 
 interface Cancelled {
@@ -239,7 +240,10 @@ export class DynamoConversationRepository implements ConversationRepository {
               },
             },
             takeConversation,
-            ...turn.messages.map((message) => ({ Put: { TableName: this.#tableName, Item: this.#messageItem(userId, conversationId, message) } })),
+            ...turn.messages.map((message) => ({ Put: { TableName: this.#tableName, Item: this.#messageItem(userId, conversationId, message) } })).map(({ Put }, index) => ({
+              // In the place of a failed attempt, and never over an answer that came meanwhile.
+              Put: index === 0 ? Put : { ...Put, ConditionExpression: 'attribute_not_exists(PK) OR #state = :failed', ExpressionAttributeNames: { '#state': 'state' }, ExpressionAttributeValues: { ':failed': 'failed' } },
+            })),
           ],
         }),
       );
