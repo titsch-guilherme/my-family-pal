@@ -1,6 +1,6 @@
 ---
 id: ESP-RF-BKO-API-004-servico-alimentacao
-status: a atualizar   # a fazer | em implementação | implementada | a atualizar | obsoleta
+status: implementada   # a fazer | em implementação | implementada | a atualizar | obsoleta
 prontidao: pronta   # gerado
 responsavel: Implementar a API de gestão por módulo no backoffice
 rf: RF-BKO-API-004
