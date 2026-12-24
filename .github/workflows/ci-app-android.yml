@@ -7,14 +7,21 @@ on:
   pull_request:
   push:
     branches: [main]
+    # The list of the `changes` job, which decides on pull requests: change both together.
+    paths:
+      - codigo/apps/app-android/**
+      - codigo/contratos/**
+      - 01-requisitos-funcionais/_artefatos/**
+      - .github/workflows/ci-app-android.yml
 
 permissions:
   contents: read
 
 concurrency:
-  # On main the group is the commit, so a later merge never cancels the run of an earlier one.
-  group: ci-app-android-${{ github.event_name == 'pull_request' && github.ref || github.sha }}
-  cancel-in-progress: true
+  # A pull request keeps only its latest run. On main one run goes on and one waits: a newer merge takes the place of the
+  # waiting one and holds its changes too. The one going on is not cancelled, or frequent merges would never let one end.
+  group: ci-app-android-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   changes:
@@ -28,6 +35,7 @@ jobs:
         with:
           fetch-depth: 0
       # Besides the app, the paths its tests read: the contracts and the catalogs of the requirements.
+      # On main, `on.push.paths` above has already applied this list.
       - id: filter
         name: Paths
         env:
