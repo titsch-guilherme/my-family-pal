@@ -102,7 +102,8 @@ export class SaudeStack extends Stack {
 
     // Routes (ADR-0018 paths); every health query needs a session.
     serviceRoutes({ api: props.api, authorizer: props.authorizer, slug: SLUG, command, query });
-    // The data of a member, for the operators (RF-BKO-VISAO-004, RF-BKO-API-009, ADR-0061).
+    // What a member has in this module, for the operators (RF-BKO-VISAO-004, ADR-0061).
+    // And the commands on the workouts, the plan and the goals (RF-BKO-API-009).
     if (props.management) managementFunctions(this, fn, props.management, { service: SERVICE, slug: SLUG, writeTable: props.writeTable, readTable: props.readTable, pseudonym });
   }
 }
