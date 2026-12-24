@@ -11,4 +11,4 @@ status: ativo
 - **Achados 3 e 4 da revisão do PR 551:** a função passa a ler primeiro as execuções mais antigas, no máximo 40 por minuto, e só liga imagem publicada pela Canonical.
 - **Boot de teste em `dev`:** a máquina ficou pronta em 64 s e, sem job, desligou-se sozinha em 7 min.
 - **Ligados em 2026-12-24:** os 4 primeiros `verify` completos passaram, em cerca de 8 min 40 s cada. Com 2 máquinas, 15 jobs ficaram à espera, e a variável saiu às 20:26 UTC.
-- **Seis máquinas, só para PRs (`DEC-1656`):** a `main` roda o `verify` em todo merge, e 7 dos 15 jobs à espera eram dela.
+- **Seis máquinas, só para PRs (`DEC-1690`):** a `main` roda o `verify` em todo merge, e 7 dos 15 jobs à espera eram dela.
