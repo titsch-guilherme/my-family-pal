@@ -22,12 +22,19 @@ interface LambdaBinding {
 export const authorizerClaims: ClaimsSource = (request) =>
   (request as unknown as { awsLambda?: LambdaBinding }).awsLambda?.event?.requestContext?.authorizer?.jwt?.claims;
 
+/** Passkeys of the device and security keys in `amr`, which Cognito keeps when the token is refreshed. */
+const PASSKEY_METHODS = ['swk', 'hwk'];
+
+/** The authorizer of the API hands a list of the token over as text: `[pwd otp mfa]`. */
+const listClaim = (value: unknown): readonly unknown[] =>
+  Array.isArray(value) ? value : typeof value === 'string' ? value.replace(/^\[|\]$/g, '').split(/[\s,]+/) : [];
+
 /** Only an access token opens a session: the id token carries the same `sub` and is not meant for the API. */
 const tokenClaims = (claims: Readonly<Record<string, unknown>> | undefined): TokenClaims => {
-  const { sub, client_id: clientId, auth_time: authTime, token_use: use } = claims ?? {};
+  const { sub, client_id: clientId, auth_time: authTime, amr, token_use: use } = claims ?? {};
   const seconds = Number(authTime);
   if (use !== 'access' || typeof sub !== 'string' || typeof clientId !== 'string' || !Number.isInteger(seconds) || seconds <= 0) throw new UnauthorizedError();
-  return { subject: sub, clientId, authTime: new Date(seconds * 1000) };
+  return { subject: sub, clientId, authTime: new Date(seconds * 1000), withPasskey: listClaim(amr).some((method) => PASSKEY_METHODS.includes(String(method))) };
 };
 
 export interface SessionHookOptions {

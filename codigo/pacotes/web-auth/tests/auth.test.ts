@@ -68,6 +68,13 @@ describe('PKCE', () => {
     expect(authorize.searchParams.get('prompt')).toBe('login');
     expect(authorize.searchParams.get('identity_provider')).toBe('Google');
   });
+
+  it('[RF-BKO-ACESSO-002] C01 opens the page that registers a passkey, which comes back like a sign-in', () => {
+    const params = { authority: 'https://operators.example.com', clientId: 'dashboard', redirectUri: 'https://admin.example.com/auth/callback', scopes: ['openid'], state: 's', codeChallenge: 'c' };
+    const url = new URL(buildAuthorizeUrl({ ...params, addPasskey: true }));
+    expect(url.pathname).toBe('/passkeys/add');
+    expect(url.search).toBe(new URL(buildAuthorizeUrl(params)).search);
+  });
 });
 
 describe('in-memory session', () => {

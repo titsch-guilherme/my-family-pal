@@ -18,9 +18,9 @@ export const headerClaims: ClaimsSource = (request) => {
   }
 };
 
-/** Value of the header for an operator who signed in at `signedInAt`. */
-export const devClaims = (operatorId: string, signedInAt: Date): string =>
-  JSON.stringify({ sub: operatorId, client_id: LOCAL_WEB_CLIENT, token_use: 'access', auth_time: String(Math.floor(signedInAt.getTime() / 1000)) });
+/** Value of the header for an operator who signed in at `signedInAt`, by default with a passkey. */
+export const devClaims = (operatorId: string, signedInAt: Date, amr = '[swk]'): string =>
+  JSON.stringify({ sub: operatorId, client_id: LOCAL_WEB_CLIENT, token_use: 'access', auth_time: String(Math.floor(signedInAt.getTime() / 1000)), amr });
 
 const operator = (operatorId: string, name: string, roles: Operator['roles']): Operator => ({
   operatorId,

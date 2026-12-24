@@ -57,6 +57,21 @@ describe('sign-in', () => {
     expect(url.searchParams.has('identity_provider')).toBe(false);
   });
 
+  it('[RF-BKO-ACESSO-002] C01 Configuração obrigatória: who skipped the passkey creates it before any screen, and goes on', async () => {
+    const { session, page } = operatorsPool();
+    const signedIn = createDevSessionProvider();
+    const { requests } = await open('/operators', () => operator(['platform-admin'], { factors: { passkeys: 0, totp: true } }), { ...signedIn, signIn: session.signIn });
+    expect(await screen.findByRole('heading', { name: 'Crie sua passkey' })).toBeDefined();
+    expect(screen.queryByRole('navigation')).toBeNull();
+    expect(requests.every((url) => url.includes('AdminGetMyOperator'))).toBe(true);
+    await userEvent.click(screen.getByRole('button', { name: 'Criar passkey' }));
+    const url = await page();
+    expect(url.pathname).toBe('/passkeys/add');
+    expect(url.searchParams.get('client_id')).toBe('dashboard');
+    expect(url.searchParams.get('redirect_uri')).toBe('http://localhost/auth/callback');
+    expect(url.searchParams.has('code_challenge')).toBe(true);
+  });
+
   it('[RF-BKO-ACESSO-001] C03 Sem passkey no aparelho: the authenticator code opens the same managed login', async () => {
     const { session, page } = operatorsPool();
     await open('/', () => operator(['support']), session);
@@ -129,6 +144,12 @@ describe('accessibility of the access screens', () => {
     sessionStorage.setItem('mfp.admin.session-notice', 'idle');
     await open('/', () => operator(['support']), createDevSessionProvider({ autoSignIn: false }));
     await screen.findByRole('heading', { name: 'Sua sessão terminou por inatividade' });
+    await expectAccessible();
+  });
+
+  it('has no violation in the first access without a passkey', async () => {
+    await open('/', () => operator(['support'], { factors: { passkeys: 0, totp: true } }));
+    await screen.findByRole('heading', { name: 'Crie sua passkey' });
     await expectAccessible();
   });
 

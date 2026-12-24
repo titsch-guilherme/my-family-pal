@@ -1955,14 +1955,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "b5ab2be270f00eb6"
+        },
+        {
+          "rodada": "2026-12-24-r17",
+          "data": "2026-12-24",
+          "revisor": "Coordenador do projeto, por delegação do Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "03b941141e331257"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-24-r13",
+      "rodada": "2026-12-24-r17",
       "data": "2026-12-24",
-      "revisor": "Guilherme",
+      "revisor": "Coordenador do projeto, por delegação do Guilherme",
       "feedback": "",
-      "hash": "b5ab2be270f00eb6",
+      "hash": "03b941141e331257",
       "rfs_hash": {
         "RF-BKO-ACESSO-001": "81f0d902de270db9",
         "RF-BKO-ACESSO-002": "acc525e1fa853d2c",
@@ -3912,14 +3920,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "0a5eb25e04a20236"
+        },
+        {
+          "rodada": "2026-12-24-r17",
+          "data": "2026-12-24",
+          "revisor": "Coordenador do projeto, por delegação do Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "2e78518035d87446"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-24-r16",
+      "rodada": "2026-12-24-r17",
       "data": "2026-12-24",
-      "revisor": "Guilherme",
+      "revisor": "Coordenador do projeto, por delegação do Guilherme",
       "feedback": "",
-      "hash": "0a5eb25e04a20236"
+      "hash": "2e78518035d87446"
     },
     "CT:RF-BKO-MCPMEM-001": {
       "tipo": "CT",
@@ -4303,6 +4319,20 @@
       "propagado": {
         "em": "2026-12-24T11:40:53",
         "confirmado_por": "Guilherme, thread Implementar o módulo do backoffice, 2026-12-24 11:36 UTC"
+      }
+    },
+    {
+      "rodada": "2026-12-24-r17",
+      "gerada_em": "2026-12-24T14:04:12",
+      "itens": 194,
+      "registrada_em": "2026-12-24T14:04:34",
+      "revisor": "Coordenador do projeto, por delegação do Guilherme",
+      "aprovados": 2,
+      "rejeitados": 0,
+      "pendentes": 0,
+      "propagado": {
+        "em": "2026-12-24T14:04:34",
+        "confirmado_por": "Coordenador do projeto, por delegação do Guilherme (chat do projeto, 2026-12-24 13:38 UTC, \"siga com todas as aprovações por mim\"); a revisar pelo Guilherme"
       }
     }
   ],

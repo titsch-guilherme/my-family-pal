@@ -242,6 +242,7 @@ export function createCognitoSessionProvider(options: CognitoSessionProviderOpti
           ...(options.identityProvider ? { identityProvider: options.identityProvider } : {}),
           ...(signInOptions?.reauthenticate ? { prompt: 'login' as const } : {}),
           ...(signInOptions?.loginHint ? { loginHint: signInOptions.loginHint } : {}),
+          ...(signInOptions?.addPasskey ? { addPasskey: true } : {}),
         }),
       );
     },

@@ -75,6 +75,18 @@ describe('a command with two steps', () => {
     expect((await api.confirm('rafa', 'AdminBlockFamily', body)).statusCode).toBe(200);
   });
 
+  it.each([['[pwd otp mfa]', 'reauth_required'], ['', 'reauth_required'], ['[hwk]', undefined]])(
+    'counts only a passkey as recent, not the password with the code (RN-BKO-ACESSO-005): %s',
+    async (amr, code) => {
+      const api = makeCommands();
+      api.login.amr = amr;
+      const answer = await api.confirm('rafa', 'AdminRemoveMember', { ...body, memberId: 'm-1' });
+      expect(answer.json().code).toBe(code);
+      expect(api.done).toHaveLength(code ? 0 : 1);
+      expect((await api.confirm('rafa', 'AdminBlockFamily', body)).statusCode).toBe(200);
+    },
+  );
+
   it('records a refusal of the service and a failure', async () => {
     const api = makeCommands();
     expect((await api.confirm('bia', 'AdminBlockFamily', { ...body, familyId: 'gone' })).json().code).toBe('already_blocked');

@@ -16,7 +16,7 @@ export class InactiveOperatorError extends ForbiddenError {
 
 /** RN-BKO-ACESSO-004: no channel keeps a session for longer than 8 hours after the sign-in. */
 export const SESSION_TTL_MS = 8 * 60 * 60_000;
-/** RN-BKO-ACESSO-005: an action that is irreversible or gives access asks for a sign-in of the last 5 minutes. */
+/** RN-BKO-ACESSO-005: an action that is irreversible or gives access asks for a passkey used in the last 5 minutes. */
 export const RECENT_SIGN_IN_MS = 5 * 60_000;
 
 /** Claims of the access token, already verified by the authorizer of the management API. */
@@ -24,6 +24,8 @@ export interface TokenClaims {
   readonly subject: string;
   readonly clientId: string;
   readonly authTime: Date;
+  /** The sign-in was made with a passkey, not with the password and the code of the authenticator. */
+  readonly withPasskey: boolean;
 }
 
 export interface Session {
@@ -31,6 +33,7 @@ export interface Session {
   readonly clientId: string;
   readonly channel: Channel;
   readonly expiresAt: Date;
+  /** Until when the passkey of this sign-in is recent; already past when the operator came in without one. */
   readonly recentUntil: Date;
 }
 
@@ -54,7 +57,8 @@ export const openSession =
     const operator = await operators.ofAccount(claims.subject);
     // 403, not 401: signing in again does not help, and the dashboard then says so.
     if (operator?.status !== 'active') throw new InactiveOperatorError(operator, channel);
-    return { operator, clientId: claims.clientId, channel, expiresAt, recentUntil: new Date(claims.authTime.getTime() + RECENT_SIGN_IN_MS) };
+    const recentUntil = new Date(claims.authTime.getTime() + (claims.withPasskey ? RECENT_SIGN_IN_MS : 0));
+    return { operator, clientId: claims.clientId, channel, expiresAt, recentUntil };
   };
 
 export const assertRole = (session: Session, allowed: ReadonlyArray<OperatorRole>): void => {

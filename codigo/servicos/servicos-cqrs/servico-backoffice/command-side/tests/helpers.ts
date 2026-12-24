@@ -33,7 +33,7 @@ export const makeApi = async () => {
 
   const headers = (as: string, signedInAgo = 0, claims: Record<string, unknown> = {}) => ({
     [DEV_CLAIMS_HEADER]: JSON.stringify({
-      sub: as, client_id: LOCAL_WEB_CLIENT, token_use: 'access', auth_time: String((clock.now().getTime() - signedInAgo) / 1000), ...claims,
+      sub: as, client_id: LOCAL_WEB_CLIENT, token_use: 'access', amr: '[swk]', auth_time: String((clock.now().getTime() - signedInAgo) / 1000), ...claims,
     }),
   });
   const command = (as: string, name: string, body: object, { signedInAgo = 0, idempotencyKey = `test-key-${++key}` } = {}) =>
