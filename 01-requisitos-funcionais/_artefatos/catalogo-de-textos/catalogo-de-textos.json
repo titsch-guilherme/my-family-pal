@@ -24187,6 +24187,113 @@
         "web:admin-shell"
       ]
     },
+    "opsLogin.approveOverline": {
+      "en-US": "Requested by {client}",
+      "pt-BR": "Pedido pelo {client}",
+      "parametros": [
+        "client"
+      ],
+      "destinos": [
+        "web:admin-shell"
+      ]
+    },
+    "opsLogin.approveTitle": {
+      "en-US": "Approve this action?",
+      "pt-BR": "Aprovar esta ação?",
+      "destinos": [
+        "web:admin-shell"
+      ]
+    },
+    "opsLogin.approveTarget": {
+      "en-US": "Target",
+      "pt-BR": "Alvo",
+      "destinos": [
+        "web:admin-shell"
+      ]
+    },
+    "opsLogin.approveEffect": {
+      "en-US": "What will happen",
+      "pt-BR": "O que vai acontecer",
+      "destinos": [
+        "web:admin-shell"
+      ]
+    },
+    "opsLogin.approveReason": {
+      "en-US": "Reason",
+      "pt-BR": "Motivo",
+      "destinos": [
+        "web:admin-shell"
+      ]
+    },
+    "opsLogin.approveNote": {
+      "en-US": "Your passkey allows only this action, once. Check the target and the effect first.",
+      "pt-BR": "Sua passkey libera só esta ação, uma única vez. Confira antes o alvo e o efeito.",
+      "destinos": [
+        "web:admin-shell"
+      ]
+    },
+    "opsLogin.approveUntil": {
+      "en-US": "This request is good until {time}.",
+      "pt-BR": "Este pedido vale até {time}.",
+      "parametros": [
+        "time"
+      ],
+      "destinos": [
+        "web:admin-shell"
+      ]
+    },
+    "opsLogin.approve": {
+      "en-US": "Approve with passkey",
+      "pt-BR": "Aprovar com passkey",
+      "destinos": [
+        "web:admin-shell"
+      ]
+    },
+    "opsLogin.approvedTitle": {
+      "en-US": "Action approved",
+      "pt-BR": "Ação aprovada",
+      "destinos": [
+        "web:admin-shell"
+      ]
+    },
+    "opsLogin.approvedBody": {
+      "en-US": "Go back to {client} and confirm to finish. Until then, nothing changes.",
+      "pt-BR": "Volte ao {client} e confirme para concluir. Até lá, nada muda.",
+      "parametros": [
+        "client"
+      ],
+      "destinos": [
+        "web:admin-shell"
+      ]
+    },
+    "opsLogin.approvalRefusedTitle": {
+      "en-US": "Request refused",
+      "pt-BR": "Pedido recusado",
+      "destinos": [
+        "web:admin-shell"
+      ]
+    },
+    "opsLogin.approvalRefusedBody": {
+      "en-US": "Nothing was done. You can close this page.",
+      "pt-BR": "Nada foi feito. Você pode fechar esta página.",
+      "destinos": [
+        "web:admin-shell"
+      ]
+    },
+    "opsLogin.approvalGoneTitle": {
+      "en-US": "This request is no longer valid",
+      "pt-BR": "Este pedido não vale mais",
+      "destinos": [
+        "web:admin-shell"
+      ]
+    },
+    "opsLogin.approvalGoneBody": {
+      "en-US": "Nothing was done here. Ask for the action again in the AI client to get another link.",
+      "pt-BR": "Nada foi feito por aqui. Peça a ação de novo no cliente de IA para receber outro link.",
+      "destinos": [
+        "web:admin-shell"
+      ]
+    },
     "opsLogin.expiredTitle": {
       "en-US": "Your session ended due to inactivity",
       "pt-BR": "Sua sessão terminou por inatividade",

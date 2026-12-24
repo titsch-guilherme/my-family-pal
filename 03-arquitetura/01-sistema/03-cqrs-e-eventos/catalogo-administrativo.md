@@ -239,6 +239,7 @@ Schemas: [`codigo/contratos/backoffice/admin/`](../../../codigo/contratos/backof
 | `CMD-AdminDeactivateOperator` | Admin da plataforma | `operatorId` | — | duas etapas + passkey | `deactivate_operator` | RF-BKO-ACESSO-006, RF-BKO-ACESSO-004, RF-BKO-MCP-007 |
 | `CMD-AdminResetOperatorFactors` | Admin da plataforma | `operatorId` | — | duas etapas + passkey | `reset_operator_factors` | RF-BKO-ACESSO-008, RF-BKO-ACESSO-004 |
 | `CMD-AdminSignOutEverywhere` | Admin da plataforma, Suporte, Curador, Leitura | — | — | duas etapas | `sign_out_everywhere` | RF-BKO-ACESSO-005 |
+| `CMD-AdminApproveActionRequest` | Admin da plataforma, Suporte, Curador, Leitura | `requestId` | — | nenhuma + passkey | — (só o painel) | RF-BKO-MCP-004, RF-BKO-ACESSO-004 |
 | `CMD-AdminRevokeConnectedClient` | Admin da plataforma, Suporte, Curador, Leitura | `connectionId` | — | duas etapas | `revoke_connected_client` | RF-BKO-MCP-007 |
 | `CMD-AdminExportAuditLog` | Admin da plataforma | `filter` | — | duas etapas | `export_audit_log` | RF-BKO-AUDIT-002, RF-BKO-MCP-006 |
 
@@ -248,6 +249,7 @@ Schemas: [`codigo/contratos/backoffice/admin/`](../../../codigo/contratos/backof
 |---|---|---|---|---|---|---|
 | `QRY-AdminGetMyOperator` | Admin da plataforma, Suporte, Curador, Leitura | — | não | não | `get_my_operator` | RF-BKO-ACESSO-003, RF-BKO-ACESSO-007, RF-BKO-MCP-003 |
 | `QRY-AdminListOperators` | Admin da plataforma | `status`, `cursor` | não | não | `list_operators` | RF-BKO-ACESSO-006 |
+| `QRY-AdminGetActionRequest` | Admin da plataforma, Suporte, Curador, Leitura | `requestId` | não | não | — (só o painel) | RF-BKO-MCP-004, RF-BKO-ACESSO-004 |
 | `QRY-AdminListConnectedClients` | Admin da plataforma, Suporte, Curador, Leitura | `operatorId`, `cursor` | não | não | `list_connected_clients` | RF-BKO-MCP-007 |
 | `QRY-AdminSearchAuditLog` | Admin da plataforma, Suporte, Curador, Leitura | `operatorId`, `targetId`, `operation`, `channel`, `onlyActions`, `from`, `to`, `cursor` | não | não | `search_audit_log` | RF-BKO-AUDIT-002, RF-BKO-AUDIT-001 |
 

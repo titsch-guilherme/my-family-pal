@@ -1,28 +1,35 @@
 {
   "modulo": "05-backoffice",
-  "sha": "d83e8317c",
-  "data": "2026-12-24T11:19:45",
-  "pronto": true,
-  "bloqueios": 0,
+  "sha": "739de6ba",
+  "data": "2026-12-24T11:35:27",
+  "pronto": false,
+  "bloqueios": 7,
   "secoes": [
     {
       "chave": "requisitos",
       "titulo": "Requisitos aprovados e sem mudança depois",
-      "bloqueios": [],
+      "bloqueios": [
+        "8 RF(s) não prontos: RF-BKO-ACESSO-001, RF-BKO-ACESSO-002, RF-BKO-ACESSO-003, RF-BKO-ACESSO-004, RF-BKO-ACESSO-005, RF-BKO-ACESSO-008, RF-BKO-MCP-001, RF-BKO-MCP-004",
+        "7 item(ns) aprovados e alterados depois (nova rodada, ou `recarimbar` se a correção foi mecânica): CAP-BKO-ACESSO, RF-BKO-MCP-004, CAP-BKO-MCP, ART-TEXTOS, ART-DADOS-EXEMPLO, RF-BKO-MCP-004 · casos de teste, backoffice/Entrar"
+      ],
       "avisos": [],
-      "resumo": "63 de 63 RFs prontos"
+      "resumo": "55 de 63 RFs prontos"
     },
     {
       "chave": "prototipo",
       "titulo": "Protótipos: auditoria do gabarito (controles nativos, tamanho zero, vazamento, classes, estados)",
-      "bloqueios": [],
+      "bloqueios": [
+        "a auditoria do protótipo é anterior ao protótipo atual de: Entrar (rode de novo)"
+      ],
       "avisos": [],
       "resumo": "348 renderizações em 9 telas"
     },
     {
       "chave": "consistencia",
       "titulo": "Protótipos: consistência entre tamanhos, estados e telas da capacidade",
-      "bloqueios": [],
+      "bloqueios": [
+        "a consistência dos protótipos é anterior ao protótipo atual de: Entrar (rode de novo)"
+      ],
       "avisos": [
         "FichaUsuario [parcial] `mfp-badge` \"Ativa\": saiu em FichaUsuario: confirmarBloqueio@compact, confirmarBloqueio@expanded, confirmarBloqueio@large, confirmarBloqueio@medium, encerrarSessoes@compact, encerrarSessoes@expanded (+26); continua como era em FichaFamilia: assistentePausado@compact, assistentePausado@expanded, assistentePausado@large, assistentePausado@medium, pausaPessoa@compact, pausaPessoa@expanded (+14)",
         "FichaFamilia [parcial] `mfp-badge` \"Ativo\": 1× → 2×, ou com outra forma em FichaFamilia: bloquearFamilia@compact, bloquearFamilia@expanded, bloquearFamilia@large, bloquearFamilia@medium, cancelarConvite@compact, cancelarConvite@expanded (+46); continua como era em Busca: leitura@compact, leitura@expanded, leitura@large, leitura@medium, resultados@compact, resultados@expanded (+2)",
@@ -59,19 +66,21 @@
         "RF-BKO-CATBASE-005: cita regras ou requisitos de ALI (telas: Catalogo); se a tela só fecha com esse módulo, registre um adiamento",
         "RF-BKO-CATBASE-006: cita regras ou requisitos de ALI (telas: Catalogo); se a tela só fecha com esse módulo, registre um adiamento"
       ],
-      "resumo": "166 de 166 cenários ligados a um estado"
+      "resumo": "171 de 171 cenários ligados a um estado"
     },
     {
       "chave": "dados",
       "titulo": "Dados de exemplo do módulo, válidos contra o contrato",
       "bloqueios": [],
       "avisos": [],
-      "resumo": "20 de 20 consultas com resposta de exemplo"
+      "resumo": "21 de 21 consultas com resposta de exemplo"
     },
     {
       "chave": "specs",
       "titulo": "Specs geradas e verificadas",
-      "bloqueios": [],
+      "bloqueios": [
+        "`especificacao.py verificar` acusa erro: ficacoes/05-backoffice/servidor-mcp/RF-BKO-MCP-001/mcp-backoffice.md: `em implementação` mas o RF não está pronto para implementar ERRO: 11-especificacoes/05-backoffice/servidor-mcp/RF-BKO-MCP-004/mcp-backoffice.md: `em implementação` mas o RF não está pronto para implementar 6 erro(s), 12 aviso(s)."
+      ],
       "avisos": [],
       "resumo": ""
     },
@@ -85,7 +94,10 @@
     {
       "chave": "divergencias",
       "titulo": "Nenhuma divergência aberta",
-      "bloqueios": [],
+      "bloqueios": [
+        "divergência DIV-1460 (aberta): `RF-BKO-MCP-005` C03 (\"com motivo e confirma\"), `RN-BKO-MCP-004` e DEC-181 pedem duas etap",
+        "divergência DIV-1461 (aberta): `RN-BKO-MCP-006` limita as listas a 100 itens por chamada, com cursor; `AdminListAssistant"
+      ],
       "avisos": [],
       "resumo": ""
     }

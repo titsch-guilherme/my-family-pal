@@ -541,6 +541,29 @@
           "nextCursor": null
         }
       }
+    ],
+    "AdminGetActionRequest": [
+      {
+        "caso": "remover membro",
+        "params": {
+          "requestId": "req_4830"
+        },
+        "result": {
+          "requestId": "req_4830",
+          "client": "Claude Code",
+          "operation": "AdminRemoveMember",
+          "target": {
+            "label": "Marina"
+          },
+          "effect": "Remover Marina da Família de Guilherme: perde o acesso aos dados da família. A conta continua existindo. Não dá para desfazer por aqui.",
+          "reason": {
+            "category": "support",
+            "text": "Pedido do administrador da família (caso 4830)"
+          },
+          "approved": false,
+          "expiresAt": "2026-12-13T11:19:00-03:00"
+        }
+      }
     ]
   },
   "respostas_de_outros_servicos": {

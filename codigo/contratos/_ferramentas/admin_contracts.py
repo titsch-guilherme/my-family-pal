@@ -341,6 +341,11 @@ op(kind="C", svc="backoffice", name="AdminResetOperatorFactors", desc="Redefine 
    body=obj({"operatorId": ID}), result=obj({"inviteExpiresAt": DT}), events=[], rfs=["RF-BKO-ACESSO-008", "RF-BKO-ACESSO-004"])
 op(kind="C", svc="backoffice", name="AdminSignOutEverywhere", desc="Sai de todos os aparelhos e clientes do próprio operador (revoga os tokens de renovação).", roles=R_ALL, reason=False, cls="no-undo", tool="sign_out_everywhere",
    body=obj({}, []), result=obj({"revokedClients": INT0}), events=[], rfs=["RF-BKO-ACESSO-005"])
+# The page the link of the MCP opens. Dashboard only: an AI client may not approve its own request (RN-BKO-MCP-004, DEC-1460).
+op(kind="Q", svc="backoffice", name="AdminGetActionRequest", desc="A ação que um cliente MCP pediu e que espera a passkey do próprio operador: cliente, operação, alvo, efeito e motivo. Pedido vencido, já usado ou de outro operador responde como inexistente.", roles=R_ALL, reason=False, cls="read", web_only=True,
+   params=obj({"requestId": s(128)}), result=obj({"requestId": s(128), "client": s(80), "operation": s(80), "target": obj({"label": s(120)}), "effect": s(500), "reason": nullable(d("reason")), "approved": BOOL, "expiresAt": DT}), rfs=["RF-BKO-MCP-004", "RF-BKO-ACESSO-004"])
+op(kind="C", svc="backoffice", name="AdminApproveActionRequest", desc="Aprova com a passkey uma ação pedida por um cliente MCP. Vale só para aquele pedido, uma vez, até ele vencer; quem executa é o cliente, ao confirmar de novo.", roles=R_ALL, reason=False, cls="config", web_only=True,
+   body=obj({"requestId": s(128)}), result=obj({"client": s(80), "expiresAt": DT}), events=[], rfs=["RF-BKO-MCP-004", "RF-BKO-ACESSO-004"])
 CLIENT = obj({"connectionId": ID, "operatorId": ID, "operatorName": s(120), "client": s(80), "kind": enum("frontend", "api", "mcp"), "device": nullable(s(120)), "connectedAt": DT, "lastUsedAt": nullable(DT)}, ["connectionId", "operatorId", "operatorName", "client", "kind", "connectedAt", "lastUsedAt"])
 op(kind="Q", svc="backoffice", name="AdminListConnectedClients", desc="Conexões de clientes (frontend, scripts, clientes MCP): do próprio operador; de todos, para o administrador da plataforma.", roles=R_ALL, reason=False, cls="read", tool="list_connected_clients",
    params=obj({"operatorId": ID, "cursor": d("cursor")}, []), result=obj({"items": arr(CLIENT, 100), "registeredClients": arr(obj({"client": s(80), "kind": enum("api", "mcp"), "redirect": nullable(s(200))}), 20), "nextCursor": nullable(d("cursor"))}),
@@ -369,6 +374,7 @@ CLASSES = {
 }
 CONFIRM_OVERRIDE = {
     "AdminRevealSensitiveData": "none",
+    "AdminApproveActionRequest": "none",  # the page already shows the effect, and it is itself the confirmation
     "AdminCreateCatalogBatchUpload": "none",
     "AdminSubmitCatalogBatch": "batch-preview",
     "AdminUndoCatalogBatch": "batch-preview",
@@ -447,7 +453,8 @@ def build(op):
     base["x-admin"] = {"roles": op["roles"], "reason": "required" if reason is True else ("optional" if reason else "none"),
                        "confirmation": confirm, "recentPasskey": passkey, "sensitive": sensitive,
                        "requiresActiveReveal": sensitive and kind == "C", "audit": True}
-    base["x-mcp"] = {"tool": op["tool"], "annotations": {"readOnlyHint": readonly, "destructiveHint": destructive}}
+    # `tool: null`: the dashboard only (RN-BKO-MCP-002).
+    base["x-mcp"] = {"tool": None if op.get("web_only") else op["tool"], "annotations": {"readOnlyHint": readonly, "destructiveHint": destructive}}
     base["x-assistant"] = {"exposed": False, "tool": None, "confirmation": "none",
                            "description": "Não exposto ao assistente da família: operação do backoffice (ADR-0061, ADR-0062)."}
     base["type"] = "object"
@@ -565,6 +572,10 @@ def _inputs(schema, kind):
     return ", ".join(f"`{k}`" for k in props if k not in ("dryRun", "confirmationId", "reason")) or "—"
 
 
+def _tool(o):
+    return f"`{o['tool']}`" if o.get("tool") else "— (só o painel)"
+
+
 def tables():
     out = []
     for svc in SVC_TITLE:
@@ -598,10 +609,10 @@ def tables():
                 if kind == "C":
                     conf = CONF_PT[xa["confirmation"]] + (" + passkey" if xa["recentPasskey"] else "") + ("; exige revelação" if xa["requiresActiveReveal"] else "")
                     ev = ", ".join(f"`{e}`" for e in sc["x-contract"]["events"]) or "—"
-                    out.append(f"| `{cid(o)}`{mirror} | {roles} | {_inputs(sc, 'C')} | {ev} | {conf} | `{o['tool']}` | {rfs} |")
+                    out.append(f"| `{cid(o)}`{mirror} | {roles} | {_inputs(sc, 'C')} | {ev} | {conf} | {_tool(o)} | {rfs} |")
                 else:
                     mot = {"required": "sim", "optional": "opcional", "none": "não"}[xa["reason"]]
-                    out.append(f"| `{cid(o)}`{mirror} | {roles} | {_inputs(sc, 'Q')} | {mot} | {'sim' if xa['sensitive'] else 'não'} | `{o['tool']}` | {rfs} |")
+                    out.append(f"| `{cid(o)}`{mirror} | {roles} | {_inputs(sc, 'Q')} | {mot} | {'sim' if xa['sensitive'] else 'não'} | {_tool(o)} | {rfs} |")
             out.append("")
     return "\n".join(out)
 

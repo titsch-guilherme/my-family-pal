@@ -1,7 +1,7 @@
 {
   "modulo": "05-backoffice",
-  "sha": "d83e8317c",
-  "gerado_em": "2026-12-24T11:10:09",
+  "sha": "739de6ba",
+  "gerado_em": "2026-12-24T11:35:21",
   "tamanhos": [
     "compact",
     "medium",
@@ -55,24 +55,28 @@
     "Entrar": {
       "prototipo": "05-design/telas/3-aprovado/backoffice/Entrar/Entrar.dc.html",
       "etapa": "3-aprovado",
-      "hash": "4aa8c8c0fc2ed122",
+      "hash": "ff5fc097ed875b9f",
       "estados": [
         "entrar",
         "primeiroAcesso",
         "codigoReserva",
         "recuperar",
         "autorizarCliente",
+        "aprovarAcao",
+        "acaoAprovada",
+        "acaoRecusada",
+        "pedidoInvalido",
         "reautenticar",
         "sessaoExpirada",
         "semAcesso"
       ],
-      "renderizacoes": 32,
+      "renderizacoes": 48,
       "achados": [],
       "aceitos": [],
       "textos_fora": [],
       "textos": {
-        "catalogo": 46,
-        "dado": 0,
+        "catalogo": 62,
+        "dado": 1,
         "fora": 0
       },
       "bloqueios": 0
@@ -252,8 +256,8 @@
   },
   "resumo": {
     "telas": 9,
-    "estados": 87,
-    "renderizacoes": 348,
+    "estados": 91,
+    "renderizacoes": 364,
     "bloqueios": 0,
     "aceitos": 0,
     "por_checagem": {
@@ -264,8 +268,8 @@
       "estado": 0
     },
     "textos": {
-      "catalogo": 840,
-      "dado": 62,
+      "catalogo": 856,
+      "dado": 63,
       "fora": 0
     }
   }
