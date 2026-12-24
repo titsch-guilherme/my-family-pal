@@ -419,7 +419,7 @@ export const runTurn = async (deps: TurnDeps, input: TurnInput): Promise<TurnRes
   /** The notice of failure says that nothing was changed: not true after a change. */
   const truthful = (outcome: TurnResult['outcome']): TurnResult['outcome'] =>
     outcome.state === 'failed' && outcome.notice === NOTICES.failed && gate.cards.some(({ type }) => type !== 'notice' && type !== 'device_action') ? { ...outcome, notice: NOTICES.attempts } : outcome;
-  const finish = (outcome: TurnResult['outcome']): TurnResult => ({ outcome: truthful(outcome), parts: text.parts(), cards: [...gate.cards, ...(outcome.state === 'complete' && !outcome.drafts && !outcome.proposal ? gate.views : [])], usage, modelCalls, toolCalls });
+  const finish = (outcome: TurnResult['outcome']): TurnResult => ({ outcome: truthful(outcome), parts: text.parts(), cards: [...gate.cards, ...(outcome.state === 'complete' && !outcome.drafts && !outcome.proposal && !outcome.choice ? gate.views : [])], usage, modelCalls, toolCalls });
   try {
     return finish(await converse());
   } catch (error) {
