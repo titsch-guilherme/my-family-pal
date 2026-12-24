@@ -98,6 +98,12 @@ export const setup = async () => {
       (await send<{ seriesId: string }>(person, 'CreateRoutine', { memberIds: ['guilherme'], recurrence: { mode: 'scheduled', frequency: 'daily', interval: 1 }, dayParts: ['morning'], startDate: today(), ...body })).body.result.seriesId,
     chore: async (person: Person, body: object) =>
       (await send<{ seriesId: string }>(person, 'CreateChore', { assignment: { kind: 'members', memberIds: ['guilherme'] }, ...body })).body.result.seriesId,
+    /** Edits a series as the app does: with the version it read. */
+    update: (person: Person, seriesId: string, changes: object, body: object = {}) =>
+      send<{ seriesId: string; newSeriesId: string | null }>(person, 'UpdateTask', {
+        seriesId, scope: 'thisAndFollowing', changes, today: today(), expectedVersion: repo.docs.get(`${FAMILY}|TASK|${seriesId}`)?.version ?? 1, ...body,
+      }),
+    remove: (person: Person, seriesId: string, scope: string, occurrenceKey?: string) => send(person, 'DeleteTask', { seriesId, scope, today: today(), ...(occurrenceKey ? { occurrenceKey } : {}) }),
     mark: (person: Person, occurrenceKey: string, body: object = {}) => send(person, 'CompleteTaskOccurrence', { occurrenceKey, date: today(), today: today(), ...body }),
     act: (person: Person, name: 'Reopen' | 'Skip' | 'Unskip' | 'Claim', occurrenceKey: string, body: object = {}) =>
       send(person, `${name}TaskOccurrence`, { occurrenceKey, today: today(), ...body }),

@@ -5,7 +5,7 @@ import type { Locale } from '../../../domain/message-request.ts';
 import type { ActionStep, ConfirmationSummary, PendingCommand } from '../../../domain/pending-action.ts';
 import { MAX_LOAD_KG, STALE_WORKOUT, loadLimit, type WorkoutContext } from '../../../domain/workout.ts';
 import type { AssistantTool, PreparedChange, ToolContext, ToolOutcome } from '../../../ports/tools.ts';
-import { dateLabel, joined, numberLabel, textOf, type TextKey } from './labels.ts';
+import { dateLabel, joined, loadLabel, numberLabel, textOf, type Reader, type TextKey } from './labels.ts';
 import { isRefusal, outcomeOf, reading, targetOf, type Read } from './reads.ts';
 import type { ServiceClient } from './service-client.ts';
 
@@ -61,10 +61,10 @@ const ALONE = rejected('This is done alone, not in a list of changes.');
 const countOf = (count: number, one: TextKey, many: TextKey, locale: Locale): string => textOf(count === 1 ? one : many, locale, { count: String(count) });
 const setsLabel = (count: number, locale: Locale): string => countOf(count, 'health.countSetsOne', 'health.countSets', locale);
 const exercisesLabel = (count: number, locale: Locale): string => countOf(count, 'workouts.countExercisesOne', 'workouts.countExercises', locale);
-const kg = (value: number, locale: Locale): string => `${numberLabel(value, locale)} ${textOf('assistant.workout.kg', locale)}`;
 
-const valuesLabel = ({ reps, loadKg, durationSeconds, distanceMeters }: SetValues, locale: Locale): string => {
-  if (reps !== undefined) return loadKg === undefined ? `${reps} ${textOf('assistant.workout.repsUnit', locale)}` : `${kg(loadKg, locale)} × ${reps}`;
+const valuesLabel = ({ reps, loadKg, durationSeconds, distanceMeters }: SetValues, reader: Reader): string => {
+  const { locale } = reader;
+  if (reps !== undefined) return loadKg === undefined ? `${reps} ${textOf('assistant.workout.repsUnit', locale)}` : `${loadLabel(loadKg, reader)} × ${reps}`;
   return joined(distanceMeters === undefined ? undefined : `${numberLabel(distanceMeters, locale)} m`, durationSeconds === undefined ? undefined : textOf('session.seconds', locale, { seconds: String(durationSeconds) }));
 };
 
@@ -168,7 +168,7 @@ const start: Build = async (read, context, args, services) => {
       const { setIndex: _index, ...suggested } = first?.sets[0] ?? { setIndex: 0 };
       return {
         state: 'done',
-        data: { workout: workout.name, ...(whose.target ? { of: whose.target.displayName } : {}), exercises: exercises.length, ...(named && !isRefusal(named) ? { first: { name: named.name, sets: first.sets.length, ...suggested } } : {}) },
+        data: { workout: workout.name, ...(whose.target ? { of: whose.target.displayName } : {}), exercises: exercises.length, ...(named && !isRefusal(named) ? { first: { name: named.name, sets: first.sets.length, ...told(suggested, context) } } : {}) },
       };
     },
   };
@@ -202,10 +202,13 @@ const valuesOf = ({ reps, loadKg, durationSeconds, distanceMeters }: SetValues, 
   return reps === undefined ? undefined : { reps, ...(loadKg === undefined || logType === 'reps' ? {} : { loadKg }) };
 };
 
+/** For the model to say it as it is, in the unit of the person. */
+const told = ({ loadKg, ...counted }: SetValues, reader: Reader) => ({ ...counted, ...(loadKg === undefined ? {} : { load: loadLabel(loadKg, reader) }) });
+
 /** What the model says about the set: which values the person did not say. */
-const usedValues = (values: SetValues, args: Args) => {
-  const fromPanel = Object.keys(values).filter((name) => args[name] === undefined);
-  return { ...values, ...(fromPanel.length > 0 ? { takenFromPanel: fromPanel } : {}) };
+const usedValues = (values: SetValues, args: Args, reader: Reader) => {
+  const fromPanel = Object.keys(values).flatMap((name) => (args[name] === undefined ? [name === 'loadKg' ? 'load' : name] : []));
+  return { ...told(values, reader), ...(fromPanel.length > 0 ? { takenFromPanel: fromPanel } : {}) };
 };
 
 const sessionAction = (panel: WorkoutContext, action: 'log_set' | 'finish' | 'discard', titleKey: TextKey | 'assistant.workout.discard', more: object = {}): MessagePart => ({
@@ -218,7 +221,8 @@ const sessionAction = (panel: WorkoutContext, action: 'log_set' | 'finish' | 'di
   ...more,
 });
 
-const logOnDevice = (panel: WorkoutContext, args: Args, { locale }: ToolContext): Change => {
+const logOnDevice = (panel: WorkoutContext, args: Args, context: ToolContext): Change => {
+  const { locale } = context;
   const setIndex = Number(args.setIndex ?? panel.setIndex);
   if (args.exerciseIndex !== undefined && args.exerciseIndex !== panel.exerciseIndex) return rejected('Only the exercise on the panel can be logged here. The person goes to the other one on the panel first.');
   if (args.distanceMeters !== undefined) return rejected('A distance is logged on the workout screen.');
@@ -227,7 +231,7 @@ const logOnDevice = (panel: WorkoutContext, args: Args, { locale }: ToolContext)
   if (!values) return MISSING;
   const { loadKg, ...counted } = values;
   const n = String(setIndex + 1);
-  const meta = joined(panel.exerciseName, valuesLabel(values, locale));
+  const meta = joined(panel.exerciseName, valuesLabel(values, context));
   const title = textOf('assistant.workout.setLogged', locale, { n });
   return {
     line: `${title}: ${meta}`,
@@ -237,7 +241,7 @@ const logOnDevice = (panel: WorkoutContext, args: Args, { locale }: ToolContext)
       Promise.resolve({
         state: 'done',
         card: sessionAction(panel, 'log_set', 'assistant.workout.setLogged', { titleParams: { n }, meta: meta.slice(0, 120), set: { exerciseIndex: panel.exerciseIndex, setIndex, ...(loadKg === undefined ? {} : { weightKg: loadKg }), ...counted } }),
-        data: { exercise: panel.exerciseName, set: setIndex + 1, ...usedValues(values, args) },
+        data: { exercise: panel.exerciseName, set: setIndex + 1, ...usedValues(values, args, context) },
       }),
   };
 };
@@ -280,7 +284,7 @@ const logSet: Build = async (read, context, args, services) => {
 
   const isCorrection = before !== undefined && isDone(before);
   const title = textOf('assistant.workout.setLogged', locale, { n: String(setIndex + 1) });
-  const meta = joined(name, valuesLabel(values, locale));
+  const meta = joined(name, valuesLabel(values, context));
   const left = countSets(exercises.map((each, index) => (index === exerciseIndex ? { ...each, skipped: false } : each)), leftIn).sets - (before && !isCorrection ? 1 : 0);
   const undo: PendingCommand = { service: 'health', name: 'UndoWorkoutSet', body: { memberId, sessionId: session.sessionId, exerciseId: exercise.exerciseId, exerciseIndex, setIndex, added: before === undefined } };
   return {
@@ -297,7 +301,7 @@ const logSet: Build = async (read, context, args, services) => {
       return {
         state: 'done',
         card: { type: 'result_card', domain: 'health', title, meta, ...whose },
-        data: { exercise: name, set: setIndex + 1, ...usedValues(values, args), setsLeftInWorkout: left },
+        data: { exercise: name, set: setIndex + 1, ...usedValues(values, args, context), setsLeftInWorkout: left },
         // What a correction replaced is a value of health, which the record of actions never holds.
         ...(isCorrection ? {} : { undo }),
       };
@@ -327,7 +331,8 @@ const MAX_ROWS = 14;
 type Sending = Pick<ToolContext, 'caller' | 'member' | 'conversationId' | 'now'> & { readonly idempotencyKey: string };
 
 /** RN-IA-TREINO-013: only what the service answered. */
-const summaryCard = async (read: Read, saved: Summary, { sessionId, title, subtitle, target }: { readonly sessionId: string; readonly title: string; readonly subtitle?: string; readonly target?: Target }, locale: Locale): Promise<MessagePart> => {
+const summaryCard = async (read: Read, saved: Summary, { sessionId, title, subtitle, target }: { readonly sessionId: string; readonly title: string; readonly subtitle?: string; readonly target?: Target }, reader: Reader): Promise<MessagePart> => {
+  const { locale } = reader;
   const records = saved.records.slice(0, MAX_ROWS);
   const names = await Promise.all(records.map(({ exerciseId, exerciseName }) => exerciseOf(read, { exerciseId, sets: [] }, locale).then(({ name }) => name, () => exerciseName)));
   return {
@@ -339,7 +344,7 @@ const summaryCard = async (read: Read, saved: Summary, { sessionId, title, subti
     syncState: 'synced',
     stats: [
       { labelKey: 'assistant.view.stat.duration', value: textOf('health.durationMinutes', locale, { minutes: String(saved.durationMinutes) }) },
-      { labelKey: 'assistant.view.stat.volume', value: kg(saved.volumeKg, locale) },
+      { labelKey: 'assistant.view.stat.volume', value: loadLabel(saved.volumeKg, reader) },
       { labelKey: 'assistant.view.stat.sets', value: numberLabel(saved.setCount, locale) },
       ...(saved.records.length > 0 ? [{ labelKey: 'assistant.view.stat.records', value: String(saved.records.length), tone: 'record' }] : []),
     ],
@@ -347,7 +352,7 @@ const summaryCard = async (read: Read, saved: Summary, { sessionId, title, subti
       ? {
           rows: records.map(({ kind, value, unit }, index) => {
             const label = RECORDS[kind];
-            return { title: names[index] ?? '', detail: `${label ? `${textOf(label, locale)}: ` : ''}${numberLabel(value, locale)} ${unit}`, state: 'record' };
+            return { title: names[index] ?? '', detail: `${label ? `${textOf(label, locale)}: ` : ''}${unit === 'kg' ? loadLabel(value, reader) : `${numberLabel(value, locale)} ${unit}`}`, state: 'record' };
           }),
         }
       : {}),
@@ -363,7 +368,7 @@ const finishNow = async (services: ServiceClient, sending: Sending, body: Args):
     const session = await activeSession(read, memberId);
     const shown = { sessionId, title, ...(target ? { target } : {}) };
     // Saved already: a touch whose answer was lost, or the screen.
-    if (session?.sessionId !== sessionId) return { card: await summaryCard(read, await read<Summary>('health', 'GetWorkoutSessionSummary', { sessionId }), shown, locale) };
+    if (session?.sessionId !== sessionId) return { card: await summaryCard(read, await read<Summary>('health', 'GetWorkoutSessionSummary', { sessionId }), shown, { member, locale }) };
     const { workoutId, startedAt, exercises, note } = session;
     const answer = await services.send(caller, 'health', 'FinishWorkoutSession', {
       body: { familyId: member.familyId, memberId, sessionId, workoutId, startedAt, finishedAt: now.toISOString(), exercises, ...(note ? { note } : {}) },
@@ -373,7 +378,7 @@ const finishNow = async (services: ServiceClient, sending: Sending, body: Args):
     if (answer.state !== 'ok') return answer;
     const saved = (answer.body as { readonly result: Summary }).result;
     const day = dateLabel(localDate(new Date(startedAt), caller.timeZone), { locale, today: localDate(now, caller.timeZone) });
-    return { card: await summaryCard(read, saved, { ...shown, subtitle: joined(day, exercisesLabel(countSets(exercises, doneIn).exercises, locale)) }, locale) };
+    return { card: await summaryCard(read, saved, { ...shown, subtitle: joined(day, exercisesLabel(countSets(exercises, doneIn).exercises, locale)) }, { member, locale }) };
   });
   return isRefusal(done) ? outcomeOf(done) : { state: 'ok', result: null, card: done.card };
 };

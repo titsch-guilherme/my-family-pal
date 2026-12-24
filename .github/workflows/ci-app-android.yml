@@ -1,5 +1,5 @@
 # Android app checks (ADR-0036, 07-devops/ci-cd section 3.4). Linux runner, no emulator, no secret.
-# JVM tests of every module, the architecture rules and the debug build. testDevDebugUnitTest exists only in :app; the
+# JVM tests of every module, Android Lint, the architecture rules and the debug build. testDevDebugUnitTest exists only in :app; the
 # :core:* and :feature:* modules have no flavors and answer to testDebugUnitTest, or to test when they are plain JVM.
 name: ci-app-android
 
@@ -64,22 +64,25 @@ jobs:
       # --continue: one failing module does not hide the failures of the others.
       # --no-build-cache: tests read contracts and catalogs from the repository. declareRepositoryTestInputs (build-logic)
       # lists them as inputs; this covers a file a new test reads from outside that list, which would bring an old result.
-      - name: JVM tests, architecture rules and debug build
+      # Lint errors fail; the ones of each module's lint-baseline.xml are known debt, and that file only shrinks.
+      - name: JVM tests, lint, architecture rules and debug build
         run: >-
           ./gradlew --continue --no-build-cache
           testDebugUnitTest testDevDebugUnitTest testMockDebugUnitTest testProdDebugUnitTest
           :core:common:test :core:config:test :core:contracts:test
-          verifyArchitecture :app:assembleDevDebug
+          lintDebug :app:lintDevDebug verifyArchitecture :app:assembleDevDebug
       # A module whose tests no task above runs would pass unnoticed: this fails when one left no result.
       - name: Every module with tests ran them
         if: always()
         run: scripts/check-tests-ran.sh
-      - name: Test reports
+      - name: Test and lint reports
         if: failure()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: android-test-reports-${{ github.run_id }}-${{ github.run_attempt }}
-          path: codigo/apps/app-android/**/build/reports/tests/
+          name: android-reports-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            codigo/apps/app-android/**/build/reports/tests/
+            codigo/apps/app-android/**/build/reports/lint-results-*.html
           if-no-files-found: ignore
           retention-days: 7
 

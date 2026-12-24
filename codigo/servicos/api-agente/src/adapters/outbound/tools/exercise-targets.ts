@@ -1,5 +1,4 @@
-import type { Locale } from '../../../domain/message-request.ts';
-import { joined, numberLabel, textOf } from './labels.ts';
+import { joined, loadLabel, textOf, type Reader } from './labels.ts';
 
 export interface LibraryExercise {
   readonly name: string;
@@ -39,11 +38,12 @@ export const problemOf = ({ name, exercises }: { readonly name: string; readonly
 /** One value when it is the same in every set; all of them otherwise. */
 const eachOrAll = (labels: readonly string[]): string => (new Set(labels).size === 1 ? (labels[0] ?? '') : labels.join(', '));
 
-/** "Supino reto com barra · 4 × 10 · 40 kg · 90 s", as in the prototype. */
-export const lineOf = ({ sets, restSeconds, supersetGroup, note }: AskedExercise, exercise: LibraryExercise, locale: Locale): string => {
+/** "Supino reto com barra · 4 × 10 · 40 kg · 90 s", as in the prototype, with the load in the unit of the person. */
+export const lineOf = ({ sets, restSeconds, supersetGroup, note }: AskedExercise, exercise: LibraryExercise, reader: Reader): string => {
+  const { locale } = reader;
   const timed = isTimed(exercise);
   const targets = sets.map(({ reps, durationSeconds }) => (timed ? `${durationSeconds} s` : String(reps)));
-  const loads = timed ? [] : sets.flatMap(({ loadKg }) => (loadKg ? [`${numberLabel(loadKg, locale)} kg`] : []));
+  const loads = timed ? [] : sets.flatMap(({ loadKg }) => (loadKg ? [loadLabel(loadKg, reader)] : []));
   return joined(
     supersetGroup ? `${textOf('workouts.superset', locale)} ${supersetGroup}` : undefined,
     exercise.name,
