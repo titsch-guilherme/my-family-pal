@@ -392,6 +392,9 @@ export const PT_BR = {
     replaceWeekTitle: (range: string) => `Substituir o cardápio de ${range}?`,
     replace: 'Substituir',
   },
+  shopping: {
+    clear: 'Limpar comprados',
+  },
   exercises: {
     createTitle: 'Novo exercício da família',
     editTitle: 'Editar exercício',
@@ -821,6 +824,9 @@ export const EN_US: Texts = {
     repeatOtherDays: 'Repeat on other days',
     replaceWeekTitle: (range: string) => `Replace the menu of ${range}?`,
     replace: 'Replace',
+  },
+  shopping: {
+    clear: 'Clear bought',
   },
   exercises: {
     createTitle: 'New family exercise',

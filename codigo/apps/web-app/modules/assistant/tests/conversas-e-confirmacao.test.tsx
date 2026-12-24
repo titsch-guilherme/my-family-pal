@@ -239,6 +239,13 @@ describe('RF-IA-LIMITES-005 Como a confirmação acontece', () => {
     await click('Confirmar');
     expect(await screen.findByText('Confirmada')).toBeTruthy();
   });
+  it('names the cards of the shopping list, and opens it', async () => {
+    const clear = card({ titleKey: 'shopping.clear', titleParams: {}, details: [{ labelKey: 'assistant.confirm.label.data', value: '2 comprados: Leite, Ovos' }] });
+    await open(new ScriptedGateway(), withCard(clear, { type: 'result_card', actionId: 'x', domain: 'nutrition', title: 'Lista de compras', meta: 'Pão', link: { destination: 'nutrition.shopping' } }));
+    expect(screen.getByRole('heading', { name: 'Limpar comprados' })).toBeTruthy();
+    expect(button('Confirmar').disabled).toBe(false);
+    expect(screen.getByRole('link', { name: 'Abrir' }).getAttribute('href')).toBe('/menu/shopping');
+  });
   it('does not confirm what this version cannot name', async () => {
     await open(new ScriptedGateway(), withCard(card({ titleKey: 'something.new' })));
     expect(screen.queryByRole('button', { name: 'Confirmar' })).toBeNull();

@@ -121,8 +121,8 @@ const asSent = (conversation: Conversation, more: Partial<Message> = {}): Conver
   ...conversation,
   messages: conversation.messages.map((message) => (message.role === 'user' ? { ...message, ...more, parts: [SENT_PHOTO, ...message.parts] } : message)),
 });
-const withPhoto = (id: string, request: string, ...parts: readonly MessagePart[]): Conversation =>
-  asSent(exchange(id, request, 'complete', ...parts), { photo: prototypePhoto(112, 84, '#ffffff') });
+const photographed = (conversation: Conversation): Conversation => asSent(conversation, { photo: prototypePhoto(112, 84, '#ffffff') });
+const withPhoto = (id: string, request: string, ...parts: readonly MessagePart[]): Conversation => photographed(exchange(id, request, 'complete', ...parts));
 const RECIPE = 'quero criar uma receita por foto';
 const THIS_RECIPE = 'cria essa receita';
 const TO_SOLVE = text('Li a receita. Dois ingredientes precisam da sua atenção antes de salvar.');
@@ -196,13 +196,12 @@ export const PROTOTYPE_CONVERSATIONS: Readonly<Record<string, Conversation>> = {
     weekMenu('act-062', 'Cardápio de 14 a 20 de dezembro', 'Rascunho'),
     { type: 'notice', kind: 'attempts', messageKey: 'assistant.attempts.title', retry: true },
   ),
-  // The photo of the request comes with the photos (RF-IA-CONVERSA-014).
-  'proposta-nao-fechou': exchange('proposta-nao-fechou', 'monta um treino com os aparelhos da foto', 'failed', {
+  'proposta-nao-fechou': photographed(exchange('proposta-nao-fechou', 'monta um treino com os aparelhos da foto', 'failed', {
     type: 'notice',
     kind: 'attempts',
     messageKey: 'assistant.attempts.proposal',
     retry: true,
-  }),
+  })),
   escolha: exchange('escolha', 'comi um iogurte no lanche', 'complete', text('Achei mais de um iogurte no catálogo da família. Qual deles?'), {
     type: 'choice',
     choiceId: 'choice-iogurte',

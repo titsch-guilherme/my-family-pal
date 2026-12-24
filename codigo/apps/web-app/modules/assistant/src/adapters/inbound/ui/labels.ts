@@ -113,6 +113,8 @@ export function pathOf({ destination, entityId }: CardLink): string | undefined 
       return routes.assistant.actions();
     case 'nutrition.menu':
       return entityId ? routes.menu.week(entityId) : routes.menu.root();
+    case 'nutrition.shopping':
+      return routes.menu.shopping();
     case 'nutrition.diary':
       return routes.diary.root(entityId);
     case 'nutrition.targets':
