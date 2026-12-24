@@ -39,5 +39,5 @@ Membro adulto conecta e escolhe. Os demais veem o resultado no calendário.
 - Produto: Calendário: `RN-TAR-CALENDARIO-007` e `-009`.
 - Design: ainda sem protótipo; as telas são o próximo passo depois da aprovação dos requisitos.
 - RNF: `RNF-DISP-005`, `RNF-DISP-011`, `RNF-PRIV-006`, `RNF-PRIV-018`, `RNF-SEG-016`, `RNF-SEG-017`.
-- Arquitetura: ADR-0088; contratos em [`catalogo-tarefas-e-calendario.md`](../../../../03-arquitetura/01-sistema/03-cqrs-e-eventos/catalogo-tarefas-e-calendario.md).
+- Arquitetura: ADR-0071, ADR-0088; contratos em [`catalogo-tarefas-e-calendario.md`](../../../../03-arquitetura/01-sistema/03-cqrs-e-eventos/catalogo-tarefas-e-calendario.md).
 - Validação: `06-qualidade/validacoes/08-tarefas-e-calendario/agendas-externas/`.

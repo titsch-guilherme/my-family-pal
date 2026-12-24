@@ -126,9 +126,10 @@ Cenário: Feita com atraso antes do novo ciclo
   Quando chega a quinta-feira
   Então a nova começa por fazer e a anterior continua como feita
 
-Cenário: Mudança para o horário de verão
-  Dado que o relógio da família muda na madrugada em que um novo ciclo começa
-  Então o ciclo vira uma vez só, no começo do dia da família
+Cenário: Aparelhos em fusos diferentes
+  Dado que são 23h30 de quarta-feira no aparelho do Guilherme e já é quinta-feira no da Jessica
+  Quando os dois abrem o quadro
+  Então Guilherme vê a ocorrência de quarta-feira e Jessica vê a de quinta-feira, cada um pelo dia do próprio aparelho
 ```
 
 **Casos de teste**
@@ -138,7 +139,7 @@ Cenário: Mudança para o horário de verão
 | C01 Começou um novo ciclo | tar | and, ios, web | — | and, ios, web |
 | C02 Dois dias na mesma semana | tar | and, ios, web | — | — |
 | C03 Feita com atraso antes do novo ciclo | tar | and, ios, web | — | — |
-| C04 Mudança para o horário de verão | tar | — | — | — |
+| C04 Aparelhos em fusos diferentes | tar | — | — | — |
 
 ### RF-TAR-CHORE-004 — Repetir a partir da conclusão
 

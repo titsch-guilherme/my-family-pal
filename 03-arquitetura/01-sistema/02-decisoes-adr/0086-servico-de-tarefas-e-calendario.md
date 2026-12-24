@@ -11,15 +11,15 @@ atualizado: 2026-12-24
 ## Contexto
 
 - O módulo `08-tarefas-e-calendario` traz rotinas, tarefas domésticas, eventos e agendas de fora. Nenhum serviço atual é dono desses dados.
-- Tarefas e eventos têm em comum o que é mais difícil: repetição, exceções, fuso da família e "o que há neste período". Separados, cada serviço teria a própria versão dessas regras.
+- Tarefas e eventos têm em comum o que é mais difícil: repetição, exceções e "o que há neste período". Separados, cada serviço teria a própria versão dessas regras.
 - O produto tem poucas famílias e orçamento baixo (`RNF-CUSTOS-009`): cada serviço a mais custa pipeline, alarmes e manutenção, ainda que o Lambda escale a zero.
-- O fuso da família está no modelo de dados (`Family.timeZone`, `04-dados`), mas ainda não existe em contrato nem em código.
+- O responsável decidiu que não há fuso da família: instantes em UTC, e "hoje" vem do cliente (`DEC-1244`).
 
 ## Decisão (proposta)
 
 1. **Um serviço novo, `servico-tarefas-e-calendario`** (slug `planner`, `/api/planner/v1/...`), gerado pelo template do ADR-0033, com tabela DynamoDB própria e chave KMS própria.
 2. **Três partes internas com fronteira de módulo:** `tasks`, `calendar` e `external-calendars`. A regra de repetição fica num pacote de domínio comum aos três (ADR-0087). A separação interna permite tirar as agendas de fora para outro serviço, se um dia o volume pedir.
-3. **Membros e fuso por eventos.** O serviço mantém uma projeção mínima de membros (id, papel, vínculo de conta, situação) e do fuso, a partir dos eventos do `servico-identidade-familia`. Nome e avatar continuam vindo do cliente, que já os tem.
+3. **Membros por eventos.** O serviço mantém uma projeção mínima de membros (id, papel, vínculo de conta, situação), a partir dos eventos do `servico-identidade-familia`. Nome e avatar continuam vindo do cliente, que já os tem.
 4. **Autorização no serviço.** Cada handler confere família, papel e, para o dependente com conta, se a tarefa é dele ou livre (`RN-TAR-QUADRO-012`, `-013`).
 5. **Camadas do calendário montadas no app.** Refeições e treinos vêm das queries que já existem nos módulos donos. O `planner` não guarda cópia (`RN-TAR-CALENDARIO-011`).
 6. **Leitura do quadro numa chamada.** `QRY-GetTaskBoard` devolve o período inteiro da família, até 7 dias, para um tablet aberto o dia todo custar pouco. A atualização usa consulta condicional (`ETag`) a cada 60 s só com a tela visível.
@@ -36,10 +36,10 @@ atualizado: 2026-12-24
 
 ## Consequências
 
-- (+) Uma só implementação de repetição e de virada do dia.
+- (+) Uma só implementação de repetição e de ciclo.
+- (+) Não depende de mudança no módulo 01.
 - (+) Fronteira clara para o assistente e para os três apps.
 - (−) Um serviço a mais para operar.
-- (−) Depende de o módulo 01 passar a guardar e publicar o fuso da família (TAR-P-04).
 - (−) A consulta a cada 60 s é o maior custo do módulo com a tela sempre aberta (`RNF-CUSTOS-012`).
 
 ## Relação com outros ADRs
@@ -48,4 +48,4 @@ ADR-0018 (contratos), ADR-0019 (eventos), ADR-0020 (persistência), ADR-0033 (se
 
 ## Perguntas em aberto
 
-TAR-P-01 (um módulo, dois destinos), TAR-P-04 (fuso da família), TAR-P-17 (retenção).
+TAR-P-17 (retenção). Decididas na r01: TAR-P-01 (um módulo, dois destinos) e TAR-P-04 (sem fuso da família).

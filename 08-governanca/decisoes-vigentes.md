@@ -12,7 +12,7 @@ atualizado: 2026-12-24
 O texto completo de cada DEC está no [registro](atas-e-decisoes/decisoes-de-implementacao.md); as que deixaram de valer, no [arquivo](atas-e-decisoes/arquivo/decisoes-arquivadas.md).
 Decisões adiadas (ainda sem decisão) ficam em [`09-memoria-multi-sessao/decisoes-adiadas.md`](../09-memoria-multi-sessao/decisoes-adiadas.md) e perguntas em [`backlog/perguntas-em-aberto.md`](backlog/perguntas-em-aberto.md).
 
-## Decisões de implementação perenes (278)
+## Decisões de implementação perenes (282)
 
 | ID | Decisão | Onde vale |
 |---|---|---|
@@ -294,6 +294,10 @@ Decisões adiadas (ainda sem decisão) ficam em [`09-memoria-multi-sessao/deciso
 | DEC-1240 | O produto ganha um módulo de tarefas e calendário da família, com requisitos, RNFs e ADRs próprios. Um aplicativo de calendário familiar serve de inspiração de comportamento;… | `01-requisitos-funcionais/08-tarefas-e-calendario` |
 | DEC-1241 | Rotina não acumula e não tem cobrança. | `RN-TAR-ROTINA-004`, `-005`; `RF-TAR-ROTINA-002`; ADR-0087 |
 | DEC-1242 | Tarefa doméstica (chore) fica pendente até ser terminada ou até um novo ciclo começar | `RN-TAR-CHORE-005`, `-008`, `-009`; `RF-TAR-CHORE-002`, `-003`; ADR-0087 |
+| DEC-1243 | Tarefas e calendário são um módulo só, com dois destinos na navegação | `01-requisitos-funcionais/08-tarefas-e-calendario`; `RF-APP-NAV-001` |
+| DEC-1244 | Horários em UTC e "hoje" definido pelo cliente. | `RN-TAR-QUADRO-002`, `-004`; `RN-TAR-CHORE-009`; `RN-TAR-CALENDARIO-003`; `RN-INI-RESUMO-003`; ADR-0087; RNF-I18N-011 |
+| DEC-1245 | Concluir todas as tarefas do dia gera um evento e uma animação de comemoração | `RF-TAR-QUADRO-010`, `RN-TAR-QUADRO-018` |
+| DEC-1246 | O que depende da conta Apple espera por ela. | ADR-0071, ADR-0088, ADR-0089; `BL-IDF-AUTH-04`; EP-27 |
 
 ## Decisões de implementação temporárias abertas (67)
 

@@ -83,7 +83,7 @@ Papéis (`role`) e regras de autorização: [`03-arquitetura/01-sistema/05-segur
 | `TaskTemplate` | Modelo da caixa de tarefas |
 | `CalendarEvent` | Evento da família, com repetição e exceções |
 | `CalendarConnection` / `ExternalCalendar` / `ExternalEvent` | Conta ou link conectado (segredo cifrado), agenda escolhida e cópia mínima dos eventos |
-| Projeção `FamilyMembersView` | Cópia mínima de membros e do fuso da família |
+| Projeção `FamilyMembersView` | Cópia mínima de membros. Datas pelo dia do aparelho e instantes em UTC, sem fuso da família (`DEC-1244`) |
 
 ### Notificações (`servico-notificacoes`) — nível alto, proposto (ADR-0089)
 

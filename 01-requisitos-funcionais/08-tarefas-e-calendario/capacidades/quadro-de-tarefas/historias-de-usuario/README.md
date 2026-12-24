@@ -45,7 +45,7 @@ Cenário: Mostrar só uma parte do dia
 
 Cenário: Quadro aberto na virada do dia
   Dado que o quadro de hoje ficou aberto num tablet às 23h59
-  Quando o dia vira no fuso da família
+  Quando o relógio do aparelho passa da meia-noite
   Então o quadro passa a mostrar o novo dia sem ninguém tocar na tela
 
 Cenário: Mudança feita em outro aparelho
@@ -392,3 +392,51 @@ Cenário: Pedido direto ao serviço
 | C02 Pegar uma tarefa livre | tar | and, ios, web | — | and, ios, web |
 | C03 Sem criar nem mudar | tar | and, ios, web | — | and, ios, web |
 | C04 Pedido direto ao serviço | tar | — | — | — |
+
+### RF-TAR-QUADRO-010 — Comemorar ao concluir todas as tarefas
+
+**Como** membro da família, **quero** uma animação quando termino tudo o que tinha no dia, **para** sentir que o esforço valeu.
+
+- Origem: revisão r01 (TAR-P-16).
+- Regras: `RN-TAR-QUADRO-018`.
+- Fluxo: `FL-TAR-QUADRO-02`.
+- Componentes: app-android, app-ios, web-app, servico-tarefas-e-calendario.
+
+**Critérios de aceite**
+
+```gherkin
+Cenário: Última tarefa do dia
+  Dado que Guilherme fez 3 das 4 tarefas de hoje
+  Quando marca a última
+  Então o quadro mostra uma animação de comemoração no grupo dele
+  E o serviço registra que ele concluiu o dia
+
+Cenário: Uma vez por dia
+  Dado que a comemoração de hoje já apareceu neste aparelho
+  Quando Guilherme desmarca uma tarefa e marca de novo
+  Então a animação não se repete
+
+Cenário: Movimento reduzido
+  Dado que o aparelho pede menos movimento
+  Quando a última tarefa é marcada
+  Então o app mostra a mensagem "Tudo feito hoje!", sem animação
+
+Cenário: Dia sem tarefas
+  Dado que Maya não tem tarefas hoje
+  Quando alguém abre o quadro
+  Então nenhuma comemoração aparece
+
+Cenário: Dia passado
+  Quando alguém corrige um dia passado e completa todas as tarefas dele
+  Então não há comemoração
+```
+
+**Casos de teste**
+
+| Caso de teste | Unitário | Mockado | Screenshot | E2E |
+|---|---|---|---|---|
+| C01 Última tarefa do dia | tar | and, ios, web | and, ios, web | and, ios, web |
+| C02 Uma vez por dia | and, ios, web | and, ios, web | — | — |
+| C03 Movimento reduzido | — | and, ios, web | and, ios, web | — |
+| C04 Dia sem tarefas | tar | and, ios, web | — | — |
+| C05 Dia passado | tar | — | — | — |

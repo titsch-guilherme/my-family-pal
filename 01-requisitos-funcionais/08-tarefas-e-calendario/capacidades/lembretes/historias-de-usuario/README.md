@@ -59,7 +59,7 @@ Cenário: Sair da conta
 ```gherkin
 Cenário: Lembrete na hora
   Dado que "Levar o lixo" é do Guilherme hoje às 18h30, com lembrete
-  Quando dá 18h30 no fuso da família
+  Quando chega esse instante
   Então os aparelhos do Guilherme recebem o lembrete
 
 Cenário: Já foi feita

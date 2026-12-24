@@ -29,6 +29,7 @@ Todo membro da família. O dependente com conta vê só o próprio grupo e as li
 | RF-TAR-QUADRO-007 | Editar uma tarefa | derivado de `RF-TAR-ROTINA-001` e `RF-TAR-CHORE-001` | proposto |
 | RF-TAR-QUADRO-008 | Excluir uma tarefa | derivado de `RF-TAR-ROTINA-001` e `RF-TAR-CHORE-001` | proposto |
 | RF-TAR-QUADRO-009 | O quadro do dependente com conta | `RN-IDF-MEMBRO-007`; [sugestão TAR-P-09] | proposto |
+| RF-TAR-QUADRO-010 | Comemorar ao concluir todas as tarefas | revisão r01 (TAR-P-16) | proposto |
 
 ## Documentos
 

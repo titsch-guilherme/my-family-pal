@@ -18,7 +18,7 @@ O pedido do responsável (2026-12-24) usou como referência de comportamento um 
 
 | Entra | Não entra (nesta fase) |
 |---|---|
-| Quadro de tarefas por membro, em dia e semana, com progresso | Estrelas, recompensas, pontos e ranking [sugestão TAR-P-16] |
+| Quadro de tarefas por membro, em dia e semana, com progresso e comemoração ao concluir o dia | Estrelas, recompensas, pontos e ranking [sugestão TAR-P-16] |
 | Rotinas e tarefas domésticas, com repetição, revezamento e tarefas livres | Acompanhamento de hábito, sequência de dias, cronômetro [sugestão TAR-P-16] |
 | Caixa de tarefas com modelos | Listas de compras, fotos, recados |
 | Eventos da família em agenda, semana e mês | Escrever na agenda de fora; conectar iCloud e Outlook por conta [sugestão TAR-P-10] |
@@ -37,7 +37,7 @@ O pedido do responsável (2026-12-24) usou como referência de comportamento um 
 
 | Capacidade | Resumo | Requisitos |
 |---|---|---|
-| [quadro-de-tarefas](capacidades/quadro-de-tarefas/README.md) | O dia e a semana de cada membro, com progresso; marcar, pular, editar, excluir, filtrar e buscar | `RF-TAR-QUADRO-001` a `-009` |
+| [quadro-de-tarefas](capacidades/quadro-de-tarefas/README.md) | O dia e a semana de cada membro, com progresso; marcar, pular, editar, excluir, filtrar e buscar | `RF-TAR-QUADRO-001` a `-010` |
 | [rotinas](capacidades/rotinas/README.md) | Hábitos por parte do dia, que não acumulam nem geram cobrança | `RF-TAR-ROTINA-001` a `-003` |
 | [tarefas-domesticas](capacidades/tarefas-domesticas/README.md) | O que precisa ser feito, com pendência até ser feito ou até o novo ciclo; livre, para vários ou em revezamento | `RF-TAR-CHORE-001` a `-007` |
 | [caixa-de-tarefas](capacidades/caixa-de-tarefas/README.md) | Modelos de tarefas para criar de novo em poucos toques | `RF-TAR-MODELO-001` a `-003` |
@@ -73,10 +73,11 @@ O que muda entre os dois tipos:
 
 ## Dependências
 
-- `01-identidade-e-familia`: membros, papéis e dependentes. **Falta** o fuso da família (TAR-P-04).
+- `01-identidade-e-familia`: membros, papéis e dependentes.
 - `00-compartilhado`: navegação com os destinos novos (`RF-APP-NAV-001`, `RF-APP-NAV-010`) e atualização de dados (`RF-APP-DADOS-001` a `-005`).
 - `02-alimentacao` e `03-saude-e-exercicios`: camadas do calendário.
 - `04-assistente-ia`: ferramentas novas no [catálogo](../04-assistente-ia/capacidades/catalogo-de-ferramentas/README.md).
+- Janelas das partes do dia: `RN-INI-RESUMO-003`, as mesmas do cardápio.
 - `07-inicio`: um widget de tarefas de hoje, em rodada própria.
 - ADRs propostos: [ADR-0086](../../03-arquitetura/01-sistema/02-decisoes-adr/0086-servico-de-tarefas-e-calendario.md) (serviço), [ADR-0087](../../03-arquitetura/01-sistema/02-decisoes-adr/0087-recorrencia-e-ocorrencias-calculadas-na-leitura.md) (recorrência), [ADR-0088](../../03-arquitetura/01-sistema/02-decisoes-adr/0088-agendas-externas-somente-leitura.md) (agendas de fora), [ADR-0089](../../03-arquitetura/01-sistema/02-decisoes-adr/0089-lembretes-e-notificacoes-como-recurso-comum.md) (lembretes).
 - Design: nenhuma tela desenhada ainda.
@@ -89,10 +90,10 @@ Eventos podem revelar consultas, escola e trabalho, e tarefas de dependentes sã
 
 | # | Pergunta | Sugestão registrada | Afeta |
 |---|---|---|---|
-| TAR-P-01 | A família vê um módulo só ou dois? O pedido junta tarefas e calendário | Um módulo, com dois destinos na navegação: **Tarefas** e **Calendário**, no fim da ordem atual. O item "Mais" (`RF-APP-NAV-010`) já resolve quando não couberem | todo o módulo; `RF-APP-NAV-001`; PQ-1240 |
+| TAR-P-01 | A família vê um módulo só ou dois? O pedido junta tarefas e calendário | **Decidido em 2026-12-24 (r01): aceita a sugestão.** Um módulo, com dois destinos na navegação: **Tarefas** e **Calendário**, no fim da ordem atual, com "Mais" (`RF-APP-NAV-010`) quando não couberem | todo o módulo; `RF-APP-NAV-001`; PQ-1240 |
 | TAR-P-02 | Uma rotina pode ser de mais de uma parte do dia? | Sim. Cada parte tem a própria marcação ("Colocar ração" de manhã e à noite) | `RF-TAR-ROTINA-001`, `RN-TAR-ROTINA-003`; PQ-1241 |
 | TAR-P-03 | Dá para corrigir a marcação de um dia passado? | Sim, dos últimos 7 dias, abrindo o dia. A rotina corrigida conta naquele dia e não mexe em hoje | `RF-TAR-QUADRO-005`, `RN-TAR-QUADRO-011`; PQ-1242 |
-| TAR-P-04 | Em que fuso o dia vira para a família? Hoje a família não tem fuso guardado no app | No **fuso da família**, preenchido pelo aparelho de quem a criou e editável por um administrador. Pede um requisito novo no módulo 01 | `RN-TAR-QUADRO-004`, `RN-TAR-CHORE-009`; módulo 01; PQ-1243 |
+| TAR-P-04 | Em que fuso o dia vira para a família? Hoje a família não tem fuso guardado no app | **Decidido em 2026-12-24 (r01):** não há fuso da família. Instantes são guardados em UTC; a tarefa pertence a uma data, sem horário; "hoje" é definido pelo cliente, que busca os itens da data dele. Manhã, tarde e noite usam as janelas já definidas para o cardápio (`RN-INI-RESUMO-003`) | `RN-TAR-QUADRO-004`, `RN-TAR-CHORE-009`, `RN-TAR-QUADRO-002`, `RN-TAR-CALENDARIO-003`; ADR-0087; PQ-1243 |
 | TAR-P-05 | Uma tarefa doméstica dada a vários membros é uma só ou uma para cada? | Uma para cada. Para "qualquer um faz", existe a tarefa livre | `RF-TAR-CHORE-006`, `RN-TAR-CHORE-014`; PQ-1244 |
 | TAR-P-06 | O revezamento entre membros entra já na primeira versão? | Sim. Já estava previsto no roadmap e sustenta "quem organiza não carrega tudo sozinho". A vez passa mesmo sem fazer | `RF-TAR-CHORE-007`, `RN-TAR-CHORE-015`; PQ-1245 |
 | TAR-P-07 | Como a pendência aparece sem virar cobrança? | No topo do grupo, com "Desde seg., 21 de dez.", em tom neutro, contando no progresso de hoje e sem aviso repetido | `RF-TAR-CHORE-002`, `RN-TAR-CHORE-006`, `RN-TAR-CHORE-007`, `RN-TAR-QUADRO-003`; PQ-1246 |
@@ -104,6 +105,7 @@ Eventos podem revelar consultas, escola e trabalho, e tarefas de dependentes sã
 | TAR-P-13 | Lembrete é um módulo ou um recurso comum? | Um recurso comum, com serviço próprio de notificações que os outros módulos podem usar depois (medicação, treino). Só celular e tablet nesta fase, sem web | `CAP-TAR-LEMBRETE`; VIS-PQ-16; ADR-0089; PQ-1252 |
 | TAR-P-14 | O título aparece na tela bloqueada? | Sim, só o título e a hora, com a opção "Esconder detalhes nos lembretes" | `RN-TAR-LEMBRETE-008`, `RNF-PRIV-019`; PQ-1253 |
 | TAR-P-15 | O calendário mostra refeições, treinos e tarefas domésticas? | Sim, como camadas que a pessoa liga, desligadas no começo. Rotinas não entram | `RF-TAR-CALENDARIO-006`, `RN-TAR-CALENDARIO-010`; PQ-1254 |
-| TAR-P-16 | Entram estrelas, recompensas, acompanhamento de hábito e cronômetro, vistos na referência? | Não nesta fase. Estrelas e ranking contrariam a decisão INI-P-14 (sem pontos nem comparação entre membros) | escopo do módulo; PQ-1255 |
+| TAR-P-16 | Entram estrelas, recompensas, acompanhamento de hábito e cronômetro, vistos na referência? | A sugestão "nada disso" foi rejeitada na r01. **Já entrou:** um evento e uma animação ao concluir todas as tarefas do dia (`RF-TAR-QUADRO-010`). Falta confirmar o resto; sugestão: só a comemoração nesta fase, porque estrelas e ranking contrariam a INI-P-14 | escopo do módulo; PQ-1255 |
 | TAR-P-17 | Por quanto tempo guardar o histórico de tarefas e eventos? | 12 meses de marcações; tarefas e eventos ficam até serem excluídos | `RN-TAR-QUADRO-005`; `RNF-PRIV-006`; PQ-1256 |
 | TAR-P-18 | O que acontece com as tarefas de quem sai da família? | As rotinas dele terminam; as tarefas domésticas só dele viram livres; ele sai dos revezamentos; os eventos ficam, sem ele. O histórico dele é apagado junto com os dados | `RN-TAR-CHORE-015`; `RF-IDF-MEMBRO-*`; PQ-1257 |
+| TAR-P-19 | Uma tarefa ou evento que se repete com hora marcada muda de hora no horário de verão? Só com UTC, "toda terça às 18h" viraria 19h ou 17h | Não muda. O horário fica em UTC, e a regra de repetição guarda também o fuso do aparelho de quem criou, usado só para calcular as próximas vezes | `RN-TAR-LEMBRETE-005`, `RN-TAR-CALENDARIO-005`; ADR-0087; PQ-1258 |

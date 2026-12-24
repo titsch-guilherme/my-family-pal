@@ -16,26 +16,26 @@ Registro das auditorias de prontidão e das rodadas de revisão holística do m�
 
 <!-- gerado:inicio -->
 
-_Seção gerada por `revisao_requisitos.py` em 2026-12-24T01:34:12. Não edite à mão._
+_Seção gerada por `revisao_requisitos.py` em 2026-12-24T01:36:07. Não edite à mão._
 
 ## Prontidão atual (2026-12-24)
 
-**0 de 40 RFs prontos para desenvolvimento (0.0%)**; 42 artefatos bloqueando.
+**0 de 41 RFs prontos para desenvolvimento (0.0%)**; 45 artefatos bloqueando.
 
 | Tipo | Total | Aprovados | Rejeitados na revisão |
 |---|---|---|---|
-| Requisito | 40 | 0 | 0 |
-| Pergunta em aberto | 18 | 3 | 2 |
-| ADR | 9 | 4 | 0 |
+| Requisito | 41 | 0 | 0 |
+| Pergunta em aberto | 19 | 1 | 0 |
+| ADR | 10 | 4 | 0 |
 
 Principais bloqueios:
 
-- Schemas JSON dos contratos em `codigo/contratos/<servico>/` — ausentes (40 RF)
-- ADR-0087 — Repetição e ocorrências calculadas na leitura — proposto (21 RF)
-- ADR-0086 — Serviço único para tarefas e calendário — proposto (12 RF)
-- Aprovação dos RFs da capacidade quadro-de-tarefas — não aprovados (9 RF)
-- Aprovação dos casos de teste da capacidade quadro-de-tarefas — não aprovados (9 RF)
-- Telas da capacidade quadro-de-tarefas (não desenhadas) — ausentes (9 RF)
+- Schemas JSON dos contratos em `codigo/contratos/<servico>/` — ausentes (41 RF)
+- ADR-0087 — Repetição e ocorrências calculadas na leitura — proposto (22 RF)
+- ADR-0086 — Serviço único para tarefas e calendário — proposto (13 RF)
+- Aprovação dos RFs da capacidade quadro-de-tarefas — não aprovados (10 RF)
+- Aprovação dos casos de teste da capacidade quadro-de-tarefas — não aprovados (10 RF)
+- Telas da capacidade quadro-de-tarefas (não desenhadas) — ausentes (10 RF)
 - Aprovação dos RFs da capacidade calendario-da-familia — não aprovados (7 RF)
 - Aprovação dos RFs da capacidade tarefas-domesticas — não aprovados (7 RF)
 - Aprovação dos casos de teste da capacidade calendario-da-familia — não aprovados (7 RF)
@@ -45,7 +45,7 @@ Principais bloqueios:
 
 | Data | RFs prontos | % | Bloqueios | Relatório |
 |---|---|---|---|---|
-| 2026-12-24 | 0 / 40 | 0.0% | 45 | [2026-12-24-auditoria.html](auditorias/2026-12-24-auditoria.html) |
+| 2026-12-24 | 0 / 41 | 0.0% | 45 | [2026-12-24-auditoria.html](auditorias/2026-12-24-auditoria.html) |
 
 ## Rodadas de revisão
 

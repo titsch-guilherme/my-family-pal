@@ -45,9 +45,9 @@ Cenário: Vários dias
   Então ele aparece nos três dias
 
 Cenário: Outro fuso
-  Dado que o aparelho está num fuso diferente do da família
-  Quando a pessoa abre um evento
-  Então os horários aparecem no fuso do aparelho, com o horário da família indicado
+  Dado que o evento foi criado para as 10h num aparelho em Nova York
+  Quando a pessoa o abre num aparelho em São Paulo
+  Então vê o horário correspondente no fuso do próprio aparelho
 ```
 
 **Casos de teste**

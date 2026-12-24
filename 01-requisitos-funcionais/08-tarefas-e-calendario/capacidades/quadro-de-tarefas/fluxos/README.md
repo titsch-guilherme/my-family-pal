@@ -47,6 +47,7 @@ atualizado: 2026-12-24
 - A1 — no passo 1, a tarefa já estava feita: ela volta ao estado anterior.
 - A2 — no passo 1, um adulto abre as opções e escolhe "Pular desta vez": a ocorrência sai do total.
 - A3 — no passo 1, a tarefa é livre: conta para quem marcou, e o adulto pode trocar.
+- A4 — no passo 1, era a última tarefa de hoje: o app comemora (`RN-TAR-QUADRO-018`).
 
 **Erros**
 - E1 — no passo 2, sem conexão ou com falha: a marca é desfeita e o app diz por quê.
