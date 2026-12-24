@@ -7,8 +7,8 @@ rf: RF-SAU-PROGRESSO-004
 componente: app-ios
 deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios/capacidades/progresso/historias-de-usuario, 10-revisoes-de-requisitos/03-saude-e-exercicios]
 afeta: [app-ios]
-base: 1bbb18c44748b36f
-atualizado: 2026-12-24
+base: 292e0f5b592e643a
+atualizado: 2026-12-19
 ---
 
 # RF-SAU-PROGRESSO-004 · app-ios — Excluir registro
@@ -220,7 +220,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Componente | `ProgressChart` | `ef28c8f9dbbe13b6` |
 | Componente | `SegmentedControl` | `7abe6fd2d73d2460` |
 | Componente | `Sheet` | `3bc0c698c67722db` |
-| Componente | `Snackbar` | `4043294fb5739ed8` |
+| Componente | `Snackbar` | `40edabe787a2d1cc` |
 | Componente | `StatGroup` | `cc5cce7564c42049` |
 | Componente | `TabBar` | `09a5d97222cbf08e` |
 | Componente | `TopBar` | `b587f4f3dccd38b7` |
@@ -244,4 +244,3 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-17 | base alterada | Componente `NavigationRail` (4feab192→6018bfc4) |
 | 2026-12-19 | base alterada | Componente `Card` (b0220584→45548f54); Tela `saude-e-exercicios/Progresso` (6f0f86d0→9f43ec4e) |
 | 2026-12-19 | base alterada | Componente `Chip` (e8dd6477→7b4bc821) |
-| 2026-12-24 | base alterada | Componente `Snackbar` (40edabe7→4043294f) |

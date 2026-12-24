@@ -7,8 +7,8 @@ rf: RF-SAU-EXECUCAO-009
 componente: web-app
 deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios/capacidades/execucao-de-treino/historias-de-usuario, 10-revisoes-de-requisitos/03-saude-e-exercicios]
 afeta: [web-app]
-base: ed52f23ee0ae8d93
-atualizado: 2026-12-24
+base: 5ce05d45563b185a
+atualizado: 2026-12-20
 ---
 
 # RF-SAU-EXECUCAO-009 · web-app — Retomar sessão interrompida
@@ -339,7 +339,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Componente | `RestTimer` | `863e1849bde4e57a` |
 | Componente | `SetRow` | `7ca14cadeb36cf5c` |
 | Componente | `Sheet` | `3bc0c698c67722db` |
-| Componente | `Snackbar` | `4043294fb5739ed8` |
+| Componente | `Snackbar` | `40edabe787a2d1cc` |
 | Componente | `StatGroup` | `cc5cce7564c42049` |
 | Componente | `StepProgress` | `31f512198ce7e7a4` |
 | Componente | `TopBar` | `b587f4f3dccd38b7` |
@@ -374,4 +374,3 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-19 | base alterada | Tela `saude-e-exercicios/ExecucaoTreino` (a5a528c3→287139c1) |
 | 2026-12-19 | base alterada | Componente `Chip` (e8dd6477→7b4bc821) |
 | 2026-12-20 | base alterada | Contrato `codigo/contratos/health/queries/GetActiveWorkoutSession.v1.json` (e189f1fb→6f96ab9e); Contrato `codigo/contratos/health/queries/GetExerciseHistory.v1.json` (d3b3e902→adb9cccc) |
-| 2026-12-24 | base alterada | Componente `Snackbar` (40edabe7→4043294f) |

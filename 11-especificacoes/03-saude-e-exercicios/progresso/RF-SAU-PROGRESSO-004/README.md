@@ -4,7 +4,7 @@ status: gerado
 rf: RF-SAU-PROGRESSO-004
 deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios/capacidades/progresso]
 afeta: [servico-saude, app-android, app-ios, web-app]
-atualizado: 2026-12-24
+atualizado: 2026-12-23
 ---
 
 # RF-SAU-PROGRESSO-004 — Excluir registro

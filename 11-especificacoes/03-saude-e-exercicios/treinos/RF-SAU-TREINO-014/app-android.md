@@ -7,8 +7,8 @@ rf: RF-SAU-TREINO-014
 componente: app-android
 deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios/capacidades/treinos/historias-de-usuario, 10-revisoes-de-requisitos/03-saude-e-exercicios]
 afeta: [app-android]
-base: 9dbe13ebd4cbfa65
-atualizado: 2026-12-24
+base: 6b619b5285945b31
+atualizado: 2026-12-23
 ---
 
 # RF-SAU-TREINO-014 · app-android — Trocar um exercício do treino por outro equivalente
@@ -320,7 +320,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Componente | `SegmentedControl` | `7abe6fd2d73d2460` |
 | Componente | `SetRow` | `7ca14cadeb36cf5c` |
 | Componente | `Sheet` | `3bc0c698c67722db` |
-| Componente | `Snackbar` | `4043294fb5739ed8` |
+| Componente | `Snackbar` | `40edabe787a2d1cc` |
 | Componente | `TabBar` | `09a5d97222cbf08e` |
 | Componente | `TopBar` | `b587f4f3dccd38b7` |
 | Fluxo | `saude-e-exercicios/01-montar-plano` | `4255142c4160cce7` |
@@ -357,4 +357,3 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-23 | base alterada | Tela `saude-e-exercicios/TreinosPlano` (f4f18a38→caa361d9) |
 | 2026-12-23 | base alterada | Tela `saude-e-exercicios/BibliotecaExercicios` (ce079c51→4daa60d8) |
 | 2026-12-23 | base alterada | Tela `saude-e-exercicios/TreinosPlano` (caa361d9→ae9fbef8) |
-| 2026-12-24 | base alterada | Componente `Snackbar` (40edabe7→4043294f) |

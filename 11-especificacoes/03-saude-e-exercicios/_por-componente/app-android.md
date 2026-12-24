@@ -2,7 +2,7 @@
 id: ESP-FILA-AND-SAU
 status: gerado
 afeta: [app-android]
-atualizado: 2026-12-24
+atualizado: 2026-12-23
 ---
 
 # Fila de `app-android` — 03-saude-e-exercicios
@@ -38,7 +38,7 @@ Implemente antes das telas que os usam (podem ser feitos em paralelo entre si).
 | SessionBar | [SessionBar/app-android.md](../../00-design-system/SessionBar/app-android.md) | a fazer | pronta |
 | SetRow | [SetRow/app-android.md](../../00-design-system/SetRow/app-android.md) | a fazer | pronta |
 | Sheet | [Sheet/app-android.md](../../00-design-system/Sheet/app-android.md) | a atualizar | pronta |
-| Snackbar | [Snackbar/app-android.md](../../00-design-system/Snackbar/app-android.md) | a atualizar | pronta |
+| Snackbar | [Snackbar/app-android.md](../../00-design-system/Snackbar/app-android.md) | em implementação | pronta |
 | StatGroup | [StatGroup/app-android.md](../../00-design-system/StatGroup/app-android.md) | a fazer | pronta |
 | StepProgress | [StepProgress/app-android.md](../../00-design-system/StepProgress/app-android.md) | a fazer | pronta |
 | TabBar | [TabBar/app-android.md](../../00-design-system/TabBar/app-android.md) | em implementação | pronta |

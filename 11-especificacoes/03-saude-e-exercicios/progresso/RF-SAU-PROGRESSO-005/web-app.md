@@ -7,8 +7,8 @@ rf: RF-SAU-PROGRESSO-005
 componente: web-app
 deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios/capacidades/progresso/historias-de-usuario, 10-revisoes-de-requisitos/03-saude-e-exercicios]
 afeta: [web-app]
-base: c90bc50f44fd04b1
-atualizado: 2026-12-24
+base: d2fbbeaee5c15d11
+atualizado: 2026-12-19
 ---
 
 # RF-SAU-PROGRESSO-005 · web-app — Registrar medida sem objetivo
@@ -252,7 +252,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Componente | `ProgressChart` | `ef28c8f9dbbe13b6` |
 | Componente | `SegmentedControl` | `7abe6fd2d73d2460` |
 | Componente | `Sheet` | `3bc0c698c67722db` |
-| Componente | `Snackbar` | `4043294fb5739ed8` |
+| Componente | `Snackbar` | `40edabe787a2d1cc` |
 | Componente | `StatGroup` | `cc5cce7564c42049` |
 | Componente | `TabBar` | `09a5d97222cbf08e` |
 | Componente | `TopBar` | `b587f4f3dccd38b7` |
@@ -280,4 +280,3 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-18 | base alterada | Componente `Card` (b0220584→45548f54); Contrato `codigo/contratos/health/events/ProgressRecorded.v1.json` (3d9d807a→568a86a8) |
 | 2026-12-19 | base alterada | Tela `saude-e-exercicios/Progresso` (6f0f86d0→9f43ec4e) |
 | 2026-12-19 | base alterada | Componente `Chip` (e8dd6477→7b4bc821) |
-| 2026-12-24 | base alterada | Componente `Snackbar` (40edabe7→4043294f) |
