@@ -19,13 +19,33 @@ export interface DictationOfTheMessage {
   readonly button: ReactNode;
 }
 
-export function useDictation({ text, onText, disabled }: { readonly text: string; readonly onText: (text: string) => void; readonly disabled: boolean }): DictationOfTheMessage {
+interface DictationOptions {
+  readonly text: string;
+  readonly onText: (text: string) => void;
+  /** The person went quiet with this in the field. Not called when they touch the button to stop: then they want to review it. */
+  readonly onSpoken?: ((text: string) => void) | undefined;
+  readonly disabled: boolean;
+}
+
+/** What the touch that started it knows of its own dictation. */
+interface Turn {
+  stop?: () => void;
+  said?: string | undefined;
+  touched?: true;
+}
+
+export function useDictation({ text, onText, onSpoken, disabled }: DictationOptions): DictationOfTheMessage {
   const { dictation } = useAssistantDependencies();
   const locale = document.documentElement.lang === 'pt-BR' ? 'pt-BR' : 'en-US';
   const [support, setSupport] = useState<DictationSupport>('none');
   const [state, setState] = useState<'idle' | 'downloading' | 'listening' | 'denied'>('idle');
   /** The touch that is being answered. Whatever comes from an older one is ignored. */
-  const turn = useRef<{ stop?: () => void } | undefined>(undefined);
+  const turn = useRef<Turn | undefined>(undefined);
+  /** The screen may have changed since the touch. */
+  const spoken = useRef(onSpoken);
+  useEffect(() => {
+    spoken.current = onSpoken;
+  });
 
   useEffect(() => {
     let left = false;
@@ -47,7 +67,7 @@ export function useDictation({ text, onText, disabled }: { readonly text: string
     setState((before) => (before === 'denied' ? before : 'idle'));
   };
   const start = async () => {
-    const mine: { stop?: () => void } = {};
+    const mine: Turn = {};
     turn.current = mine;
     if (support === 'downloadable') {
       setState('downloading');
@@ -62,15 +82,25 @@ export function useDictation({ text, onText, disabled }: { readonly text: string
     setState('listening');
     mine.stop = dictation.listen(locale, {
       onText: (said) => {
-        if (turn.current === mine) onText(joined(text, said));
+        if (turn.current !== mine) return;
+        mine.said = said === '' ? undefined : joined(text, said);
+        onText(joined(text, said));
       },
       onEnd: (reason) => {
         if (turn.current !== mine) return;
         turn.current = undefined;
         if (reason === 'unsupported') setSupport('none');
         setState(reason === 'denied' ? 'denied' : 'idle');
+        if (reason === 'ended' && mine.said && !mine.touched) spoken.current?.(mine.said);
       },
     });
+  };
+
+  /** What was already said still comes: the end is told by the device. */
+  const stopHearing = () => {
+    if (!turn.current) return;
+    turn.current.touched = true;
+    turn.current.stop?.();
   };
 
   const listening = state === 'listening';
@@ -82,8 +112,7 @@ export function useDictation({ text, onText, disabled }: { readonly text: string
     end,
     button:
       support === 'none' ? undefined : listening ? (
-        // What was already said still comes: the end is told by the device.
-        <IconButton variant="filled" className="ast-listening" label={t.assistant.voice.stop} aria-pressed onClick={() => turn.current?.stop?.()}>
+        <IconButton variant="filled" className="ast-listening" label={t.assistant.voice.stop} aria-pressed onClick={stopHearing}>
           <Glyph d={MICROPHONE} />
         </IconButton>
       ) : (

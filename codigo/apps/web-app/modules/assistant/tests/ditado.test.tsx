@@ -1,8 +1,11 @@
 // @vitest-environment jsdom
 // RF-IA-CONVERSA-015 on the screen, over a scripted microphone, and the speech recognition of the browser behind it.
-import { act, fireEvent, screen } from '@testing-library/react';
+import { act, fireEvent, render, screen } from '@testing-library/react';
+import { useState } from 'react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
+import { useDictation } from '../src/adapters/inbound/ui/use-dictation.tsx';
 import { browserDictation } from '../src/adapters/outbound/browser-dictation.ts';
+import { AssistantDependenciesProvider } from '../src/di/assistant-dependencies.tsx';
 import type { Dictation, DictationEnd, DictationListener, DictationSupport } from '../src/domain/dictation.ts';
 import { button, DONE, field, open, says, ScriptedGateway, send, STARTED, write } from './harness.tsx';
 
@@ -127,6 +130,47 @@ describe('RF-IA-CONVERSA-015 Ditado por voz', () => {
     expect(microphone.locales).toEqual([]);
     await act(async () => arrive(false));
     expect(screen.queryByRole('button', { name: 'Ditar' })).toBeNull();
+  });
+});
+
+describe('the end of the speech', () => {
+  const heard = async () => {
+    const microphone = new ScriptedMicrophone();
+    const onSpoken = vi.fn();
+    const Field = () => {
+      const [text, setText] = useState('');
+      return useDictation({ text, onText: setText, onSpoken, disabled: false }).button;
+    };
+    render(
+      <AssistantDependenciesProvider gateway={new ScriptedGateway()} dictation={microphone}>
+        <Field />
+      </AssistantDependenciesProvider>,
+    );
+    await act(async () => {});
+    await touch('Ditar');
+    return { microphone, onSpoken };
+  };
+
+  it('is told once, with what was said, when the person goes quiet', async () => {
+    const { microphone, onSpoken } = await heard();
+    await microphone.hear('fiz dez');
+    await microphone.hear('fiz dez com trinta');
+    expect(onSpoken).not.toHaveBeenCalled();
+    await microphone.end();
+    expect(onSpoken).toHaveBeenCalledExactlyOnceWith('fiz dez com trinta');
+  });
+
+  it('is not told when nothing was said, when the microphone was refused or when the person touches to stop', async () => {
+    const { microphone, onSpoken } = await heard();
+    await microphone.end();
+    await touch('Ditar');
+    await microphone.hear('fiz');
+    await microphone.end('denied');
+    await touch('Ditar');
+    await microphone.hear('fiz dez');
+    await touch('Parar de ouvir');
+    await microphone.end();
+    expect(onSpoken).not.toHaveBeenCalled();
   });
 });
 
