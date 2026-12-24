@@ -132,10 +132,30 @@ export interface DayCompleted extends Doc {
   readonly completedAt: string;
 }
 
+/** A task kept to be created again (RN-TAR-MODELO-001): no date, no members. */
+export interface TaskTemplate extends Doc {
+  readonly kind: 'TEMPLATE';
+  readonly type: TaskType;
+  readonly title: string;
+  readonly icon: string | null;
+  readonly description: string | null;
+  readonly recurrence: Recurrence | null;
+  readonly dayParts: ReadonlyArray<DayPart>;
+  /** `HH:MM` to suggest, not an instant. */
+  readonly localTime: string | null;
+  /** Out of the box: only the id and the version stay. */
+  readonly deleted: boolean;
+  readonly createdBy: string;
+  readonly createdAt: string;
+  readonly updatedBy: string;
+  readonly updatedAt: string;
+}
+
 export interface DocMap {
   readonly TASK: TaskSeries;
   readonly MARK: TaskMark;
   readonly DAYDONE: DayCompleted;
+  readonly TEMPLATE: TaskTemplate;
 }
 export type DocKind = keyof DocMap;
 export type AnyDoc = DocMap[DocKind];

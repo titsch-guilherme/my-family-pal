@@ -2,6 +2,7 @@ import {
   actingMember,
   addDays,
   addMonths,
+  assertAdult,
   assertDate,
   assertToday,
   boardOf,
@@ -16,6 +17,7 @@ import {
   type FamilyDirectory,
   type OccurrenceView,
   type TaskSeries,
+  type TaskTemplate,
 } from '@mfp/servico-tarefas-e-calendario-shared';
 import type { Actor } from '@mfp/service-kit';
 import { DomainError, ForbiddenError, NotFoundError } from '@mfp/service-kit/errors';
@@ -68,6 +70,10 @@ export interface SearchParams {
   readonly versions?: string;
 }
 
+export type TemplateView = Pick<TaskTemplate, 'type' | 'title' | 'icon' | 'description' | 'recurrence' | 'dayParts' | 'localTime' | 'version'> & { readonly templateId: string };
+
+const byTitle = new Intl.Collator('pt-BR', { sensitivity: 'base', numeric: true });
+
 /** The board goes 12 months back and forth (RN-TAR-QUADRO-005). */
 const REACH_MONTHS = 12;
 
@@ -78,11 +84,11 @@ const assignmentOf = ({ assignment, memberEnds }: TaskSeries): TaskSeries['assig
 /** Use cases of the query side (one per contract in `codigo/contratos/planner/queries`). */
 export const createQueryHandlers = ({ read, clock }: QueryDeps) => {
   /** The member who asks, on the service's own family projection, before anything else is read. */
-  const authorize = async (actor: Actor, familyId: string, today: string): Promise<{ readonly directory: FamilyDirectory; readonly member: DirectoryMember }> => {
+  const authorize = async (actor: Actor, familyId: string, today?: string): Promise<{ readonly directory: FamilyDirectory; readonly member: DirectoryMember }> => {
     if (actor.type !== 'user' && actor.type !== 'assistant') throw new ForbiddenError('Operação permitida só a membros da família.', 'user-required');
     const stored = await read.getDirectory(familyId);
     const member = actingMember(stored?.directory, actor.userId);
-    assertToday(today, clock.now());
+    if (today !== undefined) assertToday(today, clock.now());
     return { directory: (stored as NonNullable<typeof stored>).directory, member };
   };
 
@@ -137,6 +143,17 @@ export const createQueryHandlers = ({ read, clock }: QueryDeps) => {
       const { directory, member } = await authorize(actor, familyId, today);
       await assertCaughtUp(read, familyId, versions);
       return searchTasks(read, directory, member, { text, today, nextToken });
+    },
+
+    /** RF-TAR-MODELO-002: the task box, by title. Only adults see it (RN-TAR-MODELO-004). */
+    listTaskTemplates: async ({ actor }: Caller, { familyId, versions }: { readonly familyId: string; readonly versions?: string }): Promise<{ readonly templates: ReadonlyArray<TemplateView> }> => {
+      const { member } = await authorize(actor, familyId);
+      assertAdult(member);
+      await assertCaughtUp(read, familyId, versions);
+      const box = [...(await read.templates(familyId))].sort((a, b) => byTitle.compare(a.title, b.title) || (a.id < b.id ? -1 : 1));
+      return {
+        templates: box.map(({ id, type, title, icon, description, recurrence, dayParts, localTime, version }) => ({ templateId: id, type, title, icon, description, recurrence, dayParts, localTime, version })),
+      };
     },
   };
 };

@@ -69,7 +69,6 @@ export const checkTime = (time: string, date: string, recurrence: Recurrence | n
 
 const create = (work: Work, active: number, input: CommonInput, fields: Pick<TaskSeries, 'type' | 'assignment' | 'date' | 'time' | 'dayParts' | 'recurrence' | 'reminder'>): string => {
   if (active >= MAX_ACTIVE_TASKS) throw new DomainError('too-many-tasks', `A família já tem ${MAX_ACTIVE_TASKS} tarefas ativas.`, 422);
-  if (input.saveAsTemplate) throw new DomainError('templates-unavailable', 'A caixa de tarefas ainda não está disponível.', 422, [{ pointer: '/saveAsTemplate', detail: 'not available' }]);
   const id = work.ctx.newId();
   const { memberId } = work.actor;
   work.put({

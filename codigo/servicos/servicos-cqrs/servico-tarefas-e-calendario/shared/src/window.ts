@@ -1,5 +1,5 @@
 import type { Window } from './board.ts';
-import type { FamilyDirectory, TaskMark, TaskSeries } from './model.ts';
+import type { FamilyDirectory, TaskMark, TaskSeries, TaskTemplate } from './model.ts';
 import { occurrencesOf } from './occurrences.ts';
 
 /** What the board reads, from either table. */
@@ -10,6 +10,8 @@ export interface TaskReader {
   /** Marks whose original date or shown date is in the period. */
   marksBetween(familyId: string, from: string, to: string): Promise<TaskMark[]>;
   marks(familyId: string, keys: ReadonlyArray<string>): Promise<TaskMark[]>;
+  /** The task box, without the deleted ones. */
+  templates(familyId: string): Promise<TaskTemplate[]>;
 }
 
 /**

@@ -1,9 +1,10 @@
-import { actingMember, assertToday, loadWindow, occurrencesOf, parseKey, type AnyDoc, type Window } from '@mfp/servico-tarefas-e-calendario-shared';
+import { actingMember, assertToday, loadWindow, occurrencesOf, parseKey, type AnyDoc, type TaskSeries, type TaskTemplate, type Window } from '@mfp/servico-tarefas-e-calendario-shared';
 import type { Actor, CommandOutput, IdempotencyContext } from '@mfp/service-kit';
 import { ConflictError, ForbiddenError } from '@mfp/service-kit/errors';
 import * as changes from '../domain/changes.ts';
 import * as marks from '../domain/marks.ts';
 import * as tasks from '../domain/tasks.ts';
+import * as templates from '../domain/templates.ts';
 import { versionsOf } from '../domain/versions.ts';
 import { Work } from '../domain/work.ts';
 import { ConcurrentUpdateError, type Clock, type IdGenerator, type MemberDirectory, type TaskRepository } from '../ports/task-repository.ts';
@@ -73,16 +74,34 @@ const run = async <R>(
 export const createCommandHandlers = (deps: CommandDeps) => {
   const { repo, clock } = deps;
 
-  const createTask = (env: CommandEnvelope, familyId: string, create: (work: Work, active: number) => string) =>
+  const createTask = (env: CommandEnvelope, { familyId, saveAsTemplate }: Fam & { readonly saveAsTemplate?: boolean }, create: (work: Work, active: number) => string) =>
     run(
       deps,
       env,
       familyId,
-      async () => ({ docs: [], read: (await repo.activeTasks(familyId)).filter((t) => t.endsBefore === null).length }),
-      (work, active) => {
-        const seriesId = create(work, active);
-        return { aggregateId: seriesId, result: { seriesId } };
+      async () => {
+        const [active, box] = await Promise.all([repo.activeTasks(familyId), saveAsTemplate ? repo.templates(familyId) : []]);
+        return { docs: [], read: { active: active.filter((t) => t.endsBefore === null).length, room: box.length < templates.MAX_TEMPLATES } };
       },
+      (work, { active, room }) => {
+        const seriesId = create(work, active);
+        // With the box full the task is created all the same, and the answer has no template (FL-TAR-MODELO-01, E1).
+        const templateId = saveAsTemplate && room ? templates.store(work, templates.contentOfTask(work.get('TASK', seriesId) as TaskSeries)) : undefined;
+        return { aggregateId: seriesId, result: { seriesId, ...(templateId ? { templateId } : {}) } };
+      },
+    );
+
+  /** A command about one template, or a new one: reads the whole box, which has at most 100. */
+  const onTemplates = (env: CommandEnvelope, familyId: string, seriesId: string | undefined, apply: (work: Work, box: ReadonlyArray<TaskTemplate>) => Outcome) =>
+    run(
+      deps,
+      env,
+      familyId,
+      async () => {
+        const [box, series] = await Promise.all([repo.templates(familyId), seriesId ? repo.get(familyId, 'TASK', seriesId) : undefined]);
+        return { docs: [...box, ...(series ? [series] : [])], read: box };
+      },
+      apply,
     );
 
   /** A command about one occurrence: reads the board of today and the documents of that occurrence. */
@@ -137,8 +156,23 @@ export const createCommandHandlers = (deps: CommandDeps) => {
   return {
     updateTask: (env: CommandEnvelope, body: OnSeries & changes.UpdateInput) => onSeries(env, body, (work, window) => changes.updateTask(work, window, body)),
     deleteTask: (env: CommandEnvelope, body: OnSeries & changes.DeleteInput) => onSeries(env, body, (work, window) => void changes.deleteTask(work, window, body)),
-    createRoutine: (env: CommandEnvelope, body: Fam & tasks.RoutineInput) => createTask(env, body.familyId, (work, active) => tasks.createRoutine(work, active, body)),
-    createChore: (env: CommandEnvelope, body: Fam & tasks.ChoreInput) => createTask(env, body.familyId, (work, active) => tasks.createChore(work, active, body)),
+    createRoutine: (env: CommandEnvelope, body: Fam & tasks.RoutineInput) => createTask(env, body, (work, active) => tasks.createRoutine(work, active, body)),
+    createChore: (env: CommandEnvelope, body: Fam & tasks.ChoreInput) => createTask(env, body, (work, active) => tasks.createChore(work, active, body)),
+    saveTaskTemplate: (env: CommandEnvelope, body: Fam & templates.SaveTemplateInput) =>
+      onTemplates(env, body.familyId, body.seriesId, (work, box) => {
+        const templateId = templates.saveTemplate(work, box, body);
+        return { aggregateId: templateId, result: { templateId } };
+      }),
+    updateTaskTemplate: (env: CommandEnvelope, body: Fam & templates.UpdateTemplateInput) =>
+      onTemplates(env, body.familyId, undefined, (work) => {
+        templates.updateTemplate(work, body);
+        return { aggregateId: body.templateId };
+      }),
+    deleteTaskTemplate: (env: CommandEnvelope, body: Fam & { readonly templateId: string }) =>
+      onTemplates(env, body.familyId, undefined, (work) => {
+        templates.deleteTemplate(work, body.templateId);
+        return { aggregateId: body.templateId };
+      }),
     completeTaskOccurrence: (env: CommandEnvelope, body: OnOccurrence & marks.CompleteInput) => onOccurrence(env, body, (work, window) => marks.complete(work, window, body)),
     reopenTaskOccurrence: (env: CommandEnvelope, body: OnOccurrence) => onOccurrence(env, body, (work, window) => marks.reopen(work, window, body.occurrenceKey)),
     skipTaskOccurrence: (env: CommandEnvelope, body: OnOccurrence) => onOccurrence(env, body, (work, window) => marks.skip(work, window, body.occurrenceKey)),
