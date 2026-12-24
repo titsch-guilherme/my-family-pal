@@ -55,7 +55,8 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 |---|---|---|---|---|---|---|
 | C01 Histórico do item | ali | mockado | `codigo/servicos/servicos-cqrs/servico-alimentacao/query-side/tests/rf-bko-catbase-008.test.ts` | Local (Vitest) | E1 | passou |
 | C01 Histórico do item | admin |  |  |  |  |  |
-| C02 Lista de lotes | ali, admin |  |  |  |  |  |
+| C02 Lista de lotes | ali | mockado | `codigo/servicos/servicos-cqrs/servico-alimentacao/query-side/tests/rf-bko-catbase-lotes.test.ts` | Local (Vitest) | E2 | passou |
+| C02 Lista de lotes | admin |  |  |  |  |  |
 
 ## 2. Execuções
 
@@ -64,6 +65,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | Execução | Data | SHA | Onde | Resultado | Registro e evidência |
 |---|---|---|---|---|---|
 | E1 | 2026-12-24 | `e86b63d31` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#597; anexos em `06-qualidade/auditorias-de-desenvolvimento/05-backoffice/_local/` |
+| E2 | 2026-12-24 | `1a22a388b` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#621; anexos em `06-qualidade/auditorias-de-desenvolvimento/05-backoffice/_local/` |
 
 ## 3. RNF verificados junto
 
@@ -86,4 +88,4 @@ Cenários removidos da história. A linha sai da tabela 1 e fica aqui com a últ
 
 ## 6. Desvios e observações
 
-O serviço prova o histórico do item (linha `ali`). A lista de lotes (C02) e as telas do painel vêm nos próximos PRs.
+O serviço prova o histórico do item e a lista de lotes (linhas `ali`). As telas do painel vêm nos próximos PRs.

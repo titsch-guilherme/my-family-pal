@@ -179,7 +179,7 @@
     },
     "web:admin-audit": {
       "plataforma": "web",
-      "arquivo": "codigo/apps/web-admin-app/src/app/audit/texts.generated.ts"
+      "arquivo": "codigo/apps/web-admin-app/src/modules/audit/adapters/inbound/ui/texts.generated.ts"
     },
     "web:tasks": {
       "plataforma": "web",
@@ -353,7 +353,8 @@
       ],
       "telas": [
         "inicio/Inicio",
-        "inicio/InicioPainel"
+        "inicio/InicioPainel",
+        "identidade-e-familia/InicioDependente"
       ]
     },
     "menu": {
@@ -2159,7 +2160,8 @@
       "destinos": [
         "android:family",
         "ios:family",
-        "web:family"
+        "web:family",
+        "web:home"
       ]
     },
     "create.title": {
@@ -7840,7 +7842,8 @@
       "destinos": [
         "android:foods",
         "ios:foods",
-        "web:foods"
+        "web:foods",
+        "web:home"
       ]
     },
     "targets.emptyBody": {
@@ -10107,7 +10110,8 @@
       "destinos": [
         "android:foods",
         "ios:foods",
-        "web:foods"
+        "web:foods",
+        "web:home"
       ],
       "nota": "RF-ALI-MACRO-003 C01: data e autor da última alteração (DEC-102)."
     },
@@ -14235,6 +14239,84 @@
         "web:home"
       ]
     },
+    "home.ownTargets": {
+      "en-US": "My targets for today",
+      "pt-BR": "Minhas metas de hoje",
+      "destinos": [
+        "web:home"
+      ],
+      "nota": "Início do dependente com conta vinculada (RF-IDF-MEMBRO-005, tela InicioDependente)."
+    },
+    "home.ownTargetsAdjust": {
+      "en-US": "Adjust targets",
+      "pt-BR": "Ajustar metas",
+      "destinos": [
+        "web:home"
+      ],
+      "nota": "Início do dependente com conta vinculada (RF-IDF-MEMBRO-005, tela InicioDependente)."
+    },
+    "home.ownTargetsSet": {
+      "en-US": "Set targets",
+      "pt-BR": "Definir metas",
+      "destinos": [
+        "web:home"
+      ],
+      "nota": "Início do dependente com conta vinculada (RF-IDF-MEMBRO-005, tela InicioDependente)."
+    },
+    "home.ownTargetsLoadError": {
+      "en-US": "Couldn't load the targets",
+      "pt-BR": "Não foi possível carregar as metas",
+      "destinos": [
+        "web:home"
+      ],
+      "nota": "Início do dependente com conta vinculada (RF-IDF-MEMBRO-005, tela InicioDependente)."
+    },
+    "home.menuTodayLoadError": {
+      "en-US": "Couldn't load the menu",
+      "pt-BR": "Não foi possível carregar o cardápio",
+      "destinos": [
+        "web:home"
+      ],
+      "nota": "Início do dependente com conta vinculada (RF-IDF-MEMBRO-005, tela InicioDependente)."
+    },
+    "home.ownGoals": {
+      "en-US": "My goals and workouts",
+      "pt-BR": "Meus objetivos e treinos",
+      "destinos": [
+        "web:home"
+      ],
+      "nota": "Início do dependente com conta vinculada (RF-IDF-MEMBRO-005, tela InicioDependente)."
+    },
+    "home.ownGoal": {
+      "en-US": "Goal: {title}",
+      "pt-BR": "Objetivo: {title}",
+      "parametros": [
+        "title"
+      ],
+      "destinos": [
+        "web:home"
+      ],
+      "nota": "Início do dependente com conta vinculada (RF-IDF-MEMBRO-005, tela InicioDependente)."
+    },
+    "home.ownPlan": {
+      "en-US": "Workouts: {plan}",
+      "pt-BR": "Treinos: {plan}",
+      "parametros": [
+        "plan"
+      ],
+      "destinos": [
+        "web:home"
+      ],
+      "nota": "Início do dependente com conta vinculada (RF-IDF-MEMBRO-005, tela InicioDependente)."
+    },
+    "home.ownCanAdjust": {
+      "en-US": "You can adjust it",
+      "pt-BR": "Você pode ajustar",
+      "destinos": [
+        "web:home"
+      ],
+      "nota": "Início do dependente com conta vinculada (RF-IDF-MEMBRO-005, tela InicioDependente)."
+    },
     "navigation.homeShortcutsTitle": {
       "en-US": "Shortcuts on Home",
       "pt-BR": "Atalhos no Início",
@@ -15800,7 +15882,8 @@
         "android:goals",
         "ios:goals",
         "web:goals",
-        "web:foods"
+        "web:foods",
+        "web:assistant"
       ],
       "nota": "Libras: carga e peso corporal em lb (RN-SAU-EXECUCAO-016, RN-SAU-PROGRESSO-012)."
     },
@@ -15866,7 +15949,8 @@
       "destinos": [
         "android:workouts",
         "ios:workouts",
-        "web:workouts"
+        "web:workouts",
+        "web:assistant"
       ],
       "nota": "Duração em minutos."
     },
@@ -16572,7 +16656,8 @@
       "destinos": [
         "android:workouts",
         "ios:workouts",
-        "web:workouts"
+        "web:workouts",
+        "web:assistant"
       ]
     },
     "exercises.metricHeaviest": {
@@ -16581,7 +16666,8 @@
       "destinos": [
         "android:workouts",
         "ios:workouts",
-        "web:workouts"
+        "web:workouts",
+        "web:assistant"
       ]
     },
     "exercises.metricVolume": {
@@ -16625,7 +16711,8 @@
       "destinos": [
         "android:workouts",
         "ios:workouts",
-        "web:workouts"
+        "web:workouts",
+        "web:assistant"
       ]
     },
     "exercises.recordVolume": {
@@ -16634,7 +16721,8 @@
       "destinos": [
         "android:workouts",
         "ios:workouts",
-        "web:workouts"
+        "web:workouts",
+        "web:assistant"
       ]
     },
     "exercises.recordWithWeight": {
@@ -17185,7 +17273,8 @@
       "destinos": [
         "android:workouts",
         "ios:workouts",
-        "web:workouts"
+        "web:workouts",
+        "web:assistant"
       ],
       "nota": "Sessão que começa sem exercícios (RF-SAU-EXECUCAO-001)."
     },
@@ -17379,7 +17468,8 @@
       "destinos": [
         "android:workouts",
         "ios:workouts",
-        "web:workouts"
+        "web:workouts",
+        "web:assistant"
       ],
       "nota": "Plural: use a chave terminada em One quando a contagem for 1."
     },
@@ -17392,7 +17482,8 @@
       "destinos": [
         "android:workouts",
         "ios:workouts",
-        "web:workouts"
+        "web:workouts",
+        "web:assistant"
       ]
     },
     "workouts.workoutsAndRests": {
@@ -17660,7 +17751,8 @@
         "ios:workouts",
         "web:workouts",
         "android:home",
-        "ios:home"
+        "ios:home",
+        "web:home"
       ],
       "nota": "Plano por dia da semana (RF-SAU-TREINO-006). when: ex. workouts.tomorrowAt."
     },
@@ -24311,7 +24403,8 @@
       "pt-BR": "Administrador da plataforma",
       "destinos": [
         "web:admin-shell",
-        "web:admin-operators"
+        "web:admin-operators",
+        "web:admin-audit"
       ]
     },
     "ops.roleSupport": {
@@ -24319,7 +24412,8 @@
       "pt-BR": "Suporte",
       "destinos": [
         "web:admin-shell",
-        "web:admin-operators"
+        "web:admin-operators",
+        "web:admin-audit"
       ]
     },
     "ops.roleCurator": {
@@ -24327,7 +24421,8 @@
       "pt-BR": "Curador de catálogo",
       "destinos": [
         "web:admin-shell",
-        "web:admin-operators"
+        "web:admin-operators",
+        "web:admin-audit"
       ]
     },
     "ops.roleRead": {
@@ -24335,7 +24430,8 @@
       "pt-BR": "Leitura",
       "destinos": [
         "web:admin-shell",
-        "web:admin-operators"
+        "web:admin-operators",
+        "web:admin-audit"
       ]
     },
     "ops.narrowTitle": {
@@ -24385,7 +24481,8 @@
       "destinos": [
         "web:admin-users-families",
         "web:admin-assistant",
-        "web:admin-operators"
+        "web:admin-operators",
+        "web:admin-audit"
       ]
     },
     "ops.reasonSupport": {
@@ -24394,7 +24491,8 @@
       "destinos": [
         "web:admin-users-families",
         "web:admin-assistant",
-        "web:admin-operators"
+        "web:admin-operators",
+        "web:admin-audit"
       ]
     },
     "ops.reasonPrivacy": {
@@ -24403,7 +24501,8 @@
       "destinos": [
         "web:admin-users-families",
         "web:admin-assistant",
-        "web:admin-operators"
+        "web:admin-operators",
+        "web:admin-audit"
       ]
     },
     "ops.reasonAbuse": {
@@ -24412,7 +24511,8 @@
       "destinos": [
         "web:admin-users-families",
         "web:admin-assistant",
-        "web:admin-operators"
+        "web:admin-operators",
+        "web:admin-audit"
       ]
     },
     "ops.reasonDataCorrection": {
@@ -24421,7 +24521,8 @@
       "destinos": [
         "web:admin-users-families",
         "web:admin-assistant",
-        "web:admin-operators"
+        "web:admin-operators",
+        "web:admin-audit"
       ]
     },
     "ops.reasonOther": {
@@ -24430,7 +24531,8 @@
       "destinos": [
         "web:admin-users-families",
         "web:admin-assistant",
-        "web:admin-operators"
+        "web:admin-operators",
+        "web:admin-audit"
       ]
     },
     "ops.reasonRequired": {
@@ -24440,7 +24542,8 @@
         "web:admin-users-families",
         "web:admin-catalog",
         "web:admin-assistant",
-        "web:admin-operators"
+        "web:admin-operators",
+        "web:admin-audit"
       ]
     },
     "ops.passkeyRequired": {
@@ -24816,7 +24919,8 @@
         "web:admin-users-families",
         "web:admin-catalog",
         "web:admin-assistant",
-        "web:admin-operators"
+        "web:admin-operators",
+        "web:admin-audit"
       ]
     },
     "ops.envDev": {
@@ -29537,6 +29641,152 @@
     "opsAudit.empty": {
       "en-US": "No events in this filter.",
       "pt-BR": "Nenhum evento neste filtro.",
+      "destinos": [
+        "web:admin-audit"
+      ]
+    },
+    "opsAudit.exportTooLarge": {
+      "destinos": [
+        "web:admin-audit"
+      ],
+      "en-US": "The file would have more than 50,000 events. Choose a shorter period or another filter.",
+      "pt-BR": "O arquivo teria mais de 50.000 eventos. Escolha um período menor ou outro filtro."
+    },
+    "opsAudit.loadMore": {
+      "en-US": "Load more",
+      "pt-BR": "Carregar mais",
+      "destinos": [
+        "web:admin-audit"
+      ]
+    },
+    "opsAudit.done": {
+      "en-US": "ok",
+      "pt-BR": "ok",
+      "destinos": [
+        "web:admin-audit"
+      ]
+    },
+    "opsAudit.refused": {
+      "en-US": "refused ({code})",
+      "pt-BR": "recusada ({code})",
+      "parametros": [
+        "code"
+      ],
+      "destinos": [
+        "web:admin-audit"
+      ]
+    },
+    "opsAudit.failed": {
+      "en-US": "not completed ({code})",
+      "pt-BR": "não concluída ({code})",
+      "parametros": [
+        "code"
+      ],
+      "destinos": [
+        "web:admin-audit"
+      ]
+    },
+    "opsAudit.opGetMyOperator": {
+      "en-US": "Opened the dashboard",
+      "pt-BR": "Abriu o painel",
+      "destinos": [
+        "web:admin-audit"
+      ]
+    },
+    "opsAudit.opListOperators": {
+      "en-US": "Viewed the operators",
+      "pt-BR": "Viu os operadores",
+      "destinos": [
+        "web:admin-audit"
+      ]
+    },
+    "opsAudit.opInviteOperator": {
+      "en-US": "Invited operator",
+      "pt-BR": "Convidou operador",
+      "destinos": [
+        "web:admin-audit"
+      ]
+    },
+    "opsAudit.opChangeOperatorRoles": {
+      "en-US": "Changed roles",
+      "pt-BR": "Mudou os papéis",
+      "destinos": [
+        "web:admin-audit"
+      ]
+    },
+    "opsAudit.opDeactivateOperator": {
+      "en-US": "Deactivated operator",
+      "pt-BR": "Desativou operador",
+      "destinos": [
+        "web:admin-audit"
+      ]
+    },
+    "opsAudit.opResetOperatorFactors": {
+      "en-US": "Reset access",
+      "pt-BR": "Redefiniu o acesso",
+      "destinos": [
+        "web:admin-audit"
+      ]
+    },
+    "opsAudit.opSignOutEverywhere": {
+      "en-US": "Signed out everywhere",
+      "pt-BR": "Saiu de todos os aparelhos",
+      "destinos": [
+        "web:admin-audit"
+      ]
+    },
+    "opsAudit.opSearchAuditLog": {
+      "en-US": "Viewed the audit trail",
+      "pt-BR": "Consultou a trilha",
+      "destinos": [
+        "web:admin-audit"
+      ]
+    },
+    "opsAudit.opExportAuditLog": {
+      "en-US": "Exported the audit trail",
+      "pt-BR": "Exportou a trilha",
+      "destinos": [
+        "web:admin-audit"
+      ]
+    },
+    "opsAudit.opSearchAccounts": {
+      "en-US": "Searched accounts",
+      "pt-BR": "Buscou contas",
+      "destinos": [
+        "web:admin-audit"
+      ]
+    },
+    "opsAudit.opGetFamily": {
+      "en-US": "Opened the family record",
+      "pt-BR": "Abriu a ficha",
+      "destinos": [
+        "web:admin-audit"
+      ]
+    },
+    "opsAudit.opRevealSensitiveData": {
+      "en-US": "Revealed sensitive data",
+      "pt-BR": "Revelou dados sensíveis",
+      "destinos": [
+        "web:admin-audit"
+      ]
+    },
+    "opsAudit.opBlockFamily": {
+      "en-US": "Blocked family",
+      "pt-BR": "Bloqueou família",
+      "destinos": [
+        "web:admin-audit"
+      ]
+    },
+    "opsAudit.opRemoveMember": {
+      "en-US": "Removed member",
+      "pt-BR": "Removeu membro",
+      "destinos": [
+        "web:admin-audit"
+      ]
+    },
+    "opsAudit.opApplyCatalogBatch": {
+      "en-US": "Applied batch",
+      "pt-BR": "Aplicou lote",
       "destinos": [
         "web:admin-audit"
       ]

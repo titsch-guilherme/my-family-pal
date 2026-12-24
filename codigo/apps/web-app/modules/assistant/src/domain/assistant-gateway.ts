@@ -1,4 +1,5 @@
 import type { AnswerEvent, Choice, Conversation, Decision, Feedback, Resolution, UndoResult } from './conversation.ts';
+import type { SessionContext } from './workout.ts';
 
 export interface AssistantStart {
   readonly availability: 'available' | 'limit_reached' | 'paused' | 'unavailable';
@@ -45,6 +46,8 @@ export interface AssistantRequest {
   /** The touch on a button: `text` is what it says, and only shows on the screen. */
   readonly choice?: Choice;
   readonly locale: 'pt-BR' | 'en-US';
+  /** What is on the workout panel, only in the workout mode (ADR-0065). */
+  readonly sessionContext?: SessionContext;
 }
 
 /** An invite to be sent by the person. */

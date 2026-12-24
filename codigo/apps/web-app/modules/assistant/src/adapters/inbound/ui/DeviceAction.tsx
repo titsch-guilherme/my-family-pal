@@ -7,7 +7,6 @@ import { Link } from 'react-router';
 import { useAssistantDependencies } from '../../../di/assistant-dependencies.tsx';
 import type { SharedInvite } from '../../../domain/assistant-gateway.ts';
 import type { DeviceActionPart } from '../../../domain/conversation.ts';
-import { pathOf } from './labels.ts';
 import { t } from './texts.ts';
 
 const COPIED_MS = 2_000;
@@ -88,13 +87,13 @@ function ShareInvite({ inviteId }: { readonly inviteId: string }) {
   );
 }
 
-export function DeviceAction({ part }: { readonly part: DeviceActionPart }) {
+/** `path`: where the button of a screen leads. */
+export function DeviceAction({ part, path }: { readonly part: DeviceActionPart; readonly path: string | undefined }) {
   if (part.action === 'share_invite') return part.payloadRef ? <ShareInvite inviteId={part.payloadRef} /> : null;
-  const path = part.link && pathOf(part.link);
   if (!path) return null;
   return (
     <Link className="mfp-button mfp-button--secondary ast-open" to={path}>
-      {part.labelKey === 'assistant.card.viewAllActions' ? t.assistant.card.viewAllActions : t.assistant.card.openOnScreen}
+      {part.labelKey === 'assistant.workout.openFull' ? t.assistant.workout.openFull : part.labelKey === 'assistant.card.viewAllActions' ? t.assistant.card.viewAllActions : t.assistant.card.openOnScreen}
     </Link>
   );
 }

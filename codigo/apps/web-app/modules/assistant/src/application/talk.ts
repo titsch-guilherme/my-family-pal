@@ -1,5 +1,6 @@
 import { ConversationGoneError, type AssistantGateway, type AssistantRequest } from '../domain/assistant-gateway.ts';
-import { answerInProgress, asked, cut, cutId, decided, EMPTY_CONVERSATION, forgotten, gone, isAnswering, isBusy, notSent, rated, readAgain, received, undoing, undone, type Conversation, type Decision, type Feedback, type Rating, type Resolution, type UndoResult } from '../domain/conversation.ts';
+import { answerInProgress, asked, cut, cutId, decided, EMPTY_CONVERSATION, forgotten, gone, isAnswering, isBusy, notSent, rated, readAgain, received, undoing, undone, workoutDone, type Conversation, type Decision, type Feedback, type Rating, type Resolution, type UndoResult } from '../domain/conversation.ts';
+import type { WorkoutSummary } from '../domain/workout.ts';
 
 export type AskRequest = Omit<AssistantRequest, 'conversationId'>;
 
@@ -21,6 +22,8 @@ export interface Talk {
   readonly reload: () => Promise<void>;
   /** Goes on with a conversation of the history (RF-IA-CONVERSA-009). Fails when it cannot be read. */
   readonly resume: (conversationId: string) => Promise<void>;
+  /** Shows the workout just saved on the panel. */
+  readonly workoutDone: (summary: WorkoutSummary) => void;
   /** Empty again. An answer still being written ends on the service, out of sight. */
   readonly restart: () => void;
 }
@@ -173,6 +176,8 @@ export function createTalk(gateway: AssistantGateway, initial: Conversation = EM
       // Its last answer may still be being written: it is read again until it ends.
       set(stored.messages.some((message) => message.state === 'streaming') ? cut(stored) : stored);
     },
+
+    workoutDone: (summary) => set(workoutDone(conversation, summary)),
 
     restart() {
       hangUp();

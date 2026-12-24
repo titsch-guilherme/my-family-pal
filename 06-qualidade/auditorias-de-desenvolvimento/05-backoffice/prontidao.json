@@ -1,7 +1,7 @@
 {
   "modulo": "05-backoffice",
-  "sha": "d8d0e98d6",
-  "data": "2026-12-24T19:10:49",
+  "sha": "09b8ac1604",
+  "data": "2026-12-24T20:27:28",
   "pronto": false,
   "bloqueios": 15,
   "secoes": [
@@ -17,14 +17,18 @@
       "titulo": "Protótipos: auditoria do gabarito (controles nativos, tamanho zero, vazamento, classes, estados)",
       "bloqueios": [],
       "avisos": [],
-      "resumo": "396 renderizações em 9 telas"
+      "resumo": "400 renderizações em 9 telas"
     },
     {
       "chave": "consistencia",
       "titulo": "Protótipos: consistência entre tamanhos, estados e telas da capacidade",
       "bloqueios": [],
-      "avisos": [],
-      "resumo": "396 células em 9 telas"
+      "avisos": [
+        "Trilha [parcial] `mfp-badge` \"web\": 3× → 1×, ou com outra forma em Trilha: filtrada@compact, filtrada@expanded, filtrada@large, filtrada@medium; continua como era em Trilha: proprias@compact, proprias@expanded, proprias@large, proprias@medium",
+        "Trilha [parcial] `mfp-button` \"Revelou dados sensíveis\": saiu em Trilha: filtrada@compact, filtrada@expanded, filtrada@large, filtrada@medium; continua como era em Trilha: exportar@compact, exportar@expanded, exportar@large, exportar@medium, lista@compact, lista@expanded (+6)",
+        "Trilha [parcial] `mfp-button` \"Removeu membro\": largura/posição/fonte (2, 8, 14) → (1, 8, 14) (vigésimos da tela, px) em Trilha: filtrada@large; continua como era em Trilha: exportar@large, lista@large, proprias@large"
+      ],
+      "resumo": "400 células em 9 telas"
     },
     {
       "chave": "textos",

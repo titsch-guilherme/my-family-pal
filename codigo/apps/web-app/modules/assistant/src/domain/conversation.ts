@@ -1,6 +1,8 @@
 // The conversation as the person sees it: messages in typed parts (ADR-0056), and what each event of an answer changes in it.
 // Pure rules; no React, HTTP or browser (R2).
 
+import type { WorkoutSummary } from './workout.ts';
+
 export interface TextPart {
   readonly type: 'text';
   readonly text: string;
@@ -132,11 +134,24 @@ export interface DeviceActionPart {
   readonly payloadRef?: string;
   readonly link?: CardLink;
 }
+/** What the assistant asked a phone to do with the workout kept there. Here it is only told, never applied (ADR-0065). */
+export interface SessionActionPart {
+  readonly type: 'session_action';
+  readonly titleKey: string;
+  readonly titleParams?: Readonly<Record<string, string>>;
+  readonly meta?: string;
+  readonly state: 'proposed' | 'applied' | 'stale' | 'undone';
+}
+/** The workout saved on the panel: this screen says so, and the service keeps no message of it. */
+export interface WorkoutDonePart {
+  readonly type: 'workout_done';
+  readonly summary: WorkoutSummary;
+}
 /** A part this version of the app does not draw yet: kept in its place, never shown. */
 export interface UnknownPart {
   readonly type: 'unknown';
 }
-export type MessagePart = TextPart | ToolStatusPart | ResultCardPart | NoticePart | ConfirmationPart | ProposalPart | ChoicePart | AttachmentPart | PickPhotoPart | DeviceActionPart | ViewCardPart | UnknownPart;
+export type MessagePart = TextPart | ToolStatusPart | ResultCardPart | NoticePart | ConfirmationPart | ProposalPart | ChoicePart | AttachmentPart | PickPhotoPart | DeviceActionPart | ViewCardPart | SessionActionPart | WorkoutDonePart | UnknownPart;
 
 export type Rating = 'helped' | 'not_helped';
 export type RatingReason = 'not_understood' | 'wrong_information' | 'unrequested_action' | 'other';
@@ -162,6 +177,10 @@ export interface Message {
   readonly choice?: Choice;
   /** The request this notice refused. The service keeps neither of them, so sending again replaces both. */
   readonly refuses?: string;
+  /** The request was dictated on the phone. */
+  readonly dictated?: boolean;
+  /** Only on this screen: the service has no such message. */
+  readonly local?: boolean;
 }
 
 export type AnswerEvent =
@@ -260,6 +279,12 @@ export function undone({ undoing: actionId, ...conversation }: Conversation, res
   return { ...conversation, messages };
 }
 
+/** The workout was saved on the panel (RF-IA-TREINO-007). */
+export const workoutDone = (conversation: Conversation, summary: WorkoutSummary): Conversation => ({
+  ...conversation,
+  messages: [...conversation.messages, { messageId: `workout:${summary.sessionId}`, role: 'assistant', state: 'complete', parts: [{ type: 'workout_done', summary }], local: true }],
+});
+
 const chosen = (conversation: Conversation, { choiceId, optionId }: Choice): Conversation => ({
   ...conversation,
   messages: conversation.messages.map((message) => ({ ...message, parts: message.parts.map((part) => (part.type === 'choice' && part.choiceId === choiceId ? { ...part, selectedOptionId: optionId } : part)) })),
@@ -270,8 +295,8 @@ export function rated({ notRated: _, ...conversation }: Conversation, messageId:
 }
 
 /** A finished answer that leaves nothing for the person to decide and gives no bad news (RN-IA-CONVERSA-022). */
-export const canBeRated = ({ role, state, parts }: Message): boolean =>
-  role === 'assistant' && state === 'complete' && parts.length > 0 && !parts.some((part) => part.type === 'notice' || part.type === 'choice' || isPending(part));
+export const canBeRated = ({ role, state, parts, local }: Message): boolean =>
+  !local && role === 'assistant' && state === 'complete' && parts.length > 0 && !parts.some((part) => part.type === 'notice' || part.type === 'choice' || isPending(part));
 
 const PHOTO: AttachmentPart = { type: 'attachment', kind: 'image', state: 'sent' };
 export const hasPhoto = (message: Message): boolean => message.parts.some((part) => part.type === 'attachment');
@@ -344,7 +369,7 @@ function withPhotos(stored: readonly Message[], shown: readonly Message[]): read
 export function readAgain(conversation: Conversation, stored: Conversation): Conversation {
   if (stored.messages.some((message) => message.state === 'streaming')) return conversation;
   const refused = new Set(conversation.messages.map((message) => message.refuses));
-  const onlyHere = conversation.messages.filter((message) => message.state === 'not_sent' || message.refuses !== undefined || refused.has(message.messageId));
+  const onlyHere = conversation.messages.filter((message) => message.state === 'not_sent' || message.local === true || message.refuses !== undefined || refused.has(message.messageId));
   return { ...stored, messages: [...withPhotos(stored.messages, conversation.messages.filter((message) => !onlyHere.includes(message))), ...onlyHere] };
 }
 

@@ -4531,6 +4531,62 @@
           "hash": "b7ba716a788946d4",
           "hash_anterior": "a066e4f393581d70",
           "feedback": "correção mecânica (DEC-810: os textos novos da r31 do 03 entram no catálogo nos PRs de código de cada capacidade); DIV-537"
+        },
+        {
+          "rodada": "2026-12-24-r35",
+          "data": "2026-12-24",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: correção mecânica sem mudança de conteúdo aprovado",
+          "divergencias": [
+            "DIV-1207"
+          ],
+          "hash": "76ed45b318099da8",
+          "hash_anterior": "a066e4f393581d70",
+          "feedback": "correção mecânica (DEC-054: correção mecânica sem mudança de conteúdo aprovado); DIV-1207"
+        },
+        {
+          "rodada": "2026-12-24-r35",
+          "data": "2026-12-24",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: correção mecânica sem mudança de conteúdo aprovado",
+          "divergencias": [
+            "DIV-1207"
+          ],
+          "hash": "32c066b4c3c31ab6",
+          "hash_anterior": "918ae3d6678eb6f3",
+          "feedback": "correção mecânica (DEC-054: correção mecânica sem mudança de conteúdo aprovado); DIV-1207"
+        },
+        {
+          "rodada": "2026-12-24-r35",
+          "data": "2026-12-24",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: correção mecânica sem mudança de conteúdo aprovado",
+          "divergencias": [
+            "DIV-1207"
+          ],
+          "hash": "089736d5d670de77",
+          "hash_anterior": "80f676d0e4793890",
+          "feedback": "correção mecânica (DEC-054: correção mecânica sem mudança de conteúdo aprovado); DIV-1207"
+        },
+        {
+          "rodada": "2026-12-24-r35",
+          "data": "2026-12-24",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: vale o RF aprovado; só o destino dos textos mudou",
+          "divergencias": [
+            "DIV-1533"
+          ],
+          "hash": "0ec40a8f51285dab",
+          "hash_anterior": "16a93c026bce439b",
+          "feedback": "correção mecânica (DEC-054: vale o RF aprovado; só o destino dos textos mudou); DIV-1533"
         }
       ]
     },

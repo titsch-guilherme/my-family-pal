@@ -8,7 +8,7 @@ import type { AnswerEvent, Conversation, DeviceActionPart, Message, MessagePart,
 const PATH = '/agent/v1';
 /** Most items the contracts give at a time. Both lists cover 90 days, so the pages are few. */
 const PAGE = 50;
-const DRAWN: ReadonlySet<string> = new Set<MessagePart['type']>(['text', 'tool_status', 'result_card', 'notice', 'confirmation', 'proposal', 'choice', 'attachment', 'view_card']);
+const DRAWN: ReadonlySet<string> = new Set<MessagePart['type']>(['text', 'tool_status', 'result_card', 'notice', 'confirmation', 'proposal', 'choice', 'attachment', 'view_card', 'session_action']);
 
 /** What a button can do here. The web-app has no code reader (ADR-0048). */
 const DEVICE_ACTIONS: ReadonlySet<string> = new Set<(DeviceActionPart | PickPhotoPart)['action']>(['open_screen', 'share_invite', 'pick_photo']);
@@ -87,7 +87,7 @@ export function createHttpAssistantGateway(http: StreamingHttpClient, api: HttpC
 
     async conversation(conversationId, options) {
       const { data } = await http
-        .request<{ readonly conversationId: string; readonly messages: readonly Message[] }>({
+        .request<{ readonly conversationId: string; readonly messages: ReadonlyArray<Message & { readonly inputMode?: 'text' | 'voice' }> }>({
           method: 'GET',
           path: `${PATH}/queries/GetConversation`,
           query: { conversationId },
@@ -98,7 +98,14 @@ export function createHttpAssistantGateway(http: StreamingHttpClient, api: HttpC
         });
       return {
         conversationId: data.conversationId,
-        messages: data.messages.map(({ messageId, role, state, parts, rating }) => ({ messageId, role, state, parts: parts.map(partOf), ...(rating ? { rating } : {}) })),
+        messages: data.messages.map(({ messageId, role, state, parts, rating, inputMode }) => ({
+          messageId,
+          role,
+          state,
+          parts: parts.map(partOf),
+          ...(rating ? { rating } : {}),
+          ...(inputMode === 'voice' ? { dictated: true } : {}),
+        })),
       } satisfies Conversation;
     },
 

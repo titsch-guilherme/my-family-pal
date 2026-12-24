@@ -1,7 +1,7 @@
 // Assistente (approved prototype assistente-ia/Assistente): start and conversation. RF-IA-CONVERSA-001, -006, -008, -009, -011
 // to -014 and -018.
 
-import { Banner, BannerIcon, ChatBubble, Chip, Composer, EmptyState, IconButton, iconButtonClass, Screen, TopBar, useOnlineStatus } from '@mfp/ui';
+import { Banner, BannerIcon, ChatBubble, Chip, Composer, EmptyState, IconButton, iconButtonClass, Screen, TopBar, useKeyboardOpen, useOnlineStatus, useSnackbar } from '@mfp/ui';
 import { useOptionalSession } from '@mfp/web-auth/react';
 import { routes, TO_ASSISTANT_FIELD } from '@mfp/web-navigation';
 import { newIdempotencyKey } from '@mfp/web-networking';
@@ -15,8 +15,10 @@ import { CAMERA, Glyph, HISTORY, PLUS } from './Glyph.tsx';
 import { BackTo } from './inner-screen.tsx';
 import { count, longDay, shortDay, suggestionText } from './labels.ts';
 import { t } from './texts.ts';
+import { useCoach } from './use-coach.ts';
 import { usePhoto } from './use-photo.tsx';
 import { isBlocked, useAssistantStart, useEffectsOf, useTalk } from './use-talk.ts';
+import { WorkoutPanel } from './WorkoutPanel.tsx';
 import './assistant.css';
 
 const SPARK = 'M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z';
@@ -60,6 +62,8 @@ export function AssistantPage() {
   const { data: start, error: startError, isFetching: checking, refetch } = useAssistantStart();
   const { talk, conversation } = useTalk(online);
   useEffectsOf(conversation);
+  const { coach, state: workout } = useCoach(conversation, online);
+  const typing = useKeyboardOpen();
   const session = useOptionalSession();
   const [text, setText] = useState(draft);
   /** "Ajustar" was touched: the field asks what to change. */
@@ -67,6 +71,7 @@ export function AssistantPage() {
   const from: unknown = useLocation().state;
   const resumed = from === FROM_CONVERSATIONS;
   const navigate = useNavigate();
+  const snackbar = useSnackbar();
   const field = useRef<HTMLTextAreaElement | null>(null);
   const end = useRef<HTMLDivElement | null>(null);
 
@@ -90,7 +95,10 @@ export function AssistantPage() {
   const ask = (request: string, options: { readonly clientMessageId?: string; readonly suggestionId?: string; readonly choice?: Choice; readonly photo?: Blob } = {}) => {
     const locale = document.documentElement.lang === 'pt-BR' ? 'pt-BR' : 'en-US';
     photo.dismissProblem();
-    void talk.ask({ clientMessageId: newIdempotencyKey(), text: request, locale, ...options });
+    const message = { clientMessageId: newIdempotencyKey(), text: request, locale, ...options } as const;
+    if (!workout.open) return void talk.ask(message);
+    // In the workout mode, the assistant knows what is on the panel (ADR-0065).
+    void coach.context(t.workouts.freeWorkout).then((sessionContext) => talk.ask({ ...message, ...(sessionContext ? { sessionContext } : {}) }));
   };
   /** `undefined`: there is nothing to ask again. */
   const retryOf = (message: Message): (() => void) | undefined => {
@@ -121,7 +129,15 @@ export function AssistantPage() {
       atEnd.current = body.scrollHeight - body.scrollTop - body.clientHeight < NEAR_END_PX;
     };
     body.addEventListener('scroll', onScroll, { passive: true });
-    return () => body.removeEventListener('scroll', onScroll);
+    // The panel of the workout takes room when it opens or changes: the end stays in view for who was reading it.
+    const room = typeof ResizeObserver === 'undefined' ? undefined : new ResizeObserver(() => {
+      if (atEnd.current) body.scrollTop = body.scrollHeight;
+    });
+    room?.observe(body);
+    return () => {
+      body.removeEventListener('scroll', onScroll);
+      room?.disconnect();
+    };
   }, []);
   useLayoutEffect(() => {
     const body = end.current?.parentElement;
@@ -139,7 +155,16 @@ export function AssistantPage() {
     if (ended && text.trim() === '' && focused instanceof HTMLButtonElement && field.current?.form?.contains(focused)) field.current.focus();
   }, [answering, text]);
 
-  const suggestions = empty && text === '' && !photo.photo && !disabled ? (start?.suggestions ?? []).flatMap((id) => [{ id, label: suggestionText(id) }]).filter((item) => item.label !== undefined) : [];
+  /**
+   * "Começar treino" on the card. Who has a workout in progress has no other to start: the panel opens with it. Another
+   * member has their own (RN-SAU-EXECUCAO-001).
+   */
+  const startWorkout = async (workoutId: string, memberId?: string) => {
+    if (workout.workout && workout.workout.target?.memberId === memberId) coach.enter();
+    else if (!(await coach.start(workoutId, memberId))) snackbar({ text: t.assistant.error.failed, tone: 'error' });
+  };
+
+  const suggestions = empty && !workout.open && text === '' && !photo.photo && !disabled ? (start?.suggestions ?? []).flatMap((id) => [{ id, label: suggestionText(id) }]).filter((item) => item.label !== undefined) : [];
 
   // The entry of the app knows where to take who has no family, and says so to who was removed from one.
   // Not by the answer of a past visit: the person may have joined a family since.
@@ -176,50 +201,61 @@ export function AssistantPage() {
         />
       }
       dock={
-        <Composer
-          className="ast-composer"
-          value={text}
-          onChange={setText}
-          onSend={(request) => {
-            if (busy) return;
-            ask(request, photo.photo ? { photo: photo.photo } : {});
-            photo.clear();
-            setText('');
-            setAdjusting(false);
-          }}
-          leading={
-            takesPhotos ? (
-              <IconButton label={t.assistant.photo.attach} disabled={disabled} onClick={photo.pick}>
-                <Glyph d={CAMERA} />
-              </IconButton>
-            ) : undefined
-          }
-          attachment={photo.attachment}
-          waiting={photo.preparing}
-          responding={answering}
-          onStop={() => void talk.stop()}
-          disabled={disabled}
-          overLimit={length > MAX_MESSAGE_LENGTH ? t.assistant.counter(count(length)) : undefined}
-          labels={{ input: t.assistant.inputLabel, placeholder: adjusting ? t.assistant.proposal.adjustHint : takesPhotos ? t.assistant.inputShort : t.assistant.inputLabel, send: t.assistant.send, stop: t.assistant.stop }}
-          inputRef={field}
-          {...(name ? { context: t.assistant.actingAs(name), actor: { name } } : {})}
-          suggestions={
-            suggestions.length > 0
-              ? suggestions.map(({ id, label }) => (
-                  <Chip key={id} suggestion mode="action" onClick={() => ask(label ?? '', { suggestionId: id })}>
-                    {label}
-                  </Chip>
-                ))
-              : undefined
-          }
-        />
+        <>
+          <WorkoutPanel
+            coach={coach}
+            state={workout}
+            online={online}
+            typing={typing}
+            onExpand={() => field.current?.blur()}
+            onAsk={busy || disabled || !online ? undefined : ask}
+            onDone={talk.workoutDone}
+          />
+          <Composer
+            className="ast-composer"
+            value={text}
+            onChange={setText}
+            onSend={(request) => {
+              if (busy) return;
+              ask(request, photo.photo ? { photo: photo.photo } : {});
+              photo.clear();
+              setText('');
+              setAdjusting(false);
+            }}
+            leading={
+              takesPhotos ? (
+                <IconButton label={t.assistant.photo.attach} disabled={disabled} onClick={photo.pick}>
+                  <Glyph d={CAMERA} />
+                </IconButton>
+              ) : undefined
+            }
+            attachment={photo.attachment}
+            waiting={photo.preparing}
+            responding={answering}
+            onStop={() => void talk.stop()}
+            disabled={disabled}
+            overLimit={length > MAX_MESSAGE_LENGTH ? t.assistant.counter(count(length)) : undefined}
+            labels={{ input: t.assistant.inputLabel, placeholder: adjusting ? t.assistant.proposal.adjustHint : workout.open && online ? t.assistant.workout.voiceHint : takesPhotos ? t.assistant.inputShort : t.assistant.inputLabel, send: t.assistant.send, stop: t.assistant.stop }}
+            inputRef={field}
+            {...(name ? { context: t.assistant.actingAs(name), actor: { name } } : {})}
+            suggestions={
+              suggestions.length > 0
+                ? suggestions.map(({ id, label }) => (
+                    <Chip key={id} suggestion mode="action" onClick={() => ask(label ?? '', { suggestionId: id })}>
+                      {label}
+                    </Chip>
+                  ))
+                : undefined
+            }
+          />
+        </>
       }
     >
       <StateBanner online={online} start={start} />
       {photo.chooser}
       {empty ? (
         <>
-          <EmptyState className="ast-greeting" tone="assistente" illustration={<Glyph d={SPARK} />} title={t.assistant.greeting} />
+          {workout.open ? null : <EmptyState className="ast-greeting" tone="assistente" illustration={<Glyph d={SPARK} />} title={t.assistant.greeting} />}
           {photo.problem ? <ChatBubble from="error">{photo.problem}</ChatBubble> : null}
         </>
       ) : (
@@ -241,6 +277,7 @@ export function AssistantPage() {
                 }
           }
           onUndo={busy || !online ? undefined : (actionId) => void talk.undo(actionId)}
+          onStart={online ? startWorkout : undefined}
         />
       )}
       <div ref={end} hidden />
