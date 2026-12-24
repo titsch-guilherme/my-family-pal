@@ -34,4 +34,4 @@ Requisito: [RF-BKO-VISAO-006](../../../../01-requisitos-funcionais/05-backoffice
 
 ## Design
 
-[FichaUsuario](../../../../05-design/telas/3-aprovado/backoffice/FichaUsuario/README.md) · fluxos: [01-atender-suporte](../../../../05-design/fluxos/3-aprovado/backoffice/01-atender-suporte/README.md) · componentes do design system: Avatar, Badge, Banner, Button, Card, DataTable, Field, InlineConfirm, NavigationRail, SegmentedControl, Snackbar
+[FichaFamilia](../../../../05-design/telas/3-aprovado/backoffice/FichaFamilia/README.md), [FichaUsuario](../../../../05-design/telas/3-aprovado/backoffice/FichaUsuario/README.md) · fluxos: [01-atender-suporte](../../../../05-design/fluxos/3-aprovado/backoffice/01-atender-suporte/README.md) · componentes do design system: Avatar, Badge, Banner, Button, Card, Chip, DataTable, Field, InlineConfirm, NavigationRail, ProgressBar, SegmentedControl, Sheet, Snackbar

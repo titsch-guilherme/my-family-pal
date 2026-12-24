@@ -7,7 +7,7 @@ rf: RF-BKO-VISAO-006
 componente: web-admin-app
 deriva_de: [01-requisitos-funcionais/05-backoffice/capacidades/visao-do-usuario-e-da-familia/historias-de-usuario, 10-revisoes-de-requisitos/05-backoffice]
 afeta: [web-admin-app]
-base: 8409ac7c5d667ef1
+base: 0472b753298e0372
 atualizado: 2026-12-24
 ---
 
@@ -26,8 +26,8 @@ _Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numer
 |---|---|---|
 | RF aprovado na revisão (sem mudança depois) | ✅ | aprovado na rodada 2026-12-13-r01 (2026-12-13) |
 | Auditoria de prontidão do RF | ✅ | sem falhas |
-| Telas em `3-aprovado` | ✅ | FichaUsuario |
-| Componentes do design system em `3-aprovado` | ✅ | 11 componentes |
+| Telas em `3-aprovado` | ✅ | FichaFamilia, FichaUsuario |
+| Componentes do design system em `3-aprovado` | ✅ | 14 componentes |
 | Fluxos em `3-aprovado` | ✅ | 01-atender-suporte |
 | Schemas dos contratos em `codigo/contratos` | ✅ | 1 publicados |
 
@@ -52,17 +52,23 @@ Implemente contra o **fake** do contrato (`adapters/outbound`) para não depende
 
 | Tela | Estados (`?state=`) | Tamanhos (`?size=`) | Protótipo | Etapa |
 |---|---|---|---|---|
-| [FichaUsuario](../../../../05-design/telas/3-aprovado/backoffice/FichaUsuario/README.md) | `ficha`, `motivo`, `confirmarBloqueio`, `bloqueado`, `confirmarDesbloqueio`, `encerrarSessoes`, `sessoesEncerradas`, `exportar`, `excluir`, `linhaDoTempo`, `mcpNaoLiberado`, `liberarMcp`, `mcpLiberado`, `retirarMcp`, `mcpRetirado`, `mcpDependente`, `mcpSuporte` | compact, medium, expanded, large | [FichaUsuario.dc.html](../../../../05-design/telas/3-aprovado/backoffice/FichaUsuario/FichaUsuario.dc.html) | 3-aprovado |
+| [FichaFamilia](../../../../05-design/telas/3-aprovado/backoffice/FichaFamilia/README.md) | `ficha`, `motivo`, `semAdministrador`, `membro`, `revelar`, `revelado`, `dependente`, `bloquearFamilia`, `bloqueada`, `promover`, `promovida`, `cancelarConvite`, `remover`, `excecaoTeto`, `comExcecao`, `leitura`, `pausarAssistente`, `assistentePausado`, `pausaPessoa`, `retomarAssistente`, `pausaSuporte` | compact, medium, expanded, large | [FichaFamilia.dc.html](../../../../05-design/telas/3-aprovado/backoffice/FichaFamilia/FichaFamilia.dc.html) | 3-aprovado |
+| [FichaUsuario](../../../../05-design/telas/3-aprovado/backoffice/FichaUsuario/README.md) | `ficha`, `motivo`, `confirmarBloqueio`, `bloqueado`, `confirmarDesbloqueio`, `encerrarSessoes`, `sessoesEncerradas`, `exportar`, `excluir`, `linhaDoTempo`, `linhaDoTempoFiltrada`, `mcpNaoLiberado`, `liberarMcp`, `mcpLiberado`, `retirarMcp`, `mcpRetirado`, `mcpDependente`, `mcpSuporte` | compact, medium, expanded, large | [FichaUsuario.dc.html](../../../../05-design/telas/3-aprovado/backoffice/FichaUsuario/FichaUsuario.dc.html) | 3-aprovado |
 
 **Estrutura por tamanho** (medida no protótipo aprovado, no estado mais comum de cada tamanho; "Protótipo que vale" vem do `design_por_tamanho` do roteiro de captura. Abra o protótipo com `?size=` para ver o desenho):
 
 | Tela | Tamanho | Navegação | Painéis | Grade de cartões | ActionDock | Protótipo que vale |
 |---|---|---|---|---|---|---|
+| FichaFamilia | compact | NavigationRail | 1 | — | — | o próprio |
+| FichaFamilia | medium | NavigationRail | 1 | 2 colunas | — | o próprio |
+| FichaFamilia | expanded | NavigationRail | 1 | 2 colunas | — | o próprio |
+| FichaFamilia | large | rail expandido (gaveta) (1 estado(s) diferem) | 2 (lado a lado) | 2 colunas | — | o próprio |
 | FichaUsuario | compact | NavigationRail | 1 | — | — | o próprio |
 | FichaUsuario | medium | NavigationRail | 1 | 2 colunas | — | o próprio |
 | FichaUsuario | expanded | NavigationRail | 1 | 2 colunas | — | o próprio |
-| FichaUsuario | large | rail expandido (gaveta) (3 estado(s) diferem) | 2 (lado a lado) | 2 colunas | — | o próprio |
+| FichaUsuario | large | rail expandido (gaveta) (4 estado(s) diferem) | 2 (lado a lado) | 2 colunas | — | o próprio |
 
+- FichaFamilia: a medição é anterior ao protótipo atual (rode `auditoria_dev.py consistencia <modulo>` e gere a spec de novo).
 - FichaUsuario: a medição é anterior ao protótipo atual (rode `auditoria_dev.py consistencia <modulo>` e gere a spec de novo).
 
 **Componentes do design system** (implemente ou reutilize antes da tela; cada um tem a própria spec):
@@ -74,22 +80,42 @@ Implemente contra o **fake** do contrato (`adapters/outbound`) para não depende
 | Banner | [Banner/web-app.md](../../../00-design-system/Banner/web-app.md) | 3-aprovado |
 | Button | [Button/web-app.md](../../../00-design-system/Button/web-app.md) | 3-aprovado |
 | Card | [Card/web-app.md](../../../00-design-system/Card/web-app.md) | 3-aprovado |
+| Chip | [Chip/web-app.md](../../../00-design-system/Chip/web-app.md) | 3-aprovado |
 | DataTable | [DataTable/web-app.md](../../../00-design-system/DataTable/web-app.md) | 3-aprovado |
 | Field | [Field/web-app.md](../../../00-design-system/Field/web-app.md) | 3-aprovado |
 | InlineConfirm | [InlineConfirm/web-app.md](../../../00-design-system/InlineConfirm/web-app.md) | 3-aprovado |
 | NavigationRail | [NavigationRail/web-app.md](../../../00-design-system/NavigationRail/web-app.md) | 3-aprovado |
+| ProgressBar | [ProgressBar/web-app.md](../../../00-design-system/ProgressBar/web-app.md) | 3-aprovado |
 | SegmentedControl | [SegmentedControl/web-app.md](../../../00-design-system/SegmentedControl/web-app.md) | 3-aprovado |
+| Sheet | [Sheet/web-app.md](../../../00-design-system/Sheet/web-app.md) | 3-aprovado |
 | Snackbar | [Snackbar/web-app.md](../../../00-design-system/Snackbar/web-app.md) | 3-aprovado |
 
 **Mapa da tela para React (@mfp/ui, backoffice)** (gerado do protótipo aprovado; medidas dos componentes na spec de cada um em `00-design-system`; px; as classes mfp-* de @mfp/ui já trazem as medidas):
 
 | Tela | Bloco do protótipo | Variantes usadas | No código | Existe |
 |---|---|---|---|---|
+| FichaFamilia | `mfp-badge` | `danger`, `info`, `success`, `warning` | `Badge` | ✓ |
+| FichaFamilia | `mfp-banner` | `danger`, `warning` | `Banner` | ✓ |
+| FichaFamilia | `mfp-button` | `danger`, `outline`, `primary`, `secondary`, `sm`, `text` | `Button` | ✓ |
+| FichaFamilia | `mfp-card` | — | `Card` | ✓ |
+| FichaFamilia | `mfp-checkbox` | `card` | `Checkbox` | ✓ |
+| FichaFamilia | `mfp-data-table` | `compact` | `DataTable` | falta |
+| FichaFamilia | `mfp-date-field` | — | `DateField` | ✓ |
+| FichaFamilia | `mfp-dialog` | — | `Dialog` | ✓ |
+| FichaFamilia | `mfp-field` | `unit` | `Field` | ✓ |
+| FichaFamilia | `mfp-inline-confirm` | `danger`, `end` | `InlineConfirm` | falta |
+| FichaFamilia | `mfp-nav-rail` | `expanded` | `NavigationRail` | ✓ |
+| FichaFamilia | `mfp-progress` | `assistente` | `ProgressBar` | ✓ |
+| FichaFamilia | `mfp-progress-label` | — | `ProgressLabel` | falta |
+| FichaFamilia | `mfp-segmented` | — | `Segmented` | falta |
+| FichaFamilia | `mfp-snackbar` | — | `Snackbar` | ✓ |
+| FichaFamilia | `mfp-top-bar` | — | `TopBar` | ✓ |
 | FichaUsuario | `mfp-avatar` | `lg`, `tone-` | `Avatar` | ✓ |
-| FichaUsuario | `mfp-badge` | `danger`, `success`, `warning` | `Badge` | ✓ |
+| FichaUsuario | `mfp-badge` | `danger`, `info`, `success`, `warning` | `Badge` | ✓ |
 | FichaUsuario | `mfp-banner` | `danger`, `warning` | `Banner` | ✓ |
 | FichaUsuario | `mfp-button` | `danger`, `outline`, `primary`, `sm`, `text` | `Button` | ✓ |
 | FichaUsuario | `mfp-card` | — | `Card` | ✓ |
+| FichaUsuario | `mfp-chip` | — | `Chip` | ✓ |
 | FichaUsuario | `mfp-data-table` | `compact` | `DataTable` | falta |
 | FichaUsuario | `mfp-dialog` | — | `Dialog` | ✓ |
 | FichaUsuario | `mfp-field` | — | `Field` | ✓ |
@@ -119,8 +145,12 @@ Variante no código: prop `variant`/`size` (mesmos nomes das classes `mfp-<bloco
 - **DEC-1018** (2026-12-24): **Convidar de novo o e-mail de um operador desativado o reativa.** A tabela de estados aprovada prevê a volta por "novo convite", e não havia operação para isso. O `AdminInviteOperator` serve aos dois casos, sem contrato novo: a conta volta com o mesmo `operatorId` e histórico, com o nome e o papel do convite, e cad…
 - **DEC-1200** (2026-12-24): (Faixa DEC-1200 a DEC-1219 da implementação do backoffice.) **O painel do backoffice em dev fica em `admin.dev.my-family-pal.com`, num app próprio do Amplify Hosting, até o CloudFront ser liberado.** É a mesma ponte da landing e do `web-app`, com a API de gestão na mesma origem (`/api`), CSP que só fala com o pool d…
 - **DEC-1400** (2026-12-24): **O motivo de abrir uma ficha é pedido num diálogo antes dela, e o membro escolhido na tabela da família leva à ficha dele.** O diálogo tem o tipo (cinco opções da `RN-BKO-VISAO-002`) e o texto; nada da ficha é pedido ao serviço antes dele. Quem vem da ficha de uma pessoa encontra essa pessoa já escolhida na família…
+- **DEC-1406** (2026-12-24): **As ações da equipe vêm da trilha, por um índice por família ou conta.** A função da identidade só consulta esse índice; a trilha inteira continua lida só pelo `servico-backoffice`. A linha do tempo mostra as ações concluídas, com o motivo e sem o nome do operador, e deixa as consultas na trilha. O filtro "Conta e…
+- **DEC-1408** (2026-12-24): **A linha do tempo diz o fato com o mesmo nome nas duas fichas.** O evento vem na forma do requisito ("Convite criado", "Meta de macros alterada"), quem fez vem ao lado, e as ações da equipe levam a marca "Equipe My Family Pal" e o motivo. Na ficha da família ela é um cartão com o filtro numa lista; na do usuário, u…
+- **DEC-1409** (2026-12-24): **Os dados do membro ficam numa tabela só, com a coluna do módulo, e em valores curtos.** O requisito fala em abas por módulo; com dois módulos, a tabela única mostra tudo sem troca de aba. Cada linha traz um número, um estado ou o último registro, e o detalhe continua no app da família
 - **DEC-1410** (2026-12-24): **Cada módulo decide sozinho se o dado sensível está revelado.** Alimentação e saúde guardam uma cópia da revelação, por membro e operador, que expira junto com os 30 minutos; sem ela, a consulta nem lê o dado. A tela só consulta a saúde depois da revelação e tenta de novo por até 15 segundos enquanto a cópia chega.… _(vigente, a revisar pelo responsável)_
 - **DEC-1411** (2026-12-24): **A ficha do usuário diz com que a conta entra: Google, e-mail e senha, ou os dois.** O gatilho de token do Cognito grava a forma de entrar junto com o último acesso, e `AdminGetUser` responde `loginProviders`, uma lista, no lugar de `loginProvider`, que só aceitava `google` (ADR-0071). Conta que ainda não entrou de… _(vigente, a revisar pelo responsável)_
+- **DEC-1441** (2026-12-24): **Dois casos do uso do assistente ficam para os próximos PRs da frente.** `RF-BKO-USOIA-005` C01 (consumo na ficha da família) entra com o cartão do assistente na `FichaFamilia`, depois da tela da frente de busca e fichas. `RF-BKO-USOIA-002` C04 (a família não vê valor em dinheiro) é provado com o serviço de gestão…
 - **DEC-1461** (2026-12-24): **O `mcp-backoffice` não guarda estado: a prévia e a confirmação são as da API de gestão.** A API já cria, guarda e gasta o `confirmationId` em todos os canais (DEC-181), então a tabela `mcp-confirmations` do ADR-0062 §1 não é criada. O servidor decide só a etapa: sem `confirmationId`, a chamada vai sempre como prév…
 - **DEC-1462** (2026-12-24): **O primeiro PR do servidor MCP do backoffice entra com dois casos adiados.** `RF-BKO-MCP-004` C03 (irreversível pede a passkey) espera a página de aprovação por ação (DEC-1460), que é desta mesma frente; `RF-BKO-MCP-005` C03 (revelar dado sensível) espera o command da API em duas etapas (DIV-1460), da thread de bus…
 - **DEC-1463** (2026-12-24): **O escopo do token do MCP do backoffice é `<endereço do MCP>/use`, e não `admin-api/mcp`.** Precisa os itens 2 e 3 do ADR-0062 (a API de gestão passa a aceitar esse mesmo token), pelo mesmo motivo da DEC-947: os clientes do Claude mandam o endereço do MCP como destino, e o Cognito só grava o destino no token quando…
@@ -170,18 +200,22 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Cenário | `Filtro` | `472e49dc195f8397` |
 | Cenário | `Sem conteúdo sensível` | `5bb4f8c7ee6571e4` |
 | RN | `RN-BKO-VISAO-006` | `c40daf7a78f7f754` |
-| Contrato | `codigo/contratos/family/admin/queries/AdminGetFamilyTimeline.v1.json` | `a709b42f73053521` |
-| Tela | `backoffice/FichaUsuario` | `14dd3083115a4fa2` |
+| Contrato | `codigo/contratos/family/admin/queries/AdminGetFamilyTimeline.v1.json` | `d2f182949f4a61fa` |
+| Tela | `backoffice/FichaFamilia` | `00b9b8a57bfc62f4` |
+| Tela | `backoffice/FichaUsuario` | `b81ded374c2d4230` |
 | Componente | `Avatar` | `6401c9f0d21fa338` |
 | Componente | `Badge` | `ee6d5a9ea892e214` |
 | Componente | `Banner` | `ccded58ba9b878c6` |
 | Componente | `Button` | `14619664fcc3d575` |
 | Componente | `Card` | `45548f5420e11dbb` |
+| Componente | `Chip` | `7b4bc821aeb40fc0` |
 | Componente | `DataTable` | `37cd167958beaa19` |
 | Componente | `Field` | `d52ff7b13a7cc200` |
 | Componente | `InlineConfirm` | `77a0f4211b0b008b` |
 | Componente | `NavigationRail` | `6018bfc482d1154d` |
+| Componente | `ProgressBar` | `0eee6fe36a1ffd6d` |
 | Componente | `SegmentedControl` | `7abe6fd2d73d2460` |
+| Componente | `Sheet` | `3bc0c698c67722db` |
 | Componente | `Snackbar` | `4043294fb5739ed8` |
 | Fluxo | `backoffice/01-atender-suporte` | `03634ee6ec36aab4` |
 <!-- gerado:fim -->
@@ -200,3 +234,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-23 | base alterada | Tela `backoffice/FichaUsuario` (34996b39→3391510e) |
 | 2026-12-24 | base alterada | Componente `Snackbar` (40edabe7→4043294f) |
 | 2026-12-24 | base alterada | Tela `backoffice/FichaUsuario` (3391510e→14dd3083) |
+| 2026-12-24 | base alterada | Componente `Chip` (novo); Componente `ProgressBar` (novo); Componente `Sheet` (novo); Contrato `codigo/contratos/family/admin/queries/AdminGetFamilyTimeline.v1.json` (a709b42f→d2f18294); Tela `backoffice/FichaFamilia` (novo); Tela `backoffice/FichaUsuario` (14dd3083→b81ded37) |

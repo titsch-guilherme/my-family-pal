@@ -7,8 +7,8 @@ rf: RF-BKO-VISAO-006
 componente: servico-identidade-familia
 deriva_de: [01-requisitos-funcionais/05-backoffice/capacidades/visao-do-usuario-e-da-familia/historias-de-usuario, 10-revisoes-de-requisitos/05-backoffice]
 afeta: [servico-identidade-familia]
-base: e02c78c2e32dccd1
-atualizado: 2026-12-23
+base: 0a3efb9a4425db29
+atualizado: 2026-12-24
 ---
 
 # RF-BKO-VISAO-006 · servico-identidade-familia — Linha do tempo da conta e da família
@@ -85,7 +85,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Cenário | `Filtro` | `472e49dc195f8397` |
 | Cenário | `Sem conteúdo sensível` | `5bb4f8c7ee6571e4` |
 | RN | `RN-BKO-VISAO-006` | `c40daf7a78f7f754` |
-| Contrato | `codigo/contratos/family/admin/queries/AdminGetFamilyTimeline.v1.json` | `a709b42f73053521` |
+| Contrato | `codigo/contratos/family/admin/queries/AdminGetFamilyTimeline.v1.json` | `d2f182949f4a61fa` |
 <!-- gerado:fim -->
 
 ## Notas de implementação
@@ -99,3 +99,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | Data | Evento | Detalhe |
 |---|---|---|
 | 2026-12-23 | criada | gerada a partir do RF aprovado |
+| 2026-12-24 | base alterada | Contrato `codigo/contratos/family/admin/queries/AdminGetFamilyTimeline.v1.json` (a709b42f→d2f18294) |
