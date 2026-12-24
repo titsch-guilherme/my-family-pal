@@ -6,12 +6,12 @@ import { HEALTH_READ_SCOPES, healthReadScope } from '../health/read-scopes.ts';
 
 const DIR = new URL('../health/queries/', import.meta.url);
 type Contract = { title: string; 'x-contract'?: { status?: string }; properties: { params: { properties: Record<string, unknown> } } };
-const contracts = readdirSync(DIR)
+const all = readdirSync(DIR)
   .filter((file) => file.endsWith('.json'))
-  .map((file) => JSON.parse(readFileSync(new URL(file, DIR), 'utf8')) as Contract)
-  // A contract still in review (`x-contract.status: "proposed"`) has no route yet: its scope enters read-scopes.json
-  // together with the route in servico-saude, when the status is removed.
-  .filter((contract) => contract['x-contract']?.status !== 'proposed');
+  .map((file) => JSON.parse(readFileSync(new URL(file, DIR), 'utf8')) as Contract);
+// A contract still in review (`x-contract.status: "proposed"`) has no route yet: its scope is in read-scopes.json at the
+// latest with the route in servico-saude, when the status is removed. It may come before, with the copy of the Android app.
+const contracts = all.filter((contract) => contract['x-contract']?.status !== 'proposed' || contract.title in HEALTH_READ_SCOPES);
 
 describe('ADR-0078 escopos de leitura das queries da saúde (DEC-900)', () => {
   it('[ADR-0078] uma entrada por contrato de query, e nenhuma a mais', () => {
@@ -31,7 +31,7 @@ describe('ADR-0078 escopos de leitura das queries da saúde (DEC-900)', () => {
   });
 
   it('[ADR-0078] só tipos de documento da saúde, sem repetir', () => {
-    const KINDS = ['exercise', 'workout', 'plan', 'session', 'goal', 'entry', 'assessment', 'profile', 'video'];
+    const KINDS = ['exercise', 'workout', 'plan', 'session', 'goal', 'entry', 'assessment', 'profile', 'video', 'trainingdefaults'];
     for (const scope of Object.values(HEALTH_READ_SCOPES)) {
       for (const kind of scope.kinds) expect(KINDS).toContain(kind);
       expect(new Set(scope.kinds).size).toBe(scope.kinds.length);
