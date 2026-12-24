@@ -10,6 +10,7 @@ import type { EnvConfig } from '../../envs/_schema.ts';
 
 export const SERVICE = 'agente';
 export const BY_UPDATED_AT = 'byUpdatedAt';
+export const BY_MONTH = 'byMonth';
 
 const photoBucketName = (config: EnvConfig, account: string): string => `mfp-${config.name}-${SERVICE}-photos-${account}`;
 
@@ -38,6 +39,10 @@ export class AgenteDataStack extends Stack {
       tableName: `mfp-${config.name}-${SERVICE}`,
       // Conversations of a person by the last message, with strong reads. A local index only exists if born with the table.
       localSecondaryIndexes: [{ indexName: BY_UPDATED_AT, sortKey: { name: 'updatedAt', type: dynamodb.AttributeType.STRING } }],
+      // Use of the families in a month, for the team (RF-BKO-USOIA-005). Only that has `usageMonth`: no conversation is here.
+      globalSecondaryIndexes: [
+        { indexName: BY_MONTH, partitionKey: { name: 'usageMonth', type: dynamodb.AttributeType.STRING }, sortKey: { name: 'PK', type: dynamodb.AttributeType.STRING } },
+      ],
     });
     this.sharedTable = new dynamodb.TableV2(this, 'SharedTable', { ...settings, tableName: `mfp-${config.name}-${SERVICE}-shared` });
     this.photos = new s3.Bucket(this, 'Photos', {
