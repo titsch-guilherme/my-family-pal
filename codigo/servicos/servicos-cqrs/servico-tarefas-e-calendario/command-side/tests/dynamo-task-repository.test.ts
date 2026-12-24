@@ -76,6 +76,20 @@ describe('DynamoDB adapters of the command side', () => {
     expect((await t.board('2026-12-24')).map((o) => o.state)).toEqual(['pending']);
   });
 
+  it('an edit reads the marks ahead of the cut, and deleting everything leaves no copy on the board', async () => {
+    const t = await setup();
+    const { body } = await t.send('CreateRoutine', { title: 'A', memberIds: ['guilherme'], recurrence: daily, dayParts: ['morning'], startDate: WED });
+    const id = body.result.seriesId as string;
+    await t.send('SkipTaskOccurrence', { occurrenceKey: `${id}~2027-02-10~guilherme~morning`, today: WED });
+    const edit = await t.send('UpdateTask', { seriesId: id, occurrenceKey: `${id}~${WED}~guilherme~morning`, scope: 'thisAndFollowing', changes: { title: 'B' }, today: WED, expectedVersion: 1 });
+    const next = edit.body.result.newSeriesId as string;
+    expect((await t.board('2027-02-10', WED)).map((o) => [o.title, o.state])).toEqual([['A', 'skipped']]);
+    expect((await t.board('2027-02-11', WED)).map((o) => o.title)).toEqual(['B']);
+    expect((await t.send('DeleteTask', { seriesId: next, scope: 'all', today: WED })).body.result).toBeUndefined();
+    expect(t.db.sortKeys(WRITE)).not.toContain(`OPEN#${next}`);
+    expect(await t.board('2027-02-11', WED)).toEqual([]);
+  });
+
   it('the cost of the board does not grow with the history', async () => {
     const t = await setup();
     t.db.pageSize = 1000;

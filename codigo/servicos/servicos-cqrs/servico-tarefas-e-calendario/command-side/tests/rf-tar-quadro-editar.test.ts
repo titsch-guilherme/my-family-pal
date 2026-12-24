@@ -1,0 +1,306 @@
+import { describe, expect, it } from 'vitest';
+import { daily, FAMILY, members, setup, WED, weekly } from './helpers.ts';
+
+const MON = '2026-12-21';
+const TUE = '2026-12-22';
+const THU = '2026-12-24';
+type T = Awaited<ReturnType<typeof setup>>;
+type Who = 'guilherme' | 'jessica';
+
+const keyOn = async (t: T, date: string, who = 'guilherme', index = 0) => (await t.day(date)).of(who)[index]?.occurrenceKey as string;
+const titles = async (t: T, date: string, who = 'guilherme') => (await t.day(date)).list(who);
+
+/** "Levar o lixo" every Monday, since 14 December; today is Wednesday 23. */
+const trash = async (body: object = {}) => {
+  const t = await setup();
+  t.goTo('2026-12-14');
+  const id = await t.chore('guilherme', { title: 'Lixo', date: '2026-12-14', recurrence: weekly('MO'), ...body });
+  await t.mark('guilherme', await keyOn(t, '2026-12-14'));
+  t.goTo(WED);
+  return { ...t, id };
+};
+
+describe('RF-TAR-QUADRO-007 Editar uma tarefa', () => {
+  it('[RF-TAR-QUADRO-007] C01 Só esta vez', async () => {
+    const t = await trash();
+    const occurrenceKey = await keyOn(t, '2026-12-28');
+    const reply = await t.update('jessica', t.id, { date: '2026-12-29', title: 'Lixo e reciclagem' }, { scope: 'this', occurrenceKey });
+    expect([reply.status, reply.body.result]).toEqual([200, { seriesId: t.id, newSeriesId: null }]);
+    expect(await titles(t, '2026-12-28')).toEqual([]);
+    expect((await t.day('2026-12-29')).of('guilherme')).toMatchObject([{ title: 'Lixo e reciclagem', date: '2026-12-29', originalDate: '2026-12-28', occurrenceKey }]);
+    expect(await titles(t, '2027-01-04')).toEqual(['Lixo: todo']);
+    expect(await titles(t, '2026-12-14')).toEqual(['Lixo: done']);
+    // Done on the new day, with the key it always had.
+    t.goTo('2026-12-30');
+    expect(await titles(t, '2026-12-30')).toEqual(['Lixo e reciclagem: pending']);
+    expect((await t.mark('guilherme', occurrenceKey)).body.result.occurrence.state).toBe('done');
+    expect(t.events('TaskUpdated').map((e) => e.data)).toEqual([{ seriesId: t.id, scope: 'this' }]);
+  });
+
+  it('only this: stays inside its cycle, and leaves alone what is done or over', async () => {
+    const t = await trash();
+    const [pending, coming] = [await keyOn(t, WED), await keyOn(t, '2026-12-28')];
+    const code = async (occurrenceKey: string, changes: object) => (await t.update('jessica', t.id, changes, { scope: 'this', occurrenceKey })).body.code;
+    expect(await code(coming, { date: '2027-01-04' })).toBe('date-outside-cycle');
+    expect(await code(coming, { date: MON })).toBe('date-outside-cycle');
+    expect(await code(pending, { date: TUE })).toBe('date-outside-cycle');
+    expect(await code(coming, { date: null })).toBe('validation-failed');
+    expect(await code(coming, { recurrence: weekly('TU') })).toBe('validation-failed');
+    expect(await code(`${t.id}~2026-12-14~guilherme`, { title: 'X' })).toBe('occurrence-handled');
+    expect(await code(pending, { date: THU })).toBeUndefined();
+    expect([await titles(t, WED), await titles(t, THU)]).toEqual([[], ['Lixo: todo']]);
+  });
+
+  it('only this: other people, for one member or for the day', async () => {
+    const t = await setup();
+    const id = await t.routine('guilherme', { title: 'Louça', memberIds: ['guilherme', 'jessica'] });
+    const change = async (assignment: object, body: object = {}) => t.update('jessica', id, { assignment }, { scope: 'this', occurrenceKey: `${id}~${THU}~guilherme~morning`, ...body });
+    await change(members('theo'), { memberScope: 'one' });
+    const who = async (date: string) => {
+      const day = await t.day(date);
+      return day.members.filter((m) => day.of(m).length > 0);
+    };
+    expect([await who(THU), await who(WED)]).toEqual([['jessica', 'theo'], ['guilherme', 'jessica']]);
+    await change(members('theo', 'jessica', 'maya'));
+    expect(await who(THU)).toEqual(['jessica', 'theo', 'maya']);
+    await change(members('maya'));
+    expect(await who(THU)).toEqual(['maya']);
+    expect((await change({ kind: 'open' })).status).toBe(400);
+    const maya = (await t.day(THU)).of('maya')[0]?.occurrenceKey as string;
+    t.goTo(THU);
+    await t.mark('jessica', maya);
+    expect(await titles(t, THU, 'maya')).toEqual(['Louça: done']);
+  });
+
+  it('only this: hour, parts of the day and an open chore', async () => {
+    const t = await setup();
+    const chore = await t.chore('guilherme', { title: 'Remédio', date: WED, time: '2026-12-23T23:30:00Z', recurrence: { ...daily, timeZone: 'America/New_York' } });
+    const occurrenceKey = `${chore}~${THU}~guilherme`;
+    await t.update('jessica', chore, { time: '2026-12-24T15:00:00Z', assignment: { kind: 'open' }, stars: 4 }, { scope: 'this', occurrenceKey });
+    expect((await t.day(THU)).open).toMatchObject([{ time: '2026-12-24T15:00:00Z', stars: 4, open: true, memberId: null }]);
+    expect((await t.day('2026-12-25')).of('guilherme')).toMatchObject([{ time: '2026-12-25T23:30:00Z', stars: 0 }]);
+    const routine = await t.routine('guilherme', { title: 'Ração', dayParts: ['morning', 'evening'] });
+    await t.update('jessica', routine, { dayParts: ['afternoon', 'evening'] }, { scope: 'this', occurrenceKey: `${routine}~${THU}~guilherme~morning` });
+    const parts = async (date: string) => (await t.day(date)).of('guilherme').filter((o) => o.title === 'Ração').map((o) => o.dayPart);
+    expect([await parts(THU), await parts('2026-12-25')]).toEqual([['afternoon', 'evening'], ['morning', 'evening']]);
+  });
+
+  it('[RF-TAR-QUADRO-007] C02 Desta em diante', async () => {
+    const t = await trash();
+    const reply = await t.update('jessica', t.id, { recurrence: weekly('TH'), title: 'Lixo novo' }, { occurrenceKey: await keyOn(t, WED) });
+    const { newSeriesId } = reply.body.result;
+    expect(newSeriesId).toEqual(expect.any(String));
+    expect([await titles(t, THU), await titles(t, '2026-12-28'), await titles(t, '2026-12-31')]).toEqual([['Lixo novo: todo'], [], ['Lixo novo: todo']]);
+    expect(await titles(t, WED)).toEqual([]);
+    expect(await titles(t, '2026-12-14')).toEqual(['Lixo: done']);
+    expect(reply.body.versions?.map((v) => v.aggregateId)).toEqual([`task/${t.id}`, `task/${newSeriesId}`]);
+    expect(t.events('TaskUpdated')[0]?.data).toEqual({ seriesId: t.id, scope: 'thisAndFollowing', newSeriesId });
+  });
+
+  it('this and the next ones: a mark already made on the day or ahead is kept and not asked again', async () => {
+    const t = await setup();
+    t.goTo(TUE);
+    const id = await t.routine('guilherme', { title: 'Dentes', memberIds: ['guilherme', 'jessica'], dayParts: ['morning', 'evening'] });
+    t.goTo(WED);
+    await t.mark('guilherme', `${id}~${WED}~guilherme~morning`);
+    await t.act('jessica', 'Skip', `${id}~${THU}~jessica~morning`);
+    await t.update('jessica', id, { title: 'Escovar' }, { occurrenceKey: `${id}~${WED}~guilherme~evening` });
+    expect(await titles(t, TUE)).toEqual(['Dentes: blank', 'Dentes: blank']);
+    expect(await titles(t, WED)).toEqual(['Dentes: done', 'Escovar: todo']);
+    expect(await titles(t, THU, 'jessica')).toEqual(['Dentes: skipped', 'Escovar: todo']);
+    expect(await titles(t, THU)).toEqual(['Escovar: todo', 'Escovar: todo']);
+    // Undone, it is still there to be done, once.
+    await t.act('guilherme', 'Reopen', `${id}~${WED}~guilherme~morning`);
+    expect(await titles(t, WED)).toEqual(['Dentes: todo', 'Escovar: todo']);
+  });
+
+  it('this and the next ones: before anything happened, the same series changes', async () => {
+    const t = await setup();
+    const id = await t.chore('guilherme', { title: 'Lixo', date: WED, recurrence: weekly('WE') });
+    const occurrenceKey = `${id}~${WED}~guilherme`;
+    const reply = await t.update('jessica', id, { assignment: { kind: 'rotation', memberIds: ['jessica', 'theo'] }, date: THU, recurrence: daily }, { occurrenceKey });
+    expect(reply.body.result.newSeriesId).toBeNull();
+    expect([await titles(t, WED), await titles(t, THU, 'jessica'), await titles(t, '2026-12-25', 'theo')]).toEqual([[], ['Lixo: todo'], ['Lixo: todo']]);
+  });
+
+  it('this and the next ones: the rotation, the hour, the exceptions and who took it go on', async () => {
+    const t = await setup();
+    t.goTo(MON);
+    const id = await t.chore('guilherme', { title: 'Louça', assignment: { kind: 'rotation', memberIds: ['guilherme', 'jessica', 'theo'] }, date: MON, time: '2026-12-21T23:30:00Z', recurrence: { ...daily, timeZone: 'America/New_York' } });
+    t.goTo(WED);
+    await t.update('guilherme', id, { title: 'Panelas', stars: 2 }, { scope: 'this', occurrenceKey: `${id}~2026-12-25~jessica` });
+    await t.remove('guilherme', id, 'this', `${id}~2026-12-26~theo`);
+    await t.update('guilherme', id, { title: 'Pratos' }, { occurrenceKey: `${id}~${WED}~theo` });
+    const seen = async (date: string) => {
+      const day = await t.day(date);
+      return day.members.flatMap((m) => day.of(m).map((o) => [m, o.title, o.stars, o.time]));
+    };
+    expect(await seen(WED)).toEqual([['theo', 'Pratos', 0, '2026-12-23T23:30:00Z']]);
+    expect(await seen(THU)).toEqual([['guilherme', 'Pratos', 0, '2026-12-24T23:30:00Z']]);
+    // The title follows the last change; the stars given only that time stay.
+    expect(await seen('2026-12-25')).toEqual([['jessica', 'Pratos', 2, '2026-12-25T23:30:00Z']]);
+    expect(await seen('2026-12-26')).toEqual([]);
+
+    const open = await t.chore('guilherme', { title: 'Plantas', assignment: { kind: 'open' }, date: TUE, recurrence: weekly('TU', 'WE') });
+    await t.act('jessica', 'Claim', `${open}~${WED}~open`);
+    await t.update('guilherme', open, { title: 'Regar' }, { occurrenceKey: `${open}~${WED}~open` });
+    expect(await titles(t, WED, 'jessica')).toEqual(['Regar: todo']);
+  });
+
+  it('[RF-TAR-QUADRO-007] C03 Tarefa de vários membros', async () => {
+    const t = await setup();
+    t.goTo(TUE);
+    const id = await t.routine('guilherme', { title: 'Fio dental', memberIds: ['guilherme', 'jessica'], dayParts: ['evening'] });
+    t.goTo(WED);
+    const occurrenceKey = `${id}~${WED}~guilherme~evening`;
+    const reply = await t.update('guilherme', id, { dayParts: ['morning'] }, { occurrenceKey, memberScope: 'one' });
+    const part = async (who: Who, date: string) => (await t.day(date)).of(who).map((o) => [o.dayPart, o.seriesId]);
+    const { newSeriesId } = reply.body.result;
+    expect([await part('guilherme', WED), await part('jessica', WED)]).toEqual([[['morning', newSeriesId]], [['evening', id]]]);
+    expect(await part('guilherme', TUE)).toEqual([['evening', id]]);
+    // The next change of what was left is for the one who is still there.
+    await t.update('guilherme', id, { title: 'Fio' }, { occurrenceKey: `${id}~${WED}~jessica~evening`, memberScope: 'one' });
+    expect([await titles(t, THU), await titles(t, THU, 'jessica')]).toEqual([['Fio dental: todo'], ['Fio: todo']]);
+  });
+
+  it('[RF-TAR-ROTINA-003] C02 Tirar um membro', async () => {
+    const t = await setup();
+    t.goTo(TUE);
+    const id = await t.routine('guilherme', { title: 'Ler', memberIds: ['guilherme', 'jessica', 'maya'] });
+    t.goTo(WED);
+    const reply = await t.update('guilherme', id, { assignment: members('guilherme', 'jessica') }, { occurrenceKey: `${id}~${WED}~maya~morning` });
+    expect(reply.status).toBe(200);
+    for (const date of [WED, THU]) expect([await titles(t, date), await titles(t, date, 'jessica'), await titles(t, date, 'maya')]).toEqual([['Ler: todo'], ['Ler: todo'], []]);
+    // The days before stay as they were.
+    expect(await titles(t, TUE, 'maya')).toEqual(['Ler: blank']);
+  });
+
+  it('[RF-TAR-CHORE-007] C03 Trocar a vez', async () => {
+    const t = await setup();
+    const id = await t.chore('guilherme', { title: 'Louça', assignment: { kind: 'rotation', memberIds: ['guilherme', 'jessica', 'theo'] }, date: WED, recurrence: daily });
+    const who = async (date: string) => {
+      const day = await t.day(date);
+      return day.members.filter((m) => day.of(m).some((o) => o.date === date));
+    };
+    const reply = await t.update('jessica', id, { assignment: members('guilherme') }, { scope: 'this', occurrenceKey: `${id}~${THU}~jessica` });
+    expect(reply.status).toBe(200);
+    expect([await who(THU), await who('2026-12-25'), await who('2026-12-26'), await who('2026-12-27')]).toEqual([['guilherme'], ['theo'], ['guilherme'], ['jessica']]);
+  });
+
+  it('[RF-TAR-QUADRO-007] C04 Tarefa excluída enquanto era editada', async () => {
+    const t = await trash();
+    const occurrenceKey = await keyOn(t, '2026-12-28');
+    await t.remove('guilherme', t.id, 'all');
+    const before = t.repo.docs.size;
+    const reply = await t.update('jessica', t.id, { title: 'Outro' }, { occurrenceKey, expectedVersion: 1 });
+    expect([reply.status, reply.body.code]).toEqual([404, 'task-not-found']);
+    expect(t.repo.docs.size).toBe(before);
+  });
+
+  it('refuses an old version, a dependent and what the type does not have', async () => {
+    const t = await trash();
+    const occurrenceKey = await keyOn(t, '2026-12-28');
+    expect((await t.update('jessica', t.id, { title: 'X' }, { occurrenceKey, expectedVersion: 9 })).body.code).toBe('version-conflict');
+    expect((await t.update('theo', t.id, { title: 'X' }, { occurrenceKey })).body.code).toBe('adult-required');
+    expect((await t.update('jessica', t.id, { title: 'X' })).body.code).toBe('validation-failed');
+    expect((await t.update('jessica', t.id, { dayParts: ['morning'] }, { occurrenceKey })).body.code).toBe('validation-failed');
+    expect((await t.update('jessica', t.id, { reminder: true }, { occurrenceKey })).body.code).toBe('validation-failed');
+    expect((await t.update('jessica', t.id, { date: '2026-12-14' }, { occurrenceKey })).body.code).toBe('date-outside-cycle');
+    const routine = await t.routine('guilherme', { title: 'Café' });
+    for (const changes of [{ time: '2026-12-23T12:00:00Z' }, { recurrence: { mode: 'afterCompletion', delay: null } }, { recurrence: null }, { date: null }]) {
+      expect((await t.update('jessica', routine, changes, { occurrenceKey: `${routine}~${WED}~guilherme~morning` })).status, JSON.stringify(changes)).toBe(400);
+    }
+  });
+});
+
+describe('RF-TAR-QUADRO-007 tasks that do not repeat, or repeat from the completion', () => {
+  it('one date: changes in place, and what one member already did stays', async () => {
+    const t = await setup();
+    const id = await t.chore('guilherme', { title: 'Quarto', assignment: members('theo', 'maya'), date: WED });
+    expect((await t.update('jessica', id, { title: 'Arrumar', date: THU })).body.result.newSeriesId).toBeNull();
+    expect(await titles(t, THU, 'theo')).toEqual(['Arrumar: todo']);
+    await t.mark('jessica', `${id}~${THU}~theo`);
+    const { newSeriesId } = (await t.update('jessica', id, { date: '2026-12-26', title: 'Depois' })).body.result;
+    expect([await titles(t, WED, 'theo'), await titles(t, '2026-12-26', 'theo'), await titles(t, '2026-12-26', 'maya')]).toEqual([['Arrumar: done'], [], ['Depois: todo']]);
+    await t.mark('jessica', `${newSeriesId}~2026-12-26~maya`);
+    expect((await t.update('jessica', newSeriesId as string, { title: 'X' })).body.code).toBe('occurrence-handled');
+    expect(await t.repo.activeTasks(FAMILY)).toEqual([]);
+  });
+
+  it('one date becomes a repetition, or loses the date', async () => {
+    const t = await setup();
+    const id = await t.chore('guilherme', { title: 'Lixo', date: WED, time: '2026-12-23T21:30:00Z' });
+    expect((await t.update('jessica', id, { recurrence: daily })).body.code).toBe('validation-failed');
+    await t.update('jessica', id, { recurrence: { ...daily, timeZone: 'America/New_York' } });
+    expect((await t.day('2026-12-25')).of('guilherme')).toMatchObject([{ time: '2026-12-25T21:30:00Z', recurring: true }]);
+    await t.update('jessica', id, { time: null }, { occurrenceKey: `${id}~${WED}~guilherme` });
+    expect((await t.day('2026-12-25')).of('guilherme')).toMatchObject([{ time: null }]);
+    const other = await t.chore('guilherme', { title: 'Porta', date: WED, time: '2026-12-23T21:30:00Z' });
+    await t.update('jessica', other, { date: null, time: null });
+    expect((await t.day(THU, { on: THU })).list('guilherme')).toContain('Porta: todo');
+  });
+
+  it('from the completion: the open one goes on in a new series, and the done one keeps its name', async () => {
+    const t = await setup();
+    const id = await t.chore('guilherme', { title: 'Filtro', assignment: { kind: 'rotation', memberIds: ['guilherme', 'jessica'] }, date: MON, recurrence: { mode: 'afterCompletion', delay: { unit: 'day', interval: 3 } } });
+    await t.mark('guilherme', `${id}~${MON}+0~guilherme`);
+    const occurrenceKey = `${id}~2026-12-26+1~jessica`;
+    await t.update('jessica', id, { description: 'Atrás da geladeira' }, { scope: 'this', occurrenceKey });
+    const { newSeriesId } = (await t.update('jessica', id, { title: 'Trocar' }, { occurrenceKey })).body.result;
+    expect([await titles(t, WED), await titles(t, '2026-12-26', 'jessica')]).toEqual([['Filtro: done'], ['Trocar: todo']]);
+    expect((await t.act('guilherme', 'Reopen', `${id}~${MON}+0~guilherme`)).body.code).toBe('next-occurrence-handled');
+    await t.mark('jessica', `${newSeriesId}~2026-12-26+0~jessica`);
+    expect(await titles(t, '2026-12-26', 'guilherme')).toEqual(['Trocar: todo']);
+  });
+});
+
+describe('RF-TAR-QUADRO-008 Excluir uma tarefa', () => {
+  it('[RF-TAR-QUADRO-008] C01 Excluir a repetição', async () => {
+    const t = await setup();
+    t.goTo(TUE);
+    const id = await t.routine('guilherme', { title: 'Moer café' });
+    await t.mark('guilherme', `${id}~${TUE}~guilherme~morning`);
+    t.goTo(WED);
+    expect((await t.remove('guilherme', id, 'thisAndFollowing', `${id}~${WED}~guilherme~morning`)).status).toBe(200);
+    expect([await titles(t, TUE), await titles(t, WED), await titles(t, THU)]).toEqual([['Moer café: done'], [], []]);
+    expect(t.events('TaskDeleted').map((e) => e.data)).toEqual([{ seriesId: id, scope: 'thisAndFollowing' }]);
+  });
+
+  it('[RF-TAR-QUADRO-008] C02 Excluir tudo', async () => {
+    const t = await trash();
+    const reply = await t.remove('guilherme', t.id, 'all');
+    expect(reply.body.versions).toEqual([{ aggregateId: `task/${t.id}`, version: 2 }]);
+    expect([await titles(t, '2026-12-14'), await titles(t, WED), await titles(t, '2026-12-28')]).toEqual([[], [], []]);
+    expect(JSON.stringify([...t.repo.docs.values()])).not.toContain('Lixo');
+    expect((await t.remove('guilherme', t.id, 'all')).body.code).toBe('task-not-found');
+    expect((await t.mark('guilherme', `${t.id}~${MON}~guilherme`)).body.code).toBe('occurrence-not-found');
+  });
+
+  it('[RF-TAR-QUADRO-008] C03 Cancelar', async () => {
+    // Nothing is sent when the person gives up, and a refused request changes nothing either.
+    const t = await trash();
+    expect((await t.remove('theo', t.id, 'all')).body.code).toBe('adult-required');
+    expect((await t.remove('guilherme', t.id, 'this')).status).toBe(400);
+    expect([await titles(t, '2026-12-14'), await titles(t, WED)]).toEqual([['Lixo: done'], ['Lixo: pending']]);
+  });
+
+  it('only this: the others stay, and the next one of a chain is created', async () => {
+    const t = await trash();
+    await t.remove('guilherme', t.id, 'this', await keyOn(t, WED));
+    expect([await titles(t, WED), await titles(t, MON), await titles(t, '2026-12-28')]).toEqual([[], [], ['Lixo: todo']]);
+    // With the one before deleted, the next one can be done early.
+    expect((await t.day('2026-12-28')).of('guilherme')[0]?.canChange).toBe(true);
+    const chain = await t.chore('jessica', { title: 'Filtro', assignment: members('jessica'), date: MON, recurrence: { mode: 'afterCompletion', delay: { unit: 'day', interval: 2 } } });
+    await t.remove('guilherme', chain, 'this', `${chain}~${MON}+0~jessica`);
+    expect([await titles(t, WED, 'jessica'), await titles(t, '2026-12-25', 'jessica')]).toEqual([[], ['Filtro: todo']]);
+  });
+
+  it('one date for two members: one at a time, and the series goes away with the last one', async () => {
+    const t = await setup();
+    const id = await t.chore('guilherme', { title: 'Quarto', assignment: members('theo', 'maya'), date: WED });
+    await t.remove('guilherme', id, 'this', `${id}~${WED}~theo`);
+    expect([await titles(t, WED, 'theo'), await titles(t, WED, 'maya')]).toEqual([[], ['Quarto: todo']]);
+    await t.remove('guilherme', id, 'this', `${id}~${WED}~maya`);
+    expect(JSON.stringify([...t.repo.docs.values()])).not.toContain('Quarto');
+  });
+});

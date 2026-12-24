@@ -43,9 +43,9 @@ export interface ChoreInput extends CommonInput {
   readonly reminder?: boolean;
 }
 
-const invalid = (pointer: string, detail: string, message: string) => new ValidationError(message, [{ pointer, detail }]);
+export const invalid = (pointer: string, detail: string, message: string) => new ValidationError(message, [{ pointer, detail }]);
 
-const checkRule = (rule: ScheduledRecurrence, start: string): void => {
+export const checkRule = (rule: ScheduledRecurrence, start: string): void => {
   if (rule.until) {
     assertDate(rule.until, '/recurrence/until');
     if (!new Cycles(rule, start).at(0)) {
@@ -57,7 +57,7 @@ const checkRule = (rule: ScheduledRecurrence, start: string): void => {
 const UTC_REACH_MS = 14 * 60 * 60 * 1000;
 
 /** The instant has to fall on the date of the task in some zone or, in a repetition, in the zone it was created in. */
-const checkTime = (time: string, date: string, recurrence: Recurrence | undefined): void => {
+export const checkTime = (time: string, date: string, recurrence: Recurrence | null): void => {
   const zone = recurrence?.mode === 'scheduled' ? recurrence.timeZone : undefined;
   if (recurrence?.mode === 'scheduled' && !zone) throw invalid('/recurrence/timeZone', 'required with a time', 'A repetição com hora precisa do fuso do aparelho.');
   if (zone && !isTimeZone(zone)) throw invalid('/recurrence/timeZone', 'invalid time zone', 'Fuso inválido.');
@@ -84,6 +84,9 @@ const create = (work: Work, active: number, input: CommonInput, fields: Pick<Tas
     stars: input.stars ?? 0,
     durationMinutes: input.durationMinutes ?? null,
     finished: false,
+    deleted: false,
+    memberEnds: {},
+    exceptions: {},
     createdBy: memberId,
     createdAt: work.now,
     updatedBy: memberId,
@@ -111,15 +114,20 @@ export const createRoutine = (work: Work, active: number, input: RoutineInput): 
   });
 };
 
-/** RF-TAR-CHORE-001, -004 to -007. @param active series the family already has. */
-export const createChore = (work: Work, active: number, input: ChoreInput): string => {
-  assertAdult(work.actor);
-  const { assignment, date, time, recurrence } = input;
-  if (assignment.kind !== 'open') for (const id of assignment.memberIds) activeMember(work.directory, id);
+type ChoreDates = {
+  readonly assignment: Assignment;
+  readonly date: string | null;
+  readonly time: string | null;
+  readonly recurrence: Recurrence | null;
+  readonly reminder: boolean | undefined;
+};
+
+/** Rules between the fields of a chore, on a new one and on an edited one. */
+export const checkChore = ({ assignment, date, time, recurrence, reminder }: ChoreDates): void => {
   // `dependentRequired` of the contract (draft 2020-12): the validator of the route is draft-07 and does not know it.
   if (!date && time) throw invalid('/date', 'required with a time', 'A hora só existe com data.');
   if (!date && recurrence) throw invalid('/date', 'required with a repetition', 'A tarefa que se repete precisa de data.');
-  if (!time && input.reminder !== undefined) throw invalid('/time', 'required with a reminder', 'O lembrete só existe com hora.');
+  if (!time && reminder !== undefined) throw invalid('/time', 'required with a reminder', 'O lembrete só existe com hora.');
   if (assignment.kind === 'rotation' && !recurrence) throw invalid('/recurrence', 'required with a rotation', 'O revezamento só existe em tarefa que se repete.');
   if (date) assertDate(date, '/date');
   if (date && recurrence?.mode === 'scheduled') {
@@ -127,13 +135,22 @@ export const createChore = (work: Work, active: number, input: ChoreInput): stri
     checkRule(recurrence, date);
   }
   if (date && time) checkTime(time, date, recurrence);
+};
+
+/** RF-TAR-CHORE-001, -004 to -007. @param active series the family already has. */
+export const createChore = (work: Work, active: number, input: ChoreInput): string => {
+  assertAdult(work.actor);
+  const { assignment, reminder } = input;
+  const [date, time, recurrence] = [input.date ?? null, input.time ?? null, input.recurrence ?? null];
+  if (assignment.kind !== 'open') for (const id of assignment.memberIds) activeMember(work.directory, id);
+  checkChore({ assignment, date, time, recurrence, reminder });
   return create(work, active, input, {
     type: 'chore',
     assignment,
-    date: date ?? null,
+    date,
     time: time ? new Date(time).toISOString() : null,
     dayParts: [],
-    recurrence: recurrence ?? null,
-    reminder: time ? (input.reminder ?? true) : false,
+    recurrence,
+    reminder: time ? (reminder ?? true) : false,
   });
 };

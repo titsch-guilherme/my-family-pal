@@ -7,6 +7,7 @@ import {
   canCompleteOn,
   CORRECTION_DAYS,
   daysBetween,
+  detailsOf,
   holderOf,
   isDayCompleted,
   mayMark,
@@ -14,8 +15,7 @@ import {
   occurrenceOf,
   OPEN,
   occurrencesOf,
-  stateOn,
-  viewOf,
+  showOn,
   type Occurrence,
   type OccurrenceView,
   type TaskMark,
@@ -43,16 +43,10 @@ const save = (work: Work, o: Occurrence, mark: TaskMark | undefined, patch: Part
 };
 
 /** The occurrence as the answer shows it, on the day it now belongs to. */
-const answer = (work: Work, window: Window, o: Occurrence, day: string): OccurrenceView => {
-  const now = work.window(window);
-  const mark = now.marks.get(o.key);
-  const candidates = [day, window.today, o.date ?? window.today];
-  const shown = candidates.find((d) => stateOn(o, mark, d, window.today)) ?? day;
-  return viewOf(o, stateOn(o, mark, shown, window.today) ?? 'todo', shown, now, work.actor);
-};
+const answer = (work: Work, window: Window, o: Occurrence, day: string): OccurrenceView => showOn(o, day, work.window(window), work.actor);
 
 /** Moves the chain to its next link, counted from the day this one was handled (RN-TAR-CHORE-011). */
-const advance = (work: Work, o: Occurrence, date: string): TaskMark['previousLink'] => {
+export const advance = (work: Work, o: Occurrence, date: string): TaskMark['previousLink'] => {
   const { chain, series } = o;
   if (!chain || series.recurrence?.mode !== 'afterCompletion') return null;
   const next = { n: chain.link.n + 1, date: afterDelay(date, series.recurrence.delay) };
@@ -73,7 +67,7 @@ const goBack = (work: Work, window: Window, o: Occurrence, previous: TaskMark['p
 };
 
 /** A chore that does not repeat leaves the list of active ones when everybody did theirs, and comes back if one is undone. */
-const settle = (work: Work, window: Window, series: TaskSeries): void => {
+export const settle = (work: Work, window: Window, series: TaskSeries): void => {
   if (series.recurrence) return;
   const { marks } = work.window(window);
   const finished = occurrencesOf(series, window.directory, window.today, window.today, window.today).every((o) => marks.get(o.key)?.completion);
@@ -130,7 +124,7 @@ export const complete = (work: Work, window: Window, input: CompleteInput): Comp
     work.put({ kind: 'DAYDONE', id: dayId, completedAt });
     work.emit('TaskDayCompleted', { memberId: countsFor, date }, o.series.id);
   }
-  return { occurrence: answer(work, window, o, date), alreadyDone: false, starsEarned: o.series.stars, dayCompleted };
+  return { occurrence: answer(work, window, o, date), alreadyDone: false, starsEarned: detailsOf(o).stars, dayCompleted };
 };
 
 /** RF-TAR-QUADRO-005 C02: back to what it was before; undoing twice changes nothing. */
@@ -143,7 +137,7 @@ export const reopen = (work: Work, window: Window, key: string): { occurrence: O
   save(work, o, mark, { completion: null, previousLink: null });
   settle(work, window, o.series);
   work.emit('TaskOccurrenceReopened', { occurrenceKey: key }, o.series.id);
-  return { occurrence: answer(work, window, o, date), starsReversed: o.series.stars };
+  return { occurrence: answer(work, window, o, date), starsReversed: detailsOf(o).stars };
 };
 
 /** RF-TAR-QUADRO-006: only a repeated task, and only an occurrence nobody handled and whose time did not end. */
@@ -161,7 +155,7 @@ export const skip = (work: Work, window: Window, key: string): { occurrence: Occ
 };
 
 /** The day of a routine is over, or the next cycle of a chore started. */
-const hasEnded = (o: Occurrence, today: string): boolean =>
+export const hasEnded = (o: Occurrence, today: string): boolean =>
   o.series.type === 'routine' ? (o.date as string) < today : o.closesOn !== null && o.closesOn <= today;
 
 /** RF-TAR-QUADRO-006 C02: a skip can be undone until another occurrence starts (RN-TAR-QUADRO-014). */

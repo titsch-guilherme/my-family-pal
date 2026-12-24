@@ -1,6 +1,7 @@
-import { actingMember, assertToday, loadWindow, type AnyDoc, type Window } from '@mfp/servico-tarefas-e-calendario-shared';
+import { actingMember, assertToday, loadWindow, occurrencesOf, parseKey, type AnyDoc, type Window } from '@mfp/servico-tarefas-e-calendario-shared';
 import type { Actor, CommandOutput, IdempotencyContext } from '@mfp/service-kit';
 import { ConflictError, ForbiddenError } from '@mfp/service-kit/errors';
+import * as changes from '../domain/changes.ts';
 import * as marks from '../domain/marks.ts';
 import * as tasks from '../domain/tasks.ts';
 import { versionsOf } from '../domain/versions.ts';
@@ -23,13 +24,15 @@ export interface CommandEnvelope {
 }
 
 const MAX_ATTEMPTS = 3;
+const LAST_DAY = '9999-12-31';
 
 interface Outcome {
   readonly aggregateId: string;
-  readonly result: object;
+  readonly result?: object;
 }
 
 type Fam = { readonly familyId: string };
+type OnSeries = Fam & { readonly seriesId: string; readonly occurrenceKey?: string; readonly today: string };
 type OnOccurrence = Fam & { readonly occurrenceKey: string; readonly today: string };
 
 /**
@@ -54,7 +57,7 @@ const run = async <R>(
     const { aggregateId, result } = apply(work, read);
     const change = work.change();
     const versions = versionsOf(change);
-    const output: CommandOutput = { aggregateId, result, ...(versions.length > 0 ? { versions } : {}) };
+    const output: CommandOutput = { aggregateId, ...(result ? { result } : {}), ...(versions.length > 0 ? { versions } : {}) };
     try {
       const meta = { correlationId: envelope.correlationId, traceparent: envelope.traceparent, causationId: idempotency.key, actorType: actor.type };
       await repo.commit({ familyId, change, meta, idempotency: idempotency.recordFor(output) });
@@ -75,7 +78,7 @@ export const createCommandHandlers = (deps: CommandDeps) => {
       deps,
       env,
       familyId,
-      async () => ({ docs: [], read: (await repo.activeTasks(familyId)).length }),
+      async () => ({ docs: [], read: (await repo.activeTasks(familyId)).filter((t) => t.endsBefore === null).length }),
       (work, active) => {
         const seriesId = create(work, active);
         return { aggregateId: seriesId, result: { seriesId } };
@@ -97,14 +100,40 @@ export const createCommandHandlers = (deps: CommandDeps) => {
           repo.get(familyId, 'TASK', seriesId),
           ...directory.members.filter((m) => m.status === 'active').map((m) => repo.get(familyId, 'DAYDONE', `${today}~${m.memberId}`)),
         ]);
-        const read: Window = series ? { ...board, tasks: new Map([...board.tasks, [series.id, series]]) } : board;
+        const read: Window = series && !series.deleted ? { ...board, tasks: new Map([...board.tasks, [series.id, series]]) } : board;
         return { docs: [...read.tasks.values(), ...read.marks.values(), ...days.filter((d) => d !== undefined)], read };
       },
       (work, window) => ({ aggregateId: seriesId, result: apply(work, window) }),
     );
   };
 
+  /** A change to a series: reads it with every mark from the occurrence on, which the change may have to leave alone. */
+  const onSeries = (env: CommandEnvelope, body: OnSeries, apply: (work: Work, window: Window) => object | undefined) => {
+    assertToday(body.today, clock.now());
+    const { familyId, seriesId, occurrenceKey, today } = body;
+    const date = (occurrenceKey && parseKey(occurrenceKey)?.date) || today;
+    return run(
+      deps,
+      env,
+      familyId,
+      async (directory) => {
+        const [series, ahead] = await Promise.all([repo.get(familyId, 'TASK', seriesId), repo.marksBetween(familyId, date < today ? date : today, LAST_DAY)]);
+        const keys = series ? occurrencesOf(series, directory, today, today, today).map((o) => o.key) : [];
+        const byKey = await repo.marks(familyId, [...new Set([...keys, ...(occurrenceKey ? [occurrenceKey] : [])])]);
+        const own = [...ahead, ...byKey].filter((m) => m.seriesId === seriesId);
+        const read: Window = { directory, from: today, to: today, today, tasks: new Map(series ? [[seriesId, series]] : []), marks: new Map(own.map((m) => [m.id, m])) };
+        return { docs: [...read.tasks.values(), ...read.marks.values()], read };
+      },
+      (work, window) => {
+        const result = apply(work, window);
+        return { aggregateId: seriesId, ...(result ? { result } : {}) };
+      },
+    );
+  };
+
   return {
+    updateTask: (env: CommandEnvelope, body: OnSeries & changes.UpdateInput) => onSeries(env, body, (work, window) => changes.updateTask(work, window, body)),
+    deleteTask: (env: CommandEnvelope, body: OnSeries & changes.DeleteInput) => onSeries(env, body, (work, window) => void changes.deleteTask(work, window, body)),
     createRoutine: (env: CommandEnvelope, body: Fam & tasks.RoutineInput) => createTask(env, body.familyId, (work, active) => tasks.createRoutine(work, active, body)),
     createChore: (env: CommandEnvelope, body: Fam & tasks.ChoreInput) => createTask(env, body.familyId, (work, active) => tasks.createChore(work, active, body)),
     completeTaskOccurrence: (env: CommandEnvelope, body: OnOccurrence & marks.CompleteInput) => onOccurrence(env, body, (work, window) => marks.complete(work, window, body)),
