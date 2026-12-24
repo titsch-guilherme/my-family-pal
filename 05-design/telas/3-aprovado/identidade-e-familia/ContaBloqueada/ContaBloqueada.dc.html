@@ -99,10 +99,10 @@ class Component extends DCLogic {
       theme, themes, size, sizes, state,
       states: defs.map(([id, label]) => ({ id, label })),
       onState: (e) => this.setState({ state: e.target.value }),
-      tbc: ({ padrao: 'IDF-P-33, IDF-P-34' })[state] || '',
+      tbc: '',
       isCopied: state === 'copiado',
       copy: () => this.setState({ state: 'copiado' }),
-      loginHref: '../../../3-aprovado/identidade-e-familia/Login/Login.dc.html?size=' + size + '&theme=' + theme
+      loginHref: '../Login/Login.dc.html?size=' + size + '&theme=' + theme
     };
   }
 }

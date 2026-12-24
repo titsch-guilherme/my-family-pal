@@ -1,13 +1,13 @@
 ---
 id: ESP-RF-IDF-AUTH-012-app-ios
 status: a fazer   # a fazer | em implementação | implementada | a atualizar | obsoleta
-prontidao: bloqueada   # gerado
+prontidao: pronta   # gerado
 responsavel: 
 rf: RF-IDF-AUTH-012
 componente: app-ios
 deriva_de: [01-requisitos-funcionais/01-identidade-e-familia/capacidades/autenticacao-google/historias-de-usuario, 10-revisoes-de-requisitos/01-identidade-e-familia]
 afeta: [app-ios]
-base: a9aa2fa3744410bb
+base: fa86aa35cf3d4e2e
 atualizado: 2026-12-24
 ---
 
@@ -24,13 +24,13 @@ _Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numer
 
 | Verificação | Situação | Detalhe |
 |---|---|---|
-| RF aprovado na revisão (sem mudança depois) | ⛔ | sem decisão registrada |
-| Auditoria de prontidão do RF | ⛔ | Requisito aprovado: status `proposto`; Casos de teste com camada: a aprovar; cenários por camada: Unitário 5, Mockado 4, Screenshot 2; Telas aprovadas: ContaBloqueada (em revisão) |
-| Telas em `3-aprovado` | ⛔ | fora de 3-aprovado: ContaBloqueada |
+| RF aprovado na revisão (sem mudança depois) | ✅ | aprovado na rodada 2026-12-24-r33 (2026-12-24) |
+| Auditoria de prontidão do RF | ✅ | sem falhas |
+| Telas em `3-aprovado` | ✅ | ContaBloqueada |
 | Componentes do design system em `3-aprovado` | ✅ | 4 componentes |
-| Perguntas em aberto ligadas ao RF | ⛔ | abertas: IDF-P-33, IDF-P-34 |
+| Perguntas em aberto ligadas ao RF | ✅ | todas decididas: IDF-P-33, IDF-P-34 |
 
-**Bloqueada:** resolva os itens ⛔ antes de começar.
+**Pronta.**
 
 ## 2. Onde implementar
 
@@ -47,7 +47,7 @@ Sem contrato próprio. Matriz: — (recusa `403 account-blocked` de qualquer con
 
 | Tela | Estados (`?state=`) | Tamanhos (`?size=`) | Protótipo | Etapa |
 |---|---|---|---|---|
-| [ContaBloqueada](../../../../05-design/telas/2-em-revisao/identidade-e-familia/ContaBloqueada/README.md) | `padrao`, `copiado` | compact, medium, expanded, large | [ContaBloqueada.dc.html](../../../../05-design/telas/2-em-revisao/identidade-e-familia/ContaBloqueada/ContaBloqueada.dc.html) | 2-em-revisao |
+| [ContaBloqueada](../../../../05-design/telas/3-aprovado/identidade-e-familia/ContaBloqueada/README.md) | `padrao`, `copiado` | compact, medium, expanded, large | [ContaBloqueada.dc.html](../../../../05-design/telas/3-aprovado/identidade-e-familia/ContaBloqueada/ContaBloqueada.dc.html) | 3-aprovado |
 
 **Estrutura por tamanho** (medida no protótipo aprovado, no estado mais comum de cada tamanho; "Protótipo que vale" vem do `design_por_tamanho` do roteiro de captura. Abra o protótipo com `?size=` para ver o desenho):
 
@@ -99,8 +99,8 @@ Variante no código: parâmetro do inicializador (enum `Variant`/`Size` na ficha
 | Regra | Texto |
 |---|---|
 | `RN-IDF-AUTH-013` | **Quando a tela de conta bloqueada aparece:** quando qualquer serviço recusa um pedido por conta bloqueada (`403` com o código `account-blocked`) ou quando o login ou a renovação da sessão é recusado por esse motivo. Vale em qualquer tela, inclusive no aceite de convite e no assistente. Nenhuma outra recusa leva a ela. No login, o bloqueio só é dito depois que a pessoa prova quem é: com senha errada, vale a mensagem de sempre (`RN-IDF-SENHA-*`). Se o dispositivo só fica sabendo que a sessão terminou, vale `RF-IDF-AUTH-006`, e a tela aparece quando a pessoa tenta entrar. Sem conexão, o app ainda não sabe do bloqueio e segue as regras de [dados e conexão](../../../../00-compartilhado/capacidades/dados-e-conexao/README.md) até a primeira resposta de um serviço. |
-| `RN-IDF-AUTH-014` | **O que a tela diz:** é uma só para conta e família bloqueadas, para adulto e para dependente com conta. Diz que a conta está bloqueada, que os dados continuam guardados e que o suporte atende em `support@my-family-pal.com`, inclusive para pedir uma cópia dos dados ou a exclusão da conta, que a pessoa bloqueada não consegue fazer pelo app. Não mostra o motivo do bloqueio nem se ele é da família: isso fica com o suporte `[sugestão IDF-P-33]`. |
-| `RN-IDF-AUTH-015` | **O que acontece no dispositivo:** ao saber do bloqueio, o app encerra a sessão e apaga os dados da família guardados ali, como em "Sair da conta" (`RN-IDF-AUTH-007`), inclusive o que ainda não tinha sido enviado `[sugestão IDF-P-34]`. No servidor nada é apagado. Depois do desbloqueio, a pessoa entra de novo. |
+| `RN-IDF-AUTH-014` | **O que a tela diz:** é uma só para conta e família bloqueadas, para adulto e para dependente com conta. Diz que a conta está bloqueada, que os dados continuam guardados e que o suporte atende em `support@my-family-pal.com`, inclusive para pedir uma cópia dos dados ou a exclusão da conta, que a pessoa bloqueada não consegue fazer pelo app. Não mostra o motivo do bloqueio nem se ele é da família: isso fica com o suporte `(decidido em 2026-12-24, IDF-P-33)`. |
+| `RN-IDF-AUTH-015` | **O que acontece no dispositivo:** ao saber do bloqueio, o app encerra a sessão e apaga os dados da família guardados ali, como em "Sair da conta" (`RN-IDF-AUTH-007`), inclusive o que ainda não tinha sido enviado `(decidido em 2026-12-24, IDF-P-34)`. No servidor nada é apagado. Depois do desbloqueio, a pessoa entra de novo. |
 
 Fonte: [regras de negócio da capacidade](../../../../01-requisitos-funcionais/01-identidade-e-familia/capacidades/autenticacao-google/regras-de-negocio/README.md).
 
@@ -146,7 +146,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | RN | `RN-IDF-AUTH-013` | `43280ec51b8c9ba9` |
 | RN | `RN-IDF-AUTH-014` | `acdfd8049b3d3ac3` |
 | RN | `RN-IDF-AUTH-015` | `c96cb75998196539` |
-| Tela | `identidade-e-familia/ContaBloqueada` | `2bb710531e59f58b` |
+| Tela | `identidade-e-familia/ContaBloqueada` | `f1270212df8a6728` |
 | Componente | `Button` | `14619664fcc3d575` |
 | Componente | `EmptyState` | `e81b481a75b072a7` |
 | Componente | `IconButton` | `9f61e15a74322502` |
@@ -165,3 +165,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 |---|---|---|
 | 2026-12-24 | criada | gerada a partir do RF aprovado |
 | 2026-12-24 | base alterada | RN `RN-IDF-AUTH-013` (3a6cb97f→43280ec5) |
+| 2026-12-24 | base alterada | Tela `identidade-e-familia/ContaBloqueada` (2bb71053→f1270212) |

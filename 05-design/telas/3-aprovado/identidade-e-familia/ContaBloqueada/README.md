@@ -1,11 +1,12 @@
 ---
 id: TELA-IDF-CONTABLOQUEADA
-status: proposto
+status: aprovado
 modulo: identidade-e-familia
 componentes: [Button, IconButton, EmptyState, Snackbar]
 deriva_de: [01-requisitos-funcionais/01-identidade-e-familia, 05-design/telas/identidade-e-familia.md]
 afeta: [app-android, app-ios, web-app]
 atualizado: 2026-12-24
+aprovado_em: 2026-12-24
 ---
 
 # 21. Conta bloqueada
@@ -22,7 +23,7 @@ Protótipo: [`ContaBloqueada.dc.html`](ContaBloqueada.dc.html) (abrir por um ser
 
 Ocupa o app inteiro, sem TopBar, TabBar nem NavigationRail, nas três plataformas. Ao abrir, o foco do leitor de tela vai para o título.
 
-Substitui o estado `bloqueada` da [Login](../../../3-aprovado/identidade-e-familia/Login/README.md), que mostra só um aviso e é anterior à BKO-P-23. O estado sai da Login quando esta tela for aprovada (DIV-1660).
+Substituiu o estado `bloqueada` da [Login](../Login/README.md), que mostrava só um aviso e era anterior à BKO-P-23 (DIV-1660).
 
 Visão do módulo, rastreabilidade e pontos a confirmar: [`identidade-e-familia.md`](../../../identidade-e-familia.md).
 
@@ -30,4 +31,4 @@ Visão do módulo, rastreabilidade e pontos a confirmar: [`identidade-e-familia.
 
 - Todos os componentes acima estão em `design-system/componentes/3-aprovado/`.
 - Os estados cobrem o requisito citado, nos temas claro e escuro.
-- As perguntas IDF-P-33 e IDF-P-34 foram decididas ou aceitas como estão.
+- As perguntas IDF-P-33 e IDF-P-34 foram decididas na r33.
