@@ -9,5 +9,6 @@ status: ativo
 - Campo combinado para o bloqueio, que as ações vão gravar: `block { since, by, reasonCategory }`.
 - **Telas:** prontas em branch local, com os protótipos das fichas alinhados aos requisitos (DIV-1400, DEC-1400) e a r20 aprovada pelo responsável em 2026-12-24 11:42 UTC. Entram no PR seguinte.
 - 2026-12-24 12:55 UTC: `main` trazida com o `@mfp/admin-kit` (PR 523); o PR deste serviço fica pronto para revisão.
-- **Falta:** o PR das telas, revelar dado sensível, a linha do tempo, os dados do membro por módulo e as jornadas E2E.
+- **Revelar e dados do membro, nos serviços:** `AdminRevealSensitiveData` na identidade (dois passos, 30 minutos, evento `SensitiveDataRevealed`) e `AdminGetMemberData` na alimentação e na saúde, que guardam a cópia da revelação (DEC-1410, a revisar pelo responsável). As telas vêm nos PRs seguintes.
+- **Falta:** os PRs das telas e da linha do tempo e as jornadas E2E.
 - Faixa desta frente: 1400 a 1419 para DEC, DIV e PQ; rodadas r20 a r29.

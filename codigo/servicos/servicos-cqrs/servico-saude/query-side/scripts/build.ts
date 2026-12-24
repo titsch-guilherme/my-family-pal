@@ -14,6 +14,7 @@ const banner = [
 
 const functions = {
   'query-api': 'src/main/lambda.ts',
+  'admin-query': 'src/main/admin-lambda.ts',
   projector: 'src/main/projector-lambda.ts',
 } as const;
 
