@@ -179,7 +179,7 @@
     },
     "web:admin-audit": {
       "plataforma": "web",
-      "arquivo": "codigo/apps/web-admin-app/src/app/audit/texts.generated.ts"
+      "arquivo": "codigo/apps/web-admin-app/src/modules/audit/adapters/inbound/ui/texts.generated.ts"
     }
   },
   "grupos": {
@@ -23459,7 +23459,8 @@
       "destinos": [
         "web:admin-users-families",
         "web:admin-assistant",
-        "web:admin-operators"
+        "web:admin-operators",
+        "web:admin-audit"
       ]
     },
     "ops.reasonSupport": {
@@ -23468,7 +23469,8 @@
       "destinos": [
         "web:admin-users-families",
         "web:admin-assistant",
-        "web:admin-operators"
+        "web:admin-operators",
+        "web:admin-audit"
       ]
     },
     "ops.reasonPrivacy": {
@@ -23477,7 +23479,8 @@
       "destinos": [
         "web:admin-users-families",
         "web:admin-assistant",
-        "web:admin-operators"
+        "web:admin-operators",
+        "web:admin-audit"
       ]
     },
     "ops.reasonAbuse": {
@@ -23486,7 +23489,8 @@
       "destinos": [
         "web:admin-users-families",
         "web:admin-assistant",
-        "web:admin-operators"
+        "web:admin-operators",
+        "web:admin-audit"
       ]
     },
     "ops.reasonDataCorrection": {
@@ -23495,7 +23499,8 @@
       "destinos": [
         "web:admin-users-families",
         "web:admin-assistant",
-        "web:admin-operators"
+        "web:admin-operators",
+        "web:admin-audit"
       ]
     },
     "ops.reasonOther": {
@@ -23504,7 +23509,8 @@
       "destinos": [
         "web:admin-users-families",
         "web:admin-assistant",
-        "web:admin-operators"
+        "web:admin-operators",
+        "web:admin-audit"
       ]
     },
     "ops.reasonRequired": {
@@ -23514,7 +23520,8 @@
         "web:admin-users-families",
         "web:admin-catalog",
         "web:admin-assistant",
-        "web:admin-operators"
+        "web:admin-operators",
+        "web:admin-audit"
       ]
     },
     "ops.passkeyRequired": {
@@ -23867,7 +23874,8 @@
         "web:admin-users-families",
         "web:admin-catalog",
         "web:admin-assistant",
-        "web:admin-operators"
+        "web:admin-operators",
+        "web:admin-audit"
       ]
     },
     "ops.envDev": {
@@ -27624,6 +27632,13 @@
       "destinos": [
         "web:admin-audit"
       ]
+    },
+    "opsAudit.exportTooLarge": {
+      "destinos": [
+        "web:admin-audit"
+      ],
+      "en-US": "The file would have more than 50,000 events. Choose a shorter period or another filter.",
+      "pt-BR": "O arquivo teria mais de 50.000 eventos. Escolha um período menor ou outro filtro."
     },
     "opsAudit.loadMore": {
       "en-US": "Load more",

@@ -2,6 +2,7 @@ import { Button, EmptyState } from '@mfp/ui';
 import { useSessionProvider } from '@mfp/web-auth/react';
 import { useQueryClient } from '@tanstack/react-query';
 import { createContext, useCallback, useContext, useEffect, type ReactNode } from 'react';
+import { AuditProvider } from '../modules/audit/index.ts';
 import { hasAnyRole, useActivityLog, useOperatorAccess, useSessionWatch, type Operator, type OperatorRole, type SharedEnd } from '../modules/operator-access/index.ts';
 import { AccessScreen } from './AccessScreen.tsx';
 import { sessionNotice } from './session-notice.ts';
@@ -44,7 +45,13 @@ export function OperatorGate(props: { readonly children?: ReactNode }) {
     if (refused) void signOut();
   }, [refused, signOut]);
 
-  if (operator) return <OperatorContext.Provider value={operator}>{props.children}</OperatorContext.Provider>;
+  if (operator) {
+    return (
+      <OperatorContext.Provider value={operator}>
+        <AuditProvider roles={operator.roles}>{props.children}</AuditProvider>
+      </OperatorContext.Provider>
+    );
+  }
   if (access?.status === 'inactive') {
     return (
       <AccessScreen role="alert" title={t.opsLogin.noAccessTitle} body={t.opsLogin.noAccessBody}>
