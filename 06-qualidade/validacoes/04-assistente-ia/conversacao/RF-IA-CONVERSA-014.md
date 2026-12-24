@@ -101,6 +101,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | Execução | Data | SHA | Onde | Resultado | Registro e evidência |
 |---|---|---|---|---|---|
 | E1 | 2026-12-24 | `1a3142d5` | Local Linux (nuvem): Vitest (assistant 122, ui-web 121) e capturas no Chromium (48, 44 comparadas) | passou | PR titsch-guilherme/my-family-pal#522; anexos em `06-qualidade/auditorias-de-desenvolvimento/04-assistente-ia/_local/` |
+| E2 | 2026-12-24 | `6337adb24` | dev (deploy `17eed2c7`), pela sonda `sonda-foto.mjs` e pelo cliente do web, num Chromium | passou, sem a resposta do modelo | envio assinado ao S3 200; leitura sem assinatura e tamanho diferente do declarado 403; 11 MB e PDF 400; a mesma foto pela segunda vez dá `assistant.photo.unreadable`; o pedido com foto termina em `assistant.unavailable.title`, porque o Bedrock está bloqueado na conta |
 
 ## 3. RNF verificados junto
 
@@ -125,3 +126,4 @@ Cenários removidos da história. A linha sai da tabela 1 e fica aqui com a últ
 
 - O serviço está pronto; a parte das telas entra com os PRs do web e dos apps nativos. O teste com o modelo real espera a liberação da conta na AWS.
 - C05: o teste do serviço prova só a busca do alimento pelo nome lido. O botão "Ler código de barras" (`RN-IA-CONVERSA-019` c, ação `open_barcode_scanner` do contrato) ainda não é enviado pelo serviço (revisão do PR 510).
+- A E2 achou um defeito que os testes não viam: o cliente do web lia a resposta do command por fora do envelope (`result`), e a foto não subia. Corrigido no `6337adb24`, com o envelope real nos testes. O filtro de imagem e a leitura da foto seguem sem prova até o modelo ser liberado.
