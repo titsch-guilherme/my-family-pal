@@ -17,7 +17,7 @@ import type { EnvConfig } from '../../envs/_schema.ts';
 import { serviceDist } from '../paths.ts';
 import { SERVICE } from './alimentacao-data-stack.ts';
 import { eventSource, outboxRelay, projectorQueue, pseudonymSecretAccess, serviceAlarms, serviceFunctions, serviceRoutes, type ServiceFunctionFactory } from './cqrs-service.ts';
-import { grantManagement, managementRoutes, managementVariables, type ManagementAccess, type ManagementOperations } from './management-access.ts';
+import { grantManagement, managementRoutes, managementVariables, type ManagementAccess, type ManagementFunctions } from './management-access.ts';
 import type { AlarmTarget } from '../observability/alarms.ts';
 
 export interface AlimentacaoStackProps extends StackProps {
@@ -36,7 +36,7 @@ export interface AlimentacaoStackProps extends StackProps {
 
 const SLUG = 'nutrition';
 /** Served by the operators' functions of the base catalog; the families' functions keep the rest of the slug. */
-const BASE_CATALOG_OPERATIONS: ManagementOperations = {
+const BASE_CATALOG_OPERATIONS: NonNullable<ManagementFunctions['operations']> = {
   commands: ['AdminUpdateBaseFood'],
   queries: ['AdminGetBaseFood', 'AdminSearchBaseFoods'],
 };
@@ -146,6 +146,6 @@ export class AlimentacaoStack extends Stack {
       );
     allow(command, ['GetItem', 'PutItem', 'DeleteItem'], ['CATALOG#*', 'IDEMP#*']);
     allow(query, ['GetItem', 'BatchGetItem', 'Query'], ['CATALOG#*']);
-    managementRoutes(management, SLUG, { command, query }, BASE_CATALOG_OPERATIONS);
+    managementRoutes(management, SLUG, { command, query, operations: BASE_CATALOG_OPERATIONS });
   }
 }

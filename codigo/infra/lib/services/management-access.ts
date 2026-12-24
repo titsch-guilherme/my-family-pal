@@ -42,27 +42,26 @@ export const grantManagement = (fn: lambda.Function, side: 'command' | 'query', 
   key.grantEncryptDecrypt(fn);
 };
 
-/** The operations of a function that shares its slug with others: each one gets a route of its own, which wins over `{name}`. */
-export interface ManagementOperations {
-  readonly commands: readonly string[];
-  readonly queries: readonly string[];
+/** The functions a service has for its operators, and the exact operations of each side when it is not all of them. */
+export interface ManagementFunctions {
+  readonly command?: lambda.IFunction;
+  readonly query?: lambda.IFunction;
+  /** Without it the functions answer `{name}`; an exact route wins over `{name}`, so two pairs can share a slug. */
+  readonly operations?: { readonly commands: ReadonlyArray<string>; readonly queries: ReadonlyArray<string> };
 }
 
-/**
- * `/api/<slug>/v1/{commands,queries}/{name}` of the management API, for the functions a service has for its operators.
- * With `operations`, one exact route for each of them instead, so two pairs of functions can serve the same slug.
- */
-export const managementRoutes = (
-  { api, authorizer }: ManagementAccess,
-  slug: string,
-  { command, query }: { readonly command?: lambda.IFunction; readonly query?: lambda.IFunction },
-  operations?: ManagementOperations,
-): void => {
-  const add = (side: 'commands' | 'queries', method: apigw.HttpMethod, id: string, fn: lambda.IFunction) => {
-    // One integration per function: the name tells apart the pairs that share a slug.
-    const integration = new HttpLambdaIntegration(operations ? `${fn.node.id}Integration` : id, fn);
-    for (const name of operations?.[side] ?? ['{name}']) api.addRoutes({ path: `/api/${slug}/v1/${side}/${name}`, methods: [method], integration, authorizer });
-  };
-  if (command) add('commands', apigw.HttpMethod.POST, 'AdminCommandIntegration', command);
-  if (query) add('queries', apigw.HttpMethod.GET, 'AdminQueryIntegration', query);
+/** `/api/<slug>/v1/{commands,queries}/{name}` of the management API. */
+export const managementRoutes = ({ api, authorizer }: ManagementAccess, slug: string, { command, query, operations }: ManagementFunctions): void => {
+  const { commands, queries } = operations ?? { commands: ['{name}'], queries: ['{name}'] };
+  const route = (side: string, name: string, method: apigw.HttpMethod, integration: HttpLambdaIntegration) =>
+    api.addRoutes({ path: `/api/${slug}/v1/${side}/${name}`, methods: [method], integration, authorizer });
+  const suffix = operations ? 'OperationIntegration' : 'Integration';
+  if (command) {
+    const integration = new HttpLambdaIntegration(`AdminCommand${suffix}`, command);
+    for (const name of commands) route('commands', name, apigw.HttpMethod.POST, integration);
+  }
+  if (query) {
+    const integration = new HttpLambdaIntegration(`AdminQuery${suffix}`, query);
+    for (const name of queries) route('queries', name, apigw.HttpMethod.GET, integration);
+  }
 };

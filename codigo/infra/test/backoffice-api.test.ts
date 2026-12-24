@@ -10,10 +10,10 @@ import { DataStack } from '../lib/data-stack.ts';
 import { BackofficeDataStack } from '../lib/services/backoffice-data-stack.ts';
 import { BackofficeStack } from '../lib/services/backoffice-stack.ts';
 import { serviceFunctions } from '../lib/services/cqrs-service.ts';
-import { grantManagement, managementRoutes, managementVariables, type ManagementOperations } from '../lib/services/management-access.ts';
+import { grantManagement, managementRoutes, managementVariables, type ManagementFunctions } from '../lib/services/management-access.ts';
 import { serviceDist } from '../lib/paths.ts';
 
-const synth = (overrides: Partial<EnvConfig> = {}, withService = false, operations?: ManagementOperations) => {
+const synth = (overrides: Partial<EnvConfig> = {}, withService = false, operations?: ManagementFunctions['operations']) => {
   const config: EnvConfig = { ...dev, account: '111111111111', ...overrides };
   if (!config.backoffice) throw new Error('dev has a backoffice.');
   const env = { account: config.account, region: config.region };
@@ -32,7 +32,7 @@ const synth = (overrides: Partial<EnvConfig> = {}, withService = false, operatio
   grantManagement(command, 'command', api.management);
   grantManagement(query, 'query', api.management);
   if (withService) managementRoutes(api.management, 'family', { command, query });
-  if (operations) managementRoutes(api.management, 'family', { command: fn('CatalogCommand', code, 'index.handler', {}), query: fn('CatalogQuery', code, 'index.handler', {}) }, operations);
+  if (operations) managementRoutes(api.management, 'family', { command: fn('CatalogCommand', code, 'index.handler', {}), query: fn('CatalogQuery', code, 'index.handler', {}), operations });
   return { api: Template.fromStack(api), tables: Template.fromStack(tables), service: Template.fromStack(service) };
 };
 
