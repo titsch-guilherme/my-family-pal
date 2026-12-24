@@ -1,14 +1,17 @@
+import type { Chosen } from './choice.ts';
 import type { SuggestionId } from './suggestions.ts';
 import type { WorkoutContext } from './workout.ts';
 
 export type Locale = 'pt-BR' | 'en-US';
 
-/** Input of CMD-SendMessage this version answers; choice comes with its own capability. */
+/** Input of CMD-SendMessage. */
 export interface MessageRequest {
   readonly conversationId?: string;
   readonly clientMessageId: string;
   readonly text?: string;
   readonly suggestionId?: string;
+  /** A touch on one of the buttons of a question. */
+  readonly choice?: Chosen;
   /** Photo sent before to the address of CMD-CreateAttachmentUpload. */
   readonly attachmentId?: string;
   readonly locale: Locale;

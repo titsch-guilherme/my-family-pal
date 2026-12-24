@@ -76,7 +76,7 @@ const updateOf = async (read: Read, args: Args, context: ToolContext): Promise<C
   const known = menu.meals.find((each) => each.recipeId === recipeId)?.recipeName;
   const name = isSame ? (before?.recipeName ?? '') : (known ?? (await read<{ name: string }>('nutrition', 'GetRecipe', { recipeId })).name);
   const members = servings?.length ? (await read<{ items: ReadonlyArray<{ memberId: string; displayName: string }> }>('family', 'ListFamilyMembers')).items : [];
-  const portions = servings?.map((each) => `${members.find(({ memberId }) => memberId === each.memberId)?.displayName ?? '?'} ${portionLabel(each.servings, 'serving', locale)}`) ?? [];
+  const portions = servings?.map((each) => `${members.find(({ memberId }) => memberId === each.memberId)?.displayName ?? '?'} ${portionLabel(each.servings, 'serving', context)}`) ?? [];
   if (portions.some((portion) => portion.startsWith('? '))) return invalid('One of these people is not in the family.');
   const swap = before?.recipeName && !isSame ? `${before.recipeName} → ${name}` : name;
   return { title: 'menu.adjustMeal', name, isApproved: menu.status === 'approved', weekStart: menu.weekStart, lines: (label) => [`${slotLabel(slot, context, label)}: ${joined(swap, ...portions)}`] };

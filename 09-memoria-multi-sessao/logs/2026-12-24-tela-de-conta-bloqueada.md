@@ -1,5 +1,6 @@
 ---
 status: ativo
+resumo: "Tela de conta bloqueada (`RF-IDF-AUTH-012`): requisito, textos e protótipo aprovados na r33 do 01; falta implementar"
 ---
 # 2026-12-24: Tela de conta bloqueada (módulo 01)
 
