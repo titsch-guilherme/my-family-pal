@@ -3,6 +3,7 @@
 import { recomputeWithFoods, type Recipe } from '../domain/recipe.ts';
 import type { RecipeRef, RecipeUsage } from '../ports/recipe-usage.ts';
 import { ConcurrentUpdateError, type EventMetadata } from '../ports/write-store.ts';
+import { stable } from './apply-base-catalog.ts';
 import { loadFoods, putRecipe, recipeEvent, type RecipeDeps } from './recipe-commands.ts';
 
 export interface BaseFoodRecipesDeps extends Omit<RecipeDeps, 'directory'> {
@@ -11,9 +12,9 @@ export interface BaseFoodRecipesDeps extends Omit<RecipeDeps, 'directory'> {
 
 const MAX_ATTEMPTS = 3;
 
-/** What a person sees of a recipe that comes from its foods. */
+/** What a person sees of a recipe that comes from its foods, whatever the order of the keys: the table does not keep it. */
 const derived = ({ ingredients, perServing, nutrientsPerServing, partialNutrients, allergens, notForDiets }: Recipe): string =>
-  JSON.stringify([ingredients, perServing, nutrientsPerServing, partialNutrients, allergens, notForDiets]);
+  stable([ingredients, perServing, nutrientsPerServing, partialNutrients, allergens, notForDiets]);
 
 /** Answers how many recipes changed. Running it again changes nothing. */
 export const recomputeBaseFoodRecipes =

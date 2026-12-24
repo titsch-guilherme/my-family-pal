@@ -53,6 +53,18 @@ describe('RN-BKO-CATBASE-004: receitas que usam um item corrigido', () => {
     expect(await run(new Set([yogurt.foodId]), meta)).toBe(0);
   });
 
+  it('a ordem em que a tabela devolve os campos não conta como mudança', async () => {
+    const { add, run, store, recipe } = setUp({ per100: { ...yogurt.per100, proteinG: yogurt.per100.proteinG + 2 } });
+    add(FAMILY, 'r1', yogurt);
+    await run(new Set([yogurt.foodId]), meta);
+    // DynamoDB keeps the values of a map, not the order of its keys.
+    const reversed = (value: unknown): unknown =>
+      Array.isArray(value) ? value.map(reversed) : value && typeof value === 'object' ? Object.fromEntries(Object.entries(value).reverse().map(([key, inner]) => [key, reversed(inner)])) : value;
+    for (const [key, record] of store.records) store.records.set(key, { ...record, data: reversed(record.data) });
+    expect(await run(new Set([yogurt.foodId]), meta)).toBe(0);
+    expect(recipe('r1').version).toBe(2);
+  });
+
   it('uma medida que saiu do item continua valendo em gramas, e um item desativado continua na receita', async () => {
     const { add, run, recipe } = setUp({ measures: [], defaultMeasureId: null, active: false });
     add(FAMILY, 'r1', yogurt);
