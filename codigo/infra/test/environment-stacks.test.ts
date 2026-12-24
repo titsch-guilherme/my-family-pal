@@ -91,6 +91,8 @@ describe.each(['dev', 'prod'] as const)('environment app %s', (env) => {
 
   it('synthesizes with cdk-nag and has the service stacks', () => {
     expect(services.map((s) => s.name.replace(`mfp-${env}-`, '')).sort()).toEqual([
+      // Only in dev until the assistant opens in prod.
+      ...(env === 'dev' ? ['svc-agente'] : []),
       'svc-alimentacao',
       'svc-identidade-familia',
       'svc-lista-de-espera',
@@ -120,6 +122,37 @@ describe.each(['dev', 'prod'] as const)('environment app %s', (env) => {
     expect(new Set(routes.filter((r) => r.auth !== 'NONE').map((r) => r.auth))).toEqual(new Set(['JWT']));
     // Not vacuous: the services' command and query routes are there.
     expect(routes.filter((r) => r.auth === 'JWT').length).toBeGreaterThan(5);
+  });
+
+  it.runIf(env === 'dev')('svc-agente: streams the answers and refuses who has no session or scope', () => {
+    const stack = services.find((s) => s.name === 'mfp-dev-svc-agente')!;
+    const methods = ofType(stack, 'AWS::ApiGateway::Method').map(([, { Properties: p }]) => p as Record<string, unknown> & { Integration: Record<string, unknown> });
+    const open = methods.filter((m) => m['AuthorizationType'] === 'NONE');
+    expect(new Set(open.map((m) => `${String(m['HttpMethod'])} ${String(m.Integration['Type'])}`))).toEqual(new Set(['OPTIONS MOCK']));
+    const secured = methods.filter((m) => !open.includes(m));
+    expect(secured.map((m) => m['HttpMethod']).sort()).toEqual(['GET', 'POST']);
+    for (const method of secured) {
+      expect(method).toMatchObject({
+        AuthorizationType: 'COGNITO_USER_POOLS',
+        AuthorizationScopes: ['mfp-agent/chat'],
+        Integration: { ResponseTransferMode: 'STREAM', TimeoutInMillis: 90_000 },
+      });
+      expect(JSON.stringify(method.Integration['Uri'])).toContain('response-streaming-invocations');
+    }
+  });
+
+  it.runIf(env === 'dev')('svc-agente: reaches its own table and nothing of the other services', () => {
+    const stack = services.find((s) => s.name === 'mfp-dev-svc-agente')!;
+    const tables = statements(stack).filter((s) => actions(s).some((action) => action.startsWith('dynamodb:')));
+    expect(tables).toHaveLength(1);
+    expect(actions(tables[0]!)).not.toContain('dynamodb:Scan');
+    expect(JSON.stringify(tables[0]!.Resource).match(/mfp-dev-[a-z-]+/g)).toEqual(['mfp-dev-svc-agente-data', 'mfp-dev-svc-agente-data']);
+  });
+
+  it.runIf(env === 'dev')('the web origin lets the web-app call the API of the assistant', () => {
+    const preview = stacks.find((s) => s.name === 'mfp-dev-preview')!;
+    const [[, amplify]] = ofType(preview, 'AWS::Amplify::App') as [[string, Resource]];
+    expect(JSON.stringify(amplify.Properties?.['CustomHeaders'])).toMatch(/connect-src[^;]*dataplane[^;]*mfpdevagentapiid/i);
   });
 
   it.each(['svc-alimentacao', 'svc-identidade-familia', 'svc-lista-de-espera', 'svc-saude'])(

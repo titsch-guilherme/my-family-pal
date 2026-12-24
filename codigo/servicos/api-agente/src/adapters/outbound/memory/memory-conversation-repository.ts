@@ -38,12 +38,12 @@ export class MemoryConversationRepository implements ConversationRepository {
 
   delete(userId: string, conversationId: string): Promise<void> {
     this.#byUser.get(userId)?.delete(conversationId);
+    for (const [key, action] of this.#actions) if (key.startsWith(`${userId} `) && action.conversationId === conversationId) this.#actions.delete(key);
     return Promise.resolve();
   }
 
-  deleteAll(userId: string): Promise<void> {
-    this.#byUser.delete(userId);
-    return Promise.resolve();
+  async deleteAll(userId: string): Promise<void> {
+    for (const conversationId of [...(this.#byUser.get(userId)?.keys() ?? [])]) await this.delete(userId, conversationId);
   }
 
   findSent(userId: string, clientMessageId: string): Promise<SentRequest | undefined> {
