@@ -20,7 +20,7 @@ Requisito: [RF-BKO-VISAO-004](../../../../01-requisitos-funcionais/05-backoffice
 | `servico-identidade-familia` | [servico-identidade-familia.md](servico-identidade-familia.md) | a fazer | pronta |
 | `servico-alimentacao` | [servico-alimentacao.md](servico-alimentacao.md) | em implementação | pronta |
 | `servico-saude` | [servico-saude.md](servico-saude.md) | em implementação | pronta |
-| `web-admin-app` | [web-admin-app.md](web-admin-app.md) | a fazer | pronta |
+| `web-admin-app` | [web-admin-app.md](web-admin-app.md) | em implementação | pronta |
 
 ## Contratos (costura entre componentes)
 

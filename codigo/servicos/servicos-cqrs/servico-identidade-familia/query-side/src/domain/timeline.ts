@@ -54,9 +54,9 @@ const TYPE_OF = new Map(
   Object.entries(EVENTS).flatMap(([type, names]) => names.map((name) => [name, type as DomainEntryType] as const)),
 );
 
-/** Preferences of a screen, of no use to support; the end of an account or family erases its timeline. */
+/** Preferences of a screen and what the timeline has no words for yet; the end of an account or family erases its timeline. */
 export const LEFT_OUT: readonly string[] = [
-  'FavoriteItemSet', 'FoodMenuMealsSet', 'ShoppingListUpdated', 'MenuSetupGuideDismissed', 'MenuWarningsDismissed', 'FamilyDeleted', 'UserAccountDeleted',
+  'FavoriteItemSet', 'FoodMenuMealsSet', 'ShoppingListUpdated', 'ExerciseVideoSet', 'MenuSetupGuideDismissed', 'MenuWarningsDismissed', 'FamilyDeleted', 'UserAccountDeleted',
 ];
 
 /** What the timeline reads of the event of a service. */

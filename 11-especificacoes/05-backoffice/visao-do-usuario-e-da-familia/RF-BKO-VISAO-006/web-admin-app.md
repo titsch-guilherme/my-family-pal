@@ -1,13 +1,13 @@
 ---
 id: ESP-RF-BKO-VISAO-006-web-admin-app
-status: a fazer   # a fazer | em implementação | implementada | a atualizar | obsoleta
+status: em implementação   # a fazer | em implementação | implementada | a atualizar | obsoleta
 prontidao: pronta   # gerado
 responsavel: 
 rf: RF-BKO-VISAO-006
 componente: web-admin-app
 deriva_de: [01-requisitos-funcionais/05-backoffice/capacidades/visao-do-usuario-e-da-familia/historias-de-usuario, 10-revisoes-de-requisitos/05-backoffice]
 afeta: [web-admin-app]
-base: 0472b753298e0372
+base: cb7adf6fc0866400
 atualizado: 2026-12-24
 ---
 
@@ -203,7 +203,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Cenário | `Sem conteúdo sensível` | `5bb4f8c7ee6571e4` |
 | RN | `RN-BKO-VISAO-006` | `c40daf7a78f7f754` |
 | Contrato | `codigo/contratos/family/admin/queries/AdminGetFamilyTimeline.v1.json` | `d2f182949f4a61fa` |
-| Tela | `backoffice/FichaFamilia` | `00b9b8a57bfc62f4` |
+| Tela | `backoffice/FichaFamilia` | `f73e207e3e4e060e` |
 | Tela | `backoffice/FichaUsuario` | `b81ded374c2d4230` |
 | Componente | `Avatar` | `6401c9f0d21fa338` |
 | Componente | `Badge` | `ee6d5a9ea892e214` |
@@ -237,3 +237,5 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-24 | base alterada | Componente `Snackbar` (40edabe7→4043294f) |
 | 2026-12-24 | base alterada | Tela `backoffice/FichaUsuario` (3391510e→14dd3083) |
 | 2026-12-24 | base alterada | Componente `Chip` (novo); Componente `ProgressBar` (novo); Componente `Sheet` (novo); Contrato `codigo/contratos/family/admin/queries/AdminGetFamilyTimeline.v1.json` (a709b42f→d2f18294); Tela `backoffice/FichaFamilia` (novo); Tela `backoffice/FichaUsuario` (14dd3083→b81ded37) |
+| 2026-12-24 | base alterada | Tela `backoffice/FichaFamilia` (00b9b8a5→f73e207e) |
+| 2026-12-24 | status a fazer → em implementação |  |
