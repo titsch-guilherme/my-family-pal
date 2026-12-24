@@ -90,7 +90,7 @@ export const createContainer = async (config: Config, overrides: Overrides = {})
   const assistant = overrides.assistant ?? (await bedrockAssistant(config, services));
   const photos = overrides.photos ?? (await s3Photos(config));
   const clock = overrides.clock ?? systemClock;
-  const commands = createCommandSender(services);
+  const commands = createCommandSender(services, clock);
   const family = new HttpMemberContextReader(services);
   const members = overrides.members ?? family;
   const availability =

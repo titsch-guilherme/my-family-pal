@@ -1,8 +1,8 @@
 {
   "modulo": "09-onboarding",
   "titulo": "09-onboarding",
-  "gerado_em": "2026-12-24T10:48:55",
-  "sha": "9f130ba04",
+  "gerado_em": "2026-12-24T13:09:51",
+  "sha": "055b9544",
   "rfs": [
     {
       "id": "RF-ONB-MODULOS-001",
@@ -81,118 +81,118 @@
             "nome": "RF-ONB-MODULOS-001 e -002 > [RF-ONB-MODULOS-001] C05 abre completa sem nenhuma chamada de rede",
             "classe": "tests/apresentacao.test.tsx",
             "status": "passou",
-            "tempo": "0.277666661",
+            "tempo": "0.127169461",
             "criterios": [
               "C05"
             ],
             "suite": "onboarding",
-            "sha": "9f130ba04",
+            "sha": "055b9544",
             "sha_publicado": ""
           },
           {
             "nome": "RF-ONB-MODULOS-001 e -002 > [RF-ONB-MODULOS-002] C01 avançar pelo botão e deslizando, com a posição",
             "classe": "tests/apresentacao.test.tsx",
             "status": "passou",
-            "tempo": "0.063058696",
+            "tempo": "0.021677749",
             "criterios": [
               "C01"
             ],
             "suite": "onboarding",
-            "sha": "9f130ba04",
+            "sha": "055b9544",
             "sha_publicado": ""
           },
           {
             "nome": "RF-ONB-MODULOS-001 e -002 > [RF-ONB-MODULOS-002] C02 voltar pelo botão, deslizando e pelo navegador",
             "classe": "tests/apresentacao.test.tsx",
             "status": "passou",
-            "tempo": "0.074122468",
+            "tempo": "0.038199633",
             "criterios": [
               "C02"
             ],
             "suite": "onboarding",
-            "sha": "9f130ba04",
+            "sha": "055b9544",
             "sha_publicado": ""
           },
           {
             "nome": "RF-ONB-MODULOS-001 e -002 > na primeira página não há botão de voltar",
             "classe": "tests/apresentacao.test.tsx",
             "status": "passou",
-            "tempo": "0.009974531",
+            "tempo": "0.006686238",
             "criterios": [],
             "suite": "onboarding",
-            "sha": "9f130ba04",
+            "sha": "055b9544",
             "sha_publicado": ""
           },
           {
             "nome": "RF-ONB-MODULOS-001 e -002 > [RF-ONB-MODULOS-002] C04 terminar fecha, mostra o Início e tira as páginas do histórico",
             "classe": "tests/apresentacao.test.tsx",
             "status": "passou",
-            "tempo": "0.081570461",
+            "tempo": "0.02407764",
             "criterios": [
               "C04"
             ],
             "suite": "onboarding",
-            "sha": "9f130ba04",
+            "sha": "055b9544",
             "sha_publicado": ""
           },
           {
             "nome": "RF-ONB-MODULOS-001 e -002 > [RF-ONB-MODULOS-002] C05 nada avança sozinho",
             "classe": "tests/apresentacao.test.tsx",
             "status": "passou",
-            "tempo": "0.011958025",
+            "tempo": "0.010876427",
             "criterios": [
               "C05"
             ],
             "suite": "onboarding",
-            "sha": "9f130ba04",
+            "sha": "055b9544",
             "sha_publicado": ""
           },
           {
             "nome": "quando a apresentação aparece > [RF-ONB-MODULOS-001] C02 quem entra por convite: nada entre o convite e a família, e a apresentação no primeiro Início",
             "classe": "tests/apresentacao-dos-modulos.test.tsx",
             "status": "passou",
-            "tempo": "0.027878104",
+            "tempo": "0.01995024",
             "criterios": [
               "C02"
             ],
             "suite": "shell",
-            "sha": "9f130ba04",
+            "sha": "055b9544",
             "sha_publicado": ""
           },
           {
             "nome": "quando a apresentação aparece > [RF-ONB-MODULOS-001] C03 antes de entrar na conta não abre",
             "classe": "tests/apresentacao-dos-modulos.test.tsx",
             "status": "passou",
-            "tempo": "0.015870809",
+            "tempo": "0.005744312",
             "criterios": [
               "C03"
             ],
             "suite": "shell",
-            "sha": "9f130ba04",
+            "sha": "055b9544",
             "sha_publicado": ""
           },
           {
             "nome": "what is still to be seen, same table on the three platforms (ADR-0091 item 5) > [RF-ONB-MODULOS-001] C01 Primeira abertura: boas-vindas e uma página por módulo, na ordem do artefato",
             "classe": "tests/tour.test.ts",
             "status": "passou",
-            "tempo": "0.007591329",
+            "tempo": "0.002912123",
             "criterios": [
               "C01"
             ],
             "suite": "web-onboarding",
-            "sha": "9f130ba04",
+            "sha": "055b9544",
             "sha_publicado": ""
           },
           {
             "nome": "what is still to be seen, same table on the three platforms (ADR-0091 item 5) > [RF-ONB-MODULOS-001] C04 Só módulos disponíveis: sem Tarefas e calendário",
             "classe": "tests/tour.test.ts",
             "status": "passou",
-            "tempo": "0.004866224",
+            "tempo": "0.000390697",
             "criterios": [
               "C04"
             ],
             "suite": "web-onboarding",
-            "sha": "9f130ba04",
+            "sha": "055b9544",
             "sha_publicado": ""
           }
         ]
@@ -886,48 +886,48 @@
             "nome": "RF-ONB-MODULOS-001 e -002 > [RF-ONB-MODULOS-002] C01 avançar pelo botão e deslizando, com a posição",
             "classe": "tests/apresentacao.test.tsx",
             "status": "passou",
-            "tempo": "0.063058696",
+            "tempo": "0.021677749",
             "criterios": [
               "C01"
             ],
             "suite": "onboarding",
-            "sha": "9f130ba04",
+            "sha": "055b9544",
             "sha_publicado": ""
           },
           {
             "nome": "RF-ONB-MODULOS-001 e -002 > [RF-ONB-MODULOS-002] C02 voltar pelo botão, deslizando e pelo navegador",
             "classe": "tests/apresentacao.test.tsx",
             "status": "passou",
-            "tempo": "0.074122468",
+            "tempo": "0.038199633",
             "criterios": [
               "C02"
             ],
             "suite": "onboarding",
-            "sha": "9f130ba04",
+            "sha": "055b9544",
             "sha_publicado": ""
           },
           {
             "nome": "RF-ONB-MODULOS-001 e -002 > [RF-ONB-MODULOS-002] C04 terminar fecha, mostra o Início e tira as páginas do histórico",
             "classe": "tests/apresentacao.test.tsx",
             "status": "passou",
-            "tempo": "0.081570461",
+            "tempo": "0.02407764",
             "criterios": [
               "C04"
             ],
             "suite": "onboarding",
-            "sha": "9f130ba04",
+            "sha": "055b9544",
             "sha_publicado": ""
           },
           {
             "nome": "RF-ONB-MODULOS-001 e -002 > [RF-ONB-MODULOS-002] C05 nada avança sozinho",
             "classe": "tests/apresentacao.test.tsx",
             "status": "passou",
-            "tempo": "0.011958025",
+            "tempo": "0.010876427",
             "criterios": [
               "C05"
             ],
             "suite": "onboarding",
-            "sha": "9f130ba04",
+            "sha": "055b9544",
             "sha_publicado": ""
           }
         ]
@@ -959,9 +959,9 @@
         "web-apresentacao-familia-large.png",
         "web-apresentacao-familia-compact-escuro.png",
         "web-apresentacao-assistente-expanded.png",
-        "web-apresentacao-assistente-expanded-escuro.png",
         "web-apresentacao-assistente-large-escuro.png",
         "web-apresentacao-assistente-large.png",
+        "web-apresentacao-assistente-expanded-escuro.png",
         "web-apresentacao-familia-compact.png",
         "web-apresentacao-assistente-medium.png",
         "web-apresentacao-assistente-medium-escuro.png",
@@ -1695,24 +1695,24 @@
             "nome": "RF-ONB-MODULOS-003 > [RF-ONB-MODULOS-003] C01 pular na primeira página fecha sem confirmação e grava todos",
             "classe": "tests/apresentacao.test.tsx",
             "status": "passou",
-            "tempo": "0.017101326",
+            "tempo": "0.009328163",
             "criterios": [
               "C01"
             ],
             "suite": "onboarding",
-            "sha": "9f130ba04",
+            "sha": "055b9544",
             "sha_publicado": ""
           },
           {
             "nome": "what is recorded > [RF-ONB-MODULOS-003] C02 pular na segunda página marca todos, e a apresentação não volta",
             "classe": "tests/tour.test.ts",
             "status": "passou",
-            "tempo": "0.000105477",
+            "tempo": "0.000144763",
             "criterios": [
               "C02"
             ],
             "suite": "web-onboarding",
-            "sha": "9f130ba04",
+            "sha": "055b9544",
             "sha_publicado": ""
           }
         ]
@@ -1737,9 +1737,9 @@
       ],
       "design": [
         "web-apresentacao-assistente-expanded.png",
-        "web-apresentacao-assistente-expanded-escuro.png",
         "web-apresentacao-assistente-large-escuro.png",
         "web-apresentacao-assistente-large.png",
+        "web-apresentacao-assistente-expanded-escuro.png",
         "web-apresentacao-assistente-medium.png",
         "web-apresentacao-assistente-medium-escuro.png",
         "web-apresentacao-assistente-compact-escuro.png",
@@ -2237,36 +2237,36 @@
             "nome": "RF-ONB-MODULOS-004 > [RF-ONB-MODULOS-004] C01 as mesmas formas vão de uma cena à outra",
             "classe": "tests/apresentacao.test.tsx",
             "status": "passou",
-            "tempo": "0.293635822",
+            "tempo": "0.266046246",
             "criterios": [
               "C01"
             ],
             "suite": "onboarding",
-            "sha": "9f130ba04",
+            "sha": "055b9544",
             "sha_publicado": ""
           },
           {
             "nome": "RF-ONB-MODULOS-004 > [RF-ONB-MODULOS-004] C02 com movimento reduzido a cena já nasce pronta, com o mesmo texto e as mesmas ações",
             "classe": "tests/apresentacao.test.tsx",
             "status": "passou",
-            "tempo": "0.02232003",
+            "tempo": "0.006060055",
             "criterios": [
               "C02"
             ],
             "suite": "onboarding",
-            "sha": "9f130ba04",
+            "sha": "055b9544",
             "sha_publicado": ""
           },
           {
             "nome": "RF-ONB-MODULOS-004 > [RF-ONB-MODULOS-004] C03 trocar de página não espera a animação",
             "classe": "tests/apresentacao.test.tsx",
             "status": "passou",
-            "tempo": "0.032879429",
+            "tempo": "0.014078181",
             "criterios": [
               "C03"
             ],
             "suite": "onboarding",
-            "sha": "9f130ba04",
+            "sha": "055b9544",
             "sha_publicado": ""
           }
         ]
@@ -2292,9 +2292,9 @@
         "web-apresentacao-tarefas-large.png"
       ],
       "design": [
-        "web-apresentacao-alimentacao-large.png",
-        "web-apresentacao-alimentacao-large-escuro.png",
         "web-apresentacao-saude-large.png",
+        "web-apresentacao-alimentacao-large-escuro.png",
+        "web-apresentacao-alimentacao-large.png",
         "web-apresentacao-saude-large-escuro.png",
         "web-apresentacao-tarefas-large-escuro.png",
         "web-apresentacao-familia-large-escuro.png",
@@ -2302,8 +2302,8 @@
         "web-apresentacao-familia-large.png",
         "web-apresentacao-saude-compact.png",
         "web-apresentacao-saude-compact-escuro.png",
-        "web-apresentacao-alimentacao-compact-escuro.png",
         "web-apresentacao-alimentacao-compact.png",
+        "web-apresentacao-alimentacao-compact-escuro.png",
         "web-apresentacao-tarefas-compact-escuro.png",
         "web-apresentacao-familia-compact-escuro.png",
         "web-apresentacao-tarefas-compact.png",
@@ -2844,36 +2844,36 @@
             "nome": "RF-ONB-MODULOS-005 > [RF-ONB-MODULOS-005] C01 o foco vai para o título, a cena é ignorada e a posição é lida",
             "classe": "tests/apresentacao.test.tsx",
             "status": "passou",
-            "tempo": "0.035477582",
+            "tempo": "0.013813299",
             "criterios": [
               "C01"
             ],
             "suite": "onboarding",
-            "sha": "9f130ba04",
+            "sha": "055b9544",
             "sha_publicado": ""
           },
           {
             "nome": "RF-ONB-MODULOS-005 > [RF-ONB-MODULOS-005] C04 pelo teclado o foco não sai da apresentação, e Esc não a fecha",
             "classe": "tests/apresentacao.test.tsx",
             "status": "passou",
-            "tempo": "0.025238665",
+            "tempo": "0.011166322",
             "criterios": [
               "C04"
             ],
             "suite": "onboarding",
-            "sha": "9f130ba04",
+            "sha": "055b9544",
             "sha_publicado": ""
           },
           {
             "nome": "RF-ONB-MODULOS-005 > [RF-ONB-MODULOS-005] C04 com um botão só, voltar do título também fica dentro",
             "classe": "tests/apresentacao.test.tsx",
             "status": "passou",
-            "tempo": "0.005489914",
+            "tempo": "0.006893898",
             "criterios": [
               "C04"
             ],
             "suite": "onboarding",
-            "sha": "9f130ba04",
+            "sha": "055b9544",
             "sha_publicado": ""
           }
         ]
@@ -3327,12 +3327,12 @@
             "nome": "what is recorded > [RF-ONB-MODULOS-006] C02 rever até o fim marca a novidade como vista",
             "classe": "tests/tour.test.ts",
             "status": "passou",
-            "tempo": "0.000159063",
+            "tempo": "0.000268803",
             "criterios": [
               "C02"
             ],
             "suite": "web-onboarding",
-            "sha": "9f130ba04",
+            "sha": "055b9544",
             "sha_publicado": ""
           }
         ]
@@ -3673,60 +3673,60 @@
             "nome": "quando a apresentação aparece > [RF-ONB-MODULOS-007] C01 aberto por um link: a tela do link fica livre, e a apresentação aparece ao chegar ao Início",
             "classe": "tests/apresentacao-dos-modulos.test.tsx",
             "status": "passou",
-            "tempo": "0.228089135",
+            "tempo": "0.102016071",
             "criterios": [
               "C01"
             ],
             "suite": "shell",
-            "sha": "9f130ba04",
+            "sha": "055b9544",
             "sha_publicado": ""
           },
           {
             "nome": "quando a apresentação aparece > [RF-ONB-MODULOS-007] C02 com treino em andamento fica para a próxima abertura",
             "classe": "tests/apresentacao-dos-modulos.test.tsx",
             "status": "passou",
-            "tempo": "0.019553613",
+            "tempo": "0.015547601",
             "criterios": [
               "C02"
             ],
             "suite": "shell",
-            "sha": "9f130ba04",
+            "sha": "055b9544",
             "sha_publicado": ""
           },
           {
             "nome": "quando a apresentação aparece > [RF-ONB-MODULOS-007] C02 com o Início lento, espera a resposta sobre o treino o tempo que for",
             "classe": "tests/apresentacao-dos-modulos.test.tsx",
             "status": "passou",
-            "tempo": "0.003178977",
+            "tempo": "0.005182196",
             "criterios": [
               "C02"
             ],
             "suite": "shell",
-            "sha": "9f130ba04",
+            "sha": "055b9544",
             "sha_publicado": ""
           },
           {
             "nome": "uma vez por abertura > [RF-ONB-MODULOS-007] C03 depois de fechada, sair do Início e voltar não a mostra de novo",
             "classe": "tests/apresentacao-dos-modulos.test.tsx",
             "status": "passou",
-            "tempo": "0.072770412",
+            "tempo": "0.011107522",
             "criterios": [
               "C03"
             ],
             "suite": "shell",
-            "sha": "9f130ba04",
+            "sha": "055b9544",
             "sha_publicado": ""
           },
           {
             "nome": "nextOpening > [RF-ONB-MODULOS-007] C03 uma vez por abertura: depois de fechada, voltar ao Início não a reabre",
             "classe": "tests/opening.test.ts",
             "status": "passou",
-            "tempo": "0.010284001",
+            "tempo": "0.002013492",
             "criterios": [
               "C03"
             ],
             "suite": "web-onboarding",
-            "sha": "9f130ba04",
+            "sha": "055b9544",
             "sha_publicado": ""
           }
         ]
@@ -4111,72 +4111,72 @@
             "nome": "novidades e registro > [RF-ONB-NOVIDADE-001] C01 uma novidade: uma página só, \"Novidade em Alimentação\", com \"Entendi\"",
             "classe": "tests/apresentacao.test.tsx",
             "status": "passou",
-            "tempo": "0.045498205",
+            "tempo": "0.006278745",
             "criterios": [
               "C01"
             ],
             "suite": "onboarding",
-            "sha": "9f130ba04",
+            "sha": "055b9544",
             "sha_publicado": ""
           },
           {
             "nome": "what is still to be seen, same table on the three platforms (ADR-0091 item 5) > [RF-ONB-NOVIDADE-001] C01 Um módulo com novidade: só a página dele",
             "classe": "tests/tour.test.ts",
             "status": "passou",
-            "tempo": "0.000268648",
+            "tempo": "0.000302328",
             "criterios": [
               "C01"
             ],
             "suite": "web-onboarding",
-            "sha": "9f130ba04",
+            "sha": "055b9544",
             "sha_publicado": ""
           },
           {
             "nome": "what is still to be seen, same table on the three platforms (ADR-0091 item 5) > [RF-ONB-NOVIDADE-001] C02 Dois módulos com novidade, na ordem do artefato",
             "classe": "tests/tour.test.ts",
             "status": "passou",
-            "tempo": "0.000306264",
+            "tempo": "0.000442858",
             "criterios": [
               "C02"
             ],
             "suite": "web-onboarding",
-            "sha": "9f130ba04",
+            "sha": "055b9544",
             "sha_publicado": ""
           },
           {
             "nome": "what is still to be seen, same table on the three platforms (ADR-0091 item 5) > [RF-ONB-NOVIDADE-001] C03 Atualização sem novidade: nada aparece",
             "classe": "tests/tour.test.ts",
             "status": "passou",
-            "tempo": "0.000158478",
+            "tempo": "0.000193555",
             "criterios": [
               "C03"
             ],
             "suite": "web-onboarding",
-            "sha": "9f130ba04",
+            "sha": "055b9544",
             "sha_publicado": ""
           },
           {
             "nome": "what is still to be seen, same table on the three platforms (ADR-0091 item 5) > [RF-ONB-NOVIDADE-001] C04 Novidade já vista: nada aparece",
             "classe": "tests/tour.test.ts",
             "status": "passou",
-            "tempo": "0.000160433",
+            "tempo": "0.000178539",
             "criterios": [
               "C04"
             ],
             "suite": "web-onboarding",
-            "sha": "9f130ba04",
+            "sha": "055b9544",
             "sha_publicado": ""
           },
           {
             "nome": "what is still to be seen, same table on the three platforms (ADR-0091 item 5) > [RF-ONB-NOVIDADE-001] C05 Quem já usava o app não tem registro: a apresentação inteira, sem novidades à parte",
             "classe": "tests/tour.test.ts",
             "status": "passou",
-            "tempo": "0.000163887",
+            "tempo": "0.000155134",
             "criterios": [
               "C05"
             ],
             "suite": "web-onboarding",
-            "sha": "9f130ba04",
+            "sha": "055b9544",
             "sha_publicado": ""
           }
         ]
@@ -4194,12 +4194,12 @@
         "web-apresentacao-novidades-compact.png"
       ],
       "design": [
-        "web-apresentacao-novidade-large-escuro.png",
         "web-apresentacao-novidade-large.png",
+        "web-apresentacao-novidade-large-escuro.png",
         "web-apresentacao-novidade-expanded-escuro.png",
         "web-apresentacao-novidade-expanded.png",
-        "web-apresentacao-novidade-medium-escuro.png",
         "web-apresentacao-novidade-medium.png",
+        "web-apresentacao-novidade-medium-escuro.png",
         "web-apresentacao-novidade-compact.png",
         "web-apresentacao-novidade-compact-escuro.png",
         "web-apresentacao-novidades-compact.png",
@@ -4857,48 +4857,48 @@
             "nome": "novidades e registro > [RF-ONB-NOVIDADE-002] C01 módulo novo: só a página dele, com a etiqueta \"Novo\"",
             "classe": "tests/apresentacao.test.tsx",
             "status": "passou",
-            "tempo": "0.010217314",
+            "tempo": "0.006541061",
             "criterios": [
               "C01"
             ],
             "suite": "onboarding",
-            "sha": "9f130ba04",
+            "sha": "055b9544",
             "sha_publicado": ""
           },
           {
             "nome": "what is still to be seen, same table on the three platforms (ADR-0091 item 5) > [RF-ONB-NOVIDADE-002] C01 Módulo que chega com a atualização: só a página dele, com Novo",
             "classe": "tests/tour.test.ts",
             "status": "passou",
-            "tempo": "0.000121036",
+            "tempo": "0.000138227",
             "criterios": [
               "C01"
             ],
             "suite": "web-onboarding",
-            "sha": "9f130ba04",
+            "sha": "055b9544",
             "sha_publicado": ""
           },
           {
             "nome": "what is still to be seen, same table on the three platforms (ADR-0091 item 5) > [RF-ONB-NOVIDADE-002] C02 Módulo liberado sem atualizar o app: a página dele, com Novo",
             "classe": "tests/tour.test.ts",
             "status": "passou",
-            "tempo": "0.000494507",
+            "tempo": "0.000156679",
             "criterios": [
               "C02"
             ],
             "suite": "web-onboarding",
-            "sha": "9f130ba04",
+            "sha": "055b9544",
             "sha_publicado": ""
           },
           {
             "nome": "what is still to be seen, same table on the three platforms (ADR-0091 item 5) > [RF-ONB-NOVIDADE-002] C03 Módulo novo já na segunda revisão: a apresentação, e não a novidade",
             "classe": "tests/tour.test.ts",
             "status": "passou",
-            "tempo": "0.000165712",
+            "tempo": "0.000266417",
             "criterios": [
               "C03"
             ],
             "suite": "web-onboarding",
-            "sha": "9f130ba04",
+            "sha": "055b9544",
             "sha_publicado": ""
           }
         ]
@@ -5346,36 +5346,36 @@
             "nome": "what is still to be seen, same table on the three platforms (ADR-0091 item 5) > [RF-ONB-NOVIDADE-003] C01 Duas novidades no mesmo módulo: uma página, a mais recente primeiro",
             "classe": "tests/tour.test.ts",
             "status": "passou",
-            "tempo": "0.000159968",
+            "tempo": "0.000162267",
             "criterios": [
               "C01"
             ],
             "suite": "web-onboarding",
-            "sha": "9f130ba04",
+            "sha": "055b9544",
             "sha_publicado": ""
           },
           {
             "nome": "what is still to be seen, same table on the three platforms (ADR-0091 item 5) > [RF-ONB-NOVIDADE-003] C02 Cinco novidades: as três mais recentes",
             "classe": "tests/tour.test.ts",
             "status": "passou",
-            "tempo": "0.000079286",
+            "tempo": "0.000136008",
             "criterios": [
               "C02"
             ],
             "suite": "web-onboarding",
-            "sha": "9f130ba04",
+            "sha": "055b9544",
             "sha_publicado": ""
           },
           {
             "nome": "what is recorded > [RF-ONB-NOVIDADE-003] C02 as novidades que não couberam também ficam vistas",
             "classe": "tests/tour.test.ts",
             "status": "passou",
-            "tempo": "0.000193745",
+            "tempo": "0.000345454",
             "criterios": [
               "C02"
             ],
             "suite": "web-onboarding",
-            "sha": "9f130ba04",
+            "sha": "055b9544",
             "sha_publicado": ""
           }
         ]
@@ -5387,10 +5387,10 @@
         "web-apresentacao-acumuladas-large.png"
       ],
       "design": [
-        "web-apresentacao-acumuladas-large-escuro.png",
         "web-apresentacao-acumuladas-large.png",
-        "web-apresentacao-acumuladas-compact-escuro.png",
-        "web-apresentacao-acumuladas-compact.png"
+        "web-apresentacao-acumuladas-large-escuro.png",
+        "web-apresentacao-acumuladas-compact.png",
+        "web-apresentacao-acumuladas-compact-escuro.png"
       ],
       "cenarios": [
         {
@@ -5720,84 +5720,84 @@
             "nome": "novidades e registro > [RF-ONB-REGISTRO-001] C05 sem poder gravar, fecha normalmente e sem mensagem",
             "classe": "tests/apresentacao.test.tsx",
             "status": "passou",
-            "tempo": "0.027546365",
+            "tempo": "0.007992825",
             "criterios": [
               "C05"
             ],
             "suite": "onboarding",
-            "sha": "9f130ba04",
+            "sha": "055b9544",
             "sha_publicado": ""
           },
           {
             "nome": "record of this browser (ADR-0091 item 3) > [RF-ONB-REGISTRO-001] C01 o que foi visto continua na próxima abertura",
             "classe": "tests/seen-store.test.ts",
             "status": "passou",
-            "tempo": "0.002166156",
+            "tempo": "0.003328966",
             "criterios": [
               "C01"
             ],
             "suite": "web-onboarding",
-            "sha": "9f130ba04",
+            "sha": "055b9544",
             "sha_publicado": ""
           },
           {
             "nome": "record of this browser (ADR-0091 item 3) > [RF-ONB-REGISTRO-001] C04 o registro não sai do aparelho: só o módulo e a revisão, numa chave do navegador, sem chamada",
             "classe": "tests/seen-store.test.ts",
             "status": "passou",
-            "tempo": "0.012528523",
+            "tempo": "0.00125364",
             "criterios": [
               "C04"
             ],
             "suite": "web-onboarding",
-            "sha": "9f130ba04",
+            "sha": "055b9544",
             "sha_publicado": ""
           },
           {
             "nome": "record of this browser (ADR-0091 item 3) > [RF-ONB-REGISTRO-001] C02 sair da conta e entrar de novo não mostra a apresentação outra vez",
             "classe": "tests/seen-store.test.ts",
             "status": "passou",
-            "tempo": "0.000391744",
+            "tempo": "0.000425346",
             "criterios": [
               "C02"
             ],
             "suite": "web-onboarding",
-            "sha": "9f130ba04",
+            "sha": "055b9544",
             "sha_publicado": ""
           },
           {
             "nome": "record of this browser (ADR-0091 item 3) > [RF-ONB-REGISTRO-001] C03 outra pessoa no mesmo aparelho não mostra a apresentação outra vez",
             "classe": "tests/seen-store.test.ts",
             "status": "passou",
-            "tempo": "0.000314535",
+            "tempo": "0.000288173",
             "criterios": [
               "C03"
             ],
             "suite": "web-onboarding",
-            "sha": "9f130ba04",
+            "sha": "055b9544",
             "sha_publicado": ""
           },
           {
             "nome": "record of this browser (ADR-0091 item 3) > [RF-ONB-REGISTRO-001] C05 sem poder gravar, vale a memória da aba",
             "classe": "tests/seen-store.test.ts",
             "status": "passou",
-            "tempo": "0.000895249",
+            "tempo": "0.001911431",
             "criterios": [
               "C05"
             ],
             "suite": "web-onboarding",
-            "sha": "9f130ba04",
+            "sha": "055b9544",
             "sha_publicado": ""
           },
           {
             "nome": "what is recorded > [RF-ONB-REGISTRO-001] C01 ver até o fim grava todos, e nada mais aparece",
             "classe": "tests/tour.test.ts",
             "status": "passou",
-            "tempo": "0.00061113",
+            "tempo": "0.000339202",
             "criterios": [
               "C01"
             ],
             "suite": "web-onboarding",
-            "sha": "9f130ba04",
+            "sha": "055b9544",
             "sha_publicado": ""
           }
         ]
@@ -5814,9 +5814,9 @@
       ],
       "design": [
         "web-apresentacao-assistente-expanded.png",
-        "web-apresentacao-assistente-expanded-escuro.png",
         "web-apresentacao-assistente-large-escuro.png",
         "web-apresentacao-assistente-large.png",
+        "web-apresentacao-assistente-expanded-escuro.png",
         "web-apresentacao-assistente-medium.png",
         "web-apresentacao-assistente-medium-escuro.png",
         "web-apresentacao-assistente-compact-escuro.png",
@@ -6430,24 +6430,24 @@
             "nome": "novidades e registro > [RF-ONB-REGISTRO-002] C04 com os dados do navegador apagados, a apresentação inteira volta",
             "classe": "tests/apresentacao.test.tsx",
             "status": "passou",
-            "tempo": "0.030162541",
+            "tempo": "0.010300405",
             "criterios": [
               "C04"
             ],
             "suite": "onboarding",
-            "sha": "9f130ba04",
+            "sha": "055b9544",
             "sha_publicado": ""
           },
           {
             "nome": "what is still to be seen, same table on the three platforms (ADR-0091 item 5) > [RF-ONB-REGISTRO-002] C02 Outro canal não tem registro: a apresentação inteira",
             "classe": "tests/tour.test.ts",
             "status": "passou",
-            "tempo": "0.000062703",
+            "tempo": "0.000098554",
             "criterios": [
               "C02"
             ],
             "suite": "web-onboarding",
-            "sha": "9f130ba04",
+            "sha": "055b9544",
             "sha_publicado": ""
           }
         ]
@@ -6921,60 +6921,60 @@
             "nome": "novidades e registro > [RF-ONB-REGISTRO-003] C01 fechar em Saúde e abrir de novo continua em Saúde, contando só o que falta",
             "classe": "tests/apresentacao.test.tsx",
             "status": "passou",
-            "tempo": "0.059074028",
+            "tempo": "0.024871255",
             "criterios": [
               "C01"
             ],
             "suite": "onboarding",
-            "sha": "9f130ba04",
+            "sha": "055b9544",
             "sha_publicado": ""
           },
           {
             "nome": "what is still to be seen, same table on the three platforms (ADR-0091 item 5) > [RF-ONB-REGISTRO-003] C01 Fechou em Saúde: continua em Saúde, sem boas-vindas",
             "classe": "tests/tour.test.ts",
             "status": "passou",
-            "tempo": "0.000056677",
+            "tempo": "0.000088809",
             "criterios": [
               "C01"
             ],
             "suite": "web-onboarding",
-            "sha": "9f130ba04",
+            "sha": "055b9544",
             "sha_publicado": ""
           },
           {
             "nome": "what is still to be seen, same table on the three platforms (ADR-0091 item 5) > [RF-ONB-REGISTRO-003] C02 Fechou nas boas-vindas: nada gravado, começa do início",
             "classe": "tests/tour.test.ts",
             "status": "passou",
-            "tempo": "0.000082643",
+            "tempo": "0.000081108",
             "criterios": [
               "C02"
             ],
             "suite": "web-onboarding",
-            "sha": "9f130ba04",
+            "sha": "055b9544",
             "sha_publicado": ""
           },
           {
             "nome": "what is recorded > [RF-ONB-REGISTRO-003] C01 fechar no meio grava os que passaram e continua no primeiro que faltou",
             "classe": "tests/tour.test.ts",
             "status": "passou",
-            "tempo": "0.000202503",
+            "tempo": "0.000189917",
             "criterios": [
               "C01"
             ],
             "suite": "web-onboarding",
-            "sha": "9f130ba04",
+            "sha": "055b9544",
             "sha_publicado": ""
           },
           {
             "nome": "what is recorded > [RF-ONB-REGISTRO-003] C02 sair das boas-vindas não grava nada",
             "classe": "tests/tour.test.ts",
             "status": "passou",
-            "tempo": "0.000076854",
+            "tempo": "0.000229463",
             "criterios": [
               "C02"
             ],
             "suite": "web-onboarding",
-            "sha": "9f130ba04",
+            "sha": "055b9544",
             "sha_publicado": ""
           }
         ]
@@ -7431,8 +7431,8 @@
       "falhou": 0,
       "pulou": 0,
       "total": 21,
-      "sha": "9f130ba04",
-      "data": "2026-12-24T10:41:49",
+      "sha": "055b9544",
+      "data": "2026-12-24T12:59:16",
       "comando": "node_modules/.bin/vitest run --reporter=default --reporter=junit --outputFile.junit=/home/user/my-family-pal/06-qualidade/auditorias-de-desenvolvimento/09-onboarding/_local/testes/web-app__onboarding.xml",
       "codigo_saida": 0,
       "maquina": "Linux"
@@ -7445,8 +7445,8 @@
       "falhou": 0,
       "pulou": 0,
       "total": 147,
-      "sha": "9f130ba04",
-      "data": "2026-12-24T10:42:00",
+      "sha": "055b9544",
+      "data": "2026-12-24T12:59:20",
       "comando": "node_modules/.bin/vitest run --reporter=default --reporter=junit --outputFile.junit=/home/user/my-family-pal/06-qualidade/auditorias-de-desenvolvimento/09-onboarding/_local/testes/web-app__shell.xml",
       "codigo_saida": 0,
       "maquina": "Linux"
@@ -7459,8 +7459,8 @@
       "falhou": 0,
       "pulou": 0,
       "total": 117,
-      "sha": "9f130ba04",
-      "data": "2026-12-24T10:42:11",
+      "sha": "055b9544",
+      "data": "2026-12-24T12:59:26",
       "comando": "node_modules/.bin/vitest run --reporter=default --reporter=junit --outputFile.junit=/home/user/my-family-pal/06-qualidade/auditorias-de-desenvolvimento/09-onboarding/_local/testes/web-app__ui-web.xml",
       "codigo_saida": 0,
       "maquina": "Linux"
@@ -7473,8 +7473,8 @@
       "falhou": 0,
       "pulou": 0,
       "total": 35,
-      "sha": "9f130ba04",
-      "data": "2026-12-24T10:41:50",
+      "sha": "055b9544",
+      "data": "2026-12-24T12:59:17",
       "comando": "node_modules/.bin/vitest run --reporter=default --reporter=junit --outputFile.junit=/home/user/my-family-pal/06-qualidade/auditorias-de-desenvolvimento/09-onboarding/_local/testes/web-app__web-onboarding.xml",
       "codigo_saida": 0,
       "maquina": "Linux"
@@ -7497,9 +7497,9 @@
       "tema": "escuro",
       "descricao": "Duas novidades do mesmo módulo na mesma página",
       "roteiro": "apresentacao-acumuladas",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 3093)",
-      "sha": "9f130ba04",
-      "capturado_em": "2026-12-24T10:47:03",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 22281)",
+      "sha": "055b9544",
+      "capturado_em": "2026-12-24T12:57:35",
       "origem": "playwright"
     },
     {
@@ -7518,9 +7518,9 @@
       "tema": "claro",
       "descricao": "Duas novidades do mesmo módulo na mesma página",
       "roteiro": "apresentacao-acumuladas",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 3093)",
-      "sha": "9f130ba04",
-      "capturado_em": "2026-12-24T10:45:20",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 22281)",
+      "sha": "055b9544",
+      "capturado_em": "2026-12-24T12:55:50",
       "origem": "playwright"
     },
     {
@@ -7539,9 +7539,9 @@
       "tema": "escuro",
       "descricao": "Duas novidades do mesmo módulo na mesma página",
       "roteiro": "apresentacao-acumuladas",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 3093)",
-      "sha": "9f130ba04",
-      "capturado_em": "2026-12-24T10:47:07",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 22281)",
+      "sha": "055b9544",
+      "capturado_em": "2026-12-24T12:57:39",
       "origem": "playwright"
     },
     {
@@ -7560,9 +7560,9 @@
       "tema": "claro",
       "descricao": "Duas novidades do mesmo módulo na mesma página",
       "roteiro": "apresentacao-acumuladas",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 3093)",
-      "sha": "9f130ba04",
-      "capturado_em": "2026-12-24T10:45:24",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 22281)",
+      "sha": "055b9544",
+      "capturado_em": "2026-12-24T12:55:55",
       "origem": "playwright"
     },
     {
@@ -7582,9 +7582,9 @@
       "tema": "escuro",
       "descricao": "Alimentação",
       "roteiro": "apresentacao-alimentacao",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 3093)",
-      "sha": "9f130ba04",
-      "capturado_em": "2026-12-24T10:45:57",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 22281)",
+      "sha": "055b9544",
+      "capturado_em": "2026-12-24T12:56:28",
       "origem": "playwright"
     },
     {
@@ -7604,9 +7604,9 @@
       "tema": "claro",
       "descricao": "Alimentação",
       "roteiro": "apresentacao-alimentacao",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 3093)",
-      "sha": "9f130ba04",
-      "capturado_em": "2026-12-24T10:44:14",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 22281)",
+      "sha": "055b9544",
+      "capturado_em": "2026-12-24T12:54:39",
       "origem": "playwright"
     },
     {
@@ -7626,9 +7626,9 @@
       "tema": "escuro",
       "descricao": "Alimentação",
       "roteiro": "apresentacao-alimentacao",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 3093)",
-      "sha": "9f130ba04",
-      "capturado_em": "2026-12-24T10:46:01",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 22281)",
+      "sha": "055b9544",
+      "capturado_em": "2026-12-24T12:56:33",
       "origem": "playwright"
     },
     {
@@ -7648,9 +7648,9 @@
       "tema": "claro",
       "descricao": "Alimentação",
       "roteiro": "apresentacao-alimentacao",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 3093)",
-      "sha": "9f130ba04",
-      "capturado_em": "2026-12-24T10:44:19",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 22281)",
+      "sha": "055b9544",
+      "capturado_em": "2026-12-24T12:54:43",
       "origem": "playwright"
     },
     {
@@ -7673,9 +7673,9 @@
       "tema": "escuro",
       "descricao": "Última página: sem \"Pular\", com \"Começar\"",
       "roteiro": "apresentacao-assistente",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 3093)",
-      "sha": "9f130ba04",
-      "capturado_em": "2026-12-24T10:46:22",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 22281)",
+      "sha": "055b9544",
+      "capturado_em": "2026-12-24T12:56:54",
       "origem": "playwright"
     },
     {
@@ -7698,9 +7698,9 @@
       "tema": "claro",
       "descricao": "Última página: sem \"Pular\", com \"Começar\"",
       "roteiro": "apresentacao-assistente",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 3093)",
-      "sha": "9f130ba04",
-      "capturado_em": "2026-12-24T10:44:39",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 22281)",
+      "sha": "055b9544",
+      "capturado_em": "2026-12-24T12:55:05",
       "origem": "playwright"
     },
     {
@@ -7723,9 +7723,9 @@
       "tema": "escuro",
       "descricao": "Última página: sem \"Pular\", com \"Começar\"",
       "roteiro": "apresentacao-assistente",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 3093)",
-      "sha": "9f130ba04",
-      "capturado_em": "2026-12-24T10:46:30",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 22281)",
+      "sha": "055b9544",
+      "capturado_em": "2026-12-24T12:57:02",
       "origem": "playwright"
     },
     {
@@ -7748,9 +7748,9 @@
       "tema": "claro",
       "descricao": "Última página: sem \"Pular\", com \"Começar\"",
       "roteiro": "apresentacao-assistente",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 3093)",
-      "sha": "9f130ba04",
-      "capturado_em": "2026-12-24T10:44:48",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 22281)",
+      "sha": "055b9544",
+      "capturado_em": "2026-12-24T12:55:15",
       "origem": "playwright"
     },
     {
@@ -7773,9 +7773,9 @@
       "tema": "escuro",
       "descricao": "Última página: sem \"Pular\", com \"Começar\"",
       "roteiro": "apresentacao-assistente",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 3093)",
-      "sha": "9f130ba04",
-      "capturado_em": "2026-12-24T10:46:34",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 22281)",
+      "sha": "055b9544",
+      "capturado_em": "2026-12-24T12:57:06",
       "origem": "playwright"
     },
     {
@@ -7798,9 +7798,9 @@
       "tema": "claro",
       "descricao": "Última página: sem \"Pular\", com \"Começar\"",
       "roteiro": "apresentacao-assistente",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 3093)",
-      "sha": "9f130ba04",
-      "capturado_em": "2026-12-24T10:44:52",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 22281)",
+      "sha": "055b9544",
+      "capturado_em": "2026-12-24T12:55:19",
       "origem": "playwright"
     },
     {
@@ -7823,9 +7823,9 @@
       "tema": "escuro",
       "descricao": "Última página: sem \"Pular\", com \"Começar\"",
       "roteiro": "apresentacao-assistente",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 3093)",
-      "sha": "9f130ba04",
-      "capturado_em": "2026-12-24T10:46:26",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 22281)",
+      "sha": "055b9544",
+      "capturado_em": "2026-12-24T12:56:58",
       "origem": "playwright"
     },
     {
@@ -7848,9 +7848,9 @@
       "tema": "claro",
       "descricao": "Última página: sem \"Pular\", com \"Começar\"",
       "roteiro": "apresentacao-assistente",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 3093)",
-      "sha": "9f130ba04",
-      "capturado_em": "2026-12-24T10:44:43",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 22281)",
+      "sha": "055b9544",
+      "capturado_em": "2026-12-24T12:55:10",
       "origem": "playwright"
     },
     {
@@ -7880,9 +7880,9 @@
       "tema": "escuro",
       "descricao": "Boas-vindas, \"1 de 6\", com \"Pular\" e sem \"Voltar\"",
       "roteiro": "apresentacao-boas-vindas",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 3093)",
-      "sha": "9f130ba04",
-      "capturado_em": "2026-12-24T10:45:35",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 22281)",
+      "sha": "055b9544",
+      "capturado_em": "2026-12-24T12:56:06",
       "origem": "playwright"
     },
     {
@@ -7912,9 +7912,9 @@
       "tema": "claro",
       "descricao": "Boas-vindas, \"1 de 6\", com \"Pular\" e sem \"Voltar\"",
       "roteiro": "apresentacao-boas-vindas",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 3093)",
-      "sha": "9f130ba04",
-      "capturado_em": "2026-12-24T10:43:53",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 22281)",
+      "sha": "055b9544",
+      "capturado_em": "2026-12-24T12:54:15",
       "origem": "playwright"
     },
     {
@@ -7944,9 +7944,9 @@
       "tema": "escuro",
       "descricao": "Boas-vindas, \"1 de 6\", com \"Pular\" e sem \"Voltar\"",
       "roteiro": "apresentacao-boas-vindas",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 3093)",
-      "sha": "9f130ba04",
-      "capturado_em": "2026-12-24T10:45:42",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 22281)",
+      "sha": "055b9544",
+      "capturado_em": "2026-12-24T12:56:12",
       "origem": "playwright"
     },
     {
@@ -7976,9 +7976,9 @@
       "tema": "claro",
       "descricao": "Boas-vindas, \"1 de 6\", com \"Pular\" e sem \"Voltar\"",
       "roteiro": "apresentacao-boas-vindas",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 3093)",
-      "sha": "9f130ba04",
-      "capturado_em": "2026-12-24T10:43:59",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 22281)",
+      "sha": "055b9544",
+      "capturado_em": "2026-12-24T12:54:22",
       "origem": "playwright"
     },
     {
@@ -8008,9 +8008,9 @@
       "tema": "escuro",
       "descricao": "Boas-vindas, \"1 de 6\", com \"Pular\" e sem \"Voltar\"",
       "roteiro": "apresentacao-boas-vindas",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 3093)",
-      "sha": "9f130ba04",
-      "capturado_em": "2026-12-24T10:45:45",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 22281)",
+      "sha": "055b9544",
+      "capturado_em": "2026-12-24T12:56:15",
       "origem": "playwright"
     },
     {
@@ -8040,9 +8040,9 @@
       "tema": "claro",
       "descricao": "Boas-vindas, \"1 de 6\", com \"Pular\" e sem \"Voltar\"",
       "roteiro": "apresentacao-boas-vindas",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 3093)",
-      "sha": "9f130ba04",
-      "capturado_em": "2026-12-24T10:44:02",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 22281)",
+      "sha": "055b9544",
+      "capturado_em": "2026-12-24T12:54:25",
       "origem": "playwright"
     },
     {
@@ -8072,9 +8072,9 @@
       "tema": "escuro",
       "descricao": "Boas-vindas, \"1 de 6\", com \"Pular\" e sem \"Voltar\"",
       "roteiro": "apresentacao-boas-vindas",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 3093)",
-      "sha": "9f130ba04",
-      "capturado_em": "2026-12-24T10:45:38",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 22281)",
+      "sha": "055b9544",
+      "capturado_em": "2026-12-24T12:56:09",
       "origem": "playwright"
     },
     {
@@ -8104,9 +8104,9 @@
       "tema": "claro",
       "descricao": "Boas-vindas, \"1 de 6\", com \"Pular\" e sem \"Voltar\"",
       "roteiro": "apresentacao-boas-vindas",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 3093)",
-      "sha": "9f130ba04",
-      "capturado_em": "2026-12-24T10:43:56",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 22281)",
+      "sha": "055b9544",
+      "capturado_em": "2026-12-24T12:54:18",
       "origem": "playwright"
     },
     {
@@ -8125,9 +8125,9 @@
       "tema": "escuro",
       "descricao": "Fechou depois de Alimentação e volta em Saúde, \"1 de 3\"",
       "roteiro": "apresentacao-continuar",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 3093)",
-      "sha": "9f130ba04",
-      "capturado_em": "2026-12-24T10:46:38",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 22281)",
+      "sha": "055b9544",
+      "capturado_em": "2026-12-24T12:57:10",
       "origem": "playwright"
     },
     {
@@ -8146,9 +8146,9 @@
       "tema": "claro",
       "descricao": "Fechou depois de Alimentação e volta em Saúde, \"1 de 3\"",
       "roteiro": "apresentacao-continuar",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 3093)",
-      "sha": "9f130ba04",
-      "capturado_em": "2026-12-24T10:44:56",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 22281)",
+      "sha": "055b9544",
+      "capturado_em": "2026-12-24T12:55:24",
       "origem": "playwright"
     },
     {
@@ -8171,9 +8171,9 @@
       "tema": "escuro",
       "descricao": "Família, com \"Voltar\" e \"Pular\"",
       "roteiro": "apresentacao-familia",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 3093)",
-      "sha": "9f130ba04",
-      "capturado_em": "2026-12-24T10:45:49",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 22281)",
+      "sha": "055b9544",
+      "capturado_em": "2026-12-24T12:56:20",
       "origem": "playwright"
     },
     {
@@ -8196,9 +8196,9 @@
       "tema": "claro",
       "descricao": "Família, com \"Voltar\" e \"Pular\"",
       "roteiro": "apresentacao-familia",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 3093)",
-      "sha": "9f130ba04",
-      "capturado_em": "2026-12-24T10:44:06",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 22281)",
+      "sha": "055b9544",
+      "capturado_em": "2026-12-24T12:54:30",
       "origem": "playwright"
     },
     {
@@ -8221,9 +8221,9 @@
       "tema": "escuro",
       "descricao": "Família, com \"Voltar\" e \"Pular\"",
       "roteiro": "apresentacao-familia",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 3093)",
-      "sha": "9f130ba04",
-      "capturado_em": "2026-12-24T10:45:53",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 22281)",
+      "sha": "055b9544",
+      "capturado_em": "2026-12-24T12:56:24",
       "origem": "playwright"
     },
     {
@@ -8246,9 +8246,9 @@
       "tema": "claro",
       "descricao": "Família, com \"Voltar\" e \"Pular\"",
       "roteiro": "apresentacao-familia",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 3093)",
-      "sha": "9f130ba04",
-      "capturado_em": "2026-12-24T10:44:10",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 22281)",
+      "sha": "055b9544",
+      "capturado_em": "2026-12-24T12:54:34",
       "origem": "playwright"
     },
     {
@@ -8268,9 +8268,9 @@
       "tema": "escuro",
       "descricao": "Módulo novo com a etiqueta \"Novo\"",
       "roteiro": "apresentacao-modulo-novo",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 3093)",
-      "sha": "9f130ba04",
-      "capturado_em": "2026-12-24T10:47:11",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 22281)",
+      "sha": "055b9544",
+      "capturado_em": "2026-12-24T12:57:43",
       "origem": "playwright"
     },
     {
@@ -8290,9 +8290,9 @@
       "tema": "claro",
       "descricao": "Módulo novo com a etiqueta \"Novo\"",
       "roteiro": "apresentacao-modulo-novo",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 3093)",
-      "sha": "9f130ba04",
-      "capturado_em": "2026-12-24T10:45:29",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 22281)",
+      "sha": "055b9544",
+      "capturado_em": "2026-12-24T12:55:59",
       "origem": "playwright"
     },
     {
@@ -8311,9 +8311,9 @@
       "tema": "escuro",
       "descricao": "Movimento reduzido: a cena aparece pronta",
       "roteiro": "apresentacao-movimento-reduzido",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 3093)",
-      "sha": "9f130ba04",
-      "capturado_em": "2026-12-24T10:47:14",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 22281)",
+      "sha": "055b9544",
+      "capturado_em": "2026-12-24T12:57:46",
       "origem": "playwright"
     },
     {
@@ -8332,9 +8332,9 @@
       "tema": "claro",
       "descricao": "Movimento reduzido: a cena aparece pronta",
       "roteiro": "apresentacao-movimento-reduzido",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 3093)",
-      "sha": "9f130ba04",
-      "capturado_em": "2026-12-24T10:45:32",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 22281)",
+      "sha": "055b9544",
+      "capturado_em": "2026-12-24T12:56:02",
       "origem": "playwright"
     },
     {
@@ -8353,9 +8353,9 @@
       "tema": "escuro",
       "descricao": "Uma novidade em Alimentação, sem progresso, com \"Entendi\"",
       "roteiro": "apresentacao-novidade",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 3093)",
-      "sha": "9f130ba04",
-      "capturado_em": "2026-12-24T10:46:42",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 22281)",
+      "sha": "055b9544",
+      "capturado_em": "2026-12-24T12:57:14",
       "origem": "playwright"
     },
     {
@@ -8374,9 +8374,9 @@
       "tema": "claro",
       "descricao": "Uma novidade em Alimentação, sem progresso, com \"Entendi\"",
       "roteiro": "apresentacao-novidade",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 3093)",
-      "sha": "9f130ba04",
-      "capturado_em": "2026-12-24T10:45:00",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 22281)",
+      "sha": "055b9544",
+      "capturado_em": "2026-12-24T12:55:28",
       "origem": "playwright"
     },
     {
@@ -8395,9 +8395,9 @@
       "tema": "escuro",
       "descricao": "Uma novidade em Alimentação, sem progresso, com \"Entendi\"",
       "roteiro": "apresentacao-novidade",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 3093)",
-      "sha": "9f130ba04",
-      "capturado_em": "2026-12-24T10:46:51",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 22281)",
+      "sha": "055b9544",
+      "capturado_em": "2026-12-24T12:57:23",
       "origem": "playwright"
     },
     {
@@ -8416,9 +8416,9 @@
       "tema": "claro",
       "descricao": "Uma novidade em Alimentação, sem progresso, com \"Entendi\"",
       "roteiro": "apresentacao-novidade",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 3093)",
-      "sha": "9f130ba04",
-      "capturado_em": "2026-12-24T10:45:08",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 22281)",
+      "sha": "055b9544",
+      "capturado_em": "2026-12-24T12:55:37",
       "origem": "playwright"
     },
     {
@@ -8437,9 +8437,9 @@
       "tema": "escuro",
       "descricao": "Uma novidade em Alimentação, sem progresso, com \"Entendi\"",
       "roteiro": "apresentacao-novidade",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 3093)",
-      "sha": "9f130ba04",
-      "capturado_em": "2026-12-24T10:46:55",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 22281)",
+      "sha": "055b9544",
+      "capturado_em": "2026-12-24T12:57:27",
       "origem": "playwright"
     },
     {
@@ -8458,9 +8458,9 @@
       "tema": "claro",
       "descricao": "Uma novidade em Alimentação, sem progresso, com \"Entendi\"",
       "roteiro": "apresentacao-novidade",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 3093)",
-      "sha": "9f130ba04",
-      "capturado_em": "2026-12-24T10:45:12",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 22281)",
+      "sha": "055b9544",
+      "capturado_em": "2026-12-24T12:55:41",
       "origem": "playwright"
     },
     {
@@ -8479,9 +8479,9 @@
       "tema": "escuro",
       "descricao": "Uma novidade em Alimentação, sem progresso, com \"Entendi\"",
       "roteiro": "apresentacao-novidade",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 3093)",
-      "sha": "9f130ba04",
-      "capturado_em": "2026-12-24T10:46:46",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 22281)",
+      "sha": "055b9544",
+      "capturado_em": "2026-12-24T12:57:18",
       "origem": "playwright"
     },
     {
@@ -8500,9 +8500,9 @@
       "tema": "claro",
       "descricao": "Uma novidade em Alimentação, sem progresso, com \"Entendi\"",
       "roteiro": "apresentacao-novidade",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 3093)",
-      "sha": "9f130ba04",
-      "capturado_em": "2026-12-24T10:45:04",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 22281)",
+      "sha": "055b9544",
+      "capturado_em": "2026-12-24T12:55:33",
       "origem": "playwright"
     },
     {
@@ -8521,9 +8521,9 @@
       "tema": "escuro",
       "descricao": "Dois módulos com novidade, \"1 de 2\"",
       "roteiro": "apresentacao-novidades",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 3093)",
-      "sha": "9f130ba04",
-      "capturado_em": "2026-12-24T10:46:59",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 22281)",
+      "sha": "055b9544",
+      "capturado_em": "2026-12-24T12:57:30",
       "origem": "playwright"
     },
     {
@@ -8542,9 +8542,9 @@
       "tema": "claro",
       "descricao": "Dois módulos com novidade, \"1 de 2\"",
       "roteiro": "apresentacao-novidades",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 3093)",
-      "sha": "9f130ba04",
-      "capturado_em": "2026-12-24T10:45:16",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 22281)",
+      "sha": "055b9544",
+      "capturado_em": "2026-12-24T12:55:46",
       "origem": "playwright"
     },
     {
@@ -8564,9 +8564,9 @@
       "tema": "escuro",
       "descricao": "Saúde",
       "roteiro": "apresentacao-saude",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 3093)",
-      "sha": "9f130ba04",
-      "capturado_em": "2026-12-24T10:46:05",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 22281)",
+      "sha": "055b9544",
+      "capturado_em": "2026-12-24T12:56:37",
       "origem": "playwright"
     },
     {
@@ -8586,9 +8586,9 @@
       "tema": "claro",
       "descricao": "Saúde",
       "roteiro": "apresentacao-saude",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 3093)",
-      "sha": "9f130ba04",
-      "capturado_em": "2026-12-24T10:44:23",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 22281)",
+      "sha": "055b9544",
+      "capturado_em": "2026-12-24T12:54:48",
       "origem": "playwright"
     },
     {
@@ -8608,9 +8608,9 @@
       "tema": "escuro",
       "descricao": "Saúde",
       "roteiro": "apresentacao-saude",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 3093)",
-      "sha": "9f130ba04",
-      "capturado_em": "2026-12-24T10:46:09",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 22281)",
+      "sha": "055b9544",
+      "capturado_em": "2026-12-24T12:56:41",
       "origem": "playwright"
     },
     {
@@ -8630,9 +8630,9 @@
       "tema": "claro",
       "descricao": "Saúde",
       "roteiro": "apresentacao-saude",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 3093)",
-      "sha": "9f130ba04",
-      "capturado_em": "2026-12-24T10:44:27",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 22281)",
+      "sha": "055b9544",
+      "capturado_em": "2026-12-24T12:54:52",
       "origem": "playwright"
     },
     {
@@ -8654,9 +8654,9 @@
       "tema": "escuro",
       "descricao": "Tarefas e calendário, só quando o módulo 08 estiver liberado",
       "roteiro": "apresentacao-tarefas",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 3093)",
-      "sha": "9f130ba04",
-      "capturado_em": "2026-12-24T10:46:13",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 22281)",
+      "sha": "055b9544",
+      "capturado_em": "2026-12-24T12:56:45",
       "origem": "playwright"
     },
     {
@@ -8678,9 +8678,9 @@
       "tema": "claro",
       "descricao": "Tarefas e calendário, só quando o módulo 08 estiver liberado",
       "roteiro": "apresentacao-tarefas",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 3093)",
-      "sha": "9f130ba04",
-      "capturado_em": "2026-12-24T10:44:31",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 22281)",
+      "sha": "055b9544",
+      "capturado_em": "2026-12-24T12:54:56",
       "origem": "playwright"
     },
     {
@@ -8702,9 +8702,9 @@
       "tema": "escuro",
       "descricao": "Tarefas e calendário, só quando o módulo 08 estiver liberado",
       "roteiro": "apresentacao-tarefas",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 3093)",
-      "sha": "9f130ba04",
-      "capturado_em": "2026-12-24T10:46:18",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 22281)",
+      "sha": "055b9544",
+      "capturado_em": "2026-12-24T12:56:49",
       "origem": "playwright"
     },
     {
@@ -8726,9 +8726,9 @@
       "tema": "claro",
       "descricao": "Tarefas e calendário, só quando o módulo 08 estiver liberado",
       "roteiro": "apresentacao-tarefas",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 3093)",
-      "sha": "9f130ba04",
-      "capturado_em": "2026-12-24T10:44:35",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 22281)",
+      "sha": "055b9544",
+      "capturado_em": "2026-12-24T12:55:01",
       "origem": "playwright"
     }
   ],
@@ -8758,8 +8758,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "9f130ba04",
-        "comparado_em": "2026-12-24T10:47:16"
+        "sha": "055b9544",
+        "comparado_em": "2026-12-24T12:57:48"
       },
       {
         "arquivo": "web-apresentacao-acumuladas-compact.png",
@@ -8772,17 +8772,17 @@
         "prototipo": "05-design/telas/3-aprovado/onboarding/ApresentacaoModulos/ApresentacaoModulos.dc.html",
         "prototipo_img": "proto-ApresentacaoModulos-acumuladas-compact-light-web.png",
         "diff_img": "diff-web-apresentacao-acumuladas-compact.png",
-        "ssim": 0.9975,
+        "ssim": 0.9972,
         "layout": 1,
-        "cor": 0.9987,
+        "cor": 0.9983,
         "conteudo": 0.634,
-        "aderencia": 0.9985,
+        "aderencia": 0.9983,
         "deslocamento": 0,
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "9f130ba04",
-        "comparado_em": "2026-12-24T10:47:18"
+        "sha": "055b9544",
+        "comparado_em": "2026-12-24T12:57:50"
       },
       {
         "arquivo": "web-apresentacao-acumuladas-large-escuro.png",
@@ -8804,8 +8804,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "9f130ba04",
-        "comparado_em": "2026-12-24T10:47:19"
+        "sha": "055b9544",
+        "comparado_em": "2026-12-24T12:57:51"
       },
       {
         "arquivo": "web-apresentacao-acumuladas-large.png",
@@ -8818,17 +8818,17 @@
         "prototipo": "05-design/telas/3-aprovado/onboarding/ApresentacaoModulos/ApresentacaoModulos.dc.html",
         "prototipo_img": "proto-ApresentacaoModulos-acumuladas-large-light-web.png",
         "diff_img": "diff-web-apresentacao-acumuladas-large.png",
-        "ssim": 0.9907,
+        "ssim": 0.9897,
         "layout": 1,
-        "cor": 0.9985,
-        "conteudo": 0.2689,
-        "aderencia": 0.995,
+        "cor": 0.9979,
+        "conteudo": 0.269,
+        "aderencia": 0.9944,
         "deslocamento": 0,
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "9f130ba04",
-        "comparado_em": "2026-12-24T10:47:20"
+        "sha": "055b9544",
+        "comparado_em": "2026-12-24T12:57:52"
       },
       {
         "arquivo": "web-apresentacao-alimentacao-compact-escuro.png",
@@ -8841,17 +8841,17 @@
         "prototipo": "05-design/telas/3-aprovado/onboarding/ApresentacaoModulos/ApresentacaoModulos.dc.html",
         "prototipo_img": "proto-ApresentacaoModulos-alimentacao-compact-dark-web.png",
         "diff_img": "diff-web-apresentacao-alimentacao-compact-escuro.png",
-        "ssim": 0.9974,
+        "ssim": 0.9977,
         "layout": 1,
-        "cor": 0.998,
+        "cor": 0.9981,
         "conteudo": 0.6764,
-        "aderencia": 0.9983,
+        "aderencia": 0.9985,
         "deslocamento": 0,
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "9f130ba04",
-        "comparado_em": "2026-12-24T10:47:22"
+        "sha": "055b9544",
+        "comparado_em": "2026-12-24T12:57:54"
       },
       {
         "arquivo": "web-apresentacao-alimentacao-compact.png",
@@ -8873,8 +8873,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "9f130ba04",
-        "comparado_em": "2026-12-24T10:47:23"
+        "sha": "055b9544",
+        "comparado_em": "2026-12-24T12:57:55"
       },
       {
         "arquivo": "web-apresentacao-alimentacao-large-escuro.png",
@@ -8896,8 +8896,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "9f130ba04",
-        "comparado_em": "2026-12-24T10:47:24"
+        "sha": "055b9544",
+        "comparado_em": "2026-12-24T12:57:56"
       },
       {
         "arquivo": "web-apresentacao-alimentacao-large.png",
@@ -8910,17 +8910,17 @@
         "prototipo": "05-design/telas/3-aprovado/onboarding/ApresentacaoModulos/ApresentacaoModulos.dc.html",
         "prototipo_img": "proto-ApresentacaoModulos-alimentacao-large-light-web.png",
         "diff_img": "diff-web-apresentacao-alimentacao-large.png",
-        "ssim": 0.9895,
+        "ssim": 0.9907,
         "layout": 1,
-        "cor": 0.9979,
-        "conteudo": 0.2645,
-        "aderencia": 0.9944,
+        "cor": 0.9985,
+        "conteudo": 0.2644,
+        "aderencia": 0.995,
         "deslocamento": 0,
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "9f130ba04",
-        "comparado_em": "2026-12-24T10:47:26"
+        "sha": "055b9544",
+        "comparado_em": "2026-12-24T12:57:58"
       },
       {
         "arquivo": "web-apresentacao-assistente-compact-escuro.png",
@@ -8942,8 +8942,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "9f130ba04",
-        "comparado_em": "2026-12-24T10:47:27"
+        "sha": "055b9544",
+        "comparado_em": "2026-12-24T12:57:59"
       },
       {
         "arquivo": "web-apresentacao-assistente-compact.png",
@@ -8965,8 +8965,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "9f130ba04",
-        "comparado_em": "2026-12-24T10:47:28"
+        "sha": "055b9544",
+        "comparado_em": "2026-12-24T12:58:00"
       },
       {
         "arquivo": "web-apresentacao-assistente-expanded-escuro.png",
@@ -8979,17 +8979,17 @@
         "prototipo": "05-design/telas/3-aprovado/onboarding/ApresentacaoModulos/ApresentacaoModulos.dc.html",
         "prototipo_img": "proto-ApresentacaoModulos-assistente-expanded-dark-web.png",
         "diff_img": "diff-web-apresentacao-assistente-expanded-escuro.png",
-        "ssim": 0.9991,
+        "ssim": 0.9993,
         "layout": 1,
-        "cor": 0.9987,
+        "cor": 0.9986,
         "conteudo": 0.3383,
-        "aderencia": 0.9993,
+        "aderencia": 0.9994,
         "deslocamento": 0,
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "9f130ba04",
-        "comparado_em": "2026-12-24T10:47:29"
+        "sha": "055b9544",
+        "comparado_em": "2026-12-24T12:58:01"
       },
       {
         "arquivo": "web-apresentacao-assistente-expanded.png",
@@ -9011,8 +9011,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "9f130ba04",
-        "comparado_em": "2026-12-24T10:47:31"
+        "sha": "055b9544",
+        "comparado_em": "2026-12-24T12:58:03"
       },
       {
         "arquivo": "web-apresentacao-assistente-large-escuro.png",
@@ -9034,8 +9034,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "9f130ba04",
-        "comparado_em": "2026-12-24T10:47:32"
+        "sha": "055b9544",
+        "comparado_em": "2026-12-24T12:58:04"
       },
       {
         "arquivo": "web-apresentacao-assistente-large.png",
@@ -9057,8 +9057,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "9f130ba04",
-        "comparado_em": "2026-12-24T10:47:33"
+        "sha": "055b9544",
+        "comparado_em": "2026-12-24T12:58:05"
       },
       {
         "arquivo": "web-apresentacao-assistente-medium-escuro.png",
@@ -9080,8 +9080,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "9f130ba04",
-        "comparado_em": "2026-12-24T10:47:35"
+        "sha": "055b9544",
+        "comparado_em": "2026-12-24T12:58:07"
       },
       {
         "arquivo": "web-apresentacao-assistente-medium.png",
@@ -9103,8 +9103,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "9f130ba04",
-        "comparado_em": "2026-12-24T10:47:36"
+        "sha": "055b9544",
+        "comparado_em": "2026-12-24T12:58:08"
       },
       {
         "arquivo": "web-apresentacao-boas-vindas-compact-escuro.png",
@@ -9126,8 +9126,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "9f130ba04",
-        "comparado_em": "2026-12-24T10:47:37"
+        "sha": "055b9544",
+        "comparado_em": "2026-12-24T12:58:09"
       },
       {
         "arquivo": "web-apresentacao-boas-vindas-compact.png",
@@ -9149,8 +9149,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "9f130ba04",
-        "comparado_em": "2026-12-24T10:47:38"
+        "sha": "055b9544",
+        "comparado_em": "2026-12-24T12:58:11"
       },
       {
         "arquivo": "web-apresentacao-boas-vindas-expanded-escuro.png",
@@ -9172,8 +9172,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "9f130ba04",
-        "comparado_em": "2026-12-24T10:47:40"
+        "sha": "055b9544",
+        "comparado_em": "2026-12-24T12:58:12"
       },
       {
         "arquivo": "web-apresentacao-boas-vindas-expanded.png",
@@ -9195,8 +9195,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "9f130ba04",
-        "comparado_em": "2026-12-24T10:47:41"
+        "sha": "055b9544",
+        "comparado_em": "2026-12-24T12:58:13"
       },
       {
         "arquivo": "web-apresentacao-boas-vindas-large-escuro.png",
@@ -9218,8 +9218,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "9f130ba04",
-        "comparado_em": "2026-12-24T10:47:42"
+        "sha": "055b9544",
+        "comparado_em": "2026-12-24T12:58:15"
       },
       {
         "arquivo": "web-apresentacao-boas-vindas-large.png",
@@ -9241,8 +9241,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "9f130ba04",
-        "comparado_em": "2026-12-24T10:47:44"
+        "sha": "055b9544",
+        "comparado_em": "2026-12-24T12:58:16"
       },
       {
         "arquivo": "web-apresentacao-boas-vindas-medium-escuro.png",
@@ -9264,8 +9264,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "9f130ba04",
-        "comparado_em": "2026-12-24T10:47:45"
+        "sha": "055b9544",
+        "comparado_em": "2026-12-24T12:58:17"
       },
       {
         "arquivo": "web-apresentacao-boas-vindas-medium.png",
@@ -9287,8 +9287,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "9f130ba04",
-        "comparado_em": "2026-12-24T10:47:46"
+        "sha": "055b9544",
+        "comparado_em": "2026-12-24T12:58:18"
       },
       {
         "arquivo": "web-apresentacao-continuar-compact-escuro.png",
@@ -9310,8 +9310,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "9f130ba04",
-        "comparado_em": "2026-12-24T10:47:48"
+        "sha": "055b9544",
+        "comparado_em": "2026-12-24T12:58:20"
       },
       {
         "arquivo": "web-apresentacao-continuar-compact.png",
@@ -9333,8 +9333,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "9f130ba04",
-        "comparado_em": "2026-12-24T10:47:49"
+        "sha": "055b9544",
+        "comparado_em": "2026-12-24T12:58:21"
       },
       {
         "arquivo": "web-apresentacao-familia-compact-escuro.png",
@@ -9356,8 +9356,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "9f130ba04",
-        "comparado_em": "2026-12-24T10:47:50"
+        "sha": "055b9544",
+        "comparado_em": "2026-12-24T12:58:22"
       },
       {
         "arquivo": "web-apresentacao-familia-compact.png",
@@ -9379,8 +9379,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "9f130ba04",
-        "comparado_em": "2026-12-24T10:47:51"
+        "sha": "055b9544",
+        "comparado_em": "2026-12-24T12:58:23"
       },
       {
         "arquivo": "web-apresentacao-familia-large-escuro.png",
@@ -9393,17 +9393,17 @@
         "prototipo": "05-design/telas/3-aprovado/onboarding/ApresentacaoModulos/ApresentacaoModulos.dc.html",
         "prototipo_img": "proto-ApresentacaoModulos-familia-large-dark-web.png",
         "diff_img": "diff-web-apresentacao-familia-large-escuro.png",
-        "ssim": 0.9956,
+        "ssim": 0.9958,
         "layout": 1,
-        "cor": 0.9984,
-        "conteudo": 0.2513,
-        "aderencia": 0.9975,
+        "cor": 0.9985,
+        "conteudo": 0.2512,
+        "aderencia": 0.9976,
         "deslocamento": 0,
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "9f130ba04",
-        "comparado_em": "2026-12-24T10:47:53"
+        "sha": "055b9544",
+        "comparado_em": "2026-12-24T12:58:25"
       },
       {
         "arquivo": "web-apresentacao-familia-large.png",
@@ -9425,8 +9425,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "9f130ba04",
-        "comparado_em": "2026-12-24T10:47:54"
+        "sha": "055b9544",
+        "comparado_em": "2026-12-24T12:58:26"
       },
       {
         "arquivo": "web-apresentacao-modulo-novo-compact-escuro.png",
@@ -9441,15 +9441,15 @@
         "diff_img": "diff-web-apresentacao-modulo-novo-compact-escuro.png",
         "ssim": 0.9982,
         "layout": 1,
-        "cor": 0.9972,
+        "cor": 0.9975,
         "conteudo": 0.6015,
         "aderencia": 0.9986,
         "deslocamento": 0,
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "9f130ba04",
-        "comparado_em": "2026-12-24T10:47:55"
+        "sha": "055b9544",
+        "comparado_em": "2026-12-24T12:58:27"
       },
       {
         "arquivo": "web-apresentacao-modulo-novo-compact.png",
@@ -9471,8 +9471,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "9f130ba04",
-        "comparado_em": "2026-12-24T10:47:57"
+        "sha": "055b9544",
+        "comparado_em": "2026-12-24T12:58:29"
       },
       {
         "arquivo": "web-apresentacao-movimento-reduzido-compact-escuro.png",
@@ -9494,8 +9494,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "9f130ba04",
-        "comparado_em": "2026-12-24T10:47:58"
+        "sha": "055b9544",
+        "comparado_em": "2026-12-24T12:58:30"
       },
       {
         "arquivo": "web-apresentacao-movimento-reduzido-compact.png",
@@ -9517,8 +9517,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "9f130ba04",
-        "comparado_em": "2026-12-24T10:47:59"
+        "sha": "055b9544",
+        "comparado_em": "2026-12-24T12:58:31"
       },
       {
         "arquivo": "web-apresentacao-novidade-compact-escuro.png",
@@ -9531,7 +9531,7 @@
         "prototipo": "05-design/telas/3-aprovado/onboarding/ApresentacaoModulos/ApresentacaoModulos.dc.html",
         "prototipo_img": "proto-ApresentacaoModulos-novidade-compact-dark-web.png",
         "diff_img": "diff-web-apresentacao-novidade-compact-escuro.png",
-        "ssim": 0.9973,
+        "ssim": 0.9971,
         "layout": 1,
         "cor": 0.9984,
         "conteudo": 0.6467,
@@ -9540,8 +9540,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "9f130ba04",
-        "comparado_em": "2026-12-24T10:48:00"
+        "sha": "055b9544",
+        "comparado_em": "2026-12-24T12:58:33"
       },
       {
         "arquivo": "web-apresentacao-novidade-compact.png",
@@ -9554,17 +9554,17 @@
         "prototipo": "05-design/telas/3-aprovado/onboarding/ApresentacaoModulos/ApresentacaoModulos.dc.html",
         "prototipo_img": "proto-ApresentacaoModulos-novidade-compact-light-web.png",
         "diff_img": "diff-web-apresentacao-novidade-compact.png",
-        "ssim": 0.9971,
+        "ssim": 0.9969,
         "layout": 1,
-        "cor": 0.9981,
+        "cor": 0.9982,
         "conteudo": 0.5949,
-        "aderencia": 0.9982,
+        "aderencia": 0.9981,
         "deslocamento": 0,
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "9f130ba04",
-        "comparado_em": "2026-12-24T10:48:02"
+        "sha": "055b9544",
+        "comparado_em": "2026-12-24T12:58:34"
       },
       {
         "arquivo": "web-apresentacao-novidade-expanded-escuro.png",
@@ -9586,8 +9586,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "9f130ba04",
-        "comparado_em": "2026-12-24T10:48:03"
+        "sha": "055b9544",
+        "comparado_em": "2026-12-24T12:58:35"
       },
       {
         "arquivo": "web-apresentacao-novidade-expanded.png",
@@ -9600,17 +9600,17 @@
         "prototipo": "05-design/telas/3-aprovado/onboarding/ApresentacaoModulos/ApresentacaoModulos.dc.html",
         "prototipo_img": "proto-ApresentacaoModulos-novidade-expanded-light-web.png",
         "diff_img": "diff-web-apresentacao-novidade-expanded.png",
-        "ssim": 0.9924,
+        "ssim": 0.9919,
         "layout": 1,
-        "cor": 0.9987,
-        "conteudo": 0.3834,
-        "aderencia": 0.9959,
+        "cor": 0.9986,
+        "conteudo": 0.3836,
+        "aderencia": 0.9956,
         "deslocamento": 0,
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "9f130ba04",
-        "comparado_em": "2026-12-24T10:48:04"
+        "sha": "055b9544",
+        "comparado_em": "2026-12-24T12:58:36"
       },
       {
         "arquivo": "web-apresentacao-novidade-large-escuro.png",
@@ -9632,8 +9632,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "9f130ba04",
-        "comparado_em": "2026-12-24T10:48:06"
+        "sha": "055b9544",
+        "comparado_em": "2026-12-24T12:58:38"
       },
       {
         "arquivo": "web-apresentacao-novidade-large.png",
@@ -9646,17 +9646,17 @@
         "prototipo": "05-design/telas/3-aprovado/onboarding/ApresentacaoModulos/ApresentacaoModulos.dc.html",
         "prototipo_img": "proto-ApresentacaoModulos-novidade-large-light-web.png",
         "diff_img": "diff-web-apresentacao-novidade-large.png",
-        "ssim": 0.9903,
+        "ssim": 0.9885,
         "layout": 1,
-        "cor": 0.9984,
-        "conteudo": 0.2584,
-        "aderencia": 0.9948,
+        "cor": 0.9975,
+        "conteudo": 0.2585,
+        "aderencia": 0.9938,
         "deslocamento": 0,
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "9f130ba04",
-        "comparado_em": "2026-12-24T10:48:07"
+        "sha": "055b9544",
+        "comparado_em": "2026-12-24T12:58:39"
       },
       {
         "arquivo": "web-apresentacao-novidade-medium-escuro.png",
@@ -9678,8 +9678,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "9f130ba04",
-        "comparado_em": "2026-12-24T10:48:08"
+        "sha": "055b9544",
+        "comparado_em": "2026-12-24T12:58:40"
       },
       {
         "arquivo": "web-apresentacao-novidade-medium.png",
@@ -9692,17 +9692,17 @@
         "prototipo": "05-design/telas/3-aprovado/onboarding/ApresentacaoModulos/ApresentacaoModulos.dc.html",
         "prototipo_img": "proto-ApresentacaoModulos-novidade-medium-light-web.png",
         "diff_img": "diff-web-apresentacao-novidade-medium.png",
-        "ssim": 0.9951,
+        "ssim": 0.9947,
         "layout": 1,
         "cor": 0.9987,
         "conteudo": 0.4337,
-        "aderencia": 0.9973,
+        "aderencia": 0.9971,
         "deslocamento": 0,
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "9f130ba04",
-        "comparado_em": "2026-12-24T10:48:10"
+        "sha": "055b9544",
+        "comparado_em": "2026-12-24T12:58:42"
       },
       {
         "arquivo": "web-apresentacao-novidades-compact-escuro.png",
@@ -9715,7 +9715,7 @@
         "prototipo": "05-design/telas/3-aprovado/onboarding/ApresentacaoModulos/ApresentacaoModulos.dc.html",
         "prototipo_img": "proto-ApresentacaoModulos-novidades-compact-dark-web.png",
         "diff_img": "diff-web-apresentacao-novidades-compact-escuro.png",
-        "ssim": 0.9975,
+        "ssim": 0.9974,
         "layout": 1,
         "cor": 0.9985,
         "conteudo": 0.7021,
@@ -9724,8 +9724,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "9f130ba04",
-        "comparado_em": "2026-12-24T10:48:11"
+        "sha": "055b9544",
+        "comparado_em": "2026-12-24T12:58:43"
       },
       {
         "arquivo": "web-apresentacao-novidades-compact.png",
@@ -9747,8 +9747,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "9f130ba04",
-        "comparado_em": "2026-12-24T10:48:12"
+        "sha": "055b9544",
+        "comparado_em": "2026-12-24T12:58:44"
       },
       {
         "arquivo": "web-apresentacao-saude-compact-escuro.png",
@@ -9770,8 +9770,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "9f130ba04",
-        "comparado_em": "2026-12-24T10:48:13"
+        "sha": "055b9544",
+        "comparado_em": "2026-12-24T12:58:45"
       },
       {
         "arquivo": "web-apresentacao-saude-compact.png",
@@ -9793,8 +9793,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "9f130ba04",
-        "comparado_em": "2026-12-24T10:48:15"
+        "sha": "055b9544",
+        "comparado_em": "2026-12-24T12:58:47"
       },
       {
         "arquivo": "web-apresentacao-saude-large-escuro.png",
@@ -9807,17 +9807,17 @@
         "prototipo": "05-design/telas/3-aprovado/onboarding/ApresentacaoModulos/ApresentacaoModulos.dc.html",
         "prototipo_img": "proto-ApresentacaoModulos-saude-large-dark-web.png",
         "diff_img": "diff-web-apresentacao-saude-large-escuro.png",
-        "ssim": 0.9932,
+        "ssim": 0.9926,
         "layout": 1,
-        "cor": 0.9961,
-        "conteudo": 0.2584,
-        "aderencia": 0.9958,
+        "cor": 0.9966,
+        "conteudo": 0.2583,
+        "aderencia": 0.9956,
         "deslocamento": 0,
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "9f130ba04",
-        "comparado_em": "2026-12-24T10:48:16"
+        "sha": "055b9544",
+        "comparado_em": "2026-12-24T12:58:48"
       },
       {
         "arquivo": "web-apresentacao-saude-large.png",
@@ -9830,17 +9830,17 @@
         "prototipo": "05-design/telas/3-aprovado/onboarding/ApresentacaoModulos/ApresentacaoModulos.dc.html",
         "prototipo_img": "proto-ApresentacaoModulos-saude-large-light-web.png",
         "diff_img": "diff-web-apresentacao-saude-large.png",
-        "ssim": 0.9915,
+        "ssim": 0.9898,
         "layout": 1,
-        "cor": 0.9964,
-        "conteudo": 0.2344,
-        "aderencia": 0.995,
+        "cor": 0.9954,
+        "conteudo": 0.2345,
+        "aderencia": 0.994,
         "deslocamento": 0,
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "9f130ba04",
-        "comparado_em": "2026-12-24T10:48:17"
+        "sha": "055b9544",
+        "comparado_em": "2026-12-24T12:58:49"
       },
       {
         "arquivo": "web-apresentacao-tarefas-compact-escuro.png",
@@ -9853,17 +9853,17 @@
         "prototipo": "05-design/telas/3-aprovado/onboarding/ApresentacaoModulos/ApresentacaoModulos.dc.html",
         "prototipo_img": "proto-ApresentacaoModulos-tarefas-compact-dark-web.png",
         "diff_img": "diff-web-apresentacao-tarefas-compact-escuro.png",
-        "ssim": 0.9983,
+        "ssim": 0.9984,
         "layout": 1,
-        "cor": 0.9973,
+        "cor": 0.9977,
         "conteudo": 0.6526,
-        "aderencia": 0.9986,
+        "aderencia": 0.9987,
         "deslocamento": 0,
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "9f130ba04",
-        "comparado_em": "2026-12-24T10:48:19"
+        "sha": "055b9544",
+        "comparado_em": "2026-12-24T12:58:50"
       },
       {
         "arquivo": "web-apresentacao-tarefas-compact.png",
@@ -9876,17 +9876,17 @@
         "prototipo": "05-design/telas/3-aprovado/onboarding/ApresentacaoModulos/ApresentacaoModulos.dc.html",
         "prototipo_img": "proto-ApresentacaoModulos-tarefas-compact-light-web.png",
         "diff_img": "diff-web-apresentacao-tarefas-compact.png",
-        "ssim": 0.9986,
+        "ssim": 0.9985,
         "layout": 1,
-        "cor": 0.9988,
+        "cor": 0.9987,
         "conteudo": 0.6076,
-        "aderencia": 0.9991,
+        "aderencia": 0.999,
         "deslocamento": 0,
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "9f130ba04",
-        "comparado_em": "2026-12-24T10:48:20"
+        "sha": "055b9544",
+        "comparado_em": "2026-12-24T12:58:52"
       },
       {
         "arquivo": "web-apresentacao-tarefas-large-escuro.png",
@@ -9908,8 +9908,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "9f130ba04",
-        "comparado_em": "2026-12-24T10:48:21"
+        "sha": "055b9544",
+        "comparado_em": "2026-12-24T12:58:53"
       },
       {
         "arquivo": "web-apresentacao-tarefas-large.png",
@@ -9931,8 +9931,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "9f130ba04",
-        "comparado_em": "2026-12-24T10:48:23"
+        "sha": "055b9544",
+        "comparado_em": "2026-12-24T12:58:54"
       }
     ]
   },
