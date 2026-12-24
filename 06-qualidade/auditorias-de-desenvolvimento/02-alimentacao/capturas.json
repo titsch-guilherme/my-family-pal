@@ -36979,8 +36979,8 @@
       "descricao": "Escrever um item",
       "roteiro": "compras-adicionar",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 13138)",
-      "sha": "1396151d",
-      "capturado_em": "2026-12-24T02:07:06",
+      "sha": "3d5d65ab",
+      "capturado_em": "2026-12-24T02:20:08",
       "origem": "playwright"
     },
     {
@@ -37000,8 +37000,8 @@
       "descricao": "Escrever um item",
       "roteiro": "compras-adicionar",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 13138)",
-      "sha": "1396151d",
-      "capturado_em": "2026-12-24T02:07:12",
+      "sha": "3d5d65ab",
+      "capturado_em": "2026-12-24T02:20:16",
       "origem": "playwright"
     },
     {
@@ -37021,8 +37021,8 @@
       "descricao": "Escrever um item",
       "roteiro": "compras-adicionar",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 13138)",
-      "sha": "1396151d",
-      "capturado_em": "2026-12-24T02:07:15",
+      "sha": "3d5d65ab",
+      "capturado_em": "2026-12-24T02:20:19",
       "origem": "playwright"
     },
     {
@@ -37042,8 +37042,8 @@
       "descricao": "Escrever um item",
       "roteiro": "compras-adicionar",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 13138)",
-      "sha": "1396151d",
-      "capturado_em": "2026-12-24T02:07:09",
+      "sha": "3d5d65ab",
+      "capturado_em": "2026-12-24T02:20:12",
       "origem": "playwright"
     },
     {
@@ -37064,8 +37064,8 @@
       "descricao": "Comprados abertos",
       "roteiro": "compras-comprados",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 13138)",
-      "sha": "1396151d",
-      "capturado_em": "2026-12-24T02:05:04",
+      "sha": "3d5d65ab",
+      "capturado_em": "2026-12-24T02:20:52",
       "origem": "playwright"
     },
     {
@@ -37086,8 +37086,8 @@
       "descricao": "Comprados abertos",
       "roteiro": "compras-comprados",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 13138)",
-      "sha": "1396151d",
-      "capturado_em": "2026-12-24T02:05:10",
+      "sha": "3d5d65ab",
+      "capturado_em": "2026-12-24T02:20:58",
       "origem": "playwright"
     },
     {
@@ -37108,8 +37108,8 @@
       "descricao": "Comprados abertos",
       "roteiro": "compras-comprados",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 13138)",
-      "sha": "1396151d",
-      "capturado_em": "2026-12-24T02:05:14",
+      "sha": "3d5d65ab",
+      "capturado_em": "2026-12-24T02:21:01",
       "origem": "playwright"
     },
     {
@@ -37130,8 +37130,8 @@
       "descricao": "Comprados abertos",
       "roteiro": "compras-comprados",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 13138)",
-      "sha": "1396151d",
-      "capturado_em": "2026-12-24T02:05:07",
+      "sha": "3d5d65ab",
+      "capturado_em": "2026-12-24T02:20:55",
       "origem": "playwright"
     },
     {
@@ -37151,8 +37151,8 @@
       "descricao": "Editar ou remover um item",
       "roteiro": "compras-editar",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 13138)",
-      "sha": "1396151d",
-      "capturado_em": "2026-12-24T02:07:19",
+      "sha": "3d5d65ab",
+      "capturado_em": "2026-12-24T02:20:22",
       "origem": "playwright"
     },
     {
@@ -37172,8 +37172,8 @@
       "descricao": "Editar ou remover um item",
       "roteiro": "compras-editar",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 13138)",
-      "sha": "1396151d",
-      "capturado_em": "2026-12-24T02:07:25",
+      "sha": "3d5d65ab",
+      "capturado_em": "2026-12-24T02:20:29",
       "origem": "playwright"
     },
     {
@@ -37193,8 +37193,8 @@
       "descricao": "Editar ou remover um item",
       "roteiro": "compras-editar",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 13138)",
-      "sha": "1396151d",
-      "capturado_em": "2026-12-24T02:07:29",
+      "sha": "3d5d65ab",
+      "capturado_em": "2026-12-24T02:20:33",
       "origem": "playwright"
     },
     {
@@ -37214,8 +37214,8 @@
       "descricao": "Editar ou remover um item",
       "roteiro": "compras-editar",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 13138)",
-      "sha": "1396151d",
-      "capturado_em": "2026-12-24T02:07:22",
+      "sha": "3d5d65ab",
+      "capturado_em": "2026-12-24T02:20:26",
       "origem": "playwright"
     },
     {
@@ -37235,8 +37235,8 @@
       "descricao": "Comprados apagados, com Desfazer",
       "roteiro": "compras-limpo",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 13138)",
-      "sha": "1396151d",
-      "capturado_em": "2026-12-24T02:05:18",
+      "sha": "3d5d65ab",
+      "capturado_em": "2026-12-24T02:21:05",
       "origem": "playwright"
     },
     {
@@ -37256,8 +37256,8 @@
       "descricao": "Comprados apagados, com Desfazer",
       "roteiro": "compras-limpo",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 13138)",
-      "sha": "1396151d",
-      "capturado_em": "2026-12-24T02:05:26",
+      "sha": "3d5d65ab",
+      "capturado_em": "2026-12-24T02:21:13",
       "origem": "playwright"
     },
     {
@@ -37277,8 +37277,8 @@
       "descricao": "Comprados apagados, com Desfazer",
       "roteiro": "compras-limpo",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 13138)",
-      "sha": "1396151d",
-      "capturado_em": "2026-12-24T02:05:30",
+      "sha": "3d5d65ab",
+      "capturado_em": "2026-12-24T02:21:17",
       "origem": "playwright"
     },
     {
@@ -37298,8 +37298,8 @@
       "descricao": "Comprados apagados, com Desfazer",
       "roteiro": "compras-limpo",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 13138)",
-      "sha": "1396151d",
-      "capturado_em": "2026-12-24T02:05:22",
+      "sha": "3d5d65ab",
+      "capturado_em": "2026-12-24T02:21:09",
       "origem": "playwright"
     },
     {
@@ -37322,8 +37322,8 @@
       "descricao": "O que falta comprar",
       "roteiro": "compras-lista",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 13138)",
-      "sha": "1396151d",
-      "capturado_em": "2026-12-24T02:04:22",
+      "sha": "3d5d65ab",
+      "capturado_em": "2026-12-24T02:19:56",
       "origem": "playwright"
     },
     {
@@ -37346,8 +37346,8 @@
       "descricao": "O que falta comprar",
       "roteiro": "compras-lista",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 13138)",
-      "sha": "1396151d",
-      "capturado_em": "2026-12-24T02:04:27",
+      "sha": "3d5d65ab",
+      "capturado_em": "2026-12-24T02:20:02",
       "origem": "playwright"
     },
     {
@@ -37370,8 +37370,8 @@
       "descricao": "O que falta comprar",
       "roteiro": "compras-lista",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 13138)",
-      "sha": "1396151d",
-      "capturado_em": "2026-12-24T02:04:31",
+      "sha": "3d5d65ab",
+      "capturado_em": "2026-12-24T02:20:05",
       "origem": "playwright"
     },
     {
@@ -37394,8 +37394,8 @@
       "descricao": "O que falta comprar",
       "roteiro": "compras-lista",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 13138)",
-      "sha": "1396151d",
-      "capturado_em": "2026-12-24T02:04:25",
+      "sha": "3d5d65ab",
+      "capturado_em": "2026-12-24T02:19:59",
       "origem": "playwright"
     },
     {
@@ -37415,8 +37415,8 @@
       "descricao": "Mover sem arrastar",
       "roteiro": "compras-mover",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 13138)",
-      "sha": "1396151d",
-      "capturado_em": "2026-12-24T02:06:24",
+      "sha": "3d5d65ab",
+      "capturado_em": "2026-12-24T02:21:20",
       "origem": "playwright"
     },
     {
@@ -37436,8 +37436,8 @@
       "descricao": "Mover sem arrastar",
       "roteiro": "compras-mover",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 13138)",
-      "sha": "1396151d",
-      "capturado_em": "2026-12-24T02:06:30",
+      "sha": "3d5d65ab",
+      "capturado_em": "2026-12-24T02:21:27",
       "origem": "playwright"
     },
     {
@@ -37457,8 +37457,8 @@
       "descricao": "Mover sem arrastar",
       "roteiro": "compras-mover",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 13138)",
-      "sha": "1396151d",
-      "capturado_em": "2026-12-24T02:06:34",
+      "sha": "3d5d65ab",
+      "capturado_em": "2026-12-24T02:21:30",
       "origem": "playwright"
     },
     {
@@ -37478,8 +37478,8 @@
       "descricao": "Mover sem arrastar",
       "roteiro": "compras-mover",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 13138)",
-      "sha": "1396151d",
-      "capturado_em": "2026-12-24T02:06:27",
+      "sha": "3d5d65ab",
+      "capturado_em": "2026-12-24T02:21:23",
       "origem": "playwright"
     },
     {
@@ -37499,8 +37499,8 @@
       "descricao": "Item removido, com Desfazer",
       "roteiro": "compras-removido",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 13138)",
-      "sha": "1396151d",
-      "capturado_em": "2026-12-24T02:04:48",
+      "sha": "3d5d65ab",
+      "capturado_em": "2026-12-24T02:20:37",
       "origem": "playwright"
     },
     {
@@ -37520,8 +37520,8 @@
       "descricao": "Item removido, com Desfazer",
       "roteiro": "compras-removido",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 13138)",
-      "sha": "1396151d",
-      "capturado_em": "2026-12-24T02:04:56",
+      "sha": "3d5d65ab",
+      "capturado_em": "2026-12-24T02:20:45",
       "origem": "playwright"
     },
     {
@@ -37541,8 +37541,8 @@
       "descricao": "Item removido, com Desfazer",
       "roteiro": "compras-removido",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 13138)",
-      "sha": "1396151d",
-      "capturado_em": "2026-12-24T02:05:00",
+      "sha": "3d5d65ab",
+      "capturado_em": "2026-12-24T02:20:49",
       "origem": "playwright"
     },
     {
@@ -37562,8 +37562,8 @@
       "descricao": "Item removido, com Desfazer",
       "roteiro": "compras-removido",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 13138)",
-      "sha": "1396151d",
-      "capturado_em": "2026-12-24T02:04:52",
+      "sha": "3d5d65ab",
+      "capturado_em": "2026-12-24T02:20:40",
       "origem": "playwright"
     },
     {
@@ -37583,8 +37583,8 @@
       "descricao": "Sem conexão, só leitura",
       "roteiro": "compras-sem-conexao",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 13138)",
-      "sha": "1396151d",
-      "capturado_em": "2026-12-24T02:01:08",
+      "sha": "3d5d65ab",
+      "capturado_em": "2026-12-24T02:21:46",
       "origem": "playwright"
     },
     {
@@ -37604,8 +37604,8 @@
       "descricao": "Sem conexão, só leitura",
       "roteiro": "compras-sem-conexao",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 13138)",
-      "sha": "1396151d",
-      "capturado_em": "2026-12-24T02:01:16",
+      "sha": "3d5d65ab",
+      "capturado_em": "2026-12-24T02:21:55",
       "origem": "playwright"
     },
     {
@@ -37625,8 +37625,8 @@
       "descricao": "Sem conexão, só leitura",
       "roteiro": "compras-sem-conexao",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 13138)",
-      "sha": "1396151d",
-      "capturado_em": "2026-12-24T02:01:20",
+      "sha": "3d5d65ab",
+      "capturado_em": "2026-12-24T02:22:00",
       "origem": "playwright"
     },
     {
@@ -37646,8 +37646,8 @@
       "descricao": "Sem conexão, só leitura",
       "roteiro": "compras-sem-conexao",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 13138)",
-      "sha": "1396151d",
-      "capturado_em": "2026-12-24T02:01:12",
+      "sha": "3d5d65ab",
+      "capturado_em": "2026-12-24T02:21:51",
       "origem": "playwright"
     },
     {
@@ -37667,8 +37667,8 @@
       "descricao": "Nada para comprar",
       "roteiro": "compras-vazia",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 13138)",
-      "sha": "1396151d",
-      "capturado_em": "2026-12-24T02:00:56",
+      "sha": "3d5d65ab",
+      "capturado_em": "2026-12-24T02:21:33",
       "origem": "playwright"
     },
     {
@@ -37688,8 +37688,8 @@
       "descricao": "Nada para comprar",
       "roteiro": "compras-vazia",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 13138)",
-      "sha": "1396151d",
-      "capturado_em": "2026-12-24T02:01:02",
+      "sha": "3d5d65ab",
+      "capturado_em": "2026-12-24T02:21:39",
       "origem": "playwright"
     },
     {
@@ -37709,8 +37709,8 @@
       "descricao": "Nada para comprar",
       "roteiro": "compras-vazia",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 13138)",
-      "sha": "1396151d",
-      "capturado_em": "2026-12-24T02:01:04",
+      "sha": "3d5d65ab",
+      "capturado_em": "2026-12-24T02:21:42",
       "origem": "playwright"
     },
     {
@@ -37730,8 +37730,8 @@
       "descricao": "Nada para comprar",
       "roteiro": "compras-vazia",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 13138)",
-      "sha": "1396151d",
-      "capturado_em": "2026-12-24T02:00:59",
+      "sha": "3d5d65ab",
+      "capturado_em": "2026-12-24T02:21:36",
       "origem": "playwright"
     },
     {
@@ -39955,5 +39955,5 @@
       "origem": "playwright"
     }
   ],
-  "atualizado": "2026-12-24T02:15:13"
+  "atualizado": "2026-12-24T02:22:00"
 }

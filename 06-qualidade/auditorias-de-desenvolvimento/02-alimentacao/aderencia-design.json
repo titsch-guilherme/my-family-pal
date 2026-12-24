@@ -2,7 +2,7 @@
   "modulo": "02-alimentacao",
   "limiar": 0.95,
   "metodo": "imagens com desfoque leve; só regiões com conteúdo (fundo liso igual nas duas é ignorado); nota = 0,5 × estrutura (SSIM da luminância, alinhamento vertical) + 0,3 × layout (cobertura das áreas com conteúdo) + 0,2 × cor (histogramas RGB); divergência localizada = bloco ≥ 2% da tela com componente a mais, faltando ou fundo de outro tom",
-  "atualizado": "2026-12-24T02:17:57",
+  "atualizado": "2026-12-24T02:23:10",
   "comparacoes": [
     {
       "arquivo": "and-adicionar-alimento-aviso-compact-escuro-nativo.png",
@@ -45172,8 +45172,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "1396151d",
-      "comparado_em": "2026-12-24T02:07:32"
+      "sha": "3d5d65ab",
+      "comparado_em": "2026-12-24T02:21:59"
     },
     {
       "arquivo": "web-compras-adicionar-expanded.png",
@@ -45195,8 +45195,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "1396151d",
-      "comparado_em": "2026-12-24T02:07:33"
+      "sha": "3d5d65ab",
+      "comparado_em": "2026-12-24T02:22:00"
     },
     {
       "arquivo": "web-compras-adicionar-large.png",
@@ -45218,8 +45218,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "1396151d",
-      "comparado_em": "2026-12-24T02:07:34"
+      "sha": "3d5d65ab",
+      "comparado_em": "2026-12-24T02:22:02"
     },
     {
       "arquivo": "web-compras-adicionar-medium.png",
@@ -45241,8 +45241,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "1396151d",
-      "comparado_em": "2026-12-24T02:07:36"
+      "sha": "3d5d65ab",
+      "comparado_em": "2026-12-24T02:22:03"
     },
     {
       "arquivo": "web-compras-comprados-compact.png",
@@ -45264,8 +45264,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "1396151d",
-      "comparado_em": "2026-12-24T02:05:38"
+      "sha": "3d5d65ab",
+      "comparado_em": "2026-12-24T02:22:05"
     },
     {
       "arquivo": "web-compras-comprados-expanded.png",
@@ -45287,8 +45287,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "1396151d",
-      "comparado_em": "2026-12-24T02:05:39"
+      "sha": "3d5d65ab",
+      "comparado_em": "2026-12-24T02:22:06"
     },
     {
       "arquivo": "web-compras-comprados-large.png",
@@ -45310,8 +45310,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "1396151d",
-      "comparado_em": "2026-12-24T02:05:40"
+      "sha": "3d5d65ab",
+      "comparado_em": "2026-12-24T02:22:08"
     },
     {
       "arquivo": "web-compras-comprados-medium.png",
@@ -45333,8 +45333,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "1396151d",
-      "comparado_em": "2026-12-24T02:05:42"
+      "sha": "3d5d65ab",
+      "comparado_em": "2026-12-24T02:22:09"
     },
     {
       "arquivo": "web-compras-editar-compact.png",
@@ -45356,8 +45356,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "1396151d",
-      "comparado_em": "2026-12-24T02:07:37"
+      "sha": "3d5d65ab",
+      "comparado_em": "2026-12-24T02:22:10"
     },
     {
       "arquivo": "web-compras-editar-expanded.png",
@@ -45379,8 +45379,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "1396151d",
-      "comparado_em": "2026-12-24T02:07:38"
+      "sha": "3d5d65ab",
+      "comparado_em": "2026-12-24T02:22:12"
     },
     {
       "arquivo": "web-compras-editar-large.png",
@@ -45402,8 +45402,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "1396151d",
-      "comparado_em": "2026-12-24T02:07:40"
+      "sha": "3d5d65ab",
+      "comparado_em": "2026-12-24T02:22:13"
     },
     {
       "arquivo": "web-compras-editar-medium.png",
@@ -45425,8 +45425,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "1396151d",
-      "comparado_em": "2026-12-24T02:07:41"
+      "sha": "3d5d65ab",
+      "comparado_em": "2026-12-24T02:22:14"
     },
     {
       "arquivo": "web-compras-limpo-compact.png",
@@ -45448,8 +45448,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "1396151d",
-      "comparado_em": "2026-12-24T02:05:48"
+      "sha": "3d5d65ab",
+      "comparado_em": "2026-12-24T02:22:16"
     },
     {
       "arquivo": "web-compras-limpo-expanded.png",
@@ -45471,8 +45471,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "1396151d",
-      "comparado_em": "2026-12-24T02:05:49"
+      "sha": "3d5d65ab",
+      "comparado_em": "2026-12-24T02:22:17"
     },
     {
       "arquivo": "web-compras-limpo-large.png",
@@ -45494,8 +45494,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "1396151d",
-      "comparado_em": "2026-12-24T02:05:51"
+      "sha": "3d5d65ab",
+      "comparado_em": "2026-12-24T02:22:19"
     },
     {
       "arquivo": "web-compras-limpo-medium.png",
@@ -45517,8 +45517,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "1396151d",
-      "comparado_em": "2026-12-24T02:05:52"
+      "sha": "3d5d65ab",
+      "comparado_em": "2026-12-24T02:22:20"
     },
     {
       "arquivo": "web-compras-lista-compact.png",
@@ -45540,8 +45540,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "1396151d",
-      "comparado_em": "2026-12-24T02:05:53"
+      "sha": "3d5d65ab",
+      "comparado_em": "2026-12-24T02:22:21"
     },
     {
       "arquivo": "web-compras-lista-expanded.png",
@@ -45563,8 +45563,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "1396151d",
-      "comparado_em": "2026-12-24T02:05:55"
+      "sha": "3d5d65ab",
+      "comparado_em": "2026-12-24T02:22:23"
     },
     {
       "arquivo": "web-compras-lista-large.png",
@@ -45586,8 +45586,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "1396151d",
-      "comparado_em": "2026-12-24T02:05:56"
+      "sha": "3d5d65ab",
+      "comparado_em": "2026-12-24T02:22:24"
     },
     {
       "arquivo": "web-compras-lista-medium.png",
@@ -45609,8 +45609,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "1396151d",
-      "comparado_em": "2026-12-24T02:05:57"
+      "sha": "3d5d65ab",
+      "comparado_em": "2026-12-24T02:22:25"
     },
     {
       "arquivo": "web-compras-mover-compact.png",
@@ -45632,8 +45632,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "1396151d",
-      "comparado_em": "2026-12-24T02:06:41"
+      "sha": "3d5d65ab",
+      "comparado_em": "2026-12-24T02:22:27"
     },
     {
       "arquivo": "web-compras-mover-expanded.png",
@@ -45655,8 +45655,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "1396151d",
-      "comparado_em": "2026-12-24T02:06:43"
+      "sha": "3d5d65ab",
+      "comparado_em": "2026-12-24T02:22:28"
     },
     {
       "arquivo": "web-compras-mover-large.png",
@@ -45678,8 +45678,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "1396151d",
-      "comparado_em": "2026-12-24T02:06:44"
+      "sha": "3d5d65ab",
+      "comparado_em": "2026-12-24T02:22:30"
     },
     {
       "arquivo": "web-compras-mover-medium.png",
@@ -45701,8 +45701,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "1396151d",
-      "comparado_em": "2026-12-24T02:06:45"
+      "sha": "3d5d65ab",
+      "comparado_em": "2026-12-24T02:22:31"
     },
     {
       "arquivo": "web-compras-removido-compact.png",
@@ -45724,8 +45724,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "1396151d",
-      "comparado_em": "2026-12-24T02:05:58"
+      "sha": "3d5d65ab",
+      "comparado_em": "2026-12-24T02:22:32"
     },
     {
       "arquivo": "web-compras-removido-expanded.png",
@@ -45747,8 +45747,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "1396151d",
-      "comparado_em": "2026-12-24T02:06:00"
+      "sha": "3d5d65ab",
+      "comparado_em": "2026-12-24T02:22:34"
     },
     {
       "arquivo": "web-compras-removido-large.png",
@@ -45770,8 +45770,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "1396151d",
-      "comparado_em": "2026-12-24T02:06:01"
+      "sha": "3d5d65ab",
+      "comparado_em": "2026-12-24T02:22:35"
     },
     {
       "arquivo": "web-compras-removido-medium.png",
@@ -45793,8 +45793,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "1396151d",
-      "comparado_em": "2026-12-24T02:06:02"
+      "sha": "3d5d65ab",
+      "comparado_em": "2026-12-24T02:22:36"
     },
     {
       "arquivo": "web-compras-sem-conexao-compact.png",
@@ -45807,17 +45807,17 @@
       "prototipo": "05-design/telas/3-aprovado/alimentacao/ListaDeCompras/ListaDeCompras.dc.html",
       "prototipo_img": "proto-ListaDeCompras-semConexao-compact-light-web.png",
       "diff_img": "diff-web-compras-sem-conexao-compact.png",
-      "ssim": 0.9388,
+      "ssim": 0.9993,
       "layout": 1,
       "cor": 0.9999,
-      "conteudo": 0.395,
-      "aderencia": 0.9694,
+      "conteudo": 0.3889,
+      "aderencia": 0.9996,
       "deslocamento": 0,
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "1396151d",
-      "comparado_em": "2026-12-24T02:02:50"
+      "sha": "3d5d65ab",
+      "comparado_em": "2026-12-24T02:23:06"
     },
     {
       "arquivo": "web-compras-sem-conexao-expanded.png",
@@ -45830,17 +45830,17 @@
       "prototipo": "05-design/telas/3-aprovado/alimentacao/ListaDeCompras/ListaDeCompras.dc.html",
       "prototipo_img": "proto-ListaDeCompras-semConexao-expanded-light-web.png",
       "diff_img": "diff-web-compras-sem-conexao-expanded.png",
-      "ssim": 0.9494,
+      "ssim": 0.9931,
       "layout": 1,
       "cor": 0.9987,
-      "conteudo": 0.2171,
-      "aderencia": 0.9744,
+      "conteudo": 0.2142,
+      "aderencia": 0.9963,
       "deslocamento": 0,
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "1396151d",
-      "comparado_em": "2026-12-24T02:02:51"
+      "sha": "3d5d65ab",
+      "comparado_em": "2026-12-24T02:23:07"
     },
     {
       "arquivo": "web-compras-sem-conexao-large.png",
@@ -45853,17 +45853,17 @@
       "prototipo": "05-design/telas/3-aprovado/alimentacao/ListaDeCompras/ListaDeCompras.dc.html",
       "prototipo_img": "proto-ListaDeCompras-semConexao-large-light-web.png",
       "diff_img": "diff-web-compras-sem-conexao-large.png",
-      "ssim": 0.9602,
+      "ssim": 0.993,
       "layout": 1,
       "cor": 0.9988,
-      "conteudo": 0.1755,
-      "aderencia": 0.9799,
+      "conteudo": 0.1738,
+      "aderencia": 0.9963,
       "deslocamento": 0,
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "1396151d",
-      "comparado_em": "2026-12-24T02:02:52"
+      "sha": "3d5d65ab",
+      "comparado_em": "2026-12-24T02:23:08"
     },
     {
       "arquivo": "web-compras-sem-conexao-medium.png",
@@ -45876,17 +45876,17 @@
       "prototipo": "05-design/telas/3-aprovado/alimentacao/ListaDeCompras/ListaDeCompras.dc.html",
       "prototipo_img": "proto-ListaDeCompras-semConexao-medium-light-web.png",
       "diff_img": "diff-web-compras-sem-conexao-medium.png",
-      "ssim": 0.9445,
+      "ssim": 0.9925,
       "layout": 1,
-      "cor": 0.9984,
-      "conteudo": 0.2842,
-      "aderencia": 0.9719,
+      "cor": 0.9983,
+      "conteudo": 0.2794,
+      "aderencia": 0.9959,
       "deslocamento": 0,
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "1396151d",
-      "comparado_em": "2026-12-24T02:02:53"
+      "sha": "3d5d65ab",
+      "comparado_em": "2026-12-24T02:23:10"
     },
     {
       "arquivo": "web-compras-vazia-compact.png",
@@ -45908,8 +45908,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "1396151d",
-      "comparado_em": "2026-12-24T02:02:55"
+      "sha": "3d5d65ab",
+      "comparado_em": "2026-12-24T02:22:43"
     },
     {
       "arquivo": "web-compras-vazia-expanded.png",
@@ -45931,8 +45931,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "1396151d",
-      "comparado_em": "2026-12-24T02:02:56"
+      "sha": "3d5d65ab",
+      "comparado_em": "2026-12-24T02:22:44"
     },
     {
       "arquivo": "web-compras-vazia-large.png",
@@ -45954,8 +45954,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "1396151d",
-      "comparado_em": "2026-12-24T02:02:57"
+      "sha": "3d5d65ab",
+      "comparado_em": "2026-12-24T02:22:45"
     },
     {
       "arquivo": "web-compras-vazia-medium.png",
@@ -45977,8 +45977,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "1396151d",
-      "comparado_em": "2026-12-24T02:02:59"
+      "sha": "3d5d65ab",
+      "comparado_em": "2026-12-24T02:22:47"
     },
     {
       "arquivo": "web-diario-acima-compact-escuro.png",
