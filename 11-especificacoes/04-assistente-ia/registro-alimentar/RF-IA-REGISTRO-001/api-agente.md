@@ -1,6 +1,6 @@
 ---
 id: ESP-RF-IA-REGISTRO-001-api-agente
-status: a fazer   # a fazer | em implementação | implementada | a atualizar | obsoleta
+status: em implementação   # a fazer | em implementação | implementada | a atualizar | obsoleta
 prontidao: pronta   # gerado
 responsavel: 
 rf: RF-IA-REGISTRO-001
@@ -8,7 +8,7 @@ componente: api-agente
 deriva_de: [01-requisitos-funcionais/04-assistente-ia/capacidades/registro-alimentar/historias-de-usuario, 10-revisoes-de-requisitos/04-assistente-ia]
 afeta: [api-agente]
 base: 0587dc7f6fa8c846
-atualizado: 2026-12-22
+atualizado: 2026-12-24
 ---
 
 # RF-IA-REGISTRO-001 · api-agente — Registrar uma refeição a partir de uma descrição livre
@@ -101,7 +101,7 @@ Fonte: [regras de negócio da capacidade](../../../../01-requisitos-funcionais/0
 - **Níveis:** unidade da ferramenta (permissão, confirmação, mapeamento para o contrato) e avaliação do assistente (conjunto em `06-qualidade/avaliacao-do-assistente`). Onde roda: CI ci-api-agente · dev (avaliação) ([estratégia de testes](../../../../06-qualidade/estrategia-de-testes/README.md)).
 - **Camadas:** a coluna Camada vem da tabela **Casos de teste** do RF, aprovada na revisão. Cada caso precisa de um teste nessa camada (no registro, a coluna `Nível` começa pelo nome da camada), e a auditoria de desenvolvimento confere.
 - **Verificar antes do PR:** `pnpm --filter <pacote da api-agente> run "/^(typecheck|test|lint)$/"` (a criar com o código) ([comandos de verificação](../../../../07-devops/README.md#comandos-de-verificação-o-mesmo-que-o-ci-roda)).
-- **Registro de validação:** `06-qualidade/validacoes/04-assistente-ia/registro-alimentar/RF-IA-REGISTRO-001.md` (ainda não criado). Se não existir, o primeiro PR de código do RF cria com todos os componentes: `python3 -I 06-qualidade/validacoes/_ferramentas/validacao.py novo RF-IA-REGISTRO-001 --componentes ali,agente,and,ios,web`. Cada componente preenche as próprias linhas (`Componente` = `agente`), acrescenta a execução e, no fim, `revalidar` e `indice 04-assistente-ia --matriz` (`/validar-requisito`).
+- **Registro de validação:** [RF-IA-REGISTRO-001.md](../../../../06-qualidade/validacoes/04-assistente-ia/registro-alimentar/RF-IA-REGISTRO-001.md). Se não existir, o primeiro PR de código do RF cria com todos os componentes: `python3 -I 06-qualidade/validacoes/_ferramentas/validacao.py novo RF-IA-REGISTRO-001 --componentes ali,agente,and,ios,web`. Cada componente preenche as próprias linhas (`Componente` = `agente`), acrescenta a execução e, no fim, `revalidar` (`/validar-requisito`).
 - **Definition of Done:** [template de PR do componente](../../../../.github/PULL_REQUEST_TEMPLATE/api-agente.md); marque esta spec como `implementada` com `especificacao.py status`.
 
 ## 8. Base desta spec
@@ -157,3 +157,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-13 | base alterada | RF `RF-IA-REGISTRO-001` (2383b24c→d0171365) |
 | 2026-12-14 | base alterada | Contrato `codigo/contratos/agent/queries/GetConversation.v1.json` (70963a04→6081e6d6) |
 | 2026-12-22 | base alterada | Contrato `codigo/contratos/nutrition/commands/LogPlannedMeal.v1.json` (1e5d8a30→9112ddfd) |
+| 2026-12-24 | status a fazer → em implementação |  |

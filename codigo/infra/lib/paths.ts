@@ -35,6 +35,13 @@ export const agentDist = (fn: 'lambda' | 'account-erasure' = 'lambda'): string =
   return withoutMocks(path);
 };
 
+/** Lambda bundle of the MCP server of the backoffice (`pnpm --filter @mfp/mcp-backoffice build`). */
+export const mcpBackofficeDist = (): string => {
+  const path = join(CODIGO, 'servicos', 'mcp-backoffice', 'dist', 'lambda');
+  if (!existsSync(join(path, 'index.mjs'))) throw new Error(`Lambda bundle not found at ${path}: run \`pnpm --filter @mfp/mcp-backoffice build\` first.`);
+  return withoutMocks(path);
+};
+
 export const infraFunction = (name: string): string => join(dirname(fileURLToPath(import.meta.url)), 'functions', name);
 
 /** `dist/` of a web app (`landing-page`, `web-app/shell`, `web-app/modules/<id>`), built with `pnpm build`. */

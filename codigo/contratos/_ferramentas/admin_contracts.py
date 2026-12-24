@@ -74,8 +74,9 @@ DEFS["batchLine"] = _o({"op": {"type": "string", "enum": ["create", "update", "d
                         "baseFoodId": _ID, "barcode": DEFS["barcode"], "origin": DEFS["baseOrigin"], "fields": DEFS["baseFoodChanges"]}, ["op"])
 DEFS["capException"] = _o({"familyId": _ID, "familyName": {"type": "string", "maxLength": 120}, "monthlyCapUsd": DEFS["usd"],
                            "until": {"oneOf": [{"type": "string", "format": "date"}, {"type": "null"}]},
-                           "reasonCategory": DEFS["reasonCategory"], "setBy": {"type": "string", "maxLength": 120}, "setAt": _DT},
-                          ["familyId", "familyName", "monthlyCapUsd", "until", "setBy", "setAt"])
+                           "reasonCategory": DEFS["reasonCategory"], "reasonText": {"type": "string", "minLength": 1, "maxLength": 200},
+                           "setBy": {"type": "string", "maxLength": 120}, "setAt": _DT},
+                          ["familyId", "familyName", "monthlyCapUsd", "until", "reasonCategory", "reasonText", "setBy", "setAt"])
 DEFS["sensitiveValue"] = {"anyOf": [DEFS["hidden"], {"description": "Resumo do item (forma do contrato público do módulo)."}]}
 DEFS["reason"] = _o({"category": DEFS["reasonCategory"], "text": {"type": "string", "minLength": 1, "maxLength": 200,
                                                                   "description": "Texto livre ou número do caso; vai para a trilha, nunca para logs."}})
@@ -131,12 +132,12 @@ MEMBER_TARGET = {"familyId": ID, "memberId": ID}
 op(kind="Q", svc="family", name="AdminSearchAccounts", desc="Busca usuários e famílias por e-mail exato, identificador ou parte do nome (mínimo de 3 letras); até 20 por página. O termo vai só para a trilha.",
    roles=R_SAL, reason=False, cls="read", tool="search_accounts",
    params=obj({"term": s(254, 3), "kind": enum("all", "user", "family"), "status": enum("any", "active", "blocked"), "cursor": d("cursor")}, ["term"]),
-   result=obj({"items": arr(obj({"kind": enum("user", "family"), "id": ID, "name": s(120), "email": nullable(s(254)), "familyId": nullable(ID), "familyName": nullable(s(120)), "familyRole": nullable(enum("admin", "member", "pending", "dependent")), "memberCount": nullable(INT0), "status": enum("active", "blocked"), "lastAccessAt": nullable(DT)}, ["kind", "id", "name", "status"]), 20), "nextCursor": nullable(d("cursor"))}),
+   result=obj({"items": arr(obj({"kind": enum("user", "family"), "id": ID, "name": s(120), "email": nullable(s(254)), "familyId": nullable(ID), "familyName": nullable(s(120)), "familyRole": nullable(enum("admin", "member", "pending", "dependent")), "memberCount": nullable(INT0), "createdAt": nullable(DT), "status": enum("active", "blocked"), "lastAccessAt": nullable(DT)}, ["kind", "id", "name", "status"]), 20), "nextCursor": nullable(d("cursor"))}),
    rfs=["RF-BKO-VISAO-001", "RF-BKO-API-002"])
 op(kind="Q", svc="family", name="AdminGetUser", desc="Ficha do usuário: conta, família e papel, estado e sessões ativas (tipo de aparelho e último uso, sem IP completo).",
    roles=R_SAL, reason=True, cls="read", tool="get_user",
    params=obj({"userId": ID}),
-   result=obj({"userId": ID, "name": s(120), "email": s(254), "loginProvider": enum("google"), "createdAt": DT, "lastAccessAt": nullable(DT), "status": enum("active", "blocked"),
+   result=obj({"userId": ID, "name": s(120), "email": s(254), "loginProvider": enum("google"), "createdAt": nullable(DT), "lastAccessAt": nullable(DT), "status": enum("active", "blocked"),
               "block": nullable(obj({"since": DT, "by": s(120), "reasonCategory": d("reasonCategory")})), "locale": s(20), "unitSystem": enum("metric", "imperial"),
               "family": nullable(obj({"familyId": ID, "name": s(120), "role": enum("admin", "member", "dependent"), "joinedAt": DT})),
               "sessions": arr(obj({"device": enum("android", "ios", "web"), "lastUsedAt": DT}), 50),
@@ -145,8 +146,8 @@ op(kind="Q", svc="family", name="AdminGetUser", desc="Ficha do usuário: conta, 
 op(kind="Q", svc="family", name="AdminGetFamily", desc="Ficha da família: estado, membros (tipo, papel, situação, conta vinculada, responsáveis) e convites pendentes, sem o link.",
    roles=R_SAL, reason=True, cls="read", tool="get_family",
    params=obj({"familyId": ID}),
-   result=obj({"familyId": ID, "name": s(120), "createdAt": DT, "status": enum("active", "blocked"), "block": nullable(obj({"since": DT, "by": s(120), "reasonCategory": d("reasonCategory")})),
-              "members": arr(obj({"memberId": ID, "displayName": s(120), "kind": enum("adult", "dependent"), "role": enum("admin", "member", "dependent"), "status": enum("active", "pending"), "userId": nullable(ID), "email": nullable(s(254)), "guardians": arr(ID, 10), "lastAccessAt": nullable(DT)}, ["memberId", "displayName", "kind", "role", "status", "userId", "guardians"]), 50),
+   result=obj({"familyId": ID, "name": s(120), "createdAt": nullable(DT), "status": enum("active", "blocked"), "hasActiveAdmin": {"type": "boolean", "description": "Falso quando nenhum administrador com conta ativa e não bloqueada pode cuidar da família (RF-BKO-VISAO-003 C03)."}, "block": nullable(obj({"since": DT, "by": s(120), "reasonCategory": d("reasonCategory")})),
+              "members": arr(obj({"memberId": ID, "displayName": s(120), "kind": enum("adult", "dependent"), "role": enum("admin", "member", "dependent"), "status": enum("active", "pending"), "accountStatus": nullable(enum("active", "blocked")), "userId": nullable(ID), "email": nullable(s(254)), "guardians": arr(ID, 10), "lastAccessAt": nullable(DT)}, ["memberId", "displayName", "kind", "role", "status", "accountStatus", "userId", "guardians"]), 50),
               "invites": arr(obj({"inviteId": ID, "memberId": ID, "invitedName": s(120), "type": enum("join", "link"), "status": enum("valid", "expired"), "createdAt": DT, "expiresAt": DT}), 50)}),
    rfs=["RF-BKO-VISAO-003", "RF-BKO-API-002"])
 op(kind="Q", svc="family", name="AdminGetFamilyTimeline", desc="Linha do tempo da família e das contas: eventos dos três serviços e ações da equipe, do mais recente, sem valores sensíveis; últimos 12 meses.",
@@ -279,19 +280,25 @@ op(kind="E", svc="nutrition", name="CatalogBatchApplied", desc="Lote do catálog
 # ------------------------------------------------------------- agent (api-agente)
 LIMITS = obj({"toolCalls": {"type": "integer", "minimum": 1, "maximum": 20}, "modelCalls": {"type": "integer", "minimum": 1, "maximum": 12}, "durationSeconds": {"type": "integer", "minimum": 10, "maximum": 120},
               "inputTokens": {"type": "integer", "minimum": 5000, "maximum": 100000}, "transientRetries": {"type": "integer", "minimum": 0, "maximum": 2}, "corrections": {"type": "integer", "minimum": 0, "maximum": 3}})
+# Who last changed each setting; null while it still has the value of the repository.
+LAST_CHANGES = obj({k: nullable(obj({"at": DT, "by": s(120)})) for k in ["monthlyCap", *LIMITS["properties"]]})
 op(kind="Q", svc="agent", name="AdminGetAssistantUsageSettings", desc="Parâmetros em vigor: teto mensal padrão, exceções por família e limites por pedido, com quem mudou e quando.", roles=R_SAL, reason=False, cls="read", tool="get_assistant_usage_settings",
-   params=obj({}, []), result=obj({"monthlyCapUsd": d("usd"), "requestLimits": LIMITS, "exceptions": arr(d("capException"), 1000), "updatedAt": DT, "updatedBy": s(120)}), rfs=["RF-BKO-USOIA-001"])
+   params=obj({}, []), result=obj({"monthlyCapUsd": d("usd"), "requestLimits": LIMITS, "exceptions": arr(d("capException"), 1000), "lastChanges": LAST_CHANGES}), rfs=["RF-BKO-USOIA-001"])
 op(kind="C", svc="agent", name="AdminSetAssistantMonthlyCap", desc="Altera o teto mensal padrão por família (USD 0,50 a 20,00); vale em até 1 minuto. A prévia (`dryRun`) diz quantas famílias ficam sem o assistente.", roles=R_A, reason=True, cls="config", tool="set_assistant_monthly_cap",
-   body=obj({"monthlyCapUsd": d("usd")}), result=obj({"previous": d("usd"), "current": d("usd"), "familiesOverCap": INT0}), events=[], rfs=["RF-BKO-USOIA-002"])
+   body=obj({"monthlyCapUsd": d("usd")}), result=obj({"previous": d("usd"), "current": d("usd"), "familiesOverCap": INT0}),
+   preview_counts={"familiesLosing": "Famílias que ficam sem o assistente agora.", "familiesReturning": "Famílias que voltam a ter o assistente agora.",
+                   "estimatedCostBeforeUsd": "Estimativa do custo do mês com o teto de hoje, em dólares inteiros.", "estimatedCostAfterUsd": "A mesma estimativa com o teto novo."}, events=[], rfs=["RF-BKO-USOIA-002"])
 op(kind="C", svc="agent", name="AdminSetFamilyAssistantCapException", desc="Define ou troca a exceção de teto de uma família (valor, data final opcional); uma por família.", roles=R_A, reason=True, cls="config", tool="set_family_assistant_cap_exception",
    body=obj({"familyId": ID, "monthlyCapUsd": d("usd"), "until": DATE}, ["familyId", "monthlyCapUsd"]), result=obj({"exception": d("capException")}), events=[], rfs=["RF-BKO-USOIA-003"])
 op(kind="C", svc="agent", name="AdminRemoveFamilyAssistantCapException", desc="Remove a exceção de teto de uma família; passa a valer o teto padrão.", roles=R_A, reason=True, cls="reversible", tool="remove_family_assistant_cap_exception",
    body=obj({"familyId": ID}), events=[], rfs=["RF-BKO-USOIA-003"])
 op(kind="C", svc="agent", name="AdminSetAssistantRequestLimits", desc="Altera os limites por pedido do agente (ADR-0063 §7); campos omitidos ficam como estão.", roles=R_A, reason=True, cls="config", tool="set_assistant_request_limits",
-   body=obj({"limits": dict(LIMITS, required=[])}), result=obj({"previous": LIMITS, "current": LIMITS}), events=[], rfs=["RF-BKO-USOIA-004"])
+   body=obj({"limits": dict(LIMITS, required=[])}), result=obj({"previous": LIMITS, "current": LIMITS}),
+   preview_counts={k: f"Pedidos dos últimos 7 dias que pararam em `{k}`; só quando esse limite muda (SIN-IA-14)." for k in ["toolCalls", "modelCalls", "durationSeconds", "inputTokens"]}, events=[], rfs=["RF-BKO-USOIA-004"])
 op(kind="Q", svc="agent", name="AdminGetAssistantUsage", desc="Consumo do mês: de uma família (custo, % do teto, cortes por limite) ou o resumo e o ranking das famílias mais perto do teto. Nunca conteúdo de conversa.", roles=R_SAL, reason="optional", cls="read", tool="get_assistant_usage",
    params=obj({"familyId": ID, "month": {"type": "string", "pattern": "^\\d{4}-\\d{2}$"}, "cursor": d("cursor")}, []),
-   result=obj({"month": s(7), "summary": obj({"costUsd": {"type": "number", "minimum": 0}, "activeFamilies": INT0, "averagePerActiveFamilyUsd": {"type": "number", "minimum": 0}, "targetPerFamilyUsd": d("usd"), "familiesAtCap": INT0, "limitedRequests": d("limitCounts")}),
+   result=obj({"month": s(7), "summary": obj({"costUsd": {"type": "number", "minimum": 0}, "activeFamilies": INT0, "averagePerActiveFamilyUsd": {"type": "number", "minimum": 0}, "targetPerFamilyUsd": d("usd"), "familiesAtCap": INT0,
+                                                        "usageBands": obj({"upTo50": INT0, "from50To80": INT0, "from80To100": INT0, "atCap": INT0}), "limitedRequests": d("limitCounts")}),
                "families": arr(obj({"familyId": ID, "familyName": s(120), "costUsd": {"type": "number", "minimum": 0}, "capUsd": d("usd"), "capSource": enum("default", "exception"), "percentOfCap": {"type": "number", "minimum": 0}, "available": BOOL, "resetsOn": DATE, "limitedRequests": d("limitCounts")}), 100),
                "nextCursor": nullable(d("cursor"))}),
    rfs=["RF-BKO-USOIA-005"], reason_required_with="familyId", extra_desc="Com `familyId`, `families` traz só ela e o motivo é obrigatório; sem `familyId`, traz o ranking e o motivo é opcional.")
@@ -485,6 +492,9 @@ def build(op):
         # One of several bodies (e.g. a batch by `uploadId` or by `lines`): kept beside `required`.
         if pub is None and op["body"].get("oneOf"):
             base["oneOf"] = copy.deepcopy(op["body"]["oneOf"])
+        if op.get("preview_counts"):
+            # Names of the `counts` this command gives in its preview.
+            base["x-preview-counts"] = dict(op["preview_counts"])
         if op.get("result"):
             base["x-result"] = copy.deepcopy(op["result"])
         elif pub is not None and pub.get("x-result"):
@@ -623,6 +633,8 @@ MATRIX_OVERRIDE = {
     "RF-BKO-MCP-002": ALL_EX,
     "RF-BKO-MCP-004": "todos os commands com confirmação em duas etapas (ex.: `CMD-AdminBlockUser`, `CMD-AdminRemoveMember`)",
     "RF-BKO-MCP-008": ALL_EX,
+    # Not operations of the management API: public contracts of the service, behind the test key (DEC-1205).
+    "RF-BKO-ACESSO-009": "`CMD-CreateTestOperator`, `CMD-DeleteTestOperator`",
     "RF-BKO-AUDIT-001": ALL_EX + "; `QRY-AdminSearchAuditLog`",
     "RF-BKO-AUDIT-003": "`QRY-AdminSearchAuditLog`, `CMD-AdminExportAuditLog`",
 }

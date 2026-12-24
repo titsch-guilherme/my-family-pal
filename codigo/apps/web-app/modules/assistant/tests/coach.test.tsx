@@ -80,7 +80,7 @@ it('starts the workout of a dependent while the person has one in progress', asy
   const workouts = new ScriptedWorkouts(PULL);
   await open(new ScriptedGateway(), { conversationId: 'c1', messages: [{ messageId: 'a', role: 'assistant', state: 'complete', parts: [{ ...workoutOfToday(), target: lia }] }] }, '/assistant', workouts);
   await act(async () => void fireEvent.click(button('Começar treino')));
-  expect(workouts.calls).toEqual(['start puxar-1']);
+  expect(workouts.calls).toEqual(['start puxar-1 for lia']);
 });
 
 it('shows the load of a record as it was logged', async () => {

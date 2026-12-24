@@ -1,0 +1,55 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://my-family-pal.com/contracts/backoffice/commands/CreateTestOperator.v1.json",
+  "title": "CreateTestOperator",
+  "description": "Cria um operador de teste E2E no pool do backoffice, como convidado: a senha enviada é provisória e o primeiro acesso é o de qualquer operador. O servidor gera o e-mail. Só existe onde a infraestrutura liga `testAccounts` (nunca em prod). Resposta: `{ email, operatorId }`.",
+  "x-contract": {
+    "id": "CMD-CreateTestOperator",
+    "service": "backoffice",
+    "route": "POST /api/backoffice/v1/commands/CreateTestOperator",
+    "authorization": "chave de teste no cabeçalho x-mfp-test-key (sem login, sem Idempotency-Key)",
+    "events": [],
+    "requirements": [
+      "RF-BKO-ACESSO-009"
+    ]
+  },
+  "x-assistant": {
+    "exposed": false,
+    "confirmation": "none"
+  },
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "password": {
+      "type": "string",
+      "minLength": 16,
+      "maxLength": 64,
+      "description": "Senha provisória sorteada por quem chama, a cada execução. Nunca é guardada nem registrada em log."
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 60,
+      "pattern": "^\\S(.*\\S)?$"
+    },
+    "roles": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "enum": [
+          "platform-admin",
+          "support",
+          "catalog-curator",
+          "read-only"
+        ]
+      }
+    }
+  },
+  "required": [
+    "password",
+    "name",
+    "roles"
+  ]
+}

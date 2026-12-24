@@ -847,10 +847,12 @@ ASSISTENTE = [
     ("foto-anexada", "Foto anexada, antes de enviar (RF-IA-CONVERSA-014)", None, "admin", {"anexo": True, "rascunho": "foto"}),
     ("foto-prato", "Foto do prato vira proposta de registro (RF-IA-CONVERSA-014)", "foto-prato", "admin", {}),
     ("foto-embalagem", "Foto de embalagem (RF-IA-CONVERSA-014)", "foto-embalagem", "admin", {}),
+    ("foto-embalagem-web", "Foto de embalagem no web, sem o leitor (RF-IA-CONVERSA-014, -010)", "foto-embalagem-web", "admin", {}),
     ("foto-equipamento", "Foto de um aparelho da academia (RF-IA-CONVERSA-014)", "foto-equipamento", "admin", {}),
     ("foto-saude", "Foto de saúde: sem avaliação (RF-IA-CONVERSA-014, RF-IA-LIMITES-014)", "foto-saude", "admin", {}),
     ("ditando", "Ditado por voz: ouvindo (RF-IA-CONVERSA-015)", None, "admin", {"modo": "ditando", "rascunho": "ditado"}),
-    ("microfone-negado", "Microfone sem permissão (RF-IA-CONVERSA-015)", None, "admin", {"faixa": "microfone"}),
+    ("microfone-negado", "Microfone sem permissão (RF-IA-CONVERSA-015)", None, "admin", {"faixa": "microfone", "sugestoes": True}),
+    ("microfone-negado-web", "Microfone sem permissão no web, sem o botão (RF-IA-CONVERSA-015)", None, "admin", {"faixa": "microfone-web", "sugestoes": True}),
     ("avaliada", "Resposta avaliada: ajudou (RF-IA-CONVERSA-017)", "avaliada", "admin", {}),
     ("nao-ajudou", "Não ajudou: motivo e envio da conversa (RF-IA-CONVERSA-017)", "nao-ajudou", "admin", {}),
     ("limite-tentativas", "Limite de tentativas atingido (RF-IA-LIMITES-015)", "limite-tentativas", "admin", {}),
@@ -899,6 +901,8 @@ def tela_assistente() -> str:
         if x.get("faixa") == "microfone":
             partes.append(faixa("warning", "mic", "", t("assistant.voice.denied"))
                           + f'<div class="sx-card-actions"><button class="mfp-button mfp-button--outline mfp-button--sm" type="button">{t("assistant.voice.openSettings")}</button></div>')
+        if x.get("faixa") == "microfone-web":      # uma página não abre as configurações do navegador (RF-IA-CONVERSA-015, C06)
+            partes.append(faixa("warning", "mic", "", t("assistant.voice.denied")))
         ses = SESSOES.get(x.get("painel", ""))
         partes.append(conversa(conv, seq) if conv else (boas_vindas() if not ses else ""))
         blocos[sid] = "".join(partes)

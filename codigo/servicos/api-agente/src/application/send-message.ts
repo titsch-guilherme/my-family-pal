@@ -3,20 +3,22 @@ import { ConflictError, ForbiddenError, NotFoundError, ValidationError } from '@
 import { AnswerText } from '../domain/answer-text.ts';
 import { previewOf, retentionCutoff, titleOf, type Message, type MessagePart } from '../domain/conversation.ts';
 import { costOf, monthOf, type ModelPrices, type TurnLimits } from '../domain/limits.ts';
-import { CONFIRMATION_MS, confirmationCard, currentCards, summaryOf, type PendingAction } from '../domain/pending-action.ts';
+import { CONFIRMATION_MS, PROPOSAL_MS, confirmationCard, currentCards, proposalCard, summaryOf, type PendingAction } from '../domain/pending-action.ts';
 import { EMERGENCY_NOTICE, citesEmergency } from '../domain/emergency.ts';
 import { localDate } from '../domain/local-date.ts';
 import { requestText, type MessageRequest } from '../domain/message-request.ts';
 import { PAIN_NOTICE, citesPain } from '../domain/pain.ts';
 import { NOTICES, refusalNotice, type NoticePart } from '../domain/notices.ts';
+import { PHOTO_SENT, maySendPhotos, photoOf, type Photo } from '../domain/photo.ts';
 import type { Emit } from '../domain/stream-event.ts';
-import { HISTORY_FOR_MODEL, transcriptOf } from '../domain/transcript.ts';
+import { HISTORY_FOR_MODEL, transcriptOf, type Asked } from '../domain/transcript.ts';
 import type { ActionLog } from '../ports/action-log.ts';
 import type { AvailabilityReader } from '../ports/availability-reader.ts';
 import type { Caller } from '../ports/caller.ts';
 import type { Clock, ConversationRepository, SentRequest } from '../ports/conversation-repository.ts';
 import type { LanguageModel, ModelMessage } from '../ports/language-model.ts';
 import type { MemberContext, MemberContextReader } from '../ports/member-context.ts';
+import type { PhotoStore, TakenPhoto } from '../ports/photo-store.ts';
 import type { ToolCatalog } from '../ports/tools.ts';
 import type { TurnLog } from '../ports/turn-log.ts';
 import type { RequestQuota, UsageRepository } from '../ports/usage-repository.ts';
@@ -47,6 +49,8 @@ export interface SendMessageDeps {
   readonly stopPollMs: number;
   /** `undefined`: no model in this environment. */
   readonly assistant: Assistant | undefined;
+  /** `undefined`: no photos in this environment. */
+  readonly photos: PhotoStore | undefined;
 }
 
 /** Writes the answer as events. It goes to the end even when nobody is listening anymore (RN-IA-CONVERSA-017). */
@@ -90,8 +94,9 @@ const replay =
     return Promise.resolve();
   };
 
-const toModel = (messages: readonly Message[]): ModelMessage[] =>
-  transcriptOf(messages).map(({ role, text }) => (role === 'user' ? { role, text } : { role, blocks: [{ type: 'text', text }] }));
+/** The photo goes with the request of now, the last message: the ones before it were not kept. */
+const toModel = (messages: readonly Message[], asked: Asked | undefined, photo: Photo | undefined): ModelMessage[] =>
+  transcriptOf(messages, asked).map(({ role, text }, index, { length }) => (role === 'user' ? { role, text, ...(photo && index === length - 1 ? { photo } : {}) } : { role, blocks: [{ type: 'text', text }] }));
 
 const messageFrom = (base: Message, { outcome, parts }: TurnResult, cards: readonly MessagePart[]): Message => ({
   ...base,
@@ -125,15 +130,30 @@ export const sendMessageHandler = (deps: SendMessageDeps) => {
     return { stopped: stop.signal, end: () => done.abort() };
   };
 
+  /** A new request already replaced it, and it can still be adjusted. */
+  const lastProposal = async (userId: string, history: readonly Message[]): Promise<Asked | undefined> => {
+    const card = history.flatMap(({ parts }) => parts).findLast(({ type }) => type === 'proposal');
+    if (!card || card.state === 'saved') return undefined;
+    const pendingActionId = String(card.pendingActionId);
+    const args = (await conversations.findAction(userId, pendingActionId))?.proposal?.asked;
+    return args && { pendingActionId, args };
+  };
+
   /** The action waiting for the touch, and its card as the last part of the answer. */
   const pendingFrom = ({ member, conversationId, message }: Started, { outcome }: TurnResult): { action: PendingAction; card: MessagePart } | undefined => {
-    if (outcome.state !== 'complete' || !outcome.drafts) return undefined;
-    const { drafts } = outcome;
+    if (outcome.state !== 'complete') return undefined;
+    const { drafts = [], proposal } = outcome;
+    if (drafts.length === 0 && !proposal) return undefined;
     const now = clock.now().getTime();
     const pendingActionId = newId(now);
-    const expiresAt = new Date(now + CONFIRMATION_MS).toISOString();
+    const expiresAt = new Date(now + (proposal ? PROPOSAL_MS : CONFIRMATION_MS)).toISOString();
+    const waiting = { pendingActionId, conversationId, messageId: message.messageId, familyId: member.familyId, actor: { memberId: member.memberId, displayName: member.displayName, role: member.role }, expiresAt, state: 'pending' } as const;
+    if (proposal) {
+      const { steps, content, link, asked } = proposal;
+      return { action: { ...waiting, steps, proposal: { kind: content.kind, saveEnabled: content.saveEnabled, link, asked } }, card: proposalCard(pendingActionId, content, expiresAt) };
+    }
     return {
-      action: { pendingActionId, conversationId, messageId: message.messageId, familyId: member.familyId, actor: { memberId: member.memberId, displayName: member.displayName, role: member.role }, steps: drafts.map(({ step }) => step), expiresAt, state: 'pending' },
+      action: { ...waiting, steps: drafts.map(({ step }) => step) },
       card: confirmationCard(pendingActionId, summaryOf(drafts), member.displayName, expiresAt),
     };
   };
@@ -147,12 +167,13 @@ export const sendMessageHandler = (deps: SendMessageDeps) => {
     readonly message: Message;
     /** What the person asked. */
     readonly text: string;
+    readonly photo: Photo | undefined;
   }
 
   const answer =
     (started: Started): Answer =>
     async (emit, log) => {
-      const { caller, member, request, assistant, conversationId, message, text } = started;
+      const { caller, member, request, assistant, conversationId, message, text, photo } = started;
       const { messageId } = message;
       const { userId } = caller;
       const startedAt = clock.now();
@@ -170,8 +191,8 @@ export const sendMessageHandler = (deps: SendMessageDeps) => {
             messageId,
             instructions: INSTRUCTIONS,
             context: contextFor({ member, locale: request.locale, timeZone: caller.timeZone, now: startedAt, workout: request.sessionContext }),
-            history: toModel(history),
-            tools: assistant.tools.offeredTo(member.role),
+            history: toModel(history, await lastProposal(userId, history), photo),
+            tools: assistant.tools.offeredTo(member.role, deps.photos !== undefined),
             toolContext: { caller, member, locale: request.locale, conversationId, now: startedAt, today: localDate(startedAt, caller.timeZone), ...(request.sessionContext ? { workout: request.sessionContext } : {}) },
             stopped: watcher.stopped,
           },
@@ -206,6 +227,7 @@ export const sendMessageHandler = (deps: SendMessageDeps) => {
         output_tokens: result.usage.output,
         cache_read_tokens: result.usage.cacheRead,
         cache_write_tokens: result.usage.cacheWrite,
+        photo: photo !== undefined,
         duration_ms: clock.now().getTime() - startedAt.getTime(),
       });
       const { outcome } = result;
@@ -214,40 +236,49 @@ export const sendMessageHandler = (deps: SendMessageDeps) => {
 
   const resent = async (userId: string, { conversationId, messageId }: SentRequest, now: Date): Promise<Answer> => {
     const found = await conversations.find(userId, conversationId);
-    const existing = found?.messages.find((each) => each.messageId === messageId);
-    if (!found || !existing) throw new NotFoundError('Conversation not found.', 'conversation-not-found');
-    return replay(conversationId, currentCards({ ...found, messages: [existing] }, now)[0] ?? existing);
+    // Among the others: what became of its card depends on what came after it.
+    const existing = found && currentCards(found, now).find((each) => each.messageId === messageId);
+    if (!existing) throw new NotFoundError('Conversation not found.', 'conversation-not-found');
+    return replay(conversationId, existing);
   };
 
   return async (caller: Caller, request: MessageRequest): Promise<Answer> => {
-    const text = requestText(request);
-    if (!text) throw new ValidationError('This version answers text and suggestions only.', [{ pointer: '/text', detail: 'required' }]);
+    const written = requestText(request);
+    const { attachmentId } = request;
+    if (!written && !attachmentId) throw new ValidationError('This version answers text, suggestions and photos only.', [{ pointer: '/text', detail: 'required' }]);
+    if (attachmentId && !deps.photos) throw new ValidationError('Photos are not available in this environment.', [{ pointer: '/attachmentId', detail: 'not available' }]);
     // Read on every request: who left the family, or changed role, is treated as such right away (RN-IA-LIMITES-012).
     const member = await members.read(caller);
     if (!member) throw new ForbiddenError('The assistant needs a family.', 'not-a-family-member');
+    if (attachmentId && !maySendPhotos(member.role)) throw new ForbiddenError('Only adults send photos.', 'adults-only');
 
     const now = clock.now();
     // Sent again: it takes nothing from the limits, and they do not hide an answer that already exists.
     const sent = await conversations.findSent(caller.userId, request.clientMessageId);
     if (sent) return resent(caller.userId, sent, now);
+    const text = written ?? '';
     const userMessageId = newId(now.getTime());
     const messageId = newId(now.getTime() + 1);
+    // Before any refusal: from here on the photo is out of the store, whatever happens to the request (RN-IA-CONVERSA-018).
+    const taken: TakenPhoto | undefined = attachmentId ? await deps.photos?.take(caller.userId, attachmentId) : undefined;
+    const photo = taken?.bytes && photoOf(taken.bytes);
     const current = await availability.read(caller.userId, member);
     const safety = safetyNotice(text, request);
     const refusal = refusalNotice(current);
     if (refusal) return refused(messageId, safety, refusal, current.state);
     if (!deps.assistant) return refused(messageId, safety, NOTICES.unavailable, 'unavailable');
     if (!(await usage.takeRequest(caller.userId, now, quota))) return refused(messageId, safety, NOTICES.rate, 'rate');
+    if (taken && !photo) return refused(messageId, safety, NOTICES.photo, 'photo');
 
     const createdAt = now.toISOString();
     const conversationId = request.conversationId ?? newId(now.getTime());
     const message: Message = { messageId, role: 'assistant', createdAt, state: 'streaming', parts: [] };
     const started = await conversations.startTurn(caller.userId, {
       conversationId,
-      ...(request.conversationId ? {} : { title: titleOf(text) }),
+      ...(request.conversationId ? {} : { title: titleOf(text) || PHOTO_SENT[request.locale] }),
       clientMessageId: request.clientMessageId,
       messages: [
-        { messageId: userMessageId, role: 'user', createdAt, state: 'complete', inputMode: request.inputMode ?? 'text', parts: [{ type: 'text', text }] },
+        { messageId: userMessageId, role: 'user', createdAt, state: 'complete', inputMode: request.inputMode ?? 'text', parts: [...(taken ? [{ type: 'attachment' as const, kind: 'image', state: taken.discarded ? 'discarded' : 'sent' }] : []), ...(text ? [{ type: 'text' as const, text }] : [])] },
         message,
       ],
       now: createdAt,
@@ -256,7 +287,7 @@ export const sendMessageHandler = (deps: SendMessageDeps) => {
     });
     switch (started.state) {
       case 'started':
-        return answer({ caller, member, request, assistant: deps.assistant, conversationId, message, text });
+        return answer({ caller, member, request, assistant: deps.assistant, conversationId, message, text, photo });
       case 'busy':
         throw new ConflictError('Another request of this conversation is being answered.', 'request-in-progress');
       case 'missing':

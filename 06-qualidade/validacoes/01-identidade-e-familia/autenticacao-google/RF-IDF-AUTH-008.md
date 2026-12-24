@@ -5,7 +5,7 @@ deriva_de: [01-requisitos-funcionais/01-identidade-e-familia/capacidades/autenti
 afeta: [web-app, app-android, app-ios]
 rf: RF-IDF-AUTH-008
 status_teste: automatizado   # não iniciado | em andamento | automatizado | verificado em dev | verificado em prod | regrediu
-atualizado: 2026-12-13
+atualizado: 2026-12-24
 ---
 
 # Validação — RF-IDF-AUTH-008 Sair da conta
@@ -24,17 +24,18 @@ Gerada pelo `validacao.py` (não edite à mão): o hash de cada artefato que est
 | Cenário | `Sair da conta não é sair da família` | `00caf9c1dcba779a` | E2 |
 | RN | `RN-IDF-AUTH-007` | `a6a9c2d97d90e492` | E2 |
 | Tela | `identidade-e-familia/CriarFamilia` | `1cebb4dac0faaf0d` | E2 |
-| Tela | `identidade-e-familia/PerfilAdulto` | `2efc7bd7710825a0` | E3 |
+| Tela | `identidade-e-familia/PerfilAdulto` | `b56b3a4305d54ac9` | E5 |
 | Componente | `Avatar` | `6401c9f0d21fa338` | E2 |
 | Componente | `Badge` | `ee6d5a9ea892e214` | E2 |
 | Componente | `Banner` | `ccded58ba9b878c6` | E2 |
 | Componente | `Button` | `14619664fcc3d575` | E2 |
-| Componente | `Card` | `b02205848c0fef54` | E2 |
+| Componente | `Card` | `45548f5420e11dbb` | E5 |
 | Componente | `Field` | `d52ff7b13a7cc200` | E2 |
 | Componente | `IconButton` | `9f61e15a74322502` | E2 |
-| Componente | `NavigationRail` | `4feab1921408b8f9` | E3 |
+| Componente | `ListItem` | `e28783b7588ad6d2` | E5 |
+| Componente | `NavigationRail` | `6018bfc482d1154d` | E5 |
 | Componente | `ProgressBar` | `0eee6fe36a1ffd6d` | E2 |
-| Componente | `Sheet` | `d93df14393e5f570` | E3 |
+| Componente | `Sheet` | `3bc0c698c67722db` | E5 |
 | Componente | `TopBar` | `b587f4f3dccd38b7` | E2 |
 | Fluxo | `identidade-e-familia/01-entrada` | `478aeb6db7a07c68` | E2 |
 | Fluxo | `identidade-e-familia/04-perfil-sair-e-excluir-conta` | `44ea7df83fd70f6b` | E2 |
@@ -45,12 +46,12 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 
 | Critério | Componente | Nível | Teste | Onde roda | Execução | Resultado |
 |---|---|---|---|---|---|---|
-| C01 Sair da conta | web | unidade + UI (jsdom) | `codigo/apps/web-app/modules/account/tests/rf-idf-auth.test.tsx` | Local (Vitest) | E3 | passou |
-| C01 Sair da conta | and | unidade (ViewModel + gateway em memória) | `codigo/apps/app-android/feature/account/src/test/kotlin/com/myfamilypal/feature/account/AccountTest.kt` | Local (JVM, Gradle) | E3 | passou |
-| C01 Sair da conta | ios | unidade (modelo + gateway em memória) | `codigo/apps/app-ios/Packages/Features/Account/Tests/MFPFeatureAccountTests/AccountTests.swift` | Local (swift test, macOS) | E3 | passou |
-| C02 Sair da conta não é sair da família | web | componente (React Testing Library + gateway fake) | `codigo/apps/web-app/modules/family/tests/rf-idf-auth.test.tsx` | Local (Vitest) | E3 | passou |
-| C02 Sair da conta não é sair da família | and | unidade (ViewModel, Robolectric Compose ou JVM) | `codigo/apps/app-android/feature/family/src/test/kotlin/com/myfamilypal/feature/family/FamilyRulesScenariosTest.kt` | Local (JVM, Gradle) | E3 | passou |
-| C02 Sair da conta não é sair da família | ios | unidade (modelo + gateway em memória) | `codigo/apps/app-ios/Packages/Features/Family/Tests/MFPFeatureFamilyTests/FamilyScenarioTests.swift` | Local (swift test, macOS) | E3 | passou |
+| C01 Sair da conta | web | unidade + UI (jsdom) | `codigo/apps/web-app/modules/account/tests/rf-idf-auth.test.tsx` | Local (Vitest) | E5 | passou |
+| C01 Sair da conta | and | unidade (ViewModel + gateway em memória) | `codigo/apps/app-android/feature/account/src/test/kotlin/com/myfamilypal/feature/account/AccountTest.kt` | Local (JVM, Gradle) | E4 | passou |
+| C01 Sair da conta | ios | unidade (modelo + gateway em memória) | `codigo/apps/app-ios/Packages/Features/Account/Tests/MFPFeatureAccountTests/AccountTests.swift` | Local (swift test, macOS) | E4 | passou |
+| C02 Sair da conta não é sair da família | web | componente (React Testing Library + gateway fake) | `codigo/apps/web-app/modules/family/tests/rf-idf-auth.test.tsx` | Local (Vitest) | E5 | passou |
+| C02 Sair da conta não é sair da família | and | unidade (ViewModel, Robolectric Compose ou JVM) | `codigo/apps/app-android/feature/family/src/test/kotlin/com/myfamilypal/feature/family/FamilyRulesScenariosTest.kt` | Local (JVM, Gradle) | E4 | passou |
+| C02 Sair da conta não é sair da família | ios | unidade (modelo + gateway em memória) | `codigo/apps/app-ios/Packages/Features/Family/Tests/MFPFeatureFamilyTests/FamilyScenarioTests.swift` | Local (swift test, macOS) | E4 | passou |
 
 ## 2. Execuções
 
@@ -61,6 +62,8 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E1 | 2026-12-09 | `a75d4f4` | Local macOS: Vitest (serviço, web-app), Gradle JVM (Android), swift test (iOS) | passou | branch `claude/project-thread-c521po`; ainda sem CI nem PR |
 | E2 | 2026-12-12 | `623c7d32` | Local macOS: Vitest (serviço, web-app, landing-page), Gradle JVM e Roborazzi (Android), swift test e snapshots (iOS), Maestro no emulador Android e no simulador iOS | passou | PR titsch-guilherme/my-family-pal#26 (branch `claude/project-thread-mt46xf`); anexos em `06-qualidade/auditorias-de-desenvolvimento/01-identidade-e-familia/_local/`. Suítes: serviço 92+41, web-app 16+67+48+28, landing 160, Android 264 JVM + 22 Maestro, iOS 22+72+20 + 15 snapshots + 22 Maestro; todas passaram. |
 | E3 | 2026-12-13 | `94167b3e` | Local macOS: Vitest (serviço, web-app), Gradle JVM (Android), swift test (iOS) | passou | PR titsch-guilherme/my-family-pal#73 (branch `claude/project-thread-llpxgm`, DIV-015, DEC-059); serviço 94 command-side + 42 query-side, web-app todos os módulos (family 87, goals 59), Android `testDebugUnitTest` de todos os módulos, iOS Family 87 e Goals 66; nenhum falhou. Maestro e snapshots não reexecutados nesta rodada (sem emulador ligado) |
+| E4 | 2026-12-23 | `6fc314770` | Local macOS: Gradle JVM (Android) e swift test (iOS) | passou | a mesma execução da E9 do RF-IDF-AUTH-005, no [PR 463](https://github.com/titsch-guilherme/my-family-pal/pull/463): Android família 356 e conta 39; iOS família 232 e conta 30. O código dos dois apps e o design deste RF são idênticos nos commits `6fc314770` e `0679a7923` |
+| E5 | 2026-12-24 | `0679a7923` | Local Linux (nuvem): Vitest (web-app) e capturas no Chromium | passou | PR do aviso no perfil sem família (branch `claude/project-thread-owc9ju`); web: conta 24, família 189 e teclado 16; capturas de `perfil-proprio`, `sair-conta` e `criar-familia` de 99,8% a 100% |
 
 ## 3. RNF verificados junto
 
@@ -75,6 +78,8 @@ Uma linha por rodada, escrita pelo `validacao.py revalidar` (`V1` = validação 
 |---|---|---|---|---|---|
 | V1 | 2026-12-11 | validação inicial | C01, C02 | — | E2 |
 | V2 | 2026-12-13 | Tela `identidade-e-familia/PerfilAdulto` 232bcbdb→2efc7bd7; Componente `NavigationRail` 1ef68b25→4feab192; Componente `Sheet` 893ee580→d93df143 | C01, C02 | — | E3 |
+| V3 | 2026-12-24 | só and, ios: Tela `identidade-e-familia/PerfilAdulto` 2efc7bd7→b56b3a43; Componente `Card` b0220584→45548f54; Componente `ListItem` novo; Componente `NavigationRail` 4feab192→6018bfc4; Componente `Sheet` d93df143→3bc0c698 | C01, C02 | — | E4 |
+| V4 | 2026-12-24 | só web: Tela `identidade-e-familia/PerfilAdulto` falta em web; Componente `Card` falta em web; Componente `ListItem` falta em web; Componente `NavigationRail` falta em web; Componente `Sheet` falta em web | C01, C02 | — | E5 |
 
 ## 5. Critérios retirados
 

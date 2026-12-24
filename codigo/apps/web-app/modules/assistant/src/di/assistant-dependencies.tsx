@@ -9,9 +9,11 @@ import { createBrowserWorkoutDevice } from '../adapters/outbound/browser-workout
 import { createHttpWorkoutGateway } from '../adapters/outbound/http-workout-gateway.ts';
 import { createCoach, type Coach } from '../application/coach.ts';
 import { createTalk, type Talk } from '../application/talk.ts';
+import { reducePhoto as reduceOnCanvas } from '../adapters/outbound/canvas-photo-reducer.ts';
 import type { AssistantGateway } from '../domain/assistant-gateway.ts';
 import type { Conversation } from '../domain/conversation.ts';
 import type { WorkoutDevice, WorkoutGateway } from '../domain/workout-gateway.ts';
+import type { ReducePhoto } from '../domain/photo.ts';
 import { useLocalAdapters } from './local-adapters.local.ts';
 
 interface AssistantDependencies {
@@ -20,8 +22,10 @@ interface AssistantDependencies {
   /** The workout in progress (RF-IA-TREINO). */
   readonly coach: Coach;
   readonly device: WorkoutDevice;
+  readonly reducePhoto: ReducePhoto;
   /** Text already in the field (only the local build's fake uses it). */
   readonly draft: string;
+  readonly draftPhoto: Blob | undefined;
 }
 
 const TALK_KEY = ['assistant', 'talk'] as const;
@@ -34,13 +38,14 @@ export function AssistantDependenciesProvider(props: {
   readonly conversation?: Conversation;
   readonly workouts?: WorkoutGateway;
   readonly device?: WorkoutDevice;
+  readonly reducePhoto?: ReducePhoto;
   readonly children?: ReactNode;
 }) {
   const http = useHttpClient('agent');
   const api = useHttpClient('api');
   const cache = useQueryClient();
   const fakes = useLocalAdapters();
-  const { gateway: given, conversation, workouts, device: givenDevice } = props;
+  const { gateway: given, conversation, workouts, device: givenDevice, reducePhoto = reduceOnCanvas } = props;
   const value = useMemo(() => {
     const gateway = given ?? fakes?.gateway() ?? createHttpAssistantGateway(http);
     // The conversation goes on when the person visits another tab and comes back. It lives with the other data of the
@@ -59,8 +64,8 @@ export function AssistantDependenciesProvider(props: {
       cache.setQueryDefaults(COACH_KEY, { gcTime: Number.POSITIVE_INFINITY });
       cache.setQueryData(COACH_KEY, coach);
     }
-    return { gateway, talk, coach, device, draft: fakes?.draft() ?? '' };
-  }, [given, conversation, workouts, givenDevice, fakes, http, api, cache]);
+    return { gateway, talk, coach, device, reducePhoto, draft: fakes?.draft() ?? '', draftPhoto: fakes?.draftPhoto() };
+  }, [given, conversation, workouts, givenDevice, reducePhoto, fakes, http, api, cache]);
   return <AssistantContext.Provider value={value}>{props.children}</AssistantContext.Provider>;
 }
 

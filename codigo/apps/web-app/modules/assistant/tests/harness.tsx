@@ -14,6 +14,7 @@ import type { AssistantAction, AssistantGateway, AssistantRequest, AssistantStar
 import type { AnswerEvent, Conversation, Decision, Feedback, NoticePart, Resolution, UndoResult } from '../src/domain/conversation.ts';
 import type { Workout, WorkoutSet, WorkoutSummary } from '../src/domain/workout.ts';
 import type { WorkoutDevice, WorkoutGateway } from '../src/domain/workout-gateway.ts';
+import type { ReducePhoto } from '../src/domain/photo.ts';
 
 document.documentElement.lang = 'pt-BR';
 
@@ -48,8 +49,8 @@ export class ScriptedWorkouts implements WorkoutGateway {
     this.session = session;
   }
   active = () => Promise.resolve(this.session);
-  start = (workoutId: string) => {
-    this.calls.push(`start ${workoutId}`);
+  start = (workoutId: string, memberId?: string) => {
+    this.calls.push(memberId ? `start ${workoutId} for ${memberId}` : `start ${workoutId}`);
     this.session = { ...PULL, current: 0 };
     return Promise.resolve();
   };
@@ -96,6 +97,7 @@ export const START: AssistantStart = {
   availability: 'available',
   actingAs: { memberId: 'guilherme', displayName: 'Guilherme' },
   suggestions: ['weeklyMenu', 'logMeal', 'createWorkout', 'invite'],
+  photoInput: false,
 };
 
 /** A service that says what the test tells it to, when the test tells it to. */
@@ -151,7 +153,12 @@ export class ScriptedGateway implements AssistantGateway {
     this.stopped.push(messageId);
     return Promise.resolve();
   };
-  async *send(request: AssistantRequest): AsyncGenerator<AnswerEvent> {
+  /** Holds the photos on their way up until the test lets them go. */
+  uploads: Promise<void> | undefined;
+  async *send(request: AssistantRequest, { signal, onUploaded }: { readonly signal?: AbortSignal; readonly onUploaded?: () => void } = {}): AsyncGenerator<AnswerEvent> {
+    if (request.photo) await this.uploads;
+    signal?.throwIfAborted();
+    onUploaded?.();
     this.requests.push(request);
     for (;;) {
       const next = this.#queue.shift();
@@ -176,7 +183,7 @@ const StartOfTheApp = () => (
   </>
 );
 
-export async function open(gateway = new ScriptedGateway(), conversation?: Conversation, path = '/assistant', workouts: WorkoutGateway = new ScriptedWorkouts(), device: WorkoutDevice = new FakeDevice()) {
+export async function open(gateway = new ScriptedGateway(), conversation?: Conversation, path = '/assistant', workouts: WorkoutGateway = new ScriptedWorkouts(), device: WorkoutDevice = new FakeDevice(), reducePhoto?: ReducePhoto) {
   const runtime = createWebRuntime(parseRuntimeConfig({ environment: 'local', auth: { mode: 'dev' }, flags: {} }), {
     app: 'web-app',
     origin: 'http://localhost',
@@ -186,7 +193,7 @@ export async function open(gateway = new ScriptedGateway(), conversation?: Conve
     <WebRuntimeProvider runtime={runtime}>
       <MemoryRouter initialEntries={[path]}>
         <SnackbarProvider>
-          <AssistantDependenciesProvider gateway={gateway} workouts={workouts} device={device} {...(conversation ? { conversation } : {})}>
+          <AssistantDependenciesProvider gateway={gateway} workouts={workouts} device={device} {...(conversation ? { conversation } : {})} {...(reducePhoto ? { reducePhoto } : {})}>
             <Routes>
               <Route path="/assistant" element={<AssistantPage />} />
               <Route path="/assistant/conversations" element={<ConversationsPage />} />

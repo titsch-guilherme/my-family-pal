@@ -8,6 +8,8 @@ export interface AssistantStart {
   readonly actingAs: { readonly memberId: string; readonly displayName: string };
   /** Ids of the suggestions the role allows, in the order to show them (RN-IA-CONVERSA-007). */
   readonly suggestions: readonly string[];
+  /** Whether this person can send photos in this environment (RN-IA-CONVERSA-018). */
+  readonly photoInput: boolean;
 }
 
 export interface ConversationSummary {
@@ -36,7 +38,10 @@ export interface AssistantRequest {
   readonly conversationId?: string;
   /** Same id when sending again: the service answers the same request once. */
   readonly clientMessageId: string;
+  /** Empty only with a photo. */
   readonly text: string;
+  /** Already reduced on the device, without metadata. Sent each time the request is: the service deletes it once read. */
+  readonly photo?: Blob;
   readonly suggestionId?: string;
   /** The touch on a button: `text` is what it says, and only shows on the screen. */
   readonly choice?: Choice;
@@ -68,7 +73,14 @@ export interface AssistantGateway {
   deleteConversation(conversationId: string): Promise<void>;
   deleteAllConversations(): Promise<void>;
   /** The answer as it arrives. Fails when the request is not accepted or the connection falls, with `ConversationGoneError` as above. */
-  send(request: AssistantRequest, options?: { readonly signal?: AbortSignal }): AsyncIterable<AnswerEvent>;
+  send(
+    request: AssistantRequest,
+    options?: {
+      readonly signal?: AbortSignal;
+      /** The photo is up and the request goes out: until here the service has heard nothing, and nothing after an abort. */
+      readonly onUploaded?: () => void;
+    },
+  ): AsyncIterable<AnswerEvent>;
   /** The touch on a confirmation card. Safe to repeat: the service carries out an action only once. */
   decide(pendingActionId: string, decision: Decision): Promise<Resolution>;
   /** The touch on "Desfazer" (RF-IA-CONVERSA-005). Safe to repeat. Fails when no answer came back. */

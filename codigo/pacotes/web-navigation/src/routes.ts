@@ -62,6 +62,8 @@ export const routes = {
     week: (weekStart: string, day?: string) => `/menu?week=${seg(weekStart)}${day ? `&day=${seg(day)}` : ''}`,
     /** Today's and tomorrow's meals of the family menu (RF-ALI-CARDAPIO-011). */
     today: () => '/menu/today',
+    /** The family's shopping list (RF-ALI-COMPRAS-001). */
+    shopping: () => '/menu/shopping',
   },
   workouts: {
     root: (memberId?: string) => forMember('/workouts', memberId),

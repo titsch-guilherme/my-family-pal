@@ -63,8 +63,11 @@ export interface ConversationRepository {
    * conversation no longer waits for this action: decided before, replaced by another request, or deleted.
    */
   decideAction(userId: string, action: PendingAction, answer: Message): Promise<boolean>;
-  /** Outcome of a confirmed action. Does nothing when it already has one. */
-  finishAction(userId: string, action: PendingAction, answer: Message): Promise<void>;
+  /**
+   * Outcome of a confirmed action. Does nothing when it already has one. An action that is `pending` again waits for another
+   * touch, unless the conversation went on after `updatedAt`, which is what the person had on the screen.
+   */
+  finishAction(userId: string, action: PendingAction, answer: Message, updatedAt?: string): Promise<void>;
   /** The result card of this action shows that it was undone. Does nothing when the conversation is gone. */
   markUndone(userId: string, conversationId: string, actionId: string): Promise<void>;
   /** Does nothing when that answer is not being written. */

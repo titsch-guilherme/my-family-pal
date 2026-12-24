@@ -5,11 +5,12 @@ import { Badge, Banner, Button, Chat, ChatBubble, ChatFeedback, ChatResult, Chat
 import { useLayoutEffect, useRef, type ReactNode } from 'react';
 import { Link } from 'react-router';
 import { useAssistantDependencies } from '../../../di/assistant-dependencies.tsx';
-import { canBeRated, textOf, unsavedProposal, type Choice, type ChoicePart, type Conversation, type Decision, type Feedback, type Message, type NoticePart, type ResultCardPart, type SessionActionPart } from '../../../domain/conversation.ts';
+import { canBeRated, hasPhoto, textOf, unsavedProposal, type Choice, type ChoicePart, type Conversation, type Decision, type Feedback, type Message, type NoticePart, type ResultCardPart, type SessionActionPart } from '../../../domain/conversation.ts';
 import type { WorkoutSummary } from '../../../domain/workout.ts';
 import { ConfirmationCard } from './ConfirmationCard.tsx';
 import { Glyph } from './Glyph.tsx';
 import { cardText, count, noticeText, pathOf, statusText } from './labels.ts';
+import { PhotoThumb } from './PhotoThumb.tsx';
 import { ProposalView } from './ProposalView.tsx';
 import { t } from './texts.ts';
 import { sessionPath, useLoadUnit } from './use-coach.ts';
@@ -127,6 +128,7 @@ function Feedback({ message, failed, onRate }: { readonly message: Message; read
           { id: 'other', label: other },
         ]}
         disabled={!onRate}
+        failed={failed}
         onRate={(rating) => onRate?.(rating ? { rating } : {})}
         onDetail={({ reason, share }) => onRate?.({ rating: 'not_helped', shareConversation: share, ...(reason ? { reason } : {}) })}
       />
@@ -171,11 +173,13 @@ function UserMessage({ message, onRetry }: { readonly message: Message; readonly
       {t.assistant.voice.dictated}
     </>
   ) : undefined;
+  const text = textOf(message);
   return (
     <>
-      <ChatBubble from="user" authorLabel={t.assistant.said.you} meta={notSent ? t.assistant.notSent : dictated}>
+      <ChatBubble from="user" authorLabel={t.assistant.said.you} meta={notSent ? t.assistant.notSent : hasPhoto(message) ? t.assistant.photoSent : dictated}>
+        {message.photo ? <PhotoThumb photo={message.photo} className="ast-thumb" /> : null}
         {/* What the person wrote is shown as written: no Markdown. */}
-        <p className="mfp-chat-bubble__text">{textOf(message)}</p>
+        {text ? <p className="mfp-chat-bubble__text">{text}</p> : null}
       </ChatBubble>
       {notSent && onRetry ? (
         <div className="mfp-chat-actions ast-actions-end">
@@ -187,10 +191,11 @@ function UserMessage({ message, onRetry }: { readonly message: Message; readonly
 }
 
 /** Text and result cards share a bubble; a notice or a status stands between bubbles. */
-function AssistantMessage({ message, conversation: { deciding, notUndone }, onChoose, onRetry, onDecide, onAdjust, onUndo, onStart }: {
+function AssistantMessage({ message, conversation: { deciding, notUndone }, onChoose, onPickPhoto, onRetry, onDecide, onAdjust, onUndo, onStart }: {
   readonly message: Message;
   readonly conversation: Conversation;
   readonly onChoose: ConversationViewProps['onChoose'];
+  readonly onPickPhoto: ConversationViewProps['onPickPhoto'];
   readonly onRetry: (() => void) | undefined;
   readonly onDecide: ConversationViewProps['onDecide'];
   readonly onAdjust: ConversationViewProps['onAdjust'];
@@ -220,7 +225,8 @@ function AssistantMessage({ message, conversation: { deciding, notUndone }, onCh
   const unsaved = unsavedProposal(message);
   /** What was not saved is saved again as it is on the card. An answer that failed is asked again. */
   const retryOf = (notice: NoticePart) => {
-    if (unsaved && notice.kind === 'error' && notice.messageKey !== 'assistant.error.permission') return onDecide && (() => onDecide(unsaved.pendingActionId, 'confirm'));
+    // Only a touch saves: when it is the answer that failed, nobody touched the card yet.
+    if (unsaved && message.state !== 'failed' && notice.kind === 'error' && notice.messageKey !== 'assistant.error.permission') return onDecide && (() => onDecide(unsaved.pendingActionId, 'confirm'));
     return notice.retry && message.state === 'failed' ? onRetry : undefined;
   };
   message.parts.forEach((part, index) => {
@@ -285,6 +291,16 @@ function AssistantMessage({ message, conversation: { deciding, notUndone }, onCh
         blocks.push(<Choices key={part.choiceId} part={part} onChoose={onChoose} />);
         break;
       case 'device_action': {
+        if (part.action === 'pick_photo') {
+          if (!onPickPhoto) break;
+          close();
+          blocks.push(
+            <Button key={`photo-${index}`} variant="secondary" className="ast-open" onClick={onPickPhoto}>
+              {t.assistant.card.pickPhoto}
+            </Button>,
+          );
+          break;
+        }
         // The workout in progress has one screen, whatever the workout it came from.
         const openWorkout = part.labelKey === 'assistant.workout.openFull';
         const path = openWorkout ? sessionPath(coach.current().workout) : part.link && pathOf(part.link);
@@ -297,6 +313,7 @@ function AssistantMessage({ message, conversation: { deciding, notUndone }, onCh
         );
         break;
       }
+      case 'attachment':
       case 'unknown':
         break;
     }
@@ -307,9 +324,13 @@ function AssistantMessage({ message, conversation: { deciding, notUndone }, onCh
 
 export interface ConversationViewProps {
   readonly conversation: Conversation;
-  /** Asks again what this message says, or answers. `undefined` while nothing can be sent. */
-  readonly onRetry: ((message: Message) => void) | undefined;
+  /** What asks again what a message says, or answers: `undefined` when there is nothing to ask. `undefined` while nothing can be sent. */
+  readonly onRetry: ((message: Message) => (() => void) | undefined) | undefined;
   readonly onChoose: ((choice: Choice, label: string) => void) | undefined;
+  /** `undefined` where no photo can be sent. */
+  readonly onPickPhoto: (() => void) | undefined;
+  /** Why the photo just chosen cannot be sent. */
+  readonly photoProblem: string | undefined;
   readonly onRate: ((messageId: string, feedback: Feedback) => void) | undefined;
   readonly onDecide: ((pendingActionId: string, decision: Decision) => void) | undefined;
   /** Takes the person to the field, to say what to change in a proposal. */
@@ -318,22 +339,23 @@ export interface ConversationViewProps {
   readonly onStart: StartWorkout | undefined;
 }
 
-export function ConversationView({ conversation, onChoose, onRate, onRetry, onDecide, onAdjust, onUndo, onStart }: ConversationViewProps) {
+export function ConversationView({ conversation, onChoose, onPickPhoto, photoProblem, onRate, onRetry, onDecide, onAdjust, onUndo, onStart }: ConversationViewProps) {
   const last = conversation.messages.at(-1);
   return (
     <Chat label={t.nav.assistant}>
       {conversation.messages.map((message) => {
-        const retry = onRetry && (() => onRetry(message));
+        const retry = onRetry?.(message);
         return message.role === 'user' ? (
           <UserMessage key={message.messageId} message={message} onRetry={retry} />
         ) : (
-          <AssistantMessage key={message.messageId} message={message} conversation={conversation} onChoose={message === last ? onChoose : undefined} onRetry={retry} onDecide={onDecide} onAdjust={onAdjust} onUndo={onUndo} onStart={onStart} />
+          <AssistantMessage key={message.messageId} message={message} conversation={conversation} onChoose={message === last ? onChoose : undefined} onPickPhoto={onPickPhoto} onRetry={retry} onDecide={onDecide} onAdjust={onAdjust} onUndo={onUndo} onStart={onStart} />
         );
       })}
       {last && canBeRated(last) && !conversation.activity ? (
         <Feedback key={`feedback-${last.messageId}`} message={last} failed={conversation.notRated === last.messageId} onRate={onRate && ((feedback) => onRate(last.messageId, feedback))} />
       ) : null}
       {conversation.activity ? <ChatStatus>{statusText(conversation.activity)}</ChatStatus> : null}
+      {photoProblem ? <ChatBubble from="error">{photoProblem}</ChatBubble> : null}
     </Chat>
   );
 }
