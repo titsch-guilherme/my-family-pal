@@ -5715,8 +5715,8 @@
       "descricao": "Perfil de dependente sem conta: autonomia do responsável, vincular conta, converter, remover",
       "roteiro": "dependente",
       "dados": "app com adaptadores simulados",
-      "sha": "2b5ecf24a",
-      "capturado_em": "2026-12-24T16:41:30",
+      "sha": "5cb8aceba",
+      "capturado_em": "2026-12-24T13:06:54",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -5746,8 +5746,8 @@
       "descricao": "Perfil de dependente sem conta: autonomia do responsável, vincular conta, converter, remover",
       "roteiro": "dependente",
       "dados": "app com adaptadores simulados",
-      "sha": "2b5ecf24a",
-      "capturado_em": "2026-12-24T16:41:30",
+      "sha": "5cb8aceba",
+      "capturado_em": "2026-12-24T13:06:54",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -5808,8 +5808,8 @@
       "descricao": "Perfil de dependente sem conta: autonomia do responsável, vincular conta, converter, remover",
       "roteiro": "dependente",
       "dados": "app com adaptadores simulados",
-      "sha": "2b5ecf24a",
-      "capturado_em": "2026-12-24T16:41:30",
+      "sha": "5cb8aceba",
+      "capturado_em": "2026-12-24T13:06:54",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -5839,8 +5839,8 @@
       "descricao": "Perfil de dependente sem conta: autonomia do responsável, vincular conta, converter, remover",
       "roteiro": "dependente",
       "dados": "app com adaptadores simulados",
-      "sha": "2b5ecf24a",
-      "capturado_em": "2026-12-24T16:41:30",
+      "sha": "5cb8aceba",
+      "capturado_em": "2026-12-24T13:06:54",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -5870,8 +5870,8 @@
       "descricao": "Perfil de dependente sem conta: autonomia do responsável, vincular conta, converter, remover",
       "roteiro": "dependente",
       "dados": "app com adaptadores simulados",
-      "sha": "2b5ecf24a",
-      "capturado_em": "2026-12-24T16:41:30",
+      "sha": "5cb8aceba",
+      "capturado_em": "2026-12-24T13:06:54",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -5901,8 +5901,8 @@
       "descricao": "Perfil de dependente sem conta: autonomia do responsável, vincular conta, converter, remover",
       "roteiro": "dependente",
       "dados": "app com adaptadores simulados",
-      "sha": "2b5ecf24a",
-      "capturado_em": "2026-12-24T16:41:30",
+      "sha": "5cb8aceba",
+      "capturado_em": "2026-12-24T13:06:54",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -7723,8 +7723,8 @@
       "descricao": "Preferências do adulto: idioma, unidades e personalizar navegação",
       "roteiro": "preferencias",
       "dados": "app com adaptadores simulados",
-      "sha": "2b5ecf24a",
-      "capturado_em": "2026-12-24T16:41:31",
+      "sha": "5cb8aceba",
+      "capturado_em": "2026-12-24T13:06:55",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -7748,8 +7748,8 @@
       "descricao": "Preferências do adulto: idioma, unidades e personalizar navegação",
       "roteiro": "preferencias",
       "dados": "app com adaptadores simulados",
-      "sha": "2b5ecf24a",
-      "capturado_em": "2026-12-24T16:41:31",
+      "sha": "5cb8aceba",
+      "capturado_em": "2026-12-24T13:06:55",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -7770,8 +7770,8 @@
       "descricao": "Preferências da dependente com conta vinculada: sem personalizar navegação de família, com o aviso de que mudam só o que ela vê",
       "roteiro": "preferencias-dependente",
       "dados": "app com adaptadores simulados",
-      "sha": "2b5ecf24a",
-      "capturado_em": "2026-12-24T16:41:31",
+      "sha": "5cb8aceba",
+      "capturado_em": "2026-12-24T13:06:55",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -7792,8 +7792,8 @@
       "descricao": "Preferências da dependente com conta vinculada: sem personalizar navegação de família, com o aviso de que mudam só o que ela vê",
       "roteiro": "preferencias-dependente",
       "dados": "app com adaptadores simulados",
-      "sha": "2b5ecf24a",
-      "capturado_em": "2026-12-24T16:41:31",
+      "sha": "5cb8aceba",
+      "capturado_em": "2026-12-24T13:06:55",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -7817,8 +7817,8 @@
       "descricao": "Preferências do adulto: idioma, unidades e personalizar navegação",
       "roteiro": "preferencias",
       "dados": "app com adaptadores simulados",
-      "sha": "2b5ecf24a",
-      "capturado_em": "2026-12-24T16:41:31",
+      "sha": "5cb8aceba",
+      "capturado_em": "2026-12-24T13:06:55",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -7842,8 +7842,8 @@
       "descricao": "Preferências do adulto: idioma, unidades e personalizar navegação",
       "roteiro": "preferencias",
       "dados": "app com adaptadores simulados",
-      "sha": "2b5ecf24a",
-      "capturado_em": "2026-12-24T16:41:31",
+      "sha": "5cb8aceba",
+      "capturado_em": "2026-12-24T13:06:55",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -7947,8 +7947,8 @@
       "descricao": "Folha de unidades no modo simples",
       "roteiro": "preferencias-unidades",
       "dados": "app com adaptadores simulados",
-      "sha": "2b5ecf24a",
-      "capturado_em": "2026-12-24T16:41:32",
+      "sha": "5cb8aceba",
+      "capturado_em": "2026-12-24T13:06:55",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -7968,8 +7968,8 @@
       "descricao": "Folha de unidades no modo simples",
       "roteiro": "preferencias-unidades",
       "dados": "app com adaptadores simulados",
-      "sha": "2b5ecf24a",
-      "capturado_em": "2026-12-24T16:41:32",
+      "sha": "5cb8aceba",
+      "capturado_em": "2026-12-24T13:06:55",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -7989,8 +7989,8 @@
       "descricao": "Folha de unidades no modo granular, com a carga dos treinos em lb",
       "roteiro": "preferencias-unidades-granular",
       "dados": "app com adaptadores simulados",
-      "sha": "2b5ecf24a",
-      "capturado_em": "2026-12-24T16:41:32",
+      "sha": "5cb8aceba",
+      "capturado_em": "2026-12-24T13:06:55",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -8010,8 +8010,8 @@
       "descricao": "Folha de unidades no modo granular, com a carga dos treinos em lb",
       "roteiro": "preferencias-unidades-granular",
       "dados": "app com adaptadores simulados",
-      "sha": "2b5ecf24a",
-      "capturado_em": "2026-12-24T16:41:32",
+      "sha": "5cb8aceba",
+      "capturado_em": "2026-12-24T13:06:55",
       "origem": "swift-snapshot-testing"
     },
     {
