@@ -51,7 +51,10 @@ export const setup = async () => {
   let keys = 0;
   const repo = new MemoryTaskRepository();
   const members = new MemoryMemberDirectory([DIRECTORY]);
-  const app = buildApp(await createLocalContainer(testConfig, { repo, directory: members, clock: { now: () => now } }));
+  // The board breaks ties by the series id, and two ULIDs of the same millisecond have no order: here the ids follow creation.
+  let created = 0;
+  const ids = { next: () => String((created += 1)).padStart(26, '0') };
+  const app = buildApp(await createLocalContainer(testConfig, { repo, directory: members, clock: { now: () => now }, ids }));
 
   const send = async <R = Marked>(person: Person, name: string, body: object, key = `key-${(keys += 1)}-000000`): Promise<Reply<R>> => {
     const response = await app.inject({

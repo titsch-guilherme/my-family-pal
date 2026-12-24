@@ -51,7 +51,7 @@ sequenceDiagram
 ## Segurança
 
 - Valida emissor, assinatura, validade, audiência (o endereço do servidor, RFC 8707), `client_id` (app clients `mcp-*`) e escopo; recusa o resto (RNF-MCPBKO-SEG-001).
-- A passkey libera uma ação de cada vez, nunca o login do cliente (DEC-1460). Até a página de aprovação existir, o servidor recusa a execução das ações que pedem passkey.
+- A passkey libera uma ação de cada vez, nunca o login do cliente (DEC-1460). A confirmação dessas ações devolve `reauth_required` com `approvalUrl`: a página do painel onde o operador vê o cliente, a ação, o alvo e o efeito, e aprova. Só depois a mesma confirmação executa. As operações dessa página não viram ferramenta, e a API as recusa fora do canal `web` (DEC-1464).
 - O token do operador é repassado só para a API de gestão no mesmo domínio; nunca para terceiros.
 - Nenhum papel de IAM com acesso a dados de famílias (RNF-MCPBKO-SEG-003).
 
