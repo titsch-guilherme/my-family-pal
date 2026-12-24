@@ -227,7 +227,7 @@
     "TEXTO:nutrition.carbs": "79a32a4bbc06017c",
     "TEXTO:nutrition.contains": "6a1e8e6dadeb5ff0",
     "TEXTO:nutrition.delete": "87ad432a55dce699",
-    "TEXTO:nutrition.deleteNamed": "3d6dbf8c8bd104cd",
+    "TEXTO:nutrition.deleteNamed": "d57eacf4e154b05f",
     "TEXTO:nutrition.dinner": "8afa040cab411542",
     "TEXTO:nutrition.edit": "ab12a612c225f260",
     "TEXTO:nutrition.facts": "69cf93f969de0311",
@@ -356,7 +356,7 @@
     "TEXTO:targets.whoSeesBody": "37e036ccdfcb84ee",
     "DADOS": "c33cbe47f1fcfb11",
     "ROTEIRO": "70019f6ff779a242",
-    "TEXTO:common.back": "dd8e123c1abbe8e1",
+    "TEXTO:common.back": "732229cf95500718",
     "TEXTO:common.cancel": "7caab2e9843c91ec",
     "TEXTO:common.close": "cbaa13b245368cbc",
     "TEXTO:common.mainAction": "1a786801f1110792",
@@ -4096,6 +4096,24 @@
       "sha": "b866b2312",
       "de": "",
       "para": "ee021d25eda5124d"
+    },
+    {
+      "item": "TEXTO:common.back",
+      "classe": "mecanica",
+      "ref": "DIV-502",
+      "em": "2026-12-24T01:48:57",
+      "sha": "fb3a15363",
+      "de": "dd8e123c1abbe8e1",
+      "para": "732229cf95500718"
+    },
+    {
+      "item": "TEXTO:nutrition.deleteNamed",
+      "classe": "mecanica",
+      "ref": "DIV-502",
+      "em": "2026-12-24T01:48:59",
+      "sha": "fb3a15363",
+      "de": "3d6dbf8c8bd104cd",
+      "para": "d57eacf4e154b05f"
     }
   ]
 }
