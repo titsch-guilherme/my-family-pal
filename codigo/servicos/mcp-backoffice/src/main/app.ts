@@ -5,6 +5,7 @@ import { CognitoOperatorAuthenticator } from '../adapters/outbound/auth/cognito-
 import { ApiOperatorPasskeys } from '../adapters/outbound/http/api-operator-passkeys.ts';
 import { ManagementApiClient } from '../adapters/outbound/http/management-api-client.ts';
 import { createCallTool } from '../application/call-tool.ts';
+import { createListTools } from '../application/list-tools.ts';
 import { CallBudget } from '../domain/call-budget.ts';
 import type { AdminContract } from '../domain/contract.ts';
 import { toolsFrom } from '../domain/tool.ts';
@@ -50,10 +51,19 @@ export const buildApp = (config: Config, parts: AppParts = {}): ServiceApp => {
   });
   const { userPoolId, clientIds, resourceUrl } = config;
   const scope = mcpScope(resourceUrl);
+  const tools = toolsFrom(CONTRACTS as readonly AdminContract[], operations ? (id) => operations.includes(id) : undefined);
+  const callTool = createCallTool({
+    api,
+    passkeys: parts.passkeys ?? new ApiOperatorPasskeys(api),
+    budget: new CallBudget(CALLS_PER_SECOND),
+    approvalUrl: (confirmationId) => new URL(`/approve/${encodeURIComponent(confirmationId)}`, config.dashboardUrl).href,
+    now: parts.now,
+  });
   const mcp = createBackofficeMcp({
     version: config.version,
-    tools: toolsFrom(CONTRACTS as readonly AdminContract[], operations ? (id) => operations.includes(id) : undefined),
-    callTool: createCallTool(api, parts.passkeys ?? new ApiOperatorPasskeys(api), new CallBudget(CALLS_PER_SECOND), parts.now),
+    tools,
+    listTools: createListTools(tools, callTool),
+    callTool,
     // The message may carry what the client sent.
     onerror: (error) => app.log.warn({ operation: 'mcp', error_type: error.name }, 'mcp request refused'),
   });

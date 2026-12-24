@@ -30,13 +30,15 @@ interface Change {
   /** One line for each meal that changes. */
   readonly lines: (label: DateLabel) => readonly string[];
   readonly isApproved: boolean;
+  /** Monday of the menu it is in. */
+  readonly weekStart: string;
 }
 
-const daysAfter = (date: string, days: number): string => new Date(Date.parse(`${date}T00:00:00Z`) + days * 86_400_000).toISOString().slice(0, 10);
+export const daysAfter = (date: string, days: number): string => new Date(Date.parse(`${date}T00:00:00Z`) + days * 86_400_000).toISOString().slice(0, 10);
 
-const mondayOf = (date: string): string => daysAfter(date, -((new Date(`${date}T00:00:00Z`).getUTCDay() + 6) % 7));
+export const mondayOf = (date: string): string => daysAfter(date, -((new Date(`${date}T00:00:00Z`).getUTCDay() + 6) % 7));
 
-const menuOf = async (read: Read, weekStart: string): Promise<WeeklyMenu | null> => (await read<{ menu: WeeklyMenu | null }>('nutrition', 'GetWeeklyMenu', { weekStart })).menu;
+export const menuOf = async (read: Read, weekStart: string): Promise<WeeklyMenu | null> => (await read<{ menu: WeeklyMenu | null }>('nutrition', 'GetWeeklyMenu', { weekStart })).menu;
 
 const NO_MENU = invalid('There is no such menu in the week of that day.');
 
@@ -50,7 +52,7 @@ const mealIn = ({ meals }: WeeklyMenu, { date, meal }: Slot): MenuMeal | undefin
 const slotLabel = ({ date, meal }: Slot, context: ToolContext, label: DateLabel): string => joined(mealLabel(meal, context.locale), label(date, context));
 
 /** "7 a 13 de dezembro". */
-const rangeOf = (weekStart: string, { locale }: ToolContext): string => {
+export const rangeOf = (weekStart: string, { locale }: ToolContext): string => {
   const end = daysAfter(weekStart, 6);
   const monthOf = (date: string): string => new Intl.DateTimeFormat(locale, { month: 'long', timeZone: 'UTC' }).format(new Date(`${date}T00:00:00Z`));
   const dayOf = (date: string): string => String(Number(date.slice(8)));
@@ -74,10 +76,10 @@ const updateOf = async (read: Read, args: Args, context: ToolContext): Promise<C
   const known = menu.meals.find((each) => each.recipeId === recipeId)?.recipeName;
   const name = isSame ? (before?.recipeName ?? '') : (known ?? (await read<{ name: string }>('nutrition', 'GetRecipe', { recipeId })).name);
   const members = servings?.length ? (await read<{ items: ReadonlyArray<{ memberId: string; displayName: string }> }>('family', 'ListFamilyMembers')).items : [];
-  const portions = servings?.map((each) => `${members.find(({ memberId }) => memberId === each.memberId)?.displayName ?? '?'} ${portionLabel(each.servings, 'serving', locale)}`) ?? [];
+  const portions = servings?.map((each) => `${members.find(({ memberId }) => memberId === each.memberId)?.displayName ?? '?'} ${portionLabel(each.servings, 'serving', context)}`) ?? [];
   if (portions.some((portion) => portion.startsWith('? '))) return invalid('One of these people is not in the family.');
   const swap = before?.recipeName && !isSame ? `${before.recipeName} → ${name}` : name;
-  return { title: 'menu.adjustMeal', name, isApproved: menu.status === 'approved', lines: (label) => [`${slotLabel(slot, context, label)}: ${joined(swap, ...portions)}`] };
+  return { title: 'menu.adjustMeal', name, isApproved: menu.status === 'approved', weekStart: menu.weekStart, lines: (label) => [`${slotLabel(slot, context, label)}: ${joined(swap, ...portions)}`] };
 };
 
 const copyOf = async (read: Read, args: Args, context: ToolContext): Promise<Change | Refusal> => {
@@ -90,6 +92,7 @@ const copyOf = async (read: Read, args: Args, context: ToolContext): Promise<Cha
     title: 'menu.repeatOtherDays',
     name,
     isApproved: menu.status === 'approved',
+    weekStart: menu.weekStart,
     lines: (label) =>
       (args.to as readonly Slot[]).map((slot) => {
         const replaced = mealIn(menu, slot)?.recipeName;
@@ -112,7 +115,7 @@ const direct =
       title: change.title,
       value: lines,
       record: `${textOf(change.title, context.locale)}: ${change.lines(dayLabel).join('; ')}`,
-      result: { title: change.name, meta: lines, link: { destination: 'nutrition.menu' } },
+      result: { title: change.name, meta: lines, link: { destination: 'nutrition.menu', entityId: change.weekStart } },
     };
   };
 
@@ -148,7 +151,7 @@ export const duplicateWeeklyMenu: DescribeDirect = async (args, context, read) =
   return {
     title: 'menu.repeatWeek',
     value: weeks.line,
-    result: { title: textOf('menu.title', context.locale), meta: joined(weeks.target, textOf('menu.statusDraft', context.locale)), link: { destination: 'nutrition.menu' } },
+    result: { title: textOf('menu.title', context.locale), meta: joined(weeks.target, textOf('menu.statusDraft', context.locale)), link: { destination: 'nutrition.menu', entityId: String(args.targetWeekStart) } },
   };
 };
 

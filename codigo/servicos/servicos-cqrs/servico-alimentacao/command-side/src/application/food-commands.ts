@@ -1,9 +1,10 @@
 // Commands of the family food catalog (capability catalogo-de-alimentos; contracts CMD-CreateFood, -UpdateFood,
 // -DeleteFood, -AddFoodToFamilyCatalog, -AddFoodMeasure, -SetFoodAllergens,
-// -SetFoodMenuMeals).
+// -SetFoodMenuMeals, -CreateCompositeFood, -UpdateCompositeFood).
 
 import type { CommandOutput } from '@mfp/service-kit';
 import { DomainError, NotFoundError, ConflictError } from '@mfp/service-kit/errors';
+import { assertNoCycle, isComposite, newCompositeFood, updateComposite, type CompositeChanges } from '../domain/composite.ts';
 import type { Meal } from '../domain/diary.ts';
 import { event } from '../domain/events.ts';
 import {
@@ -13,6 +14,7 @@ import {
   setAllergens,
   updateFamilyFood,
   type BaseFood,
+  type Locale,
   type FamilyFood,
   type FoodChanges,
   type FoodState,
@@ -21,8 +23,9 @@ import {
 } from '../domain/food.ts';
 import { menuMealsOf, type FoodMenuMeals } from '../domain/menu.ts';
 import type { BaseCatalog, Put, StoredRecord } from '../ports/write-store.ts';
-import { usesFood } from '../domain/recipe.ts';
-import { listRecipes, recipeSetGuard, recipesAfterFoodChange } from './recipe-commands.ts';
+import { usesFood, type IngredientInput } from '../domain/recipe.ts';
+import { foodEvent, madeWithAfterFoodChange, putFood } from './made-with.ts';
+import { listRecipes, loadFoods, namesOf, recipeSetGuard } from './recipe-commands.ts';
 import { adultMember, run, type CommandEnvelope, type RunDeps } from './run.ts';
 
 export interface FoodDeps extends RunDeps {
@@ -44,10 +47,30 @@ export interface CreateFoodBody {
   readonly notForDiets?: string[];
 }
 
+export interface CreateCompositeFoodBody {
+  readonly familyId: string;
+  readonly name: string;
+  readonly category?: string;
+  readonly servingName: string;
+  readonly ingredients: ReadonlyArray<IngredientInput>;
+  readonly menuMeals?: ReadonlyArray<Meal>;
+  /** Language of the names of base ingredients (DEC-347). */
+  readonly locale?: Locale;
+}
+
+export interface UpdateCompositeFoodBody extends CompositeChanges {
+  readonly familyId: string;
+  readonly foodId: string;
+  /** Language of the names of base ingredients (DEC-347). */
+  readonly locale?: Locale;
+}
+
 export interface AddFoodToFamilyCatalogBody {
   readonly familyId: string;
   readonly baseFoodId: string;
   readonly defaultMeasure?: MeasureInput;
+  /** Language of the app (DEC-347): the copy keeps the name in it. */
+  readonly locale?: Locale;
 }
 
 export interface UpdateFoodBody extends FoodChanges {
@@ -72,11 +95,6 @@ export interface SetFoodAllergensBody extends FoodRef {
 export interface SetFoodMenuMealsBody extends FoodRef {
   readonly meals: ReadonlyArray<Meal>;
 }
-
-const put = (food: FamilyFood, expectedVersion: number) => ({
-  record: { familyId: food.familyId, kind: 'food' as const, id: food.foodId, version: food.version, data: food },
-  expectedVersion,
-});
 
 /**
  * Uniqueness guards (RN-ALI-ALIMENTO-003 one copy per base item, RN-ALI-ALIMENTO-006 barcode unique in the family).
@@ -119,26 +137,16 @@ const assertBarcodeFree = (foods: ReadonlyArray<FamilyFood>, barcode: string | n
   }
 };
 
-const changed = (deps: FoodDeps, food: FamilyFood, type: 'FoodUpdated' | 'FoodCreated', extra: Record<string, unknown> = {}) =>
-  event(type, {
-    eventId: deps.ids.next(),
-    kind: 'food',
-    aggregateId: food.foodId,
-    familyId: food.familyId,
-    now: deps.clock.now(),
-    data: { foodId: food.foodId, ...extra },
-  });
-
 export function foodCommands(deps: FoodDeps) {
   const nextId = () => deps.ids.next();
-  /** The food and the recipes that use it, recomputed in the same transaction (RN-ALI-RECEITA-005). */
-  const updatedPlan = async (food: FamilyFood, expectedVersion: number) => {
-    const recipes = await recipesAfterFoodChange(deps, food);
+  /** The food and what is made with it, recomputed in the same transaction (RN-ALI-RECEITA-005, RN-ALI-ALIMENTO-020). */
+  const updatedPlan = async (food: FamilyFood, expectedVersion: number, guards: ReadonlyArray<Put> = []) => {
+    const madeWith = await madeWithAfterFoodChange(deps, food);
     return {
-      puts: [put(food, expectedVersion), ...recipes.puts],
-      events: [changed(deps, food, 'FoodUpdated'), ...recipes.events],
+      puts: [putFood(food, expectedVersion), ...madeWith.puts, ...guards],
+      events: [foodEvent(deps, food, 'FoodUpdated'), ...madeWith.events],
       aggregateId: food.foodId,
-      ...(recipes.followUp ? { followUp: recipes.followUp } : {}),
+      ...(madeWith.followUp ? { followUp: madeWith.followUp } : {}),
     };
   };
   /**
@@ -162,11 +170,44 @@ export function foodCommands(deps: FoodDeps) {
         const food = newFamilyFood({ ...body, foodId: nextId(), createdBy: member.memberId, now: deps.clock.now(), nextId });
         assertBarcodeFree(await listFoods(deps, body.familyId), food.barcode);
         return {
-          puts: [put(food, 0), ...guardsOf(food).map((g) => putGuard(food.familyId, g, food.foodId))],
-          events: [changed(deps, food, 'FoodCreated', { fromBaseFoodId: null })],
+          puts: [putFood(food, 0), ...guardsOf(food).map((g) => putGuard(food.familyId, g, food.foodId))],
+          events: [foodEvent(deps, food, 'FoodCreated', { fromBaseFoodId: null })],
           aggregateId: food.foodId,
           result: { foodId: food.foodId },
         };
+      });
+    },
+
+    /** CMD-CreateCompositeFood (RF-ALI-ALIMENTO-018); the marked meals go in the same transaction (RN-ALI-ALIMENTO-021). */
+    createCompositeFood: (env: CommandEnvelope, body: CreateCompositeFoodBody): Promise<CommandOutput> => {
+      return run(deps, env, async () => {
+        const member = await adultMember(deps, env.actor, body.familyId);
+        const foods = await loadFoods(deps, body.familyId, body.ingredients, new Map(), { locale: body.locale });
+        const food = newCompositeFood({ ...body, foodId: nextId(), foods, createdBy: member.memberId, now: deps.clock.now(), nextId });
+        const meals = menuMealsOf(body.menuMeals ?? []);
+        const marked = meals.length > 0 ? [markMeals(body.familyId, food.foodId, meals, member.memberId, undefined)] : [];
+        return {
+          puts: [putFood(food, 0), await recipeSetGuard(deps.store, body.familyId), ...marked.map((m) => m.put)],
+          events: [foodEvent(deps, food, 'FoodCreated', { fromBaseFoodId: null }), ...marked.map((m) => m.event)],
+          aggregateId: food.foodId,
+          result: { foodId: food.foodId },
+        };
+      });
+    },
+
+    /** CMD-UpdateCompositeFood (RF-ALI-ALIMENTO-018): what is made with it is recomputed too. */
+    updateCompositeFood: (env: CommandEnvelope, body: UpdateCompositeFoodBody): Promise<CommandOutput> => {
+      return run(deps, env, async () => {
+        await adultMember(deps, env.actor, body.familyId);
+        const found = await loadFood(deps, body);
+        if (!isComposite(found.data)) throw new DomainError('not-composite-food', 'This food is not made of other foods.');
+        const current = found.data.composition.ingredients;
+        const ingredients = body.ingredients ?? current;
+        assertNoCycle(body.foodId, ingredients, await listFoods(deps, body.familyId));
+        const foods = await loadFoods(deps, body.familyId, ingredients, namesOf(current), { locale: body.locale });
+        const food = updateComposite(found.data, body, foods, deps.clock.now());
+        if (food === found.data) return { events: [], aggregateId: food.foodId };
+        return updatedPlan(food, found.version, [await recipeSetGuard(deps.store, body.familyId)]);
       });
     },
 
@@ -179,7 +220,7 @@ export function foodCommands(deps: FoodDeps) {
         const foods = await listFoods(deps, body.familyId);
         const existing = foods.find((f) => f.fromBaseFoodId === base.foodId);
         if (existing) throw new ConflictError('This base food is already in the family catalog.', 'already-in-family');
-        const food = copyBaseFood({ base, foodId: nextId(), familyId: body.familyId, defaultMeasure: body.defaultMeasure, createdBy: member.memberId, now: deps.clock.now(), nextId });
+        const food = copyBaseFood({ base, foodId: nextId(), familyId: body.familyId, defaultMeasure: body.defaultMeasure, locale: body.locale, createdBy: member.memberId, now: deps.clock.now(), nextId });
         assertBarcodeFree(foods, food.barcode);
         // The copy takes the place of the base item in the family's lists, so the marked meals go with it.
         const marked = await mealsRecord({ familyId: body.familyId, foodId: base.foodId });
@@ -187,8 +228,8 @@ export function foodCommands(deps: FoodDeps) {
           ? [markMeals(body.familyId, base.foodId, [], member.memberId, marked), markMeals(body.familyId, food.foodId, marked.data.meals, member.memberId, undefined)]
           : [];
         return {
-          puts: [put(food, 0), ...guardsOf(food).map((g) => putGuard(food.familyId, g, food.foodId)), ...moved.map((m) => m.put)],
-          events: [changed(deps, food, 'FoodCreated', { fromBaseFoodId: base.foodId }), ...moved.map((m) => m.event)],
+          puts: [putFood(food, 0), ...guardsOf(food).map((g) => putGuard(food.familyId, g, food.foodId)), ...moved.map((m) => m.put)],
+          events: [foodEvent(deps, food, 'FoodCreated', { fromBaseFoodId: base.foodId }), ...moved.map((m) => m.event)],
           aggregateId: food.foodId,
           result: { foodId: food.foodId },
         };
@@ -225,9 +266,19 @@ export function foodCommands(deps: FoodDeps) {
             using.map((r) => ({ pointer: `/recipes/${r.data.recipeId}`, detail: r.data.name })),
           );
         }
+        // RN-ALI-ALIMENTO-020: an ingredient of a composite food stays, as one of a recipe does (DEC-1670).
+        const composites = (await listFoods(deps, body.familyId)).filter((f) => isComposite(f) && usesFood(f.composition, body.foodId));
+        if (composites.length > 0) {
+          throw new DomainError(
+            'food-in-composite',
+            'This food is an ingredient of composite foods of the family.',
+            409,
+            composites.map((f) => ({ pointer: `/foods/${f.foodId}`, detail: f.name })),
+          );
+        }
         const marked = await mealsRecord(body);
         return {
-          // The recipe set guard: a recipe created or edited meanwhile makes this deletion read again (cr01 ALI-006).
+          // The recipe set guard: a recipe or composite created or edited meanwhile makes this deletion read again (cr01 ALI-006).
           puts: [await recipeSetGuard(deps.store, body.familyId)],
           deletes: [
             { familyId: body.familyId, kind: 'food', id: body.foodId, expectedVersion: found.version },

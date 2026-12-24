@@ -6,7 +6,8 @@ import { useSession, useSessionProvider } from '@mfp/web-auth/react';
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { Navigate, useLocation, useNavigate, useSearchParams } from 'react-router';
 import { useActivityLog } from '../modules/operator-access/index.ts';
-import { AccessScreen, PasskeyIcon } from './AccessScreen.tsx';
+import { AccessScreen } from './AccessScreen.tsx';
+import { PasskeyIcon } from './PasskeyIcon.tsx';
 import { sessionNotice } from './session-notice.ts';
 import { t } from './texts.ts';
 

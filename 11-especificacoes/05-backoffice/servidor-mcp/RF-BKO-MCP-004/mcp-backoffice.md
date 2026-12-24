@@ -7,7 +7,7 @@ rf: RF-BKO-MCP-004
 componente: mcp-backoffice
 deriva_de: [01-requisitos-funcionais/05-backoffice/capacidades/servidor-mcp/historias-de-usuario, 10-revisoes-de-requisitos/05-backoffice]
 afeta: [mcp-backoffice]
-base: db2ea6201b1ffaa7
+base: ef3e323aef0229ab
 atualizado: 2026-12-24
 ---
 
@@ -24,7 +24,7 @@ _Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numer
 
 | Verificação | Situação | Detalhe |
 |---|---|---|
-| RF aprovado na revisão (sem mudança depois) | ✅ | aprovado na rodada 2026-12-13-r01 (2026-12-13) |
+| RF aprovado na revisão (sem mudança depois) | ✅ | aprovado na rodada 2026-12-24-r50 (2026-12-24) |
 | Auditoria de prontidão do RF | ✅ | sem falhas |
 | Schemas dos contratos em `codigo/contratos` | ✅ | 2 publicados |
 
@@ -49,7 +49,7 @@ Implemente contra o **fake** do contrato (`adapters/outbound`) para não depende
 
 | Regra | Texto |
 |---|---|
-| `RN-BKO-MCP-004` | **Duas etapas:** toda ferramenta que muda dados devolve primeiro uma prévia (efeito em linguagem simples, alvo, contagens) e um id de confirmação de uso único, válido por 5 minutos e preso aos mesmos parâmetros e ao mesmo operador; só a segunda chamada com o id executa. Ações irreversíveis (`RN-BKO-ACAO-002`) também pedem a passkey no navegador, por um link de confirmação. As ferramentas levam as anotações de MCP de leitura, escrita e destrutiva. |
+| `RN-BKO-MCP-004` | **Duas etapas:** toda ferramenta que muda dados devolve primeiro uma prévia (efeito em linguagem simples, alvo, contagens) e um id de confirmação de uso único, válido por 5 minutos e preso aos mesmos parâmetros e ao mesmo operador; só a segunda chamada com o id executa. Ações que pedem a passkey (`RN-BKO-ACESSO-005`) também exigem uma aprovação no navegador: a confirmação devolve um link para uma página do painel, que mostra o cliente que pediu, a ação, o alvo e o efeito. A passkey dada ali libera só aquela confirmação, uma vez e até ela vencer; login recente do cliente não libera nada. As ferramentas levam as anotações de MCP de leitura, escrita e destrutiva. |
 
 Fonte: [regras de negócio da capacidade](../../../../01-requisitos-funcionais/05-backoffice/capacidades/servidor-mcp/regras-de-negocio/README.md).
 
@@ -66,13 +66,14 @@ Fonte: [regras de negócio da capacidade](../../../../01-requisitos-funcionais/0
 | C02 Confirmação vencida ou trocada | cobre se o pedido vier pelo assistente | Unitário, Mockado | `codigo/servicos/mcp-backoffice/tests/` |
 | C03 Irreversível pede a pessoa | cobre se o pedido vier pelo assistente | Mockado | `codigo/servicos/mcp-backoffice/tests/` |
 | C04 Leitura não pede confirmação | cobre se o pedido vier pelo assistente | Mockado | `codigo/servicos/mcp-backoffice/tests/` |
+| C05 Aprovação recusada, vencida ou de outra pessoa | cobre se o pedido vier pelo assistente | — (sem caso neste componente: `N/A — motivo` no registro) | `codigo/servicos/mcp-backoffice/tests/` |
 
 "Sugestão" é um palpite pelo texto do cenário: confirme. O que este componente não cobrir vira `N/A — motivo` na linha dele no registro. Cada teste se chama `[RF-BKO-MCP-004] <título do cenário>`, para `grep -r RF-BKO-MCP-004 codigo/` achar todos.
 
 - **Níveis:** unidade (ferramentas geradas, erros, limite) e servidor com o cliente MCP oficial e a API de gestão simulada (token, papéis, duas etapas, paridade). Onde roda: CI ci-mcp-backoffice · dev (cliente de IA real, manual) ([estratégia de testes](../../../../06-qualidade/estrategia-de-testes/README.md)).
 - **Camadas:** a coluna Camada vem da tabela **Casos de teste** do RF, aprovada na revisão. Cada caso precisa de um teste nessa camada (no registro, a coluna `Nível` começa pelo nome da camada), e a auditoria de desenvolvimento confere.
 - **Verificar antes do PR:** `pnpm --filter @mfp/mcp-backoffice run "/^(typecheck|test|build)$/"` (em `codigo/`) ([comandos de verificação](../../../../07-devops/README.md#comandos-de-verificação-o-mesmo-que-o-ci-roda)).
-- **Registro de validação:** `06-qualidade/validacoes/05-backoffice/servidor-mcp/RF-BKO-MCP-004.md` (ainda não criado). Se não existir, o primeiro PR de código do RF cria com todos os componentes: `python3 -I 06-qualidade/validacoes/_ferramentas/validacao.py novo RF-BKO-MCP-004 --componentes mcp,admin`. Cada componente preenche as próprias linhas (`Componente` = `mcp`), acrescenta a execução e, no fim, `revalidar` (`/validar-requisito`).
+- **Registro de validação:** [RF-BKO-MCP-004.md](../../../../06-qualidade/validacoes/05-backoffice/servidor-mcp/RF-BKO-MCP-004.md). Se não existir, o primeiro PR de código do RF cria com todos os componentes: `python3 -I 06-qualidade/validacoes/_ferramentas/validacao.py novo RF-BKO-MCP-004 --componentes mcp,admin`. Cada componente preenche as próprias linhas (`Componente` = `mcp`), acrescenta a execução e, no fim, `revalidar` (`/validar-requisito`).
 - **Definition of Done:** [template de PR do componente](../../../../.github/pull_request_template.md); marque esta spec como `implementada` com `especificacao.py status`.
 
 ## 7. Base desta spec
@@ -82,11 +83,12 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Tipo | Artefato | Hash |
 |---|---|---|
 | RF | `RF-BKO-MCP-004` | `4c10bc361c188926` |
+| Cenário | `Aprovação recusada, vencida ou de outra pessoa` | `cfb646e795819a69` |
 | Cenário | `Confirmação vencida ou trocada` | `7cc6521eb1b168c6` |
-| Cenário | `Irreversível pede a pessoa` | `5c7272853177d3d3` |
+| Cenário | `Irreversível pede a pessoa` | `c3d9ad608f4a7e04` |
 | Cenário | `Leitura não pede confirmação` | `96339c338bb01aae` |
 | Cenário | `Prévia e confirmação` | `946992c2c58d624d` |
-| RN | `RN-BKO-MCP-004` | `53f1cdc86ed54db4` |
+| RN | `RN-BKO-MCP-004` | `2107245eacd044f3` |
 | Contrato | `codigo/contratos/family/admin/commands/AdminBlockUser.v1.json` | `38f7f1ff500aaa9f` |
 | Contrato | `codigo/contratos/family/admin/commands/AdminRemoveMember.v1.json` | `d9869123666d822e` |
 <!-- gerado:fim -->
@@ -103,3 +105,5 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 |---|---|---|
 | 2026-12-24 | criada | gerada a partir do RF aprovado |
 | 2026-12-24 | status a fazer → em implementação |  |
+| 2026-12-24 | base alterada; status em implementação → a atualizar | Cenário `Aprovação recusada, vencida ou de outra pessoa` (novo); Cenário `Irreversível pede a pessoa` (5c727285→c3d9ad60); RN `RN-BKO-MCP-004` (53f1cdc8→2107245e) |
+| 2026-12-24 | status a atualizar → em implementação |  |

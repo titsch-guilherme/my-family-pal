@@ -5,7 +5,8 @@ import { createContext, useCallback, useContext, useEffect, useState, type React
 import { useLocation } from 'react-router';
 import { AuditProvider } from '../modules/audit/index.ts';
 import { hasAnyRole, useActivityLog, useOperatorAccess, useSessionWatch, type Operator, type OperatorRole, type SharedEnd } from '../modules/operator-access/index.ts';
-import { AccessScreen, PasskeyIcon } from './AccessScreen.tsx';
+import { AccessScreen } from './AccessScreen.tsx';
+import { PasskeyIcon } from './PasskeyIcon.tsx';
 import { sessionNotice } from './session-notice.ts';
 import { t } from './texts.ts';
 
@@ -54,7 +55,7 @@ function CreatePasskey(props: { readonly onSignOut: () => void }) {
       <Button size="lg" block busy={busy} icon={<PasskeyIcon />} onClick={create}>
         {t.opsLogin.createPasskey}
       </Button>
-      <p className="mfp-text-caption mfp-text-secondary admin-access__note">{t.opsLogin.passkeyRequired}</p>
+      <p className="mfp-text-caption mfp-text-secondary admin-access__required">{t.opsLogin.passkeyRequired}</p>
       <Button variant="text" block onClick={props.onSignOut}>
         {t.ops.signOut}
       </Button>

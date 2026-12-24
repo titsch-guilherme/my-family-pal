@@ -1,6 +1,7 @@
 import type { BaseFoodView, FamilyFoodView } from '../domain/food-view.ts';
 import type { MemberHealth } from '../domain/member-health.ts';
 import type { FamilyDirectory } from '../domain/members.ts';
+import type { Reveal } from '../domain/reveal.ts';
 
 /**
  * Read model (table `-read`): family foods, projected from the write table. Every read REQUIRES the family id
@@ -23,6 +24,8 @@ export interface BaseSearch {
   readonly exclude: ReadonlySet<string>;
   readonly offset: number;
   readonly limit: number;
+  /** pt-BR searches the pt-BR names first, with the en-US ones as synonyms; en-US (or absent) only the en-US names. */
+  readonly locale?: 'pt-BR' | 'en-US' | undefined;
 }
 
 /**
@@ -37,7 +40,7 @@ export interface BaseCatalogSource {
 }
 
 /** Kinds of the command side's records mirrored as they are (a member's data). */
-export type MirroredKind = 'entry' | 'targets' | 'targetsversion' | 'restrictions' | 'favorite' | 'recipe' | 'menu' | 'guide' | 'foodmeals' | 'menuwarnings';
+export type MirroredKind = 'entry' | 'targets' | 'targetsversion' | 'restrictions' | 'favorite' | 'recipe' | 'menu' | 'guide' | 'foodmeals' | 'menuwarnings' | 'shopping';
 
 /**
  * Version of the tombstone of an id that never comes back (a food, a recipe or a diary entry removed): above any
@@ -99,6 +102,14 @@ export interface HealthStore {
   deleteHealth(familyId: string, memberId: string): Promise<void>;
 }
 
+/** The operators' reveals still open, copied from the identity events (RN-BKO-VISAO-005). */
+export interface RevealCopies {
+  /** Never shortens one already stored: events may arrive twice or out of order. */
+  putReveal(reveal: Reveal): Promise<void>;
+  /** May answer one that is over: who reads it compares the deadline. */
+  getReveal(familyId: string, memberId: string, operatorId: string): Promise<Reveal | undefined>;
+}
+
 /** Current state an event points to, read from the service's own write table (the events stay thin, RNF-PRIV-004). */
 export interface WriteModelSource {
   getFamilyFood(familyId: string, foodId: string): Promise<FamilyFoodView | undefined>;
@@ -107,4 +118,4 @@ export interface WriteModelSource {
 }
 
 /** Everything the query side keeps in its `-read` table. */
-export type ReadModel = FoodReadModel & RecordMirror & ProgressSource & DirectoryStore & HealthStore;
+export type ReadModel = FoodReadModel & RecordMirror & ProgressSource & DirectoryStore & HealthStore & RevealCopies;

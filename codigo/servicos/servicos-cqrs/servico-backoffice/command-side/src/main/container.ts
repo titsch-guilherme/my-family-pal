@@ -1,5 +1,6 @@
 import { authorizerClaims, type Channel, type ClaimsSource, type Clock, type IdGenerator } from '@mfp/admin-kit';
 import { ulid } from '@mfp/service-kit';
+import { approveActionRequest, getActionRequest } from '../application/action-requests.ts';
 import { exportAuditLog, searchAuditLog } from '../application/audit-log.ts';
 import { changeOperatorRoles, deactivateOperator, inviteOperator, resetOperatorFactors, signOutEverywhere } from '../application/commands.ts';
 import { getMyOperator, listOperators } from '../application/queries.ts';
@@ -70,6 +71,7 @@ export const createContainer = async (config: Config, overrides: Overrides = {})
   const ids = overrides.ids ?? { next: () => ulid() };
   const commandDeps = { operators, adminLock: stores.adminLock };
   const auditDeps = { trail, operators, clock };
+  const actionDeps = { confirmations: stores.confirmations, clientNames: config.clientNames, clock };
   const queryDeps = { operators, passkeys, activity: stores.activity, clock };
   return {
     config,
@@ -81,6 +83,7 @@ export const createContainer = async (config: Config, overrides: Overrides = {})
     clock,
     ids,
     commands: {
+      approveActionRequest: approveActionRequest(actionDeps),
       invite: inviteOperator(commandDeps),
       changeRoles: changeOperatorRoles(commandDeps),
       deactivate: deactivateOperator(commandDeps),
@@ -88,7 +91,12 @@ export const createContainer = async (config: Config, overrides: Overrides = {})
       signOut: signOutEverywhere(commandDeps),
       exportAuditLog: exportAuditLog({ ...auditDeps, exports }),
     },
-    queries: { getMyOperator: getMyOperator(queryDeps), listOperators: listOperators(queryDeps), searchAuditLog: searchAuditLog(auditDeps) },
+    queries: {
+      getActionRequest: getActionRequest(actionDeps),
+      getMyOperator: getMyOperator(queryDeps),
+      listOperators: listOperators(queryDeps),
+      searchAuditLog: searchAuditLog(auditDeps),
+    },
     testOperators: createTestOperatorHandlers({ directory: operators, clock, ids }),
   };
 };

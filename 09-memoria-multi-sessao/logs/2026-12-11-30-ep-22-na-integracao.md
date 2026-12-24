@@ -6,6 +6,7 @@ data: 2026-12-11
 executado_por: agente (Claude Code)
 pedido: 98-prompt/2026-12-11-002-analise-vai-e-volta.md
 atualizado: 2026-12-11
+resumo: "EP-22 na integração do módulo 01: telas a atualizar (BKL-007), dados de exemplo (BKL-009), mapa da tela por stack e medidas do protótipo nas specs (BKL-013, 014)"
 ---
 
 # Iteração 30 — Itens do EP-22 na branch de integração do módulo 01

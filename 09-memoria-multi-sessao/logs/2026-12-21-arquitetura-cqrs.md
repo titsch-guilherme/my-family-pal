@@ -1,5 +1,6 @@
 ---
 status: ativo
+resumo: "Arquitetura do CQRS: desenho draw.io e narrativa elo por elo, com as divergências entre documento e código"
 ---
 # 2026-12-21: Arquitetura do CQRS, desenho e narrativa
 

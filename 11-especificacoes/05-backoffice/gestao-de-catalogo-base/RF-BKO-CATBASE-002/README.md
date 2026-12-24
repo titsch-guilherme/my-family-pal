@@ -4,7 +4,7 @@ status: gerado
 rf: RF-BKO-CATBASE-002
 deriva_de: [01-requisitos-funcionais/05-backoffice/capacidades/gestao-de-catalogo-base]
 afeta: [servico-alimentacao, web-admin-app]
-atualizado: 2026-12-23
+atualizado: 2026-12-24
 ---
 
 # RF-BKO-CATBASE-002 — Enviar um lote e ver a prévia

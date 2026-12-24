@@ -356,6 +356,16 @@
         "alimentacao/Cardapio"
       ]
     },
+    "shopping": {
+      "descricao": "Lista de compras da família: itens a comprar, comprados, adicionar, editar, mover e limpar. Só no web por enquanto: Android e iPhone entram no PR de cada plataforma.",
+      "capacidades": [
+        "CAP-ALI-COMPRAS"
+      ],
+      "telas": [
+        "alimentacao/ListaDeCompras",
+        "alimentacao/Cardapio"
+      ]
+    },
     "workouts": {
       "descricao": "Treinos: lista, plano (por estrutura ou por dia da semana), detalhe do dia, editor de séries, troca, superset e cópia.",
       "capacidades": [
@@ -1319,7 +1329,10 @@
         "module"
       ],
       "destinos": [
-        "web:shell"
+        "web:shell",
+        "web:foods",
+        "web:menu",
+        "web:recipes"
       ],
       "nota": "module é o nome do módulo (nav.*)."
     },
@@ -5279,7 +5292,7 @@
     "data.offlineAction": {
       "en-US": "Offline. Try again when you're online",
       "pt-BR": "Sem conexão. Tente quando estiver online",
-      "nota": "Ação que muda dados da família tocada sem conexão (RN-APP-DADOS-005).",
+      "nota": "Ação que muda dados da família tocada sem conexão (RN-APP-DADOS-005); no diário, ação que muda o registro tocada sem conexão (RN-ALI-DIARIO-019).",
       "destinos": [
         "android:family",
         "ios:family",
@@ -5287,6 +5300,9 @@
         "android:home",
         "ios:home",
         "web:home",
+        "android:foods",
+        "ios:foods",
+        "web:foods",
         "web:tasks",
         "web:calendar"
       ]
@@ -5812,7 +5828,8 @@
         "web:recipes",
         "android:menu",
         "ios:menu",
-        "web:menu"
+        "web:menu",
+        "web:assistant"
       ]
     },
     "nutrition.you": {
@@ -6597,7 +6614,8 @@
         "web:foods",
         "android:recipes",
         "ios:recipes",
-        "web:recipes"
+        "web:recipes",
+        "web:assistant"
       ]
     },
     "foods.emptyFamilyTitle": {
@@ -6660,7 +6678,8 @@
       "destinos": [
         "android:foods",
         "ios:foods",
-        "web:foods"
+        "web:foods",
+        "web:assistant"
       ]
     },
     "foods.alreadyInFamily": {
@@ -6712,7 +6731,8 @@
       "destinos": [
         "android:foods",
         "ios:foods",
-        "web:foods"
+        "web:foods",
+        "web:assistant"
       ]
     },
     "foods.measures": {
@@ -6854,7 +6874,8 @@
       "destinos": [
         "android:foods",
         "ios:foods",
-        "web:foods"
+        "web:foods",
+        "web:assistant"
       ]
     },
     "foods.allergensHint": {
@@ -7139,7 +7160,8 @@
       "destinos": [
         "android:foods",
         "ios:foods",
-        "web:foods"
+        "web:foods",
+        "web:assistant"
       ]
     },
     "diary.previousDay": {
@@ -7355,7 +7377,8 @@
       "destinos": [
         "android:foods",
         "ios:foods",
-        "web:foods"
+        "web:foods",
+        "web:assistant"
       ]
     },
     "diary.loggedByAt": {
@@ -7596,7 +7619,8 @@
       "destinos": [
         "android:foods",
         "ios:foods",
-        "web:foods"
+        "web:foods",
+        "web:assistant"
       ]
     },
     "targets.title": {
@@ -7614,7 +7638,8 @@
       "destinos": [
         "android:foods",
         "ios:foods",
-        "web:foods"
+        "web:foods",
+        "web:assistant"
       ]
     },
     "targets.daily": {
@@ -7701,7 +7726,8 @@
       "destinos": [
         "android:foods",
         "ios:foods",
-        "web:foods"
+        "web:foods",
+        "web:assistant"
       ]
     },
     "targets.emptyTitle": {
@@ -7746,7 +7772,8 @@
       "destinos": [
         "android:foods",
         "ios:foods",
-        "web:foods"
+        "web:foods",
+        "web:assistant"
       ]
     },
     "targets.modeGrams": {
@@ -8100,7 +8127,8 @@
       "destinos": [
         "android:foods",
         "ios:foods",
-        "web:foods"
+        "web:foods",
+        "web:assistant"
       ]
     },
     "targets.removeBody": {
@@ -8320,7 +8348,8 @@
       "destinos": [
         "android:recipes",
         "ios:recipes",
-        "web:recipes"
+        "web:recipes",
+        "web:foods"
       ]
     },
     "recipes.instructions": {
@@ -8360,7 +8389,8 @@
       "destinos": [
         "android:recipes",
         "ios:recipes",
-        "web:recipes"
+        "web:recipes",
+        "web:assistant"
       ]
     },
     "recipes.markFavorite": {
@@ -8414,7 +8444,8 @@
       "destinos": [
         "android:recipes",
         "ios:recipes",
-        "web:recipes"
+        "web:recipes",
+        "web:foods"
       ]
     },
     "recipes.calculated": {
@@ -8450,7 +8481,8 @@
       "destinos": [
         "android:recipes",
         "ios:recipes",
-        "web:recipes"
+        "web:recipes",
+        "web:foods"
       ]
     },
     "recipes.editTitle": {
@@ -8459,7 +8491,8 @@
       "destinos": [
         "android:recipes",
         "ios:recipes",
-        "web:recipes"
+        "web:recipes",
+        "web:assistant"
       ]
     },
     "recipes.deleteBody": {
@@ -8651,7 +8684,8 @@
       "destinos": [
         "android:menu",
         "ios:menu",
-        "web:menu"
+        "web:menu",
+        "web:assistant"
       ]
     },
     "menu.repeatWeek": {
@@ -8660,7 +8694,8 @@
       "destinos": [
         "android:menu",
         "ios:menu",
-        "web:menu"
+        "web:menu",
+        "web:assistant"
       ]
     },
     "menu.generateBody": {
@@ -8795,7 +8830,8 @@
       "destinos": [
         "android:menu",
         "ios:menu",
-        "web:menu"
+        "web:menu",
+        "web:assistant"
       ]
     },
     "menu.proteinNotMetTitle": {
@@ -8849,7 +8885,8 @@
       "destinos": [
         "android:menu",
         "ios:menu",
-        "web:menu"
+        "web:menu",
+        "web:assistant"
       ]
     },
     "menu.approveBody": {
@@ -8879,7 +8916,8 @@
       "destinos": [
         "android:menu",
         "ios:menu",
-        "web:menu"
+        "web:menu",
+        "web:assistant"
       ]
     },
     "menu.servings": {
@@ -8915,7 +8953,8 @@
       "destinos": [
         "android:menu",
         "ios:menu",
-        "web:menu"
+        "web:menu",
+        "web:assistant"
       ]
     },
     "menu.leaveEmpty": {
@@ -9272,13 +9311,120 @@
       ],
       "nota": "Refeições do alimento no cardápio (RF-ALI-ALIMENTO-019, RN-ALI-ALIMENTO-021; protótipo Alimentos, estados detalheBase, detalheFamilia e refeicoes). Android e iPhone entram no PR de cada plataforma."
     },
+    "foods.byIngredients": {
+      "en-US": "By ingredients",
+      "pt-BR": "Pelos ingredientes",
+      "destinos": [
+        "web:foods"
+      ],
+      "nota": "Alimento composto (RF-ALI-ALIMENTO-018, RN-ALI-ALIMENTO-020; protótipo Alimentos, estado criarComposto). Android e iPhone entram no PR de cada plataforma."
+    },
+    "foods.compositeServingHelp": {
+      "en-US": "The serving is the sum of the ingredients: {amount}.",
+      "pt-BR": "A porção é a soma dos ingredientes: {amount}.",
+      "parametros": [
+        "amount"
+      ],
+      "destinos": [
+        "web:foods"
+      ],
+      "nota": "Alimento composto (RF-ALI-ALIMENTO-018, RN-ALI-ALIMENTO-020; protótipo Alimentos, estado criarComposto). Android e iPhone entram no PR de cada plataforma."
+    },
+    "foods.compositeServing": {
+      "en-US": "{serving} ({amount})",
+      "pt-BR": "{serving} ({amount})",
+      "parametros": [
+        "serving",
+        "amount"
+      ],
+      "destinos": [
+        "web:foods"
+      ],
+      "nota": "Alimento composto (RF-ALI-ALIMENTO-018, RN-ALI-ALIMENTO-020; protótipo Alimentos, estado criarComposto). Android e iPhone entram no PR de cada plataforma."
+    },
+    "foods.macrosLine": {
+      "en-US": "Carbs {carbs} g · Protein {protein} g · Fat {fat} g",
+      "pt-BR": "Carboidrato {carbs} g · Proteína {protein} g · Gordura {fat} g",
+      "parametros": [
+        "carbs",
+        "protein",
+        "fat"
+      ],
+      "destinos": [
+        "web:foods"
+      ],
+      "nota": "Alimento composto (RF-ALI-ALIMENTO-018, RN-ALI-ALIMENTO-020; protótipo Alimentos, estado criarComposto). Android e iPhone entram no PR de cada plataforma."
+    },
+    "foods.removeIngredient": {
+      "en-US": "Remove {name}",
+      "pt-BR": "Tirar {name}",
+      "parametros": [
+        "name"
+      ],
+      "destinos": [
+        "web:foods"
+      ],
+      "nota": "Alimento composto (RF-ALI-ALIMENTO-018, RN-ALI-ALIMENTO-020; protótipo Alimentos, estado criarComposto). Android e iPhone entram no PR de cada plataforma."
+    },
+    "foods.duplicateIngredient": {
+      "en-US": "This food is already one of the ingredients.",
+      "pt-BR": "Este alimento já está nos ingredientes.",
+      "destinos": [
+        "web:foods"
+      ],
+      "nota": "Alimento composto (RF-ALI-ALIMENTO-018, RN-ALI-ALIMENTO-020; protótipo Alimentos, estado criarComposto). Android e iPhone entram no PR de cada plataforma."
+    },
+    "foods.errorServingNameRequired": {
+      "en-US": "Enter the serving name.",
+      "pt-BR": "Informe o nome da porção.",
+      "destinos": [
+        "web:foods"
+      ],
+      "nota": "Alimento composto (RF-ALI-ALIMENTO-018, RN-ALI-ALIMENTO-020; protótipo Alimentos, estado criarComposto). Android e iPhone entram no PR de cada plataforma."
+    },
+    "foods.errorServingTooLarge": {
+      "en-US": "The ingredients can add up to at most 5 kg.",
+      "pt-BR": "Os ingredientes podem somar no máximo 5 kg.",
+      "destinos": [
+        "web:foods"
+      ],
+      "nota": "Alimento composto (RF-ALI-ALIMENTO-018, RN-ALI-ALIMENTO-020; protótipo Alimentos, estado criarComposto). Android e iPhone entram no PR de cada plataforma."
+    },
+    "foods.errorCompositeCycle": {
+      "en-US": "A food cannot be made of itself.",
+      "pt-BR": "Um alimento não pode ser feito dele mesmo.",
+      "destinos": [
+        "web:foods"
+      ],
+      "nota": "Alimento composto (RF-ALI-ALIMENTO-018, RN-ALI-ALIMENTO-020; protótipo Alimentos, estado criarComposto). Android e iPhone entram no PR de cada plataforma."
+    },
+    "foods.errorCompositeFood": {
+      "en-US": "The values and allergens of this food come from its ingredients.",
+      "pt-BR": "Os valores e os alérgenos deste alimento vêm dos ingredientes dele.",
+      "destinos": [
+        "web:foods"
+      ],
+      "nota": "Alimento composto (RF-ALI-ALIMENTO-018, RN-ALI-ALIMENTO-020; protótipo Alimentos, estado criarComposto). Android e iPhone entram no PR de cada plataforma."
+    },
+    "foods.errorInComposites": {
+      "en-US": "This food is an ingredient of {names}. Take it out before deleting.",
+      "pt-BR": "Este alimento é ingrediente de {names}. Tire-o de lá antes de excluir.",
+      "parametros": [
+        "names"
+      ],
+      "destinos": [
+        "web:foods"
+      ],
+      "nota": "Alimento composto (RF-ALI-ALIMENTO-018, RN-ALI-ALIMENTO-020; protótipo Alimentos, estado criarComposto). Android e iPhone entram no PR de cada plataforma."
+    },
     "foods.editFood": {
       "en-US": "Edit food",
       "pt-BR": "Editar alimento",
       "destinos": [
         "android:foods",
         "ios:foods",
-        "web:foods"
+        "web:foods",
+        "web:assistant"
       ],
       "nota": "Catálogo de alimentos (módulo 02), implementação do web-app (DEC-071)."
     },
@@ -9718,7 +9864,8 @@
       "destinos": [
         "android:foods",
         "ios:foods",
-        "web:foods"
+        "web:foods",
+        "web:assistant"
       ],
       "nota": "Diário alimentar (módulo 02), implementação do web-app (DEC-102)."
     },
@@ -10039,7 +10186,8 @@
       "destinos": [
         "android:recipes",
         "ios:recipes",
-        "web:recipes"
+        "web:recipes",
+        "web:foods"
       ],
       "nota": "Receitas da família (módulo 02), implementação do web-app (DEC-103)."
     },
@@ -10064,7 +10212,8 @@
       "destinos": [
         "android:recipes",
         "ios:recipes",
-        "web:recipes"
+        "web:recipes",
+        "web:foods"
       ],
       "nota": "Receitas da família (módulo 02), implementação do web-app (DEC-103)."
     },
@@ -10074,7 +10223,8 @@
       "destinos": [
         "android:recipes",
         "ios:recipes",
-        "web:recipes"
+        "web:recipes",
+        "web:foods"
       ],
       "nota": "Receitas da família (módulo 02), implementação do web-app (DEC-103)."
     },
@@ -10117,7 +10267,8 @@
       "destinos": [
         "android:recipes",
         "ios:recipes",
-        "web:recipes"
+        "web:recipes",
+        "web:foods"
       ],
       "nota": "Receitas da família (módulo 02), implementação do web-app (DEC-103)."
     },
@@ -12059,6 +12210,25 @@
         "web:assistant"
       ]
     },
+    "assistant.view.people": {
+      "en-US": "{count} people",
+      "pt-BR": "{count} pessoas",
+      "parametros": [
+        "count:number"
+      ],
+      "destinos": [
+        "web:assistant"
+      ],
+      "nota": "Subtítulo do cartão do cardápio da semana, montado pelo api-agente no idioma do pedido; os clientes só mostram."
+    },
+    "assistant.view.peopleOne": {
+      "en-US": "1 person",
+      "pt-BR": "1 pessoa",
+      "destinos": [
+        "web:assistant"
+      ],
+      "nota": "Singular de assistant.view.people."
+    },
     "assistant.view.howTo": {
       "en-US": "How to do it",
       "pt-BR": "Como fazer",
@@ -12510,8 +12680,8 @@
       ]
     },
     "assistant.workout.limit": {
-      "en-US": "Weight goes up to {max} kg. Nothing was logged.",
-      "pt-BR": "A carga vai até {max} kg. Nada foi registrado.",
+      "en-US": "Weight goes up to {max}. Nothing was logged.",
+      "pt-BR": "A carga vai até {max}. Nada foi registrado.",
       "destinos": [
         "android:assistant",
         "ios:assistant",
@@ -14290,7 +14460,8 @@
       "destinos": [
         "android:menu",
         "ios:menu",
-        "web:menu"
+        "web:menu",
+        "web:assistant"
       ],
       "nota": "Cardápio semanal (módulo 02), implementação do web-app (DEC-104)."
     },
@@ -14310,7 +14481,8 @@
       "destinos": [
         "android:menu",
         "ios:menu",
-        "web:menu"
+        "web:menu",
+        "web:assistant"
       ],
       "nota": "Cardápio semanal (módulo 02), implementação do web-app (DEC-104)."
     },
@@ -14876,6 +15048,196 @@
       ],
       "nota": "Cardápio semanal (módulo 02), implementação do web-app (DEC-104)."
     },
+    "shopping.title": {
+      "en-US": "Shopping list",
+      "pt-BR": "Lista de compras",
+      "destinos": [
+        "web:menu"
+      ]
+    },
+    "shopping.viewList": {
+      "en-US": "View list",
+      "pt-BR": "Ver lista",
+      "destinos": [
+        "web:menu"
+      ]
+    },
+    "shopping.viewMenu": {
+      "en-US": "View menu",
+      "pt-BR": "Ver cardápio",
+      "destinos": [
+        "web:menu"
+      ]
+    },
+    "shopping.toBuy": {
+      "en-US": "To buy",
+      "pt-BR": "A comprar",
+      "destinos": [
+        "web:menu"
+      ]
+    },
+    "shopping.checked": {
+      "en-US": "Bought",
+      "pt-BR": "Comprados",
+      "destinos": [
+        "web:menu"
+      ]
+    },
+    "shopping.checkedOne": {
+      "en-US": "1 bought",
+      "pt-BR": "1 comprado",
+      "destinos": [
+        "web:menu"
+      ]
+    },
+    "shopping.checkedMany": {
+      "en-US": "{count} bought",
+      "pt-BR": "{count} comprados",
+      "parametros": [
+        "count"
+      ],
+      "destinos": [
+        "web:menu"
+      ]
+    },
+    "shopping.add": {
+      "en-US": "Add item",
+      "pt-BR": "Adicionar item",
+      "destinos": [
+        "web:menu"
+      ]
+    },
+    "shopping.newItem": {
+      "en-US": "New item",
+      "pt-BR": "Novo item",
+      "destinos": [
+        "web:menu"
+      ]
+    },
+    "shopping.newItemPlaceholder": {
+      "en-US": "Write an item",
+      "pt-BR": "Escreva um item",
+      "destinos": [
+        "web:menu"
+      ]
+    },
+    "shopping.item": {
+      "en-US": "Item",
+      "pt-BR": "Item",
+      "destinos": [
+        "web:menu"
+      ]
+    },
+    "shopping.remove": {
+      "en-US": "Remove",
+      "pt-BR": "Remover",
+      "destinos": [
+        "web:menu"
+      ]
+    },
+    "shopping.removed": {
+      "en-US": "{name} removed.",
+      "pt-BR": "{name} removido.",
+      "parametros": [
+        "name"
+      ],
+      "destinos": [
+        "web:menu"
+      ]
+    },
+    "shopping.clear": {
+      "en-US": "Clear bought",
+      "pt-BR": "Limpar comprados",
+      "destinos": [
+        "web:menu"
+      ]
+    },
+    "shopping.clearedOne": {
+      "en-US": "1 bought item deleted.",
+      "pt-BR": "1 comprado apagado.",
+      "destinos": [
+        "web:menu"
+      ]
+    },
+    "shopping.clearedMany": {
+      "en-US": "{count} bought items deleted.",
+      "pt-BR": "{count} comprados apagados.",
+      "parametros": [
+        "count"
+      ],
+      "destinos": [
+        "web:menu"
+      ]
+    },
+    "shopping.move": {
+      "en-US": "Move {name}",
+      "pt-BR": "Mover {name}",
+      "parametros": [
+        "name"
+      ],
+      "destinos": [
+        "web:menu"
+      ]
+    },
+    "shopping.moveUp": {
+      "en-US": "Move up",
+      "pt-BR": "Mover para cima",
+      "destinos": [
+        "web:menu"
+      ]
+    },
+    "shopping.moveDown": {
+      "en-US": "Move down",
+      "pt-BR": "Mover para baixo",
+      "destinos": [
+        "web:menu"
+      ]
+    },
+    "shopping.emptyTitle": {
+      "en-US": "Nothing to buy",
+      "pt-BR": "Nada para comprar",
+      "destinos": [
+        "web:menu"
+      ]
+    },
+    "shopping.emptyBody": {
+      "en-US": "Approve the week's menu and the ingredients show up here, or write an item.",
+      "pt-BR": "Aprove o cardápio da semana e os ingredientes aparecem aqui, ou escreva um item.",
+      "destinos": [
+        "web:menu"
+      ]
+    },
+    "shopping.full": {
+      "en-US": "The list has reached 300 items. Check or remove one to add another.",
+      "pt-BR": "A lista chegou a 300 itens. Marque ou remova algum para adicionar outro.",
+      "destinos": [
+        "web:menu"
+      ]
+    },
+    "shopping.offline": {
+      "en-US": "Offline, showing data from {time}. Connect to change the list.",
+      "pt-BR": "Sem conexão, mostrando dados de {time}. Conecte-se para mudar a lista.",
+      "parametros": [
+        "time"
+      ],
+      "destinos": [
+        "web:menu"
+      ]
+    },
+    "shopping.loading": {
+      "en-US": "Loading",
+      "pt-BR": "Carregando",
+      "destinos": [
+        "web:menu"
+      ]
+    },
+    "shopping.gone": {
+      "en-US": "This item is no longer on the list.",
+      "pt-BR": "Este item já saiu da lista.",
+      "destinos": [
+        "web:menu"
+      ]
+    },
     "recipes.inMenuEditNote": {
       "en-US": "This recipe is on the menu for {range}. That menu keeps the values from when it was added; generate it again to use the new version.",
       "pt-BR": "Esta receita está no cardápio de {range}. Esse cardápio mantém os valores de quando ela entrou; gere de novo para usar a versão nova.",
@@ -14900,7 +15262,8 @@
         "ios:goals",
         "web:goals",
         "web:tasks",
-        "web:calendar"
+        "web:calendar",
+        "web:assistant"
       ]
     },
     "common.undo": {
@@ -15680,6 +16043,7 @@
       "en-US": "Filters",
       "pt-BR": "Filtros",
       "destinos": [
+        "android:workouts",
         "web:workouts"
       ],
       "nota": "Botão que abre os filtros da biblioteca e título do painel (RF-SAU-EXERCICIO-001 C07)."
@@ -15691,6 +16055,7 @@
         "count:number"
       ],
       "destinos": [
+        "android:workouts",
         "web:workouts"
       ],
       "nota": "Rótulo acessível do botão Filtros com um filtro escolhido."
@@ -15702,6 +16067,7 @@
         "count:number"
       ],
       "destinos": [
+        "android:workouts",
         "web:workouts"
       ],
       "nota": "Rótulo acessível do botão Filtros com dois filtros ou mais."
@@ -15710,6 +16076,7 @@
       "en-US": "Active filters",
       "pt-BR": "Filtros ativos",
       "destinos": [
+        "android:workouts",
         "web:workouts"
       ],
       "nota": "Rótulo acessível do grupo de filtros escolhidos, abaixo da busca."
@@ -15721,6 +16088,7 @@
         "filter"
       ],
       "destinos": [
+        "android:workouts",
         "web:workouts"
       ],
       "nota": "Rótulo acessível do chip removível."
@@ -15729,6 +16097,7 @@
       "en-US": "Muscle group",
       "pt-BR": "Grupo muscular",
       "destinos": [
+        "android:workouts",
         "web:workouts"
       ],
       "nota": "Título do grupo no painel de filtros."
@@ -15740,6 +16109,7 @@
         "count:number"
       ],
       "destinos": [
+        "android:workouts",
         "web:workouts"
       ],
       "nota": "Botão que fecha o painel de filtros, com um resultado."
@@ -15751,6 +16121,7 @@
         "count:number"
       ],
       "destinos": [
+        "android:workouts",
         "web:workouts"
       ],
       "nota": "Botão que fecha o painel de filtros (zero, dois ou mais)."
@@ -15759,6 +16130,7 @@
       "en-US": "Clear",
       "pt-BR": "Limpar",
       "destinos": [
+        "android:workouts",
         "web:workouts"
       ],
       "nota": "Tira todos os filtros."
@@ -15767,6 +16139,7 @@
       "en-US": "Can't find it? Create a family exercise.",
       "pt-BR": "Não achou? Crie um exercício da família.",
       "destinos": [
+        "android:workouts",
         "web:workouts"
       ],
       "nota": "Dica do atalho de criação na busca (RF-SAU-EXERCICIO-003 C04)."
@@ -16203,7 +16576,8 @@
       "destinos": [
         "android:workouts",
         "ios:workouts",
-        "web:workouts"
+        "web:workouts",
+        "web:assistant"
       ]
     },
     "exercises.editTitle": {
@@ -16212,7 +16586,8 @@
       "destinos": [
         "android:workouts",
         "ios:workouts",
-        "web:workouts"
+        "web:workouts",
+        "web:assistant"
       ],
       "nota": "Exercício da família (RF-SAU-EXERCICIO-004)."
     },
@@ -16279,7 +16654,8 @@
       "destinos": [
         "android:workouts",
         "ios:workouts",
-        "web:workouts"
+        "web:workouts",
+        "web:assistant"
       ]
     },
     "exercises.deleteBody": {
@@ -16459,7 +16835,8 @@
       "destinos": [
         "android:workouts",
         "ios:workouts",
-        "web:workouts"
+        "web:workouts",
+        "web:assistant"
       ]
     },
     "workouts.workoutWord": {
@@ -16581,7 +16958,8 @@
       "destinos": [
         "android:workouts",
         "ios:workouts",
-        "web:workouts"
+        "web:workouts",
+        "web:assistant"
       ],
       "nota": "Editor de treino (RF-SAU-TREINO-003, -004)."
     },
@@ -16606,7 +16984,8 @@
       "en-US": "Active workout plan",
       "pt-BR": "Plano de treino ativo",
       "destinos": [
-        "web:workouts"
+        "web:workouts",
+        "web:assistant"
       ],
       "nota": "Web, TRE-12: \"Plano de treino\" por extenso, como no protótipo TreinosPlano da r31."
     },
@@ -17489,7 +17868,8 @@
       "destinos": [
         "android:workouts",
         "ios:workouts",
-        "web:workouts"
+        "web:workouts",
+        "web:assistant"
       ]
     },
     "workouts.copyBody": {
@@ -17545,7 +17925,8 @@
       "destinos": [
         "android:workouts",
         "ios:workouts",
-        "web:workouts"
+        "web:workouts",
+        "web:assistant"
       ]
     },
     "workouts.copied": {
@@ -17668,7 +18049,8 @@
       "en-US": "Create workout plan",
       "pt-BR": "Criar plano de treino",
       "destinos": [
-        "web:workouts"
+        "web:workouts",
+        "web:assistant"
       ],
       "nota": "Ação do estado sem plano (RF-SAU-TREINO-018 C02)."
     },
@@ -17684,7 +18066,8 @@
       "en-US": "Take out of the plan",
       "pt-BR": "Tirar do plano",
       "destinos": [
-        "web:workouts"
+        "web:workouts",
+        "web:assistant"
       ],
       "nota": "Ação do treino do dia; RF-SAU-TREINO-017 (r31, TreinosPlano `tirarDoPlano`)."
     },
@@ -17703,7 +18086,8 @@
         "name"
       ],
       "destinos": [
-        "web:workouts"
+        "web:workouts",
+        "web:assistant"
       ],
       "nota": "RF-SAU-TREINO-017 (r31, TreinosPlano `tirarDoPlano`)."
     },
@@ -17727,7 +18111,8 @@
       "en-US": "Log a finished workout",
       "pt-BR": "Registrar treino feito",
       "destinos": [
-        "web:workouts"
+        "web:workouts",
+        "web:assistant"
       ],
       "nota": "RF-SAU-TREINO-007 (r31, TreinosPlano `registrarFeito`)."
     },
@@ -17945,7 +18330,8 @@
       "en-US": "Archive",
       "pt-BR": "Arquivar",
       "destinos": [
-        "web:workouts"
+        "web:workouts",
+        "web:assistant"
       ],
       "nota": "Botão do plano ativo na tela de planos e da confirmação; RF-SAU-TREINO-018 (r31, TreinosPlano)."
     },
@@ -17956,7 +18342,8 @@
         "name"
       ],
       "destinos": [
-        "web:workouts"
+        "web:workouts",
+        "web:assistant"
       ],
       "nota": "RF-SAU-TREINO-018 C02."
     },
@@ -18061,7 +18448,8 @@
       "en-US": "Use this workout plan",
       "pt-BR": "Usar este plano de treino",
       "destinos": [
-        "web:workouts"
+        "web:workouts",
+        "web:assistant"
       ],
       "nota": "RF-SAU-TREINO-018 C03."
     },
@@ -19206,6 +19594,41 @@
       ],
       "nota": "next: workouts.dayWithName."
     },
+    "summary.bringToWorkout": {
+      "en-US": "Take to the workout",
+      "pt-BR": "Levar para o treino",
+      "destinos": [
+        "web:workouts"
+      ]
+    },
+    "summary.updateAction": {
+      "en-US": "Update workout",
+      "pt-BR": "Atualizar treino",
+      "destinos": [
+        "web:workouts"
+      ]
+    },
+    "summary.saveNewAction": {
+      "en-US": "Save new workout",
+      "pt-BR": "Salvar treino novo",
+      "destinos": [
+        "web:workouts"
+      ]
+    },
+    "summary.workoutUpdated": {
+      "en-US": "Workout updated.",
+      "pt-BR": "Treino atualizado.",
+      "destinos": [
+        "web:workouts"
+      ]
+    },
+    "summary.workoutChanged": {
+      "en-US": "The workout changed after this session. Nothing was updated.",
+      "pt-BR": "O treino mudou depois desta sessão. Nada foi atualizado.",
+      "destinos": [
+        "web:workouts"
+      ]
+    },
     "summary.savedPlain": {
       "en-US": "Workout saved.",
       "pt-BR": "Treino salvo.",
@@ -19919,7 +20342,8 @@
       "destinos": [
         "android:goals",
         "ios:goals",
-        "web:goals"
+        "web:goals",
+        "web:assistant"
       ]
     },
     "goals.created": {
@@ -19940,7 +20364,8 @@
       "destinos": [
         "android:goals",
         "ios:goals",
-        "web:goals"
+        "web:goals",
+        "web:assistant"
       ]
     },
     "goals.actionEdit": {
@@ -19967,7 +20392,8 @@
       "destinos": [
         "android:goals",
         "ios:goals",
-        "web:goals"
+        "web:goals",
+        "web:assistant"
       ]
     },
     "goals.reactivate": {
@@ -19976,7 +20402,8 @@
       "destinos": [
         "android:goals",
         "ios:goals",
-        "web:goals"
+        "web:goals",
+        "web:assistant"
       ],
       "nota": "RF-SAU-OBJETIVO-005 C03: volta a Ativo um objetivo Concluído ou Arquivado."
     },
@@ -20030,7 +20457,8 @@
       "destinos": [
         "android:goals",
         "ios:goals",
-        "web:goals"
+        "web:goals",
+        "web:assistant"
       ]
     },
     "goals.deleteTitle": {
@@ -20042,7 +20470,8 @@
       "destinos": [
         "android:goals",
         "ios:goals",
-        "web:goals"
+        "web:goals",
+        "web:assistant"
       ]
     },
     "goals.deleteBody": {
@@ -20673,7 +21102,8 @@
       "destinos": [
         "android:goals",
         "ios:goals",
-        "web:goals"
+        "web:goals",
+        "web:assistant"
       ]
     },
     "progress.countsFor": {
@@ -20805,7 +21235,8 @@
       "destinos": [
         "android:goals",
         "ios:goals",
-        "web:goals"
+        "web:goals",
+        "web:assistant"
       ]
     },
     "progress.deleteBody": {
@@ -21265,7 +21696,8 @@
       "destinos": [
         "android:goals",
         "ios:goals",
-        "web:goals"
+        "web:goals",
+        "web:assistant"
       ]
     },
     "assessment.confirmBody": {
@@ -23490,6 +23922,70 @@
       ],
       "nota": "Editor do treino, quando o serviço não responde (RF-SAU-TREINO-003 e -010)."
     },
+    "workouts.sessionBarLabel": {
+      "en-US": "Workout in progress: {workout}, {time}, {step}. Continue",
+      "pt-BR": "Treino em andamento: {workout}, {time}, {step}. Continuar",
+      "parametros": [
+        "workout",
+        "time",
+        "step"
+      ],
+      "destinos": [
+        "web:workouts"
+      ],
+      "nota": "Rótulo acessível do cartão do treino em andamento (SessionBar, RF-SAU-EXECUCAO-015 C07); {time} em minutos ou o descanso."
+    },
+    "workouts.sessionBarPausedLabel": {
+      "en-US": "Workout paused: {workout}, {time}, {step}. Continue",
+      "pt-BR": "Treino pausado: {workout}, {time}, {step}. Continuar",
+      "parametros": [
+        "workout",
+        "time",
+        "step"
+      ],
+      "destinos": [
+        "web:workouts"
+      ],
+      "nota": "Rótulo acessível do cartão com o treino pausado (RF-SAU-EXECUCAO-015 C04 e C07)."
+    },
+    "workouts.sessionBarPaused": {
+      "en-US": "Paused",
+      "pt-BR": "Pausado",
+      "destinos": [
+        "web:workouts"
+      ],
+      "nota": "No lugar do tempo, no cartão do treino em andamento (RF-SAU-EXECUCAO-015 C04)."
+    },
+    "workouts.sessionBarRestSpoken": {
+      "en-US": "{seconds} seconds of rest",
+      "pt-BR": "descanso de {seconds} segundos",
+      "parametros": [
+        "seconds:number"
+      ],
+      "destinos": [
+        "web:workouts"
+      ],
+      "nota": "Dentro do rótulo acessível do cartão (RF-SAU-EXECUCAO-015 C03)."
+    },
+    "workouts.sessionBarMinute": {
+      "en-US": "1 minute",
+      "pt-BR": "1 minuto",
+      "destinos": [
+        "web:workouts"
+      ],
+      "nota": "Dentro do rótulo acessível do cartão (RF-SAU-EXECUCAO-015 C07)."
+    },
+    "workouts.sessionBarMinutes": {
+      "en-US": "{minutes} minutes",
+      "pt-BR": "{minutes} minutos",
+      "parametros": [
+        "minutes:number"
+      ],
+      "destinos": [
+        "web:workouts"
+      ],
+      "nota": "Dentro do rótulo acessível do cartão (RF-SAU-EXECUCAO-015 C07)."
+    },
     "workouts.placeRefused": {
       "en-US": "The plan changed and the place you chose is gone. Save again to keep this as a free workout.",
       "pt-BR": "O plano de treino mudou e o lugar escolhido não existe mais. Salve de novo para guardar como treino livre.",
@@ -23768,7 +24264,8 @@
       "destinos": [
         "web:admin-users-families",
         "web:admin-assistant",
-        "web:admin-audit"
+        "web:admin-audit",
+        "web:admin-catalog"
       ]
     },
     "ops.change": {
@@ -23884,6 +24381,20 @@
         "web:admin-audit"
       ]
     },
+    "ops.previousPage": {
+      "en-US": "Previous page",
+      "pt-BR": "Página anterior",
+      "destinos": [
+        "web:admin-catalog"
+      ]
+    },
+    "ops.nextPage": {
+      "en-US": "Next page",
+      "pt-BR": "Próxima página",
+      "destinos": [
+        "web:admin-catalog"
+      ]
+    },
     "ops.item": {
       "en-US": "Item",
       "pt-BR": "Item",
@@ -23937,7 +24448,8 @@
       "destinos": [
         "web:admin-users-families",
         "web:admin-assistant",
-        "web:admin-audit"
+        "web:admin-audit",
+        "web:admin-catalog"
       ]
     },
     "ops.channelWeb": {
@@ -23946,7 +24458,8 @@
       "destinos": [
         "web:admin-users-families",
         "web:admin-assistant",
-        "web:admin-audit"
+        "web:admin-audit",
+        "web:admin-catalog"
       ]
     },
     "ops.channelApi": {
@@ -23955,7 +24468,8 @@
       "destinos": [
         "web:admin-users-families",
         "web:admin-assistant",
-        "web:admin-audit"
+        "web:admin-audit",
+        "web:admin-catalog"
       ]
     },
     "ops.channelMcp": {
@@ -23964,7 +24478,8 @@
       "destinos": [
         "web:admin-users-families",
         "web:admin-assistant",
-        "web:admin-audit"
+        "web:admin-audit",
+        "web:admin-catalog"
       ]
     },
     "ops.undo": {
@@ -23993,7 +24508,8 @@
       "destinos": [
         "web:admin-shell",
         "web:admin-users-families",
-        "web:admin-operators"
+        "web:admin-operators",
+        "web:admin-assistant"
       ]
     },
     "ops.save": {
@@ -24066,6 +24582,7 @@
       "en-US": "That did not work. Nothing changed. Try again.",
       "pt-BR": "Não deu certo. Nada mudou. Tente de novo.",
       "destinos": [
+        "web:admin-shell",
         "web:admin-users-families",
         "web:admin-catalog",
         "web:admin-assistant",
@@ -24390,6 +24907,113 @@
     "opsLogin.usePasskey": {
       "en-US": "Use passkey",
       "pt-BR": "Usar passkey",
+      "destinos": [
+        "web:admin-shell"
+      ]
+    },
+    "opsLogin.approveOverline": {
+      "en-US": "Requested by {client}",
+      "pt-BR": "Pedido pelo {client}",
+      "parametros": [
+        "client"
+      ],
+      "destinos": [
+        "web:admin-shell"
+      ]
+    },
+    "opsLogin.approveTitle": {
+      "en-US": "Approve this action?",
+      "pt-BR": "Aprovar esta ação?",
+      "destinos": [
+        "web:admin-shell"
+      ]
+    },
+    "opsLogin.approveTarget": {
+      "en-US": "Target",
+      "pt-BR": "Alvo",
+      "destinos": [
+        "web:admin-shell"
+      ]
+    },
+    "opsLogin.approveEffect": {
+      "en-US": "What will happen",
+      "pt-BR": "O que vai acontecer",
+      "destinos": [
+        "web:admin-shell"
+      ]
+    },
+    "opsLogin.approveReason": {
+      "en-US": "Reason",
+      "pt-BR": "Motivo",
+      "destinos": [
+        "web:admin-shell"
+      ]
+    },
+    "opsLogin.approveNote": {
+      "en-US": "Your passkey allows only this action, once. Check the target and the effect first.",
+      "pt-BR": "Sua passkey libera só esta ação, uma única vez. Confira antes o alvo e o efeito.",
+      "destinos": [
+        "web:admin-shell"
+      ]
+    },
+    "opsLogin.approveUntil": {
+      "en-US": "This request is good until {time}.",
+      "pt-BR": "Este pedido vale até {time}.",
+      "parametros": [
+        "time"
+      ],
+      "destinos": [
+        "web:admin-shell"
+      ]
+    },
+    "opsLogin.approve": {
+      "en-US": "Approve with passkey",
+      "pt-BR": "Aprovar com passkey",
+      "destinos": [
+        "web:admin-shell"
+      ]
+    },
+    "opsLogin.approvedTitle": {
+      "en-US": "Action approved",
+      "pt-BR": "Ação aprovada",
+      "destinos": [
+        "web:admin-shell"
+      ]
+    },
+    "opsLogin.approvedBody": {
+      "en-US": "Go back to {client} and confirm to finish. Until then, nothing changes.",
+      "pt-BR": "Volte ao {client} e confirme para concluir. Até lá, nada muda.",
+      "parametros": [
+        "client"
+      ],
+      "destinos": [
+        "web:admin-shell"
+      ]
+    },
+    "opsLogin.approvalRefusedTitle": {
+      "en-US": "Request refused",
+      "pt-BR": "Pedido recusado",
+      "destinos": [
+        "web:admin-shell"
+      ]
+    },
+    "opsLogin.approvalRefusedBody": {
+      "en-US": "Nothing was done. You can close this page.",
+      "pt-BR": "Nada foi feito. Você pode fechar esta página.",
+      "destinos": [
+        "web:admin-shell"
+      ]
+    },
+    "opsLogin.approvalGoneTitle": {
+      "en-US": "This request is no longer valid",
+      "pt-BR": "Este pedido não vale mais",
+      "destinos": [
+        "web:admin-shell"
+      ]
+    },
+    "opsLogin.approvalGoneBody": {
+      "en-US": "Nothing was done here. Ask for the action again in the AI client to get another link.",
+      "pt-BR": "Nada foi feito por aqui. Peça a ação de novo no cliente de IA para receber outro link.",
       "destinos": [
         "web:admin-shell"
       ]
@@ -26139,23 +26763,6 @@
         "web:admin-catalog"
       ]
     },
-    "opsCatalog.usedBy": {
-      "en-US": "Used by",
-      "pt-BR": "Usado por",
-      "destinos": [
-        "web:admin-catalog"
-      ]
-    },
-    "opsCatalog.families": {
-      "en-US": "{count} families",
-      "pt-BR": "{count} famílias",
-      "parametros": [
-        "count"
-      ],
-      "destinos": [
-        "web:admin-catalog"
-      ]
-    },
     "opsCatalog.correct": {
       "en-US": "Correct",
       "pt-BR": "Corrigir",
@@ -26178,10 +26785,11 @@
       ]
     },
     "opsCatalog.batchRef": {
-      "en-US": "{operator} · batch {batch}",
-      "pt-BR": "{operator} · lote {batch}",
+      "en-US": "{when} · {channel} · batch {batch}",
+      "pt-BR": "{when} · {channel} · lote {batch}",
       "parametros": [
-        "operator",
+        "when",
+        "channel",
         "batch"
       ],
       "destinos": [
@@ -26189,8 +26797,8 @@
       ]
     },
     "opsCatalog.fieldHelp": {
-      "en-US": "Per 100 g. Before: {value}",
-      "pt-BR": "Por 100 g. Antes: {value}",
+      "en-US": "Before: {value}",
+      "pt-BR": "Antes: {value}",
       "parametros": [
         "value"
       ],
@@ -26199,11 +26807,8 @@
       ]
     },
     "opsCatalog.correctNote": {
-      "en-US": "The correction applies to all {count} families. Old diary entries keep the value from the day they were made.",
-      "pt-BR": "A correção vale para as {count} famílias. Registros antigos do diário guardam o valor do dia em que foram feitos.",
-      "parametros": [
-        "count"
-      ],
+      "en-US": "Recipes that use this item are recalculated. The foods that families already copied and the diary do not change.",
+      "pt-BR": "As receitas que usam este item são recalculadas. Os alimentos que as famílias já copiaram e o diário não mudam.",
       "destinos": [
         "web:admin-catalog"
       ]
@@ -26250,13 +26855,6 @@
         "web:admin-catalog"
       ]
     },
-    "opsCatalog.sentBy": {
-      "en-US": "Sent by",
-      "pt-BR": "Enviada por",
-      "destinos": [
-        "web:admin-catalog"
-      ]
-    },
     "opsCatalog.familiesColumn": {
       "en-US": "Families",
       "pt-BR": "Famílias",
@@ -26267,26 +26865,6 @@
     "opsCatalog.decision": {
       "en-US": "Decision",
       "pt-BR": "Decisão",
-      "destinos": [
-        "web:admin-catalog"
-      ]
-    },
-    "opsCatalog.suggestionSource": {
-      "en-US": "one family, {date}",
-      "pt-BR": "uma família, {date}",
-      "parametros": [
-        "date"
-      ],
-      "destinos": [
-        "web:admin-catalog"
-      ]
-    },
-    "opsCatalog.suggestionLabel": {
-      "en-US": "{kcal} kcal/100 g · label photo",
-      "pt-BR": "{kcal} kcal/100 g · foto do rótulo",
-      "parametros": [
-        "kcal"
-      ],
       "destinos": [
         "web:admin-catalog"
       ]
@@ -26321,6 +26899,395 @@
     "opsCatalog.suggestionsNote": {
       "en-US": "The family's name is not shown: the suggestion arrives without personal data. Declining asks for a reason, which the family does not see.",
       "pt-BR": "O nome da família não aparece: a sugestão chega sem dado pessoal. Recusar pede motivo, que a família não vê.",
+      "destinos": [
+        "web:admin-catalog"
+      ]
+    },
+    "opsCatalog.exportResults": {
+      "en-US": "Export results",
+      "pt-BR": "Exportar resultado",
+      "destinos": [
+        "web:admin-catalog"
+      ]
+    },
+    "opsCatalog.exportDone": {
+      "en-US": "File ready: {count} items.",
+      "pt-BR": "Arquivo pronto: {count} itens.",
+      "parametros": [
+        "count"
+      ],
+      "destinos": [
+        "web:admin-catalog"
+      ]
+    },
+    "opsCatalog.filterUnverified": {
+      "en-US": "No badge",
+      "pt-BR": "Sem selo",
+      "destinos": [
+        "web:admin-catalog"
+      ]
+    },
+    "opsCatalog.usda": {
+      "en-US": "USDA",
+      "pt-BR": "USDA",
+      "destinos": [
+        "web:admin-catalog"
+      ]
+    },
+    "opsCatalog.openFoodFacts": {
+      "en-US": "Open Food Facts",
+      "pt-BR": "Open Food Facts",
+      "destinos": [
+        "web:admin-catalog"
+      ]
+    },
+    "opsCatalog.reviewedSuggestion": {
+      "en-US": "Reviewed suggestion",
+      "pt-BR": "Sugestão revisada",
+      "destinos": [
+        "web:admin-catalog"
+      ]
+    },
+    "opsCatalog.noResults": {
+      "en-US": "No items found",
+      "pt-BR": "Nenhum item encontrado",
+      "destinos": [
+        "web:admin-catalog"
+      ]
+    },
+    "opsCatalog.noResultsBody": {
+      "en-US": "Change the search or the filters.",
+      "pt-BR": "Mude a busca ou os filtros.",
+      "destinos": [
+        "web:admin-catalog"
+      ]
+    },
+    "opsCatalog.per100ml": {
+      "en-US": "{id} · per 100 ml",
+      "pt-BR": "{id} · por 100 ml",
+      "parametros": [
+        "id"
+      ],
+      "destinos": [
+        "web:admin-catalog"
+      ]
+    },
+    "opsCatalog.kcalPer100ml": {
+      "en-US": "kcal/100 ml",
+      "pt-BR": "kcal/100 ml",
+      "destinos": [
+        "web:admin-catalog"
+      ]
+    },
+    "opsCatalog.lastChange": {
+      "en-US": "Last change",
+      "pt-BR": "Última alteração",
+      "destinos": [
+        "web:admin-catalog"
+      ]
+    },
+    "opsCatalog.name": {
+      "en-US": "Name",
+      "pt-BR": "Nome",
+      "destinos": [
+        "web:admin-catalog"
+      ]
+    },
+    "opsCatalog.brand": {
+      "en-US": "Brand",
+      "pt-BR": "Marca",
+      "destinos": [
+        "web:admin-catalog"
+      ]
+    },
+    "opsCatalog.valuesPer100g": {
+      "en-US": "Values per 100 g",
+      "pt-BR": "Valores por 100 g",
+      "destinos": [
+        "web:admin-catalog"
+      ]
+    },
+    "opsCatalog.valuesPer100ml": {
+      "en-US": "Values per 100 ml",
+      "pt-BR": "Valores por 100 ml",
+      "destinos": [
+        "web:admin-catalog"
+      ]
+    },
+    "opsCatalog.labelChecked": {
+      "en-US": "Checked against the label",
+      "pt-BR": "Conferido no rótulo",
+      "destinos": [
+        "web:admin-catalog"
+      ]
+    },
+    "opsCatalog.labelCheckedHelp": {
+      "en-US": "Unless you check this, changing a value removes the \"Verified\" badge.",
+      "pt-BR": "Sem marcar, mudar um valor tira o selo \"Verificado\".",
+      "destinos": [
+        "web:admin-catalog"
+      ]
+    },
+    "opsCatalog.nameRequired": {
+      "en-US": "Enter the name.",
+      "pt-BR": "Informe o nome.",
+      "destinos": [
+        "web:admin-catalog"
+      ]
+    },
+    "opsCatalog.invalidValue": {
+      "en-US": "Enter a number from zero up.",
+      "pt-BR": "Informe um número a partir de zero.",
+      "destinos": [
+        "web:admin-catalog"
+      ]
+    },
+    "opsCatalog.invalidValues": {
+      "en-US": "The values do not add up: check energy, protein, carbohydrate and fat.",
+      "pt-BR": "Os valores não combinam: confira energia, proteína, carboidrato e gordura.",
+      "destinos": [
+        "web:admin-catalog"
+      ]
+    },
+    "opsCatalog.versionConflict": {
+      "en-US": "Someone else changed this item. Check the current version and correct it again.",
+      "pt-BR": "Outra pessoa mudou este item. Confira a versão atual e corrija de novo.",
+      "destinos": [
+        "web:admin-catalog"
+      ]
+    },
+    "opsCatalog.reactivate": {
+      "en-US": "Reactivate",
+      "pt-BR": "Reativar",
+      "destinos": [
+        "web:admin-catalog"
+      ]
+    },
+    "opsCatalog.deactivateTitle": {
+      "en-US": "Deactivate {item}?",
+      "pt-BR": "Desativar {item}?",
+      "parametros": [
+        "item"
+      ],
+      "destinos": [
+        "web:admin-catalog"
+      ]
+    },
+    "opsCatalog.deactivateBody": {
+      "en-US": "The item disappears from the searches of the families. Recipes and foods that already use it stay valid.",
+      "pt-BR": "O item some das buscas das famílias. Receitas e alimentos que já o usam continuam válidos.",
+      "destinos": [
+        "web:admin-catalog"
+      ]
+    },
+    "opsCatalog.reactivateTitle": {
+      "en-US": "Reactivate {item}?",
+      "pt-BR": "Reativar {item}?",
+      "parametros": [
+        "item"
+      ],
+      "destinos": [
+        "web:admin-catalog"
+      ]
+    },
+    "opsCatalog.reactivateBody": {
+      "en-US": "The item goes back to the searches of the families.",
+      "pt-BR": "O item volta para as buscas das famílias.",
+      "destinos": [
+        "web:admin-catalog"
+      ]
+    },
+    "opsCatalog.deactivatedDone": {
+      "en-US": "{item} was deactivated.",
+      "pt-BR": "{item} foi desativado.",
+      "parametros": [
+        "item"
+      ],
+      "destinos": [
+        "web:admin-catalog"
+      ]
+    },
+    "opsCatalog.reactivatedDone": {
+      "en-US": "{item} was reactivated.",
+      "pt-BR": "{item} foi reativado.",
+      "parametros": [
+        "item"
+      ],
+      "destinos": [
+        "web:admin-catalog"
+      ]
+    },
+    "opsCatalog.changeCreated": {
+      "en-US": "Item created",
+      "pt-BR": "Item criado",
+      "destinos": [
+        "web:admin-catalog"
+      ]
+    },
+    "opsCatalog.changeImported": {
+      "en-US": "Imported from {source}",
+      "pt-BR": "Importado do {source}",
+      "parametros": [
+        "source"
+      ],
+      "destinos": [
+        "web:admin-catalog"
+      ]
+    },
+    "opsCatalog.changeVerified": {
+      "en-US": "\"Verified\" badge",
+      "pt-BR": "Selo \"Verificado\"",
+      "destinos": [
+        "web:admin-catalog"
+      ]
+    },
+    "opsCatalog.changeUnverified": {
+      "en-US": "\"Verified\" badge removed",
+      "pt-BR": "Selo \"Verificado\" retirado",
+      "destinos": [
+        "web:admin-catalog"
+      ]
+    },
+    "opsCatalog.changeDeactivated": {
+      "en-US": "Deactivated",
+      "pt-BR": "Desativado",
+      "destinos": [
+        "web:admin-catalog"
+      ]
+    },
+    "opsCatalog.changeReactivated": {
+      "en-US": "Reactivated",
+      "pt-BR": "Reativado",
+      "destinos": [
+        "web:admin-catalog"
+      ]
+    },
+    "opsCatalog.changeServing": {
+      "en-US": "\"{serving}\" serving",
+      "pt-BR": "Porção \"{serving}\"",
+      "parametros": [
+        "serving"
+      ],
+      "destinos": [
+        "web:admin-catalog"
+      ]
+    },
+    "opsCatalog.changeField": {
+      "en-US": "{field} changed",
+      "pt-BR": "{field} alterado",
+      "parametros": [
+        "field"
+      ],
+      "destinos": [
+        "web:admin-catalog"
+      ]
+    },
+    "opsCatalog.undoReason": {
+      "en-US": "Undo of version {version}",
+      "pt-BR": "Desfazer da versão {version}",
+      "parametros": [
+        "version"
+      ],
+      "destinos": [
+        "web:admin-catalog"
+      ]
+    },
+    "opsCatalog.sentAt": {
+      "en-US": "Sent on",
+      "pt-BR": "Enviada em",
+      "destinos": [
+        "web:admin-catalog"
+      ]
+    },
+    "opsCatalog.suggestionValues": {
+      "en-US": "{kcal} kcal · protein {protein} g · carbohydrate {carbs} g · fat {fat} g, per 100 {unit}",
+      "pt-BR": "{kcal} kcal · proteína {protein} g · carboidrato {carbs} g · gordura {fat} g, por 100 {unit}",
+      "parametros": [
+        "kcal",
+        "protein",
+        "carbs",
+        "fat",
+        "unit"
+      ],
+      "destinos": [
+        "web:admin-catalog"
+      ]
+    },
+    "opsCatalog.noSuggestions": {
+      "en-US": "No suggestions in the queue",
+      "pt-BR": "Nenhuma sugestão na fila",
+      "destinos": [
+        "web:admin-catalog"
+      ]
+    },
+    "opsCatalog.declineTitle": {
+      "en-US": "Decline {item}?",
+      "pt-BR": "Recusar {item}?",
+      "parametros": [
+        "item"
+      ],
+      "destinos": [
+        "web:admin-catalog"
+      ]
+    },
+    "opsCatalog.declineBody": {
+      "en-US": "The suggestion leaves the queue and nothing is created. The family does not see the reason.",
+      "pt-BR": "A sugestão sai da fila e nada é criado. A família não vê o motivo.",
+      "destinos": [
+        "web:admin-catalog"
+      ]
+    },
+    "opsCatalog.approveReason": {
+      "en-US": "Suggestion from a family approved",
+      "pt-BR": "Sugestão de família aprovada",
+      "destinos": [
+        "web:admin-catalog"
+      ]
+    },
+    "opsCatalog.mergeReason": {
+      "en-US": "Duplicate of {id}",
+      "pt-BR": "Duplicata de {id}",
+      "parametros": [
+        "id"
+      ],
+      "destinos": [
+        "web:admin-catalog"
+      ]
+    },
+    "opsCatalog.approvedDone": {
+      "en-US": "{item} is in the catalog.",
+      "pt-BR": "{item} entrou no catálogo.",
+      "parametros": [
+        "item"
+      ],
+      "destinos": [
+        "web:admin-catalog"
+      ]
+    },
+    "opsCatalog.declinedDone": {
+      "en-US": "Suggestion declined.",
+      "pt-BR": "Sugestão recusada.",
+      "destinos": [
+        "web:admin-catalog"
+      ]
+    },
+    "opsCatalog.mergedDone": {
+      "en-US": "Suggestion merged with {id}.",
+      "pt-BR": "Sugestão juntada com {id}.",
+      "parametros": [
+        "id"
+      ],
+      "destinos": [
+        "web:admin-catalog"
+      ]
+    },
+    "opsCatalog.channelRef": {
+      "en-US": "{when} · {channel}",
+      "pt-BR": "{when} · {channel}",
+      "parametros": [
+        "when",
+        "channel"
+      ],
       "destinos": [
         "web:admin-catalog"
       ]
@@ -26469,8 +27436,8 @@
       ]
     },
     "opsBatch.downloadTemplate": {
-      "en-US": "Download the operation template",
-      "pt-BR": "Baixar o modelo da operação",
+      "en-US": "Download this template",
+      "pt-BR": "Baixar este modelo",
       "destinos": [
         "web:admin-catalog"
       ]
@@ -26532,13 +27499,6 @@
         "web:admin-catalog"
       ]
     },
-    "opsBatch.valid": {
-      "en-US": "Valid",
-      "pt-BR": "Válidas",
-      "destinos": [
-        "web:admin-catalog"
-      ]
-    },
     "opsBatch.validOne": {
       "en-US": "Valid",
       "pt-BR": "Válida",
@@ -26559,13 +27519,6 @@
       "parametros": [
         "count"
       ],
-      "destinos": [
-        "web:admin-catalog"
-      ]
-    },
-    "opsBatch.affectedFamilies": {
-      "en-US": "Affected families",
-      "pt-BR": "Famílias afetadas",
       "destinos": [
         "web:admin-catalog"
       ]
@@ -26716,13 +27669,6 @@
         "web:admin-catalog"
       ]
     },
-    "opsBatch.appliedRows": {
-      "en-US": "Applied",
-      "pt-BR": "Aplicadas",
-      "destinos": [
-        "web:admin-catalog"
-      ]
-    },
     "opsBatch.appliedRow": {
       "en-US": "Applied",
       "pt-BR": "Aplicada",
@@ -26753,12 +27699,8 @@
       ]
     },
     "opsBatch.undoBody": {
-      "en-US": "Creates a reverse batch that returns the {count} items to the previous version. {skipped} items changed after the batch and are left out; they appear in the preview of the reverse batch.",
-      "pt-BR": "Gera um lote inverso que devolve os {count} itens à versão anterior. {skipped} itens mudaram depois do lote e ficam de fora; eles aparecem na prévia do lote inverso.",
-      "parametros": [
-        "count",
-        "skipped"
-      ],
+      "en-US": "Creates a reverse batch that returns the items to the previous version and deactivates the ones the batch created. What changed after the batch is left out and appears in the preview of the reverse batch.",
+      "pt-BR": "Gera um lote inverso que devolve os itens à versão anterior e desativa os que o lote criou. O que mudou depois do lote fica de fora e aparece na prévia do lote inverso.",
       "destinos": [
         "web:admin-catalog"
       ]
@@ -26766,6 +27708,327 @@
     "opsBatch.undoConfirm": {
       "en-US": "Create reverse batch",
       "pt-BR": "Gerar lote inverso",
+      "destinos": [
+        "web:admin-catalog"
+      ]
+    },
+    "opsBatch.fileTemplate": {
+      "en-US": "File template",
+      "pt-BR": "Modelo do arquivo",
+      "destinos": [
+        "web:admin-catalog"
+      ]
+    },
+    "opsBatch.templateHelp": {
+      "en-US": "Each row of the file says its own operation.",
+      "pt-BR": "Cada linha do arquivo diz a operação dela.",
+      "destinos": [
+        "web:admin-catalog"
+      ]
+    },
+    "opsBatch.fileChosen": {
+      "en-US": "{file} · {size} KB",
+      "pt-BR": "{file} · {size} KB",
+      "parametros": [
+        "file",
+        "size"
+      ],
+      "destinos": [
+        "web:admin-catalog"
+      ]
+    },
+    "opsBatch.fileRequired": {
+      "en-US": "Choose the file.",
+      "pt-BR": "Escolha o arquivo.",
+      "destinos": [
+        "web:admin-catalog"
+      ]
+    },
+    "opsBatch.uploading": {
+      "en-US": "Uploading the file",
+      "pt-BR": "Enviando o arquivo",
+      "destinos": [
+        "web:admin-catalog"
+      ]
+    },
+    "opsBatch.refusedTitle": {
+      "en-US": "{batch} · File refused",
+      "pt-BR": "{batch} · Arquivo recusado",
+      "parametros": [
+        "batch"
+      ],
+      "destinos": [
+        "web:admin-catalog"
+      ]
+    },
+    "opsBatch.refusedLine": {
+      "en-US": "{file} · uploaded by {operator} · {when}",
+      "pt-BR": "{file} · enviado por {operator} · {when}",
+      "parametros": [
+        "file",
+        "operator",
+        "when"
+      ],
+      "destinos": [
+        "web:admin-catalog"
+      ]
+    },
+    "opsBatch.refusedColumn": {
+      "en-US": "The file does not follow the template: the {column} column is missing.",
+      "pt-BR": "O arquivo não segue o modelo: falta a coluna {column}.",
+      "parametros": [
+        "column"
+      ],
+      "destinos": [
+        "web:admin-catalog"
+      ]
+    },
+    "opsBatch.refusedUnknownColumn": {
+      "en-US": "The file does not follow the template: the {column} column does not exist.",
+      "pt-BR": "O arquivo não segue o modelo: a coluna {column} não existe.",
+      "parametros": [
+        "column"
+      ],
+      "destinos": [
+        "web:admin-catalog"
+      ]
+    },
+    "opsBatch.refusedRows": {
+      "en-US": "Batch above 10,000 rows. Split the file.",
+      "pt-BR": "Lote acima de 10.000 linhas. Divida o arquivo.",
+      "destinos": [
+        "web:admin-catalog"
+      ]
+    },
+    "opsBatch.refusedSize": {
+      "en-US": "File above 20 MB. Split the file.",
+      "pt-BR": "Arquivo acima de 20 MB. Divida o arquivo.",
+      "destinos": [
+        "web:admin-catalog"
+      ]
+    },
+    "opsBatch.refusedUnreadable": {
+      "en-US": "The file could not be read. Use CSV in UTF-8 or JSON Lines.",
+      "pt-BR": "Não foi possível ler o arquivo. Use CSV em UTF-8 ou JSON Lines.",
+      "destinos": [
+        "web:admin-catalog"
+      ]
+    },
+    "opsBatch.refusedInternal": {
+      "en-US": "Processing stopped because of an error on our side.",
+      "pt-BR": "O processamento parou por um erro nosso.",
+      "destinos": [
+        "web:admin-catalog"
+      ]
+    },
+    "opsBatch.refusedBody": {
+      "en-US": "Nothing changed in the catalog. Fix the file and upload it again.",
+      "pt-BR": "Nada mudou no catálogo. Corrija o arquivo e envie de novo.",
+      "destinos": [
+        "web:admin-catalog"
+      ]
+    },
+    "opsBatch.sendAnother": {
+      "en-US": "Upload another file",
+      "pt-BR": "Enviar outro arquivo",
+      "destinos": [
+        "web:admin-catalog"
+      ]
+    },
+    "opsBatch.back": {
+      "en-US": "Back to batches",
+      "pt-BR": "Voltar aos lotes",
+      "destinos": [
+        "web:admin-catalog"
+      ]
+    },
+    "opsBatch.newItems": {
+      "en-US": "New",
+      "pt-BR": "Novas",
+      "destinos": [
+        "web:admin-catalog"
+      ]
+    },
+    "opsBatch.updates": {
+      "en-US": "Updates",
+      "pt-BR": "Atualizações",
+      "destinos": [
+        "web:admin-catalog"
+      ]
+    },
+    "opsBatch.unchanged": {
+      "en-US": "No change",
+      "pt-BR": "Sem mudança",
+      "destinos": [
+        "web:admin-catalog"
+      ]
+    },
+    "opsBatch.created": {
+      "en-US": "Created",
+      "pt-BR": "Criadas",
+      "destinos": [
+        "web:admin-catalog"
+      ]
+    },
+    "opsBatch.updated": {
+      "en-US": "Updated",
+      "pt-BR": "Atualizadas",
+      "destinos": [
+        "web:admin-catalog"
+      ]
+    },
+    "opsBatch.stateValidating": {
+      "en-US": "Validating",
+      "pt-BR": "Validando",
+      "destinos": [
+        "web:admin-catalog"
+      ]
+    },
+    "opsBatch.stateExpired": {
+      "en-US": "Expired",
+      "pt-BR": "Vencido",
+      "destinos": [
+        "web:admin-catalog"
+      ]
+    },
+    "opsBatch.stateApplying": {
+      "en-US": "Applying",
+      "pt-BR": "Aplicando",
+      "destinos": [
+        "web:admin-catalog"
+      ]
+    },
+    "opsBatch.stateRefused": {
+      "en-US": "Refused",
+      "pt-BR": "Recusado",
+      "destinos": [
+        "web:admin-catalog"
+      ]
+    },
+    "opsBatch.opReactivate": {
+      "en-US": "Reactivate items",
+      "pt-BR": "Reativar itens",
+      "destinos": [
+        "web:admin-catalog"
+      ]
+    },
+    "opsBatch.opMixed": {
+      "en-US": "Several operations",
+      "pt-BR": "Várias operações",
+      "destinos": [
+        "web:admin-catalog"
+      ]
+    },
+    "opsBatch.opUndo": {
+      "en-US": "Undo {batch}",
+      "pt-BR": "Desfazer {batch}",
+      "parametros": [
+        "batch"
+      ],
+      "destinos": [
+        "web:admin-catalog"
+      ]
+    },
+    "opsBatch.opSuggestions": {
+      "en-US": "Suggestions from families",
+      "pt-BR": "Sugestões das famílias",
+      "destinos": [
+        "web:admin-catalog"
+      ]
+    },
+    "opsBatch.rejected": {
+      "en-US": "Rejected: {error}",
+      "pt-BR": "Rejeitada: {error}",
+      "parametros": [
+        "error"
+      ],
+      "destinos": [
+        "web:admin-catalog"
+      ]
+    },
+    "opsBatch.skipped": {
+      "en-US": "Skipped: {error}",
+      "pt-BR": "Pulada: {error}",
+      "parametros": [
+        "error"
+      ],
+      "destinos": [
+        "web:admin-catalog"
+      ]
+    },
+    "opsBatch.errorChangedAfterPreview": {
+      "en-US": "item changed after the preview",
+      "pt-BR": "item alterado depois da prévia",
+      "destinos": [
+        "web:admin-catalog"
+      ]
+    },
+    "opsBatch.errorChangedAfterBatch": {
+      "en-US": "item changed after the batch",
+      "pt-BR": "item alterado depois do lote",
+      "destinos": [
+        "web:admin-catalog"
+      ]
+    },
+    "opsBatch.errorDuplicateBarcode": {
+      "en-US": "an item with this barcode already exists",
+      "pt-BR": "já existe um item com este código",
+      "destinos": [
+        "web:admin-catalog"
+      ]
+    },
+    "opsBatch.errorRepeatedRow": {
+      "en-US": "item repeated in the file",
+      "pt-BR": "item repetido no arquivo",
+      "destinos": [
+        "web:admin-catalog"
+      ]
+    },
+    "opsBatch.errorRequired": {
+      "en-US": "required field is empty",
+      "pt-BR": "campo obrigatório vazio",
+      "destinos": [
+        "web:admin-catalog"
+      ]
+    },
+    "opsBatch.errorInvalid": {
+      "en-US": "invalid value",
+      "pt-BR": "valor inválido",
+      "destinos": [
+        "web:admin-catalog"
+      ]
+    },
+    "opsBatch.errorOperation": {
+      "en-US": "unknown operation",
+      "pt-BR": "operação desconhecida",
+      "destinos": [
+        "web:admin-catalog"
+      ]
+    },
+    "opsBatch.errorState": {
+      "en-US": "the item is already in this state",
+      "pt-BR": "o item já está nesse estado",
+      "destinos": [
+        "web:admin-catalog"
+      ]
+    },
+    "opsBatch.warnSameName": {
+      "en-US": "An item with this name and brand already exists.",
+      "pt-BR": "Já existe um item com este nome e marca.",
+      "destinos": [
+        "web:admin-catalog"
+      ]
+    },
+    "opsBatch.noBatches": {
+      "en-US": "No batches in the last 30 days",
+      "pt-BR": "Nenhum lote nos últimos 30 dias",
+      "destinos": [
+        "web:admin-catalog"
+      ]
+    },
+    "opsBatch.noRows": {
+      "en-US": "No rows in this filter",
+      "pt-BR": "Nenhuma linha neste filtro",
       "destinos": [
         "web:admin-catalog"
       ]
@@ -27080,8 +28343,8 @@
       ]
     },
     "opsUsage.corrections": {
-      "en-US": "Corrections",
-      "pt-BR": "Correções",
+      "en-US": "Proposal corrections",
+      "pt-BR": "Correções de proposta",
       "destinos": [
         "web:admin-assistant"
       ]
@@ -27647,6 +28910,226 @@
       "destinos": [
         "web:admin-assistant",
         "web:admin-users-families"
+      ]
+    },
+    "opsUsage.filterLabel": {
+      "en-US": "Filter families",
+      "pt-BR": "Filtrar as famílias",
+      "destinos": [
+        "web:admin-assistant"
+      ]
+    },
+    "opsUsage.filterAll": {
+      "en-US": "All",
+      "pt-BR": "Todas",
+      "destinos": [
+        "web:admin-assistant"
+      ]
+    },
+    "opsUsage.filterAbove80": {
+      "en-US": "Above 80%",
+      "pt-BR": "Acima de 80%",
+      "destinos": [
+        "web:admin-assistant"
+      ]
+    },
+    "opsUsage.filterAtCap": {
+      "en-US": "At the cap",
+      "pt-BR": "No limite",
+      "destinos": [
+        "web:admin-assistant"
+      ]
+    },
+    "opsUsage.noFamilies": {
+      "en-US": "No families in this range.",
+      "pt-BR": "Nenhuma família nesta faixa.",
+      "destinos": [
+        "web:admin-assistant"
+      ]
+    },
+    "opsUsage.loadMore": {
+      "en-US": "Show more",
+      "pt-BR": "Mostrar mais",
+      "destinos": [
+        "web:admin-assistant"
+      ]
+    },
+    "opsUsage.capOutOfRange": {
+      "en-US": "The cap must be between USD 0.50 and USD 20.00",
+      "pt-BR": "O teto precisa ficar entre USD 0,50 e USD 20,00",
+      "destinos": [
+        "web:admin-assistant"
+      ]
+    },
+    "opsUsage.initialValue": {
+      "en-US": "initial value",
+      "pt-BR": "valor inicial",
+      "destinos": [
+        "web:admin-assistant"
+      ]
+    },
+    "opsUsage.changedBy": {
+      "en-US": "{name}, {date}",
+      "pt-BR": "{name}, {date}",
+      "parametros": [
+        "name",
+        "date"
+      ],
+      "destinos": [
+        "web:admin-assistant"
+      ]
+    },
+    "opsUsage.capRange": {
+      "en-US": "between 0.50 and 20.00",
+      "pt-BR": "entre 0,50 e 20,00",
+      "destinos": [
+        "web:admin-assistant"
+      ]
+    },
+    "opsUsage.exceptionCount": {
+      "en-US": "Families with a cap exception: {count}",
+      "pt-BR": "Famílias com exceção de teto: {count}",
+      "parametros": [
+        "count"
+      ],
+      "destinos": [
+        "web:admin-assistant"
+      ]
+    },
+    "opsUsage.familiesOne": {
+      "en-US": "1 family",
+      "pt-BR": "1 família",
+      "destinos": [
+        "web:admin-assistant"
+      ]
+    },
+    "opsUsage.impactTitleOne": {
+      "en-US": "With USD {value}, 1 family loses the assistant now",
+      "pt-BR": "Com USD {value}, 1 família fica sem o assistente agora",
+      "parametros": [
+        "value"
+      ],
+      "destinos": [
+        "web:admin-assistant"
+      ]
+    },
+    "opsUsage.returnTitle": {
+      "en-US": "With USD {value}, {count} families get the assistant back now",
+      "pt-BR": "Com USD {value}, {count} famílias voltam a ter o assistente agora",
+      "parametros": [
+        "value",
+        "count"
+      ],
+      "destinos": [
+        "web:admin-assistant"
+      ]
+    },
+    "opsUsage.returnTitleOne": {
+      "en-US": "With USD {value}, 1 family gets the assistant back now",
+      "pt-BR": "Com USD {value}, 1 família volta a ter o assistente agora",
+      "parametros": [
+        "value"
+      ],
+      "destinos": [
+        "web:admin-assistant"
+      ]
+    },
+    "opsUsage.noImpactTitle": {
+      "en-US": "With USD {value}, no family is affected now",
+      "pt-BR": "Com USD {value}, nenhuma família muda de situação agora",
+      "parametros": [
+        "value"
+      ],
+      "destinos": [
+        "web:admin-assistant"
+      ]
+    },
+    "opsUsage.estimate": {
+      "en-US": "The estimated cost for the month goes from USD {before} to USD {after}.",
+      "pt-BR": "A estimativa do custo do mês vai de USD {before} para USD {after}.",
+      "parametros": [
+        "before",
+        "after"
+      ],
+      "destinos": [
+        "web:admin-assistant"
+      ]
+    },
+    "opsUsage.limitChange": {
+      "en-US": "{limit}: from {before} to {after}",
+      "pt-BR": "{limit}: de {before} para {after}",
+      "parametros": [
+        "limit",
+        "before",
+        "after"
+      ],
+      "destinos": [
+        "web:admin-assistant"
+      ]
+    },
+    "opsUsage.limitCuts": {
+      "en-US": "Requests that stopped at this limit in the last 7 days: {count}",
+      "pt-BR": "Pedidos que pararam neste limite nos últimos 7 dias: {count}",
+      "parametros": [
+        "count"
+      ],
+      "destinos": [
+        "web:admin-assistant"
+      ]
+    },
+    "opsUsage.nothingChanged": {
+      "en-US": "No value changed.",
+      "pt-BR": "Nenhum valor mudou.",
+      "destinos": [
+        "web:admin-assistant"
+      ]
+    },
+    "opsUsage.saved": {
+      "en-US": "Change saved. It takes effect within 1 minute.",
+      "pt-BR": "Mudança salva. Vale em até 1 minuto.",
+      "destinos": [
+        "web:admin-assistant"
+      ]
+    },
+    "opsUsage.savedInPart": {
+      "en-US": "The cap changed, but the limits did not. Try again.",
+      "pt-BR": "O teto mudou, mas os limites não. Tente de novo.",
+      "destinos": [
+        "web:admin-assistant"
+      ]
+    },
+    "opsUsage.outcomeUnknown": {
+      "en-US": "We do not know if the change was made. Check the values before trying again.",
+      "pt-BR": "Não sabemos se a mudança foi feita. Confira os valores antes de tentar de novo.",
+      "destinos": [
+        "web:admin-assistant"
+      ]
+    },
+    "opsUsage.defaultCap": {
+      "en-US": "Default cap",
+      "pt-BR": "Teto padrão",
+      "destinos": [
+        "web:admin-assistant"
+      ]
+    },
+    "opsUsage.exceptionOf": {
+      "en-US": "Cap exception ({family})",
+      "pt-BR": "Exceção de teto ({family})",
+      "parametros": [
+        "family"
+      ],
+      "destinos": [
+        "web:admin-assistant"
+      ]
+    },
+    "opsUsage.revertTo": {
+      "en-US": "Go back to {value}",
+      "pt-BR": "Voltar a {value}",
+      "parametros": [
+        "value"
+      ],
+      "destinos": [
+        "web:admin-assistant"
       ]
     },
     "opsAudit.overline": {

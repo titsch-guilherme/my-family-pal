@@ -3,7 +3,7 @@ id: RNF-INDICE
 status: aprovado
 deriva_de: [00-visao, AGENTS.md]
 afeta: [app-android, app-ios, web-app, web-admin-app, landing-page, api-agente, servicos-cqrs]
-atualizado: 2026-12-07
+atualizado: 2026-12-24
 aprovado_em: 2026-12-07   # revisão do responsável (iteração 07)
 ---
 # 02-requisitos-nao-funcionais
@@ -52,7 +52,7 @@ Códigos de atributo: `COMPAT`, `CUSTOS`, `DESEMP`, `DISP`, `ESCAL`, `I18N`, `MA
 | Atributo | Prefixo | Resumo |
 |---|---|---|
 | [compatibilidade](01-sistema/compatibilidade/README.md) | `RNF-COMPAT` | Matriz de plataformas |
-| [custos](01-sistema/custos/README.md) | `RNF-CUSTOS` | Custo ocioso ~0, orçamento (dev US$ 20, prod US$ 50), custo LLM, dashboard de custos |
+| [custos](01-sistema/custos/README.md) | `RNF-CUSTOS` | Custo ocioso ~0, orçamento (dev US$ 40, prod US$ 50), custo LLM, dashboard de custos |
 | [desempenho](01-sistema/desempenho/README.md) | `RNF-DESEMP` | Latência e tempos de resposta |
 | [disponibilidade-e-resiliencia](01-sistema/disponibilidade-e-resiliencia/README.md) | `RNF-DISP` | SLO, backup, degradação |
 | [escalabilidade](01-sistema/escalabilidade/README.md) | `RNF-ESCAL` | Horizontal, stateless, scale-to-zero |
