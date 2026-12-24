@@ -1,0 +1,515 @@
+appId: ${APP_ID}
+name: "[RF-ALI-DIARIO-001][RF-ALI-DIARIO-002][RF-ALI-DIARIO-003][RF-ALI-DIARIO-007][RF-ALI-DIARIO-008][RF-ALI-DIARIO-009][RF-ALI-DIARIO-010][RF-ALI-DIARIO-012][RF-ALI-DIARIO-013][RF-ALI-DIARIO-014][RF-ALI-DIARIO-015] 03 diário alimentar"
+tags:
+  - 02-alimentacao
+  - and
+onFlowComplete:
+  - runScript: ../../scripts/limpeza.js
+---
+# Jornada 03 — O diário alimentar (módulo 02, Android). Caixa preta contra dev (ADR-0066): uma conta de teste vazia, sem
+# meta, cria a família, anda pelos dias do diário, registra alimentos do catálogo base (USDA, em inglês) e calorias
+# rápidas, altera, move e remove itens, marca um favorito, copia uma refeição de ontem e lê os nutrientes do dia. Nada é
+# simulado. Porte da jornada web 02/03.
+#
+# Cobre (requisito · caso), como registra a matriz de cobertura do módulo:
+#   RF-ALI-DIARIO-001 · C03 e C04
+#   RF-ALI-DIARIO-002 · C01, C02 e C05
+#   RF-ALI-DIARIO-003 · C02, C03 e C05
+#   RF-ALI-DIARIO-007 · C01, C02 e C03
+#   RF-ALI-DIARIO-008 · C01, C02 e C03
+#   RF-ALI-DIARIO-009 · C01 e C02
+#   RF-ALI-DIARIO-010 · C01 e C02
+#   RF-ALI-DIARIO-012 · C01
+#   RF-ALI-DIARIO-013 · C03
+#   RF-ALI-DIARIO-014 · C04
+#   RF-ALI-DIARIO-015 · C01
+
+# Pré-voo: conta de teste vazia, sem meta; entra, aceita os termos, cria a família e abre o Diário.
+- runScript:
+    file: ../../scripts/pre-voo.js
+    env:
+      NOME: "Marina Teste"
+- runFlow: ../../subflows/abrir-app.yaml
+- runFlow:
+    file: ../../subflows/entrar-conta-de-teste.yaml
+    env:
+      EMAIL: ${output.conta.email}
+      SENHA: ${output.conta.senha}
+- extendedWaitUntil:
+    visible: "Aceitar e criar conta"
+    timeout: 30000
+- tapOn: "Aceitar e criar conta"
+- extendedWaitUntil:
+    visible: "Criar família"
+    timeout: 30000
+- tapOn: "Criar família"
+- extendedWaitUntil:
+    visible: "Alimentação"
+    timeout: 30000
+- tapOn: "Alimentação"
+- tapOn: "Diário"
+- extendedWaitUntil:
+    visible: "Resumo do dia"
+    timeout: 30000
+
+# Dia vazio e sem meta: só o consumido, o convite para a meta, nenhuma faixa, e cada refeição com 0 kcal e Adicionar
+# (DIARIO-001 C03 e C04, DIARIO-014 C04, DIARIO-013 C03).
+- assertVisible: "Hoje, .*"
+- assertVisible: "Consumido 0 kcal hoje"
+- assertVisible: "Defina uma meta para ver quanto falta."
+- assertVisible: "Definir meta"
+- assertNotVisible: "Restam.*"
+- runFlow:
+    file: ../../subflows/ir-para-refeicao-do-diario.yaml
+    env:
+      REFEICAO: "Café da manhã"
+- runFlow:
+    file: ../../subflows/conferir-linha.yaml
+    env:
+      LINHA: "Café da manhã"
+      VALOR: "0"
+- assertVisible:
+    text: "Adicionar"
+    below: "Café da manhã"
+    leftOf: "Copiar de outro dia"
+- runFlow:
+    file: ../../subflows/ir-para-refeicao-do-diario.yaml
+    env:
+      REFEICAO: "Almoço"
+- runFlow:
+    file: ../../subflows/conferir-linha.yaml
+    env:
+      LINHA: "Almoço"
+      VALOR: "0"
+- assertVisible:
+    text: "Adicionar"
+    below: "Almoço"
+    leftOf: "Copiar de outro dia"
+- runFlow:
+    file: ../../subflows/ir-para-refeicao-do-diario.yaml
+    env:
+      REFEICAO: "Lanche da tarde"
+- runFlow:
+    file: ../../subflows/conferir-linha.yaml
+    env:
+      LINHA: "Lanche da tarde"
+      VALOR: "0"
+- assertVisible:
+    text: "Adicionar"
+    below: "Lanche da tarde"
+    leftOf: "Copiar de outro dia"
+- runFlow:
+    file: ../../subflows/ir-para-refeicao-do-diario.yaml
+    env:
+      REFEICAO: "Jantar"
+- runFlow:
+    file: ../../subflows/conferir-linha.yaml
+    env:
+      LINHA: "Jantar"
+      VALOR: "0"
+- assertVisible:
+    text: "Adicionar"
+    below: "Jantar"
+    leftOf: "Copiar de outro dia"
+- runFlow:
+    file: ../../subflows/ir-para-refeicao-do-diario.yaml
+    env:
+      REFEICAO: "Lanche da noite"
+- runFlow:
+    file: ../../subflows/conferir-linha.yaml
+    env:
+      LINHA: "Lanche da noite"
+      VALOR: "0"
+- assertVisible:
+    text: "Adicionar"
+    below: "Lanche da noite"
+    leftOf: "Copiar de outro dia"
+- assertNotVisible: "Recomendado.*"
+
+# O dia futuro sem cardápio mostra o aviso com o atalho; o anterior se chama Ontem (DIARIO-002 C05 e C01).
+- scrollUntilVisible:
+    element: "Próximo dia"
+    direction: UP
+- tapOn: "Próximo dia"
+- extendedWaitUntil:
+    visible: "Amanhã, .*"
+    timeout: 15000
+- extendedWaitUntil:
+    visible: "Ainda não há cardápio para este dia."
+    timeout: 15000
+- assertVisible: "Ver o cardápio"
+- tapOn: "Hoje"
+- extendedWaitUntil:
+    visible: "Hoje, .*"
+    timeout: 15000
+- tapOn: "Dia anterior"
+- extendedWaitUntil:
+    visible: "Ontem, .*"
+    timeout: 15000
+
+# Ontem: banana no café da manhã, para copiar depois.
+- extendedWaitUntil:
+    visible: "Resumo do dia"
+    timeout: 15000
+- runFlow:
+    file: ../../subflows/adicionar-na-refeicao.yaml
+    env:
+      REFEICAO: "Café da manhã"
+- assertVisible: "Refeição: Café da manhã"
+- runFlow:
+    file: ../../subflows/registrar-no-diario.yaml
+    env:
+      BUSCA: "banana"
+      ALIMENTO: "Bananas, raw"
+      GRAMAS: "100"
+
+# Escolher a data no calendário e voltar com Hoje (DIARIO-002 C02).
+- scrollUntilVisible:
+    element: "Próximo dia"
+    direction: UP
+- tapOn: "Ontem, .*"
+- extendedWaitUntil:
+    visible: "Escolher"
+    timeout: 15000
+- tapOn: ".*mês anterior.*"
+- tapOn: ".*, 10 de .*"
+- tapOn: "Escolher"
+- extendedWaitUntil:
+    visible: ".*, 10 de .* Escolher outra data"
+    timeout: 15000
+- tapOn: "Hoje"
+- extendedWaitUntil:
+    visible: "Hoje, .*"
+    timeout: 15000
+
+# Registrar com outra medida; quantidade zero ou em branco não registra (DIARIO-003 C02 e C05).
+- extendedWaitUntil:
+    visible: "Resumo do dia"
+    timeout: 15000
+- runFlow:
+    file: ../../subflows/adicionar-na-refeicao.yaml
+    env:
+      REFEICAO: "Café da manhã"
+- tapOn: "Buscar alimento ou receita"
+- inputText: "banana"
+- extendedWaitUntil:
+    visible: "Bananas, raw"
+    timeout: 20000
+- runFlow: ../../subflows/fechar-teclado.yaml
+- scrollUntilVisible:
+    element: "Bananas, raw"
+    direction: DOWN
+- tapOn: "Bananas, raw"
+- extendedWaitUntil:
+    visible: "Quanto\\?"
+    timeout: 15000
+- runFlow:
+    file: ../../subflows/trocar-quantidade.yaml
+    env:
+      CAMPO: "Quanto\\?"
+      VALOR: "0"
+- tapOn:
+    text: "Registrar"
+    retryTapIfNoChange: false
+- assertVisible: "Informe uma quantidade maior que 0."
+- runFlow:
+    file: ../../subflows/trocar-quantidade.yaml
+    env:
+      CAMPO: "Quanto\\?"
+      VALOR: ""
+- tapOn:
+    text: "Registrar"
+    retryTapIfNoChange: false
+- assertVisible: "Informe uma quantidade maior que 0."
+- runFlow:
+    file: ../../subflows/trocar-quantidade.yaml
+    env:
+      CAMPO: "Quanto\\?"
+      VALOR: "2"
+- tapOn: "Medida.*"
+- extendedWaitUntil:
+    visible: "medium .*118 g.*"
+    timeout: 15000
+- tapOn: "medium .*118 g.*"
+- extendedWaitUntil:
+    visible: "Medida: medium.*"
+    timeout: 15000
+- assertVisible: "210"
+- runFlow: ../../subflows/escolher-gramas.yaml
+- runFlow:
+    file: ../../subflows/trocar-quantidade.yaml
+    env:
+      CAMPO: "Quanto\\?"
+      VALOR: "80"
+- assertVisible: "71"
+- tapOn: "Registrar"
+- extendedWaitUntil:
+    visible: "Bananas, raw registrado no café da manhã."
+    timeout: 20000
+
+# Trocar a refeição antes de registrar: o item entra no lanche da tarde (DIARIO-003 C03).
+- extendedWaitUntil:
+    visible: "Mais ações"
+    timeout: 15000
+- runFlow:
+    file: ../../subflows/adicionar-na-refeicao.yaml
+    env:
+      REFEICAO: "Almoço"
+- tapOn: "Refeição: Almoço"
+- tapOn: "Lanche da tarde"
+- extendedWaitUntil:
+    visible: "Refeição: Lanche da tarde"
+    timeout: 15000
+- runFlow:
+    file: ../../subflows/registrar-no-diario.yaml
+    env:
+      BUSCA: "yogurt"
+      ALIMENTO: "Yogurt, plain, nonfat"
+      GRAMAS: "100"
+- scrollUntilVisible:
+    element: "Consumido 121 kcal hoje"
+    direction: UP
+- runFlow:
+    file: ../../subflows/ir-para-refeicao-do-diario.yaml
+    env:
+      REFEICAO: "Lanche da tarde"
+- assertVisible:
+    text: "Yogurt, plain, nonfat.*"
+    below: "Lanche da tarde"
+- runFlow:
+    file: ../../subflows/conferir-linha.yaml
+    env:
+      LINHA: "Yogurt, plain, nonfat"
+      VALOR: "50 kcal"
+- runFlow:
+    file: ../../subflows/ir-para-refeicao-do-diario.yaml
+    env:
+      REFEICAO: "Café da manhã"
+- assertVisible:
+    text: "Bananas, raw.*"
+    below: "Café da manhã"
+- runFlow:
+    file: ../../subflows/conferir-linha.yaml
+    env:
+      LINHA: "Bananas, raw"
+      VALOR: "71 kcal"
+
+# O botão Adicionar lista as refeições, uma marcada pelo horário, e Exercício; Almoço abre a busca do almoço
+# (DIARIO-015 C01).
+- scrollUntilVisible:
+    element: "Próximo dia"
+    direction: UP
+- tapOn:
+    text: "Adicionar"
+    index: -1
+- extendedWaitUntil:
+    visible: "Adicionar em"
+    timeout: 15000
+- assertVisible: "Café da manhã"
+- assertVisible: "Almoço"
+- assertVisible: "Lanche da tarde"
+- assertVisible: "Jantar"
+- assertVisible: "Lanche da noite"
+- assertVisible: "Exercício"
+- assertVisible: "Agora"
+- tapOn:
+    text: "Almoço"
+    below: "Adicionar em"
+- extendedWaitUntil:
+    visible: "Refeição: Almoço"
+    timeout: 15000
+
+# Calorias rápidas: fora do limite não registra; 250 kcal com proteína entram no almoço (DIARIO-007 C03, C01 e C02).
+- tapOn: "Calorias rápidas"
+- extendedWaitUntil:
+    visible: "Descrição.*"
+    timeout: 15000
+- tapOn:
+    text: "Descrição.*"
+    index: 1
+- inputText: "Café na padaria"
+- runFlow: ../../subflows/fechar-teclado.yaml
+- runFlow:
+    file: ../../subflows/preencher-numero.yaml
+    env:
+      CAMPO: "Calorias, kcal"
+      VALOR: "0"
+- tapOn: "Registrar"
+- extendedWaitUntil:
+    visible: "Informe de 1 a 5.000 kcal."
+    timeout: 15000
+- runFlow:
+    file: ../../subflows/preencher-numero.yaml
+    env:
+      CAMPO: "Calorias, kcal"
+      VALOR: "5001"
+- tapOn: "Registrar"
+- extendedWaitUntil:
+    visible: "Informe de 1 a 5.000 kcal."
+    timeout: 15000
+- runFlow:
+    file: ../../subflows/preencher-numero.yaml
+    env:
+      CAMPO: "Calorias, kcal"
+      VALOR: "250"
+- runFlow:
+    file: ../../subflows/preencher-numero.yaml
+    env:
+      CAMPO: "Proteína, g"
+      VALOR: "8"
+- tapOn: "Registrar"
+- extendedWaitUntil:
+    visible: "Café na padaria registrado no almoço."
+    timeout: 20000
+- extendedWaitUntil:
+    visible: "Mais ações"
+    timeout: 15000
+- runFlow:
+    file: ../../subflows/ir-para-refeicao-do-diario.yaml
+    env:
+      REFEICAO: "Almoço"
+- assertVisible:
+    text: "Café na padaria.*"
+    below: "Almoço"
+- runFlow:
+    file: ../../subflows/conferir-linha.yaml
+    env:
+      LINHA: "Almoço"
+      VALOR: "250"
+
+# Nutrientes de hoje somam os registros, com a proteína das calorias rápidas (DIARIO-012 C01, DIARIO-007 C02).
+- scrollUntilVisible:
+    element: "Próximo dia"
+    direction: UP
+- tapOn: "Mais ações"
+- tapOn: "Nutrientes de hoje"
+- extendedWaitUntil:
+    visible: "371 kcal"
+    timeout: 15000
+- assertVisible: "13 g"
+- runFlow: ../../subflows/voltar.yaml
+
+# Editar a quantidade e mover para outra refeição (DIARIO-008 C01 e C02).
+- extendedWaitUntil:
+    visible: "Mais ações"
+    timeout: 15000
+- runFlow:
+    file: ../../subflows/ir-para-refeicao-do-diario.yaml
+    env:
+      REFEICAO: "Café da manhã"
+- tapOn: "Bananas, raw.*"
+- tapOn: "Alterar quantidade, medida ou refeição"
+- extendedWaitUntil:
+    visible: "Quantidade"
+    timeout: 15000
+- runFlow:
+    file: ../../subflows/trocar-quantidade.yaml
+    env:
+      CAMPO: "Quantidade"
+      VALOR: "100"
+- assertVisible: "89"
+- tapOn: "Refeição: Café da manhã"
+- tapOn: "Jantar"
+- extendedWaitUntil:
+    visible: "Refeição: Jantar"
+    timeout: 15000
+- tapOn: "Salvar"
+- extendedWaitUntil:
+    notVisible: "Refeição: Jantar"
+    timeout: 20000
+- scrollUntilVisible:
+    element: "Consumido 389 kcal hoje"
+    direction: UP
+- runFlow:
+    file: ../../subflows/ir-para-refeicao-do-diario.yaml
+    env:
+      REFEICAO: "Jantar"
+- assertVisible:
+    text: "Bananas, raw.*"
+    below: "Jantar"
+- runFlow:
+    file: ../../subflows/conferir-linha.yaml
+    env:
+      LINHA: "Bananas, raw"
+      VALOR: "89 kcal"
+
+# Remover sem confirmação, com Desfazer (DIARIO-008 C03).
+- runFlow:
+    file: ../../subflows/ir-para-refeicao-do-diario.yaml
+    env:
+      REFEICAO: "Lanche da tarde"
+- tapOn: "Yogurt, plain, nonfat.*"
+- tapOn: "Remover"
+- extendedWaitUntil:
+    visible: "Item removido."
+    timeout: 15000
+- assertNotVisible: "Yogurt, plain, nonfat.*"
+- tapOn: "Desfazer"
+- extendedWaitUntil:
+    visible: "Yogurt, plain, nonfat.*"
+    timeout: 20000
+- tapOn: "Yogurt, plain, nonfat.*"
+- tapOn: "Remover"
+- extendedWaitUntil:
+    notVisible: "Yogurt, plain, nonfat.*"
+    timeout: 15000
+
+# O favorito vai para a aba Favoritos; Recentes traz a última quantidade (DIARIO-009 C01 e C02).
+- runFlow:
+    file: ../../subflows/ir-para-refeicao-do-diario.yaml
+    env:
+      REFEICAO: "Jantar"
+- tapOn: "Bananas, raw.*"
+- tapOn: "Marcar como favorito"
+- extendedWaitUntil:
+    notVisible: "Marcar como favorito"
+    timeout: 10000
+- runFlow:
+    file: ../../subflows/adicionar-na-refeicao.yaml
+    env:
+      REFEICAO: "Café da manhã"
+- extendedWaitUntil:
+    visible: "Bananas, raw"
+    timeout: 15000
+- assertVisible: "100 g · 89 kcal"
+- tapOn: "Favoritos"
+- extendedWaitUntil:
+    visible: "Bananas, raw"
+    timeout: 15000
+
+# Copiar o café da manhã de ontem soma aos itens de hoje (DIARIO-010 C01 e C02).
+- runFlow:
+    file: ../../subflows/registrar-no-diario.yaml
+    env:
+      BUSCA: "yogurt"
+      ALIMENTO: "Yogurt, plain, nonfat"
+      GRAMAS: "100"
+- runFlow:
+    file: ../../subflows/ir-para-refeicao-do-diario.yaml
+    env:
+      REFEICAO: "Café da manhã"
+- tapOn:
+    text: "Copiar de outro dia"
+    below: "Café da manhã"
+- extendedWaitUntil:
+    visible: "Copiar para o café da manhã de hoje"
+    timeout: 15000
+- tapOn: "Ontem .*"
+- extendedWaitUntil:
+    notVisible: "Copiar para o café da manhã de hoje"
+    timeout: 20000
+- runFlow:
+    file: ../../subflows/ir-para-refeicao-do-diario.yaml
+    env:
+      REFEICAO: "Café da manhã"
+- assertVisible:
+    text: "Bananas, raw.*"
+    below: "Café da manhã"
+- assertVisible:
+    text: "Yogurt, plain, nonfat.*"
+    below: "Café da manhã"
+- runFlow:
+    file: ../../subflows/conferir-linha.yaml
+    env:
+      LINHA: "Café da manhã"
+      VALOR: "139"

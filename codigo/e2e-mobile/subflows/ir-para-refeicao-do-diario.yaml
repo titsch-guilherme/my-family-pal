@@ -1,0 +1,14 @@
+appId: ${APP_ID}
+name: "mostrar uma refeição do diário"
+---
+# Volta ao topo do dia e desce até as ações da refeição aparecerem.
+# env: REFEICAO (o nome, como na tela).
+- scrollUntilVisible:
+    element: "Próximo dia"
+    direction: UP
+- scrollUntilVisible:
+    element:
+      text: "Copiar de outro dia"
+      below: ${REFEICAO}
+    direction: DOWN
+    centerElement: true

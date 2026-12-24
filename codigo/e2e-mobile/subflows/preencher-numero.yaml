@@ -1,0 +1,19 @@
+appId: ${APP_ID}
+name: "preencher um campo com unidade"
+---
+# O campo com unidade é achado pela descrição ("Proteína, g"). O número fica à direita: o toque é
+# depois dele, para o cursor ficar no fim e o valor antigo sair inteiro.
+# env: CAMPO (em regex) e VALOR (vazio só apaga).
+- scrollUntilVisible:
+    element: ${CAMPO}
+    direction: DOWN
+- tapOn:
+    text: ${CAMPO}
+    point: "87%,50%"
+- eraseText: 10
+- runFlow:
+    when:
+      true: ${VALOR != ""}
+    commands:
+      - inputText: ${VALOR}
+- runFlow: fechar-teclado.yaml

@@ -1,0 +1,13 @@
+appId: ${APP_ID}
+name: "tocar em Adicionar numa refeição do diário"
+---
+# O botão flutuante também se chama Adicionar: o da refeição é o que fica à esquerda de "Copiar de outro dia".
+# env: REFEICAO (o nome, como na tela).
+- runFlow: ir-para-refeicao-do-diario.yaml
+- tapOn:
+    text: "Adicionar"
+    below: ${REFEICAO}
+    leftOf: "Copiar de outro dia"
+- extendedWaitUntil:
+    visible: "Refeição.*"
+    timeout: 15000

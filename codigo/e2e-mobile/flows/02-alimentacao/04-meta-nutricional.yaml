@@ -1,0 +1,430 @@
+appId: ${APP_ID}
+name: "[RF-ALI-MACRO-001][RF-ALI-MACRO-003][RF-ALI-MACRO-008][RF-ALI-MACRO-009][RF-ALI-MACRO-011][RF-ALI-DIARIO-001][RF-ALI-DIARIO-013][RF-ALI-DIARIO-014] 04 meta nutricional"
+tags:
+  - 02-alimentacao
+  - and
+onFlowComplete:
+  - runScript: ../../scripts/limpeza.js
+---
+# Jornada 04 — A meta nutricional de um membro (módulo 02, Android). Caixa preta contra dev (ADR-0066): uma conta de
+# teste vazia cria a família, define a própria meta em gramas e depois por calorias e %, restaura a distribuição padrão, lê
+# o histórico, acompanha a meta no diário (restam, macros, faixa recomendada, acima da meta), deixa uma meta parcial e a
+# remove. Nada é simulado. Porte da jornada web 02/04.
+# 
+# Cobre (requisito · caso), como registra a matriz de cobertura do módulo:
+#   RF-ALI-MACRO-001 · C01, C02 e C03
+#   RF-ALI-MACRO-003 · C01
+#   RF-ALI-MACRO-008 · C01
+#   RF-ALI-MACRO-009 · C03 e C04
+#   RF-ALI-MACRO-011 · C01
+#   RF-ALI-DIARIO-001 · C01 e C02
+#   RF-ALI-DIARIO-013 · C01
+#   RF-ALI-DIARIO-014 · C01 e C02
+# Fora desta lista, como no web: MACRO-009 C01 e C02 (DIV-200 e DIV-202).
+
+# Pré-voo: conta de teste vazia; entra, aceita os termos, cria a família e abre a meta pelo diário.
+- runScript:
+    file: ../../scripts/pre-voo.js
+    env:
+      NOME: "Marina Teste"
+- runFlow: ../../subflows/abrir-app.yaml
+- runFlow:
+    file: ../../subflows/entrar-conta-de-teste.yaml
+    env:
+      EMAIL: ${output.conta.email}
+      SENHA: ${output.conta.senha}
+- extendedWaitUntil:
+    visible: "Aceitar e criar conta"
+    timeout: 30000
+- tapOn: "Aceitar e criar conta"
+- extendedWaitUntil:
+    visible: "Criar família"
+    timeout: 30000
+- tapOn: "Criar família"
+- extendedWaitUntil:
+    visible: "Alimentação"
+    timeout: 30000
+- tapOn: "Alimentação"
+- tapOn: "Diário"
+- extendedWaitUntil:
+    visible: "Resumo do dia"
+    timeout: 30000
+
+# Sem meta: o convite do resumo abre a tela da meta, vazia.
+- tapOn: "Definir meta"
+- extendedWaitUntil:
+    visible: "Você ainda não tem meta"
+    timeout: 15000
+- tapOn: "Definir em gramas"
+- extendedWaitUntil:
+    visible: "Alterar meta"
+    timeout: 15000
+
+# Em branco não salva e diz o erro; acima do limite também (MACRO-001 C03).
+- tapOn: "Salvar"
+- extendedWaitUntil:
+    visible: "Preencha pelo menos um macro."
+    timeout: 15000
+- runFlow:
+    file: ../../subflows/preencher-numero.yaml
+    env:
+      CAMPO: "Proteína, g"
+      VALOR: "900"
+- tapOn: "Salvar"
+- extendedWaitUntil:
+    visible: "Use gramas inteiros: .*"
+    timeout: 15000
+- assertVisible: "Alterar meta"
+
+# Meta completa em gramas: calorias derivadas, data, quem alterou e o aviso de saúde (MACRO-001 C01, MACRO-003 C01).
+- runFlow:
+    file: ../../subflows/preencher-numero.yaml
+    env:
+      CAMPO: "Carboidrato, g"
+      VALOR: "300"
+- runFlow:
+    file: ../../subflows/preencher-numero.yaml
+    env:
+      CAMPO: "Proteína, g"
+      VALOR: "160"
+- runFlow:
+    file: ../../subflows/preencher-numero.yaml
+    env:
+      CAMPO: "Gordura, g"
+      VALOR: "70"
+- assertVisible: "Total: 2.470 kcal.*"
+- tapOn: "Salvar"
+- extendedWaitUntil:
+    visible: "Meta diária"
+    timeout: 20000
+- assertVisible: "2.470"
+- assertVisible: "300 g"
+- assertVisible: "160 g"
+- assertVisible: "70 g"
+- assertVisible: "Última alteração: .* · você"
+- assertVisible: "A meta é um ponto de partida e não substitui.*"
+
+# Calorias e %: soma diferente de 100% não salva; 2.000 kcal em 50/20/30 vira 250, 100 e 67 g.
+- tapOn: "Alterar a meta"
+- extendedWaitUntil:
+    visible: "Alterar meta"
+    timeout: 15000
+- tapOn: "Calorias e %"
+- runFlow:
+    file: ../../subflows/preencher-numero.yaml
+    env:
+      CAMPO: "Calorias por dia, kcal"
+      VALOR: "2000"
+- runFlow:
+    file: ../../subflows/preencher-numero.yaml
+    env:
+      CAMPO: "Carboidrato, %"
+      VALOR: "50"
+- runFlow:
+    file: ../../subflows/preencher-numero.yaml
+    env:
+      CAMPO: "Proteína, %"
+      VALOR: "25"
+- runFlow:
+    file: ../../subflows/preencher-numero.yaml
+    env:
+      CAMPO: "Gordura, %"
+      VALOR: "30"
+- assertVisible: "Ajuste para somar 100%"
+- runFlow:
+    file: ../../subflows/preencher-numero.yaml
+    env:
+      CAMPO: "Proteína, %"
+      VALOR: "20"
+- assertVisible: "Soma 100%. Em gramas: 250 g · 100 g · 67 g."
+- tapOn: "Salvar"
+- extendedWaitUntil:
+    visible: "Meta diária"
+    timeout: 20000
+- extendedWaitUntil:
+    visible: "2.000"
+    timeout: 15000
+- assertVisible: "250 g"
+- assertVisible: "100 g"
+- assertVisible: "67 g"
+- assertVisible: "Carboidrato 50%, proteína 20%, gordura 30% das calorias"
+
+# Mudar só as calorias mantém 50/20/30; voltar a Gramas mostra os gramas atuais (MACRO-009 C03 e C04).
+- tapOn: "Alterar a meta"
+- extendedWaitUntil:
+    visible: "Calorias por dia.*"
+    timeout: 15000
+- runFlow:
+    file: ../../subflows/preencher-numero.yaml
+    env:
+      CAMPO: "Calorias por dia, kcal"
+      VALOR: "1800"
+- assertVisible: "50"
+- assertVisible: "20"
+- assertVisible: "30"
+- assertVisible: "Soma 100%. Em gramas: 225 g · 90 g · 60 g."
+- tapOn: "Gramas"
+- extendedWaitUntil:
+    visible: "225"
+    timeout: 15000
+- assertVisible: "90"
+- assertVisible: "60"
+
+# Restaurar a distribuição padrão mantém as calorias (MACRO-011 C01).
+- tapOn: "Calorias e %"
+- extendedWaitUntil:
+    visible: "Calorias por dia.*"
+    timeout: 15000
+- runFlow:
+    file: ../../subflows/preencher-numero.yaml
+    env:
+      CAMPO: "Carboidrato, %"
+      VALOR: "40"
+- runFlow:
+    file: ../../subflows/preencher-numero.yaml
+    env:
+      CAMPO: "Proteína, %"
+      VALOR: "30"
+- runFlow:
+    file: ../../subflows/preencher-numero.yaml
+    env:
+      CAMPO: "Gordura, %"
+      VALOR: "30"
+- scrollUntilVisible:
+    element: "Restaurar a distribuição do objetivo.*"
+    direction: DOWN
+- tapOn: "Restaurar a distribuição do objetivo.*"
+- extendedWaitUntil:
+    visible: "Soma 100%. Em gramas: 225 g · 90 g · 60 g."
+    timeout: 15000
+- scrollUntilVisible:
+    element: "Calorias por dia.*"
+    direction: UP
+- assertVisible: "1800"
+- tapOn: "Salvar"
+- extendedWaitUntil:
+    visible: "Meta diária"
+    timeout: 20000
+- extendedWaitUntil:
+    visible: "1.800"
+    timeout: 15000
+- assertVisible: "225 g"
+- assertVisible: "90 g"
+- assertVisible: "60 g"
+
+# Histórico com cada versão, data, valores e quem alterou (MACRO-008 C01).
+- scrollUntilVisible:
+    element: "Histórico de alterações"
+    direction: DOWN
+- tapOn: "Histórico de alterações"
+- extendedWaitUntil:
+    visible: "Histórico da meta"
+    timeout: 15000
+- extendedWaitUntil:
+    visible: "1.800 kcal · 50/20/30"
+    timeout: 15000
+- assertVisible: "2.000 kcal · 50/20/30"
+- assertVisible: "2.470 kcal · 49/26/25"
+- assertVisible: ".* · você"
+- runFlow: ../../subflows/voltar.yaml
+- extendedWaitUntil:
+    visible: "Meta diária"
+    timeout: 15000
+- runFlow: ../../subflows/voltar.yaml
+
+# Diário com meta: consumido, restam, meta, macros e a faixa do jantar (DIARIO-014 C01, DIARIO-001 C01, DIARIO-013 C01).
+- extendedWaitUntil:
+    visible: "Restam.*"
+    timeout: 15000
+- runFlow:
+    file: ../../subflows/adicionar-na-refeicao.yaml
+    env:
+      REFEICAO: "Café da manhã"
+- tapOn: "Calorias rápidas"
+- extendedWaitUntil:
+    visible: "Descrição.*"
+    timeout: 15000
+- tapOn:
+    text: "Descrição.*"
+    index: 1
+- inputText: "Café da padaria"
+- runFlow: ../../subflows/fechar-teclado.yaml
+- runFlow:
+    file: ../../subflows/preencher-numero.yaml
+    env:
+      CAMPO: "Calorias, kcal"
+      VALOR: "420"
+- runFlow:
+    file: ../../subflows/preencher-numero.yaml
+    env:
+      CAMPO: "Carboidrato, g"
+      VALOR: "50"
+- runFlow:
+    file: ../../subflows/preencher-numero.yaml
+    env:
+      CAMPO: "Proteína, g"
+      VALOR: "25"
+- runFlow:
+    file: ../../subflows/preencher-numero.yaml
+    env:
+      CAMPO: "Gordura, g"
+      VALOR: "12"
+- tapOn: "Registrar"
+- extendedWaitUntil:
+    visible: "Café da padaria registrado n.*"
+    timeout: 20000
+- extendedWaitUntil:
+    visible: "Mais ações"
+    timeout: 15000
+- scrollUntilVisible:
+    element: "Consumido 420 de 1.800 kcal"
+    direction: UP
+- assertVisible: "Restam 1.380 kcal"
+- assertVisible: "50 / 225 g"
+- assertVisible: "25 / 90 g"
+- assertVisible: "12 / 60 g"
+- runFlow:
+    file: ../../subflows/ir-para-refeicao-do-diario.yaml
+    env:
+      REFEICAO: "Café da manhã"
+- runFlow:
+    file: ../../subflows/conferir-linha.yaml
+    env:
+      LINHA: "Café da manhã"
+      VALOR: "420"
+- runFlow:
+    file: ../../subflows/ir-para-refeicao-do-diario.yaml
+    env:
+      REFEICAO: "Almoço"
+- runFlow:
+    file: ../../subflows/conferir-linha.yaml
+    env:
+      LINHA: "Almoço"
+      VALOR: "0"
+- runFlow:
+    file: ../../subflows/ir-para-refeicao-do-diario.yaml
+    env:
+      REFEICAO: "Lanche da tarde"
+- runFlow:
+    file: ../../subflows/conferir-linha.yaml
+    env:
+      LINHA: "Lanche da tarde"
+      VALOR: "0"
+- runFlow:
+    file: ../../subflows/ir-para-refeicao-do-diario.yaml
+    env:
+      REFEICAO: "Lanche da noite"
+- runFlow:
+    file: ../../subflows/conferir-linha.yaml
+    env:
+      LINHA: "Lanche da noite"
+      VALOR: "0"
+- runFlow:
+    file: ../../subflows/ir-para-refeicao-do-diario.yaml
+    env:
+      REFEICAO: "Jantar"
+- assertVisible:
+    text: "Recomendado 450 a 630 kcal"
+    below: "Jantar"
+
+# Ajustar meta abre a meta (DIARIO-014 C02).
+- scrollUntilVisible:
+    element: "Ajustar meta"
+    direction: UP
+- tapOn: "Ajustar meta"
+- extendedWaitUntil:
+    visible: "Meta diária"
+    timeout: 15000
+- runFlow: ../../subflows/voltar.yaml
+- extendedWaitUntil:
+    visible: "Resumo do dia"
+    timeout: 15000
+
+# Acima da meta: Acima e +150 kcal no lugar de Restam (DIARIO-001 C02).
+- runFlow:
+    file: ../../subflows/adicionar-na-refeicao.yaml
+    env:
+      REFEICAO: "Jantar"
+- tapOn: "Calorias rápidas"
+- extendedWaitUntil:
+    visible: "Descrição.*"
+    timeout: 15000
+- tapOn:
+    text: "Descrição.*"
+    index: 1
+- inputText: "Pizza"
+- runFlow: ../../subflows/fechar-teclado.yaml
+- runFlow:
+    file: ../../subflows/preencher-numero.yaml
+    env:
+      CAMPO: "Calorias, kcal"
+      VALOR: "1530"
+- tapOn: "Registrar"
+- extendedWaitUntil:
+    visible: "Pizza registrado n.*"
+    timeout: 20000
+- extendedWaitUntil:
+    visible: "Mais ações"
+    timeout: 15000
+- scrollUntilVisible:
+    element: "Acima .150 kcal"
+    direction: UP
+- assertNotVisible: "Restam.*"
+
+# Meta parcial: só proteína, sem calorias (MACRO-001 C02).
+- scrollUntilVisible:
+    element: "Ajustar meta"
+    direction: UP
+- tapOn: "Ajustar meta"
+- extendedWaitUntil:
+    visible: "Meta diária"
+    timeout: 15000
+- scrollUntilVisible:
+    element: "Alterar a meta"
+    direction: DOWN
+- tapOn: "Alterar a meta"
+- extendedWaitUntil:
+    visible: "Alterar meta"
+    timeout: 15000
+- tapOn: "Gramas"
+- extendedWaitUntil:
+    visible: "Carboidrato, g"
+    timeout: 15000
+- runFlow:
+    file: ../../subflows/preencher-numero.yaml
+    env:
+      CAMPO: "Carboidrato, g"
+      VALOR: ""
+- runFlow:
+    file: ../../subflows/preencher-numero.yaml
+    env:
+      CAMPO: "Gordura, g"
+      VALOR: ""
+- runFlow:
+    file: ../../subflows/preencher-numero.yaml
+    env:
+      CAMPO: "Proteína, g"
+      VALOR: "160"
+- tapOn: "Salvar"
+- extendedWaitUntil:
+    visible: "Meta diária"
+    timeout: 20000
+- extendedWaitUntil:
+    visible: "160 g"
+    timeout: 15000
+- assertNotVisible: "kcal por dia"
+
+# Remover a meta com confirmação.
+- scrollUntilVisible:
+    element: "Remover a meta"
+    direction: DOWN
+- tapOn: "Remover a meta"
+- extendedWaitUntil:
+    visible: "Remover a sua meta\\?"
+    timeout: 15000
+- tapOn:
+    text: "Remover a meta"
+    index: -1
+- extendedWaitUntil:
+    visible: "Você ainda não tem meta"
+    timeout: 20000

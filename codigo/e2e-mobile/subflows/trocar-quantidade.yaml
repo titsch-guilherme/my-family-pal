@@ -1,0 +1,14 @@
+appId: ${APP_ID}
+name: "trocar o número de um campo"
+---
+# env: CAMPO (o rótulo, em regex) e VALOR (vazio só apaga).
+- tapOn:
+    text: ${CAMPO}
+    index: 1
+- eraseText: 10
+- runFlow:
+    when:
+      true: ${VALOR != ""}
+    commands:
+      - inputText: ${VALOR}
+- runFlow: fechar-teclado.yaml
