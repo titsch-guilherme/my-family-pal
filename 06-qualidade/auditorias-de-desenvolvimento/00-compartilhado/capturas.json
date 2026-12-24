@@ -18,8 +18,8 @@
       "descricao": "Sem conexão, tocar em \"Adicionar membro\": Snackbar e nada enfileirado",
       "roteiro": "dados-acao-indisponivel",
       "dados": "app com adaptadores simulados",
-      "sha": "2a28fb3ff",
-      "capturado_em": "2026-12-24T14:15:34",
+      "sha": "57454d104",
+      "capturado_em": "2026-12-24T22:16:42",
       "origem": "roborazzi"
     },
     {
@@ -121,8 +121,8 @@
       "descricao": "Sem conexão: banner com a hora dos dados e \"Adicionar membro\" indisponível",
       "roteiro": "dados-sem-conexao",
       "dados": "app com adaptadores simulados",
-      "sha": "2a28fb3ff",
-      "capturado_em": "2026-12-24T14:15:34",
+      "sha": "57454d104",
+      "capturado_em": "2026-12-24T22:16:42",
       "origem": "roborazzi"
     },
     {
@@ -162,8 +162,8 @@
       "descricao": "De volta de \"Adicionar membro\": a Bia já está na lista, no lugar dela",
       "roteiro": "dados-voltou-da-criacao",
       "dados": "app com adaptadores simulados",
-      "sha": "2a28fb3ff",
-      "capturado_em": "2026-12-24T14:15:34",
+      "sha": "57454d104",
+      "capturado_em": "2026-12-24T22:16:42",
       "origem": "roborazzi"
     },
     {
