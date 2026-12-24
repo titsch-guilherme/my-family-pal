@@ -77,6 +77,10 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C06 Dispensar o guia | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/query-side/tests/rf-ali-cardapio-013.test.ts` | Local (Vitest) | E1 | passou |
 | C06 Dispensar o guia | web | unidade | `codigo/apps/web-app/modules/menu/tests/rf-ali-cardapio-013.test.tsx` | Local (Vitest) | E1 | passou |
 | C06 Dispensar o guia | and, ios |  | N/A — Android e iPhone do guia em PR próprio (feedback ALI-01); pendente | — | — | pendente |
+| C01 Família sem cardápio vê o guia | ios | unidade | `codigo/apps/app-ios/Packages/Features/Menu/Tests/MFPFeatureMenuTests/RfAliCardapio013Tests.swift` | Local (swift test, macOS) | E3 | passou |
+| C02 Cada passo leva à tela certa | ios | unidade | `codigo/apps/app-ios/Packages/Features/Menu/Tests/MFPFeatureMenuTests/RfAliCardapio013Tests.swift` | Local (swift test, macOS) | E3 | passou |
+| C04 Gerar sem terminar o guia | ios | unidade | `codigo/apps/app-ios/Packages/Features/Menu/Tests/MFPFeatureMenuTests/RfAliCardapio013Tests.swift` | Local (swift test, macOS) | E3 | passou |
+| C06 Dispensar o guia | ios | unidade | `codigo/apps/app-ios/Packages/Features/Menu/Tests/MFPFeatureMenuTests/RfAliCardapio013Tests.swift` | Local (swift test, macOS) | E3 | passou |
 
 ## 2. Execuções
 
@@ -86,6 +90,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 |---|---|---|---|---|---|
 | E1 | 2026-12-19 | `9ca7b94f` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#372; anexos em `06-qualidade/auditorias-de-desenvolvimento/02-alimentacao/_local/` |
 | E2 | 2026-12-19 | `9ca7b94f` | Local (Chromium) | passou | PR titsch-guilherme/my-family-pal#372; captura `cardapio-guia` do roteiro do 02, anexos em `06-qualidade/auditorias-de-desenvolvimento/02-alimentacao/_local/` |
+| E3 | 2026-12-24 | `e4773fb97` | Local (swift test, macOS) | passou | PR titsch-guilherme/my-family-pal#402; anexos em `06-qualidade/auditorias-de-desenvolvimento/02-alimentacao/_local/` |
 
 ## 3. RNF verificados junto
 
