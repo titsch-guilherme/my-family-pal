@@ -4088,6 +4088,20 @@
           "hash": "9ebc1dc456e970db",
           "hash_anterior": "1343c89c9bf038f9",
           "feedback": "correção mecânica (DEC-054: cada grupo vale pela rodada que o aprovou (blocked na r33 do 01, shopping na r22 do 02)); DIV-1661"
+        },
+        {
+          "rodada": "2026-12-24-r40",
+          "data": "2026-12-24",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: cada grupo vale pela rodada que o aprovou (blocked na r33 do 01, shopping na r22 do 02)",
+          "divergencias": [
+            "DIV-1661"
+          ],
+          "hash": "9ebc1dc456e970db",
+          "hash_anterior": "6cb3ed8ffaab8be1",
+          "feedback": "correção mecânica (DEC-054: cada grupo vale pela rodada que o aprovou (blocked na r33 do 01, shopping na r22 do 02)); DIV-1661"
         }
       ],
       "decisao": "aprovado",
@@ -4095,7 +4109,7 @@
       "data": "2026-12-24",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "6cb3ed8ffaab8be1"
+      "hash": "9ebc1dc456e970db"
     },
     "CT:RF-BKO-MCPMEM-001": {
       "tipo": "CT",
