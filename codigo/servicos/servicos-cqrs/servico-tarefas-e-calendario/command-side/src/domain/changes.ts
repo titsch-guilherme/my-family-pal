@@ -272,7 +272,6 @@ const splitChain = (series: TaskSeries, window: Window, only: string | null): Sp
   };
 };
 
-/** Separates a repetition on dates, from the date of the occurrence or, if its time is over, from the current one. */
 /** The last occurrence before a cut, of each slot: the first one after it waits for that one (RN-TAR-CHORE-010). */
 const lastBefore = (series: TaskSeries, window: Window, cycles: Cycles, from: string): TaskSeries['continues'] => {
   const last = series.type === 'chore' ? cycles.upTo(addDays(from, -1)) : undefined;
@@ -281,6 +280,7 @@ const lastBefore = (series: TaskSeries, window: Window, cycles: Cycles, from: st
   return Object.fromEntries(own.map((o) => [slotOfOwner(series, parseKey(o.key)?.memberId ?? null), { key: o.key, closesOn: from }]));
 };
 
+/** Separates a repetition on dates, from the date of the occurrence or, if its time is over, from the current one. */
 const splitDates = (series: TaskSeries, window: Window, target: Occurrence, only: string | null): Split => {
   const cycles = new Cycles(series.recurrence as ConstructorParameters<typeof Cycles>[0], series.date as string, series.endsBefore);
   const { today } = window;
