@@ -37,4 +37,3 @@ Servidor MCP do backoffice: expõe cada operação da API de gestão como ferram
 |---|---|
 | Conferir em `dev` o login de um cliente real, até a chamada de uma ferramenta | `RF-BKO-MCP-001` |
 | `reveal_sensitive_data` em duas etapas (DIV-1460) | `RF-BKO-MCP-005` C03 |
-| Tela dos clientes conectados e aba "Clientes MCP e API" (a API já lista e desconecta) | `RF-BKO-MCP-007` |
