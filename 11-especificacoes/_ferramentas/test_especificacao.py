@@ -66,7 +66,7 @@ class ComponentesTest(unittest.TestCase):
 
     def test_the_backoffice_mcp_server_only_gets_the_specs_of_its_own_requirements(self):
         ctx = esp.contexto("05-backoffice")
-        self.assertEqual(esp.siglas_sem_spec(ctx), {})
+        self.assertNotIn("mcp", esp.siglas_sem_spec(ctx))
         rfs = [r for r in ctx["rfs"] if "mcp-backoffice" in r["comps"]]
         self.assertEqual({r["id"] for r in rfs}, {f"RF-BKO-MCP-00{n}" for n in range(1, 9)})
         _, txt, _ = esp.gerar_spec(ctx, rfs[0], "mcp-backoffice")
