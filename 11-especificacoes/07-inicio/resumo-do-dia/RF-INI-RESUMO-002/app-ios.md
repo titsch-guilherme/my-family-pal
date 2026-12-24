@@ -7,8 +7,8 @@ rf: RF-INI-RESUMO-002
 componente: app-ios
 deriva_de: [01-requisitos-funcionais/07-inicio/capacidades/resumo-do-dia/historias-de-usuario, 10-revisoes-de-requisitos/07-inicio]
 afeta: [app-ios]
-base: f14679497e7a9fda
-atualizado: 2026-12-22
+base: ab98f1f1f6fadb12
+atualizado: 2026-12-24
 ---
 
 # RF-INI-RESUMO-002 · app-ios — Pilha de avisos que pedem ação
@@ -183,7 +183,7 @@ Variante no código: parâmetro do inicializador (enum `Variant`/`Size` na ficha
 
 | Regra | Texto |
 |---|---|
-| `RN-INI-RESUMO-002` | Os avisos que pedem ação formam uma **pilha**, na ordem: (1) convite que falhou (só administradores; o mesmo item do selo de Família, `RN-APP-NAV-007`); (2) cardápio da semana atual em **Rascunho** ("Revisar cardápio"); (3) semana atual sem cardápio ("Gerar cardápio"). O Início mostra o aviso do topo e quantos há na pilha; **dispensar** ou **resolver** o aviso do topo mostra o próximo. Um aviso some quando o item deixa de se aplicar. |
+| `RN-INI-RESUMO-002` | Os avisos que pedem ação formam uma **pilha**, na ordem: (1) convite que falhou (só administradores; o mesmo item do selo de Família, `RN-APP-NAV-007`); (2) cardápio da semana atual em **Rascunho** ("Revisar cardápio"); (3) semana atual sem cardápio ("Gerar cardápio"). Enquanto o guia por módulo (`RF-INI-PASSOS-004`) está na tela e a família nunca teve cardápio, o aviso (3) não entra na pilha, porque o guia já traz o passo do primeiro cardápio; ele aparece se a pessoa dispensar o guia (decidido em 2026-12-24, DEC-320). O Início mostra o aviso do topo e quantos há na pilha; **dispensar** ou **resolver** o aviso do topo mostra o próximo. Um aviso some quando o item deixa de se aplicar. |
 | `RN-INI-RESUMO-009` | Tocar num cartão abre a tela do módulo dono **no destino dono** (Alimentação, Saúde, Família, Assistente), e a navegação passa a marcar esse destino (`RN-APP-NAV-004`). O Início não tem cópia dos dados: cada cartão consulta o módulo dono. |
 | `RN-INI-RESUMO-010` | Um aviso **dispensado** não volta enquanto o mesmo item continuar pendente; um item novo (outro convite que falhou, um novo rascunho de cardápio) entra na pilha. A dispensa é do membro e vale em todos os aparelhos dele. (decidido em 2026-12-10, INI-P-07) |
 
@@ -210,7 +210,7 @@ Fonte: [regras de negócio da capacidade](../../../../01-requisitos-funcionais/0
 - **Níveis:** unidade (Swift Testing) em `Tests/`; UI no simulador (local, MCP do Xcode, evidência no PR). Onde roda: Local simulador iOS ([estratégia de testes](../../../../06-qualidade/estrategia-de-testes/README.md)).
 - **Camadas:** a coluna Camada vem da tabela **Casos de teste** do RF, aprovada na revisão. Cada caso precisa de um teste nessa camada (no registro, a coluna `Nível` começa pelo nome da camada), e a auditoria de desenvolvimento confere.
 - **Verificar antes do PR:** `scripts/verify.sh` e testes no simulador (em `codigo/apps/app-ios`, Mac) ([comandos de verificação](../../../../07-devops/README.md#comandos-de-verificação-o-mesmo-que-o-ci-roda)).
-- **Registro de validação:** [RF-INI-RESUMO-002.md](../../../../06-qualidade/validacoes/07-inicio/resumo-do-dia/RF-INI-RESUMO-002.md). Se não existir, o primeiro PR de código do RF cria com todos os componentes: `python3 -I 06-qualidade/validacoes/_ferramentas/validacao.py novo RF-INI-RESUMO-002 --componentes and,ios,web`. Cada componente preenche as próprias linhas (`Componente` = `ios`), acrescenta a execução e, no fim, `revalidar` e `indice 07-inicio --matriz` (`/validar-requisito`).
+- **Registro de validação:** [RF-INI-RESUMO-002.md](../../../../06-qualidade/validacoes/07-inicio/resumo-do-dia/RF-INI-RESUMO-002.md). Se não existir, o primeiro PR de código do RF cria com todos os componentes: `python3 -I 06-qualidade/validacoes/_ferramentas/validacao.py novo RF-INI-RESUMO-002 --componentes and,ios,web`. Cada componente preenche as próprias linhas (`Componente` = `ios`), acrescenta a execução e, no fim, `revalidar` (`/validar-requisito`).
 - **Definition of Done:** [template de PR do componente](../../../../.github/PULL_REQUEST_TEMPLATE/app-ios.md); marque esta spec como `implementada` com `especificacao.py status`.
 
 ## 8. Base desta spec
@@ -226,13 +226,13 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Cenário | `Nada pendente` | `0a08ff9446cb2a32` |
 | Cenário | `Pilha com mais de um aviso` | `ec90975864481432` |
 | Cenário | `Resolver mostra o próximo` | `2a923e2b1bc32676` |
-| RN | `RN-INI-RESUMO-002` | `c5d26302a745d934` |
+| RN | `RN-INI-RESUMO-002` | `dcb63ef6d034c94f` |
 | RN | `RN-INI-RESUMO-009` | `6473a19073948800` |
 | RN | `RN-INI-RESUMO-010` | `822c7fe43ff2ed99` |
-| Contrato | `codigo/contratos/family/commands/UpdateMyPreferences.v1.json` | `0064ea24c3086f5b` |
-| Contrato | `codigo/contratos/family/queries/GetMyPreferences.v1.json` | `630002507b628ee0` |
+| Contrato | `codigo/contratos/family/commands/UpdateMyPreferences.v1.json` | `65b2d559c5fcb304` |
+| Contrato | `codigo/contratos/family/queries/GetMyPreferences.v1.json` | `96b2264f25616812` |
 | Contrato | `codigo/contratos/family/queries/ListPendingInvites.v1.json` | `013acaf2c66fa9e1` |
-| Contrato | `codigo/contratos/nutrition/queries/GetWeeklyMenu.v1.json` | `f039e7e49cbbd721` |
+| Contrato | `codigo/contratos/nutrition/queries/GetWeeklyMenu.v1.json` | `02a8cf1e7fd041b5` |
 | Tela | `inicio/Inicio` | `73ea735fbe5dbe7b` |
 | Tela | `inicio/InicioPainel` | `8e4e20738f0c5071` |
 | Componente | `Avatar` | `6401c9f0d21fa338` |
@@ -247,10 +247,10 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Componente | `NavigationRail` | `6018bfc482d1154d` |
 | Componente | `SegmentedControl` | `7abe6fd2d73d2460` |
 | Componente | `SetupGuide` | `90d8ae17502a4a3c` |
-| Componente | `Snackbar` | `40edabe787a2d1cc` |
+| Componente | `Snackbar` | `4043294fb5739ed8` |
 | Componente | `TabBar` | `09a5d97222cbf08e` |
 | Componente | `TopBar` | `b587f4f3dccd38b7` |
-| Componente | `Widget` | `322dbe14ab5ce256` |
+| Componente | `Widget` | `37e87a4e34bfb7b9` |
 <!-- gerado:fim -->
 
 ## Notas de implementação
@@ -271,3 +271,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-22 | base alterada | Componente `Card` (b0220584→45548f54); Componente `EnergySummaryCompact` (novo); Componente `SegmentedControl` (novo); Componente `SetupGuide` (novo); Componente `Widget` (novo); Contrato `codigo/contratos/family/commands/UpdateMyPreferences.v1.json` (90f17324→0064ea24); Contrato `codigo/contratos/family/queries/GetMyPreferences.v1.json` (8326bd9e→63000250); Contrato `codigo/contratos/family/queries/ListPendingInvites.v1.json` (f70e0f03→013acaf2); Tela `inicio/InicioPainel` (novo) |
 | 2026-12-22 | base alterada | Tela `inicio/Inicio` (86b205ed→73ea735f) |
 | 2026-12-22 | base alterada | Tela `inicio/InicioPainel` (90dcdd98→8e4e2073) |
+| 2026-12-24 | base alterada | Componente `Snackbar` (40edabe7→4043294f); Componente `Widget` (322dbe14→37e87a4e); Contrato `codigo/contratos/family/commands/UpdateMyPreferences.v1.json` (0064ea24→65b2d559); Contrato `codigo/contratos/family/queries/GetMyPreferences.v1.json` (63000250→96b2264f); Contrato `codigo/contratos/nutrition/queries/GetWeeklyMenu.v1.json` (f039e7e4→02a8cf1e); RN `RN-INI-RESUMO-002` (c5d26302→dcb63ef6) |

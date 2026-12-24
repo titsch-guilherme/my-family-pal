@@ -1,4 +1,4 @@
-# Relatório do catálogo de exercícios 2026-12-19
+# Relatório do catálogo de exercícios 2026-12-24
 
 Gerado por `codigo/ferramentas-de-carga/exercicios/gerar.ts` do free-exercise-db no commit `1970b4a8326c2e2f65d289aca7f9b7420fddf48e` (ADR-0074 item 7). 45 curados (45 ligados a um item da fonte), 842 gerados, 10 inativos.
 
@@ -21,14 +21,16 @@ Gerado por `codigo/ferramentas-de-carga/exercicios/gerar.ts` do free-exercise-db
 | seated-head-harness-neck-resistance | sem músculo principal na lista |
 | side-neck-stretch | sem músculo principal na lista |
 
-## Classificação corrigida (148 exercícios)
+## Classificação corrigida (160 exercícios)
 
 | Exercício | Campo | Mapeamento | Revisão | Motivo |
 |---|---|---|---|---|
+| 90-90-hamstring | logType | duration | reps | os passos contam repetições (10 a 20) |
 | ab-roller | logType | weight_reps | reps | peso do corpo, sem carga em kg |
 | alternate-hammer-curl | equipment | dumbbell_single | dumbbell_pair | usa dois halteres |
 | alternate-incline-dumbbell-curl | equipment | dumbbell_single | dumbbell_pair | usa dois halteres |
 | alternating-deltoid-raise | equipment | dumbbell_single | dumbbell_pair | usa dois halteres |
+| ankle-circles | logType | duration | reps | os passos contam repetições (cada círculo é uma) |
 | aqua-jogging | logType | distance_duration | duration | feito por tempo |
 | axle-deadlift | primaryMuscles | lower_back | back, glutes, hamstrings | variação do levantamento terra; usa barra |
 | axle-deadlift | secondaryMuscles | forearms, glutes, hamstrings, back, quadriceps | lower_back, forearms, quadriceps | variação do levantamento terra; usa barra |
@@ -72,6 +74,7 @@ Gerado por `codigo/ferramentas-de-carga/exercicios/gerar.ts` do free-exercise-db
 | calf-raise-on-a-dumbbell | equipment | dumbbell_pair | dumbbell_single | o halter é só apoio dos pés |
 | calf-raise-on-a-dumbbell | logType | weight_reps | reps | o halter é só apoio dos pés |
 | car-drivers | equipment | barbell | other | usa anilha |
+| carioca-quick-step | logType | reps | duration | deslocamento contínuo, sem repetição para contar |
 | clean-and-jerk | primaryMuscles | shoulders | full_body | movimento de corpo inteiro |
 | clean-and-jerk | secondaryMuscles | abs, glutes, hamstrings, lower_back, quadriceps | shoulders, quadriceps, glutes, hamstrings, back | movimento de corpo inteiro |
 | clean-and-press | primaryMuscles | shoulders | full_body | movimento de corpo inteiro |
@@ -100,9 +103,11 @@ Gerado por `codigo/ferramentas-de-carga/exercicios/gerar.ts` do free-exercise-db
 | dumbbell-side-bend | equipment | dumbbell_pair | dumbbell_single | usa um halter |
 | dynamic-back-stretch | logType | duration | reps | feito em repetições, não por tempo |
 | dynamic-chest-stretch | logType | duration | reps | feito em repetições, não por tempo |
+| elbow-circles | logType | duration | reps | círculos contados, igual aos outros do catálogo |
 | exercise-ball-crunch | logType | weight_reps | reps | peso do corpo, sem carga em kg |
 | exercise-ball-pull-in | logType | weight_reps | reps | peso do corpo, sem carga em kg |
 | external-rotation | equipment | dumbbell_pair | dumbbell_single | usa um halter |
+| fast-skipping | logType | reps | duration | deslocamento contínuo, sem repetição para contar |
 | floor-press | primaryMuscles | triceps | chest, triceps | supino com amplitude curta: peito e tríceps |
 | floor-press | secondaryMuscles | chest, shoulders | shoulders | supino com amplitude curta: peito e tríceps |
 | floor-press-with-chains | primaryMuscles | triceps | chest, triceps | supino com amplitude curta: peito e tríceps |
@@ -137,10 +142,12 @@ Gerado por `codigo/ferramentas-de-carga/exercicios/gerar.ts` do free-exercise-db
 | kettlebell-turkish-get-up-squat-style | secondaryMuscles | abs, calves, hamstrings, quadriceps, triceps | shoulders, abs, quadriceps, glutes, hamstrings | movimento de corpo inteiro |
 | kipping-muscle-up | equipment | other | bodyweight | peso do corpo, sem carga em kg |
 | kipping-muscle-up | logType | weight_reps | reps | peso do corpo, sem carga em kg |
+| knee-circles | logType | duration | reps | os passos contam repetições |
 | knee-hip-raise-on-parallel-bars | equipment | other | bodyweight | peso do corpo, sem carga em kg |
 | knee-hip-raise-on-parallel-bars | logType | weight_reps | reps | peso do corpo, sem carga em kg |
 | knee-tuck-jump | primaryMuscles | hamstrings | quadriceps | salto, igual aos outros do catálogo |
 | knee-tuck-jump | secondaryMuscles | glutes, quadriceps, calves | glutes, hamstrings, calves | salto, igual aos outros do catálogo |
+| kneeling-arm-drill | logType | reps | duration | movimento contínuo no ritmo da corrida, sem repetição para contar |
 | leverage-shrug | primaryMuscles | back | shoulders | encolhimento, igual ao curado `dumbbell-shrug` |
 | leverage-shrug | secondaryMuscles | forearms | back, forearms | encolhimento, igual ao curado `dumbbell-shrug` |
 | london-bridges | logType | weight_reps | reps | peso do corpo, sem carga em kg |
@@ -152,8 +159,10 @@ Gerado por `codigo/ferramentas-de-carga/exercicios/gerar.ts` do free-exercise-db
 | lying-hamstring | equipment | other | bodyweight | não usa equipamento |
 | mixed-grip-chin | equipment | other | bodyweight | peso do corpo, sem carga em kg |
 | mixed-grip-chin | logType | weight_reps | reps | peso do corpo, sem carga em kg |
-| mountain-climbers | primaryMuscles | quadriceps | abs, quadriceps | o abdômen é principal |
-| mountain-climbers | secondaryMuscles | chest, hamstrings, shoulders | shoulders, chest, hamstrings | o abdômen é principal |
+| mountain-climbers | primaryMuscles | quadriceps | abs, quadriceps | o abdômen é principal; feito por tempo (20 a 30 s nos passos) |
+| mountain-climbers | secondaryMuscles | chest, hamstrings, shoulders | shoulders, chest, hamstrings | o abdômen é principal; feito por tempo (20 a 30 s nos passos) |
+| mountain-climbers | logType | reps | duration | o abdômen é principal; feito por tempo (20 a 30 s nos passos) |
+| moving-claw-series | logType | reps | duration | educativo feito correndo, sem repetição para contar |
 | muscle-up | equipment | other | bodyweight | peso do corpo, sem carga em kg |
 | muscle-up | logType | weight_reps | reps | peso do corpo, sem carga em kg |
 | one-arm-chin-up | equipment | other | bodyweight | peso do corpo, sem carga em kg |
@@ -197,6 +206,7 @@ Gerado por `codigo/ferramentas-de-carga/exercicios/gerar.ts` do free-exercise-db
 | seated-band-hamstring-curl | logType | weight_reps | reps | usa elástico, sem carga em kg |
 | seated-triceps-press | equipment | dumbbell_pair | dumbbell_single | usa um halter |
 | see-saw-press-alternating-side-press | equipment | dumbbell_single | dumbbell_pair | usa dois halteres |
+| shoulder-circles | logType | duration | reps | círculos contados, igual aos outros do catálogo |
 | shoulder-raise | logType | duration | reps | feito em repetições, não por tempo |
 | side-leg-raises | primaryMuscles | quadriceps | glutes | elevação lateral da perna é abdução, em repetições |
 | side-leg-raises | logType | duration | reps | elevação lateral da perna é abdução, em repetições |
@@ -224,6 +234,7 @@ Gerado por `codigo/ferramentas-de-carga/exercicios/gerar.ts` do free-exercise-db
 | standing-concentration-curl | equipment | dumbbell_pair | dumbbell_single | usa um halter |
 | standing-dumbbell-upright-row | primaryMuscles | back | shoulders | remada alta, igual às outras do catálogo |
 | standing-dumbbell-upright-row | secondaryMuscles | biceps, shoulders | back, biceps | remada alta, igual às outras do catálogo |
+| standing-hip-circles | logType | duration | reps | círculos contados, igual aos outros do catálogo |
 | standing-olympic-plate-hand-squeeze | logType | duration | weight_reps | repetições com carga |
 | straight-arm-dumbbell-pullover | primaryMuscles | chest | back, chest | pullover trabalha costas e peito, com um halter |
 | straight-arm-dumbbell-pullover | secondaryMuscles | back, shoulders, triceps | shoulders, triceps | pullover trabalha costas e peito, com um halter |
@@ -234,6 +245,7 @@ Gerado por `codigo/ferramentas-de-carga/exercicios/gerar.ts` do free-exercise-db
 | sumo-deadlift-with-bands | secondaryMuscles | quadriceps, forearms, glutes, lower_back, back | back, lower_back, forearms | terra sumô: glúteos, posteriores e quadríceps |
 | sumo-deadlift-with-chains | primaryMuscles | hamstrings | glutes, hamstrings, quadriceps | terra sumô: glúteos, posteriores e quadríceps |
 | sumo-deadlift-with-chains | secondaryMuscles | glutes, quadriceps, forearms, lower_back, back | back, lower_back, forearms | terra sumô: glúteos, posteriores e quadríceps |
+| superman | logType | duration | reps | os passos contam repetições, com 2 s de contração em cada |
 | suspended-fallout | logType | weight_reps | reps | peso do corpo, sem carga em kg |
 | suspended-push-up | logType | weight_reps | reps | peso do corpo, sem carga em kg |
 | suspended-reverse-crunch | logType | weight_reps | reps | peso do corpo, sem carga em kg |
@@ -257,3 +269,4 @@ Gerado por `codigo/ferramentas-de-carga/exercicios/gerar.ts` do free-exercise-db
 | weighted-sit-ups-with-bands | logType | weight_reps | reps | usa elástico, sem carga em kg |
 | wide-grip-decline-barbell-pullover | primaryMuscles | chest | back, chest | pullover trabalha costas e peito |
 | windmills | logType | duration | reps | feito em repetições, não por tempo |
+| wrist-circles | logType | duration | reps | os passos contam repetições |

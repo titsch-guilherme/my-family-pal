@@ -1,15 +1,25 @@
 package com.myfamilypal.feature.foods
 
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.SemanticsProperties
+import androidx.compose.ui.test.SemanticsMatcher
+import androidx.compose.ui.test.assertContentDescriptionEquals
+import androidx.compose.ui.test.performClick
 import kotlin.test.Test
 import kotlin.test.assertEquals
 
 class RfAliAlimento012Test : FoodsScreenTest() {
+    /** The touchable part of the choice field, the one the screen reader reaches. */
+    private fun category() = compose.onNode(SemanticsMatcher.expectValue(SemanticsProperties.Role, Role.DropdownList))
+
     @Test
     fun `(RF-ALI-ALIMENTO-012) C01 Escolher a categoria`() {
         s.form()
         s.fill(compose, "Nome", "Pão de forma integral")
-        s.click("Categoria")
+        // The choice field says its name and value to the screen reader (DIV-1160).
+        category().assertContentDescriptionEquals("Categoria").performClick()
         s.click("Pães e panificados")
+        category().assertContentDescriptionEquals("Categoria: Pães e panificados")
         s.fill(compose, "Carboidrato, g", "43")
         s.fill(compose, "Proteína, g", "12")
         s.fill(compose, "Gordura, g", "4")

@@ -15,7 +15,7 @@
 
 import { Banner, Button, Chip, Dialog, EmptyState, Field, ListItem, ListItemIcon, RestTimer, Screen, SetRow, SetTable, Sheet, Spinner, StepProgress, iconButtonClass, useCountdown, useFooterPanelFits, useKeyboardOpen, useSnackbar, type SetCell } from '@mfp/ui';
 import { routes } from '@mfp/web-navigation';
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { Link, Navigate, useNavigate, useSearchParams } from 'react-router';
 import { useProtoState, useSessionUseCases } from '../../../di/workouts-dependencies.tsx';
 import {
@@ -133,12 +133,18 @@ function SessionStart({ household, member, session, setSession, reload }: ViewPr
     next.delete('exercise');
     setParams(next, { replace: true });
   };
+  const onScreen = useRef(false);
+  useLayoutEffect(() => {
+    onScreen.current = true;
+    return () => void (onScreen.current = false);
+  }, []);
   const start = async () => {
     setStarting(true);
     setFailed(false);
     try {
       setSession(await uc.startSession(member.memberId, wantedId));
-      dropWanted();
+      // Whoever left while it was starting stays where they are: changing the params would bring them back here.
+      if (onScreen.current) dropWanted();
     } catch {
       setFailed(true);
     } finally {
@@ -153,7 +159,8 @@ function SessionStart({ household, member, session, setSession, reload }: ViewPr
     if (!session && wanted !== null && !preview && !starting) void start();
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [session, wanted, preview]);
-  useEffect(() => {
+  // Before the screen can be touched: after "Sair da execução", changing the params would bring the person back here.
+  useLayoutEffect(() => {
     if (here) dropWanted();
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [session, wanted]);
