@@ -13,7 +13,13 @@ const MEAL_NAMES: Readonly<Record<string, string>> = {
   late_snack: 'lanche da noite',
 };
 
-const amountOf = ({ name, baseAmount, baseUnit }: Ingredient) => `${name}: ${baseAmount.toLocaleString('pt-BR')} ${baseUnit}`;
+const BASE_MEASURES: ReadonlySet<string> = new Set(['gram', 'milliliter']);
+
+/** With the measure, when it is not the gram or milliliter itself: changing only the measure is a change too. */
+const amountOf = ({ name, measureId, measureName, quantity, baseAmount, baseUnit }: Ingredient) => {
+  const base = `${baseAmount.toLocaleString('pt-BR')} ${baseUnit}`;
+  return `${name}: ${BASE_MEASURES.has(measureId) ? base : `${quantity.toLocaleString('pt-BR')} ${measureName} (${base})`}`;
+};
 
 /** Only the ingredients that differ, as they were and as they are. */
 const ingredientChange = (before: Recipe, after: Recipe): AuditChange[] => {

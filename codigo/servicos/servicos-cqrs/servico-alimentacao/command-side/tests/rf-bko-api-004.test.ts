@@ -97,6 +97,18 @@ describe('management of the recipes of a family', () => {
     expect(eventTypes()).toEqual(['RecipeCreated']);
   });
 
+  it('says that only the measure of an ingredient changed, though the grams are the same', async () => {
+    const { ok, confirm, trail } = await makeAdminHarness();
+    const spoon = { foodId: ARROZ, measureId: 'medida-escumadeira', quantity: 1 };
+    const { recipeId } = await ok<{ recipeId: string }>(PEOPLE.marina, 'CreateRecipe', { ...PANQUECA, ingredients: [spoon] });
+    const { effect } = await confirm('bia', 'AdminUpdateRecipe', { familyId: FAMILY, recipeId, ingredients: [{ foodId: ARROZ, measureId: 'gram', quantity: 90 }] });
+    expect(effect).toMatch(/ingredientes de .*: 1 escumadeira \(90 g\) para .*: 90 g\./);
+    expect(trail.records.at(-1)?.changes).toEqual([
+      expect.objectContaining({ field: 'recipe' }),
+      { field: 'ingredients', before: [expect.stringMatching(/1 escumadeira \(90 g\)$/)], after: [expect.stringMatching(/: 90 g$/)] },
+    ]);
+  });
+
   it('keeps the instructions out of the trail, and the reason out of the logs', async () => {
     const { confirm, recipeId, trail, logs } = await withRecipe();
     const { effect } = await confirm('bia', 'AdminUpdateRecipe', { familyId: FAMILY, recipeId, name: 'Panqueca', instructions: 'Texto novo do preparo.' });
