@@ -1,7 +1,7 @@
 // Fake FoodsGateway (dev with `dev.fakeAdapters`, standalone, tests and captures). Follows the service's rules
 // (search, family first, split, per-100 storage) over the prototype's example data.
 
-import { calorieSplit, round2, scaleMacros, servingToPer100, type FoodDetail, type FoodState, type FoodSummary, type FoodsContext, type Macros, type Measure } from '../../domain/food.ts';
+import { calorieSplit, round2, scaleMacros, servingToPer100, type FoodDetail, type FoodState, type FoodSummary, type FoodsContext, type Macros, type Measure, type MenuMealId } from '../../domain/food.ts';
 import { FoodsError, type FoodsGateway } from '../../domain/foods-gateway.ts';
 import { createFakeDiaryState, fakeDiaryMethods, type FakeDiaryState } from './fake-diary.ts';
 import { ABOVE_TARGET_ENTRIES, STALE_WEIGHTS } from './fake-diary-data.ts';
@@ -39,6 +39,8 @@ export interface FakeFoodsState {
   /** Base foods of the diary's example data, found only by text (fake-diary-foods.ts). */
   extra: FakeFood[];
   diary: FakeDiaryState;
+  /** Meals marked for the menu, by food id, base items too: the marking is the family's, apart from the food (DEC-1185). */
+  menuMeals: Record<string, readonly MenuMealId[]>;
   /** Family recipes that use a food, by food id: a food in use cannot be deleted (RF-ALI-ALIMENTO-007 C02). */
   recipesUsing: Record<string, string[]>;
   nextId: number;
@@ -68,6 +70,7 @@ export function createFakeFoodsState(persona: FakePersona = 'adult'): FakeFoodsS
     family: persona === 'emptyFamily' ? [] : structuredClone(FAMILY_FOODS),
     extra: structuredClone(DIARY_FOODS),
     diary: diaryFor(persona),
+    menuMeals: persona === 'emptyFamily' ? {} : { 'alimento-pao-de-queijo-da-vo': ['breakfast', 'afternoon_snack', 'late_snack'] },
     recipesUsing: { 'alimento-pao-de-queijo-da-vo': ['Café colonial de domingo'] },
     nextId: 1,
   };
@@ -106,7 +109,7 @@ function summary(f: FakeFood, source: 'base' | 'family'): FoodSummary {
   };
 }
 
-function detail(f: FakeFood, source: 'base' | 'family'): FoodDetail {
+function detail(f: FakeFood, source: 'base' | 'family', menuMeals: readonly MenuMealId[] = []): FoodDetail {
   return {
     foodId: f.foodId,
     source,
@@ -123,6 +126,7 @@ function detail(f: FakeFood, source: 'base' | 'family'): FoodDetail {
     notForDiets: f.notForDiets,
     verified: f.verified,
     barcode: f.barcode,
+    menuMeals,
     ...(f.createdBy ? { createdBy: f.createdBy, createdAt: f.createdAt! } : {}),
   };
 }
@@ -166,10 +170,10 @@ export function createFakeFoodsGateway(state: FakeFoodsState = createFakeFoodsSt
     async getFood(_familyId, foodId) {
       await wait(latencyMs);
       const f = state.family.find((x) => x.foodId === foodId);
-      if (f) return detail(f, 'family');
+      if (f) return detail(f, 'family', state.menuMeals[f.foodId]);
       const b = [...state.base, ...state.extra].find((x) => x.foodId === foodId);
       if (!b) throw new FoodsError('food-not-found');
-      return detail(b, 'base');
+      return detail(b, 'base', state.menuMeals[b.foodId]);
     },
     async lookupFoodByBarcode(_familyId, barcode) {
       await wait(latencyMs);
@@ -214,6 +218,9 @@ export function createFakeFoodsGateway(state: FakeFoodsState = createFakeFoodsSt
       const ordered = picked ? [picked, ...own.filter((m) => m !== picked)] : defaultMeasure ? [{ measureId: id(), ...defaultMeasure }, ...own] : own;
       const food: FakeFood = { ...copy, measures: ordered, foodId: id(), fromBaseFoodId: baseFoodId, createdBy: state.context?.memberId ?? 'guilherme', createdAt: '2026-12-08T12:00:00.000Z' };
       state.family = [...state.family, food];
+      // The marking of the base item goes to the copy (DEC-1185).
+      const { [baseFoodId]: marked, ...others } = state.menuMeals;
+      if (marked) state.menuMeals = { ...others, [food.foodId]: marked };
       return { foodId: food.foodId };
     },
     async updateFood(_familyId, foodId, changes) {
@@ -232,6 +239,7 @@ export function createFakeFoodsGateway(state: FakeFoodsState = createFakeFoodsSt
       const using = state.recipesUsing[foodId] ?? [];
       if (using.length > 0) throw new FoodsError('food-in-recipe', 'food-in-recipe', using);
       state.family = state.family.filter((f) => f.foodId !== foodId);
+      delete state.menuMeals[foodId];
     },
     async addFoodMeasure(_familyId, foodId, measure) {
       await wait(latencyMs);
@@ -241,6 +249,12 @@ export function createFakeFoodsGateway(state: FakeFoodsState = createFakeFoodsSt
     async setFoodAllergens(_familyId, foodId, allergens, notForDiets) {
       await wait(latencyMs);
       edit(foodId, (f) => ({ ...f, allergens: [...allergens], notForDiets: [...notForDiets] }));
+    },
+    async setFoodMenuMeals(_familyId, foodId, meals) {
+      await wait(latencyMs);
+      if (state.family.some((f) => f.fromBaseFoodId === foodId)) throw new FoodsError('already-in-family');
+      if (![...state.family, ...state.base, ...state.extra].some((f) => f.foodId === foodId)) throw new FoodsError('food-not-found');
+      state.menuMeals = { ...state.menuMeals, [foodId]: [...meals] };
     },
     ...fakeDiaryMethods(state.diary, {
       self: () => (state.context ? { memberId: state.context.memberId, dependent: !state.context.canEdit } : null),

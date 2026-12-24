@@ -133,6 +133,20 @@ export type Dish = Pick<Recipe, 'recipeId' | 'name' | 'servings' | 'meals' | 'pr
   readonly food?: PlannedFood;
 };
 
+/** Warnings a member dismissed on one version of a menu: they come back when it changes (RN-ALI-CARDAPIO-015). */
+export interface DismissedMenuWarnings {
+  readonly memberId: string;
+  readonly weekStart: string;
+  readonly menuId: string;
+  readonly menuVersion: number;
+  readonly warnings: ReadonlyArray<string>;
+  readonly dismissedAt: string;
+}
+
+/** Everyone sees every warning, except a dependent, who sees only his own coverage (PQ-028). */
+export const seesWarning = (member: { readonly memberId: string; readonly kind: 'adult' | 'dependent' }, code: string): boolean =>
+  member.kind === 'adult' || !code.startsWith('coverage:') || code.startsWith(`coverage:${member.memberId}:`);
+
 /** Meals the family marked on a food (RF-ALI-ALIMENTO-019); an empty list is the default, "Não usado". */
 export interface FoodMenuMeals {
   readonly foodId: string;

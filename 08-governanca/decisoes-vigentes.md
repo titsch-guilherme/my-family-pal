@@ -3,7 +3,7 @@ id: GOV-DECISOES-VIGENTES
 status: ativo
 deriva_de: [08-governanca/atas-e-decisoes/decisoes-de-implementacao.md, 03-arquitetura/01-sistema/02-decisoes-adr]
 afeta: [AGENTS.md, .claude/skills]
-atualizado: 2026-12-23
+atualizado: 2026-12-24
 ---
 
 # Decisões vigentes
@@ -12,7 +12,7 @@ atualizado: 2026-12-23
 O texto completo de cada DEC está no [registro](atas-e-decisoes/decisoes-de-implementacao.md); as que deixaram de valer, no [arquivo](atas-e-decisoes/arquivo/decisoes-arquivadas.md).
 Decisões adiadas (ainda sem decisão) ficam em [`09-memoria-multi-sessao/decisoes-adiadas.md`](../09-memoria-multi-sessao/decisoes-adiadas.md) e perguntas em [`backlog/perguntas-em-aberto.md`](backlog/perguntas-em-aberto.md).
 
-## Decisões de implementação perenes (270)
+## Decisões de implementação perenes (289)
 
 | ID | Decisão | Onde vale |
 |---|---|---|
@@ -139,6 +139,7 @@ Decisões adiadas (ainda sem decisão) ficam em [`09-memoria-multi-sessao/deciso
 | DEC-314 | A auditoria de prontidão (`revisao_requisitos.py auditar`) aceita como "Tela desenhada" uma tela aprovada de outro módulo (`05-design/telas/3-aprovado/<outro>/`) cuja linha… | `10-revisoes-de-requisitos/_ferramentas/revisao_requisitos.py` |
 | DEC-317 | ADR-0078 na alimentação: o que fica fora de `versions` e como a exclusão conta (detalhe da DEC-900). | ADR-0078; DEC-900, DEC-338; `servico-alimentacao`; `codigo/contratos/nutrition/read-scopes.json` |
 | DEC-318 | Como o serviço guarda e usa o plano em vigor em cada dia (detalhe da INI-P-19). | Rodada r11 do 07 (INI-P-19, INI-P-20); RN-INI-PAINEL-005, -007 e -009; RN-INI-PASSOS-005; ADR-0078; `servico-saude` |
+| DEC-320 | Na família nova, o aviso "Ainda não há cardápio para esta semana" espera o guia. | `RN-INI-RESUMO-002`; `InicioPainel`, estado `vazio`; web, e Android e iPhone quando o painel entrar |
 | DEC-332 | Receitas no Android sem a captura `large`. | `codigo/apps/app-android/feature/recipes/src/test/.../capturas/Moldura.kt`,… |
 | DEC-333 | "Hoje" do diário e do cardápio é o dia do aparelho de quem chama (módulo 02, cardápio semanal). | `codigo/servicos/servicos-cqrs/servico-alimentacao/*/src/domain/local-date.ts`, clientes HTTP de alimentação do web,… |
 | DEC-335 | `TransactionConflict` do DynamoDB é alteração concorrente nos outros serviços | `codigo/servicos/servicos-cqrs/{servico-alimentacao,servico-lista-de-espera,_template-servico}/command-side` |
@@ -281,13 +282,31 @@ Decisões adiadas (ainda sem decisão) ficam em [`09-memoria-multi-sessao/deciso
 | DEC-960 | E2E do MCP e do assistente sem o app: como executar. | Rodada r12 do 04; ADR-0085; IA-P-35; RF-IA-MCP-009; `RNF-MCPMEM-QUAL-001`, `RNF-AGENTE-QUAL-007`, `RNF-AGENTE-QUAL-008` |
 | DEC-1000 | O administrador vê no máximo 4 sugestões iniciais no assistente, como os outros papéis. Vale a `RN-IA-CONVERSA-007`. O protótipo, que mostrava 5, perde "Registrar meu peso" para o… | `RN-IA-CONVERSA-007`; tela `Assistente` e dados de exemplo do 04; `api-agente`; DIV-500 |
 | DEC-1001 | O modelo do assistente só roda dentro dos Estados Unidos: Virgínia, Ohio e Oregon. | PQ-053; ADR-0002, ADR-0024; `RNF-PRIV-009`; `api-agente` (`MODEL_ID`) |
+| DEC-1003 | Em Conversas, no celular, a barra de navegação some; do tablet em diante ela continua. | `RN-APP-NAV-006`; `Assistente`, `ConexaoMcp`, `HistoricoConversas` e dados de exemplo do 04; `consistencia.aceitos` na… |
+| DEC-1004 | As chamadas ao modelo do assistente podem ser atendidas em Ohio e Oregon em todas as contas da AWS, produção incluída. | DEC-1001; ADR-0001, ADR-0002; `region-allowlist` em `codigo/infra/lib/org/policies.ts` |
 | DEC-1010 | Na auditoria de desenvolvimento, o `web-admin-app` é a plataforma `web`. Os casos `admin` da coluna E2E contam como `web`, como os `land`. RF que só tem interface no backoffice… | `auditoria_dev.py`, `cobertura_e2e.py` |
 | DEC-1011 | Cenário do backoffice cita o rótulo da tela aprovada. | histórias de `acoes-de-familia`, `visao-do-usuario-e-da-familia` e `uso-do-assistente`; DIV-515 |
+| DEC-1013 | As funções próprias do backoffice ficam no `servico-backoffice`, um pacote com duas Lambdas. | `codigo/servicos/servicos-cqrs/servico-backoffice`; ADR-0069 item 2; DIV-516 |
+| DEC-1015 | A passkey sozinha satisfaz o MFA dos operadores; o plano B do ADR-0060 §8 não é necessário. | `07-devops/operacao` §3.2; ADR-0060 §8 |
+| DEC-1016 | Dar acesso ao backoffice pede a passkey de novo. | `RN-BKO-ACESSO-005`; `AdminChangeOperatorRoles`, `AdminInviteOperator` |
+| DEC-1017 | O bloqueio por senha errada é o do próprio Cognito. | `RN-BKO-ACESSO-009`; `AdminGetMyOperator`, `AdminListOperators` |
+| DEC-1018 | Convidar de novo o e-mail de um operador desativado o reativa. | `RF-BKO-ACESSO-006`; `AdminInviteOperator`; `servico-backoffice` |
+| DEC-1201 | O painel leva o operador ao login gerenciado e não repete as mensagens dele. | `RF-BKO-ACESSO-001`; tela `backoffice/Entrar`; `web-admin-app` |
 | DEC-1040 | O aviso de cookies da landing não cobre a chamada principal. No computador (janela a partir de 840 px), vai para o canto inferior direito, sobre a ilustração. No celular e em… | DIV-176; RF-LND-COOKIES-001 C02; `ConsentBanner`; telas da landing com o estado `consentimento`; fluxo… |
 | DEC-1041 | O aviso de cookies fica no canto direito também nas páginas com a ação principal à direita. | DEC-1040; RF-LND-COOKIES-001; `Landing404`, `LandingExcluirConta`, `LandingListaDeEspera`, `ConviteWeb`;… |
 | DEC-1185 | A marcação "No cardápio" é um registro da família à parte do alimento | `CMD-SetFoodMenuMeals`, `QRY-GetFood`, `QRY-GetWeeklyMenu`, `QRY-GetFoodDiary`; RF-ALI-ALIMENTO-019; RN-ALI-ALIMENTO-021 |
+| DEC-1186 | O "Fechar" de um aviso do cardápio vale para uma versão do cardápio | `CMD-DismissMenuWarnings`, `QRY-GetWeeklyMenu`; RF-ALI-CARDAPIO-009; RN-ALI-CARDAPIO-015 |
+| DEC-1240 | O produto ganha um módulo de tarefas e calendário da família, com requisitos, RNFs e ADRs próprios. Um aplicativo de calendário familiar serve de inspiração de comportamento;… | `01-requisitos-funcionais/08-tarefas-e-calendario` |
+| DEC-1241 | Rotina não acumula e não tem cobrança. | `RN-TAR-ROTINA-004`, `-005`; `RF-TAR-ROTINA-002`; ADR-0087 |
+| DEC-1242 | Tarefa doméstica (chore) fica pendente até ser terminada ou até um novo ciclo começar | `RN-TAR-CHORE-005`, `-008`, `-009`; `RF-TAR-CHORE-002`, `-003`; ADR-0087 |
+| DEC-1243 | Tarefas e calendário são um módulo só, com dois destinos na navegação | `01-requisitos-funcionais/08-tarefas-e-calendario`; `RF-APP-NAV-001` |
+| DEC-1244 | Horários em UTC e "hoje" definido pelo cliente. | `RN-TAR-QUADRO-002`, `-004`; `RN-TAR-CHORE-009`; `RN-TAR-CALENDARIO-003`; `RN-INI-RESUMO-003`; ADR-0087; RNF-I18N-011 |
+| DEC-1245 | Concluir todas as tarefas do dia gera um evento e uma animação de comemoração | `RF-TAR-QUADRO-010`, `RN-TAR-QUADRO-018` |
+| DEC-1246 | O que depende da conta Apple espera por ela. | ADR-0071, ADR-0088, ADR-0089; `BL-IDF-AUTH-04`; EP-27 |
+| DEC-1247 | O módulo 08 inclui estrelas, recompensas, acompanhamento de hábito e cronômetro | `01-requisitos-funcionais/08-tarefas-e-calendario`; INI-P-14; ADR-0090 |
+| DEC-1248 | Rodada r03 do módulo 08 aprovada inteira: | `01-requisitos-funcionais/08-tarefas-e-calendario`; ADR-0071; ADR-0078; ADR-0086 a ADR-0090 |
 
-## Decisões de implementação temporárias abertas (66)
+## Decisões de implementação temporárias abertas (67)
 
 Saem para o arquivo quando o gatilho é atingido (`decisoes.py arquivar`).
 
@@ -318,6 +337,7 @@ Saem para o arquivo quando o gatilho é atingido (`decisoes.py arquivar`).
 | DEC-310 | módulo 07 fechado | Módulo 07: não há tela aprovada do Início do adulto. Desenhar o protótipo `Inicio` em `05-design/telas/1-rascunho/inicio/` a partir do… |
 | DEC-312 | dev com o destino Mais | `RF-INI-ATALHO-003` C01 ("Destinos em 'Mais' viram atalhos") sai do E2E: o dev tem cinco destinos, sem "Mais" não há atalho padrão. A… |
 | DEC-313 | módulo 07 fechado | A InicioDependente (`RF-IDF-MEMBRO-005`, adiada pela `DEC-020`) é construída e capturada no fim da implementação do 07, depois do Início do… |
+| DEC-319 | o painel do Início entrar no Android e no iPhone | O painel substitui a tela `Inicio` no web (como a INI-P-25 se registra). |
 | DEC-330 | módulo 02 fechado | (A faixa DEC-100 a DEC-119 do PR 67 está cheia; DEC-330 a DEC-349 ficam para o módulo 02.) O módulo 02 entra na `main` sem passar no G0,… |
 | DEC-336 | módulo 02 fechado | Alimentação visível em dev, mesmo parcial. |
 | DEC-338 | code review cr01 encerrado | Correções do code review cr01 no servico-alimentacao (ALI-001, -003, -004, -006, -007, -011). |
@@ -352,15 +372,15 @@ Saem para o arquivo quando o gatilho é atingido (`decisoes.py arquivar`).
 | DEC-746 | o PR do Diário primeiro no web entrar na main | Guia do cardápio no web: exceção do portão para o Cardápio vazio no web largo. |
 | DEC-747 | o código da r19 no web entrar na main | Detalhe de alimento do catálogo base no web largo: exceção renovada para o protótipo da r19. |
 | DEC-748 | a meta sugerida no Android e no iPhone | Meta sugerida adiada só nos apps. |
-| DEC-750 | a suíte E2E do 02 passar contra dev depois do deploy do PR 421 | PR 421 (DIV-186 no web): exceção do portão só para a suíte E2E do 02. |
 | DEC-812 | o PR da biblioteca da r31 | Adiamento do C07 do RF-SAU-EXERCICIO-001 (filtros recolhidos) no iPhone e no web até o PR da biblioteca da r31. |
 | DEC-931 | as jornadas 12 do 03 e 01 do 00 passarem contra dev depois do deploy do PR 392 | O PR 392 entra com o portão bloqueado só pela suíte E2E do 03 no web. |
 | DEC-932 | a jornada 12 do 03 passar contra dev depois do deploy do PR 396 | O PR 396 entra com o portão bloqueado só pela jornada 12 do 03 no web. |
 | DEC-946 | o código dos RFs citados entrar com as provas | Exceção do portão de código só para o PR 405 (telas, contratos e specs do MCP para membros). |
 | DEC-1012 | o domínio próprio `auth.admin` | O pool dos operadores começa só em dev e com o domínio de prefixo do Cognito |
+| DEC-1014 | `RF-BKO-AUDIT-003` | A trilha do backoffice começa numa tabela da conta do ambiente |
 | DEC-1019 | o código dos RFs citados entrar com as provas | Exceção do portão de código só para o PR 437 (pacote do módulo 05). |
 
-## ADRs aprovados e propostos (80)
+## ADRs aprovados e propostos (85)
 
 ADRs são perenes: deixam de valer só pelo status (substituído ou rejeitado), no próprio arquivo.
 
@@ -446,3 +466,8 @@ ADRs são perenes: deixam de valer só pelo status (substituído ou rejeitado), 
 | [ADR-0082 — Idioma e unidades nas preferências do membro](../03-arquitetura/01-sistema/02-decisoes-adr/0082-idioma-e-unidades-nas-preferencias-do-membro.md) | aprovado |
 | [ADR-0084 — Servidor MCP para membros: componente próprio, acesso liberado membro a membro e token derivado](../03-arquitetura/01-sistema/02-decisoes-adr/0084-servidor-mcp-para-membros.md) | aprovado |
 | [ADR-0085 — E2E do MCP para membros e do assistente, isolados do app](../03-arquitetura/01-sistema/02-decisoes-adr/0085-e2e-do-mcp-e-do-assistente-sem-o-app.md) | aprovado |
+| [ADR-0086 — Serviço único para tarefas e calendário](../03-arquitetura/01-sistema/02-decisoes-adr/0086-servico-de-tarefas-e-calendario.md) | aprovado |
+| [ADR-0087 — Repetição e ocorrências calculadas na leitura](../03-arquitetura/01-sistema/02-decisoes-adr/0087-recorrencia-e-ocorrencias-calculadas-na-leitura.md) | aprovado |
+| [ADR-0088 — Agendas externas somente leitura, por conta Google e por link](../03-arquitetura/01-sistema/02-decisoes-adr/0088-agendas-externas-somente-leitura.md) | aprovado |
+| [ADR-0089 — Lembretes e notificações como recurso comum](../03-arquitetura/01-sistema/02-decisoes-adr/0089-lembretes-e-notificacoes-como-recurso-comum.md) | aprovado |
+| [ADR-0090 — Estrelas como extrato e hábitos calculados na leitura](../03-arquitetura/01-sistema/02-decisoes-adr/0090-estrelas-como-extrato-e-habitos-na-leitura.md) | aprovado |

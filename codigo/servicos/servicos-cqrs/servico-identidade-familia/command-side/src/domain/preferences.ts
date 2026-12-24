@@ -1,6 +1,7 @@
 // Preferences of the account owner (ADR-0070, DEC-311): navigation order (RN-APP-NAV-013), Home shortcuts
 // (RN-INI-ATALHO-002), first steps dismissed (RN-INI-PASSOS-003), dismissed Home notices (RN-INI-RESUMO-010) and, since
 // ADR-0082, the app language (RN-IDF-MEMBRO-015) and the units of measure (RN-IDF-MEMBRO-017, -018).
+// Since module 07 r11, also the best streak of the Home (RN-INI-PAINEL-009), the one field where the largest value stays.
 // They follow the ADR-0042 preference pattern: the device applies them at once and sends them later, so the latest
 // change wins, field by field, by the time the device recorded it.
 
@@ -36,6 +37,7 @@ export interface MemberPreferences {
   readonly firstStepsDismissed?: Timed<boolean> | undefined;
   readonly language?: Timed<AppLanguage | null> | undefined;
   readonly units?: Timed<UnitChoice | null> | undefined;
+  readonly homeBestStreak?: Timed<number> | undefined;
   readonly notices?: ReadonlyArray<NoticeState> | undefined;
 }
 
@@ -45,13 +47,14 @@ export interface PreferencesUpdate {
   readonly firstStepsDismissed?: Timed<boolean> | undefined;
   readonly language?: Timed<AppLanguage | null> | undefined;
   readonly units?: Timed<UnitChoice | null> | undefined;
+  readonly homeBestStreak?: Timed<number> | undefined;
   readonly notices?: ReadonlyArray<NoticeState> | undefined;
 }
 
-/** The fields kept as one timed value each (notices are kept per key). */
+/** The fields where the latest change wins (notices are kept per key, and the best streak by its value). */
 export const TIMED_FIELDS = ['navigationOrder', 'homeShortcuts', 'firstStepsDismissed', 'language', 'units'] as const;
 
-export type PreferenceField = (typeof TIMED_FIELDS)[number] | 'dismissedNotices';
+export type PreferenceField = (typeof TIMED_FIELDS)[number] | 'homeBestStreak' | 'dismissedNotices';
 
 /** Notice keys kept per account (the most recent changes). */
 export const MAX_NOTICE_KEYS = 50;
@@ -66,7 +69,8 @@ const newer = <T>(current: Timed<T> | undefined, incoming: Timed<T> | undefined)
   !!incoming && (!current || time(incoming.updatedAt) > time(current.updatedAt));
 
 /**
- * Applies an update to the stored preferences: the latest wins per field and, for notices, per key. Returns the new
+ * Applies an update to the stored preferences: the latest wins per field and, for notices, per key; of two best streaks
+ * the largest stays, whichever device sent it last (INI-P-21). Returns the new
  * preferences and the fields that actually changed (empty: nothing to store, no event).
  */
 export const mergePreferences = (
@@ -83,6 +87,12 @@ export const mergePreferences = (
       next = { ...next, [field]: { value: incoming.value, updatedAt: incoming.updatedAt } };
       changed.push(field);
     }
+  }
+
+  const streak = update.homeBestStreak;
+  if (streak && streak.value > (base.homeBestStreak?.value ?? 0)) {
+    next = { ...next, homeBestStreak: { value: streak.value, updatedAt: streak.updatedAt } };
+    changed.push('homeBestStreak');
   }
 
   if (update.notices?.length) {
@@ -118,6 +128,7 @@ export const preferencesView = (preferences: MemberPreferences | undefined) => {
       : {}),
     ...(p.language ? { language: { value: p.language.value, updatedAt: p.language.updatedAt } } : {}),
     ...(p.units ? { units: { value: p.units.value, updatedAt: p.units.updatedAt } } : {}),
+    ...(p.homeBestStreak ? { homeBestStreak: { value: p.homeBestStreak.value, updatedAt: p.homeBestStreak.updatedAt } } : {}),
     dismissedNotices: (p.notices ?? [])
       .filter((notice) => notice.dismissed)
       .map((notice) => ({ key: notice.key, dismissedAt: notice.updatedAt })),

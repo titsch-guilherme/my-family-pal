@@ -13,6 +13,7 @@ import DeleteFood from '@mfp/contracts/nutrition/commands/DeleteFood.v1.json' wi
 import SetFoodAllergens from '@mfp/contracts/nutrition/commands/SetFoodAllergens.v1.json' with { type: 'json' };
 import ApproveWeeklyMenu from '@mfp/contracts/nutrition/commands/ApproveWeeklyMenu.v1.json' with { type: 'json' };
 import SetFoodMenuMeals from '@mfp/contracts/nutrition/commands/SetFoodMenuMeals.v1.json' with { type: 'json' };
+import DismissMenuWarnings from '@mfp/contracts/nutrition/commands/DismissMenuWarnings.v1.json' with { type: 'json' };
 import DismissMenuSetupGuide from '@mfp/contracts/nutrition/commands/DismissMenuSetupGuide.v1.json' with { type: 'json' };
 import DuplicateMeal from '@mfp/contracts/nutrition/commands/DuplicateMeal.v1.json' with { type: 'json' };
 import DuplicateWeeklyMenu from '@mfp/contracts/nutrition/commands/DuplicateWeeklyMenu.v1.json' with { type: 'json' };
@@ -37,7 +38,7 @@ import type {
 import type { CopyDiaryMealBody, DiaryCommands, EntryRef, LogFoodBody, LogPlannedMealBody, SetFavoriteItemBody, UpdateDiaryEntryBody } from '../../../application/diary-commands.ts';
 import type { MemberCommands, MemberRef, SetDietaryRestrictionsBody, SetMemberMacroTargetsBody } from '../../../application/member-commands.ts';
 import type { CreateRecipeBody, RecipeCommands, RecipeRef, UpdateRecipeBody } from '../../../application/recipe-commands.ts';
-import type { DuplicateMealBody, DuplicateWeeklyMenuBody, GenerateWeeklyMenuBody, MenuCommands, MenuRef, UpdateMenuMealBody } from '../../../application/menu-commands.ts';
+import type { DismissMenuWarningsBody, DuplicateMealBody, DuplicateWeeklyMenuBody, GenerateWeeklyMenuBody, MenuCommands, MenuRef, UpdateMenuMealBody } from '../../../application/menu-commands.ts';
 import type { CommandEnvelope } from '../../../application/run.ts';
 import { timeZoneOf } from '../../../domain/local-date.ts';
 import { API_MAJOR, SERVICE_SLUG } from '../../../service-info.ts';
@@ -87,6 +88,7 @@ export const registerCommandRoutes = (app: ServiceApp, handlers: CommandHandlers
   command<UpdateMenuMealBody>('UpdateMenuMeal', UpdateMenuMeal, handlers.updateMenuMeal);
   command<MenuRef>('ApproveWeeklyMenu', ApproveWeeklyMenu, handlers.approveWeeklyMenu);
   command<{ familyId: string }>('DismissMenuSetupGuide', DismissMenuSetupGuide, handlers.dismissMenuSetupGuide);
+  command<DismissMenuWarningsBody>('DismissMenuWarnings', DismissMenuWarnings, handlers.dismissMenuWarnings);
   command<DuplicateMealBody>('DuplicateMeal', DuplicateMeal, handlers.duplicateMeal);
   command<DuplicateWeeklyMenuBody>('DuplicateWeeklyMenu', DuplicateWeeklyMenu, handlers.duplicateWeeklyMenu);
   command<SetDietaryRestrictionsBody>('SetDietaryRestrictions', SetDietaryRestrictions, handlers.setDietaryRestrictions);
