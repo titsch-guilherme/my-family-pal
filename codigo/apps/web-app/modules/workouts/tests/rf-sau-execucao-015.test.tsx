@@ -3,7 +3,7 @@
 import { parseRuntimeConfig } from '@mfp/web-config';
 import { createWebRuntime } from '@mfp/web-runtime';
 import { WebRuntimeProvider } from '@mfp/web-runtime/react';
-import { act, cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
+import { act, cleanup, configure, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { MemoryRouter, useLocation } from 'react-router';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { GUILHERME, MARINA, NOW, THEO } from '../src/adapters/outbound/fake-household.ts';
@@ -49,8 +49,9 @@ afterEach(() => {
   vi.useRealTimers();
 });
 
-// The card counts once a second, which is also how long waitFor waits by default: on a busy machine it gave up first.
-const NEXT_TICK = { timeout: 5_000 };
+// The card counts once a second, which is also how long `waitFor` and `findBy…` wait by default: on a busy machine they
+// gave up first. Same time as the screen tests (harness.tsx).
+configure({ asyncUtilTimeout: 5_000 });
 
 describe('RF-SAU-EXECUCAO-015', () => {
   it('[RF-SAU-EXECUCAO-015] C01 Cartão Continuar', async () => {
@@ -85,9 +86,9 @@ describe('RF-SAU-EXECUCAO-015', () => {
     expect(bar.textContent).toContain('Descanso 0:45 · Exercício 3 de 7');
     // The time goes on without opening the workout, and the workout's own comes back when the rest ends.
     fake.state.household.now = NOW + 10_000;
-    await waitFor(() => expect(bar.textContent).toContain('Descanso 0:35'), NEXT_TICK);
+    await waitFor(() => expect(bar.textContent).toContain('Descanso 0:35'));
     fake.state.household.now = NOW + 46_000;
-    await waitFor(() => expect(bar.textContent).toContain('12:50 · Exercício 3 de 7'), NEXT_TICK);
+    await waitFor(() => expect(bar.textContent).toContain('12:50 · Exercício 3 de 7'));
   });
 
   it('[RF-SAU-EXECUCAO-015] C03 com só o descanso pausado, o cartão mostra o tempo do treino, que segue correndo', async () => {
