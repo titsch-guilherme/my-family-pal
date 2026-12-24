@@ -1,7 +1,7 @@
 {
   "modulo": "05-backoffice",
-  "sha": "3f8f1d1f9",
-  "gerado_em": "2026-12-24T12:57:58",
+  "sha": "c4bf648f6",
+  "gerado_em": "2026-12-24T16:49:21",
   "tamanhos": [
     "compact",
     "medium",
@@ -80,9 +80,11 @@
     "FichaFamilia": {
       "prototipo": "05-design/telas/3-aprovado/backoffice/FichaFamilia/FichaFamilia.dc.html",
       "etapa": "3-aprovado",
-      "hash": "844ffc4df0d57d5f",
+      "hash": "1a146ea54d55e77a",
       "estados": [
         "ficha",
+        "motivo",
+        "semAdministrador",
         "membro",
         "revelar",
         "revelado",
@@ -102,12 +104,12 @@
         "retomarAssistente",
         "pausaSuporte"
       ],
-      "renderizacoes": 76,
+      "renderizacoes": 84,
       "achados": [],
       "aceitos": [],
       "textos_fora": [],
       "textos": {
-        "catalogo": 153,
+        "catalogo": 154,
         "dado": 10,
         "fora": 0
       },
@@ -116,9 +118,10 @@
     "FichaUsuario": {
       "prototipo": "05-design/telas/3-aprovado/backoffice/FichaUsuario/FichaUsuario.dc.html",
       "etapa": "3-aprovado",
-      "hash": "84bc558a04100204",
+      "hash": "fd40ed3c977efed5",
       "estados": [
         "ficha",
+        "motivo",
         "confirmarBloqueio",
         "bloqueado",
         "confirmarDesbloqueio",
@@ -135,12 +138,12 @@
         "mcpDependente",
         "mcpSuporte"
       ],
-      "renderizacoes": 64,
+      "renderizacoes": 68,
       "achados": [],
       "aceitos": [],
       "textos_fora": [],
       "textos": {
-        "catalogo": 119,
+        "catalogo": 122,
         "dado": 12,
         "fora": 0
       },
@@ -257,8 +260,8 @@
   },
   "resumo": {
     "telas": 9,
-    "estados": 92,
-    "renderizacoes": 368,
+    "estados": 95,
+    "renderizacoes": 380,
     "bloqueios": 0,
     "aceitos": 0,
     "por_checagem": {
@@ -269,7 +272,7 @@
       "estado": 0
     },
     "textos": {
-      "catalogo": 868,
+      "catalogo": 872,
       "dado": 62,
       "fora": 0
     }
