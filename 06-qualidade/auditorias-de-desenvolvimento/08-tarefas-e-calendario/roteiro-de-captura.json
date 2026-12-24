@@ -518,10 +518,15 @@
         "ios"
       ],
       "web": {
-        "rota": "tasks/box?state=lista",
+        "rota": "tasks/box",
         "tamanhos": [
           "compact",
           "large"
+        ],
+        "passos": [
+          {
+            "esperar": "Preparar a mala da escola"
+          }
         ]
       },
       "como_chegar": "Modelos da família"
@@ -546,6 +551,11 @@
         "rota": "tasks/box?state=vazia",
         "tamanhos": [
           "compact"
+        ],
+        "passos": [
+          {
+            "esperar": "Guarde o que"
+          }
         ]
       },
       "como_chegar": "Caixa vazia: como guardar o primeiro"
@@ -567,9 +577,29 @@
         "ios"
       ],
       "web": {
-        "rota": "tasks/box?state=guardada",
+        "rota": "tasks",
         "tamanhos": [
           "compact"
+        ],
+        "passos": [
+          {
+            "esperar": "Levar o lixo"
+          },
+          {
+            "clicar": "Levar o lixo"
+          },
+          {
+            "pausa": 300
+          },
+          {
+            "clicar": "Guardar na caixa"
+          },
+          {
+            "esperar": "está na caixa"
+          },
+          {
+            "esperar": "Preparar a mala da escola"
+          }
         ]
       },
       "como_chegar": "Modelo guardado"
@@ -591,9 +621,20 @@
         "ios"
       ],
       "web": {
-        "rota": "tasks/box?state=acoes",
+        "rota": "tasks/box",
         "tamanhos": [
           "compact"
+        ],
+        "passos": [
+          {
+            "esperar": "Preparar a mala da escola"
+          },
+          {
+            "clicar": "Opções de Preparar a mala da escola"
+          },
+          {
+            "pausa": 300
+          }
         ]
       },
       "como_chegar": "Opções do modelo"
@@ -615,9 +656,17 @@
         "ios"
       ],
       "web": {
-        "rota": "tasks/box?state=editar",
+        "rota": "tasks/box/m-1/edit",
         "tamanhos": [
           "compact"
+        ],
+        "passos": [
+          {
+            "esperar": "Salvar"
+          },
+          {
+            "pausa": 300
+          }
         ]
       },
       "como_chegar": "Mudar o modelo"
@@ -639,9 +688,23 @@
         "ios"
       ],
       "web": {
-        "rota": "tasks/box?state=excluir",
+        "rota": "tasks/box",
         "tamanhos": [
           "compact"
+        ],
+        "passos": [
+          {
+            "esperar": "Preparar a mala da escola"
+          },
+          {
+            "clicar": "Opções de Preparar a mala da escola"
+          },
+          {
+            "clicar": "Excluir modelo"
+          },
+          {
+            "pausa": 300
+          }
         ]
       },
       "como_chegar": "Excluir o modelo"
@@ -663,9 +726,33 @@
         "ios"
       ],
       "web": {
-        "rota": "tasks/box?state=excluido",
+        "rota": "tasks/box",
         "tamanhos": [
           "compact"
+        ],
+        "passos": [
+          {
+            "esperar": "Preparar a mala da escola"
+          },
+          {
+            "clicar": "Opções de Preparar a mala da escola"
+          },
+          {
+            "clicar": "Excluir modelo"
+          },
+          {
+            "pausa": 300
+          },
+          {
+            "clicar": {
+              "texto": "Excluir modelo",
+              "papel": "button",
+              "exato": true
+            }
+          },
+          {
+            "esperar": "Modelo excluído"
+          }
         ]
       },
       "como_chegar": "Modelo excluído"
@@ -1316,10 +1403,15 @@
         "ios"
       ],
       "web": {
-        "rota": "tasks/timer?state=pronto",
+        "rota": "tasks/s-dentes/timer?task=s-dentes:2026-12-08:theo:evening&state=pronto",
         "tamanhos": [
           "compact",
           "large"
+        ],
+        "passos": [
+          {
+            "esperar": "Começar"
+          }
         ]
       },
       "como_chegar": "Pronto para começar"
@@ -1341,9 +1433,14 @@
         "ios"
       ],
       "web": {
-        "rota": "tasks/timer?state=contando",
+        "rota": "tasks/s-dentes/timer?task=s-dentes:2026-12-08:theo:evening&state=contando",
         "tamanhos": [
           "compact"
+        ],
+        "passos": [
+          {
+            "esperar": "Pausar"
+          }
         ]
       },
       "como_chegar": "Contando até o fim"
@@ -1365,9 +1462,14 @@
         "ios"
       ],
       "web": {
-        "rota": "tasks/timer?state=pausado",
+        "rota": "tasks/s-dentes/timer?task=s-dentes:2026-12-08:theo:evening&state=pausado",
         "tamanhos": [
           "compact"
+        ],
+        "passos": [
+          {
+            "esperar": "Retomar"
+          }
         ]
       },
       "como_chegar": "Em pausa"
@@ -1390,9 +1492,14 @@
         "ios"
       ],
       "web": {
-        "rota": "tasks/timer?state=fim",
+        "rota": "tasks/s-dentes/timer?task=s-dentes:2026-12-08:theo:evening&state=fim",
         "tamanhos": [
           "compact"
+        ],
+        "passos": [
+          {
+            "esperar": "tempo encerrado"
+          }
         ]
       },
       "como_chegar": "O tempo acabou: oferece marcar, não marca sozinho"
@@ -1414,9 +1521,14 @@
         "ios"
       ],
       "web": {
-        "rota": "tasks/timer?state=semDuracao",
+        "rota": "tasks/s-lixo/timer?task=s-lixo:2026-12-08:guilherme&state=semDuracao",
         "tamanhos": [
           "compact"
+        ],
+        "passos": [
+          {
+            "esperar": "Pausar"
+          }
         ]
       },
       "como_chegar": "Tarefa sem duração: conta para a frente"
@@ -1438,10 +1550,16 @@
         "ios"
       ],
       "web": {
-        "rota": "tasks/timer?state=semMovimento",
+        "rota": "tasks/s-dentes/timer?task=s-dentes:2026-12-08:theo:evening&state=semMovimento",
         "tamanhos": [
           "compact"
-        ]
+        ],
+        "passos": [
+          {
+            "esperar": "Pausar"
+          }
+        ],
+        "movimento_reduzido": true
       },
       "como_chegar": "Movimento reduzido: só números"
     },
@@ -1460,9 +1578,27 @@
         "ios"
       ],
       "web": {
-        "rota": "tasks/timer?state=semConexao",
+        "rota": "tasks/s-dentes/timer?task=s-dentes:2026-12-08:theo:evening&state=semConexao",
         "tamanhos": [
           "compact"
+        ],
+        "passos": [
+          {
+            "esperar": "Pausar"
+          },
+          {
+            "offline": true
+          },
+          {
+            "clicar": {
+              "texto": "Marcar como feita",
+              "papel": "button",
+              "exato": true
+            }
+          },
+          {
+            "esperar": "é preciso estar online"
+          }
         ]
       },
       "como_chegar": "Marcar sem conexão: explica e não marca"
@@ -1489,10 +1625,15 @@
         "ios"
       ],
       "web": {
-        "rota": "tasks/stars?state=saldo",
+        "rota": "tasks/stars?member=lia&state=saldo",
         "tamanhos": [
           "compact",
           "large"
+        ],
+        "passos": [
+          {
+            "esperar": "Histórico"
+          }
         ]
       },
       "como_chegar": "Saldo e histórico da Lia"
@@ -1514,9 +1655,14 @@
         "ios"
       ],
       "web": {
-        "rota": "tasks/stars?state=reservadas",
+        "rota": "tasks/stars?member=theo&state=reservadas",
         "tamanhos": [
           "compact"
+        ],
+        "passos": [
+          {
+            "esperar": "Histórico"
+          }
         ]
       },
       "como_chegar": "Theo, com estrelas reservadas num pedido"
@@ -1538,9 +1684,14 @@
         "ios"
       ],
       "web": {
-        "rota": "tasks/stars?state=negativo",
+        "rota": "tasks/stars?member=marina&state=negativo",
         "tamanhos": [
           "compact"
+        ],
+        "passos": [
+          {
+            "esperar": "Histórico"
+          }
         ]
       },
       "como_chegar": "Saldo negativo depois de desmarcar"
@@ -1560,9 +1711,14 @@
         "ios"
       ],
       "web": {
-        "rota": "tasks/stars?state=semEstrelas",
+        "rota": "tasks/stars",
         "tamanhos": [
           "compact"
+        ],
+        "passos": [
+          {
+            "esperar": "Nenhuma estrela"
+          }
         ]
       },
       "como_chegar": "Membro ainda sem estrelas"
@@ -1584,9 +1740,57 @@
         "ios"
       ],
       "web": {
-        "rota": "tasks/stars?state=ajustar",
+        "rota": "tasks/stars?member=theo&state=ajustar",
         "tamanhos": [
           "compact"
+        ],
+        "passos": [
+          {
+            "esperar": "Histórico"
+          },
+          {
+            "clicar": "Ajustar"
+          },
+          {
+            "pausa": 300
+          },
+          {
+            "clicar": {
+              "texto": "Mais uma",
+              "papel": "button",
+              "exato": true
+            }
+          },
+          {
+            "clicar": {
+              "texto": "Mais uma",
+              "papel": "button",
+              "exato": true
+            }
+          },
+          {
+            "clicar": {
+              "texto": "Mais uma",
+              "papel": "button",
+              "exato": true
+            }
+          },
+          {
+            "clicar": {
+              "texto": "Mais uma",
+              "papel": "button",
+              "exato": true
+            }
+          },
+          {
+            "preencher": {
+              "campo": "Motivo",
+              "valor": "Ajudou a avó"
+            }
+          },
+          {
+            "desfocar": true
+          }
         ]
       },
       "como_chegar": "Ajustar: dar ou tirar, com motivo"
@@ -1606,9 +1810,58 @@
         "ios"
       ],
       "web": {
-        "rota": "tasks/stars?state=ajustarErro",
+        "rota": "tasks/stars?member=theo&state=ajustarErro",
         "tamanhos": [
           "compact"
+        ],
+        "passos": [
+          {
+            "esperar": "Histórico"
+          },
+          {
+            "clicar": "Ajustar"
+          },
+          {
+            "pausa": 300
+          },
+          {
+            "clicar": {
+              "texto": "Mais uma",
+              "papel": "button",
+              "exato": true
+            }
+          },
+          {
+            "clicar": {
+              "texto": "Mais uma",
+              "papel": "button",
+              "exato": true
+            }
+          },
+          {
+            "clicar": {
+              "texto": "Mais uma",
+              "papel": "button",
+              "exato": true
+            }
+          },
+          {
+            "clicar": {
+              "texto": "Mais uma",
+              "papel": "button",
+              "exato": true
+            }
+          },
+          {
+            "clicar": {
+              "texto": "Dar 5 estrelas",
+              "papel": "button",
+              "exato": true
+            }
+          },
+          {
+            "desfocar": true
+          }
         ]
       },
       "como_chegar": "Ajustar sem motivo"
@@ -1630,9 +1883,64 @@
         "ios"
       ],
       "web": {
-        "rota": "tasks/stars?state=ajustado",
+        "rota": "tasks/stars?member=theo&state=ajustar",
         "tamanhos": [
           "compact"
+        ],
+        "passos": [
+          {
+            "esperar": "Histórico"
+          },
+          {
+            "clicar": "Ajustar"
+          },
+          {
+            "pausa": 300
+          },
+          {
+            "clicar": {
+              "texto": "Mais uma",
+              "papel": "button",
+              "exato": true
+            }
+          },
+          {
+            "clicar": {
+              "texto": "Mais uma",
+              "papel": "button",
+              "exato": true
+            }
+          },
+          {
+            "clicar": {
+              "texto": "Mais uma",
+              "papel": "button",
+              "exato": true
+            }
+          },
+          {
+            "clicar": {
+              "texto": "Mais uma",
+              "papel": "button",
+              "exato": true
+            }
+          },
+          {
+            "preencher": {
+              "campo": "Motivo",
+              "valor": "Ajudou a avó"
+            }
+          },
+          {
+            "clicar": {
+              "texto": "Dar 5 estrelas",
+              "papel": "button",
+              "exato": true
+            }
+          },
+          {
+            "esperar": "Theo ganhou"
+          }
         ]
       },
       "como_chegar": "Ajuste no histórico, com o nome de quem fez"
@@ -1654,9 +1962,14 @@
         "ios"
       ],
       "web": {
-        "rota": "tasks/stars?state=dependente",
+        "rota": "tasks/stars?state=aguardando",
         "tamanhos": [
           "compact"
+        ],
+        "passos": [
+          {
+            "esperar": "Histórico"
+          }
         ]
       },
       "como_chegar": "Theo, com conta própria: só as dele"
@@ -1935,10 +2248,21 @@
         "ios"
       ],
       "web": {
-        "rota": "tasks/edit?state=rotina",
+        "rota": "tasks/new?type=routine",
         "tamanhos": [
           "compact",
           "large"
+        ],
+        "passos": [
+          {
+            "esperar": "Salvar"
+          },
+          {
+            "desfocar": true
+          },
+          {
+            "topo": true
+          }
         ]
       },
       "como_chegar": "Nova rotina"
@@ -1962,9 +2286,111 @@
         "ios"
       ],
       "web": {
-        "rota": "tasks/edit?state=rotinaPreenchida",
+        "rota": "tasks/new?type=routine",
         "tamanhos": [
           "compact"
+        ],
+        "passos": [
+          {
+            "esperar": "Salvar"
+          },
+          {
+            "preencher": {
+              "campo": "Título",
+              "valor": "Escovar os dentes"
+            }
+          },
+          {
+            "clicar": {
+              "texto": "Você",
+              "papel": "button",
+              "exato": true
+            }
+          },
+          {
+            "clicar": {
+              "texto": "Theo",
+              "papel": "button",
+              "exato": true
+            }
+          },
+          {
+            "clicar": {
+              "texto": "Lia",
+              "papel": "button",
+              "exato": true
+            }
+          },
+          {
+            "clicar": {
+              "texto": "Noite",
+              "papel": "button",
+              "exato": true
+            }
+          },
+          {
+            "clicar": {
+              "texto": "Sem fim",
+              "papel": "button",
+              "exato": true
+            }
+          },
+          {
+            "clicar": {
+              "texto": "Próximo mês",
+              "papel": "button",
+              "exato": true
+            }
+          },
+          {
+            "clicar": {
+              "texto": "Próximo mês",
+              "papel": "button",
+              "exato": true
+            }
+          },
+          {
+            "clicar": {
+              "texto": "Próximo mês",
+              "papel": "button",
+              "exato": true
+            }
+          },
+          {
+            "clicar": {
+              "texto": "Próximo mês",
+              "papel": "button",
+              "exato": true
+            }
+          },
+          {
+            "clicar": {
+              "texto": "Próximo mês",
+              "papel": "button",
+              "exato": true
+            }
+          },
+          {
+            "clicar": {
+              "texto": "Próximo mês",
+              "papel": "button",
+              "exato": true
+            }
+          },
+          {
+            "clicar": {
+              "texto": "30 de junho"
+            }
+          },
+          {
+            "clicar": "Usar "
+          },
+          {
+            "desfocar": true
+          },
+          {
+            "topo": true
+          }
         ]
       },
       "como_chegar": "Rotina de vários membros, em duas partes do dia e com fim"
@@ -1986,9 +2412,65 @@
         "ios"
       ],
       "web": {
-        "rota": "tasks/edit?state=rotinaErros",
+        "rota": "tasks/new?type=routine",
         "tamanhos": [
           "compact"
+        ],
+        "passos": [
+          {
+            "esperar": "Salvar"
+          },
+          {
+            "clicar": {
+              "texto": "semanas",
+              "papel": "button",
+              "exato": true
+            }
+          },
+          {
+            "clicar": {
+              "texto": "Terça-feira",
+              "papel": "button",
+              "exato": true
+            }
+          },
+          {
+            "clicar": {
+              "texto": "Segunda-feira",
+              "papel": "button",
+              "exato": true
+            }
+          },
+          {
+            "clicar": {
+              "texto": "Quarta-feira",
+              "papel": "button",
+              "exato": true
+            }
+          },
+          {
+            "clicar": {
+              "texto": "Manhã",
+              "papel": "button",
+              "exato": true
+            }
+          },
+          {
+            "clicar": {
+              "texto": "Salvar",
+              "papel": "button",
+              "exato": true
+            }
+          },
+          {
+            "pausa": 300
+          },
+          {
+            "desfocar": true
+          },
+          {
+            "topo": true
+          }
         ]
       },
       "como_chegar": "Campos que faltam"
@@ -2008,9 +2490,17 @@
         "ios"
       ],
       "web": {
-        "rota": "tasks/edit?state=icone",
+        "rota": "tasks/new?type=routine",
         "tamanhos": [
           "compact"
+        ],
+        "passos": [
+          {
+            "esperar": "Salvar"
+          },
+          {
+            "clicar": "Escolher o ícone"
+          }
         ]
       },
       "como_chegar": "Escolher o ícone"
@@ -2033,9 +2523,47 @@
         "ios"
       ],
       "web": {
-        "rota": "tasks/edit?state=mais",
+        "rota": "tasks/new?type=routine",
         "tamanhos": [
           "compact"
+        ],
+        "passos": [
+          {
+            "esperar": "Salvar"
+          },
+          {
+            "preencher": {
+              "campo": "Título",
+              "valor": "Arrumar a cama"
+            }
+          },
+          {
+            "clicar": "Mais opções"
+          },
+          {
+            "preencher": {
+              "campo": "Descrição (opcional)",
+              "valor": "Esticar o lençol e guardar o pijama."
+            }
+          },
+          {
+            "clicar": "Mais uma estrela"
+          },
+          {
+            "clicar": "Mais uma estrela"
+          },
+          {
+            "preencher": {
+              "campo": "Duração em minutos (opcional)",
+              "valor": "5"
+            }
+          },
+          {
+            "desfocar": true
+          },
+          {
+            "topo": true
+          }
         ]
       },
       "como_chegar": "Mais opções: descrição, estrelas e duração"
@@ -2058,10 +2586,33 @@
         "ios"
       ],
       "web": {
-        "rota": "tasks/edit?state=domestica",
+        "rota": "tasks/new?type=chore",
         "tamanhos": [
           "compact",
           "large"
+        ],
+        "passos": [
+          {
+            "esperar": "Salvar"
+          },
+          {
+            "preencher": {
+              "campo": "Título",
+              "valor": "Levar o lixo"
+            }
+          },
+          {
+            "preencher": {
+              "campo": "Hora (opcional)",
+              "valor": "18:30"
+            }
+          },
+          {
+            "desfocar": true
+          },
+          {
+            "topo": true
+          }
         ]
       },
       "como_chegar": "Nova tarefa doméstica, com data e hora"
@@ -2083,9 +2634,36 @@
         "ios"
       ],
       "web": {
-        "rota": "tasks/edit?state=semData",
+        "rota": "tasks/new?type=chore",
         "tamanhos": [
           "compact"
+        ],
+        "passos": [
+          {
+            "esperar": "Salvar"
+          },
+          {
+            "preencher": {
+              "campo": "Título",
+              "valor": "Consertar a porta"
+            }
+          },
+          {
+            "clicar": "Data (opcional)"
+          },
+          {
+            "clicar": {
+              "texto": "Sem data",
+              "papel": "button",
+              "exato": true
+            }
+          },
+          {
+            "desfocar": true
+          },
+          {
+            "topo": true
+          }
         ]
       },
       "como_chegar": "Sem data"
@@ -2107,9 +2685,90 @@
         "ios"
       ],
       "web": {
-        "rota": "tasks/edit?state=repetirData",
+        "rota": "tasks/new?type=chore",
         "tamanhos": [
           "compact"
+        ],
+        "passos": [
+          {
+            "esperar": "Salvar"
+          },
+          {
+            "preencher": {
+              "campo": "Título",
+              "valor": "Lavar o banheiro"
+            }
+          },
+          {
+            "clicar": {
+              "texto": "Você",
+              "papel": "button",
+              "exato": true
+            }
+          },
+          {
+            "clicar": {
+              "texto": "Marina",
+              "papel": "button",
+              "exato": true
+            }
+          },
+          {
+            "clicar": {
+              "texto": "Repetir",
+              "papel": "checkbox",
+              "exato": true
+            }
+          },
+          {
+            "clicar": {
+              "texto": "semanas",
+              "papel": "button",
+              "exato": true
+            }
+          },
+          {
+            "clicar": {
+              "texto": "Sem fim",
+              "papel": "button",
+              "exato": true
+            }
+          },
+          {
+            "clicar": {
+              "texto": "Próximo mês",
+              "papel": "button",
+              "exato": true
+            }
+          },
+          {
+            "clicar": {
+              "texto": "Próximo mês",
+              "papel": "button",
+              "exato": true
+            }
+          },
+          {
+            "clicar": {
+              "texto": "Próximo mês",
+              "papel": "button",
+              "exato": true
+            }
+          },
+          {
+            "clicar": {
+              "texto": "31 de março"
+            }
+          },
+          {
+            "clicar": "Usar "
+          },
+          {
+            "desfocar": true
+          },
+          {
+            "topo": true
+          }
         ]
       },
       "como_chegar": "Repetir pela data, com fim"
@@ -2132,9 +2791,60 @@
         "ios"
       ],
       "web": {
-        "rota": "tasks/edit?state=repetirConclusao",
+        "rota": "tasks/new?type=chore",
         "tamanhos": [
           "compact"
+        ],
+        "passos": [
+          {
+            "esperar": "Salvar"
+          },
+          {
+            "preencher": {
+              "campo": "Título",
+              "valor": "Trocar o filtro do ar"
+            }
+          },
+          {
+            "clicar": {
+              "texto": "Repetir",
+              "papel": "checkbox",
+              "exato": true
+            }
+          },
+          {
+            "clicar": {
+              "texto": "Depois de feita",
+              "papel": "button",
+              "exato": true
+            }
+          },
+          {
+            "clicar": {
+              "texto": "Após um tempo",
+              "papel": "button",
+              "exato": true
+            }
+          },
+          {
+            "clicar": {
+              "texto": "meses",
+              "papel": "button",
+              "exato": true
+            }
+          },
+          {
+            "clicar": "Aumentar"
+          },
+          {
+            "clicar": "Aumentar"
+          },
+          {
+            "desfocar": true
+          },
+          {
+            "topo": true
+          }
         ]
       },
       "como_chegar": "Repetir depois de feita"
@@ -2156,9 +2866,59 @@
         "ios"
       ],
       "web": {
-        "rota": "tasks/edit?state=livre",
+        "rota": "tasks/new?type=chore",
         "tamanhos": [
           "compact"
+        ],
+        "passos": [
+          {
+            "esperar": "Salvar"
+          },
+          {
+            "preencher": {
+              "campo": "Título",
+              "valor": "Regar as plantas"
+            }
+          },
+          {
+            "clicar": {
+              "texto": "Livre",
+              "papel": "button",
+              "exato": true
+            }
+          },
+          {
+            "preencher": {
+              "campo": "Hora (opcional)",
+              "valor": "09:00"
+            }
+          },
+          {
+            "clicar": {
+              "texto": "Repetir",
+              "papel": "checkbox",
+              "exato": true
+            }
+          },
+          {
+            "clicar": {
+              "texto": "dias",
+              "papel": "button",
+              "exato": true
+            }
+          },
+          {
+            "clicar": "Aumentar"
+          },
+          {
+            "clicar": "Aumentar"
+          },
+          {
+            "desfocar": true
+          },
+          {
+            "topo": true
+          }
         ]
       },
       "como_chegar": "Livre para qualquer um"
@@ -2180,9 +2940,53 @@
         "ios"
       ],
       "web": {
-        "rota": "tasks/edit?state=cadaUm",
+        "rota": "tasks/new?type=chore",
         "tamanhos": [
           "compact"
+        ],
+        "passos": [
+          {
+            "esperar": "Salvar"
+          },
+          {
+            "preencher": {
+              "campo": "Título",
+              "valor": "Arrumar o quarto"
+            }
+          },
+          {
+            "clicar": {
+              "texto": "Você",
+              "papel": "button",
+              "exato": true
+            }
+          },
+          {
+            "clicar": {
+              "texto": "Theo",
+              "papel": "button",
+              "exato": true
+            }
+          },
+          {
+            "clicar": {
+              "texto": "Lia",
+              "papel": "button",
+              "exato": true
+            }
+          },
+          {
+            "preencher": {
+              "campo": "Hora (opcional)",
+              "valor": "17:00"
+            }
+          },
+          {
+            "desfocar": true
+          },
+          {
+            "topo": true
+          }
         ]
       },
       "como_chegar": "Vários membros, uma para cada"
@@ -2204,9 +3008,72 @@
         "ios"
       ],
       "web": {
-        "rota": "tasks/edit?state=revezar",
+        "rota": "tasks/new?type=chore",
         "tamanhos": [
           "compact"
+        ],
+        "passos": [
+          {
+            "esperar": "Salvar"
+          },
+          {
+            "preencher": {
+              "campo": "Título",
+              "valor": "Lavar a louça"
+            }
+          },
+          {
+            "clicar": {
+              "texto": "Você",
+              "papel": "button",
+              "exato": true
+            }
+          },
+          {
+            "clicar": {
+              "texto": "Marina",
+              "papel": "button",
+              "exato": true
+            }
+          },
+          {
+            "clicar": {
+              "texto": "Você",
+              "papel": "button",
+              "exato": true
+            }
+          },
+          {
+            "clicar": {
+              "texto": "Revezar",
+              "papel": "button",
+              "exato": true
+            }
+          },
+          {
+            "clicar": {
+              "texto": "dias",
+              "papel": "button",
+              "exato": true
+            }
+          },
+          {
+            "clicar": "Data Hoje"
+          },
+          {
+            "clicar": {
+              "texto": "9 de dezembro"
+            }
+          },
+          {
+            "clicar": "Usar "
+          },
+          {
+            "desfocar": true
+          },
+          {
+            "topo": true
+          }
         ]
       },
       "como_chegar": "Revezamento, com a ordem"
@@ -2228,9 +3095,65 @@
         "ios"
       ],
       "web": {
-        "rota": "tasks/edit?state=domesticaErros",
+        "rota": "tasks/new?type=chore",
         "tamanhos": [
           "compact"
+        ],
+        "passos": [
+          {
+            "esperar": "Salvar"
+          },
+          {
+            "preencher": {
+              "campo": "Hora (opcional)",
+              "valor": "18:30"
+            }
+          },
+          {
+            "clicar": {
+              "texto": "Repetir",
+              "papel": "checkbox",
+              "exato": true
+            }
+          },
+          {
+            "clicar": {
+              "texto": "semanas",
+              "papel": "button",
+              "exato": true
+            }
+          },
+          {
+            "clicar": {
+              "texto": "Sem fim",
+              "papel": "button",
+              "exato": true
+            }
+          },
+          {
+            "clicar": {
+              "texto": " 1 de dezembro"
+            }
+          },
+          {
+            "clicar": "Usar "
+          },
+          {
+            "clicar": {
+              "texto": "Salvar",
+              "papel": "button",
+              "exato": true
+            }
+          },
+          {
+            "pausa": 300
+          },
+          {
+            "desfocar": true
+          },
+          {
+            "topo": true
+          }
         ]
       },
       "como_chegar": "Título vazio e fim antes do início"
@@ -2252,9 +3175,20 @@
         "ios"
       ],
       "web": {
-        "rota": "tasks/edit?state=doModelo",
+        "rota": "tasks/new?template=m-1",
         "tamanhos": [
           "compact"
+        ],
+        "passos": [
+          {
+            "esperar": "Salvar"
+          },
+          {
+            "desfocar": true
+          },
+          {
+            "topo": true
+          }
         ]
       },
       "como_chegar": "Aberto da caixa: preenchido, sem membro"
@@ -2276,9 +3210,45 @@
         "ios"
       ],
       "web": {
-        "rota": "tasks/edit?state=modeloRepetido",
+        "rota": "tasks/new?type=chore&state=modeloRepetido",
         "tamanhos": [
           "compact"
+        ],
+        "passos": [
+          {
+            "esperar": "Salvar"
+          },
+          {
+            "preencher": {
+              "campo": "Título",
+              "valor": "Levar o lixo"
+            }
+          },
+          {
+            "preencher": {
+              "campo": "Hora (opcional)",
+              "valor": "18:30"
+            }
+          },
+          {
+            "clicar": {
+              "texto": "Guardar na caixa",
+              "papel": "checkbox"
+            }
+          },
+          {
+            "clicar": {
+              "texto": "Salvar",
+              "papel": "button",
+              "exato": true
+            }
+          },
+          {
+            "pausa": 500
+          },
+          {
+            "topo": true
+          }
         ]
       },
       "como_chegar": "Já existe um modelo com esse nome"
@@ -2298,9 +3268,42 @@
         "ios"
       ],
       "web": {
-        "rota": "tasks/edit?state=caixaCheia",
+        "rota": "tasks/new?type=chore&state=caixaCheia",
         "tamanhos": [
           "compact"
+        ],
+        "passos": [
+          {
+            "esperar": "Salvar"
+          },
+          {
+            "preencher": {
+              "campo": "Título",
+              "valor": "Levar o lixo"
+            }
+          },
+          {
+            "preencher": {
+              "campo": "Hora (opcional)",
+              "valor": "18:30"
+            }
+          },
+          {
+            "clicar": {
+              "texto": "Guardar na caixa",
+              "papel": "checkbox"
+            }
+          },
+          {
+            "clicar": {
+              "texto": "Salvar",
+              "papel": "button",
+              "exato": true
+            }
+          },
+          {
+            "pausa": 500
+          }
         ]
       },
       "como_chegar": "A caixa está cheia: a tarefa é criada"
@@ -2320,9 +3323,26 @@
         "ios"
       ],
       "web": {
-        "rota": "tasks/edit?state=editar",
+        "rota": "tasks/s-lixo/edit?task=s-lixo:2026-12-08:guilherme",
         "tamanhos": [
           "compact"
+        ],
+        "passos": [
+          {
+            "esperar": "Salvar"
+          },
+          {
+            "preencher": {
+              "campo": "Hora (opcional)",
+              "valor": "20:00"
+            }
+          },
+          {
+            "desfocar": true
+          },
+          {
+            "topo": true
+          }
         ]
       },
       "como_chegar": "Editar"
@@ -2345,9 +3365,30 @@
         "ios"
       ],
       "web": {
-        "rota": "tasks/edit?state=alcance",
+        "rota": "tasks/s-lixo/edit?task=s-lixo:2026-12-08:guilherme",
         "tamanhos": [
           "compact"
+        ],
+        "passos": [
+          {
+            "esperar": "Salvar"
+          },
+          {
+            "preencher": {
+              "campo": "Hora (opcional)",
+              "valor": "20:00"
+            }
+          },
+          {
+            "clicar": {
+              "texto": "Salvar",
+              "papel": "button",
+              "exato": true
+            }
+          },
+          {
+            "pausa": 300
+          }
         ]
       },
       "como_chegar": "Editar: só esta ou esta e as próximas"
@@ -2369,9 +3410,33 @@
         "ios"
       ],
       "web": {
-        "rota": "tasks/edit?state=alcanceRepeticao",
+        "rota": "tasks/s-lixo/edit?task=s-lixo:2026-12-08:guilherme",
         "tamanhos": [
           "compact"
+        ],
+        "passos": [
+          {
+            "esperar": "Salvar"
+          },
+          {
+            "preencher": {
+              "campo": "Hora (opcional)",
+              "valor": "20:00"
+            }
+          },
+          {
+            "clicar": "Aumentar"
+          },
+          {
+            "clicar": {
+              "texto": "Salvar",
+              "papel": "button",
+              "exato": true
+            }
+          },
+          {
+            "pausa": 300
+          }
         ]
       },
       "como_chegar": "Mudou a repetição: só vale daqui para a frente"
@@ -2393,9 +3458,45 @@
         "ios"
       ],
       "web": {
-        "rota": "tasks/edit?state=alcanceMembros",
+        "rota": "tasks/s-fio/edit?task=s-fio:2026-12-08:guilherme:evening&state=alcanceMembros",
         "tamanhos": [
           "compact"
+        ],
+        "passos": [
+          {
+            "esperar": "Salvar"
+          },
+          {
+            "preencher": {
+              "campo": "Título",
+              "valor": "Fio dental"
+            }
+          },
+          {
+            "clicar": "Mais opções"
+          },
+          {
+            "clicar": "Mais uma estrela"
+          },
+          {
+            "clicar": {
+              "texto": "Salvar",
+              "papel": "button",
+              "exato": true
+            }
+          },
+          {
+            "pausa": 300
+          },
+          {
+            "clicar": "Esta e as próximas"
+          },
+          {
+            "topo": true
+          },
+          {
+            "pausa": 300
+          }
         ]
       },
       "como_chegar": "Tarefa de vários: para um ou para todos"
@@ -2417,9 +3518,36 @@
         "ios"
       ],
       "web": {
-        "rota": "tasks/edit?state=excluidaPorOutro",
+        "rota": "tasks/s-lixo/edit?task=s-lixo:2026-12-08:guilherme&state=excluidaPorOutro",
         "tamanhos": [
           "compact"
+        ],
+        "passos": [
+          {
+            "esperar": "Salvar"
+          },
+          {
+            "preencher": {
+              "campo": "Hora (opcional)",
+              "valor": "20:00"
+            }
+          },
+          {
+            "clicar": {
+              "texto": "Salvar",
+              "papel": "button",
+              "exato": true
+            }
+          },
+          {
+            "pausa": 300
+          },
+          {
+            "clicar": "Só esta"
+          },
+          {
+            "pausa": 600
+          }
         ]
       },
       "como_chegar": "Excluída por outra pessoa enquanto era editada"
@@ -2439,9 +3567,36 @@
         "ios"
       ],
       "web": {
-        "rota": "tasks/edit?state=mudadaPorOutro",
+        "rota": "tasks/s-lixo/edit?task=s-lixo:2026-12-08:guilherme&state=mudadaPorOutro",
         "tamanhos": [
           "compact"
+        ],
+        "passos": [
+          {
+            "esperar": "Salvar"
+          },
+          {
+            "preencher": {
+              "campo": "Hora (opcional)",
+              "valor": "20:00"
+            }
+          },
+          {
+            "clicar": {
+              "texto": "Salvar",
+              "papel": "button",
+              "exato": true
+            }
+          },
+          {
+            "pausa": 300
+          },
+          {
+            "clicar": "Só esta"
+          },
+          {
+            "pausa": 600
+          }
         ]
       },
       "como_chegar": "Mudada por outra pessoa enquanto era editada"
@@ -2461,9 +3616,32 @@
         "ios"
       ],
       "web": {
-        "rota": "tasks/edit?state=descartar",
+        "rota": "tasks/new?type=chore",
         "tamanhos": [
           "compact"
+        ],
+        "passos": [
+          {
+            "esperar": "Salvar"
+          },
+          {
+            "preencher": {
+              "campo": "Título",
+              "valor": "Levar o lixo"
+            }
+          },
+          {
+            "preencher": {
+              "campo": "Hora (opcional)",
+              "valor": "18:30"
+            }
+          },
+          {
+            "clicar": {
+              "texto": "Voltar",
+              "exato": true
+            }
+          }
         ]
       },
       "como_chegar": "Sair sem salvar"
@@ -2483,9 +3661,45 @@
         "ios"
       ],
       "web": {
-        "rota": "tasks/edit?state=salvarErro",
+        "rota": "tasks/new?type=chore",
         "tamanhos": [
           "compact"
+        ],
+        "passos": [
+          {
+            "esperar": "Salvar"
+          },
+          {
+            "preencher": {
+              "campo": "Título",
+              "valor": "Levar o lixo"
+            }
+          },
+          {
+            "preencher": {
+              "campo": "Hora (opcional)",
+              "valor": "18:30"
+            }
+          },
+          {
+            "offline": true
+          },
+          {
+            "clicar": {
+              "texto": "Salvar",
+              "papel": "button",
+              "exato": true
+            }
+          },
+          {
+            "pausa": 300
+          },
+          {
+            "desfocar": true
+          },
+          {
+            "topo": true
+          }
         ]
       },
       "como_chegar": "Salvar sem conexão: nada se perde"
@@ -2509,10 +3723,15 @@
         "ios"
       ],
       "web": {
-        "rota": "tasks/habit?state=mes",
+        "rota": "tasks/s-devocional/history?member=marina",
         "tamanhos": [
           "compact",
           "large"
+        ],
+        "passos": [
+          {
+            "esperar": "Recorde"
+          }
         ]
       },
       "como_chegar": "Mês, sequência e recorde"
@@ -2534,9 +3753,14 @@
         "ios"
       ],
       "web": {
-        "rota": "tasks/habit?state=hojePorFazer",
+        "rota": "tasks/s-treinar/history?member=guilherme",
         "tamanhos": [
           "compact"
+        ],
+        "passos": [
+          {
+            "esperar": "Recorde"
+          }
         ]
       },
       "como_chegar": "Hoje ainda por fazer: a sequência continua"
@@ -2558,9 +3782,14 @@
         "ios"
       ],
       "web": {
-        "rota": "tasks/habit?state=naoPrevistos",
+        "rota": "tasks/s-ingles/history?member=marina",
         "tamanhos": [
           "compact"
+        ],
+        "passos": [
+          {
+            "esperar": "Recorde"
+          }
         ]
       },
       "como_chegar": "Só terças e quintas-feiras: os outros dias apagados"
@@ -2585,9 +3814,14 @@
         "ios"
       ],
       "web": {
-        "rota": "tasks/habit?state=recomeco",
+        "rota": "tasks/s-devocional/history?member=marina&state=recomeco",
         "tamanhos": [
           "compact"
+        ],
+        "passos": [
+          {
+            "esperar": "Recorde"
+          }
         ]
       },
       "como_chegar": "Depois de dias em branco: recomeça em 1, sem cobrança"
@@ -2607,9 +3841,23 @@
         "ios"
       ],
       "web": {
-        "rota": "tasks/habit?state=mesAnterior",
+        "rota": "tasks/s-devocional/history?member=marina",
         "tamanhos": [
           "compact"
+        ],
+        "passos": [
+          {
+            "esperar": "Recorde"
+          },
+          {
+            "clicar": "Mês anterior"
+          },
+          {
+            "esperar": "Novembro de 2026"
+          },
+          {
+            "pausa": 300
+          }
         ]
       },
       "como_chegar": "Mês anterior"
@@ -2629,9 +3877,63 @@
         "ios"
       ],
       "web": {
-        "rota": "tasks/habit?state=novo",
+        "rota": "tasks/new?type=routine",
         "tamanhos": [
           "compact"
+        ],
+        "passos": [
+          {
+            "esperar": "Salvar"
+          },
+          {
+            "preencher": {
+              "campo": "Título",
+              "valor": "Ler antes de dormir"
+            }
+          },
+          {
+            "clicar": {
+              "texto": "Noite",
+              "papel": "button",
+              "exato": true
+            }
+          },
+          {
+            "clicar": {
+              "texto": "Manhã",
+              "papel": "button",
+              "exato": true
+            }
+          },
+          {
+            "clicar": {
+              "texto": "Você",
+              "papel": "button",
+              "exato": true
+            }
+          },
+          {
+            "clicar": {
+              "texto": "Salvar",
+              "papel": "button",
+              "exato": true
+            }
+          },
+          {
+            "esperar": "Hoje"
+          },
+          {
+            "clicar": "Ler antes de dormir"
+          },
+          {
+            "pausa": 300
+          },
+          {
+            "clicar": "Histórico"
+          },
+          {
+            "esperar": "Recorde"
+          }
         ]
       },
       "como_chegar": "Rotina criada hoje"
@@ -2651,9 +3953,23 @@
         "ios"
       ],
       "web": {
-        "rota": "tasks/habit?state=semConexao",
+        "rota": "tasks/s-devocional/history?member=marina",
         "tamanhos": [
           "compact"
+        ],
+        "passos": [
+          {
+            "esperar": "Recorde"
+          },
+          {
+            "pausa": 300
+          },
+          {
+            "offline": true
+          },
+          {
+            "esperar": "sem conexão"
+          }
         ]
       },
       "como_chegar": "Sem conexão: último histórico carregado"
@@ -2673,9 +3989,14 @@
         "ios"
       ],
       "web": {
-        "rota": "tasks/habit?state=dependente",
+        "rota": "tasks/s-dentes/history?member=theo&state=dependente",
         "tamanhos": [
           "compact"
+        ],
+        "passos": [
+          {
+            "esperar": "Recorde"
+          }
         ]
       },
       "como_chegar": "Theo vê o próprio hábito"
@@ -4337,10 +5658,15 @@
         "ios"
       ],
       "web": {
-        "rota": "tasks/rewards?state=lista",
+        "rota": "tasks/rewards?member=lia&state=lista",
         "tamanhos": [
           "compact",
           "large"
+        ],
+        "passos": [
+          {
+            "esperar": "Sorvete no parque"
+          }
         ]
       },
       "como_chegar": "Recompensas para a Lia, com o que falta"
@@ -4363,6 +5689,11 @@
         "rota": "tasks/rewards?state=vazia",
         "tamanhos": [
           "compact"
+        ],
+        "passos": [
+          {
+            "esperar": "Criem a primeira"
+          }
         ]
       },
       "como_chegar": "Nenhuma recompensa ainda"
@@ -4384,9 +5715,46 @@
         "ios"
       ],
       "web": {
-        "rota": "tasks/rewards?state=nova",
+        "rota": "tasks/rewards/new",
         "tamanhos": [
           "compact"
+        ],
+        "passos": [
+          {
+            "esperar": "Salvar"
+          },
+          {
+            "preencher": {
+              "campo": "Título",
+              "valor": "Escolher o filme de sexta"
+            }
+          },
+          {
+            "preencher": {
+              "campo": "Custo em estrelas",
+              "valor": "10"
+            }
+          },
+          {
+            "clicar": {
+              "texto": "Você",
+              "papel": "button",
+              "exato": true
+            }
+          },
+          {
+            "clicar": {
+              "texto": "Marina",
+              "papel": "button",
+              "exato": true
+            }
+          },
+          {
+            "desfocar": true
+          },
+          {
+            "topo": true
+          }
         ]
       },
       "como_chegar": "Nova recompensa"
@@ -4408,9 +5776,30 @@
         "ios"
       ],
       "web": {
-        "rota": "tasks/rewards?state=novaErros",
+        "rota": "tasks/rewards/new",
         "tamanhos": [
           "compact"
+        ],
+        "passos": [
+          {
+            "esperar": "Salvar"
+          },
+          {
+            "clicar": {
+              "texto": "Salvar",
+              "papel": "button",
+              "exato": true
+            }
+          },
+          {
+            "pausa": 300
+          },
+          {
+            "desfocar": true
+          },
+          {
+            "topo": true
+          }
         ]
       },
       "como_chegar": "Título e custo faltando"
@@ -4430,9 +5819,20 @@
         "ios"
       ],
       "web": {
-        "rota": "tasks/rewards?state=acoes",
+        "rota": "tasks/rewards?member=lia&state=acoes",
         "tamanhos": [
           "compact"
+        ],
+        "passos": [
+          {
+            "esperar": "Sorvete no parque"
+          },
+          {
+            "clicar": "Opções de Sorvete no parque"
+          },
+          {
+            "pausa": 300
+          }
         ]
       },
       "como_chegar": "Opções da recompensa"
@@ -4454,9 +5854,27 @@
         "ios"
       ],
       "web": {
-        "rota": "tasks/rewards?state=excluir",
+        "rota": "tasks/rewards?member=lia&state=excluir",
         "tamanhos": [
           "compact"
+        ],
+        "passos": [
+          {
+            "esperar": "Sorvete no parque"
+          },
+          {
+            "clicar": "Opções de Sorvete no parque"
+          },
+          {
+            "clicar": {
+              "texto": "Excluir",
+              "papel": "button",
+              "exato": true
+            }
+          },
+          {
+            "pausa": 300
+          }
         ]
       },
       "como_chegar": "Excluir recompensa"
@@ -4478,9 +5896,25 @@
         "ios"
       ],
       "web": {
-        "rota": "tasks/rewards?state=resgatar",
+        "rota": "tasks/rewards?member=lia&state=resgatar",
         "tamanhos": [
           "compact"
+        ],
+        "passos": [
+          {
+            "esperar": "Sorvete no parque"
+          },
+          {
+            "clicar": {
+              "texto": "Resgatar",
+              "papel": "button",
+              "exato": true,
+              "indice": 0
+            }
+          },
+          {
+            "pausa": 300
+          }
         ]
       },
       "como_chegar": "Confirmar o resgate"
@@ -4502,9 +5936,36 @@
         "ios"
       ],
       "web": {
-        "rota": "tasks/rewards?state=resgatada",
+        "rota": "tasks/rewards?member=lia&state=resgatada",
         "tamanhos": [
           "compact"
+        ],
+        "passos": [
+          {
+            "esperar": "Sorvete no parque"
+          },
+          {
+            "clicar": {
+              "texto": "Resgatar",
+              "papel": "button",
+              "exato": true,
+              "indice": 0
+            }
+          },
+          {
+            "pausa": 300
+          },
+          {
+            "clicar": {
+              "texto": "Resgatar",
+              "papel": "button",
+              "exato": true,
+              "ultimo": true
+            }
+          },
+          {
+            "esperar": "Resgate feito"
+          }
         ]
       },
       "como_chegar": "Resgate feito, com o saldo novo"
@@ -4526,9 +5987,39 @@
         "ios"
       ],
       "web": {
-        "rota": "tasks/rewards?state=saldoMudou",
+        "rota": "tasks/rewards?member=lia&state=saldoMudou",
         "tamanhos": [
           "compact"
+        ],
+        "passos": [
+          {
+            "esperar": "Sorvete no parque"
+          },
+          {
+            "clicar": {
+              "texto": "Resgatar",
+              "papel": "button",
+              "exato": true,
+              "indice": 0
+            }
+          },
+          {
+            "pausa": 300
+          },
+          {
+            "clicar": {
+              "texto": "Resgatar",
+              "papel": "button",
+              "exato": true,
+              "ultimo": true
+            }
+          },
+          {
+            "esperar": "As estrelas não dão mais"
+          },
+          {
+            "pausa": 300
+          }
         ]
       },
       "como_chegar": "O saldo mudou em outro aparelho"
@@ -4553,6 +6044,17 @@
         "rota": "tasks/rewards?state=pedidos",
         "tamanhos": [
           "compact"
+        ],
+        "passos": [
+          {
+            "clicar": "Ver pedido"
+          },
+          {
+            "esperar": "Pedidos"
+          },
+          {
+            "pausa": 300
+          }
         ]
       },
       "como_chegar": "Pedido do Theo para aceitar ou recusar"
@@ -4574,9 +6076,30 @@
         "ios"
       ],
       "web": {
-        "rota": "tasks/rewards?state=aceito",
+        "rota": "tasks/rewards?state=pedidos",
         "tamanhos": [
           "compact"
+        ],
+        "passos": [
+          {
+            "clicar": "Ver pedido"
+          },
+          {
+            "esperar": "Pedidos"
+          },
+          {
+            "pausa": 300
+          },
+          {
+            "clicar": {
+              "texto": "Aceitar",
+              "papel": "button",
+              "exato": true
+            }
+          },
+          {
+            "esperar": "Pedido aceito"
+          }
         ]
       },
       "como_chegar": "Pedido aceito"
@@ -4598,9 +6121,30 @@
         "ios"
       ],
       "web": {
-        "rota": "tasks/rewards?state=recusado",
+        "rota": "tasks/rewards?state=pedidos",
         "tamanhos": [
           "compact"
+        ],
+        "passos": [
+          {
+            "clicar": "Ver pedido"
+          },
+          {
+            "esperar": "Pedidos"
+          },
+          {
+            "pausa": 300
+          },
+          {
+            "clicar": {
+              "texto": "Recusar",
+              "papel": "button",
+              "exato": true
+            }
+          },
+          {
+            "esperar": "Pedido recusado"
+          }
         ]
       },
       "como_chegar": "Pedido recusado: as estrelas voltam"
@@ -4625,6 +6169,11 @@
         "rota": "tasks/rewards?state=dependente",
         "tamanhos": [
           "compact"
+        ],
+        "passos": [
+          {
+            "esperar": "Sorvete no parque"
+          }
         ]
       },
       "como_chegar": "Theo escolhe uma recompensa"
@@ -4646,9 +6195,25 @@
         "ios"
       ],
       "web": {
-        "rota": "tasks/rewards?state=pedir",
+        "rota": "tasks/rewards?state=dependente",
         "tamanhos": [
           "compact"
+        ],
+        "passos": [
+          {
+            "esperar": "Sorvete no parque"
+          },
+          {
+            "clicar": {
+              "texto": "Pedir",
+              "papel": "button",
+              "exato": true,
+              "indice": 1
+            }
+          },
+          {
+            "pausa": 300
+          }
         ]
       },
       "como_chegar": "Theo confirma o pedido"
@@ -4673,6 +6238,11 @@
         "rota": "tasks/rewards?state=aguardando",
         "tamanhos": [
           "compact"
+        ],
+        "passos": [
+          {
+            "esperar": "Sorvete no parque"
+          }
         ]
       },
       "como_chegar": "“Aguardando um adulto”, com as estrelas reservadas"
@@ -4697,6 +6267,11 @@
         "rota": "tasks/rewards?state=naoAceito",
         "tamanhos": [
           "compact"
+        ],
+        "passos": [
+          {
+            "esperar": "Sorvete no parque"
+          }
         ]
       },
       "como_chegar": "O pedido do Theo não foi aceito"
