@@ -40,12 +40,11 @@ describe('model configuration', () => {
     expect(sent.body).toContain('assistant.unavailable.title');
   });
 
-  it('reads the model, its prices and the limits', () => {
-    expect(loadConfig({ ...aws, MODEL_FIELDS: '{"thinking":{"type":"disabled"}}', TURN_TOOL_CALLS: '4', FAMILY_MONTHLY_USD: '1.5' })).toMatchObject({
+  it('reads the model, its prices and the size of an answer', () => {
+    expect(loadConfig({ ...aws, MODEL_FIELDS: '{"thinking":{"type":"disabled"}}', TURN_OUTPUT_TOKENS: '2000' })).toMatchObject({
       model: { modelId: model.MODEL_ID, prices: { input: 1, output: 5, cacheRead: 0.1, cacheWrite: 1.25 }, guardrail: { id: 'g', version: '1' }, fields: { thinking: { type: 'disabled' } } },
-      limits: { toolCalls: 4, modelCalls: 6, durationMs: 60_000, inputTokens: 40_000, outputTokensPerCall: 1_000 },
+      outputTokensPerCall: 2_000,
       quota: { perMinute: 10, perDay: 200 },
-      monthlyFamilyCost: 1_500_000,
     });
   });
 
@@ -57,7 +56,7 @@ describe('model configuration', () => {
     ['no prices', { MODEL_PRICES: undefined }],
     ['incomplete prices', { MODEL_PRICES: '1,5,,1' }],
     ['no content filter', { GUARDRAIL_ID: undefined }],
-    ['a limit out of range', { TURN_TOOL_CALLS: '100' }],
+    ['a limit out of range', { TURN_OUTPUT_TOKENS: '100' }],
   ])('refuses %s', (_name, change) => {
     expect(() => loadConfig({ ...aws, ...change })).toThrow();
   });

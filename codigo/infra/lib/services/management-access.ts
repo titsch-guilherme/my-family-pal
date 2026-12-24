@@ -111,8 +111,10 @@ export const managementFunctions = (scope: Stack, fn: ServiceFunctionFactory, ma
   // The directory of the family.
   onPartitions(['dynamodb:GetItem'], readTable, ['FAMILY#*']);
 
-  const query = fn('AdminQuery', serviceDist(service, 'query-side', 'admin-query'), 'index.handler', { TABLE_NAME: readTable.tableName, ...variables });
+  const query = fn('AdminQuery', serviceDist(service, 'query-side', 'admin-query'), 'index.handler', { TABLE_NAME: readTable.tableName, WRITE_TABLE_NAME: writeTable.tableName, ...variables });
   readTable.grantReadData(query);
+  // The base items come from the shared catalog, as in the families' queries.
+  query.addToRolePolicy(new iam.PolicyStatement({ actions: ['dynamodb:GetItem', 'dynamodb:BatchGetItem'], resources: [writeTable.tableArn], conditions: { 'ForAllValues:StringLike': { 'dynamodb:LeadingKeys': ['CATALOG#*'] } } }));
 
   for (const [side, handler] of [['command', command], ['query', query]] as const) {
     pseudonym.grantRead(handler);
