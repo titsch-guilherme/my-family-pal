@@ -1,6 +1,6 @@
 {
   "modulo": "05-backoffice",
-  "atualizado": "2026-12-24T02:57:24",
+  "atualizado": "2026-12-24T03:00:43",
   "itens": {
     "MOD:05-backoffice": {
       "tipo": "MOD",
@@ -1924,14 +1924,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "de6084d409294df7"
+        },
+        {
+          "rodada": "2026-12-24-r13",
+          "data": "2026-12-24",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "b5ab2be270f00eb6"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-24-r11",
+      "rodada": "2026-12-24-r13",
       "data": "2026-12-24",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "de6084d409294df7",
+      "hash": "b5ab2be270f00eb6",
       "rfs_hash": {
         "RF-BKO-ACESSO-001": "81f0d902de270db9",
         "RF-BKO-ACESSO-002": "acc525e1fa853d2c",
@@ -2115,14 +2123,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "2f37f25374771332"
+        },
+        {
+          "rodada": "2026-12-24-r13",
+          "data": "2026-12-24",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "6bb4d88ee2f47abd"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-24-r12",
+      "rodada": "2026-12-24-r13",
       "data": "2026-12-24",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "2f37f25374771332",
+      "hash": "6bb4d88ee2f47abd",
       "rfs_hash": {
         "RF-BKO-ACESSO-006": "61d56dd08e95457f",
         "RF-BKO-ACESSO-007": "2057be0c627a7431",
@@ -2533,14 +2549,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "d55ae5032af60c0d"
+        },
+        {
+          "rodada": "2026-12-24-r13",
+          "data": "2026-12-24",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "a3f333da051462c4"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-13-r03",
-      "data": "2026-12-14",
+      "rodada": "2026-12-24-r13",
+      "data": "2026-12-24",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "d55ae5032af60c0d"
+      "hash": "a3f333da051462c4"
     },
     "CT:RF-BKO-ACESSO-008": {
       "tipo": "CT",
@@ -4124,7 +4148,15 @@
       "rodada": "2026-12-24-r13",
       "gerada_em": "2026-12-24T02:57:23",
       "itens": 191,
-      "registrada_em": null
+      "registrada_em": "2026-12-24T03:00:43",
+      "revisor": "Guilherme",
+      "aprovados": 3,
+      "rejeitados": 0,
+      "pendentes": 0,
+      "propagado": {
+        "em": "2026-12-24T03:00:43",
+        "confirmado_por": "Guilherme, thread Implementar o módulo do backoffice, 2026-12-24 02:57 UTC"
+      }
     }
   ],
   "auditorias": [
