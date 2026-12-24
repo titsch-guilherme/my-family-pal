@@ -2088,10 +2088,13 @@
     "ios"
    ],
    "web": {
-    "rota": "assistant",
+    "rota": "assistant?state=ditando",
     "passos": [
      {
       "clicar": "Ditar"
+     },
+     {
+      "desfocar": true
      },
      {
       "pausa": 500
@@ -2180,10 +2183,13 @@
     "ios"
    ],
    "web": {
-    "rota": "assistant",
+    "rota": "assistant?state=microfone-negado",
     "passos": [
      {
       "clicar": "Ditar"
+     },
+     {
+      "desfocar": true
      },
      {
       "pausa": 500
@@ -2196,6 +2202,7 @@
      "large"
     ]
    },
+   "so_evidencia": ["web"],
    "como_chegar": "Aba Assistente, com a conversa gravada `microfone-negado` dos dados de exemplo (04-assistente-ia.json): Microfone sem permissão"
   },
   {
