@@ -5,7 +5,7 @@ modulo: alimentacao
 componentes: [Button, IconButton, Banner, Badge, Avatar, Card, Chip, Field, Checkbox, ListItem, EmptyState, ProgressBar, SegmentedControl, TopBar, TabBar, NavigationRail, ActionDock, Sheet, Snackbar, MealCard, SetupGuide, BannerStack]
 deriva_de: [01-requisitos-funcionais/02-alimentacao, 05-design/telas/alimentacao.md]
 afeta: [app-android, app-ios, web-app]
-atualizado: 2026-12-22
+atualizado: 2026-12-24
 aprovado_em: 2026-12-19
 ---
 
@@ -17,7 +17,7 @@ Protótipo: [`Cardapio.dc.html`](Cardapio.dc.html) (abrir por um servidor local,
 |---|---|
 | Estados (`?state=`) | `semana`, `semanaFlexivel`, `guia`, `vazio`, `gerar`, `gerando`, `rascunho`, `avisos`, `aprovar`, `aprovado`, `refeicao`, `refeicaoFlexivel`, `trocarReceita`, `duplicarRefeicao`, `duplicarSemana`, `semanaPassada`, `hoje`, `hojeFlexivel` |
 | Tamanhos de tela | `compact`, `medium`, `expanded`, `large` no próprio protótipo (`?size=`): uma coluna no celular; a partir de `expanded`, a cobertura das metas fica à esquerda e as refeições do dia à direita; NavigationRail a partir de `medium` |
-| Requisitos | RF-ALI-CARDAPIO-001 a -014; RF-ALI-RESTRICAO-004; RF-ALI-MACRO-007; decisões ALI-P-04, ALI-P-20, ALI-P-26, ALI-P-35 |
+| Requisitos | RF-ALI-CARDAPIO-001 a -014; RF-ALI-COMPRAS-001, -002; RF-ALI-RESTRICAO-004; RF-ALI-MACRO-007; decisões ALI-P-04, ALI-P-20, ALI-P-26, ALI-P-35 |
 | Componentes do design system | [Button](../../../../design-system/componentes/3-aprovado/Button/README.md), [IconButton](../../../../design-system/componentes/3-aprovado/IconButton/README.md), [Banner](../../../../design-system/componentes/3-aprovado/Banner/README.md), [Badge](../../../../design-system/componentes/3-aprovado/Badge/README.md), [Avatar](../../../../design-system/componentes/3-aprovado/Avatar/README.md), [Card](../../../../design-system/componentes/3-aprovado/Card/README.md), [Chip](../../../../design-system/componentes/3-aprovado/Chip/README.md), [Field](../../../../design-system/componentes/3-aprovado/Field/README.md), [Checkbox](../../../../design-system/componentes/3-aprovado/Checkbox/README.md), [ListItem](../../../../design-system/componentes/3-aprovado/ListItem/README.md), [EmptyState](../../../../design-system/componentes/3-aprovado/EmptyState/README.md), [ProgressBar](../../../../design-system/componentes/3-aprovado/ProgressBar/README.md), [SegmentedControl](../../../../design-system/componentes/3-aprovado/SegmentedControl/README.md), [TopBar](../../../../design-system/componentes/3-aprovado/TopBar/README.md), [TabBar](../../../../design-system/componentes/3-aprovado/TabBar/README.md), [NavigationRail](../../../../design-system/componentes/3-aprovado/NavigationRail/README.md), [ActionDock](../../../../design-system/componentes/3-aprovado/ActionDock/README.md), [Sheet](../../../../design-system/componentes/3-aprovado/Sheet/README.md), [Snackbar](../../../../design-system/componentes/3-aprovado/Snackbar/README.md), [MealCard](../../../../design-system/componentes/3-aprovado/MealCard/README.md), [SetupGuide](../../../../design-system/componentes/3-aprovado/SetupGuide/README.md), [BannerStack](../../../../design-system/componentes/3-aprovado/BannerStack/README.md) |
 
 Seção "Cardápio", a segunda da alimentação, depois do Diário (`RN-APP-NAV-008`, DEC-526); deslizar muda a semana (RF-ALI-CARDAPIO-008 C03). O cardápio é **um só para a família**; cada refeição usa o [MealCard](../../../../design-system/componentes/3-aprovado/MealCard/README.md) aprovado, com as porções de cada membro. A cobertura das metas por pessoa fica num painel (ProgressBar), com visibilidade por `RF-ALI-MACRO-007`. Gerar abre um Sheet com o lanche da noite opcional e substituir o rascunho (pedidos pontuais no backlog, `BL-ALI-CARDAPIO-01`); quando as metas não fecham, um Banner `warning` explica e aponta para receitas ou metas. A geração é feita no serviço (ADR-0050).
@@ -47,6 +47,11 @@ Ingredientes flexíveis (feedback ALI-09, `RF-ALI-CARDAPIO-014`):
 - `refeicaoFlexivel` ganha o painel "Ingredientes flexíveis": a quantidade da receita por porção, a de cada membro (editável) e o total a preparar. O frango é flexível e ficou como na receita, porque a proteína do dia já entrou na faixa.
 - Sem ingrediente flexível, as telas continuam como em `semana`, `refeicao` e `hoje`.
 - A decidir na revisão: `ALI-P-38` a `ALI-P-41`.
+
+Lista de compras (pedido do responsável em 2026-12-24, `RF-ALI-COMPRAS-001`, `-002`):
+
+- Os estados com as seções no topo ganham o ícone "Lista de compras" (IconButton), que abre a tela [ListaDeCompras](../../../2-em-revisao/alimentacao/ListaDeCompras/README.md) (`ALI-P-47`).
+- Em `aprovado`, o aviso ganha a ação "Ver lista".
 
 Visão do módulo, rastreabilidade e decisões aplicadas: [`alimentacao.md`](../../../alimentacao.md).
 

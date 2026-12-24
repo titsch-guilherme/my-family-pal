@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Lista de compras</title>
+<script src="../../../_compartilhado/_runtime/react.js"></script>
+<script src="../../../_compartilhado/_runtime/react-dom.js"></script>
+<script src="../../../_compartilhado/_runtime/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&amp;family=Fraunces:wght@600&amp;display=swap">
+<link rel="stylesheet" href="../../../../design-system/tokens/tokens.css">
+<link rel="stylesheet" href="../../../../design-system/componentes/mfp-components.css">
+<link rel="stylesheet" href="../../../_compartilhado/proto.css">
+<style>
+
+.proto-shell__body > * { flex-shrink: 0; }
+.sx-list { list-style: none; margin: 0; padding: 0; }
+.sx-row-item { display: flex; align-items: center; min-height: 52px; border-radius: var(--mfp-radius-md); }
+.sx-row-item--lifted { background: var(--mfp-bg-surface); box-shadow: var(--mfp-shadow-md, 0 6px 18px rgb(0 0 0 / .16)); outline: 1px solid var(--mfp-border-default); position: relative; z-index: 1; transform: translateY(6px); }
+.sx-row-item--lifted .sx-grip { color: var(--mfp-action-primary-bg); }
+.sx-grip { color: var(--mfp-text-secondary); margin-left: -12px; }
+.sx-grip-space { flex: none; width: var(--mfp-size-touch-min); margin-left: -12px; }
+.sx-done .sx-grip, .sx-grip:disabled { visibility: hidden; }
+.sx-check { flex: none; justify-content: center; width: 36px; }
+.sx-text { flex: 1; min-width: 0; display: flex; align-items: baseline; gap: 12px; min-height: var(--mfp-size-touch-min); padding: 11px 0 11px 6px; border: 0; background: none; color: var(--mfp-text-primary); font: 400 16px/1.4 var(--mfp-font-sans); text-align: left; cursor: pointer; }
+.sx-name { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.sx-qty { flex: none; color: var(--mfp-text-secondary); font-size: 15px; font-variant-numeric: tabular-nums; }
+.sx-done .sx-text { color: var(--mfp-text-secondary); }
+.sx-done .sx-name { text-decoration: line-through; }
+.sx-input { flex: 1; min-width: 0; margin-left: 6px; }
+.sx-add { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 52px; padding: 0 0 0 38px; border: 0; background: none; color: var(--mfp-text-link, var(--mfp-text-primary)); font: 500 16px/1.4 var(--mfp-font-sans); text-align: left; cursor: pointer; }
+.sx-add svg { width: 22px; height: 22px; }
+.sx-done { margin-top: var(--mfp-space-3); }
+.sx-skel { display: flex; flex-direction: column; }
+.sx-skel__row { display: flex; align-items: center; gap: 14px; min-height: 52px; padding-left: 38px; }
+.sx-skel__box { width: 24px; height: 24px; border-radius: 7px; flex: none; }
+
+</style>
+</helmet>
+<div class="proto proto--adaptive" data-theme="{{theme}}" data-size="{{size}}">
+  <div class="mfp-app proto-screen">
+   <div class="proto-shell">
+    <nav class="mfp-nav-rail proto-rail-compact" aria-label="Navegação principal">
+      <sc-for list="{{tabs}}" as="t">
+        <a class="mfp-nav-rail__item" href="{{t.href}}" aria-current="{{t.current}}" data-module="{{t.module}}">
+          <span class="mfp-nav-rail__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{t.icon}}"></path></svg></span>
+          <span>{{t.label}}</span>
+        </a>
+      </sc-for>
+    </nav>
+    <nav class="mfp-nav-rail mfp-nav-rail--expanded proto-rail-expanded" aria-label="Navegação principal">
+      <div class="mfp-nav-rail__header"><span class="proto-logo"><span class="proto-logo__symbol"><img src="../../../../marca/logotipo/simbolo.svg" alt=""></span>My Family Pal</span></div>
+      <sc-for list="{{railTabs}}" as="t">
+        <a class="mfp-nav-rail__item" href="{{t.href}}" aria-current="{{t.current}}" data-module="{{t.module}}">
+          <span class="mfp-nav-rail__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{t.icon}}"></path></svg></span>
+          <span>{{t.label}}</span>
+        </a>
+        <sc-if value="{{t.hasSections}}"><sc-for list="{{t.sections}}" as="rs"><a class="mfp-nav-rail__section" href="{{rs.href}}" aria-current="{{rs.current}}">{{rs.label}}</a></sc-for></sc-if>
+      </sc-for>
+    </nav>
+    <div class="proto-shell__main" style="position:relative">
+      <header class="mfp-top-bar mfp-top-bar--large proto-center">
+        <sc-if value="{{backHref}}"><a class="mfp-icon-button mfp-icon-button--outline" href="{{backHref}}" aria-label="Voltar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"></path></svg></a></sc-if>
+        <div class="mfp-top-bar__titles"><p class="mfp-top-bar__overline">{{overline}}</p><h1 class="mfp-top-bar__title">{{title}}</h1></div>
+      </header>
+      <main class="mfp-screen__body proto-shell__body proto-center" style="gap:var(--mfp-space-4)">
+        <sc-if value="{{b_semConexao}}"><div class="mfp-banner mfp-banner--warning"><svg class="mfp-banner__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 9v4M12 16.5v.5M10.3 4.2 2.6 18a2 2 0 0 0 1.7 3h15.4a2 2 0 0 0 1.7-3L13.7 4.2a2 2 0 0 0-3.4 0z"></path></svg><div class="mfp-banner__content"><p class="mfp-banner__body" style="margin:0">Sem conexão, mostrando dados de 9:30. Conecte-se para mudar a lista.</p></div></div></sc-if>
+        <sc-if value="{{b_carregando}}"><div class="mfp-skeleton sx-skel" role="status" aria-label="Carregando"><sc-for list="{{skeletonRows}}" as="k"><div class="sx-skel__row"><span class="mfp-skeleton__shape sx-skel__box"></span><span class="mfp-skeleton__shape mfp-skeleton__shape--text" style="width:{{k.w}}"></span></div></sc-for></div></sc-if>
+        <sc-if value="{{b_vazia}}"><section class="mfp-empty-state" aria-labelledby="lc-v"><div class="mfp-empty-state__illustration mfp-empty-state__illustration--alimentacao"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h2.2l2.3 11h10.2l2-8H6.2M9 20h.01M17 20h.01"></path></svg></div><h2 class="mfp-empty-state__title" id="lc-v">Nada para comprar</h2><p class="mfp-empty-state__body">Aprove o cardápio da semana e os ingredientes aparecem aqui, ou escreva um item.</p><div class="mfp-empty-state__actions"><button type="button" class="mfp-button mfp-button--primary" onClick="{{goAdd}}">Adicionar item</button><a class="mfp-button mfp-button--outline" href="{{L_Cardapio_semana}}">Ver cardápio</a></div></section></sc-if>
+        <sc-if value="{{showList}}"><div>
+        <ul class="sx-list" aria-label="A comprar">
+          <sc-for list="{{todo}}" as="i"><li class="{{i.cls}}">
+            <button type="button" class="mfp-icon-button sx-grip" aria-label="{{i.moveLabel}}" disabled="{{i.disabled}}" onClick="{{i.move}}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6h.01M9 12h.01M9 18h.01M15 6h.01M15 12h.01M15 18h.01"></path></svg></button>
+            <label class="mfp-checkbox sx-check"><input class="mfp-checkbox__input" type="checkbox" aria-label="{{i.name}}" checked="{{i.checked}}" disabled="{{i.disabled}}" onChange="{{i.toggle}}"><span class="mfp-checkbox__box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span></label>
+            <sc-if value="{{i.viewing}}"><button type="button" class="sx-text" disabled="{{i.disabled}}" onClick="{{i.edit}}"><span class="sx-name">{{i.name}}</span><sc-if value="{{i.qty}}"><span class="sx-qty">{{i.qty}}</span></sc-if></button></sc-if>
+            <sc-if value="{{i.editing}}"><input class="mfp-field__input sx-input" type="text" aria-label="Item" defaultValue="{{i.name}}"><button type="button" class="mfp-icon-button" aria-label="Remover" onClick="{{i.remove}}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v5M14 11v5"></path></svg></button></sc-if>
+          </li></sc-for>
+          <sc-if value="{{b_adicionar}}"><li class="sx-row-item"><span class="sx-grip-space"></span><span class="mfp-checkbox sx-check" aria-hidden="true"><span class="mfp-checkbox__box"></span></span><input class="mfp-field__input sx-input" type="text" aria-label="Novo item" placeholder="Escreva um item"></li></sc-if>
+        </ul>
+        <sc-if value="{{canAdd}}"><button type="button" class="sx-add" onClick="{{goAdd}}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>Adicionar item</button></sc-if>
+        <sc-if value="{{doneCount}}"><div class="mfp-accordion sx-done"><details class="mfp-accordion__item" open="{{doneOpen}}"><summary class="mfp-accordion__summary" onClick="{{toggleDone}}"><span>{{doneCount}}</span><span class="mfp-accordion__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></span></summary>
+          <ul class="sx-list" aria-label="Comprados"><sc-for list="{{done}}" as="i"><li class="{{i.cls}}">
+            <button type="button" class="mfp-icon-button sx-grip" aria-label="{{i.moveLabel}}" disabled="{{i.disabled}}" onClick="{{i.move}}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6h.01M9 12h.01M9 18h.01M15 6h.01M15 12h.01M15 18h.01"></path></svg></button>
+            <label class="mfp-checkbox sx-check"><input class="mfp-checkbox__input" type="checkbox" aria-label="{{i.name}}" checked="{{i.checked}}" disabled="{{i.disabled}}" onChange="{{i.toggle}}"><span class="mfp-checkbox__box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span></label>
+            <sc-if value="{{i.viewing}}"><button type="button" class="sx-text" disabled="{{i.disabled}}" onClick="{{i.edit}}"><span class="sx-name">{{i.name}}</span><sc-if value="{{i.qty}}"><span class="sx-qty">{{i.qty}}</span></sc-if></button></sc-if>
+            <sc-if value="{{i.editing}}"><input class="mfp-field__input sx-input" type="text" aria-label="Item" defaultValue="{{i.name}}"><button type="button" class="mfp-icon-button" aria-label="Remover" onClick="{{i.remove}}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v5M14 11v5"></path></svg></button></sc-if>
+          </li></sc-for></ul>
+          <button type="button" class="mfp-button mfp-button--text" disabled="{{offline}}" onClick="{{clear}}">Limpar comprados</button>
+        </details></div></sc-if>
+        </div></sc-if>
+      </main>
+      <sc-if value="{{showTabs}}">
+      <nav class="mfp-tab-bar" aria-label="Navegação principal">
+        <sc-for list="{{tabs}}" as="t" hint-placeholder-count="5">
+          <a class="mfp-tab-bar__item" href="{{t.href}}" aria-current="{{t.current}}" data-module="{{t.module}}">
+            <span class="mfp-tab-bar__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{t.icon}}"></path></svg></span>
+            <span>{{t.label}}</span>
+          </a>
+        </sc-for>
+      </nav>
+      </sc-if>
+    </div>
+   </div>
+    <sc-if value="{{b_mover}}"><div class="mfp-scrim mfp-scrim--contained"></div><section class="mfp-sheet mfp-sheet--contained" aria-labelledby="mv-t"><span class="mfp-sheet__handle" aria-hidden="true"></span><div class="mfp-sheet__header"><h2 class="mfp-sheet__title" id="mv-t">Mover {{moveName}}</h2><button type="button" class="mfp-icon-button" aria-label="Fechar" onClick="{{goList}}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"></path></svg></button></div><ul class="mfp-list"><li><button type="button" class="mfp-list-item mfp-list-item--interactive" onClick="{{moveUp}}"><span class="mfp-list-item__leading"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"></path></svg></span><span class="mfp-list-item__content"><span class="mfp-list-item__title">Mover para cima</span></span></button></li><li><button type="button" class="mfp-list-item mfp-list-item--interactive" onClick="{{moveDown}}"><span class="mfp-list-item__leading"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"></path></svg></span><span class="mfp-list-item__content"><span class="mfp-list-item__title">Mover para baixo</span></span></button></li></ul></section></sc-if>
+    <sc-if value="{{snack}}">
+      <div class="proto-snackbar proto-snackbar--no-tabbar"><div class="mfp-snackbar" role="status"><p class="mfp-snackbar__text">{{snack}}</p><sc-if value="{{snackAction}}"><button type="button" class="mfp-snackbar__action" onClick="{{goList}}">{{snackAction}}</button></sc-if></div></div>
+    </sc-if>
+  </div>
+  <div class="proto-dock" aria-label="Controles do protótipo (não fazem parte da tela)">
+    <div class="proto-dock__row" style="justify-content:space-between"><p class="proto-dock__title">Protótipo · rascunho</p><sc-if value="{{tbc}}"><span class="proto-tbc">A decidir: {{tbc}}</span></sc-if></div>
+    <div class="proto-dock__row">
+      <label class="proto-dock__label" for="proto-state">Estado</label>
+      <select id="proto-state" class="proto-dock__select" value="{{state}}" onChange="{{onState}}">
+        <sc-for list="{{states}}" as="s"><option value="{{s.id}}">{{s.label}}</option></sc-for>
+      </select>
+    </div>
+    <div class="proto-dock__row">
+      <span class="proto-dock__label">Tema</span>
+      <div class="mfp-segmented" role="group" aria-label="Tema">
+        <sc-for list="{{themes}}" as="t"><button type="button" class="mfp-segmented__item" aria-pressed="{{t.pressed}}" onClick="{{t.pick}}">{{t.label}}</button></sc-for>
+      </div>
+    </div>
+    <div class="proto-dock__row">
+      <span class="proto-dock__label">Tamanho</span>
+      <div class="mfp-segmented" role="group" aria-label="Tamanho de tela">
+        <sc-for list="{{sizes}}" as="z"><button type="button" class="mfp-segmented__item" aria-pressed="{{z.pressed}}" onClick="{{z.pick}}">{{z.label}}</button></sc-for>
+      </div>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":1020}}'>
+const CFG = {"name": "ListaDeCompras", "title": "Lista de compras", "overline": "Alimentação", "section": "Cardapio", "tbc": "", "memberStates": null, "blocks": ["adicionar", "editar", "arrastar", "mover", "vazia", "carregando", "semConexao"], "links": [["Cardapio", "semana"]], "states": [{"id": "lista", "label": "O que falta comprar, com os ingredientes do cardápio aprovado (RF-ALI-COMPRAS-001, -002, -005)", "blocks": [], "back": ["Cardapio", "semana"], "tabs": false, "tbc": "ALI-P-42 a -47"}, {"id": "adicionar", "label": "Escrever um item no fim da lista (RF-ALI-COMPRAS-004)", "blocks": ["adicionar"], "back": ["Cardapio", "semana"], "tabs": false}, {"id": "editar", "label": "Editar ou remover um item (RF-ALI-COMPRAS-004)", "blocks": ["editar"], "back": ["Cardapio", "semana"], "tabs": false}, {"id": "removido", "label": "Item removido, com Desfazer (RF-ALI-COMPRAS-004)", "blocks": [], "back": ["Cardapio", "semana"], "tabs": false, "snack": "Parmesão removido.", "snackAction": ["Desfazer", ["ListaDeCompras", "lista"]]}, {"id": "comprados", "label": "Comprados abertos (RF-ALI-COMPRAS-005, -007)", "blocks": [], "back": ["Cardapio", "semana"], "tabs": false}, {"id": "limpo", "label": "Comprados apagados, com Desfazer (RF-ALI-COMPRAS-007)", "blocks": [], "back": ["Cardapio", "semana"], "tabs": false, "snack": "4 comprados apagados.", "snackAction": ["Desfazer", ["ListaDeCompras", "lista"]]}, {"id": "arrastar", "label": "Arrastar para mudar a ordem (RF-ALI-COMPRAS-006)", "blocks": ["arrastar"], "back": ["Cardapio", "semana"], "tabs": false}, {"id": "mover", "label": "Mover sem arrastar (RF-ALI-COMPRAS-006)", "blocks": ["mover"], "back": ["Cardapio", "semana"], "tabs": false}, {"id": "vazia", "label": "Nada para comprar (RF-ALI-COMPRAS-001)", "blocks": ["vazia"], "back": ["Cardapio", "semana"], "tabs": false}, {"id": "carregando", "label": "Carregando (RN-APP-DADOS-007)", "blocks": ["carregando"], "back": ["Cardapio", "semana"], "tabs": false}, {"id": "semConexao", "label": "Sem conexão, só leitura (RF-ALI-COMPRAS-001; RN-APP-DADOS-005)", "blocks": ["semConexao"], "back": ["Cardapio", "semana"], "tabs": false, "tbc": "ALI-P-44"}]};
+// Lista de exemplo: dois itens escritos e o que o cardápio de 14 a 20 de dezembro pede (Frango ao curry com arroz, 7 porções).
+const TODO = [['parmesao', 'Parmesão', ''], ['papel', 'Papel-toalha', ''], ['cebola', 'Cebola', '2 grandes'], ['arroz', 'Arroz branco cru', '325 g'], ['creme', 'Creme de leite', '350 g'], ['frango', 'Peito de frango', '875 g'], ['azeite', 'Azeite', '25 g'], ['curry', 'Curry em pó', '15 g'], ['coco', 'Leite de coco', '350 mL']];
+const DONE = [['ovos', 'Ovos', ''], ['limao', 'Limão', ''], ['baunilha', 'Extrato de baunilha', ''], ['tortilha', 'Tortilha', '']];
+class Component extends DCLogic {
+  renderVals() {
+    const q = new URLSearchParams(window.location.search);
+    const st = this.state || {};
+    const theme = st.theme || q.get('theme') || 'system';
+    const size = st.size || q.get('size') || 'compact';
+    const themes = [['system', 'Sistema'], ['light', 'Claro'], ['dark', 'Escuro']].map(([id, label]) => ({
+      id, label, pressed: String(id === theme), pick: () => this.setState({ theme: id })
+    }));
+    const sizes = [['compact', 'Celular'], ['medium', 'Foldable'], ['expanded', 'Tablet'], ['large', 'Web']].map(([id, label]) => ({
+      id, label, pressed: String(id === size), pick: () => this.setState({ size: id })
+    }));
+    const keep = (href) => href + (href.indexOf('?') < 0 ? '?' : '&') + 'size=' + size + '&theme=' + theme;
+    const ids = CFG.states.map((s) => s.id);
+    let state = st.state || q.get('state') || CFG.states[0].id;
+    if (ids.indexOf(state) < 0) state = CFG.states[0].id;
+    const S = CFG.states[ids.indexOf(state)];
+    const siblings = '../../../3-aprovado/alimentacao/';
+    const path = (t) => t === CFG.name ? t + '.dc.html' : siblings + t + '/' + t + '.dc.html';
+    const link = (t, s) => keep(path(t) + (s ? '?state=' + s : ''));
+    const vals = {};
+    CFG.links.forEach(([t, s]) => { vals['L_' + t.replace(/[^A-Za-z0-9]/g, '') + '_' + s] = link(t, s); });
+    CFG.blocks.forEach((b) => { vals['b_' + b] = S.blocks.indexOf(b) >= 0; });
+    const arch = '../../../../_arquivo/0-prototipo-inicial/';
+    const tabs = [
+      { id: 'home', label: 'Início', href: arch + 'Main.dc.html', module: '', icon: 'M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z' },
+      { id: 'food', label: 'Alimentação', href: link('Diario', 'hoje'), module: 'alimentacao', icon: 'M7 3v8M4 3v5a3 3 0 0 0 3 3 3 3 0 0 0 3-3V3M7 11v10M17 21V3c-2.5 1.5-3.5 4-3.5 7.5 0 1.7 1.5 2.5 3.5 2.5' },
+      { id: 'health', label: 'Saúde', href: keep('../../../3-aprovado/saude-e-exercicios/TreinosPlano/TreinosPlano.dc.html'), module: 'saude', icon: 'M3 12h4l2-6 4 12 2-6h6' },
+      { id: 'ai', label: 'Assistente', href: arch + 'Assistente.dc.html', module: 'assistente', icon: 'M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z' },
+      { id: 'family', label: 'Família', href: arch + 'Familia.dc.html', module: '', icon: 'M16 20v-1.5a3.5 3.5 0 0 0-3.5-3.5h-5A3.5 3.5 0 0 0 4 18.5V20M10 12a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7M20 20v-1.5a3.5 3.5 0 0 0-2.5-3.3M15.5 5.2a3.5 3.5 0 0 1 0 6.6' }
+    ].map((t) => ({ ...t, current: t.id === 'food' ? 'page' : 'false' }));
+    const SECTIONS = [['Diário', 'Diario', 'hoje'], ['Cardápio', 'Cardapio', 'semana'], ['Receitas', 'Receitas', 'lista'], ['Alimentos', 'Alimentos', 'lista']];
+    const sections = SECTIONS.map(([label, t, s]) => ({ label, href: link(t, s), pressed: String(t === CFG.section) }));
+    const railTabs = tabs.map((t) => ({ ...t, hasSections: t.id === 'food', sections: t.id === 'food' ? sections.map((x) => ({ label: x.label, href: x.href, current: x.pressed === 'true' ? 'page' : 'false' })) : [] }));
+    const who = S.who || 'me';
+    const members = [['me', 'Você', 'G', 'tone-1'], ['marina', 'Marina', 'M', 'tone-2'], ['lia', 'Lia', 'L', 'tone-4']]
+      .map(([id, label, initial, tone]) => ({ label, initial, avatar: 'mfp-avatar mfp-avatar--sm mfp-avatar--' + tone, pressed: String(id === who),
+        href: CFG.memberStates && CFG.memberStates[id] ? link(CFG.name, CFG.memberStates[id]) : link(CFG.name, state) }));
+    const go = (id) => () => this.setState({ state: id, todo: undefined, done: undefined, open: undefined });
+    const offline = state === 'semConexao';
+    const base = state === 'arrastar' ? [TODO[0], TODO[2], TODO[1]].concat(TODO.slice(3)) : TODO;
+    const todoData = st.todo || base.filter(([id]) => !(state === 'removido' && id === 'parmesao'));
+    const doneData = st.done || (state === 'limpo' || state === 'vazia' ? [] : DONE);
+    const open = st.open === undefined ? state === 'comprados' : st.open;
+    const target = st.target || (state === 'editar' ? 'parmesao' : 'cebola');
+    const swap = (d) => () => {
+      const l = todoData.slice(); const a = l.findIndex((x) => x[0] === target); const b = a + d;
+      if (b >= 0 && b < l.length) { [l[a], l[b]] = [l[b], l[a]]; }
+      this.setState({ state: 'lista', todo: l, done: doneData });
+    };
+    const item = (checked) => (x) => {
+      const editing = !checked && state === 'editar' && x[0] === target;
+      return { name: x[1], qty: x[2], checked, disabled: offline, editing, viewing: !editing,
+        moveLabel: 'Mover ' + x[1], cls: 'sx-row-item' + (state === 'arrastar' && !checked && x[0] === target ? ' sx-row-item--lifted' : ''),
+        toggle: () => this.setState(checked
+          ? { done: doneData.filter((y) => y !== x), todo: todoData.concat([x]), open }
+          : { todo: todoData.filter((y) => y !== x), done: [x].concat(doneData), open }),
+        edit: () => { if (!checked) this.setState({ state: 'editar', target: x[0] }); },
+        move: () => this.setState({ state: 'mover', target: x[0] }),
+        remove: go('removido') };
+    };
+    const L = (pair) => pair ? link(pair[0] || CFG.name, pair[1]) : '';
+    return {
+      ...vals, offline,
+      todo: todoData.map(item(false)), done: doneData.map(item(true)),
+      doneCount: doneData.length ? doneData.length + (doneData.length === 1 ? ' comprado' : ' comprados') : '',
+      doneOpen: open, toggleDone: (e) => { e.preventDefault(); this.setState({ open: !open }); },
+      showList: state !== 'vazia' && state !== 'carregando', canAdd: !offline && state !== 'adicionar',
+      goAdd: go('adicionar'), goList: go('lista'), clear: go('limpo'), moveUp: swap(-1), moveDown: swap(1),
+      moveName: (TODO.find((x) => x[0] === target) || ['', ''])[1],
+      skeletonRows: ['46%', '34%', '58%', '40%', '52%', '30%'].map((w) => ({ w })),
+      theme, themes, size, sizes, state, tabs, railTabs, sections, members,
+      states: CFG.states.map((s) => ({ id: s.id, label: s.label })),
+      onState: (e) => go(e.target.value)(),
+      title: S.title || CFG.title, overline: S.overline || CFG.overline,
+      backHref: L(S.back), moreHref: L(S.more), fabHref: L(S.fab), fabOffset: S.tabs === false || size !== 'compact' ? '0px' : '64px',
+      showSections: !!S.sections, showMembers: !!S.members, showTabs: S.tabs !== false,
+      dockLabel: S.dock ? S.dock[0] : '', dockHref: S.dock ? L(S.dock[1]) : '',
+      dock2Label: S.dock2 ? S.dock2[0] : '', dock2Href: S.dock2 ? L(S.dock2[1]) : '',
+      snack: S.snack || '', snackAction: S.snackAction ? S.snackAction[0] : '', snackHref: S.snackAction ? L(S.snackAction[1]) : '',
+      tbc: S.tbc === undefined ? CFG.tbc : S.tbc
+    };
+  }
+}
+</script>
+</body>
+</html>

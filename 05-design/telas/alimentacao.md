@@ -3,7 +3,7 @@ id: TELAS-ALI
 status: rascunho
 deriva_de: [01-requisitos-funcionais/02-alimentacao, 05-design/design-system, 05-design/design-system/componentes, 05-design/telas/saude-e-exercicios.md]
 afeta: [app-android, app-ios, web-app]
-atualizado: 2026-12-22
+atualizado: 2026-12-24
 ---
 
 # Telas de alimentação: cardápio, diário, receitas e alimentos
@@ -32,6 +32,7 @@ Abra `http://localhost:8000/telas/1-rascunho/alimentacao/Diario/Diario.dc.html`.
 | 5 | [Cardapio](3-aprovado/alimentacao/Cardapio/README.md) | Semana com cobertura das metas, gerar, rascunho, avisos, aprovar, ajustar refeição, repetir refeição e semana, semana passada, hoje | 13 | RF-ALI-CARDAPIO-001 a -006, -008 a -012; RF-ALI-RESTRICAO-004; RF-ALI-MACRO-007 |
 | 6 | [MetaNutricional](3-aprovado/alimentacao/MetaNutricional/README.md) | Meta em gramas ou calorias e %, restaurar padrão, sugerida pelo objetivo de peso, meta antiga, dependente, outro adulto, histórico, remover | 10 | RF-ALI-MACRO-001 a -012 |
 | 7 | [Restricoes](3-aprovado/alimentacao/Restricoes/README.md) | Dieta, alergias e intolerâncias do catálogo, dependente | 5 | RF-ALI-RESTRICAO-001 a -003 |
+| 8 | [ListaDeCompras](2-em-revisao/alimentacao/ListaDeCompras/README.md) | Lista única da família: o que falta comprar, escrever, editar, remover, marcar, comprados, limpar, mudar a ordem, sem conexão | 11 | RF-ALI-COMPRAS-001 a -007 |
 
 `RF-ALI-ALIMENTO-009` (catálogo base só leitura) aparece em Alimentos `detalheBase`; `RF-ALI-RECEITA-006` (macros calculados) em Receitas `detalhe` e `criar`. Fluxos: [01. Registrar o que comeu](../fluxos/3-aprovado/alimentacao/01-registrar-no-diario/README.md), [02. Planejar a semana](../fluxos/3-aprovado/alimentacao/02-planejar-a-semana/README.md) e [03. Metas, restrições e alimentos](../fluxos/3-aprovado/alimentacao/03-meta-restricoes-e-catalogo/README.md).
 
@@ -92,6 +93,7 @@ Regras aplicadas: as cores dos macros são só os tokens `--mfp-macro-proteina` 
 | RF-ALI-RECEITA-012 Ingrediente flexível | Receitas `ingrediente`, `ingredienteFlexivel`, `detalheFlexivel` |
 | RF-ALI-CARDAPIO-001 a -012 | Cardapio (todos os estados) |
 | RF-ALI-CARDAPIO-014 Ajuste dos ingredientes flexíveis | Cardapio `semanaFlexivel`, `refeicaoFlexivel`, `hojeFlexivel` |
+| RF-ALI-COMPRAS-001 a -007 | ListaDeCompras (todos os estados); Cardapio `semana`, `aprovado` (`-001`, `-002`) |
 | RF-ALI-MACRO-001 a -012 | MetaNutricional (todos os estados); Cardapio `semana` (`-007`) |
 | RF-ALI-RESTRICAO-001 a -003 | Restricoes |
 | RF-ALI-RESTRICAO-004 | Cardapio `gerar`, `refeicao` |

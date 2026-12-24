@@ -1,8 +1,8 @@
 {
   "modulo": "02-alimentacao",
-  "sha": "a80f0ede4",
-  "base": "a80f0ede45e44ccab27fe53a7be7d1c14ba27a65",
-  "gerado_em": "2026-12-22T21:43:12",
+  "sha": "2e36adfb",
+  "base": "2e36adfb5737439d6a88caed2e421f0c7aa56def",
+  "gerado_em": "2026-12-24T01:01:25",
   "telas": {
     "AdicionarAlimento": {
       "hash": "4ce5f7249a118321",
@@ -39,7 +39,7 @@
       "mudou": {}
     },
     "Alimentos": {
-      "hash": "e036798145932847",
+      "hash": "cac2a6052f7035ce",
       "por_tamanho": {
         "compact": {
           "nav": "sem",
@@ -73,7 +73,7 @@
       "mudou": {}
     },
     "Cardapio": {
-      "hash": "8facc8686c78b1fd",
+      "hash": "9fb0c6f68e2711ee",
       "por_tamanho": {
         "compact": {
           "nav": "barra",
@@ -104,7 +104,80 @@
           "estados_diferentes": 7
         }
       },
-      "mudou": {}
+      "mudou": {
+        "semana": [
+          "compact",
+          "medium",
+          "expanded",
+          "large"
+        ],
+        "semanaFlexivel": [
+          "compact",
+          "medium",
+          "expanded",
+          "large"
+        ],
+        "guia": [
+          "compact",
+          "medium",
+          "expanded",
+          "large"
+        ],
+        "vazio": [
+          "compact",
+          "medium",
+          "expanded",
+          "large"
+        ],
+        "gerar": [
+          "compact",
+          "expanded",
+          "medium",
+          "large"
+        ],
+        "gerando": [
+          "compact",
+          "medium",
+          "large",
+          "expanded"
+        ],
+        "rascunho": [
+          "compact",
+          "medium",
+          "expanded",
+          "large"
+        ],
+        "avisos": [
+          "compact",
+          "medium",
+          "large",
+          "expanded"
+        ],
+        "aprovar": [
+          "compact",
+          "medium",
+          "expanded",
+          "large"
+        ],
+        "aprovado": [
+          "compact",
+          "medium",
+          "expanded",
+          "large"
+        ],
+        "duplicarSemana": [
+          "compact",
+          "medium",
+          "expanded",
+          "large"
+        ],
+        "semanaPassada": [
+          "compact",
+          "medium",
+          "expanded",
+          "large"
+        ]
+      }
     },
     "Diario": {
       "hash": "04b9e991ec94c159",
@@ -136,6 +209,40 @@
           "grade": 2,
           "dock": "fim",
           "estados_diferentes": 2
+        }
+      },
+      "mudou": {}
+    },
+    "ListaDeCompras": {
+      "hash": "e354a5a1f31d084a",
+      "por_tamanho": {
+        "compact": {
+          "nav": "sem",
+          "paineis": 1,
+          "grade": 1,
+          "dock": "",
+          "estados_diferentes": 0
+        },
+        "medium": {
+          "nav": "rail",
+          "paineis": 1,
+          "grade": 1,
+          "dock": "",
+          "estados_diferentes": 0
+        },
+        "expanded": {
+          "nav": "rail",
+          "paineis": 1,
+          "grade": 1,
+          "dock": "",
+          "estados_diferentes": 0
+        },
+        "large": {
+          "nav": "gaveta",
+          "paineis": 1,
+          "grade": 1,
+          "dock": "",
+          "estados_diferentes": 0
         }
       },
       "mudou": {}
@@ -206,14 +313,7 @@
           "estados_diferentes": 4
         }
       },
-      "mudou": {
-        "ingrediente": [
-          "compact",
-          "medium",
-          "expanded",
-          "large"
-        ]
-      }
+      "mudou": {}
     },
     "Restricoes": {
       "hash": "291913cf9d8d80a7",
@@ -251,28 +351,39 @@
     }
   },
   "escopo": {
-    "Receitas": {
+    "Cardapio": {
       "rfs": [
-        "RF-ALI-RECEITA-001",
-        "RF-ALI-RECEITA-002",
-        "RF-ALI-RECEITA-003",
-        "RF-ALI-RECEITA-004",
-        "RF-ALI-RECEITA-005",
-        "RF-ALI-RECEITA-008",
-        "RF-ALI-RECEITA-009",
-        "RF-ALI-RECEITA-010",
-        "RF-ALI-RECEITA-012",
-        "RF-ALI-RESTRICAO-005"
+        "RF-ALI-MACRO-007",
+        "RF-ALI-RESTRICAO-004",
+        "RF-ALI-CARDAPIO-001",
+        "RF-ALI-CARDAPIO-002",
+        "RF-ALI-CARDAPIO-003",
+        "RF-ALI-CARDAPIO-004",
+        "RF-ALI-CARDAPIO-005",
+        "RF-ALI-CARDAPIO-006",
+        "RF-ALI-CARDAPIO-008",
+        "RF-ALI-CARDAPIO-009",
+        "RF-ALI-CARDAPIO-010",
+        "RF-ALI-CARDAPIO-012",
+        "RF-ALI-CARDAPIO-011",
+        "RF-ALI-CARDAPIO-013",
+        "RF-ALI-CARDAPIO-014",
+        "RF-ALI-COMPRAS-001",
+        "RF-ALI-COMPRAS-002"
       ],
       "capacidades": [
-        "catalogo-de-receitas",
-        "preferencias-e-restricoes"
+        "macros-por-membro",
+        "preferencias-e-restricoes",
+        "cardapio-semanal",
+        "lista-de-compras"
       ],
       "telas_sem_mudanca": [
         "AdicionarAlimento",
         "Alimentos",
-        "Cardapio",
         "Diario",
+        "ListaDeCompras",
+        "MetaNutricional",
+        "Receitas",
         "Restricoes"
       ]
     }
@@ -280,8 +391,8 @@
   "achados": [],
   "aceitos": [],
   "resumo": {
-    "telas": 7,
-    "celulas": 400,
+    "telas": 8,
+    "celulas": 448,
     "telas_mudadas": 1,
     "bloqueios": 0,
     "conferir": 0,
