@@ -23,12 +23,12 @@ import {
   WidgetGrid,
   widgetRowClass,
 } from '@mfp/ui';
-import { routes, updateMemberPreferences, type ShortcutOption } from '@mfp/web-navigation';
+import { publishWorkoutInProgress, routes, TO_ASSISTANT_FIELD, updateMemberPreferences, type ShortcutOption } from '@mfp/web-navigation';
 import { useMainNavigation } from '@mfp/web-navigation/react';
 import type { UseQueryResult } from '@tanstack/react-query';
 import { Fragment, useCallback, useEffect, useMemo, useState, type MouseEvent, type ReactNode } from 'react';
 import { useOptionalSession } from '@mfp/web-auth/react';
-import { Link } from 'react-router';
+import { Link, Navigate } from 'react-router';
 import { localDate, weekStartOf } from '../../../domain/calendar.ts';
 import { firstName, greetingPeriod } from '../../../domain/greeting.ts';
 import type { Notice } from '../../../domain/notices.ts';
@@ -211,6 +211,13 @@ export function HomePage() {
   const data = useHomeData(now, launchedHere);
   const { launched } = data;
   const online = useOnlineStatus();
+  // The module tour waits for this answer: it opens neither before there is a family (RN-ONB-MODULOS-001) nor over a
+  // workout in progress (RN-ONB-MODULOS-002). Said once the summary is read, or once it is known that it will not come.
+  const { trainingNow } = data;
+  useEffect(() => {
+    publishWorkoutInProgress(trainingNow);
+    return () => publishWorkoutInProgress(null);
+  }, [trainingNow]);
   const snackbar = useSnackbar();
   // "Atualizar" shows from medium (the prototype's TopBar); on the phone it stays for screen readers and the keyboard.
   const wide = useWindowSizeClass() !== 'compact';
@@ -244,9 +251,12 @@ export function HomePage() {
   // A refresh that fails keeps the widgets it had, with the banner (CMP-003 of cr01): a widget shows its error only when
   // the first read failed (`isLoadingError`, not `isError`).
   const waitingForNetwork = isWaitingForNetwork(context);
-  const firstLoad = context.isPending && !waitingForNetwork;
+  const firstLoad = (context.isPending || data.noFamilyYet) && !waitingForNetwork;
   const background = data.all.some((q) => q.isFetching && q.data !== undefined);
   const shortcuts = navigation?.shortcuts ?? [];
+
+  // Out of any family (left it, or removed): the same way out as the Family screen.
+  if (data.outOfFamily) return <Navigate to={routes.family.create()} replace />;
 
   return (
     <>
@@ -325,7 +335,7 @@ export function HomePage() {
             {/* RF-INI-RESUMO-005 and -006: the assistant entry only when the Assistant is launched here */}
             {launched.assistant ? (
               <div className={`mfp-composer mfp-composer--entry ini-composer ${widgetRowClass}`}>
-                <Link className="mfp-composer__bar" to={routes.assistant.root()}>
+                <Link className="mfp-composer__bar" to={routes.assistant.root()} state={TO_ASSISTANT_FIELD}>
                   <svg className="mfp-composer__spark" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                     <path d={ICON.assistant} />
                   </svg>

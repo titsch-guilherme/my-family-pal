@@ -1,5 +1,6 @@
 import type { CloudEvent } from '@mfp/contracts';
 import type { AnyDoc, DirectoryMember, DocKind, FamilyDirectory } from '../domain/model.ts';
+import { revealOf } from '../domain/reveal.ts';
 import { DirectoryConflictError, type ReadModelRepository, type WriteModelSource } from '../ports/read-model.ts';
 import { SERVICE_SLUG } from '../service-info.ts';
 
@@ -55,6 +56,8 @@ const touched = (name: string, data: Data): { refs: Ref[]; memberKinds: DocKind[
       return { refs: ids('ENTRY', str(data, 'entryId')), memberKinds: ['ASSESSMENT'] };
     case 'HealthProfileUpdated':
       return { refs: ids('PROFILE', str(data, 'memberId')), memberKinds: [] };
+    case 'TrainingDefaultsSet':
+      return { refs: ids('TRAININGDEFAULTS', str(data, 'memberId')), memberKinds: [] };
     case 'BodyAssessmentRecorded':
     case 'BodyAssessmentDeleted':
       return {
@@ -114,7 +117,8 @@ const MAX_ATTEMPTS = 3;
 /**
  * Idempotent projector. Health events: re-reads from the write model the documents the event touched and moves the
  * read model forward (a deleted document leaves a tombstone), so duplicates and out-of-order deliveries converge on
- * the current state. Identity events (`mfp.family.*`): keeps the family projection used to authorize.
+ * the current state. Identity events (`mfp.family.*`): keeps the family projection used to authorize
+ * and the reveals of the operators (RN-BKO-VISAO-005).
  */
 export const createProjector = (read: ReadModelRepository, source: WriteModelSource) => {
   const resync = async (familyId: string, kind: DocKind, id: string) => {
@@ -132,6 +136,12 @@ export const createProjector = (read: ReadModelRepository, source: WriteModelSou
   const projectFamily = async (event: CloudEvent): Promise<ProjectionOutcome> => {
     const name = nameOf(event.type);
     const familyId = event.familyid;
+    if (name === 'SensitiveDataRevealed') {
+      const reveal = revealOf(event.familyid, (event.data ?? {}) as Data);
+      if (!reveal) return 'ignored';
+      await read.putReveal(reveal);
+      return 'applied';
+    }
     if (name === 'FamilyDeleted') {
       await read.deleteDirectory(familyId);
       return 'applied';

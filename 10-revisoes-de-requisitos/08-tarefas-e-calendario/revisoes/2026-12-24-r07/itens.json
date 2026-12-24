@@ -1,0 +1,1519 @@
+{
+  "modulo": "08-tarefas-e-calendario",
+  "rodada": "2026-12-24-r07",
+  "gerado_em": "2026-12-24T03:51:58",
+  "itens": {
+    "MOD:08-tarefas-e-calendario": {
+      "tipo": "MOD",
+      "id": "MOD-TAR",
+      "titulo": "08-tarefas-e-calendario",
+      "hash": "68e9c18325f949f4",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-24-r03"
+    },
+    "PQ:TAR-P-01": {
+      "tipo": "PQ",
+      "id": "TAR-P-01",
+      "titulo": "A família vê um módulo só ou dois? O pedido junta tarefas e calendário",
+      "hash": "c5283b014d1335b1",
+      "status_doc": "decidido",
+      "resolvido": "decidida (registrada no módulo)"
+    },
+    "PQ:TAR-P-02": {
+      "tipo": "PQ",
+      "id": "TAR-P-02",
+      "titulo": "Uma rotina pode ser de mais de uma parte do dia?",
+      "hash": "7693999ce74d80fd",
+      "status_doc": "decidido",
+      "resolvido": "decidida (registrada no módulo)"
+    },
+    "PQ:TAR-P-03": {
+      "tipo": "PQ",
+      "id": "TAR-P-03",
+      "titulo": "Dá para corrigir a marcação de um dia passado?",
+      "hash": "b538b11bf41dbce4",
+      "status_doc": "decidido",
+      "resolvido": "decidida (registrada no módulo)"
+    },
+    "PQ:TAR-P-04": {
+      "tipo": "PQ",
+      "id": "TAR-P-04",
+      "titulo": "Em que fuso o dia vira para a família? Hoje a família não tem fuso guardado no app",
+      "hash": "0f8d884b3e84d097",
+      "status_doc": "decidido",
+      "resolvido": "decidida (registrada no módulo)"
+    },
+    "PQ:TAR-P-05": {
+      "tipo": "PQ",
+      "id": "TAR-P-05",
+      "titulo": "Uma tarefa doméstica dada a vários membros é uma só ou uma para cada?",
+      "hash": "c3c33acbaa91a0f7",
+      "status_doc": "decidido",
+      "resolvido": "decidida (registrada no módulo)"
+    },
+    "PQ:TAR-P-06": {
+      "tipo": "PQ",
+      "id": "TAR-P-06",
+      "titulo": "O revezamento entre membros entra já na primeira versão?",
+      "hash": "f82fd263c0803e83",
+      "status_doc": "decidido",
+      "resolvido": "decidida (registrada no módulo)"
+    },
+    "PQ:TAR-P-07": {
+      "tipo": "PQ",
+      "id": "TAR-P-07",
+      "titulo": "Como a pendência aparece sem virar cobrança?",
+      "hash": "0aa8015b68e33ec4",
+      "status_doc": "decidido",
+      "resolvido": "decidida (registrada no módulo)"
+    },
+    "PQ:TAR-P-08": {
+      "tipo": "PQ",
+      "id": "TAR-P-08",
+      "titulo": "Dá para fazer uma tarefa antes da data?",
+      "hash": "6f9855e1e4f6f21a",
+      "status_doc": "decidido",
+      "resolvido": "decidida (registrada no módulo)"
+    },
+    "PQ:TAR-P-09": {
+      "tipo": "PQ",
+      "id": "TAR-P-09",
+      "titulo": "O que o dependente com conta pode fazer?",
+      "hash": "f5067a1cef81bd9d",
+      "status_doc": "decidido",
+      "resolvido": "decidida (registrada no módulo)"
+    },
+    "PQ:TAR-P-10": {
+      "tipo": "PQ",
+      "id": "TAR-P-10",
+      "titulo": "Quais agendas de fora entram, e em que sentido?",
+      "hash": "4c8d440c7d143df8",
+      "status_doc": "decidido",
+      "resolvido": "decidida (registrada no módulo)"
+    },
+    "PQ:TAR-P-11": {
+      "tipo": "PQ",
+      "id": "TAR-P-11",
+      "titulo": "O que a família vê de uma agenda conectada?",
+      "hash": "80dda9ab09822a7b",
+      "status_doc": "decidido",
+      "resolvido": "decidida (registrada no módulo)"
+    },
+    "PQ:TAR-P-12": {
+      "tipo": "PQ",
+      "id": "TAR-P-12",
+      "titulo": "O assistente pode ler eventos das agendas conectadas?",
+      "hash": "e03bcb7dea1e44d0",
+      "status_doc": "decidido",
+      "resolvido": "decidida (registrada no módulo)"
+    },
+    "PQ:TAR-P-13": {
+      "tipo": "PQ",
+      "id": "TAR-P-13",
+      "titulo": "Lembrete é um módulo ou um recurso comum?",
+      "hash": "f05ca54ecc257315",
+      "status_doc": "decidido",
+      "resolvido": "decidida (registrada no módulo)"
+    },
+    "PQ:TAR-P-14": {
+      "tipo": "PQ",
+      "id": "TAR-P-14",
+      "titulo": "O título aparece na tela bloqueada?",
+      "hash": "b46ed1e9facd6971",
+      "status_doc": "decidido",
+      "resolvido": "decidida (registrada no módulo)"
+    },
+    "PQ:TAR-P-15": {
+      "tipo": "PQ",
+      "id": "TAR-P-15",
+      "titulo": "O calendário mostra refeições, treinos e tarefas domésticas?",
+      "hash": "7810ddc969a6edba",
+      "status_doc": "decidido",
+      "resolvido": "decidida (registrada no módulo)"
+    },
+    "PQ:TAR-P-16": {
+      "tipo": "PQ",
+      "id": "TAR-P-16",
+      "titulo": "Entram estrelas, recompensas, acompanhamento de hábito e cronômetro, vistos na referência?",
+      "hash": "b12b76f691790d47",
+      "status_doc": "decidido",
+      "resolvido": "decidida (registrada no módulo)"
+    },
+    "PQ:TAR-P-17": {
+      "tipo": "PQ",
+      "id": "TAR-P-17",
+      "titulo": "Por quanto tempo guardar o histórico de tarefas e eventos?",
+      "hash": "4bf0f1bd14fabbde",
+      "status_doc": "decidido",
+      "resolvido": "decidida (registrada no módulo)"
+    },
+    "PQ:TAR-P-18": {
+      "tipo": "PQ",
+      "id": "TAR-P-18",
+      "titulo": "O que acontece com as tarefas de quem sai da família?",
+      "hash": "2670bfdfa3c8bc50",
+      "status_doc": "decidido",
+      "resolvido": "decidida (registrada no módulo)"
+    },
+    "PQ:TAR-P-19": {
+      "tipo": "PQ",
+      "id": "TAR-P-19",
+      "titulo": "Uma tarefa ou evento que se repete com hora marcada muda de hora no horário de verão? Só com UTC, \"toda terça às 18h\" viraria 19h ou 17h",
+      "hash": "188955a1098c8392",
+      "status_doc": "decidido",
+      "resolvido": "decidida (registrada no módulo)"
+    },
+    "PQ:TAR-P-20": {
+      "tipo": "PQ",
+      "id": "TAR-P-20",
+      "titulo": "Como se ganham e se perdem estrelas?",
+      "hash": "fddb80feb5ac5c60",
+      "status_doc": "decidido",
+      "resolvido": "decidida (registrada no módulo)"
+    },
+    "PQ:TAR-P-21": {
+      "tipo": "PQ",
+      "id": "TAR-P-21",
+      "titulo": "Os membros podem ser comparados pelas estrelas?",
+      "hash": "78293413c22b3323",
+      "status_doc": "decidido",
+      "resolvido": "decidida (registrada no módulo)"
+    },
+    "PQ:TAR-P-22": {
+      "tipo": "PQ",
+      "id": "TAR-P-22",
+      "titulo": "Quem cria recompensas, quem resgata e quem corrige?",
+      "hash": "e7b264b9c80caa82",
+      "status_doc": "decidido",
+      "resolvido": "decidida (registrada no módulo)"
+    },
+    "PQ:TAR-P-23": {
+      "tipo": "PQ",
+      "id": "TAR-P-23",
+      "titulo": "Como contar a sequência de um hábito sem virar cobrança?",
+      "hash": "0875fa1391b45822",
+      "status_doc": "decidido",
+      "resolvido": "decidida (registrada no módulo)"
+    },
+    "PQ:TAR-P-24": {
+      "tipo": "PQ",
+      "id": "TAR-P-24",
+      "titulo": "O cronômetro guarda o tempo ou marca a tarefa sozinho?",
+      "hash": "64a5923855b5fed5",
+      "status_doc": "decidido",
+      "resolvido": "decidida (registrada no módulo)"
+    },
+    "RF:RF-TAR-AGENDA-001": {
+      "tipo": "RF",
+      "id": "RF-TAR-AGENDA-001",
+      "titulo": "Conectar uma conta do Google",
+      "hash": "a33ff705b0785e73",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-24-r03"
+    },
+    "RF:RF-TAR-AGENDA-002": {
+      "tipo": "RF",
+      "id": "RF-TAR-AGENDA-002",
+      "titulo": "Assinar uma agenda por link",
+      "hash": "959127afc21fc27f",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-24-r03"
+    },
+    "RF:RF-TAR-AGENDA-003": {
+      "tipo": "RF",
+      "id": "RF-TAR-AGENDA-003",
+      "titulo": "Escolher agendas, donos e o que mostrar",
+      "hash": "02c2cafa1ba90f2f",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-24-r03"
+    },
+    "RF:RF-TAR-AGENDA-004": {
+      "tipo": "RF",
+      "id": "RF-TAR-AGENDA-004",
+      "titulo": "Manter as agendas atualizadas",
+      "hash": "283da9b3c0443754",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-24-r03"
+    },
+    "RF:RF-TAR-AGENDA-005": {
+      "tipo": "RF",
+      "id": "RF-TAR-AGENDA-005",
+      "titulo": "Avisar e reconectar quando a conexão cai",
+      "hash": "456e5161b867f278",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-24-r03"
+    },
+    "RF:RF-TAR-AGENDA-006": {
+      "tipo": "RF",
+      "id": "RF-TAR-AGENDA-006",
+      "titulo": "Desconectar uma agenda ou conta",
+      "hash": "61e69b3c65c120c9",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-24-r03"
+    },
+    "CAP:agendas-externas": {
+      "tipo": "CAP",
+      "id": "CAP-TAR-AGENDA",
+      "titulo": "agendas-externas",
+      "hash": "cf59d2047d3a2b85",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-24-r06"
+    },
+    "RF:RF-TAR-MODELO-001": {
+      "tipo": "RF",
+      "id": "RF-TAR-MODELO-001",
+      "titulo": "Guardar uma tarefa na caixa de tarefas",
+      "hash": "b629f175cff8d79e",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-24-r03"
+    },
+    "RF:RF-TAR-MODELO-002": {
+      "tipo": "RF",
+      "id": "RF-TAR-MODELO-002",
+      "titulo": "Criar uma tarefa a partir da caixa",
+      "hash": "bf9da36e8ee686eb",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-24-r03"
+    },
+    "RF:RF-TAR-MODELO-003": {
+      "tipo": "RF",
+      "id": "RF-TAR-MODELO-003",
+      "titulo": "Mudar e excluir modelos",
+      "hash": "cbfeddf3455c09db",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-24-r03"
+    },
+    "CAP:caixa-de-tarefas": {
+      "tipo": "CAP",
+      "id": "CAP-TAR-MODELO",
+      "titulo": "caixa-de-tarefas",
+      "hash": "4736dfef712fbefe",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-24-r03"
+    },
+    "RF:RF-TAR-CALENDARIO-001": {
+      "tipo": "RF",
+      "id": "RF-TAR-CALENDARIO-001",
+      "titulo": "Ver o calendário da família",
+      "hash": "f799975232b59316",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-24-r03"
+    },
+    "RF:RF-TAR-CALENDARIO-002": {
+      "tipo": "RF",
+      "id": "RF-TAR-CALENDARIO-002",
+      "titulo": "Criar um evento",
+      "hash": "a523f43c37962ac3",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-24-r03"
+    },
+    "RF:RF-TAR-CALENDARIO-003": {
+      "tipo": "RF",
+      "id": "RF-TAR-CALENDARIO-003",
+      "titulo": "Editar e excluir um evento",
+      "hash": "751c41a4ce3d2774",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-24-r03"
+    },
+    "RF:RF-TAR-CALENDARIO-004": {
+      "tipo": "RF",
+      "id": "RF-TAR-CALENDARIO-004",
+      "titulo": "Filtrar o calendário",
+      "hash": "0edb56911c1d06eb",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-24-r03"
+    },
+    "RF:RF-TAR-CALENDARIO-005": {
+      "tipo": "RF",
+      "id": "RF-TAR-CALENDARIO-005",
+      "titulo": "Buscar no calendário",
+      "hash": "c47969938deac929",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-24-r03"
+    },
+    "RF:RF-TAR-CALENDARIO-006": {
+      "tipo": "RF",
+      "id": "RF-TAR-CALENDARIO-006",
+      "titulo": "Ver no calendário o que vem de outros módulos",
+      "hash": "bd75591b34c2c314",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-24-r03"
+    },
+    "RF:RF-TAR-CALENDARIO-007": {
+      "tipo": "RF",
+      "id": "RF-TAR-CALENDARIO-007",
+      "titulo": "O calendário do dependente com conta",
+      "hash": "cf77c2369f9fa03e",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-24-r03"
+    },
+    "CAP:calendario-da-familia": {
+      "tipo": "CAP",
+      "id": "CAP-TAR-CALENDARIO",
+      "titulo": "calendario-da-familia",
+      "hash": "739bdc92f1410b24",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-24-r03"
+    },
+    "RF:RF-TAR-ESTRELA-001": {
+      "tipo": "RF",
+      "id": "RF-TAR-ESTRELA-001",
+      "titulo": "Dar estrelas a uma tarefa",
+      "hash": "5cf4fc18dec1a358",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-24-r03"
+    },
+    "RF:RF-TAR-ESTRELA-002": {
+      "tipo": "RF",
+      "id": "RF-TAR-ESTRELA-002",
+      "titulo": "Ganhar estrelas ao concluir",
+      "hash": "b9a460369a1409b2",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-24-r03"
+    },
+    "RF:RF-TAR-ESTRELA-003": {
+      "tipo": "RF",
+      "id": "RF-TAR-ESTRELA-003",
+      "titulo": "Ver as estrelas de um membro",
+      "hash": "030b3b3b1280156f",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-24-r03"
+    },
+    "RF:RF-TAR-ESTRELA-004": {
+      "tipo": "RF",
+      "id": "RF-TAR-ESTRELA-004",
+      "titulo": "Cadastrar recompensas",
+      "hash": "7db661b8af3bd54e",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-24-r03"
+    },
+    "RF:RF-TAR-ESTRELA-005": {
+      "tipo": "RF",
+      "id": "RF-TAR-ESTRELA-005",
+      "titulo": "Resgatar uma recompensa",
+      "hash": "792bf774fc58d62c",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-24-r03"
+    },
+    "RF:RF-TAR-ESTRELA-006": {
+      "tipo": "RF",
+      "id": "RF-TAR-ESTRELA-006",
+      "titulo": "Ajustar estrelas à mão",
+      "hash": "68f9660309ad7632",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-24-r03"
+    },
+    "CAP:estrelas-e-recompensas": {
+      "tipo": "CAP",
+      "id": "CAP-TAR-ESTRELA",
+      "titulo": "estrelas-e-recompensas",
+      "hash": "485122c7e646084d",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-24-r03"
+    },
+    "RF:RF-TAR-HABITO-001": {
+      "tipo": "RF",
+      "id": "RF-TAR-HABITO-001",
+      "titulo": "Ver o histórico de um hábito",
+      "hash": "a4df4a53d5544069",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-24-r03"
+    },
+    "RF:RF-TAR-HABITO-002": {
+      "tipo": "RF",
+      "id": "RF-TAR-HABITO-002",
+      "titulo": "Sequência e recorde",
+      "hash": "536bf4c5a3862ce3",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-24-r03"
+    },
+    "RF:RF-TAR-HABITO-003": {
+      "tipo": "RF",
+      "id": "RF-TAR-HABITO-003",
+      "titulo": "Dar uma duração à tarefa",
+      "hash": "83d92c2e682ecb6d",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-24-r03"
+    },
+    "RF:RF-TAR-HABITO-004": {
+      "tipo": "RF",
+      "id": "RF-TAR-HABITO-004",
+      "titulo": "Usar o cronômetro",
+      "hash": "7737e21920b22529",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-24-r03"
+    },
+    "CAP:habitos-e-cronometro": {
+      "tipo": "CAP",
+      "id": "CAP-TAR-HABITO",
+      "titulo": "habitos-e-cronometro",
+      "hash": "b87b5ba3d4bde735",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-24-r03"
+    },
+    "RF:RF-TAR-LEMBRETE-001": {
+      "tipo": "RF",
+      "id": "RF-TAR-LEMBRETE-001",
+      "titulo": "Ligar os lembretes no aparelho",
+      "hash": "4a6ec289888202a7",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-24-r03"
+    },
+    "RF:RF-TAR-LEMBRETE-002": {
+      "tipo": "RF",
+      "id": "RF-TAR-LEMBRETE-002",
+      "titulo": "Lembrar de uma tarefa doméstica com hora",
+      "hash": "29f3ed122b55bc8f",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-24-r03"
+    },
+    "RF:RF-TAR-LEMBRETE-003": {
+      "tipo": "RF",
+      "id": "RF-TAR-LEMBRETE-003",
+      "titulo": "Lembrar de um evento",
+      "hash": "3d6e57650e8672f9",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-24-r03"
+    },
+    "RF:RF-TAR-LEMBRETE-004": {
+      "tipo": "RF",
+      "id": "RF-TAR-LEMBRETE-004",
+      "titulo": "Abrir o item pelo lembrete",
+      "hash": "c85832c90595ad87",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-24-r03"
+    },
+    "RF:RF-TAR-LEMBRETE-005": {
+      "tipo": "RF",
+      "id": "RF-TAR-LEMBRETE-005",
+      "titulo": "Escolher quais lembretes receber",
+      "hash": "e8cb3da9ee19662d",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-24-r03"
+    },
+    "CAP:lembretes": {
+      "tipo": "CAP",
+      "id": "CAP-TAR-LEMBRETE",
+      "titulo": "lembretes",
+      "hash": "6d7bf000986ad0b3",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-24-r03"
+    },
+    "RF:RF-TAR-QUADRO-001": {
+      "tipo": "RF",
+      "id": "RF-TAR-QUADRO-001",
+      "titulo": "Ver o dia de cada membro",
+      "hash": "872be26441ec4366",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-24-r03"
+    },
+    "RF:RF-TAR-QUADRO-002": {
+      "tipo": "RF",
+      "id": "RF-TAR-QUADRO-002",
+      "titulo": "Navegar entre dias e ver a semana",
+      "hash": "cf61fdcc8396c1c1",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-24-r03"
+    },
+    "RF:RF-TAR-QUADRO-003": {
+      "tipo": "RF",
+      "id": "RF-TAR-QUADRO-003",
+      "titulo": "Filtrar o quadro",
+      "hash": "1eb6faf46a7ac5f6",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-24-r03"
+    },
+    "RF:RF-TAR-QUADRO-004": {
+      "tipo": "RF",
+      "id": "RF-TAR-QUADRO-004",
+      "titulo": "Buscar uma tarefa",
+      "hash": "474771d382688e24",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-24-r03"
+    },
+    "RF:RF-TAR-QUADRO-005": {
+      "tipo": "RF",
+      "id": "RF-TAR-QUADRO-005",
+      "titulo": "Marcar e desmarcar como feita",
+      "hash": "6a6565e053b6dcb6",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-24-r03"
+    },
+    "RF:RF-TAR-QUADRO-006": {
+      "tipo": "RF",
+      "id": "RF-TAR-QUADRO-006",
+      "titulo": "Pular uma vez",
+      "hash": "bd0e8eda98b24e7d",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-24-r03"
+    },
+    "RF:RF-TAR-QUADRO-007": {
+      "tipo": "RF",
+      "id": "RF-TAR-QUADRO-007",
+      "titulo": "Editar uma tarefa",
+      "hash": "ada7e6618eecdf4c",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-24-r03"
+    },
+    "RF:RF-TAR-QUADRO-008": {
+      "tipo": "RF",
+      "id": "RF-TAR-QUADRO-008",
+      "titulo": "Excluir uma tarefa",
+      "hash": "53c1e69060c85122",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-24-r03"
+    },
+    "RF:RF-TAR-QUADRO-009": {
+      "tipo": "RF",
+      "id": "RF-TAR-QUADRO-009",
+      "titulo": "O quadro do dependente com conta",
+      "hash": "fb1fe031bca1eee5",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-24-r03"
+    },
+    "RF:RF-TAR-QUADRO-010": {
+      "tipo": "RF",
+      "id": "RF-TAR-QUADRO-010",
+      "titulo": "Comemorar ao concluir todas as tarefas",
+      "hash": "c7691394bc530657",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-24-r03"
+    },
+    "CAP:quadro-de-tarefas": {
+      "tipo": "CAP",
+      "id": "CAP-TAR-QUADRO",
+      "titulo": "quadro-de-tarefas",
+      "hash": "3a00be12ceeb4992",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-24-r03"
+    },
+    "RF:RF-TAR-ROTINA-001": {
+      "tipo": "RF",
+      "id": "RF-TAR-ROTINA-001",
+      "titulo": "Criar uma rotina",
+      "hash": "f5cf958e76afa08e",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-24-r03"
+    },
+    "RF:RF-TAR-ROTINA-002": {
+      "tipo": "RF",
+      "id": "RF-TAR-ROTINA-002",
+      "titulo": "Rotina não feita passa em branco",
+      "hash": "cfc50b0fdf41e3e3",
+      "status_doc": "aprovado",
+      "resolvido": ""
+    },
+    "RF:RF-TAR-ROTINA-003": {
+      "tipo": "RF",
+      "id": "RF-TAR-ROTINA-003",
+      "titulo": "A mesma rotina para vários membros",
+      "hash": "37dc91b33a837ae5",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-24-r03"
+    },
+    "CAP:rotinas": {
+      "tipo": "CAP",
+      "id": "CAP-TAR-ROTINA",
+      "titulo": "rotinas",
+      "hash": "a2c2c54bd56671a3",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-24-r03"
+    },
+    "RF:RF-TAR-CHORE-001": {
+      "tipo": "RF",
+      "id": "RF-TAR-CHORE-001",
+      "titulo": "Criar uma tarefa doméstica",
+      "hash": "e4636252f90f2350",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-24-r03"
+    },
+    "RF:RF-TAR-CHORE-002": {
+      "tipo": "RF",
+      "id": "RF-TAR-CHORE-002",
+      "titulo": "Tarefa doméstica fica pendente até ser feita",
+      "hash": "3bf7db99bb6ca5a6",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-24-r03"
+    },
+    "RF:RF-TAR-CHORE-003": {
+      "tipo": "RF",
+      "id": "RF-TAR-CHORE-003",
+      "titulo": "O novo ciclo encerra a pendência anterior",
+      "hash": "ef1a8478d70a6f59",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-24-r03"
+    },
+    "RF:RF-TAR-CHORE-004": {
+      "tipo": "RF",
+      "id": "RF-TAR-CHORE-004",
+      "titulo": "Repetir a partir da conclusão",
+      "hash": "81b8dbab5d03d378",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-24-r03"
+    },
+    "RF:RF-TAR-CHORE-005": {
+      "tipo": "RF",
+      "id": "RF-TAR-CHORE-005",
+      "titulo": "Deixar livre para quem puder fazer",
+      "hash": "f397b32d38e8dc51",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-24-r03"
+    },
+    "RF:RF-TAR-CHORE-006": {
+      "tipo": "RF",
+      "id": "RF-TAR-CHORE-006",
+      "titulo": "Dar a tarefa a mais de um membro",
+      "hash": "9fb37e00545b5e6b",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-24-r03"
+    },
+    "RF:RF-TAR-CHORE-007": {
+      "tipo": "RF",
+      "id": "RF-TAR-CHORE-007",
+      "titulo": "Revezar entre membros",
+      "hash": "b0c66407633a8208",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-24-r03"
+    },
+    "CAP:tarefas-domesticas": {
+      "tipo": "CAP",
+      "id": "CAP-TAR-CHORE",
+      "titulo": "tarefas-domesticas",
+      "hash": "e0d7668fbb67f284",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-24-r03"
+    },
+    "ART:catalogo-de-textos": {
+      "tipo": "ART",
+      "id": "ART-TEXTOS",
+      "titulo": "Catálogo de textos dos apps",
+      "hash": "7bdaae495db50e72",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-22-r11 de 07-inicio"
+    },
+    "CT:RF-TAR-AGENDA-001": {
+      "tipo": "CT",
+      "id": "RF-TAR-AGENDA-001 · casos de teste",
+      "titulo": "Conectar uma conta do Google",
+      "hash": "b40f602af7fd36e7",
+      "status_doc": "proposto",
+      "resolvido": "aprovado na rodada 2026-12-24-r03"
+    },
+    "CT:RF-TAR-AGENDA-002": {
+      "tipo": "CT",
+      "id": "RF-TAR-AGENDA-002 · casos de teste",
+      "titulo": "Assinar uma agenda por link",
+      "hash": "80f32c396fd81ba6",
+      "status_doc": "proposto",
+      "resolvido": "aprovado na rodada 2026-12-24-r03"
+    },
+    "CT:RF-TAR-AGENDA-003": {
+      "tipo": "CT",
+      "id": "RF-TAR-AGENDA-003 · casos de teste",
+      "titulo": "Escolher agendas, donos e o que mostrar",
+      "hash": "b6c687e426929a6a",
+      "status_doc": "proposto",
+      "resolvido": "aprovado na rodada 2026-12-24-r03"
+    },
+    "CT:RF-TAR-AGENDA-004": {
+      "tipo": "CT",
+      "id": "RF-TAR-AGENDA-004 · casos de teste",
+      "titulo": "Manter as agendas atualizadas",
+      "hash": "c7974b8d1e4b75be",
+      "status_doc": "proposto",
+      "resolvido": "aprovado na rodada 2026-12-24-r03"
+    },
+    "CT:RF-TAR-AGENDA-005": {
+      "tipo": "CT",
+      "id": "RF-TAR-AGENDA-005 · casos de teste",
+      "titulo": "Avisar e reconectar quando a conexão cai",
+      "hash": "b84b79ebb167be23",
+      "status_doc": "proposto",
+      "resolvido": "aprovado na rodada 2026-12-24-r03"
+    },
+    "CT:RF-TAR-AGENDA-006": {
+      "tipo": "CT",
+      "id": "RF-TAR-AGENDA-006 · casos de teste",
+      "titulo": "Desconectar uma agenda ou conta",
+      "hash": "e933a8284cf47779",
+      "status_doc": "proposto",
+      "resolvido": "aprovado na rodada 2026-12-24-r03"
+    },
+    "CT:RF-TAR-MODELO-001": {
+      "tipo": "CT",
+      "id": "RF-TAR-MODELO-001 · casos de teste",
+      "titulo": "Guardar uma tarefa na caixa de tarefas",
+      "hash": "7b5d1d29bcdf8cd6",
+      "status_doc": "proposto",
+      "resolvido": "aprovado na rodada 2026-12-24-r03"
+    },
+    "CT:RF-TAR-MODELO-002": {
+      "tipo": "CT",
+      "id": "RF-TAR-MODELO-002 · casos de teste",
+      "titulo": "Criar uma tarefa a partir da caixa",
+      "hash": "677fec6b41b43b54",
+      "status_doc": "proposto",
+      "resolvido": "aprovado na rodada 2026-12-24-r03"
+    },
+    "CT:RF-TAR-MODELO-003": {
+      "tipo": "CT",
+      "id": "RF-TAR-MODELO-003 · casos de teste",
+      "titulo": "Mudar e excluir modelos",
+      "hash": "307476b7d84ffcbb",
+      "status_doc": "proposto",
+      "resolvido": "aprovado na rodada 2026-12-24-r03"
+    },
+    "CT:RF-TAR-CALENDARIO-001": {
+      "tipo": "CT",
+      "id": "RF-TAR-CALENDARIO-001 · casos de teste",
+      "titulo": "Ver o calendário da família",
+      "hash": "829b699d0d5083f7",
+      "status_doc": "proposto",
+      "resolvido": "aprovado na rodada 2026-12-24-r03"
+    },
+    "CT:RF-TAR-CALENDARIO-002": {
+      "tipo": "CT",
+      "id": "RF-TAR-CALENDARIO-002 · casos de teste",
+      "titulo": "Criar um evento",
+      "hash": "07ea3529a3528667",
+      "status_doc": "proposto",
+      "resolvido": "aprovado na rodada 2026-12-24-r03"
+    },
+    "CT:RF-TAR-CALENDARIO-003": {
+      "tipo": "CT",
+      "id": "RF-TAR-CALENDARIO-003 · casos de teste",
+      "titulo": "Editar e excluir um evento",
+      "hash": "e3343b245f180ae6",
+      "status_doc": "proposto",
+      "resolvido": "aprovado na rodada 2026-12-24-r03"
+    },
+    "CT:RF-TAR-CALENDARIO-004": {
+      "tipo": "CT",
+      "id": "RF-TAR-CALENDARIO-004 · casos de teste",
+      "titulo": "Filtrar o calendário",
+      "hash": "62b78b42bdbf2270",
+      "status_doc": "proposto",
+      "resolvido": "aprovado na rodada 2026-12-24-r03"
+    },
+    "CT:RF-TAR-CALENDARIO-005": {
+      "tipo": "CT",
+      "id": "RF-TAR-CALENDARIO-005 · casos de teste",
+      "titulo": "Buscar no calendário",
+      "hash": "5af49bea65a0f09b",
+      "status_doc": "proposto",
+      "resolvido": "aprovado na rodada 2026-12-24-r03"
+    },
+    "CT:RF-TAR-CALENDARIO-006": {
+      "tipo": "CT",
+      "id": "RF-TAR-CALENDARIO-006 · casos de teste",
+      "titulo": "Ver no calendário o que vem de outros módulos",
+      "hash": "078b59fb5da0a75f",
+      "status_doc": "proposto",
+      "resolvido": "aprovado na rodada 2026-12-24-r03"
+    },
+    "CT:RF-TAR-CALENDARIO-007": {
+      "tipo": "CT",
+      "id": "RF-TAR-CALENDARIO-007 · casos de teste",
+      "titulo": "O calendário do dependente com conta",
+      "hash": "64fe05da15999b2c",
+      "status_doc": "proposto",
+      "resolvido": "aprovado na rodada 2026-12-24-r03"
+    },
+    "CT:RF-TAR-ESTRELA-001": {
+      "tipo": "CT",
+      "id": "RF-TAR-ESTRELA-001 · casos de teste",
+      "titulo": "Dar estrelas a uma tarefa",
+      "hash": "87e8455596091ce8",
+      "status_doc": "proposto",
+      "resolvido": "aprovado na rodada 2026-12-24-r03"
+    },
+    "CT:RF-TAR-ESTRELA-002": {
+      "tipo": "CT",
+      "id": "RF-TAR-ESTRELA-002 · casos de teste",
+      "titulo": "Ganhar estrelas ao concluir",
+      "hash": "f86ec758fdb240dc",
+      "status_doc": "proposto",
+      "resolvido": "aprovado na rodada 2026-12-24-r03"
+    },
+    "CT:RF-TAR-ESTRELA-003": {
+      "tipo": "CT",
+      "id": "RF-TAR-ESTRELA-003 · casos de teste",
+      "titulo": "Ver as estrelas de um membro",
+      "hash": "8679bbbe798f3366",
+      "status_doc": "proposto",
+      "resolvido": "aprovado na rodada 2026-12-24-r03"
+    },
+    "CT:RF-TAR-ESTRELA-004": {
+      "tipo": "CT",
+      "id": "RF-TAR-ESTRELA-004 · casos de teste",
+      "titulo": "Cadastrar recompensas",
+      "hash": "33572c147c6398c0",
+      "status_doc": "proposto",
+      "resolvido": "aprovado na rodada 2026-12-24-r03"
+    },
+    "CT:RF-TAR-ESTRELA-005": {
+      "tipo": "CT",
+      "id": "RF-TAR-ESTRELA-005 · casos de teste",
+      "titulo": "Resgatar uma recompensa",
+      "hash": "1aba94ba1d30756c",
+      "status_doc": "proposto",
+      "resolvido": "aprovado na rodada 2026-12-24-r03"
+    },
+    "CT:RF-TAR-ESTRELA-006": {
+      "tipo": "CT",
+      "id": "RF-TAR-ESTRELA-006 · casos de teste",
+      "titulo": "Ajustar estrelas à mão",
+      "hash": "a98757e1169c4c1a",
+      "status_doc": "proposto",
+      "resolvido": "aprovado na rodada 2026-12-24-r03"
+    },
+    "CT:RF-TAR-HABITO-001": {
+      "tipo": "CT",
+      "id": "RF-TAR-HABITO-001 · casos de teste",
+      "titulo": "Ver o histórico de um hábito",
+      "hash": "9eb1b104e40a67ce",
+      "status_doc": "proposto",
+      "resolvido": "aprovado na rodada 2026-12-24-r03"
+    },
+    "CT:RF-TAR-HABITO-002": {
+      "tipo": "CT",
+      "id": "RF-TAR-HABITO-002 · casos de teste",
+      "titulo": "Sequência e recorde",
+      "hash": "c090398aca29a137",
+      "status_doc": "proposto",
+      "resolvido": "aprovado na rodada 2026-12-24-r03"
+    },
+    "CT:RF-TAR-HABITO-003": {
+      "tipo": "CT",
+      "id": "RF-TAR-HABITO-003 · casos de teste",
+      "titulo": "Dar uma duração à tarefa",
+      "hash": "7638e95cb73bc6a5",
+      "status_doc": "proposto",
+      "resolvido": "aprovado na rodada 2026-12-24-r03"
+    },
+    "CT:RF-TAR-HABITO-004": {
+      "tipo": "CT",
+      "id": "RF-TAR-HABITO-004 · casos de teste",
+      "titulo": "Usar o cronômetro",
+      "hash": "2c39008a9b62ce16",
+      "status_doc": "proposto",
+      "resolvido": "aprovado na rodada 2026-12-24-r03"
+    },
+    "CT:RF-TAR-LEMBRETE-001": {
+      "tipo": "CT",
+      "id": "RF-TAR-LEMBRETE-001 · casos de teste",
+      "titulo": "Ligar os lembretes no aparelho",
+      "hash": "4ca161cfedc7c7e1",
+      "status_doc": "proposto",
+      "resolvido": "aprovado na rodada 2026-12-24-r03"
+    },
+    "CT:RF-TAR-LEMBRETE-002": {
+      "tipo": "CT",
+      "id": "RF-TAR-LEMBRETE-002 · casos de teste",
+      "titulo": "Lembrar de uma tarefa doméstica com hora",
+      "hash": "315ef02da76b6d29",
+      "status_doc": "proposto",
+      "resolvido": "aprovado na rodada 2026-12-24-r03"
+    },
+    "CT:RF-TAR-LEMBRETE-003": {
+      "tipo": "CT",
+      "id": "RF-TAR-LEMBRETE-003 · casos de teste",
+      "titulo": "Lembrar de um evento",
+      "hash": "d8ae6234b3f962fb",
+      "status_doc": "proposto",
+      "resolvido": "aprovado na rodada 2026-12-24-r03"
+    },
+    "CT:RF-TAR-LEMBRETE-004": {
+      "tipo": "CT",
+      "id": "RF-TAR-LEMBRETE-004 · casos de teste",
+      "titulo": "Abrir o item pelo lembrete",
+      "hash": "4c2f65d1029e773c",
+      "status_doc": "proposto",
+      "resolvido": "aprovado na rodada 2026-12-24-r03"
+    },
+    "CT:RF-TAR-LEMBRETE-005": {
+      "tipo": "CT",
+      "id": "RF-TAR-LEMBRETE-005 · casos de teste",
+      "titulo": "Escolher quais lembretes receber",
+      "hash": "7ec0cd2eecf37eb8",
+      "status_doc": "proposto",
+      "resolvido": "aprovado na rodada 2026-12-24-r03"
+    },
+    "CT:RF-TAR-QUADRO-001": {
+      "tipo": "CT",
+      "id": "RF-TAR-QUADRO-001 · casos de teste",
+      "titulo": "Ver o dia de cada membro",
+      "hash": "e8db395f4895201a",
+      "status_doc": "proposto",
+      "resolvido": "aprovado na rodada 2026-12-24-r03"
+    },
+    "CT:RF-TAR-QUADRO-002": {
+      "tipo": "CT",
+      "id": "RF-TAR-QUADRO-002 · casos de teste",
+      "titulo": "Navegar entre dias e ver a semana",
+      "hash": "c4b8454dc2029203",
+      "status_doc": "proposto",
+      "resolvido": "aprovado na rodada 2026-12-24-r03"
+    },
+    "CT:RF-TAR-QUADRO-003": {
+      "tipo": "CT",
+      "id": "RF-TAR-QUADRO-003 · casos de teste",
+      "titulo": "Filtrar o quadro",
+      "hash": "079bc196abb0406e",
+      "status_doc": "proposto",
+      "resolvido": "aprovado na rodada 2026-12-24-r03"
+    },
+    "CT:RF-TAR-QUADRO-004": {
+      "tipo": "CT",
+      "id": "RF-TAR-QUADRO-004 · casos de teste",
+      "titulo": "Buscar uma tarefa",
+      "hash": "dcf8ce614c1113a5",
+      "status_doc": "proposto",
+      "resolvido": "aprovado na rodada 2026-12-24-r03"
+    },
+    "CT:RF-TAR-QUADRO-005": {
+      "tipo": "CT",
+      "id": "RF-TAR-QUADRO-005 · casos de teste",
+      "titulo": "Marcar e desmarcar como feita",
+      "hash": "3ae3df9ac84d54c9",
+      "status_doc": "proposto",
+      "resolvido": "aprovado na rodada 2026-12-24-r03"
+    },
+    "CT:RF-TAR-QUADRO-006": {
+      "tipo": "CT",
+      "id": "RF-TAR-QUADRO-006 · casos de teste",
+      "titulo": "Pular uma vez",
+      "hash": "14f31e8a07378465",
+      "status_doc": "proposto",
+      "resolvido": "aprovado na rodada 2026-12-24-r03"
+    },
+    "CT:RF-TAR-QUADRO-007": {
+      "tipo": "CT",
+      "id": "RF-TAR-QUADRO-007 · casos de teste",
+      "titulo": "Editar uma tarefa",
+      "hash": "0a25049f2299bffb",
+      "status_doc": "proposto",
+      "resolvido": "aprovado na rodada 2026-12-24-r03"
+    },
+    "CT:RF-TAR-QUADRO-008": {
+      "tipo": "CT",
+      "id": "RF-TAR-QUADRO-008 · casos de teste",
+      "titulo": "Excluir uma tarefa",
+      "hash": "224d8c3d24fc38ff",
+      "status_doc": "proposto",
+      "resolvido": "aprovado na rodada 2026-12-24-r03"
+    },
+    "CT:RF-TAR-QUADRO-009": {
+      "tipo": "CT",
+      "id": "RF-TAR-QUADRO-009 · casos de teste",
+      "titulo": "O quadro do dependente com conta",
+      "hash": "1a4e16b3a33b0477",
+      "status_doc": "proposto",
+      "resolvido": "aprovado na rodada 2026-12-24-r03"
+    },
+    "CT:RF-TAR-QUADRO-010": {
+      "tipo": "CT",
+      "id": "RF-TAR-QUADRO-010 · casos de teste",
+      "titulo": "Comemorar ao concluir todas as tarefas",
+      "hash": "f19b99f9b17bf7e4",
+      "status_doc": "proposto",
+      "resolvido": "aprovado na rodada 2026-12-24-r03"
+    },
+    "CT:RF-TAR-ROTINA-001": {
+      "tipo": "CT",
+      "id": "RF-TAR-ROTINA-001 · casos de teste",
+      "titulo": "Criar uma rotina",
+      "hash": "43488a7d5d0860ae",
+      "status_doc": "proposto",
+      "resolvido": "aprovado na rodada 2026-12-24-r03"
+    },
+    "CT:RF-TAR-ROTINA-002": {
+      "tipo": "CT",
+      "id": "RF-TAR-ROTINA-002 · casos de teste",
+      "titulo": "Rotina não feita passa em branco",
+      "hash": "3e3f8f68fe8f93ca",
+      "status_doc": "proposto",
+      "resolvido": "aprovado na rodada 2026-12-24-r03"
+    },
+    "CT:RF-TAR-ROTINA-003": {
+      "tipo": "CT",
+      "id": "RF-TAR-ROTINA-003 · casos de teste",
+      "titulo": "A mesma rotina para vários membros",
+      "hash": "44144cccf9816f64",
+      "status_doc": "proposto",
+      "resolvido": "aprovado na rodada 2026-12-24-r03"
+    },
+    "CT:RF-TAR-CHORE-001": {
+      "tipo": "CT",
+      "id": "RF-TAR-CHORE-001 · casos de teste",
+      "titulo": "Criar uma tarefa doméstica",
+      "hash": "f29b94fb5175c6b2",
+      "status_doc": "proposto",
+      "resolvido": "aprovado na rodada 2026-12-24-r03"
+    },
+    "CT:RF-TAR-CHORE-002": {
+      "tipo": "CT",
+      "id": "RF-TAR-CHORE-002 · casos de teste",
+      "titulo": "Tarefa doméstica fica pendente até ser feita",
+      "hash": "e706efaa27ce8f5f",
+      "status_doc": "proposto",
+      "resolvido": "aprovado na rodada 2026-12-24-r03"
+    },
+    "CT:RF-TAR-CHORE-003": {
+      "tipo": "CT",
+      "id": "RF-TAR-CHORE-003 · casos de teste",
+      "titulo": "O novo ciclo encerra a pendência anterior",
+      "hash": "8aa025564db0fe84",
+      "status_doc": "proposto",
+      "resolvido": "aprovado na rodada 2026-12-24-r03"
+    },
+    "CT:RF-TAR-CHORE-004": {
+      "tipo": "CT",
+      "id": "RF-TAR-CHORE-004 · casos de teste",
+      "titulo": "Repetir a partir da conclusão",
+      "hash": "32c7c1c89ffb4d7b",
+      "status_doc": "proposto",
+      "resolvido": "aprovado na rodada 2026-12-24-r03"
+    },
+    "CT:RF-TAR-CHORE-005": {
+      "tipo": "CT",
+      "id": "RF-TAR-CHORE-005 · casos de teste",
+      "titulo": "Deixar livre para quem puder fazer",
+      "hash": "7b4bcecaef792309",
+      "status_doc": "proposto",
+      "resolvido": "aprovado na rodada 2026-12-24-r03"
+    },
+    "CT:RF-TAR-CHORE-006": {
+      "tipo": "CT",
+      "id": "RF-TAR-CHORE-006 · casos de teste",
+      "titulo": "Dar a tarefa a mais de um membro",
+      "hash": "73102a57ad741d16",
+      "status_doc": "proposto",
+      "resolvido": "aprovado na rodada 2026-12-24-r03"
+    },
+    "CT:RF-TAR-CHORE-007": {
+      "tipo": "CT",
+      "id": "RF-TAR-CHORE-007 · casos de teste",
+      "titulo": "Revezar entre membros",
+      "hash": "1abec22564a06c88",
+      "status_doc": "proposto",
+      "resolvido": "aprovado na rodada 2026-12-24-r03"
+    },
+    "TELA:tarefas-e-calendario/AgendasConectadas": {
+      "tipo": "TELA",
+      "id": "tarefas-e-calendario/AgendasConectadas",
+      "titulo": "Agendas conectadas",
+      "hash": "0addf9a6915e2d94",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-24-r05"
+    },
+    "TELA:tarefas-e-calendario/CaixaTarefas": {
+      "tipo": "TELA",
+      "id": "tarefas-e-calendario/CaixaTarefas",
+      "titulo": "Caixa de tarefas",
+      "hash": "c34cd9342513e640",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-24-r04"
+    },
+    "TELA:tarefas-e-calendario/Calendario": {
+      "tipo": "TELA",
+      "id": "tarefas-e-calendario/Calendario",
+      "titulo": "Calendário da família",
+      "hash": "e26bc6f0f8a74509",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-24-r04"
+    },
+    "TELA:tarefas-e-calendario/Cronometro": {
+      "tipo": "TELA",
+      "id": "tarefas-e-calendario/Cronometro",
+      "titulo": "Cronômetro da tarefa",
+      "hash": "699336c1ea838a39",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-24-r04"
+    },
+    "TELA:tarefas-e-calendario/Estrelas": {
+      "tipo": "TELA",
+      "id": "tarefas-e-calendario/Estrelas",
+      "titulo": "Estrelas de um membro",
+      "hash": "859a521bc4944eba",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-24-r04"
+    },
+    "TELA:tarefas-e-calendario/FormularioEvento": {
+      "tipo": "TELA",
+      "id": "tarefas-e-calendario/FormularioEvento",
+      "titulo": "Formulário de evento",
+      "hash": "9d583da72437a98c",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-24-r04"
+    },
+    "TELA:tarefas-e-calendario/FormularioTarefa": {
+      "tipo": "TELA",
+      "id": "tarefas-e-calendario/FormularioTarefa",
+      "titulo": "Formulário de tarefa",
+      "hash": "d990e1dfafaff174",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-24-r05"
+    },
+    "TELA:tarefas-e-calendario/Habito": {
+      "tipo": "TELA",
+      "id": "tarefas-e-calendario/Habito",
+      "titulo": "Histórico de um hábito",
+      "hash": "0ceecc76e7cd5e3c",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-24-r04"
+    },
+    "TELA:tarefas-e-calendario/Lembretes": {
+      "tipo": "TELA",
+      "id": "tarefas-e-calendario/Lembretes",
+      "titulo": "Lembretes",
+      "hash": "b203b4a59064b4d3",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-24-r04"
+    },
+    "TELA:tarefas-e-calendario/QuadroTarefas": {
+      "tipo": "TELA",
+      "id": "tarefas-e-calendario/QuadroTarefas",
+      "titulo": "Quadro de tarefas",
+      "hash": "5aa19e79dfaea0e1",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-24-r05"
+    },
+    "TELA:tarefas-e-calendario/Recompensas": {
+      "tipo": "TELA",
+      "id": "tarefas-e-calendario/Recompensas",
+      "titulo": "Recompensas",
+      "hash": "f1749b9275420286",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-24-r04"
+    },
+    "FLUXO:tarefas-e-calendario/01-o-dia-da-familia": {
+      "tipo": "FLUXO",
+      "id": "tarefas-e-calendario/01-o-dia-da-familia",
+      "titulo": "Fluxo 01. O dia da família",
+      "hash": "87af574067d84c40",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-24-r04"
+    },
+    "FLUXO:tarefas-e-calendario/02-criar-e-mudar-uma-tarefa": {
+      "tipo": "FLUXO",
+      "id": "tarefas-e-calendario/02-criar-e-mudar-uma-tarefa",
+      "titulo": "Fluxo 02. Criar e mudar uma tarefa",
+      "hash": "1dcc69e16e5aa84b",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-24-r04"
+    },
+    "FLUXO:tarefas-e-calendario/03-estrelas-e-recompensas": {
+      "tipo": "FLUXO",
+      "id": "tarefas-e-calendario/03-estrelas-e-recompensas",
+      "titulo": "Fluxo 03. Estrelas e recompensas",
+      "hash": "0af69cc23f09249c",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-24-r04"
+    },
+    "FLUXO:tarefas-e-calendario/04-o-calendario": {
+      "tipo": "FLUXO",
+      "id": "tarefas-e-calendario/04-o-calendario",
+      "titulo": "Fluxo 04. O calendário da família",
+      "hash": "a10a98544359bd15",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-24-r04"
+    },
+    "FLUXO:tarefas-e-calendario/05-agendas-e-lembretes": {
+      "tipo": "FLUXO",
+      "id": "tarefas-e-calendario/05-agendas-e-lembretes",
+      "titulo": "Fluxo 05. Conectar agendas e receber lembretes",
+      "hash": "68d1102df9e77f1f",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-24-r04"
+    },
+    "COMP:ActionDock": {
+      "tipo": "COMP",
+      "id": "ActionDock",
+      "titulo": "ActionDock",
+      "hash": "d67f7589857e9fd0",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-16-r13 de 00-compartilhado"
+    },
+    "COMP:Avatar": {
+      "tipo": "COMP",
+      "id": "Avatar",
+      "titulo": "Avatar",
+      "hash": "6401c9f0d21fa338",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-08-r02 de 06-landing-page"
+    },
+    "COMP:Badge": {
+      "tipo": "COMP",
+      "id": "Badge",
+      "titulo": "Badge",
+      "hash": "ee6d5a9ea892e214",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-08-r02 de 06-landing-page"
+    },
+    "COMP:Banner": {
+      "tipo": "COMP",
+      "id": "Banner",
+      "titulo": "Banner",
+      "hash": "ccded58ba9b878c6",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-08-r02 de 06-landing-page"
+    },
+    "COMP:Button": {
+      "tipo": "COMP",
+      "id": "Button",
+      "titulo": "Button",
+      "hash": "14619664fcc3d575",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-08-r02 de 06-landing-page"
+    },
+    "COMP:Checkbox": {
+      "tipo": "COMP",
+      "id": "Checkbox",
+      "titulo": "Checkbox",
+      "hash": "ea5728feccf3b51b",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-08-r02 de 06-landing-page"
+    },
+    "COMP:Chip": {
+      "tipo": "COMP",
+      "id": "Chip",
+      "titulo": "Chip",
+      "hash": "7b4bc821aeb40fc0",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-19-r31 de 03-saude-e-exercicios"
+    },
+    "COMP:DatePicker": {
+      "tipo": "COMP",
+      "id": "DatePicker",
+      "titulo": "DatePicker",
+      "hash": "c4b326c3acb4046a",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado (em 3-aprovado/)"
+    },
+    "COMP:EmptyState": {
+      "tipo": "COMP",
+      "id": "EmptyState",
+      "titulo": "EmptyState",
+      "hash": "e81b481a75b072a7",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-08-r02 de 01-identidade-e-familia"
+    },
+    "COMP:EventItem": {
+      "tipo": "COMP",
+      "id": "EventItem",
+      "titulo": "EventItem",
+      "hash": "8f0b1cf7c3e7b123",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-24-r04"
+    },
+    "COMP:Field": {
+      "tipo": "COMP",
+      "id": "Field",
+      "titulo": "Field",
+      "hash": "d52ff7b13a7cc200",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-09-r02 de 03-saude-e-exercicios"
+    },
+    "COMP:IconButton": {
+      "tipo": "COMP",
+      "id": "IconButton",
+      "titulo": "IconButton",
+      "hash": "9f61e15a74322502",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-08-r02 de 06-landing-page"
+    },
+    "COMP:ListItem": {
+      "tipo": "COMP",
+      "id": "ListItem",
+      "titulo": "ListItem (e MemberRow)",
+      "hash": "e28783b7588ad6d2",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-08-r02 de 06-landing-page"
+    },
+    "COMP:MonthGrid": {
+      "tipo": "COMP",
+      "id": "MonthGrid",
+      "titulo": "MonthGrid",
+      "hash": "80db64f978f300b8",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-24-r04"
+    },
+    "COMP:NavigationRail": {
+      "tipo": "COMP",
+      "id": "NavigationRail",
+      "titulo": "NavigationRail",
+      "hash": "6018bfc482d1154d",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-17-r15 de 00-compartilhado"
+    },
+    "COMP:ProgressBar": {
+      "tipo": "COMP",
+      "id": "ProgressBar",
+      "titulo": "ProgressBar (MacroBar e Spinner)",
+      "hash": "0eee6fe36a1ffd6d",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-08-r02 de 06-landing-page"
+    },
+    "COMP:SegmentedControl": {
+      "tipo": "COMP",
+      "id": "SegmentedControl",
+      "titulo": "SegmentedControl (e Tabs)",
+      "hash": "7abe6fd2d73d2460",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-09-r02 de 03-saude-e-exercicios"
+    },
+    "COMP:Sheet": {
+      "tipo": "COMP",
+      "id": "Sheet",
+      "titulo": "Sheet (e Dialog)",
+      "hash": "3bc0c698c67722db",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-16-r13 de 00-compartilhado"
+    },
+    "COMP:Skeleton": {
+      "tipo": "COMP",
+      "id": "Skeleton",
+      "titulo": "Skeleton (esqueleto com brilho)",
+      "hash": "8c231d77db883013",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-16-r13 de 00-compartilhado"
+    },
+    "COMP:Snackbar": {
+      "tipo": "COMP",
+      "id": "Snackbar",
+      "titulo": "Snackbar (toast)",
+      "hash": "4043294fb5739ed8",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-08-r02 de 01-identidade-e-familia"
+    },
+    "COMP:StatGroup": {
+      "tipo": "COMP",
+      "id": "StatGroup",
+      "titulo": "StatGroup",
+      "hash": "cc5cce7564c42049",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-09-r02 de 03-saude-e-exercicios"
+    },
+    "COMP:TabBar": {
+      "tipo": "COMP",
+      "id": "TabBar",
+      "titulo": "TabBar",
+      "hash": "09a5d97222cbf08e",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-08-r02 de 01-identidade-e-familia"
+    },
+    "COMP:TaskItem": {
+      "tipo": "COMP",
+      "id": "TaskItem",
+      "titulo": "TaskItem",
+      "hash": "2ee5e2552a7665d2",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-24-r04"
+    },
+    "COMP:TopBar": {
+      "tipo": "COMP",
+      "id": "TopBar",
+      "titulo": "TopBar (AppBar)",
+      "hash": "b587f4f3dccd38b7",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-08-r02 de 01-identidade-e-familia"
+    },
+    "COMP:Widget": {
+      "tipo": "COMP",
+      "id": "Widget",
+      "titulo": "Widget",
+      "hash": "322dbe14ab5ce256",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-20-r10 de 07-inicio"
+    },
+    "ADR:ADR-0015": {
+      "tipo": "ADR",
+      "id": "ADR-0015",
+      "titulo": "Identidade com Amazon Cognito, Google federado e claims de família",
+      "hash": "d26bb51bf8abee9c",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-13-r24 de 01-identidade-e-familia"
+    },
+    "ADR:ADR-0040": {
+      "tipo": "ADR",
+      "id": "ADR-0040",
+      "titulo": "Privacidade do treino em segundo plano: permissão mínima no Android e conteúdo mínimo na tela de bloqueio",
+      "hash": "41af8b2b5fe573bf",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-10-r04 de 03-saude-e-exercicios"
+    },
+    "ADR:ADR-0042": {
+      "tipo": "ADR",
+      "id": "ADR-0042",
+      "titulo": "Offline first para exibir, online first para agir",
+      "hash": "9a65e9cabe7b5052",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-11-r04 de 00-compartilhado"
+    },
+    "ADR:ADR-0070": {
+      "tipo": "ADR",
+      "id": "ADR-0070",
+      "titulo": "Preferências do membro no servidor",
+      "hash": "a8c6bd9681fbd43e",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-13-r07 de 07-inicio"
+    },
+    "ADR:ADR-0071": {
+      "tipo": "ADR",
+      "id": "ADR-0071",
+      "titulo": "Login por e-mail e senha do produto, atrás de toggle, a partir do login de teste",
+      "hash": "7ecc3ef65d8c8368",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-24-r03"
+    },
+    "ADR:ADR-0078": {
+      "tipo": "ADR",
+      "id": "ADR-0078",
+      "titulo": "Ler a própria escrita pela versão do agregado, começando pela família",
+      "hash": "425306e903d3efee",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-24-r03"
+    },
+    "ADR:ADR-0086": {
+      "tipo": "ADR",
+      "id": "ADR-0086",
+      "titulo": "Serviço único para tarefas e calendário",
+      "hash": "e5f28e029c854c30",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-24-r03"
+    },
+    "ADR:ADR-0087": {
+      "tipo": "ADR",
+      "id": "ADR-0087",
+      "titulo": "Repetição e ocorrências calculadas na leitura",
+      "hash": "3b15e1e22b23e092",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-24-r03"
+    },
+    "ADR:ADR-0088": {
+      "tipo": "ADR",
+      "id": "ADR-0088",
+      "titulo": "Agendas externas somente leitura, por conta Google e por link",
+      "hash": "52946a359758b8f6",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-24-r06"
+    },
+    "ADR:ADR-0089": {
+      "tipo": "ADR",
+      "id": "ADR-0089",
+      "titulo": "Lembretes e notificações como recurso comum",
+      "hash": "c6df9b33962f4470",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-24-r01"
+    },
+    "ADR:ADR-0090": {
+      "tipo": "ADR",
+      "id": "ADR-0090",
+      "titulo": "Estrelas como extrato e hábitos calculados na leitura",
+      "hash": "1e6cd8bcef107791",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-24-r03"
+    }
+  }
+}

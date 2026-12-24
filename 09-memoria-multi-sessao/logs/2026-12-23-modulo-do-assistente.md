@@ -1,5 +1,6 @@
 ---
 status: ativo
+resumo: "Código do módulo 04: base do `api-agente`, início e histórico de conversas"
 ---
 # 2026-12-23: código do módulo 04 (assistente)
 
@@ -15,3 +16,4 @@ status: ativo
 - Para a infraestrutura, além do que está acima: a SCP `region-allowlist` está na raiz da organização e bloqueia a chamada ao modelo em `us-east-2` e `us-west-2`; mudar a SCP alcança `prod` e pede o ok do responsável. As conversas ainda não têm `ttl` (a leitura esconde o que venceu): o prazo é contado da última mensagem, e as mensagens antigas precisam acompanhar.
 - Ficou para depois: resumo do que passa das 20 últimas mensagens, foto, opções, modo treino e cartões de consulta.
 - Faixas desta thread: DEC-1000 a 1009, DIV-500 a 509, PQ-600 a 604.
+- 2026-12-24, r14 aprovada pelo responsável (cartão na thread, 11:35 UTC): o C01 do RF-IA-FERRAMENTAS-004 segue a RN-IDF-MEMBRO-003 (DIV-015), e a CAP-IA-FERRAMENTAS ganha `ask_to_choose` e as ferramentas que os outros módulos já tinham acrescentado. A auditoria dos protótipos foi refeita, e o `pronto` do 04 passa.

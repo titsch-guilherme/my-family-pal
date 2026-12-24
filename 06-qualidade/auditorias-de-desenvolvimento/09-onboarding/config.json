@@ -15,6 +15,12 @@
     },
     {
       "componente": "web-app",
+      "nome": "web-onboarding",
+      "pasta": "codigo/pacotes/web-onboarding",
+      "comando": "node_modules/.bin/vitest run --reporter=default --reporter=junit --outputFile.junit={saida}"
+    },
+    {
+      "componente": "web-app",
       "nome": "shell",
       "pasta": "codigo/apps/web-app/shell",
       "comando": "node_modules/.bin/vitest run --reporter=default --reporter=junit --outputFile.junit={saida}"
@@ -194,6 +200,15 @@
       "decisao": "DEC-1373",
       "gatilho": "rodada do módulo 01 com o item \"Conhecer o app\" na tela Sobre o app",
       "motivo": "O item fica numa tela aprovada do módulo 01, que muda numa rodada própria (ONB-P-09, aprovada na r01). A apresentação já aceita ser aberta de novo; falta só a entrada."
+    }
+  ],
+  "estados_sem_captura": [
+    {
+      "tela": "ApresentacaoModulos",
+      "estados": [
+        "celularPequeno"
+      ],
+      "motivo": "Mesma página de `tarefas` numa janela de 360 × 560, fora dos quatro tamanhos de captura. Que o texto cabe sem rolar é provado, no web, pela jornada E2E."
     }
   ]
 }

@@ -11,6 +11,10 @@ export interface Config {
   readonly store: StoreKind;
   /** Table `mfp-<env>-agente` (injected by the IaC). */
   readonly tableName: string | undefined;
+  /** Of the conversations that people send to the team. */
+  readonly sharedTableName: string | undefined;
+  /** Bucket of the photos waiting to be read. `undefined`: no photos in this environment. */
+  readonly photoBucket: string | undefined;
   readonly port: number;
   /** Origin of the CQRS services (`https://<api of the environment>`): the only host the agent calls with the token. */
   readonly apiBaseUrl: string;
@@ -85,7 +89,7 @@ export const loadConfig = (vars: Vars): Config => {
   const store = (vars.STORE ?? (local ? 'memory' : 'dynamodb')) as StoreKind;
   if (store !== 'memory' && store !== 'dynamodb') throw new Error(`Invalid STORE: ${String(store)}`);
   if (store === 'memory' && !local) throw new Error(`STORE=memory is only allowed in local/test (env=${env}).`);
-  if (store === 'dynamodb' && !vars.TABLE_NAME) throw new Error('TABLE_NAME is required with STORE=dynamodb.');
+  if (store === 'dynamodb' && !(vars.TABLE_NAME && vars.SHARED_TABLE_NAME)) throw new Error('TABLE_NAME and SHARED_TABLE_NAME are required with STORE=dynamodb.');
 
   const apiBaseUrl = vars.API_BASE_URL ?? (local ? 'http://127.0.0.1:4000' : undefined);
   if (!apiBaseUrl) throw new Error('API_BASE_URL is required.');
@@ -97,6 +101,8 @@ export const loadConfig = (vars: Vars): Config => {
     env,
     store,
     tableName: vars.TABLE_NAME,
+    sharedTableName: vars.SHARED_TABLE_NAME,
+    photoBucket: vars.PHOTO_BUCKET || undefined,
     port: Number(vars.PORT ?? 8080),
     apiBaseUrl,
     cognito,
