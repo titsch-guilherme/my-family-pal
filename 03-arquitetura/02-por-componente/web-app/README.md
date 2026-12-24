@@ -36,14 +36,14 @@ flowchart LR
 | Remote | `@mfp/web-app-<id>` | Um módulo de domínio: telas, casos de uso, adaptadores; expõe só `./Module` |
 | Pacotes técnicos | `@mfp/web-*`, `@mfp/ui` | Código compartilhado sem regra de negócio; carregado uma vez (singleton) |
 
-Módulos (remotes): `account`, `family`, `home`, `foods`, `recipes`, `menu`, `workouts`, `goals`, `assistant` — origem de cada um no [catálogo](../../01-sistema/09-modulos-e-camadas/README.md). O shell **não conhece** os módulos em build: só os ids e montagens de rota publicados por `@mfp/web-navigation` e as URLs do `config.json`.
+Módulos (remotes): `account`, `family`, `home`, `foods`, `recipes`, `menu`, `workouts`, `goals`, `assistant`, `onboarding` — origem de cada um no [catálogo](../../01-sistema/09-modulos-e-camadas/README.md). O shell **não conhece** os módulos em build: só os ids e montagens de rota publicados por `@mfp/web-navigation` e as URLs do `config.json`.
 
 ### Bootstrap
 
 1. `index.ts` faz `import('./bootstrap.tsx')` (padrão MF: o runtime negocia os compartilhados antes de qualquer `import 'react'`).
 2. `startWebApp` (`@mfp/web-runtime`) lê `/app/config.json` (`no-store`), valida, cria sessão/clientes/telemetria/QueryClient e inicializa a sessão.
 3. O shell chama `registerRemotes` (`@module-federation/enhanced/runtime`) com `remotes.<id>` → URL do `mf-manifest.json`.
-4. Renderiza; a rota atual carrega o seu remote na hora (`loadRemote('mfp_<id>/Module')`) e os demais são pré-carregados em segundo plano para a navegação conhecer os `navItems`.
+4. Renderiza; a rota atual carrega o seu remote na hora (`loadRemote('mfp_<id>/Module')`) e os demais são pré-carregados em segundo plano para a navegação conhecer os `navItems`, menos o `onboarding`, que só é baixado quando há algo a apresentar neste navegador.
 5. Cada carga tem tempo limite (10 s) e validação de contrato; falha vira estado `failed` só daquele remote ("<módulo> indisponível" + "Tentar de novo"), e um *error boundary* por remote captura erros de render. O shell e os demais módulos continuam funcionando.
 
 ## 2. Contrato de remote
@@ -54,9 +54,10 @@ Casa desta informação. Tipos em `@mfp/web-navigation/react` (`FeatureModule`, 
 |---|---|
 | Nome do container MF | `mfp_<id>` (identificador JS único na página) |
 | Exposto | **Somente** `./Module`; `default` = `FeatureModule<'<id>'>` |
-| `FeatureModule` | `{ id, title, routes: RouteObject[], navItems: NavItem[] }` |
+| `FeatureModule` | `{ id, title, routes: RouteObject[], navItems: NavItem[], homeOverlay? }` |
 | `routes` | Uma rota de topo por montagem declarada em `MODULE_MOUNTS[id]` (`@mfp/web-navigation`): `{ path: '<montagem>', element?: <layout com <Outlet/>>, children }`. Filhos com caminhos relativos. Ex.: `family` monta `family` e `invite` (deep link `/app/invite/:token`, ADR-0023) |
 | `navItems` | `{ id, moduleId, label, to, icon, order, placement: 'primary' \| 'secondary', accent? }`; até 5 `primary` no total (ADR-0028); `to` vem de `routes.*` |
+| `homeOverlay` | Componente que o shell abre por cima do Início, uma vez por carga da página. Só o `onboarding` usa, e por isso não tem montagem ([ADR-0091](../../01-sistema/02-decisoes-adr/0091-apresentacao-empacotada-e-registro-no-aparelho.md)) |
 | Navegação entre módulos | Só por `routes.*` de `@mfp/web-navigation` (nunca importando outro remote) |
 | Validação | O shell aplica `assertFeatureModule` (id, montagens, `navItems` do próprio módulo) a todo remote carregado |
 | Artefatos | `remoteEntry.js`, `mf-manifest.json`, `assets/*.[contenthash].js`, publicados em `/app/remotes/<id>/` |
