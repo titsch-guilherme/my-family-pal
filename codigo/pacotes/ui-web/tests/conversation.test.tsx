@@ -1,9 +1,9 @@
 // @vitest-environment jsdom
-// Conversation with the assistant (components in 3-aprovado/ChatBubble, ConfirmCard, ProposalCard and Composer).
+// Conversation with the assistant (components in 3-aprovado/ChatBubble, ConfirmCard, ProposalCard and Composer; ChatFeedback of telas/assistente-ia/Assistente).
 import { cleanup, createEvent, fireEvent, render, screen, within } from '@testing-library/react';
 import { useState } from 'react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { Button, Chat, ChatBubble, ChatResult, ChatStatus, Composer, ConfirmCard, ProposalCard, type ComposerProps } from '../src/index.ts';
+import { Button, Chat, ChatBubble, ChatFeedback, ChatResult, ChatStatus, Composer, ConfirmCard, ProposalCard, ViewCard, type ComposerProps } from '../src/index.ts';
 
 afterEach(cleanup);
 
@@ -91,6 +91,28 @@ describe('ProposalCard', () => {
     const { container } = render(<ProposalCard {...card} resolved items={[{ title: 'A · Peito', lines: ['Supino', 'Crucifixo'] }]} />);
     expect([...container.querySelectorAll('ol > li')].map((line) => line.textContent)).toEqual(['Supino', 'Crucifixo']);
     expect(container.querySelector('.mfp-proposal-card--resolved')).not.toBeNull();
+  });
+});
+
+describe('ViewCard', () => {
+  it('is named by its title, and a value over the goal fills the bar without leaving it', () => {
+    const { container } = render(
+      <ViewCard kind="day-summary" header="Resumo do dia" title="Hoje" target={{ name: 'Lia' }} energy={{ value: '2.400 kcal', goal: '2.000 kcal', ratio: 1.2 }} macros={[{ label: 'Gordura', value: '90 g', goal: '60 g', ratio: 1.5, tone: 'fat' }]} />,
+    );
+    const region = screen.getByRole('region', { name: 'Hoje' });
+    for (const text of ['Resumo do dia', 'Lia', '2.400 kcal', '/ 60 g']) expect(within(region).getByText(text)).toBeTruthy();
+    expect(container.querySelector<HTMLElement>('.mfp-view-card__energy')?.style.getPropertyValue('--mfp-energy-value')).toBe('1');
+    expect(container.querySelector<HTMLElement>('.mfp-view-card__bar > span')?.style.getPropertyValue('--mfp-macro-value')).toBe('100%');
+  });
+
+  it('shows only the empty text when there is no data, and draws no line with one value', () => {
+    const { container, rerender } = render(<ViewCard kind="day-summary" header="Resumo do dia" title="Hoje" empty="Nada registrado hoje." rows={[{ title: 'Almoço' }]} />);
+    expect(screen.getByText('Nada registrado hoje.')).toBeTruthy();
+    expect(screen.queryByRole('list')).toBeNull();
+    rerender(<ViewCard kind="measure-trend" header="Evolução" title="Peso" trend={[82]} />);
+    expect(container.querySelector('svg polyline')).toBeNull();
+    rerender(<ViewCard kind="measure-trend" header="Evolução" title="Peso" trend={[82, 82]} />);
+    expect(container.querySelector('svg polyline')?.getAttribute('points')).toBe('0.0,64.0 300.0,64.0');
   });
 });
 
@@ -194,5 +216,25 @@ describe('Composer', () => {
     expect(field().disabled).toBe(true);
     expect(button('Enviar').disabled).toBe(true);
     expect(document.getElementById(field().getAttribute('aria-describedby')!)!.textContent).toBe('Sem conexão');
+  });
+});
+
+describe('ChatFeedback', () => {
+  it('asks why only when it did not help, and forgets it when the mark is taken back', () => {
+    const onRate = vi.fn();
+    const labels = { group: 'Avaliar', helped: 'Ajudou', notHelped: 'Não ajudou', thanks: 'Obrigado', reasonTitle: 'O que aconteceu?', share: 'Enviar esta conversa', send: 'Enviar' };
+    const feedback = (rating?: 'helped' | 'not_helped') => <ChatFeedback rating={rating} labels={labels} reasons={[{ id: 'other', label: 'Outro' }]} onRate={onRate} onDetail={vi.fn()} />;
+    const { rerender } = render(feedback());
+    expect(screen.getByRole('group', { name: 'Avaliar' })).toBeTruthy();
+    fireEvent.click(screen.getByRole('button', { name: 'Não ajudou' }));
+    rerender(feedback('not_helped'));
+    fireEvent.click(screen.getByRole('button', { name: 'Outro' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Não ajudou' }));
+    rerender(feedback());
+    expect(screen.queryByRole('region', { name: 'O que aconteceu?' })).toBeNull();
+    fireEvent.click(screen.getByRole('button', { name: 'Não ajudou' }));
+    rerender(feedback('not_helped'));
+    expect(screen.getByRole('button', { name: 'Outro' }).getAttribute('aria-pressed')).toBe('false');
+    expect(onRate.mock.calls).toEqual([['not_helped'], [undefined], ['not_helped']]);
   });
 });

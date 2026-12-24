@@ -22,16 +22,22 @@ describe('tools (ADR-0052 §3)', () => {
       'add_dependent_member',
       'cancel_invite',
       'convert_dependent_to_adult',
+      'delete_diary_entry',
       'delete_food',
+      'delete_progress_entry',
       'delete_recipe',
       'delete_workout',
       'leave_family',
+      'log_planned_meal',
       'promote_member_to_admin',
+      'record_progress',
       'remove_member',
       'rename_family',
       'revoke_admin_role',
       'unlink_dependent_account',
+      'update_diary_entry',
       'update_member_name',
+      'update_progress_entry',
     ]);
     expect(names).not.toContain('get_invite_share_link');
     expect(offeredTo('dependent').length).toBeLessThan(names.length);

@@ -18,6 +18,7 @@ export {
 export {
   Chat,
   ChatBubble,
+  ChatFeedback,
   ChatResult,
   ChatStatus,
   ChatText,
@@ -25,6 +26,8 @@ export {
   ConfirmCard,
   ProposalCard,
   type ChatBubbleProps,
+  type ChatFeedbackLabels,
+  type ChatFeedbackProps,
   type ChatProps,
   type ChatResultProps,
   type ComposerLabels,
@@ -138,6 +141,7 @@ export {
   SheetTextsProvider,
   Snackbar,
   SnackbarProvider,
+  useModal,
   useSnackbar,
   type DialogProps,
   type SheetProps,
@@ -145,6 +149,7 @@ export {
   type SnackbarMessage,
   type SnackbarProps,
 } from './overlays.tsx';
+export { ModuleScene, type ModuleSceneName, type ModuleSceneProps } from './module-scene.tsx';
 export { BrandArt, BrandLogo, BrandSymbol, EntryScreen, type EntryScreenProps } from './brand.tsx';
 export {
   Chip,
@@ -236,6 +241,7 @@ export {
   type MealLogProps,
   type NutritionFactsRow,
 } from './nutrition.tsx';
+export { ViewCard, type ViewCardAmount, type ViewCardKind, type ViewCardMacro, type ViewCardProps, type ViewCardRow } from './view-card.tsx';
 export {
   WidgetArt,
   WidgetCelebration,

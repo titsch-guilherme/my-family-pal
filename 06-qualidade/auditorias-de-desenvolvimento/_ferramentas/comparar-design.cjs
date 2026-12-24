@@ -302,7 +302,8 @@ async function compararNoNavegador({ protoUrl, implUrl, largura, busca, corte, m
         await page.setViewportSize({ width: w, height: h });
         q.set('dock', '0');
         await page.goto(url.pathToFileURL(proto).href + '?' + q.toString(), { waitUntil: 'load' });
-        await page.addStyleTag({ content: '.proto-dock,.lp-dock-pill{display:none!important}' });
+        // O segundo `goto` descarta o estilo aplicado acima: `prototipo_ocultar` entra de novo aqui.
+        await page.addStyleTag({ content: `.proto-dock,.lp-dock-pill${ocultar ? ',' + ocultar : ''}{display:none!important}` });
         await page.waitForTimeout(1200);
         await page.screenshot({ path: protoPng, fullPage: true });
       } else {
@@ -316,7 +317,8 @@ async function compararNoNavegador({ protoUrl, implUrl, largura, busca, corte, m
           await page.goto(url.pathToFileURL(proto).href + '?' + q.toString(), { waitUntil: 'load' });
           await page.waitForTimeout(600);
         }
-        await page.addStyleTag({ content: '.proto-dock { display: none !important; }' });
+        // `prototipo_ocultar` de novo: reabrir a página descarta o estilo aplicado acima.
+        await page.addStyleTag({ content: `.proto-dock${ocultar ? ',' + ocultar : ''} { display: none !important; }` });
         await page.waitForTimeout(400);
         await page.screenshot({ path: protoPng });
       }

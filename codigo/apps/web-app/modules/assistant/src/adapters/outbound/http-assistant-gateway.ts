@@ -7,7 +7,7 @@ import type { AnswerEvent, Conversation, DeviceActionPart, Message, MessagePart,
 const PATH = '/agent/v1';
 /** Most items the contracts give at a time. Both lists cover 90 days, so the pages are few. */
 const PAGE = 50;
-const DRAWN: ReadonlySet<string> = new Set<MessagePart['type']>(['text', 'tool_status', 'result_card', 'notice', 'confirmation', 'proposal']);
+const DRAWN: ReadonlySet<string> = new Set<MessagePart['type']>(['text', 'tool_status', 'result_card', 'notice', 'confirmation', 'proposal', 'choice', 'view_card']);
 
 /** What a button can do here. The web-app has no code reader (ADR-0048). */
 const DEVICE_ACTIONS: ReadonlySet<string> = new Set<DeviceActionPart['action']>(['open_screen', 'share_invite']);
@@ -35,7 +35,7 @@ const readable = (error: unknown): unknown => (isProblem(error, 'conversation-no
 
 /** `api` reaches the other services, for what the person does by touch without the assistant. */
 export function createHttpAssistantGateway(http: StreamingHttpClient, api: HttpClient): AssistantGateway {
-  const command = async <T = unknown>(name: string, body: Readonly<Record<string, string>>): Promise<T> => {
+  const command = async <T = unknown>(name: string, body: Readonly<Record<string, string | boolean>>): Promise<T> => {
     const { data } = await http.request<T>({ method: 'POST', path: `${PATH}/commands/${name}`, body, idempotencyKey: newIdempotencyKey() });
     return data;
   };
@@ -79,7 +79,7 @@ export function createHttpAssistantGateway(http: StreamingHttpClient, api: HttpC
         });
       return {
         conversationId: data.conversationId,
-        messages: data.messages.map(({ messageId, role, state, parts }) => ({ messageId, role, state, parts: parts.map(partOf) })),
+        messages: data.messages.map(({ messageId, role, state, parts, rating }) => ({ messageId, role, state, parts: parts.map(partOf), ...(rating ? { rating } : {}) })),
       } satisfies Conversation;
     },
 
@@ -96,6 +96,9 @@ export function createHttpAssistantGateway(http: StreamingHttpClient, api: HttpC
     },
     async stop(conversationId, messageId) {
       await command('StopResponse', { conversationId, messageId });
+    },
+    async rate(conversationId, messageId, feedback) {
+      await command('RateAssistantMessage', { conversationId, messageId, ...feedback });
     },
     async decide(pendingActionId, decision) {
       return (await command<{ readonly state: Resolution }>('ResolvePendingAction', { pendingActionId, decision })).state;
@@ -125,11 +128,11 @@ export function createHttpAssistantGateway(http: StreamingHttpClient, api: HttpC
       return { url, expiresAt, name: invite.invitedName, type: invite.type };
     },
 
-    async *send(request, options) {
+    async *send({ text, ...request }, options) {
       const events = http.stream<AnswerEvent>({
         method: 'POST',
         path: `${PATH}/commands/SendMessage`,
-        body: { ...request, inputMode: 'text' },
+        body: { ...request, ...(request.choice ? {} : { text }), inputMode: 'text' },
         idempotencyKey: request.clientMessageId,
         ...options,
       });

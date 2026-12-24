@@ -11,16 +11,16 @@ aprovado_em: 2026-12-24
 
 # Agendas conectadas
 
-Protótipo: [`AgendasConectadas.dc.html`](AgendasConectadas.dc.html) (abrir por um servidor local, ver [como abrir](../../../tarefas-e-calendario.md#como-abrir)). **Aprovado em 2026-12-24 (r04).** Gerado por `05-design/_ferramentas/gerar_prototipos_tarefas.py`: o HTML não se edita à mão.
+Protótipo: [`AgendasConectadas.dc.html`](AgendasConectadas.dc.html) (abrir por um servidor local, ver [como abrir](../../../tarefas-e-calendario.md#como-abrir)). **Aprovado em 2026-12-24 (r04), com ajustes na r05.** Gerado por `05-design/_ferramentas/gerar_prototipos_tarefas.py`: o HTML não se edita à mão.
 
 | | |
 |---|---|
-| Estados (`?state=`) | `lista`, `vazia`, `escolherOrigem`, `google`, `googleCancelado`, `googleSemPermissao`, `escolher`, `agenda`, `link`, `linkIcloud`, `linkOutlook`, `linkInvalido`, `linkRecusado`, `problema`, `linkParado`, `desconectar`, `tirarLink`, `desconectada`, `outroAdulto`, `limite` |
+| Estados (`?state=`) | `lista`, `vazia`, `escolherOrigem`, `google`, `googleCancelado`, `googleSemPermissao`, `escolher`, `agenda`, `agendaLink`, `link`, `linkIcloud`, `linkOutlook`, `linkInvalido`, `linkRecusado`, `problema`, `linkParado`, `desconectar`, `tirarLink`, `desconectada`, `outroAdulto`, `limite` |
 | Tamanhos de tela | `compact`, `medium`, `expanded`, `large` no próprio protótipo (`?size=`). Largura de leitura em todos os tamanhos |
 | Requisitos | RF-TAR-AGENDA-001, -002, -003, -004, -005, -006 |
 | Componentes do design system | [ActionDock](../../../../design-system/componentes/3-aprovado/ActionDock/README.md), [Avatar](../../../../design-system/componentes/3-aprovado/Avatar/README.md), [Badge](../../../../design-system/componentes/3-aprovado/Badge/README.md), [Banner](../../../../design-system/componentes/3-aprovado/Banner/README.md), [Button](../../../../design-system/componentes/3-aprovado/Button/README.md), [Checkbox](../../../../design-system/componentes/3-aprovado/Checkbox/README.md), [Chip](../../../../design-system/componentes/3-aprovado/Chip/README.md), [EmptyState](../../../../design-system/componentes/3-aprovado/EmptyState/README.md), [Field](../../../../design-system/componentes/3-aprovado/Field/README.md), [IconButton](../../../../design-system/componentes/3-aprovado/IconButton/README.md), [ListItem](../../../../design-system/componentes/3-aprovado/ListItem/README.md), [NavigationRail](../../../../design-system/componentes/3-aprovado/NavigationRail/README.md), [SegmentedControl](../../../../design-system/componentes/3-aprovado/SegmentedControl/README.md), [Sheet](../../../../design-system/componentes/3-aprovado/Sheet/README.md), [Snackbar](../../../../design-system/componentes/3-aprovado/Snackbar/README.md), [TopBar](../../../../design-system/componentes/3-aprovado/TopBar/README.md) |
 
-Antes de abrir o Google, a tela diz o que será lido e que nada será mudado (`TAR-P-10`). Todas as agendas começam desligadas. Para iCloud e Outlook, os passos ajudam a achar o link público. Quando a conexão cai, o aviso usa âmbar, diz desde quando e mantém as escolhas.
+Antes de abrir o Google, a tela diz o que será lido e que nada será mudado (`TAR-P-10`). Todas as agendas começam desligadas. Para iCloud e Outlook, os passos ajudam a achar o link público. Quando a conexão cai, o aviso usa âmbar, diz desde quando e mantém as escolhas. A agenda por link tem a mesma tela de ajuste das agendas do Google, com “Trocar o link” e “Tirar agenda”; o link guardado nunca aparece. Os outros adultos veem a lista sem poder mudar (`RN-TAR-AGENDA-008`).
 
 ## Estado por requisito
 
@@ -34,6 +34,7 @@ Antes de abrir o Google, a tela diz o que será lido e que nada será mudado (`T
 | `googleSemPermissao` | Faltou dar a permissão de leitura | FL-TAR-AGENDA-01 |
 | `escolher` | Escolher as agendas: todas começam desligadas | RF-TAR-AGENDA-001 (C01) |
 | `agenda` | Uma agenda: dono, nome e detalhe | RF-TAR-AGENDA-003 |
+| `agendaLink` | Uma agenda por link: dono, nome, detalhe, trocar o link ou tirar | RF-TAR-AGENDA-003, RF-TAR-AGENDA-006 |
 | `link` | Assinar por link | RF-TAR-AGENDA-002 |
 | `linkIcloud` | Como conseguir o link no iCloud | RF-TAR-AGENDA-002 (C04) |
 | `linkOutlook` | Como conseguir o link no Outlook | RF-TAR-AGENDA-002 (C04) |

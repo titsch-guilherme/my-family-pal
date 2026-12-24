@@ -1,0 +1,751 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://my-family-pal.com/contracts/planner/queries/GetTask.v1.json",
+  "title": "GetTask",
+  "description": "Uma tarefa com todos os campos, para ver e editar, e a ocorrência pedida.",
+  "x-contract": {
+    "id": "QRY-GetTask",
+    "service": "planner",
+    "route": "GET /api/planner/v1/queries/GetTask",
+    "authorization": "qualquer membro da família; dependent com conta (as próprias e as livres)",
+    "requirements": [
+      "RF-TAR-QUADRO-007",
+      "RF-TAR-LEMBRETE-004"
+    ]
+  },
+  "x-assistant": {
+    "exposed": true,
+    "tool": "list_tasks",
+    "confirmation": "none",
+    "description": "Uma tarefa com todos os campos, para ver e editar, e a ocorrência pedida."
+  },
+  "type": "object",
+  "properties": {
+    "params": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "familyId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "description": "Identificador opaco (ULID)."
+        },
+        "seriesId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "description": "Série da tarefa (ULID)."
+        },
+        "occurrenceKey": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200,
+          "description": "Chave opaca da ocorrência, como veio na leitura (ADR-0087)."
+        },
+        "today": {
+          "type": "string",
+          "format": "date",
+          "description": "Data de hoje no aparelho (AAAA-MM-DD). O serviço aceita até um dia de diferença da data em UTC (ADR-0087)."
+        },
+        "minVersion": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 2147483647,
+          "description": "Versão mínima do documento de `seriesId` (ADR-0078)."
+        },
+        "versions": {
+          "type": "string",
+          "maxLength": 4000,
+          "pattern": "^[a-z]+/[^/:,]+:[1-9][0-9]{0,9}(,[a-z]+/[^/:,]+:[1-9][0-9]{0,9}){0,49}$",
+          "description": "Pares `<tipo>/<id>:<versão>` separados por vírgula, como vieram em `versions` de commands aceitos (ADR-0078). A query espera só os tipos de documento que lê; enquanto algum estiver atrás na projeção, responde 409 `projection-behind` com `Retry-After`."
+        }
+      },
+      "required": [
+        "familyId",
+        "seriesId",
+        "today"
+      ],
+      "description": "Parâmetros da query string."
+    },
+    "result": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "seriesId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "description": "Série da tarefa (ULID)."
+        },
+        "type": {
+          "type": "string",
+          "enum": [
+            "routine",
+            "chore"
+          ],
+          "description": "Rotina ou tarefa doméstica."
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60,
+          "pattern": "^\\S(.*\\S)?$",
+          "description": "1 a 60 caracteres, sem espaços nas pontas."
+        },
+        "icon": {
+          "oneOf": [
+            {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9-]*$",
+              "maxLength": 40
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Id do ícone do conjunto do app (ex.: `trash`). Sem ele, vale o ícone padrão. Decorativo: o leitor de tela lê só o título."
+        },
+        "description": {
+          "oneOf": [
+            {
+              "type": "string",
+              "maxLength": 500
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Até 500 caracteres."
+        },
+        "assignment": {
+          "oneOf": [
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "kind": {
+                  "const": "members"
+                },
+                "memberIds": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 64,
+                    "description": "Membro da família (ULID)."
+                  },
+                  "minItems": 1,
+                  "maxItems": 20,
+                  "uniqueItems": true,
+                  "description": "Uma ocorrência para cada um (RN-TAR-CHORE-014)."
+                }
+              },
+              "required": [
+                "kind",
+                "memberIds"
+              ]
+            },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "kind": {
+                  "const": "rotation"
+                },
+                "memberIds": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 64,
+                    "description": "Membro da família (ULID)."
+                  },
+                  "minItems": 2,
+                  "maxItems": 20,
+                  "uniqueItems": true,
+                  "description": "Ordem do revezamento; a vez passa a cada ciclo (RN-TAR-CHORE-015)."
+                }
+              },
+              "required": [
+                "kind",
+                "memberIds"
+              ]
+            },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "kind": {
+                  "const": "open"
+                }
+              },
+              "required": [
+                "kind"
+              ],
+              "description": "Livre, para quem puder fazer (RN-TAR-CHORE-012)."
+            }
+          ],
+          "description": "A quem a tarefa cabe."
+        },
+        "date": {
+          "oneOf": [
+            {
+              "type": "string",
+              "format": "date"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Data de início da rotina ou data da tarefa."
+        },
+        "time": {
+          "oneOf": [
+            {
+              "type": "string",
+              "format": "date-time"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Hora da tarefa: o instante em UTC da primeira ocorrência. Só existe com `date` (RN-TAR-CHORE-002)."
+        },
+        "dayParts": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "morning",
+              "afternoon",
+              "evening"
+            ],
+            "description": "Parte do dia, pelas janelas do cardápio (RN-TAR-QUADRO-002)."
+          },
+          "minItems": 0,
+          "maxItems": 3,
+          "uniqueItems": true,
+          "description": "Partes do dia da rotina; vazia na tarefa doméstica."
+        },
+        "recurrence": {
+          "oneOf": [
+            {
+              "oneOf": [
+                {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "mode": {
+                      "const": "scheduled"
+                    },
+                    "frequency": {
+                      "const": "daily"
+                    },
+                    "interval": {
+                      "type": "integer",
+                      "minimum": 1,
+                      "maximum": 30,
+                      "description": "A cada N; de 1 a 30."
+                    },
+                    "until": {
+                      "type": "string",
+                      "format": "date",
+                      "description": "Última data em que pode se repetir. Sem ela, não termina."
+                    },
+                    "timeZone": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 64,
+                      "pattern": "^[A-Za-z0-9_+\\-]+(/[A-Za-z0-9_+\\-]+)*$",
+                      "description": "Fuso IANA do aparelho de quem criou. Obrigatório quando a repetição tem hora e ausente quando não tem: só serve para manter a hora local na mudança do horário de verão (TAR-P-19)."
+                    }
+                  },
+                  "required": [
+                    "mode",
+                    "frequency",
+                    "interval"
+                  ]
+                },
+                {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "mode": {
+                      "const": "scheduled"
+                    },
+                    "frequency": {
+                      "const": "weekly"
+                    },
+                    "interval": {
+                      "type": "integer",
+                      "minimum": 1,
+                      "maximum": 12,
+                      "description": "A cada N; de 1 a 12."
+                    },
+                    "weekdays": {
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "enum": [
+                          "MO",
+                          "TU",
+                          "WE",
+                          "TH",
+                          "FR",
+                          "SA",
+                          "SU"
+                        ]
+                      },
+                      "minItems": 1,
+                      "maxItems": 7,
+                      "uniqueItems": true,
+                      "description": "Dias da semana."
+                    },
+                    "until": {
+                      "type": "string",
+                      "format": "date",
+                      "description": "Última data em que pode se repetir. Sem ela, não termina."
+                    },
+                    "timeZone": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 64,
+                      "pattern": "^[A-Za-z0-9_+\\-]+(/[A-Za-z0-9_+\\-]+)*$",
+                      "description": "Fuso IANA do aparelho de quem criou. Obrigatório quando a repetição tem hora e ausente quando não tem: só serve para manter a hora local na mudança do horário de verão (TAR-P-19)."
+                    }
+                  },
+                  "required": [
+                    "mode",
+                    "frequency",
+                    "interval",
+                    "weekdays"
+                  ]
+                },
+                {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "mode": {
+                      "const": "scheduled"
+                    },
+                    "frequency": {
+                      "const": "monthly"
+                    },
+                    "interval": {
+                      "type": "integer",
+                      "minimum": 1,
+                      "maximum": 12,
+                      "description": "A cada N; de 1 a 12."
+                    },
+                    "monthDay": {
+                      "type": "integer",
+                      "minimum": 1,
+                      "maximum": 31,
+                      "description": "Dia do mês; mês sem esse dia usa o último."
+                    },
+                    "until": {
+                      "type": "string",
+                      "format": "date",
+                      "description": "Última data em que pode se repetir. Sem ela, não termina."
+                    },
+                    "timeZone": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 64,
+                      "pattern": "^[A-Za-z0-9_+\\-]+(/[A-Za-z0-9_+\\-]+)*$",
+                      "description": "Fuso IANA do aparelho de quem criou. Obrigatório quando a repetição tem hora e ausente quando não tem: só serve para manter a hora local na mudança do horário de verão (TAR-P-19)."
+                    }
+                  },
+                  "required": [
+                    "mode",
+                    "frequency",
+                    "interval",
+                    "monthDay"
+                  ]
+                },
+                {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "mode": {
+                      "const": "scheduled"
+                    },
+                    "frequency": {
+                      "const": "yearly"
+                    },
+                    "interval": {
+                      "type": "integer",
+                      "minimum": 1,
+                      "maximum": 5,
+                      "description": "A cada N; de 1 a 5."
+                    },
+                    "until": {
+                      "type": "string",
+                      "format": "date",
+                      "description": "Última data em que pode se repetir. Sem ela, não termina."
+                    },
+                    "timeZone": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 64,
+                      "pattern": "^[A-Za-z0-9_+\\-]+(/[A-Za-z0-9_+\\-]+)*$",
+                      "description": "Fuso IANA do aparelho de quem criou. Obrigatório quando a repetição tem hora e ausente quando não tem: só serve para manter a hora local na mudança do horário de verão (TAR-P-19)."
+                    }
+                  },
+                  "required": [
+                    "mode",
+                    "frequency",
+                    "interval"
+                  ]
+                },
+                {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "mode": {
+                      "const": "afterCompletion"
+                    },
+                    "delay": {
+                      "oneOf": [
+                        {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "properties": {
+                            "unit": {
+                              "type": "string",
+                              "enum": [
+                                "day",
+                                "week",
+                                "month",
+                                "year"
+                              ]
+                            },
+                            "interval": {
+                              "type": "integer",
+                              "minimum": 1,
+                              "maximum": 30,
+                              "description": "Quantos dias, semanas, meses ou anos."
+                            }
+                          },
+                          "required": [
+                            "unit",
+                            "interval"
+                          ]
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ],
+                      "description": "Tempo contado do dia em que foi feita ou pulada; `null` cria a próxima logo em seguida."
+                    }
+                  },
+                  "required": [
+                    "mode",
+                    "delay"
+                  ],
+                  "description": "Repete a partir da conclusão (RN-TAR-CHORE-011)."
+                }
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Repetição. Rotina aceita só diária e semanal, sem `timeZone`; o serviço confere pelo tipo da série."
+        },
+        "reminder": {
+          "type": "boolean",
+          "description": "Lembrete ligado."
+        },
+        "stars": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 10,
+          "description": "Estrelas que a tarefa vale; 0 não mostra nada (RN-TAR-ESTRELA-001)."
+        },
+        "durationMinutes": {
+          "oneOf": [
+            {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 180
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Duração em minutos, para o cronômetro (RN-TAR-HABITO-007)."
+        },
+        "occurrence": {
+          "oneOf": [
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "occurrenceKey": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 200,
+                  "description": "Chave opaca da ocorrência, como veio na leitura (ADR-0087)."
+                },
+                "seriesId": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 64,
+                  "description": "Série da tarefa (ULID)."
+                },
+                "type": {
+                  "type": "string",
+                  "enum": [
+                    "routine",
+                    "chore"
+                  ],
+                  "description": "Rotina ou tarefa doméstica."
+                },
+                "title": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 60,
+                  "pattern": "^\\S(.*\\S)?$",
+                  "description": "1 a 60 caracteres, sem espaços nas pontas."
+                },
+                "icon": {
+                  "oneOf": [
+                    {
+                      "type": "string",
+                      "pattern": "^[a-z][a-z0-9-]*$",
+                      "maxLength": 40
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "description": "Id do ícone do conjunto do app (ex.: `trash`). Sem ele, vale o ícone padrão. Decorativo: o leitor de tela lê só o título."
+                },
+                "state": {
+                  "type": "string",
+                  "enum": [
+                    "todo",
+                    "pending",
+                    "done",
+                    "skipped",
+                    "notDone",
+                    "blank"
+                  ],
+                  "description": "Por fazer, pendente (só tarefa doméstica), feita, pulada, não feita (tarefa doméstica cujo ciclo acabou) ou em branco (rotina de dia passado). Calculado na leitura (ADR-0087)."
+                },
+                "date": {
+                  "oneOf": [
+                    {
+                      "type": "string",
+                      "format": "date"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "description": "Data prevista; `null` na tarefa sem data."
+                },
+                "originalDate": {
+                  "oneOf": [
+                    {
+                      "type": "string",
+                      "format": "date"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "description": "Data original da pendência ou da ocorrência remarcada."
+                },
+                "time": {
+                  "oneOf": [
+                    {
+                      "type": "string",
+                      "format": "date-time"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "description": "Instante em UTC."
+                },
+                "dayPart": {
+                  "oneOf": [
+                    {
+                      "type": "string",
+                      "enum": [
+                        "morning",
+                        "afternoon",
+                        "evening"
+                      ]
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "description": "Parte do dia, pelas janelas do cardápio (RN-TAR-QUADRO-002)."
+                },
+                "memberId": {
+                  "oneOf": [
+                    {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 64
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "description": "A quem cabe; `null` enquanto a tarefa está livre."
+                },
+                "open": {
+                  "type": "boolean",
+                  "description": "Nasceu livre."
+                },
+                "recurring": {
+                  "type": "boolean"
+                },
+                "stars": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 10,
+                  "description": "Estrelas que a tarefa vale; 0 não mostra nada (RN-TAR-ESTRELA-001)."
+                },
+                "durationMinutes": {
+                  "oneOf": [
+                    {
+                      "type": "integer",
+                      "minimum": 1,
+                      "maximum": 180
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "description": "Duração em minutos, para o cronômetro (RN-TAR-HABITO-007)."
+                },
+                "completion": {
+                  "oneOf": [
+                    {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "countsFor": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 64,
+                          "description": "Por quem conta."
+                        },
+                        "markedBy": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 64,
+                          "description": "Quem marcou."
+                        },
+                        "completedAt": {
+                          "type": "string",
+                          "format": "date-time",
+                          "description": "Instante em UTC."
+                        },
+                        "date": {
+                          "type": "string",
+                          "format": "date",
+                          "description": "Data em que a marcação conta (RN-TAR-QUADRO-011)."
+                        }
+                      },
+                      "required": [
+                        "countsFor",
+                        "markedBy",
+                        "completedAt",
+                        "date"
+                      ]
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "canChange": {
+                  "type": "boolean",
+                  "description": "Quem pede pode marcar ou desmarcar esta ocorrência nesta data."
+                }
+              },
+              "required": [
+                "occurrenceKey",
+                "seriesId",
+                "type",
+                "title",
+                "icon",
+                "state",
+                "date",
+                "originalDate",
+                "time",
+                "dayPart",
+                "memberId",
+                "open",
+                "recurring",
+                "stars",
+                "durationMinutes",
+                "completion",
+                "canChange"
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Uma ocorrência pronta para mostrar. Só o serviço calcula (ADR-0087)."
+        },
+        "createdBy": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "description": "Membro da família (ULID)."
+        },
+        "updatedBy": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "description": "Membro da família (ULID)."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Instante em UTC."
+        },
+        "canEdit": {
+          "type": "boolean"
+        },
+        "version": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 2147483647,
+          "description": "Versão do documento lida pelo cliente; diferente da atual responde 409."
+        }
+      },
+      "required": [
+        "seriesId",
+        "type",
+        "title",
+        "icon",
+        "description",
+        "assignment",
+        "date",
+        "time",
+        "dayParts",
+        "recurrence",
+        "reminder",
+        "stars",
+        "durationMinutes",
+        "occurrence",
+        "createdBy",
+        "updatedBy",
+        "updatedAt",
+        "canEdit",
+        "version"
+      ]
+    }
+  }
+}
