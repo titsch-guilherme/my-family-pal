@@ -98,4 +98,16 @@ describe('RF-TAR-QUADRO-007 abrir a tarefa', () => {
     await t.container.project(event('mfp.planner.TaskUpdated.v1', { seriesId: 'S1', scope: 'thisAndFollowing', newSeriesId: 'S2' }, { aggregateid: 'S1' }));
     expect((await t.board('guilherme')).body.days[0]?.members[0]?.occurrences.map((o) => o.seriesId)).toEqual(['S2']);
   });
+
+  it('[RF-TAR-CHORE-003] the open task and the board agree on whether the next one still waits for the series before', async () => {
+    const next = 'S2~2026-12-28~guilherme';
+    const after = chore('S2', { date: '2026-12-28', recurrence: weekly('MO'), continues: { guilherme: { key: 'S1~2026-12-21~guilherme', closesOn: '2026-12-28' } } });
+    const before = { date: '2026-12-14', recurrence: weekly('MO'), endsBefore: '2026-12-28' };
+    const canChange = async (t: Awaited<ReturnType<typeof setup>>) => [
+      (await t.task('guilherme', 'S2', { occurrenceKey: next })).body.occurrence?.canChange,
+      (await t.board('guilherme', { from: '2026-12-28' })).body.days[0]?.members[0]?.occurrences.find((o) => o.occurrenceKey === next)?.canChange,
+    ];
+    expect(await canChange(await setup(chore('S1', before), after))).toEqual([false, false]);
+    expect(await canChange(await setup(chore('S1', { ...before, exceptions: { '2026-12-21~guilherme': { deleted: true } } }), after))).toEqual([true, true]);
+  });
 });

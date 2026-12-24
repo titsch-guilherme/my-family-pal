@@ -38,8 +38,8 @@ const synth = (withBackoffice: boolean) => {
   const { userPool, clients } = new IdentityStack(app, 'identity', config, { env, key, readTable: family.readTable, writeTable: family.writeTable, flags });
   const { api, authorizer } = new ApiStack(app, 'api', config, { env, userPool, clients: Object.values(clients) });
   const operators = new BackofficeIdentityStack(app, 'operators', config, config.backoffice, { env });
-  const { controlTable, auditTable } = new BackofficeDataStack(app, 'tables', config, key, { env });
-  const backoffice = new BackofficeStack(app, 'management', config, config.backoffice, { env, key, userPool: operators.userPool, webClient: operators.webClient, mcpClients: operators.mcpClients, controlTable, auditTable, version: 'test' });
+  const { controlTable, auditTable, exportBucket } = new BackofficeDataStack(app, 'tables', config, key, { env });
+  const backoffice = new BackofficeStack(app, 'management', config, config.backoffice, { env, key, userPool: operators.userPool, webClient: operators.webClient, mcpClients: operators.mcpClients, controlTable, auditTable, exportBucket, version: 'test' });
   const { writeTable, readTable } = new AlimentacaoDataStack(app, 'nutrition-data', config, key, { env });
   const nutrition = new AlimentacaoStack(app, 'nutrition', config, { env, key, bus, api, authorizer, version: 'test', alarms, writeTable, readTable, management: withBackoffice ? backoffice.management : undefined });
   return { nutrition: Template.fromStack(nutrition), management: Template.fromStack(backoffice) };
