@@ -51,6 +51,15 @@ export const PT_BR = {
     rangeTwoMonths: (start: string, startMonth: string, end: string, endMonth: string) => `${start} de ${startMonth} a ${end} de ${endMonth}`,
     dayGroup: (when: string, day: string) => `${when}, ${day}`,
   },
+  assistant: {
+    stop: 'Parar',
+    view: {
+      record: 'Recorde',
+    },
+  },
+  home: {
+    widgetStreak: 'Sequência',
+  },
   workouts: {
     swap: 'Trocar',
   },
@@ -76,6 +85,9 @@ export const PT_BR = {
     noteNoFuture: 'Datas futuras não podem ser escolhidas.',
     noteFutureOnly: 'Só datas depois de hoje podem ser escolhidas.',
     dayToday: (day: string) => `${day}, hoje`,
+  },
+  session: {
+    resume: 'Retomar',
   },
   ops: {
     when: 'Quando',
@@ -390,6 +402,9 @@ export const PT_BR = {
     markDone: 'Marcar como feita',
     paused: 'em pausa',
     running: 'contando',
+    left: 'faltam',
+    started: 'Cronômetro contando',
+    lastMinute: 'Falta 1 minuto',
     ended: 'tempo encerrado',
     endedBody: 'O tempo acabou. A tarefa só fica feita quando você marcar.',
     offline: 'Para marcar tarefas, é preciso estar online.',
@@ -406,6 +421,7 @@ export const PT_BR = {
     legend: 'Dias cheios foram feitos. Para corrigir um dos últimos 7 dias, abra o dia em Tarefas.',
     onlyDays: (days: string) => `Só as ${days} contam.`,
     dayDone: (day: string) => `Dia ${day}, feito`,
+    dayPartial: (day: string) => `Dia ${day}, feito em parte`,
     dayMissed: (day: string) => `Dia ${day}, não marcado`,
     daySkipped: (day: string) => `Dia ${day}, pulado`,
     day: (day: string) => `Dia ${day}`,
@@ -595,6 +611,15 @@ export const EN_US: Texts = {
     rangeTwoMonths: (start: string, startMonth: string, end: string, endMonth: string) => `${startMonth} ${start} to ${endMonth} ${end}`,
     dayGroup: (when: string, day: string) => `${when}, ${day}`,
   },
+  assistant: {
+    stop: 'Stop',
+    view: {
+      record: 'Record',
+    },
+  },
+  home: {
+    widgetStreak: 'Streak',
+  },
   workouts: {
     swap: 'Swap',
   },
@@ -620,6 +645,9 @@ export const EN_US: Texts = {
     noteNoFuture: "Future dates can't be chosen.",
     noteFutureOnly: 'Only dates after today can be chosen.',
     dayToday: (day: string) => `${day}, today`,
+  },
+  session: {
+    resume: 'Resume',
   },
   ops: {
     when: 'When',
@@ -934,6 +962,9 @@ export const EN_US: Texts = {
     markDone: 'Mark as done',
     paused: 'paused',
     running: 'running',
+    left: 'left',
+    started: 'Timer running',
+    lastMinute: 'One minute left',
     ended: "time's up",
     endedBody: "Time's up. The task is only done when you mark it.",
     offline: 'You need to be online to mark tasks.',
@@ -950,6 +981,7 @@ export const EN_US: Texts = {
     legend: 'Filled days were done. To fix one of the last 7 days, open the day in Tasks.',
     onlyDays: (days: string) => `Only ${days} count.`,
     dayDone: (day: string) => `Day ${day}, done`,
+    dayPartial: (day: string) => `Day ${day}, partly done`,
     dayMissed: (day: string) => `Day ${day}, not marked`,
     daySkipped: (day: string) => `Day ${day}, skipped`,
     day: (day: string) => `Day ${day}`,

@@ -4936,7 +4936,8 @@
         "web:goals",
         "android:home",
         "ios:home",
-        "web:home"
+        "web:home",
+        "web:calendar"
       ]
     },
     "nav.measurements": {
@@ -5306,7 +5307,8 @@
         "web:menu",
         "android:home",
         "ios:home",
-        "web:home"
+        "web:home",
+        "web:calendar"
       ]
     },
     "nutrition.lunch": {
@@ -5324,7 +5326,8 @@
         "web:menu",
         "android:home",
         "ios:home",
-        "web:home"
+        "web:home",
+        "web:calendar"
       ]
     },
     "nutrition.afternoonSnack": {
@@ -5342,7 +5345,8 @@
         "web:menu",
         "android:home",
         "ios:home",
-        "web:home"
+        "web:home",
+        "web:calendar"
       ]
     },
     "nutrition.dinner": {
@@ -5360,7 +5364,8 @@
         "web:menu",
         "android:home",
         "ios:home",
-        "web:home"
+        "web:home",
+        "web:calendar"
       ]
     },
     "nutrition.lateSnack": {
@@ -5378,7 +5383,8 @@
         "web:menu",
         "android:home",
         "ios:home",
-        "web:home"
+        "web:home",
+        "web:calendar"
       ]
     },
     "nutrition.meal": {
@@ -10220,7 +10226,8 @@
       "destinos": [
         "android:assistant",
         "ios:assistant",
-        "web:assistant"
+        "web:assistant",
+        "web:tasks"
       ]
     },
     "assistant.retry": {
@@ -12074,7 +12081,8 @@
       "destinos": [
         "android:assistant",
         "ios:assistant",
-        "web:assistant"
+        "web:assistant",
+        "web:tasks"
       ]
     },
     "assistant.workout.panel": {
@@ -12854,7 +12862,8 @@
       "destinos": [
         "android:home",
         "ios:home",
-        "web:home"
+        "web:home",
+        "web:tasks"
       ]
     },
     "home.widgetMenuWeek": {
@@ -13994,7 +14003,8 @@
         "ios:recipes",
         "android:home",
         "ios:home",
-        "web:tasks"
+        "web:tasks",
+        "web:calendar"
       ],
       "nota": "Cardápio semanal (módulo 02), implementação do web-app (DEC-104)."
     },
@@ -14016,7 +14026,8 @@
         "ios:recipes",
         "android:home",
         "ios:home",
-        "web:tasks"
+        "web:tasks",
+        "web:calendar"
       ],
       "nota": "Cardápio semanal (módulo 02), implementação do web-app (DEC-104)."
     },
@@ -19783,7 +19794,8 @@
       "pt-BR": "Unidade",
       "destinos": [
         "web:goals",
-        "web:tasks"
+        "web:tasks",
+        "web:calendar"
       ]
     },
     "goals.deadline": {
@@ -22673,7 +22685,8 @@
       "destinos": [
         "android:workouts",
         "ios:workouts",
-        "web:workouts"
+        "web:workouts",
+        "web:tasks"
       ]
     },
     "session.pauseWorkout": {
@@ -23739,7 +23752,8 @@
         "web:admin-users-families",
         "web:admin-assistant",
         "web:admin-audit",
-        "web:tasks"
+        "web:tasks",
+        "web:calendar"
       ]
     },
     "ops.by": {
@@ -30021,7 +30035,8 @@
       "en-US": "Choose at least one weekday.",
       "pt-BR": "Escolha pelo menos um dia da semana.",
       "destinos": [
-        "web:tasks"
+        "web:tasks",
+        "web:calendar"
       ]
     },
     "taskForm.description": {
@@ -30039,7 +30054,8 @@
         "max:number"
       ],
       "destinos": [
-        "web:tasks"
+        "web:tasks",
+        "web:calendar"
       ]
     },
     "taskForm.stars": {
@@ -30926,6 +30942,27 @@
         "web:tasks"
       ]
     },
+    "timer.left": {
+      "en-US": "left",
+      "pt-BR": "faltam",
+      "destinos": [
+        "web:tasks"
+      ]
+    },
+    "timer.started": {
+      "en-US": "Timer running",
+      "pt-BR": "Cronômetro contando",
+      "destinos": [
+        "web:tasks"
+      ]
+    },
+    "timer.lastMinute": {
+      "en-US": "One minute left",
+      "pt-BR": "Falta 1 minuto",
+      "destinos": [
+        "web:tasks"
+      ]
+    },
     "timer.ended": {
       "en-US": "time's up",
       "pt-BR": "tempo encerrado",
@@ -31029,6 +31066,16 @@
     "habit.dayDone": {
       "en-US": "Day {day}, done",
       "pt-BR": "Dia {day}, feito",
+      "parametros": [
+        "day"
+      ],
+      "destinos": [
+        "web:tasks"
+      ]
+    },
+    "habit.dayPartial": {
+      "en-US": "Day {day}, partly done",
+      "pt-BR": "Dia {day}, feito em parte",
       "parametros": [
         "day"
       ],
@@ -32182,6 +32229,13 @@
       ]
     },
     "calendar.mealsHint": {
+      "en-US": "From the menu",
+      "pt-BR": "Do cardápio",
+      "destinos": [
+        "web:calendar"
+      ]
+    },
+    "calendar.workoutsHint": {
       "en-US": "From each person's plan",
       "pt-BR": "Do plano de cada um",
       "destinos": [
@@ -32198,6 +32252,13 @@
     "calendar.mealsFailed": {
       "en-US": "Meals didn't load. The events are complete.",
       "pt-BR": "As refeições não carregaram. Os eventos estão completos.",
+      "destinos": [
+        "web:calendar"
+      ]
+    },
+    "calendar.workoutsFailed": {
+      "en-US": "Workouts didn't load. The events are complete.",
+      "pt-BR": "Os treinos não carregaram. Os eventos estão completos.",
       "destinos": [
         "web:calendar"
       ]
@@ -32403,9 +32464,23 @@
         "web:calendar"
       ]
     },
+    "eventForm.noReminder": {
+      "en-US": "No reminder",
+      "pt-BR": "Sem lembrete",
+      "destinos": [
+        "web:calendar"
+      ]
+    },
     "eventForm.place": {
       "en-US": "Place",
       "pt-BR": "Local",
+      "destinos": [
+        "web:calendar"
+      ]
+    },
+    "eventForm.startTimeRequired": {
+      "en-US": "Choose the start time.",
+      "pt-BR": "Escolha a hora de início.",
       "destinos": [
         "web:calendar"
       ]
