@@ -95,7 +95,7 @@ export function MealDetailPage() {
   if (!context || !diary.data) {
     return (
       <Screen centered gap={4} topBar={topBar}>
-        <Loading />
+        <Loading shape="item" what={t.nav.diary} />
       </Screen>
     );
   }
@@ -200,7 +200,7 @@ export function NutrientsPage() {
   if (!context || !diary.data) {
     return (
       <Screen centered gap={4} topBar={topBar}>
-        <Loading />
+        <Loading shape="item" what={t.nav.diary} />
       </Screen>
     );
   }

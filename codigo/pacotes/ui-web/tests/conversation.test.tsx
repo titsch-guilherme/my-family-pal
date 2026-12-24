@@ -1,9 +1,9 @@
 // @vitest-environment jsdom
-// Conversation with the assistant (components in 3-aprovado/ChatBubble, ConfirmCard and Composer).
+// Conversation with the assistant (components in 3-aprovado/ChatBubble, ConfirmCard, ProposalCard and Composer; ChatFeedback of telas/assistente-ia/Assistente).
 import { cleanup, createEvent, fireEvent, render, screen, within } from '@testing-library/react';
 import { useState } from 'react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { Button, Chat, ChatBubble, ChatResult, ChatStatus, Composer, ConfirmCard, type ComposerProps } from '../src/index.ts';
+import { Button, Chat, ChatBubble, ChatFeedback, ChatResult, ChatStatus, Composer, ConfirmCard, ProposalCard, type ComposerProps } from '../src/index.ts';
 
 afterEach(cleanup);
 
@@ -70,6 +70,30 @@ describe('ChatStatus and ChatResult', () => {
   });
 });
 
+describe('ProposalCard', () => {
+  const card = {
+    header: 'Proposta de refeição',
+    title: 'Lanche da tarde',
+    items: [{ title: 'Banana prata', detail: '1 unidade (86 g) · 79 kcal' }, { title: 'Pão de queijo da padaria', badge: <span>Não encontrado</span>, attention: true }],
+    actions: <Button>Registrar</Button>,
+  };
+
+  it('is named by its title and shows all that will be saved', () => {
+    render(<ProposalCard {...card} subtitle="Hoje, 8 de dezembro" total={{ label: 'Total', value: '79 kcal' }} notice="Contém um alérgeno." target={{ name: 'Lia', text: 'Para Lia' }} />);
+    const region = screen.getByRole('region', { name: 'Lanche da tarde' });
+    expect(within(region).getAllByRole('listitem').map((item) => item.textContent)).toEqual(['Banana prata1 unidade (86 g) · 79 kcal', 'Pão de queijo da padariaNão encontrado']);
+    for (const text of ['Hoje, 8 de dezembro', 'Para Lia', '79 kcal', 'Contém um alérgeno.']) expect(within(region).getByText(text)).toBeTruthy();
+    expect(region.querySelectorAll('.mfp-proposal-card__item--attention')).toHaveLength(1);
+    expect(document.activeElement).toBe(document.body);
+  });
+
+  it('lists the exercises of a workout in order, and says it was resolved', () => {
+    const { container } = render(<ProposalCard {...card} resolved items={[{ title: 'A · Peito', lines: ['Supino', 'Crucifixo'] }]} />);
+    expect([...container.querySelectorAll('ol > li')].map((line) => line.textContent)).toEqual(['Supino', 'Crucifixo']);
+    expect(container.querySelector('.mfp-proposal-card--resolved')).not.toBeNull();
+  });
+});
+
 describe('ConfirmCard', () => {
   const card = {
     header: 'Confirmação necessária',
@@ -126,6 +150,17 @@ describe('Composer', () => {
     expect(onSend).toHaveBeenCalledExactlyOnceWith('oi');
   });
 
+  it('sends what goes with the message without a text, once it is ready', () => {
+    const onSend = vi.fn();
+    const { rerender } = render(<Harness onSend={onSend} waiting attachment={<p>Foto</p>} />);
+    expect(field().disabled).toBe(false);
+    fireEvent.keyDown(field(), { key: 'Enter' });
+    expect(onSend).not.toHaveBeenCalled();
+    rerender(<Harness onSend={onSend} attachment={<p>Foto</p>} />);
+    fireEvent.click(button('Enviar'));
+    expect(onSend).toHaveBeenCalledExactlyOnceWith('');
+  });
+
   it('Enter sends; Shift+Enter and the Enter of an input method do not', () => {
     const onSend = vi.fn();
     render(<Harness initial="oi" onSend={onSend} />);
@@ -170,5 +205,25 @@ describe('Composer', () => {
     expect(field().disabled).toBe(true);
     expect(button('Enviar').disabled).toBe(true);
     expect(document.getElementById(field().getAttribute('aria-describedby')!)!.textContent).toBe('Sem conexão');
+  });
+});
+
+describe('ChatFeedback', () => {
+  it('asks why only when it did not help, and forgets it when the mark is taken back', () => {
+    const onRate = vi.fn();
+    const labels = { group: 'Avaliar', helped: 'Ajudou', notHelped: 'Não ajudou', thanks: 'Obrigado', reasonTitle: 'O que aconteceu?', share: 'Enviar esta conversa', send: 'Enviar' };
+    const feedback = (rating?: 'helped' | 'not_helped') => <ChatFeedback rating={rating} labels={labels} reasons={[{ id: 'other', label: 'Outro' }]} onRate={onRate} onDetail={vi.fn()} />;
+    const { rerender } = render(feedback());
+    expect(screen.getByRole('group', { name: 'Avaliar' })).toBeTruthy();
+    fireEvent.click(screen.getByRole('button', { name: 'Não ajudou' }));
+    rerender(feedback('not_helped'));
+    fireEvent.click(screen.getByRole('button', { name: 'Outro' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Não ajudou' }));
+    rerender(feedback());
+    expect(screen.queryByRole('region', { name: 'O que aconteceu?' })).toBeNull();
+    fireEvent.click(screen.getByRole('button', { name: 'Não ajudou' }));
+    rerender(feedback('not_helped'));
+    expect(screen.getByRole('button', { name: 'Outro' }).getAttribute('aria-pressed')).toBe('false');
+    expect(onRate.mock.calls).toEqual([['not_helped'], [undefined], ['not_helped']]);
   });
 });

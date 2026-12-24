@@ -38,7 +38,7 @@ Estrutura por responsabilidade (as pastas abaixo se distribuem nas camadas da ta
 codigo/servicos/api-agente/src/
 ├── http/          servidor (/invocations, /ping); roteia ações lógicas; streaming
 ├── auth/          validação do JWT do Cognito (JWKS, iss, token_use, client_id, exp, escopo mfp-agent/chat)
-├── context/       contexto da requisição: uid, família ativa, papel (claims) + QRY-GetMyContext
+├── context/       contexto da requisição: uid, família ativa, papel (claims) + QRY-GetMyContext, unidades da conta (QRY-GetMyPreferences)
 ├── tools/         registro de ferramentas gerado de codigo/contratos (x-assistant.*)
 ├── policy/        filtro de ferramentas por escopo/papel, regras de confirmação (nível efetivo = máximo entre contrato e `agent-controls`), pausa por pessoa/família, marcação de conteúdo de terceiros
 ├── executor/      execução determinística: valida schema, fixa contexto, chama /api com o token do usuário
@@ -98,7 +98,9 @@ Modelo, limites e cotas são configuração: [variáveis do serviço](../../../c
 
 **Aviso de emergência** (`RN-IA-LIMITES-017`): vem de uma lista de expressões em português e inglês (`domain/emergency.ts`), nunca do modelo, e aparece mesmo quando o pedido é recusado ou falha.
 
-Nesta versão as ações são as da família e excluir alimento, receita ou treino. Ainda não entram: as outras ações, "Desfazer" (nenhum registro simples pode ser feito ainda), foto, resposta por opções, modo treino, cartões de consulta e o resumo do que passa das 20 últimas mensagens.
+**Modo treino** (`RF-IA-TREINO-*`, ADR-0065): com o `sessionContext`, o prompt ganha as instruções do treino e as ações valem para a sessão que está na tela. Sessão no serviço: o agente chama os commands de saúde. Sessão no aparelho: ele devolve um `session_action`, e quem grava é o app.
+
+As ações disponíveis estão na [situação do serviço](../../../codigo/servicos/api-agente/README.md#situação). Ainda não entram: foto, resposta por opções, cartões de consulta e o resumo do que passa das 20 últimas mensagens.
 
 ## Autenticação e autorização
 

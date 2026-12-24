@@ -291,6 +291,35 @@ describe('RF-APP-NAV-006 Selo publicado ao entrar (cr01 CMP-007)', () => {
   });
 });
 
+describe('RF-SAU-EXECUCAO-015 Treino em andamento nas telas principais', () => {
+  const withBar = { ...modules, workouts: { ...modules.workouts!, aboveNavigation: <a href="#treino">Treino em andamento</a> } };
+  const bar = () => screen.queryByRole('link', { name: 'Treino em andamento' });
+
+  it('[RF-SAU-EXECUCAO-015] C01 o shell desenha o cartão em cada tela principal, logo antes da barra de navegação', async () => {
+    for (const path of ['/home', '/goals', '/measurements']) {
+      await renderShell(path, 390, undefined, withBar);
+      const link = await screen.findByRole('link', { name: 'Treino em andamento' });
+      expect(document.getElementById('conteudo')!.lastElementChild).toBe(link);
+      expect(link.compareDocumentPosition(mainNav()) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+      cleanup();
+    }
+  });
+
+  it('[RF-SAU-EXECUCAO-015] C02 não aparece nas telas internas', async () => {
+    await renderShell('/settings/navigation', 390, undefined, withBar);
+    await screen.findByRole('heading', { level: 1 });
+    await act(async () => {});
+    expect(bar()).toBeNull();
+  });
+
+  it('[RF-SAU-EXECUCAO-015] C05 Tela larga: na área de conteúdo, fora da barra lateral', async () => {
+    await renderShell('/home', 1280, undefined, withBar);
+    const link = await screen.findByRole('link', { name: 'Treino em andamento' });
+    expect(document.getElementById('conteudo')!.contains(link)).toBe(true);
+    expect(mainNav().contains(link)).toBe(false);
+  });
+});
+
 describe('RF-APP-NAV-007 Seções dentro de um destino', () => {
   it('[RF-APP-NAV-007] C01 Saúde abre em Treinos com o seletor Treinos · Objetivos · Medidas', async () => {
     await renderShell('/home');

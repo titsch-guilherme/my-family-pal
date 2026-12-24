@@ -1,6 +1,8 @@
 import { dayBefore } from '../../../domain/local-date.ts';
 import type { Locale } from '../../../domain/message-request.ts';
+import { shownFromSi, unitsOf, type UnitChoice } from '../../../domain/units.ts';
 import type { ToolContext } from '../../../ports/tools.ts';
+import type { MemberContext } from '../../../ports/member-context.ts';
 import { FOOD_KINDS, MEASURES, TEXTS, UNIVERSAL_PORTIONS } from './card-lines.generated.ts';
 
 export type TextKey = keyof typeof TEXTS;
@@ -8,6 +10,14 @@ export type Params = Readonly<Record<string, string>>;
 
 /** Limit of the contract for the value of a line. */
 export const MAX_VALUE = 200;
+
+/** What does not fit ends in an ellipsis, between two items when it can: nobody should think that the line is all there is. */
+export const fitted = (text: string, max = MAX_VALUE): string => {
+  if (text.length <= max) return text;
+  const kept = text.slice(0, max - 2);
+  const end = Math.max(kept.lastIndexOf(' · '), kept.lastIndexOf(', '));
+  return `${kept.slice(0, end > max / 2 ? end : kept.length).trimEnd()}…`;
+};
 
 export const textOf = (key: TextKey, locale: Locale, params: Params = {}, item = 0): string => {
   const lines: readonly string[] = TEXTS[key][locale];
@@ -38,10 +48,31 @@ export interface Measured {
 
 export const measureLabel = ({ measureId, performanceName }: Measured, locale: Locale): string => (measureId ? MEASURES[measureId]?.[locale] : undefined) ?? performanceName ?? measureId ?? '';
 
-/** In the unit of the catalog of measures: the one the services store. */
-export const amountLabel = (value: number, { measureId, unit }: Measured, locale: Locale): string => {
-  const symbol = (measureId ? MEASURES[measureId]?.unit : undefined) ?? unit ?? '';
-  return `${numberLabel(value, locale)}${symbol === '%' ? '' : ' '}${symbol}`.trim();
+/** Whose card it is: the units are of the person of the chat, also for the data of someone else (RN-IDF-MEMBRO-018). */
+export type Reader = { readonly member: Pick<MemberContext, 'units'>; readonly locale: Locale };
+
+/** The unit a measure of the catalog is shown in. */
+export const unitShown = (symbol: string, units: UnitChoice): string => (symbol === 'kg' ? units.bodyWeight : symbol === 'cm' ? units.bodyMeasures : symbol);
+
+export const rounded = (value: number): number => Math.round(value * 100) / 100;
+
+/** A value of the catalog of measures, as the screens show it in `unit`. */
+export const shownIn = (stored: number, unit: string): number => (unit === 'lb' || unit === 'in' ? shownFromSi(stored, unit) : rounded(stored));
+
+export const withUnit = (shown: number, unit: string, locale: Locale): string => `${numberLabel(shown, locale)}${unit === '%' ? '' : ' '}${unit}`.trim();
+
+/** The services store the unit of the catalog of measures. A performance keeps the unit the person wrote. */
+export const amountLabel = (stored: number, { measureId, unit }: Measured, { member, locale }: Reader): string => {
+  const inCatalog = measureId ? MEASURES[measureId]?.unit : undefined;
+  if (inCatalog === undefined) return withUnit(stored, unit ?? '', locale);
+  const symbol = unitShown(inCatalog, unitsOf(member.units, locale));
+  return withUnit(shownIn(stored, symbol), symbol, locale);
+};
+
+/** The load of a workout, stored in kg. */
+export const loadLabel = (loadKg: number, { member, locale }: Reader): string => {
+  const unit = unitsOf(member.units, locale).trainingLoad;
+  return withUnit(shownIn(loadKg, unit), unit, locale);
 };
 
 export type Meal = 'breakfast' | 'lunch' | 'afternoon_snack' | 'dinner' | 'late_snack';
