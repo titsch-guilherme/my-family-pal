@@ -247,6 +247,7 @@ class FoodsScreenshotTest(private val v: Variante<FoodsScreens>) {
                 type("Nome", "1 porção da festa")
             },
             alimentos("RF-ALI-RESTRICAO-006", "alimentos-alergenos") { allergens(PAO_DE_QUEIJO) },
+            alimentos("RF-ALI-ALIMENTO-019", "alimentos-refeicoes") { menuMeals(PAO_DE_QUEIJO) },
             alimentos("RF-ALI-ALIMENTO-007", "alimentos-excluir") {
                 detail(PAO_DE_QUEIJO)
                 tap("Mais ações")

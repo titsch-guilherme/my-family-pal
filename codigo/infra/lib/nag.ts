@@ -72,6 +72,7 @@ const AMPLIFY_SITE: Ack[] = [
 
 const byStack: Record<string, Ack[]> = {
   data: [SECRET],
+  'svc-agente-data': [{ id: 'AwsSolutions-S1', reason: 'A photo lives for seconds, and an access log would keep who sent one; the service records each request.' }],
   'svc-lista-de-espera-data': [SECRET],
   'svc-identidade-familia': [...SERVICE_STACK, SECRET],
   'svc-agente': [
@@ -107,6 +108,18 @@ const byStack: Record<string, Ack[]> = {
     { id: 'AwsSolutions-COG8', reason: 'Essentials feature plan: Plus threat protection is open question 2 of ADR-0060, a cost decision not made yet.' },
   ],
   preview: AMPLIFY_SITE,
+  'backoffice-api': [
+    {
+      id: 'AwsSolutions-APIG4',
+      reason: 'Only the two routes of the E2E test operators, behind their key and absent from prod (DEC-1205); the list is asserted in test/backoffice-api.test.ts.',
+    },
+  ],
+  'mcp-backoffice': [
+    {
+      id: 'AwsSolutions-APIG4',
+      reason: 'The MCP server checks the token itself: its 401 has to say where to sign in, which the authorizer cannot (ADR-0062); the metadata is public. The list is asserted in test/environment-stacks.test.ts.',
+    },
+  ],
   'backoffice-web': AMPLIFY_SITE.filter(({ id }) => !id.startsWith('AwsSolutions-SF')),
 };
 
@@ -119,6 +132,16 @@ const byConstruct: Record<string, Record<string, Ack[]>> = {
         reason:
           'The pre sign-up trigger cannot name the user pool it belongs to (circular dependency), so its Cognito ' +
           'actions use userpool/* in the account.',
+      },
+    ],
+  },
+  'svc-agente': {
+    Chat: [
+      {
+        id: 'AwsSolutions-IAM5',
+        reason:
+          'Objects under `photos/` of its own bucket: the key has the id of the person and of the photo. The finding names the ' +
+          'environment, so it cannot be told by id; the exact statements are asserted in test/environment-stacks.test.ts.',
       },
     ],
   },

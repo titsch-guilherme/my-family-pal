@@ -15,6 +15,7 @@ import { BackofficeIdentityStack } from '../lib/backoffice-identity-stack.ts';
 import { BackofficeWebStack, backofficeApiParameter, backofficeClientParameter } from '../lib/backoffice-web-stack.ts';
 import { BackofficeDataStack } from '../lib/services/backoffice-data-stack.ts';
 import { BackofficeStack } from '../lib/services/backoffice-stack.ts';
+import { McpBackofficeStack } from '../lib/services/mcp-backoffice-stack.ts';
 import { DataStack } from '../lib/data-stack.ts';
 import { DnsStack } from '../lib/dns-stack.ts';
 import { EdgeStack } from '../lib/edge-stack.ts';
@@ -25,7 +26,7 @@ import { acknowledgeNagFindings } from '../lib/nag.ts';
 import { MonitoringStack } from '../lib/monitoring-stack.ts';
 import { ObservabilityStack, rumMonitorParameter, type RumApp } from '../lib/observability-stack.ts';
 import { PreviewStack } from '../lib/preview-stack.ts';
-import { AgenteDataStack } from '../lib/services/agente-data-stack.ts';
+import { AgenteDataStack, photoOrigin } from '../lib/services/agente-data-stack.ts';
 import { AgenteStack, agentApiParameter } from '../lib/services/agente-stack.ts';
 import { AlimentacaoDataStack } from '../lib/services/alimentacao-data-stack.ts';
 import { AlimentacaoStack } from '../lib/services/alimentacao-stack.ts';
@@ -95,10 +96,14 @@ if (config.backoffice) {
       key: data.key,
       userPool: operators.userPool,
       webClient: operators.webClient,
+      mcpClients: operators.mcpClients,
       controlTable: backofficeData.controlTable,
       auditTable: backofficeData.auditTable,
       version,
     }),
+  );
+  const mcp = stack('mcp-backoffice', 'service', 'mcp-backoffice', 'personal', (id) =>
+    new McpBackofficeStack(app, id, config, backoffice, { env, management: management.management, version }),
   );
   const web = stack('backoffice-web', 'edge', 'web-admin-app', 'public', (id) =>
     new BackofficeWebStack(app, id, config, backoffice, { env, domain: new URL(backoffice.origin).hostname, version }),
@@ -107,6 +112,8 @@ if (config.backoffice) {
   new ssm.StringParameter(management, 'ApiIdParameter', { parameterName: backofficeApiParameter(config.name), stringValue: management.api.apiId });
   new ssm.StringParameter(operators, 'WebClientIdParameter', { parameterName: backofficeClientParameter(config.name), stringValue: operators.webClient.userPoolClientId });
   web.addStackDependency(management);
+  // Its rules send `/mcp` to a route that has to exist.
+  web.addStackDependency(mcp);
   web.addStackDependency(operators);
 }
 const api = stack('api', 'api', 'platform', 'internal', (id) =>
@@ -191,6 +198,7 @@ const agentStack = agent
         env,
         key: data.key,
         table: agent.data.table,
+        photos: agent.data.photos,
         userPool: identity.userPool,
         clients: Object.values(identity.clients),
         apiBaseUrl: api.api.apiEndpoint,
@@ -299,7 +307,7 @@ if (config.preview && (config.preview.inPipeline || flag('preview'))) {
       version,
       webApp: config.preview?.webApp ?? false,
       runtimeConfig: (scope) => runtimeConfig(previewAuth(scope), previewRum(scope), agentStack ? agentOrigin(scope) : ''),
-      ...(agentStack ? { agentOrigin } : {}),
+      ...(agentStack ? { agentOrigin, photoOrigin: photoOrigin(config, agentStack.account) } : {}),
       // dev serves its own zone from Amplify (approved 2026-12-13); prod's zone is the apex of mfp-shared.
       ...(dns ? { domain: host } : config.apexZone ? { apexDomain: config.apexZone } : {}),
     }),
