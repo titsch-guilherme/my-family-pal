@@ -367,8 +367,8 @@
     <string name="session_channel_ongoing">Treino em andamento</string>
     <string name="session_channel_rest">Descanso do treino</string>
 
-    <string name="date_picker_today">Hoje</string>
-    <string name="date_picker_yesterday">Ontem</string>
+    <string name="goals_date_today">Hoje</string>
+    <string name="goals_date_yesterday">Ontem</string>
 
     <string name="session_pause">Pausar</string>
     <string name="session_resume">Retomar</string>

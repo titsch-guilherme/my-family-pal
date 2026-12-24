@@ -367,8 +367,8 @@
     <string name="session_channel_ongoing">Workout in progress</string>
     <string name="session_channel_rest">Workout rest</string>
 
-    <string name="date_picker_today">Today</string>
-    <string name="date_picker_yesterday">Yesterday</string>
+    <string name="goals_date_today">Today</string>
+    <string name="goals_date_yesterday">Yesterday</string>
 
     <string name="session_pause">Pause</string>
     <string name="session_resume">Resume</string>

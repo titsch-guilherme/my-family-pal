@@ -962,7 +962,7 @@ private fun LogDoneSheet(o: PlanOverlay.LogDone, ui: PlanUi, vm: WorkoutsPlanVie
                     stringResource(R.string.workouts_log_done_date), o.date, vm::setLogDate, m,
                     error = if (o.dateOk) null else stringResource(R.string.workouts_log_done_date_invalid),
                     dismissLabel = stringResource(R.string.common_cancel),
-                    today = today, todayLabel = stringResource(R.string.date_picker_today), yesterdayLabel = stringResource(R.string.date_picker_yesterday),
+                    today = today, todayLabel = stringResource(R.string.goals_date_today), yesterdayLabel = stringResource(R.string.goals_date_yesterday),
                     min = QuickLogs.oldest(today), max = today,
                 )
             }

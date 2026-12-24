@@ -19818,6 +19818,7 @@
       "en-US": "Today",
       "pt-BR": "Hoje",
       "destinos": [
+        "android:workouts",
         "android:goals",
         "ios:goals"
       ],
@@ -19827,6 +19828,7 @@
       "en-US": "Yesterday",
       "pt-BR": "Ontem",
       "destinos": [
+        "android:workouts",
         "android:goals",
         "ios:goals"
       ],
@@ -21401,7 +21403,6 @@
       "en-US": "Today",
       "pt-BR": "Hoje",
       "destinos": [
-        "android:workouts",
         "web:goals",
         "web:workouts",
         "web:tasks",
@@ -21412,7 +21413,6 @@
       "en-US": "Yesterday",
       "pt-BR": "Ontem",
       "destinos": [
-        "android:workouts",
         "web:goals",
         "web:workouts",
         "web:tasks",
