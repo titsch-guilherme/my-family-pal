@@ -920,6 +920,17 @@
      "medium",
      "expanded",
      "large"
+    ],
+    "passos": [
+     {
+      "esperar": "Força 4 dias"
+     },
+     {
+      "topo": true
+     },
+     {
+      "pausa": 200
+     }
     ]
    },
    "como_chegar": "Aba Assistente, com a conversa gravada `plano` dos dados de exemplo (04-assistente-ia.json): Proposta de plano de treino"
@@ -947,6 +958,17 @@
      "medium",
      "expanded",
      "large"
+    ],
+    "passos": [
+     {
+      "clicar": "Ajustar"
+     },
+     {
+      "topo": true
+     },
+     {
+      "pausa": 200
+     }
     ]
    },
    "como_chegar": "Aba Assistente, com a conversa gravada `ajustar` dos dados de exemplo (04-assistente-ia.json): Ajustar a proposta"
@@ -974,6 +996,17 @@
      "medium",
      "expanded",
      "large"
+    ],
+    "passos": [
+     {
+      "esperar": "Força 3 dias"
+     },
+     {
+      "topo": true
+     },
+     {
+      "pausa": 200
+     }
     ]
    },
    "como_chegar": "Aba Assistente, com a conversa gravada `plano-ajustado` dos dados de exemplo (04-assistente-ia.json): Proposta substituída por outra"
@@ -1001,6 +1034,17 @@
      "medium",
      "expanded",
      "large"
+    ],
+    "passos": [
+     {
+      "esperar": "Plano salvo"
+     },
+     {
+      "topo": true
+     },
+     {
+      "pausa": 200
+     }
     ]
    },
    "como_chegar": "Aba Assistente, com a conversa gravada `plano-salvo` dos dados de exemplo (04-assistente-ia.json): Plano salvo"
@@ -1028,6 +1072,17 @@
      "medium",
      "expanded",
      "large"
+    ],
+    "passos": [
+     {
+      "esperar": "Lia em casa"
+     },
+     {
+      "topo": true
+     },
+     {
+      "pausa": 200
+     }
     ]
    },
    "como_chegar": "Aba Assistente, com a conversa gravada `plano-dependente` dos dados de exemplo (04-assistente-ia.json): Plano para a Lia"
@@ -1055,6 +1110,17 @@
      "medium",
      "expanded",
      "large"
+    ],
+    "passos": [
+     {
+      "esperar": "Esta proposta expirou"
+     },
+     {
+      "topo": true
+     },
+     {
+      "pausa": 200
+     }
     ]
    },
    "como_chegar": "Aba Assistente, com a conversa gravada `plano-expirado` dos dados de exemplo (04-assistente-ia.json): Proposta expirada"
@@ -1082,6 +1148,17 @@
      "medium",
      "expanded",
      "large"
+    ],
+    "passos": [
+     {
+      "esperar": "Descartada"
+     },
+     {
+      "topo": true
+     },
+     {
+      "pausa": 200
+     }
     ]
    },
    "como_chegar": "Aba Assistente, com a conversa gravada `plano-descartado` dos dados de exemplo (04-assistente-ia.json): Proposta descartada"
@@ -1109,6 +1186,17 @@
      "medium",
      "expanded",
      "large"
+    ],
+    "passos": [
+     {
+      "esperar": "Tentar de novo"
+     },
+     {
+      "topo": true
+     },
+     {
+      "pausa": 200
+     }
     ]
    },
    "como_chegar": "Aba Assistente, com a conversa gravada `plano-falha` dos dados de exemplo (04-assistente-ia.json): Falha ao salvar o plano"
@@ -1164,6 +1252,17 @@
      "medium",
      "expanded",
      "large"
+    ],
+    "passos": [
+     {
+      "esperar": "Registrar"
+     },
+     {
+      "topo": true
+     },
+     {
+      "pausa": 200
+     }
     ]
    },
    "como_chegar": "Aba Assistente, com a conversa gravada `refeicao` dos dados de exemplo (04-assistente-ia.json): Proposta de refeição"
@@ -1192,6 +1291,17 @@
      "medium",
      "expanded",
      "large"
+    ],
+    "passos": [
+     {
+      "esperar": "Medida padrão"
+     },
+     {
+      "topo": true
+     },
+     {
+      "pausa": 200
+     }
     ]
    },
    "como_chegar": "Aba Assistente, com a conversa gravada `refeicao-marcas` dos dados de exemplo (04-assistente-ia.json): Medida padrão e item não encontrado"
@@ -1220,6 +1330,17 @@
      "medium",
      "expanded",
      "large"
+    ],
+    "passos": [
+     {
+      "esperar": "Para Lia"
+     },
+     {
+      "topo": true
+     },
+     {
+      "pausa": 200
+     }
     ]
    },
    "como_chegar": "Aba Assistente, com a conversa gravada `refeicao-dependente` dos dados de exemplo (04-assistente-ia.json): Refeição da Lia, com aviso de restrição"
@@ -1247,6 +1368,17 @@
      "medium",
      "expanded",
      "large"
+    ],
+    "passos": [
+     {
+      "esperar": "Registrada"
+     },
+     {
+      "topo": true
+     },
+     {
+      "pausa": 200
+     }
     ]
    },
    "como_chegar": "Aba Assistente, com a conversa gravada `refeicao-registrada` dos dados de exemplo (04-assistente-ia.json): Refeição registrada"
@@ -1274,6 +1406,17 @@
      "medium",
      "expanded",
      "large"
+    ],
+    "passos": [
+     {
+      "esperar": "Tentar de novo"
+     },
+     {
+      "topo": true
+     },
+     {
+      "pausa": 200
+     }
     ]
    },
    "como_chegar": "Aba Assistente, com a conversa gravada `refeicao-falha` dos dados de exemplo (04-assistente-ia.json): Falha ao registrar"
