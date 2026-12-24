@@ -1,4 +1,5 @@
 import { randomUUID } from 'node:crypto';
+import { inOunces, unitsOf } from '../../../domain/units.ts';
 import type { ToolContext, ToolOutcome } from '../../../ports/tools.ts';
 import { card } from './confirmation-card.ts';
 import { joined, numberLabel, portionLabel, textOf, type Reader } from './labels.ts';
@@ -32,10 +33,14 @@ const MAX_CHECKED = 50;
 /** Next multiple of `step`; what rounding left over in the sum of the recipes does not count. */
 const upTo = (value: number, step: number): number => Math.round(Math.ceil(value / step - 1e-6) * step * 100) / 100;
 
-/** Easy to buy, and always enough, as on the screen: "2 fatias", "325 g", "1,4 kg". */
+/** Easy to buy, and always enough, as on the screen: "2 fatias", "325 g", "1,4 kg", "11.4 oz". */
 export const buyingLabel = ({ value, unit, measure }: Amount, reader: Reader): string => {
-  const { locale } = reader;
+  const { locale, member } = reader;
   if (measure) return portionLabel(upTo(measure.quantity, 1), measure.measureName, reader);
+  if (unitsOf(member.units, locale).food === 'us') {
+    const ounces = unit === 'mL' ? 'fl oz' : 'oz';
+    return `${numberLabel(upTo(inOunces(value, ounces), 0.1), locale)} ${ounces}`;
+  }
   const rounded = upTo(value, 5);
   return rounded < 1000 ? `${numberLabel(rounded, locale)} ${unit}` : `${numberLabel(upTo(value / 1000, 0.01), locale)} ${unit === 'mL' ? 'L' : 'kg'}`;
 };
