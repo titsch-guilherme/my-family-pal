@@ -225,3 +225,4 @@ O índice completo de DECs e ADRs está em [`08-governanca/decisoes-vigentes.md`
 | — | 2026-12-23 | Padrões de série do membro (TRE-13): rodadas r34 do 03 e r32 do 01 aprovadas, código do serviço e do web feito; faltam Android, iOS e a jornada E2E | [log](logs/2026-12-23-padroes-de-serie-do-treino.md) | ativo |
 | — | 2026-12-23 | "No cardápio" de um alimento e Fechar dos avisos do cardápio (módulo 02) | [log](logs/2026-12-23-no-cardapio-da-alimentacao.md) | ativo |
 | — | 2026-12-24 | Módulo de onboarding: requisitos, ADR-0091 e protótipo animado (módulo 09) | [log](logs/2026-12-24-modulo-de-onboarding.md) | ativo |
+| — | 2026-12-24 | API de gestão por módulo (módulo 05): receitas de uma família pelos operadores | [log](logs/2026-12-24-backoffice-api-de-gestao.md) | ativo |

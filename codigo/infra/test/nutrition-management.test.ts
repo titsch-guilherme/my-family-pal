@@ -1,4 +1,4 @@
-// The data of a family for the operators (RF-BKO-API-003 to -005, ADR-0061): two functions in the nutrition service, with the
+// The data of a family for the operators (RF-BKO-API-004, ADR-0061): two functions in the nutrition service, with the
 // least access to its tables. Needs the service bundles, as the environment synth does.
 import { App } from 'aws-cdk-lib';
 import { Template } from 'aws-cdk-lib/assertions';
