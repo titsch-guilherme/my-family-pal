@@ -27,7 +27,7 @@ Gerada pelo `validacao.py` (não edite à mão): o hash de cada artefato que est
 | RN | `RN-BKO-API-002` | `933161c47de7b3c4` | E1 |
 | RN | `RN-BKO-API-003` | `190af76fb9438660` | E1 |
 | RN | `RN-BKO-API-004` | `5ac71c2723639dca` | E1 |
-| Contrato | `codigo/contratos/nutrition/admin/commands/AdminGenerateWeeklyMenu.v1.json` | `f3ef6a4571a16e1e` | E1 |
+| Contrato | `codigo/contratos/nutrition/admin/commands/AdminGenerateWeeklyMenu.v1.json` | `fd0f63d36552496c` | E2 |
 | Contrato | `codigo/contratos/nutrition/admin/queries/AdminGetWeeklyMenu.v1.json` | `604bb16f539dfd2f` | E1 |
 | Contrato | `codigo/contratos/nutrition/admin/commands/AdminUpdateMenuMeal.v1.json` | `ea794166a4468b60` | E1 |
 
@@ -37,12 +37,12 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 
 | Critério | Componente | Nível | Teste | Onde roda | Execução | Resultado |
 |---|---|---|---|---|---|---|
-| C01 Ler o cardápio | ali | mockado | `codigo/servicos/servicos-cqrs/servico-alimentacao/query-side/tests/rf-bko-api-003.test.ts` | Local (Vitest) | E1 | passou |
-| C02 Trocar uma refeição | ali | unitário | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-bko-api-003.test.ts` | Local (Vitest) | E1 | passou |
-| C02 Trocar uma refeição | ali | mockado | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-bko-api-003.test.ts` | Local (Vitest) | E1 | passou |
-| C03 Gerar de novo | ali | mockado | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-bko-api-003.test.ts` | Local (Vitest) | E1 | passou |
-| C04 Regra do domínio recusa | ali | unitário | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-bko-api-003.test.ts` | Local (Vitest) | E1 | passou |
-| C04 Regra do domínio recusa | ali | mockado | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-bko-api-003.test.ts` | Local (Vitest) | E1 | passou |
+| C01 Ler o cardápio | ali | mockado | `codigo/servicos/servicos-cqrs/servico-alimentacao/query-side/tests/rf-bko-api-003.test.ts` | Local (Vitest) | E2 | passou |
+| C02 Trocar uma refeição | ali | unitário | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-bko-api-003.test.ts` | Local (Vitest) | E2 | passou |
+| C02 Trocar uma refeição | ali | mockado | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-bko-api-003.test.ts` | Local (Vitest) | E2 | passou |
+| C03 Gerar de novo | ali | mockado | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-bko-api-003.test.ts` | Local (Vitest) | E2 | passou |
+| C04 Regra do domínio recusa | ali | unitário | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-bko-api-003.test.ts` | Local (Vitest) | E2 | passou |
+| C04 Regra do domínio recusa | ali | mockado | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-bko-api-003.test.ts` | Local (Vitest) | E2 | passou |
 | C01 Ler o cardápio | id-fam | N/A | N/A — o cardápio é do serviço de alimentação; a linha do tempo tem o RF-BKO-VISAO-006 | — | — | N/A |
 | C02 Trocar uma refeição | id-fam | N/A | N/A — o cardápio é do serviço de alimentação; a linha do tempo tem o RF-BKO-VISAO-006 | — | — | N/A |
 | C03 Gerar de novo | id-fam | N/A | N/A — o cardápio é do serviço de alimentação; a linha do tempo tem o RF-BKO-VISAO-006 | — | — | N/A |
@@ -63,6 +63,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | Execução | Data | SHA | Onde | Resultado | Registro e evidência |
 |---|---|---|---|---|---|
 | E1 | 2026-12-24 | `7a3dae5f8` | Local (Vitest) | passou | PR do cardápio na API de gestão; resultados em `06-qualidade/auditorias-de-desenvolvimento/05-backoffice/_local/` |
+| E2 | 2026-12-24 | `406c54270` | Local (Vitest) | passou | PR do limite de chamadas; a geração passa a aceitar o idioma (DEC-1565, PR 610), com um teste novo do lado do operador; resultados em `06-qualidade/auditorias-de-desenvolvimento/05-backoffice/_local/` |
 
 ## 3. RNF verificados junto
 
@@ -76,6 +77,7 @@ Uma linha por rodada, escrita pelo `validacao.py revalidar` (`V1` = validação 
 | Rodada | Data | Artefatos alterados | Critérios reexecutados | Sem impacto (motivo) | Execução |
 |---|---|---|---|---|---|
 | V1 | 2026-12-24 | validação inicial | C01, C02, C03, C04 | — | E1 |
+| V2 | 2026-12-24 | Contrato `codigo/contratos/nutrition/admin/commands/AdminGenerateWeeklyMenu.v1.json` f3ef6a45→fd0f63d3 | C01, C02, C03, C04 | — | E2 |
 
 ## 5. Critérios retirados
 
