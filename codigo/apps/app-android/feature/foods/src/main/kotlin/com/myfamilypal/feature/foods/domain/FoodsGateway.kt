@@ -23,6 +23,8 @@ interface FoodsGateway {
     suspend fun deleteFood(familyId: String, foodId: String): MfpResult<Unit>
     suspend fun addFoodMeasure(familyId: String, foodId: String, measure: NewMeasure): MfpResult<Unit>
     suspend fun setFoodAllergens(familyId: String, foodId: String, allergens: List<String>, notForDiets: List<String>): MfpResult<Unit>
+    /** CMD-SetFoodMenuMeals: a family or base food; the base one stays uncopied (RF-ALI-ALIMENTO-019). */
+    suspend fun setFoodMenuMeals(familyId: String, foodId: String, meals: List<Meal>): MfpResult<Unit>
 
     // Diary, targets and restrictions of a member (RF-ALI-DIARIO-*, RF-ALI-MACRO-*, RF-ALI-RESTRICAO-*).
     suspend fun getFoodDiary(familyId: String, memberId: String, date: LocalDate): MfpResult<FoodDiary>

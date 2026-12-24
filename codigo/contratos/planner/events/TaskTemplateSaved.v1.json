@@ -1,0 +1,31 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://my-family-pal.com/contracts/planner/events/TaskTemplateSaved.v1.json",
+  "title": "TaskTemplateSaved",
+  "description": "Modelo da caixa de tarefas criado ou alterado. Schema do campo `data` do envelope.",
+  "x-contract": {
+    "id": "EVT-TaskTemplateSaved",
+    "service": "planner",
+    "type": "mfp.planner.TaskTemplateSaved.v1",
+    "envelope": "CloudEvents 1.0 (03-arquitetura/01-sistema/03-cqrs-e-eventos, seção 4)",
+    "consumers": [
+      "projeções"
+    ],
+    "requirements": [
+      "RF-TAR-MODELO-001"
+    ]
+  },
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "templateId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "description": "Identificador opaco (ULID)."
+    }
+  },
+  "required": [
+    "templateId"
+  ]
+}

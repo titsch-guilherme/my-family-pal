@@ -4,6 +4,7 @@ import android.content.res.Resources
 import com.myfamilypal.core.common.nutrition.NutritionNames
 import com.myfamilypal.core.common.nutrition.nameOf
 import com.myfamilypal.feature.menu.R
+import com.myfamilypal.feature.menu.domain.FoodServing
 import com.myfamilypal.feature.menu.domain.Macros
 import com.myfamilypal.feature.menu.domain.Meal
 import com.myfamilypal.feature.menu.domain.Member
@@ -88,6 +89,17 @@ internal object MenuFormat {
     }
 
     fun servingText(servings: Double) = num(servings)
+
+    /** One serving of a food of the menu: "1 xícara", "2 fatias", "100 g" (RF-ALI-ALIMENTO-019). */
+    fun foodPortion(res: Resources, s: FoodServing): String {
+        val q = num(s.quantity)
+        if (s.measureName == "gram") return "$q g"
+        if (s.measureName == "milliliter") return "$q mL"
+        // A measure of the food has its own name; a kind or a universal one comes as an id, in the language of the app.
+        val known = NutritionNames.measureKinds.firstOrNull { it.id == s.measureName }?.name(locale())
+            ?: NutritionNames.universalMeasures.firstOrNull { it.id == s.measureName }?.name(locale())
+        return "$q ${known?.let { lower(it) } ?: s.measureName}"
+    }
     fun servingUnit(res: Resources, servings: Double) = res.getString(if (servings == 1.0) R.string.nutrition_serving else R.string.nutrition_servings)
 
     /** Share of the calories of protein, carbs and fat (the meal card's bar). */

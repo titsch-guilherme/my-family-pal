@@ -102,7 +102,7 @@ export const localRuntimeConfig = (
     scopes: ['openid', 'email', 'profile'],
   };
   if (app === 'web-admin-app') return { ...base, auth, remotes: {} };
-  const remoteIds = ['account', 'family', 'home', 'foods', 'recipes', 'menu', 'workouts', 'goals', 'assistant'];
+  const remoteIds = ['account', 'family', 'home', 'foods', 'recipes', 'menu', 'workouts', 'goals', 'assistant', 'onboarding'];
   const offset = port('gateway', env) - 4000;
   const remotes = Object.fromEntries(
     remoteIds.map((id, index) => [id, `http://localhost:${3101 + index + offset}/app/remotes/${id}/mf-manifest.json`]),

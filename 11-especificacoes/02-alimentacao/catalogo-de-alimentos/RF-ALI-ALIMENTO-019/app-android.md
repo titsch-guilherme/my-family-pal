@@ -2,13 +2,13 @@
 id: ESP-RF-ALI-ALIMENTO-019-app-android
 status: a fazer   # a fazer | em implementação | implementada | a atualizar | obsoleta
 prontidao: bloqueada   # gerado
-responsavel: 
+responsavel: Claude (thread do 02 no Android)
 rf: RF-ALI-ALIMENTO-019
 componente: app-android
 deriva_de: [01-requisitos-funcionais/02-alimentacao/capacidades/catalogo-de-alimentos/historias-de-usuario, 10-revisoes-de-requisitos/02-alimentacao]
 afeta: [app-android]
 base: 35589cf852f0ec39
-atualizado: 2026-12-23
+atualizado: 2026-12-24
 ---
 
 # RF-ALI-ALIMENTO-019 · app-android — Refeições em que o alimento entra no cardápio
@@ -25,7 +25,7 @@ _Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numer
 | Verificação | Situação | Detalhe |
 |---|---|---|
 | RF aprovado na revisão (sem mudança depois) | ✅ | aprovado na rodada 2026-12-19-r19 (2026-12-19) |
-| Auditoria de prontidão do RF | ⛔ | ADRs aprovados: ADR-0078 (alterado depois da aprovação); Contratos no catálogo: EVT-FoodMenuMealsSet |
+| Auditoria de prontidão do RF | ⛔ | ADRs aprovados: ADR-0078 (alterado depois da aprovação) |
 | Telas em `3-aprovado` | ✅ | Alimentos |
 | Componentes do design system em `3-aprovado` | ✅ | 20 componentes |
 | Schemas dos contratos em `codigo/contratos` | ✅ | 5 publicados |
@@ -148,6 +148,14 @@ Variante no código: parâmetro `variant`/`size` do composable (enum na ficha do
 - Alimentos: `.sx-row`: gap 12px
 - Alimentos: `.sx-fab-space`: height 72px
 
+**Capturas esperadas** (Roborazzi (compact, sem barras) e Maestro (aparelho de referência); arquivo `and-<id>-<tamanho>[-escuro].png`; roteiro em `06-qualidade/auditorias-de-desenvolvimento/02-alimentacao/roteiro-de-captura.json`):
+
+| Captura | Tela e estado | Tamanhos | Observação |
+|---|---|---|---|
+| `alimentos-detalhe-base` | Alimentos `detalheBase` | compact | — |
+| `alimentos-detalhe-familia` | Alimentos `detalheFamilia` | compact | — |
+| `alimentos-refeicoes` | Alimentos `refeicoes` | compact | — |
+
 **Decisões do responsável que valem aqui** ([registro de decisões](../../../../08-governanca/atas-e-decisoes/decisoes-de-implementacao.md); leia a linha inteira antes de implementar):
 
 - **DEC-014** (2026-12-11): As margens de 36/32 pt das telas de entrada contam a partir da área segura (abaixo da barra de status); no Maestro, compara-se só a área do app, sem as barras
@@ -251,3 +259,5 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | Data | Evento | Detalhe |
 |---|---|---|
 | 2026-12-23 | criada | gerada a partir do RF aprovado |
+| 2026-12-23 | status a fazer → em implementação | Claude (thread do 02 no Android) |
+| 2026-12-24 | status em implementação → a fazer |  |

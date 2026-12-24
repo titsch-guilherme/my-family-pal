@@ -7,6 +7,7 @@ import com.myfamilypal.feature.foods.R
 import com.myfamilypal.feature.foods.domain.DiaryEntry
 import com.myfamilypal.feature.foods.domain.EntryKind
 import com.myfamilypal.feature.foods.domain.FoodDetail
+import com.myfamilypal.feature.foods.domain.FoodServing
 import com.myfamilypal.feature.foods.domain.Macros
 import com.myfamilypal.feature.foods.domain.Meal
 import com.myfamilypal.feature.foods.domain.Measure
@@ -132,10 +133,15 @@ internal object DiaryFormat {
         }
 
     /** "1,25 porção" of the menu strip and the Snackbar. */
-    fun plannedPortion(res: Resources, portion: Double) = "${FoodsFormat.num(portion, 2)} ${measureLabel(res, "serving", portion)}"
+    fun plannedPortion(res: Resources, portion: Double, serving: FoodServing? = null): String {
+        if (serving == null) return "${FoodsFormat.num(portion, 2)} ${measureLabel(res, "serving", portion)}"
+        // A food of the menu: its servings in its default measure, "2 xícaras" or "150 g" (RF-ALI-ALIMENTO-019).
+        val q = Math.round(portion * serving.quantity * 100) / 100.0
+        return "${FoodsFormat.num(q, 2)} ${measureLabel(res, serving.measureName, q)}"
+    }
 
-    /** "1,5 porções · Planejado" of a planned meal on a future day. */
-    fun plannedMeta(res: Resources, portion: Double) = "${plannedPortion(res, portion)} · ${res.getString(R.string.diary_planned)}"
+    /** "1,5 porções · Planejado" (or "2 xícaras · Planejado") of a planned meal on a future day. */
+    fun plannedMeta(res: Resources, portion: Double, serving: FoodServing? = null) = "${plannedPortion(res, portion, serving)} · ${res.getString(R.string.diary_planned)}"
 
     data class SummaryNumbers(val target: Double?, val consumed: Double, val remaining: Double?, val over: Boolean)
 

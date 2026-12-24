@@ -22,6 +22,8 @@ interface MenuGateway {
     suspend fun duplicateWeek(familyId: String, sourceWeekStart: LocalDate, targetWeekStart: LocalDate, replaceExisting: Boolean): MfpResult<Unit>
     suspend fun listRecipes(familyId: String): MfpResult<List<RecipeOption>>
     suspend fun getRecipe(familyId: String, recipeId: String): MfpResult<RecipeInfo>
+    /** QRY-GetFood of a food of the menu, for the warnings of "Ajustar refeição" (RF-ALI-ALIMENTO-019 C05). */
+    suspend fun getFood(familyId: String, foodId: String): MfpResult<RecipeInfo>
     suspend fun getRestrictions(familyId: String, memberId: String): MfpResult<MemberRestrictions?>
 
     /** The menu's first-use guide (QRY-GetMenuSetupGuide) and its dismissal by the member (CMD-DismissMenuSetupGuide). */

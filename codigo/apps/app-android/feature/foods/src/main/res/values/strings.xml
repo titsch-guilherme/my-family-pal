@@ -282,6 +282,9 @@
     <string name="restrictions_saved">Restrictions saved. The next menu already takes them into account.</string>
     <string name="restrictions_dependent_banner">%1$s\'s restrictions. Every adult in the family is responsible for them and can change them.</string>
 
+    <string name="recipes_lunch_and_dinner">Lunch and dinner</string>
+    <string name="recipes_snacks">Snacks</string>
+
     <string name="nutrition_serving">serving</string>
     <string name="nutrition_servings">servings</string>
 
@@ -299,6 +302,11 @@
     <string name="foods_deleted">Food deleted.</string>
     <string name="foods_measure_added">Measure added.</string>
     <string name="foods_allergens_saved">Allergens and diets saved.</string>
+    <string name="foods_menu_meals">Use when generating the menu</string>
+    <string name="foods_menu_meals_none">Not used</string>
+    <string name="foods_menu_meals_title">Use on the menu</string>
+    <string name="foods_menu_meals_hint">The menu can suggest %1$s in the marked meals, in the default measure. With none marked, it only goes in through the diary.</string>
+    <string name="foods_menu_meals_saved">Menu meals saved.</string>
     <string name="foods_edit_food">Edit food</string>
     <string name="foods_diet_badge_vegan">Vegan</string>
     <string name="foods_diet_badge_vegetarian">Vegetarian</string>

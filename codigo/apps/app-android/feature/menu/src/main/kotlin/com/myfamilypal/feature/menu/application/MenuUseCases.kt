@@ -27,6 +27,9 @@ class MenuUseCases(private val gateway: MenuGateway, private val clock: MenuCloc
     suspend fun dismissGuide(ctx: MenuContext) = gateway.dismissSetupGuide(ctx.familyId)
     suspend fun recipe(ctx: MenuContext, recipeId: String) = gateway.getRecipe(ctx.familyId, recipeId)
 
+    /** What the meal has: the recipe, or the food the family marked for it (RF-ALI-ALIMENTO-019). */
+    suspend fun dish(ctx: MenuContext, meal: MenuMeal) = if (meal.isFood) gateway.getFood(ctx.familyId, meal.recipeId) else gateway.getRecipe(ctx.familyId, meal.recipeId)
+
     /** Restrictions of every member; one that fails to load is left out (the warnings are a help, not a gate). */
     suspend fun restrictions(ctx: MenuContext): List<MemberRestrictions> =
         ctx.members.mapNotNull { (gateway.getRestrictions(ctx.familyId, it.memberId) as? MfpResult.Success)?.value }
