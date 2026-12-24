@@ -51,11 +51,19 @@ public final class HomeModel {
     @ObservationIgnored private let wallClock: () -> Date
     @ObservationIgnored private var started = false
     @ObservationIgnored private var loadTask: Task<Void, Never>?
+    @ObservationIgnored private let pause: @Sendable (Duration) async throws -> Void
+    /// Grows when the session ends: a read that started before it is dropped.
+    @ObservationIgnored private var sessions = 0
+
+    /// Waits between reads of a context that has no family; after the last one, every `noFamilyLastWait`.
+    private static let noFamilyWaits: [Duration] = [.milliseconds(400), .milliseconds(800), .milliseconds(1_600), .milliseconds(3_200)]
+    private static let noFamilyLastWait: Duration = .seconds(30)
 
     public init(gateway: any HomeGateway, preferences: MemberPreferencesStore, connectivity: (any ConnectivityMonitor)? = nil,
-                clock: @escaping () -> LocalDateTime = { LocalDateTime(Date()) }, wallClock: @escaping () -> Date = Date.init) {
+                clock: @escaping () -> LocalDateTime = { LocalDateTime(Date()) }, wallClock: @escaping () -> Date = Date.init,
+                pause: @escaping @Sendable (Duration) async throws -> Void = { try await Task.sleep(for: $0) }) {
         self.gateway = gateway; self.preferences = preferences; self.connectivity = connectivity
-        self.clock = clock; self.wallClock = wallClock
+        self.clock = clock; self.wallClock = wallClock; self.pause = pause
         now = clock()
         // Back online: refresh on its own (RF-APP-DADOS-003).
         connectivity?.onReconnect { [weak self] in
@@ -72,6 +80,9 @@ public final class HomeModel {
         if case .failed = context { return true }
         return context.value?.familyId != nil
     }
+
+    /// The context was read and has no family: `followFamily` reads it again.
+    public var withoutFamily: Bool { context.value.map { $0.familyId == nil || $0.memberId == nil } ?? false }
 
     // MARK: - What the screen shows
 
@@ -120,12 +131,42 @@ public final class HomeModel {
     public func dismissNotice(_ key: String) { preferences.update(dismissNotice: key) }
     public func dismissSteps() { preferences.update(firstStepsDismissed: true) }
 
-    private func load(user: Bool = false) async {
+    /// Reads the context again while it has no family. The Home opens right after the family is created, when the context
+    /// may still say "no family" for a moment (the projection catching up with CMD-CreateFamily), and this model lives as
+    /// long as the app: without reading it again, the Home would stay empty (DIV-1380, as DIV-1373 on the web). Runs while
+    /// the Home is on screen, so each opening starts from the first wait, and a read that fails counts too.
+    public func followFamily() async {
+        var reads = 0
+        while withoutFamily {
+            let wait = reads < Self.noFamilyWaits.count ? Self.noFamilyWaits[reads] : Self.noFamilyLastWait
+            reads += 1
+            guard (try? await pause(wait)) != nil, !Task.isCancelled else { return }
+            guard withoutFamily else { return }
+            // On its own task: leaving the Home stops the waits, not a read halfway through its cards.
+            await Task { await self.load(quiet: true) }.value
+        }
+    }
+
+    /// The session ended: whoever signs in next on this device starts from an empty Home, not from this one (DIV-1381).
+    public func signedOut() {
+        sessions += 1
+        started = false
+        sessionName = nil
+        context = .loading; menus = .loading; invites = .loading; plan = .loading; facts = .loading
+        savedAt = nil
+        refreshing = false
+    }
+
+    /// `quiet`: a read nobody asked for, with no progress bar.
+    private func load(user: Bool = false, quiet: Bool = false) async {
         let l = launched
         let at = clock()
-        if context.isReady { refreshing = true } else { context = .loading }
-        defer { refreshing = false }
-        guard let ctx = try? await gateway.myContext() else {
+        let session = sessions
+        if !context.isReady { context = .loading } else if !quiet { refreshing = true }
+        defer { if session == sessions { refreshing = false } }
+        let read = try? await gateway.myContext()
+        guard session == sessions else { return }
+        guard let ctx = read else {
             if !context.isReady { context = .failed }
             return
         }
@@ -155,6 +196,9 @@ public final class HomeModel {
                              recipesLaunched: l.recipes, workoutsLaunched: l.workouts)
         }
         let (m, i, p, f) = await (menusR, invitesR, planR, factsR)
+        guard session == sessions else { return }
+        // What a context without a family showed is no card's data: a card that fails now shows its error.
+        if withoutFamily { menus = .loading; invites = .loading; plan = .loading; facts = .loading }
         context = .ready(ctx)
         // A failed refresh keeps what was shown (RF-APP-DADOS-003); a first read that fails shows the card's error.
         menus = m.map(Load.ready) ?? (menus.isReady ? menus : .failed)

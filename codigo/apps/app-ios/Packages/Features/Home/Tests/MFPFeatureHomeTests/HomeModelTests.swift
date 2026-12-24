@@ -94,6 +94,88 @@ import Testing
         #expect(m.steps.value??.map(\.step) == [.addMembers, .firstWorkout])
     }
 
+    /// Answers the context by the number of the read, from 1; `nil` is the sample family.
+    private actor Late {
+        private(set) var reads = 0
+        private(set) var waits: [Duration] = []
+        func read() -> Int { reads += 1; return reads }
+        /// Stops the waits after `limit`, as leaving the Home does.
+        func wait(_ d: Duration, limit: Int) throws { waits.append(d); if waits.count > limit { throw CancellationError() } }
+    }
+
+    private struct LateGateway: HomeGateway {
+        let inner: FakeHomeGateway
+        let late: Late
+        let answer: @Sendable (Int) throws -> HomeContext?
+        func myContext() async throws -> HomeContext {
+            let n = await late.read()
+            if let c = try answer(n) { return c }
+            return try await inner.myContext()
+        }
+        func weekMenu(familyId: String, weekStart: LocalDate) async throws -> WeekMenu? { try await inner.weekMenu(familyId: familyId, weekStart: weekStart) }
+        func failedInvites(familyId: String) async throws -> [FailedInvite] { try await inner.failedInvites(familyId: familyId) }
+        func workoutPlan(familyId: String, memberId: String) async throws -> WorkoutPlanView? { try await inner.workoutPlan(familyId: familyId, memberId: memberId) }
+        func otherMembers(familyId: String, memberId: String) async throws -> Int { try await inner.otherMembers(familyId: familyId, memberId: memberId) }
+        func recipes(familyId: String) async throws -> Int { try await inner.recipes(familyId: familyId) }
+        func ownWorkouts(familyId: String, memberId: String) async throws -> Int { try await inner.ownWorkouts(familyId: familyId, memberId: memberId) }
+        func ownConversations() async throws -> Int? { try await inner.ownConversations() }
+    }
+
+    private static let noFamily = HomeContext(displayName: "Guilherme", familyId: nil, memberId: nil, isAdmin: false)
+
+    private func lateHome(_ late: Late, state: String = "familiaNova", limit: Int = 10,
+                          answer: @escaping @Sendable (Int) throws -> HomeContext?) async -> HomeModel {
+        let m = HomeModel(gateway: LateGateway(inner: FakeHomeGateway(state: state), late: late, answer: answer),
+                          preferences: MemberPreferencesStore(), clock: { FakeHomeGateway.timeOf(state) },
+                          pause: { try await late.wait($0, limit: limit) })
+        await m.start(HomeLaunched())
+        return m
+    }
+
+    @Test("[RF-ONB-MODULOS-001] [RF-INI-PASSOS-001] C01 família recém-criada que a primeira leitura não traz aparece sem recarregar")
+    func familyArrivesLate() async {
+        let late = Late()
+        let m = await lateHome(late) { $0 == 1 ? Self.noFamily : nil }
+        #expect(m.withoutFamily && !m.answered)
+        await m.followFamily()
+        #expect(m.answered)
+        #expect(m.steps.value??.count == 4)
+        #expect(await late.reads == 2)
+        #expect(await late.waits == [.milliseconds(400)])
+    }
+
+    @Test("The reads without a family are spaced out, failures included, and start again at each opening")
+    func spacedReads() async {
+        let late = Late()
+        let m = await lateHome(late, limit: 5) { n in if n == 1 { return Self.noFamily }; throw FakeHomeGateway.Failure() }
+        await m.followFamily()
+        #expect(await late.waits == [.milliseconds(400), .milliseconds(800), .milliseconds(1_600), .milliseconds(3_200), .seconds(30), .seconds(30)])
+        #expect(await late.reads == 6)
+        #expect(m.withoutFamily && !m.refreshing)
+        await m.followFamily()
+        #expect(await late.waits.last == .milliseconds(400))
+    }
+
+    @Test("A card that fails when the family arrives shows its error, not an empty place")
+    func failedCardAfterNoFamily() async {
+        let m = await lateHome(Late(), state: "erroTreino") { $0 == 1 ? Self.noFamily : nil }
+        await m.followFamily()
+        if case .failed = m.workout {} else { Issue.record("the workout card should show its error") }
+    }
+
+    @Test("Signing out empties the Home, and the next person reads their own (DIV-1381)")
+    func signedOutForgets() async {
+        let late = Late()
+        let m = await lateHome(late) { $0 == 1 ? nil : HomeContext(displayName: "Ana", familyId: "F-OUTRA", memberId: "M-ANA", isAdmin: false) }
+        #expect(m.context.value?.displayName == "Guilherme")
+        m.sessionName = "Guilherme Silva"
+        m.signedOut()
+        #expect(m.context.value == nil && m.sessionName == nil && !m.answered)
+        if case .loading = m.meal {} else { Issue.record("the meal of who left should be gone") }
+        await m.start(HomeLaunched())
+        #expect(m.context.value?.displayName == "Ana")
+    }
+
     @Test("[RF-INI-RESUMO-001] enquanto o contexto carrega, a saudação usa o nome da sessão")
     func loadingUsesSessionName() async {
         let m = HomeModel(gateway: FakeHomeGateway(state: "carregando"), preferences: MemberPreferencesStore(),

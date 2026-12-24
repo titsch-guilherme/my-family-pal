@@ -64,6 +64,7 @@ struct HomeView: View {
         .accessibilityAction(named: Text(T.dataRefresh)) { Task { await pullToRefresh() } }
         .onChange(of: model.refreshedCount) { _, _ in AccessibilityNotification.Announcement(T.dataRefreshed).post() }
         .task(id: launched) { await model.start(launched) }
+        .task(id: model.withoutFamily) { await model.followFamily() }
         .task {
             // The greeting changes at 5h, 12h and 18h without leaving the screen (RF-INI-RESUMO-001 C06).
             while !Task.isCancelled {
