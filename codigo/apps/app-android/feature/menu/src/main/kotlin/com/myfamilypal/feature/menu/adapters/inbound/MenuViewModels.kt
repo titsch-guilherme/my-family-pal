@@ -360,7 +360,7 @@ class MenuMealViewModel @Inject constructor(useCases: MenuUseCases, changes: Men
             }
             val texts = ctx.members.associate { it.memberId to MenuFormat.servingText(MenuRules.servingOf(meal, it.memberId)) }
             _state.value = Load.Ready(State(ctx, today, menu.menuId, meal, meal.recipeId, meal, texts))
-            val info = (useCases.recipe(ctx, meal.recipeId) as? MfpResult.Success)?.value
+            val info = (useCases.dish(ctx, meal) as? MfpResult.Success)?.value
             val restrictions = useCases.restrictions(ctx)
             current()?.let { _state.value = Load.Ready(it.copy(info = info.takeIf { i -> i?.recipeId == it.recipeId } ?: it.info, restrictions = restrictions)) }
         }
@@ -409,7 +409,7 @@ class MenuMealViewModel @Inject constructor(useCases: MenuUseCases, changes: Men
 
     private fun use(recipe: RecipeOption, info: RecipeInfo?) {
         val s = current() ?: return
-        val shown = if (recipe.recipeId == s.meal.recipeId) s.meal else s.meal.copy(recipeId = recipe.recipeId, recipeName = recipe.name, perServing = s.meal.perServing.copy(kcal = recipe.kcal))
+        val shown = if (recipe.recipeId == s.meal.recipeId) s.meal else s.meal.copy(recipeId = recipe.recipeId, recipeName = recipe.name, perServing = s.meal.perServing.copy(kcal = recipe.kcal), serving = null)
         _state.value = Load.Ready(s.copy(recipeId = recipe.recipeId, shown = shown, info = info))
     }
 

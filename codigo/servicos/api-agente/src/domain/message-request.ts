@@ -1,15 +1,20 @@
 import type { SuggestionId } from './suggestions.ts';
+import type { WorkoutContext } from './workout.ts';
 
 export type Locale = 'pt-BR' | 'en-US';
 
-/** Input of CMD-SendMessage this version answers; photo, choice and workout session come with their own capabilities. */
+/** Input of CMD-SendMessage this version answers; choice comes with its own capability. */
 export interface MessageRequest {
   readonly conversationId?: string;
   readonly clientMessageId: string;
   readonly text?: string;
   readonly suggestionId?: string;
+  /** Photo sent before to the address of CMD-CreateAttachmentUpload. */
+  readonly attachmentId?: string;
   readonly locale: Locale;
   readonly inputMode?: 'text' | 'voice';
+  /** Only with a workout in progress on the screen of the person (ADR-0065). */
+  readonly sessionContext?: WorkoutContext;
 }
 
 /** Same texts as the catalog keys `assistant.suggestion.<id>` (checked by a test): what the button said is what was asked. */

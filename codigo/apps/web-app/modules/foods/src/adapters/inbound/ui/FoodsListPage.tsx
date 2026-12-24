@@ -81,17 +81,9 @@ export function FoodsListPage() {
   const canEdit = context.data?.canEdit ?? false;
   const topBar = <FoodBar title={t.nav.foods} />;
 
-  // The first load fills the screen; later, a search in progress or failed shows in place of the list and keeps the
-  // search at hand (DIV-326).
-  const firstLoad = search.isPending && searchText(text) === '' && category === '';
-  if (context.isPending || (firstLoad && !!context.data)) {
-    return (
-      <Screen centered gap={4} topBar={topBar}>
-        <Loading />
-      </Screen>
-    );
-  }
-  if (context.isError || !context.data) {
+  // From the first load on, the search stays at hand: what is loading or failed shows in place of the list (DIV-326;
+  // "Esqueleto por tela": the real search field, then the rows).
+  if (context.isError || (!context.isPending && !context.data)) {
     return (
       <Screen centered gap={4} topBar={topBar}>
         <EmptyState role="alert" tone="danger" title={t.common.loadError} actions={<Button variant="outline" onClick={() => void context.refetch()}>{t.common.retry}</Button>} />

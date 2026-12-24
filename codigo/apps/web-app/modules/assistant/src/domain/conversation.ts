@@ -20,7 +20,11 @@ export interface ResultCardPart {
   readonly domain: 'family' | 'nutrition' | 'health';
   readonly title: string;
   readonly meta?: string;
+  /** Whose data it is, when not the person's. */
+  readonly target?: { readonly memberId: string; readonly displayName: string };
   readonly link?: CardLink;
+  /** Only a simple record has it, and for a while (RN-IA-CONVERSA-006). */
+  readonly undo?: { readonly state: 'available' | 'done' | 'expired' };
 }
 export interface NoticePart {
   readonly type: 'notice';
@@ -43,6 +47,42 @@ export interface ConfirmationPart {
   readonly state: 'pending' | 'confirmed' | 'cancelled' | 'expired' | 'superseded';
   readonly expiresAt?: string;
 }
+export interface ProposalItem {
+  readonly title: string;
+  readonly detail?: string;
+  readonly flag?: 'default_measure' | 'not_found' | 'no_quantity' | 'restriction';
+  readonly lines?: readonly string[];
+}
+/** Something the assistant put together, to be reviewed before it is saved (ADR-0054). It shows all that will be saved. */
+export interface ProposalPart {
+  readonly type: 'proposal';
+  readonly pendingActionId: string;
+  readonly kind: 'workout_plan' | 'meal_log' | 'recipe';
+  readonly title: string;
+  readonly subtitle?: string;
+  readonly target?: { readonly memberId: string; readonly displayName: string };
+  readonly items: readonly ProposalItem[];
+  readonly total?: string;
+  readonly noticeKey?: string;
+  readonly noticeEmphasis?: boolean;
+  /** False while an item has to be solved first (RN-IA-RECEITA-003). */
+  readonly saveEnabled: boolean;
+  readonly state: 'pending' | 'saved' | 'discarded' | 'expired' | 'superseded';
+  readonly expiresAt?: string;
+  readonly link?: CardLink;
+}
+/** Buttons of a question about which member or item (RF-IA-CONVERSA-004). */
+export interface ChoicePart {
+  readonly type: 'choice';
+  readonly choiceId: string;
+  readonly options: ReadonlyArray<{ readonly optionId: string; readonly label: string }>;
+  readonly selectedOptionId?: string;
+}
+/** The touch on one of them. */
+export interface Choice {
+  readonly choiceId: string;
+  readonly optionId: string;
+}
 /** Takes the person to the screen of something the assistant never does itself (RF-IA-LIMITES-004). */
 export interface OpenScreenPart {
   readonly type: 'device_action';
@@ -54,7 +94,17 @@ export interface OpenScreenPart {
 export interface UnknownPart {
   readonly type: 'unknown';
 }
-export type MessagePart = TextPart | ToolStatusPart | ResultCardPart | NoticePart | ConfirmationPart | OpenScreenPart | UnknownPart;
+export type MessagePart = TextPart | ToolStatusPart | ResultCardPart | NoticePart | ConfirmationPart | ProposalPart | ChoicePart | OpenScreenPart | UnknownPart;
+
+export type Rating = 'helped' | 'not_helped';
+export type RatingReason = 'not_understood' | 'wrong_information' | 'unrequested_action' | 'other';
+/** What the person says of an answer (RF-IA-CONVERSA-017). Without `rating`, takes back what was said. */
+export interface Feedback {
+  readonly rating?: Rating;
+  readonly reason?: RatingReason;
+  /** Only when the person marks it: the team then reads the conversation. */
+  readonly shareConversation?: boolean;
+}
 
 export type MessageState = 'complete' | 'streaming' | 'interrupted' | 'failed' | 'not_sent';
 
@@ -63,6 +113,9 @@ export interface Message {
   readonly role: 'user' | 'assistant';
   readonly state: MessageState;
   readonly parts: readonly MessagePart[];
+  readonly rating?: Rating;
+  /** This request was a touch on a button: sent again, it still is. */
+  readonly choice?: Choice;
   /** The request this notice refused. The service keeps neither of them, so sending again replaces both. */
   readonly refuses?: string;
 }
@@ -83,6 +136,12 @@ export interface Conversation {
   readonly activity?: string;
   /** Card whose touch is on its way to the service. */
   readonly deciding?: string;
+  /** Card being undone: the id of its action. */
+  readonly undoing?: string;
+  /** Card the service did not undo, until another try. */
+  readonly notUndone?: string;
+  /** Answer whose rating did not reach the service. */
+  readonly notRated?: string;
   /** What is on the screen may not be what was done (a cut, or "Parar"): the service has to be read again. */
   readonly outdated?: boolean;
 }
@@ -98,38 +157,96 @@ const change = (conversation: Conversation, messageId: string, update: (message:
   messages: conversation.messages.map((message) => (message.messageId === messageId ? update(message) : message)),
 });
 
+type Card = ConfirmationPart | ProposalPart;
+const isPending = (part: MessagePart): part is Card => (part.type === 'confirmation' || part.type === 'proposal') && part.state === 'pending';
+const pendingCards = ({ messages }: Pick<Conversation, 'messages'>): readonly Card[] => messages.flatMap((message) => message.parts.filter(isPending));
+
+/** The proposal that was not saved, there for another touch: the notice of the same message says so (ADR-0054). */
+export const unsavedProposal = (message: Message): ProposalPart | undefined =>
+  message.parts.find((part): part is ProposalPart => part.type === 'proposal' && part.state === 'pending');
+
+/** What a card becomes, in the words of a proposal. */
+const AS_PROPOSAL = { confirmed: 'saved', cancelled: 'discarded', expired: 'expired', superseded: 'superseded' } as const;
+
 /** Closes the pending cards: the one with the id, or all of them. */
-const withCards = (conversation: Conversation, state: ConfirmationPart['state'], pendingActionId?: string): Conversation => ({
+const withCards = (conversation: Conversation, state: keyof typeof AS_PROPOSAL, pendingActionId?: string): Conversation => ({
   ...conversation,
   messages: conversation.messages.map((message) => ({
     ...message,
-    parts: message.parts.map((part) =>
-      part.type === 'confirmation' && part.state === 'pending' && (pendingActionId ?? part.pendingActionId) === part.pendingActionId ? { ...part, state } : part,
-    ),
+    parts: message.parts.map((part) => {
+      if (!isPending(part) || (pendingActionId ?? part.pendingActionId) !== part.pendingActionId) return part;
+      return part.type === 'proposal' ? { ...part, state: AS_PROPOSAL[state] } : { ...part, state };
+    }),
   })),
 });
 
 export type Decision = 'confirm' | 'reject';
 /** What the service made of a touch. `undefined`: no answer came back, and only reading again tells. */
-export type Resolution = 'confirmed' | 'cancelled' | 'expired' | 'failed' | undefined;
+export type Resolution = 'confirmed' | 'cancelled' | 'saved' | 'discarded' | 'expired' | 'failed' | undefined;
 
 export function decided({ deciding, ...conversation }: Conversation, resolution: Resolution): Conversation {
   const next = { ...conversation, outdated: true };
-  // One that failed was confirmed: what went wrong comes in the messages.
-  return resolution && deciding ? withCards(next, resolution === 'failed' ? 'confirmed' : resolution, deciding) : next;
+  switch (resolution) {
+    case undefined:
+      return next;
+    case 'saved':
+      return withCards(next, 'confirmed', deciding);
+    case 'discarded':
+      return withCards(next, 'cancelled', deciding);
+    case 'failed':
+      // A proposal waits for another touch (ADR-0054). A change was confirmed: what went wrong comes in the messages.
+      return pendingCards(conversation).some((card) => card.type === 'proposal' && card.pendingActionId === deciding) ? next : withCards(next, 'confirmed', deciding);
+    default:
+      return withCards(next, resolution, deciding);
+  }
 }
 
+/** What the service made of "Desfazer". `undefined`: no answer came back, and only reading again tells. */
+export type UndoResult = 'done' | 'expired' | 'refused' | undefined;
+
+export const undoing = ({ notUndone: _, ...conversation }: Conversation, actionId: string): Conversation => ({ ...conversation, undoing: actionId });
+
+export function undone({ undoing: actionId, ...conversation }: Conversation, result: UndoResult): Conversation {
+  if (!actionId || !result) return { ...conversation, outdated: true };
+  if (result === 'refused') return { ...conversation, notUndone: actionId };
+  const messages = conversation.messages.map((message) => ({
+    ...message,
+    parts: message.parts.map((part) => (part.type === 'result_card' && part.actionId === actionId ? { ...part, undo: { state: result } } : part)),
+  }));
+  return { ...conversation, messages };
+}
+
+const chosen = (conversation: Conversation, { choiceId, optionId }: Choice): Conversation => ({
+  ...conversation,
+  messages: conversation.messages.map((message) => ({ ...message, parts: message.parts.map((part) => (part.type === 'choice' && part.choiceId === choiceId ? { ...part, selectedOptionId: optionId } : part)) })),
+});
+
+export function rated({ notRated: _, ...conversation }: Conversation, messageId: string, rating: Rating | undefined): Conversation {
+  return change(conversation, messageId, ({ rating: _before, ...message }) => ({ ...message, ...(rating ? { rating } : {}) }));
+}
+
+/** A finished answer that leaves nothing for the person to decide and gives no bad news (RN-IA-CONVERSA-022). */
+export const canBeRated = ({ role, state, parts }: Message): boolean =>
+  role === 'assistant' && state === 'complete' && parts.length > 0 && !parts.some((part) => part.type === 'notice' || part.type === 'choice' || isPending(part));
+
 /** The request shows right away, before the service answers. Sending again puts it at the end instead of repeating it. */
-export function asked(conversation: Conversation, clientMessageId: string, text: string): Conversation {
-  const message: Message = { messageId: clientMessageId, role: 'user', state: 'complete', parts: [{ type: 'text', text }] };
+export function asked(conversation: Conversation, clientMessageId: string, text: string, choice?: Choice): Conversation {
+  const message: Message = { messageId: clientMessageId, role: 'user', state: 'complete', parts: [{ type: 'text', text }], ...(choice ? { choice } : {}) };
   // Another request takes the place of a change still to be confirmed.
-  const others = withCards(conversation, 'superseded').messages.filter((other) => other.messageId !== clientMessageId && other.refuses !== clientMessageId);
+  const others = withCards(choice ? chosen(conversation, choice) : conversation, 'superseded').messages.filter((other) => other.messageId !== clientMessageId && other.refuses !== clientMessageId);
   return { ...conversation, messages: [...others, message], activity: THINKING };
 }
 
 /** The service never got the request: nothing was done (RN-IA-CONVERSA-017). */
 export const notSent = (conversation: Conversation, clientMessageId: string): Conversation =>
   withoutActivity(change(conversation, clientMessageId, (message) => ({ ...message, state: 'not_sent' })));
+
+/** The service no longer keeps the conversation: only what was never sent stays, to be sent again in a new one. */
+export const gone = (conversation: Conversation): Conversation => ({ messages: conversation.messages.filter((message) => message.state === 'not_sent') });
+
+/** A request the service had already taken, in a conversation the person deleted since: it goes away with it. */
+export const forgotten = (conversation: Conversation, clientMessageId: string): Conversation =>
+  withoutActivity({ ...conversation, messages: conversation.messages.filter((message) => message.messageId !== clientMessageId) });
 
 /** Id of the mark left by an answer cut before it began. */
 export const cutId = (clientMessageId: string): string => `${clientMessageId}:cut`;
@@ -211,6 +328,9 @@ export function received(conversation: Conversation, event: AnswerEvent): Conver
       return conversation;
   }
 }
+
+/** Something is on its way to the service: nothing else can be asked. */
+export const isBusy = (conversation: Conversation): boolean => isAnswering(conversation) || conversation.deciding !== undefined || conversation.undoing !== undefined;
 
 export const isAnswering = (conversation: Conversation): boolean =>
   conversation.activity !== undefined || conversation.messages.some((message) => message.state === 'streaming');

@@ -1,0 +1,47 @@
+import type { Window } from './board.ts';
+import type { FamilyDirectory, TaskMark, TaskSeries } from './model.ts';
+import { occurrencesOf } from './occurrences.ts';
+
+/** What the board reads, from either table. */
+export interface TaskReader {
+  /** Series that may still have an occurrence: finished chores stay out, or the board would grow with the history. */
+  activeTasks(familyId: string): Promise<TaskSeries[]>;
+  tasks(familyId: string, ids: ReadonlyArray<string>): Promise<TaskSeries[]>;
+  /** Marks whose original date or shown date is in the period. */
+  marksBetween(familyId: string, from: string, to: string): Promise<TaskMark[]>;
+  marks(familyId: string, keys: ReadonlyArray<string>): Promise<TaskMark[]>;
+}
+
+/**
+ * Reads what a period needs and nothing else: the active series, the marks of the period and, by key, the marks of the
+ * occurrences that may be open from before it. The cost does not grow with the history (RNF-CUSTOS-012).
+ */
+export const loadWindow = async (
+  reader: TaskReader,
+  directory: FamilyDirectory,
+  period: Pick<Window, 'from' | 'to' | 'today'>,
+  /** Occurrences to load whatever their date (the one a command is about). */
+  keys: ReadonlyArray<string> = [],
+): Promise<Window> => {
+  const { familyId } = directory;
+  const { from, to, today } = period;
+  const [active, inPeriod] = await Promise.all([reader.activeTasks(familyId), reader.marksBetween(familyId, from, to)]);
+  const tasks = new Map(active.map((t) => [t.id, t]));
+  const marks = new Map(inPeriod.map((m) => [m.id, m]));
+
+  const wanted = new Set(keys);
+  for (const series of active) {
+    for (const o of occurrencesOf(series, directory, from, to, today)) {
+      const inside = o.date !== null && o.date >= from && o.date <= to;
+      if (!inside) wanted.add(o.key);
+      // The one before the next decides whether it can be done early (RN-TAR-CHORE-010).
+      if (series.type === 'chore' && o.previousKey && o.date !== null && o.date > today) wanted.add(o.previousKey);
+    }
+  }
+  const missingMarks = [...wanted].filter((key) => !marks.has(key));
+  if (missingMarks.length > 0) for (const mark of await reader.marks(familyId, missingMarks)) marks.set(mark.id, mark);
+
+  const missingTasks = [...new Set([...marks.values()].map((m) => m.seriesId))].filter((id) => !tasks.has(id));
+  if (missingTasks.length > 0) for (const series of await reader.tasks(familyId, missingTasks)) tasks.set(series.id, series);
+  return { directory, from, to, today, tasks, marks };
+};

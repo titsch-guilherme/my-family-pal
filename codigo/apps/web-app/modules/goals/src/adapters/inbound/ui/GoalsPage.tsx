@@ -9,7 +9,7 @@ import { useGoalsUseCases, useProtoState } from '../../../di/goals-dependencies.
 import type { Goal, GoalStatus, Household, Member } from '../../../domain/health.ts';
 import { ArchiveIcon, ChartIcon, CheckIcon, EditIcon, GoalProgress, HealthHeader, HealthTopBar, LoadState, ReactivateIcon, TrashIcon, goalMeta, goalValue, memberQuery, overlineFor, useMemberParam } from './common.tsx';
 import { formatNumber, lowerFirst, shownSymbol, subjectName, useUnitsChoice } from './format.ts';
-import { useCommand, useGoals, useHousehold } from './state.ts';
+import { useDeleteGoal, useGoals, useHousehold, useUpdateGoal } from './state.ts';
 import { t } from './texts.ts';
 
 const TAB_OF: Record<string, GoalStatus> = { concluidos: 'completed', arquivados: 'archived' };
@@ -78,8 +78,8 @@ export function GoalsPage() {
   const snackbar = useSnackbar();
   const [overlay, setOverlay] = useState<Overlay>(null);
   const [understood, setUnderstood] = useState(false);
-  const update = useCommand(uc.updateGoal);
-  const remove = useCommand(uc.deleteGoal);
+  const update = useUpdateGoal();
+  const remove = useDeleteGoal();
   const seeded = useRef(false);
 
   const goals = all.data ?? [];

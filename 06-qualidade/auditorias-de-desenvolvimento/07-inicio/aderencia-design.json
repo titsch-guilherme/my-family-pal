@@ -2,7 +2,6 @@
   "modulo": "07-inicio",
   "limiar": 0.95,
   "metodo": "imagens com desfoque leve; só regiões com conteúdo (fundo liso igual nas duas é ignorado); nota = 0,5 × estrutura (SSIM da luminância, alinhamento vertical) + 0,3 × layout (cobertura das áreas com conteúdo) + 0,2 × cor (histogramas RGB); divergência localizada = bloco ≥ 2% da tela com componente a mais, faltando ou fundo de outro tom",
-  "atualizado": "2026-12-24T00:21:17",
   "comparacoes": [
     {
       "arquivo": "and-inicio-acao-sem-conexao-compact-escuro-nativo.png",
@@ -3192,14 +3191,14 @@
       "ssim": 0.9955,
       "layout": 1,
       "cor": 0.9988,
-      "conteudo": 0.7439,
+      "conteudo": 0.7453,
       "aderencia": 0.9975,
       "deslocamento": 0,
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "96171cf5",
-      "comparado_em": "2026-12-24T00:20:50"
+      "sha": "3cb94a50d",
+      "comparado_em": "2026-12-24T14:07:07"
     },
     {
       "arquivo": "web-painel-andamento-compact.png",
@@ -3212,17 +3211,17 @@
       "prototipo": "05-design/telas/3-aprovado/inicio/InicioPainel/InicioPainel.dc.html",
       "prototipo_img": "proto-InicioPainel-andamento-compact-light-web.png",
       "diff_img": "diff-web-painel-andamento-compact.png",
-      "ssim": 0.9995,
+      "ssim": 0.9996,
       "layout": 1,
-      "cor": 0.9999,
-      "conteudo": 0.7698,
+      "cor": 0.9998,
+      "conteudo": 0.7705,
       "aderencia": 0.9998,
       "deslocamento": 0,
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "96171cf5",
-      "comparado_em": "2026-12-24T00:20:51"
+      "sha": "3cb94a50d",
+      "comparado_em": "2026-12-24T14:07:09"
     },
     {
       "arquivo": "web-painel-andamento-expanded.png",
@@ -3235,17 +3234,17 @@
       "prototipo": "05-design/telas/3-aprovado/inicio/InicioPainel/InicioPainel.dc.html",
       "prototipo_img": "proto-InicioPainel-andamento-expanded-light-web.png",
       "diff_img": "diff-web-painel-andamento-expanded.png",
-      "ssim": 0.9994,
+      "ssim": 0.9995,
       "layout": 1,
       "cor": 0.9999,
-      "conteudo": 0.5619,
+      "conteudo": 0.562,
       "aderencia": 0.9997,
       "deslocamento": 0,
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "96171cf5",
-      "comparado_em": "2026-12-24T00:20:53"
+      "sha": "3cb94a50d",
+      "comparado_em": "2026-12-24T14:07:10"
     },
     {
       "arquivo": "web-painel-andamento-large.png",
@@ -3258,17 +3257,17 @@
       "prototipo": "05-design/telas/3-aprovado/inicio/InicioPainel/InicioPainel.dc.html",
       "prototipo_img": "proto-InicioPainel-andamento-large-light-web.png",
       "diff_img": "diff-web-painel-andamento-large.png",
-      "ssim": 0.9955,
+      "ssim": 0.9956,
       "layout": 1,
-      "cor": 0.9998,
-      "conteudo": 0.424,
-      "aderencia": 0.9977,
+      "cor": 0.9999,
+      "conteudo": 0.4272,
+      "aderencia": 0.9978,
       "deslocamento": 0,
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "96171cf5",
-      "comparado_em": "2026-12-24T00:20:54"
+      "sha": "3cb94a50d",
+      "comparado_em": "2026-12-24T14:07:11"
     },
     {
       "arquivo": "web-painel-andamento-medium.png",
@@ -3281,17 +3280,17 @@
       "prototipo": "05-design/telas/3-aprovado/inicio/InicioPainel/InicioPainel.dc.html",
       "prototipo_img": "proto-InicioPainel-andamento-medium-light-web.png",
       "diff_img": "diff-web-painel-andamento-medium.png",
-      "ssim": 0.9992,
+      "ssim": 0.9994,
       "layout": 1,
       "cor": 0.9998,
-      "conteudo": 0.5923,
-      "aderencia": 0.9996,
+      "conteudo": 0.5921,
+      "aderencia": 0.9997,
       "deslocamento": 0,
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "96171cf5",
-      "comparado_em": "2026-12-24T00:20:55"
+      "sha": "3cb94a50d",
+      "comparado_em": "2026-12-24T14:07:13"
     },
     {
       "arquivo": "web-painel-carregando-compact.png",
@@ -3307,14 +3306,14 @@
       "ssim": 0.9897,
       "layout": 1,
       "cor": 0.9978,
-      "conteudo": 0.3445,
+      "conteudo": 0.3449,
       "aderencia": 0.9944,
       "deslocamento": 0,
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "96171cf5",
-      "comparado_em": "2026-12-24T00:20:57"
+      "sha": "3cb94a50d",
+      "comparado_em": "2026-12-24T14:07:14"
     },
     {
       "arquivo": "web-painel-carregando-expanded.png",
@@ -3336,8 +3335,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "96171cf5",
-      "comparado_em": "2026-12-24T00:20:58"
+      "sha": "3cb94a50d",
+      "comparado_em": "2026-12-24T14:07:15"
     },
     {
       "arquivo": "web-painel-erro-saude-compact.png",
@@ -3352,15 +3351,15 @@
       "diff_img": "diff-web-painel-erro-saude-compact.png",
       "ssim": 0.9899,
       "layout": 1,
-      "cor": 0.9992,
-      "conteudo": 0.7038,
+      "cor": 0.9991,
+      "conteudo": 0.7036,
       "aderencia": 0.9948,
       "deslocamento": 0,
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "96171cf5",
-      "comparado_em": "2026-12-24T00:20:59"
+      "sha": "3cb94a50d",
+      "comparado_em": "2026-12-24T14:07:16"
     },
     {
       "arquivo": "web-painel-erro-saude-expanded.png",
@@ -3373,17 +3372,17 @@
       "prototipo": "05-design/telas/3-aprovado/inicio/InicioPainel/InicioPainel.dc.html",
       "prototipo_img": "proto-InicioPainel-erroSaude-expanded-light-web.png",
       "diff_img": "diff-web-painel-erro-saude-expanded.png",
-      "ssim": 0.994,
+      "ssim": 0.9941,
       "layout": 1,
       "cor": 0.9995,
-      "conteudo": 0.4723,
+      "conteudo": 0.4734,
       "aderencia": 0.9969,
       "deslocamento": 0,
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "96171cf5",
-      "comparado_em": "2026-12-24T00:21:00"
+      "sha": "3cb94a50d",
+      "comparado_em": "2026-12-24T14:07:18"
     },
     {
       "arquivo": "web-painel-feito-compact.png",
@@ -3396,17 +3395,17 @@
       "prototipo": "05-design/telas/3-aprovado/inicio/InicioPainel/InicioPainel.dc.html",
       "prototipo_img": "proto-InicioPainel-feito-compact-light-web.png",
       "diff_img": "diff-web-painel-feito-compact.png",
-      "ssim": 0.9966,
+      "ssim": 0.9967,
       "layout": 1,
-      "cor": 0.9987,
-      "conteudo": 0.8022,
+      "cor": 0.9988,
+      "conteudo": 0.8026,
       "aderencia": 0.9981,
       "deslocamento": 0,
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "96171cf5",
-      "comparado_em": "2026-12-24T00:21:02"
+      "sha": "3cb94a50d",
+      "comparado_em": "2026-12-24T14:07:19"
     },
     {
       "arquivo": "web-painel-feito-expanded.png",
@@ -3422,14 +3421,14 @@
       "ssim": 0.9976,
       "layout": 1,
       "cor": 0.9994,
-      "conteudo": 0.6053,
+      "conteudo": 0.6056,
       "aderencia": 0.9987,
       "deslocamento": 0,
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "96171cf5",
-      "comparado_em": "2026-12-24T00:21:03"
+      "sha": "3cb94a50d",
+      "comparado_em": "2026-12-24T14:07:20"
     },
     {
       "arquivo": "web-painel-feito-large.png",
@@ -3444,15 +3443,15 @@
       "diff_img": "diff-web-painel-feito-large.png",
       "ssim": 0.9973,
       "layout": 1,
-      "cor": 0.9994,
-      "conteudo": 0.4388,
-      "aderencia": 0.9985,
+      "cor": 0.9995,
+      "conteudo": 0.442,
+      "aderencia": 0.9986,
       "deslocamento": 0,
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "96171cf5",
-      "comparado_em": "2026-12-24T00:21:04"
+      "sha": "3cb94a50d",
+      "comparado_em": "2026-12-24T14:07:22"
     },
     {
       "arquivo": "web-painel-feito-medium.png",
@@ -3465,17 +3464,17 @@
       "prototipo": "05-design/telas/3-aprovado/inicio/InicioPainel/InicioPainel.dc.html",
       "prototipo_img": "proto-InicioPainel-feito-medium-light-web.png",
       "diff_img": "diff-web-painel-feito-medium.png",
-      "ssim": 0.9967,
+      "ssim": 0.9968,
       "layout": 1,
-      "cor": 0.9991,
-      "conteudo": 0.6271,
+      "cor": 0.9992,
+      "conteudo": 0.6285,
       "aderencia": 0.9982,
       "deslocamento": 0,
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "96171cf5",
-      "comparado_em": "2026-12-24T00:21:06"
+      "sha": "3cb94a50d",
+      "comparado_em": "2026-12-24T14:07:23"
     },
     {
       "arquivo": "web-painel-guia-alimentacao-compact.png",
@@ -3534,17 +3533,17 @@
       "prototipo": "05-design/telas/3-aprovado/inicio/InicioPainel/InicioPainel.dc.html",
       "prototipo_img": "proto-InicioPainel-semConexao-compact-light-web.png",
       "diff_img": "diff-web-painel-sem-conexao-compact.png",
-      "ssim": 0.9527,
+      "ssim": 0.9522,
       "layout": 1,
-      "cor": 0.9988,
-      "conteudo": 0.7915,
-      "aderencia": 0.9761,
+      "cor": 0.9989,
+      "conteudo": 0.7913,
+      "aderencia": 0.9759,
       "deslocamento": 0,
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "96171cf5",
-      "comparado_em": "2026-12-24T00:21:09"
+      "sha": "3cb94a50d",
+      "comparado_em": "2026-12-24T14:07:24"
     },
     {
       "arquivo": "web-painel-sequencia-zerada-compact.png",
@@ -3560,14 +3559,14 @@
       "ssim": 0.9949,
       "layout": 1,
       "cor": 0.9987,
-      "conteudo": 0.7207,
+      "conteudo": 0.7201,
       "aderencia": 0.9972,
       "deslocamento": 0,
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "96171cf5",
-      "comparado_em": "2026-12-24T00:21:11"
+      "sha": "3cb94a50d",
+      "comparado_em": "2026-12-24T14:07:26"
     },
     {
       "arquivo": "web-painel-treino-em-andamento-compact.png",
@@ -3583,14 +3582,14 @@
       "ssim": 0.9955,
       "layout": 1,
       "cor": 0.9988,
-      "conteudo": 0.7293,
+      "conteudo": 0.73,
       "aderencia": 0.9975,
       "deslocamento": 0,
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "96171cf5",
-      "comparado_em": "2026-12-24T00:21:12"
+      "sha": "3cb94a50d",
+      "comparado_em": "2026-12-24T14:07:27"
     },
     {
       "arquivo": "web-painel-vazio-compact.png",
@@ -3607,13 +3606,13 @@
       "layout": 1,
       "cor": 0.9988,
       "conteudo": 0.7193,
-      "aderencia": 0.9974,
+      "aderencia": 0.9975,
       "deslocamento": 0,
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "96171cf5",
-      "comparado_em": "2026-12-24T00:21:13"
+      "sha": "3cb94a50d",
+      "comparado_em": "2026-12-24T14:07:28"
     },
     {
       "arquivo": "web-painel-vazio-expanded.png",
@@ -3628,15 +3627,15 @@
       "diff_img": "diff-web-painel-vazio-expanded.png",
       "ssim": 0.9967,
       "layout": 1,
-      "cor": 0.9993,
+      "cor": 0.9992,
       "conteudo": 0.4338,
       "aderencia": 0.9982,
       "deslocamento": 0,
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "96171cf5",
-      "comparado_em": "2026-12-24T00:21:14"
+      "sha": "3cb94a50d",
+      "comparado_em": "2026-12-24T14:07:30"
     },
     {
       "arquivo": "web-painel-vazio-large.png",
@@ -3649,17 +3648,17 @@
       "prototipo": "05-design/telas/3-aprovado/inicio/InicioPainel/InicioPainel.dc.html",
       "prototipo_img": "proto-InicioPainel-vazio-large-light-web.png",
       "diff_img": "diff-web-painel-vazio-large.png",
-      "ssim": 0.9963,
+      "ssim": 0.9964,
       "layout": 1,
       "cor": 0.9993,
-      "conteudo": 0.3256,
-      "aderencia": 0.998,
+      "conteudo": 0.3248,
+      "aderencia": 0.9981,
       "deslocamento": 0,
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "96171cf5",
-      "comparado_em": "2026-12-24T00:21:16"
+      "sha": "3cb94a50d",
+      "comparado_em": "2026-12-24T14:07:31"
     },
     {
       "arquivo": "web-painel-vazio-medium.png",
@@ -3674,15 +3673,15 @@
       "diff_img": "diff-web-painel-vazio-medium.png",
       "ssim": 0.9957,
       "layout": 1,
-      "cor": 0.9991,
-      "conteudo": 0.47,
+      "cor": 0.9989,
+      "conteudo": 0.4703,
       "aderencia": 0.9977,
       "deslocamento": 0,
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "96171cf5",
-      "comparado_em": "2026-12-24T00:21:17"
+      "sha": "3cb94a50d",
+      "comparado_em": "2026-12-24T14:07:32"
     },
     {
       "arquivo": "web-personalizar-atalhos-compact.png",

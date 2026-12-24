@@ -1,4 +1,4 @@
-import type { AnswerEvent, Conversation, Decision, Resolution } from './conversation.ts';
+import type { AnswerEvent, Choice, Conversation, Decision, Feedback, Resolution, UndoResult } from './conversation.ts';
 
 export interface AssistantStart {
   readonly availability: 'available' | 'limit_reached' | 'paused' | 'unavailable';
@@ -37,6 +37,8 @@ export interface AssistantRequest {
   readonly clientMessageId: string;
   readonly text: string;
   readonly suggestionId?: string;
+  /** The touch on a button: `text` is what it says, and only shows on the screen. */
+  readonly choice?: Choice;
   readonly locale: 'pt-BR' | 'en-US';
 }
 
@@ -45,10 +47,16 @@ export class NotInFamilyError extends Error {
   override readonly name = 'NotInFamilyError';
 }
 
+/** The person deleted the conversation, here or on another device, or its 90 days are over (RF-IA-CONVERSA-009). */
+export class ConversationGoneError extends Error {
+  override readonly name = 'ConversationGoneError';
+}
+
 /** Outbound port of the assistant: the api-agente service. */
 export interface AssistantGateway {
   /** Fails with `NotInFamilyError` for who is in no family. */
   start(options?: { readonly signal?: AbortSignal }): Promise<AssistantStart>;
+  /** Fails with `ConversationGoneError` when the service no longer keeps it. */
   conversation(conversationId: string, options?: { readonly signal?: AbortSignal }): Promise<Conversation>;
   /** Every conversation of the person, newest first (RF-IA-CONVERSA-009). */
   conversations(options?: { readonly signal?: AbortSignal }): Promise<readonly ConversationSummary[]>;
@@ -56,9 +64,13 @@ export interface AssistantGateway {
   actions(options?: { readonly signal?: AbortSignal }): Promise<readonly AssistantAction[]>;
   deleteConversation(conversationId: string): Promise<void>;
   deleteAllConversations(): Promise<void>;
-  /** The answer as it arrives. Fails when the request is not accepted or the connection falls. */
+  /** The answer as it arrives. Fails when the request is not accepted or the connection falls, with `ConversationGoneError` as above. */
   send(request: AssistantRequest, options?: { readonly signal?: AbortSignal }): AsyncIterable<AnswerEvent>;
   /** The touch on a confirmation card. Safe to repeat: the service carries out an action only once. */
   decide(pendingActionId: string, decision: Decision): Promise<Resolution>;
+  /** The touch on "Desfazer" (RF-IA-CONVERSA-005). Safe to repeat. Fails when no answer came back. */
+  undo(actionId: string): Promise<UndoResult>;
+  /** What the person says of an answer (RF-IA-CONVERSA-017). The last one counts. */
+  rate(conversationId: string, messageId: string, feedback: Feedback): Promise<void>;
   stop(conversationId: string, messageId: string): Promise<void>;
 }

@@ -1,16 +1,11 @@
 // @vitest-environment jsdom
 // Access to the dashboard (RF-BKO-ACESSO-001, -005): the operators' API is the only simulated part.
-import { createCognitoSessionProvider, type SessionProvider } from '@mfp/web-auth';
+import { createCognitoSessionProvider } from '@mfp/web-auth';
 import { createDevSessionProvider } from '@mfp/web-auth/local';
-import { parseRuntimeConfig } from '@mfp/web-config';
-import { createWebRuntime } from '@mfp/web-runtime';
-import { WebRuntimeProvider } from '@mfp/web-runtime/react';
-import { act, cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
+import { act, cleanup, fireEvent, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { MemoryRouter } from 'react-router';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { AdminRoutes } from '../src/app/App.tsx';
-import type { OperatorRole } from '../src/modules/operator-access/index.ts';
+import { expectAccessible, menu, open, operator, problem } from './support.tsx';
 
 const MINUTE = 60_000;
 const HOUR = 60 * MINUTE;
@@ -25,40 +20,6 @@ afterEach(() => {
   sessionStorage.clear();
 });
 
-const operator = (roles: readonly OperatorRole[], over: Record<string, unknown> = {}) =>
-  Response.json({
-    operator: { operatorId: 'op_1', name: 'Bia', email: 'bia@my-family-pal.com', roles, status: 'active', factors: { passkeys: 1, totp: true }, lastAccessAt: null, ...over },
-    channel: 'web',
-    recentPasskeyUntil: null,
-    sessionExpiresAt: new Date(Date.now() + 8 * HOUR).toISOString(),
-  });
-const problem = (status: number, code: string) => Response.json({ title: code, status, code }, { status, headers: { 'content-type': 'application/problem+json' } });
-
-async function open(path: string, answer: () => Response, session: SessionProvider = createDevSessionProvider()) {
-  const config = parseRuntimeConfig({ environment: 'local', auth: { mode: 'dev' } });
-  const requests: string[] = [];
-  const runtime = createWebRuntime(config, {
-    app: 'web-admin-app',
-    origin: 'http://localhost',
-    session,
-    fetch: async (input) => {
-      requests.push(String(input));
-      return answer();
-    },
-  });
-  runtime.queryClient.setDefaultOptions({ queries: { retry: false } });
-  await session.initialize();
-  render(
-    <WebRuntimeProvider runtime={runtime}>
-      <MemoryRouter initialEntries={[path]}>
-        <AdminRoutes />
-      </MemoryRouter>
-    </WebRuntimeProvider>,
-  );
-  return { session, requests };
-}
-
-const menu = async () => (await screen.findByRole('navigation', { name: 'Navegação do backoffice' })).textContent;
 const later = (ms: number) => {
   const at = Date.now() + ms;
   vi.spyOn(Date, 'now').mockReturnValue(at);
@@ -105,7 +66,7 @@ describe('sign-in', () => {
     expect(url.searchParams.has('login_hint')).toBe(false);
   });
 
-  it('tells who lost the passkey to sign in with the authenticator', async () => {
+  it('[RF-BKO-ACESSO-008] C01 Entrar com o método de reserva e trocar a passkey: who lost the passkey signs in with the authenticator', async () => {
     const { session, page } = operatorsPool();
     await open('/', () => operator(['support']), session);
     await userEvent.click(await screen.findByRole('button', { name: 'Perdi minha passkey' }));
@@ -114,6 +75,14 @@ describe('sign-in', () => {
     await userEvent.click(screen.getByRole('button', { name: 'Perdi minha passkey' }));
     await userEvent.click(screen.getByRole('button', { name: 'Tenho o autenticador' }));
     expect((await page()).pathname).toBe('/oauth2/authorize');
+  });
+
+  it('[RF-BKO-ACESSO-008] C03 Sem autoatendimento: without both methods, only an administrator gives the access back', async () => {
+    await open('/', () => operator(['support']), createDevSessionProvider({ autoSignIn: false }));
+    expect((await screen.findByRole('heading', { name: 'Entrar' })).ownerDocument.body.textContent).not.toMatch(/senha/i);
+    await userEvent.click(screen.getByRole('button', { name: 'Perdi minha passkey' }));
+    expect(document.body.textContent).toContain('Não existe recuperação por e-mail nem por senha.');
+    expect(screen.getAllByRole('button').map((b) => b.textContent)).toEqual(['Tenho o autenticador', 'Voltar para a passkey']);
   });
 
   it('[RF-BKO-ACESSO-001] C04 Página de login de outro pool: no family sign-in on the screen', async () => {
@@ -147,6 +116,29 @@ describe('sign-in', () => {
   });
 });
 
+describe('accessibility of the access screens', () => {
+  it('has no violation in the sign-in and in the recovery', async () => {
+    await open('/', () => operator(['support']), createDevSessionProvider({ autoSignIn: false }));
+    await screen.findByRole('heading', { name: 'Entrar' });
+    await expectAccessible();
+    await userEvent.click(screen.getByRole('button', { name: 'Perdi minha passkey' }));
+    await expectAccessible();
+  });
+
+  it('has no violation in the end of the session', async () => {
+    sessionStorage.setItem('mfp.admin.session-notice', 'idle');
+    await open('/', () => operator(['support']), createDevSessionProvider({ autoSignIn: false }));
+    await screen.findByRole('heading', { name: 'Sua sessão terminou por inatividade' });
+    await expectAccessible();
+  });
+
+  it('has no violation in the refusal of an account without access', async () => {
+    await open('/', () => problem(403, 'operator_inactive'));
+    await screen.findByRole('heading', { name: 'Sem acesso ao backoffice' });
+    await expectAccessible();
+  });
+});
+
 describe('session limits (RN-BKO-ACESSO-004)', () => {
   it('[RF-BKO-ACESSO-005] C01 Ociosidade: signs out after 30 minutes without use and says why', async () => {
     const { session } = await open('/', () => operator(['support']));
@@ -158,6 +150,25 @@ describe('session limits (RN-BKO-ACESSO-004)', () => {
     expect(session.getSnapshot().status).toBe('anonymous');
     await userEvent.click(screen.getByRole('button', { name: 'Entrar de novo' }));
     expect(await menu()).toContain('Bia');
+  });
+
+  it('[RF-BKO-ACESSO-005] C01 Ociosidade: the other tabs say why too, even with a new sign-in in the first one', async () => {
+    const { session } = await open('/', () => operator(['support']));
+    await menu();
+    const again = String(Date.now());
+    localStorage.setItem('mfp.admin.last-activity', again);
+    await act(async () => void globalThis.dispatchEvent(new StorageEvent('storage', { key: 'mfp.admin.last-activity', newValue: 'idle' })));
+    expect(await screen.findByRole('heading', { name: 'Sua sessão terminou por inatividade' })).toBeTruthy();
+    expect(session.getSnapshot().status).toBe('anonymous');
+    expect(localStorage.getItem('mfp.admin.last-activity')).toBe(again);
+  });
+
+  it('[RF-BKO-ACESSO-005] C01 Ociosidade: a tab that wakes up late finds out why the session ended', async () => {
+    await open('/', () => operator(['support']));
+    await menu();
+    localStorage.setItem('mfp.admin.last-activity', 'idle');
+    await comeBack();
+    expect(await screen.findByRole('heading', { name: 'Sua sessão terminou por inatividade' })).toBeTruthy();
   });
 
   it('[RF-BKO-ACESSO-005] C01 Ociosidade: use in any tab keeps the session', async () => {

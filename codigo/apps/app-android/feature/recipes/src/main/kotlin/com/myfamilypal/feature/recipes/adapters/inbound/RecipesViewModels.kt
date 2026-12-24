@@ -5,6 +5,7 @@ import androidx.lifecycle.viewModelScope
 import com.myfamilypal.core.common.MfpError
 import com.myfamilypal.core.common.MfpResult
 import com.myfamilypal.core.common.code
+import com.myfamilypal.core.navigation.CreatedFood
 import com.myfamilypal.core.navigation.MfpRoute
 import com.myfamilypal.feature.recipes.application.RecipesUseCases
 import com.myfamilypal.feature.recipes.domain.FoodDetail
@@ -34,6 +35,9 @@ import kotlinx.coroutines.launch
 // Screen state (UDF) of the recipe screens (prototype Receitas). After each command the screens reload now and again
 // after ~1 s (the projections are eventually consistent, 03-cqrs-e-eventos).
 
+/** How far apart something just created is asked again while the read does not have it. */
+private val CREATED_DELAYS_MS = listOf(1_000L, 1_000L, 2_000L, 4_000L)
+
 sealed interface Load<out T> {
     data object Loading : Load<Nothing>
     data class Ready<T>(val value: T) : Load<T>
@@ -61,6 +65,12 @@ class RecipesChanges @Inject constructor() {
     val version: StateFlow<Int> = _version.asStateFlow()
     private var notice: RecipesNotice? = null
     private val drafts = mutableMapOf<String, RecipeForm>()
+    private val unread = mutableSetOf<String>()
+
+    /** A recipe this app just created: until a read brings it, "not found" means the projection is behind, not that it is gone. */
+    fun created(id: String) { unread += id }
+    fun awaitingFirstRead(id: String) = id in unread
+    fun read(id: String) { unread -= id }
 
     fun changed(notice: RecipesNotice? = null) {
         _version.update { it + 1 }
@@ -260,15 +270,27 @@ class RecipeDetailViewModel @Inject constructor(useCases: RecipesUseCases, chang
                 is MfpResult.Failure -> { _state.value = Load.Failed(r.error); return@launch }
                 is MfpResult.Success -> r.value
             }
-            when (val r = useCases.recipe(ctx, id)) {
+            when (val r = readRecipe(ctx, id)) {
                 is MfpResult.Failure -> if (_state.value !is Load.Ready || r.error.code == "recipe-not-found") _state.value = Load.Failed(r.error)
                 is MfpResult.Success -> {
+                    changes.read(id)
                     val favorite = (useCases.favorites(ctx) as? MfpResult.Success)?.value?.contains(id) == true
                     val restrictions = (useCases.restrictions(ctx) as? MfpResult.Success)?.value
                     _state.value = Load.Ready(Content(ctx, r.value, favorite, restrictions))
                 }
             }
         }
+    }
+
+    /** RF-ALI-RECEITA-003 C01: the recipe just saved is asked again for about 8 s while the read does not have it (DIV-192). */
+    private suspend fun readRecipe(ctx: RecipesContext, id: String): MfpResult<RecipeDetail> {
+        var r = useCases.recipe(ctx, id)
+        for (wait in CREATED_DELAYS_MS) {
+            if ((r as? MfpResult.Failure)?.error?.code != "recipe-not-found" || !changes.awaitingFirstRead(id)) break
+            delay(wait)
+            r = useCases.recipe(ctx, id)
+        }
+        return r
     }
 
     private fun content() = (state.value as? Load.Ready)?.value
@@ -294,7 +316,7 @@ class RecipeDetailViewModel @Inject constructor(useCases: RecipesUseCases, chang
 
 /** RF-ALI-RECEITA-003, -004, -006, -008: the form and its two steps (choose the ingredient, how much of it). */
 @HiltViewModel
-class RecipeFormViewModel @Inject constructor(useCases: RecipesUseCases, changes: RecipesChanges) : RecipesBaseViewModel(useCases, changes) {
+class RecipeFormViewModel @Inject constructor(useCases: RecipesUseCases, changes: RecipesChanges, private val createdFood: CreatedFood) : RecipesBaseViewModel(useCases, changes) {
     sealed interface Step {
         data object Form : Step
         data object Search : Step
@@ -320,6 +342,20 @@ class RecipeFormViewModel @Inject constructor(useCases: RecipesUseCases, changes
     val state: StateFlow<Load<State>> = _state.asStateFlow()
     private var asked: String? = null
     private var searchJob: Job? = null
+
+    init {
+        // RF-ALI-RECEITA-003 C05: the food registered from this search comes back as the ingredient to measure.
+        viewModelScope.launch {
+            createdFood.foodId.collect { id ->
+                if (id == null || (state.value as? Load.Ready)?.value?.step != Step.Search) return@collect
+                createdFood.taken()
+                searchJob?.cancel()
+                update { it.copy(searchText = "", foods = null) }
+                chooseFood(id, justCreated = true)
+            }
+        }
+    }
+
     private val draftId get() = (state.value as? Load.Ready)?.value?.recipeId ?: NEW
 
     fun load(recipeId: String?) {
@@ -366,6 +402,7 @@ class RecipeFormViewModel @Inject constructor(useCases: RecipesUseCases, changes
         if (s.errors.isNotEmpty()) return
         run({ useCases.save(s.context, s.form, s.recipeId) }) { id ->
             changes.clearDraft(draftId)
+            if (s.recipeId == null) changes.created(id)
             changes.changed(RecipesNotice.Saved)
             emit(if (s.recipeId == null) RecipesEffect.Replace(MfpRoute.RecipeDetail(id)) else RecipesEffect.Back)
         }
@@ -392,11 +429,19 @@ class RecipeFormViewModel @Inject constructor(useCases: RecipesUseCases, changes
         }
     }
 
-    fun chooseFood(foodId: String, editing: RecipeIngredient? = null) {
+    /** [justCreated]: the read may not have the food yet, so "not found" is asked again for about 8 s. */
+    fun chooseFood(foodId: String, editing: RecipeIngredient? = null, justCreated: Boolean = false) {
         update { it.copy(step = Step.Quantity(foodId, editing), food = Load.Loading) }
         viewModelScope.launch {
             val s = (state.value as? Load.Ready)?.value ?: return@launch
-            val r = useCases.food(s.context, foodId)
+            var r = useCases.food(s.context, foodId)
+            for (wait in if (justCreated) CREATED_DELAYS_MS else emptyList()) {
+                if ((r as? MfpResult.Failure)?.error?.code != "food-not-found") break
+                delay(wait)
+                r = useCases.food(s.context, foodId)
+            }
+            // Another ingredient, or back to the search, while this one was being read.
+            if (((state.value as? Load.Ready)?.value?.step as? Step.Quantity)?.foodId != foodId) return@launch
             update { it.copy(food = if (r is MfpResult.Success) Load.Ready(r.value) else Load.Failed((r as MfpResult.Failure).error)) }
         }
     }
@@ -424,7 +469,7 @@ class RecipeFormViewModel @Inject constructor(useCases: RecipesUseCases, changes
     /** "Cadastrar alimento": the form is kept for the way back (RF-ALI-RECEITA-003 C05). */
     fun createFood() {
         (state.value as? Load.Ready)?.value?.let { changes.saveDraft(draftId, it.form) }
-        emit(RecipesEffect.Navigate(MfpRoute.FoodCreate))
+        emit(RecipesEffect.Navigate(MfpRoute.FoodCreateForRecipe))
     }
 
     companion object {

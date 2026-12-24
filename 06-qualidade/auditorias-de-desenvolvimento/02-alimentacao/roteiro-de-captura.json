@@ -928,7 +928,8 @@
    ],
    "descricao": "Alimento da família visto pelo dependente com conta: os mesmos dados, sem as ações de editar, excluir e marcar refeições",
    "plataformas": [
-    "web"
+    "web",
+    "and"
    ],
    "web": {
     "rota": "foods/alimento-pao-de-queijo-da-vo?persona=dependente",
@@ -1709,6 +1710,68 @@
     ]
    },
    "como_chegar": "Cardapio, estado `avisos` do protótipo: Metas não atendidas"
+  },
+  {
+   "id": "cardapio-dois-avisos",
+   "tela": "Cardapio",
+   "estado": "doisAvisos",
+   "rfs": [
+    "RF-ALI-CARDAPIO-009"
+   ],
+   "criterios": [
+    "RF-ALI-CARDAPIO-009:C04",
+    "RF-ALI-CARDAPIO-009:C05"
+   ],
+   "descricao": "Pilha com dois avisos, depois de fechar um: \"Mais 1 aviso\"",
+   "plataformas": [
+    "web"
+   ],
+   "web": {
+    "rota": "menu?week=2026-12-14",
+    "passos": [
+     {
+      "clicar": "Gerar cardápio"
+     },
+     {
+      "clicar": {
+       "texto": "Gerar",
+       "exato": true
+      }
+     },
+     {
+      "esperar": "Rascunho. Ajuste o que quiser"
+     },
+     {
+      "pausa": 4500
+     },
+     {
+      "clicar": "Mais 2 avisos"
+     },
+     {
+      "clicar": {
+       "texto": "Fechar aviso",
+       "exato": true,
+       "ultimo": true
+      }
+     },
+     {
+      "clicar": "Mostrar menos"
+     },
+     {
+      "esperar": "Mais 1 aviso"
+     },
+     {
+      "topo": true
+     }
+    ],
+    "tamanhos": [
+     "compact",
+     "medium",
+     "expanded",
+     "large"
+    ]
+   },
+   "como_chegar": "Cardapio, estado `doisAvisos` do protótipo: abrir a pilha, fechar o último aviso e recolher"
   },
   {
    "id": "cardapio-aprovar",
@@ -3223,6 +3286,22 @@
    "como_chegar": "Receitas, estado `acoes` do protótipo: Ações da receita"
   },
   {
+   "id": "receitas-detalhe-dependente",
+   "tela": "Receitas",
+   "estado": "acoes",
+   "rfs": [
+    "RF-ALI-RECEITA-002"
+   ],
+   "criterios": [
+    "RF-ALI-RECEITA-002:C02"
+   ],
+   "descricao": "Dependente com conta vinculada vê a receita e as ações, sem editar nem excluir",
+   "plataformas": [
+    "and"
+   ],
+   "como_chegar": "Receitas, estado `acoes` do protótipo: Lia entra com a própria conta; a folha não tem \"Editar\" nem \"Excluir\""
+  },
+  {
    "id": "receitas-criar",
    "tela": "Receitas",
    "estado": "criar",
@@ -3307,6 +3386,22 @@
     ]
    },
    "como_chegar": "Receitas, estado `ingrediente` do protótipo: Ingrediente numa medida do alimento"
+  },
+  {
+   "id": "receitas-ingrediente-medidas",
+   "tela": "Receitas",
+   "estado": "ingrediente",
+   "rfs": [
+    "RF-ALI-RECEITA-008"
+   ],
+   "criterios": [
+    "RF-ALI-RECEITA-008:C02"
+   ],
+   "descricao": "Medidas de um alimento sólido sem densidade: sem colher de sopa",
+   "plataformas": [
+    "and"
+   ],
+   "como_chegar": "Receitas, estado `ingrediente` do protótipo: escolher \"Aveia em flocos\" e tocar em \"Medida\""
   },
   {
    "id": "receitas-editar",

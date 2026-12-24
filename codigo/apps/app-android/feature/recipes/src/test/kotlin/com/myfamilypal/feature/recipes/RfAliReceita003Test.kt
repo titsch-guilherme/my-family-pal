@@ -37,6 +37,28 @@ class RfAliReceita003Test : RecipesScreenTest() {
     }
 
     @Test
+    fun `(RF-ALI-RECEITA-003) C01 Receita válida - o detalhe aberto ao salvar espera a leitura ter a receita (DIV-1165)`() {
+        s.form()
+        s.type("Nome", "Mingau de aveia")
+        s.click("Café da manhã")
+        s.type("Rende (porções)", "2")
+        addIngredient("aveia", "Aveia em flocos", "80")
+        s.click("Salvar receita")
+        val id = s.world.state.recipes.last().recipeId
+        s.world.state.recipeReadsBehind = 2
+        s.detail(id)
+        s.absent("Esta receita não está mais na família.")
+        s.idle(2_000)
+        s.exists("Mingau de aveia")
+    }
+
+    @Test
+    fun `(RF-ALI-RECEITA-003) C01 Receita válida - uma receita que não foi criada agora diz logo que não está mais na família`() {
+        s.detail("receita-que-saiu")
+        s.exists("Esta receita não está mais na família.")
+    }
+
+    @Test
     fun `(RF-ALI-RECEITA-003) C02 Sem ingredientes - o app recusa e pede ao menos um ingrediente`() {
         s.form()
         s.type("Nome", "Mingau")
@@ -66,10 +88,31 @@ class RfAliReceita003Test : RecipesScreenTest() {
         s.type("Buscar alimento", "farinha de mandioca")
         s.exists("Nada encontrado para “farinha de mandioca”")
         s.click("Cadastrar alimento")
-        assertEquals(MfpRoute.FoodCreate, s.world.navigator.routes.last())
+        assertEquals(MfpRoute.FoodCreateForRecipe, s.world.navigator.routes.last())
         // Back from registering the food, the form has the recipe being written.
         s.form()
         s.exists("Bolo da vó")
+    }
+
+    @Test
+    fun `(RF-ALI-RECEITA-003) C05 Ingrediente inexistente - o alimento cadastrado volta como o ingrediente a medir, mesmo com a leitura atrasada (DIV-1167)`() {
+        s.form()
+        s.type("Nome", "Bolo da vó")
+        s.click("Adicionar ingrediente")
+        s.type("Buscar alimento", "fubá da vó")
+        s.click("Cadastrar alimento")
+        val oats = s.world.state.foods.first { it.name == "Aveia em flocos" }
+        s.world.createdFood.give("fuba-da-vo")
+        s.idle(1_500)
+        s.absent("Nada encontrado", substring = true)
+        s.world.state.foods += oats.copy(foodId = "fuba-da-vo", name = "Fubá da vó")
+        s.idle(4_000)
+        s.exists("Fubá da vó")
+        s.type("Quanto?", "50")
+        s.clickLast("Adicionar")
+        s.exists("Fubá da vó")
+        s.exists("Bolo da vó")
+        assertEquals(null, s.world.createdFood.foodId.value)
     }
 
     @Test

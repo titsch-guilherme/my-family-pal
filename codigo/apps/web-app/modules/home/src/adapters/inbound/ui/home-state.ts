@@ -1,8 +1,9 @@
 // State of the Home screen: one TanStack query per source, so each widget loads and fails on its own (RN-INI-RESUMO-007,
 // RN-INI-PAINEL-011), the member's preferences (ADR-0070) and the device clock (RN-INI-RESUMO-001, -003).
 
+import { isHttpError, retryLateMember, retryThrottled } from '@mfp/web-networking';
 import { getMemberPreferences, subscribeMemberPreferences } from '@mfp/web-navigation';
-import { useQuery, type UseQueryResult } from '@tanstack/react-query';
+import { useQuery, useQueryClient, type UseQueryResult } from '@tanstack/react-query';
 import { useEffect, useMemo, useState, useSyncExternalStore } from 'react';
 import { addDays, weekStartOf } from '../../../domain/calendar.ts';
 import { msUntilNextGreeting } from '../../../domain/greeting.ts';
@@ -41,9 +42,23 @@ export interface HomeLaunched {
 
 // A widget that fails shows its error in its own place at once, with "Tentar de novo" (RF-INI-RESUMO-007 C01): no silent
 // retries that would keep the placeholder for seconds.
+// Two refusals are asked again: the service that has not heard of the member yet, right after the family is created
+// (DIV-377), and the gateway's "too many requests" (DIV-1182). Neither is about what the widget reads.
+const askAgain = (failures: number, error: Error): boolean =>
+  isHttpError(error) && error.problem?.code === 'not-a-family-member' ? retryLateMember(failures, error) : retryThrottled(failures, error);
 // Read again every time the person comes back to the Home, with what is known on screen meanwhile: the 30 s the app keeps
 // a read as fresh left what was just done out of the panel (DIV-210).
-const ON_OPEN = { retry: false, staleTime: 0, refetchOnMount: 'always' } as const;
+const ON_OPEN = { retry: askAgain, staleTime: 0, refetchOnMount: 'always' } as const;
+
+/**
+ * Waits between reads of a context that has no family. The Home opens right after the family is created, when the context
+ * may still say "no family" for a moment (the projection catching up with CMD-CreateFamily): without reading it again,
+ * the Home would stay empty until a reload (DIV-377, DIV-1373, as DIV-186). Each opening of the Home starts from the
+ * first wait, and a read that fails counts too, so a service that is down is not called every 400 ms. When the waits run
+ * out and the service still answers "no family", there is none; while it does not answer, the Home goes on asking.
+ */
+const NO_FAMILY_WAITS_MS: readonly number[] = [400, 800, 1_600, 3_200];
+const NO_FAMILY_LAST_WAIT_MS = 30_000;
 
 /**
  * The panel is for adults: the two summaries answer 403 to a dependent with an account (RN-INI-PAINEL-010), whose own
@@ -55,7 +70,18 @@ export function useHomeData(now: Date, launchedHere: HomeLaunched) {
   const gateway = useHomeGateway();
   const prefs = usePreferences();
 
-  const context = useQuery({ queryKey: [KEY, 'context'], ...ON_OPEN, queryFn: ({ signal }) => gateway.myContext({ signal }) });
+  const contextKey = [KEY, 'context'];
+  const client = useQueryClient();
+  const readsOf = (state?: { readonly dataUpdateCount: number; readonly errorUpdateCount: number }) => (state ? state.dataUpdateCount + state.errorUpdateCount : 0);
+  const [readsBefore] = useState(() => readsOf(client.getQueryState(contextKey)));
+  const context = useQuery({
+    queryKey: contextKey, ...ON_OPEN,
+    queryFn: ({ signal }) => gateway.myContext({ signal }),
+    refetchInterval: ({ state }) => (state.data && !state.data.family ? (NO_FAMILY_WAITS_MS[readsOf(state) - readsBefore - 1] ?? NO_FAMILY_LAST_WAIT_MS) : false),
+  });
+  const readsHere = readsOf(client.getQueryState(contextKey)) - readsBefore;
+  const noFamilyYet = context.data !== undefined && !context.data.family;
+  const outOfFamily = noFamilyYet && !context.isFetching && !context.isError && readsHere > NO_FAMILY_WAITS_MS.length;
   const family = context.data?.family ?? null;
   const familyId = family?.familyId;
   const memberId = family?.memberId;
@@ -171,12 +197,21 @@ export function useHomeData(now: Date, launchedHere: HomeLaunched) {
           false,
         );
 
+  const trainingNow =
+    !familyId
+      ? null
+      : health.data
+        ? health.data.members.some((m) => m.memberId === memberId && m.today.state === 'in_progress')
+        : !launched.workouts || health.isLoadingError || health.fetchStatus === 'paused'
+          ? false
+          : null;
+
   const queries = { context, members, menus, nutrition, health, invites, conversations, earlier, ownTargets, ownGoals, ownPlan } as const;
   return {
     queries,
     dependent,
     launched,
-    all: Object.values(queries) as readonly UseQueryResult<unknown>[],
+    all: Object.values(queries) as readonly UseQueryResult<unknown>[], /** Read again for a while before it is taken as true: the service may not know the new family yet. */ noFamilyYet, outOfFamily,
     familyId,
     me: memberId,
     members: shown,
@@ -184,6 +219,8 @@ export function useHomeData(now: Date, launchedHere: HomeLaunched) {
     notices,
     guide,
     dayHealth,
+    /** The person's own workout in progress; `null` without a family, or while the health summary is on its way. */
+    trainingNow,
     streak,
     bestStreak: prefs.preferences.homeBestStreak?.value,
   } as const;

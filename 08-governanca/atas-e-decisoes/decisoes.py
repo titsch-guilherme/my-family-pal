@@ -3,11 +3,11 @@
 
 Comandos (rodar da raiz do repositório):
   python3 08-governanca/atas-e-decisoes/decisoes.py verificar
-      Confere que toda linha do registro tem a coluna "Vida" válida.
+      Confere que toda decisão de decisoes/ tem a coluna "Vida" válida.
   python3 08-governanca/atas-e-decisoes/decisoes.py arquivar [--cumprido "módulo 03 fechado" ...] [--sem-gh] [--dry-run]
       Move para o arquivo morto as decisões cujo gatilho foi atingido e regera o índice.
   python3 08-governanca/atas-e-decisoes/decisoes.py indice
-      Regera 08-governanca/decisoes-vigentes.md.
+      Gera 08-governanca/decisoes-vigentes.md, que fica fora do git (DEC-1360).
 
 Coluna "Vida":
   perene                                 vale até ser substituída por outra DEC
@@ -28,7 +28,7 @@ import sys
 from pathlib import Path
 
 RAIZ = Path(__file__).resolve().parents[2]
-REGISTRO = RAIZ / '08-governanca/atas-e-decisoes/decisoes-de-implementacao.md'
+REGISTRO = RAIZ / '08-governanca/atas-e-decisoes/decisoes'   # um arquivo por DEC (DEC-1360)
 ARQUIVO = RAIZ / '08-governanca/atas-e-decisoes/arquivo/decisoes-arquivadas.md'
 INDICE = RAIZ / '08-governanca/decisoes-vigentes.md'
 CONFIGS = '06-qualidade/auditorias-de-desenvolvimento/*/config.json'
@@ -62,13 +62,13 @@ def celulas(linha: str) -> list[str]:
     return [c.strip() for c in SEP.split(linha.rstrip())[1:-1]]
 
 
-def ler_registro() -> tuple[list[str], list[tuple[int, list[str]]]]:
-    linhas = REGISTRO.read_text().split('\n')
-    return linhas, [(i, celulas(l)) for i, l in enumerate(linhas) if l.startswith('| DEC-')]
+def ler_registro() -> list[tuple[Path, list[str]]]:
+    arquivos = sorted(REGISTRO.glob('DEC-*.md'), key=lambda p: int(p.stem[4:]))
+    return [(p, celulas(l)) for p in arquivos for l in p.read_text().splitlines() if l.startswith('| DEC-')]
 
 
 def verificar() -> int:
-    _, decs = ler_registro()
+    decs = ler_registro()
     erros = [f'{c[0]}: {len(c)} colunas' for _, c in decs if len(c) != 7]
     erros += [f'{c[0]}: Vida inválida "{c[6]}"' for _, c in decs if len(c) == 7 and not VIDA.match(c[6])]
     for e in erros:
@@ -133,24 +133,24 @@ def citadas_nas_configs(raiz: Path = RAIZ) -> dict[str, list[str]]:
 
 
 def arquivar(cumpridos: set[str], sem_gh: bool, dry_run: bool) -> int:
-    linhas, decs = ler_registro()
+    decs = ler_registro()
     hoje = dt.date.today().isoformat()
     cache: dict[str, bool] = {}
-    sair: dict[int, str] = {}
+    sair: dict[Path, str] = {}
     citadas = citadas_nas_configs()
-    for i, c in decs:
+    for p, c in decs:
         motivo = motivo_arquivo(c, cumpridos, cache, sem_gh)
         # A substituída (ou sem efeito) sai mesmo citada: no registro, o gate continuaria aceitando a entrada por ela.
         if motivo and c[0] in citadas and motivo != c[5]:
             print(f'aviso: {c[0]} fica no registro ({motivo}): a config.json de {", ".join(citadas[c[0]])} ainda depende dela; '
                   'tire a entrada ou peça decisão nova antes de arquivar', file=sys.stderr)
         elif motivo:
-            sair[i] = '| ' + ' | '.join(c + [hoje, motivo]) + ' |'
+            sair[p] = '| ' + ' | '.join(c + [hoje, motivo]) + ' |'
     gatilhos = {c[6].split(' até ', 1)[-1] for _, c in decs}
     for g in sorted(cumpridos - gatilhos):
         print(f'aviso: nenhuma decisão tem o gatilho "{g}"', file=sys.stderr)
-    for i in sair:
-        print(f'arquiva {celulas(linhas[i])[0]}: {celulas(sair[i])[-1]}')
+    for p, linha in sair.items():
+        print(f'arquiva {p.stem}: {celulas(linha)[-1]}')
     if dry_run or not sair:
         print(f'{len(sair)} decisões a arquivar' + (' (dry-run)' if dry_run else ''))
         return 0
@@ -158,7 +158,8 @@ def arquivar(cumpridos: set[str], sem_gh: bool, dry_run: bool) -> int:
     texto = ARQUIVO.read_text() if ARQUIVO.exists() else CAB_ARQUIVO.format(hoje=hoje)
     texto = re.sub(r'^atualizado: .*$', f'atualizado: {hoje}', texto, count=1, flags=re.M)
     ARQUIVO.write_text(texto.rstrip('\n') + '\n' + '\n'.join(sair.values()) + '\n')
-    REGISTRO.write_text('\n'.join(l for i, l in enumerate(linhas) if i not in sair))
+    for p in sair:
+        p.unlink()
     indice()
     print(f'{len(sair)} decisões arquivadas em {ARQUIVO.relative_to(RAIZ)}')
     return 0
@@ -173,8 +174,7 @@ def resumo(texto: str, limite: int = 180) -> str:
 
 
 def indice() -> int:
-    _, decs = ler_registro()
-    hoje = dt.date.today().isoformat()
+    decs = ler_registro()
     perenes = [c for _, c in decs if c[6] == 'perene']
     temporarias = [c for _, c in decs if c[6] != 'perene']
     adrs = []
@@ -188,21 +188,21 @@ def indice() -> int:
     s = [
         '---', 'id: GOV-DECISOES-VIGENTES', 'status: ativo',
         'deriva_de: [08-governanca/atas-e-decisoes/decisoes-de-implementacao.md, 03-arquitetura/01-sistema/02-decisoes-adr]',
-        'afeta: [AGENTS.md, .claude/skills]', f'atualizado: {hoje}', '---', '',
+        'afeta: [AGENTS.md, .claude/skills]', '---', '',
         '# Decisões vigentes',
         '',
-        'Índice único do que vale hoje. Gerado por `python3 08-governanca/atas-e-decisoes/decisoes.py indice`; não edite à mão.',
-        'O texto completo de cada DEC está no [registro](atas-e-decisoes/decisoes-de-implementacao.md); as que deixaram de valer, no [arquivo](atas-e-decisoes/arquivo/decisoes-arquivadas.md).',
+        'Índice único do que vale hoje. Gerado por `python3 08-governanca/atas-e-decisoes/decisoes.py indice`, fora do git (DEC-1360); não edite à mão.',
+        'O texto completo de cada DEC está no arquivo dela, em [`decisoes/`](atas-e-decisoes/decisoes); as que deixaram de valer, no [arquivo](atas-e-decisoes/arquivo/decisoes-arquivadas.md).',
         'Decisões adiadas (ainda sem decisão) ficam em [`09-memoria-multi-sessao/decisoes-adiadas.md`](../09-memoria-multi-sessao/decisoes-adiadas.md) e perguntas em [`backlog/perguntas-em-aberto.md`](backlog/perguntas-em-aberto.md).',
         '',
         f'## Decisões de implementação perenes ({len(perenes)})', '',
         '| ID | Decisão | Onde vale |', '|---|---|---|',
-        *[f'| {c[0]} | {resumo(c[2])} | {resumo(c[3], 120)} |' for c in perenes],
+        *[f'| [{c[0]}](atas-e-decisoes/decisoes/{c[0]}.md) | {resumo(c[2])} | {resumo(c[3], 120)} |' for c in perenes],
         '',
         f'## Decisões de implementação temporárias abertas ({len(temporarias)})', '',
         'Saem para o arquivo quando o gatilho é atingido (`decisoes.py arquivar`).', '',
         '| ID | Gatilho | Decisão |', '|---|---|---|',
-        *[f'| {c[0]} | {c[6].split(" até ", 1)[1]} | {resumo(c[2], 140)} |' for c in temporarias],
+        *[f'| [{c[0]}](atas-e-decisoes/decisoes/{c[0]}.md) | {c[6].split(" até ", 1)[1]} | {resumo(c[2], 140)} |' for c in temporarias],
         '',
         f'## ADRs aprovados e propostos ({len(adrs)})', '',
         'ADRs são perenes: deixam de valer só pelo status (substituído ou rejeitado), no próprio arquivo.', '',

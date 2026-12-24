@@ -4,7 +4,7 @@ status: gerado
 rf: RF-SAU-EXERCICIO-004
 deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios/capacidades/exercicios]
 afeta: [servico-saude, app-android, app-ios, web-app]
-atualizado: 2026-12-23
+atualizado: 2026-12-24
 ---
 
 # RF-SAU-EXERCICIO-004 — Editar e excluir exercício personalizado

@@ -3,10 +3,10 @@
   "titulo": "01-identidade-e-familia",
   "sigla": "IDF",
   "data": "2026-12-23",
-  "gerado_em": "2026-12-23T21:46:27",
+  "gerado_em": "2026-12-23T21:04:53",
   "total_rf": 65,
-  "prontos": 62,
-  "percentual": 95.4,
+  "prontos": 65,
+  "percentual": 100.0,
   "rfs": [
     {
       "id": "RF-IDF-SENHA-001",
@@ -3142,7 +3142,7 @@
           "chave": "casos",
           "rotulo": "Casos de teste com camada",
           "status": "ok",
-          "detalhe": "aprovados na rodada 2026-12-23-r31; cenários por camada: Unitário 4, Mockado 3, Screenshot 1, E2E 4"
+          "detalhe": "aprovados na rodada 2026-12-17-casos-do-iphone; cenários por camada: Unitário 4, Mockado 1, E2E 4"
         },
         {
           "grupo": "Requisito",
@@ -3204,8 +3204,8 @@
           "grupo": "Design",
           "chave": "tela_aprovada",
           "rotulo": "Telas aprovadas",
-          "status": "falha",
-          "detalhe": "InicioDependente (alterada depois da aprovação)"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Design",
@@ -3229,9 +3229,9 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 1,
+      "falhas": 0,
       "avisos": 2,
-      "pronto": false
+      "pronto": true
     },
     {
       "id": "RF-IDF-MEMBRO-006",
@@ -3978,8 +3978,8 @@
           "grupo": "Design",
           "chave": "tela_aprovada",
           "rotulo": "Telas aprovadas",
-          "status": "falha",
-          "detalhe": "InicioDependente (alterada depois da aprovação)"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Design",
@@ -4003,9 +4003,9 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 1,
+      "falhas": 0,
       "avisos": 1,
-      "pronto": false
+      "pronto": true
     },
     {
       "id": "RF-IDF-MEMBRO-012",
@@ -7719,8 +7719,8 @@
           "grupo": "Design",
           "chave": "tela_aprovada",
           "rotulo": "Telas aprovadas",
-          "status": "falha",
-          "detalhe": "InicioDependente (alterada depois da aprovação)"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Design",
@@ -7744,9 +7744,9 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 1,
+      "falhas": 0,
       "avisos": 2,
-      "pronto": false
+      "pronto": true
     },
     {
       "id": "RF-IDF-SOBRE-002",
@@ -8394,21 +8394,7 @@
       "pronto": true
     }
   ],
-  "bloqueios": [
-    {
-      "chave": "TELA:identidade-e-familia/InicioDependente",
-      "tipo": "TELA",
-      "rotulo": "Tela InicioDependente",
-      "situacao": "alterada depois da aprovação",
-      "rfs": [
-        "RF-IDF-MEMBRO-005",
-        "RF-IDF-MEMBRO-011",
-        "RF-IDF-SOBRE-001"
-      ],
-      "ausente": false,
-      "detalhes": []
-    }
-  ],
+  "bloqueios": [],
   "por_tipo": {
     "MOD": {
       "total": 1,
@@ -8419,12 +8405,12 @@
       "rev_aprovado": 1
     },
     "PQ": {
-      "total": 36,
-      "aprovado": 36,
+      "total": 32,
+      "aprovado": 32,
       "em_revisao": 0,
       "rascunho": 0,
       "rejeitado": 0,
-      "rev_aprovado": 36
+      "rev_aprovado": 32
     },
     "RF": {
       "total": 65,
@@ -8460,12 +8446,11 @@
     },
     "TELA": {
       "total": 20,
-      "aprovado": 19,
-      "em_revisao": 1,
+      "aprovado": 20,
+      "em_revisao": 0,
       "rascunho": 0,
       "rejeitado": 0,
-      "rev_aprovado": 19,
-      "invalidado": 1
+      "rev_aprovado": 20
     },
     "FLUXO": {
       "total": 4,
@@ -8476,12 +8461,12 @@
       "rev_aprovado": 4
     },
     "COMP": {
-      "total": 20,
-      "aprovado": 20,
+      "total": 19,
+      "aprovado": 19,
       "em_revisao": 0,
       "rascunho": 0,
       "rejeitado": 0,
-      "rev_aprovado": 20
+      "rev_aprovado": 19
     },
     "ADR": {
       "total": 22,
@@ -8492,9 +8477,7 @@
       "rev_aprovado": 18
     }
   },
-  "falhas_por_check": {
-    "Telas aprovadas": 3
-  },
+  "falhas_por_check": {},
   "pqs_abertas": [],
   "adiadas": [
     {
@@ -8521,32 +8504,8 @@
   ],
   "avisos": [],
   "revisao_adiada": false,
-  "alterados_desde_decisao": [
-    {
-      "chave": "TELA:identidade-e-familia/InicioDependente",
-      "tipo": "TELA",
-      "id": "identidade-e-familia/InicioDependente",
-      "titulo": "13. Início do dependente com conta vinculada",
-      "decisao": "aprovado",
-      "rodada": "2026-12-23-r31",
-      "invalida_aprovacao": true
-    }
-  ],
+  "alterados_desde_decisao": [],
   "telas_a_atualizar": [
-    {
-      "chave": "TELA:identidade-e-familia/Dependente",
-      "tipo": "TELA",
-      "id": "identidade-e-familia/Dependente",
-      "rf": "RF-IDF-MEMBRO-001",
-      "motivo": "RF aprovado em 2026-12-12-r11, depois da tela (2026-12-08-r02)"
-    },
-    {
-      "chave": "TELA:identidade-e-familia/Dependente",
-      "tipo": "TELA",
-      "id": "identidade-e-familia/Dependente",
-      "rf": "RF-IDF-MEMBRO-003",
-      "motivo": "RF aprovado em 2026-12-13-r12, depois da tela (2026-12-08-r02)"
-    },
     {
       "chave": "TELA:identidade-e-familia/Login",
       "tipo": "TELA",
@@ -8558,13 +8517,6 @@
       "chave": "TELA:identidade-e-familia/PerfilAdulto",
       "tipo": "TELA",
       "id": "identidade-e-familia/PerfilAdulto",
-      "rf": "RF-IDF-MEMBRO-012",
-      "motivo": "RF alterado depois da aprovação da tela (bf122086 → c01cb4a2)"
-    },
-    {
-      "chave": "TELA:identidade-e-familia/Preferencias",
-      "tipo": "TELA",
-      "id": "identidade-e-familia/Preferencias",
       "rf": "RF-IDF-MEMBRO-012",
       "motivo": "RF alterado depois da aprovação da tela (bf122086 → c01cb4a2)"
     },
@@ -8631,10 +8583,6 @@
     "PQ:IDF-P-30": "decidida (registrada no módulo)",
     "PQ:IDF-P-31": "decidida (registrada no módulo)",
     "PQ:IDF-P-32": "decidida (registrada no módulo)",
-    "PQ:IDF-P-33": "decidida (registrada no módulo)",
-    "PQ:IDF-P-34": "decidida (registrada no módulo)",
-    "PQ:IDF-P-35": "decidida (registrada no módulo)",
-    "PQ:IDF-P-36": "decidida (registrada no módulo)",
     "RF:RF-IDF-SENHA-001": "aprovado na rodada 2026-12-13-r24",
     "RF:RF-IDF-SENHA-002": "aprovado na rodada 2026-12-13-r24",
     "RF:RF-IDF-SENHA-003": "aprovado na rodada 2026-12-13-r24",
@@ -8707,8 +8655,8 @@
     "RF:RF-IDF-SOBRE-005": "aprovado na rodada 2026-12-13-r13",
     "RF:RF-IDF-SOBRE-006": "aprovado na rodada 2026-12-13-r13",
     "CAP:sobre-o-app": "aprovado na rodada 2026-12-13-r13",
-    "ART:catalogo-de-textos": "aprovado na rodada 2026-12-23-r31",
-    "ART:dados-de-exemplo": "aprovado na rodada 2026-12-23-r13 de 04-assistente-ia",
+    "ART:catalogo-de-textos": "aprovado na rodada 2026-12-23-r34 de 03-saude-e-exercicios",
+    "ART:dados-de-exemplo": "aprovado na rodada 2026-12-22-r10 de 04-assistente-ia",
     "CT:RF-IDF-SENHA-001": "aprovado na rodada 2026-12-13-r24",
     "CT:RF-IDF-SENHA-002": "aprovado na rodada 2026-12-13-r24",
     "CT:RF-IDF-SENHA-003": "aprovado na rodada 2026-12-13-r24",
@@ -8733,7 +8681,7 @@
     "CT:RF-IDF-MEMBRO-002": "aprovado na rodada 2026-12-13-r25",
     "CT:RF-IDF-MEMBRO-003": "aprovado na rodada 2026-12-13-r22",
     "CT:RF-IDF-MEMBRO-004": "aprovado na rodada 2026-12-17-casos-do-iphone",
-    "CT:RF-IDF-MEMBRO-005": "aprovado na rodada 2026-12-23-r31",
+    "CT:RF-IDF-MEMBRO-005": "aprovado na rodada 2026-12-17-casos-do-iphone",
     "CT:RF-IDF-MEMBRO-006": "aprovado na rodada 2026-12-17-casos-do-iphone",
     "CT:RF-IDF-MEMBRO-007": "aprovado na rodada 2026-12-17-casos-do-iphone",
     "CT:RF-IDF-MEMBRO-008": "aprovado na rodada 2026-12-17-r28",
@@ -8781,15 +8729,16 @@
     "TELA:identidade-e-familia/ConviteWeb": "aprovado na rodada 2026-12-11-r10",
     "TELA:identidade-e-familia/CriarConta": "aprovado na rodada 2026-12-13-r26",
     "TELA:identidade-e-familia/CriarFamilia": "aprovado na rodada 2026-12-08-r02",
-    "TELA:identidade-e-familia/Dependente": "aprovado na rodada 2026-12-08-r02",
+    "TELA:identidade-e-familia/Dependente": "aprovado na rodada 2026-12-23-r32",
     "TELA:identidade-e-familia/EsqueciSenha": "aprovado na rodada 2026-12-13-r26",
     "TELA:identidade-e-familia/Familia": "aprovado na rodada 2026-12-13-r21",
-    "TELA:identidade-e-familia/FamiliaAdaptativa": "aprovado na rodada 2026-12-17-r28",
+    "TELA:identidade-e-familia/FamiliaAdaptativa": "aprovado na rodada 2026-12-23-r32",
+    "TELA:identidade-e-familia/InicioDependente": "aprovado na rodada 2026-12-17-r28",
     "TELA:identidade-e-familia/Login": "aprovado na rodada 2026-12-08-r02",
     "TELA:identidade-e-familia/LoginComSenha": "aprovado na rodada 2026-12-13-r26",
     "TELA:identidade-e-familia/MembroPendente": "aprovado na rodada 2026-12-11-r06",
     "TELA:identidade-e-familia/PerfilAdulto": "aprovado na rodada 2026-12-17-r28",
-    "TELA:identidade-e-familia/Preferencias": "aprovado na rodada 2026-12-17-r28",
+    "TELA:identidade-e-familia/Preferencias": "aprovado na rodada 2026-12-23-r32",
     "TELA:identidade-e-familia/SobreApp": "aprovado na rodada 2026-12-13-r18",
     "TELA:identidade-e-familia/Termos": "aprovado na rodada 2026-12-08-r02",
     "TELA:identidade-e-familia/TrocarSenha": "aprovado na rodada 2026-12-13-r26",
@@ -8813,7 +8762,6 @@
     "COMP:ProgressBar": "aprovado na rodada 2026-12-08-r02 de 06-landing-page",
     "COMP:SegmentedControl": "aprovado na rodada 2026-12-09-r02 de 03-saude-e-exercicios",
     "COMP:Sheet": "aprovado na rodada 2026-12-16-r13 de 00-compartilhado",
-    "COMP:Skeleton": "aprovado na rodada 2026-12-16-r13 de 00-compartilhado",
     "COMP:Snackbar": "aprovado na rodada 2026-12-08-r02",
     "COMP:TabBar": "aprovado na rodada 2026-12-08-r02",
     "COMP:TopBar": "aprovado na rodada 2026-12-08-r02",
@@ -8837,7 +8785,7 @@
     "ADR:ADR-0066": "aprovado na rodada 2026-12-13-r24",
     "ADR:ADR-0068": "aprovado na rodada 2026-12-13-r18",
     "ADR:ADR-0070": "aprovado na rodada 2026-12-13-r07 de 07-inicio",
-    "ADR:ADR-0071": "aprovado na rodada 2026-12-24-r03 de 08-tarefas-e-calendario",
+    "ADR:ADR-0071": "aprovado na rodada 2026-12-13-r24",
     "ADR:ADR-0082": "aprovado na rodada 2026-12-17-r28"
   }
 }

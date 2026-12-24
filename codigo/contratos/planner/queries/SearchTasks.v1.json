@@ -1,0 +1,237 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://my-family-pal.com/contracts/planner/queries/SearchTasks.v1.json",
+  "title": "SearchTasks",
+  "description": "Busca no título e na descrição; cada tarefa aparece uma vez, com a próxima data.",
+  "x-contract": {
+    "id": "QRY-SearchTasks",
+    "service": "planner",
+    "route": "GET /api/planner/v1/queries/SearchTasks",
+    "authorization": "qualquer membro da família; dependent com conta (as próprias e as livres)",
+    "requirements": [
+      "RF-TAR-QUADRO-004"
+    ]
+  },
+  "x-assistant": {
+    "exposed": true,
+    "tool": "list_tasks",
+    "confirmation": "none",
+    "description": "Busca no título e na descrição; cada tarefa aparece uma vez, com a próxima data."
+  },
+  "type": "object",
+  "properties": {
+    "params": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "familyId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "description": "Identificador opaco (ULID)."
+        },
+        "text": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 100,
+          "description": "Texto da busca, a partir de 2 caracteres, sem diferenciar maiúsculas nem acentos."
+        },
+        "today": {
+          "type": "string",
+          "format": "date",
+          "description": "Data de hoje no aparelho (AAAA-MM-DD). O serviço aceita até um dia de diferença da data em UTC (ADR-0087)."
+        },
+        "nextToken": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2000,
+          "description": "Continuação da página, opaca."
+        },
+        "versions": {
+          "type": "string",
+          "maxLength": 4000,
+          "pattern": "^[a-z]+/[^/:,]+:[1-9][0-9]{0,9}(,[a-z]+/[^/:,]+:[1-9][0-9]{0,9}){0,49}$",
+          "description": "Pares `<tipo>/<id>:<versão>` separados por vírgula, como vieram em `versions` de commands aceitos (ADR-0078). A query espera só os tipos de documento que lê; enquanto algum estiver atrás na projeção, responde 409 `projection-behind` com `Retry-After`."
+        }
+      },
+      "required": [
+        "familyId",
+        "text",
+        "today"
+      ],
+      "description": "Parâmetros da query string."
+    },
+    "result": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "items": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "seriesId": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 64,
+                "description": "Série da tarefa (ULID)."
+              },
+              "occurrenceKey": {
+                "oneOf": [
+                  {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 200
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "description": "Chave opaca da ocorrência, como veio na leitura (ADR-0087)."
+              },
+              "type": {
+                "type": "string",
+                "enum": [
+                  "routine",
+                  "chore"
+                ],
+                "description": "Rotina ou tarefa doméstica."
+              },
+              "title": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 60,
+                "pattern": "^\\S(.*\\S)?$",
+                "description": "1 a 60 caracteres, sem espaços nas pontas."
+              },
+              "icon": {
+                "oneOf": [
+                  {
+                    "type": "string",
+                    "pattern": "^[a-z][a-z0-9-]*$",
+                    "maxLength": 40
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "description": "Id do ícone do conjunto do app (ex.: `trash`). Sem ele, vale o ícone padrão. Decorativo: o leitor de tela lê só o título."
+              },
+              "assignment": {
+                "oneOf": [
+                  {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {
+                      "kind": {
+                        "const": "members"
+                      },
+                      "memberIds": {
+                        "type": "array",
+                        "items": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 64,
+                          "description": "Membro da família (ULID)."
+                        },
+                        "minItems": 1,
+                        "maxItems": 20,
+                        "uniqueItems": true,
+                        "description": "Uma ocorrência para cada um (RN-TAR-CHORE-014)."
+                      }
+                    },
+                    "required": [
+                      "kind",
+                      "memberIds"
+                    ]
+                  },
+                  {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {
+                      "kind": {
+                        "const": "rotation"
+                      },
+                      "memberIds": {
+                        "type": "array",
+                        "items": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 64,
+                          "description": "Membro da família (ULID)."
+                        },
+                        "minItems": 2,
+                        "maxItems": 20,
+                        "uniqueItems": true,
+                        "description": "Ordem do revezamento; a vez passa a cada ciclo (RN-TAR-CHORE-015)."
+                      }
+                    },
+                    "required": [
+                      "kind",
+                      "memberIds"
+                    ]
+                  },
+                  {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {
+                      "kind": {
+                        "const": "open"
+                      }
+                    },
+                    "required": [
+                      "kind"
+                    ],
+                    "description": "Livre, para quem puder fazer (RN-TAR-CHORE-012)."
+                  }
+                ],
+                "description": "A quem a tarefa cabe."
+              },
+              "nextDate": {
+                "oneOf": [
+                  {
+                    "type": "string",
+                    "format": "date"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "description": "Próxima data, `null` se não houver."
+              }
+            },
+            "required": [
+              "seriesId",
+              "occurrenceKey",
+              "type",
+              "title",
+              "icon",
+              "assignment",
+              "nextDate"
+            ]
+          },
+          "minItems": 0,
+          "maxItems": 50
+        },
+        "nextToken": {
+          "oneOf": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 2000
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Continuação da página, opaca."
+        }
+      },
+      "required": [
+        "items",
+        "nextToken"
+      ]
+    }
+  }
+}

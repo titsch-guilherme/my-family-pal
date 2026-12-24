@@ -18,6 +18,9 @@ export const PT_BR = {
     nutrition: 'Alimentação',
     diary: 'Diário',
   },
+  shell: {
+    loadingModule: (module: string) => `Carregando ${module}…`,
+  },
   foods: {
     skeletonBody: 'Catálogo de alimentos e macros por membro. (esqueleto)',
     empty: 'Nenhum alimento cadastrado',
@@ -74,7 +77,7 @@ export const PT_BR = {
     menuMeals: 'Usar ao gerar o cardápio',
     menuMealsNone: 'Não usado',
     menuMealsTitle: 'Usar no cardápio',
-    menuMealsHint: (name: string) => `O cardápio pode sugerir o ${name} nas refeições marcadas, na medida padrão. Sem nenhuma marcada, ele só entra pelo diário.`,
+    menuMealsHint: (name: string) => `O cardápio pode sugerir ${name} nas refeições marcadas, na medida padrão. Sem nenhuma marcada, ele só entra pelo diário.`,
     menuMealsSaved: 'Refeições do cardápio salvas.',
     editFood: 'Editar alimento',
     dietBadgeVegan: 'Vegano',
@@ -419,6 +422,9 @@ export const EN_US: Texts = {
     foods: 'Foods',
     nutrition: 'Nutrition',
     diary: 'Diary',
+  },
+  shell: {
+    loadingModule: (module: string) => `Loading ${module}…`,
   },
   foods: {
     skeletonBody: 'Food catalog and macros per member. (skeleton)',

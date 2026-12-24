@@ -32,4 +32,4 @@ Requisito: [RF-BKO-ACESSO-007](../../../../01-requisitos-funcionais/05-backoffic
 
 ## Design
 
-[Busca](../../../../05-design/telas/3-aprovado/backoffice/Busca/README.md), [Operadores](../../../../05-design/telas/3-aprovado/backoffice/Operadores/README.md) · componentes do design system: Avatar, Badge, Banner, Button, Card, Chip, DataTable, EmptyState, Field, InlineConfirm, NavigationRail, SegmentedControl, Sheet, Snackbar
+[Busca](../../../../05-design/telas/3-aprovado/backoffice/Busca/README.md), [Operadores](../../../../05-design/telas/3-aprovado/backoffice/Operadores/README.md) · componentes do design system: Avatar, Badge, Banner, Button, Card, Checkbox, Chip, DataTable, EmptyState, Field, NavigationRail, SegmentedControl, Sheet, Snackbar

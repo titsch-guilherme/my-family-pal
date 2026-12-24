@@ -1,0 +1,43 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://my-family-pal.com/contracts/notifications/commands/UnregisterDevice.v1.json",
+  "title": "UnregisterDevice",
+  "description": "Desliga os lembretes neste aparelho; o app chama ao sair da conta.",
+  "x-contract": {
+    "id": "CMD-UnregisterDevice",
+    "service": "notifications",
+    "route": "POST /api/notifications/v1/commands/UnregisterDevice",
+    "authorization": "self",
+    "events": [],
+    "aggregateId": "deviceId",
+    "requirements": [
+      "RF-TAR-LEMBRETE-001"
+    ]
+  },
+  "x-assistant": {
+    "exposed": false,
+    "tool": null,
+    "confirmation": "none",
+    "description": "Desliga os lembretes neste aparelho; o app chama ao sair da conta."
+  },
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "familyId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "description": "Identificador opaco (ULID)."
+    },
+    "deviceId": {
+      "type": "string",
+      "minLength": 8,
+      "maxLength": 64,
+      "description": "Id da instalação, gerado pelo app."
+    }
+  },
+  "required": [
+    "familyId",
+    "deviceId"
+  ]
+}
