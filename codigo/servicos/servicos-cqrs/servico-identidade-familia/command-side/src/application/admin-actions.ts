@@ -1,7 +1,9 @@
-import type { AdminCommandOutput, AuditChange, Reason, Session, TwoStepCommand } from '@mfp/admin-kit/core';
-import * as rules from '../domain/block.ts';
+import type { AdminCommandOutput, AuditChange, AuditTarget, Reason, Session, TwoStepCommand } from '@mfp/admin-kit/core';
 import { Draft } from '../domain/draft.ts';
+import type { MemberRole } from '../domain/model.ts';
+import * as rules from '../domain/operator-rules.ts';
 import type { AccessLog } from '../ports/access-log.ts';
+import type { Snapshot } from '../ports/identity-repository.ts';
 import type { SessionDirectory } from '../ports/sign-in-directory.ts';
 import { loadSnapshot, run, type CommandDeps } from './commands.ts';
 
@@ -18,37 +20,54 @@ export interface FamilyBody {
   readonly familyId: string;
   readonly reason: Reason;
 }
+export interface MemberBody extends FamilyBody {
+  readonly memberId: string;
+}
+export interface InviteBody extends FamilyBody {
+  readonly inviteId: string;
+}
 
 /** How long a sign-in lasts without use: the same 30 days as in the record of the user (query side). */
 const SESSION_MS = 30 * 24 * 60 * 60 * 1000;
 
+type Target = Required<AuditTarget>;
+
 interface Action<TBody, TResult> {
   readonly apply: (draft: Draft, body: TBody, author: rules.BlockAuthor) => void;
-  /** What the operator reads before confirming; `name` is the account's or the family's. */
-  readonly effect: (name: string) => string;
+  /** On what it acts, read once the rules have passed. */
+  readonly target: (body: TBody, before: Snapshot) => Target;
+  /** What the operator reads before confirming. */
+  readonly effect: (name: string, body: TBody, before: Snapshot) => string;
   /** Whether the sessions of the accounts it changes end. */
-  readonly signsOut: boolean;
+  readonly signsOut?: true;
   /** Read before the action takes effect. */
   readonly outcome: (body: TBody) => Promise<{ readonly result: TResult; readonly changes: ReadonlyArray<AuditChange> }>;
 }
 
 const authorOf = ({ operator }: Session, reason: Reason): rules.BlockAuthor => ({ by: operator.name, reasonCategory: reason.category });
 
-const statusChange = (before: 'active' | 'blocked', after: 'active' | 'blocked') => async () => ({ result: {}, changes: [{ field: 'status', before, after }] });
+const changed = (field: string, before: string, after: string) => async () => ({ result: {}, changes: [{ field, before, after }] });
+
+const user = ({ userId }: UserBody, { users }: Snapshot): Target => ({ type: 'user', id: userId, label: users.get(userId)?.displayName ?? userId });
+const family = ({ familyId }: FamilyBody, before: Snapshot): Target => ({ type: 'family', id: familyId, label: before.family?.name ?? familyId });
+const memberIn = (before: Snapshot, memberId: string) => before.family?.members.find((m) => m.memberId === memberId);
+const member = ({ memberId }: MemberBody, before: Snapshot): Target => ({ type: 'member', id: memberId, label: memberIn(before, memberId)?.displayName ?? memberId });
+/** The trail knows no invites: it is about the member who was invited. */
+const invited = ({ inviteId }: InviteBody, before: Snapshot): Target => {
+  const invite = before.family?.invites.find((i) => i.inviteId === inviteId);
+  return { type: 'member', id: invite?.targetMemberId ?? inviteId, label: invite?.invitedName ?? inviteId };
+};
 
 /** Actions of the operators on accounts and families. The preview applies the same rules as the execution, without saving. */
 export const createAdminActions = (deps: AdminActionDeps) => {
   const { repo, clock, ids, sessions, accesses } = deps;
 
-  const action = <TBody extends UserBody | FamilyBody, TResult>({ apply, effect, signsOut, outcome }: Action<TBody, TResult>): TwoStepCommand<TBody, TResult> => ({
+  const action = <TBody extends UserBody | FamilyBody, TResult = object>({ apply, target, effect, signsOut, outcome }: Action<TBody, TResult>): TwoStepCommand<TBody, TResult> => ({
     async preview(body, session) {
       const before = 'userId' in body ? await loadSnapshot(repo, body.userId, '') : await loadSnapshot(repo, undefined, body.familyId);
       apply(new Draft({ now: clock.now(), newId: () => ids.next() }, before.family, before.users), body, authorOf(session, body.reason));
-      const target =
-        'userId' in body
-          ? { type: 'user' as const, id: body.userId, label: before.users.get(body.userId)?.displayName ?? body.userId }
-          : { type: 'family' as const, id: body.familyId, label: before.family?.name ?? body.familyId };
-      return { effect: effect(target.label), target };
+      const about = target(body, before);
+      return { effect: effect(about.label, body, before), target: about };
     },
     async execute(body, session, { ctx, idempotency }): Promise<AdminCommandOutput<TResult>> {
       const { result, changes } = await outcome(body);
@@ -73,45 +92,73 @@ export const createAdminActions = (deps: AdminActionDeps) => {
     },
   });
 
+  const roleChange = (role: MemberRole, before: MemberRole, effect: (name: string) => string) =>
+    action<MemberBody>({
+      apply: (draft, { memberId }) => rules.changeRole(draft, memberId, role),
+      target: member,
+      effect,
+      outcome: changed('role', before, role),
+    });
+
   const countOpenSessions = async (userId: string): Promise<number> => {
-    const [user, used] = await Promise.all([repo.getUser(userId), accesses.listAccesses(userId)]);
+    const [account, used] = await Promise.all([repo.getUser(userId), accesses.listAccesses(userId)]);
     const since = new Date(clock.now().getTime() - SESSION_MS).toISOString();
-    return used.filter(({ lastUsedAt }) => lastUsedAt >= since && lastUsedAt > (user?.sessionsEndedAt ?? '')).length;
+    return used.filter(({ lastUsedAt }) => lastUsedAt >= since && lastUsedAt > (account?.sessionsEndedAt ?? '')).length;
   };
 
   return {
-    blockUser: action<UserBody, object>({
+    blockUser: action<UserBody>({
       apply: (draft, { userId }, author) => rules.blockUser(draft, userId, author),
+      target: user,
       effect: (name) => `${name} perde o acesso e as sessões são encerradas. Nenhum dado é alterado.`,
       signsOut: true,
-      outcome: statusChange('active', 'blocked'),
+      outcome: changed('status', 'active', 'blocked'),
     }),
-    unblockUser: action<UserBody, object>({
+    unblockUser: action<UserBody>({
       apply: (draft, { userId }) => rules.unblockUser(draft, userId),
+      target: user,
       effect: (name) => `${name} pode entrar de novo.`,
-      signsOut: false,
-      outcome: statusChange('blocked', 'active'),
+      outcome: changed('status', 'blocked', 'active'),
     }),
-    blockFamily: action<FamilyBody, object>({
+    blockFamily: action<FamilyBody>({
       apply: (draft, _body, author) => rules.blockFamily(draft, author),
+      target: family,
       effect: (name) => `Todos os membros de ${name} com conta perdem o acesso, e os convites pendentes não podem ser aceitos. Nenhum dado é alterado.`,
       signsOut: true,
-      outcome: statusChange('active', 'blocked'),
+      outcome: changed('status', 'active', 'blocked'),
     }),
-    unblockFamily: action<FamilyBody, object>({
+    unblockFamily: action<FamilyBody>({
       apply: (draft) => rules.unblockFamily(draft),
+      target: family,
       effect: (name) => `Os membros de ${name} podem entrar de novo, exceto quem estiver bloqueado individualmente.`,
-      signsOut: false,
-      outcome: statusChange('blocked', 'active'),
+      outcome: changed('status', 'blocked', 'active'),
     }),
     endUserSessions: action<UserBody, { readonly endedSessions: number }>({
       apply: (draft, { userId }) => rules.endSessions(draft, userId),
+      target: user,
       effect: (name) => `Todos os aparelhos de ${name} pedem um novo login. Esta ação não pode ser desfeita.`,
       signsOut: true,
       async outcome({ userId }) {
         const endedSessions = await countOpenSessions(userId);
         return { result: { endedSessions }, changes: [{ field: 'sessions', before: endedSessions, after: 0 }] };
       },
+    }),
+    revokeInvite: action<InviteBody>({
+      apply: (draft, { inviteId }) => rules.revokeInvite(draft, inviteId),
+      target: invited,
+      effect: (name) => `O link do convite de ${name} deixa de valer.`,
+      outcome: changed('invite', 'pending', 'revoked'),
+    }),
+    promoteMember: roleChange('admin', 'member', (name) => `${name} passa a administrar a família.`),
+    demoteMember: roleChange('member', 'admin', (name) => `${name} volta a ser membro da família.`),
+    removeMember: action<MemberBody>({
+      apply: (draft, { memberId }) => rules.removeMember(draft, memberId),
+      target: member,
+      effect: (name, { memberId }, before) =>
+        memberIn(before, memberId)?.kind === 'dependent'
+          ? `${name} sai da família e os dados do perfil são excluídos. Esta ação não pode ser desfeita.`
+          : `${name} sai da família. A conta continua existindo. Esta ação não pode ser desfeita.`,
+      outcome: changed('membership', 'member', 'removed'),
     }),
   };
 };
