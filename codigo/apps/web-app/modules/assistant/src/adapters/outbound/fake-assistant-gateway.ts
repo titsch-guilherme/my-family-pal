@@ -25,7 +25,7 @@ const STARTS: Readonly<Record<string, AssistantStart>> = {
 };
 
 /** States drawn with the photo button. The other ones have it with the dictation, in the same change of the captures. */
-const takesPhotos = (state: string): boolean => state === '' || /^(foto|receita)/.test(state);
+const takesPhotos = (state: string): boolean => state === '' || /^(foto|receita|treino-recolhido$)/.test(state);
 /** The prototype draws a symbol where the photo of the person goes. */
 export const prototypePhoto = (width: number, height: number, color: string): Blob =>
   new Blob(
