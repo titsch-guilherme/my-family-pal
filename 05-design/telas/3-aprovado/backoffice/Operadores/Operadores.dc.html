@@ -34,6 +34,8 @@
     </nav>
     <main class="bko-main">
       <sc-if value="{{narrow}}"><div class="mfp-banner mfp-banner--warning bko-narrow"><svg class="mfp-banner__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 3 2 21h20zM12 10v4M12 17h.01"></path></svg><div class="mfp-banner__content"><p class="mfp-banner__title">Tela estreita</p><p class="mfp-banner__body">O backoffice foi feito para telas a partir de 1024 px. Abaixo disso as tabelas rolam na horizontal.</p></div></div></sc-if>
+      <sc-if value="{{s.semPermissao}}"><section class="mfp-empty-state" role="alert"><h2 class="mfp-empty-state__title">Seu papel não permite esta ação.</h2></section></sc-if>
+      <sc-if value="{{permitido}}">
       <header class="bko-head"><div><p class="mfp-top-bar__overline">Equipe com acesso ao backoffice</p><h1 class="mfp-text-h1">Operadores</h1></div>
         <button type="button" class="mfp-button mfp-button--primary" onClick="{{toConvidar}}">Convidar operador</button></header>
       <div class="mfp-tabs" role="tablist"><button type="button" class="mfp-tabs__tab" role="tab" aria-selected="{{tOp}}" onClick="{{toLista}}">Pessoas</button><button type="button" class="mfp-tabs__tab" role="tab" aria-selected="{{tCli}}" onClick="{{toClientes}}">Clientes MCP e API</button></div>
@@ -48,11 +50,11 @@
               <button type="button" class="mfp-button mfp-button--text mfp-button--sm" onClick="{{toDes}}">Desativar</button>
             </div></td></tr>
           <tr aria-selected="{{selBia}}"><td>Bia<br><span class="mfp-data-table__muted">bia@my-family-pal.com</span></td><td>{{papelBia}}</td><td>{{fatorBia}}</td><td>hoje, 11:14</td><td><span class="{{biaBadge}}">{{biaSit}}</span></td><td>
-            <div style="display:flex;justify-content:flex-end;white-space:nowrap">
+            <sc-if value="{{acoesBia}}"><div style="display:flex;justify-content:flex-end;white-space:nowrap">
               <button type="button" class="mfp-button mfp-button--text mfp-button--sm" onClick="{{toPapel}}">Mudar papel</button>
               <button type="button" class="mfp-button mfp-button--text mfp-button--sm" onClick="{{toRed}}">Redefinir métodos</button>
               <button type="button" class="mfp-button mfp-button--text mfp-button--sm" onClick="{{toDes}}">Desativar</button>
-            </div></td></tr>
+            </div></sc-if></td></tr>
           <tr><td>Caio<br><span class="mfp-data-table__muted">caio@my-family-pal.com</span></td><td>Curador de catálogo</td><td>Passkey + autenticador</td><td>hoje, 10:31</td><td><span class="mfp-badge mfp-badge--success">Ativo</span></td><td>
             <div style="display:flex;justify-content:flex-end;white-space:nowrap">
               <button type="button" class="mfp-button mfp-button--text mfp-button--sm" onClick="{{toPapel}}">Mudar papel</button>
@@ -84,6 +86,7 @@
             <tr><td>Script de importação</td><td>API</td><td>—</td><td>1 (Caio)</td><td><button type="button" class="mfp-button mfp-button--text mfp-button--sm">Revogar</button></td></tr>
           </tbody></table></div>
         <p class="mfp-text-caption mfp-text-secondary">Cada cliente age sempre como o operador que fez o login, com o papel dele. Não existe chave de serviço com acesso próprio.</p>
+      </sc-if>
       </sc-if>
     </main>
   </div>
@@ -179,14 +182,14 @@ class Component extends DCLogic {
     const st = this.state || {};
     const B = window.mfpBko;
     const theme = st.theme || q.get('theme') || 'system';
-    const STATES = [["lista", "Operadores"], ["convidar", "Convidar operador"], ["convidado", "Convite enviado"], ["mudarPapel", "Mudar papel: confirmação"], ["papelMudado", "Papel mudado"], ["desativar", "Desativar: confirmação"], ["desativado", "Operador desativado"], ["redefinir", "Redefinir métodos: confirmação"], ["redefinido", "Métodos redefinidos"], ["clientes", "Clientes MCP e API"]];
+    const STATES = [["lista", "Operadores"], ["convidar", "Convidar operador"], ["convidado", "Convite enviado"], ["mudarPapel", "Mudar papel: confirmação"], ["papelMudado", "Papel mudado"], ["desativar", "Desativar: confirmação"], ["desativado", "Operador desativado"], ["redefinir", "Redefinir métodos: confirmação"], ["redefinido", "Métodos redefinidos"], ["clientes", "Clientes MCP e API"], ["semPermissao", "Sem permissão (Suporte)"]];
     const state = st.state || q.get('state') || STATES[0][0];
     const s = {}; STATES.forEach(([id]) => { s[id] = id === state; });
-    const papel = 'admin';
+    const papel = s.semPermissao ? 'suporte' : 'admin';
     const set = (o) => this.setState(o);
     const go = (id) => () => this.setState({ state: id });
-    const v = { nav: B.nav('operadores', 'admin'), op: B.op('admin'),
-      showOps: !s.clientes, tOp: String(!s.clientes), tCli: String(!!s.clientes),
+    const v = { nav: B.nav('operadores', papel), op: B.op(papel),
+      permitido: !s.semPermissao, acoesBia: !s.desativado, showOps: !s.clientes, tOp: String(!s.clientes), tCli: String(!!s.clientes),
       papelBia: s.papelMudado ? 'Suporte, Curador de catálogo' : 'Suporte', selBia: String(s.mudarPapel || s.desativar || s.papelMudado || s.desativado || s.redefinir || s.redefinido), fatorBia: s.redefinido ? 'Pendente' : 'Passkey + autenticador',
       biaBadge: s.desativado ? 'mfp-badge' : (s.redefinido ? 'mfp-badge mfp-badge--warning' : 'mfp-badge mfp-badge--success'), biaSit: s.desativado ? 'Desativado' : (s.redefinido ? 'Convite enviado' : 'Ativo'),
       snack: ({ convidado: 'Convite enviado para dani@my-family-pal.com.', papelMudado: 'Papéis de Bia: Suporte, Curador de catálogo.', desativado: 'O acesso de Bia foi desativado e as sessões terminaram.', redefinido: 'Os métodos de Bia foram redefinidos. O convite novo vale 72 horas.' })[state] || '',

@@ -240,7 +240,7 @@ Cenário: MCP lista só as ferramentas do papel
 |---|---|---|---|---|
 | C01 Frontend esconde o que o papel não permite | — | admin | admin | admin |
 | C02 API recusa mesmo sem a tela | mcp | admin | admin | admin |
-| C03 MCP lista só as ferramentas do papel | — | admin | admin | admin |
+| C03 MCP lista só as ferramentas do papel | mcp | — | — | admin |
 
 ### RF-BKO-ACESSO-008 — Recuperar o acesso quando perde a passkey
 

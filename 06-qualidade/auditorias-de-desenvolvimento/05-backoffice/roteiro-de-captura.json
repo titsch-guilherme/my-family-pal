@@ -1,5 +1,5 @@
 {
-  "descricao": "O que capturar do backoffice (web-admin-app). As rotas usam os dados de exemplo do build local (`?state=` escolhe o caso) e só existem nele (ADR-0067). Só `expanded` e `large`: o painel não tem layout próprio para telas estreitas. O módulo ainda não tem código; a rota é conferida na implementação de cada capacidade. Nas capturas de Operadores, `prototipo_ocultar` tira do protótipo o que ainda não foi construído (Lotes, Trilha e a aba Clientes MCP e API) e, no estado desativado, as ações da linha (DEC-1203): tirar cada seletor quando a área dele for entregue.",
+  "descricao": "O que capturar do backoffice (web-admin-app). As rotas usam os dados de exemplo do build local (`?state=` escolhe o caso) e só existem nele (ADR-0067). Só `expanded` e `large`: o painel não tem layout próprio para telas estreitas. O módulo ainda não tem código; a rota é conferida na implementação de cada capacidade. Nas capturas de Operadores, `prototipo_ocultar` tira do protótipo o que ainda não foi construído (Lotes, Trilha e a aba Clientes MCP e API): tirar cada seletor quando a área dele for entregue. O código do autenticador não tem captura: a página é do login gerenciado do Cognito (DEC-1201).",
   "capturas": [
     {
       "id": "bko-busca-resultados",
@@ -72,11 +72,9 @@
       "tela": "Busca",
       "estado": "leitura",
       "rfs": [
-        "RF-BKO-ACESSO-007"
+        "RF-BKO-VISAO-001"
       ],
-      "criterios": [
-        "RF-BKO-ACESSO-007:C01"
-      ],
+      "criterios": [],
       "descricao": "Papel Leitura",
       "plataformas": [
         "web"
@@ -266,28 +264,6 @@
       }
     },
     {
-      "id": "bko-entrar-codigo-reserva",
-      "tela": "Entrar",
-      "estado": "codigoReserva",
-      "rfs": [
-        "RF-BKO-ACESSO-008"
-      ],
-      "criterios": [
-        "RF-BKO-ACESSO-008:C01"
-      ],
-      "descricao": "Código do autenticador (reserva)",
-      "plataformas": [
-        "web"
-      ],
-      "web": {
-        "rota": "sign-in?state=codigoReserva",
-        "tamanhos": [
-          "expanded",
-          "large"
-        ]
-      }
-    },
-    {
       "id": "bko-entrar-recuperar",
       "tela": "Entrar",
       "estado": "recuperar",
@@ -303,10 +279,23 @@
         "web"
       ],
       "web": {
-        "rota": "sign-in?state=recuperar",
+        "rota": "",
         "tamanhos": [
           "expanded",
           "large"
+        ],
+        "passos": [
+          {
+            "sessao": {
+              "mfp.dev-session.signed-out": "1"
+            }
+          },
+          {
+            "ir": "auth/sign-in"
+          },
+          {
+            "clicar": "Perdi minha passkey"
+          }
         ]
       }
     },
@@ -1396,8 +1385,7 @@
       "tela": "Operadores",
       "estado": "lista",
       "rfs": [
-        "RF-BKO-ACESSO-006",
-        "RF-BKO-ACESSO-007"
+        "RF-BKO-ACESSO-006"
       ],
       "criterios": [],
       "descricao": "Operadores",
@@ -1428,8 +1416,7 @@
       "tela": "Operadores",
       "estado": "convidar",
       "rfs": [
-        "RF-BKO-ACESSO-006",
-        "RF-BKO-ACESSO-007"
+        "RF-BKO-ACESSO-006"
       ],
       "criterios": [],
       "descricao": "Convidar operador",
@@ -1724,8 +1711,7 @@
       "prototipo_ocultar": [
         ".mfp-nav-rail__item[href*=\"Lotes\"]",
         ".mfp-nav-rail__item[href*=\"Trilha\"]",
-        ".mfp-tabs__tab:nth-child(2)",
-        "tr[aria-selected=\"true\"] .mfp-button"
+        ".mfp-tabs__tab:nth-child(2)"
       ]
     },
     {
@@ -1815,6 +1801,45 @@
         ".mfp-nav-rail__item[href*=\"Lotes\"]",
         ".mfp-nav-rail__item[href*=\"Trilha\"]",
         ".mfp-tabs__tab:nth-child(2)"
+      ]
+    },
+    {
+      "id": "bko-operadores-sem-permissao",
+      "tela": "Operadores",
+      "estado": "semPermissao",
+      "rfs": [
+        "RF-BKO-ACESSO-006",
+        "RF-BKO-ACESSO-007"
+      ],
+      "criterios": [
+        "RF-BKO-ACESSO-006:C05",
+        "RF-BKO-ACESSO-007:C01",
+        "RF-BKO-ACESSO-007:C02"
+      ],
+      "descricao": "Suporte abre o endereço de Operadores",
+      "plataformas": [
+        "web"
+      ],
+      "web": {
+        "rota": "",
+        "passos": [
+          {
+            "sessao": {
+              "mfp.fake.operator-access": "support"
+            }
+          },
+          {
+            "ir": "operators"
+          }
+        ],
+        "tamanhos": [
+          "expanded",
+          "large"
+        ]
+      },
+      "prototipo_ocultar": [
+        ".mfp-nav-rail__item[href*=\"Lotes\"]",
+        ".mfp-nav-rail__item[href*=\"Trilha\"]"
       ]
     },
     {

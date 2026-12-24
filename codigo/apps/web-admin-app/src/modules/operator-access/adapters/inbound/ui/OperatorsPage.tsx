@@ -68,7 +68,7 @@ function RolesCard() {
   );
 }
 
-/** RF-BKO-ACESSO-006 and -008: who has access to the backoffice. The tab of the MCP and API clients comes with RF-BKO-MCP-007. */
+/** RF-BKO-ACESSO-006 and -008: who has access to the backoffice. The tab of the MCP and API clients comes with the MCP server. */
 export function OperatorsPage() {
   const { pathname } = useLocation();
   const [params, setParams] = useSearchParams();

@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-// Operadores (RF-BKO-ACESSO-006, -007, -008): the management API is the only simulated part.
+// Operadores: the management API is the only simulated part.
 import { createDevSessionProvider } from '@mfp/web-auth/local';
 import { cleanup, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
@@ -190,7 +190,7 @@ describe('managing the operators', () => {
   });
 });
 
-describe('recent passkey', () => {
+describe('recent passkey (RN-BKO-ACESSO-005)', () => {
   const away = () => {
     const session = createDevSessionProvider();
     const signIn = vi.spyOn(session, 'signIn').mockResolvedValue(undefined as never);
@@ -202,7 +202,7 @@ describe('recent passkey', () => {
     await userEvent.click(dialog.getByRole('button', { name: 'Desativar' }));
   };
 
-  it('[RF-BKO-ACESSO-004] C01 Excluir conta pede a passkey: signs in again before executing, then finishes the action by itself', async () => {
+  it('signs in again before executing, then finishes the action by itself', async () => {
     const { answer, calls } = api({ passkeyAsked: true });
     const { session, signIn } = away();
     await open('/operators', answer, session);
@@ -218,7 +218,7 @@ describe('recent passkey', () => {
     expect(calls.slice(1).map((c) => c.body)).toEqual([{ operatorId: 'op_bia', reason: { category: 'other', text: 'Saiu' }, confirmationId: 'conf-0001' }]);
   });
 
-  it('[RF-BKO-ACESSO-004] C01 Excluir conta pede a passkey: the action the operator gave up on does not run later', async () => {
+  it('the action the operator gave up on does not run later', async () => {
     const { answer, calls } = api({ passkeyAsked: true });
     await open('/operators', answer, away().session);
     await deactivateBia();
@@ -234,7 +234,7 @@ describe('recent passkey', () => {
     expect(calls).toHaveLength(1);
   });
 
-  it('[RF-BKO-ACESSO-004] C02 Reautenticação recente: executes without a new sign-in', async () => {
+  it('with a recent passkey, executes without a new sign-in', async () => {
     const { answer, calls } = api();
     const { session, signIn } = away();
     await open('/operators', answer, session);
@@ -259,6 +259,17 @@ describe('areas by role', () => {
     expect(await menuOf(['support'])).toEqual(['Busca', 'Catálogo', 'Uso do assistente']);
     expect(await menuOf(['catalog-curator'])).toEqual(['Catálogo']);
     expect(await menuOf(['catalog-curator', 'read-only'])).toEqual(['Busca', 'Catálogo', 'Uso do assistente']);
+  });
+
+  it('[RF-BKO-ACESSO-007] C02 API recusa mesmo sem a tela: a role taken away meanwhile shows the refusal, and nothing changes', async () => {
+    const { answer, calls } = api({ preview: () => problem(403, 'role_not_allowed') });
+    await open('/operators', answer);
+    const dialog = await act('Desativar', 'Bia');
+    await userEvent.type(dialog.getByRole('textbox', { name: 'Motivo' }), 'x');
+    await userEvent.click(dialog.getByRole('button', { name: 'Desativar' }));
+    expect((await dialog.findByRole('alert')).textContent).toContain('Seu papel não permite esta ação.');
+    expect(calls).toHaveLength(1);
+    expect((await row('Bia')).textContent).toContain('Ativo');
   });
 
   it('[RF-BKO-ACESSO-006] C05 Sem permissão: the area is not in the menu and its address refuses', async () => {

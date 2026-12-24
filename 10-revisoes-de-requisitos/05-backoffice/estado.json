@@ -1,6 +1,6 @@
 {
   "modulo": "05-backoffice",
-  "atualizado": "2026-12-24T02:39:18",
+  "atualizado": "2026-12-24T02:57:24",
   "itens": {
     "MOD:05-backoffice": {
       "tipo": "MOD",
@@ -4119,6 +4119,12 @@
         "em": "2026-12-24T02:39:18",
         "confirmado_por": "Guilherme, thread Implementar o módulo do backoffice, 2026-12-24 02:38 UTC"
       }
+    },
+    {
+      "rodada": "2026-12-24-r13",
+      "gerada_em": "2026-12-24T02:57:23",
+      "itens": 191,
+      "registrada_em": null
     }
   ],
   "auditorias": [

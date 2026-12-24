@@ -66,7 +66,7 @@ describe('sign-in', () => {
     expect(url.searchParams.has('login_hint')).toBe(false);
   });
 
-  it('tells who lost the passkey to sign in with the authenticator', async () => {
+  it('[RF-BKO-ACESSO-008] C01 Entrar com o método de reserva e trocar a passkey: who lost the passkey signs in with the authenticator', async () => {
     const { session, page } = operatorsPool();
     await open('/', () => operator(['support']), session);
     await userEvent.click(await screen.findByRole('button', { name: 'Perdi minha passkey' }));
@@ -75,6 +75,14 @@ describe('sign-in', () => {
     await userEvent.click(screen.getByRole('button', { name: 'Perdi minha passkey' }));
     await userEvent.click(screen.getByRole('button', { name: 'Tenho o autenticador' }));
     expect((await page()).pathname).toBe('/oauth2/authorize');
+  });
+
+  it('[RF-BKO-ACESSO-008] C03 Sem autoatendimento: without both methods, only an administrator gives the access back', async () => {
+    await open('/', () => operator(['support']), createDevSessionProvider({ autoSignIn: false }));
+    expect((await screen.findByRole('heading', { name: 'Entrar' })).ownerDocument.body.textContent).not.toMatch(/senha/i);
+    await userEvent.click(screen.getByRole('button', { name: 'Perdi minha passkey' }));
+    expect(document.body.textContent).toContain('Não existe recuperação por e-mail nem por senha.');
+    expect(screen.getAllByRole('button').map((b) => b.textContent)).toEqual(['Tenho o autenticador', 'Voltar para a passkey']);
   });
 
   it('[RF-BKO-ACESSO-001] C04 Página de login de outro pool: no family sign-in on the screen', async () => {
