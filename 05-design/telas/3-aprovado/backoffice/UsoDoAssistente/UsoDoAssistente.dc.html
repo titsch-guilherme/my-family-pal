@@ -69,8 +69,8 @@
           <thead><tr><th scope="col">Família</th><th scope="col" class="mfp-data-table__num">Uso do teto</th><th scope="col">Teto</th><th scope="col">Situação</th></tr></thead>
           <tbody>
             <tr><td><a class="mfp-data-table__row-link" href="../FichaFamilia/FichaFamilia.dc.html">Família Souza</a></td><td class="mfp-data-table__num">100%</td><td>padrão</td><td><span class="mfp-badge mfp-badge--warning">Indisponível até 01/01</span></td></tr>
-            <sc-if value="{{ate80}}"><tr><td><a class="mfp-data-table__row-link" href="../FichaFamilia/FichaFamilia.dc.html">Família de Guilherme</a></td><td class="mfp-data-table__num">82%</td><td>padrão</td><td><span class="mfp-badge mfp-badge--success">Disponível</span></td></tr></sc-if>
-            <sc-if value="{{todas}}"><tr><td><a class="mfp-data-table__row-link" href="../FichaFamilia/FichaFamilia.dc.html">Família Andrade</a></td><td class="mfp-data-table__num">41%</td><td>exceção USD 8,00</td><td><span class="mfp-badge mfp-badge--info">Com exceção</span></td></tr></sc-if>
+            <tr style="{{trAte80}}"><td><a class="mfp-data-table__row-link" href="../FichaFamilia/FichaFamilia.dc.html">Família de Guilherme</a></td><td class="mfp-data-table__num">82%</td><td>padrão</td><td><span class="mfp-badge mfp-badge--success">Disponível</span></td></tr>
+            <tr style="{{trTodas}}"><td><a class="mfp-data-table__row-link" href="../FichaFamilia/FichaFamilia.dc.html">Família Andrade</a></td><td class="mfp-data-table__num">41%</td><td>exceção USD 8,00</td><td><span class="mfp-badge mfp-badge--info">Com exceção</span></td></tr>
           </tbody></table></div>
       </sc-if>
 
@@ -106,10 +106,10 @@
       </sc-if>
       <sc-if value="{{configAny}}">
         <section class="mfp-card"><h2 class="mfp-card__title">Histórico</h2>
-          <div class="mfp-data-table__wrap" style="margin-top:8px"><table class="mfp-data-table mfp-data-table--compact"><thead><tr><th scope="col">Quando</th><th scope="col">Mudança</th><th scope="col">Motivo</th><th scope="col">Por</th><th scope="col">Canal</th><sc-if value="{{edita}}"><th scope="col">Ação</th></sc-if></tr></thead><tbody>
-            <sc-if value="{{s.salvo}}"><tr><td>13/12/2026, 12:40</td><td>Teto padrão <span class="mfp-data-table__diff-old">3,00</span> → <span class="mfp-data-table__diff-new">2,00</span></td><td>Custo do mês acima do orçamento</td><td>Rafa</td><td>web</td><td><button type="button" class="mfp-button mfp-button--text mfp-button--sm" style="white-space:nowrap">Voltar a 3,00</button></td></tr></sc-if>
-            <tr><td>01/12/2026, 10:00</td><td>Teto padrão <span class="mfp-data-table__diff-old">2,00</span> → <span class="mfp-data-table__diff-new">3,00</span></td><td>lançamento do modo treino</td><td>Rafa</td><td>web</td><sc-if value="{{edita}}"><td><button type="button" class="mfp-button mfp-button--text mfp-button--sm" style="white-space:nowrap" onClick="{{toConfig}}">Voltar a 2,00</button></td></sc-if></tr>
-            <tr><td>20/11/2026, 10:00</td><td>Duração <span class="mfp-data-table__diff-old">45</span> → <span class="mfp-data-table__diff-new">60</span></td><td>respostas longas cortadas</td><td>Rafa</td><td>web</td><sc-if value="{{edita}}"><td><button type="button" class="mfp-button mfp-button--text mfp-button--sm" style="white-space:nowrap" onClick="{{toConfig}}">Voltar a 45</button></td></sc-if></tr>
+          <div class="mfp-data-table__wrap" style="margin-top:8px"><table class="mfp-data-table mfp-data-table--compact"><thead><tr><th scope="col">Quando</th><th scope="col">Mudança</th><th scope="col">Motivo</th><th scope="col">Por</th><th scope="col">Canal</th><th scope="col" style="{{tdAcao}}">Ação</th></tr></thead><tbody>
+            <tr style="{{trSalvo}}"><td>13/12/2026, 12:40</td><td>Teto padrão <span class="mfp-data-table__diff-old">3,00</span> → <span class="mfp-data-table__diff-new">2,00</span></td><td>Custo do mês acima do orçamento</td><td>Rafa</td><td>web</td><td><button type="button" class="mfp-button mfp-button--text mfp-button--sm" style="white-space:nowrap">Voltar a 3,00</button></td></tr>
+            <tr><td>01/12/2026, 10:00</td><td>Teto padrão <span class="mfp-data-table__diff-old">2,00</span> → <span class="mfp-data-table__diff-new">3,00</span></td><td>lançamento do modo treino</td><td>Rafa</td><td>web</td><td style="{{tdAcao}}"><button type="button" class="mfp-button mfp-button--text mfp-button--sm" style="white-space:nowrap" onClick="{{toConfig}}">Voltar a 2,00</button></td></tr>
+            <tr><td>20/11/2026, 10:00</td><td>Duração <span class="mfp-data-table__diff-old">45</span> → <span class="mfp-data-table__diff-new">60</span></td><td>respostas longas cortadas</td><td>Rafa</td><td>web</td><td style="{{tdAcao}}"><button type="button" class="mfp-button mfp-button--text mfp-button--sm" style="white-space:nowrap" onClick="{{toConfig}}">Voltar a 45</button></td></tr>
           </tbody></table></div>
         </section>
       </sc-if>
@@ -272,7 +272,9 @@ class Component extends DCLogic {
       ['remove_member', 'reforçada', '3', '67%', true]
     ].map(([nome, nivel, cartoes, pct, topo]) => ({ nome, nivel, cartoes, pct, topo, rever: nome === 'delete_diary_entry', exigida: adm && exigida && nome === 'log_food', sobe: adm && !topo && !(exigida && nome === 'log_food'), exigir: go('exigirConfirmacao') }));
     const niveis = [['simple', 'Simples', 'Um cartão com o que vai mudar'], ['reinforced', 'Reforçada', 'O impacto e um botão com o nome da ação. Pelo MCP, a ferramenta deixa de executar']].map(([id, label, sub]) => ({ label, sub, on: id === nivelSel, pick: () => set({ nivel: id }) }));
-    const v = { faixas, configAny, nav: B.nav('uso', papelEf), op: B.op(papelEf),
+    // Dentro de tabela, o que some usa `display`: aberto por arquivo, o navegador tira <sc-if> de dentro de <table>.
+    const mostra = (on) => on ? '' : 'display:none';
+    const v = { trAte80: mostra(filtro !== 'limite'), trTodas: mostra(filtro === 'todas'), trSalvo: mostra(s.salvo), tdAcao: mostra(edita), faixas, configAny, nav: B.nav('uso', papelEf), op: B.op(papelEf),
       edita, previa, semPrevia: !previa, tetoOk: !s.foraDaFaixa, tetoInv: String(!!s.foraDaFaixa), tetoCls: 'mfp-field mfp-field--unit' + (s.foraDaFaixa ? ' mfp-field--error' : ''),
       tetoAjuda: 'Entre 0,50 e 20,00. Hoje: USD ' + (s.salvo ? '2,00 · Rafa, 13/12/2026' : '3,00 · Rafa, 01/12/2026'), ferramentas: s.impactoLimite ? '10' : '8',
       teto: s.impacto || s.salvo ? '2,00' : s.impactoSobe ? '4,00' : s.foraDaFaixa ? '0,00' : '3,00', motivo: s.impacto ? 'Custo do mês acima do orçamento' : s.impactoSobe || s.impactoLimite || s.foraDaFaixa ? 'calibração após 30 dias' : '',

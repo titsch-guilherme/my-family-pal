@@ -4,20 +4,20 @@ status: gerado
 rf: RF-BKO-USOIA-006
 deriva_de: [01-requisitos-funcionais/05-backoffice/capacidades/uso-do-assistente]
 afeta: [web-admin-app]
-atualizado: 2026-12-23
+atualizado: 2026-12-24
 ---
 
 # RF-BKO-USOIA-006 — Histórico das mudanças de parâmetro e volta ao valor anterior
 
 _Gerado por `11-especificacoes/_ferramentas/especificacao.py`; não edite à mão._
 
-Requisito: [RF-BKO-USOIA-006](../../../../01-requisitos-funcionais/05-backoffice/capacidades/uso-do-assistente/historias-de-usuario/README.md#rf-bko-usoia-006--histórico-das-mudanças-de-parâmetro-e-volta-ao-valor-anterior) · capacidade `uso-do-assistente` · revisão: aprovado em 2026-12-13-r01 · registro de validação: `06-qualidade/validacoes/05-backoffice/uso-do-assistente/RF-BKO-USOIA-006.md`
+Requisito: [RF-BKO-USOIA-006](../../../../01-requisitos-funcionais/05-backoffice/capacidades/uso-do-assistente/historias-de-usuario/README.md#rf-bko-usoia-006--histórico-das-mudanças-de-parâmetro-e-volta-ao-valor-anterior) · capacidade `uso-do-assistente` · revisão: aprovado em 2026-12-24-r40 · registro de validação: `06-qualidade/validacoes/05-backoffice/uso-do-assistente/RF-BKO-USOIA-006.md`
 
 ## Specs por componente
 
 | Componente | Spec | Status | Prontidão |
 |---|---|---|---|
-| `web-admin-app` | [web-admin-app.md](web-admin-app.md) | a fazer | pronta |
+| `web-admin-app` | [web-admin-app.md](web-admin-app.md) | a atualizar | pronta |
 
 ## Contratos (costura entre componentes)
 

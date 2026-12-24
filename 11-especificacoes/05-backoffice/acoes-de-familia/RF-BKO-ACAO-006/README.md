@@ -4,7 +4,7 @@ status: gerado
 rf: RF-BKO-ACAO-006
 deriva_de: [01-requisitos-funcionais/05-backoffice/capacidades/acoes-de-familia]
 afeta: [servico-identidade-familia, web-admin-app]
-atualizado: 2026-12-23
+atualizado: 2026-12-24
 ---
 
 # RF-BKO-ACAO-006 — Remover membro da família

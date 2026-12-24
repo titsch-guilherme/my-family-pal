@@ -2237,6 +2237,20 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "2b9e4238486c648a"
+        },
+        {
+          "rodada": "2026-12-24-r40",
+          "data": "2026-12-24",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-1440: o desenho aprovado não muda",
+          "divergencias": [
+            "DIV-1442"
+          ],
+          "hash": "f7a03c02ce994bed",
+          "hash_anterior": "2b9e4238486c648a",
+          "feedback": "correção mecânica (DEC-1440: o desenho aprovado não muda); DIV-1442"
         }
       ],
       "decisao": "aprovado",
@@ -2244,7 +2258,7 @@
       "data": "2026-12-24",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "2b9e4238486c648a",
+      "hash": "f7a03c02ce994bed",
       "rfs_hash": {
         "RF-BKO-MCPMEM-003": "1753531332810713",
         "RF-BKO-USOIA-001": "2a5169db0b06053c",

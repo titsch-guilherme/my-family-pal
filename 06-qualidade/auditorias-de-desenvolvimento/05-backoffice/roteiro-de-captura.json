@@ -2048,6 +2048,9 @@
           },
           {
             "desfocar": true
+          },
+          {
+            "topo": true
           }
         ],
         "tamanhos": [
@@ -2103,6 +2106,9 @@
           },
           {
             "desfocar": true
+          },
+          {
+            "topo": true
           }
         ],
         "tamanhos": [
@@ -2158,6 +2164,9 @@
           },
           {
             "desfocar": true
+          },
+          {
+            "topo": true
           }
         ],
         "tamanhos": [
@@ -2213,6 +2222,9 @@
           },
           {
             "desfocar": true
+          },
+          {
+            "topo": true
           }
         ],
         "tamanhos": [
@@ -2276,6 +2288,9 @@
           },
           {
             "desfocar": true
+          },
+          {
+            "topo": true
           }
         ],
         "tamanhos": [

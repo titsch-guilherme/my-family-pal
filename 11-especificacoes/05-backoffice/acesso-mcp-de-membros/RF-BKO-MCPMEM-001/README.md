@@ -4,7 +4,7 @@ status: gerado
 rf: RF-BKO-MCPMEM-001
 deriva_de: [01-requisitos-funcionais/05-backoffice/capacidades/acesso-mcp-de-membros]
 afeta: [servico-identidade-familia, web-admin-app]
-atualizado: 2026-12-23
+atualizado: 2026-12-24
 ---
 
 # RF-BKO-MCPMEM-001 — Liberar o MCP para um membro
