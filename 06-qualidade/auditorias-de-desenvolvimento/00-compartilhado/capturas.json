@@ -2588,9 +2588,9 @@
       "tema": "claro",
       "descricao": "Primeira vez no aparelho: o esqueleto da lista de membros; a captura sai com \"reduzir movimento\" ligado, para o brilho não mudar a imagem",
       "roteiro": "dados-primeira-vez",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4600: servidor desta worktree (pid 89231)",
-      "sha": "98bf07f14",
-      "capturado_em": "2026-12-20T02:08:24",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 30034)",
+      "sha": "d379892fd",
+      "capturado_em": "2026-12-24T13:00:27",
       "origem": "playwright"
     },
     {
@@ -2632,9 +2632,9 @@
       "tema": "claro",
       "descricao": "Primeira vez no aparelho: o esqueleto da lista de membros; a captura sai com \"reduzir movimento\" ligado, para o brilho não mudar a imagem",
       "roteiro": "dados-primeira-vez",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4600: servidor desta worktree (pid 89231)",
-      "sha": "98bf07f14",
-      "capturado_em": "2026-12-20T02:08:29",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 30034)",
+      "sha": "d379892fd",
+      "capturado_em": "2026-12-24T13:00:33",
       "origem": "playwright"
     },
     {
