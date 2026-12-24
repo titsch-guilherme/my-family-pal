@@ -320,6 +320,22 @@ export const TEXTS = {
       "Alterar registro"
     ]
   },
+  "exercises.addVideo": {
+    "en-US": [
+      "Add video"
+    ],
+    "pt-BR": [
+      "Adicionar vídeo"
+    ]
+  },
+  "exercises.changeVideo": {
+    "en-US": [
+      "Change video"
+    ],
+    "pt-BR": [
+      "Trocar vídeo"
+    ]
+  },
   "exercises.createTitle": {
     "en-US": [
       "New family exercise"
@@ -368,6 +384,14 @@ export const TEXTS = {
       "Editar exercício"
     ]
   },
+  "exercises.familyVideo": {
+    "en-US": [
+      "Family video"
+    ],
+    "pt-BR": [
+      "Vídeo da família"
+    ]
+  },
   "exercises.metric1rm": {
     "en-US": [
       "Estimated 1RM"
@@ -398,6 +422,14 @@ export const TEXTS = {
     ],
     "pt-BR": [
       "Maior volume"
+    ]
+  },
+  "exercises.removeVideo": {
+    "en-US": [
+      "Remove video"
+    ],
+    "pt-BR": [
+      "Tirar vídeo"
     ]
   },
   "family.addDependent": {
