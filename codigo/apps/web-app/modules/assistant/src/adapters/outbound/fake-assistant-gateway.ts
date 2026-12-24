@@ -106,7 +106,7 @@ export const PROTOTYPE_CONVERSATIONS: Readonly<Record<string, Conversation>> = {
       ...exchange('plano', 'academia completa', 'complete', PLAN_READY, strengthPlan({ items: WHOLE_PLAN })).messages,
     ],
   },
-  ajustar: exchange('ajustar', PLAN, 'complete', PLAN_READY, strengthPlan({ items: WHOLE_PLAN })),
+  ajustar: exchange('ajustar', PLAN, 'complete', PLAN_READY, strengthPlan()),
   'plano-ajustado': {
     conversationId: 'conv-plano-ajustado',
     messages: [
