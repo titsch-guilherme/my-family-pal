@@ -185,6 +185,7 @@ struct MenuWeekView: View {
         MfpCluster(spacing: MfpSpace.s2) {
             ForEach(MenuRules.weekDays(s.weekStart), id: \.self) { d in MfpChip(MFmt.dayChip(d), selected: d == s.day, check: false) { model.selectDay(d) } }
         }
+        .accessibilityElement(children: .contain) // without it the label replaces the chips (DIV-1308)
         .accessibilityLabel(T.menuDay)
         if s.past {
             // A past week is for consulting what was served: the day chips and the meals, without the coverage or adjusting

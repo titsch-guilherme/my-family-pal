@@ -149,6 +149,10 @@ enum DiaryFmt {
     }
 
     /// One line per macro the target defines (RN-ALI-MACRO-002: a partial target shows only its macros).
+    static func hasTarget(_ targets: Targets?) -> Bool {
+        targets.map { $0.effectiveKcal != nil || $0.carbsG != nil || $0.proteinG != nil || $0.fatG != nil } ?? false
+    }
+
     static func macroLines(_ targets: Targets?, _ totals: Macros) -> [MacroLine] {
         guard let t = targets else { return [] }
         return [

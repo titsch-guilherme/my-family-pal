@@ -3,10 +3,11 @@ name: "[RF-ALI-CARDAPIO-001][RF-ALI-CARDAPIO-002][RF-ALI-CARDAPIO-003][RF-ALI-CA
 tags:
   - 02-alimentacao
   - and
+  - ios
 onFlowComplete:
   - runScript: ../../scripts/limpeza.js
 ---
-# Jornada 06 — O cardápio da semana da família (módulo 02, Android). Caixa preta contra dev (ADR-0066): uma conta de
+# Jornada 06 — O cardápio da semana da família (módulo 02, Android e iPhone). Caixa preta contra dev (ADR-0066): uma conta de
 # teste vazia cria a família, tenta gerar sem receitas, cadastra cinco, gera sem meta e com meta, ajusta refeições, anda
 # entre semanas, repete a semana e gera de novo com dieta e alergia. Nada é simulado. Porte da jornada web 02/06.
 # 
@@ -166,9 +167,9 @@ onFlowComplete:
 - runFlow: ../../subflows/ajustar-ultima-refeicao.yaml
 - assertVisible: "Marina Teste, 1 porção"
 - runFlow: ../../subflows/voltar.yaml
-- extendedWaitUntil:
-    visible: "Jantar"
-    timeout: 15000
+- scrollUntilVisible:
+    element: "Jantar"
+    direction: DOWN
 - scrollUntilVisible:
     element: "Semana anterior"
     direction: UP
@@ -202,6 +203,15 @@ onFlowComplete:
     visible: "Meta diária"
     timeout: 20000
 - runFlow: ../../subflows/voltar.yaml
+# No iPhone a meta abre na seção Diário, e voltar fica nela.
+- runFlow:
+    when:
+      platform: iOS
+    commands:
+      - extendedWaitUntil:
+          visible: "Resumo do dia"
+          timeout: 15000
+      - tapOn: "Cardápio"
 - extendedWaitUntil:
     visible: "Ninguém da família tem meta"
     timeout: 20000
@@ -214,9 +224,9 @@ onFlowComplete:
     timeout: 15000
 - tapOn: "Gerar cardápio"
 - extendedWaitUntil:
-    visible: "Substituir o rascunho atual"
+    visible: "Substituir o rascunho atual.*"
     timeout: 15000
-- assertVisible: "O rascunho de agora é descartado\\."
+- assertVisible: ".*O rascunho de agora é descartado\\."
 - tapOn: "Fechar"
 - extendedWaitUntil:
     visible: "Ninguém da família tem meta"
@@ -233,7 +243,7 @@ onFlowComplete:
     timeout: 15000
 - tapOn: "Gerar cardápio"
 - extendedWaitUntil:
-    visible: "Substituir o rascunho atual"
+    visible: "Substituir o rascunho atual.*"
     timeout: 15000
 - tapOn: "Gerar"
 - extendedWaitUntil:
@@ -327,9 +337,9 @@ onFlowComplete:
     element: "Calculadas pela meta de cada um\\..*"
     direction: DOWN
 - runFlow: ../../subflows/voltar.yaml
-- extendedWaitUntil:
-    visible: "Banana amassada"
-    timeout: 15000
+- scrollUntilVisible:
+    element: "Banana amassada"
+    direction: DOWN
 
 # Trocar a receita do jantar recalcula a porção e a cobertura (CARDAPIO-004 C01).
 - scrollUntilVisible:
@@ -420,9 +430,9 @@ onFlowComplete:
     element: "ajustada à mão"
     direction: DOWN
 - runFlow: ../../subflows/voltar.yaml
-- extendedWaitUntil:
-    visible: "Jantar"
-    timeout: 15000
+- scrollUntilVisible:
+    element: "Jantar"
+    direction: DOWN
 
 # Receita de lanche no almoço: avisa que a categoria não combina e deixa usar (CARDAPIO-004 C03).
 - scrollUntilVisible:
@@ -497,9 +507,9 @@ onFlowComplete:
     visible: "Repetir qual semana\\?"
     timeout: 15000
 - extendedWaitUntil:
-    visible: "rascunho · 28 refeições"
+    visible: ".*rascunho · 28 refeições"
     timeout: 15000
-- tapOn: "rascunho · 28 refeições"
+- tapOn: ".*rascunho · 28 refeições"
 - extendedWaitUntil:
     visible: "\\d+ (a \\d+ )?de .* · rascunho"
     timeout: 30000
@@ -525,9 +535,9 @@ onFlowComplete:
     visible: "Repetir qual semana\\?"
     timeout: 15000
 - extendedWaitUntil:
-    visible: "rascunho · 28 refeições"
+    visible: ".*rascunho · 28 refeições"
     timeout: 15000
-- tapOn: "rascunho · 28 refeições"
+- tapOn: ".*rascunho · 28 refeições"
 - extendedWaitUntil:
     visible: "Substituir o cardápio de .*\\?"
     timeout: 15000
@@ -606,7 +616,7 @@ onFlowComplete:
     timeout: 15000
 - tapOn: "Gerar cardápio"
 - extendedWaitUntil:
-    visible: "Substituir o rascunho atual"
+    visible: "Substituir o rascunho atual.*"
     timeout: 15000
 - tapOn: "Gerar"
 - extendedWaitUntil:

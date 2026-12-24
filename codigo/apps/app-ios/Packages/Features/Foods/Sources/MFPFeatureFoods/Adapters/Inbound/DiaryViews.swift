@@ -235,6 +235,10 @@ struct DaySummary: View {
     var body: some View {
         let n = DiaryFmt.summaryNumbers(diary.targets, diary.totals)
         let consumedLabel = diary.estimated ? T.diaryEstimated : T.diaryConsumed
+        let macros = DiaryFmt.macroLines(diary.targets, diary.totals).map { m in
+            MfpEnergyMacro(m.kind, label: m.label, text: "\(DiaryFmt.kcal(m.consumed)) / \(DiaryFmt.kcal(m.target)) g", percent: m.percent,
+                           description: T.diaryMacroOf(m.label, DiaryFmt.kcal(m.consumed), DiaryFmt.kcal(m.target)), short: String(m.label.prefix(1)))
+        }
         if let target = n.target {
             let remaining = n.remaining ?? 0
             MfpEnergySummary(
@@ -247,11 +251,14 @@ struct DaySummary: View {
                     : T.diaryConsumedOf(DiaryFmt.kcal(n.consumed), DiaryFmt.kcal(target)),
                 sides: (left: (consumedLabel, DiaryFmt.kcal(n.consumed)), right: (T.diaryTarget, DiaryFmt.kcal(target))),
                 over: n.over,
-                macros: DiaryFmt.macroLines(diary.targets, diary.totals).map { m in
-                    MfpEnergyMacro(m.kind, label: m.label, text: "\(DiaryFmt.kcal(m.consumed)) / \(DiaryFmt.kcal(m.target)) g", percent: m.percent,
-                                   description: T.diaryMacroOf(m.label, DiaryFmt.kcal(m.consumed), DiaryFmt.kcal(m.target)), short: String(m.label.prefix(1)))
-                }
+                macros: macros
             ) {
+                MfpButton(T.diaryAdjustTarget, variant: .text, size: .small, fullWidth: false, action: onTargets)
+            }
+        } else if DiaryFmt.hasTarget(diary.targets) {
+            // A target with some macros and no calories: what is left per macro, no calorie ring (RN-ALI-DIARIO-003, DIV-1307).
+            MfpEnergySummary(label: T.diaryDaySummary, progress: 0, centerLabel: consumedLabel, centerValue: DiaryFmt.kcal(n.consumed),
+                             centerUnit: day.date == day.today ? T.diaryKcalToday : "kcal", macros: macros) {
                 MfpButton(T.diaryAdjustTarget, variant: .text, size: .small, fullWidth: false, action: onTargets)
             }
         } else {

@@ -344,6 +344,29 @@ internal fun DaySummary(d: FoodDiary, day: DiaryViewModel.Day, onTargets: () -> 
     val res = LocalContext.current.resources
     val n = DiaryFormat.summaryNumbers(d.targets, d.totals)
     val consumedLabel = stringResource(if (d.estimated) R.string.diary_estimated else R.string.diary_consumed)
+    val macros = DiaryFormat.macroLines(res, d.targets, d.totals).map { m ->
+        MfpEnergyMacro(
+            kind = m.kind,
+            label = m.label,
+            text = "${DiaryFormat.kcal(m.consumed)} / ${DiaryFormat.kcal(m.target)} g",
+            percent = m.percent,
+            description = stringResource(R.string.diary_macro_of, m.label, DiaryFormat.kcal(m.consumed), DiaryFormat.kcal(m.target)),
+            short = m.label.take(1),
+        )
+    }
+    // A target with some macros and no calories: what is left per macro, no calorie ring (RN-ALI-DIARIO-003, DIV-1307).
+    if (n.target == null && macros.isNotEmpty()) {
+        MfpEnergySummary(
+            label = stringResource(R.string.diary_day_summary),
+            progress = 0f,
+            centerLabel = consumedLabel,
+            centerValue = DiaryFormat.kcal(n.consumed),
+            centerUnit = if (day.date == day.today) stringResource(R.string.diary_kcal_today) else "kcal",
+            macros = macros,
+            action = { MfpButton(stringResource(R.string.diary_adjust_target), onTargets, style = MfpButtonStyle.Text, size = MfpButtonSize.Small) },
+        )
+        return
+    }
     if (n.target == null) {
         MfpEnergySummary(
             label = stringResource(R.string.diary_day_summary),
@@ -370,16 +393,7 @@ internal fun DaySummary(d: FoodDiary, day: DiaryViewModel.Day, onTargets: () -> 
         centerValue = if (n.over) "+${DiaryFormat.kcal(-remaining)}" else DiaryFormat.kcal(remaining),
         centerUnit = "kcal",
         sides = (consumedLabel to DiaryFormat.kcal(n.consumed)) to (stringResource(R.string.diary_target) to DiaryFormat.kcal(n.target)),
-        macros = DiaryFormat.macroLines(res, d.targets, d.totals).map { m ->
-            MfpEnergyMacro(
-                kind = m.kind,
-                label = m.label,
-                text = "${DiaryFormat.kcal(m.consumed)} / ${DiaryFormat.kcal(m.target)} g",
-                percent = m.percent,
-                description = stringResource(R.string.diary_macro_of, m.label, DiaryFormat.kcal(m.consumed), DiaryFormat.kcal(m.target)),
-                short = m.label.take(1),
-            )
-        },
+        macros = macros,
         action = { MfpButton(stringResource(R.string.diary_adjust_target), onTargets, style = MfpButtonStyle.Text, size = MfpButtonSize.Small) },
     )
 }
