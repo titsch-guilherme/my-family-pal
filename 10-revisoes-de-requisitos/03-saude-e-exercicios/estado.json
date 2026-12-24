@@ -4133,6 +4133,20 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "607cb5f79b6a170b"
+        },
+        {
+          "rodada": "2026-12-24-r35",
+          "data": "2026-12-24",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: soma de conteúdos já aprovados",
+          "divergencias": [
+            "DIV-1185"
+          ],
+          "hash": "9b87f8be3ccb802d",
+          "hash_anterior": "80f676d0e4793890",
+          "feedback": "correção mecânica (DEC-054: soma de conteúdos já aprovados); DIV-1185"
         }
       ]
     },
