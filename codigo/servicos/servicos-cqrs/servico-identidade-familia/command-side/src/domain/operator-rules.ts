@@ -1,6 +1,10 @@
 import { ConflictError, NotFoundError } from '@mfp/service-kit/errors';
 import type { Draft } from './draft.ts';
-import type { Block, Family, UserAccount } from './model.ts';
+import type { Block, Family, MemberRole, UserAccount } from './model.ts';
+import { cancelInvite, inviteOf, memberOf, setRole, takeOut } from './rules.ts';
+
+// What an operator of the backoffice does to an account or a family (CAP-BKO-ACAO). Their role was already checked; here
+// are the rules, the same of the families where there is one (RN-BKO-ACAO-004).
 
 /** Who blocks and why, for the record. */
 export type BlockAuthor = Omit<Block, 'since'>;
@@ -57,4 +61,22 @@ export const unblockFamily = (d: Draft): void => {
   if (!block) throw notBlocked();
   d.setFamily(family);
   d.emitFamily('FamilyUnblocked', { familyId: family.familyId });
+};
+
+/** The screen tells an invite accepted in the meantime from any other that can no longer be cancelled. */
+export const revokeInvite = (d: Draft, inviteId: string): void => {
+  const family = familyOf(d);
+  const invite = inviteOf(family, inviteId);
+  if (invite.status === 'accepted') throw new ConflictError('This invite has already been accepted.', 'invite-already-used');
+  cancelInvite(d, family, invite);
+};
+
+export const changeRole = (d: Draft, memberId: string, role: MemberRole): void => {
+  const family = familyOf(d);
+  if (memberOf(family, memberId).role === role) throw new ConflictError('The member already has this role.', 'role-unchanged');
+  setRole(d, family, memberId, role);
+};
+
+export const removeMember = (d: Draft, memberId: string): void => {
+  takeOut(d, familyOf(d), memberId);
 };
