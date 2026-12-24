@@ -3936,11 +3936,11 @@
   "auditorias": [
     {
       "data": "2026-12-24",
-      "gerado_em": "2026-12-24T02:01:21",
+      "gerado_em": "2026-12-24T11:23:52",
       "total_rf": 51,
-      "prontos": 0,
-      "percentual": 0.0,
-      "bloqueios": 10,
+      "prontos": 51,
+      "percentual": 100.0,
+      "bloqueios": 0,
       "arquivo": "2026-12-24-auditoria.html",
       "aprovados": {
         "MOD": 1,
@@ -3949,6 +3949,9 @@
         "CAP": 9,
         "ART": 1,
         "CT": 51,
+        "TELA": 11,
+        "FLUXO": 5,
+        "COMP": 25,
         "ADR": 11
       }
     }
