@@ -97,14 +97,11 @@ private fun DiaryDetail(title: String, memberId: String, date: String, viewModel
     val state by viewModel.state.collectAsStateWithLifecycle()
     val snackbar = remember { SnackbarHostState() }
     FoodsFrame(title = title, snackbar = snackbar) {
-        when (val s = state) {
-            Load.Loading -> FoodsLoading()
-            is Load.Failed -> FoodsLoadError(viewModel::retry)
-            is Load.Ready -> when (val d = s.value.diary) {
-                Load.Loading -> FoodsLoading()
-                is Load.Failed -> FoodsLoadError(viewModel::retry)
-                is Load.Ready -> content(s.value, d.value)
-            }
+        val day = (state as? Load.Ready)?.value
+        when (val d = day?.diary) {
+            is Load.Ready -> content(day, d.value)
+            // One loading for the context and the day, so the skeleton neither restarts nor is announced twice.
+            else -> if (state is Load.Failed || d is Load.Failed) FoodsLoadError(viewModel::retry) else FoodsLoading(FoodsShape.Item, title)
         }
     }
 }

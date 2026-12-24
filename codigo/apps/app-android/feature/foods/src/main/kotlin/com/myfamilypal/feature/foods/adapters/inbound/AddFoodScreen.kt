@@ -615,7 +615,7 @@ private fun ScanContent(scan: Scan, busy: Boolean, error: ActionError?, vm: AddF
             },
         )
     }
-    if (busy && scan !is Scan.Typing) FoodsLoading()
+    if (busy && scan !is Scan.Typing) FoodsWorking()
     if (error != null) MfpBanner(commandErrorText(error), tone = MfpTone.Danger)
 }
 

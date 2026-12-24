@@ -1,12 +1,9 @@
 package com.myfamilypal.feature.foods.adapters.inbound
 
-import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.FlowRow
-import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.rememberScrollState
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -43,12 +40,14 @@ internal val CATEGORY_CHIPS = listOf("bread-and-bakery", "fruits", "dairy", "pou
 @Composable
 fun FoodsRoute(viewModel: FoodsListViewModel = hiltViewModel()) {
     val state by viewModel.state.collectAsStateWithLifecycle()
+    val opening by viewModel.opening.collectAsStateWithLifecycle()
     val snackbar = remember { SnackbarHostState() }
     CollectEffects(viewModel.effects, snackbar)
     ShowNotice(viewModel::takeNotice, snackbar)
     val navigator = LocalMfpNavigator.current
     FoodsScreen(
         state = state,
+        opening = opening,
         snackbar = snackbar,
         onText = viewModel::setText,
         onCategory = viewModel::setCategory,
@@ -62,6 +61,7 @@ fun FoodsRoute(viewModel: FoodsListViewModel = hiltViewModel()) {
 @Composable
 internal fun FoodsScreen(
     state: Load<FoodsListViewModel.State>,
+    opening: FoodsListViewModel.Opening,
     snackbar: SnackbarHostState,
     onText: (String) -> Unit,
     onCategory: (String) -> Unit,
@@ -82,10 +82,29 @@ internal fun FoodsScreen(
         fab = if (canEdit && ready?.emptyFamily == false) ({ MfpFab(addLabel, onCreate) }) else null,
     ) {
         SectionNav()
-        when (state) {
-            Load.Loading -> FoodsLoading()
-            is Load.Failed -> FoodsLoadError(onRetry)
-            is Load.Ready -> ListBody(state.value, onText, onCategory, onOpen, onCreate, onMore, onRetry)
+        if (state is Load.Failed) {
+            FoodsLoadError(onRetry)
+        } else {
+            // The search and the categories are there from the first load; what the user asks meanwhile is kept.
+            SearchControls(ready?.text ?: opening.text, ready?.category ?: opening.category, categories = ready?.emptyFamily != true, onText, onCategory)
+            if (ready == null || ready.results is Load.Loading) FoodsLoading() else ListBody(ready, onOpen, onCreate, onMore, onRetry)
+        }
+    }
+}
+
+@Composable
+private fun SearchControls(text: String, category: String, categories: Boolean, onText: (String) -> Unit, onCategory: (String) -> Unit) {
+    val placeholder = stringResource(R.string.foods_search_placeholder)
+    MfpField(label = placeholder, value = text, onValueChange = onText, placeholder = placeholder, kind = MfpFieldKind.Search, leadingIcon = FoodIcons.Search, hideLabel = true)
+    if (categories) {
+        val label = stringResource(R.string.foods_category)
+        FlowRow(
+            Modifier.fillMaxWidth().semantics { contentDescription = label }.selectableGroup(),
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
+            verticalArrangement = Arrangement.spacedBy(8.dp),
+        ) {
+            MfpFilterChip(stringResource(R.string.foods_all), selected = category.isEmpty(), onClick = { onCategory("") }, radio = true, check = false)
+            CATEGORY_CHIPS.forEach { id -> MfpFilterChip(FoodsFormat.categoryName(id), selected = category == id, onClick = { onCategory(id) }, radio = true, check = false) }
         }
     }
 }
@@ -93,28 +112,13 @@ internal fun FoodsScreen(
 @Composable
 private fun ListBody(
     s: FoodsListViewModel.State,
-    onText: (String) -> Unit,
-    onCategory: (String) -> Unit,
     onOpen: (String) -> Unit,
     onCreate: () -> Unit,
     onMore: () -> Unit,
     onRetry: () -> Unit,
 ) {
-    val placeholder = stringResource(R.string.foods_search_placeholder)
-    MfpField(label = placeholder, value = s.text, onValueChange = onText, placeholder = placeholder, kind = MfpFieldKind.Search, leadingIcon = FoodIcons.Search, hideLabel = true)
-    if (!s.emptyFamily) {
-        val label = stringResource(R.string.foods_category)
-        FlowRow(
-            Modifier.fillMaxWidth().semantics { contentDescription = label }.selectableGroup(),
-            horizontalArrangement = Arrangement.spacedBy(8.dp),
-            verticalArrangement = Arrangement.spacedBy(8.dp),
-        ) {
-            MfpFilterChip(stringResource(R.string.foods_all), selected = s.category.isEmpty(), onClick = { onCategory("") }, radio = true, check = false)
-            CATEGORY_CHIPS.forEach { id -> MfpFilterChip(FoodsFormat.categoryName(id), selected = s.category == id, onClick = { onCategory(id) }, radio = true, check = false) }
-        }
-    }
     when (val r = s.results) {
-        Load.Loading -> FoodsLoading()
+        Load.Loading -> Unit
         is Load.Failed -> FoodsLoadError(onRetry)
         is Load.Ready -> {
             val items = r.value.items

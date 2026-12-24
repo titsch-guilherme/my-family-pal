@@ -15,6 +15,8 @@
     <string name="foods_title">Alimentos</string>
     <string name="nav_nutrition">Alimentação</string>
 
+    <string name="shell_loading_module">Carregando %1$s…</string>
+
     <string name="foods_empty">Nenhum alimento cadastrado</string>
 
     <string name="nutrition_breakfast">Café da manhã</string>

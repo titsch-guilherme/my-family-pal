@@ -80,7 +80,7 @@ private fun <T> MemberFrame(
     val ready = (state as? Load.Ready)?.value
     FoodsFrame(title = title, snackbar = snackbar, dock = if (ready != null && dock != null) ({ dock(ready) }) else null) {
         when (state) {
-            Load.Loading -> FoodsLoading()
+            Load.Loading -> FoodsLoading(FoodsShape.Item, title)
             is Load.Failed -> FoodsLoadError(onRetry)
             is Load.Ready -> content(state.value)
         }

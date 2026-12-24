@@ -143,13 +143,14 @@ internal fun DiaryScreen(
     ) {
         SectionNav()
         when {
-            state is Load.Loading -> FoodsLoading()
             state is Load.Failed -> FoodsLoadError(actions.retry)
             day != null -> DayContent(day, busy, error, actions, onOpen = { itemOpen = it }, onCopy = {
                 actions.loadCopySources(it)
                 copyTo = it
             }, onPickDate = { pickDate = true })
         }
+        // One loading for the context and the day, so the skeleton neither restarts nor is announced twice.
+        if (state is Load.Loading || day?.diary is Load.Loading) FoodsLoading(FoodsShape.Day, stringResource(R.string.nav_diary))
     }
 
     if (day == null) return
@@ -290,7 +291,7 @@ private fun DayContent(
     }
     DayNavigation(day, onPickDate, actions)
     when (val load = day.diary) {
-        Load.Loading -> FoodsLoading()
+        Load.Loading -> Unit
         is Load.Failed -> FoodsLoadError(actions.retry)
         is Load.Ready -> {
             val d = load.value

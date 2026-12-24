@@ -54,7 +54,7 @@ fun MenuMealRoute(date: String, meal: String, viewModel: MenuMealViewModel = hil
     CollectEffects(viewModel.effects, snackbar)
     val title = stringResource(R.string.menu_adjust_meal)
     when (val s = state) {
-        Load.Loading -> MenuFrame(title, snackbar) { MenuLoading() }
+        Load.Loading -> MenuFrame(title, snackbar) { MenuLoading(MenuShape.Meal) }
         is Load.Failed -> MenuFrame(title, snackbar) { MenuLoadError(viewModel::retry) }
         is Load.Ready -> {
             val v = s.value
@@ -192,7 +192,7 @@ private fun SwapSheet(meal: Meal, vm: MenuMealViewModel, onClose: () -> Unit, on
             kind = MfpFieldKind.Search,
         )
         when (val r = recipes) {
-            Load.Loading -> MenuLoading()
+            Load.Loading -> MenuLoading(MenuShape.List, stringResource(R.string.menu_choose_recipe), Modifier.padding(horizontal = 16.dp))
             is Load.Failed -> Note(stringResource(R.string.common_load_error), Modifier.padding(horizontal = 16.dp))
             is Load.Ready -> {
                 val q = norm(text.trim())

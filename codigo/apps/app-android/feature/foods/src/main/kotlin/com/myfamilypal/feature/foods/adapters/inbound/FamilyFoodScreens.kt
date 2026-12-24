@@ -63,7 +63,7 @@ private fun FamilyFoodFrame(
         dock = if (state is Load.Ready) ({ MfpActionDock(Modifier.semantics { contentDescription = mainLabel }) { dock(busy) } }) else null,
     ) {
         when (val s = state) {
-            Load.Loading -> FoodsLoading()
+            Load.Loading -> FoodsLoading(FoodsShape.Item)
             is Load.Failed -> FoodsLoadError(null)
             is Load.Ready -> content(s.value, error)
         }

@@ -156,7 +156,7 @@ internal fun CopyMealSheet(
             MfpButton(stringResource(R.string.diary_copy_to), { onCopy(otherDate, otherMeal, toMeal, onClose) }, modifier = Modifier.fillMaxWidth(), busy = busy)
         } else {
             when (sources) {
-                Load.Loading -> FoodsLoading()
+                Load.Loading -> FoodsLoading(what = stringResource(R.string.nav_diary))
                 is Load.Failed -> Unit
                 is Load.Ready -> sources.value.forEach { s ->
                     val names = s.entries.mapIndexed { i, e -> if (i == 0) e.name else FoodsFormat.lower(e.name) }.joinToString(", ")

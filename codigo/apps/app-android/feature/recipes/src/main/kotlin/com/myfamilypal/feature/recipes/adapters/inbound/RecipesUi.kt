@@ -9,6 +9,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
@@ -30,7 +31,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.layout.layout
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
@@ -43,6 +43,7 @@ import com.myfamilypal.core.designsystem.components.MfpBadge
 import com.myfamilypal.core.designsystem.components.MfpButton
 import com.myfamilypal.core.designsystem.components.MfpButtonStyle
 import com.myfamilypal.core.designsystem.components.MfpEmptyState
+import com.myfamilypal.core.designsystem.components.MfpFirstLoad
 import com.myfamilypal.core.designsystem.components.MfpListItem
 import com.myfamilypal.core.designsystem.components.MfpMacro
 import com.myfamilypal.core.designsystem.components.MfpMacroSplit
@@ -50,8 +51,11 @@ import com.myfamilypal.core.designsystem.components.MfpMacroSplitRow
 import com.myfamilypal.core.designsystem.components.MfpNutritionLevel
 import com.myfamilypal.core.designsystem.components.MfpNutritionRow
 import com.myfamilypal.core.designsystem.components.MfpSectionNav
+import com.myfamilypal.core.designsystem.components.MfpSkeleton
+import com.myfamilypal.core.designsystem.components.MfpSkeletonCard
+import com.myfamilypal.core.designsystem.components.MfpSkeletonDetail
+import com.myfamilypal.core.designsystem.components.MfpSkeletonList
 import com.myfamilypal.core.designsystem.components.MfpSnackbarHost
-import com.myfamilypal.core.designsystem.components.MfpSpinner
 import com.myfamilypal.core.designsystem.components.MfpTone
 import com.myfamilypal.core.designsystem.components.MfpTopBar
 import com.myfamilypal.core.designsystem.components.mfpCompactWindow
@@ -83,7 +87,8 @@ internal object RecipeIcons {
     val Warning: ImageVector by lazy { mfpStrokeIcon("RecipeWarning", "M12 9v4M12 16.5v.5M10.3 4.2 2.6 18a2 2 0 0 0 1.7 3h15.4a2 2 0 0 0 1.7-3L13.7 4.2a2 2 0 0 0-3.4 0z") }
 }
 
-internal const val RECIPES_SPINNER_TAG = "recipes-spinner"
+/** What a recipe screen draws while it loads for the first time: the shape of its own content. */
+internal enum class RecipesShape { Cards, Item, List }
 
 /**
  * Frame of a recipe screen: large TopBar with the overline "Alimentação", scrollable body (16 dp margins on the phone,
@@ -145,11 +150,20 @@ internal fun RecipesFrame(
     }
 }
 
+/**
+ * First load of a recipe screen: nothing for 300 ms, then the skeleton of its own content (RF-APP-DADOS-001 C02 to C04,
+ * RN-APP-DADOS-007). `Cards`: the recipes in the columns of the list; `Item`: the panel, the title and the ingredients;
+ * `List`: rows of foods. [what] names it for screen readers.
+ */
 @Composable
-internal fun RecipesLoading() {
-    Box(Modifier.fillMaxWidth().padding(vertical = 48.dp), contentAlignment = Alignment.Center) {
-        val label = stringResource(R.string.common_loading)
-        MfpSpinner(Modifier.size(32.dp).semantics { contentDescription = label }.testTag(RECIPES_SPINNER_TAG))
+internal fun RecipesLoading(shape: RecipesShape, what: String = stringResource(R.string.recipes_title)) {
+    val label = stringResource(R.string.shell_loading_module, what)
+    MfpFirstLoad(loading = true) {
+        when (shape) {
+            RecipesShape.Cards -> MfpSkeleton(label) { still -> RecipeGrid(List(6) { it }) { MfpSkeletonCard(still, Modifier.fillMaxHeight()) } }
+            RecipesShape.Item -> MfpSkeletonDetail(label)
+            RecipesShape.List -> MfpSkeletonList(label, leading = false, chip = false)
+        }
     }
 }
 

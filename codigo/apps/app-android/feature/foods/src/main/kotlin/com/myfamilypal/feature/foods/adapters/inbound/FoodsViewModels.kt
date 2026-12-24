@@ -171,6 +171,12 @@ class FoodsListViewModel @Inject constructor(useCases: FoodsUseCases, changes: F
     val state: StateFlow<Load<State>> = _state.asStateFlow()
     private var searchJob: Job? = null
 
+    /** The search and the category asked while the screen still loads: the first search uses them. */
+    data class Opening(val text: String = "", val category: String = "")
+
+    private val _opening = MutableStateFlow(Opening())
+    val opening: StateFlow<Opening> = _opening.asStateFlow()
+
     init {
         loadContext()
         reloadOnChanges { (state.value as? Load.Ready)?.value?.let { search(it, debounce = false) } }
@@ -183,17 +189,21 @@ class FoodsListViewModel @Inject constructor(useCases: FoodsUseCases, changes: F
         viewModelScope.launch {
             when (val r = useCases.context()) {
                 is MfpResult.Failure -> _state.value = Load.Failed(r.error)
-                is MfpResult.Success -> search(State(r.value, "", "", Load.Loading), debounce = false)
+                is MfpResult.Success -> search(State(r.value, _opening.value.text, _opening.value.category, Load.Loading), debounce = false)
             }
         }
     }
 
-    fun setText(text: String) = current()?.let { s ->
+    fun setText(text: String) {
+        val s = current() ?: return _opening.update { it.copy(text = text) }
         val next = s.copy(text = text)
         if (FoodsUseCases.searchText(text) == FoodsUseCases.searchText(s.text)) _state.value = Load.Ready(next) else search(next, debounce = true)
     }
 
-    fun setCategory(category: String) = current()?.let { search(it.copy(category = if (it.category == category) "" else category), debounce = false) }
+    fun setCategory(category: String) {
+        val s = current() ?: return _opening.update { it.copy(category = if (it.category == category) "" else category) }
+        search(s.copy(category = if (s.category == category) "" else category), debounce = false)
+    }
 
     fun loadMore() {
         val s = current() ?: return

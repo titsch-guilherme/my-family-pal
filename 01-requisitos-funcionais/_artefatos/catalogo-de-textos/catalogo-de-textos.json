@@ -1218,7 +1218,10 @@
         "module"
       ],
       "destinos": [
-        "web:shell"
+        "web:shell",
+        "android:foods",
+        "android:menu",
+        "android:recipes"
       ],
       "nota": "module é o nome do módulo (nav.*)."
     },

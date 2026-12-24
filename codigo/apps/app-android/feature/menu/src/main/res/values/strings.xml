@@ -13,6 +13,8 @@
     <string name="nav_menu">Food</string>
     <string name="nav_nutrition">Nutrition</string>
 
+    <string name="shell_loading_module">Loading %1$s…</string>
+
     <string name="menu_title">Weekly menu</string>
     <string name="menu_empty">This week\'s menu is empty</string>
 

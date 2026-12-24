@@ -122,7 +122,7 @@ internal fun FoodDetailScreen(
         }) else null,
     ) {
         when (state) {
-            Load.Loading -> FoodsLoading()
+            Load.Loading -> FoodsLoading(FoodsShape.Item)
             is Load.Failed -> if (state.error.code == "food-not-found") {
                 MfpEmptyState(title = stringResource(R.string.foods_not_found), module = MfpModule.Alimentacao)
             } else {

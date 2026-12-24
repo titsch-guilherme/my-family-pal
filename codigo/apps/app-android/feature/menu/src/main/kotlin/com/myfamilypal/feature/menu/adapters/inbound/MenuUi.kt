@@ -10,6 +10,7 @@ import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.widthIn
@@ -24,6 +25,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.layout.layout
 import androidx.compose.ui.platform.testTag
@@ -38,6 +40,7 @@ import androidx.compose.ui.unit.sp
 import com.myfamilypal.core.designsystem.components.MfpButton
 import com.myfamilypal.core.designsystem.components.MfpButtonStyle
 import com.myfamilypal.core.designsystem.components.MfpEmptyState
+import com.myfamilypal.core.designsystem.components.MfpFirstLoad
 import com.myfamilypal.core.designsystem.components.MfpIconButton
 import com.myfamilypal.core.designsystem.components.MfpListItem
 import com.myfamilypal.core.designsystem.components.MfpMacro
@@ -45,8 +48,12 @@ import com.myfamilypal.core.designsystem.components.MfpMealCard
 import com.myfamilypal.core.designsystem.components.MfpMealServing
 import com.myfamilypal.core.designsystem.components.MfpProgressBar
 import com.myfamilypal.core.designsystem.components.MfpSectionNav
+import com.myfamilypal.core.designsystem.components.MfpSkeleton
+import com.myfamilypal.core.designsystem.components.MfpSkeletonCard
+import com.myfamilypal.core.designsystem.components.MfpSkeletonDetail
+import com.myfamilypal.core.designsystem.components.MfpSkeletonList
+import com.myfamilypal.core.designsystem.components.MfpSkeletonShape
 import com.myfamilypal.core.designsystem.components.MfpSnackbarHost
-import com.myfamilypal.core.designsystem.components.MfpSpinner
 import com.myfamilypal.core.designsystem.components.MfpTone
 import com.myfamilypal.core.designsystem.components.MfpTopBar
 import com.myfamilypal.core.designsystem.components.mfpCompactWindow
@@ -79,7 +86,8 @@ internal object MenuIcons {
     val Clock: ImageVector by lazy { mfpStrokeIcon("MenuClock", "M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 7v5l3 2") }
 }
 
-internal const val MENU_SPINNER_TAG = "menu-spinner"
+/** What a menu screen draws while it loads for the first time: the shape of its own content. */
+internal enum class MenuShape { Week, Day, Meal, List }
 
 /** Large TopBar with the overline "Alimentação", scrollable body (16 dp margins on the phone, 24 dp from 600 dp) in a 720 dp column. */
 @Composable
@@ -133,12 +141,40 @@ internal fun MenuFrame(
     }
 }
 
+/**
+ * First load of a menu screen: nothing for 300 ms, then the skeleton of its own content (RF-APP-DADOS-001 C02 to C04,
+ * RN-APP-DADOS-007). `Week`: the coverage panel and the day's meal cards, side by side from 840 dp as the page; `Day`:
+ * the title and the cards; `Meal`: one meal; `List`: the rows of a sheet. [what] names it for screen readers.
+ */
 @Composable
-internal fun MenuLoading() {
-    Box(Modifier.fillMaxWidth().padding(vertical = 48.dp), contentAlignment = Alignment.Center) {
-        val label = stringResource(R.string.common_loading)
-        MfpSpinner(Modifier.size(32.dp).semantics { contentDescription = label }.testTag(MENU_SPINNER_TAG))
+internal fun MenuLoading(shape: MenuShape, what: String = stringResource(R.string.nav_menu_section), modifier: Modifier = Modifier) {
+    val label = stringResource(R.string.shell_loading_module, what)
+    MfpFirstLoad(loading = true) {
+        when (shape) {
+            MenuShape.List -> MfpSkeletonList(label, modifier, leading = false, chip = false)
+            MenuShape.Meal -> MfpSkeletonDetail(label, modifier)
+            MenuShape.Day -> MfpSkeleton(label, modifier) { still -> DayCards(still) }
+            MenuShape.Week -> MfpSkeleton(label, modifier) { still ->
+                val coverage: @Composable () -> Unit = { MfpSkeletonShape(MfpSkeletonShape.Block, still, Modifier.height(180.dp)) }
+                if (LocalConfiguration.current.screenWidthDp >= 840) {
+                    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(16.dp)) {
+                        Column(Modifier.weight(2f)) { coverage() }
+                        Column(Modifier.weight(3f), verticalArrangement = Arrangement.spacedBy(12.dp)) { DayCards(still) }
+                    }
+                } else {
+                    coverage()
+                    DayCards(still)
+                }
+            }
+        }
     }
+}
+
+/** The title of a day and its meal cards. */
+@Composable
+private fun DayCards(still: Boolean) {
+    MfpSkeletonShape(MfpSkeletonShape.Title, still)
+    repeat(3) { MfpSkeletonCard(still) }
 }
 
 @Composable

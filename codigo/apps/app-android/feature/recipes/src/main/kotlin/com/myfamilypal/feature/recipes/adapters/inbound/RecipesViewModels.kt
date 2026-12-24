@@ -166,16 +166,23 @@ class RecipesListViewModel @Inject constructor(useCases: RecipesUseCases, change
     val state: StateFlow<Load<State>> = _state.asStateFlow()
     private var searchJob: Job? = null
 
-    /** Group the list opens on (`Receitas` route's `meal`, RF-ALI-CARDAPIO-013 C02); applied once. */
-    private var opening: Filter? = null
+    /** The search and the chip asked while the list still loads; the first list opens on them. */
+    data class Opening(val text: String = "", val filter: Filter? = null)
+
+    private val _opening = MutableStateFlow(Opening())
+    val opening: StateFlow<Opening> = _opening.asStateFlow()
     private var opened = false
 
-    /** Opens the list on a meal group (`breakfast`, `lunchAndDinner`, `snacks`); an unknown one is "Todas". */
+    /**
+     * Opens the list, once, on the meal group of the `Receitas` route (`breakfast`, `lunchAndDinner`, `snacks`;
+     * RF-ALI-CARDAPIO-013 C02); an unknown one is "Todas".
+     */
     fun openOn(meal: String?) {
         if (opened) return
         opened = true
-        opening = MealGroup.entries.firstOrNull { it.name.replaceFirstChar(Char::lowercase) == meal }?.let { Filter.Group(it) }
-        update { it.copy(filter = opening) }
+        val filter = MealGroup.entries.firstOrNull { it.name.replaceFirstChar(Char::lowercase) == meal }?.let { Filter.Group(it) }
+        _opening.update { it.copy(filter = filter) }
+        update { it.copy(filter = filter) }
     }
 
     init {
@@ -195,7 +202,9 @@ class RecipesListViewModel @Inject constructor(useCases: RecipesUseCases, change
             when (val all = useCases.search(ctx)) {
                 is MfpResult.Failure -> _state.value = Load.Failed(all.error)
                 is MfpResult.Success -> {
-                    _state.value = Load.Ready(State(ctx, all.value, filter = opening))
+                    val asked = _opening.value
+                    _state.value = Load.Ready(State(ctx, all.value, text = asked.text, filter = asked.filter))
+                    if (RecipesUseCases.searchText(asked.text).isNotEmpty()) search(0)
                     loadExtras(ctx)
                 }
             }
@@ -218,9 +227,13 @@ class RecipesListViewModel @Inject constructor(useCases: RecipesUseCases, change
         }
     }
 
-    fun setFilter(filter: Filter?) = update { it.copy(filter = if (it.filter == filter) null else filter) }
+    fun setFilter(filter: Filter?) {
+        if (state.value !is Load.Ready) return _opening.update { it.copy(filter = if (it.filter == filter) null else filter) }
+        update { it.copy(filter = if (it.filter == filter) null else filter) }
+    }
 
     fun setText(text: String) {
+        if (state.value !is Load.Ready) return _opening.update { it.copy(text = text) }
         update { it.copy(text = text) }
         search(300)
     }
