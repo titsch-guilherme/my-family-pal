@@ -1999,14 +1999,22 @@
           "hash": "734932175d52b998",
           "hash_anterior": "ab77f525dabdc9df",
           "feedback": "correção mecânica (DEC-054: correção mecânica; o app não guarda gênero e vale o texto do catálogo (DIV-017)); DIV-514"
+        },
+        {
+          "rodada": "2026-12-24-r20",
+          "data": "2026-12-24",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "4e2757084e685e56"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-23-r08",
-      "data": "2026-12-23",
+      "rodada": "2026-12-24-r20",
+      "data": "2026-12-24",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "734932175d52b998",
+      "hash": "4e2757084e685e56",
       "rfs_hash": {
         "RF-BKO-ACAO-002": "ba95e40c8354c8fa",
         "RF-BKO-ACAO-004": "63631d166e574876",
@@ -2055,14 +2063,22 @@
           "hash": "3391510ecc24e5e6",
           "hash_anterior": "34996b39d27aad57",
           "feedback": "correção mecânica (DEC-054: correção mecânica; o app não guarda gênero e vale o texto do catálogo (DIV-017)); DIV-514"
+        },
+        {
+          "rodada": "2026-12-24-r20",
+          "data": "2026-12-24",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "14dd3083115a4fa2"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-22-r07",
-      "data": "2026-12-22",
+      "rodada": "2026-12-24-r20",
+      "data": "2026-12-24",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "3391510ecc24e5e6",
+      "hash": "14dd3083115a4fa2",
       "rfs_hash": {
         "RF-BKO-ACAO-001": "2a2fb34b3f4f2e78",
         "RF-BKO-ACAO-003": "5eb152c7916f08c4",
@@ -3880,14 +3896,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "5fbab986cfe2078a"
+        },
+        {
+          "rodada": "2026-12-24-r20",
+          "data": "2026-12-24",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "3c37a190d4f6d36e"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-24-r14",
+      "rodada": "2026-12-24-r20",
       "data": "2026-12-24",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "5fbab986cfe2078a"
+      "hash": "3c37a190d4f6d36e"
     },
     "CT:RF-BKO-MCPMEM-001": {
       "tipo": "CT",
@@ -4263,7 +4287,15 @@
       "rodada": "2026-12-24-r20",
       "gerada_em": "2026-12-24T11:41:02",
       "itens": 194,
-      "registrada_em": null
+      "registrada_em": "2026-12-24T11:44:11",
+      "revisor": "Guilherme",
+      "aprovados": 3,
+      "rejeitados": 0,
+      "pendentes": 0,
+      "propagado": {
+        "em": "2026-12-24T11:44:11",
+        "confirmado_por": "Guilherme, chat do projeto (\"R20 aprovado\"), 2026-12-24 11:42 UTC"
+      }
     }
   ],
   "auditorias": [
