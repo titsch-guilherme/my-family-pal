@@ -72,7 +72,40 @@
  ],
  "excecoes_aderencia": [],
  "telas_por_plataforma": [],
- "adiamentos": [],
+ "adiamentos": [
+  {
+   "rf": "RF-BKO-MCP-004",
+   "componentes": [
+    "mcp-backoffice"
+   ],
+   "casos": [
+    "C03"
+   ],
+   "verificacoes": [
+    "casos",
+    "criterios"
+   ],
+   "decisao": "DEC-1462",
+   "gatilho": "página de aprovação com a passkey (DEC-1460)",
+   "motivo": "O link com a passkey para uma ação precisa de contrato e tela novos. Até lá o servidor recusa a execução dessas ações."
+  },
+  {
+   "rf": "RF-BKO-MCP-005",
+   "componentes": [
+    "mcp-backoffice"
+   ],
+   "casos": [
+    "C03"
+   ],
+   "verificacoes": [
+    "casos",
+    "criterios"
+   ],
+   "decisao": "DEC-1462",
+   "gatilho": "contrato de AdminRevealSensitiveData em duas etapas (DIV-1460)",
+   "motivo": "O command ainda não existe na API, e o contrato dele não pede confirmação. Até lá a ferramenta não aparece fora do ambiente local."
+  }
+ ],
  "nativos": [
   {
    "componente": "Janela de passkey do navegador (RF-BKO-ACESSO-001, -002, -004)",
