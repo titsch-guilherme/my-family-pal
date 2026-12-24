@@ -62,16 +62,19 @@ export function parseClock(text: string): number | null {
   return Number.isFinite(n) && n >= 0 ? Math.round(n * 60) : null;
 }
 
+const seconds = (value: number): string => new Intl.NumberFormat(locale(), { style: 'unit', unit: 'second', unitDisplay: 'narrow' }).format(value);
+
 /** "22,5 a 80 kg": the catalog takes numbers and writes them as they come, with a point in every language. */
 const weightRange = (min: number, max: number): string => t.workouts.weightRange(loadNum(min) as unknown as number, loadNum(max) as unknown as number, loadUnitLabel());
 
 /**
  * Target of an exercise in a list (RF-SAU-TREINO-011): "4 × 13, 9, 11, 11", "3 × 12 · 14 kg", "4 × 10, 8, 8, 6 · 60 a
- * 80 kg", "3 × 45 s".
+ * 80 kg", "3 × 45 s"; with a stopwatch, "1 × 20:00" (RF-SAU-TREINO-019 C08).
  */
-export function target(e: Pick<WorkoutExercise, 'sets' | 'logType'>): string {
+export function target(e: Pick<WorkoutExercise, 'sets' | 'logType' | 'timerMode'>): string {
   const s = setsSummary(e.sets, e.logType);
-  const values = s.targets.map((v) => (v === null ? '' : s.byDuration ? setTime(v) : num(v)));
+  const time = timerModeOf(e) === 'stopwatch' ? setTime : seconds;
+  const values = s.targets.map((v) => (v === null ? '' : s.byDuration ? time(v) : num(v)));
   const reps = s.same ? (values[0] ?? '') : values.join(', ');
   const count = num(s.count);
   if (s.minLoad === null || s.maxLoad === null) return t.workouts.targetShort(count, reps);

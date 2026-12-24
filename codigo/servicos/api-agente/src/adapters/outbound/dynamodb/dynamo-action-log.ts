@@ -1,4 +1,4 @@
-import { QueryCommand, TransactWriteCommand } from '@aws-sdk/lib-dynamodb';
+import { GetCommand, QueryCommand, TransactWriteCommand } from '@aws-sdk/lib-dynamodb';
 import type { ActionRecord } from '../../../domain/action-record.ts';
 import type { ActionLog, ActionScope } from '../../../ports/action-log.ts';
 import type { DocumentClientLike } from './document-client.ts';
@@ -12,6 +12,10 @@ const keyOf = (scope: ActionScope, kind: ActionRecord['kind']): string => {
   const owner = 'userId' in scope ? `USER#${scope.userId}` : `FAMILY#${scope.familyId}#MEMBER#${scope.memberId}`;
   return `${owner}#${kind === 'change' ? 'ACTIONS' : 'LOOKUPS'}`;
 };
+
+type Stored = ActionRecord & { readonly PK: string; readonly SK: string; readonly ttl: number };
+
+const recordOf = ({ PK: _pk, SK: _sk, ttl: _ttl, ...record }: Stored): ActionRecord => record;
 
 /**
  * Same table of the conversations, in partitions of its own: `PK=USER#<userId>#ACTIONS` and, when it is about someone,
@@ -38,6 +42,12 @@ export class DynamoActionLog implements ActionLog {
     );
   }
 
+  async find(userId: string, actionId: string): Promise<ActionRecord | undefined> {
+    const Key = { PK: keyOf({ userId }, 'change'), SK: actionId };
+    const { Item } = (await this.#client.send(new GetCommand({ TableName: this.#tableName, Key, ConsistentRead: true }))) as { Item?: Stored };
+    return Item && recordOf(Item);
+  }
+
   async list(scope: ActionScope, { after, before, limit }: { after: string; before?: string; limit: number }): Promise<readonly ActionRecord[]> {
     const PK = keyOf(scope, 'change');
     const records: ActionRecord[] = [];
@@ -53,8 +63,8 @@ export class DynamoActionLog implements ActionLog {
           Limit: PAGE,
           ...(start ? { ExclusiveStartKey: start } : {}),
         }),
-      )) as { Items?: Array<ActionRecord & { PK: string; SK: string; ttl: number }>; LastEvaluatedKey?: Record<string, unknown> };
-      for (const { PK: _pk, SK: _sk, ttl: _ttl, ...record } of page.Items ?? []) {
+      )) as { Items?: Stored[]; LastEvaluatedKey?: Record<string, unknown> };
+      for (const record of (page.Items ?? []).map(recordOf)) {
         if (record.occurredAt <= after) return records;
         if (record.outcome && record.summary) records.push(record);
         if (records.length === limit) return records;

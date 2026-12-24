@@ -5,6 +5,7 @@ import { OUTPUT as TEXTS_OUTPUT, generate as generateTexts } from '../scripts/ge
 import { OUTPUT, generate } from '../scripts/generate-tools.ts';
 import { createToolCatalog } from '../src/adapters/outbound/tools/contract-tools.ts';
 import { ServiceClient } from '../src/adapters/outbound/tools/service-client.ts';
+import { PHOTO_SENT } from '../src/domain/photo.ts';
 import { SUGGESTION_TEXTS } from '../src/domain/message-request.ts';
 import { NOTICES, refusalNotice } from '../src/domain/notices.ts';
 
@@ -20,22 +21,57 @@ describe('tools (ADR-0052 §3)', () => {
     const names = offeredTo('admin').map(({ name }) => name);
     expect(names.filter((name) => !/^(get|list|search|lookup|calculate)_/.test(name))).toEqual([
       'add_dependent_member',
+      'add_food_measure',
+      'add_food_to_family_catalog',
+      'approve_weekly_menu',
+      'archive_workout_plan',
       'cancel_invite',
+      'choose_workout_plan',
       'convert_dependent_to_adult',
+      'copy_diary_meal',
+      'copy_workout',
+      'create_custom_exercise',
+      'create_food',
+      'create_goal',
+      'delete_custom_exercise',
+      'delete_diary_entry',
       'delete_food',
+      'delete_goal',
+      'delete_member_macro_targets',
+      'delete_progress_entry',
       'delete_recipe',
       'delete_workout',
+      'delete_workout_plan',
+      'duplicate_meal',
+      'duplicate_weekly_menu',
       'leave_family',
+      'log_planned_meal',
+      'log_workout_session',
       'promote_member_to_admin',
+      'record_body_assessment',
+      'record_progress',
       'remove_member',
+      'remove_workout_from_plan',
       'rename_family',
       'revoke_admin_role',
+      'set_dietary_restrictions',
+      'set_favorite_item',
+      'set_food_allergens',
+      'set_member_macro_targets',
       'unlink_dependent_account',
+      'update_custom_exercise',
+      'update_diary_entry',
+      'update_food',
+      'update_goal',
       'update_member_name',
+      'update_menu_meal',
+      'update_progress_entry',
+      'update_recipe',
     ]);
     expect(names).not.toContain('get_invite_share_link');
     expect(offeredTo('dependent').length).toBeLessThan(names.length);
-    expect(offeredTo('member')).toHaveLength(names.length);
+    const ofMembers = new Set(offeredTo('member').map(({ name }) => name));
+    expect(names.filter((name) => !ofMembers.has(name))).toEqual(['promote_member_to_admin', 'rename_family', 'revoke_admin_role']);
   });
 });
 
@@ -48,6 +84,10 @@ describe('text catalog', () => {
     for (const [id, text] of Object.entries(SUGGESTION_TEXTS)) {
       expect(text).toEqual({ 'pt-BR': texts[`assistant.suggestion.${id}`]?.['pt-BR'], 'en-US': texts[`assistant.suggestion.${id}`]?.['en-US'] });
     }
+  });
+
+  it('a conversation started by a photo alone is named as the mark of the photo', () => {
+    expect(PHOTO_SENT).toEqual({ 'pt-BR': texts['assistant.photoSent']?.['pt-BR'], 'en-US': texts['assistant.photoSent']?.['en-US'] });
   });
 
   it('has every notice and status the agent sends', () => {

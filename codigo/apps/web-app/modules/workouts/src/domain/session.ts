@@ -5,7 +5,8 @@
 
 import { elapsedMs } from './session-pause.ts';
 import type { PreviousBest } from './exercises.ts';
-import { SUPERSET_MAX, defaultSets, setsInPlace } from './plan.ts';
+import { SUPERSET_MAX, setsInPlace } from './plan.ts';
+import { APP_TRAINING_DEFAULTS, newSets } from './training-defaults.ts';
 import type { SetTimerState } from './session-timer.ts';
 import { estimatedOneRepMax, timerModeOf, type Equipment, type LogType, type Muscle, type TimerMode } from './workouts.ts';
 
@@ -208,9 +209,9 @@ export function swapExercise(s: ActiveSession, exercise: number, by: Omit<Sessio
 /** Adds an exercise right after the current one, with sets from its last values: 3, or 1 with a stopwatch (RF-SAU-EXECUCAO-005). */
 export function addExerciseAfter(s: ActiveSession, exercise: number, ex: Omit<SessionExercise, 'sets'>, last: SessionSet = {}): ActiveSession {
   const set: SessionSet = timerModeOf(ex)
-    ? { durationSeconds: last.durationSeconds ?? defaultSets(ex)[0]!.durationSeconds! }
+    ? { durationSeconds: last.durationSeconds ?? newSets(ex, APP_TRAINING_DEFAULTS)[0]!.durationSeconds! }
     : { reps: last.reps ?? 10, ...(last.loadKg !== undefined ? { loadKg: last.loadKg } : {}) };
-  const added: SessionExercise = { ...ex, sets: defaultSets(ex).map(() => set), added: true, supersetGroup: null };
+  const added: SessionExercise = { ...ex, sets: newSets(ex, APP_TRAINING_DEFAULTS).map(() => set), added: true, supersetGroup: null };
   const at = s.exercises.length === 0 ? 0 : exercise + 1;
   const timer = s.timer && s.timer.exercise >= at ? { timer: { ...s.timer, exercise: s.timer.exercise + 1 } } : {};
   return { ...s, ...timer, exercises: withRuns([...s.exercises.slice(0, at), added, ...s.exercises.slice(at)]) };

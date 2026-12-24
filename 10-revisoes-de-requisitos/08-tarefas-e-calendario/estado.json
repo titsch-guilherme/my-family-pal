@@ -76,14 +76,22 @@
           "decisao": "aprovado",
           "feedback": "Adicione a referencia de  integração com o iCloud quando o login com ID da apple for revisto na adr que tratou disso",
           "hash": "1e6c7515a1ac2e7b"
+        },
+        {
+          "rodada": "2026-12-24-r06",
+          "data": "2026-12-24",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "52946a359758b8f6"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-24-r01",
+      "rodada": "2026-12-24-r06",
       "data": "2026-12-24",
-      "revisor": "",
-      "feedback": "Adicione a referencia de  integração com o iCloud quando o login com ID da apple for revisto na adr que tratou disso",
-      "hash": "1e6c7515a1ac2e7b"
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "52946a359758b8f6"
     },
     "ADR:ADR-0089": {
       "tipo": "ADR",
@@ -706,14 +714,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "f87511cbbf5174c5"
+        },
+        {
+          "rodada": "2026-12-24-r06",
+          "data": "2026-12-24",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "cf59d2047d3a2b85"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-24-r03",
+      "rodada": "2026-12-24-r06",
       "data": "2026-12-24",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "f87511cbbf5174c5"
+      "hash": "cf59d2047d3a2b85"
     },
     "RF:RF-TAR-MODELO-001": {
       "tipo": "RF",
@@ -3030,14 +3046,22 @@
           "hash": "318991b089b3bb84",
           "hash_anterior": "57335820e43423d9",
           "feedback": "correção mecânica (DEC-1250: telas e componentes aprovados na r04); DIV-1240"
+        },
+        {
+          "rodada": "2026-12-24-r05",
+          "data": "2026-12-24",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "23b89d5df0838d8f"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-24-r04",
+      "rodada": "2026-12-24-r05",
       "data": "2026-12-24",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "318991b089b3bb84",
+      "hash": "23b89d5df0838d8f",
       "rfs_hash": {
         "RF-TAR-AGENDA-001": "a33ff705b0785e73",
         "RF-TAR-AGENDA-002": "959127afc21fc27f",
@@ -3281,14 +3305,22 @@
           "hash": "360d1607a82a43e9",
           "hash_anterior": "fc88c0fdbf1c2af1",
           "feedback": "correção mecânica (DEC-1250: telas e componentes aprovados na r04); DIV-1240"
+        },
+        {
+          "rodada": "2026-12-24-r05",
+          "data": "2026-12-24",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "37b5bcaada97f37e"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-24-r04",
+      "rodada": "2026-12-24-r05",
       "data": "2026-12-24",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "360d1607a82a43e9",
+      "hash": "37b5bcaada97f37e",
       "rfs_hash": {
         "RF-TAR-CHORE-001": "e4636252f90f2350",
         "RF-TAR-CHORE-004": "81b8dbab5d03d378",
@@ -3411,17 +3443,23 @@
           "hash": "80046da32baee7ff",
           "hash_anterior": "1a89d4348d003d28",
           "feedback": "correção mecânica (DEC-1250: telas e componentes aprovados na r04); DIV-1240"
+        },
+        {
+          "rodada": "2026-12-24-r05",
+          "data": "2026-12-24",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "5aa19e79dfaea0e1"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-24-r04",
+      "rodada": "2026-12-24-r05",
       "data": "2026-12-24",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "80046da32baee7ff",
+      "hash": "5aa19e79dfaea0e1",
       "rfs_hash": {
-        "RF-APP-DADOS-004": null,
-        "RF-APP-DADOS-006": null,
         "RF-TAR-CHORE-002": "3bf7db99bb6ca5a6",
         "RF-TAR-CHORE-003": "ef1a8478d70a6f59",
         "RF-TAR-CHORE-005": "f397b32d38e8dc51",
@@ -3742,6 +3780,34 @@
       "propagado": {
         "em": "2026-12-24T02:38:07",
         "confirmado_por": "Guilherme, thread \"Escrever o módulo de tarefas e calendário da família\", 2026-12-24 02:37 UTC (\"prototipos aprovados\")"
+      }
+    },
+    {
+      "rodada": "2026-12-24-r05",
+      "gerada_em": "2026-12-24T03:03:55",
+      "itens": 189,
+      "registrada_em": "2026-12-24T03:05:41",
+      "revisor": "Guilherme",
+      "aprovados": 3,
+      "rejeitados": 0,
+      "pendentes": 0,
+      "propagado": {
+        "em": "2026-12-24T03:05:41",
+        "confirmado_por": "Guilherme, thread \"Escrever o módulo de tarefas e calendário da família\", 2026-12-24 03:05 UTC (\"aprovado\")"
+      }
+    },
+    {
+      "rodada": "2026-12-24-r06",
+      "gerada_em": "2026-12-24T03:06:39",
+      "itens": 189,
+      "registrada_em": "2026-12-24T03:07:34",
+      "revisor": "Guilherme",
+      "aprovados": 2,
+      "rejeitados": 0,
+      "pendentes": 0,
+      "propagado": {
+        "em": "2026-12-24T03:07:34",
+        "confirmado_por": "Guilherme, cartão de decisão, 2026-12-24 03:07 UTC (\"Sim, reaprovo os dois\")"
       }
     }
   ],

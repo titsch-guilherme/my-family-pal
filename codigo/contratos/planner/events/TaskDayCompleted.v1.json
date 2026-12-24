@@ -1,0 +1,37 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://my-family-pal.com/contracts/planner/events/TaskDayCompleted.v1.json",
+  "title": "TaskDayCompleted",
+  "description": "Um membro concluiu todas as tarefas do dia. Uma vez por membro e data. Schema do campo `data` do envelope.",
+  "x-contract": {
+    "id": "EVT-TaskDayCompleted",
+    "service": "planner",
+    "type": "mfp.planner.TaskDayCompleted.v1",
+    "envelope": "CloudEvents 1.0 (03-arquitetura/01-sistema/03-cqrs-e-eventos, seção 4)",
+    "consumers": [
+      "projeções"
+    ],
+    "requirements": [
+      "RF-TAR-QUADRO-010"
+    ]
+  },
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "memberId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "description": "Membro da família (ULID)."
+    },
+    "date": {
+      "type": "string",
+      "format": "date",
+      "description": "Data (AAAA-MM-DD), sem hora nem fuso (DEC-1244)."
+    }
+  },
+  "required": [
+    "memberId",
+    "date"
+  ]
+}

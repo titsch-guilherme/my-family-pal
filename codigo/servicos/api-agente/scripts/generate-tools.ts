@@ -18,23 +18,145 @@ const NOT_FOR_THE_MODEL = new Set(['GetInviteShareLink']);
  */
 const COMMANDS = new Set([
   'AddDependent',
+  'AddFoodMeasure',
+  'AddFoodToFamilyCatalog',
+  'ApproveWeeklyMenu',
+  'ArchiveWorkoutPlan',
   'ChangeMemberRole',
+  'ChooseWorkoutPlan',
   'ConvertDependentToAdult',
+  'CopyDiaryMeal',
+  'CopyWorkout',
+  'CreateCustomExercise',
+  'CreateFood',
+  'CreateGoal',
+  'DeleteCustomExercise',
+  'DeleteDiaryEntry',
   'DeleteFood',
+  'DeleteGoal',
+  'DeleteMemberMacroTargets',
+  'DeleteProgressEntry',
   'DeleteRecipe',
   'DeleteWorkout',
+  'DeleteWorkoutPlan',
+  'DuplicateMeal',
+  'DuplicateWeeklyMenu',
   'LeaveFamily',
+  'LogPlannedMeal',
+  'LogWorkoutSession',
+  'RecordBodyAssessment',
+  'RecordProgress',
   'RemoveMember',
+  'RemoveWorkoutFromPlan',
   'RenameFamily',
   'RevokeInvite',
+  'SetDietaryRestrictions',
+  'SetFavoriteItem',
+  'SetFoodAllergens',
+  'SetMemberMacroTargets',
   'UnlinkAccountFromMember',
+  'UpdateCustomExercise',
+  'UpdateDiaryEntry',
+  'UpdateFood',
+  'UpdateGoal',
   'UpdateMemberProfile',
+  'UpdateMenuMeal',
+  'UpdateProgressEntry',
+  'UpdateRecipe',
 ]);
 
 /** Contracts that name two tools for one command, and what each of them decides. */
 const FIXED_PARAMS: Readonly<Record<string, Readonly<Record<string, string>>>> = {
   promote_member_to_admin: { role: 'admin' },
   revoke_admin_role: { role: 'member' },
+};
+
+const ENTRY_DATE = { type: 'string', format: 'date', description: 'Date the entry has now, as the lookup returned it.' };
+const MEMBER = { type: 'string', minLength: 1, maxLength: 64, description: 'Whose entry it is.' };
+const PROGRESS_LOOKUP = {
+  memberId: MEMBER,
+  measureId: { type: 'string', minLength: 1, maxLength: 64, description: 'Measure of the entry. Required, unless it is a performance.' },
+  performanceName: { type: 'string', minLength: 1, maxLength: 60, description: 'Name of the performance, for an entry without measureId.' },
+  entryDate: ENTRY_DATE,
+};
+const PLAN_LOOKUP = { memberId: MEMBER };
+const DIARY_LOOKUP = { memberId: MEMBER, entryDate: ENTRY_DATE };
+
+/** Commands that only take the id of an entry: how the tool finds it, for the card to say what it is. They are not sent. */
+const LOOKUP_PARAMS: Readonly<Record<string, Readonly<Record<string, object>>>> = {
+  ApproveWeeklyMenu: { weekStart: { type: 'string', format: 'date', description: 'Monday of the week of the menu.' } },
+  ArchiveWorkoutPlan: PLAN_LOOKUP,
+  CopyWorkout: { sourceMemberId: { type: 'string', minLength: 1, maxLength: 64, description: 'Whose workout or plan is copied.' } },
+  DeleteDiaryEntry: DIARY_LOOKUP,
+  DeleteProgressEntry: PROGRESS_LOOKUP,
+  LogWorkoutSession: {
+    date: { type: 'string', format: 'date', description: 'Day of the workout: up to today, and at most 30 days ago.' },
+    time: { type: 'string', pattern: '^([01][0-9]|2[0-3]):[0-5][0-9]$', description: 'Local time (HH:MM), only when the person says it. Without it, the time of now.' },
+  },
+  RemoveWorkoutFromPlan: PLAN_LOOKUP,
+  UpdateDiaryEntry: DIARY_LOOKUP,
+  UpdateProgressEntry: PROGRESS_LOOKUP,
+};
+
+/**
+ * `replacement`: what was eaten instead goes in the diary as any other food, chosen by the person on a card (ADR-0054).
+ * `leftoverOf`: a copy of a meal is a meal like any other (RN-ALI-CARDAPIO-012).
+ * `replaceExisting`: the touch on the card is what says it.
+ * `estimateInputs`: sex and birth date change the health profile, which is only done on its screens.
+ * `performedAt`: an instant, made by the tool from the day and the time.
+ */
+const HIDDEN_PARAMS = new Set(['replacement', 'estimateInputs', 'leftoverOf', 'replaceExisting', 'performedAt']);
+
+/**
+ * Hidden only of one command: a workout done is logged without its sets, as on the screen; and the measures of a food are
+ * replaced as a whole, which would lose the ones that recipes use (`AddFoodMeasure` adds one).
+ */
+const HIDDEN_OF: Readonly<Record<string, readonly string[]>> = { LogWorkoutSession: ['exercises'], UpdateFood: ['measures'] };
+
+/** Of the ones that only find what the command is about. */
+const REQUIRED_LOOKUPS = ['date', 'entryDate', 'sourceMemberId', 'weekStart'];
+
+/** Ids the client creates: the tool does it. */
+const NEW_ID_PARAMS: Readonly<Record<string, string>> = { LogWorkoutSession: 'sessionId', RecordBodyAssessment: 'assessmentId' };
+
+type Ids = ReadonlyArray<{ readonly id: string }>;
+const artifact = <T>(name: string): T => JSON.parse(readFileSync(new URL(`../../../../01-requisitos-funcionais/_artefatos/${name}/${name}.json`, import.meta.url), 'utf8')) as T;
+const idsOf = (items: Ids): string[] => items.map(({ id }) => id);
+
+const { allergens, diets, restrictions } = artifact<Readonly<Record<'allergens' | 'diets' | 'restrictions', Ids>>>('catalogo-de-restricoes-alimentares');
+const { categories } = artifact<{ readonly categories: Ids }>('catalogo-de-categorias-de-alimentos');
+const { nutrients } = artifact<{ readonly nutrients: ReadonlyArray<{ readonly id: string; readonly unit: string; readonly core: boolean }> }>('catalogo-de-nutrientes');
+
+const FOOD_VALUES = 'As the person or the label says: never estimated (RN-IA-REGISTRO-001).';
+
+/** Said better than in the contract, with the ids of the catalogs that it only mentions. */
+const NARROWED: Readonly<Record<string, object>> = {
+  allergens: { items: { enum: idsOf(allergens) }, uniqueItems: true, description: 'Allergens it contains: the whole set is replaced. Only what the person or the label says.' },
+  category: { enum: idsOf(categories) },
+  notForDiets: { items: { enum: idsOf(diets) }, uniqueItems: true, description: 'Diets it does not fit: the whole set is replaced.' },
+  nutrients: {
+    propertyNames: undefined,
+    maxProperties: undefined,
+    additionalProperties: false,
+    properties: Object.fromEntries(nutrients.filter(({ core }) => !core).map(({ id, unit }) => [id, { type: 'number', minimum: 0, maximum: 100000, multipleOf: 0.01, description: unit }])),
+    description: FOOD_VALUES,
+  },
+};
+const NARROWED_OF: Readonly<Record<string, Readonly<Record<string, object>>>> = {
+  CreateFood: { values: { description: `Calories and macros, in the basis given. ${FOOD_VALUES}` } },
+  UpdateFood: { values: { description: `Calories and macros per 100 g or mL. ${FOOD_VALUES}` } },
+  UpdateRecipe: { ingredients: { description: 'The whole list is replaced: look up the recipe and repeat the ones that stay. Only foods of the catalogs.' } },
+};
+
+/** What the contract leaves to the clients, which have the catalogs. Every one of these is required. */
+const EXPLICIT_PARAMS: Readonly<Record<string, Readonly<Record<string, object>>>> = {
+  // Without one, the session is of no workout: there would be nothing to log.
+  LogWorkoutSession: { workoutId: { type: 'string', minLength: 1, maxLength: 64, description: 'Workout that was done.' } },
+  // The command replaces the set, and without a diet it removes the one there is.
+  SetDietaryRestrictions: {
+    diet: { enum: [...idsOf(diets), null], description: 'The whole set is replaced: repeat the current diet when it does not change; null for none.' },
+    restrictions: { type: 'array', items: { enum: idsOf(restrictions) }, uniqueItems: true, description: 'The whole set is replaced: look up the current ones and repeat those that stay.' },
+  },
 };
 
 /** The context comes from the system, never from the model (ADR-0052 §2); `versions` is a detail of the clients. */
@@ -57,15 +179,26 @@ type CommandContract = Omit<Contract, 'properties'> & Schema;
 /** Members with a dependent account are named in the authorization of what they can use. Extra layer: the service decides. */
 const adultsOnly = (authorization: string): boolean => !/^self$|dependent com conta|qualquer membro|^membro da família/.test(authorization);
 
+/** What a guardian can also do for a dependent stays with every adult: the service looks at who the target is (DIV-015). */
+const adminsOnly = (authorization: string): boolean => authorization.startsWith('admin') && !authorization.includes('guardian');
+
 const toolsOf = (service: string, kind: 'query' | 'command', contract: Omit<Contract, 'properties'>, params: Schema) => {
   const { tool, confirmation, description } = contract['x-assistant'] as NonNullable<Contract['x-assistant']>;
   if (kind === 'query' && confirmation !== 'none') throw new Error(`${contract.title}: a query never asks for confirmation.`);
-  if (confirmation === 'conditional') throw new Error(`${contract.title}: only commands with a fixed level are ready.`);
   const names = Object.keys(params.properties);
   return tool.split(' | ').map((toolName) => {
     const fixedParams = FIXED_PARAMS[toolName];
-    const properties = Object.fromEntries(Object.entries(params.properties).filter(([name]) => !SYSTEM_PARAMS.has(name) && !(fixedParams && name in fixedParams)));
-    if (kind === 'query' && properties.memberId) properties.memberId = { ...properties.memberId, description: 'Target member. Leave out for the person of the chat.' };
+    const lookup = LOOKUP_PARAMS[contract.title] ?? {};
+    const explicit = EXPLICIT_PARAMS[contract.title] ?? {};
+    const newIdParam = NEW_ID_PARAMS[contract.title];
+    const properties: Record<string, object> = {
+      ...Object.fromEntries(Object.entries(params.properties).filter(([name]) => !SYSTEM_PARAMS.has(name) && !HIDDEN_PARAMS.has(name) && !HIDDEN_OF[contract.title]?.includes(name) && name !== newIdParam && !(fixedParams && name in fixedParams)).map(([name, schema]) => [name, { ...schema, ...(service === 'nutrition' ? NARROWED[name] : {}), ...NARROWED_OF[contract.title]?.[name] }])),
+      ...lookup,
+      ...explicit,
+    };
+    // Who a command of the family is about is never a guess; everywhere else, it is the person of the chat (RN-IA-FERRAMENTAS-005).
+    const defaultsToSelf = 'memberId' in properties && (kind === 'query' || service !== 'family');
+    if (defaultsToSelf) properties.memberId = { ...properties.memberId, description: 'Target member. Leave out for the person of the chat.' };
     return {
       name: toolName,
       service,
@@ -74,13 +207,17 @@ const toolsOf = (service: string, kind: 'query' | 'command', contract: Omit<Cont
       description,
       ...(confirmation === 'none' ? {} : { confirmation }),
       adultsOnly: adultsOnly(contract['x-contract'].authorization),
+      ...(adminsOnly(contract['x-contract'].authorization) ? { adminsOnly: true } : {}),
       systemParams: names.filter((name) => name === 'familyId' || name === 'locale'),
       ...(fixedParams ? { fixedParams } : {}),
+      ...(defaultsToSelf ? { defaultsToSelf } : {}),
+      ...(contract.title in LOOKUP_PARAMS ? { lookupParams: Object.keys(lookup) } : {}),
+      ...(newIdParam ? { newIdParam } : {}),
       inputSchema: {
         type: 'object',
         additionalProperties: false,
         properties,
-        required: (params.required ?? []).filter((name) => name in properties && (kind === 'command' || name !== 'memberId')),
+        required: [...new Set([...(params.required ?? []), ...REQUIRED_LOOKUPS.filter((name) => name in lookup), ...Object.keys(explicit)])].filter((name) => name in properties && !(defaultsToSelf && name === 'memberId')),
       },
     };
   });
@@ -95,6 +232,12 @@ const contractsIn = <T>(folder: string): T[] =>
     .filter((file) => file.endsWith('.json'))
     .map((file) => JSON.parse(readFileSync(new URL(`${folder}${file}`, CONTRACTS), 'utf8')) as T);
 
+/** The contracts cite the requirements behind a rule; for the model, those ids are noise it pays for on every turn. */
+const withoutCitations = (key: string, value: unknown): unknown =>
+  key === 'description' && typeof value === 'string'
+    ? value.replace(/nomes em R[FN]-[A-Z]+-[A-Z]+-\d+: /g, '').replace(/ \((?:(?:RF|RN)-[A-Z]+-[A-Z]+|ADR|DEC)-\d+(?: [C§]\d+)?\)/g, '')
+    : value;
+
 export const generate = (): string => {
   const tools = SERVICES.flatMap((service) => [
     ...contractsIn<Contract>(`${service}/queries/`)
@@ -104,7 +247,7 @@ export const generate = (): string => {
       .filter((contract) => isReady(contract) && COMMANDS.has(contract.title))
       .flatMap((contract) => toolsOf(service, 'command', contract, contract)),
   ]).toSorted((a, b) => (a.name < b.name ? -1 : 1));
-  const body = JSON.stringify(tools, null, 2);
+  const body = JSON.stringify(tools, withoutCitations, 2);
   const version = createHash('sha256').update(body).digest('hex').slice(0, 12);
   return [
     '// Generated by scripts/generate-tools.ts from codigo/contratos. Do not edit.',

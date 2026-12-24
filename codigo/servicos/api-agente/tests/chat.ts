@@ -57,6 +57,12 @@ export const makeChat = async (model: ScriptedModel, { service = () => Response.
     return body.result?.state ?? body.code;
   };
 
+  /** A touch on "Desfazer". */
+  const undo = async (actionId: unknown, user = 'guilherme') => {
+    const response = await post('UndoAssistantAction', { actionId }, user);
+    return response.statusCode === 200 ? 'ok' : (response.json() as { code?: string }).code;
+  };
+
   const list = async (user = 'guilherme') =>
     (await made.app.inject({ url: '/agent/v1/queries/ListConversations', headers: as(user) })).json().items as ReadonlyArray<{ conversationId: string }>;
 
@@ -74,7 +80,7 @@ export const makeChat = async (model: ScriptedModel, { service = () => Response.
     }
   };
 
-  return { ...made, model, calls, post, send, touch, read, list, actionsOf, beingAnswered };
+  return { ...made, model, calls, post, send, touch, undo, read, list, actionsOf, beingAnswered };
 };
 
 export const cardOf = (events: readonly StreamEvent[]): MessagePart & { readonly pendingActionId: string } => {

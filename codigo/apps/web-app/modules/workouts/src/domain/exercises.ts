@@ -18,8 +18,6 @@ export interface CatalogExercise {
   readonly secondaryMuscles: ReadonlyArray<string>;
   readonly equipment: string;
   readonly logType: string;
-  /** Only in the exercises done by time: `countdown` or `stopwatch` (RN-SAU-EXERCICIO-010). */
-  readonly timerMode?: string;
   readonly steps: Readonly<Record<Locale, ReadonlyArray<string>>>;
   readonly illustration: string | null;
   /** How the pt-BR text was made (`machine`: translated by the load, DEC-550); absent in the hand-written items. */
@@ -28,6 +26,8 @@ export interface CatalogExercise {
   readonly source?: string;
   /** Works one side at a time: shows the per side label (RN-SAU-EXERCICIO-002, FB-EXR-03). Absent means false. */
   readonly perSide?: boolean;
+  /** Exercises by time only: the time is the goal or the result (RN-SAU-EXERCICIO-010). */
+  readonly timerMode?: string;
 }
 
 export interface ExerciseCatalog {

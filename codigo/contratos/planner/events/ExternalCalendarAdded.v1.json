@@ -1,0 +1,35 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://my-family-pal.com/contracts/planner/events/ExternalCalendarAdded.v1.json",
+  "title": "ExternalCalendarAdded",
+  "description": "Agenda trazida por link. Schema do campo `data` do envelope.",
+  "x-contract": {
+    "id": "EVT-ExternalCalendarAdded",
+    "service": "planner",
+    "type": "mfp.planner.ExternalCalendarAdded.v1",
+    "envelope": "CloudEvents 1.0 (03-arquitetura/01-sistema/03-cqrs-e-eventos, seção 4)",
+    "consumers": [
+      "projeções"
+    ],
+    "requirements": [
+      "RF-TAR-AGENDA-002"
+    ]
+  },
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "calendarId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "description": "Identificador opaco (ULID)."
+    },
+    "kind": {
+      "const": "link"
+    }
+  },
+  "required": [
+    "calendarId",
+    "kind"
+  ]
+}

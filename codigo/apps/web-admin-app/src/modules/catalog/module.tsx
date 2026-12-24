@@ -19,4 +19,4 @@ export const catalogModule: FeatureModule<typeof CATALOG_ID> = {
   navItems: [],
 };
 
-export const catalogNavEntry = { id: CATALOG_ID, label: 'Catálogo base', to: `/${CATALOG_MOUNT}`, order: 20 } as const;
+export const catalogNavEntry = { id: CATALOG_ID, to: `/${CATALOG_MOUNT}`, order: 20 } as const;
