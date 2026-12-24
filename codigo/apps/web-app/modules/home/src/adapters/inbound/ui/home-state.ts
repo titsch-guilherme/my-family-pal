@@ -45,7 +45,14 @@ export interface HomeLaunched {
 // a read as fresh left what was just done out of the panel (DIV-210).
 const ON_OPEN = { retry: false, staleTime: 0, refetchOnMount: 'always' } as const;
 
-export function useHomeData(now: Date, launched: HomeLaunched) {
+/**
+ * The panel is for adults: the two summaries answer 403 to a dependent with an account (RN-INI-PAINEL-010), whose own
+ * Home is the one of module 01 (DEC-313). Until that screen exists, the widgets that need a summary
+ * stay out for them instead of showing an error that no retry fixes.
+ */
+const forDependent = (launched: HomeLaunched): HomeLaunched => ({ ...launched, diary: false, workouts: false, goals: false });
+
+export function useHomeData(now: Date, launchedHere: HomeLaunched) {
   const gateway = useHomeGateway();
   const prefs = usePreferences();
 
@@ -54,6 +61,8 @@ export function useHomeData(now: Date, launched: HomeLaunched) {
   const familyId = family?.familyId;
   const memberId = family?.memberId;
   const isAdmin = family?.role === 'admin';
+  const dependent = family?.kind === 'dependent';
+  const launched = useMemo(() => (dependent ? forDependent(launchedHere) : launchedHere), [dependent, launchedHere]);
 
   // The menu weeks that cover the current window and the next day (a Sunday night reaches Monday's week).
   const windowDate = new Date(`${currentWindow(now).date}T12:00:00`);
@@ -149,6 +158,7 @@ export function useHomeData(now: Date, launched: HomeLaunched) {
   const queries = { context, members, menus, nutrition, health, invites, conversations, earlier } as const;
   return {
     queries,
+    launched,
     all: Object.values(queries) as readonly UseQueryResult<unknown>[],
     familyId,
     me: memberId,
