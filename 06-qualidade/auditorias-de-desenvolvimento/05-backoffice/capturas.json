@@ -580,6 +580,180 @@
       "sha": "13f6f2b6",
       "capturado_em": "2026-12-24T06:53:37",
       "origem": "playwright"
+    },
+    {
+      "arquivo": "web-bko-trilha-exportar-expanded.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Trilha",
+      "estado": "exportar",
+      "rfs": [
+        "RF-BKO-AUDIT-002"
+      ],
+      "criterios": [
+        "RF-BKO-AUDIT-002:C03"
+      ],
+      "tamanho": "expanded",
+      "tema": "claro",
+      "descricao": "Exportar com motivo",
+      "roteiro": "bko-trilha-exportar",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 14006)",
+      "sha": "3dea8951a",
+      "capturado_em": "2026-12-24T11:34:34",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-bko-trilha-exportar-large.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Trilha",
+      "estado": "exportar",
+      "rfs": [
+        "RF-BKO-AUDIT-002"
+      ],
+      "criterios": [
+        "RF-BKO-AUDIT-002:C03"
+      ],
+      "tamanho": "large",
+      "tema": "claro",
+      "descricao": "Exportar com motivo",
+      "roteiro": "bko-trilha-exportar",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 14006)",
+      "sha": "3dea8951a",
+      "capturado_em": "2026-12-24T11:34:37",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-bko-trilha-filtrada-expanded.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Trilha",
+      "estado": "filtrada",
+      "rfs": [
+        "RF-BKO-AUDIT-001",
+        "RF-BKO-AUDIT-002",
+        "RF-BKO-AUDIT-003"
+      ],
+      "criterios": [],
+      "tamanho": "expanded",
+      "tema": "claro",
+      "descricao": "Filtrada pela Família de Guilherme",
+      "roteiro": "bko-trilha-filtrada",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 14006)",
+      "sha": "3dea8951a",
+      "capturado_em": "2026-12-24T11:34:28",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-bko-trilha-filtrada-large.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Trilha",
+      "estado": "filtrada",
+      "rfs": [
+        "RF-BKO-AUDIT-001",
+        "RF-BKO-AUDIT-002",
+        "RF-BKO-AUDIT-003"
+      ],
+      "criterios": [],
+      "tamanho": "large",
+      "tema": "claro",
+      "descricao": "Filtrada pela Família de Guilherme",
+      "roteiro": "bko-trilha-filtrada",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 14006)",
+      "sha": "3dea8951a",
+      "capturado_em": "2026-12-24T11:34:31",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-bko-trilha-lista-expanded.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Trilha",
+      "estado": "lista",
+      "rfs": [
+        "RF-BKO-AUDIT-001",
+        "RF-BKO-AUDIT-002",
+        "RF-BKO-AUDIT-003"
+      ],
+      "criterios": [
+        "RF-BKO-AUDIT-002:C01",
+        "RF-BKO-AUDIT-001:C01"
+      ],
+      "tamanho": "expanded",
+      "tema": "claro",
+      "descricao": "Eventos da semana",
+      "roteiro": "bko-trilha-lista",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 14006)",
+      "sha": "3dea8951a",
+      "capturado_em": "2026-12-24T11:34:22",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-bko-trilha-lista-large.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Trilha",
+      "estado": "lista",
+      "rfs": [
+        "RF-BKO-AUDIT-001",
+        "RF-BKO-AUDIT-002",
+        "RF-BKO-AUDIT-003"
+      ],
+      "criterios": [
+        "RF-BKO-AUDIT-002:C01",
+        "RF-BKO-AUDIT-001:C01"
+      ],
+      "tamanho": "large",
+      "tema": "claro",
+      "descricao": "Eventos da semana",
+      "roteiro": "bko-trilha-lista",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 14006)",
+      "sha": "3dea8951a",
+      "capturado_em": "2026-12-24T11:34:25",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-bko-trilha-proprias-expanded.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Trilha",
+      "estado": "proprias",
+      "rfs": [
+        "RF-BKO-AUDIT-002"
+      ],
+      "criterios": [
+        "RF-BKO-AUDIT-002:C02"
+      ],
+      "tamanho": "expanded",
+      "tema": "claro",
+      "descricao": "Suporte vê só as próprias ações",
+      "roteiro": "bko-trilha-proprias",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 14006)",
+      "sha": "3dea8951a",
+      "capturado_em": "2026-12-24T11:34:41",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-bko-trilha-proprias-large.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Trilha",
+      "estado": "proprias",
+      "rfs": [
+        "RF-BKO-AUDIT-002"
+      ],
+      "criterios": [
+        "RF-BKO-AUDIT-002:C02"
+      ],
+      "tamanho": "large",
+      "tema": "claro",
+      "descricao": "Suporte vê só as próprias ações",
+      "roteiro": "bko-trilha-proprias",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 14006)",
+      "sha": "3dea8951a",
+      "capturado_em": "2026-12-24T11:34:45",
+      "origem": "playwright"
     }
   ]
 }

@@ -60,6 +60,7 @@
       <section class="mfp-dialog" role="dialog" aria-modal="true" aria-labelledby="tx-t">
         <h2 class="mfp-dialog__title" id="tx-t">Exportar a trilha</h2>
         <p class="mfp-dialog__body">Gera um CSV com os 6 eventos do filtro atual (Últimos 7 dias · Todos os canais). A exportação também entra na trilha.</p>
+        <div class="mfp-field"><label class="mfp-field__label" for="tx-c">Tipo de motivo</label><select class="mfp-field__input" id="tx-c"><option>Outro</option><option>Atendimento</option><option>Privacidade</option><option>Abuso</option><option>Correção de dados</option></select></div>
         <div class="mfp-field"><label class="mfp-field__label" for="tx-m">Motivo</label><input class="mfp-field__input" id="tx-m" value="Auditoria interna de dezembro"></div>
         <div class="mfp-dialog__actions"><button type="button" class="mfp-button mfp-button--text" onClick="{{toLista}}">Cancelar</button><button type="button" class="mfp-button mfp-button--primary" onClick="{{toLista}}">Exportar CSV</button></div>
       </section></div>

@@ -13,7 +13,7 @@ aprovado_em: 2026-12-13
 
 Protótipo: [`Trilha.dc.html`](Trilha.dc.html) (abrir por um servidor local, ver [como abrir](../../../README.md#como-abrir)).
 
-Consulta da trilha imutável com filtros por operador, alvo, período e canal (web, api, mcp), detalhe do evento com antes e depois e exportação com motivo.
+Consulta da trilha imutável com filtros por operador, alvo, período e canal (web, api, mcp), detalhe do evento com antes e depois e exportação com motivo. O alvo é escolhido entre os que já apareceram na lista ou digitado pelo identificador. Um evento recusado ou não concluído diz isso embaixo do nome, na lista.
 
 | | |
 |---|---|
