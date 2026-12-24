@@ -27,6 +27,7 @@ import { grantManagement, managementRoutes, managementVariables, type Management
 export interface AgenteStackProps extends StackProps {
   readonly key: kms.IKey;
   readonly table: dynamodb.ITableV2;
+  readonly sharedTable: dynamodb.ITableV2;
   readonly photos: s3.IBucket;
   readonly userPool: cognito.IUserPool;
   readonly clients: readonly cognito.IUserPoolClient[];
@@ -67,6 +68,7 @@ export class AgenteStack extends Stack {
       'index.handler',
       {
         TABLE_NAME: props.table.tableName,
+        SHARED_TABLE_NAME: props.sharedTable.tableName,
         PHOTO_BUCKET: props.photos.bucketName,
         API_BASE_URL: props.apiBaseUrl,
         COGNITO_USER_POOL_ID: props.userPool.userPoolId,
@@ -92,6 +94,8 @@ export class AgenteStack extends Stack {
         conditions: { 'ForAnyValue:StringLike': { 'dynamodb:LeadingKeys': ['SETTINGS*'] } },
       }),
     );
+    // Puts there what the person sends, and takes it away: of what is in it, only the keys are read, to delete.
+    chat.addToRolePolicy(new iam.PolicyStatement({ actions: ['PutItem', 'DeleteItem', 'BatchWriteItem', 'Query'].map((action) => `dynamodb:${action}`), resources: [props.sharedTable.tableArn] }));
     chat.addToRolePolicy(new iam.PolicyStatement({ actions: ['s3:PutObject', 's3:GetObject', 's3:DeleteObject'], resources: [props.photos.arnForObjects('photos/*')] }));
     // Without it, a photo that is not there is answered as one it may not read.
     chat.addToRolePolicy(new iam.PolicyStatement({ actions: ['s3:ListBucket'], resources: [props.photos.bucketArn] }));
@@ -119,8 +123,10 @@ export class AgenteStack extends Stack {
     });
 
     // A deleted account takes its conversations along (RN-IDF-AUTH-010, RN-IA-CONVERSA-010).
-    const erasure = fn('AccountErasure', agentDist('account-erasure'), 'index.handler', { TABLE_NAME: props.table.tableName, ...pseudonym.variables }, 30);
-    erasure.addToRolePolicy(new iam.PolicyStatement({ actions: ['dynamodb:Query', 'dynamodb:BatchWriteItem', 'dynamodb:UpdateItem'], resources: [props.table.tableArn] }));
+    const erasure = fn('AccountErasure', agentDist('account-erasure'), 'index.handler', { TABLE_NAME: props.table.tableName, SHARED_TABLE_NAME: props.sharedTable.tableName, ...pseudonym.variables }, 30);
+    erasure.addToRolePolicy(new iam.PolicyStatement({ actions: ['dynamodb:Query', 'dynamodb:BatchWriteItem'], resources: [props.table.tableArn, props.sharedTable.tableArn] }));
+    // The name of a deleted family leaves the use of its months.
+    erasure.addToRolePolicy(new iam.PolicyStatement({ actions: ['dynamodb:UpdateItem'], resources: [props.table.tableArn] }));
     props.key.grantEncryptDecrypt(erasure);
     pseudonym.grantRead(erasure);
     accountErasure(this, prefix, erasure, { bus: props.bus, alarms: props.alarms, service: SERVICE, alsoOf: ['mfp.family.FamilyDeleted.'] });

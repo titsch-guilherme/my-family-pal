@@ -193,6 +193,7 @@ stack('svc-alimentacao', 'service', 'servico-alimentacao', 'personal', (id) =>
     api: api.api,
     authorizer: api.authorizer,
     version,
+    management: managementAccess,
   }),
 );
 
@@ -224,6 +225,7 @@ const agentStack = agent
         env,
         key: data.key,
         table: agent.data.table,
+        sharedTable: agent.data.sharedTable,
         photos: agent.data.photos,
         userPool: identity.userPool,
         clients: Object.values(identity.clients),

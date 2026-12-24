@@ -71,6 +71,7 @@ pnpm --filter @mfp/api-agente dev                 # http://localhost:4000/agent/
 |---|---|
 | `SERVICE_ENV`, `SERVICE_VERSION`, `LOG_LEVEL`, `PSEUDONYM_SECRET`, `PORT` (8080) | Como nos serviços |
 | `TABLE_NAME` | Tabela `mfp-<env>-agente` |
+| `SHARED_TABLE_NAME` | Tabela `mfp-<env>-agente-shared`: a conversa que a pessoa envia à equipe ao avaliar, por 30 dias (ADR-0053, item 5) |
 | `PHOTO_BUCKET` | Bucket `mfp-<env>-agente-photos-<conta>`, onde a foto espera a leitura única (ADR-0055). Sem ele, o assistente não oferece foto |
 | `API_BASE_URL` | Origem dos serviços: único endereço que recebe o token do usuário |
 | `COGNITO_USER_POOL_ID`, `COGNITO_CLIENT_IDS` (separados por vírgula) | Validação do token de acesso |
