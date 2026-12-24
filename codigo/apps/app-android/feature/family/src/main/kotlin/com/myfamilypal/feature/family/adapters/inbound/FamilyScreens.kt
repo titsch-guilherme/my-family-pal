@@ -148,6 +148,9 @@ fun FamilyRoute(viewModel: FamilyViewModel = hiltViewModel()) {
     LaunchedEffect(Unit) { viewModel.refreshOnReturn() }
 
     val ready = (state as? Load.Ready)?.value
+    val opening by viewModel.opening.collectAsStateWithLifecycle()
+    // The name, the pencil and the action do not wait for the members (DadosEConexao · primeiraVez).
+    val header = ready?.let { FamilyOpening(it.viewer, it.family) } ?: opening.takeIf { state is Load.Loading }
     val wide = familyListDetail() && ready != null
     val online by viewModel.online.collectAsStateWithLifecycle()
     FamilyBadge(ready)
@@ -155,13 +158,13 @@ fun FamilyRoute(viewModel: FamilyViewModel = hiltViewModel()) {
         data = rememberFamilyDataUi(viewModel, hasData = ready != null),
         side = if (wide) ({ FamilyListPane(ready!!, selected = null) }) else null,
         title = stringResource(R.string.family_title),
-        overline = ready?.family?.name,
+        overline = header?.family?.name,
         large = true,
         back = false,
         // Familia.dc.html (aposCompartilhar) puts the snackbar at bottom: 156px (DEC-751).
         wideBottom = 156.dp,
         snackbar = snackbar,
-        actions = if (ready?.viewer?.isAdmin == true) ({
+        actions = if (header?.viewer?.isAdmin == true) ({
             OfflineGuard(online, viewModel::requireOnline) { enabled ->
                 MfpIconButton(MfpGlyphs.Edit, stringResource(R.string.family_rename), onClick = { renaming = true }, enabled = enabled)
             }
@@ -169,10 +172,10 @@ fun FamilyRoute(viewModel: FamilyViewModel = hiltViewModel()) {
         gap = 12.dp,
         maxWidth = 560.dp,
         // A member without the admin role adds only dependents: "Adicionar dependente" (Familia `membro`, DIV-015).
-        dock = if (ready?.viewer?.isGuardian == true) ({
+        dock = if (header?.viewer?.isGuardian == true) ({
             MfpActionDock(withTabBar = true) {
                 OfflineGuard(online, viewModel::requireOnline) { enabled ->
-                    MfpButton(stringResource(if (ready.viewer.isAdmin) R.string.family_add else R.string.family_add_dependent), onClick = { navigator.navigate(MfpRoute.FamilyAdd) }, icon = MfpGlyphs.Add, large = true, enabled = enabled)
+                    MfpButton(stringResource(if (header.viewer.isAdmin) R.string.family_add else R.string.family_add_dependent), onClick = { navigator.navigate(MfpRoute.FamilyAdd) }, icon = MfpGlyphs.Add, large = true, enabled = enabled)
                 }
             }
         }) else null,

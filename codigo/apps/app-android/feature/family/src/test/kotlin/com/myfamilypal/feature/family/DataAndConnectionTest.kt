@@ -124,6 +124,9 @@ class DataAndConnectionTest {
         assertEquals("Carregando membros", shown.single().config[SemanticsProperties.ContentDescription].single())
         assertEquals(LiveRegionMode.Polite, shown.single().config[SemanticsProperties.LiveRegion])
         assertTrue(compose.onAllNodesWithText("Marina", substring = true).fetchSemanticsNodes().isEmpty())
+        // The family is known before its members: its name and the action are already there (DadosEConexao · primeiraVez).
+        assertTrue(compose.onAllNodesWithText("Família de Guilherme").fetchSemanticsNodes().isNotEmpty())
+        assertTrue(compose.onAllNodesWithText("Adicionar membro").fetchSemanticsNodes().isNotEmpty())
         g.hold!!.complete(Unit)
         compose.waitForIdle()
         assertTrue(count("Marina") > 0)
