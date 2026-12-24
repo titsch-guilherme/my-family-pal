@@ -1,0 +1,100 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://my-family-pal.com/contracts/planner/commands/SubscribeCalendarLink.v1.json",
+  "title": "SubscribeCalendarLink",
+  "description": "Traz uma agenda por link iCalendar, ou troca o link de uma que parou. O link é guardado cifrado e não volta em nenhuma resposta.",
+  "x-contract": {
+    "id": "CMD-SubscribeCalendarLink",
+    "service": "planner",
+    "route": "POST /api/planner/v1/commands/SubscribeCalendarLink",
+    "authorization": "adulto da família; com `calendarId`, só quem conectou",
+    "events": [
+      "EVT-ExternalCalendarAdded",
+      "EVT-ExternalCalendarUpdated"
+    ],
+    "aggregateId": "calendarId",
+    "requirements": [
+      "RF-TAR-AGENDA-002",
+      "RF-TAR-AGENDA-005"
+    ]
+  },
+  "x-assistant": {
+    "exposed": false,
+    "tool": null,
+    "confirmation": "none",
+    "description": "Traz uma agenda por link iCalendar, ou troca o link de uma que parou. O link é guardado cifrado e não volta em nenhuma resposta."
+  },
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "familyId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "description": "Identificador opaco (ULID)."
+    },
+    "calendarId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "description": "Só ao trocar o link de uma agenda que a própria pessoa conectou."
+    },
+    "url": {
+      "type": "string",
+      "minLength": 10,
+      "maxLength": 2000,
+      "pattern": "^([hH][tT][tT][pP][sS]|[wW][eE][bB][cC][aA][lL])://[^\\s]+$",
+      "description": "Link HTTPS ou `webcal`, público (RN-TAR-AGENDA-004). Nunca vai para log nem evento."
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 100,
+      "pattern": "^\\S(.*\\S)?$",
+      "description": "Nome da agenda na família."
+    },
+    "ownerMemberId": {
+      "oneOf": [
+        {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "De quem é; `null` é a família toda."
+    },
+    "detail": {
+      "type": "string",
+      "enum": [
+        "full",
+        "busyOnly"
+      ],
+      "description": "Tudo ou só ocupado (RN-TAR-AGENDA-006)."
+    }
+  },
+  "required": [
+    "familyId",
+    "url",
+    "name",
+    "ownerMemberId",
+    "detail"
+  ],
+  "x-result": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "calendarId": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 64,
+        "description": "Identificador opaco (ULID)."
+      }
+    },
+    "required": [
+      "calendarId"
+    ]
+  }
+}

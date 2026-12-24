@@ -14,6 +14,7 @@ Bibliotecas compartilhadas por mais de um componente, todas pacotes do workspace
 |---|---|---|---|---|
 | [`web-networking/`](web-networking/README.md) | `@mfp/web-networking` | Porta `HttpClient` + adaptador `fetch`; `command()`/`query()` CQRS; cabeçalhos `Authorization`, `Idempotency-Key`, `X-Correlation-Id`, `traceparent`; RFC 9457 → `HttpError` | ADR-0032, ADR-0018 | web-app, web-admin-app, landing-page |
 | [`web-auth/`](web-auth/README.md) | `@mfp/web-auth` | Porta `SessionProvider`, sessão só em memória, PKCE, adaptadores Cognito (esqueleto) e dev | ADR-0032, ADR-0015 | web-app, web-admin-app |
+| [`web-onboarding/`](web-onboarding/README.md) | `@mfp/web-onboarding` | Apresentação dos módulos: o que falta ver neste navegador e o registro do que foi visto | ADR-0091 | web-app |
 | [`web-navigation/`](web-navigation/README.md) | `@mfp/web-navigation` | Ids e montagens dos módulos, construtores de rota, deep links, `FeatureModule` (contrato shell ↔ remote) | ADR-0032, ADR-0023 | web-app, web-admin-app, landing-page |
 | [`web-telemetry/`](web-telemetry/README.md) | `@mfp/web-telemetry` | Porta `Telemetry`; no-op, console e RUM (cliente injetado); saneamento sem PII | ADR-0012, ADR-0014 | web-app, web-admin-app, landing-page |
 | [`web-consent/`](web-consent/README.md) | `@mfp/web-consent` | Escolha de cookies (`mfp_consent`, compartilhada landing ↔ web-app), porta `Analytics` e adaptador GA4 carregado só após o aceite | RF-LND-COOKIES, ADR-0012 | landing-page (web-app a seguir) |

@@ -42,6 +42,14 @@ describe('createRemoteRegistry', () => {
     expect(registry.getSnapshot().menu.status).toBe('ready');
   });
 
+  it('does not preload a module that is only loaded on demand (ADR-0091)', async () => {
+    const load = vi.fn(async (id: ModuleId) => moduleFor(id));
+    const registry = createRemoteRegistry({ loader: { load }, configured: ['home', 'onboarding'] });
+    await registry.preloadAll();
+    expect(load.mock.calls.map(([id]) => id)).toEqual(['home']);
+    expect(registry.getSnapshot().onboarding.status).toBe('idle');
+  });
+
   it('fails by contract when the remote exports something else', async () => {
     const registry = createRemoteRegistry({ loader: { load: async () => ({ id: 'family' }) }, configured: ['home'] });
     await expect(registry.load('home')).rejects.toMatchObject({ reason: 'contract' });

@@ -17,7 +17,24 @@ interface Write {
   readonly Update?: Update;
 }
 
-const nameOf = (token: string, { ExpressionAttributeNames }: Names): string => ExpressionAttributeNames?.[token] ?? token;
+/** `parts[1].#undo`: where it is inside an item. */
+const PATH = /^(\w+)\[(\d+)\]\.(\w+)$/;
+
+/** Reserved words among the fields of the agent: DynamoDB refuses an expression that names one of them. */
+const RESERVED = /(?<![\w#:])(state|ttl|undo)(?!\w)/i;
+
+const read = (item: Record<string, unknown>, name: string): unknown => {
+  const [, list = '', index, field = ''] = PATH.exec(name) ?? [];
+  return index === undefined ? item[name] : (item[list] as Array<Record<string, unknown>> | undefined)?.[Number(index)]?.[field];
+};
+
+const write = (item: Item, name: string, value: unknown): void => {
+  const [, list = '', index, field = ''] = PATH.exec(name) ?? [];
+  if (index === undefined) item[name] = value;
+  else item[list] = (item[list] as Array<Record<string, unknown>>).map((each, n) => (n === Number(index) ? { ...each, [field]: value } : each));
+};
+
+const nameOf = (token: string, { ExpressionAttributeNames }: Names): string => token.replace(/#\w+/g, (alias) => ExpressionAttributeNames?.[alias] ?? alias);
 
 /** `a AND (b OR c)`, where each term is `attribute_exists(x)`, `attribute_not_exists(x)` or a comparison with a value. */
 const holds = (expression: string, item: Record<string, unknown>, names: Names): boolean => {
@@ -25,7 +42,7 @@ const holds = (expression: string, item: Record<string, unknown>, names: Names):
     const exists = /^attribute_(not_)?exists\((\S+)\)$/.exec(text);
     if (exists) return (item[nameOf(exists[2] as string, names)] !== undefined) !== Boolean(exists[1]);
     const [field = '', operator, value = ''] = text.split(' ');
-    const left = item[nameOf(field, names)] as string | number | undefined;
+    const left = read(item, nameOf(field, names)) as string | number | undefined;
     const right = names.ExpressionAttributeValues?.[value] as string | number;
     if (left === undefined) return false;
     if (operator === '=') return left === right;
@@ -47,7 +64,7 @@ const updated = (item: Item, { UpdateExpression, ...names }: Update): Item => {
       const [field = '', ...rest] = change.split(' ');
       const name = nameOf(field, names);
       if (action === 'REMOVE') delete next[name];
-      else if (action === 'SET') next[name] = value(rest[1] as string);
+      else if (action === 'SET') write(next, name, value(rest[1] as string));
       else next[name] = ((next[name] as number | undefined) ?? 0) + (value(rest[0] as string) as number);
     }
   }
@@ -98,7 +115,9 @@ export class FakeTable {
       throw Object.assign(new Error('conflict'), { name, CancellationReasons: writes.map(() => ({ Code: 'TransactionConflict' })) });
     }
     const reasons = writes.map((write) => {
-      const { ConditionExpression, ...names } = (write.Put ?? write.Update) as Update;
+      const { ConditionExpression, UpdateExpression = '', ...names } = (write.Put ?? write.Update) as Update;
+      const reserved = RESERVED.exec(`${ConditionExpression ?? ''} ${UpdateExpression}`);
+      if (reserved) throw new Error(`ValidationException: Attribute name is a reserved keyword; reserved keyword: ${reserved[1]}`);
       return { Code: !ConditionExpression || holds(ConditionExpression, current(write) ?? {}, names) ? 'None' : 'ConditionalCheckFailed' };
     });
     if (reasons.some(({ Code }) => Code !== 'None')) throw Object.assign(new Error('refused'), { name: errorName, CancellationReasons: reasons });

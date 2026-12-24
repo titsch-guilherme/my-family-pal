@@ -11,11 +11,11 @@ aprovado_em: 2026-12-24
 
 # Quadro de tarefas
 
-Protótipo: [`QuadroTarefas.dc.html`](QuadroTarefas.dc.html) (abrir por um servidor local, ver [como abrir](../../../tarefas-e-calendario.md#como-abrir)). **Aprovado em 2026-12-24 (r04).** Gerado por `05-design/_ferramentas/gerar_prototipos_tarefas.py`: o HTML não se edita à mão.
+Protótipo: [`QuadroTarefas.dc.html`](QuadroTarefas.dc.html) (abrir por um servidor local, ver [como abrir](../../../tarefas-e-calendario.md#como-abrir)). **Aprovado em 2026-12-24 (r04), com ajustes na r05.** Gerado por `05-design/_ferramentas/gerar_prototipos_tarefas.py`: o HTML não se edita à mão.
 
 | | |
 |---|---|
-| Estados (`?state=`) | `hoje`, `membro`, `parteEscondida`, `vazio`, `marcada`, `livreFeita`, `quemFez`, `pega`, `jaPega`, `comemoracao`, `semMovimento`, `amanha`, `ontem`, `novoCiclo`, `semana`, `filtro`, `filtrado`, `busca`, `buscaVazia`, `acoes`, `acoesRotina`, `acoesUnica`, `acoesLivre`, `acoesDia`, `pulada`, `excluir`, `excluirTudo`, `excluida`, `adicionar`, `menu`, `pedido`, `naoExiste`, `semConexao`, `marcarSemConexao`, `carregando`, `dependente`, `dependenteAcoes` |
+| Estados (`?state=`) | `hoje`, `membro`, `parteEscondida`, `vazio`, `marcada`, `livreFeita`, `quemFez`, `pega`, `jaPega`, `comemoracao`, `semMovimento`, `amanha`, `ontem`, `novoCiclo`, `semana`, `filtro`, `filtrado`, `busca`, `buscaVazia`, `acoes`, `acoesRotina`, `acoesUnica`, `acoesLivre`, `acoesPega`, `acoesPulada`, `acoesDia`, `pulada`, `excluir`, `excluirTudo`, `excluida`, `adicionar`, `menu`, `pedido`, `naoExiste`, `semConexao`, `marcarSemConexao`, `carregando`, `dependente`, `dependenteAcoes` |
 | Tamanhos de tela | `compact`, `medium`, `expanded`, `large` no próprio protótipo (`?size=`). Compact: um grupo embaixo do outro, com chips para ver um membro só; `medium`: duas colunas; `expanded` e `large`: os quatro membros lado a lado e a semana em tabela |
 | Requisitos | RF-APP-DADOS-004, -006; RF-TAR-CHORE-002, -003, -005; RF-TAR-HABITO-001; RF-TAR-LEMBRETE-004; RF-TAR-QUADRO-001, -002, -003, -004, -005, -006, -007, -008, -009, -010; RF-TAR-ROTINA-002 |
 | Componentes do design system | [ActionDock](../../../../design-system/componentes/3-aprovado/ActionDock/README.md), [Avatar](../../../../design-system/componentes/3-aprovado/Avatar/README.md), [Banner](../../../../design-system/componentes/3-aprovado/Banner/README.md), [Button](../../../../design-system/componentes/3-aprovado/Button/README.md), [Checkbox](../../../../design-system/componentes/3-aprovado/Checkbox/README.md), [Chip](../../../../design-system/componentes/3-aprovado/Chip/README.md), [EmptyState](../../../../design-system/componentes/3-aprovado/EmptyState/README.md), [Field](../../../../design-system/componentes/3-aprovado/Field/README.md), [IconButton](../../../../design-system/componentes/3-aprovado/IconButton/README.md), [ListItem](../../../../design-system/componentes/3-aprovado/ListItem/README.md), [NavigationRail](../../../../design-system/componentes/3-aprovado/NavigationRail/README.md), [ProgressBar](../../../../design-system/componentes/3-aprovado/ProgressBar/README.md), [SegmentedControl](../../../../design-system/componentes/3-aprovado/SegmentedControl/README.md), [Sheet](../../../../design-system/componentes/3-aprovado/Sheet/README.md), [Skeleton](../../../../design-system/componentes/3-aprovado/Skeleton/README.md), [Snackbar](../../../../design-system/componentes/3-aprovado/Snackbar/README.md), [TabBar](../../../../design-system/componentes/3-aprovado/TabBar/README.md), [TaskItem](../../../../design-system/componentes/3-aprovado/TaskItem/README.md), [TopBar](../../../../design-system/componentes/3-aprovado/TopBar/README.md), [Widget](../../../../design-system/componentes/3-aprovado/Widget/README.md) |
@@ -24,7 +24,7 @@ O quadro abre no dia de hoje do aparelho. Em cima ficam as tarefas livres, para 
 
 A diferença entre os dois tipos aparece sem cobrança (`DEC-1241`, `DEC-1242`): a tarefa doméstica que passou do dia fica em "Pendentes", com "Desde seg., 7 de dez." em texto neutro; a rotina que passou em branco não aparece em lugar nenhum no dia seguinte. Em `novoCiclo`, a de terça-feira foi encerrada e há uma só "Levar o lixo". Vermelho e âmbar não são usados para tarefa não feita.
 
-Marcar é um toque no círculo; tocar no texto abre as opções. Ao concluir tudo do dia, o grupo do membro comemora uma vez, com pontos que caem; com movimento reduzido, só a mensagem. Não há comparação entre membros.
+Marcar é um toque no círculo; tocar no texto abre as opções. Devolver uma tarefa pega e desfazer um pulo ficam no aviso, logo depois do toque, e também nas opções, enquanto valem. Ao concluir tudo do dia, o grupo do membro comemora uma vez, com pontos que caem; com movimento reduzido, só a mensagem. Não há comparação entre membros.
 
 ## Estado por requisito
 
@@ -53,6 +53,8 @@ Marcar é um toque no círculo; tocar no texto abre as opções. Ao concluir tud
 | `acoesRotina` | Opções de uma rotina, com histórico | RF-TAR-HABITO-001 |
 | `acoesUnica` | Opções de uma tarefa que não se repete: sem “Pular” | RF-TAR-QUADRO-006 (C03) |
 | `acoesLivre` | Opções de uma tarefa livre | RF-TAR-CHORE-005 |
+| `acoesPega` | Opções da livre que você pegou: “Devolver” no lugar de “Pegar para mim” | RF-TAR-CHORE-005, RN-TAR-CHORE-013 |
+| `acoesPulada` | Opções de uma pulada: “Desfazer pulo” no lugar de “Pular desta vez” | RF-TAR-QUADRO-006 (C02) |
 | `acoesDia` | Opções de uma tarefa feita: por quem conta e quem marcou | RF-TAR-QUADRO-005 |
 | `pulada` | Pulada desta vez, com desfazer | RF-TAR-QUADRO-006 |
 | `excluir` | Excluir: alcance | RF-TAR-QUADRO-008 |

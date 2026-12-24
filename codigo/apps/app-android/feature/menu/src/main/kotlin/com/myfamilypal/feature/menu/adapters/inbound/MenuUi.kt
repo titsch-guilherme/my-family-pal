@@ -196,7 +196,8 @@ internal fun FamilyMealCard(meal: MenuMeal, context: MenuContext, onAdjust: (() 
     MfpMealCard(
         time = MenuFormat.mealName(res, meal.meal),
         name = meal.recipeName,
-        kcal = stringResource(R.string.nutrition_kcal_per_serving, MenuFormat.kcal(meal.perServing.kcal)),
+        kcal = meal.serving?.let { stringResource(R.string.menu_food_per_serving, MenuFormat.foodPortion(res, it), MenuFormat.kcal(meal.perServing.kcal)) }
+            ?: stringResource(R.string.nutrition_kcal_per_serving, MenuFormat.kcal(meal.perServing.kcal)),
         macros = listOf(
             MfpMacro(MfpMacro.Kind.Proteina, s.protein.toFloat(), "${stringResource(R.string.nutrition_protein)} ${s.protein}%"),
             MfpMacro(MfpMacro.Kind.Carboidrato, s.carbs.toFloat(), "${stringResource(R.string.nutrition_carbs)} ${s.carbs}%"),
