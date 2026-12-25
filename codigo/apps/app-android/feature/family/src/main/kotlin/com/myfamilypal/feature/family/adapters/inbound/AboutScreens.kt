@@ -283,7 +283,7 @@ fun AboutLicensesRoute(vm: AboutViewModel = hiltViewModel()) {
                         Text(stringResource(name), style = MaterialTheme.typography.titleMedium)
                         Text(stringResource(body), Modifier.padding(top = 2.dp), style = MaterialTheme.typography.bodyMedium, color = MfpTheme.colors.textSecondary)
                         if (source.openCopy != null) {
-                            Text(stringResource(R.string.about_off_open_copy_body), Modifier.padding(top = 6.dp), style = MaterialTheme.typography.bodyMedium, color = MfpTheme.colors.textSecondary)
+                            Text(stringResource(R.string.about_off_open_copy_body), Modifier.padding(top = 2.dp), style = MaterialTheme.typography.bodyMedium, color = MfpTheme.colors.textSecondary)
                         }
                         // The Small button already keeps a 48 dp touch target around its 40 dp pill; without this the
                         // Material minimum adds another 8 dp and the card grows past the prototype's (.sobre-links).
