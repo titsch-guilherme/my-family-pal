@@ -236,7 +236,7 @@
             "bmrKcal": {
               "type": "integer",
               "minimum": 0,
-              "maximum": 6000
+              "maximum": 10000
             },
             "factor": {
               "type": "number",
@@ -255,7 +255,7 @@
             "maintenanceKcal": {
               "type": "integer",
               "minimum": 0,
-              "maximum": 12000,
+              "maximum": 20000,
               "description": "Gasto estimado por dia: gasto em repouso × fator, arredondado a 10 kcal (o que a tela mostra antes do ajuste)."
             }
           },
