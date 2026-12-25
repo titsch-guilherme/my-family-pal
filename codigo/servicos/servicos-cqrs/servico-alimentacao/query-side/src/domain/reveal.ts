@@ -20,5 +20,11 @@ export const revealOf = (familyId: string, data: Readonly<Record<string, unknown
   return Number.isNaN(Date.parse(revealedUntil)) ? undefined : { familyId, memberId, operatorId, revealedUntil };
 };
 
+/** What an operator gets in the place of a sensitive value: that it is hidden and, to who may, how to reveal it. */
+export const hiddenFrom = (viewer: Viewer, memberId: string) => ({
+  hidden: true as const,
+  ...(viewer.mayReveal ? { reveal: { command: 'CMD-AdminRevealSensitiveData' as const, memberId } } : {}),
+});
+
 export const isOpen = (reveal: Reveal | undefined, viewer: Viewer, now: Date): boolean =>
   viewer.mayReveal && reveal?.operatorId === viewer.operatorId && Date.parse(reveal.revealedUntil) > now.getTime();
