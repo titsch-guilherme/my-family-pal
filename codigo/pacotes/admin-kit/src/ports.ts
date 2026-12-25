@@ -48,6 +48,12 @@ export interface ConfirmationStore {
   consume(id: string, operatorId: string, fingerprint: string, now: Date, options?: { readonly approved?: boolean }): Promise<boolean>;
 }
 
+/** The calls of an operator, shared by every service that has management operations. */
+export interface CallCounter {
+  /** Counts one more call and answers how many there are in this second and in this day (UTC), with it. */
+  add(subject: string, now: Date): Promise<{ readonly inSecond: number; readonly inDay: number }>;
+}
+
 export type Channel = 'web' | 'api' | 'mcp';
 
 export interface Reason {

@@ -67,6 +67,11 @@ object FamilyRules {
     fun failedInviteCount(invites: List<PendingInvite>, isAdmin: Boolean): Int =
         if (isAdmin) invites.count { it.state == InviteState.Expired } else 0
 
+    private val inviteTokenFormat = Regex("[A-Za-z0-9_-]{22,128}")
+
+    /** The format of the token of an invite link, the one of the QRY-GetInvitePreview contract (the web's `isInviteToken`). */
+    fun isInviteToken(token: String): Boolean = inviteTokenFormat.matches(token)
+
     fun normalizeName(value: String): String = value.trim().replace(Regex("\\s+"), " ")
     fun isValidName(value: String): Boolean = normalizeName(value).let { it.isNotEmpty() && it.length <= NAME_MAX_LENGTH }
     fun firstName(name: String): String = name.trim().split(Regex("\\s+")).firstOrNull().orEmpty()

@@ -1,6 +1,7 @@
 // `mfp-<env>-backoffice-data`: the storage of the management API itself (ADR-0069). None of it holds data of a family nor
-// belongs to a service: `exports` keeps for a day the files an operator downloads; `control` has confirmations, idempotency and last access; `audit` receives the trail of the
-// operators (RN-BKO-AUDIT-001). The immutable copy in the security account is still missing (RN-BKO-AUDIT-004, DEC-1014).
+// belongs to a service: `exports` keeps for a day the files an operator downloads; `control` has confirmations, idempotency,
+// last access and the calls of each operator (RN-BKO-API-006); `audit` receives the trail of the operators (RN-BKO-AUDIT-001).
+// The immutable copy in the security account is still missing (RN-BKO-AUDIT-004, DEC-1014).
 import { Duration, RemovalPolicy, Stack, type StackProps } from 'aws-cdk-lib';
 import * as dynamodb from 'aws-cdk-lib/aws-dynamodb';
 import type * as kms from 'aws-cdk-lib/aws-kms';

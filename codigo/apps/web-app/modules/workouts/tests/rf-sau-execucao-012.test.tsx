@@ -3,6 +3,7 @@
 import { cleanup, screen, waitFor } from '@testing-library/react';
 import { afterEach, describe, expect, it } from 'vitest';
 import { sessionsAt } from '../src/adapters/outbound/fake-session-gateway.ts';
+import { lastNoteOf, suggestLoad } from '../src/domain/load-suggestion.ts';
 import { click, heading, open, sessionOf } from './session-helpers.ts';
 
 afterEach(cleanup);
@@ -47,5 +48,14 @@ describe('RF-SAU-EXECUCAO-012 Indicação de aumentar, manter ou diminuir a carg
     await heading('Remada unilateral com halter');
     await new Promise((r) => setTimeout(r, 20));
     expect(screen.queryByText(/^Sugestão:/)).toBeNull();
+  });
+
+  it('[RF-SAU-EXECUCAO-012] C01 Aumentar: a última sessão é a do último instante, e não a do texto da data', () => {
+    // 22:00 in São Paulo is after 23:00 UTC of the same date.
+    const [a, b, c] = sessionsAt(14, TARGET, TARGET, TARGET);
+    const last = { ...a!, performedAt: '2026-12-05T22:00:00-03:00', note: 'banco no furo 3', sets: a!.sets.map((x) => ({ ...x, loadKg: 16 })) };
+    const history = [{ ...b!, performedAt: '2026-12-05T23:00:00Z', note: 'banco no furo 2' }, last, { ...c!, performedAt: '2026-12-01T10:00:00Z' }];
+    expect(suggestLoad(history, TARGET, 'dumbbell_pair')?.currentKg).toBe(16);
+    expect(lastNoteOf(history)).toBe('banco no furo 3');
   });
 });

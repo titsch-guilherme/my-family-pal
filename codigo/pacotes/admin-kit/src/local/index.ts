@@ -2,7 +2,7 @@
 // import it. The build of the services fails if it reaches a Lambda bundle.
 import type { ClaimsSource } from '../http/session-hook.ts';
 import type { Operator } from '../operator.ts';
-import { aboutOf, type AuditReader, type AuditRecord, type AuditWriter, type Confirmation, type ConfirmationStore, type OperatorAccounts } from '../ports.ts';
+import { aboutOf, type AuditReader, type AuditRecord, type AuditWriter, type CallCounter, type Confirmation, type ConfirmationStore, type OperatorAccounts } from '../ports.ts';
 import type { Reveals } from '../reveal.ts';
 
 /** Header (JSON) with the claims of the access token in local runs and tests. */
@@ -58,6 +58,21 @@ export class MemoryAuditWriter implements AuditWriter, AuditReader {
     const keyOf = (record: AuditRecord) => `${record.at.toISOString()}#${record.id}`;
     const kept = this.records.filter((record) => aboutOf(record) === id && (!before || keyOf(record) < before));
     yield* kept.sort((a, b) => (keyOf(a) < keyOf(b) ? 1 : -1));
+  }
+}
+
+export class MemoryCallCounter implements CallCounter {
+  readonly #counts = new Map<string, number>();
+
+  add(subject: string, now: Date): Promise<{ readonly inSecond: number; readonly inDay: number }> {
+    const instant = now.toISOString();
+    return Promise.resolve({ inSecond: this.#count(`${subject}#${instant.slice(0, 19)}`), inDay: this.#count(`${subject}#${instant.slice(0, 10)}`) });
+  }
+
+  #count(key: string): number {
+    const count = (this.#counts.get(key) ?? 0) + 1;
+    this.#counts.set(key, count);
+    return count;
   }
 }
 

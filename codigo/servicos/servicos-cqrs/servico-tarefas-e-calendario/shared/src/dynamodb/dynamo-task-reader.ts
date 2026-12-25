@@ -1,7 +1,7 @@
 import { BatchGetCommand, GetCommand, QueryCommand } from '@aws-sdk/lib-dynamodb';
-import { dayRange, familyPk, mainSk } from '../layout.ts';
-import type { AnyDoc, DocKind, DocMap, FamilyDirectory, TaskMark, TaskSeries, TaskTemplate } from '../model.ts';
-import type { TaskReader } from '../window.ts';
+import { askedRange, dayRange, familyPk, mainSk } from '../layout.ts';
+import type { AnyDoc, DocKind, DocMap, FamilyDirectory, Reward, RewardRequest, StarBalance, StarEntry, TaskMark, TaskSeries, TaskTemplate } from '../model.ts';
+import type { StatementPage, TaskReader } from '../window.ts';
 import type { DocumentClientLike } from './document-client.ts';
 
 type Item = Record<string, unknown>;
@@ -61,6 +61,40 @@ export class DynamoTaskReader implements TaskReader {
 
   async templates(familyId: string): Promise<TaskTemplate[]> {
     return (await this.#query<TaskTemplate>(familyId, 'begins_with(SK, :from)', { ':from': 'TEMPLATE#' })).filter((t) => !t.deleted);
+  }
+
+  balances(familyId: string): Promise<StarBalance[]> {
+    return this.#query<StarBalance>(familyId, 'begins_with(SK, :from)', { ':from': 'BALANCE#' });
+  }
+
+  async statement(familyId: string, { memberId, limit, after }: StatementPage): Promise<StarEntry[]> {
+    const lines: StarEntry[] = [];
+    let start: Item | undefined = after === undefined ? undefined : { PK: familyPk(familyId), SK: mainSk('STAR', after) };
+    do {
+      const out = (await this.client.send(
+        new QueryCommand({
+          TableName: this.table,
+          KeyConditionExpression: 'PK = :pk AND begins_with(SK, :from)',
+          ExpressionAttributeValues: { ':pk': familyPk(familyId), ':from': mainSk('STAR', `${memberId}~`) },
+          ConsistentRead: this.#consistent,
+          ScanIndexForward: false,
+          Limit: limit - lines.length,
+          ...(start ? { ExclusiveStartKey: start } : {}),
+        }),
+      )) as { Items?: Item[]; LastEvaluatedKey?: Item } | undefined;
+      lines.push(...(out?.Items ?? []).map((item) => fromItem<StarEntry>(item) as StarEntry));
+      start = out?.LastEvaluatedKey;
+    } while (start && lines.length < limit);
+    return lines;
+  }
+
+  async rewards(familyId: string): Promise<Reward[]> {
+    return (await this.#query<Reward>(familyId, 'begins_with(SK, :from)', { ':from': 'REWARD#' })).filter((r) => !r.deleted);
+  }
+
+  requests(familyId: string, declinedSince: string): Promise<RewardRequest[]> {
+    const [low, high] = askedRange(declinedSince);
+    return this.#query<RewardRequest>(familyId, 'SK BETWEEN :from AND :to', { ':from': low, ':to': high });
   }
 
   async #query<D>(familyId: string, condition: string, values: Item): Promise<D[]> {

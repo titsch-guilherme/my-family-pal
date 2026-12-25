@@ -34,6 +34,7 @@ export type ServiceFunctionFactory = (
   handler: string,
   environment: Record<string, string>,
   timeout?: number,
+  memorySize?: number,
 ) => lambda.Function;
 
 /**
@@ -42,7 +43,7 @@ export type ServiceFunctionFactory = (
  */
 export const serviceFunctions =
   (scope: Stack, prefix: string, config: EnvConfig, common: Record<string, string>): ServiceFunctionFactory =>
-  (name, code, handler, environment, timeout = 10) =>
+  (name, code, handler, environment, timeout = 10, memorySize = 512) =>
     new lambda.Function(scope, name, {
       functionName: `${prefix}-${name.toLowerCase()}`,
       runtime: lambda.Runtime.NODEJS_26_X,
@@ -50,7 +51,7 @@ export const serviceFunctions =
       tracing: lambda.Tracing.ACTIVE,
       code: lambda.Code.fromAsset(code),
       handler,
-      memorySize: 512,
+      memorySize,
       timeout: Duration.seconds(timeout),
       environment: { ...common, ...environment },
       logGroup: new logs.LogGroup(scope, `${name}Logs`, {

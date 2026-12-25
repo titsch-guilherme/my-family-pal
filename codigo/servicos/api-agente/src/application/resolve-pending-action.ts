@@ -1,5 +1,5 @@
 import { ConflictError, ForbiddenError } from '@mfp/service-kit/errors';
-import type { Conversation, Message, MessagePart } from '../domain/conversation.ts';
+import { MAX_PARTS, type Conversation, type Message, type MessagePart } from '../domain/conversation.ts';
 import { NOTICES, notSaved, type NoticePart } from '../domain/notices.ts';
 import { currentCards, executingUntil, filled, isExpired, withCard, type ActionStep, type PendingAction, type PendingCommand, type ProposalContent, type ProposalLink, type SavedLink } from '../domain/pending-action.ts';
 import { actionIdOf, entryOf, type ActionEntry } from '../domain/action-record.ts';
@@ -59,6 +59,13 @@ const unfinished = (action: PendingAction, made: ReadonlySet<number>, failure: T
   ];
 };
 
+/** What was done always shows. In the longest lists the last buttons do not fit: those go on from the screen of the member. */
+const withParts = (message: Message, parts: readonly MessagePart[]): Message => {
+  let over = message.parts.length + parts.length - MAX_PARTS;
+  const thatFit = parts.toReversed().filter(({ type }) => type !== 'device_action' || over-- <= 0).toReversed();
+  return { ...message, parts: [...message.parts, ...thatFit] };
+};
+
 /** The message without what the last failure said, for this touch to say how it ended. */
 const retried = (message: Message, { pendingActionId, steps }: PendingAction): Message => {
   const made = new Set(steps.map((_, index) => actionIdOf(pendingActionId, index)));
@@ -91,8 +98,8 @@ export const resolvePendingActionHandler = ({ members, conversations, commands, 
     const { pendingActionId, proposal, undoneTimes = 0 } = action;
     const notice = failure === 'denied' || !proposal ? NOTICES.permission : NOT_SAVED[proposal.kind];
     const again = withCard(message, pendingActionId, { state: 'pending' });
-    const parts = [...again.parts, ...(made.size > 0 ? unfinished(action, made, failure, buttons) : [notice])];
-    await conversations.finishAction(userId, { ...action, state: 'pending', ...(undone ? { undoneTimes: undoneTimes + 1 } : {}) }, { ...again, parts }, updatedAt);
+    const said = withParts(again, made.size > 0 ? unfinished(action, made, failure, buttons) : [notice]);
+    await conversations.finishAction(userId, { ...action, state: 'pending', ...(undone ? { undoneTimes: undoneTimes + 1 } : {}) }, said, updatedAt);
   };
 
   /** The service checks again who may do this, with the token of now (RN-IA-LIMITES-007, -012). */
@@ -144,7 +151,7 @@ export const resolvePendingActionHandler = ({ members, conversations, commands, 
     await Promise.all(entries.map((entry, index) => record(actionIdOf(pendingActionId, index), entry)));
     if (!failure) {
       const saved = proposal ? withCard(message, pendingActionId, { state: 'saved', link: linkOf(proposal.link, created) }) : message;
-      await conversations.finishAction(userId, { ...action, state: 'done' }, { ...saved, parts: [...saved.parts, ...cards, ...toGoOn(action, buttons), ...notices] });
+      await conversations.finishAction(userId, { ...action, state: 'done' }, withParts(saved, [...cards, ...toGoOn(action, buttons), ...notices]));
       return { state: decidedAs(action, true) };
     }
     if (proposal && made.size > 0) alert('proposal.not_undone', { pending_action_id: pendingActionId, left: made.size });
@@ -154,7 +161,7 @@ export const resolvePendingActionHandler = ({ members, conversations, commands, 
     }
     // Another touch would save it twice.
     const over = proposal ? withCard(message, pendingActionId, { state: 'discarded' }) : message;
-    await conversations.finishAction(userId, { ...action, state: 'failed' }, { ...over, parts: [...over.parts, ...cards, ...unfinished(action, made, failure, buttons), ...notices] });
+    await conversations.finishAction(userId, { ...action, state: 'failed' }, withParts(over, [...cards, ...unfinished(action, made, failure, buttons), ...notices]));
     return { state: 'failed' };
   };
 

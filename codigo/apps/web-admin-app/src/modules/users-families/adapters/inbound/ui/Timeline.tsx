@@ -55,14 +55,15 @@ function useEvents({ owner, reason }: TimelineProps) {
     </div>
   ) : !events ? (
     <p role="status" aria-busy="true" />
+  ) : hasNextPage ? (
+    // Also when the page came empty: a narrow filter can go through a long history before it finds anything.
+    <Button variant="outline" busy={isFetching} onClick={() => void fetchNextPage()}>
+      {t.foods.loadMore}
+    </Button>
   ) : events.length === 0 ? (
     <p role="status" className="mfp-text-body-sm mfp-text-secondary">
       {t.opsTimeline.empty}
     </p>
-  ) : hasNextPage ? (
-    <Button variant="outline" busy={isFetching} onClick={() => void fetchNextPage()}>
-      {t.foods.loadMore}
-    </Button>
   ) : null;
   return { type, choose, events: events ?? [], below };
 }
