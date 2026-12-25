@@ -4,6 +4,10 @@
 //   MARK#<date>#<key>         mark by original date   SHOWN#<day>#<key>    the ones shown on another day
 //   DAYDONE#<date>~<memberId> the member finished the day
 //   TEMPLATE#<id>             a template of the task box
+//   BALANCE#<memberId>        stars of a member      STAR#<memberId>~<id>  a line of the statement, by time
+//   REWARD#<id>               a reward
+//   REQUEST#<id>              a request of a reward  ASKED#waiting#<id>    without an answer
+//                                                    ASKED#<day>#<id>      declined on that day
 // The board then reads its period with range queries, whatever the size of the history.
 import { parseKey } from './keys.ts';
 import type { AnyDoc, DocKind } from './model.ts';
@@ -18,11 +22,18 @@ export const mainSk = (kind: DocKind, id: string): string => (kind === 'MARK' ? 
 /** Sort keys of the copies of a document, besides the main item. */
 export const copySks = (doc: AnyDoc): string[] => {
   if (doc.kind === 'TASK') return doc.finished || doc.deleted ? [] : [`OPEN#${doc.id}`];
+  if (doc.kind === 'REQUEST') {
+    if (doc.status === 'waiting') return [`ASKED#waiting#${doc.id}`];
+    return doc.status === 'declined' && doc.decidedAt ? [`ASKED#${doc.decidedAt.slice(0, 10)}#${doc.id}`] : [];
+  }
   if (doc.kind !== 'MARK') return [];
   const date = parseKey(doc.id)?.date ?? null;
   const day = shownOn(doc, date);
   return day === null || day === date ? [] : [`SHOWN#${day}#${doc.id}`];
 };
+
+/** Requests declined since a day and, as letters sort after digits, every one that waits. */
+export const askedRange = (since: string): readonly [string, string] => [`ASKED#${since}`, 'ASKED#waiting#~~'];
 
 /** Bounds of a range query over `MARK#` or `SHOWN#` (`~` sorts after every character of a key). */
 export const dayRange = (prefix: 'MARK' | 'SHOWN', from: string, to: string): readonly [string, string] => [`${prefix}#${from}#`, `${prefix}#${to}#~~`];
