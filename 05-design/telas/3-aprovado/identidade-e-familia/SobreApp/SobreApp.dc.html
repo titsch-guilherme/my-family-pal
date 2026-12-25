@@ -107,9 +107,15 @@
               <section class="mfp-card">
                 <p class="mfp-text-title">{{s.name}}</p>
                 <p class="mfp-text-body-sm mfp-text-secondary" style="margin-top:6px">{{s.body}}</p>
+                <sc-if value="{{s.copy}}">
+                  <p class="mfp-text-body-sm mfp-text-secondary" style="margin-top:6px">{{s.copyBody}}</p>
+                </sc-if>
                 <div class="sobre-links">
                   <a class="mfp-button mfp-button--text mfp-button--sm" href="{{s.source}}" target="_blank" rel="noopener">Ver a fonte</a>
                   <a class="mfp-button mfp-button--text mfp-button--sm" href="{{s.license}}" target="_blank" rel="noopener">Ver a licença</a>
+                  <sc-if value="{{s.copy}}">
+                    <a class="mfp-button mfp-button--text mfp-button--sm" href="{{s.copy}}" target="_blank" rel="noopener">Baixar os dados</a>
+                  </sc-if>
                 </div>
               </section>
             </sc-for>
@@ -246,7 +252,7 @@ class Component extends DCLogic {
     }));
 
     const sources = [
-      { name: 'Open Food Facts', body: 'Parte do catálogo de alimentos vem do Open Food Facts, disponível sob a Open Database License (ODbL). Os conteúdos individuais estão sob a Database Contents License.', source: 'https://world.openfoodfacts.org/', license: 'https://opendatacommons.org/licenses/odbl/1-0/' },
+      { name: 'Open Food Facts', body: 'Parte do catálogo de alimentos vem do Open Food Facts, disponível sob a Open Database License (ODbL). Os conteúdos individuais estão sob a Database Contents License.', source: 'https://world.openfoodfacts.org/', license: 'https://opendatacommons.org/licenses/odbl/1-0/', copy: 'https://my-family-pal.com/open-data/', copyBody: 'A cópia que usamos, com as nossas adaptações, está aberta para baixar, sob a mesma licença. É um arquivo grande.' },
       { name: 'USDA FoodData Central', body: 'Alimentos genéricos e produtos de marca dos EUA vêm do USDA FoodData Central, de domínio público (CC0 1.0).', source: 'https://fdc.nal.usda.gov/', license: 'https://creativecommons.org/publicdomain/zero/1.0/' }
     ];
     // Exemplo do Android; cada plataforma tem a própria lista, gerada no build (RN-IDF-SOBRE-005).
