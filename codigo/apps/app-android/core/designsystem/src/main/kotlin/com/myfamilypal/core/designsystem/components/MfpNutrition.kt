@@ -621,15 +621,14 @@ fun MfpMealCard(
         if (macros.isNotEmpty()) {
             val total = macros.sumOf { it.fraction.toDouble().coerceAtLeast(0.0) }.toFloat().takeIf { it > 0f } ?: 1f
             Row(
-                Modifier.padding(top = 8.dp).fillMaxWidth().height(8.dp).clip(CircleShape).semantics { if (macrosLabel != null) contentDescription = macrosLabel; role = Role.Image },
+                Modifier.padding(top = 7.dp).fillMaxWidth().height(12.dp).clip(CircleShape).semantics { if (macrosLabel != null) contentDescription = macrosLabel; role = Role.Image },
                 horizontalArrangement = Arrangement.spacedBy(2.dp),
             ) {
                 macros.filter { it.fraction > 0f }.forEach { Box(Modifier.weight(it.fraction / total).fillMaxHeight().background(macroColor(it.kind))) }
             }
         }
         if (servings.isNotEmpty()) {
-            // 10 above the chips, as the prototype Cardapio's MealCard (the chips sit 2 lower than a plain 8 gap).
-            FlowRow(Modifier.padding(top = 10.dp), horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+            FlowRow(Modifier.padding(top = 8.dp), horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
                 servings.forEach { s ->
                     Row(
                         Modifier
@@ -639,7 +638,7 @@ fun MfpMealCard(
                         horizontalArrangement = Arrangement.spacedBy(6.dp),
                         verticalAlignment = Alignment.CenterVertically,
                     ) {
-                        MfpAvatar(s.name, tone = s.tone, size = MfpAvatarSize.Small, modifier = Modifier.size(24.dp))
+                        MfpAvatar(s.name, tone = s.tone, diameter = 24.dp)
                         Text(s.servings, style = sans(13f, 1.4f, FontWeight.Medium), color = c.textPrimary)
                     }
                 }

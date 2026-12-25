@@ -582,10 +582,10 @@
     "TEXTO:foods.menuMealsSaved": "9ba349d5a97a5580",
     "TEXTO:foods.menuMealsTitle": "2c3f9276737aace3",
     "TEXTO:menu.foodPerServing": "c6112cb36c3a3b47",
-    "TEXTO:menu.closeWarning": "96771066234602c9",
-    "TEXTO:menu.fewerWarnings": "614a209e330c7e22",
-    "TEXTO:menu.moreWarnings": "905097236c6d59d1",
-    "TEXTO:menu.oneMoreWarning": "ee021d25eda5124d",
+    "TEXTO:menu.closeWarning": "9c490b1c92f29e27",
+    "TEXTO:menu.fewerWarnings": "e3edb4b94050dbab",
+    "TEXTO:menu.moreWarnings": "f88fc443810872b7",
+    "TEXTO:menu.oneMoreWarning": "c123ea00c0d55e71",
     "TELA:ListaDeCompras": "b64404393f5430c0",
     "TEXTO:shopping.add": "6382e9aebacaa29c",
     "TEXTO:shopping.checked": "f9cdac63415ae021",
@@ -7227,6 +7227,42 @@
       "para": "434959be0d10f0cf"
     },
     {
+      "item": "TEXTO:menu.closeWarning",
+      "classe": "mecanica",
+      "ref": "DIV-1961",
+      "em": "2026-12-25T08:55:23",
+      "sha": "66ffea958",
+      "de": "96771066234602c9",
+      "para": "9c490b1c92f29e27"
+    },
+    {
+      "item": "TEXTO:menu.fewerWarnings",
+      "classe": "mecanica",
+      "ref": "DIV-1961",
+      "em": "2026-12-25T08:55:25",
+      "sha": "66ffea958",
+      "de": "614a209e330c7e22",
+      "para": "e3edb4b94050dbab"
+    },
+    {
+      "item": "TEXTO:menu.moreWarnings",
+      "classe": "mecanica",
+      "ref": "DIV-1961",
+      "em": "2026-12-25T08:55:27",
+      "sha": "66ffea958",
+      "de": "905097236c6d59d1",
+      "para": "f88fc443810872b7"
+    },
+    {
+      "item": "TEXTO:menu.oneMoreWarning",
+      "classe": "mecanica",
+      "ref": "DIV-1961",
+      "em": "2026-12-25T08:55:29",
+      "sha": "66ffea958",
+      "de": "ee021d25eda5124d",
+      "para": "c123ea00c0d55e71"
+    },
+    {
       "item": "ROTEIRO",
       "classe": "mecanica",
       "ref": "DIV-1944",
@@ -7241,6 +7277,15 @@
       "ref": "DIV-1944",
       "em": "2026-12-25T09:32:43",
       "sha": "26f3fa6c2",
+      "de": "aac7445c22eeaf88",
+      "para": "26f00aa1c62d661a"
+    },
+    {
+      "item": "ROTEIRO",
+      "classe": "mecanica",
+      "ref": "DIV-1971",
+      "em": "2026-12-25T09:35:05",
+      "sha": "602104e30",
       "de": "aac7445c22eeaf88",
       "para": "26f00aa1c62d661a"
     },

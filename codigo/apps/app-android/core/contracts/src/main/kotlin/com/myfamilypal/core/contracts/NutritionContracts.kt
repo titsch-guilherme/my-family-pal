@@ -442,6 +442,9 @@ data class WeeklyMenuDto(
 @Serializable data class MenuSetupGuideDto(val visible: Boolean, val completedSteps: Int = 0, val steps: List<MenuGuideStepDto> = emptyList())
 @Serializable data class DismissMenuSetupGuideBody(val familyId: String)
 
+/** CMD-DismissMenuWarnings (RN-ALI-CARDAPIO-015): only for the member, until the menu changes. */
+@Serializable data class DismissMenuWarningsBody(val familyId: String, val menuId: String, val warnings: List<String>)
+
 // ------------------------------------------------------------------------------------------------- shopping list
 
 @Serializable data class ShoppingFoodDto(val foodId: String, val name: String)
@@ -510,6 +513,7 @@ object NutritionContracts {
     val duplicateWeeklyMenu = c("DuplicateWeeklyMenu")
     val getMenuSetupGuide = q("GetMenuSetupGuide")
     val dismissMenuSetupGuide = c("DismissMenuSetupGuide")
+    val dismissMenuWarnings = c("DismissMenuWarnings")
 
     val getShoppingList = q("GetShoppingList")
     val prepareShoppingList = c("PrepareShoppingList")

@@ -1,6 +1,7 @@
 package com.myfamilypal.feature.menu.application
 
 import com.myfamilypal.core.common.MfpResult
+import com.myfamilypal.feature.menu.domain.Meal
 import com.myfamilypal.feature.menu.domain.MemberRestrictions
 import com.myfamilypal.feature.menu.domain.MenuClock
 import com.myfamilypal.feature.menu.domain.MenuContext
@@ -20,6 +21,7 @@ class MenuUseCases(private val gateway: MenuGateway, private val clock: MenuCloc
     suspend fun generate(ctx: MenuContext, weekStart: LocalDate, replaceExisting: Boolean, includeLateSnack: Boolean) =
         gateway.generateMenu(ctx.familyId, weekStart, replaceExisting, includeLateSnack)
     suspend fun approve(ctx: MenuContext, menuId: String) = gateway.approveMenu(ctx.familyId, menuId)
+    suspend fun dismissWarnings(ctx: MenuContext, menuId: String, warnings: List<String>) = gateway.dismissWarnings(ctx.familyId, menuId, warnings)
     suspend fun duplicateWeek(ctx: MenuContext, source: LocalDate, target: LocalDate, replaceExisting: Boolean) =
         gateway.duplicateWeek(ctx.familyId, source, target, replaceExisting)
     suspend fun recipes(ctx: MenuContext) = gateway.listRecipes(ctx.familyId)
@@ -44,6 +46,6 @@ class MenuUseCases(private val gateway: MenuGateway, private val clock: MenuCloc
 
     suspend fun clearMeal(ctx: MenuContext, menuId: String, meal: MenuMeal) = gateway.updateMeal(ctx.familyId, menuId, Slot(meal.date, meal.meal))
 
-    suspend fun repeatMeal(ctx: MenuContext, menuId: String, meal: MenuMeal, dates: List<LocalDate>) =
-        gateway.duplicateMeal(ctx.familyId, menuId, Slot(meal.date, meal.meal), dates.map { Slot(it, meal.meal) })
+    suspend fun repeatMeal(ctx: MenuContext, menuId: String, meal: MenuMeal, dates: List<LocalDate>, target: Meal) =
+        gateway.duplicateMeal(ctx.familyId, menuId, Slot(meal.date, meal.meal), dates.map { Slot(it, target) })
 }
