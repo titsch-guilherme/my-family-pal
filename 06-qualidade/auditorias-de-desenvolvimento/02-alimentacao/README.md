@@ -11,7 +11,7 @@ Gerado por `auditoria_dev.py auditar 02-alimentacao` (não edite à mão). Proce
 
 | Data | Commit | RFs completos | Cenários ok | Capturas | Relatório |
 |---|---|---|---|---|---|
-| 2026-12-25 | `3e02a5559` | 0/87 | 274/294 | 2340 | [2026-12-25-auditoria-dev.html](2026-12-25-auditoria-dev.html) |
+| 2026-12-25 | `82bc6ae13` | 0/88 | 274/300 | 2340 | [2026-12-25-auditoria-dev.html](2026-12-25-auditoria-dev.html) |
 | 2026-12-24 | `e5b80cd1f` | 0/86 | 224/287 | 1855 | [2026-12-24-auditoria-dev.html](2026-12-24-auditoria-dev.html) |
 | 2026-12-23 | `37a50ddb2` | 0/79 | 190/254 | 1719 | [2026-12-23-auditoria-dev.html](2026-12-23-auditoria-dev.html) |
 | 2026-12-20 | `3428d39e8` | 0/77 | 190/237 | 1615 | [2026-12-20-auditoria-dev.html](2026-12-20-auditoria-dev.html) |

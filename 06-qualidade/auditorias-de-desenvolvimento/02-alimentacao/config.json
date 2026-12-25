@@ -1628,7 +1628,7 @@
       "estado": "detalheSemAlergenos",
       "tamanho": "compact",
       "tema": "escuro",
-      "prototipo_hash": "05c5ea3a242fbce1",
+      "prototipo_hash": "21200a80203327b1",
       "aderencia": 0.788,
       "regioes": [
         {
@@ -1648,7 +1648,8 @@
           "h": 0.085
         }
       ],
-      "dono": "frente 6 (RFs novos da alimentação no iPhone)"
+      "dono": "frente 6 (RFs novos da alimentação no iPhone)",
+      "renovada": "2026-12-25: o PR 777 mudou o protótipo Alimentos só no alimento composto; a diferença deste estado continua a mesma"
     },
     {
       "arquivo": "ios-alimentos-detalhe-sem-alergenos-compact-nativo.png",
@@ -1657,7 +1658,7 @@
       "estado": "detalheSemAlergenos",
       "tamanho": "compact",
       "tema": "claro",
-      "prototipo_hash": "05c5ea3a242fbce1",
+      "prototipo_hash": "21200a80203327b1",
       "aderencia": 0.7791,
       "regioes": [
         {
@@ -1669,7 +1670,8 @@
           "h": 0.18
         }
       ],
-      "dono": "frente 6 (RFs novos da alimentação no iPhone)"
+      "dono": "frente 6 (RFs novos da alimentação no iPhone)",
+      "renovada": "2026-12-25: o PR 777 mudou o protótipo Alimentos só no alimento composto; a diferença deste estado continua a mesma"
     },
     {
       "arquivo": "ios-alimentos-detalhe-sem-alergenos-expanded-escuro-nativo.png",
@@ -1678,7 +1680,7 @@
       "estado": "detalheSemAlergenos",
       "tamanho": "expanded",
       "tema": "escuro",
-      "prototipo_hash": "05c5ea3a242fbce1",
+      "prototipo_hash": "21200a80203327b1",
       "aderencia": 0.84,
       "regioes": [
         {
@@ -1690,7 +1692,8 @@
           "h": 0.25
         }
       ],
-      "dono": "frente 6 (RFs novos da alimentação no iPhone)"
+      "dono": "frente 6 (RFs novos da alimentação no iPhone)",
+      "renovada": "2026-12-25: o PR 777 mudou o protótipo Alimentos só no alimento composto; a diferença deste estado continua a mesma"
     },
     {
       "arquivo": "ios-alimentos-detalhe-sem-alergenos-expanded-nativo.png",
@@ -1699,7 +1702,7 @@
       "estado": "detalheSemAlergenos",
       "tamanho": "expanded",
       "tema": "claro",
-      "prototipo_hash": "05c5ea3a242fbce1",
+      "prototipo_hash": "21200a80203327b1",
       "aderencia": 0.827,
       "regioes": [
         {
@@ -1711,7 +1714,8 @@
           "h": 0.198
         }
       ],
-      "dono": "frente 6 (RFs novos da alimentação no iPhone)"
+      "dono": "frente 6 (RFs novos da alimentação no iPhone)",
+      "renovada": "2026-12-25: o PR 777 mudou o protótipo Alimentos só no alimento composto; a diferença deste estado continua a mesma"
     },
     {
       "arquivo": "ios-alimentos-detalhe-sem-alergenos-large-escuro-nativo.png",
@@ -1720,7 +1724,7 @@
       "estado": "detalheSemAlergenos",
       "tamanho": "large",
       "tema": "escuro",
-      "prototipo_hash": "05c5ea3a242fbce1",
+      "prototipo_hash": "21200a80203327b1",
       "aderencia": 0.8644,
       "regioes": [
         {
@@ -1732,7 +1736,8 @@
           "h": 0.213
         }
       ],
-      "dono": "frente 6 (RFs novos da alimentação no iPhone)"
+      "dono": "frente 6 (RFs novos da alimentação no iPhone)",
+      "renovada": "2026-12-25: o PR 777 mudou o protótipo Alimentos só no alimento composto; a diferença deste estado continua a mesma"
     },
     {
       "arquivo": "ios-alimentos-detalhe-sem-alergenos-large-nativo.png",
@@ -1741,7 +1746,7 @@
       "estado": "detalheSemAlergenos",
       "tamanho": "large",
       "tema": "claro",
-      "prototipo_hash": "05c5ea3a242fbce1",
+      "prototipo_hash": "21200a80203327b1",
       "aderencia": 0.8529,
       "regioes": [
         {
@@ -1753,7 +1758,8 @@
           "h": 0.169
         }
       ],
-      "dono": "frente 6 (RFs novos da alimentação no iPhone)"
+      "dono": "frente 6 (RFs novos da alimentação no iPhone)",
+      "renovada": "2026-12-25: o PR 777 mudou o protótipo Alimentos só no alimento composto; a diferença deste estado continua a mesma"
     },
     {
       "arquivo": "ios-alimentos-detalhe-sem-alergenos-medium-escuro-nativo.png",
@@ -1762,7 +1768,7 @@
       "estado": "detalheSemAlergenos",
       "tamanho": "medium",
       "tema": "escuro",
-      "prototipo_hash": "05c5ea3a242fbce1",
+      "prototipo_hash": "21200a80203327b1",
       "aderencia": 0.8295,
       "regioes": [
         {
@@ -1782,7 +1788,8 @@
           "h": 0.105
         }
       ],
-      "dono": "frente 6 (RFs novos da alimentação no iPhone)"
+      "dono": "frente 6 (RFs novos da alimentação no iPhone)",
+      "renovada": "2026-12-25: o PR 777 mudou o protótipo Alimentos só no alimento composto; a diferença deste estado continua a mesma"
     },
     {
       "arquivo": "ios-alimentos-detalhe-sem-alergenos-medium-nativo.png",
@@ -1791,7 +1798,7 @@
       "estado": "detalheSemAlergenos",
       "tamanho": "medium",
       "tema": "claro",
-      "prototipo_hash": "05c5ea3a242fbce1",
+      "prototipo_hash": "21200a80203327b1",
       "aderencia": 0.8136,
       "regioes": [
         {
@@ -1811,7 +1818,8 @@
           "h": 0.067
         }
       ],
-      "dono": "frente 6 (RFs novos da alimentação no iPhone)"
+      "dono": "frente 6 (RFs novos da alimentação no iPhone)",
+      "renovada": "2026-12-25: o PR 777 mudou o protótipo Alimentos só no alimento composto; a diferença deste estado continua a mesma"
     },
     {
       "arquivo": "ios-diario-comi-planejado-compact-escuro-nativo.png",
@@ -2628,66 +2636,6 @@
       "aderencia": 0.9496,
       "regioes": [],
       "dono": "gaveta do protótipo largo destaca Diário (como na DEC-1984); sem dono de código"
-    },
-    {
-      "arquivo": "ios-restricoes-ver-compact-escuro-nativo.png",
-      "decisao": "DEC-1986",
-      "tela": "Restricoes",
-      "estado": "ver",
-      "tamanho": "compact",
-      "tema": "escuro",
-      "prototipo_hash": "291913cf9d8d80a7",
-      "aderencia": 0.946,
-      "regioes": [],
-      "dono": "diferença de 1 a 2 pt no espaçamento interno do painel (Panel do Foods), sem dono"
-    },
-    {
-      "arquivo": "ios-restricoes-ver-compact-nativo.png",
-      "decisao": "DEC-1986",
-      "tela": "Restricoes",
-      "estado": "ver",
-      "tamanho": "compact",
-      "tema": "claro",
-      "prototipo_hash": "291913cf9d8d80a7",
-      "aderencia": 0.9435,
-      "regioes": [],
-      "dono": "diferença de 1 a 2 pt no espaçamento interno do painel (Panel do Foods), sem dono"
-    },
-    {
-      "arquivo": "ios-restricoes-ver-large-escuro-nativo.png",
-      "decisao": "DEC-1986",
-      "tela": "Restricoes",
-      "estado": "ver",
-      "tamanho": "large",
-      "tema": "escuro",
-      "prototipo_hash": "291913cf9d8d80a7",
-      "aderencia": 0.9467,
-      "regioes": [],
-      "dono": "diferença de 1 a 2 pt no espaçamento interno do painel (Panel do Foods), sem dono"
-    },
-    {
-      "arquivo": "ios-restricoes-ver-large-nativo.png",
-      "decisao": "DEC-1986",
-      "tela": "Restricoes",
-      "estado": "ver",
-      "tamanho": "large",
-      "tema": "claro",
-      "prototipo_hash": "291913cf9d8d80a7",
-      "aderencia": 0.9476,
-      "regioes": [],
-      "dono": "diferença de 1 a 2 pt no espaçamento interno do painel (Panel do Foods), sem dono"
-    },
-    {
-      "arquivo": "ios-restricoes-ver-medium-nativo.png",
-      "decisao": "DEC-1986",
-      "tela": "Restricoes",
-      "estado": "ver",
-      "tamanho": "medium",
-      "tema": "claro",
-      "prototipo_hash": "291913cf9d8d80a7",
-      "aderencia": 0.9461,
-      "regioes": [],
-      "dono": "diferença de 1 a 2 pt no espaçamento interno do painel (Panel do Foods), sem dono"
     }
   ],
   "telas_por_plataforma": [],
