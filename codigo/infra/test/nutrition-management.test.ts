@@ -62,10 +62,13 @@ describe('management functions of the nutrition service', () => {
       'GET /api/nutrition/v1/queries/AdminGetBaseFood JWT',
       'GET /api/nutrition/v1/queries/AdminGetCatalogBatch JWT',
       'GET /api/nutrition/v1/queries/AdminListCatalogBatches JWT',
+      'GET /api/nutrition/v1/queries/AdminListFoodSuggestions JWT',
       'GET /api/nutrition/v1/queries/AdminSearchBaseFoods JWT',
       'GET /api/nutrition/v1/queries/{name} JWT',
       'POST /api/nutrition/v1/commands/AdminApplyCatalogBatch JWT',
       'POST /api/nutrition/v1/commands/AdminCreateCatalogBatchUpload JWT',
+      'POST /api/nutrition/v1/commands/AdminExportBaseFoods JWT',
+      'POST /api/nutrition/v1/commands/AdminReviewFoodSuggestions JWT',
       'POST /api/nutrition/v1/commands/AdminSubmitCatalogBatch JWT',
       'POST /api/nutrition/v1/commands/AdminUndoCatalogBatch JWT',
       'POST /api/nutrition/v1/commands/AdminUpdateBaseFood JWT',
@@ -83,7 +86,7 @@ describe('management functions of the nutrition service', () => {
   });
 
   it('lets the queries only read the projections and the shared catalog', () => {
-    expect(accessOf('AdminQuery', 'WriteTable')).toEqual([{ actions: ['dynamodb:GetItem', 'dynamodb:BatchGetItem'], keys: ['CATALOG#*'] }]);
+    expect(accessOf('AdminQuery', 'WriteTable')).toEqual([{ actions: ['dynamodb:GetItem', 'dynamodb:BatchGetItem', 'dynamodb:Query'], keys: ['CATALOG#*'] }]);
     expect(accessOf('AdminQuery', 'ReadTable').flatMap(({ actions }) => actions).filter((action) => /Put|Update|Delete|BatchWrite/.test(action))).toEqual([]);
   });
 

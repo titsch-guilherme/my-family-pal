@@ -10,3 +10,4 @@ status: ativo
 - **Falta:** publicar em `dev`; a página de aprovação com a passkey e a cobrança dela na API para o canal `mcp`; os clientes conectados (`RF-BKO-MCP-007`), depois da trilha de auditoria; e, na publicação, conferir se a descoberta do Cognito anuncia PKCE (`code_challenge_methods_supported`), que os clientes MCP exigem.
 - Faixa desta thread: 1460 a 1479 para DEC, DIV e PQ. Rodadas r50 a r59.
 - **Primeiro cliente real em `dev`:** o Claude Code conectou com a passkey e recebeu zero ferramentas, porque a lista usava os papéis do token. Corrigido: ela usa os papéis que a API de gestão devolve (DEC-1469, a revisar). O caso adiado do revelar (`RF-BKO-MCP-005` C03) entrou no mesmo PR.
+- **DIV-1461 corrigida:** nenhuma lista da API de gestão passa de 100 itens por chamada, e o histórico do item do catálogo base ganhou cursor.

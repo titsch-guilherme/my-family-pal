@@ -23,6 +23,7 @@ import {
   type Window,
 } from '@mfp/servico-tarefas-e-calendario-shared';
 import { ConflictError, DomainError, ForbiddenError, NotFoundError } from '@mfp/service-kit/errors';
+import { move } from './stars.ts';
 import type { Work } from './work.ts';
 
 type Marked = Omit<TaskMark, 'version' | 'familyId'>;
@@ -109,9 +110,12 @@ export const complete = (work: Work, window: Window, input: CompleteInput): Comp
     if (swap) {
       const completion = { ...mark.completion, countsFor: completedBy };
       save(work, o, mark, { completion });
+      const { stars, label } = { stars: mark.starsEarned ?? 0, label: detailsOf(o).title };
+      move(work, { memberId: mark.completion.countsFor, amount: -stars, kind: 'reversed', label });
+      move(work, { memberId: completedBy, amount: stars, kind: 'earned', label });
       work.emit('TaskOccurrenceCompleted', { occurrenceKey: o.key, type: o.series.type, completedBy, completedAt: completion.completedAt }, o.series.id);
     }
-    return { occurrence: answer(work, window, o, mark.completion.date), alreadyDone: !swap, starsEarned: 0, dayCompleted: false };
+    return { occurrence: answer(work, window, o, mark.completion.date), alreadyDone: !swap, starsEarned: swap ? (mark.starsEarned ?? 0) : 0, dayCompleted: false };
   }
   if (mark?.skip) throw new ConflictError('Esta tarefa foi pulada. Desfaça o pulo antes de marcar.', 'occurrence-skipped');
   assertDate(date, '/date');
@@ -120,7 +124,9 @@ export const complete = (work: Work, window: Window, input: CompleteInput): Comp
   }
   const countsFor = completedBy ?? holderOf(o, mark) ?? actor.memberId;
   const completedAt = work.now;
-  save(work, o, mark, { completion: { countsFor, markedBy: actor.memberId, completedAt, date }, previousLink: advance(work, o, date) });
+  const { stars, title } = detailsOf(o);
+  save(work, o, mark, { completion: { countsFor, markedBy: actor.memberId, completedAt, date }, previousLink: advance(work, o, date), starsEarned: stars });
+  move(work, { memberId: countsFor, amount: stars, kind: 'earned', label: title });
   settle(work, window, o.series);
   work.emit('TaskOccurrenceCompleted', { occurrenceKey: o.key, type: o.series.type, completedBy: countsFor, completedAt }, o.series.id);
 
@@ -131,20 +137,23 @@ export const complete = (work: Work, window: Window, input: CompleteInput): Comp
     work.put({ kind: 'DAYDONE', id: dayId, completedAt });
     work.emit('TaskDayCompleted', { memberId: countsFor, date }, o.series.id);
   }
-  return { occurrence: answer(work, window, o, date), alreadyDone: false, starsEarned: detailsOf(o).stars, dayCompleted };
+  return { occurrence: answer(work, window, o, date), alreadyDone: false, starsEarned: stars, dayCompleted };
 };
 
 /** RF-TAR-QUADRO-005 C02: back to what it was before; undoing twice changes nothing. */
 export const reopen = (work: Work, window: Window, key: string): { occurrence: OccurrenceView; starsReversed: number } => {
   const { o, mark } = find(work, window, key);
   if (!mark?.completion) return { occurrence: answer(work, window, o, window.today), starsReversed: 0 };
-  const { date } = mark.completion;
+  const { date, countsFor } = mark.completion;
+  // What the mark gave, even if the task is worth something else by now (RN-TAR-ESTRELA-002).
+  const starsReversed = mark.starsEarned ?? 0;
   if (daysBetween(date, window.today) > CORRECTION_DAYS) throw new DomainError('date-not-allowed', 'Só dá para corrigir os últimos 7 dias.', 422);
   goBack(work, window, o, mark.previousLink);
-  save(work, o, mark, { completion: null, previousLink: null });
+  save(work, o, mark, { completion: null, previousLink: null, starsEarned: 0 });
+  move(work, { memberId: countsFor, amount: -starsReversed, kind: 'reversed', label: detailsOf(o).title });
   settle(work, window, o.series);
   work.emit('TaskOccurrenceReopened', { occurrenceKey: key }, o.series.id);
-  return { occurrence: answer(work, window, o, date), starsReversed: detailsOf(o).stars };
+  return { occurrence: answer(work, window, o, date), starsReversed };
 };
 
 /** RF-TAR-QUADRO-006: only a repeated task, and only an occurrence nobody handled and whose time did not end. */

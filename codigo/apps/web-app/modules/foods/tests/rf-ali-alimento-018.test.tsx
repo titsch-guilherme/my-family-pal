@@ -64,6 +64,27 @@ describe('RF-ALI-ALIMENTO-018 Cadastrar alimento composto', () => {
     await waitFor(() => expect(h.calls.createCompositeFood).toHaveBeenCalledWith(expect.any(String), expect.objectContaining({ menuMeals: ['breakfast', 'afternoon_snack', 'late_snack'] })));
   });
 
+  it('[RF-ALI-ALIMENTO-018] C04 Entra no cardápio como alimento do dia a dia', async () => {
+    const h = await renderFoods('/foods/new');
+    await formReady();
+    await latte();
+    fireEvent.click(save());
+    await waitFor(() => expect(family(h.state, 'Café com leite')).toBeTruthy());
+    const composite = family(h.state, 'Café com leite')!;
+    cleanup();
+    // The menu takes off what is on this list (the service's C04): the composite goes there as any food.
+    h.state.diary.dailyFoods = {};
+    const daily = await renderFoods('/diary/targets/daily', { state: h.state });
+    await click('Adicionar alimento');
+    type('Buscar alimento', 'Café com leite');
+    await click(/^Café com leite/);
+    await button('Adicionar');
+    type('Quanto?', '1');
+    await click('Adicionar');
+    expect(await screen.findByText('1 xícara (210 g) · 73 kcal · alimento composto')).toBeTruthy();
+    expect(daily.calls.setDailyFood).toHaveBeenCalledWith('familia-guilherme', 'guilherme', composite.foodId, { measureId: expect.any(String), quantity: 1 });
+  });
+
   it('[RF-ALI-ALIMENTO-018] C06 Sem ingredientes', async () => {
     await renderFoods('/foods/new');
     await formReady();

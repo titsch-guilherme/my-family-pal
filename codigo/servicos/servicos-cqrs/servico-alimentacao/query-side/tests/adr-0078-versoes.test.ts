@@ -110,6 +110,7 @@ describe('ADR-0078 minVersion e versions nas consultas da alimentação (DEC-900
     await seedRestrictions(h.views, MEMBERS.guilherme, [], []);
     await seedFavorite(h.views, MEMBERS.guilherme, foodId);
     await h.views.putRecordIfNewer({ familyId: FAMILY, kind: 'favorite', id: `${MEMBERS.guilherme}#recipe#R1`, version: 1, data: { ...me, itemKind: 'recipe', itemId: 'R1', favorite: true, at: '2026-12-07T10:00:00.000Z' } });
+    await h.views.putRecordIfNewer({ familyId: FAMILY, kind: 'dailyfoods', id: MEMBERS.guilherme, version: 1, data: { ...me, items: [{ foodId, measureId: 'gram', ownMeasure: false, quantity: 30, baseAmount: 30 }] } });
     await seedMenu(h.views);
     const read = new Set<string>();
     const { getRecord, listRecords, listStored, getFamilyFood, listFamilyFoods } = h.views;

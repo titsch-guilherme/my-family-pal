@@ -47,7 +47,7 @@ export function AssistantDependenciesProvider(props: {
   const fakes = useLocalAdapters();
   const { gateway: given, conversation, workouts, device: givenDevice, reducePhoto = reduceOnCanvas } = props;
   const value = useMemo(() => {
-    const gateway = given ?? fakes?.gateway() ?? createHttpAssistantGateway(http);
+    const gateway = given ?? fakes?.gateway() ?? createHttpAssistantGateway(http, api);
     // The conversation goes on when the person visits another tab and comes back. It lives with the other data of the
     // session, so it goes away with them.
     let talk = cache.getQueryData<Talk>(TALK_KEY);

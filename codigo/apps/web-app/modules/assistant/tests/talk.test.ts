@@ -94,6 +94,7 @@ const gatewayWith = (send: AssistantGateway['send'], more: Partial<AssistantGate
   undo: () => Promise.resolve('done'),
   rate: () => Promise.resolve(),
   stop: () => Promise.resolve(),
+  invite: () => Promise.reject(new Error('not used')),
   send,
   ...more,
 });

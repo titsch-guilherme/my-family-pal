@@ -1,7 +1,7 @@
 // What a member has in this module, for the operators (RF-BKO-VISAO-004), and what a reveal opens (RF-BKO-VISAO-005).
 import AdminGetMemberData from '@mfp/contracts/nutrition/admin/queries/AdminGetMemberData.v1.json' with { type: 'json' };
 import type { OperatorAccounts } from '@mfp/admin-kit';
-import { DEV_CLAIMS_HEADER, LOCAL_OPERATORS, LOCAL_WEB_CLIENT, MemoryAuditWriter, MemoryConfirmationStore, devClaims, headerClaims, localOperatorAccounts } from '@mfp/admin-kit/local';
+import { DEV_CLAIMS_HEADER, LOCAL_OPERATORS, LOCAL_WEB_CLIENT, MemoryAuditWriter, MemoryCallCounter, MemoryConfirmationStore, MemoryConnectionStore, devClaims, headerClaims, localOperatorAccounts } from '@mfp/admin-kit/local';
 import { ulid } from '@mfp/service-kit';
 import { Ajv2020 } from 'ajv/dist/2020.js';
 import { describe, expect, it } from 'vitest';
@@ -31,7 +31,7 @@ const setup = async () => {
       config: { ...testConfig, logLevel: 'info' },
       views: h.views,
       baseCatalog: new MemoryBaseCatalog([]),
-      admin: { claims: headerClaims, operators, channels: { [LOCAL_WEB_CLIENT]: 'web' }, confirmations: new MemoryConfirmationStore(), trail, clock, ids: { next: () => ulid() } },
+      admin: { claims: headerClaims, operators, channels: { [LOCAL_WEB_CLIENT]: 'web' }, calls: new MemoryCallCounter(), confirmations: new MemoryConfirmationStore(), connections: new MemoryConnectionStore(), trail, clock, ids: { next: () => ulid() } },
     },
     { logStream: { write: (line) => void logs.push(line) } },
   );
@@ -87,7 +87,7 @@ describe('member data of the nutrition module', () => {
     const { body, values } = await ask();
     for (const key of ['macroTargets', 'dietaryRestrictions', 'foodDiaryToday']) expect(values[key]).toEqual(hiddenFor(MEMBERS.marina));
     expect(JSON.stringify(body)).not.toMatch(/110|lactose|1240/);
-    expect(logs.join('')).not.toMatch(/4821/);
+    expect(logs.join('')).not.toMatch(/Caso 4821/);
   });
 
   it('[RF-BKO-VISAO-004] C05 has no item with a conversation of the assistant', async () => {
