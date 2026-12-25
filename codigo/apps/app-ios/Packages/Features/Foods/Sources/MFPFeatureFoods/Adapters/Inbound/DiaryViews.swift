@@ -539,7 +539,8 @@ struct CopyMealSheet: View {
                 : "\(T.diaryCopyMealFromOtherDay) · \(DiaryFmt.mealName(toMeal))"
             MfpContainedSheet(title, closeLabel: T.commonClose, busy: model.busy, onDismiss: close) {
                 VStack(alignment: .leading, spacing: MfpSpace.s3) {
-                    Note(T.diaryCopyHint)
+                    // Prototype Diario `copiarRefeicao`: the hint inset from the rows and 24 pt above them.
+                    Note(T.diaryCopyHint).padding(.horizontal, 15).padding(.bottom, MfpSpace.s3)
                     if let e = model.error { MfpBanner(commandErrorText(e), tone: .danger) }
                     if other {
                         let (dayTitle, subtitle) = DiaryFmt.dayTitle(otherDate, today: day.today)
@@ -547,11 +548,12 @@ struct CopyMealSheet: View {
                         PickerField(label: T.nutritionMeal, value: otherMeal.rawValue, options: mealOptions) { picking = .meal }
                         MfpButton(T.diaryCopyTo, busy: model.busy) { copy(otherDate, otherMeal) }
                     } else {
-                        switch model.copySources {
-                        case .loading: FoodsLoading(what: T.navDiary)
-                        case .failed: EmptyView()
-                        case .ready(let sources):
-                            VStack(spacing: 4) {
+                        // 8 pt between the rows, "Escolher outra data" included.
+                        VStack(spacing: MfpSpace.s2) {
+                            switch model.copySources {
+                            case .loading: FoodsLoading(what: T.navDiary)
+                            case .failed: EmptyView()
+                            case .ready(let sources):
                                 ForEach(sources, id: \.date) { s in
                                     let names = s.entries.enumerated().map { $0.offset == 0 ? $0.element.name : Fmt.lower($0.element.name) }.joined(separator: ", ")
                                     let kcal = s.entries.reduce(0) { $0 + $1.values.kcal }
@@ -559,11 +561,11 @@ struct CopyMealSheet: View {
                                            meta: "\(names) · \(DiaryFmt.kcal(kcal)) kcal") { copy(s.date, toMeal) }
                                 }
                             }
+                            TapRow(title: T.diaryPickAnotherDate) { other = true }
                         }
-                        TapRow(title: T.diaryPickAnotherDate) { other = true }
                     }
                 }
-                .padding(.horizontal, MfpSpace.s4)
+                .padding(.horizontal, 20)
             }
         }
     }
@@ -692,8 +694,9 @@ struct MealDetailView: View {
             let sums = sumNutrients(entries)
             // Total and split on the left; from the expanded size the items, the nutrients and "Adicionar à refeição" on
             // the right (prototype Diario `refeicao`, `sx-split`).
+            // 12 pt between the panels of a column (`sx-stack`), 16 pt between the columns.
             DiarySplit {
-                VStack(alignment: .leading, spacing: MfpSpace.s4) {
+                VStack(alignment: .leading, spacing: MfpSpace.s3) {
                     // "Café da manhã · hoje", the total, the range with the status and how much of it (prototype Diario `refeicao`).
                     Panel {
                         Note("\(DiaryFmt.mealName(meal)) · \(Fmt.lower(DiaryFmt.dayTitle(day.date, today: day.today).0))")
@@ -725,7 +728,7 @@ struct MealDetailView: View {
                         }
                     }
                 }
-                VStack(alignment: .leading, spacing: MfpSpace.s4) {
+                VStack(alignment: .leading, spacing: MfpSpace.s3) {
                     // The items as in the day's meal: name and measure, the calories on the right.
                     Panel {
                         PanelHeading(T.diaryItems)

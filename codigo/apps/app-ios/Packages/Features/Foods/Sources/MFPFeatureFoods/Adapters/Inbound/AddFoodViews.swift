@@ -234,9 +234,15 @@ private struct AddFoodContent: View {
                 }
             } else if s.tab == .chosen {
                 ForEach(s.chosen) { c in
-                    MfpFoodItem(c.name, meta: "\(DiaryFmt.quantityText(c.quantity, c.measureName)) · \(DiaryFmt.kcal(c.values.kcal)) kcal",
-                                macros: macrosOf(c.values), badges: s.isFavorite(c.id) ? [(.favorite, T.nutritionFavorite)] : [], selected: true,
-                                action: { onDetail(c) }) { ChooseButton(model: model, s: s, c: c) }
+                    // As chosen from Recentes or Favoritos, untouched: the same row there, with the grams, "Verificado" and the
+                    // fiber (prototype AdicionarAlimento `escolhidos`).
+                    if let item = (s.quick.recent + s.quick.favorites).first(where: { Chosen.of($0) == c }) {
+                        QuickRow(model: model, s: s, item: item, onDetail: onDetail)
+                    } else {
+                        MfpFoodItem(c.name, meta: "\(DiaryFmt.quantityText(c.quantity, c.measureName)) · \(DiaryFmt.kcal(c.values.kcal)) kcal",
+                                    macros: macrosOf(c.values), badges: s.isFavorite(c.id) ? [(.favorite, T.nutritionFavorite)] : [], selected: true,
+                                    action: { onDetail(c) }) { ChooseButton(model: model, s: s, c: c) }
+                    }
                 }
                 // The summary under the list (prototype AdicionarAlimento `escolhidos`).
                 Note(T.addFoodChosenSummary(String(s.chosen.count), DiaryFmt.kcal(s.chosen.reduce(0) { $0 + $1.values.kcal })))
