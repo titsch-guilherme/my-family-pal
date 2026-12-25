@@ -25,7 +25,7 @@ import {
 } from '../../../domain/health.ts';
 import { BODY_FAT, BODY_WEIGHT, activeMeasures, groupName, measureById, skinfoldSites } from '../../../domain/measures.ts';
 import { ChartIcon, ChevronIcon, GoalProgress, GoalsDateField, HealthHeader, HealthTopBar, LoadState, SeriesChart, TrashIcon, goalValue, memberQuery, overlineFor, useMemberParam } from './common.tsx';
-import { formatDate, formatDelta, formatTimeOf, localDateOf, formatValue, howToOf, inputNumber, lowerFirst, measureName, shownSymbol, subjectName, toStored, useUnitsChoice } from './format.ts';
+import { formatDate, formatDelta, formatTimeOf, localDateOf, formatValue, howToOf, inputNumber, lowerFirst, measureName, shownSymbol, subjectName, toStored, useUnitsChange, useUnitsChoice } from './format.ts';
 import { DeleteGoalDialog, GoalActionsSheet } from './GoalsPage.tsx';
 import { useAssessments, useCommand, useDeleteGoal, useGoal, useHistory, useHousehold, useMeasuresOverview, useUpdateGoal } from './state.ts';
 import { t } from './texts.ts';
@@ -207,6 +207,11 @@ function RecordSheet(props: {
   const [note, setNote] = useState('');
   const [busy, setBusy] = useState(false);
   const [touched, setTouched] = useState(!!props.initial);
+  useUnitsChange((changed) => {
+    if (!changed(props.unit)) return;
+    setValue(props.initial?.value ?? '');
+    setTouched(!!props.initial);
+  });
   const typed = parseDecimal(value);
   // Typed in the unit of whoever uses the app, kept in kg or cm (RN-SAU-PROGRESSO-012).
   const parsed = typed === null ? null : toStored(typed, props.unit);
@@ -266,6 +271,9 @@ function EntrySheet(props: { readonly entry: ProgressEntry; readonly series: Ser
   const [value, setValue] = useState(inputNumber(entry.value, entry.unit));
   const [date, setDate] = useState(entry.date);
   const [note, setNote] = useState(entry.note ?? '');
+  useUnitsChange((changed) => {
+    if (changed(entry.unit)) setValue(inputNumber(entry.value, entry.unit));
+  });
   const [busy, setBusy] = useState(false);
   const start = !!entry.isGoalInitial && !!series.goal;
   const typed = parseDecimal(value);
