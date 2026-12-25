@@ -55,4 +55,19 @@ class RfAliAlimento011UnidadesTest : RecipesScreenTest() {
         s.clickLast("Salvar")
         assertEquals(before.quantity, s.world.recipe(CURRY)!!.ingredients.first { it.foodId == before.foodId }.quantity)
     }
+
+    @Test
+    fun `(RF-ALI-ALIMENTO-011) C02 Unidade imperial - a preferência que chega com o ingrediente aberto não troca a quantidade`() {
+        UnitsInUse.set(UnitChoice.International)
+        val before = s.world.recipe(CURRY)!!.ingredients.first { it.name.startsWith("Peito de frango") }
+        s.form(CURRY)
+        s.click(before.name)
+        s.exists("500")
+        UnitsInUse.set(UnitChoice.Imperial)
+        s.idle()
+        s.exists("17,6")
+        s.click("Salvar")
+        s.clickLast("Salvar")
+        assertEquals(before.quantity, s.world.recipe(CURRY)!!.ingredients.first { it.foodId == before.foodId }.quantity)
+    }
 }

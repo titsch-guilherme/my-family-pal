@@ -116,4 +116,22 @@ class RfAliAlimento011UnidadesTest : FoodsScreenTest() {
         s.click("Salvar")
         assertEquals(28.35, s.world.state.family.first { it.name == "Biscoito de polvilho" }.measures.first().baseAmount)
     }
+
+    @Test
+    fun `(RF-ALI-ALIMENTO-011) C02 Unidade imperial - a preferência que chega com a troca do planejado aberta não troca a quantidade`() {
+        UnitsInUse.set(UnitChoice.International)
+        s.diary()
+        s.click("Comi o planejado")
+        s.tap("Trocar Omelete de legumes")
+        s.type("Buscar alimento ou receita", "arroz")
+        s.click("Arroz branco cozido")
+        s.click("Medida")
+        s.clickLast("gramas")
+        s.type("Quantidade", "200")
+        UnitsInUse.set(UnitChoice.Imperial)
+        s.idle()
+        assertEquals("7,1", s.valueOf("Quantidade"))
+        s.click("Registrar tudo")
+        assertEquals(200.0, s.logged().last().quantity)
+    }
 }

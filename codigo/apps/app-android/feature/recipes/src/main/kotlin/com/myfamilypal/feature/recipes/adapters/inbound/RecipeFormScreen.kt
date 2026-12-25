@@ -252,9 +252,10 @@ private fun QuantityForm(title: String, food: FoodDetail, editing: RecipeIngredi
     val measures = remember(food) { RecipesFormat.ingredientMeasures(food) }
     val preferred = editing?.measureId ?: food.defaultMeasureId ?: if (food.liquid) "milliliter" else "gram"
     // In the unit of the preferences: grams of a plain measure are typed in oz (RN-ALI-ALIMENTO-011).
-    val initialQuantity = remember(food) { editing?.let { RecipesFormat.fieldQuantity(FoodUnits.typedQuantity(it.quantity, it.measureId)) }.orEmpty() }
-    var measureId by remember(food) { mutableStateOf(if (measures.any { it.measureId == preferred }) preferred else measures.first().measureId) }
-    var quantity by remember(food) { mutableStateOf(initialQuantity) }
+    // The units are a key: when the account's choice arrives with the screen open, the typed number would change its meaning.
+    val initialQuantity = remember(food, FoodUnits.us) { editing?.let { RecipesFormat.fieldQuantity(FoodUnits.typedQuantity(it.quantity, it.measureId)) }.orEmpty() }
+    var measureId by remember(food, FoodUnits.us) { mutableStateOf(if (measures.any { it.measureId == preferred }) preferred else measures.first().measureId) }
+    var quantity by remember(food, FoodUnits.us) { mutableStateOf(initialQuantity) }
     var tried by remember(food) { mutableStateOf(false) }
     // An ingredient without calories does not help with any target (RN-ALI-RECEITA-014).
     val canFlex = food.per100.kcal > 0
