@@ -191,6 +191,10 @@
     <string name="menu_day_is_today">%1$s · today</string>
     <string name="menu_week_line">%1$s · %2$s</string>
     <string name="menu_food_per_serving">%1$s per serving · %2$s kcal</string>
+    <string name="menu_close_warning">Close warning</string>
+    <string name="menu_more_warnings">%1$s more warnings</string>
+    <string name="menu_one_more_warning">1 more warning</string>
+    <string name="menu_fewer_warnings">Show less</string>
     <string name="menu_serving_chip">%1$s, %2$s %3$s</string>
     <string name="menu_week_of">Week of %1$s</string>
 

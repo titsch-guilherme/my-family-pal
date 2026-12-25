@@ -15327,9 +15327,10 @@
       "en-US": "Close warning",
       "pt-BR": "Fechar aviso",
       "destinos": [
+        "android:menu",
         "web:menu"
       ],
-      "nota": "Avisos do cardápio que se fecham e se empilham (RF-ALI-CARDAPIO-009, RN-ALI-CARDAPIO-015, componente BannerStack). Android e iPhone entram no PR de cada plataforma."
+      "nota": "Avisos do cardápio que se fecham e se empilham (RF-ALI-CARDAPIO-009, RN-ALI-CARDAPIO-015, componente BannerStack). O iPhone entra no PR dele."
     },
     "menu.moreWarnings": {
       "en-US": "{count} more warnings",
@@ -15338,25 +15339,28 @@
         "count"
       ],
       "destinos": [
+        "android:menu",
         "web:menu"
       ],
-      "nota": "Avisos do cardápio que se fecham e se empilham (RF-ALI-CARDAPIO-009, RN-ALI-CARDAPIO-015, componente BannerStack). Android e iPhone entram no PR de cada plataforma."
+      "nota": "Avisos do cardápio que se fecham e se empilham (RF-ALI-CARDAPIO-009, RN-ALI-CARDAPIO-015, componente BannerStack). O iPhone entra no PR dele."
     },
     "menu.oneMoreWarning": {
       "en-US": "1 more warning",
       "pt-BR": "Mais 1 aviso",
       "destinos": [
+        "android:menu",
         "web:menu"
       ],
-      "nota": "Avisos do cardápio que se fecham e se empilham (RF-ALI-CARDAPIO-009, RN-ALI-CARDAPIO-015, componente BannerStack). Android e iPhone entram no PR de cada plataforma."
+      "nota": "Avisos do cardápio que se fecham e se empilham (RF-ALI-CARDAPIO-009, RN-ALI-CARDAPIO-015, componente BannerStack). O iPhone entra no PR dele."
     },
     "menu.fewerWarnings": {
       "en-US": "Show less",
       "pt-BR": "Mostrar menos",
       "destinos": [
+        "android:menu",
         "web:menu"
       ],
-      "nota": "Avisos do cardápio que se fecham e se empilham (RF-ALI-CARDAPIO-009, RN-ALI-CARDAPIO-015, componente BannerStack). Android e iPhone entram no PR de cada plataforma."
+      "nota": "Avisos do cardápio que se fecham e se empilham (RF-ALI-CARDAPIO-009, RN-ALI-CARDAPIO-015, componente BannerStack). O iPhone entra no PR dele."
     },
     "menu.servingChip": {
       "en-US": "{name}, {count} {unit}",

@@ -1,6 +1,5 @@
 package com.myfamilypal.feature.foods.adapters.inbound
 
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
@@ -21,17 +20,12 @@ import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.layout.layout
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.text
@@ -44,20 +38,15 @@ import androidx.compose.ui.unit.sp
 import com.myfamilypal.core.designsystem.components.MfpButton
 import com.myfamilypal.core.designsystem.components.MfpButtonStyle
 import com.myfamilypal.core.designsystem.components.MfpEmptyState
-import com.myfamilypal.core.designsystem.components.MfpField
-import com.myfamilypal.core.designsystem.components.MfpList
-import com.myfamilypal.core.designsystem.components.MfpListItem
+import com.myfamilypal.core.designsystem.components.MfpPickerField
 import com.myfamilypal.core.designsystem.components.MfpSectionNav
-import com.myfamilypal.core.designsystem.components.MfpSheet
 import com.myfamilypal.core.designsystem.components.MfpSnackbarHost
 import com.myfamilypal.core.designsystem.components.MfpSnackbarVisuals
-import com.myfamilypal.core.designsystem.components.rememberMfpChoice
 import androidx.compose.material3.SnackbarResult
 import kotlinx.coroutines.launch
 import com.myfamilypal.core.designsystem.components.MfpSpinner
 import com.myfamilypal.core.designsystem.components.MfpTone
 import com.myfamilypal.core.designsystem.components.MfpTopBar
-import com.myfamilypal.core.designsystem.components.MfpIcons
 import com.myfamilypal.core.designsystem.components.mfpCompactWindow
 import com.myfamilypal.core.designsystem.components.mfpStrokeIcon
 import com.myfamilypal.core.designsystem.theme.MfpTheme
@@ -330,36 +319,10 @@ internal fun commandErrorText(error: ActionError): String = when (error.code) {
     else -> stringResource(R.string.foods_error_generic)
 }
 
-/**
- * A choice field (category, kind of measure): opens a sheet with the options, drawn as the prototypes' select, an
- * editable-looking field with no chevron.
- */
+/** A choice field (category, kind of measure), with the app's "Fechar". */
 @Composable
-internal fun PickerField(label: String, value: String, options: List<Pair<String, String>>, onPick: (String) -> Unit, modifier: Modifier = Modifier, onOpen: (() -> Unit)? = null) {
-    var open by remember { mutableStateOf(false) }
-    val choosing = rememberMfpChoice(value)
-    val shown = options.firstOrNull { it.first == value }?.second.orEmpty()
-    Box(modifier) {
-        MfpField(label = label, value = shown, onValueChange = {}, readOnly = true, select = true)
-        // Covers the field so a tap opens the options (the field itself is read-only); it hides the field from the
-        // screen reader, so it says the name and the value itself.
-        Box(Modifier.matchParentSize().clickable(interactionSource = null, indication = null, role = Role.DropdownList) { if (onOpen != null) onOpen() else open = true }
-            .semantics { contentDescription = if (shown.isEmpty()) label else "$label: $shown" })
-    }
-    if (open) {
-        MfpSheet(onDismiss = { open = false }, title = label, closeLabel = stringResource(R.string.common_close)) {
-            MfpList {
-                options.forEach { (id, name) ->
-                    MfpListItem(title = name.ifEmpty { "—" }, selected = id == value, onClick = {
-                        choosing()
-                        onPick(id)
-                        open = false
-                    })
-                }
-            }
-        }
-    }
-}
+internal fun PickerField(label: String, value: String, options: List<Pair<String, String>>, onPick: (String) -> Unit, modifier: Modifier = Modifier, onOpen: (() -> Unit)? = null) =
+    MfpPickerField(label, value, options, onPick, stringResource(R.string.common_close), modifier, onOpen)
 
 /**
  * Two columns of the Alimentação pages (.mfp-nutri-split / .sx-split): one column, or, from a 700 dp content column

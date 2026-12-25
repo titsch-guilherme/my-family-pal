@@ -7145,6 +7145,20 @@
           "revisor": "Guilherme",
           "decisao": "aprovado",
           "classe": "mecanica",
+          "regra": "DEC-054: o destino do texto segue a tela aprovada de cada plataforma",
+          "divergencias": [
+            "DIV-1961"
+          ],
+          "hash": "9c0d7b1aed80f323",
+          "hash_anterior": "8c7cc5a1bf82adff",
+          "feedback": "correção mecânica (DEC-054: o destino do texto segue a tela aprovada de cada plataforma); DIV-1961"
+        },
+        {
+          "rodada": "2026-12-24-r41",
+          "data": "2026-12-25",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
           "regra": "DEC-054: destino novo não muda o texto aprovado",
           "divergencias": [
             "DIV-1944"
@@ -7187,7 +7201,7 @@
       "data": "2026-12-25",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "3ff4d422020fd527"
+      "hash": "9c0d7b1aed80f323"
     },
     "CT:RF-BKO-MCPMEM-001": {
       "tipo": "CT",
