@@ -154,7 +154,8 @@
       "cenario": "C01",
       "titulo": "Convidar operador",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "01-equipe-com-acesso"
     },
     {
       "rf": "RF-BKO-ACESSO-006",

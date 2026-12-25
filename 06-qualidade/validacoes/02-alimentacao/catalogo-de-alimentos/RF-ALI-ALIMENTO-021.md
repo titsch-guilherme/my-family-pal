@@ -64,6 +64,12 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C04 Mudar as porções de um alimento que já existe | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-alimento-021.test.ts` | Local (Vitest) | E1 | passou |
 | C05 Número de porções inválido | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-alimento-021.test.ts` | Local (Vitest) | E1 | passou |
 | C06 Só a parte da porção na lista de compras | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-alimento-021.test.ts` | Local (Vitest) | E1 | passou |
+| C01 Panela dividida em porções | web | unidade | `codigo/apps/web-app/modules/foods/tests/rf-ali-alimento-021.test.tsx` | Local (Vitest) | E2 | passou |
+| C02 Registrar uma porção no diário | web | unidade | `codigo/apps/web-app/modules/foods/tests/rf-ali-alimento-021.test.tsx` | Local (Vitest) | E2 | passou |
+| C03 Uma porção quando nada é informado | web | unidade | `codigo/apps/web-app/modules/foods/tests/rf-ali-alimento-021.test.tsx` | Local (Vitest) | E2 | passou |
+| C04 Mudar as porções de um alimento que já existe | web | unidade | `codigo/apps/web-app/modules/foods/tests/rf-ali-alimento-021.test.tsx` | Local (Vitest) | E2 | passou |
+| C05 Número de porções inválido | web | unidade | `codigo/apps/web-app/modules/foods/tests/rf-ali-alimento-021.test.tsx` | Local (Vitest) | E2 | passou |
+| C06 Só a parte da porção na lista de compras | web | N/A | N/A — a lista de compras é montada pelo serviço; o web só mostra o que ele devolve | — | — | — |
 
 ## 2. Execuções
 
@@ -72,6 +78,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | Execução | Data | SHA | Onde | Resultado | Registro e evidência |
 |---|---|---|---|---|---|
 | E1 | 2026-12-25 | `3ce1a9a66` | Local (Vitest) | passou | branch `claude/project-thread-u0ky2k` (PR das porções do composto no serviço): command-side (430) e query-side (346) do `servico-alimentacao` e contratos (625) |
+| E2 | 2026-12-25 | `c3857a1f7` | Local (Vitest) | passou | branch `claude/project-thread-u0ky2k` (PR das porções do composto no web): suíte do web-app do 02 e capturas do roteiro refeitas |
 
 ## 3. RNF verificados junto
 

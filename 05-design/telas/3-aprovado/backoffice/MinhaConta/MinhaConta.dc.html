@@ -48,6 +48,18 @@
         <sc-if value="{{s.soEste}}"><p class="mfp-text-secondary" style="margin:0">Nenhum outro cliente está conectado com o seu login.</p></sc-if>
         <p class="mfp-text-caption mfp-text-secondary" style="margin:0">Cada cliente age sempre como você, com o seu papel. O que ele muda entra na trilha com o seu nome.</p>
       </section>
+      <section class="bko-col" aria-labelledby="pk-t" style="margin-top:var(--mfp-space-6)">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:var(--mfp-space-4);flex-wrap:wrap"><h2 class="mfp-text-h2" id="pk-t" style="margin:0">Passkeys</h2>
+          <button type="button" class="mfp-button mfp-button--outline" onClick="{{toCadastrada}}">Cadastrar outra passkey</button></div>
+        <div class="mfp-data-table__wrap"><table class="mfp-data-table">
+          <caption>As passkeys que abrem o backoffice com o seu login.</caption>
+          <thead><tr><th scope="col">Passkey</th><th scope="col">Cadastrada em</th><th scope="col"><span class="mfp-visually-hidden">Ações</span></th></tr></thead>
+          <tbody>
+            <sc-if value="{{temNova}}"><tr><td>Chaves do iCloud</td><td>hoje, 10:34</td><sc-if value="{{podeRemover}}"><td><div style="display:flex;justify-content:flex-end"><button type="button" class="mfp-button mfp-button--text mfp-button--sm" onClick="{{toRemover}}">Remover</button></div></td></sc-if><sc-if value="{{umaSo}}"><td></td></sc-if></tr></sc-if>
+            <sc-if value="{{temAntiga}}"><tr><td>Windows Hello</td><td>12/11/2026, 09:05</td><sc-if value="{{podeRemover}}"><td><div style="display:flex;justify-content:flex-end"><button type="button" class="mfp-button mfp-button--text mfp-button--sm" onClick="{{toRemover}}">Remover</button></div></td></sc-if><sc-if value="{{umaSo}}"><td></td></sc-if></tr></sc-if>
+          </tbody></table></div>
+        <sc-if value="{{umaSo}}"><p class="mfp-text-caption mfp-text-secondary" style="margin:0">Esta é a sua única passkey. Para trocar, cadastre a nova antes.</p></sc-if>
+      </section>
     </main>
   </div>
   <sc-if value="{{s.desconectar}}">
@@ -56,6 +68,15 @@
         <h2 class="mfp-dialog__title" id="dc-t">Desconectar Claude Code?</h2>
         <p class="mfp-dialog__body">O acesso dele termina agora. Para usar de novo, entre outra vez pelo cliente.</p>
         <div class="mfp-dialog__actions"><button type="button" class="mfp-button mfp-button--text" onClick="{{toLista}}">Cancelar</button><button type="button" class="mfp-button mfp-button--danger" onClick="{{toDesconectado}}">Desconectar</button></div>
+      </section></div>
+  </sc-if>
+  <sc-if value="{{s.removerPasskey}}">
+    <div class="bko-overlay"><div class="mfp-scrim"></div>
+      <section class="mfp-dialog" role="dialog" aria-modal="true" aria-labelledby="rp-t">
+        <h2 class="mfp-dialog__title" id="rp-t">Remover a passkey Windows Hello?</h2>
+        <p class="mfp-dialog__body">Cadastrada em 12/11/2026, 09:05. Ela deixa de abrir o backoffice agora, e não dá para desfazer. Se você perdeu o aparelho, saia também de todos os aparelhos e clientes.</p>
+        <p class="mfp-inline-confirm__passkey"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="8" cy="15" r="4"></circle><path d="M10.8 12.2 20 3M17 6l3 3"></path></svg>Será pedida a sua passkey</p>
+        <div class="mfp-dialog__actions"><button type="button" class="mfp-button mfp-button--text" onClick="{{toDuas}}">Cancelar</button><button type="button" class="mfp-button mfp-button--danger" onClick="{{toRemovida}}">Remover</button></div>
       </section></div>
   </sc-if>
   <sc-if value="{{s.sairDeTodos}}">
@@ -100,14 +121,17 @@ class Component extends DCLogic {
     const st = this.state || {};
     const B = window.mfpBko;
     const theme = st.theme || q.get('theme') || 'system';
-    const STATES = [["lista", "Clientes conectados"], ["soEste", "Só esta sessão"], ["desconectar", "Desconectar: confirmação"], ["desconectado", "Cliente desconectado"], ["sairDeTodos", "Sair de todos: confirmação"]];
+    const STATES = [["lista", "Clientes conectados"], ["soEste", "Só esta sessão"], ["desconectar", "Desconectar: confirmação"], ["desconectado", "Cliente desconectado"], ["sairDeTodos", "Sair de todos: confirmação"], ["passkeyCadastrada", "Passkey nova cadastrada"], ["duasPasskeys", "Duas passkeys"], ["removerPasskey", "Remover passkey: confirmação"], ["passkeyRemovida", "Passkey removida"]];
     const state = st.state || q.get('state') || STATES[0][0];
     const s = {}; STATES.forEach(([id]) => { s[id] = id === state; });
     const papel = 'suporte';
     const set = (o) => this.setState(o);
     const go = (id) => () => this.setState({ state: id });
-    const v = { temCode: !s.soEste && !s.desconectado, temOutros: !s.soEste,
-      snack: s.desconectado ? 'Claude Code foi desconectado.' : '',
+    const duas = s.passkeyCadastrada || s.duasPasskeys || s.removerPasskey;
+    const v = { podeRemover: duas, umaSo: !duas, temNova: duas || s.passkeyRemovida, temAntiga: !s.passkeyRemovida,
+      toCadastrada: go('passkeyCadastrada'), toDuas: go('duasPasskeys'), toRemover: go('removerPasskey'), toRemovida: go('passkeyRemovida'),
+      temCode: !s.soEste && !s.desconectado, temOutros: !s.soEste,
+      snack: s.desconectado ? 'Claude Code foi desconectado.' : s.passkeyCadastrada ? 'Passkey cadastrada.' : s.passkeyRemovida ? 'Passkey removida.' : '',
       toLista: go('lista'), toDesconectar: go('desconectar'), toDesconectado: go('desconectado'), toSair: go('sairDeTodos'),
       toSaiu: () => { window.location.href = '../Entrar/Entrar.dc.html'; } };
     return Object.assign({

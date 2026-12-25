@@ -578,7 +578,7 @@
     "TEXTO:opsUser.unblockedDone": "95da7d5ccab76ecd",
     "TEXTO:opsUser.who": "f4db6382af0e9d10",
     "DADOS": "bbe8d1da592c4ff8",
-    "ROTEIRO": "fb22f430ea5f5c25",
+    "ROTEIRO": "3e3dc381bd3074e1",
     "TEXTO:ops.checkingSession": "d9724679517030de",
     "TEXTO:ops.finishingSignIn": "23201bdc45c4b663",
     "TEXTO:ops.notFoundBody": "26027df98bb3b0b8",
@@ -634,7 +634,7 @@
     "TEXTO:opsLogin.approveUntil": "277b77fbec725ad4",
     "TEXTO:opsLogin.approvedBody": "dd9805a3b7e56bb6",
     "TEXTO:opsLogin.approvedTitle": "93a7682cbd3a4885",
-    "TELA:MinhaConta": "9b28b985ce3a0902",
+    "TELA:MinhaConta": "b38bcf7344fc4396",
     "TEXTO:opsAccount.browser": "ff16f529a9a59bfe",
     "TEXTO:opsAccount.client": "730669e3ce6b80ed",
     "TEXTO:opsAccount.clients": "7ec54f7f3d69b686",
@@ -941,6 +941,95 @@
     "TEXTO:opsTimeline.typeTeam": "846f1d181cf64757",
     "TEXTO:opsTimeline.unknown": "63784a45c721829c",
     "TEXTO:opsFamily.guardiansLine": "5228f2b40f32c1d1",
+    "TEXTO:opsAccount.addPasskey": "ad80b361afcf8971",
+    "TEXTO:opsAccount.onlyPasskey": "e40f4574eb4f592d",
+    "TEXTO:opsAccount.passkeyAdded": "873951e017078cb6",
+    "TEXTO:opsAccount.passkeyCreated": "83ed47d24f0b7c02",
+    "TEXTO:opsAccount.passkeyName": "2437acf30c585d92",
+    "TEXTO:opsAccount.passkeyRemoved": "e319977fdc764a01",
+    "TEXTO:opsAccount.passkeys": "5a40054a2a4475e7",
+    "TEXTO:opsAccount.passkeysCaption": "4b7469104391c110",
+    "TEXTO:opsAccount.removePasskey": "9e471bb5cfb7eb83",
+    "TEXTO:opsAccount.removePasskeyBody": "d3c71b5fda220302",
+    "TEXTO:opsAccount.removePasskeyTitle": "820cb44e62d98528",
+    "TEXTO:opsAudit.opAddMyPasskey": "924518c14b3a3577",
+    "TEXTO:opsAudit.opApproveActionRequest": "50a085308a855417",
+    "TEXTO:opsAudit.opBlockUser": "6bd282857da597b0",
+    "TEXTO:opsAudit.opCreateCatalogBatchUpload": "61427b9cd7546c0f",
+    "TEXTO:opsAudit.opCreateFood": "105c70b89b7d2511",
+    "TEXTO:opsAudit.opCreateGoal": "0f997a63db8fd432",
+    "TEXTO:opsAudit.opCreateRecipe": "547832f2c6e25653",
+    "TEXTO:opsAudit.opCreateWorkout": "7d460c9bb38bb9b7",
+    "TEXTO:opsAudit.opDeleteFood": "74fa00e40f274070",
+    "TEXTO:opsAudit.opDeleteGoal": "e3c45211925681d3",
+    "TEXTO:opsAudit.opDeleteRecipe": "bf110a65c79214fe",
+    "TEXTO:opsAudit.opDeleteUserAccount": "5db8b3978855c6fa",
+    "TEXTO:opsAudit.opDeleteWorkout": "dd54820c502be38d",
+    "TEXTO:opsAudit.opDemoteMember": "590c36fc96f87fcb",
+    "TEXTO:opsAudit.opEndUserSessions": "880d446dba2d376e",
+    "TEXTO:opsAudit.opExportBaseFoods": "dec12ee193d0869f",
+    "TEXTO:opsAudit.opExportUserData": "4d41130193cd17e0",
+    "TEXTO:opsAudit.opGenerateWeeklyMenu": "db5f0ce706988b5d",
+    "TEXTO:opsAudit.opGetActionRequest": "33cf53ceacad0715",
+    "TEXTO:opsAudit.opGetAssistantUsage": "e8fb116a46647d18",
+    "TEXTO:opsAudit.opGetAssistantUsageSettings": "c15ec0e6fe59afff",
+    "TEXTO:opsAudit.opGetBaseFood": "6b0af7cdde571937",
+    "TEXTO:opsAudit.opGetCatalogBatch": "b5a987883ab9f69d",
+    "TEXTO:opsAudit.opGetDietaryRestrictions": "c3dbc9351fbb729c",
+    "TEXTO:opsAudit.opGetFamilyTimeline": "3ed6609a9cd44f6a",
+    "TEXTO:opsAudit.opGetFood": "21da8cc934830e4f",
+    "TEXTO:opsAudit.opGetFoodDiary": "954d0e46e3e9a6d2",
+    "TEXTO:opsAudit.opGetGoal": "2aec79cfe16ea185",
+    "TEXTO:opsAudit.opGetMemberData": "808eeaaeb7a8fa3e",
+    "TEXTO:opsAudit.opGetMemberMacroTargets": "3840713a5edb3b90",
+    "TEXTO:opsAudit.opGetProgressHistory": "20c3f74e1b4779f0",
+    "TEXTO:opsAudit.opGetRecipe": "2cf6864a86e408ac",
+    "TEXTO:opsAudit.opGetUser": "2f537b9e8b397d8d",
+    "TEXTO:opsAudit.opGetUserDataExport": "ddea352b2c2eabc4",
+    "TEXTO:opsAudit.opGetWeeklyMenu": "86145ea306adb75c",
+    "TEXTO:opsAudit.opGetWorkout": "2b3d5c2fe7e27530",
+    "TEXTO:opsAudit.opGetWorkoutPlan": "e1b25d57f7fbc14b",
+    "TEXTO:opsAudit.opGrantMemberMcpAccess": "f08e8f4659a4a8bc",
+    "TEXTO:opsAudit.opListAssistantControls": "2c51d70c250188f9",
+    "TEXTO:opsAudit.opListAssistantSettingChanges": "4c38a3f4f08b9600",
+    "TEXTO:opsAudit.opListBodyAssessments": "c845a84f092ac647",
+    "TEXTO:opsAudit.opListCatalogBatches": "a5d2d85de854cf86",
+    "TEXTO:opsAudit.opListConnectedClients": "9470c865942d1ba7",
+    "TEXTO:opsAudit.opListFoodSuggestions": "75a6e39e31a7f929",
+    "TEXTO:opsAudit.opListGoals": "ec7698177e05d269",
+    "TEXTO:opsAudit.opListMemberMcpAccess": "5365f04c9533c24b",
+    "TEXTO:opsAudit.opListMyPasskeys": "63c9651862bfde17",
+    "TEXTO:opsAudit.opListWorkouts": "64914977bc7d3325",
+    "TEXTO:opsAudit.opPromoteMember": "1054ab2bc656d6ca",
+    "TEXTO:opsAudit.opRemoveFamilyAssistantCapException": "300e2c9ecde5e9c2",
+    "TEXTO:opsAudit.opRemoveMyPasskey": "32ec701095aae0f2",
+    "TEXTO:opsAudit.opRemoveToolConfirmationOverride": "e72fd066d4663eb9",
+    "TEXTO:opsAudit.opResumeAssistant": "5993d506410dc107",
+    "TEXTO:opsAudit.opReviewFoodSuggestions": "5562431fcd14a578",
+    "TEXTO:opsAudit.opRevokeConnectedClient": "c6e1b4e6738c492b",
+    "TEXTO:opsAudit.opRevokeInvite": "4972e467e743d25a",
+    "TEXTO:opsAudit.opRevokeMemberMcpAccess": "002ab20b70cfb545",
+    "TEXTO:opsAudit.opSearchBaseFoods": "7ad0b31dd8d36648",
+    "TEXTO:opsAudit.opSearchFoods": "cfe558f30dd92c7a",
+    "TEXTO:opsAudit.opSearchRecipes": "224bd7e20f21eedb",
+    "TEXTO:opsAudit.opSetAssistantMonthlyCap": "286ade9b1cf17ae4",
+    "TEXTO:opsAudit.opSetAssistantRequestLimits": "d2c38aa84bfff434",
+    "TEXTO:opsAudit.opSetDietaryRestrictions": "3b049ec7d175259d",
+    "TEXTO:opsAudit.opSetFamilyAssistantCapException": "9730e3fea4de69c8",
+    "TEXTO:opsAudit.opSetMemberMacroTargets": "4a5db05a73581481",
+    "TEXTO:opsAudit.opSetToolConfirmationOverride": "8bdb15cda31d2201",
+    "TEXTO:opsAudit.opSetWorkoutPlan": "69e129afa059f3da",
+    "TEXTO:opsAudit.opSubmitCatalogBatch": "f298253c6b70e9a0",
+    "TEXTO:opsAudit.opSuspendAssistant": "1aa608c45393fb44",
+    "TEXTO:opsAudit.opUnblockFamily": "e99c0fa4afac72e7",
+    "TEXTO:opsAudit.opUnblockUser": "4acfdda7a1ab1527",
+    "TEXTO:opsAudit.opUndoCatalogBatch": "97e5d69d66f0ac8a",
+    "TEXTO:opsAudit.opUpdateBaseFood": "ea06df7d6bcce2bc",
+    "TEXTO:opsAudit.opUpdateFood": "a920fc883bcb3ca8",
+    "TEXTO:opsAudit.opUpdateGoal": "aa535640dafeb9e5",
+    "TEXTO:opsAudit.opUpdateMenuMeal": "73c06ab79bcb634e",
+    "TEXTO:opsAudit.opUpdateRecipe": "b0f93599be1ee5e5",
+    "TEXTO:opsAudit.opUpdateWorkout": "e76a8e4c61d37e34",
     "TEXTO:opsCatalog.duplicateBarcode": "9a39d63051342ae2"
   },
   "mudancas": [
@@ -5749,6 +5838,834 @@
       "sha": "02e08d8b3f",
       "de": "",
       "para": "9a39d63051342ae2"
+    },
+    {
+      "item": "TELA:MinhaConta",
+      "classe": "decisao",
+      "ref": "DEC-1414",
+      "em": "2026-12-25T20:51:42",
+      "sha": "5cb6b19e19",
+      "de": "9b28b985ce3a0902",
+      "para": "b38bcf7344fc4396"
+    },
+    {
+      "item": "TEXTO:opsAccount.addPasskey",
+      "classe": "decisao",
+      "ref": "DEC-1414",
+      "em": "2026-12-25T20:51:43",
+      "sha": "5cb6b19e19",
+      "de": "",
+      "para": "ad80b361afcf8971"
+    },
+    {
+      "item": "TEXTO:opsAccount.onlyPasskey",
+      "classe": "decisao",
+      "ref": "DEC-1414",
+      "em": "2026-12-25T20:51:44",
+      "sha": "5cb6b19e19",
+      "de": "",
+      "para": "e40f4574eb4f592d"
+    },
+    {
+      "item": "TEXTO:opsAccount.passkeyAdded",
+      "classe": "decisao",
+      "ref": "DEC-1414",
+      "em": "2026-12-25T20:51:45",
+      "sha": "5cb6b19e19",
+      "de": "",
+      "para": "873951e017078cb6"
+    },
+    {
+      "item": "TEXTO:opsAccount.passkeyCreated",
+      "classe": "decisao",
+      "ref": "DEC-1414",
+      "em": "2026-12-25T20:51:46",
+      "sha": "5cb6b19e19",
+      "de": "",
+      "para": "83ed47d24f0b7c02"
+    },
+    {
+      "item": "TEXTO:opsAccount.passkeyName",
+      "classe": "decisao",
+      "ref": "DEC-1414",
+      "em": "2026-12-25T20:51:47",
+      "sha": "5cb6b19e19",
+      "de": "",
+      "para": "2437acf30c585d92"
+    },
+    {
+      "item": "TEXTO:opsAccount.passkeyRemoved",
+      "classe": "decisao",
+      "ref": "DEC-1414",
+      "em": "2026-12-25T20:51:48",
+      "sha": "5cb6b19e19",
+      "de": "",
+      "para": "e319977fdc764a01"
+    },
+    {
+      "item": "TEXTO:opsAccount.passkeys",
+      "classe": "decisao",
+      "ref": "DEC-1414",
+      "em": "2026-12-25T20:51:49",
+      "sha": "5cb6b19e19",
+      "de": "",
+      "para": "5a40054a2a4475e7"
+    },
+    {
+      "item": "TEXTO:opsAccount.passkeysCaption",
+      "classe": "decisao",
+      "ref": "DEC-1414",
+      "em": "2026-12-25T20:51:51",
+      "sha": "5cb6b19e19",
+      "de": "",
+      "para": "4b7469104391c110"
+    },
+    {
+      "item": "TEXTO:opsAccount.removePasskey",
+      "classe": "decisao",
+      "ref": "DEC-1414",
+      "em": "2026-12-25T20:51:52",
+      "sha": "5cb6b19e19",
+      "de": "",
+      "para": "9e471bb5cfb7eb83"
+    },
+    {
+      "item": "TEXTO:opsAccount.removePasskeyBody",
+      "classe": "decisao",
+      "ref": "DEC-1414",
+      "em": "2026-12-25T20:51:53",
+      "sha": "5cb6b19e19",
+      "de": "",
+      "para": "d3c71b5fda220302"
+    },
+    {
+      "item": "TEXTO:opsAccount.removePasskeyTitle",
+      "classe": "decisao",
+      "ref": "DEC-1414",
+      "em": "2026-12-25T20:51:54",
+      "sha": "5cb6b19e19",
+      "de": "",
+      "para": "820cb44e62d98528"
+    },
+    {
+      "item": "TEXTO:opsAudit.opAddMyPasskey",
+      "classe": "decisao",
+      "ref": "DEC-1414",
+      "em": "2026-12-25T20:51:55",
+      "sha": "5cb6b19e19",
+      "de": "",
+      "para": "924518c14b3a3577"
+    },
+    {
+      "item": "TEXTO:opsAudit.opApproveActionRequest",
+      "classe": "decisao",
+      "ref": "DEC-1415",
+      "em": "2026-12-25T20:51:56",
+      "sha": "5cb6b19e19",
+      "de": "",
+      "para": "50a085308a855417"
+    },
+    {
+      "item": "TEXTO:opsAudit.opBlockUser",
+      "classe": "decisao",
+      "ref": "DEC-1415",
+      "em": "2026-12-25T20:51:57",
+      "sha": "5cb6b19e19",
+      "de": "",
+      "para": "6bd282857da597b0"
+    },
+    {
+      "item": "TEXTO:opsAudit.opCreateCatalogBatchUpload",
+      "classe": "decisao",
+      "ref": "DEC-1415",
+      "em": "2026-12-25T20:51:58",
+      "sha": "5cb6b19e19",
+      "de": "",
+      "para": "61427b9cd7546c0f"
+    },
+    {
+      "item": "TEXTO:opsAudit.opCreateFood",
+      "classe": "decisao",
+      "ref": "DEC-1415",
+      "em": "2026-12-25T20:51:59",
+      "sha": "5cb6b19e19",
+      "de": "",
+      "para": "105c70b89b7d2511"
+    },
+    {
+      "item": "TEXTO:opsAudit.opCreateGoal",
+      "classe": "decisao",
+      "ref": "DEC-1415",
+      "em": "2026-12-25T20:52:01",
+      "sha": "5cb6b19e19",
+      "de": "",
+      "para": "0f997a63db8fd432"
+    },
+    {
+      "item": "TEXTO:opsAudit.opCreateRecipe",
+      "classe": "decisao",
+      "ref": "DEC-1415",
+      "em": "2026-12-25T20:52:02",
+      "sha": "5cb6b19e19",
+      "de": "",
+      "para": "547832f2c6e25653"
+    },
+    {
+      "item": "TEXTO:opsAudit.opCreateWorkout",
+      "classe": "decisao",
+      "ref": "DEC-1415",
+      "em": "2026-12-25T20:52:03",
+      "sha": "5cb6b19e19",
+      "de": "",
+      "para": "7d460c9bb38bb9b7"
+    },
+    {
+      "item": "TEXTO:opsAudit.opDeleteFood",
+      "classe": "decisao",
+      "ref": "DEC-1415",
+      "em": "2026-12-25T20:52:04",
+      "sha": "5cb6b19e19",
+      "de": "",
+      "para": "74fa00e40f274070"
+    },
+    {
+      "item": "TEXTO:opsAudit.opDeleteGoal",
+      "classe": "decisao",
+      "ref": "DEC-1415",
+      "em": "2026-12-25T20:52:05",
+      "sha": "5cb6b19e19",
+      "de": "",
+      "para": "e3c45211925681d3"
+    },
+    {
+      "item": "TEXTO:opsAudit.opDeleteRecipe",
+      "classe": "decisao",
+      "ref": "DEC-1415",
+      "em": "2026-12-25T20:52:06",
+      "sha": "5cb6b19e19",
+      "de": "",
+      "para": "bf110a65c79214fe"
+    },
+    {
+      "item": "TEXTO:opsAudit.opDeleteUserAccount",
+      "classe": "decisao",
+      "ref": "DEC-1415",
+      "em": "2026-12-25T20:52:07",
+      "sha": "5cb6b19e19",
+      "de": "",
+      "para": "5db8b3978855c6fa"
+    },
+    {
+      "item": "TEXTO:opsAudit.opDeleteWorkout",
+      "classe": "decisao",
+      "ref": "DEC-1415",
+      "em": "2026-12-25T20:52:08",
+      "sha": "5cb6b19e19",
+      "de": "",
+      "para": "dd54820c502be38d"
+    },
+    {
+      "item": "TEXTO:opsAudit.opDemoteMember",
+      "classe": "decisao",
+      "ref": "DEC-1415",
+      "em": "2026-12-25T20:52:10",
+      "sha": "5cb6b19e19",
+      "de": "",
+      "para": "590c36fc96f87fcb"
+    },
+    {
+      "item": "TEXTO:opsAudit.opEndUserSessions",
+      "classe": "decisao",
+      "ref": "DEC-1415",
+      "em": "2026-12-25T20:52:11",
+      "sha": "5cb6b19e19",
+      "de": "",
+      "para": "880d446dba2d376e"
+    },
+    {
+      "item": "TEXTO:opsAudit.opExportBaseFoods",
+      "classe": "decisao",
+      "ref": "DEC-1415",
+      "em": "2026-12-25T20:52:12",
+      "sha": "5cb6b19e19",
+      "de": "",
+      "para": "dec12ee193d0869f"
+    },
+    {
+      "item": "TEXTO:opsAudit.opExportUserData",
+      "classe": "decisao",
+      "ref": "DEC-1415",
+      "em": "2026-12-25T20:52:13",
+      "sha": "5cb6b19e19",
+      "de": "",
+      "para": "4d41130193cd17e0"
+    },
+    {
+      "item": "TEXTO:opsAudit.opGenerateWeeklyMenu",
+      "classe": "decisao",
+      "ref": "DEC-1415",
+      "em": "2026-12-25T20:52:14",
+      "sha": "5cb6b19e19",
+      "de": "",
+      "para": "db5f0ce706988b5d"
+    },
+    {
+      "item": "TEXTO:opsAudit.opGetActionRequest",
+      "classe": "decisao",
+      "ref": "DEC-1415",
+      "em": "2026-12-25T20:52:15",
+      "sha": "5cb6b19e19",
+      "de": "",
+      "para": "33cf53ceacad0715"
+    },
+    {
+      "item": "TEXTO:opsAudit.opGetAssistantUsage",
+      "classe": "decisao",
+      "ref": "DEC-1415",
+      "em": "2026-12-25T20:52:16",
+      "sha": "5cb6b19e19",
+      "de": "",
+      "para": "e8fb116a46647d18"
+    },
+    {
+      "item": "TEXTO:opsAudit.opGetAssistantUsageSettings",
+      "classe": "decisao",
+      "ref": "DEC-1415",
+      "em": "2026-12-25T20:52:17",
+      "sha": "5cb6b19e19",
+      "de": "",
+      "para": "c15ec0e6fe59afff"
+    },
+    {
+      "item": "TEXTO:opsAudit.opGetBaseFood",
+      "classe": "decisao",
+      "ref": "DEC-1415",
+      "em": "2026-12-25T20:52:19",
+      "sha": "5cb6b19e19",
+      "de": "",
+      "para": "6b0af7cdde571937"
+    },
+    {
+      "item": "TEXTO:opsAudit.opGetCatalogBatch",
+      "classe": "decisao",
+      "ref": "DEC-1415",
+      "em": "2026-12-25T20:52:20",
+      "sha": "5cb6b19e19",
+      "de": "",
+      "para": "b5a987883ab9f69d"
+    },
+    {
+      "item": "TEXTO:opsAudit.opGetDietaryRestrictions",
+      "classe": "decisao",
+      "ref": "DEC-1415",
+      "em": "2026-12-25T20:52:21",
+      "sha": "5cb6b19e19",
+      "de": "",
+      "para": "c3dbc9351fbb729c"
+    },
+    {
+      "item": "TEXTO:opsAudit.opGetFamilyTimeline",
+      "classe": "decisao",
+      "ref": "DEC-1415",
+      "em": "2026-12-25T20:52:22",
+      "sha": "5cb6b19e19",
+      "de": "",
+      "para": "3ed6609a9cd44f6a"
+    },
+    {
+      "item": "TEXTO:opsAudit.opGetFood",
+      "classe": "decisao",
+      "ref": "DEC-1415",
+      "em": "2026-12-25T20:52:23",
+      "sha": "5cb6b19e19",
+      "de": "",
+      "para": "21da8cc934830e4f"
+    },
+    {
+      "item": "TEXTO:opsAudit.opGetFoodDiary",
+      "classe": "decisao",
+      "ref": "DEC-1415",
+      "em": "2026-12-25T20:52:24",
+      "sha": "5cb6b19e19",
+      "de": "",
+      "para": "954d0e46e3e9a6d2"
+    },
+    {
+      "item": "TEXTO:opsAudit.opGetGoal",
+      "classe": "decisao",
+      "ref": "DEC-1415",
+      "em": "2026-12-25T20:52:25",
+      "sha": "5cb6b19e19",
+      "de": "",
+      "para": "2aec79cfe16ea185"
+    },
+    {
+      "item": "TEXTO:opsAudit.opGetMemberData",
+      "classe": "decisao",
+      "ref": "DEC-1415",
+      "em": "2026-12-25T20:52:26",
+      "sha": "5cb6b19e19",
+      "de": "",
+      "para": "808eeaaeb7a8fa3e"
+    },
+    {
+      "item": "TEXTO:opsAudit.opGetMemberMacroTargets",
+      "classe": "decisao",
+      "ref": "DEC-1415",
+      "em": "2026-12-25T20:52:27",
+      "sha": "5cb6b19e19",
+      "de": "",
+      "para": "3840713a5edb3b90"
+    },
+    {
+      "item": "TEXTO:opsAudit.opGetProgressHistory",
+      "classe": "decisao",
+      "ref": "DEC-1415",
+      "em": "2026-12-25T20:52:29",
+      "sha": "5cb6b19e19",
+      "de": "",
+      "para": "20c3f74e1b4779f0"
+    },
+    {
+      "item": "TEXTO:opsAudit.opGetRecipe",
+      "classe": "decisao",
+      "ref": "DEC-1415",
+      "em": "2026-12-25T20:52:30",
+      "sha": "5cb6b19e19",
+      "de": "",
+      "para": "2cf6864a86e408ac"
+    },
+    {
+      "item": "TEXTO:opsAudit.opGetUser",
+      "classe": "decisao",
+      "ref": "DEC-1415",
+      "em": "2026-12-25T20:52:31",
+      "sha": "5cb6b19e19",
+      "de": "",
+      "para": "2f537b9e8b397d8d"
+    },
+    {
+      "item": "TEXTO:opsAudit.opGetUserDataExport",
+      "classe": "decisao",
+      "ref": "DEC-1415",
+      "em": "2026-12-25T20:52:32",
+      "sha": "5cb6b19e19",
+      "de": "",
+      "para": "ddea352b2c2eabc4"
+    },
+    {
+      "item": "TEXTO:opsAudit.opGetWeeklyMenu",
+      "classe": "decisao",
+      "ref": "DEC-1415",
+      "em": "2026-12-25T20:52:33",
+      "sha": "5cb6b19e19",
+      "de": "",
+      "para": "86145ea306adb75c"
+    },
+    {
+      "item": "TEXTO:opsAudit.opGetWorkout",
+      "classe": "decisao",
+      "ref": "DEC-1415",
+      "em": "2026-12-25T20:52:34",
+      "sha": "5cb6b19e19",
+      "de": "",
+      "para": "2b3d5c2fe7e27530"
+    },
+    {
+      "item": "TEXTO:opsAudit.opGetWorkoutPlan",
+      "classe": "decisao",
+      "ref": "DEC-1415",
+      "em": "2026-12-25T20:52:35",
+      "sha": "5cb6b19e19",
+      "de": "",
+      "para": "e1b25d57f7fbc14b"
+    },
+    {
+      "item": "TEXTO:opsAudit.opGrantMemberMcpAccess",
+      "classe": "decisao",
+      "ref": "DEC-1415",
+      "em": "2026-12-25T20:52:36",
+      "sha": "5cb6b19e19",
+      "de": "",
+      "para": "f08e8f4659a4a8bc"
+    },
+    {
+      "item": "TEXTO:opsAudit.opListAssistantControls",
+      "classe": "decisao",
+      "ref": "DEC-1415",
+      "em": "2026-12-25T20:52:37",
+      "sha": "5cb6b19e19",
+      "de": "",
+      "para": "2c51d70c250188f9"
+    },
+    {
+      "item": "TEXTO:opsAudit.opListAssistantSettingChanges",
+      "classe": "decisao",
+      "ref": "DEC-1415",
+      "em": "2026-12-25T20:52:39",
+      "sha": "5cb6b19e19",
+      "de": "",
+      "para": "4c38a3f4f08b9600"
+    },
+    {
+      "item": "TEXTO:opsAudit.opListBodyAssessments",
+      "classe": "decisao",
+      "ref": "DEC-1415",
+      "em": "2026-12-25T20:52:40",
+      "sha": "5cb6b19e19",
+      "de": "",
+      "para": "c845a84f092ac647"
+    },
+    {
+      "item": "TEXTO:opsAudit.opListCatalogBatches",
+      "classe": "decisao",
+      "ref": "DEC-1415",
+      "em": "2026-12-25T20:52:41",
+      "sha": "5cb6b19e19",
+      "de": "",
+      "para": "a5d2d85de854cf86"
+    },
+    {
+      "item": "TEXTO:opsAudit.opListConnectedClients",
+      "classe": "decisao",
+      "ref": "DEC-1415",
+      "em": "2026-12-25T20:52:42",
+      "sha": "5cb6b19e19",
+      "de": "",
+      "para": "9470c865942d1ba7"
+    },
+    {
+      "item": "TEXTO:opsAudit.opListFoodSuggestions",
+      "classe": "decisao",
+      "ref": "DEC-1415",
+      "em": "2026-12-25T20:52:43",
+      "sha": "5cb6b19e19",
+      "de": "",
+      "para": "75a6e39e31a7f929"
+    },
+    {
+      "item": "TEXTO:opsAudit.opListGoals",
+      "classe": "decisao",
+      "ref": "DEC-1415",
+      "em": "2026-12-25T20:52:44",
+      "sha": "5cb6b19e19",
+      "de": "",
+      "para": "ec7698177e05d269"
+    },
+    {
+      "item": "TEXTO:opsAudit.opListMemberMcpAccess",
+      "classe": "decisao",
+      "ref": "DEC-1415",
+      "em": "2026-12-25T20:52:45",
+      "sha": "5cb6b19e19",
+      "de": "",
+      "para": "5365f04c9533c24b"
+    },
+    {
+      "item": "TEXTO:opsAudit.opListMyPasskeys",
+      "classe": "decisao",
+      "ref": "DEC-1414",
+      "em": "2026-12-25T20:52:46",
+      "sha": "5cb6b19e19",
+      "de": "",
+      "para": "63c9651862bfde17"
+    },
+    {
+      "item": "TEXTO:opsAudit.opListWorkouts",
+      "classe": "decisao",
+      "ref": "DEC-1415",
+      "em": "2026-12-25T20:52:47",
+      "sha": "5cb6b19e19",
+      "de": "",
+      "para": "64914977bc7d3325"
+    },
+    {
+      "item": "TEXTO:opsAudit.opPromoteMember",
+      "classe": "decisao",
+      "ref": "DEC-1415",
+      "em": "2026-12-25T20:52:48",
+      "sha": "5cb6b19e19",
+      "de": "",
+      "para": "1054ab2bc656d6ca"
+    },
+    {
+      "item": "TEXTO:opsAudit.opRemoveFamilyAssistantCapException",
+      "classe": "decisao",
+      "ref": "DEC-1415",
+      "em": "2026-12-25T20:52:50",
+      "sha": "5cb6b19e19",
+      "de": "",
+      "para": "300e2c9ecde5e9c2"
+    },
+    {
+      "item": "TEXTO:opsAudit.opRemoveMyPasskey",
+      "classe": "decisao",
+      "ref": "DEC-1414",
+      "em": "2026-12-25T20:52:51",
+      "sha": "5cb6b19e19",
+      "de": "",
+      "para": "32ec701095aae0f2"
+    },
+    {
+      "item": "TEXTO:opsAudit.opRemoveToolConfirmationOverride",
+      "classe": "decisao",
+      "ref": "DEC-1415",
+      "em": "2026-12-25T20:52:52",
+      "sha": "5cb6b19e19",
+      "de": "",
+      "para": "e72fd066d4663eb9"
+    },
+    {
+      "item": "TEXTO:opsAudit.opResumeAssistant",
+      "classe": "decisao",
+      "ref": "DEC-1415",
+      "em": "2026-12-25T20:52:53",
+      "sha": "5cb6b19e19",
+      "de": "",
+      "para": "5993d506410dc107"
+    },
+    {
+      "item": "TEXTO:opsAudit.opReviewFoodSuggestions",
+      "classe": "decisao",
+      "ref": "DEC-1415",
+      "em": "2026-12-25T20:52:54",
+      "sha": "5cb6b19e19",
+      "de": "",
+      "para": "5562431fcd14a578"
+    },
+    {
+      "item": "TEXTO:opsAudit.opRevokeConnectedClient",
+      "classe": "decisao",
+      "ref": "DEC-1415",
+      "em": "2026-12-25T20:52:55",
+      "sha": "5cb6b19e19",
+      "de": "",
+      "para": "c6e1b4e6738c492b"
+    },
+    {
+      "item": "TEXTO:opsAudit.opRevokeInvite",
+      "classe": "decisao",
+      "ref": "DEC-1415",
+      "em": "2026-12-25T20:52:56",
+      "sha": "5cb6b19e19",
+      "de": "",
+      "para": "4972e467e743d25a"
+    },
+    {
+      "item": "TEXTO:opsAudit.opRevokeMemberMcpAccess",
+      "classe": "decisao",
+      "ref": "DEC-1415",
+      "em": "2026-12-25T20:52:57",
+      "sha": "5cb6b19e19",
+      "de": "",
+      "para": "002ab20b70cfb545"
+    },
+    {
+      "item": "TEXTO:opsAudit.opSearchBaseFoods",
+      "classe": "decisao",
+      "ref": "DEC-1415",
+      "em": "2026-12-25T20:52:59",
+      "sha": "5cb6b19e19",
+      "de": "",
+      "para": "7ad0b31dd8d36648"
+    },
+    {
+      "item": "TEXTO:opsAudit.opSearchFoods",
+      "classe": "decisao",
+      "ref": "DEC-1415",
+      "em": "2026-12-25T20:53:00",
+      "sha": "5cb6b19e19",
+      "de": "",
+      "para": "cfe558f30dd92c7a"
+    },
+    {
+      "item": "TEXTO:opsAudit.opSearchRecipes",
+      "classe": "decisao",
+      "ref": "DEC-1415",
+      "em": "2026-12-25T20:53:01",
+      "sha": "5cb6b19e19",
+      "de": "",
+      "para": "224bd7e20f21eedb"
+    },
+    {
+      "item": "TEXTO:opsAudit.opSetAssistantMonthlyCap",
+      "classe": "decisao",
+      "ref": "DEC-1415",
+      "em": "2026-12-25T20:53:02",
+      "sha": "5cb6b19e19",
+      "de": "",
+      "para": "286ade9b1cf17ae4"
+    },
+    {
+      "item": "TEXTO:opsAudit.opSetAssistantRequestLimits",
+      "classe": "decisao",
+      "ref": "DEC-1415",
+      "em": "2026-12-25T20:53:03",
+      "sha": "5cb6b19e19",
+      "de": "",
+      "para": "d2c38aa84bfff434"
+    },
+    {
+      "item": "TEXTO:opsAudit.opSetDietaryRestrictions",
+      "classe": "decisao",
+      "ref": "DEC-1415",
+      "em": "2026-12-25T20:53:04",
+      "sha": "5cb6b19e19",
+      "de": "",
+      "para": "3b049ec7d175259d"
+    },
+    {
+      "item": "TEXTO:opsAudit.opSetFamilyAssistantCapException",
+      "classe": "decisao",
+      "ref": "DEC-1415",
+      "em": "2026-12-25T20:53:05",
+      "sha": "5cb6b19e19",
+      "de": "",
+      "para": "9730e3fea4de69c8"
+    },
+    {
+      "item": "TEXTO:opsAudit.opSetMemberMacroTargets",
+      "classe": "decisao",
+      "ref": "DEC-1415",
+      "em": "2026-12-25T20:53:06",
+      "sha": "5cb6b19e19",
+      "de": "",
+      "para": "4a5db05a73581481"
+    },
+    {
+      "item": "TEXTO:opsAudit.opSetToolConfirmationOverride",
+      "classe": "decisao",
+      "ref": "DEC-1415",
+      "em": "2026-12-25T20:53:07",
+      "sha": "5cb6b19e19",
+      "de": "",
+      "para": "8bdb15cda31d2201"
+    },
+    {
+      "item": "TEXTO:opsAudit.opSetWorkoutPlan",
+      "classe": "decisao",
+      "ref": "DEC-1415",
+      "em": "2026-12-25T20:53:09",
+      "sha": "5cb6b19e19",
+      "de": "",
+      "para": "69e129afa059f3da"
+    },
+    {
+      "item": "TEXTO:opsAudit.opSubmitCatalogBatch",
+      "classe": "decisao",
+      "ref": "DEC-1415",
+      "em": "2026-12-25T20:53:10",
+      "sha": "5cb6b19e19",
+      "de": "",
+      "para": "f298253c6b70e9a0"
+    },
+    {
+      "item": "TEXTO:opsAudit.opSuspendAssistant",
+      "classe": "decisao",
+      "ref": "DEC-1415",
+      "em": "2026-12-25T20:53:11",
+      "sha": "5cb6b19e19",
+      "de": "",
+      "para": "1aa608c45393fb44"
+    },
+    {
+      "item": "TEXTO:opsAudit.opUnblockFamily",
+      "classe": "decisao",
+      "ref": "DEC-1415",
+      "em": "2026-12-25T20:53:12",
+      "sha": "5cb6b19e19",
+      "de": "",
+      "para": "e99c0fa4afac72e7"
+    },
+    {
+      "item": "TEXTO:opsAudit.opUnblockUser",
+      "classe": "decisao",
+      "ref": "DEC-1415",
+      "em": "2026-12-25T20:53:13",
+      "sha": "5cb6b19e19",
+      "de": "",
+      "para": "4acfdda7a1ab1527"
+    },
+    {
+      "item": "TEXTO:opsAudit.opUndoCatalogBatch",
+      "classe": "decisao",
+      "ref": "DEC-1415",
+      "em": "2026-12-25T20:53:15",
+      "sha": "5cb6b19e19",
+      "de": "",
+      "para": "97e5d69d66f0ac8a"
+    },
+    {
+      "item": "TEXTO:opsAudit.opUpdateBaseFood",
+      "classe": "decisao",
+      "ref": "DEC-1415",
+      "em": "2026-12-25T20:53:16",
+      "sha": "5cb6b19e19",
+      "de": "",
+      "para": "ea06df7d6bcce2bc"
+    },
+    {
+      "item": "TEXTO:opsAudit.opUpdateFood",
+      "classe": "decisao",
+      "ref": "DEC-1415",
+      "em": "2026-12-25T20:53:17",
+      "sha": "5cb6b19e19",
+      "de": "",
+      "para": "a920fc883bcb3ca8"
+    },
+    {
+      "item": "TEXTO:opsAudit.opUpdateGoal",
+      "classe": "decisao",
+      "ref": "DEC-1415",
+      "em": "2026-12-25T20:53:18",
+      "sha": "5cb6b19e19",
+      "de": "",
+      "para": "aa535640dafeb9e5"
+    },
+    {
+      "item": "TEXTO:opsAudit.opUpdateMenuMeal",
+      "classe": "decisao",
+      "ref": "DEC-1415",
+      "em": "2026-12-25T20:53:19",
+      "sha": "5cb6b19e19",
+      "de": "",
+      "para": "73c06ab79bcb634e"
+    },
+    {
+      "item": "TEXTO:opsAudit.opUpdateRecipe",
+      "classe": "decisao",
+      "ref": "DEC-1415",
+      "em": "2026-12-25T20:53:20",
+      "sha": "5cb6b19e19",
+      "de": "",
+      "para": "b0f93599be1ee5e5"
+    },
+    {
+      "item": "TEXTO:opsAudit.opUpdateWorkout",
+      "classe": "decisao",
+      "ref": "DEC-1415",
+      "em": "2026-12-25T20:53:21",
+      "sha": "5cb6b19e19",
+      "de": "",
+      "para": "e76a8e4c61d37e34"
+    },
+    {
+      "item": "ROTEIRO",
+      "classe": "decisao",
+      "ref": "DEC-1414",
+      "em": "2026-12-25T20:53:33",
+      "sha": "5cb6b19e19",
+      "de": "fb22f430ea5f5c25",
+      "para": "eed74b80f3e5393e"
+    },
+    {
+      "item": "ROTEIRO",
+      "classe": "decisao",
+      "ref": "DEC-1414",
+      "em": "2026-12-25T21:12:14",
+      "sha": "05c7555794",
+      "de": "eed74b80f3e5393e",
+      "para": "3e3dc381bd3074e1"
     }
   ]
 }
