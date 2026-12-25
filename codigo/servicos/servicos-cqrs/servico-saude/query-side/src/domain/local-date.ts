@@ -82,3 +82,6 @@ export const daysBetween = (from: string, to: string): number => Math.round((NOO
 
 /** The calendar date `days` after `date` (YYYY-MM-DD). */
 export const addDays = (date: string, days: number): string => new Date(NOON_UTC(date).getTime() + days * 86_400_000).toISOString().slice(0, 10);
+
+/** Orders two ISO instants. They may come with different offsets, so their text does not tell which one is first. */
+export const compareInstants = (a: string, b: string): number => Date.parse(a) - Date.parse(b);

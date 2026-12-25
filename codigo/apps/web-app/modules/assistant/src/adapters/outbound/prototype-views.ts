@@ -71,6 +71,36 @@ export const weight = (): ViewCardPart =>
     link: { destination: 'health.progress', entityId: 'guilherme' },
   });
 
+export const guide = (): ViewCardPart =>
+  view({
+    kind: 'exercise_guide',
+    title: 'Puxada na polia',
+    subtitle: 'Costas',
+    tags: ['Dorsal', 'Bíceps', 'Polia alta'],
+    steps: [
+      'Sente com as coxas presas no apoio e segure a barra com as mãos afastadas.',
+      'Puxe a barra até a altura do queixo, levando os cotovelos para baixo.',
+      'Volte devagar até esticar os braços, sem soltar o peso.',
+    ],
+    link: { destination: 'health.exercise', entityId: 'puxada-na-polia' },
+  });
+
+export const finishedWorkout = (syncState: NonNullable<ViewCardPart['syncState']>): ViewCardPart =>
+  view({
+    kind: 'workout_summary',
+    title: 'Puxar 1',
+    subtitle: 'Hoje · 7 exercícios',
+    syncState,
+    stats: [
+      { labelKey: 'assistant.view.stat.duration', value: '58 min' },
+      { labelKey: 'assistant.view.stat.volume', value: '6.240 kg' },
+      { labelKey: 'assistant.view.stat.sets', value: '24' },
+      { labelKey: 'assistant.view.stat.records', value: '1', tone: 'record' },
+    ],
+    rows: [{ title: 'Puxada na polia', detail: 'Maior carga: 32 kg × 8', state: 'record' }],
+    link: { destination: 'health.workoutSummary', entityId: 'ses-puxar-1' },
+  });
+
 export const workoutOfToday = (): ViewCardPart =>
   view({
     kind: 'todays_workout',

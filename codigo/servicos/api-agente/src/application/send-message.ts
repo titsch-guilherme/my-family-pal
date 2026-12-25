@@ -3,7 +3,7 @@ import { ConflictError, ForbiddenError, NotFoundError, ValidationError } from '@
 import { AnswerText } from '../domain/answer-text.ts';
 import { openOption } from '../domain/choice.ts';
 import { attemptToReplace, previewOf, retentionCutoff, titleOf, type Message, type MessagePart } from '../domain/conversation.ts';
-import { costOf, monthOf, type ModelPrices, type TurnLimits } from '../domain/limits.ts';
+import { costOf, requestCutOf, type ModelPrices, type RequestCut, type TurnLimit, type TurnLimits } from '../domain/limits.ts';
 import { CONFIRMATION_MS, PROPOSAL_MS, confirmationCard, currentCards, proposalCard, summaryOf, type PendingAction } from '../domain/pending-action.ts';
 import { EMERGENCY_NOTICE, citesEmergency } from '../domain/emergency.ts';
 import { localDate } from '../domain/local-date.ts';
@@ -44,7 +44,8 @@ export interface SendMessageDeps {
   readonly actions: ActionLog;
   readonly clock: Clock;
   readonly newId: (at: number) => string;
-  readonly limits: TurnLimits;
+  /** Read on every request: the team changes them (RF-BKO-USOIA-004). */
+  readonly limits: () => Promise<TurnLimits>;
   readonly quota: RequestQuota;
   /** How often a touch on "Parar" is looked for: it may reach another instance. */
   readonly stopPollMs: number;
@@ -65,6 +66,21 @@ const refused =
     emit({ type: 'message.failed', messageId, notice });
     return Promise.resolve();
   };
+
+/** Also learns which limit stopped the request, for the counts the team reads. */
+const watchingCuts = (log: TurnLog): { readonly log: TurnLog; readonly cut: () => RequestCut | undefined } => {
+  let cut: RequestCut | undefined;
+  return {
+    cut: () => cut,
+    log: {
+      record: (event, fields) => {
+        if (event === 'turn.limited') cut = requestCutOf(fields.limit as TurnLimit);
+        log.record(event, fields);
+      },
+      error: (error) => log.error(error),
+    },
+  };
+};
 
 /** By words, and never lost with the answer (RN-IA-LIMITES-017). Pain is only of who is working out, and an emergency says more (RN-IA-TREINO-010). */
 const safetyNotice = (text: string, { sessionContext }: MessageRequest): NoticePart | undefined => {
@@ -109,7 +125,7 @@ const messageFrom = (base: Message, { outcome, parts, changed }: TurnResult, car
 
 /** CMD-SendMessage (RF-IA-CONVERSA-002, -011, -012; RF-IA-LIMITES-015). */
 export const sendMessageHandler = (deps: SendMessageDeps) => {
-  const { members, availability, conversations, usage, clock, newId, limits, quota } = deps;
+  const { members, availability, conversations, usage, clock, newId, quota } = deps;
 
   /** Aborts when the person stops the answer or deletes the conversation. */
   const watchStop = (userId: string, conversationId: string, messageId: string, log: TurnLog) => {
@@ -173,6 +189,7 @@ export const sendMessageHandler = (deps: SendMessageDeps) => {
     readonly member: MemberContext;
     readonly request: MessageRequest;
     readonly assistant: Assistant;
+    readonly limits: TurnLimits;
     readonly conversationId: string;
     readonly message: Message;
     /** What the person asked. */
@@ -183,7 +200,8 @@ export const sendMessageHandler = (deps: SendMessageDeps) => {
   const answer =
     (started: Started): Answer =>
     async (emit, log) => {
-      const { caller, member, request, assistant, conversationId, message, text, photo } = started;
+      const { caller, member, request, assistant, limits, conversationId, message, text, photo } = started;
+      const watched = watchingCuts(log);
       const { messageId } = message;
       const { userId } = caller;
       const startedAt = clock.now();
@@ -196,7 +214,7 @@ export const sendMessageHandler = (deps: SendMessageDeps) => {
         const found = await conversations.find(userId, conversationId, HISTORY_FOR_MODEL + EARLIER_FOR_MODEL + 1);
         const history = (found ? currentCards(found, startedAt) : []).filter((each) => each.messageId !== messageId);
         result = await runTurn(
-          { model: assistant.model, limits, emit, log, records: { newId: () => newId(clock.now().getTime()), now: () => clock.now(), write: recorderFor(deps)({ caller, member, conversationId }) } },
+          { model: assistant.model, limits, emit, log: watched.log, records: { newId: () => newId(clock.now().getTime()), now: () => clock.now(), write: recorderFor(deps)({ caller, member, conversationId }) } },
           {
             messageId,
             instructions: INSTRUCTIONS,
@@ -212,8 +230,8 @@ export const sendMessageHandler = (deps: SendMessageDeps) => {
         const question: readonly MessagePart[] = choice ? [{ type: 'choice', choiceId: newId(clock.now().getTime()), options: choice }] : [];
         const cards = [...result.cards, ...question, ...(safety ? [safety] : []), ...(pending ? [pending.card] : [])];
         const finished = messageFrom(message, result, cards);
-        const cost = costOf(result.usage, assistant.prices);
-        if (cost > 0) await usage.addFamilyCost(member.familyId, monthOf(startedAt), cost).catch(log.error);
+        const [microUsd, cut] = [costOf(result.usage, assistant.prices), watched.cut()];
+        if (microUsd > 0 || cut) await usage.addFamilyUse(member, startedAt, { microUsd, cut }).catch(log.error);
         const preview = previewOf(finished);
         await conversations.finishTurn(userId, conversationId, finished, { updatedAt: clock.now().toISOString(), ...(preview ? { preview } : {}), ...(pending ? { pendingAction: pending.action } : {}) });
         // Only now: a card the person sees is one they can touch.
@@ -277,11 +295,19 @@ export const sendMessageHandler = (deps: SendMessageDeps) => {
     const current = await availability.read(caller.userId, member);
     const safety = safetyNotice(text, request);
     const refusal = refusalNotice(current);
-    if (refusal) return refused(newMessageId, safety, refusal, current.state);
+    if (refusal) {
+      const answered = refused(newMessageId, safety, refusal, current.state);
+      if (current.state !== 'limit_reached') return answered;
+      return async (emit, log) => {
+        await answered(emit, log);
+        await usage.addFamilyUse(member, now, { microUsd: 0, cut: 'monthlyCap' }).catch(log.error);
+      };
+    }
     if (!deps.assistant) return refused(newMessageId, safety, NOTICES.unavailable, 'unavailable');
     if (!(await usage.takeRequest(caller.userId, now, quota))) return refused(newMessageId, safety, NOTICES.rate, 'rate');
     if (taken && !photo) return refused(newMessageId, safety, NOTICES.photo, 'photo');
 
+    const limits = await deps.limits();
     const failed = request.conversationId && !taken ? attemptToReplace((await conversations.find(caller.userId, request.conversationId, 2))?.messages ?? [], text) : undefined;
     const messageId = failed?.answer.messageId ?? newMessageId;
     // Asked again in writing, a touch on a button is still the answer to its question.
@@ -303,7 +329,7 @@ export const sendMessageHandler = (deps: SendMessageDeps) => {
     });
     switch (started.state) {
       case 'started':
-        return answer({ caller, member, request, assistant: deps.assistant, conversationId, message, text, photo });
+        return answer({ caller, member, request, assistant: deps.assistant, limits, conversationId, message, text, photo });
       case 'busy':
         throw new ConflictError('Another request of this conversation is being answered.', 'request-in-progress');
       case 'missing':
