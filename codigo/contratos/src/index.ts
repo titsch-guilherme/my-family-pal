@@ -60,6 +60,8 @@ export interface CloudEvent<TData = unknown> {
   readonly correlationid: string;
   readonly causationid?: string;
   readonly actortype: 'user' | 'assistant' | 'admin' | 'system';
+  /** Account of who did it, when it was a person (`actor.sub` of the envelope). Absent in events older than 2026-12-24. */
+  readonly actorid?: string;
   readonly traceparent?: string;
   readonly data: TData;
 }

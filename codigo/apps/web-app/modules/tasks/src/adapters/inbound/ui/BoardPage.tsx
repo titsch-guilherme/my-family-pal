@@ -50,13 +50,16 @@ import {
   type SectionId,
 } from '../../../domain/board.ts';
 import { filtered, type BoardFilter } from '../../../domain/filter.ts';
+import { AddTask, newTaskPath } from './AddTask.tsx';
 import { FilterChip, FilterSheet } from './BoardFilter.tsx';
+import { DeleteTask } from './DeleteTask.tsx';
 import { clockTime, shortDate, weekRange } from './format.ts';
 import { Glyph, ICON, taskIcon } from './icons.tsx';
 import './tasks.css';
 import { t } from './texts.ts';
 import { TaskOptions, WhoDid } from './TaskSheets.tsx';
 import { useBoard, useBoardActions, useBoardContext, useBoardFilter, useToday } from './use-board.ts';
+import { ChangeDate, PassOn } from './MoveTask.tsx';
 import { nameOf, nameWithYou, starsWord, toneOf } from './view.ts';
 import { WeekBoard } from './WeekBoard.tsx';
 import { WhoseTasks } from './WhoseTasks.tsx';
@@ -260,6 +263,9 @@ function Day({ context, day, reading, starting, filter, filterChip, date, today,
   const opened = openKey ? findOccurrence(day, openKey) : undefined;
   const snackbar = useSnackbar();
   const [whoDid, setWhoDid] = useState<Occurrence | null>(null);
+  const [deleting, setDeleting] = useState<Occurrence | null>(null);
+  const [moving, setMoving] = useState<{ readonly kind: 'person' | 'date'; readonly occurrence: Occurrence } | null>(null);
+  const move = (kind: 'person' | 'date', occurrence: Occurrence) => () => { onOpenKey(null); setMoving({ kind, occurrence }); };
   const navigate = useNavigate();
   const { run, toggle, celebrating } = useBoardActions(context, date, today, setWhoDid);
   // A link (a reminder, the search) can point to a task that was deleted since then.
@@ -277,6 +283,7 @@ function Day({ context, day, reading, starting, filter, filterChip, date, today,
   const choosing = (size === 'compact' || size === 'medium') && shown.members.length > 1;
   const member = choosing && shown.members.some((m) => m.memberId === chosen) ? chosen : null;
   const view: View = { context, date, today, onToggle: toggle, onOpen: (o) => onOpenKey(o.occurrenceKey) };
+  const edit = (o: Occurrence) => void navigate(`/tasks/${encodeURIComponent(o.seriesId)}/edit?${new URLSearchParams({ task: o.occurrenceKey, ...(date === today ? {} : { date }) })}`);
   const groups = shown.members.filter((m) => member === null || m.memberId === member);
 
   if (starting) {
@@ -288,6 +295,18 @@ function Day({ context, day, reading, starting, filter, filterChip, date, today,
           <>
             {t.tasks.emptyRoutineLead} <strong>{t.tasks.emptyRoutineWord}</strong> {t.tasks.emptyRoutineBody} <strong>{t.tasks.emptyChoreWord}</strong> {t.tasks.emptyChoreBody}
           </>
+        }
+        actions={
+          context.isAdult ? (
+            <>
+              <Link to={newTaskPath('routine')} className="mfp-button mfp-button--secondary">
+                {t.tasks.createRoutine}
+              </Link>
+              <Link to={newTaskPath('chore')} className="mfp-button mfp-button--secondary">
+                {t.tasks.createChore}
+              </Link>
+            </>
+          ) : undefined
         }
       />
     );
@@ -303,7 +322,10 @@ function Day({ context, day, reading, starting, filter, filterChip, date, today,
           <MemberGroup key={group.memberId} view={view} group={group} celebrating={celebrating === group.memberId} />
         ))}
       </div>
-      {opened ? <TaskOptions context={context} occurrence={opened} date={date} today={today} onChange={run} onWhoDid={setWhoDid} onClose={() => onOpenKey(null)} /> : null}
+      {opened ? <TaskOptions context={context} occurrence={opened} date={date} today={today} onChange={run} onWhoDid={setWhoDid} onEdit={() => edit(opened)} onDelete={() => { onOpenKey(null); setDeleting(opened); }} onPassOn={move('person', opened)} onChangeDate={move('date', opened)} onClose={() => onOpenKey(null)} /> : null}
+      {deleting ? <DeleteTask context={context} occurrence={deleting} today={today} onClose={() => setDeleting(null)} /> : null}
+      {moving?.kind === 'person' ? <PassOn context={context} occurrence={moving.occurrence} today={today} onClose={() => setMoving(null)} /> : null}
+      {moving?.kind === 'date' ? <ChangeDate context={context} occurrence={moving.occurrence} today={today} onClose={() => setMoving(null)} /> : null}
       {whoDid ? <WhoDid context={context} occurrence={whoDid} onChange={run} onClose={() => setWhoDid(null)} /> : null}
     </>
   );
@@ -332,6 +354,7 @@ export function BoardPage() {
 
   const [filter, setFilter] = useBoardFilter();
   const [choosing, setChoosing] = useState(false);
+  const [adding, setAdding] = useState(false);
   const context = useBoardContext();
   const sunday = weekStartOf(date);
   // The service answers from 12 months back: the week cut by the limit gives way to the next one.
@@ -381,7 +404,14 @@ export function BoardPage() {
   return (
     <Screen
       gap={4}
-      overlays={choosing && filtering ? <FilterSheet {...filtering} onClose={() => setChoosing(false)} /> : undefined}
+      overlays={choosing && filtering ? <FilterSheet {...filtering} onClose={() => setChoosing(false)} /> : adding ? <AddTask onClose={() => setAdding(false)} /> : undefined}
+      dock={
+        context.data?.isAdult ? (
+          <ActionDock>
+            <Button size="lg" onClick={() => setAdding(true)}>{t.tasks.addTask}</Button>
+          </ActionDock>
+        ) : undefined
+      }
       topBar={
         <TopBar
           large
