@@ -37,6 +37,12 @@ class ReadYourWrites @Inject constructor() {
         versions.isNotEmpty()
     }
 
+    /** Signing out: what was written belongs to the account that leaves, and the next one must not send its ids. */
+    fun forgetAll() = synchronized(written) {
+        written.clear()
+        latest.clear()
+    }
+
     /** The version a read of the aggregate waits for, if a command of this run wrote it and no read has caught up. */
     fun minVersion(aggregateId: String?): Int? = aggregateId?.let { synchronized(written) { written[it] } }
 

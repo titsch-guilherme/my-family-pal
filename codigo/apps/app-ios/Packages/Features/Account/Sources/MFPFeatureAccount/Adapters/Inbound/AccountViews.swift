@@ -151,6 +151,8 @@ struct ProfileView: View {
             case .loading: ProgressView(A.startLoading).frame(maxWidth: .infinity)
             case .failed:
                 MfpEmptyState(A.startError, tone: .danger) { MfpButton(A.commonRetry, variant: .outline) { Task { await model.refresh() } } }
+                // Signing out needs no read of the account, so it stays (same as the web).
+                MfpButton(A.profileSignOut, variant: .outline) { signingOut = true }
             case .ready(let context):
                 VStack(alignment: .leading, spacing: MfpSpace.s4) {
                     HStack(spacing: MfpSpace.s3) {

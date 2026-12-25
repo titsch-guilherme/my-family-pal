@@ -274,8 +274,12 @@ fun ProfileRoute(viewModel: ProfileViewModel = hiltViewModel()) {
                 Column(Modifier.widthIn(max = 720.dp).fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(16.dp)) {
                     when (val s = state) {
                         ProfileViewModel.State.Loading -> MfpProgressBar(stringResource(R.string.start_loading))
-                        ProfileViewModel.State.Failed -> MfpEmptyState(stringResource(R.string.start_error), tone = MfpTone.Danger, icon = MfpGlyphs.WifiOff) {
-                            MfpButton(stringResource(R.string.common_retry), viewModel::refresh, Modifier.fillMaxWidth())
+                        ProfileViewModel.State.Failed -> {
+                            MfpEmptyState(stringResource(R.string.start_error), tone = MfpTone.Danger, icon = MfpGlyphs.WifiOff) {
+                                MfpButton(stringResource(R.string.common_retry), viewModel::refresh, Modifier.fillMaxWidth())
+                            }
+                            // Signing out needs no read of the account, so it stays (same as the web).
+                            MfpButton(stringResource(R.string.profile_sign_out), { dialog = "signOut" }, Modifier.fillMaxWidth(), MfpButtonStyle.Outline)
                         }
                         is ProfileViewModel.State.Ready -> {
                             val name = s.context.displayName

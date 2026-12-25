@@ -67,6 +67,7 @@ object AppModule {
     fun provideSessionDataCleanup(
         cache: com.myfamilypal.core.storage.LocalCache,
         health: com.myfamilypal.feature.goals.application.HealthUseCases,
+        written: com.myfamilypal.core.networking.ReadYourWrites,
     ): com.myfamilypal.app.session.SessionDataCleanup =
         com.myfamilypal.app.session.SessionDataCleanup(cache) {
             // Items just created and not yet read belong to the account that leaves (RN-APP-DADOS-008, DEC-531).
@@ -75,6 +76,7 @@ object AppModule {
             // The notification of a workout in progress names the workout and the exercise (RN-IDF-AUTH-015): without a
             // session to follow, its worker takes it away and ends.
             com.myfamilypal.feature.workouts.adapters.outbound.session.AndroidRestAlerts.ongoing.value = null
+            written.forgetAll()
         }
 
     /** Finished workouts saved offline go when the app comes back or the network returns (cr01 SAU-003). */

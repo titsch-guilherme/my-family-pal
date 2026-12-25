@@ -66,6 +66,19 @@ import Testing
         #expect(!asked.contains { $0.aggregateId == "food/1" })
     }
 
+    @Test("[RNF-CQRS-CONS-001] ADR-0078: ao sair da conta, nenhuma versão gravada fica para a próxima")
+    func forgetsAllOnSignOut() async throws {
+        let log = Log(), versions = ReadYourWrites(wait: { _ in })
+        await versions.record(Self.wrote("food/a", 3) + Self.wrote("f-1", 2))
+        await versions.forgetAll()
+        _ = try await versions.readMany({ _ in true }) { await log.send($0) }
+        #expect(await log.sent == [""])
+        #expect(await versions.minVersion("f-1") == nil)
+        // The next account writes the same aggregate from a lower version.
+        await versions.record(Self.wrote("f-1", 1))
+        #expect(await versions.minVersion("f-1") == 1)
+    }
+
     @Test("[RNF-CQRS-CONS-001] ADR-0078: NutritionReadScopes é igual a codigo/contratos/nutrition/read-scopes.json")
     func sameTableAsTheContract() throws {
         struct Table: Decodable { struct Query: Decodable { let kinds: [String] }; let queries: [String: Query] }

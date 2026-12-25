@@ -38,6 +38,7 @@ struct FeatureModules {
 /// What sign-out erases besides the cache. The session provider is made before the modules, so they arrive here later.
 @MainActor private final class SignOutCleanup {
     var workouts: WorkoutsModule?
+    var written: ReadYourWrites?
 }
 
 /// Composition root: o único lugar que conhece todos os módulos e monta as dependências (injeção manual). Cada variante
@@ -90,6 +91,7 @@ final class AppDependencies {
         let session = AppSession(inner: inner) {
             await cache.removeAll()
             await cleanup.workouts?.signedOut()
+            await cleanup.written?.forgetAll()
             await router.sessionEnded()
         }
         self.config = config
@@ -102,6 +104,7 @@ final class AppDependencies {
         self.launchLink = launchLink
         let apiClient = APIClient(baseURL: config.baseURL, middlewares: .standard(session: session) { telemetry.setLastTraceId($0) })
         self.apiClient = apiClient
+        cleanup.written = apiClient.written
 
         let connectivity: any ConnectivityMonitor = offline ? FixedConnectivity(online: false) : SystemConnectivity()
         self.connectivity = connectivity

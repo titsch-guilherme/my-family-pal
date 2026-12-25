@@ -140,6 +140,17 @@ class ReadYourWritesTest {
     }
 
     @Test
+    fun `(RNF-CQRS-CONS-001) ADR-0078 signing out leaves no written version to the next account`() = runTest {
+        val versions = ReadYourWrites()
+        versions.wrote("f-1", 2)
+        versions.forgetAll()
+        assertEquals(listOf(null, null), listOf(versions.minVersion("f-1"), versions.latestVersion("f-1")))
+        // The next account writes the same aggregate from a lower version.
+        versions.wrote("f-1", 1)
+        assertEquals(1, versions.minVersion("f-1"))
+    }
+
+    @Test
     fun `(RNF-CQRS-CONS-001) ADR-0078 another error is not waited on and keeps the version`() = runTest {
         val versions = ReadYourWrites()
         versions.wrote("f-1", 2)

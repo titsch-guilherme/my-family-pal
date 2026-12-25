@@ -97,6 +97,13 @@ public actor ReadYourWrites {
         versions.map { "\($0.aggregateId):\($0.version)" }.joined(separator: ",")
     }
 
+    /// Signing out: what was written belongs to the account that leaves, and the next one must not send its ids.
+    public func forgetAll() {
+        written = [:]
+        order = []
+        latest = [:]
+    }
+
     private func forget(_ aggregateId: String, _ version: Int?) {
         // A command that wrote a newer version meanwhile keeps its own wait.
         guard let version, written[aggregateId] == version else { return }
