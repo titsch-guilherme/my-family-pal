@@ -557,7 +557,8 @@
       "cenario": "C01",
       "titulo": "Replicar uma refeição",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "22-guia-e-cardapio-de-dois-adultos"
     },
     {
       "rf": "RF-ALI-CARDAPIO-010",
@@ -2050,7 +2051,8 @@
       "cenario": "C03",
       "titulo": "Catálogo vazio",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "02-receitas-da-familia"
     },
     {
       "rf": "RF-ALI-RECEITA-002",

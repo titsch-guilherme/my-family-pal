@@ -7,11 +7,10 @@
 //   RF-ALI-CARDAPIO-001 · C01 Ver um dia
 //   RF-ALI-CARDAPIO-003 · C01 Cobertura do dia; C02 Valores da meta não aparecem
 //   RF-ALI-CARDAPIO-005 · C02 Edição de cardápio aprovado
-//   RF-ALI-CARDAPIO-010 · C02 Cópia independente
+//   RF-ALI-CARDAPIO-010 · C01 Replicar uma refeição; C02 Cópia independente
 //   RF-ALI-CARDAPIO-011 · C01 Hoje; C02 Cardápio em rascunho
 //   RF-ALI-CARDAPIO-013 · C02 Cada passo leva à tela certa; C03 Passo feito fica marcado; C04 Gerar sem terminar o guia;
 //                         C06 Dispensar o guia
-// Out of this list: repeating a meal into another meal of the day (CARDAPIO-010 C01, DIV-205).
 import { expect, test } from '../../support/journey.mjs';
 import { approveMenu, fillTargets, generateMenu, inviteAdult, main, nav, newRecipe, notice, openSection, startFamily } from '../../support/nutrition.mjs';
 
@@ -176,6 +175,28 @@ test('[RF-ALI-CARDAPIO-001][RF-ALI-CARDAPIO-003][RF-ALI-CARDAPIO-005][RF-ALI-CAR
     await expect(mealNamed(page, 'Almoço').getByRole('heading', { level: 3, name: CURRY })).toBeVisible();
     await page.reload();
     await expect(mealNamed(page, 'Almoço').getByRole('heading', { level: 3, name: CURRY })).toBeVisible(SETTLED);
+  });
+
+  await test.step('repetir o almoço de sábado no jantar de domingo: a mesma receita e a mesma porção, e a cobertura do domingo muda (CARDAPIO-010 C01)', async () => {
+    await swap(page, 'Jantar', CURRY);
+    await expect(mealNamed(page, 'Jantar').getByRole('heading', { level: 3, name: CURRY })).toBeVisible(SETTLED);
+    const sunday = main(page).getByRole('region', { name: /^Cobertura das metas/ });
+    const before = await sunday.innerText();
+    await days(page).nth(5).click();
+    await adjust(page, 'Almoço');
+    const serving = await page.getByRole('textbox', { name: 'Você' }).inputValue();
+    await page.getByRole('button', { name: 'Repetir em outros dias' }).click();
+    const repeat = page.getByRole('dialog', { name: 'Repetir o almoço de sábado em' });
+    await repeat.getByRole('combobox', { name: 'Refeição' }).selectOption('Jantar');
+    await repeat.getByRole('checkbox', { name: /^Domingo/i }).check();
+    await repeat.getByRole('button', { name: 'Repetir em 1 dia' }).click();
+    await expect(notice(page, 'Refeição repetida em 1 dia.')).toBeVisible();
+    await page.getByRole('link', { name: 'Voltar' }).click();
+    await days(page).nth(6).click();
+    await expect(mealNamed(page, 'Jantar').getByRole('heading', { level: 3, name: CHICKEN })).toBeVisible(SETTLED);
+    await expect.poll(() => sunday.innerText(), SETTLED).not.toBe(before);
+    await adjust(page, 'Jantar');
+    await expect(page.getByRole('textbox', { name: 'Você' })).toHaveValue(serving);
   });
   await other.close();
 });
