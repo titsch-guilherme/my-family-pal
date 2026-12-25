@@ -130,6 +130,11 @@ struct TargetsView: View {
     /// "Calcular uma meta sugerida": never for a dependent, on the own target too (RN-ALI-MACRO-004, DIV-1955).
     static func offersSuggestion(dependent: Bool) -> Bool { !dependent }
 
+    /// RF-ALI-MACRO-013: only with a target (C03).
+    private func dailyRow(_ s: MemberData<MemberTargets>) -> some View {
+        TapRow(title: T.targetsDailyFoods, meta: dailyFoodsMeta(s.data.dailyFoods)) { onNavigate(.targetsDaily) }
+    }
+
     private func dailyPanel(_ s: MemberData<MemberTargets>, _ targets: Targets) -> some View {
         Panel {
             Note(T.targetsDaily)
@@ -176,6 +181,7 @@ struct TargetsView: View {
                             Note(T.targetsWhoSeesBody)
                         }
                         VStack(spacing: MfpSpace.s2) {
+                            dailyRow(s)
                             TapRow(title: T.targetsChange) { onNavigate(.targetsEdit) }
                             // RN-ALI-MACRO-004 (DIV-1955): never for a dependent, not even on the own target.
                             if TargetsView.offersSuggestion(dependent: s.dependent) { TapRow(title: T.targetsCalculateSuggested) { onNavigate(.targetsCalculate) } }
@@ -186,6 +192,7 @@ struct TargetsView: View {
                 }
             } else {
                 dailyPanel(s, targets)
+                dailyRow(s)
                 if s.dependent {
                     // RF-ALI-MACRO-005: the responsible adult also removes a dependent's target.
                     DangerRow(title: T.targetsRemove) { model.clearError(); removeOpen = true }

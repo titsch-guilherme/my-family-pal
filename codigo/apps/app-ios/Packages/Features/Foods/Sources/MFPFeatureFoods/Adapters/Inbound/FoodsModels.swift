@@ -21,6 +21,7 @@ public enum FoodsNotice: Equatable, Sendable {
     case deleted
     case measureAdded
     case allergensSaved
+    case menuMealsSaved
     case itemRemoved
     case entryRestored
     case plannedLogged(meal: Meal, recipe: String, amount: String)
@@ -58,6 +59,8 @@ public enum FoodsScreen: Hashable, Sendable {
     case edit(String)
     case measures(String)
     case allergens(String)
+    /// "Usar no cardápio" (RF-ALI-ALIMENTO-019), also of a base food.
+    case menuMeals(String)
     /// "Ler código de barras" from the list (RF-ALI-ALIMENTO-002, -008).
     case barcode
     // Diary (RF-ALI-DIARIO-*)
@@ -72,6 +75,8 @@ public enum FoodsScreen: Hashable, Sendable {
     case targetsEdit
     case targetsCalculate
     case targetsHistory
+    /// "Alimentos do dia a dia" (RF-ALI-MACRO-013).
+    case targetsDaily
     case restrictions
     case restrictionsDiet
     case restrictionsAllergies
@@ -347,7 +352,8 @@ public final class FoodDetailModel: FoodsCommandModel {
         public var restrictions: DietaryRestrictions?
         public var family: Bool { food.source == .family }
         /// A family food with nothing marked: "Alérgenos não informados" (RF-ALI-RESTRICAO-005 C03, DEC-115).
-        public var allergensMissing: Bool { family && food.allergens.isEmpty && food.notForDiets.isEmpty }
+        /// Open Food Facts may know the diet and say nothing of the allergens (RF-ALI-ALIMENTO-020 C03).
+        public var allergensMissing: Bool { food.allergens.isEmpty && (food.branded || (family && food.notForDiets.isEmpty)) }
         public var canEdit: Bool { context.canEdit }
         /// "Adicionar ao catálogo da família": a base item, for whoever edits, not yet copied (RF-ALI-ALIMENTO-003 C02, -004 C02).
         public var offersAddToFamily: Bool { !family && canEdit && !alreadyInFamily }
@@ -428,7 +434,7 @@ public final class FoodDetailModel: FoodsCommandModel {
 
 // MARK: - Form
 
-/// RF-ALI-ALIMENTO-005, -006, -011, -016: one form for create (per 100 or per label serving) and edit (per 100).
+/// RF-ALI-ALIMENTO-005, -006, -011, -016, -018: one form for create (per 100, per label serving or by ingredients) and edit.
 @Observable @MainActor
 public final class FoodFormModel: FoodsCommandModel {
     public struct Content: Equatable, Sendable {
@@ -438,13 +444,18 @@ public final class FoodFormModel: FoodsCommandModel {
         public var form: FoodForm
         public var submitted = false
         public var editing: Bool { foodId != nil }
-        public var shownErrors: [FormField: FieldError] { submitted ? form.validate(portuguese: Fmt.pt).errors : [:] }
+        public var errors: [FormField: FieldError] { form.composite ? form.compositeErrors : form.validate(portuguese: Fmt.pt).errors }
+        public var shownErrors: [FormField: FieldError] { submitted ? errors : [:] }
+        /// A composite food needs an ingredient (RF-ALI-ALIMENTO-018 C06).
+        public var canSave: Bool { !form.composite || !form.ingredients.isEmpty }
     }
 
     public let foodId: String?
     /// "Cadastrar com este código" fills the code in (RF-ALI-ALIMENTO-008 C01).
     public let barcode: String?
     public private(set) var state: Load<Content> = .loading
+    /// "Adicionar ingrediente" (RF-ALI-ALIMENTO-018), while it is open over the form.
+    public private(set) var picker: FoodPickerModel?
 
     public init(foodId: String?, barcode: String? = nil, useCases: FoodsUseCases, changes: FoodsChanges) {
         self.foodId = foodId; self.barcode = barcode
@@ -487,16 +498,16 @@ public final class FoodFormModel: FoodsCommandModel {
     public private(set) var savedId: String?
 
     public func save() async -> FormField? {
-        guard var c = content else { return nil }
+        guard var c = content, c.canSave else { return nil }
         c.submitted = true
         state = .ready(c)
         // The serving is typed in oz or fl oz in US and kept in g or mL (RN-ALI-ALIMENTO-011).
         let unit = Fmt.unit(c.form.liquid)
         let stored: @Sendable (Double) -> Double = { FoodUnits.stored($0, unit) }
-        let validation = c.form.validate(portuguese: Fmt.pt, stored: stored)
-        guard validation.input != nil else {
-            let order: [FormField] = [.name, .servingAmount, .kcal, .carbsG, .proteinG, .fatG, .barcode]
-            return order.first { validation.errors[$0] != nil }
+        let errors = c.form.composite ? c.form.compositeErrors : c.form.validate(portuguese: Fmt.pt, stored: stored).errors
+        guard errors.isEmpty else {
+            let order: [FormField] = [.name, .servingAmount, .kcal, .carbsG, .proteinG, .fatG, .barcode, .servings, .servingName]
+            return order.first { errors[$0] != nil }
         }
         if await run({ savedId = try await useCases.save(c.context, form: c.form, foodId: c.foodId, portuguese: Fmt.pt, stored: stored) }) {
             let code = barcode
@@ -505,11 +516,23 @@ public final class FoodFormModel: FoodsCommandModel {
         }
         return nil
     }
+
+    /// The food being edited is not offered as its own ingredient (RN-ALI-ALIMENTO-020).
+    public func pickIngredient() {
+        guard let c = content else { return }
+        picker = FoodPickerModel(context: c.context, exclude: c.foodId, taken: Set(c.form.ingredients.map(\.foodId)), useCases: useCases) { [weak self] ingredient in
+            if let ingredient { self?.edit { $0.ingredients.append(ingredient) } }
+            self?.picker = nil
+        }
+    }
+
+    public func removeIngredient(_ ingredient: FoodIngredient) { edit { $0.ingredients.removeAll { $0.id == ingredient.id } } }
 }
 
-// MARK: - Measures and allergens
+// MARK: - Measures, allergens and menu meals
 
-/// RF-ALI-ALIMENTO-010 C03 (measures) and RF-ALI-RESTRICAO-006 (allergens and diets) of a family food.
+/// RF-ALI-ALIMENTO-010 C03 (measures) and RF-ALI-RESTRICAO-006 (allergens and diets) of a family food;
+/// RF-ALI-ALIMENTO-019 (meals of the generated menu) also of a base one, which is not copied.
 @Observable @MainActor
 public final class FamilyFoodModel: FoodsCommandModel {
     public struct Content: Equatable, Sendable { public let context: FoodsContext; public let food: FoodDetail }
@@ -523,10 +546,13 @@ public final class FamilyFoodModel: FoodsCommandModel {
     // Allergens form
     public var allergens: Set<String> = []
     public var fits: Set<String> = []
+    // "Usar no cardápio"
+    public var groups: Set<MenuMealGroup> = []
+    private let baseAllowed: Bool
     public private(set) var saved = false
 
-    public init(foodId: String, useCases: FoodsUseCases, changes: FoodsChanges) {
-        self.foodId = foodId
+    public init(foodId: String, baseAllowed: Bool = false, useCases: FoodsUseCases, changes: FoodsChanges) {
+        self.foodId = foodId; self.baseAllowed = baseAllowed
         super.init(useCases: useCases, changes: changes)
     }
 
@@ -535,7 +561,7 @@ public final class FamilyFoodModel: FoodsCommandModel {
     public func load() async {
         guard content == nil else { return }
         await refresh(quiet: false)
-        if let f = content?.food { allergens = Set(f.allergens); fits = Self.fitsDiets(f) }
+        if let f = content?.food { allergens = Set(f.allergens); fits = Self.fitsDiets(f); groups = f.menuGroups }
     }
 
     private func refresh(quiet: Bool) async {
@@ -543,7 +569,7 @@ public final class FamilyFoodModel: FoodsCommandModel {
             let context = try await useCases.context()
             guard context.canEdit else { state = .failed(FoodsError(.forbidden, "adult-required")); return }
             let food = try await useCases.food(context, foodId)
-            state = food.source == .family ? .ready(Content(context: context, food: food)) : .failed(FoodsError(.notFound, "food-not-found"))
+            state = food.source == .family || baseAllowed ? .ready(Content(context: context, food: food)) : .failed(FoodsError(.notFound, "food-not-found"))
         } catch {
             if !quiet { state = .failed(asFoodsError(error)) }
         }
@@ -580,6 +606,15 @@ public final class FamilyFoodModel: FoodsCommandModel {
         }
     }
 
+    /// RF-ALI-ALIMENTO-019: no group marked takes the food out of the generated menu.
+    public func saveMenuMeals() async {
+        guard let c = content else { return }
+        if await run({ try await useCases.setMenuMeals(c.context, foodId: c.food.foodId, groups: groups) }) {
+            changes.changed(.menuMealsSaved)
+            saved = true
+        }
+    }
+
     /// Order of the approved prototype (most common first); allergens missing here follow in the artifact's order.
     private static let order = ["milk", "egg", "wheat", "gluten-cereals", "soy", "peanut", "tree-nuts", "sesame", "fish", "crustacean-shellfish", "mollusks"]
     public static let allergenIds: [String] = {
@@ -600,5 +635,5 @@ public final class FamilyFoodModel: FoodsCommandModel {
     }
 
     /// Diets the food serves, from what the family marked: the diets not in `notForDiets`.
-    public static func fitsDiets(_ food: FoodDetail) -> Set<String> { Set(NutritionNames.diets.map(\.id).filter { !food.notForDiets.contains($0) }) }
+    nonisolated public static func fitsDiets(_ food: FoodDetail) -> Set<String> { Set(NutritionNames.diets.map(\.id).filter { !food.notForDiets.contains($0) }) }
 }

@@ -71,6 +71,7 @@ final class FoodsScreenModels {
         case .create(let code): if form == nil || form?.foodId != nil || form?.barcode != code { form = FoodFormModel(foodId: nil, barcode: code, useCases: useCases, changes: changes) }
         case .edit(let id): if form?.foodId != id || form?.saved == true { form = FoodFormModel(foodId: id, useCases: useCases, changes: changes) }
         case .measures(let id), .allergens(let id): family = FamilyFoodModel(foodId: id, useCases: useCases, changes: changes)
+        case .menuMeals(let id): family = FamilyFoodModel(foodId: id, baseAllowed: true, useCases: useCases, changes: changes)
         case .barcode: if barcode == nil { barcode = FoodBarcodeModel(useCases: useCases, changes: changes) }
         default: break
         }
@@ -99,6 +100,8 @@ struct FoodsCatalogScreen: View {
             if let m = models.family { FoodMeasuresView(model: m, snackbar: snackbar, onBack: { flow.pop() }).id(ObjectIdentifier(m)) }
         case .allergens:
             if let m = models.family { FoodAllergensView(model: m, onBack: { flow.pop() }).id(ObjectIdentifier(m)) }
+        case .menuMeals:
+            if let m = models.family { FoodMenuMealsView(model: m, onBack: { flow.pop() }) }
         case .barcode:
             if let m = models.barcode { FoodBarcodeView(model: m, snackbar: snackbar, onBack: { flow.pop() }, onReplace: { flow.replace($0) }) }
         default:

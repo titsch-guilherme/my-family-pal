@@ -61,7 +61,7 @@ public struct DiaryRootView: View {
         }
         // Each settings screen keeps its model while it is on the stack; an edit screen starts fresh each time.
         let stack = flow.stack
-        if stack.contains(.targets) || stack.contains(.targetsHistory) { if targets == nil { targets = TargetsModel(useCases: useCases, changes: changes) } } else { targets = nil }
+        if stack.contains(.targets) || stack.contains(.targetsHistory) || stack.contains(.targetsDaily) { if targets == nil { targets = TargetsModel(useCases: useCases, changes: changes) } } else { targets = nil }
         if flow.screen == .targetsEdit { if targetsEdit == nil { targetsEdit = TargetsModel(useCases: useCases, changes: changes) } } else { targetsEdit = nil }
         if stack.contains(.targetsCalculate) { if targetsSuggest == nil { targetsSuggest = TargetsSuggestModel(useCases: useCases, changes: changes) } } else { targetsSuggest = nil }
         if stack.contains(.restrictions) { if restrictions == nil { restrictions = RestrictionsModel(useCases: useCases, changes: changes) } } else { restrictions = nil }
@@ -91,6 +91,8 @@ public struct DiaryRootView: View {
             if let targetsSuggest { TargetsSuggestView(model: targetsSuggest, onBack: { flow.pop() }, onNavigate: { flow.push($0) }) }
         case .targetsHistory:
             if let targets { TargetsHistoryView(model: targets, onBack: { flow.pop() }) }
+        case .targetsDaily:
+            if let targets { DailyFoodsView(model: targets, onBack: { flow.pop() }) }
         case .restrictions:
             if let restrictions { RestrictionsView(model: restrictions, snackbar: snackbar, onBack: { flow.pop() }, onNavigate: { flow.push($0) }) }
         case .restrictionsDiet:
@@ -108,7 +110,7 @@ public struct DiaryRootView: View {
             } else {
                 FoodsPage(title: T.diaryEditEntry, onBack: { flow.pop() }) { FoodsLoading(shape: .item, what: T.diaryEditEntry) }
             }
-        case .detail, .create, .edit, .measures, .allergens:
+        case .detail, .create, .edit, .measures, .allergens, .menuMeals:
             FoodsCatalogScreen(screen: flow.screen!, models: models, snackbar: snackbar, flow: flow)
         default:
             FoodsPage(title: T.navDiary, onBack: { flow.pop() }) { FoodsLoading(shape: .item, what: T.navDiary) }

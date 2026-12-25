@@ -12,6 +12,10 @@ public struct FakeFood: Equatable, Sendable {
     /// Display preference of the example data ("3 colheres de sopa").
     public var defaultQuantity: Double?
     public var active: Bool
+    /// Only in a composite food (RF-ALI-ALIMENTO-018).
+    public var composition: Composition? = nil
+    /// From Open Food Facts (RF-ALI-ALIMENTO-020).
+    public var branded = false
 }
 
 /// An entry of the fake store: whose diary and which day.
@@ -33,12 +37,12 @@ private struct WebFood: Decodable {
     struct M: Decodable { let measureId: String; let kind: String; let name: String?; let baseAmount: Double }
     let foodId: String, name: String, brand: String?, barcode: String?, state: String, category: String?
     let per100: Macros, nutrientsPer100: [String: Double], measures: [M], allergens: [String], notForDiets: [String], verified: Bool
-    let createdBy: String?, createdAt: String?, fromBaseFoodId: String?, defaultQuantity: Double?, active: Bool?
+    let createdBy: String?, createdAt: String?, fromBaseFoodId: String?, defaultQuantity: Double?, active: Bool?, dataSource: String?
     var fake: FakeFood {
         FakeFood(foodId: foodId, name: name, brand: brand, barcode: barcode, liquid: state == "liquid", category: category, per100: per100,
                  nutrientsPer100: nutrientsPer100, measures: measures.map { Measure($0.measureId, kind: $0.kind, name: $0.name, baseAmount: $0.baseAmount) },
                  allergens: allergens, notForDiets: notForDiets, verified: verified, createdBy: createdBy, createdAt: createdAt,
-                 fromBaseFoodId: fromBaseFoodId, defaultQuantity: defaultQuantity, active: active ?? true)
+                 fromBaseFoodId: fromBaseFoodId, defaultQuantity: defaultQuantity, active: active ?? true, branded: dataSource == "open-food-facts")
     }
 }
 

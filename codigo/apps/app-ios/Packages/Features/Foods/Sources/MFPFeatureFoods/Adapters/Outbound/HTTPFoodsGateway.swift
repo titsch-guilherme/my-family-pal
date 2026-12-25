@@ -137,6 +137,22 @@ public actor HTTPFoodsGateway: FoodsGateway {
         try await command(NutritionContracts.setFoodAllergens, SetFoodAllergensBody(familyId: familyId, foodId: foodId, allergens: allergens, notForDiets: notForDiets))
     }
 
+    public func createCompositeFood(familyId: String, input: CompositeFoodInput) async throws -> String {
+        let body = CreateCompositeFoodBody(familyId: familyId, name: input.name, servingName: input.servingName, servings: input.servings,
+                                           ingredients: input.ingredients.map(Self.body), category: input.category, menuMeals: input.menuMeals.isEmpty ? nil : input.menuMeals.map(\.rawValue), locale: locale)
+        return try await command(NutritionContracts.createCompositeFood, body, as: FoodIdResult.self).foodId
+    }
+
+    public func updateCompositeFood(familyId: String, foodId: String, input: CompositeFoodInput) async throws {
+        try await command(NutritionContracts.updateCompositeFood,
+                          UpdateCompositeFoodBody(familyId: familyId, foodId: foodId, name: input.name, servingName: input.servingName, servings: input.servings,
+                                                  ingredients: input.ingredients.map(Self.body), category: input.category, locale: locale))
+    }
+
+    public func setFoodMenuMeals(familyId: String, foodId: String, meals: [Meal]) async throws {
+        try await command(NutritionContracts.setFoodMenuMeals, SetFoodMenuMealsBody(familyId: familyId, foodId: foodId, meals: meals.map(\.rawValue)))
+    }
+
     // MARK: Diary
 
     public func diary(familyId: String, memberId: String, date: DiaryDay) async throws -> FoodDiary {
@@ -203,7 +219,11 @@ public actor HTTPFoodsGateway: FoodsGateway {
         let r: MemberTargetsDTO = try await query(NutritionContracts.getMemberMacroTargets, p)
         return MemberTargets(targets: r.targets.map(Self.targets), staleSuggestion: r.staleSuggestion == true,
                              history: (r.history ?? []).map { TargetsHistoryItem(targets: Self.targets($0.targets), changedBy: $0.changedBy ?? "", changedAt: $0.changedAt ?? "") },
-                             suggestionWeightKg: r.suggestionWeightKg, currentWeightKg: r.currentWeightKg, weightGoalTargetKg: r.weightGoalTargetKg)
+                             suggestionWeightKg: r.suggestionWeightKg, currentWeightKg: r.currentWeightKg, weightGoalTargetKg: r.weightGoalTargetKg,
+                             dailyFoods: (r.dailyFoods?.items ?? []).map {
+                                 DailyFood(food: FoodIngredient(foodId: $0.foodId, measureId: $0.measureId, name: $0.name, measureName: $0.measureName, quantity: $0.quantity,
+                                                                values: Self.macros($0.values), baseAmount: $0.baseAmount, liquid: $0.baseUnit == "mL"), composite: $0.composite)
+                             })
     }
 
     public func suggestTargets(familyId: String, memberId: String, params a: SuggestionParams) async throws -> Suggestion {
@@ -256,6 +276,11 @@ public actor HTTPFoodsGateway: FoodsGateway {
         try await command(NutritionContracts.deleteMemberMacroTargets, MemberRefNutritionBody(familyId: familyId, memberId: memberId))
     }
 
+    public func setDailyFood(familyId: String, memberId: String, foodId: String, measureId: String, quantity: Double?) async throws {
+        try await command(NutritionContracts.setDailyFood, SetDailyFoodBody(familyId: familyId, memberId: memberId, foodId: foodId,
+                                                                          amount: quantity.map { SetDailyFoodBody.Amount(measureId: measureId, quantity: $0) }))
+    }
+
     public func restrictions(familyId: String, memberId: String) async throws -> DietaryRestrictions {
         let r: DietaryRestrictionsDTO = try await query(NutritionContracts.getDietaryRestrictions, ["familyId": familyId, "memberId": memberId])
         return DietaryRestrictions(diet: r.diet, restrictions: r.restrictions ?? [], excludedAllergens: r.excludedAllergens ?? [])
@@ -270,6 +295,8 @@ public actor HTTPFoodsGateway: FoodsGateway {
     static func macros(_ d: MacrosDTO) -> Macros { Macros(d.kcal, d.proteinG, d.carbsG, d.fatG) }
     static func dto(_ m: Macros) -> MacrosDTO { MacrosDTO(kcal: m.kcal, proteinG: m.proteinG, carbsG: m.carbsG, fatG: m.fatG) }
     static func dto(_ m: NewMeasure) -> NewMeasureDTO { NewMeasureDTO(kind: m.kind, baseAmount: m.baseAmount, name: m.name, measureId: m.measureId) }
+
+    static func body(_ i: FoodIngredient) -> CompositeIngredientBody { CompositeIngredientBody(foodId: i.foodId, measureId: i.measureId, quantity: i.quantity) }
 
     static func dto(_ i: LogItem) -> LogItemDTO {
         switch i {
@@ -291,7 +318,13 @@ public actor HTTPFoodsGateway: FoodsGateway {
                    measures: (d.measures ?? []).map { Measure($0.measureId, kind: $0.kind, name: $0.name, baseAmount: $0.baseAmount) },
                    defaultMeasureId: d.defaultMeasureId, split: d.split.map { Split($0.carbs, $0.protein, $0.fat) } ?? Split(0, 0, 0),
                    allergens: d.allergens ?? [], notForDiets: d.notForDiets ?? [], verified: d.verified == true, barcode: d.barcode,
-                   createdBy: d.createdBy, createdAt: d.createdAt)
+                   createdBy: d.createdBy, createdAt: d.createdAt, menuMeals: (d.menuMeals ?? []).compactMap(Meal.init(rawValue:)),
+                   composition: d.composition.map { c in
+                       Composition(servingName: c.servingName, servingAmount: c.servingAmount, servings: c.servings ?? 1, ingredients: (c.ingredients ?? []).map {
+                           FoodIngredient(foodId: $0.foodId, measureId: $0.measureId, name: $0.name, measureName: $0.measureName, quantity: $0.quantity,
+                                          values: macros($0.values), baseAmount: $0.baseAmount, liquid: $0.baseUnit == "mL")
+                       })
+                   }, branded: d.dataSource == "open-food-facts")
     }
 
     static func targets(_ d: TargetsDTO) -> Targets {

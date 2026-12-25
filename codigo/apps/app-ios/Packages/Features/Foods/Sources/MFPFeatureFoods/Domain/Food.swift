@@ -57,15 +57,26 @@ public struct FoodDetail: Equatable, Sendable, Identifiable {
     public let per100: Macros, nutrientsPer100: [String: Double], measures: [Measure], defaultMeasureId: String?
     public let split: Split, allergens: [String], notForDiets: [String], verified: Bool, barcode: String?
     public let createdBy: String?, createdAt: String?
+    /// Meals where the generated menu may use the food, marked by the family (RF-ALI-ALIMENTO-019); empty: not used.
+    public var menuMeals: [Meal]
+    /// Only in a composite food (RF-ALI-ALIMENTO-018).
+    public let composition: Composition?
+    /// A product of Open Food Facts, also when copied to the family: the license asks for the source (RN-ALI-ALIMENTO-022).
+    public let branded: Bool
     public var id: String { foodId }
     public init(foodId: String, source: FoodSource, name: String, brand: String? = nil, liquid: Bool, category: String? = nil, per100: Macros,
                 nutrientsPer100: [String: Double] = [:], measures: [Measure], defaultMeasureId: String? = nil, split: Split,
-                allergens: [String] = [], notForDiets: [String] = [], verified: Bool, barcode: String? = nil, createdBy: String? = nil, createdAt: String? = nil) {
+                allergens: [String] = [], notForDiets: [String] = [], verified: Bool, barcode: String? = nil, createdBy: String? = nil, createdAt: String? = nil,
+                menuMeals: [Meal] = [], composition: Composition? = nil, branded: Bool = false) {
+        self.branded = branded
         self.foodId = foodId; self.source = source; self.name = name; self.brand = brand; self.liquid = liquid; self.category = category
         self.per100 = per100; self.nutrientsPer100 = nutrientsPer100; self.measures = measures; self.defaultMeasureId = defaultMeasureId
         self.split = split; self.allergens = allergens; self.notForDiets = notForDiets; self.verified = verified; self.barcode = barcode
-        self.createdBy = createdBy; self.createdAt = createdAt
+        self.createdBy = createdBy; self.createdAt = createdAt; self.menuMeals = menuMeals; self.composition = composition
     }
+
+    /// The groups of the screen that `menuMeals` touches (RN-ALI-ALIMENTO-021).
+    public var menuGroups: Set<MenuMealGroup> { MenuMealGroup.of(menuMeals) }
 
     /// The default measure (QRY-GetFood); older answers without it fall back to the first measure.
     public var defaultMeasure: Measure? { defaultMeasureId.flatMap { id in measures.first { $0.measureId == id } } ?? measures.first }
@@ -163,18 +174,26 @@ public enum FoodRules {
 
 // MARK: - Form rules
 
-public enum FieldError: Sendable, Equatable { case required, name, positive, macrosOver100, barcode }
+public enum FieldError: Sendable, Equatable { case required, name, positive, macrosOver100, barcode, servings, servingName }
 
-public enum FormField: Sendable, Hashable { case name, kcal, proteinG, carbsG, fatG, servingAmount, barcode }
+public enum FormField: Sendable, Hashable { case name, kcal, proteinG, carbsG, fatG, servingAmount, barcode, servings, servingName }
+
+/// How the values of a food are given; `ingredients` makes a composite one (RF-ALI-ALIMENTO-018).
+public enum FormBasis: Sendable, Hashable, CaseIterable { case per100, perServing, ingredients }
 
 public struct FoodForm: Equatable, Sendable {
-    public var name = "", category = "", perServing = false, liquid = false
+    public var name = "", category = "", basis = FormBasis.per100, liquid = false
     public var kcal = "", carbsG = "", proteinG = "", fatG = ""
     public var nutrients: [String: String] = [:]
     public var barcode = "", servingAmount = "", servingName = ""
+    /// "Rende (porções)" of a composite food (RF-ALI-ALIMENTO-021).
+    public var servings = "1"
+    public var ingredients: [FoodIngredient] = [], menuGroups: Set<MenuMealGroup> = []
+    public var perServing: Bool { get { basis == .perServing } set { basis = newValue ? .perServing : .per100 } }
+    public var composite: Bool { basis == .ingredients }
     public init(name: String = "", barcode: String = "") { self.name = name; self.barcode = barcode }
 
-    /// Form filled from a family food (edit, RF-ALI-ALIMENTO-006): always per 100.
+    /// Form filled from a family food (edit, RF-ALI-ALIMENTO-006): per 100, or by its ingredients if it is a composite one.
     public static func from(_ food: FoodDetail) -> FoodForm {
         // Two decimals at most, as the form saves: three after a comma would be read as thousands in English (DEC-2011).
         func text(_ value: Double) -> String {
@@ -186,6 +205,7 @@ public struct FoodForm: Equatable, Sendable {
         f.liquid = food.liquid
         f.kcal = text(food.per100.kcal); f.carbsG = text(food.per100.carbsG); f.proteinG = text(food.per100.proteinG); f.fatG = text(food.per100.fatG)
         f.nutrients = food.nutrientsPer100.mapValues(text)
+        if let c = food.composition { f.basis = .ingredients; f.servingName = c.servingName; f.servings = String(c.servings); f.ingredients = c.ingredients }
         return f
     }
 
@@ -198,7 +218,7 @@ public struct FoodForm: Equatable, Sendable {
     /// turns the serving typed on the screen into g or mL (oz and fl oz in US, RN-ALI-ALIMENTO-011).
     public func validate(portuguese: Bool = false, stored: (Double) -> Double = { $0 }) -> Validation {
         var errors: [FormField: FieldError] = [:]
-        let cleanName = name.split(whereSeparator: \.isWhitespace).joined(separator: " ")
+        let cleanName = Self.clean(name)
         if cleanName.isEmpty || cleanName.count > 80 { errors[.name] = .name }
         func macro(_ field: FormField, _ text: String) -> Double {
             let v = FoodRules.parseDecimal(text, portuguese: portuguese)

@@ -1,4 +1,5 @@
 import Foundation
+import MFPCommon
 import MFPContracts
 import MFPNetworking
 
@@ -9,7 +10,13 @@ public actor HTTPMenuGateway: MenuGateway {
     private let client: APIClient
     private let encoder = JSONEncoder()
 
-    public init(client: APIClient) { self.client = client }
+    /// Language of the base items' names in the menu (DEC-1565): the device language, as the foods.
+    private let locale: String
+
+    public init(client: APIClient, locale: String = nutritionPortuguese() ? "pt-BR" : "en-US") {
+        self.client = client
+        self.locale = locale
+    }
 
     // MARK: Transport
 
@@ -75,7 +82,7 @@ public actor HTTPMenuGateway: MenuGateway {
     public func generateMenu(familyId: String, weekStart: MenuDay, replaceExisting: Bool, includeLateSnack: Bool) async throws -> [String] {
         let data = try await command(NutritionContracts.generateWeeklyMenu,
                                      GenerateWeeklyMenuBody(familyId: familyId, weekStart: weekStart.iso, replaceExisting: replaceExisting,
-                                                            options: GenerateMenuOptionsDTO(includeLateSnack: includeLateSnack)))
+                                                            options: GenerateMenuOptionsDTO(includeLateSnack: includeLateSnack), locale: locale))
         return (try? JSONDecoder().decode(CommandReply<GenerateWeeklyMenuResult>.self, from: data))?.result.warnings ?? []
     }
 

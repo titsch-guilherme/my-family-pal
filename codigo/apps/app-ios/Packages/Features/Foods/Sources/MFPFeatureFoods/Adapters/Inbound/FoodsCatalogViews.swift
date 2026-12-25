@@ -162,7 +162,10 @@ struct FoodDetailView: View {
             VStack(spacing: MfpSpace.s2) {
                 ActionCard(glyph: FoodGlyph.edit, title: T.nutritionEdit) { model.sheet = false; onNavigate(.edit(c.food.foodId)) }
                 ActionCard(glyph: FoodGlyph.measure, title: T.foodsMeasures) { model.sheet = false; onNavigate(.measures(c.food.foodId)) }
-                ActionCard(glyph: FoodGlyph.leaf, title: T.foodsAllergensAndDiets) { model.sheet = false; onNavigate(.allergens(c.food.foodId)) }
+                // The allergens and diets of a composite food come from its ingredients (RN-ALI-ALIMENTO-020).
+                if c.food.composition == nil {
+                    ActionCard(glyph: FoodGlyph.leaf, title: T.foodsAllergensAndDiets) { model.sheet = false; onNavigate(.allergens(c.food.foodId)) }
+                }
                 ActionCard(glyph: FoodGlyph.trash, title: T.nutritionDelete, danger: true) { model.sheet = false; model.clearError(); model.confirmDelete = true }
             }
             .padding(.horizontal, MfpSpace.s5).padding(.top, MfpSpace.s2)
@@ -185,12 +188,12 @@ struct FoodDetailView: View {
         if c.family {
             let createdBy = f.createdBy.map { T.foodsCreatedBy(c.context.memberNames[$0] ?? $0, Fmt.shortDate(f.createdAt ?? "")) }
             let barcode = f.barcode.map { T.foodsBarcodeLine($0) }
-            Note([f.category.map { Fmt.categoryName($0) }, createdBy, barcode].compactMap { $0 }.joined(separator: " · "))
+            Note([f.category.map { Fmt.categoryName($0) }, f.branded ? f.brand : nil, createdBy, barcode].compactMap { $0 }.joined(separator: " · "))
             RestrictionBadges(food: f)
             RestrictionNotes(content: c)
         } else {
             HStack(spacing: 6) {
-                let note = T.foodsDetailNoteBase(Fmt.categoryName(f.category)) + (f.barcode.map { " · " + T.foodsBarcodeLine($0) } ?? "")
+                let note = T.foodsDetailNoteBase(Fmt.categoryName(f.category)) + (f.brand.map { " · \($0)" } ?? "") + (f.barcode.map { " · " + T.foodsBarcodeLine($0) } ?? "")
                 Text(note + (f.verified ? " ·" : "")).font(MfpFont.sans(13, .footnote)).foregroundStyle(MfpColor.textSecondary)
                 if f.verified { MfpFoodBadge(.verified, T.foodsVerified) }
             }
@@ -213,7 +216,9 @@ struct FoodDetailView: View {
                 }
             }
         }
-        let note: String? = c.family ? (f.nutrientsPer100.isEmpty ? T.foodsOtherNutrientsMissing : nil) : (f.verified ? T.foodsSourceBaseVerified : T.foodsSourceBase)
+        // A base item the family already copied is changed in the family's copy (409 already-in-family).
+        MenuMealsPanel(food: f, onOpen: c.canEdit && !c.alreadyInFamily ? { onNavigate(.menuMeals(f.foodId)) } : nil)
+        let note = sourceLine(f) ?? (f.nutrientsPer100.isEmpty ? T.foodsOtherNutrientsMissing : nil)
         Panel {
             PanelHeading(T.nutritionFactsPer(Fmt.basis(Fmt.unit(f.liquid))))
             MfpNutritionFacts(factsRows(f), note: note)
@@ -300,13 +305,19 @@ func foodRestrictionWarnings(_ c: FoodDetailModel.Content) -> [String] {
     }
 }
 
+/// The source under the facts: the license of Open Food Facts asks for it, on the family's copy too (RN-ALI-ALIMENTO-022 f).
+func sourceLine(_ f: FoodDetail) -> String? {
+    if f.branded { return f.verified ? T.foodsSourceOffVerified : T.foodsSourceOff }
+    if f.source == .family { return nil }
+    return f.verified ? T.foodsSourceBaseVerified : T.foodsSourceBase
+}
+
 /// "Contém leite", "Contém ovo" and the most permissive diet the food serves ("Vegano", else "Vegetariano").
 struct RestrictionBadges: View {
     let food: FoodDetail
     var body: some View {
-        if !food.allergens.isEmpty || !food.notForDiets.isEmpty {
-            let fits = FamilyFoodModel.fitsDiets(food)
-            let diet: String? = fits.contains("vegan") ? T.foodsDietBadgeVegan : fits.contains("vegetarian") ? T.foodsDietBadgeVegetarian : nil
+        let diet = foodDietBadge(food)
+        if !food.allergens.isEmpty || diet != nil {
             MfpCluster(spacing: MfpSpace.s2) {
                 ForEach(food.allergens, id: \.self) { MfpBadge(T.nutritionContains(Fmt.lower(Fmt.allergenName($0))), tone: .warning) }
                 if let diet { MfpBadge(diet, tone: .success) }
@@ -315,10 +326,17 @@ struct RestrictionBadges: View {
     }
 }
 
+/// A diet that nothing excludes is not one the package confirms: Open Food Facts often does not say.
+func foodDietBadge(_ food: FoodDetail) -> String? {
+    if food.branded || (food.allergens.isEmpty && food.notForDiets.isEmpty) { return nil }
+    let fits = FamilyFoodModel.fitsDiets(food)
+    return fits.contains("vegan") ? T.foodsDietBadgeVegan : fits.contains("vegetarian") ? T.foodsDietBadgeVegetarian : nil
+}
+
 // MARK: - Form
 
-/// Criar alimento / Editar alimento (RF-ALI-ALIMENTO-005, -006, -011, -016): per 100 or per label serving, solid or
-/// liquid; blank calories are computed from the macros (4/4/9).
+/// Criar alimento / Editar alimento (RF-ALI-ALIMENTO-005, -006, -011, -016, -018): per 100 or per label serving, solid or
+/// liquid; blank calories are computed from the macros (4/4/9); or the ingredients of a composite food (CompositeFoodViews).
 struct FoodFormView: View {
     @Bindable var model: FoodFormModel
     let onBack: () -> Void
@@ -328,6 +346,10 @@ struct FoodFormView: View {
 
     @Environment(\.horizontalSizeClass) private var sizeClass
     var body: some View {
+        if let picker = model.picker { FoodPickerView(model: picker, title: T.recipesIngredient) } else { page }
+    }
+
+    private var page: some View {
         FoodsPage(title: model.foodId != nil ? T.foodsEditFood : T.foodsCreateFood, large: true, onBack: onBack, spacing: MfpSpace.s3) {
             switch model.state {
             case .loading: FoodsLoading(shape: .item)
@@ -335,7 +357,7 @@ struct FoodFormView: View {
             case .ready(let c): form(c)
             }
         } dock: {
-            if model.content != nil { FoodsDock(title: T.commonSave, busy: model.busy) { save() } }
+            if let c = model.content { FoodsDock(title: T.commonSave, busy: model.busy) { save() }.disabled(!c.canSave) }
         }
         .mfpSheet(isPresented: picking) {
             if let c = model.content {
@@ -358,6 +380,8 @@ struct FoodFormView: View {
         case .macrosOver100: T.foodsErrorMacrosOver100
         case .positive: T.foodsErrorPositive
         case .barcode: T.foodsErrorBarcode
+        case .servings: T.recipesServingsInvalid
+        case .servingName: T.foodsErrorServingNameRequired
         case nil: nil
         }
     }
@@ -373,7 +397,12 @@ struct FoodFormView: View {
         let unit = Fmt.unit(f.liquid)
         if let e = model.error, !barcodeTaken { MfpBanner(commandErrorText(e), tone: .danger) }
         MfpField(T.nutritionName, text: binding(\.name), error: errorText(errors[.name]), kind: .name, maxLength: 80).focused($focus, equals: .name)
-        if f.perServing {
+        if f.composite {
+            PickerField(label: T.foodsCategory, value: f.category, options: categoryOptions, chevron: false) { picking = true }
+            basis(c)
+            CompositeFields(model: model, content: c, servings: binding(\.servings), servingsError: errorText(errors[.servings]),
+                            servingName: binding(\.servingName), servingNameError: errorText(errors[.servingName]), focus: $focus)
+        } else if f.perServing {
             barcodeField(c, taken: barcodeTaken, errors: errors)
             basis(c)
             pair {
@@ -409,8 +438,9 @@ struct FoodFormView: View {
 
     @ViewBuilder private func basis(_ c: FoodFormModel.Content) -> some View {
         if !c.editing {
-            MfpSegmentedControl(T.foodsHowToEnter, options: [T.foodsPer100g, T.foodsPerLabelServing], selected: c.form.perServing ? 1 : 0) { i in
-                model.edit { $0.perServing = i == 1 }
+            MfpSegmentedControl(T.foodsHowToEnter, options: [T.foodsPer100g, T.foodsPerLabelServing, T.foodsByIngredients],
+                                selected: FormBasis.allCases.firstIndex(of: c.form.basis) ?? 0) { i in
+                model.edit { $0.basis = FormBasis.allCases[i] }
             }
         }
     }

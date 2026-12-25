@@ -20,6 +20,8 @@ public struct FakeFoodsState: Sendable {
     public var extra: [FakeFood] = FakeFoodsData.diaryFoods
     /// Family recipes that use a food, by food id: a food in use cannot be deleted (RF-ALI-ALIMENTO-007 C02).
     public var recipesUsing: [String: [String]] = ["alimento-pao-de-queijo-da-vo": ["Café colonial de domingo"]]
+    /// Meals where the generated menu may use a food, by food id, base ones included (RF-ALI-ALIMENTO-019).
+    public var menuMeals: [String: [Meal]] = ["alimento-pao-de-queijo-da-vo": [.breakfast, .afternoonSnack, .lateSnack]]
     public var nextId = 1
     /// How long the diary read waits, for the tests of what the screen does while the day is read again.
     public var diaryDelay: Duration = .zero
@@ -30,6 +32,13 @@ public struct FakeFoodsState: Sendable {
     public var today: DiaryDay = FakeFoodsData.today
     public var entries: [FakeEntry] = FakeFoodsData.entries
     public var targets: [String: FakeTargets] = FakeFoodsData.targets
+    /// RF-ALI-MACRO-013, as the prototype MetaNutricional `diaADia`.
+    public var dailyFoods: [String: [DailyFood]] = ["guilherme": [
+        DailyFood(food: FoodIngredient(foodId: "alimento-cafe-com-leite", measureId: "medida-xicara", name: "Café com leite", measureName: "xícara", quantity: 1,
+                                       values: Macros(72.7, 1.8, 12.9, 1.7), baseAmount: 210), composite: true),
+        DailyFood(food: FoodIngredient(foodId: "alimento-whey-protein", measureId: "gram", name: "Whey protein", measureName: "gram", quantity: 30,
+                                       values: Macros(117.9, 24, 2.4, 1.2), baseAmount: 30), composite: false),
+    ]]
     public var restrictions: [String: DietaryRestrictions] = FakeFoodsData.restrictions
     /// What the health area knows of each member (weights, weight goal, profile), for the suggested target.
     public var health: [String: FakeHealth] = FakeFoodsData.health
@@ -87,7 +96,8 @@ extension FakeFood {
     func detail(_ source: FoodSource) -> FoodDetail {
         FoodDetail(foodId: foodId, source: source, name: name, brand: brand, liquid: liquid, category: category, per100: per100,
                    nutrientsPer100: nutrientsPer100, measures: measures, defaultMeasureId: measures.first?.measureId, split: FoodRules.calorieSplit(per100),
-                   allergens: allergens, notForDiets: notForDiets, verified: verified, barcode: barcode, createdBy: createdBy, createdAt: createdAt)
+                   allergens: allergens, notForDiets: notForDiets, verified: verified, barcode: barcode, createdBy: createdBy, createdAt: createdAt,
+                   composition: composition, branded: branded)
     }
 }
 
@@ -96,7 +106,7 @@ private func refused(_ code: String, _ details: [String] = []) -> FoodsError {
     case "food-not-found", "base-food-not-found", "entry-not-found", "recipe-not-found", "planned-meal-not-found", "targets-not-found":
         FoodsError(.notFound, code)
     case "adult-required", "dependent-own-data-only", "not-a-family-member": FoodsError(.forbidden, code)
-    case "already-in-family", "barcode-in-family", "food-in-recipe": FoodsError(.conflict, code, details: details)
+    case "already-in-family", "barcode-in-family", "food-in-recipe", "food-in-composite", "composite-cycle": FoodsError(.conflict, code, details: details)
     default: FoodsError(.validation, code)
     }
 }
@@ -166,9 +176,12 @@ public actor FakeFoodsGateway: FoodsGateway {
 
     public func food(familyId: String, foodId: String) async throws -> FoodDetail {
         try check()
-        if let f = familyFood(foodId) { return f.detail(.family) }
+        let marked = state.menuMeals[foodId] ?? []
+        if let f = familyFood(foodId) { var d = f.detail(.family); d.menuMeals = marked; return d }
         guard let b = (state.base + state.extra).first(where: { $0.foodId == foodId }) else { throw refused("food-not-found") }
-        return b.detail(.base)
+        var d = b.detail(.base)
+        d.menuMeals = marked
+        return d
     }
 
     public func lookupFood(familyId: String, barcode: String) async throws -> BarcodeLookup {
@@ -229,6 +242,8 @@ public actor FakeFoodsGateway: FoodsGateway {
         guard state.context?.canEdit == true else { throw refused("adult-required") }
         let using = state.recipesUsing[foodId] ?? []
         if !using.isEmpty { throw refused("food-in-recipe", using) }
+        let composites = state.family.filter { $0.composition?.ingredients.contains { $0.foodId == foodId } == true }.map(\.name)
+        if !composites.isEmpty { throw refused("food-in-composite", composites) }
         state.family.removeAll { $0.foodId == foodId }
     }
 
@@ -240,6 +255,58 @@ public actor FakeFoodsGateway: FoodsGateway {
 
     public func setFoodAllergens(familyId: String, foodId: String, allergens: [String], notForDiets: [String]) async throws {
         try edit(foodId) { $0.allergens = allergens; $0.notForDiets = notForDiets }
+    }
+
+    /// What a composite food takes from its ingredients (RN-ALI-ALIMENTO-020); `servingId` is its default measure's id.
+    private func composed(_ food: FakeFood, _ input: CompositeFoodInput, servingId: String) throws -> FakeFood {
+        let used = try input.ingredients.map { i in
+            guard let f = foods.first(where: { $0.foodId == i.foodId }), let m = recordableMeasures(f).first(where: { $0.measureId == i.measureId }) else { throw refused("food-not-found") }
+            return (food: f, ingredient: CompositeRules.ingredient(f.detail(.base), m, i.quantity))
+        }
+        let ingredients = used.map(\.ingredient)
+        guard (1...50).contains(input.servings) else { throw refused("invalid-servings") }
+        let serving = CompositeRules.serving(ingredients, servings: input.servings)
+        func per100(_ value: Double) -> Double { round2(value * 100 / serving.amount) }
+        func united(_ lists: [[String]]) -> [String] { lists.joined().reduce(into: []) { if !$0.contains($1) { $0.append($1) } } }
+        var f = food
+        f.name = input.name
+        f.category = input.category ?? food.category
+        f.per100 = Macros(per100(serving.values.kcal), per100(serving.values.proteinG), per100(serving.values.carbsG), per100(serving.values.fatG))
+        f.measures = [Measure(servingId, kind: "serving", name: input.servingName.replacing(/^1\s+/, with: ""), baseAmount: serving.amount)] + food.measures.dropFirst()
+        f.allergens = united(used.map(\.food.allergens))
+        f.notForDiets = united(used.map(\.food.notForDiets))
+        f.composition = Composition(servingName: input.servingName, servingAmount: serving.amount, servings: input.servings, ingredients: ingredients)
+        return f
+    }
+
+    public func createCompositeFood(familyId: String, input: CompositeFoodInput) async throws -> String {
+        try check()
+        guard state.context?.canEdit == true else { throw refused("adult-required") }
+        let empty = FakeFood(foodId: newId("food"), name: input.name, brand: nil, barcode: nil, liquid: false, category: input.category, per100: .zero, nutrientsPer100: [:],
+                             measures: [], allergens: [], notForDiets: [], verified: false, createdBy: state.context?.memberId ?? "guilherme",
+                             createdAt: "2026-12-08T12:00:00.000Z", fromBaseFoodId: nil, defaultQuantity: nil, active: true)
+        let food = try composed(empty, input, servingId: newId("food"))
+        state.family.append(food)
+        if !input.menuMeals.isEmpty { state.menuMeals[food.foodId] = input.menuMeals }
+        return food.foodId
+    }
+
+    public func updateCompositeFood(familyId: String, foodId: String, input: CompositeFoodInput) async throws {
+        if input.ingredients.contains(where: { $0.foodId == foodId }) { throw refused("composite-cycle") }
+        guard let current = familyFood(foodId), let serving = current.measures.first else { throw refused("food-not-found") }
+        let changed = try composed(current, input, servingId: serving.measureId)
+        try edit(foodId) { $0 = changed }
+    }
+
+    /// As the service: a base item already copied to the family answers 409 `already-in-family`.
+    public func setFoodMenuMeals(familyId: String, foodId: String, meals: [Meal]) async throws {
+        try check()
+        guard state.context?.canEdit == true else { throw refused("adult-required") }
+        if familyFood(foodId) == nil {
+            guard (state.base + state.extra).contains(where: { $0.foodId == foodId }) else { throw refused("food-not-found") }
+            if state.family.contains(where: { $0.fromBaseFoodId == foodId }) { throw refused("already-in-family") }
+        }
+        state.menuMeals[foodId] = Meal.allCases.filter(meals.contains)
     }
 
     // MARK: Diary
@@ -499,7 +566,8 @@ public actor FakeFoodsGateway: FoodsGateway {
         let now = suggested ? h?.latest?.kg : nil
         let stale = used.flatMap { u in now.map { abs($0 - u) >= 2 } } ?? false
         return MemberTargets(targets: t.targets, staleSuggestion: stale, history: includeHistory ? t.history : [], suggestionWeightKg: used,
-                             currentWeightKg: now, weightGoalTargetKg: suggested ? h?.goalTargetKg : nil)
+                             currentWeightKg: now, weightGoalTargetKg: suggested ? h?.goalTargetKg : nil,
+                             dailyFoods: t.targets == nil ? [] : state.dailyFoods[memberId] ?? [])
     }
 
     public func suggestTargets(familyId: String, memberId: String, params: SuggestionParams) async throws -> Suggestion {
@@ -587,6 +655,21 @@ public actor FakeFoodsGateway: FoodsGateway {
         try access(memberId)
         guard let current = state.targets[memberId], current.targets != nil else { throw refused("targets-not-found") }
         state.targets[memberId] = FakeTargets(targets: nil, history: current.history)
+    }
+
+    public func setDailyFood(familyId: String, memberId: String, foodId: String, measureId: String, quantity: Double?) async throws {
+        try access(memberId)
+        var list = state.dailyFoods[memberId] ?? []
+        guard let quantity else { state.dailyFoods[memberId] = list.filter { $0.id != foodId }; return }
+        guard state.targets[memberId]?.targets != nil else { throw refused("targets-required") }
+        guard let f = foods.first(where: { $0.foodId == foodId }) else { throw refused("food-not-found") }
+        guard let measure = recordableMeasures(f).first(where: { $0.measureId == measureId }) else { throw refused("invalid-measure") }
+        let item = DailyFood(food: CompositeRules.ingredient(f.detail(.base), measure, quantity), composite: f.composition != nil)
+        if let i = list.firstIndex(where: { $0.id == foodId }) { list[i] = item } else {
+            if list.count >= 20 { throw refused("too-many-daily-foods") }
+            list.append(item)
+        }
+        state.dailyFoods[memberId] = list
     }
 
     public func searchRecipes(familyId: String, text: String) async throws -> [RecipeHit] {

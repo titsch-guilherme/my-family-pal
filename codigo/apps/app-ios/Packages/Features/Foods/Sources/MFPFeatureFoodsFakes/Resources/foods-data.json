@@ -545,6 +545,96 @@
    ],
    "notForDiets": [],
    "verified": true
+  },
+  {
+   "foodId": "off-00078000000017",
+   "name": "Honey oat granola bar",
+   "brand": "Green Field",
+   "barcode": "0078000000017",
+   "state": "solid",
+   "category": "snacks",
+   "per100": {
+    "kcal": 450,
+    "proteinG": 8,
+    "carbsG": 65,
+    "fatG": 17.5
+   },
+   "nutrientsPer100": {
+    "fiber": 6,
+    "sugars": 25,
+    "saturated-fat": 2.5,
+    "sodium": 350
+   },
+   "measures": [
+    {
+     "measureId": "off-porcao",
+     "kind": "serving",
+     "baseAmount": 40
+    }
+   ],
+   "allergens": [],
+   "notForDiets": [],
+   "verified": false,
+   "dataSource": "open-food-facts"
+  },
+  {
+   "foodId": "alimento-cafe-coado",
+   "name": "Café coado",
+   "brand": null,
+   "barcode": null,
+   "state": "liquid",
+   "category": "beverages",
+   "per100": {
+    "kcal": 2,
+    "proteinG": 0.1,
+    "carbsG": 0.3,
+    "fatG": 0
+   },
+   "nutrientsPer100": {},
+   "measures": [],
+   "allergens": [],
+   "notForDiets": [],
+   "verified": true
+  },
+  {
+   "foodId": "alimento-leite-integral",
+   "name": "Leite integral",
+   "brand": null,
+   "barcode": null,
+   "state": "liquid",
+   "category": "dairy",
+   "per100": {
+    "kcal": 62,
+    "proteinG": 3.2,
+    "carbsG": 4.8,
+    "fatG": 3.3
+   },
+   "nutrientsPer100": {},
+   "measures": [],
+   "allergens": [
+    "milk"
+   ],
+   "notForDiets": [],
+   "verified": true
+  },
+  {
+   "foodId": "alimento-acucar",
+   "name": "Açúcar",
+   "brand": null,
+   "barcode": null,
+   "state": "solid",
+   "category": "sweets-and-desserts",
+   "per100": {
+    "kcal": 387,
+    "proteinG": 0,
+    "carbsG": 100,
+    "fatG": 0
+   },
+   "nutrientsPer100": {},
+   "measures": [],
+   "allergens": [],
+   "notForDiets": [],
+   "verified": true
   }
  ],
  "diaryToday": "2026-12-12",

@@ -46,11 +46,25 @@ public final class FoodsUseCases: Sendable {
 
     /// RF-ALI-ALIMENTO-005, -006: creates (returns the new id) or updates (returns `foodId`) from a valid form.
     public func save(_ c: FoodsContext, form: FoodForm, foodId: String?, portuguese: Bool = false, stored: @Sendable (Double) -> Double = { $0 }) async throws -> String {
+        if form.composite { return try await saveComposite(c, form: form, foodId: foodId) }
         guard let input = form.validate(portuguese: portuguese, stored: stored).input else { throw FoodsError(.validation, "invalid-form") }
         guard let foodId else { return try await gateway.createFood(familyId: c.familyId, input: input) }
         try await gateway.updateFood(familyId: c.familyId, foodId: foodId,
                                      changes: FoodChanges(name: input.name, category: input.category, values: input.values, nutrients: input.nutrients))
         return foodId
+    }
+
+    /// RF-ALI-ALIMENTO-018: the values come from the ingredients; the menu meals only go when creating.
+    private func saveComposite(_ c: FoodsContext, form: FoodForm, foodId: String?) async throws -> String {
+        guard let input = form.compositeInput else { throw FoodsError(.validation, "invalid-form") }
+        guard let foodId else { return try await gateway.createCompositeFood(familyId: c.familyId, input: input) }
+        try await gateway.updateCompositeFood(familyId: c.familyId, foodId: foodId, input: input)
+        return foodId
+    }
+
+    /// RF-ALI-ALIMENTO-019: the meals where the generated menu may use the food; no group takes it out.
+    public func setMenuMeals(_ c: FoodsContext, foodId: String, groups: Set<MenuMealGroup>) async throws {
+        try await gateway.setFoodMenuMeals(familyId: c.familyId, foodId: foodId, meals: MenuMealGroup.meals(groups))
     }
 
     /// RF-ALI-ALIMENTO-007
@@ -131,6 +145,14 @@ public final class FoodsUseCases: Sendable {
         try await gateway.setTargets(familyId: c.familyId, memberId: member, targets: t)
     }
     public func deleteTargets(_ c: FoodsContext, member: String) async throws { try await gateway.deleteTargets(familyId: c.familyId, memberId: member) }
+
+    /// RF-ALI-MACRO-013: the same food again changes its amount.
+    public func setDailyFood(_ c: FoodsContext, member: String, _ food: FoodIngredient) async throws {
+        try await gateway.setDailyFood(familyId: c.familyId, memberId: member, foodId: food.foodId, measureId: food.measureId, quantity: food.quantity)
+    }
+    public func removeDailyFood(_ c: FoodsContext, member: String, _ food: FoodIngredient) async throws {
+        try await gateway.setDailyFood(familyId: c.familyId, memberId: member, foodId: food.foodId, measureId: food.measureId, quantity: nil)
+    }
 
     /// RF-ALI-MACRO-010: the suggested target for `params`; without goal and level, only what the health area knows.
     public func suggest(_ c: FoodsContext, member: String, _ params: SuggestionParams) async throws -> Suggestion {

@@ -290,7 +290,12 @@ func commandErrorText(_ error: ActionError) -> String {
     case "concurrent-update": T.foodsErrorConcurrent
     case "barcode-in-family": T.foodsErrorBarcodeTaken
     case "food-in-recipe": T.foodsErrorInRecipes(Fmt.joinNames(error.details.map { "“\($0)”" }))
+    case "food-in-composite": T.foodsErrorInComposites(Fmt.joinNames(error.details.map { "“\($0)”" }))
+    case "composite-cycle": T.foodsErrorCompositeCycle
+    case "composite-food": T.foodsErrorCompositeFood
+    case "serving-too-large": T.foodsErrorServingTooLarge
     case "already-in-family": T.foodsAlreadyInFamily
+    case "too-many-daily-foods": T.targetsErrorTooManyDailyFoods
     default: T.foodsErrorGeneric
     }
 }
@@ -302,6 +307,7 @@ func noticeText(_ notice: FoodsNotice) -> String {
     case .deleted: T.foodsDeleted
     case .measureAdded: T.foodsMeasureAdded
     case .allergensSaved: T.foodsAllergensSaved
+    case .menuMealsSaved: T.foodsMenuMealsSaved
     case .itemRemoved: T.diaryItemRemoved
     case .entryRestored: T.diaryEntryRestored
     case .plannedLogged(let meal, let recipe, let amount): T.diaryPlannedLogged(DiaryFmt.mealName(meal), recipe, amount)

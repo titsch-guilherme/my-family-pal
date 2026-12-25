@@ -121,6 +121,27 @@ public final class TargetsModel: MemberDataModel<MemberTargets> {
     /// The draft of "Alterar meta": the suggestion "Ajustar" opened it with, once, else the target in force.
     public func takeDraft() -> Targets? { defer { changes.draftTargets = nil }; return changes.draftTargets }
 
+    /// "Adicionar alimento" of the day to day (RF-ALI-MACRO-013), while it is open; it stays open on a refusal.
+    public private(set) var picker: FoodPickerModel?
+    public func pickDailyFood() {
+        guard let s = current else { return }
+        clearError()
+        picker = FoodPickerModel(context: s.context, exclude: nil, taken: [], useCases: useCases) { [weak self] food in
+            guard let self else { return }
+            guard let food else { clearError(); picker = nil; return }
+            Task { await self.setDaily(food) }
+        }
+    }
+    func setDaily(_ food: FoodIngredient) async {
+        guard let s = current, await run({ try await useCases.setDailyFood(s.context, member: s.memberId, food) }) else { return }
+        picker = nil
+        await changedHere()
+    }
+    public func removeDaily(_ item: DailyFood) async {
+        guard let s = current, await run({ try await useCases.removeDailyFood(s.context, member: s.memberId, item.food) }) else { return }
+        await changedHere()
+    }
+
     /// CMD-DeleteMemberMacroTargets (RF-ALI-MACRO-005). Returns whether it was removed (the view shows the Snackbar).
     public func remove() async -> Bool {
         guard let s = current else { return false }
