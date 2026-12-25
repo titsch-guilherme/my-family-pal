@@ -313,17 +313,17 @@
       "prototipo": "05-design/telas/3-aprovado/compartilhado/NavegacaoPrincipal/NavegacaoPrincipal.dc.html",
       "prototipo_img": "proto-NavegacaoPrincipal-secoesAlimentacao-compact-light-and.png",
       "diff_img": "diff-and-nav-secoes-alimentacao-compact-nativo.png",
-      "ssim": 0.9482,
-      "layout": 1,
-      "cor": 0.9878,
-      "conteudo": 0.7377,
-      "aderencia": 0.9717,
+      "ssim": 0.9427,
+      "layout": 0.9984,
+      "cor": 0.9879,
+      "conteudo": 0.743,
+      "aderencia": 0.9685,
       "deslocamento": 0,
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "61375619a",
-      "comparado_em": "2026-12-25T06:11:25"
+      "sha": "796592393",
+      "comparado_em": "2026-12-25T06:25:00"
     },
     {
       "arquivo": "and-nav-secoes-compact-nativo.png",
@@ -345,8 +345,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "61375619a",
-      "comparado_em": "2026-12-25T06:11:26"
+      "sha": "796592393",
+      "comparado_em": "2026-12-25T06:25:01"
     },
     {
       "arquivo": "and-nav-secoes-gaveta-large-nativo.png",
@@ -368,8 +368,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "61375619a",
-      "comparado_em": "2026-12-25T06:11:28"
+      "sha": "796592393",
+      "comparado_em": "2026-12-25T06:25:03"
     },
     {
       "arquivo": "and-nav-selo-compact-nativo.png",
@@ -460,8 +460,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "61375619a",
-      "comparado_em": "2026-12-25T06:11:30"
+      "sha": "796592393",
+      "comparado_em": "2026-12-25T06:25:04"
     },
     {
       "arquivo": "and-tela-folha-compact-nativo.png",
@@ -483,8 +483,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "61375619a",
-      "comparado_em": "2026-12-25T06:11:31"
+      "sha": "796592393",
+      "comparado_em": "2026-12-25T06:25:06"
     },
     {
       "arquivo": "and-tela-formulario-compact-nativo.png",
