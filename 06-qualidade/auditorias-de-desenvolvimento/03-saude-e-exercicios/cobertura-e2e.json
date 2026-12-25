@@ -722,7 +722,8 @@
       "cenario": "C07",
       "titulo": "Mudar o superset na sessão",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "07-execucao-guiada"
     },
     {
       "rf": "RF-SAU-EXECUCAO-005",
@@ -787,7 +788,8 @@
       "cenario": "C02",
       "titulo": "Nota geral",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "15-treino-salvo-e-libras"
     },
     {
       "rf": "RF-SAU-EXECUCAO-007",
@@ -1104,7 +1106,8 @@
       "cenario": "C02",
       "titulo": "Dependente com conta",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "16-familia-e-dependente-com-conta"
     },
     {
       "rf": "RF-SAU-EXECUCAO-011",
@@ -1191,7 +1194,8 @@
       "cenario": "C02",
       "titulo": "Registrar em libras",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "15-treino-salvo-e-libras"
     },
     {
       "rf": "RF-SAU-EXECUCAO-015",
@@ -1836,7 +1840,8 @@
       "cenario": "C01",
       "titulo": "Editar",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "15-treino-salvo-e-libras"
     },
     {
       "rf": "RF-SAU-EXERCICIO-004",
@@ -1947,7 +1952,8 @@
       "cenario": "C03",
       "titulo": "Histórico de outro membro",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "16-familia-e-dependente-com-conta"
     },
     {
       "rf": "RF-SAU-EXERCICIO-006",
@@ -1990,7 +1996,8 @@
       "cenario": "C02",
       "titulo": "Lista de recordes",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "15-treino-salvo-e-libras"
     },
     {
       "rf": "RF-SAU-EXERCICIO-006",
@@ -2544,7 +2551,8 @@
       "cenario": "C03",
       "titulo": "Dependente com conta vinculada",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "16-familia-e-dependente-com-conta"
     },
     {
       "rf": "RF-SAU-PROGRESSO-001",
@@ -2772,7 +2780,8 @@
       "cenario": "C02",
       "titulo": "Dependente com conta vinculada",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "16-familia-e-dependente-com-conta"
     },
     {
       "rf": "RF-SAU-PROGRESSO-004",
@@ -2929,7 +2938,8 @@
       "cenario": "C02",
       "titulo": "Dependente com conta registra o próprio",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "16-familia-e-dependente-com-conta"
     },
     {
       "rf": "RF-SAU-PROGRESSO-006",
@@ -2950,7 +2960,8 @@
       "cenario": "C03",
       "titulo": "Dependente não registra de outro",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "16-familia-e-dependente-com-conta"
     },
     {
       "rf": "RF-SAU-PROGRESSO-006",
@@ -2971,7 +2982,8 @@
       "cenario": "C04",
       "titulo": "Quem não é da família",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "16-familia-e-dependente-com-conta"
     },
     {
       "rf": "RF-SAU-PROGRESSO-007",
@@ -3254,7 +3266,8 @@
       "cenario": "C02",
       "titulo": "Registrar peso em libras",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "15-treino-salvo-e-libras"
     },
     {
       "rf": "RF-SAU-TREINO-001",
@@ -3788,7 +3801,8 @@
       "cenario": "C03",
       "titulo": "Quem não é responsável",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "16-familia-e-dependente-com-conta"
     },
     {
       "rf": "RF-SAU-TREINO-010",
@@ -4260,7 +4274,8 @@
       "cenario": "C01",
       "titulo": "Copiar para outro adulto",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "16-familia-e-dependente-com-conta"
     },
     {
       "rf": "RF-SAU-TREINO-016",
@@ -4325,7 +4340,8 @@
       "cenario": "C04",
       "titulo": "Sem permissão",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "16-familia-e-dependente-com-conta"
     },
     {
       "rf": "RF-SAU-TREINO-017",
@@ -4544,7 +4560,8 @@
       "cenario": "C05",
       "titulo": "Responsável define os do dependente",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "16-familia-e-dependente-com-conta"
     },
     {
       "rf": "RF-SAU-TREINO-019",
@@ -4587,7 +4604,8 @@
       "cenario": "C07",
       "titulo": "Outro adulto não muda os padrões",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "16-familia-e-dependente-com-conta"
     },
     {
       "rf": "RF-SAU-TREINO-019",
