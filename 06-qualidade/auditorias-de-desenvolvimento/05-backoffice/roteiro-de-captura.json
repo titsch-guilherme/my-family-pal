@@ -2079,6 +2079,28 @@
       }
     },
     {
+      "id": "bko-lotes-parado",
+      "tela": "Lotes",
+      "estado": "parado",
+      "rfs": [
+        "RF-BKO-CATBASE-003"
+      ],
+      "criterios": [
+        "RF-BKO-CATBASE-003:C05"
+      ],
+      "descricao": "Aplicação parada",
+      "plataformas": [
+        "web"
+      ],
+      "web": {
+        "rota": "catalog/batches?state=parado",
+        "tamanhos": [
+          "expanded",
+          "large"
+        ]
+      }
+    },
+    {
       "id": "bko-lotes-aplicado",
       "tela": "Lotes",
       "estado": "aplicado",

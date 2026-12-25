@@ -57,8 +57,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C01 Histórico do item | admin | mockado | `codigo/apps/web-admin-app/tests/base-catalog.test.tsx` | Local (Vitest) | E4 | passou |
 | C01 Histórico do item | admin | screenshot (Chromium, captura `bko-catalogo-lista`) | `06-qualidade/auditorias-de-desenvolvimento/05-backoffice/roteiro-de-captura.json` | Local (Chromium) | E4 | passou |
 | C02 Lista de lotes | ali | mockado | `codigo/servicos/servicos-cqrs/servico-alimentacao/query-side/tests/rf-bko-catbase-lotes.test.ts` | Local (Vitest) | E2 | passou |
-| C02 Lista de lotes | admin | mockado | `codigo/apps/web-admin-app/tests/catalog-batches.test.tsx` | Local (Vitest) | E4 | passou |
-| C02 Lista de lotes | admin | screenshot (Chromium, captura `bko-lotes-lista`) | `06-qualidade/auditorias-de-desenvolvimento/05-backoffice/roteiro-de-captura.json` | Local (Chromium) | E4 | passou |
+| C02 Lista de lotes | admin |  |  |  |  |  |
 
 ## 2. Execuções
 
