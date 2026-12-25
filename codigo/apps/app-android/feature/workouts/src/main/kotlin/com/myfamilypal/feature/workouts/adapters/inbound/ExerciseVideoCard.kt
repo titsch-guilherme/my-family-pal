@@ -5,6 +5,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.LocalMinimumInteractiveComponentSize
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -83,7 +84,8 @@ internal fun ExerciseVideoSheet(sheet: VideoSheetUi, busy: Boolean, onType: (Str
         closeLabel = stringResource(R.string.common_close),
         busy = busy,
         unsaved = sheet.link.isNotEmpty(),
-        actions = { MfpButton(stringResource(R.string.common_save), onSave, Modifier.fillMaxWidth(), busy = busy, large = true) },
+        // bl-panel: 8 below the button, besides the padding of the sheet.
+        actions = { MfpButton(stringResource(R.string.common_save), onSave, Modifier.padding(bottom = 8.dp).fillMaxWidth(), busy = busy, large = true) },
     ) {
         // A sheet does not close on an error: it says it inside (MfpSheet).
         if (sheet.failed) MfpBanner(stringResource(R.string.exercises_video_failed), tone = MfpTone.Danger)
