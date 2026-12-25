@@ -222,7 +222,7 @@ private fun MacroField(label: String, unit: String, value: String, error: FieldE
 
 /** Fields of the form (sx-fields): stacked on the phone, two columns from 600 dp, 16 dp apart. */
 @Composable
-private fun FieldGrid(vararg fields: @Composable () -> Unit) {
+internal fun FieldGrid(vararg fields: @Composable () -> Unit) {
     val columns = if (mfpCompactWindow()) 1 else 2
     Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
         fields.toList().chunked(columns).forEach { row ->

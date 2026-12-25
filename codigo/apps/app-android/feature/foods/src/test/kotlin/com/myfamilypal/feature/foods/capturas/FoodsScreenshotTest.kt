@@ -207,7 +207,14 @@ class FoodsScreenshotTest(private val v: Variante<FoodsScreens>) {
             // ------------------------------------------------------------------ Meta nutricional
             adicionar("RF-ALI-MACRO-003", "meta-nutricional-ver") { targets() },
             adicionar("RF-ALI-MACRO-001", "meta-nutricional-sem") { noTarget().targets() },
-            adicionar("RF-ALI-MACRO-004", "meta-nutricional-gramas") { targetsEdit() },
+            adicionar("RF-ALI-MACRO-004", "meta-nutricional-gramas") {
+                // The prototype writes round grams: 250, 140 and 70.
+                targetsEdit()
+                click("Gramas")
+                type("Carboidrato", "250")
+                type("Proteína", "140")
+                type("Gordura", "70")
+            },
             adicionar("RF-ALI-MACRO-009", "meta-nutricional-percentual") {
                 targetsEdit()
                 click("Calorias e %")
@@ -228,7 +235,10 @@ class FoodsScreenshotTest(private val v: Variante<FoodsScreens>) {
             },
             // ------------------------------------------------------------------ Restrições
             adicionar("RF-ALI-RESTRICAO-001", "restricoes-ver") { restrictions() },
-            adicionar("RF-ALI-RESTRICAO-001", "restricoes-dieta") { diet() },
+            adicionar("RF-ALI-RESTRICAO-001", "restricoes-dieta") {
+                diet()
+                click("Vegetariana")
+            },
             adicionar("RF-ALI-RESTRICAO-002", "restricoes-alergias") { allergies() },
             adicionar("RF-ALI-RESTRICAO-002", "restricoes-salvo") {
                 val r = world.state.diary.restrictions.getValue("guilherme")

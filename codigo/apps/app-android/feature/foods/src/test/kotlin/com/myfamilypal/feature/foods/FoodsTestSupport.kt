@@ -22,6 +22,7 @@ import com.myfamilypal.core.navigation.LocalMfpNavigator
 import com.myfamilypal.core.navigation.MfpNavigator
 import com.myfamilypal.core.navigation.MfpRoute
 import com.myfamilypal.core.networking.FixedConnectivity
+import com.myfamilypal.feature.foods.domain.HealthNoticeSeen
 import com.myfamilypal.feature.foods.adapters.inbound.FamilyFoodViewModel
 import com.myfamilypal.feature.foods.adapters.inbound.FoodAllergensRoute
 import com.myfamilypal.feature.foods.adapters.inbound.FoodMenuMealsRoute
@@ -124,6 +125,10 @@ class FoodsWorld(persona: FakePersona = FakePersona.Adult, service: (FoodsGatewa
     val navigator = RecordingNavigator()
     val reader = FakeBarcodeReader()
 
+    /** First opening of "Dieta e alergias" on this device; the notice shows once. */
+    var firstOpening = true
+    val healthNotice = HealthNoticeSeen { firstOpening.also { firstOpening = false } }
+
     /** The connection of the diary (RN-ALI-DIARIO-019); `set(false)` drops it. */
     val connectivity = FixedConnectivity()
 
@@ -168,7 +173,7 @@ class FoodsScreens(
     fun nutrients(member: String = "guilherme", date: String = "2026-12-12") =
         DiaryViewModel(world.diary, world.useCases, world.changes, world.connectivity).also { vm -> show { NutrientsRoute(member, date, vm) } }
     private fun targetsVm() = TargetsViewModel(world.diary, world.useCases, world.changes)
-    private fun restrictionsVm() = RestrictionsViewModel(world.diary, world.useCases, world.changes)
+    private fun restrictionsVm() = RestrictionsViewModel(world.diary, world.useCases, world.changes, world.healthNotice)
     fun targets(member: String = "guilherme") = targetsVm().also { vm -> show { TargetsRoute(member, vm) } }
     fun targetsEdit(member: String = "guilherme") = targetsVm().also { vm -> show { TargetsEditRoute(member, vm) } }
     fun targetsHistory(member: String = "guilherme") = targetsVm().also { vm -> show { TargetsHistoryRoute(member, vm) } }
