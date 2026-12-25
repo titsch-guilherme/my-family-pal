@@ -5549,6 +5549,20 @@
           "hash": "058a6e756f0b604f",
           "hash_anterior": "ed55aaa25b244c8f",
           "feedback": "correção mecânica (DEC-054: soma de conteúdos já aprovados); DIV-1404"
+        },
+        {
+          "rodada": "2026-12-24-r50",
+          "data": "2026-12-25",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: vale o RF aprovado (RF-SAU-TREINO-007); só o destino dos textos mudou",
+          "divergencias": [
+            "DIV-1582"
+          ],
+          "hash": "7b7e9b117f628122",
+          "hash_anterior": "058a6e756f0b604f",
+          "feedback": "correção mecânica (DEC-054: vale o RF aprovado (RF-SAU-TREINO-007); só o destino dos textos mudou); DIV-1582"
         }
       ],
       "decisao": "aprovado",
@@ -5556,7 +5570,7 @@
       "data": "2026-12-24",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "058a6e756f0b604f"
+      "hash": "7b7e9b117f628122"
     },
     "CT:RF-BKO-MCPMEM-001": {
       "tipo": "CT",
