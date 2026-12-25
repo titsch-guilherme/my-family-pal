@@ -42445,6 +42445,90 @@
       "origem": "playwright"
     },
     {
+      "arquivo": "web-meta-nutricional-soma-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "MetaNutricional",
+      "estado": "percentual",
+      "rfs": [
+        "RF-ALI-MACRO-009"
+      ],
+      "criterios": [
+        "RF-ALI-MACRO-009:C02"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Soma diferente de 100%: o anel mostra 105%, a tela pede o ajuste e não salva",
+      "roteiro": "meta-nutricional-soma",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 21769)",
+      "sha": "7bd9a3b13",
+      "capturado_em": "2026-12-25T06:02:20",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-meta-nutricional-soma-expanded.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "MetaNutricional",
+      "estado": "percentual",
+      "rfs": [
+        "RF-ALI-MACRO-009"
+      ],
+      "criterios": [
+        "RF-ALI-MACRO-009:C02"
+      ],
+      "tamanho": "expanded",
+      "tema": "claro",
+      "descricao": "Soma diferente de 100%: o anel mostra 105%, a tela pede o ajuste e não salva",
+      "roteiro": "meta-nutricional-soma",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 21769)",
+      "sha": "7bd9a3b13",
+      "capturado_em": "2026-12-25T06:02:30",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-meta-nutricional-soma-large.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "MetaNutricional",
+      "estado": "percentual",
+      "rfs": [
+        "RF-ALI-MACRO-009"
+      ],
+      "criterios": [
+        "RF-ALI-MACRO-009:C02"
+      ],
+      "tamanho": "large",
+      "tema": "claro",
+      "descricao": "Soma diferente de 100%: o anel mostra 105%, a tela pede o ajuste e não salva",
+      "roteiro": "meta-nutricional-soma",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 21769)",
+      "sha": "7bd9a3b13",
+      "capturado_em": "2026-12-25T06:02:35",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-meta-nutricional-soma-medium.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "MetaNutricional",
+      "estado": "percentual",
+      "rfs": [
+        "RF-ALI-MACRO-009"
+      ],
+      "criterios": [
+        "RF-ALI-MACRO-009:C02"
+      ],
+      "tamanho": "medium",
+      "tema": "claro",
+      "descricao": "Soma diferente de 100%: o anel mostra 105%, a tela pede o ajuste e não salva",
+      "roteiro": "meta-nutricional-soma",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 21769)",
+      "sha": "7bd9a3b13",
+      "capturado_em": "2026-12-25T06:02:25",
+      "origem": "playwright"
+    },
+    {
       "arquivo": "web-meta-nutricional-sugerida-compact.png",
       "tipo": "imagem",
       "plataforma": "web",
