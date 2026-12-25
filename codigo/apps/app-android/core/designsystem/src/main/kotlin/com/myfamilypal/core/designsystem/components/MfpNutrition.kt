@@ -181,19 +181,23 @@ fun MfpMacroSplit(rows: List<MfpMacroSplitRow>, label: String, modifier: Modifie
     BoxWithConstraints(modifier.fillMaxWidth()) {
         // The 300 dp column of the wide screens has no room for the name of the macro at the usual gaps.
         val tight = maxWidth < 290.dp
-        val gap = if (tight) 8.dp else 16.dp
-        val columnGap = if (tight) 4.dp else 12.dp
-        val dot = if (tight) 8.dp else 10.dp
-        val dotGap = if (tight) 4.dp else 8.dp
+        val density = LocalDensity.current
+        // The layout rounds each measure to whole pixels: the sum below has to use the same rounded values.
+        fun Dp.snapped() = with(density) { roundToPx().toDp() }
+        val gap = (if (tight) 8.dp else 16.dp).snapped()
+        val columnGap = (if (tight) 4.dp else 12.dp).snapped()
+        val dot = (if (tight) 8.dp else 10.dp).snapped()
+        val dotGap = (if (tight) 4.dp else 8.dp).snapped()
         val measurer = rememberTextMeasurer()
         val textStyle = sans(14f, 1.3f, FontWeight.Medium)
         val numberStyle = sans(14f, 1.3f, FontWeight.Medium, tabular = true)
-        val density = LocalDensity.current
         fun widest(style: TextStyle, text: (MfpMacroSplitRow) -> String) =
             with(density) { (rows.maxOfOrNull { measurer.measure(text(it), style, maxLines = 1).size.width } ?: 0).toDp() }
         val names = widest(textStyle) { it.label }
         val others = widest(numberStyle) { it.percentText } + widest(numberStyle) { it.amount } + dot + dotGap + columnGap * 2
-        val (placement, nameScale) = macroSplitPlacement(maxWidth, names, others, gap)
+        val (placement, nameScale) = macroSplitPlacement(maxWidth, names, others, gap, MACRO_SPLIT_DONUT.snapped())
+        // Scaled in pixels: from Android 14 on, a large font does not grow in proportion to the sp.
+        val nameSize = if (nameScale == 1f) textStyle.fontSize else with(density) { (textStyle.fontSize.toPx() * nameScale).toSp() }
 
         val donut: @Composable () -> Unit = {
             val turn = 360f / if (center == null) 100 else rows.sumOf { it.percent }.coerceAtLeast(1)
@@ -219,7 +223,7 @@ fun MfpMacroSplit(rows: List<MfpMacroSplitRow>, label: String, modifier: Modifie
         val name: @Composable (MfpMacroSplitRow) -> Unit = { r ->
             Row(horizontalArrangement = Arrangement.spacedBy(dotGap), verticalAlignment = Alignment.CenterVertically) {
                 Box(Modifier.size(dot).background(macroColor(r.kind), CircleShape))
-                Text(r.label, style = textStyle.copy(fontSize = textStyle.fontSize * nameScale), color = c.textPrimary)
+                Text(r.label, style = textStyle.copy(fontSize = nameSize), color = c.textPrimary)
             }
         }
         val percent: @Composable (MfpMacroSplitRow) -> Unit = { r -> Text(r.percentText, style = numberStyle, color = c.textPrimary) }
@@ -274,8 +278,8 @@ private const val MIN_NAME_SCALE = 0.85f
  * enough, as with a large font, the rows become columns (adaptatividade.md, section 6, rule 3): the legend goes below the donut and,
  * if it still does not fit there, the numbers go below the name. [names] is the widest name and [others] the rest of the row.
  */
-internal fun macroSplitPlacement(available: Dp, names: Dp, others: Dp, gap: Dp): Pair<MacroSplitPlacement, Float> {
-    val roomBeside = available - MACRO_SPLIT_DONUT - gap - others
+internal fun macroSplitPlacement(available: Dp, names: Dp, others: Dp, gap: Dp, donut: Dp = MACRO_SPLIT_DONUT): Pair<MacroSplitPlacement, Float> {
+    val roomBeside = available - donut - gap - others
     return when {
         names <= roomBeside -> MacroSplitPlacement.Beside to 1f
         // One dp less than the room: the text is measured in whole pixels.
