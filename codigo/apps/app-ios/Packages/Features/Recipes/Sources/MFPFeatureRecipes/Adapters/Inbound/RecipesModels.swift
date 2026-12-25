@@ -348,6 +348,8 @@ public final class AppRecipeModel: RecipesCommandModel {
         if content != nil && changes.version == seenVersion { return }
         seenVersion = changes.version
         await refresh()
+        // The person left while it was being read: coming back reads again, as the detail does (DIV-1306).
+        if Task.isCancelled { seenVersion = -1 }
     }
 
     public func retry() async {
@@ -361,6 +363,7 @@ public final class AppRecipeModel: RecipesCommandModel {
             let app = try await useCases.appRecipe(ctx, baseRecipeId)
             state = .ready(Content(context: ctx, app: app, restrictions: try? await useCases.restrictions(ctx)))
         } catch {
+            if Task.isCancelled { return } // not a failure to show: the screen is gone
             let e = asRecipesError(error)
             if content == nil || e.code == "base-recipe-not-found" { state = .failed(e) }
         }
@@ -377,7 +380,11 @@ public final class AppRecipeModel: RecipesCommandModel {
             }
         }
         guard done else { return nil }
-        if var now = content, let copy { now.app.familyRecipeId = copy; state = .ready(now) }
+        if let copy {
+            // "Ver na família" right away waits for the read side to have the copy, as a recipe just created does.
+            changes.created(copy)
+            if var now = content { now.app.familyRecipeId = copy; state = .ready(now) }
+        }
         changes.changed()
         // The copy is in hand; the list under this screen is what reads again.
         seenVersion = changes.version

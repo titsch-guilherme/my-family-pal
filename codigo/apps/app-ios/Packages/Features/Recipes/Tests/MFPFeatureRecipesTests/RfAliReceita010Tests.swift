@@ -93,6 +93,37 @@ import Testing
         #expect(m.content?.app.familyRecipeId == nil)
     }
 
+    @Test("[RF-ALI-RECEITA-010] C03 \"Ver na família\" logo depois de adicionar espera a leitura ter a cópia")
+    func viewRightAfterAdding() async throws {
+        let w = RecipesWorld()
+        let m = await w.app(RecipesWorld.beans)
+        #expect(await m.add() == .addedToFamily)
+        let copy = try #require(m.content?.app.familyRecipeId)
+        let made = try #require(await w.recipe(copy))
+        await w.gateway.edit { $0.recipes.removeAll { $0.recipeId == copy } }
+        let detail = RecipeDetailModel(recipeId: copy, useCases: w.useCases, changes: w.changes)
+        detail.createdDelays = [.milliseconds(50), .milliseconds(50), .milliseconds(200)]
+        let loading = Task { await detail.load() }
+        try await Task.sleep(for: .milliseconds(20))
+        #expect(detail.state == .loading)
+        await w.gateway.edit { $0.recipes.append(made) }
+        await loading.value
+        #expect(detail.content?.recipe.name == "Feijão caseiro")
+    }
+
+    @Test("[RF-ALI-RECEITA-010] C03 sair da receita do app durante a leitura e voltar lê de novo (DIV-1306)")
+    func leftWhileReading() async throws {
+        let w = RecipesWorld()
+        let m = await w.app(RecipesWorld.beans)
+        w.changes.changed()
+        let loading = Task { await m.load() }
+        loading.cancel()
+        await loading.value
+        let copy = try await w.gateway.addAppRecipeToFamily(familyId: FakeRecipesState.family, baseRecipeId: RecipesWorld.beans)
+        await m.load()
+        #expect(m.content?.app.familyRecipeId == copy)
+    }
+
     @Test("[RF-ALI-RECEITA-010] C03 outro adulto adicionou antes - a tela mostra que a família já tem")
     func alreadyAdded() async throws {
         let w = RecipesWorld()
