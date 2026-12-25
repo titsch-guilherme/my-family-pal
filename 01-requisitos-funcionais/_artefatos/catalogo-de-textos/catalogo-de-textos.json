@@ -8843,6 +8843,24 @@
         "web:menu"
       ]
     },
+    "menu.targetMet": {
+      "en-US": "Target met",
+      "pt-BR": "Meta atendida",
+      "destinos": [
+        "android:menu",
+        "web:menu"
+      ],
+      "nota": "RN-ALI-CARDAPIO-005 (rodada r28 do módulo 02, DEC-1954)."
+    },
+    "menu.macroMet": {
+      "en-US": "Met",
+      "pt-BR": "Atendido",
+      "destinos": [
+        "android:menu",
+        "web:menu"
+      ],
+      "nota": "RN-ALI-CARDAPIO-005 (rodada r28 do módulo 02, DEC-1954)."
+    },
     "menu.memberCoverage": {
       "en-US": "{name}: {percent}% of target",
       "pt-BR": "{name}: {percent}% da meta",
@@ -14652,6 +14670,27 @@
       ],
       "nota": "Cardápio semanal (módulo 02), implementação do web-app (DEC-104)."
     },
+    "menu.targetChangedTitle": {
+      "en-US": "{name}'s target changed",
+      "pt-BR": "A meta de {name} mudou",
+      "parametros": [
+        "name"
+      ],
+      "destinos": [
+        "android:menu",
+        "web:menu"
+      ],
+      "nota": "RF-ALI-MACRO-004 C02 (rodada r27 do módulo 02)."
+    },
+    "menu.targetChangedBody": {
+      "en-US": "The servings in this draft use the previous target. Generate the menu again to use the new one.",
+      "pt-BR": "As porções deste rascunho usam a meta anterior. Gere o cardápio de novo para usar a nova.",
+      "destinos": [
+        "android:menu",
+        "web:menu"
+      ],
+      "nota": "RF-ALI-MACRO-004 C02 (rodada r27 do módulo 02)."
+    },
     "menu.targetNotMetTitle": {
       "en-US": "{name}'s {macro} target not met",
       "pt-BR": "Meta de {macro} de {name} não atendida",
@@ -15753,7 +15792,8 @@
       "en-US": "From the app",
       "destinos": [
         "android:recipes",
-        "web:recipes"
+        "web:recipes",
+        "ios:recipes"
       ],
       "nota": "RF-ALI-RECEITA-010, tela Receitas: filtro das receitas do app."
     },
@@ -15762,7 +15802,8 @@
       "en-US": "Ready-made recipes from the app. Add them to the family to use them in the menu and edit them.",
       "destinos": [
         "android:recipes",
-        "web:recipes"
+        "web:recipes",
+        "ios:recipes"
       ],
       "nota": "RF-ALI-RECEITA-010, tela Receitas: estado catalogoBase."
     },
@@ -15771,7 +15812,8 @@
       "en-US": "A recipe from the app. Add it to the family to use it in the menu and change the ingredients.",
       "destinos": [
         "android:recipes",
-        "web:recipes"
+        "web:recipes",
+        "ios:recipes"
       ],
       "nota": "RF-ALI-RECEITA-010, tela Receitas: estado detalheBase."
     },
@@ -15780,7 +15822,8 @@
       "en-US": "In the family",
       "destinos": [
         "android:recipes",
-        "web:recipes"
+        "web:recipes",
+        "ios:recipes"
       ],
       "nota": "RF-ALI-RECEITA-010, tela Receitas: selo da receita do app que a família já adicionou."
     },
@@ -15789,7 +15832,8 @@
       "en-US": "Add to family",
       "destinos": [
         "android:recipes",
-        "web:recipes"
+        "web:recipes",
+        "ios:recipes"
       ],
       "nota": "RF-ALI-RECEITA-010, tela Receitas: botão do estado detalheBase."
     },
@@ -15798,7 +15842,8 @@
       "en-US": "View in family",
       "destinos": [
         "android:recipes",
-        "web:recipes"
+        "web:recipes",
+        "ios:recipes"
       ],
       "nota": "RF-ALI-RECEITA-010, tela Receitas: botão da receita do app que a família já adicionou (RN-ALI-RECEITA-012)."
     },
@@ -15807,7 +15852,8 @@
       "en-US": "Added to the family",
       "destinos": [
         "android:recipes",
-        "web:recipes"
+        "web:recipes",
+        "ios:recipes"
       ],
       "nota": "RF-ALI-RECEITA-010, tela Receitas: aviso depois de adicionar."
     },
@@ -15816,7 +15862,8 @@
       "en-US": "See recipes from the app",
       "destinos": [
         "android:recipes",
-        "web:recipes"
+        "web:recipes",
+        "ios:recipes"
       ],
       "nota": "RF-ALI-RECEITA-010, tela Receitas: botão do estado vazio."
     },
@@ -15825,7 +15872,8 @@
       "pt-BR": "Quantidade flexível",
       "destinos": [
         "android:recipes",
-        "web:recipes"
+        "web:recipes",
+        "ios:recipes"
       ],
       "nota": "Ingrediente flexível (RF-ALI-RECEITA-012, RN-ALI-RECEITA-014; protótipo Receitas, estados ingrediente, ingredienteFlexivel e detalheFlexivel). Android e iPhone entram no PR de cada plataforma."
     },
@@ -15834,7 +15882,8 @@
       "pt-BR": "O cardápio pode aumentar ou diminuir este ingrediente para chegar à meta de cada pessoa. Os outros ficam como na receita.",
       "destinos": [
         "android:recipes",
-        "web:recipes"
+        "web:recipes",
+        "ios:recipes"
       ],
       "nota": "Ingrediente flexível (RF-ALI-RECEITA-012, RN-ALI-RECEITA-014; protótipo Receitas, estados ingrediente, ingredienteFlexivel e detalheFlexivel). Android e iPhone entram no PR de cada plataforma."
     },
@@ -15843,7 +15892,8 @@
       "pt-BR": "Flexível",
       "destinos": [
         "android:recipes",
-        "web:recipes"
+        "web:recipes",
+        "ios:recipes"
       ],
       "nota": "Ingrediente flexível (RF-ALI-RECEITA-012, RN-ALI-RECEITA-014; protótipo Receitas, estados ingrediente, ingredienteFlexivel e detalheFlexivel). Android e iPhone entram no PR de cada plataforma."
     },
@@ -15852,7 +15902,8 @@
       "pt-BR": "O cardápio ajusta os flexíveis à meta de cada pessoa. Aqui estão as quantidades da receita.",
       "destinos": [
         "android:recipes",
-        "web:recipes"
+        "web:recipes",
+        "ios:recipes"
       ],
       "nota": "Ingrediente flexível (RF-ALI-RECEITA-012, RN-ALI-RECEITA-014; protótipo Receitas, estados ingrediente, ingredienteFlexivel e detalheFlexivel). Android e iPhone entram no PR de cada plataforma."
     },

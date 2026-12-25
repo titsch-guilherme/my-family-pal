@@ -113,6 +113,9 @@ enum class WeekPosition { Earlier, Past, Current, Next, Later }
 /** Warning codes of the service (DEC-104), parsed. */
 sealed interface MenuWarning {
     data object NoTargets : MenuWarning
+
+    /** The member's target changed after the draft was planned (RN-ALI-MACRO-009). */
+    data class TargetChanged(val memberId: String) : MenuWarning
     data class NoRecipes(val meal: Meal) : MenuWarning
     data object RepeatedRecipes : MenuWarning
     data class Restrictions(val codes: List<String>) : MenuWarning
@@ -148,6 +151,7 @@ object MenuRules {
 
     fun parseWarning(code: String): MenuWarning? = when {
         code == "no-targets" -> MenuWarning.NoTargets
+        code.startsWith("targets-changed:") -> code.removePrefix("targets-changed:").takeIf { it.isNotEmpty() }?.let { MenuWarning.TargetChanged(it) }
         code == "repeated-recipes" -> MenuWarning.RepeatedRecipes
         code.startsWith("no-recipes:") -> Meal.of(code.removePrefix("no-recipes:"))?.let { MenuWarning.NoRecipes(it) }
         code.startsWith("restrictions:") -> MenuWarning.Restrictions(code.removePrefix("restrictions:").split(',').filter { it.isNotEmpty() })
@@ -167,6 +171,9 @@ object MenuRules {
 
     /** RN-ALI-CARDAPIO-005: a macro is met between 90% and 110%. */
     fun isMet(percent: Double) = percent in 90.0..110.0
+
+    /** The day's target is met when the calories and every macro of the member's target are (DEC-1954); a target without calories has none to meet. */
+    fun isTargetMet(c: Coverage) = listOfNotNull(c.kcal.takeIf { c.hasKcalTarget }, c.protein, c.carbs, c.fat).all(::isMet)
 
     /** Servings move in steps of 0.25 between 0.5 and 3 (RN-ALI-CARDAPIO-004). */
     const val SERVING_MIN = 0.5

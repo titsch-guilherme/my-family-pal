@@ -26,6 +26,7 @@ import com.myfamilypal.feature.foods.domain.NewMeasure
 import com.myfamilypal.feature.foods.domain.compositeErrors
 import com.myfamilypal.feature.foods.domain.validate
 import dagger.hilt.android.lifecycle.HiltViewModel
+import java.time.LocalDate
 import javax.inject.Inject
 import javax.inject.Singleton
 import kotlinx.coroutines.Job
@@ -83,7 +84,7 @@ sealed interface FoodsEffect {
     data class Undoable(val notice: FoodsNotice, val undo: () -> Unit) : FoodsEffect
 
     /** What was logged, with "Ver diário", which goes back to the diary (prototype AdicionarAlimento `registrado`). */
-    data class Logged(val notice: FoodsNotice, val diary: MfpRoute.Diary) : FoodsEffect
+    data class Logged(val notice: FoodsNotice, val diary: MfpRoute.Diary, val onView: () -> Unit) : FoodsEffect
 }
 
 /** A refused command: the problem+json `code` (or `network`) and what the refusal names. */
@@ -110,6 +111,21 @@ class FoodsChanges @Inject constructor() {
         _version.update { it + 1 }
         if (notice != null) _notice.value = notice
     }
+
+    /** The member and the day of a log, for the diary that "Ver diário" opens. */
+    data class LoggedDay(val memberId: String, val date: LocalDate)
+
+    private var loggedDay: LoggedDay? = null
+
+    /**
+     * "Ver diário" was tapped: the diary it opens may already be in the stack, moved to another day by the arrows, and
+     * shows the day of the log instead (RF-ALI-DIARIO-003).
+     */
+    fun viewDay(memberId: String, date: LocalDate) {
+        loggedDay = LoggedDay(memberId, date)
+    }
+
+    fun takeDay(): LoggedDay? = loggedDay.also { loggedDay = null }
 
     private val _keptStale = MutableStateFlow(emptySet<String>())
     /** Stale-suggestion notices the person kept, per member and weight ("Manter"): until the app closes, saved nowhere (RN-ALI-MACRO-016). */

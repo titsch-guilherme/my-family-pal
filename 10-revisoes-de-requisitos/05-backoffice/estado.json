@@ -7546,6 +7546,119 @@
           "hash": "698965f17b84887b",
           "hash_anterior": "fdcee5fee4425d57",
           "feedback": "correção mecânica (DEC-054: junção com a main (PR 740) sem mudança de texto); DIV-348"
+        },
+        {
+          "rodada": "2026-12-24-r41",
+          "data": "2026-12-25",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: vale o RF aprovado",
+          "divergencias": [
+            "DIV-1990"
+          ],
+          "hash": "4a4990d05dcb9a79",
+          "hash_anterior": "5c664a41ce4e24e8",
+          "feedback": "correção mecânica (DEC-054: vale o RF aprovado); DIV-1990"
+        },
+        {
+          "rodada": "2026-12-24-r41",
+          "data": "2026-12-25",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: vale o RF aprovado",
+          "divergencias": [
+            "DIV-1990"
+          ],
+          "hash": "09d33b903d900605",
+          "hash_anterior": "8c7cc5a1bf82adff",
+          "feedback": "correção mecânica (DEC-054: vale o RF aprovado); DIV-1990"
+        },
+        {
+          "rodada": "2026-12-24-r41",
+          "data": "2026-12-25",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: vale o RF aprovado",
+          "divergencias": [
+            "DIV-1990"
+          ],
+          "hash": "0195b1d262c4113b",
+          "hash_anterior": "3ff4d422020fd527",
+          "feedback": "correção mecânica (DEC-054: vale o RF aprovado); DIV-1990"
+        },
+        {
+          "rodada": "2026-12-24-r41",
+          "data": "2026-12-25",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: vale o RF aprovado",
+          "divergencias": [
+            "DIV-1990"
+          ],
+          "hash": "13c81b9966fad271",
+          "hash_anterior": "f1e6e72fdf464b5c",
+          "feedback": "correção mecânica (DEC-054: vale o RF aprovado); DIV-1990"
+        },
+        {
+          "rodada": "2026-12-24-r41",
+          "data": "2026-12-25",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: vale o RF aprovado",
+          "divergencias": [
+            "DIV-1990"
+          ],
+          "hash": "d994b7525ec68171",
+          "hash_anterior": "698965f17b84887b",
+          "feedback": "correção mecânica (DEC-054: vale o RF aprovado); DIV-1990"
+        },
+        {
+          "rodada": "2026-12-24-r41",
+          "data": "2026-12-25",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-1953: textos do cenário aprovado RF-ALI-MACRO-004 C02",
+          "divergencias": [
+            "DIV-1946"
+          ],
+          "hash": "9d19df33851b799f",
+          "hash_anterior": "698965f17b84887b",
+          "feedback": "correção mecânica (DEC-1953: textos do cenário aprovado RF-ALI-MACRO-004 C02); DIV-1946"
+        },
+        {
+          "rodada": "2026-12-24-r41",
+          "data": "2026-12-25",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-1954: textos do protótipo aprovado Cardapio, semanaAtendida",
+          "divergencias": [
+            "DIV-1947"
+          ],
+          "hash": "2c2c05f534193404",
+          "hash_anterior": "9d19df33851b799f",
+          "feedback": "correção mecânica (DEC-1954: textos do protótipo aprovado Cardapio, semanaAtendida); DIV-1947"
+        },
+        {
+          "rodada": "2026-12-24-r41",
+          "data": "2026-12-25",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-1953 e DEC-1954: textos dos cenários e do protótipo aprovados",
+          "divergencias": [
+            "DIV-1946",
+            "DIV-1947"
+          ],
+          "hash": "fe072b0effd1b080",
+          "hash_anterior": "d994b7525ec68171",
+          "feedback": "correção mecânica (DEC-1953 e DEC-1954: textos dos cenários e do protótipo aprovados); DIV-1946, DIV-1947"
         }
       ],
       "decisao": "aprovado",
@@ -7553,7 +7666,7 @@
       "data": "2026-12-25",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "698965f17b84887b"
+      "hash": "fe072b0effd1b080"
     },
     "CT:RF-BKO-MCPMEM-001": {
       "tipo": "CT",

@@ -515,7 +515,7 @@ private fun HowMuchScreen(
             val name = FoodsFormat.lower(FoodsFormat.allergenName(recipeConflict))
             stringResource(R.string.add_food_recipe_subtitle, item.servings.toString(), name, restrictionOf(recipeConflict) ?: name, memberName)
         }
-        else -> food?.let { f -> listOfNotNull(f.category?.let { FoodsFormat.categoryName(it) }, if (f.liquid) stringResource(R.string.foods_liquid_hint) else null).joinToString(" · ") }.orEmpty()
+        else -> food?.let { f -> listOfNotNull(f.category?.let { FoodsFormat.categoryName(it) }, f.brand.takeIf { f.branded }, f.barcode?.takeIf { f.branded }?.let { stringResource(R.string.foods_barcode_line, it) }, if (f.liquid) stringResource(R.string.foods_liquid_hint) else null).joinToString(" · ") }.orEmpty()
     }
     val line = if (measure != null && FoodUnits.plain(measure.measureId)) {
         // "100 g" or "3,5 oz", once: the measure is the amount itself, as the web.
@@ -553,10 +553,13 @@ private fun HowMuchScreen(
         },
     ) {
         Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-            // The line wraps beside the heart (prototype `receita`); the badge follows the text (`detalhe`).
-            Row(Modifier.weight(1f), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                Text(note + if (food?.verified == true && note.isNotEmpty()) " ·" else "", Modifier.weight(1f, fill = false), color = MfpTheme.colors.textSecondary, fontSize = 13.sp, lineHeight = 18.sp)
-                if (food?.verified == true) MfpFoodBadge(MfpFoodBadgeKind.Verified, stringResource(R.string.foods_verified))
+            Column(Modifier.weight(1f)) {
+                // The line wraps beside the heart (prototype `receita`); the badge follows the text (`detalhe`).
+                Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                    Text(note + if (food?.verified == true && note.isNotEmpty()) " ·" else "", Modifier.weight(1f, fill = false), color = MfpTheme.colors.textSecondary, fontSize = 13.sp, lineHeight = 18.sp)
+                    if (food?.verified == true) MfpFoodBadge(MfpFoodBadgeKind.Verified, stringResource(R.string.foods_verified))
+                }
+                if (food?.branded == true && food.allergens.isEmpty()) Note(stringResource(R.string.nutrition_allergens_missing))
             }
             MfpIconButton(
                 if (favorite) FoodIcons.HeartFilled else FoodIcons.Heart,
@@ -629,14 +632,7 @@ private fun HowMuchScreen(
         if (food != null) {
             Panel {
                 PanelHeading(stringResource(R.string.nutrition_facts_per, FoodsFormat.basis(food.liquid)))
-                MfpNutritionFacts(
-                    factsRows(food),
-                    note = when {
-                        food.source != FoodSource.Base -> null
-                        food.verified -> stringResource(R.string.foods_source_base_verified)
-                        else -> stringResource(R.string.foods_source_base)
-                    },
-                )
+                MfpNutritionFacts(factsRows(food), note = sourceLine(food))
             }
         }
         if (error != null) MfpBanner(commandErrorText(error), tone = MfpTone.Danger)

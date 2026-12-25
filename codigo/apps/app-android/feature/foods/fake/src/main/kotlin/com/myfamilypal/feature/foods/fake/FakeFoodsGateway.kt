@@ -45,6 +45,8 @@ data class FakeFood(
     val active: Boolean = true,
     /** Only in a composite food (RF-ALI-ALIMENTO-018). */
     val composition: Composition? = null,
+    /** A product of Open Food Facts (RF-ALI-ALIMENTO-020); the family's copy keeps it. */
+    val branded: Boolean = false,
 )
 
 /** Who uses the fake: the adult Guilherme, the dependent Lia, or an adult whose family has no foods yet. */
@@ -123,6 +125,7 @@ private fun FakeFood.detail(source: FoodSource) = FoodDetail(
     createdBy = createdBy,
     createdAt = createdAt,
     composition = composition,
+    branded = branded,
 )
 
 private fun fail(code: String, details: List<String> = emptyList()): MfpResult.Failure = MfpResult.Failure(
@@ -173,7 +176,7 @@ class FakeFoodsGateway(val state: FakeFoodsState = FakeFoodsState()) : FoodsGate
 
     override suspend fun lookupFoodByBarcode(familyId: String, barcode: String): MfpResult<BarcodeLookup> {
         state.family.firstOrNull { it.barcode == barcode }?.let { return MfpResult.Success(BarcodeLookup(it.foodId, false)) }
-        state.base.firstOrNull { it.active && it.barcode == barcode }?.let { return MfpResult.Success(BarcodeLookup(it.foodId, false)) }
+        (state.base + state.extra).firstOrNull { it.active && it.barcode == barcode }?.let { return MfpResult.Success(BarcodeLookup(it.foodId, false)) }
         // RF-ALI-ALIMENTO-008: an unknown code leads adults to the form; dependents cannot create (as the service).
         return MfpResult.Success(BarcodeLookup(null, state.context?.canEdit == true))
     }

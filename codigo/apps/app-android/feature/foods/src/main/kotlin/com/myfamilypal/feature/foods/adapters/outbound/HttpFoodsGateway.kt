@@ -363,6 +363,8 @@ private fun FoodSummaryDto.toDomain() = FoodSummary(
     nutrients = nutrients.orEmpty(),
 )
 
+private const val OPEN_FOOD_FACTS = "open-food-facts"
+
 private fun FoodDetailDto.toDomain() = FoodDetail(
     foodId = foodId,
     source = if (source == "family") FoodSource.Family else FoodSource.Base,
@@ -378,6 +380,7 @@ private fun FoodDetailDto.toDomain() = FoodDetail(
     allergens = allergens.orEmpty(),
     notForDiets = notForDiets.orEmpty(),
     verified = verified,
+    branded = dataSource == OPEN_FOOD_FACTS,
     barcode = barcode,
     createdBy = createdBy,
     createdAt = createdAt,

@@ -130,7 +130,8 @@ export function WeekPage() {
   // "Repetir esta semana" on a past week copies it into the week of today, or the next one if this already has a menu.
   const repeatTarget = past ? mondayOf(today) : weekStart;
 
-  const views = ctx.canEdit ? warningViews((current?.warnings ?? []).filter((w) => !closing.includes(w)), ctx.members, ctx.memberId) : [];
+  // A dependent with an account sees only that their own target changed (RN-ALI-MACRO-009); planning the week is up to the adults.
+  const views = warningViews((current?.warnings ?? []).filter((w) => !closing.includes(w)), ctx.members, ctx.memberId).filter((v) => ctx.canEdit || v.generate);
   /** "Fechar aviso" (RF-ALI-CARDAPIO-009 C05): it leaves at once and comes back if the service refuses. */
   const dismiss = async (menuId: string, codes: ReadonlyArray<string>) => {
     setClosing((now) => [...now, ...codes]);
@@ -255,7 +256,7 @@ export function WeekPage() {
             icon: <BannerIcon path={WARNING_PATH} circle={false} />,
             title: v.title,
             children: v.body,
-            actions: <WarningActions view={v} members={ctx.members} />,
+            actions: <WarningActions view={v} members={ctx.members} onGenerate={canEdit ? () => setSheet('generate') : undefined} />,
           }))}
           closeLabel={t.menu.closeWarning}
           moreLabel={(n) => (n === 1 ? t.menu.oneMoreWarning : t.menu.moreWarnings(String(n)))}
@@ -314,9 +315,14 @@ export function WeekPage() {
 }
 
 /** What a warning leads to: the recipes, the member's target or everyone's targets. */
-function WarningActions({ view, members }: { readonly view: WarningView; readonly members: ReadonlyArray<Member> }) {
+function WarningActions({ view, members, onGenerate }: { readonly view: WarningView; readonly members: ReadonlyArray<Member>; readonly onGenerate?: (() => void) | undefined }) {
   return (
     <>
+      {view.generate && onGenerate ? (
+        <Button variant="text" onClick={onGenerate}>
+          {t.menu.generate}
+        </Button>
+      ) : null}
       {view.recipes ? (
         <Link className="mfp-button mfp-button--text" to={routes.recipes.root()}>
           {t.menu.viewRecipes}
