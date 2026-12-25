@@ -1,8 +1,8 @@
 {
   "modulo": "02-alimentacao",
   "titulo": "02-alimentacao",
-  "gerado_em": "2026-12-25T00:58:58",
-  "sha": "7995088352",
+  "gerado_em": "2026-12-25T01:07:23",
+  "sha": "6ca3022bc5",
   "rfs": [
     {
       "id": "RF-ALI-ALIMENTO-001",
@@ -249,6 +249,26 @@
           }
         ],
         "web-app": [
+          {
+            "nome": "[RF-ALI-ALIMENTO-001][RF-ALI-ALIMENTO-003][RF-ALI-ALIMENTO-005][RF-ALI-ALIMENTO-006][RF-ALI-ALIMENTO-007][RF-ALI-ALIMENTO-010][RF-ALI-ALIMENTO-011][RF-ALI-ALIMENTO-012][RF-ALI-ALIMENTO-013][RF-ALI-ALIMENTO-014][RF-ALI-ALIMENTO-015][RF-ALI-ALIMENTO-016] 01 catálogo de alimentos",
+            "classe": "02-alimentacao/01-catalogo-de-alimentos.spec.mjs",
+            "status": "passou",
+            "tempo": "33.639",
+            "criterios": [],
+            "suite": "e2e",
+            "sha": "7995088352",
+            "sha_publicado": "d619c775c73dbc16a3012a0d9327dfaf9497fa4f"
+          },
+          {
+            "nome": "[RF-ALI-CARDAPIO-013][RF-ALI-ALIMENTO-001] 11 família nova abre Alimentação sem recarregar",
+            "classe": "02-alimentacao/11-familia-nova-sem-recarregar.spec.mjs",
+            "status": "passou",
+            "tempo": "8.346",
+            "criterios": [],
+            "suite": "e2e",
+            "sha": "7995088352",
+            "sha_publicado": "d619c775c73dbc16a3012a0d9327dfaf9497fa4f"
+          },
           {
             "nome": "RF-ALI-ALIMENTO-001 a lista abre com a família criada depois de o módulo carregar > [RF-ALI-ALIMENTO-001] o contexto ainda sem a família logo depois de criá-la: a lista espera e abre",
             "classe": "tests/familia-criada-depois.test.tsx",
@@ -931,7 +951,7 @@
           "chave": "execucao",
           "rotulo": "Testes que citam o RF executados e passando, em cada componente",
           "status": "aviso",
-          "detalhe": "27 teste(s) passaram; sem resultado de: Android, iOS"
+          "detalhe": "29 teste(s) passaram; sem resultado de: Android, iOS"
         },
         {
           "chave": "visual",
@@ -993,7 +1013,7 @@
           "abrev": "web",
           "componente": "web-app",
           "titulo": "Busca encontra itens do catálogo base e da família",
-          "motivo": "jornada `01-catalogo-de-alimentos` sem resultado contra dev"
+          "motivo": "jornada `01-catalogo-de-alimentos` rodou contra uma versão da tela anterior à atual (publique em dev e rode de novo)"
         },
         {
           "caso": "C02",
@@ -1017,7 +1037,7 @@
           "abrev": "web",
           "componente": "web-app",
           "titulo": "Busca sem resultado",
-          "motivo": "jornada `01-catalogo-de-alimentos` sem resultado contra dev"
+          "motivo": "jornada `01-catalogo-de-alimentos` rodou contra uma versão da tela anterior à atual (publique em dev e rode de novo)"
         },
         {
           "caso": "C03",
@@ -1041,7 +1061,7 @@
           "abrev": "web",
           "componente": "web-app",
           "titulo": "Busca curta demais",
-          "motivo": "jornada `01-catalogo-de-alimentos` sem resultado contra dev"
+          "motivo": "jornada `01-catalogo-de-alimentos` rodou contra uma versão da tela anterior à atual (publique em dev e rode de novo)"
         },
         {
           "caso": "C04",
@@ -2116,6 +2136,26 @@
         ],
         "web-app": [
           {
+            "nome": "[RF-ALI-ALIMENTO-001][RF-ALI-ALIMENTO-003][RF-ALI-ALIMENTO-005][RF-ALI-ALIMENTO-006][RF-ALI-ALIMENTO-007][RF-ALI-ALIMENTO-010][RF-ALI-ALIMENTO-011][RF-ALI-ALIMENTO-012][RF-ALI-ALIMENTO-013][RF-ALI-ALIMENTO-014][RF-ALI-ALIMENTO-015][RF-ALI-ALIMENTO-016] 01 catálogo de alimentos",
+            "classe": "02-alimentacao/01-catalogo-de-alimentos.spec.mjs",
+            "status": "passou",
+            "tempo": "33.639",
+            "criterios": [],
+            "suite": "e2e",
+            "sha": "7995088352",
+            "sha_publicado": "d619c775c73dbc16a3012a0d9327dfaf9497fa4f"
+          },
+          {
+            "nome": "[RF-ALI-ALIMENTO-019][RF-ALI-ALIMENTO-003] 12 alimento no cardápio",
+            "classe": "02-alimentacao/12-alimento-no-cardapio.spec.mjs",
+            "status": "passou",
+            "tempo": "37.199",
+            "criterios": [],
+            "suite": "e2e",
+            "sha": "7995088352",
+            "sha_publicado": "d619c775c73dbc16a3012a0d9327dfaf9497fa4f"
+          },
+          {
             "nome": "RF-ALI-ALIMENTO-003 Ver detalhes do alimento > [RF-ALI-ALIMENTO-003] C01 Detalhes",
             "classe": "tests/rf-ali-alimento-003.test.tsx",
             "status": "passou",
@@ -2512,7 +2552,7 @@
           "chave": "execucao",
           "rotulo": "Testes que citam o RF executados e passando, em cada componente",
           "status": "aviso",
-          "detalhe": "9 teste(s) passaram; sem resultado de: Android, iOS"
+          "detalhe": "11 teste(s) passaram; sem resultado de: Android, iOS"
         },
         {
           "chave": "visual",
@@ -2558,7 +2598,7 @@
           "abrev": "web",
           "componente": "web-app",
           "titulo": "Detalhes",
-          "motivo": "jornada `01-catalogo-de-alimentos` sem resultado contra dev"
+          "motivo": "jornada `01-catalogo-de-alimentos` rodou contra uma versão da tela anterior à atual (publique em dev e rode de novo)"
         },
         {
           "caso": "C02",
@@ -2582,7 +2622,7 @@
           "abrev": "web",
           "componente": "web-app",
           "titulo": "Dependente com conta vinculada",
-          "motivo": "jornada `12-alimento-no-cardapio` sem resultado contra dev"
+          "motivo": "jornada `12-alimento-no-cardapio` rodou contra uma versão da tela anterior à atual (publique em dev e rode de novo)"
         }
       ],
       "casos_tabela": [
@@ -3485,6 +3525,16 @@
         ],
         "web-app": [
           {
+            "nome": "[RF-ALI-ALIMENTO-001][RF-ALI-ALIMENTO-003][RF-ALI-ALIMENTO-005][RF-ALI-ALIMENTO-006][RF-ALI-ALIMENTO-007][RF-ALI-ALIMENTO-010][RF-ALI-ALIMENTO-011][RF-ALI-ALIMENTO-012][RF-ALI-ALIMENTO-013][RF-ALI-ALIMENTO-014][RF-ALI-ALIMENTO-015][RF-ALI-ALIMENTO-016] 01 catálogo de alimentos",
+            "classe": "02-alimentacao/01-catalogo-de-alimentos.spec.mjs",
+            "status": "passou",
+            "tempo": "33.639",
+            "criterios": [],
+            "suite": "e2e",
+            "sha": "7995088352",
+            "sha_publicado": "d619c775c73dbc16a3012a0d9327dfaf9497fa4f"
+          },
+          {
             "nome": "[RF-ALI-ALIMENTO-005] form body follows CMD-CreateFood > rounds typed calories to the contract step",
             "classe": "tests/food-form-contract.test.ts",
             "status": "passou",
@@ -3933,7 +3983,7 @@
           "chave": "execucao",
           "rotulo": "Testes que citam o RF executados e passando, em cada componente",
           "status": "aviso",
-          "detalhe": "13 teste(s) passaram; sem resultado de: Android, iOS"
+          "detalhe": "14 teste(s) passaram; sem resultado de: Android, iOS"
         },
         {
           "chave": "visual",
@@ -3979,7 +4029,7 @@
           "abrev": "web",
           "componente": "web-app",
           "titulo": "Cadastro válido",
-          "motivo": "jornada `01-catalogo-de-alimentos` sem resultado contra dev"
+          "motivo": "jornada `01-catalogo-de-alimentos` rodou contra uma versão da tela anterior à atual (publique em dev e rode de novo)"
         },
         {
           "caso": "C02",
@@ -4011,7 +4061,7 @@
           "abrev": "web",
           "componente": "web-app",
           "titulo": "Dados obrigatórios ausentes",
-          "motivo": "jornada `01-catalogo-de-alimentos` sem resultado contra dev"
+          "motivo": "jornada `01-catalogo-de-alimentos` rodou contra uma versão da tela anterior à atual (publique em dev e rode de novo)"
         },
         {
           "caso": "C03",
@@ -4035,7 +4085,7 @@
           "abrev": "web",
           "componente": "web-app",
           "titulo": "Valores impossíveis",
-          "motivo": "jornada `01-catalogo-de-alimentos` sem resultado contra dev"
+          "motivo": "jornada `01-catalogo-de-alimentos` rodou contra uma versão da tela anterior à atual (publique em dev e rode de novo)"
         }
       ],
       "casos_tabela": [
@@ -4232,6 +4282,16 @@
           }
         ],
         "web-app": [
+          {
+            "nome": "[RF-ALI-ALIMENTO-001][RF-ALI-ALIMENTO-003][RF-ALI-ALIMENTO-005][RF-ALI-ALIMENTO-006][RF-ALI-ALIMENTO-007][RF-ALI-ALIMENTO-010][RF-ALI-ALIMENTO-011][RF-ALI-ALIMENTO-012][RF-ALI-ALIMENTO-013][RF-ALI-ALIMENTO-014][RF-ALI-ALIMENTO-015][RF-ALI-ALIMENTO-016] 01 catálogo de alimentos",
+            "classe": "02-alimentacao/01-catalogo-de-alimentos.spec.mjs",
+            "status": "passou",
+            "tempo": "33.639",
+            "criterios": [],
+            "suite": "e2e",
+            "sha": "7995088352",
+            "sha_publicado": "d619c775c73dbc16a3012a0d9327dfaf9497fa4f"
+          },
           {
             "nome": "RF-ALI-ALIMENTO-006 Editar alimento próprio > [RF-ALI-ALIMENTO-006] C01 Edição propaga para receitas",
             "classe": "tests/rf-ali-alimento-006.test.tsx",
@@ -4517,7 +4577,7 @@
           "chave": "execucao",
           "rotulo": "Testes que citam o RF executados e passando, em cada componente",
           "status": "aviso",
-          "detalhe": "4 teste(s) passaram; sem resultado de: Android, iOS"
+          "detalhe": "5 teste(s) passaram; sem resultado de: Android, iOS"
         },
         {
           "chave": "visual",
@@ -4587,7 +4647,7 @@
           "abrev": "web",
           "componente": "web-app",
           "titulo": "Item do catálogo base",
-          "motivo": "jornada `01-catalogo-de-alimentos` sem resultado contra dev"
+          "motivo": "jornada `01-catalogo-de-alimentos` rodou contra uma versão da tela anterior à atual (publique em dev e rode de novo)"
         }
       ],
       "casos_tabela": [
@@ -4738,6 +4798,16 @@
           }
         ],
         "web-app": [
+          {
+            "nome": "[RF-ALI-ALIMENTO-001][RF-ALI-ALIMENTO-003][RF-ALI-ALIMENTO-005][RF-ALI-ALIMENTO-006][RF-ALI-ALIMENTO-007][RF-ALI-ALIMENTO-010][RF-ALI-ALIMENTO-011][RF-ALI-ALIMENTO-012][RF-ALI-ALIMENTO-013][RF-ALI-ALIMENTO-014][RF-ALI-ALIMENTO-015][RF-ALI-ALIMENTO-016] 01 catálogo de alimentos",
+            "classe": "02-alimentacao/01-catalogo-de-alimentos.spec.mjs",
+            "status": "passou",
+            "tempo": "33.639",
+            "criterios": [],
+            "suite": "e2e",
+            "sha": "7995088352",
+            "sha_publicado": "d619c775c73dbc16a3012a0d9327dfaf9497fa4f"
+          },
           {
             "nome": "RF-ALI-ALIMENTO-007 Excluir alimento próprio > [RF-ALI-ALIMENTO-007] C01 Exclusão de alimento sem uso",
             "classe": "tests/rf-ali-alimento-007.test.tsx",
@@ -5023,7 +5093,7 @@
           "chave": "execucao",
           "rotulo": "Testes que citam o RF executados e passando, em cada componente",
           "status": "aviso",
-          "detalhe": "5 teste(s) passaram; sem resultado de: Android, iOS"
+          "detalhe": "6 teste(s) passaram; sem resultado de: Android, iOS"
         },
         {
           "chave": "visual",
@@ -5069,7 +5139,7 @@
           "abrev": "web",
           "componente": "web-app",
           "titulo": "Exclusão de alimento sem uso",
-          "motivo": "jornada `01-catalogo-de-alimentos` sem resultado contra dev"
+          "motivo": "jornada `01-catalogo-de-alimentos` rodou contra uma versão da tela anterior à atual (publique em dev e rode de novo)"
         },
         {
           "caso": "C02",
@@ -5846,6 +5916,16 @@
         ],
         "web-app": [
           {
+            "nome": "[RF-ALI-ALIMENTO-001][RF-ALI-ALIMENTO-003][RF-ALI-ALIMENTO-005][RF-ALI-ALIMENTO-006][RF-ALI-ALIMENTO-007][RF-ALI-ALIMENTO-010][RF-ALI-ALIMENTO-011][RF-ALI-ALIMENTO-012][RF-ALI-ALIMENTO-013][RF-ALI-ALIMENTO-014][RF-ALI-ALIMENTO-015][RF-ALI-ALIMENTO-016] 01 catálogo de alimentos",
+            "classe": "02-alimentacao/01-catalogo-de-alimentos.spec.mjs",
+            "status": "passou",
+            "tempo": "33.639",
+            "criterios": [],
+            "suite": "e2e",
+            "sha": "7995088352",
+            "sha_publicado": "d619c775c73dbc16a3012a0d9327dfaf9497fa4f"
+          },
+          {
             "nome": "RF-ALI-ALIMENTO-010 Medidas do alimento > [RF-ALI-ALIMENTO-010] C01 Escolher a medida",
             "classe": "tests/rf-ali-alimento-010.test.tsx",
             "status": "passou",
@@ -6288,7 +6368,7 @@
           "chave": "execucao",
           "rotulo": "Testes que citam o RF executados e passando, em cada componente",
           "status": "aviso",
-          "detalhe": "6 teste(s) passaram; sem resultado de: Android, iOS"
+          "detalhe": "7 teste(s) passaram; sem resultado de: Android, iOS"
         },
         {
           "chave": "visual",
@@ -6382,7 +6462,7 @@
           "abrev": "web",
           "componente": "web-app",
           "titulo": "Adicionar uma medida a um alimento da família",
-          "motivo": "jornada `01-catalogo-de-alimentos` sem resultado contra dev"
+          "motivo": "jornada `01-catalogo-de-alimentos` rodou contra uma versão da tela anterior à atual (publique em dev e rode de novo)"
         }
       ],
       "casos_tabela": [
@@ -6582,6 +6662,16 @@
           }
         ],
         "web-app": [
+          {
+            "nome": "[RF-ALI-ALIMENTO-001][RF-ALI-ALIMENTO-003][RF-ALI-ALIMENTO-005][RF-ALI-ALIMENTO-006][RF-ALI-ALIMENTO-007][RF-ALI-ALIMENTO-010][RF-ALI-ALIMENTO-011][RF-ALI-ALIMENTO-012][RF-ALI-ALIMENTO-013][RF-ALI-ALIMENTO-014][RF-ALI-ALIMENTO-015][RF-ALI-ALIMENTO-016] 01 catálogo de alimentos",
+            "classe": "02-alimentacao/01-catalogo-de-alimentos.spec.mjs",
+            "status": "passou",
+            "tempo": "33.639",
+            "criterios": [],
+            "suite": "e2e",
+            "sha": "7995088352",
+            "sha_publicado": "d619c775c73dbc16a3012a0d9327dfaf9497fa4f"
+          },
           {
             "nome": "RF-ALI-ALIMENTO-011 Alimento líquido em mililitros > [RF-ALI-ALIMENTO-011] C02 Unidade imperial - a porção de 200 mL aparece como 6,8 fl oz",
             "classe": "tests/rf-ali-alimento-011-unidades.test.tsx",
@@ -6958,7 +7048,7 @@
           "chave": "execucao",
           "rotulo": "Testes que citam o RF executados e passando, em cada componente",
           "status": "aviso",
-          "detalhe": "9 teste(s) passaram; sem resultado de: Android, iOS"
+          "detalhe": "10 teste(s) passaram; sem resultado de: Android, iOS"
         },
         {
           "chave": "visual",
@@ -7004,7 +7094,7 @@
           "abrev": "web",
           "componente": "web-app",
           "titulo": "Cadastrar em mL",
-          "motivo": "jornada `01-catalogo-de-alimentos` sem resultado contra dev"
+          "motivo": "jornada `01-catalogo-de-alimentos` rodou contra uma versão da tela anterior à atual (publique em dev e rode de novo)"
         },
         {
           "caso": "C02",
@@ -7221,6 +7311,16 @@
           }
         ],
         "web-app": [
+          {
+            "nome": "[RF-ALI-ALIMENTO-001][RF-ALI-ALIMENTO-003][RF-ALI-ALIMENTO-005][RF-ALI-ALIMENTO-006][RF-ALI-ALIMENTO-007][RF-ALI-ALIMENTO-010][RF-ALI-ALIMENTO-011][RF-ALI-ALIMENTO-012][RF-ALI-ALIMENTO-013][RF-ALI-ALIMENTO-014][RF-ALI-ALIMENTO-015][RF-ALI-ALIMENTO-016] 01 catálogo de alimentos",
+            "classe": "02-alimentacao/01-catalogo-de-alimentos.spec.mjs",
+            "status": "passou",
+            "tempo": "33.639",
+            "criterios": [],
+            "suite": "e2e",
+            "sha": "7995088352",
+            "sha_publicado": "d619c775c73dbc16a3012a0d9327dfaf9497fa4f"
+          },
           {
             "nome": "RF-ALI-ALIMENTO-012 Categoria do alimento > [RF-ALI-ALIMENTO-012] C01 Escolher a categoria",
             "classe": "tests/rf-ali-alimento-012.test.tsx",
@@ -7518,7 +7618,7 @@
           "chave": "execucao",
           "rotulo": "Testes que citam o RF executados e passando, em cada componente",
           "status": "aviso",
-          "detalhe": "5 teste(s) passaram; sem resultado de: Android, iOS"
+          "detalhe": "6 teste(s) passaram; sem resultado de: Android, iOS"
         },
         {
           "chave": "visual",
@@ -7564,7 +7664,7 @@
           "abrev": "web",
           "componente": "web-app",
           "titulo": "Escolher a categoria",
-          "motivo": "jornada `01-catalogo-de-alimentos` sem resultado contra dev"
+          "motivo": "jornada `01-catalogo-de-alimentos` rodou contra uma versão da tela anterior à atual (publique em dev e rode de novo)"
         },
         {
           "caso": "C02",
@@ -7588,7 +7688,7 @@
           "abrev": "web",
           "componente": "web-app",
           "titulo": "Filtrar a busca",
-          "motivo": "jornada `01-catalogo-de-alimentos` sem resultado contra dev"
+          "motivo": "jornada `01-catalogo-de-alimentos` rodou contra uma versão da tela anterior à atual (publique em dev e rode de novo)"
         }
       ],
       "casos_tabela": [
@@ -7766,6 +7866,16 @@
           }
         ],
         "web-app": [
+          {
+            "nome": "[RF-ALI-ALIMENTO-001][RF-ALI-ALIMENTO-003][RF-ALI-ALIMENTO-005][RF-ALI-ALIMENTO-006][RF-ALI-ALIMENTO-007][RF-ALI-ALIMENTO-010][RF-ALI-ALIMENTO-011][RF-ALI-ALIMENTO-012][RF-ALI-ALIMENTO-013][RF-ALI-ALIMENTO-014][RF-ALI-ALIMENTO-015][RF-ALI-ALIMENTO-016] 01 catálogo de alimentos",
+            "classe": "02-alimentacao/01-catalogo-de-alimentos.spec.mjs",
+            "status": "passou",
+            "tempo": "33.639",
+            "criterios": [],
+            "suite": "e2e",
+            "sha": "7995088352",
+            "sha_publicado": "d619c775c73dbc16a3012a0d9327dfaf9497fa4f"
+          },
           {
             "nome": "RF-ALI-ALIMENTO-013 Nutrientes do alimento > [RF-ALI-ALIMENTO-013] C01 Detalhe com nutrientes",
             "classe": "tests/rf-ali-alimento-013.test.tsx",
@@ -8229,7 +8339,7 @@
           "chave": "execucao",
           "rotulo": "Testes que citam o RF executados e passando, em cada componente",
           "status": "aviso",
-          "detalhe": "6 teste(s) passaram; sem resultado de: Android, iOS"
+          "detalhe": "7 teste(s) passaram; sem resultado de: Android, iOS"
         },
         {
           "chave": "visual",
@@ -8299,7 +8409,7 @@
           "abrev": "web",
           "componente": "web-app",
           "titulo": "Nutriente não informado",
-          "motivo": "jornada `01-catalogo-de-alimentos` sem resultado contra dev"
+          "motivo": "jornada `01-catalogo-de-alimentos` rodou contra uma versão da tela anterior à atual (publique em dev e rode de novo)"
         },
         {
           "caso": "C03",
@@ -8323,7 +8433,7 @@
           "abrev": "web",
           "componente": "web-app",
           "titulo": "Cadastrar nutrientes opcionais",
-          "motivo": "jornada `01-catalogo-de-alimentos` sem resultado contra dev"
+          "motivo": "jornada `01-catalogo-de-alimentos` rodou contra uma versão da tela anterior à atual (publique em dev e rode de novo)"
         }
       ],
       "casos_tabela": [
@@ -8529,6 +8639,16 @@
           }
         ],
         "web-app": [
+          {
+            "nome": "[RF-ALI-ALIMENTO-001][RF-ALI-ALIMENTO-003][RF-ALI-ALIMENTO-005][RF-ALI-ALIMENTO-006][RF-ALI-ALIMENTO-007][RF-ALI-ALIMENTO-010][RF-ALI-ALIMENTO-011][RF-ALI-ALIMENTO-012][RF-ALI-ALIMENTO-013][RF-ALI-ALIMENTO-014][RF-ALI-ALIMENTO-015][RF-ALI-ALIMENTO-016] 01 catálogo de alimentos",
+            "classe": "02-alimentacao/01-catalogo-de-alimentos.spec.mjs",
+            "status": "passou",
+            "tempo": "33.639",
+            "criterios": [],
+            "suite": "e2e",
+            "sha": "7995088352",
+            "sha_publicado": "d619c775c73dbc16a3012a0d9327dfaf9497fa4f"
+          },
           {
             "nome": "RF-ALI-ALIMENTO-014 Distribuição de macros > [RF-ALI-ALIMENTO-014] C01 Distribuição no detalhe",
             "classe": "tests/rf-ali-alimento-014.test.tsx",
@@ -8813,7 +8933,7 @@
           "chave": "execucao",
           "rotulo": "Testes que citam o RF executados e passando, em cada componente",
           "status": "aviso",
-          "detalhe": "4 teste(s) passaram; sem resultado de: Android, iOS"
+          "detalhe": "5 teste(s) passaram; sem resultado de: Android, iOS"
         },
         {
           "chave": "visual",
@@ -8859,7 +8979,7 @@
           "abrev": "web",
           "componente": "web-app",
           "titulo": "Distribuição no detalhe",
-          "motivo": "jornada `01-catalogo-de-alimentos` sem resultado contra dev"
+          "motivo": "jornada `01-catalogo-de-alimentos` rodou contra uma versão da tela anterior à atual (publique em dev e rode de novo)"
         },
         {
           "caso": "C02",
@@ -9117,6 +9237,16 @@
           }
         ],
         "web-app": [
+          {
+            "nome": "[RF-ALI-ALIMENTO-001][RF-ALI-ALIMENTO-003][RF-ALI-ALIMENTO-005][RF-ALI-ALIMENTO-006][RF-ALI-ALIMENTO-007][RF-ALI-ALIMENTO-010][RF-ALI-ALIMENTO-011][RF-ALI-ALIMENTO-012][RF-ALI-ALIMENTO-013][RF-ALI-ALIMENTO-014][RF-ALI-ALIMENTO-015][RF-ALI-ALIMENTO-016] 01 catálogo de alimentos",
+            "classe": "02-alimentacao/01-catalogo-de-alimentos.spec.mjs",
+            "status": "passou",
+            "tempo": "33.639",
+            "criterios": [],
+            "suite": "e2e",
+            "sha": "7995088352",
+            "sha_publicado": "d619c775c73dbc16a3012a0d9327dfaf9497fa4f"
+          },
           {
             "nome": "RF-ALI-ALIMENTO-015 Selo de verificado > [RF-ALI-ALIMENTO-015] C01 Item curado do catálogo base",
             "classe": "tests/rf-ali-alimento-015.test.tsx",
@@ -9550,7 +9680,7 @@
           "chave": "execucao",
           "rotulo": "Testes que citam o RF executados e passando, em cada componente",
           "status": "aviso",
-          "detalhe": "6 teste(s) passaram; sem resultado de: Android, iOS"
+          "detalhe": "7 teste(s) passaram; sem resultado de: Android, iOS"
         },
         {
           "chave": "visual",
@@ -9596,7 +9726,7 @@
           "abrev": "web",
           "componente": "web-app",
           "titulo": "Item curado do catálogo base",
-          "motivo": "jornada `01-catalogo-de-alimentos` sem resultado contra dev"
+          "motivo": "jornada `01-catalogo-de-alimentos` rodou contra uma versão da tela anterior à atual (publique em dev e rode de novo)"
         },
         {
           "caso": "C02",
@@ -9620,7 +9750,7 @@
           "abrev": "web",
           "componente": "web-app",
           "titulo": "Alimento da família",
-          "motivo": "jornada `01-catalogo-de-alimentos` sem resultado contra dev"
+          "motivo": "jornada `01-catalogo-de-alimentos` rodou contra uma versão da tela anterior à atual (publique em dev e rode de novo)"
         }
       ],
       "casos_tabela": [
@@ -9811,6 +9941,16 @@
           }
         ],
         "web-app": [
+          {
+            "nome": "[RF-ALI-ALIMENTO-001][RF-ALI-ALIMENTO-003][RF-ALI-ALIMENTO-005][RF-ALI-ALIMENTO-006][RF-ALI-ALIMENTO-007][RF-ALI-ALIMENTO-010][RF-ALI-ALIMENTO-011][RF-ALI-ALIMENTO-012][RF-ALI-ALIMENTO-013][RF-ALI-ALIMENTO-014][RF-ALI-ALIMENTO-015][RF-ALI-ALIMENTO-016] 01 catálogo de alimentos",
+            "classe": "02-alimentacao/01-catalogo-de-alimentos.spec.mjs",
+            "status": "passou",
+            "tempo": "33.639",
+            "criterios": [],
+            "suite": "e2e",
+            "sha": "7995088352",
+            "sha_publicado": "d619c775c73dbc16a3012a0d9327dfaf9497fa4f"
+          },
           {
             "nome": "RF-ALI-ALIMENTO-016 Cadastrar pela porção do rótulo > [RF-ALI-ALIMENTO-016] C01 Valores por porção",
             "classe": "tests/rf-ali-alimento-016.test.tsx",
@@ -10113,7 +10253,7 @@
           "chave": "execucao",
           "rotulo": "Testes que citam o RF executados e passando, em cada componente",
           "status": "aviso",
-          "detalhe": "6 teste(s) passaram; sem resultado de: Android, iOS"
+          "detalhe": "7 teste(s) passaram; sem resultado de: Android, iOS"
         },
         {
           "chave": "visual",
@@ -10159,7 +10299,7 @@
           "abrev": "web",
           "componente": "web-app",
           "titulo": "Valores por porção",
-          "motivo": "jornada `01-catalogo-de-alimentos` sem resultado contra dev"
+          "motivo": "jornada `01-catalogo-de-alimentos` rodou contra uma versão da tela anterior à atual (publique em dev e rode de novo)"
         },
         {
           "caso": "C02",
@@ -11051,6 +11191,16 @@
         ],
         "web-app": [
           {
+            "nome": "[RF-ALI-ALIMENTO-018] 15 alimento composto",
+            "classe": "02-alimentacao/15-alimento-composto.spec.mjs",
+            "status": "passou",
+            "tempo": "31.593",
+            "criterios": [],
+            "suite": "e2e",
+            "sha": "7995088352",
+            "sha_publicado": "d619c775c73dbc16a3012a0d9327dfaf9497fa4f"
+          },
+          {
             "nome": "locale nos comandos que gravam o nome do alimento (DEC-347) > [RF-ALI-ALIMENTO-018] o alimento composto leva o idioma da interface",
             "classe": "tests/dec-347-locale-nos-comandos.test.ts",
             "status": "passou",
@@ -11387,7 +11537,7 @@
           "chave": "execucao",
           "rotulo": "Testes que citam o RF executados e passando, em cada componente",
           "status": "aviso",
-          "detalhe": "22 teste(s) passaram; sem resultado de: Android, iOS"
+          "detalhe": "23 teste(s) passaram; sem resultado de: Android, iOS"
         },
         {
           "chave": "visual",
@@ -11510,7 +11660,7 @@
           "abrev": "web",
           "componente": "web-app",
           "titulo": "Valores pelos ingredientes",
-          "motivo": "jornada `15-alimento-composto` sem resultado contra dev"
+          "motivo": "jornada `15-alimento-composto` rodou contra uma versão da tela anterior à atual (publique em dev e rode de novo)"
         },
         {
           "caso": "C02",
@@ -11534,7 +11684,7 @@
           "abrev": "web",
           "componente": "web-app",
           "titulo": "Aparece na busca do diário",
-          "motivo": "jornada `15-alimento-composto` sem resultado contra dev"
+          "motivo": "jornada `15-alimento-composto` rodou contra uma versão da tela anterior à atual (publique em dev e rode de novo)"
         },
         {
           "caso": "C03",
@@ -11574,7 +11724,7 @@
           "abrev": "web",
           "componente": "web-app",
           "titulo": "Entra no cardápio no café da manhã e nos lanches",
-          "motivo": "jornada `15-alimento-composto` sem resultado contra dev"
+          "motivo": "jornada `15-alimento-composto` rodou contra uma versão da tela anterior à atual (publique em dev e rode de novo)"
         },
         {
           "caso": "C04",
@@ -11622,7 +11772,7 @@
           "abrev": "web",
           "componente": "web-app",
           "titulo": "Ingrediente editado",
-          "motivo": "jornada `15-alimento-composto` sem resultado contra dev"
+          "motivo": "jornada `15-alimento-composto` rodou contra uma versão da tela anterior à atual (publique em dev e rode de novo)"
         },
         {
           "caso": "C06",
@@ -11646,7 +11796,7 @@
           "abrev": "web",
           "componente": "web-app",
           "titulo": "Sem ingredientes",
-          "motivo": "jornada `15-alimento-composto` sem resultado contra dev"
+          "motivo": "jornada `15-alimento-composto` rodou contra uma versão da tela anterior à atual (publique em dev e rode de novo)"
         }
       ],
       "casos_tabela": [
@@ -12149,6 +12299,16 @@
           }
         ],
         "web-app": [
+          {
+            "nome": "[RF-ALI-ALIMENTO-019][RF-ALI-ALIMENTO-003] 12 alimento no cardápio",
+            "classe": "02-alimentacao/12-alimento-no-cardapio.spec.mjs",
+            "status": "passou",
+            "tempo": "37.199",
+            "criterios": [],
+            "suite": "e2e",
+            "sha": "7995088352",
+            "sha_publicado": "d619c775c73dbc16a3012a0d9327dfaf9497fa4f"
+          },
           {
             "nome": "RF-ALI-ALIMENTO-019 Refeições em que o alimento entra no cardápio > [RF-ALI-ALIMENTO-019] C01 Marcar as refeições de um alimento da família",
             "classe": "tests/rf-ali-alimento-019.test.tsx",
@@ -12731,7 +12891,7 @@
           "chave": "execucao",
           "rotulo": "Testes que citam o RF executados e passando, em cada componente",
           "status": "aviso",
-          "detalhe": "25 teste(s) passaram; sem resultado de: Android, iOS"
+          "detalhe": "26 teste(s) passaram; sem resultado de: Android, iOS"
         },
         {
           "chave": "visual",
@@ -12803,7 +12963,7 @@
           "abrev": "web",
           "componente": "web-app",
           "titulo": "Marcar as refeições de um alimento da família",
-          "motivo": "jornada `12-alimento-no-cardapio` sem resultado contra dev"
+          "motivo": "jornada `12-alimento-no-cardapio` rodou contra uma versão da tela anterior à atual (publique em dev e rode de novo)"
         },
         {
           "caso": "C02",
@@ -12827,7 +12987,7 @@
           "abrev": "web",
           "componente": "web-app",
           "titulo": "Marcar um alimento do catálogo base",
-          "motivo": "jornada `12-alimento-no-cardapio` sem resultado contra dev"
+          "motivo": "jornada `12-alimento-no-cardapio` rodou contra uma versão da tela anterior à atual (publique em dev e rode de novo)"
         },
         {
           "caso": "C03",
@@ -12851,7 +13011,7 @@
           "abrev": "web",
           "componente": "web-app",
           "titulo": "O cardápio usa o alimento nas refeições marcadas",
-          "motivo": "jornada `12-alimento-no-cardapio` sem resultado contra dev"
+          "motivo": "jornada `12-alimento-no-cardapio` rodou contra uma versão da tela anterior à atual (publique em dev e rode de novo)"
         }
       ],
       "casos_tabela": [
@@ -13702,6 +13862,16 @@
         ],
         "web-app": [
           {
+            "nome": "[RF-ALI-RECEITA-001][RF-ALI-RECEITA-002][RF-ALI-RECEITA-003][RF-ALI-RECEITA-004][RF-ALI-RECEITA-005][RF-ALI-RECEITA-008][RF-ALI-RECEITA-009] 02 receitas da família",
+            "classe": "02-alimentacao/02-receitas-da-familia.spec.mjs",
+            "status": "passou",
+            "tempo": "22.318",
+            "criterios": [],
+            "suite": "e2e",
+            "sha": "7995088352",
+            "sha_publicado": "d619c775c73dbc16a3012a0d9327dfaf9497fa4f"
+          },
+          {
             "nome": "RF-ALI-RECEITA-001 Listar e buscar receitas da família > [RF-ALI-RECEITA-001] C01 Lista com filtro: o chip mostra só as receitas da refeição, com refeições, tempo, porções e macros por porção",
             "classe": "tests/rf-ali-receita-001.test.tsx",
             "status": "passou",
@@ -14060,7 +14230,7 @@
           "chave": "execucao",
           "rotulo": "Testes que citam o RF executados e passando, em cada componente",
           "status": "aviso",
-          "detalhe": "8 teste(s) passaram; sem resultado de: Android, iOS"
+          "detalhe": "9 teste(s) passaram; sem resultado de: Android, iOS"
         },
         {
           "chave": "visual",
@@ -14078,7 +14248,7 @@
           "chave": "casos",
           "rotulo": "Cada caso de teste com teste na camada declarada (unitário, mockado, screenshot, E2E)",
           "status": "aviso",
-          "detalhe": "10/19 caso × componente com teste na camada; faltam: C01 E2E × and, C01 E2E × ios, C01 E2E × web, C02 E2E × and, C02 E2E × ios, C02 E2E × web, C03 E2E × and, C03 E2E × ios…"
+          "detalhe": "12/19 caso × componente com teste na camada; faltam: C01 E2E × and, C01 E2E × ios, C02 E2E × and, C02 E2E × ios, C03 E2E × and, C03 E2E × ios, C03 E2E × web"
         }
       ],
       "sem_linha": [],
@@ -14101,14 +14271,6 @@
           "motivo": "sem jornada"
         },
         {
-          "caso": "C01",
-          "camada": "e2e",
-          "abrev": "web",
-          "componente": "web-app",
-          "titulo": "Lista com filtro",
-          "motivo": "jornada `02-receitas-da-familia` sem resultado contra dev"
-        },
-        {
           "caso": "C02",
           "camada": "e2e",
           "abrev": "and",
@@ -14123,14 +14285,6 @@
           "componente": "app-ios",
           "titulo": "Busca por nome",
           "motivo": "sem jornada"
-        },
-        {
-          "caso": "C02",
-          "camada": "e2e",
-          "abrev": "web",
-          "componente": "web-app",
-          "titulo": "Busca por nome",
-          "motivo": "jornada `02-receitas-da-familia` sem resultado contra dev"
         },
         {
           "caso": "C03",
@@ -14193,7 +14347,7 @@
               ],
               [
                 "web",
-                false
+                true
               ]
             ]
           }
@@ -14227,7 +14381,7 @@
               ],
               [
                 "web",
-                false
+                true
               ]
             ]
           }
@@ -14367,6 +14521,16 @@
           }
         ],
         "web-app": [
+          {
+            "nome": "[RF-ALI-RECEITA-001][RF-ALI-RECEITA-002][RF-ALI-RECEITA-003][RF-ALI-RECEITA-004][RF-ALI-RECEITA-005][RF-ALI-RECEITA-008][RF-ALI-RECEITA-009] 02 receitas da família",
+            "classe": "02-alimentacao/02-receitas-da-familia.spec.mjs",
+            "status": "passou",
+            "tempo": "22.318",
+            "criterios": [],
+            "suite": "e2e",
+            "sha": "7995088352",
+            "sha_publicado": "d619c775c73dbc16a3012a0d9327dfaf9497fa4f"
+          },
           {
             "nome": "RF-ALI-RECEITA-002 Ver receita > [RF-ALI-RECEITA-002] C01 Detalhe: refeições, tempo, porções, ingredientes com quantidades, preparo e valores por porção",
             "classe": "tests/rf-ali-receita-002.test.tsx",
@@ -14604,7 +14768,7 @@
           "chave": "execucao",
           "rotulo": "Testes que citam o RF executados e passando, em cada componente",
           "status": "aviso",
-          "detalhe": "4 teste(s) passaram; sem resultado de: Android, iOS"
+          "detalhe": "5 teste(s) passaram; sem resultado de: Android, iOS"
         },
         {
           "chave": "visual",
@@ -14622,7 +14786,7 @@
           "chave": "casos",
           "rotulo": "Cada caso de teste com teste na camada declarada (unitário, mockado, screenshot, E2E)",
           "status": "aviso",
-          "detalhe": "6/14 caso × componente com teste na camada; faltam: C01 E2E × and, C01 E2E × ios, C01 E2E × web, C02 Screenshot × ios, C02 Screenshot × web, C02 E2E × and, C02 E2E × ios, C02 E2E × web"
+          "detalhe": "7/14 caso × componente com teste na camada; faltam: C01 E2E × and, C01 E2E × ios, C02 Screenshot × ios, C02 Screenshot × web, C02 E2E × and, C02 E2E × ios, C02 E2E × web"
         }
       ],
       "sem_linha": [],
@@ -14643,14 +14807,6 @@
           "componente": "app-ios",
           "titulo": "Detalhe",
           "motivo": "sem jornada"
-        },
-        {
-          "caso": "C01",
-          "camada": "e2e",
-          "abrev": "web",
-          "componente": "web-app",
-          "titulo": "Detalhe",
-          "motivo": "jornada `02-receitas-da-familia` sem resultado contra dev"
         },
         {
           "caso": "C02",
@@ -14729,7 +14885,7 @@
               ],
               [
                 "web",
-                false
+                true
               ]
             ]
           }
@@ -14923,6 +15079,26 @@
           }
         ],
         "web-app": [
+          {
+            "nome": "[RF-ALI-RECEITA-001][RF-ALI-RECEITA-002][RF-ALI-RECEITA-003][RF-ALI-RECEITA-004][RF-ALI-RECEITA-005][RF-ALI-RECEITA-008][RF-ALI-RECEITA-009] 02 receitas da família",
+            "classe": "02-alimentacao/02-receitas-da-familia.spec.mjs",
+            "status": "passou",
+            "tempo": "22.318",
+            "criterios": [],
+            "suite": "e2e",
+            "sha": "7995088352",
+            "sha_publicado": "d619c775c73dbc16a3012a0d9327dfaf9497fa4f"
+          },
+          {
+            "nome": "[RF-ALI-DIARIO-011][RF-ALI-MACRO-002][RF-ALI-RECEITA-003] 10 outro adulto e dependente com conta",
+            "classe": "02-alimentacao/10-outro-adulto-e-dependente-com-conta.spec.mjs",
+            "status": "passou",
+            "tempo": "28.871",
+            "criterios": [],
+            "suite": "e2e",
+            "sha": "7995088352",
+            "sha_publicado": "d619c775c73dbc16a3012a0d9327dfaf9497fa4f"
+          },
           {
             "nome": "RF-ALI-ALIMENTO-005 Cadastrar alimento próprio > [RF-ALI-ALIMENTO-005] C01 Cadastro válido, vindo de uma receita em edição: volta para ela com o alimento (RF-ALI-RECEITA-003 C05, DIV-197)",
             "classe": "tests/rf-ali-alimento-005.test.tsx",
@@ -15465,7 +15641,7 @@
           "chave": "execucao",
           "rotulo": "Testes que citam o RF executados e passando, em cada componente",
           "status": "aviso",
-          "detalhe": "15 teste(s) passaram; sem resultado de: Android, iOS"
+          "detalhe": "17 teste(s) passaram; sem resultado de: Android, iOS"
         },
         {
           "chave": "visual",
@@ -15483,7 +15659,7 @@
           "chave": "casos",
           "rotulo": "Cada caso de teste com teste na camada declarada (unitário, mockado, screenshot, E2E)",
           "status": "aviso",
-          "detalhe": "4/22 caso × componente com teste na camada; faltam: C01 E2E × and, C01 E2E × ios, C01 E2E × web, C02 E2E × and, C02 E2E × ios, C02 E2E × web, C03 E2E × and, C03 E2E × ios…"
+          "detalhe": "7/22 caso × componente com teste na camada; faltam: C01 E2E × and, C01 E2E × ios, C02 E2E × and, C02 E2E × ios, C02 E2E × web, C03 E2E × and, C03 E2E × ios, C03 E2E × web…"
         }
       ],
       "sem_linha": [],
@@ -15506,14 +15682,6 @@
           "motivo": "sem jornada"
         },
         {
-          "caso": "C01",
-          "camada": "e2e",
-          "abrev": "web",
-          "componente": "web-app",
-          "titulo": "Receita válida",
-          "motivo": "jornada `02-receitas-da-familia` sem resultado contra dev"
-        },
-        {
           "caso": "C02",
           "camada": "e2e",
           "abrev": "and",
@@ -15602,14 +15770,6 @@
           "motivo": "sem jornada"
         },
         {
-          "caso": "C05",
-          "camada": "e2e",
-          "abrev": "web",
-          "componente": "web-app",
-          "titulo": "Ingrediente inexistente",
-          "motivo": "jornada `02-receitas-da-familia` sem resultado contra dev"
-        },
-        {
           "caso": "C06",
           "camada": "e2e",
           "abrev": "and",
@@ -15624,14 +15784,6 @@
           "componente": "app-ios",
           "titulo": "Sem permissão",
           "motivo": "sem jornada"
-        },
-        {
-          "caso": "C06",
-          "camada": "e2e",
-          "abrev": "web",
-          "componente": "web-app",
-          "titulo": "Sem permissão",
-          "motivo": "jornada `10-outro-adulto-e-dependente-com-conta` sem resultado contra dev"
         }
       ],
       "casos_tabela": [
@@ -15656,7 +15808,7 @@
               ],
               [
                 "web",
-                false
+                true
               ]
             ]
           }
@@ -15748,7 +15900,7 @@
               ],
               [
                 "web",
-                false
+                true
               ]
             ]
           }
@@ -15774,7 +15926,7 @@
               ],
               [
                 "web",
-                false
+                true
               ]
             ]
           }
@@ -15893,6 +16045,16 @@
           }
         ],
         "web-app": [
+          {
+            "nome": "[RF-ALI-RECEITA-001][RF-ALI-RECEITA-002][RF-ALI-RECEITA-003][RF-ALI-RECEITA-004][RF-ALI-RECEITA-005][RF-ALI-RECEITA-008][RF-ALI-RECEITA-009] 02 receitas da família",
+            "classe": "02-alimentacao/02-receitas-da-familia.spec.mjs",
+            "status": "passou",
+            "tempo": "22.318",
+            "criterios": [],
+            "suite": "e2e",
+            "sha": "7995088352",
+            "sha_publicado": "d619c775c73dbc16a3012a0d9327dfaf9497fa4f"
+          },
           {
             "nome": "RF-ALI-RECEITA-004 Editar receita > [RF-ALI-RECEITA-004] C01 Alterar ingrediente: trocar a quantidade recalcula os valores por porção",
             "classe": "tests/rf-ali-receita-004.test.tsx",
@@ -16147,7 +16309,7 @@
           "chave": "execucao",
           "rotulo": "Testes que citam o RF executados e passando, em cada componente",
           "status": "aviso",
-          "detalhe": "5 teste(s) passaram; sem resultado de: Android, iOS"
+          "detalhe": "6 teste(s) passaram; sem resultado de: Android, iOS"
         },
         {
           "chave": "visual",
@@ -16165,7 +16327,7 @@
           "chave": "casos",
           "rotulo": "Cada caso de teste com teste na camada declarada (unitário, mockado, screenshot, E2E)",
           "status": "aviso",
-          "detalhe": "1/7 caso × componente com teste na camada; faltam: C01 E2E × and, C01 E2E × ios, C01 E2E × web, C02 E2E × and, C02 E2E × ios, C02 E2E × web"
+          "detalhe": "2/7 caso × componente com teste na camada; faltam: C01 E2E × and, C01 E2E × ios, C02 E2E × and, C02 E2E × ios, C02 E2E × web"
         }
       ],
       "sem_linha": [],
@@ -16186,14 +16348,6 @@
           "componente": "app-ios",
           "titulo": "Alterar ingrediente",
           "motivo": "sem jornada"
-        },
-        {
-          "caso": "C01",
-          "camada": "e2e",
-          "abrev": "web",
-          "componente": "web-app",
-          "titulo": "Alterar ingrediente",
-          "motivo": "jornada `02-receitas-da-familia` sem resultado contra dev"
         },
         {
           "caso": "C02",
@@ -16242,7 +16396,7 @@
               ],
               [
                 "web",
-                false
+                true
               ]
             ]
           }
@@ -16381,6 +16535,16 @@
           }
         ],
         "web-app": [
+          {
+            "nome": "[RF-ALI-RECEITA-001][RF-ALI-RECEITA-002][RF-ALI-RECEITA-003][RF-ALI-RECEITA-004][RF-ALI-RECEITA-005][RF-ALI-RECEITA-008][RF-ALI-RECEITA-009] 02 receitas da família",
+            "classe": "02-alimentacao/02-receitas-da-familia.spec.mjs",
+            "status": "passou",
+            "tempo": "22.318",
+            "criterios": [],
+            "suite": "e2e",
+            "sha": "7995088352",
+            "sha_publicado": "d619c775c73dbc16a3012a0d9327dfaf9497fa4f"
+          },
           {
             "nome": "RF-ALI-RECEITA-005 Excluir receita > [RF-ALI-RECEITA-005] C01 Exclusão confirmada: a receita deixa o catálogo",
             "classe": "tests/rf-ali-receita-005.test.tsx",
@@ -16702,7 +16866,7 @@
           "chave": "execucao",
           "rotulo": "Testes que citam o RF executados e passando, em cada componente",
           "status": "aviso",
-          "detalhe": "6 teste(s) passaram; sem resultado de: Android, iOS"
+          "detalhe": "7 teste(s) passaram; sem resultado de: Android, iOS"
         },
         {
           "chave": "visual",
@@ -16720,7 +16884,7 @@
           "chave": "casos",
           "rotulo": "Cada caso de teste com teste na camada declarada (unitário, mockado, screenshot, E2E)",
           "status": "aviso",
-          "detalhe": "5/11 caso × componente com teste na camada; faltam: C01 E2E × and, C01 E2E × ios, C01 E2E × web, C02 E2E × and, C02 E2E × ios, C02 E2E × web"
+          "detalhe": "6/11 caso × componente com teste na camada; faltam: C01 E2E × and, C01 E2E × ios, C02 E2E × and, C02 E2E × ios, C02 E2E × web"
         }
       ],
       "sem_linha": [],
@@ -16741,14 +16905,6 @@
           "componente": "app-ios",
           "titulo": "Exclusão confirmada",
           "motivo": "sem jornada"
-        },
-        {
-          "caso": "C01",
-          "camada": "e2e",
-          "abrev": "web",
-          "componente": "web-app",
-          "titulo": "Exclusão confirmada",
-          "motivo": "jornada `02-receitas-da-familia` sem resultado contra dev"
         },
         {
           "caso": "C02",
@@ -16797,7 +16953,7 @@
               ],
               [
                 "web",
-                false
+                true
               ]
             ]
           }
@@ -17166,6 +17322,16 @@
         ],
         "web-app": [
           {
+            "nome": "[RF-ALI-RECEITA-001][RF-ALI-RECEITA-002][RF-ALI-RECEITA-003][RF-ALI-RECEITA-004][RF-ALI-RECEITA-005][RF-ALI-RECEITA-008][RF-ALI-RECEITA-009] 02 receitas da família",
+            "classe": "02-alimentacao/02-receitas-da-familia.spec.mjs",
+            "status": "passou",
+            "tempo": "22.318",
+            "criterios": [],
+            "suite": "e2e",
+            "sha": "7995088352",
+            "sha_publicado": "d619c775c73dbc16a3012a0d9327dfaf9497fa4f"
+          },
+          {
             "nome": "RF-ALI-RECEITA-008 Ingrediente numa medida do alimento > [RF-ALI-RECEITA-008] C01 Ingrediente em colher de sopa: 0,5 colher de sopa de molho inglês usa 7,5 mL",
             "classe": "tests/rf-ali-receita-008.test.tsx",
             "status": "passou",
@@ -17402,7 +17568,7 @@
           "chave": "execucao",
           "rotulo": "Testes que citam o RF executados e passando, em cada componente",
           "status": "aviso",
-          "detalhe": "4 teste(s) passaram; sem resultado de: Android, iOS"
+          "detalhe": "5 teste(s) passaram; sem resultado de: Android, iOS"
         },
         {
           "chave": "visual",
@@ -17420,7 +17586,7 @@
           "chave": "casos",
           "rotulo": "Cada caso de teste com teste na camada declarada (unitário, mockado, screenshot, E2E)",
           "status": "aviso",
-          "detalhe": "5/13 caso × componente com teste na camada; faltam: C01 E2E × and, C01 E2E × ios, C01 E2E × web, C02 Screenshot × ios, C02 Screenshot × web, C02 E2E × and, C02 E2E × ios, C02 E2E × web"
+          "detalhe": "6/13 caso × componente com teste na camada; faltam: C01 E2E × and, C01 E2E × ios, C01 E2E × web, C02 Screenshot × ios, C02 Screenshot × web, C02 E2E × and, C02 E2E × ios"
         }
       ],
       "sem_linha": [],
@@ -17481,14 +17647,6 @@
           "componente": "app-ios",
           "titulo": "Medida que o alimento não tem",
           "motivo": "sem jornada"
-        },
-        {
-          "caso": "C02",
-          "camada": "e2e",
-          "abrev": "web",
-          "componente": "web-app",
-          "titulo": "Medida que o alimento não tem",
-          "motivo": "jornada `02-receitas-da-familia` sem resultado contra dev"
         }
       ],
       "casos_tabela": [
@@ -17561,7 +17719,7 @@
               ],
               [
                 "web",
-                false
+                true
               ]
             ]
           }
@@ -17667,6 +17825,16 @@
           }
         ],
         "web-app": [
+          {
+            "nome": "[RF-ALI-RECEITA-001][RF-ALI-RECEITA-002][RF-ALI-RECEITA-003][RF-ALI-RECEITA-004][RF-ALI-RECEITA-005][RF-ALI-RECEITA-008][RF-ALI-RECEITA-009] 02 receitas da família",
+            "classe": "02-alimentacao/02-receitas-da-familia.spec.mjs",
+            "status": "passou",
+            "tempo": "22.318",
+            "criterios": [],
+            "suite": "e2e",
+            "sha": "7995088352",
+            "sha_publicado": "d619c775c73dbc16a3012a0d9327dfaf9497fa4f"
+          },
           {
             "nome": "RF-ALI-RECEITA-009 Valores por ingrediente e nutrientes por porção > [RF-ALI-RECEITA-009] C01 Conteúdo por porção: cada ingrediente mostra sua parte de uma porção, e a porção a distribuição das calorias",
             "classe": "tests/rf-ali-receita-009.test.tsx",
@@ -17904,7 +18072,7 @@
           "chave": "execucao",
           "rotulo": "Testes que citam o RF executados e passando, em cada componente",
           "status": "aviso",
-          "detalhe": "4 teste(s) passaram; sem resultado de: Android, iOS"
+          "detalhe": "5 teste(s) passaram; sem resultado de: Android, iOS"
         },
         {
           "chave": "visual",
@@ -17922,7 +18090,7 @@
           "chave": "casos",
           "rotulo": "Cada caso de teste com teste na camada declarada (unitário, mockado, screenshot, E2E)",
           "status": "aviso",
-          "detalhe": "8/14 caso × componente com teste na camada; faltam: C01 E2E × and, C01 E2E × ios, C01 E2E × web, C02 E2E × and, C02 E2E × ios, C02 E2E × web"
+          "detalhe": "9/14 caso × componente com teste na camada; faltam: C01 E2E × and, C01 E2E × ios, C01 E2E × web, C02 E2E × and, C02 E2E × ios"
         }
       ],
       "sem_linha": [],
@@ -17967,14 +18135,6 @@
           "componente": "app-ios",
           "titulo": "Nutrientes por porção",
           "motivo": "sem jornada"
-        },
-        {
-          "caso": "C02",
-          "camada": "e2e",
-          "abrev": "web",
-          "componente": "web-app",
-          "titulo": "Nutrientes por porção",
-          "motivo": "jornada `02-receitas-da-familia` sem resultado contra dev"
         }
       ],
       "casos_tabela": [
@@ -18053,7 +18213,7 @@
               ],
               [
                 "web",
-                false
+                true
               ]
             ]
           }
@@ -19868,6 +20028,16 @@
         ],
         "web-app": [
           {
+            "nome": "[RF-ALI-MACRO-001][RF-ALI-MACRO-003][RF-ALI-MACRO-008][RF-ALI-MACRO-009][RF-ALI-MACRO-011][RF-ALI-DIARIO-001][RF-ALI-DIARIO-013][RF-ALI-DIARIO-014] 04 meta nutricional",
+            "classe": "02-alimentacao/04-meta-nutricional.spec.mjs",
+            "status": "passou",
+            "tempo": "20.878",
+            "criterios": [],
+            "suite": "e2e",
+            "sha": "7995088352",
+            "sha_publicado": "d619c775c73dbc16a3012a0d9327dfaf9497fa4f"
+          },
+          {
             "nome": "RF-ALI-MACRO-001 Definir a própria meta de macros > [RF-ALI-MACRO-001] C01 Meta completa",
             "classe": "tests/rf-ali-macro.test.tsx",
             "status": "passou",
@@ -20188,7 +20358,7 @@
           "chave": "execucao",
           "rotulo": "Testes que citam o RF executados e passando, em cada componente",
           "status": "aviso",
-          "detalhe": "6 teste(s) passaram; sem resultado de: Android, iOS"
+          "detalhe": "7 teste(s) passaram; sem resultado de: Android, iOS"
         },
         {
           "chave": "visual",
@@ -20234,7 +20404,7 @@
           "abrev": "web",
           "componente": "web-app",
           "titulo": "Meta completa",
-          "motivo": "jornada `04-meta-nutricional` sem resultado contra dev"
+          "motivo": "jornada `04-meta-nutricional` rodou contra uma versão da tela anterior à atual (publique em dev e rode de novo)"
         },
         {
           "caso": "C02",
@@ -20258,7 +20428,7 @@
           "abrev": "web",
           "componente": "web-app",
           "titulo": "Meta parcial",
-          "motivo": "jornada `04-meta-nutricional` sem resultado contra dev"
+          "motivo": "jornada `04-meta-nutricional` rodou contra uma versão da tela anterior à atual (publique em dev e rode de novo)"
         },
         {
           "caso": "C03",
@@ -20282,7 +20452,7 @@
           "abrev": "web",
           "componente": "web-app",
           "titulo": "Valor inválido",
-          "motivo": "jornada `04-meta-nutricional` sem resultado contra dev"
+          "motivo": "jornada `04-meta-nutricional` rodou contra uma versão da tela anterior à atual (publique em dev e rode de novo)"
         }
       ],
       "casos_tabela": [
@@ -20499,6 +20669,26 @@
           }
         ],
         "web-app": [
+          {
+            "nome": "[RF-ALI-DIARIO-005][RF-ALI-DIARIO-006][RF-ALI-DIARIO-011][RF-ALI-DIARIO-016][RF-ALI-MACRO-002] 07 receita no diário e dependente",
+            "classe": "02-alimentacao/07-receita-no-diario-e-dependente.spec.mjs",
+            "status": "passou",
+            "tempo": "40.311",
+            "criterios": [],
+            "suite": "e2e",
+            "sha": "7995088352",
+            "sha_publicado": "d619c775c73dbc16a3012a0d9327dfaf9497fa4f"
+          },
+          {
+            "nome": "[RF-ALI-DIARIO-011][RF-ALI-MACRO-002][RF-ALI-RECEITA-003] 10 outro adulto e dependente com conta",
+            "classe": "02-alimentacao/10-outro-adulto-e-dependente-com-conta.spec.mjs",
+            "status": "passou",
+            "tempo": "28.871",
+            "criterios": [],
+            "suite": "e2e",
+            "sha": "7995088352",
+            "sha_publicado": "d619c775c73dbc16a3012a0d9327dfaf9497fa4f"
+          },
           {
             "nome": "RF-ALI-MACRO-002 Definir a meta de macros de um dependente > [RF-ALI-MACRO-002] C01 Responsável define a meta",
             "classe": "tests/rf-ali-macro.test.tsx",
@@ -20866,7 +21056,7 @@
           "chave": "execucao",
           "rotulo": "Testes que citam o RF executados e passando, em cada componente",
           "status": "aviso",
-          "detalhe": "9 teste(s) passaram; sem resultado de: Android, iOS"
+          "detalhe": "11 teste(s) passaram; sem resultado de: Android, iOS"
         },
         {
           "chave": "visual",
@@ -20912,7 +21102,7 @@
           "abrev": "web",
           "componente": "web-app",
           "titulo": "Responsável define a meta",
-          "motivo": "jornada `07-receita-no-diario-e-dependente` sem resultado contra dev"
+          "motivo": "jornada `07-receita-no-diario-e-dependente` rodou contra uma versão da tela anterior à atual (publique em dev e rode de novo)"
         },
         {
           "caso": "C02",
@@ -20936,7 +21126,7 @@
           "abrev": "web",
           "componente": "web-app",
           "titulo": "Outro adulto da família",
-          "motivo": "jornada `10-outro-adulto-e-dependente-com-conta` sem resultado contra dev"
+          "motivo": "jornada `10-outro-adulto-e-dependente-com-conta` rodou contra uma versão da tela anterior à atual (publique em dev e rode de novo)"
         },
         {
           "caso": "C03",
@@ -21165,6 +21355,16 @@
           }
         ],
         "web-app": [
+          {
+            "nome": "[RF-ALI-MACRO-001][RF-ALI-MACRO-003][RF-ALI-MACRO-008][RF-ALI-MACRO-009][RF-ALI-MACRO-011][RF-ALI-DIARIO-001][RF-ALI-DIARIO-013][RF-ALI-DIARIO-014] 04 meta nutricional",
+            "classe": "02-alimentacao/04-meta-nutricional.spec.mjs",
+            "status": "passou",
+            "tempo": "20.878",
+            "criterios": [],
+            "suite": "e2e",
+            "sha": "7995088352",
+            "sha_publicado": "d619c775c73dbc16a3012a0d9327dfaf9497fa4f"
+          },
           {
             "nome": "RF-ALI-MACRO-003 Ver meta de macros > [RF-ALI-MACRO-003] C01 Ver a própria meta",
             "classe": "tests/rf-ali-macro.test.tsx",
@@ -21490,7 +21690,7 @@
           "chave": "execucao",
           "rotulo": "Testes que citam o RF executados e passando, em cada componente",
           "status": "aviso",
-          "detalhe": "4 teste(s) passaram; sem resultado de: Android, iOS"
+          "detalhe": "5 teste(s) passaram; sem resultado de: Android, iOS"
         },
         {
           "chave": "visual",
@@ -21536,7 +21736,7 @@
           "abrev": "web",
           "componente": "web-app",
           "titulo": "Ver a própria meta",
-          "motivo": "jornada `04-meta-nutricional` sem resultado contra dev"
+          "motivo": "jornada `04-meta-nutricional` rodou contra uma versão da tela anterior à atual (publique em dev e rode de novo)"
         },
         {
           "caso": "C02",
@@ -22080,6 +22280,16 @@
         ],
         "web-app": [
           {
+            "nome": "[RF-ALI-CARDAPIO-005][RF-ALI-MACRO-005] 09 aprovar o cardápio e remover a meta",
+            "classe": "02-alimentacao/09-aprovar-o-cardapio-e-remover-a-meta.spec.mjs",
+            "status": "passou",
+            "tempo": "31.608",
+            "criterios": [],
+            "suite": "e2e",
+            "sha": "7995088352",
+            "sha_publicado": "d619c775c73dbc16a3012a0d9327dfaf9497fa4f"
+          },
+          {
             "nome": "RF-ALI-MACRO-005 Remover meta de macros > [RF-ALI-MACRO-005] C01 Remoção",
             "classe": "tests/rf-ali-macro.test.tsx",
             "status": "passou",
@@ -22246,7 +22456,7 @@
           "chave": "execucao",
           "rotulo": "Testes que citam o RF executados e passando, em cada componente",
           "status": "aviso",
-          "detalhe": "2 teste(s) passaram; sem resultado de: Android, iOS"
+          "detalhe": "3 teste(s) passaram; sem resultado de: Android, iOS"
         },
         {
           "chave": "visual",
@@ -22292,7 +22502,7 @@
           "abrev": "web",
           "componente": "web-app",
           "titulo": "Remoção",
-          "motivo": "jornada `09-aprovar-o-cardapio-e-remover-a-meta` sem resultado contra dev"
+          "motivo": "jornada `09-aprovar-o-cardapio-e-remover-a-meta` rodou contra uma versão da tela anterior à atual (publique em dev e rode de novo)"
         }
       ],
       "casos_tabela": [
@@ -22767,6 +22977,16 @@
         ],
         "web-app": [
           {
+            "nome": "[RF-ALI-MACRO-001][RF-ALI-MACRO-003][RF-ALI-MACRO-008][RF-ALI-MACRO-009][RF-ALI-MACRO-011][RF-ALI-DIARIO-001][RF-ALI-DIARIO-013][RF-ALI-DIARIO-014] 04 meta nutricional",
+            "classe": "02-alimentacao/04-meta-nutricional.spec.mjs",
+            "status": "passou",
+            "tempo": "20.878",
+            "criterios": [],
+            "suite": "e2e",
+            "sha": "7995088352",
+            "sha_publicado": "d619c775c73dbc16a3012a0d9327dfaf9497fa4f"
+          },
+          {
             "nome": "RF-ALI-MACRO-008 Histórico de alterações da meta > [RF-ALI-MACRO-008] C01 Histórico",
             "classe": "tests/rf-ali-macro.test.tsx",
             "status": "passou",
@@ -22933,7 +23153,7 @@
           "chave": "execucao",
           "rotulo": "Testes que citam o RF executados e passando, em cada componente",
           "status": "aviso",
-          "detalhe": "2 teste(s) passaram; sem resultado de: Android, iOS"
+          "detalhe": "3 teste(s) passaram; sem resultado de: Android, iOS"
         },
         {
           "chave": "visual",
@@ -22979,7 +23199,7 @@
           "abrev": "web",
           "componente": "web-app",
           "titulo": "Histórico",
-          "motivo": "jornada `04-meta-nutricional` sem resultado contra dev"
+          "motivo": "jornada `04-meta-nutricional` rodou contra uma versão da tela anterior à atual (publique em dev e rode de novo)"
         }
       ],
       "casos_tabela": [
@@ -23148,6 +23368,16 @@
           }
         ],
         "web-app": [
+          {
+            "nome": "[RF-ALI-MACRO-001][RF-ALI-MACRO-003][RF-ALI-MACRO-008][RF-ALI-MACRO-009][RF-ALI-MACRO-011][RF-ALI-DIARIO-001][RF-ALI-DIARIO-013][RF-ALI-DIARIO-014] 04 meta nutricional",
+            "classe": "02-alimentacao/04-meta-nutricional.spec.mjs",
+            "status": "passou",
+            "tempo": "20.878",
+            "criterios": [],
+            "suite": "e2e",
+            "sha": "7995088352",
+            "sha_publicado": "d619c775c73dbc16a3012a0d9327dfaf9497fa4f"
+          },
           {
             "nome": "RF-ALI-MACRO-009 Definir a meta por calorias e distribuição em % > [RF-ALI-MACRO-009] C01 Meta por calorias",
             "classe": "tests/rf-ali-macro.test.tsx",
@@ -23528,7 +23758,7 @@
           "chave": "execucao",
           "rotulo": "Testes que citam o RF executados e passando, em cada componente",
           "status": "aviso",
-          "detalhe": "8 teste(s) passaram; sem resultado de: Android, iOS"
+          "detalhe": "9 teste(s) passaram; sem resultado de: Android, iOS"
         },
         {
           "chave": "visual",
@@ -23646,7 +23876,7 @@
           "abrev": "web",
           "componente": "web-app",
           "titulo": "Mudar só as calorias",
-          "motivo": "jornada `04-meta-nutricional` sem resultado contra dev"
+          "motivo": "jornada `04-meta-nutricional` rodou contra uma versão da tela anterior à atual (publique em dev e rode de novo)"
         },
         {
           "caso": "C04",
@@ -23670,7 +23900,7 @@
           "abrev": "web",
           "componente": "web-app",
           "titulo": "Trocar de modo",
-          "motivo": "jornada `04-meta-nutricional` sem resultado contra dev"
+          "motivo": "jornada `04-meta-nutricional` rodou contra uma versão da tela anterior à atual (publique em dev e rode de novo)"
         }
       ],
       "casos_tabela": [
@@ -24135,6 +24365,26 @@
           }
         ],
         "web-app": [
+          {
+            "nome": "[RF-ALI-MACRO-010][RF-ALI-MACRO-012] 08 meta sugerida",
+            "classe": "02-alimentacao/08-meta-sugerida.spec.mjs",
+            "status": "passou",
+            "tempo": "12.53",
+            "criterios": [],
+            "suite": "e2e",
+            "sha": "7995088352",
+            "sha_publicado": "d619c775c73dbc16a3012a0d9327dfaf9497fa4f"
+          },
+          {
+            "nome": "[RF-ALI-MACRO-010][RF-ALI-MACRO-012] 08 meta sugerida, gasto informado, meta manual e dependente",
+            "classe": "02-alimentacao/08-meta-sugerida.spec.mjs",
+            "status": "passou",
+            "tempo": "33.843",
+            "criterios": [],
+            "suite": "e2e",
+            "sha": "7995088352",
+            "sha_publicado": "d619c775c73dbc16a3012a0d9327dfaf9497fa4f"
+          },
           {
             "nome": "[RF-ALI-MACRO-010] C03 nome do objetivo de peso pela consulta de objetivos da saúde > lê o título do objetivo de peso ativo em ListGoals",
             "classe": "tests/nutrition-http-client.test.ts",
@@ -24924,7 +25174,7 @@
           "chave": "execucao",
           "rotulo": "Testes que citam o RF executados e passando, em cada componente",
           "status": "adiado",
-          "detalhe": "30 teste(s) passaram; sem resultado de: Android, iOS; adiado (DEC-748, retoma em: meta sugerida no Android e no iPhone)"
+          "detalhe": "32 teste(s) passaram; sem resultado de: Android, iOS; adiado (DEC-748, retoma em: meta sugerida no Android e no iPhone)"
         },
         {
           "chave": "visual",
@@ -25065,7 +25315,7 @@
           "abrev": "web",
           "componente": "web-app",
           "titulo": "Perder peso",
-          "motivo": "jornada `08-meta-sugerida` sem resultado contra dev"
+          "motivo": "jornada `08-meta-sugerida` rodou contra uma versão da tela anterior à atual (publique em dev e rode de novo)"
         },
         {
           "caso": "C02",
@@ -25089,7 +25339,7 @@
           "abrev": "web",
           "componente": "web-app",
           "titulo": "Usar a sugestão",
-          "motivo": "jornada `08-meta-sugerida` sem resultado contra dev"
+          "motivo": "jornada `08-meta-sugerida` rodou contra uma versão da tela anterior à atual (publique em dev e rode de novo)"
         },
         {
           "caso": "C03",
@@ -25113,7 +25363,7 @@
           "abrev": "web",
           "componente": "web-app",
           "titulo": "Objetivo de peso já existe",
-          "motivo": "jornada `08-meta-sugerida` sem resultado contra dev"
+          "motivo": "jornada `08-meta-sugerida` rodou contra uma versão da tela anterior à atual (publique em dev e rode de novo)"
         },
         {
           "caso": "C04",
@@ -25137,7 +25387,7 @@
           "abrev": "web",
           "componente": "web-app",
           "titulo": "Gasto em repouso informado (decidido em 2026-12-12, revisão r01 do 02, ALI-P-15)",
-          "motivo": "jornada `08-meta-sugerida` sem resultado contra dev"
+          "motivo": "jornada `08-meta-sugerida` rodou contra uma versão da tela anterior à atual (publique em dev e rode de novo)"
         },
         {
           "caso": "C05",
@@ -25161,7 +25411,7 @@
           "abrev": "web",
           "componente": "web-app",
           "titulo": "Ritmos aceitos",
-          "motivo": "jornada `08-meta-sugerida` sem resultado contra dev"
+          "motivo": "jornada `08-meta-sugerida` rodou contra uma versão da tela anterior à atual (publique em dev e rode de novo)"
         },
         {
           "caso": "C06",
@@ -25185,7 +25435,7 @@
           "abrev": "web",
           "componente": "web-app",
           "titulo": "Manter o peso",
-          "motivo": "jornada `08-meta-sugerida` sem resultado contra dev"
+          "motivo": "jornada `08-meta-sugerida` rodou contra uma versão da tela anterior à atual (publique em dev e rode de novo)"
         },
         {
           "caso": "C07",
@@ -25209,7 +25459,7 @@
           "abrev": "web",
           "componente": "web-app",
           "titulo": "Piso de segurança",
-          "motivo": "jornada `08-meta-sugerida` sem resultado contra dev"
+          "motivo": "jornada `08-meta-sugerida` rodou contra uma versão da tela anterior à atual (publique em dev e rode de novo)"
         },
         {
           "caso": "C08",
@@ -25233,7 +25483,7 @@
           "abrev": "web",
           "componente": "web-app",
           "titulo": "Falta altura, sexo ou idade",
-          "motivo": "jornada `08-meta-sugerida` sem resultado contra dev"
+          "motivo": "jornada `08-meta-sugerida` rodou contra uma versão da tela anterior à atual (publique em dev e rode de novo)"
         },
         {
           "caso": "C09",
@@ -25257,7 +25507,7 @@
           "abrev": "web",
           "componente": "web-app",
           "titulo": "Dependente",
-          "motivo": "jornada `08-meta-sugerida` sem resultado contra dev"
+          "motivo": "jornada `08-meta-sugerida` rodou contra uma versão da tela anterior à atual (publique em dev e rode de novo)"
         }
       ],
       "casos_tabela": [
@@ -25621,6 +25871,16 @@
         ],
         "web-app": [
           {
+            "nome": "[RF-ALI-MACRO-001][RF-ALI-MACRO-003][RF-ALI-MACRO-008][RF-ALI-MACRO-009][RF-ALI-MACRO-011][RF-ALI-DIARIO-001][RF-ALI-DIARIO-013][RF-ALI-DIARIO-014] 04 meta nutricional",
+            "classe": "02-alimentacao/04-meta-nutricional.spec.mjs",
+            "status": "passou",
+            "tempo": "20.878",
+            "criterios": [],
+            "suite": "e2e",
+            "sha": "7995088352",
+            "sha_publicado": "d619c775c73dbc16a3012a0d9327dfaf9497fa4f"
+          },
+          {
             "nome": "RF-ALI-MACRO-011 Restaurar a distribuição padrão > [RF-ALI-MACRO-011] C01 Restaurar",
             "classe": "tests/rf-ali-macro.test.tsx",
             "status": "passou",
@@ -25865,7 +26125,7 @@
           "chave": "execucao",
           "rotulo": "Testes que citam o RF executados e passando, em cada componente",
           "status": "aviso",
-          "detalhe": "3 teste(s) passaram; sem resultado de: Android, iOS"
+          "detalhe": "4 teste(s) passaram; sem resultado de: Android, iOS"
         },
         {
           "chave": "visual",
@@ -25911,7 +26171,7 @@
           "abrev": "web",
           "componente": "web-app",
           "titulo": "Restaurar",
-          "motivo": "jornada `04-meta-nutricional` sem resultado contra dev"
+          "motivo": "jornada `04-meta-nutricional` rodou contra uma versão da tela anterior à atual (publique em dev e rode de novo)"
         },
         {
           "caso": "C02",
@@ -26136,6 +26396,26 @@
           }
         ],
         "web-app": [
+          {
+            "nome": "[RF-ALI-MACRO-010][RF-ALI-MACRO-012] 08 meta sugerida",
+            "classe": "02-alimentacao/08-meta-sugerida.spec.mjs",
+            "status": "passou",
+            "tempo": "12.53",
+            "criterios": [],
+            "suite": "e2e",
+            "sha": "7995088352",
+            "sha_publicado": "d619c775c73dbc16a3012a0d9327dfaf9497fa4f"
+          },
+          {
+            "nome": "[RF-ALI-MACRO-010][RF-ALI-MACRO-012] 08 meta sugerida, gasto informado, meta manual e dependente",
+            "classe": "02-alimentacao/08-meta-sugerida.spec.mjs",
+            "status": "passou",
+            "tempo": "33.843",
+            "criterios": [],
+            "suite": "e2e",
+            "sha": "7995088352",
+            "sha_publicado": "d619c775c73dbc16a3012a0d9327dfaf9497fa4f"
+          },
           {
             "nome": "RF-ALI-MACRO-010 e RF-ALI-MACRO-012 com o peso em lb (RN-IDF-MEMBRO-018) > [RF-ALI-MACRO-010] Peso alvo digitado em lb e guardado em kg",
             "classe": "tests/rf-ali-macro-010-unidades.test.tsx",
@@ -26451,7 +26731,7 @@
           "chave": "execucao",
           "rotulo": "Testes que citam o RF executados e passando, em cada componente",
           "status": "adiado",
-          "detalhe": "8 teste(s) passaram; sem resultado de: Android, iOS; adiado (DEC-748, retoma em: meta sugerida no Android e no iPhone)"
+          "detalhe": "10 teste(s) passaram; sem resultado de: Android, iOS; adiado (DEC-748, retoma em: meta sugerida no Android e no iPhone)"
         },
         {
           "chave": "visual",
@@ -26522,7 +26802,7 @@
           "abrev": "web",
           "componente": "web-app",
           "titulo": "Peso mudou",
-          "motivo": "jornada `08-meta-sugerida` sem resultado contra dev"
+          "motivo": "jornada `08-meta-sugerida` rodou contra uma versão da tela anterior à atual (publique em dev e rode de novo)"
         },
         {
           "caso": "C02",
@@ -26546,7 +26826,7 @@
           "abrev": "web",
           "componente": "web-app",
           "titulo": "Meta manual",
-          "motivo": "jornada `08-meta-sugerida` sem resultado contra dev"
+          "motivo": "jornada `08-meta-sugerida` rodou contra uma versão da tela anterior à atual (publique em dev e rode de novo)"
         }
       ],
       "casos_tabela": [
@@ -27542,6 +27822,16 @@
         ],
         "web-app": [
           {
+            "nome": "[RF-ALI-RESTRICAO-001][RF-ALI-RESTRICAO-002][RF-ALI-RESTRICAO-005][RF-ALI-RESTRICAO-006] 05 dieta e alergias",
+            "classe": "02-alimentacao/05-dieta-e-alergias.spec.mjs",
+            "status": "passou",
+            "tempo": "24.662",
+            "criterios": [],
+            "suite": "e2e",
+            "sha": "7995088352",
+            "sha_publicado": "d619c775c73dbc16a3012a0d9327dfaf9497fa4f"
+          },
+          {
             "nome": "RF-ALI-RESTRICAO-001 Definir a dieta do membro > [RF-ALI-RESTRICAO-001] C01 Escolher uma dieta",
             "classe": "tests/rf-ali-restricao.test.tsx",
             "status": "passou",
@@ -27964,7 +28254,7 @@
           "chave": "execucao",
           "rotulo": "Testes que citam o RF executados e passando, em cada componente",
           "status": "aviso",
-          "detalhe": "8 teste(s) passaram; sem resultado de: Android, iOS"
+          "detalhe": "9 teste(s) passaram; sem resultado de: Android, iOS"
         },
         {
           "chave": "visual",
@@ -28010,7 +28300,7 @@
           "abrev": "web",
           "componente": "web-app",
           "titulo": "Escolher uma dieta",
-          "motivo": "jornada `05-dieta-e-alergias` sem resultado contra dev"
+          "motivo": "jornada `05-dieta-e-alergias` rodou contra uma versão da tela anterior à atual (publique em dev e rode de novo)"
         },
         {
           "caso": "C02",
@@ -28034,7 +28324,7 @@
           "abrev": "web",
           "componente": "web-app",
           "titulo": "Uma dieta por vez",
-          "motivo": "jornada `05-dieta-e-alergias` sem resultado contra dev"
+          "motivo": "jornada `05-dieta-e-alergias` rodou contra uma versão da tela anterior à atual (publique em dev e rode de novo)"
         },
         {
           "caso": "C03",
@@ -28058,7 +28348,7 @@
           "abrev": "web",
           "componente": "web-app",
           "titulo": "Sem dieta",
-          "motivo": "jornada `05-dieta-e-alergias` sem resultado contra dev"
+          "motivo": "jornada `05-dieta-e-alergias` rodou contra uma versão da tela anterior à atual (publique em dev e rode de novo)"
         }
       ],
       "casos_tabela": [
@@ -28235,6 +28525,16 @@
           }
         ],
         "web-app": [
+          {
+            "nome": "[RF-ALI-RESTRICAO-001][RF-ALI-RESTRICAO-002][RF-ALI-RESTRICAO-005][RF-ALI-RESTRICAO-006] 05 dieta e alergias",
+            "classe": "02-alimentacao/05-dieta-e-alergias.spec.mjs",
+            "status": "passou",
+            "tempo": "24.662",
+            "criterios": [],
+            "suite": "e2e",
+            "sha": "7995088352",
+            "sha_publicado": "d619c775c73dbc16a3012a0d9327dfaf9497fa4f"
+          },
           {
             "nome": "RF-ALI-RESTRICAO-002 Definir alergias e intolerâncias do membro > [RF-ALI-RESTRICAO-002] C01 Marcar alergias",
             "classe": "tests/rf-ali-restricao.test.tsx",
@@ -28658,7 +28958,7 @@
           "chave": "execucao",
           "rotulo": "Testes que citam o RF executados e passando, em cada componente",
           "status": "aviso",
-          "detalhe": "5 teste(s) passaram; sem resultado de: Android, iOS"
+          "detalhe": "6 teste(s) passaram; sem resultado de: Android, iOS"
         },
         {
           "chave": "visual",
@@ -28704,7 +29004,7 @@
           "abrev": "web",
           "componente": "web-app",
           "titulo": "Marcar alergias",
-          "motivo": "jornada `05-dieta-e-alergias` sem resultado contra dev"
+          "motivo": "jornada `05-dieta-e-alergias` rodou contra uma versão da tela anterior à atual (publique em dev e rode de novo)"
         },
         {
           "caso": "C02",
@@ -28728,7 +29028,7 @@
           "abrev": "web",
           "componente": "web-app",
           "titulo": "Salvar só quando muda",
-          "motivo": "jornada `05-dieta-e-alergias` sem resultado contra dev"
+          "motivo": "jornada `05-dieta-e-alergias` rodou contra uma versão da tela anterior à atual (publique em dev e rode de novo)"
         },
         {
           "caso": "C03",
@@ -28752,7 +29052,7 @@
           "abrev": "web",
           "componente": "web-app",
           "titulo": "Aviso de saúde",
-          "motivo": "jornada `05-dieta-e-alergias` sem resultado contra dev"
+          "motivo": "jornada `05-dieta-e-alergias` rodou contra uma versão da tela anterior à atual (publique em dev e rode de novo)"
         }
       ],
       "casos_tabela": [
@@ -29492,6 +29792,16 @@
         ],
         "web-app": [
           {
+            "nome": "[RF-ALI-CARDAPIO-001][RF-ALI-CARDAPIO-002][RF-ALI-CARDAPIO-003][RF-ALI-CARDAPIO-004][RF-ALI-CARDAPIO-006][RF-ALI-CARDAPIO-008][RF-ALI-CARDAPIO-009][RF-ALI-CARDAPIO-012][RF-ALI-CARDAPIO-013][RF-ALI-RESTRICAO-004] 06 cardápio da semana",
+            "classe": "02-alimentacao/06-cardapio-da-semana.spec.mjs",
+            "status": "passou",
+            "tempo": "68.325",
+            "criterios": [],
+            "suite": "e2e",
+            "sha": "7995088352",
+            "sha_publicado": "d619c775c73dbc16a3012a0d9327dfaf9497fa4f"
+          },
+          {
             "nome": "RF-ALI-RESTRICAO-004 restrições de quem come, pelo serviço > [RF-ALI-RESTRICAO-004] C04 a restrição volta com o membro consultado (DIV-208)",
             "classe": "tests/http-menu-gateway.test.ts",
             "status": "passou",
@@ -29952,7 +30262,7 @@
           "chave": "execucao",
           "rotulo": "Testes que citam o RF executados e passando, em cada componente",
           "status": "aviso",
-          "detalhe": "8 teste(s) passaram; sem resultado de: Android, iOS"
+          "detalhe": "9 teste(s) passaram; sem resultado de: Android, iOS"
         },
         {
           "chave": "visual",
@@ -29998,7 +30308,7 @@
           "abrev": "web",
           "componente": "web-app",
           "titulo": "Receita com alérgeno fica de fora",
-          "motivo": "jornada `06-cardapio-da-semana` sem resultado contra dev"
+          "motivo": "jornada `06-cardapio-da-semana` rodou contra uma versão da tela anterior à atual (publique em dev e rode de novo)"
         },
         {
           "caso": "C02",
@@ -30022,7 +30332,7 @@
           "abrev": "web",
           "componente": "web-app",
           "titulo": "Dieta de um membro",
-          "motivo": "jornada `06-cardapio-da-semana` sem resultado contra dev"
+          "motivo": "jornada `06-cardapio-da-semana` rodou contra uma versão da tela anterior à atual (publique em dev e rode de novo)"
         },
         {
           "caso": "C03",
@@ -30046,7 +30356,7 @@
           "abrev": "web",
           "componente": "web-app",
           "titulo": "Poucas receitas compatíveis",
-          "motivo": "jornada `06-cardapio-da-semana` sem resultado contra dev"
+          "motivo": "jornada `06-cardapio-da-semana` rodou contra uma versão da tela anterior à atual (publique em dev e rode de novo)"
         },
         {
           "caso": "C04",
@@ -30070,7 +30380,7 @@
           "abrev": "web",
           "componente": "web-app",
           "titulo": "Troca manual de receita",
-          "motivo": "jornada `06-cardapio-da-semana` sem resultado contra dev"
+          "motivo": "jornada `06-cardapio-da-semana` rodou contra uma versão da tela anterior à atual (publique em dev e rode de novo)"
         }
       ],
       "casos_tabela": [
@@ -30277,6 +30587,16 @@
       "avisos_registro": [],
       "testes": {
         "web-app": [
+          {
+            "nome": "[RF-ALI-RESTRICAO-001][RF-ALI-RESTRICAO-002][RF-ALI-RESTRICAO-005][RF-ALI-RESTRICAO-006] 05 dieta e alergias",
+            "classe": "02-alimentacao/05-dieta-e-alergias.spec.mjs",
+            "status": "passou",
+            "tempo": "24.662",
+            "criterios": [],
+            "suite": "e2e",
+            "sha": "7995088352",
+            "sha_publicado": "d619c775c73dbc16a3012a0d9327dfaf9497fa4f"
+          },
           {
             "nome": "RF-ALI-RESTRICAO-005 Avisos de restrição no alimento > [RF-ALI-RESTRICAO-005] C01 Detalhe do alimento",
             "classe": "tests/rf-ali-restricao-005-alimento.test.tsx",
@@ -30746,7 +31066,7 @@
           "chave": "execucao",
           "rotulo": "Testes que citam o RF executados e passando, em cada componente",
           "status": "aviso",
-          "detalhe": "4 teste(s) passaram; sem resultado de: servico-alimentacao, Android, iOS"
+          "detalhe": "5 teste(s) passaram; sem resultado de: servico-alimentacao, Android, iOS"
         },
         {
           "chave": "visual",
@@ -30800,7 +31120,7 @@
           "abrev": "web",
           "componente": "web-app",
           "titulo": "Detalhe do alimento",
-          "motivo": "jornada `05-dieta-e-alergias` sem resultado contra dev"
+          "motivo": "jornada `05-dieta-e-alergias` rodou contra uma versão da tela anterior à atual (publique em dev e rode de novo)"
         },
         {
           "caso": "C02",
@@ -30824,7 +31144,7 @@
           "abrev": "web",
           "componente": "web-app",
           "titulo": "Receita",
-          "motivo": "jornada `05-dieta-e-alergias` sem resultado contra dev"
+          "motivo": "jornada `05-dieta-e-alergias` rodou contra uma versão da tela anterior à atual (publique em dev e rode de novo)"
         },
         {
           "caso": "C03",
@@ -30872,7 +31192,7 @@
           "abrev": "web",
           "componente": "web-app",
           "titulo": "Alimento sem informação",
-          "motivo": "jornada `05-dieta-e-alergias` sem resultado contra dev"
+          "motivo": "jornada `05-dieta-e-alergias` rodou contra uma versão da tela anterior à atual (publique em dev e rode de novo)"
         }
       ],
       "casos_tabela": [
@@ -31091,6 +31411,16 @@
           }
         ],
         "web-app": [
+          {
+            "nome": "[RF-ALI-RESTRICAO-001][RF-ALI-RESTRICAO-002][RF-ALI-RESTRICAO-005][RF-ALI-RESTRICAO-006] 05 dieta e alergias",
+            "classe": "02-alimentacao/05-dieta-e-alergias.spec.mjs",
+            "status": "passou",
+            "tempo": "24.662",
+            "criterios": [],
+            "suite": "e2e",
+            "sha": "7995088352",
+            "sha_publicado": "d619c775c73dbc16a3012a0d9327dfaf9497fa4f"
+          },
           {
             "nome": "RF-ALI-RESTRICAO-006 Marcar alérgenos e dietas de um alimento da família > [RF-ALI-RESTRICAO-006] C01 Marcar ao cadastrar",
             "classe": "tests/rf-ali-restricao-006.test.tsx",
@@ -31416,7 +31746,7 @@
           "chave": "execucao",
           "rotulo": "Testes que citam o RF executados e passando, em cada componente",
           "status": "aviso",
-          "detalhe": "4 teste(s) passaram; sem resultado de: Android, iOS"
+          "detalhe": "5 teste(s) passaram; sem resultado de: Android, iOS"
         },
         {
           "chave": "visual",
@@ -31486,7 +31816,7 @@
           "abrev": "web",
           "componente": "web-app",
           "titulo": "Alimento do catálogo base",
-          "motivo": "jornada `05-dieta-e-alergias` sem resultado contra dev"
+          "motivo": "jornada `05-dieta-e-alergias` rodou contra uma versão da tela anterior à atual (publique em dev e rode de novo)"
         }
       ],
       "casos_tabela": [
@@ -31661,6 +31991,26 @@
           }
         ],
         "web-app": [
+          {
+            "nome": "[RF-ALI-DIARIO-001][RF-ALI-DIARIO-002][RF-ALI-DIARIO-003][RF-ALI-DIARIO-007][RF-ALI-DIARIO-008][RF-ALI-DIARIO-009][RF-ALI-DIARIO-010][RF-ALI-DIARIO-012][RF-ALI-DIARIO-013][RF-ALI-DIARIO-014][RF-ALI-DIARIO-015] 03 diário alimentar",
+            "classe": "02-alimentacao/03-diario-alimentar.spec.mjs",
+            "status": "passou",
+            "tempo": "52.727",
+            "criterios": [],
+            "suite": "e2e",
+            "sha": "7995088352",
+            "sha_publicado": "d619c775c73dbc16a3012a0d9327dfaf9497fa4f"
+          },
+          {
+            "nome": "[RF-ALI-MACRO-001][RF-ALI-MACRO-003][RF-ALI-MACRO-008][RF-ALI-MACRO-009][RF-ALI-MACRO-011][RF-ALI-DIARIO-001][RF-ALI-DIARIO-013][RF-ALI-DIARIO-014] 04 meta nutricional",
+            "classe": "02-alimentacao/04-meta-nutricional.spec.mjs",
+            "status": "passou",
+            "tempo": "20.878",
+            "criterios": [],
+            "suite": "e2e",
+            "sha": "7995088352",
+            "sha_publicado": "d619c775c73dbc16a3012a0d9327dfaf9497fa4f"
+          },
           {
             "nome": "RF-ALI-ALIMENTO-001 a lista abre com a família criada depois de o módulo carregar > [RF-ALI-DIARIO-001] Diário sem família quando abriu; criada depois, \"Tentar de novo\" lê o contexto e não o diário sem família",
             "classe": "tests/familia-criada-depois.test.tsx",
@@ -32252,7 +32602,7 @@
           "chave": "execucao",
           "rotulo": "Testes que citam o RF executados e passando, em cada componente",
           "status": "aviso",
-          "detalhe": "10 teste(s) passaram; sem resultado de: Android, iOS"
+          "detalhe": "12 teste(s) passaram; sem resultado de: Android, iOS"
         },
         {
           "chave": "visual",
@@ -32298,7 +32648,7 @@
           "abrev": "web",
           "componente": "web-app",
           "titulo": "Dia com registros e meta completa",
-          "motivo": "jornada `04-meta-nutricional` sem resultado contra dev"
+          "motivo": "jornada `04-meta-nutricional` rodou contra uma versão da tela anterior à atual (publique em dev e rode de novo)"
         },
         {
           "caso": "C02",
@@ -32322,7 +32672,7 @@
           "abrev": "web",
           "componente": "web-app",
           "titulo": "Acima da meta",
-          "motivo": "jornada `04-meta-nutricional` sem resultado contra dev"
+          "motivo": "jornada `04-meta-nutricional` rodou contra uma versão da tela anterior à atual (publique em dev e rode de novo)"
         },
         {
           "caso": "C03",
@@ -32346,7 +32696,7 @@
           "abrev": "web",
           "componente": "web-app",
           "titulo": "Membro sem meta",
-          "motivo": "jornada `03-diario-alimentar` sem resultado contra dev"
+          "motivo": "jornada `03-diario-alimentar` rodou contra uma versão da tela anterior à atual (publique em dev e rode de novo)"
         },
         {
           "caso": "C04",
@@ -32386,7 +32736,7 @@
           "abrev": "web",
           "componente": "web-app",
           "titulo": "Dia vazio",
-          "motivo": "jornada `03-diario-alimentar` sem resultado contra dev"
+          "motivo": "jornada `03-diario-alimentar` rodou contra uma versão da tela anterior à atual (publique em dev e rode de novo)"
         }
       ],
       "casos_tabela": [
@@ -32699,6 +33049,16 @@
           }
         ],
         "web-app": [
+          {
+            "nome": "[RF-ALI-DIARIO-001][RF-ALI-DIARIO-002][RF-ALI-DIARIO-003][RF-ALI-DIARIO-007][RF-ALI-DIARIO-008][RF-ALI-DIARIO-009][RF-ALI-DIARIO-010][RF-ALI-DIARIO-012][RF-ALI-DIARIO-013][RF-ALI-DIARIO-014][RF-ALI-DIARIO-015] 03 diário alimentar",
+            "classe": "02-alimentacao/03-diario-alimentar.spec.mjs",
+            "status": "passou",
+            "tempo": "52.727",
+            "criterios": [],
+            "suite": "e2e",
+            "sha": "7995088352",
+            "sha_publicado": "d619c775c73dbc16a3012a0d9327dfaf9497fa4f"
+          },
           {
             "nome": "RF-ALI-DIARIO-002 Navegar entre dias (passado e planejado no futuro) > [RF-ALI-DIARIO-002] C01 Dia anterior pelas setas",
             "classe": "tests/rf-ali-diario-002.test.tsx",
@@ -33227,7 +33587,7 @@
           "chave": "execucao",
           "rotulo": "Testes que citam o RF executados e passando, em cada componente",
           "status": "aviso",
-          "detalhe": "11 teste(s) passaram; sem resultado de: Android, iOS"
+          "detalhe": "12 teste(s) passaram; sem resultado de: Android, iOS"
         },
         {
           "chave": "visual",
@@ -33294,7 +33654,7 @@
           "abrev": "web",
           "componente": "web-app",
           "titulo": "Dia anterior pelas setas",
-          "motivo": "jornada `03-diario-alimentar` sem resultado contra dev"
+          "motivo": "jornada `03-diario-alimentar` rodou contra uma versão da tela anterior à atual (publique em dev e rode de novo)"
         },
         {
           "caso": "C02",
@@ -33342,7 +33702,7 @@
           "abrev": "web",
           "componente": "web-app",
           "titulo": "Escolher a data no calendário",
-          "motivo": "jornada `03-diario-alimentar` sem resultado contra dev"
+          "motivo": "jornada `03-diario-alimentar` rodou contra uma versão da tela anterior à atual (publique em dev e rode de novo)"
         },
         {
           "caso": "C03",
@@ -33438,7 +33798,7 @@
           "abrev": "web",
           "componente": "web-app",
           "titulo": "Dia futuro sem cardápio",
-          "motivo": "jornada `03-diario-alimentar` sem resultado contra dev"
+          "motivo": "jornada `03-diario-alimentar` rodou contra uma versão da tela anterior à atual (publique em dev e rode de novo)"
         },
         {
           "caso": "C06",
@@ -33791,6 +34151,16 @@
           }
         ],
         "web-app": [
+          {
+            "nome": "[RF-ALI-DIARIO-001][RF-ALI-DIARIO-002][RF-ALI-DIARIO-003][RF-ALI-DIARIO-007][RF-ALI-DIARIO-008][RF-ALI-DIARIO-009][RF-ALI-DIARIO-010][RF-ALI-DIARIO-012][RF-ALI-DIARIO-013][RF-ALI-DIARIO-014][RF-ALI-DIARIO-015] 03 diário alimentar",
+            "classe": "02-alimentacao/03-diario-alimentar.spec.mjs",
+            "status": "passou",
+            "tempo": "52.727",
+            "criterios": [],
+            "suite": "e2e",
+            "sha": "7995088352",
+            "sha_publicado": "d619c775c73dbc16a3012a0d9327dfaf9497fa4f"
+          },
           {
             "nome": "RF-ALI-DIARIO-003 Registrar um alimento numa refeição > [RF-ALI-DIARIO-003] C01 Registro com a medida do alimento",
             "classe": "tests/rf-ali-diario-003.test.tsx",
@@ -34557,7 +34927,7 @@
           "chave": "execucao",
           "rotulo": "Testes que citam o RF executados e passando, em cada componente",
           "status": "aviso",
-          "detalhe": "13 teste(s) passaram; sem resultado de: Android, iOS"
+          "detalhe": "14 teste(s) passaram; sem resultado de: Android, iOS"
         },
         {
           "chave": "visual",
@@ -34627,7 +34997,7 @@
           "abrev": "web",
           "componente": "web-app",
           "titulo": "Trocar a medida",
-          "motivo": "jornada `03-diario-alimentar` sem resultado contra dev"
+          "motivo": "jornada `03-diario-alimentar` rodou contra uma versão da tela anterior à atual (publique em dev e rode de novo)"
         },
         {
           "caso": "C03",
@@ -34651,7 +35021,7 @@
           "abrev": "web",
           "componente": "web-app",
           "titulo": "Escolher outra refeição",
-          "motivo": "jornada `03-diario-alimentar` sem resultado contra dev"
+          "motivo": "jornada `03-diario-alimentar` rodou contra uma versão da tela anterior à atual (publique em dev e rode de novo)"
         },
         {
           "caso": "C04",
@@ -34699,7 +35069,7 @@
           "abrev": "web",
           "componente": "web-app",
           "titulo": "Quantidade inválida",
-          "motivo": "jornada `03-diario-alimentar` sem resultado contra dev"
+          "motivo": "jornada `03-diario-alimentar` rodou contra uma versão da tela anterior à atual (publique em dev e rode de novo)"
         },
         {
           "caso": "C06",
@@ -35869,6 +36239,16 @@
         ],
         "web-app": [
           {
+            "nome": "[RF-ALI-DIARIO-005][RF-ALI-DIARIO-006][RF-ALI-DIARIO-011][RF-ALI-DIARIO-016][RF-ALI-MACRO-002] 07 receita no diário e dependente",
+            "classe": "02-alimentacao/07-receita-no-diario-e-dependente.spec.mjs",
+            "status": "passou",
+            "tempo": "40.311",
+            "criterios": [],
+            "suite": "e2e",
+            "sha": "7995088352",
+            "sha_publicado": "d619c775c73dbc16a3012a0d9327dfaf9497fa4f"
+          },
+          {
             "nome": "RF-ALI-DIARIO-005 Registrar uma receita da família > [RF-ALI-DIARIO-005] C01 Registrar porções de uma receita",
             "classe": "tests/rf-ali-diario-005.test.tsx",
             "status": "passou",
@@ -36210,7 +36590,7 @@
           "chave": "execucao",
           "rotulo": "Testes que citam o RF executados e passando, em cada componente",
           "status": "aviso",
-          "detalhe": "5 teste(s) passaram; sem resultado de: Android, iOS"
+          "detalhe": "6 teste(s) passaram; sem resultado de: Android, iOS"
         },
         {
           "chave": "visual",
@@ -36256,7 +36636,7 @@
           "abrev": "web",
           "componente": "web-app",
           "titulo": "Registrar porções de uma receita",
-          "motivo": "jornada `07-receita-no-diario-e-dependente` sem resultado contra dev"
+          "motivo": "jornada `07-receita-no-diario-e-dependente` rodou contra uma versão da tela anterior à atual (publique em dev e rode de novo)"
         },
         {
           "caso": "C02",
@@ -36280,7 +36660,7 @@
           "abrev": "web",
           "componente": "web-app",
           "titulo": "Receita na lista de busca, com adição rápida",
-          "motivo": "jornada `07-receita-no-diario-e-dependente` sem resultado contra dev"
+          "motivo": "jornada `07-receita-no-diario-e-dependente` rodou contra uma versão da tela anterior à atual (publique em dev e rode de novo)"
         },
         {
           "caso": "C03",
@@ -36304,7 +36684,7 @@
           "abrev": "web",
           "componente": "web-app",
           "titulo": "A receita muda depois",
-          "motivo": "jornada `07-receita-no-diario-e-dependente` sem resultado contra dev"
+          "motivo": "jornada `07-receita-no-diario-e-dependente` rodou contra uma versão da tela anterior à atual (publique em dev e rode de novo)"
         }
       ],
       "casos_tabela": [
@@ -36565,6 +36945,16 @@
           }
         ],
         "web-app": [
+          {
+            "nome": "[RF-ALI-DIARIO-005][RF-ALI-DIARIO-006][RF-ALI-DIARIO-011][RF-ALI-DIARIO-016][RF-ALI-MACRO-002] 07 receita no diário e dependente",
+            "classe": "02-alimentacao/07-receita-no-diario-e-dependente.spec.mjs",
+            "status": "passou",
+            "tempo": "40.311",
+            "criterios": [],
+            "suite": "e2e",
+            "sha": "7995088352",
+            "sha_publicado": "d619c775c73dbc16a3012a0d9327dfaf9497fa4f"
+          },
           {
             "nome": "RF-ALI-DIARIO-006 Registrar a refeição planejada no cardápio (\"Comi o planejado\") > [RF-ALI-DIARIO-006] C01 Comi o planejado: o jantar ganha a receita com a porção do cardápio e a marca \"do cardápio\"",
             "classe": "tests/rf-ali-diario-006.test.tsx",
@@ -37121,7 +37511,7 @@
           "chave": "execucao",
           "rotulo": "Testes que citam o RF executados e passando, em cada componente",
           "status": "aviso",
-          "detalhe": "13 teste(s) passaram; sem resultado de: Android, iOS"
+          "detalhe": "14 teste(s) passaram; sem resultado de: Android, iOS"
         },
         {
           "chave": "visual",
@@ -37178,7 +37568,7 @@
           "abrev": "web",
           "componente": "web-app",
           "titulo": "Comi o planejado",
-          "motivo": "jornada `07-receita-no-diario-e-dependente` sem resultado contra dev"
+          "motivo": "jornada `07-receita-no-diario-e-dependente` rodou contra uma versão da tela anterior à atual (publique em dev e rode de novo)"
         },
         {
           "caso": "C02",
@@ -37202,7 +37592,7 @@
           "abrev": "web",
           "componente": "web-app",
           "titulo": "Comi diferente",
-          "motivo": "jornada `07-receita-no-diario-e-dependente` sem resultado contra dev"
+          "motivo": "jornada `07-receita-no-diario-e-dependente` rodou contra uma versão da tela anterior à atual (publique em dev e rode de novo)"
         },
         {
           "caso": "C03",
@@ -37226,7 +37616,7 @@
           "abrev": "web",
           "componente": "web-app",
           "titulo": "Sem cardápio para a refeição",
-          "motivo": "jornada `07-receita-no-diario-e-dependente` sem resultado contra dev"
+          "motivo": "jornada `07-receita-no-diario-e-dependente` rodou contra uma versão da tela anterior à atual (publique em dev e rode de novo)"
         },
         {
           "caso": "C04",
@@ -37250,7 +37640,7 @@
           "abrev": "web",
           "componente": "web-app",
           "titulo": "Membro sem meta",
-          "motivo": "jornada `07-receita-no-diario-e-dependente` sem resultado contra dev"
+          "motivo": "jornada `07-receita-no-diario-e-dependente` rodou contra uma versão da tela anterior à atual (publique em dev e rode de novo)"
         },
         {
           "caso": "C05",
@@ -37560,6 +37950,16 @@
         ],
         "web-app": [
           {
+            "nome": "[RF-ALI-DIARIO-001][RF-ALI-DIARIO-002][RF-ALI-DIARIO-003][RF-ALI-DIARIO-007][RF-ALI-DIARIO-008][RF-ALI-DIARIO-009][RF-ALI-DIARIO-010][RF-ALI-DIARIO-012][RF-ALI-DIARIO-013][RF-ALI-DIARIO-014][RF-ALI-DIARIO-015] 03 diário alimentar",
+            "classe": "02-alimentacao/03-diario-alimentar.spec.mjs",
+            "status": "passou",
+            "tempo": "52.727",
+            "criterios": [],
+            "suite": "e2e",
+            "sha": "7995088352",
+            "sha_publicado": "d619c775c73dbc16a3012a0d9327dfaf9497fa4f"
+          },
+          {
             "nome": "RF-ALI-DIARIO-007 Registrar calorias rápidas > [RF-ALI-DIARIO-007] C01 Calorias rápidas",
             "classe": "tests/rf-ali-diario-007.test.tsx",
             "status": "passou",
@@ -37861,7 +38261,7 @@
           "chave": "execucao",
           "rotulo": "Testes que citam o RF executados e passando, em cada componente",
           "status": "aviso",
-          "detalhe": "6 teste(s) passaram; sem resultado de: Android, iOS"
+          "detalhe": "7 teste(s) passaram; sem resultado de: Android, iOS"
         },
         {
           "chave": "visual",
@@ -37907,7 +38307,7 @@
           "abrev": "web",
           "componente": "web-app",
           "titulo": "Calorias rápidas",
-          "motivo": "jornada `03-diario-alimentar` sem resultado contra dev"
+          "motivo": "jornada `03-diario-alimentar` rodou contra uma versão da tela anterior à atual (publique em dev e rode de novo)"
         },
         {
           "caso": "C02",
@@ -37931,7 +38331,7 @@
           "abrev": "web",
           "componente": "web-app",
           "titulo": "Com macros",
-          "motivo": "jornada `03-diario-alimentar` sem resultado contra dev"
+          "motivo": "jornada `03-diario-alimentar` rodou contra uma versão da tela anterior à atual (publique em dev e rode de novo)"
         },
         {
           "caso": "C03",
@@ -37955,7 +38355,7 @@
           "abrev": "web",
           "componente": "web-app",
           "titulo": "Valor fora do limite",
-          "motivo": "jornada `03-diario-alimentar` sem resultado contra dev"
+          "motivo": "jornada `03-diario-alimentar` rodou contra uma versão da tela anterior à atual (publique em dev e rode de novo)"
         }
       ],
       "casos_tabela": [
@@ -38160,6 +38560,16 @@
           }
         ],
         "web-app": [
+          {
+            "nome": "[RF-ALI-DIARIO-001][RF-ALI-DIARIO-002][RF-ALI-DIARIO-003][RF-ALI-DIARIO-007][RF-ALI-DIARIO-008][RF-ALI-DIARIO-009][RF-ALI-DIARIO-010][RF-ALI-DIARIO-012][RF-ALI-DIARIO-013][RF-ALI-DIARIO-014][RF-ALI-DIARIO-015] 03 diário alimentar",
+            "classe": "02-alimentacao/03-diario-alimentar.spec.mjs",
+            "status": "passou",
+            "tempo": "52.727",
+            "criterios": [],
+            "suite": "e2e",
+            "sha": "7995088352",
+            "sha_publicado": "d619c775c73dbc16a3012a0d9327dfaf9497fa4f"
+          },
           {
             "nome": "RF-ALI-DIARIO-008 Editar e remover um registro > [RF-ALI-DIARIO-008] C01 Editar a quantidade",
             "classe": "tests/rf-ali-diario-008.test.tsx",
@@ -38691,7 +39101,7 @@
           "chave": "execucao",
           "rotulo": "Testes que citam o RF executados e passando, em cada componente",
           "status": "aviso",
-          "detalhe": "9 teste(s) passaram; sem resultado de: Android, iOS"
+          "detalhe": "10 teste(s) passaram; sem resultado de: Android, iOS"
         },
         {
           "chave": "visual",
@@ -38737,7 +39147,7 @@
           "abrev": "web",
           "componente": "web-app",
           "titulo": "Editar a quantidade",
-          "motivo": "jornada `03-diario-alimentar` sem resultado contra dev"
+          "motivo": "jornada `03-diario-alimentar` rodou contra uma versão da tela anterior à atual (publique em dev e rode de novo)"
         },
         {
           "caso": "C02",
@@ -38761,7 +39171,7 @@
           "abrev": "web",
           "componente": "web-app",
           "titulo": "Mover para outra refeição",
-          "motivo": "jornada `03-diario-alimentar` sem resultado contra dev"
+          "motivo": "jornada `03-diario-alimentar` rodou contra uma versão da tela anterior à atual (publique em dev e rode de novo)"
         },
         {
           "caso": "C03",
@@ -38785,7 +39195,7 @@
           "abrev": "web",
           "componente": "web-app",
           "titulo": "Remover",
-          "motivo": "jornada `03-diario-alimentar` sem resultado contra dev"
+          "motivo": "jornada `03-diario-alimentar` rodou contra uma versão da tela anterior à atual (publique em dev e rode de novo)"
         }
       ],
       "casos_tabela": [
@@ -39032,6 +39442,16 @@
           }
         ],
         "web-app": [
+          {
+            "nome": "[RF-ALI-DIARIO-001][RF-ALI-DIARIO-002][RF-ALI-DIARIO-003][RF-ALI-DIARIO-007][RF-ALI-DIARIO-008][RF-ALI-DIARIO-009][RF-ALI-DIARIO-010][RF-ALI-DIARIO-012][RF-ALI-DIARIO-013][RF-ALI-DIARIO-014][RF-ALI-DIARIO-015] 03 diário alimentar",
+            "classe": "02-alimentacao/03-diario-alimentar.spec.mjs",
+            "status": "passou",
+            "tempo": "52.727",
+            "criterios": [],
+            "suite": "e2e",
+            "sha": "7995088352",
+            "sha_publicado": "d619c775c73dbc16a3012a0d9327dfaf9497fa4f"
+          },
           {
             "nome": "RF-ALI-DIARIO-009 Favoritos e recentes > [RF-ALI-DIARIO-009] C01 Marcar favorito",
             "classe": "tests/rf-ali-diario-009.test.tsx",
@@ -39427,7 +39847,7 @@
           "chave": "execucao",
           "rotulo": "Testes que citam o RF executados e passando, em cada componente",
           "status": "aviso",
-          "detalhe": "11 teste(s) passaram; sem resultado de: Android, iOS"
+          "detalhe": "12 teste(s) passaram; sem resultado de: Android, iOS"
         },
         {
           "chave": "visual",
@@ -39673,6 +40093,16 @@
           }
         ],
         "web-app": [
+          {
+            "nome": "[RF-ALI-DIARIO-001][RF-ALI-DIARIO-002][RF-ALI-DIARIO-003][RF-ALI-DIARIO-007][RF-ALI-DIARIO-008][RF-ALI-DIARIO-009][RF-ALI-DIARIO-010][RF-ALI-DIARIO-012][RF-ALI-DIARIO-013][RF-ALI-DIARIO-014][RF-ALI-DIARIO-015] 03 diário alimentar",
+            "classe": "02-alimentacao/03-diario-alimentar.spec.mjs",
+            "status": "passou",
+            "tempo": "52.727",
+            "criterios": [],
+            "suite": "e2e",
+            "sha": "7995088352",
+            "sha_publicado": "d619c775c73dbc16a3012a0d9327dfaf9497fa4f"
+          },
           {
             "nome": "RF-ALI-DIARIO-010 Copiar uma refeição de outro dia > [RF-ALI-DIARIO-010] C01 Copiar o café da manhã de ontem",
             "classe": "tests/rf-ali-diario-010.test.tsx",
@@ -40006,7 +40436,7 @@
           "chave": "execucao",
           "rotulo": "Testes que citam o RF executados e passando, em cada componente",
           "status": "aviso",
-          "detalhe": "4 teste(s) passaram; sem resultado de: Android, iOS"
+          "detalhe": "5 teste(s) passaram; sem resultado de: Android, iOS"
         },
         {
           "chave": "visual",
@@ -40052,7 +40482,7 @@
           "abrev": "web",
           "componente": "web-app",
           "titulo": "Copiar o café da manhã de ontem",
-          "motivo": "jornada `03-diario-alimentar` sem resultado contra dev"
+          "motivo": "jornada `03-diario-alimentar` rodou contra uma versão da tela anterior à atual (publique em dev e rode de novo)"
         },
         {
           "caso": "C02",
@@ -40076,7 +40506,7 @@
           "abrev": "web",
           "componente": "web-app",
           "titulo": "Refeição de destino já tem itens",
-          "motivo": "jornada `03-diario-alimentar` sem resultado contra dev"
+          "motivo": "jornada `03-diario-alimentar` rodou contra uma versão da tela anterior à atual (publique em dev e rode de novo)"
         }
       ],
       "casos_tabela": [
@@ -40335,6 +40765,26 @@
           }
         ],
         "web-app": [
+          {
+            "nome": "[RF-ALI-DIARIO-005][RF-ALI-DIARIO-006][RF-ALI-DIARIO-011][RF-ALI-DIARIO-016][RF-ALI-MACRO-002] 07 receita no diário e dependente",
+            "classe": "02-alimentacao/07-receita-no-diario-e-dependente.spec.mjs",
+            "status": "passou",
+            "tempo": "40.311",
+            "criterios": [],
+            "suite": "e2e",
+            "sha": "7995088352",
+            "sha_publicado": "d619c775c73dbc16a3012a0d9327dfaf9497fa4f"
+          },
+          {
+            "nome": "[RF-ALI-DIARIO-011][RF-ALI-MACRO-002][RF-ALI-RECEITA-003] 10 outro adulto e dependente com conta",
+            "classe": "02-alimentacao/10-outro-adulto-e-dependente-com-conta.spec.mjs",
+            "status": "passou",
+            "tempo": "28.871",
+            "criterios": [],
+            "suite": "e2e",
+            "sha": "7995088352",
+            "sha_publicado": "d619c775c73dbc16a3012a0d9327dfaf9497fa4f"
+          },
           {
             "nome": "RF-ALI-DIARIO-011 Diário de outro membro (adulto e dependente) > [RF-ALI-DIARIO-011] C01 Responsável registra para o dependente",
             "classe": "tests/rf-ali-diario-011.test.tsx",
@@ -40820,7 +41270,7 @@
           "chave": "execucao",
           "rotulo": "Testes que citam o RF executados e passando, em cada componente",
           "status": "aviso",
-          "detalhe": "16 teste(s) passaram; sem resultado de: Android, iOS"
+          "detalhe": "18 teste(s) passaram; sem resultado de: Android, iOS"
         },
         {
           "chave": "visual",
@@ -40866,7 +41316,7 @@
           "abrev": "web",
           "componente": "web-app",
           "titulo": "Responsável registra para o dependente",
-          "motivo": "jornada `07-receita-no-diario-e-dependente` sem resultado contra dev"
+          "motivo": "jornada `07-receita-no-diario-e-dependente` rodou contra uma versão da tela anterior à atual (publique em dev e rode de novo)"
         },
         {
           "caso": "C02",
@@ -40890,7 +41340,7 @@
           "abrev": "web",
           "componente": "web-app",
           "titulo": "Adulto vê o diário de outro adulto",
-          "motivo": "jornada `10-outro-adulto-e-dependente-com-conta` sem resultado contra dev"
+          "motivo": "jornada `10-outro-adulto-e-dependente-com-conta` rodou contra uma versão da tela anterior à atual (publique em dev e rode de novo)"
         },
         {
           "caso": "C03",
@@ -40930,7 +41380,7 @@
           "abrev": "web",
           "componente": "web-app",
           "titulo": "Dependente com conta vê só o próprio",
-          "motivo": "jornada `10-outro-adulto-e-dependente-com-conta` sem resultado contra dev"
+          "motivo": "jornada `10-outro-adulto-e-dependente-com-conta` rodou contra uma versão da tela anterior à atual (publique em dev e rode de novo)"
         },
         {
           "caso": "C04",
@@ -40954,7 +41404,7 @@
           "abrev": "web",
           "componente": "web-app",
           "titulo": "Outro adulto da família",
-          "motivo": "jornada `10-outro-adulto-e-dependente-com-conta` sem resultado contra dev"
+          "motivo": "jornada `10-outro-adulto-e-dependente-com-conta` rodou contra uma versão da tela anterior à atual (publique em dev e rode de novo)"
         }
       ],
       "casos_tabela": [
@@ -41199,6 +41649,16 @@
           }
         ],
         "web-app": [
+          {
+            "nome": "[RF-ALI-DIARIO-001][RF-ALI-DIARIO-002][RF-ALI-DIARIO-003][RF-ALI-DIARIO-007][RF-ALI-DIARIO-008][RF-ALI-DIARIO-009][RF-ALI-DIARIO-010][RF-ALI-DIARIO-012][RF-ALI-DIARIO-013][RF-ALI-DIARIO-014][RF-ALI-DIARIO-015] 03 diário alimentar",
+            "classe": "02-alimentacao/03-diario-alimentar.spec.mjs",
+            "status": "passou",
+            "tempo": "52.727",
+            "criterios": [],
+            "suite": "e2e",
+            "sha": "7995088352",
+            "sha_publicado": "d619c775c73dbc16a3012a0d9327dfaf9497fa4f"
+          },
           {
             "nome": "RF-ALI-DIARIO-012 Nutrientes do dia > [RF-ALI-DIARIO-012] C01 Nutrientes somados",
             "classe": "tests/rf-ali-diario-012.test.tsx",
@@ -41472,7 +41932,7 @@
           "chave": "execucao",
           "rotulo": "Testes que citam o RF executados e passando, em cada componente",
           "status": "aviso",
-          "detalhe": "5 teste(s) passaram; sem resultado de: Android, iOS"
+          "detalhe": "6 teste(s) passaram; sem resultado de: Android, iOS"
         },
         {
           "chave": "visual",
@@ -41518,7 +41978,7 @@
           "abrev": "web",
           "componente": "web-app",
           "titulo": "Nutrientes somados",
-          "motivo": "jornada `03-diario-alimentar` sem resultado contra dev"
+          "motivo": "jornada `03-diario-alimentar` rodou contra uma versão da tela anterior à atual (publique em dev e rode de novo)"
         },
         {
           "caso": "C02",
@@ -41733,6 +42193,26 @@
           }
         ],
         "web-app": [
+          {
+            "nome": "[RF-ALI-DIARIO-001][RF-ALI-DIARIO-002][RF-ALI-DIARIO-003][RF-ALI-DIARIO-007][RF-ALI-DIARIO-008][RF-ALI-DIARIO-009][RF-ALI-DIARIO-010][RF-ALI-DIARIO-012][RF-ALI-DIARIO-013][RF-ALI-DIARIO-014][RF-ALI-DIARIO-015] 03 diário alimentar",
+            "classe": "02-alimentacao/03-diario-alimentar.spec.mjs",
+            "status": "passou",
+            "tempo": "52.727",
+            "criterios": [],
+            "suite": "e2e",
+            "sha": "7995088352",
+            "sha_publicado": "d619c775c73dbc16a3012a0d9327dfaf9497fa4f"
+          },
+          {
+            "nome": "[RF-ALI-MACRO-001][RF-ALI-MACRO-003][RF-ALI-MACRO-008][RF-ALI-MACRO-009][RF-ALI-MACRO-011][RF-ALI-DIARIO-001][RF-ALI-DIARIO-013][RF-ALI-DIARIO-014] 04 meta nutricional",
+            "classe": "02-alimentacao/04-meta-nutricional.spec.mjs",
+            "status": "passou",
+            "tempo": "20.878",
+            "criterios": [],
+            "suite": "e2e",
+            "sha": "7995088352",
+            "sha_publicado": "d619c775c73dbc16a3012a0d9327dfaf9497fa4f"
+          },
           {
             "nome": "RF-ALI-DIARIO-013 Faixa recomendada de calorias por refeição > [RF-ALI-DIARIO-013] C01 Faixa no jantar",
             "classe": "tests/rf-ali-diario-013.test.tsx",
@@ -42099,7 +42579,7 @@
           "chave": "execucao",
           "rotulo": "Testes que citam o RF executados e passando, em cada componente",
           "status": "aviso",
-          "detalhe": "6 teste(s) passaram; sem resultado de: Android, iOS"
+          "detalhe": "8 teste(s) passaram; sem resultado de: Android, iOS"
         },
         {
           "chave": "visual",
@@ -42145,7 +42625,7 @@
           "abrev": "web",
           "componente": "web-app",
           "titulo": "Faixa no jantar",
-          "motivo": "jornada `04-meta-nutricional` sem resultado contra dev"
+          "motivo": "jornada `04-meta-nutricional` rodou contra uma versão da tela anterior à atual (publique em dev e rode de novo)"
         },
         {
           "caso": "C02",
@@ -42217,7 +42697,7 @@
           "abrev": "web",
           "componente": "web-app",
           "titulo": "Sem meta de calorias",
-          "motivo": "jornada `03-diario-alimentar` sem resultado contra dev"
+          "motivo": "jornada `03-diario-alimentar` rodou contra uma versão da tela anterior à atual (publique em dev e rode de novo)"
         }
       ],
       "casos_tabela": [
@@ -42460,6 +42940,26 @@
           }
         ],
         "web-app": [
+          {
+            "nome": "[RF-ALI-DIARIO-001][RF-ALI-DIARIO-002][RF-ALI-DIARIO-003][RF-ALI-DIARIO-007][RF-ALI-DIARIO-008][RF-ALI-DIARIO-009][RF-ALI-DIARIO-010][RF-ALI-DIARIO-012][RF-ALI-DIARIO-013][RF-ALI-DIARIO-014][RF-ALI-DIARIO-015] 03 diário alimentar",
+            "classe": "02-alimentacao/03-diario-alimentar.spec.mjs",
+            "status": "passou",
+            "tempo": "52.727",
+            "criterios": [],
+            "suite": "e2e",
+            "sha": "7995088352",
+            "sha_publicado": "d619c775c73dbc16a3012a0d9327dfaf9497fa4f"
+          },
+          {
+            "nome": "[RF-ALI-MACRO-001][RF-ALI-MACRO-003][RF-ALI-MACRO-008][RF-ALI-MACRO-009][RF-ALI-MACRO-011][RF-ALI-DIARIO-001][RF-ALI-DIARIO-013][RF-ALI-DIARIO-014] 04 meta nutricional",
+            "classe": "02-alimentacao/04-meta-nutricional.spec.mjs",
+            "status": "passou",
+            "tempo": "20.878",
+            "criterios": [],
+            "suite": "e2e",
+            "sha": "7995088352",
+            "sha_publicado": "d619c775c73dbc16a3012a0d9327dfaf9497fa4f"
+          },
           {
             "nome": "RF-ALI-DIARIO-014 Resumo do dia: consumido, restante e por macro > [RF-ALI-DIARIO-014] C01 Resumo com meta",
             "classe": "tests/rf-ali-diario-014.test.tsx",
@@ -43111,7 +43611,7 @@
           "chave": "execucao",
           "rotulo": "Testes que citam o RF executados e passando, em cada componente",
           "status": "aviso",
-          "detalhe": "9 teste(s) passaram; sem resultado de: Android, iOS"
+          "detalhe": "11 teste(s) passaram; sem resultado de: Android, iOS"
         },
         {
           "chave": "visual",
@@ -43157,7 +43657,7 @@
           "abrev": "web",
           "componente": "web-app",
           "titulo": "Resumo com meta",
-          "motivo": "jornada `04-meta-nutricional` sem resultado contra dev"
+          "motivo": "jornada `04-meta-nutricional` rodou contra uma versão da tela anterior à atual (publique em dev e rode de novo)"
         },
         {
           "caso": "C02",
@@ -43189,7 +43689,7 @@
           "abrev": "web",
           "componente": "web-app",
           "titulo": "Ajustar a meta pelo resumo",
-          "motivo": "jornada `04-meta-nutricional` sem resultado contra dev"
+          "motivo": "jornada `04-meta-nutricional` rodou contra uma versão da tela anterior à atual (publique em dev e rode de novo)"
         },
         {
           "caso": "C03",
@@ -43237,7 +43737,7 @@
           "abrev": "web",
           "componente": "web-app",
           "titulo": "Sem meta",
-          "motivo": "jornada `03-diario-alimentar` sem resultado contra dev"
+          "motivo": "jornada `03-diario-alimentar` rodou contra uma versão da tela anterior à atual (publique em dev e rode de novo)"
         },
         {
           "caso": "C05",
@@ -43518,6 +44018,16 @@
       "avisos_registro": [],
       "testes": {
         "web-app": [
+          {
+            "nome": "[RF-ALI-DIARIO-001][RF-ALI-DIARIO-002][RF-ALI-DIARIO-003][RF-ALI-DIARIO-007][RF-ALI-DIARIO-008][RF-ALI-DIARIO-009][RF-ALI-DIARIO-010][RF-ALI-DIARIO-012][RF-ALI-DIARIO-013][RF-ALI-DIARIO-014][RF-ALI-DIARIO-015] 03 diário alimentar",
+            "classe": "02-alimentacao/03-diario-alimentar.spec.mjs",
+            "status": "passou",
+            "tempo": "52.727",
+            "criterios": [],
+            "suite": "e2e",
+            "sha": "7995088352",
+            "sha_publicado": "d619c775c73dbc16a3012a0d9327dfaf9497fa4f"
+          },
           {
             "nome": "RF-ALI-DIARIO-015 Adicionar pelo botão principal, escolhendo a refeição > [RF-ALI-DIARIO-015] C01 Escolher a refeição",
             "classe": "tests/rf-ali-diario-015.test.tsx",
@@ -43836,7 +44346,7 @@
           "chave": "execucao",
           "rotulo": "Testes que citam o RF executados e passando, em cada componente",
           "status": "aviso",
-          "detalhe": "3 teste(s) passaram; sem resultado de: servico-alimentacao, Android, iOS"
+          "detalhe": "4 teste(s) passaram; sem resultado de: servico-alimentacao, Android, iOS"
         },
         {
           "chave": "visual",
@@ -43882,7 +44392,7 @@
           "abrev": "web",
           "componente": "web-app",
           "titulo": "Escolher a refeição",
-          "motivo": "jornada `03-diario-alimentar` sem resultado contra dev"
+          "motivo": "jornada `03-diario-alimentar` rodou contra uma versão da tela anterior à atual (publique em dev e rode de novo)"
         },
         {
           "caso": "C02",
@@ -44161,6 +44671,16 @@
           }
         ],
         "web-app": [
+          {
+            "nome": "[RF-ALI-DIARIO-005][RF-ALI-DIARIO-006][RF-ALI-DIARIO-011][RF-ALI-DIARIO-016][RF-ALI-MACRO-002] 07 receita no diário e dependente",
+            "classe": "02-alimentacao/07-receita-no-diario-e-dependente.spec.mjs",
+            "status": "passou",
+            "tempo": "40.311",
+            "criterios": [],
+            "suite": "e2e",
+            "sha": "7995088352",
+            "sha_publicado": "d619c775c73dbc16a3012a0d9327dfaf9497fa4f"
+          },
           {
             "nome": "RF-ALI-DIARIO-016 Detalhe da refeição registrada > [RF-ALI-DIARIO-016] C01 Refeição abaixo da faixa",
             "classe": "tests/rf-ali-diario-016.test.tsx",
@@ -44624,7 +45144,7 @@
           "chave": "execucao",
           "rotulo": "Testes que citam o RF executados e passando, em cada componente",
           "status": "aviso",
-          "detalhe": "5 teste(s) passaram; sem resultado de: Android, iOS"
+          "detalhe": "6 teste(s) passaram; sem resultado de: Android, iOS"
         },
         {
           "chave": "visual",
@@ -44670,7 +45190,7 @@
           "abrev": "web",
           "componente": "web-app",
           "titulo": "Refeição abaixo da faixa",
-          "motivo": "jornada `07-receita-no-diario-e-dependente` sem resultado contra dev"
+          "motivo": "jornada `07-receita-no-diario-e-dependente` rodou contra uma versão da tela anterior à atual (publique em dev e rode de novo)"
         },
         {
           "caso": "C02",
@@ -44694,7 +45214,7 @@
           "abrev": "web",
           "componente": "web-app",
           "titulo": "Ajustar a refeição",
-          "motivo": "jornada `07-receita-no-diario-e-dependente` sem resultado contra dev"
+          "motivo": "jornada `07-receita-no-diario-e-dependente` rodou contra uma versão da tela anterior à atual (publique em dev e rode de novo)"
         },
         {
           "caso": "C03",
@@ -44718,7 +45238,7 @@
           "abrev": "web",
           "componente": "web-app",
           "titulo": "Sem meta de calorias",
-          "motivo": "jornada `07-receita-no-diario-e-dependente` sem resultado contra dev"
+          "motivo": "jornada `07-receita-no-diario-e-dependente` rodou contra uma versão da tela anterior à atual (publique em dev e rode de novo)"
         }
       ],
       "casos_tabela": [
@@ -45510,6 +46030,16 @@
         ],
         "web-app": [
           {
+            "nome": "[RF-ALI-CARDAPIO-001][RF-ALI-CARDAPIO-002][RF-ALI-CARDAPIO-003][RF-ALI-CARDAPIO-004][RF-ALI-CARDAPIO-006][RF-ALI-CARDAPIO-008][RF-ALI-CARDAPIO-009][RF-ALI-CARDAPIO-012][RF-ALI-CARDAPIO-013][RF-ALI-RESTRICAO-004] 06 cardápio da semana",
+            "classe": "02-alimentacao/06-cardapio-da-semana.spec.mjs",
+            "status": "passou",
+            "tempo": "68.325",
+            "criterios": [],
+            "suite": "e2e",
+            "sha": "7995088352",
+            "sha_publicado": "d619c775c73dbc16a3012a0d9327dfaf9497fa4f"
+          },
+          {
             "nome": "RF-ALI-CARDAPIO-001 o cardápio abre com a família criada depois de o módulo carregar > [RF-ALI-CARDAPIO-001] o contexto ainda sem a família logo depois de criá-la: a semana espera e abre",
             "classe": "tests/familia-criada-depois.test.tsx",
             "status": "passou",
@@ -45836,7 +46366,7 @@
           "chave": "execucao",
           "rotulo": "Testes que citam o RF executados e passando, em cada componente",
           "status": "aviso",
-          "detalhe": "7 teste(s) passaram; sem resultado de: Android, iOS"
+          "detalhe": "8 teste(s) passaram; sem resultado de: Android, iOS"
         },
         {
           "chave": "visual",
@@ -45854,7 +46384,7 @@
           "chave": "casos",
           "rotulo": "Cada caso de teste com teste na camada declarada (unitário, mockado, screenshot, E2E)",
           "status": "aviso",
-          "detalhe": "7/13 caso × componente com teste na camada; faltam: C01 E2E × and, C01 E2E × ios, C01 E2E × web, C02 E2E × and, C02 E2E × ios, C02 E2E × web"
+          "detalhe": "8/13 caso × componente com teste na camada; faltam: C01 E2E × and, C01 E2E × ios, C01 E2E × web, C02 E2E × and, C02 E2E × ios"
         }
       ],
       "sem_linha": [],
@@ -45899,14 +46429,6 @@
           "componente": "app-ios",
           "titulo": "Semana sem cardápio",
           "motivo": "sem jornada"
-        },
-        {
-          "caso": "C02",
-          "camada": "e2e",
-          "abrev": "web",
-          "componente": "web-app",
-          "titulo": "Semana sem cardápio",
-          "motivo": "jornada `06-cardapio-da-semana` sem resultado contra dev"
         }
       ],
       "casos_tabela": [
@@ -45979,7 +46501,7 @@
               ],
               [
                 "web",
-                false
+                true
               ]
             ]
           }
@@ -46097,6 +46619,16 @@
           }
         ],
         "web-app": [
+          {
+            "nome": "[RF-ALI-CARDAPIO-001][RF-ALI-CARDAPIO-002][RF-ALI-CARDAPIO-003][RF-ALI-CARDAPIO-004][RF-ALI-CARDAPIO-006][RF-ALI-CARDAPIO-008][RF-ALI-CARDAPIO-009][RF-ALI-CARDAPIO-012][RF-ALI-CARDAPIO-013][RF-ALI-RESTRICAO-004] 06 cardápio da semana",
+            "classe": "02-alimentacao/06-cardapio-da-semana.spec.mjs",
+            "status": "passou",
+            "tempo": "68.325",
+            "criterios": [],
+            "suite": "e2e",
+            "sha": "7995088352",
+            "sha_publicado": "d619c775c73dbc16a3012a0d9327dfaf9497fa4f"
+          },
           {
             "nome": "RF-ALI-CARDAPIO-002 Gerar o cardápio da semana > [RF-ALI-CARDAPIO-002] C01 Geração: cria o cardápio em Rascunho com receitas da família e mostra a cobertura",
             "classe": "tests/rf-ali-cardapio-002.test.tsx",
@@ -46470,7 +47002,7 @@
           "chave": "execucao",
           "rotulo": "Testes que citam o RF executados e passando, em cada componente",
           "status": "aviso",
-          "detalhe": "6 teste(s) passaram; sem resultado de: Android, iOS"
+          "detalhe": "7 teste(s) passaram; sem resultado de: Android, iOS"
         },
         {
           "chave": "visual",
@@ -46488,7 +47020,7 @@
           "chave": "casos",
           "rotulo": "Cada caso de teste com teste na camada declarada (unitário, mockado, screenshot, E2E)",
           "status": "aviso",
-          "detalhe": "6/15 caso × componente com teste na camada; faltam: C01 E2E × and, C01 E2E × ios, C01 E2E × web, C02 E2E × and, C02 E2E × ios, C02 E2E × web, C03 E2E × and, C03 E2E × ios…"
+          "detalhe": "8/15 caso × componente com teste na camada; faltam: C01 E2E × and, C01 E2E × ios, C02 E2E × and, C02 E2E × ios, C02 E2E × web, C03 E2E × and, C03 E2E × ios"
         }
       ],
       "sem_linha": [],
@@ -46511,14 +47043,6 @@
           "motivo": "sem jornada"
         },
         {
-          "caso": "C01",
-          "camada": "e2e",
-          "abrev": "web",
-          "componente": "web-app",
-          "titulo": "Geração",
-          "motivo": "jornada `06-cardapio-da-semana` sem resultado contra dev"
-        },
-        {
           "caso": "C02",
           "camada": "e2e",
           "abrev": "and",
@@ -46557,14 +47081,6 @@
           "componente": "app-ios",
           "titulo": "Sem receitas",
           "motivo": "sem jornada"
-        },
-        {
-          "caso": "C03",
-          "camada": "e2e",
-          "abrev": "web",
-          "componente": "web-app",
-          "titulo": "Sem receitas",
-          "motivo": "jornada `06-cardapio-da-semana` sem resultado contra dev"
         }
       ],
       "casos_tabela": [
@@ -46603,7 +47119,7 @@
               ],
               [
                 "web",
-                false
+                true
               ]
             ]
           }
@@ -46655,7 +47171,7 @@
               ],
               [
                 "web",
-                false
+                true
               ]
             ]
           }
@@ -46809,6 +47325,16 @@
           }
         ],
         "web-app": [
+          {
+            "nome": "[RF-ALI-CARDAPIO-001][RF-ALI-CARDAPIO-002][RF-ALI-CARDAPIO-003][RF-ALI-CARDAPIO-004][RF-ALI-CARDAPIO-006][RF-ALI-CARDAPIO-008][RF-ALI-CARDAPIO-009][RF-ALI-CARDAPIO-012][RF-ALI-CARDAPIO-013][RF-ALI-RESTRICAO-004] 06 cardápio da semana",
+            "classe": "02-alimentacao/06-cardapio-da-semana.spec.mjs",
+            "status": "passou",
+            "tempo": "68.325",
+            "criterios": [],
+            "suite": "e2e",
+            "sha": "7995088352",
+            "sha_publicado": "d619c775c73dbc16a3012a0d9327dfaf9497fa4f"
+          },
           {
             "nome": "RF-ALI-CARDAPIO-003 Ver a cobertura das metas por membro e por dia > [RF-ALI-CARDAPIO-003] C01 Cobertura do dia: % por macro e atendido entre 90% e 110%",
             "classe": "tests/rf-ali-cardapio-003.test.tsx",
@@ -47142,7 +47668,7 @@
           "chave": "execucao",
           "rotulo": "Testes que citam o RF executados e passando, em cada componente",
           "status": "aviso",
-          "detalhe": "9 teste(s) passaram; sem resultado de: Android, iOS"
+          "detalhe": "10 teste(s) passaram; sem resultado de: Android, iOS"
         },
         {
           "chave": "visual",
@@ -47160,7 +47686,7 @@
           "chave": "casos",
           "rotulo": "Cada caso de teste com teste na camada declarada (unitário, mockado, screenshot, E2E)",
           "status": "aviso",
-          "detalhe": "12/21 caso × componente com teste na camada; faltam: C01 E2E × and, C01 E2E × ios, C01 E2E × web, C02 E2E × and, C02 E2E × ios, C02 E2E × web, C03 E2E × and, C03 E2E × ios…"
+          "detalhe": "13/21 caso × componente com teste na camada; faltam: C01 E2E × and, C01 E2E × ios, C01 E2E × web, C02 E2E × and, C02 E2E × ios, C02 E2E × web, C03 E2E × and, C03 E2E × ios"
         }
       ],
       "sem_linha": [],
@@ -47229,14 +47755,6 @@
           "componente": "app-ios",
           "titulo": "Membro sem meta",
           "motivo": "sem jornada"
-        },
-        {
-          "caso": "C03",
-          "camada": "e2e",
-          "abrev": "web",
-          "componente": "web-app",
-          "titulo": "Membro sem meta",
-          "motivo": "jornada `06-cardapio-da-semana` sem resultado contra dev"
         }
       ],
       "casos_tabela": [
@@ -47355,7 +47873,7 @@
               ],
               [
                 "web",
-                false
+                true
               ]
             ]
           }
@@ -47473,6 +47991,16 @@
           }
         ],
         "web-app": [
+          {
+            "nome": "[RF-ALI-CARDAPIO-001][RF-ALI-CARDAPIO-002][RF-ALI-CARDAPIO-003][RF-ALI-CARDAPIO-004][RF-ALI-CARDAPIO-006][RF-ALI-CARDAPIO-008][RF-ALI-CARDAPIO-009][RF-ALI-CARDAPIO-012][RF-ALI-CARDAPIO-013][RF-ALI-RESTRICAO-004] 06 cardápio da semana",
+            "classe": "02-alimentacao/06-cardapio-da-semana.spec.mjs",
+            "status": "passou",
+            "tempo": "68.325",
+            "criterios": [],
+            "suite": "e2e",
+            "sha": "7995088352",
+            "sha_publicado": "d619c775c73dbc16a3012a0d9327dfaf9497fa4f"
+          },
           {
             "nome": "RF-ALI-CARDAPIO-004 Ajustar uma refeição > [RF-ALI-CARDAPIO-004] C01 Trocar a receita: o jantar de quarta passa a usar a receita escolhida",
             "classe": "tests/rf-ali-cardapio-004.test.tsx",
@@ -47803,7 +48331,7 @@
           "chave": "execucao",
           "rotulo": "Testes que citam o RF executados e passando, em cada componente",
           "status": "aviso",
-          "detalhe": "9 teste(s) passaram; sem resultado de: Android, iOS"
+          "detalhe": "10 teste(s) passaram; sem resultado de: Android, iOS"
         },
         {
           "chave": "visual",
@@ -47821,7 +48349,7 @@
           "chave": "casos",
           "rotulo": "Cada caso de teste com teste na camada declarada (unitário, mockado, screenshot, E2E)",
           "status": "aviso",
-          "detalhe": "3/12 caso × componente com teste na camada; faltam: C01 E2E × and, C01 E2E × ios, C01 E2E × web, C02 E2E × and, C02 E2E × ios, C02 E2E × web, C03 E2E × and, C03 E2E × ios…"
+          "detalhe": "6/12 caso × componente com teste na camada; faltam: C01 E2E × and, C01 E2E × ios, C02 E2E × and, C02 E2E × ios, C03 E2E × and, C03 E2E × ios"
         }
       ],
       "sem_linha": [],
@@ -47844,14 +48372,6 @@
           "motivo": "sem jornada"
         },
         {
-          "caso": "C01",
-          "camada": "e2e",
-          "abrev": "web",
-          "componente": "web-app",
-          "titulo": "Trocar a receita",
-          "motivo": "jornada `06-cardapio-da-semana` sem resultado contra dev"
-        },
-        {
           "caso": "C02",
           "camada": "e2e",
           "abrev": "and",
@@ -47868,14 +48388,6 @@
           "motivo": "sem jornada"
         },
         {
-          "caso": "C02",
-          "camada": "e2e",
-          "abrev": "web",
-          "componente": "web-app",
-          "titulo": "Ajustar porção manualmente",
-          "motivo": "jornada `06-cardapio-da-semana` sem resultado contra dev"
-        },
-        {
           "caso": "C03",
           "camada": "e2e",
           "abrev": "and",
@@ -47890,14 +48402,6 @@
           "componente": "app-ios",
           "titulo": "Receita de categoria incompatível",
           "motivo": "sem jornada"
-        },
-        {
-          "caso": "C03",
-          "camada": "e2e",
-          "abrev": "web",
-          "componente": "web-app",
-          "titulo": "Receita de categoria incompatível",
-          "motivo": "jornada `06-cardapio-da-semana` sem resultado contra dev"
         }
       ],
       "casos_tabela": [
@@ -47922,7 +48426,7 @@
               ],
               [
                 "web",
-                false
+                true
               ]
             ]
           }
@@ -47948,7 +48452,7 @@
               ],
               [
                 "web",
-                false
+                true
               ]
             ]
           }
@@ -47974,7 +48478,7 @@
               ],
               [
                 "web",
-                false
+                true
               ]
             ]
           }
@@ -48080,6 +48584,16 @@
           }
         ],
         "web-app": [
+          {
+            "nome": "[RF-ALI-CARDAPIO-005][RF-ALI-MACRO-005] 09 aprovar o cardápio e remover a meta",
+            "classe": "02-alimentacao/09-aprovar-o-cardapio-e-remover-a-meta.spec.mjs",
+            "status": "passou",
+            "tempo": "31.608",
+            "criterios": [],
+            "suite": "e2e",
+            "sha": "7995088352",
+            "sha_publicado": "d619c775c73dbc16a3012a0d9327dfaf9497fa4f"
+          },
           {
             "nome": "RF-ALI-CARDAPIO-005 Aprovar o cardápio > [RF-ALI-CARDAPIO-005] C01 Aprovação: \"Aprovar\" e confirmar muda o estado para Aprovado",
             "classe": "tests/rf-ali-cardapio-005.test.tsx",
@@ -48406,7 +48920,7 @@
           "chave": "execucao",
           "rotulo": "Testes que citam o RF executados e passando, em cada componente",
           "status": "aviso",
-          "detalhe": "4 teste(s) passaram; sem resultado de: Android, iOS"
+          "detalhe": "5 teste(s) passaram; sem resultado de: Android, iOS"
         },
         {
           "chave": "visual",
@@ -48424,7 +48938,7 @@
           "chave": "casos",
           "rotulo": "Cada caso de teste com teste na camada declarada (unitário, mockado, screenshot, E2E)",
           "status": "aviso",
-          "detalhe": "2/8 caso × componente com teste na camada; faltam: C01 E2E × and, C01 E2E × ios, C01 E2E × web, C02 E2E × and, C02 E2E × ios, C02 E2E × web"
+          "detalhe": "3/8 caso × componente com teste na camada; faltam: C01 E2E × and, C01 E2E × ios, C02 E2E × and, C02 E2E × ios, C02 E2E × web"
         }
       ],
       "sem_linha": [],
@@ -48445,14 +48959,6 @@
           "componente": "app-ios",
           "titulo": "Aprovação",
           "motivo": "sem jornada"
-        },
-        {
-          "caso": "C01",
-          "camada": "e2e",
-          "abrev": "web",
-          "componente": "web-app",
-          "titulo": "Aprovação",
-          "motivo": "jornada `09-aprovar-o-cardapio-e-remover-a-meta` sem resultado contra dev"
         },
         {
           "caso": "C02",
@@ -48501,7 +49007,7 @@
               ],
               [
                 "web",
-                false
+                true
               ]
             ]
           }
@@ -48633,6 +49139,16 @@
           }
         ],
         "web-app": [
+          {
+            "nome": "[RF-ALI-CARDAPIO-001][RF-ALI-CARDAPIO-002][RF-ALI-CARDAPIO-003][RF-ALI-CARDAPIO-004][RF-ALI-CARDAPIO-006][RF-ALI-CARDAPIO-008][RF-ALI-CARDAPIO-009][RF-ALI-CARDAPIO-012][RF-ALI-CARDAPIO-013][RF-ALI-RESTRICAO-004] 06 cardápio da semana",
+            "classe": "02-alimentacao/06-cardapio-da-semana.spec.mjs",
+            "status": "passou",
+            "tempo": "68.325",
+            "criterios": [],
+            "suite": "e2e",
+            "sha": "7995088352",
+            "sha_publicado": "d619c775c73dbc16a3012a0d9327dfaf9497fa4f"
+          },
           {
             "nome": "RF-ALI-CARDAPIO-006 Gerar de novo, substituindo o cardápio existente > [RF-ALI-CARDAPIO-006] C01 Substituição com confirmação: avisa a substituição, só gera depois de confirmar e nasce em Rascunho",
             "classe": "tests/rf-ali-cardapio-006.test.tsx",
@@ -48870,7 +49386,7 @@
           "chave": "execucao",
           "rotulo": "Testes que citam o RF executados e passando, em cada componente",
           "status": "aviso",
-          "detalhe": "4 teste(s) passaram; sem resultado de: Android, iOS"
+          "detalhe": "5 teste(s) passaram; sem resultado de: Android, iOS"
         },
         {
           "chave": "visual",
@@ -48888,7 +49404,7 @@
           "chave": "casos",
           "rotulo": "Cada caso de teste com teste na camada declarada (unitário, mockado, screenshot, E2E)",
           "status": "aviso",
-          "detalhe": "1/7 caso × componente com teste na camada; faltam: C01 E2E × and, C01 E2E × ios, C01 E2E × web, C02 E2E × and, C02 E2E × ios, C02 E2E × web"
+          "detalhe": "3/7 caso × componente com teste na camada; faltam: C01 E2E × and, C01 E2E × ios, C02 E2E × and, C02 E2E × ios"
         }
       ],
       "sem_linha": [],
@@ -48911,14 +49427,6 @@
           "motivo": "sem jornada"
         },
         {
-          "caso": "C01",
-          "camada": "e2e",
-          "abrev": "web",
-          "componente": "web-app",
-          "titulo": "Substituição com confirmação",
-          "motivo": "jornada `06-cardapio-da-semana` sem resultado contra dev"
-        },
-        {
           "caso": "C02",
           "camada": "e2e",
           "abrev": "and",
@@ -48933,14 +49441,6 @@
           "componente": "app-ios",
           "titulo": "Cancelar",
           "motivo": "sem jornada"
-        },
-        {
-          "caso": "C02",
-          "camada": "e2e",
-          "abrev": "web",
-          "componente": "web-app",
-          "titulo": "Cancelar",
-          "motivo": "jornada `06-cardapio-da-semana` sem resultado contra dev"
         }
       ],
       "casos_tabela": [
@@ -48965,7 +49465,7 @@
               ],
               [
                 "web",
-                false
+                true
               ]
             ]
           }
@@ -48985,7 +49485,7 @@
               ],
               [
                 "web",
-                false
+                true
               ]
             ]
           }
@@ -49127,6 +49627,16 @@
           }
         ],
         "web-app": [
+          {
+            "nome": "[RF-ALI-CARDAPIO-001][RF-ALI-CARDAPIO-002][RF-ALI-CARDAPIO-003][RF-ALI-CARDAPIO-004][RF-ALI-CARDAPIO-006][RF-ALI-CARDAPIO-008][RF-ALI-CARDAPIO-009][RF-ALI-CARDAPIO-012][RF-ALI-CARDAPIO-013][RF-ALI-RESTRICAO-004] 06 cardápio da semana",
+            "classe": "02-alimentacao/06-cardapio-da-semana.spec.mjs",
+            "status": "passou",
+            "tempo": "68.325",
+            "criterios": [],
+            "suite": "e2e",
+            "sha": "7995088352",
+            "sha_publicado": "d619c775c73dbc16a3012a0d9327dfaf9497fa4f"
+          },
           {
             "nome": "RF-ALI-CARDAPIO-008 Navegar entre semanas e consultar semanas passadas > [RF-ALI-CARDAPIO-008] C01 Navegação: a semana seguinte mostra o cardápio dela ou \"Ainda não há cardápio para esta semana\"",
             "classe": "tests/rf-ali-cardapio-008.test.tsx",
@@ -49435,7 +49945,7 @@
           "chave": "execucao",
           "rotulo": "Testes que citam o RF executados e passando, em cada componente",
           "status": "aviso",
-          "detalhe": "7 teste(s) passaram; sem resultado de: Android, iOS"
+          "detalhe": "8 teste(s) passaram; sem resultado de: Android, iOS"
         },
         {
           "chave": "visual",
@@ -49453,7 +49963,7 @@
           "chave": "casos",
           "rotulo": "Cada caso de teste com teste na camada declarada (unitário, mockado, screenshot, E2E)",
           "status": "aviso",
-          "detalhe": "7/15 caso × componente com teste na camada; faltam: C01 E2E × and, C01 E2E × ios, C01 E2E × web, C02 E2E × and, C02 E2E × ios, C02 E2E × web, C03 E2E × and, C03 E2E × ios"
+          "detalhe": "8/15 caso × componente com teste na camada; faltam: C01 E2E × and, C01 E2E × ios, C02 E2E × and, C02 E2E × ios, C02 E2E × web, C03 E2E × and, C03 E2E × ios"
         }
       ],
       "sem_linha": [
@@ -49495,14 +50005,6 @@
           "componente": "app-ios",
           "titulo": "Navegação",
           "motivo": "sem jornada"
-        },
-        {
-          "caso": "C01",
-          "camada": "e2e",
-          "abrev": "web",
-          "componente": "web-app",
-          "titulo": "Navegação",
-          "motivo": "jornada `06-cardapio-da-semana` sem resultado contra dev"
         },
         {
           "caso": "C02",
@@ -49575,7 +50077,7 @@
               ],
               [
                 "web",
-                false
+                true
               ]
             ]
           }
@@ -49829,6 +50331,26 @@
           }
         ],
         "web-app": [
+          {
+            "nome": "[RF-ALI-CARDAPIO-001][RF-ALI-CARDAPIO-002][RF-ALI-CARDAPIO-003][RF-ALI-CARDAPIO-004][RF-ALI-CARDAPIO-006][RF-ALI-CARDAPIO-008][RF-ALI-CARDAPIO-009][RF-ALI-CARDAPIO-012][RF-ALI-CARDAPIO-013][RF-ALI-RESTRICAO-004] 06 cardápio da semana",
+            "classe": "02-alimentacao/06-cardapio-da-semana.spec.mjs",
+            "status": "passou",
+            "tempo": "68.325",
+            "criterios": [],
+            "suite": "e2e",
+            "sha": "7995088352",
+            "sha_publicado": "d619c775c73dbc16a3012a0d9327dfaf9497fa4f"
+          },
+          {
+            "nome": "[RF-ALI-CARDAPIO-009] 13 avisos do cardápio",
+            "classe": "02-alimentacao/13-avisos-do-cardapio.spec.mjs",
+            "status": "passou",
+            "tempo": "38.102",
+            "criterios": [],
+            "suite": "e2e",
+            "sha": "7995088352",
+            "sha_publicado": "d619c775c73dbc16a3012a0d9327dfaf9497fa4f"
+          },
           {
             "nome": "RF-ALI-CARDAPIO-009 Avisos quando não é possível atender as metas > [RF-ALI-CARDAPIO-009] C01 Cobertura baixa: \"Meta de proteína de Marina não atendida\" e sugere receitas ou a meta",
             "classe": "tests/rf-ali-cardapio-009.test.tsx",
@@ -50389,7 +50911,7 @@
           "chave": "execucao",
           "rotulo": "Testes que citam o RF executados e passando, em cada componente",
           "status": "aviso",
-          "detalhe": "17 teste(s) passaram; sem resultado de: Android, iOS"
+          "detalhe": "19 teste(s) passaram; sem resultado de: Android, iOS"
         },
         {
           "chave": "visual",
@@ -50407,7 +50929,7 @@
           "chave": "casos",
           "rotulo": "Cada caso de teste com teste na camada declarada (unitário, mockado, screenshot, E2E)",
           "status": "aviso",
-          "detalhe": "11/29 caso × componente com teste na camada; faltam: C01 E2E × and, C01 E2E × ios, C01 E2E × web, C02 E2E × and, C02 E2E × ios, C02 E2E × web, C03 E2E × and, C03 E2E × ios…"
+          "detalhe": "17/29 caso × componente com teste na camada; faltam: C01 E2E × and, C01 E2E × ios, C02 E2E × and, C02 E2E × ios, C03 E2E × and, C03 E2E × ios, C04 E2E × and, C04 E2E × ios…"
         }
       ],
       "sem_linha": [],
@@ -50430,14 +50952,6 @@
           "motivo": "sem jornada"
         },
         {
-          "caso": "C01",
-          "camada": "e2e",
-          "abrev": "web",
-          "componente": "web-app",
-          "titulo": "Cobertura baixa",
-          "motivo": "jornada `06-cardapio-da-semana` sem resultado contra dev"
-        },
-        {
           "caso": "C02",
           "camada": "e2e",
           "abrev": "and",
@@ -50452,14 +50966,6 @@
           "componente": "app-ios",
           "titulo": "Ninguém tem meta",
           "motivo": "sem jornada"
-        },
-        {
-          "caso": "C02",
-          "camada": "e2e",
-          "abrev": "web",
-          "componente": "web-app",
-          "titulo": "Ninguém tem meta",
-          "motivo": "jornada `06-cardapio-da-semana` sem resultado contra dev"
         },
         {
           "caso": "C03",
@@ -50478,14 +50984,6 @@
           "motivo": "sem jornada"
         },
         {
-          "caso": "C03",
-          "camada": "e2e",
-          "abrev": "web",
-          "componente": "web-app",
-          "titulo": "Poucas receitas",
-          "motivo": "jornada `06-cardapio-da-semana` sem resultado contra dev"
-        },
-        {
           "caso": "C04",
           "camada": "e2e",
           "abrev": "and",
@@ -50500,14 +50998,6 @@
           "componente": "app-ios",
           "titulo": "Vários avisos viram um",
           "motivo": "sem jornada"
-        },
-        {
-          "caso": "C04",
-          "camada": "e2e",
-          "abrev": "web",
-          "componente": "web-app",
-          "titulo": "Vários avisos viram um",
-          "motivo": "jornada `13-avisos-do-cardapio` sem resultado contra dev"
         },
         {
           "caso": "C05",
@@ -50526,14 +51016,6 @@
           "motivo": "sem jornada"
         },
         {
-          "caso": "C05",
-          "camada": "e2e",
-          "abrev": "web",
-          "componente": "web-app",
-          "titulo": "Dispensar um aviso",
-          "motivo": "jornada `13-avisos-do-cardapio` sem resultado contra dev"
-        },
-        {
           "caso": "C06",
           "camada": "e2e",
           "abrev": "and",
@@ -50548,14 +51030,6 @@
           "componente": "app-ios",
           "titulo": "O aviso dispensado volta quando o cardápio muda",
           "motivo": "sem jornada"
-        },
-        {
-          "caso": "C06",
-          "camada": "e2e",
-          "abrev": "web",
-          "componente": "web-app",
-          "titulo": "O aviso dispensado volta quando o cardápio muda",
-          "motivo": "jornada `13-avisos-do-cardapio` sem resultado contra dev"
         }
       ],
       "casos_tabela": [
@@ -50594,7 +51068,7 @@
               ],
               [
                 "web",
-                false
+                true
               ]
             ]
           }
@@ -50620,7 +51094,7 @@
               ],
               [
                 "web",
-                false
+                true
               ]
             ]
           }
@@ -50646,7 +51120,7 @@
               ],
               [
                 "web",
-                false
+                true
               ]
             ]
           }
@@ -50680,7 +51154,7 @@
               ],
               [
                 "web",
-                false
+                true
               ]
             ]
           }
@@ -50706,7 +51180,7 @@
               ],
               [
                 "web",
-                false
+                true
               ]
             ]
           }
@@ -50732,7 +51206,7 @@
               ],
               [
                 "web",
-                false
+                true
               ]
             ]
           }
@@ -51266,6 +51740,16 @@
         ],
         "web-app": [
           {
+            "nome": "[RF-ALI-CARDAPIO-001][RF-ALI-CARDAPIO-002][RF-ALI-CARDAPIO-003][RF-ALI-CARDAPIO-004][RF-ALI-CARDAPIO-006][RF-ALI-CARDAPIO-008][RF-ALI-CARDAPIO-009][RF-ALI-CARDAPIO-012][RF-ALI-CARDAPIO-013][RF-ALI-RESTRICAO-004] 06 cardápio da semana",
+            "classe": "02-alimentacao/06-cardapio-da-semana.spec.mjs",
+            "status": "passou",
+            "tempo": "68.325",
+            "criterios": [],
+            "suite": "e2e",
+            "sha": "7995088352",
+            "sha_publicado": "d619c775c73dbc16a3012a0d9327dfaf9497fa4f"
+          },
+          {
             "nome": "RF-ALI-CARDAPIO-012 Replicar (duplicar) um cardápio semanal anterior > [RF-ALI-CARDAPIO-012] C01 Replicar a semana passada: a semana atual recebe as refeições copiadas, em Rascunho",
             "classe": "tests/rf-ali-cardapio-012.test.tsx",
             "status": "passou",
@@ -51482,7 +51966,7 @@
           "chave": "execucao",
           "rotulo": "Testes que citam o RF executados e passando, em cada componente",
           "status": "aviso",
-          "detalhe": "3 teste(s) passaram; sem resultado de: Android, iOS"
+          "detalhe": "4 teste(s) passaram; sem resultado de: Android, iOS"
         },
         {
           "chave": "visual",
@@ -51500,7 +51984,7 @@
           "chave": "casos",
           "rotulo": "Cada caso de teste com teste na camada declarada (unitário, mockado, screenshot, E2E)",
           "status": "aviso",
-          "detalhe": "1/4 caso × componente com teste na camada; faltam: C01 E2E × and, C01 E2E × ios, C01 E2E × web"
+          "detalhe": "2/4 caso × componente com teste na camada; faltam: C01 E2E × and, C01 E2E × ios"
         }
       ],
       "sem_linha": [],
@@ -51521,14 +52005,6 @@
           "componente": "app-ios",
           "titulo": "Replicar a semana passada",
           "motivo": "sem jornada"
-        },
-        {
-          "caso": "C01",
-          "camada": "e2e",
-          "abrev": "web",
-          "componente": "web-app",
-          "titulo": "Replicar a semana passada",
-          "motivo": "jornada `06-cardapio-da-semana` sem resultado contra dev"
         }
       ],
       "casos_tabela": [
@@ -51553,7 +52029,7 @@
               ],
               [
                 "web",
-                false
+                true
               ]
             ]
           }
@@ -52199,6 +52675,26 @@
         ],
         "web-app": [
           {
+            "nome": "[RF-ALI-CARDAPIO-001][RF-ALI-CARDAPIO-002][RF-ALI-CARDAPIO-003][RF-ALI-CARDAPIO-004][RF-ALI-CARDAPIO-006][RF-ALI-CARDAPIO-008][RF-ALI-CARDAPIO-009][RF-ALI-CARDAPIO-012][RF-ALI-CARDAPIO-013][RF-ALI-RESTRICAO-004] 06 cardápio da semana",
+            "classe": "02-alimentacao/06-cardapio-da-semana.spec.mjs",
+            "status": "passou",
+            "tempo": "68.325",
+            "criterios": [],
+            "suite": "e2e",
+            "sha": "7995088352",
+            "sha_publicado": "d619c775c73dbc16a3012a0d9327dfaf9497fa4f"
+          },
+          {
+            "nome": "[RF-ALI-CARDAPIO-013][RF-ALI-ALIMENTO-001] 11 família nova abre Alimentação sem recarregar",
+            "classe": "02-alimentacao/11-familia-nova-sem-recarregar.spec.mjs",
+            "status": "passou",
+            "tempo": "8.346",
+            "criterios": [],
+            "suite": "e2e",
+            "sha": "7995088352",
+            "sha_publicado": "d619c775c73dbc16a3012a0d9327dfaf9497fa4f"
+          },
+          {
             "nome": "RF-ALI-CARDAPIO-013 Guia de primeiro uso do cardápio > [RF-ALI-CARDAPIO-013] C01 Família sem cardápio vê o guia",
             "classe": "tests/rf-ali-cardapio-013.test.tsx",
             "status": "passou",
@@ -52635,7 +53131,7 @@
           "chave": "execucao",
           "rotulo": "Testes que citam o RF executados e passando, em cada componente",
           "status": "aviso",
-          "detalhe": "12 teste(s) passaram; sem resultado de: Android, iOS"
+          "detalhe": "14 teste(s) passaram; sem resultado de: Android, iOS"
         },
         {
           "chave": "visual",
@@ -52653,7 +53149,7 @@
           "chave": "casos",
           "rotulo": "Cada caso de teste com teste na camada declarada (unitário, mockado, screenshot, E2E)",
           "status": "aviso",
-          "detalhe": "7/25 caso × componente com teste na camada; faltam: C01 E2E × and, C01 E2E × ios, C01 E2E × web, C02 E2E × and, C02 E2E × ios, C02 E2E × web, C03 E2E × and, C03 E2E × ios…"
+          "detalhe": "8/25 caso × componente com teste na camada; faltam: C01 E2E × and, C01 E2E × ios, C02 E2E × and, C02 E2E × ios, C02 E2E × web, C03 E2E × and, C03 E2E × ios, C03 E2E × web…"
         }
       ],
       "sem_linha": [
@@ -52735,14 +53231,6 @@
           "componente": "app-ios",
           "titulo": "Família sem cardápio vê o guia",
           "motivo": "sem jornada"
-        },
-        {
-          "caso": "C01",
-          "camada": "e2e",
-          "abrev": "web",
-          "componente": "web-app",
-          "titulo": "Família sem cardápio vê o guia",
-          "motivo": "jornada `11-familia-nova-sem-recarregar` sem resultado contra dev"
         },
         {
           "caso": "C02",
@@ -52901,7 +53389,7 @@
               ],
               [
                 "web",
-                false
+                true
               ]
             ]
           }
@@ -59172,6 +59660,21 @@
       "comando": "node_modules/.bin/vitest run --reporter=default --reporter=junit --outputFile.junit=/home/user/my-family-pal/.claude/worktrees/dia-a-dia/06-qualidade/auditorias-de-desenvolvimento/02-alimentacao/_local/testes/servico-alimentacao__query-side.xml",
       "codigo_saida": 0,
       "maquina": "Linux"
+    },
+    {
+      "componente": "web-app",
+      "nome": "e2e",
+      "arquivo": "06-qualidade/auditorias-de-desenvolvimento/02-alimentacao/_local/testes/web-app__e2e.xml",
+      "passou": 15,
+      "falhou": 0,
+      "pulou": 0,
+      "total": 15,
+      "sha": "7995088352",
+      "data": "2026-12-25T01:06:41",
+      "comando": "MFP_E2E_OUTPUT_DIR=\"/home/user/my-family-pal/.claude/worktrees/dia-a-dia/06-qualidade/auditorias-de-desenvolvimento/02-alimentacao/_local/testes/web-app__e2e\" MFP_E2E_JUNIT=\"/home/user/my-family-pal/.claude/worktrees/dia-a-dia/06-qualidade/auditorias-de-desenvolvimento/02-alimentacao/_local/testes/web-app__e2e.xml\" node_modules/.bin/playwright test --trace off journeys/02-alimentacao/",
+      "codigo_saida": 0,
+      "maquina": "Linux",
+      "sha_publicado": "d619c775c73dbc16a3012a0d9327dfaf9497fa4f"
     },
     {
       "componente": "web-app",
@@ -155212,43 +155715,43 @@
       "id": "02/catalogo-de-alimentos",
       "completos": 0,
       "total": 20,
-      "faltam": 1404
+      "faltam": 1403
     },
     {
       "id": "02/catalogo-de-receitas",
       "completos": 1,
       "total": 11,
-      "faltam": 299
+      "faltam": 288
     },
     {
       "id": "02/macros-por-membro",
       "completos": 0,
       "total": 13,
-      "faltam": 544
+      "faltam": 543
     },
     {
       "id": "02/preferencias-e-restricoes",
       "completos": 0,
       "total": 6,
-      "faltam": 525
+      "faltam": 524
     },
     {
       "id": "02/diario-alimentar",
       "completos": 0,
       "total": 17,
-      "faltam": 1504
+      "faltam": 1503
     },
     {
       "id": "02/cardapio-semanal",
       "completos": 0,
       "total": 13,
-      "faltam": 490
+      "faltam": 470
     },
     {
       "id": "02/lista-de-compras",
       "completos": 0,
       "total": 7,
-      "faltam": 221
+      "faltam": 220
     }
   ]
 }
