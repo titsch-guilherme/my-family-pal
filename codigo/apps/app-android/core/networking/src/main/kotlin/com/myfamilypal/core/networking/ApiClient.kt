@@ -11,6 +11,7 @@ import io.ktor.client.request.setBody
 import io.ktor.http.ContentType
 import io.ktor.http.contentType
 import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.delay
 import kotlinx.serialization.SerializationException
 import java.io.IOException
 
@@ -22,8 +23,8 @@ class ApiClient(val http: HttpClient) {
 
     /** `GET <path>?<params>`: CQRS queries (eventual consistency; see `03-cqrs-e-eventos`). */
     suspend inline fun <reified T> query(path: String, params: Map<String, String> = emptyMap()): MfpResult<T> =
-        safeCall {
-            http.get(path) { params.forEach { (k, v) -> parameter(k, v) } }.body<T>()
+        askAgainWhenThrottled {
+            safeCall { http.get(path) { params.forEach { (k, v) -> parameter(k, v) } }.body<T>() }
         }
 
     /**
@@ -41,6 +42,25 @@ class ApiClient(val http: HttpClient) {
             setBody(body)
         }.body<T>()
     }
+}
+
+private const val TOO_MANY_REQUESTS = 429
+
+/** Waits before asking again for a query refused with 429, the same as the web (`retry.ts`). */
+private val THROTTLED_DELAYS_MS = listOf(1_000L, 2_000L)
+
+/**
+ * Asks again for a query the gateway refused with "too many requests" (429). The service was not reached and the limit
+ * frees up within a second, so an error on screen would be about somebody else's traffic. A command is never sent
+ * again by itself.
+ */
+suspend fun <T> askAgainWhenThrottled(read: suspend () -> MfpResult<T>): MfpResult<T> {
+    for (wait in THROTTLED_DELAYS_MS) {
+        val answer = read()
+        if (((answer as? MfpResult.Failure)?.error as? MfpError.Server)?.status != TOO_MANY_REQUESTS) return answer
+        delay(wait)
+    }
+    return read()
 }
 
 /** Runs [block] turning network/HTTP/serialization exceptions into [MfpResult.Failure]. */

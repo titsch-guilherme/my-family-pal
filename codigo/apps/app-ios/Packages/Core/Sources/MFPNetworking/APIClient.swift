@@ -39,6 +39,15 @@ public enum APIError: Error, Equatable, Sendable {
     case decoding(String)
     case transport(String)
     case invalidURL
+
+    /// Refused by the limit of requests (429), by the gateway or by a service.
+    public var isThrottled: Bool {
+        switch self {
+        case .problem(let problem): problem.status == 429
+        case .unexpectedStatus(let status): status == 429
+        default: false
+        }
+    }
 }
 
 /// Transport abstraction (URLSession in production, stub in tests).
@@ -62,19 +71,27 @@ public struct APIClient: Sendable {
     /// What the commands sent through this client wrote (ADR-0078). It belongs to the client, so every module the app
     /// builds with it waits for what the person wrote in another one (DIV-373).
     public let written: ReadYourWrites
+    private let wait: @Sendable (Duration) async throws -> Void
+
+    /// Waits before asking again for a query the gateway refused with "too many requests" (429). The service was not
+    /// reached and the limit frees up within a second, so an error on screen would be about somebody else's traffic.
+    /// The same rule as the web (`retry.ts`). A command is never sent again by itself.
+    public static let throttledDelays: [Duration] = [.seconds(1), .seconds(2)]
 
     public init(baseURL: URL, transport: any HTTPTransport = URLSession.shared,
-                middlewares: [any RequestMiddleware] = [], written: ReadYourWrites = ReadYourWrites()) {
+                middlewares: [any RequestMiddleware] = [], written: ReadYourWrites = ReadYourWrites(),
+                wait: @escaping @Sendable (Duration) async throws -> Void = { try await Task.sleep(for: $0) }) {
         self.baseURL = baseURL
         self.transport = transport
         self.middlewares = middlewares
         self.decoder = JSONDecoder()
         self.written = written
+        self.wait = wait
     }
 
     /// The same client with `extra` middlewares run after the current ones (a gateway that needs a header of its own).
     public func adding(_ extra: [any RequestMiddleware]) -> APIClient {
-        APIClient(baseURL: baseURL, transport: transport, middlewares: middlewares + extra, written: written)
+        APIClient(baseURL: baseURL, transport: transport, middlewares: middlewares + extra, written: written, wait: wait)
     }
 
     public func send<Response: Decodable & Sendable>(_ request: APIRequest, as type: Response.Type = Response.self) async throws -> Response {
@@ -84,6 +101,15 @@ public struct APIClient: Sendable {
     }
 
     public func sendRaw(_ request: APIRequest) async throws -> Data {
+        guard request.kind == .query else { return try await sendOnce(request) }
+        for delay in Self.throttledDelays {
+            do { return try await sendOnce(request) }
+            catch let error as APIError where error.isThrottled { try await wait(delay) }
+        }
+        return try await sendOnce(request)
+    }
+
+    private func sendOnce(_ request: APIRequest) async throws -> Data {
         guard var components = URLComponents(url: baseURL, resolvingAgainstBaseURL: false) else { throw APIError.invalidURL }
         components.path = request.path
         if !request.queryItems.isEmpty { components.queryItems = request.queryItems }
