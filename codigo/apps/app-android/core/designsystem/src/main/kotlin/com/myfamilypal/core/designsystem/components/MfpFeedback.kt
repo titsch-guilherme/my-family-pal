@@ -457,7 +457,7 @@ fun MfpField(
         ) { inner ->
             OutlinedTextFieldDefaults.DecorationBox(
                 value = value,
-                innerTextField = { Box(lead) { inner() } },
+                innerTextField = if (leadingIcon != null) ({ Box(lead) { inner() } }) else inner,
                 enabled = enabled,
                 singleLine = singleLine,
                 visualTransformation = VisualTransformation.None,

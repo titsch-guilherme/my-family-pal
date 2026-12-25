@@ -29,6 +29,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
@@ -49,12 +50,13 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.min
 import androidx.compose.ui.unit.sp
 import com.myfamilypal.core.designsystem.theme.MfpTheme
+import kotlin.math.hypot
 
 // ScannerFrame (05-design/design-system/componentes/3-aprovado/ScannerFrame; `.mfp-scanner` of mfp-components.css).
 
 private val ScannerBg = Color(0xFF101412)
 private val ScannerGlow = Color(0xFF2B332F)
-private val ScannerLine = Color(0xFF9FC5A8)
+private val ScannerLine = Color(0xFFA9B38A) // --mfp-color-salvia-300
 
 /**
  * The barcode reader: the camera behind ([camera], drawn by the feature with CameraX), the frame with corners, the
@@ -83,7 +85,12 @@ fun MfpScannerFrame(
                 .weight(1f)
                 .fillMaxWidth()
                 .heightIn(min = 340.dp)
-                .background(Brush.radialGradient(0f to ScannerGlow, 0.7f to ScannerBg)),
+                .drawBehind {
+                    // radial-gradient(circle at 50% 45%): the CSS circle reaches the farthest corner.
+                    val center = Offset(size.width / 2, size.height * 0.45f)
+                    val radius = hypot(size.width / 2, size.height * 0.55f)
+                    drawRect(Brush.radialGradient(0f to ScannerGlow, 0.7f to ScannerBg, center = center, radius = radius))
+                },
             contentAlignment = Alignment.Center,
         ) {
             camera()

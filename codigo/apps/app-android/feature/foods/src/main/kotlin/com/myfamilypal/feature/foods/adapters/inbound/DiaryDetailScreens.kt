@@ -170,7 +170,7 @@ private fun MealDetail(day: DiaryViewModel.Day, diary: FoodDiary, meal: Meal, vi
     // Prototype Diario `refeicao` at expanded: the total and the split on the left, the items and nutrients on the right.
     NutriSplit(gap = 12.dp, left = {
         Panel(Modifier.semantics { contentDescription = totalLabel }) {
-            Note("${DiaryFormat.mealName(res, meal)} · ${DiaryFormat.dayTitle(res, day.date, day.today).first.lowercase(java.util.Locale.getDefault())}")
+            Note("${DiaryFormat.mealName(res, meal)} · ${DiaryFormat.dayTitle(res, day.date, day.today).first.let(FoodsFormat::lower)}")
             Row(verticalAlignment = Alignment.Bottom, horizontalArrangement = Arrangement.spacedBy(4.dp)) {
                 BigNumber(DiaryFormat.kcal(sum.kcal))
                 Text("kcal", Modifier.padding(bottom = 5.dp), color = MfpTheme.colors.textSecondary, fontSize = 14.sp, fontWeight = FontWeight.Medium)

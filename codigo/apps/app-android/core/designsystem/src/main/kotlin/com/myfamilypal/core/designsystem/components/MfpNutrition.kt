@@ -42,6 +42,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.PathEffect
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.layout.Layout
 import androidx.compose.ui.semantics.ProgressBarRangeInfo
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
@@ -184,17 +185,44 @@ fun MfpMacroSplit(rows: List<MfpMacroSplitRow>, label: String, modifier: Modifie
                 start += sweep
             }
         }
-        Column(Modifier.weight(1f).clearAndSetSemantics {}, verticalArrangement = Arrangement.spacedBy(6.dp)) {
+        MacroSplitLegend(Modifier.weight(1f).clearAndSetSemantics {}) {
             rows.forEach { r ->
-                Row(horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.CenterVertically) {
-                    Row(Modifier.weight(1f), horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
-                        Box(Modifier.size(10.dp).background(macroColor(r.kind), CircleShape))
-                        Text(r.label, style = sans(14f, 1.3f, FontWeight.Medium), color = c.textPrimary)
-                    }
-                    Text(r.percentText, style = sans(14f, 1.3f, FontWeight.Medium, tabular = true), color = c.textPrimary, textAlign = TextAlign.End)
-                    Text(r.amount, style = sans(14f, 1.3f, FontWeight.Medium, tabular = true), color = c.textSecondary, textAlign = TextAlign.End)
+                Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
+                    Box(Modifier.size(10.dp).background(macroColor(r.kind), CircleShape))
+                    Text(r.label, style = sans(14f, 1.3f, FontWeight.Medium), color = c.textPrimary)
                 }
+                Text(r.percentText, style = sans(14f, 1.3f, FontWeight.Medium, tabular = true), color = c.textPrimary)
+                Text(r.amount, style = sans(14f, 1.3f, FontWeight.Medium, tabular = true), color = c.textSecondary)
             }
+        }
+    }
+}
+
+/**
+ * Grid of the legend (.mfp-macro-split__legend: minmax(0, 1fr) auto auto, gap 6 x 12): three cells per row, the percents
+ * and the amounts as wide as the widest of their column and aligned to its end.
+ */
+@Composable
+private fun MacroSplitLegend(modifier: Modifier, cells: @Composable () -> Unit) = Layout(cells, modifier) { measurables, constraints ->
+    val gapX = 12.dp.roundToPx()
+    val gapY = 6.dp.roundToPx()
+    val free = constraints.copy(minWidth = 0, minHeight = 0)
+    val rows = measurables.chunked(3)
+    val percents = rows.map { it[1].measure(free) }
+    val amounts = rows.map { it[2].measure(free) }
+    val percentWidth = percents.maxOfOrNull { it.width } ?: 0
+    val amountWidth = amounts.maxOfOrNull { it.width } ?: 0
+    val labelWidth = (constraints.maxWidth - percentWidth - amountWidth - 2 * gapX).coerceAtLeast(0)
+    val labels = rows.map { it[0].measure(free.copy(maxWidth = labelWidth)) }
+    val heights = rows.indices.map { maxOf(labels[it].height, percents[it].height, amounts[it].height) }
+    layout(constraints.maxWidth, heights.sum() + gapY * (rows.size - 1).coerceAtLeast(0)) {
+        var y = 0
+        rows.indices.forEach { i ->
+            fun top(height: Int) = y + (heights[i] - height) / 2
+            labels[i].placeRelative(0, top(labels[i].height))
+            percents[i].placeRelative(labelWidth + gapX + percentWidth - percents[i].width, top(percents[i].height))
+            amounts[i].placeRelative(constraints.maxWidth - amounts[i].width, top(amounts[i].height))
+            y += heights[i] + gapY
         }
     }
 }

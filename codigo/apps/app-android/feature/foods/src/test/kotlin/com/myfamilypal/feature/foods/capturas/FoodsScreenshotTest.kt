@@ -77,6 +77,7 @@ class FoodsScreenshotTest(private val v: Variante<FoodsScreens>) {
             diario("RF-ALI-DIARIO-008", "diario-item-acoes") {
                 diary()
                 click("Requeijão")
+                top()
             },
             diario("RF-ALI-DIARIO-008", "diario-editar", abas = false) {
                 diary()

@@ -248,6 +248,8 @@ internal fun SectionNav() {
 internal fun CollectEffects(effects: Flow<FoodsEffect>, snackbar: SnackbarHostState) {
     val navigator = LocalMfpNavigator.current
     val context = LocalContext.current
+    val undo = stringResource(R.string.nutrition_undo)
+    val viewDiary = stringResource(R.string.add_food_view_diary)
     LaunchedEffect(effects) {
         effects.collect { effect ->
             when (effect) {
@@ -255,11 +257,11 @@ internal fun CollectEffects(effects: Flow<FoodsEffect>, snackbar: SnackbarHostSt
                 FoodsEffect.Back -> navigator.back()
                 is FoodsEffect.Snackbar -> snackbar.showSnackbar(noticeText(context, effect.notice))
                 is FoodsEffect.Undoable -> launch {
-                    val result = snackbar.showSnackbar(MfpSnackbarVisuals(noticeText(context, effect.notice), actionLabel = context.getString(R.string.nutrition_undo)))
+                    val result = snackbar.showSnackbar(MfpSnackbarVisuals(noticeText(context, effect.notice), actionLabel = undo))
                     if (result == SnackbarResult.ActionPerformed) effect.undo()
                 }
                 is FoodsEffect.Logged -> launch {
-                    val result = snackbar.showSnackbar(MfpSnackbarVisuals(noticeText(context, effect.notice), actionLabel = context.getString(R.string.add_food_view_diary)))
+                    val result = snackbar.showSnackbar(MfpSnackbarVisuals(noticeText(context, effect.notice), actionLabel = viewDiary))
                     if (result == SnackbarResult.ActionPerformed) navigator.back()
                 }
             }

@@ -313,7 +313,7 @@ fun MfpListItem(
         divided -> Modifier.background(if (selected) c.stateHover else Color.Transparent)
         else -> Modifier
             .background(c.bgSurface, shape)
-            .border(1.dp, if (selected) c.borderFocus else c.borderDefault, shape)
+            .border(if (selected) 2.dp else 1.dp, if (selected) c.borderFocus else c.borderDefault, shape)
             .clip(shape)
     }
     Row(
