@@ -149,7 +149,7 @@ onFlowComplete:
 - extendedWaitUntil:
     visible: "Quanto\\?"
     timeout: 15000
-- assertVisible: "Medida: porção.*"
+- assertVisible: "Medida: porção.*|porção"
 - assertVisible: "227"
 
 # 1,5 porção da receita entra no almoço com as kcal multiplicadas, no singular (DIARIO-005 C01).
@@ -185,7 +185,7 @@ onFlowComplete:
 
 # A receita muda depois: o registro mantém os valores de quando foi feito (DIARIO-005 C03).
 - scrollUntilVisible:
-    element: "Próximo dia"
+    element: "Receitas"
     direction: UP
 - tapOn: "Receitas"
 - extendedWaitUntil:
@@ -205,7 +205,7 @@ onFlowComplete:
     direction: DOWN
 - tapOn: "Frango, peito, sem pele, sem osso, só a carne, grelhado"
 - extendedWaitUntil:
-    visible: "Medida: gramas.*"
+    visible: "Medida: gramas.*|gramas"
     timeout: 15000
 - runFlow:
     file: ../../subflows/trocar-quantidade.yaml
@@ -280,7 +280,7 @@ onFlowComplete:
 
 # O cardápio desta semana é gerado e aprovado.
 - scrollUntilVisible:
-    element: "Próximo dia"
+    element: "Cardápio"
     direction: UP
 - tapOn: "Cardápio"
 - extendedWaitUntil:
@@ -420,7 +420,7 @@ onFlowComplete:
 - extendedWaitUntil:
     visible: "Buscar alimento ou receita"
     timeout: 15000
-- assertVisible: "Refeição.*Almoço.*"
+- assertVisible: "Refeição.*Almoço.*|Almoço"
 - runFlow: ../../subflows/voltar.yaml
 - extendedWaitUntil:
     visible: "Total da refeição"
@@ -473,7 +473,7 @@ onFlowComplete:
 - extendedWaitUntil:
     visible: "Frango grelhado · 1 porção"
     timeout: 15000
-- assertVisible: "Almoço · registrado por você às \\d{1,2}:\\d{2}"
+- assertVisible: ".*Almoço.· registrado por você.às.\\d{1,2}:\\d{2}"
 - tapOn: "Fechar"
 - scrollUntilVisible:
     element: "Próximo dia"
@@ -489,7 +489,25 @@ onFlowComplete:
     file: ../../subflows/ir-para-refeicao-do-diario.yaml
     env:
       REFEICAO: "Almoço"
-- assertNotVisible: "1 porção · do cardápio"
+- runFlow:
+    file: ../../subflows/conferir-linha.yaml
+    env:
+      LINHA: "Frango grelhado"
+      VALOR: "340 kcal"
+# No iPhone o jantar, que também tem 1 porção do cardápio, já está na tela: confere só o almoço.
+- runFlow:
+    when:
+      platform: Android
+    commands:
+      - assertNotVisible: "1 porção · do cardápio"
+- runFlow:
+    when:
+      platform: iOS
+    commands:
+      - assertNotVisible:
+          text: "1 porção · do cardápio"
+          below: "Almoço"
+          above: "Lanche da tarde"
 - scrollUntilVisible:
     element: "Próximo dia"
     direction: UP

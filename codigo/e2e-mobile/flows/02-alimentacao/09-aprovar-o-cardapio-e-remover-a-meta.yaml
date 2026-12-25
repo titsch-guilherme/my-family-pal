@@ -175,11 +175,11 @@ onFlowComplete:
     direction: DOWN
 - copyTextFrom: "Prot\\. \\d+%.*"
 - evalScript: ${output.cobertura = maestro.copiedText}
-- scrollUntilVisible:
-    element: "Semana anterior"
-    direction: UP
 
 # Remover a meta: a semana aprovada não muda (MACRO-005 C01, CARDAPIO-005 C01).
+- scrollUntilVisible:
+    element: "Diário"
+    direction: UP
 - tapOn: "Diário"
 - extendedWaitUntil:
     visible: "Ajustar meta"

@@ -29,6 +29,10 @@ name: "trocar o número de um campo"
       - doubleTapOn:
           text: ${CAMPO}
           point: "84%,50%"
+      - eraseText: 10
+      - doubleTapOn:
+          text: ${CAMPO}
+          point: "84%,50%"
 - eraseText: 10
 - runFlow:
     when:

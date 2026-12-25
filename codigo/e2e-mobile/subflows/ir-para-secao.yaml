@@ -1,0 +1,12 @@
+appId: ${APP_ID}
+name: "ir para uma seção de Alimentação"
+---
+# Depois de voltar de uma tela aberta por outra seção: no iPhone a volta cai na seção dona da tela.
+# env: SECAO (o nome na barra de seções).
+- extendedWaitUntil:
+    visible: "Mais ações|${SECAO}"
+    timeout: 15000
+- scrollUntilVisible:
+    element: "Seções de alimentação"
+    direction: UP
+- tapOn: ${SECAO}

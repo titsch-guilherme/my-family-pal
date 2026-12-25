@@ -1,0 +1,21 @@
+appId: ${APP_ID}
+name: "registrar calorias rápidas no almoço"
+---
+# Do Diário aberto no membro certo: registra as calorias no almoço e volta ao Diário.
+# env: DESCRICAO e KCAL.
+- runFlow:
+    file: adicionar-na-refeicao.yaml
+    env:
+      REFEICAO: "Almoço"
+- tapOn: "Calorias rápidas"
+- extendedWaitUntil:
+    visible: "Descrição.*"
+    timeout: 15000
+- runFlow: preencher-calorias-rapidas.yaml
+- tapOn: "Registrar"
+- extendedWaitUntil:
+    visible: "${DESCRICAO} registrado no almoço\\."
+    timeout: 20000
+- extendedWaitUntil:
+    visible: "Mais ações"
+    timeout: 15000

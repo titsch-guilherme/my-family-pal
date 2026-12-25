@@ -1,0 +1,288 @@
+appId: ${APP_ID}
+name: "[RF-ALI-DIARIO-002][RF-ALI-DIARIO-013][RF-ALI-DIARIO-014][RF-ALI-DIARIO-015][RF-ALI-CARDAPIO-011] 13 cardápio, meta e diário do dia"
+tags:
+  - 02-alimentacao
+  - and
+  - ios
+onFlowComplete:
+  - runScript: ../../scripts/limpeza.js
+---
+# Jornada 13 — O cardápio, a meta e o diário do dia (módulo 02, Android e iPhone). Caixa preta contra dev (ADR-0066): uma
+# conta de teste vazia define a meta, registra calorias, gera e aprova o cardápio da semana, e lê no diário o
+# planejado de hoje e o de amanhã. Nada é simulado. A meta nova no rascunho (MACRO-004 C01) espera o serviço (DIV-1624).
+#
+# Cobre (requisito · caso), como registra a matriz de cobertura do módulo:
+#   RF-ALI-DIARIO-002 · C03 Dia futuro mostra o planejado; C04 Planejado não conta como consumido
+#   RF-ALI-DIARIO-013 · C02 Lanche da noite desligado
+#   RF-ALI-DIARIO-014 · C03 Acima da meta; C05 Resumo compacto ao adicionar
+#   RF-ALI-DIARIO-015 · C02 Lanche da noite desligado
+#   RF-ALI-CARDAPIO-011 · C01 Hoje; C02 Cardápio em rascunho
+# No domingo, amanhã é da semana que vem, que não tem cardápio: a parte do dia futuro só roda nos outros dias.
+
+- runScript:
+    file: ../../scripts/pre-voo.js
+    env:
+      NOME: "Marina Teste"
+- runFlow: ../../subflows/abrir-app.yaml
+- runFlow:
+    file: ../../subflows/entrar-conta-de-teste.yaml
+    env:
+      EMAIL: ${output.conta.email}
+      SENHA: ${output.conta.senha}
+- extendedWaitUntil:
+    visible: "Aceitar e criar conta"
+    timeout: 30000
+- tapOn: "Aceitar e criar conta"
+- extendedWaitUntil:
+    visible: "Criar família"
+    timeout: 30000
+- tapOn: "Criar família"
+- extendedWaitUntil:
+    visible: "Alimentação"
+    timeout: 30000
+- tapOn: "Alimentação"
+- tapOn: "Diário"
+- extendedWaitUntil:
+    visible: "Definir meta"
+    timeout: 30000
+
+# A meta, em gramas: 1.800 kcal.
+- tapOn: "Definir meta"
+- extendedWaitUntil:
+    visible: "Você ainda não tem meta"
+    timeout: 15000
+- tapOn: "Definir em gramas"
+- extendedWaitUntil:
+    visible: "Alterar meta"
+    timeout: 15000
+- runFlow:
+    file: ../../subflows/preencher-numero.yaml
+    env:
+      CAMPO: "Carboidrato, g"
+      VALOR: "225"
+- runFlow:
+    file: ../../subflows/preencher-numero.yaml
+    env:
+      CAMPO: "Proteína, g"
+      VALOR: "90"
+- runFlow:
+    file: ../../subflows/preencher-numero.yaml
+    env:
+      CAMPO: "Gordura, g"
+      VALOR: "60"
+- tapOn: "Salvar"
+- extendedWaitUntil:
+    visible: "Meta diária"
+    timeout: 20000
+- runFlow: ../../subflows/voltar.yaml
+- extendedWaitUntil:
+    visible: "Restam.*"
+    timeout: 20000
+
+# O lanche da noite não está no cardápio da família: no diário ele não tem faixa, e o jantar tem (DIARIO-013 C02).
+- runFlow:
+    file: ../../subflows/ir-para-refeicao-do-diario.yaml
+    env:
+      REFEICAO: "Jantar"
+- assertVisible:
+    text: "Recomendado 450 a 630 kcal"
+    below: "Jantar"
+- runFlow:
+    file: ../../subflows/ir-para-refeicao-do-diario.yaml
+    env:
+      REFEICAO: "Lanche da noite"
+- assertNotVisible:
+    text: "Recomendado.*"
+    below: "Lanche da noite"
+
+# Mesmo assim ele está na escolha do Adicionar, e recebe o registro (DIARIO-015 C02).
+- scrollUntilVisible:
+    element: "Próximo dia"
+    direction: UP
+- runFlow: ../../subflows/tocar-no-adicionar-flutuante.yaml
+- extendedWaitUntil:
+    visible: "Adicionar em"
+    timeout: 15000
+- tapOn:
+    text: "Lanche da noite"
+    below: "Adicionar em"
+- extendedWaitUntil:
+    visible: "(Refeição: )?Lanche da noite"
+    timeout: 15000
+- tapOn: "Calorias rápidas"
+- extendedWaitUntil:
+    visible: "Descrição.*"
+    timeout: 15000
+- runFlow:
+    file: ../../subflows/preencher-calorias-rapidas.yaml
+    env:
+      DESCRICAO: "Chá com bolo"
+      KCAL: "420"
+- tapOn: "Registrar"
+- extendedWaitUntil:
+    visible: "Chá com bolo registrado n.*"
+    timeout: 20000
+- extendedWaitUntil:
+    visible: "Mais ações"
+    timeout: 15000
+
+# Em "Adicionar alimento", o resumo compacto fica no topo (DIARIO-014 C05).
+- runFlow:
+    file: ../../subflows/adicionar-na-refeicao.yaml
+    env:
+      REFEICAO: "Café da manhã"
+- assertVisible: "Restam 1.380 kcal"
+- assertVisible: "420 de 1.800 kcal"
+- assertVisible: "Carboidrato: 0 de 225 g"
+- assertVisible: "Proteína: 0 de 90 g"
+- assertVisible: "Gordura: 0 de 60 g"
+- assertVisible: "Buscar alimento ou receita"
+- takeScreenshot: ${PLAT}-e2e-02-13-resumo-compacto
+- runFlow: ../../subflows/voltar.yaml
+- extendedWaitUntil:
+    visible: "Mais ações"
+    timeout: 15000
+
+# Uma receita e o rascunho da semana, com o selo; hoje já vem aberto, com o jantar e a porção dela (CARDAPIO-011).
+- scrollUntilVisible:
+    element: "Receitas"
+    direction: UP
+    timeout: 60000
+- tapOn: "Receitas"
+- runFlow:
+    file: ../../subflows/nova-receita.yaml
+    env:
+      BOTAO: "Criar receita"
+      NOME: "Frango grelhado"
+      CATEGORIA: "Almoço e jantar"
+      BUSCA: "peito de frango grelhado"
+      ALIMENTO: "Frango, peito, sem pele, sem osso, só a carne, grelhado"
+      GRAMAS: "300"
+- runFlow:
+    file: ../../subflows/ir-para-secao.yaml
+    env:
+      SECAO: "Cardápio"
+- scrollUntilVisible:
+    element: "Gerar cardápio"
+    direction: DOWN
+    timeout: 30000
+- tapOn: "Gerar cardápio"
+- extendedWaitUntil:
+    visible: "Gerar"
+    timeout: 15000
+- tapOn: "Gerar"
+- extendedWaitUntil:
+    visible: "\\d+ (de \\S+ )?(a \\d+ )?de .* · rascunho"
+    timeout: 60000
+- scrollUntilVisible:
+    element: "Rascunho\\. Ajuste o que quiser e aprove para a família ver como cardápio da semana\\."
+    direction: DOWN
+- scrollUntilVisible:
+    element: "Cobertura das metas hoje"
+    direction: DOWN
+- runFlow: ../../subflows/ajustar-ultima-refeicao.yaml
+- assertVisible: "(.*, )?Frango grelhado(, .*)?"
+- assertVisible: "Marina Teste, .* porç(ão|ões)"
+- takeScreenshot: ${PLAT}-e2e-02-13-jantar-de-hoje
+- runFlow: ../../subflows/voltar.yaml
+
+# Aprova a semana, para o planejado de hoje e o de amanhã aparecerem no diário.
+# O botão fica no aviso do rascunho, acima dos dias.
+- scrollUntilVisible:
+    element: "Semana anterior"
+    direction: UP
+    timeout: 60000
+- scrollUntilVisible:
+    element: "Aprovar"
+    direction: DOWN
+    timeout: 60000
+- tapOn: "Aprovar"
+- extendedWaitUntil:
+    visible: "Aprovar o cardápio de .*\\?"
+    timeout: 15000
+- tapOn:
+    text: "Aprovar"
+    index: -1
+- extendedWaitUntil:
+    notVisible: "Aprovar o cardápio de .*\\?"
+    timeout: 20000
+- scrollUntilVisible:
+    element: "Semana anterior"
+    direction: UP
+    timeout: 60000
+- extendedWaitUntil:
+    visible: "\\d+ (de \\S+ )?(a \\d+ )?de .* · aprovado"
+    timeout: 20000
+
+# O jantar planejado de hoje não conta como consumido até "Comi o planejado" (DIARIO-002 C04).
+- scrollUntilVisible:
+    element: "Diário"
+    direction: UP
+    timeout: 60000
+- tapOn: "Diário"
+- extendedWaitUntil:
+    visible: "Consumido 420 de 1.800 kcal"
+    timeout: 20000
+- runFlow:
+    file: ../../subflows/ir-para-refeicao-do-diario.yaml
+    env:
+      REFEICAO: "Jantar"
+- assertVisible:
+    text: "No cardápio: Frango grelhado.*"
+    below: "Jantar"
+- tapOn:
+    text: "Comi o planejado"
+    below: "Jantar"
+- extendedWaitUntil:
+    visible: "Jantar registrado: .*"
+    timeout: 20000
+- scrollUntilVisible:
+    element: "Próximo dia"
+    direction: UP
+- extendedWaitUntil:
+    notVisible: "Consumido 420 de 1.800 kcal"
+    timeout: 20000
+
+# Amanhã mostra o planejado, com o consumo estimado, e não deixa registrar (DIARIO-002 C03).
+- runFlow:
+    when:
+      true: ${new Date().getDay() != 0}
+    commands:
+      - tapOn: "Próximo dia"
+      - extendedWaitUntil:
+          visible: "Amanhã, .*"
+          timeout: 15000
+      - extendedWaitUntil:
+          visible: "Planejado no cardápio. Consumo estimado se seguir o planejado."
+          timeout: 20000
+      - assertVisible: "Estimado .* de 1.800 kcal"
+      - takeScreenshot: ${PLAT}-e2e-02-13-amanha
+      - scrollUntilVisible:
+          element: "Jantar"
+          direction: DOWN
+          centerElement: true
+      - assertVisible:
+          text: "(.*, )?Frango grelhado(, .*)?"
+          below: "Jantar"
+      - assertVisible: ".*Planejado.*"
+      - assertNotVisible: "Adicionar"
+      - assertNotVisible: "Comi o planejado"
+      - scrollUntilVisible:
+          element: "Próximo dia"
+          direction: UP
+      - tapOn: "Hoje"
+      - extendedWaitUntil:
+          visible: "Hoje, .*"
+          timeout: 15000
+
+# Acima da meta, o centro diz só "Acima" e quanto passou (DIARIO-014 C03).
+- runFlow:
+    file: ../../subflows/registrar-calorias-no-almoco.yaml
+    env:
+      DESCRICAO: "Rodízio"
+      KCAL: "2000"
+- scrollUntilVisible:
+    element: "Acima .[\\d.]+ kcal"
+    direction: UP
+- assertNotVisible: "Restam.*"
+- takeScreenshot: ${PLAT}-e2e-02-13-acima

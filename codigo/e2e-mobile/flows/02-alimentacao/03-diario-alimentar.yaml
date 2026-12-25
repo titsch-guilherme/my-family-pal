@@ -530,6 +530,12 @@ onFlowComplete:
 - assertVisible:
     text: "Iogurte, natural, desnatado.*"
     below: "Café da manhã"
+# Os itens copiados chegam depois e podem empurrar o título para fora da tela: espera e volta a ele antes de ler o total.
+- waitForAnimationToEnd
+- runFlow:
+    file: ../../subflows/ir-para-refeicao-do-diario.yaml
+    env:
+      REFEICAO: "Café da manhã"
 - runFlow:
     file: ../../subflows/conferir-linha.yaml
     env:

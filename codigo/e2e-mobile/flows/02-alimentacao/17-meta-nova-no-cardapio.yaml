@@ -1,0 +1,179 @@
+appId: ${APP_ID}
+name: "[RF-ALI-MACRO-004] 17 meta nova no cardápio da semana"
+tags:
+  - 02-alimentacao
+  - and
+  - ios
+onFlowComplete:
+  - runScript: ../../scripts/limpeza.js
+---
+# Jornada 17 — A meta nova no cardápio da semana (módulo 02, Android e iPhone). Caixa preta contra dev (ADR-0066): uma
+# conta de teste vazia define a meta, gera o cardápio e muda a proteína da meta com ele em rascunho e já aprovado. Nada é
+# simulado.
+#
+# Cobre (requisito · caso), como registra a matriz de cobertura do módulo:
+#   RF-ALI-MACRO-004 · C01 Alteração
+
+- runScript:
+    file: ../../scripts/pre-voo.js
+    env:
+      NOME: "Marina Teste"
+- runFlow: ../../subflows/abrir-app.yaml
+- runFlow:
+    file: ../../subflows/entrar-conta-de-teste.yaml
+    env:
+      EMAIL: ${output.conta.email}
+      SENHA: ${output.conta.senha}
+- extendedWaitUntil:
+    visible: "Aceitar e criar conta"
+    timeout: 30000
+- tapOn: "Aceitar e criar conta"
+- extendedWaitUntil:
+    visible: "Criar família"
+    timeout: 30000
+- tapOn: "Criar família"
+- extendedWaitUntil:
+    visible: "Alimentação"
+    timeout: 30000
+- tapOn: "Alimentação"
+- tapOn: "Diário"
+- extendedWaitUntil:
+    visible: "Definir meta"
+    timeout: 30000
+
+# A meta, em gramas: 1.800 kcal.
+- tapOn: "Definir meta"
+- extendedWaitUntil:
+    visible: "Você ainda não tem meta"
+    timeout: 15000
+- tapOn: "Definir em gramas"
+- extendedWaitUntil:
+    visible: "Alterar meta"
+    timeout: 15000
+- runFlow:
+    file: ../../subflows/preencher-numero.yaml
+    env:
+      CAMPO: "Carboidrato, g"
+      VALOR: "225"
+- runFlow:
+    file: ../../subflows/preencher-numero.yaml
+    env:
+      CAMPO: "Proteína, g"
+      VALOR: "90"
+- runFlow:
+    file: ../../subflows/preencher-numero.yaml
+    env:
+      CAMPO: "Gordura, g"
+      VALOR: "60"
+- tapOn: "Salvar"
+- extendedWaitUntil:
+    visible: "Meta diária"
+    timeout: 20000
+- runFlow: ../../subflows/voltar.yaml
+- extendedWaitUntil:
+    visible: "Restam.*"
+    timeout: 20000
+
+# Uma receita e o rascunho da semana.
+- scrollUntilVisible:
+    element: "Receitas"
+    direction: UP
+    timeout: 60000
+- tapOn: "Receitas"
+- runFlow:
+    file: ../../subflows/nova-receita.yaml
+    env:
+      BOTAO: "Criar receita"
+      NOME: "Frango grelhado"
+      CATEGORIA: "Almoço e jantar"
+      BUSCA: "peito de frango grelhado"
+      ALIMENTO: "Frango, peito, sem pele, sem osso, só a carne, grelhado"
+      GRAMAS: "300"
+- runFlow:
+    file: ../../subflows/ir-para-secao.yaml
+    env:
+      SECAO: "Cardápio"
+- scrollUntilVisible:
+    element: "Gerar cardápio"
+    direction: DOWN
+    timeout: 30000
+- tapOn: "Gerar cardápio"
+- extendedWaitUntil:
+    visible: "Gerar"
+    timeout: 15000
+- tapOn: "Gerar"
+- extendedWaitUntil:
+    visible: "\\d+ (de \\S+ )?(a \\d+ )?de .* · rascunho"
+    timeout: 60000
+# Com a meta nova, o rascunho recalcula a cobertura; aprovado, ele guarda a da aprovação (MACRO-004 C01).
+- scrollUntilVisible:
+    element: "Semana anterior"
+    direction: UP
+    timeout: 60000
+- scrollUntilVisible:
+    element: "Prot\\. \\d+%.*"
+    direction: DOWN
+    timeout: 60000
+- copyTextFrom: "Prot\\. \\d+%.*"
+- evalScript: ${output.coberturaAntes = maestro.copiedText}
+- runFlow:
+    file: ../../subflows/mudar-proteina-da-meta.yaml
+    env:
+      PROTEINA: "170"
+- scrollUntilVisible:
+    element: "Prot\\. \\d+%.*"
+    direction: DOWN
+    timeout: 60000
+# A leitura do serviço atrasa o comando: sai do Cardápio e volta até ele trazer a cobertura nova.
+- repeat:
+    times: 4
+    while:
+      visible: ${output.coberturaAntes}
+    commands:
+      - scrollUntilVisible:
+          element: "Diário"
+          direction: UP
+          timeout: 60000
+      - tapOn: "Diário"
+      - extendedWaitUntil:
+          visible: "Resumo do dia"
+          timeout: 15000
+      - tapOn: "Cardápio"
+      - extendedWaitUntil:
+          visible: "\\d+ (de \\S+ )?(a \\d+ )?de .* · (rascunho|aprovado)"
+          timeout: 20000
+      - scrollUntilVisible:
+          element: "Prot\\. \\d+%.*"
+          direction: DOWN
+          timeout: 60000
+- assertNotVisible: ${output.coberturaAntes}
+- copyTextFrom: "Prot\\. \\d+%.*"
+- evalScript: ${output.cobertura = maestro.copiedText}
+# O botão fica no aviso do rascunho, acima dos dias.
+- scrollUntilVisible:
+    element: "Semana anterior"
+    direction: UP
+    timeout: 60000
+- scrollUntilVisible:
+    element: "Aprovar"
+    direction: DOWN
+    timeout: 60000
+- tapOn: "Aprovar"
+- extendedWaitUntil:
+    visible: "Aprovar o cardápio de .*\\?"
+    timeout: 15000
+- tapOn:
+    text: "Aprovar"
+    index: -1
+- extendedWaitUntil:
+    notVisible: "Aprovar o cardápio de .*\\?"
+    timeout: 20000
+- runFlow:
+    file: ../../subflows/mudar-proteina-da-meta.yaml
+    env:
+      PROTEINA: "90"
+- assertVisible: "\\d+ (de \\S+ )?(a \\d+ )?de .* · aprovado"
+- scrollUntilVisible:
+    element: ${output.cobertura}
+    direction: DOWN
+- takeScreenshot: ${PLAT}-e2e-02-17-cobertura-da-aprovacao

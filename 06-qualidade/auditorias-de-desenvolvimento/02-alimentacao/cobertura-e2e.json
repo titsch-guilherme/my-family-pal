@@ -22,14 +22,16 @@
       "cenario": "C01",
       "titulo": "Ver um dia",
       "plataforma": "and",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "12-guia-do-cardapio-e-receitas"
     },
     {
       "rf": "RF-ALI-CARDAPIO-001",
       "cenario": "C01",
       "titulo": "Ver um dia",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "12-guia-do-cardapio-e-receitas"
     },
     {
       "rf": "RF-ALI-CARDAPIO-001",
@@ -92,7 +94,8 @@
       "cenario": "C02",
       "titulo": "Sem permissão",
       "plataforma": "and",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "10-outro-adulto-e-dependente-com-conta"
     },
     {
       "rf": "RF-ALI-CARDAPIO-002",
@@ -160,7 +163,8 @@
       "cenario": "C02",
       "titulo": "Valores da meta não aparecem",
       "plataforma": "and",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "15-cobertura-da-meta-de-outro-adulto"
     },
     {
       "rf": "RF-ALI-CARDAPIO-003",
@@ -286,7 +290,8 @@
       "cenario": "C01",
       "titulo": "Aprovação",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "09-aprovar-o-cardapio-e-remover-a-meta"
     },
     {
       "rf": "RF-ALI-CARDAPIO-005",
@@ -682,14 +687,16 @@
       "cenario": "C01",
       "titulo": "Família sem cardápio vê o guia",
       "plataforma": "and",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "12-guia-do-cardapio-e-receitas"
     },
     {
       "rf": "RF-ALI-CARDAPIO-013",
       "cenario": "C01",
       "titulo": "Família sem cardápio vê o guia",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "12-guia-do-cardapio-e-receitas"
     },
     {
       "rf": "RF-ALI-CARDAPIO-013",
@@ -704,14 +711,16 @@
       "cenario": "C02",
       "titulo": "Cada passo leva à tela certa",
       "plataforma": "and",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "12-guia-do-cardapio-e-receitas"
     },
     {
       "rf": "RF-ALI-CARDAPIO-013",
       "cenario": "C02",
       "titulo": "Cada passo leva à tela certa",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "12-guia-do-cardapio-e-receitas"
     },
     {
       "rf": "RF-ALI-CARDAPIO-013",
@@ -726,14 +735,16 @@
       "cenario": "C03",
       "titulo": "Passo feito fica marcado",
       "plataforma": "and",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "12-guia-do-cardapio-e-receitas"
     },
     {
       "rf": "RF-ALI-CARDAPIO-013",
       "cenario": "C03",
       "titulo": "Passo feito fica marcado",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "12-guia-do-cardapio-e-receitas"
     },
     {
       "rf": "RF-ALI-CARDAPIO-013",
@@ -748,14 +759,16 @@
       "cenario": "C04",
       "titulo": "Gerar sem terminar o guia",
       "plataforma": "and",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "12-guia-do-cardapio-e-receitas"
     },
     {
       "rf": "RF-ALI-CARDAPIO-013",
       "cenario": "C04",
       "titulo": "Gerar sem terminar o guia",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "12-guia-do-cardapio-e-receitas"
     },
     {
       "rf": "RF-ALI-CARDAPIO-013",
@@ -770,14 +783,16 @@
       "cenario": "C05",
       "titulo": "O guia some com o primeiro cardápio",
       "plataforma": "and",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "12-guia-do-cardapio-e-receitas"
     },
     {
       "rf": "RF-ALI-CARDAPIO-013",
       "cenario": "C05",
       "titulo": "O guia some com o primeiro cardápio",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "12-guia-do-cardapio-e-receitas"
     },
     {
       "rf": "RF-ALI-CARDAPIO-013",
@@ -1020,14 +1035,16 @@
       "cenario": "C02",
       "titulo": "Código digitado",
       "plataforma": "and",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "11-codigo-de-barras-e-escolhidos"
     },
     {
       "rf": "RF-ALI-ALIMENTO-002",
       "cenario": "C02",
       "titulo": "Código digitado",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "11-codigo-de-barras-e-escolhidos"
     },
     {
       "rf": "RF-ALI-ALIMENTO-002",
@@ -1042,28 +1059,32 @@
       "cenario": "C03",
       "titulo": "Acesso à câmera negado",
       "plataforma": "and",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "11-codigo-de-barras-e-escolhidos"
     },
     {
       "rf": "RF-ALI-ALIMENTO-002",
       "cenario": "C03",
       "titulo": "Acesso à câmera negado",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "11-codigo-de-barras-e-escolhidos"
     },
     {
       "rf": "RF-ALI-ALIMENTO-002",
       "cenario": "C04",
       "titulo": "Código inválido",
       "plataforma": "and",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "11-codigo-de-barras-e-escolhidos"
     },
     {
       "rf": "RF-ALI-ALIMENTO-002",
       "cenario": "C04",
       "titulo": "Código inválido",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "11-codigo-de-barras-e-escolhidos"
     },
     {
       "rf": "RF-ALI-ALIMENTO-002",
@@ -1102,7 +1123,8 @@
       "cenario": "C02",
       "titulo": "Dependente com conta vinculada",
       "plataforma": "and",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "10-outro-adulto-e-dependente-com-conta"
     },
     {
       "rf": "RF-ALI-ALIMENTO-003",
@@ -1124,14 +1146,16 @@
       "cenario": "C01",
       "titulo": "Adicionar",
       "plataforma": "and",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "11-codigo-de-barras-e-escolhidos"
     },
     {
       "rf": "RF-ALI-ALIMENTO-004",
       "cenario": "C01",
       "titulo": "Adicionar",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "11-codigo-de-barras-e-escolhidos"
     },
     {
       "rf": "RF-ALI-ALIMENTO-004",
@@ -1259,14 +1283,16 @@
       "cenario": "C01",
       "titulo": "Edição propaga para receitas",
       "plataforma": "and",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "12-guia-do-cardapio-e-receitas"
     },
     {
       "rf": "RF-ALI-ALIMENTO-006",
       "cenario": "C01",
       "titulo": "Edição propaga para receitas",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "12-guia-do-cardapio-e-receitas"
     },
     {
       "rf": "RF-ALI-ALIMENTO-006",
@@ -1351,14 +1377,16 @@
       "cenario": "C01",
       "titulo": "Código desconhecido",
       "plataforma": "and",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "11-codigo-de-barras-e-escolhidos"
     },
     {
       "rf": "RF-ALI-ALIMENTO-008",
       "cenario": "C01",
       "titulo": "Código desconhecido",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "11-codigo-de-barras-e-escolhidos"
     },
     {
       "rf": "RF-ALI-ALIMENTO-008",
@@ -1373,14 +1401,16 @@
       "cenario": "C01",
       "titulo": "Escolher a medida",
       "plataforma": "and",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "11-codigo-de-barras-e-escolhidos"
     },
     {
       "rf": "RF-ALI-ALIMENTO-010",
       "cenario": "C01",
       "titulo": "Escolher a medida",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "11-codigo-de-barras-e-escolhidos"
     },
     {
       "rf": "RF-ALI-ALIMENTO-010",
@@ -1395,14 +1425,16 @@
       "cenario": "C02",
       "titulo": "Medida de volume do catálogo",
       "plataforma": "and",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "12-guia-do-cardapio-e-receitas"
     },
     {
       "rf": "RF-ALI-ALIMENTO-010",
       "cenario": "C02",
       "titulo": "Medida de volume do catálogo",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "12-guia-do-cardapio-e-receitas"
     },
     {
       "rf": "RF-ALI-ALIMENTO-010",
@@ -1535,14 +1567,16 @@
       "cenario": "C01",
       "titulo": "Detalhe com nutrientes",
       "plataforma": "and",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "11-codigo-de-barras-e-escolhidos"
     },
     {
       "rf": "RF-ALI-ALIMENTO-013",
       "cenario": "C01",
       "titulo": "Detalhe com nutrientes",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "11-codigo-de-barras-e-escolhidos"
     },
     {
       "rf": "RF-ALI-ALIMENTO-013",
@@ -1629,14 +1663,16 @@
       "cenario": "C02",
       "titulo": "Alimento sem calorias de macros",
       "plataforma": "and",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "11-codigo-de-barras-e-escolhidos"
     },
     {
       "rf": "RF-ALI-ALIMENTO-014",
       "cenario": "C02",
       "titulo": "Alimento sem calorias de macros",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "11-codigo-de-barras-e-escolhidos"
     },
     {
       "rf": "RF-ALI-ALIMENTO-014",
@@ -2145,7 +2181,8 @@
       "cenario": "C02",
       "titulo": "Dependente com conta vinculada",
       "plataforma": "and",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "10-outro-adulto-e-dependente-com-conta"
     },
     {
       "rf": "RF-ALI-RECEITA-002",
@@ -2191,14 +2228,16 @@
       "cenario": "C02",
       "titulo": "Sem ingredientes",
       "plataforma": "and",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "12-guia-do-cardapio-e-receitas"
     },
     {
       "rf": "RF-ALI-RECEITA-003",
       "cenario": "C02",
       "titulo": "Sem ingredientes",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "12-guia-do-cardapio-e-receitas"
     },
     {
       "rf": "RF-ALI-RECEITA-003",
@@ -2213,14 +2252,16 @@
       "cenario": "C03",
       "titulo": "Sem refeição marcada",
       "plataforma": "and",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "12-guia-do-cardapio-e-receitas"
     },
     {
       "rf": "RF-ALI-RECEITA-003",
       "cenario": "C03",
       "titulo": "Sem refeição marcada",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "12-guia-do-cardapio-e-receitas"
     },
     {
       "rf": "RF-ALI-RECEITA-003",
@@ -2235,14 +2276,16 @@
       "cenario": "C04",
       "titulo": "Receita em mais de uma refeição",
       "plataforma": "and",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "12-guia-do-cardapio-e-receitas"
     },
     {
       "rf": "RF-ALI-RECEITA-003",
       "cenario": "C04",
       "titulo": "Receita em mais de uma refeição",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "12-guia-do-cardapio-e-receitas"
     },
     {
       "rf": "RF-ALI-RECEITA-003",
@@ -2281,7 +2324,8 @@
       "cenario": "C06",
       "titulo": "Sem permissão",
       "plataforma": "and",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "10-outro-adulto-e-dependente-com-conta"
     },
     {
       "rf": "RF-ALI-RECEITA-003",
@@ -2327,14 +2371,16 @@
       "cenario": "C02",
       "titulo": "Cardápios existentes",
       "plataforma": "and",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "12-guia-do-cardapio-e-receitas"
     },
     {
       "rf": "RF-ALI-RECEITA-004",
       "cenario": "C02",
       "titulo": "Cardápios existentes",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "12-guia-do-cardapio-e-receitas"
     },
     {
       "rf": "RF-ALI-RECEITA-004",
@@ -2373,14 +2419,16 @@
       "cenario": "C02",
       "titulo": "Receita em cardápio vigente",
       "plataforma": "and",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "12-guia-do-cardapio-e-receitas"
     },
     {
       "rf": "RF-ALI-RECEITA-005",
       "cenario": "C02",
       "titulo": "Receita em cardápio vigente",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "12-guia-do-cardapio-e-receitas"
     },
     {
       "rf": "RF-ALI-RECEITA-005",
@@ -2395,14 +2443,16 @@
       "cenario": "C01",
       "titulo": "Ingrediente em colher de sopa",
       "plataforma": "and",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "12-guia-do-cardapio-e-receitas"
     },
     {
       "rf": "RF-ALI-RECEITA-008",
       "cenario": "C01",
       "titulo": "Ingrediente em colher de sopa",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "12-guia-do-cardapio-e-receitas"
     },
     {
       "rf": "RF-ALI-RECEITA-008",
@@ -2958,14 +3008,16 @@
       "cenario": "C04",
       "titulo": "Cadastrar a partir da busca",
       "plataforma": "and",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "11-codigo-de-barras-e-escolhidos"
     },
     {
       "rf": "RF-ALI-DIARIO-003",
       "cenario": "C04",
       "titulo": "Cadastrar a partir da busca",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "11-codigo-de-barras-e-escolhidos"
     },
     {
       "rf": "RF-ALI-DIARIO-003",
@@ -3025,14 +3077,16 @@
       "cenario": "C03",
       "titulo": "Digitar o código",
       "plataforma": "and",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "11-codigo-de-barras-e-escolhidos"
     },
     {
       "rf": "RF-ALI-DIARIO-004",
       "cenario": "C03",
       "titulo": "Digitar o código",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "11-codigo-de-barras-e-escolhidos"
     },
     {
       "rf": "RF-ALI-DIARIO-004",
@@ -3047,14 +3101,16 @@
       "cenario": "C04",
       "titulo": "Produto não encontrado",
       "plataforma": "and",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "11-codigo-de-barras-e-escolhidos"
     },
     {
       "rf": "RF-ALI-DIARIO-004",
       "cenario": "C04",
       "titulo": "Produto não encontrado",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "11-codigo-de-barras-e-escolhidos"
     },
     {
       "rf": "RF-ALI-DIARIO-004",
@@ -3069,14 +3125,16 @@
       "cenario": "C05",
       "titulo": "Dependente com conta",
       "plataforma": "and",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "16-codigo-de-barras-do-dependente"
     },
     {
       "rf": "RF-ALI-DIARIO-004",
       "cenario": "C05",
       "titulo": "Dependente com conta",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "16-codigo-de-barras-do-dependente"
     },
     {
       "rf": "RF-ALI-DIARIO-005",
@@ -3091,7 +3149,8 @@
       "cenario": "C01",
       "titulo": "Registrar porções de uma receita",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "07-receita-no-diario-e-dependente"
     },
     {
       "rf": "RF-ALI-DIARIO-005",
@@ -3114,7 +3173,8 @@
       "cenario": "C02",
       "titulo": "Receita na lista de busca, com adição rápida",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "07-receita-no-diario-e-dependente"
     },
     {
       "rf": "RF-ALI-DIARIO-005",
@@ -3137,7 +3197,8 @@
       "cenario": "C03",
       "titulo": "A receita muda depois",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "07-receita-no-diario-e-dependente"
     },
     {
       "rf": "RF-ALI-DIARIO-005",
@@ -3160,7 +3221,8 @@
       "cenario": "C01",
       "titulo": "Comi o planejado",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "07-receita-no-diario-e-dependente"
     },
     {
       "rf": "RF-ALI-DIARIO-006",
@@ -3183,7 +3245,8 @@
       "cenario": "C02",
       "titulo": "Comi diferente",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "07-receita-no-diario-e-dependente"
     },
     {
       "rf": "RF-ALI-DIARIO-006",
@@ -3206,7 +3269,8 @@
       "cenario": "C03",
       "titulo": "Sem cardápio para a refeição",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "07-receita-no-diario-e-dependente"
     },
     {
       "rf": "RF-ALI-DIARIO-006",
@@ -3229,7 +3293,8 @@
       "cenario": "C04",
       "titulo": "Membro sem meta",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "07-receita-no-diario-e-dependente"
     },
     {
       "rf": "RF-ALI-DIARIO-006",
@@ -3536,7 +3601,8 @@
       "cenario": "C01",
       "titulo": "Responsável registra para o dependente",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "07-receita-no-diario-e-dependente"
     },
     {
       "rf": "RF-ALI-DIARIO-011",
@@ -3551,7 +3617,8 @@
       "cenario": "C02",
       "titulo": "Adulto vê o diário de outro adulto",
       "plataforma": "and",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "10-outro-adulto-e-dependente-com-conta"
     },
     {
       "rf": "RF-ALI-DIARIO-011",
@@ -3573,7 +3640,8 @@
       "cenario": "C03",
       "titulo": "Dependente com conta vê só o próprio",
       "plataforma": "and",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "10-outro-adulto-e-dependente-com-conta"
     },
     {
       "rf": "RF-ALI-DIARIO-011",
@@ -3595,7 +3663,8 @@
       "cenario": "C04",
       "titulo": "Outro adulto da família",
       "plataforma": "and",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "10-outro-adulto-e-dependente-com-conta"
     },
     {
       "rf": "RF-ALI-DIARIO-011",
@@ -3641,14 +3710,16 @@
       "cenario": "C02",
       "titulo": "Nutriente com dado parcial",
       "plataforma": "and",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "11-codigo-de-barras-e-escolhidos"
     },
     {
       "rf": "RF-ALI-DIARIO-012",
       "cenario": "C02",
       "titulo": "Nutriente com dado parcial",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "11-codigo-de-barras-e-escolhidos"
     },
     {
       "rf": "RF-ALI-DIARIO-012",
@@ -3924,7 +3995,8 @@
       "cenario": "C01",
       "titulo": "Refeição abaixo da faixa",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "07-receita-no-diario-e-dependente"
     },
     {
       "rf": "RF-ALI-DIARIO-016",
@@ -3947,7 +4019,8 @@
       "cenario": "C02",
       "titulo": "Ajustar a refeição",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "07-receita-no-diario-e-dependente"
     },
     {
       "rf": "RF-ALI-DIARIO-016",
@@ -3970,7 +4043,8 @@
       "cenario": "C03",
       "titulo": "Sem meta de calorias",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "07-receita-no-diario-e-dependente"
     },
     {
       "rf": "RF-ALI-DIARIO-016",
@@ -3985,14 +4059,16 @@
       "cenario": "C01",
       "titulo": "Juntar e registrar",
       "plataforma": "and",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "11-codigo-de-barras-e-escolhidos"
     },
     {
       "rf": "RF-ALI-DIARIO-017",
       "cenario": "C01",
       "titulo": "Juntar e registrar",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "11-codigo-de-barras-e-escolhidos"
     },
     {
       "rf": "RF-ALI-DIARIO-017",
@@ -4007,14 +4083,16 @@
       "cenario": "C02",
       "titulo": "Desistir",
       "plataforma": "and",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "11-codigo-de-barras-e-escolhidos"
     },
     {
       "rf": "RF-ALI-DIARIO-017",
       "cenario": "C02",
       "titulo": "Desistir",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "11-codigo-de-barras-e-escolhidos"
     },
     {
       "rf": "RF-ALI-DIARIO-017",
@@ -4637,7 +4715,8 @@
       "cenario": "C01",
       "titulo": "Responsável define a meta",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "07-receita-no-diario-e-dependente"
     },
     {
       "rf": "RF-ALI-MACRO-002",
@@ -4652,7 +4731,8 @@
       "cenario": "C02",
       "titulo": "Outro adulto da família",
       "plataforma": "and",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "10-outro-adulto-e-dependente-com-conta"
     },
     {
       "rf": "RF-ALI-MACRO-002",
@@ -4674,7 +4754,8 @@
       "cenario": "C03",
       "titulo": "Dependente com conta vinculada",
       "plataforma": "and",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "10-outro-adulto-e-dependente-com-conta"
     },
     {
       "rf": "RF-ALI-MACRO-002",
@@ -4771,7 +4852,8 @@
       "cenario": "C01",
       "titulo": "Remoção",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "09-aprovar-o-cardapio-e-remover-a-meta"
     },
     {
       "rf": "RF-ALI-MACRO-005",
@@ -5419,7 +5501,8 @@
       "cenario": "C01",
       "titulo": "Responsável define",
       "plataforma": "and",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "10-outro-adulto-e-dependente-com-conta"
     },
     {
       "rf": "RF-ALI-RESTRICAO-003",
@@ -5441,7 +5524,8 @@
       "cenario": "C02",
       "titulo": "Outro adulto da família",
       "plataforma": "and",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "10-outro-adulto-e-dependente-com-conta"
     },
     {
       "rf": "RF-ALI-RESTRICAO-003",
