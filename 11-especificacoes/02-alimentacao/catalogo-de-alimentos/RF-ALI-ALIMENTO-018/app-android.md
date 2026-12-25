@@ -1,8 +1,8 @@
 ---
 id: ESP-RF-ALI-ALIMENTO-018-app-android
-status: a fazer   # a fazer | em implementação | implementada | a atualizar | obsoleta
+status: em implementação   # a fazer | em implementação | implementada | a atualizar | obsoleta
 prontidao: pronta   # gerado
-responsavel: 
+responsavel: thread Levar os itens da alimentação ao Android
 rf: RF-ALI-ALIMENTO-018
 componente: app-android
 deriva_de: [01-requisitos-funcionais/02-alimentacao/capacidades/catalogo-de-alimentos/historias-de-usuario, 10-revisoes-de-requisitos/02-alimentacao]
@@ -277,4 +277,5 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-24 | base alterada | Contrato `codigo/contratos/nutrition/queries/GetFood.v1.json` (03cf7f9e→2a65da75) |
 | 2026-12-24 | base alterada | Tela `alimentacao/Alimentos` (91b890bb→cab9c0f0) |
 | 2026-12-24 | base alterada | Contrato `codigo/contratos/nutrition/commands/CreateCompositeFood.v1.json` (aedf88d3→cd133b7c); Contrato `codigo/contratos/nutrition/commands/UpdateCompositeFood.v1.json` (e9ad2884→28d1b8e2); Contrato `codigo/contratos/nutrition/queries/GetFood.v1.json` (2a65da75→73d0541b) |
+| 2026-12-24 | status a fazer → em implementação | thread Levar os itens da alimentação ao Android |
 | 2026-12-25 | base alterada | RN `RN-ALI-ALIMENTO-020` (novo); RN `RN-ALI-ALIMENTO-021` (novo); Tela `alimentacao/Alimentos` (cab9c0f0→93d74113) |
