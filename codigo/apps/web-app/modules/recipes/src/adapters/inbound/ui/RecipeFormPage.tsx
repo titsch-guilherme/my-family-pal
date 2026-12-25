@@ -25,7 +25,7 @@ import {
 } from '../../../domain/recipe.ts';
 import { commandErrorText } from './error-text.ts';
 import { foodAmount, groupName, ingredientMeasures, ingredientMeta, kcal, measureOption, num, weeksText } from './format.ts';
-import { storedQuantity, typedQuantity, useFoodUnits } from './food-units.ts';
+import { plainMeasureBase, storedQuantity, typedQuantity, useFoodUnits, useUnitsChange } from './food-units.ts';
 import { PlusIcon, SearchIcon } from './icons.tsx';
 import { Loading, RecipeBar } from './RecipeBar.tsx';
 import { clearDraft, loadDraft, saveDraft } from './recipe-draft.ts';
@@ -327,11 +327,16 @@ function QuantityForm(props: { readonly food: FoodDetail; readonly editing: Reci
   const unit = food.state === 'liquid' ? 'mL' : 'g';
   const measures = ingredientMeasures(food);
   const preferred = editing?.measureId ?? food.defaultMeasureId ?? (unit === 'mL' ? 'milliliter' : 'gram');
-  const [measureId, setMeasureId] = useState(measures.some((m) => m.measureId === preferred) ? preferred : measures[0]!.measureId);
-  useFoodUnits();
+  const initialMeasure = measures.some((m) => m.measureId === preferred) ? preferred : measures[0]!.measureId;
+  const [measureId, setMeasureId] = useState(initialMeasure);
   // Grams and millilitres are typed in oz and fl oz in US, and kept in g and mL (RN-ALI-ALIMENTO-011).
   const initialText = editing ? num(typedQuantity(editing.quantity, editing.measureId), 2) : '';
   const [quantity, setQuantity] = useState(initialText);
+  useUnitsChange(() => {
+    if (!plainMeasureBase(measureId)) return;
+    setQuantity(initialText);
+    setMeasureId(initialMeasure);
+  });
   const [flexible, setFlexible] = useState(editing?.flexible === true);
   // An ingredient without calories does not help with any target (RN-ALI-RECEITA-014).
   const canFlex = food.per100.kcal > 0;

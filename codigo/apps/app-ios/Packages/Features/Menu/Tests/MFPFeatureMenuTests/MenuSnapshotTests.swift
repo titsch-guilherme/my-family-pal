@@ -17,7 +17,7 @@ import UIKit
 
     private func semana(_ id: String, _ m: MenuWeekModel) async throws {
         try await Captura.gravar(id, moldura: .destino) {
-            MenuWeekView(model: m, sectionNav: Captura.abas(0), snackbar: snackbar, onAdjust: { _ in }, onLink: { _ in })
+            MenuWeekView(model: m, sectionNav: Captura.abas(1), snackbar: snackbar, onAdjust: { _ in }, onLink: { _ in })
         }
     }
 
@@ -55,7 +55,12 @@ import UIKit
     func cardapioRascunho() async throws { try await semana("cardapio-rascunho", await MenuWorld().withDraft().week(nextWeek)) }
 
     @Test("[RF-ALI-CARDAPIO-009] cardapio-avisos")
-    func cardapioAvisos() async throws { try await semana("cardapio-avisos", await MenuWorld().withDraft().week(nextWeek)) }
+    func cardapioAvisos() async throws {
+        // Prototype Cardapio `avisos`: the warning stack open.
+        let m = await MenuWorld().withDraft().week(nextWeek)
+        m.warningsOpen = true
+        try await semana("cardapio-avisos", m)
+    }
 
     @Test("[RF-ALI-CARDAPIO-005] cardapio-aprovar")
     func cardapioAprovar() async throws {

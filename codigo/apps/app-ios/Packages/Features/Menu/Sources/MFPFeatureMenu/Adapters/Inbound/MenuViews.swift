@@ -116,7 +116,12 @@ struct MenuWeekView: View {
             }
         }
         if !s.generating, let menu, !s.past, s.context.canEdit {
-            ForEach(warningViews(menu.warnings, context: s.context)) { v in warningBanner(v, s) }
+            // RN-ALI-CARDAPIO-015: two or more warnings fold into one (BannerStack), each with "Fechar aviso".
+            MfpBannerStack(warningViews(menu.warnings, context: s.context),
+                           more: { $0 == 1 ? T.menuOneMoreWarning : T.menuMoreWarnings(String($0)) }, less: T.menuFewerWarnings,
+                           expanded: model.warningsOpen) { v in
+                warningBanner(v, s)
+            }
         }
         if s.generating {
             Panel {
@@ -125,6 +130,7 @@ struct MenuWeekView: View {
                 Note(generatingBody(s, menu: menu, extras: model.extras))
             }
         } else {
+            Group {
             switch s.menu {
             case .loading: EmptyView()
             case .failed: MenuLoadError { Task { await model.retryWeek() } }
@@ -139,6 +145,10 @@ struct MenuWeekView: View {
                 }
             case .ready(.some(let menu)): body(s, menu)
             }
+            }
+            // RF-ALI-CARDAPIO-008 C03: swiping the week changes it, as the arrows of the header.
+            .mfpSwipePages(onPrevious: { Task { await model.goWeek(s.weekStart.adding(weeks: -1)) } },
+                           onNext: { Task { await model.goWeek(s.weekStart.adding(weeks: 1)) } })
         }
     }
 
@@ -166,7 +176,8 @@ struct MenuWeekView: View {
     }
 
     private func warningBanner(_ v: WarningView, _ s: MenuWeekModel.State) -> some View {
-        MfpBanner(v.body, title: v.title, tone: .warning, glyph: MenuGlyph.warning, onDismiss: nil) {
+        MfpBanner(v.body, title: v.title, tone: .warning, glyph: MenuGlyph.warning,
+                  onDismiss: { Task { await model.dismissWarning(codes: v.codes) } }, dismissLabel: T.menuCloseWarning) {
             if let onLink {
                 // The actions wrap, 8 apart (prototype Cardapio, `avisos`): side by side from medium, one under the other
                 // when they do not fit.
@@ -227,7 +238,8 @@ struct MenuWeekView: View {
         case .generate: GenerateSheet(model: model, state: s, menu: menu, snackbar: snackbar)
         case .repeatWeek:
             MfpContainedSheet(T.menuRepeatWhichWeek, closeLabel: T.commonClose, onDismiss: { model.sheet = nil }) {
-                // mfp-list, 8 apart: the weeks before the one on screen, the current week included (DIV-206).
+                // mfp-list, 8 apart: the four weeks before the one on screen, the current week included, so next week
+                // repeats this one (DIV-206, as the web and the prototype Cardapio `duplicarSemana`).
                 VStack(spacing: MfpSpace.s2) {
                     switch model.pastWeeks {
                     case .loading: MenuLoading(shape: .list)

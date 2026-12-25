@@ -104,6 +104,9 @@ class MenuWorld(persona: FakeMenuPersona = FakeMenuPersona.Adult, service: (Menu
     /** The next week generated as a draft (the web's `stateWithDraft`). */
     fun withDraft() = apply { runBlocking { gateway.generateMenu("familia-exemplo", NEXT_WEEK, replaceExisting = false, includeLateSnack = false) } }
 
+    /** Saturday's meals with flexible ingredients (the web's `flexible` persona). */
+    fun withFlexible() = apply { state.withFlexible() }
+
     fun menu(weekStart: LocalDate) = state.menus[weekStart]
     fun meal(date: LocalDate, meal: Meal): MenuMeal? = state.menus[com.myfamilypal.feature.menu.domain.MenuRules.mondayOf(date)]?.meals?.firstOrNull { it.date == date && it.meal == meal }
 }

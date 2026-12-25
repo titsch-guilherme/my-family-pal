@@ -235,7 +235,7 @@ internal fun CopyMealSheet(
         } else MfpList {
             // One list, as the prototype `copiarRefeicao` (.mfp-list, 8 dp between the items).
             when (sources) {
-                Load.Loading -> FoodsLoading()
+                Load.Loading -> FoodsLoading(what = stringResource(R.string.nav_diary))
                 is Load.Failed -> Unit
                 is Load.Ready -> sources.value.forEach { s ->
                     val names = s.entries.mapIndexed { i, e -> if (i == 0) e.name else FoodsFormat.lower(e.name) }.joinToString(", ")
