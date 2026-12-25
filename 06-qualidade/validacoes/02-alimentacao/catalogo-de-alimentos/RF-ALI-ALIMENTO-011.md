@@ -65,7 +65,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C02 Unidade imperial | and | unidade | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/RfAliAlimento011UnidadesTest.kt` | Local (JVM, Gradle) | E4 | passou |
 | C02 Unidade imperial | and | screenshot (Roborazzi) | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/capturas/FoodsScreenshotTest.kt` | Local (JVM, Gradle) | E4 | passou |
 | C02 Unidade imperial | ios | — | N/A — o app ainda não tem a configuração de unidades (DEC-114) | — | — | — |
-| C02 Unidade imperial | web | componente | `codigo/apps/web-app/modules/foods/tests/rf-ali-alimento-011-unidades.test.tsx` | Local (Vitest) | E9 | passou |
+| C02 Unidade imperial | web | componente | `codigo/apps/web-app/modules/foods/tests/rf-ali-alimento-011-unidades.test.tsx` | Local (Vitest) | E10 | passou |
 | C02 Unidade imperial | web | screenshot (Chromium) | `06-qualidade/auditorias-de-desenvolvimento/02-alimentacao/roteiro-de-captura.json` | Local (Chromium) | E5 | passou |
 
 ## 2. Execuções
@@ -82,6 +82,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E6 | 2026-12-25 | `cf77dff3` | Local (Vitest, nuvem) | passou | PR titsch-guilherme/my-family-pal#747; campos que começam vazios (DIV-1958): foods 237, recipes 65, menu 112, teclado 16 |
 | E7 | 2026-12-25 | `719c798e` | Local (Vitest, nuvem) | passou | PR titsch-guilherme/my-family-pal#747, correção da revisão: só o número digitado na unidade que mudou é limpo; foods 239, recipes 65, menu 112, teclado 16 |
 | E9 | 2026-12-25 | `fc03f00e` | Local (Vitest, nuvem) | passou | PR titsch-guilherme/my-family-pal#759; o limite de 10.000 vale para a quantidade guardada; foods 242, recipes 66, menu 112, teclado 16 |
+| E10 | 2026-12-25 | `fa7af781` | Local (Vitest, nuvem) | passou | PR titsch-guilherme/my-family-pal#759, correção da revisão: a quantidade entra no campo sem separador de milhar; foods 242, recipes 67, menu 112, teclado 16 |
 
 ## 3. RNF verificados junto
 
