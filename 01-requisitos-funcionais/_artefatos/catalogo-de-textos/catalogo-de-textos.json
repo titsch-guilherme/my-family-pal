@@ -8843,6 +8843,24 @@
         "web:menu"
       ]
     },
+    "menu.targetMet": {
+      "en-US": "Target met",
+      "pt-BR": "Meta atendida",
+      "destinos": [
+        "android:menu",
+        "web:menu"
+      ],
+      "nota": "RN-ALI-CARDAPIO-005 (rodada r28 do módulo 02, DEC-1954)."
+    },
+    "menu.macroMet": {
+      "en-US": "Met",
+      "pt-BR": "Atendido",
+      "destinos": [
+        "android:menu",
+        "web:menu"
+      ],
+      "nota": "RN-ALI-CARDAPIO-005 (rodada r28 do módulo 02, DEC-1954)."
+    },
     "menu.memberCoverage": {
       "en-US": "{name}: {percent}% of target",
       "pt-BR": "{name}: {percent}% da meta",
@@ -9294,6 +9312,7 @@
       "destinos": [
         "android:foods",
         "android:menu",
+        "android:recipes",
         "web:foods",
         "web:recipes",
         "web:menu",
@@ -9308,6 +9327,7 @@
       "destinos": [
         "android:foods",
         "android:menu",
+        "android:recipes",
         "web:foods",
         "web:recipes",
         "web:menu",
@@ -9322,6 +9342,7 @@
       "destinos": [
         "android:foods",
         "android:menu",
+        "android:recipes",
         "web:foods",
         "web:recipes",
         "web:menu",
@@ -9335,6 +9356,7 @@
       "destinos": [
         "android:foods",
         "android:menu",
+        "android:recipes",
         "web:foods",
         "web:recipes",
         "web:menu",
@@ -14654,6 +14676,29 @@
       ],
       "nota": "Cardápio semanal (módulo 02), implementação do web-app (DEC-104)."
     },
+    "menu.targetChangedTitle": {
+      "en-US": "{name}'s target changed",
+      "pt-BR": "A meta de {name} mudou",
+      "parametros": [
+        "name"
+      ],
+      "destinos": [
+        "android:menu",
+        "ios:menu",
+        "web:menu"
+      ],
+      "nota": "RF-ALI-MACRO-004 C02 (rodada r27 do módulo 02)."
+    },
+    "menu.targetChangedBody": {
+      "en-US": "The servings in this draft use the previous target. Generate the menu again to use the new one.",
+      "pt-BR": "As porções deste rascunho usam a meta anterior. Gere o cardápio de novo para usar a nova.",
+      "destinos": [
+        "android:menu",
+        "ios:menu",
+        "web:menu"
+      ],
+      "nota": "RF-ALI-MACRO-004 C02 (rodada r27 do módulo 02)."
+    },
     "menu.targetNotMetTitle": {
       "en-US": "{name}'s {macro} target not met",
       "pt-BR": "Meta de {macro} de {name} não atendida",
@@ -14706,25 +14751,6 @@
         "web:menu"
       ],
       "nota": "Cardápio semanal (módulo 02), implementação do web-app (DEC-104)."
-    },
-    "menu.targetChangedTitle": {
-      "en-US": "{name}'s target changed",
-      "pt-BR": "A meta de {name} mudou",
-      "parametros": [
-        "name"
-      ],
-      "destinos": [
-        "ios:menu"
-      ],
-      "nota": "RF-ALI-MACRO-004 C02: aviso do cardápio em rascunho."
-    },
-    "menu.targetChangedBody": {
-      "en-US": "The servings in this draft use the previous target. Generate the menu again to use the new one.",
-      "pt-BR": "As porções deste rascunho usam a meta anterior. Gere o cardápio de novo para usar a nova.",
-      "destinos": [
-        "ios:menu"
-      ],
-      "nota": "RF-ALI-MACRO-004 C02: aviso do cardápio em rascunho."
     },
     "menu.noTargetsTitle": {
       "en-US": "Nobody in the family has a target",

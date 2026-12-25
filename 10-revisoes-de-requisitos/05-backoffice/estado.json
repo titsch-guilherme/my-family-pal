@@ -7623,6 +7623,63 @@
           "revisor": "Guilherme",
           "decisao": "aprovado",
           "classe": "mecanica",
+          "regra": "DEC-1953: textos do cenário aprovado RF-ALI-MACRO-004 C02",
+          "divergencias": [
+            "DIV-1946"
+          ],
+          "hash": "9d19df33851b799f",
+          "hash_anterior": "698965f17b84887b",
+          "feedback": "correção mecânica (DEC-1953: textos do cenário aprovado RF-ALI-MACRO-004 C02); DIV-1946"
+        },
+        {
+          "rodada": "2026-12-24-r41",
+          "data": "2026-12-25",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-1954: textos do protótipo aprovado Cardapio, semanaAtendida",
+          "divergencias": [
+            "DIV-1947"
+          ],
+          "hash": "2c2c05f534193404",
+          "hash_anterior": "9d19df33851b799f",
+          "feedback": "correção mecânica (DEC-1954: textos do protótipo aprovado Cardapio, semanaAtendida); DIV-1947"
+        },
+        {
+          "rodada": "2026-12-24-r41",
+          "data": "2026-12-25",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-1953 e DEC-1954: textos dos cenários e do protótipo aprovados",
+          "divergencias": [
+            "DIV-1946",
+            "DIV-1947"
+          ],
+          "hash": "fe072b0effd1b080",
+          "hash_anterior": "d994b7525ec68171",
+          "feedback": "correção mecânica (DEC-1953 e DEC-1954: textos dos cenários e do protótipo aprovados); DIV-1946, DIV-1947"
+        },
+        {
+          "rodada": "2026-12-24-r41",
+          "data": "2026-12-25",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-003: vale a RN-ALI-ALIMENTO-011 aprovada; nenhum texto muda, só o destino",
+          "divergencias": [
+            "DIV-1958"
+          ],
+          "hash": "5aff68a5569af689",
+          "hash_anterior": "fe072b0effd1b080",
+          "feedback": "correção mecânica (DEC-003: vale a RN-ALI-ALIMENTO-011 aprovada; nenhum texto muda, só o destino); DIV-1958"
+        },
+        {
+          "rodada": "2026-12-24-r41",
+          "data": "2026-12-25",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
           "regra": "DEC-054: vale o RF aprovado",
           "divergencias": [
             "DIV-1991"
@@ -7637,7 +7694,7 @@
       "data": "2026-12-25",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "53f8ed72f44b04dc"
+      "hash": "5aff68a5569af689"
     },
     "CT:RF-BKO-MCPMEM-001": {
       "tipo": "CT",

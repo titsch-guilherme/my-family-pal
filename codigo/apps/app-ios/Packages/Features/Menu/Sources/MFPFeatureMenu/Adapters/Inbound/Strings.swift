@@ -128,12 +128,12 @@ enum T {
     static var menuNoMenuToday: String { pick("Ainda não há cardápio para hoje.", "There is no menu for today yet.") }
     static var menuOpenWeek: String { pick("Ver a semana", "See the week") }
     static var menuTodayMenu: String { pick("Cardápio de hoje", "Today's menu") }
+    static func menuTargetChangedTitle(_ name: String) -> String { pick("A meta de \(name) mudou", "\(name)'s target changed") }
+    static var menuTargetChangedBody: String { pick("As porções deste rascunho usam a meta anterior. Gere o cardápio de novo para usar a nova.", "The servings in this draft use the previous target. Generate the menu again to use the new one.") }
     static func menuTargetNotMetTitle(_ macro: String, _ name: String) -> String { pick("Meta de \(macro) de \(name) não atendida", "\(name)'s \(macro) target not met") }
     static func menuTargetNotMetBody(_ macro: String, _ name: String, _ percent: String, _ day: String) -> String { pick("A meta de \(macro) de \(name) ficou em \(percent)% em \(day).", "\(name)'s \(macro) target was at \(percent)% on \(day).") }
     static var menuTargetNotMetHint: String { pick("Cadastre mais receitas ou ajuste a meta.", "Add more recipes or adjust the target.") }
     static func menuMoreDaysNotMet(_ count: String) -> String { pick("Mais \(count) dias com meta fora da faixa.", "\(count) more days with a target out of range.") }
-    static func menuTargetChangedTitle(_ name: String) -> String { pick("A meta de \(name) mudou", "\(name)'s target changed") }
-    static var menuTargetChangedBody: String { pick("As porções deste rascunho usam a meta anterior. Gere o cardápio de novo para usar a nova.", "The servings in this draft use the previous target. Generate the menu again to use the new one.") }
     static var menuNoTargetsTitle: String { pick("Ninguém da família tem meta", "Nobody in the family has a target") }
     static var menuNoTargetsBody: String { pick("O cardápio usa 1 porção para cada um e não há cobertura a calcular.", "The menu uses 1 serving for everyone and there is no coverage to compute.") }
     static var menuSetTargets: String { pick("Metas diárias de macros", "Daily macro targets") }

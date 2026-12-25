@@ -155,6 +155,20 @@ describe('RF-ALI-ALIMENTO-011 Alimento líquido em mililitros', () => {
     expect((await field('Quanto?')).value).toBe('');
   });
 
+  it('[RF-ALI-ALIMENTO-011] C02 Unidade imperial - o limite da quantidade vale em gramas, não no número digitado em oz', async () => {
+    await useUnits();
+    await renderFoods('/diary/targets/daily');
+    await click('Adicionar alimento');
+    type('Buscar alimento', 'Maçã');
+    await click(/^Maçã/);
+    await field('Quanto?');
+    fireEvent.change(screen.getByRole('combobox', { name: 'Medida' }), { target: { value: 'gram' } });
+    // 400 oz are 11,340 g, above the 10,000 the service takes.
+    type('Quanto?', '400');
+    await click('Adicionar');
+    expect(await screen.findByText('Informe uma quantidade maior que 0.')).toBeTruthy();
+  });
+
   it('[RF-ALI-ALIMENTO-011] C02 Unidade imperial - a preferência que chega ao escolher um alimento mantém a quantidade em fatias', async () => {
     const state = createFakeFoodsState();
     state.family.push(extraFood({ foodId: 'broa', name: 'Broa da feira', measures: [{ kind: 'slice', measureId: 'medida-fatia', name: 'fatia', baseAmount: 40 }] }));

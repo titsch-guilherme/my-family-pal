@@ -1963,6 +1963,33 @@
    "como_chegar": "Cardapio, estado `semanaFlexivel` do protótipo: Semana com ingredientes ajustados à meta de quem vê"
   },
   {
+   "id": "cardapio-semana-atendida",
+   "tela": "Cardapio",
+   "estado": "semanaAtendida",
+   "rfs": [
+    "RF-ALI-CARDAPIO-003"
+   ],
+   "criterios": [
+    "C01"
+   ],
+   "descricao": "Semana com a meta do dia atendida: selo e todos os macros com ✓",
+   "plataformas": [
+    "web",
+    "and",
+    "ios"
+   ],
+   "web": {
+    "rota": "menu?persona=atendida",
+    "tamanhos": [
+     "compact",
+     "medium",
+     "expanded",
+     "large"
+    ]
+   },
+   "como_chegar": "Cardapio, estado `semanaAtendida` do protótipo: Semana com a meta do dia atendida: selo e todos os macros com ✓"
+  },
+  {
    "id": "cardapio-vazio",
    "tela": "Cardapio",
    "estado": "vazio",
@@ -3514,10 +3541,12 @@
    ],
    "descricao": "Outra data escolhida no calendário: quinta-feira, 10 de dezembro",
    "plataformas": [
-    "web"
+    "web",
+    "and"
    ],
    "so_evidencia": [
-    "web"
+    "web",
+    "and"
    ],
    "web": {
     "rota": "diary",
@@ -3593,10 +3622,12 @@
    "descricao": "Dia da semana que vem, sem cardápio: o aviso com o atalho",
    "plataformas": [
     "web",
+    "and",
     "ios"
    ],
    "so_evidencia": [
     "web",
+    "and",
     "ios"
    ],
    "web": {
