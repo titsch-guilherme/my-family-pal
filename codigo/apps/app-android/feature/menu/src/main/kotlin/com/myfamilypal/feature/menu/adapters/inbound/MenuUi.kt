@@ -23,6 +23,8 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.pulltorefresh.PullToRefreshBox
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
@@ -298,6 +300,7 @@ internal fun SectionNav() {
 internal fun CollectEffects(effects: Flow<MenuEffect>, snackbar: SnackbarHostState) {
     val navigator = LocalMfpNavigator.current
     val context = LocalContext.current
+    val viewList by rememberUpdatedState(stringResource(R.string.shopping_view_list))
     LaunchedEffect(effects) {
         effects.collect { effect ->
             when (effect) {
@@ -308,7 +311,7 @@ internal fun CollectEffects(effects: Flow<MenuEffect>, snackbar: SnackbarHostSta
                     val text = noticeText(context.resources, effect.notice)
                     if (effect.notice is MenuNotice.Approved) {
                         // RF-ALI-COMPRAS-002 C01: approving fills the shopping list.
-                        val result = snackbar.showSnackbar(MfpSnackbarVisuals(text, actionLabel = context.getString(R.string.shopping_view_list)))
+                        val result = snackbar.showSnackbar(MfpSnackbarVisuals(text, actionLabel = viewList))
                         if (result == SnackbarResult.ActionPerformed) navigator.navigate(MfpRoute.ShoppingList)
                     } else {
                         snackbar.showSnackbar(text)
