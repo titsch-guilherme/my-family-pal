@@ -659,3 +659,55 @@ Cenário: Produto com dados ruins fica fora
 | C05 Mesmo código nas duas fontes | ali | — | — | — |
 | C06 Nome do produto em português | ali | — | — | — |
 | C07 Produto com dados ruins fica fora | ali | — | — | — |
+
+### RF-ALI-ALIMENTO-021 — Dividir o alimento composto em porções
+
+**Como** membro adulto, **quero** dizer quantas porções rende o que preparei com os ingredientes, **para** registrar a porção que comi em vez da panela inteira.
+
+- Origem: pedido do responsável em 2026-12-25, com as telas do Android: "adicionar um campo para definir quantas porções tem", "em vez de logar a panela, cadastrar que essa quantidade de ingredientes tem 5 porções". Completa o `RF-ALI-ALIMENTO-018`. Regras: `RN-ALI-ALIMENTO-023`, `RN-ALI-ALIMENTO-020`. Tela: `Alimentos` (estados `criarComposto`, com 1 porção, `criarCompostoPorcoes` e `criarCompostoErro`).
+
+```gherkin
+Cenário: Panela dividida em porções
+  Dado que "Marina" está cadastrando "Carne moída refogada" com ingredientes que somam 613,19 g e 865 kcal
+  Quando ela informa 5 em "Rende (porções)" e dá à porção o nome "1 porção"
+  Então a porção "1 porção (122,64 g)" tem 173 kcal
+  E "1 porção" vira a medida padrão do alimento
+
+Cenário: Registrar uma porção no diário
+  Dado o alimento composto "Carne moída refogada", que rende 5 porções
+  Quando "Guilherme" registra 1 porção dele no diário
+  Então o diário soma 173 kcal, e não as 865 kcal da panela inteira
+
+Cenário: Uma porção quando nada é informado
+  Quando "Marina" cadastra um alimento composto sem mexer em "Rende (porções)"
+  Então o campo está com 1
+  E a porção é a soma dos ingredientes
+
+Cenário: Mudar as porções de um alimento que já existe
+  Dado o alimento composto "Carne moída refogada", cadastrado com 1 porção e já registrado no diário
+  Quando "Marina" edita o alimento e informa 5 em "Rende (porções)"
+  Então a porção passa a ter 122,64 g e 173 kcal
+  E os registros do diário já feitos ficam como estavam
+
+Cenário: Número de porções inválido
+  Dado que "Marina" está cadastrando um alimento composto
+  Quando ela informa 0, 51 ou 2,5 em "Rende (porções)" e toca em "Salvar"
+  Então vê "Informe de 1 a 50 porções." no campo
+  E o alimento não é salvo
+
+Cenário: Só a parte da porção na lista de compras
+  Dado "Carne moída refogada", que rende 5 porções e leva 454 g de carne moída
+  Quando o cardápio aprovado usa 2 porções dela
+  Então a lista de compras conta dois quintos da carne moída
+```
+
+**Casos de teste**
+
+| Caso de teste | Unitário | Mockado | Screenshot | E2E |
+|---|---|---|---|---|
+| C01 Panela dividida em porções | ali | — | and, ios, web | and, ios, web |
+| C02 Registrar uma porção no diário | ali | — | — | and, ios, web |
+| C03 Uma porção quando nada é informado | ali | — | and, ios, web | — |
+| C04 Mudar as porções de um alimento que já existe | ali | — | — | and, ios, web |
+| C05 Número de porções inválido | ali | — | and, ios, web | and, ios, web |
+| C06 Só a parte da porção na lista de compras | ali | — | — | — |
