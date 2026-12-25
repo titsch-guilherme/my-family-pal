@@ -46,7 +46,7 @@ class MemoryBrandedStore implements BrandedCatalogLoadStore {
   failOn: string | undefined;
   async appliedVersion(shard: string) { return this.versions.get(shard); }
   async listStored(shard: string) {
-    return [...this.items].filter(([id]) => shardOf(id) === shard).map(([foodId, i]) => ({ foodId, itemHash: i.itemHash, origin: i.origin, active: i.data['active'] !== false }));
+    return [...this.items].filter(([id]) => shardOf(id) === shard).map(([itemId, i]) => ({ itemId, itemHash: i.itemHash, origin: i.origin, active: i.data['active'] !== false }));
   }
   #write({ item, itemHash }: HashedItem) {
     if (item.foodId === this.failOn) throw new Error('interrupted');

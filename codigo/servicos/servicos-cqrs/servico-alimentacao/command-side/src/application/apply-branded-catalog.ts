@@ -23,7 +23,7 @@ type Counts = { written: number; unchanged: number; deactivated: number; conflic
 
 async function applyShard(store: BrandedCatalogLoadStore, version: string, shard: string, items: ReadonlyArray<BrandedItem>): Promise<Counts> {
   const counts: Counts = { written: 0, unchanged: 0, deactivated: 0, conflicts: 0 };
-  const stored = new Map((await store.listStored(shard)).map((s) => [s.foodId, s]));
+  const stored = new Map((await store.listStored(shard)).map((s) => [s.itemId, s]));
   const fresh: HashedItem[] = [];
   for (const item of items) {
     const current = stored.get(item.foodId);
@@ -40,7 +40,7 @@ async function applyShard(store: BrandedCatalogLoadStore, version: string, shard
   // What is left in `stored` is not in the artifact any more.
   for (const s of stored.values()) {
     if (!s.active || s.origin === 'backoffice') continue;
-    await store.deactivate(s.foodId, version);
+    await store.deactivate(s.itemId, version);
     counts.deactivated++;
   }
   await store.setAppliedVersion(shard, version, counts);
