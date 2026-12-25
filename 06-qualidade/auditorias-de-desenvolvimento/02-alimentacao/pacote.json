@@ -355,7 +355,7 @@
     "TEXTO:targets.whoSees": "7852dc10e9c31ce3",
     "TEXTO:targets.whoSeesBody": "37e036ccdfcb84ee",
     "DADOS": "1f6483f6e29e58e5",
-    "ROTEIRO": "5bfecdb5e7e1a275",
+    "ROTEIRO": "69ac62e82afdd647",
     "TEXTO:common.back": "9e6fd4d0027fdbd6",
     "TEXTO:common.cancel": "79493de11dd68b32",
     "TEXTO:common.close": "4351bdcbe2a974a9",
@@ -571,8 +571,8 @@
     "TEXTO:diary.swapSuggested": "fe596f96ae34ae59",
     "TEXTO:nutrition.fluidOunces": "72bb983f25fa70b1",
     "TEXTO:nutrition.ounces": "63c090239718a5b0",
-    "TEXTO:nutrition.unitFlOz": "9546b6a6c78678ff",
-    "TEXTO:nutrition.unitOz": "3b76bf9c92fe9a67",
+    "TEXTO:nutrition.unitFlOz": "b9d1b9575d32e9a1",
+    "TEXTO:nutrition.unitOz": "2cf8740d360bd735",
     "TEXTO:health.unitKg": "8a1cc46c39f042c8",
     "TEXTO:health.unitLb": "0d6d6e074332650d",
     "TEXTO:data.offlineAction": "efa8fa0e60555cf4",
@@ -654,8 +654,8 @@
     "TEXTO:menu.flexibleInvalid": "b7a6c42974cde5b3",
     "TEXTO:menu.flexibleTotal": "847a9b31ebda539e",
     "TEXTO:menu.ownAmounts": "579d98344a57ba63",
-    "TEXTO:menu.targetChangedTitle": "d0140e6721ba1988",
-    "TEXTO:menu.targetChangedBody": "c01f84f7e086eeed",
+    "TEXTO:menu.targetChangedTitle": "1103ed3e83aa9fea",
+    "TEXTO:menu.targetChangedBody": "e59289418d9bbba1",
     "TEXTO:menu.macroMet": "ebe30b1a8a1fbfc0",
     "TEXTO:menu.targetMet": "3465b42733229f2a"
   },
@@ -9317,6 +9317,51 @@
       "sha": "e87e4b1ba",
       "de": "ab2a7ec92b5cb6fc",
       "para": "5bfecdb5e7e1a275"
+    },
+    {
+      "item": "TEXTO:menu.targetChangedBody",
+      "classe": "mecanica",
+      "ref": "DIV-1991",
+      "em": "2026-12-25T15:08:11",
+      "sha": "6e272b2c7",
+      "de": "c01f84f7e086eeed",
+      "para": "e59289418d9bbba1"
+    },
+    {
+      "item": "TEXTO:menu.targetChangedTitle",
+      "classe": "mecanica",
+      "ref": "DIV-1991",
+      "em": "2026-12-25T15:08:13",
+      "sha": "6e272b2c7",
+      "de": "d0140e6721ba1988",
+      "para": "1103ed3e83aa9fea"
+    },
+    {
+      "item": "TEXTO:nutrition.unitFlOz",
+      "classe": "mecanica",
+      "ref": "DIV-1991",
+      "em": "2026-12-25T15:08:14",
+      "sha": "6e272b2c7",
+      "de": "9546b6a6c78678ff",
+      "para": "b9d1b9575d32e9a1"
+    },
+    {
+      "item": "TEXTO:nutrition.unitOz",
+      "classe": "mecanica",
+      "ref": "DIV-1991",
+      "em": "2026-12-25T15:08:16",
+      "sha": "6e272b2c7",
+      "de": "3b76bf9c92fe9a67",
+      "para": "2cf8740d360bd735"
+    },
+    {
+      "item": "ROTEIRO",
+      "classe": "mecanica",
+      "ref": "DIV-1992",
+      "em": "2026-12-25T15:08:36",
+      "sha": "6e272b2c7",
+      "de": "5bfecdb5e7e1a275",
+      "para": "69ac62e82afdd647"
     }
   ]
 }
