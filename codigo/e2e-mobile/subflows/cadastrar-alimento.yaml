@@ -7,7 +7,17 @@ name: "cadastrar um alimento da família"
 - extendedWaitUntil:
     visible: "Adicionar|Cadastrar alimento"
     timeout: 30000
+- waitForAnimationToEnd
 - tapOn: "Adicionar|Cadastrar alimento"
+- waitForAnimationToEnd
+# Com a máquina ocupada o toque pode se perder: repete enquanto a lista estiver na tela.
+- repeat:
+    times: 2
+    while:
+      visible: "Buscar alimento"
+    commands:
+      - tapOn: "Adicionar|Cadastrar alimento"
+      - waitForAnimationToEnd
 - extendedWaitUntil:
     notVisible: "Buscar alimento"
     timeout: 15000
