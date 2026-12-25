@@ -7,7 +7,8 @@ import { perServing, round1, round2 } from '../../domain/recipe.ts';
 import { RESTRICTIONS, UNIVERSAL_MEASURES } from '../../domain/reference-names.generated.ts';
 import { RecipesError, type RecipesGateway } from '../../domain/recipes-gateway.ts';
 
-export type FakePersona = 'adult' | 'dependent' | 'emptyFamily';
+/** `flexible`: the curry with flexible chicken and rice, as in the prototype's `detalheFlexivel` (RF-ALI-RECEITA-012). */
+export type FakePersona = 'adult' | 'dependent' | 'emptyFamily' | 'flexible';
 
 const FAMILY = 'familia-guilherme';
 
@@ -32,7 +33,7 @@ const food = (foodId: string, name: string, per100: Macros, extra: Partial<FakeF
 
 export const FAKE_FOODS: FakeFood[] = [
   food('alimento-peito-de-frango', 'Peito de frango', { kcal: 165, proteinG: 31, carbsG: 0, fatG: 3.8 }, { nutrientsPer100: { fiber: 0, 'saturated-fat': 1, sodium: 74 } }),
-  food('alimento-arroz-branco-cru', 'Arroz branco cru', { kcal: 362, proteinG: 7, carbsG: 78, fatG: 0.6 }, { nutrientsPer100: { fiber: 1.6, 'saturated-fat': 0.2, sodium: 5 }, measures: [{ measureId: 'medida-xicara-arroz', kind: 'custom', name: 'xícara', baseAmount: 185 }] }),
+  food('alimento-arroz-branco-cru', 'Arroz branco cru', { kcal: 362, proteinG: 7, carbsG: 80, fatG: 0.5 }, { nutrientsPer100: { fiber: 1.6, 'saturated-fat': 0.2, sodium: 5 }, measures: [{ measureId: 'medida-xicara-arroz', kind: 'custom', name: 'xícara', baseAmount: 185 }], defaultMeasureId: 'medida-xicara-arroz' }),
   food('alimento-leite-de-coco', 'Leite de coco', { kcal: 190, proteinG: 2, carbsG: 3, fatG: 19 }, { state: 'liquid', nutrientsPer100: { fiber: 0.5, 'saturated-fat': 9, sodium: 15 }, measures: [{ measureId: 'medida-garrafa', kind: 'custom', name: 'garrafa', baseAmount: 200 }] }),
   food('alimento-creme-de-leite', 'Creme de leite', { kcal: 200, proteinG: 1, carbsG: 4, fatG: 12 }, { source: 'family', verified: false, allergens: ['milk'], nutrientsPer100: { fiber: 0, 'saturated-fat': 7.5, sodium: 40 }, measures: [{ measureId: 'medida-caixinha', kind: 'custom', name: 'caixinha', baseAmount: 200 }] }),
   food('alimento-cebola', 'Cebola', { kcal: 40, proteinG: 1.1, carbsG: 9, fatG: 0.1 }, { nutrientsPer100: { fiber: 1.7, 'saturated-fat': 0, sodium: 4 }, measures: [{ measureId: 'medida-cebola-grande', kind: 'large', baseAmount: 175 }] }),
@@ -152,6 +153,9 @@ export const FAKE_APP_RECIPES: AppRecipeDetail[] = [
   appRecipe('receita-cuscuz-de-milho-com-manteiga', 'Cuscuz de milho com manteiga', 4, ['breakfast'], kcal(230, 4, 38, 7), [grams('alimento-flocao-de-milho', 'Flocão de milho', 200, 720), grams('alimento-manteiga', 'Manteiga', 28, 200, ['milk'])]),
 ];
 
+const FLEXIBLE = ['alimento-peito-de-frango', 'alimento-arroz-branco-cru'];
+const flexibleCurry = (r: RecipeDetail): RecipeDetail => (r === CURRY ? { ...r, ingredients: r.ingredients.map((i) => (FLEXIBLE.includes(i.foodId) ? { ...i, flexible: true } : i)) } : r);
+
 export interface FakeRecipesState {
   appRecipes: AppRecipeDetail[];
   context: RecipesContext | null;
@@ -175,7 +179,7 @@ export function createFakeRecipesState(persona: FakePersona = 'adult'): FakeReci
       : { familyId: FAMILY, memberId: 'guilherme', displayName: 'Guilherme', canEdit: true };
   return {
     context,
-    recipes: persona === 'emptyFamily' ? [] : structuredClone(FAKE_RECIPES),
+    recipes: persona === 'emptyFamily' ? [] : structuredClone(persona === 'flexible' ? FAKE_RECIPES.map(flexibleCurry) : FAKE_RECIPES),
     foods: structuredClone(FAKE_FOODS),
     // The family of the prototype has the rice already (badge "Na família"), though its list does not show it: here the
     // button opens one of the four recipes of the list.
@@ -215,6 +219,7 @@ function computeIngredient(state: FakeRecipesState, input: RecipeInput['ingredie
     baseAmount,
     baseUnit: f.state === 'liquid' ? 'mL' : 'g',
     allergens: f.allergens ?? [],
+    ...(input.flexible && f.per100.kcal > 0 ? { flexible: true } : {}),
   };
 }
 
