@@ -8682,6 +8682,7 @@
       "destinos": [
         "android:recipes",
         "ios:recipes",
+        "web:foods",
         "web:recipes"
       ]
     },
@@ -9624,6 +9625,19 @@
       ],
       "nota": "Alimento composto (RF-ALI-ALIMENTO-018, RN-ALI-ALIMENTO-020; protótipo Alimentos, estado criarComposto). Android e iPhone entram no PR de cada plataforma."
     },
+    "foods.compositeServingsHelp": {
+      "en-US": "Each serving is the sum of the ingredients ({total}) divided by {count}: {amount}.",
+      "pt-BR": "Cada porção é a soma dos ingredientes ({total}) dividida por {count}: {amount}.",
+      "parametros": [
+        "total",
+        "count",
+        "amount"
+      ],
+      "destinos": [
+        "web:foods"
+      ],
+      "nota": "Porções do alimento composto (RF-ALI-ALIMENTO-021, RN-ALI-ALIMENTO-023; protótipo Alimentos, estados criarCompostoPorcoes e criarCompostoErro, rodada r30). Android e iPhone entram no PR de cada plataforma."
+    },
     "foods.compositeServing": {
       "en-US": "{serving} ({amount})",
       "pt-BR": "{serving} ({amount})",
@@ -10447,6 +10461,7 @@
       "destinos": [
         "android:recipes",
         "ios:recipes",
+        "web:foods",
         "web:recipes"
       ],
       "nota": "Receitas da família (módulo 02), implementação do web-app (DEC-103)."

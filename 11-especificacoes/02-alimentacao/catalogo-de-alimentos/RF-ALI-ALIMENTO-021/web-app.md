@@ -1,8 +1,8 @@
 ---
 id: ESP-RF-ALI-ALIMENTO-021-web-app
-status: a fazer   # a fazer | em implementação | implementada | a atualizar | obsoleta
+status: implementada   # a fazer | em implementação | implementada | a atualizar | obsoleta
 prontidao: pronta   # gerado
-responsavel: 
+responsavel: Definir porções no alimento composto
 rf: RF-ALI-ALIMENTO-021
 componente: web-app
 deriva_de: [01-requisitos-funcionais/02-alimentacao/capacidades/catalogo-de-alimentos/historias-de-usuario, 10-revisoes-de-requisitos/02-alimentacao]
@@ -147,6 +147,14 @@ Variante no código: prop `variant`/`size` (mesmos nomes das classes `mfp-<bloco
 - Alimentos: `.sx-qty`: gap 12px
 - Alimentos: `.sx-row`: gap 12px
 - Alimentos: `.sx-fab-space`: height 72px
+
+**Capturas esperadas** (capturar-web.cjs (quatro tamanhos); arquivo `web-<id>-<tamanho>[-escuro].png`; roteiro em `06-qualidade/auditorias-de-desenvolvimento/02-alimentacao/roteiro-de-captura.json`):
+
+| Captura | Tela e estado | Tamanhos | Observação |
+|---|---|---|---|
+| `alimentos-criar-composto` | Alimentos `criarComposto` | compact, medium, expanded, large | — |
+| `alimentos-criar-composto-porcoes` | Alimentos `criarCompostoPorcoes` | compact, medium, expanded, large | — |
+| `alimentos-criar-composto-erro` | Alimentos `criarCompostoErro` | compact, medium, expanded, large | — |
 
 **Decisões do responsável que valem aqui** ([registro de decisões](../../../../08-governanca/atas-e-decisoes/decisoes-de-implementacao.md); leia a linha inteira antes de implementar):
 
@@ -309,3 +317,6 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 |---|---|---|
 | 2026-12-25 | criada | gerada a partir do RF aprovado |
 | 2026-12-25 | base alterada | Contrato `codigo/contratos/nutrition/commands/CreateCompositeFood.v1.json` (cd133b7c→6bfc0bef); Contrato `codigo/contratos/nutrition/commands/UpdateCompositeFood.v1.json` (28d1b8e2→683d21d6); Contrato `codigo/contratos/nutrition/queries/GetFood.v1.json` (c549be9b→26b293bf) |
+| 2026-12-25 | status a fazer → em implementação | Definir porções no alimento composto |
+| 2026-12-25 | status em implementação → implementada |  |
+| 2026-12-25 | status implementada → implementada |  |
