@@ -5,6 +5,7 @@ import com.myfamilypal.core.config.AppConfig
 import com.myfamilypal.core.config.Environment
 import com.myfamilypal.core.networking.ApiClient
 import com.myfamilypal.core.networking.MfpHttpClient
+import com.myfamilypal.core.networking.ReadYourWrites
 import com.myfamilypal.core.testing.FakeSessionProvider
 import com.myfamilypal.feature.menu.adapters.outbound.HttpMenuGateway
 import io.ktor.client.engine.mock.MockEngine
@@ -38,7 +39,7 @@ class HttpMenuGatewayTest {
         try {
             for (language in listOf("pt-BR", "en-US")) {
                 Locale.setDefault(Locale.forLanguageTag(language))
-                val result = HttpMenuGateway(api).generateMenu("FAM-1", LocalDate.of(2026, 12, 21), replaceExisting = false, includeLateSnack = false)
+                val result = HttpMenuGateway(api, ReadYourWrites()).generateMenu("FAM-1", LocalDate.of(2026, 12, 21), replaceExisting = false, includeLateSnack = false)
                 assertIs<MfpResult.Success<List<String>>>(result)
                 assertEquals(language, Json.parseToJsonElement(sent).jsonObject.getValue("locale").jsonPrimitive.content)
             }

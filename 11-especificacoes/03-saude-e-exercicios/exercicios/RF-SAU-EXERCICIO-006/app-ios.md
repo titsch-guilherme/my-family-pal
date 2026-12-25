@@ -7,7 +7,7 @@ rf: RF-SAU-EXERCICIO-006
 componente: app-ios
 deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios/capacidades/exercicios/historias-de-usuario, 10-revisoes-de-requisitos/03-saude-e-exercicios]
 afeta: [app-ios]
-base: d4a20be5c97a1504
+base: 536b8927e4c4fd21
 atualizado: 2026-12-24
 ---
 
@@ -270,7 +270,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | RN | `RN-SAU-EXERCICIO-006` | `3f441f5421707e89` |
 | RN | `RN-SAU-EXERCICIO-007` | `c3b7a9aa285e8103` |
 | Contrato | `codigo/contratos/health/commands/DeleteWorkoutSession.v1.json` | `fb318efc16e94d88` |
-| Contrato | `codigo/contratos/health/commands/UpdateWorkoutSession.v1.json` | `c45b44340c17990e` |
+| Contrato | `codigo/contratos/health/commands/UpdateWorkoutSession.v1.json` | `ed5380d6d5534519` |
 | Contrato | `codigo/contratos/health/queries/ListPersonalRecords.v1.json` | `d93e8e249e338abd` |
 | Tela | `saude-e-exercicios/BibliotecaExercicios` | `74642d7f8267e7ab` |
 | Tela | `saude-e-exercicios/ResumoTreino` | `3cdc9d509be9fcc2` |
@@ -324,3 +324,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-24 | base alterada | Componente `Snackbar` (40edabe7→4043294f); Tela `saude-e-exercicios/BibliotecaExercicios` (4daa60d8→74642d7f) |
 | 2026-12-24 | base alterada | Tela `saude-e-exercicios/ResumoTreino` (caf2074f→e75713c9) |
 | 2026-12-24 | base alterada | Tela `saude-e-exercicios/ResumoTreino` (e75713c9→3cdc9d50) |
+| 2026-12-24 | base alterada | Contrato `codigo/contratos/health/commands/UpdateWorkoutSession.v1.json` (c45b4434→ed5380d6) |

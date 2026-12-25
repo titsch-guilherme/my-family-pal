@@ -198,7 +198,12 @@ async function fecharCookies(page, modo = 'recusar') {
   const falhas = [];
   for (const c of roteiro.capturas) {
     if (!(c.plataformas || []).includes('web') || (so && !so.has(c.id))) continue;
-    const web = c.web || {};
+    if (!c.web) {
+      // Item escrito antes da tela existir (DEC-1661): sem `web.rota`, a foto seria a da raiz do app, com o nome desta tela.
+      console.log(`- web-${c.id}: sem \`web\` no roteiro; não capturado`);
+      continue;
+    }
+    const web = c.web;
     for (const tam of web.tamanhos || ['compact', 'large']) {
       const [w, h] = TAMANHOS[tam];
       const ctx = await browser.newContext({

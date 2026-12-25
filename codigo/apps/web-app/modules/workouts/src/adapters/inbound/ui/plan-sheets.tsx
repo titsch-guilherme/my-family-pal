@@ -13,6 +13,7 @@ import type { ExerciseSummary, Household, Member, Muscle, SetTarget, Workout, Wo
 import { CloseIcon, DownIcon, EditIcon, ExerciseArt, LinkIcon, SearchIcon, SwapIcon, TrashIcon, UpIcon, keys } from './library-common.tsx';
 import { clock, dot, duration, equipment, exerciseMeta, list, lowerFirst, muscle, num, parseClock, parseNumber, setValue, target } from './library-format.ts';
 import { loadUnitLabel, shownLoad, storedLoad } from './load-unit.ts';
+import { parseSetTime, setTime } from './set-time.ts';
 import { t } from './texts.ts';
 
 const item = (extra = '') => listItemClass(false, `mfp-list-item--interactive ${extra}`.trim());
@@ -73,6 +74,12 @@ export function ExerciseActionsSheet(props: {
   );
 }
 
+/** How a field of the sheet shows and reads its value. */
+type FieldFormat = readonly [show: (v: number | undefined) => string, parse: (text: string) => number | undefined];
+const NUMBER_FIELD: FieldFormat = [setValue, parseNumber];
+/** "45 s", "1:30" (RN-SAU-EXECUCAO-017). */
+const TIME_FIELD: FieldFormat = [(v) => (v === undefined ? '' : setTime(v)), (text) => parseSetTime(text) ?? undefined];
+
 /** Targets of each set (reps or duration by the log type, optional load) and the rest; "Pronto" applies them. */
 export function SetsSheet(props: { readonly workout: Workout | null; readonly index: number; readonly exercises: ReadonlyArray<WorkoutExercise>; readonly onDone: (e: WorkoutExercise) => void; readonly onClose: () => void }) {
   const source = props.exercises[props.index];
@@ -98,11 +105,11 @@ export function SetsSheet(props: { readonly workout: Workout | null; readonly in
   // A set added or removed has no field left to compare, so the sheet cannot tell by itself.
   const changed = apply || rest !== clock(source.restSeconds) || sets.length !== source.sets.length || sets.some((s, i) => !sameSet(s, source.sets[i]!));
   const set = (i: number, patch: Partial<SetTarget>) => setSets((s) => s.map((x, j) => (j === i ? { ...x, ...patch } : x)));
-  const typed = (field: string, value: number | undefined, change: (v: number | undefined) => void) => ({
-    value: typing?.field === field ? typing.text : setValue(value),
+  const typed = (field: string, value: number | undefined, change: (v: number | undefined) => void, [show, parse] = NUMBER_FIELD) => ({
+    value: typing?.field === field ? typing.text : show(value),
     onChange: (ev: ChangeEvent<HTMLInputElement>) => {
       setTyping({ field, text: ev.target.value });
-      change(parseNumber(ev.target.value));
+      change(parse(ev.target.value));
     },
     onBlur: () => setTyping(null),
   });
@@ -123,7 +130,7 @@ export function SetsSheet(props: { readonly workout: Workout | null; readonly in
       <div className="tp-sets-sheet">
         <SetTable
           label={t.workouts.setsTable}
-          headers={{ index: t.health.colSet, values: [...(weighted ? [t.health.colWeightUnit(loadUnitLabel())] : []), byDuration ? t.health.colSeconds : t.health.colReps], done: t.workouts.colRemove }}
+          headers={{ index: t.health.colSet, values: [...(weighted ? [t.health.colWeightUnit(loadUnitLabel())] : []), byDuration ? t.session.timeColumn : t.health.colReps], done: t.workouts.colRemove }}
           {...(sets.length < 20 ? { addLabel: t.health.addSet } : {})}
           onAdd={() => setSets((s) => [...s, { ...(s[s.length - 1] ?? {}) }])}
         >
@@ -139,7 +146,7 @@ export function SetsSheet(props: { readonly workout: Workout | null; readonly in
               ) : null}
               <span className="mfp-set-row__value" role="cell">
                 {byDuration ? (
-                  <input className="mfp-set-row__input" aria-label={t.health.secondsOfSet(i + 1)} inputMode="numeric" {...typed(`${i}:seconds`, s.durationSeconds, (v) => set(i, { durationSeconds: v as number }))} />
+                  <input className="mfp-set-row__input" aria-label={t.session.timeOfSet(i + 1)} inputMode="text" {...typed(`${i}:seconds`, s.durationSeconds, (v) => set(i, { durationSeconds: v as number }), TIME_FIELD)} />
                 ) : (
                   <input className="mfp-set-row__input" aria-label={t.health.repsOfSet(i + 1)} inputMode="numeric" {...typed(`${i}:reps`, s.reps, (v) => set(i, { reps: v as number }))} />
                 )}

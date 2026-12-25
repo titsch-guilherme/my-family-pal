@@ -99,6 +99,7 @@ flowchart TB
 
   subgraph SH["mfp-shared"]
     P2["mfp-shared-dns<br/>zona apex my-family-pal.com, NS de dev, CAA,<br/>role mfp-dns-prod-writer"]
+    P3["mfp-shared-loads<br/>bucket das cargas grandes (ADR-0074),<br/>role mfp-load-publisher"]
   end
 
   subgraph MEMBERS["contas-membro (via StackSets)"]
