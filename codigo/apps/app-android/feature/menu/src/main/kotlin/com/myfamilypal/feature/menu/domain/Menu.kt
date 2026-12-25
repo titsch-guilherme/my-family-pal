@@ -1,5 +1,6 @@
 package com.myfamilypal.feature.menu.domain
 
+import com.myfamilypal.core.common.typedNumber
 import java.time.DayOfWeek
 import java.time.LocalDate
 import java.time.temporal.ChronoUnit
@@ -107,6 +108,9 @@ enum class WeekPosition { Earlier, Past, Current, Next, Later }
 /** Warning codes of the service (DEC-104), parsed. */
 sealed interface MenuWarning {
     data object NoTargets : MenuWarning
+
+    /** The member's target changed after the draft was planned (RN-ALI-MACRO-009). */
+    data class TargetChanged(val memberId: String) : MenuWarning
     data class NoRecipes(val meal: Meal) : MenuWarning
     data object RepeatedRecipes : MenuWarning
     data class Restrictions(val codes: List<String>) : MenuWarning
@@ -142,6 +146,7 @@ object MenuRules {
 
     fun parseWarning(code: String): MenuWarning? = when {
         code == "no-targets" -> MenuWarning.NoTargets
+        code.startsWith("targets-changed:") -> code.removePrefix("targets-changed:").takeIf { it.isNotEmpty() }?.let { MenuWarning.TargetChanged(it) }
         code == "repeated-recipes" -> MenuWarning.RepeatedRecipes
         code.startsWith("no-recipes:") -> Meal.of(code.removePrefix("no-recipes:"))?.let { MenuWarning.NoRecipes(it) }
         code.startsWith("restrictions:") -> MenuWarning.Restrictions(code.removePrefix("restrictions:").split(',').filter { it.isNotEmpty() })
@@ -162,12 +167,15 @@ object MenuRules {
     /** RN-ALI-CARDAPIO-005: a macro is met between 90% and 110%. */
     fun isMet(percent: Double) = percent in 90.0..110.0
 
+    /** The day's target is met when the calories and every macro of the member's target are (DEC-1954). */
+    fun isTargetMet(c: Coverage) = listOfNotNull(c.kcal, c.protein, c.carbs, c.fat).all(::isMet)
+
     /** Servings move in steps of 0.25 between 0.5 and 3 (RN-ALI-CARDAPIO-004). */
     const val SERVING_MIN = 0.5
     const val SERVING_MAX = 3.0
 
     fun parseServing(text: String): Double? {
-        val n = text.trim().replace(',', '.').toDoubleOrNull() ?: return null
+        val n = typedNumber(text).toDoubleOrNull() ?: return null
         if (n < SERVING_MIN || n > SERVING_MAX || (n * 4).roundToInt() / 4.0 != n) return null
         return n
     }
@@ -177,8 +185,7 @@ object MenuRules {
     private val AMOUNT = Regex("""\d+([.,]\d*)?|[.,]\d+""")
 
     fun parseAmount(text: String): Double? {
-        val typed = text.trim().takeIf(AMOUNT::matches) ?: return null
-        val n = typed.replace(',', '.').toDouble()
+        val n = typedNumber(text).takeIf(AMOUNT::matches)?.toDouble() ?: return null
         return if (n <= AMOUNT_MAX) Math.round(n * 100) / 100.0 else null
     }
 

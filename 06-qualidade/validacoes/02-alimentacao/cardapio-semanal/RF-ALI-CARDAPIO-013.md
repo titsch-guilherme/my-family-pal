@@ -60,24 +60,20 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C01 Família sem cardápio vê o guia | web | unidade | `codigo/apps/web-app/modules/menu/tests/rf-ali-cardapio-013.test.tsx` | Local (Vitest) | E1 | passou |
 | C01 Família sem cardápio vê o guia | web | screenshot (Chromium) | `06-qualidade/auditorias-de-desenvolvimento/02-alimentacao/roteiro-de-captura.json` | Local (Chromium) | E2 | passou |
 | C01 Família sem cardápio vê o guia | and | screenshot (Roborazzi) | `codigo/apps/app-android/feature/menu/src/test/kotlin/com/myfamilypal/feature/menu/capturas/MenuScreenshotTest.kt` | Local (JVM, Gradle) | E3 | passou |
-| C01 Família sem cardápio vê o guia | ios |  | N/A — iPhone do guia em PR próprio (feedback ALI-01); pendente | — | — | pendente |
 | C02 Cada passo leva à tela certa | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/query-side/tests/rf-ali-cardapio-013.test.ts` | Local (Vitest) | E1 | passou |
 | C02 Cada passo leva à tela certa | web | unidade | `codigo/apps/web-app/modules/menu/tests/rf-ali-cardapio-013.test.tsx` | Local (Vitest) | E1 | passou |
 | C02 Cada passo leva à tela certa | web | unidade | `codigo/apps/web-app/modules/recipes/tests/rf-ali-cardapio-013.test.tsx` | Local (Vitest) | E1 | passou |
-| C02 Cada passo leva à tela certa | ios |  | N/A — iPhone do guia em PR próprio (feedback ALI-01); pendente | — | — | pendente |
 | C03 Passo feito fica marcado | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/query-side/tests/rf-ali-cardapio-013.test.ts` | Local (Vitest) | E1 | passou |
 | C03 Passo feito fica marcado | web | N/A | N/A — o progresso vem do serviço a cada abertura (staleTime 0); coberto no `ali` | — | — | N/A |
 | C03 Passo feito fica marcado | ios |  | N/A — iPhone do guia em PR próprio (feedback ALI-01); pendente | — | — | pendente |
 | C04 Gerar sem terminar o guia | ali | N/A | N/A — gerar não depende do guia; regra do melhor esforço em RF-ALI-CARDAPIO-002 | — | — | N/A |
 | C04 Gerar sem terminar o guia | web | unidade | `codigo/apps/web-app/modules/menu/tests/rf-ali-cardapio-013.test.tsx` | Local (Vitest) | E1 | passou |
-| C04 Gerar sem terminar o guia | ios |  | N/A — iPhone do guia em PR próprio (feedback ALI-01); pendente | — | — | pendente |
 | C05 O guia some com o primeiro cardápio | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/query-side/tests/rf-ali-cardapio-013.test.ts` | Local (Vitest) | E1 | passou |
 | C05 O guia some com o primeiro cardápio | web | N/A | N/A — a tela só mostra o guia com `visible` do serviço; coberto no `ali` | — | — | N/A |
 | C05 O guia some com o primeiro cardápio | ios |  | N/A — iPhone do guia em PR próprio (feedback ALI-01); pendente | — | — | pendente |
 | C06 Dispensar o guia | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-cardapio-013.test.ts` | Local (Vitest) | E1 | passou |
 | C06 Dispensar o guia | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/query-side/tests/rf-ali-cardapio-013.test.ts` | Local (Vitest) | E1 | passou |
 | C06 Dispensar o guia | web | unidade | `codigo/apps/web-app/modules/menu/tests/rf-ali-cardapio-013.test.tsx` | Local (Vitest) | E1 | passou |
-| C06 Dispensar o guia | ios |  | N/A — iPhone do guia em PR próprio (feedback ALI-01); pendente | — | — | pendente |
 | C01 Família sem cardápio vê o guia | and | unidade | `codigo/apps/app-android/feature/menu/src/test/kotlin/com/myfamilypal/feature/menu/RfAliCardapio013Test.kt` | Local (JVM, Gradle) | E3 | passou |
 | C02 Cada passo leva à tela certa | and | unidade | `codigo/apps/app-android/core/navigation/src/test/kotlin/com/myfamilypal/core/navigation/MfpNavigationRulesTest.kt` | Local (JVM, Gradle) | E3 | passou |
 | C03 Passo feito fica marcado | and | unidade | `codigo/apps/app-android/feature/menu/src/test/kotlin/com/myfamilypal/feature/menu/RfAliCardapio013Test.kt` | Local (JVM, Gradle) | E3 | passou |

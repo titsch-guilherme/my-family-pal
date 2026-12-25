@@ -21,7 +21,7 @@ class RfAliMacro004MenuTest : MenuScreenTest() {
             override suspend fun getWeeklyMenu(familyId: String, weekStart: LocalDate): MfpResult<WeeklyMenu?> =
                 if (offline) MfpResult.Failure(MfpError.Network()) else real.getWeeklyMenu(familyId, weekStart)
         }
-    })
+    }).withTargetMet()
 
     /** A bigger target for Marina: the same meals cover less of it. */
     private fun MenuWorld.marinaTargetGrows() {

@@ -171,15 +171,15 @@ onFlowComplete:
     element: "Semana anterior"
     direction: UP
 - scrollUntilVisible:
-    element: "Prot\\. \\d+%.*"
+    element: "(Atendido )?Prot\\. \\d+%.*"
     direction: DOWN
-- copyTextFrom: "Prot\\. \\d+%.*"
+- copyTextFrom: "(Atendido )?Prot\\. \\d+%.*"
 - evalScript: ${output.cobertura = maestro.copiedText}
-- scrollUntilVisible:
-    element: "Semana anterior"
-    direction: UP
 
 # Remover a meta: a semana aprovada não muda (MACRO-005 C01, CARDAPIO-005 C01).
+- scrollUntilVisible:
+    element: "Diário"
+    direction: UP
 - tapOn: "Diário"
 - extendedWaitUntil:
     visible: "Ajustar meta"
@@ -196,7 +196,7 @@ onFlowComplete:
     visible: "Remover a sua meta\\?"
     timeout: 15000
 - tapOn:
-    text: "Remover a meta"
+    text: "Remover( a meta)?"
     index: -1
 - extendedWaitUntil:
     visible: "Você ainda não tem meta"

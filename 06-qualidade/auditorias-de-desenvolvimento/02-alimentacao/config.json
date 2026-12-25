@@ -2555,24 +2555,6 @@
       "decisao": "DEC-1712",
       "gatilho": "RF-ALI-ALIMENTO-020 no iPhone",
       "motivo": "A execução é verificada por RF, sem limite por componente: no iPhone ainda não há teste do produto de marca. Os testes do serviço, do web e do Android que citam o RF continuam rodando."
-    },
-    {
-      "rf": "RF-ALI-MACRO-009",
-      "telas": [
-        "MetaNutricional"
-      ],
-      "verificacoes": [
-        "casos"
-      ],
-      "casos": [
-        "C02"
-      ],
-      "componentes": [
-        "app-ios"
-      ],
-      "decisao": "DEC-1982",
-      "gatilho": "protótipo da MetaNutricional com o estado da soma diferente de 100% (sincronizar-prototipo)",
-      "motivo": "A tabela de casos pede captura do C02 (soma diferente de 100%), mas o protótipo aprovado não tem esse estado, então não há captura do roteiro que o cite em nenhuma plataforma. No iPhone o caso é provado por teste de unidade."
     }
   ]
 }

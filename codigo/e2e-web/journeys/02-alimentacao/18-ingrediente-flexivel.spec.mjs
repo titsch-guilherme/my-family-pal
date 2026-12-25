@@ -207,6 +207,8 @@ test('[RF-ALI-RECEITA-012][RF-ALI-CARDAPIO-014] 18 ingrediente flexível', async
 
   await test.step('mudar o próprio arroz à mão: fica marcado, o total e a cobertura mudam (CARDAPIO-014 C09)', async () => {
     const lia = await amountOf(page, RICE, 'Lia');
+    await amountField(page, RICE, 'Você').fill('1.500'); // a thousand, not 1,5 g (DEC-2011)
+    expect(await totalToPrepare(page)).toBe(1500 + lia);
     await amountField(page, RICE, 'Você').fill(String(rice + 40));
     expect(await totalToPrepare(page)).toBe(rice + 40 + lia);
     await back(page);

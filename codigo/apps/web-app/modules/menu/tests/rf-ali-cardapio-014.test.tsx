@@ -87,6 +87,19 @@ describe('RF-ALI-CARDAPIO-014 Ajustar os ingredientes flexíveis à meta de cada
     expect(h.calls.updateMeal.mock.calls[0]![2].ingredientAmounts).toEqual([{ memberId: 'marina', foodId: RICE, amount: 56.7 }]);
   });
 
+  it('[RN-ALI-CARDAPIO-018] em onças, o limite vale para os gramas que o serviço guarda', async () => {
+    await useUnits();
+    await renderMenu(lunch, { persona: 'flexible' });
+    await panel();
+    const field = screen.getByRole<HTMLInputElement>('textbox', { name: 'Arroz branco cru para Marina, em onças' });
+    const save = () => screen.getByRole<HTMLButtonElement>('button', { name: 'Salvar' });
+    fireEvent.change(field, { target: { value: '400' } });
+    expect(screen.getByText('Informe uma quantidade, como 60.')).toBeTruthy();
+    expect(save().disabled).toBe(true);
+    fireEvent.change(field, { target: { value: '352' } });
+    expect(save().disabled).toBe(false);
+  });
+
   it('[RN-ALI-ALIMENTO-011] as unidades que chegam com a tela aberta mudam o painel na hora, e 50 g digitados não viram 50 onças', async () => {
     await renderMenu(lunch, { persona: 'flexible' });
     expect(words(await panel())).toContain('Em gramas');
@@ -105,6 +118,15 @@ describe('RF-ALI-CARDAPIO-014 Ajustar os ingredientes flexíveis à meta de cada
     fireEvent.click(await screen.findByRole('link', { name: 'Ajustar Frango ao curry com arroz' }));
     await panel();
     expect(rice('Marina').value).toBe('1250');
+  });
+
+  it('[RN-ALI-CARDAPIO-018] "1.500" digitado em português é 1500 (DEC-2011)', async () => {
+    const h = await renderMenu(lunch, { persona: 'flexible' });
+    await panel();
+    fireEvent.change(rice('Marina'), { target: { value: '1.500' } });
+    await click('Salvar');
+    await waitFor(() => expect(h.calls.updateMeal).toHaveBeenCalledTimes(1));
+    expect(h.calls.updateMeal.mock.calls[0]![2]).toEqual({ date: SATURDAY, meal: 'lunch', ingredientAmounts: [{ memberId: 'marina', foodId: RICE, amount: 1500 }] });
   });
 
   it('[RF-ALI-CARDAPIO-014] C11 Receita sem ingrediente flexível: as telas continuam como antes', async () => {

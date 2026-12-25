@@ -16,3 +16,23 @@ name: "mostrar uma refeição do diário"
       text: "Copiar de outro dia"
       below: ${REFEICAO}
     direction: DOWN
+# No Android, a refeição pode ficar no pé da tela, com o valor da linha ou o "Comi o planejado" atrás do botão flutuante
+# "Adicionar": sobe mais um pouco e, se o nome saiu da tela, volta.
+- runFlow:
+    when:
+      platform: Android
+    commands:
+      - swipe:
+          start: 50%,60%
+          end: 50%,40%
+          duration: 800
+      - waitForAnimationToEnd
+      - runFlow:
+          when:
+            notVisible: ${REFEICAO}
+          commands:
+            - swipe:
+                start: 50%,45%
+                end: 50%,65%
+                duration: 800
+            - waitForAnimationToEnd

@@ -1860,10 +1860,12 @@
    ],
    "descricao": "Alimento em uso: o app recusa e lista as receitas que o usam",
    "plataformas": [
-    "web"
+    "web",
+    "and"
    ],
    "so_evidencia": [
-    "web"
+    "web",
+    "and"
    ],
    "web": {
     "rota": "foods/alimento-pao-de-queijo-da-vo",
@@ -1897,7 +1899,7 @@
      "large"
     ]
    },
-   "como_chegar": "Alimentos, estado `excluir` do protótipo, com um alimento que é ingrediente de uma receita: confirmar a exclusão. O protótipo não tem este estado: a captura é só evidência do cenário. Android e iPhone: falta o teste de captura (DIV-1656)."
+   "como_chegar": "Alimentos, estado `excluir` do protótipo, com um alimento que é ingrediente de uma receita: confirmar a exclusão. O protótipo não tem este estado: a captura é só evidência do cenário. iPhone: falta o teste de captura (DIV-1656)."
   },
   {
    "id": "cardapio-semana",
@@ -1961,6 +1963,33 @@
     ]
    },
    "como_chegar": "Cardapio, estado `semanaFlexivel` do protótipo: Semana com ingredientes ajustados à meta de quem vê"
+  },
+  {
+   "id": "cardapio-semana-atendida",
+   "tela": "Cardapio",
+   "estado": "semanaAtendida",
+   "rfs": [
+    "RF-ALI-CARDAPIO-003"
+   ],
+   "criterios": [
+    "C01"
+   ],
+   "descricao": "Semana com a meta do dia atendida: selo e todos os macros com ✓",
+   "plataformas": [
+    "web",
+    "and",
+    "ios"
+   ],
+   "web": {
+    "rota": "menu?persona=atendida",
+    "tamanhos": [
+     "compact",
+     "medium",
+     "expanded",
+     "large"
+    ]
+   },
+   "como_chegar": "Cardapio, estado `semanaAtendida` do protótipo: Semana com a meta do dia atendida: selo e todos os macros com ✓"
   },
   {
    "id": "cardapio-vazio",
@@ -2587,10 +2616,12 @@
    ],
    "descricao": "Refeições de hoje com o cardápio em rascunho",
    "plataformas": [
-    "web"
+    "web",
+    "and"
    ],
    "so_evidencia": [
-    "web"
+    "web",
+    "and"
    ],
    "web": {
     "rota": "menu/today",
@@ -3013,7 +3044,8 @@
    ],
    "descricao": "Dia sem registros",
    "plataformas": [
-    "web"
+    "web",
+    "and"
    ],
    "web": {
     "rota": "diary?persona=dia-vazio",
@@ -3514,10 +3546,12 @@
    ],
    "descricao": "Outra data escolhida no calendário: quinta-feira, 10 de dezembro",
    "plataformas": [
-    "web"
+    "web",
+    "and"
    ],
    "so_evidencia": [
-    "web"
+    "web",
+    "and"
    ],
    "web": {
     "rota": "diary",
@@ -3593,10 +3627,12 @@
    "descricao": "Dia da semana que vem, sem cardápio: o aviso com o atalho",
    "plataformas": [
     "web",
+    "and",
     "ios"
    ],
    "so_evidencia": [
     "web",
+    "and",
     "ios"
    ],
    "web": {

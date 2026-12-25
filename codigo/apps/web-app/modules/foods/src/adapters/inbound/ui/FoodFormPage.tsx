@@ -4,7 +4,7 @@
 // Prototype Alimentos, states `criar` and `criarPorcao`; "Pelos ingredientes" is the composite food (CompositeFoodForm.tsx).
 
 import { ActionDock, Banner, Button, EmptyState, Field, Screen, SegmentedControl, SelectField, useSnackbar } from '@mfp/ui';
-import { routes } from '@mfp/web-navigation';
+import { routes, uiLocale, withoutThousands } from '@mfp/web-navigation';
 import { useEffect, useId, useState } from 'react';
 import { useNavigate, useParams, useSearchParams } from 'react-router';
 import { emptyForm, formFromFood, isBarcode, kcalFromMacros, parseDecimal, servingToPer100, validateFoodForm, type FieldError, type FoodForm, type FoodsContext } from '../../../domain/food.ts';
@@ -18,6 +18,17 @@ import { foodUnitLabel, storedAmount, useUnitsChange } from './food-units.ts';
 import { t } from './texts.ts';
 import { commandErrorText } from './error-text.ts';
 import { useFood, useFoodAction, useFoodsContext } from './use-foods.ts';
+
+/** The form with its numbers as read: "1.500" typed in Portuguese is 1500 (DEC-2011). */
+const numbersOf = (form: FoodForm): FoodForm => ({
+  ...form,
+  kcal: withoutThousands(form.kcal),
+  carbsG: withoutThousands(form.carbsG),
+  proteinG: withoutThousands(form.proteinG),
+  fatG: withoutThousands(form.fatG),
+  servingAmount: withoutThousands(form.servingAmount),
+  nutrients: Object.fromEntries(Object.entries(form.nutrients).map(([id, text]) => [id, withoutThousands(text)])),
+});
 
 /** Optional nutrients offered by the form, as in the prototype; on edit, also the ones the food already informs. */
 const FORM_NUTRIENTS = ['fiber', 'sugars', 'sodium'] as const;
@@ -93,7 +104,7 @@ export function FoodFormPage() {
     <FoodFormView
       key={foodId ?? 'new'}
       {...common}
-      initial={editing ? formFromFood(food.data!) : typed}
+      initial={editing ? formFromFood(food.data!, uiLocale() === 'pt-BR' ? ',' : '.') : typed}
       foodId={foodId}
       onIngredients={(form) => {
         setTyped(form);
@@ -126,10 +137,11 @@ function FoodFormView(props: {
   const set = <K extends keyof FoodForm>(key: K) => (value: FoodForm[K]) => setForm((f) => ({ ...f, [key]: value }));
   useUnitsChange(() => set('servingAmount')(''));
   const unit = form.state === 'liquid' ? 'mL' : 'g';
+  const read = numbersOf(form);
   // The label serving is typed in oz or fl oz in US and kept in g or mL (RN-ALI-ALIMENTO-011).
-  const typedServing = parseDecimal(form.servingAmount);
+  const typedServing = parseDecimal(read.servingAmount);
   const servingSi = typedServing !== undefined && Number.isFinite(typedServing) && typedServing > 0 ? storedAmount(typedServing, unit) : undefined;
-  const { errors, input } = validateFoodForm(servingSi === undefined ? form : { ...form, servingAmount: String(servingSi) });
+  const { errors, input } = validateFoodForm(servingSi === undefined ? read : { ...read, servingAmount: String(servingSi) });
   const shown = submitted ? errors : {};
   const barcodeTaken = action.error === 'barcode-in-family';
   const perServing = form.basis === 'perServing';
@@ -207,8 +219,8 @@ function FoodFormView(props: {
     const preview =
       serving && serving > 0 && !errors.carbsG && !errors.proteinG && !errors.fatG && !errors.servingAmount
         ? (() => {
-            const values = { proteinG: parseDecimal(form.proteinG)!, carbsG: parseDecimal(form.carbsG)!, fatG: parseDecimal(form.fatG)! };
-            const kcal = parseDecimal(form.kcal) ?? kcalFromMacros(values);
+            const values = { proteinG: parseDecimal(read.proteinG)!, carbsG: parseDecimal(read.carbsG)!, fatG: parseDecimal(read.fatG)! };
+            const kcal = parseDecimal(read.kcal) ?? kcalFromMacros(values);
             const per100 = servingToPer100({ kcal, ...values }, serving);
             const measure = t.foods.measureEquals(form.servingName.trim() || t.nutrition.serving, amount(serving, unit));
             return t.foods.storedPer100(num(per100.kcal, 0), measure);
