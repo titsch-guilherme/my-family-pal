@@ -161,7 +161,6 @@ dependencies {
     implementation(project(":feature:workouts"))
     implementation(project(":feature:goals"))
     implementation(project(":feature:assistant"))
-    implementation(project(":feature:onboarding"))
 
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.core.splashscreen)

@@ -20,7 +20,6 @@ import com.myfamilypal.core.navigation.MfpRoute
 import com.myfamilypal.core.navigation.NavEntryInstaller
 import com.myfamilypal.core.navigation.NavigationOrderStore
 import androidx.lifecycle.lifecycleScope
-import com.myfamilypal.feature.workouts.application.session.SessionUseCases
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.launch
 import javax.inject.Inject
@@ -48,8 +47,6 @@ class MainActivity : ComponentActivity() {
     @Inject lateinit var sessionDataCleanup: com.myfamilypal.app.session.SessionDataCleanup
 
     @Inject lateinit var pendingWork: com.myfamilypal.app.session.PendingWorkSync
-
-    @Inject lateinit var workoutSessions: SessionUseCases
 
     /** Destinos da variante (ADR-0051). */
     @Inject lateinit var availableDestinations: AvailableDestinations
@@ -94,7 +91,6 @@ class MainActivity : ComponentActivity() {
                     available = availableDestinations,
                     // Voltar no Início fecha o app (RN-APP-NAV-011).
                     onExit = { finish() },
-                    workoutInProgress = { workoutSessions.openOnDevice() != null },
                 )
             }
         }

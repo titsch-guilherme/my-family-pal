@@ -24,7 +24,6 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.pulltorefresh.PullToRefreshBox
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -55,10 +54,7 @@ import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
-import androidx.lifecycle.Lifecycle
-import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import androidx.lifecycle.repeatOnLifecycle
 import com.myfamilypal.core.designsystem.components.MfpAvatar
 import com.myfamilypal.core.designsystem.components.MfpAvatarSize
 import com.myfamilypal.core.designsystem.components.MfpBadge
@@ -87,7 +83,6 @@ import com.myfamilypal.core.navigation.rememberDestinationScrollState
 import com.myfamilypal.core.navigation.LocalHomeShortcuts
 import com.myfamilypal.core.navigation.LocalMfpNavigator
 import com.myfamilypal.core.navigation.MfpDestination
-import com.myfamilypal.core.navigation.MfpHomeAnswer
 import com.myfamilypal.core.navigation.MfpRoute
 import com.myfamilypal.core.navigation.ShortcutOption
 import com.myfamilypal.feature.home.R
@@ -143,14 +138,6 @@ fun HomeRoute(viewModel: HomeViewModel = hiltViewModel()) {
         )
     }
     val state by viewModel.uiState.collectAsStateWithLifecycle()
-    DisposableEffect(state.answered) {
-        MfpHomeAnswer.publish(state.answered)
-        onDispose { MfpHomeAnswer.publish(false) }
-    }
-    val lifecycle = LocalLifecycleOwner.current.lifecycle
-    LaunchedEffect(state.withoutFamily, lifecycle) {
-        if (state.withoutFamily) lifecycle.repeatOnLifecycle(Lifecycle.State.STARTED) { viewModel.followFamily() }
-    }
     val navigator = LocalMfpNavigator.current
     var offlineMessage by remember { mutableStateOf(0) }
     HomeScreen(

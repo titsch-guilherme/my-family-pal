@@ -77,7 +77,6 @@ class NavigationSectionsMockedTest {
     private fun signIn() {
         tap("Continuar com Google")
         app.waitUntilDoesNotExist(hasText("Continuar com Google"), WAIT)
-        tap("Pular")
     }
 
     /** The section selector of the destination: its options are tabs, the current one selected. */

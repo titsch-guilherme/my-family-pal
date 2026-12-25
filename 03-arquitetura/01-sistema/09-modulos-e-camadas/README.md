@@ -50,7 +50,7 @@ Back-end: o equivalente técnico é o `@mfp/service-kit` (`codigo/pacotes/servic
 | `tasks` | Tarefas: quadro, rotinas, tarefas domésticas, caixa, hábitos, cronômetro, estrelas e recompensas | `:feature:tasks` (a fazer) | `MFPFeatureTasks` (a fazer) | `modules/tasks` (`@mfp/web-app-tasks`) |
 | `calendar` | Calendário da família, agendas conectadas e lembretes | `:feature:calendar` (a fazer) | `MFPFeatureCalendar` (a fazer) | `modules/calendar` (`@mfp/web-app-calendar`) (a fazer) |
 | `assistant` | Assistente (chat, confirmações) | `:feature:assistant` | `MFPFeatureAssistant` | `modules/assistant` (`@mfp/web-app-assistant`) |
-| `onboarding` | Apresentação dos módulos, por cima do Início | `:feature:onboarding` | `MFPFeatureOnboarding` | `modules/onboarding` (`@mfp/web-app-onboarding`), com as regras em `@mfp/web-onboarding` |
+| `onboarding` | Apresentação dos módulos, por cima do Início | `:feature:onboarding` (a fazer) | `MFPFeatureOnboarding` | `modules/onboarding` (`@mfp/web-app-onboarding`), com as regras em `@mfp/web-onboarding` |
 
 Composição: `:app` (Android), target do app (iOS) e shell `@mfp/web-app-shell` (`codigo/apps/web-app/shell`). Só eles conhecem todos os módulos.
 

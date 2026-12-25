@@ -136,7 +136,6 @@ class NavigationScreenshotTest(private val case: Case) {
         private fun App.signIn() {
             tap("Continuar com Google")
             waitUntilDoesNotExist(hasText("Continuar com Google"), WAIT)
-            tap("Pular")
         }
 
         /** Família, the only area with data in the three apps (the example content of the script). */

@@ -26,13 +26,11 @@ import androidx.compose.ui.Alignment
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.navigation3.rememberViewModelStoreNavEntryDecorator
 import androidx.navigation3.runtime.NavKey
@@ -54,7 +52,6 @@ import com.myfamilypal.core.navigation.LocalMfpNavigator
 import com.myfamilypal.core.navigation.LocalNavigationOrderStore
 import com.myfamilypal.core.navigation.MfpDestination
 import com.myfamilypal.core.navigation.MfpDestinationBadges
-import com.myfamilypal.core.navigation.MfpHomeAnswer
 import com.myfamilypal.core.navigation.MfpNavState
 import com.myfamilypal.core.navigation.MfpNavigator
 import com.myfamilypal.core.navigation.MfpLaunch
@@ -63,8 +60,6 @@ import com.myfamilypal.core.navigation.NavEntryInstaller
 import com.myfamilypal.core.navigation.NavigationOrderStore
 import com.myfamilypal.core.navigation.MfpDestinationMember
 import com.myfamilypal.core.navigation.onSessionChange
-import com.myfamilypal.feature.onboarding.adapters.inbound.OnboardingOverlay
-import com.myfamilypal.feature.onboarding.domain.OpeningSituation
 import kotlinx.coroutines.flow.MutableStateFlow
 
 private val moreIcon = mfpStrokeIcon("More", MfpNavGlyphs.MORE, 1.8f)
@@ -88,8 +83,6 @@ fun MfpApp(
     /** Destinos da variante (ADR-0051): em dev e prod só os implementados. */
     available: AvailableDestinations = AvailableDestinations.All,
     onExit: () -> Unit = {},
-    /** A workout was left open on this device: the module tour stays out of the way (RN-ONB-MODULOS-002). */
-    workoutInProgress: suspend () -> Boolean = { false },
 ) {
     // Introdução, "AccountStart" ou a tela do convite (MfpLaunch; RF-IDF-AUTH-001/-005/-006, RF-IDF-CONVITE-009).
     val start = MfpLaunch.start(signedIn, deepLink)
@@ -180,18 +173,10 @@ fun MfpApp(
         }
     }
 
-    // The module tour over the Home (09-onboarding, ADR-0091): decided once the Home answers, and drawn after the navigation.
-    var tourOpen by remember { mutableStateOf(false) }
-    val homeAnswered by MfpHomeAnswer.answered.collectAsStateWithLifecycle()
-    val atHome = signedIn && nav.top == MfpRoute.Home
-    val training by produceState<Boolean?>(null, atHome, homeAnswered) { value = if (atHome && homeAnswered) workoutInProgress() else null }
-
     // RN-APP-NAV-006: fluxos de entrada sem navegação; barra só nas telas raiz e escondida com o teclado aberto.
     MfpNavigationSuite(
         destinations = barItems,
         selected = MfpDestination.barCurrent(current, order) ?: MoreKey,
-        // Below the tour the app is not there for the screen reader (RF-ONB-MODULOS-005 C01).
-        modifier = if (tourOpen) Modifier.clearAndSetSemantics {} else Modifier,
         onSelect = { destination ->
             if (destination.key == MoreKey) moreOpen = true else nav.select(destination.key as MfpDestination)
         },
@@ -230,13 +215,6 @@ fun MfpApp(
             }
         }
     }
-
-    OnboardingOverlay(
-        situation = OpeningSituation(atHome = atHome, free = !moreOpen, workoutInProgress = training),
-        available = available,
-        onExit = onExit,
-        onOpenChange = { tourOpen = it },
-    )
 
     if (moreOpen) {
         MoreSheet(

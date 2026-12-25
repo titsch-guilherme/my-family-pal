@@ -4,10 +4,15 @@ name: pular a apresentação dos módulos
 # No primeiro Início de cada instalação o app abre a apresentação dos módulos (RF-ONB-MODULOS-001), por cima de tudo.
 # As jornadas dos outros módulos tocam em "Pular", como faria quem não quer ver agora; nenhuma chave de teste a esconde.
 # Chamar uma vez depois de `abrir-app.yaml`, quando a pessoa chega ao Início. Sair da conta não a traz de volta.
-- extendedWaitUntil:
-    visible: "Pular"
-    timeout: 45000
-- tapOn: "Pular"
-- extendedWaitUntil:
-    notVisible: "Pular"
-    timeout: 10000
+# O app do Android ainda não tem a apresentação; a condição sai quando ela chegar.
+- runFlow:
+    when:
+      platform: iOS
+    commands:
+      - extendedWaitUntil:
+          visible: "Pular"
+          timeout: 45000
+      - tapOn: "Pular"
+      - extendedWaitUntil:
+          notVisible: "Pular"
+          timeout: 10000

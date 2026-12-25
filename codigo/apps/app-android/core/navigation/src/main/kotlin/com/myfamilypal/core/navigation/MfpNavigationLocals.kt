@@ -73,19 +73,6 @@ object MfpDestinationBadges {
 }
 
 /**
- * Whether the Home on screen has answered: it knows the family, or knows that the reading failed. Published by the home
- * module and read by `:app`, which only then may put something over it (RN-ONB-MODULOS-001).
- */
-object MfpHomeAnswer {
-    private val state = MutableStateFlow(false)
-    val answered: StateFlow<Boolean> = state.asStateFlow()
-
-    fun publish(answered: Boolean) {
-        state.value = answered
-    }
-}
-
-/**
  * Member whose data the sections of a destination show (RN-APP-NAV-008): chosen in one section, it follows the person
  * to the other sections (Treinos · Objetivos · Medidas). `null` is the signed-in member. `:app` clears it when the
  * session ends, so the next account on the device starts on its own data.
