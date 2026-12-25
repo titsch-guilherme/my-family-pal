@@ -180,7 +180,7 @@ test('[RF-ALI-CARDAPIO-001][RF-ALI-CARDAPIO-003][RF-ALI-CARDAPIO-005][RF-ALI-CAR
   await test.step('repetir o almoço de sábado no jantar de domingo: a mesma receita e a mesma porção, e a cobertura do domingo muda (CARDAPIO-010 C01)', async () => {
     await swap(page, 'Jantar', CURRY);
     await expect(mealNamed(page, 'Jantar').getByRole('heading', { level: 3, name: CURRY })).toBeVisible(SETTLED);
-    const sunday = main(page).getByRole('region', { name: /^Cobertura das metas/ });
+    const sunday = main(page).getByRole('region').filter({ hasText: 'da meta' }).first();
     const before = await sunday.innerText();
     await days(page).nth(5).click();
     await adjust(page, 'Almoço');
