@@ -34,6 +34,15 @@ import Testing
         #expect(items(m)?.family.count == 3)
     }
 
+    @Test("[RF-ALI-ALIMENTO-001] C04 Favoritos primeiro no Adicionar alimento") func rfAliAlimento001C04() async throws {
+        // In the fake, "Iogurte natural integral" is a favorite of Guilherme (the scenario's member is any one with it).
+        let m = await FoodsWorld().add()
+        let r = try #require(await search(m, "iogurte"))
+        let s = try #require(m.current)
+        let base = s.favoritesFirst(r.foods).filter { $0.source == .base }
+        #expect(base.first?.name == "Iogurte natural integral")
+    }
+
     @Test("[RF-ALI-ALIMENTO-001] C03 Busca curta demais: apagar o texto letra a letra volta à lista inteira (DIV-1174)") func rfAliAlimento001C03Erased() async throws {
         let m = await FoodsWorld().list()
         m.setText("iogurte")
