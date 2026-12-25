@@ -8,13 +8,12 @@ name: "registrar um alimento no diário"
     timeout: 15000
 - tapOn: "Buscar alimento ou receita"
 - inputText: ${BUSCA}
-- extendedWaitUntil:
-    visible: ${ALIMENTO}
-    timeout: 20000
+# O alimento pode ser o segundo da lista, atrás do teclado, quando uma receita da família tem o mesmo nome.
 - runFlow: fechar-teclado.yaml
 - scrollUntilVisible:
     element: ${ALIMENTO}
     direction: DOWN
+    timeout: 30000
 - tapOn: ${ALIMENTO}
 - extendedWaitUntil:
     visible: "Quanto\\?"
@@ -29,6 +28,7 @@ name: "registrar um alimento no diário"
 - extendedWaitUntil:
     visible: ".* registrado n[oa] .*"
     timeout: 20000
+- runFlow: ver-diario.yaml
 - extendedWaitUntil:
     visible: "Mais ações"
     timeout: 15000

@@ -101,13 +101,29 @@ onFlowComplete:
 - assertVisible: "2.470"
 - assertVisible: ".*Carboidrato 300 g, Proteína 160 g, Gordura 70 g"
 - assertVisible: "Última alteração: .*·.você"
-- assertVisible: "A meta é um ponto de partida e não substitui.*"
+# O aviso de que a meta é um ponto de partida fica nesta tela ou no formulário, conforme o app.
+- evalScript: ${output.avisoDaMeta = 'no formulário'}
+- runFlow:
+    when:
+      visible: "A meta é um ponto de partida e não substitui.*"
+    commands:
+      - evalScript: ${output.avisoDaMeta = 'na meta'}
 
 # Calorias e %: soma diferente de 100% não salva; 2.000 kcal em 50/20/30 vira 250, 100 e 67 g.
 - tapOn: "Alterar a meta"
 - extendedWaitUntil:
     visible: "Alterar meta"
     timeout: 15000
+- runFlow:
+    when:
+      true: ${output.avisoDaMeta == 'no formulário'}
+    commands:
+      - scrollUntilVisible:
+          element: "A meta é um ponto de partida e não substitui.*"
+          direction: DOWN
+      - scrollUntilVisible:
+          element: "Calorias e %"
+          direction: UP
 - tapOn: "Calorias e %"
 - runFlow:
     file: ../../subflows/preencher-numero.yaml
@@ -197,7 +213,8 @@ onFlowComplete:
 - scrollUntilVisible:
     element: "Calorias por dia.*"
     direction: UP
-- assertVisible: "1800"
+# Fora do campo, o número ganha o ponto de milhar.
+- assertVisible: "1\\.?800"
 - tapOn: "Salvar"
 - extendedWaitUntil:
     visible: "Meta diária"
@@ -251,6 +268,7 @@ onFlowComplete:
 - extendedWaitUntil:
     visible: "Café da padaria registrado n.*"
     timeout: 20000
+- runFlow: ../../subflows/ver-diario.yaml
 - extendedWaitUntil:
     visible: "Mais ações"
     timeout: 15000
@@ -336,6 +354,7 @@ onFlowComplete:
 - extendedWaitUntil:
     visible: "Pizza registrado n.*"
     timeout: 20000
+- runFlow: ../../subflows/ver-diario.yaml
 - extendedWaitUntil:
     visible: "Mais ações"
     timeout: 15000
@@ -396,7 +415,7 @@ onFlowComplete:
     visible: "Remover a sua meta\\?"
     timeout: 15000
 - tapOn:
-    text: "Remover a meta"
+    text: "Remover( a meta)?"
     index: -1
 - extendedWaitUntil:
     visible: "Você ainda não tem meta"
