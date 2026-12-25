@@ -44997,17 +44997,17 @@
       "prototipo": "05-design/telas/3-aprovado/alimentacao/Cardapio/Cardapio.dc.html",
       "prototipo_img": "proto-Cardapio-aprovado-compact-light-web.png",
       "diff_img": "diff-web-cardapio-aprovado-compact.png",
-      "ssim": 0.9922,
+      "ssim": 0.9921,
       "layout": 1,
       "cor": 0.9988,
-      "conteudo": 0.6502,
-      "aderencia": 0.9959,
+      "conteudo": 0.65,
+      "aderencia": 0.9958,
       "deslocamento": 0,
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "9129f29c8",
-      "comparado_em": "2026-12-25T04:43:15"
+      "sha": "2286a1101",
+      "comparado_em": "2026-12-25T05:09:57"
     },
     {
       "arquivo": "web-cardapio-aprovado-expanded.png",
@@ -45022,15 +45022,15 @@
       "diff_img": "diff-web-cardapio-aprovado-expanded.png",
       "ssim": 0.9954,
       "layout": 1,
-      "cor": 0.9993,
+      "cor": 0.9994,
       "conteudo": 0.4651,
       "aderencia": 0.9976,
       "deslocamento": 0,
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "9129f29c8",
-      "comparado_em": "2026-12-25T04:43:16"
+      "sha": "2286a1101",
+      "comparado_em": "2026-12-25T05:09:58"
     },
     {
       "arquivo": "web-cardapio-aprovado-large.png",
@@ -45052,8 +45052,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "9129f29c8",
-      "comparado_em": "2026-12-25T04:43:17"
+      "sha": "2286a1101",
+      "comparado_em": "2026-12-25T05:10:00"
     },
     {
       "arquivo": "web-cardapio-aprovado-medium.png",
@@ -45075,8 +45075,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "9129f29c8",
-      "comparado_em": "2026-12-25T04:43:19"
+      "sha": "2286a1101",
+      "comparado_em": "2026-12-25T05:10:01"
     },
     {
       "arquivo": "web-cardapio-aprovar-compact.png",
@@ -46308,17 +46308,17 @@
       "prototipo": "05-design/telas/3-aprovado/alimentacao/Cardapio/Cardapio.dc.html",
       "prototipo_img": "proto-Cardapio-semana-compact-light-web.png",
       "diff_img": "diff-web-cardapio-semana-compact.png",
-      "ssim": 0.9928,
+      "ssim": 0.9927,
       "layout": 1,
       "cor": 0.9988,
-      "conteudo": 0.7275,
-      "aderencia": 0.9962,
+      "conteudo": 0.7273,
+      "aderencia": 0.9961,
       "deslocamento": 0,
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "9129f29c8",
-      "comparado_em": "2026-12-25T04:44:31"
+      "sha": "2286a1101",
+      "comparado_em": "2026-12-25T05:10:02"
     },
     {
       "arquivo": "web-cardapio-semana-expanded-escuro.png",
@@ -46354,17 +46354,17 @@
       "prototipo": "05-design/telas/3-aprovado/alimentacao/Cardapio/Cardapio.dc.html",
       "prototipo_img": "proto-Cardapio-semana-expanded-light-web.png",
       "diff_img": "diff-web-cardapio-semana-expanded.png",
-      "ssim": 0.9953,
+      "ssim": 0.9954,
       "layout": 1,
-      "cor": 0.9993,
-      "conteudo": 0.4625,
-      "aderencia": 0.9975,
+      "cor": 0.9994,
+      "conteudo": 0.4623,
+      "aderencia": 0.9976,
       "deslocamento": 0,
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "9129f29c8",
-      "comparado_em": "2026-12-25T04:44:32"
+      "sha": "2286a1101",
+      "comparado_em": "2026-12-25T05:10:04"
     },
     {
       "arquivo": "web-cardapio-semana-flexivel-compact.png",
@@ -46492,17 +46492,17 @@
       "prototipo": "05-design/telas/3-aprovado/alimentacao/Cardapio/Cardapio.dc.html",
       "prototipo_img": "proto-Cardapio-semana-large-light-web.png",
       "diff_img": "diff-web-cardapio-semana-large.png",
-      "ssim": 0.9882,
+      "ssim": 0.9883,
       "layout": 0.9945,
-      "cor": 0.9993,
-      "conteudo": 0.3584,
-      "aderencia": 0.9923,
+      "cor": 0.9994,
+      "conteudo": 0.3582,
+      "aderencia": 0.9924,
       "deslocamento": 0,
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "9129f29c8",
-      "comparado_em": "2026-12-25T04:44:39"
+      "sha": "2286a1101",
+      "comparado_em": "2026-12-25T05:10:05"
     },
     {
       "arquivo": "web-cardapio-semana-medium-escuro.png",
@@ -46547,8 +46547,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "9129f29c8",
-      "comparado_em": "2026-12-25T04:44:41"
+      "sha": "2286a1101",
+      "comparado_em": "2026-12-25T05:10:07"
     },
     {
       "arquivo": "web-cardapio-semana-passada-compact.png",

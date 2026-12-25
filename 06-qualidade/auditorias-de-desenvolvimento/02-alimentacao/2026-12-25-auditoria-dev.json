@@ -1,8 +1,8 @@
 {
   "modulo": "02-alimentacao",
   "titulo": "02-alimentacao",
-  "gerado_em": "2026-12-25T05:03:52",
-  "sha": "ddcef34a4",
+  "gerado_em": "2026-12-25T05:09:03",
+  "sha": "2286a1101",
   "rfs": [
     {
       "id": "RF-ALI-ALIMENTO-001",
@@ -8595,7 +8595,11 @@
         "web-alimentos-detalhe-base-compact.png",
         "web-alimentos-detalhe-base-expanded.png",
         "web-alimentos-detalhe-base-large.png",
-        "web-alimentos-detalhe-base-medium.png"
+        "web-alimentos-detalhe-base-medium.png",
+        "web-alimentos-detalhe-sem-macros-compact.png",
+        "web-alimentos-detalhe-sem-macros-expanded.png",
+        "web-alimentos-detalhe-sem-macros-large.png",
+        "web-alimentos-detalhe-sem-macros-medium.png"
       ],
       "design": [
         "and-adicionar-alimento-detalhe-large-nativo.png",
@@ -8769,7 +8773,12 @@
           ],
           "sem_linha": [],
           "status": "ok",
-          "capturas": []
+          "capturas": [
+            "web-alimentos-detalhe-sem-macros-compact.png",
+            "web-alimentos-detalhe-sem-macros-expanded.png",
+            "web-alimentos-detalhe-sem-macros-large.png",
+            "web-alimentos-detalhe-sem-macros-medium.png"
+          ]
         }
       ],
       "checks": [
@@ -8819,7 +8828,7 @@
           "chave": "visual",
           "rotulo": "Capturas de cada tela do RF em cada plataforma",
           "status": "ok",
-          "detalhe": "40 captura(s)"
+          "detalhe": "44 captura(s)"
         },
         {
           "chave": "design",
@@ -8831,7 +8840,7 @@
           "chave": "casos",
           "rotulo": "Cada caso de teste com teste na camada declarada (unitário, mockado, screenshot, E2E)",
           "status": "aviso",
-          "detalhe": "5/14 caso × componente com teste na camada; faltam: C01 E2E × and, C01 E2E × ios, C01 E2E × web, C02 Screenshot × and, C02 Screenshot × ios, C02 Screenshot × web, C02 E2E × and, C02 E2E × ios…"
+          "detalhe": "6/14 caso × componente com teste na camada; faltam: C01 E2E × and, C01 E2E × ios, C01 E2E × web, C02 Screenshot × and, C02 Screenshot × ios, C02 E2E × and, C02 E2E × ios, C02 E2E × web"
         }
       ],
       "sem_linha": [],
@@ -8874,14 +8883,6 @@
           "camada": "screenshot",
           "abrev": "ios",
           "componente": "app-ios",
-          "titulo": "Alimento sem calorias de macros",
-          "motivo": ""
-        },
-        {
-          "caso": "C02",
-          "camada": "screenshot",
-          "abrev": "web",
-          "componente": "web-app",
           "titulo": "Alimento sem calorias de macros",
           "motivo": ""
         },
@@ -8972,7 +8973,7 @@
               ],
               [
                 "web",
-                false
+                true
               ]
             ],
             "e2e": [
@@ -17998,6 +17999,10 @@
         "web-receitas-ingrediente-compact.png",
         "web-receitas-ingrediente-expanded.png",
         "web-receitas-ingrediente-large.png",
+        "web-receitas-ingrediente-medidas-compact.png",
+        "web-receitas-ingrediente-medidas-expanded.png",
+        "web-receitas-ingrediente-medidas-large.png",
+        "web-receitas-ingrediente-medidas-medium.png",
         "web-receitas-ingrediente-medium.png"
       ],
       "design": [
@@ -18140,7 +18145,11 @@
             "and-receitas-ingrediente-medidas-expanded-escuro-nativo.png",
             "and-receitas-ingrediente-medidas-expanded-nativo.png",
             "and-receitas-ingrediente-medidas-medium-escuro-nativo.png",
-            "and-receitas-ingrediente-medidas-medium-nativo.png"
+            "and-receitas-ingrediente-medidas-medium-nativo.png",
+            "web-receitas-ingrediente-medidas-compact.png",
+            "web-receitas-ingrediente-medidas-expanded.png",
+            "web-receitas-ingrediente-medidas-large.png",
+            "web-receitas-ingrediente-medidas-medium.png"
           ]
         }
       ],
@@ -18191,7 +18200,7 @@
           "chave": "visual",
           "rotulo": "Capturas de cada tela do RF em cada plataforma",
           "status": "ok",
-          "detalhe": "24 captura(s)"
+          "detalhe": "28 captura(s)"
         },
         {
           "chave": "design",
@@ -18203,7 +18212,7 @@
           "chave": "casos",
           "rotulo": "Cada caso de teste com teste na camada declarada (unitário, mockado, screenshot, E2E)",
           "status": "aviso",
-          "detalhe": "5/13 caso × componente com teste na camada; faltam: C01 E2E × and, C01 E2E × ios, C01 E2E × web, C02 Screenshot × ios, C02 Screenshot × web, C02 E2E × and, C02 E2E × ios, C02 E2E × web"
+          "detalhe": "6/13 caso × componente com teste na camada; faltam: C01 E2E × and, C01 E2E × ios, C01 E2E × web, C02 Screenshot × ios, C02 E2E × and, C02 E2E × ios, C02 E2E × web"
         }
       ],
       "sem_linha": [],
@@ -18238,14 +18247,6 @@
           "camada": "screenshot",
           "abrev": "ios",
           "componente": "app-ios",
-          "titulo": "Medida que o alimento não tem",
-          "motivo": ""
-        },
-        {
-          "caso": "C02",
-          "camada": "screenshot",
-          "abrev": "web",
-          "componente": "web-app",
           "titulo": "Medida que o alimento não tem",
           "motivo": ""
         },
@@ -18330,7 +18331,7 @@
               ],
               [
                 "web",
-                false
+                true
               ]
             ],
             "e2e": [
@@ -24567,7 +24568,11 @@
         "web-meta-nutricional-percentual-compact.png",
         "web-meta-nutricional-percentual-expanded.png",
         "web-meta-nutricional-percentual-large.png",
-        "web-meta-nutricional-percentual-medium.png"
+        "web-meta-nutricional-percentual-medium.png",
+        "web-meta-nutricional-soma-compact.png",
+        "web-meta-nutricional-soma-expanded.png",
+        "web-meta-nutricional-soma-large.png",
+        "web-meta-nutricional-soma-medium.png"
       ],
       "design": [
         "ios-meta-nutricional-percentual-expanded-nativo.png",
@@ -24701,7 +24706,12 @@
           ],
           "sem_linha": [],
           "status": "ok",
-          "capturas": []
+          "capturas": [
+            "web-meta-nutricional-soma-compact.png",
+            "web-meta-nutricional-soma-expanded.png",
+            "web-meta-nutricional-soma-large.png",
+            "web-meta-nutricional-soma-medium.png"
+          ]
         },
         {
           "id": "C03",
@@ -24883,7 +24893,7 @@
           "chave": "visual",
           "rotulo": "Capturas de cada tela do RF em cada plataforma",
           "status": "ok",
-          "detalhe": "20 captura(s)"
+          "detalhe": "24 captura(s)"
         },
         {
           "chave": "design",
@@ -24895,7 +24905,7 @@
           "chave": "casos",
           "rotulo": "Cada caso de teste com teste na camada declarada (unitário, mockado, screenshot, E2E)",
           "status": "aviso",
-          "detalhe": "10/25 caso × componente com teste na camada; faltam: C01 E2E × and, C01 E2E × ios, C01 E2E × web, C02 Screenshot × and, C02 Screenshot × ios, C02 Screenshot × web, C02 E2E × and, C02 E2E × ios…"
+          "detalhe": "11/25 caso × componente com teste na camada; faltam: C01 E2E × and, C01 E2E × ios, C01 E2E × web, C02 Screenshot × and, C02 Screenshot × ios, C02 E2E × and, C02 E2E × ios, C02 E2E × web…"
         }
       ],
       "sem_linha": [],
@@ -24938,14 +24948,6 @@
           "camada": "screenshot",
           "abrev": "ios",
           "componente": "app-ios",
-          "titulo": "Soma diferente de 100%",
-          "motivo": ""
-        },
-        {
-          "caso": "C02",
-          "camada": "screenshot",
-          "abrev": "web",
-          "componente": "web-app",
           "titulo": "Soma diferente de 100%",
           "motivo": ""
         },
@@ -25084,7 +25086,7 @@
               ],
               [
                 "web",
-                false
+                true
               ]
             ],
             "e2e": [
@@ -29055,7 +29057,6 @@
         "ios-restricoes-dieta-large-escuro-nativo.png",
         "and-restricoes-dieta-large-escuro-nativo.png",
         "and-restricoes-dieta-large-nativo.png",
-        "web-restricoes-salvo-compact.png",
         "web-restricoes-dieta-large.png",
         "web-restricoes-salvo-large.png",
         "web-restricoes-ver-large.png",
@@ -29063,9 +29064,10 @@
         "web-restricoes-dieta-medium.png",
         "web-restricoes-dieta-expanded.png",
         "web-restricoes-salvo-medium.png",
-        "web-restricoes-salvo-expanded.png",
         "web-restricoes-ver-medium.png",
+        "web-restricoes-salvo-expanded.png",
         "web-restricoes-ver-expanded.png",
+        "web-restricoes-salvo-compact.png",
         "web-restricoes-ver-compact.png"
       ],
       "cenarios": [
@@ -29749,17 +29751,17 @@
         "ios-restricoes-alergias-expanded-escuro-nativo.png",
         "ios-restricoes-alergias-compact-escuro-nativo.png",
         "ios-restricoes-alergias-medium-escuro-nativo.png",
-        "web-restricoes-salvo-compact.png",
         "web-restricoes-alergias-large.png",
         "web-restricoes-salvo-large.png",
         "web-restricoes-ver-large.png",
         "web-restricoes-alergias-expanded.png",
         "web-restricoes-alergias-medium.png",
-        "web-restricoes-salvo-medium.png",
-        "web-restricoes-salvo-expanded.png",
         "web-restricoes-alergias-compact.png",
+        "web-restricoes-salvo-medium.png",
         "web-restricoes-ver-medium.png",
+        "web-restricoes-salvo-expanded.png",
         "web-restricoes-ver-expanded.png",
+        "web-restricoes-salvo-compact.png",
         "web-restricoes-ver-compact.png"
       ],
       "cenarios": [
@@ -34185,6 +34187,10 @@
         "web-diario-futuro-large.png",
         "web-diario-futuro-medium-escuro.png",
         "web-diario-futuro-medium.png",
+        "web-diario-futuro-sem-cardapio-compact.png",
+        "web-diario-futuro-sem-cardapio-expanded.png",
+        "web-diario-futuro-sem-cardapio-large.png",
+        "web-diario-futuro-sem-cardapio-medium.png",
         "web-diario-ontem-compact-escuro.png",
         "web-diario-ontem-compact.png",
         "web-diario-ontem-expanded-escuro.png",
@@ -34192,7 +34198,11 @@
         "web-diario-ontem-large-escuro.png",
         "web-diario-ontem-large.png",
         "web-diario-ontem-medium-escuro.png",
-        "web-diario-ontem-medium.png"
+        "web-diario-ontem-medium.png",
+        "web-diario-outra-data-compact.png",
+        "web-diario-outra-data-expanded.png",
+        "web-diario-outra-data-large.png",
+        "web-diario-outra-data-medium.png"
       ],
       "design": [
         "and-diario-futuro-large-nativo.png",
@@ -34358,7 +34368,12 @@
           ],
           "sem_linha": [],
           "status": "ok",
-          "capturas": []
+          "capturas": [
+            "web-diario-outra-data-compact.png",
+            "web-diario-outra-data-expanded.png",
+            "web-diario-outra-data-large.png",
+            "web-diario-outra-data-medium.png"
+          ]
         },
         {
           "id": "C03",
@@ -34543,7 +34558,12 @@
           ],
           "sem_linha": [],
           "status": "ok",
-          "capturas": []
+          "capturas": [
+            "web-diario-futuro-sem-cardapio-compact.png",
+            "web-diario-futuro-sem-cardapio-expanded.png",
+            "web-diario-futuro-sem-cardapio-large.png",
+            "web-diario-futuro-sem-cardapio-medium.png"
+          ]
         },
         {
           "id": "C06",
@@ -34616,7 +34636,7 @@
           "chave": "visual",
           "rotulo": "Capturas de cada tela do RF em cada plataforma",
           "status": "ok",
-          "detalhe": "48 captura(s)"
+          "detalhe": "56 captura(s)"
         },
         {
           "chave": "design",
@@ -34628,7 +34648,7 @@
           "chave": "casos",
           "rotulo": "Cada caso de teste com teste na camada declarada (unitário, mockado, screenshot, E2E)",
           "status": "aviso",
-          "detalhe": "8/31 caso × componente com teste na camada; faltam: C01 E2E × and, C01 E2E × ios, C01 E2E × web, C02 Screenshot × and, C02 Screenshot × ios, C02 Screenshot × web, C02 E2E × and, C02 E2E × ios…"
+          "detalhe": "10/31 caso × componente com teste na camada; faltam: C01 E2E × and, C01 E2E × ios, C01 E2E × web, C02 Screenshot × and, C02 Screenshot × ios, C02 E2E × and, C02 E2E × ios, C02 E2E × web…"
         }
       ],
       "sem_linha": [
@@ -34697,14 +34717,6 @@
         },
         {
           "caso": "C02",
-          "camada": "screenshot",
-          "abrev": "web",
-          "componente": "web-app",
-          "titulo": "Escolher a data no calendário",
-          "motivo": ""
-        },
-        {
-          "caso": "C02",
           "camada": "e2e",
           "abrev": "and",
           "componente": "app-android",
@@ -34788,14 +34800,6 @@
           "camada": "screenshot",
           "abrev": "ios",
           "componente": "app-ios",
-          "titulo": "Dia futuro sem cardápio",
-          "motivo": ""
-        },
-        {
-          "caso": "C05",
-          "camada": "screenshot",
-          "abrev": "web",
-          "componente": "web-app",
           "titulo": "Dia futuro sem cardápio",
           "motivo": ""
         },
@@ -34890,7 +34894,7 @@
               ],
               [
                 "web",
-                false
+                true
               ]
             ],
             "e2e": [
@@ -34990,7 +34994,7 @@
               ],
               [
                 "web",
-                false
+                true
               ]
             ],
             "e2e": [
@@ -41954,12 +41958,12 @@
         "web-diario-lia-propria-compact.png",
         "web-diario-lia-large.png",
         "web-diario-lia-medium.png",
-        "web-diario-marina-medium-escuro.png",
-        "web-diario-lia-expanded.png",
         "web-diario-marina-medium.png",
+        "web-diario-marina-medium-escuro.png",
+        "web-diario-marina-expanded.png",
+        "web-diario-lia-expanded.png",
         "web-diario-lia-medium-escuro.png",
         "web-diario-marina-expanded-escuro.png",
-        "web-diario-marina-expanded.png",
         "web-diario-lia-expanded-escuro.png",
         "web-diario-lia-large-escuro.png",
         "web-diario-lia-propria-large.png",
@@ -43275,7 +43279,11 @@
         "web-diario-lia-large-escuro.png",
         "web-diario-lia-large.png",
         "web-diario-lia-medium-escuro.png",
-        "web-diario-lia-medium.png"
+        "web-diario-lia-medium.png",
+        "web-diario-marina-compact.png",
+        "web-diario-marina-expanded.png",
+        "web-diario-marina-large.png",
+        "web-diario-marina-medium.png"
       ],
       "design": [
         "ios-diario-hoje-large-nativo.png",
@@ -43310,14 +43318,18 @@
         "ios-diario-hoje-compact-nativo.png",
         "ios-diario-hoje-medium-escuro-nativo.png",
         "ios-diario-lia-compact-nativo.png",
+        "web-diario-marina-large.png",
         "web-diario-lia-compact.png",
+        "web-diario-marina-compact.png",
         "web-diario-hoje-compact.png",
         "web-diario-hoje-compact-escuro.png",
         "web-diario-lia-compact-escuro.png",
         "web-diario-lia-large.png",
         "web-diario-lia-medium.png",
         "web-diario-hoje-medium-escuro.png",
+        "web-diario-marina-medium.png",
         "web-diario-hoje-medium.png",
+        "web-diario-marina-expanded.png",
         "web-diario-hoje-expanded-escuro.png",
         "web-diario-lia-expanded.png",
         "web-diario-hoje-large-escuro.png",
@@ -43441,7 +43453,12 @@
           ],
           "sem_linha": [],
           "status": "ok",
-          "capturas": []
+          "capturas": [
+            "web-diario-marina-compact.png",
+            "web-diario-marina-expanded.png",
+            "web-diario-marina-large.png",
+            "web-diario-marina-medium.png"
+          ]
         },
         {
           "id": "C03",
@@ -43561,19 +43578,19 @@
           "chave": "visual",
           "rotulo": "Capturas de cada tela do RF em cada plataforma",
           "status": "ok",
-          "detalhe": "48 captura(s)"
+          "detalhe": "52 captura(s)"
         },
         {
           "chave": "design",
           "rotulo": "Aderência ao protótipo ≥ 95% e sem divergência localizada, em cada captura",
           "status": "falha",
-          "detalhe": "média 87% em 48 comparação(ões); reprovadas: ios-diario-hoje-large-nativo.png 71% (2 divergência(s) localizada(s)), ios-diario-hoje-expanded-nativo.png 72% (2 divergência(s) localizada(s)), and-diario-hoje-large-nativo.png 72% (2 divergência(s) localizada(s)), and-diario-hoje-expanded-nativo.png 72% (2 divergência(s) localizada(s))…"
+          "detalhe": "média 88% em 52 comparação(ões); reprovadas: ios-diario-hoje-large-nativo.png 71% (2 divergência(s) localizada(s)), ios-diario-hoje-expanded-nativo.png 72% (2 divergência(s) localizada(s)), and-diario-hoje-large-nativo.png 72% (2 divergência(s) localizada(s)), and-diario-hoje-expanded-nativo.png 72% (2 divergência(s) localizada(s))…"
         },
         {
           "chave": "casos",
           "rotulo": "Cada caso de teste com teste na camada declarada (unitário, mockado, screenshot, E2E)",
           "status": "aviso",
-          "detalhe": "8/20 caso × componente com teste na camada; faltam: C01 E2E × and, C01 E2E × ios, C01 E2E × web, C02 Screenshot × and, C02 Screenshot × ios, C02 Screenshot × web, C02 E2E × and, C02 E2E × ios…"
+          "detalhe": "9/20 caso × componente com teste na camada; faltam: C01 E2E × and, C01 E2E × ios, C01 E2E × web, C02 Screenshot × and, C02 Screenshot × ios, C02 E2E × and, C02 E2E × ios, C02 E2E × web…"
         }
       ],
       "sem_linha": [],
@@ -43616,14 +43633,6 @@
           "camada": "screenshot",
           "abrev": "ios",
           "componente": "app-ios",
-          "titulo": "Lanche da noite desligado",
-          "motivo": ""
-        },
-        {
-          "caso": "C02",
-          "camada": "screenshot",
-          "abrev": "web",
-          "componente": "web-app",
           "titulo": "Lanche da noite desligado",
           "motivo": ""
         },
@@ -43732,7 +43741,7 @@
               ],
               [
                 "web",
-                false
+                true
               ]
             ],
             "e2e": [
@@ -45178,7 +45187,12 @@
           ],
           "sem_linha": [],
           "status": "ok",
-          "capturas": []
+          "capturas": [
+            "web-diario-menu-add-compact.png",
+            "web-diario-menu-add-expanded.png",
+            "web-diario-menu-add-large.png",
+            "web-diario-menu-add-medium.png"
+          ]
         },
         {
           "id": "C03",
@@ -45310,7 +45324,7 @@
           "chave": "casos",
           "rotulo": "Cada caso de teste com teste na camada declarada (unitário, mockado, screenshot, E2E)",
           "status": "aviso",
-          "detalhe": "3/16 caso × componente com teste na camada; faltam: C01 E2E × and, C01 E2E × ios, C01 E2E × web, C02 Screenshot × and, C02 Screenshot × ios, C02 Screenshot × web, C02 E2E × and, C02 E2E × ios…"
+          "detalhe": "4/16 caso × componente com teste na camada; faltam: C01 E2E × and, C01 E2E × ios, C01 E2E × web, C02 Screenshot × and, C02 Screenshot × ios, C02 E2E × and, C02 E2E × ios, C02 E2E × web…"
         }
       ],
       "sem_linha": [],
@@ -45353,14 +45367,6 @@
           "camada": "screenshot",
           "abrev": "ios",
           "componente": "app-ios",
-          "titulo": "Lanche da noite desligado",
-          "motivo": ""
-        },
-        {
-          "caso": "C02",
-          "camada": "screenshot",
-          "abrev": "web",
-          "componente": "web-app",
           "titulo": "Lanche da noite desligado",
           "motivo": ""
         },
@@ -45471,7 +45477,7 @@
               ],
               [
                 "web",
-                false
+                true
               ]
             ],
             "e2e": [
@@ -53197,7 +53203,10 @@
         "web-cardapio-hoje-compact.png",
         "web-cardapio-hoje-expanded.png",
         "web-cardapio-hoje-large.png",
-        "web-cardapio-hoje-medium.png"
+        "web-cardapio-hoje-medium.png",
+        "web-cardapio-hoje-rascunho-compact.png",
+        "web-cardapio-hoje-rascunho-large.png",
+        "web-cardapio-hoje-rascunho-medium.png"
       ],
       "design": [
         "and-cardapio-hoje-medium-nativo.png",
@@ -53327,7 +53336,11 @@
           ],
           "sem_linha": [],
           "status": "ok",
-          "capturas": []
+          "capturas": [
+            "web-cardapio-hoje-rascunho-compact.png",
+            "web-cardapio-hoje-rascunho-large.png",
+            "web-cardapio-hoje-rascunho-medium.png"
+          ]
         }
       ],
       "checks": [
@@ -53377,7 +53390,7 @@
           "chave": "visual",
           "rotulo": "Capturas de cada tela do RF em cada plataforma",
           "status": "ok",
-          "detalhe": "18 captura(s)"
+          "detalhe": "21 captura(s)"
         },
         {
           "chave": "design",
@@ -53389,7 +53402,7 @@
           "chave": "casos",
           "rotulo": "Cada caso de teste com teste na camada declarada (unitário, mockado, screenshot, E2E)",
           "status": "aviso",
-          "detalhe": "4/13 caso × componente com teste na camada; faltam: C01 E2E × and, C01 E2E × ios, C01 E2E × web, C02 Screenshot × and, C02 Screenshot × ios, C02 Screenshot × web, C02 E2E × and, C02 E2E × ios…"
+          "detalhe": "5/13 caso × componente com teste na camada; faltam: C01 E2E × and, C01 E2E × ios, C01 E2E × web, C02 Screenshot × and, C02 Screenshot × ios, C02 E2E × and, C02 E2E × ios, C02 E2E × web"
         }
       ],
       "sem_linha": [],
@@ -53432,14 +53445,6 @@
           "camada": "screenshot",
           "abrev": "ios",
           "componente": "app-ios",
-          "titulo": "Cardápio em rascunho",
-          "motivo": ""
-        },
-        {
-          "caso": "C02",
-          "camada": "screenshot",
-          "abrev": "web",
-          "componente": "web-app",
           "titulo": "Cardápio em rascunho",
           "motivo": ""
         },
@@ -53524,7 +53529,7 @@
               ],
               [
                 "web",
-                false
+                true
               ]
             ],
             "e2e": [
@@ -95643,6 +95648,90 @@
       "origem": "playwright"
     },
     {
+      "arquivo": "web-alimentos-detalhe-sem-macros-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Alimentos",
+      "estado": "detalheFamilia",
+      "rfs": [
+        "RF-ALI-ALIMENTO-014"
+      ],
+      "criterios": [
+        "RF-ALI-ALIMENTO-014:C02"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Alimento com 0 g nos três macros: o detalhe não mostra a distribuição das calorias",
+      "roteiro": "alimentos-detalhe-sem-macros",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 13068)",
+      "sha": "f1e8a8011",
+      "capturado_em": "2026-12-25T05:05:07",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-alimentos-detalhe-sem-macros-expanded.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Alimentos",
+      "estado": "detalheFamilia",
+      "rfs": [
+        "RF-ALI-ALIMENTO-014"
+      ],
+      "criterios": [
+        "RF-ALI-ALIMENTO-014:C02"
+      ],
+      "tamanho": "expanded",
+      "tema": "claro",
+      "descricao": "Alimento com 0 g nos três macros: o detalhe não mostra a distribuição das calorias",
+      "roteiro": "alimentos-detalhe-sem-macros",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 13068)",
+      "sha": "f1e8a8011",
+      "capturado_em": "2026-12-25T05:05:32",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-alimentos-detalhe-sem-macros-large.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Alimentos",
+      "estado": "detalheFamilia",
+      "rfs": [
+        "RF-ALI-ALIMENTO-014"
+      ],
+      "criterios": [
+        "RF-ALI-ALIMENTO-014:C02"
+      ],
+      "tamanho": "large",
+      "tema": "claro",
+      "descricao": "Alimento com 0 g nos três macros: o detalhe não mostra a distribuição das calorias",
+      "roteiro": "alimentos-detalhe-sem-macros",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 13068)",
+      "sha": "f1e8a8011",
+      "capturado_em": "2026-12-25T05:05:44",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-alimentos-detalhe-sem-macros-medium.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Alimentos",
+      "estado": "detalheFamilia",
+      "rfs": [
+        "RF-ALI-ALIMENTO-014"
+      ],
+      "criterios": [
+        "RF-ALI-ALIMENTO-014:C02"
+      ],
+      "tamanho": "medium",
+      "tema": "claro",
+      "descricao": "Alimento com 0 g nos três macros: o detalhe não mostra a distribuição das calorias",
+      "roteiro": "alimentos-detalhe-sem-macros",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 13068)",
+      "sha": "f1e8a8011",
+      "capturado_em": "2026-12-25T05:05:19",
+      "origem": "playwright"
+    },
+    {
       "arquivo": "web-alimentos-excluir-compact.png",
       "tipo": "imagem",
       "plataforma": "web",
@@ -97384,6 +97473,69 @@
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 13068)",
       "sha": "9129f29c8",
       "capturado_em": "2026-12-25T04:40:45",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-cardapio-hoje-rascunho-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Cardapio",
+      "estado": "hoje",
+      "rfs": [
+        "RF-ALI-CARDAPIO-011"
+      ],
+      "criterios": [
+        "RF-ALI-CARDAPIO-011:C02"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Refeições de hoje com o cardápio em rascunho",
+      "roteiro": "cardapio-hoje-rascunho",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 13068)",
+      "sha": "f1e8a8011",
+      "capturado_em": "2026-12-25T05:05:09",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-cardapio-hoje-rascunho-large.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Cardapio",
+      "estado": "hoje",
+      "rfs": [
+        "RF-ALI-CARDAPIO-011"
+      ],
+      "criterios": [
+        "RF-ALI-CARDAPIO-011:C02"
+      ],
+      "tamanho": "large",
+      "tema": "claro",
+      "descricao": "Refeições de hoje com o cardápio em rascunho",
+      "roteiro": "cardapio-hoje-rascunho",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 13068)",
+      "sha": "f1e8a8011",
+      "capturado_em": "2026-12-25T05:05:50",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-cardapio-hoje-rascunho-medium.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Cardapio",
+      "estado": "hoje",
+      "rfs": [
+        "RF-ALI-CARDAPIO-011"
+      ],
+      "criterios": [
+        "RF-ALI-CARDAPIO-011:C02"
+      ],
+      "tamanho": "medium",
+      "tema": "claro",
+      "descricao": "Refeições de hoje com o cardápio em rascunho",
+      "roteiro": "cardapio-hoje-rascunho",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 13068)",
+      "sha": "f1e8a8011",
+      "capturado_em": "2026-12-25T05:05:23",
       "origem": "playwright"
     },
     {
@@ -99287,6 +99439,90 @@
       "origem": "playwright"
     },
     {
+      "arquivo": "web-diario-futuro-sem-cardapio-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Diario",
+      "estado": "futuro",
+      "rfs": [
+        "RF-ALI-DIARIO-002"
+      ],
+      "criterios": [
+        "RF-ALI-DIARIO-002:C05"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Dia da semana que vem, sem cardápio: o aviso com o atalho",
+      "roteiro": "diario-futuro-sem-cardapio",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 13068)",
+      "sha": "f1e8a8011",
+      "capturado_em": "2026-12-25T05:05:20",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-diario-futuro-sem-cardapio-expanded.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Diario",
+      "estado": "futuro",
+      "rfs": [
+        "RF-ALI-DIARIO-002"
+      ],
+      "criterios": [
+        "RF-ALI-DIARIO-002:C05"
+      ],
+      "tamanho": "expanded",
+      "tema": "claro",
+      "descricao": "Dia da semana que vem, sem cardápio: o aviso com o atalho",
+      "roteiro": "diario-futuro-sem-cardapio",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 13068)",
+      "sha": "f1e8a8011",
+      "capturado_em": "2026-12-25T05:05:27",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-diario-futuro-sem-cardapio-large.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Diario",
+      "estado": "futuro",
+      "rfs": [
+        "RF-ALI-DIARIO-002"
+      ],
+      "criterios": [
+        "RF-ALI-DIARIO-002:C05"
+      ],
+      "tamanho": "large",
+      "tema": "claro",
+      "descricao": "Dia da semana que vem, sem cardápio: o aviso com o atalho",
+      "roteiro": "diario-futuro-sem-cardapio",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 13068)",
+      "sha": "f1e8a8011",
+      "capturado_em": "2026-12-25T05:05:31",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-diario-futuro-sem-cardapio-medium.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Diario",
+      "estado": "futuro",
+      "rfs": [
+        "RF-ALI-DIARIO-002"
+      ],
+      "criterios": [
+        "RF-ALI-DIARIO-002:C05"
+      ],
+      "tamanho": "medium",
+      "tema": "claro",
+      "descricao": "Dia da semana que vem, sem cardápio: o aviso com o atalho",
+      "roteiro": "diario-futuro-sem-cardapio",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 13068)",
+      "sha": "f1e8a8011",
+      "capturado_em": "2026-12-25T05:05:24",
+      "origem": "playwright"
+    },
+    {
       "arquivo": "web-diario-hoje-compact-escuro.png",
       "tipo": "imagem",
       "plataforma": "web",
@@ -100283,19 +100519,21 @@
       "tela": "Diario",
       "estado": "marina",
       "rfs": [
-        "RF-ALI-DIARIO-011"
+        "RF-ALI-DIARIO-011",
+        "RF-ALI-DIARIO-013"
       ],
       "criterios": [
-        "C02",
-        "C04"
+        "RF-ALI-DIARIO-011:C02",
+        "RF-ALI-DIARIO-011:C04",
+        "RF-ALI-DIARIO-013:C02"
       ],
       "tamanho": "compact",
       "tema": "claro",
       "descricao": "Diário de outro adulto",
       "roteiro": "diario-marina",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 20229)",
-      "sha": "50db07707",
-      "capturado_em": "2026-12-24T19:24:52",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 13068)",
+      "sha": "f1e8a8011",
+      "capturado_em": "2026-12-25T05:06:25",
       "origem": "playwright"
     },
     {
@@ -100327,19 +100565,21 @@
       "tela": "Diario",
       "estado": "marina",
       "rfs": [
-        "RF-ALI-DIARIO-011"
+        "RF-ALI-DIARIO-011",
+        "RF-ALI-DIARIO-013"
       ],
       "criterios": [
-        "C02",
-        "C04"
+        "RF-ALI-DIARIO-011:C02",
+        "RF-ALI-DIARIO-011:C04",
+        "RF-ALI-DIARIO-013:C02"
       ],
       "tamanho": "expanded",
       "tema": "claro",
       "descricao": "Diário de outro adulto",
       "roteiro": "diario-marina",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 20229)",
-      "sha": "50db07707",
-      "capturado_em": "2026-12-24T19:24:58",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 13068)",
+      "sha": "f1e8a8011",
+      "capturado_em": "2026-12-25T05:06:32",
       "origem": "playwright"
     },
     {
@@ -100371,19 +100611,21 @@
       "tela": "Diario",
       "estado": "marina",
       "rfs": [
-        "RF-ALI-DIARIO-011"
+        "RF-ALI-DIARIO-011",
+        "RF-ALI-DIARIO-013"
       ],
       "criterios": [
-        "C02",
-        "C04"
+        "RF-ALI-DIARIO-011:C02",
+        "RF-ALI-DIARIO-011:C04",
+        "RF-ALI-DIARIO-013:C02"
       ],
       "tamanho": "large",
       "tema": "claro",
       "descricao": "Diário de outro adulto",
       "roteiro": "diario-marina",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 20229)",
-      "sha": "50db07707",
-      "capturado_em": "2026-12-24T19:25:01",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 13068)",
+      "sha": "f1e8a8011",
+      "capturado_em": "2026-12-25T05:06:35",
       "origem": "playwright"
     },
     {
@@ -100415,19 +100657,21 @@
       "tela": "Diario",
       "estado": "marina",
       "rfs": [
-        "RF-ALI-DIARIO-011"
+        "RF-ALI-DIARIO-011",
+        "RF-ALI-DIARIO-013"
       ],
       "criterios": [
-        "C02",
-        "C04"
+        "RF-ALI-DIARIO-011:C02",
+        "RF-ALI-DIARIO-011:C04",
+        "RF-ALI-DIARIO-013:C02"
       ],
       "tamanho": "medium",
       "tema": "claro",
       "descricao": "Diário de outro adulto",
       "roteiro": "diario-marina",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 20229)",
-      "sha": "50db07707",
-      "capturado_em": "2026-12-24T19:24:55",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 13068)",
+      "sha": "f1e8a8011",
+      "capturado_em": "2026-12-25T05:06:29",
       "origem": "playwright"
     },
     {
@@ -100463,15 +100707,16 @@
       ],
       "criterios": [
         "C01",
+        "C02",
         "C03"
       ],
       "tamanho": "compact",
       "tema": "claro",
       "descricao": "Botão Adicionar: escolher a refeição ou exercício",
       "roteiro": "diario-menu-add",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 20229)",
-      "sha": "50db07707",
-      "capturado_em": "2026-12-24T19:20:31",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 13068)",
+      "sha": "f1e8a8011",
+      "capturado_em": "2026-12-25T05:06:26",
       "origem": "playwright"
     },
     {
@@ -100507,15 +100752,16 @@
       ],
       "criterios": [
         "C01",
+        "C02",
         "C03"
       ],
       "tamanho": "expanded",
       "tema": "claro",
       "descricao": "Botão Adicionar: escolher a refeição ou exercício",
       "roteiro": "diario-menu-add",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 20229)",
-      "sha": "50db07707",
-      "capturado_em": "2026-12-24T19:20:39",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 13068)",
+      "sha": "f1e8a8011",
+      "capturado_em": "2026-12-25T05:06:34",
       "origem": "playwright"
     },
     {
@@ -100551,15 +100797,16 @@
       ],
       "criterios": [
         "C01",
+        "C02",
         "C03"
       ],
       "tamanho": "large",
       "tema": "claro",
       "descricao": "Botão Adicionar: escolher a refeição ou exercício",
       "roteiro": "diario-menu-add",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 20229)",
-      "sha": "50db07707",
-      "capturado_em": "2026-12-24T19:20:43",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 13068)",
+      "sha": "f1e8a8011",
+      "capturado_em": "2026-12-25T05:06:38",
       "origem": "playwright"
     },
     {
@@ -100595,15 +100842,16 @@
       ],
       "criterios": [
         "C01",
+        "C02",
         "C03"
       ],
       "tamanho": "medium",
       "tema": "claro",
       "descricao": "Botão Adicionar: escolher a refeição ou exercício",
       "roteiro": "diario-menu-add",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 20229)",
-      "sha": "50db07707",
-      "capturado_em": "2026-12-24T19:20:35",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 13068)",
+      "sha": "f1e8a8011",
+      "capturado_em": "2026-12-25T05:06:30",
       "origem": "playwright"
     },
     {
@@ -100948,6 +101196,90 @@
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 20229)",
       "sha": "50db07707",
       "capturado_em": "2026-12-24T19:23:57",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-diario-outra-data-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Diario",
+      "estado": "ontem",
+      "rfs": [
+        "RF-ALI-DIARIO-002"
+      ],
+      "criterios": [
+        "RF-ALI-DIARIO-002:C02"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Outra data escolhida no calendário: quinta-feira, 10 de dezembro",
+      "roteiro": "diario-outra-data",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 13068)",
+      "sha": "f1e8a8011",
+      "capturado_em": "2026-12-25T05:05:00",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-diario-outra-data-expanded.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Diario",
+      "estado": "ontem",
+      "rfs": [
+        "RF-ALI-DIARIO-002"
+      ],
+      "criterios": [
+        "RF-ALI-DIARIO-002:C02"
+      ],
+      "tamanho": "expanded",
+      "tema": "claro",
+      "descricao": "Outra data escolhida no calendário: quinta-feira, 10 de dezembro",
+      "roteiro": "diario-outra-data",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 13068)",
+      "sha": "f1e8a8011",
+      "capturado_em": "2026-12-25T05:05:10",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-diario-outra-data-large.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Diario",
+      "estado": "ontem",
+      "rfs": [
+        "RF-ALI-DIARIO-002"
+      ],
+      "criterios": [
+        "RF-ALI-DIARIO-002:C02"
+      ],
+      "tamanho": "large",
+      "tema": "claro",
+      "descricao": "Outra data escolhida no calendário: quinta-feira, 10 de dezembro",
+      "roteiro": "diario-outra-data",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 13068)",
+      "sha": "f1e8a8011",
+      "capturado_em": "2026-12-25T05:05:16",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-diario-outra-data-medium.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Diario",
+      "estado": "ontem",
+      "rfs": [
+        "RF-ALI-DIARIO-002"
+      ],
+      "criterios": [
+        "RF-ALI-DIARIO-002:C02"
+      ],
+      "tamanho": "medium",
+      "tema": "claro",
+      "descricao": "Outra data escolhida no calendário: quinta-feira, 10 de dezembro",
+      "roteiro": "diario-outra-data",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 13068)",
+      "sha": "f1e8a8011",
+      "capturado_em": "2026-12-25T05:05:05",
       "origem": "playwright"
     },
     {
@@ -103627,6 +103959,90 @@
       "origem": "playwright"
     },
     {
+      "arquivo": "web-meta-nutricional-soma-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "MetaNutricional",
+      "estado": "percentual",
+      "rfs": [
+        "RF-ALI-MACRO-009"
+      ],
+      "criterios": [
+        "RF-ALI-MACRO-009:C02"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Soma diferente de 100%: a tela mostra a soma e não salva",
+      "roteiro": "meta-nutricional-soma",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 13068)",
+      "sha": "f1e8a8011",
+      "capturado_em": "2026-12-25T05:05:00",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-meta-nutricional-soma-expanded.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "MetaNutricional",
+      "estado": "percentual",
+      "rfs": [
+        "RF-ALI-MACRO-009"
+      ],
+      "criterios": [
+        "RF-ALI-MACRO-009:C02"
+      ],
+      "tamanho": "expanded",
+      "tema": "claro",
+      "descricao": "Soma diferente de 100%: a tela mostra a soma e não salva",
+      "roteiro": "meta-nutricional-soma",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 13068)",
+      "sha": "f1e8a8011",
+      "capturado_em": "2026-12-25T05:05:10",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-meta-nutricional-soma-large.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "MetaNutricional",
+      "estado": "percentual",
+      "rfs": [
+        "RF-ALI-MACRO-009"
+      ],
+      "criterios": [
+        "RF-ALI-MACRO-009:C02"
+      ],
+      "tamanho": "large",
+      "tema": "claro",
+      "descricao": "Soma diferente de 100%: a tela mostra a soma e não salva",
+      "roteiro": "meta-nutricional-soma",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 13068)",
+      "sha": "f1e8a8011",
+      "capturado_em": "2026-12-25T05:05:15",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-meta-nutricional-soma-medium.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "MetaNutricional",
+      "estado": "percentual",
+      "rfs": [
+        "RF-ALI-MACRO-009"
+      ],
+      "criterios": [
+        "RF-ALI-MACRO-009:C02"
+      ],
+      "tamanho": "medium",
+      "tema": "claro",
+      "descricao": "Soma diferente de 100%: a tela mostra a soma e não salva",
+      "roteiro": "meta-nutricional-soma",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 13068)",
+      "sha": "f1e8a8011",
+      "capturado_em": "2026-12-25T05:05:05",
+      "origem": "playwright"
+    },
+    {
       "arquivo": "web-meta-nutricional-sugerida-compact.png",
       "tipo": "imagem",
       "plataforma": "web",
@@ -104820,6 +105236,90 @@
       "origem": "playwright"
     },
     {
+      "arquivo": "web-receitas-ingrediente-medidas-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Receitas",
+      "estado": "ingrediente",
+      "rfs": [
+        "RF-ALI-RECEITA-008"
+      ],
+      "criterios": [
+        "RF-ALI-RECEITA-008:C02"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Medidas de um alimento sólido sem densidade: sem colher de sopa",
+      "roteiro": "receitas-ingrediente-medidas",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 13068)",
+      "sha": "f1e8a8011",
+      "capturado_em": "2026-12-25T05:05:49",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-receitas-ingrediente-medidas-expanded.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Receitas",
+      "estado": "ingrediente",
+      "rfs": [
+        "RF-ALI-RECEITA-008"
+      ],
+      "criterios": [
+        "RF-ALI-RECEITA-008:C02"
+      ],
+      "tamanho": "expanded",
+      "tema": "claro",
+      "descricao": "Medidas de um alimento sólido sem densidade: sem colher de sopa",
+      "roteiro": "receitas-ingrediente-medidas",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 13068)",
+      "sha": "f1e8a8011",
+      "capturado_em": "2026-12-25T05:05:59",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-receitas-ingrediente-medidas-large.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Receitas",
+      "estado": "ingrediente",
+      "rfs": [
+        "RF-ALI-RECEITA-008"
+      ],
+      "criterios": [
+        "RF-ALI-RECEITA-008:C02"
+      ],
+      "tamanho": "large",
+      "tema": "claro",
+      "descricao": "Medidas de um alimento sólido sem densidade: sem colher de sopa",
+      "roteiro": "receitas-ingrediente-medidas",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 13068)",
+      "sha": "f1e8a8011",
+      "capturado_em": "2026-12-25T05:06:05",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-receitas-ingrediente-medidas-medium.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Receitas",
+      "estado": "ingrediente",
+      "rfs": [
+        "RF-ALI-RECEITA-008"
+      ],
+      "criterios": [
+        "RF-ALI-RECEITA-008:C02"
+      ],
+      "tamanho": "medium",
+      "tema": "claro",
+      "descricao": "Medidas de um alimento sólido sem densidade: sem colher de sopa",
+      "roteiro": "receitas-ingrediente-medidas",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 13068)",
+      "sha": "f1e8a8011",
+      "capturado_em": "2026-12-25T05:05:54",
+      "origem": "playwright"
+    },
+    {
       "arquivo": "web-receitas-ingrediente-medium.png",
       "tipo": "imagem",
       "plataforma": "web",
@@ -105305,8 +105805,8 @@
       "descricao": "Restrições salvas",
       "roteiro": "restricoes-salvo",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 13068)",
-      "sha": "adef3f2eb",
-      "capturado_em": "2026-12-25T05:01:36",
+      "sha": "f1e8a8011",
+      "capturado_em": "2026-12-25T05:05:21",
       "origem": "playwright"
     },
     {
@@ -105328,8 +105828,8 @@
       "descricao": "Restrições salvas",
       "roteiro": "restricoes-salvo",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 13068)",
-      "sha": "adef3f2eb",
-      "capturado_em": "2026-12-25T05:01:45",
+      "sha": "f1e8a8011",
+      "capturado_em": "2026-12-25T05:05:31",
       "origem": "playwright"
     },
     {
@@ -105351,8 +105851,8 @@
       "descricao": "Restrições salvas",
       "roteiro": "restricoes-salvo",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 13068)",
-      "sha": "adef3f2eb",
-      "capturado_em": "2026-12-25T05:01:50",
+      "sha": "f1e8a8011",
+      "capturado_em": "2026-12-25T05:05:36",
       "origem": "playwright"
     },
     {
@@ -105374,8 +105874,8 @@
       "descricao": "Restrições salvas",
       "roteiro": "restricoes-salvo",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 13068)",
-      "sha": "adef3f2eb",
-      "capturado_em": "2026-12-25T05:01:41",
+      "sha": "f1e8a8011",
+      "capturado_em": "2026-12-25T05:05:26",
       "origem": "playwright"
     },
     {
@@ -155186,17 +155686,17 @@
         "prototipo": "05-design/telas/3-aprovado/alimentacao/Diario/Diario.dc.html",
         "prototipo_img": "proto-Diario-marina-compact-light-web.png",
         "diff_img": "diff-web-diario-marina-compact.png",
-        "ssim": 0.9795,
+        "ssim": 0.9783,
         "layout": 0.9996,
-        "cor": 0.9982,
+        "cor": 0.9981,
         "conteudo": 0.7287,
-        "aderencia": 0.9892,
+        "aderencia": 0.9887,
         "deslocamento": 0,
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "50db07707",
-        "comparado_em": "2026-12-24T19:30:56"
+        "sha": "f1e8a8011",
+        "comparado_em": "2026-12-25T05:06:40"
       },
       {
         "arquivo": "web-diario-marina-expanded-escuro.png",
@@ -155232,17 +155732,17 @@
         "prototipo": "05-design/telas/3-aprovado/alimentacao/Diario/Diario.dc.html",
         "prototipo_img": "proto-Diario-marina-expanded-light-web.png",
         "diff_img": "diff-web-diario-marina-expanded.png",
-        "ssim": 0.9962,
+        "ssim": 0.9952,
         "layout": 0.9998,
         "cor": 0.9991,
-        "conteudo": 0.4469,
-        "aderencia": 0.9979,
+        "conteudo": 0.447,
+        "aderencia": 0.9974,
         "deslocamento": 0,
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "50db07707",
-        "comparado_em": "2026-12-24T19:30:57"
+        "sha": "f1e8a8011",
+        "comparado_em": "2026-12-25T05:06:42"
       },
       {
         "arquivo": "web-diario-marina-large-escuro.png",
@@ -155278,17 +155778,17 @@
         "prototipo": "05-design/telas/3-aprovado/alimentacao/Diario/Diario.dc.html",
         "prototipo_img": "proto-Diario-marina-large-light-web.png",
         "diff_img": "diff-web-diario-marina-large.png",
-        "ssim": 0.9228,
-        "layout": 0.9985,
+        "ssim": 0.9157,
+        "layout": 0.9929,
         "cor": 0.9953,
-        "conteudo": 0.3553,
-        "aderencia": 0.96,
+        "conteudo": 0.3592,
+        "aderencia": 0.9548,
         "deslocamento": 0,
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "50db07707",
-        "comparado_em": "2026-12-24T19:30:59"
+        "sha": "f1e8a8011",
+        "comparado_em": "2026-12-25T05:06:43"
       },
       {
         "arquivo": "web-diario-marina-medium-escuro.png",
@@ -155324,17 +155824,17 @@
         "prototipo": "05-design/telas/3-aprovado/alimentacao/Diario/Diario.dc.html",
         "prototipo_img": "proto-Diario-marina-medium-light-web.png",
         "diff_img": "diff-web-diario-marina-medium.png",
-        "ssim": 0.9956,
+        "ssim": 0.9946,
         "layout": 0.9998,
-        "cor": 0.9989,
+        "cor": 0.999,
         "conteudo": 0.5408,
-        "aderencia": 0.9975,
+        "aderencia": 0.997,
         "deslocamento": 0,
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "50db07707",
-        "comparado_em": "2026-12-24T19:31:00"
+        "sha": "f1e8a8011",
+        "comparado_em": "2026-12-25T05:06:44"
       },
       {
         "arquivo": "web-diario-menu-add-compact-escuro.png",
@@ -155379,8 +155879,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "50db07707",
-        "comparado_em": "2026-12-24T19:31:02"
+        "sha": "f1e8a8011",
+        "comparado_em": "2026-12-25T05:06:46"
       },
       {
         "arquivo": "web-diario-menu-add-expanded-escuro.png",
@@ -155416,17 +155916,17 @@
         "prototipo": "05-design/telas/3-aprovado/alimentacao/Diario/Diario.dc.html",
         "prototipo_img": "proto-Diario-menuAdd-expanded-light-web.png",
         "diff_img": "diff-web-diario-menu-add-expanded.png",
-        "ssim": 0.9519,
+        "ssim": 0.9512,
         "layout": 0.9912,
-        "cor": 0.9623,
-        "conteudo": 0.31,
-        "aderencia": 0.9657,
+        "cor": 0.9632,
+        "conteudo": 0.3099,
+        "aderencia": 0.9656,
         "deslocamento": 0,
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "50db07707",
-        "comparado_em": "2026-12-24T19:31:03"
+        "sha": "f1e8a8011",
+        "comparado_em": "2026-12-25T05:06:47"
       },
       {
         "arquivo": "web-diario-menu-add-large-escuro.png",
@@ -155462,17 +155962,17 @@
         "prototipo": "05-design/telas/3-aprovado/alimentacao/Diario/Diario.dc.html",
         "prototipo_img": "proto-Diario-menuAdd-large-light-web.png",
         "diff_img": "diff-web-diario-menu-add-large.png",
-        "ssim": 0.9665,
-        "layout": 0.9893,
-        "cor": 0.9733,
-        "conteudo": 0.274,
-        "aderencia": 0.9747,
+        "ssim": 0.96,
+        "layout": 0.9851,
+        "cor": 0.9717,
+        "conteudo": 0.277,
+        "aderencia": 0.9698,
         "deslocamento": 0,
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "50db07707",
-        "comparado_em": "2026-12-24T19:31:05"
+        "sha": "f1e8a8011",
+        "comparado_em": "2026-12-25T05:06:48"
       },
       {
         "arquivo": "web-diario-menu-add-medium-escuro.png",
@@ -155508,17 +156008,17 @@
         "prototipo": "05-design/telas/3-aprovado/alimentacao/Diario/Diario.dc.html",
         "prototipo_img": "proto-Diario-menuAdd-medium-light-web.png",
         "diff_img": "diff-web-diario-menu-add-medium.png",
-        "ssim": 0.997,
+        "ssim": 0.9971,
         "layout": 1,
-        "cor": 0.9971,
-        "conteudo": 0.3474,
-        "aderencia": 0.9979,
+        "cor": 0.9974,
+        "conteudo": 0.3473,
+        "aderencia": 0.998,
         "deslocamento": 0,
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "50db07707",
-        "comparado_em": "2026-12-24T19:31:06"
+        "sha": "f1e8a8011",
+        "comparado_em": "2026-12-25T05:06:50"
       },
       {
         "arquivo": "web-diario-nutrientes-compact-escuro.png",
@@ -159579,17 +160079,17 @@
         "prototipo": "05-design/telas/3-aprovado/alimentacao/Restricoes/Restricoes.dc.html",
         "prototipo_img": "proto-Restricoes-salvo-compact-light-web.png",
         "diff_img": "diff-web-restricoes-salvo-compact.png",
-        "ssim": 0.8409,
+        "ssim": 0.9991,
         "layout": 1,
-        "cor": 0.9635,
-        "conteudo": 0.5031,
-        "aderencia": 0.9131,
+        "cor": 0.9995,
+        "conteudo": 0.484,
+        "aderencia": 0.9994,
         "deslocamento": 0,
         "regioes": [],
         "limiar": 0.95,
-        "status": "abaixo",
-        "sha": "adef3f2eb",
-        "comparado_em": "2026-12-25T05:01:52"
+        "status": "ok",
+        "sha": "f1e8a8011",
+        "comparado_em": "2026-12-25T05:06:07"
       },
       {
         "arquivo": "web-restricoes-salvo-expanded.png",
@@ -159602,17 +160102,17 @@
         "prototipo": "05-design/telas/3-aprovado/alimentacao/Restricoes/Restricoes.dc.html",
         "prototipo_img": "proto-Restricoes-salvo-expanded-light-web.png",
         "diff_img": "diff-web-restricoes-salvo-expanded.png",
-        "ssim": 0.9867,
+        "ssim": 0.9935,
         "layout": 1,
-        "cor": 0.997,
-        "conteudo": 0.2947,
-        "aderencia": 0.9928,
+        "cor": 0.9989,
+        "conteudo": 0.2933,
+        "aderencia": 0.9965,
         "deslocamento": 0,
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "adef3f2eb",
-        "comparado_em": "2026-12-25T05:01:54"
+        "sha": "f1e8a8011",
+        "comparado_em": "2026-12-25T05:06:09"
       },
       {
         "arquivo": "web-restricoes-salvo-large.png",
@@ -159625,17 +160125,17 @@
         "prototipo": "05-design/telas/3-aprovado/alimentacao/Restricoes/Restricoes.dc.html",
         "prototipo_img": "proto-Restricoes-salvo-large-light-web.png",
         "diff_img": "diff-web-restricoes-salvo-large.png",
-        "ssim": 0.9461,
-        "layout": 0.9815,
-        "cor": 0.9963,
-        "conteudo": 0.2268,
-        "aderencia": 0.9667,
+        "ssim": 0.9514,
+        "layout": 0.9814,
+        "cor": 0.998,
+        "conteudo": 0.2259,
+        "aderencia": 0.9697,
         "deslocamento": 0,
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "adef3f2eb",
-        "comparado_em": "2026-12-25T05:01:55"
+        "sha": "f1e8a8011",
+        "comparado_em": "2026-12-25T05:06:10"
       },
       {
         "arquivo": "web-restricoes-salvo-medium.png",
@@ -159648,17 +160148,17 @@
         "prototipo": "05-design/telas/3-aprovado/alimentacao/Restricoes/Restricoes.dc.html",
         "prototipo_img": "proto-Restricoes-salvo-medium-light-web.png",
         "diff_img": "diff-web-restricoes-salvo-medium.png",
-        "ssim": 0.9842,
+        "ssim": 0.9925,
         "layout": 1,
-        "cor": 0.996,
-        "conteudo": 0.358,
-        "aderencia": 0.9913,
+        "cor": 0.9987,
+        "conteudo": 0.3563,
+        "aderencia": 0.996,
         "deslocamento": 0,
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "adef3f2eb",
-        "comparado_em": "2026-12-25T05:01:56"
+        "sha": "f1e8a8011",
+        "comparado_em": "2026-12-25T05:06:11"
       },
       {
         "arquivo": "web-restricoes-ver-compact.png",
@@ -159760,43 +160260,43 @@
       "id": "02/catalogo-de-alimentos",
       "completos": 0,
       "total": 20,
-      "faltam": 1280
+      "faltam": 1240
     },
     {
       "id": "02/catalogo-de-receitas",
       "completos": 1,
       "total": 11,
-      "faltam": 316
+      "faltam": 298
     },
     {
       "id": "02/macros-por-membro",
       "completos": 0,
       "total": 13,
-      "faltam": 551
+      "faltam": 533
     },
     {
       "id": "02/preferencias-e-restricoes",
       "completos": 0,
       "total": 6,
-      "faltam": 508
+      "faltam": 506
     },
     {
       "id": "02/diario-alimentar",
       "completos": 0,
       "total": 17,
-      "faltam": 1506
+      "faltam": 1485
     },
     {
       "id": "02/cardapio-semanal",
       "completos": 0,
       "total": 13,
-      "faltam": 465
+      "faltam": 468
     },
     {
       "id": "02/lista-de-compras",
       "completos": 0,
       "total": 7,
-      "faltam": 206
+      "faltam": 221
     }
   ]
 }
