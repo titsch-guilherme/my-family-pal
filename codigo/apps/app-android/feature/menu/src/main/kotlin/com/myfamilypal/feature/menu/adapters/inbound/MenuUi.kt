@@ -41,6 +41,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.myfamilypal.core.designsystem.components.MfpButton
 import com.myfamilypal.core.designsystem.components.MfpButtonStyle
 import com.myfamilypal.core.designsystem.components.MfpEmptyState
@@ -67,6 +68,8 @@ import com.myfamilypal.core.designsystem.theme.MfpTheme
 import com.myfamilypal.core.navigation.LocalDestinationSections
 import com.myfamilypal.core.navigation.LocalMfpNavigator
 import com.myfamilypal.core.navigation.MfpRoute
+import com.myfamilypal.core.navigation.UnitChoice
+import com.myfamilypal.core.navigation.UnitsInUse
 import com.myfamilypal.core.navigation.rememberDestinationScrollState
 import com.myfamilypal.feature.menu.R
 import com.myfamilypal.feature.menu.domain.Coverage
@@ -255,6 +258,7 @@ internal fun toneOf(context: MenuContext, memberId: String) = TONES[maxOf(0, con
 internal fun FamilyMealCard(meal: MenuMeal, context: MenuContext, onAdjust: (() -> Unit)? = null) {
     val res = LocalContext.current.resources
     val s = MenuFormat.macroShares(meal.perServing)
+    val units by UnitsInUse.state.collectAsStateWithLifecycle()
     MfpMealCard(
         time = MenuFormat.mealName(res, meal.meal),
         name = meal.recipeName,
@@ -272,6 +276,7 @@ internal fun FamilyMealCard(meal: MenuMeal, context: MenuContext, onAdjust: (() 
             MfpMealServing(m.displayName, text, toneOf(context, m.memberId), stringResource(R.string.menu_serving_chip, m.displayName, text, MenuFormat.servingUnit(res, servings)))
         },
         action = onAdjust?.let { adjust -> { MfpIconButton(MenuIcons.More, stringResource(R.string.menu_adjust_named, meal.recipeName), adjust) } },
+        note = MenuFormat.ownAmounts(res, meal.flexibleIngredients, context.memberId, us = units.food == UnitChoice.Food.Us),
     )
 }
 

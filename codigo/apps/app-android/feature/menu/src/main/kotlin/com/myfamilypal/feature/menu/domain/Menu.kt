@@ -35,9 +35,25 @@ data class MenuMeal(
     val perServing: Macros,
     /** A food the family marked for the meal instead of a recipe: [recipeId] is its id (RF-ALI-ALIMENTO-019). */
     val serving: FoodServing? = null,
+    /** Empty when the recipe has none. */
+    val flexibleIngredients: List<FlexibleIngredient> = emptyList(),
 ) {
     val isFood get() = serving != null
 }
+
+/** A flexible ingredient of the recipe in this meal: what each member eats of it, in g or mL (RN-ALI-CARDAPIO-017, -018). */
+data class FlexibleIngredient(
+    val foodId: String,
+    val name: String,
+    val liquid: Boolean,
+    /** What the recipe gives per serving. */
+    val amountPerServing: Double,
+    val members: List<FlexibleAmount>,
+    val totalAmount: Double,
+)
+
+/** What a member eats of an ingredient: [adjusted] when it is not what the recipe gives for their servings, [manual] when set by hand. */
+data class FlexibleAmount(val memberId: String, val amount: Double, val adjusted: Boolean, val manual: Boolean)
 
 /** One serving of a food of the menu: its default measure when it entered the menu ("1 xícara", "100 g"). */
 data class FoodServing(val quantity: Double, val measureId: String, val measureName: String, val baseAmount: Double, val liquid: Boolean)
@@ -87,6 +103,9 @@ data class MemberRestrictions(val memberId: String, val diet: String?, val restr
 data class Slot(val date: LocalDate, val meal: Meal)
 
 data class ServingChange(val memberId: String, val servings: Double)
+
+/** A flexible ingredient set by hand for a member, in g or mL (RN-ALI-CARDAPIO-018). */
+data class AmountChange(val memberId: String, val foodId: String, val amount: Double)
 
 /** Where a week stands from today: past weeks are read-only (RN-ALI-CARDAPIO-011). */
 enum class WeekPosition { Earlier, Past, Current, Next, Later }
@@ -157,6 +176,16 @@ object MenuRules {
         val n = text.trim().replace(',', '.').toDoubleOrNull() ?: return null
         if (n < SERVING_MIN || n > SERVING_MAX || (n * 4).roundToInt() / 4.0 != n) return null
         return n
+    }
+
+    /** An amount typed by hand has no limit of its own, only what the service stores (RN-ALI-CARDAPIO-018). */
+    const val AMOUNT_MAX = 10_000.0
+    private val AMOUNT = Regex("""\d+([.,]\d*)?|[.,]\d+""")
+
+    fun parseAmount(text: String): Double? {
+        val typed = text.trim().takeIf(AMOUNT::matches) ?: return null
+        val n = typed.replace(',', '.').toDouble()
+        return if (n <= AMOUNT_MAX) Math.round(n * 100) / 100.0 else null
     }
 
     /** "Contém leite: atenção à intolerância à lactose de Guilherme" and the diet conflicts, per member (RN-ALI-RESTRICAO-006). */
