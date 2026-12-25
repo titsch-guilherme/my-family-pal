@@ -68,6 +68,8 @@ public struct DiaryRootView: View {
         } else {
             restrictionsEdit = nil
         }
+        // "Alimento salvo." shows where the food was created from, not later in the diary (DIV-1311).
+        if case .add = flow.screen, changes.notice == .saved { _ = changes.take(); snackbar.show(MfpSnackbarMessage(noticeText(.saved))) }
         if flow.screen == nil, let notice = changes.take() { snackbar.show(MfpSnackbarMessage(noticeText(notice))) }
     }
 

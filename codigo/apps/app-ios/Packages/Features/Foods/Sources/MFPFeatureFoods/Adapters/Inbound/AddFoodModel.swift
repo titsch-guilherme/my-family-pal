@@ -191,6 +191,11 @@ public final class AddFoodModel: FoodsCommandModel {
             if case .notFound(let code, _) = s.scan, case .createdWithCode(let created) = changes.notice, created == code {
                 _ = changes.take()
                 await lookup(code, retries: 3)
+            } else if s.searching {
+                // Back from "Cadastrar": the new item is on the list, also when it takes a moment (RF-ALI-DIARIO-003 C04).
+                await reread()
+                rereadTask?.cancel()
+                rereadTask = rereadLater(after: rereadDelay) { [weak self] in await self?.reread() }
             }
             return
         }
@@ -236,6 +241,14 @@ public final class AddFoodModel: FoodsCommandModel {
             guard let self, !Task.isCancelled else { return }
             await self.runSearch(s.context, text)
         }
+    }
+
+    /// Same search again with the results kept on screen; a failure leaves them as they are.
+    private func reread() async {
+        guard let s = current, s.searching, let foods = try? await useCases.search(s.context, text: s.text, category: nil) else { return }
+        let recipes = (try? await useCases.searchRecipes(s.context, text: s.text)) ?? []
+        guard current?.text == s.text else { return }
+        update { $0.search = .ready(Search(foods: foods.items, recipes: recipes)) }
     }
 
     /// Runs the pending search now (tests, and the keyboard's search key).

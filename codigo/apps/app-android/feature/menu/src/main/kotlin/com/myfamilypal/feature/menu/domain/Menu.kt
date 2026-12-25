@@ -43,7 +43,13 @@ data class MenuMeal(
 data class FoodServing(val quantity: Double, val measureId: String, val measureName: String, val baseAmount: Double, val liquid: Boolean)
 
 /** % of the day's target a member's planned day covers; macros absent when the target has no grams for them. */
-data class Coverage(val memberId: String, val date: LocalDate, val kcal: Double, val protein: Double? = null, val carbs: Double? = null, val fat: Double? = null)
+data class Coverage(val memberId: String, val date: LocalDate, val kcal: Double, val protein: Double? = null, val carbs: Double? = null, val fat: Double? = null) {
+    /**
+     * Whether the target has calories: with only some of the macros there are none to cover (RN-ALI-MACRO-002) and the
+     * service sends 0, which is not "0% da meta" (DIV-1309).
+     */
+    val hasKcalTarget get() = kcal > 0 || listOf(protein, carbs, fat).let { m -> m.all { it == null } || m.none { it == null } }
+}
 
 enum class MenuStatus { Draft, Approved }
 

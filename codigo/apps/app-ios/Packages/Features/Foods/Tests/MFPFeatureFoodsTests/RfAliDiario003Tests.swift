@@ -40,6 +40,21 @@ import Testing
         #expect(T.addFoodNewFood == "Novo alimento" && T.addFoodNewRecipe == "Nova receita")
     }
 
+    @Test("[RF-ALI-DIARIO-003] C04 Cadastrar a partir da busca: volta com o item novo na lista (DIV-1311)") func rfAliDiario003C04Back() async throws {
+        let w = FoodsWorld()
+        let m = await w.add()
+        let text = "biscoito de polvilho"
+        m.setText(text)
+        await m.runSearch(try #require(m.current).context, text)
+        #expect(m.current?.search?.value?.foods.isEmpty == true)
+        let form = await w.form()
+        form.edit { $0.name = "Biscoito de polvilho"; $0.carbsG = "80"; $0.proteinG = "2"; $0.fatG = "15" }
+        #expect(await form.save() == nil)
+        await m.load()
+        #expect(m.current?.search?.value?.foods.map(\.name) == ["Biscoito de polvilho"])
+        #expect(m.current?.text == text)
+    }
+
     @Test("[RF-ALI-DIARIO-003] C05 Quantidade inválida") func rfAliDiario003C05() async throws {
         let w = FoodsWorld()
         let m = await w.add()

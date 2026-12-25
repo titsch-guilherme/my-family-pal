@@ -216,6 +216,21 @@ class MenuWeekViewModel @Inject constructor(useCases: MenuUseCases, changes: Men
         }
     }
 
+    private var seen = false
+
+    /**
+     * The screen came back: a target or a recipe changed in another section moves the guide and the coverage, so the week
+     * is read again, now and after the usual waits (RF-ALI-CARDAPIO-013 C03, DIV-1312).
+     */
+    fun shown() {
+        if (!seen) {
+            seen = true
+            return
+        }
+        reloadWeek()
+        rereadSoon()
+    }
+
     fun retryWeek() {
         val s = current() ?: return
         _state.value = Load.Ready(s.copy(menu = Load.Loading))

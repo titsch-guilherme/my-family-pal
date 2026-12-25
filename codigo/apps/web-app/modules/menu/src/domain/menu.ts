@@ -170,6 +170,13 @@ export function parseWarning(code: string): MenuWarning | null {
   return null;
 }
 
+/**
+ * Whether the target has calories: with only some of the macros there are none to cover (RN-ALI-MACRO-002) and the
+ * service sends 0, which is not "0% da meta" (DIV-1309).
+ */
+export const hasKcalTarget = ({ kcal, protein, carbs, fat }: Coverage['percent']) =>
+  kcal > 0 || [0, 3].includes([protein, carbs, fat].filter((p) => p !== undefined).length);
+
 /** RN-ALI-CARDAPIO-005: a macro is met between 90% and 110%. */
 export const isMet = (percent: number) => percent >= 90 && percent <= 110;
 

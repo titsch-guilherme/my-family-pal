@@ -78,6 +78,10 @@ public struct Coverage: Equatable, Sendable {
     public init(_ memberId: String, _ date: MenuDay, kcal: Double, protein: Double? = nil, carbs: Double? = nil, fat: Double? = nil) {
         self.memberId = memberId; self.date = date; self.kcal = kcal; self.protein = protein; self.carbs = carbs; self.fat = fat
     }
+
+    /// Whether the target has calories: with only some of the macros there are none to cover (RN-ALI-MACRO-002) and the
+    /// service sends 0, which is not "0% da meta" (DIV-1309).
+    public var hasKcalTarget: Bool { kcal > 0 || [0, 3].contains([protein, carbs, fat].compactMap { $0 }.count) }
 }
 
 public enum MenuStatus: String, Sendable { case draft, approved }

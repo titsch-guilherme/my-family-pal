@@ -19,6 +19,21 @@ class RfAliCardapio003Test : MenuScreenTest() {
     }
 
     @Test
+    fun `(RF-ALI-CARDAPIO-003) C01 Meta sem calorias - mostra só os macros definidos, sem 0 por cento da meta (DIV-1309)`() {
+        val world = MenuWorld()
+        world.state.menus = world.state.menus.mapValues { (_, menu) ->
+            menu.copy(coverage = menu.coverage.map { if (it.memberId == "marina") it.copy(kcal = 0.0, protein = 62.0, carbs = 117.0, fat = null) else it })
+        }
+        val s = screens(world)
+        s.week()
+        val marina = s.textsUnder("coverage-marina")
+        assertTrue("Prot. 62% · Carb. 117%" in marina, marina)
+        assertFalse("da meta" in marina, marina)
+        assertFalse(s.hasLabel("Marina: ", substring = true))
+        assertTrue(s.hasLabel("Você: 97% da meta"))
+    }
+
+    @Test
     fun `(RF-ALI-CARDAPIO-003) C02 Valores da meta não aparecem - o adulto vê a cobertura percentual da outra adulta`() {
         val s = screens()
         s.week()

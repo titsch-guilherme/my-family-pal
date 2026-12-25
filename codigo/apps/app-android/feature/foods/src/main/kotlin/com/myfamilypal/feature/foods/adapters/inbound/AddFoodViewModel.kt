@@ -161,6 +161,37 @@ class AddFoodViewModel @Inject constructor(private val diary: DiaryUseCases, use
         }
     }
 
+    private var seen = false
+    private var rereadJob: Job? = null
+
+    /**
+     * The screen came back, from "Cadastrar" for example: the typed search is read again, now and after ~1 s (eventual
+     * consistency), so the new item is on the list (RF-ALI-DIARIO-003 C04).
+     */
+    fun shown() {
+        if (!seen) {
+            seen = true
+            return
+        }
+        rereadJob?.cancel()
+        rereadJob = viewModelScope.launch {
+            reread()
+            delay(1_000)
+            reread()
+        }
+    }
+
+    /** Same search again with the results kept on screen; a failure leaves them as they are. */
+    private suspend fun reread() {
+        val s = current()?.takeIf { it.searching } ?: return
+        val foods = useCases.search(s.context, s.text, null) as? MfpResult.Success ?: return
+        val recipes = diary.gateway.searchRecipes(s.context.familyId, FoodsUseCases.searchText(s.text)) as? MfpResult.Success
+        update { if (it.text == s.text) it.copy(search = Load.Ready(Search(foods.value.items, recipes?.value.orEmpty()))) else it }
+    }
+
+    /** "Alimento salvo." of a food created from here; the other notices belong to the diary. */
+    fun takeNotice(): FoodsNotice? = if (changes.notice.value == FoodsNotice.Saved) changes.take() else null
+
     fun openScanner() {
         clearError()
         update { it.copy(scan = Scan.Camera) }

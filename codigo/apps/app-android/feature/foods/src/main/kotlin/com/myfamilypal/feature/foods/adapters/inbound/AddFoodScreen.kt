@@ -89,6 +89,8 @@ fun AddFoodRoute(memberId: String, date: String, meal: String, recipeId: String?
     val detailFood by viewModel.detailFood.collectAsStateWithLifecycle()
     val snackbar = remember { SnackbarHostState() }
     CollectEffects(viewModel.effects, snackbar)
+    LaunchedEffect(Unit) { viewModel.shown() }
+    ShowNotice(viewModel::takeNotice, snackbar)
     AddFoodScreen(state, busy, error, detailFood, snackbar, viewModel)
 }
 
