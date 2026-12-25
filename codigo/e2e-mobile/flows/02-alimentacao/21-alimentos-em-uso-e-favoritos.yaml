@@ -1,0 +1,193 @@
+appId: ${APP_ID}
+name: "[RF-ALI-ALIMENTO-001][RF-ALI-ALIMENTO-004][RF-ALI-ALIMENTO-007][RF-ALI-RECEITA-001] 21 alimentos em uso e favoritos"
+tags:
+  - 02-alimentacao
+  - and
+onFlowComplete:
+  - runScript: ../../scripts/limpeza.js
+---
+# Jornada 21 — O alimento que já é da família, o que está em uso e o favorito (módulo 02, Android). Caixa preta contra dev
+# (ADR-0066): uma conta de teste vazia. Nada é simulado. Porte de passos das jornadas web 01, 02, 20 e 21.
+#
+# Cobre (requisito · caso), como registra a matriz de cobertura do módulo:
+#   RF-ALI-ALIMENTO-001 · C04 Favoritos primeiro no Adicionar alimento
+#   RF-ALI-ALIMENTO-004 · C02 Já adicionado
+#   RF-ALI-ALIMENTO-007 · C02 Alimento em uso
+#   RF-ALI-RECEITA-001 · C03 Catálogo vazio
+# O ALIMENTO-011 C02 está na jornada 24, e o DIARIO-002 C06, na 23.
+
+# Pré-voo: conta de teste vazia; entra, aceita os termos e cria a família.
+- runScript:
+    file: ../../scripts/pre-voo.js
+    env:
+      NOME: "Marina Teste"
+      CONTA: marina
+- runFlow: ../../subflows/abrir-app.yaml
+- runFlow:
+    file: ../../subflows/entrar-conta-de-teste.yaml
+    env:
+      EMAIL: ${output.marina.email}
+      SENHA: ${output.marina.senha}
+- extendedWaitUntil:
+    visible: "Aceitar e criar conta"
+    timeout: 30000
+- tapOn: "Aceitar e criar conta"
+- extendedWaitUntil:
+    visible: "Criar família"
+    timeout: 30000
+- tapOn: "Criar família"
+- extendedWaitUntil:
+    visible: "Alimentação"
+    timeout: 30000
+- tapOn: "Alimentação"
+
+# Sem receitas, a lista diz isso e oferece criar a primeira (RECEITA-001 C03).
+- extendedWaitUntil:
+    visible: "Receitas"
+    timeout: 20000
+- tapOn: "Receitas"
+- extendedWaitUntil:
+    visible: "Nenhuma receita ainda"
+    timeout: 20000
+- assertVisible: "Criar receita"
+- takeScreenshot: ${PLAT}-e2e-02-21-sem-receitas
+
+# Um item do catálogo base vai para a família; aberto de novo, ele diz que já está lá e não oferece a ação
+# (ALIMENTO-004 C02).
+- tapOn: "Alimentos"
+- extendedWaitUntil:
+    visible: "Buscar alimento"
+    timeout: 20000
+- tapOn: "Buscar alimento"
+- inputText: "iogurte natural desnatado"
+- runFlow: ../../subflows/fechar-teclado.yaml
+- extendedWaitUntil:
+    visible: "Iogurte, natural, desnatado"
+    timeout: 20000
+- tapOn: "Iogurte, natural, desnatado"
+- extendedWaitUntil:
+    visible: "Informação nutricional.*"
+    timeout: 15000
+- scrollUntilVisible:
+    element: "Adicionar ao catálogo da família"
+    direction: DOWN
+- tapOn: "Adicionar ao catálogo da família"
+- extendedWaitUntil:
+    visible: "Da família \\(1\\)"
+    timeout: 20000
+
+# O alimento da família entra numa receita; excluí-lo é recusado, com o nome dela, e ele continua no catálogo
+# (ALIMENTO-007 C02).
+- runFlow: ../../subflows/limpar-busca-de-alimentos.yaml
+- scrollUntilVisible:
+    element: "Seções de alimentação"
+    direction: UP
+- tapOn: "Receitas"
+- runFlow:
+    file: ../../subflows/nova-receita.yaml
+    env:
+      BOTAO: "Criar receita"
+      NOME: "Iogurte da casa"
+      CATEGORIA: "Lanches"
+      BUSCA: "iogurte natural desnatado"
+      ALIMENTO: "Iogurte, natural, desnatado"
+      GRAMAS: "200"
+- scrollUntilVisible:
+    element: "Seções de alimentação"
+    direction: UP
+- tapOn: "Alimentos"
+- extendedWaitUntil:
+    visible: "Da família \\(1\\)"
+    timeout: 20000
+- tapOn: "Iogurte, natural, desnatado"
+- extendedWaitUntil:
+    visible: "Mais ações"
+    timeout: 15000
+- tapOn: "Mais ações"
+- tapOn: "Excluir"
+- extendedWaitUntil:
+    visible: "Excluir “Iogurte, natural, desnatado”\\?"
+    timeout: 10000
+- tapOn:
+    text: "Excluir"
+    below: "Ele sai da busca da família.*"
+- extendedWaitUntil:
+    visible: ".*nas receitas .*Iogurte da casa.*Tire-o delas antes de excluir\\."
+    timeout: 20000
+- takeScreenshot: ${PLAT}-e2e-02-21-alimento-em-uso
+- tapOn: "Cancelar"
+- extendedWaitUntil:
+    notVisible: "Excluir “Iogurte, natural, desnatado”\\?"
+    timeout: 10000
+- runFlow: ../../subflows/voltar.yaml
+- waitForAnimationToEnd
+- extendedWaitUntil:
+    visible: "Da família \\(1\\)"
+    timeout: 20000
+
+# Em Adicionar alimento, "iogurte" traz outros itens do catálogo base antes do grego desnatado. Marcado como favorito, ele
+# passa a ser o primeiro do grupo (ALIMENTO-001 C04).
+- scrollUntilVisible:
+    element: "Seções de alimentação"
+    direction: UP
+- tapOn: "Diário"
+- extendedWaitUntil:
+    visible: "Resumo do dia"
+    timeout: 20000
+- runFlow:
+    file: ../../subflows/adicionar-na-refeicao.yaml
+    env:
+      REFEICAO: "Café da manhã"
+- extendedWaitUntil:
+    visible: "Buscar alimento ou receita"
+    timeout: 15000
+- tapOn: "Buscar alimento ou receita"
+- inputText: "iogurte"
+- runFlow: ../../subflows/fechar-teclado.yaml
+- extendedWaitUntil:
+    visible: "Catálogo base"
+    timeout: 20000
+- scrollUntilVisible:
+    element:
+      text: "Iogurte, .*"
+      below: "Catálogo base"
+    direction: DOWN
+- copyTextFrom:
+    text: "Iogurte, .*"
+    below: "Catálogo base"
+- evalScript: ${output.primeiro = maestro.copiedText}
+- assertTrue: ${output.primeiro != 'Iogurte, grego, natural, desnatado'}
+- scrollUntilVisible:
+    element: "Iogurte, grego, natural, desnatado"
+    direction: DOWN
+- tapOn: "Iogurte, grego, natural, desnatado"
+- extendedWaitUntil:
+    visible: "Marcar como favorito"
+    timeout: 15000
+- tapOn: "Marcar como favorito"
+- extendedWaitUntil:
+    visible: "Tirar dos favoritos"
+    timeout: 10000
+- runFlow: ../../subflows/voltar.yaml
+- waitForAnimationToEnd
+# A lista volta rolada, com a busca acima da tela.
+- scrollUntilVisible:
+    element: "Buscar alimento ou receita"
+    direction: UP
+- extendedWaitUntil:
+    visible: "Buscar alimento ou receita"
+    timeout: 15000
+- scrollUntilVisible:
+    element: "Catálogo base"
+    direction: UP
+- scrollUntilVisible:
+    element:
+      text: "Iogurte, .*"
+      below: "Catálogo base"
+    direction: DOWN
+- copyTextFrom:
+    text: "Iogurte, .*"
+    below: "Catálogo base"
+- evalScript: ${output.primeiro = maestro.copiedText}
+- assertTrue: ${output.primeiro == 'Iogurte, grego, natural, desnatado'}
+- takeScreenshot: ${PLAT}-e2e-02-21-favorito-primeiro

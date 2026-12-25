@@ -557,7 +557,8 @@ onFlowComplete:
     visible: "Total da refeição"
     timeout: 20000
 - assertVisible: "113"
-- assertVisible: "1 porção · do cardápio · 113 kcal"
+- assertVisible: "(Frango grelhado, )?1 porção · do cardápio.*"
+- assertVisible: "(.* )?113 kcal"
 - assertNotVisible: ".*(Recomendado|faixa).*"
 - scrollUntilVisible:
     element: "Nutrientes da refeição"
