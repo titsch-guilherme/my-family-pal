@@ -410,6 +410,8 @@ fun MfpField(
     select: Boolean = false,
     /** Capital letters the keyboard offers in a text field; by default one per word (names) or per sentence (long text). */
     capitalization: KeyboardCapitalization? = null,
+    /** Accessible name when the label alone does not say what the field is ("Marina" of "Arroz branco cru para Marina, em gramas"). */
+    accessibleName: String? = null,
 ) {
     val c = MfpTheme.colors
     val dimmed = readOnly && !select
@@ -443,7 +445,7 @@ fun MfpField(
             onValueChange = { next -> onValueChange(if (maxLength != null) next.take(maxLength) else next) },
             modifier = Modifier.fillMaxWidth().heightIn(min = if (singleLine) 48.dp else 96.dp).semantics {
                 // The label sits above the field, so the field carries it (and the unit) as its accessible name.
-                contentDescription = if (unit != null) "$label, $unit" else label
+                contentDescription = accessibleName ?: if (unit != null) "$label, $unit" else label
                 if (error != null) error(error)
             },
             enabled = enabled,
