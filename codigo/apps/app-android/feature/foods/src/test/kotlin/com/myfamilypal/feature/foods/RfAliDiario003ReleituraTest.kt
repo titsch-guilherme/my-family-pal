@@ -3,6 +3,7 @@ package com.myfamilypal.feature.foods
 import com.myfamilypal.core.common.MfpResult
 import com.myfamilypal.feature.foods.adapters.inbound.DiaryRoute
 import com.myfamilypal.feature.foods.adapters.inbound.DiaryViewModel
+import com.myfamilypal.feature.foods.adapters.inbound.Load
 import com.myfamilypal.feature.foods.domain.FoodDiary
 import com.myfamilypal.feature.foods.domain.FoodsGateway
 import com.myfamilypal.feature.foods.domain.LogItem
@@ -11,6 +12,7 @@ import com.myfamilypal.feature.foods.domain.Meal
 import com.myfamilypal.feature.foods.domain.RecentAndFavorites
 import java.time.LocalDate
 import kotlin.test.Test
+import kotlin.test.assertEquals
 import kotlin.test.assertTrue
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.awaitCancellation
@@ -72,5 +74,18 @@ class RfAliDiario003ReleituraTest : FoodsScreenTest() {
         late.complete(Unit)
         screens.idle()
         assertTrue(screens.hasLabel("Consumido 660 kcal hoje"))
+    }
+
+    @Test
+    fun `(RF-ALI-DIARIO-003) Trocar de pessoa não mostra os favoritos da anterior`() {
+        val vm = DiaryViewModel(world.diary, world.useCases, world.changes, world.connectivity)
+        screens.show { DiaryRoute("guilherme", null, vm) }
+        fun day() = (vm.state.value as Load.Ready).value
+        assertTrue(day().favorites.isNotEmpty())
+        service.favoritesHang = true
+        vm.go(memberId = "lia")
+        screens.idle(1_500)
+        assertTrue(screens.hasLabel("Consumido 610 kcal hoje"))
+        assertEquals(emptySet(), day().favorites)
     }
 }

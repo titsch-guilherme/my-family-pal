@@ -132,7 +132,10 @@ class DiaryViewModel @Inject constructor(
     fun go(date: LocalDate? = null, memberId: String? = null) {
         val day = current() ?: return
         clearError()
-        open(day.copy(date = date ?: day.date, memberId = memberId?.let { diary.memberOf(day.context, it) } ?: day.memberId, diary = Load.Loading))
+        val member = memberId?.let { diary.memberOf(day.context, it) } ?: day.memberId
+        // The favorites are of one member: another one starts without them until their own answer.
+        val favorites = if (member == day.memberId) day.favorites else emptySet()
+        open(day.copy(date = date ?: day.date, memberId = member, diary = Load.Loading, favorites = favorites))
     }
 
     private fun open(day: Day) {
