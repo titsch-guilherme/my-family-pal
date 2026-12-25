@@ -63,10 +63,10 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C02 Já adicionado | and | unidade | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/RfAliAlimento004Test.kt` | Local (JVM, Gradle) | E2 | passou |
 | C02 Já adicionado | ios | unidade | `codigo/apps/app-ios/Packages/Features/Foods/Tests/MFPFeatureFoodsTests/RfAliAlimento004Tests.swift` | Local (swift test, macOS) | E2 | passou |
 | C02 Já adicionado | web | unidade | `codigo/apps/web-app/modules/foods/tests/rf-ali-alimento-004.test.tsx` | Local (Vitest) | E1 | passou |
-| C03 Porção inválida | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-alimento-004.test.ts` | Local (Vitest) | E3 | passou |
+| C03 Porção inválida | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-alimento-004.test.ts` | Local (Vitest) | E4 | passou |
 | C03 Porção inválida | and | unidade | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/RfAliAlimento004Test.kt` | Local (JVM, Gradle) | E2 | passou |
 | C03 Porção inválida | ios | unidade | `codigo/apps/app-ios/Packages/Features/Foods/Tests/MFPFeatureFoodsTests/RfAliAlimento004Tests.swift` | Local (swift test, macOS) | E2 | passou |
-| C03 Porção inválida | web | — | N/A — no web a porção padrão é escolhida entre as medidas do alimento, sem valor digitado; a recusa de porção zero ou negativa é do serviço, provada no `ali` | — | E1 | passou |
+| C03 Porção inválida | web | E2E caixa preta (Playwright, contra dev) | `codigo/e2e-web/journeys/02-alimentacao/01-catalogo-de-alimentos.spec.mjs` | dev | E5 | passou |
 
 ## 2. Execuções
 
@@ -77,6 +77,8 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E1 | 2026-12-13 | `eba8eb4e` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#67; anexos em `06-qualidade/auditorias-de-desenvolvimento/02-alimentacao/_local/` |
 | E2 | 2026-12-13 | `f9f47d5f` | Local (JVM, Gradle) | passou | PR titsch-guilherme/my-family-pal#67; anexos em `06-qualidade/auditorias-de-desenvolvimento/02-alimentacao/_local/` |
 | E3 | 2026-12-24 | `e7d1a53c` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#640: corte do nome da cópia que preserva a parte que diz qual é o alimento (DEC-1562 revista); command-side do `servico-alimentacao`, 311 testes, na nuvem |
+| E4 | 2026-12-25 | `95126e97` | Local (Vitest, nuvem) | passou | Rodada r29 (DEC-1955): medida com quantidade zero ou negativa recusada; `servico-alimentacao`, 423 testes no command-side e 345 no query-side |
+| E5 | 2026-12-25 | `95126e97` | dev (Playwright, web-app publicado) | passou | Jornada web `01-catalogo-de-alimentos`, com a medida zero e a negativa recusadas (DEC-1955) |
 
 ## 3. RNF verificados junto
 
