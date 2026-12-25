@@ -98,8 +98,8 @@ public class RecipesCommandModel {
 
 // MARK: - List
 
-/// RF-ALI-RECEITA-001, RF-ALI-RESTRICAO-005 C02: the family's recipes, by meal group, favorites and name; with "Do app",
-/// the recipes of the app instead (RF-ALI-RECEITA-010).
+/// RF-ALI-RECEITA-001, RF-ALI-RESTRICAO-005 C02: the family's recipes, by meal group, favorites and name.
+/// RF-ALI-RECEITA-010: with "Do app", the recipes of the app instead.
 @Observable @MainActor
 public final class RecipesListModel {
     /// `nil` is "Todas".

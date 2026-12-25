@@ -40,7 +40,8 @@ func deleteBody(_ r: RecipeDetail) -> String {
 
 // MARK: - List
 
-/// Receitas (RF-ALI-RECEITA-001, -010; RF-ALI-RESTRICAO-005 C02).
+/// Receitas (RF-ALI-RECEITA-001; RF-ALI-RESTRICAO-005 C02).
+/// With "Do app" (RF-ALI-RECEITA-010).
 struct RecipesListView: View {
     @Bindable var model: RecipesListModel
     let sectionNav: AnyView?
