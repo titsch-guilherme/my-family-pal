@@ -121,6 +121,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E1 | 2026-12-25 | `afc2cfe12` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#675; anexos em `06-qualidade/auditorias-de-desenvolvimento/02-alimentacao/_local/` |
 | E2 | 2026-12-25 | `bb2af63ee` | Local (Vitest) | passou | PR do web do cardápio (branch `claude/project-thread-wd46ha`): command-side e query-side do `servico-alimentacao`, módulos do web-app e `ui-web`; capturas do web em 95% ou mais |
 | E3 | 2026-12-25 | `3e07b4dfe` | dev (Playwright, web-app publicado) | passou | Jornada web `18-ingrediente-flexivel`: C01, C07, C08, C09 e C10, contra o web e o serviço de dev |
+| E4 | 2026-12-25 | `5a4a81466` | Local (JVM, Gradle) | passou | PR do Android do cardápio (branch `claude/project-thread-wd46ha`): suíte `unit-jvm` do app Android; capturas do Cardápio no Android em 95% ou mais |
 
 ## 3. RNF verificados junto
 
