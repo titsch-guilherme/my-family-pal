@@ -6011,6 +6011,20 @@
           "hash": "7298e5b6af597fec",
           "hash_anterior": "f2644a5d6b7d966b",
           "feedback": "correção mecânica (DEC-054: um texto já aprovado ganhou destinos do iPhone, como pede a RN-APP-DADOS-007; nenhum texto mudou); DIV-1602"
+        },
+        {
+          "rodada": "2026-12-24-r50",
+          "data": "2026-12-25",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: um texto já aprovado ganhou destinos do iPhone, como pede a RN-APP-DADOS-007; nenhum texto mudou",
+          "divergencias": [
+            "DIV-1602"
+          ],
+          "hash": "f6a46cff4ec897f1",
+          "hash_anterior": "d5c85b8443c1955c",
+          "feedback": "correção mecânica (DEC-054: um texto já aprovado ganhou destinos do iPhone, como pede a RN-APP-DADOS-007; nenhum texto mudou); DIV-1602"
         }
       ],
       "decisao": "aprovado",
@@ -6018,7 +6032,7 @@
       "data": "2026-12-24",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "d5c85b8443c1955c"
+      "hash": "f6a46cff4ec897f1"
     },
     "CT:RF-BKO-MCPMEM-001": {
       "tipo": "CT",
