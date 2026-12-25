@@ -7560,6 +7560,20 @@
           "hash": "9d19df33851b799f",
           "hash_anterior": "698965f17b84887b",
           "feedback": "correção mecânica (DEC-1953: textos do cenário aprovado RF-ALI-MACRO-004 C02); DIV-1946"
+        },
+        {
+          "rodada": "2026-12-24-r41",
+          "data": "2026-12-25",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-1954: textos do protótipo aprovado Cardapio, semanaAtendida",
+          "divergencias": [
+            "DIV-1947"
+          ],
+          "hash": "2c2c05f534193404",
+          "hash_anterior": "9d19df33851b799f",
+          "feedback": "correção mecânica (DEC-1954: textos do protótipo aprovado Cardapio, semanaAtendida); DIV-1947"
         }
       ],
       "decisao": "aprovado",
@@ -7567,7 +7581,7 @@
       "data": "2026-12-25",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "9d19df33851b799f"
+      "hash": "2c2c05f534193404"
     },
     "CT:RF-BKO-MCPMEM-001": {
       "tipo": "CT",

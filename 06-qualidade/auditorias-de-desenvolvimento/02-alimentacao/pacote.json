@@ -355,7 +355,7 @@
     "TEXTO:targets.whoSees": "7852dc10e9c31ce3",
     "TEXTO:targets.whoSeesBody": "37e036ccdfcb84ee",
     "DADOS": "1f6483f6e29e58e5",
-    "ROTEIRO": "5c5fafd81f417979",
+    "ROTEIRO": "834470f4c0a3e5ab",
     "TEXTO:common.back": "9e6fd4d0027fdbd6",
     "TEXTO:common.cancel": "79493de11dd68b32",
     "TEXTO:common.close": "4351bdcbe2a974a9",
@@ -655,7 +655,9 @@
     "TEXTO:menu.flexibleTotal": "847a9b31ebda539e",
     "TEXTO:menu.ownAmounts": "579d98344a57ba63",
     "TEXTO:menu.targetChangedTitle": "d0140e6721ba1988",
-    "TEXTO:menu.targetChangedBody": "c01f84f7e086eeed"
+    "TEXTO:menu.targetChangedBody": "c01f84f7e086eeed",
+    "TEXTO:menu.macroMet": "ebe30b1a8a1fbfc0",
+    "TEXTO:menu.targetMet": "3465b42733229f2a"
   },
   "mudancas": [
     {
@@ -8694,6 +8696,33 @@
       "sha": "574765b714",
       "de": "ea2c7b820db276a5",
       "para": "9cd802da564338d8"
+    },
+    {
+      "item": "ROTEIRO",
+      "classe": "mecanica",
+      "ref": "DIV-1947",
+      "em": "2026-12-25T13:13:17",
+      "sha": "3bdd42ef62",
+      "de": "5c5fafd81f417979",
+      "para": "834470f4c0a3e5ab"
+    },
+    {
+      "item": "TEXTO:menu.macroMet",
+      "classe": "mecanica",
+      "ref": "DIV-1947",
+      "em": "2026-12-25T13:13:19",
+      "sha": "3bdd42ef62",
+      "de": "",
+      "para": "ebe30b1a8a1fbfc0"
+    },
+    {
+      "item": "TEXTO:menu.targetMet",
+      "classe": "mecanica",
+      "ref": "DIV-1947",
+      "em": "2026-12-25T13:13:20",
+      "sha": "3bdd42ef62",
+      "de": "",
+      "para": "3465b42733229f2a"
     }
   ]
 }
