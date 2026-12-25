@@ -7,7 +7,7 @@ rf: RF-SAU-EXERCICIO-002
 componente: servico-saude
 deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios/capacidades/exercicios/historias-de-usuario, 10-revisoes-de-requisitos/03-saude-e-exercicios]
 afeta: [servico-saude]
-base: 423c0a85ced71253
+base: 3081a5f370b126d3
 atualizado: 2026-12-24
 ---
 
@@ -89,7 +89,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | RN | `RN-SAU-EXERCICIO-001` | `ff14aa9fd5757a97` |
 | RN | `RN-SAU-EXERCICIO-002` | `9395e459b6e348e3` |
 | RN | `RN-SAU-EXERCICIO-010` | `5bde15160549fcab` |
-| Contrato | `codigo/contratos/health/queries/GetExercise.v1.json` | `198b3c5792f921dd` |
+| Contrato | `codigo/contratos/health/queries/GetExercise.v1.json` | `2a82bee5fd2ea246` |
 <!-- gerado:fim -->
 
 ## Notas de implementação
@@ -112,3 +112,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-23 | base alterada | Contrato `codigo/contratos/health/queries/GetExercise.v1.json` (ce8dce4a→198b3c57) |
 | 2026-12-23 | status a atualizar → implementada |  |
 | 2026-12-24 | base alterada; status implementada → a atualizar | Contrato `codigo/contratos/health/queries/GetExercise.v1.json` (ce8dce4a→198b3c57) |
+| 2026-12-24 | base alterada | Contrato `codigo/contratos/health/queries/GetExercise.v1.json` (198b3c57→2a82bee5) |

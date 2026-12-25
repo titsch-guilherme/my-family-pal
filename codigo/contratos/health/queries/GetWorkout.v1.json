@@ -118,7 +118,7 @@
                     "durationSeconds": {
                       "type": "integer",
                       "minimum": 1,
-                      "maximum": 7200,
+                      "maximum": 21600,
                       "description": "Duração em segundos."
                     },
                     "loadKg": {
@@ -169,6 +169,14 @@
                   "duration",
                   "distance_duration"
                 ]
+              },
+              "timerMode": {
+                "type": "string",
+                "enum": [
+                  "countdown",
+                  "stopwatch"
+                ],
+                "description": "Como o tempo do exercício é contado: `countdown` (contagem regressiva) ou `stopwatch` (cronômetro). Só vale para `duration` e `distance_duration` (RN-SAU-EXERCICIO-002)."
               },
               "equipment": {
                 "type": "string",

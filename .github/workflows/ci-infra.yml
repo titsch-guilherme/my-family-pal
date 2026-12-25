@@ -11,6 +11,26 @@ on:
   pull_request:
   push:
     branches: [main]
+    # The list of the `changes` job, which decides on pull requests: change both together.
+    paths:
+      - codigo/infra/**
+      - codigo/servicos/servicos-cqrs/**
+      - codigo/servicos/api-agente/**
+      - codigo/servicos/mcp-backoffice/**
+      - codigo/pacotes/admin-kit/**
+      - codigo/pacotes/service-kit/**
+      - codigo/contratos/**
+      # Module ids of the web-app, compared with the environments by web-app-modules.test.ts.
+      - codigo/pacotes/web-navigation/src/modules.ts
+      - codigo/package.json
+      - codigo/pnpm-workspace.yaml
+      - codigo/pnpm-lock.yaml
+      - codigo/tsconfig.base.json
+      - codigo/.nvmrc
+      - .github/workflows/ci-infra.yml
+      - .github/workflows/_cdk-deploy.yml
+      - .github/workflows/deploy-*.yml
+      - .github/actions/infra-setup/**
   schedule:
     - cron: '17 9 * * 1'
   workflow_dispatch:
@@ -19,8 +39,11 @@ permissions:
   contents: read
 
 concurrency:
-  group: ci-infra-${{ github.ref }}
-  cancel-in-progress: true
+  # A pull request keeps only its latest run. On main one run goes on and one waits: a newer merge takes the place of the
+  # waiting one and holds its changes too. The one going on is not cancelled, or frequent merges would never let one end.
+  # The event is in the name so that a merge never takes the place of the weekly drift, which runs on main as well.
+  group: ci-infra-${{ github.event_name }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   changes:
@@ -40,7 +63,7 @@ jobs:
         run: |
           if [ "${{ github.event_name }}" != "pull_request" ]; then echo "infra=true" >> "$GITHUB_OUTPUT"; exit 0; fi
           changed=$(git diff --name-only "$BASE" HEAD)
-          if echo "$changed" | grep -qE '^(codigo/infra/|codigo/servicos/(servicos-cqrs|api-agente|mcp-backoffice)/|codigo/pacotes/(admin|service)-kit/|codigo/contratos/|codigo/(package\.json|pnpm-workspace\.yaml|pnpm-lock\.yaml|tsconfig\.base\.json|\.nvmrc)$|\.github/workflows/(ci-infra|_cdk-deploy|deploy-[a-z]+)\.yml$|\.github/actions/infra-setup/)'; then
+          if echo "$changed" | grep -qE '^(codigo/infra/|codigo/servicos/(servicos-cqrs|api-agente|mcp-backoffice)/|codigo/pacotes/((admin|service)-kit/|web-navigation/src/modules\.ts$)|codigo/contratos/|codigo/(package\.json|pnpm-workspace\.yaml|pnpm-lock\.yaml|tsconfig\.base\.json|\.nvmrc)$|\.github/workflows/(ci-infra|_cdk-deploy|deploy-[a-z]+)\.yml$|\.github/actions/infra-setup/)'; then
             echo "infra=true" >> "$GITHUB_OUTPUT"
           else
             echo "infra=false" >> "$GITHUB_OUTPUT"

@@ -1,7 +1,7 @@
 // The data of a query, drawn as on the screens of the app (RF-IA-CONVERSA-016). Every value on it comes from the service.
 
-import { routes } from '@mfp/web-navigation';
-import { ViewCard, type ViewCardAmount, type ViewCardKind, type ViewCardMacro, type ViewCardRow } from '@mfp/ui';
+import { Button, ViewCard, type ViewCardAmount, type ViewCardKind, type ViewCardMacro, type ViewCardRow } from '@mfp/ui';
+import { useState } from 'react';
 import { Link } from 'react-router';
 import type { ViewCardPart, ViewStat } from '../../../domain/conversation.ts';
 import { cardText, pathOf } from './labels.ts';
@@ -30,15 +30,17 @@ const rowOf = ({ title, detail, trailing, state }: NonNullable<ViewCardPart['row
   record: state === 'record' ? texts().record : undefined,
 });
 
-export function ViewCardView({ part }: { readonly part: ViewCardPart }) {
+/** Starts a workout of the card, of a dependent when it is theirs. Settles when the panel is there, or could not be. */
+export type StartWorkout = (workoutId: string, memberId?: string) => Promise<unknown>;
+
+export function ViewCardView({ part, onStart }: { readonly part: ViewCardPart; readonly onStart?: StartWorkout | undefined }) {
+  const [starting, setStarting] = useState(false);
   const { kind, title, subtitle, target, stats = [], rows = [], steps = [], tags = [], series = [], emptyKey, link, action } = part;
   const { look, header, open } = KINDS[kind];
   const isDay = kind === 'day_summary';
   const energy = isDay ? stats.find(({ tone }) => tone === 'energy') : undefined;
   const path = link && pathOf(link);
   const workoutId = action?.kind === 'start_workout' && action.state === 'available' ? action.entityId : undefined;
-  // The session is of whoever the card is about: without the member, it would be recorded for the person of the chat.
-  const start = workoutId && `${routes.workouts.session(workoutId)}${target ? `&member=${encodeURIComponent(target.memberId)}` : ''}`;
   return (
     <ViewCard
       kind={look}
@@ -56,12 +58,20 @@ export function ViewCardView({ part }: { readonly part: ViewCardPart }) {
       steps={{ label: texts().howTo, items: steps }}
       trend={series.map(({ value }) => value)}
       actions={
-        start || path ? (
+        workoutId || path ? (
           <>
-            {start ? (
-              <Link className="mfp-button mfp-button--primary mfp-button--lg mfp-view-card__primary" to={start}>
+            {workoutId ? (
+              <Button
+                size="lg"
+                className="mfp-view-card__primary"
+                disabled={!onStart || starting}
+                onClick={() => {
+                  setStarting(true);
+                  void onStart?.(workoutId, target?.memberId).finally(() => setStarting(false));
+                }}
+              >
                 {texts().startWorkout}
-              </Link>
+              </Button>
             ) : null}
             {path ? (
               <Link className="mfp-button mfp-button--text mfp-button--sm" to={path}>

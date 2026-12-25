@@ -144,6 +144,16 @@ class NavigationScreenshotTest(private val case: Case) {
             see("Adicionar membro")
         }
 
+        /** Família with the data already read, and then the network drops. */
+        private fun App.familyOffline() {
+            family()
+            // As in airplane mode: the system tells the app each network is lost.
+            val manager = manager()
+            network(validated = false)
+            shadowOf(manager).networkCallbacks.forEach { it.onLost(manager.activeNetwork!!) }
+            see("Sem conexão", substring = true)
+        }
+
         private fun App.addMember() {
             family()
             tap("Adicionar membro")
@@ -213,12 +223,12 @@ class NavigationScreenshotTest(private val case: Case) {
                 family()
             },
             Case(listOf("RF-APP-DADOS-003", "RF-APP-DADOS-004"), "dados-sem-conexao") {
-                family()
-                // The network drops, as in airplane mode: the system tells the app each network is lost.
-                val manager = manager()
-                network(validated = false)
-                shadowOf(manager).networkCallbacks.forEach { it.onLost(manager.activeNetwork!!) }
-                see("Sem conexão", substring = true)
+                familyOffline()
+            },
+            Case(listOf("RF-APP-DADOS-004"), "dados-acao-indisponivel") {
+                familyOffline()
+                tap("Adicionar membro")
+                see("Sem conexão. Tente quando estiver online")
             },
             Case(listOf("RF-APP-NAV-006"), "nav-selo") {
                 family()
@@ -267,6 +277,15 @@ class NavigationScreenshotTest(private val case: Case) {
             Case(listOf("RF-APP-TELA-002"), "tela-folha-arrastando") {
                 recipeActions()
                 onNodeWithText("Editar").performTouchInput { down(center); repeat(9) { moveBy(Offset(0f, 33f)) } }
+            },
+            Case(listOf("RF-APP-DADOS-006"), "dados-voltou-da-criacao") {
+                addMember()
+                onAllNodes(hasSetTextAction()).onFirst().performTextInput("Bia")
+                // The invite goes to the system's chooser, which the JVM only records, and the form gives way to Família.
+                tap("Compartilhar convite")
+                waitUntilDoesNotExist(hasText("Compartilhar convite"), WAIT)
+                see("Bia")
+                see("Convite pronto para Bia", substring = true)
             },
             Case(listOf("RF-APP-DADOS-002"), "dados-atualizado") {
                 family()

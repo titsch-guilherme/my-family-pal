@@ -12,6 +12,8 @@ export type MuscleGroup =
 export type Equipment =
   | 'barbell' | 'dumbbell_pair' | 'dumbbell_single' | 'machine' | 'cable' | 'kettlebell' | 'band' | 'bodyweight' | 'other';
 export type LogType = 'weight_reps' | 'reps' | 'duration' | 'distance_duration';
+/** How the time of an exercise done by time is counted (RN-SAU-EXERCICIO-002, RF-SAU-EXECUCAO-016). */
+export type TimerMode = 'countdown' | 'stopwatch';
 
 export interface BaseExercise {
   readonly id: string;
@@ -21,6 +23,8 @@ export interface BaseExercise {
   readonly secondaryMuscles: ReadonlyArray<MuscleGroup>;
   readonly equipment: Equipment;
   readonly logType: LogType;
+  /** Only in the exercises done by time. */
+  readonly timerMode?: TimerMode;
 }
 
 export type MeasureGroup = 'body_weight' | 'body_composition' | 'circumference' | 'skinfold';
@@ -44,6 +48,13 @@ export const PROTOCOLS: ReadonlyArray<Protocol> = (MEASURES as unknown as { prot
 
 const baseById = new Map(BASE_EXERCISES.map((e) => [e.id, e]));
 const measureById = new Map(MEASURE_LIST.map((m) => [m.id, m]));
+
+/**
+ * The timer mode an exercise has: none when it is not done by time; distance and time is always a stopwatch; the others
+ * keep the mode chosen, which without a choice is the countdown (RN-SAU-EXERCICIO-002).
+ */
+export const timerModeOf = (logType: LogType, chosen?: TimerMode): TimerMode | undefined =>
+  logType === 'distance_duration' ? 'stopwatch' : logType === 'duration' ? (chosen ?? 'countdown') : undefined;
 
 export const baseExercise = (id: string): BaseExercise | undefined => baseById.get(id);
 export const measure = (id: string): Measure | undefined => measureById.get(id);

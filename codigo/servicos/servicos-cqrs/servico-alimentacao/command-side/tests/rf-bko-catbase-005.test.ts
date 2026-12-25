@@ -61,6 +61,12 @@ describe('RF-BKO-CATBASE-005: corrigir um item', () => {
     expect(reviseItem(translated, { name: 'Yogurt, plain', brand: 'Serra' }, false, () => 'm')?.item).toMatchObject({ brand: 'Serra', names: { 'pt-BR': 'Iogurte natural' } });
   });
 
+  it('aceita de volta as medidas da carga, com nomes de até 60 caracteres', () => {
+    const measures = [{ measureId: 'usda-porcao-1', kind: 'custom', name: 'x'.repeat(60), baseAmount: 5717 }] as const;
+    expect(reviseItem(yogurt, { measures: [...measures] }, false, () => 'm')?.item.measures).toEqual(measures);
+    expect(() => reviseItem(yogurt, { measures: [{ ...measures[0], name: 'x'.repeat(61) }] }, false, () => 'm')).toThrow();
+  });
+
   it('aceita os valores pela porção do rótulo e guarda por 100 g', () => {
     const revision = reviseItem(yogurt, { basis: { kind: 'perServing', servingAmount: 200 }, values: { kcal: 122, proteinG: 7, carbsG: 9.4, fatG: 6 } }, true, () => 'm');
     expect(revision?.item).toMatchObject({ per100: { kcal: 61, proteinG: 3.5, carbsG: 4.7, fatG: 3 }, verified: true });

@@ -1,6 +1,6 @@
 // Domain events of the tasks. `data` follows `codigo/contratos/planner/events/<Name>.v1.json`: ids, dates and types only,
 // never a title or a description (RNF-PRIV-019). The CloudEvent envelope is built by the outbox.
-import type { TaskType } from '@mfp/servico-tarefas-e-calendario-shared';
+import type { StarKind, TaskType } from '@mfp/servico-tarefas-e-calendario-shared';
 
 export interface EventDataMap {
   readonly TaskCreated: { readonly seriesId: string; readonly type: TaskType; readonly memberIds: ReadonlyArray<string>; readonly open: boolean };
@@ -13,6 +13,13 @@ export interface EventDataMap {
   readonly TaskOccurrenceClaimed: { readonly occurrenceKey: string; readonly memberId: string | null };
   readonly TaskTemplateSaved: { readonly templateId: string };
   readonly TaskTemplateDeleted: { readonly templateId: string };
+  /** Without the reason of an adjustment, which is text of the family. */
+  readonly StarsChanged: { readonly memberId: string; readonly amount: number; readonly kind: StarKind };
+  readonly RewardSaved: { readonly rewardId: string; readonly cost: number };
+  readonly RewardDeleted: { readonly rewardId: string };
+  readonly RewardRequested: { readonly requestId: string; readonly rewardId: string; readonly memberId: string };
+  readonly RewardRedeemed: { readonly rewardId: string; readonly memberId: string; readonly cost: number };
+  readonly RewardRequestDeclined: { readonly requestId: string; readonly memberId: string };
   readonly TaskDayCompleted: { readonly memberId: string; readonly date: string };
 }
 

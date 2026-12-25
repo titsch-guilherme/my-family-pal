@@ -94,7 +94,7 @@ export class DynamoReadModel implements ReadModelRepository, AccountDirectory, A
         ExpressionAttributeValues: { ':pk': userKey(userId).PK, ':access': ACCESS },
       }),
     )) as { Items?: AccessView[] } | undefined;
-    return (out?.Items ?? []).map(({ clientId, lastUsedAt }) => ({ userId, clientId, lastUsedAt }));
+    return (out?.Items ?? []).map(({ clientId, lastUsedAt, loginProviders }) => ({ userId, clientId, lastUsedAt, ...(loginProviders ? { loginProviders } : {}) }));
   }
 
   async recordAccess(access: AccessView) {

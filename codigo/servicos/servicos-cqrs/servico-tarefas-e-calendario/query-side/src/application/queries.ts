@@ -23,6 +23,7 @@ import type { Actor } from '@mfp/service-kit';
 import { DomainError, ForbiddenError, NotFoundError } from '@mfp/service-kit/errors';
 import type { Clock, ReadModelRepository } from '../ports/read-model.ts';
 import { assertCaughtUp } from './read-your-writes.ts';
+import { listRewards, statementOf, type RewardList, type StarsAnswer } from './stars.ts';
 import { maySee, searchTasks, type FoundTasks } from './search.ts';
 
 export interface QueryDeps {
@@ -73,6 +74,9 @@ export interface SearchParams {
 export type TemplateView = Pick<TaskTemplate, 'type' | 'title' | 'icon' | 'description' | 'recurrence' | 'dayParts' | 'localTime' | 'version'> & { readonly templateId: string };
 
 
+/** After every declined request: only the ones without an answer are left. */
+const NEVER = '9999-12-31';
+
 /** The board goes 12 months back and forth (RN-TAR-QUADRO-005). */
 const REACH_MONTHS = 12;
 
@@ -102,8 +106,8 @@ export const createQueryHandlers = ({ read, clock }: QueryDeps) => {
       }
       await assertCaughtUp(read, familyId, versions);
       const window = await loadWindow(read, directory, { from, to, today });
-      // The rewards part is not there yet: no request can be waiting.
-      return { days: boardOf(window, member), openRewardRequests: member.kind === 'dependent' ? null : 0 };
+      const openRewardRequests = member.kind === 'dependent' ? null : (await read.requests(familyId, NEVER)).length;
+      return { days: boardOf(window, member), openRewardRequests };
     },
 
     /** RF-TAR-QUADRO-007: the fields to see and edit and, with a key, how that occurrence is. */
@@ -142,6 +146,20 @@ export const createQueryHandlers = ({ read, clock }: QueryDeps) => {
       const { directory, member } = await authorize(actor, familyId, today);
       await assertCaughtUp(read, familyId, versions);
       return searchTasks(read, directory, member, { text, today, nextToken });
+    },
+
+    /** RF-TAR-ESTRELA-003. */
+    getStars: async ({ actor }: Caller, { familyId, versions, ...page }: { readonly familyId: string; readonly memberId?: string; readonly nextToken?: string; readonly versions?: string }): Promise<StarsAnswer> => {
+      const { directory, member } = await authorize(actor, familyId);
+      await assertCaughtUp(read, familyId, versions);
+      return statementOf(read, directory, member, page);
+    },
+
+    /** RF-TAR-ESTRELA-004, -005. */
+    listRewards: async ({ actor }: Caller, { familyId, versions }: { readonly familyId: string; readonly versions?: string }): Promise<RewardList> => {
+      const { member } = await authorize(actor, familyId);
+      await assertCaughtUp(read, familyId, versions);
+      return listRewards(read, familyId, member, clock.now());
     },
 
     /** RF-TAR-MODELO-002: the task box, the newest first. Only adults see it (RN-TAR-MODELO-004). */

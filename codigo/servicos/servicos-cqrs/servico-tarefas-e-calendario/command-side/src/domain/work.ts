@@ -82,9 +82,12 @@ export class Work {
     return { ...read, tasks, marks };
   }
 
-  emit<N extends EventName>(type: N, data: EventDataMap[N], aggregateId: string): void {
+  /** @returns the id of the event. */
+  emit<N extends EventName>(type: N, data: EventDataMap[N], aggregateId: string): string {
     const { familyId } = this.directory;
-    this.#events.push({ type, major: 1, eventId: this.ctx.newId(), subject: `family/${familyId}`, aggregateId, familyId, occurredAt: this.now, data } as AnyDomainEvent);
+    const eventId = this.ctx.newId();
+    this.#events.push({ type, major: 1, eventId, subject: `family/${familyId}`, aggregateId, familyId, occurredAt: this.now, data } as AnyDomainEvent);
+    return eventId;
   }
 
   change(): Change {

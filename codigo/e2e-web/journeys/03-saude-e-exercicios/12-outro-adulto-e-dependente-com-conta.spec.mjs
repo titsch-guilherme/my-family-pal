@@ -248,9 +248,12 @@ test('[RF-SAU-TREINO-001][RF-SAU-OBJETIVO-001][RF-SAU-TREINO-008][RF-SAU-TREINO-
     await dialog(page).getByRole('button', { name: 'Usar uma cópia' }).click();
     await expect(activePlan(page)).toContainText('Plano do Bruno', SETTLED);
     await expect(main(page).getByRole('link', { name: /Treino do Bruno/ }).first()).toBeVisible(SETTLED);
-    // Bruno's own is still among the saved ones, and he still follows no plan.
+    // Bruno still follows no plan, and his own is still among the saved ones: a plan taken from him would leave the list.
     await whoseWorkouts(page).getByRole('link', { name: 'Bruno' }).click();
-    await expect(main(page).getByRole('link', { name: 'Escolher plano de treino' })).toBeVisible(SETTLED);
+    await main(page).getByRole('link', { name: 'Escolher plano de treino' }).click();
+    await expect(title(page, 'Planos de treino')).toBeVisible();
+    await page.reload();
+    await expect(savedPlans(page).filter({ hasText: 'Plano do Bruno' })).toContainText('Bruno · ', SETTLED);
   });
 
   await brunoContext.close();

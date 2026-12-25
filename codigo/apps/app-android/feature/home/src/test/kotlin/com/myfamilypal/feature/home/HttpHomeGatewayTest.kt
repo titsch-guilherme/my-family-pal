@@ -5,6 +5,7 @@ import com.myfamilypal.core.config.AppConfig
 import com.myfamilypal.core.config.Environment
 import com.myfamilypal.core.networking.ApiClient
 import com.myfamilypal.core.networking.MfpHttpClient
+import com.myfamilypal.core.networking.ReadYourWrites
 import com.myfamilypal.core.testing.FakeSessionProvider
 import com.myfamilypal.feature.home.adapters.outbound.HttpHomeGateway
 import com.myfamilypal.feature.home.domain.FailedInvite
@@ -52,6 +53,7 @@ class HttpHomeGatewayTest {
 
     private fun gateway() = HttpHomeGateway(
         ApiClient(MfpHttpClient.create(AppConfig(Environment.Dev, "https://dev.my-family-pal.com", "test", debug = true), FakeSessionProvider(), engine(), timeZone = { "America/Sao_Paulo" })),
+        ReadYourWrites(),
     )
 
     private fun <T> MfpResult<T>.ok(): T = (this as MfpResult.Success).value
