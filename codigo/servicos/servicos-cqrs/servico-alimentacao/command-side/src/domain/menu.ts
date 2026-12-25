@@ -396,6 +396,16 @@ export function withCoverage(menu: WeeklyMenu, members: ReadonlyArray<MenuMember
   return { ...menu, coverage, warnings: limitWarnings(generalWarnings(menu.warnings), coverageWarnings(coverage, menu.meals)) };
 }
 
+/**
+ * RN-ALI-MACRO-009: a draft whose members changed target shows the coverage of the current one. The dishes and the servings
+ * stay as planned: redoing the week is the family's choice. The warning that nobody has a target follows the change too.
+ */
+export function recalculateDraft(menu: WeeklyMenu, members: ReadonlyArray<MenuMember>, now: Date): WeeklyMenu {
+  const others = menu.warnings.filter((w) => w !== 'no-targets');
+  const warnings = members.some((m) => m.targets) ? others : ['no-targets', ...others];
+  return withCoverage({ ...menu, warnings, updatedAt: now.toISOString(), version: menu.version + 1 }, members);
+}
+
 /** Requests of one generation (RN-IA-CARDAPIO-001, contract `options.constraints`). They do not change anyone's restrictions. */
 export type MenuConstraint =
   | { readonly type: 'exclude_category'; readonly categoryId: string }
