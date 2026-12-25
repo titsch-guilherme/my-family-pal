@@ -105,7 +105,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E4 | 2026-12-24 | `40ab6e4d` | dev | passou | PR titsch-guilherme/my-family-pal#634; site e API de dev (entrega `a7b552f0`): jornada web `14-lista-de-compras` passou inteira, com os casos E2E deste RF no web |
 | E5 | 2026-12-25 | `b6611159` | dev | passou | PR titsch-guilherme/my-family-pal#634; suíte web do 02 no site de dev (entrega `d619c775`), 15 de 15, com a jornada `14-lista-de-compras` |
 | E6 | 2026-12-25 | `2ca8c40b6` | Local (JVM, Gradle) | passou | PR titsch-guilherme/my-family-pal#702; anexos em `06-qualidade/auditorias-de-desenvolvimento/02-alimentacao/_local/` |
-| E7 | 2026-12-25 | `9b5266fc1` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#NNN; `command-side` 423 de 423, `query-side` 345 de 345 e módulo `menu` do web-app 124 de 124. O protótipo do Cardápio só ganhou as marcas de meta atendida (r28); nada mudou na lista de compras |
+| E7 | 2026-12-25 | `9b5266fc1` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#770; `command-side` 423 de 423, `query-side` 345 de 345 e módulo `menu` do web-app 124 de 124. O protótipo do Cardápio só ganhou as marcas de meta atendida (r28); nada mudou na lista de compras |
 | E8 | 2026-12-25 | `375c48ca0` | Local (JVM, Gradle) | passou | PR titsch-guilherme/my-family-pal#749; suíte `unit-jvm` do 02, 2.878 de 2.878, com as seis capturas de `compras-lista` |
 
 ## 3. RNF verificados junto
