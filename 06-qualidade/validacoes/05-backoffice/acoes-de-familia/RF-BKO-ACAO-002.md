@@ -52,6 +52,15 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C01 Bloquear a família | id-fam | unitário | `codigo/servicos/servicos-cqrs/servico-identidade-familia/query-side/tests/rf-bko-acao.test.ts` | Local (Vitest) | E1 | passou |
 | C02 Desbloquear a família | id-fam | unitário | `codigo/servicos/servicos-cqrs/servico-identidade-familia/command-side/tests/rf-bko-acao-002.test.ts` | Local (Vitest) | E1 | passou |
 | C02 Desbloquear a família | id-fam | unitário | `codigo/servicos/servicos-cqrs/servico-identidade-familia/query-side/tests/rf-bko-acao.test.ts` | Local (Vitest) | E1 | passou |
+| C01 Bloquear a família | ali | unitário | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-bko-acao.test.ts` | Local (Vitest) | E2 | passou |
+| C01 Bloquear a família | ali | unitário | `codigo/servicos/servicos-cqrs/servico-alimentacao/query-side/tests/rf-bko-acao.test.ts` | Local (Vitest) | E2 | passou |
+| C01 Bloquear a família | sau | unitário | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-bko-acao.test.ts` | Local (Vitest) | E2 | passou |
+| C01 Bloquear a família | tar | unitário | `codigo/servicos/servicos-cqrs/servico-tarefas-e-calendario/command-side/tests/rf-bko-acao.test.ts` | Local (Vitest) | E2 | passou |
+| C01 Bloquear a família | sau | unitário | `codigo/servicos/servicos-cqrs/servico-saude/query-side/tests/rf-bko-acao.test.ts` | Local (Vitest) | E2 | passou |
+| C01 Bloquear a família | tar | unitário | `codigo/servicos/servicos-cqrs/servico-tarefas-e-calendario/query-side/tests/rf-bko-acao.test.ts` | Local (Vitest) | E2 | passou |
+| C02 Desbloquear a família | ali | unitário | `codigo/servicos/servicos-cqrs/servico-alimentacao/query-side/tests/rf-bko-acao.test.ts` | Local (Vitest) | E2 | passou |
+| C02 Desbloquear a família | sau | unitário | `codigo/servicos/servicos-cqrs/servico-saude/query-side/tests/rf-bko-acao.test.ts` | Local (Vitest) | E2 | passou |
+| C02 Desbloquear a família | tar | unitário | `codigo/servicos/servicos-cqrs/servico-tarefas-e-calendario/query-side/tests/rf-bko-acao.test.ts` | Local (Vitest) | E2 | passou |
 
 ## 2. Execuções
 
@@ -60,6 +69,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | Execução | Data | SHA | Onde | Resultado | Registro e evidência |
 |---|---|---|---|---|---|
 | E1 | 2026-12-24 | `650bf703a` | Local (Vitest) | passou | PR do serviço de bloqueio e sessões; anexos em `06-qualidade/auditorias-de-desenvolvimento/05-backoffice/_local/` |
+| E2 | 2026-12-24 | `b3ff11c2` | Local (Vitest) | passou | PR da recusa na alimentação, na saúde e nas tarefas; anexos em `06-qualidade/auditorias-de-desenvolvimento/05-backoffice/_local/` |
 
 ## 3. RNF verificados junto
 
@@ -82,4 +92,4 @@ Cenários removidos da história. A linha sai da tabela 1 e fica aqui com a últ
 
 ## 6. Desvios e observações
 
-- Alimentação, saúde e assistente passam a recusar no PR seguinte (DEC-1480); até lá, um token já emitido funciona neles por até 1 hora.
+- Alimentação, saúde e tarefas recusam pelo diretório da família, assim que o evento chega; o assistente recusa porque lê a pessoa no serviço de identidade a cada mensagem (DEC-1484).
