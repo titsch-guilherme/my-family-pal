@@ -75,11 +75,11 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C05 Alimento com restrição de um membro | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-alimento-019.test.ts` | Local (Vitest) | E11 | passou |
 | C05 Alimento com restrição de um membro | web | unidade | `codigo/apps/web-app/modules/menu/tests/rf-ali-alimento-019.test.tsx` | Local (Vitest) | E11 | passou |
 | C04 Alimento sem refeição marcada | and | N/A | N/A — quem decide o que entra no cardápio é o gerador do serviço; o Android só mostra o cardápio pronto | — | — | — |
-| C05 Alimento com restrição de um membro | and | unidade | `codigo/apps/app-android/feature/menu/src/test/kotlin/com/myfamilypal/feature/menu/RfAliAlimento019MenuTest.kt` | Local (JVM, Gradle) | E12 | passou |
-| C01 Marcar as refeições de um alimento da família | and | unidade | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/RfAliAlimento019Test.kt` | Local (JVM, Gradle) | E12 | passou |
-| C02 Marcar um alimento do catálogo base | and | unidade | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/RfAliAlimento019Test.kt` | Local (JVM, Gradle) | E12 | passou |
-| C03 O cardápio usa o alimento nas refeições marcadas | and | unidade | `codigo/apps/app-android/feature/menu/src/test/kotlin/com/myfamilypal/feature/menu/RfAliAlimento019MenuTest.kt` | Local (JVM, Gradle) | E12 | passou |
-| C03 O cardápio usa o alimento nas refeições marcadas | and | unidade | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/RfAliAlimento019Test.kt` | Local (JVM, Gradle) | E12 | passou |
+| C05 Alimento com restrição de um membro | and | unidade | `codigo/apps/app-android/feature/menu/src/test/kotlin/com/myfamilypal/feature/menu/RfAliAlimento019MenuTest.kt` | Local (JVM, Gradle) | E13 | passou |
+| C01 Marcar as refeições de um alimento da família | and | unidade | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/RfAliAlimento019Test.kt` | Local (JVM, Gradle) | E13 | passou |
+| C02 Marcar um alimento do catálogo base | and | unidade | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/RfAliAlimento019Test.kt` | Local (JVM, Gradle) | E13 | passou |
+| C03 O cardápio usa o alimento nas refeições marcadas | and | unidade | `codigo/apps/app-android/feature/menu/src/test/kotlin/com/myfamilypal/feature/menu/RfAliAlimento019MenuTest.kt` | Local (JVM, Gradle) | E13 | passou |
+| C03 O cardápio usa o alimento nas refeições marcadas | and | unidade | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/RfAliAlimento019Test.kt` | Local (JVM, Gradle) | E13 | passou |
 
 ## 2. Execuções
 
@@ -99,6 +99,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E10 | 2026-12-24 | `cd9fb5cd2` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#580, com a main do PR 315 (nomes no idioma do app, DEC-347); command-side e query-side do `servico-alimentacao`, módulos `foods` e `menu` do web-app, capturas do web refeitas |
 | E11 | 2026-12-24 | `c63b1e682` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#610: nome no idioma do app no cardápio gerado (DEC-1565), com a main do PR 580 (alimento composto); command-side e query-side do `servico-alimentacao`, módulos `foods` e `menu` do web-app |
 | E12 | 2026-12-24 | `6464213e` | Local (JVM, Gradle) | passou | PR titsch-guilherme/my-family-pal#610, na nuvem, pela thread autora, antes de trazer a main do PR 580; os testes do RF nos módulos `feature:foods` e `feature:menu`. O contrato só ganhou um campo opcional, que o Android ainda não manda |
+| E13 | 2026-12-24 | `03ee353cb` | Local (JVM, Gradle) | passou | PR do Android que manda `locale` em `CMD-GenerateWeeklyMenu` (DEC-1565), na nuvem; suíte JVM inteira do Android, 2316 testes, com `HttpMenuGatewayTest` novo, e capturas refeitas; no manifesto só mudaram o SHA e a data |
 
 ## 3. RNF verificados junto
 

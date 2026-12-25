@@ -61,7 +61,7 @@
     "TEXTO:assessment.viewMeasures": "6b97b078288b6cc5",
     "TEXTO:common.back": "9e6fd4d0027fdbd6",
     "TEXTO:common.cancel": "79493de11dd68b32",
-    "TEXTO:common.close": "8a9606ddd30d406b",
+    "TEXTO:common.close": "4351bdcbe2a974a9",
     "TEXTO:common.continue": "3e9859e4da7c21ba",
     "TEXTO:common.delete": "f242364e2c1098e8",
     "TEXTO:common.discard": "03ce8fe300767329",
@@ -613,7 +613,7 @@
     "TEXTO:workouts.workoutName": "ae1685ae452b973d",
     "TEXTO:workouts.workoutsAndRests": "d2c34271dfaa4062",
     "DADOS": "21671eafd0ce329e",
-    "ROTEIRO": "bca6c436f9d9cbfa",
+    "ROTEIRO": "eb3a3c7718a2428b",
     "TEXTO:session.skipRestShort": "c0bb4174c3c72202",
     "TEXTO:session.suggestKeepNewLoadWhy": "0e46e9a0ad3c11ec",
     "TEXTO:common.network": "7d5f79ebad596a25",
@@ -3258,6 +3258,15 @@
       "para": "8fcd5b457ffe87cc"
     },
     {
+      "item": "ROTEIRO",
+      "classe": "decisao",
+      "ref": "DEC-1320",
+      "em": "2026-12-24T11:05:34",
+      "sha": "121f0c3e",
+      "de": "c420dab0c2a9a072",
+      "para": "a95403921c3f5b3e"
+    },
+    {
       "item": "TELA:BibliotecaExercicios",
       "classe": "decisao",
       "ref": "DEC-1325",
@@ -5668,6 +5677,24 @@
       "sha": "daaafe80b",
       "de": "d601fcf1ad1d79ac",
       "para": "d51c2d68b8474ca1"
+    },
+    {
+      "item": "TEXTO:common.close",
+      "classe": "mecanica",
+      "ref": "DIV-1550",
+      "em": "2026-12-24T22:04:56",
+      "sha": "838a519543",
+      "de": "8a9606ddd30d406b",
+      "para": "4351bdcbe2a974a9"
+    },
+    {
+      "item": "ROTEIRO",
+      "classe": "decisao",
+      "ref": "DEC-1320",
+      "em": "2026-12-24T23:57:51",
+      "sha": "e78e94d5b",
+      "de": "bca6c436f9d9cbfa",
+      "para": "eb3a3c7718a2428b"
     }
   ]
 }

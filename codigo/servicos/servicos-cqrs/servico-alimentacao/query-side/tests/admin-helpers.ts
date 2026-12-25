@@ -1,5 +1,5 @@
 import type { OperatorAccounts } from '@mfp/admin-kit';
-import { DEV_CLAIMS_HEADER, LOCAL_OPERATORS, LOCAL_WEB_CLIENT, MemoryAuditWriter, MemoryConfirmationStore, devClaims, headerClaims, localOperatorAccounts } from '@mfp/admin-kit/local';
+import { DEV_CLAIMS_HEADER, LOCAL_OPERATORS, LOCAL_WEB_CLIENT, MemoryAuditWriter, MemoryCallCounter, MemoryConfirmationStore, devClaims, headerClaims, localOperatorAccounts } from '@mfp/admin-kit/local';
 import { ulid } from '@mfp/service-kit';
 import { Ajv2020 } from 'ajv/dist/2020.js';
 import { expect } from 'vitest';
@@ -29,7 +29,7 @@ export const makeAdminHarness = async () => {
     config: testConfig,
     views: h.views,
     baseCatalog: new MemoryBaseCatalog(seedBaseFoods()),
-    admin: { claims: headerClaims, operators, channels: { [LOCAL_WEB_CLIENT]: 'web' }, confirmations: new MemoryConfirmationStore(), trail, clock: { now: () => new Date(NOW) }, ids: { next: () => ulid() } },
+    admin: { claims: headerClaims, operators, channels: { [LOCAL_WEB_CLIENT]: 'web' }, calls: new MemoryCallCounter(), confirmations: new MemoryConfirmationStore(), trail, clock: { now: () => new Date(NOW) }, ids: { next: () => ulid() } },
   });
   const ask = async (contract: QueryContract, params: Record<string, string>, { as = 'leo', reason = REASON as object | null } = {}) => {
     const answer = await app.inject({
