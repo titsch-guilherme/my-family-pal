@@ -61,6 +61,7 @@ fun FoodFormRoute(foodId: String?, viewModel: FoodFormViewModel = hiltViewModel(
         FoodPickerScreens(s, viewModel.picker, stringResource(R.string.recipes_ingredient), chosen, snackbar, onDone = viewModel::ingredientChosen)
         return
     }
+    OnUnitsChange(FoodUnits.us) { viewModel.edit { it.copy(servingAmount = "") } }
     FoodFormScreen(foodId != null, state, busy, error, snackbar, viewModel::edit, viewModel::addIngredient, viewModel::save)
 }
 

@@ -77,7 +77,8 @@ private fun FamilyFoodFrame(
 fun FoodMeasuresRoute(foodId: String, viewModel: FamilyFoodViewModel = hiltViewModel()) {
     val snackbar = remember { SnackbarHostState() }
     var kind by rememberSaveable { mutableStateOf("serving") }
-    var equals by rememberSaveable { mutableStateOf("") }
+    // The units are a key: when the account's choice arrives with the screen open, the typed number would change its meaning.
+    var equals by rememberSaveable(FoodUnits.us) { mutableStateOf("") }
     var name by rememberSaveable { mutableStateOf("") }
     var submitted by remember { mutableStateOf(false) }
     val amountFocus = remember { FocusRequester() }

@@ -134,4 +134,43 @@ class RfAliAlimento011UnidadesTest : FoodsScreenTest() {
         s.click("Registrar tudo")
         assertEquals(200.0, s.logged().last().quantity)
     }
+
+    /** The account's choice arrives after the screen, with a number typed in the units of the language. */
+    private fun imperialArrives() {
+        UnitsInUse.set(UnitChoice.Imperial)
+        s.idle()
+    }
+
+    @Test
+    fun `(RF-ALI-ALIMENTO-011) C02 Unidade imperial - a preferência que chega ao escolher um alimento limpa a quantidade digitada`() {
+        UnitsInUse.set(UnitChoice.International)
+        s.dailyFoods()
+        s.click("Adicionar alimento")
+        s.type("Buscar alimento", "Arroz branco cozido")
+        s.clickLast("Arroz branco cozido")
+        s.type("Quanto?", "100")
+        imperialArrives()
+        assertEquals("", s.valueOf("Quanto?"))
+    }
+
+    @Test
+    fun `(RF-ALI-ALIMENTO-011) C02 Unidade imperial - a preferência que chega com a medida nova aberta limpa a equivalência digitada`() {
+        UnitsInUse.set(UnitChoice.International)
+        s.measures("alimento-granola-caseira")
+        s.fill(compose, "Equivale a, g", "100")
+        imperialArrives()
+        assertEquals("", s.valueOf("Equivale a, oz"))
+    }
+
+    @Test
+    fun `(RF-ALI-ALIMENTO-011) C02 Unidade imperial - a preferência que chega com o cadastro aberto limpa a porção digitada`() {
+        UnitsInUse.set(UnitChoice.International)
+        s.form()
+        s.click("Por porção do rótulo")
+        s.fill(compose, "Nome", "Biscoito de polvilho")
+        s.fill(compose, "Porção do rótulo, g", "30")
+        imperialArrives()
+        assertEquals("", s.valueOf("Porção do rótulo, oz"))
+        assertEquals("Biscoito de polvilho", s.valueOf("Nome"))
+    }
 }

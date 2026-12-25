@@ -102,7 +102,8 @@ private fun QuantityStep(food: FoodDetail, title: String, duplicate: Boolean, pi
     val res = LocalContext.current.resources
     val measures = DiaryFormat.recordableMeasures(food)
     var measureId by rememberSaveable(food.foodId) { mutableStateOf(food.defaultMeasureId ?: if (food.liquid) "milliliter" else "gram") }
-    var quantity by rememberSaveable(food.foodId) { mutableStateOf("") }
+    // The units are a key: when the account's choice arrives with the screen open, the typed number would change its meaning.
+    var quantity by rememberSaveable(food.foodId, FoodUnits.us) { mutableStateOf("") }
     var tried by rememberSaveable(food.foodId) { mutableStateOf(false) }
     val measure = measures.firstOrNull { it.measureId == measureId } ?: measures.first()
     // Grams and milliliters are typed in oz and fl oz in US, and kept in g and mL (RN-ALI-ALIMENTO-011).

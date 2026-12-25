@@ -569,10 +569,10 @@
     "TEXTO:diary.swap": "72d8356b0e5090da",
     "TEXTO:diary.swapFor": "64b32aab4b8cb608",
     "TEXTO:diary.swapSuggested": "a01d04eccceef9c6",
-    "TEXTO:nutrition.fluidOunces": "cdd5cd618ad17333",
-    "TEXTO:nutrition.ounces": "51748264e1d22f50",
-    "TEXTO:nutrition.unitFlOz": "8669e54f7ad5f9cf",
-    "TEXTO:nutrition.unitOz": "22adba968d87a6d6",
+    "TEXTO:nutrition.fluidOunces": "ef8c77478adb0679",
+    "TEXTO:nutrition.ounces": "976db778e4fef838",
+    "TEXTO:nutrition.unitFlOz": "bcf730e3487a2c66",
+    "TEXTO:nutrition.unitOz": "6e6da4eb410f7913",
     "TEXTO:health.unitKg": "3e7602c1eb054f13",
     "TEXTO:health.unitLb": "471bda647883c662",
     "TEXTO:data.offlineAction": "efa8fa0e60555cf4",
@@ -7360,6 +7360,42 @@
       "sha": "19f41976b1",
       "de": "325193f20ede9499",
       "para": "313be76ad6a88bf4"
+    },
+    {
+      "item": "TEXTO:nutrition.fluidOunces",
+      "classe": "mecanica",
+      "ref": "DIV-336",
+      "em": "2026-12-25T11:34:29",
+      "sha": "9a0fd6df43",
+      "de": "cdd5cd618ad17333",
+      "para": "ef8c77478adb0679"
+    },
+    {
+      "item": "TEXTO:nutrition.ounces",
+      "classe": "mecanica",
+      "ref": "DIV-336",
+      "em": "2026-12-25T11:34:31",
+      "sha": "9a0fd6df43",
+      "de": "51748264e1d22f50",
+      "para": "976db778e4fef838"
+    },
+    {
+      "item": "TEXTO:nutrition.unitFlOz",
+      "classe": "mecanica",
+      "ref": "DIV-336",
+      "em": "2026-12-25T11:34:32",
+      "sha": "9a0fd6df43",
+      "de": "8669e54f7ad5f9cf",
+      "para": "bcf730e3487a2c66"
+    },
+    {
+      "item": "TEXTO:nutrition.unitOz",
+      "classe": "mecanica",
+      "ref": "DIV-336",
+      "em": "2026-12-25T11:34:34",
+      "sha": "9a0fd6df43",
+      "de": "22adba968d87a6d6",
+      "para": "6e6da4eb410f7913"
     }
   ]
 }
