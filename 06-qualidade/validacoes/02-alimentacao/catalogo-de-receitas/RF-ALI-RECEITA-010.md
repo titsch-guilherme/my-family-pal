@@ -85,6 +85,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E1 | 2026-12-24 | `221421785` | Local (Vitest) | passou | branch claude/project-thread-2eoqjc (PR das receitas do app na família, serviço e web); anexos em `06-qualidade/auditorias-de-desenvolvimento/02-alimentacao/_local/` |
 | E2 | 2026-12-24 | `fdf3af0a9` | Local (Vitest) | passou | PR das receitas do app na família (branch `claude/project-thread-2eoqjc`), com a main dos PRs 315 e 580 e os alimentos do dia a dia; command-side, query-side, módulo `recipes` do web-app e capturas do web refeitas |
 | E3 | 2026-12-25 | `2f656f1b2` | Local (Vitest) | passou | PR das receitas do app na família (branch `claude/project-thread-2eoqjc`), com a main do PR 655; command-side (367) e query-side (327) do `servico-alimentacao`, módulo `recipes` do web-app (56) e capturas do web refeitas |
+| E4 | 2026-12-25 | `3489c2c48` | Local (macOS, Swift Testing; simulador iPhone, iOS 27.2) | passou | PR das receitas do app no iPhone (branch `claude/project-thread-ys3azg`); pacote `Recipes` do app-ios (46) e as 16 capturas de `receitas-do-app` e `receitas-do-app-detalhe` a 95% ou mais do protótipo |
 
 ## 3. RNF verificados junto
 
