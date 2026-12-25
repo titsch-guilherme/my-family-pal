@@ -69,7 +69,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C02 Receita | ali | — | N/A — o aviso é da tela, com os alérgenos do QRY-GetFood e as restrições do QRY-GetDietaryRestrictions (DEC-115) | — | — | — |
 | C02 Receita | and | unidade | `codigo/apps/app-android/feature/recipes/src/test/kotlin/com/myfamilypal/feature/recipes/RfAliRestricao005Test.kt` | Local (JVM, Gradle) | E1 | passou |
 | C02 Receita | ios | unidade | `codigo/apps/app-ios/Packages/Features/Recipes/Tests/MFPFeatureRecipesTests/RfAliRestricao005Tests.swift` | Local (swift test, macOS) | E1 | passou |
-| C02 Receita | web | unidade | `codigo/apps/web-app/modules/recipes/tests/rf-ali-restricao-005.test.tsx`, `codigo/apps/web-app/shell/tests/nutrition-badges.test.ts` | Local (Vitest) | E5 | passou |
+| C02 Receita | web | unidade | `codigo/apps/web-app/modules/recipes/tests/rf-ali-restricao-005.test.tsx` | Local (Vitest) | E5 | passou |
 | C03 Alimento sem informação | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/query-side/tests/rf-ali-restricao-005.test.ts` | Local (Vitest) | E4 | passou |
 | C01 Detalhe do alimento | and | unidade | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/RfAliRestricao005FoodTest.kt` | Local (JVM, Gradle) | E3 | passou |
 | C01 Detalhe do alimento | ios | unidade | `codigo/apps/app-ios/Packages/Features/Foods/Tests/MFPFeatureFoodsTests/RfAliRestricao005FoodTests.swift` | Local (swift test, macOS) | E3 | passou |
