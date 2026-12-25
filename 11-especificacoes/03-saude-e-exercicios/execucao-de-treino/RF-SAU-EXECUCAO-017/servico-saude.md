@@ -1,13 +1,13 @@
 ---
 id: ESP-RF-SAU-EXECUCAO-017-servico-saude
-status: implementada   # a fazer | em implementação | implementada | a atualizar | obsoleta
+status: a atualizar   # a fazer | em implementação | implementada | a atualizar | obsoleta
 prontidao: pronta   # gerado
 responsavel: Claude, thread Conduzir o treino pelo assistente
 rf: RF-SAU-EXECUCAO-017
 componente: servico-saude
 deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios/capacidades/execucao-de-treino/historias-de-usuario, 10-revisoes-de-requisitos/03-saude-e-exercicios]
 afeta: [servico-saude]
-base: 8f3eca97d144513e
+base: ef1e0d28ef17fbb7
 atualizado: 2026-12-24
 ---
 
@@ -100,7 +100,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Contrato | `codigo/contratos/health/commands/UpdateWorkoutFromSession.v1.json` | `ff07e1232034e948` |
 | Contrato | `codigo/contratos/health/events/WorkoutCreated.v1.json` | `0bbd9f08658010e3` |
 | Contrato | `codigo/contratos/health/events/WorkoutUpdated.v1.json` | `9b541b3c6ea7d0a9` |
-| Contrato | `codigo/contratos/health/queries/GetWorkoutSessionSummary.v1.json` | `14b4cd5d5abdfa45` |
+| Contrato | `codigo/contratos/health/queries/GetWorkoutSessionSummary.v1.json` | `4bb5e4704b427a84` |
 <!-- gerado:fim -->
 
 ## Notas de implementação
@@ -115,3 +115,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 |---|---|---|
 | 2026-12-24 | criada | gerada a partir do RF aprovado |
 | 2026-12-24 | status a fazer → implementada | Claude, thread Conduzir o treino pelo assistente |
+| 2026-12-24 | base alterada; status implementada → a atualizar | Contrato `codigo/contratos/health/queries/GetWorkoutSessionSummary.v1.json` (14b4cd5d→4bb5e470) |

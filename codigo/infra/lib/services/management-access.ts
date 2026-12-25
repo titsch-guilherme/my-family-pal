@@ -1,6 +1,6 @@
 // What the functions of any service need to serve management operations (`Admin<Name>`) with `@mfp/admin-kit` (ADR-0061,
 // ADR-0069): the routes on the management API, the variables the kit reads and the least access to the operators' pool, to
-// the confirmations and to the trail.
+// the confirmations, to the count of calls and to the trail.
 import type { Stack } from 'aws-cdk-lib';
 import * as apigw from 'aws-cdk-lib/aws-apigatewayv2';
 import type { HttpJwtAuthorizer } from 'aws-cdk-lib/aws-apigatewayv2-authorizers';
@@ -45,7 +45,8 @@ export const grantManagement = (fn: lambda.Function, side: 'command' | 'query', 
   // The trail is append-only: no function may change or delete a record, and only servico-backoffice reads it.
   // Only on the table: `grant` would add its indexes, which nobody writes.
   fn.addToRolePolicy(new iam.PolicyStatement({ actions: ['dynamodb:PutItem'], resources: [auditTable.tableArn] }));
-  controlTable.grant(fn, 'dynamodb:UpdateItem');
+  // The calls (RN-BKO-API-006) and the open sessions (RN-BKO-MCP-007) of each operator, written by every function.
+  fn.addToRolePolicy(new iam.PolicyStatement({ actions: ['dynamodb:UpdateItem'], resources: [controlTable.tableArn], conditions: { 'ForAllValues:StringLike': { 'dynamodb:LeadingKeys': ['CALLS#*', 'CONNECTIONS#*'] } } }));
   if (side === 'command') controlTable.grant(fn, 'dynamodb:GetItem', 'dynamodb:PutItem', 'dynamodb:DeleteItem');
   key.grantEncryptDecrypt(fn);
 };

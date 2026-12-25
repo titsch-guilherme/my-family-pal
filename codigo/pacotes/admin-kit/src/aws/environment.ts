@@ -1,7 +1,8 @@
-import type { AuditWriter, Channel, ConfirmationStore, ConnectionStore, OperatorAccounts } from '../ports.ts';
+import type { AuditWriter, CallCounter, Channel, ConfirmationStore, ConnectionStore, OperatorAccounts } from '../ports.ts';
 import { createCognitoClient, createDocumentClient } from './clients.ts';
 import { CognitoOperatorAccounts } from './cognito-operator-accounts.ts';
 import { DynamoAuditWriter } from './dynamo-audit-writer.ts';
+import { DynamoCallCounter } from './dynamo-call-counter.ts';
 import { DynamoConfirmationStore } from './dynamo-confirmation-store.ts';
 import { DynamoConnectionStore } from './dynamo-connection-store.ts';
 
@@ -38,6 +39,7 @@ export const awsAdminOptions = ({
   channels,
 }: OperatorEnvironment): {
   readonly operators: OperatorAccounts;
+  readonly calls: CallCounter;
   readonly connections: ConnectionStore;
   readonly confirmations: ConfirmationStore;
   readonly trail: AuditWriter;
@@ -46,6 +48,7 @@ export const awsAdminOptions = ({
   const documents = createDocumentClient();
   return {
     operators: new CognitoOperatorAccounts(createCognitoClient(), userPoolId),
+    calls: new DynamoCallCounter(documents, controlTable),
     connections: new DynamoConnectionStore(documents, controlTable),
     confirmations: new DynamoConfirmationStore(documents, controlTable),
     trail: new DynamoAuditWriter(documents, auditTable),

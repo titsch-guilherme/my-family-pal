@@ -2097,6 +2097,20 @@
           "feedback": "correção mecânica (DEC-054: soma de conteúdos já aprovados; forma de entrar pela DEC-1411); DIV-1404"
         },
         {
+          "rodada": "2026-12-24-r50",
+          "data": "2026-12-24",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: correção mecânica, sem escolha nova",
+          "divergencias": [
+            "DIV-1662"
+          ],
+          "hash": "3af8136d8042bf2b",
+          "hash_anterior": "f0b47fa347cacf2a",
+          "feedback": "correção mecânica (DEC-054: correção mecânica, sem escolha nova); DIV-1662"
+        },
+        {
           "rodada": "2026-12-24-r51",
           "data": "2026-12-24",
           "revisor": "Guilherme",
@@ -2138,6 +2152,34 @@
           "revisor": "Guilherme",
           "decisao": "aprovado",
           "classe": "mecanica",
+          "regra": "DEC-054: correção mecânica, sem escolha nova",
+          "divergencias": [
+            "DIV-1662"
+          ],
+          "hash": "6ccc9115acf2f635",
+          "hash_anterior": "f4d5eeb98ee2838c",
+          "feedback": "correção mecânica (DEC-054: correção mecânica, sem escolha nova); DIV-1662"
+        },
+        {
+          "rodada": "2026-12-24-r31",
+          "data": "2026-12-25",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: correção mecânica, sem escolha nova",
+          "divergencias": [
+            "DIV-1662"
+          ],
+          "hash": "2b547ad352fd718e",
+          "hash_anterior": "9e2343ee0df6375e",
+          "feedback": "correção mecânica (DEC-054: correção mecânica, sem escolha nova); DIV-1662"
+        },
+        {
+          "rodada": "2026-12-24-r50",
+          "data": "2026-12-25",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
           "regra": "DEC-054: soma de conteúdos já aprovados",
           "divergencias": [
             "DIV-1464"
@@ -2166,7 +2208,7 @@
       "data": "2026-12-24",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "f118a5904aaaa08e"
+      "hash": "2b547ad352fd718e"
     },
     "ADR:ADR-0060": {
       "tipo": "ADR",

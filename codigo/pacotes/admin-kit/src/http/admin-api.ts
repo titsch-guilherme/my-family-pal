@@ -1,8 +1,9 @@
 import { commandRoutePath, fingerprintOf, queryRoutePath, registerCommand, registerQuery, type CommandOutput, type ServiceApp } from '@mfp/service-kit';
 import { ConflictError, DomainError } from '@mfp/service-kit/errors';
 import type { FastifyRequest } from 'fastify';
+import { limitCalls } from '../call-limit.ts';
 import type { AdminCommand, CommandCall } from '../command.ts';
-import type { AuditTarget, AuditWriter, Channel, Clock, ConfirmationStore, ConnectionStore, IdGenerator, OperatorAccounts, Reason } from '../ports.ts';
+import type { AuditTarget, AuditWriter, CallCounter, Channel, Clock, ConfirmationStore, ConnectionStore, IdGenerator, OperatorAccounts, Reason } from '../ports.ts';
 import { assertRecentSignIn, openSession, reauthRequired, type Session } from '../session.ts';
 import { createAuditor } from './auditor.ts';
 import { assertNoneInUrl, headerParams } from './header-params.ts';
@@ -21,6 +22,7 @@ export interface AdminApiOptions {
   /** Channel of each app client of the operators' pool; a client that is not here has no access. */
   readonly channels: Readonly<Record<string, Channel>>;
   readonly connections: Pick<ConnectionStore, 'use'>;
+  readonly calls: CallCounter;
   readonly confirmations: ConfirmationStore;
   readonly trail: AuditWriter;
   readonly clock: Clock;
@@ -50,14 +52,14 @@ interface ControlFields {
 }
 
 /**
- * The management operations of a service, each from its contract (`Admin<Name>`): who may call it, the reason, the two steps,
+ * The management operations of a service, each from its contract (`Admin<Name>`): who may call it, how often, the reason, the two steps,
  * the recent sign-in and the record in the trail. Create it before the routes: it adds the hook that opens the session.
  */
 export const createAdminApi = (app: ServiceApp, options: AdminApiOptions): AdminApi => {
   const { slug, major, confirmations, clock, ids } = options;
   const operations = new Map<string, Operation>();
   const auditor = createAuditor(options);
-  installOperatorSession(app, { operations, claims: options.claims, open: openSession(options), auditor });
+  installOperatorSession(app, { operations, claims: options.claims, open: openSession(options), limit: limitCalls(options), auditor });
 
   /** Runs the operation and records a refusal or a failure, which an operation without a session never reaches. */
   const audited = async <T>(request: FastifyRequest, operation: Operation, details: () => AuditSubject & { readonly reason?: Reason | undefined }, work: () => Promise<T>, recordFailure: boolean): Promise<T> => {
