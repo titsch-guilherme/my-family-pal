@@ -11,6 +11,8 @@ import { t } from './texts.ts';
 
 const COPIED_MS = 2_000;
 const DAY_MS = 86_400_000;
+/** The readings of the family follow the commands by seconds: an invite just made may not be there yet. */
+const CAUGHT_UP_MS = 2_000;
 
 /** The link of the invite, to be copied and sent by the person: the browser has no share sheet. */
 function InviteDialog({ invite, onClose }: { /** `undefined`: its link could not be read. */ readonly invite: SharedInvite | undefined; readonly onClose: () => void }) {
@@ -73,7 +75,10 @@ function ShareInvite({ inviteId }: { readonly inviteId: string }) {
   const share = async () => {
     if (reading) return;
     setReading(true);
-    const invite = await gateway.invite(inviteId).catch(() => undefined);
+    const read = () => gateway.invite(inviteId);
+    const invite = await read()
+      .catch(() => new Promise((resolve) => setTimeout(resolve, CAUGHT_UP_MS)).then(read))
+      .catch(() => undefined);
     setReading(false);
     setShown({ invite });
   };
