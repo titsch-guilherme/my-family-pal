@@ -282,7 +282,7 @@ export function createFakeRecipesGateway(state: FakeRecipesState, delayMs = 0): 
           .filter((r) => (!needle || normalize(r.name).includes(needle)) && (!params.meal || (r.meals ?? []).includes(params.meal)))
           .sort((a, b) => normalize(a.name).localeCompare(normalize(b.name), 'pt-BR'))
           .map((r) => ({ recipeId: r.recipeId, name: r.name, perServing: r.perServing, servings: r.servings, meals: r.meals ?? [], ...(r.prepMinutes ? { prepMinutes: r.prepMinutes } : {}), allergens: r.allergens ?? [] }));
-        return { items, nextCursor: null };
+        return { items };
       }),
     // The curry is on the approved menu of 7 to 13 December (prototype Cardapio).
     getRecipe: (_familyId, recipeId) => wait(() => ({ ...find(recipeId), menuWeeks: recipeId === 'receita-frango-ao-curry-com-arroz' ? ['2026-12-07'] : [] })),
