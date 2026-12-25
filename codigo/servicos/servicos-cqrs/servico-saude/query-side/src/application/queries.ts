@@ -6,7 +6,7 @@ import { DomainError, ForbiddenError, NotFoundError, ValidationError } from '@mf
 import { actingMember, assertAccess } from '../domain/access.ts';
 import type { Equipment, Locale, MuscleGroup } from '../domain/catalogs.ts';
 import { datesOf, sessionsOn, todayWorkout, trainingDay, type MemberTraining } from '../domain/home.ts';
-import { addDays, daysBetween, localNow } from '../domain/local-date.ts';
+import { addDays, compareInstants, daysBetween, localNow } from '../domain/local-date.ts';
 import { APP_TRAINING_DEFAULTS, statusChangedAtOf, type CustomExercise, type DocKind, type DirectoryMember, type FamilyDirectory, type ProgressEntry, type Session, type SessionExercise, type Workout } from '../domain/model.ts';
 import {
   assessmentSummary,
@@ -85,7 +85,10 @@ const lastUsedBy = (sessions: ReadonlyArray<Session>): Map<string, string> => {
   const map = new Map<string, string>();
   for (const s of sessions) {
     if (s.status !== 'completed') continue;
-    for (const e of s.exercises) if ((map.get(e.exerciseId) ?? '') < s.performedAt) map.set(e.exerciseId, s.performedAt);
+    for (const e of s.exercises) {
+      const last = map.get(e.exerciseId);
+      if (last === undefined || compareInstants(last, s.performedAt) < 0) map.set(e.exerciseId, s.performedAt);
+    }
   }
   return map;
 };
@@ -224,7 +227,7 @@ const handlersOf = (deps: QueryDeps) => {
           const e = s.exercises.find((x) => x.exerciseId === q.exerciseId && x.sets.some((set) => set.completedAt !== undefined));
           return e ? [{ s, e }] : [];
         })
-        .sort((a, b) => b.s.performedAt.localeCompare(a.s.performedAt))
+        .sort((a, b) => compareInstants(b.s.performedAt, a.s.performedAt))
         .map(({ s, e }) => ({
           sessionId: s.id,
           performedAt: s.performedAt,
@@ -263,7 +266,7 @@ const handlersOf = (deps: QueryDeps) => {
           name: w.name,
           exerciseCount: w.exercises.length,
           estimatedMinutes: w.estimatedMinutes ?? estimatedMinutes(w),
-          lastSessionAt: sessions.filter((s) => s.workoutId === w.id).map((s) => s.performedAt).sort().at(-1) ?? null,
+          lastSessionAt: sessions.filter((s) => s.workoutId === w.id).map((s) => s.performedAt).sort(compareInstants).at(-1) ?? null,
           inActivePlan: inPlan.has(w.id),
         }));
       return page(items, q.familyId, q.limit, q.nextToken);
@@ -362,7 +365,7 @@ const handlersOf = (deps: QueryDeps) => {
             name: w.name,
             exerciseCount: w.exercises.length,
             estimatedMinutes: w.estimatedMinutes ?? estimatedMinutes(w),
-            lastSessionAt: sessions.filter((x) => x.workoutId === w.id).map((x) => x.performedAt).sort().at(-1) ?? null,
+            lastSessionAt: sessions.filter((x) => x.workoutId === w.id).map((x) => x.performedAt).sort(compareInstants).at(-1) ?? null,
           })),
       };
     },
