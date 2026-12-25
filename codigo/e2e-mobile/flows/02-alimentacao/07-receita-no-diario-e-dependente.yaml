@@ -482,8 +482,27 @@ onFlowComplete:
 - extendedWaitUntil:
     visible: "Frango grelhado · 1 porção"
     timeout: 15000
-- assertVisible: ".*Almoço.· registrado por você.às.\\d{1,2}:\\d{2}"
-- tapOn: "Fechar"
+# Quem registrou aparece na folha do item ou na tela "Alterar registro", conforme o app.
+- runFlow:
+    when:
+      notVisible: ".*Almoço.· registrado por você.às.\\d{1,2}:\\d{2}"
+    commands:
+      - tapOn: "Alterar quantidade, medida ou refeição"
+      - extendedWaitUntil:
+          visible: "Alterar registro"
+          timeout: 15000
+      - extendedWaitUntil:
+          visible: ".*Almoço.· registrado por você.às.\\d{1,2}:\\d{2}"
+          timeout: 15000
+      - runFlow: ../../subflows/voltar.yaml
+      - extendedWaitUntil:
+          notVisible: "Alterar registro"
+          timeout: 15000
+- runFlow:
+    when:
+      visible: ".*Almoço.· registrado por você.às.\\d{1,2}:\\d{2}"
+    commands:
+      - tapOn: "Fechar"
 - scrollUntilVisible:
     element: "Próximo dia"
     direction: UP
