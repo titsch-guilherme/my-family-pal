@@ -15,7 +15,7 @@ export const FLEX_MAX = 2;
 /** RN-ALI-CARDAPIO-017 (5): 5 g or 5 mL, or a quarter of a unit. */
 export const FLEX_STEP = 5;
 export const FLEX_UNIT_STEP = 0.25;
-/** An ingredient helps with a macro when at least this share of its calories comes from it (DEC-1702). */
+/** An ingredient helps with a macro when at least this share of its calories comes from it (DEC-1703). */
 export const SERVES_SHARE = 0.2;
 
 const MACROS = ['kcal', 'proteinG', 'carbsG', 'fatG'] as const;

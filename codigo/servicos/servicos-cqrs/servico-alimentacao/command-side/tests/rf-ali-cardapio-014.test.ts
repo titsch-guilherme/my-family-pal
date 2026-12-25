@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { makeAdminHarness } from './admin-helpers.ts';
 import { FAMILY, MEMBERS, PEOPLE, makeHarness } from './helpers.ts';
 import { NEXT_WEEK, WEEK, generate, menuOf, setTargets } from './menu-helpers.ts';
 import type { FlexibleIngredient } from '../src/domain/diary.ts';
@@ -25,8 +26,8 @@ const CURRY = 'Frango ao curry com arroz';
 const BOTH: ReadonlyArray<FoodName> = ['Pão francês', 'Arroz branco cru'];
 
 /** One serving of each recipe a day: 1,968 kcal and 186.4 g of carbs, 60 g of them of the bread and 37 g of the rice. */
-const makeWorld = async (flexible: ReadonlyArray<FoodName>) => {
-  const h = await makeHarness();
+const makeWorld = async (flexible: ReadonlyArray<FoodName>, harness?: Awaited<ReturnType<typeof makeHarness>>) => {
+  const h = harness ?? (await makeHarness());
   const foods = {} as Record<FoodName, string>;
   for (const [name, [kcal, proteinG, carbsG, fatG]] of Object.entries(FOODS)) {
     const body = { familyId: FAMILY, name, state: 'solid', basis: { kind: 'per100' }, values: { kcal, proteinG, carbsG, fatG } };
@@ -175,6 +176,17 @@ describe('RF-ALI-CARDAPIO-014 Ajustar os ingredientes flexíveis à meta de cada
     await w.change({ meal: 'lunch', recipeId: w.recipes[PAO] });
     await w.change({ meal: 'lunch', recipeId: w.recipes[CURRY] });
     expect(w.changed('lunch', MEMBERS.lia)).toEqual({});
+  });
+
+  it('[RN-ALI-CARDAPIO-018] pelo backoffice, a trilha diz que as quantidades mudaram, sem dizer quanto cada um come', async () => {
+    const h = await makeAdminHarness();
+    const w = await makeWorld(BOTH, h);
+    await w.generate();
+    const amounts = [{ memberId: MEMBERS.lia, foodId: w.foods['Arroz branco cru'], amount: 30 }];
+    const { effect } = await h.confirm('bia', 'AdminUpdateMenuMeal', { familyId: FAMILY, menuId: menuOf(h)!.menuId, date: SATURDAY, meal: 'lunch', ingredientAmounts: amounts });
+    expect(effect).toBe(`No almoço de 12/12/2026, mudam as quantidades dos ingredientes flexíveis de "${CURRY}". O cardápio continua em rascunho.`);
+    expect(h.trail.records.at(-1)?.changes).toEqual([{ field: 'meal', after: `almoço de ${SATURDAY}` }, { field: 'ingredientAmounts' }]);
+    expect(w.changed('lunch', MEMBERS.lia)).toEqual({ 'Arroz branco cru': 30 });
   });
 
   it('[RN-ALI-CARDAPIO-017] replicar ajusta o dia de destino, e a semana copiada não traz o que foi mudado à mão', async () => {
