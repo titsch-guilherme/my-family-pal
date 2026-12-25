@@ -189,6 +189,13 @@ describe('own passkeys (RF-BKO-ACESSO-008)', () => {
     expect(sent[1]!.key).toBe('conf-0001');
   });
 
+  it('[RF-BKO-ACESSO-008] C01 writes the date of a passkey registered today in full, in the middle of the sentence', async () => {
+    await open('/account', passkeysApi({ items: [OLD, { ...OLD, passkeyId: 'pk_today', createdAt: new Date().toISOString() }] }).answer);
+    const today = (await removals()).find((b) => b.getAttribute('aria-label')?.includes('hoje'));
+    await userEvent.click(today!);
+    expect((await screen.findByRole('alertdialog')).textContent).toContain(`Cadastrada em ${new Date().toLocaleDateString('pt-BR')}, `);
+  });
+
   it('[RF-BKO-ACESSO-004] C01 asks for the passkey first, and removes when the operator comes back from it', async () => {
     const { answer, sent } = passkeysApi({ recent: false });
     const { session } = await open('/account', answer);
