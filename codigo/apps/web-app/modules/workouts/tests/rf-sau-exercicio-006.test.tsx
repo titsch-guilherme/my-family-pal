@@ -3,7 +3,7 @@
 import { cleanup, screen } from '@testing-library/react';
 import { afterEach, describe, expect, it } from 'vitest';
 import { sessionsAt } from '../src/adapters/outbound/fake-session-gateway.ts';
-import { lastSession, personalRecords, previousBest } from '../src/domain/exercises.ts';
+import { personalRecords, previousBest } from '../src/domain/exercises.ts';
 import type { ExerciseHistoryItem, ExerciseSummary } from '../src/domain/workouts.ts';
 import { renderWorkouts } from './harness.tsx';
 import { click, heading, open, sessionOf, settle, type } from './session-helpers.ts';
@@ -22,14 +22,6 @@ describe('RF-SAU-EXERCICIO-006', () => {
     expect(before.find((r) => r.kind === 'max_load')?.value).toBe(80);
     const heaviest = after.find((r) => r.kind === 'max_load');
     expect(heaviest).toMatchObject({ value: 85, sessionId: 'b' });
-  });
-
-  it('[RF-SAU-EXERCICIO-006] C01 Recorde na sessão: fica com quem chegou primeiro, com qualquer fuso na data', () => {
-    // 23:30 at -05:00 is 04:30 UTC of the next day: later than 01:00 UTC, though its text comes before.
-    const first = { ...item('first', '09', 85, 6), performedAt: '2026-12-09T01:00:00Z' };
-    const second = { ...item('second', '08', 85, 6), performedAt: '2026-12-08T23:30:00-05:00' };
-    expect(personalRecords(squat, [second, first]).find((r) => r.kind === 'max_load')?.sessionId).toBe('first');
-    expect(lastSession([first, second], Date.parse('2026-12-10T00:00:00Z'))?.sessionId).toBe('second');
   });
 
   it('[RF-SAU-EXERCICIO-006] C02 Lista de recordes', async () => {
@@ -100,5 +92,12 @@ describe('RF-SAU-EXERCICIO-006', () => {
   it('[RF-SAU-EXERCICIO-006] C01 the marks to beat come from every finished session', () => {
     expect(previousBest([])).toBeNull();
     expect(previousBest([item('b', '04', 80, 6), item('a', '01', 60, 12)])).toMatchObject({ loadKg: 80, reps: 12 });
+  });
+
+  it('[RF-SAU-EXERCICIO-006] C02 Lista de recordes: o recorde é da sessão que chegou primeiro à carga, pelo instante', () => {
+    // 22:00 in São Paulo is after 23:00 UTC of the same date.
+    const later = { ...item('later', '05', 80, 6), performedAt: '2026-12-05T22:00:00-03:00' };
+    const earlier = { ...item('earlier', '05', 80, 6), performedAt: '2026-12-05T23:00:00Z' };
+    expect(personalRecords(squat, [later, earlier]).find((r) => r.kind === 'max_load')?.sessionId).toBe('earlier');
   });
 });

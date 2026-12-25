@@ -1,0 +1,32 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://my-family-pal.com/contracts/family/admin/events/UserSessionsEnded.v1.json",
+  "title": "UserSessionsEnded",
+  "description": "Um operador encerrou as sessões do usuário: a ficha deixa de mostrar as que estavam abertas. Schema do campo `data` do envelope.",
+  "x-contract": {
+    "id": "EVT-UserSessionsEnded",
+    "service": "family",
+    "type": "mfp.family.UserSessionsEnded.v1",
+    "envelope": "CloudEvents 1.0 (03-arquitetura/01-sistema/03-cqrs-e-eventos, seção 4), com `actor.type = operator`",
+    "consumers": [
+      "projeções"
+    ],
+    "requirements": [
+      "RF-BKO-ACAO-003"
+    ],
+    "status": "proposto"
+  },
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "userId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "description": "Identificador opaco (ULID)."
+    }
+  },
+  "required": [
+    "userId"
+  ]
+}

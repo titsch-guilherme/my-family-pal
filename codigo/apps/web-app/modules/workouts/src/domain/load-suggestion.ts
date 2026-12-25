@@ -1,8 +1,7 @@
 // Suggestion to raise, keep or lower the load (RF-SAU-EXECUCAO-012, RN-SAU-EXECUCAO-015): a fixed calculation over the
 // member's last sessions of the exercise at the same load. It never changes the load by itself. Pure (R2).
 
-import { compareInstants } from './instant.ts';
-import type { Equipment, ExerciseHistoryItem } from './workouts.ts';
+import { compareInstants, type Equipment, type ExerciseHistoryItem } from './workouts.ts';
 
 export interface LoadSuggestion {
   readonly kind: 'raise' | 'keep' | 'lower';

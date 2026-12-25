@@ -24,6 +24,9 @@ export const PT_BR = {
   profile: {
     title: 'Seu perfil',
   },
+  create: {
+    hello: (name: string) => `Olá, ${name}`,
+  },
   data: {
     refresh: 'Atualizar',
     refreshing: 'Atualizando',
@@ -49,6 +52,10 @@ export const PT_BR = {
     consumedOf: (consumed: string, target: string) => `Consumido ${consumed} de ${target} kcal`,
     daySummary: 'Resumo do dia',
     macroOf: (macro: string, consumed: string, target: string) => `${macro}: ${consumed} de ${target} g`,
+  },
+  targets: {
+    emptyTitle: 'Você ainda não tem meta',
+    lastChange: (date: string, member: string) => `Última alteração: ${date} · ${member}`,
   },
   menu: {
     statusDraft: 'Rascunho',
@@ -192,6 +199,18 @@ export const PT_BR = {
     guideActionCreate: 'Criar',
     guideActionBuild: 'Montar',
     guideActionTalk: 'Conversar',
+    ownTargets: 'Minhas metas de hoje',
+    ownTargetsAdjust: 'Ajustar metas',
+    ownTargetsSet: 'Definir metas',
+    ownTargetsLoadError: 'Não foi possível carregar as metas',
+    menuTodayLoadError: 'Não foi possível carregar o cardápio',
+    ownGoals: 'Meus objetivos e treinos',
+    ownGoal: (title: string) => `Objetivo: ${title}`,
+    ownPlan: (plan: string) => `Treinos: ${plan}`,
+    ownCanAdjust: 'Você pode ajustar',
+  },
+  workouts: {
+    nextWorkout: (when: string) => `Próximo treino · ${when}`,
   },
   tasks: {
     title: 'Tarefas',
@@ -226,6 +245,9 @@ export const EN_US: Texts = {
   profile: {
     title: 'Your profile',
   },
+  create: {
+    hello: (name: string) => `Hi, ${name}`,
+  },
   data: {
     refresh: 'Refresh',
     refreshing: 'Refreshing',
@@ -251,6 +273,10 @@ export const EN_US: Texts = {
     consumedOf: (consumed: string, target: string) => `${consumed} of ${target} kcal eaten`,
     daySummary: 'Day summary',
     macroOf: (macro: string, consumed: string, target: string) => `${macro}: ${consumed} of ${target} g`,
+  },
+  targets: {
+    emptyTitle: "You don't have a target yet",
+    lastChange: (date: string, member: string) => `Last change: ${date} · ${member}`,
   },
   menu: {
     statusDraft: 'Draft',
@@ -394,6 +420,18 @@ export const EN_US: Texts = {
     guideActionCreate: 'Create',
     guideActionBuild: 'Build',
     guideActionTalk: 'Chat',
+    ownTargets: 'My targets for today',
+    ownTargetsAdjust: 'Adjust targets',
+    ownTargetsSet: 'Set targets',
+    ownTargetsLoadError: "Couldn't load the targets",
+    menuTodayLoadError: "Couldn't load the menu",
+    ownGoals: 'My goals and workouts',
+    ownGoal: (title: string) => `Goal: ${title}`,
+    ownPlan: (plan: string) => `Workouts: ${plan}`,
+    ownCanAdjust: 'You can adjust it',
+  },
+  workouts: {
+    nextWorkout: (when: string) => `Next workout · ${when}`,
   },
   tasks: {
     title: 'Tasks',

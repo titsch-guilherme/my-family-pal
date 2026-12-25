@@ -113,7 +113,7 @@ public actor HTTPWorkoutsGateway: WorkoutsGateway {
         return Exercise(id: d.exerciseId, names: family ? .init(d.name) : (base?.names ?? .init(d.name)), synonyms: base?.synonyms ?? .init([]),
                         primary: d.primaryMuscles.compactMap(Self.muscle), secondary: d.secondaryMuscles?.compactMap(Self.muscle) ?? base?.secondary ?? [],
                         equipment: Self.equipment(d.equipment), logType: Self.logType(d.logType), origin: family ? .family : .base,
-                        steps: base?.steps ?? .init([]), curated: base?.curated)
+                        steps: base?.steps ?? .init([]), curated: base?.curated, stopwatch: base?.stopwatch)
     }
 
     static func body(_ items: [WorkoutItem]) -> [WorkoutExerciseInputDTO] {
@@ -295,6 +295,12 @@ public actor HTTPWorkoutsGateway: WorkoutsGateway {
     public func deleteWorkout(id: String) async throws {
         let fid = try await familyId()
         try await command(HealthWorkoutsContracts.deleteWorkoutPath, ["familyId": fid, "workoutId": id])
+    }
+
+    public func trainingDefaults(memberId: String) async throws -> TrainingDefaults {
+        let fid = try await familyId()
+        let d: TrainingDefaultsDTO = try await query(HealthWorkoutsContracts.getTrainingDefaultsPath, ["familyId": fid, "memberId": memberId])
+        return TrainingDefaults(sets: d.sets, reps: d.reps, durationSeconds: d.durationSeconds, restSeconds: d.restSeconds)
     }
 
     public func plan(memberId: String) async throws -> WorkoutPlan? {
