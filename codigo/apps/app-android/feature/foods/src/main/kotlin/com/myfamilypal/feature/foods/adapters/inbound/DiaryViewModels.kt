@@ -88,7 +88,11 @@ class DiaryViewModel @Inject constructor(
     }
 
     fun load(memberId: String?, date: String?) {
-        if (asked == memberId to date) return
+        if (asked == memberId to date) {
+            // Back on the diary: the menu, the targets or another member may have changed the day meanwhile (as the web).
+            refresh(quiet = true)
+            return
+        }
         asked = memberId to date
         _state.value = Load.Loading
         viewModelScope.launch {
