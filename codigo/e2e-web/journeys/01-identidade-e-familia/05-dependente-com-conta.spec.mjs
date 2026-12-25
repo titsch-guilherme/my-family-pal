@@ -125,10 +125,19 @@ test('[RF-IDF-MEMBRO-005] 05 dependente com conta', async ({ page, env, accounts
   await test.step('Lia não convida, não adiciona, não remove ninguém nem sai da família (C02)', async () => {
     await nav(own).getByRole('link', { name: 'Família', exact: true }).click();
     await expect(main(own)).toContainText('Ana', SETTLED);
-    for (const name of [/Adicionar membro/, /Compartilhar convite/, /Sair da família/, /Remover/]) {
-      await expect(main(own).getByRole('link', { name })).toHaveCount(0);
-      await expect(main(own).getByRole('button', { name })).toHaveCount(0);
-    }
+    const noneOf = async (names) => {
+      for (const name of names) {
+        await expect(main(own).getByRole('link', { name })).toHaveCount(0);
+        await expect(main(own).getByRole('button', { name })).toHaveCount(0);
+      }
+    };
+    await noneOf([/Adicionar membro/, /Compartilhar convite/]);
+    // "Sair da família" and "Remover" live in the profile, and her own is the only one she opens.
+    await expect(main(own).getByRole('link', { name: /Ana/ })).toHaveCount(0);
+    await main(own).getByRole('link', { name: 'Lia (você)' }).click();
+    await expect(own).toHaveURL(/\/family\/members\//);
+    await expect(main(own).getByRole('button', { name: 'Sair da conta' })).toBeVisible(SETTLED);
+    await noneOf([/Sair da família/, /Remover/, /Compartilhar convite/]);
   });
 
   await test.step('Ana vê a meta da Lia com quem alterou e quando, e a altera de novo; a Lia vê a nova meta e a autora (C03)', async () => {
