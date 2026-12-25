@@ -106,17 +106,17 @@
       "prototipo": "05-design/telas/3-aprovado/compartilhado/DadosEConexao/DadosEConexao.dc.html",
       "prototipo_img": "proto-DadosEConexao-voltouDaCriacao-compact-light-and.png",
       "diff_img": "diff-and-dados-voltou-da-criacao-compact-nativo.png",
-      "ssim": 0.958,
+      "ssim": 0.9583,
       "layout": 1,
       "cor": 0.9952,
       "conteudo": 0.832,
-      "aderencia": 0.978,
+      "aderencia": 0.9782,
       "deslocamento": 0,
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "57454d104",
-      "comparado_em": "2026-12-24T22:16:47"
+      "sha": "cfa1f0f1a",
+      "comparado_em": "2026-12-25T02:09:18"
     },
     {
       "arquivo": "and-nav-barra-compact-nativo.png",
