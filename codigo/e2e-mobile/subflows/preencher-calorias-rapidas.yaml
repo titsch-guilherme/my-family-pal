@@ -1,8 +1,8 @@
 appId: ${APP_ID}
 name: "preencher as calorias rápidas"
 ---
-# Da folha Calorias rápidas aberta, com os campos vazios. No iPhone, Enter passa da descrição para as calorias e "Próximo",
-# em cima do teclado numérico, para o campo seguinte: com o teclado aberto, os últimos campos ficam atrás do botão Registrar.
+# Da folha Calorias rápidas aberta, com os campos vazios. No iPhone, Enter passa da descrição para as calorias. Com o
+# teclado aberto, os últimos campos ficam atrás do botão Registrar: ele fecha entre um campo e outro.
 # env: DESCRICAO, KCAL e, com os macros, CARBOIDRATO, PROTEINA e GORDURA (os três juntos ou nenhum).
 - runFlow:
     file: tocar-campo.yaml
@@ -19,21 +19,30 @@ name: "preencher as calorias rápidas"
 - runFlow:
     when:
       platform: iOS
-      true: ${typeof PROTEINA !== 'undefined'}
-    commands:
-      - tapOn: "Próximo"
-      - waitForAnimationToEnd
-      - inputText: ${CARBOIDRATO}
-      - tapOn: "Próximo"
-      - waitForAnimationToEnd
-      - inputText: ${PROTEINA}
-      - tapOn: "Próximo"
-      - waitForAnimationToEnd
-      - inputText: ${GORDURA}
+    file: fechar-teclado-da-folha.yaml
 - runFlow:
     when:
       platform: iOS
-    file: fechar-teclado-da-folha.yaml
+      true: ${typeof PROTEINA !== 'undefined'}
+    commands:
+      - runFlow:
+          file: preencher-numero.yaml
+          env:
+            CAMPO: "Carboidrato, g"
+            VALOR: ${CARBOIDRATO}
+            NOVO: "sim"
+      - runFlow:
+          file: preencher-numero.yaml
+          env:
+            CAMPO: "Proteína, g"
+            VALOR: ${PROTEINA}
+            NOVO: "sim"
+      - runFlow:
+          file: preencher-numero.yaml
+          env:
+            CAMPO: "Gordura, g"
+            VALOR: ${GORDURA}
+            NOVO: "sim"
 - runFlow:
     when:
       platform: Android

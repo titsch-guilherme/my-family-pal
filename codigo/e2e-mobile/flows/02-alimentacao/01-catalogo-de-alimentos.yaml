@@ -221,6 +221,11 @@ onFlowComplete:
 - eraseText: 30
 - inputText: "pão da padaria"
 - runFlow: ../../subflows/fechar-teclado.yaml
+# A lista da busca anterior fica na tela até a nova chegar, e o alimento muda de lugar.
+- extendedWaitUntil:
+    notVisible: "Iogurte, grego, natural, desnatado"
+    timeout: 15000
+- waitForAnimationToEnd
 - tapOn: "Pão da padaria da esquina"
 - extendedWaitUntil:
     visible: "Informação nutricional.*"
