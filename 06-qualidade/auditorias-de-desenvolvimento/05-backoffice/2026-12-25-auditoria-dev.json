@@ -1,8 +1,8 @@
 {
   "modulo": "05-backoffice",
   "titulo": "05-backoffice",
-  "gerado_em": "2026-12-25T00:44:25",
-  "sha": "4d401adde",
+  "gerado_em": "2026-12-25T00:44:45",
+  "sha": "c546b7461",
   "rfs": [
     {
       "id": "RF-BKO-ACESSO-001",
@@ -32614,7 +32614,7 @@
       "id": "05/acesso-de-operadores",
       "completos": 0,
       "total": 9,
-      "faltam": 127
+      "faltam": 109
     },
     {
       "id": "05/acesso-mcp-de-membros",
@@ -32644,25 +32644,25 @@
       "id": "05/servidor-mcp",
       "completos": 0,
       "total": 8,
-      "faltam": 56
+      "faltam": 52
     },
     {
       "id": "05/trilha-de-auditoria",
       "completos": 0,
       "total": 3,
-      "faltam": 54
+      "faltam": 46
     },
     {
       "id": "05/uso-do-assistente",
       "completos": 0,
       "total": 8,
-      "faltam": 117
+      "faltam": 102
     },
     {
       "id": "05/visao-do-usuario-e-da-familia",
       "completos": 0,
       "total": 6,
-      "faltam": 160
+      "faltam": 150
     }
   ]
 }
