@@ -1864,6 +1864,9 @@
       }
      },
      {
+      "marcar": "Almoço e jantar"
+     },
+     {
       "preencher": {
        "campo": "Rende (porções)",
        "valor": "5"
@@ -2039,6 +2042,9 @@
        "texto": "Adicionar",
        "exato": true
       }
+     },
+     {
+      "marcar": "Almoço e jantar"
      },
      {
       "preencher": {
