@@ -4,7 +4,7 @@ import { Badge, MealCard, ProgressBar, iconButtonClass, type AvatarTone } from '
 import { getMemberPreferences, subscribeMemberPreferences } from '@mfp/web-navigation';
 import { Fragment, useSyncExternalStore } from 'react';
 import { Link } from 'react-router';
-import { isMet, isTargetMet, servingOf, type Coverage, type MenuContext, type MenuMeal } from '../../../domain/menu.ts';
+import { hasKcalTarget, isMet, isTargetMet, servingOf, type Coverage, type MenuContext, type MenuMeal } from '../../../domain/menu.ts';
 import { foodPortion, kcalText, macroShares, mealName, memberName, ownAmounts, servingText, servingUnit } from './format.ts';
 import { MoreIcon } from './icons.tsx';
 import { t } from './texts.ts';
@@ -88,7 +88,7 @@ export function CoveragePanel({ context, coverage, date, title }: { readonly con
           { percent: c.percent.fat, text: t.menu.fatCoverage },
         ].flatMap(({ percent, text }) => (percent === undefined ? [] : [{ percent, text: text(pct(percent)) }]));
         const met = isTargetMet(c);
-        const ofTarget = <span className="mfp-nutri-note">{t.menu.coveragePercent(pct(c.percent.kcal))}</span>;
+        const ofTarget = hasKcalTarget(c.percent) ? <span className="mfp-nutri-note">{t.menu.coveragePercent(pct(c.percent.kcal))}</span> : null;
         return (
           <div key={m.memberId} data-met={met ? 'true' : 'false'}>
             <div className="mfp-nutri-row">
@@ -102,7 +102,7 @@ export function CoveragePanel({ context, coverage, date, title }: { readonly con
                 ofTarget
               )}
             </div>
-            <ProgressBar value={Math.min(100, c.percent.kcal)} label={t.menu.memberCoverage(name, pct(c.percent.kcal))} />
+            {hasKcalTarget(c.percent) ? <ProgressBar value={Math.min(100, c.percent.kcal)} label={t.menu.memberCoverage(name, pct(c.percent.kcal))} /> : null}
             {macros.length > 0 ? (
               <p className="mfp-nutri-note mfp-nutri-note--after">
                 {macros.map((macro, i) => (
