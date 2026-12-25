@@ -1,8 +1,8 @@
 ---
 id: ESP-RF-ALI-ALIMENTO-020-web-app
-status: a fazer   # a fazer | em implementação | implementada | a atualizar | obsoleta
+status: implementada   # a fazer | em implementação | implementada | a atualizar | obsoleta
 prontidao: pronta   # gerado
-responsavel: 
+responsavel: thread "Carregar produtos de marca do Open Food Facts"
 rf: RF-ALI-ALIMENTO-020
 componente: web-app
 deriva_de: [01-requisitos-funcionais/02-alimentacao/capacidades/catalogo-de-alimentos/historias-de-usuario, 10-revisoes-de-requisitos/02-alimentacao]

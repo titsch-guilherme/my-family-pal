@@ -355,7 +355,7 @@
     "TEXTO:targets.whoSees": "7852dc10e9c31ce3",
     "TEXTO:targets.whoSeesBody": "37e036ccdfcb84ee",
     "DADOS": "1f6483f6e29e58e5",
-    "ROTEIRO": "bf13fee05253c77a",
+    "ROTEIRO": "8c9fcfb30e78faa4",
     "TEXTO:common.back": "9e6fd4d0027fdbd6",
     "TEXTO:common.cancel": "79493de11dd68b32",
     "TEXTO:common.close": "4351bdcbe2a974a9",
@@ -624,6 +624,8 @@
     "TEXTO:foods.errorCompositeCycle": "ff91a8557508bbfd",
     "TEXTO:foods.errorCompositeFood": "2efce892454458be",
     "TEXTO:foods.errorInComposites": "257c715d011ccbd6",
+    "TEXTO:foods.sourceOff": "953f737287c96540",
+    "TEXTO:foods.sourceOffVerified": "735c298bef026b78",
     "TEXTO:targets.compositeFood": "ef3fa7ca753fdc2d",
     "TEXTO:targets.dailyFoods": "be5c21bf4f48e327",
     "TEXTO:targets.dailyFoodsCount": "1f7f9fa72e6268f6",
@@ -5880,6 +5882,51 @@
       "sha": "759a824f2",
       "de": "dbc7ddac0c0f87b3",
       "para": "05c5ea3a242fbce1"
+    },
+    {
+      "item": "TEXTO:foods.sourceOff",
+      "classe": "mecanica",
+      "ref": "DIV-1711",
+      "em": "2026-12-25T01:30:02",
+      "sha": "c76d49768",
+      "de": "",
+      "para": "953f737287c96540"
+    },
+    {
+      "item": "TEXTO:foods.sourceOffVerified",
+      "classe": "mecanica",
+      "ref": "DIV-1711",
+      "em": "2026-12-25T01:30:03",
+      "sha": "c76d49768",
+      "de": "",
+      "para": "735c298bef026b78"
+    },
+    {
+      "item": "ROTEIRO",
+      "classe": "mecanica",
+      "ref": "DIV-1711",
+      "em": "2026-12-25T01:30:04",
+      "sha": "c76d49768",
+      "de": "faf8027cd85f0981",
+      "para": "81ba711fd8c07a7c"
+    },
+    {
+      "item": "ROTEIRO",
+      "classe": "mecanica",
+      "ref": "DIV-1711",
+      "em": "2026-12-25T01:53:15",
+      "sha": "2025240b0",
+      "de": "81ba711fd8c07a7c",
+      "para": "5d649fe8c072501a"
+    },
+    {
+      "item": "ROTEIRO",
+      "classe": "mecanica",
+      "ref": "DIV-1711",
+      "em": "2026-12-25T02:35:00",
+      "sha": "f95bc37f8",
+      "de": "5d649fe8c072501a",
+      "para": "8c9fcfb30e78faa4"
     }
   ]
 }
