@@ -166,6 +166,8 @@ describe('RF-ALI-MACRO-008 Histórico de alterações da meta', () => {
     const items = await screen.findAllByRole('listitem');
     expect(items.length).toBeGreaterThanOrEqual(2);
     expect(items[0]!.textContent).toContain('2.200 kcal · 45/25/30');
+    // The target was created in grams (prototype, state `historico`).
+    expect(items.at(-1)!.textContent).toContain('Meta criada: 250 g C · 120 g P · 80 g G');
   });
 });
 
@@ -213,20 +215,37 @@ describe('RF-ALI-MACRO-009 Definir a meta por calorias e distribuição em %', (
 });
 
 describe('RF-ALI-MACRO-011 Restaurar a distribuição padrão', () => {
+  /** What the three fields show, in the order of the screen. */
+  const shown = () => [/^Carboidrato/, /^Proteína/, /^Gordura/].map((label) => (field(label) as HTMLInputElement).value);
+
   it('[RF-ALI-MACRO-011] C01 Restaurar', async () => {
+    // Guilherme is losing weight, so his split is the one of that goal, not the one of keeping it (RN-ALI-MACRO-012).
     await renderFoods('/diary/targets/edit');
     await screen.findByRole('button', { name: 'Salvar' });
+    const kcal = (field('Calorias por dia') as HTMLInputElement).value;
+    set(/^Carboidrato/, '40');
+    set(/^Proteína/, '30');
+    await click('Restaurar a distribuição do objetivo (45/25/30)');
+    expect(shown()).toEqual(['45', '25', '30']);
+    expect((field('Calorias por dia') as HTMLInputElement).value).toBe(kcal);
+  });
+
+  it('[RF-ALI-MACRO-011] C01 Restaurar: without a weight goal, the split is the one of "Manter peso"', async () => {
+    const state = createFakeFoodsState();
+    state.diary.health['guilherme']!.goalTargetKg = null;
+    await renderFoods('/diary/targets/edit', { state });
+    await screen.findByRole('button', { name: 'Salvar' });
     await click('Restaurar a distribuição do objetivo (50/20/30)');
-    expect((field(/^Carboidrato/) as HTMLInputElement).value).toBe('50');
-    expect((field(/^Proteína/) as HTMLInputElement).value).toBe('20');
-    expect((field(/^Gordura/) as HTMLInputElement).value).toBe('30');
+    expect(shown()).toEqual(['50', '20', '30']);
   });
 
   it('[RF-ALI-MACRO-011] C02 Meta calculada', async () => {
     await renderFoods('/diary/targets/edit');
     await screen.findByRole('button', { name: 'Salvar' });
+    set(/^Carboidrato/, '40');
+    set(/^Proteína/, '30');
     await click(/^Restaurar a distribuição/);
-    // Back on the goal's split, the restore offer goes away.
+    // Back on the goal's split, the restore offer goes away. The calories are still to come (DIV-1950).
     expect(screen.queryByRole('button', { name: /^Restaurar a distribuição/ })).toBeNull();
   });
 });
