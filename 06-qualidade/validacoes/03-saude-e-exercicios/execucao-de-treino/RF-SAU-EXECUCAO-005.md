@@ -136,7 +136,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E25 | 2026-12-24 | `a9e18c865` | Local (Vitest) | passou | [PR 598](https://github.com/titsch-guilherme/my-family-pal/pull/598); workouts 327 |
 | E26 | 2026-12-24 | `e78e94d5b` | Local Linux (nuvem): Vitest (serviço: command-side 279, query-side 148; web-app: workouts 380, goals 119, ui-web 133; api-agente 606), teclado e 73 capturas no Chromium (as capturas em `f4604019a`, sem mudança no web depois) | passou | PR my-family-pal#516 |
 | E27 | 2026-12-24 | `7c85a85ac` | Local (Vitest) | passou | [PR 650](https://github.com/titsch-guilherme/my-family-pal/pull/650), já com a main; workouts 388; troca entre repetição e tempo (`DIV-1584`) |
-| E28 | 2026-12-25 | `8b25080ea` | Local (Vitest e capturas do web, nuvem) | passou | PR titsch-guilherme/my-family-pal#PRNUM; deslizar para a direita não sai mais da execução (DIV-2015): workouts 406, ui-web 135, teclado 16 |
+| E28 | 2026-12-25 | `8b25080ea` | Local (Vitest e capturas do web, nuvem) | passou | PR titsch-guilherme/my-family-pal#765; deslizar para a direita não sai mais da execução (DIV-2015): workouts 406, ui-web 135, teclado 16 |
 
 ## 3. RNF verificados junto
 
