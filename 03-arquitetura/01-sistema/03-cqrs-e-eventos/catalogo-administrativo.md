@@ -211,10 +211,10 @@ Schemas: [`codigo/contratos/agent/admin/`](../../../codigo/contratos/agent/admin
 | ID | Papéis | Entrada principal | Eventos | Confirmação | Ferramenta MCP | Requisitos |
 |---|---|---|---|---|---|---|
 | `CMD-AdminSetAssistantMonthlyCap` | Admin da plataforma | `monthlyCapUsd` | — | duas etapas + passkey | `set_assistant_monthly_cap` | RF-BKO-USOIA-002 |
-| `CMD-AdminSetFamilyAssistantCapException` | Admin da plataforma | `familyId`, `monthlyCapUsd`, `until` | — | duas etapas + passkey | `set_family_assistant_cap_exception` | RF-BKO-USOIA-003 |
+| `CMD-AdminSetFamilyAssistantCapException` | Admin da plataforma | `familyId`, `familyName`, `monthlyCapUsd`, `until` | — | duas etapas + passkey | `set_family_assistant_cap_exception` | RF-BKO-USOIA-003 |
 | `CMD-AdminRemoveFamilyAssistantCapException` | Admin da plataforma | `familyId` | — | duas etapas | `remove_family_assistant_cap_exception` | RF-BKO-USOIA-003 |
 | `CMD-AdminSetAssistantRequestLimits` | Admin da plataforma | `limits` | — | duas etapas + passkey | `set_assistant_request_limits` | RF-BKO-USOIA-004 |
-| `CMD-AdminSuspendAssistant` | Admin da plataforma | `scope`, `familyId`, `userId`, `until` | — | duas etapas + passkey | `suspend_assistant` | RF-BKO-USOIA-007 |
+| `CMD-AdminSuspendAssistant` | Admin da plataforma | `scope`, `familyId`, `familyName`, `userId`, `userName`, `until` | — | duas etapas + passkey | `suspend_assistant` | RF-BKO-USOIA-007 |
 | `CMD-AdminResumeAssistant` | Admin da plataforma | `scope`, `familyId`, `userId` | — | duas etapas + passkey | `resume_assistant` | RF-BKO-USOIA-007 |
 | `CMD-AdminSetToolConfirmationOverride` | Admin da plataforma | `tool`, `level`, `until` | — | duas etapas + passkey | `set_tool_confirmation_override` | RF-BKO-USOIA-008 |
 | `CMD-AdminRemoveToolConfirmationOverride` | Admin da plataforma | `tool` | — | duas etapas + passkey | `remove_tool_confirmation_override` | RF-BKO-USOIA-008 |

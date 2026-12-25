@@ -2255,14 +2255,36 @@
           "hash": "d9628da02f4c8901",
           "hash_anterior": "2b547ad352fd718e",
           "feedback": "correção mecânica (DEC-054: soma de conteúdos já aprovados); DIV-1464"
+        },
+        {
+          "rodada": "2026-12-24-r41",
+          "data": "2026-12-25",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "078d6c0e07dec1df"
+        },
+        {
+          "rodada": "2026-12-24-r41",
+          "data": "2026-12-25",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: soma de conteúdos já aprovados",
+          "divergencias": [
+            "DIV-1454"
+          ],
+          "hash": "e88828adf7b365f3",
+          "hash_anterior": "078d6c0e07dec1df",
+          "feedback": "correção mecânica (DEC-054: soma de conteúdos já aprovados); DIV-1454"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-24-r31",
-      "data": "2026-12-24",
+      "rodada": "2026-12-24-r41",
+      "data": "2026-12-25",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "d9628da02f4c8901"
+      "hash": "e88828adf7b365f3"
     },
     "ADR:ADR-0060": {
       "tipo": "ADR",
@@ -2572,14 +2594,36 @@
           "hash": "f73e207e3e4e060e",
           "hash_anterior": "00b9b8a57bfc62f4",
           "feedback": "correção mecânica (DEC-054: vale o RF-BKO-VISAO-002 aprovado); DIV-1405"
+        },
+        {
+          "rodada": "2026-12-24-r41",
+          "data": "2026-12-25",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "e7793ee377bb9fc8"
+        },
+        {
+          "rodada": "2026-12-24-r41",
+          "data": "2026-12-25",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: soma de conteúdos já aprovados; a soma da ficha foi aprovada pelo Guilherme em 2026-12-25",
+          "divergencias": [
+            "DIV-1457"
+          ],
+          "hash": "b74bc2401599093c",
+          "hash_anterior": "e7793ee377bb9fc8",
+          "feedback": "correção mecânica (DEC-054: soma de conteúdos já aprovados; a soma da ficha foi aprovada pelo Guilherme em 2026-12-25); DIV-1457"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-24-r22",
-      "data": "2026-12-24",
+      "rodada": "2026-12-24-r41",
+      "data": "2026-12-25",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "f73e207e3e4e060e",
+      "hash": "b74bc2401599093c",
       "rfs_hash": {
         "RF-BKO-ACAO-002": "ba95e40c8354c8fa",
         "RF-BKO-ACAO-004": "63631d166e574876",
@@ -6654,14 +6698,64 @@
           "hash": "9c7b2ae0bc340603",
           "hash_anterior": "233dd1de275aa2bb",
           "feedback": "correção mecânica (DEC-1676: textos das receitas do app, aprovados na r24 do 02 pelo Guilherme em 2026-12-24); DIV-1674"
+        },
+        {
+          "rodada": "2026-12-24-r41",
+          "data": "2026-12-25",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "28c7ce7f77032151"
+        },
+        {
+          "rodada": "2026-12-24-r41",
+          "data": "2026-12-25",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: soma de conteúdos já aprovados",
+          "divergencias": [
+            "DIV-1454"
+          ],
+          "hash": "2659cc07210b7245",
+          "hash_anterior": "28c7ce7f77032151",
+          "feedback": "correção mecânica (DEC-054: soma de conteúdos já aprovados); DIV-1454"
+        },
+        {
+          "rodada": "2026-12-24-r41",
+          "data": "2026-12-25",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: soma de conteúdos já aprovados; a soma da ficha foi aprovada pelo Guilherme em 2026-12-25",
+          "divergencias": [
+            "DIV-1457"
+          ],
+          "hash": "3018539668e9531f",
+          "hash_anterior": "2659cc07210b7245",
+          "feedback": "correção mecânica (DEC-054: soma de conteúdos já aprovados; a soma da ficha foi aprovada pelo Guilherme em 2026-12-25); DIV-1457"
+        },
+        {
+          "rodada": "2026-12-24-r41",
+          "data": "2026-12-25",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: soma de conteúdos já aprovados",
+          "divergencias": [
+            "DIV-1457"
+          ],
+          "hash": "e5185fca3d3afccf",
+          "hash_anterior": "3018539668e9531f",
+          "feedback": "correção mecânica (DEC-054: soma de conteúdos já aprovados); DIV-1457"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-24-r50",
-      "data": "2026-12-24",
+      "rodada": "2026-12-24-r41",
+      "data": "2026-12-25",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "9c7b2ae0bc340603"
+      "hash": "e5185fca3d3afccf"
     },
     "CT:RF-BKO-MCPMEM-001": {
       "tipo": "CT",
@@ -7154,6 +7248,20 @@
       "propagado": {
         "em": "2026-12-24T11:39:05",
         "confirmado_por": "Guilherme, cartão da r50 na thread \"Implementar o servidor MCP do backoffice\", 2026-12-24 11:38 UTC (\"Aprovar os 7 itens\")"
+      }
+    },
+    {
+      "rodada": "2026-12-24-r41",
+      "gerada_em": "2026-12-24T23:11:15",
+      "itens": 194,
+      "registrada_em": "2026-12-25T01:30:39",
+      "revisor": "Guilherme",
+      "aprovados": 3,
+      "rejeitados": 0,
+      "pendentes": 0,
+      "propagado": {
+        "em": "2026-12-25T01:30:39",
+        "confirmado_por": "Guilherme, chat do projeto em 2026-12-25 01:29 UTC (Todas as revisões aprovadas)"
       }
     },
     {

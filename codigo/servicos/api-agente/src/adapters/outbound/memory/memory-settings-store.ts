@@ -25,10 +25,17 @@ export class MemorySettingsStore implements SettingsStore, UsageSettingsReader, 
   update({ settings, lastChanges, version, changeId, changes, idempotency }: SettingsUpdate): Promise<boolean> {
     if (version !== this.#inForce.version) return Promise.resolve(false);
     this.#inForce = { settings, lastChanges, version: version + 1 };
-    this.#changes = [...changes.map((change) => ({ ...change, id: `${changeId}#${change.field ?? change.setting}` })), ...this.#changes];
-    this.#answers.set(`${idempotency.scope} ${idempotency.key}`, idempotency);
+    for (const change of changes) this.recorded(changeId, change);
+    this.answered(idempotency);
     return Promise.resolve(true);
   }
+
+  /** Of the other stores of the same table. */
+  readonly recorded = (changeId: string, change: SettingChange): void => {
+    this.#changes = [{ ...change, id: `${changeId}#${change.field ?? change.setting}` }, ...this.#changes];
+  };
+
+  readonly answered = (record: IdempotencyRecord): void => void this.#answers.set(`${record.scope} ${record.key}`, record);
 
   changes(limit: number, cursor?: string): Promise<{ items: SettingChange[]; nextCursor: string | null }> {
     const start = cursor === undefined ? 0 : this.#changes.findIndex(({ id }) => id === cursor) + 1;
