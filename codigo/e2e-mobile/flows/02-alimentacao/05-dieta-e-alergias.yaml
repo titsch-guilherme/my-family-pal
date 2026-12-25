@@ -54,12 +54,13 @@ onFlowComplete:
 - assertVisible: "Os avisos dependem dos dados informados em cada alimento e não substituem orientação médica."
 - assertVisible: "Sem dieta específica"
 
+# No cartão de uma opção, o iPhone pode ler o nome e a explicação num texto só.
 # Escolher Vegetariana; depois Vegana a desmarca; Sem dieta específica volta ao início (RESTRICAO-001 C01, C02 e C03).
 - tapOn: "Alterar: Dieta"
 - extendedWaitUntil:
-    visible: "Sem carnes e peixes."
+    visible: "(.*, )?Sem carnes e peixes\\."
     timeout: 15000
-- tapOn: "Vegetariana"
+- tapOn: "Vegetariana(, .*)?"
 - tapOn: "Salvar"
 - extendedWaitUntil:
     visible: "Alterar: Dieta"
@@ -70,9 +71,9 @@ onFlowComplete:
 - assertNotVisible: "Sem dieta específica"
 - tapOn: "Alterar: Dieta"
 - extendedWaitUntil:
-    visible: "Sem carnes e peixes."
+    visible: "(.*, )?Sem carnes e peixes\\."
     timeout: 15000
-- tapOn: "Vegana"
+- tapOn: "Vegana(, .*)?"
 - tapOn: "Salvar"
 - extendedWaitUntil:
     visible: "Alterar: Dieta"
@@ -83,7 +84,7 @@ onFlowComplete:
 - assertNotVisible: "Vegetariana"
 - tapOn: "Alterar: Dieta"
 - extendedWaitUntil:
-    visible: "Sem carnes e peixes."
+    visible: "(.*, )?Sem carnes e peixes\\."
     timeout: 15000
 - tapOn: "Sem dieta específica"
 - tapOn: "Salvar"

@@ -5,7 +5,7 @@ name: "preencher um campo com unidade"
 # No Android o toque é depois do número, para o cursor ficar no fim e o valor antigo sair inteiro. No iPhone o toque
 # duplo em cima do número o seleciona, e apagar tira a seleção; no espaço vazio à esquerda dele, o cursor iria para o
 # começo e nada sairia. Com o Mac carregado o toque duplo pode só pôr o cursor no número: por isso há um segundo toque,
-# mais um apagar e, se o valor não ficou certo, outra tentativa.
+# no fim do campo (a 97% ele cai no começo de um número de dois dígitos), mais um apagar e, se o valor não ficou certo, outra tentativa.
 # Num campo que ainda está vazio não há o que selecionar, e os toques duplos podem passar o foco para o campo seguinte:
 # com NOVO, o iPhone só toca e digita.
 # env: CAMPO (em regex), VALOR (vazio só apaga) e NOVO ("sim" quando o campo está vazio).
@@ -36,7 +36,7 @@ name: "preencher um campo com unidade"
       - eraseText: 10
       - tapOn:
           text: ${CAMPO}
-          point: "97%,50%"
+          point: "99%,50%"
 - runFlow:
     when:
       true: ${typeof NOVO === 'undefined'}
@@ -52,18 +52,27 @@ name: "preencher um campo com unidade"
       platform: iOS
       true: ${VALOR != ""}
     commands:
+      # Ao receber o número, o teclado pode descer e mover a tela: conferir no meio disso leva o toque a outro campo.
+      - waitForAnimationToEnd
+      # A conferência lê o próprio campo: um número de um dígito também está na tela como tecla do teclado.
+      - copyTextFrom:
+          text: ${CAMPO}
       - repeat:
           times: 2
           while:
-            notVisible: ${VALOR}
+            true: ${maestro.copiedText.replace(/\./g, '') != VALOR.replace(/\./g, '')}
           commands:
+            - waitForAnimationToEnd
             - doubleTapOn:
                 text: ${CAMPO}
                 point: "97%,50%"
             - eraseText: 10
             - tapOn:
                 text: ${CAMPO}
-                point: "97%,50%"
+                point: "99%,50%"
             - eraseText: 10
             - inputText: ${VALOR}
+            - waitForAnimationToEnd
+            - copyTextFrom:
+                text: ${CAMPO}
 - runFlow: fechar-teclado-da-folha.yaml

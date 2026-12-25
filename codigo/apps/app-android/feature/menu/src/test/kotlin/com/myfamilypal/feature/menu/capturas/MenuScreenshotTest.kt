@@ -10,6 +10,7 @@ import com.myfamilypal.feature.menu.NEXT_WEEK
 import com.myfamilypal.feature.menu.adapters.inbound.Load
 import com.myfamilypal.feature.menu.adapters.inbound.MenuWeekViewModel
 import com.myfamilypal.feature.menu.domain.Meal
+import com.myfamilypal.feature.menu.domain.MenuStatus
 import com.myfamilypal.feature.menu.domain.ShoppingList
 import kotlinx.coroutines.flow.MutableStateFlow
 import org.junit.Rule
@@ -60,6 +61,10 @@ class MenuScreenshotTest(private val v: Variante<MenuScreens>) {
 
         val casos: List<Caso<MenuScreens>> = listOf(
             semana("RF-ALI-CARDAPIO-001", "cardapio-semana") { week() },
+            semana("RF-ALI-CARDAPIO-003", "cardapio-semana-atendida") {
+                world.withTargetMet()
+                week()
+            },
             semana("RF-ALI-CARDAPIO-001", "cardapio-vazio") { week(NEXT_WEEK) },
             // The family that never planned a menu (the fake's FirstMenu persona over the shared world).
             semana("RF-ALI-CARDAPIO-013", "cardapio-guia") {
@@ -112,6 +117,10 @@ class MenuScreenshotTest(private val v: Variante<MenuScreens>) {
             },
             semana("RF-ALI-CARDAPIO-008", "cardapio-semana-passada") { week(LocalDate.of(2026, 11, 30)) },
             interna("RF-ALI-CARDAPIO-011", "cardapio-hoje") { today() },
+            interna("RF-ALI-CARDAPIO-011", "cardapio-hoje-rascunho") {
+                world.state.menus = world.state.menus.mapValues { it.value.copy(status = MenuStatus.Draft) }
+                today()
+            },
             semana("RF-ALI-CARDAPIO-014", "cardapio-semana-flexivel") {
                 world.withFlexible()
                 week()

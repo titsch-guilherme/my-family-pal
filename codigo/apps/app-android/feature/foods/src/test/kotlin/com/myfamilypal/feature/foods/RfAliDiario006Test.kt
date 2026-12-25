@@ -105,6 +105,22 @@ class RfAliDiario006Test : FoodsScreenTest() {
     }
 
     @Test
+    fun `(RF-ALI-DIARIO-006) C05 Trocar um item - uma sugestão acima do limite pede outra quantidade`() {
+        val before = s.world.state.diary.entries.size
+        s.diary()
+        s.click("Comi o planejado")
+        s.tap("Trocar Omelete de legumes")
+        s.type("Buscar alimento ou receita", "Café coado")
+        s.clickLast("Café coado")
+        s.click("Medida")
+        s.clickLast("mililitros")
+        assertTrue(s.valueOf("Quantidade").toDouble() > 9_999, s.valueOf("Quantidade"))
+        s.click("Registrar tudo")
+        s.exists("Informe uma quantidade maior que 0.")
+        assertEquals(before, s.world.state.diary.entries.size)
+    }
+
+    @Test
     fun `(RF-ALI-DIARIO-006) C05 Trocar um item - acima de mil gramas a sugestão registra a quantidade inteira`() {
         val dinner = s.world.state.diary.planned.getValue("guilherme").getValue(DIARY_TODAY).single()
         s.world.state.diary.planned["guilherme"] = mapOf(DIARY_TODAY to listOf(dinner.copy(portion = 3.0, kcal = 4000.0)))
