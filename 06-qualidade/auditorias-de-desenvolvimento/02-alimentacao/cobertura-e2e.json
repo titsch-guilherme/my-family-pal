@@ -3530,7 +3530,8 @@
       "cenario": "C03",
       "titulo": "Favoritos são da família",
       "plataforma": "and",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "10-outro-adulto-e-dependente-com-conta"
     },
     {
       "rf": "RF-ALI-DIARIO-009",
@@ -4833,7 +4834,8 @@
       "cenario": "C01",
       "titulo": "Alteração",
       "plataforma": "and",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "17-meta-nova-no-cardapio"
     },
     {
       "rf": "RF-ALI-MACRO-004",
