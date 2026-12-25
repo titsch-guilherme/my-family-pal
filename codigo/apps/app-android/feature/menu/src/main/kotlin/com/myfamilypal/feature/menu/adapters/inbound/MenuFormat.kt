@@ -255,11 +255,13 @@ internal object MenuFormat {
         val targetOf: String? = null,
         val recipes: Boolean = false,
         val setTargets: Boolean = false,
+        /** "Gerar cardápio" again, over the draft (RN-ALI-MACRO-009). */
+        val generate: Boolean = false,
     )
 
     /**
-     * The banners in the order of RN-ALI-CARDAPIO-015: nobody has a target, empty meal, target not met (by day and
-     * member), few recipes for the restrictions, few recipes to vary. Codes the app does not know are left out.
+     * The banners in the order of RN-ALI-CARDAPIO-015: nobody has a target, target changed after the draft, empty meal,
+     * target not met (by day and member), few recipes for the restrictions, few recipes to vary. Codes the app does not know are left out.
      */
     fun warningViews(res: Resources, codes: List<String>, members: List<Member>, me: String): List<WarningView> {
         val all = codes.mapNotNull { code -> MenuRules.parseWarning(code)?.let { code to it } }
@@ -268,6 +270,11 @@ internal object MenuFormat {
         val noTargets = all.filter { it.second == MenuWarning.NoTargets }.map { it.first }
         if (noTargets.isNotEmpty()) {
             out += WarningView("no-targets", res.getString(R.string.menu_no_targets_title), res.getString(R.string.menu_no_targets_body), noTargets, setTargets = true)
+        }
+        all.forEach { (code, w) ->
+            if (w is MenuWarning.TargetChanged) {
+                out += WarningView(code, res.getString(R.string.menu_target_changed_title, memberName(res, members, w.memberId, "")), res.getString(R.string.menu_target_changed_body), listOf(code), generate = true)
+            }
         }
         all.forEach { (code, w) ->
             if (w is MenuWarning.NoRecipes) out += WarningView("no-recipes:${w.meal.wire}", few, res.getString(R.string.menu_no_recipes_for_meal, mealInText(res, w.meal)), listOf(code), recipes = true)
