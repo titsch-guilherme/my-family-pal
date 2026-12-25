@@ -102,7 +102,10 @@ internal object DiaryFormat {
             // "3 colheres de sopa", "2 xícaras": the universal measures take the plural too (DIV-215).
             return FoodsFormat.lower(u.name(locale())).let { if (many) plural(it) else it }
         }
-        return measureName
+        // A food names its own measures; one written as a known measure ("colher de chá") takes the plural as it does.
+        val known = NutritionNames.universalMeasures.any { it.name(locale()).equals(measureName, ignoreCase = true) } ||
+            NutritionNames.measureKinds.any { it.name(locale()).equals(measureName, ignoreCase = true) }
+        return if (many && known) plural(measureName) else measureName
     }
 
     /** "2 fatias", "80 g" or "2,8 oz": a kept quantity in its measure, plain amounts in the unit of the preferences. */

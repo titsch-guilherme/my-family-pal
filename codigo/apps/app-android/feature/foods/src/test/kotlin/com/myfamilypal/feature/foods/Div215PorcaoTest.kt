@@ -38,4 +38,14 @@ class Div215PorcaoTest {
         assertEquals("serving", DiaryFormat.measureLabel(r, "serving", 1.0).lowercase())
         assertEquals("servings", DiaryFormat.measureLabel(r, "serving", 1.5))
     }
+
+    @Test @Config(qualifiers = "pt-rBR")
+    fun `(RF-ALI-ALIMENTO-021) DIV-2032 a medida do alimento com o nome de uma medida conhecida vai para o plural`() {
+        val r = res("pt-BR")
+        assertEquals("colher de chá", DiaryFormat.measureLabel(r, "colher de chá", 1.5))
+        assertEquals("colheres de chá", DiaryFormat.measureLabel(r, "colher de chá", 2.0))
+        assertEquals("colheres de chá", DiaryFormat.measureLabel(r, "teaspoon", 2.0))
+        // A name the family made up stays as written.
+        assertEquals("pote da vó", DiaryFormat.measureLabel(r, "pote da vó", 2.0))
+    }
 }
