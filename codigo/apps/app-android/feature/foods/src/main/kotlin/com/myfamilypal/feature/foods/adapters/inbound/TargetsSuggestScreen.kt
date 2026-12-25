@@ -116,8 +116,8 @@ fun TargetsSuggestRoute(memberId: String, viewModel: TargetsSuggestViewModel = h
 private fun GoalChoice(goal: WeightGoal, onChoose: (WeightGoal) -> Unit) {
     val label = stringResource(R.string.targets_goal)
     NutriGroup(label)
-    Column(Modifier.fillMaxWidth().selectableGroup().semantics { contentDescription = label }, verticalArrangement = Arrangement.spacedBy(8.dp)) {
-        WeightGoal.entries.forEach { MfpCheckboxCard(it.catalog.name(), it == goal, { _ -> onChoose(it) }, description = it.catalog.description(), radio = true) }
+    Column(Modifier.fillMaxWidth().selectableGroup().semantics { contentDescription = label }, verticalArrangement = Arrangement.spacedBy(12.dp)) {
+        WeightGoal.entries.forEach { MfpCheckboxCard(it.catalog.name(), it == goal, { _ -> onChoose(it) }, description = it.catalog.description(), radio = true, roundMark = true) }
     }
 }
 
@@ -165,9 +165,9 @@ private fun perWeek(pace: Double, weightKg: Double) = WeightFormat.text(pace / 1
 private fun RestingEnergy(choices: SuggestionChoices, onChoose: ((SuggestionForm) -> SuggestionForm) -> Unit, onType: ((SuggestionForm) -> SuggestionForm) -> Unit) {
     val label = stringResource(R.string.targets_resting_energy)
     NutriGroup(label)
-    Column(Modifier.fillMaxWidth().selectableGroup().semantics { contentDescription = label }, verticalArrangement = Arrangement.spacedBy(8.dp)) {
-        MfpCheckboxCard(stringResource(R.string.targets_from_profile), !choices.informResting, { _ -> onChoose { it.copy(informResting = false) } }, description = stringResource(R.string.targets_from_profile_hint), radio = true)
-        MfpCheckboxCard(stringResource(R.string.targets_enter_resting), choices.informResting, { _ -> onChoose { it.copy(informResting = true) } }, description = stringResource(R.string.targets_enter_resting_hint), radio = true)
+    Column(Modifier.fillMaxWidth().selectableGroup().semantics { contentDescription = label }, verticalArrangement = Arrangement.spacedBy(12.dp)) {
+        MfpCheckboxCard(stringResource(R.string.targets_from_profile), !choices.informResting, { _ -> onChoose { it.copy(informResting = false) } }, description = stringResource(R.string.targets_from_profile_hint), radio = true, roundMark = true)
+        MfpCheckboxCard(stringResource(R.string.targets_enter_resting), choices.informResting, { _ -> onChoose { it.copy(informResting = true) } }, description = stringResource(R.string.targets_enter_resting_hint), radio = true, roundMark = true)
     }
     if (choices.informResting) {
         MfpField(

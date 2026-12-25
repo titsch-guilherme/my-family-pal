@@ -233,6 +233,8 @@ class FoodsScreenshotTest(private val v: Variante<FoodsScreens>) {
             adicionar("RF-ALI-MACRO-005", "meta-nutricional-remover") {
                 targets()
                 click("Remover a meta")
+                // The prototype draws the dialog over the top of the target.
+                top()
             },
             // ------------------------------------------------------------------ Restrições
             adicionar("RF-ALI-RESTRICAO-001", "restricoes-ver") { restrictions() },
