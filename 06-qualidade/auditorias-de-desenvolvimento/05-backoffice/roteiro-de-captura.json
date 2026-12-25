@@ -704,6 +704,41 @@
       ]
     },
     {
+      "id": "bko-ficha-familia-motivo",
+      "tela": "FichaFamilia",
+      "estado": "motivo",
+      "rfs": [
+        "RF-BKO-VISAO-003"
+      ],
+      "criterios": [],
+      "descricao": "Abrir a ficha da família: motivo",
+      "plataformas": [
+        "web"
+      ],
+      "web": {
+        "rota": "families/fam_7Q2K",
+        "fuso": "America/Sao_Paulo",
+        "passos": [
+          {
+            "preencher": {
+              "campo": "Motivo",
+              "valor": "Caso 4821"
+            }
+          },
+          {
+            "desfocar": true
+          }
+        ],
+        "tamanhos": [
+          "expanded",
+          "large"
+        ]
+      },
+      "prototipo_ocultar": [
+        ".mfp-nav-rail__item[href*=\"Lotes\"]"
+      ]
+    },
+    {
       "id": "bko-ficha-familia-sem-administrador",
       "tela": "FichaFamilia",
       "estado": "semAdministrador",
