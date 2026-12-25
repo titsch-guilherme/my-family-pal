@@ -18,7 +18,7 @@ class RfAliMacro003Test : FoodsScreenTest() {
         s.targets()
         s.exists("2.200")
         s.exists("248 g", substring = true)
-        s.exists("Última alteração:", substring = true)
+        s.exists("Definida por calorias e %. Sugerida em 20 nov a partir do objetivo “Chegar a 78 kg”.")
     }
 
     /** The legend is drawn only, so the chart's label has the grams too (DIV-1173). */

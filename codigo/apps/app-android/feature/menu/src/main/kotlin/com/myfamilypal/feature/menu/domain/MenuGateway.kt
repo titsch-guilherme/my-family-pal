@@ -18,6 +18,8 @@ interface MenuGateway {
     /** No [recipeId] and no [servings] leaves the meal empty. */
     suspend fun updateMeal(familyId: String, menuId: String, slot: Slot, recipeId: String? = null, servings: List<ServingChange> = emptyList()): MfpResult<Unit>
     suspend fun approveMenu(familyId: String, menuId: String): MfpResult<Unit>
+    /** CMD-DismissMenuWarnings (RN-ALI-CARDAPIO-015): only for the member, until the menu changes. */
+    suspend fun dismissWarnings(familyId: String, menuId: String, warnings: List<String>): MfpResult<Unit>
     suspend fun duplicateMeal(familyId: String, menuId: String, from: Slot, to: List<Slot>): MfpResult<Unit>
     suspend fun duplicateWeek(familyId: String, sourceWeekStart: LocalDate, targetWeekStart: LocalDate, replaceExisting: Boolean): MfpResult<Unit>
     suspend fun listRecipes(familyId: String): MfpResult<List<RecipeOption>>
