@@ -16,12 +16,12 @@ struct DiaryDayView: View {
     @State private var addOpen = false
     @State private var moreOpen = false
     @State private var itemOpen: DiaryEntry?
-    @State private var editing: DiaryEntry?
     @State private var copyTo: Meal?
     @State private var pickDate = false
+    @State private var planned: PlannedLog?
 
     /// A sheet of the day, open from the start (the capture tests of the roteiro show each one).
-    enum Sheet { case date, add, more, item(DiaryEntry), edit(DiaryEntry), copy(Meal) }
+    enum Sheet { case date, add, more, item(DiaryEntry), copy(Meal), planned(PlannedLog) }
 
     init(model: DiaryModel, sectionNav: AnyView?, snackbar: MfpSnackbarCenter, navigator: (any Navigator)?,
          onNavigate: @escaping (FoodsScreen) -> Void, sheet: Sheet? = nil) {
@@ -31,19 +31,25 @@ struct DiaryDayView: View {
         case .add: _addOpen = State(initialValue: true)
         case .more: _moreOpen = State(initialValue: true)
         case .item(let e): _itemOpen = State(initialValue: e)
-        case .edit(let e): _editing = State(initialValue: e)
         case .copy(let m): _copyTo = State(initialValue: m)
+        case .planned(let log): _planned = State(initialValue: log)
         case nil: break
         }
     }
 
     var body: some View {
         let day = model.day
-        FoodsPage(title: T.navDiary, large: true, onMore: day == nil ? nil : { moreOpen = true }, sectionNav: sectionNav,
+        // Prototype Diario `marina` and `lia`: another member's diary names them in the overline, as the web.
+        let other = day.flatMap { d in d.isSelf ? nil : d.member?.displayName }
+        FoodsPage(title: T.navDiary, overline: other.map { "\(T.navNutrition) · \($0)" }, large: true, onMore: day == nil || day?.future == true ? nil : { moreOpen = true }, sectionNav: sectionNav,
                   fab: day?.canLog == true && day?.diary.value != nil && model.isOnline ? (T.nutritionAdd, { addOpen = true }) : nil, snackbar: snackbar) {
             if let day {
                 DiaryDayContent(model: model, day: day, navigator: navigator, onNavigate: onNavigate,
-                                onOpen: { itemOpen = $0 }, onCopy: { copy($0) }, onPickDate: { pickDate = true })
+                                onOpen: { itemOpen = $0 }, onCopy: { copy($0) }, onPickDate: { pickDate = true },
+                                onPlanned: { meal in
+                                    let plans = model.day?.diary.value?.plannedMeals.filter { $0.meal == meal } ?? []
+                                    planned = PlannedLog(diary: model, meal: meal, plans: plans)
+                                })
             }
             if case .failed = model.state { FoodsLoadError { Task { await model.retry() } } }
             // One loading for the family and the day, so the skeleton neither restarts nor is announced twice.
@@ -65,8 +71,8 @@ struct DiaryDayView: View {
         if addOpen { return .add }
         if moreOpen { return .more }
         if let itemOpen { return .item(itemOpen) }
-        if let editing { return .edit(editing) }
         if let copyTo, day.diary.value != nil { return .copy(copyTo) }
+        if let planned { return .planned(planned) }
         return nil
     }
 
@@ -76,7 +82,8 @@ struct DiaryDayView: View {
             DiaryDatePicker(date: day.date, max: nil, onPick: { d in Task { await model.go(date: d) } }, close: { pickDate = false })
         case .add:
             MfpContainedSheet(T.diaryAddTo, closeLabel: T.commonClose, onDismiss: { addOpen = false }) {
-                VStack(spacing: 4) {
+                // The sheet's 16 pt between header and list, and the list's 8 pt between rows (prototype Diario `menuAdd`).
+                VStack(spacing: MfpSpace.s2) {
                     ForEach(Meal.allCases, id: \.self) { meal in
                         let now = day.date == day.today && meal == day.meal
                         Button { addOpen = false; onNavigate(.add(meal: meal)) } label: {
@@ -89,40 +96,42 @@ struct DiaryDayView: View {
                         TapRow(title: T.diaryExercise, meta: T.diaryExerciseHint) { addOpen = false; navigator?.go(to: .workouts) }
                     }
                 }
-                .padding(.horizontal, MfpSpace.s4)
+                .padding(.horizontal, MfpSpace.s4).padding(.top, MfpSpace.s2)
             }
         case .more:
             MfpContainedSheet(T.navDiary, closeLabel: T.commonClose, onDismiss: { moreOpen = false }) {
-                VStack(spacing: 0) {
-                    MfpSheetRow(glyph: FoodGlyph.target, title: T.targetsTitle) { moreOpen = false; onNavigate(.targets) }
-                    MfpSheetRow(glyph: FoodGlyph.leaf, title: T.restrictionsTitle) { moreOpen = false; onNavigate(.restrictions) }
-                    MfpSheetRow(glyph: FoodGlyph.measure, title: T.diaryNutrientsToday) { moreOpen = false; onNavigate(.nutrients) }
+                // Bordered rows 8 pt apart, as "Adicionar em" (prototype Diario `maisAcoes`).
+                VStack(spacing: MfpSpace.s2) {
+                    TapRow(title: T.targetsTitle) { moreOpen = false; onNavigate(.targets) }
+                    TapRow(title: T.restrictionsTitle) { moreOpen = false; onNavigate(.restrictions) }
+                    TapRow(title: T.diaryNutrientsToday) { moreOpen = false; onNavigate(.nutrients) }
                     if day.canLog {
-                        MfpSheetRow(glyph: FoodGlyph.copy, title: T.diaryCopyMealFromOtherDay) { moreOpen = false; copy(day.meal) }
+                        TapRow(title: T.diaryCopyMealFromOtherDay) { moreOpen = false; copy(day.meal) }
                     }
                 }
+                .padding(.horizontal, MfpSpace.s4).padding(.top, MfpSpace.s2)
             }
         case .item(let entry):
             itemSheet(day, entry)
-        case .edit(let entry):
-            EditEntrySheet(model: model, entry: entry, close: { editing = nil })
         case .copy(let meal):
             CopyMealSheet(model: model, day: day, toMeal: meal, close: { copyTo = nil; model.clearError() })
+        case .planned(let log):
+            PlannedMealSheet(log: log, close: { planned = nil; model.clearError() })
         }
     }
 
     private func itemSheet(_ day: DiaryModel.Day, _ entry: DiaryEntry) -> some View {
-        let who = entry.recordedBy == day.context.memberId ? T.diaryYouLower : day.context.memberNames[entry.recordedBy] ?? entry.recordedBy
+        let who = DiaryFmt.who(day, entry)
         let firstMeta = DiaryFmt.entryMeta(entry).components(separatedBy: " · ").first ?? ""
         let title = [entry.name, firstMeta].filter { !$0.isEmpty }.joined(separator: " · ")
         return MfpContainedSheet(title, closeLabel: T.commonClose, onDismiss: { itemOpen = nil }) {
-            VStack(spacing: 4) {
+            VStack(spacing: MfpSpace.s2) {
                 TapRow(title: entry.kind == .quick || entry.sourceId == nil ? T.diaryEditEntry : T.diaryEditEntryHint,
                        meta: T.diaryEntryLoggedBy(DiaryFmt.mealName(entry.meal), who, DiaryFmt.timeOf(entry.recordedAt))) {
                     itemOpen = nil
                     guard model.canChange() else { return }
-                    editing = entry
                     Task { await model.startEdit(entry) }
+                    onNavigate(.editEntry(entry.entryId))
                 }
                 if entry.kind == .food, let id = entry.sourceId {
                     TapRow(title: T.diaryViewFood) { itemOpen = nil; onNavigate(.detail(id)) }
@@ -134,9 +143,85 @@ struct DiaryDayView: View {
                         Task { await model.setFavorite(entry, !favorite) }
                     }
                 }
-                TapRow(title: T.diaryRemove) { itemOpen = nil; Task { await model.remove(entry) } }
+                TapRow(title: T.diaryRemove, danger: true) { itemOpen = nil; Task { await model.remove(entry) } }
             }
-            .padding(.horizontal, MfpSpace.s4)
+            .padding(.horizontal, MfpSpace.s4).padding(.top, MfpSpace.s2)
+        }
+    }
+}
+
+/// The day's summary and its meals (prototype Diario `sx-split`): one column on the phone and the narrow iPad; side by
+/// side from 840 pt of screen (the 720 pt column of the expanded and large sizes), `minmax(300px, 2fr) 3fr`, 16 apart.
+struct DiarySplit: Layout {
+    static let wide: CGFloat = 640
+    let gap = MfpSpace.s4
+
+    private func columns(_ width: CGFloat) -> (CGFloat, CGFloat)? {
+        guard width >= Self.wide else { return nil }
+        let first = max(300, (width - gap) * 2 / 5)
+        return (first, width - gap - first)
+    }
+
+    func sizeThatFits(proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) -> CGSize {
+        let width = proposal.width ?? 0
+        if let (a, b) = columns(width), subviews.count == 2 {
+            let h1 = subviews[0].sizeThatFits(.init(width: a, height: nil)).height
+            let h2 = subviews[1].sizeThatFits(.init(width: b, height: nil)).height
+            return CGSize(width: width, height: max(h1, h2))
+        }
+        let heights = subviews.map { $0.sizeThatFits(.init(width: width, height: nil)).height }
+        return CGSize(width: width, height: heights.reduce(0, +) + gap * CGFloat(max(subviews.count - 1, 0)))
+    }
+
+    func placeSubviews(in bounds: CGRect, proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) {
+        if let (a, b) = columns(bounds.width), subviews.count == 2 {
+            subviews[0].place(at: bounds.origin, proposal: .init(width: a, height: nil))
+            subviews[1].place(at: CGPoint(x: bounds.minX + a + gap, y: bounds.minY), proposal: .init(width: b, height: nil))
+            return
+        }
+        var y = bounds.minY
+        for v in subviews {
+            let h = v.sizeThatFits(.init(width: bounds.width, height: nil)).height
+            v.place(at: CGPoint(x: bounds.minX, y: y), proposal: .init(width: bounds.width, height: h))
+            y += h + gap
+        }
+    }
+}
+
+/// `mfp-nutrition-facts__note` as a line of the panel (12 pt, 8 above).
+struct FactsNote: View {
+    let text: String
+    init(_ text: String) { self.text = text }
+    var body: some View {
+        Text(text).font(MfpFont.sans(12, .caption)).foregroundStyle(MfpColor.textSecondary).padding(.top, MfpSpace.s2)
+            .frame(maxWidth: .infinity, alignment: .leading)
+    }
+}
+
+/// Whose data: one chip per member, "Você" first (prototypes Diario and MetaNutricional); none in a family of one.
+struct MemberChips: View {
+    let context: FoodsContext
+    let memberId: String
+    let onPick: (String) -> Void
+    var body: some View {
+        let members = context.members
+        if members.count > 1 {
+            ScrollView(.horizontal, showsIndicators: false) {
+                HStack(spacing: MfpSpace.s2) {
+                    // Avatar tone by the member's place in the list, as in the health sections (prototype Diario).
+                    ForEach(Array(members.enumerated()), id: \.element.memberId) { i, m in
+                        MfpChip(m.memberId == context.memberId ? T.nutritionYou : m.displayName, selected: m.memberId == memberId) {
+                            onPick(m.memberId)
+                        } leading: {
+                            MfpMiniAvatar(m.displayName, tone: i % 4 + 1)
+                        }
+                        .accessibilityAddTraits(m.memberId == memberId ? .isSelected : [])
+                    }
+                }
+                .padding(.top, 2).padding(.bottom, 4)  // `.sx-members { padding: 2px 0 4px }`
+            }
+            .accessibilityElement(children: .contain)
+            .accessibilityLabel(T.nutritionWhoseData)
         }
     }
 }
@@ -149,36 +234,20 @@ private struct DiaryDayContent: View {
     let onOpen: (DiaryEntry) -> Void
     let onCopy: (Meal) -> Void
     let onPickDate: () -> Void
+    let onPlanned: (Meal) -> Void
 
     var body: some View {
-        let members = day.context.members
-        if members.count > 1 {
-            ScrollView(.horizontal, showsIndicators: false) {
-                HStack(spacing: MfpSpace.s2) {
-                    // Avatar tone by the member's place in the list, as in the health sections (prototype Diario).
-                    ForEach(Array(members.enumerated()), id: \.element.memberId) { i, m in
-                        MfpChip(m.memberId == day.context.memberId ? T.nutritionYou : m.displayName, selected: m.memberId == day.memberId) {
-                            Task { await model.go(memberId: m.memberId) }
-                        } leading: {
-                            MfpMiniAvatar(m.displayName, tone: i % 4 + 1)
-                        }
-                        .accessibilityAddTraits(m.memberId == day.memberId ? .isSelected : [])
-                    }
-                }
-            }
-            .accessibilityElement(children: .contain)
-            .accessibilityLabel(T.nutritionWhoseData)
-        }
+        MemberChips(context: day.context, memberId: day.memberId) { m in Task { await model.go(memberId: m) } }
+        // Prototype Diario `semConexao`: the stored day, read only, under the member chips (the web's offline banner).
+        if !model.isOnline { MfpBanner(T.diaryOfflineBanner, tone: .warning, glyph: MfpGlyph.wifiOff) }
         if !day.isSelf, let member = day.member {
             MfpBanner(member.dependent ? T.diaryDependentBanner(member.displayName) : T.diaryOtherAdultBanner(member.displayName))
         }
-        if !model.isOnline { MfpBanner(T.diaryOfflineBanner, tone: .warning) }
         DayNavigation(day: day, onPickDate: onPickDate) { d in Task { await model.go(date: d) } }
         switch day.diary {
         case .loading: EmptyView()
         case .failed: FoodsLoadError { Task { await model.retry() } }
         case .ready(let d):
-            if day.future && !d.plannedMeals.isEmpty { MfpBanner(T.diaryPlannedBanner) }
             if day.future && d.plannedMeals.isEmpty {
                 MfpBanner(T.diaryNoMenuForDay, onDismiss: nil) {
                     if navigator?.allows(.menu) != false {
@@ -187,14 +256,31 @@ private struct DiaryDayContent: View {
                 }
             }
             if let e = model.error { MfpBanner(commandErrorText(e), tone: .danger) }
-            DaySummary(diary: d, day: day) { onNavigate(.targets) }
-            ForEach(Meal.allCases, id: \.self) { meal in
-                MealBlock(model: model, day: day, diary: d, meal: meal, onNavigate: onNavigate, onOpen: onOpen, onCopy: onCopy)
+            DiarySplit {
+                VStack(alignment: .leading, spacing: MfpSpace.s4) {
+                    DaySummary(diary: d, day: day) { onNavigate(.targets) }
+                }
+                VStack(alignment: .leading, spacing: MfpSpace.s4) {
+                    // A planned day says so above the meals, with "Ver o cardápio" (prototype Diario `futuro`).
+                    if day.future && !d.plannedMeals.isEmpty {
+                        MfpBanner(T.diaryPlannedBanner, glyph: FoodGlyph.calendar, onDismiss: nil) {
+                            if navigator?.allows(.menu) != false {
+                                MfpButton(T.diaryViewMenu, variant: .secondary, fullWidth: false) { navigator?.go(to: .menu) }
+                            }
+                        }
+                    }
+                    ForEach(Meal.allCases, id: \.self) { meal in
+                        MealBlock(model: model, day: day, diary: d, meal: meal, onNavigate: onNavigate, onOpen: onOpen, onCopy: onCopy, onPlanned: onPlanned)
+                    }
+                    // Restriction notes of the day's items come after the meals (prototype Diario).
+                    ForEach(d.entries) { e in
+                        ForEach(e.warnings, id: \.self) { w in MfpBanner(DiaryFmt.warningNote(e.name, code: w, member: day.memberName), tone: .warning, glyph: MfpGlyph.warning) }
+                    }
+                }
             }
-            // Restriction notes of the day's items come after the meals (prototype Diario).
-            ForEach(d.entries) { e in
-                ForEach(e.warnings, id: \.self) { w in MfpBanner(DiaryFmt.warningNote(e.name, code: w, member: day.memberName), tone: .warning) }
-            }
+            // RF-ALI-DIARIO-002 C06: swiping the day changes it, as the arrows (the member chips above keep their own scroll).
+            .mfpSwipePages(onPrevious: { Task { await model.go(date: day.date.adding(days: -1)) } },
+                           onNext: { Task { await model.go(date: day.date.adding(days: 1)) } })
         }
     }
 }
@@ -207,13 +293,13 @@ private struct DayNavigation: View {
     var body: some View {
         let (title, subtitle) = DiaryFmt.dayTitle(day.date, today: day.today)
         HStack {
-            MfpIconButton(T.diaryPreviousDay, systemImage: "chevron.left") { go(day.date.adding(days: -1)) }
+            MfpIconButton(T.diaryPreviousDay, glyph: "M15 18l-6-6 6-6") { go(day.date.adding(days: -1)) }
             Button(action: onPickDate) {
                 VStack(spacing: 0) {
-                    Text(title).font(MfpFont.sans(17, .headline, .bold)).foregroundStyle(MfpColor.textPrimary)
+                    // Prototype Diario day header: 16 pt 700 title over a 13 pt date, as tall as the chevrons.
+                    Text(title).font(MfpFont.sans(16, .headline, .bold)).foregroundStyle(MfpColor.textPrimary)
                     Text(subtitle).font(MfpFont.sans(13, .footnote)).foregroundStyle(MfpColor.textSecondary)
                 }
-                .padding(.vertical, 4)
                 .frame(maxWidth: .infinity)
                 .contentShape(.rect)
             }
@@ -221,7 +307,7 @@ private struct DayNavigation: View {
             .accessibilityElement(children: .ignore)
             .accessibilityLabel("\(title), \(subtitle)")
             .accessibilityHint(T.diaryPickAnotherDate)
-            MfpIconButton(T.diaryNextDay, systemImage: "chevron.right") { go(day.date.adding(days: 1)) }
+            MfpIconButton(T.diaryNextDay, glyph: "M9 18l6-6-6-6") { go(day.date.adding(days: 1)) }
         }
         if day.date != day.today {
             HStack { MfpButton(T.nutritionToday, variant: .text, size: .small, fullWidth: false) { go(day.today) } }
@@ -257,7 +343,7 @@ struct DaySummary: View {
                 over: n.over,
                 macros: macros
             ) {
-                MfpButton(T.diaryAdjustTarget, variant: .text, size: .small, fullWidth: false, action: onTargets)
+                MfpButton(T.diaryAdjustTarget, variant: .text, glyph: FoodGlyph.edit, fullWidth: false, action: onTargets)
             }
         } else if DiaryFmt.hasTarget(diary.targets) {
             // A target with some macros and no calories: what is left per macro, no calorie ring (RN-ALI-DIARIO-003, DIV-1307).
@@ -290,6 +376,7 @@ private struct MealBlock: View {
     let onNavigate: (FoodsScreen) -> Void
     let onOpen: (DiaryEntry) -> Void
     let onCopy: (Meal) -> Void
+    let onPlanned: (Meal) -> Void
 
     var body: some View {
         let summary = diary.meals.first { $0.meal == meal }
@@ -305,17 +392,17 @@ private struct MealBlock: View {
                 return MfpMealLogItem(id: e.entryId, name: e.name, kcal: "\(DiaryFmt.kcal(e.values.kcal)) kcal", meta: meta.isEmpty ? nil : meta) { onOpen(e) }
             }
         // RF-ALI-DIARIO-006: a meal of the menu not logged from it yet offers "Comi o planejado" (prototype Diario, `hoje`).
-        let plan = !day.future && day.canLog && !entries.contains { $0.kind == .planned } ? planned.first : nil
+        let plan = !day.future && day.canLog && !entries.contains(where: \.fromMenu) ? planned.first : nil
         MfpMealLog(name: DiaryFmt.mealName(meal), total: DiaryFmt.kcal(summary?.totalKcal ?? 0), unit: "kcal", items: items, range: range, status: status,
                    onHead: day.future ? nil : { onNavigate(.meal(meal)) }, planned: plan.map(plannedText), hasActions: day.canLog) {
             if let plan {
-                MfpButton(T.diaryAtePlanned, variant: .secondary, size: .small, fullWidth: false) { Task { await model.atePlanned(plan) } }
+                MfpButton(T.diaryAtePlanned, variant: .secondary, size: .small, fullWidth: false) { onPlanned(plan.meal) }
                     .disabled(model.busy)
             }
         } actions: {
             HStack(spacing: 4) {
-                MfpButton(T.nutritionAdd, variant: .text, size: .small, fullWidth: false) { if model.canChange() { onNavigate(.add(meal: meal)) } }
-                MfpButton(T.diaryCopyFromOtherDay, variant: .text, size: .small, fullWidth: false) { onCopy(meal) }
+                MfpButton(T.nutritionAdd, variant: .text, size: .small, glyph: MfpGlyph.add, fullWidth: false) { if model.canChange() { onNavigate(.add(meal: meal)) } }
+                MfpButton(T.diaryCopyFromOtherDay, variant: .text, size: .small, glyph: FoodGlyph.copy, fullWidth: false) { onCopy(meal) }
             }
         }
     }
@@ -333,26 +420,31 @@ private struct MealBlock: View {
 // MARK: - Sheets
 
 /// "Alterar registro": quantity, measure and meal, with the calories recomputed while typing (RF-ALI-DIARIO-008).
-struct EditEntrySheet: View {
+/// "Alterar registro" (RF-ALI-DIARIO-008; prototype Diario `editar`): the entry in a panel, with how much, the measure and
+/// the meal, and the calories it will have; "Salvar" in the dock.
+struct EditEntryPage: View {
     let model: DiaryModel
     let entry: DiaryEntry
+    let who: String
     let close: () -> Void
     @State private var quantity: String
     @State private var measureId: String
     @State private var meal: Meal
     @State private var picking: Picking?
-    private enum Picking { case measure, meal }
+    private enum Picking: Hashable { case measure, meal }
 
-    init(model: DiaryModel, entry: DiaryEntry, close: @escaping () -> Void) {
-        self.model = model; self.entry = entry; self.close = close
-        _quantity = State(initialValue: Fmt.num(entry.quantity ?? 1, 2))
+    init(model: DiaryModel, entry: DiaryEntry, who: String, close: @escaping () -> Void) {
+        self.model = model; self.entry = entry; self.who = who; self.close = close
+        _quantity = State(initialValue: Fmt.num(FoodUnits.typedQuantity(entry.quantity ?? 1, entry.measureId), 2))
         _measureId = State(initialValue: entry.measureId ?? "")
         _meal = State(initialValue: entry.meal)
     }
 
     var body: some View {
         let hasQuantity = entry.kind != .quick
-        let q = DiaryFmt.parseQuantity(quantity)
+        // Typed in oz or fl oz for the plain measures in US (RN-ALI-ALIMENTO-011); untouched, as logged.
+        let untouched = quantity == Fmt.num(FoodUnits.typedQuantity(entry.quantity ?? 1, entry.measureId), 2) && measureId == (entry.measureId ?? "")
+        let q = untouched ? (entry.quantity ?? 1) : DiaryFmt.parseQuantity(quantity).map { FoodUnits.storedQuantity($0, measureId) }
         let food = model.editFood.flatMap { entry.kind == .food && $0.foodId == entry.sourceId ? $0 : nil }
         let measures = food.map(DiaryFmt.recordableMeasures) ?? []
         let measure = measures.first { $0.measureId == measureId }
@@ -363,47 +455,50 @@ struct EditEntrySheet: View {
         }()
         let measureOptions = measures.map { (id: $0.measureId, name: DiaryFmt.measureOption($0, liquid: food?.liquid ?? false)) }
         let mealOptions = Meal.allCases.map { (id: $0.rawValue, name: DiaryFmt.mealName($0)) }
-        Group {
-            switch picking {
-            case .measure:
-                PickerSheet(label: T.nutritionMeasure, value: measureId, options: measureOptions, pick: { measureId = $0 }, nested: true, close: { picking = nil })
-            case .meal:
-                PickerSheet(label: T.nutritionMeal, value: meal.rawValue, options: mealOptions, pick: { if let m = Meal(rawValue: $0) { meal = m } }, nested: true, close: { picking = nil })
-            case nil:
-                MfpContainedSheet(entry.name, closeLabel: T.commonClose, busy: model.busy, onDismiss: close) {
-                    VStack(alignment: .leading, spacing: MfpSpace.s4) {
-                        if hasQuantity {
-                            MfpField(T.diaryQuantity, text: $quantity, error: q == nil ? T.addFoodQuantityInvalid : nil, kind: .decimal)
-                            if !measures.isEmpty {
-                                PickerField(label: T.nutritionMeasure, value: measureId, options: measureOptions) { picking = .measure }
-                            }
-                        }
-                        PickerField(label: T.nutritionMeal, value: meal.rawValue, options: mealOptions) { picking = .meal }
-                        VStack(alignment: .leading, spacing: 2) {
-                            HStack(alignment: .lastTextBaseline, spacing: 4) {
-                                Text(DiaryFmt.kcal(values.kcal)).font(MfpFont.sans(32, .largeTitle, .bold)).monospacedDigit().foregroundStyle(MfpColor.textPrimary)
-                                Text("kcal").font(MfpFont.sans(15, .subheadline)).foregroundStyle(MfpColor.textSecondary)
-                            }
-                            Note([T.foodsCarbsShort(Fmt.grams(values.carbsG)), T.foodsProteinShort(Fmt.grams(values.proteinG)),
-                                  T.foodsFatShort(Fmt.grams(values.fatG))].joined(separator: " · "))
-                        }
-                        .accessibilityElement(children: .combine)
-                        if let e = model.error { MfpBanner(commandErrorText(e), tone: .danger) }
-                    }
-                    .padding(.horizontal, MfpSpace.s4)
-                } actions: {
-                    MfpButton(T.commonSave, busy: model.busy) {
-                        Task {
-                            if await model.saveEdit(entry, meal: meal, measureId: measureId.isEmpty ? nil : measureId, quantity: hasQuantity ? q : nil) { close() }
+        FoodsPage(title: T.diaryEditEntry, large: true, onBack: close) {
+            Panel {
+                VStack(alignment: .leading, spacing: MfpSpace.s2) {
+                    PanelHeading(entry.name)
+                    Note(T.diaryEntryLoggedBy(DiaryFmt.mealName(entry.meal), who, DiaryFmt.timeOf(entry.recordedAt)))
+                }
+                if hasQuantity {
+                    // 120 pt for how much and the measure beside it (prototype `.sx-qty`).
+                    HStack(alignment: .top, spacing: MfpSpace.s3) {
+                        MfpField(T.diaryQuantity, text: $quantity, error: q == nil ? T.addFoodQuantityInvalid : nil, kind: .decimal)
+                            .frame(width: measures.isEmpty ? nil : 120)
+                        if !measures.isEmpty {
+                            PickerField(label: T.nutritionMeasure, value: measureId, options: measureOptions, chevron: false) { picking = .measure }
                         }
                     }
-                    .disabled(hasQuantity && q == nil)
-                    .padding(.horizontal, MfpSpace.s4).padding(.top, MfpSpace.s4)
+                }
+                PickerField(label: T.nutritionMeal, value: meal.rawValue, options: mealOptions, chevron: false) { picking = .meal }
+                VStack(alignment: .leading, spacing: 2) {
+                    HStack(alignment: .lastTextBaseline, spacing: 4) {
+                        Text(DiaryFmt.kcal(values.kcal)).font(MfpFont.sans(32, .largeTitle, .bold)).monospacedDigit().foregroundStyle(MfpColor.textPrimary)
+                        Text("kcal").font(MfpFont.sans(15, .subheadline)).foregroundStyle(MfpColor.textSecondary)
+                    }
+                    Note([T.foodsCarbsShort(Fmt.grams(values.carbsG)), T.foodsProteinShort(Fmt.grams(values.proteinG)),
+                          T.foodsFatShort(Fmt.grams(values.fatG))].joined(separator: " · "))
+                }
+                .accessibilityElement(children: .combine)
+            }
+            if let e = model.error { MfpBanner(commandErrorText(e), tone: .danger) }
+        } dock: {
+            FoodsDock(title: T.commonSave, busy: model.busy) {
+                guard !hasQuantity || q != nil else { return }
+                Task {
+                    if await model.saveEdit(entry, meal: meal, measureId: measureId.isEmpty ? nil : measureId, quantity: hasQuantity ? q : nil) { close() }
                 }
             }
         }
-        .mfpSheetChoice("measure", measureId)
-        .mfpSheetChoice("meal", meal)
+        .mfpSheet(item: picking) { kind in
+            switch kind {
+            case .measure:
+                PickerSheet(label: T.nutritionMeasure, value: measureId, options: measureOptions, pick: { measureId = $0 }, close: { picking = nil })
+            case .meal:
+                PickerSheet(label: T.nutritionMeal, value: meal.rawValue, options: mealOptions, pick: { if let m = Meal(rawValue: $0) { meal = m } }, close: { picking = nil })
+            }
+        }
     }
 }
 
@@ -524,7 +619,7 @@ struct DiaryDatePicker: View {
 
 private func nutrientRows(_ sums: [NutrientSum], _ totals: Macros) -> [MfpNutritionRow] {
     func row(_ s: NutrientSum, _ level: MfpNutritionLevel) -> MfpNutritionRow {
-        MfpNutritionRow(id: s.id, label: Fmt.nutrientName(s.id), value: "\(Fmt.num(s.value)) \(Fmt.nutrientUnit(s.id))", level: level, partial: s.missing > 0)
+        MfpNutritionRow(id: s.id, label: level == .child ? childName(s.id) : Fmt.nutrientName(s.id), value: "\(Fmt.num(s.value)) \(Fmt.nutrientUnit(s.id))", level: level, partial: s.missing > 0)
     }
     func children(_ parent: String) -> [MfpNutritionRow] { sums.filter { Fmt.nutrientParent($0.id) == parent }.map { row($0, .child) } }
     var rows = [
@@ -551,20 +646,25 @@ func partialNotes(_ sums: [NutrientSum]) -> [String] {
     }
 }
 
-private func partialNote(_ sums: [NutrientSum]) -> String? {
-    let notes = partialNotes(sums)
-    return notes.isEmpty ? nil : notes.joined(separator: "\n")
+/// A child row's name under its parent ("Saturada" under "Gordura"), as the prototype and the web.
+private func childName(_ id: String) -> String {
+    switch id {
+    case "saturated-fat": T.nutritionSaturated
+    case "unsaturated-fat": T.nutritionUnsaturated
+    default: Fmt.nutrientName(id)
+    }
 }
 
 /// A detail page over the day of the diary: shows `content` once the day is there.
 private struct DiaryDetailPage<Content: View>: View {
     let title: String
+    var large = false
     let model: DiaryModel
     let onBack: () -> Void
     @ViewBuilder let content: (DiaryModel.Day, FoodDiary) -> Content
 
     var body: some View {
-        FoodsPage(title: title, onBack: onBack) {
+        FoodsPage(title: title, large: large, onBack: onBack) {
             if model.loadingDay {
                 FoodsLoading(shape: .item, what: title)
             } else if let day = model.day, let diary = day.diary.value {
@@ -584,49 +684,77 @@ struct MealDetailView: View {
     let onNavigate: (FoodsScreen) -> Void
 
     var body: some View {
-        DiaryDetailPage(title: DiaryFmt.mealName(meal), model: model, onBack: onBack) { day, diary in
+        DiaryDetailPage(title: DiaryFmt.mealName(meal), large: true, model: model, onBack: onBack) { day, diary in
             let entries = diary.entries(of: meal)
             let summary = diary.meals.first { $0.meal == meal }
             let sum = totalOf(entries)
             let split = FoodRules.calorieSplit(sum)
             let sums = sumNutrients(entries)
-            Panel {
-                Note(T.diaryMealTotal)
-                HStack {
-                    HStack(alignment: .lastTextBaseline, spacing: 4) {
-                        Text(DiaryFmt.kcal(sum.kcal)).font(MfpFont.sans(34, .largeTitle, .bold)).monospacedDigit().foregroundStyle(MfpColor.textPrimary)
-                        Text("kcal").font(MfpFont.sans(14, .subheadline, .semibold)).foregroundStyle(MfpColor.textSecondary)
+            // Total and split on the left; from the expanded size the items, the nutrients and "Adicionar à refeição" on
+            // the right (prototype Diario `refeicao`, `sx-split`).
+            DiarySplit {
+                VStack(alignment: .leading, spacing: MfpSpace.s4) {
+                    // "Café da manhã · hoje", the total, the range with the status and how much of it (prototype Diario `refeicao`).
+                    Panel {
+                        Note("\(DiaryFmt.mealName(meal)) · \(Fmt.lower(DiaryFmt.dayTitle(day.date, today: day.today).0))")
+                        HStack(alignment: .lastTextBaseline, spacing: 4) {
+                            Text(DiaryFmt.kcal(sum.kcal)).font(MfpFont.serif(34, .largeTitle)).monospacedDigit().foregroundStyle(MfpColor.textPrimary)
+                            Text("kcal").font(MfpFont.sans(14, .subheadline, .semibold)).foregroundStyle(MfpColor.textSecondary)
+                        }
+                        if summary?.range != nil || summary?.status != nil {
+                            HStack {
+                                if let r = summary?.range { Note(T.diaryRecommendedRange(DiaryFmt.kcal(r.minKcal), DiaryFmt.kcal(r.maxKcal))) }
+                                Spacer(minLength: MfpSpace.s2)
+                                if let s = summary?.status { MfpBadge(statusText(s), tone: s == .within ? .success : .neutral) }
+                            }
+                        }
+                        if let r = summary?.range, r.maxKcal > 0 {
+                            MfpProgressBar(T.diaryMealTotal, value: min(1, sum.kcal / r.maxKcal), showLabel: false)
+                        }
                     }
-                    Spacer(minLength: MfpSpace.s2)
-                    if let s = summary?.status { MfpBadge(statusText(s), tone: s == .within ? .success : .neutral) }
+                    .accessibilityElement(children: .contain)
+                    .accessibilityLabel(T.diaryMealTotal)
+                    if split.any {
+                        Panel {
+                            PanelHeading(T.diaryCalorieSplit)
+                            MfpMacroSplit([
+                                MfpMacroSplitRow(.carbs, label: T.nutritionCarbs, percent: split.carbs, percentText: Fmt.percent(split.carbs), amount: "\(Fmt.grams(sum.carbsG)) g"),
+                                MfpMacroSplitRow(.protein, label: T.nutritionProtein, percent: split.protein, percentText: Fmt.percent(split.protein), amount: "\(Fmt.grams(sum.proteinG)) g"),
+                                MfpMacroSplitRow(.fat, label: T.nutritionFat, percent: split.fat, percentText: Fmt.percent(split.fat), amount: "\(Fmt.grams(sum.fatG)) g"),
+                            ], label: T.nutritionSplitLabel(String(split.carbs), String(split.protein), String(split.fat)))
+                        }
+                    }
                 }
-                if let r = summary?.range { Note(T.diaryRecommendedRange(DiaryFmt.kcal(r.minKcal), DiaryFmt.kcal(r.maxKcal))) }
-            }
-            .accessibilityElement(children: .contain)
-            .accessibilityLabel(T.diaryMealTotal)
-            if split.any {
-                Panel {
-                    PanelHeading(T.diaryCalorieSplit)
-                    MfpMacroSplit([
-                        MfpMacroSplitRow(.carbs, label: T.nutritionCarbs, percent: split.carbs, percentText: Fmt.percent(split.carbs), amount: "\(Fmt.grams(sum.carbsG)) g"),
-                        MfpMacroSplitRow(.protein, label: T.nutritionProtein, percent: split.protein, percentText: Fmt.percent(split.protein), amount: "\(Fmt.grams(sum.proteinG)) g"),
-                        MfpMacroSplitRow(.fat, label: T.nutritionFat, percent: split.fat, percentText: Fmt.percent(split.fat), amount: "\(Fmt.grams(sum.fatG)) g"),
-                    ], label: T.nutritionSplitLabel(String(split.carbs), String(split.protein), String(split.fat)))
+                VStack(alignment: .leading, spacing: MfpSpace.s4) {
+                    // The items as in the day's meal: name and measure, the calories on the right.
+                    Panel {
+                        PanelHeading(T.diaryItems)
+                        VStack(spacing: 0) {
+                            ForEach(entries) { e in
+                                HStack(spacing: MfpSpace.s3) {
+                                    VStack(alignment: .leading, spacing: 2) {
+                                        Text(e.name).font(MfpFont.sans(15, .body)).foregroundStyle(MfpColor.textPrimary)
+                                        let meta = DiaryFmt.entryMeta(e)
+                                        if !meta.isEmpty { Text(meta).font(MfpFont.sans(13, .footnote)).foregroundStyle(MfpColor.textSecondary) }
+                                    }
+                                    Spacer(minLength: MfpSpace.s2)
+                                    Text("\(DiaryFmt.kcal(e.values.kcal)) kcal").font(MfpFont.sans(15, .subheadline)).monospacedDigit().foregroundStyle(MfpColor.textPrimary)
+                                }
+                                .padding(.horizontal, MfpSpace.s4).padding(.vertical, 6)
+                                .accessibilityElement(children: .combine)
+                            }
+                        }
+                    }
+                    Panel {
+                        PanelHeading(T.diaryMealNutrients)
+                        MfpNutritionFacts(nutrientRows(sums, sum))
+                        // The notes are the panel's own lines (`sx-panel` gap and the note's 8 pt), as the prototype.
+                        ForEach(partialNotes(sums), id: \.self) { FactsNote($0) }
+                    }
+                    if day.canLog {
+                        MfpButton(T.diaryAddToMeal, variant: .secondary) { if model.canChange() { onNavigate(.add(meal: meal)) } }
+                    }
                 }
-            }
-            GroupHeading(T.diaryItems)
-            VStack(spacing: MfpSpace.s2) {
-                ForEach(entries) { e in
-                    MfpFoodItem(e.name, meta: [DiaryFmt.entryMeta(e), "\(DiaryFmt.kcal(e.values.kcal)) kcal"].filter { !$0.isEmpty }.joined(separator: " · "),
-                                macros: foodMacros(e.values))
-                }
-            }
-            if day.canLog {
-                MfpButton(T.diaryAddToMeal, variant: .outline) { if model.canChange() { onNavigate(.add(meal: meal)) } }
-            }
-            Panel {
-                PanelHeading(T.diaryMealNutrients)
-                MfpNutritionFacts(nutrientRows(sums, sum), note: partialNote(sums))
             }
         }
     }
@@ -638,13 +766,16 @@ struct NutrientsView: View {
     let onBack: () -> Void
 
     var body: some View {
-        DiaryDetailPage(title: T.diaryNutrientsToday, model: model, onBack: onBack) { _, diary in
+        DiaryDetailPage(title: T.diaryNutrientsToday, large: true, model: model, onBack: onBack) { _, diary in
             let sums = sumNutrients(diary.entries)
             Panel {
                 PanelHeading(T.diaryNutrientsToday)
-                MfpNutritionFacts(nutrientRows(sums, diary.totals), note: partialNote(sums))
-                Note(T.diaryValuesFrozen)
+                MfpNutritionFacts(nutrientRows(sums, diary.totals))
+                        // The notes are the panel's own lines (`sx-panel` gap and the note's 8 pt), as the prototype.
+                        ForEach(partialNotes(sums), id: \.self) { FactsNote($0) }
             }
+            // Under the panel (prototype Diario `nutrientes`).
+            Note(T.diaryValuesFrozen)
         }
     }
 }
