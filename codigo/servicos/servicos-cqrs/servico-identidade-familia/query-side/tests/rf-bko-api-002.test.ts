@@ -12,6 +12,7 @@ import { buildAdminApp } from '../src/main/admin-app.ts';
 import { PEOPLE, makeHarness, queryUrl, testConfig } from './helpers.ts';
 
 const REASON = { category: 'support', text: 'Caso 4821' };
+const MCP_CLIENT = 'claude-code';
 
 const setup = async () => {
   const h = await makeHarness();
@@ -28,16 +29,16 @@ const setup = async () => {
       devices: {},
       timeline: new MemoryTimeline(),
       trail,
-      admin: { claims: headerClaims, operators: localOperatorAccounts, channels: { [LOCAL_WEB_CLIENT]: 'web' }, calls: new MemoryCallCounter(), confirmations: new MemoryConfirmationStore(), connections: new MemoryConnectionStore(), trail, clock, ids: { next: () => ulid() } },
+      admin: { claims: headerClaims, operators: localOperatorAccounts, channels: { [LOCAL_WEB_CLIENT]: 'web', [MCP_CLIENT]: 'mcp' }, calls: new MemoryCallCounter(), confirmations: new MemoryConfirmationStore(), connections: new MemoryConnectionStore(), trail, clock, ids: { next: () => ulid() } },
     },
     { logStream: { write: (line) => void logs.push(line) } },
   );
-  const query = async (name: string, params: Record<string, string>, sensitive?: object, as = 'bia') => {
+  const query = async (name: string, params: Record<string, string>, sensitive?: object, as = 'bia', clientId = LOCAL_WEB_CLIENT) => {
     const answer = await app.inject({
       method: 'GET',
       url: queryUrl(name, params),
       headers: {
-        [DEV_CLAIMS_HEADER]: devClaims(as, clock.now()),
+        [DEV_CLAIMS_HEADER]: devClaims(as, clock.now(), clientId),
         ...(sensitive ? { 'x-mfp-admin-params': Buffer.from(JSON.stringify(sensitive)).toString('base64url') } : {}),
       },
     });
@@ -79,6 +80,12 @@ describe('management queries', () => {
     await query('AdminGetUser', { userId: PEOPLE.marina.userId }, { reason: REASON });
     expect(trail.records.at(-1)).toMatchObject({ target: { type: 'user', id: PEOPLE.marina.userId, label: 'Marina' }, familyId: ids.familyId, result: 'done' });
     expect(logs.join('')).not.toMatch(/Caso 4821|Marina|example\.test/);
+  });
+
+  it('[RF-BKO-AUDIT-001] C02 Leitura pelo MCP: keeps the channel, the client and the reason of the reading', async () => {
+    const { ids, trail, query } = await setup();
+    expect((await query('AdminGetFamily', { familyId: ids.familyId }, { reason: REASON }, 'bia', MCP_CLIENT)).status).toBe(200);
+    expect(trail.records).toMatchObject([{ operation: 'AdminGetFamily', operatorId: 'bia', channel: 'mcp', clientId: MCP_CLIENT, familyId: ids.familyId, reason: REASON, result: 'done' }]);
   });
 
   it('[RF-BKO-API-002] C02 refuses a record without a reason', async () => {

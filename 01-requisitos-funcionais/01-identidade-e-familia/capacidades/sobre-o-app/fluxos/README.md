@@ -3,7 +3,7 @@ id: FL-IDF-SOBRE
 status: proposto
 deriva_de: [01-requisitos-funcionais/01-identidade-e-familia/capacidades/sobre-o-app]
 afeta: [app-android, app-ios, web-app]
-atualizado: 2026-12-13
+atualizado: 2026-12-25
 ---
 
 # fluxos — sobre-o-app
@@ -49,6 +49,7 @@ atualizado: 2026-12-13
 
 **Caminhos alternativos**
 - A1 — no passo 2, ela toca em "Ver a fonte" ou "Ver a licença" de uma fonte de dados: a página abre no navegador do sistema; sem conexão, vale E1 do `FL-IDF-SOBRE-02`.
+- A2 — no passo 2, ela toca em "Baixar os dados", no cartão do Open Food Facts: o navegador do sistema baixa o arquivo da cópia aberta (`RN-IDF-SOBRE-009`); sem conexão, vale E1 do `FL-IDF-SOBRE-02`.
 
 ### FL-IDF-SOBRE-04 — Tirar uma dúvida nas perguntas frequentes
 
