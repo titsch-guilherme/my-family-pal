@@ -213,6 +213,40 @@
                     "type": "null"
                   }
                 ]
+              },
+              "reason": {
+                "oneOf": [
+                  {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {
+                      "category": {
+                        "type": "string",
+                        "enum": [
+                          "support",
+                          "privacy",
+                          "abuse",
+                          "data-correction",
+                          "other"
+                        ],
+                        "description": "Categoria do motivo (RN-BKO-VISAO-002): atendimento, privacidade, abuso, correção de dados, outro."
+                      },
+                      "text": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 200,
+                        "description": "Texto livre ou número do caso; vai para a trilha, nunca para logs."
+                      }
+                    },
+                    "required": [
+                      "category",
+                      "text"
+                    ]
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
               }
             },
             "required": [

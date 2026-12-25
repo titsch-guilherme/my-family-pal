@@ -440,6 +440,8 @@ export interface ComposerProps extends Omit<HTMLAttributes<HTMLFormElement>, 'on
   readonly trailing?: ReactNode;
   /** What goes with the message (a photo), over the field. It can be sent without a text. */
   readonly attachment?: ReactNode;
+  /** What the field is doing ("Ouvindo…"), under it and announced. */
+  readonly status?: string | undefined;
   /** Something of the message is still being prepared: the field stays free, and sending waits. */
   readonly waiting?: boolean;
   readonly inputRef?: Ref<HTMLTextAreaElement>;
@@ -461,6 +463,7 @@ export function Composer({
   trailing,
   attachment,
   waiting = false,
+  status,
   inputRef,
   className,
   ...rest
@@ -535,6 +538,11 @@ export function Composer({
           <Glyph d={responding ? STOP : ARROW} />
         </IconButton>
       </div>
+      {status ? (
+        <p className="mfp-composer__status" role="status">
+          {status}
+        </p>
+      ) : null}
       {overLimit !== undefined ? (
         <p className="mfp-composer__limit" id={`${id}-limit`} role="status">
           {overLimit}

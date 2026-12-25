@@ -32,6 +32,8 @@ export const buildApp = (container: Container, side: 'command' | 'query', extras
     claims,
     operators,
     channels,
+    calls: stores.calls,
+    connections: stores.connections,
     confirmations: stores.confirmations,
     trail,
     clock,

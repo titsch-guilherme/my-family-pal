@@ -75,3 +75,6 @@ export const ageOn = (birthDate: string, date: string): number => {
   const [y, m, d] = date.split('-').map(Number) as [number, number, number];
   return y - by - (m < bm || (m === bm && d < bd) ? 1 : 0);
 };
+
+/** Orders two ISO instants. They may come with different offsets, so their text does not tell which one is first. */
+export const compareInstants = (a: string, b: string): number => Date.parse(a) - Date.parse(b);

@@ -26,6 +26,7 @@ Node 26.14.0, TypeScript 7.0.2 e **Fastify 5.12.8**, arquitetura hexagonal ([ADR
 | `CMD-ResolvePendingAction` | Pronto para confirmações, de uma ação ou de uma lista, e para as propostas de refeição, plano de treino e receita |
 | `CMD-UndoAssistantAction` | Pronto para o registro de progresso, o "comi o planejado" e a série registrada, por 10 minutos. O que desfaz fica no registro da ação, com só o id do que foi criado, e o serviço dono decide com a permissão do momento |
 | `QRY-ListConversations`, `QRY-GetConversation`, `CMD-DeleteConversation`, `CMD-DeleteAllConversations` | Prontos |
+| `admin/*`: `AdminGetAssistantUsage`, `AdminGetAssistantUsageSettings`, `AdminListAssistantSettingChanges`, `AdminSetAssistantMonthlyCap`, `AdminSetAssistantRequestLimits` | Prontos, na API de gestão do backoffice. Exceções por família, pausas, alertas e confirmações entram com os RFs deles |
 | Demais contratos de `codigo/contratos/agent` | A fazer |
 
 Ações: `COMMANDS`, em `scripts/generate-tools.ts`, diz quais commands o assistente usa. Cada um tem o seu cartão em `adapters/outbound/tools`: `confirmations.ts` (o que muda, antes do toque) ou `results.ts` (o que mudou, quando o contrato não pede confirmação). Um command sem cartão impede o serviço de subir. Hoje há:
@@ -40,7 +41,9 @@ O que o cartão mostra vem sempre dos serviços, nunca do modelo. Para achar o r
 
 As quantidades dos cartões saem nas unidades da conta de quem conversa (`RN-IDF-MEMBRO-018` e `-019`), também quando o dado é de outra pessoa: peso, medidas, carga e alimentos (g e mL, ou oz e fl oz). A conversão fica em `domain/units.ts` e `labels.ts`. O command leva sempre o valor em kg, cm, g ou mL, e os nutrientes continuam em gramas.
 
-Cartões de visualização (`RF-IA-CONVERSA-016`): `view-cards.ts` diz quais consultas têm cartão (dia alimentar, cardápio da semana, treino de hoje, guia do exercício e evolução de uma medida). O cartão nasce da resposta da consulta, nas unidades e no idioma da pessoa, e entra no fim da resposta. O modelo recebe o que o cartão mostra, para não repetir. Ficam só no texto: consulta sem cartão próprio, dado ausente, mais de três cartões num pedido e o que foi lido antes de uma alteração. "Treino concluído" sai do command que conclui a sessão (`workout-session.ts`), não de uma consulta.
+Os alimentos do catálogo base aparecem no idioma do app, e o diário, a receita e a cópia para a família guardam esse nome (`DEC-347`). O sistema manda o idioma, na consulta (`reads.ts`) e no command; o modelo não o escolhe.
+
+Cartões de visualização (`RF-IA-CONVERSA-016`): `view-cards.ts` diz quais consultas têm cartão (dia alimentar, cardápio da semana, treino de hoje, guia do exercício e evolução de uma medida). O cartão nasce da resposta da consulta, nas unidades e no idioma da pessoa, e entra no fim da resposta. O modelo recebe o que o cartão mostra, para não repetir. Ficam só no texto: consulta sem cartão próprio, dado ausente, mais de três cartões num pedido e o que foi lido antes de uma alteração. Depois de uma alteração, a mesma pergunta volta ao serviço em vez de repetir a resposta antiga (DEC-1541), e as leituras de saúde e alimentação esperam a versão que o pedido gravou (ADR-0078). "Treino concluído" sai do command que conclui a sessão (`workout-session.ts`), não de uma consulta.
 
 **Propostas** (ADR-0054): as ferramentas `propose_*` (`PROPOSALS`, em `scripts/generate-tools.ts`) só montam o cartão, com tudo o que será salvo. O toque em salvar, por até 30 minutos, manda os commands do serviço dono. Se um é recusado, os anteriores são desfeitos e o cartão continua lá para outro toque. Se um fica sem resposta, ele pode ter sido gravado: nada é desfeito, o cartão mostra o que ficou salvo e outro toque continua com as mesmas chaves, sem gravar duas vezes. Quando algo fica salvo sem o resto, o serviço escreve o log `proposal.not_undone`, que aciona um alarme.
 
@@ -58,6 +61,8 @@ Uma lista de alterações conta como uma chamada no limite de 8 do ADR-0063: ela
 
 Em `dev`, as pilhas `mfp-dev-svc-agente-data` e `mfp-dev-svc-agente` têm a tabela, a função e a API. Falta o modelo: até ele entrar, o assistente responde que está indisponível. O web-app de dev já o mostra (`DEC-1651`). Em `prod` não há nada.
 
+Quem a equipe bloqueou no backoffice (`RF-BKO-ACAO-001` e `-002`) recebe `403 account-blocked` no chat e também ao listar, abrir, avaliar ou apagar conversas, mesmo com o token ainda válido: cada operação lê antes `QRY-GetMyContext`, e a recusa do serviço de identidade é repassada. Se esse serviço não responde, o histórico responde `503`.
+
 ## Comandos
 
 ```sh
@@ -68,7 +73,7 @@ pnpm --filter @mfp/api-agente generate:texts       # depois de mudar no catálog
 pnpm --filter @mfp/api-agente dev                 # http://localhost:4000/agent/v1/..., noutro (a borda já aponta para a 8080)
 ```
 
-`main/lambda.ts` é a entrada da Lambda (`dist/lambda`), a que está na AWS, e `main/runtime.ts` a do container do AgentCore (`dist/container`). `main/account-erasure-lambda.ts` (`dist/account-erasure`) apaga o histórico de quem excluiu a conta. `main/server.ts` e `main/local.ts` são só da máquina local: o `build` falha se algo deles chegar ao pacote (ADR-0067).
+`main/lambda.ts` é a entrada da Lambda (`dist/lambda`), a que está na AWS, e `main/runtime.ts` a do container do AgentCore (`dist/container`). `main/account-erasure-lambda.ts` (`dist/account-erasure`) apaga o histórico de quem excluiu a conta. `main/admin-commands-lambda.ts` e `main/admin-queries-lambda.ts` (`dist/admin-commands`, `dist/admin-queries`) atendem os operadores do backoffice, com o login deles e o `@mfp/admin-kit`; não têm acesso às conversas. `main/server.ts` e `main/local.ts` são só da máquina local: o `build` falha se algo deles chegar ao pacote (ADR-0067).
 
 ## Configuração
 
@@ -86,6 +91,9 @@ pnpm --filter @mfp/api-agente dev                 # http://localhost:4000/agent/
 | `MODEL_PRICES` | US$ por milhão de tokens: entrada, saída, leitura e escrita de cache. Obrigatória com um modelo |
 | `MODEL_FIELDS` | JSON com opções próprias do modelo (quanto ele raciocina, por exemplo) |
 | `GUARDRAIL_ID`, `GUARDRAIL_VERSION` | Filtro de conteúdo: lê o pedido atual e a resposta, não o histórico. Obrigatório com um modelo fora do ambiente local |
-| `TURN_TOOL_CALLS`, `TURN_MODEL_CALLS`, `TURN_DURATION_MS`, `TURN_INPUT_TOKENS`, `TURN_OUTPUT_TOKENS` | Limites de um pedido (ADR-0063). Padrão: 8, 6, 60000, 40000, 1000 |
+| `TURN_OUTPUT_TOKENS` | Tamanho máximo de uma resposta do modelo. Padrão: 1000 |
 | `REQUESTS_PER_MINUTE`, `REQUESTS_PER_DAY` | Cota por pessoa (`RNF-AGENTE-CUSTOS-002`). Padrão: 10, 200 |
-| `FAMILY_MONTHLY_USD` | Teto mensal da família (`RNF-CUSTOS-006`). Padrão: 3 |
+
+O teto mensal da família (`RNF-CUSTOS-006`) e os limites de um pedido (ADR-0063) não são variáveis: a equipe os muda no backoffice, e o serviço os lê da tabela a cada pedido. Os padrões e as faixas estão em `src/domain/usage-settings.ts`; um valor fora da faixa vale como o padrão.
+
+As duas Lambdas de gestão recebem também as variáveis do `@mfp/admin-kit`, postas pelo CDK ([README do pacote](../../pacotes/admin-kit/README.md)).

@@ -93,4 +93,11 @@ describe('RF-SAU-EXERCICIO-006', () => {
     expect(previousBest([])).toBeNull();
     expect(previousBest([item('b', '04', 80, 6), item('a', '01', 60, 12)])).toMatchObject({ loadKg: 80, reps: 12 });
   });
+
+  it('[RF-SAU-EXERCICIO-006] C02 Lista de recordes: o recorde é da sessão que chegou primeiro à carga, pelo instante', () => {
+    // 22:00 in São Paulo is after 23:00 UTC of the same date.
+    const later = { ...item('later', '05', 80, 6), performedAt: '2026-12-05T22:00:00-03:00' };
+    const earlier = { ...item('earlier', '05', 80, 6), performedAt: '2026-12-05T23:00:00Z' };
+    expect(personalRecords(squat, [later, earlier]).find((r) => r.kind === 'max_load')?.sessionId).toBe('earlier');
+  });
 });

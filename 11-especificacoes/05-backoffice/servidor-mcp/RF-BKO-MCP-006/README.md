@@ -4,7 +4,7 @@ status: gerado
 rf: RF-BKO-MCP-006
 deriva_de: [01-requisitos-funcionais/05-backoffice/capacidades/servidor-mcp]
 afeta: [mcp-backoffice]
-atualizado: 2026-12-24
+atualizado: 2026-12-25
 ---
 
 # RF-BKO-MCP-006 — Lotes e resultados longos pelo MCP
@@ -17,7 +17,7 @@ Requisito: [RF-BKO-MCP-006](../../../../01-requisitos-funcionais/05-backoffice/c
 
 | Componente | Spec | Status | Prontidão |
 |---|---|---|---|
-| `mcp-backoffice` | [mcp-backoffice.md](mcp-backoffice.md) | em implementação | pronta |
+| `mcp-backoffice` | [mcp-backoffice.md](mcp-backoffice.md) | a atualizar | pronta |
 
 ## Contratos (costura entre componentes)
 

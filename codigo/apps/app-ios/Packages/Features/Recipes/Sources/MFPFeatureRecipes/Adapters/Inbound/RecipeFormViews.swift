@@ -50,7 +50,7 @@ struct RecipeFormView: View {
     var body: some View {
         Group {
             switch model.state {
-            case .loading: RecipesPage(title: title, onBack: onBack) { RecipesLoading() }
+            case .loading: RecipesPage(title: title, onBack: onBack) { RecipesLoading(shape: .item) }
             case .failed: RecipesPage(title: title, onBack: onBack) { RecipesLoadError { Task { await model.retry() } } }
             case .ready(let s):
                 if !s.context.canEdit {
@@ -155,7 +155,7 @@ private struct IngredientSearchStep: View {
             MfpSearchField(T.foodsSearchPlaceholder, text: Binding(get: { model.searchText }, set: { model.setSearchText($0) }), placeholder: T.foodsSearchPlaceholder)
             switch model.foods {
             case nil: EmptyView()
-            case .loading: RecipesLoading()
+            case .loading: RecipesLoading(shape: .list, what: T.recipesIngredients)
             case .failed: RecipesLoadError()
             case .ready(let foods):
                 if foods.isEmpty {
@@ -217,7 +217,7 @@ private struct IngredientQuantityStep: View {
             }
         } else {
             RecipesPage(title: title, onBack: { model.stepBack() }, snackbar: snackbar) {
-                if case .failed = model.food { RecipesLoadError() } else { RecipesLoading() }
+                if case .failed = model.food { RecipesLoadError() } else { RecipesLoading(shape: .item) }
             }
         }
     }

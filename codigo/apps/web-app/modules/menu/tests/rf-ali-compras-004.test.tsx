@@ -47,6 +47,47 @@ describe('RF-ALI-COMPRAS-004 Adicionar, editar e remover um item', () => {
     await waitFor(() => expect(h.calls.updateShoppingItem).toHaveBeenCalledWith('familia-exemplo', 'parmesao', { text: 'Parmesão 200 g' }));
   });
 
+  it('[RF-ALI-COMPRAS-004] C03 Editar um item recém-adicionado, antes de o serviço responder: o campo abre e guarda o que foi escrito', async () => {
+    const h = await renderMenu('/menu/shopping');
+    let answer = () => {};
+    const add = h.calls.addShoppingItems.getMockImplementation() as (...args: unknown[]) => unknown;
+    h.calls.addShoppingItems.mockImplementationOnce(async (...args) => {
+      await new Promise<void>((resolve) => (answer = resolve));
+      return add(...args);
+    });
+    await click('Adicionar item');
+    write(await newItem(), 'Leite');
+    write(await newItem(), '');
+    const field = await openText('Leite');
+    fireEvent.change(field, { target: { value: 'Leite integral' } });
+    const reads = h.calls.getShoppingList.mock.calls.length;
+    answer();
+    await waitFor(() => expect(h.calls.getShoppingList.mock.calls.length).toBeGreaterThan(reads));
+    await waitFor(() => expect(h.state.shopping.toBuy.at(-1)).toMatchObject({ text: 'Leite' }));
+    expect(((await screen.findByLabelText('Item')) as HTMLInputElement).value).toBe('Leite integral');
+    fireEvent.keyDown(await screen.findByLabelText('Item'), { key: 'Enter' });
+    expect((await toBuy()).at(-1)).toBe('Leite integral');
+    await waitFor(() => expect(h.state.shopping.toBuy.at(-1)).toMatchObject({ text: 'Leite integral' }));
+  });
+
+  it('[RF-ALI-COMPRAS-004] C03 O item novo recusado enquanto é editado some, e a lista volta a atualizar ao puxar', async () => {
+    const h = await renderMenu('/menu/shopping');
+    const answer = Promise.withResolvers<string[]>();
+    h.calls.addShoppingItems.mockImplementationOnce(() => answer.promise);
+    await click('Adicionar item');
+    write(await newItem(), 'Leite');
+    write(await newItem(), '');
+    await openText('Leite');
+    answer.reject(new MenuError('network'));
+    await waitFor(() => expect(screen.queryByLabelText('Item')).toBeNull());
+    const reads = h.calls.getShoppingList.mock.calls.length;
+    const list = screen.getByRole('list', { name: 'A comprar' });
+    fireEvent.touchStart(list, { touches: [{ clientY: 0 }] });
+    fireEvent.touchMove(list, { touches: [{ clientY: 200 }] });
+    fireEvent.touchEnd(list);
+    await waitFor(() => expect(h.calls.getShoppingList.mock.calls.length).toBeGreaterThan(reads));
+  });
+
   it('[RF-ALI-COMPRAS-004] C04 Editar um item do cardápio: vira item escrito; sem mudar o texto, continua do cardápio', async () => {
     const h = await renderMenu('/menu/shopping');
     fireEvent.keyDown(await openText('Peito de frango'), { key: 'Enter' });

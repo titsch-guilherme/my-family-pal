@@ -3,6 +3,7 @@ import { describe, expect, it } from 'vitest';
 import { MemoryDirectory } from '../src/adapters/outbound/memory/memory-directory.ts';
 import { MemoryBaseCatalog, MemoryWriteStore } from '../src/adapters/outbound/memory/memory-write-store.ts';
 import { adminRecipeCommands } from '../src/application/admin-recipe-commands.ts';
+import { seedBaseFoods } from '../src/main/local.ts';
 import { REASON, makeAdminHarness } from './admin-helpers.ts';
 import { FAMILY, NOW, PEOPLE, exampleDirectory } from './helpers.ts';
 import { ARROZ, FRANGO, RECIPE, recipeOf } from './recipe-helpers.ts';
@@ -95,6 +96,16 @@ describe('management of the recipes of a family', () => {
     expect((await preview('bia', 'AdminCreateRecipe', { ...RECIPE, familyId: 'no-such-family' }))).toMatchObject({ status: 404, body: { code: 'family-not-found' } });
     expect([...store.records]).toEqual(before);
     expect(eventTypes()).toEqual(['RecipeCreated']);
+  });
+
+  it('[RF-BKO-API-004] C01 Corrigir ingrediente: keeps the names in the language the operator asks for, and says so', async () => {
+    const { ok, confirm, ...h } = await makeAdminHarness(seedBaseFoods().map((f) => (f.foodId === ARROZ ? { ...f, name: 'Rice, cooked', names: { 'pt-BR': f.name } } : f)));
+    const { recipeId } = await ok<{ recipeId: string }>(PEOPLE.marina, 'CreateRecipe', PANQUECA);
+    const rice = () => recipeOf(h as never, recipeId)?.['ingredients'].find((i: { foodId: string }) => i.foodId === ARROZ).name;
+    expect(rice()).toBe('Rice, cooked');
+    const { effect } = await confirm('bia', 'AdminUpdateRecipe', { familyId: FAMILY, recipeId, locale: 'pt-BR' });
+    expect(rice()).toBe('Arroz branco cozido');
+    expect(effect).toContain('ingredientes de Rice, cooked: 200 g para Arroz branco cozido: 200 g');
   });
 
   it('says that only the measure of an ingredient changed, though the grams are the same', async () => {

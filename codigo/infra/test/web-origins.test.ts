@@ -55,6 +55,8 @@ describe('Content-Security-Policy (TRV-015)', () => {
       const yaml = (Object.values(headers)[0] as { Properties: { CustomHeaders: string } }).Properties.CustomHeaders;
       expect(yaml).toContain('Content-Security-Policy');
       expect(yaml).toContain('Permissions-Policy');
+      // Only for the site itself: the assistant takes dictation (RF-IA-CONVERSA-015).
+      expect(yaml).toContain('microphone=(self)');
       edge(name).hasResourceProperties('AWS::CloudFront::ResponseHeadersPolicy', {
         ResponseHeadersPolicyConfig: Match.objectLike({
           SecurityHeadersConfig: Match.objectLike({ ContentSecurityPolicy: { ContentSecurityPolicy: contentSecurityPolicy(configs[name]), Override: true } }),

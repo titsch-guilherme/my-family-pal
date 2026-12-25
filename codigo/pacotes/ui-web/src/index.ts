@@ -165,6 +165,7 @@ export {
   SegmentedControl,
   SetRow,
   SetTable,
+  SetTimer,
   StatGroup,
   StepProgress,
   formatClock,
@@ -180,6 +181,7 @@ export {
   type SetCell,
   type SetRowProps,
   type SetTableProps,
+  type SetTimerProps,
   type Stat,
   type Step,
   type StepProgressProps,
@@ -260,3 +262,5 @@ export {
   type WidgetLook,
   type WidgetMemberRingProps,
 } from './widget.tsx';
+export { TaskItem, type TaskItemProps, type TaskItemState } from './planner.tsx';
+export { WorkoutCoach, WorkoutCoachCollapsed, WorkoutCoachStrip, type CoachValue, type WorkoutCoachProps } from './workout-coach.tsx';

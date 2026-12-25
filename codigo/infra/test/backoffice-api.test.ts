@@ -1,5 +1,5 @@
 // The management API of the backoffice (ADR-0061, ADR-0069): apart from the families' API, behind the operators' pool, with a
-// trail no function can read or rewrite. Needs the service bundles, as the environment synth does.
+// trail no function can rewrite. Needs the service bundles, as the environment synth does.
 import { App, Stack } from 'aws-cdk-lib';
 import { Match, Template } from 'aws-cdk-lib/assertions';
 import { describe, expect, it } from 'vitest';
@@ -23,7 +23,7 @@ const synth = (overrides: Partial<EnvConfig> = {}, withService = false) => {
   const { userPool, webClient, mcpClients } = new BackofficeIdentityStack(app, 'identity', config, config.backoffice, { env });
   const tables = new BackofficeDataStack(app, 'tables', config, key, { env });
   const api = new BackofficeStack(app, 'api', config, config.backoffice, {
-    env, key, userPool, webClient, mcpClients, controlTable: tables.controlTable, auditTable: tables.auditTable, version: 'test',
+    env, key, userPool, webClient, mcpClients, controlTable: tables.controlTable, auditTable: tables.auditTable, exportBucket: tables.exportBucket, version: 'test',
   });
   const mcp = new McpBackofficeStack(app, 'mcp', config, config.backoffice, { env, management: api.management, version: 'test' });
   // Another service with operations of its own on the same API, as the front of each module adds them.
@@ -102,9 +102,18 @@ describe('management API of the backoffice', () => {
 
   it('RF-BKO-MCP-004 C03 lets only the commands approve an action, and tells the operator which client asked', () => {
     expect(tableActions('Command', 'ControlTable')).toContain('dynamodb:UpdateItem');
-    expect(tableActions('Query', 'ControlTable')).toEqual(['dynamodb:GetItem', 'dynamodb:PutItem']);
+    expect(tableActions('Query', 'ControlTable')).toEqual(['dynamodb:GetItem', 'dynamodb:UpdateItem', 'dynamodb:UpdateItem']);
+    // The update of the queries reaches only the counters of the calls, the open sessions and the last access of each operator, never an action waiting for approval.
+    const updateConditions = (side: string) =>
+      Object.entries(api.findResources('AWS::IAM::Policy'))
+        .filter(([id]) => id.startsWith(side))
+        .flatMap(([, policy]) => policy['Properties'].PolicyDocument.Statement as { Action: string | string[]; Condition?: unknown }[])
+        .filter(({ Action }) => [Action].flat().includes('dynamodb:UpdateItem'))
+        .map(({ Condition }) => Condition);
+    expect(updateConditions('Query')).toEqual([['CALLS#*', 'CONNECTIONS#*'], ['ACTIVITY#*']].map((keys) => ({ 'ForAllValues:StringLike': { 'dynamodb:LeadingKeys': keys } })));
+    expect(updateConditions('Command')).toContain(undefined);
     const [fn] = Object.values(api.findResources('AWS::Lambda::Function'));
-    const names = JSON.stringify(fn!['Properties'].Environment.Variables.MCP_CLIENT_NAMES);
+    const names = JSON.stringify(fn!['Properties'].Environment.Variables.MCP_CLIENTS);
     expect([...names.matchAll(/:\\*"(Claude[^"\\]*)\\*"/g)].map(([, name]) => name).sort()).toEqual(['Claude', 'Claude Code']);
   });
 
@@ -113,8 +122,18 @@ describe('management API of the backoffice', () => {
     expect(allowed('Command', 'cognito-idp:')).toHaveLength(9);
   });
 
-  it('lets the functions only add to the trail', () => {
-    for (const role of ['Command', 'Query'] as const) expect(tableActions(role, 'AuditTable'), role).toEqual(['dynamodb:PutItem']);
+  it('lets the functions only add to the trail and read it (RN-BKO-AUDIT-004)', () => {
+    for (const role of ['Command', 'Query'] as const) expect(tableActions(role, 'AuditTable'), role).toEqual(['dynamodb:PutItem', 'dynamodb:Query']);
+  });
+
+  it('RF-BKO-AUDIT-002: the exported files are private, last a day, and only the commands reach them', () => {
+    tables.hasResourceProperties('AWS::S3::Bucket', {
+      BucketName: 'mfp-dev-backoffice-exports-111111111111',
+      PublicAccessBlockConfiguration: { BlockPublicAcls: true, BlockPublicPolicy: true, IgnorePublicAcls: true, RestrictPublicBuckets: true },
+      LifecycleConfiguration: { Rules: [Match.objectLike({ ExpirationInDays: 1, Status: 'Enabled' })] },
+    });
+    expect(allowed('Command', 's3:')).toEqual(['s3:GetObject', 's3:PutObject']);
+    expect(allowed('Query', 's3:')).toEqual([]);
   });
 
   it('lets another service serve its operations: the authorizer of the operators, and least access', () => {
@@ -132,8 +151,8 @@ describe('management API of the backoffice', () => {
         .filter((action) => /^(cognito-idp|dynamodb):/.test(action))
         .sort();
     const read = ['cognito-idp:AdminGetUser', 'cognito-idp:AdminListGroupsForUser'];
-    expect(actions('AdminQuery')).toEqual([...read, 'dynamodb:PutItem']);
-    expect(actions('AdminCommand')).toEqual([...read, 'dynamodb:DeleteItem', 'dynamodb:GetItem', 'dynamodb:PutItem', 'dynamodb:PutItem']);
+    expect(actions('AdminQuery')).toEqual([...read, 'dynamodb:PutItem', 'dynamodb:UpdateItem']);
+    expect(actions('AdminCommand')).toEqual([...read, 'dynamodb:DeleteItem', 'dynamodb:GetItem', 'dynamodb:PutItem', 'dynamodb:PutItem', 'dynamodb:UpdateItem']);
     service.hasResourceProperties('AWS::Lambda::Function', {
       Environment: { Variables: Match.objectLike({ OPERATOR_POOL_ID: Match.anyValue(), OPERATOR_CLIENTS: Match.anyValue(), BACKOFFICE_CONTROL_TABLE: Match.anyValue(), BACKOFFICE_AUDIT_TABLE: Match.anyValue() }) },
     });

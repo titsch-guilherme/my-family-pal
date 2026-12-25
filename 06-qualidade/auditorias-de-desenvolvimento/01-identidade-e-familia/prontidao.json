@@ -1,34 +1,39 @@
 {
   "modulo": "01-identidade-e-familia",
-  "sha": "fc043716",
-  "data": "2026-12-13T14:40:37",
-  "pronto": false,
-  "bloqueios": 6,
+  "sha": "ec5f145190",
+  "data": "2026-12-25T02:28:52",
+  "pronto": true,
+  "bloqueios": 0,
   "secoes": [
     {
       "chave": "requisitos",
       "titulo": "Requisitos aprovados e sem mudança depois",
-      "bloqueios": [
-        "5 tela(s) ou fluxo(s) aprovados antes de uma mudança do RF (/sincronizar-prototipo), ex.: identidade-e-familia/AceitarConvite × RF-IDF-CONVITE-011; identidade-e-familia/Dependente × RF-IDF-MEMBRO-001; identidade-e-familia/Dependente × RF-IDF-MEMBRO-003"
-      ],
+      "bloqueios": [],
       "avisos": [],
-      "resumo": "50 de 50 RFs prontos"
+      "resumo": "66 de 66 RFs prontos"
     },
     {
       "chave": "prototipo",
       "titulo": "Protótipos: auditoria do gabarito (controles nativos, tamanho zero, vazamento, classes, estados)",
-      "bloqueios": [
-        "auditoria do protótipo não rodada: `node 06-qualidade/auditorias-de-desenvolvimento/_ferramentas/auditar-prototipo.cjs 01-identidade-e-familia`"
-      ],
+      "bloqueios": [],
       "avisos": [],
-      "resumo": ""
+      "resumo": "644 renderizações em 21 telas"
+    },
+    {
+      "chave": "consistencia",
+      "titulo": "Protótipos: consistência entre tamanhos, estados e telas da capacidade",
+      "bloqueios": [],
+      "avisos": [
+        "Dependente [irmao] em expanded, large a tela `semConta` segue FamiliaAdaptativa `lia` (roteiro, item `dependente`), que não mostra: \"Metas de macros, cardápio, treinos, objetivos e registros de\"; \"são editados por você, sem precisar de conta. Com uma conta \"; \"também pode alterar as próprias metas, objetivos e treinos.\"; \"(opcional)\"; \"Sem conta\"; \"Se Lia tiver uma conta Google, compartilhe um convite de vín\"",
+        "MembroPendente [irmao] em expanded, large a tela `expirado` segue FamiliaAdaptativa `ana` (roteiro, item `pendente-expirado`), que não mostra: \"O link não funciona mais. Gere um novo convite para\"; \"; não precisa cadastrar de novo.\"; \"Convite\"; \"Link\"; \"enviado no convite (por segurança, não fica guardado)\"; \"verá\" (+2)",
+        "MembroPendente [irmao] em expanded, large a tela `valido` segue FamiliaAdaptativa `pedro` (roteiro, item `pendente-valido`), que não mostra: \"Convite\"; \"verá\"; \"“Você aparecerá como\"; \"Envia o mesmo link de novo. A validade não muda.\""
+      ],
+      "resumo": "644 células em 21 telas"
     },
     {
       "chave": "textos",
       "titulo": "Catálogo de textos completo",
-      "bloqueios": [
-        "7 texto(s) de cenário fora do catálogo, ex.: RF-IDF-FAMILIA-004: \"Ativa\" não está no catálogo de textos (pt-BR)"
-      ],
+      "bloqueios": [],
       "avisos": [
         "RF-IDF-FAMILIA-001: \"Recebeu um convite? Abra o link que a pessoa enviou.\" não aparece em nenhum protótipo do módulo (telas do RF: CriarFamilia)",
         "RF-IDF-FAMILIA-001: \"Adicionar membros\" não aparece em nenhum protótipo do módulo (telas do RF: CriarFamilia)",
@@ -42,24 +47,20 @@
     {
       "chave": "matriz",
       "titulo": "Matriz cenário → estado → item do roteiro",
-      "bloqueios": [
-        "107 de 136 cenários sem estado declarado no roteiro (`criterios`) nem em `cenarios_sem_estado`, ex.: RF-IDF-AUTH-002 C01 \"Conteúdo da introdução\"; RF-IDF-AUTH-002 C02 \"Não há outros meios de entrada\"; RF-IDF-AUTH-003 C01 \"Login bem-sucedido\"",
-        "57 estado(s) de protótipo sem item no roteiro nem em `estados_sem_captura`, ex.: AceitarConvite `carregando`, AceitarConvite `outraFamilia`, AceitarConvite `trocarConfirmar`, AceitarConvite `trocarUnicoAdulto`, AceitarConvite `saidaBloqueada`, AceitarConvite `vinculo`"
-      ],
+      "bloqueios": [],
       "avisos": [
+        "RF-IDF-AUTH-012: cita regras ou requisitos de BKO (telas: ContaBloqueada); se a tela só fecha com esse módulo, registre um adiamento",
         "RF-IDF-SOBRE-003: cita regras ou requisitos de LND (telas: SobreApp); se a tela só fecha com esse módulo, registre um adiamento",
         "RF-IDF-SOBRE-005: cita regras ou requisitos de ALI (telas: SobreApp); se a tela só fecha com esse módulo, registre um adiamento"
       ],
-      "resumo": "29 de 136 cenários ligados a um estado"
+      "resumo": "214 de 214 cenários ligados a um estado"
     },
     {
       "chave": "dados",
       "titulo": "Dados de exemplo do módulo, válidos contra o contrato",
-      "bloqueios": [
-        "não existe 01-requisitos-funcionais/_artefatos/dados-de-exemplo/01-identidade-e-familia.json"
-      ],
+      "bloqueios": [],
       "avisos": [],
-      "resumo": "0 de 7 consultas com resposta de exemplo"
+      "resumo": "9 de 9 consultas com resposta de exemplo"
     },
     {
       "chave": "specs",

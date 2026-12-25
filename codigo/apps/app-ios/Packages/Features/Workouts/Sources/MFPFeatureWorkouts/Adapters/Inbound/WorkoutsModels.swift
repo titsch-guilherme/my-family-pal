@@ -531,15 +531,17 @@ public final class LibraryModel {
         }
     }
 
-    /// "Adicionar N ao Dia 3": entram no fim do dia, com 3 séries e descanso padrão.
+    /// "Adicionar N ao Dia 3": entram no fim do dia, com os padrões de série do dono do treino.
     public func addSelected(to training: TrainingModel) async -> Bool {
         guard case .addToDay(let position) = purpose, let d = training.data,
               let w = d.day(at: position)?.workout else { return false }
         let picked = await selectedExercises
         var updated = w
         let ids = useCases.ids
-        updated.items = WorkoutRules.append(picked, to: w.items) { _ in ids.uuid() }
         do {
+            // Os padrões são do dono do treino; sem conseguir lê-los, nada entra com outro valor (RN-SAU-TREINO-019).
+            let defaults = try await useCases.gateway.trainingDefaults(memberId: d.member.id)
+            updated.items = WorkoutRules.append(picked, to: w.items, defaults: defaults) { _ in ids.uuid() }
             try await useCases.updateWorkout(updated, member: d.member, viewer: d.viewer)
             selected = []
             // Sem isto, a leitura atrasada voltava ao treino só com o supino (DIV-219).
@@ -557,8 +559,9 @@ public final class LibraryModel {
         let picked = await selectedExercises
         let ids = useCases.ids
         do {
+            let defaults = try await useCases.gateway.trainingDefaults(memberId: d.member.id)
             let w = try await useCases.createWorkout(name: T.workoutsNewWorkout,
-                                                     items: WorkoutRules.append(picked, to: []) { _ in ids.uuid() },
+                                                     items: WorkoutRules.append(picked, to: [], defaults: defaults) { _ in ids.uuid() },
                                                      for: d.member, viewer: d.viewer)
             selected = []
             for wait in [0, 300, 700, 1_000, 2_000, 3_000, 3_000] {
