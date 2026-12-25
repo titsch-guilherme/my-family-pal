@@ -13,6 +13,7 @@ import { BackofficeDataStack } from '../lib/services/backoffice-data-stack.ts';
 const image = (id: string) => ({
   PK: { S: 'DAY#2026-12-24' },
   SK: { S: `2026-12-24T12:00:00.000Z#${id}` },
+  about: { S: 'family#f1' },
   expiresAt: { N: '1861704000' },
   id: { S: id },
   at: { S: '2026-12-24T12:00:00.000Z' },

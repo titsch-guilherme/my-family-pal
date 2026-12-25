@@ -1,6 +1,6 @@
 import { randomUUID } from 'node:crypto';
 import { isTestOperator, type AuditRecord, type Clock, type Operator, type OperatorRole } from '@mfp/admin-kit/core';
-import { MemoryAuditWriter, MemoryConfirmationStore } from '@mfp/admin-kit/local';
+import { MemoryAuditWriter, MemoryCallCounter, MemoryConfirmationStore, MemoryConnectionStore } from '@mfp/admin-kit/local';
 import { ConflictError } from '@mfp/service-kit/errors';
 import { InMemoryIdempotencyStore } from '@mfp/service-kit/local';
 import type { AuditTrail, ControlStores, ExportStore, Invitation, OperatorActivity, NewTestOperator, OperatorDirectory, TestOperatorDirectory, TestOperatorEntry } from '../../../ports/backoffice.ts';
@@ -108,8 +108,14 @@ export const createMemoryControlStores = (): ControlStores => {
     activity: {
       get: (operatorId) => Promise.resolve(activity.get(operatorId)),
       note: async (operatorId, value) => void activity.set(operatorId, { passkeys: 0, ...activity.get(operatorId), ...value }),
+      async forgetPasskeys(operatorId) {
+        const noted = activity.get(operatorId);
+        if (noted) activity.set(operatorId, { ...noted, passkeys: 0 });
+      },
     },
+    calls: new MemoryCallCounter(),
     confirmations: new MemoryConfirmationStore(),
+    connections: new MemoryConnectionStore(),
     adminLock: {
       run(work) {
         const result = queue.then(work);

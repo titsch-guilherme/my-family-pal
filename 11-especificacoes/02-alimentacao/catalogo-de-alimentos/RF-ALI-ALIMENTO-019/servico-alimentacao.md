@@ -7,8 +7,8 @@ rf: RF-ALI-ALIMENTO-019
 componente: servico-alimentacao
 deriva_de: [01-requisitos-funcionais/02-alimentacao/capacidades/catalogo-de-alimentos/historias-de-usuario, 10-revisoes-de-requisitos/02-alimentacao]
 afeta: [servico-alimentacao]
-base: a4af76361f1b36e9
-atualizado: 2026-12-24
+base: 8a23e053d414764c
+atualizado: 2026-12-25
 ---
 
 # RF-ALI-ALIMENTO-019 · servico-alimentacao — Refeições em que o alimento entra no cardápio
@@ -51,7 +51,11 @@ _Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numer
 
 ## 4. Regras de negócio
 
-Nenhuma regra de negócio cita este RF.
+| Regra | Texto |
+|---|---|
+| `RN-ALI-ALIMENTO-021` | **Refeições do alimento no cardápio:** a família marca em quais refeições um alimento pode entrar quando o cardápio é gerado, com os mesmos grupos das receitas (`RN-ALI-RECEITA-002`, `RN-ALI-CARDAPIO-003`): **Café da manhã**, **Almoço e jantar** e **Lanches**. Vale para os alimentos do catálogo base, os da família e os compostos (`RN-ALI-ALIMENTO-020`). A marcação é da família: no catálogo base ela não altera o alimento nem o copia para a família. Sem nenhuma marcada (o padrão), o alimento não entra no cardápio gerado, só no diário. No cardápio, o alimento marcado entra como uma receita de 1 porção, a medida padrão do alimento (`RN-ALI-ALIMENTO-013`), com as porções de cada membro calculadas pela `RN-ALI-CARDAPIO-004` e o mesmo limite de 2 vezes por semana (`RN-ALI-CARDAPIO-006`). Alérgenos e dietas do alimento valem como os de uma receita (`RN-ALI-RESTRICAO-003`). Quem marca é qualquer membro adulto; dependente com conta só vê. |
+
+Fonte: [regras de negócio da capacidade](../../../../01-requisitos-funcionais/02-alimentacao/capacidades/catalogo-de-alimentos/regras-de-negocio/README.md).
 
 ## 5. Qualidade exigida
 
@@ -88,7 +92,8 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Cenário | `Marcar as refeições de um alimento da família` | `775885051b3d0ba2` |
 | Cenário | `Marcar um alimento do catálogo base` | `d5f1fddf65fbbe87` |
 | Cenário | `O cardápio usa o alimento nas refeições marcadas` | `77713d42fcb41164` |
-| Contrato | `codigo/contratos/nutrition/commands/GenerateWeeklyMenu.v1.json` | `ef9f23e8cffd8809` |
+| RN | `RN-ALI-ALIMENTO-021` | `150df074b350ce06` |
+| Contrato | `codigo/contratos/nutrition/commands/GenerateWeeklyMenu.v1.json` | `3a8813e230071cd8` |
 | Contrato | `codigo/contratos/nutrition/commands/SetFoodMenuMeals.v1.json` | `12a70637b792fabd` |
 | Contrato | `codigo/contratos/nutrition/events/FoodMenuMealsSet.v1.json` | `4cf71f34ab8b6466` |
 | Contrato | `codigo/contratos/nutrition/queries/GetFood.v1.json` | `73d0541bfa63d56f` |
@@ -110,3 +115,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-24 | base alterada | Contrato `codigo/contratos/nutrition/queries/GetWeeklyMenu.v1.json` (8648b815→02a8cf1e) |
 | 2026-12-24 | base alterada | Contrato `codigo/contratos/nutrition/queries/GetFood.v1.json` (17c9e4ec→2c750c90) |
 | 2026-12-24 | base alterada | Contrato `codigo/contratos/nutrition/queries/GetFood.v1.json` (2c750c90→73d0541b) |
+| 2026-12-25 | base alterada | Contrato `codigo/contratos/nutrition/commands/GenerateWeeklyMenu.v1.json` (ef9f23e8→3a8813e2); RN `RN-ALI-ALIMENTO-021` (novo) |

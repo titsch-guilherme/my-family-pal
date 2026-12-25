@@ -1,5 +1,8 @@
-import { DEV_CLAIMS_HEADER, LOCAL_WEB_CLIENT, MemoryAuditWriter, MemoryConfirmationStore, devClaims, headerClaims, localOperatorAccounts } from '@mfp/admin-kit/local';
+import { DEV_CLAIMS_HEADER, LOCAL_WEB_CLIENT, MemoryAuditWriter, MemoryCallCounter, MemoryConfirmationStore, MemoryConnectionStore, devClaims, headerClaims, localOperatorAccounts } from '@mfp/admin-kit/local';
 import { MemoryManagedBaseCatalog } from '../src/adapters/outbound/memory/memory-managed-base-catalog.ts';
+import { MemoryBatchReports, MemoryCatalogBatches } from '../src/adapters/outbound/memory/memory-catalog-batches.ts';
+import { MemoryFoodSuggestions } from '../src/adapters/outbound/memory/memory-food-suggestions.ts';
+import type { FoodSuggestions } from '../src/ports/food-suggestions.ts';
 import type { HistoryEntry, ManagedBaseFood } from '../src/domain/base-catalog.ts';
 import { seedBaseFoods } from '../src/main/local.ts';
 import { buildManagementApp } from '../src/main/management.ts';
@@ -19,12 +22,12 @@ export const managedFood = (changes: Partial<ManagedBaseFood> = {}): ManagedBase
 });
 
 /** The operators' queries over memory; every seed operator may read (RN-BKO-CATBASE-001). */
-export const makeManagement = (foods: ReadonlyArray<ManagedBaseFood>, history: Record<string, HistoryEntry[]> = {}, catalog: ManagedBaseCatalog = new MemoryManagedBaseCatalog(foods, history)) => {
+export const makeManagement = (foods: ReadonlyArray<ManagedBaseFood>, history: Record<string, HistoryEntry[]> = {}, catalog: ManagedBaseCatalog = new MemoryManagedBaseCatalog(foods, history), batches = new MemoryCatalogBatches(), suggestions: FoodSuggestions = new MemoryFoodSuggestions()) => {
   const trail = new MemoryAuditWriter();
   const logs: string[] = [];
   const app = buildManagementApp(
     { ...testConfig, logLevel: 'info' },
-    { claims: headerClaims, operators: localOperatorAccounts, channels: { [LOCAL_WEB_CLIENT]: 'web' }, confirmations: new MemoryConfirmationStore(), trail, clock: { now: () => NOW }, catalog },
+    { claims: headerClaims, operators: localOperatorAccounts, channels: { [LOCAL_WEB_CLIENT]: 'web' }, calls: new MemoryCallCounter(), confirmations: new MemoryConfirmationStore(), connections: new MemoryConnectionStore(), trail, clock: { now: () => NOW }, catalog, batches, reports: new MemoryBatchReports(), suggestions },
     { logStream: { write: (line) => void logs.push(line) } },
   );
   /** `inHeader`: parameters the contract keeps out of the URL. */

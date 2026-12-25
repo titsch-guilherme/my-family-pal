@@ -1,10 +1,10 @@
 // @vitest-environment jsdom
 // Mocked cases of the cards of data (RF-IA-CONVERSA-016).
-import { screen, within } from '@testing-library/react';
+import { act, fireEvent, screen, within } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 import { day, dayOfLia, emptyDay, weight, workoutOfToday } from '../src/adapters/outbound/prototype-views.ts';
 import type { Conversation, ViewCardPart } from '../src/domain/conversation.ts';
-import { open, ScriptedGateway } from './harness.tsx';
+import { open, ScriptedGateway, ScriptedWorkouts } from './harness.tsx';
 
 const TEXT = 'Aqui está o seu dia até agora.';
 const showing = (part: ViewCardPart): Conversation => ({
@@ -14,8 +14,8 @@ const showing = (part: ViewCardPart): Conversation => ({
     { messageId: 'a', role: 'assistant', state: 'complete', parts: [{ type: 'text', text: TEXT }, part] },
   ],
 });
-const card = async (part: ViewCardPart): Promise<HTMLElement> => {
-  await open(new ScriptedGateway(), showing(part));
+const card = async (part: ViewCardPart, workouts?: ScriptedWorkouts): Promise<HTMLElement> => {
+  await open(new ScriptedGateway(), showing(part), '/assistant', workouts);
   return screen.getByRole('region', { name: part.title });
 };
 const linksOf = (region: HTMLElement) => within(region).getAllByRole('link').map((link) => [link.textContent, link.getAttribute('href')]);
@@ -58,15 +58,17 @@ describe('RF-IA-CONVERSA-016 Cartões de visualização', () => {
     expect(region.querySelector('.mfp-view-card__ring, .mfp-view-card__bar')).toBeNull();
   });
 
-  it('starts the workout of today, or opens it', async () => {
+  it('opens the workout of today', async () => {
     const region = await card(workoutOfToday());
     expect(within(region).getAllByRole('listitem')).toHaveLength(7);
-    expect(linksOf(region)).toEqual([['Começar treino', '/workouts/session?workout=puxar-1'], ['Abrir treino', '/workouts/puxar-1']]);
+    expect(linksOf(region)).toEqual([['Abrir treino', '/workouts/puxar-1']]);
   });
 
   it('starts the workout of another member for that member', async () => {
-    const region = await card({ ...workoutOfToday(), target: { memberId: 'lia', displayName: 'Lia' } });
-    expect(linksOf(region)[0]).toEqual(['Começar treino', '/workouts/session?workout=puxar-1&member=lia']);
+    const workouts = new ScriptedWorkouts();
+    const region = await card({ ...workoutOfToday(), target: { memberId: 'lia', displayName: 'Lia' } }, workouts);
+    await act(async () => void fireEvent.click(within(region).getByRole('button', { name: 'Começar treino' })));
+    expect(workouts.calls).toContain('start puxar-1 for lia');
   });
 
   it('keeps the numbers of a trend in text, since its line is decorative', async () => {

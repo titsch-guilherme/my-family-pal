@@ -114,6 +114,12 @@ export interface EnvConfig {
    * `mfp-dns-prod-writer`. The account id comes from `MFP_AWS_ACCOUNT_SHARED`.
    */
   readonly apexZone?: { readonly name: string; readonly writerRoleArn: string };
+  /**
+   * Branded products of Open Food Facts (RF-ALI-ALIMENTO-020), loaded from the bucket of `mfp-shared`. Left out, the
+   * environment has only the USDA catalog. Prod stays without them until the open copy of the data is online
+   * (ALI-P-55, DEC-1710).
+   */
+  readonly brandedFoods?: { readonly bucket: string };
   readonly data: { readonly retainOnDelete: boolean; readonly pointInTimeRecovery: boolean; readonly deletionProtection: boolean };
   /** ADR-0010, ADR-0011, ADR-0012, ADR-0014 and 03-arquitetura/.../08-observabilidade-e-feature-toggles. */
   readonly observability: {
@@ -139,7 +145,7 @@ export interface EnvConfig {
 }
 
 /** Remotes of the web-app, the same ids as MODULE_IDS of @mfp/web-navigation. */
-export const WEB_APP_MODULES = ['account', 'family', 'home', 'foods', 'recipes', 'menu', 'workouts', 'goals', 'assistant', 'onboarding'] as const;
+export const WEB_APP_MODULES = ['account', 'family', 'home', 'foods', 'recipes', 'menu', 'workouts', 'goals', 'assistant', 'onboarding', 'tasks'] as const;
 export type WebAppModule = (typeof WEB_APP_MODULES)[number];
 
 /** Modules of the web-app this environment publishes and lists in `config.json`. */
@@ -177,6 +183,7 @@ export const validate = (config: EnvConfig): EnvConfig => {
   if (config.backoffice && (config.name === 'prod' || config.backoffice.auditArchiveAccount !== undefined) && !/^\d{12}$/.test(config.backoffice.auditArchiveAccount ?? '')) {
     throw new Error(`The backoffice of ${config.name} copies its trail to the security account: set MFP_AWS_ACCOUNT_SECURITY (RN-BKO-AUDIT-004).`);
   }
+  if (config.brandedFoods && !/-\d{12}$/.test(config.brandedFoods.bucket)) throw new Error('The load bucket is in mfp-shared: set MFP_AWS_ACCOUNT_SHARED.');
   const hidden = config.webApp?.hiddenModules ?? [];
   const unknown = hidden.filter((id) => !(WEB_APP_MODULES as readonly string[]).includes(id));
   if (unknown.length) throw new Error(`Unknown web-app modules in webApp.hiddenModules: ${unknown.join(', ')}.`);

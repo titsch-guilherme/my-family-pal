@@ -114,7 +114,7 @@ O módulo 02 foi aprovado sem depender do assistente (revisão r02, 2026-12-12):
 | `duplicate_weekly_menu` | C | cardapio-semanal | adulto da família | — | condicional | — | RF-ALI-CARDAPIO-012 | `CMD-DuplicateWeeklyMenu` |
 | `generate_weekly_menu` | C | cardapio-semanal | adulto da família | — | condicional | — | RF-ALI-CARDAPIO-002, RF-ALI-CARDAPIO-006, RF-ALI-CARDAPIO-009, RF-ALI-RESTRICAO-004, RF-ALI-ALIMENTO-019 | `CMD-GenerateWeeklyMenu` |
 | `update_menu_meal` | C | cardapio-semanal | adulto da família | — | condicional | — | RF-ALI-CARDAPIO-004, RF-ALI-CARDAPIO-010 | `CMD-UpdateMenuMeal` |
-| `get_food` | Q | catalogo-de-alimentos | qualquer membro da família | — | nenhuma | — | RF-ALI-ALIMENTO-003, RF-ALI-ALIMENTO-010, RF-ALI-ALIMENTO-011, RF-ALI-ALIMENTO-013, RF-ALI-ALIMENTO-014, RF-ALI-ALIMENTO-015, RF-ALI-ALIMENTO-018, RF-ALI-ALIMENTO-019 | `QRY-GetFood` |
+| `get_food` | Q | catalogo-de-alimentos | qualquer membro da família | — | nenhuma | — | RF-ALI-ALIMENTO-003, RF-ALI-ALIMENTO-010, RF-ALI-ALIMENTO-011, RF-ALI-ALIMENTO-013, RF-ALI-ALIMENTO-014, RF-ALI-ALIMENTO-015, RF-ALI-ALIMENTO-018, RF-ALI-ALIMENTO-019, RF-ALI-ALIMENTO-020 | `QRY-GetFood` |
 | `lookup_food_by_barcode` | Q | catalogo-de-alimentos | qualquer membro da família | — | nenhuma | abrir leitor | RF-ALI-ALIMENTO-002, RF-ALI-ALIMENTO-008, RF-ALI-DIARIO-004 | `QRY-LookupFoodByBarcode` |
 | `search_foods` | Q | catalogo-de-alimentos | qualquer membro da família | — | nenhuma | — | RF-ALI-ALIMENTO-001, RF-ALI-ALIMENTO-012, RF-ALI-ALIMENTO-015 | `QRY-SearchFoods` |
 | `add_food_measure` | C | catalogo-de-alimentos | adulto da família | — | nenhuma | — | RF-ALI-ALIMENTO-010 | `CMD-AddFoodMeasure` |
@@ -122,11 +122,11 @@ O módulo 02 foi aprovado sem depender do assistente (revisão r02, 2026-12-12):
 | `create_food` | C | catalogo-de-alimentos | adulto da família | — | nenhuma | — | RF-ALI-ALIMENTO-005, RF-ALI-ALIMENTO-008, RF-ALI-ALIMENTO-011, RF-ALI-ALIMENTO-012, RF-ALI-ALIMENTO-013, RF-ALI-ALIMENTO-016, RF-ALI-RESTRICAO-006 | `CMD-CreateFood` |
 | `delete_food` | C | catalogo-de-alimentos | adulto da família | — | simples | — | RF-ALI-ALIMENTO-007, RF-ALI-ALIMENTO-009 | `CMD-DeleteFood` |
 | `update_food` | C | catalogo-de-alimentos | adulto da família | — | nenhuma | — | RF-ALI-ALIMENTO-006, RF-ALI-ALIMENTO-009, RF-ALI-ALIMENTO-012, RF-ALI-ALIMENTO-013 | `CMD-UpdateFood` |
-| `get_recipe` | Q | catalogo-de-receitas | qualquer membro da família | — | nenhuma | — | RF-ALI-RECEITA-002, RF-ALI-RECEITA-006, RF-ALI-RECEITA-009 | `QRY-GetRecipe` |
+| `get_recipe` | Q | catalogo-de-receitas | qualquer membro da família | — | nenhuma | — | RF-ALI-RECEITA-002, RF-ALI-RECEITA-006, RF-ALI-RECEITA-009, RF-ALI-RECEITA-012 | `QRY-GetRecipe` |
 | `search_recipes` | Q | catalogo-de-receitas | qualquer membro da família | — | nenhuma | — | RF-ALI-RECEITA-001 | `QRY-SearchRecipes` |
-| `create_recipe` | C | catalogo-de-receitas | adulto da família | — | nenhuma | — | RF-ALI-RECEITA-003, RF-ALI-RECEITA-008 | `CMD-CreateRecipe` |
+| `create_recipe` | C | catalogo-de-receitas | adulto da família | — | nenhuma | — | RF-ALI-RECEITA-003, RF-ALI-RECEITA-008, RF-ALI-RECEITA-012 | `CMD-CreateRecipe` |
 | `delete_recipe` | C | catalogo-de-receitas | adulto da família | — | simples | — | RF-ALI-RECEITA-005 | `CMD-DeleteRecipe` |
-| `update_recipe` | C | catalogo-de-receitas | adulto da família | — | nenhuma | — | RF-ALI-RECEITA-004, RF-ALI-RECEITA-008 | `CMD-UpdateRecipe` |
+| `update_recipe` | C | catalogo-de-receitas | adulto da família | — | nenhuma | — | RF-ALI-RECEITA-004, RF-ALI-RECEITA-008, RF-ALI-RECEITA-012 | `CMD-UpdateRecipe` |
 | `get_food_diary` | Q | diario-alimentar | self; outro adulto da família (sem delegação); guardian (dependente); dependent com conta (o próprio) | sim | nenhuma | — | RF-ALI-DIARIO-001, RF-ALI-DIARIO-002, RF-ALI-DIARIO-011, RF-ALI-DIARIO-012, RF-ALI-DIARIO-013, RF-ALI-DIARIO-014, RF-ALI-DIARIO-016, RF-ALI-ALIMENTO-019 | `QRY-GetFoodDiary` |
 | `copy_diary_meal` | C | diario-alimentar | self; outro adulto da família (sem delegação); guardian (dependente); dependent com conta (o próprio) | sim | nenhuma | — | RF-ALI-DIARIO-010 | `CMD-CopyDiaryMeal` |
 | `delete_diary_entry` | C | diario-alimentar | self; outro adulto da família (sem delegação); guardian (dependente); dependent com conta (o próprio) | — | simples | — | RF-ALI-DIARIO-008 | `CMD-DeleteDiaryEntry` |
@@ -135,7 +135,7 @@ O módulo 02 foi aprovado sem depender do assistente (revisão r02, 2026-12-12):
 | `set_favorite_item` | C | diario-alimentar | self; guardian (dependente); dependent com conta (o próprio) | sim | nenhuma | — | RF-ALI-DIARIO-009 | `CMD-SetFavoriteItem` |
 | `update_diary_entry` | C | diario-alimentar | self; outro adulto da família (sem delegação); guardian (dependente); dependent com conta (o próprio) | — | nenhuma | — | RF-ALI-DIARIO-008 | `CMD-UpdateDiaryEntry` |
 | `calculate_suggested_macro_targets` | Q | macros-por-membro | self; outro adulto da família; nunca para dependente | sim | nenhuma | — | RF-ALI-MACRO-010, RF-ALI-MACRO-012 | `QRY-CalculateSuggestedMacroTargets` |
-| `get_member_macro_targets` | Q | macros-por-membro | self; outro adulto da família; guardian (dependente); dependent com conta (a própria) | sim | nenhuma | — | RF-ALI-MACRO-003, RF-ALI-MACRO-007, RF-ALI-MACRO-008, RF-ALI-MACRO-012 | `QRY-GetMemberMacroTargets` |
+| `get_member_macro_targets` | Q | macros-por-membro | self; outro adulto da família; guardian (dependente); dependent com conta (a própria) | sim | nenhuma | — | RF-ALI-MACRO-003, RF-ALI-MACRO-007, RF-ALI-MACRO-008, RF-ALI-MACRO-012, RF-ALI-MACRO-013 | `QRY-GetMemberMacroTargets` |
 | `delete_member_macro_targets` | C | macros-por-membro | self; outro adulto da família (sem delegação); guardian (dependente) | sim | simples | — | RF-ALI-MACRO-005 | `CMD-DeleteMemberMacroTargets` |
 | `set_member_macro_targets` | C | macros-por-membro | self; outro adulto da família (sem delegação); guardian (dependente) | sim | nenhuma | — | RF-ALI-MACRO-001, RF-ALI-MACRO-002, RF-ALI-MACRO-004, RF-ALI-MACRO-006, RF-ALI-MACRO-009, RF-ALI-MACRO-011 | `CMD-SetMemberMacroTargets` |
 | `get_dietary_restrictions` | Q | preferencias-e-restricoes | self; outro adulto da família; guardian (dependente); dependent com conta (as próprias) | sim | nenhuma | — | RF-ALI-RESTRICAO-001, RF-ALI-RESTRICAO-002, RF-ALI-RESTRICAO-003, RF-ALI-RESTRICAO-005 | `QRY-GetDietaryRestrictions` |

@@ -3,12 +3,12 @@ id: CODIGO-SERVICOS-SERVICOS-CQRS-SERVICO-IDENTIDADE-FAMILIA-COMMAND-SIDE
 status: proposto
 deriva_de: [03-arquitetura/02-por-componente/servicos-cqrs, 03-arquitetura/01-sistema/03-cqrs-e-eventos/catalogo-identidade-familia.md, ADR-0006, ADR-0018, ADR-0019, ADR-0020, ADR-0033]
 afeta: [servico-identidade-familia]
-atualizado: 2026-12-08
+atualizado: 2026-12-24
 ---
 
 # command-side (`@mfp/servico-identidade-familia-command`)
 
-Lado de escrita do serviço: os 18 commands de [`codigo/contratos/family/commands`](../../../../contratos/family/README.md) (contas, família, membros, dependentes e convites de `01-identidade-e-familia`). Uma função Lambda (`main/lambda.ts`) atrás do API Gateway HTTP API; role IAM própria com escrita só na tabela `-write`.
+Lado de escrita do serviço: os 18 commands de [`codigo/contratos/family/commands`](../../../../contratos/family/README.md) (contas, família, membros, dependentes e convites de `01-identidade-e-familia`). Uma função Lambda (`main/lambda.ts`) atrás do API Gateway HTTP API; role IAM própria com escrita só na tabela `-write`. As ações dos operadores ficam em outra função (`main/admin-lambda.ts`), descrita em [Ações do backoffice](#ações-do-backoffice).
 
 ```
 src/
@@ -37,21 +37,32 @@ src/
 - **Termos (RF-IDF-AUTH-011):** `RegisterUserAccount` exige `termsVersion` igual à vigente (`TERMS_VERSION`); sem ela a conta não é criada. Aceite de uma versão nova (cenário C03) fica para quando os textos existirem (PQ-051).
 - **Excluir conta:** exige `auth_time` de até 5 minutos; o único administrador ou o único adulto ativo exclui a família (PQ-204); dependente com conta vinculada não exclui a conta.
 - **Preferências do usuário (ADR-0070):** `UpdateMyPreferences` guarda na conta a ordem da navegação, os atalhos do Início, os primeiros passos dispensados e os avisos dispensados (por chave, os 50 mais recentes). Vale a mais recente por campo pelo `updatedAt` do aparelho; um horário mais de 5 minutos à frente do servidor vale como agora. Escrita antiga não muda nada nem emite evento. Só o próprio usuário, nunca o assistente.
-- **Eventos de conta** (`UserAccountRegistered`, `UserTermsAccepted`, `UserPreferencesUpdated`, `UserAccountDeleted`) não pertencem a família: `familyid = "none"` e outbox em `USER#<userId>`.
+- **Bloqueio (`RN-BKO-ACAO-003`):** conta bloqueada, ou de família bloqueada, tem todo command recusado com `403 account-blocked`, na hora, porque a conferência é no estado gravado. Convite de família bloqueada responde `invite-unavailable`.
+- **Eventos de conta** (`UserAccountRegistered`, `UserTermsAccepted`, `UserPreferencesUpdated`, `UserAccountDeleted`, `UserBlocked`, `UserUnblocked`, `UserSessionsEnded`) não pertencem a família: `familyid = "none"` e outbox em `USER#<userId>`.
 
-Códigos de erro (`code` do problem+json): `account-not-registered`, `already-in-family`, `already-member-of-this-family`, `not-a-family-member`, `admin-required`, `guardian-required`, `profile-edit-not-allowed`, `invalid-name`, `invalid-role-target`, `last-admin`, `last-admin-must-promote`, `cannot-remove-self`, `dependent-cannot-leave`, `dependent-cannot-delete-account`, `reauthentication-required`, `terms-version-outdated`, `not-a-dependent`, `not-a-pending-member`, `account-not-linked`, `account-already-linked`, `account-link-required`, `invite-unavailable`, `invite-already-used`, `invite-still-valid`, `invite-not-revocable`, `invite-not-found`, `member-not-found`, `user-required`, `system-only`, `concurrent-update`.
+Códigos de erro (`code` do problem+json): `account-not-registered`, `already-in-family`, `already-member-of-this-family`, `not-a-family-member`, `admin-required`, `guardian-required`, `profile-edit-not-allowed`, `invalid-name`, `invalid-role-target`, `last-admin`, `last-admin-must-promote`, `cannot-remove-self`, `dependent-cannot-leave`, `dependent-cannot-delete-account`, `reauthentication-required`, `terms-version-outdated`, `not-a-dependent`, `not-a-pending-member`, `account-not-linked`, `account-already-linked`, `account-link-required`, `invite-unavailable`, `invite-already-used`, `invite-still-valid`, `invite-not-revocable`, `invite-not-found`, `member-not-found`, `user-required`, `system-only`, `concurrent-update`, `account-blocked`. Só nas ações do backoffice: `already-blocked`, `not-blocked`, `user-not-found`, `family-not-found`, `role-unchanged`.
 
 ## Tabela `-write`
 
 | `PK` | `SK` | Item |
 |---|---|---|
-| `FAMILY#<familyId>` | `META` | família (`version`) |
+| `FAMILY#<familyId>` | `META` | família (`version`, `block?`) |
 | `FAMILY#<familyId>` | `MEMBER#<memberId>` | membro (GSI1 `USER#<userId>` / `FAMILY#<familyId>`) |
 | `FAMILY#<familyId>` | `INVITE#<inviteId>` | convite (token só como hash) |
 | `FAMILY#<familyId>` ou `USER#<userId>` | `EVENT#<ulid>` | outbox (TTL 90 dias) |
-| `USER#<userId>` | `META` | conta (`familyId`, `memberId`, `version`) |
+| `USER#<userId>` | `META` | conta (`familyId`, `memberId`, `version`, `block?`, `sessionsEndedAt?`) |
 | `INVITETOKEN#<hash>` / `INVITEREF#<inviteId>` | `REF` | onde está o convite (leitura forte, sem GSI) |
 | `IDEMP#<userId>#<key>` | `IDEMP` | idempotência (TTL 24 h) |
+
+## Ações do backoffice
+
+`AdminBlockUser`, `AdminUnblockUser`, `AdminBlockFamily`, `AdminUnblockFamily`, `AdminEndUserSessions`, `AdminRevokeInvite`, `AdminPromoteMember`, `AdminDemoteMember`, `AdminRemoveMember` e `AdminDeleteUserAccount` (RF-BKO-ACAO, contratos em `family/admin`) respondem na API de gestão, com o login dos operadores (ADR-0061). O [`@mfp/admin-kit`](../../../../pacotes/admin-kit/README.md) confere sessão, papel, motivo e as duas etapas e escreve a trilha; `application/admin-actions.ts` aplica as regras de `domain/operator-rules.ts`, na prévia e na execução.
+
+- `block { since, by, reasonCategory }` fica na conta ou na família. `sessionsEndedAt` diz até quando as sessões abertas foram encerradas; a ficha não mostra as anteriores.
+- As sessões são encerradas no user pool (`AdminUserGlobalSignOut`) **antes** da gravação: se o Cognito falhar, nada muda. O token de acesso já emitido vale até vencer (1 hora), e por isso cada serviço também confere o bloqueio.
+- Convite, papel e remoção usam as mesmas regras dos commands das famílias (`setRole`, `takeOut` e `cancelInvite`, em `domain/rules.ts`) e emitem os mesmos eventos, com `actortype: admin`. O operador ainda não deixa a família sem um administrador que possa entrar: administrador bloqueado não conta (`last-admin`). Remover e excluir conta pedem passkey recente (`401 reauth_required`).
+- `AdminDeleteUserAccount` (só o Administrador da plataforma) tem os efeitos de `DeleteUserAccount`, com uma diferença: se a família tem outros adultos, o único administrador só sai depois que outro for promovido (`last-admin`). O número, a data e o prazo do pedido do titular ficam só na trilha.
+- Variáveis próprias: `READ_TABLE_NAME` (só para contar as sessões encerradas), `USER_POOL_ID` e `APP_CLIENTS`. Ambiente sem backoffice não tem a função.
 
 ## Validação de entrada: JSON Schema + Ajv nativo do Fastify
 

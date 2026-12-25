@@ -7,8 +7,8 @@ rf: RF-BKO-CATBASE-006
 componente: web-admin-app
 deriva_de: [01-requisitos-funcionais/05-backoffice/capacidades/gestao-de-catalogo-base/historias-de-usuario, 10-revisoes-de-requisitos/05-backoffice]
 afeta: [web-admin-app]
-base: b2720002dbfdd0d1
-atualizado: 2026-12-24
+base: 900f3c72b160fac0
+atualizado: 2026-12-25
 ---
 
 # RF-BKO-CATBASE-006 · web-admin-app — Revisar sugestões de produtos das famílias
@@ -120,11 +120,13 @@ Variante no código: prop `variant`/`size` (mesmos nomes das classes `mfp-<bloco
 - **DEC-1200** (2026-12-24): (Faixa DEC-1200 a DEC-1219 da implementação do backoffice.) **O painel do backoffice em dev fica em `admin.dev.my-family-pal.com`, num app próprio do Amplify Hosting, até o CloudFront ser liberado.** É a mesma ponte da landing e do `web-app`, com a API de gestão na mesma origem (`/api`), CSP que só fala com o pool d…
 - **DEC-1410** (2026-12-24): **Cada módulo decide sozinho se o dado sensível está revelado.** Alimentação e saúde guardam uma cópia da revelação, por membro e operador, que expira junto com os 30 minutos; sem ela, a consulta nem lê o dado. A tela só consulta a saúde depois da revelação e tenta de novo por até 15 segundos enquanto a cópia chega.… _(vigente, a revisar pelo responsável)_
 - **DEC-1420** (2026-12-24): **As telas do catálogo base seguem os requisitos.** `Catalogo` ganha exportar, "Sem selo", 50 por página com botões de página, data da última alteração, edição de nome, marca e os quatro valores com "Conferido no rótulo", e a confirmação com motivo para desativar e recusar. `Lotes` ganha o canal, o estado de arquivo…
+- **DEC-1425** (2026-12-24): **Os protótipos `Catalogo` e `Lotes` contam a mesma história (rodada r31).** A ficha salva mostra a versão 5; o L-0042 é o lote do selo em toda parte; o lote desfeito é o L-0040, pelo L-0041, que também aparece na lista; todo lote da lista abre; as categorias têm o nome do `ART-CATEGORIAS-ALIMENTOS`. Nenhum texto do…
+- **DEC-1426** (2026-12-24): **Um nome novo no catálogo base tira a tradução automática do nome antigo.** O operador corrige o nome principal do item; os apps em pt-BR mostram a tradução feita pela carga, que descreve o nome que deixou de valer. Sem tirá-la, a correção não chegaria a essas famílias. O item renomeado passa a ter um nome só, o qu…
 - **DEC-1461** (2026-12-24): **O `mcp-backoffice` não guarda estado: a prévia e a confirmação são as da API de gestão.** A API já cria, guarda e gasta o `confirmationId` em todos os canais (DEC-181), então a tabela `mcp-confirmations` do ADR-0062 §1 não é criada. O servidor decide só a etapa: sem `confirmationId`, a chamada vai sempre como prév…
-- **DEC-1462** (2026-12-24): **O primeiro PR do servidor MCP do backoffice entra com dois casos adiados.** `RF-BKO-MCP-004` C03 (irreversível pede a passkey) espera a página de aprovação por ação (DEC-1460), que é desta mesma frente; `RF-BKO-MCP-005` C03 (revelar dado sensível) espera o command da API em duas etapas (DIV-1460), da thread de bus…
 - **DEC-1463** (2026-12-24): **O escopo do token do MCP do backoffice é `<endereço do MCP>/use`, e não `admin-api/mcp`.** Precisa os itens 2 e 3 do ADR-0062 (a API de gestão passa a aceitar esse mesmo token), pelo mesmo motivo da DEC-947: os clientes do Claude mandam o endereço do MCP como destino, e o Cognito só grava o destino no token quando…
 - **DEC-1464** (2026-12-24): **A aprovação de uma ação do MCP fica na própria confirmação da API de gestão, e exige passkey usada depois do pedido.** A prévia de uma ação que pede passkey guarda, por 5 minutos, o cliente, o alvo, o efeito e o motivo; `AdminApproveActionRequest` marca essa confirmação, e só ela, como aprovada. Um login anterior…
 - **DEC-1467** (2026-12-24): **O PR da página de aprovação entra com três casos do `RF-BKO-ACESSO-004` adiados, só no painel.** A página entrega o C04 (pelo MCP), e por isso o portão cobra o RF inteiro. C01 (excluir conta pede a passkey), C02 (passkey recente não pede de novo) e C03 (bloquear um usuário não pede), com as capturas `bko-entrar-re…
+- **DEC-1469** (2026-12-24): **A lista de ferramentas do MCP do backoffice usa os papéis que a API de gestão devolve em `AdminGetMyOperator`, e não os do token.** Em `dev`, o primeiro cliente real conectou e recebeu zero ferramentas: a lista era filtrada pelo `cognito:groups` do token, que não trouxe nenhum papel. A API já lê os papéis do pool…
 
 **Sempre:** textos em recurso traduzível en-US e pt-BR ([internacionalização](../../../../05-design/design-system/internacionalizacao.md)), quatro tamanhos de tela com ActionDock na ação primária ([adaptatividade](../../../../05-design/design-system/adaptatividade.md)), temas claro e escuro, tokens de [plataformas.md](../../../../05-design/design-system/plataformas.md).
 
@@ -156,7 +158,7 @@ Fonte: [regras de negócio da capacidade](../../../../01-requisitos-funcionais/0
 - **Níveis:** unidade e componente (Vitest + Testing Library) em `tests/`. Onde roda: CI ci-web-admin-app ([estratégia de testes](../../../../06-qualidade/estrategia-de-testes/README.md)).
 - **Camadas:** a coluna Camada vem da tabela **Casos de teste** do RF, aprovada na revisão. Cada caso precisa de um teste nessa camada (no registro, a coluna `Nível` começa pelo nome da camada), e a auditoria de desenvolvimento confere.
 - **Verificar antes do PR:** `pnpm --filter @mfp/web-admin-app run "/^(typecheck|test|lint|build)$/"` (em `codigo/`) ([comandos de verificação](../../../../07-devops/README.md#comandos-de-verificação-o-mesmo-que-o-ci-roda)).
-- **Registro de validação:** `06-qualidade/validacoes/05-backoffice/gestao-de-catalogo-base/RF-BKO-CATBASE-006.md` (ainda não criado). Se não existir, o primeiro PR de código do RF cria com todos os componentes: `python3 -I 06-qualidade/validacoes/_ferramentas/validacao.py novo RF-BKO-CATBASE-006 --componentes ali,admin`. Cada componente preenche as próprias linhas (`Componente` = `admin`), acrescenta a execução e, no fim, `revalidar` (`/validar-requisito`).
+- **Registro de validação:** [RF-BKO-CATBASE-006.md](../../../../06-qualidade/validacoes/05-backoffice/gestao-de-catalogo-base/RF-BKO-CATBASE-006.md). Se não existir, o primeiro PR de código do RF cria com todos os componentes: `python3 -I 06-qualidade/validacoes/_ferramentas/validacao.py novo RF-BKO-CATBASE-006 --componentes ali,admin`. Cada componente preenche as próprias linhas (`Componente` = `admin`), acrescenta a execução e, no fim, `revalidar` (`/validar-requisito`).
 - **Definition of Done:** [template de PR do componente](../../../../.github/PULL_REQUEST_TEMPLATE/web-admin-app.md); marque esta spec como `implementada` com `especificacao.py status`.
 
 ## 8. Base desta spec
@@ -172,9 +174,9 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Cenário | `Sem identificação` | `8972444575e207ea` |
 | RN | `RN-BKO-CATBASE-006` | `dfe8a861a32f7106` |
 | RN | `RN-BKO-CATBASE-009` | `87806648cd26051f` |
-| Contrato | `codigo/contratos/nutrition/admin/commands/AdminReviewFoodSuggestions.v1.json` | `6b20285ba7d49b4e` |
+| Contrato | `codigo/contratos/nutrition/admin/commands/AdminReviewFoodSuggestions.v1.json` | `b5254f8ee4aab050` |
 | Contrato | `codigo/contratos/nutrition/admin/queries/AdminListFoodSuggestions.v1.json` | `411141940c6e966d` |
-| Tela | `backoffice/Catalogo` | `002b982165b48090` |
+| Tela | `backoffice/Catalogo` | `d881a67d8084a30d` |
 | Componente | `Avatar` | `6401c9f0d21fa338` |
 | Componente | `Badge` | `ee6d5a9ea892e214` |
 | Componente | `Banner` | `ccded58ba9b878c6` |
@@ -205,3 +207,5 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-24 | base alterada | Componente `Snackbar` (40edabe7→4043294f) |
 | 2026-12-24 | base alterada | Componente `Checkbox` (novo); Componente `Sheet` (novo); Contrato `codigo/contratos/nutrition/admin/queries/AdminListFoodSuggestions.v1.json` (10c28718→41114194); Fluxo `backoffice/02-lote-do-catalogo` (3dedb889→37b4080f); Tela `backoffice/Catalogo` (28daadc3→002b9821) |
 | 2026-12-24 | base alterada | Contrato `codigo/contratos/nutrition/admin/commands/AdminReviewFoodSuggestions.v1.json` (4514ad85→6b20285b) |
+| 2026-12-24 | base alterada | Contrato `codigo/contratos/nutrition/admin/commands/AdminReviewFoodSuggestions.v1.json` (6b20285b→b5254f8e) |
+| 2026-12-25 | base alterada | Tela `backoffice/Catalogo` (002b9821→d881a67d) |

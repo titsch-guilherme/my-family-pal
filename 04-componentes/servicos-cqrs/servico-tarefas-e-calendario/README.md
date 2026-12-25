@@ -23,5 +23,5 @@ Documentação local (decisões, runbook): `docs/`, a partir de [`_template-serv
 
 ## Qualidade, CI e ambiente local
 
-- Região AWS: `us-east-1`. CI: `.github/workflows/ci-servicos.yml` (matriz por serviço) e `ci-contratos.yml`; template de PR: `.github/PULL_REQUEST_TEMPLATE/servicos-cqrs.md` ([ADR-0036](../../../03-arquitetura/01-sistema/02-decisoes-adr/0036-workflows-github-templates-de-pr-e-testes-locais.md)).
+- Região AWS: `us-east-1`. CI: `.github/workflows/ci-servicos.yml` (todos os serviços num job só, `DEC-1691`) e `ci-contratos.yml`; template de PR: `.github/PULL_REQUEST_TEMPLATE/servicos-cqrs.md` ([ADR-0036](../../../03-arquitetura/01-sistema/02-decisoes-adr/0036-workflows-github-templates-de-pr-e-testes-locais.md)).
 - Como rodar: `pnpm dev` do lado command ou query (perfil `memory`: o command-side já conhece a família de exemplo `familia-guilherme` pelo `x-dev-actor`; o query-side só recebe dados no perfil `full`, onde o projetor consome `mfp.planner.*` e `mfp.family.*`), ou o ambiente local completo ([`codigo/ambiente-local`](../../../codigo/ambiente-local/README.md), [ADR-0035](../../../03-arquitetura/01-sistema/02-decisoes-adr/0035-ambiente-local-completo.md)) para mudanças que atravessam serviços; evidência no PR conforme o template.

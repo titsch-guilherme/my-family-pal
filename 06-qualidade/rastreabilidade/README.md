@@ -126,7 +126,7 @@ Sem contrato: a navegação é só de cliente. Tela: componentes e telas de `05-
 | RF-IDF-MEMBRO-002 | Perfil do dependente | and, ios, web, id-fam | QRY-GetMemberProfile | RNF-PRIV-003 | ADR-0020 | 8 |
 | RF-IDF-MEMBRO-003 | Autonomia total do responsável sobre os dados do dependente | id-fam, agente | CMD-UpdateMemberProfile (autorização `guardian`) | RNF-CQRS-SEG-001, RNF-PRIV-003, RNF-AGENTE-SEG-009 | ADR-0015, ADR-0017 | 8 (atalhos para as telas do protótipo 0) |
 | RF-IDF-MEMBRO-004 | Conta Google opcional do dependente | and, ios, id-fam | CMD-CreateAccountLinkInvite, EVT-AccountLinkedToMember | RNF-PRIV-003 | ADR-0015, ADR-0023 | 8 `semConta`, `vinculoPendente`, `vinculada` |
-| RF-IDF-MEMBRO-005 | Uso do app pelo dependente com conta vinculada | and, ios, id-fam, agente | autorização `dependent` em todos os contratos | RNF-PRIV-003, RNF-AGENTE-SEG-009 | ADR-0015, ADR-0017 | 13 InicioDependente `inicio`, `familia`, `editarMeta`, `semPermissao` |
+| RF-IDF-MEMBRO-005 | Uso do app pelo dependente com conta vinculada | and, ios, web, id-fam, agente | autorização `dependent` em todos os contratos | RNF-PRIV-003, RNF-AGENTE-SEG-009 | ADR-0015, ADR-0017 | 13 InicioDependente `inicio`, `vazio`, `carregando`, `erro`, `familia`, `semPermissao` |
 | RF-IDF-MEMBRO-006 | Desvincular conta Google do dependente | and, ios, web, id-fam | CMD-UnlinkAccountFromMember, EVT-AccountUnlinkedFromMember | RNF-PRIV-003 | ADR-0015 | 8 `confirmarDesvincular` |
 | RF-IDF-MEMBRO-007 | Converter perfil de dependente em adulto | and, ios, web, id-fam | CMD-ConvertDependentToAdult, EVT-DependentConvertedToAdult | RNF-PRIV-003 | ADR-0018, ADR-0015 | 8 `vinculada`, `confirmarConverter`; aviso em `semConta` |
 | RF-IDF-MEMBRO-008 | Perfil de membro adulto | and, ios, web, id-fam | QRY-GetMemberProfile | RNF-PRIV-004 | ADR-0020 | 7 |
@@ -293,6 +293,7 @@ Contratos: [`catalogo-alimentacao.md`](../../03-arquitetura/01-sistema/03-cqrs-e
 | RF-ALI-ALIMENTO-017 | Gerar o catálogo inicial de alimentos (carga única) | ali | — | RNF-CQRS-DESEMP-001 | ADR-0046, ADR-0047 | — |
 | RF-ALI-ALIMENTO-018 | Cadastrar alimento composto | and, ios, web, ali | CMD-CreateCompositeFood, CMD-UpdateCompositeFood, QRY-GetFood | RNF-CQRS-DESEMP-001 | ADR-0018, ADR-0046, ADR-0047 | R1 Alimentos |
 | RF-ALI-ALIMENTO-019 | Refeições em que o alimento entra no cardápio | and, ios, web, ali | CMD-SetFoodMenuMeals, QRY-GetFood, CMD-GenerateWeeklyMenu, QRY-GetWeeklyMenu, QRY-GetFoodDiary, EVT-FoodMenuMealsSet | RNF-CQRS-DESEMP-001 | ADR-0018, ADR-0046, ADR-0047, ADR-0078 | R1 Alimentos |
+| RF-ALI-ALIMENTO-020 | Usar um produto de marca do Open Food Facts | and, ios, web, ali | QRY-LookupFoodByBarcode, QRY-GetFood, QRY-SearchFoods, CMD-AddFoodToFamilyCatalog | RNF-CQRS-DESEMP-001, RNF-DESEMP-009 | ADR-0046, ADR-0047, ADR-0074, ADR-0075 | R1 Alimentos |
 
 #### Catálogo de receitas (`catalogo-de-receitas`)
 
@@ -326,7 +327,7 @@ Contratos: [`catalogo-alimentacao.md`](../../03-arquitetura/01-sistema/03-cqrs-e
 | RF-ALI-MACRO-010 | Calcular uma meta sugerida a partir do objetivo de peso | and, ios, web, ali | QRY-CalculateSuggestedMacroTargets | RNF-PRIV-002, RNF-PRIV-004 | ADR-0018, ADR-0047 | R1 MetaNutricional |
 | RF-ALI-MACRO-011 | Restaurar a distribuição padrão | and, ios, web, ali | CMD-SetMemberMacroTargets | RNF-PRIV-002, RNF-PRIV-004 | ADR-0018, ADR-0047 | R1 MetaNutricional |
 | RF-ALI-MACRO-012 | Avisar quando a meta sugerida ficou antiga | and, ios, web, ali | QRY-CalculateSuggestedMacroTargets, QRY-GetMemberMacroTargets | RNF-PRIV-002, RNF-PRIV-004 | ADR-0018, ADR-0047 | R1 MetaNutricional |
-| RF-ALI-MACRO-013 | Alimentos do dia a dia, descontados da meta no cardápio | and, ios, web, ali | pendente (cat. ali) | RNF-PRIV-002, RNF-PRIV-004 | ADR-0018, ADR-0047 | R1 MetaNutricional |
+| RF-ALI-MACRO-013 | Alimentos do dia a dia, descontados da meta no cardápio | and, ios, web, ali | CMD-SetDailyFood, QRY-GetMemberMacroTargets, CMD-GenerateWeeklyMenu, CMD-UpdateMenuMeal, CMD-ApproveWeeklyMenu, EVT-DailyFoodSet | RNF-PRIV-002, RNF-PRIV-004 | ADR-0018, ADR-0047 | R1 MetaNutricional |
 
 #### Cardápio semanal (`cardapio-semanal`)
 
@@ -486,7 +487,7 @@ Módulo [`05-backoffice`](../../01-requisitos-funcionais/05-backoffice/README.md
 |---|---|---|---|---|---|---|
 | RF-BKO-ACESSO-001 | Entrar com passkey | admin, mcp | `QRY-AdminGetMyOperator` (login no pool do backoffice) | RNF-SEG-004, RNF-ADMIN-SEG-001, RNF-ADMIN-SEG-005 | ADR-0015, ADR-0060 | 1 Entrar |
 | RF-BKO-ACESSO-002 | Primeiro acesso: cadastrar passkey e método de reserva | admin, mcp, bko | `CMD-AdminInviteOperator`, `QRY-AdminGetMyOperator` (cadastro dos métodos no pool do backoffice) | RNF-SEG-004, RNF-ADMIN-SEG-001, RNF-ADMIN-SEG-005 | ADR-0015, ADR-0060 | 1 Entrar |
-| RF-BKO-ACESSO-003 | Um login para o frontend, a API e o MCP | admin, mcp, bko | `QRY-AdminGetMyOperator` | RNF-SEG-004, RNF-ADMIN-SEG-001, RNF-ADMIN-SEG-005 | ADR-0015, ADR-0060 | 1 Entrar |
+| RF-BKO-ACESSO-003 | Um login para o frontend, a API e o MCP | admin, mcp, bko | `QRY-AdminGetMyOperator` | RNF-SEG-004, RNF-ADMIN-SEG-001, RNF-ADMIN-SEG-005 | ADR-0015, ADR-0060 | 1 Entrar, 10 MinhaConta |
 | RF-BKO-ACESSO-004 | Reautenticar antes de ação irreversível | admin, mcp, bko | `CMD-AdminRemoveMember`, `CMD-AdminDeleteUserAccount`, `CMD-AdminDeactivateOperator`, `CMD-AdminResetOperatorFactors`, `QRY-AdminGetActionRequest`, `CMD-AdminApproveActionRequest`, `CMD-AdminGrantMemberMcpAccess`, `CMD-AdminSetAssistantMonthlyCap`, `CMD-AdminSetFamilyAssistantCapException`, `CMD-AdminSetAssistantRequestLimits`, `CMD-AdminSuspendAssistant`, `CMD-AdminResumeAssistant`, `CMD-AdminSetToolConfirmationOverride`, `CMD-AdminRemoveToolConfirmationOverride` | RNF-SEG-004, RNF-ADMIN-SEG-001, RNF-ADMIN-SEG-005 | ADR-0015, ADR-0060 | 1 Entrar, 3 FichaUsuario |
 | RF-BKO-ACESSO-005 | Sessão com prazo e saída | admin, mcp, bko | `CMD-AdminSignOutEverywhere` | RNF-SEG-004, RNF-ADMIN-SEG-001, RNF-ADMIN-SEG-005 | ADR-0015, ADR-0060 | 1 Entrar |
 | RF-BKO-ACESSO-006 | Gerir operadores | admin, mcp, bko | `QRY-AdminListOperators`, `CMD-AdminInviteOperator`, `CMD-AdminChangeOperatorRoles`, `CMD-AdminDeactivateOperator` | RNF-SEG-004, RNF-ADMIN-SEG-001, RNF-ADMIN-SEG-005 | ADR-0015, ADR-0060 | 9 Operadores |
@@ -556,7 +557,7 @@ Módulo [`05-backoffice`](../../01-requisitos-funcionais/05-backoffice/README.md
 | RF-BKO-MCP-004 | Confirmação em duas etapas para o que muda dados | mcp, admin | todos os commands com confirmação em duas etapas (ex.: `CMD-AdminBlockUser`, `CMD-AdminRemoveMember`) | RNF-MCPBKO-SEG-001, RNF-MCPBKO-SEG-002, RNF-MCPBKO-MANUT-001 | ADR-0060, ADR-0062 | sem tela (API e MCP) |
 | RF-BKO-MCP-005 | Motivo e dado sensível pelo MCP | mcp | `CMD-AdminRevealSensitiveData` | RNF-MCPBKO-SEG-001, RNF-MCPBKO-SEG-002, RNF-MCPBKO-MANUT-001 | ADR-0060, ADR-0062 | sem tela (API e MCP) |
 | RF-BKO-MCP-006 | Lotes e resultados longos pelo MCP | mcp | `QRY-AdminGetUserDataExport`, `CMD-AdminSubmitCatalogBatch`, `QRY-AdminGetCatalogBatch`, `CMD-AdminExportAuditLog` | RNF-MCPBKO-SEG-001, RNF-MCPBKO-SEG-002, RNF-MCPBKO-MANUT-001 | ADR-0060, ADR-0062 | sem tela (API e MCP) |
-| RF-BKO-MCP-007 | Ver e desconectar clientes MCP | mcp, admin | `CMD-AdminDeactivateOperator`, `QRY-AdminListConnectedClients`, `CMD-AdminRevokeConnectedClient` | RNF-MCPBKO-SEG-001, RNF-MCPBKO-SEG-002, RNF-MCPBKO-MANUT-001 | ADR-0060, ADR-0062 | 9 Operadores |
+| RF-BKO-MCP-007 | Ver e desconectar clientes MCP | mcp, admin | `CMD-AdminDeactivateOperator`, `QRY-AdminListConnectedClients`, `CMD-AdminRevokeConnectedClient` | RNF-MCPBKO-SEG-001, RNF-MCPBKO-SEG-002, RNF-MCPBKO-MANUT-001 | ADR-0060, ADR-0062 | 9 Operadores, 10 MinhaConta |
 | RF-BKO-MCP-008 | Erros e limites claros para o cliente | mcp | todas as operações do catálogo administrativo (ex.: `QRY-AdminGetFamily`, `CMD-AdminBlockUser`) | RNF-MCPBKO-SEG-001, RNF-MCPBKO-SEG-002, RNF-MCPBKO-MANUT-001 | ADR-0060, ADR-0062 | sem tela (API e MCP) |
 
 #### Trilha de auditoria (`trilha-de-auditoria`)

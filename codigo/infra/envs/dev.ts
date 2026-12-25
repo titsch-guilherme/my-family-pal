@@ -1,4 +1,6 @@
+import { loadBucketName } from '../lib/platform/names.ts';
 import type { EnvConfig } from './_schema.ts';
+import { envVar, PLACEHOLDER_ACCOUNTS } from './_vars.ts';
 
 const origin = 'https://dev.my-family-pal.com';
 // Stopgap origin on Amplify Hosting (`mfp-dev-preview`) while CloudFront is blocked; drop it with that stack.
@@ -57,7 +59,8 @@ export const dev: EnvConfig = {
   // Prod keeps it hidden until each capability passes its own G0.
   // The Assistant is shown in dev before its model answers (DEC-1651): until then it says that it is unavailable
   // (07-devops/operacao §3.3).
-  webApp: { hiddenModules: [] },
+  // Tasks (module 08) stays hidden until all its screens and its service are there.
+  webApp: { hiddenModules: ['tasks'] },
   assistant: {
     throttle: { rate: 5, burst: 10 },
     // The cheapest Claude of today. Its reasoning would come out of the 1,000 tokens of an answer.
@@ -77,6 +80,7 @@ export const dev: EnvConfig = {
     instanceTypes: ['m6a.2xlarge', 'c7i.2xlarge', 'm7a.2xlarge', 'c7a.2xlarge'],
     tokenSecretName: 'mfp/dev/ci-runners/github-token',
   },
+  brandedFoods: { bucket: loadBucketName(envVar('MFP_AWS_ACCOUNT_SHARED', PLACEHOLDER_ACCOUNTS.shared)) },
   data: { retainOnDelete: false, pointInTimeRecovery: false, deletionProtection: false },
   observability: {
     logRetentionDays: 14,

@@ -7,7 +7,7 @@ import { RECIPE } from './recipe-helpers.ts';
 
 const setup = async () => {
   const { trail, writes } = recordedTrail();
-  const { ok, confirm, routes } = await makeAdminHarness(trail);
+  const { ok, confirm, routes } = await makeAdminHarness(undefined, trail);
   const { recipeId } = await ok<{ recipeId: string }>(PEOPLE.marina, 'CreateRecipe', RECIPE);
   await confirm('bia', 'AdminUpdateRecipe', { familyId: FAMILY, recipeId, name: 'Outra receita' });
   return { routes, writes };

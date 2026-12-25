@@ -24,7 +24,7 @@ describe('projector (SQS -> read table)', () => {
     expect(await t.read.get(FAMILY, 'TASK', 'S1')).toMatchObject({ version: 2, finished: true, title: 'S1' });
     expect((await t.board('guilherme')).body.days[0]?.members[0]?.progress).toEqual({ done: 1, total: 1 });
     expect(await t.container.project(event('mfp.health.GoalCreated.v1', {}))).toBe('ignored');
-    expect(await t.container.project(event('mfp.planner.RewardSaved.v1', { rewardId: 'R1' }))).toBe('ignored');
+    expect(await t.container.project(event('mfp.planner.EventCreated.v1', { eventId: 'E1' }))).toBe('ignored');
   });
 
   it('keeps the members from the identity events, in the order they joined', async () => {

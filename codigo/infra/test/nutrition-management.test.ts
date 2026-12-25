@@ -60,8 +60,17 @@ describe('management functions of the nutrition service', () => {
     const routes = Object.values(management.findResources('AWS::ApiGatewayV2::Route')).map((r) => r['Properties']);
     expect(routes.filter((r) => r.RouteKey.includes('/nutrition/')).map((r) => `${r.RouteKey} ${r.AuthorizationType}`).sort()).toEqual([
       'GET /api/nutrition/v1/queries/AdminGetBaseFood JWT',
+      'GET /api/nutrition/v1/queries/AdminGetCatalogBatch JWT',
+      'GET /api/nutrition/v1/queries/AdminListCatalogBatches JWT',
+      'GET /api/nutrition/v1/queries/AdminListFoodSuggestions JWT',
       'GET /api/nutrition/v1/queries/AdminSearchBaseFoods JWT',
       'GET /api/nutrition/v1/queries/{name} JWT',
+      'POST /api/nutrition/v1/commands/AdminApplyCatalogBatch JWT',
+      'POST /api/nutrition/v1/commands/AdminCreateCatalogBatchUpload JWT',
+      'POST /api/nutrition/v1/commands/AdminExportBaseFoods JWT',
+      'POST /api/nutrition/v1/commands/AdminReviewFoodSuggestions JWT',
+      'POST /api/nutrition/v1/commands/AdminSubmitCatalogBatch JWT',
+      'POST /api/nutrition/v1/commands/AdminUndoCatalogBatch JWT',
       'POST /api/nutrition/v1/commands/AdminUpdateBaseFood JWT',
       'POST /api/nutrition/v1/commands/{name} JWT',
     ]);
@@ -76,8 +85,8 @@ describe('management functions of the nutrition service', () => {
     expect(accessOf('AdminCommand', 'ReadTable')).toEqual([{ actions: ['dynamodb:GetItem'], keys: ['FAMILY#*'] }]);
   });
 
-  it('lets the queries only read the projections', () => {
-    expect(accessOf('AdminQuery', 'WriteTable')).toEqual([]);
+  it('lets the queries only read the projections and the shared catalog', () => {
+    expect(accessOf('AdminQuery', 'WriteTable')).toEqual([{ actions: ['dynamodb:GetItem', 'dynamodb:BatchGetItem', 'dynamodb:Query'], keys: ['CATALOG#*'] }]);
     expect(accessOf('AdminQuery', 'ReadTable').flatMap(({ actions }) => actions).filter((action) => /Put|Update|Delete|BatchWrite/.test(action))).toEqual([]);
   });
 

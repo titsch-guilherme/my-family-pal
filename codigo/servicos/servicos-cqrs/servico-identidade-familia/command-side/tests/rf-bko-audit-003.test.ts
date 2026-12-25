@@ -1,5 +1,5 @@
 // What the operators do in this service stays in the trail: records are only added, each with the day it expires.
-import { DEV_CLAIMS_HEADER, LOCAL_WEB_CLIENT, MemoryConfirmationStore, devClaims, headerClaims, localOperatorAccounts, recordedTrail, yearsKept } from '@mfp/admin-kit/local';
+import { DEV_CLAIMS_HEADER, LOCAL_WEB_CLIENT, MemoryCallCounter, MemoryConfirmationStore, MemoryConnectionStore, devClaims, headerClaims, localOperatorAccounts, recordedTrail, yearsKept } from '@mfp/admin-kit/local';
 import { Headers } from '@mfp/contracts';
 import { InMemoryIdempotencyStore } from '@mfp/service-kit/local';
 import { describe, expect, it } from 'vitest';
@@ -14,10 +14,12 @@ const setup = async () => {
   let seq = 0;
   const app = buildAdminApp({
     config: testConfig,
-    families: h.repo,
+    repo: h.repo,
+    sessions: { endSessions: async () => {} },
+    accesses: { listAccesses: async () => [] },
     reveals: { save: async () => undefined },
     idempotencyStore: new InMemoryIdempotencyStore(),
-    admin: { claims: headerClaims, operators: localOperatorAccounts, channels: { [LOCAL_WEB_CLIENT]: 'web' }, confirmations: new MemoryConfirmationStore(), trail, clock, ids: { next: () => `r${++seq}` } },
+    admin: { claims: headerClaims, operators: localOperatorAccounts, channels: { [LOCAL_WEB_CLIENT]: 'web' }, calls: new MemoryCallCounter(), confirmations: new MemoryConfirmationStore(), connections: new MemoryConnectionStore(), trail, clock, ids: { next: () => `r${++seq}` } },
   });
   const send = (body: object) =>
     app.inject({

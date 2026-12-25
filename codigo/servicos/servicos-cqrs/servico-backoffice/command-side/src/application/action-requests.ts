@@ -1,10 +1,11 @@
 import { reauthRequired, type AdminCommand, type Approval, type Clock, type ConfirmationStore, type Session } from '@mfp/admin-kit/core';
 import { NotFoundError } from '@mfp/service-kit/errors';
+import type { RegisteredClient } from '../ports/backoffice.ts';
 
 export interface ActionRequestDeps {
   readonly confirmations: ConfirmationStore;
-  /** Name of each MCP client registered in the pool, by app client. */
-  readonly clientNames: Readonly<Record<string, string>>;
+  /** MCP clients registered in the pool, by app client. */
+  readonly clients: Readonly<Record<string, RegisteredClient>>;
   readonly clock: Clock;
 }
 
@@ -26,7 +27,7 @@ const waiting = async ({ confirmations, clock }: ActionRequestDeps, requestId: s
   return { approval: found.approval, expiresAt: found.expiresAt };
 };
 
-const clientOf = ({ clientNames }: ActionRequestDeps, { clientId }: Approval): string => clientNames[clientId] ?? 'Cliente MCP';
+const clientOf = ({ clients }: ActionRequestDeps, { clientId }: Approval): string => clients[clientId]?.name ?? 'Cliente MCP';
 
 export const getActionRequest = (deps: ActionRequestDeps) => async ({ requestId }: ActionRequestInput, session: Session) => {
   const { approval, expiresAt } = await waiting(deps, requestId, session);

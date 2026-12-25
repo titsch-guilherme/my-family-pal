@@ -526,14 +526,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "9dacfde8a01f946e"
+        },
+        {
+          "rodada": "2026-12-24-r19",
+          "data": "2026-12-25",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "26b1949516f20804"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-24-r50",
-      "data": "2026-12-24",
+      "rodada": "2026-12-24-r19",
+      "data": "2026-12-25",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "9dacfde8a01f946e"
+      "hash": "26b1949516f20804"
     },
     "RF:RF-BKO-ACAO-001": {
       "tipo": "RF",
@@ -1306,14 +1314,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "0525737c5ad81810"
+        },
+        {
+          "rodada": "2026-12-24-r51",
+          "data": "2026-12-24",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "a26bacbf9a7f5054"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-13-r01",
-      "data": "2026-12-13",
+      "rodada": "2026-12-24-r51",
+      "data": "2026-12-24",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "0525737c5ad81810"
+      "hash": "a26bacbf9a7f5054"
     },
     "RF:RF-BKO-MCP-008": {
       "tipo": "RF",
@@ -1356,14 +1372,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "0c7e1abc3fd62394"
+        },
+        {
+          "rodada": "2026-12-24-r51",
+          "data": "2026-12-24",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "77549a06b1def4dd"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-24-r50",
+      "rodada": "2026-12-24-r51",
       "data": "2026-12-24",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "0c7e1abc3fd62394"
+      "hash": "77549a06b1def4dd"
     },
     "RF:RF-BKO-AUDIT-001": {
       "tipo": "RF",
@@ -1853,6 +1877,22 @@
           "hash": "28f70454ab3afdb9"
         },
         {
+          "rodada": "2026-12-24-r30",
+          "data": "2026-12-24",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "949a73f583a24f95"
+        },
+        {
+          "rodada": "2026-12-24-r31",
+          "data": "2026-12-24",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "edf16024bed7975d"
+        },
+        {
           "rodada": "2026-12-24-r40",
           "data": "2026-12-24",
           "revisor": "Guilherme",
@@ -1901,14 +1941,6 @@
           "hash": "722b2acc5bb7f26d",
           "hash_anterior": "c1119ea8cf920087",
           "feedback": "correção mecânica (DEC-054: soma de conteúdos já aprovados (DEC-1220)); DIV-1450"
-        },
-        {
-          "rodada": "2026-12-24-r30",
-          "data": "2026-12-24",
-          "revisor": "Guilherme",
-          "decisao": "aprovado",
-          "feedback": "",
-          "hash": "949a73f583a24f95"
         },
         {
           "rodada": "2026-12-24-r30",
@@ -2073,14 +2105,148 @@
           "hash": "f0b47fa347cacf2a",
           "hash_anterior": "1780f90a876e7051",
           "feedback": "correção mecânica (DEC-054: correção mecânica; os campos vêm da DEC-1403); DIV-1403"
+        },
+        {
+          "rodada": "2026-12-24-r50",
+          "data": "2026-12-24",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: soma de conteúdos já aprovados; forma de entrar pela DEC-1411",
+          "divergencias": [
+            "DIV-1404"
+          ],
+          "hash": "f4d5eeb98ee2838c",
+          "hash_anterior": "f0b47fa347cacf2a",
+          "feedback": "correção mecânica (DEC-054: soma de conteúdos já aprovados; forma de entrar pela DEC-1411); DIV-1404"
+        },
+        {
+          "rodada": "2026-12-24-r50",
+          "data": "2026-12-24",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: correção mecânica, sem escolha nova",
+          "divergencias": [
+            "DIV-1662"
+          ],
+          "hash": "3af8136d8042bf2b",
+          "hash_anterior": "f0b47fa347cacf2a",
+          "feedback": "correção mecânica (DEC-054: correção mecânica, sem escolha nova); DIV-1662"
+        },
+        {
+          "rodada": "2026-12-24-r51",
+          "data": "2026-12-24",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "67589f0a61ca931f"
+        },
+        {
+          "rodada": "2026-12-24-r51",
+          "data": "2026-12-24",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: soma de conteúdos já aprovados",
+          "divergencias": [
+            "DIV-1464"
+          ],
+          "hash": "41084cec38757979",
+          "hash_anterior": "67589f0a61ca931f",
+          "feedback": "correção mecânica (DEC-054: soma de conteúdos já aprovados); DIV-1464"
+        },
+        {
+          "rodada": "2026-12-24-r31",
+          "data": "2026-12-25",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: soma de exemplos aprovados em rodadas separadas",
+          "divergencias": [
+            "DIV-1421"
+          ],
+          "hash": "9e2343ee0df6375e",
+          "hash_anterior": "edf16024bed7975d",
+          "feedback": "correção mecânica (DEC-054: soma de exemplos aprovados em rodadas separadas); DIV-1421"
+        },
+        {
+          "rodada": "2026-12-24-r50",
+          "data": "2026-12-25",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: correção mecânica, sem escolha nova",
+          "divergencias": [
+            "DIV-1662"
+          ],
+          "hash": "6ccc9115acf2f635",
+          "hash_anterior": "f4d5eeb98ee2838c",
+          "feedback": "correção mecânica (DEC-054: correção mecânica, sem escolha nova); DIV-1662"
+        },
+        {
+          "rodada": "2026-12-24-r31",
+          "data": "2026-12-25",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: correção mecânica, sem escolha nova",
+          "divergencias": [
+            "DIV-1662"
+          ],
+          "hash": "2b547ad352fd718e",
+          "hash_anterior": "9e2343ee0df6375e",
+          "feedback": "correção mecânica (DEC-054: correção mecânica, sem escolha nova); DIV-1662"
+        },
+        {
+          "rodada": "2026-12-24-r50",
+          "data": "2026-12-25",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: soma de conteúdos já aprovados",
+          "divergencias": [
+            "DIV-1464"
+          ],
+          "hash": "d9cf4e79fe4df8fb",
+          "hash_anterior": "f0b47fa347cacf2a",
+          "feedback": "correção mecânica (DEC-054: soma de conteúdos já aprovados); DIV-1464"
+        },
+        {
+          "rodada": "2026-12-24-r31",
+          "data": "2026-12-25",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: soma de conteúdos já aprovados",
+          "divergencias": [
+            "DIV-1464"
+          ],
+          "hash": "f118a5904aaaa08e",
+          "hash_anterior": "9e2343ee0df6375e",
+          "feedback": "correção mecânica (DEC-054: soma de conteúdos já aprovados); DIV-1464"
+        },
+        {
+          "rodada": "2026-12-24-r31",
+          "data": "2026-12-25",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: soma de conteúdos já aprovados",
+          "divergencias": [
+            "DIV-1464"
+          ],
+          "hash": "d9628da02f4c8901",
+          "hash_anterior": "2b547ad352fd718e",
+          "feedback": "correção mecânica (DEC-054: soma de conteúdos já aprovados); DIV-1464"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-24-r50",
+      "rodada": "2026-12-24-r31",
       "data": "2026-12-24",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "f0b47fa347cacf2a"
+      "hash": "d9628da02f4c8901"
     },
     "ADR:ADR-0060": {
       "tipo": "ADR",
@@ -2190,14 +2356,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "002b982165b48090"
+        },
+        {
+          "rodada": "2026-12-24-r31",
+          "data": "2026-12-24",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "d881a67d8084a30d"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-24-r30",
+      "rodada": "2026-12-24-r31",
       "data": "2026-12-24",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "002b982165b48090",
+      "hash": "d881a67d8084a30d",
       "rfs_hash": {
         "RF-BKO-CATBASE-001": "ff00f281c394f69f",
         "RF-BKO-CATBASE-005": "d4020f4568e2fd9a",
@@ -2330,14 +2504,36 @@
           "hash": "734932175d52b998",
           "hash_anterior": "ab77f525dabdc9df",
           "feedback": "correção mecânica (DEC-054: correção mecânica; o app não guarda gênero e vale o texto do catálogo (DIV-017)); DIV-514"
+        },
+        {
+          "rodada": "2026-12-24-r20",
+          "data": "2026-12-24",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "4e2757084e685e56"
+        },
+        {
+          "rodada": "2026-12-24-r20",
+          "data": "2026-12-24",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: vale o RF-BKO-VISAO-002 aprovado",
+          "divergencias": [
+            "DIV-1405"
+          ],
+          "hash": "a0a5722aac7c3a15",
+          "hash_anterior": "4e2757084e685e56",
+          "feedback": "correção mecânica (DEC-054: vale o RF-BKO-VISAO-002 aprovado); DIV-1405"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-23-r08",
-      "data": "2026-12-23",
+      "rodada": "2026-12-24-r20",
+      "data": "2026-12-24",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "734932175d52b998",
+      "hash": "a0a5722aac7c3a15",
       "rfs_hash": {
         "RF-BKO-ACAO-002": "ba95e40c8354c8fa",
         "RF-BKO-ACAO-004": "63631d166e574876",
@@ -2386,14 +2582,22 @@
           "hash": "3391510ecc24e5e6",
           "hash_anterior": "34996b39d27aad57",
           "feedback": "correção mecânica (DEC-054: correção mecânica; o app não guarda gênero e vale o texto do catálogo (DIV-017)); DIV-514"
+        },
+        {
+          "rodada": "2026-12-24-r20",
+          "data": "2026-12-24",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "14dd3083115a4fa2"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-22-r07",
-      "data": "2026-12-22",
+      "rodada": "2026-12-24-r20",
+      "data": "2026-12-24",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "3391510ecc24e5e6",
+      "hash": "14dd3083115a4fa2",
       "rfs_hash": {
         "RF-BKO-ACAO-001": "2a2fb34b3f4f2e78",
         "RF-BKO-ACAO-003": "5eb152c7916f08c4",
@@ -2427,14 +2631,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "e1c189787c351640"
+        },
+        {
+          "rodada": "2026-12-24-r31",
+          "data": "2026-12-24",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "11d746c15108445d"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-24-r30",
+      "rodada": "2026-12-24-r31",
       "data": "2026-12-24",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "e1c189787c351640",
+      "hash": "11d746c15108445d",
       "rfs_hash": {
         "RF-BKO-CATBASE-002": "198cb25a1349020b",
         "RF-BKO-CATBASE-003": "dc55e612a3e8ddbd",
@@ -2485,6 +2697,20 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "6bb4d88ee2f47abd"
+        },
+        {
+          "rodada": "2026-12-24-r13",
+          "data": "2026-12-25",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-003: vale o RF aprovado (RF-BKO-MCP-007, r51)",
+          "divergencias": [
+            "DIV-1462"
+          ],
+          "hash": "6bb4d88ee2f47abd",
+          "hash_anterior": "6bb4d88ee2f47abd",
+          "feedback": "correção mecânica (DEC-003: vale o RF aprovado (RF-BKO-MCP-007, r51)); DIV-1462"
         }
       ],
       "decisao": "aprovado",
@@ -2497,7 +2723,7 @@
         "RF-BKO-ACESSO-006": "61d56dd08e95457f",
         "RF-BKO-ACESSO-007": "2057be0c627a7431",
         "RF-BKO-ACESSO-008": "8906e5e0a2f3d646",
-        "RF-BKO-MCP-007": "0525737c5ad81810"
+        "RF-BKO-MCP-007": "a26bacbf9a7f5054"
       }
     },
     "TELA:backoffice/Trilha": {
@@ -5201,6 +5427,512 @@
           "feedback": "correção mecânica (DEC-054: correção mecânica sem mudança de conteúdo aprovado); DIV-1207"
         },
         {
+          "rodada": "2026-12-24-r50",
+          "data": "2026-12-24",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: o merge junta duas versões aprovadas sem sobreposição",
+          "divergencias": [
+            "DIV-1344"
+          ],
+          "hash": "39437103125608fd",
+          "hash_anterior": "9a00f86fb17f1439",
+          "feedback": "correção mecânica (DEC-054: o merge junta duas versões aprovadas sem sobreposição); DIV-1344"
+        },
+        {
+          "rodada": "2026-12-24-r50",
+          "data": "2026-12-24",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: o merge junta duas versões aprovadas sem sobreposição",
+          "divergencias": [
+            "DIV-1344"
+          ],
+          "hash": "e7822b4ce04d9967",
+          "hash_anterior": "1b7579b2790f839c",
+          "feedback": "correção mecânica (DEC-054: o merge junta duas versões aprovadas sem sobreposição); DIV-1344"
+        },
+        {
+          "rodada": "2026-12-24-r50",
+          "data": "2026-12-24",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: o merge junta duas versões aprovadas sem sobreposição",
+          "divergencias": [
+            "DIV-1344"
+          ],
+          "hash": "f4b992bfadb3f997",
+          "hash_anterior": "19cb035a1e1b78ed",
+          "feedback": "correção mecânica (DEC-054: o merge junta duas versões aprovadas sem sobreposição); DIV-1344"
+        },
+        {
+          "rodada": "2026-12-24-r40",
+          "data": "2026-12-24",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: soma de conteúdos já aprovados",
+          "divergencias": [
+            "DIV-1533"
+          ],
+          "hash": "ae13cdbed9f1f83b",
+          "hash_anterior": "751d7439cf26e064",
+          "feedback": "correção mecânica (DEC-054: soma de conteúdos já aprovados); DIV-1533"
+        },
+        {
+          "rodada": "2026-12-24-r50",
+          "data": "2026-12-24",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: soma de conteúdos já aprovados",
+          "divergencias": [
+            "DIV-1533"
+          ],
+          "hash": "ee4434ee71766890",
+          "hash_anterior": "ed6fb1056cd7735c",
+          "feedback": "correção mecânica (DEC-054: soma de conteúdos já aprovados); DIV-1533"
+        },
+        {
+          "rodada": "2026-12-24-r50",
+          "data": "2026-12-24",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: soma de conteúdos já aprovados",
+          "divergencias": [
+            "DIV-1533"
+          ],
+          "hash": "e4eeed318177cbd7",
+          "hash_anterior": "8c47db89eab8c56d",
+          "feedback": "correção mecânica (DEC-054: soma de conteúdos já aprovados); DIV-1533"
+        },
+        {
+          "rodada": "2026-12-24-r50",
+          "data": "2026-12-24",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: soma de conteúdos já aprovados",
+          "divergencias": [
+            "DIV-1533"
+          ],
+          "hash": "673b331478dad8bf",
+          "hash_anterior": "782c84741f163c40",
+          "feedback": "correção mecânica (DEC-054: soma de conteúdos já aprovados); DIV-1533"
+        },
+        {
+          "rodada": "2026-12-24-r50",
+          "data": "2026-12-24",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: soma de conteúdos já aprovados",
+          "divergencias": [
+            "DIV-1533"
+          ],
+          "hash": "dfc9a5db0dc3e82b",
+          "hash_anterior": "9a00f86fb17f1439",
+          "feedback": "correção mecânica (DEC-054: soma de conteúdos já aprovados); DIV-1533"
+        },
+        {
+          "rodada": "2026-12-24-r50",
+          "data": "2026-12-24",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: soma de conteúdos já aprovados",
+          "divergencias": [
+            "DIV-1533"
+          ],
+          "hash": "3a4c37a2704efa72",
+          "hash_anterior": "19cb035a1e1b78ed",
+          "feedback": "correção mecânica (DEC-054: soma de conteúdos já aprovados); DIV-1533"
+        },
+        {
+          "rodada": "2026-12-24-r50",
+          "data": "2026-12-24",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: soma de conteúdos já aprovados",
+          "divergencias": [
+            "DIV-1533"
+          ],
+          "hash": "6ad55507b8012573",
+          "hash_anterior": "f4b992bfadb3f997",
+          "feedback": "correção mecânica (DEC-054: soma de conteúdos já aprovados); DIV-1533"
+        },
+        {
+          "rodada": "2026-12-24-r50",
+          "data": "2026-12-24",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: só o destino do texto muda, para o iPhone usar o texto já aprovado",
+          "divergencias": [
+            "DIV-1583"
+          ],
+          "hash": "25fd38932bbfacf7",
+          "hash_anterior": "ed6fb1056cd7735c",
+          "feedback": "correção mecânica (DEC-054: só o destino do texto muda, para o iPhone usar o texto já aprovado); DIV-1583"
+        },
+        {
+          "rodada": "2026-12-24-r50",
+          "data": "2026-12-24",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: só o destino do texto muda, para o iPhone usar o texto já aprovado",
+          "divergencias": [
+            "DIV-1583"
+          ],
+          "hash": "2232da3513531fe9",
+          "hash_anterior": "8c47db89eab8c56d",
+          "feedback": "correção mecânica (DEC-054: só o destino do texto muda, para o iPhone usar o texto já aprovado); DIV-1583"
+        },
+        {
+          "rodada": "2026-12-24-r50",
+          "data": "2026-12-24",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: só o destino do texto muda, para o iPhone usar o texto já aprovado",
+          "divergencias": [
+            "DIV-1583"
+          ],
+          "hash": "7ec532b9105949a8",
+          "hash_anterior": "13878ae6fc7522c4",
+          "feedback": "correção mecânica (DEC-054: só o destino do texto muda, para o iPhone usar o texto já aprovado); DIV-1583"
+        },
+        {
+          "rodada": "2026-12-24-r50",
+          "data": "2026-12-24",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: só o destino do texto muda, para o iPhone usar o texto já aprovado",
+          "divergencias": [
+            "DIV-1583"
+          ],
+          "hash": "febf0ab581d5f70a",
+          "hash_anterior": "1b7579b2790f839c",
+          "feedback": "correção mecânica (DEC-054: só o destino do texto muda, para o iPhone usar o texto já aprovado); DIV-1583"
+        },
+        {
+          "rodada": "2026-12-24-r50",
+          "data": "2026-12-24",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: só o destino do texto muda, para o iPhone usar o texto já aprovado",
+          "divergencias": [
+            "DIV-1583"
+          ],
+          "hash": "96454f78e15b2446",
+          "hash_anterior": "f4b992bfadb3f997",
+          "feedback": "correção mecânica (DEC-054: só o destino do texto muda, para o iPhone usar o texto já aprovado); DIV-1583"
+        },
+        {
+          "rodada": "2026-12-24-r50",
+          "data": "2026-12-24",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: só o destino do texto muda, para o iPhone usar o texto já aprovado",
+          "divergencias": [
+            "DIV-1583"
+          ],
+          "hash": "ed55aaa25b244c8f",
+          "hash_anterior": "6ad55507b8012573",
+          "feedback": "correção mecânica (DEC-054: só o destino do texto muda, para o iPhone usar o texto já aprovado); DIV-1583"
+        },
+        {
+          "rodada": "2026-12-24-r20",
+          "data": "2026-12-24",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "3c37a190d4f6d36e"
+        },
+        {
+          "rodada": "2026-12-24-r50",
+          "data": "2026-12-24",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: soma de conteúdos já aprovados; forma de entrar pela DEC-1411",
+          "divergencias": [
+            "DIV-1404"
+          ],
+          "hash": "b289c252f6a5738b",
+          "hash_anterior": "b60a15f7363970b0",
+          "feedback": "correção mecânica (DEC-054: soma de conteúdos já aprovados; forma de entrar pela DEC-1411); DIV-1404"
+        },
+        {
+          "rodada": "2026-12-24-r50",
+          "data": "2026-12-24",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: soma de conteúdos já aprovados",
+          "divergencias": [
+            "DIV-1404"
+          ],
+          "hash": "5cad7bdac8b96a39",
+          "hash_anterior": "19cb035a1e1b78ed",
+          "feedback": "correção mecânica (DEC-054: soma de conteúdos já aprovados); DIV-1404"
+        },
+        {
+          "rodada": "2026-12-24-r50",
+          "data": "2026-12-24",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: soma de conteúdos já aprovados",
+          "divergencias": [
+            "DIV-1404"
+          ],
+          "hash": "4fabac9286050724",
+          "hash_anterior": "f4b992bfadb3f997",
+          "feedback": "correção mecânica (DEC-054: soma de conteúdos já aprovados); DIV-1404"
+        },
+        {
+          "rodada": "2026-12-24-r50",
+          "data": "2026-12-24",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: vale o RF aprovado",
+          "divergencias": [
+            "DIV-1550"
+          ],
+          "hash": "be55ce03752674ba",
+          "hash_anterior": "1b7579b2790f839c",
+          "feedback": "correção mecânica (DEC-054: vale o RF aprovado); DIV-1550"
+        },
+        {
+          "rodada": "2026-12-24-r50",
+          "data": "2026-12-24",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: vale o RF aprovado",
+          "divergencias": [
+            "DIV-1550"
+          ],
+          "hash": "fa72bedd4a061a4d",
+          "hash_anterior": "b60a15f7363970b0",
+          "feedback": "correção mecânica (DEC-054: vale o RF aprovado); DIV-1550"
+        },
+        {
+          "rodada": "2026-12-24-r50",
+          "data": "2026-12-24",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: vale o RF aprovado",
+          "divergencias": [
+            "DIV-1550"
+          ],
+          "hash": "fb58be67af0fe363",
+          "hash_anterior": "6ad55507b8012573",
+          "feedback": "correção mecânica (DEC-054: vale o RF aprovado); DIV-1550"
+        },
+        {
+          "rodada": "2026-12-24-r50",
+          "data": "2026-12-24",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: vale o RF aprovado",
+          "divergencias": [
+            "DIV-1550"
+          ],
+          "hash": "538b3aacbd0a8d26",
+          "hash_anterior": "ed55aaa25b244c8f",
+          "feedback": "correção mecânica (DEC-054: vale o RF aprovado); DIV-1550"
+        },
+        {
+          "rodada": "2026-12-24-r50",
+          "data": "2026-12-24",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: texto já aprovado (r23 do 02) ganha o destino android:foods; nenhum texto muda",
+          "divergencias": [
+            "DIV-1720"
+          ],
+          "hash": "962c41fb4d3a99d4",
+          "hash_anterior": "d6171d269a68a464",
+          "feedback": "correção mecânica (DEC-054: texto já aprovado (r23 do 02) ganha o destino android:foods; nenhum texto muda); DIV-1720"
+        },
+        {
+          "rodada": "2026-12-24-r50",
+          "data": "2026-12-24",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: texto já aprovado (r23 do 02) ganha o destino android:foods; nenhum texto muda",
+          "divergencias": [
+            "DIV-1720"
+          ],
+          "hash": "b9002d96270a6be9",
+          "hash_anterior": "9a00f86fb17f1439",
+          "feedback": "correção mecânica (DEC-054: texto já aprovado (r23 do 02) ganha o destino android:foods; nenhum texto muda); DIV-1720"
+        },
+        {
+          "rodada": "2026-12-24-r50",
+          "data": "2026-12-24",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: texto já aprovado (r23 do 02) ganha o destino android:foods; nenhum texto muda",
+          "divergencias": [
+            "DIV-1720"
+          ],
+          "hash": "f077c8980eb1b27c",
+          "hash_anterior": "1b7579b2790f839c",
+          "feedback": "correção mecânica (DEC-054: texto já aprovado (r23 do 02) ganha o destino android:foods; nenhum texto muda); DIV-1720"
+        },
+        {
+          "rodada": "2026-12-24-r51",
+          "data": "2026-12-24",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "0877e37b47c6409e"
+        },
+        {
+          "rodada": "2026-12-24-r51",
+          "data": "2026-12-24",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: soma de conteúdos já aprovados",
+          "divergencias": [
+            "DIV-1464"
+          ],
+          "hash": "fd91d4c9c3639b1b",
+          "hash_anterior": "0877e37b47c6409e",
+          "feedback": "correção mecânica (DEC-054: soma de conteúdos já aprovados); DIV-1464"
+        },
+        {
+          "rodada": "2026-12-24-r51",
+          "data": "2026-12-24",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: soma de conteúdos já aprovados",
+          "divergencias": [
+            "DIV-1464"
+          ],
+          "hash": "a1e177a2e5fccde2",
+          "hash_anterior": "fd91d4c9c3639b1b",
+          "feedback": "correção mecânica (DEC-054: soma de conteúdos já aprovados); DIV-1464"
+        },
+        {
+          "rodada": "2026-12-24-r51",
+          "data": "2026-12-24",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: soma de conteúdos já aprovados",
+          "divergencias": [
+            "DIV-1464"
+          ],
+          "hash": "1860546f6ca1b3a6",
+          "hash_anterior": "a1e177a2e5fccde2",
+          "feedback": "correção mecânica (DEC-054: soma de conteúdos já aprovados); DIV-1464"
+        },
+        {
+          "rodada": "2026-12-24-r50",
+          "data": "2026-12-24",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-1673: textos dos alimentos do dia a dia, aprovados na r23 do 02 pelo Guilherme em 2026-12-24",
+          "divergencias": [
+            "DIV-1670"
+          ],
+          "hash": "0e790e1acb44bacd",
+          "hash_anterior": "d6171d269a68a464",
+          "feedback": "correção mecânica (DEC-1673: textos dos alimentos do dia a dia, aprovados na r23 do 02 pelo Guilherme em 2026-12-24); DIV-1670"
+        },
+        {
+          "rodada": "2026-12-24-r40",
+          "data": "2026-12-24",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: um texto já aprovado ganhou destinos do iPhone, como pede a RN-APP-DADOS-007; nenhum texto mudou",
+          "divergencias": [
+            "DIV-1602"
+          ],
+          "hash": "9eec3f1cedfca060",
+          "hash_anterior": "1343c89c9bf038f9",
+          "feedback": "correção mecânica (DEC-054: um texto já aprovado ganhou destinos do iPhone, como pede a RN-APP-DADOS-007; nenhum texto mudou); DIV-1602"
+        },
+        {
+          "rodada": "2026-12-24-r40",
+          "data": "2026-12-24",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: um texto já aprovado ganhou destinos do iPhone, como pede a RN-APP-DADOS-007; nenhum texto mudou",
+          "divergencias": [
+            "DIV-1602"
+          ],
+          "hash": "9eec3f1cedfca060",
+          "hash_anterior": "6cb3ed8ffaab8be1",
+          "feedback": "correção mecânica (DEC-054: um texto já aprovado ganhou destinos do iPhone, como pede a RN-APP-DADOS-007; nenhum texto mudou); DIV-1602"
+        },
+        {
+          "rodada": "2026-12-24-r50",
+          "data": "2026-12-24",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: textos do esqueleto no iPhone, com os destinos que os três apps já usam",
+          "divergencias": [
+            "DIV-1602"
+          ],
+          "hash": "c2bd460c240987ee",
+          "hash_anterior": "f4b992bfadb3f997",
+          "feedback": "correção mecânica (DEC-054: textos do esqueleto no iPhone, com os destinos que os três apps já usam); DIV-1602"
+        },
+        {
+          "rodada": "2026-12-24-r50",
+          "data": "2026-12-25",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: soma de conteúdos já aprovados",
+          "divergencias": [
+            "DIV-1404"
+          ],
+          "hash": "058a6e756f0b604f",
+          "hash_anterior": "ed55aaa25b244c8f",
+          "feedback": "correção mecânica (DEC-054: soma de conteúdos já aprovados); DIV-1404"
+        },
+        {
+          "rodada": "2026-12-24-r50",
+          "data": "2026-12-25",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: vale o RF aprovado",
+          "divergencias": [
+            "DIV-1550"
+          ],
+          "hash": "f2644a5d6b7d966b",
+          "hash_anterior": "058a6e756f0b604f",
+          "feedback": "correção mecânica (DEC-054: vale o RF aprovado); DIV-1550"
+        },
+        {
           "rodada": "2026-12-24-r17",
           "data": "2026-12-24",
           "revisor": "Coordenador do projeto, por delegação do Guilherme",
@@ -5235,6 +5967,216 @@
           "hash": "2b9f20fde362c1bb",
           "hash_anterior": "19cb035a1e1b78ed",
           "feedback": "correção mecânica (DEC-054: soma de conteúdos já aprovados na r17 e nos outros módulos, nenhum texto novo); DIV-1210"
+        },
+        {
+          "rodada": "2026-12-24-r50",
+          "data": "2026-12-24",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: correção mecânica, sem decisão nova; os textos vêm da DEC-1210 e da main",
+          "divergencias": [
+            "DIV-1210"
+          ],
+          "hash": "3cb9fb030f867901",
+          "hash_anterior": "ed55aaa25b244c8f",
+          "feedback": "correção mecânica (DEC-054: correção mecânica, sem decisão nova; os textos vêm da DEC-1210 e da main); DIV-1210"
+        },
+        {
+          "rodada": "2026-12-24-r50",
+          "data": "2026-12-25",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: texto já aprovado (r23 do 02) ganha o destino android:foods; nenhum texto muda",
+          "divergencias": [
+            "DIV-1720"
+          ],
+          "hash": "c77f178724b5cbae",
+          "hash_anterior": "f2644a5d6b7d966b",
+          "feedback": "correção mecânica (DEC-054: texto já aprovado (r23 do 02) ganha o destino android:foods; nenhum texto muda); DIV-1720"
+        },
+        {
+          "rodada": "2026-12-24-r50",
+          "data": "2026-12-25",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: soma de conteúdos já aprovados",
+          "divergencias": [
+            "DIV-1464"
+          ],
+          "hash": "ebd81d48295c1354",
+          "hash_anterior": "ed55aaa25b244c8f",
+          "feedback": "correção mecânica (DEC-054: soma de conteúdos já aprovados); DIV-1464"
+        },
+        {
+          "rodada": "2026-12-24-r50",
+          "data": "2026-12-25",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: soma de conteúdos já aprovados",
+          "divergencias": [
+            "DIV-1464"
+          ],
+          "hash": "0db9addb2b85f46d",
+          "hash_anterior": "f2644a5d6b7d966b",
+          "feedback": "correção mecânica (DEC-054: soma de conteúdos já aprovados); DIV-1464"
+        },
+        {
+          "rodada": "2026-12-24-r50",
+          "data": "2026-12-25",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: soma de conteúdos já aprovados",
+          "divergencias": [
+            "DIV-1464"
+          ],
+          "hash": "52069a17ec1c0eb8",
+          "hash_anterior": "c77f178724b5cbae",
+          "feedback": "correção mecânica (DEC-054: soma de conteúdos já aprovados); DIV-1464"
+        },
+        {
+          "rodada": "2026-12-24-r50",
+          "data": "2026-12-25",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-1673: textos dos alimentos do dia a dia, aprovados na r23 do 02 pelo Guilherme em 2026-12-24",
+          "divergencias": [
+            "DIV-1670"
+          ],
+          "hash": "27e611922ec0da18",
+          "hash_anterior": "058a6e756f0b604f",
+          "feedback": "correção mecânica (DEC-1673: textos dos alimentos do dia a dia, aprovados na r23 do 02 pelo Guilherme em 2026-12-24); DIV-1670"
+        },
+        {
+          "rodada": "2026-12-24-r50",
+          "data": "2026-12-25",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-1673: textos dos alimentos do dia a dia, aprovados na r23 do 02 pelo Guilherme em 2026-12-24",
+          "divergencias": [
+            "DIV-1670"
+          ],
+          "hash": "603ff2d51cc3cd05",
+          "hash_anterior": "f2644a5d6b7d966b",
+          "feedback": "correção mecânica (DEC-1673: textos dos alimentos do dia a dia, aprovados na r23 do 02 pelo Guilherme em 2026-12-24); DIV-1670"
+        },
+        {
+          "rodada": "2026-12-24-r50",
+          "data": "2026-12-25",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: soma de textos já aprovados dos dois lados (os do dia a dia, na r23 do 02, e os da main)",
+          "divergencias": [
+            "DIV-1672"
+          ],
+          "hash": "4c05ec10761fb8b5",
+          "hash_anterior": "c77f178724b5cbae",
+          "feedback": "correção mecânica (DEC-054: soma de textos já aprovados dos dois lados (os do dia a dia, na r23 do 02, e os da main)); DIV-1672"
+        },
+        {
+          "rodada": "2026-12-24-r50",
+          "data": "2026-12-25",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: soma de textos já aprovados dos dois lados (os do dia a dia, na r23 do 02, e os da main)",
+          "divergencias": [
+            "DIV-1672"
+          ],
+          "hash": "d5c85b8443c1955c",
+          "hash_anterior": "52069a17ec1c0eb8",
+          "feedback": "correção mecânica (DEC-054: soma de textos já aprovados dos dois lados (os do dia a dia, na r23 do 02, e os da main)); DIV-1672"
+        },
+        {
+          "rodada": "2026-12-24-r50",
+          "data": "2026-12-25",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: textos do esqueleto no iPhone, com os destinos que os três apps já usam",
+          "divergencias": [
+            "DIV-1602"
+          ],
+          "hash": "1f1d41cd52fe3395",
+          "hash_anterior": "ed55aaa25b244c8f",
+          "feedback": "correção mecânica (DEC-054: textos do esqueleto no iPhone, com os destinos que os três apps já usam); DIV-1602"
+        },
+        {
+          "rodada": "2026-12-24-r50",
+          "data": "2026-12-25",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: um texto já aprovado ganhou destinos do iPhone, como pede a RN-APP-DADOS-007; nenhum texto mudou",
+          "divergencias": [
+            "DIV-1602"
+          ],
+          "hash": "7298e5b6af597fec",
+          "hash_anterior": "f2644a5d6b7d966b",
+          "feedback": "correção mecânica (DEC-054: um texto já aprovado ganhou destinos do iPhone, como pede a RN-APP-DADOS-007; nenhum texto mudou); DIV-1602"
+        },
+        {
+          "rodada": "2026-12-24-r50",
+          "data": "2026-12-25",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: um texto já aprovado ganhou destinos do iPhone, como pede a RN-APP-DADOS-007; nenhum texto mudou",
+          "divergencias": [
+            "DIV-1602"
+          ],
+          "hash": "f6a46cff4ec897f1",
+          "hash_anterior": "d5c85b8443c1955c",
+          "feedback": "correção mecânica (DEC-054: um texto já aprovado ganhou destinos do iPhone, como pede a RN-APP-DADOS-007; nenhum texto mudou); DIV-1602"
+        },
+        {
+          "rodada": "2026-12-24-r50",
+          "data": "2026-12-25",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: correção mecânica, sem decisão nova; os textos vêm da DEC-1210 e da main",
+          "divergencias": [
+            "DIV-1210"
+          ],
+          "hash": "e0f8e163bcb032fc",
+          "hash_anterior": "f2644a5d6b7d966b",
+          "feedback": "correção mecânica (DEC-054: correção mecânica, sem decisão nova; os textos vêm da DEC-1210 e da main); DIV-1210"
+        },
+        {
+          "rodada": "2026-12-24-r50",
+          "data": "2026-12-25",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: correção mecânica, sem decisão nova; os textos vêm da DEC-1210 e da main",
+          "divergencias": [
+            "DIV-1210"
+          ],
+          "hash": "ceeed405bd016f68",
+          "hash_anterior": "52069a17ec1c0eb8",
+          "feedback": "correção mecânica (DEC-054: correção mecânica, sem decisão nova; os textos vêm da DEC-1210 e da main); DIV-1210"
+        },
+        {
+          "rodada": "2026-12-24-r50",
+          "data": "2026-12-25",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: junção com a main, cada texto mudou de um lado só",
+          "divergencias": [
+            "DIV-1210"
+          ],
+          "hash": "854aba11246f945c",
+          "hash_anterior": "f6a46cff4ec897f1",
+          "feedback": "correção mecânica (DEC-054: junção com a main, cada texto mudou de um lado só); DIV-1210"
         }
       ],
       "decisao": "aprovado",
@@ -5242,7 +6184,7 @@
       "data": "2026-12-24",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "2b9f20fde362c1bb"
+      "hash": "854aba11246f945c"
     },
     "CT:RF-BKO-MCPMEM-001": {
       "tipo": "CT",
@@ -5377,6 +6319,31 @@
       "revisor": "Guilherme",
       "feedback": "",
       "hash": "43feedff652da16f"
+    },
+    "TELA:backoffice/MinhaConta": {
+      "tipo": "TELA",
+      "id": "backoffice/MinhaConta",
+      "titulo": "10. Minha conta",
+      "historico": [
+        {
+          "rodada": "2026-12-24-r51",
+          "data": "2026-12-24",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "271d5a871d7e6978"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-24-r51",
+      "data": "2026-12-24",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "271d5a871d7e6978",
+      "rfs_hash": {
+        "RF-BKO-ACESSO-003": "605d34abeed69383",
+        "RF-BKO-MCP-007": "a26bacbf9a7f5054"
+      }
     }
   },
   "rodadas": [
@@ -5657,6 +6624,20 @@
       }
     },
     {
+      "rodada": "2026-12-24-r20",
+      "gerada_em": "2026-12-24T11:41:02",
+      "itens": 194,
+      "registrada_em": "2026-12-24T11:44:11",
+      "revisor": "Guilherme",
+      "aprovados": 3,
+      "rejeitados": 0,
+      "pendentes": 0,
+      "propagado": {
+        "em": "2026-12-24T11:44:11",
+        "confirmado_por": "Guilherme, chat do projeto (\"R20 aprovado\"), 2026-12-24 11:42 UTC"
+      }
+    },
+    {
       "rodada": "2026-12-24-r50",
       "gerada_em": "2026-12-24T11:37:13",
       "itens": 194,
@@ -5674,7 +6655,39 @@
       "rodada": "2026-12-24-r19",
       "gerada_em": "2026-12-24T21:52:01",
       "itens": 194,
-      "registrada_em": null
+      "registrada_em": "2026-12-25T01:31:14",
+      "revisor": "Guilherme",
+      "aprovados": 1,
+      "rejeitados": 0,
+      "pendentes": 0
+    },
+    {
+      "rodada": "2026-12-24-r51",
+      "gerada_em": "2026-12-24T11:56:53",
+      "itens": 195,
+      "registrada_em": "2026-12-24T11:57:56",
+      "revisor": "Guilherme",
+      "aprovados": 5,
+      "rejeitados": 0,
+      "pendentes": 0,
+      "propagado": {
+        "em": "2026-12-24T11:57:56",
+        "confirmado_por": "Guilherme, cartão da r51 na thread \"Implementar o servidor MCP do backoffice\", 2026-12-24 11:57 UTC"
+      }
+    },
+    {
+      "rodada": "2026-12-24-r31",
+      "gerada_em": "2026-12-24T12:06:36",
+      "itens": 191,
+      "registrada_em": "2026-12-24T12:14:24",
+      "revisor": "Guilherme",
+      "aprovados": 3,
+      "rejeitados": 0,
+      "pendentes": 0,
+      "propagado": {
+        "em": "2026-12-24T12:14:24",
+        "confirmado_por": "Guilherme, cartão da r31, 2026-12-24 12:12 UTC"
+      }
     }
   ],
   "auditorias": [

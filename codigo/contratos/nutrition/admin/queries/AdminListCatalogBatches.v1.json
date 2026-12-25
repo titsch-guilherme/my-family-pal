@@ -191,7 +191,8 @@
                   },
                   "valid": {
                     "type": "integer",
-                    "minimum": 0
+                    "minimum": 0,
+                    "description": "Linhas que mudam o catálogo ao aplicar: não inclui as sem mudança nem as inválidas."
                   },
                   "invalid": {
                     "type": "integer",
@@ -215,7 +216,8 @@
                   },
                   "skipped": {
                     "type": "integer",
-                    "minimum": 0
+                    "minimum": 0,
+                    "description": "Linhas que ficaram de fora: item alterado depois da prévia ou, no desfazer, depois do lote."
                   }
                 },
                 "required": [

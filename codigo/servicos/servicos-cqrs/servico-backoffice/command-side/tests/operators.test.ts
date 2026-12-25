@@ -52,7 +52,7 @@ describe('managing operators (RF-BKO-ACESSO-006)', () => {
     const api = await makeApi();
     expect((await api.query('bia', 'AdminGetMyOperator')).statusCode).toBe(200);
     const before = api.trail.records.filter((r) => r.operatorId === 'bia').length;
-    expect((await api.confirm('rafa', 'AdminDeactivateOperator', { operatorId: 'bia', reason: REASON })).json().result).toEqual({ revokedClients: 0 });
+    expect((await api.confirm('rafa', 'AdminDeactivateOperator', { operatorId: 'bia', reason: REASON })).json().result).toEqual({ revokedClients: 1 });
     expect(api.operators.signedOut).toEqual(['bia']);
     const refused = await api.query('bia', 'AdminGetMyOperator');
     expect([refused.statusCode, refused.json().code]).toEqual([403, 'operator_inactive']);
@@ -149,6 +149,21 @@ describe('session', () => {
     expect((await mine({ claims })).operator.factors.passkeys).toBe(1);
   });
 
+  it.each([
+    ['AdminResetOperatorFactors', { operatorId: 'bia', reason: REASON }],
+    ['AdminInviteOperator', { ...invitation, email: 'bia@my-family-pal.com', name: 'Bia' }],
+  ])('[RF-BKO-ACESSO-002] C01 forgets the passkeys of the account replaced by %s: the AI client waits for a new one (DEC-1210)', async (command, body) => {
+    const api = await makeApi();
+    await api.query('bia', 'AdminGetMyOperator');
+    if (command === 'AdminInviteOperator') await api.confirm('rafa', 'AdminDeactivateOperator', { operatorId: 'bia', reason: REASON });
+    expect((await api.confirm('rafa', command, body)).statusCode).toBe(200);
+    // First access with the password and the code, skipping the passkey, and straight to the AI client.
+    const invited = await api.operator('bia');
+    api.operators.ofAccount = async () => ({ ...invited, status: 'active', totp: true });
+    const { operator } = (await api.query('bia', 'AdminGetMyOperator', { claims: { client_id: LOCAL_MCP_CLIENT, amr: '[pwd otp mfa]', origin_jti: 'bia-new-account' } })).json();
+    expect(operator).toMatchObject({ status: 'active', factors: { passkeys: 0 } });
+  });
+
   it('RF-BKO-ACESSO-005 C02 asks for a new sign-in after 8 hours', async () => {
     const api = await makeApi();
     expect((await api.query('bia', 'AdminGetMyOperator', { signedInAgo: 8 * HOUR - 1000 })).statusCode).toBe(200);
@@ -166,8 +181,10 @@ describe('session', () => {
 
   it('RF-BKO-ACESSO-003 C04 signs the operator out of every device and client', async () => {
     const api = await makeApi();
-    expect((await api.confirm('bia', 'AdminSignOutEverywhere', {})).statusCode).toBe(200);
+    expect((await api.confirm('bia', 'AdminSignOutEverywhere', {})).json().result).toEqual({ revokedClients: 1 });
     expect(api.operators.signedOut).toEqual(['bia']);
+    // The access token still has minutes left, and no longer opens the session.
+    expect((await api.query('bia', 'AdminGetMyOperator')).statusCode).toBe(401);
   });
 });
 

@@ -1,5 +1,6 @@
-import type { AuditRecord, Session } from '@mfp/admin-kit/core';
 import { S3Client } from '@aws-sdk/client-s3';
+import type { AuditRecord, Session } from '@mfp/admin-kit/core';
+import { MemoryConnectionStore } from '@mfp/admin-kit/local';
 import { describe, expect, it } from 'vitest';
 import { CognitoOperatorDirectory } from '../src/adapters/outbound/cognito/cognito-operator-directory.ts';
 import { CognitoPasskeyCounter } from '../src/adapters/outbound/cognito/cognito-passkey-counter.ts';
@@ -180,8 +181,8 @@ describe('operators in Cognito', () => {
     const admin = { email: 'rafa@my-family-pal.com', name: 'Rafa', roles: ['platform-admin'] as const };
     await operators.resetFactors(await operators.invite(admin));
     (users.get('sub-2') as User).status = 'CONFIRMED';
-    const { adminLock } = createDynamoControlStores(fakeDynamo().client, 'control');
-    const command = deactivateOperator({ operators, adminLock });
+    const { adminLock, activity } = createDynamoControlStores(fakeDynamo().client, 'control');
+    const command = deactivateOperator({ operators, adminLock, activity, connections: new MemoryConnectionStore(), clock: { now: () => START } });
     const execute = (body: { operatorId: string }) => command.execute(body, { operator: admin } as unknown as Session, {} as never);
     await expect(execute({ operatorId: 'sub-1' })).rejects.toMatchObject({ code: 'last_platform_admin' });
     for (const operatorId of ['sub-2', admin.email]) await expect(execute({ operatorId })).rejects.toMatchObject({ code: 'operator_not_found' });
@@ -218,6 +219,7 @@ const fakeDynamo = () => {
           return {};
         }
         if (constructor.name === 'UpdateCommand') {
+          if (input.ConditionExpression === 'attribute_exists(PK)' && !saved) throw failed();
           const changes = String(input.UpdateExpression).replace('SET ', '').split(', ').map((change) => change.split(' = ') as [string, string]);
           items.set(pk, { ...item, ...saved, ...Object.fromEntries(changes.map(([name, value]) => [name, values[value]])) });
           return {};
@@ -259,6 +261,8 @@ describe('control table', () => {
     await activity.note('bia', { lastAccessAt: START, passkeys: 2 });
     await activity.note('bia', { lastAccessAt: later(1000) });
     expect(await activity.get('bia')).toEqual({ lastAccessAt: later(1000), passkeys: 2 });
+    for (const operatorId of ['bia', 'caio']) await activity.forgetPasskeys(operatorId);
+    expect(await activity.get('bia')).toEqual({ lastAccessAt: later(1000), passkeys: 0 });
     expect(await activity.get('caio')).toBeUndefined();
     const record = { scope: 'bia', key: 'k', operation: 'X', fingerprint: 'f', status: 200, body: {}, createdAt: START.toISOString(), expiresAt: START.getTime() / 1000 + 60 };
     await idempotency.save(record);
@@ -296,7 +300,7 @@ describe('trail in DynamoDB', () => {
     return { client, items, queries };
   };
   const record = (id: string, msAgo: number): AuditRecord => ({
-    id, at: new Date(START.getTime() - msAgo), operatorId: 'bia', roles: ['support'], channel: 'web', clientId: 'c', operation: 'AdminGetUser', result: 'done', correlationId: id,
+    id, at: new Date(START.getTime() - msAgo), operatorId: 'bia', roles: ['support'], channel: 'web', clientId: 'c', operation: 'AdminGetUser', familyId: 'fam', result: 'done', correlationId: id,
   });
 
   it('RF-BKO-AUDIT-002 C01: reads what was written, newest first, across days and pages, both ends included', async () => {

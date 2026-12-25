@@ -1,5 +1,5 @@
 // What the operators do in this service stays in the trail: records are only added, each with the day it expires.
-import { DEV_CLAIMS_HEADER, LOCAL_WEB_CLIENT, MemoryConfirmationStore, devClaims, headerClaims, localOperatorAccounts, recordedTrail, yearsKept } from '@mfp/admin-kit/local';
+import { DEV_CLAIMS_HEADER, LOCAL_WEB_CLIENT, MemoryCallCounter, MemoryConfirmationStore, MemoryConnectionStore, devClaims, headerClaims, localOperatorAccounts, recordedTrail, yearsKept } from '@mfp/admin-kit/local';
 import { describe, expect, it } from 'vitest';
 import { buildAdminApp } from '../src/main/admin-app.ts';
 import { FAMILY, makeHarness, queryUrl, testConfig } from './helpers.ts';
@@ -11,7 +11,7 @@ const setup = async () => {
   const app = buildAdminApp({
     config: testConfig,
     read,
-    admin: { claims: headerClaims, operators: localOperatorAccounts, channels: { [LOCAL_WEB_CLIENT]: 'web' }, confirmations: new MemoryConfirmationStore(), trail, clock, ids: { next: () => `r${++seq}` } },
+    admin: { claims: headerClaims, operators: localOperatorAccounts, channels: { [LOCAL_WEB_CLIENT]: 'web' }, calls: new MemoryCallCounter(), confirmations: new MemoryConfirmationStore(), connections: new MemoryConnectionStore(), trail, clock, ids: { next: () => `r${++seq}` } },
   });
   await app.inject({
     url: `${queryUrl('AdminGetMemberData')}?${new URLSearchParams({ familyId: FAMILY, memberId: 'marina' })}`,

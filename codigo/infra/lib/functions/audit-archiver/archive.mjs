@@ -14,7 +14,7 @@ const decode = (value) => {
 
 const copy = async (put, { dynamodb }) => {
   // The rest of the item is the record; these are of the table.
-  const { PK: _day, SK: _order, expiresAt: _expiry, ...record } = decode({ M: dynamodb.NewImage });
+  const { PK: _day, SK: _order, about: _index, expiresAt: _expiry, ...record } = decode({ M: dynamodb.NewImage });
   try {
     await put({
       Key: `${record.at.slice(0, 10).replaceAll('-', '/')}/${record.at}-${record.id}.json`,

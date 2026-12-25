@@ -1,6 +1,6 @@
 import { randomUUID } from 'node:crypto';
 import { DeleteCommand, GetCommand, PutCommand, UpdateCommand, type GetCommandOutput } from '@aws-sdk/lib-dynamodb';
-import { DynamoConfirmationStore, type AwsClientLike } from '@mfp/admin-kit/aws';
+import { DynamoCallCounter, DynamoConfirmationStore, DynamoConnectionStore, type AwsClientLike } from '@mfp/admin-kit/aws';
 import type { IdempotencyRecord } from '@mfp/service-kit';
 import { ConflictError } from '@mfp/service-kit/errors';
 import type { ControlStores } from '../../../ports/backoffice.ts';
@@ -12,7 +12,7 @@ const seconds = (date: Date): number => Math.floor(date.getTime() / 1000);
 const conditionFailed = (error: unknown): boolean => error instanceof Error && error.name === 'ConditionalCheckFailedException';
 
 /**
- * Table `mfp-<env>-backoffice-control`: the state of the management API itself (confirmations, idempotency, last access and
+ * Table `mfp-<env>-backoffice-control`: the state of the management API itself (confirmations, calls of each operator, idempotency, last access and
  * the lock of the administrators). `expiresAt` is the TTL, in seconds; the conditions check it too, because DynamoDB
  * deletes late.
  */
@@ -37,8 +37,26 @@ export const createDynamoControlStores = (client: AwsClientLike, table: string, 
           }),
         );
       },
+      async forgetPasskeys(operatorId) {
+        try {
+          await client.send(
+            new UpdateCommand({
+              TableName: table,
+              Key: { PK: `ACTIVITY#${operatorId}` },
+              UpdateExpression: 'SET passkeys = :none',
+              // Who never opened a session has nothing noted, and an item without the last access would be broken.
+              ConditionExpression: 'attribute_exists(PK)',
+              ExpressionAttributeValues: { ':none': 0 },
+            }),
+          );
+        } catch (error) {
+          if (!conditionFailed(error)) throw error;
+        }
+      },
     },
+    calls: new DynamoCallCounter(client, table),
     confirmations: new DynamoConfirmationStore(client, table),
+    connections: new DynamoConnectionStore(client, table),
     adminLock: {
       async run(work) {
         const key = { PK: 'LOCK#admins' };

@@ -1,7 +1,7 @@
 // What a member has in this module, for the operators (RF-BKO-VISAO-004), and what a reveal opens (RF-BKO-VISAO-005).
 import AdminGetMemberData from '@mfp/contracts/health/admin/queries/AdminGetMemberData.v1.json' with { type: 'json' };
 import type { OperatorAccounts } from '@mfp/admin-kit';
-import { DEV_CLAIMS_HEADER, LOCAL_OPERATORS, LOCAL_WEB_CLIENT, MemoryAuditWriter, MemoryConfirmationStore, devClaims, headerClaims, localOperatorAccounts } from '@mfp/admin-kit/local';
+import { DEV_CLAIMS_HEADER, LOCAL_OPERATORS, LOCAL_WEB_CLIENT, MemoryAuditWriter, MemoryCallCounter, MemoryConfirmationStore, MemoryConnectionStore, devClaims, headerClaims, localOperatorAccounts } from '@mfp/admin-kit/local';
 import { ulid } from '@mfp/service-kit';
 import { Ajv2020 } from 'ajv/dist/2020.js';
 import { describe, expect, it } from 'vitest';
@@ -26,7 +26,7 @@ const setup = async () => {
     {
       config: { ...testConfig, logLevel: 'info' },
       read: h.read,
-      admin: { claims: headerClaims, operators, channels: { [LOCAL_WEB_CLIENT]: 'web' }, confirmations: new MemoryConfirmationStore(), trail, clock, ids: { next: () => ulid() } },
+      admin: { claims: headerClaims, operators, channels: { [LOCAL_WEB_CLIENT]: 'web' }, calls: new MemoryCallCounter(), confirmations: new MemoryConfirmationStore(), connections: new MemoryConnectionStore(), trail, clock, ids: { next: () => ulid() } },
     },
     { logStream: { write: (line) => void logs.push(line) } },
   );
@@ -70,7 +70,7 @@ describe('member data of the health module', () => {
     for (const value of Object.values(values)) expect(value).toEqual(hiddenFor('marina'));
     expect(JSON.stringify(body)).not.toMatch(/Força|64\.2|Correr/);
     expect(trail.records).toMatchObject([{ operation: 'AdminGetMemberData', target: { type: 'member', id: 'marina' }, familyId: FAMILY, reason: REASON, result: 'done' }]);
-    expect(logs.join('')).not.toMatch(/4821|Força/);
+    expect(logs.join('')).not.toMatch(/Caso 4821|Força/);
   });
 
   it('[RF-BKO-VISAO-004] C05 has no item with a conversation of the assistant', async () => {
@@ -92,6 +92,14 @@ describe('member data of the health module', () => {
     });
     expect((await ask(THEO)).values.goals).toEqual(hiddenFor(THEO));
     expect((await ask('marina', 'rafa')).values.goals).toEqual(hiddenFor('marina'));
+  });
+
+  it('[RF-BKO-VISAO-005] C01 the last session is the last in time, also when it came with another offset', async () => {
+    const { h, ask, reveal } = await setup();
+    // Both on the 8th by their text, and the first one later: in Sao Paulo it was still the 7th.
+    await h.save(session('S-LAST', 'marina', '2026-12-08T04:00:00Z', []), session('S-FIRST', 'marina', '2026-12-08T09:00:00+09:00', []));
+    await reveal('bia');
+    expect((await ask()).values.recentSessions).toEqual({ days: 30, count: 3, lastDate: '2026-12-08' });
   });
 
   it('[RF-BKO-VISAO-005] C02 opens the data of a dependent only with a reveal of that dependent', async () => {

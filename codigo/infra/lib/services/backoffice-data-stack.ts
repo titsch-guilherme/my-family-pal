@@ -1,7 +1,8 @@
 // `mfp-<env>-backoffice-data`: the storage of the management API itself (ADR-0069). None of it holds data of a family nor
-// belongs to a service: `exports` keeps for a day the files an operator downloads; `control` has confirmations, idempotency and last access; `audit` receives the trail of the
-// operators (RN-BKO-AUDIT-001). A function copies each record to the security account, where no one can change it
-// (RN-BKO-AUDIT-004); it is the only one that reads the stream, and it writes nowhere else.
+// belongs to a service: `exports` keeps for a day the files an operator downloads; `control` has confirmations, idempotency,
+// last access and the calls of each operator (RN-BKO-API-006); `audit` receives the trail of the operators (RN-BKO-AUDIT-001).
+// A function copies each record to the security account, where no one can change it (RN-BKO-AUDIT-004); it is the only one that
+// reads the stream, and it writes nowhere else.
 import { Duration, RemovalPolicy, Stack, Validations, type StackProps } from 'aws-cdk-lib';
 import * as dynamodb from 'aws-cdk-lib/aws-dynamodb';
 import * as iam from 'aws-cdk-lib/aws-iam';
@@ -17,6 +18,7 @@ import { dlqAlarm, type AlarmTarget } from '../observability/alarms.ts';
 import { infraFunction } from '../paths.ts';
 import { backofficeAuditBucketName, backofficeAuditRoleName } from '../platform/names.ts';
 import { retainInProd } from '../removal.ts';
+import { AUDIT_ABOUT_INDEX } from './management-access.ts';
 
 export class BackofficeDataStack extends Stack {
   readonly controlTable: dynamodb.TableV2;
@@ -41,6 +43,10 @@ export class BackofficeDataStack extends Stack {
       tableName: `mfp-${config.name}-backoffice-audit`,
       sortKey: { name: 'SK', type: dynamodb.AttributeType.STRING },
       ...(archiveAccount ? { dynamoStream: dynamodb.StreamViewType.NEW_IMAGE } : {}),
+      // What was done to one family or account, for its timeline (RF-BKO-VISAO-006).
+      globalSecondaryIndexes: [
+        { indexName: AUDIT_ABOUT_INDEX, partitionKey: { name: 'about', type: dynamodb.AttributeType.STRING }, sortKey: { name: 'SK', type: dynamodb.AttributeType.STRING } },
+      ],
     });
     if (archiveAccount) this.#archive(config, key, archiveAccount, alarms);
     // The files are copies of the trail, made again at any time: none is kept, in any environment.

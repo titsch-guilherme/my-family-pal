@@ -47,7 +47,7 @@ Back-end: o equivalente técnico é o `@mfp/service-kit` (`codigo/pacotes/servic
 | `menu` | Cardápio semanal | `:feature:menu` | `MFPFeatureMenu` | `modules/menu` (`@mfp/web-app-menu`) |
 | `workouts` | Exercícios / treinos | `:feature:workouts` | `MFPFeatureWorkouts` | `modules/workouts` (`@mfp/web-app-workouts`) |
 | `goals` | Objetivos e progresso | `:feature:goals` | `MFPFeatureGoals` | `modules/goals` (`@mfp/web-app-goals`) |
-| `tasks` | Tarefas: quadro, rotinas, tarefas domésticas, caixa, hábitos, cronômetro, estrelas e recompensas | `:feature:tasks` (a fazer) | `MFPFeatureTasks` (a fazer) | `modules/tasks` (`@mfp/web-app-tasks`) (a fazer) |
+| `tasks` | Tarefas: quadro, rotinas, tarefas domésticas, caixa, hábitos, cronômetro, estrelas e recompensas | `:feature:tasks` (a fazer) | `MFPFeatureTasks` (a fazer) | `modules/tasks` (`@mfp/web-app-tasks`) |
 | `calendar` | Calendário da família, agendas conectadas e lembretes | `:feature:calendar` (a fazer) | `MFPFeatureCalendar` (a fazer) | `modules/calendar` (`@mfp/web-app-calendar`) (a fazer) |
 | `assistant` | Assistente (chat, confirmações) | `:feature:assistant` | `MFPFeatureAssistant` | `modules/assistant` (`@mfp/web-app-assistant`) |
 | `onboarding` | Apresentação dos módulos, por cima do Início | `:feature:onboarding` (a fazer) | `MFPFeatureOnboarding` (a fazer) | `modules/onboarding` (`@mfp/web-app-onboarding`), com as regras em `@mfp/web-onboarding` |

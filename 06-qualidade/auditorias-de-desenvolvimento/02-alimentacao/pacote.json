@@ -3,11 +3,11 @@
   "carimbado_em": "2026-12-12T23:26:38",
   "sha": "2cf150e1",
   "itens": {
-    "TELA:AdicionarAlimento": "4ce5f7249a118321",
-    "TELA:Alimentos": "70ae8866c55df257",
+    "TELA:AdicionarAlimento": "ebcc17faa91ec410",
+    "TELA:Alimentos": "05c5ea3a242fbce1",
     "TELA:Cardapio": "ea2c7b820db276a5",
     "TELA:Diario": "04b9e991ec94c159",
-    "TELA:MetaNutricional": "439d4fec58239aa7",
+    "TELA:MetaNutricional": "1ec1fd1f9300bb04",
     "TELA:Receitas": "41cb05fc534336ca",
     "TELA:Restricoes": "291913cf9d8d80a7",
     "TEXTO:addFood.barcode": "68e56d91bd871124",
@@ -259,7 +259,7 @@
     "TEXTO:nutrition.whoseData": "a2c8d31651ffac2b",
     "TEXTO:nutrition.yesterday": "e06e2d7368296dcb",
     "TEXTO:nutrition.you": "0c420f723447f6b9",
-    "TEXTO:recipes.addIngredient": "c87f953e8f9e377a",
+    "TEXTO:recipes.addIngredient": "b094e16ffaaf9915",
     "TEXTO:recipes.addOneIngredient": "f92883a2cfb62e3f",
     "TEXTO:recipes.all": "e55f0754e7d06bef",
     "TEXTO:recipes.calculated": "b08a4f9bca159cd9",
@@ -269,8 +269,8 @@
     "TEXTO:recipes.empty": "1ea1a254142a54e9",
     "TEXTO:recipes.emptyBody": "87467fd8212a0510",
     "TEXTO:recipes.favorites": "e953a637b8e6912a",
-    "TEXTO:recipes.ingredient": "af4585ff62fc1cf9",
-    "TEXTO:recipes.ingredients": "54a21f9690821273",
+    "TEXTO:recipes.ingredient": "f6cb1748f3f724dc",
+    "TEXTO:recipes.ingredients": "5a2cc5c49a320b6c",
     "TEXTO:recipes.instructions": "40ed6e78de9bcfcc",
     "TEXTO:recipes.instructionsPlaceholder": "352b7f1cc44c687f",
     "TEXTO:recipes.logToDiary": "88cb5f33440d4dd9",
@@ -317,7 +317,7 @@
     "TEXTO:targets.dependentNoSuggestion": "85bd521f989fdf46",
     "TEXTO:targets.editTitle": "5593c64baf44c60f",
     "TEXTO:targets.emptyBody": "ff5416c8db125a60",
-    "TEXTO:targets.emptyTitle": "726fc527f665870a",
+    "TEXTO:targets.emptyTitle": "602d53d407d81edc",
     "TEXTO:targets.enterResting": "c16a6f9ddde4b539",
     "TEXTO:targets.enterRestingHint": "62cdec11d6235156",
     "TEXTO:targets.estimate": "8d227f112da9ea1a",
@@ -355,12 +355,12 @@
     "TEXTO:targets.whoSees": "7852dc10e9c31ce3",
     "TEXTO:targets.whoSeesBody": "37e036ccdfcb84ee",
     "DADOS": "1f6483f6e29e58e5",
-    "ROTEIRO": "21b6737ff05f9e37",
+    "ROTEIRO": "bf13fee05253c77a",
     "TEXTO:common.back": "9e6fd4d0027fdbd6",
     "TEXTO:common.cancel": "79493de11dd68b32",
-    "TEXTO:common.close": "8a9606ddd30d406b",
+    "TEXTO:common.close": "4351bdcbe2a974a9",
     "TEXTO:common.mainAction": "1a786801f1110792",
-    "TEXTO:common.network": "05543d64392096a2",
+    "TEXTO:common.network": "7d5f79ebad596a25",
     "TEXTO:common.retry": "d025101e9a5c78a6",
     "TEXTO:common.save": "36f35733c7be3fb9",
     "TEXTO:foods.allergensSaved": "7fc7c2cc67ad17b3",
@@ -422,7 +422,7 @@
     "TEXTO:foods.errorInRecipes": "02441a0e5d9add78",
     "TEXTO:foods.errorMeasureExists": "dd5b430431467a20",
     "TEXTO:foods.errorTooManyMeasures": "bb9e29f0d29fe792",
-    "TEXTO:foods.loadMore": "c0f9957646d59935",
+    "TEXTO:foods.loadMore": "40f369a6dc5b4183",
     "TEXTO:menu.chooseRecipe": "0846cf9384e0bf79",
     "TEXTO:menu.dayGroup": "6b8e6d83a8969c60",
     "TEXTO:menu.dayIsToday": "bf51293c6fae72e2",
@@ -479,17 +479,17 @@
     "TEXTO:nav.menuSection": "c2c551dbf02d79b8",
     "TEXTO:nutrition.favorite": "6ee7aff4e417fe04",
     "TEXTO:nutrition.unmarkFavorite": "c9cc101d2fb43fcf",
-    "TEXTO:recipes.chooseIngredient": "19ceb207a072fdff",
+    "TEXTO:recipes.chooseIngredient": "5b36799cb9f84e9e",
     "TEXTO:recipes.containsFor": "b97a12a12926981f",
     "TEXTO:recipes.deleteBodyPlain": "e846c2e755d5085e",
     "TEXTO:recipes.duplicateIngredient": "604a0e3088d50652",
-    "TEXTO:recipes.familyCatalog": "26e6fe29b744ee9a",
-    "TEXTO:recipes.foodLine": "c335d007b9c9c6cc",
+    "TEXTO:recipes.familyCatalog": "9b160c03b18091bc",
+    "TEXTO:recipes.foodLine": "e648e5c478608d89",
     "TEXTO:recipes.hours": "435fc85c8805ec61",
     "TEXTO:recipes.hoursMinutes": "2115018d7e3eada2",
     "TEXTO:recipes.inMenuEditNote": "364545c65f123b59",
     "TEXTO:recipes.ingredientPerServing": "211f7328b9716997",
-    "TEXTO:recipes.ingredientValues": "24d1967d9d0bce19",
+    "TEXTO:recipes.ingredientValues": "89719e44bda8e56c",
     "TEXTO:recipes.macroLine": "4660518e9b429e68",
     "TEXTO:recipes.mealGroup": "cc26d5132dfe9d57",
     "TEXTO:recipes.mealsLine": "955c95a89722fcd3",
@@ -510,7 +510,7 @@
     "TEXTO:targets.gramsInvalid": "be71559e8c165ffe",
     "TEXTO:targets.healthNotice": "251cf3412f7fa041",
     "TEXTO:targets.kcalInvalid": "a760aa14b5188f1d",
-    "TEXTO:targets.lastChange": "c08c06cdf9f41188",
+    "TEXTO:targets.lastChange": "8405dd2e87facde4",
     "TEXTO:targets.macroRequired": "1970eca46da796df",
     "TEXTO:targets.removed": "7a3bc24744139be4",
     "TEXTO:targets.removedEntry": "cf414d5de05443c9",
@@ -574,7 +574,7 @@
     "TEXTO:nutrition.unitFlOz": "ffb611b07769b894",
     "TEXTO:nutrition.unitOz": "060f8d0702e0186e",
     "TEXTO:health.unitKg": "6da4caeeba2d29bb",
-    "TEXTO:health.unitLb": "1e0342ffd354f59b",
+    "TEXTO:health.unitLb": "917fb7fa80b16215",
     "TEXTO:data.offlineAction": "efa8fa0e60555cf4",
     "TEXTO:foods.menuMeals": "5da4deaa8e4f1fa4",
     "TEXTO:foods.menuMealsHint": "d6255348b51ca274",
@@ -612,18 +612,26 @@
     "TEXTO:shopping.toBuy": "ae3592296ae187eb",
     "TEXTO:shopping.viewList": "351e5118cf28de1e",
     "TEXTO:shopping.viewMenu": "3bf7858019d82f0c",
-    "TEXTO:shell.loadingModule": "4e91a129f666f92c",
-    "TEXTO:foods.byIngredients": "d64b82ba965fec39",
-    "TEXTO:foods.compositeServingHelp": "e3251e73986e9797",
-    "TEXTO:foods.compositeServing": "02921e61282a154c",
-    "TEXTO:foods.macrosLine": "648280b3fbde8bc1",
-    "TEXTO:foods.removeIngredient": "35db09d246ef32ac",
-    "TEXTO:foods.duplicateIngredient": "4d1a9e0306c51a15",
-    "TEXTO:foods.errorServingNameRequired": "9e884cb0fb603127",
-    "TEXTO:foods.errorServingTooLarge": "9d627b55d7cafb07",
-    "TEXTO:foods.errorCompositeCycle": "73aaac2096cbb76f",
-    "TEXTO:foods.errorCompositeFood": "a8289726e0dc1447",
-    "TEXTO:foods.errorInComposites": "8b5043088ba11323"
+    "TEXTO:shell.loadingModule": "071e0c60b326f382",
+    "TEXTO:foods.byIngredients": "f0d8f6ea9012ac9f",
+    "TEXTO:foods.compositeServingHelp": "6e11c875d5a68628",
+    "TEXTO:foods.compositeServing": "050467c2759d18e0",
+    "TEXTO:foods.macrosLine": "8dc9b6ff3eb680a0",
+    "TEXTO:foods.removeIngredient": "768a869ecca49528",
+    "TEXTO:foods.duplicateIngredient": "515da3ba4058bd5f",
+    "TEXTO:foods.errorServingNameRequired": "b00b228bcf2a0269",
+    "TEXTO:foods.errorServingTooLarge": "0bbd155403c8ae89",
+    "TEXTO:foods.errorCompositeCycle": "ff91a8557508bbfd",
+    "TEXTO:foods.errorCompositeFood": "2efce892454458be",
+    "TEXTO:foods.errorInComposites": "257c715d011ccbd6",
+    "TEXTO:targets.compositeFood": "ef3fa7ca753fdc2d",
+    "TEXTO:targets.dailyFoods": "be5c21bf4f48e327",
+    "TEXTO:targets.dailyFoodsCount": "1f7f9fa72e6268f6",
+    "TEXTO:targets.dailyFoodsNote": "bb45deb0930da4de",
+    "TEXTO:targets.dailyFoodsNoteOf": "3b53b7c67e836ff3",
+    "TEXTO:targets.dailyFoodsOne": "2a80c997673e514f",
+    "TEXTO:targets.errorTargetsRequired": "3f03ab715ea10507",
+    "TEXTO:targets.errorTooManyDailyFoods": "ab2bbed31bc0cbe4"
   },
   "mudancas": [
     {
@@ -4092,6 +4100,24 @@
       "para": "9fe7ac823a3fa390"
     },
     {
+      "item": "TEXTO:targets.emptyTitle",
+      "classe": "decisao",
+      "ref": "DEC-1340",
+      "em": "2026-12-23T21:57:26",
+      "sha": "f8f3a4cbe",
+      "de": "726fc527f665870a",
+      "para": "602d53d407d81edc"
+    },
+    {
+      "item": "TEXTO:targets.lastChange",
+      "classe": "decisao",
+      "ref": "DEC-1340",
+      "em": "2026-12-23T21:57:30",
+      "sha": "f8f3a4cbe",
+      "de": "c08c06cdf9f41188",
+      "para": "8405dd2e87facde4"
+    },
+    {
       "item": "TELA:Cardapio",
       "classe": "decisao",
       "ref": "DEC-950",
@@ -4830,6 +4856,15 @@
       "para": "b5af7ab288d0bea6"
     },
     {
+      "item": "TEXTO:health.unitLb",
+      "classe": "mecanica",
+      "ref": "DIV-1533",
+      "em": "2026-12-24T12:00:40",
+      "sha": "21a2ef60b",
+      "de": "1e0342ffd354f59b",
+      "para": "917fb7fa80b16215"
+    },
+    {
       "item": "TEXTO:shell.loadingModule",
       "classe": "mecanica",
       "ref": "DIV-1600",
@@ -4846,6 +4881,24 @@
       "sha": "b7f846c0e",
       "de": "b5af7ab288d0bea6",
       "para": "7eb9aeed450fae73"
+    },
+    {
+      "item": "TEXTO:shell.loadingModule",
+      "classe": "mecanica",
+      "ref": "DIV-1602",
+      "em": "2026-12-24T13:02:22",
+      "sha": "82f77d2ea",
+      "de": "",
+      "para": "594410d15a44acd5"
+    },
+    {
+      "item": "TEXTO:common.network",
+      "classe": "mecanica",
+      "ref": "DIV-1583",
+      "em": "2026-12-24T13:15:08",
+      "sha": "dbccb5e13",
+      "de": "05543d64392096a2",
+      "para": "7d5f79ebad596a25"
     },
     {
       "item": "TEXTO:common.back",
@@ -5163,6 +5216,15 @@
       "para": "0c420f723447f6b9"
     },
     {
+      "item": "TEXTO:shell.loadingModule",
+      "classe": "mecanica",
+      "ref": "DIV-1602",
+      "em": "2026-12-24T17:25:07",
+      "sha": "0f3b93cab",
+      "de": "594410d15a44acd5",
+      "para": "071e0c60b326f382"
+    },
+    {
       "item": "ROTEIRO",
       "classe": "mecanica",
       "ref": "DIV-1670",
@@ -5397,6 +5459,87 @@
       "para": "96a6be20515c81c1"
     },
     {
+      "item": "ROTEIRO",
+      "classe": "mecanica",
+      "ref": "DIV-1672",
+      "em": "2026-12-24T18:15:30",
+      "sha": "b605c2be7",
+      "de": "55fb99dd1b2b0e3b",
+      "para": "17ba5274a21f2385"
+    },
+    {
+      "item": "TEXTO:targets.compositeFood",
+      "classe": "mecanica",
+      "ref": "DIV-1672",
+      "em": "2026-12-24T18:15:31",
+      "sha": "b605c2be7",
+      "de": "",
+      "para": "ef3fa7ca753fdc2d"
+    },
+    {
+      "item": "TEXTO:targets.dailyFoods",
+      "classe": "mecanica",
+      "ref": "DIV-1672",
+      "em": "2026-12-24T18:15:33",
+      "sha": "b605c2be7",
+      "de": "",
+      "para": "be5c21bf4f48e327"
+    },
+    {
+      "item": "TEXTO:targets.dailyFoodsCount",
+      "classe": "mecanica",
+      "ref": "DIV-1672",
+      "em": "2026-12-24T18:15:34",
+      "sha": "b605c2be7",
+      "de": "",
+      "para": "1f7f9fa72e6268f6"
+    },
+    {
+      "item": "TEXTO:targets.dailyFoodsNote",
+      "classe": "mecanica",
+      "ref": "DIV-1672",
+      "em": "2026-12-24T18:15:35",
+      "sha": "b605c2be7",
+      "de": "",
+      "para": "bb45deb0930da4de"
+    },
+    {
+      "item": "TEXTO:targets.dailyFoodsNoteOf",
+      "classe": "mecanica",
+      "ref": "DIV-1672",
+      "em": "2026-12-24T18:15:37",
+      "sha": "b605c2be7",
+      "de": "",
+      "para": "3b53b7c67e836ff3"
+    },
+    {
+      "item": "TEXTO:targets.dailyFoodsOne",
+      "classe": "mecanica",
+      "ref": "DIV-1672",
+      "em": "2026-12-24T18:15:39",
+      "sha": "b605c2be7",
+      "de": "",
+      "para": "2a80c997673e514f"
+    },
+    {
+      "item": "TEXTO:targets.errorTargetsRequired",
+      "classe": "mecanica",
+      "ref": "DIV-1672",
+      "em": "2026-12-24T18:15:40",
+      "sha": "b605c2be7",
+      "de": "",
+      "para": "3f03ab715ea10507"
+    },
+    {
+      "item": "TEXTO:targets.errorTooManyDailyFoods",
+      "classe": "mecanica",
+      "ref": "DIV-1672",
+      "em": "2026-12-24T18:15:42",
+      "sha": "b605c2be7",
+      "de": "",
+      "para": "ab2bbed31bc0cbe4"
+    },
+    {
       "item": "TEXTO:shopping.clear",
       "classe": "mecanica",
       "ref": "DIV-505",
@@ -5404,6 +5547,24 @@
       "sha": "a36022be1c",
       "de": "7f3aa168cd2ef785",
       "para": "f4db59d0a218f031"
+    },
+    {
+      "item": "TELA:Alimentos",
+      "classe": "decisao",
+      "ref": "DEC-1675",
+      "em": "2026-12-24T18:41:52",
+      "sha": "bb4d3acab",
+      "de": "70ae8866c55df257",
+      "para": "f5f1984ff5d67e2b"
+    },
+    {
+      "item": "TELA:MetaNutricional",
+      "classe": "decisao",
+      "ref": "DEC-1674",
+      "em": "2026-12-24T18:41:53",
+      "sha": "bb4d3acab",
+      "de": "439d4fec58239aa7",
+      "para": "1ec1fd1f9300bb04"
     },
     {
       "item": "ROTEIRO",
@@ -5422,6 +5583,303 @@
       "sha": "cd9fb5cd2",
       "de": "4428e9e5ec93bb3f",
       "para": "21b6737ff05f9e37"
+    },
+    {
+      "item": "ROTEIRO",
+      "classe": "decisao",
+      "ref": "DEC-1563",
+      "em": "2026-12-24T19:16:30",
+      "sha": "50db07707",
+      "de": "4428e9e5ec93bb3f",
+      "para": "66de7448b1bfacbd"
+    },
+    {
+      "item": "ROTEIRO",
+      "classe": "mecanica",
+      "ref": "DIV-1670",
+      "em": "2026-12-24T19:53:06",
+      "sha": "9ef9f25c7",
+      "de": "21b6737ff05f9e37",
+      "para": "a2cf336ac6a57d36"
+    },
+    {
+      "item": "ROTEIRO",
+      "classe": "mecanica",
+      "ref": "DIV-1656",
+      "em": "2026-12-24T20:12:33",
+      "sha": "6b71d180c",
+      "de": "4428e9e5ec93bb3f",
+      "para": "acfe22e128116878"
+    },
+    {
+      "item": "ROTEIRO",
+      "classe": "mecanica",
+      "ref": "DIV-1656",
+      "em": "2026-12-24T20:19:52",
+      "sha": "6b71d180c",
+      "de": "acfe22e128116878",
+      "para": "ad71362d48c8f3a4"
+    },
+    {
+      "item": "ROTEIRO",
+      "classe": "mecanica",
+      "ref": "DIV-1656",
+      "em": "2026-12-24T21:02:06",
+      "sha": "e5b80cd1f",
+      "de": "ad71362d48c8f3a4",
+      "para": "e63b9d77ac51c398"
+    },
+    {
+      "item": "TEXTO:foods.byIngredients",
+      "classe": "mecanica",
+      "ref": "DIV-1720",
+      "em": "2026-12-24T21:22:01",
+      "sha": "9c96bdc51",
+      "de": "d64b82ba965fec39",
+      "para": "f0d8f6ea9012ac9f"
+    },
+    {
+      "item": "TEXTO:foods.compositeServing",
+      "classe": "mecanica",
+      "ref": "DIV-1720",
+      "em": "2026-12-24T21:22:02",
+      "sha": "9c96bdc51",
+      "de": "02921e61282a154c",
+      "para": "050467c2759d18e0"
+    },
+    {
+      "item": "TEXTO:foods.compositeServingHelp",
+      "classe": "mecanica",
+      "ref": "DIV-1720",
+      "em": "2026-12-24T21:22:03",
+      "sha": "9c96bdc51",
+      "de": "e3251e73986e9797",
+      "para": "6e11c875d5a68628"
+    },
+    {
+      "item": "TEXTO:foods.duplicateIngredient",
+      "classe": "mecanica",
+      "ref": "DIV-1720",
+      "em": "2026-12-24T21:22:05",
+      "sha": "9c96bdc51",
+      "de": "4d1a9e0306c51a15",
+      "para": "515da3ba4058bd5f"
+    },
+    {
+      "item": "TEXTO:foods.errorCompositeCycle",
+      "classe": "mecanica",
+      "ref": "DIV-1720",
+      "em": "2026-12-24T21:22:06",
+      "sha": "9c96bdc51",
+      "de": "73aaac2096cbb76f",
+      "para": "ff91a8557508bbfd"
+    },
+    {
+      "item": "TEXTO:foods.errorCompositeFood",
+      "classe": "mecanica",
+      "ref": "DIV-1720",
+      "em": "2026-12-24T21:22:07",
+      "sha": "9c96bdc51",
+      "de": "a8289726e0dc1447",
+      "para": "2efce892454458be"
+    },
+    {
+      "item": "TEXTO:foods.errorInComposites",
+      "classe": "mecanica",
+      "ref": "DIV-1720",
+      "em": "2026-12-24T21:22:08",
+      "sha": "9c96bdc51",
+      "de": "8b5043088ba11323",
+      "para": "257c715d011ccbd6"
+    },
+    {
+      "item": "TEXTO:foods.errorServingNameRequired",
+      "classe": "mecanica",
+      "ref": "DIV-1720",
+      "em": "2026-12-24T21:22:09",
+      "sha": "9c96bdc51",
+      "de": "9e884cb0fb603127",
+      "para": "b00b228bcf2a0269"
+    },
+    {
+      "item": "TEXTO:foods.errorServingTooLarge",
+      "classe": "mecanica",
+      "ref": "DIV-1720",
+      "em": "2026-12-24T21:22:10",
+      "sha": "9c96bdc51",
+      "de": "9d627b55d7cafb07",
+      "para": "0bbd155403c8ae89"
+    },
+    {
+      "item": "TEXTO:foods.macrosLine",
+      "classe": "mecanica",
+      "ref": "DIV-1720",
+      "em": "2026-12-24T21:22:11",
+      "sha": "9c96bdc51",
+      "de": "648280b3fbde8bc1",
+      "para": "8dc9b6ff3eb680a0"
+    },
+    {
+      "item": "TEXTO:foods.removeIngredient",
+      "classe": "mecanica",
+      "ref": "DIV-1720",
+      "em": "2026-12-24T21:22:12",
+      "sha": "9c96bdc51",
+      "de": "35db09d246ef32ac",
+      "para": "768a869ecca49528"
+    },
+    {
+      "item": "TEXTO:recipes.addIngredient",
+      "classe": "mecanica",
+      "ref": "DIV-1720",
+      "em": "2026-12-24T21:22:14",
+      "sha": "9c96bdc51",
+      "de": "c87f953e8f9e377a",
+      "para": "b094e16ffaaf9915"
+    },
+    {
+      "item": "TEXTO:recipes.chooseIngredient",
+      "classe": "mecanica",
+      "ref": "DIV-1720",
+      "em": "2026-12-24T21:22:15",
+      "sha": "9c96bdc51",
+      "de": "19ceb207a072fdff",
+      "para": "5b36799cb9f84e9e"
+    },
+    {
+      "item": "TEXTO:recipes.familyCatalog",
+      "classe": "mecanica",
+      "ref": "DIV-1720",
+      "em": "2026-12-24T21:22:16",
+      "sha": "9c96bdc51",
+      "de": "26e6fe29b744ee9a",
+      "para": "9b160c03b18091bc"
+    },
+    {
+      "item": "TEXTO:recipes.foodLine",
+      "classe": "mecanica",
+      "ref": "DIV-1720",
+      "em": "2026-12-24T21:22:17",
+      "sha": "9c96bdc51",
+      "de": "c335d007b9c9c6cc",
+      "para": "e648e5c478608d89"
+    },
+    {
+      "item": "TEXTO:recipes.ingredient",
+      "classe": "mecanica",
+      "ref": "DIV-1720",
+      "em": "2026-12-24T21:22:18",
+      "sha": "9c96bdc51",
+      "de": "af4585ff62fc1cf9",
+      "para": "f6cb1748f3f724dc"
+    },
+    {
+      "item": "TEXTO:recipes.ingredientValues",
+      "classe": "mecanica",
+      "ref": "DIV-1720",
+      "em": "2026-12-24T21:22:19",
+      "sha": "9c96bdc51",
+      "de": "24d1967d9d0bce19",
+      "para": "89719e44bda8e56c"
+    },
+    {
+      "item": "TEXTO:recipes.ingredients",
+      "classe": "mecanica",
+      "ref": "DIV-1720",
+      "em": "2026-12-24T21:22:20",
+      "sha": "9c96bdc51",
+      "de": "54a21f9690821273",
+      "para": "5a2cc5c49a320b6c"
+    },
+    {
+      "item": "ROTEIRO",
+      "classe": "mecanica",
+      "ref": "DIV-338",
+      "em": "2026-12-24T21:31:45",
+      "sha": "a9e29229f",
+      "de": "66de7448b1bfacbd",
+      "para": "a2ed5ba216f1b62a"
+    },
+    {
+      "item": "TELA:Alimentos",
+      "classe": "decisao",
+      "ref": "DEC-1710",
+      "em": "2026-12-24T21:45:20",
+      "sha": "15ca9ecf2",
+      "de": "70ae8866c55df257",
+      "para": "dbc7ddac0c0f87b3"
+    },
+    {
+      "item": "TELA:AdicionarAlimento",
+      "classe": "decisao",
+      "ref": "DEC-1710",
+      "em": "2026-12-24T21:45:22",
+      "sha": "15ca9ecf2",
+      "de": "4ce5f7249a118321",
+      "para": "ebcc17faa91ec410"
+    },
+    {
+      "item": "TEXTO:common.close",
+      "classe": "mecanica",
+      "ref": "DIV-1550",
+      "em": "2026-12-24T22:04:54",
+      "sha": "838a519543",
+      "de": "8a9606ddd30d406b",
+      "para": "4351bdcbe2a974a9"
+    },
+    {
+      "item": "TEXTO:foods.loadMore",
+      "classe": "mecanica",
+      "ref": "DIV-1404",
+      "em": "2026-12-24T22:22:42",
+      "sha": "78ea77ad59",
+      "de": "c0f9957646d59935",
+      "para": "40f369a6dc5b4183"
+    },
+    {
+      "item": "ROTEIRO",
+      "classe": "mecanica",
+      "ref": "DIV-338",
+      "em": "2026-12-24T22:39:17",
+      "sha": "92b0e0949",
+      "de": "a2ed5ba216f1b62a",
+      "para": "faf8027cd85f0981"
+    },
+    {
+      "item": "TELA:Alimentos",
+      "classe": "decisao",
+      "ref": "DEC-1710",
+      "em": "2026-12-24T23:08:14",
+      "sha": "3ce56a367",
+      "de": "70ae8866c55df257",
+      "para": "dbc7ddac0c0f87b3"
+    },
+    {
+      "item": "TELA:AdicionarAlimento",
+      "classe": "decisao",
+      "ref": "DEC-1710",
+      "em": "2026-12-24T23:08:15",
+      "sha": "3ce56a367",
+      "de": "4ce5f7249a118321",
+      "para": "ebcc17faa91ec410"
+    },
+    {
+      "item": "ROTEIRO",
+      "classe": "mecanica",
+      "ref": "DEC-1675",
+      "em": "2026-12-25T00:31:06",
+      "sha": "759a824f2",
+      "de": "faf8027cd85f0981",
+      "para": "bf13fee05253c77a"
+    },
+    {
+      "item": "TELA:Alimentos",
+      "classe": "mecanica",
+      "ref": "DEC-1675",
+      "em": "2026-12-25T00:31:07",
+      "sha": "759a824f2",
+      "de": "dbc7ddac0c0f87b3",
+      "para": "05c5ea3a242fbce1"
     }
   ]
 }
