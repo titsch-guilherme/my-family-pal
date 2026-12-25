@@ -1,7 +1,7 @@
 {
   "modulo": "05-backoffice",
-  "sha": "5e854ca65",
-  "data": "2026-12-25T01:43:56",
+  "sha": "4a0f68a72",
+  "data": "2026-12-25T02:11:37",
   "pronto": false,
   "bloqueios": 1,
   "secoes": [
@@ -17,7 +17,7 @@
       "titulo": "Protótipos: auditoria do gabarito (controles nativos, tamanho zero, vazamento, classes, estados)",
       "bloqueios": [],
       "avisos": [],
-      "resumo": "416 renderizações em 9 telas"
+      "resumo": "436 renderizações em 10 telas"
     },
     {
       "chave": "consistencia",
@@ -31,7 +31,7 @@
         "Catalogo [parcial] `mfp-button` \"Arroz parboilizado Tio João\": largura/posição/fonte (2, 5, 14) → (3, 5, 14) (vigésimos da tela, px) em Catalogo: salvo@large; continua como era em Catalogo: desativar@large, editar@large, leitura@large, lista@large",
         "Catalogo [parcial] `mfp-button` \"Arroz parboilizado Tio João\": largura/posição/fonte (3, 4, 14) → (4, 4, 14) (vigésimos da tela, px) em Catalogo: salvo@medium; continua como era em Catalogo: desativar@medium, editar@medium, leitura@medium, lista@medium"
       ],
-      "resumo": "416 células em 9 telas"
+      "resumo": "436 células em 10 telas"
     },
     {
       "chave": "textos",
@@ -40,10 +40,10 @@
       "avisos": [
         "RF-BKO-ACESSO-001: \"Entrar com Google\" não aparece em nenhum protótipo do módulo (telas do RF: Entrar)",
         "RF-BKO-ACESSO-002: \"Convite vencido. Peça um novo ao administrador da plataforma\" não aparece em nenhum protótipo do módulo (telas do RF: Entrar)",
-        "RF-BKO-ACESSO-003: \"Sair de todos os aparelhos e clientes\" não aparece em nenhum protótipo do módulo (telas do RF: Entrar)",
         "RF-BKO-ACESSO-006: \"É preciso manter um administrador da plataforma ativo\" não aparece em nenhum protótipo do módulo (telas do RF: Operadores)",
         "RF-BKO-ACESSO-007: \"Catálogo: lotes\" não aparece em nenhum protótipo do módulo (telas do RF: Busca, Operadores)",
-        "RF-BKO-ACESSO-008: \"Esqueci minha senha\" não aparece em nenhum protótipo do módulo (telas do RF: Entrar, Operadores)"
+        "RF-BKO-ACESSO-008: \"Esqueci minha senha\" não aparece em nenhum protótipo do módulo (telas do RF: Entrar, Operadores)",
+        "RF-BKO-ACAO-001: \"Usuária bloqueada\" não aparece em nenhum protótipo do módulo (telas do RF: FichaUsuario)"
       ],
       "resumo": ""
     },
