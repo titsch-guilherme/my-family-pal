@@ -69,7 +69,7 @@ import com.myfamilypal.feature.account.domain.AccountRules
 import kotlinx.coroutines.flow.Flow
 
 @Composable
-private fun CollectNavigation(flow: Flow<AccountNav>) {
+internal fun CollectNavigation(flow: Flow<AccountNav>) {
     val navigator = LocalMfpNavigator.current
     LaunchedEffect(flow) {
         flow.collect { if (it.reset) navigator.reset(it.route) else navigator.replace(it.route) }

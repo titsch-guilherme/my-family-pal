@@ -72,6 +72,9 @@ object AppModule {
             // Items just created and not yet read belong to the account that leaves (RN-APP-DADOS-008, DEC-531).
             health.forgetSaved()
             com.myfamilypal.feature.family.adapters.inbound.FamilyBaseViewModel.forgetAdded()
+            // The notification of a workout in progress names the workout and the exercise (RN-IDF-AUTH-015): without a
+            // session to follow, its worker takes it away and ends.
+            com.myfamilypal.feature.workouts.adapters.outbound.session.AndroidRestAlerts.ongoing.value = null
         }
 
     /** Finished workouts saved offline go when the app comes back or the network returns (cr01 SAU-003). */
