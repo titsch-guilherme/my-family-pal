@@ -283,7 +283,6 @@ func splitOf(_ t: Targets) -> PercentSplit {
 
 func splitText(_ s: PercentSplit) -> String { "\(s.carbs)/\(s.protein)/\(s.fat)" }
 
-/// Text of a whole number field ("" when empty).
 /// A whole number as the field shows it, with the thousands separator of either language ("2.200" in Portuguese,
 /// "2,200" in English), back to plain digits; any other text is returned as typed (review of PR 402).
 func withoutThousands(_ text: String) -> String {
@@ -292,6 +291,7 @@ func withoutThousands(_ text: String) -> String {
     return t.replacingOccurrences(of: ".", with: "").replacingOccurrences(of: ",", with: "")
 }
 
+/// Text of a whole number field ("" when empty).
 func wholeText(_ v: Double?) -> String {
     guard let v else { return "" }
     return v == v.rounded(.down) ? String(Int(v)) : String(v)
