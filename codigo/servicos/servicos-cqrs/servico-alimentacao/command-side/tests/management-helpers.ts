@@ -7,6 +7,7 @@ import { MemoryBatchFiles, MemoryBatchQueue, MemoryCatalogBatchStore } from '../
 import { MemoryFoodSuggestions } from '../src/adapters/outbound/memory/memory-food-suggestions.ts';
 import { lineShape } from '../src/adapters/outbound/contract/line-shape.ts';
 import { catalogBatchWorker } from '../src/application/catalog-batch-worker.ts';
+import type { BaseCatalogStore } from '../src/ports/base-catalog-store.ts';
 import type { BaseItem } from '../src/domain/base-catalog.ts';
 import { seedBaseFoods } from '../src/main/local.ts';
 import { buildManagementApp } from '../src/main/management.ts';
@@ -17,7 +18,7 @@ export const JUICE = 'alimento-suco-de-laranja';
 export const REASON = { category: 'data-correction', text: 'Rótulo novo' };
 
 /** The operators' commands over memory: Caio is a curator, Rafa an administrator, Bia works in support. */
-export const makeManagement = (items: ReadonlyArray<BaseItem> = seedBaseFoods()) => {
+export const makeManagement = (items: ReadonlyArray<BaseItem> = seedBaseFoods(), ownersIn?: (catalog: BaseCatalogStore) => Pick<BaseCatalogStore, 'ownersOf'>) => {
   const batches = new MemoryCatalogBatchStore();
   const suggestions = new MemoryFoodSuggestions();
   const catalog = new MemoryBaseCatalogStore(items, batches, suggestions);
@@ -42,6 +43,7 @@ export const makeManagement = (items: ReadonlyArray<BaseItem> = seedBaseFoods())
       clock,
       ids,
       catalog,
+      ...(ownersIn ? { owners: ownersIn(catalog) } : {}),
       batches,
       files,
       queue,

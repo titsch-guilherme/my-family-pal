@@ -44,6 +44,8 @@ class Caso<S>(
     val id: String,
     val secao: Int,
     val abas: Boolean = false,
+    /** Keeps the focus in the capture: a field of the shopping list saves and closes when it is left. */
+    val comFoco: Boolean = false,
     val roteiro: S.() -> Unit,
 ) {
     override fun toString() = rfs.joinToString("") { "[$it]" } + " " + id
@@ -111,7 +113,7 @@ object Moldura {
     fun gravar(compose: ComposeContentTestRule, v: Variante<*>) {
         compose.waitForIdle()
         compose.mainClock.autoAdvance = false
-        compose.runOnIdle { foco?.clearFocus() }
+        if (!v.caso.comFoco) compose.runOnIdle { foco?.clearFocus() }
         repeat(4) {
             compose.mainClock.advanceTimeBy(500)
             ShadowLooper.idleMainLooper()

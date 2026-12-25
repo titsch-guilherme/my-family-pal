@@ -164,12 +164,15 @@ describe('[RF-BKO-VISAO-006] timeline of the account and of the family', () => {
     expect(timeline.entries.size).toBe(0);
   });
 
-  it('keeps nothing of a deleted account or family when an older event comes after the deletion', async () => {
-    const { ids, project, event, timeline } = await setup();
+  it('keeps nothing of a deleted account or family when an older event or a sign-in comes after the deletion', async () => {
+    const { ids, project, event, timeline, clock } = await setup();
     await project(event('family.FamilyDeleted', 2, { familyId: ids.familyId }));
     await project(event('family.MemberLeft', 1, { memberId: ids.marinaId }));
     await project(event('family.UserAccountDeleted', 2, { userId: PEOPLE.marina.userId }, { familyid: 'none' }));
     await project(event('family.UserTermsAccepted', 0, { userId: PEOPLE.marina.userId }, { familyid: 'none' }));
+    // Whoever deletes the account can still sign in until the login is removed.
+    const record = createAccessRecorder({ recordAccess: async () => {} }, timeline, () => clock.now(), (error) => expect(error).toBeUndefined());
+    await record({ userId: PEOPLE.marina.userId, clientId: 'client-a', signIn: true, loginProviders: ['google'] });
     expect(timeline.entries.size).toBe(0);
   });
 
@@ -209,7 +212,11 @@ describe('[RF-BKO-VISAO-006] timeline of the account and of the family', () => {
     const sent: Array<Record<string, unknown>> = [];
     const store = new DynamoTimeline({ send: async (command) => (sent.push((command as { input: Record<string, unknown> }).input), { Items: [{ PK: 'USER#U', SK: 's', at: 'A', id: '1', expiresAt: 1 }] }) }, 'table');
     await store.put({ familyId: 'F' }, { id: 'E', at: '2026-12-24T00:00:00.000Z', type: 'family', event: 'FamilyRenamed', actorType: 'user' });
-    expect(sent[0]?.Item).toMatchObject({ PK: 'FAMILY#F', SK: '2026-12-24T00:00:00.000Z#E', expiresAt: Date.UTC(2026, 11, 24) / 1000 + 372 * 24 * 60 * 60 });
+    // Written only while there is no mark of a deletion, in one transaction.
+    expect(sent[0]?.TransactItems).toMatchObject([
+      { ConditionCheck: { Key: { PK: 'FAMILY#F', SK: 'DELETED' }, ConditionExpression: 'attribute_not_exists(PK)' } },
+      { Put: { Item: { PK: 'FAMILY#F', SK: '2026-12-24T00:00:00.000Z#E', expiresAt: Date.UTC(2026, 11, 24) / 1000 + 372 * 24 * 60 * 60 } } },
+    ]);
     for await (const entry of store.read({ userId: 'U' }, 'before')) expect(entry).toEqual({ at: 'A', id: '1' });
     expect(sent[1]).toMatchObject({ ScanIndexForward: false, ExpressionAttributeValues: { ':pk': 'USER#U', ':before': 'before' } });
     await store.delete({ userId: 'U' });
@@ -218,7 +225,15 @@ describe('[RF-BKO-VISAO-006] timeline of the account and of the family', () => {
     expect(sent[3]).toMatchObject({ ConsistentRead: true, ExpressionAttributeValues: { ':pk': 'USER#U', ':before': ':' } });
     expect('2026-12-24T00:00:00.000Z#E' < ':' && ':' < 'DELETED').toBe(true);
     expect(sent.at(-1)).toMatchObject({ RequestItems: { table: [{ DeleteRequest: { Key: { PK: 'USER#U', SK: 'A#1' } } }] } });
-    expect(await store.wasDeleted({ userId: 'U' })).toBe(true);
-    expect(sent.at(-1)).toMatchObject({ ConsistentRead: true, ExpressionAttributeValues: { ':pk': 'USER#U', ':deleted': 'DELETED' } });
+  });
+
+  it('leaves out an entry that the mark refuses, and fails on anything else', async () => {
+    const cancelled = (...codes: string[]) => Object.assign(new Error('cancelled'), { name: 'TransactionCanceledException', CancellationReasons: codes.map((Code) => ({ Code })) });
+    const put = (error: Error) =>
+      new DynamoTimeline({ send: () => Promise.reject(error) }, 'table').put({ userId: 'U' }, { id: 'E', at: '2026-12-24T00:00:00.000Z', type: 'account', event: 'SignedIn', actorType: 'user' });
+    await expect(put(cancelled('ConditionalCheckFailed', 'None'))).resolves.toBeUndefined();
+    // Two writes at the same time: the queue delivers the event again.
+    await expect(put(cancelled('TransactionConflict', 'None'))).rejects.toThrow('cancelled');
+    await expect(put(new Error('throttled'))).rejects.toThrow('throttled');
   });
 });
