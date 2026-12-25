@@ -8,6 +8,7 @@ import com.myfamilypal.feature.foods.UNKNOWN_CODE
 import com.myfamilypal.feature.foods.YOGURT_CODE
 import com.myfamilypal.feature.foods.fake.FakePersona
 import com.myfamilypal.feature.foods.noTarget
+import com.myfamilypal.feature.foods.staleTarget
 import com.myfamilypal.feature.foods.openFood
 import com.myfamilypal.feature.foods.openReader
 import org.junit.Rule
@@ -219,9 +220,8 @@ class FoodsScreenshotTest(private val v: Variante<FoodsScreens>) {
                 targetsEdit()
                 click("Calorias e %")
             },
-            // RF-ALI-MACRO-010 and -012 adjourned (DEC-070): the target screen, as on the web and iOS.
-            adicionar("RF-ALI-MACRO-003", "meta-nutricional-sugerida") { targets() },
-            adicionar("RF-ALI-MACRO-003", "meta-nutricional-antiga") { targets() },
+            adicionar("RF-ALI-MACRO-010", "meta-nutricional-sugerida") { targetsSuggest() },
+            adicionar("RF-ALI-MACRO-012", "meta-nutricional-antiga") { staleTarget().targets() },
             // The dependent's target in grams, as the prototype draws it (MetaNutricional `dependente`): 30 g of protein.
             adicionar("RF-ALI-MACRO-002", "meta-nutricional-dependente") {
                 targetsEdit(member = "lia")

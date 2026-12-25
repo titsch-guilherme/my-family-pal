@@ -243,8 +243,34 @@ data class DailyFoodDto(
 data class MemberTargetsDto(
     val targets: TargetsDto? = null,
     val staleSuggestion: Boolean = false,
+    val suggestionWeightKg: Double? = null,
+    val currentWeightKg: Double? = null,
+    val weightGoalTargetKg: Double? = null,
     val history: List<TargetsHistoryItemDto>? = null,
     val dailyFoods: DailyFoodsDto? = null,
+)
+
+/** What the health area already knows of the member (DEC-744), so the screen asks only the rest. */
+@Serializable
+data class SuggestionPrefillDto(
+    val goal: String? = null,
+    val currentWeightKg: Double? = null,
+    val targetWeightKg: Double? = null,
+    val hasWeightGoal: Boolean = false,
+    val activityLevel: String? = null,
+    val restingKcal: Int? = null,
+)
+
+@Serializable
+data class SuggestionExplanationDto(val bmrKcal: Int, val factor: Double, val adjustmentKcal: Int, val floorApplied: Boolean, val maintenanceKcal: Int? = null)
+
+@Serializable
+data class SuggestionDto(
+    val suggested: TargetsDto? = null,
+    val explanation: SuggestionExplanationDto? = null,
+    val missingProfile: List<String> = emptyList(),
+    val prefill: SuggestionPrefillDto = SuggestionPrefillDto(),
+    val problem: String? = null,
 )
 
 /**
@@ -412,6 +438,7 @@ object NutritionContracts {
     val getMemberMacroTargets = q("GetMemberMacroTargets")
     val setMemberMacroTargets = c("SetMemberMacroTargets")
     val deleteMemberMacroTargets = c("DeleteMemberMacroTargets")
+    val calculateSuggestedMacroTargets = q("CalculateSuggestedMacroTargets")
     val setDailyFood = c("SetDailyFood")
     val getDietaryRestrictions = q("GetDietaryRestrictions")
     val setDietaryRestrictions = c("SetDietaryRestrictions")

@@ -10,7 +10,7 @@ import android.content.res.Resources
 import java.math.RoundingMode
 import java.text.NumberFormat
 import java.time.Instant
-import java.time.ZoneOffset
+import java.time.ZoneId
 import java.time.format.DateTimeFormatter
 import java.util.Locale
 import kotlin.math.abs
@@ -64,11 +64,10 @@ internal object FoodsFormat {
 
     fun defaultMeasureName(value: String) = if (value in KINDS) lower(measureKindName(value)) else value
 
-    /** "12 nov" style short date of `createdAt`. */
+    /** "3 nov" ("Nov 3") short date of an instant, in the language and time zone of the device, as the prototypes write it. */
     fun shortDate(iso: String): String = runCatching {
-        // Day and month only, as the web's Intl parts ("3 nov"; prototype Alimentos `detalheFamilia`).
         val pattern = if (locale().language == "pt") "d MMM" else "MMM d"
-        DateTimeFormatter.ofPattern(pattern, locale()).format(Instant.parse(iso).atZone(ZoneOffset.UTC)).replace(".", "")
+        DateTimeFormatter.ofPattern(pattern, locale()).format(Instant.parse(iso).atZone(ZoneId.systemDefault())).replace(".", "")
     }.getOrDefault(iso)
 
     /** Names joined as a sentence ("leite e ovo"; "milk and egg"). */

@@ -99,6 +99,11 @@ class TargetsViewModel @Inject constructor(diary: DiaryUseCases, useCases: Foods
         }
     }
 
+    val keptStale get() = changes.keptStale
+
+    /** "Manter" (RF-ALI-MACRO-012): the notice comes back only when the weight changes again. */
+    fun keepStale(s: MemberData<MemberTargets>) = changes.keepStale(staleKey(s))
+
     /** CMD-DeleteMemberMacroTargets (RF-ALI-MACRO-005). */
     fun remove() {
         val s = current() ?: return
@@ -108,6 +113,8 @@ class TargetsViewModel @Inject constructor(diary: DiaryUseCases, useCases: Foods
         }
     }
 }
+
+internal fun staleKey(s: MemberData<MemberTargets>) = "${s.context.familyId}|${s.memberId}|${s.data.currentWeightKg}"
 
 /** RF-ALI-MACRO-013: the list and its commands; "Adicionar alimento" chooses the food in the two steps of [picker]. */
 @HiltViewModel

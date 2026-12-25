@@ -23,6 +23,7 @@ import com.myfamilypal.feature.foods.adapters.inbound.NutrientsRoute
 import com.myfamilypal.feature.foods.adapters.inbound.TargetsRoute
 import com.myfamilypal.feature.foods.adapters.inbound.TargetsEditRoute
 import com.myfamilypal.feature.foods.adapters.inbound.TargetsHistoryRoute
+import com.myfamilypal.feature.foods.adapters.inbound.TargetsSuggestRoute
 import com.myfamilypal.feature.foods.adapters.inbound.RestrictionsRoute
 import com.myfamilypal.feature.foods.adapters.inbound.DietRoute
 import com.myfamilypal.feature.foods.adapters.inbound.AllergiesRoute
@@ -77,7 +78,8 @@ object FoodsModule {
         scope.entry<MfpRoute.DiaryNutrients> { NutrientsRoute(it.memberId, it.date) }
         scope.entry<MfpRoute.DiaryEntryEdit> { EditEntryRoute(it.memberId, it.date, it.entryId) }
         scope.entry<MfpRoute.MacroTargets> { TargetsRoute(it.memberId) }
-        scope.entry<MfpRoute.MacroTargetsEdit> { TargetsEditRoute(it.memberId) }
+        scope.entry<MfpRoute.MacroTargetsEdit> { TargetsEditRoute(it.memberId, it.suggested) }
+        scope.entry<MfpRoute.MacroTargetsSuggest> { TargetsSuggestRoute(it.memberId) }
         scope.entry<MfpRoute.MacroTargetsHistory> { TargetsHistoryRoute(it.memberId) }
         scope.entry<MfpRoute.MacroTargetsDaily> { DailyFoodsRoute(it.memberId) }
         scope.entry<MfpRoute.Restrictions> { RestrictionsRoute(it.memberId) }

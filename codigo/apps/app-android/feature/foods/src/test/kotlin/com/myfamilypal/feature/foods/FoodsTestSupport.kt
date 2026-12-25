@@ -21,6 +21,7 @@ import com.myfamilypal.core.navigation.CreatedFood
 import com.myfamilypal.core.navigation.LocalMfpNavigator
 import com.myfamilypal.core.navigation.MfpNavigator
 import com.myfamilypal.core.navigation.MfpRoute
+import com.myfamilypal.core.navigation.SuggestedTarget
 import com.myfamilypal.core.networking.FixedConnectivity
 import com.myfamilypal.feature.foods.domain.HealthNoticeSeen
 import com.myfamilypal.feature.foods.adapters.inbound.FamilyFoodViewModel
@@ -49,6 +50,8 @@ import com.myfamilypal.feature.foods.adapters.inbound.TargetsHistoryRoute
 import com.myfamilypal.feature.foods.adapters.inbound.RestrictionsRoute
 import com.myfamilypal.feature.foods.adapters.inbound.DietRoute
 import com.myfamilypal.feature.foods.adapters.inbound.AllergiesRoute
+import com.myfamilypal.feature.foods.adapters.inbound.TargetsSuggestRoute
+import com.myfamilypal.feature.foods.adapters.inbound.TargetsSuggestViewModel
 import com.myfamilypal.feature.foods.adapters.inbound.TargetsViewModel
 import com.myfamilypal.feature.foods.adapters.inbound.RestrictionsViewModel
 import com.myfamilypal.feature.foods.adapters.inbound.MealDetailRoute
@@ -177,7 +180,8 @@ class FoodsScreens(
     private fun targetsVm() = TargetsViewModel(world.diary, world.useCases, world.changes)
     private fun restrictionsVm() = RestrictionsViewModel(world.diary, world.useCases, world.changes, world.healthNotice)
     fun targets(member: String = "guilherme") = targetsVm().also { vm -> show { TargetsRoute(member, vm) } }
-    fun targetsEdit(member: String = "guilherme") = targetsVm().also { vm -> show { TargetsEditRoute(member, vm) } }
+    fun targetsEdit(member: String = "guilherme", suggested: SuggestedTarget? = null) = targetsVm().also { vm -> show { TargetsEditRoute(member, suggested, vm) } }
+    fun targetsSuggest(member: String = "guilherme") = TargetsSuggestViewModel(world.diary, world.useCases, world.changes).also { vm -> show { TargetsSuggestRoute(member, vm) }; idle(1) }
     fun targetsHistory(member: String = "guilherme") = targetsVm().also { vm -> show { TargetsHistoryRoute(member, vm) } }
     fun dailyFoods(member: String = "guilherme") = DailyFoodsViewModel(world.diary, world.useCases, world.changes).also { vm -> show { DailyFoodsRoute(member, vm) } }
     fun restrictions(member: String = "guilherme") = restrictionsVm().also { vm -> show { RestrictionsRoute(member, vm) } }

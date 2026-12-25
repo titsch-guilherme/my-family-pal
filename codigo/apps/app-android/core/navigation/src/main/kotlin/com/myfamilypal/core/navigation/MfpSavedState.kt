@@ -44,6 +44,7 @@ val mfpNavKeys = SerializersModule {
         subclass(MfpRoute.DiaryEntryEdit::class)
         subclass(MfpRoute.MacroTargets::class)
         subclass(MfpRoute.MacroTargetsEdit::class)
+        subclass(MfpRoute.MacroTargetsSuggest::class)
         subclass(MfpRoute.MacroTargetsHistory::class)
         subclass(MfpRoute.MacroTargetsDaily::class)
         subclass(MfpRoute.Restrictions::class)

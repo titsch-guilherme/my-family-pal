@@ -145,8 +145,19 @@ data class DailyFoods(val totals: Macros, val items: List<DailyFood>)
 /** Amount of a daily food, in one of the food's measures or a universal one. */
 data class DailyAmount(val measureId: String, val quantity: Double)
 
-/** [dailyFoods] null: no target, or no daily food. */
-data class MemberTargets(val targets: Targets?, val staleSuggestion: Boolean, val history: List<TargetsHistoryItem> = emptyList(), val dailyFoods: DailyFoods? = null)
+data class MemberTargets(
+    val targets: Targets?,
+    /** RN-ALI-MACRO-016: the weight moved 2 kg or more since the suggested target was calculated. */
+    val staleSuggestion: Boolean,
+    val history: List<TargetsHistoryItem> = emptyList(),
+    /** Null: no target, or no daily food. */
+    val dailyFoods: DailyFoods? = null,
+    /** Weight used by the suggested target in force and the latest weight record (RF-ALI-MACRO-012). */
+    val suggestionWeightKg: Double? = null,
+    val currentWeightKg: Double? = null,
+    /** Target of the active weight goal, for the note of a suggested target ("a partir do objetivo"). */
+    val weightGoalTargetKg: Double? = null,
+)
 
 data class DietaryRestrictions(val diet: String?, val restrictions: List<String>, val excludedAllergens: List<String>)
 

@@ -7805,6 +7805,7 @@
         "goal"
       ],
       "destinos": [
+        "android:foods",
         "web:foods"
       ],
       "nota": "Calcular meta com o objetivo de peso ativo (RF-ALI-MACRO-010 C03, DIV-232): mostra o alvo que veio da saúde; goal como em goals.defaultNameReach."
@@ -16101,6 +16102,7 @@
       "en-US": "kg",
       "pt-BR": "kg",
       "destinos": [
+        "android:foods",
         "android:workouts",
         "ios:workouts",
         "web:workouts",
@@ -16115,6 +16117,7 @@
       "en-US": "lb",
       "pt-BR": "lb",
       "destinos": [
+        "android:foods",
         "android:workouts",
         "ios:workouts",
         "web:workouts",
@@ -20875,6 +20878,7 @@
         "value"
       ],
       "destinos": [
+        "android:foods",
         "android:goals",
         "ios:goals",
         "web:foods",
@@ -22127,6 +22131,7 @@
       "en-US": "Sex for the formula",
       "pt-BR": "Sexo para a equação",
       "destinos": [
+        "android:foods",
         "android:goals",
         "ios:goals",
         "web:foods",
@@ -22137,6 +22142,7 @@
       "en-US": "Male",
       "pt-BR": "Masculino",
       "destinos": [
+        "android:foods",
         "android:goals",
         "ios:goals",
         "web:foods",
@@ -22147,6 +22153,7 @@
       "en-US": "Female",
       "pt-BR": "Feminino",
       "destinos": [
+        "android:foods",
         "android:goals",
         "ios:goals",
         "web:foods",
@@ -22157,6 +22164,7 @@
       "en-US": "Date of birth",
       "pt-BR": "Data de nascimento",
       "destinos": [
+        "android:foods",
         "android:goals",
         "ios:goals",
         "web:foods",
@@ -24375,6 +24383,7 @@
         "unit"
       ],
       "destinos": [
+        "android:foods",
         "web:foods"
       ]
     },
@@ -24382,6 +24391,7 @@
       "en-US": "Becomes a weight record in the health area.",
       "pt-BR": "Vira um registro de peso na área de saúde.",
       "destinos": [
+        "android:foods",
         "web:foods"
       ]
     },
@@ -24392,6 +24402,7 @@
         "unit"
       ],
       "destinos": [
+        "android:foods",
         "web:foods"
       ]
     },
@@ -24399,6 +24410,7 @@
       "en-US": "Creates the weight goal in the health area.",
       "pt-BR": "Cria o objetivo de peso na área de saúde.",
       "destinos": [
+        "android:foods",
         "web:foods"
       ]
     },
@@ -24411,6 +24423,7 @@
         "unit"
       ],
       "destinos": [
+        "android:foods",
         "web:foods"
       ]
     },
@@ -24418,6 +24431,7 @@
       "en-US": "Resting energy (kcal a day)",
       "pt-BR": "Gasto em repouso (kcal por dia)",
       "destinos": [
+        "android:foods",
         "web:foods"
       ]
     },
@@ -24425,6 +24439,7 @@
       "en-US": "To calculate from the profile, the app needs height, sex and date of birth. What you enter here is kept in your health profile.",
       "pt-BR": "Para a conta pelo perfil, o app precisa de altura, sexo e data de nascimento. O que você informar aqui fica no seu perfil de saúde.",
       "destinos": [
+        "android:foods",
         "web:foods"
       ]
     },
@@ -24432,6 +24447,7 @@
       "en-US": "Height (cm)",
       "pt-BR": "Altura (cm)",
       "destinos": [
+        "android:foods",
         "web:foods"
       ]
     },
@@ -24439,6 +24455,7 @@
       "en-US": "Without this information, the calculation isn't done. You can still set the target by hand.",
       "pt-BR": "Sem esses dados, o cálculo não é feito. A meta manual continua disponível.",
       "destinos": [
+        "android:foods",
         "web:foods"
       ]
     },
@@ -24452,6 +24469,7 @@
         "level"
       ],
       "destinos": [
+        "android:foods",
         "web:foods"
       ]
     },
@@ -24470,6 +24488,7 @@
         "unit"
       ],
       "destinos": [
+        "android:foods",
         "web:foods"
       ]
     },
@@ -24480,6 +24499,7 @@
         "floor"
       ],
       "destinos": [
+        "android:foods",
         "web:foods"
       ]
     },
@@ -24491,6 +24511,7 @@
         "unit"
       ],
       "destinos": [
+        "android:foods",
         "web:foods"
       ]
     },
@@ -24502,6 +24523,7 @@
         "unit"
       ],
       "destinos": [
+        "android:foods",
         "web:foods"
       ]
     },

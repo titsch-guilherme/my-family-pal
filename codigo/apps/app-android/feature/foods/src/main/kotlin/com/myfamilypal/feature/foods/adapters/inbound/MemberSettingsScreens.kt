@@ -49,6 +49,7 @@ import com.myfamilypal.core.designsystem.components.MfpTone
 import com.myfamilypal.core.designsystem.theme.MfpTheme
 import com.myfamilypal.core.navigation.LocalMfpNavigator
 import com.myfamilypal.core.navigation.MfpRoute
+import com.myfamilypal.core.navigation.SuggestedTarget
 import com.myfamilypal.feature.foods.R
 import com.myfamilypal.feature.foods.domain.DiaryRules
 import com.myfamilypal.feature.foods.domain.DietaryRestrictions
@@ -61,8 +62,8 @@ import com.myfamilypal.feature.foods.domain.TargetsInput
 import com.myfamilypal.feature.foods.domain.TargetsOrigin
 
 // Meta nutricional (RF-ALI-MACRO-001 to -005, -008, -009, -011; prototype MetaNutricional) and Dieta e alergias
-// (RF-ALI-RESTRICAO-001 to -003; prototype Restricoes). "Calcular uma meta sugerida" (RF-ALI-MACRO-010, -012) needs
-// the weight goal of module 03: not offered yet (DEC-070, DEC-102).
+// (RF-ALI-RESTRICAO-001 to -003; prototype Restricoes). "Calcular uma meta sugerida" (RF-ALI-MACRO-010) has its own
+// screen (TargetsSuggestScreen.kt); a suggestion that got old is flagged here (RF-ALI-MACRO-012).
 
 /** % of each macro: the stored split in percent mode, else from the grams' calories. */
 internal fun splitOf(t: Targets): PercentSplit =
@@ -96,13 +97,13 @@ internal fun <T> MemberFrame(
 }
 
 @Composable
-private fun TargetsBanner(s: MemberData<*>) {
+internal fun TargetsBanner(s: MemberData<*>) {
     if (s.self) return
     MfpBanner(stringResource(if (s.dependent) R.string.targets_dependent_banner else R.string.targets_other_adult_banner, s.memberName), tone = MfpTone.Info)
 }
 
 @Composable
-private fun TargetsSplit(t: Targets) {
+internal fun TargetsSplit(t: Targets) {
     val s = splitOf(t)
     fun g(v: Double?) = if (v == null) "—" else "${DiaryFormat.kcal(v)} g"
     MfpMacroSplit(
@@ -129,11 +130,13 @@ fun TargetsRoute(memberId: String, viewModel: TargetsViewModel = hiltViewModel()
     val error by viewModel.error.collectAsStateWithLifecycle()
     val snackbar = remember { SnackbarHostState() }
     val navigator = LocalMfpNavigator.current
+    val kept by viewModel.keptStale.collectAsStateWithLifecycle()
     var removeOpen by remember { mutableStateOf(false) }
     CollectEffects(viewModel.effects, snackbar)
     ShowNotice(viewModel::takeNotice, snackbar)
     val you = stringResource(R.string.diary_you_lower)
     val edit = { id: String -> navigator.navigate(MfpRoute.MacroTargetsEdit(id)) }
+    val suggest = { id: String -> navigator.navigate(MfpRoute.MacroTargetsSuggest(id)) }
     val current = (state as? Load.Ready)?.value
     // Another adult's target changes from the dock (prototype MetaNutricional `outroAdulto`).
     val dock: (@Composable (MemberData<MemberTargets>) -> Unit)? = if (current == null || current.self || current.data.targets == null) null else { s ->
@@ -151,14 +154,38 @@ fun TargetsRoute(memberId: String, viewModel: TargetsViewModel = hiltViewModel()
                 body = stringResource(R.string.targets_empty_body),
                 icon = FoodIcons.Target,
                 module = MfpModule.Alimentacao,
-                actions = { MfpButton(stringResource(R.string.targets_set_in_grams), { edit(s.memberId) }, Modifier.fillMaxWidth()) },
+                actions = {
+                    MfpButton(stringResource(R.string.targets_set_in_grams), { edit(s.memberId) }, Modifier.fillMaxWidth())
+                    // RN-ALI-MACRO-004: no suggestion for a dependent.
+                    if (!s.dependent) MfpButton(stringResource(R.string.targets_calculate_suggestion), { suggest(s.memberId) }, Modifier.fillMaxWidth(), style = MfpButtonStyle.Outline)
+                },
             )
             if (s.dependent) Note(stringResource(R.string.targets_dependent_no_suggestion))
             return@MemberFrame
         }
         val last = s.data.history.firstOrNull()
-        // The prototype does not say who changed another adult's target (DIV-1722).
-        val lastChange = last?.takeIf { s.self || s.dependent }?.let { stringResource(R.string.targets_last_change, FoodsFormat.shortDate(it.changedAt), s.who(it.changedBy, you)) }
+        // The weight moved since the suggestion: the target never changes by itself.
+        if (s.data.staleSuggestion && staleKey(s) !in kept) {
+            MfpBanner(
+                stringResource(R.string.targets_stale_banner, last?.let { FoodsFormat.shortDate(it.changedAt) }.orEmpty(), WeightFormat.text(s.data.suggestionWeightKg ?: 0.0), WeightFormat.text(s.data.currentWeightKg ?: 0.0), WeightFormat.unit()),
+                tone = MfpTone.Warning,
+                actions = {
+                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        MfpButton(stringResource(R.string.targets_recalculate), { suggest(s.memberId) }, style = MfpButtonStyle.Text)
+                        MfpButton(stringResource(R.string.targets_keep), { viewModel.keepStale(s) }, style = MfpButtonStyle.Text)
+                    }
+                },
+            )
+        }
+        val goalKg = s.data.weightGoalTargetKg
+        val lastChange = when {
+            last == null -> null
+            targets.origin == TargetsOrigin.Suggested && goalKg != null ->
+                stringResource(R.string.targets_defined_by_percent_suggested, FoodsFormat.shortDate(last.changedAt), stringResource(R.string.goals_default_name_reach, WeightFormat.withUnit(goalKg)))
+            // The prototype does not say who changed another adult's target (DIV-1722).
+            s.self || s.dependent -> stringResource(R.string.targets_last_change, FoodsFormat.shortDate(last.changedAt), s.who(last.changedBy, you))
+            else -> null
+        }
         if (s.self) {
             NutriSplit(gap = 12.dp, left = { TargetPanel(targets, lastChange) }) {
                 Panel {
@@ -167,6 +194,7 @@ fun TargetsRoute(memberId: String, viewModel: TargetsViewModel = hiltViewModel()
                 }
                 MfpList {
                     MfpListItem(stringResource(R.string.targets_change), onClick = { edit(s.memberId) })
+                    MfpListItem(stringResource(R.string.targets_calculate_suggested), onClick = { suggest(s.memberId) })
                     DailyFoodsRow(s) { navigator.navigate(MfpRoute.MacroTargetsDaily(s.memberId)) }
                     MfpListItem(stringResource(R.string.targets_history), onClick = { navigator.navigate(MfpRoute.MacroTargetsHistory(s.memberId)) })
                     RemoveRow { removeOpen = true }
@@ -221,7 +249,7 @@ private fun text(v: Double?) = v?.let { if (it == Math.floor(it)) it.toLong().to
 
 /** RF-ALI-MACRO-001, -002, -004 (grams), -009 (calories and %), -011 (restore the goal's split). */
 @Composable
-fun TargetsEditRoute(memberId: String, viewModel: TargetsViewModel = hiltViewModel()) {
+fun TargetsEditRoute(memberId: String, suggested: SuggestedTarget? = null, viewModel: TargetsViewModel = hiltViewModel()) {
     LaunchedEffect(memberId) { viewModel.load(memberId) }
     val state by viewModel.state.collectAsStateWithLifecycle()
     val busy by viewModel.busy.collectAsStateWithLifecycle()
@@ -234,12 +262,17 @@ fun TargetsEditRoute(memberId: String, viewModel: TargetsViewModel = hiltViewMod
         MemberFrame(title, state, snackbar, viewModel::retry) {}
         return
     }
-    TargetsForm(title, ready, busy, error, snackbar, viewModel::save)
+    TargetsForm(title, ready, suggested, busy, error, snackbar, viewModel::save)
 }
 
 @Composable
-private fun TargetsForm(title: String, s: MemberData<MemberTargets>, busy: Boolean, error: ActionError?, snackbar: SnackbarHostState, onSave: (TargetsInput) -> Unit) {
-    val current = s.data.targets
+private fun TargetsForm(title: String, s: MemberData<MemberTargets>, suggested: SuggestedTarget?, busy: Boolean, error: ActionError?, snackbar: SnackbarHostState, onSave: (TargetsInput) -> Unit) {
+    // "Ajustar" on the suggestion opens the form with it, in calories and % (RF-ALI-MACRO-010 C01).
+    val current = suggested?.let {
+        val split = PercentSplit(it.carbs, it.protein, it.fat)
+        val (carbs, protein, fat) = DiaryRules.gramsFromPercent(it.kcal.toDouble(), split)
+        Targets(it.kcal.toDouble(), protein.toDouble(), carbs.toDouble(), fat.toDouble(), percentMode = true, percent = split)
+    } ?: s.data.targets
     val startSplit = current?.let(::splitOf) ?: DiaryRules.DEFAULT_SPLIT
     var percentMode by rememberSaveable { mutableStateOf(current?.percentMode == true) }
     var gc by rememberSaveable { mutableStateOf(text(current?.carbsG)) }
