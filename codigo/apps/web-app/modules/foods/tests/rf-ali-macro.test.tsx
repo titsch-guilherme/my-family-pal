@@ -166,6 +166,8 @@ describe('RF-ALI-MACRO-008 Histórico de alterações da meta', () => {
     const items = await screen.findAllByRole('listitem');
     expect(items.length).toBeGreaterThanOrEqual(2);
     expect(items[0]!.textContent).toContain('2.200 kcal · 45/25/30');
+    // The target was created in grams (prototype, state `historico`).
+    expect(items.at(-1)!.textContent).toContain('Meta criada: 250 g C · 120 g P · 80 g G');
   });
 });
 

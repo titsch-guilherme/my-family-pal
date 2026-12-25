@@ -416,10 +416,12 @@ export function TargetsHistoryPage() {
       <ul className="mfp-list">
         {items.map((h, i) => {
           const total = effectiveKcal(h.targets);
+          // The first target typed in grams reads as it was created, in grams; the others compare by calories and split.
+          const createdInGrams = i === items.length - 1 && h.targets.mode === 'grams';
           const title =
             h.targets.carbsG === null && h.targets.proteinG === null && h.targets.fatG === null
               ? t.targets.removedEntry
-              : total !== null
+              : total !== null && !createdInGrams
                 ? `${kcal(total)} kcal · ${splitText(splitOf(h.targets))}`
                 : t.targets.created(String(h.targets.carbsG ?? '—'), String(h.targets.proteinG ?? '—'), String(h.targets.fatG ?? '—'));
           const meta = [shortDate(h.changedAt), who(h.changedBy), h.targets.origin === 'suggested' ? t.targets.suggestedByGoal : null].filter(Boolean).join(' · ');
