@@ -65,6 +65,8 @@ enum Captura {
     /// `secao`: a seção de Alimentação da tela (0 Diário, 1 Cardápio, 2 Receitas, 3 Alimentos), em destaque na gaveta.
     static func gravar<V: View>(_ id: String, moldura: Moldura = .detalhe, secao: Int = 0, largo: (() -> AnyView)? = nil,
                                 @ViewBuilder _ tela: () -> V) async throws {
+        // The family of the prototype is in Brazil: times read in São Paulo ("às 7:42"), whatever the Mac's time zone.
+        NSTimeZone.default = TimeZone(identifier: "America/Sao_Paulo")!
         let pasta = ProcessInfo.processInfo.environment["MFP_SNAPSHOTS_DIR"].map { URL(fileURLWithPath: $0) }
         if let pasta { try FileManager.default.createDirectory(at: pasta, withIntermediateDirectories: true) }
         for tamanho in Tamanho.allCases {
