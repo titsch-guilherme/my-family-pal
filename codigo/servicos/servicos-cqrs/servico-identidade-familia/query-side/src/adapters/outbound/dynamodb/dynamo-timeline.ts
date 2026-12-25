@@ -1,4 +1,4 @@
-import { BatchWriteCommand, PutCommand, QueryCommand } from '@aws-sdk/lib-dynamodb';
+import { BatchWriteCommand, PutCommand, QueryCommand, TransactWriteCommand } from '@aws-sdk/lib-dynamodb';
 import { TIMELINE_MONTHS, type TimelineEntry, type TimelineOwner } from '../../../domain/timeline.ts';
 import type { TimelineStore } from '../../../ports/timeline.ts';
 import type { DocumentClientLike } from './document-client.ts';
@@ -17,6 +17,11 @@ const MARK_SECONDS = 30 * 24 * 60 * 60;
 
 const partitionOf = (owner: TimelineOwner): string => ('familyId' in owner ? `FAMILY#${owner.familyId}` : `USER#${owner.userId}`);
 
+const isRefusedByMark = (error: unknown): boolean =>
+  error instanceof Error &&
+  error.name === 'TransactionCanceledException' &&
+  ((error as { CancellationReasons?: ReadonlyArray<{ Code?: string }> }).CancellationReasons ?? []).some(({ Code }) => Code === 'ConditionalCheckFailed');
+
 interface Page {
   readonly Items?: ReadonlyArray<TimelineEntry & { readonly PK: string; readonly SK: string; readonly expiresAt: number }>;
   readonly LastEvaluatedKey?: Record<string, unknown>;
@@ -32,9 +37,26 @@ export class DynamoTimeline implements TimelineStore {
     this.#table = tableName;
   }
 
+  /**
+   * The entry may come after the deletion: the queue does not keep the order, and a sign-in can still happen while the
+   * login is being removed. One transaction looks for the mark and writes, so an entry is either refused by the mark or
+   * was there before it, and `delete` finds it.
+   */
   async put(owner: TimelineOwner, entry: TimelineEntry): Promise<void> {
+    const PK = partitionOf(owner);
     const expiresAt = Math.floor(Date.parse(entry.at) / 1000) + RETENTION_SECONDS;
-    await this.#client.send(new PutCommand({ TableName: this.#table, Item: { PK: partitionOf(owner), SK: `${entry.at}#${entry.id}`, ...entry, expiresAt } }));
+    try {
+      await this.#client.send(
+        new TransactWriteCommand({
+          TransactItems: [
+            { ConditionCheck: { TableName: this.#table, Key: { PK, SK: DELETED }, ConditionExpression: 'attribute_not_exists(PK)' } },
+            { Put: { TableName: this.#table, Item: { PK, SK: `${entry.at}#${entry.id}`, ...entry, expiresAt } } },
+          ],
+        }),
+      );
+    } catch (error) {
+      if (!isRefusedByMark(error)) throw error;
+    }
   }
 
   read(owner: TimelineOwner, before?: string): AsyncGenerator<TimelineEntry> {
@@ -62,7 +84,7 @@ export class DynamoTimeline implements TimelineStore {
 
   async delete(owner: TimelineOwner): Promise<void> {
     const PK = partitionOf(owner);
-    // Before reading what there is to delete: see `wasDeleted`.
+    // Before reading what there is to delete: see `put`.
     await this.#client.send(new PutCommand({ TableName: this.#table, Item: { PK, SK: DELETED, expiresAt: Math.floor(Date.now() / 1000) + MARK_SECONDS } }));
     const keys: { PK: string; SK: string }[] = [];
     for await (const { at, id } of this.#read(owner, AFTER_ENTRIES, true)) keys.push({ PK, SK: `${at}#${id}` });
@@ -76,17 +98,5 @@ export class DynamoTimeline implements TimelineStore {
         if (pending.length > 0) await new Promise((resolve) => setTimeout(resolve, 50 * 2 ** attempt));
       }
     }
-  }
-
-  async wasDeleted(owner: TimelineOwner): Promise<boolean> {
-    const page = (await this.#client.send(
-      new QueryCommand({
-        TableName: this.#table,
-        KeyConditionExpression: 'PK = :pk AND SK = :deleted',
-        ExpressionAttributeValues: { ':pk': partitionOf(owner), ':deleted': DELETED },
-        ConsistentRead: true,
-      }),
-    )) as Page;
-    return (page.Items?.length ?? 0) > 0;
   }
 }

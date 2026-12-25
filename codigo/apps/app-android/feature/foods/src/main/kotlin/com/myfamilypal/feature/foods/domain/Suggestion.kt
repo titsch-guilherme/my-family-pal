@@ -14,6 +14,9 @@ enum class WeightGoal(val wire: String, private val catalogId: String) {
     ;
 
     val catalog get() = NutritionNames.weightGoals.first { it.id == catalogId }
+
+    /** The goal's split of the calories (RN-ALI-MACRO-012). */
+    val split get() = catalog.let { PercentSplit(it.carbs, it.protein, it.fat) }
 }
 
 enum class Sex(val wire: String) { Female("female"), Male("male") }

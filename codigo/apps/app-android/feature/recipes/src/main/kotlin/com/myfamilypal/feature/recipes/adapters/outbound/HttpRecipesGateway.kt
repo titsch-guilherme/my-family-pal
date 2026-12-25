@@ -78,11 +78,33 @@ class HttpRecipesGateway @Inject constructor(private val api: ApiClient, private
         )
     }
 
+    /** Every page (50 recipes each): the screen filters the whole list on the device (RF-ALI-RECEITA-001). */
     override suspend fun searchRecipes(familyId: String, text: String?): MfpResult<List<RecipeSummary>> {
         val params = buildMap { put("familyId", familyId); if (!text.isNullOrEmpty()) put("text", text) }
-        return nutrition.query<RecipePageDto>(N.searchRecipes, params).map { page ->
+        return everyPage(params, RecipePageDto::nextCursor, { nutrition.query(N.searchRecipes, it) }) { page ->
             page.items.map { RecipeSummary(it.recipeId, it.name, it.perServing.toDomain(), it.servings, meals(it.meals), it.prepMinutes, it.allergens.orEmpty()) }
         }
+    }
+
+    /** A page that fails is an error, not a shorter list. */
+    private suspend fun <P, T> everyPage(
+        params: Map<String, String>,
+        cursorOf: (P) -> String?,
+        read: suspend (Map<String, String>) -> MfpResult<P>,
+        items: (P) -> List<T>,
+    ): MfpResult<List<T>> {
+        val all = mutableListOf<T>()
+        var cursor: String? = null
+        do {
+            when (val page = read(params + listOfNotNull(cursor?.let { "cursor" to it }))) {
+                is MfpResult.Failure -> return page
+                is MfpResult.Success -> {
+                    all += items(page.value)
+                    cursor = cursorOf(page.value)
+                }
+            }
+        } while (cursor != null)
+        return MfpResult.Success(all)
     }
 
     override suspend fun getRecipe(familyId: String, recipeId: String) =
@@ -107,19 +129,10 @@ class HttpRecipesGateway @Inject constructor(private val api: ApiClient, private
         nutrition.command<RecipeRefBody, CommandAck>(N.deleteRecipe, RecipeRefBody(familyId, recipeId)).map { }
 
     override suspend fun searchAppRecipes(familyId: String, text: String?): MfpResult<List<AppRecipeSummary>> {
-        val recipes = mutableListOf<AppRecipeSummary>()
-        var cursor: String? = null
-        do {
-            val params = buildMap { put("familyId", familyId); if (!text.isNullOrEmpty()) put("text", text); put("locale", appLocale()); cursor?.let { put("cursor", it) } }
-            when (val page = nutrition.query<BaseRecipePageDto>(N.searchBaseRecipes, params)) {
-                is MfpResult.Failure -> return page
-                is MfpResult.Success -> {
-                    recipes += page.value.items.map { AppRecipeSummary(RecipeSummary(it.baseRecipeId, it.name, it.perServing.toDomain(), it.servings, meals(it.meals), allergens = it.allergens.orEmpty()), it.familyRecipeId) }
-                    cursor = page.value.nextCursor
-                }
-            }
-        } while (cursor != null)
-        return MfpResult.Success(recipes)
+        val params = buildMap { put("familyId", familyId); if (!text.isNullOrEmpty()) put("text", text); put("locale", appLocale()) }
+        return everyPage(params, BaseRecipePageDto::nextCursor, { nutrition.query(N.searchBaseRecipes, it) }) { page ->
+            page.items.map { AppRecipeSummary(RecipeSummary(it.baseRecipeId, it.name, it.perServing.toDomain(), it.servings, meals(it.meals), allergens = it.allergens.orEmpty()), it.familyRecipeId) }
+        }
     }
 
     override suspend fun getAppRecipe(familyId: String, baseRecipeId: String) =

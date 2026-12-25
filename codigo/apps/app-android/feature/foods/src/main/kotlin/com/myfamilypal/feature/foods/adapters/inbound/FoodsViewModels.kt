@@ -57,7 +57,7 @@ sealed interface FoodsNotice {
     data object MenuMealsSaved : FoodsNotice
     data object ItemRemoved : FoodsNotice
     data object EntryRestored : FoodsNotice
-    data class PlannedLogged(val meal: com.myfamilypal.feature.foods.domain.Meal, val recipeName: String, val portion: Double, val serving: com.myfamilypal.feature.foods.domain.FoodServing? = null) : FoodsNotice
+    data class PlannedLogged(val meal: com.myfamilypal.feature.foods.domain.Meal, val name: String, val amount: String) : FoodsNotice
     data class Copied(val count: Int, val meal: com.myfamilypal.feature.foods.domain.Meal) : FoodsNotice
 
     /** A food registered from "Cadastrar com este código" (RF-ALI-ALIMENTO-008); "Adicionar alimento" takes it. */
@@ -82,7 +82,7 @@ sealed interface FoodsEffect {
     data class Undoable(val notice: FoodsNotice, val undo: () -> Unit) : FoodsEffect
 
     /** What was logged, with "Ver diário", which goes back to the diary (prototype AdicionarAlimento `registrado`). */
-    data class Logged(val notice: FoodsNotice) : FoodsEffect
+    data class Logged(val notice: FoodsNotice, val diary: MfpRoute.Diary) : FoodsEffect
 }
 
 /** A refused command: the problem+json `code` (or `network`) and what the refusal names. */
@@ -189,7 +189,12 @@ class FoodsListViewModel @Inject constructor(private val diary: DiaryUseCases, u
 
     init {
         loadContext()
-        reloadOnChanges { (state.value as? Load.Ready)?.value?.let { search(it, debounce = false) } }
+        reloadOnChanges {
+            current()?.let {
+                search(it, debounce = false)
+                loadFavorites(it.context)
+            }
+        }
     }
 
     fun retry() = (state.value as? Load.Ready)?.value?.let { search(it, debounce = false) } ?: loadContext()

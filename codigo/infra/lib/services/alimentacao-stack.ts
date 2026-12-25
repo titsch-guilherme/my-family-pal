@@ -15,8 +15,10 @@ import type * as lambda from 'aws-cdk-lib/aws-lambda';
 import { SqsEventSource } from 'aws-cdk-lib/aws-lambda-event-sources';
 import * as s3 from 'aws-cdk-lib/aws-s3';
 import * as sqs from 'aws-cdk-lib/aws-sqs';
+import * as ssm from 'aws-cdk-lib/aws-ssm';
 import type { Construct } from 'constructs';
 import type { EnvConfig } from '../../envs/_schema.ts';
+import { catalogFilesParameter } from '../backoffice-web-stack.ts';
 import { serviceDist } from '../paths.ts';
 import { SERVICE } from './alimentacao-data-stack.ts';
 import { BATCH_WORKER_TIMEOUT, catalogBatches } from './catalog-batches.ts';
@@ -173,14 +175,14 @@ export class AlimentacaoStack extends Stack {
       readBranded(admin.command, { searches: false });
       readBranded(admin.query, { searches: true });
       // A recipe with a corrected item may have a branded product too, and all its ingredients are read again; a code of a
-      // branded product is no suggestion.
-      for (const follower of this.baseCatalogManagement(config, props.management, props, fn, pseudonym)) readBranded(follower, { searches: false });
+      // branded product is no suggestion, and the operators' queue points to the product.
+      for (const reader of this.baseCatalogManagement(config, props.management, props, fn, pseudonym)) readBranded(reader, { searches: false });
     }
   }
 
   /**
    * The operators' functions (RF-BKO-CATBASE-*, ADR-0061): apart from the families' ones, with only the base catalog in reach.
-   * Answers the functions that follow the bus: a correction in the families' recipes, and the products the families register.
+   * Answers the ones that read the branded products too: the commands, the queries, and the two that follow the bus.
    */
   private baseCatalogManagement(
     config: EnvConfig,
@@ -195,6 +197,8 @@ export class AlimentacaoStack extends Stack {
       alarms,
       service: SERVICE,
     });
+    // The dashboard lets its page reach this bucket.
+    new ssm.StringParameter(this, 'CatalogFilesParameter', { parameterName: catalogFilesParameter(config.name), stringValue: batches.variables.BATCH_BUCKET });
     const variables = { ...managementVariables(this, management), ...batches.variables, ...pseudonym.variables };
     const command = fn('ManagementCommand', serviceDist(SERVICE, 'command-side', 'management'), 'index.handler', { TABLE_NAME: writeTable.tableName, ...variables });
     const query = fn('ManagementQuery', serviceDist(SERVICE, 'query-side', 'management'), 'index.handler', { TABLE_NAME: writeTable.tableName, WRITE_TABLE_NAME: writeTable.tableName, ...variables }, 20);
@@ -220,7 +224,7 @@ export class AlimentacaoStack extends Stack {
     allow(worker, ['GetItem', 'BatchGetItem', 'Query', 'PutItem', 'BatchWriteItem', 'DeleteItem'], ['CATALOG#*']);
     allow(query, ['GetItem', 'BatchGetItem', 'Query'], ['CATALOG#*']);
     managementRoutes(management, SLUG, { command, query, operations: BASE_CATALOG_OPERATIONS });
-    return [this.baseFoodRecipes(config, { writeTable, bus, alarms }, fn, pseudonym), this.foodSuggestions(config, { writeTable, bus, alarms }, fn, pseudonym)];
+    return [command, query, this.baseFoodRecipes(config, { writeTable, bus, alarms }, fn, pseudonym), this.foodSuggestions(config, { writeTable, bus, alarms }, fn, pseudonym)];
   }
 
   /**

@@ -127,4 +127,18 @@ describe('RF-ALI-RECEITA-010 Ver as receitas do app e adicionar à família', ()
     expect(JSON.stringify(sent[1])).toMatch(/receita-x.*pt-BR/);
     expect(JSON.stringify(sent[2])).toMatch(/AddRecipeToFamily.*receita-x.*pt-BR/);
   });
+
+  it.each([
+    ['[RF-ALI-RECEITA-001] C01 receitas da família', 'searchRecipes'],
+    ['[RF-ALI-RECEITA-010] C01 receitas do app', 'searchAppRecipes'],
+  ] as const)('%s: a lista que passa de uma página do serviço vem toda', async (_, search) => {
+    const sent: HttpRequest[] = [];
+    const pages = [{ items: [{ name: 'Arroz branco' }], nextCursor: 'page-2' }, { items: [{ name: 'Feijão caseiro' }], nextCursor: null }];
+    const http: HttpClient = { request: async (r: HttpRequest) => (sent.push(r), { data: pages[sent.length - 1] } as never) };
+    const found = await createHttpRecipesGateway(http)[search]('F1', { text: 'ar' });
+    expect(found.items.map((r) => r.name)).toEqual(['Arroz branco', 'Feijão caseiro']);
+    expect(sent).toHaveLength(2);
+    expect(JSON.stringify(sent[0])).not.toContain('cursor');
+    expect(JSON.stringify(sent[1])).toContain('page-2');
+  });
 });

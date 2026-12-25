@@ -176,6 +176,14 @@
     <string name="diary_copy_from_other_day">Copy from another day</string>
     <string name="diary_from_menu">from the menu</string>
     <string name="diary_on_the_menu">On the menu</string>
+    <string name="diary_planned_sheet_title">Log %1$s</string>
+    <string name="diary_log_all">Log all</string>
+    <string name="diary_from_menu_item">From the menu · %1$s kcal</string>
+    <string name="diary_instead_of">Instead of %1$s · %2$s kcal</string>
+    <string name="diary_servings_invalid">Enter 0.25 to 3 servings, in steps of 0.25.</string>
+    <string name="diary_swap">Swap</string>
+    <string name="diary_swap_for">Swap %1$s</string>
+    <string name="diary_swap_suggested">Suggested quantity to keep the calories. You can change it.</string>
     <string name="diary_ate_planned">I ate what was planned</string>
     <string name="diary_previous_day">Previous day</string>
     <string name="diary_next_day">Next day</string>

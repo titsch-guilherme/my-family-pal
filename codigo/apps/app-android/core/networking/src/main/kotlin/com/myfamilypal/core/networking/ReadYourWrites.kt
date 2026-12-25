@@ -37,6 +37,12 @@ class ReadYourWrites @Inject constructor() {
         versions.isNotEmpty()
     }
 
+    /** The writes belong to the account that leaves: whoever signs in next in the same run never waits for them (ADR-0078). */
+    fun clear() = synchronized(written) {
+        written.clear()
+        latest.clear()
+    }
+
     /** The version a read of the aggregate waits for, if a command of this run wrote it and no read has caught up. */
     fun minVersion(aggregateId: String?): Int? = aggregateId?.let { synchronized(written) { written[it] } }
 

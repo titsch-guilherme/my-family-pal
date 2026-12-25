@@ -35,6 +35,7 @@ import com.myfamilypal.feature.recipes.adapters.inbound.RecipesChanges
 import com.myfamilypal.feature.recipes.adapters.inbound.RecipesListViewModel
 import com.myfamilypal.feature.recipes.adapters.inbound.RecipesRoute
 import com.myfamilypal.feature.recipes.application.RecipesUseCases
+import com.myfamilypal.feature.recipes.domain.RecipesGateway
 import com.myfamilypal.feature.recipes.fake.FakeRecipesGateway
 import com.myfamilypal.feature.recipes.fake.FakeRecipesPersona
 import com.myfamilypal.feature.recipes.fake.FakeRecipesState
@@ -60,10 +61,10 @@ class RecordingNavigator : MfpNavigator {
 }
 
 /** The example family of the prototypes (Guilherme, Marina and Lia) over the in-memory gateway. */
-class RecipesWorld(persona: FakeRecipesPersona = FakeRecipesPersona.Adult) {
+class RecipesWorld(persona: FakeRecipesPersona = FakeRecipesPersona.Adult, service: (RecipesGateway) -> RecipesGateway = { it }) {
     val state = FakeRecipesState(persona)
     val gateway = FakeRecipesGateway(state)
-    val useCases = RecipesUseCases(gateway)
+    val useCases = RecipesUseCases(service(gateway))
     val changes = RecipesChanges()
     val createdFood = CreatedFood()
     val navigator = RecordingNavigator()
