@@ -74,6 +74,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E1 | 2026-12-13 | `5ce50c16` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#67; anexos em `06-qualidade/auditorias-de-desenvolvimento/02-alimentacao/_local/` |
 | E2 | 2026-12-13 | `f9f47d5f` | Local (JVM, Gradle) | passou | PR titsch-guilherme/my-family-pal#67; anexos em `06-qualidade/auditorias-de-desenvolvimento/02-alimentacao/_local/` |
 | E3 | 2026-12-25 | `9d4cfc0b` | Local (Vitest e capturas do web, nuvem) | passou | PR titsch-guilherme/my-family-pal#761; separador de milhar digitado (DEC-2011); foods 247, recipes 68, menu 124, teclado 16 |
+| E4 | 2026-12-25 | `60b4d4cd` | dev (Playwright, web-app publicado) | passou | Jornada web `02-receitas-da-familia`, com "1.500" na quantidade do ingrediente: 1.335 kcal (DEC-2011); suíte E2E do módulo, 25 de 25 |
 
 ## 3. RNF verificados junto
 
