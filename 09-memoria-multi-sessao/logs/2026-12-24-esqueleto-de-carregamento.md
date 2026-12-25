@@ -1,5 +1,6 @@
 ---
 status: ativo
+resumo: "Esqueleto de carregamento nas telas de alimentação: web pronto (PR 525); faltam Android e iPhone"
 ---
 # 2026-12-24: Esqueleto de carregamento nas telas de alimentação (DAD-01)
 

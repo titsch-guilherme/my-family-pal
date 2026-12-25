@@ -32,6 +32,8 @@ on:
       - codigo/.npmrc
       - codigo/apps/scripts/**
       - codigo/ferramentas-de-carga/alimentos/**
+      - codigo/ferramentas-de-carga/alimentos-de-marca/**
+      - codigo/ferramentas-de-carga/receitas/**
       - 05-design/design-system/tokens/**
       - 05-design/design-system/componentes/mfp-components.css
       - 05-design/marca/logotipo/**
@@ -53,6 +55,7 @@ on:
       - .github/workflows/ci-landing-page.yml
       - .github/actions/infra-setup/**
       - .github/actions/node-setup/**
+      - .github/scripts/run-in-packages.sh
   workflow_dispatch:
 
 permissions:

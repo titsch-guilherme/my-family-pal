@@ -75,6 +75,16 @@ export const loadLabel = (loadKg: number, { member, locale }: Reader): string =>
   return withUnit(shownIn(loadKg, unit), unit, locale);
 };
 
+/** How a food is measured: by weight, or by volume. */
+export type FoodBase = 'g' | 'mL';
+
+/** An amount of a food, stored in g or mL. Its nutrients stay in g. */
+export const foodAmountLabel = (amount: number, base: FoodBase, { member, locale }: Reader): string => {
+  const inOunces = base === 'mL' ? 'fl oz' : 'oz';
+  const unit = unitsOf(member.units, locale).food === 'us' ? inOunces : base;
+  return withUnit(shownFromSi(amount, unit), unit, locale);
+};
+
 export type Meal = 'breakfast' | 'lunch' | 'afternoon_snack' | 'dinner' | 'late_snack';
 
 const MEALS: Readonly<Record<Meal, TextKey>> = {
@@ -87,7 +97,7 @@ const MEALS: Readonly<Record<Meal, TextKey>> = {
 
 export const mealLabel = (meal: Meal, locale: Locale): string => textOf(MEALS[meal], locale);
 
-const PLAIN_UNITS: Readonly<Record<string, string>> = { gram: 'g', milliliter: 'mL' };
+const PLAIN_UNITS: Readonly<Record<string, FoodBase>> = { gram: 'g', milliliter: 'mL' };
 
 /** Of the one-word names of the catalog; the others stay as they are. */
 const plural = (name: string, locale: Locale): string => {
@@ -98,14 +108,17 @@ const plural = (name: string, locale: Locale): string => {
   return name.endsWith('l') ? name.replace(/l$/, 'is') : `${name}s`;
 };
 
-/** "2 fatias", "200 g": the name of a measure is one of the catalog, or what the family wrote for its food. */
-export const portionLabel = (quantity: number, measureName: string, locale: Locale): string => {
+/** "2 fatias", "200 g", "7.1 oz": the name of a measure is one of the catalog, or what the family wrote for its food. */
+export const portionLabel = (quantity: number, measureName: string, reader: Reader): string => {
+  const { locale } = reader;
+  const plain = PLAIN_UNITS[measureName];
+  if (plain) return foodAmountLabel(quantity, plain, reader);
   const many = new Intl.PluralRules(locale).select(quantity) !== 'one';
   const nameOf = (): string => {
     if (measureName === 'serving') return textOf(many ? 'nutrition.servings' : 'nutrition.serving', locale);
     const kind = FOOD_KINDS[measureName]?.[locale].toLocaleLowerCase(locale);
     if (kind) return many ? plural(kind, locale) : kind;
-    return PLAIN_UNITS[measureName] ?? UNIVERSAL_PORTIONS[measureName]?.[locale].toLocaleLowerCase(locale) ?? measureName;
+    return UNIVERSAL_PORTIONS[measureName]?.[locale].toLocaleLowerCase(locale) ?? measureName;
   };
   return `${numberLabel(quantity, locale)} ${nameOf()}`;
 };

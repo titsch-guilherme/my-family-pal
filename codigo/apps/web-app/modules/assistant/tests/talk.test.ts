@@ -28,6 +28,26 @@ describe('conversation', () => {
     expect(failed.messages[1]?.refuses).toBeUndefined();
   });
 
+  it('puts the same request in the place of an attempt that did nothing, and only then', () => {
+    const failed = apply(question, STARTED, delta(0, 'Vou'), { type: 'message.failed', messageId: 'a1', notice: RATE });
+    const ids = (conversation: Conversation) => conversation.messages.map((message) => message.messageId);
+    expect(ids(asked(failed, { clientMessageId: 'q2', text: 'oi' }))).toEqual(['q2']);
+    expect(ids(asked(failed, { clientMessageId: 'q2', text: 'e amanhã?' }))).toEqual(['q1', 'a1', 'q2']);
+    const card: AnswerEvent = { type: 'part.added', messageId: 'a1', partIndex: 0, part: { type: 'result_card', actionId: 'x', domain: 'health', title: 'Peso' } };
+    const partly = apply(question, STARTED, card, { type: 'message.failed', messageId: 'a1', notice: RATE });
+    expect(ids(asked(partly, { clientMessageId: 'q2', text: 'oi' }))).toEqual(['q1', 'a1', 'q2']);
+  });
+
+  it.each<NoticePart>([
+    { type: 'notice', kind: 'attempts', messageKey: 'assistant.attempts.title', retry: true },
+    { type: 'notice', kind: 'unavailable', messageKey: 'assistant.unavailable.title', retry: true },
+  ])('after a failure that may have changed something ($kind), waits for the service to say whether the new one takes the place', (notice) => {
+    const again = asked(apply(question, STARTED, { type: 'message.failed', messageId: 'a1', notice }), { clientMessageId: 'q2', text: 'oi' });
+    const ids = (conversation: Conversation) => conversation.messages.map((message) => message.messageId);
+    expect(ids(apply(again, STARTED))).toEqual(['q2', 'a1']);
+    expect(ids(apply(again, { ...STARTED, messageId: 'a2' }))).toEqual(['q1', 'a1', 'q2', 'a2']);
+  });
+
   it('shows a refusal that comes without a start, and replaces it when the request is sent again', () => {
     const refused = apply(question, { type: 'message.failed', messageId: 'x', notice: RATE });
     expect(refused.messages[1]).toMatchObject({ state: 'failed', parts: [RATE], refuses: 'q1' });
@@ -74,6 +94,7 @@ const gatewayWith = (send: AssistantGateway['send'], more: Partial<AssistantGate
   undo: () => Promise.resolve('done'),
   rate: () => Promise.resolve(),
   stop: () => Promise.resolve(),
+  invite: () => Promise.reject(new Error('not used')),
   send,
   ...more,
 });

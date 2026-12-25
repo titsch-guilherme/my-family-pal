@@ -1,9 +1,10 @@
 import { commandRoutePath, fingerprintOf, queryRoutePath, registerCommand, registerQuery, type CommandOutput, type ServiceApp } from '@mfp/service-kit';
 import { ConflictError, DomainError } from '@mfp/service-kit/errors';
 import type { FastifyRequest } from 'fastify';
+import { limitCalls } from '../call-limit.ts';
 import type { AdminCommand, CommandCall } from '../command.ts';
-import type { AuditTarget, AuditWriter, Channel, Clock, ConfirmationStore, IdGenerator, OperatorAccounts, Reason } from '../ports.ts';
-import { assertRecentSignIn, openSession, type Session } from '../session.ts';
+import type { AuditTarget, AuditWriter, CallCounter, Channel, Clock, ConfirmationStore, IdGenerator, OperatorAccounts, Reason } from '../ports.ts';
+import { assertRecentSignIn, openSession, reauthRequired, type Session } from '../session.ts';
 import { createAuditor } from './auditor.ts';
 import { assertNoneInUrl, headerParams } from './header-params.ts';
 import { commandOperation, queryOperation, type AdminContract, type Operation } from './operations.ts';
@@ -20,6 +21,7 @@ export interface AdminApiOptions {
   readonly operators: OperatorAccounts;
   /** Channel of each app client of the operators' pool; a client that is not here has no access. */
   readonly channels: Readonly<Record<string, Channel>>;
+  readonly calls: CallCounter;
   readonly confirmations: ConfirmationStore;
   readonly trail: AuditWriter;
   readonly clock: Clock;
@@ -49,14 +51,14 @@ interface ControlFields {
 }
 
 /**
- * The management operations of a service, each from its contract (`Admin<Name>`): who may call it, the reason, the two steps,
+ * The management operations of a service, each from its contract (`Admin<Name>`): who may call it, how often, the reason, the two steps,
  * the recent sign-in and the record in the trail. Create it before the routes: it adds the hook that opens the session.
  */
 export const createAdminApi = (app: ServiceApp, options: AdminApiOptions): AdminApi => {
   const { slug, major, confirmations, clock, ids } = options;
   const operations = new Map<string, Operation>();
   const auditor = createAuditor(options);
-  installOperatorSession(app, { operations, claims: options.claims, open: openSession(options), auditor });
+  installOperatorSession(app, { operations, claims: options.claims, open: openSession(options), limit: limitCalls(options), auditor });
 
   /** Runs the operation and records a refusal or a failure, which an operation without a session never reaches. */
   const audited = async <T>(request: FastifyRequest, operation: Operation, details: () => AuditSubject & { readonly reason?: Reason | undefined }, work: () => Promise<T>, recordFailure: boolean): Promise<T> => {
@@ -79,10 +81,24 @@ export const createAdminApi = (app: ServiceApp, options: AdminApiOptions): Admin
       if (operation.twoStep && !command.preview) throw new Error(`${name} takes two steps and has no preview.`);
       operations.set(commandRoutePath({ slug, major, name }), operation);
 
-      const preview = async (body: TBody, session: Session, fingerprint: string) => {
+      // In the MCP the passkey approves one action, in the dashboard, instead of a recent sign-in (DEC-1460).
+      const needsApproval = (session: Session): boolean => operation.recentSignIn && session.channel === 'mcp';
+
+      const preview = async (body: TBody & ControlFields, session: Session, fingerprint: string) => {
         const effect = await command.preview?.(body, session);
         const now = clock.now();
-        const confirmation = { id: ids.next(), operatorId: session.operator.operatorId, fingerprint, expiresAt: new Date(now.getTime() + CONFIRMATION_TTL_MS) };
+        const { reason } = body;
+        const approval =
+          effect && needsApproval(session)
+            ? { ...effect, ...(reason ? { reason } : {}), clientId: session.clientId, operation: name, requestedAt: now, approved: false }
+            : undefined;
+        const confirmation = {
+          id: ids.next(),
+          operatorId: session.operator.operatorId,
+          fingerprint,
+          expiresAt: new Date(now.getTime() + CONFIRMATION_TTL_MS),
+          ...(approval ? { approval } : {}),
+        };
         await confirmations.save(confirmation);
         return {
           ...effect,
@@ -95,9 +111,14 @@ export const createAdminApi = (app: ServiceApp, options: AdminApiOptions): Admin
       const execute = async (body: TBody & ControlFields, session: Session, fingerprint: string, call: CommandCall, requested: () => Promise<void>) => {
         const { confirmationId } = body;
         if (operation.twoStep && !confirmationId) throw new DomainError('confirmation_required', 'Peça a prévia com dryRun e confirme com o confirmationId.', 400);
-        // Before the confirmation is spent, so the operator can sign in again and use the same one.
-        if (operation.recentSignIn) assertRecentSignIn(session, clock.now());
-        if (confirmationId && !(await confirmations.consume(confirmationId, session.operator.operatorId, fingerprint, clock.now()))) {
+        const { operatorId } = session.operator;
+        const approved = needsApproval(session);
+        // Before the confirmation is spent, so the operator can use the passkey and confirm with the same one.
+        if (approved && confirmationId) {
+          const pending = await confirmations.find(confirmationId, operatorId, clock.now());
+          if (pending?.fingerprint === fingerprint && !pending.approval?.approved) throw reauthRequired();
+        } else if (operation.recentSignIn) assertRecentSignIn(session, clock.now());
+        if (confirmationId && !(await confirmations.consume(confirmationId, operatorId, fingerprint, clock.now(), { approved }))) {
           throw new ConflictError('A confirmação venceu, já foi usada ou é de outros parâmetros.', 'confirmation_mismatch');
         }
         await requested();
@@ -118,10 +139,12 @@ export const createAdminApi = (app: ServiceApp, options: AdminApiOptions): Admin
           const work = async (): Promise<CommandOutput<unknown>> => {
             assertReason(operation, body);
             if (dryRun) return { result: await preview(body, session, fingerprint) };
-            const { changes, ...output } = await execute(body, session, fingerprint, { ctx, idempotency }, () => auditor.record(request, operation, 'requested', details));
+            // `requested` is only recorded once the approval is spent.
+            const approved = needsApproval(session);
+            const { changes, ...output } = await execute(body, session, fingerprint, { ctx, idempotency }, () => auditor.record(request, operation, 'requested', { ...details, approved }));
             // The change is made and its `requested` record exists: losing this one must not tell the operator it failed.
             await auditor
-              .record(request, operation, 'done', { reason, ...subjectOf(body, output.result), changes })
+              .record(request, operation, 'done', { reason, ...subjectOf(body, output.result), changes, approved })
               .catch((error: unknown) => request.log.error({ error_type: error instanceof Error ? error.name : 'unknown' }, 'audit outcome not recorded'));
             return output;
           };

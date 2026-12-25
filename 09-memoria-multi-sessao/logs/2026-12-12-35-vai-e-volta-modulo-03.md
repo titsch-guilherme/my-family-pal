@@ -6,6 +6,7 @@ data: 2026-12-12
 executado_por: agente (Claude Code, Mac do responsável, worktree sleepy-euler-3b254f)
 pedido: thread "Rever a abordagem contra o vai e volta" ([prompt](../../98-prompt/2026-12-12-002-vai-e-volta-modulo-03.md))
 atualizado: 2026-12-12
+resumo: "Análise de por que o vai e volta continuou no módulo 03 (66 divergências depois de \"pronto\", 4 rodadas durante o código) e proposta do pacote de implementação fechado, conferido por máquina antes do código; quatro decisões aguardam o responsável"
 ---
 
 # Iteração 35 — Por que o vai e volta continuou no módulo 03, e o pacote de implementação fechado

@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://my-family-pal.com/contracts/family/admin/events/UserUnblocked.v1.json",
   "title": "UserUnblocked",
-  "description": "Usuário desbloqueado. Schema do campo `data` do envelope.",
+  "description": "Usuário desbloqueado. Com `familyId` e `memberId` quando ele está numa família. Schema do campo `data` do envelope.",
   "x-contract": {
     "id": "EVT-UserUnblocked",
     "service": "family",
@@ -11,7 +11,7 @@
     "consumers": [
       "servico-alimentacao",
       "servico-saude",
-      "api-agente"
+      "servico-tarefas-e-calendario"
     ],
     "requirements": [
       "RF-BKO-ACAO-001"
@@ -22,6 +22,18 @@
   "additionalProperties": false,
   "properties": {
     "userId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "description": "Identificador opaco (ULID)."
+    },
+    "familyId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "description": "Identificador opaco (ULID)."
+    },
+    "memberId": {
       "type": "string",
       "minLength": 1,
       "maxLength": 64,

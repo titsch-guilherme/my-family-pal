@@ -2,7 +2,7 @@ import { createServiceApp, ulid } from '@mfp/service-kit';
 import { InMemoryIdempotencyStore } from '@mfp/service-kit/local';
 import type { OperatorAccounts } from '../src/core.ts';
 import { createAdminApi } from '../src/index.ts';
-import { DEV_CLAIMS_HEADER, LOCAL_MCP_CLIENT, LOCAL_WEB_CLIENT, MemoryAuditWriter, MemoryConfirmationStore, devClaims, headerClaims, localOperatorAccounts } from '../src/local/index.ts';
+import { DEV_CLAIMS_HEADER, LOCAL_MCP_CLIENT, LOCAL_WEB_CLIENT, MemoryAuditWriter, MemoryCallCounter, MemoryConfirmationStore, devClaims, headerClaims, localOperatorAccounts } from '../src/local/index.ts';
 
 export const START = new Date('2026-12-24T12:00:00.000Z');
 export const MINUTE = 60_000;
@@ -14,6 +14,7 @@ export const encoded = (params: unknown): Record<string, string> => ({ 'x-mfp-ad
 export const makeSide = (side: 'command' | 'query', operators: OperatorAccounts = localOperatorAccounts, clientId = LOCAL_WEB_CLIENT) => {
   const clock = { at: START, now() { return this.at; }, advance(ms: number) { this.at = new Date(this.at.getTime() + ms); } };
   const trail = new MemoryAuditWriter();
+  const confirmations = new MemoryConfirmationStore();
   const logs: string[] = [];
   const app = createServiceApp({
     service: `servico-x-${side}`,
@@ -26,7 +27,7 @@ export const makeSide = (side: 'command' | 'query', operators: OperatorAccounts 
     ...(side === 'command' ? { idempotencyStore: new InMemoryIdempotencyStore() } : {}),
   });
   const admin = createAdminApi(app, {
-    slug: 'family', major: 1, claims: headerClaims, operators, channels: { [LOCAL_WEB_CLIENT]: 'web', [LOCAL_MCP_CLIENT]: 'mcp' }, confirmations: new MemoryConfirmationStore(), trail, clock, ids: { next: () => ulid() },
+    slug: 'family', major: 1, claims: headerClaims, operators, channels: { [LOCAL_WEB_CLIENT]: 'web', [LOCAL_MCP_CLIENT]: 'mcp' }, calls: new MemoryCallCounter(), confirmations, trail, clock, ids: { next: () => ulid() },
   });
   const signedIn = (as: string) => ({ [DEV_CLAIMS_HEADER]: devClaims(as, START, clientId) });
   let key = 0;
@@ -34,6 +35,7 @@ export const makeSide = (side: 'command' | 'query', operators: OperatorAccounts 
     admin,
     app,
     clock,
+    confirmations,
     trail,
     logs,
     query: (as: string, name: string, search = '', headers: Record<string, string> = {}) =>

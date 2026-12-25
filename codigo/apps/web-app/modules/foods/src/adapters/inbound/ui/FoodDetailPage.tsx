@@ -15,7 +15,7 @@ import { amount, categoryName, measureName, menuGroupName, num, scaleKcal, short
 import { EditIcon, LeafIcon, MeasureIcon, MoreIcon, TrashIcon } from './icons.tsx';
 import { t } from './texts.ts';
 import { commandErrorText } from './error-text.ts';
-import { errorCode, useFood, useFoodAction, useFoodsContext } from './use-foods.ts';
+import { errorCode, foodsKeys, useFood, useFoodAction, useFoodsContext } from './use-foods.ts';
 import { useFoodUnits } from './food-units.ts';
 
 export const foodPaths = {
@@ -86,7 +86,7 @@ export function FoodDetailPage() {
     const done = await action.run(async () => {
       await gateway.deleteFood(familyId, f.foodId);
       return true;
-    });
+    }, foodsKeys.food(familyId, foodId));
     if (done) {
       setConfirmDelete(false);
       snackbar({ text: t.foods.deleted });
@@ -121,9 +121,12 @@ export function FoodDetailPage() {
           <li>
             <ListItem as="button" leading={<MeasureIcon />} title={t.foods.measures} onClick={() => void navigate(foodPaths.measures(f.foodId))} />
           </li>
-          <li>
-            <ListItem as="button" leading={<LeafIcon />} title={t.foods.allergensAndDiets} onClick={() => void navigate(foodPaths.allergens(f.foodId))} />
-          </li>
+          {/* The allergens and diets of a composite food come from its ingredients (RN-ALI-ALIMENTO-020). */}
+          {f.composition ? null : (
+            <li>
+              <ListItem as="button" leading={<LeafIcon />} title={t.foods.allergensAndDiets} onClick={() => void navigate(foodPaths.allergens(f.foodId))} />
+            </li>
+          )}
           <li>
             <ListItem
               as="button"
@@ -156,7 +159,7 @@ export function FoodDetailPage() {
           </>
         }
       >
-        {action.error && confirmDelete ? <p className="mfp-field__error" role="alert">{commandErrorText(action.error, action.details)}</p> : null}
+        {action.error && confirmDelete ? <p className="mfp-field__error" role="alert" style={{ display: 'flex' }}>{commandErrorText(action.error, action.details)}</p> : null}
       </Dialog>
     </>
   );

@@ -1,11 +1,12 @@
 import { readFileSync } from 'node:fs';
 import type { CloudEvent, ProblemDetails } from '@mfp/contracts';
-import type { FamilyDirectory, TaskMark, TaskSeries } from '@mfp/servico-tarefas-e-calendario-shared';
+import type { AnyDoc, FamilyDirectory, TaskMark, TaskSeries, TaskTemplate } from '@mfp/servico-tarefas-e-calendario-shared';
 import { Ajv2020 } from 'ajv/dist/2020.js';
 import addFormats from 'ajv-formats';
 import { expect } from 'vitest';
 import { MemoryReadModel, MemoryWriteModelSource } from '../src/adapters/outbound/memory/memory-read-model.ts';
-import type { TaskBoard, TaskDetails } from '../src/application/queries.ts';
+import type { TaskBoard, TaskDetails, TemplateView } from '../src/application/queries.ts';
+import type { RewardList, StarsAnswer } from '../src/application/stars.ts';
 import type { FoundTasks } from '../src/application/search.ts';
 import { buildApp } from '../src/main/app.ts';
 import type { Config } from '../src/main/config.ts';
@@ -87,10 +88,15 @@ export const done = (key: string, countsFor: string, date = WED, version = 1): T
   updatedAt,
 });
 
+export const template = (id: string, patch: Partial<TaskTemplate> = {}): TaskTemplate => ({
+  kind: 'TEMPLATE', id, familyId: FAMILY, version: 1, type: 'chore', title: id, icon: null, description: null, recurrence: null, dayParts: [], localTime: null, deleted: false,
+  createdBy: 'guilherme', createdAt: updatedAt, updatedBy: 'guilherme', updatedAt, ...patch,
+});
+
 const ajv = new Ajv2020({ strict: false, allErrors: true });
 (addFormats as unknown as (a: Ajv2020) => void)(ajv);
 const resultOf = (name: string): object => JSON.parse(readFileSync(new URL(`../../../../../contratos/planner/queries/${name}.v1.json`, import.meta.url), 'utf8')).properties.result;
-const valid = Object.fromEntries(['GetTaskBoard', 'GetTask', 'SearchTasks'].map((name) => [name, ajv.compile(resultOf(name))]));
+const valid = Object.fromEntries(['GetTaskBoard', 'GetTask', 'SearchTasks', 'ListTaskTemplates', 'GetStars', 'ListRewards'].map((name) => [name, ajv.compile(resultOf(name))]));
 
 export type Person = 'guilherme' | 'jessica' | 'theo' | 'outsider';
 export interface Reply<R> {
@@ -99,7 +105,7 @@ export interface Reply<R> {
   readonly headers: Record<string, unknown>;
 }
 
-export const setup = async (...docs: Array<TaskSeries | TaskMark>) => {
+export const setup = async (...docs: AnyDoc[]) => {
   const read = new MemoryReadModel([DIRECTORY]);
   const source = new MemoryWriteModelSource();
   for (const doc of docs) await read.putIfNewer(doc);
@@ -107,7 +113,7 @@ export const setup = async (...docs: Array<TaskSeries | TaskMark>) => {
   const app = buildApp(container);
   /** Every answer is checked against the contract. */
   const ask = async <R>(name: string, person: Person, params: Record<string, string | number>): Promise<Reply<R>> => {
-    const query = new URLSearchParams(Object.entries({ familyId: FAMILY, today: WED, ...params }).map(([k, v]) => [k, String(v)]));
+    const query = new URLSearchParams(Object.entries({ familyId: FAMILY, ...(['ListTaskTemplates', 'GetStars', 'ListRewards'].includes(name) ? {} : { today: WED }), ...params }).map(([k, v]) => [k, String(v)]));
     const response = await app.inject({ method: 'GET', url: `/api/planner/v1/queries/${name}?${query}`, headers: { 'x-dev-actor': JSON.stringify({ userId: `U-${person}` }) } });
     const body = response.json();
     if (response.statusCode === 200) expect(valid[name]?.(body), JSON.stringify(valid[name]?.errors)).toBe(true);
@@ -120,6 +126,9 @@ export const setup = async (...docs: Array<TaskSeries | TaskMark>) => {
     container,
     board: (person: Person, params: Record<string, string | number> = {}) => ask<TaskBoard>('GetTaskBoard', person, { from: WED, days: 1, ...params }),
     task: (person: Person, seriesId: string, params: Record<string, string | number> = {}) => ask<TaskDetails>('GetTask', person, { seriesId, ...params }),
+    templates: (person: Person, params: Record<string, string | number> = {}) => ask<{ templates: ReadonlyArray<TemplateView> }>('ListTaskTemplates', person, params),
+    stars: (person: Person, params: Record<string, string | number> = {}) => ask<StarsAnswer>('GetStars', person, params),
+    rewards: (person: Person, params: Record<string, string | number> = {}) => ask<RewardList>('ListRewards', person, params),
     search: (person: Person, text: string, params: Record<string, string | number> = {}) => ask<FoundTasks>('SearchTasks', person, { text, ...params }),
   };
 };

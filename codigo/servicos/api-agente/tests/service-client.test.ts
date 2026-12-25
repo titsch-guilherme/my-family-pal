@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import { HttpMemberContextReader } from '../src/adapters/outbound/tools/http-member-context-reader.ts';
 import { ServiceClient } from '../src/adapters/outbound/tools/service-client.ts';
 import type { Caller } from '../src/ports/caller.ts';
@@ -24,7 +24,7 @@ const family = { familyId: 'fam-1', name: 'F', memberId: 'lia', kind: 'adult', r
 describe('calls to the services (ADR-0017)', () => {
   it("go to the published contract with the user's own token, and never follow a redirect", async () => {
     const { calls, members } = services([200, context(family)]);
-    expect(await members.read(caller)).toEqual({ familyId: 'fam-1', memberId: 'lia', displayName: 'Lia', role: 'member' });
+    expect(await members.read(caller)).toEqual({ familyId: 'fam-1', familyName: 'F', memberId: 'lia', displayName: 'Lia', role: 'member' });
     expect(calls).toHaveLength(1);
     expect(calls[0]?.url).toBe('https://api.example.com/api/family/v1/queries/GetMyContext');
     expect(calls[0]?.init).toMatchObject({
@@ -83,5 +83,49 @@ describe('calls to the services (ADR-0017)', () => {
     const { calls, members } = services([status]);
     await expect(members.read(caller)).rejects.toMatchObject({ status });
     expect(calls).toHaveLength(1);
+  });
+});
+
+describe('reading what the request just changed (ADR-0078)', () => {
+  afterEach(() => vi.useRealTimers());
+
+  const changed = { accepted: true, versions: [{ aggregateId: 'entry/e-1', version: 1 }, { aggregateId: 'goal/g-1', version: 4 }] };
+  const behind: [number] = [409];
+  /** Records a weight and reads the history, with the answers in order. */
+  const readAfter = async (...answers: Array<[number, unknown?]>) => {
+    vi.useFakeTimers();
+    const calls: URL[] = [];
+    const all: Array<[number, unknown?]> = [[200, changed], ...answers];
+    const client = new ServiceClient('https://api.example.com', (url) => {
+      const [status, body] = all[calls.length] ?? [500];
+      calls.push(new URL(url));
+      return Promise.resolve(Response.json(body ?? {}, { status }));
+    });
+    const mine = { ...caller };
+    await client.send(mine, 'health', 'RecordProgress', { body: {}, idempotencyKey: 'key', conversationId: 'c' });
+    const reading = client.ask(mine, 'health', 'GetProgressHistory', { params: { measureId: 'body-weight' } });
+    await vi.runAllTimersAsync();
+    return { outcome: await reading, versions: calls.slice(1).map((url) => url.searchParams.get('versions')), client, calls };
+  };
+  const PAIRS = 'entry/e-1:1,goal/g-1:4';
+
+  it('waits for the projection to have it', async () => {
+    const { outcome, versions } = await readAfter(behind, [503], behind, [200, { entries: [80] }]);
+    expect(outcome).toEqual({ state: 'ok', body: { entries: [80] } });
+    expect(versions).toEqual([PAIRS, PAIRS, PAIRS, PAIRS]);
+  });
+
+  it('takes what there is when it is late, and never an error', async () => {
+    const { outcome, versions } = await readAfter(behind, behind, behind, behind, [200, { entries: [84] }]);
+    expect(outcome).toEqual({ state: 'ok', body: { entries: [84] } });
+    expect(versions).toEqual([PAIRS, PAIRS, PAIRS, PAIRS, null]);
+  });
+
+  it('is only of that request, and of the services that take it', async () => {
+    const { client, calls, versions } = await readAfter([200, {}], [200, {}], [200, {}]);
+    expect(versions).toEqual([PAIRS]);
+    await client.ask({ ...caller }, 'health', 'GetProgressHistory');
+    await client.ask(caller, 'family', 'GetFamily');
+    expect(calls.slice(2).map((url) => url.searchParams.has('versions'))).toEqual([false, false]);
   });
 });

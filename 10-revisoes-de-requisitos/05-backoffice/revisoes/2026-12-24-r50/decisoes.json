@@ -1,0 +1,67 @@
+{
+  "formato": "mfp-revisao/1",
+  "modulo": "05-backoffice",
+  "rodada": "2026-12-24-r50",
+  "gerado_em": "2026-12-24T11:37:13",
+  "exportado_em": "2026-12-24T11:38:43Z",
+  "revisor": "Guilherme",
+  "comentario_geral": "Aprovado no cartão da r50, na thread \"Implementar o servidor MCP do backoffice\", em 2026-12-24 11:38 UTC (\"Aprovar os 7 itens\").",
+  "itens": {
+    "CAP:acesso-de-operadores": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "9dacfde8a01f946e",
+      "tipo": "CAP",
+      "id": "CAP-BKO-ACESSO",
+      "titulo": "acesso-de-operadores"
+    },
+    "RF:RF-BKO-MCP-004": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "73a6c17e843c3b81",
+      "tipo": "RF",
+      "id": "RF-BKO-MCP-004",
+      "titulo": "Confirmação em duas etapas para o que muda dados"
+    },
+    "CAP:servidor-mcp": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "0c7e1abc3fd62394",
+      "tipo": "CAP",
+      "id": "CAP-BKO-MCP",
+      "titulo": "servidor-mcp"
+    },
+    "ART:catalogo-de-textos": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "b52b7813fca6ad0b",
+      "tipo": "ART",
+      "id": "ART-TEXTOS",
+      "titulo": "Catálogo de textos dos apps"
+    },
+    "ART:dados-de-exemplo": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "0d194e6f594b9748",
+      "tipo": "ART",
+      "id": "ART-DADOS-EXEMPLO",
+      "titulo": "Dados de exemplo canônicos"
+    },
+    "CT:RF-BKO-MCP-004": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "535b997309032f7c",
+      "tipo": "CT",
+      "id": "RF-BKO-MCP-004 · casos de teste",
+      "titulo": "Confirmação em duas etapas para o que muda dados"
+    },
+    "TELA:backoffice/Entrar": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "38b3e4fbd7bb9256",
+      "tipo": "TELA",
+      "id": "backoffice/Entrar",
+      "titulo": "1. Entrar no backoffice"
+    }
+  }
+}

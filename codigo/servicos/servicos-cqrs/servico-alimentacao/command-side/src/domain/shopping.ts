@@ -108,10 +108,10 @@ export const buyingMeasure = (measure: OwnMeasure): OwnMeasure | null =>
 
 const sameMeasure = (a: OwnMeasure | null, b: OwnMeasure | null) => (a && b && a.measureId === b.measureId && a.baseAmount === b.baseAmount ? a : null);
 
-/** Foods of one planned meal: the recipe's ingredients or the marked food, times what each member eats. */
+/** Foods of one planned meal: the ingredients of the recipe or composite food, or the marked food, times what each member eats. */
 const needsOfMeal = ({ recipe, servings }: MenuMeal): FoodNeed[] => {
   const portions = servings.reduce((sum, s) => sum + s.servings, 0);
-  if (recipe.food) {
+  if (recipe.food && !recipe.ingredientsPerServing) {
     const { basis, measureId, quantity } = recipe.food;
     const measure = basis.measures.find((m) => m.measureId === measureId)!;
     const amount = (computeFromBasis(basis, measureId, quantity).baseAmount as number) * portions;

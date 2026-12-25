@@ -69,7 +69,7 @@ public enum BaseExerciseCatalog {
                             secondary: e.secondaryMuscles.compactMap(MuscleGroup.init(rawValue:)),
                             equipment: equipment, logType: logType, origin: .base, active: e.status == "active",
                             steps: .init(pt: e.steps["pt-BR"] ?? [], en: e.steps["en-US"] ?? []),
-                            curated: e.source == nil)
+                            curated: e.source == nil, stopwatch: e.timerMode == "stopwatch" || logType == .distanceDuration)
         }
     }
 
@@ -80,6 +80,8 @@ public enum BaseExerciseCatalog {
             let source: String?
             /// Unilateral: shows "por lado" (FB-EXR-03).
             let perSide: Bool?
+            /// By duration: `stopwatch` counts up; without it, a countdown.
+            let timerMode: String?
             let name: [String: String]
             let synonyms: [String: [String]], steps: [String: [String]]
             let primaryMuscles: [String], secondaryMuscles: [String]

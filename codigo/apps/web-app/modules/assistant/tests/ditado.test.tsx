@@ -7,7 +7,7 @@ import { useDictation } from '../src/adapters/inbound/ui/use-dictation.tsx';
 import { browserDictation } from '../src/adapters/outbound/browser-dictation.ts';
 import { AssistantDependenciesProvider } from '../src/di/assistant-dependencies.tsx';
 import type { Dictation, DictationEnd, DictationListener, DictationSupport } from '../src/domain/dictation.ts';
-import { button, DONE, field, open, Runtime, says, ScriptedGateway, send, STARTED, write } from './harness.tsx';
+import { button, DONE, field, open, PULL, Runtime, says, ScriptedGateway, ScriptedWorkouts, send, STARTED, write } from './harness.tsx';
 
 class ScriptedMicrophone implements Dictation {
   readonly locales: string[] = [];
@@ -29,8 +29,8 @@ class ScriptedMicrophone implements Dictation {
   end = (reason: DictationEnd = 'ended') => act(async () => this.#listener?.onEnd(reason));
 }
 
-const opened = async (microphone = new ScriptedMicrophone()) => {
-  const gateway = await open(new ScriptedGateway(), undefined, '/assistant', undefined, microphone);
+const opened = async (microphone = new ScriptedMicrophone(), workouts?: ScriptedWorkouts) => {
+  const gateway = await open(new ScriptedGateway(), undefined, '/assistant', workouts, undefined, undefined, undefined, microphone);
   await act(async () => {});
   return { gateway, microphone };
 };
@@ -62,6 +62,35 @@ describe('RF-IA-CONVERSA-015 Ditado por voz', () => {
     expect(gateway.requests).toEqual([]);
     await send('Oi, quanta proteína eu comi?');
     expect(gateway.requests).toMatchObject([{ text: 'Oi, quanta proteína eu comi?', dictated: true }]);
+  });
+
+  it('[RF-IA-CONVERSA-015] C03 Envio ao fim da fala no modo treino', async () => {
+    const { gateway, microphone } = await opened(undefined, new ScriptedWorkouts(PULL));
+    await touch('Continuar com o assistente');
+    await touch('Ditar');
+    await microphone.hear('fiz dez com trinta');
+    expect(gateway.requests).toEqual([]);
+    await microphone.end();
+    expect(gateway.requests).toMatchObject([{ text: 'fiz dez com trinta', dictated: true, sessionContext: expect.anything() }]);
+    expect(field().value).toBe('');
+  });
+
+  it('keeps in the field, in the workout mode, what cannot go yet and what the person chose to stop', async () => {
+    const { gateway, microphone } = await opened(undefined, new ScriptedWorkouts(PULL));
+    await touch('Continuar com o assistente');
+    await touch('Ditar');
+    await microphone.hear('fiz dez');
+    await touch('Como fazer');
+    await microphone.end();
+    expect(field().value).toBe('fiz dez');
+    await gateway.say(STARTED, says('Assim.'), DONE, 'end');
+    write('');
+    await touch('Ditar');
+    await microphone.hear('fiz oito');
+    await touch('Parar de ouvir');
+    await microphone.end();
+    expect(field().value).toBe('fiz oito');
+    expect(gateway.requests).toHaveLength(1);
   });
 
   it('[RF-IA-CONVERSA-015] C04 O servidor só recebe texto', async () => {

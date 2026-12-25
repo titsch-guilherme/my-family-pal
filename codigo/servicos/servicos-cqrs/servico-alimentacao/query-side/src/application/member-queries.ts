@@ -4,8 +4,8 @@
 // himself (RN-ALI-DIARIO-008, RN-ALI-MACRO-003).
 
 import type { Actor } from '@mfp/service-kit';
-import { DomainError, ForbiddenError } from '@mfp/service-kit/errors';
-import { actingMember, assertMemberAccess } from '../domain/access.ts';
+import { DomainError } from '@mfp/service-kit/errors';
+import { memberReads, type MemberReadPolicy } from '../domain/access.ts';
 import { addDays, isDate } from '../domain/dates.ts';
 import { localDateOf } from '../domain/local-date.ts';
 import {
@@ -16,12 +16,14 @@ import {
   mealSummaries,
   sumMacros,
   type DiaryEntryRecord,
+  familyFavorites,
   type FavoriteRecord,
   type MemberTargetsRecord,
   type RestrictionsRecord,
   type TargetsVersionRecord,
 } from '../domain/diary-view.ts';
-import { defaultMeasureOf, type FamilyFoodView, type FoodValues } from '../domain/food-view.ts';
+import { authorOf } from '../domain/team.ts';
+import { defaultMeasureOf, nameIn, type FamilyFoodView, type FoodValues, type Locale } from '../domain/food-view.ts';
 import type { BaseCatalogSource, ReadModel } from '../ports/read-model.ts';
 import { dishKind, mondayOf, type MenuRecord } from './menu-queries.ts';
 import { staleness } from './suggested-queries.ts';
@@ -36,6 +38,11 @@ export interface MemberQuery {
 
 export interface DiaryQuery extends MemberQuery {
   readonly date: string;
+}
+
+export interface ItemsQuery extends MemberQuery {
+  /** Language of the app (DEC-347): favorites of the base catalog are named in it. */
+  readonly locale?: Locale | undefined;
 }
 
 export interface TargetsQuery extends MemberQuery {
@@ -53,13 +60,8 @@ export const RECENT_MAX = 20;
 const round1 = (n: number) => Math.round(n * 10) / 10;
 const round2 = (n: number) => Math.round(n * 100) / 100;
 
-export function createMemberQueries(views: ReadModel, base: BaseCatalogSource, clock: Clock) {
-  const access = async (q: MemberQuery) => {
-    if (q.actor.type !== 'user' && q.actor.type !== 'assistant') throw new ForbiddenError('Only a family member can do this.', 'user-required');
-    const stored = await views.getDirectory(q.familyId);
-    const actor = actingMember(stored?.directory, q.actor.userId);
-    return assertMemberAccess(stored!.directory, actor, q.memberId);
-  };
+export function createMemberQueries(views: ReadModel, base: BaseCatalogSource, clock: Clock, mayRead: MemberReadPolicy = memberReads) {
+  const access = (q: MemberQuery) => mayRead(views, q.actor, q.familyId, q.memberId);
 
   const dayEntries = (familyId: string, memberId: string, date: string) =>
     views.listRecords<DiaryEntryRecord>(familyId, 'entry', `${memberId}#${date}#`).then((list) => [...list].sort(byRecordedAt));
@@ -68,12 +70,12 @@ export function createMemberQueries(views: ReadModel, base: BaseCatalogSource, c
     (await views.getFamilyFood(familyId, foodId)) ?? (await base.get(foodId));
 
   /** Values of one default measure of a food (the favorites list line), as the search shows it. */
-  const foodLine = (f: FoodValues | FamilyFoodView) => {
+  const foodLine = (f: FoodValues | FamilyFoodView, locale: Locale | undefined) => {
     const measure = defaultMeasureOf(f);
     const amount = measure?.baseAmount ?? 100;
     const k = amount / 100;
     return {
-      name: f.name,
+      name: nameIn(f, locale),
       values: { kcal: round1(f.per100.kcal * k), proteinG: round1(f.per100.proteinG * k), carbsG: round1(f.per100.carbsG * k), fatG: round1(f.per100.fatG * k) },
       verified: f.verified,
       lastQuantity: 1,
@@ -125,7 +127,7 @@ export function createMemberQueries(views: ReadModel, base: BaseCatalogSource, c
     },
 
     /** QRY-ListRecentAndFavoriteItems (RF-ALI-DIARIO-009, RN-ALI-DIARIO-009). */
-    listRecentAndFavoriteItems: async (q: MemberQuery) => {
+    listRecentAndFavoriteItems: async (q: ItemsQuery) => {
       const target = await access(q);
       const today = localDateOf(clock.now(), q.timeZone);
       const days = Array.from({ length: RECENT_DAYS + 1 }, (_, i) => addDays(today, -i));
@@ -154,12 +156,12 @@ export function createMemberQueries(views: ReadModel, base: BaseCatalogSource, c
         });
         if (recent.length === RECENT_MAX) break;
       }
-      const marked = (await views.listRecords<FavoriteRecord>(q.familyId, 'favorite', `${target.memberId}#`)).filter((f) => f.favorite).sort((a, b) => b.at.localeCompare(a.at));
+      const marked = familyFavorites(await views.listRecords<FavoriteRecord>(q.familyId, 'favorite', ''));
       const favorites = [];
       for (const f of marked) {
         if (f.itemKind === 'food') {
           const current = await food(q.familyId, f.itemId);
-          if (current) favorites.push({ itemKind: 'food' as const, itemId: f.itemId, ...foodLine(current) });
+          if (current) favorites.push({ itemKind: 'food' as const, itemId: f.itemId, ...foodLine(current, q.locale) });
         } else {
           const recipe = await views.getRecord<{ name: string; perServing: DiaryEntryRecord['values'] }>(q.familyId, 'recipe', f.itemId);
           if (recipe) favorites.push({ itemKind: 'recipe' as const, itemId: f.itemId, name: recipe.name, values: recipe.perServing, lastQuantity: 1, measureName: 'serving' });
@@ -183,7 +185,7 @@ export function createMemberQueries(views: ReadModel, base: BaseCatalogSource, c
         .filter((v): v is TargetsVersionRecord & { targets: NonNullable<TargetsVersionRecord['targets']> } => v.targets !== null)
         .sort((a, b) => b.changedAt.localeCompare(a.changedAt))
         .slice(0, 100)
-        .map((v) => ({ targets: v.targets, changedBy: v.changedBy, changedAt: v.changedAt }));
+        .map((v) => ({ targets: v.targets, changedBy: authorOf(v.changedBy), changedAt: v.changedAt }));
       return { ...result, history };
     },
 

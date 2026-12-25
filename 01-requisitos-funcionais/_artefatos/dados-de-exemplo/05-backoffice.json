@@ -541,6 +541,29 @@
           "nextCursor": null
         }
       }
+    ],
+    "AdminGetActionRequest": [
+      {
+        "caso": "remover membro",
+        "params": {
+          "requestId": "req_4830"
+        },
+        "result": {
+          "requestId": "req_4830",
+          "client": "Claude Code",
+          "operation": "AdminRemoveMember",
+          "target": {
+            "label": "Marina"
+          },
+          "effect": "Remover Marina da Família de Guilherme: perde o acesso aos dados da família. A conta continua existindo. Não dá para desfazer por aqui.",
+          "reason": {
+            "category": "support",
+            "text": "Pedido do administrador da família (caso 4830)"
+          },
+          "approved": false,
+          "expiresAt": "2026-12-13T11:19:00-03:00"
+        }
+      }
     ]
   },
   "respostas_de_outros_servicos": {
@@ -612,7 +635,7 @@
             "userId": "usr_M4R1",
             "name": "Marina",
             "email": "marina@exemplo.com",
-            "loginProvider": "google",
+            "loginProviders": ["google"],
             "createdAt": "2026-12-03T18:02:00-03:00",
             "lastAccessAt": "2026-12-13T09:58:00-03:00",
             "status": "active",
@@ -651,7 +674,7 @@
             "userId": "usr_M4R1",
             "name": "Marina",
             "email": "marina@exemplo.com",
-            "loginProvider": "google",
+            "loginProviders": ["google"],
             "createdAt": "2026-12-03T18:02:00-03:00",
             "lastAccessAt": "2026-12-13T09:58:00-03:00",
             "status": "blocked",
@@ -685,7 +708,7 @@
             "userId": "usr_GU1L",
             "name": "Guilherme",
             "email": "guilherme@exemplo.com",
-            "loginProvider": "google",
+            "loginProviders": ["google"],
             "createdAt": "2026-12-02T18:00:00-03:00",
             "lastAccessAt": "2026-12-13T08:12:00-03:00",
             "status": "active",
@@ -720,7 +743,7 @@
             "userId": "usr_L1A0",
             "name": "Lia",
             "email": "lia@exemplo.com",
-            "loginProvider": "google",
+            "loginProviders": ["google"],
             "createdAt": "2026-12-04T10:00:00-03:00",
             "lastAccessAt": "2026-12-12T17:00:00-03:00",
             "status": "active",
@@ -759,6 +782,7 @@
             "createdAt": "2026-12-02T18:00:00-03:00",
             "status": "active",
             "block": null,
+            "hasActiveAdmin": true,
             "members": [
               {
                 "memberId": "mbr_gui",
@@ -766,6 +790,7 @@
                 "kind": "adult",
                 "role": "admin",
                 "status": "active",
+                "accountStatus": "active",
                 "userId": "usr_GU1L",
                 "email": "guilherme@exemplo.com",
                 "guardians": [],
@@ -777,6 +802,7 @@
                 "kind": "adult",
                 "role": "member",
                 "status": "active",
+                "accountStatus": "active",
                 "userId": "usr_M4R1",
                 "email": "marina@exemplo.com",
                 "guardians": [],
@@ -788,6 +814,7 @@
                 "kind": "adult",
                 "role": "member",
                 "status": "pending",
+                "accountStatus": null,
                 "userId": null,
                 "email": null,
                 "guardians": [],
@@ -799,6 +826,7 @@
                 "kind": "adult",
                 "role": "member",
                 "status": "pending",
+                "accountStatus": null,
                 "userId": null,
                 "email": null,
                 "guardians": [],
@@ -810,6 +838,7 @@
                 "kind": "dependent",
                 "role": "dependent",
                 "status": "active",
+                "accountStatus": null,
                 "userId": null,
                 "email": null,
                 "guardians": [
@@ -860,6 +889,7 @@
               "by": "Rafa",
               "reasonCategory": "abuse"
             },
+            "hasActiveAdmin": true,
             "members": [
               {
                 "memberId": "mbr_gui",
@@ -867,6 +897,7 @@
                 "kind": "adult",
                 "role": "admin",
                 "status": "active",
+                "accountStatus": "active",
                 "userId": "usr_GU1L",
                 "email": "guilherme@exemplo.com",
                 "guardians": [],
@@ -878,6 +909,7 @@
                 "kind": "adult",
                 "role": "member",
                 "status": "active",
+                "accountStatus": "active",
                 "userId": "usr_M4R1",
                 "email": "marina@exemplo.com",
                 "guardians": [],
@@ -889,6 +921,7 @@
                 "kind": "adult",
                 "role": "member",
                 "status": "pending",
+                "accountStatus": null,
                 "userId": null,
                 "email": null,
                 "guardians": [],
@@ -900,6 +933,7 @@
                 "kind": "adult",
                 "role": "member",
                 "status": "pending",
+                "accountStatus": null,
                 "userId": null,
                 "email": null,
                 "guardians": [],
@@ -911,6 +945,7 @@
                 "kind": "dependent",
                 "role": "dependent",
                 "status": "active",
+                "accountStatus": null,
                 "userId": null,
                 "email": null,
                 "guardians": [
@@ -957,6 +992,7 @@
             "createdAt": "2026-12-02T18:00:00-03:00",
             "status": "active",
             "block": null,
+            "hasActiveAdmin": true,
             "members": [
               {
                 "memberId": "mbr_gui",
@@ -964,6 +1000,7 @@
                 "kind": "adult",
                 "role": "admin",
                 "status": "active",
+                "accountStatus": "active",
                 "userId": "usr_GU1L",
                 "email": "guilherme@exemplo.com",
                 "guardians": [],
@@ -975,6 +1012,7 @@
                 "kind": "adult",
                 "role": "admin",
                 "status": "active",
+                "accountStatus": "active",
                 "userId": "usr_M4R1",
                 "email": "marina@exemplo.com",
                 "guardians": [],
@@ -986,6 +1024,7 @@
                 "kind": "adult",
                 "role": "member",
                 "status": "pending",
+                "accountStatus": null,
                 "userId": null,
                 "email": null,
                 "guardians": [],
@@ -997,6 +1036,7 @@
                 "kind": "adult",
                 "role": "member",
                 "status": "pending",
+                "accountStatus": null,
                 "userId": null,
                 "email": null,
                 "guardians": [],
@@ -1008,6 +1048,7 @@
                 "kind": "dependent",
                 "role": "dependent",
                 "status": "active",
+                "accountStatus": null,
                 "userId": null,
                 "email": null,
                 "guardians": [
@@ -1392,62 +1433,59 @@
           "caso": "lista",
           "params": {
             "term": "arroz",
-            "status": "any"
+            "status": "any",
+            "limit": 50
           },
           "result": {
             "items": [
               {
                 "baseFoodId": "ali_00231",
                 "name": "Arroz branco cozido",
-                "category": "Cereais",
+                "category": "grains-and-cereals",
                 "origin": "usda",
                 "status": "active",
                 "verified": true,
                 "energyKcalPer100": 128,
                 "state": "solid",
-                "version": 4,
-                "usedByFamilies": 1204
+                "version": 4
               },
               {
                 "baseFoodId": "ali_00232",
                 "name": "Arroz integral cozido",
-                "category": "Cereais",
+                "category": "grains-and-cereals",
                 "origin": "usda",
                 "status": "active",
                 "verified": false,
                 "energyKcalPer100": 124,
                 "state": "solid",
-                "version": 1,
-                "usedByFamilies": 0
+                "version": 1
               },
               {
                 "baseFoodId": "ali_03118",
                 "name": "Arroz parboilizado Tio João",
-                "category": "Cereais",
+                "category": "grains-and-cereals",
                 "origin": "open-food-facts",
                 "status": "active",
                 "verified": false,
                 "energyKcalPer100": 352,
                 "state": "solid",
                 "version": 1,
-                "usedByFamilies": 0,
                 "brand": "Tio João",
                 "barcode": "7893500018469"
               },
               {
                 "baseFoodId": "ali_05510",
                 "name": "Arroz doce",
-                "category": "Sobremesas",
+                "category": "sweets-and-desserts",
                 "origin": "team",
                 "status": "inactive",
                 "verified": false,
                 "energyKcalPer100": 160,
                 "state": "solid",
-                "version": 1,
-                "usedByFamilies": 0
+                "version": 1
               }
             ],
-            "nextCursor": null,
+            "nextCursor": "page-2",
             "total": 124
           }
         }
@@ -1468,7 +1506,7 @@
               "updatedAt": "2026-12-10T15:00:00-03:00",
               "name": "Arroz branco cozido",
               "state": "solid",
-              "category": "Cereais",
+              "category": "grains-and-cereals",
               "basis": {
                 "kind": "per100"
               },
@@ -1491,9 +1529,9 @@
                 "version": 4,
                 "at": "2026-12-10T15:00:00-03:00",
                 "by": "Caio",
-                "channel": "web",
+                "channel": "api",
                 "batchId": "L-0042",
-                "reason": "Selo \"Verificado\"",
+                "reason": "Conferência dos cereais",
                 "changes": [
                   {
                     "field": "verified",
@@ -1508,7 +1546,7 @@
                 "by": "Caio",
                 "channel": "web",
                 "batchId": null,
-                "reason": "Porção \"colher de servir\"",
+                "reason": "Medida que faltava",
                 "changes": [
                   {
                     "field": "measures",
@@ -1520,10 +1558,10 @@
               {
                 "version": 1,
                 "at": "2026-12-01T09:00:00-03:00",
-                "by": "sistema",
-                "channel": "api",
+                "by": "system",
+                "channel": "system",
                 "batchId": null,
-                "reason": "Importado do USDA",
+                "reason": null,
                 "changes": []
               }
             ]
@@ -1539,12 +1577,12 @@
               "baseFoodId": "ali_00231",
               "origin": "usda",
               "status": "active",
-              "verified": true,
+              "verified": false,
               "version": 5,
               "updatedAt": "2026-12-13T11:30:00-03:00",
               "name": "Arroz branco cozido",
               "state": "solid",
-              "category": "Cereais",
+              "category": "grains-and-cereals",
               "basis": {
                 "kind": "per100"
               },
@@ -1575,6 +1613,11 @@
                     "field": "values.proteinG",
                     "before": 2.5,
                     "after": 2.7
+                  },
+                  {
+                    "field": "verified",
+                    "before": true,
+                    "after": false
                   }
                 ]
               },
@@ -1582,9 +1625,9 @@
                 "version": 4,
                 "at": "2026-12-10T15:00:00-03:00",
                 "by": "Caio",
-                "channel": "web",
+                "channel": "api",
                 "batchId": "L-0042",
-                "reason": "Selo \"Verificado\"",
+                "reason": "Conferência dos cereais",
                 "changes": [
                   {
                     "field": "verified",
@@ -1599,7 +1642,7 @@
                 "by": "Caio",
                 "channel": "web",
                 "batchId": null,
-                "reason": "Porção \"colher de servir\"",
+                "reason": "Medida que faltava",
                 "changes": [
                   {
                     "field": "measures",
@@ -1611,10 +1654,10 @@
               {
                 "version": 1,
                 "at": "2026-12-01T09:00:00-03:00",
-                "by": "sistema",
-                "channel": "api",
+                "by": "system",
+                "channel": "system",
                 "batchId": null,
-                "reason": "Importado do USDA",
+                "reason": null,
                 "changes": []
               }
             ]
@@ -1633,9 +1676,12 @@
                 "name": "Granola Mãe Terra Tradicional",
                 "energyKcalPer100": 410,
                 "state": "solid",
-                "familiesCount": 1,
+                "familiesCount": 3,
                 "firstSeenAt": "2026-12-11T10:00:00-03:00",
-                "possibleDuplicateOf": null
+                "possibleDuplicateOf": null,
+                "proteinGPer100": 9,
+                "carbsGPer100": 64,
+                "fatGPer100": 13
               },
               {
                 "suggestionId": "sug_2",
@@ -1658,6 +1704,37 @@
           "result": {
             "items": [
               {
+                "batchId": "L-0044",
+                "kind": "change",
+                "fileName": "verificar-cereais.jsonl",
+                "submittedBy": "Caio",
+                "submittedAt": "2026-12-13T11:20:00-03:00",
+                "channel": "api",
+                "state": "preview-ready",
+                "progress": {
+                  "done": 86,
+                  "total": 86
+                },
+                "counts": {
+                  "lines": 86,
+                  "valid": 86,
+                  "invalid": 0,
+                  "created": 0,
+                  "updated": 86,
+                  "unchanged": 0
+                },
+                "previewExpiresAt": "2026-12-14T11:20:00-03:00",
+                "undoUntil": null,
+                "undoOf": null,
+                "report": null,
+                "operations": [
+                  "verify"
+                ],
+                "reason": "Conferência dos cereais",
+                "failure": null,
+                "undoneBy": null
+              },
+              {
                 "batchId": "L-0043",
                 "kind": "change",
                 "fileName": "nutrientes-taco-dez.csv",
@@ -1674,42 +1751,61 @@
                   "valid": 1198,
                   "invalid": 2,
                   "applied": 1198,
-                  "skipped": 2,
-                  "familiesAffected": 3410
+                  "skipped": 0,
+                  "created": 0,
+                  "updated": 1198,
+                  "unchanged": 0
                 },
                 "previewExpiresAt": "2026-12-14T10:05:00-03:00",
                 "undoUntil": "2027-01-12T10:31:00-03:00",
                 "undoOf": null,
-                "report": null
-              },
-              {
-                "batchId": "L-0044",
-                "kind": "change",
-                "fileName": "verificar-cereais.jsonl",
-                "submittedBy": "Caio",
-                "submittedAt": "2026-12-13T11:20:00-03:00",
-                "channel": "web",
-                "state": "preview-ready",
-                "progress": {
-                  "done": 86,
-                  "total": 86
-                },
-                "counts": {
-                  "lines": 86,
-                  "valid": 86,
-                  "invalid": 0
-                },
-                "previewExpiresAt": "2026-12-14T11:20:00-03:00",
-                "undoUntil": null,
-                "undoOf": null,
-                "report": null
+                "report": null,
+                "operations": [
+                  "update"
+                ],
+                "reason": "Revisão de dezembro pela tabela TACO",
+                "failure": null,
+                "undoneBy": null
               },
               {
                 "batchId": "L-0042",
+                "kind": "change",
+                "fileName": "cereais-conferidos.jsonl",
+                "submittedBy": "Caio",
+                "submittedAt": "2026-12-10T14:50:00-03:00",
+                "channel": "api",
+                "state": "applied",
+                "progress": {
+                  "done": 52,
+                  "total": 52
+                },
+                "counts": {
+                  "lines": 52,
+                  "valid": 52,
+                  "invalid": 0,
+                  "applied": 52,
+                  "skipped": 0,
+                  "created": 0,
+                  "updated": 52,
+                  "unchanged": 0
+                },
+                "previewExpiresAt": null,
+                "undoUntil": "2027-01-09T15:00:00-03:00",
+                "undoOf": null,
+                "report": null,
+                "operations": [
+                  "verify"
+                ],
+                "reason": "Conferência dos cereais",
+                "failure": null,
+                "undoneBy": null
+              },
+              {
+                "batchId": "L-0041",
                 "kind": "undo",
                 "fileName": null,
                 "submittedBy": "Rafa",
-                "submittedAt": "2026-12-10T15:00:00-03:00",
+                "submittedAt": "2026-12-09T16:10:00-03:00",
                 "channel": "web",
                 "state": "applied",
                 "progress": {
@@ -1721,12 +1817,54 @@
                   "valid": 40,
                   "invalid": 0,
                   "applied": 40,
-                  "skipped": 0
+                  "skipped": 0,
+                  "created": 0,
+                  "updated": 40,
+                  "unchanged": 0
+                },
+                "previewExpiresAt": null,
+                "undoUntil": null,
+                "undoOf": "L-0040",
+                "report": null,
+                "operations": [
+                  "update"
+                ],
+                "reason": "Os itens não eram repetidos",
+                "failure": null,
+                "undoneBy": null
+              },
+              {
+                "batchId": "L-0040",
+                "kind": "change",
+                "fileName": null,
+                "submittedBy": "Rafa",
+                "submittedAt": "2026-12-09T15:00:00-03:00",
+                "channel": "mcp",
+                "state": "applied",
+                "progress": {
+                  "done": 40,
+                  "total": 40
+                },
+                "counts": {
+                  "lines": 40,
+                  "valid": 40,
+                  "invalid": 0,
+                  "applied": 40,
+                  "skipped": 0,
+                  "created": 0,
+                  "updated": 40,
+                  "unchanged": 0
                 },
                 "previewExpiresAt": null,
                 "undoUntil": null,
                 "undoOf": null,
-                "report": null
+                "report": null,
+                "operations": [
+                  "deactivate"
+                ],
+                "reason": "Itens repetidos",
+                "failure": null,
+                "undoneBy": "L-0041"
               }
             ],
             "nextCursor": null
@@ -1760,7 +1898,52 @@
               "previewExpiresAt": null,
               "undoUntil": null,
               "undoOf": null,
-              "report": null
+              "report": null,
+              "operations": [
+                "update"
+              ],
+              "reason": "Revisão de dezembro pela tabela TACO",
+              "failure": null,
+              "undoneBy": null
+            },
+            "lines": [],
+            "nextCursor": null
+          }
+        },
+        {
+          "caso": "recusado",
+          "params": {
+            "batchId": "L-0045"
+          },
+          "result": {
+            "batch": {
+              "batchId": "L-0045",
+              "kind": "change",
+              "fileName": "catalogo-completo.csv",
+              "submittedBy": "Caio",
+              "submittedAt": "2026-12-13T11:40:00-03:00",
+              "channel": "web",
+              "state": "failed",
+              "progress": {
+                "done": 0,
+                "total": 0
+              },
+              "counts": {
+                "lines": 0,
+                "valid": 0,
+                "invalid": 0
+              },
+              "previewExpiresAt": null,
+              "undoUntil": null,
+              "undoOf": null,
+              "report": null,
+              "operations": [],
+              "reason": "Atualização do catálogo",
+              "failure": {
+                "code": "missing-column",
+                "field": "barcode"
+              },
+              "undoneBy": null
             },
             "lines": [],
             "nextCursor": null
@@ -1789,12 +1972,20 @@
                 "lines": 1200,
                 "valid": 1198,
                 "invalid": 2,
-                "familiesAffected": 3410
+                "created": 0,
+                "updated": 1198,
+                "unchanged": 0
               },
               "previewExpiresAt": "2026-12-14T10:05:00-03:00",
               "undoUntil": null,
               "undoOf": null,
-              "report": null
+              "report": null,
+              "operations": [
+                "update"
+              ],
+              "reason": "Revisão de dezembro pela tabela TACO",
+              "failure": null,
+              "undoneBy": null
             },
             "lines": [
               {
@@ -1804,7 +1995,7 @@
                 "result": "invalid",
                 "errors": [
                   {
-                    "code": "negative-value",
+                    "code": "negative",
                     "field": "kcal"
                   }
                 ],
@@ -1814,7 +2005,8 @@
                     "before": 76,
                     "after": -5
                   }
-                ]
+                ],
+                "op": "update"
               },
               {
                 "line": 918,
@@ -1823,14 +2015,15 @@
                 "result": "invalid",
                 "errors": [
                   {
-                    "code": "item-not-found",
+                    "code": "not-found",
                     "field": null
                   }
                 ],
-                "changes": []
+                "changes": [],
+                "op": "update"
               },
               {
-                "line": 1,
+                "line": 2,
                 "baseFoodId": "ali_00231",
                 "name": "Arroz branco cozido",
                 "result": "valid",
@@ -1841,10 +2034,11 @@
                     "before": 2.5,
                     "after": 2.7
                   }
-                ]
+                ],
+                "op": "update"
               }
             ],
-            "nextCursor": null
+            "nextCursor": "page-2"
           }
         },
         {
@@ -1869,12 +2063,20 @@
                 "lines": 1200,
                 "valid": 1198,
                 "invalid": 2,
-                "familiesAffected": 3410
+                "created": 0,
+                "updated": 1198,
+                "unchanged": 0
               },
               "previewExpiresAt": "2026-12-13T09:10:00-03:00",
               "undoUntil": null,
               "undoOf": null,
-              "report": null
+              "report": null,
+              "operations": [
+                "update"
+              ],
+              "reason": "Revisão de dezembro pela tabela TACO",
+              "failure": null,
+              "undoneBy": null
             },
             "lines": [
               {
@@ -1884,7 +2086,7 @@
                 "result": "invalid",
                 "errors": [
                   {
-                    "code": "negative-value",
+                    "code": "negative",
                     "field": "kcal"
                   }
                 ],
@@ -1894,7 +2096,8 @@
                     "before": 76,
                     "after": -5
                   }
-                ]
+                ],
+                "op": "update"
               },
               {
                 "line": 918,
@@ -1903,14 +2106,15 @@
                 "result": "invalid",
                 "errors": [
                   {
-                    "code": "item-not-found",
+                    "code": "not-found",
                     "field": null
                   }
                 ],
-                "changes": []
+                "changes": [],
+                "op": "update"
               },
               {
-                "line": 1,
+                "line": 2,
                 "baseFoodId": "ali_00231",
                 "name": "Arroz branco cozido",
                 "result": "valid",
@@ -1921,10 +2125,11 @@
                     "before": 2.5,
                     "after": 2.7
                   }
-                ]
+                ],
+                "op": "update"
               }
             ],
-            "nextCursor": null
+            "nextCursor": "page-2"
           }
         },
         {
@@ -1946,15 +2151,23 @@
                 "total": 1198
               },
               "counts": {
-                "lines": 1198,
+                "lines": 1200,
                 "valid": 1198,
                 "invalid": 2,
-                "familiesAffected": 3410
+                "created": 0,
+                "updated": 1198,
+                "unchanged": 0
               },
               "previewExpiresAt": "2026-12-14T10:05:00-03:00",
               "undoUntil": null,
               "undoOf": null,
-              "report": null
+              "report": null,
+              "operations": [
+                "update"
+              ],
+              "reason": "Revisão de dezembro pela tabela TACO",
+              "failure": null,
+              "undoneBy": null
             },
             "lines": [],
             "nextCursor": null
@@ -1983,17 +2196,59 @@
                 "valid": 1198,
                 "invalid": 2,
                 "applied": 1198,
-                "skipped": 2,
-                "familiesAffected": 3410
+                "skipped": 0,
+                "created": 0,
+                "updated": 1198,
+                "unchanged": 0
               },
               "previewExpiresAt": "2026-12-14T10:05:00-03:00",
               "undoUntil": "2027-01-12T10:31:00-03:00",
               "undoOf": null,
-              "report": null
+              "report": null,
+              "operations": [
+                "update"
+              ],
+              "reason": "Revisão de dezembro pela tabela TACO",
+              "failure": null,
+              "undoneBy": null
             },
             "lines": [
               {
-                "line": 1,
+                "line": 3,
+                "baseFoodId": "ali_00102",
+                "name": "Feijão carioca cozido",
+                "result": "invalid",
+                "errors": [
+                  {
+                    "code": "negative",
+                    "field": "kcal"
+                  }
+                ],
+                "changes": [
+                  {
+                    "field": "kcal",
+                    "before": 76,
+                    "after": -5
+                  }
+                ],
+                "op": "update"
+              },
+              {
+                "line": 918,
+                "baseFoodId": "ali_99999",
+                "name": null,
+                "result": "invalid",
+                "errors": [
+                  {
+                    "code": "not-found",
+                    "field": null
+                  }
+                ],
+                "changes": [],
+                "op": "update"
+              },
+              {
+                "line": 2,
                 "baseFoodId": "ali_00231",
                 "name": "Arroz branco cozido",
                 "result": "applied",
@@ -2004,10 +2259,11 @@
                     "before": 2.5,
                     "after": 2.7
                   }
-                ]
+                ],
+                "op": "update"
               }
             ],
-            "nextCursor": null
+            "nextCursor": "page-2"
           }
         }
       ],

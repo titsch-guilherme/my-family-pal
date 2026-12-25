@@ -47,6 +47,8 @@ import com.myfamilypal.core.contracts.TargetsDto
 import com.myfamilypal.core.contracts.UpdateDiaryEntryBody
 import com.myfamilypal.core.contracts.UpdateFoodBody
 import com.myfamilypal.core.networking.ApiClient
+import com.myfamilypal.core.networking.ReadYourWrites
+import com.myfamilypal.core.networking.ReadYourWrites.Companion.withMinVersion
 import com.myfamilypal.feature.foods.domain.BarcodeLookup
 import com.myfamilypal.feature.foods.domain.DiaryEntry
 import com.myfamilypal.feature.foods.domain.DietaryRestrictions
@@ -84,6 +86,7 @@ import com.myfamilypal.feature.foods.domain.TargetsHistoryItem
 import com.myfamilypal.feature.foods.domain.TargetsInput
 import com.myfamilypal.feature.foods.domain.TargetsOrigin
 import java.time.LocalDate
+import java.util.Locale
 import javax.inject.Inject
 import javax.inject.Singleton
 
@@ -92,7 +95,7 @@ import javax.inject.Singleton
  * come from the identity service (QRY-GetMyContext), as the account module reads them.
  */
 @Singleton
-class HttpFoodsGateway @Inject constructor(private val api: ApiClient) : FoodsGateway {
+class HttpFoodsGateway @Inject constructor(private val api: ApiClient, private val versions: ReadYourWrites) : FoodsGateway {
 
     override suspend fun getContext(): MfpResult<FoodsContext?> {
         val me = when (val r = api.query<MyContextDto>(FamilyContracts.getMyContextPath)) {
@@ -102,7 +105,10 @@ class HttpFoodsGateway @Inject constructor(private val api: ApiClient) : FoodsGa
         val family = me.family ?: return MfpResult.Success(null)
         val dependent = family.kind == "dependent"
         // Names only decorate "cadastrado por" and the member chips; the screens work without them.
-        val members = (api.query<ListFamilyMembersResponse>(FamilyContracts.listFamilyMembersPath, mapOf("familyId" to family.familyId, "limit" to "100")) as? MfpResult.Success)?.value?.items.orEmpty()
+        val page = versions.read(family.familyId) { minVersion ->
+            api.query<ListFamilyMembersResponse>(FamilyContracts.listFamilyMembersPath, mapOf("familyId" to family.familyId, "limit" to "100").withMinVersion(minVersion))
+        }
+        val members = (page as? MfpResult.Success)?.value?.items.orEmpty()
         val active = members.filter { it.status == "active" && (!dependent || it.memberId == family.memberId) }
         return MfpResult.Success(
             FoodsContext(
@@ -121,11 +127,13 @@ class HttpFoodsGateway @Inject constructor(private val api: ApiClient) : FoodsGa
             if (!text.isNullOrEmpty()) put("text", text)
             if (!category.isNullOrEmpty()) put("category", category)
             if (!cursor.isNullOrEmpty()) put("cursor", cursor)
+            put("locale", appLocale())
         }
         return api.query<FoodPageDto>(N.searchFoods, params).map { page -> FoodPage(page.items.map { it.toDomain() }, page.nextCursor) }
     }
 
-    override suspend fun getFood(familyId: String, foodId: String) = api.query<FoodDetailDto>(N.getFood, mapOf("familyId" to familyId, "foodId" to foodId)).map { it.toDomain() }
+    override suspend fun getFood(familyId: String, foodId: String) =
+        api.query<FoodDetailDto>(N.getFood, mapOf("familyId" to familyId, "foodId" to foodId, "locale" to appLocale())).map { it.toDomain() }
 
     override suspend fun lookupFoodByBarcode(familyId: String, barcode: String) =
         api.query<BarcodeLookupDto>(N.lookupFoodByBarcode, mapOf("familyId" to familyId, "barcode" to barcode)).map { BarcodeLookup(it.foodId, it.canCreate) }
@@ -149,7 +157,7 @@ class HttpFoodsGateway @Inject constructor(private val api: ApiClient) : FoodsGa
     }
 
     override suspend fun addFoodToFamilyCatalog(familyId: String, baseFoodId: String, defaultMeasure: NewMeasure?) =
-        api.command<AddFoodToFamilyCatalogBody, CommandResult<FoodIdResult>>(N.addFoodToFamilyCatalog, AddFoodToFamilyCatalogBody(familyId, baseFoodId, defaultMeasure?.dto())).map { it.result.foodId }
+        api.command<AddFoodToFamilyCatalogBody, CommandResult<FoodIdResult>>(N.addFoodToFamilyCatalog, AddFoodToFamilyCatalogBody(familyId, baseFoodId, defaultMeasure?.dto(), appLocale())).map { it.result.foodId }
 
     override suspend fun updateFood(familyId: String, foodId: String, changes: FoodChanges) =
         api.command<UpdateFoodBody, CommandAck>(N.updateFood, UpdateFoodBody(familyId, foodId, changes.name, changes.category, changes.values?.dto(), changes.nutrients)).map { }
@@ -168,12 +176,12 @@ class HttpFoodsGateway @Inject constructor(private val api: ApiClient) : FoodsGa
         api.query<FoodDiaryDto>(N.getFoodDiary, mapOf("familyId" to familyId, "memberId" to memberId, "date" to date.toString())).map { it.toDomain() }
 
     override suspend fun listRecentAndFavoriteItems(familyId: String, memberId: String) =
-        api.query<RecentAndFavoritesDto>(N.listRecentAndFavoriteItems, mapOf("familyId" to familyId, "memberId" to memberId)).map { r ->
+        api.query<RecentAndFavoritesDto>(N.listRecentAndFavoriteItems, mapOf("familyId" to familyId, "memberId" to memberId, "locale" to appLocale())).map { r ->
             RecentAndFavorites(r.recent.map { it.toDomain() }, r.favorites.map { it.toDomain() })
         }
 
     override suspend fun logFood(familyId: String, memberId: String, date: LocalDate, meal: Meal, items: List<LogItem>): MfpResult<LogResult> {
-        val body = LogFoodBody(familyId, memberId, date.toString(), meal.wire, items.map { it.dto() })
+        val body = LogFoodBody(familyId, memberId, date.toString(), meal.wire, items.map { it.dto() }, appLocale())
         return api.command<LogFoodBody, CommandResult<EntryIdsResult>>(N.logFood, body).map { LogResult(it.result.entryIds, it.result.warnings) }
     }
 
@@ -325,3 +333,6 @@ private fun QuickItemDto.toDomain() = QuickItem(
 )
 
 private fun RecipeItemDto.toDomain() = RecipeHit(recipeId, name, perServing.toDomain(), servings, allergens.orEmpty())
+
+/** Language of the base items' names (ADR-0075 option D): pt-BR unless the app runs in English, as the exercises. */
+internal fun appLocale(locale: Locale = Locale.getDefault()): String = if (locale.language == "en") "en-US" else "pt-BR"

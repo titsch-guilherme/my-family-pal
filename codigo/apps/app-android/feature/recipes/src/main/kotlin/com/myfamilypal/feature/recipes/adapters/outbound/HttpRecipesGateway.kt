@@ -23,6 +23,8 @@ import com.myfamilypal.core.contracts.RecipeRefBody
 import com.myfamilypal.core.contracts.SetFavoriteItemBody
 import com.myfamilypal.core.contracts.UpdateRecipeBody
 import com.myfamilypal.core.networking.ApiClient
+import com.myfamilypal.core.networking.ReadYourWrites
+import com.myfamilypal.core.networking.ReadYourWrites.Companion.withMinVersion
 import com.myfamilypal.feature.recipes.domain.FoodDetail
 import com.myfamilypal.feature.recipes.domain.FoodSummary
 import com.myfamilypal.feature.recipes.domain.Macros
@@ -35,6 +37,7 @@ import com.myfamilypal.feature.recipes.domain.RecipeInput
 import com.myfamilypal.feature.recipes.domain.RecipeSummary
 import com.myfamilypal.feature.recipes.domain.RecipesContext
 import com.myfamilypal.feature.recipes.domain.RecipesGateway
+import java.util.Locale
 import javax.inject.Inject
 import javax.inject.Singleton
 
@@ -43,7 +46,7 @@ import javax.inject.Singleton
  * and the user's name come from the identity service (QRY-GetMyContext, QRY-ListFamilyMembers).
  */
 @Singleton
-class HttpRecipesGateway @Inject constructor(private val api: ApiClient) : RecipesGateway {
+class HttpRecipesGateway @Inject constructor(private val api: ApiClient, private val versions: ReadYourWrites) : RecipesGateway {
 
     override suspend fun getContext(): MfpResult<RecipesContext?> {
         val me = when (val r = api.query<MyContextDto>(FamilyContracts.getMyContextPath)) {
@@ -52,7 +55,10 @@ class HttpRecipesGateway @Inject constructor(private val api: ApiClient) : Recip
         }
         val family = me.family ?: return MfpResult.Success(null)
         // The name only decorates the restriction warning.
-        val members = (api.query<ListFamilyMembersResponse>(FamilyContracts.listFamilyMembersPath, mapOf("familyId" to family.familyId, "limit" to "100")) as? MfpResult.Success)?.value?.items.orEmpty()
+        val page = versions.read(family.familyId) { minVersion ->
+            api.query<ListFamilyMembersResponse>(FamilyContracts.listFamilyMembersPath, mapOf("familyId" to family.familyId, "limit" to "100").withMinVersion(minVersion))
+        }
+        val members = (page as? MfpResult.Success)?.value?.items.orEmpty()
         return MfpResult.Success(
             RecipesContext(
                 familyId = family.familyId,
@@ -74,7 +80,7 @@ class HttpRecipesGateway @Inject constructor(private val api: ApiClient) : Recip
         api.query<RecipeDetailDto>(N.getRecipe, mapOf("familyId" to familyId, "recipeId" to recipeId)).map { it.toDomain() }
 
     override suspend fun createRecipe(familyId: String, input: RecipeInput): MfpResult<String> {
-        val body = CreateRecipeBody(familyId, input.name, input.servings, input.meals.map { it.wire }, input.ingredients.map { IngredientInputDto(it.foodId, it.measureId, it.quantity) }, input.instructions, input.prepMinutes)
+        val body = CreateRecipeBody(familyId, input.name, input.servings, input.meals.map { it.wire }, input.ingredients.map { IngredientInputDto(it.foodId, it.measureId, it.quantity) }, input.instructions, input.prepMinutes, appLocale())
         return api.command<CreateRecipeBody, CommandResult<RecipeIdResult>>(N.createRecipe, body).map { it.result.recipeId }
     }
 
@@ -83,7 +89,7 @@ class HttpRecipesGateway @Inject constructor(private val api: ApiClient) : Recip
             familyId, recipeId, input.name, input.servings, input.meals.map { it.wire },
             input.ingredients.map { IngredientInputDto(it.foodId, it.measureId, it.quantity) },
             // An emptied text is sent as "" so the service clears it.
-            input.instructions.orEmpty(), input.prepMinutes,
+            input.instructions.orEmpty(), input.prepMinutes, appLocale(),
         )
         return api.command<UpdateRecipeBody, CommandAck>(N.updateRecipe, body).map { }
     }
@@ -92,12 +98,12 @@ class HttpRecipesGateway @Inject constructor(private val api: ApiClient) : Recip
         api.command<RecipeRefBody, CommandAck>(N.deleteRecipe, RecipeRefBody(familyId, recipeId)).map { }
 
     override suspend fun searchFoods(familyId: String, text: String) =
-        api.query<FoodPageDto>(N.searchFoods, mapOf("familyId" to familyId, "text" to text)).map { page ->
+        api.query<FoodPageDto>(N.searchFoods, mapOf("familyId" to familyId, "text" to text, "locale" to appLocale())).map { page ->
             page.items.map { FoodSummary(it.foodId, it.source == "family", it.name, it.verified, it.perDefault.toDomain(), it.baseAmount ?: 100.0, it.baseUnit == "mL") }
         }
 
     override suspend fun getFood(familyId: String, foodId: String) =
-        api.query<FoodDetailDto>(N.getFood, mapOf("familyId" to familyId, "foodId" to foodId)).map { it.toDomain() }
+        api.query<FoodDetailDto>(N.getFood, mapOf("familyId" to familyId, "foodId" to foodId, "locale" to appLocale())).map { it.toDomain() }
 
     override suspend fun listFavoriteRecipes(familyId: String, memberId: String) =
         api.query<RecentAndFavoritesDto>(N.listRecentAndFavoriteItems, mapOf("familyId" to familyId, "memberId" to memberId)).map { r ->
@@ -147,3 +153,6 @@ private fun FoodDetailDto.toDomain() = FoodDetail(
     allergens = allergens.orEmpty(),
     nutrientsPer100 = nutrientsPer100.orEmpty(),
 )
+
+/** Language of the base items' names (ADR-0075 option D): pt-BR unless the app runs in English, as the exercises. */
+internal fun appLocale(locale: Locale = Locale.getDefault()): String = if (locale.language == "en") "en-US" else "pt-BR"
