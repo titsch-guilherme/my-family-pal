@@ -404,16 +404,18 @@ class FoodsScreenshotTest(private val v: Variante<FoodsScreens>) {
                 form()
                 pot()
                 pick("Categoria", "Carne bovina")
+                click("Almoço e jantar")
                 type("Rende (porções)", "5")
-                scrollToTop()
+                scrollToMiddle("Rende (porções)")
             },
             alimentos("RF-ALI-ALIMENTO-021", "alimentos-criar-composto-erro") {
                 form()
                 pot()
                 pick("Categoria", "Carne bovina")
+                click("Almoço e jantar")
                 type("Rende (porções)", "0")
                 click("Salvar")
-                scrollToTop()
+                scrollToMiddle("Rende (porções)")
             },
             alimentos("RF-ALI-ALIMENTO-010", "alimentos-medidas") {
                 measures(PAO_DE_QUEIJO)
