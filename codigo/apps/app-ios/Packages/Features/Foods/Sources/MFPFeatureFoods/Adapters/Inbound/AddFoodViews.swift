@@ -497,9 +497,13 @@ private struct QuickCaloriesPage: View {
                     Color.clear.frame(maxWidth: .infinity, maxHeight: 0)
                 }
             } else {
-                macro(T.nutritionCarbs, $form.carbs)
-                macro(T.nutritionProtein, $form.protein)
-                macro(T.nutritionFat, $form.fat)
+                // `.sx-fields` keeps 16 pt between the macros, more than the page's 12.
+                VStack(alignment: .leading, spacing: MfpSpace.s4) {
+                    macro(T.nutritionCarbs, $form.carbs)
+                    macro(T.nutritionProtein, $form.protein)
+                    macro(T.nutritionFat, $form.fat)
+                }
+                .padding(.top, 2)
             }
             if let e = model.error { MfpBanner(commandErrorText(e), tone: .danger) }
         } dock: {

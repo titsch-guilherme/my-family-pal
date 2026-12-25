@@ -456,7 +456,8 @@ struct EditEntryPage: View {
         let mealOptions = Meal.allCases.map { (id: $0.rawValue, name: DiaryFmt.mealName($0)) }
         FoodsPage(title: T.diaryEditEntry, large: true, onBack: close) {
             Panel {
-                VStack(alignment: .leading, spacing: MfpSpace.s2) {
+                // The prototype's `h2` and `.sx-note` keep 12 pt between them (`margin-block-end` of the heading).
+                VStack(alignment: .leading, spacing: MfpSpace.s3) {
                     PanelHeading(entry.name)
                     Note(T.diaryEntryLoggedBy(DiaryFmt.mealName(entry.meal), who, DiaryFmt.timeOf(entry.recordedAt)))
                 }
