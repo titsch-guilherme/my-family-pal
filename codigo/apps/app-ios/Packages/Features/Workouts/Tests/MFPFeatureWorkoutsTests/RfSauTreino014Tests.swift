@@ -33,6 +33,16 @@ import Testing
         #expect(lunge.restSeconds == 90)
     }
 
+    @Test("[RF-SAU-TREINO-014] C02 Troca mantém as séries: entre repetição e tempo, com o alvo padrão do novo")
+    func swapsBetweenRepsAndTime() async {
+        let row = await World().workout("w-legs1").items[1]
+        let plank = WorkoutRules.swap(row, to: ex("plank"))
+        #expect(plank.sets == Array(repeating: SetTarget(durationSeconds: 60), count: row.sets.count))
+        #expect(plank.restSeconds == row.restSeconds)
+        let back = WorkoutRules.swap(plank, to: ex("walking-lunge"))
+        #expect(back.sets == Array(repeating: SetTarget(reps: 12), count: row.sets.count))
+    }
+
     @Test("[RF-SAU-TREINO-014] Ordem da RN e exclusão do que o treino já tem")
     func literalOrder() async throws {
         let w = await World()
