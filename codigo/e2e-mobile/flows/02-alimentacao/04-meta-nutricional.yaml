@@ -101,13 +101,29 @@ onFlowComplete:
 - assertVisible: "2.470"
 - assertVisible: ".*Carboidrato 300 g, Proteína 160 g, Gordura 70 g"
 - assertVisible: "Última alteração: .*·.você"
-- assertVisible: "A meta é um ponto de partida e não substitui.*"
+# O aviso de que a meta é um ponto de partida fica nesta tela ou no formulário, conforme o app.
+- evalScript: ${output.avisoDaMeta = 'no formulário'}
+- runFlow:
+    when:
+      visible: "A meta é um ponto de partida e não substitui.*"
+    commands:
+      - evalScript: ${output.avisoDaMeta = 'na meta'}
 
 # Calorias e %: soma diferente de 100% não salva; 2.000 kcal em 50/20/30 vira 250, 100 e 67 g.
 - tapOn: "Alterar a meta"
 - extendedWaitUntil:
     visible: "Alterar meta"
     timeout: 15000
+- runFlow:
+    when:
+      true: ${output.avisoDaMeta == 'no formulário'}
+    commands:
+      - scrollUntilVisible:
+          element: "A meta é um ponto de partida e não substitui.*"
+          direction: DOWN
+      - scrollUntilVisible:
+          element: "Calorias e %"
+          direction: UP
 - tapOn: "Calorias e %"
 - runFlow:
     file: ../../subflows/preencher-numero.yaml
