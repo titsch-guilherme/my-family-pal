@@ -103,4 +103,4 @@ Cenários removidos da história. A linha sai da tabela 1 e fica aqui com a últ
 
 - Os testes usam um reconhecedor de fala simulado. Falta provar com microfone num Chrome real que o ditado roda no próprio aparelho.
 - C06: no web não há o botão "Abrir configurações" (DEC-1524, DIV-1520).
-- C03: o pedido vai sozinho quando o aparelho encerra a escuta pelo silêncio. Quem toca em "Parar de ouvir" fica com o texto no campo, para revisar, e o pedido também fica no campo quando não pode sair na hora (resposta em andamento ou texto acima do limite).
+- C03: o pedido vai sozinho quando o aparelho encerra a escuta pelo silêncio. Quem toca em "Parar de ouvir" fica com o texto no campo, para revisar, e o pedido também fica no campo quando não pode sair na hora (resposta em andamento ou texto acima do limite). Escuta cortada no meio por outra causa (outra aba, erro do reconhecedor) também não envia: a frase pode estar incompleta (achado da revisão do PR 679).
