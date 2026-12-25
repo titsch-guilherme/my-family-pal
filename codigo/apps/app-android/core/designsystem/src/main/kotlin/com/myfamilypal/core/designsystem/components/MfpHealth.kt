@@ -97,7 +97,7 @@ import com.myfamilypal.core.designsystem.theme.MfpTheme
 
 /**
  * Chip: 40 dp pill (48 dp touch target), 1.5 dp `border-strong`, 14 sp medium. `selected` (aria-pressed) fills with
- * `action-secondary-bg`, `action-primary-bg` border, bold label and a 16 dp check. `suggestion` uses the default border.
+ * `action-secondary-bg`, `action-primary-bg` border, bold label and a 16 dp check. `suggestion` uses the default border and is a button: it does something at once instead of being marked.
  */
 @Composable
 fun MfpChip(
@@ -135,7 +135,9 @@ fun MfpChip(
             .background(bg, shape)
             .then(if (enabled) Modifier.border(1.5.dp, border, shape) else Modifier.dashedRounded(c.borderStrong, 20.dp))
             .then(
-                if (onClick != null) Modifier.toggleable(value = selected, enabled = enabled, role = Role.Checkbox, onValueChange = { onClick() })
+                // A suggestion is said as it is touched: a button, with nothing to mark.
+                if (onClick != null && suggestion) Modifier.clickable(enabled = enabled, role = Role.Button, onClick = onClick)
+                else if (onClick != null) Modifier.toggleable(value = selected, enabled = enabled, role = Role.Checkbox, onValueChange = { onClick() })
                 else Modifier.semantics { if (selected) stateDescription = "selecionado" },
             )
             // mfp-chip: 16 of padding inside the 1.5 border (border-box), so 17.5 from the outer edge.

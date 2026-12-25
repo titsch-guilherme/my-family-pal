@@ -2,6 +2,658 @@
   "modulo": "04-assistente-ia",
   "capturas": [
     {
+      "arquivo": "and-assistente-erro-compact-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "Assistente",
+      "estado": "erro",
+      "rfs": [
+        "RF-IA-CONVERSA-008"
+      ],
+      "criterios": [
+        "RF-IA-CONVERSA-008:C01"
+      ],
+      "tamanho": "compact",
+      "tema": "escuro",
+      "descricao": "Falha ao executar",
+      "roteiro": "assistente-erro",
+      "dados": "app com adaptadores simulados",
+      "sha": "c815f580c7",
+      "capturado_em": "2026-12-25T03:59:26",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-assistente-erro-compact-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "Assistente",
+      "estado": "erro",
+      "rfs": [
+        "RF-IA-CONVERSA-008"
+      ],
+      "criterios": [
+        "RF-IA-CONVERSA-008:C01"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Falha ao executar",
+      "roteiro": "assistente-erro",
+      "dados": "app com adaptadores simulados",
+      "sha": "c815f580c7",
+      "capturado_em": "2026-12-25T03:59:26",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-assistente-indisponivel-compact-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "Assistente",
+      "estado": "indisponivel",
+      "rfs": [
+        "RF-IA-CONVERSA-012"
+      ],
+      "criterios": [
+        "RF-IA-CONVERSA-012:C04"
+      ],
+      "tamanho": "compact",
+      "tema": "escuro",
+      "descricao": "Assistente indisponível",
+      "roteiro": "assistente-indisponivel",
+      "dados": "app com adaptadores simulados",
+      "sha": "c815f580c7",
+      "capturado_em": "2026-12-25T03:59:26",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-assistente-indisponivel-compact-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "Assistente",
+      "estado": "indisponivel",
+      "rfs": [
+        "RF-IA-CONVERSA-012"
+      ],
+      "criterios": [
+        "RF-IA-CONVERSA-012:C04"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Assistente indisponível",
+      "roteiro": "assistente-indisponivel",
+      "dados": "app com adaptadores simulados",
+      "sha": "c815f580c7",
+      "capturado_em": "2026-12-25T03:59:26",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-assistente-inicio-compact-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "Assistente",
+      "estado": "inicio",
+      "rfs": [
+        "RF-IA-CONVERSA-001",
+        "RF-IA-CONVERSA-006"
+      ],
+      "criterios": [
+        "RF-IA-CONVERSA-001:C01",
+        "RF-IA-CONVERSA-006:C01"
+      ],
+      "tamanho": "compact",
+      "tema": "escuro",
+      "descricao": "Início, administrador",
+      "roteiro": "assistente-inicio",
+      "dados": "app com adaptadores simulados",
+      "sha": "c815f580c7",
+      "capturado_em": "2026-12-25T03:59:26",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-assistente-inicio-compact-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "Assistente",
+      "estado": "inicio",
+      "rfs": [
+        "RF-IA-CONVERSA-001",
+        "RF-IA-CONVERSA-006"
+      ],
+      "criterios": [
+        "RF-IA-CONVERSA-001:C01",
+        "RF-IA-CONVERSA-006:C01"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Início, administrador",
+      "roteiro": "assistente-inicio",
+      "dados": "app com adaptadores simulados",
+      "sha": "c815f580c7",
+      "capturado_em": "2026-12-25T03:59:26",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-assistente-inicio-dependente-compact-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "Assistente",
+      "estado": "inicio-dependente",
+      "rfs": [
+        "RF-IA-CONVERSA-006"
+      ],
+      "criterios": [
+        "RF-IA-CONVERSA-006:C03"
+      ],
+      "tamanho": "compact",
+      "tema": "escuro",
+      "descricao": "Início, dependente com conta",
+      "roteiro": "assistente-inicio-dependente",
+      "dados": "app com adaptadores simulados",
+      "sha": "c815f580c7",
+      "capturado_em": "2026-12-25T03:59:26",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-assistente-inicio-dependente-compact-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "Assistente",
+      "estado": "inicio-dependente",
+      "rfs": [
+        "RF-IA-CONVERSA-006"
+      ],
+      "criterios": [
+        "RF-IA-CONVERSA-006:C03"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Início, dependente com conta",
+      "roteiro": "assistente-inicio-dependente",
+      "dados": "app com adaptadores simulados",
+      "sha": "c815f580c7",
+      "capturado_em": "2026-12-25T03:59:26",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-assistente-inicio-membro-compact-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "Assistente",
+      "estado": "inicio-membro",
+      "rfs": [
+        "RF-IA-CONVERSA-006"
+      ],
+      "criterios": [
+        "RF-IA-CONVERSA-006:C02"
+      ],
+      "tamanho": "compact",
+      "tema": "escuro",
+      "descricao": "Início, membro",
+      "roteiro": "assistente-inicio-membro",
+      "dados": "app com adaptadores simulados",
+      "sha": "c815f580c7",
+      "capturado_em": "2026-12-25T03:59:26",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-assistente-inicio-membro-compact-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "Assistente",
+      "estado": "inicio-membro",
+      "rfs": [
+        "RF-IA-CONVERSA-006"
+      ],
+      "criterios": [
+        "RF-IA-CONVERSA-006:C02"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Início, membro",
+      "roteiro": "assistente-inicio-membro",
+      "dados": "app com adaptadores simulados",
+      "sha": "c815f580c7",
+      "capturado_em": "2026-12-25T03:59:26",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-assistente-interrompida-compact-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "Assistente",
+      "estado": "interrompida",
+      "rfs": [
+        "RF-IA-CONVERSA-011",
+        "RF-IA-CONVERSA-013"
+      ],
+      "criterios": [
+        "RF-IA-CONVERSA-011:C04",
+        "RF-IA-CONVERSA-011:C05",
+        "RF-IA-CONVERSA-013:C03"
+      ],
+      "tamanho": "compact",
+      "tema": "escuro",
+      "descricao": "Resposta interrompida",
+      "roteiro": "assistente-interrompida",
+      "dados": "app com adaptadores simulados",
+      "sha": "c815f580c7",
+      "capturado_em": "2026-12-25T03:59:26",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-assistente-interrompida-compact-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "Assistente",
+      "estado": "interrompida",
+      "rfs": [
+        "RF-IA-CONVERSA-011",
+        "RF-IA-CONVERSA-013"
+      ],
+      "criterios": [
+        "RF-IA-CONVERSA-011:C04",
+        "RF-IA-CONVERSA-011:C05",
+        "RF-IA-CONVERSA-013:C03"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Resposta interrompida",
+      "roteiro": "assistente-interrompida",
+      "dados": "app com adaptadores simulados",
+      "sha": "c815f580c7",
+      "capturado_em": "2026-12-25T03:59:26",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-assistente-limite-compact-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "Assistente",
+      "estado": "limite",
+      "rfs": [
+        "RF-IA-CONVERSA-012"
+      ],
+      "criterios": [
+        "RF-IA-CONVERSA-012:C01",
+        "RF-IA-CONVERSA-012:C02"
+      ],
+      "tamanho": "compact",
+      "tema": "escuro",
+      "descricao": "Limite do mês atingido",
+      "roteiro": "assistente-limite",
+      "dados": "app com adaptadores simulados",
+      "sha": "c815f580c7",
+      "capturado_em": "2026-12-25T03:59:26",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-assistente-limite-compact-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "Assistente",
+      "estado": "limite",
+      "rfs": [
+        "RF-IA-CONVERSA-012"
+      ],
+      "criterios": [
+        "RF-IA-CONVERSA-012:C01",
+        "RF-IA-CONVERSA-012:C02"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Limite do mês atingido",
+      "roteiro": "assistente-limite",
+      "dados": "app com adaptadores simulados",
+      "sha": "c815f580c7",
+      "capturado_em": "2026-12-25T03:59:26",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-assistente-longa-compact-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "Assistente",
+      "estado": "longa",
+      "rfs": [
+        "RF-IA-CONVERSA-012"
+      ],
+      "criterios": [
+        "RF-IA-CONVERSA-012:C05"
+      ],
+      "tamanho": "compact",
+      "tema": "escuro",
+      "descricao": "Mensagem longa demais",
+      "roteiro": "assistente-longa",
+      "dados": "app com adaptadores simulados",
+      "sha": "c815f580c7",
+      "capturado_em": "2026-12-25T03:59:27",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-assistente-longa-compact-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "Assistente",
+      "estado": "longa",
+      "rfs": [
+        "RF-IA-CONVERSA-012"
+      ],
+      "criterios": [
+        "RF-IA-CONVERSA-012:C05"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Mensagem longa demais",
+      "roteiro": "assistente-longa",
+      "dados": "app com adaptadores simulados",
+      "sha": "c815f580c7",
+      "capturado_em": "2026-12-25T03:59:27",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-assistente-muitos-pedidos-compact-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "Assistente",
+      "estado": "muitos-pedidos",
+      "rfs": [
+        "RF-IA-CONVERSA-012"
+      ],
+      "criterios": [
+        "RF-IA-CONVERSA-012:C03"
+      ],
+      "tamanho": "compact",
+      "tema": "escuro",
+      "descricao": "Muitos pedidos em pouco tempo",
+      "roteiro": "assistente-muitos-pedidos",
+      "dados": "app com adaptadores simulados",
+      "sha": "c815f580c7",
+      "capturado_em": "2026-12-25T03:59:27",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-assistente-muitos-pedidos-compact-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "Assistente",
+      "estado": "muitos-pedidos",
+      "rfs": [
+        "RF-IA-CONVERSA-012"
+      ],
+      "criterios": [
+        "RF-IA-CONVERSA-012:C03"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Muitos pedidos em pouco tempo",
+      "roteiro": "assistente-muitos-pedidos",
+      "dados": "app com adaptadores simulados",
+      "sha": "c815f580c7",
+      "capturado_em": "2026-12-25T03:59:27",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-assistente-nao-enviada-compact-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "Assistente",
+      "estado": "nao-enviada",
+      "rfs": [
+        "RF-IA-CONVERSA-013"
+      ],
+      "criterios": [
+        "RF-IA-CONVERSA-013:C02"
+      ],
+      "tamanho": "compact",
+      "tema": "escuro",
+      "descricao": "Mensagem não enviada",
+      "roteiro": "assistente-nao-enviada",
+      "dados": "app com adaptadores simulados",
+      "sha": "c815f580c7",
+      "capturado_em": "2026-12-25T03:59:27",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-assistente-nao-enviada-compact-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "Assistente",
+      "estado": "nao-enviada",
+      "rfs": [
+        "RF-IA-CONVERSA-013"
+      ],
+      "criterios": [
+        "RF-IA-CONVERSA-013:C02"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Mensagem não enviada",
+      "roteiro": "assistente-nao-enviada",
+      "dados": "app com adaptadores simulados",
+      "sha": "c815f580c7",
+      "capturado_em": "2026-12-25T03:59:27",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-assistente-pausado-compact-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "Assistente",
+      "estado": "pausado",
+      "rfs": [
+        "RF-IA-CONVERSA-018"
+      ],
+      "criterios": [
+        "RF-IA-CONVERSA-018:C01"
+      ],
+      "tamanho": "compact",
+      "tema": "escuro",
+      "descricao": "Assistente pausado, com data para voltar",
+      "roteiro": "assistente-pausado",
+      "dados": "app com adaptadores simulados",
+      "sha": "c815f580c7",
+      "capturado_em": "2026-12-25T03:59:27",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-assistente-pausado-compact-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "Assistente",
+      "estado": "pausado",
+      "rfs": [
+        "RF-IA-CONVERSA-018"
+      ],
+      "criterios": [
+        "RF-IA-CONVERSA-018:C01"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Assistente pausado, com data para voltar",
+      "roteiro": "assistente-pausado",
+      "dados": "app com adaptadores simulados",
+      "sha": "c815f580c7",
+      "capturado_em": "2026-12-25T03:59:27",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-assistente-pausado-sem-data-compact-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "Assistente",
+      "estado": "pausado-sem-data",
+      "rfs": [
+        "RF-IA-CONVERSA-018"
+      ],
+      "criterios": [
+        "RF-IA-CONVERSA-018:C02"
+      ],
+      "tamanho": "compact",
+      "tema": "escuro",
+      "descricao": "Assistente pausado, sem data",
+      "roteiro": "assistente-pausado-sem-data",
+      "dados": "app com adaptadores simulados",
+      "sha": "c815f580c7",
+      "capturado_em": "2026-12-25T03:59:27",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-assistente-pausado-sem-data-compact-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "Assistente",
+      "estado": "pausado-sem-data",
+      "rfs": [
+        "RF-IA-CONVERSA-018"
+      ],
+      "criterios": [
+        "RF-IA-CONVERSA-018:C02"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Assistente pausado, sem data",
+      "roteiro": "assistente-pausado-sem-data",
+      "dados": "app com adaptadores simulados",
+      "sha": "c815f580c7",
+      "capturado_em": "2026-12-25T03:59:27",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-assistente-pensando-compact-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "Assistente",
+      "estado": "pensando",
+      "rfs": [
+        "RF-IA-CONVERSA-011",
+        "RF-IA-CONVERSA-006"
+      ],
+      "criterios": [
+        "RF-IA-CONVERSA-011:C01",
+        "RF-IA-CONVERSA-006:C04"
+      ],
+      "tamanho": "compact",
+      "tema": "escuro",
+      "descricao": "Pedido enviado: pensando",
+      "roteiro": "assistente-pensando",
+      "dados": "app com adaptadores simulados",
+      "sha": "c815f580c7",
+      "capturado_em": "2026-12-25T03:59:27",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-assistente-pensando-compact-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "Assistente",
+      "estado": "pensando",
+      "rfs": [
+        "RF-IA-CONVERSA-011",
+        "RF-IA-CONVERSA-006"
+      ],
+      "criterios": [
+        "RF-IA-CONVERSA-011:C01",
+        "RF-IA-CONVERSA-006:C04"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Pedido enviado: pensando",
+      "roteiro": "assistente-pensando",
+      "dados": "app com adaptadores simulados",
+      "sha": "c815f580c7",
+      "capturado_em": "2026-12-25T03:59:27",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-assistente-respondendo-compact-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "Assistente",
+      "estado": "respondendo",
+      "rfs": [
+        "RF-IA-CONVERSA-011"
+      ],
+      "criterios": [
+        "RF-IA-CONVERSA-011:C07",
+        "RF-IA-CONVERSA-011:C02",
+        "RF-IA-CONVERSA-011:C03",
+        "RF-IA-CONVERSA-011:C04"
+      ],
+      "tamanho": "compact",
+      "tema": "escuro",
+      "descricao": "Resposta chegando, com Parar",
+      "roteiro": "assistente-respondendo",
+      "dados": "app com adaptadores simulados",
+      "sha": "c815f580c7",
+      "capturado_em": "2026-12-25T03:59:27",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-assistente-respondendo-compact-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "Assistente",
+      "estado": "respondendo",
+      "rfs": [
+        "RF-IA-CONVERSA-011"
+      ],
+      "criterios": [
+        "RF-IA-CONVERSA-011:C07",
+        "RF-IA-CONVERSA-011:C02",
+        "RF-IA-CONVERSA-011:C03",
+        "RF-IA-CONVERSA-011:C04"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Resposta chegando, com Parar",
+      "roteiro": "assistente-respondendo",
+      "dados": "app com adaptadores simulados",
+      "sha": "c815f580c7",
+      "capturado_em": "2026-12-25T03:59:27",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-assistente-sem-conexao-compact-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "Assistente",
+      "estado": "sem-conexao",
+      "rfs": [
+        "RF-IA-CONVERSA-013"
+      ],
+      "criterios": [
+        "RF-IA-CONVERSA-013:C01"
+      ],
+      "tamanho": "compact",
+      "tema": "escuro",
+      "descricao": "Sem conexão",
+      "roteiro": "assistente-sem-conexao",
+      "dados": "app com adaptadores simulados",
+      "sha": "c815f580c7",
+      "capturado_em": "2026-12-25T03:59:27",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-assistente-sem-conexao-compact-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "Assistente",
+      "estado": "sem-conexao",
+      "rfs": [
+        "RF-IA-CONVERSA-013"
+      ],
+      "criterios": [
+        "RF-IA-CONVERSA-013:C01"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Sem conexão",
+      "roteiro": "assistente-sem-conexao",
+      "dados": "app com adaptadores simulados",
+      "sha": "c815f580c7",
+      "capturado_em": "2026-12-25T03:59:27",
+      "origem": "roborazzi"
+    },
+    {
       "arquivo": "web-acoes-do-assistente-lista-compact.png",
       "tipo": "imagem",
       "plataforma": "web",

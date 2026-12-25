@@ -51,6 +51,7 @@ import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.myfamilypal.core.designsystem.theme.MfpTheme
@@ -633,9 +634,9 @@ fun MfpFilterChip(
     }
 }
 
-/** 22 dp avatar inside a member chip (`.mfp-nutri-members .mfp-avatar`), in the tone of [MfpAvatar]. */
+/** 22 dp avatar inside a member chip (`.mfp-nutri-members .mfp-avatar`), in the tone of [MfpAvatar]; 20 dp under the Composer. */
 @Composable
-fun MfpMiniAvatar(name: String, tone: Int) {
+fun MfpMiniAvatar(name: String, tone: Int, size: Dp = 22.dp, initialSize: Float = 11f) {
     val c = MfpTheme.colors
     val (bg, fg) = when (tone) {
         2 -> c.avatar2Bg to c.avatar2Fg
@@ -643,8 +644,8 @@ fun MfpMiniAvatar(name: String, tone: Int) {
         4 -> c.avatar4Bg to c.avatar4Fg
         else -> c.avatar1Bg to c.avatar1Fg
     }
-    Box(Modifier.size(22.dp).background(bg, CircleShape).clearAndSetSemantics {}, contentAlignment = Alignment.Center) {
-        Text(avatarInitial(name), color = fg, style = sans(11f, 1f, FontWeight.Bold))
+    Box(Modifier.size(size).background(bg, CircleShape).clearAndSetSemantics {}, contentAlignment = Alignment.Center) {
+        Text(avatarInitial(name), color = fg, style = sans(initialSize, 1f, FontWeight.Bold))
     }
 }
 

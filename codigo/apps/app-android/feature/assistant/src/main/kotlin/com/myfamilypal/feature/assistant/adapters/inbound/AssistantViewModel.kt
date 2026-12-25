@@ -1,42 +1,196 @@
 package com.myfamilypal.feature.assistant.adapters.inbound
 
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.myfamilypal.core.common.MfpError
+import com.myfamilypal.core.auth.SessionProvider
+import com.myfamilypal.core.common.IdGenerator
 import com.myfamilypal.core.common.MfpResult
-import com.myfamilypal.feature.assistant.application.ListAssistantMessages
-import com.myfamilypal.feature.assistant.domain.AssistantMessage
+import com.myfamilypal.core.common.RandomUuidGenerator
+import com.myfamilypal.core.networking.ConnectivityMonitor
+import com.myfamilypal.feature.assistant.application.Talk
+import com.myfamilypal.feature.assistant.domain.AssistantGateway
+import com.myfamilypal.feature.assistant.domain.AssistantRequest
+import com.myfamilypal.feature.assistant.domain.AssistantStart
+import com.myfamilypal.feature.assistant.domain.Conversation
+import com.myfamilypal.feature.assistant.domain.MAX_MESSAGE_LENGTH
+import com.myfamilypal.feature.assistant.domain.Message
+import com.myfamilypal.feature.assistant.domain.MessageState
+import com.myfamilypal.feature.assistant.domain.Role
+import com.myfamilypal.feature.assistant.domain.isNotInFamily
 import dagger.hilt.android.lifecycle.HiltViewModel
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
-import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.collectLatest
+import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.drop
+import kotlinx.coroutines.flow.filterNotNull
+import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
+import java.util.Locale
 import javax.inject.Inject
 
-sealed interface AssistantUiState {
-    data object Loading : AssistantUiState
-    data class Content(val items: List<AssistantMessage>) : AssistantUiState
-    data class Error(val error: MfpError) : AssistantUiState
+/** Time between readings while the service still has something to finish. */
+private const val READ_AGAIN_MS = 3_000L
+
+/** While a limit or a pause holds the field, how often to see whether it is over (RF-IA-CONVERSA-018). */
+private const val CHECK_AGAIN_MS = 60_000L
+
+/** Right after joining a family, the service may not have heard of the person yet: this many more tries. */
+private const val LATE_MEMBER_TRIES = 3
+
+data class AssistantUiState(
+    val conversation: Conversation = Conversation(),
+    /** `null` until the service answers, or when it did not. */
+    val start: AssistantStart? = null,
+    val online: Boolean = true,
+    /** Offline takes the field away only from who was not writing. */
+    val isLockedOffline: Boolean = false,
+    /** Name of the session, while the service does not say in whose name the assistant acts. */
+    val sessionName: String? = null,
+    /** The person has no family: the entry of the app knows where to take them. */
+    val hasNoFamily: Boolean = false,
+) {
+    val actorName: String? get() = start?.actingAs?.displayName ?: sessionName?.trim()?.substringBefore(' ')?.ifEmpty { null }
+    val isFieldEnabled: Boolean get() = start?.isBlocked != true && !isLockedOffline
 }
 
+/** The conversation with the assistant (RF-IA-CONVERSA-001, -006, -008, -011, -012, -013 and -018). */
 @HiltViewModel
-class AssistantViewModel @Inject constructor(
-    private val listAssistantMessages: ListAssistantMessages,
+class AssistantViewModel(
+    private val gateway: AssistantGateway,
+    private val connectivity: ConnectivityMonitor,
+    private val session: SessionProvider,
+    private val ids: IdGenerator,
+    initial: Conversation = Conversation(),
 ) : ViewModel() {
+    @Inject constructor(gateway: AssistantGateway, connectivity: ConnectivityMonitor, session: SessionProvider) :
+        this(gateway, connectivity, session, RandomUuidGenerator)
 
-    private val _uiState = MutableStateFlow<AssistantUiState>(AssistantUiState.Loading)
-    val uiState: StateFlow<AssistantUiState> = _uiState.asStateFlow()
+    private data class Own(val start: AssistantStart? = null, val isLockedOffline: Boolean = false, val hasNoFamily: Boolean = false)
+
+    private val talk = Talk(gateway, viewModelScope, initial)
+    private val own = MutableStateFlow(Own(isLockedOffline = !connectivity.online.value && !isWaitingToSend()))
+    private val isVisible = MutableStateFlow(false)
+    private var startJob: Job? = null
+
+    /** What is in the field. Kept here and not in [uiState]: a text field must see each key at once. */
+    var text by mutableStateOf("")
+        private set
+
+    val uiState: StateFlow<AssistantUiState> = combine(talk.conversation, own, connectivity.online, ::stateOf)
+        .stateIn(viewModelScope, SharingStarted.Eagerly, stateOf(talk.conversation.value, own.value, connectivity.online.value))
 
     init {
-        refresh()
-    }
-
-    fun refresh() {
         viewModelScope.launch {
-            _uiState.value = when (val result = listAssistantMessages()) {
-                is MfpResult.Success -> AssistantUiState.Content(result.value)
-                is MfpResult.Failure -> AssistantUiState.Error(result.error)
+            connectivity.online.drop(1).collect { online ->
+                own.value = own.value.copy(isLockedOffline = !online && text.isBlank() && !isWaitingToSend())
+                if (online) readStart()
+            }
+        }
+        // The limit, a pause or the end of the person's time in the family may have come in the middle of the conversation.
+        viewModelScope.launch {
+            talk.conversation.map { it.lastRefusal }.distinctUntilChanged().filterNotNull().collect { readStart() }
+        }
+        // After a cut or a stop, the conversation is read again until the service has finished it (RF-IA-CONVERSA-013).
+        viewModelScope.launch {
+            combine(talk.conversation, connectivity.online, isVisible) { now, online, visible ->
+                online && visible && now.outdated && now.conversationId != null && !now.isAnswering
+            }.distinctUntilChanged().collectLatest { isPending ->
+                while (isPending) {
+                    talk.reload()
+                    delay(READ_AGAIN_MS)
+                }
             }
         }
     }
+
+    private fun stateOf(conversation: Conversation, own: Own, online: Boolean) =
+        AssistantUiState(conversation, own.start, online, own.isLockedOffline, session.session.value?.displayName, own.hasNoFamily)
+
+    private fun isWaitingToSend() = talk.conversation.value.messages.lastOrNull()?.state == MessageState.NotSent
+
+    /** The screen shows: the limit, a pause or the person's role may have changed since the last visit. */
+    fun onShown() {
+        isVisible.value = true
+        readStart()
+    }
+
+    fun onHidden() {
+        isVisible.value = false
+        startJob?.cancel()
+    }
+
+    private fun readStart() {
+        if (!isVisible.value) return
+        startJob?.cancel()
+        startJob = viewModelScope.launch {
+            var tries = 0
+            while (true) {
+                when (val answer = gateway.start()) {
+                    is MfpResult.Success -> {
+                        own.value = own.value.copy(start = answer.value, hasNoFamily = false)
+                        if (!answer.value.isBlocked) return@launch
+                        delay(CHECK_AGAIN_MS)
+                    }
+                    is MfpResult.Failure -> {
+                        if (!answer.error.isNotInFamily) return@launch
+                        if (tries == LATE_MEMBER_TRIES) {
+                            own.value = own.value.copy(hasNoFamily = true)
+                            return@launch
+                        }
+                        delay(1_000L shl tries++)
+                    }
+                }
+            }
+        }
+    }
+
+    fun write(value: String) {
+        text = value
+    }
+
+    /** Sends what is in the field, and empties it. */
+    fun send(request: String) {
+        if (talk.conversation.value.isAnswering || !uiState.value.isFieldEnabled || lengthOf(request) !in 1..MAX_MESSAGE_LENGTH) return
+        ask(request)
+        text = ""
+    }
+
+    fun suggest(suggestionId: String, label: String) = ask(label, suggestionId = suggestionId)
+
+    /** Asks again what [message] says, or answers. */
+    fun retry(message: Message) {
+        val request = requestOf(message) ?: return
+        // The service never took it, or refused it before it began: the same request. Otherwise its answer already exists.
+        val isSame = request.state == MessageState.NotSent || message.refuses != null
+        ask(request.text, if (isSame) request.messageId else ids.newId())
+    }
+
+    private fun requestOf(message: Message): Message? =
+        (if (message.role == Role.User) message else talk.conversation.value.requestOf(message))?.takeIf { it.text.isNotBlank() }
+
+    fun stop() = talk.stop()
+
+    /** "Nova conversa". What is in the field stays: it was not sent. */
+    fun restart() = talk.restart()
+
+    private fun ask(text: String, clientMessageId: String = ids.newId(), suggestionId: String? = null) {
+        val locale = if (Locale.getDefault().language == "pt") "pt-BR" else "en-US"
+        talk.ask(AssistantRequest(text, clientMessageId, locale, suggestionId))
+    }
 }
+
+/** Characters as the person counts them: an emoji is one, as in the service. */
+internal fun lengthOf(text: String): Int = text.trim().let { it.codePointCount(0, it.length) }
+
+/** The last message, when the service refused the request or never got it. */
+private val Conversation.lastRefusal: String?
+    get() = messages.lastOrNull()?.let { last -> last.refuses ?: last.messageId.takeIf { last.state == MessageState.NotSent } }

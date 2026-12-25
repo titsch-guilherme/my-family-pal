@@ -58,6 +58,9 @@ object MfpIcons {
 
 /** Other glyphs of the approved screens (SVG paths, 24 grid). */
 object MfpGlyphs {
+    /** Send the message (Composer) and stop the answer (the same button while it arrives). */
+    val Send: ImageVector by lazy { mfpStrokeIcon("Send", "M5 12h14M13 6l6 6-6 6") }
+    val Stop: ImageVector by lazy { mfpStrokeIcon("Stop", "M7 7h10v10H7z") }
     /** Circular arrow: "Atualizar" in a top bar (DataStatus RefreshIcon). */
     val Refresh: ImageVector by lazy { mfpStrokeIcon("Refresh", "M20 11a8 8 0 1 0-2.3 5.7M20 4v7h-7") }
     /** Question in a circle: Perguntas frequentes (SobreApp). */

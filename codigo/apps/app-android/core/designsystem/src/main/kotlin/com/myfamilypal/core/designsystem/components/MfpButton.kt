@@ -31,10 +31,12 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.PathEffect
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.layout.layout
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -159,6 +161,17 @@ private fun GoogleMark(modifier: Modifier) {
         drawArc(Color(0xFF4285F4), -45f, 90f, false, tl, arc, style = Stroke(stroke)) // blue, right
         drawLine(Color(0xFF4285F4), Offset(w / 2, w / 2), Offset(w - inset, w / 2), strokeWidth = stroke)
     }
+}
+
+/**
+ * For a small button ([MfpButtonSize.Small]) inside a card or a bubble: only the pill of 40 dp takes room. Its touch
+ * target stays whole, over the space around it.
+ */
+fun Modifier.mfpTightTouch(): Modifier = layout { measurable, constraints ->
+    val placeable = measurable.measure(constraints.copy(minHeight = 0, maxHeight = Constraints.Infinity))
+    // 56 dp are the target of a pill of up to 48 dp and the button's own padding. A taller pill (large font) has only the padding.
+    val height = if (placeable.height <= 56.dp.roundToPx()) 40.dp.roundToPx() else placeable.height - 8.dp.roundToPx()
+    layout(placeable.width, height) { placeable.place(0, (height - placeable.height) / 2) }
 }
 
 @Preview

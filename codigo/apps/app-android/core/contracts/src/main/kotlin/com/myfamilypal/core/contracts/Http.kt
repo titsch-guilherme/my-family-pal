@@ -10,6 +10,9 @@ object MfpHeaders {
 
     /** IANA time zone of the device (e.g. `America/Sao_Paulo`) on every `/api/health` call: "today", the weekday and the local time of the plan (DEC-120). */
     const val TIME_ZONE = "X-Time-Zone"
+
+    /** App the request comes from, on every `/agent` call: what the assistant may ask this device to do (DEC-1550). */
+    const val CLIENT_PLATFORM = "X-Client-Platform"
 }
 
 const val PROBLEM_JSON = "application/problem+json"
@@ -29,6 +32,14 @@ object ApiPaths {
     fun command(service: ServiceSlug, major: Int, name: String): String =
         "/api/${service.slug}/v$major/commands/$name"
 
+    /** The assistant service answers apart from `/api` (ADR-0056): `/agent/v<major>/{commands|queries}/<Name>`. */
+    fun agentQuery(major: Int, name: String): String = "$AGENT/v$major/queries/$name"
+
+    fun agentCommand(major: Int, name: String): String = "$AGENT/v$major/commands/$name"
+
+    /** Calls to the assistant service carry the platform of the app ([MfpHeaders.CLIENT_PLATFORM]). */
+    fun isAgentPath(path: String): Boolean = path.startsWith("$AGENT/")
+
     /** Commands são sempre `POST .../commands/<Nome>`; usado para decidir o `Idempotency-Key`. */
     fun isCommandPath(path: String): Boolean = "/commands/" in path
 
@@ -39,7 +50,9 @@ object ApiPaths {
     fun isNutritionPath(path: String): Boolean = path.startsWith("/api/${ServiceSlug.Nutrition.slug}/")
 
     /** Services that compute "today" in the device time zone ([MfpHeaders.TIME_ZONE]). */
-    fun carriesTimeZone(path: String): Boolean = isHealthPath(path) || isNutritionPath(path)
+    fun carriesTimeZone(path: String): Boolean = isHealthPath(path) || isNutritionPath(path) || isAgentPath(path)
+
+    private const val AGENT = "/agent"
 }
 
 /** Corpo de erro RFC 9457 (`application/problem+json`). */

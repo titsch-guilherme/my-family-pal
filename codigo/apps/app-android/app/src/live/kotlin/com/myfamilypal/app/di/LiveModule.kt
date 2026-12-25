@@ -12,10 +12,10 @@ import com.myfamilypal.core.auth.Session
 import com.myfamilypal.core.auth.SessionProvider
 import com.myfamilypal.core.auth.SignInOutcome
 import com.myfamilypal.core.auth.TestSignIn
-import com.myfamilypal.core.common.MfpResult
 import com.myfamilypal.core.storage.LocalCache
 import com.myfamilypal.core.navigation.AvailableDestinations
 import com.myfamilypal.feature.account.adapters.outbound.HttpAccountGateway
+import com.myfamilypal.feature.assistant.adapters.outbound.HttpAssistantGateway
 import com.myfamilypal.feature.assistant.domain.AssistantGateway
 import com.myfamilypal.feature.foods.adapters.outbound.HttpFoodsGateway
 import com.myfamilypal.feature.foods.domain.FoodsClock
@@ -123,9 +123,6 @@ object LiveModule {
     @Provides
     fun provideFoodsClock(): FoodsClock = FoodsClock { LocalDateTime.now() }
 
-    // Sem serviço ainda: portas vazias, e os destinos ficam escondidos (provideAvailableDestinations).
-
-
     @Provides
     @Singleton
     fun provideMenuGateway(http: HttpMenuGateway): MenuGateway = http
@@ -133,10 +130,10 @@ object LiveModule {
     @Provides
     fun provideMenuClock(): MenuClock = MenuClock { LocalDate.now() }
 
+    /** Assistente (04): api-agente over HTTP. The destination stays hidden until the module is ready (VariantDestinations). */
     @Provides
-    fun provideAssistantGateway(): AssistantGateway = object : AssistantGateway {
-        override suspend fun list() = MfpResult.Success(emptyList<Nothing>())
-    }
+    @Singleton
+    fun provideAssistantGateway(http: HttpAssistantGateway): AssistantGateway = http
 
     /**
      * Só o que está implementado de ponta a ponta (decisão 6 do ADR-0051 e pedido do responsável em 2026-12-13): o

@@ -26,6 +26,7 @@ class MfpHeadersConfig {
     var traceObserver: TraceObserver = TraceObserver.None
 }
 
+private const val CLIENT_PLATFORM = "android"
 private val IdempotencyKeyAttr = AttributeKey<String>("mfp.idempotencyKey")
 
 /**
@@ -39,7 +40,8 @@ fun HttpRequestBuilder.idempotencyKey(key: String) {
 /**
  * Injeta nas requisições: `Authorization` (via porta de sessão), `X-Correlation-Id`, `traceparent`
  * e `Idempotency-Key` (somente em commands: `POST .../commands/<Nome>`). Health and nutrition service calls also
- * carry `X-Time-Zone` with the device time zone (DEC-120, DEC-333).
+ * carry `X-Time-Zone` with the device time zone (DEC-120, DEC-333), and so do the assistant's, with `X-Client-Platform`
+ * (DEC-1550).
  */
 val MfpHeadersPlugin = createClientPlugin("MfpHeaders", ::MfpHeadersConfig) {
     val session = pluginConfig.session
@@ -64,6 +66,7 @@ val MfpHeadersPlugin = createClientPlugin("MfpHeaders", ::MfpHeadersConfig) {
         if (ApiPaths.carriesTimeZone(path) && !request.headers.contains(MfpHeaders.TIME_ZONE)) {
             request.header(MfpHeaders.TIME_ZONE, timeZone())
         }
+        if (ApiPaths.isAgentPath(path)) request.header(MfpHeaders.CLIENT_PLATFORM, CLIENT_PLATFORM)
         val isCommand = request.method != HttpMethod.Get && ApiPaths.isCommandPath(path)
         if (isCommand && !request.headers.contains(MfpHeaders.IDEMPOTENCY_KEY)) {
             val key = request.attributes.getOrNull(IdempotencyKeyAttr) ?: ids.newId()

@@ -10714,6 +10714,7 @@
       "pt-BR": "Você disse",
       "nota": "Só para leitor de tela: quem disse a mensagem (ChatBubble, Acessibilidade).",
       "destinos": [
+        "android:assistant",
         "web:assistant"
       ]
     },
@@ -10722,6 +10723,7 @@
       "pt-BR": "Assistente disse",
       "nota": "Só para leitor de tela: quem disse a mensagem (ChatBubble, Acessibilidade).",
       "destinos": [
+        "android:assistant",
         "web:assistant"
       ]
     },
