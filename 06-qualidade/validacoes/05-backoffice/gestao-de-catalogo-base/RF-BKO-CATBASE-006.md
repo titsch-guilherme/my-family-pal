@@ -76,7 +76,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E4 | 2026-12-25 | `d70d5cc38` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#711; anexos em `06-qualidade/auditorias-de-desenvolvimento/05-backoffice/_local/` |
 | E5 | 2026-12-25 | `e314aee76` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#718; anexos em `06-qualidade/auditorias-de-desenvolvimento/05-backoffice/_local/` |
 | E6 | 2026-12-25 | `923949336` | dev (Playwright, Chromium) | passou | PR titsch-guilherme/my-family-pal#726: jornada `07-cuidar-do-catalogo-base`, com o PR 718 publicado; cobre C01, C02, C03 |
-| E7 | 2026-12-25 | `7080867ac` | Local (Vitest e Chromium) | passou | PR titsch-guilherme/my-family-pal#PENDENTE; anexos em `06-qualidade/auditorias-de-desenvolvimento/05-backoffice/_local/` |
+| E7 | 2026-12-25 | `7080867ac` | Local (Vitest e Chromium) | passou | PR titsch-guilherme/my-family-pal#782; anexos em `06-qualidade/auditorias-de-desenvolvimento/05-backoffice/_local/` |
 
 ## 3. RNF verificados junto
 
