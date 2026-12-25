@@ -71,6 +71,10 @@ describe('RF-SAU-EXECUCAO-017 Atualizar o treino pelo resumo de um treino já sa
     const swapped = [SAME[0]!, sessionExercise(ONE_ARM, done(20))];
     expect(await changesOf(swapped, { workout: { updatedAt: LATER } })).toBeUndefined();
     expect(await changesOf(swapped, { session: { workoutId: 'W-GONE' } })).toBeUndefined();
+    // The same instants, with the end of the session said in another offset.
+    const edited = { updatedAt: '2026-12-08T10:15:00.000Z' };
+    expect(await changesOf(swapped, { workout: edited, session: { finishedAt: '2026-12-08T07:30:00.000-03:00' } })).toBeDefined();
+    expect(await changesOf(swapped, { workout: edited, session: { finishedAt: '2026-12-08T13:10:00.000+03:00' } })).toBeUndefined();
   });
 
   it('[RF-SAU-EXECUCAO-017] C07 Treino livre', async () => {

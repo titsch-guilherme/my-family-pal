@@ -22,7 +22,7 @@ const choose = (photo = file(), input = gallery()) =>
     fireEvent.change(input);
   });
 const opened = async (conversation?: Conversation, reduce: ReducePhoto = () => Promise.resolve(REDUCED)) => {
-  const gateway = await open(new ScriptedGateway({ ...START, photoInput: true }), conversation, '/assistant', reduce);
+  const gateway = await open(new ScriptedGateway({ ...START, photoInput: true }), conversation, '/assistant', undefined, undefined, reduce);
   await screen.findByRole('button', { name: 'Anexar foto' });
   return gateway;
 };

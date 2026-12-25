@@ -1,7 +1,7 @@
 // Name index of the base food catalog (ADR-0074 item 5, ADR-0075): a MiniSearch index built from the load artifact when
 // the query Lambda is packaged (`scripts/build.ts`) and loaded into memory by the Lambda on the first search. It answers
 // which items match a search and in which order (relevance, ADR-0075); the item itself comes from DynamoDB, where the
-// load (and, later, the backoffice) keeps it.
+// load and the backoffice keep it. What the backoffice changed since the index was built comes in through `update`.
 import { gunzipSync } from 'node:zlib';
 import MiniSearch, { type SearchOptions } from 'minisearch';
 import { normalize } from '../../../domain/food-view.ts';
@@ -26,7 +26,7 @@ export const readArtifact = (gz: Buffer): IndexedFood[] =>
     .map((l) => JSON.parse(l) as IndexedFood);
 
 /** Format of the serialized index; a file of another version is refused instead of searched wrongly. */
-export const INDEX_FORMAT = 2;  // rows: [foodId, category, weight]; fields en-US and pt-BR
+export const INDEX_FORMAT = 3;  // rows: [foodId, category, weight, normalized name]; fields en-US and pt-BR
 
 /**
  * Relevance rules (ADR-0075, option G with the rules of option B). Kept in one place: the reference searches in
@@ -99,7 +99,9 @@ const OPTIONS = {
   processTerm: (t: string, field?: string) => (field?.startsWith('pt') ? (isPtStopWord(t) ? null : ptTerm(t)) : searchTerm(t)),
 };
 
-type Row = readonly [foodId: string, category: string | null, weight: number];
+type Row = readonly [foodId: string, category: string | null, weight: number, key: string];
+
+const byKey = (a: Row, b: Row): number => (a[3] < b[3] ? -1 : a[3] > b[3] ? 1 : a[0] < b[0] ? -1 : 1);
 
 /** Each basic word counts ("Egg, whole, raw, fresh" above "Egg, whole, dried"), and so does the size of the food's family. */
 const weightOf = (i: IndexedFood, family: number): number =>
@@ -110,35 +112,71 @@ const weightOf = (i: IndexedFood, family: number): number =>
 /** Words of a translated field, each once: "Manteiga, Manteiga clarificada" must not count butter twice. */
 const once = (text: string): string => [...new Set(text.split(/\s+/).filter(Boolean))].join(' ');
 
+type IndexedDocument = Readonly<Record<string, string | number>> & { readonly id: number };
+
+const documentOf = (id: number, { name, names, brand }: IndexedFood): IndexedDocument => {
+  const pt = names?.['pt-BR'] ?? '';
+  return { id, first: name.split(',')[0]!, head: nameHead(name), name, brand: brand ?? '', ptFirst: once(pt.split(',')[0]!), ptHead: once(nameHead(pt)), ptName: once(pt) };
+};
+
+/** The food's family, from its normalized name: the items that share the head of the name. */
+const familyOf = (key: string): string => normalize(nameHead(key));
+const countFamilies = (keys: Iterable<string>): Map<string, number> => {
+  const families = new Map<string, number>();
+  for (const key of keys) families.set(familyOf(key), (families.get(familyOf(key)) ?? 0) + 1);
+  return families;
+};
+const rowOf = (item: IndexedFood, key: string, families: ReadonlyMap<string, number>): Row => [item.foodId, item.category, weightOf(item, families.get(familyOf(key)) ?? 1), key];
+
 /** Builds the serialized index (JSON) of the active items. Rows are sorted by normalized name: browsing shows that order. */
 export function buildIndex(items: ReadonlyArray<IndexedFood>): { json: string; count: number } {
-  const rows = items
-    .filter((i) => i.active)
-    .map((i) => ({ ...i, key: normalize(i.name) }))
-    .sort((a, b) => (a.key < b.key ? -1 : a.key > b.key ? 1 : a.foodId < b.foodId ? -1 : 1));
-  const families = new Map<string, number>();
-  for (const r of rows) families.set(normalize(nameHead(r.name)), (families.get(normalize(nameHead(r.name))) ?? 0) + 1);
-  const ms = new MiniSearch<Record<string, string | number>>(OPTIONS);
-  ms.addAll(
-    rows.map((r, n) => {
-      const pt = r.names?.['pt-BR'] ?? '';
-      return { id: n, first: r.name.split(',')[0]!, head: nameHead(r.name), name: r.name, brand: r.brand ?? '', ptFirst: once(pt.split(',')[0]!), ptHead: once(nameHead(pt)), ptName: once(pt) };
-    }),
-  );
-  const rowOf = (r: (typeof rows)[number]): Row => [r.foodId, r.category, weightOf(r, families.get(normalize(nameHead(r.name)))!)];
-  const json = JSON.stringify({ format: INDEX_FORMAT, rows: rows.map(rowOf), index: ms });
-  return { json, count: rows.length };
+  const active = items.filter((i) => i.active).map((item) => ({ item, key: normalize(item.name) }));
+  const families = countFamilies(active.map(({ key }) => key));
+  const sorted = active.map(({ item, key }) => ({ item, row: rowOf(item, key, families) })).sort((a, b) => byKey(a.row, b.row));
+  const ms = new MiniSearch<IndexedDocument>(OPTIONS);
+  ms.addAll(sorted.map(({ item }, n) => documentOf(n, item)));
+  const json = JSON.stringify({ format: INDEX_FORMAT, rows: sorted.map(({ row }) => row), index: ms });
+  return { json, count: sorted.length };
 }
 
 export class BaseSearchIndex {
-  readonly #rows: ReadonlyArray<Row>;
-  readonly #ms: MiniSearch;
+  /** By document id. An item that changed gets a new id; the row of the old one stays, out of `#order`. */
+  readonly #rows: Row[];
+  readonly #ms: MiniSearch<IndexedDocument>;
+  /** Document id of each active item. */
+  readonly #ids: Map<string, number>;
+  /** Document ids in the order of the name, and the place of each one. */
+  #order: ReadonlyArray<number>;
+  #place: ReadonlyMap<number, number>;
 
   constructor(json: string) {
     const data = JSON.parse(json) as { format: number; rows: Row[]; index: unknown };
     if (data.format !== INDEX_FORMAT) throw new Error(`base catalog index format ${data.format}, expected ${INDEX_FORMAT}: rebuild it`);
     this.#rows = data.rows;
-    this.#ms = MiniSearch.loadJS(data.index as never, OPTIONS);
+    this.#ms = MiniSearch.loadJS<IndexedDocument>(data.index as never, OPTIONS);
+    this.#ids = new Map(data.rows.map(([foodId], n) => [foodId, n]));
+    this.#order = data.rows.map((_row, n) => n);
+    this.#place = new Map(this.#order.map((n) => [n, n]));
+  }
+
+  /** Items as they are now, after the backoffice changed them: a deactivated one leaves the search. */
+  update(items: ReadonlyArray<IndexedFood>): void {
+    if (items.length === 0) return;
+    for (const { foodId } of items) {
+      const old = this.#ids.get(foodId);
+      if (old !== undefined) this.#ms.discard(old);
+      this.#ids.delete(foodId);
+    }
+    const active = items.filter((item) => item.active).map((item) => ({ item, key: normalize(item.name) }));
+    // Only the items that changed are weighed again: one more or one less in a family barely moves the others.
+    const families = countFamilies([...[...this.#ids.values()].map((n) => this.#rows[n]![3]), ...active.map(({ key }) => key)]);
+    for (const { item, key } of active) {
+      const id = this.#rows.push(rowOf(item, key, families)) - 1;
+      this.#ms.add(documentOf(id, item));
+      this.#ids.set(item.foodId, id);
+    }
+    this.#order = [...this.#ids.values()].sort((a, b) => byKey(this.#rows[a]!, this.#rows[b]!));
+    this.#place = new Map(this.#order.map((n, place) => [n, place]));
   }
 
   search(q: BaseSearch): { ids: string[]; total: number } {
@@ -153,8 +191,7 @@ export class BaseSearchIndex {
     const words = meaningful.map(q.locale === 'pt-BR' ? ptTerm : searchTerm).filter((w): w is string => w !== null);
     let order: number[];
     if (words.length === 0) {
-      order = [];
-      for (let n = 0; n < this.#rows.length; n++) if (keep(n)) order.push(n);
+      order = this.#order.filter(keep);
     } else {
       const options: SearchOptions = {
         combineWith: 'AND',
@@ -166,11 +203,12 @@ export class BaseSearchIndex {
         boostDocument: (id) => this.#rows[id as number]![2],
       };
       // Same score: the order of the name, so a page never shuffles between calls.
+      const place = (id: number) => this.#place.get(id) ?? 0;
       const text = words.join(' ');
       const exact = this.#ms.search(text, options);
       // Typos only when nothing matches as typed: "maminha" must not bring "marinha" (seaweed) above the beef cut.
       const found = exact.length > 0 ? exact : this.#ms.search(text, { ...options, fuzzy: (term) => (term.length >= RELEVANCE.fuzzyMinLength ? RELEVANCE.fuzzyDistance : false) });
-      order = found.sort((a, b) => b.score - a.score || (a.id as number) - (b.id as number)).map((r) => r.id as number);
+      order = found.sort((a, b) => b.score - a.score || place(a.id as number) - place(b.id as number)).map((r) => r.id as number);
     }
     return { ids: order.slice(q.offset, q.offset + q.limit).map((n) => this.#rows[n]![0]), total: order.length };
   }

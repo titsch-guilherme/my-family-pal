@@ -36,4 +36,6 @@ Testes: `rf-sau-*.test.ts` (cenários de leitura), `rf-ini-painel.test.ts`, `adr
 
 `AdminGetMemberData` (RF-BKO-VISAO-004, contrato em `health/admin`) responde na API de gestão, com o login dos operadores e a função `admin-query` (`main/admin-lambda.ts`), que só lê a `-read`. O [`@mfp/admin-kit`](../../../../pacotes/admin-kit/README.md) confere sessão, papel e motivo e escreve a trilha.
 
+A mesma função responde as consultas de treinos, plano, objetivos, progresso e avaliações de um membro (RF-BKO-API-009), só com a revelação ativa.
+
 O dado sensível só abre depois de uma revelação (RF-BKO-VISAO-005): o projetor guarda uma cópia de `mfp.family.SensitiveDataRevealed` por membro e operador (`REVEAL#<memberId>#<operatorId>`), que expira com ela (TTL e conferência na leitura). Uma cópia atrasada nunca encurta a revelação aberta. Sem revelação, a consulta nem lê o dado e responde `hidden` (DEC-1410).

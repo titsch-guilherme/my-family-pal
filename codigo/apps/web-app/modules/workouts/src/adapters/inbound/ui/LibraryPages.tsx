@@ -10,8 +10,9 @@ import { Link, useLocation, useNavigate, useParams, useSearchParams } from 'reac
 import { useLibraryUseCases, useProtoState, useProtoTyped } from '../../../di/workouts-dependencies.tsx';
 import { EQUIPMENT_FILTERS, MUSCLE_FILTERS, equipmentOfFilter, matchesFilters, musclesOfFilter, sharedPrimaryMuscles, type EquipmentFilterId, type MuscleFilterId } from '../../../domain/exercises.ts';
 import { swapExercise, workoutInput } from '../../../domain/plan.ts';
-import { EQUIPMENT, MUSCLES, type DoneSet, type Equipment, type Exercise, type ExerciseHistoryItem, type ExerciseSummary, type LogType, type Muscle, type PersonalRecord, type RecordKind } from '../../../domain/workouts.ts';
+import { EQUIPMENT, MUSCLES, compareInstants, type DoneSet, type Equipment, type Exercise, type ExerciseHistoryItem, type ExerciseSummary, type LogType, type Muscle, type PersonalRecord, type RecordKind } from '../../../domain/workouts.ts';
 import { CREATED_RETRIES, CREATED_RETRY_MS, DumbbellIcon, ExerciseArt, FiltersIcon, LoadState, PlusIcon, SearchIcon, TrashIcon, EditIcon, keys, memberParam, useCommand, useHousehold, useMember, withParams, WorkoutsTopBar } from './library-common.tsx';
+import { ExerciseVideoCard } from './ExerciseVideoCard.tsx';
 import { doneSets, dot, equipment, exerciseMeta, kg, list, logType, longDate, lowerFirst, muscle, num, setsLine, shortDate } from './library-format.ts';
 import { muscleMapLabels } from './plan-sheets.tsx';
 import { loadUnitLabel, useLoadUnit } from './load-unit.ts';
@@ -40,7 +41,7 @@ function useContext_(): Context {
   const [params] = useSearchParams();
   const proto = useProtoState();
   const swap = params.get('swap') ?? (proto === 'trocar' ? 'w-pull-1:1' : null);
-  const add = params.get('add') ?? (proto && ['lista', 'ingles', 'filtro', 'filtros', 'detalhe', 'criar'].includes(proto) ? 'w-legs-1' : null);
+  const add = params.get('add') ?? (proto && ['lista', 'ingles', 'filtro', 'filtros', 'detalhe', 'detalheVideo', 'criar'].includes(proto) ? 'w-legs-1' : null);
   return {
     add: swap ? null : add,
     day: params.get('day') ?? (proto && !params.get('add') && add ? '3' : null),
@@ -120,7 +121,7 @@ export function LibraryPage() {
     [search.data, muscleFilter, equipFilter, ctx.swap, workout.data],
   );
   const browsing = !text && muscleFilter === 'all' && !equipFilter && !ctx.swap;
-  const recent = browsing ? [...filtered].filter((e) => e.lastUsedAt).sort((a, b) => b.lastUsedAt!.localeCompare(a.lastUsedAt!)).slice(0, RECENT_COUNT) : [];
+  const recent = browsing ? [...filtered].filter((e) => e.lastUsedAt).sort((a, b) => compareInstants(b.lastUsedAt!, a.lastUsedAt!)).slice(0, RECENT_COUNT) : [];
   // Swapping without a search shows the suggestions: the exercises sharing a primary muscle, in the order of
   // RN-SAU-TREINO-014 (the search already sorts them), at most five.
   const suggestions = ctx.swap && !text && source.data ? filtered.filter((e) => sharedPrimaryMuscles(e, source.data) > 0).slice(0, RECENT_COUNT) : null;
@@ -615,6 +616,7 @@ export function ExerciseDetailPage() {
           <div className="bl-hero" role="img" aria-label={heroLabel()}>
             <DumbbellIcon />
           </div>
+          <ExerciseVideoCard exercise={x} household={household.data} />
           <dl className="bl-facts">
             <dt>{t.exercises.equipment}</dt>
             <dd>{x.equipment === 'dumbbell_pair' ? t.exercises.equipmentPerDumbbell(equipment(x.equipment)) : equipment(x.equipment)}</dd>
@@ -786,7 +788,7 @@ function RecordCard(props: { readonly record: PersonalRecord; readonly pair: boo
 /** Line of the metric per session, oldest first; the record session is marked (prototype `bl-chart`). */
 function HistoryChart(props: { readonly history: ReadonlyArray<ExerciseHistoryItem>; readonly metric: Metric; readonly recordSession: string | null }) {
   const points = [...props.history]
-    .sort((a, b) => a.performedAt.localeCompare(b.performedAt))
+    .sort((a, b) => compareInstants(a.performedAt, b.performedAt))
     .map((h) => ({ h, v: metricValue(h, props.metric) }))
     .filter((p): p is { h: ExerciseHistoryItem; v: number } => p.v !== null);
   if (!points.length) return null;

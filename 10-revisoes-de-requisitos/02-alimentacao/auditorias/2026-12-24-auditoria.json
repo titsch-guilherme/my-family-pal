@@ -3,9 +3,9 @@
   "titulo": "02-alimentacao",
   "sigla": "ALI",
   "data": "2026-12-24",
-  "gerado_em": "2026-12-24T17:01:32",
-  "total_rf": 86,
-  "prontos": 84,
+  "gerado_em": "2026-12-24T21:10:37",
+  "total_rf": 87,
+  "prontos": 85,
   "percentual": 97.7,
   "rfs": [
     {
@@ -4102,6 +4102,135 @@
           "rotulo": "Tela desenhada",
           "status": "ok",
           "detalhe": "Alimentos"
+        },
+        {
+          "grupo": "Design",
+          "chave": "tela_aprovada",
+          "rotulo": "Telas aprovadas",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Design",
+          "chave": "tamanhos",
+          "rotulo": "Layouts por tamanho de tela",
+          "status": "ok",
+          "detalhe": "celular, foldable, tablet e web declarados em todas as telas"
+        },
+        {
+          "grupo": "Design",
+          "chave": "componentes",
+          "rotulo": "Componentes aprovados",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Design",
+          "chave": "fluxo",
+          "rotulo": "Fluxo aprovado",
+          "status": "aviso",
+          "detalhe": "Nenhum fluxo cita o RF."
+        }
+      ],
+      "falhas": 0,
+      "avisos": 2,
+      "pronto": true
+    },
+    {
+      "id": "RF-ALI-ALIMENTO-020",
+      "titulo": "Usar um produto de marca do Open Food Facts",
+      "capacidade": "catalogo-de-alimentos",
+      "checks": [
+        {
+          "grupo": "Requisito",
+          "chave": "historia",
+          "rotulo": "História com critérios de aceite",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "aprovado",
+          "rotulo": "Requisito aprovado",
+          "status": "ok",
+          "detalhe": "status `aprovado`"
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "sugestoes",
+          "rotulo": "Sem sugestão a confirmar",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "assistente",
+          "rotulo": "Uso via assistente",
+          "status": "ok",
+          "detalhe": "Capacidade sem ferramentas do assistente (justificado no documento)."
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "casos",
+          "rotulo": "Casos de teste com camada",
+          "status": "ok",
+          "detalhe": "aprovados na rodada 2026-12-24-r25; cenários por camada: Unitário 7, Screenshot 3, E2E 4"
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "regras",
+          "rotulo": "Regras de negócio",
+          "status": "aviso",
+          "detalhe": "Nenhuma RN aponta para este RF."
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "artefatos",
+          "rotulo": "Artefatos anexos aprovados",
+          "status": "na",
+          "detalhe": "O RF não tem artefato anexo."
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "matriz",
+          "rotulo": "Linha na matriz de rastreabilidade",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "adr",
+          "rotulo": "ADRs aprovados",
+          "status": "ok",
+          "detalhe": "ADR-0046, ADR-0047, ADR-0074, ADR-0075"
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "contratos",
+          "rotulo": "Contratos no catálogo",
+          "status": "ok",
+          "detalhe": "CMD-AddFoodToFamilyCatalog, QRY-GetFood, QRY-LookupFoodByBarcode, QRY-SearchFoods"
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "schema",
+          "rotulo": "Schema em codigo/contratos",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "rnf",
+          "rotulo": "RNF citados existem",
+          "status": "ok",
+          "detalhe": "RNF-CQRS-DESEMP-001, RNF-DESEMP-009"
+        },
+        {
+          "grupo": "Design",
+          "chave": "tela",
+          "rotulo": "Tela desenhada",
+          "status": "ok",
+          "detalhe": "AdicionarAlimento, Alimentos"
         },
         {
           "grupo": "Design",
@@ -11129,21 +11258,21 @@
       "rev_aprovado": 1
     },
     "PQ": {
-      "total": 47,
-      "aprovado": 46,
+      "total": 51,
+      "aprovado": 50,
       "em_revisao": 1,
       "rascunho": 0,
       "rejeitado": 0,
-      "rev_aprovado": 36,
+      "rev_aprovado": 40,
       "invalidado": 1
     },
     "RF": {
-      "total": 86,
-      "aprovado": 86,
+      "total": 87,
+      "aprovado": 87,
       "em_revisao": 0,
       "rascunho": 0,
       "rejeitado": 0,
-      "rev_aprovado": 86
+      "rev_aprovado": 87
     },
     "CAP": {
       "total": 7,
@@ -11155,20 +11284,19 @@
     },
     "ART": {
       "total": 7,
-      "aprovado": 6,
-      "em_revisao": 1,
-      "rascunho": 0,
-      "rejeitado": 0,
-      "rev_aprovado": 6,
-      "invalidado": 1
-    },
-    "CT": {
-      "total": 86,
-      "aprovado": 86,
+      "aprovado": 7,
       "em_revisao": 0,
       "rascunho": 0,
       "rejeitado": 0,
-      "rev_aprovado": 86
+      "rev_aprovado": 7
+    },
+    "CT": {
+      "total": 87,
+      "aprovado": 87,
+      "em_revisao": 0,
+      "rascunho": 0,
+      "rejeitado": 0,
+      "rev_aprovado": 87
     },
     "TELA": {
       "total": 8,
@@ -11277,15 +11405,6 @@
       "decisao": "rejeitado",
       "rodada": "2026-12-12-r01",
       "invalida_aprovacao": false
-    },
-    {
-      "chave": "ART:catalogo-de-textos",
-      "tipo": "ART",
-      "id": "ART-TEXTOS",
-      "titulo": "Catálogo de textos dos apps",
-      "decisao": "aprovado",
-      "rodada": "2026-12-24-r40",
-      "invalida_aprovacao": true
     }
   ],
   "telas_a_atualizar": [
@@ -11319,7 +11438,7 @@
     }
   ],
   "resolvidos": {
-    "MOD:02-alimentacao": "aprovado na rodada 2026-12-24-r22",
+    "MOD:02-alimentacao": "aprovado na rodada 2026-12-24-r25",
     "PQ:ALI-P-01": "decidida (registrada no módulo)",
     "PQ:ALI-P-02": "decidida (registrada no módulo)",
     "PQ:ALI-P-03": "decidida (registrada no módulo)",
@@ -11367,6 +11486,10 @@
     "PQ:ALI-P-45": "decidida (registrada no módulo)",
     "PQ:ALI-P-46": "decidida (registrada no módulo)",
     "PQ:ALI-P-47": "decidida (registrada no módulo)",
+    "PQ:ALI-P-52": "decidida (registrada no módulo)",
+    "PQ:ALI-P-53": "decidida (registrada no módulo)",
+    "PQ:ALI-P-54": "decidida (registrada no módulo)",
+    "PQ:ALI-P-55": "decidida (registrada no módulo)",
     "RF:RF-ALI-CARDAPIO-001": "aprovado na rodada 2026-12-19-r18",
     "RF:RF-ALI-CARDAPIO-002": "aprovado na rodada 2026-12-12-r03",
     "RF:RF-ALI-CARDAPIO-003": "aprovado na rodada 2026-12-12-r02",
@@ -11400,7 +11523,8 @@
     "RF:RF-ALI-ALIMENTO-017": "aprovado na rodada 2026-12-14-r15",
     "RF:RF-ALI-ALIMENTO-018": "aprovado na rodada 2026-12-19-r19",
     "RF:RF-ALI-ALIMENTO-019": "aprovado na rodada 2026-12-19-r19",
-    "CAP:catalogo-de-alimentos": "aprovado na rodada 2026-12-19-r19",
+    "RF:RF-ALI-ALIMENTO-020": "aprovado na rodada 2026-12-24-r25",
+    "CAP:catalogo-de-alimentos": "aprovado na rodada 2026-12-24-r25",
     "RF:RF-ALI-RECEITA-001": "aprovado na rodada 2026-12-12-r03",
     "RF:RF-ALI-RECEITA-002": "aprovado na rodada 2026-12-12-r03",
     "RF:RF-ALI-RECEITA-003": "aprovado na rodada 2026-12-12-r03",
@@ -11466,6 +11590,7 @@
     "ART:catalogo-de-nutrientes": "aprovado na rodada 2026-12-12-r02",
     "ART:catalogo-de-objetivos-nutricionais": "aprovado na rodada 2026-12-12-r02",
     "ART:catalogo-de-restricoes-alimentares": "aprovado na rodada 2026-12-12-r02",
+    "ART:catalogo-de-textos": "aprovado na rodada 2026-12-24-r50 de 05-backoffice",
     "CT:RF-ALI-CARDAPIO-001": "aprovado na rodada 2026-12-14-r12",
     "CT:RF-ALI-CARDAPIO-002": "aprovado na rodada 2026-12-14-r12",
     "CT:RF-ALI-CARDAPIO-003": "aprovado na rodada 2026-12-14-r12",
@@ -11498,6 +11623,7 @@
     "CT:RF-ALI-ALIMENTO-017": "aprovado na rodada 2026-12-14-r15",
     "CT:RF-ALI-ALIMENTO-018": "aprovado na rodada 2026-12-19-r19",
     "CT:RF-ALI-ALIMENTO-019": "aprovado na rodada 2026-12-19-r19",
+    "CT:RF-ALI-ALIMENTO-020": "aprovado na rodada 2026-12-24-r25",
     "CT:RF-ALI-RECEITA-001": "aprovado na rodada 2026-12-14-r12",
     "CT:RF-ALI-RECEITA-002": "aprovado na rodada 2026-12-14-r12",
     "CT:RF-ALI-RECEITA-003": "aprovado na rodada 2026-12-14-r12",
@@ -11552,8 +11678,8 @@
     "CT:RF-ALI-RESTRICAO-004": "aprovado na rodada 2026-12-14-r12",
     "CT:RF-ALI-RESTRICAO-005": "aprovado na rodada 2026-12-14-r12",
     "CT:RF-ALI-RESTRICAO-006": "aprovado na rodada 2026-12-14-r12",
-    "TELA:alimentacao/AdicionarAlimento": "aprovado na rodada 2026-12-19-r18",
-    "TELA:alimentacao/Alimentos": "aprovado na rodada 2026-12-19-r19",
+    "TELA:alimentacao/AdicionarAlimento": "aprovado na rodada 2026-12-24-r25",
+    "TELA:alimentacao/Alimentos": "aprovado na rodada 2026-12-24-r25",
     "TELA:alimentacao/Cardapio": "aprovado na rodada 2026-12-24-r22",
     "TELA:alimentacao/Diario": "aprovado na rodada 2026-12-19-r18",
     "TELA:alimentacao/ListaDeCompras": "aprovado na rodada 2026-12-24-r22",

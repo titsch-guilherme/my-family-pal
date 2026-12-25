@@ -57,17 +57,18 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C01 Começa sozinho | agente | unitário | `codigo/servicos/api-agente/tests/conversations/workout.test.ts` | Local (Vitest) | E1 | passou |
 | C01 Começa sozinho | and |  |  |  |  |  |
 | C01 Começa sozinho | ios |  |  |  |  |  |
-| C01 Começa sozinho | web |  |  |  |  |  |
+| C01 Começa sozinho | web | mockado (Testing Library + jsdom) | `codigo/apps/web-app/modules/assistant/tests/treino.test.tsx` | Local (Vitest) | E2 | passou |
+| C01 Começa sozinho | web | screenshot (Chromium) | `06-qualidade/auditorias-de-desenvolvimento/04-assistente-ia/roteiro-de-captura.json` | Local (Chromium) | E2 | passou |
 | C02 Ajustar e pular | sau | — | N/A — a história só pede teste nos apps | — | — | — |
 | C02 Ajustar e pular | agente | — | N/A — a história só pede teste nos apps | — | — | — |
 | C02 Ajustar e pular | and |  |  |  |  |  |
 | C02 Ajustar e pular | ios |  |  |  |  |  |
-| C02 Ajustar e pular | web |  |  |  |  |  |
+| C02 Ajustar e pular | web | mockado (Testing Library + jsdom) | `codigo/apps/web-app/modules/assistant/tests/treino.test.tsx` | Local (Vitest) | E2 | passou |
 | C03 Fim do descanso | sau | unitário | `codigo/servicos/api-agente/tests/conversations/workout.test.ts` | Local (Vitest) | E1 | passou |
 | C03 Fim do descanso | agente | unitário | `codigo/servicos/api-agente/tests/conversations/workout.test.ts` | Local (Vitest) | E1 | passou |
 | C03 Fim do descanso | and |  |  |  |  |  |
 | C03 Fim do descanso | ios |  |  |  |  |  |
-| C03 Fim do descanso | web |  |  |  |  |  |
+| C03 Fim do descanso | web | mockado (Testing Library + jsdom) | `codigo/apps/web-app/modules/assistant/tests/treino.test.tsx` | Local (Vitest) | E2 | passou |
 | C04 Descanso só pelo painel | sau | — | N/A — comportamento do modelo, observado em uso (ADR-0053) | — | — | — |
 | C04 Descanso só pelo painel | agente | — | N/A — comportamento do modelo, observado em uso (ADR-0053) | — | — | — |
 | C04 Descanso só pelo painel | and | — | N/A — comportamento do modelo, observado em uso (ADR-0053) | — | — | — |
@@ -81,6 +82,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | Execução | Data | SHA | Onde | Resultado | Registro e evidência |
 |---|---|---|---|---|---|
 | E1 | 2026-12-24 | `f6665a10` | Local Linux (nuvem): Vitest do `api-agente` com o `servico-saude` real em memória | passou | PR titsch-guilherme/my-family-pal#509 |
+| E2 | 2026-12-24 | `c1aa1aaa` | Local Linux (nuvem): Vitest (web-app: assistant 156, ui-web 126) e capturas no Chromium | passou | PR titsch-guilherme/my-family-pal#520; anexos em `06-qualidade/auditorias-de-desenvolvimento/04-assistente-ia/_local/` |
 
 ## 3. RNF verificados junto
 

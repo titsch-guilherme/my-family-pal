@@ -52,6 +52,16 @@ export type ReadPolicy = (directories: Directories, actor: { readonly type: stri
 /** The operators' mirrors: the management API already checked the role and the reason (ADR-0061 item 2). */
 export const teamMayRead: ReadPolicy = async (directories, _actor, familyId) => assertFamilyExists((await directories.getDirectory(familyId))?.directory);
 
+/** Whose data a member's query reads; throws when who asks may not read it. */
+export type MemberReadPolicy = (directories: Directories, actor: { readonly type: string; readonly userId: string }, familyId: string, memberId: string) => Promise<DirectoryMember>;
+
+/** The same for the operators, who may ask about any active member. Sensitive data also needs a reveal (`domain/reveal.ts`). */
+export const teamMayReadMember: MemberReadPolicy = async (directories, _actor, familyId, memberId) => {
+  const directory = (await directories.getDirectory(familyId))?.directory;
+  assertFamilyExists(directory);
+  return familyMember(directory, memberId);
+};
+
 /**
  * The member acting on the family, decided on the directory the projector keeps (DEC-070 item 5), not on the token: a
  * removed member or one who became a dependent changes at once (cr01 ALI-011, DEC-338).
@@ -64,3 +74,10 @@ export async function memberOf(
   if (actor.type !== 'user' && actor.type !== 'assistant') throw new ForbiddenError('Only a family member can do this.', 'user-required');
   return actingMember((await directories.getDirectory(familyId))?.directory, actor.userId);
 }
+
+/** Self, any adult, and for a dependent only himself, on the same directory. */
+export const memberReads: MemberReadPolicy = async (directories, actor, familyId, memberId) => {
+  if (actor.type !== 'user' && actor.type !== 'assistant') throw new ForbiddenError('Only a family member can do this.', 'user-required');
+  const stored = await directories.getDirectory(familyId);
+  return assertMemberAccess(stored?.directory as FamilyDirectory, actingMember(stored?.directory, actor.userId), memberId);
+};

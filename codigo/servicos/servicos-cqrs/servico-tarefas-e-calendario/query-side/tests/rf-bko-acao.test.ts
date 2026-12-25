@@ -21,6 +21,15 @@ describe('[RF-BKO-ACAO-001] a blocked account in the task queries', () => {
     expect((await t.board('jessica')).status).toBe(200);
   });
 
+  it('[RF-BKO-ACAO-001] the link of the account delivered again does not lift a later block', async () => {
+    const t = await setup();
+    const linked = { userId: 'U-jessica', memberId: 'jessica' };
+    await identityEvent(t, 'AccountLinkedToMember', linked, '2026-12-08T09:00:00.000Z');
+    await identityEvent(t, 'UserBlocked', { ...linked, familyId: FAMILY }, '2026-12-08T10:00:00.000Z');
+    await identityEvent(t, 'AccountLinkedToMember', linked, '2026-12-08T09:00:00.000Z');
+    expect(await t.board('jessica')).toMatchObject(refused);
+  });
+
   it('[RF-BKO-ACAO-001] a late block does not win over the unblock, nor is it lost behind another change of the member', async () => {
     const t = await setup();
     await identityEvent(t, 'UserUnblocked', jessica, '2026-12-08T11:00:00.000Z');

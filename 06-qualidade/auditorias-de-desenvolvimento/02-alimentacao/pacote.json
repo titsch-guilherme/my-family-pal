@@ -3,8 +3,8 @@
   "carimbado_em": "2026-12-12T23:26:38",
   "sha": "2cf150e1",
   "itens": {
-    "TELA:AdicionarAlimento": "4ce5f7249a118321",
-    "TELA:Alimentos": "70ae8866c55df257",
+    "TELA:AdicionarAlimento": "ebcc17faa91ec410",
+    "TELA:Alimentos": "dbc7ddac0c0f87b3",
     "TELA:Cardapio": "ea2c7b820db276a5",
     "TELA:Diario": "04b9e991ec94c159",
     "TELA:MetaNutricional": "439d4fec58239aa7",
@@ -220,23 +220,23 @@
     "TEXTO:nav.menu": "b70946e85a1c0e85",
     "TEXTO:nav.recipes": "3063abaa37cb5e20",
     "TEXTO:nutrition.add": "d9416720fd393955",
-    "TEXTO:nutrition.afternoonSnack": "08f446c2383acaa6",
+    "TEXTO:nutrition.afternoonSnack": "82e6c21630999a05",
     "TEXTO:nutrition.allergensMissing": "7bf6fcc124febdec",
-    "TEXTO:nutrition.breakfast": "716c776115205728",
+    "TEXTO:nutrition.breakfast": "e6973103ecf78f7e",
     "TEXTO:nutrition.calories": "2c10f9e36af4c669",
     "TEXTO:nutrition.carbs": "79a32a4bbc06017c",
     "TEXTO:nutrition.contains": "6a1e8e6dadeb5ff0",
     "TEXTO:nutrition.delete": "87ad432a55dce699",
     "TEXTO:nutrition.deleteNamed": "d57eacf4e154b05f",
-    "TEXTO:nutrition.dinner": "8afa040cab411542",
+    "TEXTO:nutrition.dinner": "39b05ea2e02cddcd",
     "TEXTO:nutrition.edit": "ab12a612c225f260",
     "TEXTO:nutrition.facts": "69cf93f969de0311",
     "TEXTO:nutrition.factsPer": "493c85401cc4c30d",
     "TEXTO:nutrition.fat": "3018ff07469907de",
     "TEXTO:nutrition.kcalPerServing": "2a7f9ef464b28ecf",
-    "TEXTO:nutrition.lateSnack": "498782bb8063ed58",
+    "TEXTO:nutrition.lateSnack": "6b93d0052744b825",
     "TEXTO:nutrition.log": "9743c88b7e1fffa8",
-    "TEXTO:nutrition.lunch": "d83c7867a6cc21ee",
+    "TEXTO:nutrition.lunch": "96a6be20515c81c1",
     "TEXTO:nutrition.macros": "fa431dd8b0ad1bfc",
     "TEXTO:nutrition.markFavorite": "bb29719ac7cd11dc",
     "TEXTO:nutrition.meal": "75067902614149f4",
@@ -317,7 +317,7 @@
     "TEXTO:targets.dependentNoSuggestion": "85bd521f989fdf46",
     "TEXTO:targets.editTitle": "5593c64baf44c60f",
     "TEXTO:targets.emptyBody": "ff5416c8db125a60",
-    "TEXTO:targets.emptyTitle": "726fc527f665870a",
+    "TEXTO:targets.emptyTitle": "602d53d407d81edc",
     "TEXTO:targets.enterResting": "c16a6f9ddde4b539",
     "TEXTO:targets.enterRestingHint": "62cdec11d6235156",
     "TEXTO:targets.estimate": "8d227f112da9ea1a",
@@ -355,12 +355,12 @@
     "TEXTO:targets.whoSees": "7852dc10e9c31ce3",
     "TEXTO:targets.whoSeesBody": "37e036ccdfcb84ee",
     "DADOS": "1f6483f6e29e58e5",
-    "ROTEIRO": "21b6737ff05f9e37",
+    "ROTEIRO": "faf8027cd85f0981",
     "TEXTO:common.back": "9e6fd4d0027fdbd6",
     "TEXTO:common.cancel": "79493de11dd68b32",
     "TEXTO:common.close": "8a9606ddd30d406b",
     "TEXTO:common.mainAction": "1a786801f1110792",
-    "TEXTO:common.network": "05543d64392096a2",
+    "TEXTO:common.network": "7d5f79ebad596a25",
     "TEXTO:common.retry": "d025101e9a5c78a6",
     "TEXTO:common.save": "36f35733c7be3fb9",
     "TEXTO:foods.allergensSaved": "7fc7c2cc67ad17b3",
@@ -422,7 +422,7 @@
     "TEXTO:foods.errorInRecipes": "02441a0e5d9add78",
     "TEXTO:foods.errorMeasureExists": "dd5b430431467a20",
     "TEXTO:foods.errorTooManyMeasures": "bb9e29f0d29fe792",
-    "TEXTO:foods.loadMore": "c0f9957646d59935",
+    "TEXTO:foods.loadMore": "40f369a6dc5b4183",
     "TEXTO:menu.chooseRecipe": "0846cf9384e0bf79",
     "TEXTO:menu.dayGroup": "6b8e6d83a8969c60",
     "TEXTO:menu.dayIsToday": "bf51293c6fae72e2",
@@ -452,10 +452,10 @@
     "TEXTO:menu.noTargetsBody": "210f87294ad79cc7",
     "TEXTO:menu.noTargetsTitle": "e5e5471850758bb6",
     "TEXTO:menu.openWeek": "c27141e39f3d237d",
-    "TEXTO:menu.rangeSameMonth": "fffa7fca7c61f39a",
+    "TEXTO:menu.rangeSameMonth": "6181a623cebbfe35",
     "TEXTO:menu.rangeShortSameMonth": "fdf1c437d8dd0240",
     "TEXTO:menu.rangeShortTwoMonths": "fe02e32da3865f73",
-    "TEXTO:menu.rangeTwoMonths": "59ddef7af8727499",
+    "TEXTO:menu.rangeTwoMonths": "1757823af13ba70e",
     "TEXTO:menu.repeatInDaysPlural": "3bf78587c8cd4bfd",
     "TEXTO:menu.repeatedRecipes": "714a1e9bd4a1ec76",
     "TEXTO:menu.replace": "e53d2c9b8c1ad2da",
@@ -510,7 +510,7 @@
     "TEXTO:targets.gramsInvalid": "be71559e8c165ffe",
     "TEXTO:targets.healthNotice": "251cf3412f7fa041",
     "TEXTO:targets.kcalInvalid": "a760aa14b5188f1d",
-    "TEXTO:targets.lastChange": "c08c06cdf9f41188",
+    "TEXTO:targets.lastChange": "8405dd2e87facde4",
     "TEXTO:targets.macroRequired": "1970eca46da796df",
     "TEXTO:targets.removed": "7a3bc24744139be4",
     "TEXTO:targets.removedEntry": "cf414d5de05443c9",
@@ -574,7 +574,7 @@
     "TEXTO:nutrition.unitFlOz": "ffb611b07769b894",
     "TEXTO:nutrition.unitOz": "060f8d0702e0186e",
     "TEXTO:health.unitKg": "6da4caeeba2d29bb",
-    "TEXTO:health.unitLb": "1e0342ffd354f59b",
+    "TEXTO:health.unitLb": "917fb7fa80b16215",
     "TEXTO:data.offlineAction": "efa8fa0e60555cf4",
     "TEXTO:foods.menuMeals": "5da4deaa8e4f1fa4",
     "TEXTO:foods.menuMealsHint": "d6255348b51ca274",
@@ -591,7 +591,7 @@
     "TEXTO:shopping.checked": "9c1897cd17b05132",
     "TEXTO:shopping.checkedMany": "d2f688e8e1f1cf7c",
     "TEXTO:shopping.checkedOne": "bfd765ca239bb2b3",
-    "TEXTO:shopping.clear": "7f3aa168cd2ef785",
+    "TEXTO:shopping.clear": "f4db59d0a218f031",
     "TEXTO:shopping.clearedMany": "f5f9ecb74169b316",
     "TEXTO:shopping.clearedOne": "9ec6c3b6d4921c5b",
     "TEXTO:shopping.emptyBody": "8c294f87f1a0de25",
@@ -4092,6 +4092,24 @@
       "para": "9fe7ac823a3fa390"
     },
     {
+      "item": "TEXTO:targets.emptyTitle",
+      "classe": "decisao",
+      "ref": "DEC-1340",
+      "em": "2026-12-23T21:57:26",
+      "sha": "f8f3a4cbe",
+      "de": "726fc527f665870a",
+      "para": "602d53d407d81edc"
+    },
+    {
+      "item": "TEXTO:targets.lastChange",
+      "classe": "decisao",
+      "ref": "DEC-1340",
+      "em": "2026-12-23T21:57:30",
+      "sha": "f8f3a4cbe",
+      "de": "c08c06cdf9f41188",
+      "para": "8405dd2e87facde4"
+    },
+    {
       "item": "TELA:Cardapio",
       "classe": "decisao",
       "ref": "DEC-950",
@@ -4830,6 +4848,15 @@
       "para": "b5af7ab288d0bea6"
     },
     {
+      "item": "TEXTO:health.unitLb",
+      "classe": "mecanica",
+      "ref": "DIV-1533",
+      "em": "2026-12-24T12:00:40",
+      "sha": "21a2ef60b",
+      "de": "1e0342ffd354f59b",
+      "para": "917fb7fa80b16215"
+    },
+    {
       "item": "TEXTO:shell.loadingModule",
       "classe": "mecanica",
       "ref": "DIV-1600",
@@ -4846,6 +4873,15 @@
       "sha": "b7f846c0e",
       "de": "b5af7ab288d0bea6",
       "para": "7eb9aeed450fae73"
+    },
+    {
+      "item": "TEXTO:common.network",
+      "classe": "mecanica",
+      "ref": "DIV-1583",
+      "em": "2026-12-24T13:15:08",
+      "sha": "dbccb5e13",
+      "de": "05543d64392096a2",
+      "para": "7d5f79ebad596a25"
     },
     {
       "item": "TEXTO:common.back",
@@ -5334,6 +5370,78 @@
       "para": "19ceb207a072fdff"
     },
     {
+      "item": "TEXTO:menu.rangeSameMonth",
+      "classe": "mecanica",
+      "ref": "DIV-1249",
+      "em": "2026-12-24T17:51:33",
+      "sha": "226194108",
+      "de": "fffa7fca7c61f39a",
+      "para": "6181a623cebbfe35"
+    },
+    {
+      "item": "TEXTO:menu.rangeTwoMonths",
+      "classe": "mecanica",
+      "ref": "DIV-1249",
+      "em": "2026-12-24T17:51:34",
+      "sha": "226194108",
+      "de": "59ddef7af8727499",
+      "para": "1757823af13ba70e"
+    },
+    {
+      "item": "TEXTO:nutrition.afternoonSnack",
+      "classe": "mecanica",
+      "ref": "DIV-1249",
+      "em": "2026-12-24T17:51:36",
+      "sha": "226194108",
+      "de": "08f446c2383acaa6",
+      "para": "82e6c21630999a05"
+    },
+    {
+      "item": "TEXTO:nutrition.breakfast",
+      "classe": "mecanica",
+      "ref": "DIV-1249",
+      "em": "2026-12-24T17:51:37",
+      "sha": "226194108",
+      "de": "716c776115205728",
+      "para": "e6973103ecf78f7e"
+    },
+    {
+      "item": "TEXTO:nutrition.dinner",
+      "classe": "mecanica",
+      "ref": "DIV-1249",
+      "em": "2026-12-24T17:51:39",
+      "sha": "226194108",
+      "de": "8afa040cab411542",
+      "para": "39b05ea2e02cddcd"
+    },
+    {
+      "item": "TEXTO:nutrition.lateSnack",
+      "classe": "mecanica",
+      "ref": "DIV-1249",
+      "em": "2026-12-24T17:51:40",
+      "sha": "226194108",
+      "de": "498782bb8063ed58",
+      "para": "6b93d0052744b825"
+    },
+    {
+      "item": "TEXTO:nutrition.lunch",
+      "classe": "mecanica",
+      "ref": "DIV-1249",
+      "em": "2026-12-24T17:51:41",
+      "sha": "226194108",
+      "de": "d83c7867a6cc21ee",
+      "para": "96a6be20515c81c1"
+    },
+    {
+      "item": "TEXTO:shopping.clear",
+      "classe": "mecanica",
+      "ref": "DIV-505",
+      "em": "2026-12-24T18:35:50",
+      "sha": "a36022be1c",
+      "de": "7f3aa168cd2ef785",
+      "para": "f4db59d0a218f031"
+    },
+    {
       "item": "ROTEIRO",
       "classe": "mecanica",
       "ref": "DIV-338",
@@ -5350,6 +5458,87 @@
       "sha": "cd9fb5cd2",
       "de": "4428e9e5ec93bb3f",
       "para": "21b6737ff05f9e37"
+    },
+    {
+      "item": "ROTEIRO",
+      "classe": "decisao",
+      "ref": "DEC-1563",
+      "em": "2026-12-24T19:16:30",
+      "sha": "50db07707",
+      "de": "4428e9e5ec93bb3f",
+      "para": "66de7448b1bfacbd"
+    },
+    {
+      "item": "ROTEIRO",
+      "classe": "mecanica",
+      "ref": "DIV-1656",
+      "em": "2026-12-24T20:12:33",
+      "sha": "6b71d180c",
+      "de": "4428e9e5ec93bb3f",
+      "para": "acfe22e128116878"
+    },
+    {
+      "item": "ROTEIRO",
+      "classe": "mecanica",
+      "ref": "DIV-1656",
+      "em": "2026-12-24T20:19:52",
+      "sha": "6b71d180c",
+      "de": "acfe22e128116878",
+      "para": "ad71362d48c8f3a4"
+    },
+    {
+      "item": "ROTEIRO",
+      "classe": "mecanica",
+      "ref": "DIV-1656",
+      "em": "2026-12-24T21:02:06",
+      "sha": "e5b80cd1f",
+      "de": "ad71362d48c8f3a4",
+      "para": "e63b9d77ac51c398"
+    },
+    {
+      "item": "ROTEIRO",
+      "classe": "mecanica",
+      "ref": "DIV-338",
+      "em": "2026-12-24T21:31:45",
+      "sha": "a9e29229f",
+      "de": "66de7448b1bfacbd",
+      "para": "a2ed5ba216f1b62a"
+    },
+    {
+      "item": "TEXTO:foods.loadMore",
+      "classe": "mecanica",
+      "ref": "DIV-1404",
+      "em": "2026-12-24T22:22:42",
+      "sha": "78ea77ad59",
+      "de": "c0f9957646d59935",
+      "para": "40f369a6dc5b4183"
+    },
+    {
+      "item": "ROTEIRO",
+      "classe": "mecanica",
+      "ref": "DIV-338",
+      "em": "2026-12-24T22:39:17",
+      "sha": "92b0e0949",
+      "de": "a2ed5ba216f1b62a",
+      "para": "faf8027cd85f0981"
+    },
+    {
+      "item": "TELA:Alimentos",
+      "classe": "decisao",
+      "ref": "DEC-1710",
+      "em": "2026-12-24T23:08:14",
+      "sha": "3ce56a367",
+      "de": "70ae8866c55df257",
+      "para": "dbc7ddac0c0f87b3"
+    },
+    {
+      "item": "TELA:AdicionarAlimento",
+      "classe": "decisao",
+      "ref": "DEC-1710",
+      "em": "2026-12-24T23:08:15",
+      "sha": "3ce56a367",
+      "de": "4ce5f7249a118321",
+      "para": "ebcc17faa91ec410"
     }
   ]
 }

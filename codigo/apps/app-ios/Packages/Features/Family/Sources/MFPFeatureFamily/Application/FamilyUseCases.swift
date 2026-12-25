@@ -92,6 +92,15 @@ public struct FamilyUseCases: Sendable {
         try await gateway.acceptInvite(token: token, leaveCurrentFamily: true)
     }
 
+    /// RF-SAU-TREINO-019
+    public func trainingDefaults(_ familyId: String, memberId: String) async throws -> TrainingDefaults {
+        try await gateway.getTrainingDefaults(familyId, memberId: memberId)
+    }
+    /// RF-SAU-TREINO-019 C01/C05: the four values together.
+    public func setTrainingDefaults(_ familyId: String, memberId: String, _ defaults: TrainingDefaults) async throws {
+        try await gateway.setTrainingDefaults(familyId, memberId: memberId, defaults)
+    }
+
     /// RF-IDF-AUTH-010 (pede login recente: `reauthentication-required`).
     public func deleteAccount() async throws { try await gateway.deleteUserAccount() }
 }
