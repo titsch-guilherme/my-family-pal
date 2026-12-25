@@ -230,11 +230,14 @@ export function TargetsPage() {
                   <ListItemContent title={t.targets.change} />
                 </Link>
               </li>
-              <li>
-                <Link to={suggestLink} className={listItemClass()}>
-                  <ListItemContent title={t.targets.calculateSuggested} />
-                </Link>
-              </li>
+              {/* RN-ALI-MACRO-004: no suggestion for a dependent, not even on their own target. */}
+              {params.member?.kind === 'dependent' ? null : (
+                <li>
+                  <Link to={suggestLink} className={listItemClass()}>
+                    <ListItemContent title={t.targets.calculateSuggested} />
+                  </Link>
+                </li>
+              )}
               {dailyRow}
               <li>
                 <Link to={`${routes.diary.targets()}/history${q}`} className={listItemClass()}>
