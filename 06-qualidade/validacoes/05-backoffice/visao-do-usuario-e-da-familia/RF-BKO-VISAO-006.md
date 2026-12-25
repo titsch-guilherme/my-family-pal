@@ -68,10 +68,10 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C03 Filtro | sau | unitário | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-bko-visao-006.test.ts` | Local (Vitest) | E1 | passou |
 | C04 Sem conteúdo sensível | ali | unitário | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-bko-visao-006.test.ts` | Local (Vitest) | E1 | passou |
 | C04 Sem conteúdo sensível | sau | unitário | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-bko-visao-006.test.ts` | Local (Vitest) | E1 | passou |
-| C01 Eventos da família | admin | mockado | `codigo/apps/web-admin-app/tests/users-families.test.tsx` | Local (Vitest) | E2 | passou |
-| C02 Ações da equipe | admin | mockado | `codigo/apps/web-admin-app/tests/users-families.test.tsx` | Local (Vitest) | E2 | passou |
-| C03 Filtro | admin | mockado | `codigo/apps/web-admin-app/tests/users-families.test.tsx` | Local (Vitest) | E2 | passou |
-| C04 Sem conteúdo sensível | admin | mockado | `codigo/apps/web-admin-app/tests/users-families.test.tsx` | Local (Vitest) | E2 | passou |
+| C01 Eventos da família | admin | mockado | `codigo/apps/web-admin-app/tests/users-families.test.tsx` | Local (Vitest) | E5 | passou |
+| C02 Ações da equipe | admin | mockado | `codigo/apps/web-admin-app/tests/users-families.test.tsx` | Local (Vitest) | E5 | passou |
+| C03 Filtro | admin | mockado | `codigo/apps/web-admin-app/tests/users-families.test.tsx` | Local (Vitest) | E5 | passou |
+| C04 Sem conteúdo sensível | admin | mockado | `codigo/apps/web-admin-app/tests/users-families.test.tsx` | Local (Vitest) | E5 | passou |
 
 ## 2. Execuções
 
@@ -82,6 +82,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E1 | 2026-12-25 | `841ae3b10` | Local (Vitest) | passou | PR do serviço da linha do tempo; anexos em `06-qualidade/auditorias-de-desenvolvimento/05-backoffice/_local/` |
 | E2 | 2026-12-25 | `bd8a539d7` | Local (Vitest) | passou | PR das telas do revelar, dos dados do membro e da linha do tempo; anexos em `06-qualidade/auditorias-de-desenvolvimento/05-backoffice/_local/` |
 | E3 | 2026-12-25 | `92fa0b2f7` | Local (Vitest) | passou | PR dos ajustes do serviço da linha do tempo; anexos em `06-qualidade/auditorias-de-desenvolvimento/05-backoffice/_local/` |
+| E5 | 2026-12-25 | `56629f0dc` | Local (Vitest) | passou | PR das correções das fichas e da perda de acesso no painel; anexos em `06-qualidade/auditorias-de-desenvolvimento/05-backoffice/_local/` |
 
 ## 3. RNF verificados junto
 
