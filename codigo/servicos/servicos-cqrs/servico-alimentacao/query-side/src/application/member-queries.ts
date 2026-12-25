@@ -26,7 +26,7 @@ import {
 import { authorOf } from '../domain/team.ts';
 import { defaultMeasureOf, nameIn, scale, type FamilyFoodView, type FoodValues, type Locale } from '../domain/food-view.ts';
 import type { BaseCatalogSource, ReadModel } from '../ports/read-model.ts';
-import { dishKind, mondayOf, type MenuRecord } from './menu-queries.ts';
+import { dishKind, eatenOf, mondayOf, type MenuRecord } from './menu-queries.ts';
 import { staleness } from './suggested-queries.ts';
 
 export interface MemberQuery {
@@ -130,11 +130,14 @@ export function createMemberQueries(views: ReadModel, base: BaseCatalogSource, c
       const { nutrients, partialNutrients } = dayNutrients(counted);
       // The late-night snack follows the family's menu settings (RN-ALI-CARDAPIO-003); without a menu it is off.
       const withLateSnack = menu?.includeLateSnack ?? false;
-      const planned = (menu?.meals ?? []).filter((m) => m.date === q.date).map((m) => ({ m, portion: m.servings.find((s) => s.memberId === target.memberId)?.servings ?? 1 }));
-      const plannedMeals = planned.map(({ m, portion }) => ({ meal: m.meal, recipeId: m.recipe.recipeId, recipeName: m.recipe.name, ...dishKind(m.recipe), portion, kcal: round1(portion * m.recipe.perServing.kcal) }));
+      const planned = (menu?.meals ?? []).filter((m) => m.date === q.date).map((m) => {
+        const serving = m.servings.find((s) => s.memberId === target.memberId) ?? { servings: 1 };
+        return { m, portion: serving.servings, values: eatenOf(m.recipe, serving) };
+      });
+      const plannedMeals = planned.map(({ m, portion, values }) => ({ meal: m.meal, recipeId: m.recipe.recipeId, recipeName: m.recipe.name, ...dishKind(m.recipe), portion, kcal: round1(values.kcal) }));
       // On a future day the totals are the estimate of following the menu (RN-ALI-DIARIO-005).
       const totals = future
-        ? sumMacros(planned.map(({ m, portion }) => ({ values: { kcal: portion * m.recipe.perServing.kcal, proteinG: portion * m.recipe.perServing.proteinG, carbsG: portion * m.recipe.perServing.carbsG, fatG: portion * m.recipe.perServing.fatG } })))
+        ? sumMacros(planned)
         : sumMacros(counted);
       return {
         date: q.date,

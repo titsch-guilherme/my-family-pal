@@ -26,6 +26,7 @@ import {
   type Dish,
   type DismissedMenuWarnings,
   type FoodMenuMeals,
+  type IngredientAmount,
   type MenuConstraint,
   type MenuMember,
   type WeeklyMenu,
@@ -56,6 +57,8 @@ export interface UpdateMenuMealBody {
   readonly meal: Meal;
   readonly recipeId?: string;
   readonly servings?: ReadonlyArray<{ readonly memberId: string; readonly servings: number }>;
+  /** Amounts of flexible ingredients set by hand (RN-ALI-CARDAPIO-018). */
+  readonly ingredientAmounts?: ReadonlyArray<IngredientAmount>;
   /** Kept in the contract for compatibility; the "leftover" type no longer exists (RF-ALI-CARDAPIO-010), so it is ignored. */
   readonly leftoverOf?: { readonly date: string; readonly meal: Meal } | null;
 }
@@ -232,7 +235,13 @@ export function menuCommands(deps: MenuDeps) {
           if (!planned && !found) throw new NotFoundError('Recipe not found in the family.', 'recipe-not-found');
           recipe = planned ?? snapshotOf(withOpenComposites(found!.data, await familyFoods(deps, body.familyId)));
         }
-        const input = { date: body.date, meal: body.meal, ...(recipe ? { recipe } : {}), ...(body.servings && body.servings.length > 0 ? { servings: body.servings } : {}) };
+        const input = {
+          date: body.date,
+          meal: body.meal,
+          ...(recipe ? { recipe } : {}),
+          ...(body.servings?.length ? { servings: body.servings } : {}),
+          ...(body.ingredientAmounts?.length ? { ingredientAmounts: body.ingredientAmounts } : {}),
+        };
         return { menu: updateMeal(menu, input, members, by, at), changed: [{ date: body.date, meal: body.meal }] };
       }),
 
