@@ -1,6 +1,6 @@
 ---
 id: ESP-RF-ALI-MACRO-004-servico-alimentacao
-status: em implementação   # a fazer | em implementação | implementada | a atualizar | obsoleta
+status: implementada   # a fazer | em implementação | implementada | a atualizar | obsoleta
 prontidao: pronta   # gerado
 responsavel: thread Implementar módulo de alimentação
 rf: RF-ALI-MACRO-004
@@ -8,7 +8,7 @@ componente: servico-alimentacao
 deriva_de: [01-requisitos-funcionais/02-alimentacao/capacidades/macros-por-membro/historias-de-usuario, 10-revisoes-de-requisitos/02-alimentacao]
 afeta: [servico-alimentacao]
 base: c34b751f3573873e
-atualizado: 2026-12-13
+atualizado: 2026-12-25
 ---
 
 # RF-ALI-MACRO-004 · servico-alimentacao — Alterar meta de macros
@@ -102,3 +102,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-13 | status a fazer → em implementação | thread Implementar módulo de alimentação |
 | 2026-12-13 | base alterada; status em implementação → a atualizar | Contrato `codigo/contratos/nutrition/commands/SetMemberMacroTargets.v1.json` (b4d8d4a6→b1c6ed0f) |
 | 2026-12-13 | status a atualizar → em implementação | thread Implementar módulo de alimentação |
+| 2026-12-25 | status em implementação → implementada |  |
