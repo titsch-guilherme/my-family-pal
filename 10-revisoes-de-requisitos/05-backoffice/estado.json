@@ -5629,6 +5629,20 @@
           "hash": "f2644a5d6b7d966b",
           "hash_anterior": "058a6e756f0b604f",
           "feedback": "correção mecânica (DEC-054: vale o RF aprovado); DIV-1550"
+        },
+        {
+          "rodada": "2026-12-24-r50",
+          "data": "2026-12-25",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: texto já aprovado (r23 do 02) ganha o destino android:foods; nenhum texto muda",
+          "divergencias": [
+            "DIV-1720"
+          ],
+          "hash": "c77f178724b5cbae",
+          "hash_anterior": "f2644a5d6b7d966b",
+          "feedback": "correção mecânica (DEC-054: texto já aprovado (r23 do 02) ganha o destino android:foods; nenhum texto muda); DIV-1720"
         }
       ],
       "decisao": "aprovado",
@@ -5636,7 +5650,7 @@
       "data": "2026-12-24",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "f2644a5d6b7d966b"
+      "hash": "c77f178724b5cbae"
     },
     "CT:RF-BKO-MCPMEM-001": {
       "tipo": "CT",
