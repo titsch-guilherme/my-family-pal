@@ -128,10 +128,10 @@ test('[RF-ALI-CARDAPIO-001][RF-ALI-CARDAPIO-003][RF-ALI-CARDAPIO-005][RF-ALI-CAR
     // The weekday of the browser: the machine that runs the journey may already be on the next day.
     await days(page).nth(await page.evaluate(() => (new Date().getDay() + 6) % 7)).click();
     await expect(coverage(page)).toContainText(/Marina\s*\d+% da meta/);
-    // The met mark goes with the calories between 90% and 110%.
+    // The met mark goes with the calories between 90% and 110%. The screen rounds and the mark does not, so 90 and 110 prove nothing.
     for (const row of await coverage(page).locator('[data-met]').all()) {
       const kcal = Number((await row.innerText()).match(/(\d+)% da meta/)[1]);
-      await expect(row).toHaveAttribute('data-met', String(kcal >= 90 && kcal <= 110));
+      if (kcal !== 90 && kcal !== 110) await expect(row).toHaveAttribute('data-met', String(kcal > 90 && kcal < 110));
     }
     const eaten = [];
     for (const meal of ['Café da manhã', 'Almoço', 'Lanche da tarde', 'Jantar']) {
