@@ -6748,6 +6748,20 @@
           "hash": "e5185fca3d3afccf",
           "hash_anterior": "3018539668e9531f",
           "feedback": "correção mecânica (DEC-054: soma de conteúdos já aprovados); DIV-1457"
+        },
+        {
+          "rodada": "2026-12-24-r41",
+          "data": "2026-12-25",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: destino do Android para os textos já aprovados da lista de compras",
+          "divergencias": [
+            "DIV-1221"
+          ],
+          "hash": "f7640cc8f5716b45",
+          "hash_anterior": "e5185fca3d3afccf",
+          "feedback": "correção mecânica (DEC-054: destino do Android para os textos já aprovados da lista de compras); DIV-1221"
         }
       ],
       "decisao": "aprovado",
@@ -6755,7 +6769,7 @@
       "data": "2026-12-25",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "e5185fca3d3afccf"
+      "hash": "f7640cc8f5716b45"
     },
     "CT:RF-BKO-MCPMEM-001": {
       "tipo": "CT",
