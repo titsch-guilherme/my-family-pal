@@ -1,5 +1,6 @@
 package com.myfamilypal.feature.foods.adapters.inbound
 
+import android.content.res.Resources
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -84,11 +85,25 @@ private fun nutrientRows(sums: List<NutrientSum>, totals: Macros): List<MfpNutri
     return rows
 }
 
-@Composable
-private fun partialNote(sums: List<NutrientSum>): String? {
-    val missing = sums.maxOfOrNull { it.missing } ?: 0
-    return if (missing > 0) stringResource(R.string.diary_partial_items, missing.toString()) else null
+/**
+ * The notes under the starred values: how many items lack the data, per nutrient (RN-ALI-DIARIO-013, DIV-199, DIV-1302).
+ * One note when all starred nutrients lack it in the same number of items; otherwise one per count, with its nutrients.
+ */
+internal fun partialNotes(res: Resources, sums: List<NutrientSum>): List<String> {
+    val counts = sums.filter { it.missing > 0 }.groupBy { it.missing }.toSortedMap()
+    if (counts.size == 1) {
+        val n = counts.firstKey()
+        return listOf(res.getString(if (n == 1) R.string.diary_partial_items else R.string.diary_partial_items_many, n.toString()))
+    }
+    return counts.map { (n, of) ->
+        val names = FoodsFormat.joinNames(of.map { FoodsFormat.lower(FoodsFormat.nutrientName(it.id)) })
+        if (n == 1) res.getString(R.string.diary_partial_item_of, names) else res.getString(R.string.diary_partial_items_of, n.toString(), names)
+    }
 }
+
+@Composable
+private fun partialNote(sums: List<NutrientSum>): String? =
+    partialNotes(LocalContext.current.resources, sums).joinToString("\n").ifEmpty { null }
 
 /** Loads the day of the diary for a detail page and shows [content] once it is there. */
 @Composable

@@ -108,6 +108,8 @@ export interface FoodDetail {
   readonly dataSource?: 'usda' | 'open-food-facts';
   /** Meals the family marked for the generated menu, on a base item too; none is "Não usado" (RN-ALI-ALIMENTO-021). */
   readonly menuMeals?: readonly MenuMealId[];
+  /** Only on a base item: the family already has a copy of it (RF-ALI-ALIMENTO-004 C02). */
+  readonly inFamily?: boolean;
   readonly createdBy?: string;
   readonly createdAt?: string;
   /** Only in a composite food (RF-ALI-ALIMENTO-018). */
