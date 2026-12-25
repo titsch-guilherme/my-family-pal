@@ -140,10 +140,10 @@ export const recomputeComposite = (food: CompositeFood, foods: ReadonlyMap<strin
 const compositesOf = (foods: ReadonlyArray<FamilyFood>) => foods.filter(isComposite);
 
 /**
- * Composites made, directly or through others, with a food, each one after the ones it is made with: recomputed in this
+ * Composites made, directly or through others, with a food or with any of a set, each one after the ones it is made with: recomputed in this
  * order, each reads values already computed again.
  */
-export function compositesUsing(foodId: string, family: ReadonlyArray<FamilyFood>): CompositeFood[] {
+export function compositesUsing(foodId: string | ReadonlySet<string>, family: ReadonlyArray<FamilyFood>): CompositeFood[] {
   const composites = compositesOf(family);
   const order: CompositeFood[] = [];
   const seen = new Set<string>();
@@ -155,7 +155,7 @@ export function compositesUsing(foodId: string, family: ReadonlyArray<FamilyFood
       order.unshift(c);
     }
   };
-  visit(foodId);
+  for (const id of typeof foodId === 'string' ? [foodId] : foodId) visit(id);
   return order;
 }
 
