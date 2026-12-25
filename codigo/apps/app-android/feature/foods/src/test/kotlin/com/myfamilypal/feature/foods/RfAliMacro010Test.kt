@@ -212,6 +212,18 @@ class RfAliMacro010Test : FoodsScreenTest() {
     }
 
     @Test
+    fun `(RF-ALI-MACRO-010) a preferência que chega com a tela aberta limpa o peso digitado em kg`() {
+        UnitsInUse.set(UnitChoice.International)
+        s.marina { it.copy(weights = emptyList()) }
+        s.type("Peso atual (kg)", "72")
+        s.type("Peso alvo (kg)", "68")
+        UnitsInUse.set(UnitChoice.Imperial)
+        s.idle()
+        assertEquals("", s.valueOf("Peso atual (lb)"))
+        assertEquals("", s.valueOf("Peso alvo (lb)"))
+    }
+
+    @Test
     fun `(RF-ALI-MACRO-010) a meta oferece o cálculo, com e sem meta`() {
         s.targets()
         s.click("Calcular uma meta sugerida")

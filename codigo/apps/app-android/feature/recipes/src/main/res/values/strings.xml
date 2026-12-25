@@ -98,6 +98,10 @@
     <string name="recipes_deleted">Recipe deleted.</string>
     <string name="recipes_add_one_ingredient">Add at least one ingredient.</string>
 
+    <string name="nutrition_unit_oz">oz</string>
+    <string name="nutrition_unit_fl_oz">fl oz</string>
+    <string name="nutrition_ounces">ounces</string>
+    <string name="nutrition_fluid_ounces">fluid ounces</string>
     <string name="nutrition_serving">serving</string>
     <string name="nutrition_servings">servings</string>
 
