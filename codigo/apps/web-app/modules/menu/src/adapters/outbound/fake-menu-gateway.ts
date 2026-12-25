@@ -298,7 +298,7 @@ export function createFakeMenuGateway(state: FakeMenuState = createFakeMenuState
       const dismissed = state.dismissedWarnings[menu.weekStart]?.[self()] ?? [];
       const warnings = (menu.warnings ?? []).filter((w) => !dismissed.includes(w));
       if (state.persona !== 'dependent') return { ...structuredClone(menu), warnings };
-      return { ...structuredClone(menu), coverage: [], warnings: warnings.filter((w) => !w.startsWith('coverage:')) };
+      return { ...structuredClone(menu), coverage: [], warnings: warnings.filter((w) => !w.startsWith('coverage:') && (!w.startsWith('targets-changed:') || w === `targets-changed:${self()}`)) };
     },
     async generateMenu(_familyId, weekStart, options) {
       // Generating takes a few seconds in the service (ADR-0050): long enough to see the `gerando` state.

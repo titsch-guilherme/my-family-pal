@@ -149,6 +149,7 @@ export const servingOf = (meal: MenuMeal, memberId: string): number => meal.serv
 /** Warning codes of the service (DEC-104), parsed. */
 export type MenuWarning =
   | { readonly kind: 'no-targets' }
+  | { readonly kind: 'targets-changed'; readonly memberId: string }
   | { readonly kind: 'no-recipes'; readonly meal: Meal }
   | { readonly kind: 'repeated-recipes' }
   | { readonly kind: 'restrictions'; readonly codes: ReadonlyArray<string> }
@@ -156,6 +157,10 @@ export type MenuWarning =
 
 export function parseWarning(code: string): MenuWarning | null {
   if (code === 'no-targets') return { kind: 'no-targets' };
+  if (code.startsWith('targets-changed:')) {
+    const memberId = code.slice('targets-changed:'.length);
+    return memberId ? { kind: 'targets-changed', memberId } : null;
+  }
   if (code === 'repeated-recipes') return { kind: 'repeated-recipes' };
   if (code.startsWith('no-recipes:')) {
     const meal = code.slice('no-recipes:'.length) as Meal;

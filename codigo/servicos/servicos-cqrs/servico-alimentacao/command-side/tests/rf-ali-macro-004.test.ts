@@ -49,6 +49,61 @@ describe('RF-ALI-MACRO-004 Alterar meta de macros', () => {
     expect(menuOf(h)!.warnings).toContain('no-targets');
   });
 
+  const notices = (h: Awaited<ReturnType<typeof makeHarness>>, week = WEEK) => (menuOf(h, week)!.warnings as string[]).filter((w) => w.startsWith('targets-changed:'));
+
+  it('[RF-ALI-MACRO-004] C02 Rascunho avisa que a meta mudou: um aviso por membro, que sai ao gerar de novo', async () => {
+    const h = await makeHarness();
+    await seedRecipes(h);
+    await exampleTargets(h);
+    await generate(h);
+    expect(notices(h)).toEqual([]);
+    await setTargets(h, MEMBERS.marina, { mode: 'grams', proteinG: 60, carbsG: 200, fatG: 60 });
+    await setTargets(h, MEMBERS.marina, { mode: 'grams', proteinG: 70, carbsG: 200, fatG: 60 });
+    expect(notices(h)).toEqual([`targets-changed:${MEMBERS.marina}`]);
+    await h.ok(PEOPLE.guilherme, 'DeleteMemberMacroTargets', { familyId: FAMILY, memberId: MEMBERS.guilherme });
+    expect(notices(h).sort()).toEqual([`targets-changed:${MEMBERS.guilherme}`, `targets-changed:${MEMBERS.marina}`].sort());
+    await h.ok(PEOPLE.marina, 'GenerateWeeklyMenu', { familyId: FAMILY, weekStart: WEEK, replaceExisting: true });
+    expect(notices(h)).toEqual([]);
+  });
+
+  it('[RF-ALI-MACRO-004] C02 aprovar tira o aviso, e a meta que muda depois não avisa no cardápio aprovado', async () => {
+    const h = await makeHarness();
+    await seedRecipes(h);
+    await exampleTargets(h);
+    const { menuId } = (await generate(h)).body.result;
+    await setTargets(h, MEMBERS.marina, { mode: 'grams', proteinG: 60, carbsG: 200, fatG: 60 });
+    await h.ok(PEOPLE.marina, 'ApproveWeeklyMenu', { familyId: FAMILY, menuId });
+    expect(notices(h)).toEqual([]);
+    await setTargets(h, MEMBERS.marina, { mode: 'grams', proteinG: 90, carbsG: 200, fatG: 60 });
+    expect(notices(h)).toEqual([]);
+  });
+
+  it('[RF-ALI-MACRO-004] C02 salvar a mesma meta não muda o rascunho nem avisa', async () => {
+    const h = await makeHarness();
+    await seedRecipes(h);
+    const same = { mode: 'grams', proteinG: 60, carbsG: 200, fatG: 60 } as const;
+    await setTargets(h, MEMBERS.marina, same);
+    await generate(h);
+    const draft = menuOf(h)!;
+    await setTargets(h, MEMBERS.marina, same);
+    expect(menuOf(h)).toEqual(draft);
+  });
+
+  it('[RF-ALI-MACRO-004] C02 fechar o aviso vale para quem fechou, e o dependente só fecha o da própria meta', async () => {
+    const h = await makeHarness();
+    await seedRecipes(h);
+    await exampleTargets(h);
+    const { menuId } = (await generate(h)).body.result;
+    await setTargets(h, MEMBERS.marina, { mode: 'grams', proteinG: 60, carbsG: 200, fatG: 60 });
+    const code = `targets-changed:${MEMBERS.marina}`;
+    const dismissed = (memberId: string) => (h.store.records.get(`${FAMILY}#menuwarnings#${memberId}#${WEEK}`)?.data as { warnings: string[] } | undefined)?.warnings;
+    await h.ok(PEOPLE.guilherme, 'DismissMenuWarnings', { familyId: FAMILY, menuId, warnings: [code] });
+    expect(dismissed(MEMBERS.guilherme)).toEqual([code]);
+    await h.ok(PEOPLE.lia, 'DismissMenuWarnings', { familyId: FAMILY, menuId, warnings: [code] });
+    expect(dismissed(MEMBERS.lia)).toBeUndefined();
+    expect(notices(h)).toEqual([code]);
+  });
+
   it('[RF-ALI-MACRO-004] o rascunho de uma semana que já acabou não muda', async () => {
     const h = await makeHarness();
     await seedRecipes(h);

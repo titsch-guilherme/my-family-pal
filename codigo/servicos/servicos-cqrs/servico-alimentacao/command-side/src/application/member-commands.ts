@@ -1,6 +1,7 @@
 // Commands on each member's data: macro targets (CMD-SetMemberMacroTargets, -DeleteMemberMacroTargets), daily foods
 // (CMD-SetDailyFood) and diet and allergies (CMD-SetDietaryRestrictions). Same access as the diary: self, any adult, a dependent only himself.
 
+import { isDeepStrictEqual } from 'node:util';
 import type { CommandOutput } from '@mfp/service-kit';
 import { DomainError, NotFoundError } from '@mfp/service-kit/errors';
 import { DAILY_FOODS_MAX, dailyFoodOf, withDailyFood, type MemberDailyFoods } from '../domain/daily-foods.ts';
@@ -60,7 +61,7 @@ export function memberCommands(deps: RecipeDeps) {
     const open = (await deps.store.list<WeeklyMenu>(familyId, 'menu')).filter(({ data }) => data.status === 'draft' && !weekEnded(data.weekStart, today));
     if (open.length === 0) return [];
     const members = (await loadMembers(deps, familyId)).map((m) => (m.memberId === memberId ? { ...m, targets } : m));
-    return open.map(({ data, version }) => putMenu(recalculateDraft(data, members, now()), version));
+    return open.map(({ data, version }) => putMenu(recalculateDraft(data, members, memberId, now()), version));
   };
 
   return {
@@ -77,7 +78,8 @@ export function memberCommands(deps: RecipeDeps) {
           puts: [
             { record: { familyId: body.familyId, kind: 'targets', id: target.memberId, version: data.version, data }, expectedVersion: current?.version ?? 0 },
             version({ familyId: body.familyId, memberId: target.memberId, targets, changedBy: actor.memberId, changedAt: at }, eventId),
-            ...(await drafts(env, data)),
+            // Saving the same target again changes nothing in the drafts.
+            ...(isDeepStrictEqual(current?.data.targets, targets) ? [] : await drafts(env, data)),
           ],
           events: [event('MacroTargetsSet', { eventId, kind: 'targets', aggregateId: target.memberId, familyId: body.familyId, now: now(), data: { memberId: target.memberId, origin: targets.origin } })],
           aggregateId: target.memberId,

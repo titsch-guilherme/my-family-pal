@@ -189,10 +189,12 @@ export interface WarningView {
   readonly codes: ReadonlyArray<string>;
   readonly targetOf?: string | undefined;
   readonly recipes?: boolean | undefined;
+  /** "Gerar cardápio" again, over the draft (RN-ALI-MACRO-009). */
+  readonly generate?: boolean | undefined;
 }
 
 /**
- * The banners in the order of RN-ALI-CARDAPIO-015: nobody has a target, empty meal, target not met (by day and member),
+ * The banners in the order of RN-ALI-CARDAPIO-015: nobody has a target, target changed after the draft, empty meal, target not met (by day and member),
  * few recipes for the restrictions, few recipes to vary. Codes the app does not know are left out.
  */
 export function warningViews(codes: ReadonlyArray<string>, members: ReadonlyArray<Member>, me: string): WarningView[] {
@@ -205,6 +207,7 @@ export function warningViews(codes: ReadonlyArray<string>, members: ReadonlyArra
   const out: WarningView[] = [];
   const noTargets = of('no-targets');
   if (noTargets.length > 0) out.push({ key: 'no-targets', title: t.menu.noTargetsTitle, body: t.menu.noTargetsBody, codes: noTargets.map((w) => w.code) });
+  for (const w of of('targets-changed')) out.push({ key: w.code, title: t.menu.targetChangedTitle(memberName(members, w.memberId, '')), body: t.menu.targetChangedBody, generate: true, codes: [w.code] });
   for (const w of of('no-recipes')) out.push({ key: `no-recipes:${w.meal}`, title: t.menu.fewCompatibleRecipes, body: t.menu.noRecipesForMeal(mealInText(w.meal)), recipes: true, codes: [w.code] });
 
   const position = (memberId: string) => members.findIndex((m) => m.memberId === memberId);

@@ -14638,6 +14638,25 @@
       ],
       "nota": "Cardápio semanal (módulo 02), implementação do web-app (DEC-104)."
     },
+    "menu.targetChangedTitle": {
+      "en-US": "{name}'s target changed",
+      "pt-BR": "A meta de {name} mudou",
+      "parametros": [
+        "name"
+      ],
+      "destinos": [
+        "web:menu"
+      ],
+      "nota": "RF-ALI-MACRO-004 C02 (rodada r27 do módulo 02)."
+    },
+    "menu.targetChangedBody": {
+      "en-US": "The servings in this draft use the previous target. Generate the menu again to use the new one.",
+      "pt-BR": "As porções deste rascunho usam a meta anterior. Gere o cardápio de novo para usar a nova.",
+      "destinos": [
+        "web:menu"
+      ],
+      "nota": "RF-ALI-MACRO-004 C02 (rodada r27 do módulo 02)."
+    },
     "menu.targetNotMetTitle": {
       "en-US": "{name}'s {macro} target not met",
       "pt-BR": "Meta de {macro} de {name} não atendida",
