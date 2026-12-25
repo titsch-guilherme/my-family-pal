@@ -40633,9 +40633,9 @@
       "tema": "claro",
       "descricao": "Alimento composto com número de porções inválido",
       "roteiro": "alimentos-criar-composto-erro",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 32449)",
-      "sha": "c3857a1f7",
-      "capturado_em": "2026-12-25T21:25:05",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 29840)",
+      "sha": "5fb273331e",
+      "capturado_em": "2026-12-25T22:51:27",
       "origem": "playwright"
     },
     {
@@ -40654,9 +40654,9 @@
       "tema": "claro",
       "descricao": "Alimento composto com número de porções inválido",
       "roteiro": "alimentos-criar-composto-erro",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 32449)",
-      "sha": "c3857a1f7",
-      "capturado_em": "2026-12-25T21:25:32",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 29840)",
+      "sha": "5fb273331e",
+      "capturado_em": "2026-12-25T22:51:55",
       "origem": "playwright"
     },
     {
@@ -40675,9 +40675,9 @@
       "tema": "claro",
       "descricao": "Alimento composto com número de porções inválido",
       "roteiro": "alimentos-criar-composto-erro",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 32449)",
-      "sha": "c3857a1f7",
-      "capturado_em": "2026-12-25T21:25:46",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 29840)",
+      "sha": "5fb273331e",
+      "capturado_em": "2026-12-25T22:52:10",
       "origem": "playwright"
     },
     {
@@ -40696,9 +40696,9 @@
       "tema": "claro",
       "descricao": "Alimento composto com número de porções inválido",
       "roteiro": "alimentos-criar-composto-erro",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 32449)",
-      "sha": "c3857a1f7",
-      "capturado_em": "2026-12-25T21:25:19",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 29840)",
+      "sha": "5fb273331e",
+      "capturado_em": "2026-12-25T22:51:41",
       "origem": "playwright"
     },
     {
@@ -40789,9 +40789,9 @@
       "tema": "claro",
       "descricao": "Alimento composto dividido em porções",
       "roteiro": "alimentos-criar-composto-porcoes",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 32449)",
-      "sha": "c3857a1f7",
-      "capturado_em": "2026-12-25T21:24:12",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 29840)",
+      "sha": "5fb273331e",
+      "capturado_em": "2026-12-25T22:50:31",
       "origem": "playwright"
     },
     {
@@ -40810,9 +40810,9 @@
       "tema": "claro",
       "descricao": "Alimento composto dividido em porções",
       "roteiro": "alimentos-criar-composto-porcoes",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 32449)",
-      "sha": "c3857a1f7",
-      "capturado_em": "2026-12-25T21:24:39",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 29840)",
+      "sha": "5fb273331e",
+      "capturado_em": "2026-12-25T22:50:59",
       "origem": "playwright"
     },
     {
@@ -40831,9 +40831,9 @@
       "tema": "claro",
       "descricao": "Alimento composto dividido em porções",
       "roteiro": "alimentos-criar-composto-porcoes",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 32449)",
-      "sha": "c3857a1f7",
-      "capturado_em": "2026-12-25T21:24:52",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 29840)",
+      "sha": "5fb273331e",
+      "capturado_em": "2026-12-25T22:51:13",
       "origem": "playwright"
     },
     {
@@ -40852,9 +40852,9 @@
       "tema": "claro",
       "descricao": "Alimento composto dividido em porções",
       "roteiro": "alimentos-criar-composto-porcoes",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 32449)",
-      "sha": "c3857a1f7",
-      "capturado_em": "2026-12-25T21:24:26",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 29840)",
+      "sha": "5fb273331e",
+      "capturado_em": "2026-12-25T22:50:45",
       "origem": "playwright"
     },
     {
