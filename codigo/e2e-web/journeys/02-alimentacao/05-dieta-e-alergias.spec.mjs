@@ -7,8 +7,7 @@
 //   RF-ALI-RESTRICAO-001 · C01 Escolher uma dieta; C02 Uma dieta por vez; C03 Sem dieta
 //   RF-ALI-RESTRICAO-002 · C01 Marcar alergias; C02 Salvar só quando muda; C03 Aviso de saúde
 //   RF-ALI-RESTRICAO-005 · C01 Detalhe do alimento; C02 Receita; C03 Alimento sem informação
-//   RF-ALI-RESTRICAO-006 · C02 Alimento do catálogo base
-// Out of this list: marking allergens while registering a food (the registration has no such field; DIV-203).
+//   RF-ALI-RESTRICAO-006 · C01 Marcar depois de cadastrar; C02 Alimento do catálogo base
 import { expect, openSignIn, signInWithPassword, test } from '../../support/journey.mjs';
 
 const NAME = 'Marina Teste';
@@ -107,6 +106,25 @@ test('[RF-ALI-RESTRICAO-001][RF-ALI-RESTRICAO-002][RF-ALI-RESTRICAO-005][RF-ALI-
     await expect(page.getByRole('heading', { level: 1, name: 'Pão da padaria' })).toBeVisible();
     await expect(main(page)).toContainText('Alérgenos não informados');
     await expect(main(page)).not.toContainText('atenção à');
+  });
+
+  await test.step('marcar Trigo e Ovo depois de cadastrar: o alimento guarda os dois (RESTRICAO-006 C01)', async () => {
+    const openAllergens = async () => {
+      await page.getByRole('button', { name: 'Mais ações' }).click();
+      await page.getByRole('dialog').getByRole('button', { name: 'Alérgenos e dietas' }).click();
+      await expect(page.getByRole('heading', { level: 1, name: 'Alérgenos e dietas' })).toBeVisible();
+    };
+    await openAllergens();
+    for (const name of ['Trigo', 'Ovo']) await page.getByRole('checkbox', { name, exact: true }).check();
+    await page.getByRole('button', { name: 'Salvar' }).click();
+    await expect(page.getByRole('status').filter({ hasText: 'Alérgenos e dietas salvos.' })).toBeVisible();
+    await expect(main(page)).not.toContainText('Alérgenos não informados');
+    for (const text of [/Contém trigo/i, /Contém ovo/i]) await expect(main(page)).toContainText(text);
+    // Read again from the service, not from what the screen kept.
+    await page.reload();
+    await openAllergens();
+    for (const name of ['Trigo', 'Ovo']) await expect(page.getByRole('checkbox', { name, exact: true })).toBeChecked();
+    await expect(page.getByRole('checkbox', { name: 'Leite', exact: true })).not.toBeChecked();
   });
 
   await test.step('receita com o iogurte avisa com o ingrediente e o membro (RESTRICAO-005 C02)', async () => {

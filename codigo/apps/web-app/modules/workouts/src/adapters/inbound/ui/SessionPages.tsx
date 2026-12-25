@@ -63,7 +63,7 @@ import { timerModeOf } from '../../../domain/workouts.ts';
 import type { ExerciseChoice } from '../../../domain/session-gateway.ts';
 import type { ExerciseHistoryItem, Household, Member } from '../../../domain/workouts.ts';
 import { ICON, Icon, artOf, listArtOf } from './session-icons.tsx';
-import { loadUnitLabel, storedLoad, useLoadUnit } from './load-unit.ts';
+import { loadUnitLabel, storedLoad, useLoadUnit, useLoadUnitChange } from './load-unit.ts';
 import { equipmentText, formatDayMonth, formatElapsed, formatKg, formatLoad, formatLongDate, formatNumber, formatRest, formatShortTime, formatTime, listAnd, loadAccepted, musclesText, parseNumber, repsAccepted } from './session-format.ts';
 import { leadsDependent, useSessionChanges, useSessionData, useTick } from './session-state.ts';
 import { sessionSteps, useSwipe } from './session-steps.ts';
@@ -333,6 +333,8 @@ function ActiveSessionView({ household, member, session, setSession, open, onSta
   const { latest, show, run, keep, settled } = useSessionChanges(member.memberId, session, setSession);
   const [overlay, setOverlay] = useState<Overlay>(() => initialOverlay(proto));
   const [drafts, setDrafts] = useState<Record<string, string>>({});
+  // Empty, not back to the suggested load: closing the keyboard logs a filled set, and it would log a load nobody typed.
+  useLoadUnitChange(() => setDrafts((d) => Object.fromEntries(Object.entries(d).map(([k, v]) => [k, k.endsWith(':load') ? '' : v]))));
   const [editing, setEditing] = useState<number | null>(null);
   const [focusSet, setFocusSet] = useState<number | null>(null);
   const pendingLog = useRef<{ ex: number; set: number; values: SessionSet } | null>(null);
