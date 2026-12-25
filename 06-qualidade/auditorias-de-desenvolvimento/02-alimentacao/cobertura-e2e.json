@@ -1118,7 +1118,8 @@
       "cenario": "C02",
       "titulo": "Já adicionado",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "01-catalogo-de-alimentos"
     },
     {
       "rf": "RF-ALI-ALIMENTO-004",
@@ -2880,7 +2881,8 @@
       "cenario": "C04",
       "titulo": "Cadastrar a partir da busca",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "20-codigo-de-barras-e-medidas"
     },
     {
       "rf": "RF-ALI-DIARIO-003",
