@@ -74,7 +74,8 @@ export class BackofficeStack extends Stack {
         authorizerError: '$context.authorizer.error',
       }),
     };
-    stage.defaultRouteSettings = { throttlingBurstLimit: 50, throttlingRateLimit: 20 };
+    // Of all the operators together. Each one has a limit of its own in the services (RN-BKO-API-006), which must come first.
+    stage.defaultRouteSettings = { throttlingBurstLimit: 200, throttlingRateLimit: 100 };
     const authorizer = new HttpJwtAuthorizer('Operators', props.userPool.userPoolProviderUrl, {
       authorizerName: 'operators',
       // A token of the web has no audience, and API Gateway then compares the app client; one of the MCP carries its address.
@@ -116,7 +117,8 @@ export class BackofficeStack extends Stack {
       pseudonym.grantRead(target);
       controlTable.grant(target, 'dynamodb:GetItem', 'dynamodb:PutItem');
       // Only here is the trail read; nobody may change or delete a record.
-      auditTable.grant(target, 'dynamodb:Query');
+      // The days of the trail, not its index: the timelines read that one.
+      target.addToRolePolicy(new iam.PolicyStatement({ actions: ['dynamodb:Query'], resources: [auditTable.tableArn] }));
     }
 
     // Writes the exported file and signs the link that reads it.

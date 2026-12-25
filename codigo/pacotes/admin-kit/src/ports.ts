@@ -48,6 +48,12 @@ export interface ConfirmationStore {
   consume(id: string, operatorId: string, fingerprint: string, now: Date, options?: { readonly approved?: boolean }): Promise<boolean>;
 }
 
+/** The calls of an operator, shared by every service that has management operations. */
+export interface CallCounter {
+  /** Counts one more call and answers how many there are in this second and in this day (UTC), with it. */
+  add(subject: string, now: Date): Promise<{ readonly inSecond: number; readonly inDay: number }>;
+}
+
 export type Channel = 'web' | 'api' | 'mcp';
 
 export interface Reason {
@@ -100,3 +106,12 @@ export interface AuditRecord {
 export interface AuditWriter {
   append(record: AuditRecord): Promise<void>;
 }
+
+/** What was done to one family or account, for its timeline (RN-BKO-VISAO-006). The whole trail is read by servico-backoffice. */
+export interface AuditReader {
+  /** Newest first, only the records before the position `<at>#<id>` when there is one. */
+  about(id: string, before?: string): AsyncIterable<AuditRecord>;
+}
+
+/** The family a record is about, or the account when it has none. */
+export const aboutOf = ({ familyId, target }: AuditRecord): string | undefined => familyId ?? (target?.type === 'family' || target?.type === 'user' ? target.id : undefined);

@@ -138,6 +138,14 @@
             "family"
           ]
         },
+        "dataSource": {
+          "type": "string",
+          "enum": [
+            "usda",
+            "open-food-facts"
+          ],
+          "description": "De onde vêm os dados de um item do catálogo base, para a atribuição na tela (ADR-0046); a cópia da família mantém a do item copiado, mesmo depois de editada (RN-ALI-ALIMENTO-022). Ausente no alimento cadastrado pela família."
+        },
         "name": {
           "type": "string",
           "minLength": 1,

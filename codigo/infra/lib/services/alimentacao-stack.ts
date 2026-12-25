@@ -2,7 +2,7 @@
 // (03-cqrs-e-eventos), the same shape as the identity service: write table Stream -> EventBridge Pipe (outbox items
 // only, enriched into the CloudEvent) -> environment bus -> rule `mfp.nutrition.*` -> SQS (+ DLQ) -> projector -> read table.
 // Built with the helpers of cqrs-service.ts under the construct ids it always had, so no logical id changes (cr01 TRV-004).
-import { Duration, Stack, type StackProps } from 'aws-cdk-lib';
+import { Duration, Stack, Validations, type StackProps } from 'aws-cdk-lib';
 import * as triggers from 'aws-cdk-lib/triggers';
 import * as apigw from 'aws-cdk-lib/aws-apigatewayv2';
 import type { HttpJwtAuthorizer } from 'aws-cdk-lib/aws-apigatewayv2-authorizers';
@@ -12,6 +12,9 @@ import * as targets from 'aws-cdk-lib/aws-events-targets';
 import * as iam from 'aws-cdk-lib/aws-iam';
 import type * as kms from 'aws-cdk-lib/aws-kms';
 import type * as lambda from 'aws-cdk-lib/aws-lambda';
+import { SqsEventSource } from 'aws-cdk-lib/aws-lambda-event-sources';
+import * as s3 from 'aws-cdk-lib/aws-s3';
+import * as sqs from 'aws-cdk-lib/aws-sqs';
 import type { Construct } from 'constructs';
 import type { EnvConfig } from '../../envs/_schema.ts';
 import { serviceDist } from '../paths.ts';
@@ -19,12 +22,14 @@ import { SERVICE } from './alimentacao-data-stack.ts';
 import { BATCH_WORKER_TIMEOUT, catalogBatches } from './catalog-batches.ts';
 import { eventSource, outboxRelay, projectorQueue, pseudonymSecretAccess, serviceAlarms, serviceFunctions, serviceRoutes, type ServiceFunctionFactory } from './cqrs-service.ts';
 import { grantManagement, managementFunctions, managementRoutes, managementVariables, type ManagementAccess, type ManagementFunctions } from './management-access.ts';
-import type { AlarmTarget } from '../observability/alarms.ts';
+import { dlqAlarm, type AlarmTarget } from '../observability/alarms.ts';
 
 export interface AlimentacaoStackProps extends StackProps {
   readonly key: kms.IKey;
   readonly writeTable: dynamodb.ITableV2;
   readonly readTable: dynamodb.ITableV2;
+  /** Branded products and the bucket they are loaded from; both or none (`brandedFoods` of the environment). */
+  readonly brandedTable?: dynamodb.ITableV2 | undefined;
   readonly bus: events.IEventBus;
   readonly api: apigw.HttpApi;
   readonly authorizer: HttpJwtAuthorizer;
@@ -47,6 +52,15 @@ const IDENTITY_SOURCE = eventSource('identidade-familia');
 /** Health events carry what the suggested target uses (DEC-744): the projector keeps a minimal copy per member. */
 const HEALTH_SOURCE = eventSource('saude');
 
+/** Reads the files of the branded load and nothing else of the bucket. */
+const readLoadFiles = (fn: lambda.Function, bucket: s3.IBucket): void => {
+  fn.addToRolePolicy(new iam.PolicyStatement({ actions: ['s3:GetObject'], resources: [bucket.arnForObjects('alimentos-de-marca/*')] }));
+  Validations.of(fn).acknowledge({
+    id: 'AwsSolutions-IAM5',
+    reason: 'Each version of the load has its own key under `alimentos-de-marca/`; the statement is asserted in test/environment-stacks.test.ts.',
+  });
+};
+
 export class AlimentacaoStack extends Stack {
   constructor(scope: Construct, id: string, config: EnvConfig, props: AlimentacaoStackProps) {
     super(scope, id, props);
@@ -60,6 +74,18 @@ export class AlimentacaoStack extends Stack {
 
     const fn = serviceFunctions(this, prefix, config, common);
 
+    const branded = config.brandedFoods && props.brandedTable ? { table: props.brandedTable, bucket: s3.Bucket.fromBucketName(this, 'LoadBucket', config.brandedFoods.bucket) } : undefined;
+    const searchMemory = branded ? 1024 : undefined;
+    /** Who searches also keeps the name index of the products in memory, read from the load bucket. */
+    const readBranded = (handler: lambda.Function, { searches }: { readonly searches: boolean }) => {
+      if (!branded) return;
+      handler.addEnvironment('BRANDED_TABLE_NAME', branded.table.tableName);
+      branded.table.grantReadData(handler);
+      if (!searches) return;
+      handler.addEnvironment('LOAD_BUCKET', branded.bucket.bucketName);
+      readLoadFiles(handler, branded.bucket);
+    };
+
     // Command side: writes the records and the outbox in one transaction; reads the base catalog partition.
     const pseudonym = pseudonymSecretAccess(this, config, props.key);
     const command = fn('Command', serviceDist(SERVICE, 'command-side'), 'index.handler', {
@@ -71,16 +97,18 @@ export class AlimentacaoStack extends Stack {
     props.writeTable.grantReadWriteData(command);
     pseudonym.grantRead(command);
     props.readTable.grantReadData(command);
+    readBranded(command, { searches: false });
 
     // Query side: reads its projections and the base catalog, which lives in the write table (`CATALOG#base`).
     const query = fn('Query', serviceDist(SERVICE, 'query-side', 'query-api'), 'index.handler', {
       TABLE_NAME: props.readTable.tableName,
       WRITE_TABLE_NAME: props.writeTable.tableName,
       ...pseudonym.variables,
-    });
+    }, undefined, searchMemory);
     props.readTable.grantReadData(query);
     pseudonym.grantRead(query);
     props.writeTable.grantReadData(query);
+    readBranded(query, { searches: true });
 
     // Base food catalog load (RF-ALI-ALIMENTO-017, ADR-0074 item 3): applied at deploy, after the functions are up,
     // whenever the artifact packaged with it changes; the same artifact in dev and prod. It writes only `CATALOG#base`
@@ -88,6 +116,15 @@ export class AlimentacaoStack extends Stack {
     const baseLoad = fn('BaseCatalogLoad', serviceDist(SERVICE, 'command-side', 'base-catalog-load'), 'index.handler', { TABLE_NAME: props.writeTable.tableName }, 900);
     props.writeTable.grantReadWriteData(baseLoad);
     new triggers.Trigger(this, 'BaseCatalogLoadTrigger', { handler: baseLoad, executeAfter: [command, query], timeout: Duration.minutes(15) });
+
+    // Branded products (RF-ALI-ALIMENTO-020): the same, called without waiting, because hundreds of thousands of items may
+    // take longer than one run. A run that ends without finishing fails, and Lambda calls it again to go on.
+    if (branded) {
+      const brandedLoad = fn('BrandedCatalogLoad', serviceDist(SERVICE, 'command-side', 'branded-catalog-load'), 'index.handler', { BRANDED_TABLE_NAME: branded.table.tableName, LOAD_BUCKET: branded.bucket.bucketName }, 900, 1769);
+      branded.table.grantReadWriteData(brandedLoad);
+      readLoadFiles(brandedLoad, branded.bucket);
+      new triggers.Trigger(this, 'BrandedCatalogLoadTrigger', { handler: brandedLoad, executeAfter: [command, query], invocationType: triggers.InvocationType.EVENT });
+    }
 
     // Projector: SQS -> read table (reads the state the thin events point to from the write table).
     const projector = fn(
@@ -121,19 +158,26 @@ export class AlimentacaoStack extends Stack {
     // The data of a family, for the operators (RF-BKO-API-004, ADR-0061).
     // The same queries answer what a member has in this module (RF-BKO-VISAO-004).
     if (props.management) {
-      managementFunctions(this, fn, props.management, { service: SERVICE, slug: SLUG, writeTable: props.writeTable, readTable: props.readTable, pseudonym, catalog: true });
-      this.baseCatalogManagement(config, props.management, props, fn, pseudonym);
+      const admin = managementFunctions(this, fn, props.management, { service: SERVICE, slug: SLUG, writeTable: props.writeTable, readTable: props.readTable, pseudonym, catalog: true, queryMemorySize: searchMemory });
+      readBranded(admin.command, { searches: false });
+      readBranded(admin.query, { searches: true });
+      const recipes = this.baseCatalogManagement(config, props.management, props, fn, pseudonym);
+      // A recipe with a corrected item may have a branded product too, and all its ingredients are read again.
+      readBranded(recipes, { searches: false });
     }
   }
 
-  /** The operators' functions (RF-BKO-CATBASE-*, ADR-0061): apart from the families' ones, with only the base catalog in reach. */
+  /**
+   * The operators' functions (RF-BKO-CATBASE-*, ADR-0061): apart from the families' ones, with only the base catalog in reach.
+   * Answers the function that follows a correction in the families' recipes.
+   */
   private baseCatalogManagement(
     config: EnvConfig,
     management: ManagementAccess,
-    { writeTable, key, alarms }: AlimentacaoStackProps,
+    { writeTable, key, bus, alarms }: AlimentacaoStackProps,
     fn: ServiceFunctionFactory,
     pseudonym: ReturnType<typeof pseudonymSecretAccess>,
-  ): void {
+  ): lambda.Function {
     const batches = catalogBatches(this, {
       prefix: `mfp-${config.name}-${SERVICE}`,
       origins: (config.backoffice?.logouts ?? []).map((url) => new URL(url).origin),
@@ -165,5 +209,35 @@ export class AlimentacaoStack extends Stack {
     allow(worker, ['GetItem', 'BatchGetItem', 'Query', 'PutItem', 'BatchWriteItem', 'DeleteItem'], ['CATALOG#*']);
     allow(query, ['GetItem', 'BatchGetItem', 'Query'], ['CATALOG#*']);
     managementRoutes(management, SLUG, { command, query, operations: BASE_CATALOG_OPERATIONS });
+    return this.baseFoodRecipes(config, { writeTable, bus, alarms }, fn, pseudonym);
+  }
+
+  /**
+   * RN-BKO-CATBASE-004: after a correction, the composite foods and recipes that use the item. It waits a minute for more of
+   * them, because finding who uses them costs the same for one item or for a batch.
+   */
+  private baseFoodRecipes(
+    config: EnvConfig,
+    { writeTable, bus, alarms }: Pick<AlimentacaoStackProps, 'writeTable' | 'bus' | 'alarms'>,
+    fn: ServiceFunctionFactory,
+    pseudonym: ReturnType<typeof pseudonymSecretAccess>,
+  ): lambda.Function {
+    const prefix = `mfp-${config.name}-${SERVICE}`;
+    const recipes = fn('BaseFoodRecipes', serviceDist(SERVICE, 'command-side', 'base-food-recipes'), 'index.handler', { TABLE_NAME: writeTable.tableName, ...pseudonym.variables }, 300);
+    writeTable.grantReadWriteData(recipes);
+    pseudonym.grantRead(recipes);
+    const secure = { encryption: sqs.QueueEncryption.SQS_MANAGED, enforceSSL: true };
+    const dlq = new sqs.Queue(this, 'BaseFoodRecipesDlq', { queueName: `${prefix}-base-food-recipes-dlq`, retentionPeriod: Duration.days(14), ...secure });
+    const queue = new sqs.Queue(this, 'BaseFoodRecipesQueue', { queueName: `${prefix}-base-food-recipes`, visibilityTimeout: Duration.minutes(31), ...secure, deadLetterQueue: { queue: dlq, maxReceiveCount: 5 } });
+    recipes.addEventSource(new SqsEventSource(queue, { batchSize: 1000, maxBatchingWindow: Duration.minutes(1), maxConcurrency: 2 }));
+    new events.Rule(this, 'BaseFoodCorrected', {
+      ruleName: `${prefix}-base-food-recipes`,
+      eventBus: bus,
+      // The seal and the state of an item change no recipe (RN-BKO-CATBASE-005).
+      eventPattern: { source: [SOURCE], detailType: ['mfp.nutrition.BaseFoodChanged.v1'], detail: { data: { change: ['updated'] } } },
+      targets: [new targets.SqsQueue(queue)],
+    });
+    dlqAlarm(this, alarms, 'BaseFoodRecipesDlqAlarm', dlq, `${SERVICE}-base-food-recipes`);
+    return recipes;
   }
 }

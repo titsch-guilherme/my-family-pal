@@ -1,4 +1,4 @@
-import { DEV_CLAIMS_HEADER, LOCAL_WEB_CLIENT, MemoryAuditWriter, MemoryConfirmationStore, MemoryReveals, devClaims, headerClaims, localOperatorAccounts } from '@mfp/admin-kit/local';
+import { DEV_CLAIMS_HEADER, LOCAL_WEB_CLIENT, MemoryAuditWriter, MemoryCallCounter, MemoryConfirmationStore, MemoryReveals, devClaims, headerClaims, localOperatorAccounts } from '@mfp/admin-kit/local';
 import { InMemoryIdempotencyStore } from '@mfp/service-kit/local';
 import { buildAdminApp } from '../src/main/admin-app.ts';
 import { FAMILY, commandUrl, makeHarness, minutes, testConfig } from './helpers.ts';
@@ -21,18 +21,18 @@ export const makeAdminHarness = async () => {
       directory,
       reveals,
       idempotencyStore: new InMemoryIdempotencyStore(),
-      admin: { claims: headerClaims, operators: localOperatorAccounts, channels: { [LOCAL_WEB_CLIENT]: 'web' }, confirmations: new MemoryConfirmationStore(), trail, clock, ids },
+      admin: { claims: headerClaims, operators: localOperatorAccounts, channels: { [LOCAL_WEB_CLIENT]: 'web' }, calls: new MemoryCallCounter(), confirmations: new MemoryConfirmationStore(), trail, clock, ids },
     },
     { logStream: { write: (line) => void logs.push(line) } },
   );
-  const admin = async (as: string, name: string, body: object) => {
+  const admin = async (as: string, name: string, body: object, key = `admin-key-${String(++seq).padStart(6, '0')}`) => {
     const answer = await app.inject({
       method: 'POST',
       url: commandUrl(name),
       payload: { familyId: FAMILY, reason: REASON, ...body },
-      headers: { [DEV_CLAIMS_HEADER]: devClaims(as, clock.now()), 'idempotency-key': `admin-key-${String(++seq).padStart(6, '0')}` },
+      headers: { [DEV_CLAIMS_HEADER]: devClaims(as, clock.now()), 'idempotency-key': key },
     });
-    return { status: answer.statusCode, body: answer.json() };
+    return { status: answer.statusCode, body: answer.json(), retryAfter: answer.headers['retry-after'] };
   };
   const preview = (as: string, name: string, body: object) => admin(as, name, { ...body, dryRun: true });
   /** Both steps, as the frontend and the scripts do them. */

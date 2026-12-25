@@ -5,6 +5,7 @@ import com.myfamilypal.core.config.AppConfig
 import com.myfamilypal.core.config.Environment
 import com.myfamilypal.core.networking.ApiClient
 import com.myfamilypal.core.networking.MfpHttpClient
+import com.myfamilypal.core.networking.ReadYourWrites
 import com.myfamilypal.core.testing.FakeSessionProvider
 import com.myfamilypal.feature.foods.adapters.outbound.HttpFoodsGateway
 import com.myfamilypal.feature.foods.domain.FoodInput
@@ -36,7 +37,7 @@ class HttpFoodsGatewayTest {
             sent = request.body.toByteArray().decodeToString()
             respond(reply, HttpStatusCode.OK, headersOf(HttpHeaders.ContentType, "application/json"))
         }
-        return HttpFoodsGateway(ApiClient(MfpHttpClient.create(AppConfig(Environment.Dev, "https://dev.my-family-pal.com", "test", debug = true), FakeSessionProvider(), engine, timeZone = { "America/Sao_Paulo" })))
+        return HttpFoodsGateway(ApiClient(MfpHttpClient.create(AppConfig(Environment.Dev, "https://dev.my-family-pal.com", "test", debug = true), FakeSessionProvider(), engine, timeZone = { "America/Sao_Paulo" })), ReadYourWrites())
     }
 
     /** CMD-CreateFood requires the four values: a macro of 0 g goes in the body, it is not left out (DIV-1162). */
@@ -81,7 +82,7 @@ class HttpFoodsGatewayTest {
         try {
             for ((device, sent) in listOf("pt-BR" to "pt-BR", "en-US" to "en-US")) {
                 Locale.setDefault(Locale.forLanguageTag(device))
-                HttpFoodsGateway(api).listRecentAndFavoriteItems("FAM-1", "MEM-1")
+                HttpFoodsGateway(api, ReadYourWrites()).listRecentAndFavoriteItems("FAM-1", "MEM-1")
                 assertEquals(sent, locale)
             }
         } finally {
