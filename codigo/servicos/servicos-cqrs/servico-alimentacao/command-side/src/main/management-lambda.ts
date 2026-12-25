@@ -5,6 +5,7 @@ import { LAMBDA_OPTIONS } from '@mfp/service-kit';
 import { resolveSecretVariables } from '@mfp/service-kit/secrets';
 import { createDocumentClient } from '../adapters/outbound/dynamodb/document-client.ts';
 import { DynamoBaseCatalogStore } from '../adapters/outbound/dynamodb/dynamo-base-catalog-store.ts';
+import { OwnersWithBrands } from '../adapters/outbound/dynamodb/dynamo-branded-catalog.ts';
 import { DynamoCatalogBatchStore } from '../adapters/outbound/dynamodb/dynamo-catalog-batch-store.ts';
 import { DynamoFoodSuggestions } from '../adapters/outbound/dynamodb/dynamo-food-suggestions.ts';
 import { DynamoIdempotencyStore } from '../adapters/outbound/dynamodb/dynamo-idempotency-store.ts';
@@ -20,10 +21,12 @@ const config = loadConfig(vars);
 if (!config.tableName) throw new Error('TABLE_NAME is required.');
 const { bucket, queueUrl } = batchResources(vars);
 const client = createDocumentClient();
+const catalog = new DynamoBaseCatalogStore(client, config.tableName);
 const app = buildManagementApp(config, {
   ...awsAdminOptions(operatorEnvironment(vars)),
   claims: authorizerClaims,
-  catalog: new DynamoBaseCatalogStore(client, config.tableName),
+  catalog,
+  ...(config.brandedTableName ? { owners: new OwnersWithBrands(catalog, client, config.brandedTableName) } : {}),
   batches: new DynamoCatalogBatchStore(client, config.tableName),
   files: new S3BatchFiles(bucket),
   queue: new SqsBatchQueue(queueUrl),

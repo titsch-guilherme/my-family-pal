@@ -5,7 +5,7 @@ deriva_de: [01-requisitos-funcionais/02-alimentacao/capacidades/lista-de-compras
 afeta: []
 rf: RF-ALI-COMPRAS-003
 status_teste: em andamento   # não iniciado | em andamento | automatizado | verificado em dev | verificado em prod | regrediu
-atualizado: 2026-12-24
+atualizado: 2026-12-25
 ---
 
 # Validação — RF-ALI-COMPRAS-003 Manter a lista em dia quando o cardápio muda
@@ -33,7 +33,7 @@ Gerada pelo `validacao.py` (não edite à mão): o hash de cada artefato que est
 | Contrato | `codigo/contratos/nutrition/commands/ApproveWeeklyMenu.v1.json` | `5dd29ca38f080cbc` | E1 |
 | Contrato | `codigo/contratos/nutrition/commands/DuplicateMeal.v1.json` | `2d15cb2914617cb5` | E1 |
 | Contrato | `codigo/contratos/nutrition/queries/GetShoppingList.v1.json` | `319a093f23fa5c47` | E1 |
-| Contrato | `codigo/contratos/nutrition/commands/UpdateMenuMeal.v1.json` | `ea8f890840e3caf9` | E1 |
+| Contrato | `codigo/contratos/nutrition/commands/UpdateMenuMeal.v1.json` | `1bfd143954422b0b` | E5 |
 | Contrato | `codigo/contratos/nutrition/events/WeeklyMenuUpdated.v1.json` | `f5bce5987cfa1fcc` | E1 |
 | Tela | `alimentacao/ListaDeCompras` | `4c24bbb93344952c` | E1 |
 | Componente | `Accordion` | `ceea928c8d42482f` | E1 |
@@ -56,28 +56,28 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 
 | Critério | Componente | Nível | Teste | Onde roda | Execução | Resultado |
 |---|---|---|---|---|---|---|
-| C01 Tirar uma refeição do cardápio | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-compras-003.test.ts` | Local (Vitest) | E1 | passou |
-| C01 Tirar uma refeição do cardápio | and | N/A | N/A — sem código ainda: o teste entra no PR da plataforma que implementar | — | — | — |
+| C01 Tirar uma refeição do cardápio | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-compras-003.test.ts` | Local (Vitest) | E5 | passou |
+| C01 Tirar uma refeição do cardápio | and | unidade | `codigo/apps/app-android/feature/menu/src/test/kotlin/com/myfamilypal/feature/menu/RfAliCompras003Test.kt` | Local (JVM, Gradle) | E6 | passou |
 | C01 Tirar uma refeição do cardápio | ios | N/A | N/A — sem código ainda: o teste entra no PR da plataforma que implementar | — | — | — |
-| C01 Tirar uma refeição do cardápio | web | mockado | `codigo/apps/web-app/modules/menu/tests/rf-ali-compras-003.test.tsx` | Local (Vitest) | E2 | passou |
-| C02 Precisa de mais depois de comprado | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-compras-003.test.ts` | Local (Vitest) | E1 | passou |
-| C02 Precisa de mais depois de comprado | and | N/A | N/A — sem código ainda: o teste entra no PR da plataforma que implementar | — | — | — |
+| C01 Tirar uma refeição do cardápio | web | mockado | `codigo/apps/web-app/modules/menu/tests/rf-ali-compras-003.test.tsx` | Local (Vitest) | E5 | passou |
+| C02 Precisa de mais depois de comprado | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-compras-003.test.ts` | Local (Vitest) | E5 | passou |
+| C02 Precisa de mais depois de comprado | and | N/A | N/A — regra do serviço, provada em `ali`; no Android entra na jornada E2E depois do merge em dev (DEC-673) | — | — | — |
 | C02 Precisa de mais depois de comprado | ios | N/A | N/A — sem código ainda: o teste entra no PR da plataforma que implementar | — | — | — |
 | C02 Precisa de mais depois de comprado | web | N/A | N/A — regra do serviço, provada em `ali`; no web entra na jornada E2E depois do merge em dev (DEC-673) | — | — | — |
-| C03 Precisa de menos depois de comprado | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-compras-003.test.ts` | Local (Vitest) | E1 | passou |
-| C03 Precisa de menos depois de comprado | and | N/A | N/A — sem código ainda: o teste entra no PR da plataforma que implementar | — | — | — |
+| C03 Precisa de menos depois de comprado | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-compras-003.test.ts` | Local (Vitest) | E5 | passou |
+| C03 Precisa de menos depois de comprado | and | N/A | N/A — regra do serviço, provada em `ali`; no Android entra na jornada E2E depois do merge em dev (DEC-673) | — | — | — |
 | C03 Precisa de menos depois de comprado | ios | N/A | N/A — sem código ainda: o teste entra no PR da plataforma que implementar | — | — | — |
 | C03 Precisa de menos depois de comprado | web | N/A | N/A — regra do serviço, provada em `ali`; no web entra na jornada E2E depois do merge em dev (DEC-673) | — | — | — |
-| C04 Item removido não volta na mesma semana | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-compras-003.test.ts` | Local (Vitest) | E1 | passou |
-| C04 Item removido não volta na mesma semana | and | N/A | N/A — sem código ainda: o teste entra no PR da plataforma que implementar | — | — | — |
+| C04 Item removido não volta na mesma semana | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-compras-003.test.ts` | Local (Vitest) | E5 | passou |
+| C04 Item removido não volta na mesma semana | and | N/A | N/A — regra do serviço, provada em `ali`; no Android entra na jornada E2E depois do merge em dev (DEC-673) | — | — | — |
 | C04 Item removido não volta na mesma semana | ios | N/A | N/A — sem código ainda: o teste entra no PR da plataforma que implementar | — | — | — |
 | C04 Item removido não volta na mesma semana | web | N/A | N/A — regra do serviço, provada em `ali`; no web entra na jornada E2E depois do merge em dev (DEC-673) | — | — | — |
-| C05 Gerar o cardápio de novo | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-compras-003.test.ts` | Local (Vitest) | E1 | passou |
-| C05 Gerar o cardápio de novo | and | N/A | N/A — sem código ainda: o teste entra no PR da plataforma que implementar | — | — | — |
+| C05 Gerar o cardápio de novo | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-compras-003.test.ts` | Local (Vitest) | E5 | passou |
+| C05 Gerar o cardápio de novo | and | N/A | N/A — regra do serviço, provada em `ali`; no Android entra na jornada E2E depois do merge em dev (DEC-673) | — | — | — |
 | C05 Gerar o cardápio de novo | ios | N/A | N/A — sem código ainda: o teste entra no PR da plataforma que implementar | — | — | — |
 | C05 Gerar o cardápio de novo | web | N/A | N/A — regra do serviço, provada em `ali`; no web entra na jornada E2E depois do merge em dev (DEC-673) | — | — | — |
-| C06 A semana termina | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-compras-003.test.ts` | Local (Vitest) | E1 | passou |
-| C06 A semana termina | and | N/A | N/A — sem código ainda: o teste entra no PR da plataforma que implementar | — | — | — |
+| C06 A semana termina | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-compras-003.test.ts` | Local (Vitest) | E5 | passou |
+| C06 A semana termina | and | N/A | N/A — regra do serviço, provada em `ali`; no Android entra na jornada E2E depois do merge em dev (DEC-673) | — | — | — |
 | C06 A semana termina | ios | N/A | N/A — sem código ainda: o teste entra no PR da plataforma que implementar | — | — | — |
 | C06 A semana termina | web | N/A | N/A — regra do serviço, provada em `ali`; no web entra na jornada E2E depois do merge em dev (DEC-673) | — | — | — |
 
@@ -91,6 +91,8 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E2 | 2026-12-24 | `3d5d65ab` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#475; módulo `menu` do web-app 85 de 85 |
 | E3 | 2026-12-24 | `40ab6e4d` | dev | passou | PR titsch-guilherme/my-family-pal#634; site e API de dev (entrega `a7b552f0`): jornada web `14-lista-de-compras` passou inteira, com os casos E2E deste RF no web |
 | E4 | 2026-12-25 | `b6611159` | dev | passou | PR titsch-guilherme/my-family-pal#634; suíte web do 02 no site de dev (entrega `d619c775`), 15 de 15, com a jornada `14-lista-de-compras` |
+| E5 | 2026-12-25 | `c92897a44` | Local (Vitest) | passou | PR do web das receitas (branch `claude/project-thread-lr1tbl`): `UpdateMenuMeal` ganhou o campo opcional das quantidades ajustadas (PR 675); command-side (409) e query-side (333) do `servico-alimentacao`, módulo `menu` (101) do web-app |
+| E6 | 2026-12-25 | `2ca8c40b6` | Local (JVM, Gradle) | passou | PR titsch-guilherme/my-family-pal#702; anexos em `06-qualidade/auditorias-de-desenvolvimento/02-alimentacao/_local/` |
 
 ## 3. RNF verificados junto
 
@@ -104,6 +106,7 @@ Uma linha por rodada, escrita pelo `validacao.py revalidar` (`V1` = validação 
 | Rodada | Data | Artefatos alterados | Critérios reexecutados | Sem impacto (motivo) | Execução |
 |---|---|---|---|---|---|
 | V1 | 2026-12-24 | validação inicial | C01, C02, C03, C04, C05, C06 | — | E1 |
+| V2 | 2026-12-25 | Contrato `codigo/contratos/nutrition/commands/UpdateMenuMeal.v1.json` ea8f8908→1bfd1439 | C01, C02, C03, C04, C05, C06 | — | E5 |
 
 ## 5. Critérios retirados
 

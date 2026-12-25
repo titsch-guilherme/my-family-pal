@@ -11,6 +11,11 @@ e2e-web/
 ├── support/
 │   ├── env.mjs                              # MFP_E2E_BASE_URL e MFP_E2E_TEST_KEY (ambiente ou .env da raiz); recusa prod
 │   ├── test-accounts.mjs                    # pré-voo (CMD-CreateTestAccount) e limpeza (CMD-DeleteTestAccount)
+│   ├── test-operators.mjs                   # pré-voo e limpeza do backoffice (CMD-CreateTestOperator, CMD-DeleteTestOperator)
+│   ├── totp.mjs                             # código do aplicativo autenticador, a partir do segredo que a tela de login mostra
+│   ├── admin-journey.mjs                    # fixtures `env` e `operators` do painel e o aparelho com passkey
+│   ├── managed-login.mjs                    # as telas de login do Cognito, percorridas como uma pessoa
+│   ├── mcp-client.mjs                       # um cliente MCP de verdade, com o SDK oficial e o login no navegador
 │   └── journey.mjs                          # fixtures `env` e `accounts`, abrir a entrada, entrar com conta de teste
 ├── scripts/check-black-box.mjs              # falha se uma jornada usar interceptação, mock, credencial fixa ou alvo local
 └── tests/                                   # testes de unidade do apoio (sem rede)
@@ -24,6 +29,7 @@ e2e-web/
 - **Caixa preta:** sem `page.route`, sem cabeçalho de identidade forjado, sem script injetado na página. Chamada direta à API só para o pré-voo, a limpeza e os cenários que são da própria API pública de conta de teste.
 - **Seletores:** papel e nome acessível, com os textos do catálogo em pt-BR.
 - **Cobertura:** cada cenário percorrido é marcado na matriz `06-qualidade/auditorias-de-desenvolvimento/<modulo>/cobertura-e2e.json`; o que não dá para cobrir leva um motivo da lista fechada (`cobertura_e2e.py verificar`).
+- **Backoffice:** as jornadas do painel usam `MFP_E2E_ADMIN_URL` (dev por padrão). O operador de teste entra como um convidado: troca a senha provisória e cadastra a passkey e o autenticador na própria jornada. A passkey fica num autenticador virtual do Chromium; o site não muda.
 - **Sem segredo no repositório:** `MFP_E2E_TEST_KEY` vem do ambiente ou do `.env` da raiz.
 - A sessão do web-app sobrevive a recarga, aba nova e endereço aberto direto (cookie `HttpOnly` do token handler, PQ-062, DEC-300). Um contexto novo do navegador (`browser.newContext()`) começa sem sessão.
 

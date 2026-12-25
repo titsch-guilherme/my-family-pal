@@ -9,6 +9,7 @@ export class MemoryTimeline implements TimelineStore {
   readonly #deleted = new Set<string>();
 
   async put(owner: TimelineOwner, entry: TimelineEntry): Promise<void> {
+    if (this.#deleted.has(idOf(owner))) return;
     const kept = this.entries.get(idOf(owner)) ?? new Map<string, TimelineEntry>();
     this.entries.set(idOf(owner), kept.set(`${entry.at}#${entry.id}`, entry));
   }
@@ -21,9 +22,5 @@ export class MemoryTimeline implements TimelineStore {
   async delete(owner: TimelineOwner): Promise<void> {
     this.#deleted.add(idOf(owner));
     this.entries.delete(idOf(owner));
-  }
-
-  async wasDeleted(owner: TimelineOwner): Promise<boolean> {
-    return this.#deleted.has(idOf(owner));
   }
 }
