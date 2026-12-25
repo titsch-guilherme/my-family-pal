@@ -20,7 +20,10 @@ const copying = (writeText: (text: string) => Promise<void>) => {
   return spy;
 };
 
-afterEach(() => configureMemberPreferences(null));
+afterEach(() => {
+  vi.useRealTimers();
+  configureMemberPreferences(null);
+});
 
 describe('RF-IA-CONVERSA-010 Ações que dependem do dispositivo', () => {
   it('[RF-IA-CONVERSA-010] C03 No web-app sem câmera: a resposta não oferece "Abrir leitor" e sugere buscar o alimento pelo nome', async () => {
@@ -59,13 +62,28 @@ describe('RF-IA-CONVERSA-010 Ações que dependem do dispositivo', () => {
     expect(screen.getByText('Não foi possível copiar. Selecione o link e copie manualmente.')).toBeTruthy();
   });
 
-  it('says so when the link cannot be read, and tries again at the next touch', async () => {
+  it('reads again by itself an invite that was just made, before saying that it failed', async () => {
+    vi.useFakeTimers();
     const gateway = await open(new ScriptedGateway(), showing(SHARE));
     await click('Compartilhar convite');
+    expect(gateway.invitesRead).toEqual(['i1']);
+    expect(screen.queryByRole('dialog')).toBeNull();
+    gateway.inviteAnswer = { url: LINK, name: 'Ana', type: 'join', expiresAt: inDays(5) };
+    await act(() => vi.advanceTimersByTimeAsync(2_000));
+    expect(gateway.invitesRead).toEqual(['i1', 'i1']);
+    expect(screen.getByLabelText<HTMLInputElement>('Link do convite').value).toBe(LINK);
+  });
+
+  it('says so when the link cannot be read, and tries again at the next touch', async () => {
+    vi.useFakeTimers();
+    const gateway = await open(new ScriptedGateway(), showing(SHARE));
+    await click('Compartilhar convite');
+    await act(() => vi.advanceTimersByTimeAsync(2_000));
     expect(screen.getByText(/Não foi possível recuperar o link deste convite/)).toBeTruthy();
     await click('Fechar');
     await click('Compartilhar convite');
-    expect(gateway.invitesRead).toEqual(['i1', 'i1']);
+    await act(() => vi.advanceTimersByTimeAsync(2_000));
+    expect(gateway.invitesRead).toEqual(['i1', 'i1', 'i1', 'i1']);
   });
 
   it('waits for the connection', async () => {

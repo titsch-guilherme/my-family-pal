@@ -4,6 +4,7 @@ import { ActionDock, Button, EmptyState, Field, ListItemContent, ListItemIcon, S
 import { Link, useSearchParams } from 'react-router';
 import { addDays, inReach, type BoardContext } from '../../../domain/board.ts';
 import { SEARCH_MAX, SEARCH_MIN, type FoundTask } from '../../../domain/search.ts';
+import { newTaskPath } from './AddTask.tsx';
 import { listText, shortDate } from './format.ts';
 import { Glyph, ICON, taskIcon } from './icons.tsx';
 import './tasks.css';
@@ -68,7 +69,11 @@ export function SearchPage() {
     if (context.data && found.data) {
       if (found.data.length === 0) {
         return (
-          <EmptyState role="status" illustration={<Glyph d={ICON.search} />} title={t.tasks.searchEmpty} />
+          <EmptyState role="status" illustration={<Glyph d={ICON.search} />} title={t.tasks.searchEmpty}
+            {...(context.data.isAdult
+              ? { body: t.tasks.searchCreateBody(asked) }
+              : {})}
+          />
         );
       }
       const family = context.data;
@@ -93,6 +98,15 @@ export function SearchPage() {
     <Screen
       centered
       gap={4}
+      dock={
+        asked.length >= SEARCH_MIN && context.data?.isAdult && found.data?.length === 0 ? (
+          <ActionDock>
+            <Link to={newTaskPath('chore', asked)} className="mfp-button mfp-button--primary mfp-button--lg">
+              {t.tasks.searchCreate(asked)}
+            </Link>
+          </ActionDock>
+        ) : undefined
+      }
       topBar={
         <TopBar
           title={t.tasks.search}

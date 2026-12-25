@@ -1,8 +1,8 @@
 {
   "modulo": "05-backoffice",
-  "sha": "efd9ba479",
-  "base": "c263632469e7080a5f8643716fe8f55a75137a33",
-  "gerado_em": "2026-12-25T00:24:30",
+  "sha": "5b64cb701",
+  "base": "137d220bc4a906bbe44d3792224141a163d1ef45",
+  "gerado_em": "2026-12-25T01:13:39",
   "telas": {
     "Busca": {
       "hash": "9b8e191e457bf4fb",
@@ -70,50 +70,7 @@
           "estados_diferentes": 2
         }
       },
-      "mudou": {
-        "lista": [
-          "medium",
-          "compact",
-          "large",
-          "expanded"
-        ],
-        "editar": [
-          "compact",
-          "expanded",
-          "large",
-          "medium"
-        ],
-        "salvo": [
-          "compact",
-          "medium",
-          "expanded",
-          "large"
-        ],
-        "desativar": [
-          "compact",
-          "medium",
-          "expanded",
-          "large"
-        ],
-        "sugestoes": [
-          "compact",
-          "medium",
-          "expanded",
-          "large"
-        ],
-        "recusar": [
-          "compact",
-          "medium",
-          "expanded",
-          "large"
-        ],
-        "leitura": [
-          "compact",
-          "medium",
-          "expanded",
-          "large"
-        ]
-      }
+      "mudou": {}
     },
     "Entrar": {
       "hash": "ff5fc097ed875b9f",
@@ -249,14 +206,41 @@
           "estados_diferentes": 0
         }
       },
-      "mudou": {
-        "lista": [
-          "compact",
-          "medium",
-          "expanded",
-          "large"
-        ]
-      }
+      "mudou": {}
+    },
+    "MinhaConta": {
+      "hash": "9b28b985ce3a0902",
+      "por_tamanho": {
+        "compact": {
+          "nav": "rail",
+          "paineis": 1,
+          "grade": 1,
+          "dock": "",
+          "estados_diferentes": 0
+        },
+        "medium": {
+          "nav": "rail",
+          "paineis": 1,
+          "grade": 1,
+          "dock": "",
+          "estados_diferentes": 0
+        },
+        "expanded": {
+          "nav": "rail",
+          "paineis": 1,
+          "grade": 1,
+          "dock": "",
+          "estados_diferentes": 0
+        },
+        "large": {
+          "nav": "gaveta",
+          "paineis": 1,
+          "grade": 1,
+          "dock": "",
+          "estados_diferentes": 0
+        }
+      },
+      "mudou": {}
     },
     "Operadores": {
       "hash": "0fde62b8e6c4bebc",
@@ -361,84 +345,15 @@
       "mudou": {}
     }
   },
-  "escopo": {
-    "Catalogo": {
-      "rfs": [
-        "RF-BKO-CATBASE-001",
-        "RF-BKO-CATBASE-005",
-        "RF-BKO-CATBASE-006",
-        "RF-BKO-CATBASE-008"
-      ],
-      "capacidades": [
-        "gestao-de-catalogo-base"
-      ],
-      "telas_sem_mudanca": []
-    },
-    "Lotes": {
-      "rfs": [
-        "RF-BKO-CATBASE-002",
-        "RF-BKO-CATBASE-003",
-        "RF-BKO-CATBASE-004",
-        "RF-BKO-CATBASE-007",
-        "RF-BKO-CATBASE-008"
-      ],
-      "capacidades": [
-        "gestao-de-catalogo-base"
-      ],
-      "telas_sem_mudanca": []
-    }
-  },
-  "achados": [
-    {
-      "checagem": "parcial",
-      "tela": "Catalogo",
-      "detalhe": "`mfp-card` \"Arroz branco cozido Energia 128 kcal / 100 g Proteína 2,5 g Carboidrat…\": saiu em Catalogo: salvo@compact, salvo@expanded, salvo@large, salvo@medium; continua como era em Catalogo: desativar@compact, desativar@expanded, desativar@large, desativar@medium, leitura@compact, leitura@expanded (+6)",
-      "onde": [
-        "Catalogo:desativar@compact",
-        "Catalogo:desativar@expanded",
-        "Catalogo:desativar@large",
-        "Catalogo:desativar@medium",
-        "Catalogo:leitura@compact",
-        "Catalogo:leitura@expanded",
-        "Catalogo:leitura@large",
-        "Catalogo:leitura@medium",
-        "Catalogo:lista@compact",
-        "Catalogo:lista@expanded",
-        "Catalogo:lista@large",
-        "Catalogo:lista@medium"
-      ],
-      "ocorrencias": 12,
-      "bloqueia": false
-    },
-    {
-      "checagem": "parcial",
-      "tela": "Catalogo",
-      "detalhe": "`mfp-text-caption` \"ali_00231 · USDA · versão 4\": saiu em Catalogo: salvo@compact, salvo@expanded, salvo@large, salvo@medium; continua como era em Catalogo: desativar@compact, desativar@expanded, desativar@large, desativar@medium, editar@compact, editar@expanded (+10)",
-      "onde": [
-        "Catalogo:desativar@compact",
-        "Catalogo:desativar@expanded",
-        "Catalogo:desativar@large",
-        "Catalogo:desativar@medium",
-        "Catalogo:editar@compact",
-        "Catalogo:editar@expanded",
-        "Catalogo:editar@large",
-        "Catalogo:editar@medium",
-        "Catalogo:leitura@compact",
-        "Catalogo:leitura@expanded",
-        "Catalogo:leitura@large",
-        "Catalogo:leitura@medium"
-      ],
-      "ocorrencias": 16,
-      "bloqueia": false
-    }
-  ],
+  "escopo": {},
+  "achados": [],
   "aceitos": [],
   "resumo": {
-    "telas": 9,
-    "celulas": 412,
-    "telas_mudadas": 2,
+    "telas": 10,
+    "celulas": 432,
+    "telas_mudadas": 0,
     "bloqueios": 0,
-    "conferir": 2,
+    "conferir": 0,
     "aceitos": 0
   }
 }

@@ -652,10 +652,11 @@ fun MfpMiniAvatar(name: String, tone: Int) {
 
 /**
  * SegmentedControl, filter variant (mfp-segmented): mutually exclusive options on a `bg-subtle` pill; [inline] keeps the
- * natural width instead of filling the row. The navigation variant is [MfpSectionNav].
+ * natural width instead of filling the row; [wrap] breaks a label that does not fit into two lines instead of cutting it
+ * (DEC-1675). The navigation variant is [MfpSectionNav].
  */
 @Composable
-fun MfpSegmentedControl(label: String, options: List<String>, selected: Int, onSelect: (Int) -> Unit, modifier: Modifier = Modifier, inline: Boolean = false) {
+fun MfpSegmentedControl(label: String, options: List<String>, selected: Int, onSelect: (Int) -> Unit, modifier: Modifier = Modifier, inline: Boolean = false, wrap: Boolean = false) {
     val c = MfpTheme.colors
     Row(
         modifier
@@ -674,10 +675,10 @@ fun MfpSegmentedControl(label: String, options: List<String>, selected: Int, onS
                     .clip(CircleShape)
                     .background(if (on) c.actionSecondaryBg else Color.Transparent)
                     .selectable(selected = on, onClick = { onSelect(index) }, role = Role.RadioButton)
-                    .padding(horizontal = 16.dp),
+                    .padding(horizontal = if (wrap) 8.dp else 16.dp),
                 contentAlignment = Alignment.Center,
             ) {
-                Text(text, style = sans(14f, 1.2f, if (on) FontWeight.Bold else FontWeight.Medium), color = if (on) c.actionSecondaryFg else c.textSecondary, maxLines = 1)
+                Text(text, style = sans(14f, 1.2f, if (on) FontWeight.Bold else FontWeight.Medium), color = if (on) c.actionSecondaryFg else c.textSecondary, maxLines = if (wrap) 2 else 1, textAlign = TextAlign.Center)
             }
         }
     }
