@@ -61,6 +61,8 @@ fun TargetsSuggestRoute(memberId: String, viewModel: TargetsSuggestViewModel = h
     // Saved here or in "Ajustar": back to the target, which says it was saved.
     LaunchedEffect(notice) { if (notice == FoodsNotice.TargetsSaved) navigator.back() }
 
+    OnUnitsChange(WeightFormat.pounds) { viewModel.type { it.copy(weight = "", targetWeight = "") } }
+
     val start = (state as? Load.Ready)?.value?.data
     val choices = start?.prefill?.let { SuggestionChoices(it, form) }
     val targetName = choices?.targetKg?.let { stringResource(R.string.goals_default_name_reach, WeightFormat.withUnit(it)) }.orEmpty()

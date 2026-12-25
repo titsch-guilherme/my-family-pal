@@ -181,6 +181,7 @@ struct PlannedMealSheet: View {
                 VStack(alignment: .leading, spacing: MfpSpace.s3) {
                     HStack(alignment: .top, spacing: MfpSpace.s3) {
                         MfpField(T.diaryQuantity, text: line.quantity, error: log.error(l), kind: .decimal)
+                            .frame(width: 120)   // prototype `.sx-qty`: 120 pt, the measure takes the rest
                         PickerField(label: T.nutritionMeasure, value: l.measureId, options: log.measureOptions(l), chevron: false) {
                             if l.swap?.kind == .food { picking = l.id }
                         }

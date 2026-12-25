@@ -21,7 +21,7 @@
     "TELA:MembroPendente": "3cb4674d6ec93e78",
     "TELA:PerfilAdulto": "5f1c77950dd9f3fb",
     "TELA:Preferencias": "418663da94a411b4",
-    "TELA:SobreApp": "191845bd061605be",
+    "TELA:SobreApp": "7309cbfb41878db8",
     "TELA:Termos": "d2379822873cecfa",
     "TELA:TrocarSenha": "9e3cb2a8bf8cd659",
     "TEXTO:about.dataSection": "75fc2cba18c34435",
@@ -505,7 +505,46 @@
     "TEXTO:terms.title": "9eafbb8b9374ed11",
     "TEXTO:terms.version": "fda9b5d4b261fce4",
     "DADOS": "2bdc43ecf004e14d",
-    "ROTEIRO": "14ba2dd52822da28"
+    "ROTEIRO": "e9fddb49cca0165f",
+    "TEXTO:about.offOpenCopyBody": "b8c2e99c481045ad",
+    "TEXTO:about.openDataLink": "78740450c4041c1f"
   },
-  "mudancas": []
+  "mudancas": [
+    {
+      "item": "ROTEIRO",
+      "classe": "decisao",
+      "ref": "DEC-1710",
+      "em": "2026-12-25T19:14:26",
+      "sha": "e10a96711c",
+      "de": "14ba2dd52822da28",
+      "para": "e9fddb49cca0165f"
+    },
+    {
+      "item": "TELA:SobreApp",
+      "classe": "decisao",
+      "ref": "DEC-1710",
+      "em": "2026-12-25T19:14:28",
+      "sha": "e10a96711c",
+      "de": "191845bd061605be",
+      "para": "7309cbfb41878db8"
+    },
+    {
+      "item": "TEXTO:about.offOpenCopyBody",
+      "classe": "decisao",
+      "ref": "DEC-1710",
+      "em": "2026-12-25T19:14:30",
+      "sha": "e10a96711c",
+      "de": "",
+      "para": "b8c2e99c481045ad"
+    },
+    {
+      "item": "TEXTO:about.openDataLink",
+      "classe": "decisao",
+      "ref": "DEC-1710",
+      "em": "2026-12-25T19:14:32",
+      "sha": "e10a96711c",
+      "de": "",
+      "para": "78740450c4041c1f"
+    }
+  ]
 }

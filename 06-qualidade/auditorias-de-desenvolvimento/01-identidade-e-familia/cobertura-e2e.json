@@ -2498,6 +2498,33 @@
       "jornada": "04-sobre-o-app"
     },
     {
+      "rf": "RF-IDF-SOBRE-005",
+      "cenario": "C06",
+      "titulo": "Baixar a cópia aberta",
+      "plataforma": "and",
+      "situacao": "coberto",
+      "jornada": "04-sobre-o-app",
+      "nota": "Confere o parágrafo e o link; o download só existe em prod, depois da carga."
+    },
+    {
+      "rf": "RF-IDF-SOBRE-005",
+      "cenario": "C06",
+      "titulo": "Baixar a cópia aberta",
+      "plataforma": "ios",
+      "situacao": "coberto",
+      "jornada": "04-sobre-o-app",
+      "nota": "Confere o parágrafo e o link; o download só existe em prod, depois da carga."
+    },
+    {
+      "rf": "RF-IDF-SOBRE-005",
+      "cenario": "C06",
+      "titulo": "Baixar a cópia aberta",
+      "plataforma": "web",
+      "situacao": "coberto",
+      "jornada": "04-sobre-o-app",
+      "nota": "Confere o parágrafo e o link; o download só existe em prod, depois da carga."
+    },
+    {
       "rf": "RF-IDF-SOBRE-006",
       "cenario": "C01",
       "titulo": "Perguntas agrupadas por assunto",

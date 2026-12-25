@@ -36,6 +36,17 @@ class RfAliDiario003Test : FoodsScreenTest() {
     }
 
     @Test
+    fun `(RF-ALI-DIARIO-003) C02 Trocar a medida - o ponto do milhar digitado em português é lido como milhar`() {
+        s.add()
+        s.openFood("pão it", "Pão italiano")
+        s.click("Medida")
+        s.clickLast("grama", substring = true)
+        s.type("Quanto?", "1.500")
+        s.clickLast("Registrar")
+        assertEquals(1500.0, s.logged().last().quantity) // never 1.5 g (DEC-2011)
+    }
+
+    @Test
     fun `(RF-ALI-DIARIO-003) C03 Escolher outra refeição`() {
         s.world.now = LocalDateTime.of(2026, 12, 12, 8, 0)
         s.add()

@@ -7,10 +7,10 @@ import { routes } from '@mfp/web-navigation';
 import { useEffect, useRef, useState } from 'react';
 import { useNavigate, useSearchParams } from 'react-router';
 import { useMenuGateway } from '../../../di/menu-dependencies.tsx';
-import { isDate, isPastWeek, MEALS, mondayOf, parseAmount, parseServing, servingOf, weekDays, type FlexibleIngredient, type Meal, type MemberRestrictions, type MenuContext, type MenuMeal, type RecipeInfo, type RecipeOption } from '../../../domain/menu.ts';
+import { isDate, isPastWeek, MEALS, mondayOf, parseServing, servingOf, weekDays, type FlexibleIngredient, type Meal, type MemberRestrictions, type MenuContext, type MenuMeal, type RecipeInfo, type RecipeOption } from '../../../domain/menu.ts';
 import { RESTRICTIONS } from '../../../domain/reference-names.generated.ts';
 import { commandErrorText } from './error-text.ts';
-import { allergenName, dayLong, dietName, ingredientAmount, ingredientQuantity, ingredientUnitName, kcalText, listText, mealInText, mealName, memberName, restrictionName, servingText, storedIngredient, weekdayInText } from './format.ts';
+import { allergenName, dayLong, dietName, ingredientAmount, ingredientQuantity, ingredientUnitName, kcalText, listText, mealInText, mealName, memberName, restrictionName, servingText, typedIngredient, weekdayInText } from './format.ts';
 import { SearchIcon, WARNING_PATH } from './icons.tsx';
 import { Loading, MenuBar } from './MenuBar.tsx';
 import { FamilyMealCard, useMemberUnits } from './menu-view.tsx';
@@ -103,8 +103,7 @@ function MealEditor({ context, menuId, meal, today, back }: { readonly context: 
     i.members.flatMap(({ memberId, amount }) => {
       const text = amountTexts[amountKey(i, memberId)];
       if (text === undefined || text === ingredientQuantity(amount, i.unit)) return [];
-      const typed = parseAmount(text);
-      return [{ memberId, foodId: i.foodId, amount: typed === null ? null : storedIngredient(typed, i.unit) }];
+      return [{ memberId, foodId: i.foodId, amount: typedIngredient(text, i.unit) }];
     }),
   );
   const changedAmounts = amounts.filter((a) => a.amount !== null) as Array<{ memberId: string; foodId: string; amount: number }>;
@@ -278,8 +277,7 @@ function FlexiblePanel(props: { readonly context: MenuContext; readonly ingredie
         const eaten = i.members.map((m) => {
           const shown = ingredientQuantity(m.amount, i.unit);
           const text = texts[amountKey(i, m.memberId)] ?? shown;
-          const typed = parseAmount(text);
-          return { ...m, text, amount: text === shown ? m.amount : typed === null ? null : storedIngredient(typed, i.unit) };
+          return { ...m, text, amount: text === shown ? m.amount : typedIngredient(text, i.unit) };
         });
         return (
           <div key={i.foodId} className="mfp-nutri-stack">
