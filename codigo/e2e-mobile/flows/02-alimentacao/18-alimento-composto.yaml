@@ -314,25 +314,14 @@ onFlowComplete:
             text: "Café com leite"
             below: "Café da manhã"
           direction: DOWN
-      - scrollUntilVisible:
-          element: "Almoço"
-          direction: DOWN
-          centerElement: true
-      - assertNotVisible:
-          text: "Café com leite"
-          below: "Almoço"
-          above: "Lanche da tarde"
+      # Sem receita, o almoço e o jantar ficam sem item: o composto não vai para uma refeição que não foi marcada.
+      - assertNotVisible: "Almoço"
       - scrollUntilVisible:
           element:
             text: "Café com leite"
             below: "Lanche da tarde"
           direction: DOWN
-      - scrollUntilVisible:
-          element: "Jantar"
-          direction: DOWN
-          centerElement: true
-      - assertNotVisible:
-          text: "Café com leite"
-          below: "Jantar"
+      - assertNotVisible: "Almoço"
+      - assertNotVisible: "Jantar"
       - evalScript: ${output.dia = output.dia + 1}
 - takeScreenshot: ${PLAT}-e2e-02-18-cardapio
