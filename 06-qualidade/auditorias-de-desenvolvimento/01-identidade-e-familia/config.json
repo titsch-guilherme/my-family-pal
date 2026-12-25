@@ -528,6 +528,13 @@
       "motivo": "Regra de processo para fonte nova de dados, sem tela própria; Provado por teste de unidade ou de componente, sem estado próprio no protótipo (DEC-210)."
     },
     {
+      "rf": "RF-IDF-SOBRE-005",
+      "criterios": [
+        "C07"
+      ],
+      "motivo": "A versão nova dos produtos do Open Food Facts só chega a prod com o arquivo público já no ar: provado por teste no servico-alimentacao, sem tela."
+    },
+    {
       "rf": "RF-IDF-SOBRE-006",
       "criterios": [
         "C03",
