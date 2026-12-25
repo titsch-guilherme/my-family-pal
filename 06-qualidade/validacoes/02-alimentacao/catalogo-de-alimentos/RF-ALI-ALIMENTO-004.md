@@ -77,8 +77,8 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E1 | 2026-12-13 | `eba8eb4e` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#67; anexos em `06-qualidade/auditorias-de-desenvolvimento/02-alimentacao/_local/` |
 | E2 | 2026-12-13 | `f9f47d5f` | Local (JVM, Gradle) | passou | PR titsch-guilherme/my-family-pal#67; anexos em `06-qualidade/auditorias-de-desenvolvimento/02-alimentacao/_local/` |
 | E3 | 2026-12-24 | `e7d1a53c` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#640: corte do nome da cópia que preserva a parte que diz qual é o alimento (DEC-1562 revista); command-side do `servico-alimentacao`, 311 testes, na nuvem |
-| E4 | 2026-12-25 | `95126e97` | Local (Vitest, nuvem) | passou | Rodada r29 (DEC-1955): medida com quantidade zero ou negativa recusada; `servico-alimentacao`, 423 testes no command-side e 345 no query-side |
-| E5 | 2026-12-25 | `95126e97` | dev (Playwright, web-app publicado) | passou | Jornada web `01-catalogo-de-alimentos`, com a medida zero e a negativa recusadas (DEC-1955) |
+| E4 | 2026-12-25 | `95126e97` | Local (Vitest, nuvem) | passou | PR titsch-guilherme/my-family-pal#775; Rodada r29 (DEC-1955): medida com quantidade zero ou negativa recusada; `servico-alimentacao`, 423 testes no command-side e 345 no query-side |
+| E5 | 2026-12-25 | `95126e97` | dev (Playwright, web-app publicado) | passou | PR titsch-guilherme/my-family-pal#775; Jornada web `01-catalogo-de-alimentos`, com a medida zero e a negativa recusadas (DEC-1955) |
 
 ## 3. RNF verificados junto
 
