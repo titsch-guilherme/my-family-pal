@@ -92,6 +92,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E1 | 2026-12-24 | `255f2bf6a` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#614; anexos em `06-qualidade/auditorias-de-desenvolvimento/02-alimentacao/_local/` |
 | E2 | 2026-12-25 | `c92897a44` | Local (Vitest) | passou | PR do web das receitas (branch `claude/project-thread-lr1tbl`): command-side (409) e query-side (333) do `servico-alimentacao`, módulo `recipes` (61) do web-app, `api-agente` (611); capturas do web refeitas |
 | E3 | 2026-12-25 | `3e07b4dfe` | dev (Playwright, web-app publicado) | passou | Jornada web `18-ingrediente-flexivel`: C01 a C05, contra o web e o serviço de dev |
+| E4 | 2026-12-25 | `ba494b525` | Local (JVM, Gradle) | passou | PR do Android (branch `claude/project-thread-wd46ha`): suíte `app-android/unit-jvm` inteira (2.513) e as 90 capturas das telas de Receitas |
 
 ## 3. RNF verificados junto
 
