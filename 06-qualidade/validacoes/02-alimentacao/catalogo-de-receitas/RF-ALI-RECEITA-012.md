@@ -58,23 +58,23 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 
 | Critério | Componente | Nível | Teste | Onde roda | Execução | Resultado |
 |---|---|---|---|---|---|---|
-| C01 Marcar como flexível | and | N/A | N/A — sem código ainda: o teste entra no PR da plataforma que implementar | — | — | — |
+| C01 Marcar como flexível | and | unidade | `codigo/apps/app-android/feature/recipes/src/test/kotlin/com/myfamilypal/feature/recipes/RfAliReceita012Test.kt` | Local (JVM, Gradle) | E4 | passou |
 | C01 Marcar como flexível | ios | N/A | N/A — sem código ainda: o teste entra no PR da plataforma que implementar | — | — | — |
 | C01 Marcar como flexível | web | mockado | `codigo/apps/web-app/modules/recipes/tests/rf-ali-receita-012.test.tsx` | Local (Vitest) | E2 | passou |
-| C02 Ingrediente novo vem fixo | and | N/A | N/A — sem código ainda: o teste entra no PR da plataforma que implementar | — | — | — |
+| C02 Ingrediente novo vem fixo | and | unidade | `codigo/apps/app-android/feature/recipes/src/test/kotlin/com/myfamilypal/feature/recipes/RfAliReceita012Test.kt` | Local (JVM, Gradle) | E4 | passou |
 | C02 Ingrediente novo vem fixo | ios | N/A | N/A — sem código ainda: o teste entra no PR da plataforma que implementar | — | — | — |
 | C02 Ingrediente novo vem fixo | web | mockado | `codigo/apps/web-app/modules/recipes/tests/rf-ali-receita-012.test.tsx` | Local (Vitest) | E2 | passou |
-| C03 Desmarcar | and | N/A | N/A — sem código ainda: o teste entra no PR da plataforma que implementar | — | — | — |
+| C03 Desmarcar | and | unidade | `codigo/apps/app-android/feature/recipes/src/test/kotlin/com/myfamilypal/feature/recipes/RfAliReceita012Test.kt` | Local (JVM, Gradle) | E4 | passou |
 | C03 Desmarcar | ios | N/A | N/A — sem código ainda: o teste entra no PR da plataforma que implementar | — | — | — |
 | C03 Desmarcar | web | mockado | `codigo/apps/web-app/modules/recipes/tests/rf-ali-receita-012.test.tsx` | Local (Vitest) | E2 | passou |
-| C04 Ingrediente sem calorias | and | N/A | N/A — sem código ainda: o teste entra no PR da plataforma que implementar | — | — | — |
+| C04 Ingrediente sem calorias | and | unidade | `codigo/apps/app-android/feature/recipes/src/test/kotlin/com/myfamilypal/feature/recipes/RfAliReceita012Test.kt` | Local (JVM, Gradle) | E4 | passou |
 | C04 Ingrediente sem calorias | ios | N/A | N/A — sem código ainda: o teste entra no PR da plataforma que implementar | — | — | — |
 | C04 Ingrediente sem calorias | web | mockado | `codigo/apps/web-app/modules/recipes/tests/rf-ali-receita-012.test.tsx` | Local (Vitest) | E2 | passou |
-| C05 Cardápio que já existe | and | N/A | N/A — sem código ainda: o teste entra no PR da plataforma que implementar | — | — | — |
+| C05 Cardápio que já existe | and | N/A | N/A — regra do serviço, provada em `ali`; no aplicativo entra na jornada Maestro do ingrediente flexível | — | — | — |
 | C05 Cardápio que já existe | ios | N/A | N/A — sem código ainda: o teste entra no PR da plataforma que implementar | — | — | — |
 | C05 Cardápio que já existe | web | E2E caixa preta (Playwright, contra dev) | `codigo/e2e-web/journeys/02-alimentacao/18-ingrediente-flexivel.spec.mjs` | dev | E3 | passou |
 | C06 Receita trazida do app | ali | unitário (Vitest) | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-receita-012.test.ts` | Local (Vitest) | E2 | passou |
-| C06 Receita trazida do app | and | N/A | N/A — sem código ainda: o teste entra no PR da plataforma que implementar | — | — | — |
+| C06 Receita trazida do app | and | N/A | N/A — regra do serviço, provada em `ali`; no aplicativo entra na jornada Maestro das receitas do app | — | — | — |
 | C06 Receita trazida do app | ios | N/A | N/A — sem código ainda: o teste entra no PR da plataforma que implementar | — | — | — |
 | C06 Receita trazida do app | web | N/A | N/A — regra do serviço, provada em `ali`; no web entra na jornada E2E depois do merge em dev (DEC-673) | — | — | — |
 | C01 Marcar como flexível | ali | unitário (Vitest) | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-receita-012.test.ts` | Local (Vitest) | E2 | passou |
@@ -92,6 +92,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E1 | 2026-12-24 | `255f2bf6a` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#614; anexos em `06-qualidade/auditorias-de-desenvolvimento/02-alimentacao/_local/` |
 | E2 | 2026-12-25 | `c92897a44` | Local (Vitest) | passou | PR do web das receitas (branch `claude/project-thread-lr1tbl`): command-side (409) e query-side (333) do `servico-alimentacao`, módulo `recipes` (61) do web-app, `api-agente` (611); capturas do web refeitas |
 | E3 | 2026-12-25 | `3e07b4dfe` | dev (Playwright, web-app publicado) | passou | Jornada web `18-ingrediente-flexivel`: C01 a C05, contra o web e o serviço de dev |
+| E4 | 2026-12-25 | `b3592999c` | Local (JVM, Gradle) | passou | PR do Android (branch `claude/project-thread-wd46ha`): suíte `app-android/unit-jvm` inteira (2.524) e as 78 capturas das telas de Receitas |
 
 ## 3. RNF verificados junto
 

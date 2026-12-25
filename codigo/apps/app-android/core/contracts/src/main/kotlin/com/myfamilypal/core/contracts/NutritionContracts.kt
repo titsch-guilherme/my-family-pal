@@ -323,6 +323,7 @@ data class RecipeIngredientDto(
     val baseAmount: Double? = null,
     val baseUnit: String? = null,
     val allergens: List<String>? = null,
+    val flexible: Boolean? = null,
 )
 
 @Serializable
@@ -343,7 +344,7 @@ data class RecipeDetailDto(
     val menuWeeks: List<String>? = null,
 )
 
-@Serializable data class IngredientInputDto(val foodId: String, val measureId: String, val quantity: Double)
+@Serializable data class IngredientInputDto(val foodId: String, val measureId: String, val quantity: Double, val flexible: Boolean? = null)
 
 @Serializable
 data class CreateRecipeBody(

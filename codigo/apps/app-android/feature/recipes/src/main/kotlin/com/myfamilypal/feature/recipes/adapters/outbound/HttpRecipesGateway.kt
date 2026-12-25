@@ -111,14 +111,14 @@ class HttpRecipesGateway @Inject constructor(private val api: ApiClient, private
         nutrition.query<RecipeDetailDto>(N.getRecipe, mapOf("familyId" to familyId, "recipeId" to recipeId)).map { it.toDomain() }
 
     override suspend fun createRecipe(familyId: String, input: RecipeInput): MfpResult<String> {
-        val body = CreateRecipeBody(familyId, input.name, input.servings, input.meals.map { it.wire }, input.ingredients.map { IngredientInputDto(it.foodId, it.measureId, it.quantity) }, input.instructions, input.prepMinutes, appLocale())
+        val body = CreateRecipeBody(familyId, input.name, input.servings, input.meals.map { it.wire }, input.ingredients.map { IngredientInputDto(it.foodId, it.measureId, it.quantity, it.flexible) }, input.instructions, input.prepMinutes, appLocale())
         return nutrition.command<CreateRecipeBody, CommandResult<RecipeIdResult>>(N.createRecipe, body).map { it.result.recipeId }
     }
 
     override suspend fun updateRecipe(familyId: String, recipeId: String, input: RecipeInput): MfpResult<Unit> {
         val body = UpdateRecipeBody(
             familyId, recipeId, input.name, input.servings, input.meals.map { it.wire },
-            input.ingredients.map { IngredientInputDto(it.foodId, it.measureId, it.quantity) },
+            input.ingredients.map { IngredientInputDto(it.foodId, it.measureId, it.quantity, it.flexible) },
             // An emptied text is sent as "" so the service clears it.
             input.instructions.orEmpty(), input.prepMinutes, appLocale(),
         )
@@ -169,7 +169,7 @@ private fun MacrosDto.toDomain() = Macros(kcal, proteinG, carbsG, fatG)
 private fun meals(list: List<String>?) = list.orEmpty().mapNotNull { Meal.of(it) }
 
 private fun RecipeIngredientDto.toDomain() =
-    RecipeIngredient(foodId, name, quantity, values.toDomain(), measureId, measureName, baseAmount, baseUnit == "mL", allergens.orEmpty())
+    RecipeIngredient(foodId, name, quantity, values.toDomain(), measureId, measureName, baseAmount, baseUnit == "mL", allergens.orEmpty(), flexible == true)
 
 private fun RecipeDetailDto.toDomain() = RecipeDetail(
     recipeId = recipeId,
