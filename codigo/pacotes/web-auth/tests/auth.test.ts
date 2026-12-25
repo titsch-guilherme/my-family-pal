@@ -68,6 +68,13 @@ describe('PKCE', () => {
     expect(authorize.searchParams.get('prompt')).toBe('login');
     expect(authorize.searchParams.get('identity_provider')).toBe('Google');
   });
+
+  it('[RF-BKO-ACESSO-002] C01 opens the page that registers a passkey, which comes back like a sign-in', () => {
+    const params = { authority: 'https://operators.example.com', clientId: 'dashboard', redirectUri: 'https://admin.example.com/auth/callback', scopes: ['openid'], state: 's', codeChallenge: 'c' };
+    const url = new URL(buildAuthorizeUrl({ ...params, addPasskey: true }));
+    expect(url.pathname).toBe('/passkeys/add');
+    expect(url.search).toBe(new URL(buildAuthorizeUrl(params)).search);
+  });
 });
 
 describe('in-memory session', () => {
@@ -249,6 +256,26 @@ describe('RF-IDF-AUTH-006 sessão do web-app entre cargas da página (token hand
     const offline = createCognitoSessionProvider({ ...base, transientStorage: memoryStorage(), navigate: () => {}, fetch: vi.fn<typeof fetch>(async () => { throw new TypeError('offline'); }) });
     await offline.initialize();
     expect(offline.getSnapshot().status).toBe('anonymous');
+  });
+
+  it('[RF-BKO-ACESSO-002] C01 a passkey registered with the session alive comes back without a code, and the session goes on', async () => {
+    const fetchMock = vi.fn<typeof fetch>(async () => tokens('Bia'));
+    const provider = createCognitoSessionProvider({ ...base, transientStorage: memoryStorage(), navigate: () => {}, fetch: fetchMock });
+    await provider.signIn({ returnTo: '/operators', addPasskey: true });
+    expect(await provider.handleRedirectCallback(base.redirectUri)).toEqual({ returnTo: '/operators' });
+    expect(provider.getSnapshot().session?.user.name).toBe('Bia');
+    expect(String(fetchMock.mock.calls[0]![0])).toBe(`${base.tokenHandlerUrl}/refresh`);
+    // The dashboard has no handler: the live session at Cognito gives a code at once.
+    const navigate = vi.fn<(url: string) => void>();
+    const { tokenHandlerUrl: _none, ...inMemory } = base;
+    const dashboard = createCognitoSessionProvider({ ...inMemory, transientStorage: memoryStorage(), navigate });
+    await dashboard.signIn({ returnTo: '/operators', addPasskey: true });
+    void dashboard.handleRedirectCallback(`${base.redirectUri}?result=success`);
+    await vi.waitFor(() => expect(navigate).toHaveBeenCalledTimes(2));
+    expect(navigate.mock.calls.map(([url]) => new URL(url).pathname)).toEqual(['/passkeys/add', '/oauth2/authorize']);
+    // Any other callback without a code is still refused.
+    await provider.signIn({ returnTo: '/operators' });
+    await expect(provider.handleRedirectCallback(base.redirectUri)).rejects.toMatchObject({ code: 'state-mismatch' });
   });
 
   it('[RF-IDF-AUTH-006] C01 the callback exchanges the code through the handler; the refresh token never reaches JS', async () => {

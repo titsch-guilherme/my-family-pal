@@ -1,0 +1,27 @@
+{
+  "formato": "mfp-revisao/1",
+  "modulo": "05-backoffice",
+  "rodada": "2026-12-24-r17",
+  "gerado_em": "2026-12-24T14:04:12",
+  "exportado_em": "2026-12-24T14:03:22Z",
+  "revisor": "Coordenador do projeto, por delegação do Guilherme",
+  "comentario_geral": "Aprovado pelo coordenador do projeto em 2026-12-24 14:03 UTC, por delegação do Guilherme (chat do projeto, 13:38 UTC: \"siga com todas as aprovações por mim\"). A revisar pelo Guilherme.",
+  "itens": {
+    "ART:catalogo-de-textos": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "2e78518035d87446",
+      "tipo": "ART",
+      "id": "ART-TEXTOS",
+      "titulo": "Catálogo de textos dos apps"
+    },
+    "TELA:backoffice/Entrar": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "03b941141e331257",
+      "tipo": "TELA",
+      "id": "backoffice/Entrar",
+      "titulo": "1. Entrar no backoffice"
+    }
+  }
+}

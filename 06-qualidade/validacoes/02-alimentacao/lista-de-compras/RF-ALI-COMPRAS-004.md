@@ -58,27 +58,27 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C01 Adicionar vários itens seguidos | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-compras-004.test.ts` | Local (Vitest) | E1 | passou |
 | C01 Adicionar vários itens seguidos | and | N/A | N/A — sem código ainda: o teste entra no PR da plataforma que implementar | — | — | — |
 | C01 Adicionar vários itens seguidos | ios | N/A | N/A — sem código ainda: o teste entra no PR da plataforma que implementar | — | — | — |
-| C01 Adicionar vários itens seguidos | web | mockado | `codigo/apps/web-app/modules/menu/tests/rf-ali-compras-004.test.tsx` | Local (Vitest) | E2 | passou |
+| C01 Adicionar vários itens seguidos | web | mockado | `codigo/apps/web-app/modules/menu/tests/rf-ali-compras-004.test.tsx` | Local (Vitest) | E4 | passou |
 | C02 Texto vazio | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-compras-004.test.ts` | Local (Vitest) | E1 | passou |
 | C02 Texto vazio | and | N/A | N/A — sem código ainda: o teste entra no PR da plataforma que implementar | — | — | — |
 | C02 Texto vazio | ios | N/A | N/A — sem código ainda: o teste entra no PR da plataforma que implementar | — | — | — |
-| C02 Texto vazio | web | mockado | `codigo/apps/web-app/modules/menu/tests/rf-ali-compras-004.test.tsx` | Local (Vitest) | E2 | passou |
+| C02 Texto vazio | web | mockado | `codigo/apps/web-app/modules/menu/tests/rf-ali-compras-004.test.tsx` | Local (Vitest) | E4 | passou |
 | C03 Editar um item escrito | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-compras-004.test.ts` | Local (Vitest) | E1 | passou |
 | C03 Editar um item escrito | and | N/A | N/A — sem código ainda: o teste entra no PR da plataforma que implementar | — | — | — |
 | C03 Editar um item escrito | ios | N/A | N/A — sem código ainda: o teste entra no PR da plataforma que implementar | — | — | — |
-| C03 Editar um item escrito | web | mockado | `codigo/apps/web-app/modules/menu/tests/rf-ali-compras-004.test.tsx` | Local (Vitest) | E2 | passou |
+| C03 Editar um item escrito | web | mockado | `codigo/apps/web-app/modules/menu/tests/rf-ali-compras-004.test.tsx` | Local (Vitest) | E4 | passou |
 | C04 Editar um item do cardápio | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-compras-004.test.ts` | Local (Vitest) | E1 | passou |
 | C04 Editar um item do cardápio | and | N/A | N/A — sem código ainda: o teste entra no PR da plataforma que implementar | — | — | — |
 | C04 Editar um item do cardápio | ios | N/A | N/A — sem código ainda: o teste entra no PR da plataforma que implementar | — | — | — |
-| C04 Editar um item do cardápio | web | mockado | `codigo/apps/web-app/modules/menu/tests/rf-ali-compras-004.test.tsx` | Local (Vitest) | E2 | passou |
+| C04 Editar um item do cardápio | web | mockado | `codigo/apps/web-app/modules/menu/tests/rf-ali-compras-004.test.tsx` | Local (Vitest) | E4 | passou |
 | C05 Remover e desfazer | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-compras-004.test.ts` | Local (Vitest) | E1 | passou |
 | C05 Remover e desfazer | and | N/A | N/A — sem código ainda: o teste entra no PR da plataforma que implementar | — | — | — |
 | C05 Remover e desfazer | ios | N/A | N/A — sem código ainda: o teste entra no PR da plataforma que implementar | — | — | — |
-| C05 Remover e desfazer | web | mockado | `codigo/apps/web-app/modules/menu/tests/rf-ali-compras-004.test.tsx` | Local (Vitest) | E2 | passou |
+| C05 Remover e desfazer | web | mockado | `codigo/apps/web-app/modules/menu/tests/rf-ali-compras-004.test.tsx` | Local (Vitest) | E4 | passou |
 | C06 Lista no limite | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-compras-004.test.ts` | Local (Vitest) | E1 | passou |
 | C06 Lista no limite | and | N/A | N/A — sem código ainda: o teste entra no PR da plataforma que implementar | — | — | — |
 | C06 Lista no limite | ios | N/A | N/A — sem código ainda: o teste entra no PR da plataforma que implementar | — | — | — |
-| C06 Lista no limite | web | mockado | `codigo/apps/web-app/modules/menu/tests/rf-ali-compras-004.test.tsx` | Local (Vitest) | E2 | passou |
+| C06 Lista no limite | web | mockado | `codigo/apps/web-app/modules/menu/tests/rf-ali-compras-004.test.tsx` | Local (Vitest) | E4 | passou |
 
 ## 2. Execuções
 
@@ -88,6 +88,9 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 |---|---|---|---|---|---|
 | E1 | 2026-12-24 | `0289b969` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#475; `command-side` 214 de 214 e `query-side` 190 de 190 |
 | E2 | 2026-12-24 | `0793f8e7` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#475; módulo `menu` do web-app 84 de 84 |
+| E3 | 2026-12-24 | `40ab6e4d` | dev | passou | PR titsch-guilherme/my-family-pal#634; site e API de dev (entrega `a7b552f0`): jornada web `14-lista-de-compras` passou inteira, com os casos E2E deste RF no web |
+| E4 | 2026-12-24 | `40ab6e4d` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#634; módulo `menu` do web-app 97 de 97 |
+| E5 | 2026-12-25 | `b6611159` | dev | passou | PR titsch-guilherme/my-family-pal#634; suíte web do 02 no site de dev (entrega `d619c775`), 15 de 15, com a jornada `14-lista-de-compras` |
 
 ## 3. RNF verificados junto
 
