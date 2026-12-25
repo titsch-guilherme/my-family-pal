@@ -1,0 +1,148 @@
+appId: ${APP_ID}
+name: "[RF-ALI-MACRO-013] 25 alimentos do dia a dia"
+tags:
+  - 02-alimentacao
+  - and
+onFlowComplete:
+  - runScript: ../../scripts/limpeza.js
+---
+# Jornada 25 — Os alimentos do dia a dia (módulo 02, Android). Caixa preta contra dev (ADR-0066): uma conta de teste vazia
+# cria a família com a dependente Lia, define a própria meta, marca dois alimentos do dia a dia, tira um deles e vê que a
+# Lia, sem meta, não tem essa opção. Nada é simulado. Porte da jornada web 02/16.
+#
+# Cobre (requisito · caso), como registra a matriz de cobertura do módulo:
+#   RF-ALI-MACRO-013 · C01 e C03
+# Fora desta lista: o desconto no cardápio (C02 e a segunda parte do C04), que é conta do serviço e a jornada web confere, e
+# o alimento composto (RF-ALI-ALIMENTO-018 C04), pelo mesmo motivo.
+
+# Pré-voo: conta de teste vazia; entra, aceita os termos, cria a família e acrescenta a dependente Lia.
+- runScript:
+    file: ../../scripts/pre-voo.js
+    env:
+      NOME: "Guilherme Teste"
+- runFlow: ../../subflows/abrir-app.yaml
+- runFlow:
+    file: ../../subflows/entrar-conta-de-teste.yaml
+    env:
+      EMAIL: ${output.conta.email}
+      SENHA: ${output.conta.senha}
+- extendedWaitUntil:
+    visible: "Aceitar e criar conta"
+    timeout: 30000
+- tapOn: "Aceitar e criar conta"
+- extendedWaitUntil:
+    visible: "Criar família"
+    timeout: 30000
+- tapOn: "Criar família"
+- extendedWaitUntil:
+    visible: "Alimentação"
+    timeout: 30000
+- tapOn: "Família"
+- extendedWaitUntil:
+    visible: "Adicionar membro"
+    timeout: 15000
+- runFlow:
+    file: ../../subflows/adicionar-dependente.yaml
+    env:
+      NOME: "Lia"
+- runFlow: ../../subflows/voltar.yaml
+- extendedWaitUntil:
+    visible: "Alimentação"
+    timeout: 15000
+- tapOn: "Alimentação"
+- tapOn: "Diário"
+
+# Sem meta, a tela da meta não oferece os alimentos do dia a dia; com ela, sim (C03 pelo lado de quem tem conta).
+- extendedWaitUntil:
+    visible: "Definir meta"
+    timeout: 30000
+- tapOn: "Definir meta"
+- extendedWaitUntil:
+    visible: "Você ainda não tem meta"
+    timeout: 20000
+- assertNotVisible: "Alimentos do dia a dia.*"
+- tapOn: "Definir em gramas"
+- extendedWaitUntil:
+    visible: "Alterar meta"
+    timeout: 15000
+- runFlow:
+    file: ../../subflows/preencher-numero.yaml
+    env:
+      CAMPO: "Carboidrato, g"
+      VALOR: "275"
+- runFlow:
+    file: ../../subflows/preencher-numero.yaml
+    env:
+      CAMPO: "Proteína, g"
+      VALOR: "110"
+- runFlow:
+    file: ../../subflows/preencher-numero.yaml
+    env:
+      CAMPO: "Gordura, g"
+      VALOR: "73"
+- tapOn: "Salvar"
+- extendedWaitUntil:
+    visible: "Meta diária"
+    timeout: 20000
+
+# Dois alimentos: a lista mostra a quantidade e as calorias, e a meta mostra quantos são e o total por dia (C01).
+- scrollUntilVisible:
+    element: "Alimentos do dia a dia.*"
+    direction: DOWN
+    timeout: 40000
+- tapOn: "Alimentos do dia a dia.*"
+- runFlow:
+    file: ../../subflows/marcar-alimento-do-dia-a-dia.yaml
+    env:
+      BUSCA: "iogurte natural desnatado"
+      ALIMENTO: "Iogurte, natural, desnatado"
+      GRAMAS: "200"
+- assertVisible: ".*200 g · 100 kcal.*"
+- assertVisible: "100.*kcal por dia.*"
+- runFlow:
+    file: ../../subflows/marcar-alimento-do-dia-a-dia.yaml
+    env:
+      BUSCA: "banana"
+      ALIMENTO: "Bananas, cruas"
+      GRAMAS: "100"
+- assertVisible: "Tirar Iogurte, natural, desnatado"
+- runFlow: ../../subflows/voltar.yaml
+- scrollUntilVisible:
+    element: ".*2 alimentos · .* kcal por dia.*"
+    direction: DOWN
+    timeout: 40000
+
+# Tirar um deles: some da lista, e o total volta ao do outro.
+- tapOn: ".*2 alimentos · .* kcal por dia.*"
+- extendedWaitUntil:
+    visible: "Tirar Bananas, cruas"
+    timeout: 20000
+- tapOn: "Tirar Bananas, cruas"
+- extendedWaitUntil:
+    notVisible: "Tirar Bananas, cruas"
+    timeout: 20000
+- assertVisible: "Tirar Iogurte, natural, desnatado"
+- runFlow: ../../subflows/voltar.yaml
+- scrollUntilVisible:
+    element: ".*1 alimento · 100 kcal por dia.*"
+    direction: DOWN
+    timeout: 40000
+- runFlow: ../../subflows/voltar.yaml
+
+# A Lia não tem meta: a tela dela não oferece alimentos do dia a dia (C03).
+- extendedWaitUntil:
+    visible: "Resumo do dia"
+    timeout: 20000
+- scrollUntilVisible:
+    element: "Lia"
+    direction: UP
+- tapOn: "Lia"
+- extendedWaitUntil:
+    visible: "Definir meta"
+    timeout: 20000
+- tapOn: "Definir meta"
+- extendedWaitUntil:
+    visible: "Alterar.*meta.*|.*ainda não tem meta.*"
+    timeout: 20000
+- waitForAnimationToEnd
+- assertNotVisible: "Alimentos do dia a dia.*"

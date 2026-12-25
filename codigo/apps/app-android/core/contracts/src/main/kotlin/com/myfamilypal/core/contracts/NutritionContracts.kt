@@ -64,6 +64,8 @@ data class FoodDetailDto(
     val notForDiets: List<String>? = null,
     val verified: Boolean = false,
     val barcode: String? = null,
+    /** `open-food-facts` when the food, or the item it was copied from, came from there (RN-ALI-ALIMENTO-022). */
+    val dataSource: String? = null,
     val createdBy: String? = null,
     val createdAt: String? = null,
     /** Meals where the generated menu may use the food (RF-ALI-ALIMENTO-019), in the day's order. */
@@ -375,6 +377,34 @@ data class UpdateRecipeBody(
 @Serializable data class RecipeRefBody(val familyId: String, val recipeId: String)
 @Serializable data class RecipeIdResult(val recipeId: String)
 
+/** A recipe of the app (base recipe catalog); [familyRecipeId] is the family's copy, while there is one (RF-ALI-RECEITA-010). */
+@Serializable
+data class BaseRecipeItemDto(
+    val baseRecipeId: String,
+    val name: String,
+    val perServing: MacrosDto,
+    val servings: Int,
+    val meals: List<String> = emptyList(),
+    val allergens: List<String>? = null,
+    val familyRecipeId: String? = null,
+)
+
+@Serializable data class BaseRecipePageDto(val items: List<BaseRecipeItemDto> = emptyList(), val nextCursor: String? = null)
+
+@Serializable
+data class BaseRecipeDetailDto(
+    val baseRecipeId: String,
+    val name: String,
+    val servings: Int,
+    val meals: List<String> = emptyList(),
+    val ingredients: List<RecipeIngredientDto> = emptyList(),
+    val perServing: MacrosDto,
+    val allergens: List<String>? = null,
+    val familyRecipeId: String? = null,
+)
+
+@Serializable data class AddRecipeToFamilyBody(val familyId: String, val baseRecipeId: String, val locale: String? = null)
+
 // ------------------------------------------------------------------------------------------------- menu
 
 @Serializable data class MenuServingDto(val memberId: String, val servings: Double, val manual: Boolean? = null)
@@ -470,6 +500,9 @@ object NutritionContracts {
     val createRecipe = c("CreateRecipe")
     val updateRecipe = c("UpdateRecipe")
     val deleteRecipe = c("DeleteRecipe")
+    val searchBaseRecipes = q("SearchBaseRecipes")
+    val getBaseRecipe = q("GetBaseRecipe")
+    val addRecipeToFamily = c("AddRecipeToFamily")
 
     val getWeeklyMenu = q("GetWeeklyMenu")
     val generateWeeklyMenu = c("GenerateWeeklyMenu")

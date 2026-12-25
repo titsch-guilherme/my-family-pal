@@ -1964,7 +1964,8 @@
       "cenario": "C01",
       "titulo": "Fonte do produto no detalhe",
       "plataforma": "and",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "27-produto-de-marca"
     },
     {
       "rf": "RF-ALI-ALIMENTO-020",
@@ -1986,7 +1987,8 @@
       "cenario": "C02",
       "titulo": "A cópia da família mantém a fonte",
       "plataforma": "and",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "27-produto-de-marca"
     },
     {
       "rf": "RF-ALI-ALIMENTO-020",
@@ -2008,7 +2010,8 @@
       "cenario": "C03",
       "titulo": "Alérgenos que a fonte não informa",
       "plataforma": "and",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "27-produto-de-marca"
     },
     {
       "rf": "RF-ALI-ALIMENTO-020",
@@ -2487,7 +2490,8 @@
       "cenario": "C01",
       "titulo": "Ver as receitas do app",
       "plataforma": "and",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "26-receitas-do-app"
     },
     {
       "rf": "RF-ALI-RECEITA-010",
@@ -2509,7 +2513,8 @@
       "cenario": "C02",
       "titulo": "Ver uma receita do app",
       "plataforma": "and",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "26-receitas-do-app"
     },
     {
       "rf": "RF-ALI-RECEITA-010",
@@ -2531,7 +2536,8 @@
       "cenario": "C03",
       "titulo": "Adicionar à família",
       "plataforma": "and",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "26-receitas-do-app"
     },
     {
       "rf": "RF-ALI-RECEITA-010",
@@ -4925,7 +4931,8 @@
       "cenario": "C02",
       "titulo": "Usar a sugestão",
       "plataforma": "and",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "08-meta-sugerida"
     },
     {
       "rf": "RF-ALI-MACRO-010",
@@ -4947,7 +4954,8 @@
       "cenario": "C03",
       "titulo": "Objetivo de peso já existe",
       "plataforma": "and",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "08-meta-sugerida"
     },
     {
       "rf": "RF-ALI-MACRO-010",
@@ -4969,7 +4977,8 @@
       "cenario": "C04",
       "titulo": "Gasto em repouso informado (decidido em 2026-12-12, revisão r01 do 02, ALI-P-15)",
       "plataforma": "and",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "08-meta-sugerida"
     },
     {
       "rf": "RF-ALI-MACRO-010",
@@ -4991,7 +5000,8 @@
       "cenario": "C05",
       "titulo": "Ritmos aceitos",
       "plataforma": "and",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "08-meta-sugerida"
     },
     {
       "rf": "RF-ALI-MACRO-010",
@@ -5013,7 +5023,8 @@
       "cenario": "C06",
       "titulo": "Manter o peso",
       "plataforma": "and",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "08-meta-sugerida"
     },
     {
       "rf": "RF-ALI-MACRO-010",
@@ -5057,7 +5068,8 @@
       "cenario": "C08",
       "titulo": "Falta altura, sexo ou idade",
       "plataforma": "and",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "08-meta-sugerida"
     },
     {
       "rf": "RF-ALI-MACRO-010",
@@ -5190,7 +5202,8 @@
       "cenario": "C01",
       "titulo": "Marcar um alimento do dia a dia",
       "plataforma": "and",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "25-alimentos-do-dia-a-dia"
     },
     {
       "rf": "RF-ALI-MACRO-013",
@@ -5234,7 +5247,8 @@
       "cenario": "C03",
       "titulo": "Membro sem meta",
       "plataforma": "and",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "25-alimentos-do-dia-a-dia"
     },
     {
       "rf": "RF-ALI-MACRO-013",

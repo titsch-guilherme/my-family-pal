@@ -1,0 +1,34 @@
+appId: ${APP_ID}
+name: "marcar um alimento do dia a dia"
+---
+# Na tela "Alimentos do dia a dia": busca o alimento, informa a quantidade em gramas e volta à lista.
+# env: BUSCA (o texto digitado), ALIMENTO (o nome na lista, em regex) e GRAMAS.
+- scrollUntilVisible:
+    element: "Adicionar alimento"
+    direction: DOWN
+- tapOn: "Adicionar alimento"
+- extendedWaitUntil:
+    visible: "Buscar alimento"
+    timeout: 15000
+- tapOn: "Buscar alimento"
+- inputText: ${BUSCA}
+- runFlow: fechar-teclado.yaml
+- scrollUntilVisible:
+    element: ${ALIMENTO}
+    direction: DOWN
+    timeout: 30000
+- tapOn: ${ALIMENTO}
+- extendedWaitUntil:
+    visible: "Quanto\\?"
+    timeout: 15000
+- runFlow: escolher-gramas.yaml
+- runFlow:
+    file: tocar-campo.yaml
+    env:
+      CAMPO: "Quanto\\?"
+- inputText: ${GRAMAS}
+- runFlow: fechar-teclado.yaml
+- tapOn: "Adicionar"
+- extendedWaitUntil:
+    visible: "Tirar ${ALIMENTO}"
+    timeout: 20000

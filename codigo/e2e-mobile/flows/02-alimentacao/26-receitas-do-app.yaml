@@ -1,0 +1,111 @@
+appId: ${APP_ID}
+name: "[RF-ALI-RECEITA-010] 26 receitas do app"
+tags:
+  - 02-alimentacao
+  - and
+onFlowComplete:
+  - runScript: ../../scripts/limpeza.js
+---
+# Jornada 26 — As receitas do app (módulo 02, Android). Caixa preta contra dev (ADR-0066): uma conta de teste vazia cria a
+# família, chega às receitas que o deploy carregou pela tela Receitas vazia, filtra, lê uma e a adiciona à família. Nada é
+# simulado. Porte da jornada web 02/17.
+#
+# Cobre (requisito · caso), como registra a matriz de cobertura do módulo:
+#   RF-ALI-RECEITA-010 · C01, C02 e C03
+# As receitas são as da carga (RF-ALI-RECEITA-011), a mesma em dev e em prod.
+
+# Pré-voo: conta de teste vazia; entra, aceita os termos e cria a família.
+- runScript:
+    file: ../../scripts/pre-voo.js
+    env:
+      NOME: "Guilherme Teste"
+- runFlow: ../../subflows/abrir-app.yaml
+- runFlow:
+    file: ../../subflows/entrar-conta-de-teste.yaml
+    env:
+      EMAIL: ${output.conta.email}
+      SENHA: ${output.conta.senha}
+- extendedWaitUntil:
+    visible: "Aceitar e criar conta"
+    timeout: 30000
+- tapOn: "Aceitar e criar conta"
+- extendedWaitUntil:
+    visible: "Criar família"
+    timeout: 30000
+- tapOn: "Criar família"
+- extendedWaitUntil:
+    visible: "Alimentação"
+    timeout: 30000
+- tapOn: "Alimentação"
+- tapOn: "Receitas"
+- extendedWaitUntil:
+    visible: "Nenhuma receita ainda"
+    timeout: 30000
+
+# Pela lista vazia, as receitas do app com rendimento, calorias, refeições e macros; o filtro da refeição vale junto (C01).
+- tapOn: "Ver receitas do app"
+- extendedWaitUntil:
+    visible: "Receitas prontas do app\\. Adicione à família para usar no cardápio e editar\\."
+    timeout: 20000
+- tapOn: "Café da manhã"
+- scrollUntilVisible:
+    element: "Cuscuz de milho com manteiga"
+    direction: DOWN
+    timeout: 40000
+- assertNotVisible: "Feijão caseiro"
+- scrollUntilVisible:
+    element: "Almoço e jantar"
+    direction: UP
+    timeout: 40000
+- tapOn: "Almoço e jantar"
+- scrollUntilVisible:
+    element: "Feijão caseiro"
+    direction: DOWN
+    timeout: 40000
+- assertVisible: "7 porções · \\d+ kcal por porção"
+- assertVisible: "Para Almoço e jantar · P \\d+ g · C \\d+ g · G \\d+ g"
+
+# O detalhe: ingredientes e valores por porção, sem edição (C02).
+- tapOn: "Feijão caseiro"
+- extendedWaitUntil:
+    visible: "7 porções · Para Almoço e jantar"
+    timeout: 20000
+- assertNotVisible: "Mais ações"
+- scrollUntilVisible:
+    element: "360 g.*"
+    direction: DOWN
+    timeout: 40000
+- assertNotVisible: "Modo de preparo"
+
+# "Adicionar à família": vira receita da família, que se pode editar, e a do app mostra "Na família" (C03).
+- tapOn: "Adicionar à família"
+- extendedWaitUntil:
+    visible: "Ver na família"
+    timeout: 30000
+- tapOn: "Ver na família"
+- extendedWaitUntil:
+    visible: "Mais ações"
+    timeout: 30000
+- assertVisible: "Feijão caseiro"
+- runFlow: ../../subflows/voltar.yaml
+- runFlow:
+    when:
+      visible: "Ver na família"
+    commands:
+      - runFlow: ../../subflows/voltar.yaml
+- extendedWaitUntil:
+    visible: "Do app"
+    timeout: 20000
+- runFlow:
+    when:
+      notVisible: "Receitas prontas do app.*"
+    commands:
+      - tapOn: "Do app"
+- extendedWaitUntil:
+    visible: "Receitas prontas do app.*"
+    timeout: 20000
+- scrollUntilVisible:
+    element: "Feijão caseiro"
+    direction: DOWN
+    timeout: 40000
+- assertVisible: "Na família"

@@ -3,6 +3,8 @@ package com.myfamilypal.feature.recipes.fake
 import com.myfamilypal.core.common.MfpError
 import com.myfamilypal.core.common.MfpResult
 import com.myfamilypal.core.common.nutrition.NutritionNames
+import com.myfamilypal.feature.recipes.domain.AppRecipeDetail
+import com.myfamilypal.feature.recipes.domain.AppRecipeSummary
 import com.myfamilypal.feature.recipes.domain.FoodDetail
 import com.myfamilypal.feature.recipes.domain.FoodSummary
 import com.myfamilypal.feature.recipes.domain.Measure
@@ -30,6 +32,11 @@ class FakeRecipesState(persona: FakeRecipesPersona = FakeRecipesPersona.Adult) {
         else RecipesContext(FAMILY, "guilherme", "Guilherme", canEdit = true)
     var recipes: List<RecipeDetail> = if (persona == FakeRecipesPersona.EmptyFamily) emptyList() else FAKE_RECIPES.map { if (persona == FakeRecipesPersona.Flexible && it.recipeId == FLEXIBLE_RECIPE) flexible(it) else it }
     var foods: List<FoodDetail> = FAKE_RECIPE_FOODS
+
+    /** The family of the prototype has the rice already (badge "Na família"), though its list does not show it: here the button opens the feijoada. */
+    var appRecipes: List<AppRecipeDetail> =
+        if (persona == FakeRecipesPersona.EmptyFamily) FAKE_APP_RECIPES
+        else FAKE_APP_RECIPES.map { if (it.recipe.recipeId == "receita-arroz-branco-soltinho") it.copy(familyRecipeId = "receita-feijoada") else it }
 
     /** How many reads of a recipe still miss it, as while the projection is behind a command. */
     var recipeReadsBehind = 0
@@ -79,7 +86,7 @@ class FakeRecipesGateway(val state: FakeRecipesState = FakeRecipesState()) : Rec
 
     private fun fail(code: String): Nothing = throw FakeError(
         when (code) {
-            "food-not-found", "recipe-not-found" -> MfpError.NotFound(code)
+            "food-not-found", "recipe-not-found", "base-recipe-not-found" -> MfpError.NotFound(code)
             "adult-required" -> MfpError.Forbidden(code)
             else -> MfpError.Validation(code = code)
         },
@@ -168,6 +175,28 @@ class FakeRecipesGateway(val state: FakeRecipesState = FakeRecipesState()) : Rec
         adult()
         find(recipeId)
         state.recipes = state.recipes.filter { it.recipeId != recipeId }
+        state.appRecipes = state.appRecipes.map { if (it.familyRecipeId == recipeId) it.copy(familyRecipeId = null) else it }
+    }
+
+    private fun findApp(id: String) = state.appRecipes.firstOrNull { it.recipe.recipeId == id } ?: fail("base-recipe-not-found")
+
+    override suspend fun searchAppRecipes(familyId: String, text: String?) = run {
+        val needle = text?.let(::normalize).orEmpty()
+        state.appRecipes.filter { normalize(it.recipe.name).contains(needle) }.sortedBy { normalize(it.recipe.name) }.map { (r, copy) ->
+            AppRecipeSummary(RecipeSummary(r.recipeId, r.name, r.perServing, r.servings, r.meals, null, r.allergens), copy)
+        }
+    }
+
+    override suspend fun getAppRecipe(familyId: String, baseRecipeId: String) = run { findApp(baseRecipeId) }
+
+    override suspend fun addAppRecipeToFamily(familyId: String, baseRecipeId: String) = run {
+        adult()
+        val app = findApp(baseRecipeId)
+        if (app.familyRecipeId != null) fail("already-in-family")
+        val id = "receita-nova-${++state.seq}"
+        state.recipes = state.recipes + app.recipe.copy(recipeId = id, createdBy = state.context?.memberId)
+        state.appRecipes = state.appRecipes.map { if (it.recipe.recipeId == baseRecipeId) it.copy(familyRecipeId = id) else it }
+        id
     }
 
     override suspend fun searchFoods(familyId: String, text: String) = run {

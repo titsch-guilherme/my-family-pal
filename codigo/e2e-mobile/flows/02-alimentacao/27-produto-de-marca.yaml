@@ -1,0 +1,102 @@
+appId: ${APP_ID}
+name: "[RF-ALI-ALIMENTO-020] 27 produto de marca"
+tags:
+  - 02-alimentacao
+  - and
+onFlowComplete:
+  - runScript: ../../scripts/limpeza.js
+---
+# Jornada 27 — Um produto de marca do Open Food Facts (módulo 02, Android). Caixa preta contra dev (ADR-0066): uma conta de
+# teste vazia cria a família, digita um código que só o Open Food Facts tem, lê de onde vêm os dados, adiciona o produto à
+# família e o busca pela marca. Nada é simulado. Porte da jornada web 02/19.
+#
+# Cobre (requisito · caso), como registra a matriz de cobertura do módulo:
+#   RF-ALI-ALIMENTO-020 · C01, C02 e C03
+# Fora desta lista: C04 (genéricos antes dos de marca), que pede várias páginas; a jornada web o confere no mesmo serviço.
+# O produto é um pacote real da carga de dev; uma versão nova da carga pode mudar os valores dele.
+
+# Pré-voo: conta de teste vazia; entra, aceita os termos e cria a família.
+- runScript:
+    file: ../../scripts/pre-voo.js
+    env:
+      NOME: "Marina Teste"
+- runFlow: ../../subflows/abrir-app.yaml
+- runFlow:
+    file: ../../subflows/entrar-conta-de-teste.yaml
+    env:
+      EMAIL: ${output.conta.email}
+      SENHA: ${output.conta.senha}
+- extendedWaitUntil:
+    visible: "Aceitar e criar conta"
+    timeout: 30000
+- tapOn: "Aceitar e criar conta"
+- extendedWaitUntil:
+    visible: "Criar família"
+    timeout: 30000
+- tapOn: "Criar família"
+- extendedWaitUntil:
+    visible: "Alimentação"
+    timeout: 30000
+- tapOn: "Alimentação"
+- tapOn: "Alimentos"
+- extendedWaitUntil:
+    visible: "Ler código de barras"
+    timeout: 30000
+
+# O código digitado abre o produto com marca, código, valores por 100 g e a fonte (C01); sem alérgenos na fonte, a tela diz (C03).
+- tapOn: "Ler código de barras"
+- extendedWaitUntil:
+    visible: "Digitar o código"
+    timeout: 15000
+- tapOn: "Digitar o código"
+- runFlow:
+    file: ../../subflows/tocar-campo.yaml
+    env:
+      CAMPO: "Código de barras"
+- inputText: "0058449172000"
+- runFlow: ../../subflows/fechar-teclado.yaml
+- tapOn: "Buscar"
+- extendedWaitUntil:
+    visible: "Vanilla Pumpkin Seed Granola"
+    timeout: 30000
+- scrollUntilVisible:
+    element: ".*Nature's Path.*"
+    direction: DOWN
+    timeout: 40000
+- scrollUntilVisible:
+    element: "Código de barras 0058449172000"
+    direction: DOWN
+    timeout: 40000
+- scrollUntilVisible:
+    element: "Fonte: Open Food Facts \\(ODbL\\)\\."
+    direction: DOWN
+    timeout: 40000
+- scrollUntilVisible:
+    element: "Alérgenos não informados"
+    direction: DOWN
+    timeout: 40000
+
+# A cópia da família mantém a fonte (C02).
+- scrollUntilVisible:
+    element: "Adicionar ao catálogo da família"
+    direction: DOWN
+    timeout: 40000
+- tapOn: "Adicionar ao catálogo da família"
+- extendedWaitUntil:
+    visible: ".*agora é da família\\."
+    timeout: 30000
+- extendedWaitUntil:
+    visible: "Da família \\(1\\)"
+    timeout: 30000
+- scrollUntilVisible:
+    element: "Vanilla Pumpkin Seed Granola"
+    direction: DOWN
+    timeout: 40000
+- tapOn: "Vanilla Pumpkin Seed Granola"
+- extendedWaitUntil:
+    visible: "Mais ações"
+    timeout: 20000
+- scrollUntilVisible:
+    element: "Fonte: Open Food Facts \\(ODbL\\)\\."
+    direction: DOWN
+    timeout: 40000
