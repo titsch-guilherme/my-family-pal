@@ -1,8 +1,8 @@
 {
   "modulo": "05-backoffice",
   "titulo": "05-backoffice",
-  "gerado_em": "2026-12-25T00:44:45",
-  "sha": "c546b7461",
+  "gerado_em": "2026-12-25T00:45:30",
+  "sha": "8e770f72c",
   "rfs": [
     {
       "id": "RF-BKO-ACESSO-001",
@@ -8498,7 +8498,7 @@
             {
               "criterio": "C01 Gerar exportação",
               "componente": "id-fam",
-              "nivel": "unitário",
+              "nivel": "mockado",
               "teste": "`codigo/servicos/servicos-cqrs/servico-identidade-familia/query-side/tests/rf-bko-acao-007.test.ts`",
               "onde": "Local (Vitest)",
               "execucao": "E1",
@@ -8638,7 +8638,7 @@
           "chave": "casos",
           "rotulo": "Cada caso de teste com teste na camada declarada (unitário, mockado, screenshot, E2E)",
           "status": "aviso",
-          "detalhe": "1/11 caso × componente com teste na camada; faltam: C01 Mockado × admin, C01 Mockado × id-fam, C01 Mockado × mcp, C01 Screenshot × admin, C02 Mockado × admin, C02 Screenshot × admin, C02 E2E × admin, C03 Mockado × admin…"
+          "detalhe": "2/11 caso × componente com teste na camada; faltam: C01 Mockado × admin, C01 Mockado × mcp, C01 Screenshot × admin, C02 Mockado × admin, C02 Screenshot × admin, C02 E2E × admin, C03 Mockado × admin, C03 Screenshot × admin…"
         }
       ],
       "sem_linha": [
@@ -8665,14 +8665,6 @@
           "camada": "mockado",
           "abrev": "admin",
           "componente": "web-admin-app",
-          "titulo": "Gerar exportação",
-          "motivo": ""
-        },
-        {
-          "caso": "C01",
-          "camada": "mockado",
-          "abrev": "id-fam",
-          "componente": "servico-identidade-familia",
           "titulo": "Gerar exportação",
           "motivo": ""
         },
@@ -8759,7 +8751,7 @@
               ],
               [
                 "id-fam",
-                false
+                true
               ],
               [
                 "mcp",
@@ -32626,7 +32618,7 @@
       "id": "05/acoes-de-familia",
       "completos": 0,
       "total": 9,
-      "faltam": 190
+      "faltam": 189
     },
     {
       "id": "05/api-de-gestao",
