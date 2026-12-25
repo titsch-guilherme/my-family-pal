@@ -7,7 +7,7 @@ rf: RF-ALI-MACRO-012
 componente: servico-alimentacao
 deriva_de: [01-requisitos-funcionais/02-alimentacao/capacidades/macros-por-membro/historias-de-usuario, 10-revisoes-de-requisitos/02-alimentacao]
 afeta: [servico-alimentacao]
-base: 59ba97f59c75c46b
+base: 4edcc5d7fa93c229
 atualizado: 2026-12-24
 ---
 
@@ -84,7 +84,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Cenário | `Peso mudou` | `07babf2e82366254` |
 | RN | `RN-ALI-MACRO-016` | `c5b2b1ccdf221676` |
 | Contrato | `codigo/contratos/nutrition/queries/CalculateSuggestedMacroTargets.v1.json` | `53bd35bccae831fd` |
-| Contrato | `codigo/contratos/nutrition/queries/GetMemberMacroTargets.v1.json` | `886bd57087536f40` |
+| Contrato | `codigo/contratos/nutrition/queries/GetMemberMacroTargets.v1.json` | `77fecef80bfbe2ce` |
 <!-- gerado:fim -->
 
 ## Notas de implementação
@@ -105,3 +105,5 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-18 | status a atualizar → em implementação |  |
 | 2026-12-23 | base alterada; status em implementação → a atualizar | Contrato `codigo/contratos/nutrition/queries/CalculateSuggestedMacroTargets.v1.json` (12501878→53bd35bc); Contrato `codigo/contratos/nutrition/queries/GetMemberMacroTargets.v1.json` (784dd1e8→886bd570) |
 | 2026-12-24 | base alterada; status em implementação → a atualizar | Contrato `codigo/contratos/nutrition/queries/CalculateSuggestedMacroTargets.v1.json` (12501878→53bd35bc); Contrato `codigo/contratos/nutrition/queries/GetMemberMacroTargets.v1.json` (784dd1e8→886bd570) |
+| 2026-12-24 | base alterada | Contrato `codigo/contratos/nutrition/queries/GetMemberMacroTargets.v1.json` (886bd570→05ea85b3) |
+| 2026-12-24 | base alterada | Contrato `codigo/contratos/nutrition/queries/GetMemberMacroTargets.v1.json` (05ea85b3→77fecef8) |

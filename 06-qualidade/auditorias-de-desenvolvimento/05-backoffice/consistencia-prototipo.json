@@ -1,8 +1,8 @@
 {
   "modulo": "05-backoffice",
-  "sha": "5e854ca65",
-  "base": "ba383d91245ab03f696911704e033addabf17d9f",
-  "gerado_em": "2026-12-25T01:43:40",
+  "sha": "4a0f68a72",
+  "base": "234dfad0e36777980f2076b404180358787d67a4",
+  "gerado_em": "2026-12-25T02:10:04",
   "telas": {
     "Busca": {
       "hash": "9b8e191e457bf4fb",
@@ -74,26 +74,26 @@
         "lista": [
           "compact",
           "medium",
+          "expanded",
+          "large"
+        ],
+        "editar": [
+          "medium",
+          "compact",
           "large",
           "expanded"
         ],
-        "editar": [
-          "expanded",
-          "large",
-          "compact",
-          "medium"
-        ],
         "salvo": [
-          "compact",
           "medium",
+          "compact",
           "expanded",
           "large"
         ],
         "desativar": [
           "compact",
           "medium",
-          "expanded",
-          "large"
+          "large",
+          "expanded"
         ],
         "leitura": [
           "compact",
@@ -233,6 +233,40 @@
           "nav": "gaveta",
           "paineis": 1,
           "grade": 5,
+          "dock": "",
+          "estados_diferentes": 0
+        }
+      },
+      "mudou": {}
+    },
+    "MinhaConta": {
+      "hash": "9b28b985ce3a0902",
+      "por_tamanho": {
+        "compact": {
+          "nav": "rail",
+          "paineis": 1,
+          "grade": 1,
+          "dock": "",
+          "estados_diferentes": 0
+        },
+        "medium": {
+          "nav": "rail",
+          "paineis": 1,
+          "grade": 1,
+          "dock": "",
+          "estados_diferentes": 0
+        },
+        "expanded": {
+          "nav": "rail",
+          "paineis": 1,
+          "grade": 1,
+          "dock": "",
+          "estados_diferentes": 0
+        },
+        "large": {
+          "nav": "gaveta",
+          "paineis": 1,
+          "grade": 1,
           "dock": "",
           "estados_diferentes": 0
         }
@@ -456,8 +490,8 @@
   ],
   "aceitos": [],
   "resumo": {
-    "telas": 9,
-    "celulas": 416,
+    "telas": 10,
+    "celulas": 436,
     "telas_mudadas": 1,
     "bloqueios": 0,
     "conferir": 6,

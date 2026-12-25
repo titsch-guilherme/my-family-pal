@@ -638,6 +638,12 @@
         "backoffice/Operadores"
       ]
     },
+    "opsAccount": {
+      "descricao": "Backoffice: conta do próprio operador e clientes conectados.",
+      "telas": [
+        "backoffice/MinhaConta"
+      ]
+    },
     "onboarding": {
       "descricao": "Apresentação animada dos módulos na primeira instalação e novidades depois de uma atualização.",
       "capacidades": [
@@ -1345,7 +1351,10 @@
         "web:shell",
         "web:foods",
         "web:menu",
-        "web:recipes"
+        "web:recipes",
+        "ios:foods",
+        "ios:menu",
+        "ios:recipes"
       ],
       "nota": "module é o nome do módulo (nav.*)."
     },
@@ -7818,6 +7827,80 @@
         "web:foods"
       ]
     },
+    "targets.dailyFoods": {
+      "en-US": "Daily foods",
+      "pt-BR": "Alimentos do dia a dia",
+      "destinos": [
+        "web:foods"
+      ],
+      "nota": "Alimentos do dia a dia (RF-ALI-MACRO-013, RN-ALI-MACRO-017; protótipo MetaNutricional, estados ver e diaADia). Android e iPhone entram no PR de cada plataforma."
+    },
+    "targets.dailyFoodsOne": {
+      "en-US": "1 food · {kcal} kcal per day",
+      "pt-BR": "1 alimento · {kcal} kcal por dia",
+      "parametros": [
+        "kcal"
+      ],
+      "destinos": [
+        "web:foods"
+      ],
+      "nota": "Alimentos do dia a dia (RF-ALI-MACRO-013, RN-ALI-MACRO-017; protótipo MetaNutricional, estados ver e diaADia). Android e iPhone entram no PR de cada plataforma."
+    },
+    "targets.dailyFoodsCount": {
+      "en-US": "{count} foods · {kcal} kcal per day",
+      "pt-BR": "{count} alimentos · {kcal} kcal por dia",
+      "parametros": [
+        "count",
+        "kcal"
+      ],
+      "destinos": [
+        "web:foods"
+      ],
+      "nota": "Alimentos do dia a dia (RF-ALI-MACRO-013, RN-ALI-MACRO-017; protótipo MetaNutricional, estados ver e diaADia). Android e iPhone entram no PR de cada plataforma."
+    },
+    "targets.dailyFoodsNote": {
+      "en-US": "What you eat every day outside the menu's meals. The menu takes these calories off your target.",
+      "pt-BR": "O que você come todo dia fora das refeições do cardápio. O cardápio desconta essas calorias da sua meta.",
+      "destinos": [
+        "web:foods"
+      ],
+      "nota": "Alimentos do dia a dia (RF-ALI-MACRO-013, RN-ALI-MACRO-017; protótipo MetaNutricional, estados ver e diaADia). Android e iPhone entram no PR de cada plataforma."
+    },
+    "targets.dailyFoodsNoteOf": {
+      "en-US": "What {name} eats every day outside the menu's meals. The menu takes these calories off the target.",
+      "pt-BR": "O que {name} come todo dia fora das refeições do cardápio. O cardápio desconta essas calorias da meta.",
+      "parametros": [
+        "name"
+      ],
+      "destinos": [
+        "web:foods"
+      ],
+      "nota": "Alimentos do dia a dia (RF-ALI-MACRO-013, RN-ALI-MACRO-017; protótipo MetaNutricional, estados ver e diaADia). Android e iPhone entram no PR de cada plataforma."
+    },
+    "targets.compositeFood": {
+      "en-US": "composite food",
+      "pt-BR": "alimento composto",
+      "destinos": [
+        "web:foods"
+      ],
+      "nota": "Alimentos do dia a dia (RF-ALI-MACRO-013, RN-ALI-MACRO-017; protótipo MetaNutricional, estados ver e diaADia). Android e iPhone entram no PR de cada plataforma."
+    },
+    "targets.errorTooManyDailyFoods": {
+      "en-US": "The list takes up to 20 foods.",
+      "pt-BR": "A lista aceita até 20 alimentos.",
+      "destinos": [
+        "web:foods"
+      ],
+      "nota": "Alimentos do dia a dia (RF-ALI-MACRO-013, RN-ALI-MACRO-017; protótipo MetaNutricional, estados ver e diaADia). Android e iPhone entram no PR de cada plataforma."
+    },
+    "targets.errorTargetsRequired": {
+      "en-US": "Set the target before adding daily foods.",
+      "pt-BR": "Defina a meta antes de adicionar alimentos do dia a dia.",
+      "destinos": [
+        "web:foods"
+      ],
+      "nota": "Alimentos do dia a dia (RF-ALI-MACRO-013, RN-ALI-MACRO-017; protótipo MetaNutricional, estados ver e diaADia). Android e iPhone entram no PR de cada plataforma."
+    },
     "targets.history": {
       "en-US": "Change history",
       "pt-BR": "Histórico de alterações",
@@ -8457,7 +8540,8 @@
         "android:recipes",
         "ios:recipes",
         "web:recipes",
-        "web:foods"
+        "web:foods",
+        "android:foods"
       ]
     },
     "recipes.instructions": {
@@ -8553,7 +8637,8 @@
         "android:recipes",
         "ios:recipes",
         "web:recipes",
-        "web:foods"
+        "web:foods",
+        "android:foods"
       ]
     },
     "recipes.calculated": {
@@ -8590,7 +8675,8 @@
         "android:recipes",
         "ios:recipes",
         "web:recipes",
-        "web:foods"
+        "web:foods",
+        "android:foods"
       ]
     },
     "recipes.editTitle": {
@@ -9423,6 +9509,7 @@
       "en-US": "By ingredients",
       "pt-BR": "Pelos ingredientes",
       "destinos": [
+        "android:foods",
         "web:foods"
       ],
       "nota": "Alimento composto (RF-ALI-ALIMENTO-018, RN-ALI-ALIMENTO-020; protótipo Alimentos, estado criarComposto). Android e iPhone entram no PR de cada plataforma."
@@ -9434,6 +9521,7 @@
         "amount"
       ],
       "destinos": [
+        "android:foods",
         "web:foods"
       ],
       "nota": "Alimento composto (RF-ALI-ALIMENTO-018, RN-ALI-ALIMENTO-020; protótipo Alimentos, estado criarComposto). Android e iPhone entram no PR de cada plataforma."
@@ -9446,6 +9534,7 @@
         "amount"
       ],
       "destinos": [
+        "android:foods",
         "web:foods"
       ],
       "nota": "Alimento composto (RF-ALI-ALIMENTO-018, RN-ALI-ALIMENTO-020; protótipo Alimentos, estado criarComposto). Android e iPhone entram no PR de cada plataforma."
@@ -9459,6 +9548,7 @@
         "fat"
       ],
       "destinos": [
+        "android:foods",
         "web:foods"
       ],
       "nota": "Alimento composto (RF-ALI-ALIMENTO-018, RN-ALI-ALIMENTO-020; protótipo Alimentos, estado criarComposto). Android e iPhone entram no PR de cada plataforma."
@@ -9470,6 +9560,7 @@
         "name"
       ],
       "destinos": [
+        "android:foods",
         "web:foods"
       ],
       "nota": "Alimento composto (RF-ALI-ALIMENTO-018, RN-ALI-ALIMENTO-020; protótipo Alimentos, estado criarComposto). Android e iPhone entram no PR de cada plataforma."
@@ -9478,6 +9569,7 @@
       "en-US": "This food is already one of the ingredients.",
       "pt-BR": "Este alimento já está nos ingredientes.",
       "destinos": [
+        "android:foods",
         "web:foods"
       ],
       "nota": "Alimento composto (RF-ALI-ALIMENTO-018, RN-ALI-ALIMENTO-020; protótipo Alimentos, estado criarComposto). Android e iPhone entram no PR de cada plataforma."
@@ -9486,6 +9578,7 @@
       "en-US": "Enter the serving name.",
       "pt-BR": "Informe o nome da porção.",
       "destinos": [
+        "android:foods",
         "web:foods"
       ],
       "nota": "Alimento composto (RF-ALI-ALIMENTO-018, RN-ALI-ALIMENTO-020; protótipo Alimentos, estado criarComposto). Android e iPhone entram no PR de cada plataforma."
@@ -9494,6 +9587,7 @@
       "en-US": "The ingredients can add up to at most 5 kg.",
       "pt-BR": "Os ingredientes podem somar no máximo 5 kg.",
       "destinos": [
+        "android:foods",
         "web:foods"
       ],
       "nota": "Alimento composto (RF-ALI-ALIMENTO-018, RN-ALI-ALIMENTO-020; protótipo Alimentos, estado criarComposto). Android e iPhone entram no PR de cada plataforma."
@@ -9502,6 +9596,7 @@
       "en-US": "A food cannot be made of itself.",
       "pt-BR": "Um alimento não pode ser feito dele mesmo.",
       "destinos": [
+        "android:foods",
         "web:foods"
       ],
       "nota": "Alimento composto (RF-ALI-ALIMENTO-018, RN-ALI-ALIMENTO-020; protótipo Alimentos, estado criarComposto). Android e iPhone entram no PR de cada plataforma."
@@ -9510,6 +9605,7 @@
       "en-US": "The values and allergens of this food come from its ingredients.",
       "pt-BR": "Os valores e os alérgenos deste alimento vêm dos ingredientes dele.",
       "destinos": [
+        "android:foods",
         "web:foods"
       ],
       "nota": "Alimento composto (RF-ALI-ALIMENTO-018, RN-ALI-ALIMENTO-020; protótipo Alimentos, estado criarComposto). Android e iPhone entram no PR de cada plataforma."
@@ -9521,6 +9617,7 @@
         "names"
       ],
       "destinos": [
+        "android:foods",
         "web:foods"
       ],
       "nota": "Alimento composto (RF-ALI-ALIMENTO-018, RN-ALI-ALIMENTO-020; protótipo Alimentos, estado criarComposto). Android e iPhone entram no PR de cada plataforma."
@@ -10297,7 +10394,8 @@
         "android:recipes",
         "ios:recipes",
         "web:recipes",
-        "web:foods"
+        "web:foods",
+        "android:foods"
       ],
       "nota": "Receitas da família (módulo 02), implementação do web-app (DEC-103)."
     },
@@ -10323,7 +10421,8 @@
         "android:recipes",
         "ios:recipes",
         "web:recipes",
-        "web:foods"
+        "web:foods",
+        "android:foods"
       ],
       "nota": "Receitas da família (módulo 02), implementação do web-app (DEC-103)."
     },
@@ -10334,7 +10433,8 @@
         "android:recipes",
         "ios:recipes",
         "web:recipes",
-        "web:foods"
+        "web:foods",
+        "android:foods"
       ],
       "nota": "Receitas da família (módulo 02), implementação do web-app (DEC-103)."
     },
@@ -10378,7 +10478,8 @@
         "android:recipes",
         "ios:recipes",
         "web:recipes",
-        "web:foods"
+        "web:foods",
+        "android:foods"
       ],
       "nota": "Receitas da família (módulo 02), implementação do web-app (DEC-103)."
     },
@@ -24826,9 +24927,11 @@
       "en-US": "API",
       "pt-BR": "API",
       "destinos": [
+        "web:admin-shell",
         "web:admin-users-families",
         "web:admin-assistant",
         "web:admin-audit",
+        "web:admin-operators",
         "web:admin-catalog"
       ]
     },
@@ -24836,9 +24939,11 @@
       "en-US": "MCP",
       "pt-BR": "MCP",
       "destinos": [
+        "web:admin-shell",
         "web:admin-users-families",
         "web:admin-assistant",
         "web:admin-audit",
+        "web:admin-operators",
         "web:admin-catalog"
       ]
     },
@@ -29924,6 +30029,7 @@
       "en-US": "Actions",
       "pt-BR": "Ações",
       "destinos": [
+        "web:admin-shell",
         "web:admin-operators"
       ]
     },
@@ -30255,6 +30361,165 @@
       "pt-BR": "Autenticador",
       "destinos": [
         "web:admin-operators"
+      ]
+    },
+    "opsAccount.title": {
+      "en-US": "My account",
+      "pt-BR": "Minha conta",
+      "destinos": [
+        "web:admin-shell"
+      ]
+    },
+    "opsAccount.open": {
+      "en-US": "My account, {name}",
+      "pt-BR": "Minha conta, {name}",
+      "parametros": [
+        "name"
+      ],
+      "destinos": [
+        "web:admin-shell"
+      ]
+    },
+    "opsAccount.clients": {
+      "en-US": "Connected clients",
+      "pt-BR": "Clientes conectados",
+      "destinos": [
+        "web:admin-shell"
+      ]
+    },
+    "opsAccount.clientsCaption": {
+      "en-US": "Where your sign-in is open now. Each connection ends by itself 8 hours after you sign in.",
+      "pt-BR": "Onde o seu login está aberto agora. Cada conexão termina sozinha 8 horas depois de entrar.",
+      "destinos": [
+        "web:admin-shell"
+      ]
+    },
+    "opsAccount.client": {
+      "en-US": "Client",
+      "pt-BR": "Cliente",
+      "destinos": [
+        "web:admin-shell"
+      ]
+    },
+    "opsAccount.type": {
+      "en-US": "Type",
+      "pt-BR": "Tipo",
+      "destinos": [
+        "web:admin-shell"
+      ]
+    },
+    "opsAccount.connectedAt": {
+      "en-US": "Connected at",
+      "pt-BR": "Conectado em",
+      "destinos": [
+        "web:admin-shell"
+      ]
+    },
+    "opsAccount.lastUse": {
+      "en-US": "Last use",
+      "pt-BR": "Último uso",
+      "destinos": [
+        "web:admin-shell"
+      ]
+    },
+    "opsAccount.now": {
+      "en-US": "now",
+      "pt-BR": "agora",
+      "destinos": [
+        "web:admin-shell"
+      ]
+    },
+    "opsAccount.dashboard": {
+      "en-US": "Dashboard",
+      "pt-BR": "Painel",
+      "destinos": [
+        "web:admin-shell"
+      ]
+    },
+    "opsAccount.browser": {
+      "en-US": "Browser",
+      "pt-BR": "Navegador",
+      "destinos": [
+        "web:admin-shell"
+      ]
+    },
+    "opsAccount.thisSession": {
+      "en-US": "This session",
+      "pt-BR": "Esta sessão",
+      "destinos": [
+        "web:admin-shell"
+      ]
+    },
+    "opsAccount.disconnect": {
+      "en-US": "Disconnect",
+      "pt-BR": "Desconectar",
+      "destinos": [
+        "web:admin-shell"
+      ]
+    },
+    "opsAccount.onlyThis": {
+      "en-US": "No other client is connected with your sign-in.",
+      "pt-BR": "Nenhum outro cliente está conectado com o seu login.",
+      "destinos": [
+        "web:admin-shell"
+      ]
+    },
+    "opsAccount.note": {
+      "en-US": "Each client always acts as you, with your role. What it changes goes into the audit trail under your name.",
+      "pt-BR": "Cada cliente age sempre como você, com o seu papel. O que ele muda entra na trilha com o seu nome.",
+      "destinos": [
+        "web:admin-shell"
+      ]
+    },
+    "opsAccount.disconnectTitle": {
+      "en-US": "Disconnect {client}?",
+      "pt-BR": "Desconectar {client}?",
+      "parametros": [
+        "client"
+      ],
+      "destinos": [
+        "web:admin-shell",
+        "web:admin-operators"
+      ]
+    },
+    "opsAccount.disconnectBody": {
+      "en-US": "Its access ends now. To use it again, sign in from the client.",
+      "pt-BR": "O acesso dele termina agora. Para usar de novo, entre outra vez pelo cliente.",
+      "destinos": [
+        "web:admin-shell",
+        "web:admin-operators"
+      ]
+    },
+    "opsAccount.disconnected": {
+      "en-US": "{client} was disconnected.",
+      "pt-BR": "{client} foi desconectado.",
+      "parametros": [
+        "client"
+      ],
+      "destinos": [
+        "web:admin-shell",
+        "web:admin-operators"
+      ]
+    },
+    "opsAccount.signOutTitle": {
+      "en-US": "Sign out of all devices and clients?",
+      "pt-BR": "Sair de todos os aparelhos e clientes?",
+      "destinos": [
+        "web:admin-shell"
+      ]
+    },
+    "opsAccount.signOutBody": {
+      "en-US": "The dashboard, the API and the MCP clients stop now, including this session. You need to sign in again on each one.",
+      "pt-BR": "O painel, a API e os clientes MCP param agora, inclusive esta sessão. Você precisa entrar de novo em cada um.",
+      "destinos": [
+        "web:admin-shell"
+      ]
+    },
+    "opsAccount.signOutConfirm": {
+      "en-US": "Sign out of all",
+      "pt-BR": "Sair de todos",
+      "destinos": [
+        "web:admin-shell"
       ]
     },
     "ops.checkingSession": {

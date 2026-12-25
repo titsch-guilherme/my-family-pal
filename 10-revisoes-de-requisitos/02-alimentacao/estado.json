@@ -3897,6 +3897,28 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "b02ff1dfa0b29eab"
+        },
+        {
+          "rodada": "2026-12-24-r23",
+          "data": "2026-12-24",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "cab9c0f0cf3031b3"
+        },
+        {
+          "rodada": "2026-12-24-r25",
+          "data": "2026-12-25",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: soma de conteúdos já aprovados (detalheMarca da r25 e o formulário do composto em duas linhas, DEC-1675)",
+          "divergencias": [
+            "DIV-1671"
+          ],
+          "hash": "93d74113a7a1614b",
+          "hash_anterior": "b02ff1dfa0b29eab",
+          "feedback": "correção mecânica (DEC-054: soma de conteúdos já aprovados (detalheMarca da r25 e o formulário do composto em duas linhas, DEC-1675)); DIV-1671"
         }
       ],
       "decisao": "aprovado",
@@ -3904,9 +3926,9 @@
       "data": "2026-12-24",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "b02ff1dfa0b29eab",
+      "hash": "93d74113a7a1614b",
       "rfs_hash": {
-        "RF-ALI-ALIMENTO-001": "be8fcdba8fcaab2c",
+        "RF-ALI-ALIMENTO-001": "14372c4ae43ee195",
         "RF-ALI-ALIMENTO-003": "aa2bf3132d41fe94",
         "RF-ALI-ALIMENTO-004": "5e338b93bcc44064",
         "RF-ALI-ALIMENTO-005": "2c008965bd2c6d32",
@@ -4405,14 +4427,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "f803fac3208f455d"
+        },
+        {
+          "rodada": "2026-12-24-r23",
+          "data": "2026-12-24",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "8159be00175bf881"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-19-r19",
-      "data": "2026-12-19",
+      "rodada": "2026-12-24-r23",
+      "data": "2026-12-24",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "f803fac3208f455d",
+      "hash": "8159be00175bf881",
       "rfs_hash": {
         "RF-ALI-MACRO-001": "2f2537589afbeda6",
         "RF-ALI-MACRO-002": "7c7637a3e2d37e8d",
@@ -5007,14 +5037,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "cc70c6d9153ec7c1"
+        },
+        {
+          "rodada": "2026-12-24-r23",
+          "data": "2026-12-24",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "2a6fc8e86b1c570a"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-19-r19",
-      "data": "2026-12-19",
+      "rodada": "2026-12-24-r23",
+      "data": "2026-12-24",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "cc70c6d9153ec7c1"
+      "hash": "2a6fc8e86b1c570a"
     },
     "CT:RF-ALI-CARDAPIO-001": {
       "tipo": "CT",
@@ -8540,20 +8578,6 @@
   "rodadas": [
     {
       "rodada": "2026-12-12-r01",
-      "gerada_em": "2026-12-12T01:05:49",
-      "itens": 172,
-      "registrada_em": "2026-12-12T20:42:58",
-      "revisor": "Guilherme",
-      "aprovados": 25,
-      "rejeitados": 9,
-      "pendentes": 104,
-      "propagado": {
-        "em": "2026-12-12T20:42:58",
-        "confirmado_por": "Guilherme, thread do projeto, 2026-12-13 00:48 UTC: 'fora isso todos os pontos estao aprovados'"
-      }
-    },
-    {
-      "rodada": "2026-12-12-r01",
       "gerada_em": "2026-12-12T01:10:41",
       "itens": 172,
       "registrada_em": "2026-12-12T20:42:58",
@@ -8592,20 +8616,6 @@
       "propagado": {
         "em": "2026-12-12T20:43:56",
         "confirmado_por": "Guilherme, thread do projeto, 2026-12-13 00:48 UTC: 'fora isso todos os pontos estao aprovados'"
-      }
-    },
-    {
-      "rodada": "2026-12-12-r04",
-      "gerada_em": "2026-12-12T20:44:57",
-      "itens": 172,
-      "registrada_em": "2026-12-12T20:55:40",
-      "revisor": "Guilherme",
-      "aprovados": 1,
-      "rejeitados": 1,
-      "pendentes": 0,
-      "propagado": {
-        "em": "2026-12-12T20:55:40",
-        "confirmado_por": "Guilherme, thread do projeto, 2026-12-13 01:55 UTC: 'Aprovado o ADR 47'"
       }
     },
     {
@@ -8696,20 +8706,6 @@
     },
     {
       "rodada": "2026-12-14-r11",
-      "gerada_em": "2026-12-14T07:09:56",
-      "itens": 243,
-      "registrada_em": "2026-12-14T09:46:25",
-      "revisor": "Guilherme",
-      "aprovados": 2,
-      "rejeitados": 0,
-      "pendentes": 0,
-      "propagado": {
-        "em": "2026-12-14T07:13:23",
-        "confirmado_por": "Guilherme, thread do projeto, 2026-12-14 12:13 UTC (\"aprovado\")"
-      }
-    },
-    {
-      "rodada": "2026-12-14-r11",
       "gerada_em": "2026-12-14T07:10:14",
       "itens": 243,
       "registrada_em": "2026-12-14T09:46:25",
@@ -8786,20 +8782,6 @@
     },
     {
       "rodada": "2026-12-19-r19",
-      "gerada_em": "2026-12-19T12:23:42",
-      "itens": 258,
-      "registrada_em": "2026-12-19T14:14:53",
-      "revisor": "Guilherme",
-      "aprovados": 22,
-      "rejeitados": 0,
-      "pendentes": 0,
-      "propagado": {
-        "em": "2026-12-19T14:14:53",
-        "confirmado_por": "Guilherme, thread da alimentação, 2026-12-19 19:13 UTC: \"Ok, r19 aprovado\""
-      }
-    },
-    {
-      "rodada": "2026-12-19-r19",
       "gerada_em": "2026-12-19T14:03:05",
       "itens": 260,
       "registrada_em": "2026-12-19T14:14:53",
@@ -8853,6 +8835,16 @@
         "em": "2026-12-24T01:20:03",
         "confirmado_por": "Guilherme, thread \"Escrever requisitos da lista de compras automática\", 2026-12-24 01:19 UTC (\"aprovado, gere um audit dos requisitos e se passar pode implementar\")"
       }
+    },
+    {
+      "rodada": "2026-12-24-r23",
+      "gerada_em": "2026-12-24T18:28:42",
+      "itens": 293,
+      "registrada_em": "2026-12-24T18:33:38",
+      "revisor": "Guilherme",
+      "aprovados": 3,
+      "rejeitados": 0,
+      "pendentes": 0
     },
     {
       "rodada": "2026-12-24-r25",

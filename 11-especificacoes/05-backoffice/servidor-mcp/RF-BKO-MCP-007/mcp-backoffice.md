@@ -7,7 +7,7 @@ rf: RF-BKO-MCP-007
 componente: mcp-backoffice
 deriva_de: [01-requisitos-funcionais/05-backoffice/capacidades/servidor-mcp/historias-de-usuario, 10-revisoes-de-requisitos/05-backoffice]
 afeta: [mcp-backoffice]
-base: 83bba271e4b19c2a
+base: a521847d678e6928
 atualizado: 2026-12-24
 ---
 
@@ -24,7 +24,7 @@ _Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numer
 
 | Verificação | Situação | Detalhe |
 |---|---|---|
-| RF aprovado na revisão (sem mudança depois) | ✅ | aprovado na rodada 2026-12-13-r01 (2026-12-13) |
+| RF aprovado na revisão (sem mudança depois) | ✅ | aprovado na rodada 2026-12-24-r51 (2026-12-24) |
 | Auditoria de prontidão do RF | ✅ | sem falhas |
 | Schemas dos contratos em `codigo/contratos` | ✅ | 3 publicados |
 
@@ -50,7 +50,7 @@ Implemente contra o **fake** do contrato (`adapters/outbound`) para não depende
 
 | Regra | Texto |
 |---|---|
-| `RN-BKO-MCP-007` | **Clientes conectados:** cada conexão de cliente MCP fica registrada (cliente, aparelho, data, último uso) e pode ser revogada pelo próprio operador ou por um administrador da plataforma; desativar o operador revoga todas. |
+| `RN-BKO-MCP-007` | **Clientes conectados:** cada login de um operador num cliente (o painel, a API ou um cliente MCP) fica registrado como uma conexão, com o cliente, a data e o último uso. O aparelho não aparece, porque nem o login nem os clientes o informam. O próprio operador ou um administrador da plataforma pode desconectá-la, e a API de gestão recusa a chamada seguinte dela (DEC-1465). Desativar o operador corta todas. |
 
 Fonte: [regras de negócio da capacidade](../../../../01-requisitos-funcionais/05-backoffice/capacidades/servidor-mcp/regras-de-negocio/README.md).
 
@@ -72,7 +72,7 @@ Fonte: [regras de negócio da capacidade](../../../../01-requisitos-funcionais/0
 - **Níveis:** unidade (ferramentas geradas, erros, limite) e servidor com o cliente MCP oficial e a API de gestão simulada (token, papéis, duas etapas, paridade). Onde roda: CI ci-mcp-backoffice · dev (cliente de IA real, manual) ([estratégia de testes](../../../../06-qualidade/estrategia-de-testes/README.md)).
 - **Camadas:** a coluna Camada vem da tabela **Casos de teste** do RF, aprovada na revisão. Cada caso precisa de um teste nessa camada (no registro, a coluna `Nível` começa pelo nome da camada), e a auditoria de desenvolvimento confere.
 - **Verificar antes do PR:** `pnpm --filter @mfp/mcp-backoffice run "/^(typecheck|test|build)$/"` (em `codigo/`) ([comandos de verificação](../../../../07-devops/README.md#comandos-de-verificação-o-mesmo-que-o-ci-roda)).
-- **Registro de validação:** `06-qualidade/validacoes/05-backoffice/servidor-mcp/RF-BKO-MCP-007.md` (ainda não criado). Se não existir, o primeiro PR de código do RF cria com todos os componentes: `python3 -I 06-qualidade/validacoes/_ferramentas/validacao.py novo RF-BKO-MCP-007 --componentes mcp,admin`. Cada componente preenche as próprias linhas (`Componente` = `mcp`), acrescenta a execução e, no fim, `revalidar` (`/validar-requisito`).
+- **Registro de validação:** [RF-BKO-MCP-007.md](../../../../06-qualidade/validacoes/05-backoffice/servidor-mcp/RF-BKO-MCP-007.md). Se não existir, o primeiro PR de código do RF cria com todos os componentes: `python3 -I 06-qualidade/validacoes/_ferramentas/validacao.py novo RF-BKO-MCP-007 --componentes mcp,admin`. Cada componente preenche as próprias linhas (`Componente` = `mcp`), acrescenta a execução e, no fim, `revalidar` (`/validar-requisito`).
 - **Definition of Done:** [template de PR do componente](../../../../.github/pull_request_template.md); marque esta spec como `implementada` com `especificacao.py status`.
 
 ## 7. Base desta spec
@@ -82,13 +82,13 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Tipo | Artefato | Hash |
 |---|---|---|
 | RF | `RF-BKO-MCP-007` | `2193bcdd91e08529` |
-| Cenário | `Desconectar` | `e3b23d3da9efa163` |
+| Cenário | `Desconectar` | `786d13c7686f8753` |
 | Cenário | `Desconectar de outro operador` | `28ca9dc39cfb6885` |
-| Cenário | `Lista de clientes` | `2b820981684ce990` |
-| RN | `RN-BKO-MCP-007` | `2bd2245b28a32c7a` |
+| Cenário | `Lista de clientes` | `f68783f6bf14fa10` |
+| RN | `RN-BKO-MCP-007` | `ecd2cbae69df3c42` |
 | Contrato | `codigo/contratos/backoffice/admin/commands/AdminDeactivateOperator.v1.json` | `b8f15275bbbf6ed0` |
 | Contrato | `codigo/contratos/backoffice/admin/commands/AdminRevokeConnectedClient.v1.json` | `d090203a90734ab6` |
-| Contrato | `codigo/contratos/backoffice/admin/queries/AdminListConnectedClients.v1.json` | `dbe70ef348e4ad3e` |
+| Contrato | `codigo/contratos/backoffice/admin/queries/AdminListConnectedClients.v1.json` | `460ee2468ed7cbae` |
 <!-- gerado:fim -->
 
 ## Notas de implementação
@@ -102,3 +102,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | Data | Evento | Detalhe |
 |---|---|---|
 | 2026-12-24 | criada | gerada a partir do RF aprovado |
+| 2026-12-24 | base alterada | Cenário `Desconectar` (e3b23d3d→786d13c7); Cenário `Lista de clientes` (2b820981→f68783f6); Contrato `codigo/contratos/backoffice/admin/queries/AdminListConnectedClients.v1.json` (dbe70ef3→460ee246); RN `RN-BKO-MCP-007` (2bd2245b→ecd2cbae) |

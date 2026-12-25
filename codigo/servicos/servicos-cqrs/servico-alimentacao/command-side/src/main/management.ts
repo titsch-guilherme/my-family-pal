@@ -8,7 +8,7 @@ import { API_MAJOR, SERVICE_NAME, SERVICE_SLUG } from '../service-info.ts';
 import type { AppExtras } from './app.ts';
 import type { Config } from './config.ts';
 
-export interface ManagementAdapters extends Pick<AdminApiOptions, 'claims' | 'operators' | 'channels' | 'calls' | 'confirmations' | 'trail'>, Partial<Pick<AdminApiOptions, 'clock' | 'ids'>> {
+export interface ManagementAdapters extends Pick<AdminApiOptions, 'claims' | 'operators' | 'channels' | 'calls' | 'confirmations' | 'connections' | 'trail'>, Partial<Pick<AdminApiOptions, 'clock' | 'ids'>> {
   readonly catalog: BaseCatalogStore;
   readonly batches: CatalogBatchStore;
   readonly files: BatchFiles;

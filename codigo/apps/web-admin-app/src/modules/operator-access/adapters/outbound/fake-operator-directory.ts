@@ -13,10 +13,10 @@ export function createFakeOperatorDirectory(operator: Partial<Operator> = {}): O
     async current() {
       const access = sessionStorage.getItem(ACCESS_KEY);
       if (access === 'inactive') return { status: 'inactive' };
-      if (access === 'support') return { status: 'active', operator: { name: 'Bia', roles: ['support'], sessionExpiresAt } };
-      if (access === 'catalog-curator') return { status: 'active', operator: { name: 'Caio', roles: ['catalog-curator'], sessionExpiresAt } };
-      if (access === 'read-only') return { status: 'active', operator: { name: 'Dani', roles: ['read-only'], sessionExpiresAt } };
-      return { status: 'active', operator: { name: 'Rafa', roles: ['platform-admin'], sessionExpiresAt, ...operator } };
+      if (access === 'support') return { status: 'active', operator: { id: 'op_bia', name: 'Bia', email: 'bia@my-family-pal.com', roles: ['support'], sessionExpiresAt } };
+      if (access === 'catalog-curator') return { status: 'active', operator: { id: 'op_caio', name: 'Caio', email: 'caio@my-family-pal.com', roles: ['catalog-curator'], sessionExpiresAt } };
+      if (access === 'read-only') return { status: 'active', operator: { id: 'op_dani', name: 'Dani', email: 'dani@my-family-pal.com', roles: ['read-only'], sessionExpiresAt } };
+      return { status: 'active', operator: { id: 'op_rafa', name: 'Rafa', email: 'rafa@my-family-pal.com', roles: ['platform-admin'], sessionExpiresAt, ...operator } };
     },
   };
 }
