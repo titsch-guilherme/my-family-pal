@@ -355,7 +355,7 @@
     "TEXTO:targets.whoSees": "7852dc10e9c31ce3",
     "TEXTO:targets.whoSeesBody": "37e036ccdfcb84ee",
     "DADOS": "1f6483f6e29e58e5",
-    "ROTEIRO": "325193f20ede9499",
+    "ROTEIRO": "5c5fafd81f417979",
     "TEXTO:common.back": "9e6fd4d0027fdbd6",
     "TEXTO:common.cancel": "79493de11dd68b32",
     "TEXTO:common.close": "4351bdcbe2a974a9",
@@ -569,10 +569,10 @@
     "TEXTO:diary.swap": "38f1e4e2fdda849a",
     "TEXTO:diary.swapFor": "1dec911f760fef61",
     "TEXTO:diary.swapSuggested": "fe596f96ae34ae59",
-    "TEXTO:nutrition.fluidOunces": "cdd5cd618ad17333",
-    "TEXTO:nutrition.ounces": "51748264e1d22f50",
-    "TEXTO:nutrition.unitFlOz": "8669e54f7ad5f9cf",
-    "TEXTO:nutrition.unitOz": "22adba968d87a6d6",
+    "TEXTO:nutrition.fluidOunces": "c2f5b2b7b76fdf1b",
+    "TEXTO:nutrition.ounces": "6d0b5f03c3fd924e",
+    "TEXTO:nutrition.unitFlOz": "035c0499b19ab11a",
+    "TEXTO:nutrition.unitOz": "8047db260f0004f2",
     "TEXTO:health.unitKg": "8a1cc46c39f042c8",
     "TEXTO:health.unitLb": "0d6d6e074332650d",
     "TEXTO:data.offlineAction": "efa8fa0e60555cf4",
@@ -582,10 +582,10 @@
     "TEXTO:foods.menuMealsSaved": "9ba349d5a97a5580",
     "TEXTO:foods.menuMealsTitle": "2c3f9276737aace3",
     "TEXTO:menu.foodPerServing": "c6112cb36c3a3b47",
-    "TEXTO:menu.closeWarning": "9c490b1c92f29e27",
-    "TEXTO:menu.fewerWarnings": "e3edb4b94050dbab",
-    "TEXTO:menu.moreWarnings": "f88fc443810872b7",
-    "TEXTO:menu.oneMoreWarning": "c123ea00c0d55e71",
+    "TEXTO:menu.closeWarning": "55d4e25d7733e38c",
+    "TEXTO:menu.fewerWarnings": "8bc02a1e5a68ffc6",
+    "TEXTO:menu.moreWarnings": "e2aa4461704cdcfe",
+    "TEXTO:menu.oneMoreWarning": "cdfe684acf6e8cc6",
     "TELA:ListaDeCompras": "b64404393f5430c0",
     "TEXTO:shopping.add": "6382e9aebacaa29c",
     "TEXTO:shopping.checked": "f9cdac63415ae021",
@@ -8440,6 +8440,87 @@
       "sha": "df2cc9f81",
       "de": "426d2788919bd1aa",
       "para": "325193f20ede9499"
+    },
+    {
+      "item": "ROTEIRO",
+      "classe": "mecanica",
+      "ref": "DIV-348",
+      "em": "2026-12-25T11:50:34",
+      "sha": "33e417539",
+      "de": "325193f20ede9499",
+      "para": "5c5fafd81f417979"
+    },
+    {
+      "item": "TEXTO:menu.closeWarning",
+      "classe": "mecanica",
+      "ref": "DIV-348",
+      "em": "2026-12-25T11:50:36",
+      "sha": "33e417539",
+      "de": "9c490b1c92f29e27",
+      "para": "55d4e25d7733e38c"
+    },
+    {
+      "item": "TEXTO:menu.fewerWarnings",
+      "classe": "mecanica",
+      "ref": "DIV-348",
+      "em": "2026-12-25T11:50:37",
+      "sha": "33e417539",
+      "de": "e3edb4b94050dbab",
+      "para": "8bc02a1e5a68ffc6"
+    },
+    {
+      "item": "TEXTO:menu.moreWarnings",
+      "classe": "mecanica",
+      "ref": "DIV-348",
+      "em": "2026-12-25T11:50:39",
+      "sha": "33e417539",
+      "de": "f88fc443810872b7",
+      "para": "e2aa4461704cdcfe"
+    },
+    {
+      "item": "TEXTO:menu.oneMoreWarning",
+      "classe": "mecanica",
+      "ref": "DIV-348",
+      "em": "2026-12-25T11:50:40",
+      "sha": "33e417539",
+      "de": "c123ea00c0d55e71",
+      "para": "cdfe684acf6e8cc6"
+    },
+    {
+      "item": "TEXTO:nutrition.fluidOunces",
+      "classe": "mecanica",
+      "ref": "DIV-348",
+      "em": "2026-12-25T11:50:42",
+      "sha": "33e417539",
+      "de": "cdd5cd618ad17333",
+      "para": "c2f5b2b7b76fdf1b"
+    },
+    {
+      "item": "TEXTO:nutrition.ounces",
+      "classe": "mecanica",
+      "ref": "DIV-348",
+      "em": "2026-12-25T11:50:44",
+      "sha": "33e417539",
+      "de": "51748264e1d22f50",
+      "para": "6d0b5f03c3fd924e"
+    },
+    {
+      "item": "TEXTO:nutrition.unitFlOz",
+      "classe": "mecanica",
+      "ref": "DIV-348",
+      "em": "2026-12-25T11:50:45",
+      "sha": "33e417539",
+      "de": "8669e54f7ad5f9cf",
+      "para": "035c0499b19ab11a"
+    },
+    {
+      "item": "TEXTO:nutrition.unitOz",
+      "classe": "mecanica",
+      "ref": "DIV-348",
+      "em": "2026-12-25T11:50:46",
+      "sha": "33e417539",
+      "de": "22adba968d87a6d6",
+      "para": "8047db260f0004f2"
     }
   ]
 }
