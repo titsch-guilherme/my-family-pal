@@ -2520,6 +2520,18 @@
       "aderencia": 0.9471,
       "regioes": [],
       "dono": "thread \"Levar os RFs novos da alimentação ao iPhone\" (linha Alimentos do dia a dia, RF-ALI-MACRO-013); legenda do MfpMacroSplit no PR de Core do iPhone"
+    },
+    {
+      "arquivo": "ios-alimentos-acoes-large-nativo.png",
+      "decisao": "DEC-1994",
+      "tela": "Alimentos",
+      "estado": "acoes",
+      "tamanho": "large",
+      "tema": "claro",
+      "prototipo_hash": "05c5ea3a242fbce1",
+      "aderencia": 0.9434,
+      "regioes": [],
+      "dono": "frente 6 (RFs novos da alimentação no iPhone)"
     }
   ],
   "telas_por_plataforma": [],
