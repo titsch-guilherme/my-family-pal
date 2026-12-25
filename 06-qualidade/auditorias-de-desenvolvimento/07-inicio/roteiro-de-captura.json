@@ -825,7 +825,6 @@
       ],
       "descricao": "19:30: dois avisos (convite que falhou no topo, \"1 de 2\"), jantar em Rascunho, próximo treino amanhã 18:00",
       "plataformas": [
-        "and",
         "ios"
       ],
       "como_chegar": "Abrir o app às 19:30 de terça, 8 de dezembro"
@@ -843,7 +842,6 @@
       ],
       "descricao": "Depois de dispensar o convite: o aviso do cardápio sobe",
       "plataformas": [
-        "and",
         "ios"
       ],
       "como_chegar": "Início → Dispensar no aviso do convite"
@@ -866,7 +864,6 @@
       ],
       "descricao": "12:30: sem avisos, almoço do cardápio aprovado; todos os primeiros passos feitos, sem a área",
       "plataformas": [
-        "and",
         "ios"
       ],
       "como_chegar": "Abrir o Início às 12:30 sem nada pendente"
@@ -890,7 +887,6 @@
       ],
       "descricao": "9:00: família recém-criada com os quatro primeiros passos e a semana sem cardápio",
       "plataformas": [
-        "and",
         "ios"
       ],
       "como_chegar": "Criar a família e abrir o Início às 9:00"
@@ -907,7 +903,6 @@
       ],
       "descricao": "A primeira receita foi cadastrada: o passo sai da lista",
       "plataformas": [
-        "and",
         "ios"
       ],
       "como_chegar": "Família nova → cadastrar uma receita → voltar ao Início"
@@ -926,7 +921,6 @@
       ],
       "descricao": "23:00: lanche da noite no cardápio",
       "plataformas": [
-        "and",
         "ios"
       ],
       "como_chegar": "Abrir o Início às 23:00"
@@ -943,7 +937,6 @@
       ],
       "descricao": "Atalhos escolhidos: Receitas e Medidas",
       "plataformas": [
-        "and",
         "ios"
       ],
       "como_chegar": "Personalizar navegação → marcar Receitas e Medidas → Salvar → Início"
@@ -960,7 +953,6 @@
       ],
       "descricao": "O serviço de saúde não responde: só o cartão do treino falha",
       "plataformas": [
-        "and",
         "ios"
       ],
       "como_chegar": "Abrir o Início com o serviço de saúde fora do ar"
@@ -978,7 +970,6 @@
       ],
       "descricao": "Sem conexão: o resumo carregado fica com a hora",
       "plataformas": [
-        "and",
         "ios"
       ],
       "como_chegar": "Abrir o Início e ligar o modo avião"
@@ -995,7 +986,6 @@
       ],
       "descricao": "Sem conexão, tocar em \"Gerar cardápio\": aviso de ação indisponível",
       "plataformas": [
-        "and",
         "ios"
       ],
       "como_chegar": "Família nova, modo avião, tocar em Gerar cardápio"
@@ -1012,7 +1002,6 @@
       ],
       "descricao": "Primeira abertura: espaços reservados",
       "plataformas": [
-        "and",
         "ios"
       ],
       "como_chegar": "Primeira abertura do app neste aparelho"
