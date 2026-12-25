@@ -114,6 +114,7 @@ internal class MenuRefresh(val refreshing: Boolean, val onRefresh: () -> Unit)
 internal fun MenuFrame(
     title: String,
     snackbar: SnackbarHostState,
+    modifier: Modifier = Modifier,
     back: Boolean = true,
     actions: (@Composable () -> Unit)? = null,
     dock: (@Composable () -> Unit)? = null,
@@ -124,7 +125,7 @@ internal fun MenuFrame(
     content: @Composable ColumnScope.() -> Unit,
 ) {
     val navigator = LocalMfpNavigator.current
-    Box(Modifier.fillMaxSize()) {
+    Box(modifier.fillMaxSize()) {
         Scaffold(
             containerColor = MfpTheme.colors.bgApp,
             topBar = {
