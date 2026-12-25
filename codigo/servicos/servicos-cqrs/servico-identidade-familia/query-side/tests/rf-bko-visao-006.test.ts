@@ -28,6 +28,7 @@ interface Item {
   readonly actor: { readonly type: string; readonly name: string | null };
   readonly channel: string | null;
   readonly subjectMemberId: string | null;
+  readonly subjectName: string | null;
   readonly reason: { readonly text: string } | null;
 }
 
@@ -128,6 +129,8 @@ describe('[RF-BKO-VISAO-006] timeline of the account and of the family', () => {
     await project(event('nutrition.RecipeUpdated', 3, { recipeId: 'R' }));
     await project(event('family.UserTermsAccepted', 0, { userId: PEOPLE.marina.userId }, { familyid: 'none' }));
     expect(await events({ userId: PEOPLE.marina.userId })).toEqual(['RecipeCreated', 'GoalCreated', 'UserTermsAccepted']);
+    // In the record of who did it, the member it was about has a name.
+    expect((await read({ userId: PEOPLE.guilherme.userId })).body.items.find((i) => i.event === 'GoalCreated')).toMatchObject({ actor: { name: 'Guilherme Silva' }, subjectMemberId: ids.marinaId, subjectName: 'Marina' });
     expect((await read({ userId: 'nobody' })).status).toBe(404);
     expect((await read({ familyId: 'nobody' })).status).toBe(404);
     expect((await read({})).status).toBe(400);
@@ -161,6 +164,36 @@ describe('[RF-BKO-VISAO-006] timeline of the account and of the family', () => {
     expect(timeline.entries.size).toBe(0);
   });
 
+  it('keeps nothing of a deleted account or family when an older event comes after the deletion', async () => {
+    const { ids, project, event, timeline } = await setup();
+    await project(event('family.FamilyDeleted', 2, { familyId: ids.familyId }));
+    await project(event('family.MemberLeft', 1, { memberId: ids.marinaId }));
+    await project(event('family.UserAccountDeleted', 2, { userId: PEOPLE.marina.userId }, { familyid: 'none' }));
+    await project(event('family.UserTermsAccepted', 0, { userId: PEOPLE.marina.userId }, { familyid: 'none' }));
+    expect(timeline.entries.size).toBe(0);
+  });
+
+  it('counts what the team only looked at in the most it reads for a page, and stops at 12 months', async () => {
+    const { ids, start, team, trail, read } = await setup();
+    await team('AdminBlockFamily', 0);
+    for (let n = 1; n <= 2_000; n += 1) await team('AdminGetFamily', n);
+    const first = await read({ familyId: ids.familyId });
+    expect(first.body).toMatchObject({ items: [], nextCursor: expect.any(String) });
+    expect((await read({ familyId: ids.familyId, cursor: first.body.nextCursor! })).body).toMatchObject({ items: [{ event: 'AdminBlockFamily' }], nextCursor: null });
+
+    let read12 = 0;
+    const about = trail.about.bind(trail);
+    trail.about = async function* (...args: Parameters<typeof about>) {
+      for await (const record of about(...args)) {
+        if (record.at.getTime() < start - 366 * DAY) read12 += 1;
+        yield record;
+      }
+    } as typeof trail.about;
+    for (let n = 0; n < 20; n += 1) await team('AdminGetFamily', (-400 * DAY) / MINUTE - n);
+    await read({ familyId: ids.familyId, cursor: first.body.nextCursor! });
+    expect(read12).toBe(1);
+  });
+
   it('decides on every event of the three contracts: shown, or left out on purpose', async () => {
     const { event } = await setup();
     const undecided = ['family', 'nutrition', 'health'].flatMap((slug) =>
@@ -180,6 +213,12 @@ describe('[RF-BKO-VISAO-006] timeline of the account and of the family', () => {
     for await (const entry of store.read({ userId: 'U' }, 'before')) expect(entry).toEqual({ at: 'A', id: '1' });
     expect(sent[1]).toMatchObject({ ScanIndexForward: false, ExpressionAttributeValues: { ':pk': 'USER#U', ':before': 'before' } });
     await store.delete({ userId: 'U' });
+    // The mark goes first, and what there is to delete is read after it.
+    expect(sent[2]).toMatchObject({ Item: { PK: 'USER#U', SK: 'DELETED', expiresAt: expect.any(Number) } });
+    expect(sent[3]).toMatchObject({ ConsistentRead: true, ExpressionAttributeValues: { ':pk': 'USER#U', ':before': ':' } });
+    expect('2026-12-24T00:00:00.000Z#E' < ':' && ':' < 'DELETED').toBe(true);
     expect(sent.at(-1)).toMatchObject({ RequestItems: { table: [{ DeleteRequest: { Key: { PK: 'USER#U', SK: 'A#1' } } }] } });
+    expect(await store.wasDeleted({ userId: 'U' })).toBe(true);
+    expect(sent.at(-1)).toMatchObject({ ConsistentRead: true, ExpressionAttributeValues: { ':pk': 'USER#U', ':deleted': 'DELETED' } });
   });
 });
