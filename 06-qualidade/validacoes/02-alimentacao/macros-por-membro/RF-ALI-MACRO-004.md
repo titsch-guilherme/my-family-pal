@@ -57,6 +57,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C02 Rascunho avisa que a meta mudou | and | mockado | `codigo/apps/app-android/feature/menu/src/test/kotlin/com/myfamilypal/feature/menu/RfAliMacro004Test.kt` | Local (JVM, Gradle) | E5 | passou |
 | C02 Rascunho avisa que a meta mudou | ios | — | N/A — sem código ainda: o teste entra no PR da plataforma que implementar | — | — | — |
 | C02 Rascunho avisa que a meta mudou | web | mockado | `codigo/apps/web-app/modules/menu/tests/rf-ali-macro-004.test.tsx` | Local (Vitest) | E4 | passou |
+| C02 Rascunho avisa que a meta mudou | web | E2E caixa preta (Playwright, contra dev) | `codigo/e2e-web/journeys/02-alimentacao/13-avisos-do-cardapio.spec.mjs` | dev | E6 | passou |
 
 ## 2. Execuções
 
@@ -69,6 +70,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E3 | 2026-12-25 | `0d5f638e7` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal; serviço com a cobertura do rascunho recalculada (DEC-1950) |
 | E4 | 2026-12-25 | `7b431539b` | Local (Vitest) | passou | PR do aviso de meta mudada e do selo "Meta atendida" (branch `claude/project-thread-wd46ha`): command-side e query-side do `servico-alimentacao`, módulos do web-app e `ui-web` |
 | E5 | 2026-12-25 | `7b431539b` | Local (JVM, Gradle) | passou | PR do aviso de meta mudada e do selo "Meta atendida" (branch `claude/project-thread-wd46ha`): suíte `unit-jvm` inteira do app Android |
+| E6 | 2026-12-25 | `c0bda8295` | dev (Playwright, web-app publicado) | passou | Jornada web `13-avisos-do-cardapio`, na versão de `13008b6e9`. C02: mudar a meta mostra o aviso aos dois adultos e gerar pelo aviso o tira |
 
 ## 3. RNF verificados junto
 
