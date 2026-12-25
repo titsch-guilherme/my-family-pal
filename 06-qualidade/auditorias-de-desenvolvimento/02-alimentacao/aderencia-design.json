@@ -16568,11 +16568,11 @@
       "prototipo": "05-design/telas/3-aprovado/alimentacao/Receitas/Receitas.dc.html",
       "prototipo_img": "proto-Receitas-lista-compact-dark-and.png",
       "diff_img": "diff-and-receitas-lista-compact-escuro-nativo.png",
-      "ssim": 0.5878,
+      "ssim": 0.5918,
       "layout": 0.9876,
-      "cor": 0.9731,
-      "conteudo": 0.868,
-      "aderencia": 0.7848,
+      "cor": 0.9733,
+      "conteudo": 0.8689,
+      "aderencia": 0.7868,
       "deslocamento": 0,
       "regioes": [
         {
@@ -16586,8 +16586,8 @@
       ],
       "limiar": 0.95,
       "status": "abaixo",
-      "sha": "d14089144",
-      "comparado_em": "2026-12-24T03:56:18"
+      "sha": "f94a6103f",
+      "comparado_em": "2026-12-25T05:49:49"
     },
     {
       "arquivo": "and-receitas-lista-compact-nativo.png",
@@ -16600,11 +16600,11 @@
       "prototipo": "05-design/telas/3-aprovado/alimentacao/Receitas/Receitas.dc.html",
       "prototipo_img": "proto-Receitas-lista-compact-light-and.png",
       "diff_img": "diff-and-receitas-lista-compact-nativo.png",
-      "ssim": 0.537,
-      "layout": 0.9816,
+      "ssim": 0.5419,
+      "layout": 0.9817,
       "cor": 0.9983,
-      "conteudo": 0.8515,
-      "aderencia": 0.7627,
+      "conteudo": 0.8523,
+      "aderencia": 0.7651,
       "deslocamento": -4,
       "regioes": [
         {
@@ -16618,8 +16618,8 @@
       ],
       "limiar": 0.95,
       "status": "abaixo",
-      "sha": "d14089144",
-      "comparado_em": "2026-12-24T03:56:20"
+      "sha": "f94a6103f",
+      "comparado_em": "2026-12-25T05:49:51"
     },
     {
       "arquivo": "and-receitas-lista-expanded-escuro-nativo.png",
@@ -16632,17 +16632,17 @@
       "prototipo": "05-design/telas/3-aprovado/alimentacao/Receitas/Receitas.dc.html",
       "prototipo_img": "proto-Receitas-lista-expanded-dark-and.png",
       "diff_img": "diff-and-receitas-lista-expanded-escuro-nativo.png",
-      "ssim": 0.9593,
-      "layout": 0.995,
-      "cor": 0.9923,
-      "conteudo": 0.4676,
-      "aderencia": 0.9766,
+      "ssim": 0.9633,
+      "layout": 0.9952,
+      "cor": 0.9924,
+      "conteudo": 0.4669,
+      "aderencia": 0.9787,
       "deslocamento": 0,
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "d14089144",
-      "comparado_em": "2026-12-24T03:56:21"
+      "sha": "f94a6103f",
+      "comparado_em": "2026-12-25T05:49:52"
     },
     {
       "arquivo": "and-receitas-lista-expanded-nativo.png",
@@ -16655,17 +16655,17 @@
       "prototipo": "05-design/telas/3-aprovado/alimentacao/Receitas/Receitas.dc.html",
       "prototipo_img": "proto-Receitas-lista-expanded-light-and.png",
       "diff_img": "diff-and-receitas-lista-expanded-nativo.png",
-      "ssim": 0.9579,
+      "ssim": 0.9643,
       "layout": 0.9981,
       "cor": 0.9988,
-      "conteudo": 0.4288,
-      "aderencia": 0.9782,
+      "conteudo": 0.4285,
+      "aderencia": 0.9814,
       "deslocamento": 0,
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "d14089144",
-      "comparado_em": "2026-12-24T03:56:23"
+      "sha": "f94a6103f",
+      "comparado_em": "2026-12-25T05:49:54"
     },
     {
       "arquivo": "and-receitas-lista-medium-escuro-nativo.png",
@@ -16678,17 +16678,17 @@
       "prototipo": "05-design/telas/3-aprovado/alimentacao/Receitas/Receitas.dc.html",
       "prototipo_img": "proto-Receitas-lista-medium-dark-and.png",
       "diff_img": "diff-and-receitas-lista-medium-escuro-nativo.png",
-      "ssim": 0.9439,
+      "ssim": 0.9482,
       "layout": 0.9972,
-      "cor": 0.9915,
-      "conteudo": 0.6255,
-      "aderencia": 0.9694,
+      "cor": 0.9916,
+      "conteudo": 0.6245,
+      "aderencia": 0.9716,
       "deslocamento": 0,
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "d14089144",
-      "comparado_em": "2026-12-24T03:56:24"
+      "sha": "f94a6103f",
+      "comparado_em": "2026-12-25T05:49:55"
     },
     {
       "arquivo": "and-receitas-lista-medium-nativo.png",
@@ -16701,17 +16701,17 @@
       "prototipo": "05-design/telas/3-aprovado/alimentacao/Receitas/Receitas.dc.html",
       "prototipo_img": "proto-Receitas-lista-medium-light-and.png",
       "diff_img": "diff-and-receitas-lista-medium-nativo.png",
-      "ssim": 0.9414,
-      "layout": 0.9971,
+      "ssim": 0.9485,
+      "layout": 0.997,
       "cor": 0.9991,
-      "conteudo": 0.5399,
-      "aderencia": 0.9697,
+      "conteudo": 0.5389,
+      "aderencia": 0.9732,
       "deslocamento": 0,
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "d14089144",
-      "comparado_em": "2026-12-24T03:56:25"
+      "sha": "f94a6103f",
+      "comparado_em": "2026-12-25T05:49:57"
     },
     {
       "arquivo": "and-receitas-vazio-compact-escuro-nativo.png",
