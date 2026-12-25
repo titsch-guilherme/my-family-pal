@@ -24,8 +24,8 @@
     "TEXTO:ops.catalog": "5823db713a3bc304",
     "TEXTO:ops.change": "92fcd8f5182293c2",
     "TEXTO:ops.channel": "80447758b293ff88",
-    "TEXTO:ops.channelApi": "5b278e9be60a1b65",
-    "TEXTO:ops.channelMcp": "ee2f466e31ab70e5",
+    "TEXTO:ops.channelApi": "0346ea6c64f00ec1",
+    "TEXTO:ops.channelMcp": "0cb637f4e2ec9fe1",
     "TEXTO:ops.channelWeb": "52387dbbeab057ba",
     "TEXTO:ops.confirm": "58ec1fadc00ae05a",
     "TEXTO:ops.deactivate": "73424124734b8f01",
@@ -578,8 +578,8 @@
     "TEXTO:opsUser.unblockTitle": "760758938ee7cb4f",
     "TEXTO:opsUser.unblockedDone": "95da7d5ccab76ecd",
     "TEXTO:opsUser.who": "f4db6382af0e9d10",
-    "DADOS": "4505af71876b9e4d",
-    "ROTEIRO": "f89f1bb766887a7f",
+    "DADOS": "11f4c4ae5a918596",
+    "ROTEIRO": "5c9d34a8f2859bd2",
     "TEXTO:ops.checkingSession": "d9724679517030de",
     "TEXTO:ops.finishingSignIn": "23201bdc45c4b663",
     "TEXTO:ops.notFoundBody": "26027df98bb3b0b8",
@@ -3286,6 +3286,42 @@
       "sha": "b3a91f5ca",
       "de": "72bb88683b5cea5b",
       "para": "4505af71876b9e4d"
+    },
+    {
+      "item": "DADOS",
+      "classe": "mecanica",
+      "ref": "DIV-1464",
+      "em": "2026-12-25T00:03:34",
+      "sha": "b0f9de683",
+      "de": "4505af71876b9e4d",
+      "para": "11f4c4ae5a918596"
+    },
+    {
+      "item": "ROTEIRO",
+      "classe": "mecanica",
+      "ref": "DIV-1464",
+      "em": "2026-12-25T00:03:35",
+      "sha": "b0f9de683",
+      "de": "f89f1bb766887a7f",
+      "para": "5c9d34a8f2859bd2"
+    },
+    {
+      "item": "TEXTO:ops.channelApi",
+      "classe": "mecanica",
+      "ref": "DIV-1464",
+      "em": "2026-12-25T00:03:37",
+      "sha": "b0f9de683",
+      "de": "5b278e9be60a1b65",
+      "para": "0346ea6c64f00ec1"
+    },
+    {
+      "item": "TEXTO:ops.channelMcp",
+      "classe": "mecanica",
+      "ref": "DIV-1464",
+      "em": "2026-12-25T00:03:38",
+      "sha": "b0f9de683",
+      "de": "ee2f466e31ab70e5",
+      "para": "0cb637f4e2ec9fe1"
     }
   ]
 }
