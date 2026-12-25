@@ -1230,14 +1230,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "1370bc3105f9eaf1"
+        },
+        {
+          "rodada": "2026-12-25-r28",
+          "data": "2026-12-25",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "12ffa256c20c80ad"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-22-r20",
-      "data": "2026-12-23",
+      "rodada": "2026-12-25-r28",
+      "data": "2026-12-25",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "1370bc3105f9eaf1"
+      "hash": "12ffa256c20c80ad"
     },
     "RF:RF-ALI-CARDAPIO-001": {
       "tipo": "RF",
@@ -4247,14 +4255,22 @@
           "hash": "c3860d37b297df52",
           "hash_anterior": "0b7b890f0188861a",
           "feedback": "correção mecânica (DEC-054: o merge junta mudanças já aprovadas, as da r22 do 02 e as da main); DIV-1220"
+        },
+        {
+          "rodada": "2026-12-25-r28",
+          "data": "2026-12-25",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "e7483a7e2f2c5d33"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-24-r22",
-      "data": "2026-12-24",
+      "rodada": "2026-12-25-r28",
+      "data": "2026-12-25",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "c3860d37b297df52",
+      "hash": "e7483a7e2f2c5d33",
       "rfs_hash": {
         "RF-ALI-CARDAPIO-001": "71cb1c0d8f6a01b3",
         "RF-ALI-CARDAPIO-002": "d174b440ba1c9baa",
@@ -4262,7 +4278,6 @@
         "RF-ALI-CARDAPIO-004": "17ebd93d3e31866d",
         "RF-ALI-CARDAPIO-005": "c41ad4d8ef08dcc8",
         "RF-ALI-CARDAPIO-006": "9e54b9eba1012a77",
-        "RF-ALI-CARDAPIO-007": null,
         "RF-ALI-CARDAPIO-008": "6ce543b584665817",
         "RF-ALI-CARDAPIO-009": "94d28aee1b5b0f59",
         "RF-ALI-CARDAPIO-010": "526086b2feba473b",
@@ -9219,7 +9234,15 @@
       "rodada": "2026-12-25-r28",
       "gerada_em": "2026-12-25T12:41:53",
       "itens": 301,
-      "registrada_em": null
+      "registrada_em": "2026-12-25T12:44:20",
+      "revisor": "Guilherme",
+      "aprovados": 2,
+      "rejeitados": 0,
+      "pendentes": 0,
+      "propagado": {
+        "em": "2026-12-25T12:44:20",
+        "confirmado_por": "Guilherme, thread \"Cobrir a alimentação com jornadas no web\", cartão da r28, 2026-12-25 12:43 UTC"
+      }
     }
   ],
   "auditorias": [
