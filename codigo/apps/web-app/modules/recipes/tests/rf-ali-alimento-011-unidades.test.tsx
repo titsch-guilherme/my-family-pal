@@ -46,4 +46,14 @@ describe('RF-ALI-ALIMENTO-011 Alimento líquido em mililitros', () => {
     await click('Salvar');
     expect(await screen.findByText('Informe uma quantidade maior que 0.')).toBeTruthy();
   });
+
+  it('[RF-ALI-ALIMENTO-011] C02 Unidade imperial - em gramas, a quantidade acima de mil volta ao campo sem separador de milhar', async () => {
+    await renderRecipes(`/recipes/${CURRY}/edit`);
+    fireEvent.click(await screen.findByRole('button', { name: /Peito de frango/ }));
+    fireEvent.change(await screen.findByLabelText('Quanto?'), { target: { value: '1500' } });
+    await click('Salvar');
+    fireEvent.click(await screen.findByRole('button', { name: /Peito de frango/ }));
+    // "1.500" would be read back as 1.5 g once edited.
+    expect(((await screen.findByLabelText('Quanto?')) as HTMLInputElement).value).toBe('1500');
+  });
 });
