@@ -5,6 +5,9 @@ import com.myfamilypal.core.common.MfpResult
 import com.myfamilypal.core.common.nutrition.NutritionNames
 import com.myfamilypal.feature.foods.domain.CompositeFoodInput
 import com.myfamilypal.feature.foods.domain.DiaryEntry
+import com.myfamilypal.feature.foods.domain.DailyAmount
+import com.myfamilypal.feature.foods.domain.DailyFood
+import com.myfamilypal.feature.foods.domain.DailyFoods
 import com.myfamilypal.feature.foods.domain.DietaryRestrictions
 import com.myfamilypal.feature.foods.domain.EntryKind
 import com.myfamilypal.feature.foods.domain.FoodChanges
@@ -37,6 +40,19 @@ import java.text.Normalizer
 import java.time.LocalDate
 import kotlin.math.max
 import kotlin.math.roundToLong
+import java.time.Period
+import kotlin.math.abs
+import kotlin.math.roundToInt
+import com.myfamilypal.feature.foods.domain.DiaryRules
+import com.myfamilypal.feature.foods.domain.PercentSplit
+import com.myfamilypal.feature.foods.domain.ProfileField
+import com.myfamilypal.feature.foods.domain.Suggestion
+import com.myfamilypal.feature.foods.domain.SuggestionExplanation
+import com.myfamilypal.feature.foods.domain.SuggestionHealthWrites
+import com.myfamilypal.feature.foods.domain.SuggestionParams
+import com.myfamilypal.feature.foods.domain.SuggestionPrefill
+import com.myfamilypal.feature.foods.domain.SuggestionProblem
+import com.myfamilypal.feature.foods.domain.WeightGoal
 
 /** "Now" of the example data: 12 Dec 2026, 16:10 (the web-app's FAKE_NOW; the meal of the hour is the afternoon snack). */
 val FAKE_DIARY_NOW: java.time.LocalDateTime = DIARY_TODAY.atTime(16, 10)
@@ -48,11 +64,32 @@ data class FakeRecipe(val recipeId: String, val name: String, val perServing: Ma
 
 data class FakeTargets(val targets: Targets?, val history: List<TargetsHistoryItem>)
 
+data class FakeWeight(val date: LocalDate, val createdAt: String, val kg: Double)
+
+/** What the health area keeps of an adult for the suggested target (DEC-744): profile, weight records and weight goal. */
+data class FakeHealth(
+    val sex: String? = null,
+    val birthDate: LocalDate? = null,
+    val heightCm: Double? = null,
+    val activityLevel: String? = null,
+    val restingKcal: Int? = null,
+    val weights: List<FakeWeight> = emptyList(),
+    val goalTargetKg: Double? = null,
+    /** The name the member gave the weight goal; null for the default name. */
+    val goalTitle: String? = null,
+) {
+    /** The latest weight record: latest date, then latest recorded (RN-ALI-MACRO-014). */
+    val latestWeight get() = weights.maxWithOrNull(compareBy({ it.date }, { it.createdAt }))?.kg
+}
+
 /** Mutable diary state of the fake (inside [FakeFoodsState]). */
 class FakeDiaryState {
     var today: LocalDate = DIARY_TODAY
     var entries: List<FakeEntry> = DIARY_ENTRIES
     var targets: MutableMap<String, FakeTargets> = TARGETS.toMutableMap()
+    /** Kept without a target too: the list waits for the next one (RN-ALI-MACRO-017). */
+    var dailyFoods: MutableMap<String, List<DailyFood>> = DAILY_FOODS.toMutableMap()
+    var health: MutableMap<String, FakeHealth> = HEALTH.toMutableMap()
     var restrictions: MutableMap<String, DietaryRestrictions> = RESTRICTIONS.toMutableMap()
     var favorites: MutableMap<String, List<QuickItem>> = FAVORITES.toMutableMap()
     /** Approved menu per member and date (future days show it as planned). */
@@ -345,7 +382,21 @@ internal class FakeDiaryGateway(private val state: FakeFoodsState) : FoodsGatewa
     override suspend fun getMemberMacroTargets(familyId: String, memberId: String, includeHistory: Boolean): MfpResult<MemberTargets> = guard {
         access(memberId)
         val t = d.targets[memberId] ?: FakeTargets(null, emptyList())
-        MemberTargets(t.targets, false, if (includeHistory) t.history else emptyList())
+        val daily = d.dailyFoods[memberId].orEmpty()
+        // RN-ALI-MACRO-016: the weight in force when the suggested target was saved against the latest record.
+        val health = d.health[memberId]
+        val savedAt = t.history.firstOrNull()?.changedAt?.takeIf { t.targets?.origin == TargetsOrigin.Suggested }
+        val used = savedAt?.let { at -> health?.copy(weights = health.weights.filter { it.createdAt <= at })?.latestWeight }
+        val now = savedAt?.let { health?.latestWeight }
+        MemberTargets(
+            t.targets,
+            used != null && now != null && abs(now - used) >= 2,
+            if (includeHistory) t.history else emptyList(),
+            if (t.targets != null && daily.isNotEmpty()) DailyFoods(scale(daily.fold(Macros.Zero) { a, f -> a + f.values }, 1.0), daily) else null,
+            used,
+            now,
+            savedAt?.let { health?.goalTargetKg },
+        )
     }
 
     override suspend fun setMemberMacroTargets(familyId: String, memberId: String, targets: TargetsInput): MfpResult<Unit> = guard {
@@ -358,11 +409,103 @@ internal class FakeDiaryGateway(private val state: FakeFoodsState) : FoodsGatewa
         d.targets[memberId] = FakeTargets(stored, listOf(TargetsHistoryItem(stored, me.memberId, recordedAt())) + current.history)
     }
 
+    override suspend fun calculateSuggestedMacroTargets(familyId: String, memberId: String, params: SuggestionParams?): MfpResult<Suggestion> = guard {
+        val me = access(memberId, adultOnly = true)
+        if (me.members.any { it.memberId == memberId && it.dependent }) throw Refused("no-suggestion-for-dependents")
+        val h = d.health[memberId] ?: FakeHealth()
+        val weight = params?.weightKg ?: h.latestWeight
+        val goalTarget = h.goalTargetKg
+        val prefill = SuggestionPrefill(
+            goal = if (goalTarget == null || weight == null) null else if (goalTarget < weight) WeightGoal.Lose else if (goalTarget > weight) WeightGoal.Gain else WeightGoal.Maintain,
+            currentWeightKg = h.latestWeight,
+            targetWeightKg = goalTarget,
+            hasWeightGoal = goalTarget != null,
+            activityLevel = h.activityLevel,
+            restingKcal = h.restingKcal,
+        )
+        val target = goalTarget ?: params?.targetWeightKg
+        when {
+            params == null -> Suggestion(prefill)
+            weight != null && target != null && params.goal == WeightGoal.Lose && target >= weight -> Suggestion(prefill, problem = SuggestionProblem.TargetNotBelow)
+            weight != null && target != null && params.goal == WeightGoal.Gain && target <= weight -> Suggestion(prefill, problem = SuggestionProblem.TargetNotAbove)
+            else -> suggestion(params, h, weight, prefill)
+        }
+    }
+
+    /** The account of RN-ALI-MACRO-013, as the service does it, over the catalog's factors, splits and floors. */
+    private fun suggestion(params: SuggestionParams, h: FakeHealth, weight: Double?, prefill: SuggestionPrefill): Suggestion {
+        val sex = params.sex?.wire ?: h.sex
+        val birth = params.birthDate ?: h.birthDate
+        val height = params.heightCm ?: h.heightCm
+        val resting = params.restingKcal
+        val missing = buildList {
+            if (weight == null && (resting == null || params.goal != WeightGoal.Maintain)) add(ProfileField.Weight)
+            if (resting != null) return@buildList
+            if (height == null) add(ProfileField.Height)
+            if (sex == null) add(ProfileField.Sex)
+            if (birth == null) add(ProfileField.BirthDate)
+        }
+        if (missing.isNotEmpty()) return Suggestion(prefill, missingProfile = missing)
+        val bmr = resting?.toDouble() ?: (10 * weight!! + 6.25 * height!! - 5 * Period.between(birth!!, d.today).years + if (sex == "male") 5 else -161)
+        val factor = NutritionNames.activityLevels.first { it.id == params.activityLevel }.factor
+        val direction = when (params.goal) { WeightGoal.Lose -> -1; WeightGoal.Maintain -> 0; WeightGoal.Gain -> 1 }
+        val adjustment = if (direction == 0) 0 else (direction * (params.pacePercentPerWeek ?: 0.0) / 100 * weight!! * 7700 / 7).roundToInt()
+        val raw = round10(bmr * factor + adjustment).toInt()
+        val floor = if (sex == "female") 1200 else 1500
+        val kcal = max(raw, floor)
+        val split = params.goal.catalog.let { PercentSplit(it.carbs, it.protein, it.fat) }
+        val (carbs, protein, fat) = DiaryRules.gramsFromPercent(kcal.toDouble(), split)
+        return Suggestion(
+            prefill,
+            Targets(kcal.toDouble(), protein.toDouble(), carbs.toDouble(), fat.toDouble(), percentMode = true, percent = split, origin = TargetsOrigin.Suggested),
+            SuggestionExplanation(bmr.roundToInt(), factor, adjustment, raw < floor, round10(bmr * factor).toInt()),
+        )
+    }
+
+    override suspend fun getActiveWeightGoalTitle(familyId: String, memberId: String): MfpResult<String?> = guard {
+        access(memberId, adultOnly = true)
+        d.health[memberId]?.takeIf { it.goalTargetKg != null }?.goalTitle
+    }
+
+    override suspend fun writeSuggestionHealth(familyId: String, memberId: String, writes: SuggestionHealthWrites, today: LocalDate): MfpResult<Unit> = guard {
+        access(memberId, adultOnly = true)
+        val h = d.health[memberId] ?: FakeHealth()
+        val p = writes.profile
+        val weight = writes.weightGoal?.initialKg ?: writes.weightKg
+        d.health[memberId] = h.copy(
+            sex = p.sex?.wire ?: h.sex,
+            birthDate = p.birthDate ?: h.birthDate,
+            heightCm = p.heightCm ?: h.heightCm,
+            activityLevel = p.activityLevel ?: h.activityLevel,
+            restingKcal = p.restingKcal ?: h.restingKcal,
+            weights = if (weight == null) h.weights else h.weights + FakeWeight(today, "${today}T16:09:00-03:00", weight),
+            goalTargetKg = writes.weightGoal?.targetKg ?: h.goalTargetKg,
+            goalTitle = writes.weightGoal?.title ?: h.goalTitle,
+        )
+    }
+
     override suspend fun deleteMemberMacroTargets(familyId: String, memberId: String): MfpResult<Unit> = guard {
         access(memberId)
         val current = d.targets[memberId]
         if (current?.targets == null) throw Refused("targets-not-found")
         d.targets[memberId] = FakeTargets(null, current.history)
+    }
+
+    override suspend fun setDailyFood(familyId: String, memberId: String, foodId: String, amount: DailyAmount?): MfpResult<Unit> = guard {
+        access(memberId)
+        val list = d.dailyFoods[memberId].orEmpty()
+        if (amount == null) {
+            d.dailyFoods[memberId] = list.filter { it.foodId != foodId }
+            return@guard
+        }
+        if (d.targets[memberId]?.targets == null) throw Refused("targets-required")
+        val food = foods().firstOrNull { it.foodId == foodId } ?: throw Refused("food-not-found")
+        val measure = recordableMeasures(food).firstOrNull { it.measureId == amount.measureId } ?: throw Refused("invalid-measure")
+        val base = round2(measure.baseAmount * amount.quantity)
+        val item = DailyFood(foodId, food.name, food.composition != null, measure.measureId, measure.name ?: measure.kind, amount.quantity, base, food.liquid, scale(food.per100, base / 100))
+        val known = list.any { it.foodId == foodId }
+        if (!known && list.size >= 20) throw Refused("too-many-daily-foods")
+        d.dailyFoods[memberId] = if (known) list.map { if (it.foodId == foodId) item else it } else list + item
     }
 
     override suspend fun searchRecipes(familyId: String, text: String): MfpResult<List<RecipeHit>> = guard {

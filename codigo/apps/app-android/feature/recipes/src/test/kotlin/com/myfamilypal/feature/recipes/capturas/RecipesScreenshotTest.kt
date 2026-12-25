@@ -32,6 +32,7 @@ class RecipesScreenshotTest(private val v: Variante<RecipesScreens>) {
         val persona = when (v.caso.id) {
             "receitas-vazio" -> FakeRecipesPersona.EmptyFamily
             "receitas-detalhe-dependente" -> FakeRecipesPersona.Dependent
+            "receitas-detalhe-flexivel" -> FakeRecipesPersona.Flexible
             else -> FakeRecipesPersona.Adult
         }
         val s = RecipesScreens(compose, RecipesWorld(persona), Moldura.de(v))
@@ -61,6 +62,15 @@ class RecipesScreenshotTest(private val v: Variante<RecipesScreens>) {
                 type("Buscar alimento", "coco")
                 click("Leite de coco")
                 type("Quanto?", "200")
+            },
+            caso("RF-ALI-RECEITA-012", "receitas-detalhe-flexivel") { detail() },
+            caso("RF-ALI-RECEITA-012", "receitas-ingrediente-flexivel") {
+                form()
+                click("Adicionar ingrediente")
+                type("Buscar alimento", "arroz")
+                click("Arroz branco cru")
+                type("Quanto?", "1")
+                click("Quantidade flexível")
             },
             caso("RF-ALI-RECEITA-008", "receitas-ingrediente-medidas") {
                 form()

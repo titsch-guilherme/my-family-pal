@@ -297,26 +297,7 @@ private fun DayContent(
 ) {
     val res = LocalContext.current.resources
     val navigator = LocalMfpNavigator.current
-    val members = day.context.members
-    if (members.size > 1) {
-        val whose = stringResource(R.string.nutrition_whose_data)
-        Row(
-            // .sx-members: 40 dp chips with 2 dp above and 4 dp below.
-            Modifier.fillMaxWidth().padding(top = 2.dp, bottom = 4.dp).chipRows().horizontalScroll(rememberScrollState()).selectableGroup().semantics { contentDescription = whose },
-            horizontalArrangement = Arrangement.spacedBy(8.dp),
-        ) {
-            // Avatar tone by the member's place in the list, as in the health sections (prototype Diario).
-            members.forEachIndexed { i, m ->
-                MfpFilterChip(
-                    text = if (m.memberId == day.context.memberId) stringResource(R.string.nutrition_you) else m.displayName,
-                    selected = m.memberId == day.memberId,
-                    onClick = { actions.go(null, m.memberId) },
-                    radio = true,
-                    avatar = { MfpMiniAvatar(m.displayName, tone = i % 4 + 1) },
-                )
-            }
-        }
-    }
+    MemberChips(day.context, day.memberId) { actions.go(null, it) }
     if (!online) MfpBanner(stringResource(R.string.diary_offline_banner), tone = MfpTone.Warning)
     val member = day.member
     if (!day.self && member != null) {

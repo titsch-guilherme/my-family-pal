@@ -142,4 +142,8 @@
     <string name="menu_range_short_two_months">%2$s %1$s to %4$s %3$s</string>
 
     <string name="recipes_in_menu_edit_note">This recipe is on the menu for %1$s. That menu keeps the values from when it was added; generate it again to use the new version.</string>
+    <string name="recipes_flexible_quantity">Flexible amount</string>
+    <string name="recipes_flexible_quantity_hint">The menu can increase or decrease this ingredient to reach each person\'s target. The others stay as in the recipe.</string>
+    <string name="recipes_flexible">Flexible</string>
+    <string name="recipes_flexible_note">The menu adjusts the flexible ones to each person\'s target. These are the recipe\'s amounts.</string>
 </resources>
