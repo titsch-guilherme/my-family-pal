@@ -683,3 +683,4 @@ onFlowComplete:
 - extendedWaitUntil:
     visible: "Molho da casa registrado no almoço\\."
     timeout: 20000
+- runFlow: ../../subflows/ver-diario.yaml

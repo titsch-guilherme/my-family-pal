@@ -1,0 +1,21 @@
+appId: ${APP_ID}
+name: "buscar e abrir um alimento"
+---
+# Da lista de Alimentos: apaga a busca anterior, procura pelo nome e abre os detalhes.
+# env: ALIMENTO (o nome, como na lista).
+- runFlow: limpar-busca-de-alimentos.yaml
+- tapOn: "Buscar alimento"
+- inputText: ${ALIMENTO}
+- runFlow: fechar-teclado.yaml
+# O nome está no campo da busca e na lista.
+- extendedWaitUntil:
+    visible:
+      text: ${ALIMENTO}
+      index: 1
+    timeout: 20000
+- tapOn:
+    text: ${ALIMENTO}
+    index: 1
+- extendedWaitUntil:
+    visible: "Informação nutricional.*"
+    timeout: 20000

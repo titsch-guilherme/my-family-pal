@@ -103,6 +103,7 @@ onFlowComplete:
 - extendedWaitUntil:
     visible: "Bananas, cruas registrado n.*"
     timeout: 20000
+- runFlow: ../../subflows/ver-diario.yaml
 - extendedWaitUntil:
     visible: "Consumido 210 kcal hoje"
     timeout: 20000
@@ -174,6 +175,7 @@ onFlowComplete:
 - extendedWaitUntil:
     visible: "Pasta de amendoim, .* registrado no almoço\\."
     timeout: 20000
+- runFlow: ../../subflows/ver-diario.yaml
 - extendedWaitUntil:
     visible: "Mais ações"
     timeout: 15000

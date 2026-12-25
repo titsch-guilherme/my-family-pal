@@ -186,6 +186,7 @@ onFlowComplete:
 - extendedWaitUntil:
     visible: "Pão italiano registrado no jantar\\."
     timeout: 20000
+- runFlow: ../../subflows/ver-diario.yaml
 - extendedWaitUntil:
     visible: "Mais ações"
     timeout: 15000

@@ -348,6 +348,16 @@ onFlowComplete:
     when:
       platform: Android
     file: ../../subflows/fechar-teclado-da-folha.yaml
+# "Líquido (mL)" fica acima dos valores: é escolhido antes deles, e a marca é conferida.
+- scrollUntilVisible:
+    element: "Líquido \\(mL\\)"
+    direction: DOWN
+    centerElement: true
+- waitForAnimationToEnd
+- tapOn: "Líquido \\(mL\\)"
+- assertVisible:
+    text: "Líquido \\(mL\\)"
+    selected: true
 - runFlow:
     file: ../../subflows/preencher-numero.yaml
     env:
@@ -363,10 +373,6 @@ onFlowComplete:
     env:
       CAMPO: "Gordura, g"
       VALOR: "0,2"
-- scrollUntilVisible:
-    element: "Líquido \\(mL\\)"
-    direction: DOWN
-- tapOn: "Líquido \\(mL\\)"
 - scrollUntilVisible:
     element: "Salvar"
     direction: DOWN
@@ -408,10 +414,7 @@ onFlowComplete:
     env:
       CAMPO: "Nome da porção.*"
 - inputText: "3 biscoitos"
-- runFlow:
-    when:
-      platform: Android
-    file: ../../subflows/fechar-teclado-da-folha.yaml
+- runFlow: ../../subflows/fechar-teclado-da-folha.yaml
 - runFlow:
     file: ../../subflows/preencher-numero.yaml
     env:

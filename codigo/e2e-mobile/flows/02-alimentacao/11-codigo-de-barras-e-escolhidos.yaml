@@ -184,6 +184,7 @@ onFlowComplete:
 - extendedWaitUntil:
     visible: "Pão italiano registrado no jantar\\."
     timeout: 20000
+- runFlow: ../../subflows/ver-diario.yaml
 - extendedWaitUntil:
     visible: "Mais ações"
     timeout: 15000
@@ -273,6 +274,7 @@ onFlowComplete:
 - extendedWaitUntil:
     visible: "Pão italiano registrado no café da manhã\\."
     timeout: 20000
+- runFlow: ../../subflows/ver-diario.yaml
 
 # Dois itens dos recentes: o contador mostra 2, e voltar pergunta antes de descartar (DIARIO-017 C02).
 - extendedWaitUntil:
@@ -328,6 +330,7 @@ onFlowComplete:
 - extendedWaitUntil:
     visible: "2 itens registrados no lanche da tarde\\."
     timeout: 20000
+- runFlow: ../../subflows/ver-diario.yaml
 - extendedWaitUntil:
     visible: "Mais ações"
     timeout: 15000

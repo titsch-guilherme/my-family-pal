@@ -122,6 +122,7 @@ onFlowComplete:
 - extendedWaitUntil:
     visible: "Chá com bolo registrado n.*"
     timeout: 20000
+- runFlow: ../../subflows/ver-diario.yaml
 - extendedWaitUntil:
     visible: "Mais ações"
     timeout: 15000
@@ -230,9 +231,10 @@ onFlowComplete:
 - assertVisible:
     text: "No cardápio: Frango grelhado.*"
     below: "Jantar"
-- tapOn:
-    text: "Comi o planejado"
-    below: "Jantar"
+- runFlow:
+    file: ../../subflows/comi-o-planejado.yaml
+    env:
+      REFEICAO: "Jantar"
 - extendedWaitUntil:
     visible: "Jantar registrado: .*"
     timeout: 20000

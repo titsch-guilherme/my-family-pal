@@ -251,6 +251,7 @@ onFlowComplete:
 - extendedWaitUntil:
     visible: "Café da padaria registrado n.*"
     timeout: 20000
+- runFlow: ../../subflows/ver-diario.yaml
 - extendedWaitUntil:
     visible: "Mais ações"
     timeout: 15000
@@ -336,6 +337,7 @@ onFlowComplete:
 - extendedWaitUntil:
     visible: "Pizza registrado n.*"
     timeout: 20000
+- runFlow: ../../subflows/ver-diario.yaml
 - extendedWaitUntil:
     visible: "Mais ações"
     timeout: 15000

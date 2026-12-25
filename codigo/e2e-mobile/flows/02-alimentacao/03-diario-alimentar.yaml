@@ -248,6 +248,7 @@ onFlowComplete:
 - extendedWaitUntil:
     visible: "Bananas, cruas registrado no café da manhã."
     timeout: 20000
+- runFlow: ../../subflows/ver-diario.yaml
 
 # Trocar a refeição antes de registrar: o item entra no lanche da tarde (DIARIO-003 C03).
 - extendedWaitUntil:
@@ -376,6 +377,7 @@ onFlowComplete:
 - extendedWaitUntil:
     visible: "Café na padaria registrado no almoço."
     timeout: 20000
+- runFlow: ../../subflows/ver-diario.yaml
 - extendedWaitUntil:
     visible: "Mais ações"
     timeout: 15000

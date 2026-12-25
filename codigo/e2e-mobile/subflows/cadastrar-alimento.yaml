@@ -1,0 +1,55 @@
+appId: ${APP_ID}
+name: "cadastrar um alimento da família"
+---
+# Da lista de Alimentos: cadastra com os valores por 100 g ou, com LIQUIDO "sim", por 100 mL, e volta à lista.
+# env: NOME, KCAL, CARBOIDRATO, PROTEINA, GORDURA e LIQUIDO ("sim" ou ausente).
+- tapOn: "Adicionar"
+- extendedWaitUntil:
+    visible: "Cadastrar alimento"
+    timeout: 15000
+- runFlow:
+    file: tocar-campo.yaml
+    env:
+      CAMPO: "Nome"
+- inputText: ${NOME}
+- runFlow: fechar-teclado-da-folha.yaml
+- runFlow:
+    when:
+      true: ${typeof LIQUIDO !== 'undefined'}
+    commands:
+      - scrollUntilVisible:
+          element: "Líquido \\(mL\\)"
+          direction: DOWN
+          centerElement: true
+      - waitForAnimationToEnd
+      - tapOn: "Líquido \\(mL\\)"
+      - assertVisible:
+          text: "Líquido \\(mL\\)"
+          selected: true
+- runFlow:
+    file: preencher-numero.yaml
+    env:
+      CAMPO: "Calorias, kcal"
+      VALOR: ${KCAL}
+- runFlow:
+    file: preencher-numero.yaml
+    env:
+      CAMPO: "Carboidrato, g"
+      VALOR: ${CARBOIDRATO}
+- runFlow:
+    file: preencher-numero.yaml
+    env:
+      CAMPO: "Proteína, g"
+      VALOR: ${PROTEINA}
+- runFlow:
+    file: preencher-numero.yaml
+    env:
+      CAMPO: "Gordura, g"
+      VALOR: ${GORDURA}
+- scrollUntilVisible:
+    element: "Salvar"
+    direction: DOWN
+- tapOn: "Salvar"
+- extendedWaitUntil:
+    visible: "Buscar alimento"
+    timeout: 20000

@@ -16,6 +16,7 @@ name: "registrar calorias rápidas no almoço"
 - extendedWaitUntil:
     visible: "${DESCRICAO} registrado no almoço\\."
     timeout: 20000
+- runFlow: ver-diario.yaml
 - extendedWaitUntil:
     visible: "Mais ações"
     timeout: 15000

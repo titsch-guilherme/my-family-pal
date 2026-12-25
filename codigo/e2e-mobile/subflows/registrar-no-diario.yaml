@@ -28,6 +28,7 @@ name: "registrar um alimento no diário"
 - extendedWaitUntil:
     visible: ".* registrado n[oa] .*"
     timeout: 20000
+- runFlow: ver-diario.yaml
 - extendedWaitUntil:
     visible: "Mais ações"
     timeout: 15000
