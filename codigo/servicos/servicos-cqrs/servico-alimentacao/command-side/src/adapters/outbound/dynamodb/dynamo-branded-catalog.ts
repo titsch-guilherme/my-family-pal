@@ -5,8 +5,9 @@
 // The barcode needs no pointer: the id of a product is its code.
 import { setTimeout as sleep } from 'node:timers/promises';
 import { BatchWriteCommand, GetCommand, PutCommand, QueryCommand, UpdateCommand } from '@aws-sdk/lib-dynamodb';
-import { isBrandedId, shardOf } from '../../../domain/branded-food.ts';
+import { brandedIdOf, isBrandedId, shardOf } from '../../../domain/branded-food.ts';
 import type { BrandedCatalogLoadStore, HashedItem } from '../../../ports/branded-catalog-load.ts';
+import type { BaseCatalogStore } from '../../../ports/base-catalog-store.ts';
 import type { BaseCatalog } from '../../../ports/write-store.ts';
 import type { DocumentClientLike } from './document-client.ts';
 
@@ -131,5 +132,28 @@ export class CatalogWithBrands<T> implements BaseCatalog<T> {
     if (!isBrandedId(foodId)) return this.#base.get(foodId);
     const out = (await this.#client.send(new GetCommand({ TableName: this.#table, Key: brandedKey(foodId) }))) as { Item?: { data: T } } | undefined;
     return out?.Item?.data;
+  }
+}
+
+/** Which item each code belongs to, branded products included. */
+export class OwnersWithBrands implements Pick<BaseCatalogStore, 'ownersOf'> {
+  readonly #base: Pick<BaseCatalogStore, 'ownersOf'>;
+  readonly #client: DocumentClientLike;
+  readonly #table: string;
+
+  constructor(base: Pick<BaseCatalogStore, 'ownersOf'>, client: DocumentClientLike, brandedTable: string) {
+    this.#base = base;
+    this.#client = client;
+    this.#table = brandedTable;
+  }
+
+  async ownersOf(barcodes: ReadonlyArray<string>): Promise<ReadonlyMap<string, string>> {
+    const owners = new Map(await this.#base.ownersOf(barcodes));
+    // The lengths of one code are one product.
+    const ids = [...new Set(barcodes.filter((barcode) => !owners.has(barcode)).map(brandedIdOf))];
+    const found = await Promise.all(ids.map((foodId) => this.#client.send(new GetCommand({ TableName: this.#table, Key: brandedKey(foodId), ProjectionExpression: 'SK' })) as Promise<{ Item?: object } | undefined>));
+    const products = new Set(ids.filter((_, i) => found[i]?.Item));
+    for (const barcode of barcodes) if (!owners.has(barcode) && products.has(brandedIdOf(barcode))) owners.set(barcode, brandedIdOf(barcode));
+    return owners;
   }
 }
