@@ -22,7 +22,7 @@ import { escape, fillFood, main, nav, newFood, notice, openSection, startFamily 
 const BREAD = 'Pão italiano da casa';
 const BUTTER = 'Manteiga da casa';
 const SAUCE = 'Molho de tomate da casa';
-const SOUP = 'Sopa de legumes da casa';
+const SOUP = 'Sopa de legumes do jantar';
 const WATER = 'Água com gás';
 const YOGURT = 'Granola da casa';
 // Codes only this family knows; the family's own foods come before any catalog.
