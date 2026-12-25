@@ -5,7 +5,7 @@ deriva_de: [01-requisitos-funcionais/05-backoffice/capacidades/api-de-gestao/his
 afeta: [servico-identidade-familia, servico-alimentacao, servico-saude, web-admin-app]
 rf: RF-BKO-API-003
 status_teste: automatizado   # não iniciado | em andamento | automatizado | verificado em dev | verificado em prod | regrediu
-atualizado: 2026-12-24
+atualizado: 2026-12-25
 ---
 
 # Validação — RF-BKO-API-003 Gerir o cardápio de uma família pela API
@@ -63,7 +63,8 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | Execução | Data | SHA | Onde | Resultado | Registro e evidência |
 |---|---|---|---|---|---|
 | E1 | 2026-12-24 | `7a3dae5f8` | Local (Vitest) | passou | PR do cardápio na API de gestão; resultados em `06-qualidade/auditorias-de-desenvolvimento/05-backoffice/_local/` |
-| E2 | 2026-12-24 | `406c54270` | Local (Vitest) | passou | PR do limite de chamadas; a geração passa a aceitar o idioma (DEC-1565, PR 610), com um teste novo do lado do operador; resultados em `06-qualidade/auditorias-de-desenvolvimento/05-backoffice/_local/` |
+| E2 | 2026-12-25 | `89cdc9b31` | Local (Vitest) | passou | PR da revalidação do cardápio: a geração aceita o idioma (DEC-1565, PR 610), com um teste novo do lado do operador; resultados em `06-qualidade/auditorias-de-desenvolvimento/05-backoffice/_local/` |
+| E3 | 2026-12-25 | `f8e004866` | dev | passou | PR da revalidação do cardápio. Com operador e família de teste, apagados no fim: ler (igual ao app), trocar o jantar de um cardápio aprovado (continua aprovado, e a lista de compras muda), gerar de novo (rascunho) e receita de fora da família (422). O registro na trilha não foi conferido |
 
 ## 3. RNF verificados junto
 
@@ -77,7 +78,7 @@ Uma linha por rodada, escrita pelo `validacao.py revalidar` (`V1` = validação 
 | Rodada | Data | Artefatos alterados | Critérios reexecutados | Sem impacto (motivo) | Execução |
 |---|---|---|---|---|---|
 | V1 | 2026-12-24 | validação inicial | C01, C02, C03, C04 | — | E1 |
-| V2 | 2026-12-24 | Contrato `codigo/contratos/nutrition/admin/commands/AdminGenerateWeeklyMenu.v1.json` f3ef6a45→fd0f63d3 | C01, C02, C03, C04 | — | E2 |
+| V2 | 2026-12-25 | Contrato `codigo/contratos/nutrition/admin/commands/AdminGenerateWeeklyMenu.v1.json` f3ef6a45→fd0f63d3 | C01, C02, C03, C04 | — | E2 |
 
 ## 5. Critérios retirados
 
@@ -88,4 +89,4 @@ Cenários removidos da história. A linha sai da tabela 1 e fica aqui com a últ
 
 ## 6. Desvios e observações
 
-O serviço prova o evento `WeeklyMenuUpdated` com o ator da equipe; a frase "Cardápio alterado pela Equipe My Family Pal" é escrita pela linha do tempo (RF-BKO-VISAO-006). A cobertura das metas aparece ao operador por decisão do responsável (DEC-1502). Falta provar em dev com o DynamoDB real.
+O serviço prova o evento `WeeklyMenuUpdated` com o ator da equipe; a frase "Cardápio alterado pela Equipe My Family Pal" é escrita pela linha do tempo (RF-BKO-VISAO-006). A cobertura das metas aparece ao operador por decisão do responsável (DEC-1502). Provado em dev (E3), numa versão anterior ao PR 611: repetir a mesma troca ainda dizia que as porções mudavam, o que bate com o defeito da ordem das chaves no DynamoDB, corrigido com o `sameValue` no 611. Falta repetir essa chamada depois do deploy dele.
