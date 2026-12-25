@@ -113,6 +113,9 @@ export interface DoneSet {
 /** Epley estimate of the one-repetition maximum, shown always as "estimated" (RN-SAU-EXERCICIO-005). */
 export const estimatedOneRepMax = (loadKg: number, reps: number): number => (reps <= 1 ? loadKg : Math.round(loadKg * (1 + reps / 30) * 10) / 10);
 
+/** Orders two ISO instants. They may come with different offsets, so their text does not tell which one is first. */
+export const compareInstants = (a: string, b: string): number => Date.parse(a) - Date.parse(b);
+
 /* ------------------------------------------------------------------------------------------ workouts */
 
 export interface WorkoutExercise {
