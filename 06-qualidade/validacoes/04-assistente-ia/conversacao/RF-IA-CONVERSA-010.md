@@ -55,14 +55,17 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | Critério | Componente | Nível | Teste | Onde roda | Execução | Resultado |
 |---|---|---|---|---|---|---|
 | C01 Compartilhar convite pelo assistente | agente | — | N/A — observado em uso por telemetria (ADR-0053) | — | — | — |
-| C01 Compartilhar convite pelo assistente | and, ios, web | — | N/A — observado em uso por telemetria (ADR-0053) | — | — | — |
+| C01 Compartilhar convite pelo assistente | and, ios | — | N/A — observado em uso por telemetria (ADR-0053) | — | — | — |
+| C01 Compartilhar convite pelo assistente | web | — | N/A — observado em uso por telemetria (ADR-0053) | — | — | — |
 | C02 Ler código de barras | agente | — | N/A — observado em uso por telemetria (ADR-0053) | — | — | — |
-| C02 Ler código de barras | and, ios, web | — | N/A — observado em uso por telemetria (ADR-0053) | — | — | — |
-| C03 No web-app sem câmera | agente | unitário | `codigo/servicos/api-agente/tests/conversations/family.test.ts` | Local (Vitest) | E1 | passou |
+| C02 Ler código de barras | and, ios | — | N/A — observado em uso por telemetria (ADR-0053) | — | — | — |
+| C02 Ler código de barras | web | — | N/A — observado em uso por telemetria (ADR-0053) | — | — | — |
+| C03 No web-app sem câmera | agente | unitário | `codigo/servicos/api-agente/tests/conversations/family.test.ts` | Local (Vitest) | E3 | passou |
 | C03 No web-app sem câmera | and, ios |  |  |  |  |  |
-| C03 No web-app sem câmera | web |  |  |  |  |  |
+| C03 No web-app sem câmera | web | mockado | `codigo/apps/web-app/modules/assistant/tests/familia.test.tsx` | Local (Vitest) | E3 | passou |
 | C04 Nada sai do dispositivo sem toque | agente | — | N/A — observado em uso por telemetria (ADR-0053) | — | — | — |
-| C04 Nada sai do dispositivo sem toque | and, ios, web | — | N/A — observado em uso por telemetria (ADR-0053) | — | — | — |
+| C04 Nada sai do dispositivo sem toque | and, ios | — | N/A — observado em uso por telemetria (ADR-0053) | — | — | — |
+| C04 Nada sai do dispositivo sem toque | web | — | N/A — observado em uso por telemetria (ADR-0053) | — | — | — |
 
 ## 2. Execuções
 
@@ -70,7 +73,9 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 
 | Execução | Data | SHA | Onde | Resultado | Registro e evidência |
 |---|---|---|---|---|---|
-| E1 | 2026-12-24 | `413b4274c` | Local Linux (nuvem): Vitest (api-agente, 326 testes) | passou | PR do serviço, branch `claude/assistente-familia` |
+| E1 | 2026-12-24 | `413b4274c` | Local Linux (nuvem): Vitest (api-agente, 326 testes) | passou | [PR 507](https://github.com/titsch-guilherme/my-family-pal/pull/507) |
+| E2 | 2026-12-24 | `37854f785` | Local Linux (nuvem): Vitest (web-app-assistant 117, api-agente 391) | passou | PR das telas, branch `claude/assistente-familia-web` |
+| E3 | 2026-12-24 | `cff7a14177` | Local Linux (nuvem): Vitest (web-app-assistant 157, api-agente 570) | passou | PR das telas, branch `claude/assistente-familia-web` |
 
 ## 3. RNF verificados junto
 

@@ -47,6 +47,13 @@ describe('RF-ALI-ALIMENTO-004 Adicionar alimento do catálogo base ao catálogo 
     const pork = (cut: string) => `Carne suína, fresca, lombo, raquete (bisteca ou assado), com osso, ${cut}, crua`;
     expect(copyName(pork('só a parte magra'))).toBe('Carne suína, fresca, lombo, raquete (bisteca ou assado), só a parte magra, crua');
     expect(copyName(pork('carne e gordura'))).toBe('Carne suína, fresca, lombo, raquete (bisteca ou assado), carne e gordura, crua');
+    // The second part is the food when the first one is only its group.
+    expect(copyName('Bebidas, bebida de suco tipo ponche de frutas, concentrado congelado, preparada com água')).toBe(
+      'Bebidas, bebida de suco tipo ponche de frutas, preparada com água',
+    );
+    expect(copyName('Biscoitos salgados de água e sal (saltines), com pouco sal (inclui oyster, soda, para sopa)')).toBe(
+      'Biscoitos salgados de água e sal (saltines), com pouco sal',
+    );
   });
 
   it('dependente não altera o catálogo; item inexistente responde 404', async () => {

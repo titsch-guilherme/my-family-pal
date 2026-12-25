@@ -623,11 +623,14 @@ class WorkoutSessionViewModel @Inject constructor(private val sessions: SessionU
          */
         fun parse(text: String, kept: Double?): Double? = if (kept != null && text == plain(kept)) kept else parse(text)
 
+        /** The longest time of a set: 6 h (RN-SAU-EXECUCAO-017). */
+        const val MAX_SET_SECONDS = 21_600
+
         /** What the service takes in a set (FinishWorkoutSession): outside it, saving would refuse the whole workout. */
         fun accepted(e: SessionExercise, load: String, reps: String): Boolean {
             val count = reps.toIntOrNull()
             val kg = if (e.weighted) parse(load) else null
-            return (count == null || count in (if (e.timed) 1..7200 else 1..200)) && (kg == null || kg in 0.0..999.0)
+            return (count == null || count in (if (e.timed) 1..MAX_SET_SECONDS else 1..200)) && (kg == null || kg in 0.0..999.0)
         }
 
         /** 14, 12.5, or 135 for 61,23 kg in lb (the field text; the screen shows it in the app locale). */

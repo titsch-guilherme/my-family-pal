@@ -24,7 +24,6 @@ export const formatLoad = (kg: number): string => formatNumber(shownLoad(kg));
 
 /** What the service takes in a set (FinishWorkoutSession): outside it, saving would refuse the whole workout. */
 export const repsAccepted = (n: number): boolean => n >= 1 && n <= 200;
-export const secondsAccepted = (n: number): boolean => n >= 1 && n <= 7200;
 export const loadAccepted = (kg: number): boolean => kg >= 0 && kg <= 999;
 
 /** Parses what the person typed ("17,5", "17.5"); null when it is not a number. */

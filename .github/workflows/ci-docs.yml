@@ -14,8 +14,10 @@ permissions:
   contents: read
 
 concurrency:
+  # A pull request keeps only its latest run. On main one run goes on and one waits: a newer merge takes the place of the
+  # waiting one and holds its changes too. The one going on is not cancelled, or frequent merges would never let one end.
   group: ci-docs-${{ github.ref }}
-  cancel-in-progress: true
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   # One job, named as the others report: a second one only to report would wait for its own runner (DEC-1691).
