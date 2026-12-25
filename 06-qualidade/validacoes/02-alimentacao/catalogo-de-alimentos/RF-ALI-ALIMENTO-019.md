@@ -106,6 +106,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E17 | 2026-12-25 | `f19c411cf` | Local (Vitest) e dev | passou | PR das jornadas 01, 04, 20 e 22 (branch `claude/jornadas-dos-alimentos-02`): o `QRY-GetFood` ganhou o campo opcional `inFamily` (PR titsch-guilherme/my-family-pal#720); command-side (417) e query-side (344) do `servico-alimentacao`, `foods` (228) e `menu` (112) do web-app; suíte E2E web do 02 contra dev, 25 de 25, com a jornada 12 e 16, sobre o deploy-dev 51746306669 (`beb2e362b`) |
 | E18 | 2026-12-25 | `ac00bd08` | Local (JVM, Gradle, nuvem) | passou | PR titsch-guilherme/my-family-pal#755, com a main do PR 754: o `QRY-GetWeeklyMenu` ganhou o aviso `targets-changed` na descrição; suíte do Android com 2.852 testes |
 | E19 | 2026-12-25 | `5981b695` | Local (Vitest, nuvem) | passou | PR titsch-guilherme/my-family-pal#755, sobre o contrato do PR 754 (aviso `targets-changed`): `servico-alimentacao` com 423 testes no command-side e 345 no query-side; web, foods 242 e menu 123 |
+| E20 | 2026-12-25 | `3ce1a9a66` | Local (Vitest) | passou | branch `claude/project-thread-u0ky2k` (PR das porções do composto no serviço, RF-ALI-ALIMENTO-021): os contratos do composto ganharam o campo opcional `servings`; command-side (430) e query-side (346) do `servico-alimentacao` |
 
 ## 3. RNF verificados junto
 

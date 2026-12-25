@@ -1,8 +1,8 @@
 ---
 id: ESP-RF-ALI-ALIMENTO-021-servico-alimentacao
-status: a fazer   # a fazer | em implementação | implementada | a atualizar | obsoleta
+status: em implementação   # a fazer | em implementação | implementada | a atualizar | obsoleta
 prontidao: pronta   # gerado
-responsavel: 
+responsavel: Definir porções no alimento composto
 rf: RF-ALI-ALIMENTO-021
 componente: servico-alimentacao
 deriva_de: [01-requisitos-funcionais/02-alimentacao/capacidades/catalogo-de-alimentos/historias-de-usuario, 10-revisoes-de-requisitos/02-alimentacao]
@@ -108,3 +108,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | Data | Evento | Detalhe |
 |---|---|---|
 | 2026-12-25 | criada | gerada a partir do RF aprovado |
+| 2026-12-25 | status a fazer → em implementação | Definir porções no alimento composto |

@@ -114,6 +114,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E7 | 2026-12-25 | `f19c411cf` | Local (Vitest) e dev | passou | PR das jornadas 01, 04, 20 e 22 (branch `claude/jornadas-dos-alimentos-02`): o `QRY-GetFood` ganhou o campo opcional `inFamily` (PR titsch-guilherme/my-family-pal#720); command-side (417) e query-side (344) do `servico-alimentacao`, `foods` (228) e `menu` (112) do web-app; suíte E2E web do 02 contra dev, 25 de 25, com a jornada 19, sobre o deploy-dev 51746306669 (`beb2e362b`) |
 | E8 | 2026-12-25 | `6c9cb8670` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#744, rodada r27 (DEC-1953): testes deste RF no `servico-alimentacao` (13 no command-side e 14 no query-side) e no módulo `foods` do web-app (7). O código não mudou: o dígito verificador e a falta do selo de dieta já eram assim |
 | E9 | 2026-12-25 | `4471873b2` | Local (JVM, Gradle) | passou | branch `claude/project-thread-qha5fg` (PR dos produtos de marca no Android); suíte `app-android/unit-jvm` do 02 e capturas do roteiro; anexos em `06-qualidade/auditorias-de-desenvolvimento/02-alimentacao/_local/` |
+| E10 | 2026-12-25 | `3ce1a9a66` | Local (Vitest) | passou | branch `claude/project-thread-u0ky2k` (PR das porções do composto no serviço, RF-ALI-ALIMENTO-021): os contratos do composto ganharam o campo opcional `servings`; command-side (430) e query-side (346) do `servico-alimentacao` |
 
 ## 3. RNF verificados junto
 
