@@ -104,6 +104,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E15 | 2026-12-25 | `759a824f2` | Local (Vitest) | passou | PR dos alimentos do dia a dia (branch `claude/project-thread-2eoqjc`), com a main dos PRs 595, 610, 612 e 613; command-side e query-side do `servico-alimentacao`, módulos `foods` e `menu` do web-app, capturas do web refeitas |
 | E16 | 2026-12-25 | `afc2cfe12` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#675: o `QRY-GetWeeklyMenu` ganhou as quantidades dos ingredientes flexíveis; command-side e query-side do `servico-alimentacao` |
 | E17 | 2026-12-25 | `f19c411cf` | Local (Vitest) e dev | passou | PR das jornadas 01, 04, 20 e 22 (branch `claude/jornadas-dos-alimentos-02`): o `QRY-GetFood` ganhou o campo opcional `inFamily` (PR titsch-guilherme/my-family-pal#720); command-side (417) e query-side (344) do `servico-alimentacao`, `foods` (228) e `menu` (112) do web-app; suíte E2E web do 02 contra dev, 25 de 25, com a jornada 12 e 16, sobre o deploy-dev 51746306669 (`beb2e362b`) |
+| E18 | 2026-12-25 | `ac00bd08` | Local (JVM, Gradle, nuvem) | passou | PR titsch-guilherme/my-family-pal#755, com a main do PR 754: o `QRY-GetWeeklyMenu` ganhou o aviso `targets-changed` na descrição; suíte do Android com 2.852 testes |
 
 ## 3. RNF verificados junto
 
