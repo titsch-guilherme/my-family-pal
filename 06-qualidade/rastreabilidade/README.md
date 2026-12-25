@@ -307,7 +307,7 @@ Contratos: [`catalogo-alimentacao.md`](../../03-arquitetura/01-sistema/03-cqrs-e
 | RF-ALI-RECEITA-006 | Macros calculados da receita | ali | QRY-GetRecipe | RNF-CQRS-CONS-001 | ADR-0020, ADR-0047 | — |
 | RF-ALI-RECEITA-008 | Ingrediente numa medida do alimento | and, ios, web, ali | CMD-CreateRecipe, CMD-UpdateRecipe | RNF-CQRS-CONS-001 | ADR-0018, ADR-0047 | R1 Receitas |
 | RF-ALI-RECEITA-009 | Valores por ingrediente e nutrientes por porção | and, ios, web, ali | QRY-GetRecipe | RNF-CQRS-CONS-001 | ADR-0018, ADR-0047 | R1 Receitas |
-| RF-ALI-RECEITA-010 | Ver as receitas do app e adicionar à família | and, ios, web, ali | pendente (cat. ali) | RNF-CQRS-DESEMP-001 | ADR-0018, ADR-0047 | R1 Receitas |
+| RF-ALI-RECEITA-010 | Ver as receitas do app e adicionar à família | and, ios, web, ali | QRY-SearchBaseRecipes, QRY-GetBaseRecipe, CMD-AddRecipeToFamily, EVT-RecipeCreated | RNF-CQRS-DESEMP-001 | ADR-0018, ADR-0047 | R1 Receitas |
 | RF-ALI-RECEITA-011 | Gerar o catálogo base de receitas e aplicá-lo no deploy | ali | — | RNF-CQRS-DESEMP-001 | ADR-0047, ADR-0074 | — |
 | RF-ALI-RECEITA-012 | Marcar um ingrediente como flexível | and, ios, web, ali | CMD-CreateRecipe, CMD-UpdateRecipe, QRY-GetRecipe | RNF-CQRS-CONS-001 | ADR-0018, ADR-0047 | R1 Receitas |
 
@@ -327,7 +327,7 @@ Contratos: [`catalogo-alimentacao.md`](../../03-arquitetura/01-sistema/03-cqrs-e
 | RF-ALI-MACRO-010 | Calcular uma meta sugerida a partir do objetivo de peso | and, ios, web, ali | QRY-CalculateSuggestedMacroTargets | RNF-PRIV-002, RNF-PRIV-004 | ADR-0018, ADR-0047 | R1 MetaNutricional |
 | RF-ALI-MACRO-011 | Restaurar a distribuição padrão | and, ios, web, ali | CMD-SetMemberMacroTargets | RNF-PRIV-002, RNF-PRIV-004 | ADR-0018, ADR-0047 | R1 MetaNutricional |
 | RF-ALI-MACRO-012 | Avisar quando a meta sugerida ficou antiga | and, ios, web, ali | QRY-CalculateSuggestedMacroTargets, QRY-GetMemberMacroTargets | RNF-PRIV-002, RNF-PRIV-004 | ADR-0018, ADR-0047 | R1 MetaNutricional |
-| RF-ALI-MACRO-013 | Alimentos do dia a dia, descontados da meta no cardápio | and, ios, web, ali | pendente (cat. ali) | RNF-PRIV-002, RNF-PRIV-004 | ADR-0018, ADR-0047 | R1 MetaNutricional |
+| RF-ALI-MACRO-013 | Alimentos do dia a dia, descontados da meta no cardápio | and, ios, web, ali | CMD-SetDailyFood, QRY-GetMemberMacroTargets, CMD-GenerateWeeklyMenu, CMD-UpdateMenuMeal, CMD-ApproveWeeklyMenu, EVT-DailyFoodSet | RNF-PRIV-002, RNF-PRIV-004 | ADR-0018, ADR-0047 | R1 MetaNutricional |
 
 #### Cardápio semanal (`cardapio-semanal`)
 

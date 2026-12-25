@@ -1,12 +1,16 @@
 import { Badge, Banner, Button, Card } from '@mfp/ui';
 import { useState } from 'react';
-import { Link, useLocation, useNavigate, useParams } from 'react-router';
+import { useLocation, useNavigate, useParams } from 'react-router';
 import { useUsersFamiliesHost } from '../../../di/users-families-host.tsx';
+import type { Reason } from '../../../domain/reason.ts';
 import type { FamilyMember, FamilyRecord } from '../../../domain/records.ts';
 import { lastAccess, shortDate } from './dates.ts';
 import { FAMILIES_PATH, recordPath, type CameFromMember } from './paths.ts';
-import { BlockBanner, Breadcrumb, Facts, reasonName, RecordFrame, roleName, StatusBadge } from './record-parts.tsx';
+import { MemberCard } from './MemberCard.tsx';
+import { reasonName } from './ReasonDialog.tsx';
+import { BlockBanner, Breadcrumb, Facts, RecordFrame, roleName, StatusBadge } from './record-parts.tsx';
 import { t } from './texts.ts';
+import { TimelineList } from './Timeline.tsx';
 import { useFamilyRecord } from './use-record.ts';
 import './users-families.css';
 
@@ -16,11 +20,16 @@ function MemberRow(props: { readonly member: FamilyMember; readonly family: Fami
   const { member, family } = props;
   const invite = family.invites.find((i) => i.memberId === member.id);
   const inviteText = invite && (invite.expired ? t.opsFamily.inviteFrom : t.opsFamily.inviteSent)(shortDate(invite.createdAt));
-  const detail = member.account
-    ? member.account.email
-    : member.role === 'dependent'
-      ? t.opsFamily.dependentLine(names(family.members.filter((m) => member.guardians.includes(m.id))))
-      : inviteText;
+  const guardians = names(family.members.filter((m) => member.guardians.includes(m.id)));
+  const { account } = member;
+  const detail =
+    member.role === 'dependent'
+      ? account
+        ? t.opsFamily.guardiansLine(account.email ?? '—', guardians)
+        : t.opsFamily.dependentLine(guardians)
+      : account
+        ? account.email
+        : inviteText;
   const situation = member.pending ? (
     <Badge tone="warning">{invite?.expired ? t.ops.statusExpired : t.ops.statusPending}</Badge>
   ) : member.account ? (
@@ -45,28 +54,7 @@ function MemberRow(props: { readonly member: FamilyMember; readonly family: Fami
   );
 }
 
-/** What the operator can open of the chosen member. Their data in each module is not here yet. */
-function MemberCard({ member }: { readonly member: FamilyMember }) {
-  const dependent = member.role === 'dependent';
-  return (
-    <Card>
-      <div className="admin-row admin-row--apart">
-        <h2 className="mfp-card__title">{t.opsFamily.memberData(member.name)}</h2>
-        {dependent ? <Badge tone="info">{t.opsFamily.dependentData}</Badge> : null}
-      </div>
-      {dependent && !member.account ? <p className="mfp-text-body-sm mfp-text-secondary admin-member__note">{t.opsFamily.dependentDataNote}</p> : null}
-      {member.account ? (
-        <div className="mfp-card__actions">
-          <Link className="mfp-button mfp-button--text" to={recordPath({ kind: 'user', id: member.account.userId })}>
-            {t.opsFamily.openUser}
-          </Link>
-        </div>
-      ) : null}
-    </Card>
-  );
-}
-
-function Record({ family }: { readonly family: FamilyRecord }) {
+function Record({ family, reason }: { readonly family: FamilyRecord; readonly reason: Reason }) {
   const { readOnly, assistantCard } = useUsersFamiliesHost();
   const now = new Date();
   const { block, members, invites } = family;
@@ -112,7 +100,7 @@ function Record({ family }: { readonly family: FamilyRecord }) {
               </tbody>
             </table>
           </div>
-          {selected ? <MemberCard member={selected} /> : null}
+          {selected ? <MemberCard key={selected.id} familyId={family.id} member={selected} reason={reason} /> : null}
         </div>
         <div className="admin-record__column">
           <Card titleAs="h2" title={t.opsSearch.family}>
@@ -131,8 +119,12 @@ function Record({ family }: { readonly family: FamilyRecord }) {
           {assistantCard?.({
             familyId: family.id,
             name: family.name,
+            reason,
             members: members.map((m) => ({ memberId: m.id, name: m.name, userId: m.account?.userId ?? null, dependent: m.role === 'dependent' })),
           })}
+          <Card titleAs="h2" title={t.opsFamily.timeline}>
+            <TimelineList owner={{ familyId: family.id }} reason={reason} nameOf={(id) => members.find((m) => m.id === id)?.name} />
+          </Card>
         </div>
       </div>
     </>
@@ -145,7 +137,7 @@ export function FamilyRecordPage() {
   const navigate = useNavigate();
   return (
     <RecordFrame key={familyId} id={familyId} record={useFamilyRecord(familyId)} onLeave={() => void navigate(FAMILIES_PATH)}>
-      {(family) => <Record family={family} />}
+      {(family, reason) => <Record family={family} reason={reason} />}
     </RecordFrame>
   );
 }

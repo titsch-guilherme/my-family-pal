@@ -39,6 +39,10 @@ export function commandErrorText(code: string | undefined, details: readonly str
       return t.foods.errorCompositeFood;
     case 'serving-too-large':
       return t.foods.errorServingTooLarge;
+    case 'too-many-daily-foods':
+      return t.targets.errorTooManyDailyFoods;
+    case 'targets-required':
+      return t.targets.errorTargetsRequired;
     case 'already-in-family':
       return t.foods.alreadyInFamily;
     default:

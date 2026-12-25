@@ -1697,7 +1697,8 @@
       "cenario": "C01",
       "titulo": "Valores pelos ingredientes",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "15-alimento-composto"
     },
     {
       "rf": "RF-ALI-ALIMENTO-018",
@@ -1718,7 +1719,8 @@
       "cenario": "C02",
       "titulo": "Aparece na busca do diário",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "15-alimento-composto"
     },
     {
       "rf": "RF-ALI-ALIMENTO-018",
@@ -1739,7 +1741,8 @@
       "cenario": "C03",
       "titulo": "Entra no cardápio no café da manhã e nos lanches",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "15-alimento-composto"
     },
     {
       "rf": "RF-ALI-ALIMENTO-018",
@@ -1760,7 +1763,8 @@
       "cenario": "C04",
       "titulo": "Entra no cardápio como alimento do dia a dia",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "16-alimentos-do-dia-a-dia"
     },
     {
       "rf": "RF-ALI-ALIMENTO-018",
@@ -1781,7 +1785,8 @@
       "cenario": "C05",
       "titulo": "Ingrediente editado",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "15-alimento-composto"
     },
     {
       "rf": "RF-ALI-ALIMENTO-018",
@@ -1802,7 +1807,8 @@
       "cenario": "C06",
       "titulo": "Sem ingredientes",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "15-alimento-composto"
     },
     {
       "rf": "RF-ALI-ALIMENTO-019",
@@ -1869,6 +1875,90 @@
       "plataforma": "web",
       "situacao": "coberto",
       "jornada": "12-alimento-no-cardapio"
+    },
+    {
+      "rf": "RF-ALI-ALIMENTO-020",
+      "cenario": "C01",
+      "titulo": "Fonte do produto no detalhe",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-ALIMENTO-020",
+      "cenario": "C01",
+      "titulo": "Fonte do produto no detalhe",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-ALIMENTO-020",
+      "cenario": "C01",
+      "titulo": "Fonte do produto no detalhe",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-ALIMENTO-020",
+      "cenario": "C02",
+      "titulo": "A cópia da família mantém a fonte",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-ALIMENTO-020",
+      "cenario": "C02",
+      "titulo": "A cópia da família mantém a fonte",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-ALIMENTO-020",
+      "cenario": "C02",
+      "titulo": "A cópia da família mantém a fonte",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-ALIMENTO-020",
+      "cenario": "C03",
+      "titulo": "Alérgenos que a fonte não informa",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-ALIMENTO-020",
+      "cenario": "C03",
+      "titulo": "Alérgenos que a fonte não informa",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-ALIMENTO-020",
+      "cenario": "C03",
+      "titulo": "Alérgenos que a fonte não informa",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-ALIMENTO-020",
+      "cenario": "C04",
+      "titulo": "Alimento genérico antes do produto de marca",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-ALIMENTO-020",
+      "cenario": "C04",
+      "titulo": "Alimento genérico antes do produto de marca",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-ALIMENTO-020",
+      "cenario": "C04",
+      "titulo": "Alimento genérico antes do produto de marca",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
     },
     {
       "rf": "RF-ALI-RECEITA-001",
@@ -3221,7 +3311,8 @@
       "cenario": "C03",
       "titulo": "Favoritos são da família",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "10-outro-adulto-e-dependente-com-conta"
     },
     {
       "rf": "RF-ALI-DIARIO-010",
@@ -3742,6 +3833,534 @@
       "titulo": "Desistir",
       "plataforma": "web",
       "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-COMPRAS-001",
+      "cenario": "C01",
+      "titulo": "Abrir a lista pelo Cardápio",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-COMPRAS-001",
+      "cenario": "C01",
+      "titulo": "Abrir a lista pelo Cardápio",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-COMPRAS-001",
+      "cenario": "C01",
+      "titulo": "Abrir a lista pelo Cardápio",
+      "plataforma": "web",
+      "situacao": "coberto",
+      "jornada": "14-lista-de-compras"
+    },
+    {
+      "rf": "RF-ALI-COMPRAS-001",
+      "cenario": "C02",
+      "titulo": "A mesma lista para todos",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-COMPRAS-001",
+      "cenario": "C02",
+      "titulo": "A mesma lista para todos",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-COMPRAS-001",
+      "cenario": "C02",
+      "titulo": "A mesma lista para todos",
+      "plataforma": "web",
+      "situacao": "coberto",
+      "jornada": "14-lista-de-compras"
+    },
+    {
+      "rf": "RF-ALI-COMPRAS-001",
+      "cenario": "C03",
+      "titulo": "Lista vazia",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-COMPRAS-001",
+      "cenario": "C03",
+      "titulo": "Lista vazia",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-COMPRAS-001",
+      "cenario": "C03",
+      "titulo": "Lista vazia",
+      "plataforma": "web",
+      "situacao": "coberto",
+      "jornada": "14-lista-de-compras"
+    },
+    {
+      "rf": "RF-ALI-COMPRAS-001",
+      "cenario": "C04",
+      "titulo": "Dependente com conta usa a lista",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-COMPRAS-001",
+      "cenario": "C04",
+      "titulo": "Dependente com conta usa a lista",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-COMPRAS-001",
+      "cenario": "C04",
+      "titulo": "Dependente com conta usa a lista",
+      "plataforma": "web",
+      "situacao": "coberto",
+      "jornada": "14-lista-de-compras"
+    },
+    {
+      "rf": "RF-ALI-COMPRAS-002",
+      "cenario": "C01",
+      "titulo": "Aprovar o cardápio preenche a lista",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-COMPRAS-002",
+      "cenario": "C01",
+      "titulo": "Aprovar o cardápio preenche a lista",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-COMPRAS-002",
+      "cenario": "C01",
+      "titulo": "Aprovar o cardápio preenche a lista",
+      "plataforma": "web",
+      "situacao": "coberto",
+      "jornada": "14-lista-de-compras"
+    },
+    {
+      "rf": "RF-ALI-COMPRAS-002",
+      "cenario": "C02",
+      "titulo": "Rascunho não mexe na lista",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-COMPRAS-002",
+      "cenario": "C02",
+      "titulo": "Rascunho não mexe na lista",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-COMPRAS-002",
+      "cenario": "C02",
+      "titulo": "Rascunho não mexe na lista",
+      "plataforma": "web",
+      "situacao": "coberto",
+      "jornada": "14-lista-de-compras"
+    },
+    {
+      "rf": "RF-ALI-COMPRAS-002",
+      "cenario": "C03",
+      "titulo": "O mesmo alimento em duas receitas",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-COMPRAS-002",
+      "cenario": "C03",
+      "titulo": "O mesmo alimento em duas receitas",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-COMPRAS-002",
+      "cenario": "C03",
+      "titulo": "O mesmo alimento em duas receitas",
+      "plataforma": "web",
+      "situacao": "coberto",
+      "jornada": "14-lista-de-compras"
+    },
+    {
+      "rf": "RF-ALI-COMPRAS-002",
+      "cenario": "C06",
+      "titulo": "Unidade configurada no app",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-COMPRAS-002",
+      "cenario": "C06",
+      "titulo": "Unidade configurada no app",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-COMPRAS-002",
+      "cenario": "C06",
+      "titulo": "Unidade configurada no app",
+      "plataforma": "web",
+      "situacao": "coberto",
+      "jornada": "14-lista-de-compras"
+    },
+    {
+      "rf": "RF-ALI-COMPRAS-003",
+      "cenario": "C01",
+      "titulo": "Tirar uma refeição do cardápio",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-COMPRAS-003",
+      "cenario": "C01",
+      "titulo": "Tirar uma refeição do cardápio",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-COMPRAS-003",
+      "cenario": "C01",
+      "titulo": "Tirar uma refeição do cardápio",
+      "plataforma": "web",
+      "situacao": "coberto",
+      "jornada": "14-lista-de-compras"
+    },
+    {
+      "rf": "RF-ALI-COMPRAS-003",
+      "cenario": "C02",
+      "titulo": "Precisa de mais depois de comprado",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-COMPRAS-003",
+      "cenario": "C02",
+      "titulo": "Precisa de mais depois de comprado",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-COMPRAS-003",
+      "cenario": "C02",
+      "titulo": "Precisa de mais depois de comprado",
+      "plataforma": "web",
+      "situacao": "coberto",
+      "jornada": "14-lista-de-compras"
+    },
+    {
+      "rf": "RF-ALI-COMPRAS-003",
+      "cenario": "C04",
+      "titulo": "Item removido não volta na mesma semana",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-COMPRAS-003",
+      "cenario": "C04",
+      "titulo": "Item removido não volta na mesma semana",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-COMPRAS-003",
+      "cenario": "C04",
+      "titulo": "Item removido não volta na mesma semana",
+      "plataforma": "web",
+      "situacao": "coberto",
+      "jornada": "14-lista-de-compras"
+    },
+    {
+      "rf": "RF-ALI-COMPRAS-003",
+      "cenario": "C05",
+      "titulo": "Gerar o cardápio de novo",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-COMPRAS-003",
+      "cenario": "C05",
+      "titulo": "Gerar o cardápio de novo",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-COMPRAS-003",
+      "cenario": "C05",
+      "titulo": "Gerar o cardápio de novo",
+      "plataforma": "web",
+      "situacao": "coberto",
+      "jornada": "14-lista-de-compras"
+    },
+    {
+      "rf": "RF-ALI-COMPRAS-004",
+      "cenario": "C01",
+      "titulo": "Adicionar vários itens seguidos",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-COMPRAS-004",
+      "cenario": "C01",
+      "titulo": "Adicionar vários itens seguidos",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-COMPRAS-004",
+      "cenario": "C01",
+      "titulo": "Adicionar vários itens seguidos",
+      "plataforma": "web",
+      "situacao": "coberto",
+      "jornada": "14-lista-de-compras"
+    },
+    {
+      "rf": "RF-ALI-COMPRAS-004",
+      "cenario": "C02",
+      "titulo": "Texto vazio",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-COMPRAS-004",
+      "cenario": "C02",
+      "titulo": "Texto vazio",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-COMPRAS-004",
+      "cenario": "C02",
+      "titulo": "Texto vazio",
+      "plataforma": "web",
+      "situacao": "coberto",
+      "jornada": "14-lista-de-compras"
+    },
+    {
+      "rf": "RF-ALI-COMPRAS-004",
+      "cenario": "C03",
+      "titulo": "Editar um item escrito",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-COMPRAS-004",
+      "cenario": "C03",
+      "titulo": "Editar um item escrito",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-COMPRAS-004",
+      "cenario": "C03",
+      "titulo": "Editar um item escrito",
+      "plataforma": "web",
+      "situacao": "coberto",
+      "jornada": "14-lista-de-compras"
+    },
+    {
+      "rf": "RF-ALI-COMPRAS-004",
+      "cenario": "C04",
+      "titulo": "Editar um item do cardápio",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-COMPRAS-004",
+      "cenario": "C04",
+      "titulo": "Editar um item do cardápio",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-COMPRAS-004",
+      "cenario": "C04",
+      "titulo": "Editar um item do cardápio",
+      "plataforma": "web",
+      "situacao": "coberto",
+      "jornada": "14-lista-de-compras"
+    },
+    {
+      "rf": "RF-ALI-COMPRAS-004",
+      "cenario": "C05",
+      "titulo": "Remover e desfazer",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-COMPRAS-004",
+      "cenario": "C05",
+      "titulo": "Remover e desfazer",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-COMPRAS-004",
+      "cenario": "C05",
+      "titulo": "Remover e desfazer",
+      "plataforma": "web",
+      "situacao": "coberto",
+      "jornada": "14-lista-de-compras"
+    },
+    {
+      "rf": "RF-ALI-COMPRAS-005",
+      "cenario": "C01",
+      "titulo": "Marcar um item",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-COMPRAS-005",
+      "cenario": "C01",
+      "titulo": "Marcar um item",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-COMPRAS-005",
+      "cenario": "C01",
+      "titulo": "Marcar um item",
+      "plataforma": "web",
+      "situacao": "coberto",
+      "jornada": "14-lista-de-compras"
+    },
+    {
+      "rf": "RF-ALI-COMPRAS-005",
+      "cenario": "C02",
+      "titulo": "Ver os comprados",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-COMPRAS-005",
+      "cenario": "C02",
+      "titulo": "Ver os comprados",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-COMPRAS-005",
+      "cenario": "C02",
+      "titulo": "Ver os comprados",
+      "plataforma": "web",
+      "situacao": "coberto",
+      "jornada": "14-lista-de-compras"
+    },
+    {
+      "rf": "RF-ALI-COMPRAS-005",
+      "cenario": "C03",
+      "titulo": "Desmarcar",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-COMPRAS-005",
+      "cenario": "C03",
+      "titulo": "Desmarcar",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-COMPRAS-005",
+      "cenario": "C03",
+      "titulo": "Desmarcar",
+      "plataforma": "web",
+      "situacao": "coberto",
+      "jornada": "14-lista-de-compras"
+    },
+    {
+      "rf": "RF-ALI-COMPRAS-005",
+      "cenario": "C04",
+      "titulo": "Duas pessoas marcando ao mesmo tempo",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-COMPRAS-005",
+      "cenario": "C04",
+      "titulo": "Duas pessoas marcando ao mesmo tempo",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-COMPRAS-005",
+      "cenario": "C04",
+      "titulo": "Duas pessoas marcando ao mesmo tempo",
+      "plataforma": "web",
+      "situacao": "coberto",
+      "jornada": "14-lista-de-compras"
+    },
+    {
+      "rf": "RF-ALI-COMPRAS-006",
+      "cenario": "C01",
+      "titulo": "Arrastar um item",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-COMPRAS-006",
+      "cenario": "C01",
+      "titulo": "Arrastar um item",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-COMPRAS-006",
+      "cenario": "C01",
+      "titulo": "Arrastar um item",
+      "plataforma": "web",
+      "situacao": "coberto",
+      "jornada": "14-lista-de-compras"
+    },
+    {
+      "rf": "RF-ALI-COMPRAS-006",
+      "cenario": "C02",
+      "titulo": "Mover sem arrastar",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-COMPRAS-006",
+      "cenario": "C02",
+      "titulo": "Mover sem arrastar",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-COMPRAS-006",
+      "cenario": "C02",
+      "titulo": "Mover sem arrastar",
+      "plataforma": "web",
+      "situacao": "coberto",
+      "jornada": "14-lista-de-compras"
+    },
+    {
+      "rf": "RF-ALI-COMPRAS-007",
+      "cenario": "C01",
+      "titulo": "Limpar e desfazer",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-COMPRAS-007",
+      "cenario": "C01",
+      "titulo": "Limpar e desfazer",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-COMPRAS-007",
+      "cenario": "C01",
+      "titulo": "Limpar e desfazer",
+      "plataforma": "web",
+      "situacao": "coberto",
+      "jornada": "14-lista-de-compras"
     },
     {
       "rf": "RF-ALI-MACRO-001",
@@ -4372,7 +4991,8 @@
       "cenario": "C01",
       "titulo": "Marcar um alimento do dia a dia",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "16-alimentos-do-dia-a-dia"
     },
     {
       "rf": "RF-ALI-MACRO-013",
@@ -4393,7 +5013,8 @@
       "cenario": "C02",
       "titulo": "O cardápio desconta da meta",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "16-alimentos-do-dia-a-dia"
     },
     {
       "rf": "RF-ALI-MACRO-013",
@@ -4414,7 +5035,8 @@
       "cenario": "C03",
       "titulo": "Membro sem meta",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "16-alimentos-do-dia-a-dia"
     },
     {
       "rf": "RF-ALI-MACRO-013",
@@ -4435,7 +5057,8 @@
       "cenario": "C04",
       "titulo": "Tirar um alimento",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "16-alimentos-do-dia-a-dia"
     },
     {
       "rf": "RF-ALI-RESTRICAO-001",

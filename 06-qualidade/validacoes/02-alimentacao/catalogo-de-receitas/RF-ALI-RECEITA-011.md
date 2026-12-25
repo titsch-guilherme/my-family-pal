@@ -49,6 +49,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E1 | 2026-12-24 | `85e2b5691` | Local (Vitest) | passou | PR da branch `claude/project-thread-2eoqjc` (carga do catálogo base de receitas): `rf-ali-receita-011.test.ts` (9 testes) e as 225 do command-side; o C04 em dev é conferido depois do primeiro deploy |
 | E2 | 2026-12-24 | `e7a3cb95c` | Local (Vitest) | passou | com a main do PR 315 e o artefato gerado de novo sobre a carga de alimentos 2026-12-24.3; as 243 do command-side e as 255 do query-side; o C04 em dev é conferido depois do primeiro deploy |
 | E3 | 2026-12-24 | `cfce45adf` | Local (Vitest) | passou | com a main do PR 580; command-side e query-side do `servico-alimentacao`; o C04 em dev é conferido depois do primeiro deploy |
+| E4 | 2026-12-25 | `9a7054ab6` | dev (deploy-dev 51693950504) | passou | C04: no primeiro deploy com o PR 613, a função da carga foi atualizada e o gatilho `BaseCatalogLoadTrigger` terminou em UPDATE_COMPLETE, sem erro; a leitura das receitas em dev entra na jornada do RF-ALI-RECEITA-010 |
 
 ## 3. RNF verificados junto
 

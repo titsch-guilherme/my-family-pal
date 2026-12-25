@@ -48,8 +48,8 @@ export const getActionRequest = (deps: ActionRequestDeps) => async ({ requestId 
 export const approveActionRequest = (deps: ActionRequestDeps): AdminCommand<ActionRequestInput, ApprovedAction> => ({
   async execute({ requestId }, session) {
     const { approval, expiresAt } = await waiting(deps, requestId, session);
-    // A sign-in from before the request was for something else. The token has it in whole seconds.
-    if (session.signedInAt.getTime() < Math.floor(approval.requestedAt.getTime() / 1000) * 1000) throw reauthRequired();
+    // Only the passkey approves, and one used before the request was for something else. The token has the time in whole seconds.
+    if (!session.passkeyAt || session.passkeyAt.getTime() < Math.floor(approval.requestedAt.getTime() / 1000) * 1000) throw reauthRequired();
     if (!(await deps.confirmations.approve(requestId, session.operator.operatorId, deps.clock.now()))) throw gone();
     return { result: { client: clientOf(deps, approval), expiresAt: expiresAt.toISOString() } };
   },

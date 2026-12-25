@@ -49,6 +49,10 @@ export interface BaseFoodView extends FoodValues {
   readonly names?: { readonly 'pt-BR'?: string } | undefined;
 }
 
+/** The name of a food in the app language: a base item's pt-BR name when it has one; a family food has only its own. */
+export const nameIn = (food: FoodValues & { readonly names?: BaseFoodView['names'] }, locale: Locale | undefined): string =>
+  (locale === 'pt-BR' ? food.names?.['pt-BR'] : undefined) ?? food.name;
+
 /** What a composite food is made of (RN-ALI-ALIMENTO-020); its default measure is the serving. */
 export interface Composition {
   readonly servingName: string;
@@ -56,10 +60,6 @@ export interface Composition {
   readonly ingredients: RecipeRecord['ingredients'];
   readonly partialNutrients: ReadonlyArray<string>;
 }
-
-/** The name of a food in the app language: a base item's pt-BR name when it has one; a family food has only its own. */
-export const nameIn = (food: FoodValues & { readonly names?: BaseFoodView['names'] }, locale: Locale | undefined): string =>
-  (locale === 'pt-BR' ? food.names?.['pt-BR'] : undefined) ?? food.name;
 
 export interface FamilyFoodView extends FoodValues {
   readonly familyId: string;
@@ -110,7 +110,7 @@ export function calorieSplit(per: Macros): { carbs: number; protein: number; fat
 export const defaultMeasureOf = (food: FoodValues): Measure | undefined =>
   food.measures.find((m) => m.measureId === food.defaultMeasureId);
 
-const scale = (per100: Macros, amount: number): Macros => ({
+export const scale = (per100: Macros, amount: number): Macros => ({
   kcal: round1((per100.kcal * amount) / 100),
   proteinG: round1((per100.proteinG * amount) / 100),
   carbsG: round1((per100.carbsG * amount) / 100),

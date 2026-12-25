@@ -1,5 +1,6 @@
 package com.myfamilypal.core.auth
 
+import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 
 /** Identity of the current session (no tokens). `familyId` and `role` come from the JWT claims. */
@@ -30,7 +31,18 @@ interface SessionProvider {
     suspend fun reauthenticate(): SignInOutcome = signIn()
 
     suspend fun signOut()
+
+    /**
+     * The account is blocked (RF-IDF-AUTH-012): the shell shows "Sua conta está bloqueada" in place of the whole app.
+     * There is no session while it is `true`; [signOut] and a new sign-in end it.
+     */
+    val blocked: StateFlow<Boolean> get() = NeverBlocked
+
+    /** A service refused a request because the account is blocked: ends the session. Without a session, does nothing. */
+    suspend fun block() = Unit
 }
+
+private val NeverBlocked: StateFlow<Boolean> = MutableStateFlow(false)
 
 sealed interface SignInOutcome {
     data object Success : SignInOutcome
@@ -38,4 +50,6 @@ sealed interface SignInOutcome {
     data object Failed : SignInOutcome
     /** Account not invited in the dev environment (Cognito allowlist). */
     data object Restricted : SignInOutcome
+    /** Blocked account (RF-IDF-AUTH-012): no session is created and [SessionProvider.blocked] becomes `true`. */
+    data object Blocked : SignInOutcome
 }

@@ -5,7 +5,7 @@ import { nutritionReadScope } from '@mfp/contracts/nutrition/read-scopes.ts';
 import { uiLocale } from '@mfp/web-navigation';
 import { command, isHttpError, query, readYourWritesOf, versionsParam, type HttpClient } from '@mfp/web-networking';
 import { withTimeZone } from './nutrition-http-client.ts';
-import type { FoodDetail, MemberRestrictions, RecipeDetail, RecipePage, RecipesContext } from '../../domain/recipe.ts';
+import type { AppRecipeDetail, AppRecipeSummary, FoodDetail, MemberRestrictions, RecipeDetail, RecipePage, RecipesContext } from '../../domain/recipe.ts';
 import { RecipesError, type Call, type RecipesGateway } from '../../domain/recipes-gateway.ts';
 
 interface MyContext {
@@ -61,6 +61,9 @@ export function createHttpRecipesGateway(client: HttpClient): RecipesGateway {
     },
     searchRecipes: (familyId, params, call) => get<RecipePage>('nutrition', 'SearchRecipes', defined({ familyId, text: params.text, meal: params.meal, cursor: params.cursor }), call),
     getRecipe: (familyId, recipeId, call) => get<RecipeDetail>('nutrition', 'GetRecipe', { familyId, recipeId }, call),
+    searchAppRecipes: (familyId, params, call) => get<{ items: AppRecipeSummary[] }>('nutrition', 'SearchBaseRecipes', defined({ familyId, text: params.text, locale: uiLocale() }), call),
+    getAppRecipe: (familyId, baseRecipeId, call) => get<AppRecipeDetail>('nutrition', 'GetBaseRecipe', { familyId, baseRecipeId, locale: uiLocale() }, call),
+    addAppRecipeToFamily: (familyId, baseRecipeId) => send<{ recipeId: string }>('AddRecipeToFamily', { familyId, baseRecipeId, locale: uiLocale() }),
     createRecipe: (familyId, input) => send<{ recipeId: string }>('CreateRecipe', { familyId, ...input, locale: uiLocale() }),
     updateRecipe: async (familyId, recipeId, changes) => void (await send('UpdateRecipe', { familyId, recipeId, ...changes, locale: uiLocale() })),
     deleteRecipe: async (familyId, recipeId) => void (await send('DeleteRecipe', { familyId, recipeId })),

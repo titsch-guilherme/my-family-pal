@@ -17,7 +17,7 @@ Protótipo: [`Login.dc.html`](Login.dc.html) (abrir por um servidor local, ver [
 |---|---|
 | Estados (`?state=`) | `primeiro` (→ Termos → Criar sua família), `comFamilia` (→ Início), `carregando`, `erro`, `sessao`, `devRestrito` (ambiente dev, conta não convidada) |
 | Tamanhos de tela | `compact`, `medium`, `expanded`, `large` no próprio protótipo (`?size=`): coluna única no celular; a partir do foldable, a arte da capa ocupa um painel ao lado (layout de entrada, `proto-entry`) |
-| Requisitos | RF-IDF-AUTH-002 a -007, -009 |
+| Requisitos | RF-IDF-AUTH-002 a -007, -009; RF-IDF-SENHA-001, -003, -004, -006, -009; RF-IDF-TESTE-002 (o login com e-mail e senha está desenhado em `LoginComSenha`) |
 | Componentes do design system | [Button](../../../../design-system/componentes/3-aprovado/Button/README.md), [Banner](../../../../design-system/componentes/3-aprovado/Banner/README.md) |
 | Classes usadas | `proto-entry` (arte da capa ao lado a partir de 600 px), logotipo oficial (`marca/logotipo/simbolo.svg`) + nome, `mfp-button--google --lg --block` (+ `aria-busy` e `mfp-spinner`), `mfp-banner--danger|info|warning`, `mfp-link`; dica curta "Tem um convite? Abra o link recebido." |
 

@@ -12,7 +12,7 @@ const ADMIN: AssistantStart = {
   availability: 'available',
   actingAs: { memberId: 'guilherme', displayName: 'Guilherme' },
   suggestions: ['weeklyMenu', 'logMeal', 'createWorkout', 'invite'],
-  photoInput: false,
+  photoInput: true,
 };
 
 const STARTS: Readonly<Record<string, AssistantStart>> = {
@@ -24,8 +24,6 @@ const STARTS: Readonly<Record<string, AssistantStart>> = {
   'pausado-sem-data': { ...ADMIN, availability: 'paused', suggestions: [] },
 };
 
-/** States drawn with the photo button. The other ones have it with the dictation, in the same change of the captures. */
-const takesPhotos = (state: string): boolean => state === '' || /^(foto|receita|treino-recolhido$)/.test(state);
 /** The prototype draws a symbol where the photo of the person goes. */
 export const prototypePhoto = (width: number, height: number, color: string): Blob =>
   new Blob(
@@ -254,6 +252,7 @@ export const PROTOTYPE_CONVERSATIONS: Readonly<Record<string, Conversation>> = {
   'foto-embalagem': withPhoto('foto-embalagem', 'que alimento é esse?', text('Parece ser Iogurte natural integral. Para confirmar, busque o alimento pelo nome.')),
   'foto-equipamento': withPhoto('foto-equipamento', 'que exercício eu faço aqui?', text('Parece uma polia alta. Você pode fazer puxada na polia, tríceps corda e pullover na polia.')),
   'foto-saude': withPhoto('foto-saude', 'o que é essa mancha?', { type: 'notice', kind: 'safety', messageKey: 'assistant.photo.health' }),
+  'ditado-respondido': exchange('ditado-respondido', 'quanta proteína comi hoje', 'complete', text('Até agora, 43 g de proteína, no almoço.')),
   planejado: exchange('planejado', 'jantei o que estava no cardápio', 'complete', text('Registrei o jantar planejado de hoje.'), {
     type: 'result_card',
     actionId: 'act-011',
@@ -385,7 +384,7 @@ export function createFakeAssistantGateway({ state = '', stepMs = 180 }: FakeAss
   };
 
   return {
-    start: () => Promise.resolve({ ...(STARTS[state] ?? ADMIN), photoInput: takesPhotos(state) }),
+    start: () => Promise.resolve({ ...(STARTS[state] ?? ADMIN), photoInput: state !== 'inicio-dependente' }),
     conversation: (conversationId) => Promise.resolve(stored.get(conversationId) ?? { conversationId, messages: [] }),
     actions: () => Promise.resolve(prototypeActions(state)),
     stop: () => Promise.resolve(),
