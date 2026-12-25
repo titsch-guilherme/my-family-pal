@@ -14,6 +14,7 @@ Segundo PR da frente 4 (`98-prompt/2026-12-25-003-fechar-a-alimentacao.md`). Lev
 - **RN-ALI-MACRO-012 (DIV-1952):** "Restaurar a distribuição do objetivo" usava sempre 50/20/30. Agora usa a do objetivo de peso do membro (45/25/30 para perder peso); sem objetivo, ou para dependente, vale a de manter o peso.
 - **DIV-1722:** a meta de outro adulto não mostra mais a "Última alteração".
 - `BigCalories` (número e unidade) e o modo estreito do `MfpMacroSplit` são do design system: abaixo de 290 dp, os nomes dos macros cabem inteiros.
+- **RF-ALI-MACRO-009 C02 (DIV-200):** quando os percentuais não somam 100%, o anel mostra a soma (105%), como no web (PR 722).
 - **RF-ALI-MACRO-004:** o Cardápio relê a semana quando volta à frente (PR 717); aqui entra o teste de que a meta mudada em outra tela aparece nele.
 
 Falta: as jornadas Maestro da meta sugerida e do dia a dia, que podem entrar depois do merge (DEC-673).

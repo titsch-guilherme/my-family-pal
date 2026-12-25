@@ -116,6 +116,21 @@ internal fun TargetsSplit(t: Targets) {
     )
 }
 
+/** The split while it does not add up to 100%: the ring shares the real proportions and shows the sum (RF-ALI-MACRO-009 C02). */
+@Composable
+private fun UnbalancedSplit(s: PercentSplit, sum: Int) {
+    val total = FoodsFormat.percent(sum)
+    MfpMacroSplit(
+        label = "$total. " + stringResource(R.string.nutrition_split_label, s.carbs.toString(), s.protein.toString(), s.fat.toString()),
+        rows = listOf(
+            MfpMacroSplitRow(MfpMacro.Kind.Carboidrato, stringResource(R.string.nutrition_carbs), s.carbs, FoodsFormat.percent(s.carbs), ""),
+            MfpMacroSplitRow(MfpMacro.Kind.Proteina, stringResource(R.string.nutrition_protein), s.protein, FoodsFormat.percent(s.protein), ""),
+            MfpMacroSplitRow(MfpMacro.Kind.Gordura, stringResource(R.string.nutrition_fat), s.fat, FoodsFormat.percent(s.fat), ""),
+        ),
+        center = total,
+    )
+}
+
 /** Blocks of one `sx-stack`: 12 dp apart. */
 @Composable
 internal fun Stack(modifier: Modifier = Modifier, content: @Composable ColumnScope.() -> Unit) =
@@ -365,6 +380,7 @@ private fun TargetsForm(title: String, s: MemberData<MemberTargets>, suggested: 
                     fromPct?.let { TargetsSplit(Targets(k, it.second.toDouble(), it.first.toDouble(), it.third.toDouble(), percentMode = true, percent = split)) }
                 } else {
                     Text(stringResource(R.string.targets_sum_not100), Modifier.fillMaxWidth(), color = MfpTheme.colors.dangerFg, fontSize = 13.sp, lineHeight = 18.sp)
+                    if (sum > 0) UnbalancedSplit(split, sum)
                 }
                 // Always there, as the prototype `percentual` draws it with the fields already on the goal's split.
                 if (goalSplit != null) {
