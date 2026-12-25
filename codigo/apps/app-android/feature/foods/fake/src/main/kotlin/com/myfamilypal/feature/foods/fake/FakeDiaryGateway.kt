@@ -58,6 +58,7 @@ class FakeDiaryState {
     /** Approved menu per member and date (future days show it as planned). */
     var planned: MutableMap<String, Map<LocalDate, List<PlannedMeal>>> = mutableMapOf(
         "guilherme" to mapOf(DIARY_TODAY to PLANNED_TODAY, DIARY_TODAY.plusDays(1) to PLANNED_TOMORROW),
+        "marina" to mapOf(DIARY_TODAY to PLANNED_TODAY_MARINA),
         "lia" to mapOf(DIARY_TODAY to PLANNED_TODAY_LIA),
     )
     var recipes: List<FakeRecipe> = FAKE_DIARY_RECIPES
@@ -204,7 +205,12 @@ internal class FakeDiaryGateway(private val state: FakeFoodsState) : FoodsGatewa
             FoodDiary(
                 date = date,
                 entries = emptyList(),
-                totals = Macros.Zero.copy(kcal = kcal),
+                totals = Macros.Zero.copy(
+                    kcal = kcal,
+                    proteinG = plan.sumOf { (PLANNED_RECIPE_MACROS[it.recipeId]?.proteinG ?: 0.0) * it.portion },
+                    carbsG = plan.sumOf { (PLANNED_RECIPE_MACROS[it.recipeId]?.carbsG ?: 0.0) * it.portion },
+                    fatG = plan.sumOf { (PLANNED_RECIPE_MACROS[it.recipeId]?.fatG ?: 0.0) * it.portion },
+                ),
                 targets = targets,
                 remainingKcal = target?.let { (it - kcal).roundToLong().toDouble() },
                 meals = mealSummaries(Meal.entries.associateWith { m -> plan.filter { it.meal == m }.sumOf { it.kcal } }, target, estimated = true),
@@ -262,12 +268,19 @@ internal class FakeDiaryGateway(private val state: FakeFoodsState) : FoodsGatewa
         LogResult(created.map { it.entry.entryId }, created.flatMap { warningsOf(it.entry, memberId) }.distinct())
     }
 
-    override suspend fun logPlannedMeal(familyId: String, memberId: String, date: LocalDate, meal: Meal): MfpResult<LogResult> = guard {
+    override suspend fun logPlannedMeal(familyId: String, memberId: String, date: LocalDate, meal: Meal, servings: Double?, replacement: LogItem?): MfpResult<LogResult> = guard {
         val me = access(memberId)
         assertNotFuture(date)
         val plan = d.planned[memberId]?.get(date)?.firstOrNull { it.meal == meal } ?: throw Refused("planned-meal-not-found")
+        if (replacement != null) {
+            // Eaten in place of the planned item: the entry keeps the link with the menu's meal (RN-ALI-DIARIO-020).
+            val swapped = foodEntry(replacement, memberId, date, meal, me.memberId).let { it.copy(entry = it.entry.copy(kind = if (replacement is LogItem.Recipe) EntryKind.Planned else it.entry.kind, fromMenu = true)) }
+            d.entries = d.entries + swapped
+            return@guard LogResult(listOf(swapped.entry.entryId))
+        }
+        val portion = servings ?: plan.portion
         val per = d.recipes.firstOrNull { it.recipeId == plan.recipeId }?.perServing ?: Macros(plan.kcal / plan.portion, 0.0, 0.0, 0.0)
-        val entry = DiaryEntry(id(), meal, EntryKind.Planned, plan.recipeName, scale(per, plan.portion), me.memberId, recordedAt(), plan.recipeId, plan.portion, "serving")
+        val entry = DiaryEntry(id(), meal, EntryKind.Planned, plan.recipeName, scale(per, portion), me.memberId, recordedAt(), plan.recipeId, portion, "serving")
         d.entries = d.entries + FakeEntry(memberId, date, entry)
         LogResult(listOf(entry.entryId))
     }
