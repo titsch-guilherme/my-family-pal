@@ -13,6 +13,7 @@ import io.ktor.client.engine.mock.respond
 import io.ktor.http.HttpHeaders
 import io.ktor.http.HttpStatusCode
 import io.ktor.http.headersOf
+import java.io.File
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertIs
@@ -65,5 +66,13 @@ class Adr0078FoodsTest {
         gateway.addFoodToFamilyCatalog("FAM-1", "B-1", null)
         gateway.getDietaryRestrictions("FAM-1", "MEM-1")
         assertEquals(listOf<Pair<String, String?>>("GetDietaryRestrictions" to null), reads)
+    }
+
+    /** Every command of the gateway keeps what it wrote: one sent around `NutritionApi` would leave the list behind again. */
+    @Test
+    fun `(RNF-CQRS-CONS-001) ADR-0078 no nutrition call goes around the versions`() {
+        val source = generateSequence(File(System.getProperty("user.dir")).absoluteFile) { it.parentFile }
+            .map { File(it, "src/main/kotlin/com/myfamilypal/feature/foods/adapters/outbound/HttpFoodsGateway.kt") }.first { it.isFile }.readText()
+        assertEquals(emptyList(), Regex("""\bapi\.(query|command)<[^\n]*\(\s*N\.\w+""").findAll(source).map { it.value }.toList())
     }
 }

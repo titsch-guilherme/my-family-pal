@@ -167,12 +167,12 @@ class HttpFoodsGateway @Inject constructor(private val api: ApiClient, private v
 
     override suspend fun createCompositeFood(familyId: String, input: CompositeFoodInput): MfpResult<String> {
         val body = CreateCompositeFoodBody(familyId, input.name, input.servingName, input.ingredients.map { it.body() }, input.category, input.menuMeals.map { it.wire }.ifEmpty { null }, appLocale())
-        return api.command<CreateCompositeFoodBody, CommandResult<FoodIdResult>>(N.createCompositeFood, body).map { it.result.foodId }
+        return nutrition.command<CreateCompositeFoodBody, CommandResult<FoodIdResult>>(N.createCompositeFood, body).map { it.result.foodId }
     }
 
     override suspend fun updateCompositeFood(familyId: String, foodId: String, input: CompositeFoodInput): MfpResult<Unit> {
         val body = UpdateCompositeFoodBody(familyId, foodId, input.name, input.servingName, input.ingredients.map { it.body() }, input.category, appLocale())
-        return api.command<UpdateCompositeFoodBody, CommandAck>(N.updateCompositeFood, body).map { }
+        return nutrition.command<UpdateCompositeFoodBody, CommandAck>(N.updateCompositeFood, body).map { }
     }
 
     override suspend fun addFoodToFamilyCatalog(familyId: String, baseFoodId: String, defaultMeasure: NewMeasure?) =
