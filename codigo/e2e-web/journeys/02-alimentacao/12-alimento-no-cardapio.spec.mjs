@@ -61,6 +61,7 @@ test('[RF-ALI-ALIMENTO-019][RF-ALI-ALIMENTO-003] 12 alimento no cardápio', asyn
     await page.getByRole('button', { name: 'Aceitar e criar conta' }).click();
     await page.getByRole('button', { name: 'Criar família' }).click();
     await expect(page.getByRole('heading', { name: 'Criar sua família' })).toBeHidden();
+    await page.getByRole('region', { name: 'Consentimento de cookies' }).getByRole('button', { name: 'Recusar' }).click(); // it covers the end of the navigation
     await page.goto(`${env.appUrl}foods/new`);
     await page.getByLabel('Nome', { exact: true }).fill(OWN);
     await page.getByRole('radio', { name: 'Por porção do rótulo' }).check();
