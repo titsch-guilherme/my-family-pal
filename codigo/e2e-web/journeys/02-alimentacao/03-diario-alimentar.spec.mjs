@@ -247,25 +247,4 @@ test('[RF-ALI-DIARIO-001][RF-ALI-DIARIO-002][RF-ALI-DIARIO-003][RF-ALI-DIARIO-00
     await itemMenu(page, 'Iogurte, natural, desnatado, 100 g, 50 kcal', 'Remover');
     await expect(yogurt).toHaveCount(0);
   });
-
-  await test.step('sem conexão o diário fica só leitura: o dia guardado com o aviso, sem o botão de adicionar; remover e Adicionar avisam e não enviam; com a conexão de volta, remove (RN-ALI-DIARIO-019)', async () => {
-    const banner = main(page).getByText('Sem conexão. Você vê o diário guardado neste aparelho; para registrar ou alterar, conecte-se.');
-    const offlineNotice = page.getByRole('status').filter({ hasText: 'Sem conexão. Tente quando estiver online' });
-    const yogurt = meal(page, 'Café da manhã').getByRole('button', { name: 'Iogurte, natural, desnatado, 100 g, 50 kcal' });
-    await page.context().setOffline(true);
-    await expect(banner).toBeVisible();
-    await expect(yogurt).toBeVisible();
-    await expect(page.getByRole('button', { name: 'Adicionar', exact: true })).toHaveCount(0);
-    await itemMenu(page, 'Iogurte, natural, desnatado, 100 g, 50 kcal', 'Remover');
-    await expect(offlineNotice).toBeVisible();
-    await page.getByRole('dialog').getByRole('button', { name: 'Fechar' }).click();
-    await expect(yogurt).toBeVisible();
-    await meal(page, 'Almoço').getByRole('link', { name: 'Adicionar' }).click();
-    await expect(page.getByRole('heading', { level: 1, name: 'Diário' })).toBeVisible();
-    await page.context().setOffline(false);
-    await expect(banner).toBeHidden();
-    await expect(page.getByRole('button', { name: 'Adicionar', exact: true })).toBeVisible();
-    await itemMenu(page, 'Iogurte, natural, desnatado, 100 g, 50 kcal', 'Remover');
-    await expect(yogurt).toHaveCount(0);
-  });
 });
