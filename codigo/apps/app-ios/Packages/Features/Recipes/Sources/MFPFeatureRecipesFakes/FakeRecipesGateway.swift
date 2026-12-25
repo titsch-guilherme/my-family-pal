@@ -22,6 +22,8 @@ public struct FakeRecipesState: Sendable {
     ]
     /// When set, every call fails with it (error states of the screens).
     public var failWith: RecipesError?
+    /// How many of the next restriction reads fail (a read cut short when the person leaves the screen while it loads).
+    public var restrictionsFailures = 0
     public var seq = 0
 
     public init(_ persona: FakeRecipesPersona = .adult) {
@@ -186,6 +188,7 @@ public actor FakeRecipesGateway: RecipesGateway {
 
     public func restrictions(familyId: String, memberId: String) async throws -> MemberRestrictions {
         try check()
+        if state.restrictionsFailures > 0 { state.restrictionsFailures -= 1; throw CancellationError() }
         return state.restrictions[memberId] ?? MemberRestrictions(diet: nil, restrictions: [], excludedAllergens: [])
     }
 }

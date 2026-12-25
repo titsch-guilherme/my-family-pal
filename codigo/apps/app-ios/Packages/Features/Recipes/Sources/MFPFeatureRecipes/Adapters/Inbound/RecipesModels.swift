@@ -128,6 +128,7 @@ public final class RecipesListModel {
     var searchTask: Task<Void, Never>?
     var debounce: Duration = .milliseconds(300)
     private var seenVersion: Int
+    private var extrasLoaded = false
     public let useCases: RecipesUseCases
     public let changes: RecipesChanges
 
@@ -144,7 +145,9 @@ public final class RecipesListModel {
 
     /// On appearing: the first load, or a refresh when something changed under another screen.
     public func load() async {
-        guard current != nil else { return await loadAll() }
+        guard let s = current else { return await loadAll() }
+        // The restrictions (the allergen badges) and the favorites again, if leaving the screen cut their read short.
+        if !extrasLoaded { await loadExtras(s.context) }
         guard changes.version != seenVersion else { return }
         seenVersion = changes.version
         await refresh()
@@ -167,8 +170,11 @@ public final class RecipesListModel {
     }
 
     private func loadExtras(_ ctx: RecipesContext) async {
-        if let f = try? await useCases.favorites(ctx) { update { $0.favorites = f } }
-        if let r = try? await useCases.restrictions(ctx) { update { $0.excluded = r.excludedAllergens } }
+        let f = try? await useCases.favorites(ctx)
+        if let f { update { $0.favorites = f } }
+        let r = try? await useCases.restrictions(ctx)
+        if let r { update { $0.excluded = r.excludedAllergens } }
+        extrasLoaded = f != nil && r != nil
     }
 
     private func update(_ change: (inout State) -> Void) {
