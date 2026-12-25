@@ -81,7 +81,6 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C05 O guia some com o primeiro cardápio | and | unidade | `codigo/apps/app-android/feature/menu/src/test/kotlin/com/myfamilypal/feature/menu/RfAliCardapio013Test.kt` | Local (JVM, Gradle) | E3 | passou |
 | C06 Dispensar o guia | and | unidade | `codigo/apps/app-android/feature/menu/src/test/kotlin/com/myfamilypal/feature/menu/RfAliCardapio013Test.kt` | Local (JVM, Gradle) | E3 | passou |
 | C01 Família sem cardápio vê o guia | ios | unidade | `codigo/apps/app-ios/Packages/Features/Menu/Tests/MFPFeatureMenuTests/RfAliCardapio013Tests.swift` | Local (swift test, macOS) | E4 | passou |
-| E5 | 2026-12-25 | `fa7050352` | Local (swift test, macOS) | passou | PR titsch-guilherme/my-family-pal#729; anexos em `06-qualidade/auditorias-de-desenvolvimento/02-alimentacao/_local/` |
 | C02 Cada passo leva à tela certa | ios | unidade | `codigo/apps/app-ios/Packages/Features/Menu/Tests/MFPFeatureMenuTests/RfAliCardapio013Tests.swift` | Local (swift test, macOS) | E4 | passou |
 | C04 Gerar sem terminar o guia | ios | unidade | `codigo/apps/app-ios/Packages/Features/Menu/Tests/MFPFeatureMenuTests/RfAliCardapio013Tests.swift` | Local (swift test, macOS) | E4 | passou |
 | C06 Dispensar o guia | ios | unidade | `codigo/apps/app-ios/Packages/Features/Menu/Tests/MFPFeatureMenuTests/RfAliCardapio013Tests.swift` | Local (swift test, macOS) | E4 | passou |
@@ -96,6 +95,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E2 | 2026-12-19 | `9ca7b94f` | Local (Chromium) | passou | PR titsch-guilherme/my-family-pal#372; captura `cardapio-guia` do roteiro do 02, anexos em `06-qualidade/auditorias-de-desenvolvimento/02-alimentacao/_local/` |
 | E3 | 2026-12-25 | `5f0e528e8` | Local (JVM, Gradle) | passou | PR titsch-guilherme/my-family-pal#717; anexos em `06-qualidade/auditorias-de-desenvolvimento/02-alimentacao/_local/` |
 | E4 | 2026-12-24 | `e4773fb97` | Local (swift test, macOS) | passou | PR titsch-guilherme/my-family-pal#402; anexos em `06-qualidade/auditorias-de-desenvolvimento/02-alimentacao/_local/` |
+| E5 | 2026-12-25 | `fa7050352` | Local (swift test, macOS) | passou | PR titsch-guilherme/my-family-pal#729; anexos em `06-qualidade/auditorias-de-desenvolvimento/02-alimentacao/_local/` |
 
 ## 3. RNF verificados junto
 
