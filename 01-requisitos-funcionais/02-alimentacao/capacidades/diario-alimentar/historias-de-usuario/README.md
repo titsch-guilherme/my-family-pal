@@ -517,7 +517,7 @@ Cenário: Resumo compacto ao adicionar
 | Caso de teste | Unitário | Mockado | Screenshot | E2E |
 |---|---|---|---|---|
 | C01 Resumo com meta | ali | — | and, ios, web | and, ios, web |
-| C02 Ajustar a meta pelo resumo | ali | — | — | and, ios, web |
+| C02 Ajustar a meta pelo resumo | and, ios, web | — | — | and, ios, web |
 | C03 Acima da meta | ali | — | and, ios, web | and, ios, web |
 | C04 Sem meta | ali | — | and, ios, web | and, ios, web |
 | C05 Resumo compacto ao adicionar | ali | — | and, ios, web | and, ios, web |
@@ -552,7 +552,7 @@ Cenário: Exercício
 |---|---|---|---|---|
 | C01 Escolher a refeição | — | — | and, ios, web | and, ios, web |
 | C02 Lanche da noite desligado | — | — | and, ios, web | and, ios, web |
-| C03 Exercício | ali | — | — | and, ios, web |
+| C03 Exercício | and, ios, web | — | — | and, ios, web |
 
 ### RF-ALI-DIARIO-016 — Detalhe da refeição registrada
 

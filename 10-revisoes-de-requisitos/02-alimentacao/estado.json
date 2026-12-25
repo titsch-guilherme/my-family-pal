@@ -8954,6 +8954,12 @@
         "em": "2026-12-25T01:31:00",
         "confirmado_por": "Guilherme, cartão da rodada r26 na thread \"Fazer os itens da alimentação da lista\", 2026-12-25 01:29 UTC"
       }
+    },
+    {
+      "rodada": "2026-12-25-r27",
+      "gerada_em": "2026-12-25T04:52:24",
+      "itens": 300,
+      "registrada_em": null
     }
   ],
   "auditorias": [

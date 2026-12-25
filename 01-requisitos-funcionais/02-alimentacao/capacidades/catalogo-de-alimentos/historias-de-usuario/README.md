@@ -45,7 +45,7 @@ Cenário: Favoritos primeiro no Adicionar alimento (decidido em 2026-12-18, DEC-
 | C01 Busca encontra itens do catálogo base e da família | ali | — | and, ios, web | and, ios, web |
 | C02 Busca sem resultado | — | — | and, ios, web | and, ios, web |
 | C03 Busca curta demais | ali | — | — | and, ios, web |
-| C04 Favoritos primeiro no Adicionar alimento (decidido em 2026-12-18, DEC-742) | ali | — | and, ios, web | and, ios, web |
+| C04 Favoritos primeiro no Adicionar alimento (decidido em 2026-12-18, DEC-742) | and, ios, web | — | and, ios, web | and, ios, web |
 
 ### RF-ALI-ALIMENTO-002 — Buscar alimento por código de barras
 
@@ -612,7 +612,7 @@ Cenário: Alimento com restrição de um membro
 
 ```gherkin
 Cenário: Fonte do produto no detalhe
-  Dado o produto "Honey oat granola bar", da marca "Green Field", carregado do Open Food Facts com o código 0078000000017
+  Dado o produto "Honey oat granola bar", da marca "Green Field", carregado do Open Food Facts com o código 0078000000016
   Quando o usuário lê ou digita esse código
   Então vê o nome, a marca, o código, a porção do rótulo e os valores por 100 g
   E vê "Fonte: Open Food Facts (ODbL)." no lugar da fonte do USDA

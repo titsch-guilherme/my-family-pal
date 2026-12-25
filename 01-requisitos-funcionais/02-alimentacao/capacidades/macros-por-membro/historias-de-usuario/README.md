@@ -109,6 +109,13 @@ Cenário: Alteração
   Então a nova meta vale a partir de agora
   E o cardápio em rascunho mostra a cobertura recalculada com a meta nova
   E o cardápio já aprovado mantém a cobertura calculada na aprovação (RN-ALI-MACRO-009)
+
+Cenário: Rascunho avisa que a meta mudou
+  Dado um cardápio da semana em rascunho, gerado com a meta de proteína de 160 g de "Guilherme"
+  Quando ele altera a meta para 170 g e abre o cardápio
+  Então vê "A meta de Guilherme mudou" e "As porções deste rascunho usam a meta anterior. Gere o cardápio de novo para usar a nova."
+  E o botão "Gerar cardápio" abre a geração, com a substituição do rascunho
+  E o aviso sai quando ele o fecha, gera de novo ou aprova o cardápio (RN-ALI-MACRO-009)
 ```
 
 **Casos de teste**
@@ -116,6 +123,7 @@ Cenário: Alteração
 | Caso de teste | Unitário | Mockado | Screenshot | E2E |
 |---|---|---|---|---|
 | C01 Alteração | ali | — | and, ios, web | and, ios, web |
+| C02 Rascunho avisa que a meta mudou | ali | and, ios, web | — | — |
 
 ### RF-ALI-MACRO-005 — Remover meta de macros
 
@@ -331,7 +339,7 @@ Cenário: Meta calculada
 | Caso de teste | Unitário | Mockado | Screenshot | E2E |
 |---|---|---|---|---|
 | C01 Restaurar | ali | — | — | and, ios, web |
-| C02 Meta calculada | ali | — | — | and, ios, web |
+| C02 Meta calculada | and, ios, web | — | — | and, ios, web |
 
 ### RF-ALI-MACRO-012 — Avisar quando a meta sugerida ficou antiga
 
