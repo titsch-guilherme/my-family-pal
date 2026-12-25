@@ -236,7 +236,8 @@ onFlowComplete:
     visible: "1.800 kcal · 50/20/30"
     timeout: 15000
 - assertVisible: "2.000 kcal · 50/20/30"
-- assertVisible: "2.470 kcal · 49/26/25"
+# A primeira meta, definida em gramas, aparece em gramas (2.470 kcal).
+- assertVisible: "2.470 kcal · 49/26/25|Meta criada: 300 g C · 160 g P · 70 g G"
 - assertVisible: ".*·.você"
 - runFlow: ../../subflows/voltar.yaml
 - extendedWaitUntil:
