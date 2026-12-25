@@ -41518,8 +41518,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "fb7daa1d6c",
-      "comparado_em": "2026-12-25T02:28:00"
+      "sha": "4780ca7a7",
+      "comparado_em": "2026-12-25T03:58:12"
     },
     {
       "arquivo": "web-adicionar-alimento-cadastrar-expanded.png",
@@ -41541,8 +41541,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "fb7daa1d6c",
-      "comparado_em": "2026-12-25T02:28:01"
+      "sha": "4780ca7a7",
+      "comparado_em": "2026-12-25T03:58:13"
     },
     {
       "arquivo": "web-adicionar-alimento-cadastrar-large.png",
@@ -41564,8 +41564,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "fb7daa1d6c",
-      "comparado_em": "2026-12-25T02:28:03"
+      "sha": "4780ca7a7",
+      "comparado_em": "2026-12-25T03:58:14"
     },
     {
       "arquivo": "web-adicionar-alimento-cadastrar-medium.png",
@@ -41587,8 +41587,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "fb7daa1d6c",
-      "comparado_em": "2026-12-25T02:28:04"
+      "sha": "4780ca7a7",
+      "comparado_em": "2026-12-25T03:58:16"
     },
     {
       "arquivo": "web-adicionar-alimento-calorias-rapidas-compact.png",

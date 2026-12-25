@@ -4110,9 +4110,27 @@
    ],
    "descricao": "Dependente com conta vinculada vê a receita e as ações, sem editar nem excluir",
    "plataformas": [
+    "web",
     "and"
    ],
-   "como_chegar": "Receitas, estado `acoes` do protótipo: Lia entra com a própria conta; a folha não tem \"Editar\" nem \"Excluir\""
+   "web": {
+    "rota": "recipes/receita-frango-ao-curry-com-arroz?persona=dependente",
+    "passos": [
+     {
+      "clicar": "Mais ações"
+     }
+    ],
+    "tamanhos": [
+     "compact",
+     "medium",
+     "expanded",
+     "large"
+    ]
+   },
+   "so_evidencia": [
+    "web"
+   ],
+   "como_chegar": "Receitas, estado `acoes` do protótipo: Lia entra com a própria conta; a folha não tem \"Editar\" nem \"Excluir\". O protótipo só desenha as ações do adulto: no web a captura é só evidência do cenário"
   },
   {
    "id": "receitas-criar",
