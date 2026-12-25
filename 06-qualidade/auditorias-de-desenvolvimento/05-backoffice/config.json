@@ -495,13 +495,6 @@
    "motivo": "Regra da API de gestão, do servidor MCP ou do serviço, sem tela própria: provado por teste do serviço ou do servidor MCP."
   },
   {
-   "rf": "RF-BKO-CATBASE-007",
-   "criterios": [
-    "C03"
-   ],
-   "motivo": "Variação de um estado já capturado (mensagem de erro, botão ausente ou desligado, filtro aplicado), sem desenho próprio no protótipo: provada por teste de tela, com linha de nível screenshot."
-  },
-  {
    "rf": "RF-BKO-MCP-001",
    "criterios": [
     "C03"

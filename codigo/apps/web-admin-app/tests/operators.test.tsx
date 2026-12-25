@@ -264,7 +264,7 @@ describe('areas by role', () => {
   const menuOf = async (roles: readonly OperatorRole[]) => {
     await open('/', () => operator(roles));
     await menu();
-    const links = screen.getAllByRole('link').filter((a) => a.getAttribute('href') !== '/account').map((a) => a.textContent);
+    const links = within(screen.getByRole('navigation')).getAllByRole('link').filter((a) => a.getAttribute('href') !== '/account').map((a) => a.textContent);
     cleanup();
     return links;
   };

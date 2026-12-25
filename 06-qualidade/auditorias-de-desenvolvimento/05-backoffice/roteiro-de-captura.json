@@ -2263,6 +2263,47 @@
       }
     },
     {
+      "id": "bko-lotes-fora-do-prazo",
+      "tela": "Lotes",
+      "estado": "aplicado",
+      "rfs": [
+        "RF-BKO-CATBASE-007"
+      ],
+      "criterios": [
+        "RF-BKO-CATBASE-007:C03"
+      ],
+      "descricao": "Lote aplicado há mais de 30 dias: sem a opção de desfazer",
+      "plataformas": [
+        "web"
+      ],
+      "so_evidencia": [
+        "web"
+      ],
+      "web": {
+        "rota": "",
+        "passos": [
+          {
+            "sessao": {
+              "mfp.fake.operator-access": "catalog-curator"
+            }
+          },
+          {
+            "ir": "batches/closed"
+          },
+          {
+            "esperar": "Página 1 de 12"
+          },
+          {
+            "ausente": "Desfazer lote"
+          }
+        ],
+        "tamanhos": [
+          "expanded",
+          "large"
+        ]
+      }
+    },
+    {
       "id": "bko-operadores-lista",
       "tela": "Operadores",
       "estado": "lista",

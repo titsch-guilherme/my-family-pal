@@ -35,6 +35,7 @@ const STAGES: Readonly<Record<string, CatalogBatch>> = {
   expired: { ...NUTRIENTS, state: 'preview-expired', undoUntil: null, at: at(-1, 9, 10), previewExpiresAt: at(0, 9, 10) },
   validating: { ...NUTRIENTS, state: 'validating', undoUntil: null, progress: { done: 420, total: 1200 }, report: null },
   applying: { ...NUTRIENTS, state: 'applying', undoUntil: null, progress: { done: 767, total: 1198 }, report: null },
+  closed: { ...NUTRIENTS, at: at(-31, 10, 5), undoUntil: at(-1, 10, 31) },
   refused: batch('L-0045', { fileName: 'catalogo-completo.csv', at: at(0, 11, 40), state: 'failed', failure: { code: 'missing-column', column: 'barcode' } }),
 };
 
