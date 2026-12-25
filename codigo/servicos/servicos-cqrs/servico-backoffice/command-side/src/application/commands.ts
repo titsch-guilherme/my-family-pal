@@ -1,12 +1,15 @@
-import { isTestOperator, type Effect, type Operator, type OperatorRole, type Session, type TwoStepCommand } from '@mfp/admin-kit/core';
+import { isTestOperator, type Clock, type ConnectionStore, type Effect, type Operator, type OperatorRole, type Session, type TwoStepCommand } from '@mfp/admin-kit/core';
 import { ConflictError, NotFoundError } from '@mfp/service-kit/errors';
 import { assertAdminRemains, assertRoomForTestOperator, inviteExpiresAt } from '../domain/operator.ts';
 import type { AdminLock, OperatorDirectory, OperatorReader } from '../ports/backoffice.ts';
+import { revokeAll } from './connected-clients.ts';
 import { assertSameGroup, teamOf } from './team.ts';
 
 export interface CommandDeps {
   readonly operators: OperatorDirectory;
   readonly adminLock: AdminLock;
+  readonly connections: ConnectionStore;
+  readonly clock: Clock;
 }
 
 const ROLE_NAMES: Readonly<Record<OperatorRole, string>> = {
@@ -116,10 +119,7 @@ const leaving = async (operators: Team, operatorId: string): Promise<Operator> =
   return operator;
 };
 
-/** No API nor MCP client can be connected yet, so there is none to revoke. */
-const REVOKED_CLIENTS = { result: { revokedClients: 0 } };
-
-export const deactivateOperator = ({ operators, adminLock }: CommandDeps): TwoStepCommand<OperatorTarget> => ({
+export const deactivateOperator = ({ operators, adminLock, ...clients }: CommandDeps): TwoStepCommand<OperatorTarget> => ({
   async preview({ operatorId }, session) {
     const operator = await leaving(teamOf(operators, session), operatorId);
     return { effect: `As sessões de ${operator.name} no painel, na API e no MCP terminam agora. O histórico na trilha continua.`, target: targetOf(operator) };
@@ -127,7 +127,7 @@ export const deactivateOperator = ({ operators, adminLock }: CommandDeps): TwoSt
   execute: ({ operatorId }, session) =>
     adminLock.run(async () => {
       await operators.deactivate(await leaving(teamOf(operators, session), operatorId));
-      return REVOKED_CLIENTS;
+      return { result: { revokedClients: await revokeAll(clients, operatorId) } };
     }),
 });
 
@@ -143,11 +143,11 @@ export const resetOperatorFactors = ({ operators, adminLock }: CommandDeps): Two
     }),
 });
 
-export const signOutEverywhere = ({ operators }: CommandDeps): TwoStepCommand<unknown> => ({
+export const signOutEverywhere = ({ operators, ...clients }: CommandDeps): TwoStepCommand<unknown> => ({
   preview: (_body, { operator }) =>
     Promise.resolve({ effect: 'Você sai de todos os aparelhos e clientes e precisa entrar de novo em cada um.', target: targetOf(operator) }),
   async execute(_body, { operator }) {
     await operators.signOutEverywhere(operator);
-    return REVOKED_CLIENTS;
+    return { result: { revokedClients: await revokeAll(clients, operator.operatorId) } };
   },
 });

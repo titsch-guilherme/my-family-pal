@@ -31,7 +31,7 @@ flowchart LR
 
 | Gatilho | Workflow | O que roda |
 |---|---|---|
-| Pull request para `main` | `ci-<componente>.yml` | Job `changes` decide o que mudou; jobs de verificação do componente; job `resultado` (check obrigatório) |
+| Pull request para `main` | `ci-<componente>.yml` | Um job só, `resultado` (check obrigatório), olha os caminhos que mudaram e roda as verificações do componente (`DEC-1691` e `DEC-1692`). `ci-infra` e `ci-app-android` mantêm os jobs `changes` e de verificação separados |
 | Push em `main` (merge) | `deploy-dev.yml` + os `ci-<componente>.yml` que ele não chama | Mesmas verificações; build único; deploy em `dev`; portão G2. `ci-servicos`, `ci-api-agente`, `ci-mcp-backoffice`, `ci-web-app`, `ci-web-admin-app` e `ci-landing-page` rodam só dentro do `deploy-dev`, para não ocupar a fila de runners duas vezes no mesmo SHA (`DEC-1650`); por isso o filtro de caminhos do `deploy-dev` cobre os delas e os arquivos de fora que o código, o build e os testes delas leem (catálogos de `_artefatos`, carga de alimentos, logotipo, CSS dos componentes) |
 | Manual, com o SHA aprovado em `dev` | `deploy-prod.yml` | Aprovação no Environment `prod`; deploy dos mesmos artefatos |
 | Agendado (`schedule` nos workflows existentes) | `ci-infra.yml`, `ci-api-agente.yml` | Drift e `cdk diff` de `prod` (semanal); avaliação do assistente em `dev` (semanal) |
@@ -39,25 +39,26 @@ flowchart LR
 
 ## 2. Estrutura de `.github/workflows`
 
-| Arquivo | Caminhos (job `changes`) | Runner | Resumo |
+| Arquivo | Caminhos | Runner | Resumo |
 |---|---|---|---|
-| `ci-web-app.yml` | `codigo/apps/web-app/**`, `codigo/pacotes/web-*/**`, `codigo/pacotes/ui-web/**`, `codigo/contratos/**`, base | Linux | Shell + **um job por remote** alterado (matriz); seção 3.1 |
+| `ci-web-app.yml` | `codigo/apps/web-app/**`, `codigo/pacotes/web-*/**`, `codigo/pacotes/ui-web/**`, `codigo/contratos/**`, base | Linux | Shell, todos os remotes e os pacotes web num **job só** (`DEC-1691`); seção 3.1 |
 | `ci-web-admin-app.yml` | `codigo/apps/web-admin-app/**` + pacotes web, contratos, base | Linux | Seção 3.1 |
 | `ci-landing-page.yml` | `codigo/apps/landing-page/**` + pacotes web, base | Linux | Seção 3.1 |
 | `ci-app-android.yml` | `codigo/apps/app-android/**`, `codigo/contratos/**`, `01-requisitos-funcionais/_artefatos/**` (na `main`, a mesma lista em `on.push.paths`) | Linux | Seção 3.4 (sem emulador). Na `main`, uma execução roda e só a mais nova espera |
 | `ci-app-ios.yml` | `codigo/apps/app-ios/**` | Linux | Seção 3.4 (sem Mac) |
-| `ci-servicos.yml` | `codigo/servicos/servicos-cqrs/**`, `codigo/pacotes/service-kit/**`, `codigo/contratos/**`, base | Linux + DynamoDB Local | Matriz serviço × lado; seção 3.2 |
+| `ci-servicos.yml` | `codigo/servicos/servicos-cqrs/**`, `codigo/pacotes/service-kit/**`, `codigo/contratos/**`, base | Linux + DynamoDB Local | Todos os lados de todos os serviços num **job só** (`DEC-1691`); seção 3.2 |
 | `ci-api-agente.yml` | `codigo/servicos/api-agente/**`, `service-kit`, contratos, base | Linux | Seção 3.3 |
 | `ci-mcp-backoffice.yml` | `codigo/servicos/mcp-backoffice/**`, serviços, `service-kit`, contratos, base | Linux | Typecheck, test e pacote do Lambda |
-| `ci-contratos.yml` | `codigo/contratos/**` | Linux | Seção 3.6 |
-| `ci-infra.yml` | `codigo/infra/**` | Linux | Seção 3.5 |
-| `ci-docs.yml` | `**/*.md`, `.github/**` | Linux | Links relativos e front matter (templates de PR são exceção) |
+| `ci-contratos.yml` | `codigo/contratos/**` | Linux | Seção 3.6. Na `main`, só quando um caminho do filtro muda (`on.push.paths`); uma execução roda e só a mais nova espera (`DEC-1693`) |
+| `ci-infra.yml` | `codigo/infra/**` | Linux | Seção 3.5. Na `main`, só quando um caminho do filtro muda (`on.push.paths`); uma execução roda e só a mais nova espera (`DEC-1693`) |
+| `ci-docs.yml` | `**/*.md`, `.github/**` | Linux | Links relativos e front matter (templates de PR são exceção). Na `main`, uma execução roda e só a mais nova espera (`DEC-1693`) |
 | `deploy-dev.yml` | push em `main` | Linux | Seção 4 |
 | `deploy-prod.yml` | manual | Linux | Seção 4 |
 | `deploy-platform.yml` | manual | Linux | Apps `org` (conta de gerenciamento) e `platform` (`mfp-security`, `mfp-shared`): synth, diff no resumo e deploy com aprovação no Environment `org` ou `platform` (seção 3.5) |
+| `publicar-carga.yml` | manual | Linux | Gera e grava no bucket de cargas da `mfp-shared` os arquivos grandes dos catálogos base (ADR-0074), com aprovação no Environment `platform` |
 | `_node.yml`, `_cdk-deploy.yml`, `_frontend-deploy.yml` | reutilizáveis (`workflow_call`) | Linux | Setup Node/pnpm e tarefas; deploy CDK; deploy de frontend |
 
-"Base" = `codigo/package.json`, `pnpm-workspace.yaml`, `pnpm-lock.yaml`, `tsconfig.base.json`, `.nvmrc`, `.npmrc` (disparam todos os workflows JS/TS). Além da pasta do componente, o filtro de cada suíte cita os arquivos de fora que o código, o build e os testes dela leem (catálogos de `_artefatos`, carga de alimentos, tokens, CSS dos componentes, logotipo, versão dos termos dos apps), e o `ci-mcp-backoffice` cita as rotas do `api-agente`, de onde tira as operações já servidas; quem passa a ler um arquivo novo de fora o põe no filtro da suíte e no do `deploy-dev`. O filtro de caminho fica num job `changes` (não em `on.paths`) para que o job `resultado` sempre reporte; a proteção de `main` exige só os `resultado`. Regras comuns (permissões mínimas, ações fixadas por SHA, toolchain conferido no início, concorrência): [ADR-0036 §2](../../03-arquitetura/01-sistema/02-decisoes-adr/0036-workflows-github-templates-de-pr-e-testes-locais.md#2-regras-comuns-a-todos-os-workflows).
+"Base" = `codigo/package.json`, `pnpm-workspace.yaml`, `pnpm-lock.yaml`, `tsconfig.base.json`, `.nvmrc`, `.npmrc` (disparam todos os workflows JS/TS). Além da pasta do componente, o filtro de cada suíte cita os arquivos de fora que o código, o build e os testes dela leem (catálogos de `_artefatos`, carga de alimentos, tokens, CSS dos componentes, logotipo, versão dos termos dos apps), e o `ci-mcp-backoffice` cita as rotas do `api-agente`, de onde tira as operações já servidas; quem passa a ler um arquivo novo de fora o põe no filtro da suíte e no do `deploy-dev`. O filtro de caminho fica num passo do job `resultado` (num job `changes` no `ci-infra` e no `ci-app-android`), e não em `on.paths`, para que o `resultado` sempre reporte; a proteção de `main` exige só os `resultado`. Regras comuns (permissões mínimas, ações fixadas por SHA, toolchain conferido no início, concorrência): [ADR-0036 §2](../../03-arquitetura/01-sistema/02-decisoes-adr/0036-workflows-github-templates-de-pr-e-testes-locais.md#2-regras-comuns-a-todos-os-workflows).
 
 ## 3. Pipelines por tipo de artefato
 
@@ -65,7 +66,7 @@ flowchart LR
 
 | Etapa | Detalhe |
 |---|---|
-| CI (PR) | Via `_node.yml`: `pnpm install --frozen-lockfile`, `typecheck`, `test` (Vitest + axe), `lint` (checagem de arquitetura; sem ESLint por causa do TypeScript 7), `build` (Vite na landing — com pré-renderização — e no backoffice; webpack 5 + Module Federation no web-app). No `ci-web-app.yml`, o job `changes` monta a matriz com o **shell e só os remotes afetados** (`codigo/apps/web-app/modules/<id>`; mudança num pacote compartilhado roda os dependentes); cada remote verifica o contrato (`assertFeatureModule`) e o orçamento de bundle; E2E headless com shell e remotes buildados, incluindo remote fora do ar ([ADR-0032](../../03-arquitetura/01-sistema/02-decisoes-adr/0032-frontends-web-react-hexagonal-e-microfrontends.md)) |
+| CI (PR) | Via `_node.yml`: `pnpm install --frozen-lockfile`, `typecheck`, `test` (Vitest + axe), `lint` (checagem de arquitetura; sem ESLint por causa do TypeScript 7), `build` (Vite na landing — com pré-renderização — e no backoffice; webpack 5 + Module Federation no web-app). No `ci-web-app.yml`, um job só (`resultado`) olha os caminhos e roda o **shell, todos os remotes** (`codigo/apps/web-app/modules/<id>`) e os pacotes web, um depois do outro; um pacote que falha não esconde os outros. Cada remote verifica o contrato (`assertFeatureModule`) e o orçamento de bundle; E2E headless com shell e remotes buildados, incluindo remote fora do ar ([ADR-0032](../../03-arquitetura/01-sistema/02-decisoes-adr/0032-frontends-web-react-hexagonal-e-microfrontends.md)) |
 | Artefato | `dist/` compactado por app/remote, gerado uma vez no `deploy-dev.yml` e guardado por SHA |
 | Deploy | `_frontend-deploy.yml` com a role `mfp-ci-deploy` da conta: (1) `s3 sync` dos assets com hash, `Cache-Control: immutable`, sem `--delete`; (2) `index.html` e arquivos sem hash com `no-cache`; (3) `config.json` vem do IaC do ambiente; (4) invalidação só dos arquivos sem hash. Remote do `web-app` tem **deploy independente** em `/app/remotes/<id>/` + atualização do `config.json`; shell e outros remotes não são republicados |
 | Verificação | Fumaça: `/`, `/app/`, `/app/any-route`, `/.well-known/apple-app-site-association` e `assetlinks.json` retornam 200 com o tipo correto; E2E web (Playwright) no G2 |
@@ -78,7 +79,7 @@ Regras de cache e SPA fallback: [`frontends-s3-cloudfront.md`](../../03-arquitet
 
 | Etapa | Detalhe |
 |---|---|
-| CI (PR) | `ci-servicos.yml`, matriz `{serviço} × {command-side, query-side}` via `_node.yml`: `typecheck`; `test` (domínio, casos de uso, HTTP com `app.inject()`, teste de arquitetura); integração dos adaptadores DynamoDB contra o **DynamoDB Local** como *service container* do job; contrato do provedor contra `codigo/contratos`; cobertura do domínio; `build` (um bundle ESM por função com esbuild, alvo `node26`, arm64: `command-side`, `query-side` e projetores). O `_template-servico` roda tudo isso sem deploy |
+| CI (PR) | `ci-servicos.yml`, um job só (`resultado`) com o `command-side`, o `query-side` e o `shared` de cada serviço, o `service-kit` e o `admin-kit`: `typecheck`; `test` (domínio, casos de uso, HTTP com `app.inject()`, teste de arquitetura); integração dos adaptadores DynamoDB contra o **DynamoDB Local** como *service container* do job; contrato do provedor contra `codigo/contratos`; cobertura do domínio; `build` (um bundle ESM por função com esbuild, alvo `node26`, arm64: `command-side`, `query-side` e projetores). O `_template-servico` roda tudo isso sem deploy |
 | Deploy | Pilhas `mfp-<env>-svc-<servico>` via `_cdk-deploy.yml` com o bundle já gerado |
 | Prod | Alias `live` + deploy gradual (canário 10% por 5-10 min, depois 100%) com rollback automático por alarmes de erro/latência ([alertas](../../03-arquitetura/01-sistema/08-observabilidade-e-feature-toggles/alertas-e-slos.md)) |
 | Verificação | Saúde e fumaça de um command/query por serviço em `dev`. O `@mfp/service-kit` expõe `GET /health` em cada app; o caminho público (`/api/health` ou `/api/_health`) depende da colisão com o slug `health` do `servico-saude` (PQ-142) |

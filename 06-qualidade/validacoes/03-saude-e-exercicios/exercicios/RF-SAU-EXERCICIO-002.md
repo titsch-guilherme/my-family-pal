@@ -2,7 +2,7 @@
 id: VAL-RF-SAU-EXERCICIO-002
 status: rascunho
 deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios/capacidades/exercicios/historias-de-usuario]
-afeta: [servico-saude, app-android, app-ios, web-app]
+afeta: [servico-saude, app-android, app-ios, web-app, api-agente]
 rf: RF-SAU-EXERCICIO-002
 status_teste: em andamento   # não iniciado | em andamento | automatizado | verificado em dev | verificado em prod | regrediu
 atualizado: 2026-12-24
@@ -26,7 +26,7 @@ Gerada pelo `validacao.py` (não edite à mão): o hash de cada artefato que est
 | RN | `RN-SAU-EXERCICIO-001` | `ff14aa9fd5757a97` | E2 |
 | RN | `RN-SAU-EXERCICIO-002` | `9395e459b6e348e3` | E14 |
 | RN | `RN-SAU-EXERCICIO-010` | `5bde15160549fcab` | E14 |
-| Contrato | `codigo/contratos/health/queries/GetExercise.v1.json` | `198b3c5792f921dd` | E13 |
+| Contrato | `codigo/contratos/health/queries/GetExercise.v1.json` | `2a82bee5fd2ea246` | E12 |
 | Tela | `saude-e-exercicios/BibliotecaExercicios` | `74642d7f8267e7ab` | E14 |
 | Componente | `ActionDock` | `d67f7589857e9fd0` | E12 |
 | Componente | `Badge` | `ee6d5a9ea892e214` | E2 |
@@ -52,20 +52,21 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 
 | Critério | Componente | Nível | Teste | Onde roda | Execução | Resultado |
 |---|---|---|---|---|---|---|
-| C01 Detalhe de um exercício base | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/query-side/tests/rf-sau-exercicios.test.ts` | Local (Vitest) | E14 | passou |
+| C01 Detalhe de um exercício base | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/query-side/tests/rf-sau-exercicios.test.ts` | Local (Vitest) | E16 | passou |
 | C01 Detalhe de um exercício base | and | unidade | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/RfSauExercicio002Test.kt` | Local (JVM, Gradle) | E12 | passou |
-| C01 Detalhe de um exercício base | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-exercicio-002.test.tsx` | Local (Vitest) | E14 | passou |
-| C02 Atalho para o histórico | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/query-side/tests/rf-sau-exercicios.test.ts` | Local (Vitest) | E14 | passou |
+| C01 Detalhe de um exercício base | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-exercicio-002.test.tsx` | Local (Vitest) | E16 | passou |
+| C02 Atalho para o histórico | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/query-side/tests/rf-sau-exercicios.test.ts` | Local (Vitest) | E16 | passou |
 | C02 Atalho para o histórico | and | unidade | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/RfSauExercicio002Test.kt` | Local (JVM, Gradle) | E12 | passou |
-| C02 Atalho para o histórico | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-exercicio-002.test.tsx` | Local (Vitest) | E14 | passou |
+| C02 Atalho para o histórico | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-exercicio-002.test.tsx` | Local (Vitest) | E16 | passou |
 | C01 Detalhe de um exercício base | ios | unidade | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExercicio002Tests.swift` | Local (swift test, macOS) | E12 | passou |
 | C02 Atalho para o histórico | ios | unidade | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExercicio002Tests.swift` | Local (swift test, macOS) | E12 | passou |
 | C01 Detalhe de um exercício base | and | mockado (Compose/Robolectric + repositórios em memória) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/ExerciseScreenTest.kt` | Local (JVM, Gradle) | E12 | passou |
 | C02 Atalho para o histórico | and | mockado (Compose/Robolectric + repositórios em memória) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/ExerciseScreenTest.kt` | Local (JVM, Gradle) | E12 | passou |
 | C01 Detalhe de um exercício base | ios | mockado (ViewInspector, dados em memória) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExercicio002ScreenTests.swift` | Local (swift test, macOS) | E12 | passou |
 | C02 Atalho para o histórico | ios | mockado (ViewInspector, dados em memória) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExercicio002ScreenTests.swift` | Local (swift test, macOS) | E12 | passou |
-| C03 Como o tempo é contado (proposta, 2026-12-24) | sau | N/A | N/A — cenário novo da r35, ainda sem código (DEC-1326): o teste entra no PR da plataforma que implementar | — | — | — |
-| C03 Como o tempo é contado (proposta, 2026-12-24) | web | N/A | N/A — cenário novo da r35, ainda sem código (DEC-1326): o teste entra no PR da plataforma que implementar | — | — | — |
+| C02 Atalho para o histórico | agente | unidade | `codigo/servicos/api-agente/tests/conversations/workouts.test.ts` | Local (Vitest) | E16 | passou |
+| C03 Como o tempo é contado (proposta, 2026-12-24) | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/query-side/tests/rf-sau-exercicios.test.ts` | Local (Vitest) | E16 | passou |
+| C03 Como o tempo é contado (proposta, 2026-12-24) | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-exercicio-002.test.tsx` | Local (Vitest) | E16 | passou |
 | C03 Como o tempo é contado (proposta, 2026-12-24) | and | N/A | N/A — cenário novo da r35, ainda sem código (DEC-1326): o teste entra no PR da plataforma que implementar | — | — | — |
 | C03 Como o tempo é contado (proposta, 2026-12-24) | ios | N/A | N/A — cenário novo da r35, ainda sem código (DEC-1326): o teste entra no PR da plataforma que implementar | — | — | — |
 
@@ -89,6 +90,8 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E12 | 2026-12-19 | `2ef660256` | Local macOS: Vitest (serviço, web-app), Gradle JVM e Roborazzi (Android), swift test e snapshots no simulador (iOS), Maestro e E2E contra dev (Android e iOS) | passou | PR titsch-guilherme/my-family-pal#356 |
 | E13 | 2026-12-23 | `8134625b4` | Local Linux (nuvem): Vitest (contratos 500; serviço: command-side 246, query-side 103; web-app: workouts, goals, ui-web), teclado e capturas no Chromium | passou | branch `claude/video-do-exercicio` (TRE-14, vídeo do exercício no serviço e no web); PR a abrir |
 | E14 | 2026-12-24 | `d8ebaf719` | Local Linux (nuvem): Vitest (contratos 596; serviço: command-side 259, query-side 122; web-app: workouts 314, goals 116, ui-web 117) e capturas no Chromium | passou | [PR 439](https://github.com/titsch-guilherme/my-family-pal/pull/439), com a `main` em `141fb32fa` |
+| E15 | 2026-12-24 | `b573c3946` | Local Linux (nuvem): Vitest (api-agente) | passou | PR titsch-guilherme/my-family-pal#626 (teste do assistente, DEC-1030) |
+| E16 | 2026-12-24 | `e78e94d5b` | Local Linux (nuvem): Vitest (serviço: command-side 279, query-side 148; web-app: workouts 380, goals 119, ui-web 133; api-agente 606), teclado e 73 capturas no Chromium (as capturas em `f4604019a`, sem mudança no web depois) | passou | PR my-family-pal#516 |
 
 ## 3. RNF verificados junto
 
@@ -114,6 +117,9 @@ Uma linha por rodada, escrita pelo `validacao.py revalidar` (`V1` = validação 
 | V11 | 2026-12-23 | só and, ios: Contrato `codigo/contratos/health/queries/GetExercise.v1.json` falta em and, ios; Tela `saude-e-exercicios/BibliotecaExercicios` falta em and, ios; Componente `Chip` falta em and, ios; Componente `Sheet` falta em and, ios | — | C01: o cenário não mudou, e o contrato só ganhou o campo opcional video, que o app ainda não lê; C02: o cenário não mudou, e o código deste app também não | E13 |
 | V12 | 2026-12-24 | só sau, web: RF `RF-SAU-EXERCICIO-002` 3cf121e3→0c0136a5; Cenário `Como o tempo é contado (proposta, 2026-12-24)` novo; RN `RN-SAU-EXERCICIO-002` c626d49c→9395e459; RN `RN-SAU-EXERCICIO-010` novo; Tela `saude-e-exercicios/BibliotecaExercicios` 4daa60d8→74642d7f | C01, C02, C03 | — | E14 |
 | V13 | 2026-12-24 | só and, ios: RF `RF-SAU-EXERCICIO-002` falta em and, ios; Cenário `Como o tempo é contado (proposta, 2026-12-24)` falta em and, ios; RN `RN-SAU-EXERCICIO-002` falta em and, ios; RN `RN-SAU-EXERCICIO-010` falta em and, ios; Tela `saude-e-exercicios/BibliotecaExercicios` falta em and, ios | — | C01: o cenário não mudou, a r35 só acrescenta o modo de tempo, ainda sem código nos apps (DEC-1326), e este PR não muda código nativo; C02: o cenário não mudou, a r35 só acrescenta o modo de tempo, ainda sem código nos apps (DEC-1326), e este PR não muda código nativo; C03: cenário novo, N/A nos apps até o PR de cada um (DEC-1326) | E14 |
+| V14 | 2026-12-24 | só agente, sau, web: Contrato `codigo/contratos/health/queries/GetExercise.v1.json` 198b3c57→2a82bee5 | C01, C02, C03 | — | E16 |
+| V15 | 2026-12-24 | só and: Contrato `codigo/contratos/health/queries/GetExercise.v1.json` falta em and, ios | — | C01: o cenário não mudou, e o código deste app também não, o contrato só ganha o modo de tempo, opcional, e um máximo maior, e o relógio da série entra com o PR da plataforma; C02: o cenário não mudou, e o código deste app também não, o contrato só ganha o modo de tempo, opcional, e um máximo maior, e o relógio da série entra com o PR da plataforma; C03: o cenário não mudou, e o código deste app também não, o contrato só ganha o modo de tempo, opcional, e um máximo maior, e o relógio da série entra com o PR da plataforma | E12 |
+| V16 | 2026-12-24 | só ios: Contrato `codigo/contratos/health/queries/GetExercise.v1.json` falta em ios | — | C01: o cenário não mudou, e o código deste app também não, o contrato só ganha o modo de tempo, opcional, e um máximo maior, e o relógio da série entra com o PR da plataforma; C02: o cenário não mudou, e o código deste app também não, o contrato só ganha o modo de tempo, opcional, e um máximo maior, e o relógio da série entra com o PR da plataforma; C03: o cenário não mudou, e o código deste app também não, o contrato só ganha o modo de tempo, opcional, e um máximo maior, e o relógio da série entra com o PR da plataforma | E12 |
 
 ## 5. Critérios retirados
 

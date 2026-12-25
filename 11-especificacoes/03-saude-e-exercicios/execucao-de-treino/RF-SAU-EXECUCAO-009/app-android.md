@@ -7,7 +7,7 @@ rf: RF-SAU-EXECUCAO-009
 componente: app-android
 deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios/capacidades/execucao-de-treino/historias-de-usuario, 10-revisoes-de-requisitos/03-saude-e-exercicios]
 afeta: [app-android]
-base: 72e4f94543a688eb
+base: 7a93dae07b0e6481
 atualizado: 2026-12-24
 ---
 
@@ -255,6 +255,7 @@ Variante no código: parâmetro `variant`/`size` do composable (enum na ficha do
 - **DEC-1160** (2026-12-23): (Faixa DEC-1160 a DEC-1179 para a thread do passivo de E2E.) **O PR 467 entra na `main` com o visual do Android da Alimentação abaixo de 95%**, como exceção ao portão G0 só para este PR. Os bloqueios do `gate` são todos de aderência ao protótipo; os de teste, caso, captura e pacote continuam valendo. Nenhuma captura…
 - **DEC-1520** (2026-12-24): **Foto HEIC é convertida para JPEG no aparelho.** O modelo no Bedrock lê JPEG e PNG, e não HEIC (pergunta em aberto do ADR-0055). O app já redesenha toda foto para reduzi-la a 2.048 px e tirar os metadados, e grava o resultado em JPEG. O contrato continua listando `image/heic`, mas o serviço recusa o pedido de envio…
 - **DEC-1550** (2026-12-24): **O app diz de que plataforma é o pedido ao assistente, num cabeçalho.** `X-Client-Platform` com `web`, `android` ou `ios`, no mesmo formato do `X-Time-Zone` (DEC-120); sem ele vale `web`, e outro valor é 400. O serviço usa para duas regras já aprovadas: o botão "Abrir leitor" só sai no Android e no iOS, porque o we…
+- **DEC-1563** (2026-12-24): **Os favoritos de alimentos e receitas são da família, não de cada membro.** O que um membro marca ou desmarca vale para todos; os recentes continuam de cada membro. O C03 do `RF-ALI-DIARIO-009` passa de "Favoritos são de cada membro" para "Favoritos são da família" e continua pedindo captura. Escolhas da thread, di… _(vigente; as escolhas da thread estão a revisar)_
 
 **Sempre:** textos em recurso traduzível en-US e pt-BR ([internacionalização](../../../../05-design/design-system/internacionalizacao.md)), quatro tamanhos de tela com ActionDock na ação primária ([adaptatividade](../../../../05-design/design-system/adaptatividade.md)), temas claro e escuro, tokens de [plataformas.md](../../../../05-design/design-system/plataformas.md).
 
@@ -301,10 +302,10 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | RN | `RN-SAU-EXECUCAO-010` | `e8a78aa0d13523b6` |
 | RN | `RN-SAU-EXECUCAO-014` | `85164c36ce624b8d` |
 | Contrato | `codigo/contratos/health/commands/DiscardWorkoutSession.v1.json` | `89f247d70bff0eef` |
-| Contrato | `codigo/contratos/health/commands/FinishWorkoutSession.v1.json` | `66b64dc0544dc057` |
-| Contrato | `codigo/contratos/health/commands/UpdateWorkoutSessionDraft.v1.json` | `fb45a0891d6180ac` |
-| Contrato | `codigo/contratos/health/queries/GetActiveWorkoutSession.v1.json` | `6f96ab9e4556e274` |
-| Contrato | `codigo/contratos/health/queries/GetExerciseHistory.v1.json` | `adb9ccccee6e38f6` |
+| Contrato | `codigo/contratos/health/commands/FinishWorkoutSession.v1.json` | `79375315d1e0410d` |
+| Contrato | `codigo/contratos/health/commands/UpdateWorkoutSessionDraft.v1.json` | `dd2b310f53b78514` |
+| Contrato | `codigo/contratos/health/queries/GetActiveWorkoutSession.v1.json` | `b83463a6528ec41e` |
+| Contrato | `codigo/contratos/health/queries/GetExerciseHistory.v1.json` | `71e2c4c878a7bb21` |
 | Tela | `saude-e-exercicios/ExecucaoTreino` | `ba7ab227d7143ba1` |
 | Tela | `saude-e-exercicios/ResumoTreino` | `3cdc9d509be9fcc2` |
 | Componente | `ActionDock` | `d67f7589857e9fd0` |
@@ -361,3 +362,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-24 | base alterada | Componente `SetTimer` (novo); Componente `Snackbar` (40edabe7→4043294f); Tela `saude-e-exercicios/ExecucaoTreino` (287139c1→ab4aadcd) |
 | 2026-12-24 | base alterada | Tela `saude-e-exercicios/ExecucaoTreino` (ab4aadcd→ba7ab227); Tela `saude-e-exercicios/ResumoTreino` (caf2074f→e75713c9) |
 | 2026-12-24 | base alterada | Tela `saude-e-exercicios/ResumoTreino` (e75713c9→3cdc9d50) |
+| 2026-12-24 | base alterada | Contrato `codigo/contratos/health/commands/FinishWorkoutSession.v1.json` (66b64dc0→79375315); Contrato `codigo/contratos/health/commands/UpdateWorkoutSessionDraft.v1.json` (fb45a089→dd2b310f); Contrato `codigo/contratos/health/queries/GetActiveWorkoutSession.v1.json` (6f96ab9e→b83463a6); Contrato `codigo/contratos/health/queries/GetExerciseHistory.v1.json` (adb9cccc→71e2c4c8) |

@@ -13,7 +13,7 @@ export const SHELL_DEV_PORT = 3000 + DEV_PORT_OFFSET;
 /** id do módulo → porta do dev server do remote. */
 export const REMOTE_DEV_PORTS = Object.freeze(
   Object.fromEntries(
-    Object.entries({ account: 3101, family: 3102, home: 3103, foods: 3104, recipes: 3105, menu: 3106, workouts: 3107, goals: 3108, assistant: 3109, onboarding: 3110 }).map(
+    Object.entries({ account: 3101, family: 3102, home: 3103, foods: 3104, recipes: 3105, menu: 3106, workouts: 3107, goals: 3108, assistant: 3109, onboarding: 3110, tasks: 3111 }).map(
       ([id, port]) => [id, port + DEV_PORT_OFFSET],
     ),
   ),

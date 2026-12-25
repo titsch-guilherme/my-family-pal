@@ -1,7 +1,7 @@
 import { BatchGetCommand, GetCommand, QueryCommand } from '@aws-sdk/lib-dynamodb';
-import { dayRange, familyPk, mainSk } from '../layout.ts';
-import type { AnyDoc, DocKind, DocMap, FamilyDirectory, TaskMark, TaskSeries, TaskTemplate } from '../model.ts';
-import type { TaskReader } from '../window.ts';
+import { askedRange, dayRange, familyPk, mainSk } from '../layout.ts';
+import type { AnyDoc, DocKind, DocMap, FamilyDirectory, Reward, RewardRequest, StarBalance, StarEntry, TaskMark, TaskSeries, TaskTemplate } from '../model.ts';
+import type { StatementPage, TaskReader } from '../window.ts';
 import type { DocumentClientLike } from './document-client.ts';
 
 type Item = Record<string, unknown>;
@@ -63,6 +63,40 @@ export class DynamoTaskReader implements TaskReader {
     return (await this.#query<TaskTemplate>(familyId, 'begins_with(SK, :from)', { ':from': 'TEMPLATE#' })).filter((t) => !t.deleted);
   }
 
+  balances(familyId: string): Promise<StarBalance[]> {
+    return this.#query<StarBalance>(familyId, 'begins_with(SK, :from)', { ':from': 'BALANCE#' });
+  }
+
+  async statement(familyId: string, { memberId, limit, after }: StatementPage): Promise<StarEntry[]> {
+    const lines: StarEntry[] = [];
+    let start: Item | undefined = after === undefined ? undefined : { PK: familyPk(familyId), SK: mainSk('STAR', after) };
+    do {
+      const out = (await this.client.send(
+        new QueryCommand({
+          TableName: this.table,
+          KeyConditionExpression: 'PK = :pk AND begins_with(SK, :from)',
+          ExpressionAttributeValues: { ':pk': familyPk(familyId), ':from': mainSk('STAR', `${memberId}~`) },
+          ConsistentRead: this.#consistent,
+          ScanIndexForward: false,
+          Limit: limit - lines.length,
+          ...(start ? { ExclusiveStartKey: start } : {}),
+        }),
+      )) as { Items?: Item[]; LastEvaluatedKey?: Item } | undefined;
+      lines.push(...(out?.Items ?? []).map((item) => fromItem<StarEntry>(item) as StarEntry));
+      start = out?.LastEvaluatedKey;
+    } while (start && lines.length < limit);
+    return lines;
+  }
+
+  async rewards(familyId: string): Promise<Reward[]> {
+    return (await this.#query<Reward>(familyId, 'begins_with(SK, :from)', { ':from': 'REWARD#' })).filter((r) => !r.deleted);
+  }
+
+  requests(familyId: string, declinedSince: string): Promise<RewardRequest[]> {
+    const [low, high] = askedRange(declinedSince);
+    return this.#query<RewardRequest>(familyId, 'SK BETWEEN :from AND :to', { ':from': low, ':to': high });
+  }
+
   async #query<D>(familyId: string, condition: string, values: Item): Promise<D[]> {
     const docs: D[] = [];
     let start: Item | undefined;
@@ -83,20 +117,23 @@ export class DynamoTaskReader implements TaskReader {
   }
 
   async #batch<D>(familyId: string, sortKeys: ReadonlyArray<string>): Promise<D[]> {
-    const docs: D[] = [];
     const unique = [...new Set(sortKeys)];
-    for (let i = 0; i < unique.length; i += BATCH) {
-      let keys: Item[] = unique.slice(i, i + BATCH).map((SK) => ({ PK: familyPk(familyId), SK }));
-      for (let attempt = 1; keys.length > 0; attempt += 1) {
-        // Throttled keys come back in `UnprocessedKeys`; giving up silently would show a done task as not done.
-        if (attempt > MAX_ATTEMPTS) throw new Error('BatchGetItem left unprocessed keys.');
-        if (attempt > 1) await new Promise((resolve) => setTimeout(resolve, 25 * 2 ** attempt));
-        const out = (await this.client.send(
-          new BatchGetCommand({ RequestItems: { [this.table]: { Keys: keys, ConsistentRead: this.#consistent } } }),
-        )) as { Responses?: Record<string, Item[]>; UnprocessedKeys?: Record<string, { Keys?: Item[] }> } | undefined;
-        docs.push(...(out?.Responses?.[this.table] ?? []).map((item) => fromItem<D>(item) as D));
-        keys = out?.UnprocessedKeys?.[this.table]?.Keys ?? [];
-      }
+    const chunks = Array.from({ length: Math.ceil(unique.length / BATCH) }, (_, i) => unique.slice(i * BATCH, (i + 1) * BATCH));
+    return (await Promise.all(chunks.map((chunk) => this.#chunk<D>(familyId, chunk)))).flat();
+  }
+
+  async #chunk<D>(familyId: string, sortKeys: ReadonlyArray<string>): Promise<D[]> {
+    const docs: D[] = [];
+    let keys: Item[] = sortKeys.map((SK) => ({ PK: familyPk(familyId), SK }));
+    for (let attempt = 1; keys.length > 0; attempt += 1) {
+      // Throttled keys come back in `UnprocessedKeys`; giving up silently would show a done task as not done.
+      if (attempt > MAX_ATTEMPTS) throw new Error('BatchGetItem left unprocessed keys.');
+      if (attempt > 1) await new Promise((resolve) => setTimeout(resolve, 25 * 2 ** attempt));
+      const out = (await this.client.send(
+        new BatchGetCommand({ RequestItems: { [this.table]: { Keys: keys, ConsistentRead: this.#consistent } } }),
+      )) as { Responses?: Record<string, Item[]>; UnprocessedKeys?: Record<string, { Keys?: Item[] }> } | undefined;
+      docs.push(...(out?.Responses?.[this.table] ?? []).map((item) => fromItem<D>(item) as D));
+      keys = out?.UnprocessedKeys?.[this.table]?.Keys ?? [];
     }
     return docs;
   }

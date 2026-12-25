@@ -327,7 +327,7 @@ Contratos: [`catalogo-alimentacao.md`](../../03-arquitetura/01-sistema/03-cqrs-e
 | RF-ALI-MACRO-010 | Calcular uma meta sugerida a partir do objetivo de peso | and, ios, web, ali | QRY-CalculateSuggestedMacroTargets | RNF-PRIV-002, RNF-PRIV-004 | ADR-0018, ADR-0047 | R1 MetaNutricional |
 | RF-ALI-MACRO-011 | Restaurar a distribuição padrão | and, ios, web, ali | CMD-SetMemberMacroTargets | RNF-PRIV-002, RNF-PRIV-004 | ADR-0018, ADR-0047 | R1 MetaNutricional |
 | RF-ALI-MACRO-012 | Avisar quando a meta sugerida ficou antiga | and, ios, web, ali | QRY-CalculateSuggestedMacroTargets, QRY-GetMemberMacroTargets | RNF-PRIV-002, RNF-PRIV-004 | ADR-0018, ADR-0047 | R1 MetaNutricional |
-| RF-ALI-MACRO-013 | Alimentos do dia a dia, descontados da meta no cardápio | and, ios, web, ali | pendente (cat. ali) | RNF-PRIV-002, RNF-PRIV-004 | ADR-0018, ADR-0047 | R1 MetaNutricional |
+| RF-ALI-MACRO-013 | Alimentos do dia a dia, descontados da meta no cardápio | and, ios, web, ali | CMD-SetDailyFood, QRY-GetMemberMacroTargets, CMD-GenerateWeeklyMenu, CMD-UpdateMenuMeal, CMD-ApproveWeeklyMenu, EVT-DailyFoodSet | RNF-PRIV-002, RNF-PRIV-004 | ADR-0018, ADR-0047 | R1 MetaNutricional |
 
 #### Cardápio semanal (`cardapio-semanal`)
 
@@ -487,7 +487,7 @@ Módulo [`05-backoffice`](../../01-requisitos-funcionais/05-backoffice/README.md
 |---|---|---|---|---|---|---|
 | RF-BKO-ACESSO-001 | Entrar com passkey | admin, mcp | `QRY-AdminGetMyOperator` (login no pool do backoffice) | RNF-SEG-004, RNF-ADMIN-SEG-001, RNF-ADMIN-SEG-005 | ADR-0015, ADR-0060 | 1 Entrar |
 | RF-BKO-ACESSO-002 | Primeiro acesso: cadastrar passkey e método de reserva | admin, mcp, bko | `CMD-AdminInviteOperator`, `QRY-AdminGetMyOperator` (cadastro dos métodos no pool do backoffice) | RNF-SEG-004, RNF-ADMIN-SEG-001, RNF-ADMIN-SEG-005 | ADR-0015, ADR-0060 | 1 Entrar |
-| RF-BKO-ACESSO-003 | Um login para o frontend, a API e o MCP | admin, mcp, bko | `QRY-AdminGetMyOperator` | RNF-SEG-004, RNF-ADMIN-SEG-001, RNF-ADMIN-SEG-005 | ADR-0015, ADR-0060 | 1 Entrar |
+| RF-BKO-ACESSO-003 | Um login para o frontend, a API e o MCP | admin, mcp, bko | `QRY-AdminGetMyOperator` | RNF-SEG-004, RNF-ADMIN-SEG-001, RNF-ADMIN-SEG-005 | ADR-0015, ADR-0060 | 1 Entrar, 10 MinhaConta |
 | RF-BKO-ACESSO-004 | Reautenticar antes de ação irreversível | admin, mcp, bko | `CMD-AdminRemoveMember`, `CMD-AdminDeleteUserAccount`, `CMD-AdminDeactivateOperator`, `CMD-AdminResetOperatorFactors`, `QRY-AdminGetActionRequest`, `CMD-AdminApproveActionRequest`, `CMD-AdminGrantMemberMcpAccess`, `CMD-AdminSetAssistantMonthlyCap`, `CMD-AdminSetFamilyAssistantCapException`, `CMD-AdminSetAssistantRequestLimits`, `CMD-AdminSuspendAssistant`, `CMD-AdminResumeAssistant`, `CMD-AdminSetToolConfirmationOverride`, `CMD-AdminRemoveToolConfirmationOverride` | RNF-SEG-004, RNF-ADMIN-SEG-001, RNF-ADMIN-SEG-005 | ADR-0015, ADR-0060 | 1 Entrar, 3 FichaUsuario |
 | RF-BKO-ACESSO-005 | Sessão com prazo e saída | admin, mcp, bko | `CMD-AdminSignOutEverywhere` | RNF-SEG-004, RNF-ADMIN-SEG-001, RNF-ADMIN-SEG-005 | ADR-0015, ADR-0060 | 1 Entrar |
 | RF-BKO-ACESSO-006 | Gerir operadores | admin, mcp, bko | `QRY-AdminListOperators`, `CMD-AdminInviteOperator`, `CMD-AdminChangeOperatorRoles`, `CMD-AdminDeactivateOperator` | RNF-SEG-004, RNF-ADMIN-SEG-001, RNF-ADMIN-SEG-005 | ADR-0015, ADR-0060 | 9 Operadores |
@@ -557,7 +557,7 @@ Módulo [`05-backoffice`](../../01-requisitos-funcionais/05-backoffice/README.md
 | RF-BKO-MCP-004 | Confirmação em duas etapas para o que muda dados | mcp, admin | todos os commands com confirmação em duas etapas (ex.: `CMD-AdminBlockUser`, `CMD-AdminRemoveMember`) | RNF-MCPBKO-SEG-001, RNF-MCPBKO-SEG-002, RNF-MCPBKO-MANUT-001 | ADR-0060, ADR-0062 | sem tela (API e MCP) |
 | RF-BKO-MCP-005 | Motivo e dado sensível pelo MCP | mcp | `CMD-AdminRevealSensitiveData` | RNF-MCPBKO-SEG-001, RNF-MCPBKO-SEG-002, RNF-MCPBKO-MANUT-001 | ADR-0060, ADR-0062 | sem tela (API e MCP) |
 | RF-BKO-MCP-006 | Lotes e resultados longos pelo MCP | mcp | `QRY-AdminGetUserDataExport`, `CMD-AdminSubmitCatalogBatch`, `QRY-AdminGetCatalogBatch`, `CMD-AdminExportAuditLog` | RNF-MCPBKO-SEG-001, RNF-MCPBKO-SEG-002, RNF-MCPBKO-MANUT-001 | ADR-0060, ADR-0062 | sem tela (API e MCP) |
-| RF-BKO-MCP-007 | Ver e desconectar clientes MCP | mcp, admin | `CMD-AdminDeactivateOperator`, `QRY-AdminListConnectedClients`, `CMD-AdminRevokeConnectedClient` | RNF-MCPBKO-SEG-001, RNF-MCPBKO-SEG-002, RNF-MCPBKO-MANUT-001 | ADR-0060, ADR-0062 | 9 Operadores |
+| RF-BKO-MCP-007 | Ver e desconectar clientes MCP | mcp, admin | `CMD-AdminDeactivateOperator`, `QRY-AdminListConnectedClients`, `CMD-AdminRevokeConnectedClient` | RNF-MCPBKO-SEG-001, RNF-MCPBKO-SEG-002, RNF-MCPBKO-MANUT-001 | ADR-0060, ADR-0062 | 9 Operadores, 10 MinhaConta |
 | RF-BKO-MCP-008 | Erros e limites claros para o cliente | mcp | todas as operações do catálogo administrativo (ex.: `QRY-AdminGetFamily`, `CMD-AdminBlockUser`) | RNF-MCPBKO-SEG-001, RNF-MCPBKO-SEG-002, RNF-MCPBKO-MANUT-001 | ADR-0060, ADR-0062 | sem tela (API e MCP) |
 
 #### Trilha de auditoria (`trilha-de-auditoria`)

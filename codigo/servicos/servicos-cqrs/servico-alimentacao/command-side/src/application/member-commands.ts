@@ -1,11 +1,14 @@
-// Commands on each member's data: macro targets (CMD-SetMemberMacroTargets, -DeleteMemberMacroTargets) and diet and
-// allergies (CMD-SetDietaryRestrictions). Same access as the diary: self, any adult, a dependent only himself.
+// Commands on each member's data: macro targets (CMD-SetMemberMacroTargets, -DeleteMemberMacroTargets), daily foods
+// (CMD-SetDailyFood) and diet and allergies (CMD-SetDietaryRestrictions). Same access as the diary: self, any adult, a dependent only himself.
 
 import type { CommandOutput } from '@mfp/service-kit';
-import { NotFoundError } from '@mfp/service-kit/errors';
+import { DomainError, NotFoundError } from '@mfp/service-kit/errors';
+import { dailyFoodOf, withDailyFood, type MemberDailyFoods } from '../domain/daily-foods.ts';
 import { event } from '../domain/events.ts';
 import { checkRestrictions, checkTargets, type MemberRestrictions, type MemberTargets, type TargetsInput, type TargetsVersion } from '../domain/member-data.ts';
-import { memberAccess, run, type CommandEnvelope, type RunDeps } from './run.ts';
+import type { RecipeDeps } from './recipe-commands.ts';
+import { memberAccess, run, type CommandEnvelope } from './run.ts';
+import { foodLoader } from './shopping-commands.ts';
 
 export interface SetMemberMacroTargetsBody {
   readonly familyId: string;
@@ -18,14 +21,21 @@ export interface MemberRef {
   readonly memberId: string;
 }
 
+export interface SetDailyFoodBody extends MemberRef {
+  readonly foodId: string;
+  /** `null` takes the food off the list. */
+  readonly amount: { readonly measureId: string; readonly quantity: number } | null;
+}
+
 export interface SetDietaryRestrictionsBody extends MemberRef {
   readonly diet?: string | null;
   readonly restrictions: ReadonlyArray<string>;
 }
 
-export function memberCommands(deps: RunDeps) {
+export function memberCommands(deps: RecipeDeps) {
   const now = () => deps.clock.now();
   const nextId = () => deps.ids.next();
+  const loadFood = foodLoader(deps);
 
   /** A version of the history (RN-ALI-MACRO-010), written in the same transaction as the change. */
   const version = (data: TargetsVersion, eventId: string) => ({
@@ -68,6 +78,29 @@ export function memberCommands(deps: RunDeps) {
             version({ familyId: body.familyId, memberId: target.memberId, targets: null, changedBy: actor.memberId, changedAt: at }, eventId),
           ],
           events: [event('MacroTargetsDeleted', { eventId, kind: 'targets', aggregateId: target.memberId, familyId: body.familyId, now: now(), data: { memberId: target.memberId } })],
+          aggregateId: target.memberId,
+        };
+      }),
+
+    /** CMD-SetDailyFood (RF-ALI-MACRO-013). Only a member with a target adds; taking off what is not there changes nothing. */
+    setDailyFood: (env: CommandEnvelope, body: SetDailyFoodBody): Promise<CommandOutput> =>
+      run(deps, env, async () => {
+        const { actor, target } = await memberAccess(deps, env.actor, body.familyId, body.memberId);
+        const [current, targets, food] = await Promise.all([
+          deps.store.get<MemberDailyFoods>(body.familyId, 'dailyfoods', target.memberId),
+          deps.store.get<MemberTargets>(body.familyId, 'targets', target.memberId),
+          body.amount ? loadFood(body.familyId, body.foodId) : undefined,
+        ]);
+        const before = current?.data.items ?? [];
+        if (!body.amount && !before.some((i) => i.foodId === body.foodId)) return { events: [], aggregateId: target.memberId };
+        if (body.amount && !targets?.data.targets) throw new DomainError('targets-required', 'Daily foods need a target.');
+        if (body.amount && !food) throw new NotFoundError('Food not found.', 'food-not-found');
+        const items = withDailyFood(before, body.foodId, body.amount && dailyFoodOf(body.foodId, food!, body.amount));
+        const version = (current?.version ?? 0) + 1;
+        const data: MemberDailyFoods = { familyId: body.familyId, memberId: target.memberId, items, changedBy: actor.memberId, changedAt: now().toISOString(), version };
+        return {
+          puts: [{ record: { familyId: body.familyId, kind: 'dailyfoods', id: target.memberId, version, data }, expectedVersion: current?.version ?? 0 }],
+          events: [event('DailyFoodSet', { eventId: nextId(), kind: 'dailyfoods', aggregateId: target.memberId, familyId: body.familyId, now: now(), data: { memberId: target.memberId } })],
           aggregateId: target.memberId,
         };
       }),

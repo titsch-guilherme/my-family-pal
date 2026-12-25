@@ -155,7 +155,7 @@
     "TEXTO:calendar.week": "d9805909effb333e",
     "TEXTO:common.back": "9e6fd4d0027fdbd6",
     "TEXTO:common.cancel": "79493de11dd68b32",
-    "TEXTO:common.close": "8a9606ddd30d406b",
+    "TEXTO:common.close": "4351bdcbe2a974a9",
     "TEXTO:common.continue": "3e9859e4da7c21ba",
     "TEXTO:common.delete": "f242364e2c1098e8",
     "TEXTO:common.done": "9b40e733608d7048",
@@ -164,7 +164,7 @@
     "TEXTO:common.loadError": "f13bfc3045725d23",
     "TEXTO:common.loading": "87cdea50552fc986",
     "TEXTO:common.moreActions": "7a9cf56dc09b0eb4",
-    "TEXTO:common.network": "05543d64392096a2",
+    "TEXTO:common.network": "7d5f79ebad596a25",
     "TEXTO:common.notNow": "045759acae76469c",
     "TEXTO:common.optional": "5758c7f9889f0c1b",
     "TEXTO:common.retry": "d025101e9a5c78a6",
@@ -623,7 +623,7 @@
     "TEXTO:timer.title": "2880e26e7b4e7ab0",
     "DADOS": "3f59bc117c9365db",
     "ROTEIRO": "8fae4247a9e19b50",
-    "TEXTO:foods.loadMore": "c0f9957646d59935",
+    "TEXTO:foods.loadMore": "40f369a6dc5b4183",
     "TEXTO:goals.unit": "90fbc7bb1fc7b40e",
     "TEXTO:menu.dayGroup": "6b8e6d83a8969c60",
     "TEXTO:menu.rangeSameMonth": "6181a623cebbfe35",
@@ -703,6 +703,15 @@
     "TEXTO:timer.started": "43d770d4ae2ad403"
   },
   "mudancas": [
+    {
+      "item": "TEXTO:common.network",
+      "classe": "mecanica",
+      "ref": "DIV-1583",
+      "em": "2026-12-24T13:15:10",
+      "sha": "dbccb5e13",
+      "de": "05543d64392096a2",
+      "para": "7d5f79ebad596a25"
+    },
     {
       "item": "TEXTO:data.offlineAction",
       "classe": "mecanica",
@@ -1953,6 +1962,24 @@
       "sha": "226194108",
       "de": "",
       "para": "43d770d4ae2ad403"
+    },
+    {
+      "item": "TEXTO:common.close",
+      "classe": "mecanica",
+      "ref": "DIV-1550",
+      "em": "2026-12-24T22:04:59",
+      "sha": "838a519543",
+      "de": "8a9606ddd30d406b",
+      "para": "4351bdcbe2a974a9"
+    },
+    {
+      "item": "TEXTO:foods.loadMore",
+      "classe": "mecanica",
+      "ref": "DIV-1404",
+      "em": "2026-12-24T22:22:45",
+      "sha": "78ea77ad59",
+      "de": "c0f9957646d59935",
+      "para": "40f369a6dc5b4183"
     }
   ]
 }

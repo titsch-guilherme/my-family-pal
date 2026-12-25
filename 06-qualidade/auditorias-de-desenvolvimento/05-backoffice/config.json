@@ -76,6 +76,18 @@
    "comando": "node_modules/.bin/vitest run --reporter=default --reporter=junit --outputFile.junit={saida}"
   },
   {
+   "componente": "servico-tarefas-e-calendario",
+   "nome": "tarefas-command-side",
+   "pasta": "codigo/servicos/servicos-cqrs/servico-tarefas-e-calendario/command-side",
+   "comando": "node_modules/.bin/vitest run --reporter=default --reporter=junit --outputFile.junit={saida}"
+  },
+  {
+   "componente": "servico-tarefas-e-calendario",
+   "nome": "tarefas-query-side",
+   "pasta": "codigo/servicos/servicos-cqrs/servico-tarefas-e-calendario/query-side",
+   "comando": "node_modules/.bin/vitest run --reporter=default --reporter=junit --outputFile.junit={saida}"
+  },
+  {
    "componente": "api-agente",
    "nome": "api-agente",
    "pasta": "codigo/servicos/api-agente",
@@ -141,22 +153,6 @@
    "motivo": "É a captura `bko-entrar-reautenticar`, que abre pela confirmação de uma ação irreversível."
   },
   {
-   "rf": "RF-BKO-ACESSO-004",
-   "componentes": [
-    "web-admin-app"
-   ],
-   "telas": [
-    "FichaUsuario"
-   ],
-   "verificacoes": [
-    "visual",
-    "design"
-   ],
-   "decisao": "DEC-1467",
-   "gatilho": "telas da ficha do usuário (frente Implementar busca e fichas do backoffice)",
-   "motivo": "É a captura `bko-ficha-usuario-ficha`, da tela que o painel ainda não tem."
-  },
-  {
    "rf": "RF-BKO-CATBASE-001",
    "componentes": [
     "servico-alimentacao"
@@ -173,9 +169,26 @@
    "motivo": "A exportação usa o formato e o bucket dos lotes, que vêm nos PRs seguintes da mesma frente."
   },
   {
-   "rf": "RF-BKO-CATBASE-008",
+   "rf": "RF-BKO-ACESSO-003",
    "componentes": [
-    "servico-alimentacao"
+    "web-admin-app"
+   ],
+   "casos": [
+    "C01",
+    "C02"
+   ],
+   "verificacoes": [
+    "casos",
+    "criterios"
+   ],
+   "decisao": "DEC-1468",
+   "gatilho": "jornada E2E do login pelos clientes contra dev (frente Implementar o servidor MCP do backoffice)",
+   "motivo": "A autorização do cliente é a página de login do Cognito: o painel não tem código para ela."
+  },
+  {
+   "rf": "RF-BKO-ACESSO-003",
+   "componentes": [
+    "mcp-backoffice"
    ],
    "casos": [
     "C02"
@@ -184,9 +197,25 @@
     "casos",
     "criterios"
    ],
-   "decisao": "DEC-1427",
-   "gatilho": "lotes do catálogo base (2º PR do serviço)",
-   "motivo": "A lista de lotes entra com os lotes."
+   "decisao": "DEC-1468",
+   "gatilho": "jornada E2E do login pelos clientes contra dev (frente Implementar o servidor MCP do backoffice)",
+   "motivo": "Um script fala direto com a API, sem passar pelo servidor MCP."
+  },
+  {
+   "rf": "RF-BKO-ACESSO-003",
+   "componentes": [
+    "web-admin-app"
+   ],
+   "telas": [
+    "Entrar"
+   ],
+   "verificacoes": [
+    "visual",
+    "design"
+   ],
+   "decisao": "DEC-1468",
+   "gatilho": "jornada E2E do login pelos clientes contra dev (frente Implementar o servidor MCP do backoffice)",
+   "motivo": "É a captura `bko-entrar-autorizar-cliente`, da página de login do Cognito. A outra captura da tela, `bko-entrar-sessao-expirada`, existe e continua sendo refeita."
   }
  ],
  "nativos": [

@@ -1697,7 +1697,8 @@
       "cenario": "C01",
       "titulo": "Valores pelos ingredientes",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "15-alimento-composto"
     },
     {
       "rf": "RF-ALI-ALIMENTO-018",
@@ -1718,7 +1719,8 @@
       "cenario": "C02",
       "titulo": "Aparece na busca do diário",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "15-alimento-composto"
     },
     {
       "rf": "RF-ALI-ALIMENTO-018",
@@ -1739,7 +1741,8 @@
       "cenario": "C03",
       "titulo": "Entra no cardápio no café da manhã e nos lanches",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "15-alimento-composto"
     },
     {
       "rf": "RF-ALI-ALIMENTO-018",
@@ -1781,7 +1784,8 @@
       "cenario": "C05",
       "titulo": "Ingrediente editado",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "15-alimento-composto"
     },
     {
       "rf": "RF-ALI-ALIMENTO-018",
@@ -1802,7 +1806,8 @@
       "cenario": "C06",
       "titulo": "Sem ingredientes",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "15-alimento-composto"
     },
     {
       "rf": "RF-ALI-ALIMENTO-019",
@@ -1869,6 +1874,90 @@
       "plataforma": "web",
       "situacao": "coberto",
       "jornada": "12-alimento-no-cardapio"
+    },
+    {
+      "rf": "RF-ALI-ALIMENTO-020",
+      "cenario": "C01",
+      "titulo": "Fonte do produto no detalhe",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-ALIMENTO-020",
+      "cenario": "C01",
+      "titulo": "Fonte do produto no detalhe",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-ALIMENTO-020",
+      "cenario": "C01",
+      "titulo": "Fonte do produto no detalhe",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-ALIMENTO-020",
+      "cenario": "C02",
+      "titulo": "A cópia da família mantém a fonte",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-ALIMENTO-020",
+      "cenario": "C02",
+      "titulo": "A cópia da família mantém a fonte",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-ALIMENTO-020",
+      "cenario": "C02",
+      "titulo": "A cópia da família mantém a fonte",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-ALIMENTO-020",
+      "cenario": "C03",
+      "titulo": "Alérgenos que a fonte não informa",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-ALIMENTO-020",
+      "cenario": "C03",
+      "titulo": "Alérgenos que a fonte não informa",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-ALIMENTO-020",
+      "cenario": "C03",
+      "titulo": "Alérgenos que a fonte não informa",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-ALIMENTO-020",
+      "cenario": "C04",
+      "titulo": "Alimento genérico antes do produto de marca",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-ALIMENTO-020",
+      "cenario": "C04",
+      "titulo": "Alimento genérico antes do produto de marca",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-ALIMENTO-020",
+      "cenario": "C04",
+      "titulo": "Alimento genérico antes do produto de marca",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
     },
     {
       "rf": "RF-ALI-RECEITA-001",

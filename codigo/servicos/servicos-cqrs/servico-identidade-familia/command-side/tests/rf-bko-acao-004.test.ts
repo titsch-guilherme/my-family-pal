@@ -18,7 +18,7 @@ describe('[RF-BKO-ACAO-004] cancel a pending invite', () => {
     expect(h.member(familyId, invite.memberId)).toBeUndefined();
     expect(h.eventTypes().at(-1)).toBe('InviteRevoked');
     expect(await h.send(PEOPLE.pedro, 'AcceptInvite', { inviteToken })).toMatchObject({ body: { code: 'invite-unavailable' } });
-    expect(admin.trail.records.at(-1)).toMatchObject({ operation: 'AdminRevokeInvite', familyId, result: 'done', changes: [{ field: 'invite', before: 'pending', after: 'revoked' }] });
+    expect(admin.trail.records.at(-1)).toMatchObject({ operation: 'AdminRevokeInvite', familyId, result: 'done', changes: [{ field: 'invite', before: 'pending', after: 'revoked' }, { field: 'inviteId', before: null, after: target.inviteId }] });
   });
 
   it('[RF-BKO-ACAO-004] C02 Convite já aceito: is refused with a code of its own, and who accepted stays', async () => {

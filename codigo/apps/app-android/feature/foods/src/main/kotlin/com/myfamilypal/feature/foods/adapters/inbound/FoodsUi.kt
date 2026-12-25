@@ -79,6 +79,7 @@ internal object FoodIcons {
     val Flash: ImageVector by lazy { mfpStrokeIcon("FoodFlash", "M13 3L5 14h6l-1 7 8-11h-6z") }
     val Keypad: ImageVector by lazy { mfpStrokeIcon("FoodKeypad", "M3 7h18v10H3zM7 11h.01M11 11h.01M15 11h.01M7 14h10") }
     val Trash: ImageVector by lazy { mfpStrokeIcon("FoodTrash", "M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3") }
+    val Plus: ImageVector by lazy { mfpStrokeIcon("FoodPlus", "M12 5v14M5 12h14") }
     private const val HEART = "M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"
     val Heart: ImageVector by lazy { mfpStrokeIcon("FoodHeart", HEART) }
 
@@ -94,7 +95,8 @@ internal const val FOODS_SPINNER_TAG = "foods-spinner"
 
 /**
  * Frame of a food screen: fixed TopBar, scrollable body (16 dp margins on the phone, 24 dp from 600 dp) in a 720 dp
- * reading column, optional dock at the bottom and floating action.
+ * reading column, optional dock at the bottom and floating action. [nutritionBar]: the bar of the Alimentos prototype, a
+ * large title under "Alimentação" that lines up with the reading column.
  */
 @Composable
 internal fun FoodsFrame(
@@ -105,6 +107,7 @@ internal fun FoodsFrame(
     back: Boolean = true,
     onBack: (() -> Unit)? = null,
     large: Boolean = false,
+    nutritionBar: Boolean = false,
     actions: (@Composable () -> Unit)? = null,
     dock: (@Composable () -> Unit)? = null,
     fab: (@Composable () -> Unit)? = null,
@@ -117,14 +120,18 @@ internal fun FoodsFrame(
         modifier = modifier,
         containerColor = MfpTheme.colors.bgApp,
         topBar = {
-            MfpTopBar(
-                title = title,
-                overline = overline,
-                large = large,
-                onBack = if (back) onBack ?: navigator::back else null,
-                backLabel = stringResource(R.string.common_back),
-                actions = actions,
-            )
+            val barMargin = if (mfpCompactWindow()) 16.dp else 24.dp
+            Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.TopCenter) {
+                MfpTopBar(
+                    title = title,
+                    overline = if (nutritionBar) stringResource(R.string.nav_nutrition) else overline,
+                    large = large || nutritionBar,
+                    onBack = if (back) onBack ?: navigator::back else null,
+                    backLabel = stringResource(R.string.common_back),
+                    actions = actions,
+                    modifier = if (nutritionBar) Modifier.widthIn(max = maxWidth + barMargin * 2) else Modifier,
+                )
+            }
         },
         bottomBar = { dock?.invoke() },
         floatingActionButton = { fab?.invoke() },
@@ -168,6 +175,16 @@ internal fun GroupHeading(text: String, modifier: Modifier = Modifier) {
         color = MfpTheme.colors.textSecondary,
         fontSize = 14.sp,
         fontWeight = FontWeight.SemiBold,
+    )
+}
+
+/** Group of a form ("INGREDIENTES", sx-group): 12 sp 700 uppercase, 0.06 em tracking, secondary, 6 dp above. */
+@Composable
+internal fun FormGroup(text: String) {
+    Text(
+        text.uppercase(),
+        Modifier.fillMaxWidth().padding(top = 6.dp).semantics { heading() },
+        color = MfpTheme.colors.textSecondary, fontSize = 12.sp, lineHeight = 15.6.sp, fontWeight = FontWeight.Bold, letterSpacing = 0.72.sp,
     )
 }
 
@@ -250,20 +267,27 @@ internal fun commandErrorText(error: ActionError): String = when (error.code) {
     "concurrent-update" -> stringResource(R.string.foods_error_concurrent)
     "barcode-in-family" -> stringResource(R.string.foods_error_barcode_taken)
     "food-in-recipe" -> stringResource(R.string.foods_error_in_recipes, FoodsFormat.joinNames(error.details.map { "“$it”" }))
+    "food-in-composite" -> stringResource(R.string.foods_error_in_composites, FoodsFormat.joinNames(error.details.map { "“$it”" }))
+    "composite-cycle" -> stringResource(R.string.foods_error_composite_cycle)
+    "composite-food" -> stringResource(R.string.foods_error_composite_food)
+    "serving-too-large" -> stringResource(R.string.foods_error_serving_too_large)
     "already-in-family" -> stringResource(R.string.foods_already_in_family)
     else -> stringResource(R.string.foods_error_generic)
 }
 
-/** A choice field (category, kind of measure): read-only field that opens a sheet with the options. */
+/**
+ * A choice field (category, kind of measure): read-only field that opens a sheet with the options. [select]: drawn as the
+ * prototype's select, an editable-looking field with no chevron.
+ */
 @Composable
-internal fun PickerField(label: String, value: String, options: List<Pair<String, String>>, onPick: (String) -> Unit, modifier: Modifier = Modifier, onOpen: (() -> Unit)? = null) {
+internal fun PickerField(label: String, value: String, options: List<Pair<String, String>>, onPick: (String) -> Unit, modifier: Modifier = Modifier, onOpen: (() -> Unit)? = null, select: Boolean = false) {
     var open by remember { mutableStateOf(false) }
     val choosing = rememberMfpChoice(value)
     val shown = options.firstOrNull { it.first == value }?.second.orEmpty()
     Box(modifier) {
-        MfpField(label = label, value = shown, onValueChange = {}, readOnly = true, trailing = {
+        MfpField(label = label, value = shown, onValueChange = {}, readOnly = true, select = select, trailing = if (select) null else ({
             androidx.compose.material3.Icon(MfpIcons.ChevronRight, contentDescription = null, tint = MfpTheme.colors.textSecondary)
-        })
+        }))
         // Covers the field so a tap opens the options (the field itself is read-only); it hides the field from the
         // screen reader, so it says the name and the value itself.
         Box(Modifier.matchParentSize().clickable(interactionSource = null, indication = null, role = Role.DropdownList) { if (onOpen != null) onOpen() else open = true }

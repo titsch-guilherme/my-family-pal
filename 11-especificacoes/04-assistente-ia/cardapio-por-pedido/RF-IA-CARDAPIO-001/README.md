@@ -21,7 +21,7 @@ Requisito: [RF-IA-CARDAPIO-001](../../../../01-requisitos-funcionais/04-assisten
 | `api-agente` | [api-agente.md](api-agente.md) | a fazer | pronta |
 | `app-android` | [app-android.md](app-android.md) | a fazer | pronta |
 | `app-ios` | [app-ios.md](app-ios.md) | a fazer | pronta |
-| `web-app` | [web-app.md](web-app.md) | em implementação | pronta |
+| `web-app` | [web-app.md](web-app.md) | a atualizar | pronta |
 
 ## Contratos (costura entre componentes)
 

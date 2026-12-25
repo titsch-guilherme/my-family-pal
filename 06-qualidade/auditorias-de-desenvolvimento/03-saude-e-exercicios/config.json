@@ -541,6 +541,13 @@
       "motivo": "Muda quem vê ou pode fazer a ação, não o desenho: a tela é a mesma dos outros cenários do RF, sem estado próprio no protótipo. Provada em teste unitário ou mockado."
     },
     {
+      "rf": "RF-SAU-TREINO-019",
+      "criterios": [
+        "C08"
+      ],
+      "motivo": "Regra de cálculo, de dados ou de ordenação sem desenho próprio: a tela é a mesma dos outros cenários do RF. Provada em teste unitário ou mockado."
+    },
+    {
       "rf": "RF-SAU-EXECUCAO-001",
       "criterios": [
         "C02"
@@ -834,6 +841,13 @@
       "motivo": "Regra de cálculo, de dados ou de ordenação sem desenho próprio: a tela é a mesma dos outros cenários do RF. Provada em teste unitário ou mockado."
     },
     {
+      "rf": "RF-SAU-EXERCICIO-002",
+      "criterios": [
+        "C03"
+      ],
+      "motivo": "A ficha é a mesma do C01, com o texto do modo de tempo no lugar do tipo de registro. Provado em teste mockado."
+    },
+    {
       "rf": "RF-SAU-EXECUCAO-013",
       "criterios": [
         "C01",
@@ -844,6 +858,29 @@
         "C06"
       ],
       "motivo": "Só a unidade do texto muda (kg por lb, cm por in), sem estado próprio no protótipo (DEC-649). Provado em teste de unidade e mockado, e na jornada E2E que troca a unidade em Preferências."
+    },
+    {
+      "rf": "RF-SAU-EXECUCAO-016",
+      "criterios": [
+        "C03",
+        "C08",
+        "C12"
+      ],
+      "motivo": "Leva a um estado já capturado (descanso, série com o alvo, relógio correndo). Provado em teste mockado."
+    },
+    {
+      "rf": "RF-SAU-EXECUCAO-016",
+      "criterios": [
+        "C10"
+      ],
+      "motivo": "Validação ou confirmação sem estado próprio no protótipo aprovado. Provada em teste mockado; um estado próprio entra se a rodada pedir."
+    },
+    {
+      "rf": "RF-SAU-EXECUCAO-016",
+      "criterios": [
+        "C13"
+      ],
+      "motivo": "Som, movimento, idioma ou aviso do sistema: não muda o desenho do estado ou não aparece numa captura da tela. Provado em teste mockado."
     },
     {
       "rf": "RF-SAU-PROGRESSO-009",

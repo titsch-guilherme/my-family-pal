@@ -286,6 +286,9 @@
 
     <string name="recipes_lunch_and_dinner">Almoço e jantar</string>
     <string name="recipes_snacks">Lanches</string>
+    <string name="recipes_ingredients">Ingredientes</string>
+    <string name="recipes_add_ingredient">Adicionar ingrediente</string>
+    <string name="recipes_ingredient">Ingrediente</string>
 
     <string name="nutrition_serving">porção</string>
     <string name="nutrition_servings">porções</string>
@@ -309,6 +312,17 @@
     <string name="foods_menu_meals_title">Usar no cardápio</string>
     <string name="foods_menu_meals_hint">O cardápio pode sugerir %1$s nas refeições marcadas, na medida padrão. Sem nenhuma marcada, ele só entra pelo diário.</string>
     <string name="foods_menu_meals_saved">Refeições do cardápio salvas.</string>
+    <string name="foods_by_ingredients">Pelos ingredientes</string>
+    <string name="foods_composite_serving_help">A porção é a soma dos ingredientes: %1$s.</string>
+    <string name="foods_composite_serving">%1$s (%2$s)</string>
+    <string name="foods_macros_line">Carboidrato %1$s g · Proteína %2$s g · Gordura %3$s g</string>
+    <string name="foods_remove_ingredient">Tirar %1$s</string>
+    <string name="foods_duplicate_ingredient">Este alimento já está nos ingredientes.</string>
+    <string name="foods_error_serving_name_required">Informe o nome da porção.</string>
+    <string name="foods_error_serving_too_large">Os ingredientes podem somar no máximo 5 kg.</string>
+    <string name="foods_error_composite_cycle">Um alimento não pode ser feito dele mesmo.</string>
+    <string name="foods_error_composite_food">Os valores e os alérgenos deste alimento vêm dos ingredientes dele.</string>
+    <string name="foods_error_in_composites">Este alimento é ingrediente de %1$s. Tire-o de lá antes de excluir.</string>
     <string name="foods_edit_food">Editar alimento</string>
     <string name="foods_diet_badge_vegan">Vegano</string>
     <string name="foods_diet_badge_vegetarian">Vegetariano</string>
@@ -367,6 +381,11 @@
     <string name="targets_last_change">Última alteração: %1$s · %2$s</string>
 
     <string name="restrictions_health_notice">Os avisos dependem dos dados informados em cada alimento e não substituem orientação médica.</string>
+
+    <string name="recipes_ingredient_values">%1$s = %2$s kcal · C %3$s g · P %4$s g · G %5$s g</string>
+    <string name="recipes_food_line">%1$s · %2$s · %3$s kcal</string>
+    <string name="recipes_family_catalog">Da família</string>
+    <string name="recipes_choose_ingredient">Escolha o ingrediente</string>
 
     <string name="foods_error_in_recipes">Este alimento está nas receitas %1$s. Tire-o delas antes de excluir.</string>
 </resources>
