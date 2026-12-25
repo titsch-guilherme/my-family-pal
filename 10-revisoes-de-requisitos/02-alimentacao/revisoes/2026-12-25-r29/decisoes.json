@@ -1,0 +1,35 @@
+{
+  "formato": "mfp-revisao/1",
+  "modulo": "02-alimentacao",
+  "rodada": "2026-12-25-r29",
+  "gerado_em": "2026-12-25T17:58:51",
+  "exportado_em": "2026-12-25T18:45:18Z",
+  "revisor": "Guilherme",
+  "comentario_geral": "Aprovado na thread \"Cobrir a alimentação com jornadas no web\" em 2026-12-25 18:45 UTC, no cartão da rodada r29 (\"Aprovar os 3 itens\"). Arquivo montado pela thread a partir dessa aprovação, com os três itens para decidir da rodada.",
+  "itens": {
+    "CAP:cardapio-semanal": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "d4ddde584f09f4ad",
+      "tipo": "CAP",
+      "id": "CAP-ALI-CARDAPIO",
+      "titulo": "cardapio-semanal"
+    },
+    "CAP:catalogo-de-alimentos": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "b1d370d12eb4a8c4",
+      "tipo": "CAP",
+      "id": "CAP-ALI-ALIMENTO",
+      "titulo": "catalogo-de-alimentos"
+    },
+    "RF:RF-ALI-ALIMENTO-004": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "425f17551f7ee155",
+      "tipo": "RF",
+      "id": "RF-ALI-ALIMENTO-004",
+      "titulo": "Adicionar alimento do catálogo base ao catálogo da família"
+    }
+  }
+}

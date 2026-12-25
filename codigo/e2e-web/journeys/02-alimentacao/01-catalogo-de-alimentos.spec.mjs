@@ -7,7 +7,7 @@
 //   RF-ALI-ALIMENTO-001 · C01 Busca encontra itens do catálogo base e da família; C02 Busca sem resultado; C03 Busca
 //                         curta demais
 //   RF-ALI-ALIMENTO-003 · C01 Detalhes
-//   RF-ALI-ALIMENTO-004 · C01 Adicionar; C02 Já adicionado
+//   RF-ALI-ALIMENTO-004 · C01 Adicionar; C02 Já adicionado; C03 Porção inválida
 //   RF-ALI-ALIMENTO-005 · C01 Cadastro válido; C02 Dados obrigatórios ausentes; C03 Valores impossíveis
 //   RF-ALI-ALIMENTO-006 · C02 Item do catálogo base
 //   RF-ALI-ALIMENTO-007 · C01 Exclusão de alimento sem uso
@@ -19,8 +19,7 @@
 //   RF-ALI-ALIMENTO-015 · C01 Item curado do catálogo base; C02 Alimento da família
 //   RF-ALI-ALIMENTO-016 · C01 Valores por porção; C02 Cadastro numa página; C03 Porção personalizada sem nome
 // The base catalog of dev is the USDA load, named in the language of the app (DEC-346): the journey uses "Iogurte, natural, desnatado" where the scenarios
-// speak of "Iogurte natural integral". Left out: ALIMENTO-004 C03, because on the web the default serving is picked among
-// the measures of the food and never typed.
+// speak of "Iogurte natural integral".
 import { expect, openSignIn, signInWithPassword, test } from '../../support/journey.mjs';
 
 const BASE_ITEM = 'Iogurte, natural, desnatado';
@@ -158,13 +157,20 @@ test('[RF-ALI-ALIMENTO-001][RF-ALI-ALIMENTO-003][RF-ALI-ALIMENTO-004][RF-ALI-ALI
     await expect(links.nth(1)).toHaveAttribute('href', /\/app\/foods\/usda-/);
   });
 
-  await test.step('sem sódio informado, o detalhe não mostra sódio; e uma medida nova aparece no alimento (ALIMENTO-013 C02, ALIMENTO-010 C03)', async () => {
+  await test.step('sem sódio informado, o detalhe não mostra sódio; uma medida zero ou negativa é recusada e a válida aparece no alimento (ALIMENTO-013 C02, ALIMENTO-004 C03, ALIMENTO-010 C03)', async () => {
     await openFood(page, 'Pão da padaria da esquina');
     await expect(nutrition(page).getByRole('term').filter({ hasText: /^Sódio$/ })).toHaveCount(0);
     await expect(page.getByText('Outros nutrientes não informados.')).toBeVisible();
     await moreActions(page, 'Medidas');
     await expect(page.getByRole('heading', { level: 1, name: 'Medidas' })).toBeVisible();
     await page.getByRole('combobox', { name: 'Medida' }).selectOption({ label: 'fatia' });
+    for (const amount of ['0', '-5']) {
+      await page.getByLabel('Equivale a').fill(amount);
+      await page.getByRole('button', { name: 'Adicionar medida' }).click();
+      await expect(page.getByLabel('Equivale a')).toHaveAttribute('aria-invalid', 'true');
+      await expect(page.getByRole('alert').filter({ hasText: 'Use um valor maior que 0.' })).toBeVisible();
+      await expect(page.getByRole('list', { name: 'Medidas' })).not.toContainText('fatia');
+    }
     await page.getByLabel('Equivale a').fill('40');
     await page.getByRole('button', { name: 'Adicionar medida' }).click();
     await expect(page.getByRole('list', { name: 'Medidas' })).toContainText('fatia');

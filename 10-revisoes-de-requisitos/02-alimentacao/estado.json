@@ -1238,14 +1238,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "12ffa256c20c80ad"
+        },
+        {
+          "rodada": "2026-12-25-r29",
+          "data": "2026-12-25",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "d4ddde584f09f4ad"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-25-r28",
+      "rodada": "2026-12-25-r29",
       "data": "2026-12-25",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "12ffa256c20c80ad"
+      "hash": "d4ddde584f09f4ad"
     },
     "RF:RF-ALI-CARDAPIO-001": {
       "tipo": "RF",
@@ -1669,14 +1677,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "8c462aa1fd5860ca"
+        },
+        {
+          "rodada": "2026-12-25-r29",
+          "data": "2026-12-25",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "b1d370d12eb4a8c4"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-25-r27",
+      "rodada": "2026-12-25-r29",
       "data": "2026-12-25",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "8c462aa1fd5860ca"
+      "hash": "b1d370d12eb4a8c4"
     },
     "RF:RF-ALI-ALIMENTO-001": {
       "tipo": "RF",
@@ -1785,14 +1801,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "1b696924a85a0448"
+        },
+        {
+          "rodada": "2026-12-25-r29",
+          "data": "2026-12-25",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "425f17551f7ee155"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-25-r27",
+      "rodada": "2026-12-25-r29",
       "data": "2026-12-25",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "1b696924a85a0448"
+      "hash": "425f17551f7ee155"
     },
     "RF:RF-ALI-ALIMENTO-005": {
       "tipo": "RF",
@@ -9243,6 +9267,26 @@
         "em": "2026-12-25T12:44:20",
         "confirmado_por": "Guilherme, thread \"Cobrir a alimentação com jornadas no web\", cartão da r28, 2026-12-25 12:43 UTC"
       }
+    },
+    {
+      "rodada": "2026-12-25-r29",
+      "gerada_em": "2026-12-25T17:58:51",
+      "itens": 301,
+      "registrada_em": "2026-12-25T18:45:57",
+      "revisor": "Guilherme",
+      "aprovados": 3,
+      "rejeitados": 0,
+      "pendentes": 0,
+      "propagado": {
+        "em": "2026-12-25T18:45:57",
+        "confirmado_por": "Guilherme, thread \"Cobrir a alimentação com jornadas no web\", 2026-12-25 18:45"
+      }
+    },
+    {
+      "rodada": "2026-12-25-r30",
+      "gerada_em": "2026-12-25T19:25:20",
+      "itens": 303,
+      "registrada_em": null
     }
   ],
   "auditorias": [
