@@ -27,6 +27,7 @@ interface Item {
   readonly actor: { readonly type: string; readonly name: string | null };
   readonly channel: string | null;
   readonly subjectMemberId: string | null;
+  readonly subjectName: string | null;
   readonly reason: { readonly text: string } | null;
 }
 
@@ -127,6 +128,8 @@ describe('[RF-BKO-VISAO-006] timeline of the account and of the family', () => {
     await project(event('nutrition.RecipeUpdated', 3, { recipeId: 'R' }));
     await project(event('family.UserTermsAccepted', 0, { userId: PEOPLE.marina.userId }, { familyid: 'none' }));
     expect(await events({ userId: PEOPLE.marina.userId })).toEqual(['RecipeCreated', 'GoalCreated', 'UserTermsAccepted']);
+    // In the record of who did it, the member it was about has a name.
+    expect((await read({ userId: PEOPLE.guilherme.userId })).body.items.find((i) => i.event === 'GoalCreated')).toMatchObject({ actor: { name: 'Guilherme Silva' }, subjectMemberId: ids.marinaId, subjectName: 'Marina' });
     expect((await read({ userId: 'nobody' })).status).toBe(404);
     expect((await read({ familyId: 'nobody' })).status).toBe(404);
     expect((await read({})).status).toBe(400);
