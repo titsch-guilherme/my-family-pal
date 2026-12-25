@@ -3,7 +3,8 @@
   "plataformas": [
     "and",
     "ios",
-    "web"
+    "web",
+    "mcp-mem"
   ],
   "motivos": [
     "login-google",
@@ -699,6 +700,13 @@
     },
     {
       "rf": "RF-IDF-MEMBRO-005",
+      "cenario": "C01",
+      "titulo": "O que o dependente vê",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-IDF-MEMBRO-005",
       "cenario": "C02",
       "titulo": "O que o dependente faz",
       "plataforma": "and",
@@ -714,6 +722,13 @@
       "situacao": "a-cobrir",
       "jornada": "03-convites-com-aceite-pelo-web",
       "nota": "Pede um segundo adulto ou uma conta vinculada: entra na jornada com duas contas."
+    },
+    {
+      "rf": "RF-IDF-MEMBRO-005",
+      "cenario": "C02",
+      "titulo": "O que o dependente faz",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
     },
     {
       "rf": "RF-IDF-MEMBRO-005",
@@ -735,6 +750,13 @@
     },
     {
       "rf": "RF-IDF-MEMBRO-005",
+      "cenario": "C03",
+      "titulo": "Responsável e dependente alteram o mesmo dado",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-IDF-MEMBRO-005",
       "cenario": "C04",
       "titulo": "Dependente não altera dados de outros membros",
       "plataforma": "and",
@@ -750,6 +772,13 @@
       "situacao": "a-cobrir",
       "jornada": "03-convites-com-aceite-pelo-web",
       "nota": "Pede um segundo adulto ou uma conta vinculada: entra na jornada com duas contas."
+    },
+    {
+      "rf": "RF-IDF-MEMBRO-005",
+      "cenario": "C04",
+      "titulo": "Dependente não altera dados de outros membros",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
     },
     {
       "rf": "RF-IDF-MEMBRO-006",

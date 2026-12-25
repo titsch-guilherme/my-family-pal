@@ -1921,6 +1921,90 @@
       "jornada": "12-alimento-no-cardapio"
     },
     {
+      "rf": "RF-ALI-ALIMENTO-020",
+      "cenario": "C01",
+      "titulo": "Fonte do produto no detalhe",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-ALIMENTO-020",
+      "cenario": "C01",
+      "titulo": "Fonte do produto no detalhe",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-ALIMENTO-020",
+      "cenario": "C01",
+      "titulo": "Fonte do produto no detalhe",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-ALIMENTO-020",
+      "cenario": "C02",
+      "titulo": "A cópia da família mantém a fonte",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-ALIMENTO-020",
+      "cenario": "C02",
+      "titulo": "A cópia da família mantém a fonte",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-ALIMENTO-020",
+      "cenario": "C02",
+      "titulo": "A cópia da família mantém a fonte",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-ALIMENTO-020",
+      "cenario": "C03",
+      "titulo": "Alérgenos que a fonte não informa",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-ALIMENTO-020",
+      "cenario": "C03",
+      "titulo": "Alérgenos que a fonte não informa",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-ALIMENTO-020",
+      "cenario": "C03",
+      "titulo": "Alérgenos que a fonte não informa",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-ALIMENTO-020",
+      "cenario": "C04",
+      "titulo": "Alimento genérico antes do produto de marca",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-ALIMENTO-020",
+      "cenario": "C04",
+      "titulo": "Alimento genérico antes do produto de marca",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-ALIMENTO-020",
+      "cenario": "C04",
+      "titulo": "Alimento genérico antes do produto de marca",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
       "rf": "RF-ALI-RECEITA-001",
       "cenario": "C01",
       "titulo": "Lista com filtro",
