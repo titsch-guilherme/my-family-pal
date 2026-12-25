@@ -13,11 +13,19 @@ export interface Slot {
   readonly meal: Meal;
 }
 
+/** CMD-UpdateMenuMeal: only what changed. Without recipe, servings and amounts the meal becomes empty. */
+export interface MealChange extends Slot {
+  readonly recipeId?: string;
+  readonly servings?: ReadonlyArray<{ readonly memberId: string; readonly servings: number }>;
+  /** Flexible ingredients changed by hand, in g or mL (RN-ALI-CARDAPIO-018). */
+  readonly ingredientAmounts?: ReadonlyArray<{ readonly memberId: string; readonly foodId: string; readonly amount: number }>;
+}
+
 export interface MenuGateway {
   getContext(call?: Call): Promise<MenuContext | null>;
   getWeeklyMenu(familyId: string, weekStart: string, call?: Call): Promise<WeeklyMenu | null>;
   generateMenu(familyId: string, weekStart: string, options: { readonly replaceExisting: boolean; readonly includeLateSnack: boolean }): Promise<{ readonly menuId: string; readonly warnings: ReadonlyArray<string> }>;
-  updateMeal(familyId: string, menuId: string, input: Slot & { readonly recipeId?: string; readonly servings?: ReadonlyArray<{ readonly memberId: string; readonly servings: number }> }): Promise<void>;
+  updateMeal(familyId: string, menuId: string, input: MealChange): Promise<void>;
   approveMenu(familyId: string, menuId: string): Promise<void>;
   /** CMD-DismissMenuWarnings (RN-ALI-CARDAPIO-015): only for the member, until the menu changes. */
   dismissWarnings(familyId: string, menuId: string, warnings: ReadonlyArray<string>): Promise<void>;

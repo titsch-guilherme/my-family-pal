@@ -103,6 +103,9 @@ sealed interface MfpRoute : NavKey {
     /** Cardápio da família (módulo 02): ajustar uma refeição (`date` ISO, `meal` do contrato) e o cardápio de hoje. */
     @Serializable data class MenuMeal(val date: String, val meal: String) : MfpRoute
     @Serializable data object MenuToday : MfpRoute
+
+    /** The family's shopping list (RF-ALI-COMPRAS-001), opened from the menu. */
+    @Serializable data object ShoppingList : MfpRoute
     @Serializable data object Workouts : MfpRoute
     @Serializable data object Goals : MfpRoute
 

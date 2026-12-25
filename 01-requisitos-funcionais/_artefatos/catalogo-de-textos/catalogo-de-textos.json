@@ -367,7 +367,7 @@
       ]
     },
     "shopping": {
-      "descricao": "Lista de compras da família: itens a comprar, comprados, adicionar, editar, mover e limpar. Só no web por enquanto: Android e iPhone entram no PR de cada plataforma.",
+      "descricao": "Lista de compras da família: itens a comprar, comprados, adicionar, editar, mover e limpar. No web e no Android; o iPhone entra no PR da plataforma.",
       "capacidades": [
         "CAP-ALI-COMPRAS"
       ],
@@ -9276,6 +9276,7 @@
       "en-US": "oz",
       "pt-BR": "oz",
       "destinos": [
+        "android:menu",
         "web:foods",
         "web:recipes",
         "web:menu"
@@ -9286,6 +9287,7 @@
       "en-US": "fl oz",
       "pt-BR": "fl oz",
       "destinos": [
+        "android:menu",
         "web:foods",
         "web:recipes",
         "web:menu"
@@ -15390,10 +15392,96 @@
       ],
       "nota": "Cardápio semanal (módulo 02), implementação do web-app (DEC-104)."
     },
+    "menu.flexibleIngredients": {
+      "en-US": "Flexible ingredients",
+      "pt-BR": "Ingredientes flexíveis",
+      "destinos": [
+        "web:menu"
+      ],
+      "nota": "Ingredientes flexíveis no cardápio (RF-ALI-CARDAPIO-014, RN-ALI-CARDAPIO-018; protótipo Cardapio, estados semanaFlexivel, refeicaoFlexivel e hojeFlexivel). Android e iPhone entram no PR de cada plataforma."
+    },
+    "menu.flexibleHint": {
+      "en-US": "In {unit}, adjusted to each person's target. Changing them here recalculates the day's coverage.",
+      "pt-BR": "Em {unit}, ajustados à meta de cada um. Mudar aqui recalcula a cobertura do dia.",
+      "parametros": [
+        "unit"
+      ],
+      "destinos": [
+        "web:menu"
+      ],
+      "nota": "Ingredientes flexíveis no cardápio (RF-ALI-CARDAPIO-014, RN-ALI-CARDAPIO-018; protótipo Cardapio, estados semanaFlexivel, refeicaoFlexivel e hojeFlexivel). Android e iPhone entram no PR de cada plataforma."
+    },
+    "menu.flexibleInRecipe": {
+      "en-US": "In the recipe: {amount} per serving",
+      "pt-BR": "Na receita: {amount} por porção",
+      "parametros": [
+        "amount"
+      ],
+      "destinos": [
+        "web:menu"
+      ],
+      "nota": "Ingredientes flexíveis no cardápio (RF-ALI-CARDAPIO-014, RN-ALI-CARDAPIO-018; protótipo Cardapio, estados semanaFlexivel, refeicaoFlexivel e hojeFlexivel). Android e iPhone entram no PR de cada plataforma."
+    },
+    "menu.flexibleTotal": {
+      "en-US": "Prepare {amount} in total",
+      "pt-BR": "Preparar {amount} no total",
+      "parametros": [
+        "amount"
+      ],
+      "destinos": [
+        "web:menu"
+      ],
+      "nota": "Ingredientes flexíveis no cardápio (RF-ALI-CARDAPIO-014, RN-ALI-CARDAPIO-018; protótipo Cardapio, estados semanaFlexivel, refeicaoFlexivel e hojeFlexivel). Android e iPhone entram no PR de cada plataforma."
+    },
+    "menu.flexibleFor": {
+      "en-US": "{food} for {member}, in {unit}",
+      "pt-BR": "{food} para {member}, em {unit}",
+      "parametros": [
+        "food",
+        "member",
+        "unit"
+      ],
+      "destinos": [
+        "web:menu"
+      ],
+      "nota": "Ingredientes flexíveis no cardápio (RF-ALI-CARDAPIO-014, RN-ALI-CARDAPIO-018; protótipo Cardapio, estados semanaFlexivel, refeicaoFlexivel e hojeFlexivel). Android e iPhone entram no PR de cada plataforma."
+    },
+    "menu.flexibleInvalid": {
+      "en-US": "Enter an amount, such as 60.",
+      "pt-BR": "Informe uma quantidade, como 60.",
+      "destinos": [
+        "web:menu"
+      ],
+      "nota": "Ingredientes flexíveis no cardápio (RF-ALI-CARDAPIO-014, RN-ALI-CARDAPIO-018; protótipo Cardapio, estados semanaFlexivel, refeicaoFlexivel e hojeFlexivel). Android e iPhone entram no PR de cada plataforma."
+    },
+    "menu.ownAmounts": {
+      "en-US": "For you: {amounts}",
+      "pt-BR": "Para você: {amounts}",
+      "parametros": [
+        "amounts"
+      ],
+      "destinos": [
+        "web:menu"
+      ],
+      "nota": "Ingredientes flexíveis no cardápio (RF-ALI-CARDAPIO-014, RN-ALI-CARDAPIO-018; protótipo Cardapio, estados semanaFlexivel, refeicaoFlexivel e hojeFlexivel). Android e iPhone entram no PR de cada plataforma."
+    },
+    "menu.amountOfFood": {
+      "en-US": "{amount} of {food}",
+      "pt-BR": "{amount} de {food}",
+      "parametros": [
+        "amount",
+        "food"
+      ],
+      "destinos": [
+        "web:menu"
+      ],
+      "nota": "Ingredientes flexíveis no cardápio (RF-ALI-CARDAPIO-014, RN-ALI-CARDAPIO-018; protótipo Cardapio, estados semanaFlexivel, refeicaoFlexivel e hojeFlexivel). Android e iPhone entram no PR de cada plataforma."
+    },
     "shopping.title": {
       "en-US": "Shopping list",
       "pt-BR": "Lista de compras",
       "destinos": [
+        "android:menu",
         "web:menu"
       ]
     },
@@ -15401,6 +15489,7 @@
       "en-US": "View list",
       "pt-BR": "Ver lista",
       "destinos": [
+        "android:menu",
         "web:menu"
       ]
     },
@@ -15408,6 +15497,7 @@
       "en-US": "View menu",
       "pt-BR": "Ver cardápio",
       "destinos": [
+        "android:menu",
         "web:menu"
       ]
     },
@@ -15415,6 +15505,7 @@
       "en-US": "To buy",
       "pt-BR": "A comprar",
       "destinos": [
+        "android:menu",
         "web:menu"
       ]
     },
@@ -15422,6 +15513,7 @@
       "en-US": "Bought",
       "pt-BR": "Comprados",
       "destinos": [
+        "android:menu",
         "web:menu"
       ]
     },
@@ -15429,6 +15521,7 @@
       "en-US": "1 bought",
       "pt-BR": "1 comprado",
       "destinos": [
+        "android:menu",
         "web:menu"
       ]
     },
@@ -15439,6 +15532,7 @@
         "count"
       ],
       "destinos": [
+        "android:menu",
         "web:menu"
       ]
     },
@@ -15446,6 +15540,7 @@
       "en-US": "Add item",
       "pt-BR": "Adicionar item",
       "destinos": [
+        "android:menu",
         "web:menu"
       ]
     },
@@ -15453,6 +15548,7 @@
       "en-US": "New item",
       "pt-BR": "Novo item",
       "destinos": [
+        "android:menu",
         "web:menu"
       ]
     },
@@ -15460,6 +15556,7 @@
       "en-US": "Write an item",
       "pt-BR": "Escreva um item",
       "destinos": [
+        "android:menu",
         "web:menu"
       ]
     },
@@ -15467,6 +15564,7 @@
       "en-US": "Item",
       "pt-BR": "Item",
       "destinos": [
+        "android:menu",
         "web:menu"
       ]
     },
@@ -15474,6 +15572,7 @@
       "en-US": "Remove",
       "pt-BR": "Remover",
       "destinos": [
+        "android:menu",
         "web:menu"
       ]
     },
@@ -15484,6 +15583,7 @@
         "name"
       ],
       "destinos": [
+        "android:menu",
         "web:menu"
       ]
     },
@@ -15491,6 +15591,7 @@
       "en-US": "Clear bought",
       "pt-BR": "Limpar comprados",
       "destinos": [
+        "android:menu",
         "web:menu",
         "web:assistant"
       ]
@@ -15499,6 +15600,7 @@
       "en-US": "1 bought item deleted.",
       "pt-BR": "1 comprado apagado.",
       "destinos": [
+        "android:menu",
         "web:menu"
       ]
     },
@@ -15509,6 +15611,7 @@
         "count"
       ],
       "destinos": [
+        "android:menu",
         "web:menu"
       ]
     },
@@ -15519,6 +15622,7 @@
         "name"
       ],
       "destinos": [
+        "android:menu",
         "web:menu"
       ]
     },
@@ -15526,6 +15630,7 @@
       "en-US": "Move up",
       "pt-BR": "Mover para cima",
       "destinos": [
+        "android:menu",
         "web:menu"
       ]
     },
@@ -15533,6 +15638,7 @@
       "en-US": "Move down",
       "pt-BR": "Mover para baixo",
       "destinos": [
+        "android:menu",
         "web:menu"
       ]
     },
@@ -15540,6 +15646,7 @@
       "en-US": "Nothing to buy",
       "pt-BR": "Nada para comprar",
       "destinos": [
+        "android:menu",
         "web:menu"
       ]
     },
@@ -15547,6 +15654,7 @@
       "en-US": "Approve the week's menu and the ingredients show up here, or write an item.",
       "pt-BR": "Aprove o cardápio da semana e os ingredientes aparecem aqui, ou escreva um item.",
       "destinos": [
+        "android:menu",
         "web:menu"
       ]
     },
@@ -15554,6 +15662,7 @@
       "en-US": "The list has reached 300 items. Check or remove one to add another.",
       "pt-BR": "A lista chegou a 300 itens. Marque ou remova algum para adicionar outro.",
       "destinos": [
+        "android:menu",
         "web:menu"
       ]
     },
@@ -15564,6 +15673,7 @@
         "time"
       ],
       "destinos": [
+        "android:menu",
         "web:menu"
       ]
     },
@@ -15571,6 +15681,7 @@
       "en-US": "Loading",
       "pt-BR": "Carregando",
       "destinos": [
+        "android:menu",
         "web:menu"
       ]
     },
@@ -15578,6 +15689,7 @@
       "en-US": "This item is no longer on the list.",
       "pt-BR": "Este item já saiu da lista.",
       "destinos": [
+        "android:menu",
         "web:menu"
       ]
     },
@@ -29362,6 +29474,27 @@
         "web:admin-catalog"
       ]
     },
+    "opsBatch.stalledTitle": {
+      "en-US": "The batch stopped making progress",
+      "pt-BR": "A aplicação parou de avançar",
+      "destinos": [
+        "web:admin-catalog"
+      ]
+    },
+    "opsBatch.stalledBody": {
+      "en-US": "What was already applied stays. When you continue, the batch goes on from where it stopped, without repeating anything.",
+      "pt-BR": "O que já foi aplicado continua valendo. Ao continuar, o lote segue de onde parou, sem repetir nada.",
+      "destinos": [
+        "web:admin-catalog"
+      ]
+    },
+    "opsBatch.resume": {
+      "en-US": "Continue applying",
+      "pt-BR": "Continuar a aplicação",
+      "destinos": [
+        "web:admin-catalog"
+      ]
+    },
     "opsBatch.appliedLine": {
       "en-US": "{file} · uploaded by {operator} · applied {when}",
       "pt-BR": "{file} · enviado por {operator} · aplicado {when}",
@@ -31539,6 +31672,7 @@
       "en-US": "We could not confirm whether the change was made. Check the list before trying again.",
       "pt-BR": "Não deu para confirmar se a mudança foi feita. Confira a lista antes de tentar de novo.",
       "destinos": [
+        "web:admin-catalog",
         "web:admin-operators"
       ]
     },

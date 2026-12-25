@@ -109,6 +109,17 @@ describe('connected clients (RF-BKO-MCP-007)', () => {
     expect(session.getSnapshot().status).toBe('anonymous');
   });
 
+  it('[RF-BKO-ACESSO-008] C02 closes the dashboard of an operator who was invited again or deactivated', async () => {
+    let over = false;
+    const { answer } = api();
+    await open('/', (url, init) => (over ? problem(403, 'operator_inactive') : answer(url, init)));
+    const account = await screen.findByRole('link', { name: 'Minha conta, Bia' });
+    over = true;
+    await userEvent.click(account);
+    expect(await screen.findByRole('heading', { name: 'Sem acesso ao backoffice' })).toBeTruthy();
+    expect(screen.queryByRole('navigation')).toBeNull();
+  });
+
   it('[RF-BKO-ACESSO-003] C04 signs out of every device and client, this session included', async () => {
     const { answer, sent } = api();
     const { session } = await open('/account', answer);
