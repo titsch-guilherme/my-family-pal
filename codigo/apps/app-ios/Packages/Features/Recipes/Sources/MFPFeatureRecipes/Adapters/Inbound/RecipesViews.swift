@@ -52,46 +52,44 @@ struct RecipesListView: View {
         let s = model.state.value
         RecipesPage(title: T.recipesTitle, sectionNav: sectionNav,
                     fab: s.map { $0.context.canEdit && !$0.emptyFamily } == true ? (T.nutritionAdd, onCreate) : nil, snackbar: snackbar) {
-            switch model.state {
-            case .loading: RecipesLoading()
-            case .failed: RecipesLoadError { Task { await model.retry() } }
-            case .ready(let s): content(s)
+            if case .failed = model.state {
+                RecipesLoadError { Task { await model.retry() } }
+            } else if let s, s.emptyFamily {
+                MfpEmptyState(T.recipesEmpty, message: T.recipesEmptyBody, glyph: RecipeGlyph.leaf, module: .alimentacao) {
+                    if s.context.canEdit { MfpButton(T.addFoodCreateRecipe, action: onCreate) }
+                }
+            } else {
+                // The search and the chips are there from the first load; what the user asks meanwhile is kept.
+                searchControls
+                if let s, s.results != .loading { results(s) } else { RecipesLoading(shape: .cards) }
             }
         }
         .task { await model.load() }
     }
 
-    @ViewBuilder private func content(_ s: RecipesListModel.State) -> some View {
-        if s.emptyFamily {
-            MfpEmptyState(T.recipesEmpty, message: T.recipesEmptyBody, glyph: RecipeGlyph.leaf, module: .alimentacao) {
-                if s.context.canEdit { MfpButton(T.addFoodCreateRecipe, action: onCreate) }
+    @ViewBuilder private var searchControls: some View {
+        let filter = model.shownFilter
+        MfpSearchField(T.recipesSearchPlaceholder, text: Binding(get: { model.shownText }, set: { model.setText($0) }), placeholder: T.recipesSearchPlaceholder)
+        MfpCluster(spacing: MfpSpace.s2) {
+            MfpChip(T.recipesAll, selected: filter == nil) { model.setFilter(nil) }
+            ForEach(recipeChips, id: \.self) { g in
+                MfpChip(RFmt.groupName(g), selected: filter == .group(g)) { model.setFilter(.group(g)) }
             }
+            MfpChip(T.recipesFavorites, selected: filter == .favorites) { model.setFilter(.favorites) }
+        }
+        .accessibilityElement(children: .contain)
+        .accessibilityLabel(T.recipesMealGroup)
+    }
+
+    @ViewBuilder private func results(_ s: RecipesListModel.State) -> some View {
+        let items = s.items
+        if case .failed = s.results {
+            RecipesLoadError { Task { await model.retry() } }
+        } else if items.isEmpty {
+            MfpEmptyState(s.searching ? T.addFoodNothingFound(s.text.trimmingCharacters(in: .whitespaces)) : T.recipesEmpty, glyph: RecipeGlyph.search)
         } else {
-            MfpSearchField(T.recipesSearchPlaceholder, text: Binding(get: { s.text }, set: { model.setText($0) }), placeholder: T.recipesSearchPlaceholder)
-            MfpCluster(spacing: MfpSpace.s2) {
-                MfpChip(T.recipesAll, selected: s.filter == nil) { model.setFilter(nil) }
-                ForEach(recipeChips, id: \.self) { g in
-                    MfpChip(RFmt.groupName(g), selected: s.filter == .group(g)) { model.setFilter(.group(g)) }
-                }
-                MfpChip(T.recipesFavorites, selected: s.filter == .favorites) { model.setFilter(.favorites) }
-            }
-            .accessibilityElement(children: .contain)
-            .accessibilityLabel(T.recipesMealGroup)
-            switch s.results {
-            case .loading: RecipesLoading()
-            case .failed: RecipesLoadError { Task { await model.retry() } }
-            case .ready:
-                let items = s.items
-                if items.isEmpty {
-                    MfpEmptyState(s.searching ? T.addFoodNothingFound(s.text.trimmingCharacters(in: .whitespaces)) : T.recipesEmpty, glyph: RecipeGlyph.search)
-                } else {
-                    // `.sx-grid`: one column, two from 600 pt and three from 1200, 12 apart, the cards of a row equal.
-                    WithViewport { viewport in
-                        RecipeGrid(columns: viewport >= 1000 ? 3 : viewport >= 520 ? 2 : 1, spacing: MfpSpace.s3) {
-                            ForEach(items) { r in RecipeCard(recipe: r, excluded: s.excluded, member: s.context.displayName) { onOpen(r.recipeId) } }
-                        }
-                    }
-                }
+            RecipeColumns {
+                ForEach(items) { r in RecipeCard(recipe: r, excluded: s.excluded, member: s.context.displayName) { onOpen(r.recipeId) } }
             }
         }
     }
@@ -121,6 +119,16 @@ struct RecipeCard: View {
         .buttonStyle(.plain)
         .accessibilityElement(children: .combine)
         .accessibilityAddTraits(.isButton)
+    }
+}
+
+/// `.sx-grid`: one column, two from 600 pt and three from 1200, 12 apart, the cards of a row equal.
+struct RecipeColumns<Cards: View>: View {
+    @ViewBuilder let cards: () -> Cards
+    var body: some View {
+        WithViewport { viewport in
+            RecipeGrid(columns: viewport >= 1000 ? 3 : viewport >= 520 ? 2 : 1, spacing: MfpSpace.s3) { cards() }
+        }
     }
 }
 
@@ -175,7 +183,7 @@ struct RecipeDetailView: View {
         RecipesPage(title: c?.recipe.name ?? T.recipesTitle, onBack: onBack, onMore: c != nil ? { model.clearError(); model.sheet = true } : nil,
                     snackbar: snackbar) {
             switch model.state {
-            case .loading: RecipesLoading()
+            case .loading: RecipesLoading(shape: .item)
             case .failed(let e):
                 if e.code == "recipe-not-found" { MfpEmptyState(T.recipesNotFound, module: .alimentacao) }
                 else { RecipesLoadError { Task { await model.retry() } } }
