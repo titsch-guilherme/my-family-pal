@@ -2,6 +2,10 @@ appId: ${APP_ID}
 name: "aprovar o cardápio da semana na tela"
 ---
 # Termina com o aviso "Cardápio de ... aprovado." na tela; quem chama segue por ele ou pela semana.
+# "Aprovar" fica no aviso de rascunho, no topo da semana: volta ao começo antes de procurar.
+- scrollUntilVisible:
+    element: "Semana anterior"
+    direction: UP
 - scrollUntilVisible:
     element: "Aprovar"
     direction: DOWN
