@@ -35,7 +35,7 @@ import { FactsPanel, isBranded, restrictionOf, sourceLine } from '../food-view.t
 import { commandErrorText } from '../error-text.ts';
 import { FoodBar, Loading } from '../FoodBar.tsx';
 import { foodMacros, foodMeta } from '../FoodsListPage.tsx';
-import { allergenName, amount, restrictionName, categoryName, grams, joinNames, lower, measureName, nutrientName, nutrientUnit, num, percent } from '../format.ts';
+import { allergenName, amount, restrictionName, categoryName, fieldNum, grams, joinNames, lower, measureName, nutrientName, nutrientUnit, num, percent } from '../format.ts';
 import { BarcodeIcon, barcodeLink } from '../BarcodePage.tsx';
 import { BoltIcon, PlusIcon as ChipPlusIcon, SearchIcon, WARNING_PATH } from '../icons.tsx';
 import { t } from '../texts.ts';
@@ -597,7 +597,7 @@ function HowMuchScreen(props: {
   const initialMeasure = item.measureId ?? measures.find((m) => m.name === item.measureName || m.kind === item.measureName)?.measureId ?? food.data?.defaultMeasureId ?? measures[0]?.measureId ?? '';
   const [measureId, setMeasureId] = useState<string>('');
   // Grams and millilitres are typed in oz and fl oz in US, and kept in g and mL (RN-ALI-ALIMENTO-011).
-  const initialText = num(typedQuantity(item.quantity, item.measureId ?? item.measureName), 2);
+  const initialText = fieldNum(typedQuantity(item.quantity, item.measureId ?? item.measureName));
   const [quantity, setQuantity] = useState(initialText);
   const [confirm, setConfirm] = useState(false);
   const chosenMeasureId = measureId || initialMeasure;

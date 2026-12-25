@@ -3,7 +3,7 @@
 // and RF-ALI-RESTRICAO-004 C04.
 
 import { ActionDock, Banner, BannerIcon, Button, Checkbox, Dialog, EmptyState, Field, ListItem, Screen, SelectField, Sheet, useSnackbar } from '@mfp/ui';
-import { routes } from '@mfp/web-navigation';
+import { routes, withoutThousands } from '@mfp/web-navigation';
 import { useEffect, useRef, useState } from 'react';
 import { useNavigate, useSearchParams } from 'react-router';
 import { useMenuGateway } from '../../../di/menu-dependencies.tsx';
@@ -103,7 +103,7 @@ function MealEditor({ context, menuId, meal, today, back }: { readonly context: 
     i.members.flatMap(({ memberId, amount }) => {
       const text = amountTexts[amountKey(i, memberId)];
       if (text === undefined || text === ingredientQuantity(amount, i.unit)) return [];
-      const typed = parseAmount(text);
+      const typed = parseAmount(withoutThousands(text));
       return [{ memberId, foodId: i.foodId, amount: typed === null ? null : storedIngredient(typed, i.unit) }];
     }),
   );
@@ -278,7 +278,7 @@ function FlexiblePanel(props: { readonly context: MenuContext; readonly ingredie
         const eaten = i.members.map((m) => {
           const shown = ingredientQuantity(m.amount, i.unit);
           const text = texts[amountKey(i, m.memberId)] ?? shown;
-          const typed = parseAmount(text);
+          const typed = parseAmount(withoutThousands(text));
           return { ...m, text, amount: text === shown ? m.amount : typed === null ? null : storedIngredient(typed, i.unit) };
         });
         return (
