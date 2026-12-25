@@ -289,7 +289,7 @@ describe('trail in DynamoDB', () => {
     return { client, items, queries };
   };
   const record = (id: string, msAgo: number): AuditRecord => ({
-    id, at: new Date(START.getTime() - msAgo), operatorId: 'bia', roles: ['support'], channel: 'web', clientId: 'c', operation: 'AdminGetUser', result: 'done', correlationId: id,
+    id, at: new Date(START.getTime() - msAgo), operatorId: 'bia', roles: ['support'], channel: 'web', clientId: 'c', operation: 'AdminGetUser', familyId: 'fam', result: 'done', correlationId: id,
   });
 
   it('RF-BKO-AUDIT-002 C01: reads what was written, newest first, across days and pages, both ends included', async () => {

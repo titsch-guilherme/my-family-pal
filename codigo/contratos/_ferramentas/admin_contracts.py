@@ -164,7 +164,7 @@ op(kind="Q", svc="family", name="AdminGetFamily", desc="Ficha da família: estad
 op(kind="Q", svc="family", name="AdminGetFamilyTimeline", desc="Linha do tempo da família e das contas: eventos dos três serviços e ações da equipe, do mais recente, sem valores sensíveis; últimos 12 meses.",
    roles=R_SAL, reason=True, cls="read", tool="get_family_timeline",
    params=obj({"familyId": ID, "userId": ID, "types": arr(enum("account", "family", "nutrition", "health", "team"), 5), "cursor": d("cursor")}, []),
-   result=obj({"items": arr(obj({"at": DT, "type": enum("account", "family", "nutrition", "health", "team"), "event": s(80), "summaryKey": s(120), "actor": obj({"type": enum("user", "operator", "system", "agent"), "name": nullable(s(120))}), "channel": nullable(enum("app", "web", "agent", "api", "mcp")), "subjectMemberId": nullable(ID)}, ["at", "type", "event", "summaryKey", "actor"]), 50), "nextCursor": nullable(d("cursor"))}),
+   result=obj({"items": arr(obj({"at": DT, "type": enum("account", "family", "nutrition", "health", "team"), "event": s(80), "summaryKey": s(120), "actor": obj({"type": enum("user", "operator", "system", "agent"), "name": nullable(s(120))}), "channel": nullable(enum("app", "web", "agent", "api", "mcp")), "subjectMemberId": nullable(ID), "reason": nullable(d("reason"))}, ["at", "type", "event", "summaryKey", "actor"]), 50), "nextCursor": nullable(d("cursor"))}),
    rfs=["RF-BKO-VISAO-006"], extra_desc="`familyId` ou `userId` (um dos dois).")
 op(kind="C", svc="family", name="AdminRevealSensitiveData", desc="Revela por 30 minutos, para o operador, os dados sensíveis de um membro (saúde ou dependente), em todos os canais.",
    roles=R_SA, reason=True, cls="reversible", tool="reveal_sensitive_data",

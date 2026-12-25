@@ -117,7 +117,8 @@ export class BackofficeStack extends Stack {
       pseudonym.grantRead(target);
       controlTable.grant(target, 'dynamodb:GetItem', 'dynamodb:PutItem');
       // Only here is the trail read; nobody may change or delete a record.
-      auditTable.grant(target, 'dynamodb:Query');
+      // The days of the trail, not its index: the timelines read that one.
+      target.addToRolePolicy(new iam.PolicyStatement({ actions: ['dynamodb:Query'], resources: [auditTable.tableArn] }));
     }
 
     // Writes the exported file and signs the link that reads it.

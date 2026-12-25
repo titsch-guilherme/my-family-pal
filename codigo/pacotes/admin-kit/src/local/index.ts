@@ -2,7 +2,7 @@
 // import it. The build of the services fails if it reaches a Lambda bundle.
 import type { ClaimsSource } from '../http/session-hook.ts';
 import type { Operator } from '../operator.ts';
-import type { AuditRecord, AuditWriter, CallCounter, Confirmation, ConfirmationStore, Connection, ConnectionStore, OperatorAccounts } from '../ports.ts';
+import { aboutOf, type AuditReader, type AuditRecord, type AuditWriter, type CallCounter, type Confirmation, type ConfirmationStore, type Connection, type ConnectionStore, type OperatorAccounts } from '../ports.ts';
 import type { Reveals } from '../reveal.ts';
 import { sessionIsOpen } from '../session.ts';
 
@@ -47,12 +47,18 @@ export const localOperatorAccounts: OperatorAccounts = {
   ofAccount: (subject) => Promise.resolve(LOCAL_OPERATORS.find((o) => o.operatorId === subject)),
 };
 
-export class MemoryAuditWriter implements AuditWriter {
+export class MemoryAuditWriter implements AuditWriter, AuditReader {
   readonly records: AuditRecord[] = [];
 
   append(record: AuditRecord): Promise<void> {
     this.records.push(record);
     return Promise.resolve();
+  }
+
+  async *about(id: string, before?: string): AsyncGenerator<AuditRecord> {
+    const keyOf = (record: AuditRecord) => `${record.at.toISOString()}#${record.id}`;
+    const kept = this.records.filter((record) => aboutOf(record) === id && (!before || keyOf(record) < before));
+    yield* kept.sort((a, b) => (keyOf(a) < keyOf(b) ? 1 : -1));
   }
 }
 

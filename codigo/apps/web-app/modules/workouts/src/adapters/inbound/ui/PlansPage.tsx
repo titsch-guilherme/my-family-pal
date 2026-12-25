@@ -25,8 +25,6 @@ export function planSummaryText(p: PlanSummary): string {
   return dot(t.workouts.workoutPlanByStructure, t.workouts.cycleSummary(p.days, workoutsText(p.workouts), countText(p.rests, t.workouts.countRestsOne, t.workouts.countRests)));
 }
 
-/** "2 de nov." / "Nov 2". */
-
 /** "8 exercícios · cerca de 1 h 05 · ontem". */
 export const freeWorkoutMeta = (w: FreeWorkout, today: string): string => dot(exercisesText(w.exerciseCount), t.workouts.aboutDuration(duration(w.estimatedMinutes)), lastDone(w.lastSessionAt, today) ?? t.workouts.notDoneYet);
 
