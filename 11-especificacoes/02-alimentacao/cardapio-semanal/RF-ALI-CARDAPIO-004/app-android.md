@@ -7,7 +7,7 @@ rf: RF-ALI-CARDAPIO-004
 componente: app-android
 deriva_de: [01-requisitos-funcionais/02-alimentacao/capacidades/cardapio-semanal/historias-de-usuario, 10-revisoes-de-requisitos/02-alimentacao]
 afeta: [app-android]
-base: f329b453a910c442
+base: 0b05cd6fe1955d21
 atualizado: 2026-12-25
 ---
 
@@ -231,7 +231,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | RN | `RN-ALI-CARDAPIO-003` | `5c931e970310a599` |
 | RN | `RN-ALI-CARDAPIO-004` | `620dd7cd6ce6f044` |
 | RN | `RN-ALI-CARDAPIO-009` | `518088d7764cb1c5` |
-| Contrato | `codigo/contratos/nutrition/commands/UpdateMenuMeal.v1.json` | `ed6de08a5ecc1988` |
+| Contrato | `codigo/contratos/nutrition/commands/UpdateMenuMeal.v1.json` | `1bfd143954422b0b` |
 | Contrato | `codigo/contratos/nutrition/events/WeeklyMenuUpdated.v1.json` | `f5bce5987cfa1fcc` |
 | Tela | `alimentacao/Cardapio` | `c3860d37b297df52` |
 | Componente | `ActionDock` | `d67f7589857e9fd0` |
@@ -282,3 +282,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-24 | base alterada | Componente `Snackbar` (40edabe7→4043294f); Contrato `codigo/contratos/nutrition/commands/UpdateMenuMeal.v1.json` (2f932aa7→ea8f8908); Tela `alimentacao/Cardapio` (0fe378b8→0b7b890f) |
 | 2026-12-24 | base alterada | Tela `alimentacao/Cardapio` (0b7b890f→c3860d37) |
 | 2026-12-25 | base alterada | Contrato `codigo/contratos/nutrition/commands/UpdateMenuMeal.v1.json` (ea8f8908→ed6de08a) |
+| 2026-12-25 | base alterada | Contrato `codigo/contratos/nutrition/commands/UpdateMenuMeal.v1.json` (ed6de08a→1bfd1439) |

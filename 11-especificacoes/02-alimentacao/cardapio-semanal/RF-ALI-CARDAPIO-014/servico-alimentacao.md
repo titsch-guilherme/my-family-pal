@@ -7,7 +7,7 @@ rf: RF-ALI-CARDAPIO-014
 componente: servico-alimentacao
 deriva_de: [01-requisitos-funcionais/02-alimentacao/capacidades/cardapio-semanal/historias-de-usuario, 10-revisoes-de-requisitos/02-alimentacao]
 afeta: [servico-alimentacao]
-base: 1a3d5e1ff880d300
+base: 46b3ce6951c6e77c
 atualizado: 2026-12-25
 ---
 
@@ -108,7 +108,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | RN | `RN-ALI-CARDAPIO-018` | `721f23686c2651bc` |
 | Contrato | `codigo/contratos/nutrition/commands/GenerateWeeklyMenu.v1.json` | `3a8813e230071cd8` |
 | Contrato | `codigo/contratos/nutrition/commands/LogPlannedMeal.v1.json` | `48ccb430b8c257b7` |
-| Contrato | `codigo/contratos/nutrition/commands/UpdateMenuMeal.v1.json` | `ed6de08a5ecc1988` |
+| Contrato | `codigo/contratos/nutrition/commands/UpdateMenuMeal.v1.json` | `1bfd143954422b0b` |
 | Contrato | `codigo/contratos/nutrition/queries/GetWeeklyMenu.v1.json` | `cf00d232e700eda2` |
 <!-- gerado:fim -->
 
@@ -130,3 +130,5 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-25 | base alterada | Contrato `codigo/contratos/nutrition/commands/GenerateWeeklyMenu.v1.json` (ef9f23e8→3a8813e2) |
 | 2026-12-25 | base alterada | Contrato `codigo/contratos/nutrition/commands/UpdateMenuMeal.v1.json` (ea8f8908→ed6de08a); Contrato `codigo/contratos/nutrition/queries/GetWeeklyMenu.v1.json` (02a8cf1e→cf00d232) |
 | 2026-12-25 | status a fazer → em implementação | Implementar o ingrediente flexível na receita |
+| 2026-12-25 | base alterada; status em implementação → a atualizar | Contrato `codigo/contratos/nutrition/commands/UpdateMenuMeal.v1.json` (ed6de08a→1bfd1439) |
+| 2026-12-25 | status a atualizar → em implementação | Implementar o ingrediente flexível na receita |

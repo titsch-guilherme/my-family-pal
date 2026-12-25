@@ -7,7 +7,7 @@ rf: RF-ALI-CARDAPIO-004
 componente: servico-alimentacao
 deriva_de: [01-requisitos-funcionais/02-alimentacao/capacidades/cardapio-semanal/historias-de-usuario, 10-revisoes-de-requisitos/02-alimentacao]
 afeta: [servico-alimentacao]
-base: 3089c83d2b8793fc
+base: 7b4a8687c3d5b3b1
 atualizado: 2026-12-25
 ---
 
@@ -90,7 +90,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | RN | `RN-ALI-CARDAPIO-003` | `5c931e970310a599` |
 | RN | `RN-ALI-CARDAPIO-004` | `620dd7cd6ce6f044` |
 | RN | `RN-ALI-CARDAPIO-009` | `518088d7764cb1c5` |
-| Contrato | `codigo/contratos/nutrition/commands/UpdateMenuMeal.v1.json` | `ed6de08a5ecc1988` |
+| Contrato | `codigo/contratos/nutrition/commands/UpdateMenuMeal.v1.json` | `1bfd143954422b0b` |
 | Contrato | `codigo/contratos/nutrition/events/WeeklyMenuUpdated.v1.json` | `f5bce5987cfa1fcc` |
 <!-- gerado:fim -->
 
@@ -110,3 +110,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-22 | base alterada; status em implementação → a atualizar | Cenário `Trocar a receita` (e04cb96c→e214f69d); RF `RF-ALI-CARDAPIO-004` (f03d36fc→a3aa4670); RN `RN-ALI-CARDAPIO-009` (be72b102→518088d7) |
 | 2026-12-24 | base alterada | Contrato `codigo/contratos/nutrition/commands/UpdateMenuMeal.v1.json` (2f932aa7→ea8f8908) |
 | 2026-12-25 | base alterada | Contrato `codigo/contratos/nutrition/commands/UpdateMenuMeal.v1.json` (ea8f8908→ed6de08a) |
+| 2026-12-25 | base alterada | Contrato `codigo/contratos/nutrition/commands/UpdateMenuMeal.v1.json` (ed6de08a→1bfd1439) |

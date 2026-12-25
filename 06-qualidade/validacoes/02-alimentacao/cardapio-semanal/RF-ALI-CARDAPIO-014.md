@@ -36,7 +36,7 @@ Gerada pelo `validacao.py` (não edite à mão): o hash de cada artefato que est
 | Contrato | `codigo/contratos/nutrition/commands/GenerateWeeklyMenu.v1.json` | `3a8813e230071cd8` | — |
 | Contrato | `codigo/contratos/nutrition/queries/GetWeeklyMenu.v1.json` | `cf00d232e700eda2` | — |
 | Contrato | `codigo/contratos/nutrition/commands/LogPlannedMeal.v1.json` | `48ccb430b8c257b7` | — |
-| Contrato | `codigo/contratos/nutrition/commands/UpdateMenuMeal.v1.json` | `ed6de08a5ecc1988` | — |
+| Contrato | `codigo/contratos/nutrition/commands/UpdateMenuMeal.v1.json` | `1bfd143954422b0b` | — |
 | Tela | `alimentacao/Cardapio` | `c3860d37b297df52` | — |
 | Componente | `ActionDock` | `d67f7589857e9fd0` | — |
 | Componente | `Avatar` | `6401c9f0d21fa338` | — |

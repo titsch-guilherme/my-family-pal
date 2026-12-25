@@ -3,7 +3,7 @@ import { makeAdminHarness } from './admin-helpers.ts';
 import { FAMILY, MEMBERS, PEOPLE, makeHarness } from './helpers.ts';
 import { NEXT_WEEK, WEEK, generate, menuOf, setTargets } from './menu-helpers.ts';
 import type { FlexibleIngredient } from '../src/domain/diary.ts';
-import { fitToTargets, type Adjustable } from '../src/domain/flexible.ts';
+import { dishFor, fitToTargets, type Adjustable } from '../src/domain/flexible.ts';
 import { needsOf } from '../src/domain/shopping.ts';
 
 const SATURDAY = '2026-12-12';
@@ -245,5 +245,15 @@ describe('fitToTargets (RN-ALI-CARDAPIO-017)', () => {
 
   it('[RN-ALI-CARDAPIO-017] um ingrediente pequeno demais para um passo fica como está', () => {
     expect(fitToTargets([one(bread, 2)], { kcal: 0, proteinG: 0, carbsG: 10, fatG: 0 }, { kcal: null, proteinG: null, carbsG: 100, fatG: null })).toEqual([2]);
+    // Nor does it leave the dish when the day has too much.
+    expect(fitToTargets([one({ kcal: 18, proteinG: 0, carbsG: 0, fatG: 2 }, 2)], { kcal: 0, proteinG: 0, carbsG: 0, fatG: 80 }, { kcal: null, proteinG: null, carbsG: null, fatG: 72 })).toEqual([2]);
+  });
+
+  it('[RN-ALI-CARDAPIO-018] tirar à mão todo o ingrediente não deixa valor abaixo de zero', () => {
+    const { ingredient } = one({ kcal: 134.04, proteinG: 0, carbsG: 37.04, fatG: 0 }, 46);
+    const rice = { ...ingredient, nutrients: { fiber: 0.504 } };
+    const recipe = { recipeId: 'R', name: 'R', perServing: { kcal: 134, proteinG: 0, carbsG: 37, fatG: 0 }, nutrientsPerServing: { fiber: 0.5 }, allergens: [], notForDiets: [], flexibleIngredients: [rice] };
+    const dish = dishFor(recipe, { memberId: 'M', servings: 3, manual: false, ingredientAmounts: { F: 0 }, manualIngredients: ['F'] });
+    expect([dish.perServing, dish.nutrientsPerServing]).toEqual([{ kcal: 0, proteinG: 0, carbsG: 0, fatG: 0 }, { fiber: 0 }]);
   });
 });

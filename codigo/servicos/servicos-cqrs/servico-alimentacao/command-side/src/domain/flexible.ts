@@ -35,8 +35,9 @@ const extraServings = (ingredient: FlexibleIngredient, serving: MemberServing): 
 
 /** Calories and macros of the member's part of a meal, with the adjusted amounts. */
 export const eatenOf = (recipe: RecipeSnapshot, serving: MemberServing): Macros => {
+  // The recipe's values are rounded and the ingredient's are not: taking all of it out may leave a trace below zero.
   const total = (macro: Macro) =>
-    (recipe.flexibleIngredients ?? []).reduce((sum, i) => sum + extraServings(i, serving) * i.values[macro], serving.servings * recipe.perServing[macro]);
+    Math.max(0, (recipe.flexibleIngredients ?? []).reduce((sum, i) => sum + extraServings(i, serving) * i.values[macro], serving.servings * recipe.perServing[macro]));
   return { kcal: total('kcal'), proteinG: total('proteinG'), carbsG: total('carbsG'), fatG: total('fatG') };
 };
 
@@ -48,6 +49,7 @@ export function dishFor(recipe: RecipeSnapshot, serving: MemberServing | undefin
   for (const i of recipe.flexibleIngredients) {
     for (const [id, value] of Object.entries(i.nutrients)) nutrients[id] = (nutrients[id] ?? 0) + (extraServings(i, serving) * value) / serving.servings;
   }
+  for (const [id, value] of Object.entries(nutrients)) nutrients[id] = Math.max(0, value);
   const { servings } = serving;
   return {
     ...recipe,
@@ -71,6 +73,7 @@ const moved = ({ ingredient, amount }: Adjustable, current: number, factor: numb
   const step = ingredient.measure ? ingredient.measure.baseAmount * FLEX_UNIT_STEP : FLEX_STEP;
   const lowest = Math.ceil((amount * FLEX_MIN) / step - EPSILON);
   const highest = Math.floor((amount * FLEX_MAX) / step + EPSILON);
+  if (lowest > highest) return current;
   const next = Math.min(highest, Math.max(lowest, Math.round((current * factor) / step))) * step;
   return factor > 1 ? Math.max(current, next) : Math.min(current, next);
 };

@@ -61,11 +61,12 @@ export interface ServingRecord {
 
 /** Calories and macros of the member's part, with the adjusted amounts (RN-ALI-CARDAPIO-017). */
 export const eatenOf = (recipe: PlannedDish, serving: Pick<ServingRecord, 'servings' | 'ingredientAmounts'>): Macros => {
+  // Not below zero: the recipe's values are rounded and the ingredient's are not.
   const total = (key: keyof Macros) =>
-    (recipe.flexibleIngredients ?? []).reduce((sum, i) => {
+    Math.max(0, (recipe.flexibleIngredients ?? []).reduce((sum, i) => {
       const adjusted = serving.ingredientAmounts?.[i.foodId];
       return adjusted === undefined ? sum : sum + (adjusted / i.amount - serving.servings) * i.values[key];
-    }, serving.servings * recipe.perServing[key]);
+    }, serving.servings * recipe.perServing[key]));
   return { kcal: total('kcal'), proteinG: total('proteinG'), carbsG: total('carbsG'), fatG: total('fatG') };
 };
 

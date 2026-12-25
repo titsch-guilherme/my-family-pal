@@ -21,7 +21,7 @@
     "exposed": true,
     "tool": "update_menu_meal",
     "confirmation": "conditional",
-    "description": "Troca a receita, as porções ou as quantidades dos ingredientes flexíveis de uma refeição do cardápio, ou a marca como sobra de outra; em cardápio aprovado, mantém o estado e registra a alteração."
+    "description": "Troca a receita ou as porções de uma refeição do cardápio, ou a marca como sobra de outra; em cardápio aprovado, mantém o estado e registra a alteração."
   },
   "type": "object",
   "additionalProperties": false,
