@@ -55,7 +55,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E2 | 2026-12-14 | `448c6ca8` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#213; anexos em `06-qualidade/auditorias-de-desenvolvimento/07-inicio/_local/` |
 | E3 | 2026-12-14 | `5eb217e1d` | Local (JVM, Gradle) | passou | PR titsch-guilherme/my-family-pal#213; anexos em `06-qualidade/auditorias-de-desenvolvimento/07-inicio/_local/` |
 | E4 | 2026-12-14 | `ea9dab63e` | Local (xcodebuild test, simulador) | passou | PR titsch-guilherme/my-family-pal#215; camada mockado nativa |
-| E5 | 2026-12-24 | `36c4f0d52` | dev | passou | PR titsch-guilherme/my-family-pal#NNN; jornada web 07/03 no app publicado (`a7b552f07`), três passadas |
+| E5 | 2026-12-24 | `36c4f0d52` | dev | passou | PR titsch-guilherme/my-family-pal#643; jornada web 07/03 no app publicado (`a7b552f07`), três passadas |
 
 ## 3. RNF verificados junto
 

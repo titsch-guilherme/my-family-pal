@@ -60,7 +60,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E3 | 2026-12-14 | `5eb217e1d` | Local (swift test, macOS) | passou | PR titsch-guilherme/my-family-pal#213; anexos em `06-qualidade/auditorias-de-desenvolvimento/07-inicio/_local/` |
 | E4 | 2026-12-23 | `04e9ebdfb` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#468; anexos em `06-qualidade/auditorias-de-desenvolvimento/07-inicio/_local/` |
 | E5 | 2026-12-24 | `b32886b4b` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#570; módulos `home` (161 testes) e `assistant` (105) |
-| E6 | 2026-12-24 | `35317156c` | dev | passou | PR titsch-guilherme/my-family-pal#NNN; jornada web 07/01 no app publicado (`f8e004866`), três passadas |
+| E6 | 2026-12-24 | `35317156c` | dev | passou | PR titsch-guilherme/my-family-pal#643; jornada web 07/01 no app publicado (`f8e004866`), três passadas |
 
 ## 3. RNF verificados junto
 
