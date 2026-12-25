@@ -167,7 +167,7 @@ public struct MfpMacroSplit: View {
         .accessibilityAddTraits(.isImage)
     }
 
-    /// Dot and name. `shrinks`: the name may shrink to 80% to stay on one line; its ideal width is the shrunk one, so the
+    /// Dot and name. `shrinks`: the name may shrink to 65% to stay on one line (the prototype squeezes "Carboidrato" beside the donut in the narrow column of the recipe detail); its ideal width is the shrunk one, so the
     /// layout beside the donut is chosen only while that is enough.
     @ViewBuilder private func name(_ r: MfpMacroSplitRow, shrinks: Bool) -> some View {
         HStack(spacing: MfpSpace.s2) {
@@ -216,7 +216,7 @@ public struct MfpMacroSplit: View {
         .accessibilityHidden(true)
     }
 
-    static let minScale: CGFloat = 0.8
+    static let minScale: CGFloat = 0.65
 
     private func percent(_ kind: MfpMacroBar.Kind) -> Double { Double(rows.first { $0.kind == kind }?.percent ?? 0) }
 }
