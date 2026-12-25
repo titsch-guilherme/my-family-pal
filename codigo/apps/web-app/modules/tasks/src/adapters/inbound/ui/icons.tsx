@@ -1,5 +1,6 @@
-// Glyphs of the tasks (approved prototype tarefas-e-calendario/QuadroTarefas).
+// Glyphs of the tasks (approved prototypes tarefas-e-calendario/QuadroTarefas and FormularioTarefa).
 
+import { t } from './texts.ts';
 
 export const Glyph = ({ d }: { readonly d: string }) => (
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -14,6 +15,7 @@ export const ICON = {
   up: 'M6 15l6-6 6 6',
   clock: 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18M12 7v5l3 2',
   history: 'M3 12a9 9 0 1 0 3-6.7M3 4v4h4M12 8v4l3 2',
+  calendar: 'M4 6h16v14H4zM4 10h16M8 3v4M16 3v4',
   refresh: 'M20 11a8 8 0 1 0-2.3 5.7M20 4v7h-7',
   tasks: 'M9 6h11M9 12h11M9 18h11M4 6l1 1 2-2M4 12l1 1 2-2M4 18l1 1 2-2',
   check: 'M5 12.5l4.5 4.5L19 7',
@@ -24,6 +26,12 @@ export const ICON = {
   filter: 'M4 6h16M7 12h10M10 18h4',
   swap: 'M4 8h13l-3-3M20 16H7l3 3',
   repeat: 'M4 11V9a3 3 0 0 1 3-3h12l-3-3M20 13v2a3 3 0 0 1-3 3H5l3 3',
+  plus: 'M12 5v14M5 12h14',
+  minus: 'M5 12h14',
+  more: 'M5 12h.01M12 12h.01M19 12h.01',
+  edit: 'M4 20h4L19 9l-4-4L4 16zM13.5 6.5l4 4',
+  info: 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18M12 8v5M12 16h.01',
+  trash: 'M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3',
 } as const;
 
 const GIFT = 'M4 11h16v9H4zM3 7h18v4H3zM12 7v13M12 7c-2 0-4.5-.5-4.5-2.5S11 2.5 12 7c1-4.5 4.5-4.5 4.5-2.5S14 7 12 7';
@@ -56,3 +64,27 @@ const TASK_ICON: Readonly<Record<string, string>> = {
 
 /** The default icon stands for a task without one, or with an id this version does not know. */
 export const taskIcon = (id: string | null, type: 'routine' | 'chore' = 'chore'): string => TASK_ICON[id ?? ''] ?? (type === 'routine' ? ICON.repeat : ICON.tasks);
+
+/** The icons the form offers, in the order of the prototype; `null` is the default one. */
+export const ICON_CHOICES: ReadonlyArray<readonly [string | null, () => string]> = [
+  [null, () => t.taskForm.iconDefault],
+  ['coffee', () => t.taskForm.iconCoffee],
+  ['tooth', () => t.taskForm.iconTooth],
+  ['bed', () => t.taskForm.iconBed],
+  ['book', () => t.taskForm.iconBook],
+  ['gym', () => t.taskForm.iconGym],
+  ['pet', () => t.taskForm.iconPet],
+  ['plant', () => t.taskForm.iconPlant],
+  ['trash', () => t.taskForm.iconTrash],
+  ['cleaning', () => t.taskForm.iconCleaning],
+  ['car', () => t.taskForm.iconCar],
+  ['repair', () => t.taskForm.iconRepair],
+  ['shopping', () => t.taskForm.iconShopping],
+  ['package', () => t.taskForm.iconPackage],
+  ['toys', () => t.taskForm.iconToys],
+  ['speech', () => t.taskForm.iconSpeech],
+  ['moon', () => t.taskForm.iconMoon],
+  ['food', () => t.taskForm.iconFood],
+  ['gift', () => t.taskForm.iconGift],
+  ['health', () => t.taskForm.iconHealth],
+];

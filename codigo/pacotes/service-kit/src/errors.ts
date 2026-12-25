@@ -67,6 +67,16 @@ export class ProjectionBehindError extends ConflictError {
   }
 }
 
+/** `429` with `Retry-After`: the caller made more calls than the limit allows. */
+export class TooManyRequestsError extends DomainError {
+  readonly retryAfterSeconds: number;
+
+  constructor(message: string, retryAfterSeconds: number, code = 'too-many-requests') {
+    super(code, message, 429);
+    this.retryAfterSeconds = retryAfterSeconds;
+  }
+}
+
 /**
  * Thrown by transactional adapters when the idempotency key was already written
  * by another concurrent request. The kit reads the record again and replays the response.
