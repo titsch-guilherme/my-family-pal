@@ -347,7 +347,7 @@ struct DaySummary: View {
         } else {
             MfpEnergySummary(label: T.diaryDaySummary, progress: 0, centerLabel: consumedLabel, centerValue: DiaryFmt.kcal(n.consumed),
                              centerUnit: day.date == day.today ? T.diaryKcalToday : "kcal", hint: T.diarySetTargetHint) {
-                MfpButton(T.diarySetTarget, variant: .secondary, size: .small, fullWidth: false, action: onTargets)
+                MfpButton(T.diarySetTarget, variant: .secondary, fullWidth: false, action: onTargets)
             }
         }
     }
@@ -467,7 +467,7 @@ struct EditEntryPage: View {
                 PickerField(label: T.nutritionMeal, value: meal.rawValue, options: mealOptions, chevron: false) { picking = .meal }
                 VStack(alignment: .leading, spacing: 2) {
                     HStack(alignment: .lastTextBaseline, spacing: 4) {
-                        Text(DiaryFmt.kcal(values.kcal)).font(MfpFont.sans(32, .largeTitle, .bold)).monospacedDigit().foregroundStyle(MfpColor.textPrimary)
+                        Text(DiaryFmt.kcal(values.kcal)).font(MfpFont.serif(34, .largeTitle)).monospacedDigit().foregroundStyle(MfpColor.textPrimary)
                         Text("kcal").font(MfpFont.sans(15, .subheadline)).foregroundStyle(MfpColor.textSecondary)
                     }
                     Note([T.foodsCarbsShort(Fmt.grams(values.carbsG)), T.foodsProteinShort(Fmt.grams(values.proteinG)),
