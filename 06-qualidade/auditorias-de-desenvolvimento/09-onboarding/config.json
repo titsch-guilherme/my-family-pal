@@ -68,7 +68,56 @@
       }
     }
   ],
-  "excecoes_aderencia": [],
+  "excecoes_aderencia": [
+    {
+      "arquivo": "ios-apresentacao-letra-grande-compact-escuro-nativo.png",
+      "tela": "ApresentacaoModulos",
+      "estado": "letraGrande",
+      "tamanho": "compact",
+      "tema": "escuro",
+      "decisao": "DEC-1380",
+      "prototipo_hash": "e1625a24d64931ca",
+      "aderencia": 0.5997,
+      "regioes": [
+        {
+          "tipo": "faltando",
+          "area": 0.0283,
+          "x": 0.574,
+          "y": 0.626,
+          "w": 0.349,
+          "h": 0.142
+        }
+      ]
+    },
+    {
+      "arquivo": "ios-apresentacao-letra-grande-compact-nativo.png",
+      "tela": "ApresentacaoModulos",
+      "estado": "letraGrande",
+      "tamanho": "compact",
+      "tema": "claro",
+      "decisao": "DEC-1380",
+      "prototipo_hash": "e1625a24d64931ca",
+      "aderencia": 0.605,
+      "regioes": [
+        {
+          "tipo": "faltando",
+          "area": 0.0332,
+          "x": 0.574,
+          "y": 0.626,
+          "w": 0.41,
+          "h": 0.142
+        },
+        {
+          "tipo": "faltando",
+          "area": 0.0232,
+          "x": 0.082,
+          "y": 0.066,
+          "w": 0.554,
+          "h": 0.085
+        }
+      ]
+    }
+  ],
   "nativos": [
     {
       "componente": "Barras do sistema (status e navegação)",
