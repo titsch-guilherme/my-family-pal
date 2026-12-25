@@ -45006,8 +45006,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "a5b0527b2",
-      "comparado_em": "2026-12-25T05:18:56"
+      "sha": "81b4f0dce",
+      "comparado_em": "2026-12-25T05:40:36"
     },
     {
       "arquivo": "web-cardapio-aprovado-expanded.png",
@@ -45029,8 +45029,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "a5b0527b2",
-      "comparado_em": "2026-12-25T05:18:58"
+      "sha": "81b4f0dce",
+      "comparado_em": "2026-12-25T05:40:38"
     },
     {
       "arquivo": "web-cardapio-aprovado-large.png",
@@ -45052,8 +45052,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "a5b0527b2",
-      "comparado_em": "2026-12-25T05:18:59"
+      "sha": "81b4f0dce",
+      "comparado_em": "2026-12-25T05:40:39"
     },
     {
       "arquivo": "web-cardapio-aprovado-medium.png",
@@ -45075,8 +45075,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "a5b0527b2",
-      "comparado_em": "2026-12-25T05:19:00"
+      "sha": "81b4f0dce",
+      "comparado_em": "2026-12-25T05:40:41"
     },
     {
       "arquivo": "web-cardapio-aprovar-compact.png",
@@ -46317,8 +46317,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "a5b0527b2",
-      "comparado_em": "2026-12-25T05:20:13"
+      "sha": "81b4f0dce",
+      "comparado_em": "2026-12-25T05:40:42"
     },
     {
       "arquivo": "web-cardapio-semana-expanded-escuro.png",
@@ -46363,8 +46363,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "a5b0527b2",
-      "comparado_em": "2026-12-25T05:20:14"
+      "sha": "81b4f0dce",
+      "comparado_em": "2026-12-25T05:40:43"
     },
     {
       "arquivo": "web-cardapio-semana-flexivel-compact.png",
@@ -46501,8 +46501,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "a5b0527b2",
-      "comparado_em": "2026-12-25T05:20:21"
+      "sha": "81b4f0dce",
+      "comparado_em": "2026-12-25T05:40:45"
     },
     {
       "arquivo": "web-cardapio-semana-medium-escuro.png",
@@ -46547,8 +46547,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "a5b0527b2",
-      "comparado_em": "2026-12-25T05:20:22"
+      "sha": "81b4f0dce",
+      "comparado_em": "2026-12-25T05:40:46"
     },
     {
       "arquivo": "web-cardapio-semana-passada-compact.png",
