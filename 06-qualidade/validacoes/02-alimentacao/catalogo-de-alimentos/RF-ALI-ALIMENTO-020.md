@@ -29,7 +29,7 @@ Gerada pelo `validacao.py` (não edite à mão): o hash de cada artefato que est
 | Cenário | `Produto com dados ruins fica fora` | `6881726b4a30b351` | E1 |
 | RN | `RN-ALI-ALIMENTO-022` | `9a1fa3c24c4ededb` | E1 |
 | Contrato | `codigo/contratos/nutrition/commands/AddFoodToFamilyCatalog.v1.json` | `c0a34c6246897d96` | E1 |
-| Contrato | `codigo/contratos/nutrition/queries/GetFood.v1.json` | `486cb941530372d7` | E1 |
+| Contrato | `codigo/contratos/nutrition/queries/GetFood.v1.json` | `c549be9b9a2e823b` | E7 |
 | Contrato | `codigo/contratos/nutrition/queries/LookupFoodByBarcode.v1.json` | `986eab8274f2b607` | E1 |
 | Contrato | `codigo/contratos/nutrition/queries/SearchFoods.v1.json` | `a656e74fefed95c9` | E1 |
 | Tela | `alimentacao/AdicionarAlimento` | `abb8ffcd6f04b711` | E1 |
@@ -63,32 +63,35 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 
 | Critério | Componente | Nível | Teste | Onde roda | Execução | Resultado |
 |---|---|---|---|---|---|---|
-| C01 Fonte do produto no detalhe | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/query-side/tests/rf-ali-alimento-020.test.ts` | Local (Vitest) | E5 | passou |
-| C01 Fonte do produto no detalhe | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-alimento-020.test.ts` | Local (Vitest) | E5 | passou |
-| C01 Fonte do produto no detalhe | web | unidade | `codigo/apps/web-app/modules/foods/tests/rf-ali-alimento-020.test.tsx` | Local (Vitest) | E5 | passou |
+| C01 Fonte do produto no detalhe | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/query-side/tests/rf-ali-alimento-020.test.ts` | Local (Vitest) | E7 | passou |
+| C01 Fonte do produto no detalhe | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-alimento-020.test.ts` | Local (Vitest) | E7 | passou |
+| C01 Fonte do produto no detalhe | web | unidade | `codigo/apps/web-app/modules/foods/tests/rf-ali-alimento-020.test.tsx` | Local (Vitest) | E7 | passou |
+| C01 Fonte do produto no detalhe | web | E2E | `codigo/e2e-web/journeys/02-alimentacao/19-produto-de-marca.spec.mjs` | dev (Playwright) | E7 | passou |
 | C01 Fonte do produto no detalhe | and, ios | — | N/A — a tela vem nos PRs do Android e do iPhone; o serviço entra primeiro (DEC-1711) | — | — | pendente |
-| C02 A cópia da família mantém a fonte | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/query-side/tests/rf-ali-alimento-020.test.ts` | Local (Vitest) | E5 | passou |
-| C02 A cópia da família mantém a fonte | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-alimento-020.test.ts` | Local (Vitest) | E5 | passou |
-| C02 A cópia da família mantém a fonte | web | unidade | `codigo/apps/web-app/modules/foods/tests/rf-ali-alimento-020.test.tsx` | Local (Vitest) | E5 | passou |
+| C02 A cópia da família mantém a fonte | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/query-side/tests/rf-ali-alimento-020.test.ts` | Local (Vitest) | E7 | passou |
+| C02 A cópia da família mantém a fonte | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-alimento-020.test.ts` | Local (Vitest) | E7 | passou |
+| C02 A cópia da família mantém a fonte | web | unidade | `codigo/apps/web-app/modules/foods/tests/rf-ali-alimento-020.test.tsx` | Local (Vitest) | E7 | passou |
+| C02 A cópia da família mantém a fonte | web | E2E | `codigo/e2e-web/journeys/02-alimentacao/19-produto-de-marca.spec.mjs` | dev (Playwright) | E7 | passou |
 | C02 A cópia da família mantém a fonte | and, ios | — | N/A — a tela vem nos PRs do Android e do iPhone; o serviço entra primeiro (DEC-1711) | — | — | pendente |
-| C03 Alérgenos que a fonte não informa | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/query-side/tests/rf-ali-alimento-020.test.ts` | Local (Vitest) | E5 | passou |
-| C03 Alérgenos que a fonte não informa | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-alimento-020.test.ts` | Local (Vitest) | E5 | passou |
-| C03 Alérgenos que a fonte não informa | web | unidade | `codigo/apps/web-app/modules/foods/tests/rf-ali-alimento-020.test.tsx` | Local (Vitest) | E5 | passou |
+| C03 Alérgenos que a fonte não informa | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/query-side/tests/rf-ali-alimento-020.test.ts` | Local (Vitest) | E7 | passou |
+| C03 Alérgenos que a fonte não informa | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-alimento-020.test.ts` | Local (Vitest) | E7 | passou |
+| C03 Alérgenos que a fonte não informa | web | unidade | `codigo/apps/web-app/modules/foods/tests/rf-ali-alimento-020.test.tsx` | Local (Vitest) | E7 | passou |
+| C03 Alérgenos que a fonte não informa | web | E2E | `codigo/e2e-web/journeys/02-alimentacao/19-produto-de-marca.spec.mjs` | dev (Playwright) | E7 | passou |
 | C03 Alérgenos que a fonte não informa | and, ios | — | N/A — a tela vem nos PRs do Android e do iPhone; o serviço entra primeiro (DEC-1711) | — | — | pendente |
-| C04 Alimento genérico antes do produto de marca | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/query-side/tests/rf-ali-alimento-020.test.ts` | Local (Vitest) | E5 | passou |
-| C04 Alimento genérico antes do produto de marca | web | N/A | N/A — a ordem da busca é do serviço; a tela mostra a ordem que recebe | — | — | — |
+| C04 Alimento genérico antes do produto de marca | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/query-side/tests/rf-ali-alimento-020.test.ts` | Local (Vitest) | E7 | passou |
+| C04 Alimento genérico antes do produto de marca | web | E2E | `codigo/e2e-web/journeys/02-alimentacao/19-produto-de-marca.spec.mjs` | dev (Playwright) | E7 | passou |
 | C04 Alimento genérico antes do produto de marca | and | N/A | N/A — a ordem da busca é do serviço; a tela mostra a ordem que recebe | — | — | — |
 | C04 Alimento genérico antes do produto de marca | ios | N/A | N/A — a ordem da busca é do serviço; a tela mostra a ordem que recebe | — | — | — |
-| C05 Mesmo código nas duas fontes | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/query-side/tests/rf-ali-alimento-020.test.ts` | Local (Vitest) | E5 | passou |
+| C05 Mesmo código nas duas fontes | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/query-side/tests/rf-ali-alimento-020.test.ts` | Local (Vitest) | E7 | passou |
 | C05 Mesmo código nas duas fontes | web | N/A | N/A — quem escolhe o item do código é o serviço | — | — | — |
 | C05 Mesmo código nas duas fontes | and | N/A | N/A — quem escolhe o item do código é o serviço | — | — | — |
 | C05 Mesmo código nas duas fontes | ios | N/A | N/A — quem escolhe o item do código é o serviço | — | — | — |
-| C06 Nome do produto em português | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/query-side/tests/rf-ali-alimento-020.test.ts` | Local (Vitest) | E5 | passou |
-| C06 Nome do produto em português | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-alimento-020.test.ts` | Local (Vitest) | E5 | passou |
+| C06 Nome do produto em português | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/query-side/tests/rf-ali-alimento-020.test.ts` | Local (Vitest) | E7 | passou |
+| C06 Nome do produto em português | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-alimento-020.test.ts` | Local (Vitest) | E7 | passou |
 | C06 Nome do produto em português | web | N/A | N/A — o nome no idioma do app vem pronto do serviço | — | — | — |
 | C06 Nome do produto em português | and | N/A | N/A — o nome no idioma do app vem pronto do serviço | — | — | — |
 | C06 Nome do produto em português | ios | N/A | N/A — o nome no idioma do app vem pronto do serviço | — | — | — |
-| C07 Produto com dados ruins fica fora | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-alimento-020.test.ts` | Local (Vitest) | E5 | passou |
+| C07 Produto com dados ruins fica fora | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-alimento-020.test.ts` | Local (Vitest) | E7 | passou |
 | C07 Produto com dados ruins fica fora | web | N/A | N/A — a geração da carga não passa pela tela | — | — | — |
 | C07 Produto com dados ruins fica fora | and | N/A | N/A — a geração da carga não passa pela tela | — | — | — |
 | C07 Produto com dados ruins fica fora | ios | N/A | N/A — a geração da carga não passa pela tela | — | — | — |
@@ -104,6 +107,8 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E3 | 2026-12-25 | `f247cec08` | Local (Vitest) | passou | revisão do PR titsch-guilherme/my-family-pal#655, na nuvem, junto com a main do PR 636: suítes inteiras do `servico-alimentacao` (357 testes no command-side e 320 no query-side) |
 | E4 | 2026-12-25 | `15ca50700` | Local (Vitest) | passou | PR do web; módulo `foods` do web-app: 216 testes; capturas de `Alimentos` e `AdicionarAlimento` refeitas, com `detalheMarca` entre 96,5% e 99,0% de aderência |
 | E5 | 2026-12-25 | `7a6e50e56` | Local (Vitest) | passou | PR que liga a carga em `dev`: `foods` com 223 testes, sem a linha de selos vazia; suítes inteiras do `servico-alimentacao` com o manifesto da carga `2026-12-25.1` (408 testes no command-side e 333 no query-side) |
+| E6 | 2026-12-25 | `d1b04a9f9` | dev | passou | jornada 19 contra o site de dev, com a carga `2026-12-25.1` publicada pelo deploy-dev 51727025454 (`02a542544`). Carga conferida pela API: 60 de 60 códigos sorteados, com o primeiro e o último do arquivo, abrem o produto certo. Busca medida da nuvem, 36 chamadas: metade em até 74 ms e 95% em até 301 ms (antes da carga, 69 e 104 ms) |
+| E7 | 2026-12-25 | `f19c411cf` | Local (Vitest) e dev | passou | PR das jornadas 01, 04, 20 e 22 (branch `claude/jornadas-dos-alimentos-02`): o `QRY-GetFood` ganhou o campo opcional `inFamily` (PR titsch-guilherme/my-family-pal#720); command-side (417) e query-side (344) do `servico-alimentacao`, `foods` (228) e `menu` (112) do web-app; suíte E2E web do 02 contra dev, 25 de 25, com a jornada 19, sobre o deploy-dev 51746306669 (`beb2e362b`) |
 
 ## 3. RNF verificados junto
 
@@ -118,6 +123,7 @@ Uma linha por rodada, escrita pelo `validacao.py revalidar` (`V1` = validação 
 |---|---|---|---|---|---|
 | V1 | 2026-12-24 | validação inicial | C01, C02, C03, C04, C05, C06, C07 | — | E1 |
 | V2 | 2026-12-25 | Tela `alimentacao/Alimentos` b02ff1df→93d74113 | — | C01: o protótipo só mudou o formulário do alimento composto (DEC-1675), sem mudar os estados deste RF; C02: o protótipo só mudou o formulário do alimento composto (DEC-1675), sem mudar os estados deste RF; C03: o protótipo só mudou o formulário do alimento composto (DEC-1675), sem mudar os estados deste RF | E3 |
+| V3 | 2026-12-25 | Contrato `codigo/contratos/nutrition/queries/GetFood.v1.json` 486cb941→c549be9b | C01, C02, C03, C04, C05, C06, C07 | — | E7 |
 
 ## 5. Critérios retirados
 

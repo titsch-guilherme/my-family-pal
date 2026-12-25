@@ -93,6 +93,12 @@ internal object MenuFormat {
 
     fun servingText(servings: Double) = num(servings)
 
+    /** Portuguese takes the plural from 2 on ("1,5 porção"); English, for anything but 1 (DIV-215, as the web-app). */
+    fun servingUnit(res: Resources, servings: Double): String {
+        val one = if (locale().language == "pt") servings < 2 else servings == 1.0
+        return res.getString(if (one) R.string.nutrition_serving else R.string.nutrition_servings)
+    }
+
     /** One serving of a food of the menu: "1 xícara", "2 fatias", "100 g" (RF-ALI-ALIMENTO-019). */
     fun foodPortion(res: Resources, s: FoodServing): String {
         val q = num(s.quantity)
@@ -134,8 +140,6 @@ internal object MenuFormat {
         val rounded = upTo(amount.value, 5.0)
         return if (rounded < 1000) "${num(rounded)} ${if (amount.liquid) "mL" else "g"}" else "${num(upTo(amount.value / 1000, 0.01))} ${if (amount.liquid) "L" else "kg"}"
     }
-
-    fun servingUnit(res: Resources, servings: Double) = res.getString(if (servings == 1.0) R.string.nutrition_serving else R.string.nutrition_servings)
 
     /** Share of the calories of protein, carbs and fat (the meal card's bar). */
     data class Shares(val protein: Int, val carbs: Int, val fat: Int)

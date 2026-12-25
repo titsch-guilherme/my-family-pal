@@ -75,10 +75,11 @@ internal object FoodsFormat {
 
     fun defaultMeasureName(value: String) = if (value in KINDS) lower(measureKindName(value)) else value
 
-    /** "3 nov" ("Nov 3") short date of an instant, in the language and time zone of the device, as the prototypes write it. */
-    fun shortDate(iso: String): String = runCatching {
+    /** "12 nov" style short date of an instant (`createdAt`, `changedAt`), on the user's calendar (DIV-1172). */
+    fun shortDate(iso: String, zone: ZoneId = ZoneId.systemDefault()): String = runCatching {
+        // Day and month only, as the web's Intl parts ("3 nov"; prototype Alimentos `detalheFamilia`).
         val pattern = if (locale().language == "pt") "d MMM" else "MMM d"
-        DateTimeFormatter.ofPattern(pattern, locale()).format(Instant.parse(iso).atZone(ZoneId.systemDefault())).replace(".", "")
+        DateTimeFormatter.ofPattern(pattern, locale()).format(Instant.parse(iso).atZone(zone)).replace(".", "")
     }.getOrDefault(iso)
 
     /** Names joined as a sentence ("leite e ovo"; "milk and egg"). */
