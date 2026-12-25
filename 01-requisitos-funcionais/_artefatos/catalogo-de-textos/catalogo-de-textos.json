@@ -29320,6 +29320,27 @@
         "web:admin-catalog"
       ]
     },
+    "opsBatch.stalledTitle": {
+      "en-US": "The batch stopped making progress",
+      "pt-BR": "A aplicação parou de avançar",
+      "destinos": [
+        "web:admin-catalog"
+      ]
+    },
+    "opsBatch.stalledBody": {
+      "en-US": "What was already applied stays. When you continue, the batch goes on from where it stopped, without repeating anything.",
+      "pt-BR": "O que já foi aplicado continua valendo. Ao continuar, o lote segue de onde parou, sem repetir nada.",
+      "destinos": [
+        "web:admin-catalog"
+      ]
+    },
+    "opsBatch.resume": {
+      "en-US": "Continue applying",
+      "pt-BR": "Continuar a aplicação",
+      "destinos": [
+        "web:admin-catalog"
+      ]
+    },
     "opsBatch.appliedLine": {
       "en-US": "{file} · uploaded by {operator} · applied {when}",
       "pt-BR": "{file} · enviado por {operator} · aplicado {when}",
@@ -31497,6 +31518,7 @@
       "en-US": "We could not confirm whether the change was made. Check the list before trying again.",
       "pt-BR": "Não deu para confirmar se a mudança foi feita. Confira a lista antes de tentar de novo.",
       "destinos": [
+        "web:admin-catalog",
         "web:admin-operators"
       ]
     },
