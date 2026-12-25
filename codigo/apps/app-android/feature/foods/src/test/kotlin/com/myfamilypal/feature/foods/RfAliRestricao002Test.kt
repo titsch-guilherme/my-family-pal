@@ -34,5 +34,8 @@ class RfAliRestricao002Test : FoodsScreenTest() {
     fun `(RF-ALI-RESTRICAO-002) C03 Aviso de saúde`() {
         s.restrictions()
         s.exists("Os avisos dependem dos dados informados em cada alimento e não substituem orientação médica.")
+        // Only on the first opening on this device (RN-ALI-RESTRICAO-007).
+        s.restrictions()
+        s.absent("Os avisos dependem dos dados informados em cada alimento e não substituem orientação médica.")
     }
 }

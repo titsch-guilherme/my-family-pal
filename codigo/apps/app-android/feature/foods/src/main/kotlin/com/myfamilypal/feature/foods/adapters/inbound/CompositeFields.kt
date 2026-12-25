@@ -66,9 +66,7 @@ internal fun CompositeFields(form: FoodForm, editing: Boolean, servingNameError:
         // Read as one text when an ingredient changes the sum: serving, calories and macros.
         Panel(Modifier.semantics(mergeDescendants = true) { liveRegion = LiveRegionMode.Polite }) {
             Note(stringResource(R.string.foods_composite_serving, form.servingName.trim().ifEmpty { stringResource(R.string.nutrition_serving) }, amount))
-            Row(verticalAlignment = Alignment.Bottom, horizontalArrangement = Arrangement.spacedBy(4.dp)) {
-                BigCalories(serving.values.kcal)
-            }
+            BigCalories(serving.values.kcal)
             Note(stringResource(R.string.foods_macros_line, FoodsFormat.num(serving.values.carbsG, 0), FoodsFormat.num(serving.values.proteinG, 0), FoodsFormat.num(serving.values.fatG, 0)))
         }
     }
