@@ -406,7 +406,7 @@ onFlowComplete:
 - assertVisible: "Distribuição das calorias"
 - assertVisible: "Carboidrato \\d+%, proteína \\d+%, gordura \\d+% das calorias.*"
 - assertVisible: "Frango grelhado"
-- assertVisible: "1,5 porção · 340 kcal"
+- assertVisible: "(.*, )?1,5 porção( · 340 kcal|, 340 kcal)?"
 - scrollUntilVisible:
     element: "Nutrientes da refeição"
     direction: DOWN

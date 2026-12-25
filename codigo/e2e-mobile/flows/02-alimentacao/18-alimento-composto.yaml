@@ -85,9 +85,10 @@ onFlowComplete:
 - scrollUntilVisible:
     element: "Salvar"
     direction: DOWN
-- assertVisible:
-    text: "Salvar"
-    enabled: false
+# O botão desligado não salva: o formulário continua aberto.
+- tapOn: "Salvar"
+- waitForAnimationToEnd
+- assertVisible: "Adicionar ingrediente"
 - takeScreenshot: ${PLAT}-e2e-02-18-sem-ingredientes
 
 # Com os três, "1 xícara (210 g)" tem 73 kcal e vira a medida padrão (ALIMENTO-018 C01).

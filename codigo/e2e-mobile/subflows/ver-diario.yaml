@@ -7,6 +7,11 @@ name: "voltar ao diário depois de registrar"
       visible: "Ver diário"
     commands:
       - tapOn: "Ver diário"
+# O diário pode voltar na refeição registrada, abaixo do resumo.
 - extendedWaitUntil:
-    visible: "Resumo do dia"
+    visible: "Diário"
     timeout: 20000
+- waitForAnimationToEnd
+- scrollUntilVisible:
+    element: "Resumo do dia"
+    direction: UP

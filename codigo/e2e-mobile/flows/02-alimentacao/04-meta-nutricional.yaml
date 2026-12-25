@@ -213,7 +213,8 @@ onFlowComplete:
 - scrollUntilVisible:
     element: "Calorias por dia.*"
     direction: UP
-- assertVisible: "1800"
+# Fora do campo, o número ganha o ponto de milhar.
+- assertVisible: "1\\.?800"
 - tapOn: "Salvar"
 - extendedWaitUntil:
     visible: "Meta diária"

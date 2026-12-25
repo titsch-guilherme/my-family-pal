@@ -52,11 +52,18 @@ name: "preencher um campo com unidade"
       platform: iOS
       true: ${VALOR != ""}
     commands:
+      # Ao receber o número, o teclado pode descer e mover a tela: conferir no meio disso leva o toque a outro campo.
+      - waitForAnimationToEnd
+      - extendedWaitUntil:
+          visible: ${VALOR}
+          timeout: 5000
+          optional: true
       - repeat:
           times: 2
           while:
             notVisible: ${VALOR}
           commands:
+            - waitForAnimationToEnd
             - doubleTapOn:
                 text: ${CAMPO}
                 point: "97%,50%"

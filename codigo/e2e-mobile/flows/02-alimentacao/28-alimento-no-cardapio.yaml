@@ -1,12 +1,12 @@
 appId: ${APP_ID}
-name: "[RF-ALI-ALIMENTO-019][RF-ALI-DIARIO-006] 23 alimento no cardápio"
+name: "[RF-ALI-ALIMENTO-019][RF-ALI-DIARIO-006] 28 alimento no cardápio"
 tags:
   - 02-alimentacao
   - and
 onFlowComplete:
   - runScript: ../../scripts/limpeza.js
 ---
-# Jornada 23 — Alimentos no cardápio gerado (módulo 02, Android). Caixa preta contra dev (ADR-0066): uma conta de teste
+# Jornada 28 — Alimentos no cardápio gerado (módulo 02, Android). Caixa preta contra dev (ADR-0066): uma conta de teste
 # vazia cadastra uma bebida medida em xícaras, marca as refeições dela e gera o cardápio sem nenhuma receita; no diário,
 # troca o item planejado do café da manhã por outro alimento; depois marca um item do catálogo base sem copiá-lo e gera a
 # semana seguinte. Nada é simulado.
@@ -125,7 +125,7 @@ onFlowComplete:
 - extendedWaitUntil:
     visible: "Café da manhã · Lanches"
     timeout: 15000
-- takeScreenshot: ${PLAT}-e2e-02-23-marcado
+- takeScreenshot: ${PLAT}-e2e-02-28-marcado
 - runFlow: ../../subflows/voltar.yaml
 
 # Com uma meta, o cardápio sai sem nenhuma receita: a bebida no café da manhã e no lanche, em xícaras (ALIMENTO-019 C03).
@@ -202,21 +202,17 @@ onFlowComplete:
             below: "Café da manhã"
           direction: DOWN
       - assertVisible: ".*1 xícara por porção.*"
-      - scrollUntilVisible:
-          element: "Almoço"
-          direction: DOWN
-          centerElement: true
-      - assertNotVisible:
-          text: "Café com leite"
-          below: "Almoço"
-          above: "Lanche da tarde"
+      # Sem receita, o almoço e o jantar ficam sem item: a bebida não vai para uma refeição que não foi marcada.
+      - assertNotVisible: "Almoço"
       - scrollUntilVisible:
           element:
             text: "Café com leite"
             below: "Lanche da tarde"
           direction: DOWN
+      - assertNotVisible: "Almoço"
+      - assertNotVisible: "Jantar"
       - evalScript: ${output.dia = output.dia + 1}
-- takeScreenshot: ${PLAT}-e2e-02-23-cardapio-sem-receita
+- takeScreenshot: ${PLAT}-e2e-02-28-cardapio-sem-receita
 - scrollUntilVisible:
     element: "Semana anterior"
     direction: UP
@@ -269,7 +265,7 @@ onFlowComplete:
     visible: "(.*, )?No lugar de Café com leite · .* kcal"
     timeout: 20000
 - assertVisible: "Quantidade sugerida para manter as calorias\\. Você pode mudar\\."
-- takeScreenshot: ${PLAT}-e2e-02-23-item-trocado
+- takeScreenshot: ${PLAT}-e2e-02-28-item-trocado
 - tapOn: "Registrar tudo"
 - extendedWaitUntil:
     visible: "Café da manhã registrado: Bananas, cruas, .*"
@@ -380,4 +376,4 @@ onFlowComplete:
             - evalScript: ${output.bananas = output.bananas + 1}
       - evalScript: ${output.dia = output.dia + 1}
 - assertTrue: ${output.bananas > 0}
-- takeScreenshot: ${PLAT}-e2e-02-23-cardapio-com-item-base
+- takeScreenshot: ${PLAT}-e2e-02-28-cardapio-com-item-base
