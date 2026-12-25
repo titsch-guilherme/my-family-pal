@@ -90,7 +90,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E12 | 2026-12-25 | `d0bde4fb0` | Local Linux (nuvem): Vitest (serviço) | passou | PR titsch-guilherme/my-family-pal#767; command-side 300 |
 | E13 | 2026-12-25 | `41ff5dcc4` | CI ci-app-android (JVM, na `main`) | passou | [run 51693362647](https://github.com/titsch-guilherme/my-family-pal/actions/runs/51693362647); anterior só ao campo opcional `timerMode` no contrato de editar (PR 516), que este app não precisa mandar; protótipo e componentes da tela sem mudança desde então |
 | E14 | 2026-12-24 | `dbccb5e13` | Local (swift test, macOS) | passou | [PR 598](https://github.com/titsch-guilherme/my-family-pal/pull/598); Workouts 262; anterior só ao campo opcional `timerMode` no contrato de editar (PR 516), que este app não precisa mandar; protótipo e componentes da tela sem mudança desde então |
-| E15 | 2026-12-25 | `325a22391` | Local (Vitest e captura do web, nuvem) | passou | PR titsch-guilherme/my-family-pal#0; sem a contagem de treinos, "Excluir" avisa do erro em vez de dizer que o exercício não está em nenhum treino (DIV-2018): workouts 409, ui-web 135, teclado 16 |
+| E15 | 2026-12-25 | `325a22391` | Local (Vitest e captura do web, nuvem) | passou | PR titsch-guilherme/my-family-pal#774; sem a contagem de treinos, "Excluir" avisa do erro em vez de dizer que o exercício não está em nenhum treino (DIV-2018): workouts 409, ui-web 135, teclado 16 |
 
 ## 3. RNF verificados junto
 
