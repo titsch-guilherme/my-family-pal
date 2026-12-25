@@ -98,7 +98,7 @@ class PlansScreenTest {
         assertEquals(MfpRoute.WorkoutPlans(GUILHERME), x.navigated.single())
         plans()
         x.sees("Empurrar, puxar e pernas", "Por estrutura · Ciclo de 8 dias · 6 treinos, 2 folgas", "Força em 5 dias", "Corpo todo 3 vezes", "Mobilidade de quadril")
-        x.seesPart("Você · Por estrutura · Ciclo de 6 dias · 5 treinos, 1 folga · guardado em 2 de nov", "Marina · Por dia da semana · 3 treinos", "5 exercícios · cerca de 20 min", "ainda não feito")
+        x.seesPart("Você · Por estrutura · Ciclo de 6 dias · 5 treinos, 1 folga · guardado em 2 de nov", "Marina · Por dia da semana · 3 treinos", "5 exercícios · cerca de 20 min · ainda não feito")
     }
 
     @Test

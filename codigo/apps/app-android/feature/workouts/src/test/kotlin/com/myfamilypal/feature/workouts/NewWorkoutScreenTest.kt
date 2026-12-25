@@ -45,12 +45,13 @@ class NewWorkoutScreenTest {
         x.tap("Escolher exercícios")
         x.sees("Digite um nome de 1 a 60 caracteres.")
         assertTrue(x.navigated.isEmpty())
-        x.fill("Nome do treino", "Braços")
+        x.fill("Nome do treino", "Braços e core")
         val before = world.store.workouts.size
         x.tap("Escolher exercícios")
-        assertEquals(MfpRoute.ExerciseLibrary(mode = "pick", memberId = GUILHERME, newName = "Braços", placement = "end"), x.navigated.single())
+        assertEquals(MfpRoute.ExerciseLibrary(mode = "pick", memberId = GUILHERME, newName = "Braços e core", placement = "end"), x.navigated.single())
         x.follow()
-        x.sees("Braços")
+        // Not just "Braços": the library has a filter with that name.
+        x.sees("Braços e core")
         assertEquals("nothing is made before the first exercise", before, world.store.workouts.size)
     }
 
