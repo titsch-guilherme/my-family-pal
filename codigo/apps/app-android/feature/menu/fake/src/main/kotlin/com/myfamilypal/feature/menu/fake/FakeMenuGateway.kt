@@ -201,6 +201,8 @@ class FakeMenuState(val persona: FakeMenuPersona = FakeMenuPersona.Adult) {
             week(LocalDate.of(2026, 12, 7), "cardapio-2026-12-07"),
         ).associateBy { it.weekStart }
     }
+    /** Warnings each member dismissed, by week; any change to the menu forgets them (RN-ALI-CARDAPIO-015). */
+    var dismissedWarnings: Map<LocalDate, Map<String, Set<String>>> = emptyMap()
     var shopping: ShoppingList = if (persona == FakeMenuPersona.EmptyFamily || persona == FakeMenuPersona.FirstMenu) ShoppingList() else FAKE_SHOPPING
 
     /** The list before the last removal or clearing, which "Desfazer" brings back. */
@@ -235,6 +237,8 @@ class FakeMenuGateway(val state: FakeMenuState = FakeMenuState()) : MenuGateway 
         }
     }
 
+    private fun self() = if (state.persona == FakeMenuPersona.Dependent) "lia" else "guilherme"
+
     private fun adult() {
         if (state.persona == FakeMenuPersona.Dependent) refuse("adult-required")
     }
@@ -246,18 +250,20 @@ class FakeMenuGateway(val state: FakeMenuState = FakeMenuState()) : MenuGateway 
     }
 
     private fun save(menu: WeeklyMenu, meals: List<MenuMeal> = menu.meals) {
+        state.dismissedWarnings = state.dismissedWarnings - menu.weekStart
         state.menus = state.menus + (menu.weekStart to menu.copy(meals = meals.sortedWith(compareBy<MenuMeal> { it.date }.thenBy { it.meal.ordinal })))
     }
 
     private fun same(a: MenuMeal, b: Slot) = a.date == b.date && a.meal == b.meal
 
     override suspend fun getContext() = call<MenuContext?> {
-        val me = if (state.persona == FakeMenuPersona.Dependent) "lia" else "guilherme"
-        MenuContext(FAMILY, me, state.persona != FakeMenuPersona.Dependent, FAKE_MENU_MEMBERS)
+        MenuContext(FAMILY, self(), state.persona != FakeMenuPersona.Dependent, FAKE_MENU_MEMBERS)
     }
 
     override suspend fun getWeeklyMenu(familyId: String, weekStart: LocalDate) = call {
-        val menu = state.menus[MenuRules.mondayOf(weekStart)]
+        val monday = MenuRules.mondayOf(weekStart)
+        val dismissed = state.dismissedWarnings[monday]?.get(self()).orEmpty()
+        val menu = state.menus[monday]?.let { m -> m.copy(warnings = m.warnings - dismissed) }
         if (menu == null || state.persona != FakeMenuPersona.Dependent) menu else menu.copy(coverage = emptyList(), warnings = menu.warnings.filterNot { it.startsWith("coverage:") })
     }
 
@@ -299,6 +305,12 @@ class FakeMenuGateway(val state: FakeMenuState = FakeMenuState()) : MenuGateway 
         val menu = find(menuId)
         if (menu.status == MenuStatus.Approved) refuse("already-approved")
         save(menu.copy(status = MenuStatus.Approved))
+    }
+
+    override suspend fun dismissWarnings(familyId: String, menuId: String, warnings: List<String>) = call {
+        val menu = find(menuId)
+        val ofWeek = state.dismissedWarnings[menu.weekStart].orEmpty()
+        state.dismissedWarnings = state.dismissedWarnings + (menu.weekStart to ofWeek + (self() to ofWeek[self()].orEmpty() + warnings))
     }
 
     override suspend fun duplicateMeal(familyId: String, menuId: String, from: Slot, to: List<Slot>) = call {
