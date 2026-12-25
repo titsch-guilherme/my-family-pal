@@ -2143,6 +2143,20 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "d99335de035b6bfe"
+        },
+        {
+          "rodada": "2026-12-24-r32",
+          "data": "2026-12-25",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: exemplo gerado de contratos já aprovados",
+          "divergencias": [
+            "DIV-1422"
+          ],
+          "hash": "9c1a59886c089d2d",
+          "hash_anterior": "d99335de035b6bfe",
+          "feedback": "correção mecânica (DEC-054: exemplo gerado de contratos já aprovados); DIV-1422"
         }
       ],
       "decisao": "aprovado",
@@ -2150,7 +2164,7 @@
       "data": "2026-12-25",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "d99335de035b6bfe"
+      "hash": "9c1a59886c089d2d"
     },
     "ADR:ADR-0060": {
       "tipo": "ADR",
@@ -5669,6 +5683,20 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "95e103d8b8121479"
+        },
+        {
+          "rodada": "2026-12-24-r32",
+          "data": "2026-12-25",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-003: vale o RF aprovado",
+          "divergencias": [
+            "DIV-1422"
+          ],
+          "hash": "87b5b0ff5c9dc655",
+          "hash_anterior": "95e103d8b8121479",
+          "feedback": "correção mecânica (DEC-003: vale o RF aprovado); DIV-1422"
         }
       ],
       "decisao": "aprovado",
@@ -5676,7 +5704,7 @@
       "data": "2026-12-25",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "95e103d8b8121479"
+      "hash": "87b5b0ff5c9dc655"
     },
     "CT:RF-BKO-MCPMEM-001": {
       "tipo": "CT",
