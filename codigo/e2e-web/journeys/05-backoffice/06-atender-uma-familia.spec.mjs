@@ -37,7 +37,8 @@ const search = async (page, term) => {
 };
 /** Row of the data of the member that is open: module, data and value. */
 const dataOf = (page, name) => page.getByRole('row').filter({ has: page.getByRole('cell', { name, exact: true }) }).getByRole('cell').last();
-const memberRow = (page, name) => page.getByRole('table', { name: /^Membros \(\d+\)$/ }).getByRole('row').filter({ hasText: name });
+/** The row starts with the name of the member; the row of a dependent also names who answers for them. */
+const memberRow = (page, name) => page.getByRole('table', { name: /^Membros \(\d+\)$/ }).getByRole('row', { name: new RegExp(`^${name}`) });
 const timeline = (page) => page.getByRole('region', { name: 'Linha do tempo' }).or(page.locator('section').filter({ has: page.getByRole('heading', { name: 'Linha do tempo' }) })).last();
 
 test('[RF-BKO-VISAO-001][RF-BKO-VISAO-002][RF-BKO-VISAO-003][RF-BKO-VISAO-004][RF-BKO-VISAO-005][RF-BKO-VISAO-006] 06 atender uma família', async ({ page, browser, env, appEnv, operators, accounts }) => {
