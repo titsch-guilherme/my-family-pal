@@ -25204,17 +25204,17 @@
       "prototipo": "05-design/telas/3-aprovado/saude-e-exercicios/ExecucaoTreino/ExecucaoTreino.dc.html",
       "prototipo_img": "proto-ExecucaoTreino-superset-compact-light-web.png",
       "diff_img": "diff-web-execucao-treino-superset-compact.png",
-      "ssim": 0.9949,
+      "ssim": 0.9948,
       "layout": 1,
-      "cor": 0.9996,
-      "conteudo": 0.5957,
-      "aderencia": 0.9974,
+      "cor": 0.9995,
+      "conteudo": 0.5968,
+      "aderencia": 0.9973,
       "deslocamento": 0,
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "fb57dec314",
-      "comparado_em": "2026-12-25T01:15:56"
+      "sha": "9027e13f7",
+      "comparado_em": "2026-12-25T01:42:44"
     },
     {
       "arquivo": "web-execucao-treino-trocar-busca-compact-escuro.png",

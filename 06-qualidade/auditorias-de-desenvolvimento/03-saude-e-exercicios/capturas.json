@@ -23236,9 +23236,9 @@
       "tema": "claro",
       "descricao": "Superset: sem descanso até o segundo",
       "roteiro": "execucao-treino-superset",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:7800: servidor desta worktree (pid 31791)",
-      "sha": "fb57dec314",
-      "capturado_em": "2026-12-25T01:15:29",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 90291)",
+      "sha": "9027e13f7",
+      "capturado_em": "2026-12-24T20:42:42",
       "origem": "playwright"
     },
     {
