@@ -11,6 +11,7 @@ import com.myfamilypal.feature.menu.fake.FakeMenuPersona
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
+import kotlin.test.assertNull
 import kotlin.test.assertIs
 import kotlin.test.assertTrue
 
@@ -83,6 +84,19 @@ class RfAliCompras001Test : MenuScreenTest() {
         s.shopping()
         assertEquals(9, s.toBuy().size)
         s.exists("Sem conexão, mostrando dados de 09:30.", substring = true)
+    }
+
+    @Test
+    fun `(RF-ALI-COMPRAS-001) quem saiu da família não vê mais a lista dela - a cópia do aparelho é apagada`() {
+        val world = MenuWorld { real -> object : MenuGateway by real { override suspend fun getContext() = MfpResult.Success(null) } }
+        world.snapshots.stored = ShoppingSnapshot("familia-exemplo", FAKE_SHOPPING, SHOPPING_NOW)
+        val s = screens(world)
+        s.shopping()
+        assertEquals(emptyList(), s.toBuy())
+        world.connectivity.set(false)
+        s.shopping()
+        assertEquals(emptyList(), s.toBuy())
+        assertNull(world.snapshots.stored)
     }
 
     @Test
