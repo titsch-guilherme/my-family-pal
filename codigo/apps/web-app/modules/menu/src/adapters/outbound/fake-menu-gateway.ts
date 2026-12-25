@@ -9,7 +9,7 @@ import { MAX_TO_BUY, withAdded, withChecked, withMoved, withText, without, type 
 
 /** `firstMenu`: a family that never had a menu, as in the prototype's `guia` (RF-ALI-CARDAPIO-013). `flexible`: the
  * bread, the rice and the chicken are flexible, as in `semanaFlexivel` (RF-ALI-CARDAPIO-014). */
-export type FakePersona = 'adult' | 'dependent' | 'emptyFamily' | 'firstMenu' | 'flexible';
+export type FakePersona = 'adult' | 'dependent' | 'emptyFamily' | 'firstMenu' | 'flexible' | 'targetMet';
 
 export const FAKE_TODAY = '2026-12-12';
 const FAMILY = 'familia-exemplo';
@@ -104,6 +104,12 @@ const flexibleWeek = (menu: WeeklyMenu): WeeklyMenu => {
     coverage: menu.coverage.map((c) => (c.date === SATURDAY ? { ...c, percent: covered[c.memberId] ?? c.percent } : c)),
   };
 };
+
+/** The day Marina's target is met: the calories and every macro (prototype Cardapio, `semanaAtendida`). */
+const metWeek = (menu: WeeklyMenu): WeeklyMenu => ({
+  ...menu,
+  coverage: menu.coverage.map((c) => (c.date === SATURDAY && c.memberId === 'marina' ? { ...c, percent: { kcal: 101, protein: 95, carbs: 98, fat: 104 } } : c)),
+});
 
 const byId = (id: string) => FAKE_MENU_RECIPES.find((r) => r.recipeId === id);
 
@@ -250,7 +256,7 @@ export function createFakeMenuState(persona: FakePersona = 'adult'): FakeMenuSta
           '2026-11-16': week('2026-11-16', 'cardapio-2026-11-16', 26),
           '2026-11-23': week('2026-11-23', 'cardapio-2026-11-23'),
           '2026-11-30': week('2026-11-30', 'cardapio-2026-11-30'),
-          '2026-12-07': persona === 'flexible' ? flexibleWeek(week('2026-12-07', 'cardapio-2026-12-07')) : week('2026-12-07', 'cardapio-2026-12-07'),
+          '2026-12-07': persona === 'flexible' ? flexibleWeek(week('2026-12-07', 'cardapio-2026-12-07')) : persona === 'targetMet' ? metWeek(week('2026-12-07', 'cardapio-2026-12-07')) : week('2026-12-07', 'cardapio-2026-12-07'),
         },
     shopping: empty || first ? { ready: true, toBuy: [], checked: [] } : FAKE_SHOPPING,
     shoppingBefore: null,
@@ -298,7 +304,7 @@ export function createFakeMenuGateway(state: FakeMenuState = createFakeMenuState
       const dismissed = state.dismissedWarnings[menu.weekStart]?.[self()] ?? [];
       const warnings = (menu.warnings ?? []).filter((w) => !dismissed.includes(w));
       if (state.persona !== 'dependent') return { ...structuredClone(menu), warnings };
-      return { ...structuredClone(menu), coverage: [], warnings: warnings.filter((w) => !w.startsWith('coverage:')) };
+      return { ...structuredClone(menu), coverage: [], warnings: warnings.filter((w) => !w.startsWith('coverage:') && (!w.startsWith('targets-changed:') || w === `targets-changed:${self()}`)) };
     },
     async generateMenu(_familyId, weekStart, options) {
       // Generating takes a few seconds in the service (ADR-0050): long enough to see the `gerando` state.

@@ -49,14 +49,14 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 
 | Critério | Componente | Nível | Teste | Onde roda | Execução | Resultado |
 |---|---|---|---|---|---|---|
-| C01 Alteração | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-macro-004.test.ts` | Local (Vitest) | E3 | passou |
-| C01 Alteração | and | unidade | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/RfAliMacro004Test.kt` | Local (JVM, Gradle) | E2 | passou |
+| C01 Alteração | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-macro-004.test.ts` | Local (Vitest) | E4 | passou |
+| C01 Alteração | and | unidade | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/RfAliMacro004Test.kt` | Local (JVM, Gradle) | E5 | passou |
 | C01 Alteração | ios | unidade | `codigo/apps/app-ios/Packages/Features/Foods/Tests/MFPFeatureFoodsTests/RfAliMacro004Tests.swift` | Local (swift test, macOS) | E2 | passou |
-| C01 Alteração | web | unidade | `codigo/apps/web-app/modules/foods/tests/rf-ali-macro.test.tsx` | Local (Vitest) | E2 | passou |
-| C02 Rascunho avisa que a meta mudou | ali | — | N/A — sem código ainda: o teste entra no PR da plataforma que implementar | — | — | — |
-| C02 Rascunho avisa que a meta mudou | and | — | N/A — sem código ainda: o teste entra no PR da plataforma que implementar | — | — | — |
+| C01 Alteração | web | unidade | `codigo/apps/web-app/modules/foods/tests/rf-ali-macro.test.tsx` | Local (Vitest) | E4 | passou |
+| C02 Rascunho avisa que a meta mudou | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-macro-004.test.ts` | Local (Vitest) | E4 | passou |
+| C02 Rascunho avisa que a meta mudou | and | mockado | `codigo/apps/app-android/feature/menu/src/test/kotlin/com/myfamilypal/feature/menu/RfAliMacro004Test.kt` | Local (JVM, Gradle) | E5 | passou |
 | C02 Rascunho avisa que a meta mudou | ios | — | N/A — sem código ainda: o teste entra no PR da plataforma que implementar | — | — | — |
-| C02 Rascunho avisa que a meta mudou | web | — | N/A — sem código ainda: o teste entra no PR da plataforma que implementar | — | — | — |
+| C02 Rascunho avisa que a meta mudou | web | mockado | `codigo/apps/web-app/modules/menu/tests/rf-ali-macro-004.test.tsx` | Local (Vitest) | E4 | passou |
 
 ## 2. Execuções
 
@@ -67,6 +67,8 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E1 | 2026-12-13 | `5ce50c16` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#67; anexos em `06-qualidade/auditorias-de-desenvolvimento/02-alimentacao/_local/` |
 | E2 | 2026-12-13 | `f9f47d5f` | Local (JVM, Gradle) | passou | PR titsch-guilherme/my-family-pal#67; anexos em `06-qualidade/auditorias-de-desenvolvimento/02-alimentacao/_local/` |
 | E3 | 2026-12-25 | `0d5f638e7` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal; serviço com a cobertura do rascunho recalculada (DEC-1950) |
+| E4 | 2026-12-25 | `7b431539b` | Local (Vitest) | passou | PR do aviso de meta mudada e do selo "Meta atendida" (branch `claude/project-thread-wd46ha`): command-side e query-side do `servico-alimentacao`, módulos do web-app e `ui-web` |
+| E5 | 2026-12-25 | `7b431539b` | Local (JVM, Gradle) | passou | PR do aviso de meta mudada e do selo "Meta atendida" (branch `claude/project-thread-wd46ha`): suíte `unit-jvm` inteira do app Android |
 
 ## 3. RNF verificados junto
 

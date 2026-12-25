@@ -134,6 +134,8 @@ class FoodsScreenshotTest(private val v: Variante<FoodsScreens>) {
             },
             diario("RF-ALI-DIARIO-002", "diario-ontem") { diary(date = "2026-12-11") },
             diario("RF-ALI-DIARIO-002", "diario-futuro") { diary(date = "2026-12-13") },
+            diario("RF-ALI-DIARIO-002", "diario-futuro-sem-cardapio") { diary(member = "marina", date = "2026-12-14") },
+            diario("RF-ALI-DIARIO-002", "diario-outra-data") { diary(date = "2026-12-10") },
             diario("RF-ALI-DIARIO-014", "diario-acima") {
                 world.state.diary.aboveTarget()
                 diary(member = "marina")
