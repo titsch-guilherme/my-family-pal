@@ -147,7 +147,8 @@ test('[RF-ALI-RECEITA-001][RF-ALI-RECEITA-002][RF-ALI-RECEITA-003][RF-ALI-RECEIT
     await page.getByRole('button', { name: 'Mais ações' }).click();
     await page.getByRole('dialog').getByRole('button', { name: 'Editar' }).click();
     await list(page).getByRole('button', { name: /^Bananas, cruas/ }).click();
-    await expect(page.getByRole('heading', { level: 1, name: 'Bananas, cruas' })).toBeVisible();
+    await expect(page.getByRole('heading', { level: 1, name: 'Ingrediente' })).toBeVisible();
+    await expect(list(page).getByText('Bananas, cruas', { exact: true })).toBeVisible();
     const units = page.getByRole('combobox', { name: 'Medida' }).getByRole('option');
     await expect(units.filter({ hasText: 'gramas' })).toHaveCount(1);
     await expect(units.filter({ hasText: /colher de sopa|tbsp/i })).toHaveCount(0);
