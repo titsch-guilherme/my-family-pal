@@ -1,7 +1,7 @@
 {
   "modulo": "02-alimentacao",
   "rodada": "2026-12-25-r27",
-  "gerado_em": "2026-12-25T04:52:24",
+  "gerado_em": "2026-12-25T11:28:40",
   "itens": {
     "MOD:02-alimentacao": {
       "tipo": "MOD",
@@ -427,6 +427,14 @@
       "status_doc": "a confirmar",
       "resolvido": ""
     },
+    "PQ:ALI-P-57": {
+      "tipo": "PQ",
+      "id": "ALI-P-57",
+      "titulo": "Na cobertura do cardápio, o app **marca o macro atendido** (entre 90% e 110% da meta)? Hoje a tela aprovada mostra só a porcentagem: 97% e 80% aparecem do mesmo jeito",
+      "hash": "8ea3db4182203841",
+      "status_doc": "a confirmar",
+      "resolvido": ""
+    },
     "RF:RF-ALI-CARDAPIO-001": {
       "tipo": "RF",
       "id": "RF-ALI-CARDAPIO-001",
@@ -567,9 +575,9 @@
       "tipo": "RF",
       "id": "RF-ALI-ALIMENTO-004",
       "titulo": "Adicionar alimento do catálogo base ao catálogo da família",
-      "hash": "5e338b93bcc44064",
+      "hash": "1b696924a85a0448",
       "status_doc": "aprovado",
-      "resolvido": "aprovado na rodada 2026-12-12-r02"
+      "resolvido": ""
     },
     "RF:RF-ALI-ALIMENTO-005": {
       "tipo": "RF",
@@ -663,9 +671,9 @@
       "tipo": "RF",
       "id": "RF-ALI-ALIMENTO-016",
       "titulo": "Cadastrar alimento com os valores de uma porção do rótulo",
-      "hash": "743df0736daf1c49",
+      "hash": "aab69afc975aac2f",
       "status_doc": "aprovado",
-      "resolvido": "aprovado na rodada 2026-12-12-r02"
+      "resolvido": ""
     },
     "RF:RF-ALI-ALIMENTO-017": {
       "tipo": "RF",
@@ -711,9 +719,9 @@
       "tipo": "RF",
       "id": "RF-ALI-RECEITA-001",
       "titulo": "Listar e buscar receitas da família",
-      "hash": "24feed9b2679167b",
+      "hash": "a5f3f969f7dc86c1",
       "status_doc": "aprovado",
-      "resolvido": "aprovado na rodada 2026-12-12-r03"
+      "resolvido": ""
     },
     "RF:RF-ALI-RECEITA-002": {
       "tipo": "RF",
@@ -767,9 +775,9 @@
       "tipo": "RF",
       "id": "RF-ALI-RECEITA-009",
       "titulo": "Valores por ingrediente e nutrientes por porção",
-      "hash": "c64a8e03c6d0fc0b",
+      "hash": "7736e3aaffce54f0",
       "status_doc": "aprovado",
-      "resolvido": "aprovado na rodada 2026-12-12-r02"
+      "resolvido": ""
     },
     "RF:RF-ALI-RECEITA-010": {
       "tipo": "RF",
@@ -919,9 +927,9 @@
       "tipo": "RF",
       "id": "RF-ALI-DIARIO-015",
       "titulo": "Adicionar pelo botão principal, escolhendo a refeição",
-      "hash": "b3ec4c6cf2b46ddb",
+      "hash": "781d8ba6b9295d10",
       "status_doc": "aprovado",
-      "resolvido": "aprovado na rodada 2026-12-12-r02"
+      "resolvido": ""
     },
     "RF:RF-ALI-DIARIO-016": {
       "tipo": "RF",
@@ -943,9 +951,9 @@
       "tipo": "CAP",
       "id": "CAP-ALI-DIARIO",
       "titulo": "diario-alimentar",
-      "hash": "46a26b3f91368616",
+      "hash": "249347603e56767f",
       "status_doc": "aprovado",
-      "resolvido": "aprovado na rodada 2026-12-25-r26"
+      "resolvido": ""
     },
     "RF:RF-ALI-COMPRAS-001": {
       "tipo": "RF",
@@ -1031,9 +1039,9 @@
       "tipo": "RF",
       "id": "RF-ALI-MACRO-003",
       "titulo": "Ver meta de macros",
-      "hash": "535ea886063d597f",
+      "hash": "9aa0ddbfd1ab2d28",
       "status_doc": "aprovado",
-      "resolvido": "aprovado na rodada 2026-12-12-r07"
+      "resolvido": ""
     },
     "RF:RF-ALI-MACRO-004": {
       "tipo": "RF",
@@ -1079,9 +1087,9 @@
       "tipo": "RF",
       "id": "RF-ALI-MACRO-009",
       "titulo": "Definir a meta por calorias e distribuição em %",
-      "hash": "58e3f507a68abca8",
+      "hash": "4443fdf40e2f97fa",
       "status_doc": "aprovado",
-      "resolvido": "aprovado na rodada 2026-12-12-r02"
+      "resolvido": ""
     },
     "RF:RF-ALI-MACRO-010": {
       "tipo": "RF",
@@ -1095,9 +1103,9 @@
       "tipo": "RF",
       "id": "RF-ALI-MACRO-011",
       "titulo": "Restaurar a distribuição padrão",
-      "hash": "10afd5f720a29a76",
+      "hash": "05f1792c4d01b104",
       "status_doc": "aprovado",
-      "resolvido": "aprovado na rodada 2026-12-12-r02"
+      "resolvido": ""
     },
     "RF:RF-ALI-MACRO-012": {
       "tipo": "RF",
@@ -1119,7 +1127,7 @@
       "tipo": "CAP",
       "id": "CAP-ALI-MACRO",
       "titulo": "macros-por-membro",
-      "hash": "ae78d701f594a297",
+      "hash": "51df6e2999a1fe79",
       "status_doc": "aprovado",
       "resolvido": ""
     },
@@ -1167,9 +1175,9 @@
       "tipo": "RF",
       "id": "RF-ALI-RESTRICAO-006",
       "titulo": "Marcar alérgenos e dietas de um alimento da família",
-      "hash": "654c19d05924a970",
+      "hash": "5a5c9f1648aae9e7",
       "status_doc": "aprovado",
-      "resolvido": "aprovado na rodada 2026-12-12-r02"
+      "resolvido": ""
     },
     "CAP:preferencias-e-restricoes": {
       "tipo": "CAP",
@@ -1231,7 +1239,7 @@
       "tipo": "ART",
       "id": "ART-TEXTOS",
       "titulo": "Catálogo de textos dos apps",
-      "hash": "e5185fca3d3afccf",
+      "hash": "f1e6e72fdf464b5c",
       "status_doc": "aprovado",
       "resolvido": "aprovado na rodada 2026-12-24-r41 de 05-backoffice"
     },
@@ -1287,9 +1295,9 @@
       "tipo": "CT",
       "id": "RF-ALI-CARDAPIO-008 · casos de teste",
       "titulo": "Navegar entre semanas e consultar semanas passadas",
-      "hash": "a222d7a7c1963ad2",
+      "hash": "eb6f63aa9e8b6136",
       "status_doc": "proposto",
-      "resolvido": "aprovado na rodada 2026-12-19-r18"
+      "resolvido": ""
     },
     "CT:RF-ALI-CARDAPIO-009": {
       "tipo": "CT",
@@ -1463,9 +1471,9 @@
       "tipo": "CT",
       "id": "RF-ALI-ALIMENTO-016 · casos de teste",
       "titulo": "Cadastrar alimento com os valores de uma porção do rótulo",
-      "hash": "15d4564462e2247b",
+      "hash": "995a8a61f566508f",
       "status_doc": "proposto",
-      "resolvido": "aprovado na rodada 2026-12-14-r12"
+      "resolvido": ""
     },
     "CT:RF-ALI-ALIMENTO-017": {
       "tipo": "CT",
@@ -1863,7 +1871,7 @@
       "tipo": "CT",
       "id": "RF-ALI-MACRO-011 · casos de teste",
       "titulo": "Restaurar a distribuição padrão",
-      "hash": "9ad527cd8a5dc75e",
+      "hash": "ad20860bd3941eab",
       "status_doc": "proposto",
       "resolvido": ""
     },
@@ -1927,9 +1935,9 @@
       "tipo": "CT",
       "id": "RF-ALI-RESTRICAO-006 · casos de teste",
       "titulo": "Marcar alérgenos e dietas de um alimento da família",
-      "hash": "d7f16059c69f621c",
+      "hash": "894ffadfc49a067e",
       "status_doc": "proposto",
-      "resolvido": "aprovado na rodada 2026-12-14-r12"
+      "resolvido": ""
     },
     "TELA:alimentacao/AdicionarAlimento": {
       "tipo": "TELA",

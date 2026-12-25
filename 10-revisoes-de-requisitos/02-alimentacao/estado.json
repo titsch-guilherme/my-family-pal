@@ -8957,8 +8957,8 @@
     },
     {
       "rodada": "2026-12-25-r27",
-      "gerada_em": "2026-12-25T04:52:24",
-      "itens": 300,
+      "gerada_em": "2026-12-25T11:28:40",
+      "itens": 301,
       "registrada_em": null
     }
   ],
@@ -9103,6 +9103,27 @@
         "CAP": 7,
         "ART": 7,
         "CT": 87,
+        "TELA": 8,
+        "FLUXO": 3,
+        "COMP": 32,
+        "ADR": 15
+      }
+    },
+    {
+      "data": "2026-12-25",
+      "gerado_em": "2026-12-25T11:28:43",
+      "total_rf": 87,
+      "prontos": 73,
+      "percentual": 83.9,
+      "bloqueios": 21,
+      "arquivo": "2026-12-25-auditoria.html",
+      "aprovados": {
+        "MOD": 1,
+        "PQ": 50,
+        "RF": 76,
+        "CAP": 4,
+        "ART": 7,
+        "CT": 79,
         "TELA": 8,
         "FLUXO": 3,
         "COMP": 32,

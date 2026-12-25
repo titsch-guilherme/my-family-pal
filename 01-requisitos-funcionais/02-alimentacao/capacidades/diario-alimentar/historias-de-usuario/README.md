@@ -543,7 +543,7 @@ Cenário: Lanche da noite desligado
 
 Cenário: Exercício
   Quando "Marina" escolhe "Exercício"
-  Então o app abre o registro rápido de treino do módulo de saúde (RF-SAU-TREINO-007) para ela, na data do diário
+  Então o app abre Treinos, no módulo de saúde
 ```
 
 **Casos de teste**
