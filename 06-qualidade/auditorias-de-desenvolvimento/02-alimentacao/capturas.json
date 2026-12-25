@@ -5410,6 +5410,174 @@
       "origem": "roborazzi"
     },
     {
+      "arquivo": "and-alimentos-detalhe-sem-macros-compact-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "Alimentos",
+      "estado": "detalheFamilia",
+      "rfs": [
+        "RF-ALI-ALIMENTO-014"
+      ],
+      "criterios": [
+        "RF-ALI-ALIMENTO-014:C02"
+      ],
+      "tamanho": "compact",
+      "tema": "escuro",
+      "descricao": "Alimento com 0 g nos três macros: o detalhe não mostra a distribuição das calorias",
+      "roteiro": "alimentos-detalhe-sem-macros",
+      "dados": "app com adaptadores simulados",
+      "sha": "bd7dccff5",
+      "capturado_em": "2026-12-25T09:17:43",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-alimentos-detalhe-sem-macros-compact-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "Alimentos",
+      "estado": "detalheFamilia",
+      "rfs": [
+        "RF-ALI-ALIMENTO-014"
+      ],
+      "criterios": [
+        "RF-ALI-ALIMENTO-014:C02"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Alimento com 0 g nos três macros: o detalhe não mostra a distribuição das calorias",
+      "roteiro": "alimentos-detalhe-sem-macros",
+      "dados": "app com adaptadores simulados",
+      "sha": "bd7dccff5",
+      "capturado_em": "2026-12-25T09:17:43",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-alimentos-detalhe-sem-macros-expanded-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "Alimentos",
+      "estado": "detalheFamilia",
+      "rfs": [
+        "RF-ALI-ALIMENTO-014"
+      ],
+      "criterios": [
+        "RF-ALI-ALIMENTO-014:C02"
+      ],
+      "tamanho": "expanded",
+      "tema": "escuro",
+      "descricao": "Alimento com 0 g nos três macros: o detalhe não mostra a distribuição das calorias",
+      "roteiro": "alimentos-detalhe-sem-macros",
+      "dados": "app com adaptadores simulados",
+      "sha": "bd7dccff5",
+      "capturado_em": "2026-12-25T09:17:43",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-alimentos-detalhe-sem-macros-expanded-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "Alimentos",
+      "estado": "detalheFamilia",
+      "rfs": [
+        "RF-ALI-ALIMENTO-014"
+      ],
+      "criterios": [
+        "RF-ALI-ALIMENTO-014:C02"
+      ],
+      "tamanho": "expanded",
+      "tema": "claro",
+      "descricao": "Alimento com 0 g nos três macros: o detalhe não mostra a distribuição das calorias",
+      "roteiro": "alimentos-detalhe-sem-macros",
+      "dados": "app com adaptadores simulados",
+      "sha": "bd7dccff5",
+      "capturado_em": "2026-12-25T09:17:43",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-alimentos-detalhe-sem-macros-large-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "Alimentos",
+      "estado": "detalheFamilia",
+      "rfs": [
+        "RF-ALI-ALIMENTO-014"
+      ],
+      "criterios": [
+        "RF-ALI-ALIMENTO-014:C02"
+      ],
+      "tamanho": "large",
+      "tema": "escuro",
+      "descricao": "Alimento com 0 g nos três macros: o detalhe não mostra a distribuição das calorias",
+      "roteiro": "alimentos-detalhe-sem-macros",
+      "dados": "app com adaptadores simulados",
+      "sha": "bd7dccff5",
+      "capturado_em": "2026-12-25T09:17:43",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-alimentos-detalhe-sem-macros-large-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "Alimentos",
+      "estado": "detalheFamilia",
+      "rfs": [
+        "RF-ALI-ALIMENTO-014"
+      ],
+      "criterios": [
+        "RF-ALI-ALIMENTO-014:C02"
+      ],
+      "tamanho": "large",
+      "tema": "claro",
+      "descricao": "Alimento com 0 g nos três macros: o detalhe não mostra a distribuição das calorias",
+      "roteiro": "alimentos-detalhe-sem-macros",
+      "dados": "app com adaptadores simulados",
+      "sha": "bd7dccff5",
+      "capturado_em": "2026-12-25T09:17:43",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-alimentos-detalhe-sem-macros-medium-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "Alimentos",
+      "estado": "detalheFamilia",
+      "rfs": [
+        "RF-ALI-ALIMENTO-014"
+      ],
+      "criterios": [
+        "RF-ALI-ALIMENTO-014:C02"
+      ],
+      "tamanho": "medium",
+      "tema": "escuro",
+      "descricao": "Alimento com 0 g nos três macros: o detalhe não mostra a distribuição das calorias",
+      "roteiro": "alimentos-detalhe-sem-macros",
+      "dados": "app com adaptadores simulados",
+      "sha": "bd7dccff5",
+      "capturado_em": "2026-12-25T09:17:43",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-alimentos-detalhe-sem-macros-medium-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "Alimentos",
+      "estado": "detalheFamilia",
+      "rfs": [
+        "RF-ALI-ALIMENTO-014"
+      ],
+      "criterios": [
+        "RF-ALI-ALIMENTO-014:C02"
+      ],
+      "tamanho": "medium",
+      "tema": "claro",
+      "descricao": "Alimento com 0 g nos três macros: o detalhe não mostra a distribuição das calorias",
+      "roteiro": "alimentos-detalhe-sem-macros",
+      "dados": "app com adaptadores simulados",
+      "sha": "bd7dccff5",
+      "capturado_em": "2026-12-25T09:17:43",
+      "origem": "roborazzi"
+    },
+    {
       "arquivo": "and-alimentos-excluir-compact-escuro-nativo.png",
       "tipo": "imagem",
       "plataforma": "and",
@@ -6452,8 +6620,8 @@
       "descricao": "Cardápio aprovado",
       "roteiro": "cardapio-aprovado",
       "dados": "app com adaptadores simulados",
-      "sha": "c524c2a18",
-      "capturado_em": "2026-12-25T09:23:27",
+      "sha": "082ff5bc2",
+      "capturado_em": "2026-12-25T09:42:00",
       "origem": "roborazzi"
     },
     {
@@ -6475,8 +6643,8 @@
       "descricao": "Cardápio aprovado",
       "roteiro": "cardapio-aprovado",
       "dados": "app com adaptadores simulados",
-      "sha": "c524c2a18",
-      "capturado_em": "2026-12-25T09:23:27",
+      "sha": "082ff5bc2",
+      "capturado_em": "2026-12-25T09:42:00",
       "origem": "roborazzi"
     },
     {
@@ -6498,8 +6666,8 @@
       "descricao": "Cardápio aprovado",
       "roteiro": "cardapio-aprovado",
       "dados": "app com adaptadores simulados",
-      "sha": "c524c2a18",
-      "capturado_em": "2026-12-25T09:23:27",
+      "sha": "082ff5bc2",
+      "capturado_em": "2026-12-25T09:42:00",
       "origem": "roborazzi"
     },
     {
@@ -6521,8 +6689,8 @@
       "descricao": "Cardápio aprovado",
       "roteiro": "cardapio-aprovado",
       "dados": "app com adaptadores simulados",
-      "sha": "c524c2a18",
-      "capturado_em": "2026-12-25T09:23:27",
+      "sha": "082ff5bc2",
+      "capturado_em": "2026-12-25T09:42:01",
       "origem": "roborazzi"
     },
     {
@@ -6544,8 +6712,8 @@
       "descricao": "Cardápio aprovado",
       "roteiro": "cardapio-aprovado",
       "dados": "app com adaptadores simulados",
-      "sha": "c524c2a18",
-      "capturado_em": "2026-12-25T09:23:27",
+      "sha": "082ff5bc2",
+      "capturado_em": "2026-12-25T09:42:01",
       "origem": "roborazzi"
     },
     {
@@ -6567,8 +6735,8 @@
       "descricao": "Cardápio aprovado",
       "roteiro": "cardapio-aprovado",
       "dados": "app com adaptadores simulados",
-      "sha": "c524c2a18",
-      "capturado_em": "2026-12-25T09:23:27",
+      "sha": "082ff5bc2",
+      "capturado_em": "2026-12-25T09:42:01",
       "origem": "roborazzi"
     },
     {
@@ -6588,8 +6756,8 @@
       "descricao": "Aprovar o cardápio",
       "roteiro": "cardapio-aprovar",
       "dados": "app com adaptadores simulados",
-      "sha": "c524c2a18",
-      "capturado_em": "2026-12-25T09:23:27",
+      "sha": "082ff5bc2",
+      "capturado_em": "2026-12-25T09:42:01",
       "origem": "roborazzi"
     },
     {
@@ -6609,8 +6777,8 @@
       "descricao": "Aprovar o cardápio",
       "roteiro": "cardapio-aprovar",
       "dados": "app com adaptadores simulados",
-      "sha": "c524c2a18",
-      "capturado_em": "2026-12-25T09:23:28",
+      "sha": "082ff5bc2",
+      "capturado_em": "2026-12-25T09:42:01",
       "origem": "roborazzi"
     },
     {
@@ -6630,8 +6798,8 @@
       "descricao": "Aprovar o cardápio",
       "roteiro": "cardapio-aprovar",
       "dados": "app com adaptadores simulados",
-      "sha": "c524c2a18",
-      "capturado_em": "2026-12-25T09:23:28",
+      "sha": "082ff5bc2",
+      "capturado_em": "2026-12-25T09:42:01",
       "origem": "roborazzi"
     },
     {
@@ -6651,8 +6819,8 @@
       "descricao": "Aprovar o cardápio",
       "roteiro": "cardapio-aprovar",
       "dados": "app com adaptadores simulados",
-      "sha": "c524c2a18",
-      "capturado_em": "2026-12-25T09:23:28",
+      "sha": "082ff5bc2",
+      "capturado_em": "2026-12-25T09:42:01",
       "origem": "roborazzi"
     },
     {
@@ -6672,8 +6840,8 @@
       "descricao": "Aprovar o cardápio",
       "roteiro": "cardapio-aprovar",
       "dados": "app com adaptadores simulados",
-      "sha": "c524c2a18",
-      "capturado_em": "2026-12-25T09:23:28",
+      "sha": "082ff5bc2",
+      "capturado_em": "2026-12-25T09:42:01",
       "origem": "roborazzi"
     },
     {
@@ -6693,8 +6861,8 @@
       "descricao": "Aprovar o cardápio",
       "roteiro": "cardapio-aprovar",
       "dados": "app com adaptadores simulados",
-      "sha": "c524c2a18",
-      "capturado_em": "2026-12-25T09:23:28",
+      "sha": "082ff5bc2",
+      "capturado_em": "2026-12-25T09:42:01",
       "origem": "roborazzi"
     },
     {
@@ -6717,8 +6885,8 @@
       "descricao": "Avisos do cardápio, com a pilha aberta",
       "roteiro": "cardapio-avisos",
       "dados": "app com adaptadores simulados",
-      "sha": "c524c2a18",
-      "capturado_em": "2026-12-25T09:23:28",
+      "sha": "082ff5bc2",
+      "capturado_em": "2026-12-25T09:42:01",
       "origem": "roborazzi"
     },
     {
@@ -6741,8 +6909,8 @@
       "descricao": "Avisos do cardápio, com a pilha aberta",
       "roteiro": "cardapio-avisos",
       "dados": "app com adaptadores simulados",
-      "sha": "c524c2a18",
-      "capturado_em": "2026-12-25T09:23:28",
+      "sha": "082ff5bc2",
+      "capturado_em": "2026-12-25T09:42:01",
       "origem": "roborazzi"
     },
     {
@@ -6765,8 +6933,8 @@
       "descricao": "Avisos do cardápio, com a pilha aberta",
       "roteiro": "cardapio-avisos",
       "dados": "app com adaptadores simulados",
-      "sha": "c524c2a18",
-      "capturado_em": "2026-12-25T09:23:28",
+      "sha": "082ff5bc2",
+      "capturado_em": "2026-12-25T09:42:01",
       "origem": "roborazzi"
     },
     {
@@ -6789,8 +6957,8 @@
       "descricao": "Avisos do cardápio, com a pilha aberta",
       "roteiro": "cardapio-avisos",
       "dados": "app com adaptadores simulados",
-      "sha": "c524c2a18",
-      "capturado_em": "2026-12-25T09:23:28",
+      "sha": "082ff5bc2",
+      "capturado_em": "2026-12-25T09:42:01",
       "origem": "roborazzi"
     },
     {
@@ -6813,8 +6981,8 @@
       "descricao": "Avisos do cardápio, com a pilha aberta",
       "roteiro": "cardapio-avisos",
       "dados": "app com adaptadores simulados",
-      "sha": "c524c2a18",
-      "capturado_em": "2026-12-25T09:23:28",
+      "sha": "082ff5bc2",
+      "capturado_em": "2026-12-25T09:42:01",
       "origem": "roborazzi"
     },
     {
@@ -6837,8 +7005,8 @@
       "descricao": "Avisos do cardápio, com a pilha aberta",
       "roteiro": "cardapio-avisos",
       "dados": "app com adaptadores simulados",
-      "sha": "c524c2a18",
-      "capturado_em": "2026-12-25T09:23:28",
+      "sha": "082ff5bc2",
+      "capturado_em": "2026-12-25T09:42:01",
       "origem": "roborazzi"
     },
     {
@@ -6858,8 +7026,8 @@
       "descricao": "Repetir uma refeição em outros dias",
       "roteiro": "cardapio-duplicar-refeicao",
       "dados": "app com adaptadores simulados",
-      "sha": "c524c2a18",
-      "capturado_em": "2026-12-25T09:23:28",
+      "sha": "082ff5bc2",
+      "capturado_em": "2026-12-25T09:42:01",
       "origem": "roborazzi"
     },
     {
@@ -6879,8 +7047,8 @@
       "descricao": "Repetir uma refeição em outros dias",
       "roteiro": "cardapio-duplicar-refeicao",
       "dados": "app com adaptadores simulados",
-      "sha": "c524c2a18",
-      "capturado_em": "2026-12-25T09:23:28",
+      "sha": "082ff5bc2",
+      "capturado_em": "2026-12-25T09:42:01",
       "origem": "roborazzi"
     },
     {
@@ -6900,8 +7068,8 @@
       "descricao": "Repetir uma refeição em outros dias",
       "roteiro": "cardapio-duplicar-refeicao",
       "dados": "app com adaptadores simulados",
-      "sha": "c524c2a18",
-      "capturado_em": "2026-12-25T09:23:28",
+      "sha": "082ff5bc2",
+      "capturado_em": "2026-12-25T09:42:01",
       "origem": "roborazzi"
     },
     {
@@ -6921,8 +7089,8 @@
       "descricao": "Repetir uma refeição em outros dias",
       "roteiro": "cardapio-duplicar-refeicao",
       "dados": "app com adaptadores simulados",
-      "sha": "c524c2a18",
-      "capturado_em": "2026-12-25T09:23:28",
+      "sha": "082ff5bc2",
+      "capturado_em": "2026-12-25T09:42:01",
       "origem": "roborazzi"
     },
     {
@@ -6942,8 +7110,8 @@
       "descricao": "Repetir uma refeição em outros dias",
       "roteiro": "cardapio-duplicar-refeicao",
       "dados": "app com adaptadores simulados",
-      "sha": "c524c2a18",
-      "capturado_em": "2026-12-25T09:23:28",
+      "sha": "082ff5bc2",
+      "capturado_em": "2026-12-25T09:42:01",
       "origem": "roborazzi"
     },
     {
@@ -6963,8 +7131,8 @@
       "descricao": "Repetir uma refeição em outros dias",
       "roteiro": "cardapio-duplicar-refeicao",
       "dados": "app com adaptadores simulados",
-      "sha": "c524c2a18",
-      "capturado_em": "2026-12-25T09:23:28",
+      "sha": "082ff5bc2",
+      "capturado_em": "2026-12-25T09:42:01",
       "origem": "roborazzi"
     },
     {
@@ -6984,8 +7152,8 @@
       "descricao": "Repetir uma semana anterior",
       "roteiro": "cardapio-duplicar-semana",
       "dados": "app com adaptadores simulados",
-      "sha": "c524c2a18",
-      "capturado_em": "2026-12-25T09:23:28",
+      "sha": "082ff5bc2",
+      "capturado_em": "2026-12-25T09:42:01",
       "origem": "roborazzi"
     },
     {
@@ -7005,8 +7173,8 @@
       "descricao": "Repetir uma semana anterior",
       "roteiro": "cardapio-duplicar-semana",
       "dados": "app com adaptadores simulados",
-      "sha": "c524c2a18",
-      "capturado_em": "2026-12-25T09:23:28",
+      "sha": "082ff5bc2",
+      "capturado_em": "2026-12-25T09:42:01",
       "origem": "roborazzi"
     },
     {
@@ -7026,8 +7194,8 @@
       "descricao": "Repetir uma semana anterior",
       "roteiro": "cardapio-duplicar-semana",
       "dados": "app com adaptadores simulados",
-      "sha": "c524c2a18",
-      "capturado_em": "2026-12-25T09:23:28",
+      "sha": "082ff5bc2",
+      "capturado_em": "2026-12-25T09:42:01",
       "origem": "roborazzi"
     },
     {
@@ -7047,8 +7215,8 @@
       "descricao": "Repetir uma semana anterior",
       "roteiro": "cardapio-duplicar-semana",
       "dados": "app com adaptadores simulados",
-      "sha": "c524c2a18",
-      "capturado_em": "2026-12-25T09:23:28",
+      "sha": "082ff5bc2",
+      "capturado_em": "2026-12-25T09:42:02",
       "origem": "roborazzi"
     },
     {
@@ -7068,8 +7236,8 @@
       "descricao": "Repetir uma semana anterior",
       "roteiro": "cardapio-duplicar-semana",
       "dados": "app com adaptadores simulados",
-      "sha": "c524c2a18",
-      "capturado_em": "2026-12-25T09:23:28",
+      "sha": "082ff5bc2",
+      "capturado_em": "2026-12-25T09:42:02",
       "origem": "roborazzi"
     },
     {
@@ -7089,8 +7257,8 @@
       "descricao": "Repetir uma semana anterior",
       "roteiro": "cardapio-duplicar-semana",
       "dados": "app com adaptadores simulados",
-      "sha": "c524c2a18",
-      "capturado_em": "2026-12-25T09:23:28",
+      "sha": "082ff5bc2",
+      "capturado_em": "2026-12-25T09:42:02",
       "origem": "roborazzi"
     },
     {
@@ -7110,8 +7278,8 @@
       "descricao": "Gerando",
       "roteiro": "cardapio-gerando",
       "dados": "app com adaptadores simulados",
-      "sha": "c524c2a18",
-      "capturado_em": "2026-12-25T09:23:28",
+      "sha": "082ff5bc2",
+      "capturado_em": "2026-12-25T09:42:02",
       "origem": "roborazzi"
     },
     {
@@ -7131,8 +7299,8 @@
       "descricao": "Gerando",
       "roteiro": "cardapio-gerando",
       "dados": "app com adaptadores simulados",
-      "sha": "c524c2a18",
-      "capturado_em": "2026-12-25T09:23:28",
+      "sha": "082ff5bc2",
+      "capturado_em": "2026-12-25T09:42:02",
       "origem": "roborazzi"
     },
     {
@@ -7152,8 +7320,8 @@
       "descricao": "Gerando",
       "roteiro": "cardapio-gerando",
       "dados": "app com adaptadores simulados",
-      "sha": "c524c2a18",
-      "capturado_em": "2026-12-25T09:23:28",
+      "sha": "082ff5bc2",
+      "capturado_em": "2026-12-25T09:42:02",
       "origem": "roborazzi"
     },
     {
@@ -7173,8 +7341,8 @@
       "descricao": "Gerando",
       "roteiro": "cardapio-gerando",
       "dados": "app com adaptadores simulados",
-      "sha": "c524c2a18",
-      "capturado_em": "2026-12-25T09:23:28",
+      "sha": "082ff5bc2",
+      "capturado_em": "2026-12-25T09:42:02",
       "origem": "roborazzi"
     },
     {
@@ -7194,8 +7362,8 @@
       "descricao": "Gerando",
       "roteiro": "cardapio-gerando",
       "dados": "app com adaptadores simulados",
-      "sha": "c524c2a18",
-      "capturado_em": "2026-12-25T09:23:28",
+      "sha": "082ff5bc2",
+      "capturado_em": "2026-12-25T09:42:02",
       "origem": "roborazzi"
     },
     {
@@ -7215,8 +7383,8 @@
       "descricao": "Gerando",
       "roteiro": "cardapio-gerando",
       "dados": "app com adaptadores simulados",
-      "sha": "c524c2a18",
-      "capturado_em": "2026-12-25T09:23:28",
+      "sha": "082ff5bc2",
+      "capturado_em": "2026-12-25T09:42:02",
       "origem": "roborazzi"
     },
     {
@@ -7242,8 +7410,8 @@
       "descricao": "Gerar e substituir o rascunho",
       "roteiro": "cardapio-gerar",
       "dados": "app com adaptadores simulados",
-      "sha": "c524c2a18",
-      "capturado_em": "2026-12-25T09:23:28",
+      "sha": "082ff5bc2",
+      "capturado_em": "2026-12-25T09:42:02",
       "origem": "roborazzi"
     },
     {
@@ -7269,8 +7437,8 @@
       "descricao": "Gerar e substituir o rascunho",
       "roteiro": "cardapio-gerar",
       "dados": "app com adaptadores simulados",
-      "sha": "c524c2a18",
-      "capturado_em": "2026-12-25T09:23:28",
+      "sha": "082ff5bc2",
+      "capturado_em": "2026-12-25T09:42:02",
       "origem": "roborazzi"
     },
     {
@@ -7296,8 +7464,8 @@
       "descricao": "Gerar e substituir o rascunho",
       "roteiro": "cardapio-gerar",
       "dados": "app com adaptadores simulados",
-      "sha": "c524c2a18",
-      "capturado_em": "2026-12-25T09:23:29",
+      "sha": "082ff5bc2",
+      "capturado_em": "2026-12-25T09:42:02",
       "origem": "roborazzi"
     },
     {
@@ -7323,8 +7491,8 @@
       "descricao": "Gerar e substituir o rascunho",
       "roteiro": "cardapio-gerar",
       "dados": "app com adaptadores simulados",
-      "sha": "c524c2a18",
-      "capturado_em": "2026-12-25T09:23:29",
+      "sha": "082ff5bc2",
+      "capturado_em": "2026-12-25T09:42:02",
       "origem": "roborazzi"
     },
     {
@@ -7350,8 +7518,8 @@
       "descricao": "Gerar e substituir o rascunho",
       "roteiro": "cardapio-gerar",
       "dados": "app com adaptadores simulados",
-      "sha": "c524c2a18",
-      "capturado_em": "2026-12-25T09:23:29",
+      "sha": "082ff5bc2",
+      "capturado_em": "2026-12-25T09:42:02",
       "origem": "roborazzi"
     },
     {
@@ -7377,8 +7545,8 @@
       "descricao": "Gerar e substituir o rascunho",
       "roteiro": "cardapio-gerar",
       "dados": "app com adaptadores simulados",
-      "sha": "c524c2a18",
-      "capturado_em": "2026-12-25T09:23:29",
+      "sha": "082ff5bc2",
+      "capturado_em": "2026-12-25T09:42:02",
       "origem": "roborazzi"
     },
     {
@@ -7398,8 +7566,8 @@
       "descricao": "Guia de primeiro uso do cardápio",
       "roteiro": "cardapio-guia",
       "dados": "app com adaptadores simulados",
-      "sha": "c524c2a18",
-      "capturado_em": "2026-12-25T09:23:29",
+      "sha": "082ff5bc2",
+      "capturado_em": "2026-12-25T09:42:02",
       "origem": "roborazzi"
     },
     {
@@ -7419,8 +7587,8 @@
       "descricao": "Guia de primeiro uso do cardápio",
       "roteiro": "cardapio-guia",
       "dados": "app com adaptadores simulados",
-      "sha": "c524c2a18",
-      "capturado_em": "2026-12-25T09:23:29",
+      "sha": "082ff5bc2",
+      "capturado_em": "2026-12-25T09:42:02",
       "origem": "roborazzi"
     },
     {
@@ -7440,8 +7608,8 @@
       "descricao": "Guia de primeiro uso do cardápio",
       "roteiro": "cardapio-guia",
       "dados": "app com adaptadores simulados",
-      "sha": "c524c2a18",
-      "capturado_em": "2026-12-25T09:23:29",
+      "sha": "082ff5bc2",
+      "capturado_em": "2026-12-25T09:42:02",
       "origem": "roborazzi"
     },
     {
@@ -7461,8 +7629,8 @@
       "descricao": "Guia de primeiro uso do cardápio",
       "roteiro": "cardapio-guia",
       "dados": "app com adaptadores simulados",
-      "sha": "c524c2a18",
-      "capturado_em": "2026-12-25T09:23:29",
+      "sha": "082ff5bc2",
+      "capturado_em": "2026-12-25T09:42:02",
       "origem": "roborazzi"
     },
     {
@@ -7482,8 +7650,8 @@
       "descricao": "Guia de primeiro uso do cardápio",
       "roteiro": "cardapio-guia",
       "dados": "app com adaptadores simulados",
-      "sha": "c524c2a18",
-      "capturado_em": "2026-12-25T09:23:29",
+      "sha": "082ff5bc2",
+      "capturado_em": "2026-12-25T09:42:02",
       "origem": "roborazzi"
     },
     {
@@ -7503,8 +7671,8 @@
       "descricao": "Guia de primeiro uso do cardápio",
       "roteiro": "cardapio-guia",
       "dados": "app com adaptadores simulados",
-      "sha": "c524c2a18",
-      "capturado_em": "2026-12-25T09:23:29",
+      "sha": "082ff5bc2",
+      "capturado_em": "2026-12-25T09:42:02",
       "origem": "roborazzi"
     },
     {
@@ -7524,8 +7692,8 @@
       "descricao": "Cardápio de hoje e amanhã",
       "roteiro": "cardapio-hoje",
       "dados": "app com adaptadores simulados",
-      "sha": "c524c2a18",
-      "capturado_em": "2026-12-25T09:23:29",
+      "sha": "082ff5bc2",
+      "capturado_em": "2026-12-25T09:42:02",
       "origem": "roborazzi"
     },
     {
@@ -7545,8 +7713,8 @@
       "descricao": "Cardápio de hoje e amanhã",
       "roteiro": "cardapio-hoje",
       "dados": "app com adaptadores simulados",
-      "sha": "c524c2a18",
-      "capturado_em": "2026-12-25T09:23:29",
+      "sha": "082ff5bc2",
+      "capturado_em": "2026-12-25T09:42:02",
       "origem": "roborazzi"
     },
     {
@@ -7566,8 +7734,8 @@
       "descricao": "Cardápio de hoje e amanhã",
       "roteiro": "cardapio-hoje",
       "dados": "app com adaptadores simulados",
-      "sha": "c524c2a18",
-      "capturado_em": "2026-12-25T09:23:29",
+      "sha": "082ff5bc2",
+      "capturado_em": "2026-12-25T09:42:02",
       "origem": "roborazzi"
     },
     {
@@ -7587,8 +7755,8 @@
       "descricao": "Cardápio de hoje e amanhã",
       "roteiro": "cardapio-hoje",
       "dados": "app com adaptadores simulados",
-      "sha": "c524c2a18",
-      "capturado_em": "2026-12-25T09:23:29",
+      "sha": "082ff5bc2",
+      "capturado_em": "2026-12-25T09:42:02",
       "origem": "roborazzi"
     },
     {
@@ -7608,8 +7776,8 @@
       "descricao": "Cardápio de hoje e amanhã",
       "roteiro": "cardapio-hoje",
       "dados": "app com adaptadores simulados",
-      "sha": "c524c2a18",
-      "capturado_em": "2026-12-25T09:23:29",
+      "sha": "082ff5bc2",
+      "capturado_em": "2026-12-25T09:42:02",
       "origem": "roborazzi"
     },
     {
@@ -7629,8 +7797,8 @@
       "descricao": "Cardápio de hoje e amanhã",
       "roteiro": "cardapio-hoje",
       "dados": "app com adaptadores simulados",
-      "sha": "c524c2a18",
-      "capturado_em": "2026-12-25T09:23:29",
+      "sha": "082ff5bc2",
+      "capturado_em": "2026-12-25T09:42:03",
       "origem": "roborazzi"
     },
     {
@@ -7652,8 +7820,8 @@
       "descricao": "Rascunho para aprovar",
       "roteiro": "cardapio-rascunho",
       "dados": "app com adaptadores simulados",
-      "sha": "c524c2a18",
-      "capturado_em": "2026-12-25T09:23:29",
+      "sha": "082ff5bc2",
+      "capturado_em": "2026-12-25T09:42:03",
       "origem": "roborazzi"
     },
     {
@@ -7675,8 +7843,8 @@
       "descricao": "Rascunho para aprovar",
       "roteiro": "cardapio-rascunho",
       "dados": "app com adaptadores simulados",
-      "sha": "c524c2a18",
-      "capturado_em": "2026-12-25T09:23:29",
+      "sha": "082ff5bc2",
+      "capturado_em": "2026-12-25T09:42:03",
       "origem": "roborazzi"
     },
     {
@@ -7698,8 +7866,8 @@
       "descricao": "Rascunho para aprovar",
       "roteiro": "cardapio-rascunho",
       "dados": "app com adaptadores simulados",
-      "sha": "c524c2a18",
-      "capturado_em": "2026-12-25T09:23:29",
+      "sha": "082ff5bc2",
+      "capturado_em": "2026-12-25T09:42:03",
       "origem": "roborazzi"
     },
     {
@@ -7721,8 +7889,8 @@
       "descricao": "Rascunho para aprovar",
       "roteiro": "cardapio-rascunho",
       "dados": "app com adaptadores simulados",
-      "sha": "c524c2a18",
-      "capturado_em": "2026-12-25T09:23:29",
+      "sha": "082ff5bc2",
+      "capturado_em": "2026-12-25T09:42:03",
       "origem": "roborazzi"
     },
     {
@@ -7744,8 +7912,8 @@
       "descricao": "Rascunho para aprovar",
       "roteiro": "cardapio-rascunho",
       "dados": "app com adaptadores simulados",
-      "sha": "c524c2a18",
-      "capturado_em": "2026-12-25T09:23:29",
+      "sha": "082ff5bc2",
+      "capturado_em": "2026-12-25T09:42:03",
       "origem": "roborazzi"
     },
     {
@@ -7767,8 +7935,8 @@
       "descricao": "Rascunho para aprovar",
       "roteiro": "cardapio-rascunho",
       "dados": "app com adaptadores simulados",
-      "sha": "c524c2a18",
-      "capturado_em": "2026-12-25T09:23:29",
+      "sha": "082ff5bc2",
+      "capturado_em": "2026-12-25T09:42:03",
       "origem": "roborazzi"
     },
     {
@@ -7791,8 +7959,8 @@
       "descricao": "Ajustar uma refeição, restrição de quem come",
       "roteiro": "cardapio-refeicao",
       "dados": "app com adaptadores simulados",
-      "sha": "c524c2a18",
-      "capturado_em": "2026-12-25T09:23:29",
+      "sha": "082ff5bc2",
+      "capturado_em": "2026-12-25T09:42:03",
       "origem": "roborazzi"
     },
     {
@@ -7815,8 +7983,8 @@
       "descricao": "Ajustar uma refeição, restrição de quem come",
       "roteiro": "cardapio-refeicao",
       "dados": "app com adaptadores simulados",
-      "sha": "c524c2a18",
-      "capturado_em": "2026-12-25T09:23:29",
+      "sha": "082ff5bc2",
+      "capturado_em": "2026-12-25T09:42:03",
       "origem": "roborazzi"
     },
     {
@@ -7839,8 +8007,8 @@
       "descricao": "Ajustar uma refeição, restrição de quem come",
       "roteiro": "cardapio-refeicao",
       "dados": "app com adaptadores simulados",
-      "sha": "c524c2a18",
-      "capturado_em": "2026-12-25T09:23:29",
+      "sha": "082ff5bc2",
+      "capturado_em": "2026-12-25T09:42:03",
       "origem": "roborazzi"
     },
     {
@@ -7863,8 +8031,8 @@
       "descricao": "Ajustar uma refeição, restrição de quem come",
       "roteiro": "cardapio-refeicao",
       "dados": "app com adaptadores simulados",
-      "sha": "c524c2a18",
-      "capturado_em": "2026-12-25T09:23:29",
+      "sha": "082ff5bc2",
+      "capturado_em": "2026-12-25T09:42:03",
       "origem": "roborazzi"
     },
     {
@@ -7887,8 +8055,8 @@
       "descricao": "Ajustar uma refeição, restrição de quem come",
       "roteiro": "cardapio-refeicao",
       "dados": "app com adaptadores simulados",
-      "sha": "c524c2a18",
-      "capturado_em": "2026-12-25T09:23:29",
+      "sha": "082ff5bc2",
+      "capturado_em": "2026-12-25T09:42:03",
       "origem": "roborazzi"
     },
     {
@@ -7911,8 +8079,8 @@
       "descricao": "Ajustar uma refeição, restrição de quem come",
       "roteiro": "cardapio-refeicao",
       "dados": "app com adaptadores simulados",
-      "sha": "c524c2a18",
-      "capturado_em": "2026-12-25T09:23:29",
+      "sha": "082ff5bc2",
+      "capturado_em": "2026-12-25T09:42:03",
       "origem": "roborazzi"
     },
     {
@@ -7940,8 +8108,8 @@
       "descricao": "Semana aprovada com a cobertura das metas",
       "roteiro": "cardapio-semana",
       "dados": "app com adaptadores simulados",
-      "sha": "c524c2a18",
-      "capturado_em": "2026-12-25T09:23:30",
+      "sha": "082ff5bc2",
+      "capturado_em": "2026-12-25T09:42:03",
       "origem": "roborazzi"
     },
     {
@@ -7969,8 +8137,8 @@
       "descricao": "Semana aprovada com a cobertura das metas",
       "roteiro": "cardapio-semana",
       "dados": "app com adaptadores simulados",
-      "sha": "c524c2a18",
-      "capturado_em": "2026-12-25T09:23:30",
+      "sha": "082ff5bc2",
+      "capturado_em": "2026-12-25T09:42:03",
       "origem": "roborazzi"
     },
     {
@@ -7998,8 +8166,8 @@
       "descricao": "Semana aprovada com a cobertura das metas",
       "roteiro": "cardapio-semana",
       "dados": "app com adaptadores simulados",
-      "sha": "c524c2a18",
-      "capturado_em": "2026-12-25T09:23:30",
+      "sha": "082ff5bc2",
+      "capturado_em": "2026-12-25T09:42:03",
       "origem": "roborazzi"
     },
     {
@@ -8027,8 +8195,8 @@
       "descricao": "Semana aprovada com a cobertura das metas",
       "roteiro": "cardapio-semana",
       "dados": "app com adaptadores simulados",
-      "sha": "c524c2a18",
-      "capturado_em": "2026-12-25T09:23:30",
+      "sha": "082ff5bc2",
+      "capturado_em": "2026-12-25T09:42:03",
       "origem": "roborazzi"
     },
     {
@@ -8056,8 +8224,8 @@
       "descricao": "Semana aprovada com a cobertura das metas",
       "roteiro": "cardapio-semana",
       "dados": "app com adaptadores simulados",
-      "sha": "c524c2a18",
-      "capturado_em": "2026-12-25T09:23:30",
+      "sha": "082ff5bc2",
+      "capturado_em": "2026-12-25T09:42:03",
       "origem": "roborazzi"
     },
     {
@@ -8085,8 +8253,8 @@
       "descricao": "Semana aprovada com a cobertura das metas",
       "roteiro": "cardapio-semana",
       "dados": "app com adaptadores simulados",
-      "sha": "c524c2a18",
-      "capturado_em": "2026-12-25T09:23:30",
+      "sha": "082ff5bc2",
+      "capturado_em": "2026-12-25T09:42:03",
       "origem": "roborazzi"
     },
     {
@@ -8106,8 +8274,8 @@
       "descricao": "Semana passada, só consulta",
       "roteiro": "cardapio-semana-passada",
       "dados": "app com adaptadores simulados",
-      "sha": "c524c2a18",
-      "capturado_em": "2026-12-25T09:23:30",
+      "sha": "082ff5bc2",
+      "capturado_em": "2026-12-25T09:42:03",
       "origem": "roborazzi"
     },
     {
@@ -8127,8 +8295,8 @@
       "descricao": "Semana passada, só consulta",
       "roteiro": "cardapio-semana-passada",
       "dados": "app com adaptadores simulados",
-      "sha": "c524c2a18",
-      "capturado_em": "2026-12-25T09:23:30",
+      "sha": "082ff5bc2",
+      "capturado_em": "2026-12-25T09:42:03",
       "origem": "roborazzi"
     },
     {
@@ -8148,8 +8316,8 @@
       "descricao": "Semana passada, só consulta",
       "roteiro": "cardapio-semana-passada",
       "dados": "app com adaptadores simulados",
-      "sha": "c524c2a18",
-      "capturado_em": "2026-12-25T09:23:30",
+      "sha": "082ff5bc2",
+      "capturado_em": "2026-12-25T09:42:03",
       "origem": "roborazzi"
     },
     {
@@ -8169,8 +8337,8 @@
       "descricao": "Semana passada, só consulta",
       "roteiro": "cardapio-semana-passada",
       "dados": "app com adaptadores simulados",
-      "sha": "c524c2a18",
-      "capturado_em": "2026-12-25T09:23:30",
+      "sha": "082ff5bc2",
+      "capturado_em": "2026-12-25T09:42:03",
       "origem": "roborazzi"
     },
     {
@@ -8190,8 +8358,8 @@
       "descricao": "Semana passada, só consulta",
       "roteiro": "cardapio-semana-passada",
       "dados": "app com adaptadores simulados",
-      "sha": "c524c2a18",
-      "capturado_em": "2026-12-25T09:23:30",
+      "sha": "082ff5bc2",
+      "capturado_em": "2026-12-25T09:42:03",
       "origem": "roborazzi"
     },
     {
@@ -8211,8 +8379,8 @@
       "descricao": "Semana passada, só consulta",
       "roteiro": "cardapio-semana-passada",
       "dados": "app com adaptadores simulados",
-      "sha": "c524c2a18",
-      "capturado_em": "2026-12-25T09:23:30",
+      "sha": "082ff5bc2",
+      "capturado_em": "2026-12-25T09:42:03",
       "origem": "roborazzi"
     },
     {
@@ -8234,8 +8402,8 @@
       "descricao": "Semana sem cardápio",
       "roteiro": "cardapio-vazio",
       "dados": "app com adaptadores simulados",
-      "sha": "c524c2a18",
-      "capturado_em": "2026-12-25T09:23:30",
+      "sha": "082ff5bc2",
+      "capturado_em": "2026-12-25T09:42:03",
       "origem": "roborazzi"
     },
     {
@@ -8257,8 +8425,8 @@
       "descricao": "Semana sem cardápio",
       "roteiro": "cardapio-vazio",
       "dados": "app com adaptadores simulados",
-      "sha": "c524c2a18",
-      "capturado_em": "2026-12-25T09:23:30",
+      "sha": "082ff5bc2",
+      "capturado_em": "2026-12-25T09:42:03",
       "origem": "roborazzi"
     },
     {
@@ -8280,8 +8448,8 @@
       "descricao": "Semana sem cardápio",
       "roteiro": "cardapio-vazio",
       "dados": "app com adaptadores simulados",
-      "sha": "c524c2a18",
-      "capturado_em": "2026-12-25T09:23:30",
+      "sha": "082ff5bc2",
+      "capturado_em": "2026-12-25T09:42:03",
       "origem": "roborazzi"
     },
     {
@@ -8303,8 +8471,8 @@
       "descricao": "Semana sem cardápio",
       "roteiro": "cardapio-vazio",
       "dados": "app com adaptadores simulados",
-      "sha": "c524c2a18",
-      "capturado_em": "2026-12-25T09:23:30",
+      "sha": "082ff5bc2",
+      "capturado_em": "2026-12-25T09:42:04",
       "origem": "roborazzi"
     },
     {
@@ -8326,8 +8494,8 @@
       "descricao": "Semana sem cardápio",
       "roteiro": "cardapio-vazio",
       "dados": "app com adaptadores simulados",
-      "sha": "c524c2a18",
-      "capturado_em": "2026-12-25T09:23:30",
+      "sha": "082ff5bc2",
+      "capturado_em": "2026-12-25T09:42:04",
       "origem": "roborazzi"
     },
     {
@@ -8349,8 +8517,8 @@
       "descricao": "Semana sem cardápio",
       "roteiro": "cardapio-vazio",
       "dados": "app com adaptadores simulados",
-      "sha": "c524c2a18",
-      "capturado_em": "2026-12-25T09:23:30",
+      "sha": "082ff5bc2",
+      "capturado_em": "2026-12-25T09:42:04",
       "origem": "roborazzi"
     },
     {
@@ -13112,8 +13280,8 @@
       "descricao": "Meta sugerida ficou antiga",
       "roteiro": "meta-nutricional-antiga",
       "dados": "app com adaptadores simulados",
-      "sha": "c524c2a18",
-      "capturado_em": "2026-12-25T09:23:24",
+      "sha": "082ff5bc2",
+      "capturado_em": "2026-12-25T09:41:55",
       "origem": "roborazzi"
     },
     {
@@ -13133,8 +13301,8 @@
       "descricao": "Meta sugerida ficou antiga",
       "roteiro": "meta-nutricional-antiga",
       "dados": "app com adaptadores simulados",
-      "sha": "c524c2a18",
-      "capturado_em": "2026-12-25T09:23:24",
+      "sha": "082ff5bc2",
+      "capturado_em": "2026-12-25T09:41:55",
       "origem": "roborazzi"
     },
     {
@@ -13154,8 +13322,8 @@
       "descricao": "Meta sugerida ficou antiga",
       "roteiro": "meta-nutricional-antiga",
       "dados": "app com adaptadores simulados",
-      "sha": "c524c2a18",
-      "capturado_em": "2026-12-25T09:23:24",
+      "sha": "082ff5bc2",
+      "capturado_em": "2026-12-25T09:41:55",
       "origem": "roborazzi"
     },
     {
@@ -13175,8 +13343,8 @@
       "descricao": "Meta sugerida ficou antiga",
       "roteiro": "meta-nutricional-antiga",
       "dados": "app com adaptadores simulados",
-      "sha": "c524c2a18",
-      "capturado_em": "2026-12-25T09:23:24",
+      "sha": "082ff5bc2",
+      "capturado_em": "2026-12-25T09:41:55",
       "origem": "roborazzi"
     },
     {
@@ -13196,8 +13364,8 @@
       "descricao": "Meta sugerida ficou antiga",
       "roteiro": "meta-nutricional-antiga",
       "dados": "app com adaptadores simulados",
-      "sha": "c524c2a18",
-      "capturado_em": "2026-12-25T09:23:24",
+      "sha": "082ff5bc2",
+      "capturado_em": "2026-12-25T09:41:55",
       "origem": "roborazzi"
     },
     {
@@ -13217,8 +13385,8 @@
       "descricao": "Meta sugerida ficou antiga",
       "roteiro": "meta-nutricional-antiga",
       "dados": "app com adaptadores simulados",
-      "sha": "c524c2a18",
-      "capturado_em": "2026-12-25T09:23:24",
+      "sha": "082ff5bc2",
+      "capturado_em": "2026-12-25T09:41:55",
       "origem": "roborazzi"
     },
     {
@@ -13238,8 +13406,8 @@
       "descricao": "Meta sugerida ficou antiga",
       "roteiro": "meta-nutricional-antiga",
       "dados": "app com adaptadores simulados",
-      "sha": "c524c2a18",
-      "capturado_em": "2026-12-25T09:23:24",
+      "sha": "082ff5bc2",
+      "capturado_em": "2026-12-25T09:41:55",
       "origem": "roborazzi"
     },
     {
@@ -13259,8 +13427,8 @@
       "descricao": "Meta sugerida ficou antiga",
       "roteiro": "meta-nutricional-antiga",
       "dados": "app com adaptadores simulados",
-      "sha": "c524c2a18",
-      "capturado_em": "2026-12-25T09:23:24",
+      "sha": "082ff5bc2",
+      "capturado_em": "2026-12-25T09:41:55",
       "origem": "roborazzi"
     },
     {
@@ -13283,8 +13451,8 @@
       "descricao": "Meta do dependente",
       "roteiro": "meta-nutricional-dependente",
       "dados": "app com adaptadores simulados",
-      "sha": "c524c2a18",
-      "capturado_em": "2026-12-25T09:23:24",
+      "sha": "082ff5bc2",
+      "capturado_em": "2026-12-25T09:41:55",
       "origem": "roborazzi"
     },
     {
@@ -13307,8 +13475,8 @@
       "descricao": "Meta do dependente",
       "roteiro": "meta-nutricional-dependente",
       "dados": "app com adaptadores simulados",
-      "sha": "c524c2a18",
-      "capturado_em": "2026-12-25T09:23:24",
+      "sha": "082ff5bc2",
+      "capturado_em": "2026-12-25T09:41:55",
       "origem": "roborazzi"
     },
     {
@@ -13331,8 +13499,8 @@
       "descricao": "Meta do dependente",
       "roteiro": "meta-nutricional-dependente",
       "dados": "app com adaptadores simulados",
-      "sha": "c524c2a18",
-      "capturado_em": "2026-12-25T09:23:24",
+      "sha": "082ff5bc2",
+      "capturado_em": "2026-12-25T09:41:55",
       "origem": "roborazzi"
     },
     {
@@ -13355,8 +13523,8 @@
       "descricao": "Meta do dependente",
       "roteiro": "meta-nutricional-dependente",
       "dados": "app com adaptadores simulados",
-      "sha": "c524c2a18",
-      "capturado_em": "2026-12-25T09:23:24",
+      "sha": "082ff5bc2",
+      "capturado_em": "2026-12-25T09:41:55",
       "origem": "roborazzi"
     },
     {
@@ -13379,8 +13547,8 @@
       "descricao": "Meta do dependente",
       "roteiro": "meta-nutricional-dependente",
       "dados": "app com adaptadores simulados",
-      "sha": "c524c2a18",
-      "capturado_em": "2026-12-25T09:23:24",
+      "sha": "082ff5bc2",
+      "capturado_em": "2026-12-25T09:41:55",
       "origem": "roborazzi"
     },
     {
@@ -13403,8 +13571,8 @@
       "descricao": "Meta do dependente",
       "roteiro": "meta-nutricional-dependente",
       "dados": "app com adaptadores simulados",
-      "sha": "c524c2a18",
-      "capturado_em": "2026-12-25T09:23:24",
+      "sha": "082ff5bc2",
+      "capturado_em": "2026-12-25T09:41:55",
       "origem": "roborazzi"
     },
     {
@@ -13427,8 +13595,8 @@
       "descricao": "Meta do dependente",
       "roteiro": "meta-nutricional-dependente",
       "dados": "app com adaptadores simulados",
-      "sha": "c524c2a18",
-      "capturado_em": "2026-12-25T09:23:24",
+      "sha": "082ff5bc2",
+      "capturado_em": "2026-12-25T09:41:55",
       "origem": "roborazzi"
     },
     {
@@ -13451,8 +13619,176 @@
       "descricao": "Meta do dependente",
       "roteiro": "meta-nutricional-dependente",
       "dados": "app com adaptadores simulados",
-      "sha": "c524c2a18",
-      "capturado_em": "2026-12-25T09:23:24",
+      "sha": "082ff5bc2",
+      "capturado_em": "2026-12-25T09:41:56",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-meta-nutricional-dia-a-dia-compact-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "MetaNutricional",
+      "estado": "diaADia",
+      "rfs": [
+        "RF-ALI-MACRO-013"
+      ],
+      "criterios": [
+        "C01"
+      ],
+      "tamanho": "compact",
+      "tema": "escuro",
+      "descricao": "Alimentos do dia a dia, descontados da meta no cardápio",
+      "roteiro": "meta-nutricional-dia-a-dia",
+      "dados": "app com adaptadores simulados",
+      "sha": "082ff5bc2",
+      "capturado_em": "2026-12-25T09:41:56",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-meta-nutricional-dia-a-dia-compact-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "MetaNutricional",
+      "estado": "diaADia",
+      "rfs": [
+        "RF-ALI-MACRO-013"
+      ],
+      "criterios": [
+        "C01"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Alimentos do dia a dia, descontados da meta no cardápio",
+      "roteiro": "meta-nutricional-dia-a-dia",
+      "dados": "app com adaptadores simulados",
+      "sha": "082ff5bc2",
+      "capturado_em": "2026-12-25T09:41:56",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-meta-nutricional-dia-a-dia-expanded-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "MetaNutricional",
+      "estado": "diaADia",
+      "rfs": [
+        "RF-ALI-MACRO-013"
+      ],
+      "criterios": [
+        "C01"
+      ],
+      "tamanho": "expanded",
+      "tema": "escuro",
+      "descricao": "Alimentos do dia a dia, descontados da meta no cardápio",
+      "roteiro": "meta-nutricional-dia-a-dia",
+      "dados": "app com adaptadores simulados",
+      "sha": "082ff5bc2",
+      "capturado_em": "2026-12-25T09:41:56",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-meta-nutricional-dia-a-dia-expanded-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "MetaNutricional",
+      "estado": "diaADia",
+      "rfs": [
+        "RF-ALI-MACRO-013"
+      ],
+      "criterios": [
+        "C01"
+      ],
+      "tamanho": "expanded",
+      "tema": "claro",
+      "descricao": "Alimentos do dia a dia, descontados da meta no cardápio",
+      "roteiro": "meta-nutricional-dia-a-dia",
+      "dados": "app com adaptadores simulados",
+      "sha": "082ff5bc2",
+      "capturado_em": "2026-12-25T09:41:56",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-meta-nutricional-dia-a-dia-large-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "MetaNutricional",
+      "estado": "diaADia",
+      "rfs": [
+        "RF-ALI-MACRO-013"
+      ],
+      "criterios": [
+        "C01"
+      ],
+      "tamanho": "large",
+      "tema": "escuro",
+      "descricao": "Alimentos do dia a dia, descontados da meta no cardápio",
+      "roteiro": "meta-nutricional-dia-a-dia",
+      "dados": "app com adaptadores simulados",
+      "sha": "082ff5bc2",
+      "capturado_em": "2026-12-25T09:41:56",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-meta-nutricional-dia-a-dia-large-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "MetaNutricional",
+      "estado": "diaADia",
+      "rfs": [
+        "RF-ALI-MACRO-013"
+      ],
+      "criterios": [
+        "C01"
+      ],
+      "tamanho": "large",
+      "tema": "claro",
+      "descricao": "Alimentos do dia a dia, descontados da meta no cardápio",
+      "roteiro": "meta-nutricional-dia-a-dia",
+      "dados": "app com adaptadores simulados",
+      "sha": "082ff5bc2",
+      "capturado_em": "2026-12-25T09:41:56",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-meta-nutricional-dia-a-dia-medium-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "MetaNutricional",
+      "estado": "diaADia",
+      "rfs": [
+        "RF-ALI-MACRO-013"
+      ],
+      "criterios": [
+        "C01"
+      ],
+      "tamanho": "medium",
+      "tema": "escuro",
+      "descricao": "Alimentos do dia a dia, descontados da meta no cardápio",
+      "roteiro": "meta-nutricional-dia-a-dia",
+      "dados": "app com adaptadores simulados",
+      "sha": "082ff5bc2",
+      "capturado_em": "2026-12-25T09:41:56",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-meta-nutricional-dia-a-dia-medium-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "MetaNutricional",
+      "estado": "diaADia",
+      "rfs": [
+        "RF-ALI-MACRO-013"
+      ],
+      "criterios": [
+        "C01"
+      ],
+      "tamanho": "medium",
+      "tema": "claro",
+      "descricao": "Alimentos do dia a dia, descontados da meta no cardápio",
+      "roteiro": "meta-nutricional-dia-a-dia",
+      "dados": "app com adaptadores simulados",
+      "sha": "082ff5bc2",
+      "capturado_em": "2026-12-25T09:41:56",
       "origem": "roborazzi"
     },
     {
@@ -13474,8 +13810,8 @@
       "descricao": "Definir ou alterar em gramas",
       "roteiro": "meta-nutricional-gramas",
       "dados": "app com adaptadores simulados",
-      "sha": "c524c2a18",
-      "capturado_em": "2026-12-25T09:23:24",
+      "sha": "082ff5bc2",
+      "capturado_em": "2026-12-25T09:41:56",
       "origem": "roborazzi"
     },
     {
@@ -13497,8 +13833,8 @@
       "descricao": "Definir ou alterar em gramas",
       "roteiro": "meta-nutricional-gramas",
       "dados": "app com adaptadores simulados",
-      "sha": "c524c2a18",
-      "capturado_em": "2026-12-25T09:23:24",
+      "sha": "082ff5bc2",
+      "capturado_em": "2026-12-25T09:41:56",
       "origem": "roborazzi"
     },
     {
@@ -13520,8 +13856,8 @@
       "descricao": "Definir ou alterar em gramas",
       "roteiro": "meta-nutricional-gramas",
       "dados": "app com adaptadores simulados",
-      "sha": "c524c2a18",
-      "capturado_em": "2026-12-25T09:23:24",
+      "sha": "082ff5bc2",
+      "capturado_em": "2026-12-25T09:41:56",
       "origem": "roborazzi"
     },
     {
@@ -13543,8 +13879,8 @@
       "descricao": "Definir ou alterar em gramas",
       "roteiro": "meta-nutricional-gramas",
       "dados": "app com adaptadores simulados",
-      "sha": "c524c2a18",
-      "capturado_em": "2026-12-25T09:23:24",
+      "sha": "082ff5bc2",
+      "capturado_em": "2026-12-25T09:41:56",
       "origem": "roborazzi"
     },
     {
@@ -13566,8 +13902,8 @@
       "descricao": "Definir ou alterar em gramas",
       "roteiro": "meta-nutricional-gramas",
       "dados": "app com adaptadores simulados",
-      "sha": "c524c2a18",
-      "capturado_em": "2026-12-25T09:23:24",
+      "sha": "082ff5bc2",
+      "capturado_em": "2026-12-25T09:41:56",
       "origem": "roborazzi"
     },
     {
@@ -13589,8 +13925,8 @@
       "descricao": "Definir ou alterar em gramas",
       "roteiro": "meta-nutricional-gramas",
       "dados": "app com adaptadores simulados",
-      "sha": "c524c2a18",
-      "capturado_em": "2026-12-25T09:23:24",
+      "sha": "082ff5bc2",
+      "capturado_em": "2026-12-25T09:41:56",
       "origem": "roborazzi"
     },
     {
@@ -13612,8 +13948,8 @@
       "descricao": "Definir ou alterar em gramas",
       "roteiro": "meta-nutricional-gramas",
       "dados": "app com adaptadores simulados",
-      "sha": "c524c2a18",
-      "capturado_em": "2026-12-25T09:23:24",
+      "sha": "082ff5bc2",
+      "capturado_em": "2026-12-25T09:41:56",
       "origem": "roborazzi"
     },
     {
@@ -13635,8 +13971,8 @@
       "descricao": "Definir ou alterar em gramas",
       "roteiro": "meta-nutricional-gramas",
       "dados": "app com adaptadores simulados",
-      "sha": "c524c2a18",
-      "capturado_em": "2026-12-25T09:23:24",
+      "sha": "082ff5bc2",
+      "capturado_em": "2026-12-25T09:41:56",
       "origem": "roborazzi"
     },
     {
@@ -13656,8 +13992,8 @@
       "descricao": "Histórico de alterações",
       "roteiro": "meta-nutricional-historico",
       "dados": "app com adaptadores simulados",
-      "sha": "c524c2a18",
-      "capturado_em": "2026-12-25T09:23:24",
+      "sha": "082ff5bc2",
+      "capturado_em": "2026-12-25T09:41:56",
       "origem": "roborazzi"
     },
     {
@@ -13677,8 +14013,8 @@
       "descricao": "Histórico de alterações",
       "roteiro": "meta-nutricional-historico",
       "dados": "app com adaptadores simulados",
-      "sha": "c524c2a18",
-      "capturado_em": "2026-12-25T09:23:24",
+      "sha": "082ff5bc2",
+      "capturado_em": "2026-12-25T09:41:56",
       "origem": "roborazzi"
     },
     {
@@ -13698,8 +14034,8 @@
       "descricao": "Histórico de alterações",
       "roteiro": "meta-nutricional-historico",
       "dados": "app com adaptadores simulados",
-      "sha": "c524c2a18",
-      "capturado_em": "2026-12-25T09:23:24",
+      "sha": "082ff5bc2",
+      "capturado_em": "2026-12-25T09:41:56",
       "origem": "roborazzi"
     },
     {
@@ -13719,8 +14055,8 @@
       "descricao": "Histórico de alterações",
       "roteiro": "meta-nutricional-historico",
       "dados": "app com adaptadores simulados",
-      "sha": "c524c2a18",
-      "capturado_em": "2026-12-25T09:23:24",
+      "sha": "082ff5bc2",
+      "capturado_em": "2026-12-25T09:41:56",
       "origem": "roborazzi"
     },
     {
@@ -13740,8 +14076,8 @@
       "descricao": "Histórico de alterações",
       "roteiro": "meta-nutricional-historico",
       "dados": "app com adaptadores simulados",
-      "sha": "c524c2a18",
-      "capturado_em": "2026-12-25T09:23:24",
+      "sha": "082ff5bc2",
+      "capturado_em": "2026-12-25T09:41:56",
       "origem": "roborazzi"
     },
     {
@@ -13761,8 +14097,8 @@
       "descricao": "Histórico de alterações",
       "roteiro": "meta-nutricional-historico",
       "dados": "app com adaptadores simulados",
-      "sha": "c524c2a18",
-      "capturado_em": "2026-12-25T09:23:24",
+      "sha": "082ff5bc2",
+      "capturado_em": "2026-12-25T09:41:56",
       "origem": "roborazzi"
     },
     {
@@ -13782,8 +14118,8 @@
       "descricao": "Histórico de alterações",
       "roteiro": "meta-nutricional-historico",
       "dados": "app com adaptadores simulados",
-      "sha": "c524c2a18",
-      "capturado_em": "2026-12-25T09:23:24",
+      "sha": "082ff5bc2",
+      "capturado_em": "2026-12-25T09:41:56",
       "origem": "roborazzi"
     },
     {
@@ -13803,8 +14139,8 @@
       "descricao": "Histórico de alterações",
       "roteiro": "meta-nutricional-historico",
       "dados": "app com adaptadores simulados",
-      "sha": "c524c2a18",
-      "capturado_em": "2026-12-25T09:23:24",
+      "sha": "082ff5bc2",
+      "capturado_em": "2026-12-25T09:41:56",
       "origem": "roborazzi"
     },
     {
@@ -13825,8 +14161,8 @@
       "descricao": "Meta de outro adulto",
       "roteiro": "meta-nutricional-outro-adulto",
       "dados": "app com adaptadores simulados",
-      "sha": "c524c2a18",
-      "capturado_em": "2026-12-25T09:23:24",
+      "sha": "082ff5bc2",
+      "capturado_em": "2026-12-25T09:41:56",
       "origem": "roborazzi"
     },
     {
@@ -13847,8 +14183,8 @@
       "descricao": "Meta de outro adulto",
       "roteiro": "meta-nutricional-outro-adulto",
       "dados": "app com adaptadores simulados",
-      "sha": "c524c2a18",
-      "capturado_em": "2026-12-25T09:23:24",
+      "sha": "082ff5bc2",
+      "capturado_em": "2026-12-25T09:41:57",
       "origem": "roborazzi"
     },
     {
@@ -13869,8 +14205,8 @@
       "descricao": "Meta de outro adulto",
       "roteiro": "meta-nutricional-outro-adulto",
       "dados": "app com adaptadores simulados",
-      "sha": "c524c2a18",
-      "capturado_em": "2026-12-25T09:23:25",
+      "sha": "082ff5bc2",
+      "capturado_em": "2026-12-25T09:41:57",
       "origem": "roborazzi"
     },
     {
@@ -13891,8 +14227,8 @@
       "descricao": "Meta de outro adulto",
       "roteiro": "meta-nutricional-outro-adulto",
       "dados": "app com adaptadores simulados",
-      "sha": "c524c2a18",
-      "capturado_em": "2026-12-25T09:23:25",
+      "sha": "082ff5bc2",
+      "capturado_em": "2026-12-25T09:41:57",
       "origem": "roborazzi"
     },
     {
@@ -13913,8 +14249,8 @@
       "descricao": "Meta de outro adulto",
       "roteiro": "meta-nutricional-outro-adulto",
       "dados": "app com adaptadores simulados",
-      "sha": "c524c2a18",
-      "capturado_em": "2026-12-25T09:23:25",
+      "sha": "082ff5bc2",
+      "capturado_em": "2026-12-25T09:41:57",
       "origem": "roborazzi"
     },
     {
@@ -13935,8 +14271,8 @@
       "descricao": "Meta de outro adulto",
       "roteiro": "meta-nutricional-outro-adulto",
       "dados": "app com adaptadores simulados",
-      "sha": "c524c2a18",
-      "capturado_em": "2026-12-25T09:23:25",
+      "sha": "082ff5bc2",
+      "capturado_em": "2026-12-25T09:41:57",
       "origem": "roborazzi"
     },
     {
@@ -13957,8 +14293,8 @@
       "descricao": "Meta de outro adulto",
       "roteiro": "meta-nutricional-outro-adulto",
       "dados": "app com adaptadores simulados",
-      "sha": "c524c2a18",
-      "capturado_em": "2026-12-25T09:23:25",
+      "sha": "082ff5bc2",
+      "capturado_em": "2026-12-25T09:41:57",
       "origem": "roborazzi"
     },
     {
@@ -13979,8 +14315,8 @@
       "descricao": "Meta de outro adulto",
       "roteiro": "meta-nutricional-outro-adulto",
       "dados": "app com adaptadores simulados",
-      "sha": "c524c2a18",
-      "capturado_em": "2026-12-25T09:23:25",
+      "sha": "082ff5bc2",
+      "capturado_em": "2026-12-25T09:41:57",
       "origem": "roborazzi"
     },
     {
@@ -14005,8 +14341,8 @@
       "descricao": "Calorias e % com restaurar padrão",
       "roteiro": "meta-nutricional-percentual",
       "dados": "app com adaptadores simulados",
-      "sha": "c524c2a18",
-      "capturado_em": "2026-12-25T09:23:25",
+      "sha": "082ff5bc2",
+      "capturado_em": "2026-12-25T09:41:57",
       "origem": "roborazzi"
     },
     {
@@ -14031,8 +14367,8 @@
       "descricao": "Calorias e % com restaurar padrão",
       "roteiro": "meta-nutricional-percentual",
       "dados": "app com adaptadores simulados",
-      "sha": "c524c2a18",
-      "capturado_em": "2026-12-25T09:23:25",
+      "sha": "082ff5bc2",
+      "capturado_em": "2026-12-25T09:41:57",
       "origem": "roborazzi"
     },
     {
@@ -14057,8 +14393,8 @@
       "descricao": "Calorias e % com restaurar padrão",
       "roteiro": "meta-nutricional-percentual",
       "dados": "app com adaptadores simulados",
-      "sha": "c524c2a18",
-      "capturado_em": "2026-12-25T09:23:25",
+      "sha": "082ff5bc2",
+      "capturado_em": "2026-12-25T09:41:57",
       "origem": "roborazzi"
     },
     {
@@ -14083,8 +14419,8 @@
       "descricao": "Calorias e % com restaurar padrão",
       "roteiro": "meta-nutricional-percentual",
       "dados": "app com adaptadores simulados",
-      "sha": "c524c2a18",
-      "capturado_em": "2026-12-25T09:23:25",
+      "sha": "082ff5bc2",
+      "capturado_em": "2026-12-25T09:41:57",
       "origem": "roborazzi"
     },
     {
@@ -14109,8 +14445,8 @@
       "descricao": "Calorias e % com restaurar padrão",
       "roteiro": "meta-nutricional-percentual",
       "dados": "app com adaptadores simulados",
-      "sha": "c524c2a18",
-      "capturado_em": "2026-12-25T09:23:25",
+      "sha": "082ff5bc2",
+      "capturado_em": "2026-12-25T09:41:57",
       "origem": "roborazzi"
     },
     {
@@ -14135,8 +14471,8 @@
       "descricao": "Calorias e % com restaurar padrão",
       "roteiro": "meta-nutricional-percentual",
       "dados": "app com adaptadores simulados",
-      "sha": "c524c2a18",
-      "capturado_em": "2026-12-25T09:23:25",
+      "sha": "082ff5bc2",
+      "capturado_em": "2026-12-25T09:41:57",
       "origem": "roborazzi"
     },
     {
@@ -14161,8 +14497,8 @@
       "descricao": "Calorias e % com restaurar padrão",
       "roteiro": "meta-nutricional-percentual",
       "dados": "app com adaptadores simulados",
-      "sha": "c524c2a18",
-      "capturado_em": "2026-12-25T09:23:25",
+      "sha": "082ff5bc2",
+      "capturado_em": "2026-12-25T09:41:57",
       "origem": "roborazzi"
     },
     {
@@ -14187,8 +14523,8 @@
       "descricao": "Calorias e % com restaurar padrão",
       "roteiro": "meta-nutricional-percentual",
       "dados": "app com adaptadores simulados",
-      "sha": "c524c2a18",
-      "capturado_em": "2026-12-25T09:23:25",
+      "sha": "082ff5bc2",
+      "capturado_em": "2026-12-25T09:41:57",
       "origem": "roborazzi"
     },
     {
@@ -14208,8 +14544,8 @@
       "descricao": "Remover a meta",
       "roteiro": "meta-nutricional-remover",
       "dados": "app com adaptadores simulados",
-      "sha": "c524c2a18",
-      "capturado_em": "2026-12-25T09:23:25",
+      "sha": "082ff5bc2",
+      "capturado_em": "2026-12-25T09:41:57",
       "origem": "roborazzi"
     },
     {
@@ -14229,8 +14565,8 @@
       "descricao": "Remover a meta",
       "roteiro": "meta-nutricional-remover",
       "dados": "app com adaptadores simulados",
-      "sha": "c524c2a18",
-      "capturado_em": "2026-12-25T09:23:25",
+      "sha": "082ff5bc2",
+      "capturado_em": "2026-12-25T09:41:57",
       "origem": "roborazzi"
     },
     {
@@ -14250,8 +14586,8 @@
       "descricao": "Remover a meta",
       "roteiro": "meta-nutricional-remover",
       "dados": "app com adaptadores simulados",
-      "sha": "c524c2a18",
-      "capturado_em": "2026-12-25T09:23:25",
+      "sha": "082ff5bc2",
+      "capturado_em": "2026-12-25T09:41:57",
       "origem": "roborazzi"
     },
     {
@@ -14271,8 +14607,8 @@
       "descricao": "Remover a meta",
       "roteiro": "meta-nutricional-remover",
       "dados": "app com adaptadores simulados",
-      "sha": "c524c2a18",
-      "capturado_em": "2026-12-25T09:23:25",
+      "sha": "082ff5bc2",
+      "capturado_em": "2026-12-25T09:41:57",
       "origem": "roborazzi"
     },
     {
@@ -14292,8 +14628,8 @@
       "descricao": "Remover a meta",
       "roteiro": "meta-nutricional-remover",
       "dados": "app com adaptadores simulados",
-      "sha": "c524c2a18",
-      "capturado_em": "2026-12-25T09:23:25",
+      "sha": "082ff5bc2",
+      "capturado_em": "2026-12-25T09:41:57",
       "origem": "roborazzi"
     },
     {
@@ -14313,8 +14649,8 @@
       "descricao": "Remover a meta",
       "roteiro": "meta-nutricional-remover",
       "dados": "app com adaptadores simulados",
-      "sha": "c524c2a18",
-      "capturado_em": "2026-12-25T09:23:25",
+      "sha": "082ff5bc2",
+      "capturado_em": "2026-12-25T09:41:57",
       "origem": "roborazzi"
     },
     {
@@ -14334,8 +14670,8 @@
       "descricao": "Remover a meta",
       "roteiro": "meta-nutricional-remover",
       "dados": "app com adaptadores simulados",
-      "sha": "c524c2a18",
-      "capturado_em": "2026-12-25T09:23:25",
+      "sha": "082ff5bc2",
+      "capturado_em": "2026-12-25T09:41:57",
       "origem": "roborazzi"
     },
     {
@@ -14355,8 +14691,8 @@
       "descricao": "Remover a meta",
       "roteiro": "meta-nutricional-remover",
       "dados": "app com adaptadores simulados",
-      "sha": "c524c2a18",
-      "capturado_em": "2026-12-25T09:23:25",
+      "sha": "082ff5bc2",
+      "capturado_em": "2026-12-25T09:41:57",
       "origem": "roborazzi"
     },
     {
@@ -14377,8 +14713,8 @@
       "descricao": "Sem meta",
       "roteiro": "meta-nutricional-sem",
       "dados": "app com adaptadores simulados",
-      "sha": "c524c2a18",
-      "capturado_em": "2026-12-25T09:23:25",
+      "sha": "082ff5bc2",
+      "capturado_em": "2026-12-25T09:41:57",
       "origem": "roborazzi"
     },
     {
@@ -14399,8 +14735,8 @@
       "descricao": "Sem meta",
       "roteiro": "meta-nutricional-sem",
       "dados": "app com adaptadores simulados",
-      "sha": "c524c2a18",
-      "capturado_em": "2026-12-25T09:23:25",
+      "sha": "082ff5bc2",
+      "capturado_em": "2026-12-25T09:41:57",
       "origem": "roborazzi"
     },
     {
@@ -14421,8 +14757,8 @@
       "descricao": "Sem meta",
       "roteiro": "meta-nutricional-sem",
       "dados": "app com adaptadores simulados",
-      "sha": "c524c2a18",
-      "capturado_em": "2026-12-25T09:23:25",
+      "sha": "082ff5bc2",
+      "capturado_em": "2026-12-25T09:41:58",
       "origem": "roborazzi"
     },
     {
@@ -14443,8 +14779,8 @@
       "descricao": "Sem meta",
       "roteiro": "meta-nutricional-sem",
       "dados": "app com adaptadores simulados",
-      "sha": "c524c2a18",
-      "capturado_em": "2026-12-25T09:23:25",
+      "sha": "082ff5bc2",
+      "capturado_em": "2026-12-25T09:41:58",
       "origem": "roborazzi"
     },
     {
@@ -14465,8 +14801,8 @@
       "descricao": "Sem meta",
       "roteiro": "meta-nutricional-sem",
       "dados": "app com adaptadores simulados",
-      "sha": "c524c2a18",
-      "capturado_em": "2026-12-25T09:23:25",
+      "sha": "082ff5bc2",
+      "capturado_em": "2026-12-25T09:41:58",
       "origem": "roborazzi"
     },
     {
@@ -14487,8 +14823,8 @@
       "descricao": "Sem meta",
       "roteiro": "meta-nutricional-sem",
       "dados": "app com adaptadores simulados",
-      "sha": "c524c2a18",
-      "capturado_em": "2026-12-25T09:23:25",
+      "sha": "082ff5bc2",
+      "capturado_em": "2026-12-25T09:41:58",
       "origem": "roborazzi"
     },
     {
@@ -14509,8 +14845,8 @@
       "descricao": "Sem meta",
       "roteiro": "meta-nutricional-sem",
       "dados": "app com adaptadores simulados",
-      "sha": "c524c2a18",
-      "capturado_em": "2026-12-25T09:23:25",
+      "sha": "082ff5bc2",
+      "capturado_em": "2026-12-25T09:41:58",
       "origem": "roborazzi"
     },
     {
@@ -14531,8 +14867,176 @@
       "descricao": "Sem meta",
       "roteiro": "meta-nutricional-sem",
       "dados": "app com adaptadores simulados",
-      "sha": "c524c2a18",
-      "capturado_em": "2026-12-25T09:23:25",
+      "sha": "082ff5bc2",
+      "capturado_em": "2026-12-25T09:41:58",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-meta-nutricional-soma-compact-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "MetaNutricional",
+      "estado": "percentual",
+      "rfs": [
+        "RF-ALI-MACRO-009"
+      ],
+      "criterios": [
+        "RF-ALI-MACRO-009:C02"
+      ],
+      "tamanho": "compact",
+      "tema": "escuro",
+      "descricao": "Soma diferente de 100%: o anel mostra 105%, a tela pede o ajuste e não salva",
+      "roteiro": "meta-nutricional-soma",
+      "dados": "app com adaptadores simulados",
+      "sha": "082ff5bc2",
+      "capturado_em": "2026-12-25T09:41:58",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-meta-nutricional-soma-compact-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "MetaNutricional",
+      "estado": "percentual",
+      "rfs": [
+        "RF-ALI-MACRO-009"
+      ],
+      "criterios": [
+        "RF-ALI-MACRO-009:C02"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Soma diferente de 100%: o anel mostra 105%, a tela pede o ajuste e não salva",
+      "roteiro": "meta-nutricional-soma",
+      "dados": "app com adaptadores simulados",
+      "sha": "082ff5bc2",
+      "capturado_em": "2026-12-25T09:41:58",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-meta-nutricional-soma-expanded-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "MetaNutricional",
+      "estado": "percentual",
+      "rfs": [
+        "RF-ALI-MACRO-009"
+      ],
+      "criterios": [
+        "RF-ALI-MACRO-009:C02"
+      ],
+      "tamanho": "expanded",
+      "tema": "escuro",
+      "descricao": "Soma diferente de 100%: o anel mostra 105%, a tela pede o ajuste e não salva",
+      "roteiro": "meta-nutricional-soma",
+      "dados": "app com adaptadores simulados",
+      "sha": "082ff5bc2",
+      "capturado_em": "2026-12-25T09:41:58",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-meta-nutricional-soma-expanded-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "MetaNutricional",
+      "estado": "percentual",
+      "rfs": [
+        "RF-ALI-MACRO-009"
+      ],
+      "criterios": [
+        "RF-ALI-MACRO-009:C02"
+      ],
+      "tamanho": "expanded",
+      "tema": "claro",
+      "descricao": "Soma diferente de 100%: o anel mostra 105%, a tela pede o ajuste e não salva",
+      "roteiro": "meta-nutricional-soma",
+      "dados": "app com adaptadores simulados",
+      "sha": "082ff5bc2",
+      "capturado_em": "2026-12-25T09:41:58",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-meta-nutricional-soma-large-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "MetaNutricional",
+      "estado": "percentual",
+      "rfs": [
+        "RF-ALI-MACRO-009"
+      ],
+      "criterios": [
+        "RF-ALI-MACRO-009:C02"
+      ],
+      "tamanho": "large",
+      "tema": "escuro",
+      "descricao": "Soma diferente de 100%: o anel mostra 105%, a tela pede o ajuste e não salva",
+      "roteiro": "meta-nutricional-soma",
+      "dados": "app com adaptadores simulados",
+      "sha": "082ff5bc2",
+      "capturado_em": "2026-12-25T09:41:58",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-meta-nutricional-soma-large-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "MetaNutricional",
+      "estado": "percentual",
+      "rfs": [
+        "RF-ALI-MACRO-009"
+      ],
+      "criterios": [
+        "RF-ALI-MACRO-009:C02"
+      ],
+      "tamanho": "large",
+      "tema": "claro",
+      "descricao": "Soma diferente de 100%: o anel mostra 105%, a tela pede o ajuste e não salva",
+      "roteiro": "meta-nutricional-soma",
+      "dados": "app com adaptadores simulados",
+      "sha": "082ff5bc2",
+      "capturado_em": "2026-12-25T09:41:58",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-meta-nutricional-soma-medium-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "MetaNutricional",
+      "estado": "percentual",
+      "rfs": [
+        "RF-ALI-MACRO-009"
+      ],
+      "criterios": [
+        "RF-ALI-MACRO-009:C02"
+      ],
+      "tamanho": "medium",
+      "tema": "escuro",
+      "descricao": "Soma diferente de 100%: o anel mostra 105%, a tela pede o ajuste e não salva",
+      "roteiro": "meta-nutricional-soma",
+      "dados": "app com adaptadores simulados",
+      "sha": "082ff5bc2",
+      "capturado_em": "2026-12-25T09:41:58",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-meta-nutricional-soma-medium-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "MetaNutricional",
+      "estado": "percentual",
+      "rfs": [
+        "RF-ALI-MACRO-009"
+      ],
+      "criterios": [
+        "RF-ALI-MACRO-009:C02"
+      ],
+      "tamanho": "medium",
+      "tema": "claro",
+      "descricao": "Soma diferente de 100%: o anel mostra 105%, a tela pede o ajuste e não salva",
+      "roteiro": "meta-nutricional-soma",
+      "dados": "app com adaptadores simulados",
+      "sha": "082ff5bc2",
+      "capturado_em": "2026-12-25T09:41:58",
       "origem": "roborazzi"
     },
     {
@@ -14557,8 +15061,8 @@
       "descricao": "Meta sugerida pelo objetivo de peso",
       "roteiro": "meta-nutricional-sugerida",
       "dados": "app com adaptadores simulados",
-      "sha": "c524c2a18",
-      "capturado_em": "2026-12-25T09:23:25",
+      "sha": "082ff5bc2",
+      "capturado_em": "2026-12-25T09:41:58",
       "origem": "roborazzi"
     },
     {
@@ -14583,8 +15087,8 @@
       "descricao": "Meta sugerida pelo objetivo de peso",
       "roteiro": "meta-nutricional-sugerida",
       "dados": "app com adaptadores simulados",
-      "sha": "c524c2a18",
-      "capturado_em": "2026-12-25T09:23:25",
+      "sha": "082ff5bc2",
+      "capturado_em": "2026-12-25T09:41:58",
       "origem": "roborazzi"
     },
     {
@@ -14609,8 +15113,8 @@
       "descricao": "Meta sugerida pelo objetivo de peso",
       "roteiro": "meta-nutricional-sugerida",
       "dados": "app com adaptadores simulados",
-      "sha": "c524c2a18",
-      "capturado_em": "2026-12-25T09:23:25",
+      "sha": "082ff5bc2",
+      "capturado_em": "2026-12-25T09:41:58",
       "origem": "roborazzi"
     },
     {
@@ -14635,8 +15139,8 @@
       "descricao": "Meta sugerida pelo objetivo de peso",
       "roteiro": "meta-nutricional-sugerida",
       "dados": "app com adaptadores simulados",
-      "sha": "c524c2a18",
-      "capturado_em": "2026-12-25T09:23:26",
+      "sha": "082ff5bc2",
+      "capturado_em": "2026-12-25T09:41:58",
       "origem": "roborazzi"
     },
     {
@@ -14661,8 +15165,8 @@
       "descricao": "Meta sugerida pelo objetivo de peso",
       "roteiro": "meta-nutricional-sugerida",
       "dados": "app com adaptadores simulados",
-      "sha": "c524c2a18",
-      "capturado_em": "2026-12-25T09:23:26",
+      "sha": "082ff5bc2",
+      "capturado_em": "2026-12-25T09:41:58",
       "origem": "roborazzi"
     },
     {
@@ -14687,8 +15191,8 @@
       "descricao": "Meta sugerida pelo objetivo de peso",
       "roteiro": "meta-nutricional-sugerida",
       "dados": "app com adaptadores simulados",
-      "sha": "c524c2a18",
-      "capturado_em": "2026-12-25T09:23:26",
+      "sha": "082ff5bc2",
+      "capturado_em": "2026-12-25T09:41:58",
       "origem": "roborazzi"
     },
     {
@@ -14713,8 +15217,8 @@
       "descricao": "Meta sugerida pelo objetivo de peso",
       "roteiro": "meta-nutricional-sugerida",
       "dados": "app com adaptadores simulados",
-      "sha": "c524c2a18",
-      "capturado_em": "2026-12-25T09:23:26",
+      "sha": "082ff5bc2",
+      "capturado_em": "2026-12-25T09:41:58",
       "origem": "roborazzi"
     },
     {
@@ -14739,8 +15243,8 @@
       "descricao": "Meta sugerida pelo objetivo de peso",
       "roteiro": "meta-nutricional-sugerida",
       "dados": "app com adaptadores simulados",
-      "sha": "c524c2a18",
-      "capturado_em": "2026-12-25T09:23:26",
+      "sha": "082ff5bc2",
+      "capturado_em": "2026-12-25T09:41:58",
       "origem": "roborazzi"
     },
     {
@@ -14760,8 +15264,8 @@
       "descricao": "Ver a meta e quem vê",
       "roteiro": "meta-nutricional-ver",
       "dados": "app com adaptadores simulados",
-      "sha": "c524c2a18",
-      "capturado_em": "2026-12-25T09:23:26",
+      "sha": "082ff5bc2",
+      "capturado_em": "2026-12-25T09:41:58",
       "origem": "roborazzi"
     },
     {
@@ -14781,8 +15285,8 @@
       "descricao": "Ver a meta e quem vê",
       "roteiro": "meta-nutricional-ver",
       "dados": "app com adaptadores simulados",
-      "sha": "c524c2a18",
-      "capturado_em": "2026-12-25T09:23:26",
+      "sha": "082ff5bc2",
+      "capturado_em": "2026-12-25T09:41:58",
       "origem": "roborazzi"
     },
     {
@@ -14802,8 +15306,8 @@
       "descricao": "Ver a meta e quem vê",
       "roteiro": "meta-nutricional-ver",
       "dados": "app com adaptadores simulados",
-      "sha": "c524c2a18",
-      "capturado_em": "2026-12-25T09:23:26",
+      "sha": "082ff5bc2",
+      "capturado_em": "2026-12-25T09:41:58",
       "origem": "roborazzi"
     },
     {
@@ -14823,8 +15327,8 @@
       "descricao": "Ver a meta e quem vê",
       "roteiro": "meta-nutricional-ver",
       "dados": "app com adaptadores simulados",
-      "sha": "c524c2a18",
-      "capturado_em": "2026-12-25T09:23:26",
+      "sha": "082ff5bc2",
+      "capturado_em": "2026-12-25T09:41:59",
       "origem": "roborazzi"
     },
     {
@@ -14844,8 +15348,8 @@
       "descricao": "Ver a meta e quem vê",
       "roteiro": "meta-nutricional-ver",
       "dados": "app com adaptadores simulados",
-      "sha": "c524c2a18",
-      "capturado_em": "2026-12-25T09:23:26",
+      "sha": "082ff5bc2",
+      "capturado_em": "2026-12-25T09:41:59",
       "origem": "roborazzi"
     },
     {
@@ -14865,8 +15369,8 @@
       "descricao": "Ver a meta e quem vê",
       "roteiro": "meta-nutricional-ver",
       "dados": "app com adaptadores simulados",
-      "sha": "c524c2a18",
-      "capturado_em": "2026-12-25T09:23:26",
+      "sha": "082ff5bc2",
+      "capturado_em": "2026-12-25T09:41:59",
       "origem": "roborazzi"
     },
     {
@@ -14886,8 +15390,8 @@
       "descricao": "Ver a meta e quem vê",
       "roteiro": "meta-nutricional-ver",
       "dados": "app com adaptadores simulados",
-      "sha": "c524c2a18",
-      "capturado_em": "2026-12-25T09:23:26",
+      "sha": "082ff5bc2",
+      "capturado_em": "2026-12-25T09:41:59",
       "origem": "roborazzi"
     },
     {
@@ -14907,8 +15411,8 @@
       "descricao": "Ver a meta e quem vê",
       "roteiro": "meta-nutricional-ver",
       "dados": "app com adaptadores simulados",
-      "sha": "c524c2a18",
-      "capturado_em": "2026-12-25T09:23:26",
+      "sha": "082ff5bc2",
+      "capturado_em": "2026-12-25T09:41:59",
       "origem": "roborazzi"
     },
     {
@@ -15383,6 +15887,132 @@
       "dados": "app com adaptadores simulados",
       "sha": "c524c2a18",
       "capturado_em": "2026-12-25T09:23:32",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-receitas-detalhe-flexivel-compact-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "Receitas",
+      "estado": "detalheFlexivel",
+      "rfs": [
+        "RF-ALI-RECEITA-012"
+      ],
+      "criterios": [
+        "C01"
+      ],
+      "tamanho": "compact",
+      "tema": "escuro",
+      "descricao": "Receita com o selo nos ingredientes flexíveis",
+      "roteiro": "receitas-detalhe-flexivel",
+      "dados": "app com adaptadores simulados",
+      "sha": "2be2594344",
+      "capturado_em": "2026-12-25T09:07:37",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-receitas-detalhe-flexivel-compact-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "Receitas",
+      "estado": "detalheFlexivel",
+      "rfs": [
+        "RF-ALI-RECEITA-012"
+      ],
+      "criterios": [
+        "C01"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Receita com o selo nos ingredientes flexíveis",
+      "roteiro": "receitas-detalhe-flexivel",
+      "dados": "app com adaptadores simulados",
+      "sha": "2be2594344",
+      "capturado_em": "2026-12-25T09:07:37",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-receitas-detalhe-flexivel-expanded-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "Receitas",
+      "estado": "detalheFlexivel",
+      "rfs": [
+        "RF-ALI-RECEITA-012"
+      ],
+      "criterios": [
+        "C01"
+      ],
+      "tamanho": "expanded",
+      "tema": "escuro",
+      "descricao": "Receita com o selo nos ingredientes flexíveis",
+      "roteiro": "receitas-detalhe-flexivel",
+      "dados": "app com adaptadores simulados",
+      "sha": "2be2594344",
+      "capturado_em": "2026-12-25T09:07:37",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-receitas-detalhe-flexivel-expanded-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "Receitas",
+      "estado": "detalheFlexivel",
+      "rfs": [
+        "RF-ALI-RECEITA-012"
+      ],
+      "criterios": [
+        "C01"
+      ],
+      "tamanho": "expanded",
+      "tema": "claro",
+      "descricao": "Receita com o selo nos ingredientes flexíveis",
+      "roteiro": "receitas-detalhe-flexivel",
+      "dados": "app com adaptadores simulados",
+      "sha": "2be2594344",
+      "capturado_em": "2026-12-25T09:07:37",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-receitas-detalhe-flexivel-medium-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "Receitas",
+      "estado": "detalheFlexivel",
+      "rfs": [
+        "RF-ALI-RECEITA-012"
+      ],
+      "criterios": [
+        "C01"
+      ],
+      "tamanho": "medium",
+      "tema": "escuro",
+      "descricao": "Receita com o selo nos ingredientes flexíveis",
+      "roteiro": "receitas-detalhe-flexivel",
+      "dados": "app com adaptadores simulados",
+      "sha": "2be2594344",
+      "capturado_em": "2026-12-25T09:07:37",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-receitas-detalhe-flexivel-medium-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "Receitas",
+      "estado": "detalheFlexivel",
+      "rfs": [
+        "RF-ALI-RECEITA-012"
+      ],
+      "criterios": [
+        "C01"
+      ],
+      "tamanho": "medium",
+      "tema": "claro",
+      "descricao": "Receita com o selo nos ingredientes flexíveis",
+      "roteiro": "receitas-detalhe-flexivel",
+      "dados": "app com adaptadores simulados",
+      "sha": "2be2594344",
+      "capturado_em": "2026-12-25T09:07:37",
       "origem": "roborazzi"
     },
     {
@@ -15904,6 +16534,132 @@
       "origem": "roborazzi"
     },
     {
+      "arquivo": "and-receitas-ingrediente-flexivel-compact-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "Receitas",
+      "estado": "ingredienteFlexivel",
+      "rfs": [
+        "RF-ALI-RECEITA-012"
+      ],
+      "criterios": [
+        "C01"
+      ],
+      "tamanho": "compact",
+      "tema": "escuro",
+      "descricao": "Ingrediente marcado como flexível",
+      "roteiro": "receitas-ingrediente-flexivel",
+      "dados": "app com adaptadores simulados",
+      "sha": "2be2594344",
+      "capturado_em": "2026-12-25T09:07:38",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-receitas-ingrediente-flexivel-compact-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "Receitas",
+      "estado": "ingredienteFlexivel",
+      "rfs": [
+        "RF-ALI-RECEITA-012"
+      ],
+      "criterios": [
+        "C01"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Ingrediente marcado como flexível",
+      "roteiro": "receitas-ingrediente-flexivel",
+      "dados": "app com adaptadores simulados",
+      "sha": "2be2594344",
+      "capturado_em": "2026-12-25T09:07:38",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-receitas-ingrediente-flexivel-expanded-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "Receitas",
+      "estado": "ingredienteFlexivel",
+      "rfs": [
+        "RF-ALI-RECEITA-012"
+      ],
+      "criterios": [
+        "C01"
+      ],
+      "tamanho": "expanded",
+      "tema": "escuro",
+      "descricao": "Ingrediente marcado como flexível",
+      "roteiro": "receitas-ingrediente-flexivel",
+      "dados": "app com adaptadores simulados",
+      "sha": "2be2594344",
+      "capturado_em": "2026-12-25T09:07:38",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-receitas-ingrediente-flexivel-expanded-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "Receitas",
+      "estado": "ingredienteFlexivel",
+      "rfs": [
+        "RF-ALI-RECEITA-012"
+      ],
+      "criterios": [
+        "C01"
+      ],
+      "tamanho": "expanded",
+      "tema": "claro",
+      "descricao": "Ingrediente marcado como flexível",
+      "roteiro": "receitas-ingrediente-flexivel",
+      "dados": "app com adaptadores simulados",
+      "sha": "2be2594344",
+      "capturado_em": "2026-12-25T09:07:38",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-receitas-ingrediente-flexivel-medium-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "Receitas",
+      "estado": "ingredienteFlexivel",
+      "rfs": [
+        "RF-ALI-RECEITA-012"
+      ],
+      "criterios": [
+        "C01"
+      ],
+      "tamanho": "medium",
+      "tema": "escuro",
+      "descricao": "Ingrediente marcado como flexível",
+      "roteiro": "receitas-ingrediente-flexivel",
+      "dados": "app com adaptadores simulados",
+      "sha": "2be2594344",
+      "capturado_em": "2026-12-25T09:07:38",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-receitas-ingrediente-flexivel-medium-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "Receitas",
+      "estado": "ingredienteFlexivel",
+      "rfs": [
+        "RF-ALI-RECEITA-012"
+      ],
+      "criterios": [
+        "C01"
+      ],
+      "tamanho": "medium",
+      "tema": "claro",
+      "descricao": "Ingrediente marcado como flexível",
+      "roteiro": "receitas-ingrediente-flexivel",
+      "dados": "app com adaptadores simulados",
+      "sha": "2be2594344",
+      "capturado_em": "2026-12-25T09:07:38",
+      "origem": "roborazzi"
+    },
+    {
       "arquivo": "and-receitas-ingrediente-medidas-compact-escuro-nativo.png",
       "tipo": "imagem",
       "plataforma": "and",
@@ -16363,8 +17119,8 @@
       "descricao": "Alergias e intolerâncias do catálogo",
       "roteiro": "restricoes-alergias",
       "dados": "app com adaptadores simulados",
-      "sha": "c524c2a18",
-      "capturado_em": "2026-12-25T09:23:26",
+      "sha": "082ff5bc2",
+      "capturado_em": "2026-12-25T09:41:59",
       "origem": "roborazzi"
     },
     {
@@ -16385,8 +17141,8 @@
       "descricao": "Alergias e intolerâncias do catálogo",
       "roteiro": "restricoes-alergias",
       "dados": "app com adaptadores simulados",
-      "sha": "c524c2a18",
-      "capturado_em": "2026-12-25T09:23:26",
+      "sha": "082ff5bc2",
+      "capturado_em": "2026-12-25T09:41:59",
       "origem": "roborazzi"
     },
     {
@@ -16407,8 +17163,8 @@
       "descricao": "Alergias e intolerâncias do catálogo",
       "roteiro": "restricoes-alergias",
       "dados": "app com adaptadores simulados",
-      "sha": "c524c2a18",
-      "capturado_em": "2026-12-25T09:23:26",
+      "sha": "082ff5bc2",
+      "capturado_em": "2026-12-25T09:41:59",
       "origem": "roborazzi"
     },
     {
@@ -16429,8 +17185,8 @@
       "descricao": "Alergias e intolerâncias do catálogo",
       "roteiro": "restricoes-alergias",
       "dados": "app com adaptadores simulados",
-      "sha": "c524c2a18",
-      "capturado_em": "2026-12-25T09:23:26",
+      "sha": "082ff5bc2",
+      "capturado_em": "2026-12-25T09:41:59",
       "origem": "roborazzi"
     },
     {
@@ -16451,8 +17207,8 @@
       "descricao": "Alergias e intolerâncias do catálogo",
       "roteiro": "restricoes-alergias",
       "dados": "app com adaptadores simulados",
-      "sha": "c524c2a18",
-      "capturado_em": "2026-12-25T09:23:26",
+      "sha": "082ff5bc2",
+      "capturado_em": "2026-12-25T09:41:59",
       "origem": "roborazzi"
     },
     {
@@ -16473,8 +17229,8 @@
       "descricao": "Alergias e intolerâncias do catálogo",
       "roteiro": "restricoes-alergias",
       "dados": "app com adaptadores simulados",
-      "sha": "c524c2a18",
-      "capturado_em": "2026-12-25T09:23:26",
+      "sha": "082ff5bc2",
+      "capturado_em": "2026-12-25T09:41:59",
       "origem": "roborazzi"
     },
     {
@@ -16495,8 +17251,8 @@
       "descricao": "Alergias e intolerâncias do catálogo",
       "roteiro": "restricoes-alergias",
       "dados": "app com adaptadores simulados",
-      "sha": "c524c2a18",
-      "capturado_em": "2026-12-25T09:23:26",
+      "sha": "082ff5bc2",
+      "capturado_em": "2026-12-25T09:41:59",
       "origem": "roborazzi"
     },
     {
@@ -16517,8 +17273,8 @@
       "descricao": "Alergias e intolerâncias do catálogo",
       "roteiro": "restricoes-alergias",
       "dados": "app com adaptadores simulados",
-      "sha": "c524c2a18",
-      "capturado_em": "2026-12-25T09:23:26",
+      "sha": "082ff5bc2",
+      "capturado_em": "2026-12-25T09:41:59",
       "origem": "roborazzi"
     },
     {
@@ -16539,8 +17295,8 @@
       "descricao": "Restrições do dependente",
       "roteiro": "restricoes-dependente",
       "dados": "app com adaptadores simulados",
-      "sha": "c524c2a18",
-      "capturado_em": "2026-12-25T09:23:26",
+      "sha": "082ff5bc2",
+      "capturado_em": "2026-12-25T09:41:59",
       "origem": "roborazzi"
     },
     {
@@ -16561,8 +17317,8 @@
       "descricao": "Restrições do dependente",
       "roteiro": "restricoes-dependente",
       "dados": "app com adaptadores simulados",
-      "sha": "c524c2a18",
-      "capturado_em": "2026-12-25T09:23:26",
+      "sha": "082ff5bc2",
+      "capturado_em": "2026-12-25T09:41:59",
       "origem": "roborazzi"
     },
     {
@@ -16583,8 +17339,8 @@
       "descricao": "Restrições do dependente",
       "roteiro": "restricoes-dependente",
       "dados": "app com adaptadores simulados",
-      "sha": "c524c2a18",
-      "capturado_em": "2026-12-25T09:23:26",
+      "sha": "082ff5bc2",
+      "capturado_em": "2026-12-25T09:41:59",
       "origem": "roborazzi"
     },
     {
@@ -16605,8 +17361,8 @@
       "descricao": "Restrições do dependente",
       "roteiro": "restricoes-dependente",
       "dados": "app com adaptadores simulados",
-      "sha": "c524c2a18",
-      "capturado_em": "2026-12-25T09:23:26",
+      "sha": "082ff5bc2",
+      "capturado_em": "2026-12-25T09:41:59",
       "origem": "roborazzi"
     },
     {
@@ -16627,8 +17383,8 @@
       "descricao": "Restrições do dependente",
       "roteiro": "restricoes-dependente",
       "dados": "app com adaptadores simulados",
-      "sha": "c524c2a18",
-      "capturado_em": "2026-12-25T09:23:26",
+      "sha": "082ff5bc2",
+      "capturado_em": "2026-12-25T09:41:59",
       "origem": "roborazzi"
     },
     {
@@ -16649,8 +17405,8 @@
       "descricao": "Restrições do dependente",
       "roteiro": "restricoes-dependente",
       "dados": "app com adaptadores simulados",
-      "sha": "c524c2a18",
-      "capturado_em": "2026-12-25T09:23:26",
+      "sha": "082ff5bc2",
+      "capturado_em": "2026-12-25T09:41:59",
       "origem": "roborazzi"
     },
     {
@@ -16671,8 +17427,8 @@
       "descricao": "Restrições do dependente",
       "roteiro": "restricoes-dependente",
       "dados": "app com adaptadores simulados",
-      "sha": "c524c2a18",
-      "capturado_em": "2026-12-25T09:23:26",
+      "sha": "082ff5bc2",
+      "capturado_em": "2026-12-25T09:41:59",
       "origem": "roborazzi"
     },
     {
@@ -16693,8 +17449,8 @@
       "descricao": "Restrições do dependente",
       "roteiro": "restricoes-dependente",
       "dados": "app com adaptadores simulados",
-      "sha": "c524c2a18",
-      "capturado_em": "2026-12-25T09:23:26",
+      "sha": "082ff5bc2",
+      "capturado_em": "2026-12-25T09:41:59",
       "origem": "roborazzi"
     },
     {
@@ -16715,8 +17471,8 @@
       "descricao": "Escolher a dieta",
       "roteiro": "restricoes-dieta",
       "dados": "app com adaptadores simulados",
-      "sha": "c524c2a18",
-      "capturado_em": "2026-12-25T09:23:26",
+      "sha": "082ff5bc2",
+      "capturado_em": "2026-12-25T09:41:59",
       "origem": "roborazzi"
     },
     {
@@ -16737,8 +17493,8 @@
       "descricao": "Escolher a dieta",
       "roteiro": "restricoes-dieta",
       "dados": "app com adaptadores simulados",
-      "sha": "c524c2a18",
-      "capturado_em": "2026-12-25T09:23:26",
+      "sha": "082ff5bc2",
+      "capturado_em": "2026-12-25T09:41:59",
       "origem": "roborazzi"
     },
     {
@@ -16759,8 +17515,8 @@
       "descricao": "Escolher a dieta",
       "roteiro": "restricoes-dieta",
       "dados": "app com adaptadores simulados",
-      "sha": "c524c2a18",
-      "capturado_em": "2026-12-25T09:23:27",
+      "sha": "082ff5bc2",
+      "capturado_em": "2026-12-25T09:41:59",
       "origem": "roborazzi"
     },
     {
@@ -16781,8 +17537,8 @@
       "descricao": "Escolher a dieta",
       "roteiro": "restricoes-dieta",
       "dados": "app com adaptadores simulados",
-      "sha": "c524c2a18",
-      "capturado_em": "2026-12-25T09:23:27",
+      "sha": "082ff5bc2",
+      "capturado_em": "2026-12-25T09:41:59",
       "origem": "roborazzi"
     },
     {
@@ -16803,8 +17559,8 @@
       "descricao": "Escolher a dieta",
       "roteiro": "restricoes-dieta",
       "dados": "app com adaptadores simulados",
-      "sha": "c524c2a18",
-      "capturado_em": "2026-12-25T09:23:27",
+      "sha": "082ff5bc2",
+      "capturado_em": "2026-12-25T09:41:59",
       "origem": "roborazzi"
     },
     {
@@ -16825,8 +17581,8 @@
       "descricao": "Escolher a dieta",
       "roteiro": "restricoes-dieta",
       "dados": "app com adaptadores simulados",
-      "sha": "c524c2a18",
-      "capturado_em": "2026-12-25T09:23:27",
+      "sha": "082ff5bc2",
+      "capturado_em": "2026-12-25T09:42:00",
       "origem": "roborazzi"
     },
     {
@@ -16847,8 +17603,8 @@
       "descricao": "Escolher a dieta",
       "roteiro": "restricoes-dieta",
       "dados": "app com adaptadores simulados",
-      "sha": "c524c2a18",
-      "capturado_em": "2026-12-25T09:23:27",
+      "sha": "082ff5bc2",
+      "capturado_em": "2026-12-25T09:42:00",
       "origem": "roborazzi"
     },
     {
@@ -16869,8 +17625,8 @@
       "descricao": "Escolher a dieta",
       "roteiro": "restricoes-dieta",
       "dados": "app com adaptadores simulados",
-      "sha": "c524c2a18",
-      "capturado_em": "2026-12-25T09:23:27",
+      "sha": "082ff5bc2",
+      "capturado_em": "2026-12-25T09:42:00",
       "origem": "roborazzi"
     },
     {
@@ -16892,8 +17648,8 @@
       "descricao": "Restrições salvas",
       "roteiro": "restricoes-salvo",
       "dados": "app com adaptadores simulados",
-      "sha": "c524c2a18",
-      "capturado_em": "2026-12-25T09:23:27",
+      "sha": "082ff5bc2",
+      "capturado_em": "2026-12-25T09:42:00",
       "origem": "roborazzi"
     },
     {
@@ -16915,8 +17671,8 @@
       "descricao": "Restrições salvas",
       "roteiro": "restricoes-salvo",
       "dados": "app com adaptadores simulados",
-      "sha": "c524c2a18",
-      "capturado_em": "2026-12-25T09:23:27",
+      "sha": "082ff5bc2",
+      "capturado_em": "2026-12-25T09:42:00",
       "origem": "roborazzi"
     },
     {
@@ -16938,8 +17694,8 @@
       "descricao": "Restrições salvas",
       "roteiro": "restricoes-salvo",
       "dados": "app com adaptadores simulados",
-      "sha": "c524c2a18",
-      "capturado_em": "2026-12-25T09:23:27",
+      "sha": "082ff5bc2",
+      "capturado_em": "2026-12-25T09:42:00",
       "origem": "roborazzi"
     },
     {
@@ -16961,8 +17717,8 @@
       "descricao": "Restrições salvas",
       "roteiro": "restricoes-salvo",
       "dados": "app com adaptadores simulados",
-      "sha": "c524c2a18",
-      "capturado_em": "2026-12-25T09:23:27",
+      "sha": "082ff5bc2",
+      "capturado_em": "2026-12-25T09:42:00",
       "origem": "roborazzi"
     },
     {
@@ -16984,8 +17740,8 @@
       "descricao": "Restrições salvas",
       "roteiro": "restricoes-salvo",
       "dados": "app com adaptadores simulados",
-      "sha": "c524c2a18",
-      "capturado_em": "2026-12-25T09:23:27",
+      "sha": "082ff5bc2",
+      "capturado_em": "2026-12-25T09:42:00",
       "origem": "roborazzi"
     },
     {
@@ -17007,8 +17763,8 @@
       "descricao": "Restrições salvas",
       "roteiro": "restricoes-salvo",
       "dados": "app com adaptadores simulados",
-      "sha": "c524c2a18",
-      "capturado_em": "2026-12-25T09:23:27",
+      "sha": "082ff5bc2",
+      "capturado_em": "2026-12-25T09:42:00",
       "origem": "roborazzi"
     },
     {
@@ -17030,8 +17786,8 @@
       "descricao": "Restrições salvas",
       "roteiro": "restricoes-salvo",
       "dados": "app com adaptadores simulados",
-      "sha": "c524c2a18",
-      "capturado_em": "2026-12-25T09:23:27",
+      "sha": "082ff5bc2",
+      "capturado_em": "2026-12-25T09:42:00",
       "origem": "roborazzi"
     },
     {
@@ -17053,8 +17809,8 @@
       "descricao": "Restrições salvas",
       "roteiro": "restricoes-salvo",
       "dados": "app com adaptadores simulados",
-      "sha": "c524c2a18",
-      "capturado_em": "2026-12-25T09:23:27",
+      "sha": "082ff5bc2",
+      "capturado_em": "2026-12-25T09:42:00",
       "origem": "roborazzi"
     },
     {
@@ -17076,8 +17832,8 @@
       "descricao": "Restrições do membro",
       "roteiro": "restricoes-ver",
       "dados": "app com adaptadores simulados",
-      "sha": "c524c2a18",
-      "capturado_em": "2026-12-25T09:23:27",
+      "sha": "082ff5bc2",
+      "capturado_em": "2026-12-25T09:42:00",
       "origem": "roborazzi"
     },
     {
@@ -17099,8 +17855,8 @@
       "descricao": "Restrições do membro",
       "roteiro": "restricoes-ver",
       "dados": "app com adaptadores simulados",
-      "sha": "c524c2a18",
-      "capturado_em": "2026-12-25T09:23:27",
+      "sha": "082ff5bc2",
+      "capturado_em": "2026-12-25T09:42:00",
       "origem": "roborazzi"
     },
     {
@@ -17122,8 +17878,8 @@
       "descricao": "Restrições do membro",
       "roteiro": "restricoes-ver",
       "dados": "app com adaptadores simulados",
-      "sha": "c524c2a18",
-      "capturado_em": "2026-12-25T09:23:27",
+      "sha": "082ff5bc2",
+      "capturado_em": "2026-12-25T09:42:00",
       "origem": "roborazzi"
     },
     {
@@ -17145,8 +17901,8 @@
       "descricao": "Restrições do membro",
       "roteiro": "restricoes-ver",
       "dados": "app com adaptadores simulados",
-      "sha": "c524c2a18",
-      "capturado_em": "2026-12-25T09:23:27",
+      "sha": "082ff5bc2",
+      "capturado_em": "2026-12-25T09:42:00",
       "origem": "roborazzi"
     },
     {
@@ -17168,8 +17924,8 @@
       "descricao": "Restrições do membro",
       "roteiro": "restricoes-ver",
       "dados": "app com adaptadores simulados",
-      "sha": "c524c2a18",
-      "capturado_em": "2026-12-25T09:23:27",
+      "sha": "082ff5bc2",
+      "capturado_em": "2026-12-25T09:42:00",
       "origem": "roborazzi"
     },
     {
@@ -17191,8 +17947,8 @@
       "descricao": "Restrições do membro",
       "roteiro": "restricoes-ver",
       "dados": "app com adaptadores simulados",
-      "sha": "c524c2a18",
-      "capturado_em": "2026-12-25T09:23:27",
+      "sha": "082ff5bc2",
+      "capturado_em": "2026-12-25T09:42:00",
       "origem": "roborazzi"
     },
     {
@@ -17214,8 +17970,8 @@
       "descricao": "Restrições do membro",
       "roteiro": "restricoes-ver",
       "dados": "app com adaptadores simulados",
-      "sha": "c524c2a18",
-      "capturado_em": "2026-12-25T09:23:27",
+      "sha": "082ff5bc2",
+      "capturado_em": "2026-12-25T09:42:00",
       "origem": "roborazzi"
     },
     {
@@ -17237,8 +17993,8 @@
       "descricao": "Restrições do membro",
       "roteiro": "restricoes-ver",
       "dados": "app com adaptadores simulados",
-      "sha": "c524c2a18",
-      "capturado_em": "2026-12-25T09:23:27",
+      "sha": "082ff5bc2",
+      "capturado_em": "2026-12-25T09:42:00",
       "origem": "roborazzi"
     },
     {

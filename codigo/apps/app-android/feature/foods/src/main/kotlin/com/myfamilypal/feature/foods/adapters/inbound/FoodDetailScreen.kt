@@ -272,9 +272,11 @@ internal fun PanelHeading(text: String) {
 
 /** "115 kcal" (sx-big): Fraunces 600 34/1.1, the unit in DM Sans 500 14. */
 @Composable
-internal fun BigCalories(kcal: Double) {
-    BigNumber(FoodsFormat.num(kcal, 0))
-    Text("kcal", Modifier.padding(bottom = 5.dp), color = MfpTheme.colors.textSecondary, fontSize = 14.sp, fontWeight = FontWeight.Medium)
+internal fun BigCalories(kcal: Double, unit: String = "kcal") {
+    Row(verticalAlignment = Alignment.Bottom, horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+        BigNumber(FoodsFormat.num(kcal, 0))
+        Text(unit, Modifier.padding(bottom = 5.dp), color = MfpTheme.colors.textSecondary, fontSize = 14.sp, fontWeight = FontWeight.Medium)
+    }
 }
 
 /** Big calories of the default measure, its line, and the split (hidden when no macro has calories, RF-014 C02). */
@@ -293,9 +295,7 @@ internal fun CaloriePanel(food: FoodDetail, measure: Measure?) {
     val caloriesLabel = stringResource(R.string.nutrition_calories)
     Panel(Modifier.semantics { contentDescription = caloriesLabel }) {
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
-            Row(verticalAlignment = Alignment.Bottom, horizontalArrangement = Arrangement.spacedBy(4.dp)) {
-                BigCalories(values.kcal)
-            }
+            BigCalories(values.kcal)
             Text(line, color = MfpTheme.colors.textSecondary, fontSize = 13.sp)
         }
         if (s.any) {

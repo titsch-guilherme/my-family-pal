@@ -49,8 +49,11 @@ object ContractSchemas {
         val props = schema["properties"]?.jsonObject ?: JsonObject(emptyMap())
         val typed = params.mapValues { (k, v) ->
             val type = props[k]?.jsonObject?.get("type")
-            val isInteger = type is JsonPrimitive && type.content == "integer"
-            if (isInteger) v.toLongOrNull()?.let(::JsonPrimitive) ?: JsonPrimitive(v) else JsonPrimitive(v)
+            when ((type as? JsonPrimitive)?.content) {
+                "integer" -> v.toLongOrNull()?.let(::JsonPrimitive) ?: JsonPrimitive(v)
+                "number" -> v.toDoubleOrNull()?.let(::JsonPrimitive) ?: JsonPrimitive(v)
+                else -> JsonPrimitive(v)
+            }
         }
         return JsonSchemaValidator.validate(schema, JsonObject(typed))
     }

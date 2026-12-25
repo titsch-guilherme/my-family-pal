@@ -1,5 +1,12 @@
 package com.myfamilypal.feature.foods.adapters.inbound
 
+import androidx.compose.foundation.horizontalScroll
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.selection.selectableGroup
+import com.myfamilypal.core.designsystem.components.MfpFilterChip
+import com.myfamilypal.core.designsystem.components.MfpMiniAvatar
+import com.myfamilypal.feature.foods.domain.FoodsContext
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
@@ -83,6 +90,7 @@ internal object FoodIcons {
     val Flash: ImageVector by lazy { mfpStrokeIcon("FoodFlash", "M13 3L5 14h6l-1 7 8-11h-6z") }
     val Keypad: ImageVector by lazy { mfpStrokeIcon("FoodKeypad", "M3 7h18v10H3zM7 11h.01M11 11h.01M15 11h.01M7 14h10") }
     val CopyDay: ImageVector by lazy { mfpStrokeIcon("FoodCopyDay", "M8 8h11v12H8zM5 16V4h11") }
+    val Restore: ImageVector by lazy { mfpStrokeIcon("FoodRestore", "M20 11a8 8 0 1 0-2.3 5.7M20 4v7h-7") }
     val Swap: ImageVector by lazy { mfpStrokeIcon("FoodSwap", "M4 7h13l-3-3M20 17H7l3 3") }
     val Trash: ImageVector by lazy { mfpStrokeIcon("FoodTrash", "M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3") }
     val Plus: ImageVector by lazy { mfpStrokeIcon("FoodPlus", "M12 5v14M5 12h14") }
@@ -345,6 +353,8 @@ internal fun commandErrorText(error: ActionError): String = when (error.code) {
     "composite-cycle" -> stringResource(R.string.foods_error_composite_cycle)
     "composite-food" -> stringResource(R.string.foods_error_composite_food)
     "serving-too-large" -> stringResource(R.string.foods_error_serving_too_large)
+    "too-many-daily-foods" -> stringResource(R.string.targets_error_too_many_daily_foods)
+    "targets-required" -> stringResource(R.string.targets_error_targets_required)
     "already-in-family" -> stringResource(R.string.foods_already_in_family)
     else -> stringResource(R.string.foods_error_generic)
 }
@@ -379,6 +389,29 @@ internal fun NutriSplit(
                 Column(verticalArrangement = Arrangement.spacedBy(gap), content = left)
                 Column(verticalArrangement = Arrangement.spacedBy(gap), content = right)
             }
+        }
+    }
+}
+
+/** Whose data (prototypes' `sx-members`): one chip per member, 40 dp with 2 dp above and 4 dp below. */
+@Composable
+internal fun MemberChips(context: FoodsContext, memberId: String, onPick: (String) -> Unit) {
+    val members = context.members
+    if (members.size < 2) return
+    val whose = stringResource(R.string.nutrition_whose_data)
+    Row(
+        Modifier.fillMaxWidth().padding(top = 2.dp, bottom = 4.dp).chipRows().horizontalScroll(rememberScrollState()).selectableGroup().semantics { contentDescription = whose },
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
+    ) {
+        // Avatar tone by the member's place in the list, as in the health sections (prototype Diario).
+        members.forEachIndexed { i, m ->
+            MfpFilterChip(
+                text = if (m.memberId == context.memberId) stringResource(R.string.nutrition_you) else m.displayName,
+                selected = m.memberId == memberId,
+                onClick = { onPick(m.memberId) },
+                radio = true,
+                avatar = { MfpMiniAvatar(m.displayName, tone = i % 4 + 1) },
+            )
         }
     }
 }

@@ -23,5 +23,26 @@ data class RestrictionName(val id: String, val kind: String, val allergens: List
     fun name(locale: Locale = Locale.getDefault()): String = if (portuguese(locale)) ptBr else enUs
 }
 
+/** A weight goal (RF-ALI-MACRO-010): its paces in % of the body weight a week and the split of the suggested target. */
+data class WeightGoalName(
+    val id: String,
+    val paces: List<Double>,
+    val recommendedPace: Double?,
+    val carbs: Int,
+    val protein: Int,
+    val fat: Int,
+    val ptBr: String,
+    val enUs: String,
+    val descriptionPtBr: String,
+    val descriptionEnUs: String,
+) {
+    fun name(locale: Locale = Locale.getDefault()): String = if (portuguese(locale)) ptBr else enUs
+    fun description(locale: Locale = Locale.getDefault()): String = if (portuguese(locale)) descriptionPtBr else descriptionEnUs
+}
+
+data class ActivityLevelName(val id: String, val factor: Double, val ptBr: String, val enUs: String) {
+    fun name(locale: Locale = Locale.getDefault()): String = if (portuguese(locale)) ptBr else enUs
+}
+
 /** Name of [id] in a list, or the id itself when the catalog does not know it. */
 fun List<NutritionName>.nameOf(id: String?, locale: Locale = Locale.getDefault()): String = firstOrNull { it.id == id }?.name(locale) ?: id.orEmpty()

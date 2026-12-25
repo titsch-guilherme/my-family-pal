@@ -113,6 +113,42 @@ class RfAliCardapio009Test : MenuScreenTest() {
     }
 
     @Test
+    fun `(RF-ALI-CARDAPIO-009) C05 o erro da recusa não vai para outra semana`() {
+        val s = screens(
+            MenuWorld { real ->
+                object : MenuGateway by real {
+                    override suspend fun dismissWarnings(familyId: String, menuId: String, warnings: List<String>) = MfpResult.Failure(MfpError.NotFound("menu-not-found"))
+                }
+            }.withDraft(),
+        )
+        s.week(NEXT_WEEK)
+        s.tap("Fechar aviso")
+        s.exists("Esta refeição não está mais no cardápio.")
+        s.tap("Semana anterior")
+        s.absent("Esta refeição não está mais no cardápio.")
+    }
+
+    @Test
+    fun `(RF-ALI-CARDAPIO-009) C05 salvo no serviço, o aviso não volta se a semana não puder ser lida de novo`() {
+        var offline = false
+        val s = screens(
+            MenuWorld { real ->
+                object : MenuGateway by real {
+                    override suspend fun dismissWarnings(familyId: String, menuId: String, warnings: List<String>) =
+                        real.dismissWarnings(familyId, menuId, warnings).also { offline = true }
+
+                    override suspend fun getWeeklyMenu(familyId: String, weekStart: LocalDate) =
+                        if (offline) MfpResult.Failure(MfpError.Network()) else real.getWeeklyMenu(familyId, weekStart)
+                }
+            }.withDraft(),
+        )
+        s.week(NEXT_WEEK)
+        s.tap("Fechar aviso")
+        s.absent(PROTEIN)
+        s.exists("Mais 1 aviso")
+    }
+
+    @Test
     fun `(RF-ALI-CARDAPIO-009) C06 O aviso dispensado volta quando o cardápio muda`() {
         val w = MenuWorld().withDraft()
         val s = screens(w)

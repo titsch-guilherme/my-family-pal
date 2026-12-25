@@ -2,9 +2,10 @@ package com.myfamilypal.feature.foods.adapters.inbound
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ColumnScope
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
@@ -20,22 +21,25 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.myfamilypal.core.common.nutrition.NutritionNames
 import com.myfamilypal.core.designsystem.components.MfpActionDock
+import com.myfamilypal.core.designsystem.components.MfpBadge
 import com.myfamilypal.core.designsystem.components.MfpBanner
 import com.myfamilypal.core.designsystem.components.MfpButton
+import com.myfamilypal.core.designsystem.components.MfpButtonSize
 import com.myfamilypal.core.designsystem.components.MfpButtonStyle
+import com.myfamilypal.core.designsystem.components.MfpCheckbox
 import com.myfamilypal.core.designsystem.components.MfpCheckboxCard
 import com.myfamilypal.core.designsystem.components.MfpDialog
 import com.myfamilypal.core.designsystem.components.MfpEmptyState
 import com.myfamilypal.core.designsystem.components.MfpModule
 import com.myfamilypal.core.designsystem.components.MfpField
 import com.myfamilypal.core.designsystem.components.MfpFieldKind
+import com.myfamilypal.core.designsystem.components.MfpList
 import com.myfamilypal.core.designsystem.components.MfpListItem
 import com.myfamilypal.core.designsystem.components.MfpMacro
 import com.myfamilypal.core.designsystem.components.MfpMacroSplit
@@ -45,6 +49,7 @@ import com.myfamilypal.core.designsystem.components.MfpTone
 import com.myfamilypal.core.designsystem.theme.MfpTheme
 import com.myfamilypal.core.navigation.LocalMfpNavigator
 import com.myfamilypal.core.navigation.MfpRoute
+import com.myfamilypal.core.navigation.SuggestedTarget
 import com.myfamilypal.feature.foods.R
 import com.myfamilypal.feature.foods.domain.DiaryRules
 import com.myfamilypal.feature.foods.domain.DietaryRestrictions
@@ -57,8 +62,8 @@ import com.myfamilypal.feature.foods.domain.TargetsInput
 import com.myfamilypal.feature.foods.domain.TargetsOrigin
 
 // Meta nutricional (RF-ALI-MACRO-001 to -005, -008, -009, -011; prototype MetaNutricional) and Dieta e alergias
-// (RF-ALI-RESTRICAO-001 to -003; prototype Restricoes). "Calcular uma meta sugerida" (RF-ALI-MACRO-010, -012) needs
-// the weight goal of module 03: not offered yet (DEC-070, DEC-102).
+// (RF-ALI-RESTRICAO-001 to -003; prototype Restricoes). "Calcular uma meta sugerida" (RF-ALI-MACRO-010) has its own
+// screen (TargetsSuggestScreen.kt); a suggestion that got old is flagged here (RF-ALI-MACRO-012).
 
 /** % of each macro: the stored split in percent mode, else from the grams' calories. */
 internal fun splitOf(t: Targets): PercentSplit =
@@ -69,16 +74,20 @@ private fun splitText(s: PercentSplit) = "${s.carbs}/${s.protein}/${s.fat}"
 
 /** Loads the member's data for one of these screens and shows [content] once it is there. */
 @Composable
-private fun <T> MemberFrame(
+internal fun <T> MemberFrame(
     title: String,
     state: Load<MemberData<T>>,
     snackbar: SnackbarHostState,
     onRetry: () -> Unit,
     dock: (@Composable (MemberData<T>) -> Unit)? = null,
+    /** Another member's data names them above the title (prototypes' "Alimentação · Marina"). */
+    named: Boolean = false,
     content: @Composable (MemberData<T>) -> Unit,
 ) {
     val ready = (state as? Load.Ready)?.value
-    FoodsFrame(title = title, snackbar = snackbar, dock = if (ready != null && dock != null) ({ dock(ready) }) else null) {
+    val section = stringResource(R.string.nav_nutrition)
+    val overline = if (named && ready != null && !ready.self) "$section · ${ready.memberName}" else section
+    FoodsFrame(title = title, snackbar = snackbar, overline = overline, dock = if (ready != null && dock != null) ({ dock(ready) }) else null) {
         when (state) {
             Load.Loading -> FoodsLoading(FoodsShape.Item, title)
             is Load.Failed -> FoodsLoadError(onRetry)
@@ -88,13 +97,13 @@ private fun <T> MemberFrame(
 }
 
 @Composable
-private fun TargetsBanner(s: MemberData<*>) {
+internal fun TargetsBanner(s: MemberData<*>) {
     if (s.self) return
     MfpBanner(stringResource(if (s.dependent) R.string.targets_dependent_banner else R.string.targets_other_adult_banner, s.memberName), tone = MfpTone.Info)
 }
 
 @Composable
-private fun TargetsSplit(t: Targets) {
+internal fun TargetsSplit(t: Targets) {
     val s = splitOf(t)
     fun g(v: Double?) = if (v == null) "—" else "${DiaryFormat.kcal(v)} g"
     val rows = listOf(
@@ -107,13 +116,25 @@ private fun TargetsSplit(t: Targets) {
     MfpMacroSplit(rows, label = "$split. ${rows.joinToString { "${it.label} ${it.amount}" }}")
 }
 
+/** The split while it does not add up to 100%: the ring shares the real proportions and shows the sum (RF-ALI-MACRO-009 C02). */
 @Composable
-private fun BigKcal(value: Double) {
-    Row(verticalAlignment = Alignment.Bottom, horizontalArrangement = Arrangement.spacedBy(4.dp)) {
-        Text(DiaryFormat.kcal(value), color = MfpTheme.colors.textPrimary, fontSize = 34.sp, fontWeight = FontWeight.Bold, lineHeight = 38.sp)
-        Text("kcal", Modifier.padding(bottom = 5.dp), color = MfpTheme.colors.textSecondary, fontSize = 14.sp, fontWeight = FontWeight.SemiBold)
-    }
+private fun UnbalancedSplit(s: PercentSplit, sum: Int) {
+    val total = FoodsFormat.percent(sum)
+    MfpMacroSplit(
+        label = "$total. " + stringResource(R.string.nutrition_split_label, s.carbs.toString(), s.protein.toString(), s.fat.toString()),
+        rows = listOf(
+            MfpMacroSplitRow(MfpMacro.Kind.Carboidrato, stringResource(R.string.nutrition_carbs), s.carbs, FoodsFormat.percent(s.carbs), ""),
+            MfpMacroSplitRow(MfpMacro.Kind.Proteina, stringResource(R.string.nutrition_protein), s.protein, FoodsFormat.percent(s.protein), ""),
+            MfpMacroSplitRow(MfpMacro.Kind.Gordura, stringResource(R.string.nutrition_fat), s.fat, FoodsFormat.percent(s.fat), ""),
+        ),
+        center = total,
+    )
 }
+
+/** Blocks of one `sx-stack`: 12 dp apart. */
+@Composable
+internal fun Stack(modifier: Modifier = Modifier, content: @Composable ColumnScope.() -> Unit) =
+    Column(modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(12.dp), content = content)
 
 /** RF-ALI-MACRO-003 (see), -005 (remove); links to change (-001, -002, -004) and the history (-008). */
 @Composable
@@ -124,51 +145,92 @@ fun TargetsRoute(memberId: String, viewModel: TargetsViewModel = hiltViewModel()
     val error by viewModel.error.collectAsStateWithLifecycle()
     val snackbar = remember { SnackbarHostState() }
     val navigator = LocalMfpNavigator.current
+    val kept by viewModel.keptStale.collectAsStateWithLifecycle()
     var removeOpen by remember { mutableStateOf(false) }
     CollectEffects(viewModel.effects, snackbar)
     ShowNotice(viewModel::takeNotice, snackbar)
-    MemberFrame(stringResource(R.string.targets_title), state, snackbar, viewModel::retry) { s ->
+    val you = stringResource(R.string.diary_you_lower)
+    val edit = { id: String -> navigator.navigate(MfpRoute.MacroTargetsEdit(id)) }
+    val suggest = { id: String -> navigator.navigate(MfpRoute.MacroTargetsSuggest(id)) }
+    val current = (state as? Load.Ready)?.value
+    // Another adult's target changes from the dock (prototype MetaNutricional `outroAdulto`).
+    val dock: (@Composable (MemberData<MemberTargets>) -> Unit)? = if (current == null || current.self || current.data.targets == null) null else { s ->
+        MfpActionDock(nutri = true) {
+            MfpButton(stringResource(R.string.targets_change_of, s.memberName), { edit(s.memberId) }, Modifier.fillMaxWidth(), size = MfpButtonSize.Large)
+        }
+    }
+    MemberFrame(stringResource(R.string.targets_title), state, snackbar, viewModel::retry, dock, named = true) { s ->
+        MemberChips(s.context, s.memberId, viewModel::pick)
         TargetsBanner(s)
         val targets = s.data.targets
-        val edit = { navigator.navigate(MfpRoute.MacroTargetsEdit(s.memberId)) }
         if (targets == null) {
             MfpEmptyState(
                 title = if (s.self) stringResource(R.string.targets_empty_title) else stringResource(R.string.targets_change_of, s.memberName),
                 body = stringResource(R.string.targets_empty_body),
                 icon = FoodIcons.Target,
                 module = MfpModule.Alimentacao,
-                actions = { MfpButton(stringResource(R.string.targets_set_in_grams), edit, Modifier.fillMaxWidth()) },
+                actions = {
+                    MfpButton(stringResource(R.string.targets_set_in_grams), { edit(s.memberId) }, Modifier.fillMaxWidth())
+                    // RN-ALI-MACRO-004: no suggestion for a dependent.
+                    if (!s.dependent) MfpButton(stringResource(R.string.targets_calculate_suggestion), { suggest(s.memberId) }, Modifier.fillMaxWidth(), style = MfpButtonStyle.Outline)
+                },
             )
             if (s.dependent) Note(stringResource(R.string.targets_dependent_no_suggestion))
             return@MemberFrame
         }
-        val you = stringResource(R.string.diary_you_lower)
-        Panel {
-            PanelHeading(stringResource(R.string.targets_daily))
-            targets.effectiveKcal?.let { BigKcal(it) }
-            TargetsSplit(targets)
-            s.data.history.firstOrNull()?.let { Note(stringResource(R.string.targets_last_change, FoodsFormat.shortDate(it.changedAt), s.who(it.changedBy, you))) }
-            Note(stringResource(R.string.targets_health_notice))
+        val last = s.data.history.firstOrNull()
+        // The weight moved since the suggestion: the target never changes by itself.
+        if (s.data.staleSuggestion && staleKey(s) !in kept) {
+            MfpBanner(
+                stringResource(R.string.targets_stale_banner, last?.let { FoodsFormat.shortDate(it.changedAt) }.orEmpty(), WeightFormat.text(s.data.suggestionWeightKg ?: 0.0), WeightFormat.text(s.data.currentWeightKg ?: 0.0), WeightFormat.unit()),
+                tone = MfpTone.Warning,
+                actions = {
+                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        MfpButton(stringResource(R.string.targets_recalculate), { suggest(s.memberId) }, style = MfpButtonStyle.Text)
+                        MfpButton(stringResource(R.string.targets_keep), { viewModel.keepStale(s) }, style = MfpButtonStyle.Text)
+                    }
+                },
+            )
         }
-        Panel {
-            PanelHeading(stringResource(R.string.targets_who_sees))
-            Note(stringResource(R.string.targets_who_sees_body))
+        val goalKg = s.data.weightGoalTargetKg
+        val lastChange = when {
+            last == null -> null
+            targets.origin == TargetsOrigin.Suggested && goalKg != null ->
+                stringResource(R.string.targets_defined_by_percent_suggested, FoodsFormat.shortDate(last.changedAt), stringResource(R.string.goals_default_name_reach, WeightFormat.withUnit(goalKg)))
+            // The prototype does not say who changed another adult's target (DIV-1722).
+            s.self || s.dependent -> stringResource(R.string.targets_last_change, FoodsFormat.shortDate(last.changedAt), s.who(last.changedBy, you))
+            else -> null
         }
-        MfpButton(
-            if (s.self) stringResource(R.string.targets_change) else stringResource(R.string.targets_change_of, s.memberName),
-            edit,
-            Modifier.fillMaxWidth(),
-            style = MfpButtonStyle.Outline,
-        )
-        MfpButton(stringResource(R.string.targets_history), { navigator.navigate(MfpRoute.MacroTargetsHistory(s.memberId)) }, Modifier.fillMaxWidth(), style = MfpButtonStyle.Text)
-        MfpButton(stringResource(R.string.targets_remove), { removeOpen = true }, Modifier.fillMaxWidth(), style = MfpButtonStyle.Text)
+        if (s.self) {
+            NutriSplit(gap = 12.dp, left = { TargetPanel(targets, lastChange) }) {
+                Panel {
+                    PanelHeading(stringResource(R.string.targets_who_sees))
+                    Note(stringResource(R.string.targets_who_sees_body))
+                }
+                MfpList {
+                    MfpListItem(stringResource(R.string.targets_change), onClick = { edit(s.memberId) })
+                    // RN-ALI-MACRO-004: nor for a dependent on their own target.
+                    if (!s.dependent) MfpListItem(stringResource(R.string.targets_calculate_suggested), onClick = { suggest(s.memberId) })
+                    DailyFoodsRow(s) { navigator.navigate(MfpRoute.MacroTargetsDaily(s.memberId)) }
+                    MfpListItem(stringResource(R.string.targets_history), onClick = { navigator.navigate(MfpRoute.MacroTargetsHistory(s.memberId)) })
+                    RemoveRow { removeOpen = true }
+                }
+            }
+        } else {
+            TargetPanel(targets, lastChange)
+            MfpList {
+                DailyFoodsRow(s) { navigator.navigate(MfpRoute.MacroTargetsDaily(s.memberId)) }
+                // RF-ALI-MACRO-005: the responsible adult also removes a dependent's target.
+                if (s.dependent) RemoveRow { removeOpen = true }
+            }
+        }
         error?.let { MfpBanner(commandErrorText(it), tone = MfpTone.Danger) }
     }
     if (removeOpen) {
         MfpDialog(
             title = stringResource(R.string.targets_remove_title),
             body = stringResource(R.string.targets_remove_body),
-            confirm = stringResource(R.string.targets_remove),
+            confirm = stringResource(R.string.diary_remove),
             dismiss = stringResource(R.string.common_cancel),
             danger = true,
             busy = busy,
@@ -181,12 +243,29 @@ fun TargetsRoute(memberId: String, viewModel: TargetsViewModel = hiltViewModel()
     }
 }
 
+@Composable
+private fun TargetPanel(targets: Targets, lastChange: String?) = Panel {
+    Note(stringResource(R.string.targets_daily))
+    targets.effectiveKcal?.let { BigCalories(it) }
+    TargetsSplit(targets)
+    lastChange?.let { Note(it) }
+}
+
+/** RN-ALI-MACRO-017: whoever sees and changes the target sees and changes the daily foods. */
+@Composable
+private fun DailyFoodsRow(s: MemberData<MemberTargets>, onClick: () -> Unit) =
+    MfpListItem(stringResource(R.string.targets_daily_foods), meta = dailyFoodsMeta(s.data.dailyFoods), onClick = onClick)
+
+@Composable
+private fun RemoveRow(onClick: () -> Unit) =
+    MfpListItem(stringResource(R.string.targets_remove), titleColor = MfpTheme.colors.dangerFg, onClick = onClick)
+
 private fun parseWhole(s: String): Double? = if (s.isBlank()) null else s.trim().replace(',', '.').toDoubleOrNull()?.takeIf { it >= 0 && it == Math.floor(it) } ?: Double.NaN
 private fun text(v: Double?) = v?.let { if (it == Math.floor(it)) it.toLong().toString() else it.toString() }.orEmpty()
 
 /** RF-ALI-MACRO-001, -002, -004 (grams), -009 (calories and %), -011 (restore the goal's split). */
 @Composable
-fun TargetsEditRoute(memberId: String, viewModel: TargetsViewModel = hiltViewModel()) {
+fun TargetsEditRoute(memberId: String, suggested: SuggestedTarget? = null, viewModel: TargetsViewModel = hiltViewModel()) {
     LaunchedEffect(memberId) { viewModel.load(memberId) }
     val state by viewModel.state.collectAsStateWithLifecycle()
     val busy by viewModel.busy.collectAsStateWithLifecycle()
@@ -195,17 +274,25 @@ fun TargetsEditRoute(memberId: String, viewModel: TargetsViewModel = hiltViewMod
     CollectEffects(viewModel.effects, snackbar)
     val ready = (state as? Load.Ready)?.value
     val title = if (ready == null || ready.self) stringResource(R.string.targets_edit_title) else stringResource(R.string.targets_change_of, ready.memberName)
-    if (ready == null) {
-        MemberFrame(title, state, snackbar, viewModel::retry) {}
+    val goalSplit by viewModel.goalSplit.collectAsStateWithLifecycle()
+    LaunchedEffect(ready?.memberId) { ready?.let(viewModel::loadGoalSplit) }
+    // Without a target the form starts on the goal's split, so it waits for it; with one, only "Restaurar" does.
+    if (ready == null || (goalSplit == null && ready.data.targets == null && suggested == null)) {
+        MemberFrame(title, if (ready == null) state else Load.Loading, snackbar, viewModel::retry) {}
         return
     }
-    TargetsForm(title, ready, busy, error, snackbar, viewModel::save)
+    TargetsForm(title, ready, suggested, goalSplit, busy, error, snackbar, viewModel::save)
 }
 
 @Composable
-private fun TargetsForm(title: String, s: MemberData<MemberTargets>, busy: Boolean, error: ActionError?, snackbar: SnackbarHostState, onSave: (TargetsInput) -> Unit) {
-    val current = s.data.targets
-    val startSplit = current?.let(::splitOf) ?: DiaryRules.DEFAULT_SPLIT
+private fun TargetsForm(title: String, s: MemberData<MemberTargets>, suggested: SuggestedTarget?, goalSplit: PercentSplit?, busy: Boolean, error: ActionError?, snackbar: SnackbarHostState, onSave: (TargetsInput) -> Unit) {
+    // "Ajustar" on the suggestion opens the form with it, in calories and % (RF-ALI-MACRO-010 C01).
+    val current = suggested?.let {
+        val split = PercentSplit(it.carbs, it.protein, it.fat)
+        val (carbs, protein, fat) = DiaryRules.gramsFromPercent(it.kcal.toDouble(), split)
+        Targets(it.kcal.toDouble(), protein.toDouble(), carbs.toDouble(), fat.toDouble(), percentMode = true, percent = split)
+    } ?: s.data.targets
+    val startSplit = current?.let(::splitOf) ?: goalSplit ?: DiaryRules.DEFAULT_SPLIT
     var percentMode by rememberSaveable { mutableStateOf(current?.percentMode == true) }
     var gc by rememberSaveable { mutableStateOf(text(current?.carbsG)) }
     var gp by rememberSaveable { mutableStateOf(text(current?.proteinG)) }
@@ -250,7 +337,7 @@ private fun TargetsForm(title: String, s: MemberData<MemberTargets>, busy: Boole
             TargetsInput(false, null, p, c, f, origin = TargetsOrigin.Manual)
         } else {
             if (!kcalOk || sum != 100 || fromPct == null) return
-            val origin = if (split == DiaryRules.DEFAULT_SPLIT) TargetsOrigin.DefaultSplit else TargetsOrigin.Manual
+            val origin = if (split == goalSplit) TargetsOrigin.DefaultSplit else TargetsOrigin.Manual
             TargetsInput(true, k, fromPct.second.toDouble(), fromPct.first.toDouble(), fromPct.third.toDouble(), split, origin)
         }
         onSave(input)
@@ -259,48 +346,66 @@ private fun TargetsForm(title: String, s: MemberData<MemberTargets>, busy: Boole
     FoodsFrame(
         title = title,
         snackbar = snackbar,
-        dock = { MfpActionDock { MfpButton(stringResource(R.string.common_save), ::save, Modifier.fillMaxWidth(), enabled = !(percentMode && sum != 100), busy = busy) } },
+        dock = {
+            MfpActionDock(nutri = true) {
+                MfpButton(stringResource(R.string.common_save), ::save, Modifier.fillMaxWidth(), enabled = !(percentMode && sum != 100), busy = busy, size = MfpButtonSize.Large)
+            }
+        },
     ) {
         TargetsBanner(s)
-        MfpSegmentedControl(
-            stringResource(R.string.targets_how_to_set),
-            listOf(stringResource(R.string.targets_mode_grams), stringResource(R.string.targets_mode_percent)),
-            if (percentMode) 1 else 0,
-            { switchMode(it == 1) },
-        )
-        if (!percentMode) {
-            MfpField(label = stringResource(R.string.nutrition_carbs), value = gc, onValueChange = { gc = it }, kind = MfpFieldKind.Integer, unit = "g")
-            MfpField(label = stringResource(R.string.nutrition_protein), value = gp, onValueChange = { gp = it }, kind = MfpFieldKind.Integer, unit = "g")
-            MfpField(label = stringResource(R.string.nutrition_fat), value = gf, onValueChange = { gf = it }, kind = MfpFieldKind.Integer, unit = "g")
-            Note(stringResource(R.string.targets_total_kcal, DiaryFormat.kcal(gramsKcal)))
-            if (tried && !gramsOk) MfpBanner(stringResource(R.string.targets_grams_invalid), tone = MfpTone.Danger)
-            if (tried && gramsOk && !anyMacro) MfpBanner(stringResource(R.string.targets_macro_required), tone = MfpTone.Danger)
-        } else {
-            MfpField(
-                label = stringResource(R.string.targets_kcal_per_day_field),
-                value = pk,
-                onValueChange = { pk = it },
-                kind = MfpFieldKind.Integer,
-                unit = "kcal",
-                error = if (tried && !kcalOk) stringResource(R.string.targets_kcal_invalid) else null,
+        Stack {
+            MfpSegmentedControl(
+                stringResource(R.string.targets_how_to_set),
+                listOf(stringResource(R.string.targets_mode_grams), stringResource(R.string.targets_mode_percent)),
+                if (percentMode) 1 else 0,
+                { switchMode(it == 1) },
             )
-            MfpField(label = stringResource(R.string.nutrition_carbs), value = pc, onValueChange = { pc = it }, kind = MfpFieldKind.Integer, unit = "%")
-            MfpField(label = stringResource(R.string.nutrition_protein), value = pp, onValueChange = { pp = it }, kind = MfpFieldKind.Integer, unit = "%")
-            MfpField(label = stringResource(R.string.nutrition_fat), value = pf, onValueChange = { pf = it }, kind = MfpFieldKind.Integer, unit = "%")
-            if (sum == 100) {
-                Note(stringResource(R.string.targets_sum100, (fromPct?.first ?: 0).toString(), (fromPct?.second ?: 0).toString(), (fromPct?.third ?: 0).toString()))
+            if (!percentMode) {
+                MacroFields("g", gc, { gc = it }, gp, { gp = it }, gf, { gf = it })
+                // RN-ALI-MACRO-002: the derived calories show only when the three macros are set (DIV-325).
+                if (gramsOk && c != null && p != null && f != null) Note(stringResource(R.string.targets_total_kcal, DiaryFormat.kcal(gramsKcal)))
+                if (tried && !gramsOk) MfpBanner(stringResource(R.string.targets_grams_invalid), tone = MfpTone.Danger)
+                if (tried && gramsOk && !anyMacro) MfpBanner(stringResource(R.string.targets_macro_required), tone = MfpTone.Danger)
             } else {
-                Text(stringResource(R.string.targets_sum_not100), Modifier.fillMaxWidth(), color = MfpTheme.colors.dangerFg, fontSize = 13.sp)
+                MfpField(
+                    label = stringResource(R.string.targets_kcal_per_day_field),
+                    value = pk,
+                    onValueChange = { pk = it },
+                    kind = MfpFieldKind.Integer,
+                    unit = "kcal",
+                    error = if (tried && !kcalOk) stringResource(R.string.targets_kcal_invalid) else null,
+                )
+                MacroFields("%", pc, { pc = it }, pp, { pp = it }, pf, { pf = it })
+                if (sum == 100) {
+                    Note(stringResource(R.string.targets_sum100, (fromPct?.first ?: 0).toString(), (fromPct?.second ?: 0).toString(), (fromPct?.third ?: 0).toString()))
+                    fromPct?.let { TargetsSplit(Targets(k, it.second.toDouble(), it.first.toDouble(), it.third.toDouble(), percentMode = true, percent = split)) }
+                } else {
+                    Text(stringResource(R.string.targets_sum_not100), Modifier.fillMaxWidth(), color = MfpTheme.colors.dangerFg, fontSize = 13.sp, lineHeight = 18.sp)
+                    if (sum > 0) UnbalancedSplit(split, sum)
+                }
+                // Always there, as the prototype `percentual` draws it with the fields already on the goal's split.
+                if (goalSplit != null) {
+                    MfpButton(stringResource(R.string.targets_restore_split, splitText(goalSplit)), {
+                        pc = goalSplit.carbs.toString(); pp = goalSplit.protein.toString(); pf = goalSplit.fat.toString()
+                    }, Modifier.fillMaxWidth(), style = MfpButtonStyle.Text, icon = FoodIcons.Restore)
+                }
             }
-            if (split != DiaryRules.DEFAULT_SPLIT) {
-                val d = DiaryRules.DEFAULT_SPLIT
-                MfpButton(stringResource(R.string.targets_restore_split, splitText(d)), {
-                    pc = d.carbs.toString(); pp = d.protein.toString(); pf = d.fat.toString()
-                }, Modifier.fillMaxWidth(), style = MfpButtonStyle.Text)
-            }
+            // RN-ALI-MACRO-004: no suggestion for a dependent, and the health notice on every edit (DIV-327).
+            if (s.dependent && !s.self) Note(stringResource(R.string.targets_dependent_no_suggestion))
+            Note(stringResource(R.string.targets_health_notice))
         }
         error?.let { MfpBanner(commandErrorText(it), tone = MfpTone.Danger) }
     }
+}
+
+/** Carbs, protein and fat in one unit (`sx-fields`). */
+@Composable
+private fun MacroFields(unit: String, carbs: String, onCarbs: (String) -> Unit, protein: String, onProtein: (String) -> Unit, fat: String, onFat: (String) -> Unit) {
+    FieldGrid(
+        { MfpField(label = stringResource(R.string.nutrition_carbs), value = carbs, onValueChange = onCarbs, kind = MfpFieldKind.Integer, unit = unit) },
+        { MfpField(label = stringResource(R.string.nutrition_protein), value = protein, onValueChange = onProtein, kind = MfpFieldKind.Integer, unit = unit) },
+        { MfpField(label = stringResource(R.string.nutrition_fat), value = fat, onValueChange = onFat, kind = MfpFieldKind.Integer, unit = unit) },
+    )
 }
 
 /** RF-ALI-MACRO-008. */
@@ -312,16 +417,20 @@ fun TargetsHistoryRoute(memberId: String, viewModel: TargetsViewModel = hiltView
     val you = stringResource(R.string.diary_you_lower)
     val suggested = stringResource(R.string.targets_suggested_by_goal)
     MemberFrame(stringResource(R.string.targets_history_title), state, snackbar, viewModel::retry) { s ->
-        s.data.history.forEach { h ->
-            val t = h.targets
-            val total = t.effectiveKcal
-            val title = when {
-                t.carbsG == null && t.proteinG == null && t.fatG == null -> stringResource(R.string.targets_removed_entry)
-                total != null -> "${DiaryFormat.kcal(total)} kcal · ${splitText(splitOf(t))}"
-                else -> stringResource(R.string.targets_created, t.carbsG?.let { text(it) } ?: "—", t.proteinG?.let { text(it) } ?: "—", t.fatG?.let { text(it) } ?: "—")
+        MfpList {
+            val oldest = s.data.history.lastOrNull()
+            s.data.history.forEach { h ->
+                val t = h.targets
+                // The first target, set in grams, reads as the prototype: "Meta criada: 250 g C…".
+                val total = t.effectiveKcal.takeUnless { h === oldest && !t.percentMode }
+                val title = when {
+                    t.carbsG == null && t.proteinG == null && t.fatG == null -> stringResource(R.string.targets_removed_entry)
+                    total != null -> "${DiaryFormat.kcal(total)} kcal · ${splitText(splitOf(t))}"
+                    else -> stringResource(R.string.targets_created, t.carbsG?.let { text(it) } ?: "—", t.proteinG?.let { text(it) } ?: "—", t.fatG?.let { text(it) } ?: "—")
+                }
+                val meta = listOfNotNull(FoodsFormat.shortDate(h.changedAt), s.who(h.changedBy, you), suggested.takeIf { t.origin == TargetsOrigin.Suggested }).joinToString(" · ")
+                MfpListItem(title = title, meta = meta)
             }
-            val meta = listOfNotNull(FoodsFormat.shortDate(h.changedAt), s.who(h.changedBy, you), suggested.takeIf { t.origin == TargetsOrigin.Suggested }).joinToString(" · ")
-            MfpListItem(title = title, meta = meta)
         }
     }
 }
@@ -344,33 +453,38 @@ fun RestrictionsRoute(memberId: String, viewModel: RestrictionsViewModel = hiltV
     val navigator = LocalMfpNavigator.current
     CollectEffects(viewModel.effects, snackbar)
     ShowNotice(viewModel::takeNotice, snackbar)
-    MemberFrame(stringResource(R.string.restrictions_title), state, snackbar, viewModel::retry) { s ->
+    val firstOpening by viewModel.firstOpening.collectAsStateWithLifecycle()
+    MemberFrame(stringResource(R.string.restrictions_title), state, snackbar, viewModel::retry, named = true) { s ->
+        MemberChips(s.context, s.memberId, viewModel::pick)
         RestrictionsBanner(s)
+        if (firstOpening) MfpBanner(stringResource(R.string.restrictions_health_notice), tone = MfpTone.Info)
         val r = s.data
-        val change = stringResource(R.string.restrictions_change)
-        val dietLabel = stringResource(R.string.restrictions_diet)
-        val allergiesLabel = stringResource(R.string.restrictions_allergies_and_intolerances)
-        Panel {
-            Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-                Column(Modifier.weight(1f)) {
-                    PanelHeading(dietLabel)
-                    Note(r.diet?.let(FoodsFormat::dietName) ?: stringResource(R.string.restrictions_no_diet))
-                }
-                MfpButton(change, { navigator.navigate(MfpRoute.RestrictionsDiet(s.memberId)) }, Modifier.semantics { contentDescription = "$change: $dietLabel" }, style = MfpButtonStyle.Text)
+        Stack {
+            RestrictionPanel(stringResource(R.string.restrictions_diet), { navigator.navigate(MfpRoute.RestrictionsDiet(s.memberId)) }) {
+                Note(r.diet?.let(FoodsFormat::dietName) ?: stringResource(R.string.restrictions_no_diet))
             }
-        }
-        Panel {
-            Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-                Column(Modifier.weight(1f)) {
-                    PanelHeading(allergiesLabel)
-                    if (r.restrictions.isEmpty()) Note("—")
-                    r.restrictions.forEach { Note(restrictionName(it)) }
+            RestrictionPanel(stringResource(R.string.restrictions_allergies_and_intolerances), { navigator.navigate(MfpRoute.RestrictionsAllergies(s.memberId)) }) {
+                if (r.restrictions.isEmpty()) {
+                    Note("—")
+                } else {
+                    FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                        r.restrictions.forEach { MfpBadge(restrictionName(it), tone = MfpTone.Warning) }
+                    }
                 }
-                MfpButton(change, { navigator.navigate(MfpRoute.RestrictionsAllergies(s.memberId)) }, Modifier.semantics { contentDescription = "$change: $allergiesLabel" }, style = MfpButtonStyle.Text)
             }
+            if (s.self || !s.dependent) Note(stringResource(R.string.restrictions_explain))
         }
-        Note(stringResource(R.string.restrictions_explain))
-        MfpBanner(stringResource(R.string.restrictions_health_notice), tone = MfpTone.Info)
+    }
+}
+
+/** One kind of restriction with its "Alterar" centred under it (prototype Restricoes `ver`). */
+@Composable
+private fun RestrictionPanel(label: String, onChange: () -> Unit, content: @Composable () -> Unit) {
+    val change = stringResource(R.string.restrictions_change)
+    Panel {
+        PanelHeading(label)
+        content()
+        MfpButton(change, onChange, Modifier.align(Alignment.CenterHorizontally).semantics { contentDescription = "$change: $label" }, style = MfpButtonStyle.Text, icon = FoodIcons.Edit)
     }
 }
 
@@ -394,7 +508,11 @@ private fun RestrictionsEdit(
         state,
         snackbar,
         viewModel::retry,
-        dock = { s -> MfpActionDock { MfpButton(stringResource(R.string.common_save), { onSave(s.data) }, Modifier.fillMaxWidth(), enabled = changed(s.data), busy = busy) } },
+        dock = { s ->
+            MfpActionDock(nutri = true) {
+                MfpButton(stringResource(R.string.common_save), { onSave(s.data) }, Modifier.fillMaxWidth(), enabled = changed(s.data), busy = busy, size = MfpButtonSize.Large)
+            }
+        },
     ) { s ->
         RestrictionsBanner(s)
         content(s)
@@ -416,12 +534,12 @@ fun DietRoute(memberId: String, viewModel: RestrictionsViewModel = hiltViewModel
     val dietLabel = stringResource(R.string.restrictions_diet)
     RestrictionsEdit(dietLabel, memberId, viewModel, changed = { value(it) != it.diet }, onSave = { viewModel.save(value(it), it.restrictions) }) { s ->
         val options = listOf<Pair<String?, String>>(null to stringResource(R.string.restrictions_no_diet)) + NutritionNames.diets.map { it.id to FoodsFormat.dietName(it.id) }
-        Column(Modifier.fillMaxWidth().selectableGroup().semantics { contentDescription = dietLabel }, verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        Column(Modifier.fillMaxWidth().selectableGroup().semantics { contentDescription = dietLabel }, verticalArrangement = Arrangement.spacedBy(12.dp)) {
             options.forEach { (id, name) ->
-                MfpListItem(title = name, meta = id?.let { hints[it] }, selected = value(s.data) == id, onClick = {
+                MfpCheckboxCard(name, value(s.data) == id, {
                     choice = id
                     picked = true
-                })
+                }, description = id?.let { hints[it] }, radio = true, roundMark = true)
             }
         }
     }
@@ -440,13 +558,14 @@ fun AllergiesRoute(memberId: String, viewModel: RestrictionsViewModel = hiltView
         onSave = { viewModel.save(it.diet, value(it)) },
     ) { s ->
         val v = value(s.data)
-        listOf("allergy" to R.string.restrictions_allergies, "intolerance" to R.string.restrictions_intolerances).forEach { (kind, legend) ->
-            GroupHeading(stringResource(legend))
-            NutritionNames.restrictions.filter { it.kind == kind }.forEach { r ->
-                val label = if (kind == "allergy") FoodsFormat.allergenName(r.allergens.firstOrNull().orEmpty()) else r.name()
-                MfpCheckboxCard(label, r.id in v, { on -> picked = if (on) v + r.id else v - r.id })
+        Stack {
+            listOf("allergy" to R.string.restrictions_allergies, "intolerance" to R.string.restrictions_intolerances).forEach { (kind, legend) ->
+                NutriGroup(stringResource(legend))
+                NutritionNames.restrictions.filter { it.kind == kind }.forEach { r ->
+                    val label = if (kind == "allergy") FoodsFormat.allergenName(r.allergens.firstOrNull().orEmpty()) else r.name()
+                    MfpCheckbox(label, r.id in v, { on -> picked = if (on) v + r.id else v - r.id })
+                }
             }
         }
-        Note(stringResource(R.string.restrictions_explain))
     }
 }

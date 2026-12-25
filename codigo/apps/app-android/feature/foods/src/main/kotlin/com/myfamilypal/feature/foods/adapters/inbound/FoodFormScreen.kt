@@ -56,7 +56,7 @@ fun FoodFormRoute(foodId: String?, viewModel: FoodFormViewModel = hiltViewModel(
     CollectEffects(viewModel.effects, snackbar)
     step?.let { s ->
         val chosen = (state as? Load.Ready)?.value?.form?.ingredients.orEmpty().map { it.foodId }.toSet()
-        FoodPickerScreens(s, viewModel.picker, stringResource(R.string.recipes_ingredient), chosen, snackbar, viewModel::ingredientChosen)
+        FoodPickerScreens(s, viewModel.picker, stringResource(R.string.recipes_ingredient), chosen, snackbar, onDone = viewModel::ingredientChosen)
         return
     }
     FoodFormScreen(foodId != null, state, busy, error, snackbar, viewModel::edit, viewModel::addIngredient, viewModel::save)
@@ -222,7 +222,7 @@ private fun MacroField(label: String, unit: String, value: String, error: FieldE
 
 /** Fields of the form (sx-fields): stacked on the phone, two columns from 600 dp, 16 dp apart. */
 @Composable
-private fun FieldGrid(vararg fields: @Composable () -> Unit) {
+internal fun FieldGrid(vararg fields: @Composable () -> Unit) {
     val columns = if (mfpCompactWindow()) 1 else 2
     Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
         fields.toList().chunked(columns).forEach { row ->

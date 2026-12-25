@@ -230,6 +230,8 @@ fun MfpCheckboxCard(
     description: String? = null,
     enabled: Boolean = true,
     radio: Boolean = false,
+    /** Round mark, as the Alimentação prototypes draw their choice cards. */
+    roundMark: Boolean = false,
 ) {
     // Como no web: marcar a caixa tira o foco do campo de texto (o clique foca o checkbox).
     val focus = LocalFocusManager.current
@@ -252,7 +254,7 @@ fun MfpCheckboxCard(
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(12.dp),
     ) {
-        MfpCheckboxBox(checked, enabled)
+        MfpCheckboxBox(checked, enabled, shape = if (roundMark) CircleShape else RoundedCornerShape(7.dp))
         CheckboxText(label, description, enabled, bold = true)
     }
 }
