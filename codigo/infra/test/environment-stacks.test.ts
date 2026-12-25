@@ -231,6 +231,9 @@ describe.each(['dev', 'prod'] as const)('environment app %s', (env) => {
       ['Query', ['s3:GetObject']],
     ]);
     for (const s of reach) expect(JSON.stringify(s.Resource)).toContain('/alimentos-de-marca/*');
+    // Whoever reads the ingredients of a family's records finds the branded ones too.
+    const readers = ofType(stack, 'AWS::Lambda::Function').filter(([, r]) => JSON.stringify(r.Properties?.['Environment'] ?? {}).includes('BRANDED_TABLE_NAME')).map(([id]) => id.replace(/[0-9A-F]{8}$/, ''));
+    expect(readers.sort()).toEqual(['AdminCommand', 'AdminQuery', 'BaseFoodRecipes', 'BrandedCatalogLoad', 'Command', 'Query']);
   });
 
   it.runIf(env === 'dev')('svc-agente: calls one model, through its US profile, always with the content filter', () => {

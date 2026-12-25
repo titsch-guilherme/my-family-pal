@@ -161,18 +161,23 @@ export class AlimentacaoStack extends Stack {
       const admin = managementFunctions(this, fn, props.management, { service: SERVICE, slug: SLUG, writeTable: props.writeTable, readTable: props.readTable, pseudonym, catalog: true, queryMemorySize: searchMemory });
       readBranded(admin.command, { searches: false });
       readBranded(admin.query, { searches: true });
-      this.baseCatalogManagement(config, props.management, props, fn, pseudonym);
+      const recipes = this.baseCatalogManagement(config, props.management, props, fn, pseudonym);
+      // A recipe with a corrected item may have a branded product too, and all its ingredients are read again.
+      readBranded(recipes, { searches: false });
     }
   }
 
-  /** The operators' functions (RF-BKO-CATBASE-*, ADR-0061): apart from the families' ones, with only the base catalog in reach. */
+  /**
+   * The operators' functions (RF-BKO-CATBASE-*, ADR-0061): apart from the families' ones, with only the base catalog in reach.
+   * Answers the function that follows a correction in the families' recipes.
+   */
   private baseCatalogManagement(
     config: EnvConfig,
     management: ManagementAccess,
     { writeTable, key, bus, alarms }: AlimentacaoStackProps,
     fn: ServiceFunctionFactory,
     pseudonym: ReturnType<typeof pseudonymSecretAccess>,
-  ): void {
+  ): lambda.Function {
     const batches = catalogBatches(this, {
       prefix: `mfp-${config.name}-${SERVICE}`,
       origins: (config.backoffice?.logouts ?? []).map((url) => new URL(url).origin),
@@ -204,7 +209,7 @@ export class AlimentacaoStack extends Stack {
     allow(worker, ['GetItem', 'BatchGetItem', 'Query', 'PutItem', 'BatchWriteItem', 'DeleteItem'], ['CATALOG#*']);
     allow(query, ['GetItem', 'BatchGetItem', 'Query'], ['CATALOG#*']);
     managementRoutes(management, SLUG, { command, query, operations: BASE_CATALOG_OPERATIONS });
-    this.baseFoodRecipes(config, { writeTable, bus, alarms }, fn, pseudonym);
+    return this.baseFoodRecipes(config, { writeTable, bus, alarms }, fn, pseudonym);
   }
 
   /**
@@ -216,7 +221,7 @@ export class AlimentacaoStack extends Stack {
     { writeTable, bus, alarms }: Pick<AlimentacaoStackProps, 'writeTable' | 'bus' | 'alarms'>,
     fn: ServiceFunctionFactory,
     pseudonym: ReturnType<typeof pseudonymSecretAccess>,
-  ): void {
+  ): lambda.Function {
     const prefix = `mfp-${config.name}-${SERVICE}`;
     const recipes = fn('BaseFoodRecipes', serviceDist(SERVICE, 'command-side', 'base-food-recipes'), 'index.handler', { TABLE_NAME: writeTable.tableName, ...pseudonym.variables }, 300);
     writeTable.grantReadWriteData(recipes);
@@ -233,5 +238,6 @@ export class AlimentacaoStack extends Stack {
       targets: [new targets.SqsQueue(queue)],
     });
     dlqAlarm(this, alarms, 'BaseFoodRecipesDlqAlarm', dlq, `${SERVICE}-base-food-recipes`);
+    return recipes;
   }
 }
