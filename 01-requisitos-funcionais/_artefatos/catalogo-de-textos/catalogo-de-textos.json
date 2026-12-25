@@ -9602,6 +9602,7 @@
         "android:recipes",
         "ios:recipes",
         "web:recipes",
+        "web:admin-users-families",
         "web:tasks"
       ],
       "nota": "Catálogo de alimentos (módulo 02), mensagens de erro e paginação da lista (code review do PR 67, DEC-071)."
@@ -23284,7 +23285,8 @@
       "en-US": "E-mail and password",
       "pt-BR": "E-mail e senha",
       "destinos": [
-        "android:account"
+        "android:account",
+        "web:admin-users-families"
       ],
       "nota": "Conta com senha no lugar de \"Conta Google\" (ADR-0071)."
     },
@@ -24535,6 +24537,30 @@
         "web:admin-audit"
       ]
     },
+    "ops.openRecordTitle": {
+      "en-US": "Why open this record?",
+      "pt-BR": "Por que abrir esta ficha?",
+      "destinos": [
+        "web:admin-users-families"
+      ],
+      "nota": "Fichas do backoffice (RF-BKO-VISAO-002, -003): textos que o protótipo aprovado não tinha."
+    },
+    "ops.openRecordBody": {
+      "en-US": "The reason applies to this family for 30 minutes and is recorded in the audit trail.",
+      "pt-BR": "O motivo vale para esta família por 30 minutos e entra na trilha de auditoria.",
+      "destinos": [
+        "web:admin-users-families"
+      ],
+      "nota": "Fichas do backoffice (RF-BKO-VISAO-002, -003): textos que o protótipo aprovado não tinha."
+    },
+    "ops.openRecord": {
+      "en-US": "Open record",
+      "pt-BR": "Abrir ficha",
+      "destinos": [
+        "web:admin-users-families"
+      ],
+      "nota": "Fichas do backoffice (RF-BKO-VISAO-002, -003): textos que o protótipo aprovado não tinha."
+    },
     "ops.passkeyRequired": {
       "en-US": "You will be asked for your passkey",
       "pt-BR": "Será pedida a sua passkey",
@@ -25612,6 +25638,30 @@
         "web:admin-users-families"
       ]
     },
+    "opsUser.units": {
+      "en-US": "Units",
+      "pt-BR": "Unidades",
+      "destinos": [
+        "web:admin-users-families"
+      ],
+      "nota": "Fichas do backoffice (RF-BKO-VISAO-002, -003): textos que o protótipo aprovado não tinha."
+    },
+    "opsUser.unitsMetric": {
+      "en-US": "metric",
+      "pt-BR": "métricas",
+      "destinos": [
+        "web:admin-users-families"
+      ],
+      "nota": "Fichas do backoffice (RF-BKO-VISAO-002, -003): textos que o protótipo aprovado não tinha."
+    },
+    "opsUser.unitsImperial": {
+      "en-US": "imperial",
+      "pt-BR": "imperiais",
+      "destinos": [
+        "web:admin-users-families"
+      ],
+      "nota": "Fichas do backoffice (RF-BKO-VISAO-002, -003): textos que o protótipo aprovado não tinha."
+    },
     "opsUser.createdOn": {
       "en-US": "Created on",
       "pt-BR": "Criada em",
@@ -26139,6 +26189,14 @@
       "destinos": [
         "web:admin-users-families"
       ]
+    },
+    "opsFamily.noAdmin": {
+      "en-US": "Family without an active administrator",
+      "pt-BR": "Família sem administrador ativo",
+      "destinos": [
+        "web:admin-users-families"
+      ],
+      "nota": "Fichas do backoffice (RF-BKO-VISAO-002, -003): textos que o protótipo aprovado não tinha."
     },
     "opsFamily.members": {
       "en-US": "Members ({count})",
