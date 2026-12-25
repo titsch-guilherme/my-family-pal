@@ -16,7 +16,7 @@ name: "registrar um alimento no diário"
     timeout: 30000
 - tapOn: ${ALIMENTO}
 - extendedWaitUntil:
-    visible: "Quanto\\?"
+    visible: "Quanto\\?(, .+)?"
     timeout: 15000
 - runFlow: escolher-gramas.yaml
 - runFlow:

@@ -198,7 +198,7 @@ onFlowComplete:
 - tapOn: "Salvar"
 # O alimento novo volta como o ingrediente a medir.
 - extendedWaitUntil:
-    visible: "Quanto\\?"
+    visible: "Quanto\\?(, .+)?"
     timeout: 20000
 - runFlow: ../../subflows/escolher-gramas.yaml
 - runFlow:

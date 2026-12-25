@@ -147,7 +147,7 @@ onFlowComplete:
     timeout: 20000
 - tapOn: "Frango grelhado"
 - extendedWaitUntil:
-    visible: "Quanto\\?"
+    visible: "Quanto\\?(, .+)?"
     timeout: 15000
 - assertVisible: "Medida: porção.*|porção"
 - assertVisible: "227"
