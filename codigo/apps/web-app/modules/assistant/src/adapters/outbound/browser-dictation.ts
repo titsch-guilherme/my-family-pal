@@ -25,6 +25,8 @@ interface RecognitionClass {
 type ResultEvent = Event & { readonly results: ArrayLike<ArrayLike<{ readonly transcript: string }>> };
 
 const ENDS: Readonly<Record<string, DictationEnd>> = {
+  // Silence from the start.
+  'no-speech': 'ended',
   'not-allowed': 'denied',
   'audio-capture': 'denied',
   'service-not-allowed': 'unsupported',
@@ -70,7 +72,7 @@ export const browserDictation: Dictation = {
       );
     });
     recognition.addEventListener('error', (event) => {
-      reason = ENDS[(event as Event & { readonly error: string }).error] ?? 'ended';
+      reason = ENDS[(event as Event & { readonly error: string }).error] ?? 'interrupted';
     });
     // Always comes after an error, too.
     recognition.addEventListener('end', () => onEnd(reason), { once: true });

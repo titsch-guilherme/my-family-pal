@@ -2,7 +2,8 @@
 
 /** `downloadable`: the device can, once it has the language. */
 export type DictationSupport = 'ready' | 'downloadable' | 'none';
-export type DictationEnd = 'ended' | 'denied' | 'unsupported';
+/** `interrupted`: cut by something else than the silence or the person, maybe in the middle of a sentence. */
+export type DictationEnd = 'ended' | 'interrupted' | 'denied' | 'unsupported';
 
 export interface DictationListener {
   /** All that was understood since the start, corrected as the person goes on. */

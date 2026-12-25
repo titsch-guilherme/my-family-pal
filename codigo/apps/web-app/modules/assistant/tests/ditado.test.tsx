@@ -191,12 +191,15 @@ describe('the end of the speech', () => {
     expect(onSpoken).toHaveBeenCalledExactlyOnceWith('fiz dez com trinta');
   });
 
-  it('is not told when nothing was said, when the microphone was refused or when the person touches to stop', async () => {
+  it('is not told when nothing was said, when the microphone was refused or cut, or when the person touches to stop', async () => {
     const { microphone, onSpoken } = await heard();
     await microphone.end();
     await touch('Ditar');
     await microphone.hear('fiz');
     await microphone.end('denied');
+    await touch('Ditar');
+    await microphone.hear('fiz dez');
+    await microphone.end('interrupted');
     await touch('Ditar');
     await microphone.hear('fiz dez');
     await touch('Parar de ouvir');
@@ -264,5 +267,21 @@ describe('the speech recognition of the browser', () => {
     recognition.dispatchEvent(Object.assign(new Event('error'), { error: 'not-allowed' }));
     recognition.dispatchEvent(new Event('end'));
     expect(onEnd).toHaveBeenCalledExactlyOnceWith('denied');
+  });
+
+  it('tells the silence from what cut the speech', () => {
+    vi.stubGlobal('SpeechRecognition', Local);
+    const endAfter = (error?: string) => {
+      const onEnd = vi.fn();
+      browserDictation.listen('pt-BR', { onText: vi.fn(), onEnd });
+      const recognition = made.at(-1)!;
+      if (error) recognition.dispatchEvent(Object.assign(new Event('error'), { error }));
+      recognition.dispatchEvent(new Event('end'));
+      return onEnd.mock.calls;
+    };
+    expect(endAfter()).toEqual([['ended']]);
+    expect(endAfter('no-speech')).toEqual([['ended']]);
+    expect(endAfter('aborted')).toEqual([['interrupted']]);
+    expect(endAfter('network')).toEqual([['interrupted']]);
   });
 });
