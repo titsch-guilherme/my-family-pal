@@ -50,6 +50,7 @@ import com.myfamilypal.core.designsystem.components.MfpProgressBar
 import com.myfamilypal.core.designsystem.components.MfpSheet
 import com.myfamilypal.core.designsystem.components.MfpTone
 import com.myfamilypal.core.designsystem.theme.MfpTheme
+import com.myfamilypal.core.navigation.LocalMfpNavigator
 import com.myfamilypal.core.navigation.MfpRoute
 import com.myfamilypal.feature.menu.R
 import com.myfamilypal.feature.menu.domain.MenuRules
@@ -72,10 +73,17 @@ fun MenuRoute(viewModel: MenuWeekViewModel = hiltViewModel()) {
     CollectEffects(viewModel.effects, snackbar)
     ShowNotice(viewModel::takeNotice, snackbar)
     when (val s = state) {
-        Load.Loading -> MenuFrame(stringResource(R.string.nav_menu_section), snackbar, back = false) { MenuLoading() }
-        is Load.Failed -> MenuFrame(stringResource(R.string.nav_menu_section), snackbar, back = false) { MenuLoadError(viewModel::retry) }
+        Load.Loading -> MenuFrame(stringResource(R.string.nav_menu_section), snackbar, back = false, actions = { ShoppingListButton() }) { MenuLoading() }
+        is Load.Failed -> MenuFrame(stringResource(R.string.nav_menu_section), snackbar, back = false, actions = { ShoppingListButton() }) { MenuLoadError(viewModel::retry) }
         is Load.Ready -> WeekScreen(s.value, viewModel, snackbar)
     }
+}
+
+/** The shopping list opens from the menu for every member, whatever the week shows (RF-ALI-COMPRAS-001 C01, C04). */
+@Composable
+private fun ShoppingListButton() {
+    val navigator = LocalMfpNavigator.current
+    MfpIconButton(MenuIcons.Cart, stringResource(R.string.shopping_title), { navigator.navigate(MfpRoute.ShoppingList) })
 }
 
 @Composable
@@ -88,13 +96,12 @@ private fun WeekScreen(s: MenuWeekViewModel.State, vm: MenuWeekViewModel, snackb
     var approveOpen by rememberSaveable { mutableStateOf(false) }
     val menu = (s.menu as? Load.Ready)?.value
     val ctx = s.context
-    val more: (@Composable () -> Unit)? = if (ctx.canEdit && menu != null && !s.past) {
-        { MfpIconButton(MenuIcons.More, stringResource(R.string.nutrition_more_actions), { sheet = WeekSheet.More }) }
-    } else {
-        null
+    val actions = @Composable {
+        ShoppingListButton()
+        if (ctx.canEdit && menu != null && !s.past) MfpIconButton(MenuIcons.More, stringResource(R.string.nutrition_more_actions), { sheet = WeekSheet.More })
     }
 
-    MenuFrame(stringResource(R.string.nav_menu_section), snackbar, back = false, actions = more) {
+    MenuFrame(stringResource(R.string.nav_menu_section), snackbar, back = false, actions = actions) {
         SectionNav()
         WeekHeader(s, menu, vm)
         val generating = s.generating

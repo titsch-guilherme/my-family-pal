@@ -367,7 +367,7 @@
       ]
     },
     "shopping": {
-      "descricao": "Lista de compras da família: itens a comprar, comprados, adicionar, editar, mover e limpar. Só no web por enquanto: Android e iPhone entram no PR de cada plataforma.",
+      "descricao": "Lista de compras da família: itens a comprar, comprados, adicionar, editar, mover e limpar. No web e no Android; o iPhone entra no PR da plataforma.",
       "capacidades": [
         "CAP-ALI-COMPRAS"
       ],
@@ -9267,6 +9267,7 @@
       "en-US": "oz",
       "pt-BR": "oz",
       "destinos": [
+        "android:menu",
         "web:foods",
         "web:recipes",
         "web:menu"
@@ -9277,6 +9278,7 @@
       "en-US": "fl oz",
       "pt-BR": "fl oz",
       "destinos": [
+        "android:menu",
         "web:foods",
         "web:recipes",
         "web:menu"
@@ -15470,6 +15472,7 @@
       "en-US": "Shopping list",
       "pt-BR": "Lista de compras",
       "destinos": [
+        "android:menu",
         "web:menu"
       ]
     },
@@ -15477,6 +15480,7 @@
       "en-US": "View list",
       "pt-BR": "Ver lista",
       "destinos": [
+        "android:menu",
         "web:menu"
       ]
     },
@@ -15484,6 +15488,7 @@
       "en-US": "View menu",
       "pt-BR": "Ver cardápio",
       "destinos": [
+        "android:menu",
         "web:menu"
       ]
     },
@@ -15491,6 +15496,7 @@
       "en-US": "To buy",
       "pt-BR": "A comprar",
       "destinos": [
+        "android:menu",
         "web:menu"
       ]
     },
@@ -15498,6 +15504,7 @@
       "en-US": "Bought",
       "pt-BR": "Comprados",
       "destinos": [
+        "android:menu",
         "web:menu"
       ]
     },
@@ -15505,6 +15512,7 @@
       "en-US": "1 bought",
       "pt-BR": "1 comprado",
       "destinos": [
+        "android:menu",
         "web:menu"
       ]
     },
@@ -15515,6 +15523,7 @@
         "count"
       ],
       "destinos": [
+        "android:menu",
         "web:menu"
       ]
     },
@@ -15522,6 +15531,7 @@
       "en-US": "Add item",
       "pt-BR": "Adicionar item",
       "destinos": [
+        "android:menu",
         "web:menu"
       ]
     },
@@ -15529,6 +15539,7 @@
       "en-US": "New item",
       "pt-BR": "Novo item",
       "destinos": [
+        "android:menu",
         "web:menu"
       ]
     },
@@ -15536,6 +15547,7 @@
       "en-US": "Write an item",
       "pt-BR": "Escreva um item",
       "destinos": [
+        "android:menu",
         "web:menu"
       ]
     },
@@ -15543,6 +15555,7 @@
       "en-US": "Item",
       "pt-BR": "Item",
       "destinos": [
+        "android:menu",
         "web:menu"
       ]
     },
@@ -15550,6 +15563,7 @@
       "en-US": "Remove",
       "pt-BR": "Remover",
       "destinos": [
+        "android:menu",
         "web:menu"
       ]
     },
@@ -15560,6 +15574,7 @@
         "name"
       ],
       "destinos": [
+        "android:menu",
         "web:menu"
       ]
     },
@@ -15567,6 +15582,7 @@
       "en-US": "Clear bought",
       "pt-BR": "Limpar comprados",
       "destinos": [
+        "android:menu",
         "web:menu",
         "web:assistant"
       ]
@@ -15575,6 +15591,7 @@
       "en-US": "1 bought item deleted.",
       "pt-BR": "1 comprado apagado.",
       "destinos": [
+        "android:menu",
         "web:menu"
       ]
     },
@@ -15585,6 +15602,7 @@
         "count"
       ],
       "destinos": [
+        "android:menu",
         "web:menu"
       ]
     },
@@ -15595,6 +15613,7 @@
         "name"
       ],
       "destinos": [
+        "android:menu",
         "web:menu"
       ]
     },
@@ -15602,6 +15621,7 @@
       "en-US": "Move up",
       "pt-BR": "Mover para cima",
       "destinos": [
+        "android:menu",
         "web:menu"
       ]
     },
@@ -15609,6 +15629,7 @@
       "en-US": "Move down",
       "pt-BR": "Mover para baixo",
       "destinos": [
+        "android:menu",
         "web:menu"
       ]
     },
@@ -15616,6 +15637,7 @@
       "en-US": "Nothing to buy",
       "pt-BR": "Nada para comprar",
       "destinos": [
+        "android:menu",
         "web:menu"
       ]
     },
@@ -15623,6 +15645,7 @@
       "en-US": "Approve the week's menu and the ingredients show up here, or write an item.",
       "pt-BR": "Aprove o cardápio da semana e os ingredientes aparecem aqui, ou escreva um item.",
       "destinos": [
+        "android:menu",
         "web:menu"
       ]
     },
@@ -15630,6 +15653,7 @@
       "en-US": "The list has reached 300 items. Check or remove one to add another.",
       "pt-BR": "A lista chegou a 300 itens. Marque ou remova algum para adicionar outro.",
       "destinos": [
+        "android:menu",
         "web:menu"
       ]
     },
@@ -15640,6 +15664,7 @@
         "time"
       ],
       "destinos": [
+        "android:menu",
         "web:menu"
       ]
     },
@@ -15647,6 +15672,7 @@
       "en-US": "Loading",
       "pt-BR": "Carregando",
       "destinos": [
+        "android:menu",
         "web:menu"
       ]
     },
@@ -15654,6 +15680,7 @@
       "en-US": "This item is no longer on the list.",
       "pt-BR": "Este item já saiu da lista.",
       "destinos": [
+        "android:menu",
         "web:menu"
       ]
     },

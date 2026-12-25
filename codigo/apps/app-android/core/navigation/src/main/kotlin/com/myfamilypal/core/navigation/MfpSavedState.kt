@@ -55,6 +55,7 @@ val mfpNavKeys = SerializersModule {
         subclass(MfpRoute.Menu::class)
         subclass(MfpRoute.MenuMeal::class)
         subclass(MfpRoute.MenuToday::class)
+        subclass(MfpRoute.ShoppingList::class)
         subclass(MfpRoute.Workouts::class)
         subclass(MfpRoute.Goals::class)
         subclass(MfpRoute.Measurements::class)

@@ -354,6 +354,24 @@ data class WeeklyMenuDto(
 @Serializable data class MenuSetupGuideDto(val visible: Boolean, val completedSteps: Int = 0, val steps: List<MenuGuideStepDto> = emptyList())
 @Serializable data class DismissMenuSetupGuideBody(val familyId: String)
 
+// ------------------------------------------------------------------------------------------------- shopping list
+
+@Serializable data class ShoppingFoodDto(val foodId: String, val name: String)
+@Serializable data class ShoppingMeasureDto(val quantity: Double, val measureId: String, val measureName: String)
+@Serializable data class ShoppingAmountDto(val value: Double, val unit: String, val measure: ShoppingMeasureDto? = null)
+
+/** `kind` `menu`: [food] and [amount]; `written`: [text] (RN-ALI-COMPRAS-002). */
+@Serializable data class ShoppingItemDto(val itemId: String, val kind: String, val text: String? = null, val food: ShoppingFoodDto? = null, val amount: ShoppingAmountDto? = null, val checkedAt: String? = null)
+
+/** QRY-GetShoppingList (RF-ALI-COMPRAS-001): `ready` is false until the family's list is prepared. */
+@Serializable data class ShoppingListDto(val ready: Boolean, val toBuy: List<ShoppingItemDto> = emptyList(), val checked: List<ShoppingItemDto> = emptyList())
+@Serializable data class ShoppingListBody(val familyId: String)
+@Serializable data class AddShoppingItemsBody(val familyId: String, val texts: List<String>)
+@Serializable data class SetShoppingItemsCheckedBody(val familyId: String, val itemIds: List<String>, val checked: Boolean)
+@Serializable data class RemoveShoppingItemBody(val familyId: String, val itemId: String)
+@Serializable data class RestoreShoppingItemsBody(val familyId: String, val itemIds: List<String>)
+@Serializable data class ShoppingItemIdsResult(val itemIds: List<String> = emptyList())
+
 object NutritionContracts {
     private fun q(name: String) = ApiPaths.query(ServiceSlug.Nutrition, 1, name)
     private fun c(name: String) = ApiPaths.command(ServiceSlug.Nutrition, 1, name)
@@ -399,4 +417,14 @@ object NutritionContracts {
     val duplicateWeeklyMenu = c("DuplicateWeeklyMenu")
     val getMenuSetupGuide = q("GetMenuSetupGuide")
     val dismissMenuSetupGuide = c("DismissMenuSetupGuide")
+
+    val getShoppingList = q("GetShoppingList")
+    val prepareShoppingList = c("PrepareShoppingList")
+    val addShoppingItems = c("AddShoppingItems")
+    /** The body is a JSON object: `beforeItemId: null` (the end) is not the same as no `beforeItemId` (same place). */
+    val updateShoppingItem = c("UpdateShoppingItem")
+    val setShoppingItemsChecked = c("SetShoppingItemsChecked")
+    val removeShoppingItem = c("RemoveShoppingItem")
+    val clearCheckedShoppingItems = c("ClearCheckedShoppingItems")
+    val restoreShoppingItems = c("RestoreShoppingItems")
 }
