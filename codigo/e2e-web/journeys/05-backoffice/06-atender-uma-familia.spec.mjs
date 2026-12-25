@@ -82,6 +82,14 @@ test('[RF-BKO-VISAO-001][RF-BKO-VISAO-002][RF-BKO-VISAO-003][RF-BKO-VISAO-004][R
     await app.getByRole('button', { name: 'Salvar' }).click();
     await expect(app.getByRole('status').filter({ hasText: 'Meta salva.' })).toBeVisible();
     await context.close();
+    // The first sign-in comes before there is an account to keep it in; the ones after it go to the timeline.
+    const later = await browser.newContext();
+    const again = await later.newPage();
+    again.setDefaultTimeout(30_000);
+    await openSignIn(again, appEnv);
+    await signInWithPassword(again, account);
+    await expect(again).toHaveURL(/\/home$/);
+    await later.close();
   });
 
   // Every address the dashboard asks for, watched from outside: what the operator types goes in none of them.

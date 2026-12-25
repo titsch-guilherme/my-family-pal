@@ -859,70 +859,80 @@
       "cenario": "C01",
       "titulo": "Busca por e-mail",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "06-atender-uma-familia"
     },
     {
       "rf": "RF-BKO-VISAO-001",
       "cenario": "C02",
       "titulo": "Busca por nome",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "06-atender-uma-familia"
     },
     {
       "rf": "RF-BKO-VISAO-001",
       "cenario": "C03",
       "titulo": "Busca por identificador",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "06-atender-uma-familia"
     },
     {
       "rf": "RF-BKO-VISAO-001",
       "cenario": "C04",
       "titulo": "Nada encontrado",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "06-atender-uma-familia"
     },
     {
       "rf": "RF-BKO-VISAO-001",
       "cenario": "C05",
       "titulo": "Busca registrada sem o termo na telemetria",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "06-atender-uma-familia"
     },
     {
       "rf": "RF-BKO-VISAO-002",
       "cenario": "C01",
       "titulo": "Ficha",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "06-atender-uma-familia"
     },
     {
       "rf": "RF-BKO-VISAO-002",
       "cenario": "C02",
       "titulo": "Motivo pedido uma vez por atendimento",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "06-atender-uma-familia"
     },
     {
       "rf": "RF-BKO-VISAO-002",
       "cenario": "C03",
       "titulo": "Papel sem acesso",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "06-atender-uma-familia"
     },
     {
       "rf": "RF-BKO-VISAO-003",
       "cenario": "C01",
       "titulo": "Ficha",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "06-atender-uma-familia"
     },
     {
       "rf": "RF-BKO-VISAO-003",
       "cenario": "C02",
       "titulo": "Dependente sem dado sensível à vista",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "06-atender-uma-familia"
     },
     {
       "rf": "RF-BKO-VISAO-003",
@@ -936,91 +946,105 @@
       "cenario": "C01",
       "titulo": "Alimentação da família",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "06-atender-uma-familia"
     },
     {
       "rf": "RF-BKO-VISAO-004",
       "cenario": "C02",
       "titulo": "Dados de saúde escondidos",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "06-atender-uma-familia"
     },
     {
       "rf": "RF-BKO-VISAO-004",
       "cenario": "C03",
       "titulo": "Saúde e exercícios",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "06-atender-uma-familia"
     },
     {
       "rf": "RF-BKO-VISAO-004",
       "cenario": "C04",
       "titulo": "Só leitura",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "06-atender-uma-familia"
     },
     {
       "rf": "RF-BKO-VISAO-004",
       "cenario": "C05",
       "titulo": "Conteúdo de conversa nunca aparece",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "06-atender-uma-familia"
     },
     {
       "rf": "RF-BKO-VISAO-005",
       "cenario": "C01",
       "titulo": "Revelar",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "06-atender-uma-familia"
     },
     {
       "rf": "RF-BKO-VISAO-005",
       "cenario": "C02",
       "titulo": "Dependente",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "06-atender-uma-familia"
     },
     {
       "rf": "RF-BKO-VISAO-005",
       "cenario": "C03",
       "titulo": "Papel Leitura",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "06-atender-uma-familia"
     },
     {
       "rf": "RF-BKO-VISAO-005",
       "cenario": "C04",
       "titulo": "Prazo vencido",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "nao-coberto",
+      "motivo": "tempo",
+      "nota": "O dado revelado some em 30 minutos; o teste do painel e os dos serviços cobrem com o prazo curto."
     },
     {
       "rf": "RF-BKO-VISAO-006",
       "cenario": "C01",
       "titulo": "Eventos da família",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "06-atender-uma-familia"
     },
     {
       "rf": "RF-BKO-VISAO-006",
       "cenario": "C02",
       "titulo": "Ações da equipe",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "06-atender-uma-familia"
     },
     {
       "rf": "RF-BKO-VISAO-006",
       "cenario": "C03",
       "titulo": "Filtro",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "06-atender-uma-familia"
     },
     {
       "rf": "RF-BKO-VISAO-006",
       "cenario": "C04",
       "titulo": "Sem conteúdo sensível",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "06-atender-uma-familia"
     }
   ]
 }
