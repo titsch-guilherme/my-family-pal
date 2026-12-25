@@ -93,4 +93,13 @@ describe('[RF-BKO-ACAO-007] copy of the data of a person', () => {
     expect(await collect({ userId: 'g', familyId: undefined })).toBeNull();
     await expect(collect({ userId: 'new', familyId: 'f' })).rejects.toThrow('does not know the account');
   });
+
+  it('finds the member also where the service keeps the directory under `directory`, as nutrition does', async () => {
+    const directory = { familyId: 'f', members: [{ memberId: 'm1', userId: 'g' }, { memberId: 'm2', userId: null }] };
+    const client = {
+      send: async (command: unknown) =>
+        command instanceof GetCommand ? { Item: { entity: 'Directory', directory, directoryVersion: 2 } } : { Items: [{ PK: 'FAMILY#f', SK: 'TARGETS#m1', data: { memberId: 'm1' } }, { PK: 'FAMILY#f', SK: 'TARGETS#m2', data: { memberId: 'm2' } }] },
+    };
+    expect(await familyRecords({ recordTable: 'write', directoryTable: 'read', ignore: [] }, client)({ userId: 'g', familyId: 'f' })).toEqual({ targets: [{ memberId: 'm1' }] });
+  });
 });

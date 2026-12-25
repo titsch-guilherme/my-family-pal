@@ -87,10 +87,14 @@ interface StoredItem {
   readonly data?: Readonly<Record<string, unknown>>;
 }
 
+interface Directory {
+  readonly members?: ReadonlyArray<{ readonly memberId: string; readonly userId: string | null }>;
+}
+
 export interface FamilyRecordsOptions {
   /** Records of the families: `PK=FAMILY#<familyId>`, `SK=<KIND>#<id>`. */
   readonly recordTable: string;
-  /** Where the service keeps the members of each family (`DIRECTORY`). */
+  /** Where the service keeps the members of each family (`DIRECTORY`), on the item itself or under `directory` (nutrition). */
   readonly directoryTable: string;
   /** Kinds that are only of the inner workings of the service. */
   readonly ignore: ReadonlyArray<string>;
@@ -103,9 +107,9 @@ export const familyRecords =
     if (!familyId) return null;
     const PK = `FAMILY#${familyId}`;
     const { Item: directory } = (await client.send(new GetCommand({ TableName: directoryTable, Key: { PK, SK: 'DIRECTORY' }, ConsistentRead: true }))) as {
-      Item?: { readonly members?: ReadonlyArray<{ readonly memberId: string; readonly userId: string | null }> };
+      Item?: Directory & { readonly directory?: Directory };
     };
-    const members = directory?.members ?? [];
+    const members = (directory?.directory ?? directory)?.members ?? [];
     const memberId = members.find((member) => member.userId === userId)?.memberId;
     // The projection may be behind: the message goes back to the queue instead of leaving the part empty.
     if (!memberId) throw new Error('The directory of the family does not know the account yet.');
