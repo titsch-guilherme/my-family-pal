@@ -280,13 +280,6 @@
       "motivo": "Validação de campo ou de regra de entrada: a mensagem aparece no próprio formulário do estado capturado; o cenário é provado por teste de unidade e de componente, sem captura própria."
     },
     {
-      "rf": "RF-ALI-MACRO-009",
-      "criterios": [
-        "C02"
-      ],
-      "motivo": "Validação de campo ou de regra de entrada: a mensagem aparece no próprio formulário do estado capturado; o cenário é provado por teste de unidade e de componente, sem captura própria."
-    },
-    {
       "rf": "RF-ALI-MACRO-010",
       "criterios": [
         "C07",
@@ -1720,7 +1713,7 @@
           "h": 0.085
         }
       ],
-      "dono": "frente 5 (visual do 02 no iPhone, PRs por tela)"
+      "dono": "frente 6 (RFs novos da alimentação no iPhone)"
     },
     {
       "arquivo": "ios-alimentos-detalhe-sem-alergenos-compact-nativo.png",
@@ -1741,7 +1734,7 @@
           "h": 0.18
         }
       ],
-      "dono": "frente 5 (visual do 02 no iPhone, PRs por tela)"
+      "dono": "frente 6 (RFs novos da alimentação no iPhone)"
     },
     {
       "arquivo": "ios-alimentos-detalhe-sem-alergenos-expanded-escuro-nativo.png",
@@ -1762,7 +1755,7 @@
           "h": 0.25
         }
       ],
-      "dono": "frente 5 (visual do 02 no iPhone, PRs por tela)"
+      "dono": "frente 6 (RFs novos da alimentação no iPhone)"
     },
     {
       "arquivo": "ios-alimentos-detalhe-sem-alergenos-expanded-nativo.png",
@@ -1783,7 +1776,7 @@
           "h": 0.198
         }
       ],
-      "dono": "frente 5 (visual do 02 no iPhone, PRs por tela)"
+      "dono": "frente 6 (RFs novos da alimentação no iPhone)"
     },
     {
       "arquivo": "ios-alimentos-detalhe-sem-alergenos-large-escuro-nativo.png",
@@ -1804,7 +1797,7 @@
           "h": 0.213
         }
       ],
-      "dono": "frente 5 (visual do 02 no iPhone, PRs por tela)"
+      "dono": "frente 6 (RFs novos da alimentação no iPhone)"
     },
     {
       "arquivo": "ios-alimentos-detalhe-sem-alergenos-large-nativo.png",
@@ -1825,7 +1818,7 @@
           "h": 0.169
         }
       ],
-      "dono": "frente 5 (visual do 02 no iPhone, PRs por tela)"
+      "dono": "frente 6 (RFs novos da alimentação no iPhone)"
     },
     {
       "arquivo": "ios-alimentos-detalhe-sem-alergenos-medium-escuro-nativo.png",
@@ -1854,7 +1847,7 @@
           "h": 0.105
         }
       ],
-      "dono": "frente 5 (visual do 02 no iPhone, PRs por tela)"
+      "dono": "frente 6 (RFs novos da alimentação no iPhone)"
     },
     {
       "arquivo": "ios-alimentos-detalhe-sem-alergenos-medium-nativo.png",
@@ -1883,7 +1876,7 @@
           "h": 0.067
         }
       ],
-      "dono": "frente 5 (visual do 02 no iPhone, PRs por tela)"
+      "dono": "frente 6 (RFs novos da alimentação no iPhone)"
     },
     {
       "arquivo": "ios-alimentos-vazio-familia-compact-escuro-nativo.png",
@@ -2513,7 +2506,7 @@
           "h": 0.095
         }
       ],
-      "dono": "frente 5 (visual do 02 no iPhone, PRs por tela)"
+      "dono": "frente 6 (RFs novos da alimentação no iPhone)"
     },
     {
       "arquivo": "ios-meta-nutricional-outro-adulto-compact-nativo.png",
@@ -2534,7 +2527,7 @@
           "h": 0.085
         }
       ],
-      "dono": "frente 5 (visual do 02 no iPhone, PRs por tela)"
+      "dono": "frente 6 (RFs novos da alimentação no iPhone)"
     },
     {
       "arquivo": "ios-meta-nutricional-outro-adulto-expanded-escuro-nativo.png",
@@ -2555,7 +2548,7 @@
           "h": 0.104
         }
       ],
-      "dono": "frente 5 (visual do 02 no iPhone, PRs por tela)"
+      "dono": "frente 6 (RFs novos da alimentação no iPhone)"
     },
     {
       "arquivo": "ios-meta-nutricional-outro-adulto-expanded-nativo.png",
@@ -2576,7 +2569,7 @@
           "h": 0.094
         }
       ],
-      "dono": "frente 5 (visual do 02 no iPhone, PRs por tela)"
+      "dono": "frente 6 (RFs novos da alimentação no iPhone)"
     },
     {
       "arquivo": "ios-meta-nutricional-outro-adulto-large-escuro-nativo.png",
@@ -2597,7 +2590,7 @@
           "h": 0.089
         }
       ],
-      "dono": "frente 5 (visual do 02 no iPhone, PRs por tela)"
+      "dono": "frente 6 (RFs novos da alimentação no iPhone)"
     },
     {
       "arquivo": "ios-meta-nutricional-outro-adulto-large-nativo.png",
@@ -2618,7 +2611,7 @@
           "h": 0.08
         }
       ],
-      "dono": "frente 5 (visual do 02 no iPhone, PRs por tela)"
+      "dono": "frente 6 (RFs novos da alimentação no iPhone)"
     },
     {
       "arquivo": "ios-meta-nutricional-outro-adulto-medium-escuro-nativo.png",
@@ -2639,7 +2632,7 @@
           "h": 0.086
         }
       ],
-      "dono": "frente 5 (visual do 02 no iPhone, PRs por tela)"
+      "dono": "frente 6 (RFs novos da alimentação no iPhone)"
     },
     {
       "arquivo": "ios-meta-nutricional-outro-adulto-medium-nativo.png",
@@ -2660,7 +2653,7 @@
           "h": 0.086
         }
       ],
-      "dono": "frente 5 (visual do 02 no iPhone, PRs por tela)"
+      "dono": "frente 6 (RFs novos da alimentação no iPhone)"
     },
     {
       "arquivo": "ios-meta-nutricional-remover-compact-escuro-nativo.png",
@@ -2922,29 +2915,46 @@
       "aderencia": 0.93,
       "regioes": [],
       "dono": "frente 5 (visual do 02 no iPhone, PRs por tela)"
+    },
+    {
+      "arquivo": "ios-adicionar-alimento-registrado-compact-escuro-nativo.png",
+      "decisao": "DEC-1981",
+      "tela": "AdicionarAlimento",
+      "estado": "registrado",
+      "tamanho": "compact",
+      "tema": "escuro",
+      "prototipo_hash": "ebcc17faa91ec410",
+      "aderencia": 0.9319,
+      "regioes": [],
+      "dono": "frente 5 (visual do 02 no iPhone, PRs por tela)"
+    },
+    {
+      "arquivo": "ios-adicionar-alimento-registrado-compact-nativo.png",
+      "decisao": "DEC-1981",
+      "tela": "AdicionarAlimento",
+      "estado": "registrado",
+      "tamanho": "compact",
+      "tema": "claro",
+      "prototipo_hash": "ebcc17faa91ec410",
+      "aderencia": 0.9328,
+      "regioes": [],
+      "dono": "frente 5 (visual do 02 no iPhone, PRs por tela)"
+    },
+    {
+      "arquivo": "ios-adicionar-alimento-registrado-medium-nativo.png",
+      "decisao": "DEC-1981",
+      "tela": "AdicionarAlimento",
+      "estado": "registrado",
+      "tamanho": "medium",
+      "tema": "claro",
+      "prototipo_hash": "ebcc17faa91ec410",
+      "aderencia": 0.9475,
+      "regioes": [],
+      "dono": "frente 5 (visual do 02 no iPhone, PRs por tela)"
     }
   ],
   "telas_por_plataforma": [],
   "adiamentos": [
-    {
-      "rf": "RF-ALI-RECEITA-012",
-      "telas": [
-        "Receitas"
-      ],
-      "componentes": [
-        "servico-alimentacao"
-      ],
-      "casos": [
-        "C06"
-      ],
-      "verificacoes": [
-        "casos",
-        "criterios"
-      ],
-      "decisao": "DEC-1701",
-      "gatilho": "RF-ALI-RECEITA-010 na main",
-      "motivo": "Trazer uma receita do app para a família ainda não existe no serviço."
-    },
     {
       "rf": "RF-ALI-MACRO-010",
       "telas": [
@@ -3037,6 +3047,24 @@
       "decisao": "DEC-1712",
       "gatilho": "RF-ALI-ALIMENTO-020 no Android e no iPhone",
       "motivo": "A execução é verificada por RF, sem limite por componente: no Android e no iPhone ainda não há teste do produto de marca. Os testes do serviço e do web que citam o RF continuam rodando."
+    },
+    {
+      "rf": "RF-ALI-MACRO-009",
+      "telas": [
+        "MetaNutricional"
+      ],
+      "verificacoes": [
+        "casos"
+      ],
+      "casos": [
+        "C02"
+      ],
+      "componentes": [
+        "app-ios"
+      ],
+      "decisao": "DEC-1982",
+      "gatilho": "protótipo da MetaNutricional com o estado da soma diferente de 100% (sincronizar-prototipo)",
+      "motivo": "A tabela de casos pede captura do C02 (soma diferente de 100%), mas o protótipo aprovado não tem esse estado, então não há captura do roteiro que o cite em nenhuma plataforma. No iPhone o caso é provado por teste de unidade."
     }
   ]
 }

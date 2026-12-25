@@ -5,7 +5,7 @@ deriva_de: [01-requisitos-funcionais/02-alimentacao/capacidades/macros-por-membr
 afeta: [servico-alimentacao, app-android, app-ios, web-app]
 rf: RF-ALI-MACRO-010
 status_teste: em andamento   # não iniciado | em andamento | automatizado | verificado em dev | verificado em prod | regrediu
-atualizado: 2026-12-18
+atualizado: 2026-12-25
 ---
 
 # Validação — RF-ALI-MACRO-010 Calcular uma meta sugerida a partir do objetivo de peso
@@ -58,42 +58,42 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 
 | Critério | Componente | Nível | Teste | Onde roda | Execução | Resultado |
 |---|---|---|---|---|---|---|
-| C01 Perder peso | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/query-side/tests/rf-ali-macro-010.test.ts` | Local (Vitest) | E1 | passou |
+| C01 Perder peso | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/query-side/tests/rf-ali-macro-010.test.ts` | Local (Vitest) | E3 | passou |
 | C01 Perder peso | and, ios |  |  |  |  |  |
 | C01 Perder peso | web | unidade | `codigo/apps/web-app/modules/foods/tests/rf-ali-macro-010.test.tsx` | Local (Vitest) | E2 | passou |
-| C02 Usar a sugestão | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/query-side/tests/rf-ali-macro-010.test.ts` | Local (Vitest) | E1 | passou |
+| C02 Usar a sugestão | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/query-side/tests/rf-ali-macro-010.test.ts` | Local (Vitest) | E3 | passou |
 | C02 Usar a sugestão | and, ios |  |  |  |  |  |
 | C02 Usar a sugestão | web | unidade | `codigo/apps/web-app/modules/foods/tests/rf-ali-macro-010.test.tsx` | Local (Vitest) | E2 | passou |
-| C03 Objetivo de peso já existe | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/query-side/tests/rf-ali-macro-010.test.ts` | Local (Vitest) | E1 | passou |
+| C03 Objetivo de peso já existe | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/query-side/tests/rf-ali-macro-010.test.ts` | Local (Vitest) | E3 | passou |
 | C03 Objetivo de peso já existe | and, ios |  |  |  |  |  |
 | C03 Objetivo de peso já existe | web | unidade | `codigo/apps/web-app/modules/foods/tests/rf-ali-macro-010.test.tsx` | Local (Vitest) | E2 | passou |
-| C04 Gasto em repouso informado (decidido em 2026-12-12, revisão r01 do 02, ALI-P-15) | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/query-side/tests/rf-ali-macro-010.test.ts` | Local (Vitest) | E1 | passou |
+| C04 Gasto em repouso informado (decidido em 2026-12-12, revisão r01 do 02, ALI-P-15) | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/query-side/tests/rf-ali-macro-010.test.ts` | Local (Vitest) | E3 | passou |
 | C04 Gasto em repouso informado (decidido em 2026-12-12, revisão r01 do 02, ALI-P-15) | and, ios |  |  |  |  |  |
 | C04 Gasto em repouso informado (decidido em 2026-12-12, revisão r01 do 02, ALI-P-15) | web | unidade | `codigo/apps/web-app/modules/foods/tests/rf-ali-macro-010.test.tsx` | Local (Vitest) | E2 | passou |
-| C05 Ritmos aceitos | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/query-side/tests/rf-ali-macro-010-conta.test.ts` | Local (Vitest) | E1 | passou |
+| C05 Ritmos aceitos | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/query-side/tests/rf-ali-macro-010-conta.test.ts` | Local (Vitest) | E3 | passou |
 | C05 Ritmos aceitos | and, ios |  |  |  |  |  |
 | C05 Ritmos aceitos | web | unidade | `codigo/apps/web-app/modules/foods/tests/rf-ali-macro-010.test.tsx` | Local (Vitest) | E2 | passou |
-| C06 Manter o peso | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/query-side/tests/rf-ali-macro-010.test.ts` | Local (Vitest) | E1 | passou |
+| C06 Manter o peso | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/query-side/tests/rf-ali-macro-010.test.ts` | Local (Vitest) | E3 | passou |
 | C06 Manter o peso | and, ios |  |  |  |  |  |
 | C06 Manter o peso | web | unidade | `codigo/apps/web-app/modules/foods/tests/rf-ali-macro-010.test.tsx` | Local (Vitest) | E2 | passou |
-| C07 Piso de segurança | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/query-side/tests/rf-ali-macro-010.test.ts` | Local (Vitest) | E1 | passou |
+| C07 Piso de segurança | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/query-side/tests/rf-ali-macro-010.test.ts` | Local (Vitest) | E3 | passou |
 | C07 Piso de segurança | and, ios |  |  |  |  |  |
 | C07 Piso de segurança | web | unidade | `codigo/apps/web-app/modules/foods/tests/rf-ali-macro-010.test.tsx` | Local (Vitest) | E2 | passou |
-| C08 Falta altura, sexo ou idade | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/query-side/tests/rf-ali-macro-010.test.ts` | Local (Vitest) | E1 | passou |
+| C08 Falta altura, sexo ou idade | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/query-side/tests/rf-ali-macro-010.test.ts` | Local (Vitest) | E3 | passou |
 | C08 Falta altura, sexo ou idade | and, ios |  |  |  |  |  |
 | C08 Falta altura, sexo ou idade | web | unidade | `codigo/apps/web-app/modules/foods/tests/rf-ali-macro-010.test.tsx` | Local (Vitest) | E2 | passou |
-| C09 Dependente | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/query-side/tests/rf-ali-macro-010.test.ts` | Local (Vitest) | E1 | passou |
+| C09 Dependente | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/query-side/tests/rf-ali-macro-010.test.ts` | Local (Vitest) | E3 | passou |
 | C09 Dependente | and, ios |  |  |  |  |  |
 | C09 Dependente | web | unidade | `codigo/apps/web-app/modules/foods/tests/rf-ali-macro-010.test.tsx` | Local (Vitest) | E2 | passou |
-| C01 Perder peso | ios | unidade | `codigo/apps/app-ios/Packages/Features/Foods/Tests/MFPFeatureFoodsTests/RfAliMacro010Tests.swift` | Local (swift test, macOS) | E3 | passou |
-| C02 Usar a sugestão | ios | unidade | `codigo/apps/app-ios/Packages/Features/Foods/Tests/MFPFeatureFoodsTests/RfAliMacro010Tests.swift` | Local (swift test, macOS) | E3 | passou |
-| C03 Objetivo de peso já existe | ios | unidade | `codigo/apps/app-ios/Packages/Features/Foods/Tests/MFPFeatureFoodsTests/RfAliMacro010Tests.swift` | Local (swift test, macOS) | E3 | passou |
-| C04 Gasto em repouso informado (decidido em 2026-12-12, revisão r01 do 02, ALI-P-15) | ios | unidade | `codigo/apps/app-ios/Packages/Features/Foods/Tests/MFPFeatureFoodsTests/RfAliMacro010Tests.swift` | Local (swift test, macOS) | E3 | passou |
-| C05 Ritmos aceitos | ios | unidade | `codigo/apps/app-ios/Packages/Features/Foods/Tests/MFPFeatureFoodsTests/RfAliMacro010Tests.swift` | Local (swift test, macOS) | E3 | passou |
-| C06 Manter o peso | ios | unidade | `codigo/apps/app-ios/Packages/Features/Foods/Tests/MFPFeatureFoodsTests/RfAliMacro010Tests.swift` | Local (swift test, macOS) | E3 | passou |
-| C07 Piso de segurança | ios | unidade | `codigo/apps/app-ios/Packages/Features/Foods/Tests/MFPFeatureFoodsTests/RfAliMacro010Tests.swift` | Local (swift test, macOS) | E3 | passou |
-| C08 Falta altura, sexo ou idade | ios | unidade | `codigo/apps/app-ios/Packages/Features/Foods/Tests/MFPFeatureFoodsTests/RfAliMacro010Tests.swift` | Local (swift test, macOS) | E3 | passou |
-| C09 Dependente | ios | unidade | `codigo/apps/app-ios/Packages/Features/Foods/Tests/MFPFeatureFoodsTests/RfAliMacro010Tests.swift` | Local (swift test, macOS) | E3 | passou |
+| C01 Perder peso | ios | unidade | `codigo/apps/app-ios/Packages/Features/Foods/Tests/MFPFeatureFoodsTests/RfAliMacro010Tests.swift` | Local (swift test, macOS) | E4 | passou |
+| C02 Usar a sugestão | ios | unidade | `codigo/apps/app-ios/Packages/Features/Foods/Tests/MFPFeatureFoodsTests/RfAliMacro010Tests.swift` | Local (swift test, macOS) | E4 | passou |
+| C03 Objetivo de peso já existe | ios | unidade | `codigo/apps/app-ios/Packages/Features/Foods/Tests/MFPFeatureFoodsTests/RfAliMacro010Tests.swift` | Local (swift test, macOS) | E4 | passou |
+| C04 Gasto em repouso informado (decidido em 2026-12-12, revisão r01 do 02, ALI-P-15) | ios | unidade | `codigo/apps/app-ios/Packages/Features/Foods/Tests/MFPFeatureFoodsTests/RfAliMacro010Tests.swift` | Local (swift test, macOS) | E4 | passou |
+| C05 Ritmos aceitos | ios | unidade | `codigo/apps/app-ios/Packages/Features/Foods/Tests/MFPFeatureFoodsTests/RfAliMacro010Tests.swift` | Local (swift test, macOS) | E4 | passou |
+| C06 Manter o peso | ios | unidade | `codigo/apps/app-ios/Packages/Features/Foods/Tests/MFPFeatureFoodsTests/RfAliMacro010Tests.swift` | Local (swift test, macOS) | E4 | passou |
+| C07 Piso de segurança | ios | unidade | `codigo/apps/app-ios/Packages/Features/Foods/Tests/MFPFeatureFoodsTests/RfAliMacro010Tests.swift` | Local (swift test, macOS) | E4 | passou |
+| C08 Falta altura, sexo ou idade | ios | unidade | `codigo/apps/app-ios/Packages/Features/Foods/Tests/MFPFeatureFoodsTests/RfAliMacro010Tests.swift` | Local (swift test, macOS) | E4 | passou |
+| C09 Dependente | ios | unidade | `codigo/apps/app-ios/Packages/Features/Foods/Tests/MFPFeatureFoodsTests/RfAliMacro010Tests.swift` | Local (swift test, macOS) | E4 | passou |
 
 ## 2. Execuções
 
@@ -103,7 +103,8 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 |---|---|---|---|---|---|
 | E1 | 2026-12-18 | `548e1ccf7` | Local (Vitest, Mac) | passou | PR titsch-guilherme/my-family-pal#343 |
 | E2 | 2026-12-18 | `45f721c0` | Local (Vitest e capturas do web) | passou | PR titsch-guilherme/my-family-pal#345; capturas `meta-nutricional-*` do roteiro do 02 de 95,7% a 99,9% de aderência; anexos em `06-qualidade/auditorias-de-desenvolvimento/02-alimentacao/_local/` |
-| E3 | 2026-12-23 | `f66b9ae04` | Local (swift test, macOS) | passou | PR titsch-guilherme/my-family-pal#402; anexos em `06-qualidade/auditorias-de-desenvolvimento/02-alimentacao/_local/` |
+| E3 | 2026-12-25 | `bf91b68ca` | Local (Vitest, nuvem) | passou | PR titsch-guilherme/my-family-pal#707; faixa do gasto em repouso igual à do perfil de saúde (DEC-1951): command-side 414, query-side 340, api-agente 659 e contratos; nenhuma falha |
+| E4 | 2026-12-23 | `f66b9ae04` | Local (swift test, macOS) | passou | PR titsch-guilherme/my-family-pal#402; anexos em `06-qualidade/auditorias-de-desenvolvimento/02-alimentacao/_local/` |
 
 ## 3. RNF verificados junto
 

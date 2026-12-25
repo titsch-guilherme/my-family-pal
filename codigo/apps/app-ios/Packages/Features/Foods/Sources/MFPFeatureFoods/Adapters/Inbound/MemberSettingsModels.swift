@@ -163,7 +163,8 @@ public final class TargetsSuggestModel: FoodsCommandModel {
 
     /// A number typed in a field, or nil when empty or out of `[min, max]` (the contract's limits).
     static func typed(_ text: String, _ min: Double, _ max: Double, integer: Bool = false, toStored: (Double) -> Double = { $0 }) -> Double? {
-        let t = text.trimmingCharacters(in: .whitespaces)
+        // A whole number shown with its thousands separator ("1.750") is read back as 1750, not as 1,75.
+        let t = integer ? withoutThousands(text) : text.trimmingCharacters(in: .whitespaces)
         guard !t.isEmpty, let raw = Double(t.replacingOccurrences(of: ",", with: ".")) else { return nil }
         let n = toStored(raw)
         return n >= min && n <= max && (!integer || n == n.rounded()) ? n : nil
@@ -264,6 +265,14 @@ func splitOf(_ t: Targets) -> PercentSplit {
 func splitText(_ s: PercentSplit) -> String { "\(s.carbs)/\(s.protein)/\(s.fat)" }
 
 /// Text of a whole number field ("" when empty).
+/// A whole number as the field shows it, with the thousands separator of either language ("2.200" in Portuguese,
+/// "2,200" in English), back to plain digits; any other text is returned as typed (review of PR 402).
+func withoutThousands(_ text: String) -> String {
+    let t = text.trimmingCharacters(in: .whitespaces)
+    guard t.range(of: #"^\d{1,3}([.,]\d{3})+$"#, options: .regularExpression) != nil else { return t }
+    return t.replacingOccurrences(of: ".", with: "").replacingOccurrences(of: ",", with: "")
+}
+
 func wholeText(_ v: Double?) -> String {
     guard let v else { return "" }
     return v == v.rounded(.down) ? String(Int(v)) : String(v)
@@ -286,9 +295,9 @@ public struct TargetsForm: Equatable, Sendable {
 
     /// nil when empty, NaN when not a whole number ≥ 0.
     static func whole(_ s: String) -> Double? {
-        // "2.200": the thousands point of pt-BR, as the field shows the calories (prototype MetaNutricional `percentual`).
-        var t = s.trimmingCharacters(in: .whitespaces)
-        if t.range(of: #"^\d{1,3}(\.\d{3})+$"#, options: .regularExpression) != nil { t = t.replacingOccurrences(of: ".", with: "") }
+        // "2.200" or "2,200": the field shows the calories with the language's thousands separator (prototype
+        // MetaNutricional `percentual`).
+        let t = withoutThousands(s)
         if t.isEmpty { return nil }
         guard let v = Double(t.replacingOccurrences(of: ",", with: ".")), v >= 0, v == v.rounded(.down) else { return .nan }
         return v
