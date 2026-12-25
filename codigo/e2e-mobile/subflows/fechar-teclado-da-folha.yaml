@@ -2,7 +2,8 @@ appId: ${APP_ID}
 name: "fechar o teclado numérico de uma folha"
 ---
 # O teclado numérico do iPhone não tem tecla de fechar: rolar o conteúdo da folha o fecha. O gesto sobe, para não
-# arrastar a folha para baixo.
+# arrastar a folha para baixo. Um gesto curto às vezes não chega a rolar, e o teclado fica aberto com o botão da tela
+# em cima do que a jornada vai tocar.
 - runFlow:
     when:
       platform: Android
@@ -14,6 +15,6 @@ name: "fechar o teclado numérico de uma folha"
     commands:
       - swipe:
           start: "50%,46%"
-          end: "50%,38%"
+          end: "50%,30%"
       # O teclado leva um instante para descer e a folha se move junto: um toque nesse meio cai em outro botão.
       - waitForAnimationToEnd
