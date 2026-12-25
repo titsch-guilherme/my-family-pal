@@ -29,6 +29,21 @@ describe('RF-SAU-EXERCICIO-004', () => {
     expect(fake.state.library.workouts.get('w-theo-b')!.exercises.some((e) => e.exerciseId === 'fx-remada-invertida')).toBe(false);
   });
 
+  it('[RF-SAU-EXERCICIO-004] C02 Excluir em uso: o toque durante a contagem abre a confirmação quando ela chega', async () => {
+    let arrive = () => {};
+    await renderWorkouts('/workouts/exercises/new?edit=fx-remada-invertida', {
+      edit: (fake) => {
+        const count = fake.library.countWorkoutsUsing.bind(fake.library);
+        const held = new Promise<void>((resolve) => (arrive = resolve));
+        Object.assign(fake.library, { countWorkoutsUsing: (exerciseId: string) => held.then(() => count(exerciseId)) });
+      },
+    });
+    fireEvent.click(await button('Excluir'));
+    expect(screen.queryByRole('alertdialog')).toBeNull();
+    arrive();
+    expect(within(await screen.findByRole('alertdialog')).getByText(/^Ele sai de 1 treino\./)).toBeTruthy();
+  });
+
   it('[RF-SAU-EXERCICIO-004] C03 Exercício base não é editável', async () => {
     await renderWorkouts('/workouts/exercises/back-squat');
     expect(await screen.findByRole('heading', { name: 'Agachamento livre' })).toBeTruthy();
