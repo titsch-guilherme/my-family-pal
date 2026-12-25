@@ -386,7 +386,9 @@ private struct HowMuchPage: View {
             }
             if recipeConflict == nil { ForEach(warnings, id: \.self) { MfpBanner($0, tone: .warning, glyph: MfpGlyph.warning) } }
             HStack(alignment: .top, spacing: MfpSpace.s3) {
-                MfpField(T.addFoodHowMuch, text: $quantity, error: q == nil ? T.addFoodQuantityInvalid : nil, kind: .decimal)
+                // Grams or millilitres as the measure: the unit inside the field (prototype AdicionarAlimento `liquido`, "250 mL").
+                MfpField(T.addFoodHowMuch, text: $quantity, error: q == nil ? T.addFoodQuantityInvalid : nil, kind: .decimal,
+                         unit: FoodUnits.plainBase(chosenMeasureId))
                     .frame(width: 120)
                 if !measures.isEmpty {
                     PickerField(label: T.nutritionMeasure, value: chosenMeasureId, options: options, chevron: false) { picking = true }
@@ -396,6 +398,8 @@ private struct HowMuchPage: View {
             }
             HowMuchCalories(values: values, split: food.map(\.split).flatMap { $0.any ? $0 : nil } ?? FoodRules.calorieSplit(values),
                             line: measures.first { $0.measureId == chosenMeasureId }.map { m in
+                                // The measure is the unit itself: only the amount, "250 mL" (no "250 mililitros · 250 mL").
+                                FoodUnits.plainBase(m.measureId) != nil ? Fmt.amount(m.baseAmount * (q ?? 0), Fmt.unit(liquid)) :
                                 T.foodsMeasureWithAmount(T.foodsMeasureLine(Fmt.num(q ?? 0, 2), Fmt.measureName(m)), Fmt.amount(m.baseAmount * (q ?? 0), Fmt.unit(liquid)))
                             } ?? T.foodsMeasureLine(Fmt.num(FoodUnits.typedQuantity(q ?? item.quantity, item.measureName), 2), DiaryFmt.measureLabel(item.measureName, q ?? item.quantity)))
             if let f = food {
@@ -493,9 +497,13 @@ private struct QuickCaloriesPage: View {
                     Color.clear.frame(maxWidth: .infinity, maxHeight: 0)
                 }
             } else {
-                macro(T.nutritionCarbs, $form.carbs)
-                macro(T.nutritionProtein, $form.protein)
-                macro(T.nutritionFat, $form.fat)
+                // `.sx-fields` keeps 16 pt between the macros, more than the page's 12.
+                VStack(alignment: .leading, spacing: MfpSpace.s4) {
+                    macro(T.nutritionCarbs, $form.carbs)
+                    macro(T.nutritionProtein, $form.protein)
+                    macro(T.nutritionFat, $form.fat)
+                }
+                .padding(.top, 2)
             }
             if let e = model.error { MfpBanner(commandErrorText(e), tone: .danger) }
         } dock: {

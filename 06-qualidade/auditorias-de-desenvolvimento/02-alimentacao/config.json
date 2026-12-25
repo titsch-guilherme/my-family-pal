@@ -1202,30 +1202,6 @@
       "dono": "frente 5 (visual do 02 no iPhone, PRs por tela)"
     },
     {
-      "arquivo": "ios-adicionar-alimento-calorias-rapidas-compact-escuro-nativo.png",
-      "decisao": "DEC-1981",
-      "tela": "AdicionarAlimento",
-      "estado": "caloriasRapidas",
-      "tamanho": "compact",
-      "tema": "escuro",
-      "prototipo_hash": "ebcc17faa91ec410",
-      "aderencia": 0.9328,
-      "regioes": [],
-      "dono": "frente 5 (visual do 02 no iPhone, PRs por tela)"
-    },
-    {
-      "arquivo": "ios-adicionar-alimento-calorias-rapidas-compact-nativo.png",
-      "decisao": "DEC-1981",
-      "tela": "AdicionarAlimento",
-      "estado": "caloriasRapidas",
-      "tamanho": "compact",
-      "tema": "claro",
-      "prototipo_hash": "ebcc17faa91ec410",
-      "aderencia": 0.9352,
-      "regioes": [],
-      "dono": "frente 5 (visual do 02 no iPhone, PRs por tela)"
-    },
-    {
       "arquivo": "ios-adicionar-alimento-leitor-compact-escuro-nativo.png",
       "decisao": "DEC-1981",
       "tela": "AdicionarAlimento",
@@ -1346,42 +1322,6 @@
       "dono": "frente 5 (visual do 02 no iPhone, PRs por tela)"
     },
     {
-      "arquivo": "ios-adicionar-alimento-liquido-expanded-escuro-nativo.png",
-      "decisao": "DEC-1981",
-      "tela": "AdicionarAlimento",
-      "estado": "liquido",
-      "tamanho": "expanded",
-      "tema": "escuro",
-      "prototipo_hash": "ebcc17faa91ec410",
-      "aderencia": 0.9484,
-      "regioes": [],
-      "dono": "frente 5 (visual do 02 no iPhone, PRs por tela)"
-    },
-    {
-      "arquivo": "ios-adicionar-alimento-liquido-expanded-nativo.png",
-      "decisao": "DEC-1981",
-      "tela": "AdicionarAlimento",
-      "estado": "liquido",
-      "tamanho": "expanded",
-      "tema": "claro",
-      "prototipo_hash": "ebcc17faa91ec410",
-      "aderencia": 0.942,
-      "regioes": [],
-      "dono": "frente 5 (visual do 02 no iPhone, PRs por tela)"
-    },
-    {
-      "arquivo": "ios-adicionar-alimento-liquido-large-escuro-nativo.png",
-      "decisao": "DEC-1981",
-      "tela": "AdicionarAlimento",
-      "estado": "liquido",
-      "tamanho": "large",
-      "tema": "escuro",
-      "prototipo_hash": "ebcc17faa91ec410",
-      "aderencia": 0.9421,
-      "regioes": [],
-      "dono": "frente 5 (visual do 02 no iPhone, PRs por tela)"
-    },
-    {
       "arquivo": "ios-adicionar-alimento-liquido-large-nativo.png",
       "decisao": "DEC-1981",
       "tela": "AdicionarAlimento",
@@ -1390,18 +1330,6 @@
       "tema": "claro",
       "prototipo_hash": "ebcc17faa91ec410",
       "aderencia": 0.9387,
-      "regioes": [],
-      "dono": "frente 5 (visual do 02 no iPhone, PRs por tela)"
-    },
-    {
-      "arquivo": "ios-adicionar-alimento-liquido-medium-escuro-nativo.png",
-      "decisao": "DEC-1981",
-      "tela": "AdicionarAlimento",
-      "estado": "liquido",
-      "tamanho": "medium",
-      "tema": "escuro",
-      "prototipo_hash": "ebcc17faa91ec410",
-      "aderencia": 0.9467,
       "regioes": [],
       "dono": "frente 5 (visual do 02 no iPhone, PRs por tela)"
     },
@@ -1886,66 +1814,6 @@
       "dono": "frente 6 (RFs novos da alimentação no iPhone)"
     },
     {
-      "arquivo": "ios-alimentos-vazio-familia-compact-escuro-nativo.png",
-      "decisao": "DEC-1981",
-      "tela": "Alimentos",
-      "estado": "vazioFamilia",
-      "tamanho": "compact",
-      "tema": "escuro",
-      "prototipo_hash": "05c5ea3a242fbce1",
-      "aderencia": 0.9402,
-      "regioes": [],
-      "dono": "frente 5 (visual do 02 no iPhone, PRs por tela)"
-    },
-    {
-      "arquivo": "ios-alimentos-vazio-familia-compact-nativo.png",
-      "decisao": "DEC-1981",
-      "tela": "Alimentos",
-      "estado": "vazioFamilia",
-      "tamanho": "compact",
-      "tema": "claro",
-      "prototipo_hash": "05c5ea3a242fbce1",
-      "aderencia": 0.931,
-      "regioes": [],
-      "dono": "frente 5 (visual do 02 no iPhone, PRs por tela)"
-    },
-    {
-      "arquivo": "ios-alimentos-vazio-familia-expanded-nativo.png",
-      "decisao": "DEC-1981",
-      "tela": "Alimentos",
-      "estado": "vazioFamilia",
-      "tamanho": "expanded",
-      "tema": "claro",
-      "prototipo_hash": "05c5ea3a242fbce1",
-      "aderencia": 0.9471,
-      "regioes": [],
-      "dono": "frente 5 (visual do 02 no iPhone, PRs por tela)"
-    },
-    {
-      "arquivo": "ios-alimentos-vazio-familia-medium-escuro-nativo.png",
-      "decisao": "DEC-1981",
-      "tela": "Alimentos",
-      "estado": "vazioFamilia",
-      "tamanho": "medium",
-      "tema": "escuro",
-      "prototipo_hash": "05c5ea3a242fbce1",
-      "aderencia": 0.9481,
-      "regioes": [],
-      "dono": "frente 5 (visual do 02 no iPhone, PRs por tela)"
-    },
-    {
-      "arquivo": "ios-alimentos-vazio-familia-medium-nativo.png",
-      "decisao": "DEC-1981",
-      "tela": "Alimentos",
-      "estado": "vazioFamilia",
-      "tamanho": "medium",
-      "tema": "claro",
-      "prototipo_hash": "05c5ea3a242fbce1",
-      "aderencia": 0.9368,
-      "regioes": [],
-      "dono": "frente 5 (visual do 02 no iPhone, PRs por tela)"
-    },
-    {
       "arquivo": "ios-diario-comi-planejado-compact-escuro-nativo.png",
       "decisao": "DEC-1981",
       "tela": "Diario",
@@ -1967,183 +1835,6 @@
       "prototipo_hash": "04b9e991ec94c159",
       "aderencia": 0.9384,
       "regioes": [],
-      "dono": "frente 5 (visual do 02 no iPhone, PRs por tela)"
-    },
-    {
-      "arquivo": "ios-diario-comi-planejado-expanded-escuro-nativo.png",
-      "decisao": "DEC-1981",
-      "tela": "Diario",
-      "estado": "comiPlanejado",
-      "tamanho": "expanded",
-      "tema": "escuro",
-      "prototipo_hash": "04b9e991ec94c159",
-      "aderencia": 0.9417,
-      "regioes": [],
-      "dono": "frente 5 (visual do 02 no iPhone, PRs por tela)"
-    },
-    {
-      "arquivo": "ios-diario-comi-planejado-expanded-nativo.png",
-      "decisao": "DEC-1981",
-      "tela": "Diario",
-      "estado": "comiPlanejado",
-      "tamanho": "expanded",
-      "tema": "claro",
-      "prototipo_hash": "04b9e991ec94c159",
-      "aderencia": 0.9324,
-      "regioes": [],
-      "dono": "frente 5 (visual do 02 no iPhone, PRs por tela)"
-    },
-    {
-      "arquivo": "ios-diario-comi-planejado-large-escuro-nativo.png",
-      "decisao": "DEC-1981",
-      "tela": "Diario",
-      "estado": "comiPlanejado",
-      "tamanho": "large",
-      "tema": "escuro",
-      "prototipo_hash": "04b9e991ec94c159",
-      "aderencia": 0.94,
-      "regioes": [],
-      "dono": "frente 5 (visual do 02 no iPhone, PRs por tela)"
-    },
-    {
-      "arquivo": "ios-diario-comi-planejado-large-nativo.png",
-      "decisao": "DEC-1981",
-      "tela": "Diario",
-      "estado": "comiPlanejado",
-      "tamanho": "large",
-      "tema": "claro",
-      "prototipo_hash": "04b9e991ec94c159",
-      "aderencia": 0.9322,
-      "regioes": [],
-      "dono": "frente 5 (visual do 02 no iPhone, PRs por tela)"
-    },
-    {
-      "arquivo": "ios-diario-comi-planejado-medium-escuro-nativo.png",
-      "decisao": "DEC-1981",
-      "tela": "Diario",
-      "estado": "comiPlanejado",
-      "tamanho": "medium",
-      "tema": "escuro",
-      "prototipo_hash": "04b9e991ec94c159",
-      "aderencia": 0.9418,
-      "regioes": [],
-      "dono": "frente 5 (visual do 02 no iPhone, PRs por tela)"
-    },
-    {
-      "arquivo": "ios-diario-comi-planejado-medium-nativo.png",
-      "decisao": "DEC-1981",
-      "tela": "Diario",
-      "estado": "comiPlanejado",
-      "tamanho": "medium",
-      "tema": "claro",
-      "prototipo_hash": "04b9e991ec94c159",
-      "aderencia": 0.9369,
-      "regioes": [],
-      "dono": "frente 5 (visual do 02 no iPhone, PRs por tela)"
-    },
-    {
-      "arquivo": "ios-diario-editar-compact-escuro-nativo.png",
-      "decisao": "DEC-1981",
-      "tela": "Diario",
-      "estado": "editar",
-      "tamanho": "compact",
-      "tema": "escuro",
-      "prototipo_hash": "04b9e991ec94c159",
-      "aderencia": 0.9241,
-      "regioes": [],
-      "dono": "frente 5 (visual do 02 no iPhone, PRs por tela)"
-    },
-    {
-      "arquivo": "ios-diario-editar-compact-nativo.png",
-      "decisao": "DEC-1981",
-      "tela": "Diario",
-      "estado": "editar",
-      "tamanho": "compact",
-      "tema": "claro",
-      "prototipo_hash": "04b9e991ec94c159",
-      "aderencia": 0.9324,
-      "regioes": [],
-      "dono": "frente 5 (visual do 02 no iPhone, PRs por tela)"
-    },
-    {
-      "arquivo": "ios-diario-editar-expanded-escuro-nativo.png",
-      "decisao": "DEC-1981",
-      "tela": "Diario",
-      "estado": "editar",
-      "tamanho": "expanded",
-      "tema": "escuro",
-      "prototipo_hash": "04b9e991ec94c159",
-      "aderencia": 0.9356,
-      "regioes": [],
-      "dono": "frente 5 (visual do 02 no iPhone, PRs por tela)"
-    },
-    {
-      "arquivo": "ios-diario-editar-expanded-nativo.png",
-      "decisao": "DEC-1981",
-      "tela": "Diario",
-      "estado": "editar",
-      "tamanho": "expanded",
-      "tema": "claro",
-      "prototipo_hash": "04b9e991ec94c159",
-      "aderencia": 0.9409,
-      "regioes": [],
-      "dono": "frente 5 (visual do 02 no iPhone, PRs por tela)"
-    },
-    {
-      "arquivo": "ios-diario-editar-large-escuro-nativo.png",
-      "decisao": "DEC-1981",
-      "tela": "Diario",
-      "estado": "editar",
-      "tamanho": "large",
-      "tema": "escuro",
-      "prototipo_hash": "04b9e991ec94c159",
-      "aderencia": 0.9443,
-      "regioes": [],
-      "dono": "frente 5 (visual do 02 no iPhone, PRs por tela)"
-    },
-    {
-      "arquivo": "ios-diario-editar-large-nativo.png",
-      "decisao": "DEC-1981",
-      "tela": "Diario",
-      "estado": "editar",
-      "tamanho": "large",
-      "tema": "claro",
-      "prototipo_hash": "04b9e991ec94c159",
-      "aderencia": 0.941,
-      "regioes": [],
-      "dono": "frente 5 (visual do 02 no iPhone, PRs por tela)"
-    },
-    {
-      "arquivo": "ios-diario-editar-medium-escuro-nativo.png",
-      "decisao": "DEC-1981",
-      "tela": "Diario",
-      "estado": "editar",
-      "tamanho": "medium",
-      "tema": "escuro",
-      "prototipo_hash": "04b9e991ec94c159",
-      "aderencia": 0.917,
-      "regioes": [],
-      "dono": "frente 5 (visual do 02 no iPhone, PRs por tela)"
-    },
-    {
-      "arquivo": "ios-diario-editar-medium-nativo.png",
-      "decisao": "DEC-1981",
-      "tela": "Diario",
-      "estado": "editar",
-      "tamanho": "medium",
-      "tema": "claro",
-      "prototipo_hash": "04b9e991ec94c159",
-      "aderencia": 0.9127,
-      "regioes": [
-        {
-          "tipo": "a mais",
-          "area": 0.027,
-          "x": 0.404,
-          "y": 0.242,
-          "w": 0.487,
-          "h": 0.086
-        }
-      ],
       "dono": "frente 5 (visual do 02 no iPhone, PRs por tela)"
     },
     {
@@ -2179,66 +1870,6 @@
       "tema": "claro",
       "prototipo_hash": "04b9e991ec94c159",
       "aderencia": 0.9347,
-      "regioes": [],
-      "dono": "frente 5 (visual do 02 no iPhone, PRs por tela)"
-    },
-    {
-      "arquivo": "ios-diario-item-acoes-compact-nativo.png",
-      "decisao": "DEC-1981",
-      "tela": "Diario",
-      "estado": "itemAcoes",
-      "tamanho": "compact",
-      "tema": "claro",
-      "prototipo_hash": "04b9e991ec94c159",
-      "aderencia": 0.943,
-      "regioes": [],
-      "dono": "frente 5 (visual do 02 no iPhone, PRs por tela)"
-    },
-    {
-      "arquivo": "ios-diario-item-acoes-expanded-nativo.png",
-      "decisao": "DEC-1981",
-      "tela": "Diario",
-      "estado": "itemAcoes",
-      "tamanho": "expanded",
-      "tema": "claro",
-      "prototipo_hash": "04b9e991ec94c159",
-      "aderencia": 0.9369,
-      "regioes": [],
-      "dono": "frente 5 (visual do 02 no iPhone, PRs por tela)"
-    },
-    {
-      "arquivo": "ios-diario-item-acoes-large-nativo.png",
-      "decisao": "DEC-1981",
-      "tela": "Diario",
-      "estado": "itemAcoes",
-      "tamanho": "large",
-      "tema": "claro",
-      "prototipo_hash": "04b9e991ec94c159",
-      "aderencia": 0.9477,
-      "regioes": [],
-      "dono": "frente 5 (visual do 02 no iPhone, PRs por tela)"
-    },
-    {
-      "arquivo": "ios-diario-lia-compact-escuro-nativo.png",
-      "decisao": "DEC-1981",
-      "tela": "Diario",
-      "estado": "lia",
-      "tamanho": "compact",
-      "tema": "escuro",
-      "prototipo_hash": "04b9e991ec94c159",
-      "aderencia": 0.9299,
-      "regioes": [],
-      "dono": "frente 5 (visual do 02 no iPhone, PRs por tela)"
-    },
-    {
-      "arquivo": "ios-diario-lia-compact-nativo.png",
-      "decisao": "DEC-1981",
-      "tela": "Diario",
-      "estado": "lia",
-      "tamanho": "compact",
-      "tema": "claro",
-      "prototipo_hash": "04b9e991ec94c159",
-      "aderencia": 0.9342,
       "regioes": [],
       "dono": "frente 5 (visual do 02 no iPhone, PRs por tela)"
     },
@@ -2279,162 +1910,6 @@
       "dono": "frente 5 (visual do 02 no iPhone, PRs por tela)"
     },
     {
-      "arquivo": "ios-diario-lia-medium-escuro-nativo.png",
-      "decisao": "DEC-1981",
-      "tela": "Diario",
-      "estado": "lia",
-      "tamanho": "medium",
-      "tema": "escuro",
-      "prototipo_hash": "04b9e991ec94c159",
-      "aderencia": 0.9384,
-      "regioes": [],
-      "dono": "frente 5 (visual do 02 no iPhone, PRs por tela)"
-    },
-    {
-      "arquivo": "ios-diario-lia-medium-nativo.png",
-      "decisao": "DEC-1981",
-      "tela": "Diario",
-      "estado": "lia",
-      "tamanho": "medium",
-      "tema": "claro",
-      "prototipo_hash": "04b9e991ec94c159",
-      "aderencia": 0.9416,
-      "regioes": [],
-      "dono": "frente 5 (visual do 02 no iPhone, PRs por tela)"
-    },
-    {
-      "arquivo": "ios-diario-registrar-planejado-compact-nativo.png",
-      "decisao": "DEC-1981",
-      "tela": "Diario",
-      "estado": "registrarPlanejado",
-      "tamanho": "compact",
-      "tema": "claro",
-      "prototipo_hash": "04b9e991ec94c159",
-      "aderencia": 0.9495,
-      "regioes": [],
-      "dono": "frente 5 (visual do 02 no iPhone, PRs por tela)"
-    },
-    {
-      "arquivo": "ios-diario-registrar-planejado-expanded-escuro-nativo.png",
-      "decisao": "DEC-1981",
-      "tela": "Diario",
-      "estado": "registrarPlanejado",
-      "tamanho": "expanded",
-      "tema": "escuro",
-      "prototipo_hash": "04b9e991ec94c159",
-      "aderencia": 0.947,
-      "regioes": [],
-      "dono": "frente 5 (visual do 02 no iPhone, PRs por tela)"
-    },
-    {
-      "arquivo": "ios-diario-registrar-planejado-expanded-nativo.png",
-      "decisao": "DEC-1981",
-      "tela": "Diario",
-      "estado": "registrarPlanejado",
-      "tamanho": "expanded",
-      "tema": "claro",
-      "prototipo_hash": "04b9e991ec94c159",
-      "aderencia": 0.9354,
-      "regioes": [],
-      "dono": "frente 5 (visual do 02 no iPhone, PRs por tela)"
-    },
-    {
-      "arquivo": "ios-diario-registrar-planejado-large-nativo.png",
-      "decisao": "DEC-1981",
-      "tela": "Diario",
-      "estado": "registrarPlanejado",
-      "tamanho": "large",
-      "tema": "claro",
-      "prototipo_hash": "04b9e991ec94c159",
-      "aderencia": 0.9441,
-      "regioes": [],
-      "dono": "frente 5 (visual do 02 no iPhone, PRs por tela)"
-    },
-    {
-      "arquivo": "ios-diario-registrar-planejado-medium-nativo.png",
-      "decisao": "DEC-1981",
-      "tela": "Diario",
-      "estado": "registrarPlanejado",
-      "tamanho": "medium",
-      "tema": "claro",
-      "prototipo_hash": "04b9e991ec94c159",
-      "aderencia": 0.9495,
-      "regioes": [],
-      "dono": "frente 5 (visual do 02 no iPhone, PRs por tela)"
-    },
-    {
-      "arquivo": "ios-diario-removido-expanded-nativo.png",
-      "decisao": "DEC-1981",
-      "tela": "Diario",
-      "estado": "removido",
-      "tamanho": "expanded",
-      "tema": "claro",
-      "prototipo_hash": "04b9e991ec94c159",
-      "aderencia": 0.9391,
-      "regioes": [],
-      "dono": "frente 5 (visual do 02 no iPhone, PRs por tela)"
-    },
-    {
-      "arquivo": "ios-diario-removido-large-escuro-nativo.png",
-      "decisao": "DEC-1981",
-      "tela": "Diario",
-      "estado": "removido",
-      "tamanho": "large",
-      "tema": "escuro",
-      "prototipo_hash": "04b9e991ec94c159",
-      "aderencia": 0.9427,
-      "regioes": [],
-      "dono": "frente 5 (visual do 02 no iPhone, PRs por tela)"
-    },
-    {
-      "arquivo": "ios-diario-removido-large-nativo.png",
-      "decisao": "DEC-1981",
-      "tela": "Diario",
-      "estado": "removido",
-      "tamanho": "large",
-      "tema": "claro",
-      "prototipo_hash": "04b9e991ec94c159",
-      "aderencia": 0.9322,
-      "regioes": [],
-      "dono": "frente 5 (visual do 02 no iPhone, PRs por tela)"
-    },
-    {
-      "arquivo": "ios-diario-removido-medium-nativo.png",
-      "decisao": "DEC-1981",
-      "tela": "Diario",
-      "estado": "removido",
-      "tamanho": "medium",
-      "tema": "claro",
-      "prototipo_hash": "04b9e991ec94c159",
-      "aderencia": 0.945,
-      "regioes": [],
-      "dono": "frente 5 (visual do 02 no iPhone, PRs por tela)"
-    },
-    {
-      "arquivo": "ios-diario-trocar-item-compact-nativo.png",
-      "decisao": "DEC-1981",
-      "tela": "Diario",
-      "estado": "trocarItem",
-      "tamanho": "compact",
-      "tema": "claro",
-      "prototipo_hash": "04b9e991ec94c159",
-      "aderencia": 0.9444,
-      "regioes": [],
-      "dono": "frente 5 (visual do 02 no iPhone, PRs por tela)"
-    },
-    {
-      "arquivo": "ios-diario-trocar-item-expanded-escuro-nativo.png",
-      "decisao": "DEC-1981",
-      "tela": "Diario",
-      "estado": "trocarItem",
-      "tamanho": "expanded",
-      "tema": "escuro",
-      "prototipo_hash": "04b9e991ec94c159",
-      "aderencia": 0.9407,
-      "regioes": [],
-      "dono": "frente 5 (visual do 02 no iPhone, PRs por tela)"
-    },
-    {
       "arquivo": "ios-diario-trocar-item-expanded-nativo.png",
       "decisao": "DEC-1981",
       "tela": "Diario",
@@ -2443,42 +1918,6 @@
       "tema": "claro",
       "prototipo_hash": "04b9e991ec94c159",
       "aderencia": 0.9267,
-      "regioes": [],
-      "dono": "frente 5 (visual do 02 no iPhone, PRs por tela)"
-    },
-    {
-      "arquivo": "ios-diario-trocar-item-large-escuro-nativo.png",
-      "decisao": "DEC-1981",
-      "tela": "Diario",
-      "estado": "trocarItem",
-      "tamanho": "large",
-      "tema": "escuro",
-      "prototipo_hash": "04b9e991ec94c159",
-      "aderencia": 0.9451,
-      "regioes": [],
-      "dono": "frente 5 (visual do 02 no iPhone, PRs por tela)"
-    },
-    {
-      "arquivo": "ios-diario-trocar-item-large-nativo.png",
-      "decisao": "DEC-1981",
-      "tela": "Diario",
-      "estado": "trocarItem",
-      "tamanho": "large",
-      "tema": "claro",
-      "prototipo_hash": "04b9e991ec94c159",
-      "aderencia": 0.9373,
-      "regioes": [],
-      "dono": "frente 5 (visual do 02 no iPhone, PRs por tela)"
-    },
-    {
-      "arquivo": "ios-diario-trocar-item-medium-escuro-nativo.png",
-      "decisao": "DEC-1981",
-      "tela": "Diario",
-      "estado": "trocarItem",
-      "tamanho": "medium",
-      "tema": "escuro",
-      "prototipo_hash": "04b9e991ec94c159",
-      "aderencia": 0.9454,
       "regioes": [],
       "dono": "frente 5 (visual do 02 no iPhone, PRs por tela)"
     },
@@ -2958,68 +2397,133 @@
       "aderencia": 0.9475,
       "regioes": [],
       "dono": "frente 5 (visual do 02 no iPhone, PRs por tela)"
+    },
+    {
+      "arquivo": "ios-meta-nutricional-sugerida-large-nativo.png",
+      "decisao": "DEC-1984",
+      "tela": "MetaNutricional",
+      "estado": "sugerida",
+      "tamanho": "large",
+      "tema": "claro",
+      "aderencia": 0.9406,
+      "regioes": [],
+      "dono": "frente 5 (visual do 02 no iPhone, PRs por tela)",
+      "prototipo_hash": "1ec1fd1f9300bb04"
+    },
+    {
+      "arquivo": "ios-meta-nutricional-sugerida-medium-nativo.png",
+      "decisao": "DEC-1984",
+      "tela": "MetaNutricional",
+      "estado": "sugerida",
+      "tamanho": "medium",
+      "tema": "claro",
+      "aderencia": 0.933,
+      "regioes": [],
+      "dono": "frente 5 (visual do 02 no iPhone, PRs por tela)",
+      "prototipo_hash": "1ec1fd1f9300bb04"
+    },
+    {
+      "arquivo": "ios-meta-nutricional-antiga-compact-nativo.png",
+      "decisao": "DEC-1985",
+      "tela": "MetaNutricional",
+      "estado": "antiga",
+      "tamanho": "compact",
+      "tema": "claro",
+      "prototipo_hash": "1ec1fd1f9300bb04",
+      "aderencia": 0.9449,
+      "regioes": [],
+      "dono": "thread \"Levar os RFs novos da alimentação ao iPhone\" (linha Alimentos do dia a dia, RF-ALI-MACRO-013); legenda do MfpMacroSplit no PR de Core do iPhone"
+    },
+    {
+      "arquivo": "ios-meta-nutricional-antiga-expanded-escuro-nativo.png",
+      "decisao": "DEC-1985",
+      "tela": "MetaNutricional",
+      "estado": "antiga",
+      "tamanho": "expanded",
+      "tema": "escuro",
+      "prototipo_hash": "1ec1fd1f9300bb04",
+      "aderencia": 0.9141,
+      "regioes": [
+        {
+          "tipo": "tom diferente",
+          "area": 0.0385,
+          "x": 0.477,
+          "y": 0.833,
+          "w": 0.43,
+          "h": 0.125
+        }
+      ],
+      "dono": "thread \"Levar os RFs novos da alimentação ao iPhone\" (linha Alimentos do dia a dia, RF-ALI-MACRO-013); legenda do MfpMacroSplit no PR de Core do iPhone"
+    },
+    {
+      "arquivo": "ios-meta-nutricional-antiga-expanded-nativo.png",
+      "decisao": "DEC-1985",
+      "tela": "MetaNutricional",
+      "estado": "antiga",
+      "tamanho": "expanded",
+      "tema": "claro",
+      "prototipo_hash": "1ec1fd1f9300bb04",
+      "aderencia": 0.8916,
+      "regioes": [
+        {
+          "tipo": "faltando",
+          "area": 0.0297,
+          "x": 0.484,
+          "y": 0.875,
+          "w": 0.414,
+          "h": 0.083
+        }
+      ],
+      "dono": "thread \"Levar os RFs novos da alimentação ao iPhone\" (linha Alimentos do dia a dia, RF-ALI-MACRO-013); legenda do MfpMacroSplit no PR de Core do iPhone"
+    },
+    {
+      "arquivo": "ios-meta-nutricional-antiga-large-escuro-nativo.png",
+      "decisao": "DEC-1985",
+      "tela": "MetaNutricional",
+      "estado": "antiga",
+      "tamanho": "large",
+      "tema": "escuro",
+      "prototipo_hash": "1ec1fd1f9300bb04",
+      "aderencia": 0.9168,
+      "regioes": [
+        {
+          "tipo": "tom diferente",
+          "area": 0.0259,
+          "x": 0.567,
+          "y": 0.711,
+          "w": 0.306,
+          "h": 0.116
+        }
+      ],
+      "dono": "thread \"Levar os RFs novos da alimentação ao iPhone\" (linha Alimentos do dia a dia, RF-ALI-MACRO-013); legenda do MfpMacroSplit no PR de Core do iPhone"
+    },
+    {
+      "arquivo": "ios-meta-nutricional-antiga-large-nativo.png",
+      "decisao": "DEC-1985",
+      "tela": "MetaNutricional",
+      "estado": "antiga",
+      "tamanho": "large",
+      "tema": "claro",
+      "prototipo_hash": "1ec1fd1f9300bb04",
+      "aderencia": 0.8936,
+      "regioes": [],
+      "dono": "thread \"Levar os RFs novos da alimentação ao iPhone\" (linha Alimentos do dia a dia, RF-ALI-MACRO-013); legenda do MfpMacroSplit no PR de Core do iPhone"
+    },
+    {
+      "arquivo": "ios-meta-nutricional-antiga-medium-nativo.png",
+      "decisao": "DEC-1985",
+      "tela": "MetaNutricional",
+      "estado": "antiga",
+      "tamanho": "medium",
+      "tema": "claro",
+      "prototipo_hash": "1ec1fd1f9300bb04",
+      "aderencia": 0.9471,
+      "regioes": [],
+      "dono": "thread \"Levar os RFs novos da alimentação ao iPhone\" (linha Alimentos do dia a dia, RF-ALI-MACRO-013); legenda do MfpMacroSplit no PR de Core do iPhone"
     }
   ],
   "telas_por_plataforma": [],
   "adiamentos": [
-    {
-      "rf": "RF-ALI-MACRO-010",
-      "telas": [
-        "MetaNutricional"
-      ],
-      "verificacoes": [
-        "visual",
-        "design",
-        "criterios"
-      ],
-      "decisao": "DEC-748",
-      "gatilho": "meta sugerida no iPhone",
-      "motivo": "O web (DEC-743) e o Android já têm a meta sugerida; no iPhone ela vem num PR próprio.",
-      "componentes": [
-        "app-ios"
-      ]
-    },
-    {
-      "rf": "RF-ALI-MACRO-010",
-      "telas": [
-        "MetaNutricional"
-      ],
-      "verificacoes": [
-        "execucao"
-      ],
-      "decisao": "DEC-748",
-      "gatilho": "meta sugerida no iPhone",
-      "motivo": "A execução é verificada por RF, sem limite por componente: no iPhone ainda não há teste da meta sugerida (DEC-743). Os testes do web e do Android que citam o RF continuam rodando nas suítes do 02."
-    },
-    {
-      "rf": "RF-ALI-MACRO-012",
-      "telas": [
-        "MetaNutricional"
-      ],
-      "verificacoes": [
-        "visual",
-        "design",
-        "criterios"
-      ],
-      "decisao": "DEC-748",
-      "gatilho": "meta sugerida no iPhone",
-      "motivo": "O aviso de meta sugerida antiga só existe com a meta sugerida, que no iPhone vem num PR próprio (DEC-743).",
-      "componentes": [
-        "app-ios"
-      ]
-    },
-    {
-      "rf": "RF-ALI-MACRO-012",
-      "telas": [
-        "MetaNutricional"
-      ],
-      "verificacoes": [
-        "execucao"
-      ],
-      "decisao": "DEC-748",
-      "gatilho": "meta sugerida no iPhone",
-      "motivo": "A execução é verificada por RF, sem limite por componente: no iPhone ainda não há teste da meta sugerida (DEC-743). Os testes do web e do Android que citam o RF continuam rodando nas suítes do 02."
-    },
     {
       "rf": "RF-ALI-ALIMENTO-020",
       "telas": [
@@ -3051,24 +2555,6 @@
       "decisao": "DEC-1712",
       "gatilho": "RF-ALI-ALIMENTO-020 no iPhone",
       "motivo": "A execução é verificada por RF, sem limite por componente: no iPhone ainda não há teste do produto de marca. Os testes do serviço, do web e do Android que citam o RF continuam rodando."
-    },
-    {
-      "rf": "RF-ALI-MACRO-009",
-      "telas": [
-        "MetaNutricional"
-      ],
-      "verificacoes": [
-        "casos"
-      ],
-      "casos": [
-        "C02"
-      ],
-      "componentes": [
-        "app-ios"
-      ],
-      "decisao": "DEC-1982",
-      "gatilho": "protótipo da MetaNutricional com o estado da soma diferente de 100% (sincronizar-prototipo)",
-      "motivo": "A tabela de casos pede captura do C02 (soma diferente de 100%), mas o protótipo aprovado não tem esse estado, então não há captura do roteiro que o cite em nenhuma plataforma. No iPhone o caso é provado por teste de unidade."
     }
   ]
 }
