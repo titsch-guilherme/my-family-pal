@@ -11,12 +11,17 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.LazyListScope
+import androidx.compose.foundation.lazy.itemsIndexed
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicTextField
@@ -92,6 +97,7 @@ import com.myfamilypal.core.designsystem.components.MfpTone
 import com.myfamilypal.core.designsystem.theme.MfpTheme
 import com.myfamilypal.core.navigation.LocalMfpNavigator
 import com.myfamilypal.core.navigation.MfpRoute
+import com.myfamilypal.core.navigation.ScrollToTopOnReselect
 import com.myfamilypal.feature.workouts.R
 import com.myfamilypal.feature.workouts.application.ExerciseOverview
 import com.myfamilypal.feature.workouts.application.ExerciseProgress
@@ -146,6 +152,8 @@ fun ExerciseLibraryRoute(route: MfpRoute.ExerciseLibrary, viewModel: ExerciseLib
         title = title,
         overline = overline,
         snackbar = null,
+        scroll = false,
+        padded = false,
         scrim = ui?.filtersOpen == true,
         dock = if (ui != null && ui.mode == LibraryMode.Pick && ui.selected.isNotEmpty()) ({
             val count = ui.selected.size
@@ -156,52 +164,71 @@ fun ExerciseLibraryRoute(route: MfpRoute.ExerciseLibrary, viewModel: ExerciseLib
             MfpActionDock { MfpButton(stringResource(R.string.workouts_swap), viewModel::swap, large = true) }
         }) else null,
     ) {
-        LoadBody(state) { s -> LibraryBody(s, viewModel) }
+        // Only the rows on screen are composed: the whole library at once froze the screen for seconds.
+        val list = rememberLazyListState()
+        ScrollToTopOnReselect { list.animateScrollToItem(0) }
+        LazyColumn(Modifier.fillMaxSize(), list, contentPadding = framePadding()) {
+            if (ui == null) item(key = "state") { LoadBody(state) {} } else libraryItems(ui, viewModel)
+        }
     }
     if (ui?.filtersOpen == true) FiltersSheet(ui, viewModel)
 }
 
+private fun LazyListScope.libraryItems(s: LibraryUi, vm: ExerciseLibraryViewModel) {
+    val rows = s.rows
+    // The key keeps the search field, and its focus, while the results change under it.
+    item(key = "search") { LibraryHead(s, vm, empty = rows.isEmpty()) }
+    if (rows.isEmpty()) {
+        item(key = "empty") {
+            MfpEmptyState(
+                title = stringResource(R.string.exercises_empty_title),
+                body = if (s.query.isNotBlank()) stringResource(R.string.exercises_empty_body, s.query.trim()) else null,
+                icon = MfpHealthGlyphs.Search,
+                module = MfpModule.Saude,
+                actions = { MfpButton(stringResource(R.string.exercises_create_family), vm::create, modifier = Modifier.fillMaxWidth()) },
+            )
+        }
+        return
+    }
+    itemsIndexed(rows, key = { _, e -> "row-${e.id}" }, contentType = { _, _ -> "row" }) { i, e ->
+        DividedRow(first = i == 0, last = i == rows.lastIndex) { LibraryRow(e, s, vm) }
+    }
+}
+
+/** The search, the filters and what the rows below are, each 16 apart, as in the other screens. */
 @Composable
-private fun LibraryBody(s: LibraryUi, vm: ExerciseLibraryViewModel) {
+private fun LibraryHead(s: LibraryUi, vm: ExerciseLibraryViewModel, empty: Boolean) = Column(
+    Modifier.padding(bottom = 16.dp), verticalArrangement = Arrangement.spacedBy(16.dp),
+) {
     val vocabulary = s.data.catalog.vocabulary
     SearchField(s.query, vm::setQuery, stringResource(R.string.exercises_search_label), stringResource(R.string.exercises_search_placeholder))
     SearchTools(s, vm)
-    val rows = s.rows
-    if (rows.isEmpty()) {
-        MfpEmptyState(
-            title = stringResource(R.string.exercises_empty_title),
-            body = if (s.query.isNotBlank()) stringResource(R.string.exercises_empty_body, s.query.trim()) else null,
-            icon = MfpHealthGlyphs.Search,
-            module = MfpModule.Saude,
-            actions = { MfpButton(stringResource(R.string.exercises_create_family), vm::create, modifier = Modifier.fillMaxWidth()) },
-        )
-        return
-    }
-    when {
+    if (!empty) when {
         s.mode == LibraryMode.Swap -> {
             val muscles = s.swapping?.primaryMuscles.orEmpty().map { lower(vocabulary.muscle(it)) }
             Overline(stringResource(R.string.exercises_same_muscles, joinedList(muscles)))
         }
         s.recentOverline -> Overline(stringResource(R.string.exercises_recent))
     }
-    MfpDividedList(items = rows.map { e ->
-        {
-            MfpListItem(
-                title = e.name,
-                meta = exerciseMeta(e, vocabulary, perSide = true),
-                divided = true,
-                leading = { ExerciseArt(exerciseGlyph(e.equipment)) },
-                onClick = { vm.open(e) },
-                trailing = if (e.origin == ExerciseOrigin.Family || s.mode != LibraryMode.Browse) ({
-                    Row(horizontalArrangement = Arrangement.spacedBy(10.dp), verticalAlignment = Alignment.CenterVertically) {
-                        if (e.origin == ExerciseOrigin.Family) MfpBadge(stringResource(R.string.exercises_family_badge), module = MfpModule.Saude)
-                        if (s.mode == LibraryMode.Pick) MfpCheckboxMark(e.id in s.selected, stringResource(R.string.exercises_select, e.name), { vm.toggle(e.id) })
-                        if (s.mode == LibraryMode.Swap) MfpCheckboxMark(e.id == s.swapChoice, e.name, { vm.open(e) }, radio = true)
-                    }
-                }) else null,
-            )
-        }
-    })
+}
+
+@Composable
+private fun LibraryRow(e: Exercise, s: LibraryUi, vm: ExerciseLibraryViewModel) {
+    val vocabulary = s.data.catalog.vocabulary
+    MfpListItem(
+        title = e.name,
+        meta = exerciseMeta(e, vocabulary, perSide = true),
+        divided = true,
+        leading = { ExerciseArt(exerciseGlyph(e.equipment)) },
+        onClick = { vm.open(e) },
+        trailing = if (e.origin == ExerciseOrigin.Family || s.mode != LibraryMode.Browse) ({
+            Row(horizontalArrangement = Arrangement.spacedBy(10.dp), verticalAlignment = Alignment.CenterVertically) {
+                if (e.origin == ExerciseOrigin.Family) MfpBadge(stringResource(R.string.exercises_family_badge), module = MfpModule.Saude)
+                if (s.mode == LibraryMode.Pick) MfpCheckboxMark(e.id in s.selected, stringResource(R.string.exercises_select, e.name), { vm.toggle(e.id) })
+                if (s.mode == LibraryMode.Swap) MfpCheckboxMark(e.id == s.swapChoice, e.name, { vm.open(e) }, radio = true)
+            }
+        }) else null,
+    )
 }
 
 /**

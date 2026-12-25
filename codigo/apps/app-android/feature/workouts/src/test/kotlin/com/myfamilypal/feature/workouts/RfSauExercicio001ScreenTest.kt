@@ -15,7 +15,9 @@ import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.hasScrollToIndexAction
 import androidx.compose.ui.test.performScrollTo
+import androidx.compose.ui.test.performScrollToIndex
 import androidx.compose.ui.test.performTextInput
 import com.myfamilypal.core.designsystem.theme.MfpTheme
 import com.myfamilypal.core.navigation.LocalMfpNavigator
@@ -137,6 +139,18 @@ class RfSauExercicio001ScreenTest {
         // RN-SAU-EXERCICIO-002: the unilateral base exercise says "por lado"; the bilateral one does not.
         compose.onNodeWithText("Costas · bíceps · halter único · por lado", useUnmergedTree = true).assertIsDisplayed()
         compose.onNodeWithText("Costas · bíceps, lombar · barra", useUnmergedTree = true).assertIsDisplayed()
+    }
+
+    /** The base catalog has over a thousand exercises: composed at once, they froze the screen for seconds. */
+    @Test
+    fun `(RF-SAU-EXERCICIO-001) a biblioteca monta so as linhas da tela`() {
+        open()
+        assertTrue("${rows.size}", rows.size > 500)
+        absent(rows.last().name)
+        compose.onNode(hasScrollToIndexAction()).performScrollToIndex(rows.size)
+        compose.waitForIdle()
+        top(rows.last().name)
+        absent(rows.first().name)
     }
 
     @Test
