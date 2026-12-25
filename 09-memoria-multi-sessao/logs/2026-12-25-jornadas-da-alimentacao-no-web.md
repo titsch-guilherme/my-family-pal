@@ -25,4 +25,4 @@ Frente 2 do fechamento do módulo 02 (`alimentacao-fechamento/plano.md`, nos arq
 | RECEITA-012, CARDAPIO-014 | Ingrediente flexível | Jornada 18, na thread do ingrediente flexível |
 | ALIMENTO-020 | Produtos de marca | Feito: jornada 19 (PR 712) |
 
-A proposta de texto dos dez casos que esperam a rodada está nos arquivos do projeto, em `alimentacao-fechamento/proxima-rodada/proposta-r28-do-02.md`.
+A proposta de texto dos onze casos que esperam a rodada está nos arquivos do projeto, em `alimentacao-fechamento/proxima-rodada/proposta-r28-do-02.md`.
