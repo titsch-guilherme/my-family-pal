@@ -189,4 +189,107 @@ class CognitoSessionProviderTest {
         assertEquals(false, NoTestSignIn.available.value)
         assertEquals(SignInOutcome.Failed, NoTestSignIn.signIn("a", "b"))
     }
+
+    private val blockedText = "PreTokenGeneration failed with error The account is blocked. "
+    private val live = Tokens(jwt("""{"sub":"u-1","exp":4102444800}"""), null, "r-9", Long.MAX_VALUE)
+
+    /** Answers as Cognito does for a blocked account. */
+    private class BlockedEndpoint : TokenEndpoint {
+        val revoked = mutableListOf<String>()
+        override suspend fun token(form: Map<String, String>): TokenResponse? = throw AccountBlockedException()
+        override suspend fun revoke(refreshToken: String) { revoked += refreshToken }
+    }
+
+    @Test
+    fun `(RF-IDF-AUTH-012) C01 a service refusal ends the session as blocked, erases the tokens and revokes the refresh token`() = runTest {
+        val endpoint = FakeEndpoint(null)
+        val store = MemoryStore(live)
+        val provider = CognitoSessionProvider(config, endpoint, store, {})
+        provider.block()
+        assertTrue(provider.blocked.value)
+        assertNull(provider.session.value)
+        assertNull(store.value)
+        assertNull(provider.accessToken())
+        assertEquals(listOf("r-9"), endpoint.revoked)
+    }
+
+    @Test
+    fun `(RF-IDF-AUTH-012) C01 a refresh refused by the block ends the session as blocked`() = runTest {
+        val store = MemoryStore(Tokens(jwt("""{"sub":"u-1","exp":1}"""), null, "refresh-1", 1000))
+        val provider = CognitoSessionProvider(config, BlockedEndpoint(), store, {}, now = { 10_000 })
+        assertNull(provider.accessToken())
+        assertTrue(provider.blocked.value)
+        assertNull(provider.session.value)
+        assertNull(store.value)
+    }
+
+    @Test
+    fun `(RF-IDF-AUTH-012) C02 the block told in the redirect or by the token endpoint creates no session`() = runTest {
+        var opened = ""
+        val refusedByRedirect = CognitoSessionProvider(config, FakeEndpoint(null), MemoryStore(), { opened = it })
+        val first = async { refusedByRedirect.signIn() }
+        yield()
+        AuthRedirects.deliver("x:/oauth2redirect?error=invalid_request&error_description=${blockedText.replace(' ', '+')}&state=${stateOf(opened)}")
+        assertEquals(SignInOutcome.Blocked, first.await())
+        assertTrue(refusedByRedirect.blocked.value)
+        assertNull(refusedByRedirect.session.value)
+
+        val refusedByToken = CognitoSessionProvider(config, BlockedEndpoint(), MemoryStore(), { opened = it })
+        val second = async { refusedByToken.signIn() }
+        yield()
+        AuthRedirects.deliver("x:/oauth2redirect?code=abc&state=${stateOf(opened)}")
+        assertEquals(SignInOutcome.Blocked, second.await())
+        assertTrue(refusedByToken.blocked.value)
+    }
+
+    @Test
+    fun `(RF-IDF-AUTH-012) C02 a redirect the app did not ask for cannot end the session`() = runTest {
+        val provider = CognitoSessionProvider(config, FakeEndpoint(null), MemoryStore(live), {})
+        val outcome = async { provider.reauthenticate() }
+        yield()
+        AuthRedirects.deliver("x:/oauth2redirect?error=invalid_request&error_description=${blockedText.replace(' ', '+')}&state=forged")
+        assertEquals(SignInOutcome.Failed, outcome.await())
+        assertTrue(!provider.blocked.value)
+        assertEquals("u-1", provider.session.value?.userId)
+    }
+
+    @Test
+    fun `(RF-IDF-AUTH-012) C02 the right password of a blocked account is told as blocked`() = runTest {
+        val passwords = object : PasswordAuthApi {
+            override suspend fun signIn(email: String, password: String): TokenResponse? = throw AccountBlockedException()
+            override suspend fun refresh(refreshToken: String): TokenResponse? = null
+        }
+        val provider = CognitoSessionProvider(config, FakeEndpoint(null), MemoryStore(), {}, passwords = passwords)
+        assertEquals(SignInOutcome.Blocked, provider.signInWithPassword("a@example.test", "secret"))
+        assertTrue(provider.blocked.value)
+        assertNull(provider.session.value)
+    }
+
+    @Test
+    fun `(RF-IDF-AUTH-012) C06 after the block, a new sign-in opens the session again`() = runTest {
+        var opened = ""
+        val provider = CognitoSessionProvider(config, FakeEndpoint(TokenResponse(live.accessToken, null, "r-10", 3600)), MemoryStore(live), { opened = it })
+        provider.block()
+        val outcome = async { provider.signIn() }
+        yield()
+        AuthRedirects.deliver("x:/oauth2redirect?code=abc&state=${stateOf(opened)}")
+        assertEquals(SignInOutcome.Success, outcome.await())
+        assertEquals("u-1", provider.session.value?.userId)
+        assertTrue(!provider.blocked.value)
+    }
+
+    @Test
+    fun `(RF-IDF-AUTH-012) a refusal that arrives after the sign-out does not bring the blocked screen`() = runTest {
+        val provider = CognitoSessionProvider(config, FakeEndpoint(null), MemoryStore(live), {})
+        provider.signOut()
+        provider.block()
+        assertTrue(!provider.blocked.value)
+    }
+
+    @Test
+    fun `(RF-IDF-AUTH-012) C07 only the block message of Cognito counts as a block`() {
+        assertTrue(AccountBlockedException.isRefusal("""{"__type":"UserLambdaValidationException","message":"$blockedText"}"""))
+        assertTrue(!AccountBlockedException.isRefusal("""{"error":"invalid_grant"}"""))
+        assertTrue(!AccountBlockedException.isRefusal("PreSignUp failed with error This Google account was not invited"))
+    }
 }
