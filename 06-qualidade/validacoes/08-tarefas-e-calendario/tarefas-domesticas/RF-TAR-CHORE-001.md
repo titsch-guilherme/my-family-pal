@@ -61,6 +61,13 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C04 Toda semana | tar | unitário | `codigo/servicos/servicos-cqrs/servico-tarefas-e-calendario/command-side/tests/rf-tar-chore.test.ts` | Local (Vitest) | E1 | passou |
 | C05 Campos obrigatórios | tar | unitário | `codigo/servicos/servicos-cqrs/servico-tarefas-e-calendario/command-side/tests/rf-tar-chore.test.ts` | Local (Vitest) | E1 | passou |
 | C06 Repetição exige data | tar | — | N/A — preencher a data com hoje é do formulário; o serviço recusa repetição sem data no C05 | — | — | — |
+| C01 Com data | web | mockado | `codigo/apps/web-app/modules/tasks/tests/rf-tar-chore-001.test.tsx` | Local (Vitest) | E2 | passou |
+| C02 Com hora | web | mockado | `codigo/apps/web-app/modules/tasks/tests/rf-tar-chore-001.test.tsx` | Local (Vitest) | E2 | passou |
+| C03 Sem data | web | mockado | `codigo/apps/web-app/modules/tasks/tests/rf-tar-chore-001.test.tsx` | Local (Vitest) | E2 | passou |
+| C04 Toda semana | web | mockado | `codigo/apps/web-app/modules/tasks/tests/rf-tar-chore-001.test.tsx` | Local (Vitest) | E2 | passou |
+| C05 Campos obrigatórios | web | mockado | `codigo/apps/web-app/modules/tasks/tests/rf-tar-chore-001.test.tsx` | Local (Vitest) | E2 | passou |
+| C06 Repetição exige data | web | mockado | `codigo/apps/web-app/modules/tasks/tests/rf-tar-chore-001.test.tsx` | Local (Vitest) | E2 | passou |
+| C06 Repetição exige data | web | unitário | `codigo/apps/web-app/modules/tasks/tests/task-form.test.ts` | Local (Vitest) | E2 | passou |
 
 ## 2. Execuções
 
@@ -69,6 +76,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | Execução | Data | SHA | Onde | Resultado | Registro e evidência |
 |---|---|---|---|---|---|
 | E1 | 2026-12-24 | `2438fb8d4` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#542; anexos em `06-qualidade/auditorias-de-desenvolvimento/08-tarefas-e-calendario/_local/` |
+| E2 | 2026-12-24 | `54445ad57e` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#659; anexos em `06-qualidade/auditorias-de-desenvolvimento/08-tarefas-e-calendario/_local/` |
 
 ## 3. RNF verificados junto
 

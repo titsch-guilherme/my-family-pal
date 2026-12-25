@@ -9,6 +9,8 @@
 /* The message stays above the button of the board, never over it. */
 body:has(.tk-page):has(.mfp-action-dock) .mfp-snackbar-host { bottom: 150px; }
 @media (min-width: 600px) { body:has(.tk-page):has(.mfp-action-dock) .mfp-snackbar-host { bottom: 92px; } }
+/* The internal screens have no navigation bar. */
+body:has(.tk-form):has(.mfp-action-dock) .mfp-snackbar-host { bottom: 92px; }
 .mfp-snackbar__text:last-child { padding-right: 10px; }
 .tk-scroll { display: flex; gap: 8px; overflow-x: auto; padding: 4px 0; scrollbar-width: none; }
 .tk-scroll > * { flex: none; }
@@ -62,6 +64,7 @@ body:has(.tk-page):has(.mfp-action-dock) .mfp-snackbar-host { bottom: 150px; }
 .tk-bar { display: flex; flex-direction: column; gap: 10px; }
 @media (min-width: 600px) { .tk-bar { flex-direction: row; align-items: center; justify-content: space-between; } .tk-bar > .mfp-segmented { min-width: 260px; } }
 .tk-chips { display: flex; flex-wrap: wrap; gap: 10px 8px; }
+.tk-who-chips { display: flex; flex-direction: column; gap: 6px; }
 .tk-chips .mfp-chip[aria-pressed] .mfp-chip__check { display: none; }
 .tk-members { display: flex; flex-direction: column; gap: 15px; }
 .tk-checks { display: flex; flex-direction: column; gap: 4px; }
@@ -86,3 +89,27 @@ body:has(.tk-page):has(.mfp-action-dock) .mfp-snackbar-host { bottom: 150px; }
 .tk-table .is-today { background: var(--mfp-bg-subtle); }
 .tk-table thead .is-today { border-radius: var(--mfp-radius-md) var(--mfp-radius-md) 0 0; }
 .tk-whead { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; color: var(--mfp-text-primary); font-weight: 700; overflow-wrap: anywhere; }
+
+.tk-danger, .tk-danger .mfp-list-item__icon { color: var(--mfp-danger-fg); }
+.tk-danger .mfp-list-item__icon { background: var(--mfp-danger-bg); }
+.tk-stacked .mfp-dialog__actions { flex-direction: column; align-items: stretch; }
+
+.tk-form { display: flex; flex-direction: column; gap: var(--mfp-space-4); }
+.tk-block { display: flex; flex-direction: column; gap: var(--mfp-space-3); padding: var(--mfp-space-4); border: 1px solid var(--mfp-border-default); border-radius: var(--mfp-radius-xl); background: var(--mfp-bg-surface); }
+.tk-block__title { margin: 0; font: 700 16px/1.3 var(--mfp-font-sans); }
+@media (min-width: 380px) { .tk-block .mfp-field-row { grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); } .tk-block .mfp-field-row .mfp-date-field__button { gap: 6px; padding-inline: 12px; font-size: 15px; white-space: nowrap; } }
+.tk-iconrow { display: flex; align-items: flex-start; gap: 12px; }
+.tk-iconrow > .tk-iconpick { margin-top: 23px; }
+.tk-iconrow > .mfp-field { flex: 1; }
+.tk-iconpick { flex: none; display: grid; place-items: center; width: 48px; height: 48px; padding: 0; border: 1.5px solid var(--mfp-border-control); border-radius: var(--mfp-radius-md); background: var(--mfp-bg-surface); color: var(--mfp-text-primary); cursor: pointer; }
+.tk-iconpick svg { width: 24px; height: 24px; }
+.tk-iconpick[aria-pressed="true"] { border-color: var(--mfp-action-primary-bg); background: var(--mfp-action-secondary-bg); color: var(--mfp-action-secondary-fg); }
+.tk-iconpick:focus-visible, .tk-weekdays button:focus-visible { outline: 2px solid var(--mfp-border-focus); outline-offset: 2px; }
+.tk-icons { display: grid; grid-template-columns: repeat(auto-fill, minmax(48px, 1fr)); gap: 10px; justify-items: center; }
+.tk-every { display: flex; flex-direction: column; gap: 6px; }
+.tk-stepper { display: flex; align-items: center; gap: 10px; }
+.tk-stepper__value { min-width: 44px; text-align: center; font: 600 22px/1.2 var(--mfp-font-display); font-variant-numeric: tabular-nums; }
+.tk-weekdays { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; max-width: 400px; }
+.tk-weekdays button { display: grid; place-items: center; height: 44px; padding: 0; border: 1.5px solid var(--mfp-border-control); border-radius: var(--mfp-radius-full); background: none; font: 500 13px/1 var(--mfp-font-sans); color: var(--mfp-text-primary); cursor: pointer; }
+.tk-weekdays button[aria-pressed="true"] { background: var(--mfp-action-secondary-bg); color: var(--mfp-action-secondary-fg); border-color: var(--mfp-action-secondary-fg); font-weight: 700; }
+.tk-error { display: flex; margin-top: 6px; }
