@@ -15,7 +15,7 @@ const PAN = [
 
 const setup = async (extra: object = {}) => {
   const h = await makeHarness();
-  const ingredients = [];
+  const ingredients: { foodId: string; measureId: string; quantity: number }[] = [];
   for (const [name, quantity, kcal, proteinG, carbsG, fatG] of PAN) {
     const { foodId } = await h.ok<{ foodId: string }>(PEOPLE.marina, 'CreateFood', { familyId: FAMILY, name, state: 'solid', basis: { kind: 'per100' }, values: { kcal, proteinG, carbsG, fatG } });
     ingredients.push({ foodId, measureId: 'gram', quantity });
