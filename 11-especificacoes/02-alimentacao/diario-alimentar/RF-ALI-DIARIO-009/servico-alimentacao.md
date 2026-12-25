@@ -1,6 +1,6 @@
 ---
 id: ESP-RF-ALI-DIARIO-009-servico-alimentacao
-status: a atualizar   # a fazer | em implementação | implementada | a atualizar | obsoleta
+status: implementada   # a fazer | em implementação | implementada | a atualizar | obsoleta
 prontidao: pronta   # gerado
 responsavel: thread Implementar módulo de alimentação
 rf: RF-ALI-DIARIO-009
@@ -8,7 +8,7 @@ componente: servico-alimentacao
 deriva_de: [01-requisitos-funcionais/02-alimentacao/capacidades/diario-alimentar/historias-de-usuario, 10-revisoes-de-requisitos/02-alimentacao]
 afeta: [servico-alimentacao]
 base: a16591d99fab93fb
-atualizado: 2026-12-24
+atualizado: 2026-12-25
 ---
 
 # RF-ALI-DIARIO-009 · servico-alimentacao — Favoritos e recentes
@@ -108,3 +108,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-24 | base alterada; status em implementação → a atualizar | Contrato `codigo/contratos/nutrition/queries/ListRecentAndFavoriteItems.v1.json` (d3b8888e→57197c76) |
 | 2026-12-24 | base alterada | Contrato `codigo/contratos/nutrition/queries/ListRecentAndFavoriteItems.v1.json` (57197c76→db2bf271) |
 | 2026-12-24 | base alterada | Cenário `Favoritos são da família` (novo); Cenário `Favoritos são de cada membro` (removido); Cenário `Marcar favorito` (7a590d35→b34bf6c1); Contrato `codigo/contratos/nutrition/commands/SetFavoriteItem.v1.json` (cc22a05a→ea204b41); Contrato `codigo/contratos/nutrition/queries/ListRecentAndFavoriteItems.v1.json` (db2bf271→67923cf2); RN `RN-ALI-DIARIO-009` (6d6432ca→e284faa2) |
+| 2026-12-25 | status a atualizar → implementada |  |

@@ -175,14 +175,14 @@ export class AlimentacaoStack extends Stack {
       readBranded(admin.command, { searches: false });
       readBranded(admin.query, { searches: true });
       // A recipe with a corrected item may have a branded product too, and all its ingredients are read again; a code of a
-      // branded product is no suggestion.
-      for (const follower of this.baseCatalogManagement(config, props.management, props, fn, pseudonym)) readBranded(follower, { searches: false });
+      // branded product is no suggestion, and the operators' queue points to the product.
+      for (const reader of this.baseCatalogManagement(config, props.management, props, fn, pseudonym)) readBranded(reader, { searches: false });
     }
   }
 
   /**
    * The operators' functions (RF-BKO-CATBASE-*, ADR-0061): apart from the families' ones, with only the base catalog in reach.
-   * Answers the functions that follow the bus: a correction in the families' recipes, and the products the families register.
+   * Answers the ones that read the branded products too: the commands, the queries, and the two that follow the bus.
    */
   private baseCatalogManagement(
     config: EnvConfig,
@@ -224,7 +224,7 @@ export class AlimentacaoStack extends Stack {
     allow(worker, ['GetItem', 'BatchGetItem', 'Query', 'PutItem', 'BatchWriteItem', 'DeleteItem'], ['CATALOG#*']);
     allow(query, ['GetItem', 'BatchGetItem', 'Query'], ['CATALOG#*']);
     managementRoutes(management, SLUG, { command, query, operations: BASE_CATALOG_OPERATIONS });
-    return [this.baseFoodRecipes(config, { writeTable, bus, alarms }, fn, pseudonym), this.foodSuggestions(config, { writeTable, bus, alarms }, fn, pseudonym)];
+    return [command, query, this.baseFoodRecipes(config, { writeTable, bus, alarms }, fn, pseudonym), this.foodSuggestions(config, { writeTable, bus, alarms }, fn, pseudonym)];
   }
 
   /**
