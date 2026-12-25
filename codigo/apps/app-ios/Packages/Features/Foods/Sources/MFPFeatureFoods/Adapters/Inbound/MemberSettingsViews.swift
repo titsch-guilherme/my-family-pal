@@ -390,7 +390,8 @@ struct RestrictionsView: View {
             VStack(alignment: .leading, spacing: MfpSpace.s3) {
                 Panel {
                     PanelHeading(T.restrictionsDiet)
-                    Note(r.diet.map(Fmt.dietName) ?? T.restrictionsNoDiet)
+                    // `sx-note` has a 19.5 pt line in the prototype: 2 pt more under the single line than `Note`.
+                    Note(r.diet.map(Fmt.dietName) ?? T.restrictionsNoDiet).padding(.bottom, 2)
                     change(T.restrictionsDiet) { onNavigate(.restrictionsDiet) }
                 }
                 Panel {
