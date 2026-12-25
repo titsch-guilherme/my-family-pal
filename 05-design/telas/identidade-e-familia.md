@@ -3,7 +3,7 @@ id: TELAS-IDF
 status: proposto
 deriva_de: [01-requisitos-funcionais/01-identidade-e-familia, 00-visao/glossario, 05-design/design-system, 05-design/design-system/componentes, 05-design/design-system/adaptatividade.md, 05-design/fluxos, 98-prompt/2026-12-07-001-initial-review.md (terceira iteração, item 8)]
 afeta: [app-android, app-ios, web-app, landing-page]
-atualizado: 2026-12-14
+atualizado: 2026-12-24
 ---
 
 # Telas de identidade e família (antigo protótipo 1)
@@ -32,7 +32,7 @@ Cada tela fica na pasta da sua etapa (`1-rascunho`, `2-em-revisao` ou `3-aprovad
 
 | # | Tela (pasta) | Descrição | Estados (`?state=`) | Requisitos |
 |---|---|---|---|---|
-| 1 | [Login](3-aprovado/identidade-e-familia/Login/README.md) | Introdução e login Google (refeita na r01: padrão da capa da marca, logotipo oficial, menos texto) | `primeiro` (→ Termos → Criar sua família), `comFamilia` (→ Início), `carregando`, `erro`, `sessao`, `bloqueada`, `devRestrito` | RF-IDF-AUTH-002 a -007, -009 |
+| 1 | [Login](3-aprovado/identidade-e-familia/Login/README.md) | Introdução e login Google (refeita na r01: padrão da capa da marca, logotipo oficial, menos texto) | `primeiro` (→ Termos → Criar sua família), `comFamilia` (→ Início), `carregando`, `erro`, `sessao`, `devRestrito` | RF-IDF-AUTH-002 a -007, -009 |
 | 2 | [CriarFamilia](3-aprovado/identidade-e-familia/CriarFamilia/README.md) | **Nova.** Criar sua família (quem entra sem convite) | `padrao`, `vazio`, `criando`, `erro`, `removido`, `sairConta` | RF-IDF-FAMILIA-001, -003; RF-IDF-AUTH-005, -008 |
 | 3 | [Familia](3-aprovado/identidade-e-familia/Familia/README.md) | Família: lista de membros | `admin`, `membro`, `carregando`, `aposCompartilhar`, `renomear` | RF-IDF-FAMILIA-002, -003; RF-IDF-CONVITE-003, -005 |
 | 4 | [Convite](3-aprovado/identidade-e-familia/Convite/README.md) | Adicionar membro (Nome + "É dependente") | `vazio`, `adulto`, `dependente` (com **aviso de dados de dependentes**), `enviando`, `erroAdulto`, `erroMenor` | RF-IDF-CONVITE-001, -002; RF-IDF-MEMBRO-001; PQ-051 |
@@ -44,7 +44,7 @@ Cada tela fica na pasta da sua etapa (`1-rascunho`, `2-em-revisao` ou `3-aprovad
 | 10 | [ConviteWeb](3-aprovado/identidade-e-familia/ConviteWeb/README.md) | **Nova.** `my-family-pal.com/invite/{token}` aberto sem o app | `android`, `ios`, `indisponivel` | RF-IDF-CONVITE-004 |
 | 11 | [AceitarConvite](3-aprovado/identidade-e-familia/AceitarConvite/README.md) | Aceitar convite (app ou web-app) | `carregando`, `valido`, `validoConectado`, `indisponivel`, `jaMembro`, `outraFamilia`, `trocarConfirmar`, `trocarUnicoAdulto`, `saidaBloqueada`, `vinculo`, `vinculoContaEmFamilia`, `erroRede` | RF-IDF-CONVITE-004, -009 a -014 |
 | 12 | [Termos](3-aprovado/identidade-e-familia/Termos/README.md) | **Nova (r01).** Aceite dos Termos de Uso e da Política de Privacidade | `primeiroAcesso`, `novaVersao`, `recusou` | RF-IDF-AUTH-011 |
-| 13 | [InicioDependente](3-aprovado/identidade-e-familia/InicioDependente/README.md) | **Nova (r01).** Início do dependente com conta vinculada | `inicio`, `salvo`, `familia`, `editarMeta`, `semPermissao` | RF-IDF-MEMBRO-005 |
+| 13 | [InicioDependente](3-aprovado/identidade-e-familia/InicioDependente/README.md) | **Nova (r01).** Início do dependente com conta vinculada | `inicio`, `vazio`, `carregando`, `erro`, `familia`, `semPermissao` | RF-IDF-MEMBRO-005 |
 | 14 | [SobreApp](3-aprovado/identidade-e-familia/SobreApp/README.md) | **Nova (2026-12-13).** Sobre o app: versão, perguntas frequentes, Termos de Uso e Política de Privacidade (abrem a landing), licenças de código aberto e atribuições de dados. Aberta pelo item "Sobre o app" no fim da tela Família | `inicio`, `faq`, `faqAberta`, `licencas`, `licencaDetalhe`, `semConexao` | RF-IDF-SOBRE-001 a -006 |
 | 15 | [LoginComSenha](3-aprovado/identidade-e-familia/LoginComSenha/README.md) | **Nova (2026-12-14).** Tela 1 com o login por e-mail e senha ligado (ADR-0071): Google no topo, "ou", e-mail e senha | `padrao`, `preenchido`, `senhaVisivel`, `vazio`, `entrando`, `incorretos`, `bloqueio`, `naoConfirmada`, `senhaCriada`, `erroRede`, `devRestrito`, `convite` | RF-IDF-SENHA-002, -003, -004, -006, -009 |
 | 16 | [CriarConta](3-aprovado/identidade-e-familia/CriarConta/README.md) | **Nova (2026-12-14).** Criar conta com nome, e-mail, senha e aceite dos termos | `preenchido`, `vazio`, `semAceite`, `digitando`, `criando`, `emailInvalido`, `senhaCurta`, `senhaIgualEmail`, `senhaComum`, `limite`, `erroRede`, `devRestrito` | RF-IDF-SENHA-001, -005, -009 |
@@ -52,6 +52,7 @@ Cada tela fica na pasta da sua etapa (`1-rascunho`, `2-em-revisao` ou `3-aprovad
 | 18 | [EsqueciSenha](3-aprovado/identidade-e-familia/EsqueciSenha/README.md) | **Nova (2026-12-14).** Pedir o código de nova senha | `preenchido`, `enviando`, `emailInvalido`, `limite`, `erroRede` | RF-IDF-SENHA-004 |
 | 19 | [TrocarSenha](3-aprovado/identidade-e-familia/TrocarSenha/README.md) | **Nova (2026-12-14).** Trocar a senha, aberta pelo perfil | `preenchido`, `salvando`, `atualErrada`, `senhaCurta`, `senhaComum`, `limite`, `trocada` | RF-IDF-SENHA-005, -007 |
 | 20 | [Preferencias](3-aprovado/identidade-e-familia/Preferencias/README.md) | **Nova (r27, em revisão).** Preferências da conta: Idioma, Unidades e Personalizar navegação, para o adulto (pelo próprio perfil) e para o dependente com conta vinculada (pela aba Família) | `adulto`, `iphone`, `dependente`, `idioma`, `unidades`, `unidadesGranular` | RF-IDF-MEMBRO-011, -012; RF-APP-NAV-010; IDF-P-25, IDF-P-28 |
+| 21 | [ContaBloqueada](3-aprovado/identidade-e-familia/ContaBloqueada/README.md) | **Nova (2026-12-24).** "Sua conta está bloqueada": conta ou família bloqueada pelo backoffice, com o contato do suporte. Substituiu o estado `bloqueada` da tela 1 | `padrao`, `copiado` | RF-IDF-AUTH-012; BKO-P-23 |
 
 Não desenhadas (de propósito): a **splash** (padrão do sistema, RF-IDF-AUTH-001), a **tela de escolha de conta do Google** (do sistema/Cognito) e a **folha de compartilhamento real** (do sistema; a tela 5 é só um marcador).
 
@@ -109,11 +110,12 @@ Em `medium`/`expanded` a tela 3 vira a 9: a lista fica à esquerda e o perfil (6
 | RF-IDF-AUTH-004 Conta no primeiro acesso | 1 → 2 (nenhum formulário de cadastro) |
 | RF-IDF-AUTH-005 Destino após login | 1 `primeiro` → 2; `comFamilia` → Início; 11 `valido` → Início |
 | RF-IDF-AUTH-006 Sessão | 1 `sessao` |
-| RF-IDF-AUTH-007 Falha/cancelamento | 1 `carregando`, `erro`; FL-IDF-AUTH-01 E3 em 1 `bloqueada` |
+| RF-IDF-AUTH-007 Falha/cancelamento | 1 `carregando`, `erro`; FL-IDF-AUTH-01 E3 em 21 |
 | RF-IDF-AUTH-008 Sair da conta | 7 `confirmarSairConta`; 2 `sairConta` |
 | RF-IDF-AUTH-010 Excluir conta | 7 `confirmarExcluirConta`, `confirmarExcluirContaUnico` |
 | RF-IDF-AUTH-011 Aceitar termos | 12 `primeiroAcesso`, `novaVersao`, `recusou` |
-| RF-IDF-MEMBRO-005 Uso pelo dependente com conta | 13 `inicio`, `familia`, `editarMeta`, `semPermissao` |
+| RF-IDF-AUTH-012 Conta bloqueada | 21 `padrao`, `copiado` |
+| RF-IDF-MEMBRO-005 Uso pelo dependente com conta | 13 `inicio`, `vazio`, `carregando`, `erro`, `familia`, `semPermissao` |
 | PQ-030 Excluir conta (e dados do usuário na família) | 7 `proprio*` (botão "Excluir conta"), `confirmarExcluirConta` (confirmação reforçada) |
 | PQ-051 Aviso ao marcar "É dependente" | 4 `dependente`, `erroMenor` (Banner `--warning` com link para a Política de privacidade; texto a confirmar) |
 | RF-IDF-AUTH-009 Login no web-app | Mesma tela 1, sem splash |
@@ -176,7 +178,7 @@ Em `medium`/`expanded` a tela 3 vira a 9: a lista fica à esquerda e o perfil (6
 | 10 Página web do convite | `mfp-avatar--xl` + `--placeholder`, `mfp-button--outline`, `mfp-banner--info`, `mfp-empty-state` |
 | 11 Aceitar convite | `mfp-avatar--xl` + `--placeholder`, `mfp-button--google|primary|secondary|outline|danger`, `mfp-empty-state` (`--danger|--success`), `mfp-banner--warning`, `mfp-progress--indeterminate`, `mfp-dialog` |
 | 12 Termos | `proto-entry`, `mfp-list--divided` (um item por documento, com a versão), `mfp-button--primary --lg --block`, `mfp-button--text`, `mfp-banner--warning` |
-| 13 Início do dependente | `proto-shell`, `mfp-card` (duas colunas ≥ 840), `mfp-field--unit`, `mfp-banner--info`, `mfp-action-dock` ("Salvar metas"), `mfp-empty-state`, `mfp-snackbar` |
+| 13 Início do dependente | `proto-shell`, `mfp-card` (duas colunas ≥ 840), `mfp-list-item--compact`, `mfp-skeleton`, `mfp-empty-state` |
 
 ## Decisões de design desta versão
 
@@ -204,7 +206,6 @@ Em `medium`/`expanded` a tela 3 vira a 9: a lista fica à esquerda e o perfil (6
 
 | Pergunta | O que o protótipo desenha | Telas |
 |---|---|---|
-| — (texto) | Canal de suporte para conta bloqueada (FL-IDF-AUTH-01 E3) | 1 `bloqueada` |
 | PQ-051 (texto) | Texto do aviso ao marcar "É dependente" ("Você é responsável pelo perfil e pelos dados deste dependente. Saiba mais na Política de privacidade.") e o destino do link: os termos de uso e a política de privacidade ainda serão definidos | 4 `dependente` |
 | — (texto) | "Excluir conta": texto da confirmação reforçada (o tratamento do único administrador/único adulto segue o RF-IDF-AUTH-010) | 7 `confirmarExcluirConta`, `confirmarExcluirContaUnico` |
 | PQ-051 (texto) | Textos dos Termos de Uso e da Política de Privacidade | 12 |

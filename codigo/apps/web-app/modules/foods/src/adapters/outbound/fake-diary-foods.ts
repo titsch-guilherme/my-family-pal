@@ -45,4 +45,16 @@ export const DIARY_FOODS: FakeFood[] = [
   food('alimento-pacoca', 'Paçoca', 'sweets-and-desserts', { kcal: 500, proteinG: 15, carbsG: 50, fatG: 27.5 }, [{ measureId: 'medida-unidade', kind: 'unit', baseAmount: 20 }], {
     allergens: ['peanut'],
   }),
+  // Branded product of Open Food Facts (Alimentos and AdicionarAlimento, state `detalheMarca`): 40 g = 180 kcal.
+  food('off-00078000000017', 'Honey oat granola bar', 'snacks', { kcal: 450, proteinG: 8, carbsG: 65, fatG: 17.5 }, [{ measureId: 'off-porcao', kind: 'serving', baseAmount: 40 }], {
+    brand: 'Green Field',
+    barcode: '0078000000017',
+    nutrientsPer100: { fiber: 6, sugars: 25, 'saturated-fat': 2.5, sodium: 350 },
+    verified: false,
+    dataSource: 'open-food-facts',
+  }),
+  // Ingredients of "Café com leite" (Alimentos, state `criarComposto`): 150 mL = 3 kcal, 50 mL = 31 kcal, 10 g = 39 kcal.
+  food('alimento-cafe-coado', 'Café coado', 'beverages', { kcal: 2, proteinG: 0.1, carbsG: 0.3, fatG: 0 }, [], { state: 'liquid' }),
+  food('alimento-leite-integral', 'Leite integral', 'dairy', { kcal: 62, proteinG: 3.2, carbsG: 4.8, fatG: 3.3 }, [], { state: 'liquid', allergens: ['milk'] }),
+  food('alimento-acucar', 'Açúcar', 'sweets-and-desserts', { kcal: 387, proteinG: 0, carbsG: 100, fatG: 0 }, []),
 ];

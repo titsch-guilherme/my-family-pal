@@ -20,11 +20,11 @@ class MemoryLoadStore implements BaseCatalogLoadStore {
     return this.version;
   }
   async listStored(): Promise<StoredBaseItem[]> {
-    return [...this.items.entries()].map(([foodId, i]) => ({ foodId, itemHash: i.itemHash, origin: i.origin, active: i.data['active'] !== false, barcode: (i.data['barcode'] as string | null) ?? null }));
+    return [...this.items.entries()].map(([itemId, i]) => ({ itemId, itemHash: i.itemHash, origin: i.origin, active: i.data['active'] !== false, barcode: (i.data['barcode'] as string | null) ?? null }));
   }
-  async put(item: ArtifactItem, hash: string) {
-    if (this.items.get(item.foodId)?.origin === 'backoffice') return 'backoffice' as const;
-    this.items.set(item.foodId, { data: { ...item }, origin: 'carga', itemHash: hash });
+  async put(foodId: string, item: Readonly<Record<string, unknown>>, hash: string) {
+    if (this.items.get(foodId)?.origin === 'backoffice') return 'backoffice' as const;
+    this.items.set(foodId, { data: { ...item }, origin: 'carga', itemHash: hash });
     this.writes++;
     return 'written' as const;
   }
@@ -139,6 +139,16 @@ describe('RF-ALI-ALIMENTO-017 Gerar o catálogo inicial de alimentos e aplicá-l
     // Not in the next artifact either: an operator's item is never deactivated by the load.
     await applyBaseCatalog(store, '2027-01-10.1', []);
     expect(store.items.get('usda-1')?.data['active']).toBe(true);
+  });
+
+  it('RN-BKO-CATBASE-003: a carga não toma o código de barras que o backoffice deu a outro item', async () => {
+    const store = new MemoryLoadStore();
+    store.items.set('usda-1', { data: { foodId: 'usda-1', name: 'Suco', barcode: '7890000000017', active: true }, origin: 'backoffice', itemHash: itemHash({ x: 1 }) });
+    store.barcodes.set('7890000000017', 'usda-1');
+    const report = await applyBaseCatalog(store, '2026-12-14.1', [item('usda-1', 'Juice'), item('off-1', 'Juice box', { barcode: '7890000000017' }), item('off-2', 'Oats', { barcode: '7890000000024' })]);
+    expect(report).toMatchObject({ written: 1, conflicts: ['off-1', 'usda-1'] });
+    expect(store.items.has('off-1')).toBe(false);
+    expect([...store.barcodes]).toEqual([['7890000000017', 'usda-1'], ['7890000000024', 'off-2']]);
   });
 
   it('[RF-ALI-ALIMENTO-017] o artefato versionado bate com o manifesto, e um arquivo alterado é recusado', () => {

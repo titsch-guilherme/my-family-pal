@@ -33,6 +33,15 @@ export interface Received {
 
 export type ApiHandler = (request: Received) => { readonly status?: number; readonly body?: unknown; readonly headers?: Record<string, string> } | Promise<never>;
 
+/** Operators of the local management API. */
+const ROLES: Readonly<Record<string, readonly OperatorRole[]>> = { rafa: ['platform-admin'], bia: ['support'], caio: ['catalog-curator'] };
+
+export const operatorWith = (roles: readonly OperatorRole[]) => ({ body: { operator: { roles } } });
+
+const DEFAULTS: Readonly<Record<string, ApiHandler>> = {
+  AdminGetMyOperator: ({ headers }) => operatorWith(ROLES[headers.get('authorization')?.replace('Bearer ', '') ?? ''] ?? ['support']),
+};
+
 /** Management API of the tests. Every command answers `done` and every query an empty object, unless a handler says otherwise. */
 export const fakeApi = (handlers: Readonly<Record<string, ApiHandler>> = {}) => {
   const received: Received[] = [];
@@ -49,7 +58,7 @@ export const fakeApi = (handlers: Readonly<Record<string, ApiHandler>> = {}) => 
       headerParams: params ? (JSON.parse(Buffer.from(params, 'base64url').toString()) as Record<string, unknown>) : undefined,
     };
     received.push(request);
-    const answer = (await handlers[request.operation]?.(request)) ?? { body: {} };
+    const answer = (await (handlers[request.operation] ?? DEFAULTS[request.operation])?.(request)) ?? { body: {} };
     return new Response(JSON.stringify(answer.body ?? {}), { status: answer.status ?? 200, headers: { 'content-type': 'application/json', ...answer.headers } });
   };
   return { received, fetcher, client: new ManagementApiClient('http://api.test', fetcher) };
@@ -69,7 +78,7 @@ export const preview = (effect: string, confirmationId = 'conf-1') =>
 export const config = loadConfig({ SERVICE_ENV: 'test' });
 
 export const testApp = (parts: AppParts = {}): ServiceApp => {
-  const app = buildApp({ ...config, logLevel: 'info' }, { ...createLocalParts(config), logStream: { write: () => undefined }, ...parts });
+  const app = buildApp({ ...config, logLevel: 'info' }, { ...createLocalParts(config), api: fakeApi().client, passkeys: { has: async () => true }, logStream: { write: () => undefined }, ...parts });
   onTestFinished(() => app.close());
   return app;
 };
@@ -92,12 +101,12 @@ export const fetchInto =
 export type Mode = 'legacy' | 'modern';
 
 /** The official client, connected as an operator, in the 2025 or in the 2026 revision of the protocol. */
-export const connect = async (app: ServiceApp, { operator = 'bia', roles = ['support'], mode = 'legacy' }: { operator?: string; roles?: readonly OperatorRole[]; mode?: Mode } = {}): Promise<Client> => {
+export const connect = async (app: ServiceApp, { operator = 'bia', mode = 'legacy' }: { operator?: string; mode?: Mode } = {}): Promise<Client> => {
   const client = new Client({ name: 'test', version: '1' }, { versionNegotiation: { mode: mode === 'modern' ? { pin: '2026-07-28' } : 'legacy' } });
   await client.connect(
     new StreamableHTTPClientTransport(new URL(config.resourceUrl), {
       fetch: fetchInto(app),
-      requestInit: { headers: { authorization: `Bearer ${operator}:${roles.join(',')}` } },
+      requestInit: { headers: { authorization: `Bearer ${operator}` } },
     }),
   );
   onTestFinished(() => client.close());

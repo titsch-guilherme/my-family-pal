@@ -16,6 +16,7 @@ import { guardrailPolicies } from '../lib/org/policies.ts';
 import { OrgStructureStack } from '../lib/org/structure-stack.ts';
 import { SecurityAuditStack } from '../lib/platform/security-audit-stack.ts';
 import { SharedDnsStack } from '../lib/platform/shared-dns-stack.ts';
+import { SharedLoadStack } from '../lib/platform/shared-load-stack.ts';
 
 const config = validateOrg(org);
 const env = { account: config.accounts.management, region: 'us-east-1' };
@@ -178,6 +179,23 @@ describe('platform', () => {
       BucketEncryption: Match.objectLike({ ServerSideEncryptionConfiguration: [Match.objectLike({ ServerSideEncryptionByDefault: Match.objectLike({ SSEAlgorithm: 'aws:kms' }) })] }),
     });
     t.hasResourceProperties('AWS::AccessAnalyzer::Analyzer', { Type: 'ORGANIZATION' });
+  });
+  it('keeps the load artifacts private, read by the environments and written only by the approved workflow', () => {
+    const t = template((app) => new SharedLoadStack(app, 'l', config, { env: { account: config.accounts.shared, region: 'us-east-1' } }));
+    t.hasResourceProperties('AWS::S3::Bucket', {
+      VersioningConfiguration: { Status: 'Enabled' },
+      PublicAccessBlockConfiguration: { BlockPublicAcls: true, BlockPublicPolicy: true, IgnorePublicAcls: true, RestrictPublicBuckets: true },
+    });
+    const statements = Object.values<any>(t.findResources('AWS::S3::BucketPolicy')).flatMap((p) => p.Properties.PolicyDocument.Statement);
+    expect(statements.filter((s) => s.Effect === 'Allow').map((s) => [s.Sid, s.Action])).toEqual([['EnvironmentsRead', 's3:GetObject']]);
+    const roles = Object.values<any>(t.findResources('AWS::IAM::Role'));
+    expect(roles).toHaveLength(1);
+    const subjects = roles[0].Properties.AssumeRolePolicyDocument.Statement[0].Condition.StringEquals['token.actions.githubusercontent.com:sub'];
+    expect(subjects.length).toBeGreaterThan(0);
+    for (const subject of subjects) expect(subject).toMatch(/:environment:platform$/);
+    t.hasResourceProperties('AWS::IAM::Policy', {
+      PolicyDocument: Match.objectLike({ Statement: [Match.objectLike({ Action: ['s3:PutObject', 's3:AbortMultipartUpload'] })] }),
+    });
   });
   it('delegates dev from the apex zone', () => {
     const t = template((app) => new SharedDnsStack(app, 'd', config, { env: { account: config.accounts.shared, region: 'us-east-1' } }));

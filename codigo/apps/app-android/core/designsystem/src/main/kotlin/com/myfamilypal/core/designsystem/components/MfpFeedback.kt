@@ -294,7 +294,8 @@ private fun RowScope.CheckboxText(label: String, description: String?, enabled: 
 
 /**
  * Estado vazio, de erro de tela ou de busca sem resultado: ilustração de 96 dp (ícone de 40 dp no par do módulo, ou
- * neutro), título em Fraunces, até duas frases e até duas ações empilhadas (largura máxima 320 dp).
+ * neutro), título em Fraunces, até duas frases e até duas ações empilhadas (largura máxima 320 dp). `heading`: o estado
+ * é a tela inteira e o título dele é o da tela. `details`: conteúdo próprio depois do texto ([MfpEmptyStateText]).
  */
 @Composable
 fun MfpEmptyState(
@@ -305,6 +306,8 @@ fun MfpEmptyState(
     tone: MfpTone = MfpTone.Neutral,
     module: MfpModule? = null,
     contentPadding: PaddingValues = PaddingValues(vertical = 32.dp, horizontal = 24.dp),
+    heading: Boolean = false,
+    details: (@Composable ColumnScope.() -> Unit)? = null,
     actions: (@Composable ColumnScope.() -> Unit)? = null,
 ) {
     val (bg, fg) = if (module != null) moduleColors(module) else toneColors(tone)
@@ -320,12 +323,19 @@ fun MfpEmptyState(
                 Icon(icon, contentDescription = null, tint = fg, modifier = Modifier.size(40.dp))
             }
         }
-        Text(title, style = MaterialTheme.typography.headlineSmall, textAlign = TextAlign.Center, modifier = Modifier.padding(top = 8.dp))
-        if (body != null) Text(body, style = MaterialTheme.typography.bodyMedium.copy(fontSize = 15.sp, lineHeight = 22.5.sp), color = MfpTheme.colors.textSecondary, textAlign = TextAlign.Center)
+        Text(title, style = MaterialTheme.typography.headlineSmall, textAlign = TextAlign.Center, modifier = Modifier.padding(top = 8.dp).semantics { if (heading) heading() })
+        if (body != null) MfpEmptyStateText(body)
+        details?.invoke(this)
         if (actions != null) {
             Column(Modifier.padding(top = 8.dp).widthIn(max = 320.dp).fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(8.dp)) { actions(this) }
         }
     }
+}
+
+/** Parágrafo do estado vazio (15/22,5, `text-secondary`, centralizado). */
+@Composable
+fun MfpEmptyStateText(text: String, modifier: Modifier = Modifier) {
+    Text(text, modifier, style = MaterialTheme.typography.bodyMedium.copy(fontSize = 15.sp, lineHeight = 22.5.sp), color = MfpTheme.colors.textSecondary, textAlign = TextAlign.Center)
 }
 
 // ---------------------------------------------------------------------------------------------- Field

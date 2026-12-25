@@ -16,6 +16,9 @@ sealed interface MfpRoute : NavKey {
     /** Introdução e login (RF-IDF-AUTH-002/-003), primeira tela sem sessão. */
     @Serializable data object Intro : MfpRoute
 
+    /** "Sua conta está bloqueada" (RF-IDF-AUTH-012), in place of the whole app; only the shell opens it. */
+    @Serializable data object AccountBlocked : MfpRoute
+
     /** Destino após o login (RF-IDF-AUTH-005): sem tela própria, decide termos, criar família ou início. */
     @Serializable data object AccountStart : MfpRoute
     @Serializable data object AccountTerms : MfpRoute
@@ -136,7 +139,7 @@ sealed interface MfpRoute : NavKey {
 
     companion object {
         /** Fluxos de entrada, sem a navegação do app (a pessoa ainda não tem família). */
-        val bare: Set<MfpRoute> get() = setOf(Intro, AccountStart, AccountTerms, FamilyCreate)
+        val bare: Set<MfpRoute> get() = setOf(Intro, AccountBlocked, AccountStart, AccountTerms, FamilyCreate)
         fun isBare(route: Any?): Boolean = route in bare || route is Invite
     }
 }

@@ -17,7 +17,7 @@ const pull = (h: Harness, memberId = 'guilherme') =>
   });
 
 /** Trains with 20 kg in every set, swapping the row for the one-arm row when asked, and saves it with no option. */
-const trainAndSave = async (h: Harness, workoutId: string | null, options: { swap?: boolean; memberId?: string } = {}) => {
+const trainAndSave = async (h: Harness, workoutId: string | null, options: { swap?: boolean; memberId?: string; finishedAt?: (now: Date) => string } = {}) => {
   const memberId = options.memberId ?? 'guilherme';
   h.clock.current = new Date(h.clock.current.getTime() + minutes(1));
   await h.ok(PEOPLE.guilherme, 'StartWorkoutSession', { memberId, sessionId: 'S-1', workoutId });
@@ -30,7 +30,7 @@ const trainAndSave = async (h: Harness, workoutId: string | null, options: { swa
     sessionId: 'S-1',
     workoutId,
     startedAt: started.startedAt,
-    finishedAt: h.clock.current.toISOString(),
+    finishedAt: options.finishedAt?.(h.clock.current) ?? h.clock.current.toISOString(),
     exercises: planned.map((e) => ({
       exerciseId: options.swap && e.exerciseId === EX.row ? EX.oneArmRow : e.exerciseId,
       restSeconds: e.restSeconds,
@@ -58,6 +58,20 @@ describe('RF-SAU-EXECUCAO-017 Atualizar o treino pelo resumo de um treino já sa
     expect(workoutOf(h, id).exercises[0]?.sets).toEqual([{ reps: 12, loadKg: 14 }, { reps: 12, loadKg: 14 }]);
     // The saved session is history: its numbers do not move (RN-SAU-EXECUCAO-018).
     expect(h.doc<Session>('SESSION', 'S-1')).toMatchObject({ exercises: saved.exercises, performedAt: saved.performedAt, durationMinutes: saved.durationMinutes, status: 'completed' });
+  });
+
+  it('[RF-SAU-EXECUCAO-017] C02 Levar as mudanças para o treino: a carga de hoje não entra na série sem carga alvo', async () => {
+    const h = await makeHarness();
+    const id = await h.created(PEOPLE.guilherme, 'CreateWorkout', {
+      memberId: 'guilherme',
+      name: 'Puxar 1',
+      exercises: [{ exerciseId: EX.pullover, sets: [{ reps: 12 }, { reps: 12 }] }, { exerciseId: EX.row, sets: [{ reps: 10 }, { reps: 10 }] }],
+    });
+    await trainAndSave(h, id, { swap: true });
+    await take(h, { updateWorkout: true });
+    expect(workoutOf(h, id).exercises.map((e) => e.exerciseId)).toEqual([EX.pullover, EX.oneArmRow]);
+    // "Usar as cargas de hoje como alvo" was not chosen (RN-SAU-EXECUCAO-006).
+    expect(workoutOf(h, id).exercises[0]?.sets).toEqual([{ reps: 12 }, { reps: 12 }]);
   });
 
   it('[RF-SAU-EXECUCAO-017] C02 Levar as mudanças para o treino: repetir o pedido não muda nada de novo', async () => {
@@ -99,6 +113,14 @@ describe('RF-SAU-EXECUCAO-017 Atualizar o treino pelo resumo de um treino já sa
     await h.ok(PEOPLE.marina, 'UpdateWorkout', { workoutId: id, name, exercises: exercises.slice(0, 1) });
     expect(await h.refused(PEOPLE.guilherme, COMMAND, { sessionId: 'S-1', updateWorkout: true }, 409)).toBe('workout-changed');
     expect(workoutOf(h, id).exercises.map((e) => e.exerciseId)).toEqual([EX.pullover]);
+  });
+
+  it('[RF-SAU-EXECUCAO-017] C06 O treino mudou depois: o fim da sessão em outro fuso não é uma mudança', async () => {
+    const h = await makeHarness();
+    const id = await pull(h);
+    await trainAndSave(h, id, { swap: true, finishedAt: (now) => new Date(now.getTime() - minutes(180)).toISOString().replace('Z', '-03:00') });
+    await take(h, { updateWorkout: true });
+    expect(workoutOf(h, id).exercises.map((e) => e.exerciseId)).toEqual([EX.pullover, EX.oneArmRow]);
   });
 
   it('[RF-SAU-EXECUCAO-017] C06 O treino mudou depois: treino excluído', async () => {

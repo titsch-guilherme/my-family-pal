@@ -6,10 +6,11 @@ import { uiLocale } from '@mfp/web-navigation';
 import { useState, type FormEvent } from 'react';
 import { muscleName } from '../../../domain/exercises.ts';
 import { doneSets, isDone, perDumbbell, recordSets, roundHalf, setOneRm, setValues, weighted, type SessionChanges, type SessionExercise, type SessionSet, type SessionSummary } from '../../../domain/session.ts';
-import type { Muscle } from '../../../domain/workouts.ts';
+import { timerModeOf, type Muscle } from '../../../domain/workouts.ts';
 import { Icon } from './session-icons.tsx';
 import { storedLoad } from './load-unit.ts';
-import { formatKg, formatLoad, formatNumber, formatRest, listAnd, parseNumber } from './session-format.ts';
+import { formatKg, formatLoad, formatNumber, formatRest, listAnd, loadAccepted, parseNumber, repsAccepted } from './session-format.ts';
+import { parseSetTime, setTime } from './set-time.ts';
 import { t } from './texts.ts';
 
 /** Exercises listed before "Ver os outros". */
@@ -80,7 +81,7 @@ export function ExerciseSets({ exercise, onCorrect, typed }: { readonly exercise
         <thead>
           <tr>
             <th scope="col">{t.health.colSet}</th>
-            <th scope="col">{t.summary.colWeightReps}</th>
+            <th scope="col">{exercise.sets.some((set) => isDone(set) && timedSet(exercise, set)) ? t.session.timeColumn : t.summary.colWeightReps}</th>
             <th scope="col">{t.summary.col1rm}</th>
           </tr>
         </thead>
@@ -141,30 +142,39 @@ function oneRmCell(ex: SessionExercise, reps: number | undefined, oneRm: number 
   return oneRm === null ? '—' : formatKg(roundHalf(oneRm));
 }
 
-/** "14 kg × 12", "12 repetições" or the seconds of a timed set. */
+/**
+ * What was done tells a time from repetitions: a workout already saved keeps its repetitions when the exercise is counted
+ * by time today (RN-SAU-TREINO-006). Only an empty set follows the exercise.
+ */
+const timedSet = (ex: SessionExercise, set: SessionSet): boolean => set.reps === undefined && (set.durationSeconds !== undefined || timerModeOf(ex) !== null);
+
+/** "14 kg × 12", "12 repetições" or the time of a timed set. */
 const valueText = (ex: SessionExercise, set: SessionSet): string =>
-  weighted(ex) && set.loadKg !== undefined ? t.health.setWeightReps(formatKg(set.loadKg), formatNumber(set.reps ?? 0)) : set.reps === 1 ? t.health.countRepsOne(1) : t.health.countReps(set.reps ?? 0);
+  timedSet(ex, set) ? setTime(set.durationSeconds ?? 0) : weighted(ex) && set.loadKg !== undefined ? t.health.setWeightReps(formatKg(set.loadKg), formatNumber(set.reps ?? 0)) : set.reps === 1 ? t.health.countRepsOne(1) : t.health.countReps(set.reps ?? 0);
 
 /** The fields that correct a set; "Pronto" (or the keyboard's send key) takes them when they are filled. */
 function EditSet({ exercise, index, load: typedLoad, onDone }: { readonly exercise: SessionExercise; readonly index: number; readonly load?: string; readonly onDone: (values: SessionSet | null) => void }) {
   const set = exercise.sets[index]!;
-  const timed = set.reps === undefined && set.durationSeconds !== undefined;
+  const timed = timedSet(exercise, set);
   const count = timed ? set.durationSeconds : set.reps;
   const [load, setLoad] = useState(typedLoad ?? (set.loadKg === undefined ? '' : formatLoad(set.loadKg)));
-  const [reps, setReps] = useState(count === undefined ? '' : formatNumber(count));
-  const kg = weighted(exercise) ? parseNumber(load) : null;
-  const n = parseNumber(reps);
-  const filled = n !== null && n > 0 && (!weighted(exercise) || kg !== null || set.loadKg === undefined);
+  const [reps, setReps] = useState(count === undefined ? '' : timed ? setTime(count) : formatNumber(count));
+  const typedKg = weighted(exercise) ? parseNumber(load) : null;
+  // With the text as it came, the load stays the one kept: reading it back from lb would change it.
+  const kg = typedKg === null ? null : set.loadKg !== undefined && load === formatLoad(set.loadKg) ? set.loadKg : storedLoad(typedKg);
+  // A time comes already checked (RN-SAU-EXECUCAO-017).
+  const n = timed ? parseSetTime(reps) : parseNumber(reps);
+  const filled = n !== null && (timed || repsAccepted(Math.round(n))) && (kg !== null ? loadAccepted(kg) : !weighted(exercise) || set.loadKg === undefined);
   const submit = (e: FormEvent) => {
     e.preventDefault();
     if (!filled) return;
     const total = Math.round(n);
-    onDone(setValues({ ...(timed ? { durationSeconds: total } : { reps: total }), ...(kg !== null ? { loadKg: storedLoad(kg) } : {}) }));
+    onDone(setValues({ ...(timed ? { durationSeconds: total } : { reps: total }), ...(kg !== null ? { loadKg: kg } : {}) }));
   };
   return (
     <form className="mfp-rs-edit" aria-label={t.summary.editSet(index + 1)} onSubmit={submit}>
       {weighted(exercise) ? <Field label={t.summary.setWeight(index + 1)} inputMode="decimal" enterKeyHint="done" value={load} onChange={(e) => setLoad(e.target.value)} /> : null}
-      <Field label={t.health.colReps} inputMode="numeric" enterKeyHint="done" value={reps} onChange={(e) => setReps(e.target.value)} />
+      <Field label={timed ? t.session.timeColumn : t.health.colReps} inputMode={timed ? 'text' : 'numeric'} enterKeyHint="done" value={reps} onChange={(e) => setReps(e.target.value)} />
       <Button type="submit" disabled={!filled}>
         {t.summary.editDone}
       </Button>

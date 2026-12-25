@@ -7,8 +7,8 @@ rf: RF-SAU-EXERCICIO-001
 componente: servico-saude
 deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios/capacidades/exercicios/historias-de-usuario, 10-revisoes-de-requisitos/03-saude-e-exercicios]
 afeta: [servico-saude]
-base: 293419c3b850f4cf
-atualizado: 2026-12-20
+base: 35ad64e4076a1d95
+atualizado: 2026-12-24
 ---
 
 # RF-SAU-EXERCICIO-001 · servico-saude — Buscar e filtrar exercícios da biblioteca
@@ -95,7 +95,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Cenário | `Nada encontrado` | `c8f4a44f6e26b55f` |
 | RN | `RN-SAU-EXERCICIO-001` | `ff14aa9fd5757a97` |
 | RN | `RN-SAU-EXERCICIO-004` | `02ea0427918bded1` |
-| Contrato | `codigo/contratos/health/queries/SearchExercises.v1.json` | `4edc440fe44ab45f` |
+| Contrato | `codigo/contratos/health/queries/SearchExercises.v1.json` | `544a27aede97781f` |
 <!-- gerado:fim -->
 
 ## Notas de implementação
@@ -114,3 +114,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-16 | status a atualizar → implementada |  |
 | 2026-12-19 | base alterada; status implementada → a atualizar | Cenário `Filtros recolhidos (pedido de 2026-12-15, EXR-01)` (novo); RF `RF-SAU-EXERCICIO-001` (e64e4755→390dccf0) |
 | 2026-12-20 | base alterada | Contrato `codigo/contratos/health/queries/SearchExercises.v1.json` (cc753e7e→4edc440f) |
+| 2026-12-24 | base alterada | Contrato `codigo/contratos/health/queries/SearchExercises.v1.json` (4edc440f→544a27ae) |

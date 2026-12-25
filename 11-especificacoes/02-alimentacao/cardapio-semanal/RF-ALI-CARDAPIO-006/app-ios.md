@@ -7,8 +7,8 @@ rf: RF-ALI-CARDAPIO-006
 componente: app-ios
 deriva_de: [01-requisitos-funcionais/02-alimentacao/capacidades/cardapio-semanal/historias-de-usuario, 10-revisoes-de-requisitos/02-alimentacao]
 afeta: [app-ios]
-base: 0f8b4c48646bc80c
-atualizado: 2026-12-24
+base: f1888871bea1637f
+atualizado: 2026-12-25
 ---
 
 # RF-ALI-CARDAPIO-006 · app-ios — Gerar de novo, substituindo o cardápio existente
@@ -60,10 +60,8 @@ Implemente contra o **fake** do contrato (`adapters/outbound`) para não depende
 |---|---|---|---|---|---|---|
 | Cardapio | compact | TabBar (inferior) (6 estado(s) diferem) | 1 | — | botão de largura total | o próprio |
 | Cardapio | medium | NavigationRail | 1 | 3 colunas | botão alinhado ao fim | o próprio |
-| Cardapio | expanded | NavigationRail (7 estado(s) diferem) | 1 | 3 colunas | botão alinhado ao fim | o próprio |
-| Cardapio | large | rail expandido (gaveta) (7 estado(s) diferem) | 1 | 3 colunas | botão alinhado ao fim | o próprio |
-
-- Cardapio: a medição é anterior ao protótipo atual (rode `auditoria_dev.py consistencia <modulo>` e gere a spec de novo).
+| Cardapio | expanded | NavigationRail (8 estado(s) diferem) | 1 | 3 colunas | botão alinhado ao fim | o próprio |
+| Cardapio | large | rail expandido (gaveta) (8 estado(s) diferem) | 1 | 3 colunas | botão alinhado ao fim | o próprio |
 
 **Componentes do design system** (implemente ou reutilize antes da tela; cada um tem a própria spec):
 
@@ -220,7 +218,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Cenário | `Substituição com confirmação` | `9163f0813694976c` |
 | RN | `RN-ALI-CARDAPIO-001` | `bf09c5d544d2c0e2` |
 | RN | `RN-ALI-CARDAPIO-002` | `03d18dc88488356a` |
-| Contrato | `codigo/contratos/nutrition/commands/GenerateWeeklyMenu.v1.json` | `ef9f23e8cffd8809` |
+| Contrato | `codigo/contratos/nutrition/commands/GenerateWeeklyMenu.v1.json` | `3a8813e230071cd8` |
 | Contrato | `codigo/contratos/nutrition/events/WeeklyMenuGenerated.v1.json` | `069109e50815d003` |
 | Tela | `alimentacao/Cardapio` | `c3860d37b297df52` |
 | Componente | `ActionDock` | `d67f7589857e9fd0` |
@@ -271,3 +269,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-22 | base alterada | Componente `BannerStack` (novo); Componente `Chip` (e8dd6477→7b4bc821); Componente `SetupGuide` (novo); Tela `alimentacao/Cardapio` (4754c5a3→0fe378b8) |
 | 2026-12-24 | base alterada | Componente `Snackbar` (40edabe7→4043294f); Contrato `codigo/contratos/nutrition/commands/GenerateWeeklyMenu.v1.json` (3b1200bd→ef9f23e8); Tela `alimentacao/Cardapio` (0fe378b8→0b7b890f) |
 | 2026-12-24 | base alterada | Tela `alimentacao/Cardapio` (0b7b890f→c3860d37) |
+| 2026-12-25 | base alterada | Contrato `codigo/contratos/nutrition/commands/GenerateWeeklyMenu.v1.json` (ef9f23e8→3a8813e2) |

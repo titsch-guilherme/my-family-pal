@@ -1,9 +1,9 @@
 import type { Actor } from '@mfp/service-kit';
 import { DomainError, NotFoundError } from '@mfp/service-kit/errors';
+import { memberOf, type ReadPolicy } from '../domain/access.ts';
 import { MIN_SEARCH_LENGTH, foodDetail, matches, normalize, searchItem, searchText, type FoodDetail, type Locale, type SearchItem } from '../domain/food-view.ts';
-import { memberOf } from '../domain/access.ts';
 import type { BaseCatalogSource, DirectoryStore, FoodReadModel, RecordMirror } from '../ports/read-model.ts';
-import { decodePageToken, encodePageToken } from './page-token.ts';
+import { cursorOffset, encodePageToken } from './page-token.ts';
 
 export const PAGE_SIZE = 25;
 
@@ -36,20 +36,11 @@ export interface SearchFoodsResult {
   readonly nextCursor: string | null;
 }
 
-function cursorOffset(cursor: string, search: string): number {
-  const token = decodePageToken(cursor);
-  const offset = token?.offset;
-  if (typeof offset !== 'number' || !Number.isInteger(offset) || offset < 0 || token?.search !== search) {
-    throw new DomainError('invalid-cursor', 'The cursor does not belong to this search.', 400);
-  }
-  return offset;
-}
-
-export function createQueryHandlers(views: FoodReadModel & Pick<DirectoryStore, 'getDirectory'> & Pick<RecordMirror, 'getRecord'>, base: BaseCatalogSource) {
+export function createQueryHandlers(views: FoodReadModel & Pick<DirectoryStore, 'getDirectory'> & Pick<RecordMirror, 'getRecord'>, base: BaseCatalogSource, mayRead: ReadPolicy = memberOf) {
   return {
     /** QRY-SearchFoods (RF-ALI-ALIMENTO-001, -012, -015; RN-ALI-ALIMENTO-007). Any member, dependents included. Without text it browses (DEC-071). */
     searchFoods: async (q: SearchFoodsQuery): Promise<SearchFoodsResult> => {
-      await memberOf(views, q.actor, q.familyId);
+      await mayRead(views, q.actor, q.familyId);
       const needle = q.text === undefined ? '' : searchText(q.text);
       if (q.text !== undefined && needle.length < MIN_SEARCH_LENGTH) throw new DomainError('search-too-short', `Type at least ${MIN_SEARCH_LENGTH} characters.`);
       const inCategory = (c: string | null) => q.category === undefined || c === q.category;
@@ -74,7 +65,7 @@ export function createQueryHandlers(views: FoodReadModel & Pick<DirectoryStore, 
 
     /** QRY-GetFood (RF-ALI-ALIMENTO-003, -010, -011, -013, -014, -015, -019). A deactivated base item stays readable (RN-ALI-ALIMENTO-001). */
     getFood: async (q: FoodQuery): Promise<FoodDetail> => {
-      await memberOf(views, q.actor, q.familyId);
+      await mayRead(views, q.actor, q.familyId);
       const [family, marked] = await Promise.all([
         views.getFamilyFood(q.familyId, q.foodId),
         views.getRecord<{ meals: ReadonlyArray<string> }>(q.familyId, 'foodmeals', q.foodId),
@@ -89,7 +80,9 @@ export function createQueryHandlers(views: FoodReadModel & Pick<DirectoryStore, 
     /** QRY-LookupFoodByBarcode (RF-ALI-ALIMENTO-002, -008; RN-ALI-ALIMENTO-006): the family's catalog first, then the base. */
     lookupFoodByBarcode: async (q: BarcodeQuery): Promise<{ foodId: string | null; canCreate: boolean }> => {
       const me = await memberOf(views, q.actor, q.familyId);
-      const family = (await views.listFamilyFoods(q.familyId)).find((f) => f.barcode === q.barcode);
+      // 12 digits (UPC-A) and 13 with a zero in front (EAN-13) are the same code: readers give one or the other.
+      const code = q.barcode.padStart(14, '0');
+      const family = (await views.listFamilyFoods(q.familyId)).find((f) => f.barcode?.padStart(14, '0') === code);
       if (family) return { foodId: family.foodId, canCreate: false };
       const item = await base.byBarcode(q.barcode);
       if (item) return { foodId: item.foodId, canCreate: false };

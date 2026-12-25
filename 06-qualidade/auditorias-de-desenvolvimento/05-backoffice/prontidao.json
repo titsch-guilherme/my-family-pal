@@ -1,9 +1,9 @@
 {
   "modulo": "05-backoffice",
-  "sha": "d8d0e98d6",
-  "data": "2026-12-24T19:10:49",
+  "sha": "b39edf5d7",
+  "data": "2026-12-25T01:34:10",
   "pronto": false,
-  "bloqueios": 15,
+  "bloqueios": 3,
   "secoes": [
     {
       "chave": "requisitos",
@@ -15,16 +15,23 @@
     {
       "chave": "prototipo",
       "titulo": "Protótipos: auditoria do gabarito (controles nativos, tamanho zero, vazamento, classes, estados)",
-      "bloqueios": [],
+      "bloqueios": [
+        "a auditoria do protótipo é anterior ao protótipo atual de: Entrar (rode de novo)"
+      ],
       "avisos": [],
-      "resumo": "396 renderizações em 9 telas"
+      "resumo": "412 renderizações em 9 telas"
     },
     {
       "chave": "consistencia",
       "titulo": "Protótipos: consistência entre tamanhos, estados e telas da capacidade",
-      "bloqueios": [],
-      "avisos": [],
-      "resumo": "396 células em 9 telas"
+      "bloqueios": [
+        "a consistência dos protótipos é anterior ao protótipo atual de: Entrar (rode de novo)"
+      ],
+      "avisos": [
+        "Catalogo [parcial] `mfp-card` \"Arroz branco cozido Energia 128 kcal / 100 g Proteína 2,5 g Carboidrat…\": saiu em Catalogo: salvo@compact, salvo@expanded, salvo@large, salvo@medium; continua como era em Catalogo: desativar@compact, desativar@expanded, desativar@large, desativar@medium, leitura@compact, leitura@expanded (+6)",
+        "Catalogo [parcial] `mfp-text-caption` \"ali_00231 · USDA · versão 4\": saiu em Catalogo: salvo@compact, salvo@expanded, salvo@large, salvo@medium; continua como era em Catalogo: desativar@compact, desativar@expanded, desativar@large, desativar@medium, editar@compact, editar@expanded (+10)"
+      ],
+      "resumo": "412 células em 9 telas"
     },
     {
       "chave": "textos",
@@ -32,18 +39,20 @@
       "bloqueios": [],
       "avisos": [
         "RF-BKO-ACESSO-001: \"Entrar com Google\" não aparece em nenhum protótipo do módulo (telas do RF: Entrar)",
-        "RF-BKO-ACESSO-002: \"Convite vencido. Peça um novo ao administrador da plataforma\" não aparece em nenhum protótipo do módulo (telas do RF: Entrar)",
         "RF-BKO-ACESSO-003: \"Sair de todos os aparelhos e clientes\" não aparece em nenhum protótipo do módulo (telas do RF: Entrar)",
         "RF-BKO-ACESSO-006: \"É preciso manter um administrador da plataforma ativo\" não aparece em nenhum protótipo do módulo (telas do RF: Operadores)",
         "RF-BKO-ACESSO-007: \"Catálogo: lotes\" não aparece em nenhum protótipo do módulo (telas do RF: Busca, Operadores)",
-        "RF-BKO-ACESSO-008: \"Esqueci minha senha\" não aparece em nenhum protótipo do módulo (telas do RF: Entrar, Operadores)"
+        "RF-BKO-ACESSO-008: \"Esqueci minha senha\" não aparece em nenhum protótipo do módulo (telas do RF: Entrar, Operadores)",
+        "RF-BKO-ACAO-001: \"Usuária bloqueada\" não aparece em nenhum protótipo do módulo (telas do RF: FichaUsuario)"
       ],
       "resumo": ""
     },
     {
       "chave": "matriz",
       "titulo": "Matriz cenário → estado → item do roteiro",
-      "bloqueios": [],
+      "bloqueios": [
+        "1 estado(s) de protótipo sem item no roteiro nem em `estados_sem_captura`, ex.: FichaFamilia `motivo`"
+      ],
       "avisos": [
         "RF-BKO-ACAO-004: cita regras ou requisitos de IDF (telas: FichaFamilia); se a tela só fecha com esse módulo, registre um adiamento",
         "RF-BKO-ACAO-005: cita regras ou requisitos de IDF (telas: FichaFamilia); se a tela só fecha com esse módulo, registre um adiamento",
@@ -57,22 +66,7 @@
     {
       "chave": "dados",
       "titulo": "Dados de exemplo do módulo, válidos contra o contrato",
-      "bloqueios": [
-        "AdminGetFamily[ficha].result: falta o campo obrigatório `hasActiveAdmin`",
-        "AdminGetFamily[ficha].result.members[0]: falta o campo obrigatório `accountStatus`",
-        "AdminGetFamily[ficha].result.members[1]: falta o campo obrigatório `accountStatus`",
-        "AdminGetFamily[ficha].result.members[2]: falta o campo obrigatório `accountStatus`",
-        "AdminGetFamily[ficha].result.members[3]: falta o campo obrigatório `accountStatus`",
-        "AdminGetFamily[ficha].result.members[4]: falta o campo obrigatório `accountStatus`",
-        "AdminGetFamily[bloqueada].result: falta o campo obrigatório `hasActiveAdmin`",
-        "AdminGetFamily[bloqueada].result.members[0]: falta o campo obrigatório `accountStatus`",
-        "AdminGetFamily[bloqueada].result.members[1]: falta o campo obrigatório `accountStatus`",
-        "AdminGetFamily[bloqueada].result.members[2]: falta o campo obrigatório `accountStatus`",
-        "AdminGetFamily[bloqueada].result.members[3]: falta o campo obrigatório `accountStatus`",
-        "AdminGetFamily[bloqueada].result.members[4]: falta o campo obrigatório `accountStatus`",
-        "AdminGetFamily[promovida].result: falta o campo obrigatório `hasActiveAdmin`",
-        "AdminGetFamily[promovida].result.members[0]: falta o campo obrigatório `accountStatus`"
-      ],
+      "bloqueios": [],
       "avisos": [],
       "resumo": "21 de 21 consultas com resposta de exemplo"
     },
@@ -93,9 +87,7 @@
     {
       "chave": "divergencias",
       "titulo": "Nenhuma divergência aberta",
-      "bloqueios": [
-        "divergência DIV-1461 (aberta): `RN-BKO-MCP-006` limita as listas a 100 itens por chamada, com cursor; `AdminListAssistant"
-      ],
+      "bloqueios": [],
       "avisos": [],
       "resumo": ""
     }

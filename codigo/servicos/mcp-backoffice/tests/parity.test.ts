@@ -74,23 +74,14 @@ describe('parity with the management API', () => {
         type === 'array' && maxItems > 100 ? [`${name}.${field}`] : [],
       ),
     );
-    // Contracts to correct (DIV-1461): the list gets shorter, never longer.
-    const known = [
-      'get_assistant_usage_settings.exceptions',
-      'get_base_food.history',
-      'list_assistant_controls.alerts',
-      'list_assistant_controls.confirmationOverrides',
-      'list_assistant_controls.pauses',
-      'list_assistant_controls.tools',
-    ];
-    expect(lists.filter((list) => !known.includes(list))).toEqual([]);
+    expect(lists).toEqual([]);
   });
 
   it('[RF-BKO-MCP-002] C01 gives the approved sample answers as the API sent them', async () => {
     const [name, cases] = ['AdminListOperators', samples.AdminListOperators ?? []] as const;
     expect(cases.length).toBeGreaterThan(0);
     for (const sample of cases) {
-      const client = await connect(testApp({ api: fakeApi({ [name]: () => ({ body: sample.result }) }).client }), { roles: ['platform-admin'] });
+      const client = await connect(testApp({ api: fakeApi({ [name]: () => ({ body: sample.result }) }).client }), { operator: 'rafa' });
       // The client checks the answer against the schema of the tool.
       await client.listTools();
       expect((await call(client, 'list_operators', sample.params)).structuredContent).toMatchObject({ kind: 'result', data: sample.result });

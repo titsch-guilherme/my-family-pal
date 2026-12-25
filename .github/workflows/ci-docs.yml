@@ -14,12 +14,15 @@ permissions:
   contents: read
 
 concurrency:
+  # A pull request keeps only its latest run. On main one run goes on and one waits: a newer merge takes the place of the
+  # waiting one and holds its changes too. The one going on is not cancelled, or frequent merges would never let one end.
   group: ci-docs-${{ github.ref }}
-  cancel-in-progress: true
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
-  checagens:
-    name: checagens
+  # One job, named as the others report: a second one only to report would wait for its own runner (DEC-1691).
+  resultado:
+    name: resultado
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
@@ -73,15 +76,3 @@ jobs:
           python3 -I 06-qualidade/auditorias-de-desenvolvimento/_ferramentas/test_auditoria_dev.py
           python3 -I 06-qualidade/auditorias-de-desenvolvimento/_ferramentas/test_consistencia_prototipo.py
           python3 -I 08-governanca/atas-e-decisoes/test_decisoes.py
-
-  resultado:
-    name: resultado
-    # Not always(): that kept a cancelled run in the queue, waiting for a runner only to report.
-    if: ${{ !cancelled() }}
-    needs: [checagens]
-    runs-on: ubuntu-latest
-    steps:
-      - name: Report
-        run: |
-          echo "checagens: ${{ needs.checagens.result }}"
-          test "${{ needs.checagens.result }}" = "success"

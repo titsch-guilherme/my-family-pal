@@ -14,7 +14,7 @@ Servidor MCP do backoffice: expõe todas as operações da API de gestão como f
 |---|---|
 | Endereço | `https://admin.my-family-pal.com/mcp` (dev: `admin.dev.my-family-pal.com/mcp`), mesma distribuição CloudFront do backoffice |
 | Stack | Node 26.14.0 + Fastify 5.12.8 num Lambda (ADR-0006, ADR-0033), transporte Streamable HTTP do MCP, sem estado entre requisições |
-| Estado | Nenhum. A prévia e o id de confirmação são da API de gestão, que já os cobra em todos os canais (DEC-181, DEC-1461). O registro de clientes conectados entra com o `RF-BKO-MCP-007` |
+| Estado | Nenhum. A prévia e o id de confirmação são da API de gestão, que já os cobra em todos os canais (DEC-181, DEC-1461). O registro de clientes conectados também é da API (DEC-1465) |
 | Código | [`codigo/servicos/mcp-backoffice`](../../../codigo/servicos/mcp-backoffice/README.md) |
 | Isolamento | Não é o `api-agente` (invariante 4); não chama modelo de linguagem; sem acesso direto a tabelas de serviços |
 
@@ -43,7 +43,7 @@ sequenceDiagram
 ## Camadas (hexagonal, como os serviços)
 
 - `domain`: ferramenta derivada do contrato, resposta (prévia ou resultado), erros e limite de chamadas.
-- `application`: executar ferramenta (leitura direta; escrita em duas etapas). A etapa sai do servidor, nunca do modelo: sem `confirmationId`, a chamada vai como prévia.
+- `application`: listar as ferramentas dos papéis do operador, lidos da API de gestão a cada lista e não do token (DEC-1469), e executar ferramenta (leitura direta; escrita em duas etapas). A etapa sai do servidor, nunca do modelo: sem `confirmationId`, a chamada vai como prévia.
 - `adapters/inbound`: rotas MCP (`POST /mcp`, `GET /.well-known/oauth-protected-resource/mcp`), validação JWT do pool do backoffice.
 - `adapters/outbound`: validação do token no pool do backoffice e cliente HTTP da API de gestão (repassa o token do operador).
 - `generated/`: lista gerada dos contratos `codigo/contratos/*/admin`, de onde saem as ferramentas (não editar à mão) + teste de paridade.

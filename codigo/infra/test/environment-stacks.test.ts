@@ -86,9 +86,13 @@ const PUBLIC_ROUTES = {
 };
 
 /** Functions allowed to write the write table of their service (policy id prefix in the service stack). */
-// BaseCatalogLoad: the base food catalog load applied at deploy, partition CATALOG#base only (ADR-0074 item 3).
+// BaseCatalogLoad: the base catalog loads applied at deploy, partitions CATALOG#base and CATALOG#recipes-base only (ADR-0074 items 3 and 8).
+// FoodSuggestions: the products the families register, in the operators' queue (RF-BKO-CATBASE-006).
+// BaseFoodRecipes: the families' recipes that use a corrected item (RN-BKO-CATBASE-004).
+// ManagementCommand and CatalogBatch: the operators' commands on the base catalog and their batches, with no access to a family's partition (ADR-0061).
+// BrandedCatalogLoad: the branded products, on their own table (RF-ALI-ALIMENTO-020).
 // AdminCommand: the commands of the backoffice, one function per service that has them (ADR-0061).
-const WRITE_TABLE_WRITERS = ['Command', 'AdminCommand', 'TestAccountPurge', 'InviteExpiry', 'Notifications', 'BaseCatalogLoad'];
+const WRITE_TABLE_WRITERS = ['Command', 'AdminCommand', 'TestAccountPurge', 'InviteExpiry', 'Notifications', 'BaseCatalogLoad', 'BrandedCatalogLoad', 'ManagementCommand', 'CatalogBatch', 'BaseFoodRecipes', 'FoodSuggestions'];
 const WRITE_ACTIONS = ['dynamodb:PutItem', 'dynamodb:UpdateItem', 'dynamodb:DeleteItem', 'dynamodb:BatchWriteItem'];
 
 describe.each(['dev', 'prod'] as const)('environment app %s', (env) => {
@@ -142,15 +146,19 @@ describe.each(['dev', 'prod'] as const)('environment app %s', (env) => {
       expect(method).toMatchObject({
         AuthorizationType: 'COGNITO_USER_POOLS',
         AuthorizationScopes: ['mfp-agent/chat'],
-        Integration: { ResponseTransferMode: 'STREAM', TimeoutInMillis: 90_000 },
+        Integration: { ResponseTransferMode: 'STREAM', TimeoutInMillis: 150_000 },
       });
       expect(JSON.stringify(method.Integration['Uri'])).toContain('response-streaming-invocations');
     }
+    // The team may let a request take up to 120 s (RN-BKO-USOIA-007): cut before, its end and its cost are never stored.
+    const chat = ofType(stack, 'AWS::Lambda::Function').find(([id]) => id.startsWith('Chat'))!;
+    expect(chat[1].Properties?.['Timeout']).toBe(150);
   });
 
   it.runIf(env === 'dev')('svc-agente: reaches its own table and nothing of the other services', () => {
     const stack = services.find((s) => s.name === 'mfp-dev-svc-agente')!;
-    const tables = statements(stack).filter((s) => actions(s).some((action) => action.startsWith('dynamodb:')));
+    // The operators' side has a case of its own.
+    const tables = statements(stack).filter((s) => actions(s).some((action) => action.startsWith('dynamodb:')) && !s.id.startsWith('Admin'));
     expect(tables.length).toBeGreaterThan(0);
     for (const table of tables) {
       expect(actions(table)).not.toContain('dynamodb:Scan');
@@ -202,6 +210,36 @@ describe.each(['dev', 'prod'] as const)('environment app %s', (env) => {
     expect(new Set(wild.flatMap(actions))).toEqual(new Set(['s3:PutObject', 's3:GetObject', 's3:DeleteObject', 'xray:PutTraceSegments', 'xray:PutTelemetryRecords']));
   });
 
+  it('svc-alimentacao: only dev has the branded products, on a table apart from the families and read from the load bucket', () => {
+    const data = stacks.find((s) => s.name === `mfp-${env}-svc-alimentacao-data`)!;
+    const stack = services.find((s) => s.name === `mfp-${env}-svc-alimentacao`)!;
+    const tables = ofType(data, 'AWS::DynamoDB::GlobalTable').map(([, r]) => r.Properties ?? {});
+    const branded = tables.filter((t) => String(t['TableName']).endsWith('-branded'));
+    // The operators' batches have a bucket of their own (RF-BKO-CATBASE), so only the load bucket counts here.
+    const reach = statements(stack).filter((s) => JSON.stringify(s.Resource).includes('load-artifacts'));
+    const functions = ofType(stack, 'AWS::Lambda::Function').filter(([id]) => id.startsWith('BrandedCatalogLoad'));
+    if (env === 'prod') {
+      // Not before the open copy of the data is online (ALI-P-55, DEC-1710).
+      expect([branded, reach, functions]).toEqual([[], [], []]);
+      return;
+    }
+    expect(branded).toHaveLength(1);
+    expect(branded[0]).not.toHaveProperty('StreamSpecification');
+    expect(functions).toHaveLength(1);
+    expect(reach.map((s) => [s.id.replace(/ServiceRole.*/, ''), actions(s)]).sort()).toEqual([
+      ['AdminQuery', ['s3:GetObject']],
+      ['BrandedCatalogLoad', ['s3:GetObject']],
+      ['Query', ['s3:GetObject']],
+    ]);
+    for (const s of reach) expect(JSON.stringify(s.Resource)).toContain('/alimentos-de-marca/*');
+    // Whoever reads the ingredients of a family's records finds the branded ones too, and a branded code is no suggestion.
+    const readers = ofType(stack, 'AWS::Lambda::Function').filter(([, r]) => JSON.stringify(r.Properties?.['Environment'] ?? {}).includes('BRANDED_TABLE_NAME')).map(([id]) => id.replace(/[0-9A-F]{8}$/, ''));
+    expect(readers.sort()).toEqual(['AdminCommand', 'AdminQuery', 'BaseFoodRecipes', 'BrandedCatalogLoad', 'Command', 'FoodSuggestions', 'Query']);
+    const collects = statements(stack).filter((s) => s.id.startsWith('FoodSuggestions') && JSON.stringify(s.Resource).includes('Branded'));
+    expect(collects.length).toBeGreaterThan(0);
+    expect(collects.flatMap(actions).filter((action) => WRITE_ACTIONS.includes(action))).toEqual([]);
+  });
+
   it.runIf(env === 'dev')('svc-agente: calls one model, through its US profile, always with the content filter', () => {
     const stack = services.find((s) => s.name === 'mfp-dev-svc-agente')!;
     const calls = statements(stack).filter((s) => actions(s).some((action) => action.startsWith('bedrock:')));
@@ -228,11 +266,26 @@ describe.each(['dev', 'prod'] as const)('environment app %s', (env) => {
     expect(ofType(stack, 'AWS::CloudWatch::Alarm').map(([, r]) => r.Properties)).toContainEqual(expect.objectContaining({ MetricName: 'ProposalNotUndone', Threshold: 0, AlarmActions: [expect.anything()] }));
   });
 
-  it.runIf(env === 'dev')('svc-agente: a deleted account, and no other event, reaches the erasure of the history', () => {
+  it.runIf(env === 'dev')('svc-agente: a deleted account or family, and no other event, reaches the erasure of the history', () => {
     const stack = services.find((s) => s.name === 'mfp-dev-svc-agente')!;
     const [[, rule], ...others] = ofType(stack, 'AWS::Events::Rule') as [[string, Resource]];
     expect(others).toEqual([]);
-    expect(rule.Properties?.['EventPattern']).toEqual({ source: ['mfp/servico-identidade-familia'], 'detail-type': [{ prefix: 'mfp.family.UserAccountDeleted.' }] });
+    expect(rule.Properties?.['EventPattern']).toEqual({ source: ['mfp/servico-identidade-familia'], 'detail-type': [{ prefix: 'mfp.family.UserAccountDeleted.' }, { prefix: 'mfp.family.FamilyDeleted.' }] });
+  });
+
+  it.runIf(env === 'dev')('svc-agente: the operators reach the counts and the settings, never a conversation, and the chat cannot change the settings', () => {
+    const stack = services.find((s) => s.name === 'mfp-dev-svc-agente')!;
+    const keys = (statement: Statement): string => JSON.stringify(statement.Condition ?? 'every key');
+    const onTable = statements(stack).filter((s) => JSON.stringify(s.Resource).includes('mfp-dev-svc-agente-data'));
+    const operators = onTable.filter(({ id }) => id.startsWith('Admin'));
+    for (const statement of operators) {
+      if (JSON.stringify(statement.Resource).includes('/index/')) expect(JSON.stringify(statement.Resource)).toContain('/index/byMonth');
+      else expect(keys(statement)).toMatch(/^\{"ForAllValues:StringLike":\{"dynamodb:LeadingKeys":\["SETTINGS\*"(,"USAGE#CUTS")?(,"IDEMPOTENCY#\*")?\]\}\}$/);
+    }
+    const writers = operators.filter((s) => actions(s).some((a) => a !== 'dynamodb:GetItem' && a !== 'dynamodb:Query'));
+    expect(writers.map(({ id }) => id)).toEqual([expect.stringMatching(/^AdminCommand/)]);
+    const denied = onTable.filter((s) => s.Effect === 'Deny');
+    expect(denied.map((s) => [s.id.startsWith('Chat'), keys(s)])).toEqual([[true, '{"ForAnyValue:StringLike":{"dynamodb:LeadingKeys":["SETTINGS*"]}}']]);
   });
 
   it.runIf(env === 'dev')('the web origin lets the web-app call the API of the assistant', () => {
@@ -253,6 +306,44 @@ describe.each(['dev', 'prod'] as const)('environment app %s', (env) => {
       expect(writers.filter((id) => !WRITE_TABLE_WRITERS.some((w) => id.startsWith(`${w}ServiceRole`)))).toEqual([]);
     },
   );
+
+  it('RN-BKO-CATBASE-001: the operators reach only the base catalog of the nutrition tables, where there is a backoffice', () => {
+    const tables = statements(services.find((s) => s.name === `mfp-${env}-svc-alimentacao`)!).filter((s) => /^(Management|CatalogBatch)/.test(s.id) && /WriteTable|ReadTable/.test(JSON.stringify(s.Resource)));
+    const reach = tables.map((s) => [s.id.replace(/ServiceRole.*/, ''), actions(s), s.Condition]);
+    const partitions = (...keys: string[]) => ({ 'ForAllValues:StringLike': { 'dynamodb:LeadingKeys': keys } });
+    expect(reach).toEqual(
+      env === 'dev'
+        ? [
+            ['ManagementCommand', ['dynamodb:GetItem', 'dynamodb:BatchGetItem', 'dynamodb:Query', 'dynamodb:PutItem', 'dynamodb:BatchWriteItem', 'dynamodb:DeleteItem', 'dynamodb:UpdateItem'], partitions('CATALOG#*', 'IDEMP#*')],
+            ['ManagementQuery', ['dynamodb:GetItem', 'dynamodb:BatchGetItem', 'dynamodb:Query'], partitions('CATALOG#*')],
+            ['CatalogBatch', ['dynamodb:GetItem', 'dynamodb:BatchGetItem', 'dynamodb:Query', 'dynamodb:PutItem', 'dynamodb:BatchWriteItem', 'dynamodb:DeleteItem'], partitions('CATALOG#*')],
+          ]
+        : [],
+    );
+  });
+
+  it('RF-BKO-CATBASE-002: the files of the batches are private, kept for 30 days and sent only from the dashboard', () => {
+    const buckets = ofType(services.find((s) => s.name === `mfp-${env}-svc-alimentacao`)!, 'AWS::S3::Bucket');
+    expect(buckets).toHaveLength(env === 'dev' ? 1 : 0);
+    for (const [, { Properties }] of buckets) {
+      expect(Properties).toMatchObject({
+        PublicAccessBlockConfiguration: { BlockPublicAcls: true, BlockPublicPolicy: true, IgnorePublicAcls: true, RestrictPublicBuckets: true },
+        LifecycleConfiguration: { Rules: [{ ExpirationInDays: 30, Status: 'Enabled' }] },
+        CorsConfiguration: { CorsRules: [{ AllowedMethods: ['PUT'] }] },
+      });
+      expect(JSON.stringify(Properties?.['CorsConfiguration'])).toContain('https://admin.dev.my-family-pal.com');
+      expect(JSON.stringify(Properties?.['CorsConfiguration'])).not.toContain('"*"');
+    }
+  });
+
+  it.runIf(env === 'dev')('ADR-0061: every operation of the base catalog has its own route on the management API', () => {
+    const served = (side: string) =>
+      [...readFileSync(new URL(`../../servicos/servicos-cqrs/servico-alimentacao/${side}/src/adapters/inbound/http/management-routes.ts`, import.meta.url), 'utf8').matchAll(/admin\.(?:command|query)\((\w+)/g)].map(([, name]) => name);
+    const routes = stacks.flatMap((stack) => ofType(stack, 'AWS::ApiGatewayV2::Route')).map(([, r]) => String(r.Properties?.['RouteKey']));
+    const expected = [...served('command-side').map((name) => `POST /api/nutrition/v1/commands/${name}`), ...served('query-side').map((name) => `GET /api/nutrition/v1/queries/${name}`)];
+    expect(expected.length).toBeGreaterThan(0);
+    expect(routes.filter((key) => key.includes('/Admin') && key.includes('/nutrition/')).sort()).toEqual(expected.sort());
+  });
 
   it.each(['svc-alimentacao', 'svc-identidade-familia', 'svc-lista-de-espera', 'svc-saude', 'svc-tarefas-e-calendario'])(
     '%s: every queue is a DLQ or has one, every queue requires TLS and the outbox Pipe has a DLQ',

@@ -10,10 +10,11 @@ const operationOf = (name: string): Operation => toolNamed(name).operations[''] 
 const refusal = (status: number, code?: string, detail?: string, retryAfterSeconds?: number) =>
   failureOf({ status, body: { code, detail }, retryAfterSeconds }, operationOf('block_user'), 'https://panel.test/approve/c1');
 
-const operator = { id: 'bia', clientId: 'c', roles: ['support'] as const, accessToken: 't' };
+const operator = { id: 'bia', clientId: 'c', accessToken: 't' };
 const callWith = (body: unknown, name: string, args: Record<string, unknown>) =>
   createCallTool({
     api: { send: () => Promise.resolve({ status: 200, body, retryAfterSeconds: undefined }) },
+    passkeys: { has: async () => true },
     budget: new CallBudget(20),
     approvalUrl: (id) => id,
   })({
@@ -38,15 +39,51 @@ describe('rules of the tools', () => {
     expect(upload).toMatchObject({ code: 'idempotency-key-reuse' });
   });
 
+  it('[RF-BKO-USOIA-001] C01 Tela de parâmetros: gives the values in force, with who changed them and the exceptions', async () => {
+    const change = { at: '2026-12-01T12:00:00.000Z', by: 'Rafa' };
+    const settings = { monthlyCapUsd: 3, requestLimits: { toolCalls: 12 }, exceptions: [{ familyId: 'f1', monthlyCapUsd: 5 }], lastChanges: { monthlyCap: change } };
+    expect((await callWith(settings, 'get_assistant_usage_settings', {})).answer).toMatchObject({ kind: 'result', data: settings });
+    expect(Object.keys(toolNamed('get_assistant_usage_settings').resultSchema?.properties ?? {})).toEqual(expect.arrayContaining(Object.keys(settings)));
+  });
+
+  it('[RF-BKO-USOIA-001] C02 Leitura não pode alterar: the reading role sees the values and no tool that changes them', () => {
+    expect(isForRoles(toolNamed('get_assistant_usage_settings'), ['read-only'])).toBe(true);
+    for (const name of ['set_assistant_monthly_cap', 'set_assistant_request_limits']) expect(isForRoles(toolNamed(name), ['read-only']), name).toBe(false);
+  });
+
   it('[RF-BKO-ACESSO-004] C01 sends the operator to the passkey when the API holds the deletion of an account', async () => {
     const callTool = createCallTool({
       api: { send: () => Promise.resolve({ status: 401, body: { code: 'reauth_required' }, retryAfterSeconds: undefined }) },
+      passkeys: { has: async () => true },
       budget: new CallBudget(20),
       approvalUrl: (id) => `https://panel.test/approve/${id}`,
     });
     const args = { userId: 'usr_M4R1', confirmationId: 'c1', reason: REASON };
-    const deletion = callTool({ tool: toolNamed('delete_user_account'), args, operator: { ...operator, roles: ['platform-admin'] }, correlationId: 'cor-1', traceparent: 'tp' });
+    const deletion = callTool({ tool: toolNamed('delete_user_account'), args, operator, correlationId: 'cor-1', traceparent: 'tp' });
     await expect(deletion).rejects.toMatchObject({ code: 'reauth_required', nextStep: 'ask-operator', details: { approvalUrl: 'https://panel.test/approve/c1' } });
+  });
+
+  it('[RF-BKO-MCP-007] C02 [RF-BKO-ACESSO-003] C03 C04 asks for a new sign-in when the API no longer takes the one it has', () => {
+    // Disconnected, signed out of everything or past its limit: the API refuses the token of that sign-in.
+    expect(refusal(401, 'unauthenticated')).toBeInstanceOf(SignInRequired);
+    expect(refusal(401)).toBeInstanceOf(SignInRequired);
+  });
+
+  it('[RF-BKO-ACESSO-006] C03 does not ask a deactivated operator to sign in again, which would not help', () => {
+    const inactive = refusal(403, 'operator_inactive', 'Acesso desativado.');
+    expect(inactive).not.toBeInstanceOf(SignInRequired);
+    expect(inactive).toMatchObject({ code: 'operator_inactive', message: 'Acesso desativado.', nextStep: 'ask-operator' });
+  });
+
+  it('[RF-BKO-ACESSO-006] C02 C05 offers the tools of the operators only to a platform administrator, and at once when the role changes', () => {
+    const team = ['list_operators', 'invite_operator', 'change_operator_roles', 'deactivate_operator', 'reset_operator_factors'].map(toolNamed);
+    expect(team.filter((tool) => isForRoles(tool, ['support', 'catalog-curator', 'read-only']))).toEqual([]);
+    expect(team.every((tool) => isForRoles(tool, ['support', 'platform-admin']))).toBe(true);
+  });
+
+  it('[RF-BKO-ACESSO-006] C04 tells the operator why the last administrator cannot leave', () => {
+    const detail = 'É preciso manter um administrador da plataforma ativo.';
+    expect(refusal(422, 'last-admin', detail)).toMatchObject({ code: 'last-admin', message: detail, nextStep: 'ask-operator' });
   });
 
   it('[RF-BKO-MCP-005] C01 asks for the reason before it calls the API', async () => {

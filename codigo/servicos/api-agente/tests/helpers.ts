@@ -12,7 +12,7 @@ export const NOW = new Date('2026-12-08T13:30:00.000Z');
 
 export const as = (userId: string) => ({ 'x-dev-actor': JSON.stringify({ userId }), authorization: `Bearer token-of-${userId}` });
 
-export const GUILHERME: MemberContext = { familyId: 'fam-1', memberId: 'guilherme', displayName: 'Guilherme', role: 'admin' };
+export const GUILHERME: MemberContext = { familyId: 'fam-1', familyName: 'Família de Guilherme', memberId: 'guilherme', displayName: 'Guilherme', role: 'admin' };
 
 export const makeApp = async (overrides: Overrides = {}, logStream?: { write(message: string): void }) => {
   const conversations = new MemoryConversationRepository();

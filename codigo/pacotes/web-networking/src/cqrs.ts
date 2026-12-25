@@ -23,8 +23,22 @@ export interface QueryCall {
   /** Query name, e.g. `ListFamilyMembers`. */
   readonly name: string;
   readonly params?: QueryParams;
+  /**
+   * Parameters the contract lists in `headerParams` (a search term, a reason): they go in `X-Mfp-Admin-Params`, because a
+   * URL ends up in access logs and in the telemetry. Only the management API reads it (ADR-0061).
+   */
+  readonly sensitiveParams?: Readonly<Record<string, unknown>>;
   readonly signal?: AbortSignal;
 }
+
+export const ADMIN_PARAMS_HEADER = 'x-mfp-admin-params';
+
+/** JSON in base64url. Goes through UTF-8, because `btoa` refuses anything beyond Latin-1. */
+export const encodeAdminParams = (params: Readonly<Record<string, unknown>>): string =>
+  btoa(String.fromCharCode(...new TextEncoder().encode(JSON.stringify(params))))
+    .replace(/\+/g, '-')
+    .replace(/\//g, '_')
+    .replace(/=+$/, '');
 
 /** `POST /api/<service>/v<major>/commands/<Name>` with `Idempotency-Key`. */
 export async function command<TResult = unknown, TBody = unknown>(
@@ -47,6 +61,7 @@ export async function query<TResult>(client: HttpClient, call: QueryCall): Promi
     method: 'GET',
     path: queryPath(call.service, call.major ?? 1, call.name),
     ...(call.params ? { query: call.params } : {}),
+    ...(call.sensitiveParams ? { headers: { [ADMIN_PARAMS_HEADER]: encodeAdminParams(call.sensitiveParams) } } : {}),
     ...(call.signal ? { signal: call.signal } : {}),
   });
   return response.data;

@@ -48,6 +48,16 @@ object Plans {
     fun nextWeeklyDate(weekly: Map<DayOfWeek, String?>, today: LocalDate): LocalDate? =
         (0..6).map { today.plusDays(it.toLong()) }.firstOrNull { weekly[it.dayOfWeek] != null }
 
+    /**
+     * The position a quick log of [workoutId] counts as done in a plan by structure (RN-SAU-TREINO-010): the first one
+     * with the workout from the next of the plan on, the same the service picks. Null when it is not in the cycle.
+     */
+    fun positionDone(plan: WorkoutPlan?, workoutId: String): Int? {
+        if (plan?.model != PlanModel.Cycle) return null
+        val start = nextPosition(plan) ?: return null
+        return plan.cycle.indices.map { (start + it) % plan.cycle.size }.firstOrNull { plan.cycle[it] == workoutId }
+    }
+
     fun nextPosition(plan: WorkoutPlan): Int? = nextPosition(plan.cycle, plan.lastDonePosition)
 
     fun validate(plan: WorkoutPlan): Boolean = plan.name.trim().length in 1..NAME_MAX && when (plan.model) {

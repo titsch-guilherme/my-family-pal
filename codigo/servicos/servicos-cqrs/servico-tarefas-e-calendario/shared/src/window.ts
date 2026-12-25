@@ -1,8 +1,16 @@
 import type { Window } from './board.ts';
-import type { FamilyDirectory, TaskMark, TaskSeries } from './model.ts';
-import { occurrencesOf } from './occurrences.ts';
+import type { FamilyDirectory, Reward, RewardRequest, StarBalance, StarEntry, TaskMark, TaskSeries, TaskTemplate } from './model.ts';
+import { parseKey } from './keys.ts';
+import { occurrenceOf, occurrencesOf } from './occurrences.ts';
 
-/** What the board reads, from either table. */
+/** A page of the statement of a member, the newest first; `after` is the id of the last line seen. */
+export interface StatementPage {
+  readonly memberId: string;
+  readonly limit: number;
+  readonly after?: string;
+}
+
+/** What the service reads, from either table. */
 export interface TaskReader {
   /** Series that may still have an occurrence: finished chores stay out, or the board would grow with the history. */
   activeTasks(familyId: string): Promise<TaskSeries[]>;
@@ -10,7 +18,29 @@ export interface TaskReader {
   /** Marks whose original date or shown date is in the period. */
   marksBetween(familyId: string, from: string, to: string): Promise<TaskMark[]>;
   marks(familyId: string, keys: ReadonlyArray<string>): Promise<TaskMark[]>;
+  /** The task box, without the deleted ones. */
+  templates(familyId: string): Promise<TaskTemplate[]>;
+  /** Of the members who ever had stars. */
+  balances(familyId: string): Promise<StarBalance[]>;
+  statement(familyId: string, page: StatementPage): Promise<StarEntry[]>;
+  /** Without the deleted ones. */
+  rewards(familyId: string): Promise<Reward[]>;
+  /** Requests without an answer and the ones declined since a day (UTC). */
+  requests(familyId: string, declinedSince: string): Promise<RewardRequest[]>;
 }
+
+/**
+ * A series that goes on from another waits for the last occurrence there (RN-TAR-CHORE-010), but not for one that is
+ * gone: deleted later, or handed to a third series by an earlier cut.
+ */
+const withoutGoneLinks = (series: TaskSeries, tasks: ReadonlyMap<string, TaskSeries>, directory: FamilyDirectory): TaskSeries => {
+  if (!series.continues) return series;
+  const waiting = Object.entries(series.continues).filter(([, { key }]) => {
+    const before = tasks.get(parseKey(key)?.seriesId ?? '');
+    return before !== undefined && occurrenceOf(before, directory, key) !== undefined;
+  });
+  return { ...series, continues: Object.fromEntries(waiting) };
+};
 
 /**
  * Reads what a period needs and nothing else: the active series, the marks of the period and, by key, the marks of the
@@ -25,7 +55,9 @@ export const loadWindow = async (
 ): Promise<Window> => {
   const { familyId } = directory;
   const { from, to, today } = period;
-  const [active, inPeriod] = await Promise.all([reader.activeTasks(familyId), reader.marksBetween(familyId, from, to)]);
+  const [stored, inPeriod] = await Promise.all([reader.activeTasks(familyId), reader.marksBetween(familyId, from, to)]);
+  const byId = new Map(stored.map((t) => [t.id, t]));
+  const active = stored.map((t) => withoutGoneLinks(t, byId, directory));
   const tasks = new Map(active.map((t) => [t.id, t]));
   const marks = new Map(inPeriod.map((m) => [m.id, m]));
 

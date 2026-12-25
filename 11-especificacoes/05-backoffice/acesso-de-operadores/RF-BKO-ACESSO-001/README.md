@@ -4,7 +4,7 @@ status: gerado
 rf: RF-BKO-ACESSO-001
 deriva_de: [01-requisitos-funcionais/05-backoffice/capacidades/acesso-de-operadores]
 afeta: [web-admin-app]
-atualizado: 2026-12-24
+atualizado: 2026-12-25
 ---
 
 # RF-BKO-ACESSO-001 — Entrar com passkey
