@@ -1898,7 +1898,8 @@
       "cenario": "C05",
       "titulo": "Ingrediente editado",
       "plataforma": "and",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "18-alimento-composto"
     },
     {
       "rf": "RF-ALI-ALIMENTO-018",
@@ -1920,7 +1921,8 @@
       "cenario": "C06",
       "titulo": "Sem ingredientes",
       "plataforma": "and",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "18-alimento-composto"
     },
     {
       "rf": "RF-ALI-ALIMENTO-018",
