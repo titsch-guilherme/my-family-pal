@@ -1351,7 +1351,10 @@
         "web:shell",
         "web:foods",
         "web:menu",
-        "web:recipes"
+        "web:recipes",
+        "ios:foods",
+        "ios:menu",
+        "ios:recipes"
       ],
       "nota": "module é o nome do módulo (nav.*)."
     },
