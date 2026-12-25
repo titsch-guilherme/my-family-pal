@@ -7,6 +7,7 @@ import com.myfamilypal.feature.foods.domain.Macros
 import com.myfamilypal.feature.foods.FoodsScreens
 import com.myfamilypal.feature.foods.FoodsWorld
 import com.myfamilypal.feature.foods.latte
+import com.myfamilypal.feature.foods.pot
 import com.myfamilypal.feature.foods.UNKNOWN_CODE
 import com.myfamilypal.feature.foods.YOGURT_CODE
 import com.myfamilypal.feature.foods.fake.DIARY_TODAY
@@ -398,6 +399,21 @@ class FoodsScreenshotTest(private val v: Variante<FoodsScreens>) {
                 pick("Categoria", "Bebidas")
                 click("Café da manhã")
                 click("Lanches")
+                scrollToTop()
+            },
+            alimentos("RF-ALI-ALIMENTO-021", "alimentos-criar-composto-porcoes") {
+                form()
+                pot()
+                pick("Categoria", "Carne bovina")
+                type("Rende (porções)", "5")
+                scrollToTop()
+            },
+            alimentos("RF-ALI-ALIMENTO-021", "alimentos-criar-composto-erro") {
+                form()
+                pot()
+                pick("Categoria", "Carne bovina")
+                type("Rende (porções)", "0")
+                click("Salvar")
                 scrollToTop()
             },
             alimentos("RF-ALI-ALIMENTO-010", "alimentos-medidas") {
