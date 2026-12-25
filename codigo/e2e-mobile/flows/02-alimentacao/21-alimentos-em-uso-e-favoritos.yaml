@@ -1,5 +1,5 @@
 appId: ${APP_ID}
-name: "[RF-ALI-ALIMENTO-001][RF-ALI-ALIMENTO-004][RF-ALI-ALIMENTO-007][RF-ALI-RECEITA-001] 21 alimentos em uso e favoritos"
+name: "[RF-ALI-ALIMENTO-001][RF-ALI-ALIMENTO-007][RF-ALI-RECEITA-001] 21 alimentos em uso e favoritos"
 tags:
   - 02-alimentacao
   - and
@@ -11,10 +11,9 @@ onFlowComplete:
 #
 # Cobre (requisito · caso), como registra a matriz de cobertura do módulo:
 #   RF-ALI-ALIMENTO-001 · C04 Favoritos primeiro no Adicionar alimento
-#   RF-ALI-ALIMENTO-004 · C02 Já adicionado
 #   RF-ALI-ALIMENTO-007 · C02 Alimento em uso
 #   RF-ALI-RECEITA-001 · C03 Catálogo vazio
-# O ALIMENTO-011 C02 está na jornada 24, e o DIARIO-002 C06, na 23.
+# O ALIMENTO-011 C02 está na jornada 24, o DIARIO-002 C06, na 23, e o ALIMENTO-004 C02, na 28.
 
 # Pré-voo: conta de teste vazia; entra, aceita os termos e cria a família.
 - runScript:
@@ -52,8 +51,7 @@ onFlowComplete:
 - assertVisible: "Criar receita"
 - takeScreenshot: ${PLAT}-e2e-02-21-sem-receitas
 
-# Um item do catálogo base vai para a família; aberto de novo, ele diz que já está lá e não oferece a ação
-# (ALIMENTO-004 C02).
+# Um item do catálogo base vai para a família.
 - tapOn: "Alimentos"
 - extendedWaitUntil:
     visible: "Buscar alimento"
