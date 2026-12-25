@@ -264,6 +264,8 @@ public struct WorkoutsUseCases: Sendable {
     public func accountBlocked() async {
         await signedOut()
         for s in await store.pendingUploads() { await store.removeUpload(id: s.id) }
+        // A Live Activity e o aviso do descanso citam o treino e o exercício: saem mesmo sem sessão guardada.
+        await alerts.sessionEnded()
     }
 
     /// Inicia a sessão (RF-SAU-EXECUCAO-001): de um treino ou livre; recusa se já há uma em andamento do mesmo membro.

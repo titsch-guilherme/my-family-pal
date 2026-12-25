@@ -279,6 +279,15 @@ import Testing
         #expect(await w.store.open().isEmpty)
     }
 
+    @Test("[RF-IDF-AUTH-012] C01 the block takes away the Live Activity of the workout in progress")
+    func blockedAccountEndsLiveActivity() async throws {
+        let w = await World()
+        _ = try await opened(w)
+        #expect(await w.alerts.ended == 0)
+        await w.uc.accountBlocked()
+        #expect(await w.alerts.ended > 0)
+    }
+
     @Test("[RF-SAU-EXECUCAO-008] C01 Salvar recusado pelo serviço avisa e mantém a sessão")
     func refusedSaveKeepsSession() async throws {
         let w = await World()
