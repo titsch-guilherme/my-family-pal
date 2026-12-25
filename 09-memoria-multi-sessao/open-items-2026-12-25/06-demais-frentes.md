@@ -35,7 +35,7 @@ Nenhum PR aberto nestas frentes.
 
 | Item | Situação | Próximo passo |
 |---|---|---|
-| Deploy em dev | Parou desde o PR 652; o PR 687 corrige e está na `main` | Conferir se o deploy terminou bem. Várias provas dependem dele |
+| Deploy em dev | Parou desde o PR 652; o PR 687 corrige e está na `main` | Às 04:15 UTC, a execução 51719006657 (com os PRs 686 e 687) ainda estava em andamento: conferir se terminou bem. Várias provas dependem dela |
 | Aviso de cookies cobre "Família" no web | Achado do PR 634 | Sem dono |
 | `titleSmall` não existe no tema do Android | Dois títulos com a fonte errada | PR próprio |
 | Treinos e objetivos do iPhone não guardam a versão gravada | Resumo de saúde do Início | Sem dono; partir de `claude/project-thread-iudonp` |

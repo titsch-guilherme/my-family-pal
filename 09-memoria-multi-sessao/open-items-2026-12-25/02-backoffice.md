@@ -26,7 +26,7 @@ Bundles citados ficam em `/mnt/project-files/backoffice/backup/`, na pasta do pr
 | Confirmações do assistente (RF-BKO-USOIA-008) | `uso-do-assistente.bundle`, `local/usage-confirmations`, corpo em `pr-confirmacoes.md` | Depois do 648: capturas, portão e PR |
 | Fim por data na Trilha e a r42, aprovada | `uso-do-assistente.bundle`, `local/usage-ends` | Depois das confirmações: validações, portão e PR |
 | Tela Lotes | `catalogo-prs.bundle`, `local/web-batches` | Depois do 678 |
-| Base das jornadas E2E do painel | `e2e-backoffice.bundle` | Rodar em dev e abrir o PR; as outras jornadas dependem dele |
+| Base das jornadas E2E do painel | branch `claude/project-thread-b5njf0` (`eb5b50fe0`) | Com os PRs 629 e 687 em dev: rodar e abrir o PR; as outras jornadas dependem dele |
 | Jornadas das fichas e do cliente MCP | `e2e-records.bundle` e `mcp-e2e.bundle` | Depois da base; rodar inteiras em dev |
 
 ## Não começado
@@ -36,6 +36,8 @@ Bundles citados ficam em `/mnt/project-files/backoffice/backup/`, na pasta do pr
 | RF-BKO-API-001 | O 401 com o endereço da autorização e o cliente PKCE |
 | RF-BKO-API-007 | A página `/api/docs` não tem protótipo aprovado |
 | Alerta de conteúdo de terceiros (SIN-IA-04) | Sem dono |
+| Operador sem passkey | Próxima rodada do 05: decidir se a API de gestão o recusa também nas leituras (log do PR 629) |
+| Nome acessível do link da conta no cabeçalho | Deve conter o texto visível, com nome e papel; vai no próximo PR que mudar o painel (log do PR 663) |
 
 ## Provar em dev
 
