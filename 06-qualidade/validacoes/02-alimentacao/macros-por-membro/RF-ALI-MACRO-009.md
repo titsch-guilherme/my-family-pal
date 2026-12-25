@@ -76,7 +76,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 |---|---|---|---|---|---|
 | E1 | 2026-12-13 | `5ce50c16` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#67; anexos em `06-qualidade/auditorias-de-desenvolvimento/02-alimentacao/_local/` |
 | E2 | 2026-12-13 | `f9f47d5f` | Local (JVM, Gradle) | passou | PR titsch-guilherme/my-family-pal#67; anexos em `06-qualidade/auditorias-de-desenvolvimento/02-alimentacao/_local/` |
-| E3 | 2026-12-25 | `c70bf1226` | Local (Vitest) | passou | Web: o anel mostra a soma enquanto não dá 100% (`DIV-200`); módulo `foods` (224) e capturas `meta-nutricional-soma` e `meta-nutricional-percentual` |
+| E3 | 2026-12-25 | `c70bf1226` | Local (Vitest) | passou | PR do web e do assistente (branch `claude/project-thread-wd46ha`): o anel mostra a soma enquanto não dá 100% (`DIV-200`); módulo `foods` (224) e capturas `meta-nutricional-soma` e `meta-nutricional-percentual` |
 
 ## 3. RNF verificados junto
 
