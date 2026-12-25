@@ -1405,7 +1405,8 @@
       "cenario": "C01",
       "titulo": "Abrir o resumo do treino salvo",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "13-resumo-do-treino-salvo"
     },
     {
       "rf": "RF-SAU-EXECUCAO-017",
@@ -1426,7 +1427,8 @@
       "cenario": "C02",
       "titulo": "Levar as mudanças para o treino",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "13-resumo-do-treino-salvo"
     },
     {
       "rf": "RF-SAU-EXECUCAO-017",
@@ -1447,7 +1449,8 @@
       "cenario": "C03",
       "titulo": "Usar as cargas de hoje",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "13-resumo-do-treino-salvo"
     },
     {
       "rf": "RF-SAU-EXECUCAO-017",
@@ -1468,7 +1471,8 @@
       "cenario": "C08",
       "titulo": "Resumo de um dependente",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "13-resumo-do-treino-salvo"
     },
     {
       "rf": "RF-SAU-EXERCICIO-001",
