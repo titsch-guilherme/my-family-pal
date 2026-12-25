@@ -102,7 +102,8 @@
       "cenario": "C02",
       "titulo": "Sem permissão",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "10-outro-adulto-e-dependente-com-conta"
     },
     {
       "rf": "RF-ALI-CARDAPIO-002",
@@ -1136,7 +1137,8 @@
       "cenario": "C02",
       "titulo": "Dependente com conta vinculada",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "10-outro-adulto-e-dependente-com-conta"
     },
     {
       "rf": "RF-ALI-ALIMENTO-003",
@@ -2203,7 +2205,8 @@
       "cenario": "C02",
       "titulo": "Dependente com conta vinculada",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "10-outro-adulto-e-dependente-com-conta"
     },
     {
       "rf": "RF-ALI-RECEITA-002",
@@ -2346,7 +2349,8 @@
       "cenario": "C06",
       "titulo": "Sem permissão",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "10-outro-adulto-e-dependente-com-conta"
     },
     {
       "rf": "RF-ALI-RECEITA-003",
@@ -2956,7 +2960,8 @@
       "cenario": "C01",
       "titulo": "Registro com a medida do alimento",
       "plataforma": "and",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "14-medida-do-alimento-e-alergia-do-dependente"
     },
     {
       "rf": "RF-ALI-DIARIO-003",
@@ -3075,7 +3080,8 @@
       "cenario": "C06",
       "titulo": "Alimento com restrição do membro",
       "plataforma": "and",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "14-medida-do-alimento-e-alergia-do-dependente"
     },
     {
       "rf": "RF-ALI-DIARIO-003",
@@ -3553,7 +3559,8 @@
       "cenario": "C03",
       "titulo": "Favoritos são da família",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "10-outro-adulto-e-dependente-com-conta"
     },
     {
       "rf": "RF-ALI-DIARIO-009",
@@ -3648,7 +3655,8 @@
       "cenario": "C02",
       "titulo": "Adulto vê o diário de outro adulto",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "10-outro-adulto-e-dependente-com-conta"
     },
     {
       "rf": "RF-ALI-DIARIO-011",
@@ -3671,7 +3679,8 @@
       "cenario": "C03",
       "titulo": "Dependente com conta vê só o próprio",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "10-outro-adulto-e-dependente-com-conta"
     },
     {
       "rf": "RF-ALI-DIARIO-011",
@@ -3694,7 +3703,8 @@
       "cenario": "C04",
       "titulo": "Outro adulto da família",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "10-outro-adulto-e-dependente-com-conta"
     },
     {
       "rf": "RF-ALI-DIARIO-011",
@@ -4770,7 +4780,8 @@
       "cenario": "C02",
       "titulo": "Outro adulto da família",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "10-outro-adulto-e-dependente-com-conta"
     },
     {
       "rf": "RF-ALI-MACRO-002",
@@ -4793,7 +4804,8 @@
       "cenario": "C03",
       "titulo": "Dependente com conta vinculada",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "10-outro-adulto-e-dependente-com-conta"
     },
     {
       "rf": "RF-ALI-MACRO-002",
@@ -5543,7 +5555,8 @@
       "cenario": "C01",
       "titulo": "Responsável define",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "10-outro-adulto-e-dependente-com-conta"
     },
     {
       "rf": "RF-ALI-RESTRICAO-003",
@@ -5566,7 +5579,8 @@
       "cenario": "C02",
       "titulo": "Outro adulto da família",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "10-outro-adulto-e-dependente-com-conta"
     },
     {
       "rf": "RF-ALI-RESTRICAO-003",
