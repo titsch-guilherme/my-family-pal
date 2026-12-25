@@ -9,4 +9,6 @@ resumo: "Cópia aberta do Open Food Facts (RF-IDF-SOBRE-005, r35 do 01): arquivo
 - **DEC-1714 (a revisar):** o arquivo de itens da carga é a própria cópia aberta, entregue por uma rota pública do servico-alimentacao que redireciona para um endereço assinado. A organização na AWS proíbe bucket público.
 - **Ordem até `prod`:** este PR; `publicar-carga` com uma versão nova (a atual não tem a cópia aberta); PR com o manifesto novo e `brandedFoods` em `envs/prod.ts`; deploy de `dev` e conferência do download; `deploy-prod` com o "sim" do Guilherme.
 - **Não rodar `deploy-prod` entre este PR e o do manifesto:** o link do app apontaria para um arquivo que ainda não está no ar (`RN-IDF-SOBRE-009` e).
+- **Jornadas web do 01:** as 5 passam no Chrome completo, com o web desta branch contra a API de `dev`. No headless-shell da nuvem, a aba cai ao abrir o Assistente (jornada 04, passo que este PR não muda). A jornada 05 falhou uma vez ao criar objetivo e passou na repetição.
+- A captura web `familia-carregando` (`RF-IDF-SOBRE-001`) não sai mais: o roteiro clica em "Saúde" e depois em "Família", e o clique estoura o tempo. É anterior a este PR.
 - Falta provar na AWS que a API aceita o limite de 0,1 chamada por segundo na rota: só o deploy de `dev` mostra.

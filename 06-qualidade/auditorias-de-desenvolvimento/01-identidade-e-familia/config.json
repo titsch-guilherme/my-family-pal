@@ -15,6 +15,18 @@
       "comando": "node_modules/.bin/vitest run --reporter=default --reporter=junit --outputFile.junit={saida}"
     },
     {
+      "componente": "servico-alimentacao",
+      "nome": "command-side",
+      "pasta": "codigo/servicos/servicos-cqrs/servico-alimentacao/command-side",
+      "comando": "node_modules/.bin/vitest run --reporter=default --reporter=junit --outputFile.junit={saida}"
+    },
+    {
+      "componente": "servico-alimentacao",
+      "nome": "query-side",
+      "pasta": "codigo/servicos/servicos-cqrs/servico-alimentacao/query-side",
+      "comando": "node_modules/.bin/vitest run --reporter=default --reporter=junit --outputFile.junit={saida}"
+    },
+    {
       "componente": "web-app",
       "nome": "family",
       "pasta": "codigo/apps/web-app/modules/family",
