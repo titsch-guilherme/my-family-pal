@@ -139,7 +139,9 @@ onFlowComplete:
           while:
             visible: "Salvar registro"
           commands:
-            - tapOn: "Salvar registro"
+            - tapOn:
+                text: "Salvar registro"
+                optional: true
             - waitForAnimationToEnd
       # A página do peso não mostra o registro que acabou de salvar (DIV-241): ele é conferido na lista de medidas,
       # como na web e no Android, e a página é aberta de novo por ali.

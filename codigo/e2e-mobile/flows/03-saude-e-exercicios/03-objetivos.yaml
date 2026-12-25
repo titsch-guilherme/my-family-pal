@@ -214,7 +214,9 @@ onFlowComplete:
     while:
       visible: "Salvar registro"
     commands:
-      - tapOn: "Salvar registro"
+      - tapOn:
+          text: "Salvar registro"
+          optional: true
       - waitForAnimationToEnd
 - tapOn: "Voltar"
 - extendedWaitUntil:
@@ -272,7 +274,9 @@ onFlowComplete:
           while:
             visible: "Salvar registro"
           commands:
-            - tapOn: "Salvar registro"
+            - tapOn:
+                text: "Salvar registro"
+                optional: true
             - waitForAnimationToEnd
       - extendedWaitUntil:
           visible: "Você chegou a 78 kg!"
