@@ -122,6 +122,24 @@ class RevalidarPorComponenteTest(unittest.TestCase):
             self.revalidar(componentes="and")
 
 
+class CriterioCobertoTest(unittest.TestCase):
+    def coberto(self, teste, resultado):
+        return val.criterio_coberto({"teste": teste, "resultado": resultado})
+
+    def test_na_with_a_reason_covers_the_criterion(self):
+        self.assertTrue(self.coberto("N/A — a tela não tem esse caso", "N/A"))
+        self.assertTrue(self.coberto("N/A — a tela não tem esse caso", "—"))
+
+    def test_na_marked_pendente_does_not_cover_the_criterion(self):
+        self.assertFalse(self.coberto("N/A — entra no PR do iPhone; pendente", "pendente"))
+        self.assertFalse(self.coberto("`N/A — entra no PR do iPhone`", "Pendente"))
+
+    def test_a_test_covers_the_criterion_only_when_it_passed(self):
+        self.assertTrue(self.coberto("`codigo/a.test.ts`", "passou"))
+        self.assertFalse(self.coberto("`codigo/a.test.ts`", "pendente"))
+        self.assertFalse(self.coberto("", "passou"))
+
+
 class RfsMudadosNoPrTest(unittest.TestCase):
     """DEC-933: só o RF que o PR muda fica estrito; a pendência antiga dos outros continua aviso."""
 

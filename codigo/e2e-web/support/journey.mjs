@@ -28,6 +28,12 @@ export const openSignIn = async (page, env) => {
   await expect(page.getByRole('button', { name: 'Continuar com Google' })).toBeVisible();
 };
 
+/**
+ * Taps the button of something that came up over the journey. It may close by itself first (the tour leaves with the
+ * Home): then there is nothing to tap, and Playwright still waits until it is gone.
+ */
+const dismiss = (control) => control.click({ timeout: 5_000 }).catch(() => {});
+
 const skipping = new WeakSet();
 
 /**
@@ -38,7 +44,7 @@ export const skipModuleTour = async (page) => {
   if (skipping.has(page)) return;
   skipping.add(page);
   const tour = page.getByRole('dialog', { name: /^(Conheça o app|Get to know the app)$/ });
-  await page.addLocatorHandler(tour, () => tour.getByRole('button', { name: /^(Pular|Skip|Entendi|Got it)$/ }).click());
+  await page.addLocatorHandler(tour, () => dismiss(tour.getByRole('button', { name: /^(Pular|Skip|Entendi|Got it)$/ })));
 };
 
 const decliningNotice = new WeakSet();
@@ -52,7 +58,7 @@ const declineRestNotice = async (page) => {
   if (decliningNotice.has(page)) return;
   decliningNotice.add(page);
   const notice = page.getByRole('dialog', { name: /^(Quer um aviso quando o descanso acabar\?|Get notified when your rest is over\?)$/ });
-  await page.addLocatorHandler(notice, () => notice.getByRole('button', { name: /^(Agora não|Not now)$/ }).click());
+  await page.addLocatorHandler(notice, () => dismiss(notice.getByRole('button', { name: /^(Agora não|Not now)$/ })));
 };
 
 /**

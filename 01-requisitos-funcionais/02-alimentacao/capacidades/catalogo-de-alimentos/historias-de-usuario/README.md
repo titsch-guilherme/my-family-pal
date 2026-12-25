@@ -127,9 +127,9 @@ Cenário: Já adicionado
   Então a ação não é oferecida e o app mostra "Já está no catálogo da família"
 
 Cenário: Porção inválida
-  Dado que o alimento já é da família
-  Quando edita a porção padrão para zero ou um valor negativo
-  Então o app recusa e indica o valor mínimo
+  Dado que "Iogurte natural integral" já é da família
+  Quando o usuário adiciona a ele uma medida com quantidade zero ou negativa
+  Então o app recusa e pede um valor maior que 0
 ```
 
 **Casos de teste**
