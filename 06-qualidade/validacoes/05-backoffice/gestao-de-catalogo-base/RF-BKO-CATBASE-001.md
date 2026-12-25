@@ -50,11 +50,13 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | Critério | Componente | Nível | Teste | Onde roda | Execução | Resultado |
 |---|---|---|---|---|---|---|
 | C01 Busca por código de barras | ali | mockado | `codigo/servicos/servicos-cqrs/servico-alimentacao/query-side/tests/rf-bko-catbase-001.test.ts` | Local (Vitest) | E1 | passou |
-| C01 Busca por código de barras | admin |  |  |  |  |  |
+| C01 Busca por código de barras | admin | mockado | `codigo/apps/web-admin-app/tests/base-catalog.test.tsx` | Local (Vitest) | E3 | passou |
+| C01 Busca por código de barras | admin | screenshot (Chromium, captura `bko-catalogo-lista`) | `06-qualidade/auditorias-de-desenvolvimento/05-backoffice/roteiro-de-captura.json` | Local (Chromium) | E3 | passou |
 | C02 Filtros | ali | mockado | `codigo/servicos/servicos-cqrs/servico-alimentacao/query-side/tests/rf-bko-catbase-001.test.ts` | Local (Vitest) | E1 | passou |
-| C02 Filtros | admin |  |  |  |  |  |
+| C02 Filtros | admin | mockado | `codigo/apps/web-admin-app/tests/base-catalog.test.tsx` | Local (Vitest) | E3 | passou |
+| C02 Filtros | admin | screenshot (Chromium, captura `bko-catalogo-lista`) | `06-qualidade/auditorias-de-desenvolvimento/05-backoffice/roteiro-de-captura.json` | Local (Chromium) | E3 | passou |
 | C03 Exportar o resultado | ali | mockado | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-bko-catbase-001.test.ts` | Local (Vitest) | E2 | passou |
-| C03 Exportar o resultado | admin |  |  |  |  |  |
+| C03 Exportar o resultado | admin | mockado | `codigo/apps/web-admin-app/tests/base-catalog.test.tsx` | Local (Vitest) | E3 | passou |
 
 ## 2. Execuções
 
@@ -64,6 +66,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 |---|---|---|---|---|---|
 | E1 | 2026-12-24 | `e86b63d31` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#597; anexos em `06-qualidade/auditorias-de-desenvolvimento/05-backoffice/_local/` |
 | E2 | 2026-12-25 | `15d0ba248` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#652; anexos em `06-qualidade/auditorias-de-desenvolvimento/05-backoffice/_local/` |
+| E3 | 2026-12-25 | `60572771a` | Local (Vitest e Chromium) | passou | PR titsch-guilherme/my-family-pal#678; anexos em `06-qualidade/auditorias-de-desenvolvimento/05-backoffice/_local/` |
 
 ## 3. RNF verificados junto
 
@@ -86,4 +89,4 @@ Cenários removidos da história. A linha sai da tabela 1 e fica aqui com a últ
 
 ## 6. Desvios e observações
 
-O serviço prova a busca e os filtros com o catálogo em memória (linhas `ali`). As telas do painel vêm nos próximos PRs. Faltam a prova com o DynamoDB real em dev e a jornada E2E.
+O serviço prova a busca e os filtros com o catálogo em memória (linhas `ali`). A tela prova o lado dela com a API simulada e com as capturas (linhas `admin`). Faltam a prova com o DynamoDB real em dev e a jornada E2E.

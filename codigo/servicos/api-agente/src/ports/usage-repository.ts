@@ -1,3 +1,4 @@
+import type { Signal } from '../domain/alerts.ts';
 import type { RequestCut } from '../domain/limits.ts';
 
 export interface RequestQuota {
@@ -19,6 +20,10 @@ export interface UsageRepository {
   familyCost(familyId: string, month: string): Promise<number>;
   /** Adds one request to the use of the family: what it cost and, when a limit stopped it, which one. */
   addFamilyUse(family: { readonly familyId: string; readonly familyName: string }, at: Date, use: FamilyUse): Promise<void>;
+  /** What one request did that the team should look at. Kept for 30 days. */
+  addSignal(signal: Signal): Promise<void>;
+  /** The signals of an account that no longer exists go with it. */
+  forgetSignals(userId: string): Promise<void>;
   /** A family that no longer exists keeps its costs, without its name (RF-IDF-FAMILIA-008). */
   forgetFamilyName(familyId: string): Promise<void>;
 }

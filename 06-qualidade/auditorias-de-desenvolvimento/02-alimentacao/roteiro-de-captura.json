@@ -1851,6 +1851,34 @@
    "como_chegar": "Cardapio, estado `semana` do protótipo: Semana aprovada com a cobertura das metas"
   },
   {
+   "id": "cardapio-semana-flexivel",
+   "tela": "Cardapio",
+   "estado": "semanaFlexivel",
+   "rfs": [
+    "RF-ALI-CARDAPIO-014"
+   ],
+   "criterios": [
+    "C01",
+    "C07"
+   ],
+   "descricao": "Semana com ingredientes ajustados à meta de quem vê",
+   "plataformas": [
+    "web",
+    "and",
+    "ios"
+   ],
+   "web": {
+    "rota": "menu?persona=flexivel",
+    "tamanhos": [
+     "compact",
+     "medium",
+     "expanded",
+     "large"
+    ]
+   },
+   "como_chegar": "Cardapio, estado `semanaFlexivel` do protótipo: Semana com ingredientes ajustados à meta de quem vê"
+  },
+  {
    "id": "cardapio-vazio",
    "tela": "Cardapio",
    "estado": "vazio",
@@ -2313,6 +2341,33 @@
    "como_chegar": "Cardapio, estado `refeicao` do protótipo: Ajustar uma refeição, restrição de quem come"
   },
   {
+   "id": "cardapio-refeicao-flexivel",
+   "tela": "Cardapio",
+   "estado": "refeicaoFlexivel",
+   "rfs": [
+    "RF-ALI-CARDAPIO-014"
+   ],
+   "criterios": [
+    "C08"
+   ],
+   "descricao": "Ajustar refeição com ingredientes flexíveis: quantidade de cada um e total a preparar",
+   "plataformas": [
+    "web",
+    "and",
+    "ios"
+   ],
+   "web": {
+    "rota": "menu/meal?date=2026-12-12&meal=lunch&persona=flexivel",
+    "tamanhos": [
+     "compact",
+     "medium",
+     "expanded",
+     "large"
+    ]
+   },
+   "como_chegar": "Cardapio, estado `refeicaoFlexivel` do protótipo: Ajustar refeição com ingredientes flexíveis: quantidade de cada um e total a preparar"
+  },
+  {
    "id": "cardapio-duplicar-refeicao",
    "tela": "Cardapio",
    "estado": "duplicarRefeicao",
@@ -2435,6 +2490,33 @@
     ]
    },
    "como_chegar": "Cardapio, estado `hoje` do protótipo: Cardápio de hoje e amanhã"
+  },
+  {
+   "id": "cardapio-hoje-flexivel",
+   "tela": "Cardapio",
+   "estado": "hojeFlexivel",
+   "rfs": [
+    "RF-ALI-CARDAPIO-014"
+   ],
+   "criterios": [
+    "C07"
+   ],
+   "descricao": "Hoje com ingredientes ajustados à meta de quem vê",
+   "plataformas": [
+    "web",
+    "and",
+    "ios"
+   ],
+   "web": {
+    "rota": "menu/today?persona=flexivel",
+    "tamanhos": [
+     "compact",
+     "medium",
+     "expanded",
+     "large"
+    ]
+   },
+   "como_chegar": "Cardapio, estado `hojeFlexivel` do protótipo: Hoje com ingredientes ajustados à meta de quem vê"
   },
   {
    "id": "compras-lista",
@@ -3885,7 +3967,10 @@
     "passos": [
      {
       "clicar": "Remover a meta"
-     }, {"topo": true}
+     },
+     {
+      "topo": true
+     }
     ],
     "tamanhos": [
      "compact",
@@ -3954,6 +4039,60 @@
    "como_chegar": "Receitas, estado `vazio` do protótipo: Sem receitas"
   },
   {
+   "id": "receitas-do-app",
+   "tela": "Receitas",
+   "estado": "catalogoBase",
+   "rfs": [
+    "RF-ALI-RECEITA-010"
+   ],
+   "criterios": [
+    "C01"
+   ],
+   "descricao": "Receitas do app, para adicionar à família",
+   "plataformas": [
+    "web",
+    "and",
+    "ios"
+   ],
+   "web": {
+    "rota": "recipes?source=app",
+    "tamanhos": [
+     "compact",
+     "medium",
+     "expanded",
+     "large"
+    ]
+   },
+   "como_chegar": "Receitas, filtro \"Do app\""
+  },
+  {
+   "id": "receitas-do-app-detalhe",
+   "tela": "Receitas",
+   "estado": "detalheBase",
+   "rfs": [
+    "RF-ALI-RECEITA-010"
+   ],
+   "criterios": [
+    "C02"
+   ],
+   "descricao": "Receita do app: ingredientes e valores, só leitura",
+   "plataformas": [
+    "web",
+    "and",
+    "ios"
+   ],
+   "web": {
+    "rota": "recipes/app/receita-feijao-caseiro",
+    "tamanhos": [
+     "compact",
+     "medium",
+     "expanded",
+     "large"
+    ]
+   },
+   "como_chegar": "Receitas, filtro \"Do app\", \"Feijão caseiro\""
+  },
+  {
    "id": "receitas-detalhe",
    "tela": "Receitas",
    "estado": "detalhe",
@@ -3982,6 +4121,33 @@
     ]
    },
    "como_chegar": "Receitas, estado `detalhe` do protótipo: Receita: ingredientes, valores e nutrientes por porção"
+  },
+  {
+   "id": "receitas-detalhe-flexivel",
+   "tela": "Receitas",
+   "estado": "detalheFlexivel",
+   "rfs": [
+    "RF-ALI-RECEITA-012"
+   ],
+   "criterios": [
+    "C01"
+   ],
+   "descricao": "Receita com o selo nos ingredientes flexíveis",
+   "plataformas": [
+    "web",
+    "and",
+    "ios"
+   ],
+   "web": {
+    "rota": "recipes/receita-frango-ao-curry-com-arroz?persona=flexivel",
+    "tamanhos": [
+     "compact",
+     "medium",
+     "expanded",
+     "large"
+    ]
+   },
+   "como_chegar": "Receitas, estado `detalheFlexivel` do protótipo: Receita com o selo nos ingredientes flexíveis"
   },
   {
    "id": "receitas-acoes",
@@ -4026,9 +4192,27 @@
    ],
    "descricao": "Dependente com conta vinculada vê a receita e as ações, sem editar nem excluir",
    "plataformas": [
+    "web",
     "and"
    ],
-   "como_chegar": "Receitas, estado `acoes` do protótipo: Lia entra com a própria conta; a folha não tem \"Editar\" nem \"Excluir\""
+   "web": {
+    "rota": "recipes/receita-frango-ao-curry-com-arroz?persona=dependente",
+    "passos": [
+     {
+      "clicar": "Mais ações"
+     }
+    ],
+    "tamanhos": [
+     "compact",
+     "medium",
+     "expanded",
+     "large"
+    ]
+   },
+   "so_evidencia": [
+    "web"
+   ],
+   "como_chegar": "Receitas, estado `acoes` do protótipo: Lia entra com a própria conta; a folha não tem \"Editar\" nem \"Excluir\". O protótipo só desenha as ações do adulto: no web a captura é só evidência do cenário"
   },
   {
    "id": "receitas-criar",
@@ -4063,10 +4247,12 @@
    "tela": "Receitas",
    "estado": "ingrediente",
    "rfs": [
-    "RF-ALI-RECEITA-008"
+    "RF-ALI-RECEITA-008",
+    "RF-ALI-RECEITA-012"
    ],
    "criterios": [
-    "C01"
+    "RF-ALI-RECEITA-008:C01",
+    "RF-ALI-RECEITA-012:C02"
    ],
    "descricao": "Ingrediente numa medida do alimento",
    "plataformas": [
@@ -4115,6 +4301,67 @@
     ]
    },
    "como_chegar": "Receitas, estado `ingrediente` do protótipo: Ingrediente numa medida do alimento"
+  },
+  {
+   "id": "receitas-ingrediente-flexivel",
+   "tela": "Receitas",
+   "estado": "ingredienteFlexivel",
+   "rfs": [
+    "RF-ALI-RECEITA-012"
+   ],
+   "criterios": [
+    "C01"
+   ],
+   "descricao": "Ingrediente marcado como flexível",
+   "plataformas": [
+    "web",
+    "and",
+    "ios"
+   ],
+   "web": {
+    "rota": "recipes/new",
+    "passos": [
+     {
+      "clicar": "Adicionar ingrediente"
+     },
+     {
+      "preencher": {
+       "campo": "Buscar alimento",
+       "valor": "arroz"
+      }
+     },
+     {
+      "pausa": 600
+     },
+     {
+      "clicar": {
+       "texto": "Arroz branco cru",
+       "exato": true
+      }
+     },
+     {
+      "preencher": {
+       "campo": "Quanto?",
+       "valor": "1"
+      }
+     },
+     {
+      "marcar": "Quantidade flexível"
+     },
+     {
+      "clicar": {
+       "texto": "185 g = 670 kcal"
+      }
+     }
+    ],
+    "tamanhos": [
+     "compact",
+     "medium",
+     "expanded",
+     "large"
+    ]
+   },
+   "como_chegar": "Receitas, estado `ingredienteFlexivel` do protótipo: Ingrediente marcado como flexível"
   },
   {
    "id": "receitas-ingrediente-medidas",

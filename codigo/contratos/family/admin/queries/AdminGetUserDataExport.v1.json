@@ -123,6 +123,7 @@
                   "family",
                   "nutrition",
                   "health",
+                  "planner",
                   "agent"
                 ]
               },
@@ -141,7 +142,7 @@
             ]
           },
           "minItems": 0,
-          "maxItems": 4
+          "maxItems": 5
         },
         "download": {
           "oneOf": [

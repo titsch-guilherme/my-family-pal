@@ -23,7 +23,7 @@ describe('RF-ALI-RECEITA-003 Criar receita', () => {
       name: 'Panqueca de banana e aveia',
       servings: 3,
       meals: ['breakfast', 'afternoon_snack', 'late_snack'],
-      ingredients: [{ foodId: 'alimento-banana', measureId: 'gram', quantity: 240 }],
+      ingredients: [{ foodId: 'alimento-banana', measureId: 'gram', quantity: 240, flexible: false }],
       prepMinutes: 20,
     });
     await screen.findByRole('heading', { name: 'Panqueca de banana e aveia', level: 1 });
@@ -37,7 +37,8 @@ describe('RF-ALI-RECEITA-003 Criar receita', () => {
     fireEvent.click(screen.getByRole('checkbox', { name: 'Café da manhã' }));
     type('Rende (porções)', '2');
     await click('Salvar receita');
-    expect(await screen.findByText('Adicione ao menos um ingrediente.')).toBeTruthy();
+    // The design system hides `mfp-field__error` outside a field in error.
+    expect((await screen.findByText('Adicione ao menos um ingrediente.')).style.display).toBe('flex');
     expect(h.calls.createRecipe).not.toHaveBeenCalled();
   });
 
@@ -48,7 +49,8 @@ describe('RF-ALI-RECEITA-003 Criar receita', () => {
     type('Rende (porções)', '2');
     await addIngredient('ovo', 'Ovo', '2', 'medida-ovo');
     await click('Salvar receita');
-    expect(await screen.findByText('Marque ao menos uma refeição')).toBeTruthy();
+    // The design system hides `mfp-field__error` outside a field in error.
+    expect((await screen.findByText('Marque ao menos uma refeição')).style.display).toBe('flex');
     expect(h.calls.createRecipe).not.toHaveBeenCalled();
   });
 

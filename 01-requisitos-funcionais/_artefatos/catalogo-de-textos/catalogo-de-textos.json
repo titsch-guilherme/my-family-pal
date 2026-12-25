@@ -15369,6 +15369,91 @@
       ],
       "nota": "Cardápio semanal (módulo 02), implementação do web-app (DEC-104)."
     },
+    "menu.flexibleIngredients": {
+      "en-US": "Flexible ingredients",
+      "pt-BR": "Ingredientes flexíveis",
+      "destinos": [
+        "web:menu"
+      ],
+      "nota": "Ingredientes flexíveis no cardápio (RF-ALI-CARDAPIO-014, RN-ALI-CARDAPIO-018; protótipo Cardapio, estados semanaFlexivel, refeicaoFlexivel e hojeFlexivel). Android e iPhone entram no PR de cada plataforma."
+    },
+    "menu.flexibleHint": {
+      "en-US": "In {unit}, adjusted to each person's target. Changing them here recalculates the day's coverage.",
+      "pt-BR": "Em {unit}, ajustados à meta de cada um. Mudar aqui recalcula a cobertura do dia.",
+      "parametros": [
+        "unit"
+      ],
+      "destinos": [
+        "web:menu"
+      ],
+      "nota": "Ingredientes flexíveis no cardápio (RF-ALI-CARDAPIO-014, RN-ALI-CARDAPIO-018; protótipo Cardapio, estados semanaFlexivel, refeicaoFlexivel e hojeFlexivel). Android e iPhone entram no PR de cada plataforma."
+    },
+    "menu.flexibleInRecipe": {
+      "en-US": "In the recipe: {amount} per serving",
+      "pt-BR": "Na receita: {amount} por porção",
+      "parametros": [
+        "amount"
+      ],
+      "destinos": [
+        "web:menu"
+      ],
+      "nota": "Ingredientes flexíveis no cardápio (RF-ALI-CARDAPIO-014, RN-ALI-CARDAPIO-018; protótipo Cardapio, estados semanaFlexivel, refeicaoFlexivel e hojeFlexivel). Android e iPhone entram no PR de cada plataforma."
+    },
+    "menu.flexibleTotal": {
+      "en-US": "Prepare {amount} in total",
+      "pt-BR": "Preparar {amount} no total",
+      "parametros": [
+        "amount"
+      ],
+      "destinos": [
+        "web:menu"
+      ],
+      "nota": "Ingredientes flexíveis no cardápio (RF-ALI-CARDAPIO-014, RN-ALI-CARDAPIO-018; protótipo Cardapio, estados semanaFlexivel, refeicaoFlexivel e hojeFlexivel). Android e iPhone entram no PR de cada plataforma."
+    },
+    "menu.flexibleFor": {
+      "en-US": "{food} for {member}, in {unit}",
+      "pt-BR": "{food} para {member}, em {unit}",
+      "parametros": [
+        "food",
+        "member",
+        "unit"
+      ],
+      "destinos": [
+        "web:menu"
+      ],
+      "nota": "Ingredientes flexíveis no cardápio (RF-ALI-CARDAPIO-014, RN-ALI-CARDAPIO-018; protótipo Cardapio, estados semanaFlexivel, refeicaoFlexivel e hojeFlexivel). Android e iPhone entram no PR de cada plataforma."
+    },
+    "menu.flexibleInvalid": {
+      "en-US": "Enter an amount, such as 60.",
+      "pt-BR": "Informe uma quantidade, como 60.",
+      "destinos": [
+        "web:menu"
+      ],
+      "nota": "Ingredientes flexíveis no cardápio (RF-ALI-CARDAPIO-014, RN-ALI-CARDAPIO-018; protótipo Cardapio, estados semanaFlexivel, refeicaoFlexivel e hojeFlexivel). Android e iPhone entram no PR de cada plataforma."
+    },
+    "menu.ownAmounts": {
+      "en-US": "For you: {amounts}",
+      "pt-BR": "Para você: {amounts}",
+      "parametros": [
+        "amounts"
+      ],
+      "destinos": [
+        "web:menu"
+      ],
+      "nota": "Ingredientes flexíveis no cardápio (RF-ALI-CARDAPIO-014, RN-ALI-CARDAPIO-018; protótipo Cardapio, estados semanaFlexivel, refeicaoFlexivel e hojeFlexivel). Android e iPhone entram no PR de cada plataforma."
+    },
+    "menu.amountOfFood": {
+      "en-US": "{amount} of {food}",
+      "pt-BR": "{amount} de {food}",
+      "parametros": [
+        "amount",
+        "food"
+      ],
+      "destinos": [
+        "web:menu"
+      ],
+      "nota": "Ingredientes flexíveis no cardápio (RF-ALI-CARDAPIO-014, RN-ALI-CARDAPIO-018; protótipo Cardapio, estados semanaFlexivel, refeicaoFlexivel e hojeFlexivel). Android e iPhone entram no PR de cada plataforma."
+    },
     "shopping.title": {
       "en-US": "Shopping list",
       "pt-BR": "Lista de compras",
@@ -15573,6 +15658,102 @@
       ],
       "nota": "Receitas da família (módulo 02), RF-ALI-RECEITA-004 C02 e RN-ALI-RECEITA-006 (DEC-105)."
     },
+    "recipes.fromApp": {
+      "pt-BR": "Do app",
+      "en-US": "From the app",
+      "destinos": [
+        "web:recipes"
+      ],
+      "nota": "RF-ALI-RECEITA-010, tela Receitas: filtro das receitas do app."
+    },
+    "recipes.fromAppNote": {
+      "pt-BR": "Receitas prontas do app. Adicione à família para usar no cardápio e editar.",
+      "en-US": "Ready-made recipes from the app. Add them to the family to use them in the menu and edit them.",
+      "destinos": [
+        "web:recipes"
+      ],
+      "nota": "RF-ALI-RECEITA-010, tela Receitas: estado catalogoBase."
+    },
+    "recipes.fromAppRecipeNote": {
+      "pt-BR": "Receita do app. Adicione à família para usar no cardápio e mudar os ingredientes.",
+      "en-US": "A recipe from the app. Add it to the family to use it in the menu and change the ingredients.",
+      "destinos": [
+        "web:recipes"
+      ],
+      "nota": "RF-ALI-RECEITA-010, tela Receitas: estado detalheBase."
+    },
+    "recipes.inFamily": {
+      "pt-BR": "Na família",
+      "en-US": "In the family",
+      "destinos": [
+        "web:recipes"
+      ],
+      "nota": "RF-ALI-RECEITA-010, tela Receitas: selo da receita do app que a família já adicionou."
+    },
+    "recipes.addToFamily": {
+      "pt-BR": "Adicionar à família",
+      "en-US": "Add to family",
+      "destinos": [
+        "web:recipes"
+      ],
+      "nota": "RF-ALI-RECEITA-010, tela Receitas: botão do estado detalheBase."
+    },
+    "recipes.viewInFamily": {
+      "pt-BR": "Ver na família",
+      "en-US": "View in family",
+      "destinos": [
+        "web:recipes"
+      ],
+      "nota": "RF-ALI-RECEITA-010, tela Receitas: botão da receita do app que a família já adicionou (RN-ALI-RECEITA-012)."
+    },
+    "recipes.addedToFamily": {
+      "pt-BR": "Adicionada à família",
+      "en-US": "Added to the family",
+      "destinos": [
+        "web:recipes"
+      ],
+      "nota": "RF-ALI-RECEITA-010, tela Receitas: aviso depois de adicionar."
+    },
+    "recipes.viewFromApp": {
+      "pt-BR": "Ver receitas do app",
+      "en-US": "See recipes from the app",
+      "destinos": [
+        "web:recipes"
+      ],
+      "nota": "RF-ALI-RECEITA-010, tela Receitas: botão do estado vazio."
+    },
+    "recipes.flexibleQuantity": {
+      "en-US": "Flexible amount",
+      "pt-BR": "Quantidade flexível",
+      "destinos": [
+        "web:recipes"
+      ],
+      "nota": "Ingrediente flexível (RF-ALI-RECEITA-012, RN-ALI-RECEITA-014; protótipo Receitas, estados ingrediente, ingredienteFlexivel e detalheFlexivel). Android e iPhone entram no PR de cada plataforma."
+    },
+    "recipes.flexibleQuantityHint": {
+      "en-US": "The menu can increase or decrease this ingredient to reach each person's target. The others stay as in the recipe.",
+      "pt-BR": "O cardápio pode aumentar ou diminuir este ingrediente para chegar à meta de cada pessoa. Os outros ficam como na receita.",
+      "destinos": [
+        "web:recipes"
+      ],
+      "nota": "Ingrediente flexível (RF-ALI-RECEITA-012, RN-ALI-RECEITA-014; protótipo Receitas, estados ingrediente, ingredienteFlexivel e detalheFlexivel). Android e iPhone entram no PR de cada plataforma."
+    },
+    "recipes.flexible": {
+      "en-US": "Flexible",
+      "pt-BR": "Flexível",
+      "destinos": [
+        "web:recipes"
+      ],
+      "nota": "Ingrediente flexível (RF-ALI-RECEITA-012, RN-ALI-RECEITA-014; protótipo Receitas, estados ingrediente, ingredienteFlexivel e detalheFlexivel). Android e iPhone entram no PR de cada plataforma."
+    },
+    "recipes.flexibleNote": {
+      "en-US": "The menu adjusts the flexible ones to each person's target. These are the recipe's amounts.",
+      "pt-BR": "O cardápio ajusta os flexíveis à meta de cada pessoa. Aqui estão as quantidades da receita.",
+      "destinos": [
+        "web:recipes"
+      ],
+      "nota": "Ingrediente flexível (RF-ALI-RECEITA-012, RN-ALI-RECEITA-014; protótipo Receitas, estados ingrediente, ingredienteFlexivel e detalheFlexivel). Android e iPhone entram no PR de cada plataforma."
+    },
     "common.delete": {
       "en-US": "Delete",
       "pt-BR": "Excluir",
@@ -15680,6 +15861,7 @@
         "android:goals",
         "ios:goals",
         "web:goals",
+        "web:admin-assistant",
         "web:tasks",
         "web:calendar"
       ],
@@ -22285,6 +22467,7 @@
       "destinos": [
         "web:goals",
         "web:workouts",
+        "web:admin-assistant",
         "web:tasks",
         "web:calendar"
       ]
@@ -22295,6 +22478,7 @@
       "destinos": [
         "web:goals",
         "web:workouts",
+        "web:admin-assistant",
         "web:tasks",
         "web:calendar"
       ]
@@ -22305,6 +22489,7 @@
       "destinos": [
         "web:goals",
         "web:workouts",
+        "web:admin-assistant",
         "web:tasks",
         "web:calendar"
       ]
@@ -22315,6 +22500,7 @@
       "destinos": [
         "web:goals",
         "web:workouts",
+        "web:admin-assistant",
         "web:tasks",
         "web:calendar"
       ]
@@ -22328,6 +22514,7 @@
       "destinos": [
         "web:goals",
         "web:workouts",
+        "web:admin-assistant",
         "web:tasks",
         "web:calendar"
       ]
@@ -22341,6 +22528,7 @@
       "destinos": [
         "web:goals",
         "web:workouts",
+        "web:admin-assistant",
         "web:tasks",
         "web:calendar"
       ]
@@ -22351,6 +22539,7 @@
       "destinos": [
         "web:goals",
         "web:workouts",
+        "web:admin-assistant",
         "web:tasks",
         "web:calendar"
       ]
@@ -22361,6 +22550,7 @@
       "destinos": [
         "web:goals",
         "web:workouts",
+        "web:admin-assistant",
         "web:tasks",
         "web:calendar"
       ]
@@ -22371,6 +22561,7 @@
       "destinos": [
         "web:goals",
         "web:workouts",
+        "web:admin-assistant",
         "web:tasks",
         "web:calendar"
       ]
@@ -22381,6 +22572,7 @@
       "destinos": [
         "web:goals",
         "web:workouts",
+        "web:admin-assistant",
         "web:tasks",
         "web:calendar"
       ]
@@ -22391,6 +22583,7 @@
       "destinos": [
         "web:goals",
         "web:workouts",
+        "web:admin-assistant",
         "web:tasks",
         "web:calendar"
       ]
@@ -22401,6 +22594,7 @@
       "destinos": [
         "web:goals",
         "web:workouts",
+        "web:admin-assistant",
         "web:tasks",
         "web:calendar"
       ]
@@ -22411,6 +22605,7 @@
       "destinos": [
         "web:goals",
         "web:workouts",
+        "web:admin-assistant",
         "web:tasks",
         "web:calendar"
       ]
@@ -22421,6 +22616,7 @@
       "destinos": [
         "web:goals",
         "web:workouts",
+        "web:admin-assistant",
         "web:tasks",
         "web:calendar"
       ],
@@ -22432,6 +22628,7 @@
       "destinos": [
         "web:goals",
         "web:workouts",
+        "web:admin-assistant",
         "web:tasks",
         "web:calendar"
       ]
@@ -22450,6 +22647,7 @@
       "pt-BR": "Só datas depois de hoje podem ser escolhidas.",
       "destinos": [
         "web:goals",
+        "web:admin-assistant",
         "web:tasks",
         "web:calendar"
       ]
@@ -22463,6 +22661,7 @@
       "destinos": [
         "web:goals",
         "web:workouts",
+        "web:admin-assistant",
         "web:tasks",
         "web:calendar"
       ],
@@ -27004,14 +27203,14 @@
       "en-US": "Assistant this month",
       "pt-BR": "Assistente neste mês",
       "destinos": [
-        "web:admin-users-families"
+        "web:admin-assistant"
       ]
     },
     "opsFamily.usageBar": {
       "en-US": "Use of the monthly cap",
       "pt-BR": "Uso do teto do mês",
       "destinos": [
-        "web:admin-users-families"
+        "web:admin-assistant"
       ]
     },
     "opsFamily.usagePercent": {
@@ -27021,7 +27220,7 @@
         "percent"
       ],
       "destinos": [
-        "web:admin-users-families"
+        "web:admin-assistant"
       ]
     },
     "opsFamily.usageDefaultCap": {
@@ -27031,7 +27230,7 @@
         "value"
       ],
       "destinos": [
-        "web:admin-users-families"
+        "web:admin-assistant"
       ]
     },
     "opsFamily.usageException": {
@@ -27042,21 +27241,21 @@
         "date"
       ],
       "destinos": [
-        "web:admin-users-families"
+        "web:admin-assistant"
       ]
     },
     "opsFamily.resetsOn": {
       "en-US": "Resets on",
       "pt-BR": "Volta a zerar",
       "destinos": [
-        "web:admin-users-families"
+        "web:admin-assistant"
       ]
     },
     "opsFamily.limitedRequests": {
       "en-US": "Requests cut by a limit",
       "pt-BR": "Pedidos cortados por limite",
       "destinos": [
-        "web:admin-users-families"
+        "web:admin-assistant"
       ]
     },
     "opsFamily.limitedRequestsValue": {
@@ -27068,28 +27267,28 @@
         "time"
       ],
       "destinos": [
-        "web:admin-users-families"
+        "web:admin-assistant"
       ]
     },
     "opsFamily.capSet": {
       "en-US": "Set a cap exception",
       "pt-BR": "Definir exceção de teto",
       "destinos": [
-        "web:admin-users-families"
+        "web:admin-assistant"
       ]
     },
     "opsFamily.capChange": {
       "en-US": "Change exception",
       "pt-BR": "Alterar exceção",
       "destinos": [
-        "web:admin-users-families"
+        "web:admin-assistant"
       ]
     },
     "opsFamily.capTitle": {
       "en-US": "Assistant cap exception",
       "pt-BR": "Exceção de teto do assistente",
       "destinos": [
-        "web:admin-users-families"
+        "web:admin-assistant"
       ]
     },
     "opsFamily.capBody": {
@@ -27100,28 +27299,28 @@
         "value"
       ],
       "destinos": [
-        "web:admin-users-families"
+        "web:admin-assistant"
       ]
     },
     "opsFamily.capField": {
       "en-US": "Monthly cap",
       "pt-BR": "Teto mensal",
       "destinos": [
-        "web:admin-users-families"
+        "web:admin-assistant"
       ]
     },
     "opsFamily.capRange": {
       "en-US": "Between 0.50 and 20.00",
       "pt-BR": "Entre 0,50 e 20,00",
       "destinos": [
-        "web:admin-users-families"
+        "web:admin-assistant"
       ]
     },
     "opsFamily.capSave": {
       "en-US": "Save exception",
       "pt-BR": "Salvar exceção",
       "destinos": [
-        "web:admin-users-families"
+        "web:admin-assistant"
       ]
     },
     "opsFamily.capSaved": {
@@ -27132,56 +27331,56 @@
         "date"
       ],
       "destinos": [
-        "web:admin-users-families"
+        "web:admin-assistant"
       ]
     },
     "opsFamily.pause": {
       "en-US": "Pause",
       "pt-BR": "Pausar",
       "destinos": [
-        "web:admin-users-families"
+        "web:admin-assistant"
       ]
     },
     "opsFamily.resume": {
       "en-US": "Resume",
       "pt-BR": "Retomar",
       "destinos": [
-        "web:admin-users-families"
+        "web:admin-assistant"
       ]
     },
     "opsFamily.paused": {
       "en-US": "Paused",
       "pt-BR": "Pausado",
       "destinos": [
-        "web:admin-users-families"
+        "web:admin-assistant"
       ]
     },
     "opsFamily.pauseTitle": {
       "en-US": "Pause the assistant?",
       "pt-BR": "Pausar o assistente?",
       "destinos": [
-        "web:admin-users-families"
+        "web:admin-assistant"
       ]
     },
     "opsFamily.pauseBody": {
       "en-US": "Whoever is paused sees a notice in the app within 1 minute, without the reason. MCP access also stops. The rest of the app keeps working.",
       "pt-BR": "Quem for pausado vê um aviso no app em até 1 minuto, sem o motivo. O acesso ao MCP também para. O resto do app continua funcionando.",
       "destinos": [
-        "web:admin-users-families"
+        "web:admin-assistant"
       ]
     },
     "opsFamily.pauseWho": {
       "en-US": "Who loses the assistant",
       "pt-BR": "Quem fica sem o assistente",
       "destinos": [
-        "web:admin-users-families"
+        "web:admin-assistant"
       ]
     },
     "opsFamily.pauseFamily": {
       "en-US": "The whole family",
       "pt-BR": "Toda a família",
       "destinos": [
-        "web:admin-users-families"
+        "web:admin-assistant"
       ]
     },
     "opsFamily.pausePerson": {
@@ -27191,7 +27390,7 @@
         "name"
       ],
       "destinos": [
-        "web:admin-users-families"
+        "web:admin-assistant"
       ]
     },
     "opsFamily.familyPausedUntil": {
@@ -27201,14 +27400,14 @@
         "date"
       ],
       "destinos": [
-        "web:admin-users-families"
+        "web:admin-assistant"
       ]
     },
     "opsFamily.familyPaused": {
       "en-US": "Assistant paused, no end date",
       "pt-BR": "Assistente pausado, sem data final",
       "destinos": [
-        "web:admin-users-families"
+        "web:admin-assistant"
       ]
     },
     "opsFamily.personPausedUntil": {
@@ -27219,7 +27418,7 @@
         "date"
       ],
       "destinos": [
-        "web:admin-users-families"
+        "web:admin-assistant"
       ]
     },
     "opsFamily.personPaused": {
@@ -27229,7 +27428,7 @@
         "name"
       ],
       "destinos": [
-        "web:admin-users-families"
+        "web:admin-assistant"
       ]
     },
     "opsFamily.pausedReason": {
@@ -27241,14 +27440,14 @@
         "when"
       ],
       "destinos": [
-        "web:admin-users-families"
+        "web:admin-assistant"
       ]
     },
     "opsFamily.resumeTitle": {
       "en-US": "Resume the assistant?",
       "pt-BR": "Retomar o assistente?",
       "destinos": [
-        "web:admin-users-families"
+        "web:admin-assistant"
       ]
     },
     "opsFamily.resumeBodyFamilyUntil": {
@@ -27258,14 +27457,14 @@
         "date"
       ],
       "destinos": [
-        "web:admin-users-families"
+        "web:admin-assistant"
       ]
     },
     "opsFamily.resumeBodyFamily": {
       "en-US": "The assistant comes back right away for the whole family.",
       "pt-BR": "O assistente volta na hora para toda a família.",
       "destinos": [
-        "web:admin-users-families"
+        "web:admin-assistant"
       ]
     },
     "opsFamily.resumeBodyPerson": {
@@ -27275,7 +27474,71 @@
         "name"
       ],
       "destinos": [
-        "web:admin-users-families"
+        "web:admin-assistant"
+      ]
+    },
+    "opsFamily.usageExceptionOpen": {
+      "en-US": "cap USD {value} (exception with no end date)",
+      "pt-BR": "teto USD {value} (exceção sem data final)",
+      "parametros": [
+        "value"
+      ],
+      "destinos": [
+        "web:admin-assistant"
+      ]
+    },
+    "opsFamily.limitedRequestsAll": {
+      "en-US": "{total} (tools: {tools}, time: {time}, other: {other})",
+      "pt-BR": "{total} (ferramentas: {tools}, tempo: {time}, outros: {other})",
+      "parametros": [
+        "total",
+        "tools",
+        "time",
+        "other"
+      ],
+      "destinos": [
+        "web:admin-assistant"
+      ]
+    },
+    "opsFamily.capSavedOpen": {
+      "en-US": "Exception saved: USD {value}, no end date.",
+      "pt-BR": "Exceção salva: USD {value}, sem data final.",
+      "parametros": [
+        "value"
+      ],
+      "destinos": [
+        "web:admin-assistant"
+      ]
+    },
+    "opsFamily.capRemove": {
+      "en-US": "Remove exception",
+      "pt-BR": "Remover exceção",
+      "destinos": [
+        "web:admin-assistant"
+      ]
+    },
+    "opsFamily.capRemoveTitle": {
+      "en-US": "Remove the cap exception?",
+      "pt-BR": "Remover a exceção de teto?",
+      "destinos": [
+        "web:admin-assistant"
+      ]
+    },
+    "opsFamily.capRemoveBody": {
+      "en-US": "The family goes back right away to the default cap of USD {value} a month.",
+      "pt-BR": "A família volta na hora ao teto padrão, de USD {value} por mês.",
+      "parametros": [
+        "value"
+      ],
+      "destinos": [
+        "web:admin-assistant"
+      ]
+    },
+    "opsFamily.capRemoved": {
+      "en-US": "Exception removed. The default cap applies.",
+      "pt-BR": "Exceção removida. Vale o teto padrão.",
+      "destinos": [
+        "web:admin-assistant"
       ]
     },
     "opsFamily.timeline": {
@@ -29138,6 +29401,27 @@
         "done",
         "total"
       ],
+      "destinos": [
+        "web:admin-catalog"
+      ]
+    },
+    "opsBatch.stalledTitle": {
+      "en-US": "The batch stopped making progress",
+      "pt-BR": "A aplicação parou de avançar",
+      "destinos": [
+        "web:admin-catalog"
+      ]
+    },
+    "opsBatch.stalledBody": {
+      "en-US": "What was already applied stays. When you continue, the batch goes on from where it stopped, without repeating anything.",
+      "pt-BR": "O que já foi aplicado continua valendo. Ao continuar, o lote segue de onde parou, sem repetir nada.",
+      "destinos": [
+        "web:admin-catalog"
+      ]
+    },
+    "opsBatch.resume": {
+      "en-US": "Continue applying",
+      "pt-BR": "Continuar a aplicação",
       "destinos": [
         "web:admin-catalog"
       ]
@@ -31319,6 +31603,7 @@
       "en-US": "We could not confirm whether the change was made. Check the list before trying again.",
       "pt-BR": "Não deu para confirmar se a mudança foi feita. Confira a lista antes de tentar de novo.",
       "destinos": [
+        "web:admin-catalog",
         "web:admin-operators"
       ]
     },

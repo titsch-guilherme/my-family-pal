@@ -483,7 +483,8 @@ describe('Dados do membro', () => {
   it('offers to try again when a service fails', async () => {
     let failing = true;
     await openMarina({ data: (service) => (failing ? problem(400, 'any') : memberData(service)) });
-    const alert = (await screen.findAllByRole('alert')).at(-1)!;
+    const card = screen.getByRole('heading', { level: 2, name: 'Dados de Marina' }).closest('section')!;
+    const alert = await within(card).findByRole('alert');
     failing = false;
     await userEvent.click(within(alert).getByRole('button', { name: 'Tentar de novo' }));
     await waitFor(() => expect(dataOf('Marina')['Alimentação: Alimentos próprios']).toBe('9'));
