@@ -268,6 +268,7 @@ public actor FakeMenuGateway: MenuGateway {
         var menu = try find(menuId)
         if menu.status == .approved { throw refuse("already-approved") }
         menu.status = .approved
+        menu.warnings.removeAll { $0.hasPrefix("targets-changed:") }  // the approved menu keeps its targets (RN-ALI-MACRO-009)
         save(menu)
     }
 

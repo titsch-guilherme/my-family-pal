@@ -125,7 +125,7 @@ struct MenuWeekView: View {
                 if s.canEdit { MfpButton(T.menuApprove, variant: .secondary, fullWidth: false) { model.clearError(); model.approveOpen = true } }
             }
         }
-        if !s.generating, let menu, !s.past, s.context.canEdit {
+        if !s.generating, let menu, !s.past {
             // RN-ALI-CARDAPIO-015: two or more warnings fold into one (BannerStack), each with "Fechar aviso".
             MfpBannerStack(warningViews(menu.warnings, context: s.context),
                            more: { $0 == 1 ? T.menuOneMoreWarning : T.menuMoreWarnings(String($0)) }, less: T.menuFewerWarnings,
@@ -194,6 +194,7 @@ struct MenuWeekView: View {
                 MfpCluster(spacing: MfpSpace.s2) {
                     if v.recipes { MfpButton(T.menuViewRecipes, variant: .text, fullWidth: false) { onLink(.recipes) } }
                     if let id = v.targetOf { MfpButton(T.menuViewTargetOf(s.context.name(id)), variant: .text, fullWidth: false) { onLink(.targets(memberId: id)) } }
+                    if v.generate { MfpButton(T.menuGenerate, variant: .text, fullWidth: false) { model.clearError(); model.sheet = .generate } }
                     if v.setTargets { MfpButton(T.menuSetTargets, variant: .text, fullWidth: false) { onLink(.targets(memberId: s.context.memberId)) } }
                 }
             }
