@@ -17,6 +17,8 @@ export interface CommandCall {
 export interface AdminCommandOutput<TResult = unknown> extends CommandOutput<TResult> {
   /** What the trail keeps of the change made. It never goes in the answer. */
   readonly changes?: ReadonlyArray<AuditChange>;
+  /** The target of the operation with its name, for the trail. Leave the name out when it is of a dependent (RN-BKO-AUDIT-002). */
+  readonly target?: AuditTarget;
 }
 
 /** A management command. The contract says whether it takes two steps: then `preview` is required, and checks the same rules. */

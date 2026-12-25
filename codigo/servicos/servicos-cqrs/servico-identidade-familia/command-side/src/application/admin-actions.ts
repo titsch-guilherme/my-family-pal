@@ -67,6 +67,9 @@ const user = ({ userId }: UserBody, { users }: Snapshot): Target => ({ type: 'us
 const family = ({ familyId }: FamilyBody, before: Snapshot): Target => ({ type: 'family', id: familyId, label: before.family?.name ?? familyId });
 const memberIn = (before: Snapshot, memberId: string) => before.family?.members.find((m) => m.memberId === memberId);
 const member = ({ memberId }: MemberBody, before: Snapshot): Target => ({ type: 'member', id: memberId, label: memberIn(before, memberId)?.displayName ?? memberId });
+/** What the trail keeps for 2 years: the name of an adult, and only the id of a dependent (RN-BKO-AUDIT-002). */
+const inTrail = (target: Target, before: Snapshot): AuditTarget =>
+  target.type === 'member' && memberIn(before, target.id)?.kind !== 'adult' ? { type: target.type, id: target.id } : target;
 /** The trail knows no invites: it is about the member who was invited. */
 const invited = ({ inviteId }: InviteBody, before: Snapshot): Target => {
   const invite = before.family?.invites.find((i) => i.inviteId === inviteId);
@@ -90,6 +93,7 @@ export const createAdminActions = (deps: AdminActionDeps) => {
     },
     async execute(body, session, { ctx, idempotency }): Promise<AdminCommandOutput<TResult>> {
       const { result, changes } = await outcome(body);
+      let about: AuditTarget | undefined;
       const output = await run(
         deps,
         {
@@ -101,13 +105,16 @@ export const createAdminActions = (deps: AdminActionDeps) => {
         {
           by: 'operator',
           ...('userId' in body ? { subject: body.userId, ...(withFamily ? {} : { familyId: '' }) } : { familyId: body.familyId }),
-          apply: (draft) => apply(draft, body, authorOf(session, body.reason), result),
+          apply: (draft, before) => {
+            apply(draft, body, authorOf(session, body.reason), result);
+            about = inTrail(target(body, before), before);
+          },
           ...(signsOut ? { beforeCommit: ({ users }) => Promise.all(users.map(({ userId }) => sessions.endSessions(userId))) } : {}),
           ...(beforeCommit ? { beforeCommit: () => beforeCommit(body, session, result) } : {}),
           output: () => ({ aggregateId: 'userId' in body ? body.userId : body.familyId, result }),
         },
       );
-      return { ...output, result, changes };
+      return { ...output, result, changes, ...(about ? { target: about } : {}) };
     },
   });
 
