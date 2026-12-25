@@ -1,5 +1,6 @@
 import { Badge, Button, useSnackbar } from '@mfp/ui';
 import { useState } from 'react';
+import { Link } from 'react-router';
 import { useCatalogDependencies } from '../../../di/catalog-dependencies.tsx';
 import type { CatalogFilter } from '../../../domain/base-catalog.ts';
 import './catalog.css';
@@ -39,9 +40,16 @@ export function CatalogPage() {
           <h1 className="mfp-text-h1">{t.ops.catalog}</h1>
         </div>
         {tab === 'items' ? (
-          <Button variant="text" busy={file.isPending} onClick={exportItems}>
-            {t.opsCatalog.exportResults}
-          </Button>
+          <div className="admin-catalog__row">
+            <Button variant="text" busy={file.isPending} onClick={exportItems}>
+              {t.opsCatalog.exportResults}
+            </Button>
+            {canChange ? (
+              <Link className="mfp-button mfp-button--outline" to="/batches/new">
+                {t.opsCatalog.sendBatch}
+              </Link>
+            ) : null}
+          </div>
         ) : null}
       </header>
       <div className="mfp-tabs" role="tablist">
