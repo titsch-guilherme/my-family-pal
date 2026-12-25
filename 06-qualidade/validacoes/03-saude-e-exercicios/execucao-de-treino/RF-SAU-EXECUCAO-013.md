@@ -66,7 +66,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C01 Carga sugerida em libras | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-013.test.tsx` | Local (Vitest) | E8 | passou |
 | C02 Registrar em libras | and | unidade | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/RfSauExecucao013Test.kt` | Local (JVM, Gradle) | E6 | passou |
 | C02 Registrar em libras | ios | unidade | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExecucao013Tests.swift` | Local (swift test, macOS) | E4 | passou |
-| C02 Registrar em libras | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-013.test.tsx` | Local (Vitest) | E8 | passou |
+| C02 Registrar em libras | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-013.test.tsx` | Local (Vitest) | E9 | passou |
 | C03 Botões de passo em libras | and | unidade | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/RfSauExecucao013Test.kt` | Local (JVM, Gradle) | E6 | passou |
 | C03 Botões de passo em libras | ios | unidade | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExecucao013Tests.swift` | Local (swift test, macOS) | E4 | passou |
 | C03 Botões de passo em libras | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-013.test.tsx` | Local (Vitest) | E8 | passou |
@@ -109,6 +109,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E6 | 2026-12-23 | `1cd9593a3` | Local (JVM, Gradle) | passou | PR titsch-guilherme/my-family-pal#444 |
 | E7 | 2026-12-23 | `2e832ef29` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#444 |
 | E8 | 2026-12-24 | `bde4bf257` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#444; depois da main: workouts 346, command-side 268, query-side 143 |
+| E9 | 2026-12-25 | `3296fcb23` | Local (Vitest) | passou | branch `claude/modulo-03-libras-no-resumo`; o campo da correção no resumo diz lb (DIV-520); workouts 401 |
 
 ## 3. RNF verificados junto
 
