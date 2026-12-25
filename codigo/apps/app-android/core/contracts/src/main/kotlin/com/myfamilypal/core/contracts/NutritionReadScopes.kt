@@ -17,6 +17,8 @@ object NutritionReadScopes {
         "GetDietaryRestrictions" to listOf("restrictions"),
         "SearchRecipes" to listOf("recipe"),
         "GetRecipe" to listOf("recipe", "menu"),
+        "SearchBaseRecipes" to listOf("recipe"),
+        "GetBaseRecipe" to listOf("recipe"),
         "GetWeeklyMenu" to listOf("menu", "menuwarnings"),
         "GetMenuSetupGuide" to listOf("menu", "guide", "recipe", "targets"),
         "GetShoppingList" to listOf("shopping"),
