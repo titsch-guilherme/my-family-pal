@@ -3811,6 +3811,33 @@
    "como_chegar": "MetaNutricional, estado `outroAdulto` do protótipo: Meta de outro adulto"
   },
   {
+   "id": "meta-nutricional-dia-a-dia",
+   "tela": "MetaNutricional",
+   "estado": "diaADia",
+   "rfs": [
+    "RF-ALI-MACRO-013"
+   ],
+   "criterios": [
+    "C01"
+   ],
+   "descricao": "Alimentos do dia a dia, descontados da meta no cardápio",
+   "plataformas": [
+    "web",
+    "and",
+    "ios"
+   ],
+   "web": {
+    "rota": "diary/targets/daily",
+    "tamanhos": [
+     "compact",
+     "medium",
+     "expanded",
+     "large"
+    ]
+   },
+   "como_chegar": "MetaNutricional, estado `diaADia` do protótipo: Alimentos do dia a dia"
+  },
+  {
    "id": "meta-nutricional-historico",
    "tela": "MetaNutricional",
    "estado": "historico",
@@ -3858,7 +3885,7 @@
     "passos": [
      {
       "clicar": "Remover a meta"
-     }
+     }, {"topo": true}
     ],
     "tamanhos": [
      "compact",
