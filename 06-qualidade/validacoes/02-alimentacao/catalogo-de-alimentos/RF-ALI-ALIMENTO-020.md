@@ -64,7 +64,6 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | Critério | Componente | Nível | Teste | Onde roda | Execução | Resultado |
 |---|---|---|---|---|---|---|
 | C01 Fonte do produto no detalhe | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/query-side/tests/rf-ali-alimento-020.test.ts` | Local (Vitest) | E5 | passou |
-| E6 | 2026-12-25 | `d1b04a9f9` | dev | passou | jornada 19 contra o site de dev, com a carga `2026-12-25.1` publicada pelo deploy-dev 51727025454 (`02a542544`). Carga conferida pela API: 60 de 60 códigos sorteados, com o primeiro e o último do arquivo, abrem o produto certo. Busca medida da nuvem, 36 chamadas: metade em até 74 ms e 95% em até 301 ms (antes da carga, 69 e 104 ms) |
 | C01 Fonte do produto no detalhe | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-alimento-020.test.ts` | Local (Vitest) | E5 | passou |
 | C01 Fonte do produto no detalhe | web | unidade | `codigo/apps/web-app/modules/foods/tests/rf-ali-alimento-020.test.tsx` | Local (Vitest) | E5 | passou |
 | C01 Fonte do produto no detalhe | web | E2E | `codigo/e2e-web/journeys/02-alimentacao/19-produto-de-marca.spec.mjs` | dev (Playwright) | E6 | passou |
@@ -109,6 +108,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E3 | 2026-12-25 | `f247cec08` | Local (Vitest) | passou | revisão do PR titsch-guilherme/my-family-pal#655, na nuvem, junto com a main do PR 636: suítes inteiras do `servico-alimentacao` (357 testes no command-side e 320 no query-side) |
 | E4 | 2026-12-25 | `15ca50700` | Local (Vitest) | passou | PR do web; módulo `foods` do web-app: 216 testes; capturas de `Alimentos` e `AdicionarAlimento` refeitas, com `detalheMarca` entre 96,5% e 99,0% de aderência |
 | E5 | 2026-12-25 | `7a6e50e56` | Local (Vitest) | passou | PR que liga a carga em `dev`: `foods` com 223 testes, sem a linha de selos vazia; suítes inteiras do `servico-alimentacao` com o manifesto da carga `2026-12-25.1` (408 testes no command-side e 333 no query-side) |
+| E6 | 2026-12-25 | `d1b04a9f9` | dev | passou | jornada 19 contra o site de dev, com a carga `2026-12-25.1` publicada pelo deploy-dev 51727025454 (`02a542544`). Carga conferida pela API: 60 de 60 códigos sorteados, com o primeiro e o último do arquivo, abrem o produto certo. Busca medida da nuvem, 36 chamadas: metade em até 74 ms e 95% em até 301 ms (antes da carga, 69 e 104 ms) |
 
 ## 3. RNF verificados junto
 
