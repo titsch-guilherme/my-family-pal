@@ -32,6 +32,16 @@ describe('RF-ALI-DIARIO-008 Editar e remover um registro', () => {
     expect(await within(await meal('Café da manhã')).findByText('1 fatia · 50 g')).toBeTruthy();
   });
 
+  // The prototype Diario, state `itemAcoes`, has text only; an icon takes the room the first action needs on a phone.
+  it('[RF-ALI-DIARIO-008] C01 as ações do registro só têm texto, como no protótipo', async () => {
+    await renderFoods('/diary');
+    await openItem('Café da manhã', /^Pão italiano/);
+    const edit = await screen.findByRole('button', { name: /^Alterar quantidade, medida ou refeição/ });
+    const actions = within(edit.closest('ul')!).getAllByRole('button');
+    expect(actions.length).toBeGreaterThan(2);
+    expect(actions.filter((a) => a.querySelector('svg'))).toEqual([]);
+  });
+
   it('[RF-ALI-DIARIO-008] C02 Mover para outra refeição', async () => {
     const h = await renderFoods('/diary');
     await openItem('Café da manhã', /^Banana/);

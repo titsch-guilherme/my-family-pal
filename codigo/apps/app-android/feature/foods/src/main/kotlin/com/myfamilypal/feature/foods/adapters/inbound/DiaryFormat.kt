@@ -96,26 +96,26 @@ internal object DiaryFormat {
             return if (many) plural(name) else name
         }
         NutritionNames.universalMeasures.firstOrNull { it.id == measureName }?.let { u ->
-            return when (u.id) {
-                "gram" -> "g"
-                "milliliter" -> "mL"
-                // "3 colheres de sopa", "2 xícaras": the universal measures take the plural too (DIV-215).
-                else -> FoodsFormat.lower(u.name(locale())).let { if (many) plural(it) else it }
-            }
+            if (FoodUnits.plain(u.id)) return FoodUnits.label(res, u.id == "milliliter")
+            // "3 colheres de sopa", "2 xícaras": the universal measures take the plural too (DIV-215).
+            return FoodsFormat.lower(u.name(locale())).let { if (many) plural(it) else it }
         }
         return measureName
     }
+
+    /** "2 fatias", "80 g" or "2,8 oz": a kept quantity in its measure, plain amounts in the unit of the preferences. */
+    fun quantityText(res: Resources, quantity: Double, measureName: String?): String =
+        "${FoodsFormat.num(FoodUnits.typedQuantity(quantity, measureName), 2)} ${measureLabel(res, measureName, quantity)}".trim()
 
     /** "2 fatias · 100 g", "1 porção · do cardápio", "80 g"; nothing for quick calories. */
     fun entryMeta(res: Resources, e: DiaryEntry): String {
         if (e.kind == EntryKind.Quick) return ""
         val q = e.quantity ?: 1.0
-        val unit = measureLabel(res, e.measureName, q)
-        val parts = mutableListOf("${FoodsFormat.num(q, 2)} $unit".trim())
+        val parts = mutableListOf(quantityText(res, q, e.measureName))
         if (e.fromMenu) {
             parts += res.getString(R.string.diary_from_menu)
-        } else if (e.baseAmount != null && unit != "g" && unit != "mL") {
-            parts += "${FoodsFormat.num(e.baseAmount, 0)} ${FoodsFormat.unit(e.liquid)}"
+        } else if (e.baseAmount != null && !FoodUnits.plain(e.measureName)) {
+            parts += FoodUnits.baseAmount(res, e.baseAmount, e.liquid)
         }
         return parts.joinToString(" · ")
     }
@@ -144,7 +144,7 @@ internal object DiaryFormat {
         if (serving == null) return "${FoodsFormat.num(portion, 2)} ${measureLabel(res, "serving", portion)}"
         // A food of the menu: its servings in its default measure, "2 xícaras" or "150 g" (RF-ALI-ALIMENTO-019).
         val q = Math.round(portion * serving.quantity * 100) / 100.0
-        return "${FoodsFormat.num(q, 2)} ${measureLabel(res, serving.measureName, q)}"
+        return quantityText(res, q, serving.measureName)
     }
 
     /** The measure of a planned item: "porção", "xícara" or "porção (150 g)". */
@@ -183,12 +183,13 @@ internal object DiaryFormat {
     fun recordableMeasures(food: FoodDetail): List<Measure> =
         food.measures + NutritionNames.universalMeasures.filter { it.volume == food.liquid }.map { Measure(it.id, "custom", it.id, it.baseAmount) }
 
-    /** "pote (170 g)", "gramas". */
+    /** "pote (170 g)", "gramas"; "pote (6 oz)", "onças" in US (RN-ALI-ALIMENTO-011). */
     fun measureOption(res: Resources, m: Measure, liquid: Boolean): String {
-        if (m.measureId == "gram" || m.measureId == "milliliter") {
+        if (FoodUnits.plain(m.measureId)) {
+            if (FoodUnits.us) return FoodsFormat.lower(res.getString(if (liquid) R.string.nutrition_fluid_ounces else R.string.nutrition_ounces))
             return FoodsFormat.lower(NutritionNames.universalMeasures.first { it.id == m.measureId }.name(locale()))
         }
-        return "${measureLabel(res, m.name ?: m.kind, 1.0)} (${FoodsFormat.num(m.baseAmount, 2)} ${FoodsFormat.unit(liquid)})"
+        return "${measureLabel(res, m.name ?: m.kind, 1.0)} (${FoodsFormat.amount(res, m.baseAmount, liquid)})"
     }
 
     /** A quantity typed with comma or point, above 0 and up to 9999, with two decimals at most; else null. */

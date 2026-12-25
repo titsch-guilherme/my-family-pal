@@ -1356,6 +1356,9 @@
       ],
       "destinos": [
         "web:shell",
+        "android:foods",
+        "android:menu",
+        "android:recipes",
         "web:foods",
         "web:menu",
         "web:recipes",
@@ -9279,6 +9282,7 @@
       "en-US": "oz",
       "pt-BR": "oz",
       "destinos": [
+        "android:foods",
         "android:menu",
         "web:foods",
         "web:recipes",
@@ -9290,6 +9294,7 @@
       "en-US": "fl oz",
       "pt-BR": "fl oz",
       "destinos": [
+        "android:foods",
         "android:menu",
         "web:foods",
         "web:recipes",
@@ -9301,6 +9306,7 @@
       "en-US": "ounces",
       "pt-BR": "onças",
       "destinos": [
+        "android:foods",
         "android:menu",
         "web:foods",
         "web:recipes",
@@ -9312,6 +9318,7 @@
       "en-US": "fluid ounces",
       "pt-BR": "onças fluidas",
       "destinos": [
+        "android:foods",
         "android:menu",
         "web:foods",
         "web:recipes",

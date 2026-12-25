@@ -355,7 +355,7 @@
     "TEXTO:targets.whoSees": "7852dc10e9c31ce3",
     "TEXTO:targets.whoSeesBody": "37e036ccdfcb84ee",
     "DADOS": "1f6483f6e29e58e5",
-    "ROTEIRO": "426d2788919bd1aa",
+    "ROTEIRO": "325193f20ede9499",
     "TEXTO:common.back": "9e6fd4d0027fdbd6",
     "TEXTO:common.cancel": "79493de11dd68b32",
     "TEXTO:common.close": "4351bdcbe2a974a9",
@@ -571,8 +571,8 @@
     "TEXTO:diary.swapSuggested": "a01d04eccceef9c6",
     "TEXTO:nutrition.fluidOunces": "d7d0a182af07b671",
     "TEXTO:nutrition.ounces": "b43c1e2cf0d22173",
-    "TEXTO:nutrition.unitFlOz": "b15b23538de53751",
-    "TEXTO:nutrition.unitOz": "a34ac261314af6a8",
+    "TEXTO:nutrition.unitFlOz": "8669e54f7ad5f9cf",
+    "TEXTO:nutrition.unitOz": "22adba968d87a6d6",
     "TEXTO:health.unitKg": "3e7602c1eb054f13",
     "TEXTO:health.unitLb": "471bda647883c662",
     "TEXTO:data.offlineAction": "efa8fa0e60555cf4",
@@ -612,7 +612,7 @@
     "TEXTO:shopping.toBuy": "bb092c9bac25eaeb",
     "TEXTO:shopping.viewList": "c60f972bf5e3d1b8",
     "TEXTO:shopping.viewMenu": "b3163d33de3c13ce",
-    "TEXTO:shell.loadingModule": "071e0c60b326f382",
+    "TEXTO:shell.loadingModule": "5cfd9c4817bc2e73",
     "TEXTO:foods.byIngredients": "f0d8f6ea9012ac9f",
     "TEXTO:foods.compositeServingHelp": "6e11c875d5a68628",
     "TEXTO:foods.compositeServing": "050467c2759d18e0",
@@ -5087,6 +5087,15 @@
     {
       "item": "TEXTO:shell.loadingModule",
       "classe": "mecanica",
+      "ref": "DIV-1601",
+      "em": "2026-12-24T12:54:23",
+      "sha": "e48e9b845",
+      "de": "",
+      "para": "1ff1ee0d5b8539b3"
+    },
+    {
+      "item": "TEXTO:shell.loadingModule",
+      "classe": "mecanica",
       "ref": "DIV-1602",
       "em": "2026-12-24T13:02:22",
       "sha": "82f77d2ea",
@@ -7272,6 +7281,15 @@
       "para": "aac7445c22eeaf88"
     },
     {
+      "item": "TEXTO:shell.loadingModule",
+      "classe": "mecanica",
+      "ref": "DIV-1601",
+      "em": "2026-12-25T09:16:34",
+      "sha": "8c463ea81",
+      "de": "071e0c60b326f382",
+      "para": "5cfd9c4817bc2e73"
+    },
+    {
       "item": "ROTEIRO",
       "classe": "mecanica",
       "ref": "DIV-1944",
@@ -7292,11 +7310,65 @@
     {
       "item": "ROTEIRO",
       "classe": "mecanica",
+      "ref": "DIV-336",
+      "em": "2026-12-25T09:54:20",
+      "sha": "bdecb4e4cf",
+      "de": "26f00aa1c62d661a",
+      "para": "89cff2109edd509c"
+    },
+    {
+      "item": "TEXTO:nutrition.fluidOunces",
+      "classe": "mecanica",
+      "ref": "DIV-336",
+      "em": "2026-12-25T09:54:22",
+      "sha": "bdecb4e4cf",
+      "de": "4d6b38c247514f1a",
+      "para": "cdd5cd618ad17333"
+    },
+    {
+      "item": "TEXTO:nutrition.ounces",
+      "classe": "mecanica",
+      "ref": "DIV-336",
+      "em": "2026-12-25T09:54:23",
+      "sha": "bdecb4e4cf",
+      "de": "b07b7cc94c77295e",
+      "para": "51748264e1d22f50"
+    },
+    {
+      "item": "TEXTO:nutrition.unitFlOz",
+      "classe": "mecanica",
+      "ref": "DIV-336",
+      "em": "2026-12-25T09:54:25",
+      "sha": "bdecb4e4cf",
+      "de": "b15b23538de53751",
+      "para": "8669e54f7ad5f9cf"
+    },
+    {
+      "item": "TEXTO:nutrition.unitOz",
+      "classe": "mecanica",
+      "ref": "DIV-336",
+      "em": "2026-12-25T09:54:26",
+      "sha": "bdecb4e4cf",
+      "de": "a34ac261314af6a8",
+      "para": "22adba968d87a6d6"
+    },
+    {
+      "item": "ROTEIRO",
+      "classe": "mecanica",
       "ref": "DIV-1970",
       "em": "2026-12-25T10:04:48",
       "sha": "dbf4f2310",
       "de": "26f00aa1c62d661a",
       "para": "426d2788919bd1aa"
+    },
+    {
+      "item": "ROTEIRO",
+      "classe": "mecanica",
+      "ref": "DIV-336",
+      "em": "2026-12-25T10:57:31",
+      "sha": "df2cc9f81",
+      "de": "426d2788919bd1aa",
+      "para": "325193f20ede9499"
     },
     {
       "item": "TEXTO:menu.amountOfFood",

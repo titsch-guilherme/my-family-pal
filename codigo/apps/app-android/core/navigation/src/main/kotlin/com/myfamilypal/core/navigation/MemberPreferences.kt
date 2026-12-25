@@ -1,5 +1,8 @@
 package com.myfamilypal.core.navigation
 
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
 import java.time.Instant
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -92,10 +95,13 @@ object UnitsInUse {
     private val _state = kotlinx.coroutines.flow.MutableStateFlow(UnitChoice.International)
     val state: kotlinx.coroutines.flow.StateFlow<UnitChoice> = _state
 
-    val current: UnitChoice get() = _state.value
+    /** Read while composing, it recomposes the screen when the units change (the account's choice read after it opened). */
+    var current: UnitChoice by mutableStateOf(UnitChoice.International)
+        private set
 
     fun set(units: UnitChoice) {
         _state.value = units
+        current = units
     }
 }
 
