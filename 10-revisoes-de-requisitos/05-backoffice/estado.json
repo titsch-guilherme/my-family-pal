@@ -7644,6 +7644,21 @@
           "hash": "2c2c05f534193404",
           "hash_anterior": "9d19df33851b799f",
           "feedback": "correção mecânica (DEC-1954: textos do protótipo aprovado Cardapio, semanaAtendida); DIV-1947"
+        },
+        {
+          "rodada": "2026-12-24-r41",
+          "data": "2026-12-25",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-1953 e DEC-1954: textos dos cenários e do protótipo aprovados",
+          "divergencias": [
+            "DIV-1946",
+            "DIV-1947"
+          ],
+          "hash": "fe072b0effd1b080",
+          "hash_anterior": "d994b7525ec68171",
+          "feedback": "correção mecânica (DEC-1953 e DEC-1954: textos dos cenários e do protótipo aprovados); DIV-1946, DIV-1947"
         }
       ],
       "decisao": "aprovado",
@@ -7651,7 +7666,7 @@
       "data": "2026-12-25",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "d994b7525ec68171"
+      "hash": "fe072b0effd1b080"
     },
     "CT:RF-BKO-MCPMEM-001": {
       "tipo": "CT",
