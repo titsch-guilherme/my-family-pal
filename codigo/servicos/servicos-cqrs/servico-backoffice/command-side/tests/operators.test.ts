@@ -160,7 +160,7 @@ describe('session', () => {
     // First access with the password and the code, skipping the passkey, and straight to the AI client.
     const invited = await api.operator('bia');
     api.operators.ofAccount = async () => ({ ...invited, status: 'active', totp: true });
-    const { operator } = (await api.query('bia', 'AdminGetMyOperator', { claims: { client_id: LOCAL_MCP_CLIENT, amr: '[pwd otp mfa]' } })).json();
+    const { operator } = (await api.query('bia', 'AdminGetMyOperator', { claims: { client_id: LOCAL_MCP_CLIENT, amr: '[pwd otp mfa]', origin_jti: 'bia-new-account' } })).json();
     expect(operator).toMatchObject({ status: 'active', factors: { passkeys: 0 } });
   });
 
