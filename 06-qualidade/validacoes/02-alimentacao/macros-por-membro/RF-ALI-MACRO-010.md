@@ -94,6 +94,15 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C07 Piso de segurança | and | unidade | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/RfAliMacro010Test.kt` | Local (JVM, Gradle) | E4 | passou |
 | C08 Falta altura, sexo ou idade | and | unidade | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/RfAliMacro010Test.kt` | Local (JVM, Gradle) | E4 | passou |
 | C09 Dependente | and | unidade | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/RfAliMacro010Test.kt` | Local (JVM, Gradle) | E4 | passou |
+| C01 Perder peso | ios | unidade | `codigo/apps/app-ios/Packages/Features/Foods/Tests/MFPFeatureFoodsTests/RfAliMacro010Tests.swift` | Local (swift test, macOS) | E6 | passou |
+| C02 Usar a sugestão | ios | unidade | `codigo/apps/app-ios/Packages/Features/Foods/Tests/MFPFeatureFoodsTests/RfAliMacro010Tests.swift` | Local (swift test, macOS) | E6 | passou |
+| C03 Objetivo de peso já existe | ios | unidade | `codigo/apps/app-ios/Packages/Features/Foods/Tests/MFPFeatureFoodsTests/RfAliMacro010Tests.swift` | Local (swift test, macOS) | E6 | passou |
+| C04 Gasto em repouso informado (decidido em 2026-12-12, revisão r01 do 02, ALI-P-15) | ios | unidade | `codigo/apps/app-ios/Packages/Features/Foods/Tests/MFPFeatureFoodsTests/RfAliMacro010Tests.swift` | Local (swift test, macOS) | E6 | passou |
+| C05 Ritmos aceitos | ios | unidade | `codigo/apps/app-ios/Packages/Features/Foods/Tests/MFPFeatureFoodsTests/RfAliMacro010Tests.swift` | Local (swift test, macOS) | E6 | passou |
+| C06 Manter o peso | ios | unidade | `codigo/apps/app-ios/Packages/Features/Foods/Tests/MFPFeatureFoodsTests/RfAliMacro010Tests.swift` | Local (swift test, macOS) | E6 | passou |
+| C07 Piso de segurança | ios | unidade | `codigo/apps/app-ios/Packages/Features/Foods/Tests/MFPFeatureFoodsTests/RfAliMacro010Tests.swift` | Local (swift test, macOS) | E6 | passou |
+| C08 Falta altura, sexo ou idade | ios | unidade | `codigo/apps/app-ios/Packages/Features/Foods/Tests/MFPFeatureFoodsTests/RfAliMacro010Tests.swift` | Local (swift test, macOS) | E6 | passou |
+| C09 Dependente | ios | unidade | `codigo/apps/app-ios/Packages/Features/Foods/Tests/MFPFeatureFoodsTests/RfAliMacro010Tests.swift` | Local (swift test, macOS) | E6 | passou |
 
 ## 2. Execuções
 
@@ -106,6 +115,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E3 | 2026-12-25 | `bf91b68ca` | Local (Vitest, nuvem) | passou | PR titsch-guilherme/my-family-pal#707; faixa do gasto em repouso igual à do perfil de saúde (DEC-1951): command-side 414, query-side 340, api-agente 659 e contratos; nenhuma falha |
 | E4 | 2026-12-25 | `99bd39875` | Local (JVM, Gradle) | passou | branch `claude/project-thread-qha5fg` (PR da meta sugerida e do dia a dia no Android); suíte `app-android/unit-jvm` do 02 e capturas do roteiro; anexos em `06-qualidade/auditorias-de-desenvolvimento/02-alimentacao/_local/` |
 | E5 | 2026-12-25 | `e7796bd406` | Local (Vitest e capturas do web, nuvem) | passou | PR titsch-guilherme/my-family-pal#733; a meta do próprio dependente não oferece a sugestão (DIV-1955): foods 229, menu 112, recipes 64, shell 156; telas `meta-nutricional-*` do web de 95,7% a 100% de aderência |
+| E6 | 2026-12-23 | `f66b9ae04` | Local (swift test, macOS) | passou | PR titsch-guilherme/my-family-pal#402; anexos em `06-qualidade/auditorias-de-desenvolvimento/02-alimentacao/_local/` |
 
 ## 3. RNF verificados junto
 

@@ -6,7 +6,13 @@ import com.myfamilypal.core.common.MfpError
 import com.myfamilypal.core.common.MfpResult
 import com.myfamilypal.core.common.code
 import com.myfamilypal.core.navigation.MfpRoute
+import com.myfamilypal.core.navigation.UnitChoice
+import com.myfamilypal.core.navigation.UnitConversion
+import com.myfamilypal.core.navigation.UnitsInUse
 import com.myfamilypal.feature.menu.application.MenuUseCases
+import com.myfamilypal.feature.menu.domain.AmountChange
+import com.myfamilypal.feature.menu.domain.FlexibleAmount
+import com.myfamilypal.feature.menu.domain.FlexibleIngredient
 import com.myfamilypal.feature.menu.domain.Meal
 import com.myfamilypal.feature.menu.domain.MemberRestrictions
 import com.myfamilypal.feature.menu.domain.MenuContext
@@ -372,11 +378,34 @@ class MenuMealViewModel @Inject constructor(useCases: MenuUseCases, changes: Men
         val texts: Map<String, String>,
         val info: RecipeInfo? = null,
         val restrictions: List<MemberRestrictions> = emptyList(),
+        /** What was typed for the flexible ingredients; the others show what the menu has. */
+        val amountTexts: Map<AmountKey, String> = emptyMap(),
     ) {
+        /** What the field of a member's amount shows. */
+        fun amountText(ingredient: FlexibleIngredient, member: FlexibleAmount, us: Boolean): String =
+            amountTexts[AmountKey(ingredient.foodId, member.memberId, us)] ?: MenuFormat.ingredientQuantity(member.amount, ingredient.liquid, us)
+
+        /** The amount in g or mL, `null` when invalid. What was not typed keeps its exact amount: 46.25 g shows as 46 and still adds up as 46.25. */
+        fun amountOf(ingredient: FlexibleIngredient, member: FlexibleAmount, us: Boolean): Double? {
+            val text = amountText(ingredient, member, us)
+            if (text == MenuFormat.ingredientQuantity(member.amount, ingredient.liquid, us)) return member.amount
+            // The limit is what the service stores, in g or mL: 400 oz fits the field and does not fit it.
+            return MenuRules.parseAmount(text)?.let { UnitConversion.toSi(it, MenuFormat.ingredientUnit(ingredient.liquid, us)) }?.takeIf { it <= MenuRules.AMOUNT_MAX }
+        }
+
+        private fun <T> amounts(block: (FlexibleIngredient, FlexibleAmount) -> T?): List<T> =
+            shown.flexibleIngredients.flatMap { i -> i.members.mapNotNull { block(i, it) } }
+
+        fun amountsInvalid(us: Boolean) = amounts { i, m -> m.takeIf { amountOf(i, m, us) == null } }.isNotEmpty()
+        fun changedAmounts(us: Boolean) = amounts { i, m -> amountOf(i, m, us)?.takeIf { it != m.amount }?.let { AmountChange(m.memberId, i.foodId, it) } }
+
         val parsed: Map<String, Double?> get() = texts.mapValues { MenuRules.parseServing(it.value) }
         val invalid get() = parsed.values.any { it == null }
         val changed get() = recipeId != meal.recipeId || context.members.any { m -> parsed[m.memberId]?.let { it != MenuRules.servingOf(meal, m.memberId) } == true }
     }
+
+    /** With the units, so what was typed in grams is never read as ounces when they change. */
+    data class AmountKey(val foodId: String, val memberId: String, val us: Boolean)
 
     /** A recipe that needs a confirmation before it goes into the meal (RF-ALI-CARDAPIO-004 C03, RF-ALI-RESTRICAO-004 C04). */
     data class Confirm(val recipe: RecipeOption, val otherMeals: List<Meal>?, val conflicts: List<MenuRules.Conflict>)
@@ -434,6 +463,11 @@ class MenuMealViewModel @Inject constructor(useCases: MenuUseCases, changes: Men
         _state.value = Load.Ready(s.copy(texts = s.texts + (memberId to text)))
     }
 
+    fun setAmount(foodId: String, memberId: String, us: Boolean, text: String) {
+        val s = current() ?: return
+        _state.value = Load.Ready(s.copy(amountTexts = s.amountTexts + (AmountKey(foodId, memberId, us) to text)))
+    }
+
     fun loadRecipes() {
         val s = current() ?: return
         if (_recipes.value is Load.Ready) return
@@ -472,19 +506,21 @@ class MenuMealViewModel @Inject constructor(useCases: MenuUseCases, changes: Men
 
     private fun use(recipe: RecipeOption, info: RecipeInfo?) {
         val s = current() ?: return
-        val shown = if (recipe.recipeId == s.meal.recipeId) s.meal else s.meal.copy(recipeId = recipe.recipeId, recipeName = recipe.name, perServing = s.meal.perServing.copy(kcal = recipe.kcal), serving = null)
+        val shown = if (recipe.recipeId == s.meal.recipeId) s.meal else s.meal.copy(recipeId = recipe.recipeId, recipeName = recipe.name, perServing = s.meal.perServing.copy(kcal = recipe.kcal), serving = null, flexibleIngredients = emptyList())
         _state.value = Load.Ready(s.copy(recipeId = recipe.recipeId, shown = shown, info = info))
     }
 
     fun save() {
         val s = current() ?: return
-        if (s.invalid) return
+        val us = UnitsInUse.current.food == UnitChoice.Food.Us
+        if (s.invalid || s.amountsInvalid(us)) return
+        val amounts = s.changedAmounts(us)
         // Nothing changed: saving just goes back, as the web.
-        if (!s.changed) {
+        if (!s.changed && amounts.isEmpty()) {
             emit(MenuEffect.Back)
             return
         }
-        run({ useCases.saveMeal(s.context, s.menuId, s.meal, s.recipeId, s.parsed.mapValues { it.value!! }) }) {
+        run({ useCases.saveMeal(s.context, s.menuId, s.meal, s.recipeId, s.parsed.mapValues { it.value!! }, amounts) }) {
             changes.changed(MenuNotice.MealSaved)
             emit(MenuEffect.Back)
         }
