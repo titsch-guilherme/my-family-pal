@@ -53,3 +53,19 @@ As telas do backoffice v1 ainda não foram desenhadas no design system.
 **Alternativos**
 - A1 — Cliente não cadastrado: a autorização recusa (BKO-P-20).
 - A2 — Sessão de 8 horas vencida: o cliente volta ao passo 1.
+
+### FL-BKO-ACESSO-04 — Trocar a passkey perdida
+
+- Ator principal: operador que perdeu o aparelho com a passkey.
+- Requisitos: RF-BKO-ACESSO-008, -004.
+
+**Caminho feliz**
+1. Entra com a senha e o código do aplicativo autenticador.
+2. Em Minha conta, na parte "Passkeys", escolhe "Cadastrar outra passkey" e confirma no aparelho novo, na página do login gerenciado.
+3. Volta a Minha conta, com as duas passkeys na lista.
+4. Remove a antiga e confirma com a passkey nova.
+
+**Alternativos**
+- A1 — Desiste na página do login: volta a Minha conta, e nada muda.
+- A2 — Uma passkey só: não há "Remover"; a tela diz para cadastrar a nova antes.
+- A3 — Perdeu também o autenticador: só um administrador da plataforma redefine o acesso (`RN-BKO-ACESSO-008`).
