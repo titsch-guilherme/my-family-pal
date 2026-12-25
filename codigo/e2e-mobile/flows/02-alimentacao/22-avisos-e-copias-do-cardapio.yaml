@@ -14,8 +14,8 @@ onFlowComplete:
 #   RF-ALI-CARDAPIO-005 · C02 Edição de cardápio aprovado
 #   RF-ALI-CARDAPIO-009 · C04 Vários avisos viram um; C05 Dispensar um aviso; C06 O aviso dispensado volta
 #   RF-ALI-CARDAPIO-010 · C01 Replicar uma refeição; C02 Cópia independente
-# Ficam de fora o CARDAPIO-003 C01 (nada na tela mostra a faixa de 90% a 110%, DIV-1614) e o CARDAPIO-008 C03 (o app
-# ainda não muda de semana ao deslizar).
+# Fica de fora o CARDAPIO-003 C01 (nada na tela mostra a faixa de 90% a 110%, DIV-1614). O CARDAPIO-008 C03 está na
+# jornada 23.
 
 # Pré-voo: duas contas vazias. Marina cria a família, convida o Guilherme e define uma meta que as receitas não alcançam.
 - runScript:

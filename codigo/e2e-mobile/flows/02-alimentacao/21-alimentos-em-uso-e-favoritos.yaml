@@ -14,8 +14,7 @@ onFlowComplete:
 #   RF-ALI-ALIMENTO-004 · C02 Já adicionado
 #   RF-ALI-ALIMENTO-007 · C02 Alimento em uso
 #   RF-ALI-RECEITA-001 · C03 Catálogo vazio
-# Ficam de fora o ALIMENTO-011 C02 (o app ainda não mostra os alimentos em oz e fl oz) e o DIARIO-002 C06 (o app ainda não
-# muda de dia ao deslizar).
+# O ALIMENTO-011 C02 está na jornada 24, e o DIARIO-002 C06, na 23.
 
 # Pré-voo: conta de teste vazia; entra, aceita os termos e cria a família.
 - runScript:
