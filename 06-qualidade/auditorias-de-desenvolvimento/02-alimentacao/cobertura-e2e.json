@@ -1183,7 +1183,8 @@
       "cenario": "C02",
       "titulo": "Já adicionado",
       "plataforma": "and",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "28-alimento-no-cardapio"
     },
     {
       "rf": "RF-ALI-ALIMENTO-004",
