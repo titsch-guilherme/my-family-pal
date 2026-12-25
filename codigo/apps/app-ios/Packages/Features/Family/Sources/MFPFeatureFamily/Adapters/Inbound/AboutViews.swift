@@ -283,12 +283,15 @@ struct AboutLicensesView: View {
                 VStack(spacing: MfpSpace.s3) {
                     ForEach(DataSource.allCases, id: \.self) { source in
                         MfpCard {
-                            Text(source.name).font(MfpFont.title)
-                            Text(source.body)
-                                .font(MfpFont.bodySm).foregroundStyle(MfpColor.textSecondary).mfpLineHeight(1.45, size: 14)
-                            if source.openCopy != nil {
-                                Text(T.aboutOffOpenCopyBody)
+                            // The prototype's 6 pt above each paragraph (`margin-top: 6px`), tighter than the card's gap.
+                            VStack(alignment: .leading, spacing: 6) {
+                                Text(source.name).font(MfpFont.title)
+                                Text(source.body)
                                     .font(MfpFont.bodySm).foregroundStyle(MfpColor.textSecondary).mfpLineHeight(1.45, size: 14)
+                                if source.openCopy != nil {
+                                    Text(T.aboutOffOpenCopyBody)
+                                        .font(MfpFont.bodySm).foregroundStyle(MfpColor.textSecondary).mfpLineHeight(1.45, size: 14)
+                                }
                             }
                             MfpCluster {
                                 MfpButton(T.aboutSourceLink, variant: .text, size: .small, fullWidth: false) { model.open(source.source) }
