@@ -74,7 +74,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E3 | 2026-12-13 | `755b6091` | Local macOS (JVM Gradle, swift test, Vitest) | passou | PR titsch-guilherme/my-family-pal#94; protótipo SobreApp reaprovado na rodada 2026-12-13-r18; anexos em `06-qualidade/auditorias-de-desenvolvimento/01-identidade-e-familia/_local/` |
 | E4 | 2026-12-14 | `b0c67580` | Local macOS (JVM Gradle, swift test, Vitest) | passou | PR titsch-guilherme/my-family-pal#94; camadas dos casos de teste (DEC-263): unitários novos em web, Android e iOS e mockados de tela do iOS com ViewInspector (DEC-291); anexos em `06-qualidade/auditorias-de-desenvolvimento/01-identidade-e-familia/_local/` |
 | E5 | 2026-12-17 | `6d8a8ccd9` | Local macOS: Vitest | passou | PR titsch-guilherme/my-family-pal#256; web: família 158, conta 19 e shell 80 testes; NavigationRail da r15 |
-| E6 | 2026-12-25 | `d603a1994f` | Local (Linux, nuvem): Vitest e JVM Gradle | passou | PR titsch-guilherme/my-family-pal#PRNUM; web: 28 testes do Sobre o app; Android: suíte JVM inteira em `6243567424`, a mesma base antes do PR 662 |
+| E6 | 2026-12-25 | `d603a1994f` | Local (Linux, nuvem): Vitest e JVM Gradle | passou | PR titsch-guilherme/my-family-pal#677; web: 28 testes do Sobre o app; Android: suíte JVM inteira em `6243567424`, a mesma base antes do PR 662 |
 
 ## 3. RNF verificados junto
 
