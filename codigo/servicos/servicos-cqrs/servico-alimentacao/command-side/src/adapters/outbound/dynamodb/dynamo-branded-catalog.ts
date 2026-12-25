@@ -135,7 +135,7 @@ export class CatalogWithBrands<T> implements BaseCatalog<T> {
   }
 }
 
-/** Which item each code belongs to, branded products included. */
+/** Which item each code belongs to, branded products included. One that left the load is out: a family no longer finds it by its code. */
 export class OwnersWithBrands implements Pick<BaseCatalogStore, 'ownersOf'> {
   readonly #base: Pick<BaseCatalogStore, 'ownersOf'>;
   readonly #client: DocumentClientLike;
@@ -151,8 +151,9 @@ export class OwnersWithBrands implements Pick<BaseCatalogStore, 'ownersOf'> {
     const owners = new Map(await this.#base.ownersOf(barcodes));
     // The lengths of one code are one product.
     const ids = [...new Set(barcodes.filter((barcode) => !owners.has(barcode)).map(brandedIdOf))];
-    const found = await Promise.all(ids.map((foodId) => this.#client.send(new GetCommand({ TableName: this.#table, Key: brandedKey(foodId), ProjectionExpression: 'SK' })) as Promise<{ Item?: object } | undefined>));
-    const products = new Set(ids.filter((_, i) => found[i]?.Item));
+    const read = (foodId: string) => new GetCommand({ TableName: this.#table, Key: brandedKey(foodId), ProjectionExpression: 'SK, #d.active', ExpressionAttributeNames: { '#d': 'data' } });
+    const found = (await Promise.all(ids.map((foodId) => this.#client.send(read(foodId))))) as ({ Item?: { data?: { active?: boolean } } } | undefined)[];
+    const products = new Set(ids.filter((_, i) => found[i]?.Item && found[i].Item.data?.active !== false));
     for (const barcode of barcodes) if (!owners.has(barcode) && products.has(brandedIdOf(barcode))) owners.set(barcode, brandedIdOf(barcode));
     return owners;
   }
