@@ -242,7 +242,7 @@ onFlowComplete:
 # O campo diz a medida escolhida: no Android junto do rótulo, no iPhone como valor.
 - tapOn: "Medida: .*|porção padrão"
 - tapOn: "fatia"
-# Medida com quantidade zero é recusada, e nada é gravado (cenário C03 do ALIMENTO-004, ainda sem marca na matriz: r29).
+# Medida com quantidade zero é recusada, e nada é gravado (ALIMENTO-004 C03).
 - runFlow:
     file: ../../subflows/preencher-numero.yaml
     env:
