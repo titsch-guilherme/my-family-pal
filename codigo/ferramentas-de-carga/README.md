@@ -6,6 +6,7 @@ Geradores dos artefatos de carga dos catálogos base (ADR-0074). Cada pasta é u
 |---|---|---|---|
 | Exercícios (ART-EXERCICIOS) | [`exercicios/`](exercicios/) | `servico-saude` e os três apps | Arquivo no git, embutido nos apps e lido pelo serviço (`DEC-550`) |
 | Alimentos (`CATALOG#base`) | [`alimentos/`](alimentos/) | `servico-alimentacao` | Lambda `base-catalog-load`, chamada por um CDK Trigger no deploy (`DEC-540`) |
+| Receitas (`CATALOG#recipes-base`) | [`receitas/`](receitas/) | `servico-alimentacao` | A mesma Lambda `base-catalog-load`, depois dos alimentos (`DEC-1672`) |
 
 ## Alimentos
 
@@ -25,6 +26,23 @@ node codigo/ferramentas-de-carga/alimentos/gerar.ts --do-artefato --versao AAAA-
 ```
 
 `--do-artefato` lê os itens do `artefato/alimentos-base.jsonl.gz` atual e os descartes do `relatorio.md` anterior.
+
+## Receitas
+
+A planilha do responsável fica fora do repositório (`DEC-521`): só o nome genérico do prato, o rendimento e os ingredientes com quantidade entram no artefato.
+
+```bash
+node codigo/ferramentas-de-carga/receitas/gerar.ts --planilha <arquivo .xlsx> --versao AAAA-MM-DD.N
+```
+
+O gerador liga cada ingrediente a um alimento do artefato de alimentos que está no repositório. O que não casa vai para a lista para revisão do `artefato/relatorio.md`, e a receita não entra. Para corrigir, mude um destes arquivos e gere uma versão nova; o artefato não se edita à mão:
+
+| Arquivo em `receitas/` | O que diz |
+|---|---|
+| `pareamentos.json` | Que alimento é cada ingrediente e quanto pesa uma medida (dente, maço, unidade) que o USDA não tem |
+| `pratos.json` | O nome genérico de cada prato em pt-BR e en-US, os nomes que ele tem na planilha e o rendimento, quando a planilha não o dá em porções |
+
+Confira o relatório e rode os testes `rf-ali-receita-011` do `servico-alimentacao`.
 
 ## Exercícios
 

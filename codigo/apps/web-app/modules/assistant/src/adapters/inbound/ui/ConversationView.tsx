@@ -8,6 +8,7 @@ import { useAssistantDependencies } from '../../../di/assistant-dependencies.tsx
 import { canBeRated, hasPhoto, textOf, unsavedProposal, type Choice, type ChoicePart, type Conversation, type Decision, type Feedback, type Message, type NoticePart, type ResultCardPart, type SessionActionPart } from '../../../domain/conversation.ts';
 import type { WorkoutSummary } from '../../../domain/workout.ts';
 import { ConfirmationCard } from './ConfirmationCard.tsx';
+import { DeviceAction } from './DeviceAction.tsx';
 import { Glyph } from './Glyph.tsx';
 import { cardText, count, noticeText, pathOf, statusText } from './labels.ts';
 import { PhotoThumb } from './PhotoThumb.tsx';
@@ -306,15 +307,10 @@ function AssistantMessage({ message, conversation: { deciding, notUndone }, onCh
           break;
         }
         // The workout in progress has one screen, whatever the workout it came from.
-        const openWorkout = part.labelKey === 'assistant.workout.openFull';
-        const path = openWorkout ? sessionPath(coach.current().workout) : part.link && pathOf(part.link);
-        if (!path) break;
+        const path = part.labelKey === 'assistant.workout.openFull' ? sessionPath(coach.current().workout) : part.link && pathOf(part.link);
+        if (part.action === 'open_screen' && !path) break;
         close();
-        blocks.push(
-          <Link key={`open-${index}`} className="mfp-button mfp-button--secondary ast-open" to={path}>
-            {openWorkout ? t.assistant.workout.openFull : part.labelKey === 'assistant.card.viewAllActions' ? t.assistant.card.viewAllActions : t.assistant.card.openOnScreen}
-          </Link>,
-        );
+        blocks.push(<DeviceAction key={`device-${index}`} part={part} path={path} />);
         break;
       }
       case 'attachment':

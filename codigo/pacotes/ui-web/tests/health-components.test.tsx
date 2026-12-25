@@ -12,6 +12,7 @@ import {
   SegmentedControl,
   SetRow,
   SetTable,
+  SetTimer,
   StatGroup,
   StepProgress,
   formatClock,
@@ -137,6 +138,26 @@ describe('RestTimer', () => {
     rerender(<RestTimer label="Descanso acabou" remainingSeconds={0} totalSeconds={60} done />);
     expect(screen.getByRole('status').textContent).toContain('00:00');
     expect(formatClock(125)).toBe('02:05');
+  });
+});
+
+describe('SetTimer', () => {
+  it('mostra o tempo sem anunciar cada segundo, com pausa e cancelar; no preparo, só cancelar', () => {
+    const onTogglePause = vi.fn();
+    const onCancel = vi.fn();
+    const { rerender } = render(
+      <SetTimer label="Série 1 de 3" time="0:18" meta="Alvo: 30 s" fraction={0.6} ariaLabel="Prancha, Série 1 de 3, 0:18" pauseText="Pausar" onTogglePause={onTogglePause} cancelText="Cancelar" onCancel={onCancel} />,
+    );
+    const timer = screen.getByRole('timer', { name: 'Prancha, Série 1 de 3, 0:18' });
+    expect(timer.getAttribute('aria-live')).toBe('off');
+    expect(timer.textContent).toContain('Alvo: 30 s');
+    expect(timer.style.getPropertyValue('--mfp-set-timer-value')).toBe('0.600');
+    fireEvent.click(screen.getByRole('button', { name: 'Pausar' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Cancelar' }));
+    expect([onTogglePause.mock.calls.length, onCancel.mock.calls.length]).toEqual([1, 1]);
+    rerender(<SetTimer label="Prepare-se" time="4" fraction={0} ariaLabel="Prancha, Prepare-se, 4" prepare cancelText="Cancelar" onCancel={onCancel} />);
+    expect(screen.getByRole('timer').className).toBe('mfp-set-timer mfp-set-timer--prep');
+    expect(screen.getAllByRole('button')).toHaveLength(1);
   });
 });
 

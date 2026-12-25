@@ -168,6 +168,12 @@ export interface DocMap {
 export type DocKind = keyof DocMap;
 export type AnyDoc = DocMap[DocKind];
 
+/** Whether an operator blocked an account or a family (RN-BKO-ACAO-003), with a delivery guard of its own. */
+export interface AccessState {
+  readonly blocked: boolean;
+  readonly updatedAt: string;
+}
+
 /** A member as this service knows it, from the identity events (ADR-0086, item 3). */
 export interface DirectoryMember {
   readonly memberId: string;
@@ -178,10 +184,13 @@ export interface DirectoryMember {
   /** Date the member left the family: from then on the rotation goes on without them (RN-TAR-CHORE-015). */
   readonly removedOn?: string;
   readonly updatedAt: string;
+  /** State of the linked account. */
+  readonly access?: AccessState | undefined;
 }
 
 /** Members in the order they joined, which is the order of the family. */
 export interface FamilyDirectory {
   readonly familyId: string;
   readonly members: ReadonlyArray<DirectoryMember>;
+  readonly access?: AccessState | undefined;
 }

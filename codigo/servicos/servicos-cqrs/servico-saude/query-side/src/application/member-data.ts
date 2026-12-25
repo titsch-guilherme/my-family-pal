@@ -5,7 +5,7 @@ import { NotFoundError } from '@mfp/service-kit/errors';
 import { familyMember } from '../domain/access.ts';
 import { compareInstants, localDateOf } from '../domain/local-date.ts';
 import type { Plan } from '../domain/model.ts';
-import { isOpen, type Viewer } from '../domain/reveal.ts';
+import { hiddenFrom, isOpen, type Viewer } from '../domain/reveal.ts';
 import { byAssessmentRecency, goalProgress } from '../domain/views.ts';
 import type { Clock, ReadModelRepository } from '../ports/read-model.ts';
 
@@ -58,7 +58,7 @@ export const createMemberDataQuery = (read: ReadModelRepository, clock: Clock) =
     const now = clock.now();
     const open = isOpen(await read.getReveal(familyId, memberId, viewer.operatorId), viewer, now);
     const values = open ? await summary(familyId, memberId, now, timeZone) : undefined;
-    const hidden = { hidden: true, ...(viewer.mayReveal ? { reveal: { command: 'CMD-AdminRevealSensitiveData', memberId } } : {}) };
+    const hidden = hiddenFrom(viewer, memberId);
     return { module: 'health' as const, items: KEYS.map((key) => ({ key, sensitive: true, value: values ? values[key] : hidden })) };
   };
 };

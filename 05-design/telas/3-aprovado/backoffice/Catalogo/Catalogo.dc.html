@@ -36,7 +36,7 @@
       <sc-if value="{{narrow}}"><div class="mfp-banner mfp-banner--warning bko-narrow"><svg class="mfp-banner__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 3 2 21h20zM12 10v4M12 17h.01"></path></svg><div class="mfp-banner__content"><p class="mfp-banner__title">Tela estreita</p><p class="mfp-banner__body">O backoffice foi feito para telas a partir de 1024 px. Abaixo disso as tabelas rolam na horizontal.</p></div></div></sc-if>
       <header class="bko-head"><div><p class="mfp-top-bar__overline">Catálogo base de alimentos · 8.412 itens</p><h1 class="mfp-text-h1">Catálogo</h1></div>
         <div class="bko-row"><sc-if value="{{showItens}}"><button type="button" class="mfp-button mfp-button--text">Exportar resultado</button></sc-if><sc-if value="{{canEdit}}"><a class="mfp-button mfp-button--outline" href="../Lotes/Lotes.dc.html?state=enviar">Enviar lote</a></sc-if></div></header>
-      <div class="mfp-tabs" role="tablist"><button type="button" class="mfp-tabs__tab" role="tab" aria-selected="{{tabItens}}" onClick="{{toLista}}">Itens</button><button type="button" class="mfp-tabs__tab" role="tab" aria-selected="{{tabSug}}" onClick="{{toSug}}">Sugestões das famílias <span class="mfp-badge mfp-badge--info">3</span></button></div>
+      <div class="mfp-tabs" role="tablist"><button type="button" class="mfp-tabs__tab" role="tab" aria-selected="{{tabItens}}" onClick="{{toLista}}">Itens</button><button type="button" class="mfp-tabs__tab" role="tab" aria-selected="{{tabSug}}" onClick="{{toSug}}">Sugestões das famílias <span class="mfp-badge mfp-badge--info">2</span></button></div>
       <sc-if value="{{showItens}}">
       <div class="bko-row" style="max-width:900px">
         <div class="mfp-field" style="flex:1"><label class="mfp-field__label" for="cq">Nome, marca, código de barras ou id</label><input class="mfp-field__input" id="cq" type="search" value="arroz"></div>
@@ -47,15 +47,15 @@
           <div class="mfp-data-table__wrap"><table class="mfp-data-table">
             <caption>124 itens para "arroz"</caption>
             <thead><tr><th scope="col">Item</th><th scope="col">Categoria</th><th scope="col">Origem</th><th scope="col" class="mfp-data-table__num">kcal/100 g</th><th scope="col">Situação</th></tr></thead>
-            <tbody><sc-for list="{{rows}}" as="r"><tr aria-selected="{{r.sel}}"><td><button type="button" class="mfp-button mfp-button--text mfp-button--sm" style="padding:0" onClick="{{r.pick}}">{{r.nome}}</button><br><span class="mfp-data-table__muted">{{r.sub}}</span></td><td>{{r.cat}}</td><td>{{r.orig}}</td><td class="mfp-data-table__num">{{r.kcal}}</td><td><span class="{{r.badge}}">{{r.sit}}</span></td></tr></sc-for></tbody>
+            <tbody><sc-for list="{{rows}}" as="r"><tr aria-selected="{{r.sel}}"><td><button type="button" class="mfp-button mfp-button--text mfp-button--sm" style="padding:0;text-align:left" onClick="{{r.pick}}">{{r.nome}}</button><br><span class="mfp-data-table__muted">{{r.sub}}</span></td><td>{{r.cat}}</td><td>{{r.orig}}</td><td class="mfp-data-table__num">{{r.kcal}}</td><td><span class="{{r.badge}}">{{r.sit}}</span></td></tr></sc-for></tbody>
           </table></div>
           <div class="mfp-data-table__footer"><span>Página 1 de 3 · 50 por página</span><div class="bko-row"><button type="button" class="mfp-button mfp-button--text mfp-button--sm" disabled>Página anterior</button><button type="button" class="mfp-button mfp-button--text mfp-button--sm">Próxima página</button></div></div>
         </div>
         <div class="bko-col">
           <section class="mfp-card">
             <div class="bko-row" style="justify-content:space-between"><h2 class="mfp-card__title">Arroz branco cozido</h2><sc-if value="{{selo}}"><span class="mfp-badge mfp-badge--success">Verificado</span></sc-if></div>
-            <p class="mfp-text-caption mfp-text-secondary">ali_00231 · USDA · versão 4</p>
-            <sc-if value="{{viewItem}}"><dl class="bko-facts"><dt>Energia</dt><dd>128 kcal / 100 g</dd><dt>Proteína</dt><dd>2,5 g</dd><dt>Carboidrato</dt><dd>28,1 g</dd><dt>Gordura</dt><dd>0,3 g</dd><dt>Porção</dt><dd>1 colher de servir (45 g)</dd><dt>Última alteração</dt><dd>10/12/2026, 15:00</dd></dl>
+            <p class="mfp-text-caption mfp-text-secondary">ali_00231 · USDA · versão {{versao}}</p>
+            <sc-if value="{{viewItem}}"><dl class="bko-facts"><dt>Energia</dt><dd>128 kcal / 100 g</dd><dt>Proteína</dt><dd>{{proteina}}</dd><dt>Carboidrato</dt><dd>28,1 g</dd><dt>Gordura</dt><dd>0,3 g</dd><dt>Porção</dt><dd>1 colher de servir (45 g)</dd><dt>Última alteração</dt><dd>{{alterado}}</dd></dl>
               <sc-if value="{{canEdit}}"><div class="mfp-card__actions"><button type="button" class="mfp-button mfp-button--outline" onClick="{{toEditar}}">Corrigir</button><button type="button" class="mfp-button mfp-button--text" onClick="{{toDesativar}}">Desativar</button></div></sc-if></sc-if>
             <sc-if value="{{s.editar}}">
               <div class="bko-col" style="margin-top:12px">
@@ -72,7 +72,7 @@
           </section>
           <section class="mfp-card"><h2 class="mfp-card__title">Histórico do item</h2>
             <div class="mfp-data-table__wrap" style="margin-top:8px"><table class="mfp-data-table mfp-data-table--compact"><thead><tr><th scope="col">Versão</th><th scope="col">Mudança</th><th scope="col">Por</th></tr></thead><tbody>
-              <sc-if value="{{s.salvo}}"><tr><td>5</td><td>Proteína <span class="mfp-data-table__diff-old">2,5</span> → <span class="mfp-data-table__diff-new">2,7</span><br><span class="mfp-data-table__muted">Correção pela tabela TACO, sugestão de família</span></td><td>Caio<br><span class="mfp-data-table__muted">13/12, 11:30 · web</span></td></tr></sc-if>
+              <sc-if value="{{s.salvo}}"><tr><td>5</td><td>Proteína <span class="mfp-data-table__diff-old">2,5</span> → <span class="mfp-data-table__diff-new">2,7</span><br>Selo "Verificado" retirado<br><span class="mfp-data-table__muted">Correção pela tabela TACO, sugestão de família</span></td><td>Caio<br><span class="mfp-data-table__muted">13/12, 11:30 · web</span></td></tr></sc-if>
               <tr><td>4</td><td>Selo "Verificado"<br><span class="mfp-data-table__muted">Conferência dos cereais</span></td><td>Caio<br><span class="mfp-data-table__muted">10/12, 15:00 · API · lote L-0042</span></td></tr><tr><td>3</td><td>Porção "colher de servir"<br><span class="mfp-data-table__muted">Medida que faltava</span></td><td>Caio<br><span class="mfp-data-table__muted">10/12, 14:20 · web</span></td></tr><tr><td>1</td><td>Importado do USDA</td><td>sistema<br><span class="mfp-data-table__muted">01/12, 09:00</span></td></tr>
             </tbody></table></div>
           </section>
@@ -153,13 +153,13 @@ class Component extends DCLogic {
     const papelEf = s.leitura ? 'leitura' : (q.get('papel') || 'curador');
     const ok = 'mfp-badge mfp-badge--success', neu = 'mfp-badge', off = 'mfp-badge mfp-badge--warning';
     const rows = [
-      ['Arroz branco cozido', 'ali_00231 · por 100 g', 'Cereais', 'USDA', '128', s.salvo ? 'Ativo' : 'Verificado', s.salvo ? neu : ok, true],
-      ['Arroz integral cozido', 'ali_00232', 'Cereais', 'USDA', '124', 'Ativo', neu, false],
-      ['Arroz parboilizado Tio João', '7893500018469', 'Cereais', 'Open Food Facts', '352', 'Ativo', neu, false],
-      ['Arroz doce', 'ali_05510', 'Sobremesas', 'Equipe', '160', 'Desativado', off, false]
+      ['Arroz branco cozido', 'ali_00231 · por 100 g', 'Grãos e cereais', 'USDA', '128', s.salvo ? 'Ativo' : 'Verificado', s.salvo ? neu : ok, true],
+      ['Arroz integral cozido', 'ali_00232', 'Grãos e cereais', 'USDA', '124', 'Ativo', neu, false],
+      ['Arroz parboilizado Tio João', '7893500018469', 'Grãos e cereais', 'Open Food Facts', '352', 'Ativo', neu, false],
+      ['Arroz doce', 'ali_05510', 'Doces e sobremesas', 'Equipe', '160', 'Desativado', off, false]
     ].map(([nome, sub, cat, orig, kcal, sit, badge, sel]) => ({ nome, sub, cat, orig, kcal, sit, badge, sel: String(sel), pick: go('lista') }));
     const v = { rows, nav: B.nav('catalogo', papelEf), op: B.op(papelEf), canEdit: papelEf === 'admin' || papelEf === 'curador',
-      showItens: !sug, showSug: sug, viewItem: !s.editar, selo: !s.salvo, tabItens: String(!sug), tabSug: String(sug), toDesativar: go('desativar'), toRecusar: go('recusar'),
+      showItens: !sug, showSug: sug, viewItem: !s.editar, versao: s.salvo ? 5 : 4, proteina: s.salvo ? '2,7 g' : '2,5 g', alterado: s.salvo ? '13/12/2026, 11:30' : '10/12/2026, 15:00', selo: !s.salvo, tabItens: String(!sug), tabSug: String(sug), toDesativar: go('desativar'), toRecusar: go('recusar'),
       toLista: go('lista'), toSug: go('sugestoes'), toEditar: go('editar'), toItem: go('lista'), toSalvo: go('salvo') };
     return Object.assign({
       theme, themes: B.themes(this, theme), sizes: B.sizes(), nav: B.nav('catalogo', papel), op: B.op(papel),
