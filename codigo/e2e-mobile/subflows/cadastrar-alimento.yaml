@@ -3,6 +3,9 @@ name: "cadastrar um alimento da família"
 ---
 # Da lista de Alimentos: cadastra com os valores por 100 g ou, com LIQUIDO "sim", por 100 mL, e volta à lista.
 # env: NOME, KCAL, CARBOIDRATO, PROTEINA, GORDURA e LIQUIDO ("sim" ou ausente).
+- extendedWaitUntil:
+    visible: "Adicionar"
+    timeout: 30000
 - tapOn: "Adicionar"
 - extendedWaitUntil:
     visible: "Cadastrar alimento"

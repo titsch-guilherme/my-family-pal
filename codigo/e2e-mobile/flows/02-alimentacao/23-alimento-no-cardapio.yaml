@@ -41,6 +41,9 @@ onFlowComplete:
     timeout: 30000
 
 # A bebida: uma xícara de 200 g, pelo rótulo.
+- extendedWaitUntil:
+    visible: "Adicionar"
+    timeout: 30000
 - tapOn: "Adicionar"
 - extendedWaitUntil:
     visible: "Cadastrar alimento"
