@@ -53,6 +53,10 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C01 Alteração | and | unidade | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/RfAliMacro004Test.kt` | Local (JVM, Gradle) | E2 | passou |
 | C01 Alteração | ios | unidade | `codigo/apps/app-ios/Packages/Features/Foods/Tests/MFPFeatureFoodsTests/RfAliMacro004Tests.swift` | Local (swift test, macOS) | E2 | passou |
 | C01 Alteração | web | unidade | `codigo/apps/web-app/modules/foods/tests/rf-ali-macro.test.tsx` | Local (Vitest) | E2 | passou |
+| C02 Rascunho avisa que a meta mudou | ali | — | N/A — sem código ainda: o teste entra no PR da plataforma que implementar | — | — | — |
+| C02 Rascunho avisa que a meta mudou | and | — | N/A — sem código ainda: o teste entra no PR da plataforma que implementar | — | — | — |
+| C02 Rascunho avisa que a meta mudou | ios | — | N/A — sem código ainda: o teste entra no PR da plataforma que implementar | — | — | — |
+| C02 Rascunho avisa que a meta mudou | web | — | N/A — sem código ainda: o teste entra no PR da plataforma que implementar | — | — | — |
 
 ## 2. Execuções
 
