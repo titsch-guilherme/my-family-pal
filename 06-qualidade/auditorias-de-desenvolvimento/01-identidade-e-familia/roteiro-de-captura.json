@@ -157,9 +157,11 @@
         "RF-IDF-SOBRE-001:C02",
         "RF-IDF-SOBRE-002:C01",
         "RF-IDF-SOBRE-002:C03",
-        "RF-IDF-SOBRE-003:C01"
+        "RF-IDF-SOBRE-003:C01",
+        "RF-IDF-SOBRE-003:C02",
+        "RF-IDF-SOBRE-003:C06"
       ],
-      "descricao": "Sobre o app: logotipo, nome, versão e os quatro itens, com a versão aceita dos termos e da política",
+      "descricao": "Sobre o app: logotipo, nome, versão e os quatro itens, com a versão aceita dos termos e da política; os Termos abrem no navegador a partir daqui, e uma versão nova ainda não aceita não muda a versão mostrada",
       "plataformas": [
         "web",
         "and",

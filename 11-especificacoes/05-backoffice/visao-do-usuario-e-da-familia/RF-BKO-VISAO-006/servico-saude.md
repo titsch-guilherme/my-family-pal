@@ -1,6 +1,6 @@
 ---
 id: ESP-RF-BKO-VISAO-006-servico-saude
-status: em implementação   # a fazer | em implementação | implementada | a atualizar | obsoleta
+status: a fazer   # a fazer | em implementação | implementada | a atualizar | obsoleta
 prontidao: pronta   # gerado
 responsavel: 
 rf: RF-BKO-VISAO-006
@@ -99,6 +99,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | Data | Evento | Detalhe |
 |---|---|---|
 | 2026-12-23 | criada | gerada a partir do RF aprovado |
-| 2026-12-24 | status a fazer → em implementação |  |
-| 2026-12-24 | base alterada; status em implementação → a atualizar | Contrato `codigo/contratos/family/admin/queries/AdminGetFamilyTimeline.v1.json` (a709b42f→d2f18294) |
-| 2026-12-24 | status a atualizar → em implementação |  |
+| 2026-12-24 | base alterada | Contrato `codigo/contratos/family/admin/queries/AdminGetFamilyTimeline.v1.json` (a709b42f→d2f18294) |

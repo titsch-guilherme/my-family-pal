@@ -109,7 +109,7 @@
             <div class="mfp-data-table__wrap"><table class="mfp-data-table mfp-data-table--compact">
               <thead><tr><th scope="col">Módulo</th><th scope="col">Dado</th><th scope="col">Valor</th></tr></thead>
               <tbody>
-                <sc-for list="{{dados}}" as="d"><tr><td>{{d.mod}}</td><td>{{d.k}}</td><td><sc-if value="{{d.oculto}}"><span class="bko-hidden"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 3l18 18M10.6 6.1A9.7 9.7 0 0 1 12 6c5 0 9 6 9 6a17 17 0 0 1-3.2 3.7M6.6 6.6C4.3 8.1 3 12 3 12s4 6 9 6c1.6 0 3-.4 4.3-1.1"></path></svg> Oculto</span></sc-if><sc-if value="{{d.visivel}}">{{d.v}}</sc-if></td></tr></sc-for>
+                <sc-for list="{{dados}}" as="d"><tr><td>{{d.mod}}</td><td>{{d.k}}</td><td><sc-if value="{{d.oculto}}"><span class="bko-hidden"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 3l18 18M10.6 6.1A9.7 9.7 0 0 1 12 6c5 0 9 6 9 6a17 17 0 0 1-3.2 3.7M6.6 6.6C4.3 8.1 3 12 3 12s4 6 9 6c1.6 0 3-.4 4.3-1.1"></path></svg> Dado de saúde escondido</span></sc-if><sc-if value="{{d.visivel}}">{{d.v}}</sc-if></td></tr></sc-for>
               </tbody>
             </table></div>
             <div class="mfp-card__actions">
@@ -131,7 +131,8 @@
             <sc-if value="{{isAdmin}}"><div class="mfp-card__actions"><button type="button" class="mfp-button mfp-button--outline" onClick="{{askExc}}">{{uso.acao}}</button><sc-if value="{{semPausa}}"><button type="button" class="mfp-button mfp-button--outline" onClick="{{askPausa}}">Pausar</button></sc-if><sc-if value="{{pausa.ativa}}"><button type="button" class="mfp-button mfp-button--outline" onClick="{{askRetomar}}">Retomar</button></sc-if></div></sc-if>
           </section>
           <section class="mfp-card"><h2 class="mfp-card__title">Linha do tempo</h2>
-            <ul class="mfp-text-body-sm" style="margin:8px 0 0;padding-left:18px;display:flex;flex-direction:column;gap:6px"><li>hoje, 10:42 · Bia abriu a ficha (caso 4821)</li><li>12/12 · Guilherme convidou Pedro</li><li>05/12 · Convite de Ana expirou</li><li>03/12 · Marina entrou por convite</li><li>02/12 · Guilherme criou a família</li></ul>
+            <div class="mfp-field" style="margin-top:12px"><label class="mfp-field__label" for="lt-t">Mostrar</label><select class="mfp-field__input" id="lt-t" value="{{tipo}}" onChange="{{onTipo}}"><sc-for list="{{tipos}}" as="o"><option value="{{o.id}}">{{o.label}}</option></sc-for></select></div>
+            <ul class="mfp-text-body-sm" style="margin:12px 0 0;padding-left:18px;display:flex;flex-direction:column;gap:8px"><sc-for list="{{eventos}}" as="e"><li>{{e.fato}}<div class="mfp-data-table__muted">{{e.quando}} · <sc-if value="{{e.equipe}}"><span class="mfp-badge mfp-badge--info">Equipe My Family Pal</span></sc-if><sc-if value="{{e.pessoa}}">{{e.quem}}</sc-if></div><sc-if value="{{e.motivo}}"><div class="mfp-data-table__muted">Motivo: {{e.motivo}}</div></sc-if></li></sc-for></ul>
           </section>
         </div>
       </div>
@@ -153,7 +154,8 @@
       <section class="mfp-dialog" role="dialog" aria-modal="true" aria-labelledby="rv-t">
         <h2 class="mfp-dialog__title" id="rv-t">Revelar dados sensíveis de {{sel.nome}}?</h2>
         <p class="mfp-dialog__body">Metas, restrições, diário, treinos, objetivos e progresso ficam visíveis por 30 minutos, só para você. A revelação entra na trilha com o motivo{{sel.depTxt}}.</p>
-        <div class="mfp-field"><label class="mfp-field__label" for="rv-m">Motivo</label><select class="mfp-field__input" id="rv-m"><option>Caso 4821: meta de proteína errada no app</option><option>Pedido do titular</option><option>Outro</option></select></div>
+        <div class="mfp-field"><label class="mfp-field__label" for="rv-k">Tipo de motivo</label><select class="mfp-field__input" id="rv-k"><option>Atendimento</option><option>Privacidade</option><option>Abuso</option><option>Correção de dados</option><option>Outro</option></select></div>
+        <div class="mfp-field"><label class="mfp-field__label" for="rv-m">Motivo</label><input class="mfp-field__input" id="rv-m" maxlength="200" value="Caso 4821"></div>
         <div class="mfp-dialog__actions"><button type="button" class="mfp-button mfp-button--text" onClick="{{toMembro}}">Cancelar</button><button type="button" class="mfp-button mfp-button--primary" onClick="{{doReveal}}">Revelar por 30 min</button></div>
       </section></div>
   </sc-if>
@@ -253,17 +255,33 @@ class Component extends DCLogic {
     const selId = lia ? 'lia' : 'marina';
     const members = M.map(([id, nome, sub, p, sit, badge, ultimo]) => ({ nome, sub, papel: p, sit, badge, ultimo, acao: '', sel: String(id === selId), pick: go(id === 'lia' ? 'dependente' : 'membro') }));
     const rev = s.revelado;
-    const D = lia ? [
-      ['Alimentação', 'Cardápio da semana', '7 de 7 dias montados', false], ['Alimentação', 'Restrições', 'Sem lactose', true], ['Alimentação', 'Meta diária de energia', '1.600 kcal', true],
-      ['Saúde', 'Treinos', 'Natação · 2 por semana', true], ['Saúde', 'Objetivo', 'Sem objetivo', true]
-    ] : [
-      ['Alimentação', 'Cardápio da semana', '6 de 7 dias montados', false], ['Alimentação', 'Receitas da família', '14 receitas', false], ['Alimentação', 'Meta diária de proteína', '110 g', true],
-      ['Alimentação', 'Restrições', 'Nenhuma', true], ['Alimentação', 'Diário de hoje', '3 registros · 1.240 kcal', true],
-      ['Saúde', 'Plano de treino', 'Força A/B · 3 por semana', true], ['Saúde', 'Objetivo', 'Correr 10 km até março', true], ['Saúde', 'Última medida', '64,2 kg em 10/12', true]
+    const familia = [
+      ['Alimentação', 'Cardápio da semana', '6 de 7 dias montados · Aprovado', false], ['Alimentação', 'Cardápios anteriores', '2', false],
+      ['Alimentação', 'Receitas da família', '14 receitas', false], ['Alimentação', 'Alimentos próprios', '9', false]
     ];
+    const D = familia.concat(lia ? [
+      ['Alimentação', 'Meta diária de energia', '1.600 kcal', true], ['Alimentação', 'Meta diária de proteína', 'Sem meta', true],
+      ['Alimentação', 'Restrições', 'Intolerância à lactose', true], ['Alimentação', 'Diário de hoje', '2 registros · 620 kcal', true],
+      ['Saúde', 'Plano de treino', 'Natação · 2 por semana', true], ['Saúde', 'Treinos', '1', true], ['Saúde', 'Treinos feitos em 30 dias', '8 · mais recente em 11/12/2026', true],
+      ['Saúde', 'Objetivo', 'Sem objetivo', true], ['Saúde', 'Última medida', '—', true], ['Saúde', 'Avaliações corporais', '0', true]
+    ] : [
+      ['Alimentação', 'Meta diária de energia', '1.800 kcal', true], ['Alimentação', 'Meta diária de proteína', '110 g', true],
+      ['Alimentação', 'Restrições', 'Nenhuma', true], ['Alimentação', 'Diário de hoje', '3 registros · 1.240 kcal', true],
+      ['Saúde', 'Plano de treino', 'Força A/B · 3 por semana', true], ['Saúde', 'Treinos', '2', true], ['Saúde', 'Treinos feitos em 30 dias', '9 · mais recente em 12/12/2026', true],
+      ['Saúde', 'Objetivo', 'Correr 10 km até março', true], ['Saúde', 'Última medida', 'Peso: 64,2 kg em 10/12/2026', true], ['Saúde', 'Avaliações corporais', '1 · mais recente em 10/12/2026', true]
+    ]);
     const dados = D.map(([mod, k, val, sens]) => ({ mod, k, v: val, oculto: sens && !rev, visivel: !sens || rev }));
     const comExc = s.comExcecao;
-    const v = { aberta: !s.motivo, open, ask, done, cancel: go('ficha'), members, dados,
+    const tipo = st.tipo || 'tudo';
+    const eventos = [
+      ['conta', 'Entrou na conta', 'hoje, 09:58', 'Marina'], ['equipe conta', 'Sessões encerradas', 'hoje, 09:40', '', 'Caso 4821'],
+      ['alimentacao', 'Cardápio aprovado', '13/12/2026, 18:20', 'Guilherme'], ['alimentacao', 'Meta de macros alterada', '12/12/2026, 21:05', 'Marina'],
+      ['conta', 'Convite criado: Pedro', '12/12/2026, 19:10', 'Guilherme'], ['saude', 'Treino criado', '05/12/2026, 19:30', 'Marina, pelo assistente'],
+      ['conta', 'Convite expirado: Ana', '05/12/2026, 12:00', 'Sistema'], ['familia', 'Membro entrou', '03/12/2026, 18:02', 'Marina'],
+      ['familia', 'Dependente adicionado: Lia', '02/12/2026, 18:30', 'Guilherme'], ['familia', 'Família criada', '02/12/2026, 18:00', 'Guilherme']
+    ].filter(([t]) => tipo === 'tudo' || t.split(' ').includes(tipo)).map(([, fato, quando, quem, motivo]) => ({ fato, quando, quem, motivo: motivo || '', equipe: !quem, pessoa: !!quem }));
+    const tipos = [['tudo', 'Tudo'], ['conta', 'Conta e acesso'], ['familia', 'Família'], ['alimentacao', 'Alimentação'], ['saude', 'Saúde'], ['equipe', 'Equipe']].map(([id, label]) => ({ id, label }));
+    const v = { aberta: !s.motivo, tipo, tipos, eventos, onTipo: (e) => set({ tipo: e.target.value }), open, ask, done, cancel: go('ficha'), members, dados,
       nav: B.nav('busca', papelEf), op: B.op(papelEf),
       canAct: papelEf === 'admin' || papelEf === 'suporte', isAdmin: papelEf === 'admin',
       canReveal: (papelEf === 'admin' || papelEf === 'suporte') && !rev,

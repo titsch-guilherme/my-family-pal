@@ -303,6 +303,128 @@
       "decisao": "DEC-212",
       "gatilho": "início do módulo 07-inicio",
       "motivo": "A captura do InicioDependente segue adiada como na DEC-020; o item \"Sobre o app\" é o mesmo componente da tela Família, provada no estado `admin`."
+    },
+    {
+      "rf": "RF-IDF-SENHA-002",
+      "telas": [
+        "LoginComSenha"
+      ],
+      "verificacoes": [
+        "visual",
+        "design"
+      ],
+      "decisao": "DEC-1662",
+      "gatilho": "quando a tabela de casos de teste do RF pedir captura nesta tela",
+      "motivo": "A captura do RF é a da tela CodigoEmail; nesta, a tabela de casos de teste aprovada pede só teste (a revisar)."
+    },
+    {
+      "rf": "RF-IDF-SENHA-003",
+      "telas": [
+        "AceitarConvite",
+        "Login"
+      ],
+      "verificacoes": [
+        "visual",
+        "design"
+      ],
+      "decisao": "DEC-1662",
+      "gatilho": "quando a tabela de casos de teste do RF pedir captura nesta tela",
+      "motivo": "A captura do RF é a da tela LoginComSenha; nestas, a tabela de casos de teste aprovada pede só teste (a revisar)."
+    },
+    {
+      "rf": "RF-IDF-SENHA-004",
+      "telas": [
+        "LoginComSenha",
+        "Login"
+      ],
+      "verificacoes": [
+        "visual",
+        "design"
+      ],
+      "decisao": "DEC-1662",
+      "gatilho": "quando a tabela de casos de teste do RF pedir captura nesta tela",
+      "motivo": "A captura do RF é a da tela CodigoEmail; nestas, a tabela de casos de teste aprovada pede só teste (a revisar)."
+    },
+    {
+      "rf": "RF-IDF-SENHA-005",
+      "telas": [
+        "CodigoEmail",
+        "TrocarSenha"
+      ],
+      "verificacoes": [
+        "visual",
+        "design"
+      ],
+      "decisao": "DEC-1662",
+      "gatilho": "quando a tabela de casos de teste do RF pedir captura nesta tela",
+      "motivo": "A captura do RF é a da tela CriarConta; nesta, a tabela de casos de teste aprovada pede só teste (a revisar)."
+    },
+    {
+      "rf": "RF-IDF-SENHA-006",
+      "telas": [
+        "CodigoEmail",
+        "Login"
+      ],
+      "verificacoes": [
+        "visual",
+        "design"
+      ],
+      "decisao": "DEC-1662",
+      "gatilho": "quando a tabela de casos de teste do RF pedir captura nesta tela",
+      "motivo": "A captura do RF é a da tela LoginComSenha; nestas, a tabela de casos de teste aprovada pede só teste (a revisar)."
+    },
+    {
+      "rf": "RF-IDF-SENHA-009",
+      "telas": [
+        "CriarConta",
+        "Login"
+      ],
+      "verificacoes": [
+        "visual",
+        "design"
+      ],
+      "decisao": "DEC-1662",
+      "gatilho": "quando a tabela de casos de teste do RF pedir captura nesta tela",
+      "motivo": "A captura do RF é a da tela LoginComSenha; nestas, a tabela de casos de teste aprovada pede só teste (a revisar)."
+    },
+    {
+      "rf": "RF-IDF-MEMBRO-011",
+      "telas": [
+        "InicioDependente"
+      ],
+      "verificacoes": [
+        "visual",
+        "design"
+      ],
+      "decisao": "DEC-1662",
+      "gatilho": "quando a tabela de casos de teste do RF pedir captura nesta tela",
+      "motivo": "A captura do RF é a da tela Preferencias; nesta, a tabela de casos de teste aprovada pede só teste (a revisar)."
+    },
+    {
+      "rf": "RF-IDF-SENHA-001",
+      "telas": [
+        "Login"
+      ],
+      "verificacoes": [
+        "visual",
+        "design"
+      ],
+      "decisao": "DEC-1662",
+      "gatilho": "quando a tabela de casos de teste do RF pedir captura nesta tela",
+      "motivo": "A captura do RF é a da tela CriarConta; nesta, a tabela de casos de teste aprovada pede só teste (a revisar)."
+    },
+    {
+      "rf": "RF-IDF-TESTE-002",
+      "telas": [
+        "Login"
+      ],
+      "verificacoes": [
+        "visual",
+        "design"
+      ],
+      "decisao": "DEC-1662",
+      "gatilho": "quando a tabela de casos de teste do RF pedir captura nesta tela",
+      "motivo": "A captura do RF é a da tela LoginComSenha; nesta, a tabela de casos de teste aprovada pede só teste (a revisar)."
     }
   ],
   "contrato": "family",
@@ -377,37 +499,26 @@
       "motivo": "Prova que a tela não aparece: não há estado próprio. Provado por teste, sem estado próprio no protótipo (tabela de casos de teste do RF, r33)."
     },
     {
-      "rf": "RF-IDF-SOBRE-001",
-      "criterios": [
-        "C04"
-      ],
-      "motivo": "Item visível com a lista carregando ou sem conexão: o protótipo Família não tem esses estados com o item; Provado por teste de unidade ou de componente, sem estado próprio no protótipo (DEC-210)."
-    },
-    {
       "rf": "RF-IDF-SOBRE-002",
       "criterios": [
-        "C02",
-        "C04"
+        "C02"
       ],
-      "motivo": "Origem da versão no web-app e abertura sem conexão não mudam o desenho do estado `inicio`; Provado por teste de unidade ou de componente, sem estado próprio no protótipo (DEC-210)."
+      "motivo": "A origem da versão no web-app não muda o desenho do estado `inicio`; Provado por teste de unidade ou de componente, sem estado próprio no protótipo (DEC-210)."
     },
     {
       "rf": "RF-IDF-SOBRE-003",
       "criterios": [
-        "C02",
         "C03",
-        "C04",
-        "C06"
+        "C04"
       ],
-      "motivo": "Endereço aberto (ambiente e idioma) e o aceite de RF-IDF-AUTH-011 acontecem fora da tela Sobre o app (navegador do sistema, tela Termos); Provado por teste de unidade ou de componente, sem estado próprio no protótipo (DEC-210)."
+      "motivo": "Endereço aberto (ambiente e idioma) aparece fora da tela Sobre o app (navegador do sistema); Provado por teste de unidade ou de componente, sem estado próprio no protótipo (DEC-210)."
     },
     {
       "rf": "RF-IDF-SOBRE-004",
       "criterios": [
-        "C04",
-        "C05"
+        "C04"
       ],
-      "motivo": "Lista gerada no build (ADR-0068) e abertura sem conexão: provados pelo gerador e por teste; o desenho é o do estado `licencas`. Provado por teste de unidade ou de componente, sem estado próprio no protótipo (DEC-210)."
+      "motivo": "Lista gerada no build (ADR-0068): provada pelo gerador e por teste; o desenho é o do estado `licencas`. Provado por teste de unidade ou de componente, sem estado próprio no protótipo (DEC-210)."
     },
     {
       "rf": "RF-IDF-SOBRE-005",
@@ -1044,6 +1155,26 @@
         "trocada"
       ],
       "motivo": "Nenhum cenário da tabela de casos de teste aprovada pede captura destes estados: a prova é o teste na camada declarada. O desenho deles segue conferido pela auditoria do protótipo (DEC-1661, a revisar)."
+    },
+    {
+      "tela": "InicioDependente",
+      "estados": [
+        "familia",
+        "semPermissao"
+      ],
+      "motivo": "Nenhum cenário da tabela de casos de teste aprovada pede captura destes estados: a prova é o teste na camada declarada (DEC-1662, a revisar)."
     }
-  ]
+  ],
+  "auditoria_prototipo": {
+    "aceitos": [
+      {
+        "tela": "Login",
+        "estado": "comFamilia",
+        "checagem": "estado",
+        "contem": "desenha o mesmo",
+        "motivo": "A tela é a mesma de propósito: o estado só muda para onde o botão leva (Início, em vez dos Termos).",
+        "decisao": "DEC-1662"
+      }
+    ]
+  }
 }

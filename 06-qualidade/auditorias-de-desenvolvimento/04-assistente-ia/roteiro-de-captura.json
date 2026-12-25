@@ -2187,7 +2187,18 @@
     "ios"
    ],
    "web": {
-    "rota": "assistant",
+    "rota": "assistant?state=ditando",
+    "passos": [
+     {
+      "clicar": "Ditar"
+     },
+     {
+      "desfocar": true
+     },
+     {
+      "pausa": 500
+     }
+    ],
     "tamanhos": [
      "compact",
      "medium",
@@ -2196,6 +2207,63 @@
     ]
    },
    "como_chegar": "Aba Assistente, com a conversa gravada `ditando` dos dados de exemplo (04-assistente-ia.json): Ditado por voz: ouvindo"
+  },
+  {
+   "id": "assistente-ditado-respondido",
+   "tela": "Assistente",
+   "estado": "cartao-dia",
+   "rfs": [
+    "RF-IA-CONVERSA-015"
+   ],
+   "criterios": [
+    "RF-IA-CONVERSA-015:C04",
+    "RF-IA-CONVERSA-015:C07"
+   ],
+   "descricao": "Pedido ditado e respondido em texto",
+   "plataformas": [
+    "web",
+    "and",
+    "ios"
+   ],
+   "web": {
+    "rota": "assistant?state=ditado-respondido",
+    "tamanhos": [
+     "compact",
+     "medium",
+     "expanded",
+     "large"
+    ]
+   },
+   "so_evidencia": ["web", "and", "ios"],
+   "como_chegar": "Aba Assistente, com um pedido ditado e enviado: a conversa guarda só o texto e a resposta vem em texto"
+  },
+  {
+   "id": "assistente-sem-ditado",
+   "tela": "Assistente",
+   "estado": "inicio",
+   "rfs": [
+    "RF-IA-CONVERSA-015"
+   ],
+   "criterios": [
+    "RF-IA-CONVERSA-015:C05"
+   ],
+   "descricao": "Aparelho sem transcrição local: sem o microfone",
+   "plataformas": [
+    "web",
+    "and",
+    "ios"
+   ],
+   "web": {
+    "rota": "assistant?state=sem-ditado",
+    "tamanhos": [
+     "compact",
+     "medium",
+     "expanded",
+     "large"
+    ]
+   },
+   "so_evidencia": ["web", "and", "ios"],
+   "como_chegar": "Aba Assistente, num aparelho ou navegador que não transcreve a fala nele mesmo"
   },
   {
    "id": "assistente-microfone-negado",
@@ -2215,7 +2283,18 @@
     "ios"
    ],
    "web": {
-    "rota": "assistant",
+    "rota": "assistant?state=microfone-negado",
+    "passos": [
+     {
+      "clicar": "Ditar"
+     },
+     {
+      "desfocar": true
+     },
+     {
+      "pausa": 500
+     }
+    ],
     "tamanhos": [
      "compact",
      "medium",
