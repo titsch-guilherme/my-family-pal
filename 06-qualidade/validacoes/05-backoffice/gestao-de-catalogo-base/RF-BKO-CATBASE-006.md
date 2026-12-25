@@ -52,14 +52,14 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 |---|---|---|---|---|---|---|
 | C01 Aprovar | ali | unitário | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-bko-catbase-006.test.ts` | Local (Vitest) | E2 | passou |
 | C01 Aprovar | ali | mockado | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-bko-catbase-006.test.ts` | Local (Vitest) | E5 | passou |
-| C01 Aprovar | admin | mockado | `codigo/apps/web-admin-app/tests/base-catalog.test.tsx` | Local (Vitest) | E5 | passou |
+| C01 Aprovar | admin | mockado | `codigo/apps/web-admin-app/tests/base-catalog.test.tsx` | Local (Vitest) | E7 | passou |
 | C01 Aprovar | admin | E2E (Playwright contra dev, conta de teste) | `codigo/e2e-web/journeys/05-backoffice/07-cuidar-do-catalogo-base.spec.mjs` | dev | E6 | passou |
 | C02 Duplicata | ali | mockado | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-bko-catbase-006.test.ts` | Local (Vitest) | E5 | passou |
-| C02 Duplicata | admin | mockado | `codigo/apps/web-admin-app/tests/base-catalog.test.tsx` | Local (Vitest) | E5 | passou |
+| C02 Duplicata | admin | mockado | `codigo/apps/web-admin-app/tests/base-catalog.test.tsx` | Local (Vitest) | E7 | passou |
 | C02 Duplicata | admin | E2E (Playwright contra dev, conta de teste) | `codigo/e2e-web/journeys/05-backoffice/07-cuidar-do-catalogo-base.spec.mjs` | dev | E6 | passou |
 | C03 Sem identificação | ali | mockado | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-bko-catbase-006.test.ts` | Local (Vitest) | E5 | passou |
-| C03 Sem identificação | admin | mockado | `codigo/apps/web-admin-app/tests/base-catalog.test.tsx` | Local (Vitest) | E5 | passou |
-| C03 Sem identificação | admin | screenshot (Chromium, captura `bko-catalogo-sugestoes`) | `06-qualidade/auditorias-de-desenvolvimento/05-backoffice/roteiro-de-captura.json` | Local (Chromium) | E3 | passou |
+| C03 Sem identificação | admin | mockado | `codigo/apps/web-admin-app/tests/base-catalog.test.tsx` | Local (Vitest) | E7 | passou |
+| C03 Sem identificação | admin | screenshot (Chromium, captura `bko-catalogo-sugestoes`) | `06-qualidade/auditorias-de-desenvolvimento/05-backoffice/roteiro-de-captura.json` | Local (Chromium) | E7 | passou |
 | C03 Sem identificação | admin | E2E (Playwright contra dev, conta de teste) | `codigo/e2e-web/journeys/05-backoffice/07-cuidar-do-catalogo-base.spec.mjs` | dev | E6 | passou |
 | C04 Em lote | ali | mockado | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-bko-catbase-006.test.ts` | Local (Vitest) | E5 | passou |
 | C04 Em lote | admin | — | N/A — a aprovação em lote é pelo MCP; a tela decide uma sugestão por vez | — | — | N/A |
@@ -76,6 +76,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E4 | 2026-12-25 | `d70d5cc38` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#711; anexos em `06-qualidade/auditorias-de-desenvolvimento/05-backoffice/_local/` |
 | E5 | 2026-12-25 | `e314aee76` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#718; anexos em `06-qualidade/auditorias-de-desenvolvimento/05-backoffice/_local/` |
 | E6 | 2026-12-25 | `923949336` | dev (Playwright, Chromium) | passou | PR titsch-guilherme/my-family-pal#726: jornada `07-cuidar-do-catalogo-base`, com o PR 718 publicado; cobre C01, C02, C03 |
+| E7 | 2026-12-25 | `7080867ac` | Local (Vitest e Chromium) | passou | PR titsch-guilherme/my-family-pal#782; anexos em `06-qualidade/auditorias-de-desenvolvimento/05-backoffice/_local/` |
 
 ## 3. RNF verificados junto
 

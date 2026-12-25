@@ -348,6 +348,21 @@ onFlowComplete:
     when:
       platform: Android
     file: ../../subflows/fechar-teclado-da-folha.yaml
+# "Líquido (mL)" fica acima dos valores: é escolhido antes deles, e a marca é conferida.
+- scrollUntilVisible:
+    element: "Líquido \\(mL\\)"
+    direction: DOWN
+    centerElement: true
+- waitForAnimationToEnd
+- tapOn: "Líquido \\(mL\\)"
+# No Android a marca de selecionado fica em outro elemento.
+- runFlow:
+    when:
+      platform: iOS
+    commands:
+      - assertVisible:
+          text: "Líquido \\(mL\\)"
+          selected: true
 - runFlow:
     file: ../../subflows/preencher-numero.yaml
     env:
@@ -363,10 +378,6 @@ onFlowComplete:
     env:
       CAMPO: "Gordura, g"
       VALOR: "0,2"
-- scrollUntilVisible:
-    element: "Líquido \\(mL\\)"
-    direction: DOWN
-- tapOn: "Líquido \\(mL\\)"
 - scrollUntilVisible:
     element: "Salvar"
     direction: DOWN
@@ -404,20 +415,17 @@ onFlowComplete:
       CAMPO: "Porção do rótulo, g"
       VALOR: "30"
 - runFlow:
-    file: ../../subflows/tocar-campo.yaml
-    env:
-      CAMPO: "Nome da porção.*"
-- inputText: "3 biscoitos"
-- runFlow:
-    when:
-      platform: Android
-    file: ../../subflows/fechar-teclado-da-folha.yaml
-- runFlow:
     file: ../../subflows/preencher-numero.yaml
     env:
       CAMPO: "Calorias, kcal"
       VALOR: "135"
       NOVO: "sim"
+# No iPhone o campo seguinte pode ficar atrás do teclado, e o toque não o alcança.
+- scrollUntilVisible:
+    element: "Carboidrato, g"
+    direction: DOWN
+    centerElement: true
+- waitForAnimationToEnd
 - runFlow:
     file: ../../subflows/preencher-numero.yaml
     env:
@@ -436,6 +444,18 @@ onFlowComplete:
       CAMPO: "Gordura, g"
       VALOR: "5"
       NOVO: "sim"
+# O nome da porção vai por último: com o teclado de texto aberto, o Salvar sobe até o campo Calorias e recebe o toque dele.
+- scrollUntilVisible:
+    element: "Nome da porção.*"
+    direction: UP
+    centerElement: true
+- waitForAnimationToEnd
+- runFlow:
+    file: ../../subflows/tocar-campo.yaml
+    env:
+      CAMPO: "Nome da porção.*"
+- inputText: "3 biscoitos"
+- runFlow: ../../subflows/fechar-teclado-da-folha.yaml
 - scrollUntilVisible:
     element: "O app guarda por 100 g \\(450 kcal\\) e cria a medida “3 biscoitos = 30 g”."
     direction: DOWN

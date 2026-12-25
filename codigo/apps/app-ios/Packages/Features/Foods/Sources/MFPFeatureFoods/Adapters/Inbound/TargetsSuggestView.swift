@@ -54,7 +54,8 @@ struct TargetsSuggestView: View {
         let askProfile = !model.informed && (missing.contains { $0 != .weight } || !model.heightText.isEmpty || !model.sex.isEmpty || !model.birthDate.isEmpty)
         Note(T.targetsSuggestionIntro)
         GroupHeading(T.targetsGoal)
-        VStack(spacing: MfpSpace.s2) {
+        // 12 pt between the option cards, as the prototype `.sx-stack`.
+        VStack(spacing: MfpSpace.s3) {
             ForEach(WeightGoal.allCases, id: \.self) { g in
                 let item = goalOf(g)
                 MfpCheckbox(item?.name() ?? g.rawValue, isOn: Binding(get: { model.g == g }, set: { if $0 { model.goal = g; model.pace = nil } }),
@@ -77,11 +78,11 @@ struct TargetsSuggestView: View {
             MfpBanner(problem == .targetNotBelow ? T.targetsTargetNotBelow(w, FoodWeight.unit) : T.targetsTargetNotAbove(w, FoodWeight.unit), tone: .warning)
         }
         if model.g != .maintain, let pace = model.paceInUse {
-            PickerField(label: T.targetsPacePerWeek, value: String(pace), options: paceOptions) { picking = .pace }
+            PickerField(label: T.targetsPacePerWeek, value: String(pace), options: paceOptions, chevron: false) { picking = .pace }
             Note(T.targetsRecommendedPace(Fmt.num(model.recommended, 2)))
         }
         GroupHeading(T.targetsRestingEnergy)
-        VStack(spacing: MfpSpace.s2) {
+        VStack(spacing: MfpSpace.s3) {
             MfpCheckbox(T.targetsFromProfile, isOn: Binding(get: { !model.informed }, set: { if $0 { model.resting = false } }),
                         description: T.targetsFromProfileHint, radio: true)
             MfpCheckbox(T.targetsEnterResting, isOn: Binding(get: { model.informed }, set: { if $0 { model.resting = true } }),
@@ -107,7 +108,7 @@ struct TargetsSuggestView: View {
             }
             if !missing.isEmpty { Note(T.targetsMissingProfile) }
         }
-        PickerField(label: T.targetsActivityLevel, value: model.lv.rawValue, options: levelOptions) { picking = .level }
+        PickerField(label: T.targetsActivityLevel, value: model.lv.rawValue, options: levelOptions, chevron: false) { picking = .level }
         if let suggested = model.suggested {
             Panel {
                 if let e = estimate(result?.explanation, suggested) { Note(e) }

@@ -4,6 +4,9 @@
   position: fixed; inset: 0; z-index: 50; display: grid; overflow: hidden; background: var(--mfp-bg-app);
   grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr) auto; grid-template-areas: "bar" "main" "foot";
 }
+/* The browser keeps the vertical scroll and the zoom: Chrome would also take the swipe back as its own "back", which skips
+   a page or leaves the tour (DIV-2017). On the children too: the touch starts on them, inside the areas that scroll. */
+.onb, .onb * { touch-action: pan-y pinch-zoom; }
 .onb__bar { grid-area: bar; display: flex; align-items: center; justify-content: space-between; min-height: 64px; padding: 12px 12px 4px; box-sizing: border-box; }
 .onb__main { grid-area: main; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; gap: 20px; padding: 8px 24px 16px; }
 /* The text comes first: the scene shrinks until it fits, and only then does this area scroll (DEC-1376). */

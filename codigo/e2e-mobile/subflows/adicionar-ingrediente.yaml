@@ -19,7 +19,7 @@ name: "adicionar um ingrediente à receita em edição"
     timeout: 30000
 - tapOn: ${ALIMENTO}
 - extendedWaitUntil:
-    visible: "Quanto\\?"
+    visible: "Quanto\\?(, .+)?"
     timeout: 15000
 - runFlow:
     file: escolher-gramas.yaml

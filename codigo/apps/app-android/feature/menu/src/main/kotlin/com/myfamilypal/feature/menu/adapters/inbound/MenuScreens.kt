@@ -53,6 +53,7 @@ import com.myfamilypal.core.designsystem.components.MfpSetupGuide
 import com.myfamilypal.core.designsystem.components.MfpSetupGuideStep
 import com.myfamilypal.core.designsystem.components.MfpSheet
 import com.myfamilypal.core.designsystem.components.MfpTone
+import com.myfamilypal.core.designsystem.components.mfpSwipePeriod
 import com.myfamilypal.core.designsystem.theme.MfpTheme
 import com.myfamilypal.core.navigation.LocalMfpNavigator
 import com.myfamilypal.core.navigation.MfpRoute
@@ -106,7 +107,8 @@ private fun WeekScreen(s: MenuWeekViewModel.State?, vm: MenuWeekViewModel, snack
         if (s != null && s.context.canEdit && menu != null && !s.past) MfpIconButton(MenuIcons.More, stringResource(R.string.nutrition_more_actions), { sheet = WeekSheet.More })
     }
 
-    MenuFrame(stringResource(R.string.nav_menu_section), snackbar, back = false, actions = actions) {
+    val swipe = if (s == null) Modifier else Modifier.mfpSwipePeriod({ vm.goWeek(s.weekStart.minusWeeks(1)) }, { vm.goWeek(s.weekStart.plusWeeks(1)) })
+    MenuFrame(stringResource(R.string.nav_menu_section), snackbar, swipe, back = false, actions = actions) {
         SectionNav()
         if (s != null) {
             val ctx = s.context
@@ -139,12 +141,13 @@ private fun WeekScreen(s: MenuWeekViewModel.State?, vm: MenuWeekViewModel, snack
                 )
             }
             if (s.dismissError != null && !generating) MfpBanner(commandErrorText(s.dismissError), tone = MfpTone.Danger)
-            if (!generating && menu != null && !s.past && ctx.canEdit) {
+            if (!generating && menu != null && !s.past) {
                 // RN-ALI-CARDAPIO-015: two or more warnings stack, collapsed when the screen opens (BannerStack).
-                val views = MenuFormat.warningViews(res, menu.warnings - s.closing, ctx.members, ctx.memberId)
+                // A dependent with an account sees only that their own target changed (RN-ALI-MACRO-009); planning is up to the adults.
+                val views = MenuFormat.warningViews(res, menu.warnings - s.closing, ctx.members, ctx.memberId).filter { ctx.canEdit || it.generate }
                 key(menu.menuId) {
                     MfpBannerStack(
-                        items = views.map { v -> MfpBannerStackItem(v.key, v.title, v.body, MenuIcons.Warning) { WarningActions(v, ctx, vm::navigate) } },
+                        items = views.map { v -> MfpBannerStackItem(v.key, v.title, v.body, MenuIcons.Warning) { WarningActions(v, ctx, vm::navigate, onGenerate = if (s.canEdit) ({ sheet = WeekSheet.Generate }) else null) } },
                         closeLabel = stringResource(R.string.menu_close_warning),
                         moreText = { n -> if (n == 1) res.getString(R.string.menu_one_more_warning) else res.getString(R.string.menu_more_warnings, n.toString()) },
                         lessText = stringResource(R.string.menu_fewer_warnings),
@@ -218,8 +221,9 @@ private fun WeekScreen(s: MenuWeekViewModel.State?, vm: MenuWeekViewModel, snack
 /** What a warning leads to: the recipes, the member's target or the member's own. The actions wrap, 8 apart (prototype
  * Cardapio, `avisos`): side by side from medium, one under the other when they do not fit. */
 @Composable
-private fun WarningActions(v: MenuFormat.WarningView, ctx: MenuContext, onNavigate: (MfpRoute) -> Unit) {
+private fun WarningActions(v: MenuFormat.WarningView, ctx: MenuContext, onNavigate: (MfpRoute) -> Unit, onGenerate: (() -> Unit)?) {
     FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        if (v.generate && onGenerate != null) MfpButton(stringResource(R.string.menu_generate), onGenerate, style = MfpButtonStyle.Text)
         if (v.recipes) MfpButton(stringResource(R.string.menu_view_recipes), { onNavigate(MfpRoute.Recipes()) }, style = MfpButtonStyle.Text)
         v.targetOf?.let { id ->
             val name = ctx.members.firstOrNull { it.memberId == id }?.displayName.orEmpty()

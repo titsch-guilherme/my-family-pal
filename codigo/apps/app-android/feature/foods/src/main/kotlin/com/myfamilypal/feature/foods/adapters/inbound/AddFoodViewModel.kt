@@ -360,6 +360,6 @@ class AddFoodViewModel @Inject constructor(private val diary: DiaryUseCases, use
         refreshQuick()
         // The user's own day is the section's root route, so the diary already open keeps its place.
         val diaryRoute = MfpRoute.Diary(s.memberId.takeIf { it != s.context.memberId }, s.date.takeIf { it != diary.today() }?.toString())
-        emit(FoodsEffect.Logged(FoodsNotice.Logged(count, name, s.meal), diaryRoute))
+        emit(FoodsEffect.Logged(FoodsNotice.Logged(count, name, s.meal), diaryRoute) { changes.viewDay(s.memberId, s.date) })
     }
 }

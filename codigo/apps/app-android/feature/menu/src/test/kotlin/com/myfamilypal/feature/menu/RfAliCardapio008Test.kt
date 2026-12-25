@@ -27,4 +27,16 @@ class RfAliCardapio008Test : MenuScreenTest() {
         assertFalse(s.hasLabel("Mais ações"))
         s.exists("Repetir esta semana")
     }
+
+    @Test
+    fun `(RF-ALI-CARDAPIO-008) C03 Deslizar para mudar a semana`() {
+        val s = screens()
+        s.week()
+        s.swipeLeft()
+        s.exists("14 a 20 de dezembro")
+        s.swipeRight()
+        s.exists("Esta semana")
+        s.swipeRight()
+        s.exists("Semana passada")
+    }
 }

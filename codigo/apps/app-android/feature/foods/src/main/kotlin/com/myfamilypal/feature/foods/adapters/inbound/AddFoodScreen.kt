@@ -38,6 +38,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.myfamilypal.core.common.typedNumber
 import com.myfamilypal.core.designsystem.components.MfpActionDock
 import com.myfamilypal.core.designsystem.components.mfpCompactWindow
 import com.myfamilypal.core.designsystem.components.MfpBanner
@@ -70,6 +71,7 @@ import com.myfamilypal.core.designsystem.components.MfpSheet
 import com.myfamilypal.core.designsystem.components.MfpTone
 import com.myfamilypal.core.designsystem.components.mfpEnergyCompactStrong
 import com.myfamilypal.core.designsystem.theme.MfpTheme
+import com.myfamilypal.core.navigation.FoodUnits
 import com.myfamilypal.core.navigation.LocalMfpNavigator
 import com.myfamilypal.core.navigation.MfpRoute
 import com.myfamilypal.feature.foods.R
@@ -663,7 +665,7 @@ private fun QuickCaloriesScreen(mealName: String, busy: Boolean, error: ActionEr
     var protein by remember { mutableStateOf("") }
     var fat by remember { mutableStateOf("") }
     var tried by remember { mutableStateOf(false) }
-    fun number(text: String): Double? = if (text.isBlank()) null else text.trim().replace(',', '.').toDoubleOrNull() ?: Double.NaN
+    fun number(text: String): Double? = if (text.isBlank()) null else typedNumber(text).toDoubleOrNull() ?: Double.NaN
     val k = number(kcalText)
     val kcalOk = k != null && !k.isNaN() && k == Math.floor(k) && k >= 1 && k <= 5000
     fun macroOk(text: String) = number(text).let { it == null || (!it.isNaN() && it >= 0 && it <= 500) }

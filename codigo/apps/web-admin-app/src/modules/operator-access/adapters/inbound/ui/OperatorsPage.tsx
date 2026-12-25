@@ -1,14 +1,15 @@
 import { Button, Card, EmptyState, useSnackbar } from '@mfp/ui';
-import { useEffect, useRef, useState } from 'react';
+import { useState } from 'react';
 import { useLocation, useSearchParams } from 'react-router';
 import type { OperatorRole } from '../../../domain/operator.ts';
-import { TeamRefusal, type TeamAction } from '../../../domain/team.ts';
+import { ActionRefusal } from '../../../domain/sensitive-action.ts';
+import type { TeamAction } from '../../../domain/team.ts';
 import { ClientsPanel } from './ClientsPanel.tsx';
 import './operators.css';
 import { TeamActionDialog, type TeamRequest } from './TeamActionDialog.tsx';
 import { TeamTable } from './TeamTable.tsx';
 import { roleName, roleNames, t } from './texts.ts';
-import { CONFIRMED_PARAM, useConfirmTeamAction, useResumeTeamAction, useTeam } from './use-operator-team.ts';
+import { useConfirmTeamAction, useTeam } from './use-operator-team.ts';
 
 const TAB_PARAM = 'tab';
 const TABS = ['people', 'clients'] as const;
@@ -27,7 +28,7 @@ const doneText = (action: TeamAction): string => {
 };
 
 const failureText = (error: unknown): string => {
-  switch (error instanceof TeamRefusal ? error.reason : 'not-done') {
+  switch (error instanceof ActionRefusal ? error.reason : 'not-done') {
     case 'last-admin':
       return t.opsTeam.lastAdmin;
     case 'already-operator':
@@ -77,33 +78,20 @@ export function OperatorsPage() {
   const { pathname } = useLocation();
   const [params, setParams] = useSearchParams();
   const team = useTeam();
-  const confirm = useConfirmTeamAction(pathname);
-  const { waiting, resume } = useResumeTeamAction();
   const notify = useSnackbar();
   const [request, setRequest] = useState<TeamRequest | null>(null);
   const [changed, setChanged] = useState<string | null>(null);
-  const confirmed = params.get(CONFIRMED_PARAM);
   const tab = params.get(TAB_PARAM) === 'clients' ? 'clients' : 'people';
-  const handled = useRef<string | null>(null);
 
   const done = (action: TeamAction) => {
     setChanged(action.type === 'invite' ? null : action.memberId);
     notify({ text: doneText(action) });
   };
-
-  useEffect(() => {
-    // Always read, so an action the operator gave up on is forgotten.
-    const action = waiting(confirmed);
-    // React may repeat the effect: each confirmation is handled once.
-    if (!confirmed || handled.current === confirmed) return;
-    handled.current = confirmed;
-    setParams({}, { replace: true });
-    const failed = (error: unknown) => notify({ text: failureText(error), tone: 'error', duration: 0 });
-    if (action) resume({ action, confirmationId: confirmed }).then(() => done(action), failed);
-    // The sign-in took longer than the confirmation lasts: without this the operator would think the change was made.
-    else failed(new TeamRefusal('not-done'));
-    // eslint-disable-next-line react-hooks/exhaustive-deps -- only the arrival from the sign-in matters
-  }, [confirmed]);
+  const confirm = useConfirmTeamAction({
+    returnTo: pathname,
+    onResumed: done,
+    onResumeFailed: (error) => notify({ text: failureText(error), tone: 'error', duration: 0 }),
+  });
 
   const open = (next: TeamRequest) => {
     confirm.reset();
