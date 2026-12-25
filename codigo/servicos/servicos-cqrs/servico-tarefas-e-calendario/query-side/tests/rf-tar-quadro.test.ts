@@ -104,7 +104,7 @@ describe('read your own write (ADR-0078)', () => {
     const behind = await t.board('guilherme', { versions: `task/S1:2,mark/S1~${WED}~guilherme:1` });
     expect([behind.status, behind.body.code, behind.headers['retry-after']]).toEqual([409, 'projection-behind', '1']);
     await t.read.putIfNewer(done(`S1~${WED}~guilherme`, 'guilherme'));
-    expect((await t.board('guilherme', { versions: `task/S1:2,mark/S1~${WED}~guilherme:1,reward/R1:4` })).status).toBe(200);
+    expect((await t.board('guilherme', { versions: `task/S1:2,mark/S1~${WED}~guilherme:1,novidade/R1:4` })).status).toBe(200);
     expect((await t.board('guilherme', { versions: 'S1:2' })).status).toBe(400);
   });
 });

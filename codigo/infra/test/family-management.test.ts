@@ -19,7 +19,7 @@ import { IdentidadeFamiliaStack } from '../lib/services/identidade-familia-stack
 
 const config: EnvConfig = { ...dev, account: '111111111111' };
 
-const synth = (withBackoffice: boolean): { service: Template; management: Template } => {
+const synth = (withBackoffice: boolean): { service: Template; management: Template; identity: Template } => {
   if (!config.backoffice) throw new Error('dev has a backoffice.');
   const env = { account: config.account, region: config.region };
   const app = new App();
@@ -27,8 +27,9 @@ const synth = (withBackoffice: boolean): { service: Template; management: Templa
   const { bus } = new MessagingStack(app, 'messaging', config, { env });
   const { alarms } = new ObservabilityStack(app, 'observability', config, { env });
   const flags = new FlagsStack(app, 'flags', config, { env });
-  const { readTable, writeTable } = new IdentidadeFamiliaDataStack(app, 'svc-data', config, key, { env });
-  const { userPool, clients, domainUrl } = new IdentityStack(app, 'identity', config, { env, key, readTable, writeTable, flags });
+  const { readTable, writeTable, timelineTable } = new IdentidadeFamiliaDataStack(app, 'svc-data', config, key, { env });
+  const identity = new IdentityStack(app, 'identity', config, { env, key, readTable, writeTable, timelineTable, flags });
+  const { userPool, clients, domainUrl } = identity;
   const { api, authorizer } = new ApiStack(app, 'api', config, { env, userPool, clients: Object.values(clients) });
   const operators = new BackofficeIdentityStack(app, 'operators', config, config.backoffice, { env });
   const tables = new BackofficeDataStack(app, 'tables', config, key, { env });
@@ -36,13 +37,13 @@ const synth = (withBackoffice: boolean): { service: Template; management: Templa
     env, key, userPool: operators.userPool, webClient: operators.webClient, mcpClients: operators.mcpClients, controlTable: tables.controlTable, auditTable: tables.auditTable, exportBucket: tables.exportBucket, version: 'test',
   });
   const service = new IdentidadeFamiliaStack(app, 'svc', config, {
-    env, key, writeTable, readTable, bus, api, authorizer, version: 'test', alarms, flags, userPool,
+    env, key, writeTable, readTable, timelineTable, bus, api, authorizer, version: 'test', alarms, flags, userPool,
     webAppClient: clients['web-app'],
     managedLoginDomain: domainUrl,
     devices: { android: clients.android, ios: clients.ios, web: clients['web-app'] },
     management: withBackoffice ? backoffice.management : undefined,
   });
-  return { service: Template.fromStack(service), management: Template.fromStack(backoffice) };
+  return { service: Template.fromStack(service), management: Template.fromStack(backoffice), identity: Template.fromStack(identity) };
 };
 
 const adminFunctions = (template: Template, name = 'Admin') =>
@@ -61,7 +62,7 @@ const actionsOn = (template: Template, name: string, resource: string): string[]
   statementsOf(template, name).filter((s) => JSON.stringify(s.Resource).includes(resource)).flatMap((s) => s.Action);
 
 describe('management operations of the identity service', () => {
-  const { service: template, management } = synth(true);
+  const { service: template, management, identity } = synth(true);
 
   it('serves them on the API of the operators, behind their sign-in', () => {
     const routes = Object.values(management.findResources('AWS::ApiGatewayV2::Route')).map((r) => r['Properties']);
@@ -85,6 +86,18 @@ describe('management operations of the identity service', () => {
     expect(actionsOn(template, 'AdminCommand', 'WriteTable').sort()).toEqual(['dynamodb:BatchWriteItem', 'dynamodb:DeleteItem', 'dynamodb:GetItem', 'dynamodb:PutItem', 'dynamodb:Query']);
     expect(actionsOn(template, 'AdminCommand', 'ReadTable')).toEqual(['dynamodb:Query']);
     expect(actionsOn(template, 'AdminCommand', 'identity').filter((a) => a.startsWith('cognito-idp:')).sort()).toEqual(['cognito-idp:AdminUserGlobalSignOut', 'cognito-idp:ListUsers']);
+  });
+
+  it('keeps the timeline from the events of the three services, and reads the trail only by family or account', () => {
+    const rules = Object.values(template.findResources('AWS::Events::Rule')).map((r) => r['Properties']);
+    expect(rules.filter((r) => String(r.Name).includes('-timeline-')).map((r) => r.EventPattern['detail-type'][0].prefix).sort()).toEqual(['mfp.family.', 'mfp.health.', 'mfp.nutrition.']);
+    const onTrail = Object.entries(template.findResources('AWS::IAM::Policy'))
+      .filter(([id]) => id.startsWith('AdminQuery'))
+      .flatMap(([, policy]) => policy['Properties'].PolicyDocument.Statement as { Action: string | string[]; Resource: unknown }[])
+      .filter((s) => /tables:.*Audit/.test(JSON.stringify(s.Resource)));
+    expect(onTrail.filter((s) => s.Action !== 'dynamodb:PutItem').map((s) => [s.Action, JSON.stringify(s.Resource).includes('/index/about')])).toEqual([['dynamodb:Query', true]]);
+    const triggers = Object.values(identity.findResources('AWS::Lambda::Function')).map((f) => f['Properties']);
+    expect(triggers.filter((f) => f.Environment?.Variables.TIMELINE_TABLE).map((f) => f.Handler)).toEqual(['index.preTokenGeneration']);
   });
 
   it('has no function where the environment has no backoffice', () => {

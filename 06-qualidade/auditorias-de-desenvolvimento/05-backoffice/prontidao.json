@@ -1,9 +1,9 @@
 {
   "modulo": "05-backoffice",
-  "sha": "09b8ac1604",
-  "data": "2026-12-24T20:27:28",
+  "sha": "efd9ba479",
+  "data": "2026-12-25T00:24:44",
   "pronto": false,
-  "bloqueios": 15,
+  "bloqueios": 2,
   "secoes": [
     {
       "chave": "requisitos",
@@ -17,18 +17,17 @@
       "titulo": "Protótipos: auditoria do gabarito (controles nativos, tamanho zero, vazamento, classes, estados)",
       "bloqueios": [],
       "avisos": [],
-      "resumo": "400 renderizações em 9 telas"
+      "resumo": "412 renderizações em 9 telas"
     },
     {
       "chave": "consistencia",
       "titulo": "Protótipos: consistência entre tamanhos, estados e telas da capacidade",
       "bloqueios": [],
       "avisos": [
-        "Trilha [parcial] `mfp-badge` \"web\": 3× → 1×, ou com outra forma em Trilha: filtrada@compact, filtrada@expanded, filtrada@large, filtrada@medium; continua como era em Trilha: proprias@compact, proprias@expanded, proprias@large, proprias@medium",
-        "Trilha [parcial] `mfp-button` \"Revelou dados sensíveis\": saiu em Trilha: filtrada@compact, filtrada@expanded, filtrada@large, filtrada@medium; continua como era em Trilha: exportar@compact, exportar@expanded, exportar@large, exportar@medium, lista@compact, lista@expanded (+6)",
-        "Trilha [parcial] `mfp-button` \"Removeu membro\": largura/posição/fonte (2, 8, 14) → (1, 8, 14) (vigésimos da tela, px) em Trilha: filtrada@large; continua como era em Trilha: exportar@large, lista@large, proprias@large"
+        "Catalogo [parcial] `mfp-card` \"Arroz branco cozido Energia 128 kcal / 100 g Proteína 2,5 g Carboidrat…\": saiu em Catalogo: salvo@compact, salvo@expanded, salvo@large, salvo@medium; continua como era em Catalogo: desativar@compact, desativar@expanded, desativar@large, desativar@medium, leitura@compact, leitura@expanded (+6)",
+        "Catalogo [parcial] `mfp-text-caption` \"ali_00231 · USDA · versão 4\": saiu em Catalogo: salvo@compact, salvo@expanded, salvo@large, salvo@medium; continua como era em Catalogo: desativar@compact, desativar@expanded, desativar@large, desativar@medium, editar@compact, editar@expanded (+10)"
       ],
-      "resumo": "400 células em 9 telas"
+      "resumo": "412 células em 9 telas"
     },
     {
       "chave": "textos",
@@ -47,7 +46,9 @@
     {
       "chave": "matriz",
       "titulo": "Matriz cenário → estado → item do roteiro",
-      "bloqueios": [],
+      "bloqueios": [
+        "1 estado(s) de protótipo sem item no roteiro nem em `estados_sem_captura`, ex.: FichaFamilia `motivo`"
+      ],
       "avisos": [
         "RF-BKO-ACAO-004: cita regras ou requisitos de IDF (telas: FichaFamilia); se a tela só fecha com esse módulo, registre um adiamento",
         "RF-BKO-ACAO-005: cita regras ou requisitos de IDF (telas: FichaFamilia); se a tela só fecha com esse módulo, registre um adiamento",
@@ -61,22 +62,7 @@
     {
       "chave": "dados",
       "titulo": "Dados de exemplo do módulo, válidos contra o contrato",
-      "bloqueios": [
-        "AdminGetFamily[ficha].result: falta o campo obrigatório `hasActiveAdmin`",
-        "AdminGetFamily[ficha].result.members[0]: falta o campo obrigatório `accountStatus`",
-        "AdminGetFamily[ficha].result.members[1]: falta o campo obrigatório `accountStatus`",
-        "AdminGetFamily[ficha].result.members[2]: falta o campo obrigatório `accountStatus`",
-        "AdminGetFamily[ficha].result.members[3]: falta o campo obrigatório `accountStatus`",
-        "AdminGetFamily[ficha].result.members[4]: falta o campo obrigatório `accountStatus`",
-        "AdminGetFamily[bloqueada].result: falta o campo obrigatório `hasActiveAdmin`",
-        "AdminGetFamily[bloqueada].result.members[0]: falta o campo obrigatório `accountStatus`",
-        "AdminGetFamily[bloqueada].result.members[1]: falta o campo obrigatório `accountStatus`",
-        "AdminGetFamily[bloqueada].result.members[2]: falta o campo obrigatório `accountStatus`",
-        "AdminGetFamily[bloqueada].result.members[3]: falta o campo obrigatório `accountStatus`",
-        "AdminGetFamily[bloqueada].result.members[4]: falta o campo obrigatório `accountStatus`",
-        "AdminGetFamily[promovida].result: falta o campo obrigatório `hasActiveAdmin`",
-        "AdminGetFamily[promovida].result.members[0]: falta o campo obrigatório `accountStatus`"
-      ],
+      "bloqueios": [],
       "avisos": [],
       "resumo": "21 de 21 consultas com resposta de exemplo"
     },

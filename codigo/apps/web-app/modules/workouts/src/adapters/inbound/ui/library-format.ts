@@ -4,9 +4,9 @@
 import { uiLocale } from '@mfp/web-navigation';
 import { equipmentName, isPerSide, logTypeName, muscleName } from '../../../domain/exercises.ts';
 import { daysBetween, setsSummary, workoutMuscleGroups } from '../../../domain/plan.ts';
-import { usesStopwatch } from '../../../domain/training-defaults.ts';
-import type { DoneSet, Equipment, ExerciseSummary, LogType, Muscle, SetTarget, Weekday, WorkoutExercise } from '../../../domain/workouts.ts';
+import { timerModeOf, type DoneSet, type Equipment, type ExerciseSummary, type LogType, type Muscle, type SetTarget, type TimerMode, type Weekday, type WorkoutExercise } from '../../../domain/workouts.ts';
 import { loadUnitLabel, shownLoad } from './load-unit.ts';
+import { setTime } from './set-time.ts';
 import { t } from './texts.ts';
 
 const locale = () => uiLocale();
@@ -26,7 +26,11 @@ export const dot = (...parts: ReadonlyArray<string | null | undefined | false>):
 
 export const muscle = (m: Muscle): string => muscleName(m, locale() as 'pt-BR' | 'en-US');
 export const equipment = (e: Equipment): string => equipmentName(e, locale() as 'pt-BR' | 'en-US');
-export const logType = (l: LogType): string => logTypeName(l, locale() as 'pt-BR' | 'en-US');
+/** How an exercise is logged; the ones done by time say how it is counted (RN-SAU-EXERCICIO-010). */
+export const logType = (e: { readonly logType: LogType; readonly timerMode?: TimerMode }): string =>
+  e.logType === 'distance_duration' ? t.exercises.logTypeDistance
+  : e.logType === 'duration' ? (timerModeOf(e) === 'countdown' ? t.exercises.logTypeCountdown : t.exercises.logTypeStopwatch)
+  : logTypeName(e.logType, locale() as 'pt-BR' | 'en-US');
 
 /**
  * "Costas · bíceps · halter único": the first two muscles and the equipment of a list row. In the library
@@ -67,9 +71,9 @@ const weightRange = (min: number, max: number): string => t.workouts.weightRange
  * Target of an exercise in a list (RF-SAU-TREINO-011): "4 × 13, 9, 11, 11", "3 × 12 · 14 kg", "4 × 10, 8, 8, 6 · 60 a
  * 80 kg", "3 × 45 s"; with a stopwatch, "1 × 20:00" (RF-SAU-TREINO-019 C08).
  */
-export function target(e: Pick<WorkoutExercise, 'exerciseId' | 'sets' | 'logType'>): string {
+export function target(e: Pick<WorkoutExercise, 'sets' | 'logType' | 'timerMode'>): string {
   const s = setsSummary(e.sets, e.logType);
-  const time = usesStopwatch(e) ? clock : seconds;
+  const time = timerModeOf(e) === 'stopwatch' ? setTime : seconds;
   const values = s.targets.map((v) => (v === null ? '' : s.byDuration ? time(v) : num(v)));
   const reps = s.same ? (values[0] ?? '') : values.join(', ');
   const count = num(s.count);
@@ -120,7 +124,7 @@ export const weekdayName = (d: Weekday, style: 'long' | 'plain' | 'short' = 'lon
 
 /** Sets of one exercise of a session: "14 × 12 · 14 × 12". */
 export const doneSets = (sets: ReadonlyArray<{ readonly loadKg?: number; readonly reps?: number; readonly durationSeconds?: number }>): string =>
-  dot(...sets.map((s) => (s.loadKg !== undefined && s.reps !== undefined ? t.health.setWeightReps(loadNum(s.loadKg), num(s.reps)) : s.reps !== undefined ? num(s.reps) : s.durationSeconds !== undefined ? seconds(s.durationSeconds) : '')));
+  dot(...sets.map((s) => (s.loadKg !== undefined && s.reps !== undefined ? t.health.setWeightReps(loadNum(s.loadKg), num(s.reps)) : s.reps !== undefined ? num(s.reps) : s.durationSeconds !== undefined ? setTime(s.durationSeconds) : '')));
 
 /** "14 kg × 12, 12, 12 e 10 por halter" (same load) or "14 kg × 12 · 12 kg × 10". */
 export function setsLine(sets: ReadonlyArray<DoneSet>, eq: Equipment): string {
