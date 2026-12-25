@@ -594,8 +594,17 @@ public final class ExerciseModel {
         public let history: [ExerciseHistoryEntry]
         public let records: [PersonalRecord]
         public let viewer: Viewer
+        /// The card "Vídeo da família" (RF-SAU-EXERCICIO-007); nil leaves it out.
+        public var video: FamilyVideo?
     }
     public private(set) var state: Load<Content> = .loading
+    private var members: [HealthMember] = []
+    /// The sheet "Vídeo de execução"; its errors go away when the link changes.
+    public private(set) var editingVideo = false
+    public var videoLink = "" { didSet { if videoLink != oldValue { videoInvalid = false; videoFailed = false } } }
+    public private(set) var videoInvalid = false
+    public private(set) var videoFailed = false
+    public private(set) var videoBusy = false
     public var metric: Metric = .oneRepMax
     public let exerciseId: String
     public let useCases: WorkoutsUseCases
@@ -609,11 +618,49 @@ public final class ExerciseModel {
         do {
             let e = try await useCases.exercise(exerciseId)
             let viewer = try await useCases.gateway.viewer()
-            let member = try await useCases.gateway.members().first { $0.id == (flow.memberId ?? viewer.memberId) }
+            // A video that could not be read leaves its card out; the rest of the detail stays.
+            async let reading = readVideo()
+            members = try await useCases.gateway.members()
+            let member = members.first { $0.id == (flow.memberId ?? viewer.memberId) }
             var history: [ExerciseHistoryEntry] = []
             if let member { history = try await useCases.history(of: member, exerciseId: exerciseId, viewer: viewer) }
-            state = .ready(Content(exercise: e, history: history, records: Records.personalRecords(history, equipment: e.equipment), viewer: viewer))
+            let video = await reading
+            state = .ready(Content(exercise: e, history: history, records: Records.personalRecords(history, equipment: e.equipment), viewer: viewer,
+                                   video: video.read ? FamilyVideo(video.value, members: members, viewer: viewer) : nil))
         } catch { state = .failed(asWorkoutsError(error)) }
+    }
+
+    private func readVideo() async -> (read: Bool, value: ExerciseVideo?) {
+        do { return (true, try await useCases.gateway.video(exerciseId: exerciseId)) } catch { return (false, nil) }
+    }
+
+    public func editVideo() {
+        guard state.value?.video?.canChange == true, !videoBusy else { return }
+        videoLink = ""; videoInvalid = false; videoFailed = false
+        editingVideo = true
+    }
+
+    public func closeVideo() { editingVideo = false }
+
+    /// "Salvar": a link that is not of YouTube stays in the field with the error, and nothing is sent (C03).
+    public func saveVideo() async {
+        guard editingVideo else { return }
+        guard VideoLink.normalize(videoLink) != nil else { videoInvalid = true; return }
+        if await changeVideo(videoLink) { editingVideo = false } else { videoFailed = true }
+    }
+
+    /// false when it failed; with no sheet open, the screen says it in a snackbar.
+    public func removeVideo() async -> Bool { await changeVideo(nil) }
+
+    private func changeVideo(_ link: String?) async -> Bool {
+        guard case .ready(var c) = state, !videoBusy else { return true }
+        videoBusy = true
+        defer { videoBusy = false }
+        do {
+            c.video = FamilyVideo(try await useCases.setVideo(exerciseId: exerciseId, link: link, viewer: c.viewer), members: members, viewer: c.viewer)
+            state = .ready(c)
+            return true
+        } catch { return false }
     }
 
     /// Pontos do gráfico, da sessão mais antiga para a mais recente.

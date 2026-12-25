@@ -10,6 +10,8 @@ public struct ExerciseView: View {
     let onHistory: () -> Void
     let onAdd: () -> Void
     @Environment(\.horizontalSizeClass) private var sizeClass
+    @Environment(\.openURL) private var openURL
+    @State private var snackbar = MfpSnackbarCenter()
 
     public init(model: ExerciseModel, history: Bool, addLabel: String? = nil, onBack: @escaping () -> Void,
                 onHistory: @escaping () -> Void = {}, onAdd: @escaping () -> Void = {}) {
@@ -42,6 +44,8 @@ public struct ExerciseView: View {
                 }
             }
             .background(MfpColor.bgApp)
+            .overlay(alignment: .bottom) { Color.clear.mfpSnackbar(snackbar).padding(.bottom, addLabel == nil ? 0 : 88).allowsHitTesting(snackbar.current != nil) }
+            .mfpSheet(isPresented: model.editingVideo) { ExerciseVideoSheet(model: model) }
         }
         .task { await model.refresh() }
     }
@@ -71,6 +75,11 @@ public struct ExerciseView: View {
             .background(MfpColor.moduleSaudeBg, in: .rect(cornerRadius: 28))
             .accessibilityElement()
             .accessibilityLabel(T.exercisesIllustrationLabel)
+        if let video = c.video {
+            ExerciseVideoCard(family: video, busy: model.videoBusy, onWatch: { openURL($0) }, onEdit: { model.editVideo() }, onRemove: {
+                Task { if !(await model.removeVideo()) { snackbar.show(MfpSnackbarMessage(T.exercisesVideoFailed, error: true)) } }
+            })
+        }
         Grid(alignment: .leading, horizontalSpacing: MfpSpace.s4, verticalSpacing: 6) {
             fact(T.exercisesEquipment, e.equipment == .dumbbellPair ? T.exercisesEquipmentPerDumbbell(MuscleNames.name(e.equipment)) : MuscleNames.name(e.equipment))
             fact(T.exercisesLogType, MuscleNames.name(e.logType))

@@ -227,6 +227,19 @@ public actor HTTPWorkoutsGateway: WorkoutsGateway {
         libraryCache = [:]
     }
 
+    /// Always asked to the service: the video is not in the catalog the app ships with, nor in the library list.
+    public func video(exerciseId: String) async throws -> ExerciseVideo? {
+        let fid = try await familyId()
+        let d: ExerciseDTO = try await query(HealthWorkoutsContracts.getExercisePath, ["familyId": fid, "exerciseId": exerciseId, "locale": locale])
+        return d.video.map { ExerciseVideo(url: $0.url, addedBy: $0.addedBy, addedAt: Self.date($0.addedAt) ?? .now) }
+    }
+
+    public func setVideo(exerciseId: String, url: String?) async throws -> ExerciseVideo? {
+        let me = try await viewer()
+        try await command(HealthWorkoutsContracts.setExerciseVideoPath, SetExerciseVideoRequest(familyId: me.familyId, exerciseId: exerciseId, url: url))
+        return url.map { ExerciseVideo(url: $0, addedBy: me.memberId, addedAt: .now) }
+    }
+
     public func workoutsUsing(exerciseId: String) async throws -> Int {
         // O contrato não tem uma query de uso; conta nos treinos dos membros visíveis.
         var count = 0

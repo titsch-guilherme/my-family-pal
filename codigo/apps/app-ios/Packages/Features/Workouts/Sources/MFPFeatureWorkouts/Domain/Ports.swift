@@ -53,6 +53,10 @@ public protocol WorkoutsGateway: Sendable {
     func createCustomExercise(_ e: Exercise) async throws -> Exercise
     func updateCustomExercise(_ e: Exercise) async throws
     func deleteCustomExercise(id: String) async throws
+    /// The family's video of the exercise, or nil without one (RF-SAU-EXERCICIO-007).
+    func video(exerciseId: String) async throws -> ExerciseVideo?
+    /// Keeps `url` as the family's video, or takes it away (nil); answers what the exercise is left with.
+    func setVideo(exerciseId: String, url: String?) async throws -> ExerciseVideo?
     /// Quantos treinos da família usam o exercício ("Ele sai de 2 treinos").
     func workoutsUsing(exerciseId: String) async throws -> Int
     func history(memberId: String, exerciseId: String) async throws -> [ExerciseHistoryEntry]

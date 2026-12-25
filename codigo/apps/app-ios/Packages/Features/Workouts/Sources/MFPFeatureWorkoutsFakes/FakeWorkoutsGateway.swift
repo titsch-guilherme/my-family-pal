@@ -125,6 +125,21 @@ public actor FakeWorkoutsGateway: WorkoutsGateway {
         }
     }
 
+    /// The family's video of each exercise (RF-SAU-EXERCICIO-007), by exercise id.
+    public private(set) var videos: [String: ExerciseVideo] = [:]
+    private var videoFailure = false
+    public func seedVideo(exerciseId: String, _ video: ExerciseVideo?) { videos[exerciseId] = video }
+    /// Makes the next change of a video fail, as the service not answering.
+    public func failNextVideo() { videoFailure = true }
+
+    public func video(exerciseId: String) async throws -> ExerciseVideo? { try check(); return videos[exerciseId] }
+    public func setVideo(exerciseId: String, url: String?) async throws -> ExerciseVideo? {
+        try check()
+        if videoFailure { videoFailure = false; throw WorkoutsError(.network) }
+        videos[exerciseId] = url.map { ExerciseVideo(url: $0, addedBy: viewerId, addedAt: Self.now) }
+        return videos[exerciseId]
+    }
+
     public func workoutsUsing(exerciseId: String) async throws -> Int {
         try check()
         return workoutsById.values.filter { $0.items.contains { $0.exercise.id == exerciseId } }.count

@@ -131,6 +131,14 @@ public struct WorkoutsUseCases: Sendable {
         try await gateway.deleteCustomExercise(id: e.id)
     }
 
+    /// Adds, changes or takes away (nil) the family's video (RF-SAU-EXERCICIO-007 C01, C03, C05).
+    public func setVideo(exerciseId: String, link: String?, viewer: Viewer) async throws -> ExerciseVideo? {
+        guard viewer.isAdult else { throw WorkoutsError(.forbidden) }
+        guard let link else { return try await gateway.setVideo(exerciseId: exerciseId, url: nil) }
+        guard let url = VideoLink.normalize(link) else { throw WorkoutsError(.validation) }
+        return try await gateway.setVideo(exerciseId: exerciseId, url: url)
+    }
+
     /// Histórico do membro no exercício (RF-SAU-EXERCICIO-005): outro adulto vê; dependente com conta vê só o próprio.
     public func history(of member: HealthMember, exerciseId: String, viewer: Viewer) async throws -> [ExerciseHistoryEntry] {
         guard WorkoutAccess.canManage(member, viewer: viewer) else { throw WorkoutsError(.forbidden) }

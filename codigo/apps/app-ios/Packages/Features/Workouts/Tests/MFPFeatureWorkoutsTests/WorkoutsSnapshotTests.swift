@@ -310,6 +310,28 @@ import UIKit
         }
     }
 
+    /// The detail with the family's video, or its sheet open with `link` typed (RF-SAU-EXERCICIO-007).
+    private func video(_ id: String, seeded: Bool = false, link: String? = nil, save: Bool = false) async throws {
+        let w = await World()
+        if seeded {
+            await w.gateway.seedVideo(exerciseId: "dumbbell-pullover", ExerciseVideo(url: "https://youtu.be/abc123XYZ_0", addedBy: World.g, addedAt: at(12, 15)))
+        }
+        let m = ExerciseModel(exerciseId: "dumbbell-pullover", useCases: w.uc, flow: flow(w))
+        await m.refresh()
+        if let link { m.editVideo(); m.videoLink = link }
+        if save { await m.saveVideo() }
+        try await Captura.gravar(id) { ExerciseView(model: m, history: false, addLabel: T.exercisesAddToWorkout, onBack: {}) }
+    }
+
+    @Test("[RF-SAU-EXERCICIO-007] C01 biblioteca-exercicios-detalhe-video")
+    func bibliotecaDetalheVideo() async throws { try await video("biblioteca-exercicios-detalhe-video", seeded: true) }
+
+    @Test("[RF-SAU-EXERCICIO-007] C01 biblioteca-exercicios-adicionar-video")
+    func bibliotecaAdicionarVideo() async throws { try await video("biblioteca-exercicios-adicionar-video", link: "https://youtu.be/abc123XYZ_0") }
+
+    @Test("[RF-SAU-EXERCICIO-007] C03 biblioteca-exercicios-video-invalido")
+    func bibliotecaVideoInvalido() async throws { try await video("biblioteca-exercicios-video-invalido", link: "https://example.com/video", save: true) }
+
     @Test("[RF-SAU-EXERCICIO-005][RF-SAU-EXERCICIO-006] biblioteca-exercicios-historico")
     func bibliotecaHistorico() async throws {
         let w = await World()

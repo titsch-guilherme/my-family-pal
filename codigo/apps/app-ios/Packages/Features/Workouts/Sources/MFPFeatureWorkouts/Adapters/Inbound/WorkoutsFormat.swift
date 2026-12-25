@@ -82,6 +82,13 @@ enum Fmt {
         return date.formatted(f)
     }
 
+    /// "15 de dez.".
+    static func mediumDate(_ date: Date) -> String {
+        var f = Date.FormatStyle(date: .omitted, time: .omitted).day().month(.abbreviated).locale(locale)
+        f.timeZone = timeZone
+        return date.formatted(f)
+    }
+
     /// "2/12".
     static func shortDate(_ date: Date) -> String {
         let c = calendar.dateComponents([.day, .month], from: date)

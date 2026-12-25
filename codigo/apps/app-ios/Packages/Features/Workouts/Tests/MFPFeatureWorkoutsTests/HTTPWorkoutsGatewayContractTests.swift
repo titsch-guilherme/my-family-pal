@@ -39,6 +39,8 @@ import Testing
             "/CreateCustomExercise": #"{"commandId":"c","status":"completed","aggregateId":"fam-1"}"#,
             "/UpdateCustomExercise": #"{"commandId":"c","status":"completed"}"#,
             "/DeleteCustomExercise": #"{"commandId":"c","status":"completed"}"#,
+            "/GetExercise": #"{"exerciseId":"fam-1","origin":"family","name":"A","primaryMuscles":["back"],"secondaryMuscles":[],"equipment":"other","logType":"weight_reps","status":"active","video":{"url":"https://youtu.be/abc123XYZ_0","addedBy":"m-marina","addedAt":"2026-12-07T12:00:00Z"}}"#,
+            "/SetExerciseVideo": #"{"commandId":"c","status":"completed"}"#,
             "/CreateWorkout": #"{"commandId":"c","status":"completed","aggregateId":"w-new"}"#,
             "/UpdateWorkout": #"{"commandId":"c","status":"completed","aggregateId":"w-1"}"#,
             "/DeleteWorkout": #"{"commandId":"c","status":"completed"}"#,
@@ -63,6 +65,8 @@ import Testing
         _ = try await gw.createCustomExercise(FakeWorkoutsGateway.boxStepUp)
         try await gw.updateCustomExercise(FakeWorkoutsGateway.boxStepUp)
         try await gw.deleteCustomExercise(id: "fam-box-step-up")
+        _ = try await gw.setVideo(exerciseId: "fam-1", url: "https://youtu.be/abc123XYZ_0")
+        _ = try await gw.setVideo(exerciseId: "fam-1", url: nil)
         _ = try await gw.saveWorkout(workout)
         _ = try await updating.saveWorkout(Workout(id: "w-1", memberId: World.g, name: workout.name, manualMinutes: 45, items: workout.items))
         try await gw.deleteWorkout(id: workout.id)
@@ -104,8 +108,18 @@ import Testing
             #expect(violations.isEmpty, "\(name): \(violations)")
             checked.insert(name)
         }
-        #expect(checked == ["CreateCustomExercise", "UpdateCustomExercise", "DeleteCustomExercise", "CreateWorkout", "UpdateWorkout",
+        #expect(checked == ["CreateCustomExercise", "UpdateCustomExercise", "DeleteCustomExercise", "SetExerciseVideo", "CreateWorkout", "UpdateWorkout",
                             "DeleteWorkout", "SetWorkoutPlan", "CopyWorkout", "FinishWorkoutSession", "DiscardWorkoutSession"])
+    }
+
+    @Test("[RF-SAU-EXERCICIO-007] the family video is read from GetExercise, and taking it away sends url null")
+    func familyVideo() async throws {
+        let (gw, t) = gateway(Self.routes())
+        #expect(try await gw.video(exerciseId: "fam-1") == ExerciseVideo(url: "https://youtu.be/abc123XYZ_0", addedBy: "m-marina", addedAt: HTTPWorkoutsGateway.date("2026-12-07T12:00:00Z")!))
+        #expect(try await gw.setVideo(exerciseId: "fam-1", url: "https://youtu.be/abc123XYZ_0")?.addedBy == "m-guilherme")
+        #expect(try await gw.setVideo(exerciseId: "fam-1", url: nil) == nil)
+        let body = String(decoding: try #require(t.requests.last?.httpBody), as: UTF8.self)
+        #expect(body.contains(#""url":null"#), "\(body)")
     }
 
     @Test("B3 B4 every health call of the workouts gateway carries X-Time-Zone; family calls don't")
