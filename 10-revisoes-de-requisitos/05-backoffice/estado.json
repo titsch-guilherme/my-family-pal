@@ -2526,14 +2526,44 @@
           "hash": "a0a5722aac7c3a15",
           "hash_anterior": "4e2757084e685e56",
           "feedback": "correção mecânica (DEC-054: vale o RF-BKO-VISAO-002 aprovado); DIV-1405"
+        },
+        {
+          "rodada": "2026-12-24-r21",
+          "data": "2026-12-24",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "81f4dc70ff8a5fa2"
+        },
+        {
+          "rodada": "2026-12-24-r22",
+          "data": "2026-12-24",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "00b9b8a57bfc62f4"
+        },
+        {
+          "rodada": "2026-12-24-r22",
+          "data": "2026-12-24",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: vale o RF-BKO-VISAO-002 aprovado",
+          "divergencias": [
+            "DIV-1405"
+          ],
+          "hash": "f73e207e3e4e060e",
+          "hash_anterior": "00b9b8a57bfc62f4",
+          "feedback": "correção mecânica (DEC-054: vale o RF-BKO-VISAO-002 aprovado); DIV-1405"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-24-r20",
+      "rodada": "2026-12-24-r22",
       "data": "2026-12-24",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "a0a5722aac7c3a15",
+      "hash": "f73e207e3e4e060e",
       "rfs_hash": {
         "RF-BKO-ACAO-002": "ba95e40c8354c8fa",
         "RF-BKO-ACAO-004": "63631d166e574876",
@@ -2545,7 +2575,8 @@
         "RF-BKO-USOIA-007": "a941c3b7ea9d83f1",
         "RF-BKO-VISAO-003": "1c7d9d93696563ab",
         "RF-BKO-VISAO-004": "f206f471e2e0e2ef",
-        "RF-BKO-VISAO-005": "ca4eb173315697df"
+        "RF-BKO-VISAO-005": "ca4eb173315697df",
+        "RF-BKO-VISAO-006": "8640619ef02f39ac"
       }
     },
     "TELA:backoffice/FichaUsuario": {
@@ -2590,14 +2621,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "14dd3083115a4fa2"
+        },
+        {
+          "rodada": "2026-12-24-r21",
+          "data": "2026-12-24",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "b81ded374c2d4230"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-24-r20",
+      "rodada": "2026-12-24-r21",
       "data": "2026-12-24",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "14dd3083115a4fa2",
+      "hash": "b81ded374c2d4230",
       "rfs_hash": {
         "RF-BKO-ACAO-001": "2a2fb34b3f4f2e78",
         "RF-BKO-ACAO-003": "5eb152c7916f08c4",
@@ -6249,6 +6288,50 @@
           "feedback": "correção mecânica (DEC-054: vale o RF aprovado (RF-SAU-TREINO-007); só o destino dos textos mudou); DIV-1582"
         },
         {
+          "rodada": "2026-12-24-r21",
+          "data": "2026-12-24",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "091d19031f2e7b43"
+        },
+        {
+          "rodada": "2026-12-24-r22",
+          "data": "2026-12-24",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "5831b60225201b14"
+        },
+        {
+          "rodada": "2026-12-24-r50",
+          "data": "2026-12-24",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: soma de conteúdos já aprovados (r21 e r22 com a main)",
+          "divergencias": [
+            "DIV-1402"
+          ],
+          "hash": "695da820c3c4e551",
+          "hash_anterior": "5cad7bdac8b96a39",
+          "feedback": "correção mecânica (DEC-054: soma de conteúdos já aprovados (r21 e r22 com a main)); DIV-1402"
+        },
+        {
+          "rodada": "2026-12-24-r50",
+          "data": "2026-12-24",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: vale o RF-BKO-VISAO-003 aprovado",
+          "divergencias": [
+            "DIV-1406"
+          ],
+          "hash": "abfd23c9f3a5eb8e",
+          "hash_anterior": "695da820c3c4e551",
+          "feedback": "correção mecânica (DEC-054: vale o RF-BKO-VISAO-003 aprovado); DIV-1406"
+        },
+        {
           "rodada": "2026-12-24-r50",
           "data": "2026-12-25",
           "revisor": "Guilherme",
@@ -6401,6 +6484,62 @@
           "hash": "77fe29ee0bfe52a7",
           "hash_anterior": "32f53d55535bbc38",
           "feedback": "correção mecânica (DEC-054: vale o RF aprovado (RF-SAU-TREINO-007); só o destino dos textos mudou); DIV-1582"
+        },
+        {
+          "rodada": "2026-12-24-r50",
+          "data": "2026-12-25",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: soma de conteúdos já aprovados (r21 e r22 com a main)",
+          "divergencias": [
+            "DIV-1402"
+          ],
+          "hash": "0f99deda0110dff5",
+          "hash_anterior": "058a6e756f0b604f",
+          "feedback": "correção mecânica (DEC-054: soma de conteúdos já aprovados (r21 e r22 com a main)); DIV-1402"
+        },
+        {
+          "rodada": "2026-12-24-r50",
+          "data": "2026-12-25",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: soma de conteúdos já aprovados (r21 e r22 com a main)",
+          "divergencias": [
+            "DIV-1402"
+          ],
+          "hash": "e2e324db87999c4a",
+          "hash_anterior": "f2644a5d6b7d966b",
+          "feedback": "correção mecânica (DEC-054: soma de conteúdos já aprovados (r21 e r22 com a main)); DIV-1402"
+        },
+        {
+          "rodada": "2026-12-24-r50",
+          "data": "2026-12-25",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: soma de conteúdos já aprovados (r21 e r22 com a main)",
+          "divergencias": [
+            "DIV-1402"
+          ],
+          "hash": "b16aa7c6ee7a2694",
+          "hash_anterior": "854aba11246f945c",
+          "feedback": "correção mecânica (DEC-054: soma de conteúdos já aprovados (r21 e r22 com a main)); DIV-1402"
+        },
+        {
+          "rodada": "2026-12-24-r50",
+          "data": "2026-12-25",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: soma de conteúdos já aprovados (r21 e r22 com a main)",
+          "divergencias": [
+            "DIV-1402"
+          ],
+          "hash": "233dd1de275aa2bb",
+          "hash_anterior": "77fe29ee0bfe52a7",
+          "feedback": "correção mecânica (DEC-054: soma de conteúdos já aprovados (r21 e r22 com a main)); DIV-1402"
         }
       ],
       "decisao": "aprovado",
@@ -6408,7 +6547,7 @@
       "data": "2026-12-24",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "77fe29ee0bfe52a7"
+      "hash": "233dd1de275aa2bb"
     },
     "CT:RF-BKO-MCPMEM-001": {
       "tipo": "CT",
@@ -6859,6 +6998,34 @@
       "propagado": {
         "em": "2026-12-24T11:44:11",
         "confirmado_por": "Guilherme, chat do projeto (\"R20 aprovado\"), 2026-12-24 11:42 UTC"
+      }
+    },
+    {
+      "rodada": "2026-12-24-r21",
+      "gerada_em": "2026-12-24T12:08:56",
+      "itens": 194,
+      "registrada_em": "2026-12-24T12:10:56",
+      "revisor": "Guilherme",
+      "aprovados": 3,
+      "rejeitados": 0,
+      "pendentes": 0,
+      "propagado": {
+        "em": "2026-12-24T12:10:56",
+        "confirmado_por": "Guilherme, thread \"Implementar busca e fichas do backoffice\" (\"R21 aprovado\"), 2026-12-24 12:10 UTC"
+      }
+    },
+    {
+      "rodada": "2026-12-24-r22",
+      "gerada_em": "2026-12-24T12:22:15",
+      "itens": 194,
+      "registrada_em": "2026-12-24T12:36:14",
+      "revisor": "Guilherme",
+      "aprovados": 2,
+      "rejeitados": 0,
+      "pendentes": 0,
+      "propagado": {
+        "em": "2026-12-24T12:36:14",
+        "confirmado_por": "Guilherme, thread \"Implementar busca e fichas do backoffice\" (\"Aprovado\"), 2026-12-24 12:35 UTC"
       }
     },
     {
