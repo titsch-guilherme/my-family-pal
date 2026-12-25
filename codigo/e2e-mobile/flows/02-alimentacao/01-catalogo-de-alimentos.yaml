@@ -415,12 +415,6 @@ onFlowComplete:
       CAMPO: "Porção do rótulo, g"
       VALOR: "30"
 - runFlow:
-    file: ../../subflows/tocar-campo.yaml
-    env:
-      CAMPO: "Nome da porção.*"
-- inputText: "3 biscoitos"
-- runFlow: ../../subflows/fechar-teclado-da-folha.yaml
-- runFlow:
     file: ../../subflows/preencher-numero.yaml
     env:
       CAMPO: "Calorias, kcal"
@@ -450,6 +444,18 @@ onFlowComplete:
       CAMPO: "Gordura, g"
       VALOR: "5"
       NOVO: "sim"
+# O nome da porção vai por último: com o teclado de texto aberto, o Salvar sobe até o campo Calorias e recebe o toque dele.
+- scrollUntilVisible:
+    element: "Nome da porção.*"
+    direction: UP
+    centerElement: true
+- waitForAnimationToEnd
+- runFlow:
+    file: ../../subflows/tocar-campo.yaml
+    env:
+      CAMPO: "Nome da porção.*"
+- inputText: "3 biscoitos"
+- runFlow: ../../subflows/fechar-teclado-da-folha.yaml
 - scrollUntilVisible:
     element: "O app guarda por 100 g \\(450 kcal\\) e cria a medida “3 biscoitos = 30 g”."
     direction: DOWN
