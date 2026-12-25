@@ -237,13 +237,13 @@
                   "name": {
                     "type": "string",
                     "minLength": 1,
-                    "maxLength": 40,
+                    "maxLength": 60,
                     "pattern": "^\\S(.*\\S)?$",
-                    "description": "1 a 40 caracteres, sem espaços nas pontas."
+                    "description": "1 a 60 caracteres, sem espaços nas pontas."
                   },
                   "baseAmount": {
                     "type": "number",
-                    "maximum": 5000,
+                    "maximum": 10000,
                     "multipleOf": 0.01,
                     "exclusiveMinimum": 0,
                     "description": "Equivalência em g (sólido) ou mL (líquido)."

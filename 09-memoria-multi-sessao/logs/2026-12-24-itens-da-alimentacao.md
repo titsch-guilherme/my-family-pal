@@ -1,6 +1,6 @@
 ---
 status: ativo
-resumo: "Itens da alimentação (módulo 02): alimento composto no serviço e no web (`RF-ALI-ALIMENTO-018`); depois alimentos do dia a dia, carga das receitas e receitas do app"
+resumo: "Itens da alimentação (módulo 02): alimento composto (`RF-ALI-ALIMENTO-018`, PR 580) e alimentos do dia a dia (`RF-ALI-MACRO-013`) no serviço e no web; depois as receitas do app na família"
 ---
 # 2026-12-24: itens da alimentação que vieram da lista de compras
 
