@@ -13,7 +13,7 @@ import { commandErrorText } from './error-text.ts';
 import { allergenName, dayLong, dietName, ingredientAmount, ingredientQuantity, ingredientUnitName, kcalText, listText, mealInText, mealName, memberName, restrictionName, servingText, storedIngredient, weekdayInText } from './format.ts';
 import { SearchIcon, WARNING_PATH } from './icons.tsx';
 import { Loading, MenuBar } from './MenuBar.tsx';
-import { FamilyMealCard } from './menu-view.tsx';
+import { FamilyMealCard, useMemberUnits } from './menu-view.tsx';
 import { t } from './texts.ts';
 import { useDishInfo, useMenuAction, useMenuContext, useRememberSavedServings, useRecipeOptions, useRestrictions, useWeekParams, useWeeklyMenu } from './use-menu.ts';
 
@@ -70,6 +70,8 @@ function MealEditor({ context, menuId, meal, today, back }: { readonly context: 
   const snackbar = useSnackbar();
   const action = useMenuAction();
   const remember = useRememberSavedServings();
+  // The amounts are shown and typed in the member's units, which may arrive after the page opened.
+  useMemberUnits();
   const [recipeId, setRecipeId] = useState(meal.recipeId);
   const served = () => Object.fromEntries(context.members.map((m) => [m.memberId, servingText(servingOf(meal, m.memberId))]));
   const [texts, setTexts] = useState<Record<string, string>>(served);
@@ -99,7 +101,7 @@ function MealEditor({ context, menuId, meal, today, back }: { readonly context: 
   const flexible = shown.flexibleIngredients ?? [];
   const amounts = flexible.flatMap((i) =>
     i.members.flatMap(({ memberId, amount }) => {
-      const text = amountTexts[amountKey(i.foodId, memberId)];
+      const text = amountTexts[amountKey(i, memberId)];
       if (text === undefined || text === ingredientQuantity(amount, i.unit)) return [];
       const typed = parseAmount(text);
       return [{ memberId, foodId: i.foodId, amount: typed === null ? null : storedIngredient(typed, i.unit) }];
@@ -260,7 +262,8 @@ function MealEditor({ context, menuId, meal, today, back }: { readonly context: 
   );
 }
 
-const amountKey = (foodId: string, memberId: string) => `${foodId}:${memberId}`;
+/** With the unit, so what was typed in grams is never read as ounces when the units change. */
+const amountKey = ({ foodId, unit }: FlexibleIngredient, memberId: string) => `${foodId}:${memberId}:${ingredientUnitName(unit)}`;
 
 /** "Ingredientes flexíveis": the recipe's amount, each member's and how much to prepare (RN-ALI-CARDAPIO-018). */
 function FlexiblePanel(props: { readonly context: MenuContext; readonly ingredients: ReadonlyArray<FlexibleIngredient>; readonly texts: Readonly<Record<string, string>>; readonly onChange: (key: string, text: string) => void }) {
@@ -274,7 +277,7 @@ function FlexiblePanel(props: { readonly context: MenuContext; readonly ingredie
         // What was not typed keeps its exact amount: 46.25 g shows as 46 and still adds up as 46.25.
         const eaten = i.members.map((m) => {
           const shown = ingredientQuantity(m.amount, i.unit);
-          const text = texts[amountKey(i.foodId, m.memberId)] ?? shown;
+          const text = texts[amountKey(i, m.memberId)] ?? shown;
           const typed = parseAmount(text);
           return { ...m, text, amount: text === shown ? m.amount : typed === null ? null : storedIngredient(typed, i.unit) };
         });
@@ -296,7 +299,7 @@ function FlexiblePanel(props: { readonly context: MenuContext; readonly ingredie
                     value={m.text}
                     help={m.manual ? t.menu.manualServing : undefined}
                     error={m.amount === null ? t.menu.flexibleInvalid : undefined}
-                    onChange={(e) => props.onChange(amountKey(i.foodId, m.memberId), e.target.value)}
+                    onChange={(e) => props.onChange(amountKey(i, m.memberId), e.target.value)}
                   />
                 );
               })}

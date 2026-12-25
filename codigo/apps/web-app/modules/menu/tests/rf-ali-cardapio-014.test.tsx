@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-import { fireEvent, screen, waitFor, within } from '@testing-library/react';
+import { act, fireEvent, screen, waitFor, within } from '@testing-library/react';
 import { afterEach, describe, expect, it } from 'vitest';
 import { click, mealNames, renderMenu, words } from './harness.tsx';
 import { forgetUnits, useUnits } from './units.ts';
@@ -85,6 +85,26 @@ describe('RF-ALI-CARDAPIO-014 Ajustar os ingredientes flexíveis à meta de cada
     await click('Salvar');
     await waitFor(() => expect(h.calls.updateMeal).toHaveBeenCalled());
     expect(h.calls.updateMeal.mock.calls[0]![2].ingredientAmounts).toEqual([{ memberId: 'marina', foodId: RICE, amount: 56.7 }]);
+  });
+
+  it('[RN-ALI-ALIMENTO-011] as unidades que chegam com a tela aberta mudam o painel na hora, e 50 g digitados não viram 50 onças', async () => {
+    await renderMenu(lunch, { persona: 'flexible' });
+    expect(words(await panel())).toContain('Em gramas');
+    fireEvent.change(rice('Marina'), { target: { value: '50' } });
+    await act(() => useUnits());
+    expect(words(await panel())).toContain('Em onças');
+    expect(screen.getByRole<HTMLInputElement>('textbox', { name: 'Arroz branco cru para Marina, em onças' }).value).toBe('2,1');
+  });
+
+  it('[RN-ALI-CARDAPIO-018] mil gramas ou mais aparecem no campo sem o ponto de milhar, que seria lido como decimal', async () => {
+    const h = await renderMenu(lunch, { persona: 'flexible' });
+    await panel();
+    fireEvent.change(rice('Marina'), { target: { value: '1250' } });
+    await click('Salvar');
+    await waitFor(() => expect(h.calls.updateMeal).toHaveBeenCalledTimes(1));
+    fireEvent.click(await screen.findByRole('link', { name: 'Ajustar Frango ao curry com arroz' }));
+    await panel();
+    expect(rice('Marina').value).toBe('1250');
   });
 
   it('[RF-ALI-CARDAPIO-014] C11 Receita sem ingrediente flexível: as telas continuam como antes', async () => {
