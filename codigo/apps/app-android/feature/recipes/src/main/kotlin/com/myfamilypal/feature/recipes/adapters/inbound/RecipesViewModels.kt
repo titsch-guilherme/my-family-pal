@@ -8,6 +8,7 @@ import com.myfamilypal.core.common.code
 import com.myfamilypal.core.navigation.CreatedFood
 import com.myfamilypal.core.navigation.MfpRoute
 import com.myfamilypal.feature.recipes.application.RecipesUseCases
+import com.myfamilypal.feature.recipes.domain.AppRecipeSummary
 import com.myfamilypal.feature.recipes.domain.FoodDetail
 import com.myfamilypal.feature.recipes.domain.FoodSummary
 import com.myfamilypal.feature.recipes.domain.MealGroup
@@ -45,7 +46,7 @@ sealed interface Load<out T> {
 }
 
 /** Messages shown once, built in the UI from a resource (the state layer knows no Context). */
-enum class RecipesNotice { Saved, Deleted, Favorited, Unfavorited }
+enum class RecipesNotice { Saved, Deleted, Favorited, Unfavorited, AddedToFamily }
 
 sealed interface RecipesEffect {
     data class Navigate(val route: MfpRoute) : RecipesEffect
@@ -129,7 +130,10 @@ abstract class RecipesBaseViewModel(protected val useCases: RecipesUseCases, pro
     }
 }
 
-/** RF-ALI-RECEITA-001, RF-ALI-RESTRICAO-005 C02: the family's recipes, by meal group, favorites and name. */
+/**
+ * RF-ALI-RECEITA-001, RF-ALI-RESTRICAO-005 C02: the family's recipes, by meal group, favorites and name. With "Do app"
+ * on, the recipes of the app take their place and the meal chips filter them (RF-ALI-RECEITA-010).
+ */
 @HiltViewModel
 class RecipesListViewModel @Inject constructor(useCases: RecipesUseCases, changes: RecipesChanges) : RecipesBaseViewModel(useCases, changes) {
     /** `null` is "Todas". */
@@ -146,11 +150,18 @@ class RecipesListViewModel @Inject constructor(useCases: RecipesUseCases, change
         val text: String = "",
         val filter: Filter? = null,
         val results: Load<List<RecipeSummary>> = Load.Ready(all),
+        val fromApp: Boolean = false,
+        val appResults: Load<List<AppRecipeSummary>> = Load.Loading,
     ) {
         val searching get() = RecipesUseCases.searchText(text).isNotEmpty()
 
+        /** The list on screen: the family's or the app's. */
+        val shown: Load<List<Any>> get() = if (fromApp) appResults else results
+
+        val asked get() = Opening(text, filter, fromApp)
+
         /** No recipe at all in the family (state "vazio"). */
-        val emptyFamily get() = !searching && filter == null && all.isEmpty()
+        val emptyFamily get() = !fromApp && !searching && filter == null && all.isEmpty()
 
         val items: List<RecipeSummary>
             get() = ((results as? Load.Ready)?.value ?: emptyList()).filter { r ->
@@ -160,6 +171,9 @@ class RecipesListViewModel @Inject constructor(useCases: RecipesUseCases, change
                     is Filter.Group -> f.group in RecipeRules.groupsOfMeals(r.meals)
                 }
             }
+
+        val appItems: List<AppRecipeSummary>
+            get() = ((appResults as? Load.Ready)?.value ?: emptyList()).filter { r -> (filter as? Filter.Group)?.let { it.group in RecipeRules.groupsOfMeals(r.recipe.meals) } ?: true }
     }
 
     private val _state = MutableStateFlow<Load<State>>(Load.Loading)
@@ -167,10 +181,16 @@ class RecipesListViewModel @Inject constructor(useCases: RecipesUseCases, change
     private var searchJob: Job? = null
 
     /** The search the results on screen answer: a reload of the same one keeps them meanwhile. */
-    private var answered: String? = null
+    private var answered: Answered? = null
 
-    /** The search and the chip asked while the list still loads; the first list opens on them. */
-    data class Opening(val text: String = "", val filter: Filter? = null)
+    private data class Answered(val text: String, val fromApp: Boolean)
+
+    /** The search and the chips asked while the list still loads; the first list opens on them. */
+    data class Opening(val text: String = "", val filter: Filter? = null, val fromApp: Boolean = false) {
+        fun picked(chip: Filter?) = copy(filter = if (filter == chip) null else chip, fromApp = fromApp && chip is Filter.Group)
+
+        fun appToggled() = copy(fromApp = !fromApp, filter = filter.takeIf { it is Filter.Group })
+    }
 
     private val _opening = MutableStateFlow(Opening())
     val opening: StateFlow<Opening> = _opening.asStateFlow()
@@ -193,9 +213,9 @@ class RecipesListViewModel @Inject constructor(useCases: RecipesUseCases, change
         reloadOnChanges { refresh() }
     }
 
-    /** Loads again on the search and the chip now on screen, not on the ones asked during the first load. */
+    /** Loads again on the search and the chips now on screen, not on the ones asked during the first load. */
     fun retry() {
-        (state.value as? Load.Ready)?.value?.let { _opening.value = Opening(it.text, it.filter) }
+        (state.value as? Load.Ready)?.value?.let { _opening.value = it.asked }
         load()
     }
 
@@ -210,8 +230,8 @@ class RecipesListViewModel @Inject constructor(useCases: RecipesUseCases, change
                 is MfpResult.Failure -> _state.value = Load.Failed(all.error)
                 is MfpResult.Success -> {
                     val asked = _opening.value
-                    _state.value = Load.Ready(State(ctx, all.value, text = asked.text, filter = asked.filter))
-                    if (RecipesUseCases.searchText(asked.text).isNotEmpty()) search(0)
+                    _state.value = Load.Ready(State(ctx, all.value, text = asked.text, filter = asked.filter, fromApp = asked.fromApp))
+                    if (asked.fromApp || RecipesUseCases.searchText(asked.text).isNotEmpty()) search(0)
                     loadExtras(ctx)
                 }
             }
@@ -234,10 +254,22 @@ class RecipesListViewModel @Inject constructor(useCases: RecipesUseCases, change
         }
     }
 
+    /** "Todas" and "Favoritas" are of the family's recipes: they leave the ones of the app. */
     fun setFilter(filter: Filter?) {
-        if (state.value !is Load.Ready) return _opening.update { it.copy(filter = if (it.filter == filter) null else filter) }
-        update { it.copy(filter = if (it.filter == filter) null else filter) }
+        val s = (state.value as? Load.Ready)?.value ?: return _opening.update { it.picked(filter) }
+        val asked = s.asked.picked(filter)
+        update { it.copy(filter = asked.filter, fromApp = asked.fromApp) }
+        if (s.fromApp && !asked.fromApp) search(0)
     }
+
+    fun toggleApp() {
+        val s = (state.value as? Load.Ready)?.value ?: return _opening.update { it.appToggled() }
+        val asked = s.asked.appToggled()
+        update { it.copy(fromApp = asked.fromApp, filter = asked.filter, appResults = Load.Loading) }
+        search(0)
+    }
+
+    fun retryResults() = search(0)
 
     fun setText(text: String) {
         if (state.value !is Load.Ready) return _opening.update { it.copy(text = text) }
@@ -250,15 +282,21 @@ class RecipesListViewModel @Inject constructor(useCases: RecipesUseCases, change
         searchJob = viewModelScope.launch {
             delay(debounce)
             val s = (state.value as? Load.Ready)?.value ?: return@launch
-            if (!s.searching) {
+            if (!s.fromApp && !s.searching) {
                 answered = null
                 return@launch update { it.copy(results = Load.Ready(it.all)) }
             }
             // Data already shown is never covered (RN-APP-DADOS-007): the results stay while the same search is read
             // again, even if that read fails.
-            val asked = RecipesUseCases.searchText(s.text)
-            val reload = s.results is Load.Ready && answered == asked
-            if (!reload) update { it.copy(results = Load.Loading) }
+            val asked = Answered(RecipesUseCases.searchText(s.text), s.fromApp)
+            val reload = s.shown is Load.Ready && answered == asked
+            if (!reload) update { if (s.fromApp) it.copy(appResults = Load.Loading) else it.copy(results = Load.Loading) }
+            if (s.fromApp) {
+                val r = useCases.searchApp(s.context, s.text)
+                if (reload && r is MfpResult.Failure) return@launch
+                answered = asked
+                return@launch update { it.copy(appResults = if (r is MfpResult.Success) Load.Ready(r.value) else Load.Failed((r as MfpResult.Failure).error)) }
+            }
             val r = useCases.search(s.context, s.text)
             if (reload && r is MfpResult.Failure) return@launch
             answered = asked
@@ -342,6 +380,70 @@ class RecipeDetailViewModel @Inject constructor(useCases: RecipesUseCases, chang
             changes.changed(RecipesNotice.Deleted)
             emit(RecipesEffect.Back)
         }
+    }
+}
+
+/** RF-ALI-RECEITA-010: one recipe of the app, read only, and its copy to the family. */
+@HiltViewModel
+class AppRecipeViewModel @Inject constructor(useCases: RecipesUseCases, changes: RecipesChanges) : RecipesBaseViewModel(useCases, changes) {
+    data class Content(val context: RecipesContext, val recipe: RecipeDetail, val familyRecipeId: String?, val restrictions: MemberRestrictions? = null)
+
+    private val _state = MutableStateFlow<Load<Content>>(Load.Loading)
+    val state: StateFlow<Load<Content>> = _state.asStateFlow()
+    private var baseRecipeId: String? = null
+
+    /** The copy just made, for while the reads do not have it. */
+    private var added: String? = null
+
+    init {
+        reloadOnChanges { refresh() }
+    }
+
+    fun load(id: String) {
+        if (baseRecipeId == id) return
+        baseRecipeId = id
+        retry()
+    }
+
+    fun retry() {
+        _state.value = Load.Loading
+        refresh()
+    }
+
+    private fun refresh() {
+        val id = baseRecipeId ?: return
+        viewModelScope.launch {
+            val ctx = when (val r = useCases.context()) {
+                is MfpResult.Failure -> { if (_state.value !is Load.Ready) _state.value = Load.Failed(r.error); return@launch }
+                is MfpResult.Success -> r.value
+            }
+            when (val r = useCases.appRecipe(ctx, id)) {
+                is MfpResult.Failure -> if (_state.value !is Load.Ready) _state.value = Load.Failed(r.error)
+                is MfpResult.Success -> {
+                    val copy = r.value.familyRecipeId ?: added?.takeIf(changes::awaitingFirstRead)
+                    _state.value = Load.Ready(Content(ctx, r.value.recipe, copy, (useCases.restrictions(ctx) as? MfpResult.Success)?.value))
+                }
+            }
+        }
+    }
+
+    fun addToFamily() {
+        val c = (state.value as? Load.Ready)?.value ?: return
+        run({ copyOf(c) }) { copy ->
+            if (copy != null) {
+                changes.created(copy)
+                added = copy
+                _state.value = Load.Ready(c.copy(familyRecipeId = copy))
+            }
+            changes.changed()
+            emit(RecipesEffect.Snackbar(RecipesNotice.AddedToFamily))
+        }
+    }
+
+    /** null: another adult added it in the meantime. The family has it, which is what was asked; the next read brings the copy. */
+    private suspend fun copyOf(c: Content): MfpResult<String?> {
+        val r = useCases.addToFamily(c.context, c.recipe.recipeId)
+        return if ((r as? MfpResult.Failure)?.error?.code == "already-in-family") MfpResult.Success(null) else r
     }
 }
 

@@ -245,11 +245,12 @@ internal fun SplitOf(values: Macros) {
     )
 }
 
-/** RF-ALI-RESTRICAO-005 C02: "Contém leite · Guilherme" when the user excludes it, "Contém ovo" otherwise. */
+/** RF-ALI-RESTRICAO-005 C02: "Contém leite · Guilherme" when the user excludes it, "Contém ovo" otherwise; "Na família" first ([inFamily]). */
 @Composable
-internal fun AllergenBadges(allergens: List<String>, excluded: List<String>, member: String) {
-    if (allergens.isEmpty()) return
+internal fun AllergenBadges(allergens: List<String>, excluded: List<String>, member: String, inFamily: Boolean = false) {
+    if (allergens.isEmpty() && !inFamily) return
     FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        if (inFamily) MfpBadge(stringResource(R.string.recipes_in_family), tone = MfpTone.Success)
         allergens.forEach { a ->
             val name = RecipesFormat.lower(RecipesFormat.allergenName(a))
             MfpBadge(if (a in excluded) stringResource(R.string.recipes_contains_for, name, member) else stringResource(R.string.nutrition_contains, name), tone = MfpTone.Warning)
@@ -322,6 +323,7 @@ internal fun ShowNotice(take: () -> RecipesNotice?, snackbar: SnackbarHostState)
 
 internal fun noticeText(context: android.content.Context, notice: RecipesNotice): String = when (notice) {
     RecipesNotice.Saved -> context.getString(R.string.recipes_saved)
+    RecipesNotice.AddedToFamily -> context.getString(R.string.recipes_added_to_family)
     RecipesNotice.Deleted -> context.getString(R.string.recipes_deleted)
     RecipesNotice.Favorited -> context.getString(R.string.recipes_mark_favorite)
     RecipesNotice.Unfavorited -> context.getString(R.string.recipes_unmark_favorite)
@@ -335,7 +337,7 @@ internal fun commandErrorText(code: String): String = when (code) {
     "ingredient-required" -> stringResource(R.string.recipes_add_one_ingredient)
     "meal-required" -> stringResource(R.string.recipes_pick_one_meal)
     "duplicate-ingredient" -> stringResource(R.string.recipes_duplicate_ingredient)
-    "recipe-not-found" -> stringResource(R.string.recipes_not_found)
+    "recipe-not-found", "base-recipe-not-found" -> stringResource(R.string.recipes_not_found)
     else -> stringResource(R.string.foods_error_generic)
 }
 

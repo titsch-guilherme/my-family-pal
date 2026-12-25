@@ -36,6 +36,8 @@ class RfAppDados001Test : RecipesScreenTest() {
         override suspend fun searchRecipes(familyId: String, text: String?): MfpResult<List<RecipeSummary>> =
             if (typedOnly && text == null) real.searchRecipes(familyId, text) else later { real.searchRecipes(familyId, text) }
 
+        override suspend fun searchAppRecipes(familyId: String, text: String?) = later { real.searchAppRecipes(familyId, text) }
+
         override suspend fun getRecipe(familyId: String, recipeId: String): MfpResult<RecipeDetail> = later { real.getRecipe(familyId, recipeId) }
     }
 
@@ -149,6 +151,37 @@ class RfAppDados001Test : RecipesScreenTest() {
         s.exists("frango")
         s.exists("Frango ao curry com arroz")
         s.absent("Omelete de legumes")
+    }
+
+    @Test
+    fun `(RF-APP-DADOS-001) C02 Primeira vez no aparelho - Do app tocado durante a carga abre nas receitas do app`() {
+        s.list()
+        late()
+        s.click("Do app")
+        assertEquals(1, skeletons().size, "the chip does not restart the skeleton")
+        s.exists("Receitas prontas do app.", substring = true)
+        answered("Feijão caseiro")
+        s.absent("Feijoada")
+    }
+
+    @Test
+    fun `(RF-APP-DADOS-001) C01 Abrir com o que esta guardado - as receitas do app ficam na tela enquanto sao lidas de novo`() {
+        s.list()
+        slow.answer.complete(Unit)
+        s.idle()
+        s.click("Do app")
+        s.exists("Feijão caseiro")
+        slow.answer = CompletableDeferred()
+        slow.typedOnly = true
+        slow.fails = true
+        s.world.changes.changed()
+        late()
+        s.exists("Feijão caseiro")
+        assertTrue(skeletons().isEmpty(), "data already shown is never covered")
+        slow.answer.complete(Unit)
+        s.idle(1_500)
+        s.exists("Feijão caseiro")
+        s.absent("Tentar de novo")
     }
 
     @Test
