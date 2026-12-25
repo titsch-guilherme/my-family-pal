@@ -389,21 +389,25 @@ onFlowComplete:
     env:
       CAMPO: "Calorias, kcal"
       VALOR: "135"
+      NOVO: "sim"
 - runFlow:
     file: ../../subflows/preencher-numero.yaml
     env:
       CAMPO: "Carboidrato, g"
       VALOR: "20"
+      NOVO: "sim"
 - runFlow:
     file: ../../subflows/preencher-numero.yaml
     env:
       CAMPO: "Proteína, g"
       VALOR: "3"
+      NOVO: "sim"
 - runFlow:
     file: ../../subflows/preencher-numero.yaml
     env:
       CAMPO: "Gordura, g"
       VALOR: "5"
+      NOVO: "sim"
 - assertVisible: "O app guarda por 100 g \\(450 kcal\\) e cria a medida “3 biscoitos = 30 g”."
 - scrollUntilVisible:
     element: "Salvar"

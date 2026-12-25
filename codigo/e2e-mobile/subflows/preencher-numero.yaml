@@ -5,8 +5,10 @@ name: "preencher um campo com unidade"
 # No Android o toque é depois do número, para o cursor ficar no fim e o valor antigo sair inteiro. No iPhone o toque
 # duplo em cima do número o seleciona, e apagar tira a seleção; com o Mac carregado o toque duplo pode só pôr o cursor no
 # meio do número, por isso são duas vezes.
-# env: CAMPO (em regex), VALOR (vazio só apaga) e LARGO ("sim" quando o campo ocupa a largura toda: no iPhone o número
-# fica mais perto da borda).
+# Num campo que ainda está vazio não há o que selecionar, e os toques duplos podem passar o foco para o campo seguinte:
+# com NOVO, o iPhone só toca e digita.
+# env: CAMPO (em regex), VALOR (vazio só apaga), LARGO ("sim" quando o campo ocupa a largura toda: no iPhone o número
+# fica mais perto da borda) e NOVO ("sim" quando o campo está vazio).
 - scrollUntilVisible:
     element: ${CAMPO}
     direction: DOWN
@@ -22,10 +24,11 @@ name: "preencher um campo com unidade"
       platform: iOS
     commands:
       - tapOn: ${CAMPO}
+      - waitForAnimationToEnd
 - runFlow:
     when:
       platform: iOS
-      true: ${typeof LARGO === 'undefined'}
+      true: ${typeof LARGO === 'undefined' && typeof NOVO === 'undefined'}
     commands:
       - doubleTapOn:
           text: ${CAMPO}
@@ -37,7 +40,7 @@ name: "preencher um campo com unidade"
 - runFlow:
     when:
       platform: iOS
-      true: ${typeof LARGO !== 'undefined'}
+      true: ${typeof LARGO !== 'undefined' && typeof NOVO === 'undefined'}
     commands:
       - doubleTapOn:
           text: ${CAMPO}
@@ -46,7 +49,11 @@ name: "preencher um campo com unidade"
       - doubleTapOn:
           text: ${CAMPO}
           point: "84%,50%"
-- eraseText: 10
+- runFlow:
+    when:
+      true: ${typeof NOVO === 'undefined'}
+    commands:
+      - eraseText: 10
 - runFlow:
     when:
       true: ${VALOR != ""}
