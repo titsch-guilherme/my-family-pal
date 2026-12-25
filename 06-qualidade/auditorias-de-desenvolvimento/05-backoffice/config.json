@@ -179,27 +179,6 @@
    "decisao": "DEC-1468",
    "gatilho": "jornada E2E do login pelos clientes contra dev (frente Implementar o servidor MCP do backoffice)",
    "motivo": "É a captura `bko-entrar-autorizar-cliente`, da página de login do Cognito. A outra captura da tela, `bko-entrar-sessao-expirada`, existe e continua sendo refeita."
-  },
-  {
-   "rf": "RF-BKO-CATBASE-008",
-   "telas": [
-    "Lotes"
-   ],
-   "componentes": [
-    "web-admin-app"
-   ],
-   "casos": [
-    "C02"
-   ],
-   "verificacoes": [
-    "casos",
-    "criterios",
-    "visual",
-    "design"
-   ],
-   "decisao": "DEC-1432",
-   "gatilho": "tela Lotes do backoffice (PR seguinte da mesma frente)",
-   "motivo": "A lista de lotes no painel entra com a tela Lotes."
   }
  ],
  "nativos": [
@@ -486,13 +465,6 @@
     "C04"
    ],
    "motivo": "Regra da API de gestão, do servidor MCP ou do serviço, sem tela própria: provado por teste do serviço ou do servidor MCP."
-  },
-  {
-   "rf": "RF-BKO-CATBASE-007",
-   "criterios": [
-    "C03"
-   ],
-   "motivo": "Variação de um estado já capturado (mensagem de erro, botão ausente ou desligado, filtro aplicado), sem desenho próprio no protótipo: provada por teste de tela, com linha de nível screenshot."
   },
   {
    "rf": "RF-BKO-MCP-001",

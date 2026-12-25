@@ -71,6 +71,9 @@ Implemente contra o **fake** do contrato (`adapters/outbound`) para não depende
 | Lotes | expanded | NavigationRail | 1 | 5 colunas | — | o próprio |
 | Lotes | large | rail expandido (gaveta) | 1 | 5 colunas | — | o próprio |
 
+- Catalogo: a medição é anterior ao protótipo atual (rode `auditoria_dev.py consistencia <modulo>` e gere a spec de novo).
+- Lotes: a medição é anterior ao protótipo atual (rode `auditoria_dev.py consistencia <modulo>` e gere a spec de novo).
+
 **Componentes do design system** (implemente ou reutilize antes da tela; cada um tem a própria spec):
 
 | Componente | Spec na plataforma | Etapa do design |
