@@ -31,7 +31,7 @@ describe('AgentCore contract (ADR-0007)', () => {
 
 describe('model configuration', () => {
   const model = { MODEL_ID: 'us.anthropic.claude-haiku-5-5', MODEL_PRICES: '1,5,0.1,1.25', GUARDRAIL_ID: 'g', GUARDRAIL_VERSION: '1', AWS_REGION: 'us-east-1' };
-  const aws = { SERVICE_ENV: 'dev', TABLE_NAME: 't', API_BASE_URL: 'https://api.example.com', COGNITO_USER_POOL_ID: 'p', COGNITO_CLIENT_IDS: 'web', ...model };
+  const aws = { SERVICE_ENV: 'dev', TABLE_NAME: 't', SHARED_TABLE_NAME: 's', API_BASE_URL: 'https://api.example.com', COGNITO_USER_POOL_ID: 'p', COGNITO_CLIENT_IDS: 'web', ...model };
 
   it('without a model, the assistant answers nobody', async () => {
     const { app } = await makeApp();
@@ -40,12 +40,11 @@ describe('model configuration', () => {
     expect(sent.body).toContain('assistant.unavailable.title');
   });
 
-  it('reads the model, its prices and the limits', () => {
-    expect(loadConfig({ ...aws, MODEL_FIELDS: '{"thinking":{"type":"disabled"}}', TURN_TOOL_CALLS: '4', FAMILY_MONTHLY_USD: '1.5' })).toMatchObject({
+  it('reads the model, its prices and the size of an answer', () => {
+    expect(loadConfig({ ...aws, MODEL_FIELDS: '{"thinking":{"type":"disabled"}}', TURN_OUTPUT_TOKENS: '2000' })).toMatchObject({
       model: { modelId: model.MODEL_ID, prices: { input: 1, output: 5, cacheRead: 0.1, cacheWrite: 1.25 }, guardrail: { id: 'g', version: '1' }, fields: { thinking: { type: 'disabled' } } },
-      limits: { toolCalls: 4, modelCalls: 6, durationMs: 60_000, inputTokens: 40_000, outputTokensPerCall: 1_000 },
+      outputTokensPerCall: 2_000,
       quota: { perMinute: 10, perDay: 200 },
-      monthlyFamilyCost: 1_500_000,
     });
   });
 
@@ -57,7 +56,7 @@ describe('model configuration', () => {
     ['no prices', { MODEL_PRICES: undefined }],
     ['incomplete prices', { MODEL_PRICES: '1,5,,1' }],
     ['no content filter', { GUARDRAIL_ID: undefined }],
-    ['a limit out of range', { TURN_TOOL_CALLS: '100' }],
+    ['a limit out of range', { TURN_OUTPUT_TOKENS: '100' }],
   ])('refuses %s', (_name, change) => {
     expect(() => loadConfig({ ...aws, ...change })).toThrow();
   });
@@ -104,6 +103,7 @@ describe('configuration', () => {
   const aws = {
     SERVICE_ENV: 'dev',
     TABLE_NAME: 'mfp-dev-agente',
+    SHARED_TABLE_NAME: 'mfp-dev-agente-shared',
     API_BASE_URL: 'https://api.example.com',
     COGNITO_USER_POOL_ID: 'us-east-1_abc',
     COGNITO_CLIENT_IDS: 'web, android',
@@ -120,6 +120,7 @@ describe('configuration', () => {
   it.each([
     ['memory store', { STORE: 'memory' }],
     ['no table', { TABLE_NAME: undefined }],
+    ['no table for what is sent to the team', { SHARED_TABLE_NAME: undefined }],
     ['no API origin', { API_BASE_URL: undefined }],
     ['API without TLS', { API_BASE_URL: 'http://api.example.com' }],
     ['no user pool', { COGNITO_USER_POOL_ID: undefined }],

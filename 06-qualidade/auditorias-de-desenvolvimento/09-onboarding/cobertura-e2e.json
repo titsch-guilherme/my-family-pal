@@ -38,7 +38,8 @@
       "cenario": "C01",
       "titulo": "Primeira abertura depois de criar a família",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "01-apresentacao-dos-modulos"
     },
     {
       "rf": "RF-ONB-MODULOS-001",
@@ -62,7 +63,8 @@
       "cenario": "C02",
       "titulo": "Quem entra por convite",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "01-apresentacao-dos-modulos"
     },
     {
       "rf": "RF-ONB-MODULOS-001",
@@ -85,7 +87,8 @@
       "cenario": "C03",
       "titulo": "Antes de entrar na conta",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "01-apresentacao-dos-modulos"
     },
     {
       "rf": "RF-ONB-MODULOS-002",
@@ -109,7 +112,8 @@
       "cenario": "C01",
       "titulo": "Avançar",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "01-apresentacao-dos-modulos"
     },
     {
       "rf": "RF-ONB-MODULOS-002",
@@ -132,7 +136,8 @@
       "cenario": "C02",
       "titulo": "Voltar",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "01-apresentacao-dos-modulos"
     },
     {
       "rf": "RF-ONB-MODULOS-002",
@@ -155,7 +160,8 @@
       "cenario": "C04",
       "titulo": "Terminar",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "01-apresentacao-dos-modulos"
     },
     {
       "rf": "RF-ONB-MODULOS-003",
@@ -178,7 +184,8 @@
       "cenario": "C01",
       "titulo": "Pular na primeira página",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "01-apresentacao-dos-modulos"
     },
     {
       "rf": "RF-ONB-MODULOS-003",
@@ -201,14 +208,16 @@
       "cenario": "C02",
       "titulo": "Pular não traz de volta",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "01-apresentacao-dos-modulos"
     },
     {
       "rf": "RF-ONB-MODULOS-005",
       "cenario": "C04",
       "titulo": "Teclado no navegador",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "01-apresentacao-dos-modulos"
     },
     {
       "rf": "RF-ONB-MODULOS-006",
@@ -254,7 +263,8 @@
       "cenario": "C03",
       "titulo": "Atualização sem novidade",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "01-apresentacao-dos-modulos"
     },
     {
       "rf": "RF-ONB-REGISTRO-001",
@@ -277,7 +287,8 @@
       "cenario": "C01",
       "titulo": "Ver até o fim",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "01-apresentacao-dos-modulos"
     },
     {
       "rf": "RF-ONB-REGISTRO-001",
@@ -300,7 +311,8 @@
       "cenario": "C02",
       "titulo": "Sair da conta",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "01-apresentacao-dos-modulos"
     },
     {
       "rf": "RF-ONB-REGISTRO-001",
@@ -323,7 +335,8 @@
       "cenario": "C03",
       "titulo": "Outra pessoa no mesmo aparelho",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "01-apresentacao-dos-modulos"
     },
     {
       "rf": "RF-ONB-REGISTRO-002",
@@ -346,14 +359,16 @@
       "cenario": "C02",
       "titulo": "Outro canal",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "01-apresentacao-dos-modulos"
     },
     {
       "rf": "RF-ONB-REGISTRO-002",
       "cenario": "C04",
       "titulo": "Dados do navegador apagados",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "01-apresentacao-dos-modulos"
     },
     {
       "rf": "RF-ONB-REGISTRO-003",

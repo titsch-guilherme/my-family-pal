@@ -24,6 +24,8 @@ export const PT_BR = {
     statusDeactivated: 'Desativado',
     deactivate: 'Desativar',
     lastAccess: 'Último acesso',
+    channelApi: 'API',
+    channelMcp: 'MCP',
     cancel: 'Cancelar',
     confirm: 'Confirmar',
     loadError: 'Não foi possível carregar. Tente de novo.',
@@ -84,6 +86,11 @@ export const PT_BR = {
     factorPasskey: 'Passkey',
     factorApp: 'Autenticador',
   },
+  opsAccount: {
+    disconnectTitle: (client: string) => `Desconectar ${client}?`,
+    disconnectBody: 'O acesso dele termina agora. Para usar de novo, entre outra vez pelo cliente.',
+    disconnected: (client: string) => `${client} foi desconectado.`,
+  },
 };
 
 export type Texts = typeof PT_BR;
@@ -111,6 +118,8 @@ export const EN_US: Texts = {
     statusDeactivated: 'Deactivated',
     deactivate: 'Deactivate',
     lastAccess: 'Last access',
+    channelApi: 'API',
+    channelMcp: 'MCP',
     cancel: 'Cancel',
     confirm: 'Confirm',
     loadError: 'Could not load. Try again.',
@@ -170,5 +179,10 @@ export const EN_US: Texts = {
     outcomeUnknown: 'We could not confirm whether the change was made. Check the list before trying again.',
     factorPasskey: 'Passkey',
     factorApp: 'Authenticator',
+  },
+  opsAccount: {
+    disconnectTitle: (client: string) => `Disconnect ${client}?`,
+    disconnectBody: 'Its access ends now. To use it again, sign in from the client.',
+    disconnected: (client: string) => `${client} was disconnected.`,
   },
 };

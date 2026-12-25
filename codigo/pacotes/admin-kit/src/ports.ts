@@ -20,15 +20,60 @@ export interface Confirmation {
   /** Hash of the operation and its parameters. */
   readonly fingerprint: string;
   readonly expiresAt: Date;
+  /** Only of an action an MCP client asked for and that needs the passkey. */
+  readonly approval?: Approval;
+}
+
+/** What the operator reads in the dashboard before approving one action of an MCP client with the passkey (DEC-1460). */
+export interface Approval {
+  readonly clientId: string;
+  readonly operation: string;
+  readonly target: AuditTarget;
+  readonly effect: string;
+  readonly reason?: Reason;
+  readonly requestedAt: Date;
+  readonly approved: boolean;
 }
 
 export interface ConfirmationStore {
   save(confirmation: Confirmation): Promise<void>;
-  /** Spends the confirmation; `false` when it is unknown, expired, already used or of another operator or parameters. */
-  consume(id: string, operatorId: string, fingerprint: string, now: Date): Promise<boolean>;
+  /** `undefined` when it is unknown, expired, already used or of another operator. */
+  find(id: string, operatorId: string, now: Date): Promise<Confirmation | undefined>;
+  /** Approves the action of a confirmation that has an `approval`; `false` when `find` would not give it. */
+  approve(id: string, operatorId: string, now: Date): Promise<boolean>;
+  /**
+   * Spends the confirmation; `false` when it is unknown, expired, already used or of another operator or parameters, or
+   * when `approved` is asked for and it is not.
+   */
+  consume(id: string, operatorId: string, fingerprint: string, now: Date, options?: { readonly approved?: boolean }): Promise<boolean>;
+}
+
+/** The calls of an operator, shared by every service that has management operations. */
+export interface CallCounter {
+  /** Counts one more call and answers how many there are in this second and in this day (UTC), with it. */
+  add(subject: string, now: Date): Promise<{ readonly inSecond: number; readonly inDay: number }>;
 }
 
 export type Channel = 'web' | 'api' | 'mcp';
+
+/** One sign-in of an operator with a client (RN-BKO-MCP-007). Every token renewed from it belongs to the same connection. */
+export interface Connection {
+  readonly id: string;
+  readonly operatorId: string;
+  readonly clientId: string;
+  readonly channel: Channel;
+  readonly connectedAt: Date;
+  readonly lastUsedAt: Date;
+}
+
+export interface ConnectionStore {
+  /** Notes the use of a connection, new or known; `false` when it was revoked. */
+  use(connection: Connection): Promise<boolean>;
+  /** The connections of an operator whose session may still be open. */
+  list(operatorId: string, now: Date): Promise<ReadonlyArray<Connection>>;
+  /** From now on `use` refuses it; `false` when the operator has no such connection. */
+  revoke(operatorId: string, id: string): Promise<boolean>;
+}
 
 export interface Reason {
   readonly category: string;
@@ -80,3 +125,12 @@ export interface AuditRecord {
 export interface AuditWriter {
   append(record: AuditRecord): Promise<void>;
 }
+
+/** What was done to one family or account, for its timeline (RN-BKO-VISAO-006). The whole trail is read by servico-backoffice. */
+export interface AuditReader {
+  /** Newest first, only the records before the position `<at>#<id>` when there is one. */
+  about(id: string, before?: string): AsyncIterable<AuditRecord>;
+}
+
+/** The family a record is about, or the account when it has none. */
+export const aboutOf = ({ familyId, target }: AuditRecord): string | undefined => familyId ?? (target?.type === 'family' || target?.type === 'user' ? target.id : undefined);

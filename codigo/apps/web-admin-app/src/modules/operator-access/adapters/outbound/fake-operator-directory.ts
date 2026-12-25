@@ -3,7 +3,8 @@ import type { OperatorDirectory } from '../../domain/operator-directory.ts';
 
 const EIGHT_HOURS_MS = 8 * 60 * 60_000;
 
-/** In the tab, for the audit captures: `inactive` is an account without access; `support`, an operator without the area Operadores. */
+/** In the tab, for the audit captures: `inactive` is an account without access; `support`, an operator without the area Operadores;
+ * `read-only`, one who only reads. */
 const ACCESS_KEY = 'mfp.fake.operator-access';
 
 /** Persona of the approved prototypes: synthetic data. */
@@ -13,8 +14,9 @@ export function createFakeOperatorDirectory(operator: Partial<Operator> = {}): O
     async current() {
       const access = sessionStorage.getItem(ACCESS_KEY);
       if (access === 'inactive') return { status: 'inactive' };
-      if (access === 'support') return { status: 'active', operator: { name: 'Bia', roles: ['support'], sessionExpiresAt } };
-      return { status: 'active', operator: { name: 'Rafa', roles: ['platform-admin'], sessionExpiresAt, ...operator } };
+      if (access === 'support') return { status: 'active', operator: { id: 'op_bia', name: 'Bia', email: 'bia@my-family-pal.com', roles: ['support'], sessionExpiresAt } };
+      if (access === 'read-only') return { status: 'active', operator: { id: 'op_dani', name: 'Dani', email: 'dani@my-family-pal.com', roles: ['read-only'], sessionExpiresAt } };
+      return { status: 'active', operator: { id: 'op_rafa', name: 'Rafa', email: 'rafa@my-family-pal.com', roles: ['platform-admin'], sessionExpiresAt, ...operator } };
     },
   };
 }

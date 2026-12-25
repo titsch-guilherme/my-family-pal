@@ -6,6 +6,8 @@ Geradores dos artefatos de carga dos catálogos base (ADR-0074). Cada pasta é u
 |---|---|---|---|
 | Exercícios (ART-EXERCICIOS) | [`exercicios/`](exercicios/) | `servico-saude` e os três apps | Arquivo no git, embutido nos apps e lido pelo serviço (`DEC-550`) |
 | Alimentos (`CATALOG#base`) | [`alimentos/`](alimentos/) | `servico-alimentacao` | Lambda `base-catalog-load`, chamada por um CDK Trigger no deploy (`DEC-540`) |
+| Produtos de marca (Open Food Facts) | [`alimentos-de-marca/`](alimentos-de-marca/) | `servico-alimentacao` | Lambda `branded-catalog-load`, que lê os arquivos do bucket de cargas da `mfp-shared` (`DEC-1711`); só em `dev` por enquanto |
+| Receitas (`CATALOG#recipes-base`) | [`receitas/`](receitas/) | `servico-alimentacao` | A mesma Lambda `base-catalog-load`, depois dos alimentos (`DEC-1672`) |
 
 ## Alimentos
 
@@ -16,7 +18,53 @@ Geradores dos artefatos de carga dos catálogos base (ADR-0074). Cada pasta é u
 node codigo/ferramentas-de-carga/alimentos/gerar.ts --fontes <pasta dos zips> --versao 2026-12-14.1
 ```
 
-3. Confira o `relatorio.md` e rode os testes do `servico-alimentacao` (`rf-ali-alimento-017`). O mesmo artefato vai para `dev` no merge e para `prod` no deploy aprovado.
+3. Confira o `relatorio.md` e rode os testes do `servico-alimentacao` (`rf-ali-alimento-017`, `busca-relevancia`). O mesmo artefato vai para `dev` no merge e para `prod` no deploy aprovado.
+
+O nome em pt-BR de cada item vem de tradução automática do nome inteiro (ADR-0075, `DEC-346`, `DEC-1561`): o gerador usa o mesmo `exercicios/traduzir.swift` dos exercícios (Translation da Apple, no aparelho; macOS 26 ou mais novo com o pacote pt-BR), traduz só o que ainda não está em `alimentos/traducoes.pt-BR.json` e marca o item `translation: machine` até a revisão por amostra. A tradução automática trocava centenas de alimentos (vitela virava vinho); em 2026-12-24 o cache inteiro foi refeito por um glossário revisto termo a termo, separado pelas vírgulas do nome, com concordância de gênero e número, e as marcas ficaram em inglês. Os testes `busca-relevancia` guardam as buscas de referência. Um item novo ainda passa pela tradução automática: confira o nome antes de publicar. Para corrigir uma tradução, mude o cache e refaça o artefato sem baixar o USDA de novo:
+
+```bash
+node codigo/ferramentas-de-carga/alimentos/gerar.ts --do-artefato --versao AAAA-MM-DD.N
+```
+
+`--do-artefato` lê os itens do `artefato/alimentos-base.jsonl.gz` atual e os descartes do `relatorio.md` anterior.
+
+## Produtos de marca
+
+A fonte é o export JSONL do Open Food Facts (ODbL, 14 GB), trocado todo dia no mesmo endereço. Por isso a carga tem dois passos: `extrair.ts` guarda só os produtos vendidos nos EUA e os campos usados, com o SHA-256 da fonte e do extrato; `gerar.ts` parte do extrato e é determinístico. Os arquivos passam do limite do git e ficam no bucket `mfp-shared-load-artifacts-<conta>`; aqui ficam só o `manifesto.json` e o `relatorio.md`.
+
+Para publicar uma versão:
+
+1. Rode o workflow `publicar-carga` com uma versão nova (`AAAA-MM-DD.N`). O responsável aprova no Environment `platform`. O workflow grava o extrato e os dois arquivos da carga, e nunca escreve por cima de uma versão que já existe.
+2. Baixe o artefato `manifesto-alimentos-de-marca-<versão>` da execução, confira o relatório e ponha os dois arquivos em `alimentos-de-marca/artefato/` por PR.
+3. O merge aplica a carga em `dev`. O deploy não espera a carga terminar: o resultado está no log da função `BrandedCatalogLoad`.
+
+Para medir ou testar uma mudança do gerador na sua máquina, sem publicar:
+
+```bash
+node codigo/ferramentas-de-carga/alimentos-de-marca/extrair.ts --fonte <openfoodfacts-products.jsonl.gz> --saida <pasta>
+node --max-old-space-size=8192 codigo/ferramentas-de-carga/alimentos-de-marca/gerar.ts --extrato <pasta> --saida <pasta> --versao AAAA-MM-DD.N
+```
+
+O `gerar.ts` escreve o manifesto em `artefato/`: não faça commit dele se os arquivos não estiverem no bucket, porque a função de carga recusa o que não bate com o hash.
+
+A ODbL pede que a cópia adaptada seja oferecida a quem usa o app. O arquivo público e o link em "Licenças e atribuições" vêm antes de `prod` (`DEC-1710`).
+
+## Receitas
+
+A planilha do responsável fica fora do repositório (`DEC-521`): só o nome genérico do prato, o rendimento e os ingredientes com quantidade entram no artefato.
+
+```bash
+node codigo/ferramentas-de-carga/receitas/gerar.ts --planilha <arquivo .xlsx> --versao AAAA-MM-DD.N
+```
+
+O gerador liga cada ingrediente a um alimento do artefato de alimentos que está no repositório. O que não casa vai para a lista para revisão do `artefato/relatorio.md`, e a receita não entra. Para corrigir, mude um destes arquivos e gere uma versão nova; o artefato não se edita à mão:
+
+| Arquivo em `receitas/` | O que diz |
+|---|---|
+| `pareamentos.json` | Que alimento é cada ingrediente e quanto pesa uma medida (dente, maço, unidade) que o USDA não tem |
+| `pratos.json` | O nome genérico de cada prato em pt-BR e en-US, os nomes que ele tem na planilha e o rendimento, quando a planilha não o dá em porções |
+
+Confira o relatório e rode os testes `rf-ali-receita-011` do `servico-alimentacao`.
 
 ## Exercícios
 

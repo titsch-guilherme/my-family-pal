@@ -1,9 +1,9 @@
 ---
 id: GOV-WAYS-OF-WORKING
 status: aprovado
-deriva_de: [AGENTS.md, 08-governanca/decisoes-vigentes.md, ADR-0066, ADR-0067, ADR-0077, ADR-0081, DEC-663, DEC-670, DEC-671, DEC-672, DEC-673, DEC-730, DEC-731, DEC-732, DEC-780, DEC-791, DEC-792]
+deriva_de: [AGENTS.md, 08-governanca/decisoes-vigentes.md, ADR-0066, ADR-0067, ADR-0077, ADR-0081, DEC-663, DEC-670, DEC-671, DEC-672, DEC-673, DEC-730, DEC-731, DEC-732, DEC-780, DEC-791, DEC-792, DEC-1655, DEC-1696]
 afeta: [AGENTS.md, .claude/skills, todas as pastas]
-atualizado: 2026-12-23
+atualizado: 2026-12-24
 aprovado_em: 2026-12-17   # regras confirmadas pelo responsável (DEC-672)
 ---
 
@@ -64,7 +64,7 @@ Valem para os PRs abertos a partir de 2026-12-18; os que já estavam abertos seg
 1. **PR pequeno (`DEC-732`).** Um PR por RF, ou por capacidade e plataforma, com cerca de 1.500 linhas de código de produto escrito à mão no máximo. Testes, arquivos gerados, capturas, registros e documentos não contam. Se passar disso, divida o PR ou explique na descrição por que não dá. O portão avisa.
 2. **Nada empilhado (`DEC-730`).** Cada PR parte da `main` e leva só o seu trabalho. O Android não parte da branch do web, nem o web da do serviço. O PR que depende de outro começa depois que esse outro entrou. Até lá, a thread adianta o que não depende dele.
 3. **Capturas só no fim (`DEC-731`).** Durante o código, a thread compara só as telas que está mudando. Com o código pronto e os testes passando, ela faz uma rodada de capturas, só das telas que o PR tocou, e roda o portão. O portão lista as capturas que faltam ou que o próprio PR envelheceu, com o comando do web (`capturar-web.cjs --so`). Trazer a `main` não envelhece captura no portão de código.
-4. **Fila de entrada (`DEC-730`).** Com o PR aprovado ou na passada final, o coordenador põe ele na fila e avisa a vez. Só então a thread traz a `main`, **uma vez**, roda os testes das áreas tocadas e o portão de novo, sem recapturar, e a revisão mergeia. Trazer a `main` antes disso, só com conflito que impeça a revisão ou com algo dela de que o PR precise, dito no PR.
+4. **Fila de entrada (`DEC-730`).** Com o PR aprovado ou na passada final, o coordenador põe ele na fila e avisa a vez. Só então a thread traz a `main`, **uma vez**, roda os testes das áreas tocadas e o portão de novo, sem recapturar, e a revisão mergeia com a CI do head verde. Se a CI já estava toda verde e o único conflito novo foi em arquivo gerado (inclusive histórico de aprovações, carimbo do catálogo de textos e specs), a revisão pode mergear sem CI nova, nas condições da `DEC-1655` e da `DEC-1696` (skill `/revisar-pr`, seção 7). Trazer a `main` antes disso, só com conflito que impeça a revisão ou com algo dela de que o PR precise, dito no PR.
 5. **Correção pedida pela revisão** recaptura só as telas que a correção tocou.
 
 **Exceção de portão** é só do responsável, vale para um PR e vira `DEC` (`DEC-523`, `DEC-612`). A thread primeiro resolve a dívida dos RFs que toca (`DEC-662`). Se não conseguir, o PR espera e ela manda a lista do que falta.

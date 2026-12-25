@@ -1,0 +1,30 @@
+import AdminGetFamily from '@mfp/contracts/family/admin/queries/AdminGetFamily.v1.json' with { type: 'json' };
+import AdminGetUser from '@mfp/contracts/family/admin/queries/AdminGetUser.v1.json' with { type: 'json' };
+import AdminGetFamilyTimeline from '@mfp/contracts/family/admin/queries/AdminGetFamilyTimeline.v1.json' with { type: 'json' };
+import AdminSearchAccounts from '@mfp/contracts/family/admin/queries/AdminSearchAccounts.v1.json' with { type: 'json' };
+import type { AdminApi } from '@mfp/admin-kit';
+import type { AdminRecords } from '../../../application/admin-records.ts';
+import type { AdminSearch } from '../../../application/admin-search.ts';
+import type { TimelineQuery } from '../../../application/timeline.ts';
+
+export interface AdminQueryHandlers {
+  readonly search: AdminSearch;
+  readonly records: AdminRecords;
+  readonly timeline: TimelineQuery;
+}
+
+/** The management queries of the service (ADR-0061). The third argument is what the trail says each one was about. */
+export const registerAdminQueries = (admin: AdminApi, { search, records, timeline }: AdminQueryHandlers): void => {
+  admin.query(AdminSearchAccounts, search, ({ term }) => ({ term }));
+  admin.query(AdminGetUser, records.getUser, ({ userId }, user) => ({
+    target: { type: 'user', id: userId, ...(user ? { label: user.name } : {}) },
+    familyId: user?.family?.familyId,
+  }));
+  admin.query(AdminGetFamily, records.getFamily, ({ familyId }, family) => ({
+    target: { type: 'family', id: familyId, ...(family ? { label: family.name } : {}) },
+    familyId,
+  }));
+  admin.query(AdminGetFamilyTimeline, timeline, ({ familyId, userId }) => ({
+    ...(familyId ? { target: { type: 'family', id: familyId }, familyId } : userId ? { target: { type: 'user', id: userId } } : {}),
+  }));
+};

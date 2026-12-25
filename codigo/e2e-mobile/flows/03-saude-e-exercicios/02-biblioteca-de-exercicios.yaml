@@ -13,7 +13,8 @@ onFlowComplete:
 #
 # Cobre (requisito · caso), como registra a matriz de cobertura do módulo:
 #   RF-SAU-TREINO-001    · C02 Sem treinos
-#   RF-SAU-EXERCICIO-001 · C02 Filtrar por grupo muscular e equipamento; C04 Nada encontrado
+#   RF-SAU-EXERCICIO-001 · C02 Filtrar por grupo muscular e equipamento; C04 Nada encontrado; C07 Filtros recolhidos
+#                          (só Android por enquanto: o iPhone ainda mostra os filtros abertos na tela)
 #   RF-SAU-EXERCICIO-002 · C01 Detalhe de um exercício base
 #   RF-SAU-EXERCICIO-004 · C03 Exercício base não é editável
 # Fora desta lista: criar o exercício da família (EXERCICIO-003; a lista da biblioteca nem sempre mostra o exercício
@@ -52,8 +53,17 @@ onFlowComplete:
 - assertVisible: "Novo treino"
 
 # Costas e Halteres: só exercícios de costas com halteres; os dois filtros ficam marcados e saem com um toque
-# (EXERCICIO-001 C02).
+# (EXERCICIO-001 C02). No Android eles ficam atrás de "Filtros" (C07).
 - tapOn: "Biblioteca de exercícios"
+- runFlow:
+    when:
+      platform: Android
+    commands:
+      - extendedWaitUntil:
+          visible: "Filtros"
+          timeout: 20000
+      - assertNotVisible: "Filtrar por grupo muscular"
+      - tapOn: "Filtros"
 - extendedWaitUntil:
     visible: "Filtrar por grupo muscular"
     timeout: 20000
@@ -65,6 +75,13 @@ onFlowComplete:
 - runFlow:
     file: ../../subflows/conferir-filtro.yaml
     env: { FILTRO: "Halteres", MARCADO: "true" }
+- runFlow:
+    when:
+      platform: Android
+    commands:
+      - tapOn: "Ver \\d+ exercícios?"
+      - assertNotVisible: "Filtrar por grupo muscular"
+      - assertVisible: "Filtros, 2 ativos"
 - extendedWaitUntil:
     visible: ".*halteres em par.*"
     timeout: 20000
@@ -75,18 +92,35 @@ onFlowComplete:
     timeout: 30000
 - assertNotVisible: "Remada curvada com barra"
 - assertNotVisible: "Supino reto com barra"
-- scrollUntilVisible:
-    element: "Halteres"
-    direction: UP
-    timeout: 30000
-- tapOn: "Halteres"
 - runFlow:
-    file: ../../subflows/conferir-filtro.yaml
-    env: { FILTRO: "Halteres", MARCADO: "false" }
-- tapOn: "Todos"
+    when:
+      platform: Android
+    commands:
+      - scrollUntilVisible:
+          element: "Tirar o filtro Halteres"
+          direction: UP
+          timeout: 30000
+      - tapOn: "Tirar o filtro Halteres"
+      - assertVisible: "Filtros, 1 ativo"
+      - tapOn: "Tirar o filtro Costas"
+      - assertNotVisible: "Filtros ativos"
+      - assertVisible: "Filtros"
 - runFlow:
-    file: ../../subflows/conferir-filtro.yaml
-    env: { FILTRO: "Costas", MARCADO: "false" }
+    when:
+      platform: iOS
+    commands:
+      - scrollUntilVisible:
+          element: "Halteres"
+          direction: UP
+          timeout: 30000
+      - tapOn: "Halteres"
+      - runFlow:
+          file: ../../subflows/conferir-filtro.yaml
+          env: { FILTRO: "Halteres", MARCADO: "false" }
+      - tapOn: "Todos"
+      - runFlow:
+          file: ../../subflows/conferir-filtro.yaml
+          env: { FILTRO: "Costas", MARCADO: "false" }
 
 # Exercício base: ilustração, músculos principais e auxiliares no mapa, equipamento, passos e o aviso; sem editar nem
 # excluir, com "Duplicar como exercício da família" (EXERCICIO-002 C01, EXERCICIO-004 C03).

@@ -16,6 +16,14 @@ export const TEXTS = {
       "Você continua na família como Membro. Só um administrador pode devolver o papel a você."
     ]
   },
+  "addFood.quickCalories": {
+    "en-US": [
+      "Quick calories"
+    ],
+    "pt-BR": [
+      "Calorias rápidas"
+    ]
+  },
   "adult.demoteSelfTitle": {
     "en-US": [
       "Stop being an admin?"
@@ -136,6 +144,22 @@ export const TEXTS = {
       "Convidar alguém"
     ]
   },
+  "assistant.view.people": {
+    "en-US": [
+      "{count} people"
+    ],
+    "pt-BR": [
+      "{count} pessoas"
+    ]
+  },
+  "assistant.view.peopleOne": {
+    "en-US": [
+      "1 person"
+    ],
+    "pt-BR": [
+      "1 pessoa"
+    ]
+  },
   "assistant.workout.confirm.discard": {
     "en-US": [
       "Discard this workout?"
@@ -166,14 +190,6 @@ export const TEXTS = {
     ],
     "pt-BR": [
       "Concluir treino"
-    ]
-  },
-  "assistant.workout.kg": {
-    "en-US": [
-      "kg"
-    ],
-    "pt-BR": [
-      "kg"
     ]
   },
   "assistant.workout.repsUnit": {
@@ -320,6 +336,22 @@ export const TEXTS = {
       "Alterar registro"
     ]
   },
+  "exercises.addVideo": {
+    "en-US": [
+      "Add video"
+    ],
+    "pt-BR": [
+      "Adicionar vídeo"
+    ]
+  },
+  "exercises.changeVideo": {
+    "en-US": [
+      "Change video"
+    ],
+    "pt-BR": [
+      "Trocar vídeo"
+    ]
+  },
   "exercises.createTitle": {
     "en-US": [
       "New family exercise"
@@ -368,6 +400,14 @@ export const TEXTS = {
       "Editar exercício"
     ]
   },
+  "exercises.familyVideo": {
+    "en-US": [
+      "Family video"
+    ],
+    "pt-BR": [
+      "Vídeo da família"
+    ]
+  },
   "exercises.metric1rm": {
     "en-US": [
       "Estimated 1RM"
@@ -398,6 +438,14 @@ export const TEXTS = {
     ],
     "pt-BR": [
       "Maior volume"
+    ]
+  },
+  "exercises.removeVideo": {
+    "en-US": [
+      "Remove video"
+    ],
+    "pt-BR": [
+      "Tirar vídeo"
     ]
   },
   "family.addDependent": {
@@ -616,6 +664,22 @@ export const TEXTS = {
       "{count} série"
     ]
   },
+  "health.durationHours": {
+    "en-US": [
+      "{hours} h"
+    ],
+    "pt-BR": [
+      "{hours} h"
+    ]
+  },
+  "health.durationHoursMinutes": {
+    "en-US": [
+      "{hours} h {minutes}"
+    ],
+    "pt-BR": [
+      "{hours} h {minutes}"
+    ]
+  },
   "health.durationMinutes": {
     "en-US": [
       "{minutes} min"
@@ -648,6 +712,22 @@ export const TEXTS = {
       "Aprovar o cardápio de {range}?"
     ]
   },
+  "menu.generate": {
+    "en-US": [
+      "Generate menu"
+    ],
+    "pt-BR": [
+      "Gerar cardápio"
+    ]
+  },
+  "menu.includeLateSnack": {
+    "en-US": [
+      "Include the late-night snack"
+    ],
+    "pt-BR": [
+      "Incluir o lanche da noite"
+    ]
+  },
   "menu.rangeSameMonth": {
     "en-US": [
       "{month} {start} to {end}"
@@ -678,6 +758,22 @@ export const TEXTS = {
     ],
     "pt-BR": [
       "Repetir uma semana"
+    ]
+  },
+  "menu.replaceApprovedHint": {
+    "en-US": [
+      "The current menu is discarded and the new one starts as a draft."
+    ],
+    "pt-BR": [
+      "O cardápio de agora é descartado e o novo nasce em rascunho."
+    ]
+  },
+  "menu.replaceDraftHint": {
+    "en-US": [
+      "The current draft is discarded."
+    ],
+    "pt-BR": [
+      "O rascunho de agora é descartado."
     ]
   },
   "menu.replaceWeekBody": {
@@ -856,6 +952,14 @@ export const TEXTS = {
       "Valores por {amount}"
     ]
   },
+  "opsAudit.last30": {
+    "en-US": [
+      "Last 30 days"
+    ],
+    "pt-BR": [
+      "Últimos 30 dias"
+    ]
+  },
   "pending.cancelBody": {
     "en-US": [
       "The link stops working and {name} leaves the list."
@@ -926,6 +1030,22 @@ export const TEXTS = {
     ],
     "pt-BR": [
       "Preferências"
+    ]
+  },
+  "preferences.training": {
+    "en-US": [
+      "Workout defaults"
+    ],
+    "pt-BR": [
+      "Padrões de treino"
+    ]
+  },
+  "preferences.trainingMeta": {
+    "en-US": [
+      "{sets} × {reps} · {sets} × {seconds} s timed · {rest} rest"
+    ],
+    "pt-BR": [
+      "{sets} × {reps} · {sets} × {seconds} s por tempo · descanso {rest}"
     ]
   },
   "preferences.units": {
@@ -1008,6 +1128,22 @@ export const TEXTS = {
       "Registrar medida"
     ]
   },
+  "recipes.newRecipeTitle": {
+    "en-US": [
+      "New recipe"
+    ],
+    "pt-BR": [
+      "Nova receita"
+    ]
+  },
+  "recipes.perServingUnit": {
+    "en-US": [
+      "kcal per serving"
+    ],
+    "pt-BR": [
+      "kcal por porção"
+    ]
+  },
   "recipes.deleteBodyPlain": {
     "en-US": [
       "Menus already planned don't change, and diary entries keep their values."
@@ -1030,6 +1166,22 @@ export const TEXTS = {
     ],
     "pt-BR": [
       "Modo de preparo"
+    ]
+  },
+  "progress.today": {
+    "en-US": [
+      "Today, {date}"
+    ],
+    "pt-BR": [
+      "Hoje, {date}"
+    ]
+  },
+  "recipes.logToDiary": {
+    "en-US": [
+      "Log to diary"
+    ],
+    "pt-BR": [
+      "Registrar no diário"
     ]
   },
   "recipes.macroLine": {
@@ -1072,6 +1224,22 @@ export const TEXTS = {
       "Dieta e alergias"
     ]
   },
+  "role.admin": {
+    "en-US": [
+      "Admin"
+    ],
+    "pt-BR": [
+      "Administrador"
+    ]
+  },
+  "role.member": {
+    "en-US": [
+      "Member"
+    ],
+    "pt-BR": [
+      "Membro"
+    ]
+  },
   "session.seconds": {
     "en-US": [
       "{seconds} s"
@@ -1086,6 +1254,78 @@ export const TEXTS = {
     ],
     "pt-BR": [
       "Iniciar treino"
+    ]
+  },
+  "shopping.add": {
+    "en-US": [
+      "Add item"
+    ],
+    "pt-BR": [
+      "Adicionar item"
+    ]
+  },
+  "shopping.checked": {
+    "en-US": [
+      "Bought"
+    ],
+    "pt-BR": [
+      "Comprados"
+    ]
+  },
+  "shopping.checkedMany": {
+    "en-US": [
+      "{count} bought"
+    ],
+    "pt-BR": [
+      "{count} comprados"
+    ]
+  },
+  "shopping.checkedOne": {
+    "en-US": [
+      "1 bought"
+    ],
+    "pt-BR": [
+      "1 comprado"
+    ]
+  },
+  "shopping.clear": {
+    "en-US": [
+      "Clear bought"
+    ],
+    "pt-BR": [
+      "Limpar comprados"
+    ]
+  },
+  "shopping.item": {
+    "en-US": [
+      "Item"
+    ],
+    "pt-BR": [
+      "Item"
+    ]
+  },
+  "shopping.move": {
+    "en-US": [
+      "Move {name}"
+    ],
+    "pt-BR": [
+      "Mover {name}"
+    ]
+  },
+  "shopping.title": {
+    "en-US": [
+      "Shopping list"
+    ],
+    "pt-BR": [
+      "Lista de compras"
+    ]
+  },
+  "shopping.toBuy": {
+    "en-US": [
+      "To buy"
+    ],
+    "pt-BR": [
+      "A comprar"
     ]
   },
   "targets.editTitle": {
@@ -1126,6 +1366,22 @@ export const TEXTS = {
     ],
     "pt-BR": [
       "Meta nutricional"
+    ]
+  },
+  "workouts.activeWorkoutPlan": {
+    "en-US": [
+      "Active workout plan"
+    ],
+    "pt-BR": [
+      "Plano de treino ativo"
+    ]
+  },
+  "workouts.editTitle": {
+    "en-US": [
+      "Edit workout"
+    ],
+    "pt-BR": [
+      "Editar treino"
     ]
   },
   "workouts.archive": {
@@ -1264,12 +1520,36 @@ export const TEXTS = {
       "Ciclo de {days} dias · {workouts}, {rests}"
     ]
   },
+  "workouts.createWorkoutPlan": {
+    "en-US": [
+      "Create workout plan"
+    ],
+    "pt-BR": [
+      "Criar plano de treino"
+    ]
+  },
   "workouts.dayN": {
     "en-US": [
       "Day {n}"
     ],
     "pt-BR": [
       "Dia {n}"
+    ]
+  },
+  "workouts.newWorkout": {
+    "en-US": [
+      "New workout"
+    ],
+    "pt-BR": [
+      "Novo treino"
+    ]
+  },
+  "workouts.superset": {
+    "en-US": [
+      "Superset"
+    ],
+    "pt-BR": [
+      "Superset"
     ]
   },
   "workouts.deletePlanBody": {
@@ -1352,12 +1632,36 @@ export const TEXTS = {
       "Esse dia passa a ser folga. O treino e as sessões ficam, em Treinos livres."
     ]
   },
+  "workouts.targetShort": {
+    "en-US": [
+      "{sets} × {reps}"
+    ],
+    "pt-BR": [
+      "{sets} × {reps}"
+    ]
+  },
+  "workouts.targetShortWeight": {
+    "en-US": [
+      "{sets} × {reps} · {weight}"
+    ],
+    "pt-BR": [
+      "{sets} × {reps} · {weight}"
+    ]
+  },
   "workouts.useThisPlan": {
     "en-US": [
       "Use this workout plan"
     ],
     "pt-BR": [
       "Usar este plano de treino"
+    ]
+  },
+  "workouts.weightRange": {
+    "en-US": [
+      "{min}–{max} {unit}"
+    ],
+    "pt-BR": [
+      "{min} a {max} {unit}"
     ]
   }
 } as const;
@@ -1582,36 +1886,52 @@ export const FOOD_KINDS: Readonly<Record<string, { readonly 'en-US': string; rea
   }
 };
 
-export const UNIVERSAL_PORTIONS: Readonly<Record<string, { readonly 'en-US': string; readonly 'pt-BR': string }>> = {
+export const UNIVERSAL_PORTIONS: Readonly<Record<string, { readonly unit: string; readonly baseAmount: number; readonly 'en-US': string; readonly 'pt-BR': string }>> = {
   "gram": {
+    "unit": "g",
+    "baseAmount": 1,
     "en-US": "Grams",
     "pt-BR": "Gramas"
   },
   "milliliter": {
+    "unit": "mL",
+    "baseAmount": 1,
     "en-US": "Milliliters",
     "pt-BR": "Mililitros"
   },
   "ounce": {
+    "unit": "g",
+    "baseAmount": 28.3495,
     "en-US": "Ounce",
     "pt-BR": "Onça"
   },
   "pound": {
+    "unit": "g",
+    "baseAmount": 453.592,
     "en-US": "Pound",
     "pt-BR": "Libra"
   },
   "teaspoon": {
+    "unit": "mL",
+    "baseAmount": 5,
     "en-US": "Teaspoon",
     "pt-BR": "Colher de chá"
   },
   "tablespoon": {
+    "unit": "mL",
+    "baseAmount": 15,
     "en-US": "Tablespoon",
     "pt-BR": "Colher de sopa"
   },
   "fluid-ounce": {
+    "unit": "mL",
+    "baseAmount": 29.5735,
     "en-US": "Fluid ounce",
     "pt-BR": "Onça fluida"
   },
   "cup": {
+    "unit": "mL",
+    "baseAmount": 240,
     "en-US": "Cup",
     "pt-BR": "Xícara"
   }

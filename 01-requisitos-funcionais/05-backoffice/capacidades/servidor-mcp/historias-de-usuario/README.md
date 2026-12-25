@@ -3,7 +3,7 @@ id: HU-BKO-MCP
 status: rascunho
 deriva_de: [01-requisitos-funcionais/05-backoffice/capacidades/servidor-mcp]
 afeta: [mcp-backoffice]
-atualizado: 2026-12-13
+atualizado: 2026-12-24
 ---
 
 # historias-de-usuario — servidor-mcp
@@ -118,12 +118,19 @@ Cenário: Confirmação vencida ou trocada
 
 Cenário: Irreversível pede a pessoa
   Quando o cliente confirma "remove_member"
-  Então o servidor devolve um link que abre no navegador a confirmação com a passkey de "Bia"
-  E só executa depois dela
+  Então o servidor devolve um link, e nada muda
+  E a página mostra que "Claude Code" pediu para remover "Marina", com o efeito e o motivo
+  Quando "Bia" aprova com a passkey e o cliente confirma de novo
+  Então a ação é executada
+  E outra ação irreversível pede outra aprovação
 
 Cenário: Leitura não pede confirmação
   Quando o cliente chama "get_family"
   Então a resposta vem direto
+
+Cenário: Aprovação recusada, vencida ou de outra pessoa
+  Quando "Bia" recusa, o pedido passa de 5 minutos ou outro operador abre o link
+  Então nada muda e a página diz para pedir a ação de novo no cliente de IA
 ```
 
 **Casos de teste**
@@ -134,6 +141,7 @@ Cenário: Leitura não pede confirmação
 | C02 Confirmação vencida ou trocada | mcp | mcp | — | — |
 | C03 Irreversível pede a pessoa | — | admin, mcp | admin | — |
 | C04 Leitura não pede confirmação | — | mcp | — | — |
+| C05 Aprovação recusada, vencida ou de outra pessoa | — | admin | admin | — |
 
 ### RF-BKO-MCP-005 — Motivo e dado sensível pelo MCP
 
@@ -200,11 +208,12 @@ Cenário: Resposta grande demais
 ```gherkin
 Cenário: Lista de clientes
   Quando "Bia" abre "Minha conta > Clientes conectados" no frontend
-  Então vê cada cliente (Claude Code, Claude Desktop) com aparelho, data de conexão e último uso
+  Então vê cada conexão aberta com o login dela (o painel, o Claude Code), com data e último uso
 
 Cenário: Desconectar
-  Quando "Bia" desconecta o Claude Desktop
-  Então o token de renovação desse cliente é revogado e a próxima chamada pede novo login
+  Quando "Bia" desconecta o Claude Code
+  Então a próxima chamada desse cliente é recusada e pede novo login
+  E as outras conexões de "Bia" continuam
 
 Cenário: Desconectar de outro operador
   Quando "Rafa" desativa "Bia"

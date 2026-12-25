@@ -1,4 +1,4 @@
-import type { ConfirmationStore, Operator, OperatorAccounts, OperatorRole } from '@mfp/admin-kit/core';
+import type { AuditRecord, AuditWriter, CallCounter, ConfirmationStore, ConnectionStore, Operator, OperatorAccounts, OperatorRole } from '@mfp/admin-kit/core';
 import type { IdempotencyStore } from '@mfp/service-kit';
 
 /** What only reads the operators' pool. */
@@ -46,6 +46,13 @@ export interface TestOperatorDirectory {
   deleteTest(email: string): Promise<boolean>;
 }
 
+/** An MCP client registered in the operators' pool. */
+export interface RegisteredClient {
+  readonly name: string;
+  /** Where the sign-in returns to. */
+  readonly redirect: string;
+}
+
 /** Passkeys of the holder of an access token: Cognito only tells them to the operator, not to an administrator. */
 export interface PasskeyCounter {
   count(accessToken: string): Promise<number>;
@@ -67,9 +74,22 @@ export interface AdminLock {
   run<T>(work: () => Promise<T>): Promise<T>;
 }
 
+/** Append-only: a record is added and read, never changed. */
+export interface AuditTrail extends AuditWriter {
+  /** Newest first, both ends included. */
+  read(range: { readonly from: Date; readonly to: Date }): AsyncIterable<AuditRecord>;
+}
+
+/** Keeps a file for a short while and gives a link to download it. */
+export interface ExportStore {
+  put(fileName: string, content: string): Promise<{ readonly url: string; readonly expiresAt: Date }>;
+}
+
 export interface ControlStores {
   readonly activity: ActivityStore;
+  readonly calls: CallCounter;
   readonly confirmations: ConfirmationStore;
+  readonly connections: ConnectionStore;
   readonly adminLock: AdminLock;
   readonly idempotency: IdempotencyStore;
 }

@@ -197,6 +197,7 @@ dependencies {
     "prodImplementation"(libs.firebase.crashlytics)
 
     testImplementation(project(":core:testing"))
+    testImplementation(libs.ktor.client.mock)
     // Personalizar navegação renderizada na JVM (RF-INI-ATALHO-002, mockado).
     testImplementation(platform(libs.androidx.compose.bom))
     testImplementation(libs.androidx.compose.ui.test.junit4)

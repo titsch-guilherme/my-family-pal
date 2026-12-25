@@ -4,6 +4,7 @@ import { foodCommands } from '../application/food-commands.ts';
 import { memberCommands } from '../application/member-commands.ts';
 import { menuCommands } from '../application/menu-commands.ts';
 import { recipeCommands } from '../application/recipe-commands.ts';
+import { shoppingCommands } from '../application/shopping-commands.ts';
 import type { BaseFood } from '../domain/food.ts';
 import type { CommandHandlers } from '../adapters/inbound/http/routes.ts';
 import type { MemberDirectory } from '../ports/directory.ts';
@@ -49,7 +50,13 @@ export const createContainer = async (config: Config, overrides: Overrides = {})
     const { DynamoDirectory } = await import('../adapters/outbound/dynamodb/dynamo-directory.ts');
     const client = createDocumentClient();
     store ??= new DynamoWriteStore(client, tableName);
-    baseCatalog ??= new DynamoBaseCatalog<BaseFood>(client, tableName);
+    if (!baseCatalog) {
+      baseCatalog = new DynamoBaseCatalog<BaseFood>(client, tableName);
+      if (config.brandedTableName) {
+        const { CatalogWithBrands } = await import('../adapters/outbound/dynamodb/dynamo-branded-catalog.ts');
+        baseCatalog = new CatalogWithBrands<BaseFood>(baseCatalog, client, config.brandedTableName);
+      }
+    }
     idempotencyStore ??= new DynamoIdempotencyStore(client, tableName);
     directory ??= new DynamoDirectory(client, config.readTableName as string);
   }
@@ -58,6 +65,6 @@ export const createContainer = async (config: Config, overrides: Overrides = {})
     config,
     ...(overrides.localIdentity ? { localIdentity: overrides.localIdentity } : {}),
     idempotencyStore,
-    handlers: { ...foodCommands(deps), ...diaryCommands(deps), ...memberCommands(deps), ...recipeCommands(deps), ...menuCommands(deps) },
+    handlers: { ...foodCommands(deps), ...diaryCommands(deps), ...memberCommands(deps), ...recipeCommands(deps), ...menuCommands(deps), ...shoppingCommands(deps) },
   };
 };
