@@ -653,7 +653,9 @@
     "TEXTO:menu.flexibleIngredients": "8793478ed29cd1c3",
     "TEXTO:menu.flexibleInvalid": "b7a6c42974cde5b3",
     "TEXTO:menu.flexibleTotal": "847a9b31ebda539e",
-    "TEXTO:menu.ownAmounts": "579d98344a57ba63"
+    "TEXTO:menu.ownAmounts": "579d98344a57ba63",
+    "TEXTO:menu.targetChangedTitle": "d0140e6721ba1988",
+    "TEXTO:menu.targetChangedBody": "c01f84f7e086eeed"
   },
   "mudancas": [
     {
@@ -8665,6 +8667,24 @@
       "sha": "b486d5f79",
       "de": "3ae403ac582b7157",
       "para": "1b24ba2f541dd9da"
+    },
+    {
+      "item": "TEXTO:menu.targetChangedTitle",
+      "classe": "mecanica",
+      "ref": "DIV-1946",
+      "em": "2026-12-25T13:02:47",
+      "sha": "1638be7a09",
+      "de": "",
+      "para": "d0140e6721ba1988"
+    },
+    {
+      "item": "TEXTO:menu.targetChangedBody",
+      "classe": "mecanica",
+      "ref": "DIV-1946",
+      "em": "2026-12-25T13:02:48",
+      "sha": "1638be7a09",
+      "de": "",
+      "para": "c01f84f7e086eeed"
     }
   ]
 }

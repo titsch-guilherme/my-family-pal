@@ -7546,6 +7546,20 @@
           "hash": "698965f17b84887b",
           "hash_anterior": "fdcee5fee4425d57",
           "feedback": "correção mecânica (DEC-054: junção com a main (PR 740) sem mudança de texto); DIV-348"
+        },
+        {
+          "rodada": "2026-12-24-r41",
+          "data": "2026-12-25",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-1953: textos do cenário aprovado RF-ALI-MACRO-004 C02",
+          "divergencias": [
+            "DIV-1946"
+          ],
+          "hash": "9d19df33851b799f",
+          "hash_anterior": "698965f17b84887b",
+          "feedback": "correção mecânica (DEC-1953: textos do cenário aprovado RF-ALI-MACRO-004 C02); DIV-1946"
         }
       ],
       "decisao": "aprovado",
@@ -7553,7 +7567,7 @@
       "data": "2026-12-25",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "698965f17b84887b"
+      "hash": "9d19df33851b799f"
     },
     "CT:RF-BKO-MCPMEM-001": {
       "tipo": "CT",
