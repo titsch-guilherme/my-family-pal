@@ -125,6 +125,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E5 | 2026-12-25 | `5366f0d51` | Local (JVM, Gradle) | passou | O mesmo PR, com a main dos PRs 735, 737 e 738 e o limite de 10.000 g conferido depois da conversão das onças: suíte `unit-jvm` inteira e capturas do Cardápio refeitas |
 | E6 | 2026-12-25 | `7b431539b` | Local (Vitest) | passou | PR do aviso de meta mudada e do selo "Meta atendida" (branch `claude/project-thread-wd46ha`): command-side e query-side do `servico-alimentacao`, módulos do web-app e `ui-web` |
 | E7 | 2026-12-25 | `7b431539b` | Local (JVM, Gradle) | passou | PR do aviso de meta mudada e do selo "Meta atendida" (branch `claude/project-thread-wd46ha`): suíte `unit-jvm` inteira do app Android |
+| E8 | 2026-12-25 | `60b4d4cd` | dev (Playwright, web-app publicado) | passou | Jornada web `18-ingrediente-flexivel`, com "1.500" na quantidade da pessoa: o total a preparar soma 1.500 g (DEC-2011); suíte E2E do módulo, 25 de 25 |
 
 ## 3. RNF verificados junto
 
