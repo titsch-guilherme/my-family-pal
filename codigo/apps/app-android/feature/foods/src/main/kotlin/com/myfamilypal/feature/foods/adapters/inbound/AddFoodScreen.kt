@@ -547,7 +547,7 @@ private fun HowMuchScreen(
         },
     ) {
         Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-            Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+            Column(Modifier.weight(1f)) {
                 // The line wraps beside the heart (prototype `receita`); the badge follows the text (`detalhe`).
                 Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                     Text(note + if (food?.verified == true && note.isNotEmpty()) " ·" else "", Modifier.weight(1f, fill = false), color = MfpTheme.colors.textSecondary, fontSize = 13.sp, lineHeight = 18.sp)
