@@ -387,9 +387,9 @@ onFlowComplete:
     env:
       REFEICAO: "Almoço"
 - tapOn: "Buscar alimento ou receita"
-- inputText: "da casa"
+- inputText: "qwxz"
 - extendedWaitUntil:
-    visible: "Nada encontrado para “da casa”"
+    visible: "Nada encontrado para “qwxz”"
     timeout: 20000
 - runFlow: ../../subflows/fechar-teclado.yaml
 - tapOn: "Cadastrar"
@@ -405,7 +405,7 @@ onFlowComplete:
     file: ../../subflows/tocar-campo.yaml
     env:
       CAMPO: "Nome"
-- inputText: "Água da casa"
+- inputText: "Água qwxz"
 - runFlow: ../../subflows/fechar-teclado.yaml
 - runFlow:
     file: ../../subflows/preencher-numero.yaml
@@ -435,7 +435,7 @@ onFlowComplete:
     visible: "Buscar alimento ou receita"
     timeout: 20000
 - extendedWaitUntil:
-    visible: "Água da casa"
+    visible: "Água qwxz"
     timeout: 20000
 
 # Sem macros com calorias, o alimento não mostra a distribuição (ALIMENTO-014 C02).
@@ -451,12 +451,12 @@ onFlowComplete:
     visible: "Buscar alimento"
     timeout: 15000
 - tapOn: "Buscar alimento"
-- inputText: "da casa"
+- inputText: "qwxz"
 - extendedWaitUntil:
-    visible: "Água da casa"
+    visible: "Água qwxz"
     timeout: 20000
 - runFlow: ../../subflows/fechar-teclado.yaml
-- tapOn: "Água da casa"
+- tapOn: "Água qwxz"
 - extendedWaitUntil:
     visible: "Informação nutricional \\(por 100 g\\)"
     timeout: 15000

@@ -162,7 +162,7 @@ onFlowComplete:
 - extendedWaitUntil:
     visible: "Quanto\\?"
     timeout: 15000
-- assertVisible: "Contém amendoim, que está nas alergias de Lia"
+- assertVisible: "Contém amendoim(, que está nas alergias de|: atenção à alergia a amendoim de) Lia"
 - takeScreenshot: ${PLAT}-e2e-02-14-aviso-da-alergia
 - tapOn: "Registrar"
 # O app pergunta antes de registrar; o aviso não impede.
