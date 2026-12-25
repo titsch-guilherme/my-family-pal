@@ -163,7 +163,7 @@ struct FoodDetailView: View {
                 ActionCard(glyph: FoodGlyph.leaf, title: T.foodsAllergensAndDiets) { model.sheet = false; onNavigate(.allergens(c.food.foodId)) }
                 ActionCard(glyph: FoodGlyph.trash, title: T.nutritionDelete, danger: true) { model.sheet = false; model.clearError(); model.confirmDelete = true }
             }
-            .padding(.horizontal, MfpSpace.s5)
+            .padding(.horizontal, MfpSpace.s5).padding(.top, MfpSpace.s2)
         }
     }
 
@@ -569,8 +569,8 @@ struct ActionCard: View {
     var body: some View {
         Button(action: action) {
             HStack(spacing: MfpSpace.s3) {
-                MfpStrokeIcon(glyph, size: 20, lineWidth: 2)
-                Text(title).font(MfpFont.sans(15, .body, .semibold)).lineLimit(1)
+                MfpStrokeIcon(glyph, size: 22, lineWidth: 2)
+                Text(title).font(MfpFont.sans(16, .body, .bold)).lineLimit(1)
                     .frame(maxWidth: .infinity, alignment: .leading)
             }
             .foregroundStyle(danger ? MfpColor.dangerFg : MfpColor.textPrimary)

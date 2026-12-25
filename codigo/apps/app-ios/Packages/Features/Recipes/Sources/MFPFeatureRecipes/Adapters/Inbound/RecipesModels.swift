@@ -524,13 +524,15 @@ public final class RecipeFormModel: RecipesCommandModel {
 
     public let recipeId: String?
     public private(set) var state: Load<State> = .loading
-    public private(set) var step: Step = .form
+    public private(set) var step: Step = .form { didSet { choosingMeasure = false } }
     public private(set) var showErrors = false
     public private(set) var searchText = ""
     public private(set) var foods: Load<[FoodSummary]>?
     public private(set) var food: Load<FoodDetail>?
     /// The quantity being typed for the chosen food (state `ingrediente`).
     public var quantity: IngredientQuantity?
+    /// The list of measures of that food is open.
+    public var choosingMeasure = false
     var searchTask: Task<Void, Never>?
     var debounce: Duration = .milliseconds(300)
     var createdDelays = RecipesChanges.createdDelays

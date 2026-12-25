@@ -4723,12 +4723,14 @@
    "descricao": "Medidas de um alimento sólido sem densidade: sem colher de sopa",
    "plataformas": [
     "web",
-    "and"
+    "and",
+    "ios"
    ],
-   "como_chegar": "Receitas, estado `ingrediente` do protótipo: escolher \"Aveia em flocos\" e tocar em \"Medida\". No web, a lista de medidas é do navegador e o roteiro a abre na página para a foto: a captura é só evidência do cenário. No Android a foto é da folha de medidas aberta, que o protótipo não desenha: também é só evidência; a tela sem a folha é comparada em `receitas-ingrediente`",
+   "como_chegar": "Receitas, estado `ingrediente` do protótipo: escolher \"Aveia em flocos\" e tocar em \"Medida\". No web, a lista de medidas é do navegador e o roteiro a abre na página para a foto: a captura é só evidência do cenário. No Android e no iPhone a foto é da folha de medidas aberta, que o protótipo não desenha: também é só evidência; a tela sem a folha é comparada em `receitas-ingrediente`",
    "so_evidencia": [
     "web",
-    "and"
+    "and",
+    "ios"
    ],
    "web": {
     "rota": "recipes/new",
