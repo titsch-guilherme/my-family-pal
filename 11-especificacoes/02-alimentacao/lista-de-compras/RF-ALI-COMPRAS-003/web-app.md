@@ -1,14 +1,14 @@
 ---
 id: ESP-RF-ALI-COMPRAS-003-web-app
-status: em implementação   # a fazer | em implementação | implementada | a atualizar | obsoleta
+status: implementada   # a fazer | em implementação | implementada | a atualizar | obsoleta
 prontidao: pronta   # gerado
 responsavel: 
 rf: RF-ALI-COMPRAS-003
 componente: web-app
 deriva_de: [01-requisitos-funcionais/02-alimentacao/capacidades/lista-de-compras/historias-de-usuario, 10-revisoes-de-requisitos/02-alimentacao]
 afeta: [web-app]
-base: f59e99e77eb9b587
-atualizado: 2026-12-24
+base: ba5018b3ae4ff821
+atualizado: 2026-12-25
 ---
 
 # RF-ALI-COMPRAS-003 · web-app — Manter a lista em dia quando o cardápio muda
@@ -183,6 +183,8 @@ Variante no código: prop `variant`/`size` (mesmos nomes das classes `mfp-<bloco
 - **DEC-1565** (2026-12-24): **O alimento do catálogo base que o gerador põe no cardápio entra com o nome no idioma do app.** Estende a DEC-347 ao `CMD-GenerateWeeklyMenu`, que passa a receber `locale` (opcional): sem ele, fica o nome do USDA. A lista de compras copia o nome do cardápio, então segue junto; trocar ou duplicar uma refeição mantém… _(vigente; a revisar pelo Guilherme)_
 - **DEC-1676** (2026-12-24): **Escolhas de desenho das receitas do app, no serviço e no web.** (a) "Do app" é um filtro que liga e desliga ao lado das refeições: as refeições filtram as receitas do app; "Todas" e "Favoritas" voltam às da família. (b) Depois de "Adicionar à família", a pessoa continua na receita do app, e o botão vira "Ver na fa…
 - **DEC-1691** (2026-12-24): **`ci-web-app` e `ci-servicos` rodam num job só cada**, no lugar de um job por pacote mais `changes`, `matrix complete` e `resultado`. Rodam os mesmos pacotes e as mesmas checagens, e o job se chama `resultado`. O motivo é a fila do GitHub: 522 jobs à espera em 2026-12-24, 207 deles do `ci-web-app`. A revisar pelo r…
+- **DEC-1951** (2026-12-25): **A meta sugerida aceita o gasto em repouso na mesma faixa do perfil de saúde: 500 a 10.000 kcal por dia.** O contrato `CalculateSuggestedMacroTargets.v1` aceitava 800 a 4.000, sem regra que pedisse isso, e a tela aceita e traz preenchido qualquer valor do perfil. Quem tinha 600 ou 5.000 kcal recebia erro com um val…
+- **DEC-1952** (2026-12-25): **No catálogo de receitas vazio, vale o texto do protótipo aprovado: o botão é "Criar receita".** O cenário do `RF-ALI-RECEITA-001` C03 cita "Nova receita", que nos protótipos e nos apps é o título da tela que o botão abre. A ação é a mesma, então a jornada que toca em "Criar receita" e chega a "Nova receita" cobre…
 
 **Sempre:** textos em recurso traduzível en-US e pt-BR ([internacionalização](../../../../05-design/design-system/internacionalizacao.md)), quatro tamanhos de tela com ActionDock na ação primária ([adaptatividade](../../../../05-design/design-system/adaptatividade.md)), temas claro e escuro, tokens de [plataformas.md](../../../../05-design/design-system/plataformas.md).
 
@@ -240,7 +242,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | RN | `RN-ALI-COMPRAS-009` | `898969f399e6786a` |
 | Contrato | `codigo/contratos/nutrition/commands/ApproveWeeklyMenu.v1.json` | `5dd29ca38f080cbc` |
 | Contrato | `codigo/contratos/nutrition/commands/DuplicateMeal.v1.json` | `2d15cb2914617cb5` |
-| Contrato | `codigo/contratos/nutrition/commands/UpdateMenuMeal.v1.json` | `ea8f890840e3caf9` |
+| Contrato | `codigo/contratos/nutrition/commands/UpdateMenuMeal.v1.json` | `1bfd143954422b0b` |
 | Contrato | `codigo/contratos/nutrition/events/WeeklyMenuUpdated.v1.json` | `f5bce5987cfa1fcc` |
 | Contrato | `codigo/contratos/nutrition/queries/GetShoppingList.v1.json` | `319a093f23fa5c47` |
 | Tela | `alimentacao/ListaDeCompras` | `4c24bbb93344952c` |
@@ -272,3 +274,5 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-24 | criada | gerada a partir do RF aprovado |
 | 2026-12-24 | base alterada | Tela `alimentacao/ListaDeCompras` (97830bac→4c24bbb9) |
 | 2026-12-24 | status a fazer → em implementação |  |
+| 2026-12-25 | base alterada; status em implementação → a atualizar | Contrato `codigo/contratos/nutrition/commands/UpdateMenuMeal.v1.json` (ea8f8908→1bfd1439) |
+| 2026-12-25 | status a atualizar → implementada |  |
