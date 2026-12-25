@@ -4,7 +4,7 @@ import { CONTENT_NOTICE, downloadsIn, summaryOf } from '../src/domain/answer.ts'
 import { CallBudget } from '../src/domain/call-budget.ts';
 import { SignInRequired, ToolFailure, failureOf } from '../src/domain/failure.ts';
 import { isForRoles, type Operation } from '../src/domain/tool.ts';
-import { REASON, toolNamed } from './helpers.ts';
+import { REASON, toolNamed, tools } from './helpers.ts';
 
 const operationOf = (name: string): Operation => toolNamed(name).operations[''] as Operation;
 const refusal = (status: number, code?: string, detail?: string, retryAfterSeconds?: number) =>
@@ -61,6 +61,10 @@ describe('rules of the tools', () => {
     const args = { userId: 'usr_M4R1', confirmationId: 'c1', reason: REASON };
     const deletion = callTool({ tool: toolNamed('delete_user_account'), args, operator, correlationId: 'cor-1', traceparent: 'tp' });
     await expect(deletion).rejects.toMatchObject({ code: 'reauth_required', nextStep: 'ask-operator', details: { approvalUrl: 'https://panel.test/approve/c1' } });
+  });
+
+  it('[RF-BKO-AUDIT-003] C01 has no tool that changes or deletes the trail: only the search and the export', () => {
+    expect(tools.filter(({ name }) => /audit|trail/.test(name)).map(({ name }) => name).toSorted()).toEqual(['export_audit_log', 'search_audit_log']);
   });
 
   it('[RF-BKO-MCP-007] C02 [RF-BKO-ACESSO-003] C03 C04 asks for a new sign-in when the API no longer takes the one it has', () => {

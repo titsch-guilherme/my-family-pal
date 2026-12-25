@@ -31,7 +31,7 @@ Schemas executáveis (JSON Schema 2020-12): [`codigo/contratos/nutrition/`](../.
 | ID | Quem pode | Entrada principal | Eventos | Ferramenta do assistente | Confirmação | Requisitos |
 |---|---|---|---|---|---|---|
 | `CMD-GenerateWeeklyMenu` | adulto da família | `weekStart`, `replaceExisting`, `options`, `locale` (opcional; o alimento do catálogo base entra com o nome no idioma do app, DEC-1565) | `EVT-WeeklyMenuGenerated` | `generate_weekly_menu` | condicional | RF-ALI-CARDAPIO-002, RF-ALI-CARDAPIO-006, RF-ALI-CARDAPIO-009, RF-ALI-RESTRICAO-004, RF-ALI-ALIMENTO-019 |
-| `CMD-UpdateMenuMeal` | adulto da família | `menuId`, `date`, `meal`, `recipeId`, `servings`, `leftoverOf` | `EVT-WeeklyMenuUpdated` | `update_menu_meal` | condicional | RF-ALI-CARDAPIO-004, RF-ALI-CARDAPIO-010 |
+| `CMD-UpdateMenuMeal` | adulto da família | `menuId`, `date`, `meal`, `recipeId`, `servings`, `ingredientAmounts`, `leftoverOf` | `EVT-WeeklyMenuUpdated` | `update_menu_meal` | condicional | RF-ALI-CARDAPIO-004, RF-ALI-CARDAPIO-010, RF-ALI-CARDAPIO-014 |
 | `CMD-DuplicateMeal` | adulto da família | `menuId`, `from`, `to` | `EVT-WeeklyMenuUpdated` | `duplicate_meal` | condicional | RF-ALI-CARDAPIO-010 |
 | `CMD-DuplicateWeeklyMenu` | adulto da família | `sourceWeekStart`, `targetWeekStart`, `replaceExisting` | `EVT-WeeklyMenuGenerated` | `duplicate_weekly_menu` | condicional | RF-ALI-CARDAPIO-012 |
 | `CMD-ApproveWeeklyMenu` | adulto da família | `menuId` | `EVT-WeeklyMenuApproved` | `approve_weekly_menu` | simples | RF-ALI-CARDAPIO-005 |
@@ -71,7 +71,7 @@ Schemas executáveis (JSON Schema 2020-12): [`codigo/contratos/nutrition/`](../.
 
 | ID | Quem pode | Retorna | Ferramenta do assistente | Requisitos |
 |---|---|---|---|---|
-| `QRY-GetWeeklyMenu` | qualquer membro da família (metas de outros adultos visíveis a adultos; dependente com conta vê a própria cobertura) | Cardápio da semana (ou de um dia) com estado, refeições, porções por membro e cobertura das metas. | `get_weekly_menu` | RF-ALI-CARDAPIO-001, RF-ALI-CARDAPIO-003, RF-ALI-CARDAPIO-008, RF-ALI-CARDAPIO-011, RF-ALI-MACRO-007, RF-ALI-ALIMENTO-019 |
+| `QRY-GetWeeklyMenu` | qualquer membro da família (metas de outros adultos visíveis a adultos; dependente com conta vê a própria cobertura) | Cardápio da semana (ou de um dia) com estado, refeições, porções por membro e cobertura das metas. | `get_weekly_menu` | RF-ALI-CARDAPIO-001, RF-ALI-CARDAPIO-003, RF-ALI-CARDAPIO-008, RF-ALI-CARDAPIO-011, RF-ALI-MACRO-007, RF-ALI-ALIMENTO-019, RF-ALI-CARDAPIO-014 |
 | `QRY-GetMenuSetupGuide` | adulto da família (o próprio guia; dependente recebe `visible: false`) | Guia de primeiro uso do cardápio: se aparece e o progresso de cada passo (RN-ALI-CARDAPIO-014), lido dos dados da família. | não exposto | RF-ALI-CARDAPIO-013 |
 | `QRY-GetHomeNutritionSummary` | adulto da família (os membros ativos que ele pode ver) | Alimentação do Início: consumo de hoje contra a meta, refeições do cardápio e registradas por dia do período (até 92 dias) e os passos do guia, numa chamada só. | não exposto | RF-INI-PAINEL-002, RF-INI-PAINEL-007, RF-INI-PAINEL-008, RF-INI-PAINEL-010, RF-INI-PAINEL-011, RF-INI-PAINEL-012, RF-INI-PASSOS-004 |
 | `QRY-SearchRecipes` | qualquer membro da família | Receitas da família por nome e refeição. | `search_recipes` | RF-ALI-RECEITA-001 |

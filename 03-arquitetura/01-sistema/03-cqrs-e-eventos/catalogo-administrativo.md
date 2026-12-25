@@ -130,7 +130,7 @@ Schemas: [`codigo/contratos/nutrition/admin/`](../../../codigo/contratos/nutriti
 | ID | Papéis | Entrada principal | Eventos | Confirmação | Ferramenta MCP | Requisitos |
 |---|---|---|---|---|---|---|
 | `CMD-AdminGenerateWeeklyMenu` (espelho de `CMD-GenerateWeeklyMenu`) | Admin da plataforma, Suporte | `familyId`, `weekStart`, `replaceExisting`, `options`, `locale` | `EVT-WeeklyMenuGenerated` | duas etapas | `admin_generate_weekly_menu` | RF-BKO-API-003 |
-| `CMD-AdminUpdateMenuMeal` (espelho de `CMD-UpdateMenuMeal`) | Admin da plataforma, Suporte | `familyId`, `menuId`, `date`, `meal`, `recipeId`, `servings`, `leftoverOf` | `EVT-WeeklyMenuUpdated` | duas etapas | `admin_update_menu_meal` | RF-BKO-API-003 |
+| `CMD-AdminUpdateMenuMeal` (espelho de `CMD-UpdateMenuMeal`) | Admin da plataforma, Suporte | `familyId`, `menuId`, `date`, `meal`, `recipeId`, `servings`, `ingredientAmounts`, `leftoverOf` | `EVT-WeeklyMenuUpdated` | duas etapas | `admin_update_menu_meal` | RF-BKO-API-003 |
 | `CMD-AdminCreateRecipe` (espelho de `CMD-CreateRecipe`) | Admin da plataforma, Suporte | `familyId`, `name`, `servings`, `meals`, `ingredients`, `instructions`, `prepMinutes`, `locale` | `EVT-RecipeCreated` | duas etapas | `admin_create_recipe` | RF-BKO-API-004 |
 | `CMD-AdminUpdateRecipe` (espelho de `CMD-UpdateRecipe`) | Admin da plataforma, Suporte | `familyId`, `recipeId`, `name`, `servings`, `meals`, `ingredients`, `instructions`, `prepMinutes`, `locale` | `EVT-RecipeUpdated` | duas etapas | `admin_update_recipe` | RF-BKO-API-004 |
 | `CMD-AdminDeleteRecipe` (espelho de `CMD-DeleteRecipe`) | Admin da plataforma, Suporte | `familyId`, `recipeId` | `EVT-RecipeDeleted` | duas etapas | `admin_delete_recipe` | RF-BKO-API-004 |

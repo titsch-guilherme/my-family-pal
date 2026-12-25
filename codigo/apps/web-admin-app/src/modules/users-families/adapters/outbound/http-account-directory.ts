@@ -29,7 +29,7 @@ export const hitOf = (dto: AccountDto): AccountHit => {
   const common = { id: dto.id, name: dto.name, status: dto.status, lastAccessAt: dateOf(dto.lastAccessAt) };
   return dto.kind === 'family'
     ? { ...common, kind: 'family', memberCount: dto.memberCount ?? 0, createdAt: dateOf(dto.createdAt) }
-    : { ...common, kind: 'user', email: dto.email ?? '', familyName: dto.familyName ?? null, familyRole: dto.familyRole ?? null };
+    : { ...common, kind: 'user', email: dto.email ?? '', familyId: dto.familyId ?? null, familyName: dto.familyName ?? null, familyRole: dto.familyRole ?? null };
 };
 
 export function createHttpAccountDirectory(http: HttpClient): AccountDirectory {

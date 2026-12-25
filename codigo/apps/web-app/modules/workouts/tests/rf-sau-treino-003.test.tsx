@@ -70,6 +70,43 @@ describe('RF-SAU-TREINO-003', () => {
     });
   }
 
+  for (const [when, late] of [
+    ['com a primeira gravação ainda a caminho', true],
+    ['com a primeira gravação já respondida', false],
+  ] as const) {
+    it(`[RF-SAU-TREINO-003] C01 sair para a Biblioteca, voltar e salvar de novo muda o mesmo treino, ${when}`, async () => {
+      let arrive = () => {};
+      let created = 0;
+      const fake = await renderWorkouts('/workouts/new?ex=barbell-bench-press&name=Treino%20A', {
+        edit: (f) => {
+          const create = f.library.createWorkout.bind(f.library);
+          f.library.createWorkout = async (...args) => {
+            created += 1;
+            await new Promise<void>((resolve) => (arrive = resolve));
+            return create(...args);
+          };
+        },
+      });
+      const library = await screen.findByRole('link', { name: 'Biblioteca de exercícios' });
+      fireEvent.click(await button('Salvar'));
+      await waitFor(() => expect(created).toBe(1));
+      fireEvent.click(library);
+      await screen.findByRole('searchbox', { name: 'Buscar exercício' });
+      if (!late) {
+        arrive();
+        await waitFor(() => expect(newWorkouts(fake, 'Treino A')).toHaveLength(1));
+      }
+      fireEvent.click(screen.getByRole('link', { name: 'Voltar' }));
+      fireEvent.change(await screen.findByLabelText('Nome do treino'), { target: { value: 'Treino B' } });
+      fireEvent.click(await button('Salvar'));
+      if (late) arrive();
+      await waitFor(() => expect(newWorkouts(fake, 'Treino B')).toHaveLength(1));
+      expect(newWorkouts(fake, 'Treino A')).toHaveLength(0);
+      expect(created).toBe(1);
+      expect(await screen.findByRole('heading', { level: 1, name: 'Treinos' })).toBeTruthy();
+    });
+  }
+
   it('[RF-SAU-TREINO-003] C01 série sem repetições nem duração é recusada, como no serviço', async () => {
     const fake = await renderWorkouts('/workouts/new?ex=barbell-bench-press&name=Treino%20A');
     await screen.findByText('Supino reto com barra');

@@ -986,6 +986,39 @@
       "decisao": "DEC-748",
       "gatilho": "meta sugerida no Android e no iPhone",
       "motivo": "A execução é verificada por RF, sem limite por componente: no Android e no iPhone ainda não há teste da meta sugerida (DEC-743). Os testes do web que citam o RF continuam rodando nas suítes do 02."
+    },
+    {
+      "rf": "RF-ALI-ALIMENTO-020",
+      "telas": [
+        "Alimentos",
+        "AdicionarAlimento"
+      ],
+      "verificacoes": [
+        "visual",
+        "design",
+        "casos",
+        "criterios"
+      ],
+      "decisao": "DEC-1712",
+      "gatilho": "RF-ALI-ALIMENTO-020 no Android e no iPhone",
+      "motivo": "O produto de marca entra primeiro no serviço e no web; no Android e no iPhone vem em PR próprio, feito no Mac.",
+      "componentes": [
+        "app-android",
+        "app-ios"
+      ]
+    },
+    {
+      "rf": "RF-ALI-ALIMENTO-020",
+      "telas": [
+        "Alimentos",
+        "AdicionarAlimento"
+      ],
+      "verificacoes": [
+        "execucao"
+      ],
+      "decisao": "DEC-1712",
+      "gatilho": "RF-ALI-ALIMENTO-020 no Android e no iPhone",
+      "motivo": "A execução é verificada por RF, sem limite por componente: no Android e no iPhone ainda não há teste do produto de marca. Os testes do serviço e do web que citam o RF continuam rodando."
     }
   ]
 }
