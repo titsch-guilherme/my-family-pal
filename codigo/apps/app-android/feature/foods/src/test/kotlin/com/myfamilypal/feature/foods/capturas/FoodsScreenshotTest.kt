@@ -325,11 +325,10 @@ class FoodsScreenshotTest(private val v: Variante<FoodsScreens>) {
                 click("Adicionar ao catálogo da família")
                 list()
             },
-            // RF-ALI-ALIMENTO-004 C02: the family already copied the item; the add is refused, the action goes away.
+            // RF-ALI-ALIMENTO-004 C02: the family already copied the item; the detail opens without the action.
             alimentos("RF-ALI-ALIMENTO-004", "alimentos-ja-na-familia") {
                 world.state.family = world.state.family + world.state.base.first { it.foodId == ARROZ }.copy(foodId = "copia-arroz", fromBaseFoodId = ARROZ)
                 detail(ARROZ)
-                click("Adicionar ao catálogo da família")
                 exists("Já está no catálogo da família")
                 absent("Adicionar ao catálogo da família")
             },
