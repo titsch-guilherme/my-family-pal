@@ -1,6 +1,6 @@
 ---
 status: ativo
-resumo: "Esqueleto de carregamento nas telas de alimentação: web pronto (PR 525); faltam Android e iPhone"
+resumo: "Esqueleto de carregamento nas telas de alimentação: pronto no web (525), no iPhone (544) e no Android"
 ---
 # 2026-12-24: Esqueleto de carregamento nas telas de alimentação (DAD-01)
 
@@ -9,5 +9,7 @@ resumo: "Esqueleto de carregamento nas telas de alimentação: web pronto (PR 52
 - **Web (PR 525):** Alimentos, Diário, Cardápio, Receitas e as telas de detalhe e formulário deles. Navegação, busca e cabeçalho do dia ou da semana aparecem desde o começo.
 - **Textos:** nenhum mudou. `shell.loadingModule` passou a ir também para os três módulos do web; o catálogo foi recarimbado pela DEC-054 (DIV-1600).
 - **Validação:** execuções E10 (web) e E11 (Android na nuvem, iOS no Mac), que também fecharam o que faltava revalidar desde 2026-12-17.
-- **Falta:** o PR do Android (Alimentos, Cardápio e Receitas), o do iPhone (Cardápio, Receitas e Início) e, depois do merge, conferir a jornada E2E (DEC-673). O Início do Android fica com a thread dos widgets.
+- **iPhone (PR 544):** as mesmas telas; execuções E12 a E14.
+- **Android (2026-12-25):** o código do PR 528 foi juntado às telas novas do Android (PRs 708 e 732) e entra por outro PR. A barra de seções, a busca e o cabeçalho aparecem desde o começo; recarregar a mesma busca mantém a lista na tela. Execução E15, DIV-1601 e rodada r20 do 00, que só aplica a DEC-1600 às seis linhas do Android.
+- **Falta:** o esqueleto do Início, com a thread dos widgets.
 - Faixa desta thread: 1600 a 1609 para DEC, DIV e PQ.
