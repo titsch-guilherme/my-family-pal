@@ -1,7 +1,7 @@
 ---
 id: ESP-RF-ALI-DIARIO-009-web-app
 status: a atualizar   # a fazer | em implementação | implementada | a atualizar | obsoleta
-prontidao: bloqueada   # gerado
+prontidao: pronta   # gerado
 responsavel: thread Implementar módulo de alimentação
 rf: RF-ALI-DIARIO-009
 componente: web-app
@@ -24,14 +24,14 @@ _Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numer
 
 | Verificação | Situação | Detalhe |
 |---|---|---|
-| RF aprovado na revisão (sem mudança depois) | ⛔ | aprovado e alterado depois |
-| Auditoria de prontidão do RF | ⛔ | Requisito aprovado: aprovado em 2026-12-12-r02 e alterado depois: aprovação invalidada; `reabrir --propagar` volta o status (doc: `aprovado`).; Casos de teste com camada: aprovado em 2026-12-14-r12 e alterado depois: aprovação invalidada; `reabrir --propagar` volta o status (Unitário 3, Screenshot 3, E2E 3) |
+| RF aprovado na revisão (sem mudança depois) | ✅ | aprovado na rodada 2026-12-25-r26 (2026-12-25) |
+| Auditoria de prontidão do RF | ✅ | sem falhas |
 | Telas em `3-aprovado` | ✅ | AdicionarAlimento |
 | Componentes do design system em `3-aprovado` | ✅ | 17 componentes |
 | Fluxos em `3-aprovado` | ✅ | 01-registrar-no-diario |
 | Schemas dos contratos em `codigo/contratos` | ✅ | 2 publicados |
 
-**Bloqueada:** resolva os itens ⛔ antes de começar.
+**Pronta.**
 
 ## 2. Onde implementar
 

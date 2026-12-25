@@ -1,6 +1,6 @@
 import { DeleteCommand, GetCommand, PutCommand, QueryCommand } from '@aws-sdk/lib-dynamodb';
 import type { BaseRecipeView } from '../../../domain/base-recipe-view.ts';
-import type { BaseFoodView, FamilyFoodView } from '../../../domain/food-view.ts';
+import { BRANDED_PREFIX, type BaseFoodView, type FamilyFoodView } from '../../../domain/food-view.ts';
 import type { FamilyDirectory } from '../../../domain/members.ts';
 import {
   DirectoryConflictError,
@@ -270,9 +270,9 @@ export class DynamoWriteModelSource implements WriteModelSource {
   }
 }
 
-/** What the base catalog needs of the name index (`BaseSearchIndex`). */
+/** What the base catalog needs of the name indexes: the branded one is opened from S3, so the answer may take a moment. */
 export interface BaseIndex {
-  search(q: BaseSearch): { ids: string[]; total: number };
+  search(q: BaseSearch): { ids: string[]; total: number } | Promise<{ ids: string[]; total: number }>;
   /** Items the backoffice changed since the index was built. */
   update(items: ReadonlyArray<BaseFoodView>): void;
 }
@@ -280,24 +280,30 @@ export interface BaseIndex {
 /** How long an instance may take to notice a change of the backoffice. */
 const FOLLOW_EVERY_MS = 60_000;
 
+/** The branded products of Open Food Facts live in a table of their own, spread by the last two digits of the id. */
+const brandedKey = (foodId: string) => ({ PK: `CATALOG#open-food-facts#${foodId.slice(-2)}`, SK: `FOOD#${foodId}` });
+
 /**
- * Base catalog of the write table (`CATALOG#base`, ADR-0046 and ADR-0074): the search pages through the name index
- * packaged with the Lambda and reads only the page from DynamoDB (BatchGet); a barcode is one read of its pointer
- * `GTIN#<code>`. Items are cached per Lambda instance for a few minutes. What the backoffice changes reaches the index
- * and the cache within a minute (RN-BKO-CATBASE-004, -005).
+ * Base catalog of the write table (`CATALOG#base`, ADR-0046 and ADR-0074) and, where the environment has it, of the
+ * branded table: the search pages through the name indexes and reads only the page from DynamoDB (BatchGet); a barcode is
+ * one read of its pointer `GTIN#<code>` and, for a branded product, of the id made of the code. Items are cached per
+ * Lambda instance for a few minutes. What the backoffice changes reaches the index and the cache within a minute
+ * (RN-BKO-CATBASE-004, -005).
  */
 export class DynamoBaseCatalog implements BaseCatalogSource {
   readonly #client: DocumentClientLike;
   readonly #table: string;
+  readonly #brandedTable: string | undefined;
   readonly #index: BaseIndex;
   readonly #ttlMs: number;
   readonly #cache = new Map<string, { at: number; item: BaseFoodView | undefined }>();
   readonly #changes: BaseChangeFeed;
   #followedAt = Number.NEGATIVE_INFINITY;
 
-  constructor(client: DocumentClientLike, writeTableName: string, index: BaseIndex, ttlMs = 5 * 60_000) {
+  constructor(client: DocumentClientLike, writeTableName: string, index: BaseIndex, { ttlMs = 5 * 60_000, brandedTable }: { readonly ttlMs?: number; readonly brandedTable?: string | undefined } = {}) {
     this.#client = client;
     this.#table = writeTableName;
+    this.#brandedTable = brandedTable;
     this.#index = index;
     this.#ttlMs = ttlMs;
     this.#changes = new BaseChangeFeed(client, writeTableName);
@@ -305,7 +311,7 @@ export class DynamoBaseCatalog implements BaseCatalogSource {
 
   async search(q: BaseSearch) {
     await this.#follow();
-    const { ids, total } = this.#index.search(q);
+    const { ids, total } = await this.#index.search(q);
     const items = await this.getMany(ids);
     // An item deactivated since the last look at the changes drops out of the page (RN-ALI-ALIMENTO-001).
     return { items: ids.flatMap((id) => { const i = items.get(id); return i && i.active ? [i] : []; }), total };
@@ -317,9 +323,12 @@ export class DynamoBaseCatalog implements BaseCatalogSource {
 
   async byBarcode(barcode: string) {
     const out = (await this.#client.send(new GetCommand({ TableName: this.#table, Key: { PK: BASE_PK, SK: `GTIN#${barcode}` } }))) as { Item?: { foodId: string } } | undefined;
-    if (!out?.Item) return undefined;
-    const item = await this.get(out.Item.foodId);
-    return item?.active ? item : undefined;
+    // The USDA item first when both sources have the code (RN-ALI-ALIMENTO-022 b).
+    for (const id of [out?.Item?.foodId, ...(this.#brandedTable ? [`${BRANDED_PREFIX}${barcode.padStart(14, '0')}`] : [])]) {
+      const item = id === undefined ? undefined : await this.get(id);
+      if (item?.active) return item;
+    }
+    return undefined;
   }
 
   /** Only the search needs it: the index was built before the changes. */
@@ -340,9 +349,13 @@ export class DynamoBaseCatalog implements BaseCatalogSource {
       const c = this.#cache.get(id);
       if (c && now - c.at < this.#ttlMs) { if (c.item) found.set(id, c.item); } else missing.push(id);
     }
-    const rows = await readBaseItems(this.#client, this.#table, missing, consistent);
+    const branded = this.#brandedTable;
+    const [generic, products] = await Promise.all([
+      readBaseItems(this.#client, this.#table, missing.filter((id) => !id.startsWith(BRANDED_PREFIX)), consistent),
+      branded ? readBaseItems(this.#client, branded, missing.filter((id) => id.startsWith(BRANDED_PREFIX)), consistent, brandedKey) : undefined,
+    ]);
     for (const id of missing) {
-      const item = rows.get(id)?.data;
+      const item = (generic.get(id) ?? products?.get(id))?.data;
       this.#cache.set(id, { at: now, item });
       if (item) found.set(id, item);
     }

@@ -53,7 +53,13 @@ export const createContainer = async (config: Config, overrides: Overrides = {})
     const { DynamoDirectory } = await import('../adapters/outbound/dynamodb/dynamo-directory.ts');
     const client = createDocumentClient();
     store ??= new DynamoWriteStore(client, tableName);
-    baseCatalog ??= new DynamoBaseCatalog<BaseFood>(client, tableName);
+    if (!baseCatalog) {
+      baseCatalog = new DynamoBaseCatalog<BaseFood>(client, tableName);
+      if (config.brandedTableName) {
+        const { CatalogWithBrands } = await import('../adapters/outbound/dynamodb/dynamo-branded-catalog.ts');
+        baseCatalog = new CatalogWithBrands<BaseFood>(baseCatalog, client, config.brandedTableName);
+      }
+    }
     baseRecipes ??= new DynamoBaseRecipes<BaseRecipe>(client, tableName);
     idempotencyStore ??= new DynamoIdempotencyStore(client, tableName);
     directory ??= new DynamoDirectory(client, config.readTableName as string);
