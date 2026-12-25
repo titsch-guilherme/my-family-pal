@@ -735,7 +735,7 @@ struct MealDetailView: View {
                         VStack(spacing: 0) {
                             ForEach(entries) { e in
                                 HStack(spacing: MfpSpace.s3) {
-                                    VStack(alignment: .leading, spacing: 2) {
+                                    VStack(alignment: .leading, spacing: 0) {
                                         Text(e.name).font(MfpFont.sans(15, .body)).foregroundStyle(MfpColor.textPrimary)
                                         let meta = DiaryFmt.entryMeta(e)
                                         if !meta.isEmpty { Text(meta).font(MfpFont.sans(13, .footnote)).foregroundStyle(MfpColor.textSecondary) }
@@ -743,7 +743,7 @@ struct MealDetailView: View {
                                     Spacer(minLength: MfpSpace.s2)
                                     Text("\(DiaryFmt.kcal(e.values.kcal)) kcal").font(MfpFont.sans(15, .subheadline)).monospacedDigit().foregroundStyle(MfpColor.textPrimary)
                                 }
-                                .padding(.horizontal, MfpSpace.s4).padding(.vertical, 6)
+                                .padding(.horizontal, MfpSpace.s4).padding(.vertical, MfpSpace.s2)
                                 .accessibilityElement(children: .combine)
                             }
                         }
@@ -755,7 +755,11 @@ struct MealDetailView: View {
                         ForEach(partialNotes(sums), id: \.self) { FactsNote($0) }
                     }
                     if day.canLog {
-                        MfpButton(T.diaryAddToMeal, variant: .secondary) { if model.canChange() { onNavigate(.add(meal: meal)) } }
+                        // As the prototype's `mfp-cluster`: as wide as its text, with the plus, at the column's start.
+                        MfpButton(T.diaryAddToMeal, variant: .secondary, glyph: MfpGlyph.add, fullWidth: false) {
+                            if model.canChange() { onNavigate(.add(meal: meal)) }
+                        }
+                        .frame(maxWidth: .infinity, alignment: .leading)
                     }
                 }
             }
