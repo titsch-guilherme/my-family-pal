@@ -8833,6 +8833,24 @@
         "web:menu"
       ]
     },
+    "menu.targetMet": {
+      "en-US": "Target met",
+      "pt-BR": "Meta atendida",
+      "destinos": [
+        "android:menu",
+        "web:menu"
+      ],
+      "nota": "RN-ALI-CARDAPIO-005 (rodada r28 do módulo 02, DEC-1954)."
+    },
+    "menu.macroMet": {
+      "en-US": "Met",
+      "pt-BR": "Atendido",
+      "destinos": [
+        "android:menu",
+        "web:menu"
+      ],
+      "nota": "RN-ALI-CARDAPIO-005 (rodada r28 do módulo 02, DEC-1954)."
+    },
     "menu.memberCoverage": {
       "en-US": "{name}: {percent}% of target",
       "pt-BR": "{name}: {percent}% da meta",

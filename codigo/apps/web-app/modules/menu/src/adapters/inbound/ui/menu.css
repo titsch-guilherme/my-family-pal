@@ -1,0 +1,5 @@
+/* The marks of a met target in the coverage panel, as the approved prototype Cardapio (`sx-seal` and `sx-met`). */
+
+.mfp-menu-seal { display: inline-flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 4px 8px; margin-bottom: 4px; }
+.mfp-menu-met { font-weight: 700; color: var(--mfp-success-fg); white-space: nowrap; }
+.mfp-menu-met svg { width: 14px; height: 14px; margin-right: 2px; vertical-align: -2px; }

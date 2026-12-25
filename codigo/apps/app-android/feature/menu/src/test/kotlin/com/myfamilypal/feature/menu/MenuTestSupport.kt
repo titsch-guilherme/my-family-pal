@@ -103,6 +103,9 @@ class MenuWorld(persona: FakeMenuPersona = FakeMenuPersona.Adult, service: (Menu
     /** Saturday's meals with flexible ingredients (the web's `flexible` persona). */
     fun withFlexible() = apply { state.withFlexible() }
 
+    /** Marina's target is met today (the web's `targetMet` persona). */
+    fun withTargetMet() = apply { state.withTargetMet() }
+
     fun menu(weekStart: LocalDate) = state.menus[weekStart]
     fun meal(date: LocalDate, meal: Meal): MenuMeal? = state.menus[com.myfamilypal.feature.menu.domain.MenuRules.mondayOf(date)]?.meals?.firstOrNull { it.date == date && it.meal == meal }
 }
@@ -236,7 +239,7 @@ class MenuScreens(
         return walk(compose.onAllNodes(isRoot(), useUnmergedTree = true).fetchSemanticsNodes().first())
     }
 
-    /** Texts inside the coverage row of a member ("coverage-marina-met" when met). */
+    /** Texts inside the coverage row of a member ("coverage-marina-met" when the target is met). */
     fun coverageTags(memberId: String): List<String> =
         compose.onAllNodes(hasTestTag("coverage-$memberId") or hasTestTag("coverage-$memberId-met"), useUnmergedTree = true).fetchSemanticsNodes()
             .mapNotNull { it.config.getOrNull(SemanticsProperties.TestTag) }

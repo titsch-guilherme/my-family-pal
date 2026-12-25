@@ -166,6 +166,9 @@ object MenuRules {
     /** RN-ALI-CARDAPIO-005: a macro is met between 90% and 110%. */
     fun isMet(percent: Double) = percent in 90.0..110.0
 
+    /** The day's target is met when the calories and every macro of the member's target are (DEC-1954). */
+    fun isTargetMet(c: Coverage) = listOfNotNull(c.kcal, c.protein, c.carbs, c.fat).all(::isMet)
+
     /** Servings move in steps of 0.25 between 0.5 and 3 (RN-ALI-CARDAPIO-004). */
     const val SERVING_MIN = 0.5
     const val SERVING_MAX = 3.0
