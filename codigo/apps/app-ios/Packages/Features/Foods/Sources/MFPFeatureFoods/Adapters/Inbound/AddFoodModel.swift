@@ -1,4 +1,5 @@
 import Foundation
+import MFPCommon
 import Observation
 
 // Screen state of "Adicionar alimento" (prototype AdicionarAlimento): the meal, search, recents, favorites, the items
@@ -104,8 +105,8 @@ public struct QuickCalories: Equatable, Sendable {
     public init() {}
 
     static func number(_ text: String) -> Double? {
-        let t = text.trimmingCharacters(in: .whitespaces)
-        return t.isEmpty ? nil : Double(t.replacingOccurrences(of: ",", with: ".")) ?? .nan
+        let t = TypedNumber.normalized(text, portuguese: Fmt.pt)
+        return t.isEmpty ? nil : Double(t) ?? .nan
     }
     static func macroOk(_ text: String) -> Bool { number(text).map { !$0.isNaN && $0 >= 0 && $0 <= 500 } ?? true }
 

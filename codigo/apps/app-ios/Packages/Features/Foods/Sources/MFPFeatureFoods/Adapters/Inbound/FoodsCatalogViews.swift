@@ -443,7 +443,7 @@ struct FoodFormView: View {
 
     /// "O app guarda por 100 g (217 kcal) e cria a medida “fatia = 30 g”." while the serving values are valid.
     private func storedPreview(_ f: FoodForm, _ unit: String) -> String? {
-        func ok(_ t: String) -> Double? { FoodRules.parseDecimal(t).flatMap { $0.isNaN ? nil : $0 } }
+        func ok(_ t: String) -> Double? { FoodRules.parseDecimal(t, portuguese: Fmt.pt).flatMap { $0.isNaN ? nil : $0 } }
         guard let typed = ok(f.servingAmount), typed > 0, case let serving = FoodUnits.stored(typed, unit), let carbs = ok(f.carbsG), let protein = ok(f.proteinG), let fat = ok(f.fatG) else { return nil }
         let kcal = ok(f.kcal) ?? FoodRules.kcalFromMacros(protein: protein, carbs: carbs, fat: fat)
         let per100 = FoodRules.servingToPer100(Macros(kcal, protein, carbs, fat), serving: serving)

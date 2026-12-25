@@ -38,8 +38,9 @@ import Testing
     func largeQuantityIsKept() async throws {
         var typed = try #require(try await quantityOf("aveia", "Aveia em flocos").quantity)
         typed.measureId = "gram"
-        typed.text = "1500"
+        typed.text = "1.500"
         let ingredient = try #require(typed.ingredient)
+        #expect(ingredient.quantity == 1500)
         let opened = IngredientQuantity(food: typed.food, editing: ingredient)
         #expect(opened.quantity == 1500)
         #expect(opened.ingredient == ingredient)

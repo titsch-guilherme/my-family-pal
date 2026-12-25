@@ -712,7 +712,7 @@ public struct IngredientQuantity: Equatable, Sendable {
     }
 
     public var measure: Measure { measures.first { $0.measureId == measureId } ?? measures[0] }
-    public var quantity: Double? { RecipeRules.parseQuantity(text) }
+    public var quantity: Double? { RecipeRules.parseQuantity(text, portuguese: RFmt.pt) }
     /// Grams (or mL) and values of the typed quantity.
     public var computed: (base: Double, values: Macros)? { quantity.map { RecipeRules.ingredientValues(food, measure, quantity: $0) } }
     public var invalid: Bool { tried && quantity == nil }
