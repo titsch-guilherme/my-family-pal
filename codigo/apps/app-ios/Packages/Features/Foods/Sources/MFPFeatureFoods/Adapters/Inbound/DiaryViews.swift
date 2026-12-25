@@ -40,20 +40,20 @@ struct DiaryDayView: View {
     var body: some View {
         let day = model.day
         // Prototype Diario `marina` and `lia`: another member's diary names them in the overline, as the web.
-        let other = model.day.flatMap { d in d.isSelf ? nil : d.member?.displayName }
+        let other = day.flatMap { d in d.isSelf ? nil : d.member?.displayName }
         FoodsPage(title: T.navDiary, overline: other.map { "\(T.navNutrition) · \($0)" }, large: true, onMore: day == nil || day?.future == true ? nil : { moreOpen = true }, sectionNav: sectionNav,
-                  fab: day?.canLog == true && day?.diary.value != nil && model.isOnline ? (T.nutritionAdd, { addOpen = true }) : nil,
-                  snackbar: snackbar) {
-            switch model.state {
-            case .loading: FoodsLoading(shape: .diary)
-            case .failed: FoodsLoadError { Task { await model.retry() } }
-            case .ready(let d): DiaryDayContent(model: model, day: d, navigator: navigator, onNavigate: onNavigate,
-                                                onOpen: { itemOpen = $0 }, onCopy: { copy($0) }, onPickDate: { pickDate = true },
-                                                onPlanned: { meal in
-                                                    let plans = model.day?.diary.value?.plannedMeals.filter { $0.meal == meal } ?? []
-                                                    planned = PlannedLog(diary: model, meal: meal, plans: plans)
-                                                })
+                  fab: day?.canLog == true && day?.diary.value != nil && model.isOnline ? (T.nutritionAdd, { addOpen = true }) : nil, snackbar: snackbar) {
+            if let day {
+                DiaryDayContent(model: model, day: day, navigator: navigator, onNavigate: onNavigate,
+                                onOpen: { itemOpen = $0 }, onCopy: { copy($0) }, onPickDate: { pickDate = true },
+                                onPlanned: { meal in
+                                    let plans = model.day?.diary.value?.plannedMeals.filter { $0.meal == meal } ?? []
+                                    planned = PlannedLog(diary: model, meal: meal, plans: plans)
+                                })
             }
+            if case .failed = model.state { FoodsLoadError { Task { await model.retry() } } }
+            // One loading for the family and the day, so the skeleton neither restarts nor is announced twice.
+            if model.loadingDay { FoodsLoading(shape: .day, what: T.navDiary) }
         }
         .mfpSheet(item: openSheet) { kind in if let day { sheet(kind, day) } }
         .task { await model.load() }
@@ -245,7 +245,7 @@ private struct DiaryDayContent: View {
         }
         DayNavigation(day: day, onPickDate: onPickDate) { d in Task { await model.go(date: d) } }
         switch day.diary {
-        case .loading: FoodsLoading(shape: .diary)
+        case .loading: EmptyView()
         case .failed: FoodsLoadError { Task { await model.retry() } }
         case .ready(let d):
             if day.future && d.plannedMeals.isEmpty {
@@ -541,7 +541,7 @@ struct CopyMealSheet: View {
                         MfpButton(T.diaryCopyTo, busy: model.busy) { copy(otherDate, otherMeal) }
                     } else {
                         switch model.copySources {
-                        case .loading: FoodsLoading()
+                        case .loading: FoodsLoading(what: T.navDiary)
                         case .failed: EmptyView()
                         case .ready(let sources):
                             VStack(spacing: 4) {
@@ -659,15 +659,12 @@ private struct DiaryDetailPage<Content: View>: View {
 
     var body: some View {
         FoodsPage(title: title, large: large, onBack: onBack) {
-            switch model.state {
-            case .loading: FoodsLoading()
-            case .failed: FoodsLoadError { Task { await model.retry() } }
-            case .ready(let day):
-                switch day.diary {
-                case .loading: FoodsLoading()
-                case .failed: FoodsLoadError { Task { await model.retry() } }
-                case .ready(let d): content(day, d)
-                }
+            if model.loadingDay {
+                FoodsLoading(shape: .item, what: title)
+            } else if let day = model.day, let diary = day.diary.value {
+                content(day, diary)
+            } else {
+                FoodsLoadError { Task { await model.retry() } }
             }
         }
     }

@@ -34,7 +34,7 @@ Root (mfp-management: Organizations, billing consolidado, IAM Identity Center)
 | Conta | Para que serve | O que **não** tem |
 |---|---|---|
 | `mfp-management` | Organizations, faturamento consolidado, IAM Identity Center, Budgets consolidados, administração de SCP/RCP | Nenhuma carga de trabalho, nenhum dado de usuário. Acesso restrito ao responsável (com MFA) |
-| `mfp-security` | Bucket de log archive (CloudTrail organizacional, logs do Config), administrador delegado de GuardDuty, Security Hub e IAM Access Analyzer | Aplicações. Ninguém escreve aqui além dos serviços de log |
+| `mfp-security` | Bucket de log archive (CloudTrail organizacional, logs do Config), cópia imutável da trilha do backoffice (`DEC-1212`), administrador delegado de GuardDuty, Security Hub e IAM Access Analyzer | Aplicações. Só escrevem aqui os serviços de log e, por ambiente, a função que copia a trilha |
 | `mfp-shared` | Zona `my-family-pal.com` (Route 53), registros DNS de e-mail (SES/DKIM, quando houver), eventuais artefatos compartilhados | Dados de usuário |
 | `mfp-dev` | Ambiente `dev` completo (edge, identidade, serviços, dados sintéticos) e a zona delegada `dev.my-family-pal.com` | Dados reais de usuários |
 | `mfp-prod` | Ambiente `prod` completo | Acesso humano de escrita no dia a dia (só via pipeline ou break-glass) |

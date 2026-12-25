@@ -11,11 +11,6 @@ import type { AssistantTool, PreparedChange, ToolContext, ToolOutcome } from '..
 import type { TurnLog } from '../ports/turn-log.ts';
 import { recordedOutcome, type ActionRecorder } from './action-recorder.ts';
 
-const MODEL_ATTEMPTS = 2;
-
-/** Times the model can correct a proposal that did not pass (ADR-0054 §2). */
-const PROPOSAL_CORRECTIONS = 2;
-
 /** Longest result of a tool handed to the model: a few thousand tokens. */
 const MAX_RESULT_CHARS = 20_000;
 
@@ -52,6 +47,8 @@ export interface TurnResult {
   readonly parts: readonly MessagePart[];
   /** What was changed without confirmation, the buttons to go on from there and the data that answers the request. */
   readonly cards: readonly MessagePart[];
+  /** Something was changed, with a card or without one. */
+  readonly changed: boolean;
   readonly usage: TokenUsage;
   readonly modelCalls: number;
   readonly toolCalls: number;
@@ -121,9 +118,10 @@ const SUCCESSES: ReadonlyArray<ToolOutcome['state']> = ['ok', 'done', 'to_confir
 class ToolGate {
   readonly #tools: ReadonlyMap<string, AssistantTool>;
   readonly #context: ToolContext;
-  readonly #messageId: string;
   readonly #log: TurnLog;
   readonly #records: ActionRecorder;
+  /** Times the model can correct a proposal that did not pass (ADR-0054 §2). */
+  readonly #corrections: number;
   readonly #answered = new Map<string, Promise<ToolOutcome>>();
   readonly #closed = new Set<string>();
   #repeats = 0;
@@ -133,21 +131,22 @@ class ToolGate {
   readonly #proposed = new Set<string>();
   /** Changes asked for so far, with or without confirmation (RN-IA-LIMITES-013). */
   #changes = 0;
-  #sent = 0;
+  /** Something was already made: starting a workout leaves no card. */
+  changed = false;
   /** What was changed, and why something was not, in order, with the buttons to go on from there. */
   readonly cards: MessagePart[] = [];
   /** Data looked up for the answer. */
   views: readonly ViewCard[] = [];
-  readonly #lookedUp = new Set<ToolOutcome | string>();
-  /** Answered before a change. A repeated call gets the same answer again (ADR-0063 §3), which has no card anymore. */
-  #outdated: ReadonlySet<ToolOutcome | string> = new Set();
+  /** Keys of the queries answered since the last change. */
+  readonly #lookedUp = new Set<string>();
+  readonly #made = new Set<ToolOutcome | string>();
 
-  constructor(tools: readonly AssistantTool[], context: ToolContext, messageId: string, log: TurnLog, records: ActionRecorder) {
-    this.#messageId = messageId;
+  constructor(tools: readonly AssistantTool[], context: ToolContext, log: TurnLog, records: ActionRecorder, corrections: number) {
     this.#tools = new Map(tools.map((tool) => [tool.name, tool]));
     this.#context = context;
     this.#log = log;
     this.#records = records;
+    this.#corrections = corrections;
   }
 
   /** Answers to one round of calls, in order, or the limit that ends the request. Queries of a round run together. */
@@ -179,11 +178,12 @@ class ToolGate {
         const { promise, resolve } = Promise.withResolvers<ToolOutcome>();
         this.#answered.set(key, promise);
         if (tool.change) this.#changes += 1;
+        else this.#lookedUp.add(key);
         accepted.push(() => resolve(this.#execute(tool, call.input as Record<string, unknown>, key)));
         pending.push(promise);
       }
     }
-    if (this.#badProposals > PROPOSAL_CORRECTIONS) return this.#cutProposal(calls);
+    if (this.#badProposals > this.#corrections) return this.#cutProposal(calls);
     if (invalid) {
       this.#invalidRounds += 1;
       if (this.#invalidRounds > 1) return { cut: 'invalidCall', tool: invalid };
@@ -191,7 +191,7 @@ class ToolGate {
     for (const go of accepted) go();
 
     const outcomes = await Promise.all(pending);
-    if (this.#badProposals > PROPOSAL_CORRECTIONS) return this.#cutProposal(calls);
+    if (this.#badProposals > this.#corrections) return this.#cutProposal(calls);
     const shown = this.#show(outcomes);
     return {
       // The same change twice in a round is one.
@@ -207,18 +207,23 @@ class ToolGate {
     };
   }
 
-  /** The cards that this round adds to the answer. What was looked up before a change is no longer how things are. */
+  /**
+   * The cards that this round adds to the answer. What was looked up before a change is no longer how things are: it has
+   * no card, and the same question goes out to the service again instead of getting the old answer (DEC-1541).
+   */
   #show(outcomes: ReadonlyArray<ToolOutcome | string>): ReadonlyMap<ToolOutcome | string, ViewCard> {
-    for (const outcome of outcomes) this.#lookedUp.add(outcome);
-    if (outcomes.some((outcome) => typeof outcome !== 'string' && outcome.state === 'done' && !this.#outdated.has(outcome))) {
+    const made = outcomes.filter((outcome) => typeof outcome !== 'string' && outcome.state === 'done' && !this.#made.has(outcome));
+    if (made.length > 0) {
+      for (const outcome of made) this.#made.add(outcome);
+      for (const key of this.#lookedUp) this.#answered.delete(key);
+      this.#lookedUp.clear();
       this.views = [];
-      this.#outdated = new Set(this.#lookedUp);
       return new Map();
     }
     const found = new Map<ToolOutcome | string, ViewCard>();
     for (const outcome of outcomes) {
       const view = viewOf(outcome);
-      if (view && !this.#outdated.has(outcome)) found.set(outcome, view);
+      if (view) found.set(outcome, view);
     }
     const views = [...new Map([...this.views, ...found.values()].map((view) => [canonical(view), view])).values()];
     if (views.length > MAX_VIEWS) return new Map();
@@ -231,11 +236,12 @@ class ToolGate {
   }
 
   /** A change made right away. On record before it goes out: one that cannot be recorded is not made (RN-IA-LIMITES-010). */
-  async #change(tool: AssistantTool, { line, record, target, make }: PreparedChange, key: string): Promise<ToolOutcome> {
+  async #change(tool: AssistantTool, { line, record, target, make }: PreparedChange): Promise<ToolOutcome> {
     const actionId = this.#records.newId();
     const entry = entryOf({ tool: tool.name, line, ...(record ? { record } : {}), ...(target ? { target } : {}) });
     if (!(await this.#record(actionId, entry))) return { state: 'failed' };
-    const outcome = await make(key);
+    const outcome = await make(`agent-${actionId}`);
+    if (outcome.state === 'done') this.changed = true;
     const undo = outcome.state === 'done' && outcome.undo ? { command: outcome.undo, until: new Date(this.#records.now().getTime() + UNDO_MS).toISOString() } : undefined;
     // Already made, or refused: without the outcome on record, it stays there as one that went out.
     const recorded = await this.#record(actionId, { ...entry, outcome: recordedOutcome(outcome.state), ...(undo ? { undo } : {}) });
@@ -274,11 +280,9 @@ class ToolGate {
 
   async #execute(tool: AssistantTool, args: Readonly<Record<string, unknown>>, callKey: string): Promise<ToolOutcome> {
     const startedAt = Date.now();
-    this.#sent += 1;
-    const key = `agent-${this.#messageId}-${this.#sent}`;
     const isAlone = this.#changes <= MAX_DIRECT_CHANGES;
     const answer = await (tool.prepare && isAlone ? tool.prepare(this.#context, args) : tool.run(this.#context, args));
-    const outcome = 'make' in answer ? await this.#change(tool, answer, key) : await this.#asked(tool, args, answer);
+    const outcome = 'make' in answer ? await this.#change(tool, answer) : await this.#asked(tool, args, answer);
     if (outcome.state === 'ok') this.cards.push(...(outcome.shown ?? []).filter(({ type }) => type !== 'view_card'));
     if (outcome.state === 'to_confirm' || outcome.state === 'proposed' || outcome.state === 'to_choose') this.#proposed.add(callKey);
     if ('notices' in outcome && outcome.notices) this.cards.push(...outcome.notices);
@@ -299,7 +303,7 @@ export const runTurn = async (deps: TurnDeps, input: TurnInput): Promise<TurnRes
   const { messageId, stopped } = input;
   const deadline = AbortSignal.timeout(limits.durationMs);
   const signal = AbortSignal.any([stopped, deadline]);
-  const gate = new ToolGate(input.tools, input.toolContext, messageId, log, deps.records);
+  const gate = new ToolGate(input.tools, input.toolContext, log, deps.records, limits.corrections);
   const changing = new Set(input.tools.filter(({ change }) => change).map(({ name }) => name));
   const text = new AnswerText();
   const messages: ModelMessage[] = [...input.history];
@@ -356,7 +360,7 @@ export const runTurn = async (deps: TurnDeps, input: TurnInput): Promise<TurnRes
         }
         checkSignals();
         if (!(error instanceof ModelError)) throw error;
-        if (error.temporary && received === 0 && attempt < MODEL_ATTEMPTS) continue;
+        if (error.temporary && received === 0 && attempt <= limits.transientRetries) continue;
         log.record('turn.failed', { reason: 'model_unavailable', temporary: error.temporary, error_type: error.cause instanceof Error ? error.cause.name : 'none' });
         throw failed(NOTICES.unavailable);
       }
@@ -418,8 +422,8 @@ export const runTurn = async (deps: TurnDeps, input: TurnInput): Promise<TurnRes
 
   /** The notice of failure says that nothing was changed: not true after a change. */
   const truthful = (outcome: TurnResult['outcome']): TurnResult['outcome'] =>
-    outcome.state === 'failed' && outcome.notice === NOTICES.failed && gate.cards.some(({ type }) => type !== 'notice' && type !== 'device_action') ? { ...outcome, notice: NOTICES.attempts } : outcome;
-  const finish = (outcome: TurnResult['outcome']): TurnResult => ({ outcome: truthful(outcome), parts: text.parts(), cards: [...gate.cards, ...(outcome.state === 'complete' && !outcome.drafts && !outcome.proposal && !outcome.choice ? gate.views : [])], usage, modelCalls, toolCalls });
+    outcome.state === 'failed' && outcome.notice === NOTICES.failed && gate.changed ? { ...outcome, notice: NOTICES.attempts } : outcome;
+  const finish = (outcome: TurnResult['outcome']): TurnResult => ({ outcome: truthful(outcome), parts: text.parts(), cards: [...gate.cards, ...(outcome.state === 'complete' && !outcome.drafts && !outcome.proposal && !outcome.choice ? gate.views : [])], changed: gate.changed, usage, modelCalls, toolCalls });
   try {
     return finish(await converse());
   } catch (error) {

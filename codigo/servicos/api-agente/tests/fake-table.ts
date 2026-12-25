@@ -1,4 +1,4 @@
-import { BatchWriteCommand, GetCommand, QueryCommand, TransactWriteCommand, UpdateCommand } from '@aws-sdk/lib-dynamodb';
+import { BatchWriteCommand, GetCommand, PutCommand, QueryCommand, TransactWriteCommand, UpdateCommand } from '@aws-sdk/lib-dynamodb';
 import { expect } from 'vitest';
 
 export type Item = Record<string, unknown> & { PK: string; SK: string };
@@ -95,7 +95,12 @@ export class FakeTable {
       const { PK, SK } = command.input.Key as Item;
       return { Item: this.items.find((item) => item.PK === PK && item.SK === SK) };
     }
-    if (command instanceof QueryCommand) return this.#query(command.input);
+    if (command instanceof QueryCommand) {
+      const { TableName, Select, ProjectionExpression } = command.input;
+      // What the role of the functions allows there (agente-stack.ts).
+      if (TableName?.endsWith('-shared') && (Select !== 'SPECIFIC_ATTRIBUTES' || ProjectionExpression !== 'PK, SK, conversationId')) throw new Error('AccessDeniedException');
+      return this.#query(command.input);
+    }
     if (command instanceof BatchWriteCommand) {
       const [[tableName, requests]] = Object.entries(command.input.RequestItems ?? {}) as unknown as [[string, Array<{ DeleteRequest: { Key: Item } }>]];
       for (const { DeleteRequest } of requests) expectTable(tableName, DeleteRequest.Key.SK);
@@ -106,6 +111,7 @@ export class FakeTable {
       for (const { DeleteRequest: { Key } } of requests) this.items = this.items.filter((item) => item.PK !== Key.PK || item.SK !== Key.SK);
       return { UnprocessedItems: refused.length > 0 ? { [tableName]: refused } : {} };
     }
+    if (command instanceof PutCommand) return this.#write([{ Put: command.input as unknown as NonNullable<Write['Put']> }], 'ConditionalCheckFailedException');
     if (command instanceof UpdateCommand) return this.#write([{ Update: command.input as unknown as Update }], 'ConditionalCheckFailedException');
     if (command instanceof TransactWriteCommand) return this.#write(command.input.TransactItems as unknown as Write[], 'TransactionCanceledException');
     throw new Error('unexpected command');
@@ -139,9 +145,19 @@ export class FakeTable {
     return {};
   }
 
+  /** The index of the use by month: a global one, so it has no strong reads. */
+  #queryMonth({ ConsistentRead, ExclusiveStartKey }: QueryCommand['input'], values: Record<string, string>): unknown {
+    if (ConsistentRead) throw new Error('ValidationException: Consistent reads are not supported on global secondary indexes');
+    const found = this.items.filter((item) => item.usageMonth === values[':month'] && (values[':family'] === undefined || item.PK === values[':family'])).toSorted((a, b) => (a.PK < b.PK ? -1 : 1));
+    const start = ExclusiveStartKey ? found.findIndex((item) => item.PK === ExclusiveStartKey.PK) + 1 : 0;
+    const page = found.slice(start, start + this.pageSize);
+    return { Items: page, ...(start + this.pageSize < found.length ? { LastEvaluatedKey: { PK: page.at(-1)?.PK } } : {}) };
+  }
+
   #query(input: QueryCommand['input']): unknown {
-    expect(input.ConsistentRead).toBe(true);
     const values = input.ExpressionAttributeValues as Record<string, string>;
+    if (input.IndexName === 'byMonth') return this.#queryMonth(input, values);
+    expect(input.ConsistentRead).toBe(true);
     expectTable(input.TableName, values[':prefix'] ?? '');
     const byDate = input.IndexName === 'byUpdatedAt';
     if (byDate && input.ExclusiveStartKey && String(input.ExclusiveStartKey.updatedAt) <= (values[':after'] as string)) {
@@ -150,7 +166,7 @@ export class FakeTable {
     const field = byDate ? 'updatedAt' : 'SK';
     const found = this.items
       .filter((item) => item.PK === values[':pk'])
-      .filter((item) => (byDate ? item.updatedAt !== undefined && String(item.updatedAt) > (values[':after'] as string) : item.SK.startsWith(values[':prefix'] ?? '') && (values[':before'] === undefined || item.SK < values[':before'])))
+      .filter((item) => (byDate ? item.updatedAt !== undefined && String(item.updatedAt) > (values[':after'] as string) : item.SK.startsWith(values[':prefix'] ?? '') && (values[':before'] === undefined || item.SK < values[':before']) && item.SK >= (values[':from'] ?? '')))
       .sort((a, b) => (String(a[field]) < String(b[field]) ? -1 : 1) * (input.ScanIndexForward === false ? -1 : 1));
     const start = input.ExclusiveStartKey ? found.findIndex((item) => item.SK === input.ExclusiveStartKey?.SK) + 1 : 0;
     const end = start + (input.Limit ?? this.pageSize);

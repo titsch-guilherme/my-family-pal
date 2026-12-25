@@ -7,7 +7,7 @@ rf: RF-ALI-DIARIO-009
 componente: servico-alimentacao
 deriva_de: [01-requisitos-funcionais/02-alimentacao/capacidades/diario-alimentar/historias-de-usuario, 10-revisoes-de-requisitos/02-alimentacao]
 afeta: [servico-alimentacao]
-base: 3200db994b8c9195
+base: a16591d99fab93fb
 atualizado: 2026-12-24
 ---
 
@@ -24,7 +24,7 @@ _Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numer
 
 | Verificação | Situação | Detalhe |
 |---|---|---|
-| RF aprovado na revisão (sem mudança depois) | ✅ | aprovado na rodada 2026-12-12-r02 (2026-12-12) |
+| RF aprovado na revisão (sem mudança depois) | ✅ | aprovado na rodada 2026-12-25-r26 (2026-12-25) |
 | Auditoria de prontidão do RF | ✅ | sem falhas |
 | Schemas dos contratos em `codigo/contratos` | ✅ | 3 publicados |
 | Pré-requisito do componente | ⚠️ | Gerar o serviço com `node scripts/new-service.ts servico-alimentacao nutrition` em `codigo/servicos/servicos-cqrs` (ADR-0033); hoje só existe o README. |
@@ -50,7 +50,7 @@ _Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numer
 
 | Regra | Texto |
 |---|---|
-| `RN-ALI-DIARIO-009` | **Favoritos** são de cada membro e aceitam alimentos e receitas. **Recentes** = até 20 itens distintos registrados pelo membro nos últimos 30 dias, do mais recente ao mais antigo, com a última quantidade e medida usadas. |
+| `RN-ALI-DIARIO-009` | **Favoritos** são da família (DEC-1563) e aceitam alimentos e receitas: o que um membro marca ou desmarca vale para todos. **Recentes** = até 20 itens distintos registrados pelo membro nos últimos 30 dias, do mais recente ao mais antigo, com a última quantidade e medida usadas. |
 
 Fonte: [regras de negócio da capacidade](../../../../01-requisitos-funcionais/02-alimentacao/capacidades/diario-alimentar/regras-de-negocio/README.md).
 
@@ -65,7 +65,7 @@ Fonte: [regras de negócio da capacidade](../../../../01-requisitos-funcionais/0
 |---|---|---|---|
 | C01 Marcar favorito | cobre | Unitário | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-diario-009.test.ts` |
 | C02 Recentes | cobre | Unitário | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-diario-009.test.ts` |
-| C03 Favoritos são de cada membro | provável N/A | — (sem caso neste componente: `N/A — motivo` no registro) | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-diario-009.test.ts` |
+| C03 Favoritos são da família | provável N/A | Unitário | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-diario-009.test.ts` |
 
 "Sugestão" é um palpite pelo texto do cenário: confirme. O que este componente não cobrir vira `N/A — motivo` na linha dele no registro. Cada teste se chama `[RF-ALI-DIARIO-009] <título do cenário>`, para `grep -r RF-ALI-DIARIO-009 codigo/` achar todos.
 
@@ -82,13 +82,13 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Tipo | Artefato | Hash |
 |---|---|---|
 | RF | `RF-ALI-DIARIO-009` | `a6fc06c5510a81ee` |
-| Cenário | `Favoritos são de cada membro` | `de9b5c9829672129` |
-| Cenário | `Marcar favorito` | `7a590d35e0428146` |
+| Cenário | `Favoritos são da família` | `6164cf7be18bf4d8` |
+| Cenário | `Marcar favorito` | `b34bf6c17ff5d7c0` |
 | Cenário | `Recentes` | `d9117f7737976bd5` |
-| RN | `RN-ALI-DIARIO-009` | `6d6432ca2b473800` |
-| Contrato | `codigo/contratos/nutrition/commands/SetFavoriteItem.v1.json` | `cc22a05affe52693` |
+| RN | `RN-ALI-DIARIO-009` | `e284faa2a46c5cea` |
+| Contrato | `codigo/contratos/nutrition/commands/SetFavoriteItem.v1.json` | `ea204b412c52f3d7` |
 | Contrato | `codigo/contratos/nutrition/events/FavoriteItemSet.v1.json` | `28cb4bc81ca75576` |
-| Contrato | `codigo/contratos/nutrition/queries/ListRecentAndFavoriteItems.v1.json` | `db2bf2714da779ea` |
+| Contrato | `codigo/contratos/nutrition/queries/ListRecentAndFavoriteItems.v1.json` | `67923cf2cc7550eb` |
 <!-- gerado:fim -->
 
 ## Notas de implementação
@@ -107,3 +107,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-23 | base alterada; status em implementação → a atualizar | Contrato `codigo/contratos/nutrition/queries/ListRecentAndFavoriteItems.v1.json` (d3b8888e→57197c76) |
 | 2026-12-24 | base alterada; status em implementação → a atualizar | Contrato `codigo/contratos/nutrition/queries/ListRecentAndFavoriteItems.v1.json` (d3b8888e→57197c76) |
 | 2026-12-24 | base alterada | Contrato `codigo/contratos/nutrition/queries/ListRecentAndFavoriteItems.v1.json` (57197c76→db2bf271) |
+| 2026-12-24 | base alterada | Cenário `Favoritos são da família` (novo); Cenário `Favoritos são de cada membro` (removido); Cenário `Marcar favorito` (7a590d35→b34bf6c1); Contrato `codigo/contratos/nutrition/commands/SetFavoriteItem.v1.json` (cc22a05a→ea204b41); Contrato `codigo/contratos/nutrition/queries/ListRecentAndFavoriteItems.v1.json` (db2bf271→67923cf2); RN `RN-ALI-DIARIO-009` (6d6432ca→e284faa2) |

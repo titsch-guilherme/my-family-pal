@@ -7,8 +7,8 @@ rf: RF-BKO-ACESSO-004
 componente: servico-backoffice
 deriva_de: [01-requisitos-funcionais/05-backoffice/capacidades/acesso-de-operadores/historias-de-usuario, 10-revisoes-de-requisitos/05-backoffice]
 afeta: [servico-backoffice]
-base: 344870c484839b49
-atualizado: 2026-12-24
+base: db1d8c87e36d5821
+atualizado: 2026-12-25
 ---
 
 # RF-BKO-ACESSO-004 · servico-backoffice — Reautenticar antes de ação irreversível
@@ -26,7 +26,7 @@ _Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numer
 |---|---|---|
 | RF aprovado na revisão (sem mudança depois) | ✅ | aprovado na rodada 2026-12-13-r01 (2026-12-13) |
 | Auditoria de prontidão do RF | ✅ | sem falhas |
-| Schemas dos contratos em `codigo/contratos` | ✅ | 12 publicados |
+| Schemas dos contratos em `codigo/contratos` | ✅ | 14 publicados |
 | Perguntas em aberto ligadas ao RF | ✅ | todas decididas: BKO-P-22 |
 
 **Pronta.**
@@ -46,6 +46,8 @@ _Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numer
 | `CMD-AdminDeleteUserAccount` | trata no `command-side` (handler + agregado + outbox) | [AdminDeleteUserAccount.v1.json](../../../../codigo/contratos/family/admin/commands/AdminDeleteUserAccount.v1.json) | [catálogo](../../../../03-arquitetura/01-sistema/03-cqrs-e-eventos/catalogo-administrativo.md) |
 | `CMD-AdminDeactivateOperator` | trata no `command-side` (handler + agregado + outbox) | [AdminDeactivateOperator.v1.json](../../../../codigo/contratos/backoffice/admin/commands/AdminDeactivateOperator.v1.json) | [catálogo](../../../../03-arquitetura/01-sistema/03-cqrs-e-eventos/catalogo-administrativo.md) |
 | `CMD-AdminResetOperatorFactors` | trata no `command-side` (handler + agregado + outbox) | [AdminResetOperatorFactors.v1.json](../../../../codigo/contratos/backoffice/admin/commands/AdminResetOperatorFactors.v1.json) | [catálogo](../../../../03-arquitetura/01-sistema/03-cqrs-e-eventos/catalogo-administrativo.md) |
+| `QRY-AdminGetActionRequest` | responde no `query-side` (projeção) | [AdminGetActionRequest.v1.json](../../../../codigo/contratos/backoffice/admin/queries/AdminGetActionRequest.v1.json) | [catálogo](../../../../03-arquitetura/01-sistema/03-cqrs-e-eventos/catalogo-administrativo.md) |
+| `CMD-AdminApproveActionRequest` | trata no `command-side` (handler + agregado + outbox) | [AdminApproveActionRequest.v1.json](../../../../codigo/contratos/backoffice/admin/commands/AdminApproveActionRequest.v1.json) | [catálogo](../../../../03-arquitetura/01-sistema/03-cqrs-e-eventos/catalogo-administrativo.md) |
 | `CMD-AdminGrantMemberMcpAccess` | trata no `command-side` (handler + agregado + outbox) | [AdminGrantMemberMcpAccess.v1.json](../../../../codigo/contratos/family/admin/commands/AdminGrantMemberMcpAccess.v1.json) | [catálogo](../../../../03-arquitetura/01-sistema/03-cqrs-e-eventos/catalogo-administrativo.md) |
 | `CMD-AdminSetAssistantMonthlyCap` | trata no `command-side` (handler + agregado + outbox) | [AdminSetAssistantMonthlyCap.v1.json](../../../../codigo/contratos/agent/admin/commands/AdminSetAssistantMonthlyCap.v1.json) | [catálogo](../../../../03-arquitetura/01-sistema/03-cqrs-e-eventos/catalogo-administrativo.md) |
 | `CMD-AdminSetFamilyAssistantCapException` | trata no `command-side` (handler + agregado + outbox) | [AdminSetFamilyAssistantCapException.v1.json](../../../../codigo/contratos/agent/admin/commands/AdminSetFamilyAssistantCapException.v1.json) | [catálogo](../../../../03-arquitetura/01-sistema/03-cqrs-e-eventos/catalogo-administrativo.md) |
@@ -59,7 +61,7 @@ _Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numer
 
 | Regra | Texto |
 |---|---|
-| `RN-BKO-ACESSO-005` | **Reautenticação:** ações irreversíveis (remover membro, excluir conta, desativar operador, redefinir métodos de outro operador) e as que dão acesso ao backoffice (convidar operador e mudar papel) exigem passkey usada nos últimos 5 minutos. No MCP e na API, a reautenticação abre no navegador. |
+| `RN-BKO-ACESSO-005` | **Reautenticação:** ações irreversíveis (remover membro, excluir conta, desativar operador, redefinir métodos de outro operador) e as que dão acesso ao backoffice (convidar operador e mudar papel) exigem passkey usada nos últimos 5 minutos. No MCP, a passkey é pedida no navegador e vale só para a ação aprovada (`RN-BKO-MCP-004`). Na API, a reautenticação abre no navegador. |
 
 Fonte: [regras de negócio da capacidade](../../../../01-requisitos-funcionais/05-backoffice/capacidades/acesso-de-operadores/regras-de-negocio/README.md).
 
@@ -96,16 +98,18 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Cenário | `Excluir conta pede a passkey` | `5c7062b2c2018839` |
 | Cenário | `Pelo MCP` | `5b13ca30d6042554` |
 | Cenário | `Reautenticação recente` | `5d4aeb9a0044558a` |
-| RN | `RN-BKO-ACESSO-005` | `ddbb96df50e16c63` |
+| RN | `RN-BKO-ACESSO-005` | `4e88c7447e8a33d3` |
 | Contrato | `codigo/contratos/agent/admin/commands/AdminRemoveToolConfirmationOverride.v1.json` | `0902211a921ed77f` |
 | Contrato | `codigo/contratos/agent/admin/commands/AdminResumeAssistant.v1.json` | `c14ce522ccc6de6b` |
 | Contrato | `codigo/contratos/agent/admin/commands/AdminSetAssistantMonthlyCap.v1.json` | `8b785f786480afd8` |
 | Contrato | `codigo/contratos/agent/admin/commands/AdminSetAssistantRequestLimits.v1.json` | `feabb072a6282f19` |
-| Contrato | `codigo/contratos/agent/admin/commands/AdminSetFamilyAssistantCapException.v1.json` | `55d0eac6d2c69676` |
+| Contrato | `codigo/contratos/agent/admin/commands/AdminSetFamilyAssistantCapException.v1.json` | `93a24d437d0d9fd4` |
 | Contrato | `codigo/contratos/agent/admin/commands/AdminSetToolConfirmationOverride.v1.json` | `18575a1d74940651` |
-| Contrato | `codigo/contratos/agent/admin/commands/AdminSuspendAssistant.v1.json` | `1562e207bce5554e` |
+| Contrato | `codigo/contratos/agent/admin/commands/AdminSuspendAssistant.v1.json` | `5f4ea2c53394dd74` |
+| Contrato | `codigo/contratos/backoffice/admin/commands/AdminApproveActionRequest.v1.json` | `dd22639c356b08d2` |
 | Contrato | `codigo/contratos/backoffice/admin/commands/AdminDeactivateOperator.v1.json` | `b8f15275bbbf6ed0` |
 | Contrato | `codigo/contratos/backoffice/admin/commands/AdminResetOperatorFactors.v1.json` | `c00b9e47613141e3` |
+| Contrato | `codigo/contratos/backoffice/admin/queries/AdminGetActionRequest.v1.json` | `85fcc6375a51ac4a` |
 | Contrato | `codigo/contratos/family/admin/commands/AdminDeleteUserAccount.v1.json` | `e36db12c67100b10` |
 | Contrato | `codigo/contratos/family/admin/commands/AdminGrantMemberMcpAccess.v1.json` | `b8d31b323a66533c` |
 | Contrato | `codigo/contratos/family/admin/commands/AdminRemoveMember.v1.json` | `d9869123666d822e` |
@@ -123,4 +127,8 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 |---|---|---|
 | 2026-12-24 | criada | gerada a partir do RF aprovado |
 | 2026-12-24 | status a fazer → em implementação |  |
+| 2026-12-24 | base alterada; status em implementação → a atualizar | Contrato `codigo/contratos/backoffice/admin/commands/AdminApproveActionRequest.v1.json` (novo); Contrato `codigo/contratos/backoffice/admin/queries/AdminGetActionRequest.v1.json` (novo); RN `RN-BKO-ACESSO-005` (ddbb96df→4e88c744) |
+| 2026-12-24 | status a atualizar → em implementação |  |
 | 2026-12-24 | base alterada; status em implementação → a atualizar | Contrato `codigo/contratos/agent/admin/commands/AdminSetAssistantMonthlyCap.v1.json` (36ef17cd→8b785f78); Contrato `codigo/contratos/agent/admin/commands/AdminSetAssistantRequestLimits.v1.json` (8b09df6a→feabb072); Contrato `codigo/contratos/agent/admin/commands/AdminSetFamilyAssistantCapException.v1.json` (feb73e0d→55d0eac6) |
+| 2026-12-24 | status a atualizar → em implementação |  |
+| 2026-12-25 | base alterada; status em implementação → a atualizar | Contrato `codigo/contratos/agent/admin/commands/AdminSetFamilyAssistantCapException.v1.json` (55d0eac6→93a24d43); Contrato `codigo/contratos/agent/admin/commands/AdminSuspendAssistant.v1.json` (1562e207→5f4ea2c5) |

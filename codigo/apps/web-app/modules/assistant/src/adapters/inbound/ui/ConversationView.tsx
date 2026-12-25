@@ -4,13 +4,20 @@
 import { Badge, Banner, Button, Chat, ChatBubble, ChatFeedback, ChatResult, ChatStatus, ChatText, Chip } from '@mfp/ui';
 import { useLayoutEffect, useRef, type ReactNode } from 'react';
 import { Link } from 'react-router';
-import { canBeRated, hasPhoto, textOf, unsavedProposal, type Choice, type ChoicePart, type Conversation, type Decision, type Feedback, type Message, type NoticePart, type ResultCardPart } from '../../../domain/conversation.ts';
+import { useAssistantDependencies } from '../../../di/assistant-dependencies.tsx';
+import { canBeRated, hasPhoto, textOf, unsavedProposal, type Choice, type ChoicePart, type Conversation, type Decision, type Feedback, type Message, type NoticePart, type ResultCardPart, type SessionActionPart } from '../../../domain/conversation.ts';
+import type { WorkoutSummary } from '../../../domain/workout.ts';
 import { ConfirmationCard } from './ConfirmationCard.tsx';
-import { Glyph } from './Glyph.tsx';
-import { noticeText, pathOf, statusText } from './labels.ts';
+import { DeviceAction } from './DeviceAction.tsx';
+import { Glyph, MICROPHONE } from './Glyph.tsx';
+import { cardText, count, noticeText, pathOf, statusText } from './labels.ts';
 import { PhotoThumb } from './PhotoThumb.tsx';
 import { ProposalView } from './ProposalView.tsx';
 import { t } from './texts.ts';
+import { sessionPath, useLoadUnit } from './use-coach.ts';
+import { useExpired } from './use-expired.ts';
+import { summaryCard } from './summary-card.ts';
+import { ViewCardView, type StartWorkout } from './ViewCardView.tsx';
 
 const DOMAIN_ICON: Readonly<Record<ResultCardPart['domain'], string>> = {
   health: 'M3 12h4l2-6 4 12 2-6h6',
@@ -28,7 +35,8 @@ function ResultCard({ part, failed, onUndo }: {
   const undone = undo?.state === 'done';
   // What was undone is no longer there to be opened.
   const path = undone ? undefined : part.link && pathOf(part.link);
-  const canUndo = undo?.state === 'available';
+  const over = useExpired(undo?.until);
+  const canUndo = undo?.state === 'available' && !(undo.until && over);
   // The button goes away: the keyboard focus goes to what took its place.
   const touched = useRef(false);
   const badge = useRef<HTMLSpanElement | null>(null);
@@ -51,7 +59,8 @@ function ResultCard({ part, failed, onUndo }: {
             <>
               {path ? (
                 <Link className="mfp-button mfp-button--text mfp-button--sm" to={path}>
-                  {t.assistant.card.open}
+                  {/* A menu is a draft to look over before it is approved. */}
+                  {part.link?.destination === 'nutrition.menu' ? t.assistant.card.review : t.assistant.card.open}
                 </Link>
               ) : null}
               {canUndo ? (
@@ -71,6 +80,26 @@ function ResultCard({ part, failed, onUndo }: {
       {failed ? <p className="mfp-chat-bubble__text" role="alert">{t.assistant.error.failed}</p> : null}
     </>
   );
+}
+
+/** What was done on the phone, told in the history. */
+function SessionAction({ part }: { readonly part: SessionActionPart }) {
+  if (part.state === 'stale') return <p className="mfp-chat-bubble__text">{t.assistant.workout.stale}</p>;
+  return (
+    <ChatResult
+      title={cardText(part.titleKey, part.titleParams) ?? t.assistant.workout.panel}
+      meta={part.meta}
+      tone="health"
+      icon={<Glyph d={DOMAIN_ICON.health} />}
+      actions={part.state === 'undone' ? <Badge>{t.assistant.card.undone}</Badge> : undefined}
+    />
+  );
+}
+
+/** The workout saved on the panel, with what the service counted (RF-IA-TREINO-007). */
+function WorkoutDone({ summary }: { readonly summary: WorkoutSummary }) {
+  const { pounds, shown } = useLoadUnit();
+  return <ViewCardView part={summaryCard(summary, (kg) => `${count(Math.round(shown(kg) * 100) / 100)} ${pounds ? t.health.unitLb : t.assistant.workout.kg}`)} />;
 }
 
 /** Which one: each button says the name and what tells it apart (RF-IA-CONVERSA-004). */
@@ -125,7 +154,8 @@ function RetryButton({ onRetry }: { readonly onRetry: () => void }) {
 
 function Notice({ part, onRetry }: { readonly part: NoticePart; readonly onRetry: (() => void) | undefined }) {
   const { title, body } = noticeText(part);
-  if (part.kind === 'safety') return <Banner tone="warning">{title}</Banner>;
+  // A request of the menu that did not fit: the menu itself was made (RN-IA-CARDAPIO-003).
+  if (part.kind === 'safety' || part.messageKey === 'assistant.menu.notApplied') return <Banner tone="warning">{title}</Banner>;
   return (
     <ChatBubble from="error">
       <p>{body ? <strong>{title}</strong> : title}</p>
@@ -141,10 +171,16 @@ function Notice({ part, onRetry }: { readonly part: NoticePart; readonly onRetry
 
 function UserMessage({ message, onRetry }: { readonly message: Message; readonly onRetry: (() => void) | undefined }) {
   const notSent = message.state === 'not_sent';
+  const dictated = message.dictated ? (
+    <>
+      <Glyph d={MICROPHONE} />
+      {t.assistant.voice.dictated}
+    </>
+  ) : undefined;
   const text = textOf(message);
   return (
     <>
-      <ChatBubble from="user" authorLabel={t.assistant.said.you} meta={notSent ? t.assistant.notSent : hasPhoto(message) ? t.assistant.photoSent : undefined}>
+      <ChatBubble from="user" authorLabel={t.assistant.said.you} meta={notSent ? t.assistant.notSent : hasPhoto(message) ? t.assistant.photoSent : dictated}>
         {message.photo ? <PhotoThumb photo={message.photo} className="ast-thumb" /> : null}
         {/* What the person wrote is shown as written: no Markdown. */}
         {text ? <p className="mfp-chat-bubble__text">{text}</p> : null}
@@ -159,7 +195,7 @@ function UserMessage({ message, onRetry }: { readonly message: Message; readonly
 }
 
 /** Text and result cards share a bubble; a notice or a status stands between bubbles. */
-function AssistantMessage({ message, conversation: { deciding, notUndone }, onChoose, onPickPhoto, onRetry, onDecide, onAdjust, onUndo }: {
+function AssistantMessage({ message, conversation: { deciding, notUndone }, onChoose, onPickPhoto, onRetry, onDecide, onAdjust, onUndo, onStart }: {
   readonly message: Message;
   readonly conversation: Conversation;
   readonly onChoose: ConversationViewProps['onChoose'];
@@ -168,7 +204,9 @@ function AssistantMessage({ message, conversation: { deciding, notUndone }, onCh
   readonly onDecide: ConversationViewProps['onDecide'];
   readonly onAdjust: ConversationViewProps['onAdjust'];
   readonly onUndo: ConversationViewProps['onUndo'];
+  readonly onStart: ConversationViewProps['onStart'];
 }) {
+  const { coach } = useAssistantDependencies();
   const blocks: ReactNode[] = [];
   let inside: ReactNode[] = [];
   const close = (last = false) => {
@@ -203,6 +241,13 @@ function AssistantMessage({ message, conversation: { deciding, notUndone }, onCh
       case 'result_card':
         inside.push(<ResultCard key={index} part={part} failed={notUndone === part.actionId} onUndo={onUndo && (() => onUndo(part.actionId))} />);
         break;
+      case 'session_action':
+        inside.push(<SessionAction key={index} part={part} />);
+        break;
+      case 'workout_done':
+        close();
+        blocks.push(<WorkoutDone key={`done-${index}`} summary={part.summary} />);
+        break;
       case 'tool_status':
         if (part.state !== 'running') break;
         close();
@@ -211,6 +256,10 @@ function AssistantMessage({ message, conversation: { deciding, notUndone }, onCh
       case 'notice':
         close();
         blocks.push(<Notice key={`notice-${index}`} part={part} onRetry={retryOf(part)} />);
+        break;
+      case 'view_card':
+        close();
+        blocks.push(<ViewCardView key={`view-${index}`} part={part} onStart={onStart} />);
         break;
       case 'proposal': {
         close();
@@ -256,14 +305,11 @@ function AssistantMessage({ message, conversation: { deciding, notUndone }, onCh
           );
           break;
         }
-        const path = part.link && pathOf(part.link);
-        if (!path) break;
+        // The workout in progress has one screen, whatever the workout it came from.
+        const path = part.labelKey === 'assistant.workout.openFull' ? sessionPath(coach.current().workout) : part.link && pathOf(part.link);
+        if (part.action === 'open_screen' && !path) break;
         close();
-        blocks.push(
-          <Link key={`open-${index}`} className="mfp-button mfp-button--secondary ast-open" to={path}>
-            {part.labelKey === 'assistant.card.viewAllActions' ? t.assistant.card.viewAllActions : t.assistant.card.openOnScreen}
-          </Link>,
-        );
+        blocks.push(<DeviceAction key={`device-${index}`} part={part} path={path} />);
         break;
       }
       case 'attachment':
@@ -289,9 +335,10 @@ export interface ConversationViewProps {
   /** Takes the person to the field, to say what to change in a proposal. */
   readonly onAdjust: (() => void) | undefined;
   readonly onUndo: ((actionId: string) => void) | undefined;
+  readonly onStart: StartWorkout | undefined;
 }
 
-export function ConversationView({ conversation, onChoose, onPickPhoto, photoProblem, onRate, onRetry, onDecide, onAdjust, onUndo }: ConversationViewProps) {
+export function ConversationView({ conversation, onChoose, onPickPhoto, photoProblem, onRate, onRetry, onDecide, onAdjust, onUndo, onStart }: ConversationViewProps) {
   const last = conversation.messages.at(-1);
   return (
     <Chat label={t.nav.assistant}>
@@ -300,7 +347,7 @@ export function ConversationView({ conversation, onChoose, onPickPhoto, photoPro
         return message.role === 'user' ? (
           <UserMessage key={message.messageId} message={message} onRetry={retry} />
         ) : (
-          <AssistantMessage key={message.messageId} message={message} conversation={conversation} onChoose={message === last ? onChoose : undefined} onPickPhoto={onPickPhoto} onRetry={retry} onDecide={onDecide} onAdjust={onAdjust} onUndo={onUndo} />
+          <AssistantMessage key={message.messageId} message={message} conversation={conversation} onChoose={message === last ? onChoose : undefined} onPickPhoto={onPickPhoto} onRetry={retry} onDecide={onDecide} onAdjust={onAdjust} onUndo={onUndo} onStart={onStart} />
         );
       })}
       {last && canBeRated(last) && !conversation.activity ? (

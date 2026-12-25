@@ -12,6 +12,8 @@ interface FailureDetails {
   readonly retryAfterSeconds?: number | undefined;
   readonly correlationId?: string | undefined;
   readonly errors?: readonly FieldError[] | undefined;
+  /** Page of the dashboard where the operator approves the action with the passkey. */
+  readonly approvalUrl?: string | undefined;
 }
 
 /** A tool call that did not do what was asked, with a stable code (RN-BKO-MCP-008). */
@@ -43,9 +45,18 @@ export const reasonRequired = (): ToolFailure =>
 export const rateLimited = (retryAfterSeconds: number, correlationId?: string): ToolFailure =>
   new ToolFailure('rate_limited', `Limite de chamadas atingido. Espere ${retryAfterSeconds} s e repita a chamada.`, 'wait', { retryAfterSeconds, correlationId });
 
-/** The page where the passkey approves one action is still to come (RF-BKO-MCP-004); until then the panel does these. */
-export const passkeyRequired = (): ToolFailure =>
-  new ToolFailure('reauth_required', 'Esta ação só é executada com a passkey do operador, e a aprovação pelo MCP ainda não está disponível. Nada mudou: peça ao operador que faça a ação no painel.', 'ask-operator');
+/** The passkey approves this action alone, in the dashboard (RN-BKO-MCP-004). */
+const approvalRequired = (approvalUrl: string, correlationId?: string): ToolFailure =>
+  new ToolFailure(
+    'reauth_required',
+    'Nada mudou ainda: só o operador aprova esta ação, com a passkey, na página de `approvalUrl`. Mostre o link a ele e, com o ok dele, repita a chamada com os mesmos parâmetros e o mesmo `confirmationId`.',
+    'ask-operator',
+    { approvalUrl, correlationId },
+  );
+
+/** Until the first access is complete, no tool answers (RN-BKO-ACESSO-002). */
+export const passkeyMissing = (): ToolFailure =>
+  new ToolFailure('reauth_required', 'O operador ainda não tem uma passkey. Peça que ele entre no painel do backoffice e crie a passkey; depois disso, repita a chamada.', 'ask-operator');
 
 export const operationUnavailable = (): ToolFailure =>
   new ToolFailure('operation_unavailable', 'Esta operação ainda não está disponível neste ambiente. Avise o operador.', 'ask-operator');
@@ -69,8 +80,11 @@ export interface ApiProblem {
 
 const INVALID_CONFIRMATION = new Set(['confirmation_mismatch', 'confirmation_required', 'idempotency-key-reuse']);
 
-/** The service's code and message, unless the MCP has its own code for the case (table of RN-BKO-MCP). */
-export const failureOf = ({ status, body, retryAfterSeconds }: ApiProblem, operation: Operation, confirming: boolean): ToolFailure | SignInRequired => {
+/**
+ * The service's code and message, unless the MCP has its own code for the case (table of RN-BKO-MCP). `approvalUrl` is only
+ * given when the call confirms an action.
+ */
+export const failureOf = ({ status, body, retryAfterSeconds }: ApiProblem, operation: Pick<Operation, 'confirmation'>, approvalUrl?: string): ToolFailure | SignInRequired => {
   const { code, detail, correlationId, errors } = (body && typeof body === 'object' ? body : {}) as {
     readonly code?: string;
     readonly detail?: string;
@@ -80,9 +94,9 @@ export const failureOf = ({ status, body, retryAfterSeconds }: ApiProblem, opera
   if (status === 429) return rateLimited(retryAfterSeconds ?? 1, correlationId);
   if (status === 401) {
     if (code !== 'reauth_required') return new SignInRequired();
-    return new ToolFailure(code, 'Esta ação exige que o operador entre de novo com a passkey. Depois disso, repita com o mesmo `confirmationId`, se ele ainda valer.', 'sign-in', { correlationId });
+    return approvalUrl ? approvalRequired(approvalUrl, correlationId) : new ToolFailure(code, 'Esta ação exige que o operador entre de novo com a passkey.', 'sign-in', { correlationId });
   }
-  if (status >= 500) return serviceUnavailable(confirming, correlationId);
+  if (status >= 500) return serviceUnavailable(approvalUrl !== undefined, correlationId);
   // The gateway answers a path that no service has without a code.
   if (status === 404 && (!code || code === 'route-not-found')) return operationUnavailable();
   if (operation.confirmation === 'two-step' && code && INVALID_CONFIRMATION.has(code)) {

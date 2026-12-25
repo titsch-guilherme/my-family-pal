@@ -7,7 +7,7 @@ rf: RF-SAU-EXECUCAO-001
 componente: app-ios
 deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios/capacidades/execucao-de-treino/historias-de-usuario, 10-revisoes-de-requisitos/03-saude-e-exercicios]
 afeta: [app-ios]
-base: 0996e32321787ea9
+base: 7d74570a091b7411
 atualizado: 2026-12-24
 ---
 
@@ -60,17 +60,14 @@ Implemente contra o **fake** do contrato (`adapters/outbound`) para não depende
 
 | Tela | Tamanho | Navegação | Painéis | Grade de cartões | ActionDock | Protótipo que vale |
 |---|---|---|---|---|---|---|
-| ExecucaoTreino | compact | sem navegação | 1 | — | — | o próprio |
-| ExecucaoTreino | medium | NavigationRail | 1 | — | — | o próprio |
-| ExecucaoTreino | expanded | NavigationRail (2 estado(s) diferem) | 2 (lado a lado) | 2 colunas | — | o próprio |
+| ExecucaoTreino | compact | sem navegação | 1 | 2 colunas | — | o próprio |
+| ExecucaoTreino | medium | NavigationRail | 1 | 2 colunas | — | o próprio |
+| ExecucaoTreino | expanded | NavigationRail (6 estado(s) diferem) | 2 (lado a lado) | 2 colunas | — | o próprio |
 | ExecucaoTreino | large | rail expandido (gaveta) | 1 | 2 colunas | — | o próprio |
 | TreinosPlano | compact | TabBar (inferior) (7 estado(s) diferem) | 1 | — | botão de largura total | o próprio |
 | TreinosPlano | medium | NavigationRail | 1 | — | botão alinhado ao fim | o próprio |
-| TreinosPlano | expanded | NavigationRail (11 estado(s) diferem) | 2 (lado a lado) | — | botão alinhado ao fim | o próprio |
-| TreinosPlano | large | rail expandido (gaveta) (11 estado(s) diferem) | 2 (lado a lado) | — | botão alinhado ao fim | o próprio |
-
-- ExecucaoTreino: a medição é anterior ao protótipo atual (rode `auditoria_dev.py consistencia <modulo>` e gere a spec de novo).
-- TreinosPlano: a medição é anterior ao protótipo atual (rode `auditoria_dev.py consistencia <modulo>` e gere a spec de novo).
+| TreinosPlano | expanded | NavigationRail (12 estado(s) diferem) | 2 (lado a lado) | — | botão alinhado ao fim | o próprio |
+| TreinosPlano | large | rail expandido (gaveta) (12 estado(s) diferem) | 2 (lado a lado) | — | botão alinhado ao fim | o próprio |
 
 **Componentes do design system** (implemente ou reutilize antes da tela; cada um tem a própria spec):
 
@@ -278,6 +275,9 @@ Variante no código: parâmetro do inicializador (enum `Variant`/`Size` na ficha
 - **DEC-655** (2026-12-20): **O resumo do treino no iPhone que falta (RF-SAU-EXECUCAO-007) fica para um PR próprio, depois do PR 384.** O PR da etapa B no iPhone (384) entra só com a execução. Corrigir uma série no resumo (C06) e as capturas do último exercício, do resumo com séries por fazer e da correção no resumo entram no PR do resumo no i…
 - **DEC-656** (2026-12-20): **A comparação visual do menu do exercício no iPhone (RF-SAU-EXECUCAO-005) espera o PR do som do fim do descanso.** O menu da etapa B tem a linha "Som do fim do descanso", que no iPhone entra com o PR do som (DEC-653); sem ela a folha fica mais baixa e as capturas do menu ficam entre 66% e 85%. O PR 384 entra com o…
 - **DEC-810** (2026-12-19): **Tela de treinos: a rodada r31 do 03 vale para o pacote de implementação.** Os protótipos `TreinosPlano`, `BibliotecaExercicios` e `Objetivos` mudaram depois do carimbo do pacote do 03 para os itens da tela de treinos (novo treino, registrar treino feito, tirar do plano, ações e lista de planos, sem plano, filtros…
+- **DEC-1020** (2026-12-23): **O protótipo do resumo do treino e o do treino não iniciado seguem o que os apps já fazem, sem exceção de aderência.** (a) `ResumoTreino` em `semRecorde`: a barra de passos mostra os exercícios pendentes, porque nada foi feito. (b) `ResumoTreino` em `semRede`: as séries são texto, sem sublinhado e sem altura de toq…
+- **DEC-1520** (2026-12-24): **Foto HEIC é convertida para JPEG no aparelho.** O modelo no Bedrock lê JPEG e PNG, e não HEIC (pergunta em aberto do ADR-0055). O app já redesenha toda foto para reduzi-la a 2.048 px e tirar os metadados, e grava o resultado em JPEG. O contrato continua listando `image/heic`, mas o serviço recusa o pedido de envio…
+- **DEC-1550** (2026-12-24): **O app diz de que plataforma é o pedido ao assistente, num cabeçalho.** `X-Client-Platform` com `web`, `android` ou `ios`, no mesmo formato do `X-Time-Zone` (DEC-120); sem ele vale `web`, e outro valor é 400. O serviço usa para duas regras já aprovadas: o botão "Abrir leitor" só sai no Android e no iOS, porque o we…
 
 **Sempre:** textos em recurso traduzível en-US e pt-BR ([internacionalização](../../../../05-design/design-system/internacionalizacao.md)), quatro tamanhos de tela com ActionDock na ação primária ([adaptatividade](../../../../05-design/design-system/adaptatividade.md)), temas claro e escuro, tokens de [plataformas.md](../../../../05-design/design-system/plataformas.md).
 
@@ -329,10 +329,10 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Cenário | `Treino livre` | `49d4a0f89f8472b0` |
 | RN | `RN-SAU-EXECUCAO-001` | `b06842825779a6a3` |
 | RN | `RN-SAU-EXECUCAO-002` | `39d44eee8738dfa9` |
-| Contrato | `codigo/contratos/health/commands/StartWorkoutSession.v1.json` | `509a342bd7b8e190` |
+| Contrato | `codigo/contratos/health/commands/StartWorkoutSession.v1.json` | `e6dc7951a24a4acd` |
 | Contrato | `codigo/contratos/health/events/WorkoutSessionStarted.v1.json` | `949aae72263508ea` |
-| Contrato | `codigo/contratos/health/queries/GetActiveWorkoutSession.v1.json` | `6f96ab9e4556e274` |
-| Tela | `saude-e-exercicios/ExecucaoTreino` | `ab4aadcddc9dd541` |
+| Contrato | `codigo/contratos/health/queries/GetActiveWorkoutSession.v1.json` | `b83463a6528ec41e` |
+| Tela | `saude-e-exercicios/ExecucaoTreino` | `ba7ab227d7143ba1` |
 | Tela | `saude-e-exercicios/TreinosPlano` | `ae9fbef8a43ad6fe` |
 | Componente | `ActionDock` | `d67f7589857e9fd0` |
 | Componente | `Avatar` | `6401c9f0d21fa338` |
@@ -388,3 +388,5 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-23 | base alterada | Tela `saude-e-exercicios/TreinosPlano` (f4f18a38→caa361d9) |
 | 2026-12-23 | base alterada | Tela `saude-e-exercicios/TreinosPlano` (caa361d9→ae9fbef8) |
 | 2026-12-24 | base alterada | Componente `SetTimer` (novo); Componente `Snackbar` (40edabe7→4043294f); Tela `saude-e-exercicios/ExecucaoTreino` (287139c1→ab4aadcd) |
+| 2026-12-24 | base alterada | Tela `saude-e-exercicios/ExecucaoTreino` (ab4aadcd→ba7ab227) |
+| 2026-12-24 | base alterada | Contrato `codigo/contratos/health/commands/StartWorkoutSession.v1.json` (509a342b→e6dc7951); Contrato `codigo/contratos/health/queries/GetActiveWorkoutSession.v1.json` (6f96ab9e→b83463a6) |

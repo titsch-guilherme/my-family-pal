@@ -1,11 +1,13 @@
 import { describe, expect, it } from 'vitest';
-import { accepted, call, config, connect, fakeApi, fetchInto, preview, problem, REASON, samples, testApp, textOf, toolNamed, tools, type ApiHandler, type Mode } from './helpers.ts';
+import { ApiOperatorPasskeys } from '../src/adapters/outbound/http/api-operator-passkeys.ts';
+import type { OperatorRole } from '../src/domain/contract.ts';
+import { accepted, call, config, connect, fakeApi, fetchInto, operatorWith, preview, problem, REASON, samples, testApp, textOf, toolNamed, tools, type ApiHandler, type Mode } from './helpers.ts';
 
 const TARGET = { userId: 'marina', reason: REASON };
 
 describe.each<Mode>(['legacy', 'modern'])('tools with the official client (%s protocol)', (mode) => {
   it('[RF-BKO-MCP-003] C01 lists the tools of the role', async () => {
-    const client = await connect(testApp(), { operator: 'caio', roles: ['catalog-curator'], mode });
+    const client = await connect(testApp(), { operator: 'caio', mode });
     const names = (await client.listTools()).tools.map(({ name }) => name);
     expect(names).toEqual(expect.arrayContaining(['submit_catalog_batch', 'update_base_food', 'get_my_operator']));
     for (const other of ['block_user', 'remove_member', 'get_family', 'invite_operator']) expect(names).not.toContain(other);
@@ -22,17 +24,46 @@ describe.each<Mode>(['legacy', 'modern'])('tools with the official client (%s pr
 describe('roles', () => {
   it('[RF-BKO-MCP-003] C02 sends a tool of another role to the API, which refuses it', async () => {
     const api = fakeApi({ AdminBlockUser: () => problem(403, 'role_not_allowed', 'Seu papel não permite.') });
-    const result = await call(await connect(testApp({ api: api.client }), { roles: ['catalog-curator'] }), 'block_user', TARGET);
+    const result = await call(await connect(testApp({ api: api.client }), { operator: 'caio' }), 'block_user', TARGET);
     expect(result.isError).toBe(true);
     expect(textOf(result)).toMatchObject({ code: 'role_not_allowed', nextStep: 'ask-operator' });
     expect(api.received.map(({ body }) => body?.dryRun)).toEqual([true]);
   });
 
-  it('[RF-BKO-MCP-003] C03 follows the roles of the token in use', async () => {
-    const app = testApp();
-    const names = async (roles: Parameters<typeof connect>[1]) => (await (await connect(app, roles)).listTools()).tools.map(({ name }) => name);
-    expect(await names({ roles: ['support', 'catalog-curator'] })).toContain('submit_catalog_batch');
-    expect(await names({ roles: ['support'] })).not.toContain('submit_catalog_batch');
+  it('[RF-BKO-MCP-003] C03 follows the roles the operator has now, with the same token', async () => {
+    let roles: OperatorRole[] = ['support', 'catalog-curator'];
+    const app = testApp({ api: fakeApi({ AdminGetMyOperator: () => operatorWith(roles) }).client });
+    const names = async () => (await (await connect(app)).listTools()).tools.map(({ name }) => name);
+    expect(await names()).toContain('submit_catalog_batch');
+    roles = ['support'];
+    expect(await names()).not.toContain('submit_catalog_batch');
+  });
+});
+
+describe('operator without a passkey', () => {
+  const myOperator = (passkeys: number): ApiHandler => () => ({ body: { operator: { factors: { passkeys, totp: true } } } });
+  const asking = (api: ReturnType<typeof fakeApi>) => connect(testApp({ api: api.client, passkeys: new ApiOperatorPasskeys(api.client) }));
+
+  it('[RF-BKO-ACESSO-002] C01 Configuração obrigatória: no tool answers before the passkey exists', async () => {
+    let passkeys = 0;
+    const api = fakeApi({ AdminGetMyOperator: (request) => myOperator(passkeys)(request) });
+    const client = await asking(api);
+    const args = { familyId: 'f1', reason: REASON };
+    expect(textOf(await call(client, 'get_family', args))).toMatchObject({ code: 'reauth_required', message: expect.stringContaining('crie a passkey') });
+    expect(api.received.map(({ operation }) => operation)).toEqual(['AdminGetMyOperator']);
+
+    // The list gives the reason too: empty, it would look like an operator with no role.
+    await expect(client.listTools()).rejects.toThrow('crie a passkey');
+
+    passkeys = 1;
+    for (let turn = 0; turn < 2; turn += 1) expect((await call(client, 'get_family', args)).isError).toBeFalsy();
+    expect(api.received.map(({ operation }) => operation)).toEqual([...Array(3).fill('AdminGetMyOperator'), 'AdminGetFamily', 'AdminGetFamily']);
+  });
+
+  it('does not run the tool when the API cannot tell', async () => {
+    const api = fakeApi({ AdminGetMyOperator: () => problem(503, 'x') });
+    expect(textOf(await call(await asking(api), 'get_family', { familyId: 'f1', reason: REASON }))).toMatchObject({ code: 'service_unavailable', nextStep: 'wait' });
+    expect(api.received).toHaveLength(1);
   });
 });
 
@@ -56,7 +87,7 @@ describe('two steps', () => {
     await call(await connect(testApp({ api: api.client })), 'block_user', TARGET);
     const [request] = api.received;
     expect(request?.url.pathname).toBe('/api/family/v1/commands/AdminBlockUser');
-    expect(request?.headers.get('authorization')).toBe('Bearer bia:support');
+    expect(request?.headers.get('authorization')).toBe('Bearer bia');
     expect(request?.headers.get('x-correlation-id')).toBeTruthy();
   });
 
@@ -81,7 +112,7 @@ describe('two steps', () => {
     expect(twoStep.length).toBeGreaterThan(40);
     const api = fakeApi();
     let now = 0;
-    const client = await connect(testApp({ api: api.client, now: () => (now += 1_000) }), { roles: ['platform-admin'] });
+    const client = await connect(testApp({ api: api.client, now: () => (now += 1_000) }), { operator: 'rafa' });
     for (const tool of twoStep) for (const dryRun of [undefined, false]) await call(client, tool.name, { reason: REASON, dryRun });
     expect(api.received).toHaveLength(twoStep.length * 2);
     expect(api.received.every(({ body }) => body?.dryRun === true)).toBe(true);
@@ -89,17 +120,25 @@ describe('two steps', () => {
 
   it('leaves without a second step only what changes nothing on its own, or has the preview of the batch', () => {
     const oneStep = tools.filter((tool) => !tool.annotations.readOnlyHint && Object.values(tool.operations).every(({ confirmation }) => confirmation !== 'two-step')).map(({ name }) => name);
-    // `reveal_sensitive_data` leaves this list when its contract takes two steps (DIV-1460).
-    expect(oneStep.filter((name) => name !== 'reveal_sensitive_data')).toEqual(['apply_catalog_batch', 'create_catalog_batch_upload', 'submit_catalog_batch', 'undo_catalog_batch']);
+    expect(oneStep).toEqual(['apply_catalog_batch', 'create_catalog_batch_upload', 'submit_catalog_batch', 'undo_catalog_batch']);
   });
 
-  it('does not act on what needs the passkey, even with a confirmation (DEC-1460)', async () => {
-    const api = fakeApi({ AdminRemoveMember: () => preview('Remover Marina') });
+  it('[RF-BKO-MCP-004] C03 [RF-BKO-ACESSO-004] C04 gives the link of the page where the operator approves, and acts once it is approved', async () => {
+    let approved = false;
+    const api = fakeApi({
+      AdminRemoveMember: ({ body }) => (body?.dryRun ? preview('Remover Marina', 'conf/1') : approved ? accepted({ removed: true }) : problem(401, 'reauth_required')),
+    });
     const client = await connect(testApp({ api: api.client }));
     const args = { familyId: 'f1', memberId: 'marina', reason: REASON };
     expect((await call(client, 'remove_member', args)).structuredContent).toMatchObject({ kind: 'preview' });
-    expect(textOf(await call(client, 'remove_member', { ...args, confirmationId: 'conf-1' }))).toMatchObject({ code: 'reauth_required' });
-    expect(api.received).toHaveLength(1);
+    const confirmed = { ...args, confirmationId: 'conf/1' };
+    expect(textOf(await call(client, 'remove_member', confirmed))).toMatchObject({
+      code: 'reauth_required',
+      nextStep: 'ask-operator',
+      approvalUrl: 'http://localhost:3200/approve/conf%2F1',
+    });
+    approved = true;
+    expect((await call(client, 'remove_member', confirmed)).structuredContent).toMatchObject({ kind: 'result' });
   });
 });
 
@@ -130,6 +169,28 @@ describe('reason and hidden data', () => {
     expect(result.structuredContent).toMatchObject({ kind: 'result', data: hidden });
   });
 
+  it('[RF-BKO-MCP-005] C03 reveals the data of a member only after the confirmation, for everyone who reads as the operator', async () => {
+    const expiresAt = '2026-12-24T12:30:00.000Z';
+    let revealed = false;
+    const api = fakeApi({
+      AdminRevealSensitiveData: ({ body }) => {
+        if (body?.dryRun) return preview('Revelar os dados de saúde de Marina por 30 minutos');
+        revealed = true;
+        return accepted({ expiresAt });
+      },
+      AdminListGoals: () => ({ body: revealed ? { items: [{ goalId: 'g1' }] } : { hidden: true } }),
+    });
+    const client = await connect(testApp({ api: api.client }));
+    const args = { familyId: 'f1', memberId: 'marina', reason: REASON };
+    const goals = async () => (await call(client, 'admin_list_goals', args)).structuredContent;
+
+    expect(textOf(await call(client, 'reveal_sensitive_data', { familyId: 'f1', memberId: 'marina' }))).toMatchObject({ code: 'reason_required' });
+    expect((await call(client, 'reveal_sensitive_data', args)).structuredContent).toMatchObject({ kind: 'preview', data: { confirmationId: 'conf-1' } });
+    expect(await goals()).toMatchObject({ data: { hidden: true } });
+    expect((await call(client, 'reveal_sensitive_data', { ...args, confirmationId: 'conf-1' })).structuredContent).toMatchObject({ kind: 'result', data: { expiresAt } });
+    expect(await goals()).toMatchObject({ data: { items: [{ goalId: 'g1' }] } });
+  });
+
   it('asks for the module of `get_member_data`, and sends it as the service that answers', async () => {
     const api = fakeApi();
     const client = await connect(testApp({ api: api.client }));
@@ -141,7 +202,7 @@ describe('reason and hidden data', () => {
 });
 
 describe('batches and long answers', () => {
-  const curator = { operator: 'caio', roles: ['catalog-curator'] as const };
+  const curator = { operator: 'caio' };
 
   it('[RF-BKO-MCP-006] C01 takes 5,000 lines and returns the batch to follow', async () => {
     const api = fakeApi({ AdminSubmitCatalogBatch: () => accepted({ batchId: 'b1', state: 'validating' }), AdminGetCatalogBatch: () => ({ body: { batch: { state: 'validating' }, lines: [], nextCursor: null } }) });
@@ -233,26 +294,35 @@ describe('transport', () => {
   const post = (app: ReturnType<typeof testApp>, message: unknown, headers: Record<string, string> = {}) =>
     fetchInto(app)(config.resourceUrl, {
       method: 'POST',
-      headers: { authorization: 'Bearer bia:support', 'content-type': 'application/json', accept: 'application/json, text/event-stream', ...headers },
+      headers: { authorization: 'Bearer bia', 'content-type': 'application/json', accept: 'application/json, text/event-stream', ...headers },
       body: typeof message === 'string' ? message : JSON.stringify(message),
     });
+  const LIST = { jsonrpc: '2.0', id: 1, method: 'tools/list' };
   const CALL = { jsonrpc: '2.0', id: 1, method: 'tools/call', params: { name: 'get_my_operator', arguments: {} } };
 
-  it('asks the client to sign in again when the API no longer takes the token', async () => {
+  it.each([['call', CALL], ['list', LIST]])('[RF-BKO-MCP-007] C02 Desconectar: asks the client to sign in again when the API no longer takes the token (%s)', async (_name, message) => {
     const app = testApp({ api: fakeApi({ AdminGetMyOperator: () => problem(401, 'unauthenticated') }).client });
-    const response = await post(app, CALL);
+    const response = await post(app, message);
     expect(response.status).toBe(401);
     expect(response.headers.get('www-authenticate')).toContain('error="invalid_token"');
   });
 
-  it('stops at once for an operator who was deactivated', async () => {
+  it('[RF-BKO-MCP-007] C03 Desconectar de outro operador: stops at once for an operator who was deactivated', async () => {
     const app = testApp({ api: fakeApi({ AdminGetMyOperator: () => problem(403, 'operator_inactive', 'Acesso desativado.') }).client });
     expect(textOf(await call(await connect(app), 'get_my_operator'))).toMatchObject({ code: 'operator_inactive', nextStep: 'ask-operator' });
   });
 
+  it.each([
+    ['the operator was deactivated', () => problem(403, 'operator_inactive', 'Acesso desativado.'), 'Acesso desativado.'],
+    ['the API is down', () => problem(500, 'internal-error'), 'A API de gestão não respondeu.'],
+  ])('tells why there is no list when %s, instead of an empty one', async (_name, handler, message) => {
+    const client = await connect(testApp({ api: fakeApi({ AdminGetMyOperator: handler }).client }));
+    await expect(client.listTools()).rejects.toThrow(message);
+  });
+
   it('keeps no stream open', async () => {
     const app = testApp();
-    expect((await fetchInto(app)(config.resourceUrl, { headers: { authorization: 'Bearer bia:support', accept: 'text/event-stream' } })).status).toBe(405);
+    expect((await fetchInto(app)(config.resourceUrl, { headers: { authorization: 'Bearer bia', accept: 'text/event-stream' } })).status).toBe(405);
     const listen = connect(app, { mode: 'modern' }).then((client) => client.listen({ toolsListChanged: true }));
     await expect(listen).rejects.toThrow();
   });
@@ -273,7 +343,7 @@ describe('transport', () => {
     const log = lines.join('');
     expect(log).toContain('"operation":"search_accounts","outcome":"done"');
     expect(log).toContain('ToolCall');
-    for (const secret of ['marina', 'texto-do-motivo', 'Bearer', 'bia:support', '"bia"']) expect(log).not.toContain(secret);
+    for (const secret of ['marina', 'texto-do-motivo', 'Bearer', '"bia"']) expect(log).not.toContain(secret);
   });
 
   it('has the annotations of the contract', async () => {

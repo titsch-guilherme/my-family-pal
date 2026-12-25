@@ -178,9 +178,17 @@ public final class FoodsListModel {
     }
 
     public private(set) var state: Load<State> = .loading
+    /// What is typed and chosen while the family still loads: the first search uses it.
+    private(set) var openingText = ""
+    private(set) var openingCategory = ""
+    /// What the search field and the chips show, also before the list arrives.
+    var shownText: String { current?.text ?? openingText }
+    var shownCategory: String { current?.category ?? openingCategory }
     /// The pending typed search (tests await it).
     var searchTask: Task<Void, Never>?
     private var seenVersion: Int
+    /// The search and the category the results on screen answer: a reload of the same ones keeps them meanwhile.
+    private var answered: (text: String, category: String)?
     public let useCases: FoodsUseCases
     public let changes: FoodsChanges
     /// Debounce of the typed search (RF-ALI-ALIMENTO-001); tests set 0.
@@ -192,22 +200,26 @@ public final class FoodsListModel {
 
     var current: State? { state.value }
 
+    /// On appearing: the first load, or a reload when something changed under another screen. The change counts as seen
+    /// only once read: after a read that failed, or was cancelled by leaving the screen, the next time reads it again.
     public func load() async {
-        if let s = current {
-            if changes.version != seenVersion { seenVersion = changes.version; await search(s, debounced: false) }
-            return
-        }
-        await loadContext()
+        guard let s = current else { return await loadContext() }
+        let version = changes.version
+        guard version != seenVersion || s.results == .loading else { return }
+        if await search(s, debounced: false) { seenVersion = version }
     }
 
     public func retry() async { if let s = current { await search(s, debounced: false) } else { await loadContext() } }
 
     private func loadContext() async {
         state = .loading
-        let context: FoodsContext
-        do { context = try await useCases.context() } catch { state = .failed(asFoodsError(error)); return }
-        await search(State(context: context), debounced: false)
-        await loadFavorites(context)
+        do {
+            let context = try await useCases.context()
+            await search(State(context: context, text: openingText, category: openingCategory), debounced: false)
+            await loadFavorites(context)
+        } catch {
+            if !Task.isCancelled { state = .failed(asFoodsError(error)) }
+        }
     }
 
     private func loadFavorites(_ context: FoodsContext) async {
@@ -217,14 +229,20 @@ public final class FoodsListModel {
     }
 
     public func setText(_ text: String) {
-        guard var s = current else { return }
+        guard var s = current else {
+            openingText = text
+            return
+        }
         let same = FoodsUseCases.searchText(text) == FoodsUseCases.searchText(s.text)
         s.text = text
-        if same { state = .ready(s) } else { searchTask?.cancel(); searchTask = Task { await search(s, debounced: true) } }
+        if same { state = .ready(s) } else { searchTask?.cancel(); searchTask = Task { _ = await search(s, debounced: true) } }
     }
 
     public func setCategory(_ category: String) async {
-        guard var s = current else { return }
+        guard var s = current else {
+            openingCategory = openingCategory == category ? "" : category
+            return
+        }
         s.category = s.category == category ? "" : category
         await search(s, debounced: false)
     }
@@ -235,19 +253,25 @@ public final class FoodsListModel {
         s.results = .ready(r)
         state = .ready(s)
         let page = try? await useCases.search(s.context, text: s.text, category: s.category.isEmpty ? nil : s.category, cursor: cursor)
-        guard var now = current, let shown = now.results.value else { return }
+        // A reload that answered meanwhile starts over from the first page.
+        guard var now = current, let shown = now.results.value, shown.loadingMore else { return }
         now.results = .ready(page.map { Results(items: shown.items + $0.items, nextCursor: $0.nextCursor) } ?? { var x = shown; x.loadingMore = false; return x }())
         state = .ready(now)
     }
 
-    private func search(_ next: State, debounced: Bool) async {
+    /// Whether the answer arrived and is on screen.
+    @discardableResult
+    private func search(_ next: State, debounced: Bool) async -> Bool {
+        let text = FoodsUseCases.searchText(next.text)
+        // Data already shown is never covered (RN-APP-DADOS-007): the last results stay while typing and while the same
+        // search is read again, even if that read fails; a new category shows the skeleton.
+        let reload = !debounced && next.results.value != nil && answered.map { $0.text == text && $0.category == next.category } == true
         var shown = next
-        // Keep the last results on screen while typing; a new category or a reload shows the spinner.
-        if !debounced { shown.results = .loading }
+        if !debounced && !reload { shown.results = .loading }
         state = .ready(shown)
         if debounced {
             try? await Task.sleep(for: debounce)
-            if Task.isCancelled { return }
+            if Task.isCancelled { return false }
         }
         let result: Load<Results>
         do {
@@ -256,11 +280,14 @@ public final class FoodsListModel {
         } catch {
             result = .failed(asFoodsError(error))
         }
-        if Task.isCancelled { return }
+        if Task.isCancelled { return false }
         var now = current ?? next
-        guard now.text == next.text, now.category == next.category else { return }
+        guard FoodsUseCases.searchText(now.text) == text, now.category == next.category else { return false }
+        if reload, result.value == nil { return false }
+        answered = (text, next.category)
         now.results = result
         state = .ready(now)
+        return result.value != nil
     }
 }
 

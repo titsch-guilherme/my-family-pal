@@ -60,13 +60,15 @@ const userView = (u: UserView): UserView => ({
   ...(u.memberId ? { memberId: u.memberId } : {}),
   ...(u.removedFromFamilyName ? { removedFromFamilyName: u.removedFromFamilyName } : {}),
   ...(u.preferences ? { preferences: u.preferences } : {}),
+  ...(u.dataExports ? { dataExports: u.dataExports } : {}),
+  ...(u.sessionsEndedAt ? { sessionsEndedAt: u.sessionsEndedAt } : {}),
   version: u.version,
 });
 
-/** Previews of the invites that can still be accepted; the rest answer "unavailable" by being absent. */
+/** Previews of the invites that can still be accepted; the rest, and those of a blocked family, answer "unavailable" by being absent. */
 const previewsOf = (family: FamilyView): InvitePreviewView[] =>
   family.invites
-    .filter((invite) => invite.status === 'open')
+    .filter((invite) => invite.status === 'open' && !family.block)
     .flatMap((invite) => {
       const inviter = family.members.find((m) => m.memberId === invite.createdByMemberId);
       return [

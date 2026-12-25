@@ -5,6 +5,7 @@ export const BACK = 'M15 6l-6 6 6 6';
 export const LIST = 'M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01';
 export const CAMERA = 'M4 7h3l2-2h6l2 2h3v12H4zM12 16a3 3 0 1 0 0-6 3 3 0 0 0 0 6';
 export const GALLERY = 'M4 5h16v14H4zM4 16l5-5 4 4 2-2 5 5M15.5 9.5h.01';
+export const MICROPHONE = 'M12 3a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3zM5 11a7 7 0 0 0 14 0M12 18v3';
 export const CLOSE = 'M6 6l12 12M18 6 6 18';
 
 /** Line icon of the prototypes, decorative: the name comes from the text or label beside it. */

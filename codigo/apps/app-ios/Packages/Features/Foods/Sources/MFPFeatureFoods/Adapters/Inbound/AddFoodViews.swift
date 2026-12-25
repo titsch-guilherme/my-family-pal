@@ -534,7 +534,7 @@ struct ScanContent<Model: BarcodeScanning>: View {
                 }
             }
         }
-        if model.busy, !isTyping { FoodsLoading() }
+        if model.busy, !isTyping { FoodsWorking() }
         if showError, let e = model.error { MfpBanner(commandErrorText(e), tone: .danger) }
     }
 

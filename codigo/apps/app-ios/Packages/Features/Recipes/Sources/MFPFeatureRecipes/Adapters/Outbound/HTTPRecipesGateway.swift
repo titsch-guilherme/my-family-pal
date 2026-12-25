@@ -40,16 +40,21 @@ public actor HTTPRecipesGateway: RecipesGateway {
         }
     }
 
-    private func query<T: Decodable & Sendable>(_ path: String, _ params: [String: String]) async throws -> T {
+    /// A query waits for what this run wrote (ADR-0078): of `aggregateId`, when it has one; else, of the kinds of nutrition
+    /// document it reads.
+    private func query<T: Decodable & Sendable>(_ path: String, _ params: [String: String], of aggregateId: String? = nil) async throws -> T {
         try await mapped {
-            try await client.send(.query(path, queryItems: params.sorted { $0.key < $1.key }.map { URLQueryItem(name: $0.key, value: $0.value) }))
+            guard let aggregateId else { return try await client.queryNutrition(path, params) }
+            return try await client.written.read(aggregateId) { [client] minVersion in
+                try await client.send(.query(path, queryItems: params.withMinVersion(minVersion).sorted { $0.key < $1.key }.map { URLQueryItem(name: $0.key, value: $0.value) }))
+            }
         }
     }
 
     @discardableResult
     private func command<B: Encodable>(_ path: String, _ body: B) async throws -> Data {
         let data = try encoder.encode(body)
-        return try await mapped { try await client.sendRaw(.command(path, body: data, idempotencyKey: UUID().uuidString.lowercased())) }
+        return try await mapped { try await client.commandNutrition(path, body: data) }
     }
 
     // MARK: Context
@@ -59,7 +64,8 @@ public actor HTTPRecipesGateway: RecipesGateway {
         do { me = try await query(FamilyContracts.getMyContextPath, [:]) } catch let e as RecipesError where e.kind == .notFound { return nil }
         guard let family = me.family else { return nil }
         // The name only decorates the restriction warnings; the screens work without it.
-        let members = ((try? await query(FamilyContracts.listFamilyMembersPath, ["familyId": family.familyId, "limit": "100"]) as ListFamilyMembersResponse)?.items) ?? []
+        let members = ((try? await query(FamilyContracts.listFamilyMembersPath, ["familyId": family.familyId, "limit": "100"],
+                                          of: family.familyId) as ListFamilyMembersResponse)?.items) ?? []
         return RecipesContext(familyId: family.familyId, memberId: family.memberId,
                               displayName: members.first { $0.memberId == family.memberId }?.displayName ?? "",
                               canEdit: family.kind != "dependent" && family.role != nil)

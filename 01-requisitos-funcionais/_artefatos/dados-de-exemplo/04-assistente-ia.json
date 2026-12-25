@@ -3930,7 +3930,7 @@
          "kind": "error",
          "messageKey": "assistant.workout.limit",
          "params": {
-          "max": "1.000"
+          "max": "999 kg"
          }
         }
        ]

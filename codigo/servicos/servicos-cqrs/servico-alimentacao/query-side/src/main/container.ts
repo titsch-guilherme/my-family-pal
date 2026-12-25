@@ -2,13 +2,14 @@ import type { LocalIdentity } from '@mfp/service-kit';
 import { createProjector, type Projector } from '../application/projector.ts';
 import { createMemberQueries, type Clock } from '../application/member-queries.ts';
 import { createQueryHandlers } from '../application/queries.ts';
+import { createBaseRecipeQueries } from '../application/base-recipe-queries.ts';
 import { createRecipeQueries } from '../application/recipe-queries.ts';
 import { createSuggestionQueries } from '../application/suggested-queries.ts';
 import { createMenuQueries } from '../application/menu-queries.ts';
 import { createHomeQueries } from '../application/home-queries.ts';
 import { createShoppingQueries } from '../application/shopping-queries.ts';
 import { waitingForVersions } from '../application/read-your-writes.ts';
-import type { BaseCatalogSource, ReadModel, WriteModelSource } from '../ports/read-model.ts';
+import type { BaseCatalogSource, BaseRecipeSource, ReadModel, WriteModelSource } from '../ports/read-model.ts';
 import type { Config } from './config.ts';
 
 export interface Container {
@@ -25,10 +26,11 @@ export interface Overrides {
   readonly views?: ReadModel;
   readonly source?: WriteModelSource;
   readonly baseCatalog?: BaseCatalogSource;
+  readonly baseRecipes?: BaseRecipeSource;
   readonly clock?: Clock;
 }
 
-export type QueryHandlers = ReturnType<typeof createQueryHandlers> & ReturnType<typeof createMemberQueries> & ReturnType<typeof createRecipeQueries> & ReturnType<typeof createMenuQueries> & ReturnType<typeof createHomeQueries> & ReturnType<typeof createSuggestionQueries> & ReturnType<typeof createShoppingQueries>;
+export type QueryHandlers = ReturnType<typeof createQueryHandlers> & ReturnType<typeof createMemberQueries> & ReturnType<typeof createRecipeQueries> & ReturnType<typeof createBaseRecipeQueries> & ReturnType<typeof createMenuQueries> & ReturnType<typeof createHomeQueries> & ReturnType<typeof createSuggestionQueries> & ReturnType<typeof createShoppingQueries>;
 
 const AWS = 'the AWS composition only builds DynamoDB adapters; the in-memory ones live in main/local.ts (ADR-0067)';
 
@@ -38,19 +40,16 @@ const AWS = 'the AWS composition only builds DynamoDB adapters; the in-memory on
  * (ADR-0067). `overrides` serve the tests.
  */
 export const createContainer = async (config: Config, overrides: Overrides = {}): Promise<Container> => {
-  let { views, source, baseCatalog } = overrides;
-  if (!views || !source || !baseCatalog) {
+  let { views, source, baseCatalog, baseRecipes } = overrides;
+  if (!views || !source || !baseCatalog || !baseRecipes) {
     if (config.store !== 'dynamodb') throw new Error(`STORE=${config.store}: ${AWS}`);
     const { createDocumentClient } = await import('../adapters/outbound/dynamodb/document-client.ts');
-    const { DynamoReadModel, DynamoWriteModelSource } = await import('../adapters/outbound/dynamodb/dynamo-read-model.ts');
+    const { DynamoBaseRecipes, DynamoReadModel, DynamoWriteModelSource } = await import('../adapters/outbound/dynamodb/dynamo-read-model.ts');
     const client = createDocumentClient();
     views ??= new DynamoReadModel(client, config.tableName as string);
     source ??= new DynamoWriteModelSource(client, config.writeTableName as string);
-    if (!baseCatalog) {
-      const { DynamoBaseCatalog } = await import('../adapters/outbound/dynamodb/dynamo-read-model.ts');
-      const { lazyIndex } = await import('../adapters/outbound/search/packaged-index.ts');
-      baseCatalog = new DynamoBaseCatalog(client, config.writeTableName as string, lazyIndex());
-    }
+    baseRecipes ??= new DynamoBaseRecipes(client, config.writeTableName as string);
+    baseCatalog ??= (await import('./base-catalog.ts')).createBaseCatalog(client, config);
   }
   const clock = overrides.clock ?? { now: () => new Date() };
   return {
@@ -62,6 +61,7 @@ export const createContainer = async (config: Config, overrides: Overrides = {})
       ...createQueryHandlers(views, baseCatalog),
       ...createMemberQueries(views, baseCatalog, clock),
       ...createRecipeQueries(views, clock),
+      ...createBaseRecipeQueries(views, baseRecipes, baseCatalog),
       ...createMenuQueries(views),
       ...createHomeQueries(views),
       ...createSuggestionQueries(views, clock),

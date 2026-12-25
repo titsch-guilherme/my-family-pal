@@ -1,5 +1,14 @@
-// Release twin of `local-adapters.local.ts` (ADR-0067): what the production build of the users-families module gets instead of
-// the fake. Same exports, no simulated code.
-import type { FamilyDirectory } from '../domain/family-directory.ts';
+// Release twin of `local-adapters.local.ts` (ADR-0067). Same exports, no simulated code.
+import type { AccountDirectory } from '../domain/account-search.ts';
+import type { RecordDirectory } from '../domain/records.ts';
+import type { SensitiveData } from '../domain/reveal.ts';
+import type { Timeline } from '../domain/timeline.ts';
 
-export const useLocalDirectory = (): (() => FamilyDirectory) | undefined => undefined;
+export interface LocalAdapters {
+  accounts(): AccountDirectory;
+  records(): RecordDirectory;
+  sensitiveData(): SensitiveData;
+  timeline(): Timeline;
+}
+
+export const useLocalAdapters = (): LocalAdapters | undefined => undefined;

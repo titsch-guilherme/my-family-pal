@@ -124,11 +124,28 @@ extension RecipesPage where Dock == EmptyView {
     }
 }
 
+/// First load of a recipe screen: nothing for 300 ms, then the skeleton of its own content (RF-APP-DADOS-001 C02 to C04,
+/// RN-APP-DADOS-007). `what` names it for VoiceOver.
 struct RecipesLoading: View {
+    let shape: RecipesSkeleton.Shape
+    var what: String = T.recipesTitle
     var body: some View {
-        ProgressView().controlSize(.large).tint(MfpColor.actionPrimaryBg)
-            .frame(maxWidth: .infinity).padding(.vertical, 48)
-            .accessibilityLabel(T.commonLoading)
+        MfpFirstLoad { RecipesSkeleton(shape: shape, label: T.shellLoadingModule(what)) }
+    }
+}
+
+/// `cards`: the recipes in the columns of the list; `item`: the panel, the title and the ingredients; `list`: rows of foods.
+struct RecipesSkeleton: View {
+    enum Shape { case cards, item, list }
+    let shape: Shape
+    let label: String
+
+    var body: some View {
+        switch shape {
+        case .cards: MfpSkeleton(label: label) { RecipeColumns { ForEach(0..<6, id: \.self) { _ in MfpSkeletonCard() } } }
+        case .item: MfpSkeletonDetail(label: label)
+        case .list: MfpSkeletonList(label: label, leading: false, chip: false)
+        }
     }
 }
 

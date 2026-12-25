@@ -9,12 +9,13 @@ import type { HttpJwtAuthorizer } from 'aws-cdk-lib/aws-apigatewayv2-authorizers
 import type * as dynamodb from 'aws-cdk-lib/aws-dynamodb';
 import type * as events from 'aws-cdk-lib/aws-events';
 import type * as kms from 'aws-cdk-lib/aws-kms';
+import type * as s3 from 'aws-cdk-lib/aws-s3';
 import type { Construct } from 'constructs';
 import type { EnvConfig } from '../../envs/_schema.ts';
 import type { AlarmTarget } from '../observability/alarms.ts';
 import { serviceDist } from '../paths.ts';
-import { eventSource, outboxRelay, projectorQueue, pseudonymSecretAccess, serviceAlarms, serviceFunctions, serviceRoutes, subscribe } from './cqrs-service.ts';
-import { managementQuery, type ManagementAccess } from './management-access.ts';
+import { dataExport, eventSource, outboxRelay, projectorQueue, pseudonymSecretAccess, serviceAlarms, serviceFunctions, serviceRoutes, subscribe } from './cqrs-service.ts';
+import { managementFunctions, type ManagementAccess } from './management-access.ts';
 import { SERVICE as FAMILY_SERVICE } from './identidade-familia-data-stack.ts';
 import { SLUG as FAMILY_SLUG } from './identidade-familia-stack.ts';
 import { SERVICE } from './saude-data-stack.ts';
@@ -31,6 +32,8 @@ export interface SaudeStackProps extends StackProps {
   readonly alarms: AlarmTarget;
   /** Management API of the operators; an environment without the backoffice has none. */
   readonly management?: ManagementAccess | undefined;
+  /** Where the copies of the data of a person go; an environment without the backoffice makes none. */
+  readonly exports?: s3.IBucket | undefined;
 }
 
 /** Route slug and event type prefix of the service (`/api/health/...`, `mfp.health.*`). */
@@ -100,9 +103,19 @@ export class SaudeStack extends Stack {
     // Minimum alarms of the service (ADR-0011; alertas-e-slos §2), the same as the identity service's.
     serviceAlarms(this, props.alarms, SERVICE, { dlq, outboxDlq });
 
+    if (props.exports) {
+      const personalData = fn('DataExport', serviceDist(SERVICE, 'command-side', 'data-export'), 'index.handler', {
+        TABLE_NAME: props.writeTable.tableName,
+        READ_TABLE_NAME: props.readTable.tableName,
+        ...pseudonym.variables,
+      }, 60);
+      dataExport(this, prefix, personalData, { bus: props.bus, alarms: props.alarms, service: SERVICE, exports: props.exports, key: props.key, tables: [props.writeTable.tableArn, props.readTable.tableArn], pseudonym });
+    }
+
     // Routes (ADR-0018 paths); every health query needs a session.
     serviceRoutes({ api: props.api, authorizer: props.authorizer, slug: SLUG, command, query });
     // What a member has in this module, for the operators (RF-BKO-VISAO-004, ADR-0061).
-    if (props.management) managementQuery(this, fn, props.management, { service: SERVICE, slug: SLUG, readTable: props.readTable, pseudonym });
+    // And the commands on the workouts, the plan and the goals (RF-BKO-API-009).
+    if (props.management) managementFunctions(this, fn, props.management, { service: SERVICE, slug: SLUG, writeTable: props.writeTable, readTable: props.readTable, pseudonym });
   }
 }

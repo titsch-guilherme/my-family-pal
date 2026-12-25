@@ -14,6 +14,9 @@ export interface Change<T> {
   readonly after: T | undefined;
 }
 
+/** The records of a kind the command read, for what the effect says of them. */
+export type ReadOf = <T>(kind: RecordKind) => ReadonlyArray<T>;
+
 export interface Described {
   /** What the operator reads before confirming. */
   readonly effect: string;
@@ -28,15 +31,19 @@ const watch = (store: WriteStore, rehearsal: boolean) => {
   const read = new Map<string, StoredRecord>();
   const keyOf = ({ kind, id }: { readonly kind: RecordKind; readonly id: string }) => `${kind}/${id}`;
   let committed: Commit | undefined;
+  /** What is read after the commit, by the follow-up commits, is no longer the record as the command found it. */
+  const keep = (record: StoredRecord) => {
+    if (!committed) read.set(keyOf(record), record);
+  };
   const watched: WriteStore = {
     async get<T>(familyId: string, kind: RecordKind, id: string) {
       const found = await store.get<T>(familyId, kind, id);
-      if (found) read.set(keyOf(found), found);
+      if (found) keep(found);
       return found;
     },
     async list<T>(familyId: string, kind: RecordKind, idPrefix?: string) {
       const found = await store.list<T>(familyId, kind, idPrefix);
-      for (const record of found) read.set(keyOf(record), record);
+      for (const record of found) keep(record);
       return found;
     },
     async commit(commit) {
@@ -47,6 +54,7 @@ const watch = (store: WriteStore, rehearsal: boolean) => {
   };
   return {
     watched,
+    readOf: (<T>(kind: RecordKind) => [...read.values()].filter((record) => record.kind === kind).map((record) => record.data as T)) as ReadOf,
     changeOf<T>(kind: RecordKind): Change<T> {
       const after = committed?.puts.find(({ record }) => record.kind === kind)?.record;
       const target = after ?? committed?.deletes.find((d) => d.kind === kind);
@@ -77,13 +85,13 @@ export const mirrorOf = <TDeps extends RunDeps, TBody extends { readonly familyI
   deps: TDeps,
   kind: RecordKind,
   commandOf: (deps: TDeps) => (envelope: CommandEnvelope, body: TBody) => Promise<CommandOutput>,
-  describe: (change: Change<TRecord>) => Described,
+  describe: (change: Change<TRecord>, readOf: ReadOf, body: TBody) => Described,
 ): TwoStepCommand<TBody> => {
   const run = async (body: TBody, session: Session, { ctx, idempotency }: CommandCall, rehearsal: boolean) => {
-    const { watched, changeOf } = watch(deps.store, rehearsal);
+    const { watched, changeOf, readOf } = watch(deps.store, rehearsal);
     const envelope: CommandEnvelope = { actor: operatorActor(session), correlationId: ctx.correlationId, traceparent: ctx.traceparent, idempotency };
     const output = await commandOf({ ...deps, store: watched, actsAs: 'team' })(envelope, body);
-    return { output, described: describe(changeOf<TRecord>(kind)) };
+    return { output, described: describe(changeOf<TRecord>(kind), readOf, body) };
   };
   return {
     async preview(body, session) {

@@ -34,11 +34,19 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 
 | Critério | Componente | Nível | Teste | Onde roda | Execução | Resultado |
 |---|---|---|---|---|---|---|
+| C01 Prévia e confirmação | admin | — | N/A — no painel a prévia, a confirmação vencida e a leitura são provadas nos RFs de cada tela; aqui o caso é só do MCP | — | — | — |
 | C01 Prévia e confirmação | mcp | mockado | `codigo/servicos/mcp-backoffice/tests/mcp.test.ts` | Local (Vitest) | E1 | passou |
-| C02 Confirmação vencida ou trocada | mcp | unitário | `codigo/servicos/mcp-backoffice/tests/domain.test.ts` | Local (Vitest) | E1 | passou |
+| C02 Confirmação vencida ou trocada | admin | — | N/A — no painel a prévia, a confirmação vencida e a leitura são provadas nos RFs de cada tela; aqui o caso é só do MCP | — | — | — |
 | C02 Confirmação vencida ou trocada | mcp | mockado | `codigo/servicos/mcp-backoffice/tests/mcp.test.ts` | Local (Vitest) | E1 | passou |
-| C03 Irreversível pede a pessoa | mcp |  |  |  |  |  |
+| C02 Confirmação vencida ou trocada | mcp | unitário | `codigo/servicos/mcp-backoffice/tests/domain.test.ts` | Local (Vitest) | E1 | passou |
+| C03 Irreversível pede a pessoa | admin | mockado | `codigo/apps/web-admin-app/tests/approve-action.test.tsx` | Local (Vitest) | E3 | passou |
+| C03 Irreversível pede a pessoa | bko | unitário | `codigo/servicos/servicos-cqrs/servico-backoffice/command-side/tests/action-requests.test.ts` | Local (Vitest) | E3 | passou |
+| C03 Irreversível pede a pessoa | mcp | mockado | `codigo/servicos/mcp-backoffice/tests/mcp.test.ts` | Local (Vitest) | E3 | passou |
+| C04 Leitura não pede confirmação | admin | — | N/A — no painel a prévia, a confirmação vencida e a leitura são provadas nos RFs de cada tela; aqui o caso é só do MCP | — | — | — |
 | C04 Leitura não pede confirmação | mcp | mockado | `codigo/servicos/mcp-backoffice/tests/mcp.test.ts` | Local (Vitest) | E1 | passou |
+| C05 Aprovação recusada, vencida ou de outra pessoa | admin | mockado | `codigo/apps/web-admin-app/tests/approve-action.test.tsx` | Local (Vitest) | E3 | passou |
+| C05 Aprovação recusada, vencida ou de outra pessoa | bko | unitário | `codigo/servicos/servicos-cqrs/servico-backoffice/command-side/tests/action-requests.test.ts` | Local (Vitest) | E3 | passou |
+| C05 Aprovação recusada, vencida ou de outra pessoa | mcp | — | N/A — a recusa acontece na página do painel; no MCP a ação só continua sem aprovação (C03) | — | — | — |
 
 ## 2. Execuções
 
@@ -47,6 +55,8 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | Execução | Data | SHA | Onde | Resultado | Registro e evidência |
 |---|---|---|---|---|---|
 | E1 | 2026-12-24 | `fd43e3171` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#514; anexos em `06-qualidade/auditorias-de-desenvolvimento/05-backoffice/_local/` |
+| E2 | 2026-12-24 | `2ed236696` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#550; anexos em `06-qualidade/auditorias-de-desenvolvimento/05-backoffice/_local/` |
+| E3 | 2026-12-24 | `8d10d5fc1` | Local (Vitest e Chromium) | passou | PR titsch-guilherme/my-family-pal#629; anexos em `06-qualidade/auditorias-de-desenvolvimento/05-backoffice/_local/` |
 
 ## 3. RNF verificados junto
 
@@ -69,4 +79,4 @@ Cenários removidos da história. A linha sai da tabela 1 e fica aqui com a últ
 
 ## 6. Desvios e observações
 
-O C03 fica adiado até existir a página que aprova uma ação com a passkey (DEC-1460). Até lá, o servidor mostra a prévia dessas ações e recusa a execução com `reauth_required`, sem link.
+A cobrança da aprovação é do `@mfp/admin-kit` (`tests/commands.test.ts` e `aws.test.ts`), a mesma para todos os serviços. Desde a DEC-1210, só a passkey aprova: um login com senha e código, mesmo depois do pedido, é recusado (E3). Falta a prova em `dev` com um cliente real.

@@ -3,7 +3,7 @@
 import { cleanup, createEvent, fireEvent, render, screen, within } from '@testing-library/react';
 import { useState } from 'react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { Button, Chat, ChatBubble, ChatFeedback, ChatResult, ChatStatus, Composer, ConfirmCard, ProposalCard, type ComposerProps } from '../src/index.ts';
+import { Button, Chat, ChatBubble, ChatFeedback, ChatResult, ChatStatus, Composer, ConfirmCard, ProposalCard, ViewCard, type ComposerProps } from '../src/index.ts';
 
 afterEach(cleanup);
 
@@ -94,6 +94,28 @@ describe('ProposalCard', () => {
   });
 });
 
+describe('ViewCard', () => {
+  it('is named by its title, and a value over the goal fills the bar without leaving it', () => {
+    const { container } = render(
+      <ViewCard kind="day-summary" header="Resumo do dia" title="Hoje" target={{ name: 'Lia' }} energy={{ value: '2.400 kcal', goal: '2.000 kcal', ratio: 1.2 }} macros={[{ label: 'Gordura', value: '90 g', goal: '60 g', ratio: 1.5, tone: 'fat' }]} />,
+    );
+    const region = screen.getByRole('region', { name: 'Hoje' });
+    for (const text of ['Resumo do dia', 'Lia', '2.400 kcal', '/ 60 g']) expect(within(region).getByText(text)).toBeTruthy();
+    expect(container.querySelector<HTMLElement>('.mfp-view-card__energy')?.style.getPropertyValue('--mfp-energy-value')).toBe('1');
+    expect(container.querySelector<HTMLElement>('.mfp-view-card__bar > span')?.style.getPropertyValue('--mfp-macro-value')).toBe('100%');
+  });
+
+  it('shows only the empty text when there is no data, and draws no line with one value', () => {
+    const { container, rerender } = render(<ViewCard kind="day-summary" header="Resumo do dia" title="Hoje" empty="Nada registrado hoje." rows={[{ title: 'Almoço' }]} />);
+    expect(screen.getByText('Nada registrado hoje.')).toBeTruthy();
+    expect(screen.queryByRole('list')).toBeNull();
+    rerender(<ViewCard kind="measure-trend" header="Evolução" title="Peso" trend={[82]} />);
+    expect(container.querySelector('svg polyline')).toBeNull();
+    rerender(<ViewCard kind="measure-trend" header="Evolução" title="Peso" trend={[82, 82]} />);
+    expect(container.querySelector('svg polyline')?.getAttribute('points')).toBe('0.0,64.0 300.0,64.0');
+  });
+});
+
 describe('ConfirmCard', () => {
   const card = {
     header: 'Confirmação necessária',
@@ -159,6 +181,11 @@ describe('Composer', () => {
     rerender(<Harness onSend={onSend} attachment={<p>Foto</p>} />);
     fireEvent.click(button('Enviar'));
     expect(onSend).toHaveBeenCalledExactlyOnceWith('');
+  });
+
+  it('says what the field is doing', () => {
+    render(<Harness status="Ouvindo…" />);
+    expect(screen.getByRole('status').textContent).toBe('Ouvindo…');
   });
 
   it('Enter sends; Shift+Enter and the Enter of an input method do not', () => {

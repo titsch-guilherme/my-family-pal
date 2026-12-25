@@ -6,6 +6,9 @@ const seg = (value: string): string => encodeURIComponent(value);
 /** `?member=<id>`: the screen opens filtered to that member (a dependent's data, FL-IDF-MEMBRO-02). */
 const forMember = (path: string, memberId?: string): string => (memberId ? `${path}?member=${seg(memberId)}` : path);
 
+/** Navigation state of an entry that takes the person to the assistant to write: it opens with the focus on the field (RN-INI-RESUMO-005). */
+export const TO_ASSISTANT_FIELD = 'assistant-field';
+
 export const routes = {
   root: () => '/',
   auth: {
@@ -75,6 +78,8 @@ export const routes = {
     exercise: (exerciseId: string) => `/workouts/exercises/${seg(exerciseId)}`,
     /** The open session of whoever is using the app; with the workout, that one. */
     session: (workoutId?: string) => (workoutId ? `/workouts/session?workout=${seg(workoutId)}` : '/workouts/session'),
+    /** The summary of a session: the open one, or the one given. */
+    summary: (sessionId?: string) => (sessionId ? `/workouts/session/summary?session=${seg(sessionId)}` : '/workouts/session/summary'),
   },
   goals: {
     root: (memberId?: string) => forMember('/goals', memberId),
@@ -96,6 +101,11 @@ export const routes = {
     conversations: () => '/assistant/conversations',
     /** What the assistant did on behalf of the person (RF-IA-LIMITES-013). */
     actions: () => '/assistant/actions',
+  },
+  /** The family's task board (module 08): `?date=` picks the day, `?member=` whose group shows on the phone. */
+  tasks: {
+    root: () => '/tasks',
+    day: (date: string) => `/tasks?date=${seg(date)}`,
   },
 } as const;
 

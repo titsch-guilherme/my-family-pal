@@ -1,8 +1,9 @@
 // HTTP adapter of FoodsGateway: servico-alimentacao (slug nutrition) over @mfp/web-networking; the user's family and
 // role come from the identity service (QRY-GetMyContext), as the account module reads them.
 
+import { nutritionReadScope } from '@mfp/contracts/nutrition/read-scopes.ts';
 import { uiLocale } from '@mfp/web-navigation';
-import { command, isHttpError, query, readYourWritesOf, type HttpClient } from '@mfp/web-networking';
+import { command, isHttpError, query, readYourWritesOf, versionsParam, type HttpClient } from '@mfp/web-networking';
 import { withTimeZone } from './nutrition-http-client.ts';
 import type { DietaryRestrictions, FoodDiary, MemberTargets, RecentAndFavorites, RecipeHit, Suggestion } from '../../domain/diary.ts';
 import type { FoodDetail, FoodPage, FoodsContext } from '../../domain/food.ts';
@@ -25,8 +26,17 @@ export function createHttpFoodsGateway(client: HttpClient): FoodsGateway {
   /** What this session wrote, shared with every module of the same API client: the Home waits for it (ADR-0078, DEC-900). */
   const versions = readYourWritesOf(client);
   const signal = (call?: Call) => (call?.signal ? { signal: call.signal } : {});
-  const get = <T>(service: 'nutrition' | 'family' | 'health', name: string, params: Record<string, string>, call?: Call) =>
-    query<T>(http, { service, name, params, ...signal(call) });
+  const plain = <T>(service: 'nutrition' | 'family' | 'health', name: string, params: Record<string, string>, call?: Call) => query<T>(http, { service, name, params, ...signal(call) });
+  /** A read of nutrition waits for the documents of the kinds it reads that this session wrote (ADR-0078, DEC-900). */
+  const get = <T>(service: 'nutrition' | 'family' | 'health', name: string, params: Record<string, string>, call?: Call): Promise<T> => {
+    if (service !== 'nutrition') return plain<T>(service, name, params, call);
+    const kinds: ReadonlyArray<string> = nutritionReadScope(name).kinds;
+    return versions.readMany(
+      (aggregateId) => kinds.some((kind) => aggregateId.startsWith(`${kind}/`)),
+      (pending) => plain<T>(service, name, pending.length > 0 ? { ...params, versions: versionsParam(pending) } : params, call),
+      call?.signal,
+    );
+  };
   const send = async <T = Record<string, unknown>>(name: string, body: object, service: 'nutrition' | 'health' = 'nutrition'): Promise<T> => {
     try {
       const accepted = await command<T>(http, { service, name, body });
@@ -70,6 +80,8 @@ export function createHttpFoodsGateway(client: HttpClient): FoodsGateway {
     getFood: (familyId, foodId, call) => get<FoodDetail>('nutrition', 'GetFood', { familyId, foodId, locale: uiLocale() }, call),
     lookupFoodByBarcode: (familyId, barcode, call) => get<{ foodId: string | null; canCreate: boolean }>('nutrition', 'LookupFoodByBarcode', { familyId, barcode }, call),
     createFood: (familyId, input) => send<{ foodId: string }>('CreateFood', { familyId, ...input }),
+    createCompositeFood: (familyId, input) => send<{ foodId: string }>('CreateCompositeFood', { familyId, ...input, locale: uiLocale() }),
+    updateCompositeFood: async (familyId, foodId, changes) => void (await send('UpdateCompositeFood', { familyId, foodId, ...changes, locale: uiLocale() })),
     addFoodToFamilyCatalog: (familyId, baseFoodId, defaultMeasure) =>
       send<{ foodId: string }>('AddFoodToFamilyCatalog', { familyId, baseFoodId, ...(defaultMeasure ? { defaultMeasure } : {}), locale: uiLocale() }),
     updateFood: async (familyId, foodId, changes) => void (await send('UpdateFood', { familyId, foodId, ...changes })),
@@ -96,7 +108,8 @@ export function createHttpFoodsGateway(client: HttpClient): FoodsGateway {
     },
     setFavoriteItem: async (familyId, memberId, itemKind, itemId, favorite) => void (await send('SetFavoriteItem', { familyId, memberId, itemKind, itemId, favorite })),
     getMemberMacroTargets: (familyId, memberId, includeHistory, call) =>
-      get<MemberTargets>('nutrition', 'GetMemberMacroTargets', { familyId, memberId, ...(includeHistory ? { includeHistory: 'true' } : {}) }, call),
+      get<MemberTargets>('nutrition', 'GetMemberMacroTargets', { familyId, memberId, locale: uiLocale(), ...(includeHistory ? { includeHistory: 'true' } : {}) }, call),
+    setDailyFood: async (familyId, memberId, foodId, amount) => void (await send('SetDailyFood', { familyId, memberId, foodId, amount })),
     setMemberMacroTargets: async (familyId, memberId, targets) => void (await send('SetMemberMacroTargets', { familyId, memberId, targets })),
     deleteMemberMacroTargets: async (familyId, memberId) => void (await send('DeleteMemberMacroTargets', { familyId, memberId })),
     calculateSuggestedMacroTargets: (familyId, memberId, params, call) =>

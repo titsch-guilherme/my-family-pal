@@ -49,7 +49,7 @@ Aplicados pelo executor, fora do modelo: 8 chamadas de ferramenta, 6 chamadas ao
 
 ## Modo treino (ADR-0065)
 
-O toque no painel do treino não chama o `api-agente`. Pedidos por fala ou texto levam `sessionContext`; quando a sessão vive no aparelho, a ferramenta `log_workout_set` (ou `finish_workout_session`, `discard_workout_session`) vira a parte `session_action`, que o app aplica se `sessionRevision` ainda for a atual. No web-app, o executor chama o command do `servico-saude`. Nenhum contrato do módulo 03 muda.
+O toque no painel do treino não chama o `api-agente`. Pedidos por fala ou texto levam `sessionContext`; quando a sessão vive no aparelho, a ferramenta `log_workout_set` (ou `finish_workout_session`, `discard_workout_session`) vira a parte `session_action`, que o app aplica se `sessionRevision` ainda for a atual. Sem sessão em andamento, `start_workout_session` vira a mesma parte com `action: start`, o treino (`workoutId`, ou `null` no treino livre) e o `sessionId` da sessão que o app cria no aparelho; o pedido seguinte leva essa sessão no `sessionContext` (`DEC-1539`). No web-app, o executor chama o command do `servico-saude`. Nenhum contrato do módulo 03 muda.
 
 ## Mudança proposta em contrato de outro serviço
 

@@ -8,7 +8,7 @@ atualizado: 2026-12-24
 
 # command-side (`@mfp/servico-tarefas-e-calendario-command`)
 
-Lado de escrita: `CreateRoutine`, `CreateChore`, `UpdateTask`, `DeleteTask`, `CompleteTaskOccurrence`, `ReopenTaskOccurrence`, `SkipTaskOccurrence`, `UnskipTaskOccurrence` e `ClaimTaskOccurrence`, de `codigo/contratos/planner/commands`. Uma função Lambda (`main/lambda.ts`) com escrita na tabela `-write` e leitura do item `DIRECTORY` da `-read`.
+Lado de escrita: `CreateRoutine`, `CreateChore`, `UpdateTask`, `DeleteTask`, `SaveTaskTemplate`, `UpdateTaskTemplate`, `DeleteTaskTemplate`, `AdjustStars`, `SaveReward`, `DeleteReward`, `RedeemReward`, `DecideRewardRequest`, `CompleteTaskOccurrence`, `ReopenTaskOccurrence`, `SkipTaskOccurrence`, `UnskipTaskOccurrence` e `ClaimTaskOccurrence`, de `codigo/contratos/planner/commands`. Uma função Lambda (`main/lambda.ts`) com escrita na tabela `-write` e leitura do item `DIRECTORY` da `-read`.
 
 ```
 src/
@@ -50,3 +50,7 @@ src/
 ## Testes (`pnpm test`)
 
 `rf-tar-*.test.ts` (um teste por cenário, `[RF-TAR-...] Cnn`; toda resposta aceita é conferida com o `x-result` do contrato), `dynamo-task-repository.test.ts` (os commands sobre uma tabela falsa), `lambda.test.ts` e `architecture.test.ts`.
+
+## Exportação dos dados do titular
+
+Reação `data-export` (`src/main/data-export-lambda.ts`): consome `EVT-UserDataExportRequested` e grava no bucket das exportações a parte deste serviço nos dados da pessoa (`RF-BKO-ACAO-007`, `DEC-1490`), com fila, retentativa e DLQ. Só lê as tabelas do serviço, e só existe em ambiente com backoffice.

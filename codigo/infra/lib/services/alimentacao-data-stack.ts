@@ -11,6 +11,8 @@ export const SERVICE = 'alimentacao';
 export class AlimentacaoDataStack extends Stack {
   readonly writeTable: dynamodb.TableV2;
   readonly readTable: dynamodb.TableV2;
+  /** Branded products (RF-ALI-ALIMENTO-020), only where the environment has them. */
+  readonly brandedTable?: dynamodb.TableV2;
 
   constructor(scope: Construct, id: string, config: EnvConfig, key: kms.IKey, props: StackProps) {
     super(scope, id, props);
@@ -36,5 +38,10 @@ export class AlimentacaoDataStack extends Stack {
       // Tombstones of removed records (diary entries) expire through `expiresAt` after a week.
       timeToLiveAttribute: 'expiresAt',
     });
+    // Apart from the write table: the adapted data of Open Food Facts is kept separate (ODbL, ADR-0046), and a load of
+    // hundreds of thousands of items must not go through the outbox stream of the families.
+    if (config.brandedFoods) {
+      this.brandedTable = new dynamodb.TableV2(this, 'BrandedTable', { ...common, tableName: `mfp-${config.name}-${SERVICE}-branded` });
+    }
   }
 }

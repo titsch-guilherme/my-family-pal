@@ -108,20 +108,25 @@ export const buyingMeasure = (measure: OwnMeasure): OwnMeasure | null =>
 
 const sameMeasure = (a: OwnMeasure | null, b: OwnMeasure | null) => (a && b && a.measureId === b.measureId && a.baseAmount === b.baseAmount ? a : null);
 
-/** Foods of one planned meal: the recipe's ingredients or the marked food, times what each member eats. */
+/** Foods of one planned meal: the ingredients of the recipe or composite food, or the marked food, times what each member eats. */
 const needsOfMeal = ({ recipe, servings }: MenuMeal): FoodNeed[] => {
   const portions = servings.reduce((sum, s) => sum + s.servings, 0);
-  if (recipe.food) {
+  if (recipe.food && !recipe.ingredientsPerServing) {
     const { basis, measureId, quantity } = recipe.food;
     const measure = basis.measures.find((m) => m.measureId === measureId)!;
     const amount = (computeFromBasis(basis, measureId, quantity).baseAmount as number) * portions;
     return [{ foodId: recipe.recipeId, name: recipe.name, unit: basis.unit, amount, measure: buyingMeasure({ measureId, measureName: measure.name, baseAmount: measure.baseAmount }) }];
   }
-  return (recipe.ingredientsPerServing ?? []).map(({ amount, ...food }) => ({
-    ...food,
-    // RN-ALI-CARDAPIO-017: a flexible ingredient counts as the menu adjusted it for each member.
-    amount: servings.reduce((sum, s) => sum + (s.ingredientAmounts?.[food.foodId] ?? amount * s.servings), 0),
-  }));
+  return (recipe.ingredientsPerServing ?? []).map(({ amount, partOf, ...food }) => {
+    // RN-ALI-CARDAPIO-017: a flexible ingredient counts as the menu adjusted it for each member. What came out of a
+    // composite one follows it in proportion.
+    const whole = partOf === undefined ? amount : (recipe.flexibleIngredients?.find((i) => i.foodId === partOf)?.amount ?? amount);
+    const eaten = (s: MenuMeal['servings'][number]) => {
+      const adjusted = s.ingredientAmounts?.[partOf ?? food.foodId];
+      return adjusted === undefined ? amount * s.servings : (adjusted * amount) / whole;
+    };
+    return { ...food, amount: servings.reduce((sum, s) => sum + eaten(s), 0) };
+  });
 };
 
 /** RN-ALI-COMPRAS-003 to -005: what the menu asks for from `from` on, one entry per food. */

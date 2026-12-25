@@ -4,8 +4,8 @@
 // himself (RN-ALI-DIARIO-008, RN-ALI-MACRO-003).
 
 import type { Actor } from '@mfp/service-kit';
-import { DomainError, ForbiddenError } from '@mfp/service-kit/errors';
-import { actingMember, assertMemberAccess } from '../domain/access.ts';
+import { DomainError } from '@mfp/service-kit/errors';
+import { memberReads, type MemberReadPolicy } from '../domain/access.ts';
 import { addDays, isDate } from '../domain/dates.ts';
 import { localDateOf } from '../domain/local-date.ts';
 import {
@@ -15,15 +15,18 @@ import {
   entryView,
   mealSummaries,
   sumMacros,
+  type DailyFoodsRecord,
   type DiaryEntryRecord,
+  familyFavorites,
   type FavoriteRecord,
   type MemberTargetsRecord,
   type RestrictionsRecord,
   type TargetsVersionRecord,
 } from '../domain/diary-view.ts';
-import { defaultMeasureOf, nameIn, type FamilyFoodView, type FoodValues, type Locale } from '../domain/food-view.ts';
+import { authorOf } from '../domain/team.ts';
+import { defaultMeasureOf, nameIn, scale, type FamilyFoodView, type FoodValues, type Locale } from '../domain/food-view.ts';
 import type { BaseCatalogSource, ReadModel } from '../ports/read-model.ts';
-import { dishKind, mondayOf, type MenuRecord } from './menu-queries.ts';
+import { dishKind, eatenOf, mondayOf, type MenuRecord } from './menu-queries.ts';
 import { staleness } from './suggested-queries.ts';
 
 export interface MemberQuery {
@@ -45,6 +48,8 @@ export interface ItemsQuery extends MemberQuery {
 
 export interface TargetsQuery extends MemberQuery {
   readonly includeHistory?: boolean | undefined;
+  /** Language of the app (DEC-347): daily foods of the base catalog are named in it. */
+  readonly locale?: Locale | undefined;
 }
 
 export interface Clock {
@@ -58,13 +63,8 @@ export const RECENT_MAX = 20;
 const round1 = (n: number) => Math.round(n * 10) / 10;
 const round2 = (n: number) => Math.round(n * 100) / 100;
 
-export function createMemberQueries(views: ReadModel, base: BaseCatalogSource, clock: Clock) {
-  const access = async (q: MemberQuery) => {
-    if (q.actor.type !== 'user' && q.actor.type !== 'assistant') throw new ForbiddenError('Only a family member can do this.', 'user-required');
-    const stored = await views.getDirectory(q.familyId);
-    const actor = actingMember(stored?.directory, q.actor.userId);
-    return assertMemberAccess(stored!.directory, actor, q.memberId);
-  };
+export function createMemberQueries(views: ReadModel, base: BaseCatalogSource, clock: Clock, mayRead: MemberReadPolicy = memberReads) {
+  const access = (q: MemberQuery) => mayRead(views, q.actor, q.familyId, q.memberId);
 
   const dayEntries = (familyId: string, memberId: string, date: string) =>
     views.listRecords<DiaryEntryRecord>(familyId, 'entry', `${memberId}#${date}#`).then((list) => [...list].sort(byRecordedAt));
@@ -89,6 +89,27 @@ export function createMemberQueries(views: ReadModel, base: BaseCatalogSource, c
     };
   };
 
+  /** The daily foods with the values the foods have now (RN-ALI-MACRO-017); a food the family deleted is left out. */
+  const dailyFoods = async (familyId: string, memberId: string, locale: Locale | undefined) => {
+    const record = await views.getRecord<DailyFoodsRecord>(familyId, 'dailyfoods', memberId);
+    const found = await Promise.all((record?.items ?? []).map(async (item) => ({ item, current: await food(familyId, item.foodId) })));
+    const items = found.flatMap(({ item, current }) => {
+      if (!current) return [];
+      const baseUnit = current.state === 'liquid' ? ('mL' as const) : ('g' as const);
+      const own = current.measures.find((m) => m.measureId === item.measureId);
+      const baseAmount = own ? round2(own.baseAmount * item.quantity) : item.baseAmount;
+      const universal = baseUnit === 'mL' ? 'milliliter' : 'gram';
+      // The food lost the measure: the amount stays, in grams or milliliters.
+      const measured = own
+        ? { measureId: own.measureId, measureName: own.name ?? own.kind, quantity: item.quantity }
+        : item.ownMeasure
+          ? { measureId: universal, measureName: universal, quantity: baseAmount }
+          : { measureId: item.measureId, measureName: item.measureId, quantity: item.quantity };
+      return [{ foodId: item.foodId, name: nameIn(current, locale), composite: 'composition' in current, ...measured, baseAmount, baseUnit, values: scale(current.per100, baseAmount) }];
+    });
+    return items.length > 0 ? { dailyFoods: { totals: sumMacros(items), items } } : {};
+  };
+
   return {
     /** QRY-GetFoodDiary (RF-ALI-DIARIO-001, -002, -012, -013, -014, -016). */
     getFoodDiary: async (q: DiaryQuery) => {
@@ -109,11 +130,14 @@ export function createMemberQueries(views: ReadModel, base: BaseCatalogSource, c
       const { nutrients, partialNutrients } = dayNutrients(counted);
       // The late-night snack follows the family's menu settings (RN-ALI-CARDAPIO-003); without a menu it is off.
       const withLateSnack = menu?.includeLateSnack ?? false;
-      const planned = (menu?.meals ?? []).filter((m) => m.date === q.date).map((m) => ({ m, portion: m.servings.find((s) => s.memberId === target.memberId)?.servings ?? 1 }));
-      const plannedMeals = planned.map(({ m, portion }) => ({ meal: m.meal, recipeId: m.recipe.recipeId, recipeName: m.recipe.name, ...dishKind(m.recipe), portion, kcal: round1(portion * m.recipe.perServing.kcal) }));
+      const planned = (menu?.meals ?? []).filter((m) => m.date === q.date).map((m) => {
+        const serving = m.servings.find((s) => s.memberId === target.memberId) ?? { servings: 1 };
+        return { m, portion: serving.servings, values: eatenOf(m.recipe, serving) };
+      });
+      const plannedMeals = planned.map(({ m, portion, values }) => ({ meal: m.meal, recipeId: m.recipe.recipeId, recipeName: m.recipe.name, ...dishKind(m.recipe), portion, kcal: round1(values.kcal) }));
       // On a future day the totals are the estimate of following the menu (RN-ALI-DIARIO-005).
       const totals = future
-        ? sumMacros(planned.map(({ m, portion }) => ({ values: { kcal: portion * m.recipe.perServing.kcal, proteinG: portion * m.recipe.perServing.proteinG, carbsG: portion * m.recipe.perServing.carbsG, fatG: portion * m.recipe.perServing.fatG } })))
+        ? sumMacros(planned)
         : sumMacros(counted);
       return {
         date: q.date,
@@ -159,7 +183,7 @@ export function createMemberQueries(views: ReadModel, base: BaseCatalogSource, c
         });
         if (recent.length === RECENT_MAX) break;
       }
-      const marked = (await views.listRecords<FavoriteRecord>(q.familyId, 'favorite', `${target.memberId}#`)).filter((f) => f.favorite).sort((a, b) => b.at.localeCompare(a.at));
+      const marked = familyFavorites(await views.listRecords<FavoriteRecord>(q.familyId, 'favorite', ''));
       const favorites = [];
       for (const f of marked) {
         if (f.itemKind === 'food') {
@@ -173,14 +197,14 @@ export function createMemberQueries(views: ReadModel, base: BaseCatalogSource, c
       return { recent, favorites };
     },
 
-    /** QRY-GetMemberMacroTargets (RF-ALI-MACRO-003, -007, -008). */
+    /** QRY-GetMemberMacroTargets (RF-ALI-MACRO-003, -007, -008, -013). */
     getMemberMacroTargets: async (q: TargetsQuery) => {
       const target = await access(q);
       const current = await views.getRecord<MemberTargetsRecord>(q.familyId, 'targets', target.memberId);
       // The suggestion goes stale when the weight moves (RF-ALI-MACRO-012, RN-ALI-MACRO-016): the weights arrive with
       // the health events (DEC-744).
       const health = current?.targets?.origin === 'suggested' ? (await views.getHealth(q.familyId, target.memberId))?.health : undefined;
-      const result = { targets: current?.targets ?? null, ...staleness(current?.targets ?? null, current?.changedAt, health) };
+      const result = { targets: current?.targets ?? null, ...staleness(current?.targets ?? null, current?.changedAt, health), ...(current?.targets ? await dailyFoods(q.familyId, target.memberId, q.locale) : {}) };
       if (!q.includeHistory) return result;
       const versions = await views.listRecords<TargetsVersionRecord>(q.familyId, 'targetsversion', `${target.memberId}#`);
       // Removals stay in the write model; the contract's history lists the targets that were in force.
@@ -188,7 +212,7 @@ export function createMemberQueries(views: ReadModel, base: BaseCatalogSource, c
         .filter((v): v is TargetsVersionRecord & { targets: NonNullable<TargetsVersionRecord['targets']> } => v.targets !== null)
         .sort((a, b) => b.changedAt.localeCompare(a.changedAt))
         .slice(0, 100)
-        .map((v) => ({ targets: v.targets, changedBy: v.changedBy, changedAt: v.changedAt }));
+        .map((v) => ({ targets: v.targets, changedBy: authorOf(v.changedBy), changedAt: v.changedAt }));
       return { ...result, history };
     },
 

@@ -3,6 +3,7 @@
 
 export const PT_BR = {
   common: {
+    close: 'Fechar',
     back: 'Voltar',
     loading: 'Carregando…',
     loadError: 'Não foi possível carregar',
@@ -15,6 +16,17 @@ export const PT_BR = {
     rename: 'Renomear a família',
     addDependent: 'Adicionar dependente',
   },
+  share: {
+    title: 'Compartilhar convite',
+    unknownLink: 'Não foi possível recuperar o link deste convite. Tente de novo ou cancele o convite e crie outro.',
+    body: (name: string, days: number) => `Copie o link e envie para ${name} pelo app que preferir. Vale por ${days} dias e só pode ser usado uma vez.`,
+    linkLabel: 'Link do convite',
+    copy: 'Copiar link',
+    copied: 'Link copiado',
+    copiedSnack: (name: string) => `Link copiado. Cole na conversa com ${name}.`,
+    copyFailed: 'Não foi possível copiar. Selecione o link e copie manualmente.',
+    linkTitle: 'Compartilhar convite de vínculo',
+  },
   adult: {
     editName: 'Editar nome',
     leave: 'Sair da família',
@@ -24,6 +36,7 @@ export const PT_BR = {
     leaveTitle: (family: string) => `Sair da ${family}?`,
   },
   dependent: {
+    cancelLinkTitle: 'Cancelar o convite de vínculo?',
     unlinkTitle: (name: string) => `Desvincular a conta de ${name}?`,
     convertTitle: (name: string) => `Converter ${name} em perfil adulto?`,
     convertConfirm: 'Converter em adulto',
@@ -296,6 +309,8 @@ export const PT_BR = {
         day: 'Nada registrado hoje.',
       },
       notSynced: 'Não sincronizado',
+      people: (count: number) => `${count} pessoas`,
+      peopleOne: '1 pessoa',
       howTo: 'Como fazer',
       record: 'Recorde',
       pending: 'Não registrado',
@@ -348,7 +363,7 @@ export const PT_BR = {
       allDone: 'Todas as séries feitas',
       expand: 'Mostrar o painel do treino',
       bodyweight: 'Peso do corpo',
-      limit: (max: string) => `A carga vai até ${max} kg. Nada foi registrado.`,
+      limit: (max: string) => `A carga vai até ${max}. Nada foi registrado.`,
       undone: 'Desfeita',
     },
     inputShort: 'Mensagem',
@@ -392,15 +407,29 @@ export const PT_BR = {
     replaceWeekTitle: (range: string) => `Substituir o cardápio de ${range}?`,
     replace: 'Substituir',
   },
+  shopping: {
+    clear: 'Limpar comprados',
+  },
+  health: {
+    unitLb: 'lb',
+    durationMinutes: (minutes: number) => `${minutes} min`,
+  },
   exercises: {
+    metric1rm: '1RM estimado',
+    metricHeaviest: 'Maior carga',
+    recordMostReps: 'Mais repetições',
+    recordVolume: 'Maior volume',
     createTitle: 'Novo exercício da família',
     editTitle: 'Editar exercício',
     deleteTitle: (name: string) => `Excluir “${name}”?`,
   },
   workouts: {
     newWorkout: 'Novo treino',
+    freeWorkout: 'Treino livre',
     editTitle: 'Editar treino',
     activeWorkoutPlan: 'Plano de treino ativo',
+    countExercises: (count: number) => `${count} exercícios`,
+    countExercisesOne: (count: number) => `${count} exercício`,
     copyTitle: (plan: string) => `Copiar “${plan}” para…`,
     copy: 'Copiar',
     deleteTitle: (name: string) => `Excluir “${name}”?`,
@@ -433,6 +462,7 @@ export type Texts = typeof PT_BR;
 
 export const EN_US: Texts = {
   common: {
+    close: 'Close',
     back: 'Back',
     loading: 'Loading…',
     loadError: "Couldn't load",
@@ -445,6 +475,17 @@ export const EN_US: Texts = {
     rename: 'Rename the family',
     addDependent: 'Add dependent',
   },
+  share: {
+    title: 'Share invite',
+    unknownLink: "Couldn't get this invite's link. Try again, or cancel the invite and create another.",
+    body: (name: string, days: number) => `Copy the link and send it to ${name} with the app you prefer. It's valid for ${days} days and can be used only once.`,
+    linkLabel: 'Invite link',
+    copy: 'Copy link',
+    copied: 'Link copied',
+    copiedSnack: (name: string) => `Link copied. Paste it in your chat with ${name}.`,
+    copyFailed: "Couldn't copy. Select the link and copy it by hand.",
+    linkTitle: 'Share link invite',
+  },
   adult: {
     editName: 'Edit name',
     leave: 'Leave family',
@@ -454,6 +495,7 @@ export const EN_US: Texts = {
     leaveTitle: (family: string) => `Leave ${family}?`,
   },
   dependent: {
+    cancelLinkTitle: 'Cancel the link invite?',
     unlinkTitle: (name: string) => `Unlink ${name}'s account?`,
     convertTitle: (name: string) => `Convert ${name} to an adult profile?`,
     convertConfirm: 'Convert to adult',
@@ -726,6 +768,8 @@ export const EN_US: Texts = {
         day: 'Nothing logged today.',
       },
       notSynced: 'Not synced',
+      people: (count: number) => `${count} people`,
+      peopleOne: '1 person',
       howTo: 'How to do it',
       record: 'Record',
       pending: 'Not logged',
@@ -778,7 +822,7 @@ export const EN_US: Texts = {
       allDone: 'All sets done',
       expand: 'Show the workout panel',
       bodyweight: 'Bodyweight',
-      limit: (max: string) => `Weight goes up to ${max} kg. Nothing was logged.`,
+      limit: (max: string) => `Weight goes up to ${max}. Nothing was logged.`,
       undone: 'Undone',
     },
     inputShort: 'Message',
@@ -822,15 +866,29 @@ export const EN_US: Texts = {
     replaceWeekTitle: (range: string) => `Replace the menu of ${range}?`,
     replace: 'Replace',
   },
+  shopping: {
+    clear: 'Clear bought',
+  },
+  health: {
+    unitLb: 'lb',
+    durationMinutes: (minutes: number) => `${minutes} min`,
+  },
   exercises: {
+    metric1rm: 'Estimated 1RM',
+    metricHeaviest: 'Heaviest weight',
+    recordMostReps: 'Most reps',
+    recordVolume: 'Highest volume',
     createTitle: 'New family exercise',
     editTitle: 'Edit exercise',
     deleteTitle: (name: string) => `Delete “${name}”?`,
   },
   workouts: {
     newWorkout: 'New workout',
+    freeWorkout: 'Empty workout',
     editTitle: 'Edit workout',
     activeWorkoutPlan: 'Active workout plan',
+    countExercises: (count: number) => `${count} exercises`,
+    countExercisesOne: (count: number) => `${count} exercise`,
     copyTitle: (plan: string) => `Copy “${plan}” to…`,
     copy: 'Copy',
     deleteTitle: (name: string) => `Delete “${name}”?`,

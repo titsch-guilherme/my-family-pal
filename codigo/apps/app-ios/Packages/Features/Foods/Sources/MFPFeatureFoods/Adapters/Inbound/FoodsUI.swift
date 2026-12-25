@@ -115,44 +115,41 @@ struct FoodsDock: View {
     }
 }
 
-/// The first load (RN-APP-DADOS-007, DAD-01): after 300 ms, the shape of the screen's content with the Skeleton, as the
-/// table "Esqueleto por tela" of the 00 asks for the 02: the diary's summary block and four groups of lines, the list's
-/// lines, and the detail's title, nutrients block and lines.
+/// First load of a food screen: nothing for 300 ms, then the skeleton of its own content (RF-APP-DADOS-001 C02 to C04,
+/// RN-APP-DADOS-007). `what` names it for VoiceOver.
 struct FoodsLoading: View {
-    enum Shape { case diary, list, detail }
-    var shape: Shape = .detail
+    var shape: FoodsSkeleton.Shape = .list
+    var what: String = T.foodsTitle
+    var body: some View {
+        MfpFirstLoad { FoodsSkeleton(shape: shape, label: T.shellLoadingModule(what)) }
+    }
+}
+
+/// `list`: the rows of foods; `item`: the panel, the title and its lines; `day`: the day's summary and the meals.
+struct FoodsSkeleton: View {
+    enum Shape { case list, item, day }
+    let shape: Shape
+    let label: String
 
     var body: some View {
-        MfpFirstLoad {
-            MfpSkeleton(label: T.commonLoading) {
-                switch shape {
-                case .diary:
-                    MfpSkeletonShapeView(.block)
-                    ForEach(0..<4, id: \.self) { _ in
-                        VStack(alignment: .leading, spacing: MfpSpace.s2) {
-                            MfpSkeletonShapeView(.title)
-                            MfpSkeletonShapeView(.text)
-                            MfpSkeletonShapeView(.textSmall)
-                        }
-                        .padding(.vertical, MfpSpace.s2)
-                    }
-                case .list:
-                    ForEach(0..<6, id: \.self) { _ in line }
-                case .detail:
-                    MfpSkeletonShapeView(.title)
-                    MfpSkeletonShapeView(.block)
-                    ForEach(0..<4, id: \.self) { _ in line }
-                }
+        switch shape {
+        case .list: MfpSkeleton(label: label) { ForEach(0..<5, id: \.self) { _ in MfpSkeletonCard() } }
+        case .item: MfpSkeletonDetail(label: label)
+        case .day:
+            MfpSkeleton(label: label) {
+                MfpSkeletonShapeView(.block, height: 180)
+                ForEach(0..<4, id: \.self) { _ in MfpSkeletonCard() }
             }
         }
     }
+}
 
-    private var line: some View {
-        VStack(alignment: .leading, spacing: MfpSpace.s2) {
-            MfpSkeletonShapeView(.text)
-            MfpSkeletonShapeView(.textSmall)
-        }
-        .padding(.vertical, MfpSpace.s2)
+/// An action in progress over content already on screen (the lookup of a scanned code).
+struct FoodsWorking: View {
+    var body: some View {
+        ProgressView().controlSize(.large).tint(MfpColor.actionPrimaryBg)
+            .frame(maxWidth: .infinity).padding(.vertical, 48)
+            .accessibilityLabel(T.commonLoading)
     }
 }
 

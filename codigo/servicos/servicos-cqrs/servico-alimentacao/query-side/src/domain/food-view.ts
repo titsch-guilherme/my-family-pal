@@ -1,8 +1,15 @@
 // Read views of the food catalog (QRY-SearchFoods, QRY-GetFood, QRY-LookupFoodByBarcode). The shapes mirror the
 // write model of the command side (family foods) and the base catalog items, as stored.
 
+import { ingredientLines, type RecipeRecord } from './recipe-view.ts';
+import { authorOf } from './team.ts';
+
 export type FoodState = 'solid' | 'liquid';
 export type Source = 'base' | 'family';
+/** Where the data of a base item came from (ADR-0046): the detail credits it, and so does the family's copy. */
+export type DataSource = 'usda' | 'open-food-facts';
+/** Id of a branded product of Open Food Facts: this and its 14-digit code (RN-ALI-ALIMENTO-022). */
+export const BRANDED_PREFIX = 'off-';
 /** Language of the names of base items (ADR-0075 option D), as in GetExercise. */
 export type Locale = 'pt-BR' | 'en-US';
 
@@ -46,12 +53,21 @@ export interface BaseFoodView extends FoodValues {
 export const nameIn = (food: FoodValues & { readonly names?: BaseFoodView['names'] }, locale: Locale | undefined): string =>
   (locale === 'pt-BR' ? food.names?.['pt-BR'] : undefined) ?? food.name;
 
+/** What a composite food is made of (RN-ALI-ALIMENTO-020); its default measure is the serving. */
+export interface Composition {
+  readonly servingName: string;
+  readonly servingMeasureId: string;
+  readonly ingredients: RecipeRecord['ingredients'];
+  readonly partialNutrients: ReadonlyArray<string>;
+}
+
 export interface FamilyFoodView extends FoodValues {
   readonly familyId: string;
   readonly fromBaseFoodId: string | null;
   readonly createdBy: string;
   readonly createdAt: string;
   readonly version: number;
+  readonly composition?: Composition;
 }
 
 export const MIN_SEARCH_LENGTH = 2;
@@ -94,7 +110,7 @@ export function calorieSplit(per: Macros): { carbs: number; protein: number; fat
 export const defaultMeasureOf = (food: FoodValues): Measure | undefined =>
   food.measures.find((m) => m.measureId === food.defaultMeasureId);
 
-const scale = (per100: Macros, amount: number): Macros => ({
+export const scale = (per100: Macros, amount: number): Macros => ({
   kcal: round1((per100.kcal * amount) / 100),
   proteinG: round1((per100.proteinG * amount) / 100),
   carbsG: round1((per100.carbsG * amount) / 100),
@@ -126,11 +142,24 @@ function nutrientsFor(per100: Readonly<Record<string, number>> | undefined, amou
   return { nutrients: Object.fromEntries(entries.map(([id, value]) => [id, round2((value * amount) / 100)])) };
 }
 
+const compositionOf = ({ servingName, servingMeasureId, ingredients, partialNutrients }: Composition, food: FoodValues) => ({
+  servingName,
+  servingAmount: food.measures.find((m) => m.measureId === servingMeasureId)!.baseAmount,
+  ingredients: ingredientLines(ingredients),
+  partialNutrients: [...partialNutrients],
+});
+
+/** The source by the id of the base item, which a copy keeps for good, even edited (RN-ALI-ALIMENTO-022 f). */
+export const dataSourceOf = (baseFoodId: string | null): DataSource | undefined =>
+  baseFoodId?.startsWith(BRANDED_PREFIX) ? 'open-food-facts' : baseFoodId?.startsWith('usda-') ? 'usda' : undefined;
+
 /** QRY-GetFood. */
 export function foodDetail(food: FoodValues, source: Source, menuMeals: ReadonlyArray<string>, family?: FamilyFoodView, locale?: Locale) {
+  const dataSource = dataSourceOf(family ? family.fromBaseFoodId : food.foodId);
   return {
     foodId: food.foodId,
     source,
+    ...(dataSource ? { dataSource } : {}),
     name: nameIn(food, locale),
     brand: food.brand,
     state: food.state,
@@ -145,7 +174,8 @@ export function foodDetail(food: FoodValues, source: Source, menuMeals: Readonly
     verified: food.verified,
     barcode: food.barcode,
     menuMeals: [...menuMeals],
-    ...(family ? { createdBy: family.createdBy, createdAt: family.createdAt } : {}),
+    ...(family ? { createdBy: authorOf(family.createdBy), createdAt: family.createdAt } : {}),
+    ...(family?.composition ? { composition: compositionOf(family.composition, family) } : {}),
   };
 }
 

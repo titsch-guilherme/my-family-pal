@@ -1,10 +1,7 @@
-import type { OperatorRole } from '../domain/contract.ts';
-
-/** The person behind the client, from their access token. */
+/** The person behind the client, from their access token. Their roles are not here: only the management API knows them. */
 export interface Operator {
   readonly id: string;
   readonly clientId: string;
-  readonly roles: readonly OperatorRole[];
   /** Forwarded to the management API only, which decides everything again (RN-BKO-MCP-003). */
   readonly accessToken: string;
 }
