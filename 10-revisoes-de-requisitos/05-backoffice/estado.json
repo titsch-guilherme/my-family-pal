@@ -2485,6 +2485,20 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "6bb4d88ee2f47abd"
+        },
+        {
+          "rodada": "2026-12-24-r13",
+          "data": "2026-12-25",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-003: vale o RF aprovado (RF-BKO-MCP-007, r51)",
+          "divergencias": [
+            "DIV-1462"
+          ],
+          "hash": "6bb4d88ee2f47abd",
+          "hash_anterior": "6bb4d88ee2f47abd",
+          "feedback": "correção mecânica (DEC-003: vale o RF aprovado (RF-BKO-MCP-007, r51)); DIV-1462"
         }
       ],
       "decisao": "aprovado",
@@ -2497,7 +2511,7 @@
         "RF-BKO-ACESSO-006": "61d56dd08e95457f",
         "RF-BKO-ACESSO-007": "2057be0c627a7431",
         "RF-BKO-ACESSO-008": "8906e5e0a2f3d646",
-        "RF-BKO-MCP-007": "0525737c5ad81810"
+        "RF-BKO-MCP-007": "a26bacbf9a7f5054"
       }
     },
     "TELA:backoffice/Trilha": {

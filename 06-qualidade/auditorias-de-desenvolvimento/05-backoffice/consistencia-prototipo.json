@@ -1,8 +1,8 @@
 {
   "modulo": "05-backoffice",
-  "sha": "09b8ac1604",
-  "base": "31c97d97cde588839865d13114466077b6aa8b78",
-  "gerado_em": "2026-12-24T20:26:25",
+  "sha": "3bbbae168",
+  "base": "d619c775c73dbc16a3012a0d9327dfaf9497fa4f",
+  "gerado_em": "2026-12-25T00:18:05",
   "telas": {
     "Busca": {
       "hash": "9b8e191e457bf4fb",
@@ -208,6 +208,40 @@
       },
       "mudou": {}
     },
+    "MinhaConta": {
+      "hash": "9b28b985ce3a0902",
+      "por_tamanho": {
+        "compact": {
+          "nav": "rail",
+          "paineis": 1,
+          "grade": 1,
+          "dock": "",
+          "estados_diferentes": 0
+        },
+        "medium": {
+          "nav": "rail",
+          "paineis": 1,
+          "grade": 1,
+          "dock": "",
+          "estados_diferentes": 0
+        },
+        "expanded": {
+          "nav": "rail",
+          "paineis": 1,
+          "grade": 1,
+          "dock": "",
+          "estados_diferentes": 0
+        },
+        "large": {
+          "nav": "gaveta",
+          "paineis": 1,
+          "grade": 1,
+          "dock": "",
+          "estados_diferentes": 0
+        }
+      },
+      "mudou": {}
+    },
     "Operadores": {
       "hash": "0fde62b8e6c4bebc",
       "por_tamanho": {
@@ -274,26 +308,7 @@
           "estados_diferentes": 0
         }
       },
-      "mudou": {
-        "lista": [
-          "compact",
-          "medium",
-          "expanded",
-          "large"
-        ],
-        "filtrada": [
-          "expanded",
-          "large",
-          "compact",
-          "medium"
-        ],
-        "exportar": [
-          "compact",
-          "medium",
-          "expanded",
-          "large"
-        ]
-      }
+      "mudou": {}
     },
     "UsoDoAssistente": {
       "hash": "4892b37f44466918",
@@ -330,74 +345,15 @@
       "mudou": {}
     }
   },
-  "escopo": {
-    "Trilha": {
-      "rfs": [
-        "RF-BKO-AUDIT-001",
-        "RF-BKO-AUDIT-002",
-        "RF-BKO-AUDIT-003"
-      ],
-      "capacidades": [
-        "trilha-de-auditoria"
-      ],
-      "telas_sem_mudanca": []
-    }
-  },
-  "achados": [
-    {
-      "checagem": "parcial",
-      "tela": "Trilha",
-      "detalhe": "`mfp-badge` \"web\": 3× → 1×, ou com outra forma em Trilha: filtrada@compact, filtrada@expanded, filtrada@large, filtrada@medium; continua como era em Trilha: proprias@compact, proprias@expanded, proprias@large, proprias@medium",
-      "onde": [
-        "Trilha:proprias@compact",
-        "Trilha:proprias@expanded",
-        "Trilha:proprias@large",
-        "Trilha:proprias@medium"
-      ],
-      "ocorrencias": 4,
-      "bloqueia": false
-    },
-    {
-      "checagem": "parcial",
-      "tela": "Trilha",
-      "detalhe": "`mfp-button` \"Revelou dados sensíveis\": saiu em Trilha: filtrada@compact, filtrada@expanded, filtrada@large, filtrada@medium; continua como era em Trilha: exportar@compact, exportar@expanded, exportar@large, exportar@medium, lista@compact, lista@expanded (+6)",
-      "onde": [
-        "Trilha:exportar@compact",
-        "Trilha:exportar@expanded",
-        "Trilha:exportar@large",
-        "Trilha:exportar@medium",
-        "Trilha:lista@compact",
-        "Trilha:lista@expanded",
-        "Trilha:lista@large",
-        "Trilha:lista@medium",
-        "Trilha:proprias@compact",
-        "Trilha:proprias@expanded",
-        "Trilha:proprias@large",
-        "Trilha:proprias@medium"
-      ],
-      "ocorrencias": 12,
-      "bloqueia": false
-    },
-    {
-      "checagem": "parcial",
-      "tela": "Trilha",
-      "detalhe": "`mfp-button` \"Removeu membro\": largura/posição/fonte (2, 8, 14) → (1, 8, 14) (vigésimos da tela, px) em Trilha: filtrada@large; continua como era em Trilha: exportar@large, lista@large, proprias@large",
-      "onde": [
-        "Trilha:exportar@large",
-        "Trilha:lista@large",
-        "Trilha:proprias@large"
-      ],
-      "ocorrencias": 3,
-      "bloqueia": false
-    }
-  ],
+  "escopo": {},
+  "achados": [],
   "aceitos": [],
   "resumo": {
-    "telas": 9,
-    "celulas": 400,
-    "telas_mudadas": 1,
+    "telas": 10,
+    "celulas": 420,
+    "telas_mudadas": 0,
     "bloqueios": 0,
-    "conferir": 3,
+    "conferir": 0,
     "aceitos": 0
   }
 }
