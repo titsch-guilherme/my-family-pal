@@ -7589,6 +7589,12 @@
         "em": "2026-12-25T02:54:24",
         "confirmado_por": "Guilherme, thread Implementar o servidor MCP do backoffice, 2026-12-25 02:53 UTC"
       }
+    },
+    {
+      "rodada": "2026-12-25-r23",
+      "gerada_em": "2026-12-25T06:22:28",
+      "itens": 196,
+      "registrada_em": null
     }
   ],
   "auditorias": [
