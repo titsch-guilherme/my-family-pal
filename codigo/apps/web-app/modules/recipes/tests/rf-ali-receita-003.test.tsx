@@ -23,7 +23,7 @@ describe('RF-ALI-RECEITA-003 Criar receita', () => {
       name: 'Panqueca de banana e aveia',
       servings: 3,
       meals: ['breakfast', 'afternoon_snack', 'late_snack'],
-      ingredients: [{ foodId: 'alimento-banana', measureId: 'gram', quantity: 240 }],
+      ingredients: [{ foodId: 'alimento-banana', measureId: 'gram', quantity: 240, flexible: false }],
       prepMinutes: 20,
     });
     await screen.findByRole('heading', { name: 'Panqueca de banana e aveia', level: 1 });

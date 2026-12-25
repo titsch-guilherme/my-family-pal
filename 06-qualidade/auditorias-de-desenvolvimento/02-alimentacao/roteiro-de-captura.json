@@ -4041,6 +4041,33 @@
    "como_chegar": "Receitas, estado `detalhe` do protótipo: Receita: ingredientes, valores e nutrientes por porção"
   },
   {
+   "id": "receitas-detalhe-flexivel",
+   "tela": "Receitas",
+   "estado": "detalheFlexivel",
+   "rfs": [
+    "RF-ALI-RECEITA-012"
+   ],
+   "criterios": [
+    "C01"
+   ],
+   "descricao": "Receita com o selo nos ingredientes flexíveis",
+   "plataformas": [
+    "web",
+    "and",
+    "ios"
+   ],
+   "web": {
+    "rota": "recipes/receita-frango-ao-curry-com-arroz?persona=flexivel",
+    "tamanhos": [
+     "compact",
+     "medium",
+     "expanded",
+     "large"
+    ]
+   },
+   "como_chegar": "Receitas, estado `detalheFlexivel` do protótipo: Receita com o selo nos ingredientes flexíveis"
+  },
+  {
    "id": "receitas-acoes",
    "tela": "Receitas",
    "estado": "acoes",
@@ -4083,9 +4110,27 @@
    ],
    "descricao": "Dependente com conta vinculada vê a receita e as ações, sem editar nem excluir",
    "plataformas": [
+    "web",
     "and"
    ],
-   "como_chegar": "Receitas, estado `acoes` do protótipo: Lia entra com a própria conta; a folha não tem \"Editar\" nem \"Excluir\""
+   "web": {
+    "rota": "recipes/receita-frango-ao-curry-com-arroz?persona=dependente",
+    "passos": [
+     {
+      "clicar": "Mais ações"
+     }
+    ],
+    "tamanhos": [
+     "compact",
+     "medium",
+     "expanded",
+     "large"
+    ]
+   },
+   "so_evidencia": [
+    "web"
+   ],
+   "como_chegar": "Receitas, estado `acoes` do protótipo: Lia entra com a própria conta; a folha não tem \"Editar\" nem \"Excluir\". O protótipo só desenha as ações do adulto: no web a captura é só evidência do cenário"
   },
   {
    "id": "receitas-criar",
@@ -4120,10 +4165,12 @@
    "tela": "Receitas",
    "estado": "ingrediente",
    "rfs": [
-    "RF-ALI-RECEITA-008"
+    "RF-ALI-RECEITA-008",
+    "RF-ALI-RECEITA-012"
    ],
    "criterios": [
-    "C01"
+    "RF-ALI-RECEITA-008:C01",
+    "RF-ALI-RECEITA-012:C02"
    ],
    "descricao": "Ingrediente numa medida do alimento",
    "plataformas": [
@@ -4172,6 +4219,67 @@
     ]
    },
    "como_chegar": "Receitas, estado `ingrediente` do protótipo: Ingrediente numa medida do alimento"
+  },
+  {
+   "id": "receitas-ingrediente-flexivel",
+   "tela": "Receitas",
+   "estado": "ingredienteFlexivel",
+   "rfs": [
+    "RF-ALI-RECEITA-012"
+   ],
+   "criterios": [
+    "C01"
+   ],
+   "descricao": "Ingrediente marcado como flexível",
+   "plataformas": [
+    "web",
+    "and",
+    "ios"
+   ],
+   "web": {
+    "rota": "recipes/new",
+    "passos": [
+     {
+      "clicar": "Adicionar ingrediente"
+     },
+     {
+      "preencher": {
+       "campo": "Buscar alimento",
+       "valor": "arroz"
+      }
+     },
+     {
+      "pausa": 600
+     },
+     {
+      "clicar": {
+       "texto": "Arroz branco cru",
+       "exato": true
+      }
+     },
+     {
+      "preencher": {
+       "campo": "Quanto?",
+       "valor": "1"
+      }
+     },
+     {
+      "marcar": "Quantidade flexível"
+     },
+     {
+      "clicar": {
+       "texto": "185 g = 670 kcal"
+      }
+     }
+    ],
+    "tamanhos": [
+     "compact",
+     "medium",
+     "expanded",
+     "large"
+    ]
+   },
+   "como_chegar": "Receitas, estado `ingredienteFlexivel` do protótipo: Ingrediente marcado como flexível"
   },
   {
    "id": "receitas-ingrediente-medidas",
