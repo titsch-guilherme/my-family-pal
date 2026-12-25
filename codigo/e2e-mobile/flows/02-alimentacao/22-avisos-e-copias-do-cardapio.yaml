@@ -291,9 +291,9 @@ onFlowComplete:
     env:
       DIA: "6"
 - scrollUntilVisible:
-    element: "Prot\\. \\d+%.*"
+    element: "(Atendido )?Prot\\. \\d+%.*"
     direction: DOWN
-- copyTextFrom: "Prot\\. \\d+%.*"
+- copyTextFrom: "(Atendido )?Prot\\. \\d+%.*"
 - evalScript: ${output.cobertura = maestro.copiedText}
 - runFlow:
     file: ../../subflows/abrir-dia-do-cardapio.yaml
@@ -348,9 +348,9 @@ onFlowComplete:
     notVisible: "${output.cobertura}"
     timeout: 20000
 - scrollUntilVisible:
-    element: "Prot\\. \\d+%.*"
+    element: "(Atendido )?Prot\\. \\d+%.*"
     direction: DOWN
-- copyTextFrom: "Prot\\. \\d+%.*"
+- copyTextFrom: "(Atendido )?Prot\\. \\d+%.*"
 - assertTrue: ${maestro.copiedText != output.cobertura}
 - runFlow: ../../subflows/ajustar-ultima-refeicao.yaml
 - assertVisible: "Frango grelhado"

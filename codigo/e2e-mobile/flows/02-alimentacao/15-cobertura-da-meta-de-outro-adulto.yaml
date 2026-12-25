@@ -154,13 +154,13 @@ onFlowComplete:
     visible: "\\d+ (de \\S+ )?(a \\d+ )?de .* · aprovado"
     timeout: 30000
 - scrollUntilVisible:
-    element: "Prot\\. \\d+%.*"
+    element: "(Atendido )?Prot\\. \\d+%.*"
     direction: DOWN
     centerElement: true
 - assertVisible: "Marina Teste"
 - assertVisible: "\\d+% da meta"
 - assertVisible:
-    text: "Prot\\. \\d+% · Carb\\. \\d+% · Gord\\. \\d+%"
+    text: "(Atendido )?Prot\\. \\d+% · (Atendido )?Carb\\. \\d+% · (Atendido )?Gord\\. \\d+%"
     below: "Marina Teste"
 - takeScreenshot: ${PLAT}-e2e-02-15-cobertura-da-marina
 

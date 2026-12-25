@@ -171,9 +171,9 @@ onFlowComplete:
     element: "Semana anterior"
     direction: UP
 - scrollUntilVisible:
-    element: "Prot\\. \\d+%.*"
+    element: "(Atendido )?Prot\\. \\d+%.*"
     direction: DOWN
-- copyTextFrom: "Prot\\. \\d+%.*"
+- copyTextFrom: "(Atendido )?Prot\\. \\d+%.*"
 - evalScript: ${output.cobertura = maestro.copiedText}
 
 # Remover a meta: a semana aprovada não muda (MACRO-005 C01, CARDAPIO-005 C01).

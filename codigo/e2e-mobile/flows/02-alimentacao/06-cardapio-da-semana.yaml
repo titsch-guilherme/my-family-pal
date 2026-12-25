@@ -257,7 +257,7 @@ onFlowComplete:
     direction: DOWN
 - assertVisible: ".*Cadastre mais receitas ou ajuste a meta\\."
 - scrollUntilVisible:
-    element: "Prot\\. \\d+% · Carb\\. \\d+%"
+    element: "(Atendido )?Prot\\. \\d+% · (Atendido )?Carb\\. \\d+%"
     direction: DOWN
 
 # Cada dia tem as quatro refeições, com receita da categoria certa.
@@ -352,9 +352,9 @@ onFlowComplete:
     element: "Cobertura das metas hoje"
     direction: DOWN
 - scrollUntilVisible:
-    element: "Prot\\. \\d+% · Carb\\. \\d+%"
+    element: "(Atendido )?Prot\\. \\d+% · (Atendido )?Carb\\. \\d+%"
     direction: DOWN
-- copyTextFrom: "Prot\\. \\d+% · Carb\\. \\d+%"
+- copyTextFrom: "(Atendido )?Prot\\. \\d+% · (Atendido )?Carb\\. \\d+%"
 - evalScript: ${output.cobertura = maestro.copiedText}
 - runFlow: ../../subflows/ajustar-ultima-refeicao.yaml
 - scrollUntilVisible:
@@ -389,15 +389,15 @@ onFlowComplete:
     element: "Semana anterior"
     direction: UP
 - scrollUntilVisible:
-    element: "Prot\\. \\d+% · Carb\\. \\d+%"
+    element: "(Atendido )?Prot\\. \\d+% · (Atendido )?Carb\\. \\d+%"
     direction: DOWN
 - extendedWaitUntil:
     notVisible: "${output.cobertura}"
     timeout: 20000
 - scrollUntilVisible:
-    element: "Prot\\. \\d+% · Carb\\. \\d+%"
+    element: "(Atendido )?Prot\\. \\d+% · (Atendido )?Carb\\. \\d+%"
     direction: DOWN
-- copyTextFrom: "Prot\\. \\d+% · Carb\\. \\d+%"
+- copyTextFrom: "(Atendido )?Prot\\. \\d+% · (Atendido )?Carb\\. \\d+%"
 - evalScript: ${output.cobertura = maestro.copiedText}
 - runFlow: ../../subflows/ajustar-ultima-refeicao.yaml
 - assertVisible: "${output.outra}"
@@ -423,7 +423,7 @@ onFlowComplete:
     element: "Semana anterior"
     direction: UP
 - scrollUntilVisible:
-    element: "Prot\\. \\d+% · Carb\\. \\d+%"
+    element: "(Atendido )?Prot\\. \\d+% · (Atendido )?Carb\\. \\d+%"
     direction: DOWN
 - extendedWaitUntil:
     notVisible: "${output.cobertura}"
@@ -525,7 +525,7 @@ onFlowComplete:
       LANCHE: "(Iogurte com aveia|Pasta de amendoim)"
       JANTAR: "${output.outra}"
 - scrollUntilVisible:
-    element: "Prot\\. \\d+% · Carb\\. \\d+%"
+    element: "(Atendido )?Prot\\. \\d+% · (Atendido )?Carb\\. \\d+%"
     direction: UP
 - scrollUntilVisible:
     element: "Semana anterior"

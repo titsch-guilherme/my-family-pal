@@ -111,17 +111,17 @@ onFlowComplete:
     direction: UP
     timeout: 60000
 - scrollUntilVisible:
-    element: "Prot\\. \\d+%.*"
+    element: "(Atendido )?Prot\\. \\d+%.*"
     direction: DOWN
     timeout: 60000
-- copyTextFrom: "Prot\\. \\d+%.*"
+- copyTextFrom: "(Atendido )?Prot\\. \\d+%.*"
 - evalScript: ${output.coberturaAntes = maestro.copiedText}
 - runFlow:
     file: ../../subflows/mudar-proteina-da-meta.yaml
     env:
       PROTEINA: "170"
 - scrollUntilVisible:
-    element: "Prot\\. \\d+%.*"
+    element: "(Atendido )?Prot\\. \\d+%.*"
     direction: DOWN
     timeout: 60000
 # A leitura do serviço atrasa o comando: sai do Cardápio e volta até ele trazer a cobertura nova.
@@ -143,11 +143,11 @@ onFlowComplete:
           visible: "\\d+ (de \\S+ )?(a \\d+ )?de .* · (rascunho|aprovado)"
           timeout: 20000
       - scrollUntilVisible:
-          element: "Prot\\. \\d+%.*"
+          element: "(Atendido )?Prot\\. \\d+%.*"
           direction: DOWN
           timeout: 60000
 - assertNotVisible: ${output.coberturaAntes}
-- copyTextFrom: "Prot\\. \\d+%.*"
+- copyTextFrom: "(Atendido )?Prot\\. \\d+%.*"
 - evalScript: ${output.cobertura = maestro.copiedText}
 # O botão fica no aviso do rascunho, acima dos dias.
 - scrollUntilVisible:
