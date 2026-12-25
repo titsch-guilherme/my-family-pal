@@ -60,7 +60,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E2 | 2026-12-24 | `c092a720e` | Local (Vitest, Chromium) | passou | PR titsch-guilherme/my-family-pal#500; relatório do `gate` do PR |
 | E3 | 2026-12-24 | `9f130ba04` | Local (Vitest, Chromium) | passou | PR titsch-guilherme/my-family-pal#500; relatório do `gate` do PR |
 | E4 | 2026-12-24 | `15b528f42` | dev | passou | PR titsch-guilherme/my-family-pal#569; jornada web 09/01 no app publicado (`a8d977a3c`) |
-| E5 | 2026-12-25 | `61663e4c1` | Local (Vitest, Chromium, nuvem) | passou | PR titsch-guilherme/my-family-pal#PRNUM; deslizar para trás volta uma página só no Chrome com toque (DIV-2017), conferido em 1280, 820 e 390 px: onboarding 21, web-onboarding 35, shell 156, ui-web 135, teclado 16 |
+| E5 | 2026-12-25 | `61663e4c1` | Local (Vitest, Chromium, nuvem) | passou | PR titsch-guilherme/my-family-pal#771; deslizar para trás volta uma página só no Chrome com toque (DIV-2017), conferido em 1280, 820 e 390 px: onboarding 21, web-onboarding 35, shell 156, ui-web 135, teclado 16 |
 
 ## 3. RNF verificados junto
 
