@@ -23597,14 +23597,14 @@
       "ssim": 0.9975,
       "layout": 1,
       "cor": 0.9946,
-      "conteudo": 0.6103,
+      "conteudo": 0.6105,
       "aderencia": 0.9977,
       "deslocamento": 0,
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "00dcfc118",
-      "comparado_em": "2026-12-25T00:38:10"
+      "sha": "d0bde4fb0",
+      "comparado_em": "2026-12-25T17:39:27"
     },
     {
       "arquivo": "web-biblioteca-exercicios-detalhe-video-compact.png",

@@ -21644,9 +21644,9 @@
       "tema": "claro",
       "descricao": "Detalhe do exercício; base pode ser duplicado como exercício da família",
       "roteiro": "biblioteca-exercicios-detalhe",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 5087)",
-      "sha": "00dcfc118",
-      "capturado_em": "2026-12-25T00:34:20",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 2301)",
+      "sha": "d0bde4fb0",
+      "capturado_em": "2026-12-25T17:39:24",
       "origem": "playwright"
     },
     {
