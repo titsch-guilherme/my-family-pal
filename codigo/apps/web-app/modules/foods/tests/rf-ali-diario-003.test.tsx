@@ -61,7 +61,8 @@ describe('RF-ALI-DIARIO-003 Registrar um alimento numa refeição', () => {
     await click('Salvar');
     await screen.findByRole('heading', { name: 'Adicionar alimento' });
     expect(screen.getByText(/almoço/i, { selector: '.mfp-top-bar__overline' })).toBeTruthy();
-    expect(((await screen.findByRole('searchbox')) as HTMLInputElement).value).toBe('Granola da vó');
+    // The search takes the name once the new food is read.
+    await waitFor(() => expect((screen.getByRole('searchbox') as HTMLInputElement).value).toBe('Granola da vó'));
     expect(await screen.findByRole('button', { name: /^Granola da vó / })).toBeTruthy();
   });
 
