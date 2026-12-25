@@ -225,6 +225,9 @@ class ExerciseDetailViewModel @Inject constructor(private val exercises: Exercis
     val effect = effects.receiveAsFlow()
     /** Workouts that would lose the exercise (delete dialog), or null when the dialog is closed. */
     val deleting = MutableStateFlow<Int?>(null)
+    private val countFailures = Channel<Unit>(Channel.BUFFERED)
+    /** The workouts could not be counted: the dialog stays closed, since "em nenhum treino" would be a guess (DIV-2019). */
+    val countFailed = countFailures.receiveAsFlow()
     private var memberId: String? = null
 
     fun load(exerciseId: String, memberId: String?) {
@@ -246,7 +249,12 @@ class ExerciseDetailViewModel @Inject constructor(private val exercises: Exercis
 
     fun askDelete() {
         val id = ready?.exercise?.id ?: return
-        viewModelScope.launch { deleting.value = (exercises.workoutsUsing(id) as? MfpResult.Success)?.value ?: 0 }
+        viewModelScope.launch {
+            when (val using = exercises.workoutsUsing(id)) {
+                is MfpResult.Success -> deleting.value = using.value
+                is MfpResult.Failure -> countFailures.send(Unit)
+            }
+        }
     }
 
     fun dismissDelete() { deleting.value = null }
