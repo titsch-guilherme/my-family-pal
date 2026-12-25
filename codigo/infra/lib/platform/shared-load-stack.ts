@@ -2,12 +2,18 @@
 // that publishes them. The files are reference data of public sources, without any personal data. The manifest in git has
 // the key and the SHA-256 of each file, and the environments refuse a file that does not match.
 import { Duration, RemovalPolicy, Stack, Validations, type StackProps } from 'aws-cdk-lib';
+import * as cloudwatch from 'aws-cdk-lib/aws-cloudwatch';
+import { SnsAction } from 'aws-cdk-lib/aws-cloudwatch-actions';
 import * as iam from 'aws-cdk-lib/aws-iam';
 import * as s3 from 'aws-cdk-lib/aws-s3';
+import * as sns from 'aws-cdk-lib/aws-sns';
 import type { Construct } from 'constructs';
 import type { OrgConfig } from '../../envs/_org-schema.ts';
 import { GITHUB_OIDC_HOST } from '../baseline/ci-access.ts';
 import { loadBucketName } from './names.ts';
+
+/** ~2,000 downloads of the open copy, about US$ 9 of data transfer (DEC-1715). */
+const DOWNLOAD_ALARM_BYTES = 100e9;
 
 export class SharedLoadStack extends Stack {
   constructor(scope: Construct, id: string, config: OrgConfig, props: StackProps) {
@@ -21,6 +27,7 @@ export class SharedLoadStack extends Stack {
       enforceSSL: true,
       removalPolicy: RemovalPolicy.RETAIN,
       lifecycleRules: [{ abortIncompleteMultipartUploadAfter: Duration.days(7), noncurrentVersionExpiration: Duration.days(30) }],
+      metrics: [{ id: 'EntireBucket' }],
     });
     // Each account still says which of its roles may read (`lib/services/alimentacao-stack.ts`).
     bucket.addToResourcePolicy(
@@ -31,6 +38,37 @@ export class SharedLoadStack extends Stack {
         resources: [bucket.arnForObjects('*')],
       }),
     );
+
+    // Anyone may download the open copy (RN-IDF-SOBRE-009), and the limit of its route does not count bytes: an e-mail
+    // says when much more than usual left the bucket. It does not stop the downloads.
+    const alarms = new sns.Topic(this, 'Alarms', { topicName: 'mfp-shared-alarms', displayName: 'My Family Pal shared alarms', enforceSSL: true });
+    // `enforceSSL` writes a topic policy, which replaces the default one: without this, CloudWatch cannot publish.
+    alarms.addToResourcePolicy(
+      new iam.PolicyStatement({
+        sid: 'AlarmsPublish',
+        principals: [new iam.ServicePrincipal('cloudwatch.amazonaws.com')],
+        actions: ['sns:Publish'],
+        resources: [alarms.topicArn],
+        conditions: { StringEquals: { 'aws:SourceAccount': this.account } },
+      }),
+    );
+    // Not `EmailSubscription`: it puts the address in the logical id, which the diff comment of the pull request shows.
+    new sns.Subscription(this, 'AlarmsEmail', { topic: alarms, protocol: sns.SubscriptionProtocol.EMAIL, endpoint: config.billing.alertEmail });
+    new cloudwatch.Alarm(this, 'DownloadVolume', {
+      alarmName: 'mfp-shared-load-download-volume',
+      alarmDescription: 'More than 100 GB of the load bucket downloaded in a day: check who is downloading the open copy (DEC-1715).',
+      metric: new cloudwatch.Metric({
+        namespace: 'AWS/S3',
+        metricName: 'BytesDownloaded',
+        dimensionsMap: { BucketName: bucket.bucketName, FilterId: 'EntireBucket' },
+        statistic: 'Sum',
+        period: Duration.days(1),
+      }),
+      threshold: DOWNLOAD_ALARM_BYTES,
+      evaluationPeriods: 1,
+      comparisonOperator: cloudwatch.ComparisonOperator.GREATER_THAN_THRESHOLD,
+      treatMissingData: cloudwatch.TreatMissingData.NOT_BREACHING,
+    }).addAlarmAction(new SnsAction(alarms));
 
     // Only `publicar-carga.yml`, approved in the GitHub Environment of this account, and never to delete.
     const { owner, repo, ownerId, repoId } = config.github;
