@@ -203,7 +203,7 @@ onFlowComplete:
     direction: DOWN
 - tapOn: "Bananas, cruas"
 - extendedWaitUntil:
-    visible: "Quanto\\?"
+    visible: "Quanto\\?(, .+)?"
     timeout: 15000
 - runFlow:
     file: ../../subflows/trocar-quantidade.yaml
@@ -248,6 +248,7 @@ onFlowComplete:
 - extendedWaitUntil:
     visible: "Bananas, cruas registrado no café da manhã."
     timeout: 20000
+- runFlow: ../../subflows/ver-diario.yaml
 
 # Trocar a refeição antes de registrar: o item entra no lanche da tarde (DIARIO-003 C03).
 - extendedWaitUntil:
@@ -376,6 +377,7 @@ onFlowComplete:
 - extendedWaitUntil:
     visible: "Café na padaria registrado no almoço."
     timeout: 20000
+- runFlow: ../../subflows/ver-diario.yaml
 - extendedWaitUntil:
     visible: "Mais ações"
     timeout: 15000
@@ -530,6 +532,12 @@ onFlowComplete:
 - assertVisible:
     text: "Iogurte, natural, desnatado.*"
     below: "Café da manhã"
+# Os itens copiados chegam depois e podem empurrar o título para fora da tela: espera e volta a ele antes de ler o total.
+- waitForAnimationToEnd
+- runFlow:
+    file: ../../subflows/ir-para-refeicao-do-diario.yaml
+    env:
+      REFEICAO: "Café da manhã"
 - runFlow:
     file: ../../subflows/conferir-linha.yaml
     env:
