@@ -486,6 +486,13 @@
         "C03"
       ],
       "motivo": "Regra do serviço: a tela é a do estado `lista`, com outros itens ou quantidades; provado por teste de unidade do serviço, sem captura própria."
+    },
+    {
+      "rf": "RF-ALI-MACRO-009",
+      "criterios": [
+        "C02"
+      ],
+      "motivo": "Validação de regra de entrada: o aviso da soma diferente de 100% aparece no próprio formulário do estado `percentual` capturado, e o protótipo da MetaNutricional não tem estado para a soma errada; o cenário é provado por teste de unidade nas três plataformas, sem captura própria (DEC-1982, DIV-200)."
     }
   ],
   "estados_sem_captura": [
