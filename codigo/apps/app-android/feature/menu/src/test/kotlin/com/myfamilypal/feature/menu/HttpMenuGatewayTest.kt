@@ -21,6 +21,7 @@ import kotlin.test.assertEquals
 import kotlin.test.assertIs
 import kotlinx.coroutines.test.runTest
 import kotlinx.serialization.json.Json
+import kotlinx.serialization.json.jsonArray
 import kotlinx.serialization.json.jsonObject
 import kotlinx.serialization.json.jsonPrimitive
 
@@ -46,5 +47,21 @@ class HttpMenuGatewayTest {
         } finally {
             Locale.setDefault(before)
         }
+    }
+
+    /** CMD-DismissMenuWarnings names the menu and every warning the banner stands for (RN-ALI-CARDAPIO-015). */
+    @Test
+    fun `(RF-ALI-CARDAPIO-009) fechar o aviso manda o cardápio e os códigos do aviso`() = runTest {
+        var sent = ""
+        val engine = MockEngine { request ->
+            sent = request.body.toByteArray().decodeToString()
+            respond("""{"result":{},"version":1}""", HttpStatusCode.OK, headersOf(HttpHeaders.ContentType, "application/json"))
+        }
+        val api = ApiClient(MfpHttpClient.create(AppConfig(Environment.Dev, "https://dev.my-family-pal.com", "test", debug = true), FakeSessionProvider(), engine, timeZone = { "America/Sao_Paulo" }))
+        val result = HttpMenuGateway(api, ReadYourWrites()).dismissWarnings("FAM-1", "MENU-1", listOf("allergen", "calories_low"))
+        assertIs<MfpResult.Success<Unit>>(result)
+        val body = Json.parseToJsonElement(sent).jsonObject
+        assertEquals("MENU-1", body.getValue("menuId").jsonPrimitive.content)
+        assertEquals(listOf("allergen", "calories_low"), body.getValue("warnings").jsonArray.map { it.jsonPrimitive.content })
     }
 }

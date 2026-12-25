@@ -31,6 +31,20 @@ class RfAliCardapio010Test : MenuScreenTest() {
     }
 
     @Test
+    fun `(RF-ALI-CARDAPIO-010) C01 o destino pode ser outra refeição do dia escolhido`() {
+        val s = screens(MenuWorld().withDraft())
+        s.meal(mon, Meal.Dinner)
+        s.click("Repetir em outros dias")
+        s.tap("Refeição: Jantar")
+        s.click("Almoço")
+        s.click("Terça, 15")
+        val dinner = s.world.meal(tue, Meal.Dinner)
+        s.click("Repetir em 1 dia")
+        assertEquals(s.world.meal(mon, Meal.Dinner)!!.recipeId, s.world.meal(tue, Meal.Lunch)!!.recipeId)
+        assertEquals(dinner, s.world.meal(tue, Meal.Dinner))
+    }
+
+    @Test
     fun `(RF-ALI-CARDAPIO-010) C02 Cópia independente - mudar a origem não muda a cópia`() {
         val s = screens(MenuWorld().withDraft())
         s.repeatOnTuesday()

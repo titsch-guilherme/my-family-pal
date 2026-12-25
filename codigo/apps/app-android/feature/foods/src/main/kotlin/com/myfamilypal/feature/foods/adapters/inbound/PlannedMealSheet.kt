@@ -56,16 +56,16 @@ private data class Swap(val id: String, val name: String, val kcalPer: Map<Strin
 
 private data class Line(val plan: PlannedMeal, val quantity: String, val checked: Boolean = true, val measureId: String = SERVING, val swap: Swap? = null) {
     val name get() = swap?.name ?: plan.recipeName
-    val amount get() = DiaryFormat.parseQuantity(quantity)
+    /** As kept: a swap in grams or milliliters is typed in the unit of the preferences (RN-ALI-ALIMENTO-011). */
+    val amount get() = DiaryFormat.parseQuantity(quantity)?.let { FoodUnits.storedQuantity(it, measureId) }
     private val kcalPerUnit get() = if (swap != null) swap.kcalPer[measureId] ?: 0.0 else if (plan.portion > 0) plan.kcal / plan.portion else 0.0
     val kcal get() = kcalPerUnit * (amount ?: 0.0)
     val valid get() = if (swap != null) amount != null else DiaryRules.validServings(amount)
 
     /** RN-ALI-DIARIO-020: the new item (or measure) comes with the quantity that keeps the calories. */
     fun swapped(to: Swap, measure: String): Line {
-        val plain = measure == "gram" || measure == "milliliter"
-        val q = DiaryRules.swapQuantity(kcal, to.kcalPer[measure] ?: 0.0, DiaryRules.quantityStep(measure), if (plain) 100.0 else 1.0)
-        return copy(swap = to, measureId = measure, quantity = FoodsFormat.fieldQuantity(q), checked = true)
+        val q = DiaryRules.swapQuantity(kcal, to.kcalPer[measure] ?: 0.0, DiaryRules.quantityStep(measure), if (FoodUnits.plain(measure)) 100.0 else 1.0)
+        return copy(swap = to, measureId = measure, quantity = FoodsFormat.fieldQuantity(FoodUnits.typedQuantity(q, measure)), checked = true)
     }
 
     fun record(res: Resources): PlannedRecord {
@@ -75,7 +75,7 @@ private data class Line(val plan: PlannedMeal, val quantity: String, val checked
             !swap.food -> PlannedRecord(name, DiaryFormat.plannedPortion(res, q), replacement = LogItem.Recipe(swap.id, q))
             else -> {
                 val m = swap.measures.firstOrNull { it.measureId == measureId }
-                PlannedRecord(name, "${FoodsFormat.num(q, 2)} ${DiaryFormat.measureLabel(res, m?.name ?: m?.kind, q)}".trim(), replacement = LogItem.Food(swap.id, measureId, q))
+                PlannedRecord(name, DiaryFormat.quantityText(res, q, m?.name ?: m?.kind), replacement = LogItem.Food(swap.id, measureId, q))
             }
         }
     }
@@ -141,7 +141,7 @@ private fun PlannedLine(line: Line, tried: Boolean, onChange: (Line) -> Unit, on
             modifier = Modifier.width(120.dp),
         )
         val options = if (swap?.food == true) {
-            swap.measures.map { it.measureId to if (it.measureId == "gram" || it.measureId == "milliliter") DiaryFormat.measureOption(res, it, swap.liquid) else DiaryFormat.measureLabel(res, it.name ?: it.kind, 1.0) }
+            swap.measures.map { it.measureId to if (FoodUnits.plain(it.measureId)) DiaryFormat.measureOption(res, it, swap.liquid) else DiaryFormat.measureLabel(res, it.name ?: it.kind, 1.0) }
         } else {
             listOf(SERVING to DiaryFormat.plannedUnit(res, if (swap == null) line.plan.serving else null))
         }

@@ -249,7 +249,7 @@ private fun QuantityForm(title: String, food: FoodDetail, editing: RecipeIngredi
     val measures = remember(food) { RecipesFormat.ingredientMeasures(food) }
     val preferred = editing?.measureId ?: food.defaultMeasureId ?: if (food.liquid) "milliliter" else "gram"
     var measureId by remember(food) { mutableStateOf(if (measures.any { it.measureId == preferred }) preferred else measures.first().measureId) }
-    var quantity by remember(food) { mutableStateOf(editing?.let { RecipesFormat.num(it.quantity, 2) }.orEmpty()) }
+    var quantity by remember(food) { mutableStateOf(editing?.let { RecipesFormat.fieldQuantity(it.quantity) }.orEmpty()) }
     var tried by remember(food) { mutableStateOf(false) }
     // An ingredient without calories does not help with any target (RN-ALI-RECEITA-014).
     val canFlex = food.per100.kcal > 0
