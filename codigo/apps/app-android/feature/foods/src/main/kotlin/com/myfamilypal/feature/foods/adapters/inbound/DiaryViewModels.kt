@@ -91,7 +91,14 @@ class DiaryViewModel @Inject constructor(
     }
 
     fun load(memberId: String?, date: String?) {
+        val logged = changes.takeDay()
         if (asked == memberId to date) {
+            val day = current()
+            if (logged != null && day != null && (logged.memberId != day.memberId || logged.date != day.date)) {
+                // "Ver diário" after a log, on a diary the arrows had moved to another day.
+                go(logged.date, logged.memberId)
+                return
+            }
             // Back on the diary: the menu, the targets or another member may have changed the day meanwhile (as the web).
             refresh(quiet = true)
             return
