@@ -222,8 +222,7 @@
       "cenario": "C02",
       "titulo": "Perdeu os dois métodos",
       "plataforma": "web",
-      "situacao": "coberto",
-      "jornada": "05-perdeu-os-metodos"
+      "situacao": "a-cobrir"
     },
     {
       "rf": "RF-BKO-ACESSO-008",
