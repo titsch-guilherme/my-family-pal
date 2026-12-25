@@ -3,14 +3,14 @@ status: ativo
 atualizado: 2026-12-25
 ---
 
-# Treino (módulo 03): estado em 2026-12-25, 04:15 UTC
+# Treino (módulo 03): estado em 2026-12-25, 05:00 UTC
 
 ## PRs abertos
 
+Entraram na `main` em 2026-12-25 os PRs [690](https://github.com/titsch-guilherme/my-family-pal/pull/690) e [693](https://github.com/titsch-guilherme/my-family-pal/pull/693). **O 693 corrige um defeito que existe em prod, o resumo do treino que demora até 15 segundos: falta o deploy, que espera o sim do Guilherme.**
+
 | PR | O que é | Estado | O que falta |
 |---|---|---|---|
-| [693](https://github.com/titsch-guilherme/my-family-pal/pull/693) | Resumo do treino esperava uma versão que nunca chegava (até 15 segundos) | Aprovado | CI verde; a revisão mergeia. **Prod tem o defeito: falta o deploy** |
-| [690](https://github.com/titsch-guilherme/my-family-pal/pull/690) | Web: ficar na tela depois de tirar um treino do plano | Na `main` desde 2026-12-25 | Nada |
 | [695](https://github.com/titsch-guilherme/my-family-pal/pull/695) | "Montado por" no plano e o "Salvar" duplo no web | Mudanças pedidas; correção publicada | Trazer a `main`, suítes, capturas, portão e segunda revisão |
 | [645](https://github.com/titsch-guilherme/my-family-pal/pull/645) | iPhone: exercício pulado e séries feitas na troca | Mudanças pedidas; iPhone completo em `5f7f7d4aa` | Rodada do 03 no Android, portão e nova revisão |
 | [545](https://github.com/titsch-guilherme/my-family-pal/pull/545) | Android: treino em andamento nas telas principais | Código lido sem achado que bloqueie; conflito com a `main` | Repetir Maestro e E2E no MacBook Air, `main`, portão e log |

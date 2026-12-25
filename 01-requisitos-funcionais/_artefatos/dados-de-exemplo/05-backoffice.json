@@ -1481,7 +1481,7 @@
                 "name": "Arroz doce",
                 "category": "sweets-and-desserts",
                 "origin": "team",
-                "status": "inactive",
+                "status": "active",
                 "verified": false,
                 "energyKcalPer100": 160,
                 "state": "solid",

@@ -172,6 +172,300 @@
       "origem": "playwright"
     },
     {
+      "arquivo": "web-bko-catalogo-desativar-expanded.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Catalogo",
+      "estado": "desativar",
+      "rfs": [
+        "RF-BKO-CATBASE-005"
+      ],
+      "criterios": [],
+      "tamanho": "expanded",
+      "tema": "claro",
+      "descricao": "Desativar: confirmação",
+      "roteiro": "bko-catalogo-desativar",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 25806)",
+      "sha": "54f6d5864",
+      "capturado_em": "2026-12-25T05:14:21",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-bko-catalogo-desativar-large.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Catalogo",
+      "estado": "desativar",
+      "rfs": [
+        "RF-BKO-CATBASE-005"
+      ],
+      "criterios": [],
+      "tamanho": "large",
+      "tema": "claro",
+      "descricao": "Desativar: confirmação",
+      "roteiro": "bko-catalogo-desativar",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 25806)",
+      "sha": "54f6d5864",
+      "capturado_em": "2026-12-25T05:14:26",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-bko-catalogo-editar-expanded.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Catalogo",
+      "estado": "editar",
+      "rfs": [
+        "RF-BKO-CATBASE-005"
+      ],
+      "criterios": [
+        "RF-BKO-CATBASE-005:C01",
+        "RF-BKO-CATBASE-005:C02"
+      ],
+      "tamanho": "expanded",
+      "tema": "claro",
+      "descricao": "Corrigir um item",
+      "roteiro": "bko-catalogo-editar",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 25806)",
+      "sha": "54f6d5864",
+      "capturado_em": "2026-12-25T05:13:57",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-bko-catalogo-editar-large.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Catalogo",
+      "estado": "editar",
+      "rfs": [
+        "RF-BKO-CATBASE-005"
+      ],
+      "criterios": [
+        "RF-BKO-CATBASE-005:C01",
+        "RF-BKO-CATBASE-005:C02"
+      ],
+      "tamanho": "large",
+      "tema": "claro",
+      "descricao": "Corrigir um item",
+      "roteiro": "bko-catalogo-editar",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 25806)",
+      "sha": "54f6d5864",
+      "capturado_em": "2026-12-25T05:14:02",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-bko-catalogo-leitura-expanded.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Catalogo",
+      "estado": "leitura",
+      "rfs": [
+        "RF-BKO-CATBASE-006"
+      ],
+      "criterios": [],
+      "tamanho": "expanded",
+      "tema": "claro",
+      "descricao": "Papel Leitura",
+      "roteiro": "bko-catalogo-leitura",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 25806)",
+      "sha": "54f6d5864",
+      "capturado_em": "2026-12-25T05:14:50",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-bko-catalogo-leitura-large.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Catalogo",
+      "estado": "leitura",
+      "rfs": [
+        "RF-BKO-CATBASE-006"
+      ],
+      "criterios": [],
+      "tamanho": "large",
+      "tema": "claro",
+      "descricao": "Papel Leitura",
+      "roteiro": "bko-catalogo-leitura",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 25806)",
+      "sha": "54f6d5864",
+      "capturado_em": "2026-12-25T05:14:55",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-bko-catalogo-lista-expanded.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Catalogo",
+      "estado": "lista",
+      "rfs": [
+        "RF-BKO-CATBASE-001",
+        "RF-BKO-CATBASE-008"
+      ],
+      "criterios": [
+        "RF-BKO-CATBASE-001:C01",
+        "RF-BKO-CATBASE-001:C02",
+        "RF-BKO-CATBASE-008:C01"
+      ],
+      "tamanho": "expanded",
+      "tema": "claro",
+      "descricao": "Itens (busca \"arroz\")",
+      "roteiro": "bko-catalogo-lista",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 25806)",
+      "sha": "54f6d5864",
+      "capturado_em": "2026-12-25T05:13:46",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-bko-catalogo-lista-large.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Catalogo",
+      "estado": "lista",
+      "rfs": [
+        "RF-BKO-CATBASE-001",
+        "RF-BKO-CATBASE-008"
+      ],
+      "criterios": [
+        "RF-BKO-CATBASE-001:C01",
+        "RF-BKO-CATBASE-001:C02",
+        "RF-BKO-CATBASE-008:C01"
+      ],
+      "tamanho": "large",
+      "tema": "claro",
+      "descricao": "Itens (busca \"arroz\")",
+      "roteiro": "bko-catalogo-lista",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 25806)",
+      "sha": "54f6d5864",
+      "capturado_em": "2026-12-25T05:13:51",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-bko-catalogo-recusar-expanded.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Catalogo",
+      "estado": "recusar",
+      "rfs": [
+        "RF-BKO-CATBASE-006"
+      ],
+      "criterios": [],
+      "tamanho": "expanded",
+      "tema": "claro",
+      "descricao": "Recusar sugestão: confirmação",
+      "roteiro": "bko-catalogo-recusar",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 25806)",
+      "sha": "54f6d5864",
+      "capturado_em": "2026-12-25T05:14:39",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-bko-catalogo-recusar-large.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Catalogo",
+      "estado": "recusar",
+      "rfs": [
+        "RF-BKO-CATBASE-006"
+      ],
+      "criterios": [],
+      "tamanho": "large",
+      "tema": "claro",
+      "descricao": "Recusar sugestão: confirmação",
+      "roteiro": "bko-catalogo-recusar",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 25806)",
+      "sha": "54f6d5864",
+      "capturado_em": "2026-12-25T05:14:44",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-bko-catalogo-salvo-expanded.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Catalogo",
+      "estado": "salvo",
+      "rfs": [
+        "RF-BKO-CATBASE-005"
+      ],
+      "criterios": [
+        "RF-BKO-CATBASE-005:C03"
+      ],
+      "tamanho": "expanded",
+      "tema": "claro",
+      "descricao": "Correção salva (Desfazer)",
+      "roteiro": "bko-catalogo-salvo",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 25806)",
+      "sha": "54f6d5864",
+      "capturado_em": "2026-12-25T05:14:09",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-bko-catalogo-salvo-large.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Catalogo",
+      "estado": "salvo",
+      "rfs": [
+        "RF-BKO-CATBASE-005"
+      ],
+      "criterios": [
+        "RF-BKO-CATBASE-005:C03"
+      ],
+      "tamanho": "large",
+      "tema": "claro",
+      "descricao": "Correção salva (Desfazer)",
+      "roteiro": "bko-catalogo-salvo",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 25806)",
+      "sha": "54f6d5864",
+      "capturado_em": "2026-12-25T05:14:15",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-bko-catalogo-sugestoes-expanded.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Catalogo",
+      "estado": "sugestoes",
+      "rfs": [
+        "RF-BKO-CATBASE-006"
+      ],
+      "criterios": [
+        "RF-BKO-CATBASE-006:C01",
+        "RF-BKO-CATBASE-006:C02",
+        "RF-BKO-CATBASE-006:C03"
+      ],
+      "tamanho": "expanded",
+      "tema": "claro",
+      "descricao": "Sugestões das famílias",
+      "roteiro": "bko-catalogo-sugestoes",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 25806)",
+      "sha": "54f6d5864",
+      "capturado_em": "2026-12-25T05:14:30",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-bko-catalogo-sugestoes-large.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Catalogo",
+      "estado": "sugestoes",
+      "rfs": [
+        "RF-BKO-CATBASE-006"
+      ],
+      "criterios": [
+        "RF-BKO-CATBASE-006:C01",
+        "RF-BKO-CATBASE-006:C02",
+        "RF-BKO-CATBASE-006:C03"
+      ],
+      "tamanho": "large",
+      "tema": "claro",
+      "descricao": "Sugestões das famílias",
+      "roteiro": "bko-catalogo-sugestoes",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 25806)",
+      "sha": "54f6d5864",
+      "capturado_em": "2026-12-25T05:14:35",
+      "origem": "playwright"
+    },
+    {
       "arquivo": "web-bko-entrar-acao-aprovada-expanded.png",
       "tipo": "imagem",
       "plataforma": "web",
@@ -1573,6 +1867,476 @@
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 3547)",
       "sha": "bd8a539d72",
       "capturado_em": "2026-12-25T01:46:50",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-bko-lotes-aplicado-expanded.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Lotes",
+      "estado": "aplicado",
+      "rfs": [
+        "RF-BKO-CATBASE-003"
+      ],
+      "criterios": [
+        "RF-BKO-CATBASE-003:C01",
+        "RF-BKO-CATBASE-003:C02"
+      ],
+      "tamanho": "expanded",
+      "tema": "claro",
+      "descricao": "Aplicado",
+      "roteiro": "bko-lotes-aplicado",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 25806)",
+      "sha": "54f6d5864",
+      "capturado_em": "2026-12-25T05:22:11",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-bko-lotes-aplicado-large.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Lotes",
+      "estado": "aplicado",
+      "rfs": [
+        "RF-BKO-CATBASE-003"
+      ],
+      "criterios": [
+        "RF-BKO-CATBASE-003:C01",
+        "RF-BKO-CATBASE-003:C02"
+      ],
+      "tamanho": "large",
+      "tema": "claro",
+      "descricao": "Aplicado",
+      "roteiro": "bko-lotes-aplicado",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 25806)",
+      "sha": "54f6d5864",
+      "capturado_em": "2026-12-25T05:22:25",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-bko-lotes-aplicando-expanded.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Lotes",
+      "estado": "aplicando",
+      "rfs": [
+        "RF-BKO-CATBASE-003"
+      ],
+      "criterios": [],
+      "tamanho": "expanded",
+      "tema": "claro",
+      "descricao": "Aplicando",
+      "roteiro": "bko-lotes-aplicando",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 25806)",
+      "sha": "54f6d5864",
+      "capturado_em": "2026-12-25T05:15:43",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-bko-lotes-aplicando-large.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Lotes",
+      "estado": "aplicando",
+      "rfs": [
+        "RF-BKO-CATBASE-003"
+      ],
+      "criterios": [],
+      "tamanho": "large",
+      "tema": "claro",
+      "descricao": "Aplicando",
+      "roteiro": "bko-lotes-aplicando",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 25806)",
+      "sha": "54f6d5864",
+      "capturado_em": "2026-12-25T05:15:47",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-bko-lotes-desfazer-expanded.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Lotes",
+      "estado": "desfazer",
+      "rfs": [
+        "RF-BKO-CATBASE-007"
+      ],
+      "criterios": [
+        "RF-BKO-CATBASE-007:C01",
+        "RF-BKO-CATBASE-007:C02"
+      ],
+      "tamanho": "expanded",
+      "tema": "claro",
+      "descricao": "Desfazer lote: confirmação",
+      "roteiro": "bko-lotes-desfazer",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 25806)",
+      "sha": "54f6d5864",
+      "capturado_em": "2026-12-25T05:22:30",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-bko-lotes-desfazer-large.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Lotes",
+      "estado": "desfazer",
+      "rfs": [
+        "RF-BKO-CATBASE-007"
+      ],
+      "criterios": [
+        "RF-BKO-CATBASE-007:C01",
+        "RF-BKO-CATBASE-007:C02"
+      ],
+      "tamanho": "large",
+      "tema": "claro",
+      "descricao": "Desfazer lote: confirmação",
+      "roteiro": "bko-lotes-desfazer",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 25806)",
+      "sha": "54f6d5864",
+      "capturado_em": "2026-12-25T05:22:34",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-bko-lotes-enviar-expanded.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Lotes",
+      "estado": "enviar",
+      "rfs": [
+        "RF-BKO-CATBASE-002",
+        "RF-BKO-CATBASE-004"
+      ],
+      "criterios": [
+        "RF-BKO-CATBASE-004:C01",
+        "RF-BKO-CATBASE-004:C02"
+      ],
+      "tamanho": "expanded",
+      "tema": "claro",
+      "descricao": "Enviar lote",
+      "roteiro": "bko-lotes-enviar",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 25806)",
+      "sha": "54f6d5864",
+      "capturado_em": "2026-12-25T05:15:06",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-bko-lotes-enviar-large.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Lotes",
+      "estado": "enviar",
+      "rfs": [
+        "RF-BKO-CATBASE-002",
+        "RF-BKO-CATBASE-004"
+      ],
+      "criterios": [
+        "RF-BKO-CATBASE-004:C01",
+        "RF-BKO-CATBASE-004:C02"
+      ],
+      "tamanho": "large",
+      "tema": "claro",
+      "descricao": "Enviar lote",
+      "roteiro": "bko-lotes-enviar",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 25806)",
+      "sha": "54f6d5864",
+      "capturado_em": "2026-12-25T05:15:10",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-bko-lotes-fora-do-prazo-expanded.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Lotes",
+      "estado": "aplicado",
+      "rfs": [
+        "RF-BKO-CATBASE-007"
+      ],
+      "criterios": [
+        "RF-BKO-CATBASE-007:C03"
+      ],
+      "tamanho": "expanded",
+      "tema": "claro",
+      "descricao": "Lote aplicado há mais de 30 dias: sem a opção de desfazer",
+      "roteiro": "bko-lotes-fora-do-prazo",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 25806)",
+      "sha": "54f6d5864",
+      "capturado_em": "2026-12-25T05:22:38",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-bko-lotes-fora-do-prazo-large.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Lotes",
+      "estado": "aplicado",
+      "rfs": [
+        "RF-BKO-CATBASE-007"
+      ],
+      "criterios": [
+        "RF-BKO-CATBASE-007:C03"
+      ],
+      "tamanho": "large",
+      "tema": "claro",
+      "descricao": "Lote aplicado há mais de 30 dias: sem a opção de desfazer",
+      "roteiro": "bko-lotes-fora-do-prazo",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 25806)",
+      "sha": "54f6d5864",
+      "capturado_em": "2026-12-25T05:22:42",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-bko-lotes-lista-expanded.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Lotes",
+      "estado": "lista",
+      "rfs": [
+        "RF-BKO-CATBASE-008"
+      ],
+      "criterios": [
+        "RF-BKO-CATBASE-008:C02"
+      ],
+      "tamanho": "expanded",
+      "tema": "claro",
+      "descricao": "Lista de lotes",
+      "roteiro": "bko-lotes-lista",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 25806)",
+      "sha": "54f6d5864",
+      "capturado_em": "2026-12-25T05:14:59",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-bko-lotes-lista-large.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Lotes",
+      "estado": "lista",
+      "rfs": [
+        "RF-BKO-CATBASE-008"
+      ],
+      "criterios": [
+        "RF-BKO-CATBASE-008:C02"
+      ],
+      "tamanho": "large",
+      "tema": "claro",
+      "descricao": "Lista de lotes",
+      "roteiro": "bko-lotes-lista",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 25806)",
+      "sha": "54f6d5864",
+      "capturado_em": "2026-12-25T05:15:02",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-bko-lotes-parado-expanded.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Lotes",
+      "estado": "parado",
+      "rfs": [
+        "RF-BKO-CATBASE-003"
+      ],
+      "criterios": [
+        "RF-BKO-CATBASE-003:C05"
+      ],
+      "tamanho": "expanded",
+      "tema": "claro",
+      "descricao": "Aplicação parada",
+      "roteiro": "bko-lotes-parado",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 25806)",
+      "sha": "54f6d5864",
+      "capturado_em": "2026-12-25T05:18:52",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-bko-lotes-parado-large.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Lotes",
+      "estado": "parado",
+      "rfs": [
+        "RF-BKO-CATBASE-003"
+      ],
+      "criterios": [
+        "RF-BKO-CATBASE-003:C05"
+      ],
+      "tamanho": "large",
+      "tema": "claro",
+      "descricao": "Aplicação parada",
+      "roteiro": "bko-lotes-parado",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 25806)",
+      "sha": "54f6d5864",
+      "capturado_em": "2026-12-25T05:21:57",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-bko-lotes-previa-expanded.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Lotes",
+      "estado": "previa",
+      "rfs": [
+        "RF-BKO-CATBASE-002"
+      ],
+      "criterios": [
+        "RF-BKO-CATBASE-002:C01",
+        "RF-BKO-CATBASE-002:C02",
+        "RF-BKO-CATBASE-002:C03"
+      ],
+      "tamanho": "expanded",
+      "tema": "claro",
+      "descricao": "Prévia pronta",
+      "roteiro": "bko-lotes-previa",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 25806)",
+      "sha": "54f6d5864",
+      "capturado_em": "2026-12-25T05:15:29",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-bko-lotes-previa-large.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Lotes",
+      "estado": "previa",
+      "rfs": [
+        "RF-BKO-CATBASE-002"
+      ],
+      "criterios": [
+        "RF-BKO-CATBASE-002:C01",
+        "RF-BKO-CATBASE-002:C02",
+        "RF-BKO-CATBASE-002:C03"
+      ],
+      "tamanho": "large",
+      "tema": "claro",
+      "descricao": "Prévia pronta",
+      "roteiro": "bko-lotes-previa",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 25806)",
+      "sha": "54f6d5864",
+      "capturado_em": "2026-12-25T05:15:32",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-bko-lotes-recusado-expanded.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Lotes",
+      "estado": "recusado",
+      "rfs": [
+        "RF-BKO-CATBASE-002"
+      ],
+      "criterios": [
+        "RF-BKO-CATBASE-002:C04",
+        "RF-BKO-CATBASE-002:C05"
+      ],
+      "tamanho": "expanded",
+      "tema": "claro",
+      "descricao": "Arquivo recusado",
+      "roteiro": "bko-lotes-recusado",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 25806)",
+      "sha": "54f6d5864",
+      "capturado_em": "2026-12-25T05:15:21",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-bko-lotes-recusado-large.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Lotes",
+      "estado": "recusado",
+      "rfs": [
+        "RF-BKO-CATBASE-002"
+      ],
+      "criterios": [
+        "RF-BKO-CATBASE-002:C04",
+        "RF-BKO-CATBASE-002:C05"
+      ],
+      "tamanho": "large",
+      "tema": "claro",
+      "descricao": "Arquivo recusado",
+      "roteiro": "bko-lotes-recusado",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 25806)",
+      "sha": "54f6d5864",
+      "capturado_em": "2026-12-25T05:15:25",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-bko-lotes-validando-expanded.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Lotes",
+      "estado": "validando",
+      "rfs": [
+        "RF-BKO-CATBASE-002",
+        "RF-BKO-CATBASE-004"
+      ],
+      "criterios": [],
+      "tamanho": "expanded",
+      "tema": "claro",
+      "descricao": "Validando (prévia em andamento)",
+      "roteiro": "bko-lotes-validando",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 25806)",
+      "sha": "54f6d5864",
+      "capturado_em": "2026-12-25T05:15:14",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-bko-lotes-validando-large.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Lotes",
+      "estado": "validando",
+      "rfs": [
+        "RF-BKO-CATBASE-002",
+        "RF-BKO-CATBASE-004"
+      ],
+      "criterios": [],
+      "tamanho": "large",
+      "tema": "claro",
+      "descricao": "Validando (prévia em andamento)",
+      "roteiro": "bko-lotes-validando",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 25806)",
+      "sha": "54f6d5864",
+      "capturado_em": "2026-12-25T05:15:18",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-bko-lotes-vencida-expanded.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Lotes",
+      "estado": "vencida",
+      "rfs": [
+        "RF-BKO-CATBASE-003"
+      ],
+      "criterios": [
+        "RF-BKO-CATBASE-003:C03"
+      ],
+      "tamanho": "expanded",
+      "tema": "claro",
+      "descricao": "Prévia vencida",
+      "roteiro": "bko-lotes-vencida",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 25806)",
+      "sha": "54f6d5864",
+      "capturado_em": "2026-12-25T05:15:36",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-bko-lotes-vencida-large.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Lotes",
+      "estado": "vencida",
+      "rfs": [
+        "RF-BKO-CATBASE-003"
+      ],
+      "criterios": [
+        "RF-BKO-CATBASE-003:C03"
+      ],
+      "tamanho": "large",
+      "tema": "claro",
+      "descricao": "Prévia vencida",
+      "roteiro": "bko-lotes-vencida",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 25806)",
+      "sha": "54f6d5864",
+      "capturado_em": "2026-12-25T05:15:40",
       "origem": "playwright"
     },
     {
