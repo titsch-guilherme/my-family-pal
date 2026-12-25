@@ -6,6 +6,7 @@ import com.myfamilypal.core.common.MfpError
 import com.myfamilypal.core.common.MfpResult
 import com.myfamilypal.core.common.code
 import com.myfamilypal.core.navigation.CreatedFood
+import com.myfamilypal.core.navigation.FoodUnits
 import com.myfamilypal.core.navigation.MfpRoute
 import com.myfamilypal.core.common.nutrition.NutritionNames
 import com.myfamilypal.feature.foods.application.DiaryUseCases
@@ -419,7 +420,7 @@ class FoodFormViewModel @Inject constructor(useCases: FoodsUseCases, changes: Fo
 
         /** The form as kept: the label serving is typed in the unit of the preferences and goes in g or mL (RN-ALI-ALIMENTO-011). */
         val toSave: FoodForm get() = FoodRules.parseDecimal(form.servingAmount)?.takeIf { FoodUnits.us && !it.isNaN() }
-            ?.let { form.copy(servingAmount = FoodUnits.stored(it, form.liquid).toString()) } ?: form
+            ?.let { form.copy(servingAmount = FoodRules.round2(FoodUnits.stored(it, form.liquid)).toString()) } ?: form
     }
 
     private val _state = MutableStateFlow<Load<Content>>(Load.Loading)

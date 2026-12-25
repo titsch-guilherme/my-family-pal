@@ -5,7 +5,7 @@ deriva_de: [01-requisitos-funcionais/02-alimentacao/capacidades/cardapio-semanal
 afeta: []
 rf: RF-ALI-CARDAPIO-003
 status_teste: em andamento   # não iniciado | em andamento | automatizado | verificado em dev | verificado em prod | regrediu
-atualizado: 2026-12-13
+atualizado: 2026-12-25
 ---
 
 # Validação — RF-ALI-CARDAPIO-003 Ver a cobertura das metas por membro e por dia
@@ -54,18 +54,19 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 
 | Critério | Componente | Nível | Teste | Onde roda | Execução | Resultado |
 |---|---|---|---|---|---|---|
-| C01 Cobertura do dia | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-cardapio-003.test.ts` | Local (Vitest) | E1 | passou |
-| C01 Cobertura do dia | and | unidade | `codigo/apps/app-android/feature/menu/src/test/kotlin/com/myfamilypal/feature/menu/RfAliCardapio003Test.kt` | Local (JVM, Gradle) | E2 | passou |
+| C01 Cobertura do dia | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-cardapio-003.test.ts` | Local (Vitest) | E3 | passou |
+| C01 Cobertura do dia | and | unidade | `codigo/apps/app-android/feature/menu/src/test/kotlin/com/myfamilypal/feature/menu/RfAliCardapio003Test.kt` | Local (JVM, Gradle) | E4 | passou |
 | C01 Cobertura do dia | ios | unidade | `codigo/apps/app-ios/Packages/Features/Menu/Tests/MFPFeatureMenuTests/RfAliCardapio003Tests.swift` | Local (swift test, macOS) | E2 | passou |
-| C01 Cobertura do dia | web | unidade | `codigo/apps/web-app/modules/menu/tests/rf-ali-cardapio-003.test.tsx` | Local (Vitest) | E1 | passou |
-| C02 Valores da meta não aparecem | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-cardapio-003.test.ts` | Local (Vitest) | E1 | passou |
-| C02 Valores da meta não aparecem | and | unidade | `codigo/apps/app-android/feature/menu/src/test/kotlin/com/myfamilypal/feature/menu/RfAliCardapio003Test.kt` | Local (JVM, Gradle) | E2 | passou |
+| C01 Cobertura do dia | web | unidade | `codigo/apps/web-app/modules/menu/tests/rf-ali-cardapio-003.test.tsx` | Local (Vitest) | E3 | passou |
+| C01 Cobertura do dia | web | E2E caixa preta (Playwright, contra dev) | `codigo/e2e-web/journeys/02-alimentacao/13-avisos-do-cardapio.spec.mjs` | dev | E5 | passou |
+| C02 Valores da meta não aparecem | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-cardapio-003.test.ts` | Local (Vitest) | E3 | passou |
+| C02 Valores da meta não aparecem | and | unidade | `codigo/apps/app-android/feature/menu/src/test/kotlin/com/myfamilypal/feature/menu/RfAliCardapio003Test.kt` | Local (JVM, Gradle) | E4 | passou |
 | C02 Valores da meta não aparecem | ios | unidade | `codigo/apps/app-ios/Packages/Features/Menu/Tests/MFPFeatureMenuTests/RfAliCardapio003Tests.swift` | Local (swift test, macOS) | E2 | passou |
-| C02 Valores da meta não aparecem | web | unidade | `codigo/apps/web-app/modules/menu/tests/rf-ali-cardapio-003.test.tsx` | Local (Vitest) | E1 | passou |
-| C03 Membro sem meta | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-cardapio-003.test.ts` | Local (Vitest) | E1 | passou |
-| C03 Membro sem meta | and | unidade | `codigo/apps/app-android/feature/menu/src/test/kotlin/com/myfamilypal/feature/menu/RfAliCardapio003Test.kt` | Local (JVM, Gradle) | E2 | passou |
+| C02 Valores da meta não aparecem | web | unidade | `codigo/apps/web-app/modules/menu/tests/rf-ali-cardapio-003.test.tsx` | Local (Vitest) | E3 | passou |
+| C03 Membro sem meta | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-cardapio-003.test.ts` | Local (Vitest) | E3 | passou |
+| C03 Membro sem meta | and | unidade | `codigo/apps/app-android/feature/menu/src/test/kotlin/com/myfamilypal/feature/menu/RfAliCardapio003Test.kt` | Local (JVM, Gradle) | E4 | passou |
 | C03 Membro sem meta | ios | unidade | `codigo/apps/app-ios/Packages/Features/Menu/Tests/MFPFeatureMenuTests/RfAliCardapio003Tests.swift` | Local (swift test, macOS) | E2 | passou |
-| C03 Membro sem meta | web | unidade | `codigo/apps/web-app/modules/menu/tests/rf-ali-cardapio-003.test.tsx` | Local (Vitest) | E1 | passou |
+| C03 Membro sem meta | web | unidade | `codigo/apps/web-app/modules/menu/tests/rf-ali-cardapio-003.test.tsx` | Local (Vitest) | E3 | passou |
 
 ## 2. Execuções
 
@@ -75,6 +76,9 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 |---|---|---|---|---|---|
 | E1 | 2026-12-13 | `5ce50c16` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#67; anexos em `06-qualidade/auditorias-de-desenvolvimento/02-alimentacao/_local/` |
 | E2 | 2026-12-13 | `f9f47d5f` | Local (JVM, Gradle) | passou | PR titsch-guilherme/my-family-pal#67; anexos em `06-qualidade/auditorias-de-desenvolvimento/02-alimentacao/_local/` |
+| E3 | 2026-12-25 | `7b431539b` | Local (Vitest) | passou | PR do aviso de meta mudada e do selo "Meta atendida" (branch `claude/project-thread-wd46ha`): command-side e query-side do `servico-alimentacao`, módulos do web-app e `ui-web` |
+| E4 | 2026-12-25 | `7b431539b` | Local (JVM, Gradle) | passou | PR do aviso de meta mudada e do selo "Meta atendida" (branch `claude/project-thread-wd46ha`): suíte `unit-jvm` inteira do app Android |
+| E5 | 2026-12-25 | `c0bda8295` | dev (Playwright, web-app publicado) | passou | Jornada web `13-avisos-do-cardapio`, na versão de `13008b6e9`. C01: o selo "Meta atendida" aparece quando as calorias e os três macros estão na faixa |
 
 ## 3. RNF verificados junto
 
@@ -97,4 +101,4 @@ Cenários removidos da história. A linha sai da tabela 1 e fica aqui com a últ
 
 ## 6. Desvios e observações
 
-Nenhum.
+- O selo "Meta atendida" e o ✓ por macro (`RN-ALI-CARDAPIO-005`, DEC-1954) estão no web e no Android. No iPhone entram no PR dele: o teste do C01 no iPhone ainda prova só a porcentagem.

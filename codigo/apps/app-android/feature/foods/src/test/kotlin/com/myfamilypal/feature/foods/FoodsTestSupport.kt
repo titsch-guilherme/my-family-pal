@@ -8,14 +8,19 @@ import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.test.SemanticsNodeInteraction
+import androidx.compose.ui.test.TouchInjectionScope
 import androidx.compose.ui.test.junit4.ComposeContentTestRule
 import androidx.compose.ui.test.onAllNodesWithContentDescription
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performSemanticsAction
 import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.test.performScrollTo
+import androidx.compose.ui.test.performTouchInput
+import androidx.compose.ui.test.swipeLeft
+import androidx.compose.ui.test.swipeRight
 import com.myfamilypal.core.designsystem.theme.MfpTheme
 import com.myfamilypal.core.navigation.CreatedFood
 import com.myfamilypal.core.navigation.LocalMfpNavigator
@@ -277,6 +282,14 @@ class FoodsScreens(
         // A disabled control does nothing, as on the device.
         if (config.contains(androidx.compose.ui.semantics.SemanticsProperties.Disabled)) return idle()
         if (config.contains(SemanticsActions.OnClick)) performSemanticsAction(SemanticsActions.OnClick) else performClick()
+        idle()
+    }
+
+    /** The finger going sideways over the content, as the hand does: to the left, the next period; to the right, the previous. */
+    fun swipeLeft() = swipe { swipeLeft(startX = right * 0.8f, endX = right * 0.2f) }
+    fun swipeRight() = swipe { swipeRight(startX = right * 0.2f, endX = right * 0.8f) }
+    private fun swipe(gesture: TouchInjectionScope.() -> Unit) {
+        compose.onRoot().performTouchInput(gesture)
         idle()
     }
 

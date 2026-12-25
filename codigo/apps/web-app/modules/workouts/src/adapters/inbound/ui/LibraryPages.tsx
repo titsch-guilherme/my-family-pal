@@ -395,6 +395,7 @@ export function ExerciseCreatePage() {
   const [more, setMore] = useState(false);
   const [errors, setErrors] = useState<{ name?: boolean; log?: boolean }>({});
   const [confirm, setConfirm] = useState(false);
+  const [asked, setAsked] = useState(false);
   const [loaded, setLoaded] = useState(false);
   const create = useCommand(uc.createExercise);
   const update = useCommand(uc.updateExercise);
@@ -410,6 +411,15 @@ export function ExerciseCreatePage() {
       setLog(logChoiceOf(base.data));
     }
   }, [base.data, loaded]);
+
+  // The confirmation waits for the count of workouts that use it: it must not say "em nenhum treino" from an old count.
+  // The tap is kept meanwhile, because the count is read again several times after a command (`settle`, DIV-2016).
+  const counting = inUse.isFetching;
+  useEffect(() => {
+    if (!asked || counting) return;
+    setAsked(false);
+    setConfirm(true);
+  }, [asked, counting]);
 
   if (!household.data || !member) return <LoadState of={[household]} />;
   const keep = memberParam(household.data, member);
@@ -511,8 +521,7 @@ export function ExerciseCreatePage() {
           {t.exercises.createHelp}
         </p>
         {editId ? (
-          // Waits for the count of workouts that use it: the confirmation must not say "em nenhum treino" from an old count.
-          <button type="button" className="mfp-button mfp-button--text tp-danger" disabled={inUse.isFetching} onClick={() => setConfirm(true)}>
+          <button type="button" className="mfp-button mfp-button--text tp-danger" aria-busy={asked || undefined} onClick={() => setAsked(true)}>
             <TrashIcon />
             {t.common.delete}
           </button>

@@ -27,10 +27,14 @@ export const typedQuantity = (stored: number, measureId: string | undefined) => 
   return base ? shownAmount(stored, base) : stored;
 };
 
-/** The quantity typed for a measure, as kept: back to g or mL for the plain measures. */
-export const storedQuantity = (typed: number, measureId: string | undefined) => {
+/** The most the service takes, as kept (`maximum` of `quantity` in the commands of `codigo/contratos/nutrition`). */
+export const MAX_QUANTITY = 10_000;
+
+/** The quantity typed for a measure, as kept: back to g or mL for the plain measures. Null above the limit, which in oz comes sooner. */
+export const storedQuantity = (typed: number, measureId: string | undefined): number | null => {
   const base = plainMeasureBase(measureId);
-  return base ? storedAmount(typed, base) : typed;
+  const kept = base ? storedAmount(typed, base) : typed;
+  return kept <= MAX_QUANTITY ? kept : null;
 };
 
 /** A food amount kept in g or mL, as the screen shows it (one decimal in oz and fl oz, DEC-647). */

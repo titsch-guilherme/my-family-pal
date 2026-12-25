@@ -12,7 +12,7 @@ import com.myfamilypal.feature.foods.R
  * way out and on the way in, as the web-app's `food-units.ts`.
  */
 internal object WeightFormat {
-    private val pounds get() = UnitsInUse.current.bodyWeight == UnitChoice.Mass.Lb
+    val pounds get() = UnitsInUse.current.bodyWeight == UnitChoice.Mass.Lb
 
     fun shown(kg: Double) = if (pounds) UnitConversion.shown(kg, UnitConversion.Shown.Lb) else kg
     fun stored(typed: Double) = if (pounds) UnitConversion.toSi(typed, UnitConversion.Shown.Lb) else typed

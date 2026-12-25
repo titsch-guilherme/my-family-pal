@@ -1,5 +1,6 @@
 package com.myfamilypal.feature.recipes.domain
 
+import com.myfamilypal.core.common.typedNumber
 import kotlin.math.floor
 import kotlin.math.roundToLong
 
@@ -210,7 +211,7 @@ object RecipeRules {
     )
 
     fun parseQuantity(text: String): Double? {
-        val n = text.trim().replace(',', '.').toDoubleOrNull() ?: return null
+        val n = typedNumber(text).toDoubleOrNull() ?: return null
         return if (n > 0 && n <= 10000) round2(n) else null
     }
 }

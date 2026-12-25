@@ -12,8 +12,8 @@ import { defaultMeasureOf, type FoodsContext, type FoodSummary, type Measure } f
 import { commandErrorText } from '../error-text.ts';
 import { foodMeta } from '../FoodsListPage.tsx';
 import { SearchIcon } from '../icons.tsx';
-import { amount, lower, num } from '../format.ts';
-import { plainMeasureBase, storedQuantity, typedQuantity, useUnitsChange } from '../food-units.ts';
+import { amount, lower, fieldQuantity, num } from '../format.ts';
+import { MAX_QUANTITY, plainMeasureBase, storedQuantity, typedQuantity, useUnitsChange } from '../food-units.ts';
 import { t } from '../texts.ts';
 import { useFoodAction, useFoodSearch, useRecipeSearch } from '../use-foods.ts';
 import { kcal, mealName, measureLabel, plannedPortion, plannedUnit, servingsText } from './diary-format.ts';
@@ -47,7 +47,7 @@ interface Line {
 const kcalPerUnit = (line: Line) => (line.swap ? (line.swap.kcalPer[line.measureId] ?? 0) : line.plan.portion > 0 ? line.plan.kcal / line.plan.portion : 0);
 const lineKcal = (line: Line) => kcalPerUnit(line) * (line.kept ?? 0);
 /** What the field shows for a kept quantity, and what is kept for what was typed in it. */
-const shownIn = (kept: number, measureId: string) => ({ quantity: num(typedQuantity(kept, measureId), 2), kept });
+const shownIn = (kept: number, measureId: string) => ({ quantity: fieldQuantity(typedQuantity(kept, measureId)), kept });
 const typedIn = (quantity: string, measureId: string) => {
   const typed = parseQuantity(quantity);
   return { quantity, kept: typed === null ? null : storedQuantity(typed, measureId) };
@@ -76,9 +76,8 @@ export function PlannedMealSheet(props: {
   const [submitted, setSubmitted] = useState(false);
   const change = (i: number, next: Partial<Line>) => setLines((all) => all.map((l, k) => (k === i ? { ...l, ...next } : l)));
 
-  const invalid = (line: Line) => {
-    return line.swap ? line.kept === null : !validServings(line.kept);
-  };
+  /** The suggestion of an item with almost no calories may pass the limit: the member types another quantity. */
+  const invalid = (line: Line) => (line.swap ? line.kept === null || line.kept > MAX_QUANTITY : !validServings(line.kept));
   const chosen = lines.filter((l) => l.checked);
 
   /** RN-ALI-DIARIO-020: the new item comes with the quantity that keeps the calories of the one it replaces. */
