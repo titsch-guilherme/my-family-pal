@@ -4623,14 +4623,36 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "08233890a751c2a7"
+        },
+        {
+          "rodada": "2026-12-25-r35",
+          "data": "2026-12-25",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "e742522540498966"
+        },
+        {
+          "rodada": "2026-12-25-r35",
+          "data": "2026-12-25",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: junção de textos já aprovados; nenhum texto muda",
+          "divergencias": [
+            "DIV-1712"
+          ],
+          "hash": "7dd8e0e701fa6fb7",
+          "hash_anterior": "e742522540498966",
+          "feedback": "correção mecânica (DEC-054: junção de textos já aprovados; nenhum texto muda); DIV-1712"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-24-r33",
-      "data": "2026-12-24",
+      "rodada": "2026-12-25-r35",
+      "data": "2026-12-25",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "6ebc68050cb3f069"
+      "hash": "7dd8e0e701fa6fb7"
     },
     "ADR:ADR-0043": {
       "tipo": "ADR",
@@ -4949,14 +4971,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "30317b9f1a811e27"
+        },
+        {
+          "rodada": "2026-12-25-r35",
+          "data": "2026-12-25",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "5aa710008948f84f"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-13-r13",
-      "data": "2026-12-13",
+      "rodada": "2026-12-25-r35",
+      "data": "2026-12-25",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "30317b9f1a811e27"
+      "hash": "5aa710008948f84f"
     },
     "RF:RF-IDF-SOBRE-006": {
       "tipo": "RF",
@@ -4991,14 +5021,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "a9d8683ab10a7c50"
+        },
+        {
+          "rodada": "2026-12-25-r35",
+          "data": "2026-12-25",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "ef002b4bdb440182"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-13-r13",
-      "data": "2026-12-13",
+      "rodada": "2026-12-25-r35",
+      "data": "2026-12-25",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "a9d8683ab10a7c50"
+      "hash": "ef002b4bdb440182"
     },
     "TELA:identidade-e-familia/SobreApp": {
       "tipo": "TELA",
@@ -5020,20 +5058,28 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "65fa328c165cfe67"
+        },
+        {
+          "rodada": "2026-12-25-r35",
+          "data": "2026-12-25",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "1c9df14fa7976ba0"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-13-r18",
-      "data": "2026-12-13",
+      "rodada": "2026-12-25-r35",
+      "data": "2026-12-25",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "65fa328c165cfe67",
+      "hash": "1c9df14fa7976ba0",
       "rfs_hash": {
         "RF-IDF-SOBRE-001": "1251bf011d860e52",
         "RF-IDF-SOBRE-002": "2992d877f875ea71",
         "RF-IDF-SOBRE-003": "95dcbc875741efb9",
         "RF-IDF-SOBRE-004": "226c8c52f7b67969",
-        "RF-IDF-SOBRE-005": "30317b9f1a811e27",
+        "RF-IDF-SOBRE-005": "5aa710008948f84f",
         "RF-IDF-SOBRE-006": "2682c33f36f96d6e"
       }
     },
@@ -7000,14 +7046,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "59b0f124c84cc3fc"
+        },
+        {
+          "rodada": "2026-12-25-r35",
+          "data": "2026-12-25",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "a61bd0f0fbeedc1f"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-13-r19",
-      "data": "2026-12-14",
+      "rodada": "2026-12-25-r35",
+      "data": "2026-12-25",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "59b0f124c84cc3fc"
+      "hash": "a61bd0f0fbeedc1f"
     },
     "CT:RF-IDF-SOBRE-006": {
       "tipo": "CT",
@@ -8303,6 +8357,27 @@
       "revisor": "Guilherme",
       "feedback": "",
       "hash": "288ba3f232bc3dd9"
+    },
+    "PQ:IDF-P-39": {
+      "tipo": "PQ",
+      "id": "IDF-P-39",
+      "titulo": "De quanto em quanto tempo o arquivo da cópia aberta do Open Food Facts é refeito para levar as correções que a equipe faz nos produtos? (PQ-1714)",
+      "historico": [
+        {
+          "rodada": "2026-12-25-r35",
+          "data": "2026-12-25",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "51474848465ccd83"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-25-r35",
+      "data": "2026-12-25",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "51474848465ccd83"
     }
   },
   "rodadas": [
@@ -8666,6 +8741,20 @@
       "propagado": {
         "em": "2026-12-25T01:31:23",
         "confirmado_por": "Guilherme, chat do projeto, 2026-12-25 01:29 UTC"
+      }
+    },
+    {
+      "rodada": "2026-12-25-r35",
+      "gerada_em": "2026-12-25T06:44:00",
+      "itens": 249,
+      "registrada_em": "2026-12-25T19:00:35",
+      "revisor": "Guilherme",
+      "aprovados": 6,
+      "rejeitados": 0,
+      "pendentes": 0,
+      "propagado": {
+        "em": "2026-12-25T19:00:35",
+        "confirmado_por": "Guilherme, thread Levar os produtos de marca a prod, 2026-12-25 18:53 UTC"
       }
     }
   ],
