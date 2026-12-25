@@ -1,12 +1,5 @@
 package com.myfamilypal.core.designsystem.components
 
-import androidx.compose.ui.layout.onSizeChanged
-import androidx.compose.runtime.remember
-import androidx.compose.runtime.mutableStateMapOf
-import androidx.compose.runtime.compositionLocalOf
-import androidx.compose.runtime.DisposableEffect
-import com.myfamilypal.core.designsystem.theme.cssLineBox
-import androidx.compose.ui.layout.Layout
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -40,17 +33,23 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedIconButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.compositionLocalOf
+import androidx.compose.runtime.mutableStateMapOf
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawWithContent
-import androidx.compose.ui.graphics.PathEffect
-import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.PathEffect
 import androidx.compose.ui.graphics.StrokeCap
+import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.layout.Layout
+import androidx.compose.ui.layout.onSizeChanged
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.semantics.ProgressBarRangeInfo
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
@@ -67,6 +66,7 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.myfamilypal.core.designsystem.theme.MfpTheme
+import com.myfamilypal.core.designsystem.theme.cssLineBox
 
 // Avatar, Badge, IconButton, ListItem, ProgressBar, TopBar e ActionDock (05-design/design-system/componentes/3-aprovado).
 
@@ -115,6 +115,8 @@ fun MfpAvatar(
     label: String? = null,
     /** What the dashed placeholder shows: "?" for someone not yet known, "+" for a row being added. */
     placeholderText: String = "?",
+    /** A size of the component around it (the 24 dp of the MealCard); the initial follows it. */
+    diameter: Dp = size.dp,
 ) {
     val c = MfpTheme.colors
     val (bg, fg) = when (tone) {
@@ -127,7 +129,7 @@ fun MfpAvatar(
     Box(
         modifier
             .then(if (ring) Modifier.border(2.dp, c.borderFocus, CircleShape).padding(2.dp).border(2.dp, c.bgApp, CircleShape).padding(2.dp) else Modifier)
-            .size(size.dp)
+            .size(diameter)
             .clip(CircleShape)
             .background(if (placeholder) c.bgSubtle else bg)
             .then(if (placeholder) Modifier.dashedCircle(c.borderControl) else Modifier)
@@ -137,7 +139,7 @@ fun MfpAvatar(
         Text(
             if (placeholder) placeholderText else avatarInitial(name),
             color = if (placeholder) c.textSecondary else fg,
-            fontSize = (size.dp.value * 0.4f).sp,
+            fontSize = (diameter.value * 0.4f).sp,
             fontWeight = FontWeight.Bold,
         )
     }
