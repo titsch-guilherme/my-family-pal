@@ -74,7 +74,8 @@ export class BackofficeStack extends Stack {
         authorizerError: '$context.authorizer.error',
       }),
     };
-    stage.defaultRouteSettings = { throttlingBurstLimit: 50, throttlingRateLimit: 20 };
+    // Of all the operators together. Each one has a limit of its own in the services (RN-BKO-API-006), which must come first.
+    stage.defaultRouteSettings = { throttlingBurstLimit: 200, throttlingRateLimit: 100 };
     const authorizer = new HttpJwtAuthorizer('Operators', props.userPool.userPoolProviderUrl, {
       authorizerName: 'operators',
       // A token of the web has no audience, and API Gateway then compares the app client; one of the MCP carries its address.
