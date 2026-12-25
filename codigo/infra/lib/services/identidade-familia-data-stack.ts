@@ -11,6 +11,8 @@ export const SERVICE = 'identidade-familia';
 export class IdentidadeFamiliaDataStack extends Stack {
   readonly writeTable: dynamodb.TableV2;
   readonly readTable: dynamodb.TableV2;
+  /** Timeline of the families and accounts, for the operators; an environment without the backoffice keeps none. */
+  readonly timelineTable: dynamodb.TableV2 | undefined;
 
   constructor(scope: Construct, id: string, config: EnvConfig, key: kms.IKey, props: StackProps) {
     super(scope, id, props);
@@ -31,5 +33,9 @@ export class IdentidadeFamiliaDataStack extends Stack {
       dynamoStream: dynamodb.StreamViewType.NEW_IMAGE,
     });
     this.readTable = new dynamodb.TableV2(this, 'ReadTable', { ...common, tableName: `mfp-${config.name}-${SERVICE}-read` });
+    // Each entry expires after 12 months (RN-BKO-VISAO-006).
+    this.timelineTable = config.backoffice
+      ? new dynamodb.TableV2(this, 'TimelineTable', { ...common, tableName: `mfp-${config.name}-${SERVICE}-timeline`, timeToLiveAttribute: 'expiresAt' })
+      : undefined;
   }
 }

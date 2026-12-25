@@ -1,14 +1,14 @@
 ---
 id: ESP-RF-BKO-CATBASE-001-servico-alimentacao
 status: em implementação   # a fazer | em implementação | implementada | a atualizar | obsoleta
-prontidao: bloqueada   # gerado
+prontidao: pronta   # gerado
 responsavel: 
 rf: RF-BKO-CATBASE-001
 componente: servico-alimentacao
 deriva_de: [01-requisitos-funcionais/05-backoffice/capacidades/gestao-de-catalogo-base/historias-de-usuario, 10-revisoes-de-requisitos/05-backoffice]
 afeta: [servico-alimentacao]
-base: 9da4d28431d57036
-atualizado: 2026-12-24
+base: fd2039a8f44a9e17
+atualizado: 2026-12-25
 ---
 
 # RF-BKO-CATBASE-001 · servico-alimentacao — Consultar o catálogo base
@@ -25,10 +25,10 @@ _Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numer
 | Verificação | Situação | Detalhe |
 |---|---|---|
 | RF aprovado na revisão (sem mudança depois) | ✅ | aprovado na rodada 2026-12-13-r01 (2026-12-13) |
-| Auditoria de prontidão do RF | ⛔ | Telas aprovadas: Catalogo (alterada depois da aprovação) |
+| Auditoria de prontidão do RF | ✅ | sem falhas |
 | Schemas dos contratos em `codigo/contratos` | ✅ | 3 publicados |
 
-**Bloqueada:** resolva os itens ⛔ antes de começar.
+**Pronta.**
 
 ## 2. Onde implementar
 
@@ -86,7 +86,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Cenário | `Filtros` | `bb7bb90c687457eb` |
 | RN | `RN-BKO-CATBASE-005` | `c84b18443b024894` |
 | Contrato | `codigo/contratos/nutrition/admin/commands/AdminExportBaseFoods.v1.json` | `9ed95384e277c2f5` |
-| Contrato | `codigo/contratos/nutrition/admin/queries/AdminGetBaseFood.v1.json` | `89baa3f3c95eaf90` |
+| Contrato | `codigo/contratos/nutrition/admin/queries/AdminGetBaseFood.v1.json` | `0c2afd6603f4cf32` |
 | Contrato | `codigo/contratos/nutrition/admin/queries/AdminSearchBaseFoods.v1.json` | `b13beba0713c1114` |
 <!-- gerado:fim -->
 
@@ -106,3 +106,5 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-24 | status a fazer → em implementação |  |
 | 2026-12-24 | base alterada; status em implementação → a atualizar | Contrato `codigo/contratos/nutrition/admin/queries/AdminGetBaseFood.v1.json` (2b4226e8→89baa3f3) |
 | 2026-12-24 | status a atualizar → em implementação |  |
+| 2026-12-25 | base alterada; status em implementação → a atualizar | Contrato `codigo/contratos/nutrition/admin/queries/AdminGetBaseFood.v1.json` (89baa3f3→0c2afd66) |
+| 2026-12-25 | status a atualizar → em implementação |  |

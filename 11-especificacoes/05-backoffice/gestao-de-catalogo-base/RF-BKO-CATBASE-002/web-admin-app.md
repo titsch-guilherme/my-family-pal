@@ -7,7 +7,7 @@ rf: RF-BKO-CATBASE-002
 componente: web-admin-app
 deriva_de: [01-requisitos-funcionais/05-backoffice/capacidades/gestao-de-catalogo-base/historias-de-usuario, 10-revisoes-de-requisitos/05-backoffice]
 afeta: [web-admin-app]
-base: 15f97f3edd159f5f
+base: 6af915f46a6cd86c
 atualizado: 2026-12-25
 ---
 
@@ -188,7 +188,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | RN | `RN-BKO-CATBASE-003` | `ef49647057ce82e3` |
 | RN | `RN-BKO-CATBASE-006` | `dfe8a861a32f7106` |
 | Contrato | `codigo/contratos/nutrition/admin/commands/AdminCreateCatalogBatchUpload.v1.json` | `9bc1757d424a7dbc` |
-| Contrato | `codigo/contratos/nutrition/admin/commands/AdminSubmitCatalogBatch.v1.json` | `c5488d290519b293` |
+| Contrato | `codigo/contratos/nutrition/admin/commands/AdminSubmitCatalogBatch.v1.json` | `5540cf1cdf59ed0a` |
 | Contrato | `codigo/contratos/nutrition/admin/queries/AdminGetCatalogBatch.v1.json` | `6c0d910a1630c9d3` |
 | Tela | `backoffice/Lotes` | `b5a65dce612acdbd` |
 | Componente | `Avatar` | `6401c9f0d21fa338` |
@@ -224,4 +224,5 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-24 | base alterada | Contrato `codigo/contratos/nutrition/admin/queries/AdminGetCatalogBatch.v1.json` (b18c4d70→6c0d910a) |
 | 2026-12-25 | base alterada | Contrato `codigo/contratos/nutrition/admin/commands/AdminSubmitCatalogBatch.v1.json` (e07bbdb8→c5488d29) |
 | 2026-12-25 | base alterada | Tela `backoffice/Lotes` (e1c18978→11d746c1) |
+| 2026-12-25 | base alterada | Contrato `codigo/contratos/nutrition/admin/commands/AdminSubmitCatalogBatch.v1.json` (c5488d29→5540cf1c) |
 | 2026-12-25 | base alterada | Fluxo `backoffice/02-lote-do-catalogo` (37b4080f→6dbac9d9); Tela `backoffice/Lotes` (11d746c1→b5a65dce) |

@@ -1,5 +1,5 @@
 import type { HistoryEntry, ManagedBaseFood } from '../../../domain/base-catalog.ts';
-import type { ManagedBaseCatalog } from '../../../ports/base-catalog-management.ts';
+import type { HistoryPage, ManagedBaseCatalog } from '../../../ports/base-catalog-management.ts';
 
 /** In-memory adapter: tests and local runs. */
 export class MemoryManagedBaseCatalog implements ManagedBaseCatalog {
@@ -19,7 +19,7 @@ export class MemoryManagedBaseCatalog implements ManagedBaseCatalog {
     return this.#foods.find((food) => food.foodId === foodId);
   }
 
-  async history(foodId: string, limit: number): Promise<ReadonlyArray<HistoryEntry>> {
-    return [...(this.#history[foodId] ?? [])].sort((a, b) => b.version - a.version).slice(0, limit);
+  async history(foodId: string, { limit, before = Infinity }: HistoryPage): Promise<ReadonlyArray<HistoryEntry>> {
+    return (this.#history[foodId] ?? []).filter(({ version }) => version < before).sort((a, b) => b.version - a.version).slice(0, limit);
   }
 }

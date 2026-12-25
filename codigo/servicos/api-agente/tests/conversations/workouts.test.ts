@@ -81,6 +81,27 @@ describe('exercises of the family, with the real services', () => {
     expect(await refused(world, 'update_custom_exercise', { exerciseId })).toContain('Nothing to change');
   });
 
+  it('[RF-SAU-EXERCICIO-003] C01 Criar: fica na biblioteca da família', async () => {
+    const world = await setup();
+    const name = 'Subida no caixote com mochila';
+    const card = await ask(world, 'create_custom_exercise', { name, primaryMuscles: ['quadriceps'], secondaryMuscles: [], equipment: 'other', logType: 'weight_reps' }, true);
+    const exerciseId = docsOf(world, 'EXERCISE')[0]?.id ?? '';
+    expect(card).toMatchObject({ title: name, link: { destination: 'health.exercise', entityId: exerciseId } });
+    expect(await world.onScreenQuery('health', 'GetExercise', { exerciseId })).toMatchObject({ name, origin: 'family', equipment: 'other', logType: 'weight_reps' });
+    // Of the whole family: someone else already has it in a workout.
+    expect(await makeWorkout(world, 'marina', world.family.marinaId, 'Pernas', [exerciseId])).not.toBe('');
+  });
+
+  it('[RF-SAU-EXERCICIO-003] C05 Exercício por tempo: conta para baixo, ou com cronômetro', async () => {
+    const world = await setup();
+    const create = async (name: string, timerMode: string) => {
+      await ask(world, 'create_custom_exercise', { name, primaryMuscles: ['quadriceps'], secondaryMuscles: [], equipment: 'bodyweight', logType: 'duration', timerMode }, true);
+      return world.onScreenQuery('health', 'GetExercise', { exerciseId: docsOf(world, 'EXERCISE').find((doc) => doc.name === name)?.id ?? '' });
+    };
+    expect(await create('Cadeirinha na parede', 'countdown')).toMatchObject({ logType: 'duration', timerMode: 'countdown' });
+    expect(await create('Corda no quintal', 'stopwatch')).toMatchObject({ logType: 'duration', timerMode: 'stopwatch' });
+  });
+
   it('[RF-SAU-EXERCICIO-007] C01 Adicionar o vídeo, trocar e tirar, em qualquer exercício e só com um link do YouTube', async () => {
     const world = await setup();
     const exerciseId = 'barbell-bench-press';

@@ -1,9 +1,9 @@
 {
   "modulo": "05-backoffice",
-  "sha": "efd9ba479",
-  "data": "2026-12-25T00:24:44",
+  "sha": "5e854ca65",
+  "data": "2026-12-25T01:43:56",
   "pronto": false,
-  "bloqueios": 2,
+  "bloqueios": 1,
   "secoes": [
     {
       "chave": "requisitos",
@@ -17,17 +17,21 @@
       "titulo": "Protótipos: auditoria do gabarito (controles nativos, tamanho zero, vazamento, classes, estados)",
       "bloqueios": [],
       "avisos": [],
-      "resumo": "412 renderizações em 9 telas"
+      "resumo": "416 renderizações em 9 telas"
     },
     {
       "chave": "consistencia",
       "titulo": "Protótipos: consistência entre tamanhos, estados e telas da capacidade",
       "bloqueios": [],
       "avisos": [
-        "Catalogo [parcial] `mfp-card` \"Arroz branco cozido Energia 128 kcal / 100 g Proteína 2,5 g Carboidrat…\": saiu em Catalogo: salvo@compact, salvo@expanded, salvo@large, salvo@medium; continua como era em Catalogo: desativar@compact, desativar@expanded, desativar@large, desativar@medium, leitura@compact, leitura@expanded (+6)",
-        "Catalogo [parcial] `mfp-text-caption` \"ali_00231 · USDA · versão 4\": saiu em Catalogo: salvo@compact, salvo@expanded, salvo@large, salvo@medium; continua como era em Catalogo: desativar@compact, desativar@expanded, desativar@large, desativar@medium, editar@compact, editar@expanded (+10)"
+        "Catalogo [parcial] `mfp-badge` \"2\": saiu em Catalogo: leitura@compact, leitura@expanded, leitura@large, leitura@medium; continua como era em Catalogo: desativar@compact, desativar@expanded, desativar@large, desativar@medium, editar@compact, editar@expanded (+18)",
+        "Catalogo [parcial] `mfp-tabs` \"Itens Sugestões das famílias\": saiu em Catalogo: leitura@compact, leitura@expanded, leitura@large, leitura@medium; continua como era em Catalogo: desativar@compact, desativar@expanded, desativar@large, desativar@medium, editar@compact, editar@expanded (+18)",
+        "Catalogo [parcial] `mfp-button` \"Arroz branco cozido\": largura/posição/fonte (3, 4, 14) → (4, 4, 14) (vigésimos da tela, px) em Catalogo: salvo@medium; continua como era em Catalogo: desativar@medium, editar@medium, leitura@medium, lista@medium",
+        "Catalogo [parcial] `mfp-button` \"Arroz integral cozido\": largura/posição/fonte (3, 4, 14) → (4, 4, 14) (vigésimos da tela, px) em Catalogo: salvo@medium; continua como era em Catalogo: desativar@medium, editar@medium, leitura@medium, lista@medium",
+        "Catalogo [parcial] `mfp-button` \"Arroz parboilizado Tio João\": largura/posição/fonte (2, 5, 14) → (3, 5, 14) (vigésimos da tela, px) em Catalogo: salvo@large; continua como era em Catalogo: desativar@large, editar@large, leitura@large, lista@large",
+        "Catalogo [parcial] `mfp-button` \"Arroz parboilizado Tio João\": largura/posição/fonte (3, 4, 14) → (4, 4, 14) (vigésimos da tela, px) em Catalogo: salvo@medium; continua como era em Catalogo: desativar@medium, editar@medium, leitura@medium, lista@medium"
       ],
-      "resumo": "412 células em 9 telas"
+      "resumo": "416 células em 9 telas"
     },
     {
       "chave": "textos",
@@ -83,9 +87,7 @@
     {
       "chave": "divergencias",
       "titulo": "Nenhuma divergência aberta",
-      "bloqueios": [
-        "divergência DIV-1461 (aberta): `RN-BKO-MCP-006` limita as listas a 100 itens por chamada, com cursor; `AdminListAssistant"
-      ],
+      "bloqueios": [],
       "avisos": [],
       "resumo": ""
     }
