@@ -57,7 +57,7 @@ function FormScreen({ context, today, initial, task: opened, occurrenceKey, read
   const [step, setStep] = useState<Step | null>(null);
   const [failure, setFailure] = useState<string | null>(null);
   const root = useFocusOnError(tried);
-  const errors = tried > 0 ? validate(form) : [];
+  const errors = tried > 0 ? validate(form, task && before) : [];
   const dirty = form !== before && JSON.stringify(form) !== JSON.stringify(before);
   const title = task ? t.taskForm.edit : form.type === 'routine' ? t.taskForm.newRoutine : t.taskForm.newChore;
 
@@ -106,7 +106,7 @@ function FormScreen({ context, today, initial, task: opened, occurrenceKey, read
     setFailure(null);
     setOffline(!online);
     setTried((n) => n + 1);
-    if (validate(form).length > 0 || !online || command.isPending) return;
+    if (validate(form, task && before).length > 0 || !online || command.isPending) return;
     if (!task) return create();
     if (Object.keys(changesOf(before, form, 'thisAndFollowing', deviceZone())).length === 0) return leave();
     if (!task.recurrence) return askWhom('thisAndFollowing');

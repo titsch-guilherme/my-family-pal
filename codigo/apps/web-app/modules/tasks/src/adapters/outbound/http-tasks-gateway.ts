@@ -21,6 +21,8 @@ const BOARD_KINDS = ['task/', 'mark/'];
 
 const REFUSALS: Readonly<Record<string, TaskRefusal>> = {
   'task-not-found': 'gone',
+  // Somebody ended the repetition before this time, or deleted only this one.
+  'occurrence-not-found': 'gone',
   'version-conflict': 'changed',
   'date-outside-cycle': 'dateOutsideCycle',
   'too-many-tasks': 'tooMany',

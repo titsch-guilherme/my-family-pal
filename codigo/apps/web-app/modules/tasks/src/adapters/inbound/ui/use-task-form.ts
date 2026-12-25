@@ -1,7 +1,7 @@
 // Reading a task to change it, and the commands that create, change and delete one.
 
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useTasksDependencies } from '../../../di/tasks-dependencies.tsx';
 import type { BoardContext } from '../../../domain/board.ts';
 import type { TasksGateway } from '../../../domain/tasks-gateway.ts';
@@ -12,8 +12,10 @@ export function useTaskToEdit(context: BoardContext | null | undefined, seriesId
   const { gateway } = useTasksDependencies();
   const familyId = context?.familyId ?? '';
   const read = (signal?: AbortSignal) => gateway.getTask({ familyId, seriesId: seriesId ?? '', ...(occurrenceKey ? { occurrenceKey } : {}), today }, signal ? { signal } : {});
+  // The day the form opened on: with the new day in the key, midnight would load it again over what was filled in.
+  const [opened] = useState(today);
   const task = useQuery({
-    queryKey: [...keys.family(familyId), 'edit', seriesId, occurrenceKey, today],
+    queryKey: [...keys.family(familyId), 'edit', seriesId, occurrenceKey, opened],
     queryFn: ({ signal }) => read(signal),
     enabled: familyId !== '' && seriesId !== undefined,
     gcTime: 0,

@@ -195,18 +195,24 @@ export const nextAfterDone = ({ rightAway, unit, interval }: TaskForm, today: st
   return { day: () => addDays(today, interval), week: () => addDays(today, 7 * interval), month: () => inMonths(today, interval, day), year: () => inMonths(today, 12 * interval, day) }[unit]();
 };
 
+const same = (a: unknown, b: unknown) => JSON.stringify(a) === JSON.stringify(b);
+
 export type FormField = 'title' | 'members' | 'dayParts' | 'weekdays' | 'until' | 'duration';
 
-/** What is missing or wrong, by field, in the order of the screen. */
-export const validate = (form: TaskForm): ReadonlyArray<FormField> => {
+/**
+ * What is missing or wrong, by field, in the order of the screen. `before`: the task being changed. Its last time falls on
+ * the end of the repetition, so the end is only looked at when the dates change.
+ */
+export const validate = (form: TaskForm, before?: TaskForm): ReadonlyArray<FormField> => {
   const scheduled = form.repeats && !form.afterDone;
   const minutes = Number(form.duration);
+  const sameDates = before?.date === form.date && same(recurrenceOf(before), recurrenceOf(form));
   const wrong: ReadonlyArray<readonly [FormField, boolean]> = [
     ['title', form.title.trim() === ''],
     ['members', !form.open && form.memberIds.length === 0],
     ['weekdays', scheduled && form.unit === 'week' && form.weekdays.length === 0],
     ['dayParts', form.type === 'routine' && form.dayParts.length === 0],
-    ['until', scheduled && form.until !== '' && form.date !== '' && (form.until <= form.date || (form.weekdays.length > 0 && firstDates(form, 1).length === 0))],
+    ['until', !sameDates && scheduled && form.until !== '' && form.date !== '' && (form.until <= form.date || (form.weekdays.length > 0 && firstDates(form, 1).length === 0))],
     ['duration', form.duration !== '' && !(Number.isInteger(minutes) && minutes >= 1 && minutes <= DURATION_MAX)],
   ];
   return wrong.flatMap(([field, is]) => (is ? [field] : []));
@@ -238,7 +244,6 @@ export const choreOf = (form: TaskForm, timeZone: string): NewChore => {
   };
 };
 
-const same = (a: unknown, b: unknown) => JSON.stringify(a) === JSON.stringify(b);
 /** Without a rotation the order in which the members were chosen says nothing. */
 const comparable = (form: TaskForm) => {
   const assignment = assignmentOf(form);

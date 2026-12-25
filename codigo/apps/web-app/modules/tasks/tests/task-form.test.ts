@@ -42,6 +42,12 @@ describe('RF-TAR-QUADRO-007 only what changed is sent', () => {
   it('opening and saving changes nothing, also on the last day of a short month', () => {
     expect(changesOf(before, { ...before, memberIds: ['m', 'g'], title: ' Aluguel ' }, 'thisAndFollowing', 'UTC')).toEqual({});
   });
+  it('the last time falls on the end of the repetition and can still be changed', () => {
+    const last = formOf({ ...task, recurrence: { mode: 'scheduled', frequency: 'weekly', interval: 1, weekdays: ['SU'], until: '2027-02-28' } }, '2027-02-28');
+    expect(validate({ ...last, title: 'Aluguel da casa' }, last)).toEqual([]);
+    expect(validate({ ...last, until: '2027-02-27' }, last)).toEqual(['until']);
+    expect(validate(last)).toEqual(['until']);
+  });
   it('an emptied field is cleared', () => {
     expect(changesOf(before, { ...before, description: '' }, 'this', 'UTC')).toEqual({ description: null });
   });

@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-import { fireEvent, screen, waitFor, within } from '@testing-library/react';
+import { act, fireEvent, screen, waitFor, within } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
 import { createFakeTasksGateway, createFakeTasksState } from '../src/adapters/outbound/fake-tasks-gateway.ts';
 import type { TaskUpdate } from '../src/domain/task.ts';
@@ -123,6 +123,19 @@ describe('RF-TAR-QUADRO-007 Editar uma tarefa', () => {
     type('Título', 'Consertar o portão');
     press('Salvar');
     expect(await sent(harness)).toMatchObject({ scope: 'thisAndFollowing', changes: { title: 'Consertar o portão' } });
+  });
+
+  it('the day turns with the form open: what was filled in stays', async () => {
+    let at = new Date(2026, 11, 8, 23, 59);
+    const { calls } = await edit(LIXO, { now: () => at });
+    type('Título', 'Levar o lixo seco');
+    at = new Date(2026, 11, 9, 0, 1);
+    act(() => void document.dispatchEvent(new Event('visibilitychange')));
+    expect((screen.getByLabelText(/^Título/) as HTMLInputElement).value).toBe('Levar o lixo seco');
+    press('Salvar');
+    press('Esta e as próximas');
+    await waitFor(() => expect(calls.updateTask.mock.calls[0]?.[0]).toMatchObject({ today: '2026-12-09', changes: { title: 'Levar o lixo seco' } }));
+    expect(calls.getTask).toHaveBeenCalledTimes(1);
   });
 
   it('nothing changed: it only goes back', async () => {

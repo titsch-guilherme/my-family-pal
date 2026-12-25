@@ -58,6 +58,7 @@ describe('HTTP gateway of the tasks', () => {
 
   it.each([
     ['task-not-found', 404, 'gone'],
+    ['occurrence-not-found', 404, 'gone'],
     ['version-conflict', 409, 'changed'],
     ['date-outside-cycle', 422, 'dateOutsideCycle'],
     ['too-many-tasks', 422, 'tooMany'],
