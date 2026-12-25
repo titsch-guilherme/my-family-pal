@@ -7,6 +7,7 @@
 //   RF-ALI-ALIMENTO-001 · C01 Busca encontra itens do catálogo base e da família; C02 Busca sem resultado; C03 Busca
 //                         curta demais
 //   RF-ALI-ALIMENTO-003 · C01 Detalhes
+//   RF-ALI-ALIMENTO-004 · C02 Já adicionado
 //   RF-ALI-ALIMENTO-005 · C01 Cadastro válido; C02 Dados obrigatórios ausentes; C03 Valores impossíveis
 //   RF-ALI-ALIMENTO-006 · C02 Item do catálogo base
 //   RF-ALI-ALIMENTO-007 · C01 Exclusão de alimento sem uso
@@ -19,8 +20,8 @@
 //   RF-ALI-ALIMENTO-016 · C01 Valores por porção
 // The base catalog of dev is the USDA load, named in the language of the app (DEC-346): the journey uses "Iogurte, natural, desnatado" where the scenarios
 // speak of "Iogurte natural integral". What the published app does not do as the scenario says stays out of this list
-// (the serving asked when adding from the base, the add action hidden once the food is in the family, the steps of the
-// registration, the serving name required, the refusal to delete a food in use; DIV-186 to DIV-191).
+// (the serving asked when adding from the base, the steps of the
+// registration, the serving name required, the refusal to delete a food in use; DIV-186 and DIV-188 to DIV-191).
 import { expect, openSignIn, signInWithPassword, test } from '../../support/journey.mjs';
 
 const BASE_ITEM = 'Iogurte, natural, desnatado';
@@ -55,7 +56,7 @@ const openFood = async (page, name) => {
   await expect(page.getByRole('heading', { level: 1, name })).toBeVisible();
 };
 
-test('[RF-ALI-ALIMENTO-001][RF-ALI-ALIMENTO-003][RF-ALI-ALIMENTO-005][RF-ALI-ALIMENTO-006][RF-ALI-ALIMENTO-007][RF-ALI-ALIMENTO-010][RF-ALI-ALIMENTO-011][RF-ALI-ALIMENTO-012][RF-ALI-ALIMENTO-013][RF-ALI-ALIMENTO-014][RF-ALI-ALIMENTO-015][RF-ALI-ALIMENTO-016] 01 catálogo de alimentos', async ({ page, env, accounts }) => {
+test('[RF-ALI-ALIMENTO-001][RF-ALI-ALIMENTO-003][RF-ALI-ALIMENTO-004][RF-ALI-ALIMENTO-005][RF-ALI-ALIMENTO-006][RF-ALI-ALIMENTO-007][RF-ALI-ALIMENTO-010][RF-ALI-ALIMENTO-011][RF-ALI-ALIMENTO-012][RF-ALI-ALIMENTO-013][RF-ALI-ALIMENTO-014][RF-ALI-ALIMENTO-015][RF-ALI-ALIMENTO-016] 01 catálogo de alimentos', async ({ page, env, accounts }) => {
   await test.step('pré-voo: conta de teste vazia; entra, aceita os termos, cria a família e abre Alimentos', async () => {
     const account = await accounts.create('Marina Teste');
     await openSignIn(page, env);
@@ -100,7 +101,7 @@ test('[RF-ALI-ALIMENTO-001][RF-ALI-ALIMENTO-003][RF-ALI-ALIMENTO-005][RF-ALI-ALI
     await expect(page.getByRole('button', { name: 'Editar' })).toHaveCount(0);
   });
 
-  await test.step('adicionar à família: volta à lista com a cópia da família; o item base diz que já está lá', async () => {
+  await test.step('adicionar à família: volta à lista com a cópia da família; o item base diz que já está lá, sem a ação (ALIMENTO-004 C02)', async () => {
     await page.getByRole('button', { name: 'Adicionar ao catálogo da família' }).click();
     await expect(page.getByRole('status').filter({ hasText: `${BASE_ITEM} agora é da família.` })).toBeVisible();
     await expect(page.getByText('Da família (1)')).toBeVisible();
@@ -108,9 +109,8 @@ test('[RF-ALI-ALIMENTO-001][RF-ALI-ALIMENTO-003][RF-ALI-ALIMENTO-005][RF-ALI-ALI
     await search(page).fill('iogurte natural desnatado');
     await page.getByRole('main').locator('a[href$="/foods/usda-2647437"]').click();
     await expect(page.getByRole('heading', { level: 1, name: BASE_ITEM })).toBeVisible();
-    // The base item still offers the action after the copy exists (DIV-187); pressing it again only says so.
-    await page.getByRole('button', { name: 'Adicionar ao catálogo da família' }).click();
-    await expect(page.getByRole('status').filter({ hasText: 'Já está no catálogo da família' })).toBeVisible();
+    await expect(page.getByText('Já está no catálogo da família')).toBeVisible();
+    await expect(page.getByRole('button', { name: 'Adicionar ao catálogo da família' })).toHaveCount(0);
     await page.getByRole('navigation', { name: 'Navegação principal' }).getByRole('link', { name: 'Alimentos' }).click();
     await expect(page.getByText('Da família (1)')).toBeVisible();
   });
