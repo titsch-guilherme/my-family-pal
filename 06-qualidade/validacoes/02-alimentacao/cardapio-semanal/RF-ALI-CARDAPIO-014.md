@@ -123,8 +123,8 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E3 | 2026-12-25 | `3e07b4dfe` | dev (Playwright, web-app publicado) | passou | Jornada web `18-ingrediente-flexivel`: C01, C07, C08, C09 e C10, contra o web e o serviço de dev |
 | E4 | 2026-12-25 | `5a4a81466` | Local (JVM, Gradle) | passou | PR do Android do cardápio (branch `claude/project-thread-wd46ha`): suíte `unit-jvm` do app Android; capturas do Cardápio no Android em 95% ou mais |
 | E5 | 2026-12-25 | `5366f0d51` | Local (JVM, Gradle) | passou | O mesmo PR, com a main dos PRs 735, 737 e 738 e o limite de 10.000 g conferido depois da conversão das onças: suíte `unit-jvm` inteira e capturas do Cardápio refeitas |
-| E6 | 2026-12-25 | `c80da54ce` | Local (Vitest) | passou | PR do aviso de meta mudada e do selo "Meta atendida" (branch `claude/project-thread-wd46ha`): módulos do web-app e `ui-web`; o `servico-alimentacao` passou em `efb554738`, com o mesmo código |
-| E7 | 2026-12-25 | `c80da54ce` | Local (JVM, Gradle) | passou | PR do aviso de meta mudada e do selo "Meta atendida" (branch `claude/project-thread-wd46ha`): suíte `unit-jvm` inteira do app Android |
+| E6 | 2026-12-25 | `7b431539b` | Local (Vitest) | passou | PR do aviso de meta mudada e do selo "Meta atendida" (branch `claude/project-thread-wd46ha`): command-side e query-side do `servico-alimentacao`, módulos do web-app e `ui-web` |
+| E7 | 2026-12-25 | `7b431539b` | Local (JVM, Gradle) | passou | PR do aviso de meta mudada e do selo "Meta atendida" (branch `claude/project-thread-wd46ha`): suíte `unit-jvm` inteira do app Android |
 
 ## 3. RNF verificados junto
 
