@@ -6,6 +6,10 @@ import { authorOf } from './team.ts';
 
 export type FoodState = 'solid' | 'liquid';
 export type Source = 'base' | 'family';
+/** Where the data of a base item came from (ADR-0046): the detail credits it, and so does the family's copy. */
+export type DataSource = 'usda' | 'open-food-facts';
+/** Id of a branded product of Open Food Facts: this and its 14-digit code (RN-ALI-ALIMENTO-022). */
+export const BRANDED_PREFIX = 'off-';
 /** Language of the names of base items (ADR-0075 option D), as in GetExercise. */
 export type Locale = 'pt-BR' | 'en-US';
 
@@ -145,11 +149,17 @@ const compositionOf = ({ servingName, servingMeasureId, ingredients, partialNutr
   partialNutrients: [...partialNutrients],
 });
 
+/** The source by the id of the base item, which a copy keeps for good, even edited (RN-ALI-ALIMENTO-022 f). */
+export const dataSourceOf = (baseFoodId: string | null): DataSource | undefined =>
+  baseFoodId?.startsWith(BRANDED_PREFIX) ? 'open-food-facts' : baseFoodId?.startsWith('usda-') ? 'usda' : undefined;
+
 /** QRY-GetFood. */
 export function foodDetail(food: FoodValues, source: Source, menuMeals: ReadonlyArray<string>, family?: FamilyFoodView, locale?: Locale) {
+  const dataSource = dataSourceOf(family ? family.fromBaseFoodId : food.foodId);
   return {
     foodId: food.foodId,
     source,
+    ...(dataSource ? { dataSource } : {}),
     name: nameIn(food, locale),
     brand: food.brand,
     state: food.state,
