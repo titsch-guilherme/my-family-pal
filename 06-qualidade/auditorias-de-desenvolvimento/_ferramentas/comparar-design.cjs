@@ -328,6 +328,7 @@ async function compararNoNavegador({ protoUrl, implUrl, largura, busca, corte, m
         }
         // `prototipo_ocultar` de novo: reabrir a página descarta o estilo aplicado acima.
         await page.addStyleTag({ content: `.proto-dock${ocultar ? ',' + ocultar : ''} { display: none !important; }` });
+        if (item.rolar_ate) await rolarAte(page.locator('body'), item.rolar_ate);
         await page.waitForTimeout(400);
         await page.screenshot({ path: protoPng });
       }
