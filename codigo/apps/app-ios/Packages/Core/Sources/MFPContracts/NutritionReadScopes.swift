@@ -8,7 +8,7 @@ public enum NutritionReadScopes {
         "LookupFoodByBarcode": ["food"],
         "GetFoodDiary": ["entry", "targets", "restrictions", "menu"],
         "ListRecentAndFavoriteItems": ["entry", "favorite", "food", "recipe"],
-        "GetMemberMacroTargets": ["targets"],
+        "GetMemberMacroTargets": ["targets", "dailyfoods", "food"],
         "CalculateSuggestedMacroTargets": [],
         "GetDietaryRestrictions": ["restrictions"],
         "SearchRecipes": ["recipe"],
