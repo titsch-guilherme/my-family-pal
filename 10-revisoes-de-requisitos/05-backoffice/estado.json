@@ -7124,6 +7124,20 @@
           "hash": "8c7cc5a1bf82adff",
           "hash_anterior": "7c45049c50dc93d1",
           "feedback": "correção mecânica (DEC-054: o destino do texto segue a tela aprovada de cada plataforma); DIV-1960"
+        },
+        {
+          "rodada": "2026-12-24-r41",
+          "data": "2026-12-25",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: o destino do texto segue a tela aprovada de cada plataforma",
+          "divergencias": [
+            "DIV-1960"
+          ],
+          "hash": "8c7cc5a1bf82adff",
+          "hash_anterior": "7a92b747b85f1305",
+          "feedback": "correção mecânica (DEC-054: o destino do texto segue a tela aprovada de cada plataforma); DIV-1960"
         }
       ],
       "decisao": "aprovado",
@@ -7131,7 +7145,7 @@
       "data": "2026-12-25",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "7a92b747b85f1305"
+      "hash": "8c7cc5a1bf82adff"
     },
     "CT:RF-BKO-MCPMEM-001": {
       "tipo": "CT",
