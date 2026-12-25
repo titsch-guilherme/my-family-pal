@@ -73,6 +73,8 @@ export interface ConnectionStore {
   list(operatorId: string, now: Date): Promise<ReadonlyArray<Connection>>;
   /** From now on `use` refuses it; `false` when the operator has no such connection. */
   revoke(operatorId: string, id: string): Promise<boolean>;
+  /** From now on `use` refuses every sign-in made until `at`, also one never seen here. Returns how many connections it cut. */
+  revokeAll(operatorId: string, at: Date): Promise<number>;
 }
 
 export interface Reason {

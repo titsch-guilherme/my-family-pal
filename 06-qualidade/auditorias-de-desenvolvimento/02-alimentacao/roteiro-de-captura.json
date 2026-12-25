@@ -418,6 +418,51 @@
    "como_chegar": "AdicionarAlimento, estado `detalhe` do protótipo: Detalhe e Quanto?"
   },
   {
+   "id": "adicionar-alimento-detalhe-marca",
+   "tela": "AdicionarAlimento",
+   "estado": "detalheMarca",
+   "rfs": [
+    "RF-ALI-ALIMENTO-020"
+   ],
+   "criterios": [
+    "RF-ALI-ALIMENTO-020:C01",
+    "RF-ALI-ALIMENTO-020:C03"
+   ],
+   "descricao": "Quanto? de um produto de marca",
+   "plataformas": [
+    "web",
+    "and",
+    "ios"
+   ],
+   "web": {
+    "rota": "diary/add?meal=afternoon_snack",
+    "passos": [
+     {
+      "preencher": {
+       "campo": "Buscar alimento ou receita",
+       "valor": "honey oat"
+      }
+     },
+     {
+      "pausa": 600
+     },
+     {
+      "clicar": {
+       "texto": "Honey oat granola bar",
+       "exato": true
+      }
+     }
+    ],
+    "tamanhos": [
+     "compact",
+     "medium",
+     "expanded",
+     "large"
+    ]
+   },
+   "como_chegar": "AdicionarAlimento, estado `detalheMarca` do protótipo: buscar \"honey oat\" e tocar no produto"
+  },
+  {
    "id": "adicionar-alimento-liquido",
    "tela": "AdicionarAlimento",
    "estado": "liquido",
@@ -883,6 +928,86 @@
     ]
    },
    "como_chegar": "Alimentos, estado `detalheBase` do protótipo: Alimento do catálogo base, só leitura"
+  },
+  {
+   "id": "alimentos-detalhe-marca",
+   "tela": "Alimentos",
+   "estado": "detalheMarca",
+   "rfs": [
+    "RF-ALI-ALIMENTO-020"
+   ],
+   "criterios": [
+    "RF-ALI-ALIMENTO-020:C01",
+    "RF-ALI-ALIMENTO-020:C03"
+   ],
+   "descricao": "Produto de marca do Open Food Facts",
+   "plataformas": [
+    "web",
+    "and",
+    "ios"
+   ],
+   "web": {
+    "rota": "foods/off-00078000000017",
+    "tamanhos": [
+     "compact",
+     "medium",
+     "expanded",
+     "large"
+    ]
+   },
+   "como_chegar": "Alimentos, estado `detalheMarca` do protótipo: digitar o código 0078000000017 e abrir o detalhe"
+  },
+  {
+   "id": "alimentos-detalhe-marca-familia",
+   "tela": "Alimentos",
+   "estado": "detalheMarca",
+   "rfs": [
+    "RF-ALI-ALIMENTO-020"
+   ],
+   "criterios": [
+    "RF-ALI-ALIMENTO-020:C02"
+   ],
+   "descricao": "A cópia da família de um produto de marca mostra a mesma fonte (o protótipo não desenha este estado)",
+   "plataformas": [
+    "web",
+    "and",
+    "ios"
+   ],
+   "so_evidencia": [
+    "web",
+    "and",
+    "ios"
+   ],
+   "web": {
+    "rota": "foods/off-00078000000017",
+    "passos": [
+     {
+      "clicar": "Adicionar ao catálogo da família"
+     },
+     {
+      "esperar": "Honey oat granola bar agora é da família."
+     },
+     {
+      "clicar": {
+       "texto": "Honey oat granola bar",
+       "exato": true
+      }
+     },
+     {
+      "clicar": {
+       "texto": "Fonte: Open Food Facts (ODbL).",
+       "exato": true
+      }
+     }
+    ],
+    "tamanhos": [
+     "compact",
+     "medium",
+     "expanded",
+     "large"
+    ]
+   },
+   "como_chegar": "Alimentos: adicionar \"Honey oat granola bar\" à família e abrir a cópia pela lista"
   },
   {
    "id": "alimentos-adicionado",

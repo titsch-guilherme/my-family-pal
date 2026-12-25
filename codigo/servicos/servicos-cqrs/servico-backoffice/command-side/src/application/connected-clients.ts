@@ -100,10 +100,3 @@ export const revokeConnectedClient = (deps: ConnectedClientDeps): TwoStepCommand
     },
   };
 };
-
-/** Cognito ends the renewal of the sessions, and this ends the tokens already issued. Returns how many connections it cut. */
-export const revokeAll = async ({ connections, clock }: Pick<ConnectedClientDeps, 'connections' | 'clock'>, operatorId: string): Promise<number> => {
-  const open = await connections.list(operatorId, clock.now());
-  const revoked = await Promise.all(open.map(({ id }) => connections.revoke(operatorId, id)));
-  return revoked.filter(Boolean).length;
-};
