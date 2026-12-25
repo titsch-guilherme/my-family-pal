@@ -3310,7 +3310,8 @@
       "cenario": "C03",
       "titulo": "Favoritos são da família",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "10-outro-adulto-e-dependente-com-conta"
     },
     {
       "rf": "RF-ALI-DIARIO-010",
