@@ -19,12 +19,19 @@ class ReadYourWrites @Inject constructor() {
     /** In the order written: a newer version is put back at the end, so [readMany] takes the newest writes. */
     private val written = linkedMapOf<String, Int>()
 
+    /**
+     * The highest version ever written, never forgotten: when it moves while a read travels, that answer is old, even if
+     * another read has already waited for the new version and forgotten it.
+     */
+    private val latest = mutableMapOf<String, Int>()
+
     /** Keeps the highest version of each aggregate; true when the reply had any. */
     fun record(versions: List<AggregateVersion>): Boolean = synchronized(written) {
         for ((aggregateId, version) in versions) {
             if (version > (written[aggregateId] ?: 0)) {
                 written.remove(aggregateId)
                 written[aggregateId] = version
+                latest[aggregateId] = maxOf(version, latest[aggregateId] ?: 0)
             }
         }
         versions.isNotEmpty()
@@ -33,41 +40,70 @@ class ReadYourWrites @Inject constructor() {
     /** The version a read of the aggregate waits for, if a command of this run wrote it and no read has caught up. */
     fun minVersion(aggregateId: String?): Int? = aggregateId?.let { synchronized(written) { written[it] } }
 
-    /** Reads the aggregate with its `minVersion` (null: no wait) until the projection has it. */
+    /** The highest version this run ever wrote of the aggregate: a copy kept in memory is old when it moves. */
+    fun latestVersion(aggregateId: String): Int? = synchronized(written) { latest[aggregateId] }
+
+    /**
+     * Reads the aggregate with its `minVersion` (null: no wait) until the projection has it. Each new read asks for the
+     * newest version: a command sent while this read waits or travels makes its answer old, so it is asked again (DIV-552).
+     */
     suspend fun <T> read(aggregateId: String?, read: suspend (minVersion: Int?) -> MfpResult<T>): MfpResult<T> {
-        val version = minVersion(aggregateId) ?: return read(null)
-        for (wait in listOf(0L) + DELAYS_MS) {
-            if (wait > 0) delay(wait)
-            val answer = read(version)
-            if (!answer.isProjectionBehind()) {
-                if (answer is MfpResult.Success) forget(aggregateId!!, version)
-                return answer
-            }
-        }
-        // Never hold the screen: after the last wait, whatever the projection has (ADR-0078 §5).
-        forget(aggregateId!!, version)
-        return read(null)
+        if (aggregateId == null) return read(null)
+        var asked: Int? = null
+        return waiting(
+            attempt = {
+                upToDate({ latestVersion(aggregateId) }) {
+                    asked = minVersion(aggregateId)
+                    read(asked)
+                }
+            },
+            caughtUp = { asked?.let { forget(aggregateId, it) } },
+            plain = { read(null) },
+        )
     }
 
     /**
      * The same for a read of many aggregates (a list), for services whose aggregate is the document (health, DEC-900):
      * the versions this run wrote of the aggregates [select] takes (at most [MAX_VERSIONS_PER_READ], the newest writes)
      * go in the read, and are forgotten on the first read that answers or when the waits run out. With none, one plain
-     * read (an empty list).
+     * read (an empty list). A write that lands meanwhile is asked for too, as in [read].
      */
     suspend fun <T> readMany(select: (aggregateId: String) -> Boolean, read: suspend (versions: List<AggregateVersion>) -> MfpResult<T>): MfpResult<T> {
-        val pending = synchronized(written) { written.filterKeys(select).map { (id, v) -> AggregateVersion(id, v) } }.takeLast(MAX_VERSIONS_PER_READ)
-        if (pending.isEmpty()) return read(emptyList())
+        var asked = emptyList<AggregateVersion>()
+        return waiting(
+            attempt = {
+                upToDate({ synchronized(written) { latest.filterKeys(select) } }) {
+                    asked = synchronized(written) { written.filterKeys(select).map { (id, v) -> AggregateVersion(id, v) } }.takeLast(MAX_VERSIONS_PER_READ)
+                    read(asked)
+                }
+            },
+            caughtUp = { asked.forEach { forget(it.aggregateId, it.version) } },
+            plain = { read(emptyList()) },
+        )
+    }
+
+    /** Asks again while a write moves [version] during the read: that answer is from before the write. */
+    private suspend fun <T> upToDate(version: () -> Any?, read: suspend () -> MfpResult<T>): MfpResult<T> {
+        while (true) {
+            val before = version()
+            val answer = read()
+            if (answer is MfpResult.Failure || version() == before) return answer
+        }
+    }
+
+    /** Asks [attempt] until it answers, waiting between the `projection-behind` answers; then the [plain] read (ADR-0078 §5). */
+    private suspend fun <T> waiting(attempt: suspend () -> MfpResult<T>, caughtUp: () -> Unit, plain: suspend () -> MfpResult<T>): MfpResult<T> {
         for (wait in listOf(0L) + DELAYS_MS) {
             if (wait > 0) delay(wait)
-            val answer = read(pending)
+            val answer = attempt()
             if (!answer.isProjectionBehind()) {
-                if (answer is MfpResult.Success) pending.forEach { forget(it.aggregateId, it.version) }
+                if (answer is MfpResult.Success) caughtUp()
                 return answer
             }
         }
-        pending.forEach { forget(it.aggregateId, it.version) }
-        return read(emptyList())
+        // Never hold the screen: after the last wait, whatever the projection has.
+        caughtUp()
+        return plain()
     }
 
     private fun forget(aggregateId: String, version: Int) = synchronized(written) {
@@ -86,6 +122,10 @@ class ReadYourWrites @Inject constructor() {
 
         /** `versions` of a query: `<aggregateId>:<version>` pairs separated by commas (DEC-900). */
         fun versionsParam(versions: List<AggregateVersion>): String = versions.joinToString(",") { "${it.aggregateId}:${it.version}" }
+
+        /** The parameters of a query with its `minVersion`, when there is one to wait for. */
+        fun Map<String, String>.withMinVersion(minVersion: Int?): Map<String, String> =
+            if (minVersion == null) this else this + ("minVersion" to minVersion.toString())
 
         fun MfpResult<*>.isProjectionBehind(): Boolean = this is MfpResult.Failure && (error as? MfpError.Conflict)?.code == PROJECTION_BEHIND
     }

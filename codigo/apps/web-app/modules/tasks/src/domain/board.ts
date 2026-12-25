@@ -112,7 +112,8 @@ const SECTIONS: ReadonlyArray<SectionId> = ['pending', 'day', 'noDate', 'morning
 const sectionOf = (o: Occurrence, day: string): SectionId => {
   if (o.type === 'routine') return o.dayPart ?? 'morning';
   if (o.date === null) return 'noDate';
-  return o.date < day ? 'pending' : 'day';
+  // Done late or skipped, it is no longer pending: it belongs to the day it was closed on (RF-TAR-CHORE-002 C02).
+  return o.date < day && o.state !== 'done' && o.state !== 'skipped' ? 'pending' : 'day';
 };
 
 /** Pending, chores of the day, without a date and the routines by part of the day (RN-TAR-QUADRO-001), in the order received. */

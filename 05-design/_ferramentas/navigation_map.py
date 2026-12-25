@@ -285,7 +285,8 @@ DIAGRAMS = [
         S("usage", 1, 3, "Uso do assistente", "custo e limites", f"{BKO}/UsoDoAssistente"),
         S("trail", 1, 4, "Trilha", "auditoria", f"{BKO}/Trilha"),
         S("operators", 1, 5, "Operadores", "equipe e clientes", f"{BKO}/Operadores"),
-    ], [("signin", k, "") for k in ("search", "catalog", "batches", "usage", "trail", "operators")]),
+        S("account", 1, 6, "Minha conta", "clientes conectados", f"{BKO}/MinhaConta"),
+    ], [("signin", k, "") for k in ("search", "catalog", "batches", "usage", "trail", "operators", "account")]),
     ("Backoffice", "01. Atender um pedido de suporte", "Cada busca e cada ação entram na trilha.", [
         S("search", 0, 0, "Busca", "", f"{BKO}/Busca"),
         S("family", 1, 0, "Ficha da família", "membros, linha do tempo", f"{BKO}/FichaFamilia"),
