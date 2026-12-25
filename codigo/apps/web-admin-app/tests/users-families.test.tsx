@@ -1,8 +1,8 @@
 // @vitest-environment jsdom
 // Search and records of users and families (RF-BKO-VISAO) with a simulated management API.
-import { cleanup, screen, waitFor, within } from '@testing-library/react';
+import { cleanup, fireEvent, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { afterEach, beforeEach, describe, expect, it } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { createReasonBook } from '../src/modules/users-families/domain/reason.ts';
 import { expectAccessible, open, operator, problem } from './support.tsx';
 
@@ -202,7 +202,7 @@ const memberData = (service: string, open = false) =>
       };
 
 /** Opens a record; `records` lists what was asked to the API, with the reason. */
-async function openRecord(path: string, over: { readonly user?: object; readonly family?: object; readonly roles?: Parameters<typeof operator>[0]; readonly command?: (init?: RequestInit) => Response; readonly timeline?: (params: URLSearchParams) => object | Response; readonly data?: (service: string, reason: unknown) => object | Response } = {}) {
+async function openRecord(path: string, over: { readonly user?: object; readonly family?: object; readonly roles?: Parameters<typeof operator>[0]; readonly command?: (init?: RequestInit) => Response | Promise<Response>; readonly timeline?: (params: URLSearchParams) => object | Response; readonly data?: (service: string, reason: unknown) => object | Response } = {}) {
   const records: { readonly name: string; readonly id: string | null; readonly reason: unknown }[] = [];
   const { requests } = await open(path, (address, init) => {
     const url = new URL(address, 'http://localhost');
@@ -495,7 +495,7 @@ describe('Revelar dados sensíveis', () => {
   const button = () => screen.queryByRole('button', { name: 'Revelar dados sensíveis' });
 
   /** Opens the record with a member chosen; `answer` is what the API says to each command. */
-  async function openMember(name: string, answer: (body: Record<string, unknown>) => Response, roles?: Parameters<typeof operator>[0], data?: (service: string) => object) {
+  async function openMember(name: string, answer: (body: Record<string, unknown>) => Response | Promise<Response>, roles?: Parameters<typeof operator>[0], data?: (service: string) => object) {
     const commands: { readonly body: Record<string, unknown>; readonly key: string | null }[] = [];
     await openRecord('/families/fam_7Q2K', {
       ...(roles ? { roles } : {}),
@@ -608,6 +608,51 @@ describe('Revelar dados sensíveis', () => {
     expect(screen.queryByText(/Visível até/)).toBeNull();
   });
 
+  it('[RF-BKO-VISAO-005] C04 hides the data also when the timer fires before the clock gets there', async () => {
+    const now = Date.now();
+    const clock = vi.spyOn(Date, 'now').mockReturnValue(now);
+    try {
+      await openMember('Marina', granted(now + 300));
+      await reveal();
+      expect(await screen.findByText(/Visível até/)).toBeTruthy();
+      // The timer fires at 300 ms, and the clock still says the time is not over.
+      await new Promise((resolve) => setTimeout(resolve, 400));
+      expect(screen.queryByText(/Visível até/)).toBeTruthy();
+    } finally {
+      clock.mockRestore();
+    }
+    await waitFor(() => expect(button()).toBeTruthy(), { timeout: 2_000 });
+    expect(dataOf('Marina')['Saúde: Objetivo']).toBe(HIDDEN);
+  });
+
+  it('[RF-BKO-VISAO-005] C04 checks the time again when the operator comes back to the tab', async () => {
+    await openMember('Marina', granted(Date.now() + 5 * 60_000));
+    await reveal();
+    expect(await screen.findByText(/Visível até/)).toBeTruthy();
+    // The computer slept: the clock moved on and the timer did not.
+    const clock = vi.spyOn(Date, 'now').mockReturnValue(Date.now() + 6 * 60_000);
+    try {
+      fireEvent(document, new Event('visibilitychange'));
+      await waitFor(() => expect(button()).toBeTruthy());
+      expect(dataOf('Marina')['Saúde: Objetivo']).toBe(HIDDEN);
+    } finally {
+      clock.mockRestore();
+    }
+  });
+
+  it('[RF-BKO-VISAO-005] C01 cannot be cancelled once it was confirmed, and shows the result', async () => {
+    let answer!: () => void;
+    const waiting = new Promise<void>((resolve) => (answer = resolve));
+    await openMember('Marina', async (body) => (await waiting, granted(Date.now() + 30 * 60_000)(body)));
+    await reveal();
+    const cancel = screen.getByRole('button', { name: 'Cancelar' });
+    expect((cancel as HTMLButtonElement).disabled).toBe(true);
+    await userEvent.keyboard('{Escape}');
+    expect(screen.getByRole('dialog', { name: 'Revelar dados sensíveis de Marina?' })).toBeTruthy();
+    answer();
+    expect(await screen.findByText(/^Visível até/)).toBeTruthy();
+  });
+
   it('keeps the dialog open, with the reason, when the reveal fails', async () => {
     await openMember('Marina', () => problem(500, 'internal-error'));
     await reveal();
@@ -623,11 +668,11 @@ describe('Revelar dados sensíveis', () => {
 });
 
 describe('Linha do tempo', () => {
-  const event = (name: string, at: string, over: object = {}) => ({ at, type: 'family', event: name, summaryKey: `timeline.${name}`, actor: { type: 'user', name: 'Guilherme' }, channel: null, subjectMemberId: null, reason: null, ...over });
+  const event = (name: string, at: string, over: object = {}) => ({ at, type: 'family', event: name, summaryKey: `timeline.${name}`, actor: { type: 'user', name: 'Guilherme' }, channel: null, subjectMemberId: null, subjectName: null, reason: null, ...over });
   const EVENTS = [
     event('AdminBlockUser', '2026-12-14T12:00:00Z', { type: 'team', actor: { type: 'operator', name: null }, channel: 'web', reason: { category: 'support', text: 'Caso 4821' } }),
-    event('MacroTargetsSet', '2026-12-13T12:00:00Z', { type: 'nutrition', subjectMemberId: 'lia' }),
-    event('WorkoutCreated', '2026-12-12T12:00:00Z', { type: 'health', actor: { type: 'agent', name: 'Marina' }, channel: 'agent', subjectMemberId: 'mar' }),
+    event('MacroTargetsSet', '2026-12-13T12:00:00Z', { type: 'nutrition', subjectMemberId: 'lia', subjectName: 'Lia' }),
+    event('WorkoutCreated', '2026-12-12T12:00:00Z', { type: 'health', actor: { type: 'agent', name: 'Marina' }, channel: 'agent', subjectMemberId: 'mar', subjectName: 'Marina' }),
     event('SomethingNewer', '2026-12-11T12:00:00Z', { actor: { type: 'user', name: null } }),
     event('InviteExpired', '2026-12-10T12:00:00Z', { type: 'account', actor: { type: 'system', name: null } }),
   ];
@@ -652,12 +697,16 @@ describe('Linha do tempo', () => {
 
   it('[RF-BKO-VISAO-006] C02 marks the actions of the team in the record of a user, with the reason and the channel', async () => {
     const asked: string[] = [];
-    await openRecord('/families/users/usr_M4R1', { timeline: (params) => (asked.push(params.toString()), page(EVENTS.slice(0, 1))) });
+    await openRecord('/families/users/usr_M4R1', { timeline: (params) => (asked.push(params.toString()), page(EVENTS.slice(0, 2))) });
     await giveReason();
     await screen.findByText('Sessões ativas');
     expect(asked).toEqual([]);
     await userEvent.click(screen.getByRole('tab', { name: 'Linha do tempo' }));
-    expect(await rows()).toEqual([[when('14'), 'Conta bloqueadaMotivo: Caso 4821', 'Equipe My Family Pal', 'web']]);
+    expect(await rows()).toEqual([
+      [when('14'), 'Conta bloqueadaMotivo: Caso 4821', 'Equipe My Family Pal', 'web'],
+      // Of another member: without the name it would read as if it were of who did it.
+      [when('13'), 'Meta de macros alterada: Lia', 'Guilherme', '—'],
+    ]);
     expect(asked).toEqual(['userId=usr_M4R1']);
     expect(screen.queryByText('Sessões ativas')).toBeNull();
     await expectAccessible();

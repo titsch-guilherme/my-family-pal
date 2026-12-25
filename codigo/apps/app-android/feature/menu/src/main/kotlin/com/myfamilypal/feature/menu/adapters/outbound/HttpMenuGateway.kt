@@ -4,6 +4,7 @@ import com.myfamilypal.core.common.MfpError
 import com.myfamilypal.core.common.MfpResult
 import com.myfamilypal.core.common.map
 import com.myfamilypal.core.contracts.CommandResult
+import com.myfamilypal.core.contracts.AddShoppingItemsBody
 import com.myfamilypal.core.contracts.ApproveWeeklyMenuBody
 import com.myfamilypal.core.contracts.CommandAck
 import com.myfamilypal.core.contracts.DietaryRestrictionsDto
@@ -22,7 +23,13 @@ import com.myfamilypal.core.contracts.NutritionContracts as N
 import com.myfamilypal.core.contracts.FoodDetailDto
 import com.myfamilypal.core.contracts.RecipeDetailDto
 import com.myfamilypal.core.contracts.RecipePageDto
+import com.myfamilypal.core.contracts.RemoveShoppingItemBody
+import com.myfamilypal.core.contracts.RestoreShoppingItemsBody
 import com.myfamilypal.core.contracts.ServingChangeDto
+import com.myfamilypal.core.contracts.SetShoppingItemsCheckedBody
+import com.myfamilypal.core.contracts.ShoppingItemIdsResult
+import com.myfamilypal.core.contracts.ShoppingListBody
+import com.myfamilypal.core.contracts.ShoppingListDto
 import com.myfamilypal.core.contracts.UpdateMenuMealBody
 import com.myfamilypal.core.contracts.WeeklyMenuDto
 import com.myfamilypal.core.contracts.WeeklyMenuResponse
@@ -46,12 +53,19 @@ import com.myfamilypal.feature.menu.domain.MenuStatus
 import com.myfamilypal.feature.menu.domain.RecipeInfo
 import com.myfamilypal.feature.menu.domain.RecipeOption
 import com.myfamilypal.feature.menu.domain.ServingChange
+import com.myfamilypal.feature.menu.domain.ShoppingChange
+import com.myfamilypal.feature.menu.domain.ShoppingList
 import com.myfamilypal.feature.menu.domain.Slot
 import com.myfamilypal.feature.menu.domain.WeeklyMenu
 import java.time.LocalDate
 import java.util.Locale
 import javax.inject.Inject
 import javax.inject.Singleton
+import kotlinx.serialization.json.JsonNull
+import kotlinx.serialization.json.JsonObject
+import kotlinx.serialization.json.JsonPrimitive
+import kotlinx.serialization.json.buildJsonObject
+import kotlinx.serialization.json.put
 
 /**
  * HTTP adapter of [MenuGateway] over `:core:networking`: servico-alimentacao (slug nutrition); the family, the role
@@ -144,6 +158,44 @@ class HttpMenuGateway @Inject constructor(private val api: ApiClient, private va
 
     override suspend fun dismissSetupGuide(familyId: String) =
         nutrition.command<DismissMenuSetupGuideBody, CommandAck>(N.dismissMenuSetupGuide, DismissMenuSetupGuideBody(familyId)).map { }
+
+    /** Waits for what this run wrote: an item just checked never comes back unchecked, and "Ver lista" already shows the
+     * menu approved a moment before (ADR-0078; `GetShoppingList` in `codigo/contratos/nutrition/read-scopes.json`). */
+    override suspend fun getShoppingList(familyId: String): MfpResult<ShoppingList> =
+        nutrition.query<ShoppingListDto>(N.getShoppingList, mapOf("familyId" to familyId)).map { it.toDomain() }
+
+    override suspend fun prepareShoppingList(familyId: String) =
+        nutrition.command<ShoppingListBody, CommandAck>(N.prepareShoppingList, ShoppingListBody(familyId)).map { }
+
+    override suspend fun addShoppingItems(familyId: String, texts: List<String>) =
+        nutrition.command<AddShoppingItemsBody, CommandResult<ShoppingItemIdsResult>>(N.addShoppingItems, AddShoppingItemsBody(familyId, texts)).itemIds()
+
+    override suspend fun updateShoppingItem(familyId: String, itemId: String, change: ShoppingChange): MfpResult<Unit> {
+        val body = buildJsonObject {
+            put("familyId", familyId)
+            put("itemId", itemId)
+            when (change) {
+                is ShoppingChange.Text -> put("text", change.text)
+                is ShoppingChange.Place -> put("beforeItemId", change.beforeItemId?.let(::JsonPrimitive) ?: JsonNull)
+            }
+        }
+        return nutrition.command<JsonObject, CommandAck>(N.updateShoppingItem, body).map { }
+    }
+
+    override suspend fun setShoppingItemsChecked(familyId: String, itemIds: List<String>, checked: Boolean) =
+        nutrition.command<SetShoppingItemsCheckedBody, CommandAck>(N.setShoppingItemsChecked, SetShoppingItemsCheckedBody(familyId, itemIds, checked)).map { }
+
+    override suspend fun removeShoppingItem(familyId: String, itemId: String) =
+        nutrition.command<RemoveShoppingItemBody, CommandAck>(N.removeShoppingItem, RemoveShoppingItemBody(familyId, itemId)).map { }
+
+    override suspend fun clearCheckedShoppingItems(familyId: String) =
+        nutrition.command<ShoppingListBody, CommandResult<ShoppingItemIdsResult>>(N.clearCheckedShoppingItems, ShoppingListBody(familyId)).itemIds()
+
+    override suspend fun restoreShoppingItems(familyId: String, itemIds: List<String>) =
+        nutrition.command<RestoreShoppingItemsBody, CommandAck>(N.restoreShoppingItems, RestoreShoppingItemsBody(familyId, itemIds)).map { }
+
+    private fun MfpResult<CommandResult<ShoppingItemIdsResult>>.itemIds(): MfpResult<List<String>> =
+        map { it.result.itemIds }
 }
 
 private fun meals(list: List<String>?) = list.orEmpty().mapNotNull { Meal.of(it) }

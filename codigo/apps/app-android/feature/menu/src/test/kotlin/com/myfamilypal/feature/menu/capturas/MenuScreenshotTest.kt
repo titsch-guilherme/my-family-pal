@@ -9,6 +9,7 @@ import com.myfamilypal.feature.menu.NEXT_WEEK
 import com.myfamilypal.feature.menu.adapters.inbound.Load
 import com.myfamilypal.feature.menu.adapters.inbound.MenuWeekViewModel
 import com.myfamilypal.feature.menu.domain.Meal
+import com.myfamilypal.feature.menu.domain.ShoppingList
 import kotlinx.coroutines.flow.MutableStateFlow
 import org.junit.Rule
 import org.junit.Test
@@ -42,8 +43,8 @@ class MenuScreenshotTest(private val v: Variante<MenuScreens>) {
     }
 
     companion object {
-        private fun semana(rf: String, id: String, roteiro: MenuScreens.() -> Unit) = Caso(listOf(rf), id, 0, true, roteiro)
-        private fun interna(rf: String, id: String, roteiro: MenuScreens.() -> Unit) = Caso(listOf(rf), id, 0, false, roteiro)
+        private fun semana(rf: String, id: String, roteiro: MenuScreens.() -> Unit) = Caso(listOf(rf), id, 0, true, roteiro = roteiro)
+        private fun interna(rf: String, id: String, comFoco: Boolean = false, roteiro: MenuScreens.() -> Unit) = Caso(listOf(rf), id, 0, false, comFoco, roteiro)
 
         /** "Gerando": the panel while the generator works (the fake answers at once, so the state is set directly). */
         @Suppress("UNCHECKED_CAST")
@@ -108,6 +109,42 @@ class MenuScreenshotTest(private val v: Variante<MenuScreens>) {
             },
             semana("RF-ALI-CARDAPIO-008", "cardapio-semana-passada") { week(LocalDate.of(2026, 11, 30)) },
             interna("RF-ALI-CARDAPIO-011", "cardapio-hoje") { today() },
+            interna("RF-ALI-COMPRAS-002", "compras-lista") { shopping() },
+            interna("RF-ALI-COMPRAS-004", "compras-adicionar", comFoco = true) {
+                shopping()
+                click("Adicionar item")
+            },
+            interna("RF-ALI-COMPRAS-004", "compras-editar", comFoco = true) {
+                shopping()
+                click("Parmesão")
+            },
+            interna("RF-ALI-COMPRAS-004", "compras-removido") {
+                shopping()
+                click("Parmesão")
+                tap("Remover")
+            },
+            interna("RF-ALI-COMPRAS-005", "compras-comprados") {
+                shopping()
+                clickInPlace("4 comprados")
+            },
+            interna("RF-ALI-COMPRAS-007", "compras-limpo") {
+                shopping()
+                clickInPlace("4 comprados")
+                clickInPlace("Limpar comprados")
+            },
+            interna("RF-ALI-COMPRAS-006", "compras-mover") {
+                shopping()
+                tap("Mover Cebola")
+            },
+            interna("RF-ALI-COMPRAS-001", "compras-vazia") {
+                world.state.shopping = ShoppingList()
+                shopping()
+            },
+            interna("RF-ALI-COMPRAS-001", "compras-sem-conexao") {
+                shopping()
+                world.connectivity.set(false)
+                idle()
+            },
         )
 
         @JvmStatic
