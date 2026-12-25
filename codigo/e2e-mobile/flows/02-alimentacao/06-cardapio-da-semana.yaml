@@ -211,8 +211,9 @@ onFlowComplete:
           visible: "Resumo do dia"
           timeout: 15000
       - tapOn: "Cardápio"
+# Com a meta nova, o rascunho relê a cobertura: o aviso de que ninguém tem meta pode já ter saído (jornada 17).
 - extendedWaitUntil:
-    visible: "Ninguém da família tem meta"
+    visible: "\\d+ (a \\d+ )?de .* · rascunho"
     timeout: 20000
 - scrollUntilVisible:
     element: "Semana anterior"
@@ -228,7 +229,7 @@ onFlowComplete:
 - assertVisible: ".*O rascunho de agora é descartado\\."
 - tapOn: "Fechar"
 - extendedWaitUntil:
-    visible: "Ninguém da família tem meta"
+    visible: "\\d+ (a \\d+ )?de .* · rascunho"
     timeout: 15000
 
 # Gerar cria um rascunho novo, com porções pela meta, cobertura e o aviso da proteína (CARDAPIO-006 C01,
