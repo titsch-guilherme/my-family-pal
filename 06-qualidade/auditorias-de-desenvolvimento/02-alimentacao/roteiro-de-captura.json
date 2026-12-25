@@ -4013,11 +4013,13 @@
    "descricao": "Soma diferente de 100%: o anel mostra 105%, a tela pede o ajuste e não salva",
    "plataformas": [
     "web",
-    "and"
+    "and",
+    "ios"
    ],
    "so_evidencia": [
     "web",
-    "and"
+    "and",
+    "ios"
    ],
    "web": {
     "rota": "diary/targets/edit",

@@ -138,6 +138,11 @@ import Testing
         #expect(m.state.value?.dependent == true)
         #expect(m.result == nil)
     }
+
+    @Test("[RF-ALI-MACRO-010] C09 Dependente - a própria meta do dependente não oferece calcular a sugerida (DIV-1955)") func c09OwnTarget() {
+        #expect(TargetsView.offersSuggestion(dependent: true) == false)
+        #expect(TargetsView.offersSuggestion(dependent: false))
+    }
 }
 
 @MainActor @Suite struct RfAliMacro012Tests {
