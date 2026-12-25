@@ -1807,7 +1807,8 @@
       "cenario": "C01",
       "titulo": "Valores pelos ingredientes",
       "plataforma": "and",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "18-alimento-composto"
     },
     {
       "rf": "RF-ALI-ALIMENTO-018",
@@ -1829,7 +1830,8 @@
       "cenario": "C02",
       "titulo": "Aparece na busca do diário",
       "plataforma": "and",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "18-alimento-composto"
     },
     {
       "rf": "RF-ALI-ALIMENTO-018",
@@ -1851,7 +1853,8 @@
       "cenario": "C03",
       "titulo": "Entra no cardápio no café da manhã e nos lanches",
       "plataforma": "and",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "18-alimento-composto"
     },
     {
       "rf": "RF-ALI-ALIMENTO-018",
@@ -1939,7 +1942,8 @@
       "cenario": "C01",
       "titulo": "Marcar as refeições de um alimento da família",
       "plataforma": "and",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "28-alimento-no-cardapio"
     },
     {
       "rf": "RF-ALI-ALIMENTO-019",
@@ -1961,7 +1965,8 @@
       "cenario": "C02",
       "titulo": "Marcar um alimento do catálogo base",
       "plataforma": "and",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "28-alimento-no-cardapio"
     },
     {
       "rf": "RF-ALI-ALIMENTO-019",
@@ -1983,7 +1988,8 @@
       "cenario": "C03",
       "titulo": "O cardápio usa o alimento nas refeições marcadas",
       "plataforma": "and",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "28-alimento-no-cardapio"
     },
     {
       "rf": "RF-ALI-ALIMENTO-019",
@@ -3322,7 +3328,8 @@
       "cenario": "C05",
       "titulo": "Trocar um item (decidido em 2026-12-16, DEC-526)",
       "plataforma": "and",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "28-alimento-no-cardapio"
     },
     {
       "rf": "RF-ALI-DIARIO-006",
