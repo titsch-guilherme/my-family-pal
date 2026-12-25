@@ -245,10 +245,12 @@ function RecipeFormScreen(props: { readonly draftId: string; readonly recipeId: 
 const sourceName = (source: 'base' | 'family') => (source === 'base' ? t.foods.baseCatalog : t.recipes.familyCatalog);
 
 function foodMacros(m: { readonly carbsG: number; readonly proteinG: number; readonly fatG: number }) {
+  // Less than 1 g keeps a decimal: "G 0,5 g" (prototype Receitas, `ingredienteFlexivel`).
+  const grams = (n: number) => num(n, n < 1 ? 1 : 0);
   return [
-    { kind: 'carbs' as const, text: t.foods.carbsShort(num(m.carbsG, 0)) },
-    { kind: 'protein' as const, text: t.foods.proteinShort(num(m.proteinG, 0)) },
-    { kind: 'fat' as const, text: t.foods.fatShort(num(m.fatG, 0)) },
+    { kind: 'carbs' as const, text: t.foods.carbsShort(grams(m.carbsG)) },
+    { kind: 'protein' as const, text: t.foods.proteinShort(grams(m.proteinG)) },
+    { kind: 'fat' as const, text: t.foods.fatShort(grams(m.fatG)) },
   ];
 }
 
@@ -299,7 +301,7 @@ function IngredientQuantity(props: {
 }) {
   const context = useRecipesContext();
   const food = useFood(context.data, props.foodId, props.fresh);
-  const topBar = <RecipeBar title={props.editing?.name ?? t.recipes.ingredient} onBack={props.onBack} />;
+  const topBar = <RecipeBar title={t.recipes.ingredient} onBack={props.onBack} />;
   if (!food.data) {
     return (
       <Screen centered gap={4} topBar={topBar}>
