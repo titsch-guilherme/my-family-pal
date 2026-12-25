@@ -578,7 +578,7 @@
     "TEXTO:opsUser.unblockedDone": "95da7d5ccab76ecd",
     "TEXTO:opsUser.who": "f4db6382af0e9d10",
     "DADOS": "bbe8d1da592c4ff8",
-    "ROTEIRO": "eed74b80f3e5393e",
+    "ROTEIRO": "3e3dc381bd3074e1",
     "TEXTO:ops.checkingSession": "d9724679517030de",
     "TEXTO:ops.finishingSignIn": "23201bdc45c4b663",
     "TEXTO:ops.notFoundBody": "26027df98bb3b0b8",
@@ -6647,6 +6647,15 @@
       "sha": "5cb6b19e19",
       "de": "fb22f430ea5f5c25",
       "para": "eed74b80f3e5393e"
+    },
+    {
+      "item": "ROTEIRO",
+      "classe": "decisao",
+      "ref": "DEC-1414",
+      "em": "2026-12-25T21:12:14",
+      "sha": "05c7555794",
+      "de": "eed74b80f3e5393e",
+      "para": "3e3dc381bd3074e1"
     }
   ]
 }

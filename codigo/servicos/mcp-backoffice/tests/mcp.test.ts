@@ -40,6 +40,20 @@ describe('roles', () => {
   });
 });
 
+describe('passkeys of the operator', () => {
+  it('[RF-BKO-ACESSO-008] C01 Trocar a passkey: only the dashboard lists and removes them, even for a platform administrator', async () => {
+    const api = fakeApi({});
+    const client = await connect(testApp({ api: api.client }), { operator: 'rafa' });
+    const names = (await client.listTools()).tools.map(({ name }) => name);
+    expect(names).toContain('invite_operator');
+    expect(names.filter((name) => name.includes('passkey'))).toEqual([]);
+    const before = api.received.length;
+    const answer = await call(client, 'remove_my_passkey', { passkeyId: 'pk_1' }).then((result) => result.isError, () => true);
+    expect(answer).toBe(true);
+    expect(api.received).toHaveLength(before);
+  });
+});
+
 describe('operator without a passkey', () => {
   const myOperator = (passkeys: number): ApiHandler => () => ({ body: { operator: { factors: { passkeys, totp: true } } } });
   const asking = (api: ReturnType<typeof fakeApi>) => connect(testApp({ api: api.client, passkeys: new ApiOperatorPasskeys(api.client) }));
