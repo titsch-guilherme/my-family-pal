@@ -45,6 +45,20 @@ import MFPFeatureFamilyFakes
         try await Captura.gravar("familia-carregando", moldura: .destino, tamanhos: [.compact, .medium]) { FamilyListView(model: model, navigator: navigator()) }
     }
 
+    /// DadosEConexao · primeiraVez: nothing stored; the family is known and the skeleton stands for its members, still.
+    @Test("[RF-APP-DADOS-001] C02 C03 dados-primeira-vez")
+    func primeiraVez() async throws {
+        let w = World()
+        await w.gateway.setMembersHang(true)
+        let model = FamilyListModel(useCases: w.useCases, flash: w.flash)
+        let load = Task { await model.refresh() }
+        defer { load.cancel() }
+        while model.opening == nil { await Task.yield() }
+        try await Captura.gravar("dados-primeira-vez", moldura: .destino, tamanhos: [.compact]) {
+            FamilyListView(model: model, navigator: navigator()).environment(\.mfpSkeletonPinned, true)
+        }
+    }
+
     /// "Nome da família" dialog (the app's Dialog, drawn over the screen): column in compact/medium, list-detail in
     /// expanded (FamiliaAdaptativa `renomear`, with Marina open).
     @Test("[RF-IDF-FAMILIA-003] familia-renomear")
