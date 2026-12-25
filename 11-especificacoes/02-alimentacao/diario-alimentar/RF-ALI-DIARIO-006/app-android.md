@@ -1,14 +1,14 @@
 ---
 id: ESP-RF-ALI-DIARIO-006-app-android
-status: a atualizar   # a fazer | em implementação | implementada | a atualizar | obsoleta
+status: implementada   # a fazer | em implementação | implementada | a atualizar | obsoleta
 prontidao: pronta   # gerado
-responsavel: Thread Implementar módulo de alimentação
+responsavel: Thread "Levar o visual da alimentação a 95% no Android"
 rf: RF-ALI-DIARIO-006
 componente: app-android
 deriva_de: [01-requisitos-funcionais/02-alimentacao/capacidades/diario-alimentar/historias-de-usuario, 10-revisoes-de-requisitos/02-alimentacao]
 afeta: [app-android]
 base: 4f743e9073822b75
-atualizado: 2026-12-24
+atualizado: 2026-12-25
 ---
 
 # RF-ALI-DIARIO-006 · app-android — Registrar a refeição planejada no cardápio ("Comi o planejado")
@@ -279,3 +279,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-22 | base alterada | Cenário `Comi diferente` (c6a0cf0c→839cd546); Cenário `Comi o planejado` (1a2bb64b→95cebf0e); Cenário `Membro sem meta` (24a70cd9→37165325); Cenário `Trocar um item (decidido em 2026-12-16, DEC-526)` (novo); Componente `Chip` (e8dd6477→7b4bc821); Contrato `codigo/contratos/nutrition/commands/LogPlannedMeal.v1.json` (1e5d8a30→9112ddfd); Fluxo `alimentacao/01-registrar-no-diario` (13ded205→c4a3e8c3); RF `RF-ALI-DIARIO-006` (5b5e6914→dcb40a31); RN `RN-ALI-DIARIO-007` (222a23a6→1ca0c1e9); RN `RN-ALI-DIARIO-020` (novo); Tela `alimentacao/Diario` (4f03bd4a→430e9b63) |
 | 2026-12-24 | base alterada | Componente `Snackbar` (40edabe7→4043294f) |
 | 2026-12-24 | base alterada | Contrato `codigo/contratos/nutrition/commands/LogPlannedMeal.v1.json` (9112ddfd→48ccb430) |
+| 2026-12-25 | status a atualizar → implementada | Thread "Levar o visual da alimentação a 95% no Android" |

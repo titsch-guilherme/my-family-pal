@@ -16,4 +16,6 @@ atualizado: 2026-12-25
 - DIV-1625 (o coração do favorito não desmarcava): a leitura dos favoritos passou a esperar a versão gravada com o PR 672. Este PR prova isso com teste no gateway e na tela. Falta a jornada no aparelho.
 - Design system: `MfpMacroSplit` alinha as colunas da legenda, `MfpMealLog` conta a borda e o nome fica no alto quando não há faixa, `MfpListItem` selecionado tem 2 dp de borda, o campo com ícone usa 20 dp e texto a 44 dp, e o leitor usa o gradiente e a cor do protótipo.
 - Dado de exemplo: a Marina tem o almoço planejado que o protótipo mostra. Na captura dos favoritos, a granola da família sai da lista, porque o protótipo daquela aba tem três itens.
+- Achados da revisão, corrigidos com teste: a quantidade acima de 1.000 levava separador de milhar no campo e voltava como decimal ("1.250" virava 1,25; o PR 703 corrigiu o mesmo no web); "Ver diário" só voltava, e agora abre o diário do dia também para quem veio da receita; "Copiar refeição de outro dia" avisa sem conexão; a lista de alimentos relê os favoritos a cada mudança. O campo da quantidade do ingrediente, em `:feature:recipes`, tem o mesmo problema do separador e ficou para o PR do `RF-ALI-RECEITA-010`.
+- Exceção: DEC-1961 (`receitas-lista` em compact, filtro "Do app").
 - Para a próxima sessão: Meta e Dieta e alergias (PR 2), Cardápio com os avisos empilhados (PR 3), PR 528.

@@ -278,7 +278,7 @@ internal fun CollectEffects(effects: Flow<FoodsEffect>, snackbar: SnackbarHostSt
                 }
                 is FoodsEffect.Logged -> launch {
                     val result = snackbar.showSnackbar(MfpSnackbarVisuals(noticeText(context, effect.notice), actionLabel = viewDiary))
-                    if (result == SnackbarResult.ActionPerformed) navigator.back()
+                    if (result == SnackbarResult.ActionPerformed) navigator.replace(effect.diary)
                 }
             }
         }

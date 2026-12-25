@@ -65,7 +65,7 @@ private data class Line(val plan: PlannedMeal, val quantity: String, val checked
     fun swapped(to: Swap, measure: String): Line {
         val plain = measure == "gram" || measure == "milliliter"
         val q = DiaryRules.swapQuantity(kcal, to.kcalPer[measure] ?: 0.0, DiaryRules.quantityStep(measure), if (plain) 100.0 else 1.0)
-        return copy(swap = to, measureId = measure, quantity = FoodsFormat.num(q, 2), checked = true)
+        return copy(swap = to, measureId = measure, quantity = FoodsFormat.fieldQuantity(q), checked = true)
     }
 
     fun record(res: Resources): PlannedRecord {
@@ -85,7 +85,7 @@ private data class Line(val plan: PlannedMeal, val quantity: String, val checked
 internal fun PlannedMealSheet(planned: List<PlannedMeal>, results: DiaryViewModel.SwapResults, busy: Boolean, error: ActionError?, actions: DiaryActions, onClose: () -> Unit) {
     val res = LocalContext.current.resources
     val meal = planned.first().meal
-    var lines by remember { mutableStateOf(planned.map { Line(it, FoodsFormat.num(it.portion, 2)) }) }
+    var lines by remember { mutableStateOf(planned.map { Line(it, FoodsFormat.fieldQuantity(it.portion)) }) }
     var swapping by remember { mutableStateOf<Int?>(null) }
     var tried by remember { mutableStateOf(false) }
     fun change(i: Int, next: (Line) -> Line) {

@@ -77,10 +77,8 @@ object Moldura {
         MfpNavGlyphs.destination("familia", "Família", MfpNavGlyphs.FAMILY),
     )
 
-    /**
-     * Sections of Alimentação (RF-APP-NAV-007) in the app's order, Diário first (DEC-526, MfpDestinations); each keeps
-     * the `secao` number of the cases (0 Cardápio, 1 Diário, 2 Receitas, 3 Alimentos).
-     */
+    /** Sections of Alimentação (RF-APP-NAV-007), in the app's order. */
+    // Diário first (DEC-526, MfpDestinations); each keeps the `secao` number of the cases (0 Cardápio, 1 Diário, 2 Receitas, 3 Alimentos).
     private val secoes = listOf<Triple<Int, String, MfpRoute>>(
         Triple(1, "Diário", MfpRoute.Diary()),
         Triple(0, "Cardápio", MfpRoute.Menu),
