@@ -209,7 +209,8 @@ fun TargetsRoute(memberId: String, viewModel: TargetsViewModel = hiltViewModel()
                 }
                 MfpList {
                     MfpListItem(stringResource(R.string.targets_change), onClick = { edit(s.memberId) })
-                    MfpListItem(stringResource(R.string.targets_calculate_suggested), onClick = { suggest(s.memberId) })
+                    // RN-ALI-MACRO-004: nor for a dependent on their own target.
+                    if (!s.dependent) MfpListItem(stringResource(R.string.targets_calculate_suggested), onClick = { suggest(s.memberId) })
                     DailyFoodsRow(s) { navigator.navigate(MfpRoute.MacroTargetsDaily(s.memberId)) }
                     MfpListItem(stringResource(R.string.targets_history), onClick = { navigator.navigate(MfpRoute.MacroTargetsHistory(s.memberId)) })
                     RemoveRow { removeOpen = true }

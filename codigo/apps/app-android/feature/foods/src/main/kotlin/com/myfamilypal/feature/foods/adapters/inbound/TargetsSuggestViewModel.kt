@@ -97,9 +97,9 @@ class SuggestionChoices(val prefill: SuggestionPrefill, val form: SuggestionForm
     )
 
     private companion object {
-        // Limits of QRY-CalculateSuggestedMacroTargets.
+        // Limits of QRY-CalculateSuggestedMacroTargets; the resting energy has the range of the health profile (DEC-1951).
         val WEIGHT_KG = 20.0..500.0
-        val RESTING_KCAL = 800.0..4000.0
+        val RESTING_KCAL = 500.0..10_000.0
         val HEIGHT_CM = 50.0..272.0
 
         fun number(text: String, range: ClosedFloatingPointRange<Double>, toStored: (Double) -> Double = { it }): Double? =

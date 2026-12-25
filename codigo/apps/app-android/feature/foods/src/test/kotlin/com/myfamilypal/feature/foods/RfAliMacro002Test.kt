@@ -1,6 +1,7 @@
 package com.myfamilypal.feature.foods
 
 import com.myfamilypal.core.navigation.MfpRoute
+import com.myfamilypal.feature.foods.adapters.inbound.TargetsRoute
 import com.myfamilypal.feature.foods.fake.FakePersona
 import com.myfamilypal.feature.foods.fake.FakeTargets
 import kotlin.test.Test
@@ -30,5 +31,16 @@ class RfAliMacro002Test : FoodsScreenTest() {
         s.targets(member = "marina")
         s.exists("Meta da Marina.", substring = true)
         assertEquals(0, s.count("Última alteração:", substring = true))
+    }
+
+    @Test
+    fun `(RF-ALI-MACRO-002) C02 o membro escolhido continua na volta de outra tela`() {
+        val vm = s.targets()
+        s.click("Marina")
+        s.exists("Alimentação · Marina")
+        // Back from "Alterar": the navigation composes the entry again, with the member of its route.
+        s.show { TargetsRoute("guilherme", vm) }
+        s.exists("Alimentação · Marina")
+        s.absent("Quem vê")
     }
 }
