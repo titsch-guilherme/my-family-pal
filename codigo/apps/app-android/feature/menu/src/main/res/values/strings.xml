@@ -109,6 +109,8 @@
 
     <string name="nutrition_unit_oz">oz</string>
     <string name="nutrition_unit_fl_oz">fl oz</string>
+    <string name="nutrition_ounces">ounces</string>
+    <string name="nutrition_fluid_ounces">fluid ounces</string>
     <string name="nutrition_serving">serving</string>
     <string name="nutrition_servings">servings</string>
 
@@ -197,6 +199,14 @@
     <string name="menu_fewer_warnings">Show less</string>
     <string name="menu_serving_chip">%1$s, %2$s %3$s</string>
     <string name="menu_week_of">Week of %1$s</string>
+    <string name="menu_flexible_ingredients">Flexible ingredients</string>
+    <string name="menu_flexible_hint">In %1$s, adjusted to each person\'s target. Changing them here recalculates the day\'s coverage.</string>
+    <string name="menu_flexible_in_recipe">In the recipe: %1$s per serving</string>
+    <string name="menu_flexible_total">Prepare %1$s in total</string>
+    <string name="menu_flexible_for">%1$s for %2$s, in %3$s</string>
+    <string name="menu_flexible_invalid">Enter an amount, such as 60.</string>
+    <string name="menu_own_amounts">For you: %1$s</string>
+    <string name="menu_amount_of_food">%1$s of %2$s</string>
 
     <string name="shopping_title">Shopping list</string>
     <string name="shopping_view_list">View list</string>

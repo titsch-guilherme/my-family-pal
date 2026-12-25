@@ -109,6 +109,8 @@
 
     <string name="nutrition_unit_oz">oz</string>
     <string name="nutrition_unit_fl_oz">fl oz</string>
+    <string name="nutrition_ounces">onças</string>
+    <string name="nutrition_fluid_ounces">onças fluidas</string>
     <string name="nutrition_serving">porção</string>
     <string name="nutrition_servings">porções</string>
 
@@ -197,6 +199,14 @@
     <string name="menu_fewer_warnings">Mostrar menos</string>
     <string name="menu_serving_chip">%1$s, %2$s %3$s</string>
     <string name="menu_week_of">Semana de %1$s</string>
+    <string name="menu_flexible_ingredients">Ingredientes flexíveis</string>
+    <string name="menu_flexible_hint">Em %1$s, ajustados à meta de cada um. Mudar aqui recalcula a cobertura do dia.</string>
+    <string name="menu_flexible_in_recipe">Na receita: %1$s por porção</string>
+    <string name="menu_flexible_total">Preparar %1$s no total</string>
+    <string name="menu_flexible_for">%1$s para %2$s, em %3$s</string>
+    <string name="menu_flexible_invalid">Informe uma quantidade, como 60.</string>
+    <string name="menu_own_amounts">Para você: %1$s</string>
+    <string name="menu_amount_of_food">%1$s de %2$s</string>
 
     <string name="shopping_title">Lista de compras</string>
     <string name="shopping_view_list">Ver lista</string>
