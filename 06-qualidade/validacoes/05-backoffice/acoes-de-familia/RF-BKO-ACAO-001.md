@@ -73,7 +73,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 |---|---|---|---|---|---|
 | E1 | 2026-12-24 | `650bf703a` | Local (Vitest) | passou | PR do serviço de bloqueio e sessões; anexos em `06-qualidade/auditorias-de-desenvolvimento/05-backoffice/_local/` |
 | E2 | 2026-12-24 | `b3ff11c2` | Local (Vitest) | passou | PR da recusa na alimentação, na saúde e nas tarefas; anexos em `06-qualidade/auditorias-de-desenvolvimento/05-backoffice/_local/` |
-| E3 | 2026-12-25 | `e27fd360` | Local (Vitest) | passou | PR da recusa no histórico do assistente; anexos em `06-qualidade/auditorias-de-desenvolvimento/05-backoffice/_local/` |
+| E3 | 2026-12-25 | `6dcc9b3f` | Local (Vitest) | passou | PR da recusa no histórico do assistente; anexos em `06-qualidade/auditorias-de-desenvolvimento/05-backoffice/_local/` |
 
 ## 3. RNF verificados junto
 

@@ -1,8 +1,8 @@
 {
   "modulo": "05-backoffice",
   "titulo": "05-backoffice",
-  "gerado_em": "2026-12-25T00:49:46",
-  "sha": "1831066e4",
+  "gerado_em": "2026-12-25T00:52:50",
+  "sha": "6dcc9b3ff",
   "rfs": [
     {
       "id": "RF-BKO-ACESSO-001",
@@ -5399,7 +5399,7 @@
         {
           "id": "E3",
           "data": "2026-12-25",
-          "sha": "e27fd360",
+          "sha": "6dcc9b3f",
           "onde": "Local (Vitest)",
           "resultado": "passou",
           "evidencia": "PR da recusa no histórico do assistente; anexos em `06-qualidade/auditorias-de-desenvolvimento/05-backoffice/_local/`"
@@ -5417,34 +5417,34 @@
             "nome": "[RF-BKO-ACAO-001] the assistant refuses who the team blocked > [RF-BKO-ACAO-001] C02 while the token is still good, neither the chat nor the history answers, and nothing is erased",
             "classe": "tests/rf-bko-acao.test.ts",
             "status": "passou",
-            "tempo": "0.400745047",
+            "tempo": "0.436935322",
             "criterios": [
               "C02"
             ],
             "suite": "api-agente",
-            "sha": "e27fd3600",
+            "sha": "6dcc9b3ff",
             "sha_publicado": ""
           },
           {
             "nome": "[RF-BKO-ACAO-001] the assistant refuses who the team blocked > [RF-BKO-ACAO-001] C02 any other refusal keeps the general code",
             "classe": "tests/rf-bko-acao.test.ts",
             "status": "passou",
-            "tempo": "0.035924677",
+            "tempo": "0.035973579",
             "criterios": [
               "C02"
             ],
             "suite": "api-agente",
-            "sha": "e27fd3600",
+            "sha": "6dcc9b3ff",
             "sha_publicado": ""
           },
           {
             "nome": "[RF-BKO-ACAO-001] the assistant refuses who the team blocked > who has no account or family yet still reaches the own history",
             "classe": "tests/rf-bko-acao.test.ts",
             "status": "passou",
-            "tempo": "0.026306137",
+            "tempo": "0.024361781",
             "criterios": [],
             "suite": "api-agente",
-            "sha": "e27fd3600",
+            "sha": "6dcc9b3ff",
             "sha_publicado": ""
           }
         ],
@@ -21022,24 +21022,24 @@
             "nome": "RF-BKO-USOIA-001 Ver os parâmetros de uso do assistente em vigor > [RF-BKO-USOIA-001] C01 Tela de parâmetros",
             "classe": "tests/admin/rf-bko-usoia.test.ts",
             "status": "passou",
-            "tempo": "0.099544056",
+            "tempo": "0.103914004",
             "criterios": [
               "C01"
             ],
             "suite": "api-agente",
-            "sha": "e27fd3600",
+            "sha": "6dcc9b3ff",
             "sha_publicado": ""
           },
           {
             "nome": "RF-BKO-USOIA-001 Ver os parâmetros de uso do assistente em vigor > [RF-BKO-USOIA-001] C02 Leitura não pode alterar",
             "classe": "tests/admin/rf-bko-usoia.test.ts",
             "status": "passou",
-            "tempo": "0.059594345",
+            "tempo": "0.048374709",
             "criterios": [
               "C02"
             ],
             "suite": "api-agente",
-            "sha": "e27fd3600",
+            "sha": "6dcc9b3ff",
             "sha_publicado": ""
           }
         ],
@@ -21401,68 +21401,68 @@
             "nome": "RF-BKO-USOIA-002 Alterar o teto mensal padrão por família > [RF-BKO-USOIA-002] C01 Aumentar o teto",
             "classe": "tests/admin/rf-bko-usoia.test.ts",
             "status": "passou",
-            "tempo": "0.022119946",
+            "tempo": "0.03969241",
             "criterios": [
               "C01"
             ],
             "suite": "api-agente",
-            "sha": "e27fd3600",
+            "sha": "6dcc9b3ff",
             "sha_publicado": ""
           },
           {
             "nome": "RF-BKO-USOIA-002 Alterar o teto mensal padrão por família > [RF-BKO-USOIA-002] C02 Reduzir o teto",
             "classe": "tests/admin/rf-bko-usoia.test.ts",
             "status": "passou",
-            "tempo": "0.014898632",
+            "tempo": "0.019842886",
             "criterios": [
               "C02"
             ],
             "suite": "api-agente",
-            "sha": "e27fd3600",
+            "sha": "6dcc9b3ff",
             "sha_publicado": ""
           },
           {
             "nome": "RF-BKO-USOIA-002 Alterar o teto mensal padrão por família > [RF-BKO-USOIA-002] C03 Fora da faixa",
             "classe": "tests/admin/rf-bko-usoia.test.ts",
             "status": "passou",
-            "tempo": "0.016373347",
+            "tempo": "0.01948382",
             "criterios": [
               "C03"
             ],
             "suite": "api-agente",
-            "sha": "e27fd3600",
+            "sha": "6dcc9b3ff",
             "sha_publicado": ""
           },
           {
             "nome": "RF-BKO-USOIA-002 Alterar o teto mensal padrão por família > [RF-BKO-USOIA-002] C04 A família não vê valor em dinheiro",
             "classe": "tests/admin/rf-bko-usoia.test.ts",
             "status": "passou",
-            "tempo": "0.213364208",
+            "tempo": "0.228604725",
             "criterios": [
               "C04"
             ],
             "suite": "api-agente",
-            "sha": "e27fd3600",
+            "sha": "6dcc9b3ff",
             "sha_publicado": ""
           },
           {
             "nome": "RF-BKO-USOIA-002 Alterar o teto mensal padrão por família > asks for a sign-in of the last minutes and for the preview, and changes nothing without them",
             "classe": "tests/admin/rf-bko-usoia.test.ts",
             "status": "passou",
-            "tempo": "0.017899563",
+            "tempo": "0.022672057",
             "criterios": [],
             "suite": "api-agente",
-            "sha": "e27fd3600",
+            "sha": "6dcc9b3ff",
             "sha_publicado": ""
           },
           {
             "nome": "RF-BKO-USOIA-002 Alterar o teto mensal padrão por família > a command sent again answers the same and changes once",
             "classe": "tests/admin/rf-bko-usoia.test.ts",
             "status": "passou",
-            "tempo": "0.029215285",
+            "tempo": "0.029060094",
             "criterios": [],
             "suite": "api-agente",
-            "sha": "e27fd3600",
+            "sha": "6dcc9b3ff",
             "sha_publicado": ""
           }
         ],
@@ -22427,76 +22427,76 @@
             "nome": "RF-BKO-USOIA-004 Alterar os limites por pedido do agente > [RF-BKO-USOIA-004] C01 Ajustar um limite",
             "classe": "tests/admin/rf-bko-usoia.test.ts",
             "status": "passou",
-            "tempo": "0.076476002",
+            "tempo": "0.072719816",
             "criterios": [
               "C01"
             ],
             "suite": "api-agente",
-            "sha": "e27fd3600",
+            "sha": "6dcc9b3ff",
             "sha_publicado": ""
           },
           {
             "nome": "RF-BKO-USOIA-004 Alterar os limites por pedido do agente > [RF-BKO-USOIA-004] C02 Faixa permitida",
             "classe": "tests/admin/rf-bko-usoia.test.ts",
             "status": "passou",
-            "tempo": "0.021291615",
+            "tempo": "0.023556797",
             "criterios": [
               "C02"
             ],
             "suite": "api-agente",
-            "sha": "e27fd3600",
+            "sha": "6dcc9b3ff",
             "sha_publicado": ""
           },
           {
             "nome": "RF-BKO-USOIA-004 Alterar os limites por pedido do agente > [RF-BKO-USOIA-004] C03 Erro de permissão continua sem repetição",
             "classe": "tests/admin/rf-bko-usoia.test.ts",
             "status": "passou",
-            "tempo": "0.031015004",
+            "tempo": "0.057583438",
             "criterios": [
               "C03"
             ],
             "suite": "api-agente",
-            "sha": "e27fd3600",
+            "sha": "6dcc9b3ff",
             "sha_publicado": ""
           },
           {
             "nome": "RF-BKO-USOIA-004 Alterar os limites por pedido do agente > the model that does not answer is tried as many times as the team set",
             "classe": "tests/admin/rf-bko-usoia.test.ts",
             "status": "passou",
-            "tempo": "0.03377412",
+            "tempo": "0.045040238",
             "criterios": [],
             "suite": "api-agente",
-            "sha": "e27fd3600",
+            "sha": "6dcc9b3ff",
             "sha_publicado": ""
           },
           {
             "nome": "RF-BKO-USOIA-004 Alterar os limites por pedido do agente > a proposal that does not pass goes back to the model as many times as the team set: 0",
             "classe": "tests/admin/rf-bko-usoia.test.ts",
             "status": "passou",
-            "tempo": "0.044428239",
+            "tempo": "0.057841988",
             "criterios": [],
             "suite": "api-agente",
-            "sha": "e27fd3600",
+            "sha": "6dcc9b3ff",
             "sha_publicado": ""
           },
           {
             "nome": "RF-BKO-USOIA-004 Alterar os limites por pedido do agente > a proposal that does not pass goes back to the model as many times as the team set: 1",
             "classe": "tests/admin/rf-bko-usoia.test.ts",
             "status": "passou",
-            "tempo": "0.031630229",
+            "tempo": "0.042238238",
             "criterios": [],
             "suite": "api-agente",
-            "sha": "e27fd3600",
+            "sha": "6dcc9b3ff",
             "sha_publicado": ""
           },
           {
             "nome": "RF-BKO-USOIA-004 Alterar os limites por pedido do agente > a proposal that does not pass goes back to the model as many times as the team set: 3",
             "classe": "tests/admin/rf-bko-usoia.test.ts",
             "status": "passou",
-            "tempo": "0.049606327",
+            "tempo": "0.053636239",
             "criterios": [],
             "suite": "api-agente",
-            "sha": "e27fd3600",
+            "sha": "6dcc9b3ff",
             "sha_publicado": ""
           }
         ],
@@ -23022,56 +23022,56 @@
             "nome": "RF-BKO-USOIA-005 Ver o consumo do assistente por família > [RF-BKO-USOIA-005] C01 Na ficha da família",
             "classe": "tests/admin/rf-bko-usoia.test.ts",
             "status": "passou",
-            "tempo": "0.017691015",
+            "tempo": "0.022847567",
             "criterios": [
               "C01"
             ],
             "suite": "api-agente",
-            "sha": "e27fd3600",
+            "sha": "6dcc9b3ff",
             "sha_publicado": ""
           },
           {
             "nome": "RF-BKO-USOIA-005 Ver o consumo do assistente por família > [RF-BKO-USOIA-005] C02 Famílias perto do teto",
             "classe": "tests/admin/rf-bko-usoia.test.ts",
             "status": "passou",
-            "tempo": "0.014821912",
+            "tempo": "0.016703291",
             "criterios": [
               "C02"
             ],
             "suite": "api-agente",
-            "sha": "e27fd3600",
+            "sha": "6dcc9b3ff",
             "sha_publicado": ""
           },
           {
             "nome": "RF-BKO-USOIA-005 Ver o consumo do assistente por família > gives the ranking in pages, with the totals of the whole month",
             "classe": "tests/admin/rf-bko-usoia.test.ts",
             "status": "passou",
-            "tempo": "0.018239436",
+            "tempo": "0.016442583",
             "criterios": [],
             "suite": "api-agente",
-            "sha": "e27fd3600",
+            "sha": "6dcc9b3ff",
             "sha_publicado": ""
           },
           {
             "nome": "RF-BKO-USOIA-005 Ver o consumo do assistente por família > [RF-BKO-USOIA-005] C03 Sem conteúdo de conversa",
             "classe": "tests/admin/rf-bko-usoia.test.ts",
             "status": "passou",
-            "tempo": "0.043308243",
+            "tempo": "0.031061622",
             "criterios": [
               "C03"
             ],
             "suite": "api-agente",
-            "sha": "e27fd3600",
+            "sha": "6dcc9b3ff",
             "sha_publicado": ""
           },
           {
             "nome": "RF-BKO-USOIA-005 Ver o consumo do assistente por família > counts the requests refused over the cap, and those each limit stopped",
             "classe": "tests/admin/rf-bko-usoia.test.ts",
             "status": "passou",
-            "tempo": "0.059060048",
+            "tempo": "0.05843348",
             "criterios": [],
             "suite": "api-agente",
-            "sha": "e27fd3600",
+            "sha": "6dcc9b3ff",
             "sha_publicado": ""
           }
         ],
@@ -23517,24 +23517,24 @@
             "nome": "RF-BKO-USOIA-006 Histórico das mudanças de parâmetro e volta ao valor anterior > [RF-BKO-USOIA-006] C01 Histórico",
             "classe": "tests/admin/rf-bko-usoia.test.ts",
             "status": "passou",
-            "tempo": "0.034573515",
+            "tempo": "0.042384576",
             "criterios": [
               "C01"
             ],
             "suite": "api-agente",
-            "sha": "e27fd3600",
+            "sha": "6dcc9b3ff",
             "sha_publicado": ""
           },
           {
             "nome": "RF-BKO-USOIA-006 Histórico das mudanças de parâmetro e volta ao valor anterior > [RF-BKO-USOIA-006] C02 Voltar ao valor anterior",
             "classe": "tests/admin/rf-bko-usoia.test.ts",
             "status": "passou",
-            "tempo": "0.025059853",
+            "tempo": "0.034671052",
             "criterios": [
               "C02"
             ],
             "suite": "api-agente",
-            "sha": "e27fd3600",
+            "sha": "6dcc9b3ff",
             "sha_publicado": ""
           }
         ],
@@ -28715,8 +28715,8 @@
       "falhou": 0,
       "pulou": 0,
       "total": 604,
-      "sha": "e27fd3600",
-      "data": "2026-12-25T00:49:22",
+      "sha": "6dcc9b3ff",
+      "data": "2026-12-25T00:52:49",
       "comando": "node_modules/.bin/vitest run --reporter=default --reporter=junit --outputFile.junit=/home/user/my-family-pal/06-qualidade/auditorias-de-desenvolvimento/05-backoffice/_local/testes/api-agente__api-agente.xml",
       "codigo_saida": 0,
       "maquina": "Linux"
@@ -32444,7 +32444,7 @@
       "id": "05/acesso-de-operadores",
       "completos": 0,
       "total": 9,
-      "faltam": 109
+      "faltam": 127
     },
     {
       "id": "05/acesso-mcp-de-membros",
@@ -32474,25 +32474,25 @@
       "id": "05/servidor-mcp",
       "completos": 0,
       "total": 8,
-      "faltam": 52
+      "faltam": 56
     },
     {
       "id": "05/trilha-de-auditoria",
       "completos": 0,
       "total": 3,
-      "faltam": 46
+      "faltam": 54
     },
     {
       "id": "05/uso-do-assistente",
       "completos": 0,
       "total": 8,
-      "faltam": 102
+      "faltam": 117
     },
     {
       "id": "05/visao-do-usuario-e-da-familia",
       "completos": 0,
       "total": 6,
-      "faltam": 150
+      "faltam": 160
     }
   ]
 }
