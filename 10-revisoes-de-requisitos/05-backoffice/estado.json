@@ -6776,6 +6776,20 @@
           "hash": "5ddd36203b88f755",
           "hash_anterior": "e5185fca3d3afccf",
           "feedback": "correção mecânica (DEC-054: o protótipo Receitas aprovado na r20 já traz os textos); DIV-1701"
+        },
+        {
+          "rodada": "2026-12-24-r41",
+          "data": "2026-12-25",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: textos novos dentro de RF aprovado",
+          "divergencias": [
+            "DIV-1940"
+          ],
+          "hash": "d9a146323a2aef78",
+          "hash_anterior": "5ddd36203b88f755",
+          "feedback": "correção mecânica (DEC-054: textos novos dentro de RF aprovado); DIV-1940"
         }
       ],
       "decisao": "aprovado",
@@ -6783,7 +6797,7 @@
       "data": "2026-12-25",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "5ddd36203b88f755"
+      "hash": "d9a146323a2aef78"
     },
     "CT:RF-BKO-MCPMEM-001": {
       "tipo": "CT",
