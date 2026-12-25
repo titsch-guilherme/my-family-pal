@@ -202,18 +202,20 @@ op(kind="C", svc="family", name="AdminGrantMemberMcpAccess", desc="Libera o MCP 
    body=obj(dict(MEMBER_TARGET)), result=obj({"grantedAt": DT}), events=["EVT-MemberMcpAccessGranted"], rfs=["RF-BKO-MCPMEM-001", "RF-BKO-MCPMEM-002"])
 op(kind="C", svc="family", name="AdminRevokeMemberMcpAccess", desc="Retira o MCP de um membro e desconecta todos os clientes dele; vale na chamada seguinte. Liberar de novo exige conectar outra vez.", roles=R_A, reason=True, cls="no-undo", tool="revoke_member_mcp_access",
    body=obj(dict(MEMBER_TARGET)), result=obj({"disconnectedClients": INT0}), events=["EVT-MemberMcpAccessRevoked"], rfs=["RF-BKO-MCPMEM-002"])
+# The services authorize by family: with the member they refuse a blocked account without knowing the accounts.
+ACCOUNT_IN_FAMILY = obj({"userId": ID, "familyId": ID, "memberId": ID}, ["userId"])
 for n, dsc, data, rfs in [
     ("MemberMcpAccessGranted", "MCP liberado para um membro.", dict(MEMBER_TARGET, userId=ID), ["RF-BKO-MCPMEM-001"]),
     ("MemberMcpAccessRevoked", "MCP retirado de um membro, por um operador ou pelo sistema (saída, remoção, exclusão ou bloqueio da conta; nesse caso `actor.type = system`).", dict(MEMBER_TARGET, userId=ID, cause=enum("operator", "member-left", "member-removed", "account-deleted", "user-blocked")), ["RF-BKO-MCPMEM-002"]),
-    ("UserBlocked", "Usuário bloqueado por um operador: os serviços recusam o token dele e o app mostra a conta bloqueada.", {"userId": ID}, ["RF-BKO-ACAO-001"]),
-    ("UserUnblocked", "Usuário desbloqueado.", {"userId": ID}, ["RF-BKO-ACAO-001"]),
+    ("UserBlocked", "Usuário bloqueado por um operador: os serviços recusam o token dele e o app mostra a conta bloqueada. Com `familyId` e `memberId` quando ele está numa família.", ACCOUNT_IN_FAMILY, ["RF-BKO-ACAO-001"]),
+    ("UserUnblocked", "Usuário desbloqueado. Com `familyId` e `memberId` quando ele está numa família.", ACCOUNT_IN_FAMILY, ["RF-BKO-ACAO-001"]),
     ("UserSessionsEnded", "Um operador encerrou as sessões do usuário: a ficha deixa de mostrar as que estavam abertas.", {"userId": ID}, ["RF-BKO-ACAO-003"]),
     ("FamilyBlocked", "Família bloqueada por um operador.", {"familyId": ID}, ["RF-BKO-ACAO-002"]),
     ("FamilyUnblocked", "Família desbloqueada.", {"familyId": ID}, ["RF-BKO-ACAO-002"]),
     ("SensitiveDataRevealed", "Revelação de dados sensíveis de um membro para um operador, com a validade; os outros serviços guardam a cópia até vencer (ADR-0061 item 4).", {"familyId": ID, "memberId": ID, "operatorId": ID, "revealedUntil": DT}, ["RF-BKO-VISAO-005"]),
     ("UserDataExportRequested", "Exportação de dados pedida: cada serviço grava a sua parte no local da exportação.", {"exportId": ID, "userId": ID}, ["RF-BKO-ACAO-007"]),
 ]:
-    op(kind="E", svc="family", name=n, desc=dsc, data=obj(data), rfs=rfs)
+    op(kind="E", svc="family", name=n, desc=dsc, data=data if data is ACCOUNT_IN_FAMILY else obj(data), rfs=rfs)
 
 # ------------------------------------------------------------- nutrition and health: member data summary
 def member_data(svc, items, rfs):
@@ -399,10 +401,10 @@ CONFIRM_OVERRIDE = {
     "AdminApplyCatalogBatch": "batch-preview",
 }
 EVENT_CONSUMERS = {
-    "UserBlocked": ["servico-alimentacao", "servico-saude", "api-agente"],
-    "UserUnblocked": ["servico-alimentacao", "servico-saude", "api-agente"],
-    "FamilyBlocked": ["servico-alimentacao", "servico-saude", "api-agente"],
-    "FamilyUnblocked": ["servico-alimentacao", "servico-saude", "api-agente"],
+    "UserBlocked": ["servico-alimentacao", "servico-saude", "servico-tarefas-e-calendario"],
+    "UserUnblocked": ["servico-alimentacao", "servico-saude", "servico-tarefas-e-calendario"],
+    "FamilyBlocked": ["servico-alimentacao", "servico-saude", "servico-tarefas-e-calendario"],
+    "FamilyUnblocked": ["servico-alimentacao", "servico-saude", "servico-tarefas-e-calendario"],
     "UserSessionsEnded": ["projeções"],
     "SensitiveDataRevealed": ["servico-alimentacao", "servico-saude"],
     "MemberMcpAccessGranted": ["projeções"],
