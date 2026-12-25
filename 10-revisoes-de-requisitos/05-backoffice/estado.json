@@ -7152,6 +7152,20 @@
           "hash": "9c0d7b1aed80f323",
           "hash_anterior": "8c7cc5a1bf82adff",
           "feedback": "correção mecânica (DEC-054: o destino do texto segue a tela aprovada de cada plataforma); DIV-1961"
+        },
+        {
+          "rodada": "2026-12-24-r41",
+          "data": "2026-12-25",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: um texto já aprovado ganhou destinos do Android, como pede a RN-APP-DADOS-007; nenhum texto mudou",
+          "divergencias": [
+            "DIV-1601"
+          ],
+          "hash": "3d2be99395e778e5",
+          "hash_anterior": "9c0d7b1aed80f323",
+          "feedback": "correção mecânica (DEC-054: um texto já aprovado ganhou destinos do Android, como pede a RN-APP-DADOS-007; nenhum texto mudou); DIV-1601"
         }
       ],
       "decisao": "aprovado",
@@ -7159,7 +7173,7 @@
       "data": "2026-12-25",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "9c0d7b1aed80f323"
+      "hash": "3d2be99395e778e5"
     },
     "CT:RF-BKO-MCPMEM-001": {
       "tipo": "CT",
