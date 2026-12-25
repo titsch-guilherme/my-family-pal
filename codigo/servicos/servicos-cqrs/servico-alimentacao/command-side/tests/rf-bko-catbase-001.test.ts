@@ -68,6 +68,26 @@ describe('RF-BKO-CATBASE-001: exportar o resultado da busca', () => {
     expect((await send(csv.replace(name, 'Outro nome'))).filter(({ result }) => result !== 'unchanged')).toMatchObject([{ baseFoodId: YOGURT, result: 'valid', changes: [{ field: 'name', before: name, after: 'Outro nome' }] }]);
   });
 
+  it('C03: um nome da carga com mais de 80 caracteres volta como saiu; só o nome novo segue o limite', async () => {
+    const long = `Snack, ${'oat bran, '.repeat(12)}plain`;
+    const api = makeManagement([item({ foodId: 'long', name: long, barcode: null })]);
+    const send = async (op: 'create' | 'update', fields: object) => {
+      const line = { op, ...(op === 'create' ? { origin: 'team' } : { baseFoodId: 'long' }), fields };
+      const { status, body } = await api.command('caio', 'AdminSubmitCatalogBatch', { lines: [line], reason: REASON });
+      expect(status).toBe(200);
+      await api.drain();
+      return (await api.batches.lines((body.result as { batchId: string }).batchId, 0, 10)).map(({ line }) => line)[0];
+    };
+    const values = { kcal: 77, proteinG: 1, carbsG: 2, fatG: 1 };
+    expect(await send('update', { name: long })).toMatchObject({ result: 'unchanged' });
+    const edited = await send('update', { name: long, values });
+    expect(edited).toMatchObject({ result: 'valid', name: long });
+    expect(edited!.changes.map(({ field }) => field)).not.toContain('name');
+    const refused = { result: 'invalid', errors: [{ code: 'invalid', field: 'name' }] };
+    expect(await send('update', { name: `${long}, new` })).toMatchObject(refused);
+    expect(await send('create', { name: long, state: 'solid', values })).toMatchObject(refused);
+  });
+
   it('diz a origem como a busca diz', () => {
     expect(['usda-foundation', 'usda-sr-legacy', 'open-food-facts', 'reviewed-suggestion', 'team', undefined].map(originOf)).toEqual(['usda', 'usda', 'open-food-facts', 'reviewed-suggestion', 'team', 'team']);
   });
