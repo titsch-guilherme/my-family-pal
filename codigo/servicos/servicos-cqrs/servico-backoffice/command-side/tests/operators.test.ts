@@ -157,6 +157,7 @@ describe('session', () => {
     await api.query('bia', 'AdminGetMyOperator');
     if (command === 'AdminInviteOperator') await api.confirm('rafa', 'AdminDeactivateOperator', { operatorId: 'bia', reason: REASON });
     expect((await api.confirm('rafa', command, body)).statusCode).toBe(200);
+    api.clock.advance(MINUTE);
     // First access with the password and the code, skipping the passkey, and straight to the AI client.
     const invited = await api.operator('bia');
     api.operators.ofAccount = async () => ({ ...invited, status: 'active', totp: true });
@@ -185,6 +186,16 @@ describe('session', () => {
     expect(api.operators.signedOut).toEqual(['bia']);
     // The access token still has minutes left, and no longer opens the session.
     expect((await api.query('bia', 'AdminGetMyOperator')).statusCode).toBe(401);
+  });
+
+  it('RF-BKO-ACESSO-003 C04 also ends a sign-in that has not called yet, and not the next one', async () => {
+    const api = await makeApi();
+    api.clock.advance(MINUTE);
+    await api.confirm('bia', 'AdminSignOutEverywhere', {});
+    const claude = { claims: { client_id: LOCAL_MCP_CLIENT, origin_jti: 'bia-claude' } };
+    expect((await api.query('bia', 'AdminGetMyOperator', { ...claude, signedInAgo: MINUTE })).statusCode).toBe(401);
+    api.clock.advance(MINUTE);
+    expect((await api.query('bia', 'AdminGetMyOperator', claude)).statusCode).toBe(200);
   });
 });
 
@@ -263,9 +274,15 @@ describe('two steps, recent sign-in and reason (RF-BKO-ACESSO-004, DEC-181)', ()
 describe('recovering access (RF-BKO-ACESSO-008)', () => {
   it('C02 resets the factors of an operator who lost both: new invitation, same operator', async () => {
     const api = await makeApi();
+    await api.query('bia', 'AdminGetMyOperator');
+    const clients = async () => (await api.query('rafa', 'AdminListConnectedClients', { search: '?operatorId=bia' })).json().items;
+    const before = await clients();
     const answer = await api.confirm('rafa', 'AdminResetOperatorFactors', { operatorId: 'bia', reason: REASON });
     expect(answer.json().result).toEqual({ inviteExpiresAt: new Date(START.getTime() + 72 * HOUR).toISOString() });
     expect(await api.operator('bia')).toMatchObject({ status: 'invited', totp: false, roles: ['support'] });
+    // The clients of the old account leave the list at once (RF-BKO-MCP-007).
+    expect(before).toHaveLength(1);
+    expect(await clients()).toEqual([]);
     const refused = await api.query('bia', 'AdminGetMyOperator');
     expect([refused.statusCode, refused.json().code]).toEqual([403, 'operator_inactive']);
   });

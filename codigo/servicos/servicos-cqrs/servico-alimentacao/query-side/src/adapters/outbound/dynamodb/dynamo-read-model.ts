@@ -1,4 +1,5 @@
 import { DeleteCommand, GetCommand, PutCommand, QueryCommand } from '@aws-sdk/lib-dynamodb';
+import type { BaseRecipeView } from '../../../domain/base-recipe-view.ts';
 import { BRANDED_PREFIX, brandedIdOf, type BaseFoodView, type FamilyFoodView } from '../../../domain/food-view.ts';
 import type { BrandedProducts } from '../../../ports/branded-products.ts';
 import type { FamilyDirectory } from '../../../domain/members.ts';
@@ -6,6 +7,7 @@ import {
   DirectoryConflictError,
   REMOVED_FOR_GOOD,
   type BaseCatalogSource,
+  type BaseRecipeSource,
   type BaseSearch,
   type DocProgress,
   type MirroredKind,
@@ -325,13 +327,13 @@ export class DynamoBaseCatalog implements BaseCatalogSource {
   async search(q: BaseSearch) {
     await this.#follow();
     const { ids, total } = await this.#index.search(q);
-    const items = await this.#many(ids);
+    const items = await this.getMany(ids);
     // An item deactivated since the last look at the changes drops out of the page (RN-ALI-ALIMENTO-001).
     return { items: ids.flatMap((id) => { const i = items.get(id); return i && i.active ? [i] : []; }), total };
   }
 
   async get(foodId: string) {
-    return (await this.#many([foodId])).get(foodId);
+    return (await this.getMany([foodId])).get(foodId);
   }
 
   async byBarcode(barcode: string) {
@@ -349,12 +351,12 @@ export class DynamoBaseCatalog implements BaseCatalogSource {
     if (Date.now() - this.#followedAt < FOLLOW_EVERY_MS) return;
     await this.#changes.follow(async (ids) => {
       for (const id of ids) this.#cache.delete(id);
-      this.#index.update([...(await this.#many(ids, true)).values()]);
+      this.#index.update([...(await this.getMany(ids, true)).values()]);
     });
     this.#followedAt = Date.now();
   }
 
-  async #many(ids: ReadonlyArray<string>, consistent = false): Promise<Map<string, BaseFoodView>> {
+  async getMany(ids: ReadonlyArray<string>, consistent = false): Promise<Map<string, BaseFoodView>> {
     const now = Date.now();
     const found = new Map<string, BaseFoodView>();
     const missing: string[] = [];
@@ -373,5 +375,28 @@ export class DynamoBaseCatalog implements BaseCatalogSource {
       if (item) found.set(id, item);
     }
     return found;
+  }
+}
+
+/** The recipes of the app, in the partition of the write table the deploy load writes (ADR-0074 item 8), cached for a few minutes. */
+export class DynamoBaseRecipes implements BaseRecipeSource {
+  readonly #client: DocumentClientLike;
+  readonly #table: string;
+  readonly #ttlMs: number;
+  #cache: { readonly at: number; readonly items: ReadonlyArray<BaseRecipeView> } | undefined;
+
+  constructor(client: DocumentClientLike, writeTableName: string, ttlMs = 5 * 60_000) {
+    this.#client = client;
+    this.#table = writeTableName;
+    this.#ttlMs = ttlMs;
+  }
+
+  async list() {
+    const now = Date.now();
+    if (!this.#cache || now - this.#cache.at >= this.#ttlMs) {
+      const items = await queryAll<{ data: BaseRecipeView }>(this.#client, this.#table, 'CATALOG#recipes-base', 'RECIPE#', false);
+      this.#cache = { at: now, items: items.map((i) => i.data) };
+    }
+    return this.#cache.items;
   }
 }

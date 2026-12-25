@@ -61,10 +61,13 @@ DIAGRAMS = [
         X("splash", 0, 0, "Splash do sistema"), S("intro", 1, 0, "Introdução", "", f"{IDF}/Login"),
         X("google", 2, 0, "Conta Google", "do sistema"), S("terms", 3, 0, "Termos", "aceitar e criar conta", f"{IDF}/Termos"),
         S("create", 4, 0, "Criar sua família", "", f"{IDF}/CriarFamilia"), X("home", 4, 2, "Início"),
+        S("password", 1, 1, "Login com e-mail e senha", "quando ligado", f"{IDF}/LoginComSenha"),
+        S("blocked", 3, 3, "Conta bloqueada", "no login ou durante o uso", f"{IDF}/ContaBloqueada"),
     ], [
         ("splash", "intro", "sem sessão"), ("splash", "home", "sessão válida"), ("intro", "google", "Google"),
         ("google", "intro", "falhou"), ("google", "terms", "1º acesso"), ("google", "home", "já tem família"),
         ("terms", "create", "aceitar"), ("terms", "intro", "não aceito"), ("create", "home", ""),
+        ("intro", "password", "senha ligada"), ("password", "home", "entrou"), ("home", "blocked", "conta bloqueada"),
     ]),
     ("Identidade", "02. Adicionar membro e convidar", "Convidar adulto: só administradores (PQ-024). Adicionar dependente: qualquer adulto da família (PQ-025).", [
         S("family", 0, 0, "Família", "lista de membros", f"{IDF}/Familia"),
