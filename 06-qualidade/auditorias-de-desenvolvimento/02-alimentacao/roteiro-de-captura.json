@@ -943,10 +943,12 @@
    ],
    "descricao": "Alimento com 0 g nos três macros: o detalhe não mostra a distribuição das calorias",
    "plataformas": [
-    "web"
+    "web",
+    "and"
    ],
    "so_evidencia": [
-    "web"
+    "web",
+    "and"
    ],
    "web": {
     "rota": "foods/new",
@@ -3972,10 +3974,12 @@
    ],
    "descricao": "Soma diferente de 100%: o anel mostra 105%, a tela pede o ajuste e não salva",
    "plataformas": [
-    "web"
+    "web",
+    "and"
    ],
    "so_evidencia": [
-    "web"
+    "web",
+    "and"
    ],
    "web": {
     "rota": "diary/targets/edit",
