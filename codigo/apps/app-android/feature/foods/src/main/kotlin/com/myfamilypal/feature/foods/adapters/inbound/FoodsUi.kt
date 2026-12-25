@@ -88,6 +88,7 @@ internal object FoodIcons {
     val Flash: ImageVector by lazy { mfpStrokeIcon("FoodFlash", "M13 3L5 14h6l-1 7 8-11h-6z") }
     val Keypad: ImageVector by lazy { mfpStrokeIcon("FoodKeypad", "M3 7h18v10H3zM7 11h.01M11 11h.01M15 11h.01M7 14h10") }
     val CopyDay: ImageVector by lazy { mfpStrokeIcon("FoodCopyDay", "M8 8h11v12H8zM5 16V4h11") }
+    val Swap: ImageVector by lazy { mfpStrokeIcon("FoodSwap", "M4 7h13l-3-3M20 17H7l3 3") }
     val Trash: ImageVector by lazy { mfpStrokeIcon("FoodTrash", "M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3") }
     val Plus: ImageVector by lazy { mfpStrokeIcon("FoodPlus", "M12 5v14M5 12h14") }
     private const val HEART = "M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"
@@ -218,6 +219,13 @@ internal fun Modifier.chipRows(): Modifier = layout { measurable, constraints ->
     layout(p.width, (p.height - 2 * slack).coerceAtLeast(0)) { p.place(0, -slack) }
 }
 
+/** A small button in a column: 40 dp in the layout, as `mfp-button--sm`, while its touch target overflows it. */
+internal fun Modifier.smallInColumn(): Modifier = layout { measurable, constraints ->
+    val p = measurable.measure(constraints.copy(minHeight = 0))
+    val h = minOf(p.height, 40.dp.roundToPx())
+    layout(p.width, h) { p.place(0, (h - p.height) / 2) }
+}
+
 /** The big number of a panel (prototypes' `sx-big`: 600 34/1.1 display, tabular figures). */
 @Composable
 internal fun BigNumber(text: String, modifier: Modifier = Modifier) {
@@ -288,8 +296,8 @@ internal fun noticeText(context: android.content.Context, notice: FoodsNotice): 
     is FoodsNotice.PlannedLogged -> context.getString(
         R.string.diary_planned_logged,
         DiaryFormat.mealName(context.resources, notice.meal),
-        notice.recipeName,
-        DiaryFormat.plannedPortion(context.resources, notice.portion, notice.serving),
+        notice.name,
+        notice.amount,
     )
     FoodsNotice.TargetsSaved -> context.getString(R.string.targets_saved)
     FoodsNotice.TargetsRemoved -> context.getString(R.string.targets_removed)

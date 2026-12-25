@@ -7228,17 +7228,19 @@
         "meal"
       ],
       "destinos": [
+        "android:foods",
         "web:foods"
       ],
-      "nota": "Folha \"Registrar <refeição>\" do Diário (RF-ALI-DIARIO-006, RN-ALI-DIARIO-007 e -020; protótipo Diario, estados registrarPlanejado e trocarItem). Android e iPhone entram no PR de cada plataforma."
+      "nota": "Folha \"Registrar <refeição>\" do Diário (RF-ALI-DIARIO-006, RN-ALI-DIARIO-007 e -020; protótipo Diario, estados registrarPlanejado e trocarItem). O iPhone entra no PR dele."
     },
     "diary.logAll": {
       "en-US": "Log all",
       "pt-BR": "Registrar tudo",
       "destinos": [
+        "android:foods",
         "web:foods"
       ],
-      "nota": "Folha \"Registrar <refeição>\" do Diário (RF-ALI-DIARIO-006, RN-ALI-DIARIO-007 e -020; protótipo Diario, estados registrarPlanejado e trocarItem). Android e iPhone entram no PR de cada plataforma."
+      "nota": "Folha \"Registrar <refeição>\" do Diário (RF-ALI-DIARIO-006, RN-ALI-DIARIO-007 e -020; protótipo Diario, estados registrarPlanejado e trocarItem). O iPhone entra no PR dele."
     },
     "diary.fromMenuItem": {
       "en-US": "From the menu · {kcal} kcal",
@@ -7247,9 +7249,10 @@
         "kcal"
       ],
       "destinos": [
+        "android:foods",
         "web:foods"
       ],
-      "nota": "Folha \"Registrar <refeição>\" do Diário (RF-ALI-DIARIO-006, RN-ALI-DIARIO-007 e -020; protótipo Diario, estados registrarPlanejado e trocarItem). Android e iPhone entram no PR de cada plataforma."
+      "nota": "Folha \"Registrar <refeição>\" do Diário (RF-ALI-DIARIO-006, RN-ALI-DIARIO-007 e -020; protótipo Diario, estados registrarPlanejado e trocarItem). O iPhone entra no PR dele."
     },
     "diary.insteadOf": {
       "en-US": "Instead of {name} · {kcal} kcal",
@@ -7259,25 +7262,28 @@
         "kcal"
       ],
       "destinos": [
+        "android:foods",
         "web:foods"
       ],
-      "nota": "Folha \"Registrar <refeição>\" do Diário (RF-ALI-DIARIO-006, RN-ALI-DIARIO-007 e -020; protótipo Diario, estados registrarPlanejado e trocarItem). Android e iPhone entram no PR de cada plataforma."
+      "nota": "Folha \"Registrar <refeição>\" do Diário (RF-ALI-DIARIO-006, RN-ALI-DIARIO-007 e -020; protótipo Diario, estados registrarPlanejado e trocarItem). O iPhone entra no PR dele."
     },
     "diary.servingsInvalid": {
       "en-US": "Enter 0.25 to 3 servings, in steps of 0.25.",
       "pt-BR": "Informe de 0,25 a 3 porções, de 0,25 em 0,25.",
       "destinos": [
+        "android:foods",
         "web:foods"
       ],
-      "nota": "Folha \"Registrar <refeição>\" do Diário (RF-ALI-DIARIO-006, RN-ALI-DIARIO-007 e -020; protótipo Diario, estados registrarPlanejado e trocarItem). Android e iPhone entram no PR de cada plataforma."
+      "nota": "Folha \"Registrar <refeição>\" do Diário (RF-ALI-DIARIO-006, RN-ALI-DIARIO-007 e -020; protótipo Diario, estados registrarPlanejado e trocarItem). O iPhone entra no PR dele."
     },
     "diary.swap": {
       "en-US": "Swap",
       "pt-BR": "Trocar",
       "destinos": [
+        "android:foods",
         "web:foods"
       ],
-      "nota": "Folha \"Registrar <refeição>\" do Diário (RF-ALI-DIARIO-006, RN-ALI-DIARIO-007 e -020; protótipo Diario, estados registrarPlanejado e trocarItem). Android e iPhone entram no PR de cada plataforma."
+      "nota": "Folha \"Registrar <refeição>\" do Diário (RF-ALI-DIARIO-006, RN-ALI-DIARIO-007 e -020; protótipo Diario, estados registrarPlanejado e trocarItem). O iPhone entra no PR dele."
     },
     "diary.swapFor": {
       "en-US": "Swap {name}",
@@ -7286,17 +7292,19 @@
         "name"
       ],
       "destinos": [
+        "android:foods",
         "web:foods"
       ],
-      "nota": "Folha \"Registrar <refeição>\" do Diário (RF-ALI-DIARIO-006, RN-ALI-DIARIO-007 e -020; protótipo Diario, estados registrarPlanejado e trocarItem). Android e iPhone entram no PR de cada plataforma."
+      "nota": "Folha \"Registrar <refeição>\" do Diário (RF-ALI-DIARIO-006, RN-ALI-DIARIO-007 e -020; protótipo Diario, estados registrarPlanejado e trocarItem). O iPhone entra no PR dele."
     },
     "diary.swapSuggested": {
       "en-US": "Suggested quantity to keep the calories. You can change it.",
       "pt-BR": "Quantidade sugerida para manter as calorias. Você pode mudar.",
       "destinos": [
+        "android:foods",
         "web:foods"
       ],
-      "nota": "Folha \"Registrar <refeição>\" do Diário (RF-ALI-DIARIO-006, RN-ALI-DIARIO-007 e -020; protótipo Diario, estados registrarPlanejado e trocarItem). Android e iPhone entram no PR de cada plataforma."
+      "nota": "Folha \"Registrar <refeição>\" do Diário (RF-ALI-DIARIO-006, RN-ALI-DIARIO-007 e -020; protótipo Diario, estados registrarPlanejado e trocarItem). O iPhone entra no PR dele."
     },
     "diary.atePlanned": {
       "en-US": "I ate what was planned",

@@ -64,6 +64,7 @@ import com.myfamilypal.core.navigation.MfpRoute
 import com.myfamilypal.feature.foods.R
 import com.myfamilypal.feature.foods.domain.DiaryEntry
 import com.myfamilypal.feature.foods.domain.EntryKind
+import com.myfamilypal.feature.foods.domain.FoodDetail
 import com.myfamilypal.feature.foods.domain.FoodDiary
 import com.myfamilypal.feature.foods.domain.Meal
 import com.myfamilypal.feature.foods.domain.MealStatus
@@ -78,6 +79,7 @@ fun DiaryRoute(memberId: String? = null, date: String? = null, viewModel: DiaryV
     val busy by viewModel.busy.collectAsStateWithLifecycle()
     val error by viewModel.error.collectAsStateWithLifecycle()
     val copySources by viewModel.copySources.collectAsStateWithLifecycle()
+    val swapResults by viewModel.swapResults.collectAsStateWithLifecycle()
     val online by viewModel.online.collectAsStateWithLifecycle()
     val snackbar = remember { SnackbarHostState() }
     CollectEffects(viewModel.effects, snackbar)
@@ -89,10 +91,13 @@ fun DiaryRoute(memberId: String? = null, date: String? = null, viewModel: DiaryV
         error = error,
         snackbar = snackbar,
         copySources = copySources,
+        swapResults = swapResults,
         actions = DiaryActions(
             go = viewModel::go,
             retry = viewModel::retry,
-            atePlanned = viewModel::atePlanned,
+            logPlanned = viewModel::logPlanned,
+            searchSwap = viewModel::searchSwap,
+            swapFood = viewModel::swapFood,
             remove = viewModel::remove,
             setFavorite = viewModel::setFavorite,
             loadCopySources = viewModel::loadCopySources,
@@ -107,7 +112,9 @@ fun DiaryRoute(memberId: String? = null, date: String? = null, viewModel: DiaryV
 internal class DiaryActions(
     val go: (LocalDate?, String?) -> Unit,
     val retry: () -> Unit,
-    val atePlanned: (PlannedMeal) -> Unit,
+    val logPlanned: (Meal, List<PlannedRecord>, () -> Unit) -> Unit,
+    val searchSwap: (String) -> Unit,
+    val swapFood: (String, (FoodDetail) -> Unit) -> Unit,
     val remove: (DiaryEntry) -> Unit,
     val setFavorite: (DiaryEntry, Boolean) -> Unit,
     val loadCopySources: (Meal) -> Unit,
@@ -125,6 +132,7 @@ internal fun DiaryScreen(
     error: ActionError?,
     snackbar: SnackbarHostState,
     copySources: Load<List<CopySource>>,
+    swapResults: DiaryViewModel.SwapResults,
     actions: DiaryActions,
 ) {
     val navigator = LocalMfpNavigator.current
@@ -134,6 +142,7 @@ internal fun DiaryScreen(
     var moreOpen by rememberSaveable { mutableStateOf(false) }
     var itemOpen by remember { mutableStateOf<DiaryEntry?>(null) }
     var copyTo by remember { mutableStateOf<Meal?>(null) }
+    var planned by remember { mutableStateOf<List<PlannedMeal>?>(null) }
     var pickDate by rememberSaveable { mutableStateOf(false) }
     val addLabel = stringResource(R.string.nutrition_add)
 
@@ -157,7 +166,7 @@ internal fun DiaryScreen(
                     actions.loadCopySources(it)
                     copyTo = it
                 }
-            }, onPickDate = { pickDate = true })
+            }, onPlanned = { if (actions.canChange()) planned = it }, onPickDate = { pickDate = true })
         }
     }
 
@@ -254,6 +263,14 @@ internal fun DiaryScreen(
         }
     }
 
+    planned?.let { items ->
+        PlannedMealSheet(items, swapResults, busy, error, actions, onClose = {
+            planned = null
+            actions.searchSwap("")
+            actions.clearError()
+        })
+    }
+
     copyTo?.let { meal ->
         if (diary != null) {
             CopyMealSheet(day, meal, copySources, busy, error, onCopy = actions.copy, onClose = {
@@ -273,6 +290,7 @@ private fun DayContent(
     actions: DiaryActions,
     onOpen: (DiaryEntry) -> Unit,
     onCopy: (Meal) -> Unit,
+    onPlanned: (List<PlannedMeal>) -> Unit,
     onPickDate: () -> Unit,
 ) {
     val res = LocalContext.current.resources
@@ -325,7 +343,7 @@ private fun DayContent(
                         MfpButton(stringResource(R.string.diary_view_menu), { navigator.navigate(MfpRoute.Menu) }, style = MfpButtonStyle.Secondary)
                     })
                 }
-                Meal.entries.forEach { meal -> MealBlock(day, d, meal, busy, actions, onOpen, onCopy) }
+                Meal.entries.forEach { meal -> MealBlock(day, d, meal, busy, actions, onOpen, onCopy, onPlanned) }
                 // Restriction notes of the day's items come after the meals (prototype Diario).
                 d.entries.forEach { e ->
                     e.warnings.forEach { w -> MfpBanner(DiaryFormat.warningNote(res, e.name, w, day.memberName), tone = MfpTone.Warning) }
@@ -426,6 +444,7 @@ private fun MealBlock(
     actions: DiaryActions,
     onOpen: (DiaryEntry) -> Unit,
     onCopy: (Meal) -> Unit,
+    onPlanned: (List<PlannedMeal>) -> Unit,
 ) {
     val res = LocalContext.current.resources
     val navigator = LocalMfpNavigator.current
@@ -453,8 +472,8 @@ private fun MealBlock(
     } else {
         entries.map { e -> MfpMealLogItem(e.entryId, e.name, "${DiaryFormat.kcal(e.values.kcal)} kcal", listOf(DiaryFormat.entryMeta(res, e), loggedBy(e)).filter { it.isNotEmpty() }.joinToString(" · ").ifEmpty { null }) { onOpen(e) } }
     }
-    // RF-ALI-DIARIO-006: a meal of the menu not logged from it yet offers "Comi o planejado" (prototype Diario, `hoje`).
-    val plan = planned.firstOrNull()?.takeIf { !day.future && day.canLog && entries.none { it.kind == EntryKind.Planned } }
+    // RF-ALI-DIARIO-006: a meal of the menu not logged from it yet offers "Comi o planejado", which opens its sheet (prototype Diario, `hoje`).
+    val plan = planned.firstOrNull()?.takeIf { !day.future && day.canLog && entries.none { it.fromMenu } }
     val onTheMenu = stringResource(R.string.diary_on_the_menu)
     MfpMealLog(
         name = DiaryFormat.mealName(res, meal),
@@ -471,7 +490,7 @@ private fun MealBlock(
                 append(" · ${DiaryFormat.plannedPortion(res, it.portion, it.serving)} · ${DiaryFormat.kcal(it.kcal)} kcal")
             }
         },
-        plannedAction = plan?.let { p -> { MfpButton(stringResource(R.string.diary_ate_planned), { actions.atePlanned(p) }, style = MfpButtonStyle.Secondary, size = MfpButtonSize.Small, enabled = !busy) } },
+        plannedAction = plan?.let { { MfpButton(stringResource(R.string.diary_ate_planned), { onPlanned(planned) }, style = MfpButtonStyle.Secondary, size = MfpButtonSize.Small, enabled = !busy) } },
         actions = if (day.canLog) ({
             Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
                 // Prototype Diario: the meal's text buttons carry the add and copy icons.
