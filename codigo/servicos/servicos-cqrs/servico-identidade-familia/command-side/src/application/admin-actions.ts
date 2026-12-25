@@ -94,6 +94,7 @@ export const createAdminActions = (deps: AdminActionDeps) => {
     async execute(body, session, { ctx, idempotency }): Promise<AdminCommandOutput<TResult>> {
       const { result, changes } = await outcome(body);
       let about: AuditTarget | undefined;
+      let familyId: string | undefined;
       const output = await run(
         deps,
         {
@@ -108,13 +109,14 @@ export const createAdminActions = (deps: AdminActionDeps) => {
           apply: (draft, before) => {
             apply(draft, body, authorOf(session, body.reason), result);
             about = inTrail(target(body, before), before);
+            if ('userId' in body) familyId = before.users.get(body.userId)?.familyId;
           },
           ...(signsOut ? { beforeCommit: ({ users }) => Promise.all(users.map(({ userId }) => sessions.endSessions(userId))) } : {}),
           ...(beforeCommit ? { beforeCommit: () => beforeCommit(body, session, result) } : {}),
           output: () => ({ aggregateId: 'userId' in body ? body.userId : body.familyId, result }),
         },
       );
-      return { ...output, result, changes, ...(about ? { target: about } : {}) };
+      return { ...output, result, changes, ...(about ? { target: about } : {}), ...(familyId ? { familyId } : {}) };
     },
   });
 

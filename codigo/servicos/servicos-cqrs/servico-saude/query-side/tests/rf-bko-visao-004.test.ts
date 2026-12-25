@@ -143,3 +143,13 @@ describe('member data of the health module', () => {
     });
   });
 });
+
+describe('trail of a revealed reading', () => {
+  it('[RF-BKO-AUDIT-001] C03 Revelação: keeps who read which member and why, never the values', async () => {
+    const { ask, reveal, trail } = await setup();
+    await reveal('bia');
+    expect(JSON.stringify((await ask()).body)).toMatch(/Força|64\.2|Correr/);
+    expect(trail.records).toMatchObject([{ operation: 'AdminGetMemberData', operatorId: 'bia', target: { type: 'member', id: 'marina' }, familyId: FAMILY, reason: REASON, result: 'done' }]);
+    expect(JSON.stringify(trail.records)).not.toMatch(/Força|64\.2|Correr/);
+  });
+});

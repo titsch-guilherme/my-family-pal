@@ -143,12 +143,12 @@ export const createAdminApi = (app: ServiceApp, options: AdminApiOptions): Admin
             if (dryRun) return { result: await preview(body, session, fingerprint, { accessToken }) };
             // `requested` is only recorded once the approval is spent.
             const approved = needsApproval(session);
-            const { changes, target: named, ...output } = await execute(body, session, fingerprint, { ctx, idempotency, accessToken }, () => auditor.record(request, operation, 'requested', { ...details, approved }));
+            const { changes, target: named, familyId, ...output } = await execute(body, session, fingerprint, { ctx, idempotency, accessToken }, () => auditor.record(request, operation, 'requested', { ...details, approved }));
             const subject = subjectOf(body, output.result);
             const target = named && named.id === subject.target?.id ? named : subject.target;
             // The change is made and its `requested` record exists: losing this one must not tell the operator it failed.
             await auditor
-              .record(request, operation, 'done', { reason, ...subject, target, changes, approved })
+              .record(request, operation, 'done', { reason, familyId, ...subject, target, changes, approved })
               .catch((error: unknown) => request.log.error({ error_type: error instanceof Error ? error.name : 'unknown' }, 'audit outcome not recorded'));
             return output;
           };
