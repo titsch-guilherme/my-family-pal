@@ -1,5 +1,5 @@
 // Assistente (approved prototype assistente-ia/Assistente): start and conversation. RF-IA-CONVERSA-001, -006, -008, -009, -011
-// to -014 and -018.
+// to -015 and -018.
 
 import { Banner, BannerIcon, ChatBubble, Chip, Composer, EmptyState, IconButton, iconButtonClass, Screen, TopBar, useKeyboardOpen, useOnlineStatus, useSnackbar } from '@mfp/ui';
 import { useOptionalSession } from '@mfp/web-auth/react';
@@ -11,11 +11,12 @@ import { useAssistantDependencies } from '../../../di/assistant-dependencies.tsx
 import { NotInFamilyError, type AssistantStart } from '../../../domain/assistant-gateway.ts';
 import { isAnswering, isBusy, MAX_MESSAGE_LENGTH, requestOf, textOf, type Choice, type Message } from '../../../domain/conversation.ts';
 import { ConversationView } from './ConversationView.tsx';
-import { CAMERA, Glyph, HISTORY, PLUS } from './Glyph.tsx';
+import { CAMERA, Glyph, HISTORY, MICROPHONE, PLUS } from './Glyph.tsx';
 import { BackTo } from './inner-screen.tsx';
 import { count, longDay, shortDay, suggestionText } from './labels.ts';
 import { t } from './texts.ts';
 import { useCoach } from './use-coach.ts';
+import { useDictation } from './use-dictation.tsx';
 import { usePhoto } from './use-photo.tsx';
 import { isBlocked, useAssistantStart, useEffectsOf, useTalk } from './use-talk.ts';
 import { WorkoutPanel } from './WorkoutPanel.tsx';
@@ -68,6 +69,12 @@ export function AssistantPage() {
   const [text, setText] = useState(draft);
   /** "Ajustar" was touched: the field asks what to change. */
   const [adjusting, setAdjusting] = useState(false);
+  /** Something in the field was said, not typed. */
+  const [dictated, setDictated] = useState(false);
+  const write = (value: string, said = dictated) => {
+    setText(value);
+    setDictated(said && value !== '');
+  };
   const from: unknown = useLocation().state;
   const resumed = from === FROM_CONVERSATIONS;
   const navigate = useNavigate();
@@ -92,7 +99,7 @@ export function AssistantPage() {
   const name = start?.actingAs.displayName ?? session.session?.user.name?.split(' ')[0] ?? '';
   const length = [...text.trim()].length;
 
-  const ask = (request: string, options: { readonly clientMessageId?: string; readonly suggestionId?: string; readonly choice?: Choice; readonly photo?: Blob } = {}) => {
+  const ask = (request: string, options: { readonly clientMessageId?: string; readonly suggestionId?: string; readonly choice?: Choice; readonly photo?: Blob; readonly dictated?: boolean } = {}) => {
     const locale = document.documentElement.lang === 'pt-BR' ? 'pt-BR' : 'en-US';
     photo.dismissProblem();
     const message = { clientMessageId: newIdempotencyKey(), text: request, locale, ...options } as const;
@@ -100,6 +107,18 @@ export function AssistantPage() {
     // In the workout mode, the assistant knows what is on the panel (ADR-0065).
     void coach.context(t.workouts.freeWorkout).then((sessionContext) => talk.ask({ ...message, ...(sessionContext ? { sessionContext } : {}) }));
   };
+  /** Sends what is in the field, and empties it. */
+  const submit = (request: string, said: boolean) => {
+    ask(request, { ...(photo.photo ? { photo: photo.photo } : {}), ...(said ? { dictated: true } : {}) });
+    photo.clear();
+    write('');
+    setAdjusting(false);
+  };
+  /** With the hands on the weights, the end of the speech is the touch on "Enviar" (RN-IA-CONVERSA-020). */
+  const sendSpoken = (said: string) => {
+    if (!busy && !disabled && !photo.preparing && [...said.trim()].length <= MAX_MESSAGE_LENGTH) submit(said.trim(), true);
+  };
+  const dictation = useDictation({ text, onText: (said) => write(said, true), onSpoken: workout.open ? sendSpoken : undefined, disabled, prominent: workout.open });
   /** `undefined`: there is nothing to ask again. */
   const retryOf = (message: Message): (() => void) | undefined => {
     const request = message.role === 'user' ? message : requestOf(conversation, message);
@@ -107,7 +126,7 @@ export function AssistantPage() {
     if (!request || (!textOf(request) && !request.photo)) return undefined;
     // The service never took it, or refused it before it began: the same request. Otherwise its answer already exists.
     const same = request.state === 'not_sent' || message.refuses !== undefined;
-    const again = request.photo ? { photo: request.photo } : {};
+    const again = { ...(request.photo ? { photo: request.photo } : {}), ...(request.dictated ? { dictated: true } : {}) };
     return () => ask(textOf(request), same ? { ...again, clientMessageId: request.messageId, ...(request.choice ? { choice: request.choice } : {}) } : again);
   };
 
@@ -164,7 +183,19 @@ export function AssistantPage() {
     else if (!(await coach.start(workoutId, memberId))) snackbar({ text: t.assistant.error.failed, tone: 'error' });
   };
 
-  const suggestions = empty && !workout.open && text === '' && !photo.photo && !disabled ? (start?.suggestions ?? []).flatMap((id) => [{ id, label: suggestionText(id) }]).filter((item) => item.label !== undefined) : [];
+  const suggestions = empty && !workout.open && text === '' && !photo.photo && !dictation.listening && !disabled ? (start?.suggestions ?? []).flatMap((id) => [{ id, label: suggestionText(id) }]).filter((item) => item.label !== undefined) : [];
+
+  const placeholder = dictation.listening
+    ? t.assistant.voice.listening
+    : dictation.downloading
+      ? t.common.loading
+      : adjusting
+        ? t.assistant.proposal.adjustHint
+        : workout.open && online
+          ? t.assistant.workout.voiceHint
+          : takesPhotos
+            ? t.assistant.inputShort
+            : t.assistant.inputLabel;
 
   // The entry of the app knows where to take who has no family, and says so to who was removed from one.
   // Not by the answer of a past visit: the person may have joined a family since.
@@ -187,6 +218,7 @@ export function AssistantPage() {
                   talk.restart();
                   setAdjusting(false);
                   photo.clear();
+                  dictation.end();
                   if (resumed) void navigate(routes.assistant.root(), { replace: true });
                   field.current?.focus();
                 }}
@@ -214,28 +246,32 @@ export function AssistantPage() {
           <Composer
             className="ast-composer"
             value={text}
-            onChange={setText}
+            onChange={(value) => {
+              // The hand has the last word: what is still being said does not write over it.
+              dictation.end();
+              write(value);
+            }}
             onSend={(request) => {
               if (busy) return;
-              ask(request, photo.photo ? { photo: photo.photo } : {});
-              photo.clear();
-              setText('');
-              setAdjusting(false);
+              dictation.end();
+              submit(request, dictated);
             }}
             leading={
-              takesPhotos ? (
+              takesPhotos && !dictation.listening ? (
                 <IconButton label={t.assistant.photo.attach} disabled={disabled} onClick={photo.pick}>
                   <Glyph d={CAMERA} />
                 </IconButton>
               ) : undefined
             }
+            trailing={dictation.button}
+            status={dictation.listening ? t.assistant.voice.listening : undefined}
             attachment={photo.attachment}
             waiting={photo.preparing}
             responding={answering}
             onStop={() => void talk.stop()}
             disabled={disabled}
             overLimit={length > MAX_MESSAGE_LENGTH ? t.assistant.counter(count(length)) : undefined}
-            labels={{ input: t.assistant.inputLabel, placeholder: adjusting ? t.assistant.proposal.adjustHint : workout.open && online ? t.assistant.workout.voiceHint : takesPhotos ? t.assistant.inputShort : t.assistant.inputLabel, send: t.assistant.send, stop: t.assistant.stop }}
+            labels={{ input: t.assistant.inputLabel, placeholder, send: t.assistant.send, stop: t.assistant.stop }}
             inputRef={field}
             {...(name ? { context: t.assistant.actingAs(name), actor: { name } } : {})}
             suggestions={
@@ -252,6 +288,12 @@ export function AssistantPage() {
       }
     >
       <StateBanner online={online} start={start} />
+      {dictation.denied ? (
+        // No page can open the settings of the browser: the notice says where to go (DIV-1520).
+        <Banner tone="warning" icon={<BannerIcon path={MICROPHONE} circle={false} />}>
+          {t.assistant.voice.denied}
+        </Banner>
+      ) : null}
       {photo.chooser}
       {empty ? (
         <>
