@@ -108,7 +108,8 @@ export function createHttpFoodsGateway(client: HttpClient): FoodsGateway {
     },
     setFavoriteItem: async (familyId, memberId, itemKind, itemId, favorite) => void (await send('SetFavoriteItem', { familyId, memberId, itemKind, itemId, favorite })),
     getMemberMacroTargets: (familyId, memberId, includeHistory, call) =>
-      get<MemberTargets>('nutrition', 'GetMemberMacroTargets', { familyId, memberId, ...(includeHistory ? { includeHistory: 'true' } : {}) }, call),
+      get<MemberTargets>('nutrition', 'GetMemberMacroTargets', { familyId, memberId, locale: uiLocale(), ...(includeHistory ? { includeHistory: 'true' } : {}) }, call),
+    setDailyFood: async (familyId, memberId, foodId, amount) => void (await send('SetDailyFood', { familyId, memberId, foodId, amount })),
     setMemberMacroTargets: async (familyId, memberId, targets) => void (await send('SetMemberMacroTargets', { familyId, memberId, targets })),
     deleteMemberMacroTargets: async (familyId, memberId) => void (await send('DeleteMemberMacroTargets', { familyId, memberId })),
     calculateSuggestedMacroTargets: (familyId, memberId, params, call) =>

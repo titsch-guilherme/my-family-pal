@@ -18,6 +18,8 @@ const setup = async () => {
   db.table(READ).set(`FAMILY#${FAMILY}|DIRECTORY`, { PK: `FAMILY#${FAMILY}`, SK: 'DIRECTORY', directoryVersion: 4, ...DIRECTORY });
   let now = new Date(`${WED}T15:00:00.000Z`);
   let keys = 0;
+  // The board breaks ties by the series id, and two ULIDs of the same millisecond have no order.
+  let created = 0;
   const repo = new DynamoTaskRepository(db, WRITE, () => now);
   const app = buildApp(
     await createLocalContainer(testConfig, {
@@ -25,6 +27,7 @@ const setup = async () => {
       directory: new DynamoMemberDirectory(db, READ),
       idempotencyStore: new DynamoIdempotencyStore(db, WRITE, () => now.getTime() / 1000),
       clock: { now: () => now },
+      ids: { next: () => String((created += 1)).padStart(26, '0') },
     }),
   );
   const send = async (name: string, body: object, key = `key-${(keys += 1)}-000000`, person = 'guilherme') => {
