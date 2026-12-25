@@ -89,7 +89,7 @@ internal fun <T> MemberFrame(
     val overline = if (named && ready != null && !ready.self) "$section · ${ready.memberName}" else section
     FoodsFrame(title = title, snackbar = snackbar, overline = overline, dock = if (ready != null && dock != null) ({ dock(ready) }) else null) {
         when (state) {
-            Load.Loading -> FoodsLoading()
+            Load.Loading -> FoodsLoading(FoodsShape.Item, title)
             is Load.Failed -> FoodsLoadError(onRetry)
             is Load.Ready -> content(state.value)
         }

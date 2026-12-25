@@ -135,6 +135,13 @@ internal val DIARY_FOODS: List<FakeFood> = listOf(
             createdBy = null, createdAt = null, fromBaseFoodId = null, defaultQuantity = null, active = true,
         ),
         FakeFood(
+            foodId = "off-00078000000017", name = "Honey oat granola bar", brand = "Green Field", barcode = "0078000000017", liquid = false, category = "snacks",
+            per100 = Macros(450.0, 8.0, 65.0, 17.5), nutrientsPer100 = mapOf("fiber" to 6.0, "sugars" to 25.0, "saturated-fat" to 2.5, "sodium" to 350.0),
+            measures = listOf(Measure("off-porcao", "serving", null, 40.0)),
+            allergens = emptyList(), notForDiets = emptyList(), verified = false,
+            createdBy = null, createdAt = null, fromBaseFoodId = null, defaultQuantity = null, active = true, branded = true,
+        ),
+        FakeFood(
             foodId = "alimento-cafe-coado", name = "Café coado", brand = null, barcode = null, liquid = true, category = "beverages",
             per100 = Macros(2.0, 0.1, 0.3, 0.0), nutrientsPer100 = emptyMap(),
             measures = emptyList(),

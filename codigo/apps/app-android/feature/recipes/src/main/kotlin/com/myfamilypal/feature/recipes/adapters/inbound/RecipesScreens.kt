@@ -1,6 +1,5 @@
 package com.myfamilypal.feature.recipes.adapters.inbound
 
-import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
@@ -14,7 +13,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
-import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
@@ -75,12 +73,14 @@ private val CHIPS = listOf(MealGroup.LunchAndDinner, MealGroup.Breakfast, MealGr
 fun RecipesRoute(viewModel: RecipesListViewModel = hiltViewModel(), meal: String? = null) {
     LaunchedEffect(meal) { viewModel.openOn(meal) }
     val state by viewModel.state.collectAsStateWithLifecycle()
+    val opening by viewModel.opening.collectAsStateWithLifecycle()
     val snackbar = remember { SnackbarHostState() }
     CollectEffects(viewModel.effects, snackbar)
     ShowNotice(viewModel::takeNotice, snackbar)
     val navigator = LocalMfpNavigator.current
     RecipesScreen(
         state = state,
+        opening = opening,
         snackbar = snackbar,
         onText = viewModel::setText,
         onFilter = viewModel::setFilter,
@@ -96,6 +96,7 @@ fun RecipesRoute(viewModel: RecipesListViewModel = hiltViewModel(), meal: String
 @Composable
 internal fun RecipesScreen(
     state: Load<RecipesListViewModel.State>,
+    opening: RecipesListViewModel.Opening,
     snackbar: SnackbarHostState,
     onText: (String) -> Unit,
     onFilter: (RecipesListViewModel.Filter?) -> Unit,
@@ -115,41 +116,32 @@ internal fun RecipesScreen(
         fab = if (s != null && s.context.canEdit && !s.emptyFamily && !s.fromApp) ({ MfpFab(addLabel, onCreate) }) else null,
     ) {
         SectionNav()
-        when (state) {
-            Load.Loading -> RecipesLoading()
-            is Load.Failed -> RecipesLoadError(onRetry)
-            is Load.Ready -> ListBody(state.value, onText, onFilter, onToggleApp, onOpen, onOpenApp, onCreate, onRetryResults)
+        when {
+            state is Load.Failed -> RecipesLoadError(onRetry)
+            s?.emptyFamily == true -> MfpEmptyState(
+                title = stringResource(R.string.recipes_empty),
+                body = stringResource(R.string.recipes_empty_body),
+                icon = RecipeIcons.Leaf,
+                module = MfpModule.Alimentacao,
+                actions = {
+                    if (s.context.canEdit) MfpButton(stringResource(R.string.add_food_create_recipe), onCreate, Modifier.fillMaxWidth())
+                    MfpButton(stringResource(R.string.recipes_view_from_app), onToggleApp, Modifier.fillMaxWidth(), style = MfpButtonStyle.Outline)
+                },
+            )
+            else -> {
+                // The search and the chips are there from the first load; what the user asks meanwhile is kept.
+                SearchControls(s?.asked ?: opening, onText, onFilter, onToggleApp)
+                if (s == null || s.shown is Load.Loading) RecipesLoading(RecipesShape.Cards) else ListBody(s, onOpen, onOpenApp, onRetryResults)
+            }
         }
     }
 }
 
 @Composable
-private fun ListBody(
-    s: RecipesListViewModel.State,
-    onText: (String) -> Unit,
-    onFilter: (RecipesListViewModel.Filter?) -> Unit,
-    onToggleApp: () -> Unit,
-    onOpen: (String) -> Unit,
-    onOpenApp: (String) -> Unit,
-    onCreate: () -> Unit,
-    onRetry: () -> Unit,
-) {
+private fun SearchControls(asked: RecipesListViewModel.Opening, onText: (String) -> Unit, onFilter: (RecipesListViewModel.Filter?) -> Unit, onToggleApp: () -> Unit) {
     val res = LocalContext.current.resources
-    if (s.emptyFamily) {
-        MfpEmptyState(
-            title = stringResource(R.string.recipes_empty),
-            body = stringResource(R.string.recipes_empty_body),
-            icon = RecipeIcons.Leaf,
-            module = MfpModule.Alimentacao,
-            actions = {
-                if (s.context.canEdit) MfpButton(stringResource(R.string.add_food_create_recipe), onCreate, Modifier.fillMaxWidth())
-                MfpButton(stringResource(R.string.recipes_view_from_app), onToggleApp, Modifier.fillMaxWidth(), style = MfpButtonStyle.Outline)
-            },
-        )
-        return
-    }
     val placeholder = stringResource(R.string.recipes_search_placeholder)
-    MfpField(label = placeholder, value = s.text, onValueChange = onText, placeholder = placeholder, kind = MfpFieldKind.Search, leadingIcon = RecipeIcons.Search, hideLabel = true)
+    MfpField(label = placeholder, value = asked.text, onValueChange = onText, placeholder = placeholder, kind = MfpFieldKind.Search, leadingIcon = RecipeIcons.Search, hideLabel = true)
     val label = stringResource(R.string.recipes_meal_group)
     FlowRow(
         Modifier.fillMaxWidth().trimVertical(4.dp).semantics { contentDescription = label }.selectableGroup(),
@@ -157,18 +149,22 @@ private fun ListBody(
         // Each chip keeps a 48 dp touch target around its 40 dp pill, which already makes the prototype's 8 dp row gap.
         verticalArrangement = Arrangement.spacedBy(0.dp),
     ) {
-        MfpFilterChip(stringResource(R.string.recipes_all), selected = s.filter == null && !s.fromApp, onClick = { onFilter(null) }, radio = true)
+        MfpFilterChip(stringResource(R.string.recipes_all), selected = asked.filter == null && !asked.fromApp, onClick = { onFilter(null) }, radio = true)
         CHIPS.forEach { g ->
             val f = RecipesListViewModel.Filter.Group(g)
-            MfpFilterChip(RecipesFormat.groupName(res, g), selected = s.filter == f, onClick = { onFilter(f) }, radio = true)
+            MfpFilterChip(RecipesFormat.groupName(res, g), selected = asked.filter == f, onClick = { onFilter(f) }, radio = true)
         }
-        MfpFilterChip(stringResource(R.string.recipes_favorites), selected = s.filter == RecipesListViewModel.Filter.Favorites, onClick = { onFilter(RecipesListViewModel.Filter.Favorites) }, radio = true)
+        MfpFilterChip(stringResource(R.string.recipes_favorites), selected = asked.filter == RecipesListViewModel.Filter.Favorites, onClick = { onFilter(RecipesListViewModel.Filter.Favorites) }, radio = true)
         // Not one more meal: it goes together with the meal chips, so it is a toggle beside their single choice.
-        MfpFilterChip(stringResource(R.string.recipes_from_app), selected = s.fromApp, onClick = onToggleApp)
+        MfpFilterChip(stringResource(R.string.recipes_from_app), selected = asked.fromApp, onClick = onToggleApp)
     }
-    if (s.fromApp) Note(stringResource(R.string.recipes_from_app_note))
-    when (if (s.fromApp) s.appResults else s.results) {
-        Load.Loading -> RecipesLoading()
+    if (asked.fromApp) Note(stringResource(R.string.recipes_from_app_note))
+}
+
+@Composable
+private fun ListBody(s: RecipesListViewModel.State, onOpen: (String) -> Unit, onOpenApp: (String) -> Unit, onRetry: () -> Unit) {
+    when (s.shown) {
+        Load.Loading -> Unit
         is Load.Failed -> RecipesLoadError(onRetry)
         is Load.Ready -> {
             val items = if (s.fromApp) s.appItems.map { it.recipe } else s.items
@@ -218,7 +214,7 @@ private fun RecipeCard(recipe: RecipeSummary, excluded: List<String>, member: St
 
 /** sx-grid: one column on the phone, two from 600 dp and three from 1200 dp, 12 dp apart; a row takes its tallest card. */
 @Composable
-private fun RecipeGrid(items: List<RecipeSummary>, card: @Composable (RecipeSummary) -> Unit) {
+internal fun <T> RecipeGrid(items: List<T>, card: @Composable (T) -> Unit) {
     val width = LocalConfiguration.current.screenWidthDp
     val columns = when {
         width >= 1200 -> 3
@@ -279,7 +275,7 @@ internal fun RecipeDetailScreen(
         dock = if (c != null) ({ MfpActionDock { MfpButton(stringResource(R.string.recipes_log_to_diary), { log() }, Modifier.widthIn(min = 280.dp), large = true) } }) else null,
     ) {
         when (state) {
-            Load.Loading -> RecipesLoading()
+            Load.Loading -> RecipesLoading(RecipesShape.Item)
             is Load.Failed -> if (state.error.code == "recipe-not-found") {
                 MfpEmptyState(title = stringResource(R.string.recipes_not_found), module = MfpModule.Alimentacao)
             } else {
@@ -464,7 +460,7 @@ fun AppRecipeRoute(baseRecipeId: String, viewModel: AppRecipeViewModel = hiltVie
         dock = mainAction?.let { (label, action) -> { MfpActionDock { MfpButton(stringResource(label), action, Modifier.widthIn(min = 280.dp), large = true, busy = busy) } } },
     ) {
         when (val s = state) {
-            Load.Loading -> RecipesLoading()
+            Load.Loading -> RecipesLoading(RecipesShape.Item)
             is Load.Failed -> if (s.error.code == "base-recipe-not-found") {
                 MfpEmptyState(title = stringResource(R.string.recipes_not_found), module = MfpModule.Alimentacao)
             } else {

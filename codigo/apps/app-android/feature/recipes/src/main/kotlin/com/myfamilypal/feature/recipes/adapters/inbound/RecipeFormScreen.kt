@@ -80,7 +80,7 @@ internal fun RecipeFormScreen(recipeId: String?, state: Load<RecipeFormViewModel
     val s = (state as? Load.Ready)?.value
     when {
         s == null -> RecipesFrame(title, snackbar) {
-            if (state is Load.Failed) RecipesLoadError(vm::retry) else RecipesLoading()
+            if (state is Load.Failed) RecipesLoadError(vm::retry) else RecipesLoading(RecipesShape.Item)
         }
         !s.context.canEdit -> RecipesFrame(title, snackbar) {
             MfpEmptyState(title = stringResource(R.string.foods_error_adult_required), module = MfpModule.Alimentacao)
@@ -207,7 +207,7 @@ private fun IngredientSearch(s: RecipeFormViewModel.State, snackbar: SnackbarHos
         MfpField(label = placeholder, value = s.searchText, onValueChange = vm::setSearchText, placeholder = placeholder, kind = MfpFieldKind.Search, leadingIcon = RecipeIcons.Search, hideLabel = true)
         when (val r = s.foods) {
             null -> Unit
-            Load.Loading -> RecipesLoading()
+            Load.Loading -> RecipesLoading(RecipesShape.List, stringResource(R.string.recipes_ingredients))
             is Load.Failed -> RecipesLoadError(null)
             is Load.Ready -> if (r.value.isEmpty()) {
                 MfpEmptyState(
@@ -241,7 +241,7 @@ private fun IngredientQuantity(s: RecipeFormViewModel.State, step: Step.Quantity
     when (val f = s.food) {
         is Load.Ready -> QuantityForm(title, f.value, step.editing, s.form.ingredients.any { it.foodId == step.foodId && it.foodId != step.editing?.foodId }, snackbar, vm)
         else -> RecipesFrame(title, snackbar, onBack = vm::stepBack) {
-            if (f is Load.Failed) RecipesLoadError(null) else RecipesLoading()
+            if (f is Load.Failed) RecipesLoadError(null) else RecipesLoading(RecipesShape.Item, title)
         }
     }
 }

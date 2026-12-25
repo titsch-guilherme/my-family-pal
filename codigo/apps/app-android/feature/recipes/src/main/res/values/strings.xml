@@ -14,6 +14,8 @@
     <string name="recipes_title">Recipes</string>
     <string name="nav_nutrition">Nutrition</string>
 
+    <string name="shell_loading_module">Loading %1$s…</string>
+
     <string name="recipes_empty">No recipes yet</string>
 
     <string name="nutrition_breakfast">Breakfast</string>
