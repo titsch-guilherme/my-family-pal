@@ -4,7 +4,7 @@
 // Prototype Alimentos, states `criar` and `criarPorcao`; "Pelos ingredientes" is the composite food (CompositeFoodForm.tsx).
 
 import { ActionDock, Banner, Button, EmptyState, Field, Screen, SegmentedControl, SelectField, useSnackbar } from '@mfp/ui';
-import { routes, withoutThousands } from '@mfp/web-navigation';
+import { routes, uiLocale, withoutThousands } from '@mfp/web-navigation';
 import { useEffect, useId, useState } from 'react';
 import { useNavigate, useParams, useSearchParams } from 'react-router';
 import { emptyForm, formFromFood, isBarcode, kcalFromMacros, parseDecimal, servingToPer100, validateFoodForm, type FieldError, type FoodForm, type FoodsContext } from '../../../domain/food.ts';
@@ -104,7 +104,7 @@ export function FoodFormPage() {
     <FoodFormView
       key={foodId ?? 'new'}
       {...common}
-      initial={editing ? formFromFood(food.data!) : typed}
+      initial={editing ? formFromFood(food.data!, uiLocale() === 'pt-BR' ? ',' : '.') : typed}
       foodId={foodId}
       onIngredients={(form) => {
         setTyped(form);
