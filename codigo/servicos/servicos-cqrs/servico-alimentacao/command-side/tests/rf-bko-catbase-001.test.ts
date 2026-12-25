@@ -11,7 +11,7 @@ import { REASON, YOGURT, makeManagement } from './management-helpers.ts';
 const EXPORT = 'AdminExportBaseFoods';
 const seed = seedBaseFoods()[0]!;
 const item = (over: Partial<BaseItem>): BaseItem => ({ ...seed, ...over });
-const MILK = item({ foodId: 'yogurt', name: 'Yogurt, plain, whole milk', brand: 'Fazenda', barcode: '012345678905', source: 'usda-foundation', category: 'dairy', verified: true });
+const MILK = item({ foodId: 'yogurt', name: 'Yogurt, plain, whole milk', names: { 'pt-BR': 'Iogurte natural integral' }, brand: 'Fazenda', barcode: '012345678905', source: 'usda-foundation', category: 'dairy', verified: true });
 const OATS = item({ foodId: 'oats', name: 'Açaí com aveia', brand: null, barcode: null, source: 'open-food-facts', verified: false, category: 'grains-and-cereals' });
 const OLD = item({ foodId: 'old', name: 'Zero cola', brand: null, barcode: null, source: 'open-food-facts', verified: false, active: false, category: null });
 type Exported = { items: number; download: { url: string; fileName: string; sizeBytes: number; expiresAt: string } };
@@ -30,6 +30,7 @@ describe('RF-BKO-CATBASE-001: exportar o resultado da busca', () => {
       [{ term: '0012345678905' }, ['yogurt']],
       [{ term: 'fazenda milk yogurt' }, ['yogurt']],
       [{ term: 'acai' }, ['oats']],
+      [{ term: 'iogurte integral' }, ['yogurt']],
       [{ term: 'old' }, ['old']],
       [{ origin: 'open-food-facts', status: 'active', verified: false }, ['oats']],
       [{ status: 'inactive', category: 'other' }, ['old']],
@@ -51,7 +52,7 @@ describe('RF-BKO-CATBASE-001: exportar o resultado da busca', () => {
   });
 
   it('C03: o arquivo é o dos lotes: de volta como saiu não muda nada, e uma célula editada muda só o campo dela', async () => {
-    const precise = item({ foodId: 'precise', barcode: null, name: '=SOMA(1;2), "integral"', verified: true, source: 'usda-foundation', per100: { kcal: 61.347, proteinG: 3.4712, carbsG: 4.66, fatG: 3.25 }, nutrientsPer100: { fiber: 1.23456 } });
+    const precise = item({ foodId: 'precise', barcode: null, name: '=SOMA(1;2), "integral"', verified: true, source: 'usda-foundation', per100: { kcal: 61.347, proteinG: 3.4712, carbsG: 4.66, fatG: 3.25 }, nutrientsPer100: { fiber: 1.23456 }, measures: [{ measureId: 'm1', kind: 'custom', name: 'cracker 1 cracker = 6.5g', baseAmount: 6.5 }], defaultMeasureId: 'm1' });
     const api = makeManagement([...seedBaseFoods(), precise, OLD]);
     const send = async (csv: string) => {
       const upload = (await api.command('caio', 'AdminCreateCatalogBatchUpload', { fileName: 'c.csv', contentType: 'text/csv', sizeBytes: 10 })).body.result as { uploadId: string };

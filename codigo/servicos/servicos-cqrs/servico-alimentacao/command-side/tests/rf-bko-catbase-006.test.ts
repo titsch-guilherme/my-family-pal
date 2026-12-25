@@ -192,7 +192,7 @@ describe('DynamoFoodSuggestions', () => {
   it('duas famílias ao mesmo tempo: a segunda lê de novo e soma', async () => {
     const { client, sent } = recording([{}, canceled('None', 'ConditionalCheckFailed', 'None'), known]);
     expect(await new DynamoFoodSuggestions(client, 't').add(OTHER_FAMILY, suggestion)).toBe(true);
-    expect(sent.at(-1)?.TransactItems?.[1]?.Update).toMatchObject({ UpdateExpression: 'ADD suggestion.families :one' });
+    expect(sent.at(-1)?.TransactItems?.[1]?.Update).toMatchObject({ UpdateExpression: 'SET suggestion.families = suggestion.families + :one' });
   });
 
   it('a revisão tira da fila, uma vez só, e a aprovação vai na transação do item', async () => {
