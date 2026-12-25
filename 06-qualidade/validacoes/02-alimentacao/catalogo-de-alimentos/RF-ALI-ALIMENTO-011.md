@@ -59,7 +59,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 |---|---|---|---|---|---|---|
 | C01 Cadastrar em mL | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-alimento-011.test.ts` | Local (Vitest) | E1 | passou |
 | C01 Cadastrar em mL | and | unidade | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/RfAliAlimento011Test.kt` | Local (JVM, Gradle) | E2 | passou |
-| C01 Cadastrar em mL | ios | unidade | `codigo/apps/app-ios/Packages/Features/Foods/Tests/MFPFeatureFoodsTests/RfAliAlimento011Tests.swift` | Local (swift test, macOS) | E12 | passou |
+| C01 Cadastrar em mL | ios | unidade | `codigo/apps/app-ios/Packages/Features/Foods/Tests/MFPFeatureFoodsTests/RfAliAlimento011Tests.swift` | Local (swift test, macOS) | E13 | passou |
 | C01 Cadastrar em mL | web | unidade | `codigo/apps/web-app/modules/foods/tests/rf-ali-alimento-011.test.tsx` | Local (Vitest) | E1 | passou |
 | C02 Unidade imperial | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-alimento-011.test.ts` | Local (Vitest) | E1 | passou |
 | C02 Unidade imperial | and | unidade | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/RfAliAlimento011UnidadesTest.kt` | Local (JVM, Gradle) | E8 | passou |
@@ -89,6 +89,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E10 | 2026-12-25 | `fa7af781` | Local (Vitest, nuvem) | passou | PR titsch-guilherme/my-family-pal#759, correção da revisão: a quantidade entra no campo sem separador de milhar; foods 242, recipes 67, menu 112, teclado 16 |
 | E11 | 2026-12-25 | `241e7523f` | Local (swift test e simulador iOS) | passou | PR por tela do iPhone depois do PR titsch-guilherme/my-family-pal#402: oz e fl oz no iPhone (DIV-336, código do PR 402), foods 185 e captura `adicionar-alimento-liquido-imperial`; anexos em `06-qualidade/auditorias-de-desenvolvimento/02-alimentacao/_local/` |
 | E12 | 2026-12-25 | `c832f59f2` | Local (swift test, macOS) | passou | PR titsch-guilherme/my-family-pal#751; o limite de 10.000 vale para a quantidade guardada; pacote `Foods` do app-ios 192 de 192 |
+| E13 | 2026-12-25 | `e373f1814` | Local (swift test, macOS) | passou | PR titsch-guilherme/my-family-pal#751; com a main depois dos PRs 752 e 756; pacote `Foods` do app-ios 198 de 198 |
 
 ## 3. RNF verificados junto
 
