@@ -8,6 +8,7 @@ import { describe, expect, it } from 'vitest';
 import { addDays } from '../src/domain/dates.ts';
 import { DynamoReadModel } from '../src/adapters/outbound/dynamodb/dynamo-read-model.ts';
 import { MemoryBaseCatalog } from '../src/adapters/outbound/memory/memory-read-model.ts';
+import { registerAdminQueries } from '../src/adapters/inbound/http/admin-routes.ts';
 import { buildAdminApp } from '../src/main/admin-app.ts';
 import type { CloudEvent } from '@mfp/contracts';
 import type { MirroredKind } from '../src/ports/read-model.ts';
@@ -160,5 +161,13 @@ describe('trail of a revealed reading', () => {
     expect(JSON.stringify((await ask()).body)).toMatch(/lactose|vegetarian/);
     expect(trail.records).toMatchObject([{ operation: 'AdminGetMemberData', operatorId: 'bia', target: { type: 'member', id: MEMBERS.marina }, familyId: FAMILY, reason: REASON, result: 'done' }]);
     expect(JSON.stringify(trail.records)).not.toMatch(/lactose|vegetarian/);
+  });
+
+  it('[RF-BKO-AUDIT-001] C03 Revelação: what the route gives to the trail is the member, whatever the answer has', () => {
+    const subjects = new Map<string, (query: object, result?: object) => object>();
+    const admin = { query: ({ title }: { title: string }, _handle: unknown, subjectOf: (query: object, result?: object) => object) => void subjects.set(title, subjectOf) };
+    registerAdminQueries(admin as never, {} as never);
+    const answer = { items: [{ key: 'goals', sensitive: true, value: 64.2 }] };
+    expect(subjects.get('AdminGetMemberData')?.({ familyId: FAMILY, memberId: 'm-1' }, answer)).toEqual({ target: { type: 'member', id: 'm-1' }, familyId: FAMILY });
   });
 });

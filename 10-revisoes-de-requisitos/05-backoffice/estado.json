@@ -7707,6 +7707,28 @@
           "feedback": "correção mecânica (DEC-003: vale a RN-ALI-ALIMENTO-011 aprovada; nenhum texto muda, só o destino); DIV-1958"
         },
         {
+          "rodada": "2026-12-25-r33",
+          "data": "2026-12-25",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "5325995257b1fcbc"
+        },
+        {
+          "rodada": "2026-12-25-r33",
+          "data": "2026-12-25",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: soma de conteúdos já aprovados, nenhum texto novo",
+          "divergencias": [
+            "DIV-1424"
+          ],
+          "hash": "5d5bf8585a5f0f62",
+          "hash_anterior": "5325995257b1fcbc",
+          "feedback": "correção mecânica (DEC-054: soma de conteúdos já aprovados, nenhum texto novo); DIV-1424"
+        },
+        {
           "rodada": "2026-12-25-r23",
           "data": "2026-12-25",
           "revisor": "Guilherme",
@@ -7730,11 +7752,11 @@
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-24-r41",
+      "rodada": "2026-12-25-r33",
       "data": "2026-12-25",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "d2c787f45f565110"
+      "hash": "5d5bf8585a5f0f62"
     },
     "CT:RF-BKO-MCPMEM-001": {
       "tipo": "CT",
@@ -8344,6 +8366,20 @@
       "aprovados": 7,
       "rejeitados": 0,
       "pendentes": 0
+    },
+    {
+      "rodada": "2026-12-25-r33",
+      "gerada_em": "2026-12-25T06:51:27",
+      "itens": 195,
+      "registrada_em": "2026-12-25T20:42:16",
+      "revisor": "Guilherme",
+      "aprovados": 1,
+      "rejeitados": 0,
+      "pendentes": 0,
+      "propagado": {
+        "em": "2026-12-25T20:42:16",
+        "confirmado_por": "Guilherme, chat do projeto, 2026-12-25 20:40 UTC (\"r23 e r33 aprovados\")"
+      }
     }
   ],
   "auditorias": [

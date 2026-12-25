@@ -102,7 +102,7 @@ Sem contrato: a navegação é só de cliente. Tela: componentes e telas de `05-
 | RF-IDF-SOBRE-002 | Tela Sobre o app | and, ios, web | — | RNF-I18N-001, RNF-I18N-002 | — | 14 `inicio` |
 | RF-IDF-SOBRE-003 | Termos de Uso e Política de Privacidade a partir do app | and, ios, web, id-fam | — (versão aceita de RN-IDF-AUTH-011) | RNF-PRIV-011, RNF-I18N-010 | — | 14 `inicio`, `semConexao` |
 | RF-IDF-SOBRE-004 | Licenças de código aberto | and, ios, web | — | — | ADR-0029; ADR a criar (IDF-P-21) | 14 `licencas`, `licencaDetalhe` |
-| RF-IDF-SOBRE-005 | Atribuições de dados e conteúdo | and, ios, web | — | — | ADR-0046 | 14 `licencas` |
+| RF-IDF-SOBRE-005 | Atribuições de dados e conteúdo | and, ios, web, ali | — | RNF-PRIV-004 | ADR-0046, ADR-0074 | 14 `licencas` |
 | RF-IDF-SOBRE-006 | Perguntas frequentes sobre as funcionalidades | and, ios, web | — | RNF-I18N-001, RNF-I18N-002 | — | 14 `faq`, `faqAberta` |
 | RF-IDF-TESTE-001 | Criar conta de teste por API | id-fam, infra | CMD-CreateTestAccount | RNF-SEG-019, RNF-MANUT-016 | ADR-0066, ADR-0013 | — (sem tela) |
 | RF-IDF-TESTE-002 | Conta de teste entra pelo login de e-mail e senha do produto | and, ios, web, id-fam | — | RNF-SEG-019, RNF-MANUT-016 | ADR-0066, ADR-0071 | 11 Login (com o toggle ligado, telas novas a desenhar) |

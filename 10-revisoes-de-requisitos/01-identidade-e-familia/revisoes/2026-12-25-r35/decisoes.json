@@ -1,0 +1,53 @@
+{
+  "formato": "mfp-revisao/1",
+  "modulo": "01-identidade-e-familia",
+  "rodada": "2026-12-25-r35",
+  "gerado_em": "2026-12-25T06:44:00",
+  "exportado_em": "2026-12-25T18:53:04Z",
+  "revisor": "Guilherme",
+  "comentario_geral": "Aprovação dada por cartão de decisão na thread \"Levar os produtos de marca a prod\" em 2026-12-25 18:53 UTC (\"Aprovar tudo\", os 6 itens), sem exportação da página; arquivo montado pelo agente com os hashes da rodada.",
+  "itens": {
+    "PQ:IDF-P-39": {
+      "tipo": "PQ",
+      "id": "IDF-P-39",
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "51474848465ccd83"
+    },
+    "RF:RF-IDF-SOBRE-005": {
+      "tipo": "RF",
+      "id": "RF-IDF-SOBRE-005",
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "5aa710008948f84f"
+    },
+    "CAP:sobre-o-app": {
+      "tipo": "CAP",
+      "id": "CAP-IDF-SOBRE",
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "ef002b4bdb440182"
+    },
+    "ART:catalogo-de-textos": {
+      "tipo": "ART",
+      "id": "ART-TEXTOS",
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "e742522540498966"
+    },
+    "CT:RF-IDF-SOBRE-005": {
+      "tipo": "CT",
+      "id": "RF-IDF-SOBRE-005 · casos de teste",
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "a61bd0f0fbeedc1f"
+    },
+    "TELA:identidade-e-familia/SobreApp": {
+      "tipo": "TELA",
+      "id": "identidade-e-familia/SobreApp",
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "1c9df14fa7976ba0"
+    }
+  }
+}

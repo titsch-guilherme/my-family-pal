@@ -64,11 +64,12 @@ describe('[RF-BKO-VISAO-005] reveal of the sensitive data of a member', () => {
     expect(logs.join('')).not.toMatch(/meta errada|Marina/);
   });
 
-  it('C02 asks for the reason and marks the data of a dependent in the trail', async () => {
+  it('[RF-BKO-VISAO-005] C02 [RF-BKO-AUDIT-001] C03 asks for the reason, and the trail has the groups revealed and marks the data of a dependent', async () => {
     const { ids, saved, trail, send, reveal } = await setup();
     expect(await send({ familyId: ids.familyId, memberId: ids.liaId, dryRun: true })).toMatchObject({ status: 400, body: { code: 'reason_required' } });
     await reveal(ids.liaId);
     expect(saved).toHaveLength(1);
+    expect(trail.records.at(-1)?.changes).toContainEqual({ field: 'revealedData', after: expect.arrayContaining(['macroTargets', 'workoutHistory']) });
     expect(trail.records.at(-1)?.changes).toContainEqual({ field: 'dependentData', after: true });
     expect(trail.records.at(-1)?.target).toEqual({ type: 'member', id: ids.liaId });
   });

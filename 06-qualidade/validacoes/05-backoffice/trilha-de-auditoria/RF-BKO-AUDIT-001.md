@@ -51,13 +51,20 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C01 Ação pelo frontend | id-fam | mockado | `codigo/servicos/servicos-cqrs/servico-identidade-familia/command-side/tests/rf-bko-audit-001.test.ts` | Local (Vitest) | E1 | passou |
 | C01 Ação pelo frontend | admin | mockado | `codigo/apps/web-admin-app/tests/audit.test.tsx` | Local (Vitest) | E1 | passou |
 | C01 Ação pelo frontend | mcp | — | N/A — quem grava é a API que o MCP chama; o que o MCP envia está em C02 e C04 | — | — | — |
+| C01 Ação pelo frontend | ali | — | N/A — a ação sobre a conta é da identidade; o registro comum vem do `@mfp/admin-kit` | — | — | — |
+| C01 Ação pelo frontend | sau | — | N/A — a ação sobre a conta é da identidade; o registro comum vem do `@mfp/admin-kit` | — | — | — |
 | C02 Leitura pelo MCP | id-fam | mockado | `codigo/servicos/servicos-cqrs/servico-identidade-familia/query-side/tests/rf-bko-api-002.test.ts` | Local (Vitest) | E1 | passou |
 | C02 Leitura pelo MCP | mcp | mockado | `codigo/servicos/mcp-backoffice/tests/mcp.test.ts` | Local (Vitest) | E1 | passou |
 | C02 Leitura pelo MCP | admin | — | N/A — a leitura é do cliente MCP, não do painel | — | — | — |
+| C02 Leitura pelo MCP | ali | — | N/A — a ficha da família é lida na identidade; o canal vem do `@mfp/admin-kit` | — | — | — |
+| C02 Leitura pelo MCP | sau | — | N/A — a ficha da família é lida na identidade; o canal vem do `@mfp/admin-kit` | — | — | — |
 | C03 Revelação | ali | mockado | `codigo/servicos/servicos-cqrs/servico-alimentacao/query-side/tests/rf-bko-visao-004.test.ts` | Local (Vitest) | E1 | passou |
 | C03 Revelação | sau | mockado | `codigo/servicos/servicos-cqrs/servico-saude/query-side/tests/rf-bko-visao-004.test.ts` | Local (Vitest) | E1 | passou |
 | C03 Revelação | admin | mockado | `codigo/apps/web-admin-app/tests/audit.test.tsx` | Local (Vitest) | E1 | passou |
 | C03 Revelação | mcp | — | N/A — quem grava é a API que o MCP chama; o que o MCP envia está em C02 e C04 | — | — | — |
+| C03 Revelação | ali | unitário | `codigo/servicos/servicos-cqrs/servico-alimentacao/query-side/tests/rf-bko-visao-004.test.ts` | Local (Vitest) | E1 | passou |
+| C03 Revelação | sau | unitário | `codigo/servicos/servicos-cqrs/servico-saude/query-side/tests/rf-bko-visao-004.test.ts` | Local (Vitest) | E1 | passou |
+| C03 Revelação | id-fam | mockado | `codigo/servicos/servicos-cqrs/servico-identidade-familia/command-side/tests/rf-bko-visao-005.test.ts` | Local (Vitest) | E1 | passou |
 | C04 Falha também é registrada | ali | unitário | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-bko-api-004.test.ts` | Local (Vitest) | E1 | passou |
 | C04 Falha também é registrada | ali | mockado | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-bko-api-004.test.ts` | Local (Vitest) | E1 | passou |
 | C04 Falha também é registrada | id-fam | unitário | `codigo/servicos/servicos-cqrs/servico-identidade-familia/command-side/tests/rf-bko-audit-001.test.ts` | Local (Vitest) | E1 | passou |
@@ -97,6 +104,6 @@ Cenários removidos da história. A linha sai da tabela 1 e fica aqui com a últ
 ## 6. Desvios e observações
 
 - As ações numa conta não guardavam a família; corrigido no PR 783 (`DIV-1408`). Registros gravados antes não mudam.
-- Os grupos revelados e a marca de dado de dependente são gravados pela identidade, que recebe o pedido, e provados em `rf-bko-visao-005.test.ts`. Em C03, a alimentação e a saúde provam que a leitura do dado revelado não leva os valores para a trilha.
+- Os grupos revelados e a marca de dado de dependente são gravados pela identidade, que recebe o pedido, Em C03, a alimentação e a saúde provam que a leitura do dado revelado não leva os valores para a trilha.
 - Recusa por papel guarda quem tentou, a operação e o código, sem a família: o papel é conferido antes de ler o pedido.
 - C01 em dev espera uma jornada com ação sobre conta ou família, que depende dos botões do `RF-BKO-ACAO`.

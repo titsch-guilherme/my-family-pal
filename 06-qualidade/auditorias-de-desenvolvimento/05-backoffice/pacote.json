@@ -1029,7 +1029,8 @@
     "TEXTO:opsAudit.opUpdateGoal": "aa535640dafeb9e5",
     "TEXTO:opsAudit.opUpdateMenuMeal": "73c06ab79bcb634e",
     "TEXTO:opsAudit.opUpdateRecipe": "b0f93599be1ee5e5",
-    "TEXTO:opsAudit.opUpdateWorkout": "e76a8e4c61d37e34"
+    "TEXTO:opsAudit.opUpdateWorkout": "e76a8e4c61d37e34",
+    "TEXTO:opsCatalog.duplicateBarcode": "9a39d63051342ae2"
   },
   "mudancas": [
     {
@@ -5828,6 +5829,15 @@
       "sha": "3c38c9ecb",
       "de": "232d2d485a9ad324",
       "para": "fb22f430ea5f5c25"
+    },
+    {
+      "item": "TEXTO:opsCatalog.duplicateBarcode",
+      "classe": "decisao",
+      "ref": "DEC-1434",
+      "em": "2026-12-25T20:42:48",
+      "sha": "02e08d8b3f",
+      "de": "",
+      "para": "9a39d63051342ae2"
     },
     {
       "item": "TELA:MinhaConta",

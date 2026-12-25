@@ -1,7 +1,7 @@
 {
   "modulo": "01-identidade-e-familia",
-  "sha": "ec5f145190",
-  "data": "2026-12-25T02:28:52",
+  "sha": "84a3a3c0c",
+  "data": "2026-12-25T19:02:49",
   "pronto": true,
   "bloqueios": 0,
   "secoes": [
@@ -53,7 +53,7 @@
         "RF-IDF-SOBRE-003: cita regras ou requisitos de LND (telas: SobreApp); se a tela só fecha com esse módulo, registre um adiamento",
         "RF-IDF-SOBRE-005: cita regras ou requisitos de ALI (telas: SobreApp); se a tela só fecha com esse módulo, registre um adiamento"
       ],
-      "resumo": "214 de 214 cenários ligados a um estado"
+      "resumo": "216 de 216 cenários ligados a um estado"
     },
     {
       "chave": "dados",
