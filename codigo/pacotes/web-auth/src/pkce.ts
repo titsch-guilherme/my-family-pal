@@ -56,10 +56,12 @@ export interface AuthorizeUrlParams {
   readonly prompt?: 'login';
   /** Fills in the username of the managed login (ignored with `identityProvider`). */
   readonly loginHint?: string;
+  /** Opens the page that registers a passkey instead of the sign-in; without a live session, Cognito signs in first. */
+  readonly addPasskey?: boolean;
 }
 
 export function buildAuthorizeUrl(params: AuthorizeUrlParams): string {
-  const url = new URL('/oauth2/authorize', params.authority);
+  const url = new URL(params.addPasskey ? '/passkeys/add' : '/oauth2/authorize', params.authority);
   url.searchParams.set('response_type', 'code');
   url.searchParams.set('client_id', params.clientId);
   url.searchParams.set('redirect_uri', params.redirectUri);

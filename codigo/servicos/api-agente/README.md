@@ -61,6 +61,8 @@ Uma lista de alterações conta como uma chamada no limite de 8 do ADR-0063: ela
 
 Em `dev`, as pilhas `mfp-dev-svc-agente-data` e `mfp-dev-svc-agente` têm a tabela, a função e a API. Falta o modelo: até ele entrar, o assistente responde que está indisponível. O web-app de dev já o mostra (`DEC-1651`). Em `prod` não há nada.
 
+Quem a equipe bloqueou no backoffice (`RF-BKO-ACAO-001` e `-002`) recebe `403 account-blocked` no chat e também ao listar, abrir, avaliar ou apagar conversas, mesmo com o token ainda válido: cada operação lê antes `QRY-GetMyContext`, e a recusa do serviço de identidade é repassada. Se esse serviço não responde, o histórico responde `503`.
+
 ## Comandos
 
 ```sh

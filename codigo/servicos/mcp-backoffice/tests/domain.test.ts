@@ -14,6 +14,7 @@ const operator = { id: 'bia', clientId: 'c', accessToken: 't' };
 const callWith = (body: unknown, name: string, args: Record<string, unknown>) =>
   createCallTool({
     api: { send: () => Promise.resolve({ status: 200, body, retryAfterSeconds: undefined }) },
+    passkeys: { has: async () => true },
     budget: new CallBudget(20),
     approvalUrl: (id) => id,
   })({
@@ -53,6 +54,7 @@ describe('rules of the tools', () => {
   it('[RF-BKO-ACESSO-004] C01 sends the operator to the passkey when the API holds the deletion of an account', async () => {
     const callTool = createCallTool({
       api: { send: () => Promise.resolve({ status: 401, body: { code: 'reauth_required' }, retryAfterSeconds: undefined }) },
+      passkeys: { has: async () => true },
       budget: new CallBudget(20),
       approvalUrl: (id) => `https://panel.test/approve/${id}`,
     });
