@@ -145,17 +145,19 @@ const startingOnDevice = new WeakSet<ToolContext>();
 const STARTING = rejected('The app is starting the workout on the phone, so nothing else can be done on it in this answer. Ask the person to say it again once the panel is open.');
 
 /** The session lives on the phone (ADR-0065): the app makes it there, with this id, and the next request brings it. */
-const startOnDevice = (context: ToolContext, workoutId: string | null, name: string, target: Target | undefined): Change => {
+const startOnDevice = (context: ToolContext, workoutId: string | null, name: string, target: Target | undefined, first: { readonly name: string; readonly sets: number } | undefined): Change => {
   const title = textOf('session.startWorkout', context.locale);
   return {
     line: `${title}: ${name}`,
     ...(target ? { target } : {}),
     make: () => {
+      // Two asked for together were both prepared before the first one was made.
+      if (startingOnDevice.has(context)) return Promise.resolve(STARTING);
       startingOnDevice.add(context);
       return Promise.resolve({
         state: 'done',
         card: { type: 'session_action', sessionId: randomUUID(), sessionRevision: 0, action: 'start', workoutId, ...(target ? { target } : {}), titleKey: 'session.startWorkout', meta: name.slice(0, 120), state: 'proposed' },
-        data: { workout: name, ...(target ? { of: target.displayName } : {}), started: 'The app was asked to start it on the phone, and shows whether it did. Do not say that it has started.' },
+        data: { workout: name, ...(target ? { of: target.displayName } : {}), ...(first ? { first } : {}), started: 'The app was asked to start it on the phone, and shows whether it did. Do not say that it has started.' },
       });
     },
   };
@@ -174,10 +176,15 @@ const start: Build = async (read, context, args, services) => {
   if (!chosen) return rejected('There is no active plan, so nothing was started. Ask which workout, naming at most 4 of list_workouts, or a free one.');
   const [whose, workout] = await Promise.all([
     targetOf(read, context, memberId),
-    chosen.id === null ? { name: textOf('workouts.freeWorkout', locale) } : read<{ readonly name: string }>('health', 'GetWorkout', { workoutId: chosen.id }),
+    chosen.id === null ? { name: textOf('workouts.freeWorkout', locale), exercises: [] } : read<Pick<Session, 'exercises'> & { readonly name: string }>('health', 'GetWorkout', { workoutId: chosen.id }),
   ]);
   if (isRefusal(whose)) return outcomeOf(whose);
-  if (caller.platform !== 'web') return startOnDevice(context, chosen.id, workout.name, whose.target);
+  if (caller.platform !== 'web') {
+    // Without the load: the app suggests it, by the workout done before.
+    const [first] = workout.exercises;
+    const named = first && (await exerciseOf(read, first, locale).catch(() => undefined));
+    return startOnDevice(context, chosen.id, workout.name, whose.target, first && named ? { name: named.name, sets: first.sets.length } : undefined);
+  }
   const body = { familyId: member.familyId, memberId, sessionId: randomUUID(), workoutId: chosen.id };
   return {
     line: `${textOf('session.startWorkout', locale)}: ${workout.name}`,

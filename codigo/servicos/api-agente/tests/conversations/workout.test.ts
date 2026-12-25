@@ -132,7 +132,7 @@ describe('starting', () => {
       model.add(call('start_workout_session'), say('Abrindo o Puxar 1.'));
       const { events } = await sayOn(platform, 'começa meu treino');
       expect(partsOf(events)).toEqual([{ type: 'session_action', sessionId: expect.any(String), sessionRevision: 0, action: 'start', workoutId, titleKey: 'session.startWorkout', meta: 'Puxar 1', state: 'proposed' }]);
-      expect(answered().data).toMatchObject({ workout: 'Puxar 1', started: expect.stringContaining('Do not say that it has started') });
+      expect(answered().data).toEqual({ workout: 'Puxar 1', first: { name: 'Remada curvada com barra', sets: 2 }, started: expect.stringContaining('Do not say that it has started') });
       expect(sentTo('StartWorkoutSession')).toBe(0);
       expect(await sessions()).toEqual([]);
       await expectContract(events);
@@ -151,6 +151,13 @@ describe('starting', () => {
       expect(partsOf(events)).toMatchObject([{ action: 'start' }]);
       expect(answered().message).toContain('once the panel is open');
       expect(sentTo('LogWorkoutSet')).toBe(0);
+    });
+
+    it('starts only one of two asked for together', async () => {
+      model.add({ calls: [['start_workout_session', { workoutId }], ['start_workout_session', { memberId: world.family.liaId, free: true }]] }, say('Abrindo.'));
+      const { events } = await sayOn('android', 'começa o meu treino e um livre da lia');
+      expect(partsOf(events)).toMatchObject([{ action: 'start' }]);
+      expect(partsOf(events)).toHaveLength(1);
     });
 
     it('never asks for a second one', async () => {
