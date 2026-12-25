@@ -39379,9 +39379,9 @@
       "tema": "claro",
       "descricao": "Alérgenos e dietas do alimento",
       "roteiro": "alimentos-alergenos",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 9426)",
-      "sha": "ad262d1744",
-      "capturado_em": "2026-12-25T09:55:01",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 4486)",
+      "sha": "1df9c7ad21",
+      "capturado_em": "2026-12-25T13:41:01",
       "origem": "playwright"
     },
     {
@@ -39400,9 +39400,9 @@
       "tema": "claro",
       "descricao": "Alérgenos e dietas do alimento",
       "roteiro": "alimentos-alergenos",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 9426)",
-      "sha": "ad262d1744",
-      "capturado_em": "2026-12-25T09:55:07",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 4486)",
+      "sha": "1df9c7ad21",
+      "capturado_em": "2026-12-25T13:41:09",
       "origem": "playwright"
     },
     {
@@ -39421,9 +39421,9 @@
       "tema": "claro",
       "descricao": "Alérgenos e dietas do alimento",
       "roteiro": "alimentos-alergenos",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 9426)",
-      "sha": "ad262d1744",
-      "capturado_em": "2026-12-25T09:55:10",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 4486)",
+      "sha": "1df9c7ad21",
+      "capturado_em": "2026-12-25T13:41:12",
       "origem": "playwright"
     },
     {
@@ -39442,9 +39442,9 @@
       "tema": "claro",
       "descricao": "Alérgenos e dietas do alimento",
       "roteiro": "alimentos-alergenos",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 9426)",
-      "sha": "ad262d1744",
-      "capturado_em": "2026-12-25T09:55:04",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 4486)",
+      "sha": "1df9c7ad21",
+      "capturado_em": "2026-12-25T13:41:05",
       "origem": "playwright"
     },
     {
@@ -39852,9 +39852,9 @@
       "tema": "claro",
       "descricao": "Cadastrar com a porção do rótulo",
       "roteiro": "alimentos-criar-porcao",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 9426)",
-      "sha": "ad262d1744",
-      "capturado_em": "2026-12-25T09:53:39",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 4486)",
+      "sha": "1df9c7ad21",
+      "capturado_em": "2026-12-25T13:40:33",
       "origem": "playwright"
     },
     {
@@ -39874,9 +39874,9 @@
       "tema": "claro",
       "descricao": "Cadastrar com a porção do rótulo",
       "roteiro": "alimentos-criar-porcao",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 9426)",
-      "sha": "ad262d1744",
-      "capturado_em": "2026-12-25T09:53:53",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 4486)",
+      "sha": "1df9c7ad21",
+      "capturado_em": "2026-12-25T13:40:49",
       "origem": "playwright"
     },
     {
@@ -39896,9 +39896,9 @@
       "tema": "claro",
       "descricao": "Cadastrar com a porção do rótulo",
       "roteiro": "alimentos-criar-porcao",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 9426)",
-      "sha": "ad262d1744",
-      "capturado_em": "2026-12-25T09:54:00",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 4486)",
+      "sha": "1df9c7ad21",
+      "capturado_em": "2026-12-25T13:40:57",
       "origem": "playwright"
     },
     {
@@ -39918,9 +39918,9 @@
       "tema": "claro",
       "descricao": "Cadastrar com a porção do rótulo",
       "roteiro": "alimentos-criar-porcao",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 9426)",
-      "sha": "ad262d1744",
-      "capturado_em": "2026-12-25T09:53:46",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 4486)",
+      "sha": "1df9c7ad21",
+      "capturado_em": "2026-12-25T13:40:41",
       "origem": "playwright"
     },
     {
@@ -39986,9 +39986,9 @@
       "tema": "claro",
       "descricao": "Alimento do catálogo base, só leitura",
       "roteiro": "alimentos-detalhe-base",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 29045)",
-      "sha": "719c798e8",
-      "capturado_em": "2026-12-25T13:27:21",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 4486)",
+      "sha": "1df9c7ad21",
+      "capturado_em": "2026-12-25T13:39:57",
       "origem": "playwright"
     },
     {
@@ -40054,9 +40054,9 @@
       "tema": "claro",
       "descricao": "Alimento do catálogo base, só leitura",
       "roteiro": "alimentos-detalhe-base",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 29045)",
-      "sha": "719c798e8",
-      "capturado_em": "2026-12-25T13:27:27",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 4486)",
+      "sha": "1df9c7ad21",
+      "capturado_em": "2026-12-25T13:40:04",
       "origem": "playwright"
     },
     {
@@ -40122,9 +40122,9 @@
       "tema": "claro",
       "descricao": "Alimento do catálogo base, só leitura",
       "roteiro": "alimentos-detalhe-base",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 29045)",
-      "sha": "719c798e8",
-      "capturado_em": "2026-12-25T13:27:30",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 4486)",
+      "sha": "1df9c7ad21",
+      "capturado_em": "2026-12-25T13:40:08",
       "origem": "playwright"
     },
     {
@@ -40190,9 +40190,9 @@
       "tema": "claro",
       "descricao": "Alimento do catálogo base, só leitura",
       "roteiro": "alimentos-detalhe-base",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 29045)",
-      "sha": "719c798e8",
-      "capturado_em": "2026-12-25T13:27:23",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 4486)",
+      "sha": "1df9c7ad21",
+      "capturado_em": "2026-12-25T13:40:00",
       "origem": "playwright"
     },
     {
@@ -40302,9 +40302,9 @@
       "tema": "claro",
       "descricao": "Alimento da família, com alérgenos",
       "roteiro": "alimentos-detalhe-familia",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 9426)",
-      "sha": "ad262d1744",
-      "capturado_em": "2026-12-25T09:51:23",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 4486)",
+      "sha": "1df9c7ad21",
+      "capturado_em": "2026-12-25T13:40:12",
       "origem": "playwright"
     },
     {
@@ -40330,9 +40330,9 @@
       "tema": "claro",
       "descricao": "Alimento da família, com alérgenos",
       "roteiro": "alimentos-detalhe-familia",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 9426)",
-      "sha": "ad262d1744",
-      "capturado_em": "2026-12-25T09:51:29",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 4486)",
+      "sha": "1df9c7ad21",
+      "capturado_em": "2026-12-25T13:40:21",
       "origem": "playwright"
     },
     {
@@ -40358,9 +40358,9 @@
       "tema": "claro",
       "descricao": "Alimento da família, com alérgenos",
       "roteiro": "alimentos-detalhe-familia",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 9426)",
-      "sha": "ad262d1744",
-      "capturado_em": "2026-12-25T09:51:32",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 4486)",
+      "sha": "1df9c7ad21",
+      "capturado_em": "2026-12-25T13:40:25",
       "origem": "playwright"
     },
     {
@@ -40386,9 +40386,9 @@
       "tema": "claro",
       "descricao": "Alimento da família, com alérgenos",
       "roteiro": "alimentos-detalhe-familia",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 9426)",
-      "sha": "ad262d1744",
-      "capturado_em": "2026-12-25T09:51:26",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 4486)",
+      "sha": "1df9c7ad21",
+      "capturado_em": "2026-12-25T13:40:16",
       "origem": "playwright"
     },
     {
