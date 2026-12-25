@@ -41,12 +41,27 @@ export const skipModuleTour = async (page) => {
   await page.addLocatorHandler(tour, () => tour.getByRole('button', { name: /^(Pular|Skip|Entendi|Got it)$/ }).click());
 };
 
+const decliningNotice = new WeakSet();
+
+/**
+ * The first set of a workout asks, once per device, whether to warn when the rest ends (SAU-P-20), and only
+ * then logs the set. Chrome asks it; the headless shell, which has notifications already denied, does not. The journeys
+ * answer "Agora não" when it comes up, so that they run in both.
+ */
+const declineRestNotice = async (page) => {
+  if (decliningNotice.has(page)) return;
+  decliningNotice.add(page);
+  const notice = page.getByRole('dialog', { name: /^(Quer um aviso quando o descanso acabar\?|Get notified when your rest is over\?)$/ });
+  await page.addLocatorHandler(notice, () => notice.getByRole('button', { name: /^(Agora não|Not now)$/ }).click());
+};
+
 /**
  * Types the e-mail and password of a test account in the sign-in form of the dev environment (RF-IDF-TESTE-002). The
  * journey of the tour itself passes `{ keepTour: true }`.
  */
 export const signInWithPassword = async (page, account, password = account.password, { keepTour = false } = {}) => {
   if (!keepTour) await skipModuleTour(page);
+  await declineRestNotice(page);
   await page.getByLabel('E-mail', { exact: true }).fill(account.email);
   await page.getByLabel('Senha', { exact: true }).fill(password);
   await page.getByRole('button', { name: 'Entrar com e-mail' }).click();
