@@ -142,7 +142,8 @@ internal fun FoodDetailScreen(
                 sheet = false
                 onNavigate(MfpRoute.FoodMeasures(c.food.foodId))
             }
-            SheetAction(FoodIcons.Leaf, stringResource(R.string.foods_allergens_and_diets)) {
+            // The allergens and diets of a composite food come from its ingredients (RN-ALI-ALIMENTO-020).
+            if (c.food.composition == null) SheetAction(FoodIcons.Leaf, stringResource(R.string.foods_allergens_and_diets)) {
                 sheet = false
                 onNavigate(MfpRoute.FoodAllergens(c.food.foodId))
             }

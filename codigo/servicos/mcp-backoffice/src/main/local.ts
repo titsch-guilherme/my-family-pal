@@ -18,7 +18,7 @@ const localFetch =
   (input, init) => {
     const headers = new Headers(init?.headers);
     const operatorId = readToken(headers.get('authorization') ?? undefined);
-    headers.set('x-dev-operator-claims', JSON.stringify({ sub: operatorId, client_id: clientId, auth_time: Math.floor(Date.now() / 1000), token_use: 'access' }));
+    headers.set('x-dev-operator-claims', JSON.stringify({ sub: operatorId, client_id: clientId, auth_time: Math.floor(Date.now() / 1000), token_use: 'access', origin_jti: `${operatorId}-mcp` }));
     return fetch(input, { ...init, headers });
   };
 
