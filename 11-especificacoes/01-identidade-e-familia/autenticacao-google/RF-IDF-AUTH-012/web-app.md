@@ -1,8 +1,8 @@
 ---
 id: ESP-RF-IDF-AUTH-012-web-app
-status: a fazer   # a fazer | em implementação | implementada | a atualizar | obsoleta
+status: em implementação   # a fazer | em implementação | implementada | a atualizar | obsoleta
 prontidao: pronta   # gerado
-responsavel: 
+responsavel: Escrever a tela de conta bloqueada
 rf: RF-IDF-AUTH-012
 componente: web-app
 deriva_de: [01-requisitos-funcionais/01-identidade-e-familia/capacidades/autenticacao-google/historias-de-usuario, 10-revisoes-de-requisitos/01-identidade-e-familia]
@@ -200,3 +200,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-24 | criada | gerada a partir do RF aprovado |
 | 2026-12-24 | base alterada | RN `RN-IDF-AUTH-013` (3a6cb97f→43280ec5) |
 | 2026-12-24 | base alterada | Tela `identidade-e-familia/ContaBloqueada` (2bb71053→f1270212) |
+| 2026-12-24 | status a fazer → em implementação | Escrever a tela de conta bloqueada |

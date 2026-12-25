@@ -38,6 +38,8 @@ export function createWebRuntime(config: RuntimeConfig, options: CreateWebRuntim
   const httpOptions = {
     session,
     onUnauthorized: () => telemetry.event('session.unauthorized'),
+    // Only people of the web-app have an account that the backoffice can block (RF-IDF-AUTH-012).
+    ...(options.app === 'web-app' ? { onAccountBlocked: () => session.block() } : {}),
     ...(options.fetch ? { fetch: options.fetch } : {}),
   };
   return {
