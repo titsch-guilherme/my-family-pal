@@ -7,7 +7,7 @@ rf: RF-BKO-CATBASE-001
 componente: web-admin-app
 deriva_de: [01-requisitos-funcionais/05-backoffice/capacidades/gestao-de-catalogo-base/historias-de-usuario, 10-revisoes-de-requisitos/05-backoffice]
 afeta: [web-admin-app]
-base: 2624b785511aeed5
+base: 7bd29ab0ede55dfb
 atualizado: 2026-12-25
 ---
 
@@ -172,7 +172,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Cenário | `Filtros` | `bb7bb90c687457eb` |
 | RN | `RN-BKO-CATBASE-005` | `c84b18443b024894` |
 | Contrato | `codigo/contratos/nutrition/admin/commands/AdminExportBaseFoods.v1.json` | `9ed95384e277c2f5` |
-| Contrato | `codigo/contratos/nutrition/admin/queries/AdminGetBaseFood.v1.json` | `89baa3f3c95eaf90` |
+| Contrato | `codigo/contratos/nutrition/admin/queries/AdminGetBaseFood.v1.json` | `0c2afd6603f4cf32` |
 | Contrato | `codigo/contratos/nutrition/admin/queries/AdminSearchBaseFoods.v1.json` | `b13beba0713c1114` |
 | Tela | `backoffice/Catalogo` | `d881a67d8084a30d` |
 | Componente | `Avatar` | `6401c9f0d21fa338` |
@@ -206,4 +206,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-24 | base alterada | Componente `Checkbox` (novo); Componente `Sheet` (novo); Contrato `codigo/contratos/nutrition/admin/commands/AdminExportBaseFoods.v1.json` (novo); Contrato `codigo/contratos/nutrition/admin/queries/AdminGetBaseFood.v1.json` (3d9eb74d→aa6676aa); Fluxo `backoffice/02-lote-do-catalogo` (3dedb889→37b4080f); Tela `backoffice/Catalogo` (28daadc3→002b9821) |
 | 2026-12-24 | base alterada | Contrato `codigo/contratos/nutrition/admin/queries/AdminGetBaseFood.v1.json` (aa6676aa→2b4226e8); Contrato `codigo/contratos/nutrition/admin/queries/AdminSearchBaseFoods.v1.json` (13a84a7c→b13beba0) |
 | 2026-12-24 | base alterada | Contrato `codigo/contratos/nutrition/admin/queries/AdminGetBaseFood.v1.json` (2b4226e8→89baa3f3) |
-| 2026-12-25 | base alterada | Tela `backoffice/Catalogo` (002b9821→d881a67d) |
+| 2026-12-25 | base alterada | Contrato `codigo/contratos/nutrition/admin/queries/AdminGetBaseFood.v1.json` (89baa3f3→0c2afd66); Tela `backoffice/Catalogo` (002b9821→d881a67d) |

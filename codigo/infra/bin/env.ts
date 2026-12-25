@@ -190,6 +190,7 @@ stack('svc-alimentacao', 'service', 'servico-alimentacao', 'personal', (id) =>
     key: data.key,
     writeTable: svcAlimentacaoData.writeTable,
     readTable: svcAlimentacaoData.readTable,
+    brandedTable: svcAlimentacaoData.brandedTable,
     bus: messaging.bus,
     alarms: observability.alarms,
     api: api.api,

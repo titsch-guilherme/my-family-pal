@@ -74,16 +74,7 @@ describe('parity with the management API', () => {
         type === 'array' && maxItems > 100 ? [`${name}.${field}`] : [],
       ),
     );
-    // Contracts to correct (DIV-1461): the list gets shorter, never longer.
-    const known = [
-      'get_assistant_usage_settings.exceptions',
-      'get_base_food.history',
-      'list_assistant_controls.alerts',
-      'list_assistant_controls.confirmationOverrides',
-      'list_assistant_controls.pauses',
-      'list_assistant_controls.tools',
-    ];
-    expect(lists.filter((list) => !known.includes(list))).toEqual([]);
+    expect(lists).toEqual([]);
   });
 
   it('[RF-BKO-MCP-002] C01 gives the approved sample answers as the API sent them', async () => {
